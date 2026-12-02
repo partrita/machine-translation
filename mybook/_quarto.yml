@@ -8,6 +8,9 @@ book:
   date: "2025-11-11"
   chapters:
     - index.qmd
+    - part: "Thinking Forth"
+      chapters:
+        - thinking-forth/index.qmd
     - part: "컴퓨터 과학과 수학의 기초"
       chapters:
         - linux-commands/index.qmd
@@ -35,6 +38,7 @@ book:
         - think-like-cto/index.qmd
         - beyond-vibe-coding/index.qmd
         - writing-for-developers/index.qmd
+        - pragmatic-programmer/index.qmd
     - part: "소프트웨어 설계"
       chapters:
         - philosophy-of-software-design/index.qmd
@@ -129,10 +133,12 @@ book:
         - just-listen/index.qmd
         - talk-like-ted/index.qmd
         - think-again-argue/index.qmd
+        - beyond-your-bubble/index.qmd
         - storytelling-user-experience/index.qmd
     - part: "글쓰기와 연구"
       chapters:
         - how-to-read-a-book/index.qmd
+        - infinite-jest-readers-guide/index.qmd
         - elements-of-style/index.qmd
         - craft-of-research/index.qmd
         - how-to-write-essays/index.qmd
@@ -177,6 +183,9 @@ book:
         - children-of-time/index.qmd
         - permutation-city/index.qmd
         - starship-troopers/index.qmd
+        - moon-is-a-harsh-mistress/index.qmd
+        - zones-of-thought/index.qmd
+        - wheel-of-time/index.qmd
         - bible/index.qmd
         - mindfulness-dummies/index.qmd
         - waking-up/index.qmd
