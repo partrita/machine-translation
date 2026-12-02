@@ -541,3 +541,6 @@ skills-lock.json
 source/
 
 **/*.quarto_ipynb
+
+# CI-only split chapters of the oversized Wheel of Time book
+mybook/wheel-of-time/ci-part-*.qmd

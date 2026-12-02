@@ -5,9 +5,14 @@ on:
 
 name: Quarto Publish
 
+concurrency:
+  group: quarto-publish-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     permissions:
       contents: write
     steps:
@@ -20,6 +25,9 @@ jobs:
           cache: true
           activate-environment: default
 
+      - name: Split oversized Wheel of Time chapter (CI memory limit)
+        run: pixi run python scripts/split_wot_for_ci.py --parts 8
+
       - name: Render book
         uses: quarto-dev/quarto-actions/render@v2
         with:
@@ -30,5 +38,6 @@ jobs:
         with:
           target: gh-pages
           path: mybook
+          render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
