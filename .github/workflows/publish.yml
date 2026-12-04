@@ -32,6 +32,8 @@ jobs:
         uses: quarto-dev/quarto-actions/render@v2
         with:
           path: mybook
+        env:
+          QUARTO_DENO_EXTRA_OPTIONS: "--v8-flags=--max-old-space-size=12288"
 
       - name: Publish to GitHub Pages
         uses: quarto-dev/quarto-actions/publish@v2
