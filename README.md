@@ -3,9 +3,6 @@
 [![Publish](https://github.com/partrita/machine-translation/actions/workflows/publish.yml/badge.svg)](https://github.com/partrita/machine-translation/actions/workflows/publish.yml)
 [![License](https://img.shields.io/github/license/partrita/machine-translation.svg)](https://github.com/partrita/machine-translation/blob/main/LICENSE)
 [![Live demo](https://img.shields.io/badge/live%20demo-visit-2ea44f)](https://partrita.github.io/machine-translation/)
-[![Publish](https://github.com/partrita/machine-translation/actions/workflows/publish.yml/badge.svg)](https://github.com/partrita/machine-translation/actions/workflows/publish.yml)
-[![License](https://img.shields.io/github/license/partrita/machine-translation.svg)](https://github.com/partrita/machine-translation/blob/main/LICENSE)
-[![Live demo](https://img.shields.io/badge/live%20demo-visit-2ea44f)](https://partrita.github.io/machine-translation/)
 
 이 저장소는 문서를 번역하고 정리하여 Quarto 기반의 전자책(Web Book) 형태로 빌드 및 호스팅하기 위한 템플릿 프로젝트입니다.
 
