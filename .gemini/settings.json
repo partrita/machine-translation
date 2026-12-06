@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zelm": {
+      "url": "https://www.zelm.ai/mcp",
+      "type": "http"
+    }
+  }
+}

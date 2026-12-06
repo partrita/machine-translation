@@ -186,6 +186,21 @@ book:
         - moon-is-a-harsh-mistress/index.qmd
         - zones-of-thought/index.qmd
         - wheel-of-time/index.qmd
+        - wheel-of-time/00-new-spring.qmd
+        - wheel-of-time/01-eye-of-the-world.qmd
+        - wheel-of-time/02-the-great-hunt.qmd
+        - wheel-of-time/03-the-dragon-reborn.qmd
+        - wheel-of-time/04-the-shadow-rising.qmd
+        - wheel-of-time/05-the-fires-of-heaven.qmd
+        - wheel-of-time/06-lord-of-chaos.qmd
+        - wheel-of-time/07-a-crown-of-swords.qmd
+        - wheel-of-time/08-the-path-of-daggers.qmd
+        - wheel-of-time/09-winters-heart.qmd
+        - wheel-of-time/10-crossroads-of-twilight.qmd
+        - wheel-of-time/11-knife-of-dreams.qmd
+        - wheel-of-time/12-the-gathering-storm.qmd
+        - wheel-of-time/13-towers-of-midnight.qmd
+        - wheel-of-time/14-a-memory-of-light.qmd
         - bible/index.qmd
         - mindfulness-dummies/index.qmd
         - waking-up/index.qmd
