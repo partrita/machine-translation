@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a0d22d2a.js";
+            window.path_to_searchindex_js = "../searchindex-4b713148.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-5c87700a.js"></script>
@@ -1246,7 +1246,7 @@ try-job: `*-alt`
 <li>도커 이미지 캐싱 덕분에 매번 도구(QEMU나 Android 에뮬레이터 등)를 재설치하는 것을 방지할 수 있다.</li>
 <li>개발자가 로컬에서 다음 명령어를 구동하여 동일한 환경에서 동일한 테스트를 실행해 볼 수 있다:</li>
 </ul>
-<p>cargo run –manifest-path src/ci/citool/Cargo.toml run-local <job-name></job-name></p>
+<p>cargo run –manifest-path src/ci/citool/Cargo.toml run-local &lt;job-name&gt;</p>
 <p>이는 실패 원인을 디버깅할 때 매우 유용하다.
 라이선스 및 기타 제약으로 인해 로컬에서는 Linux 도커 이미지만 사용할 수 있음을 유의하라.</p>
 <p><code>dist-</code> 접두사가 붙은 도커 이미지는 아티팩트 빌드에 사용되며 해당 접두사가 없는 이미지는 테스트 및 검사를 실행한다.</p>

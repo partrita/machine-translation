@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a0d22d2a.js";
+            window.path_to_searchindex_js = "../searchindex-4b713148.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-5c87700a.js"></script>
@@ -578,7 +578,7 @@ fn read_file() -&gt; Result&lt;String&gt; {
 }
 
 <span class="boring">}</span></code></pre>
-<p>이 경우 Result<t>는 오류 타입이 std::io::Error로 고정된 표준 Result 타입의 별칭이다.</t></p>
+<p>이 경우 Result&lt;T&gt;는 오류 타입이 std::io::Error로 고정된 표준 Result 타입의 별칭이다.</p>
 <p>타입 별칭은 코드 명확성을 높일 수 있지만 현명하게 사용하는 것이 중요하다. 과도하게 쓰면 특히 별칭이 중요한 타입 정보를 가려 버릴 때 혼란을 초래할 수 있다. 또한 타입 검사 관점에서 타입 별칭은 새로운 타입을 만들지 않는다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -1362,7 +1362,7 @@ println!("Date match: {}", re.is_match("2023-05-27"));
 <p>Rust의 문자열 타입과 연산을 이해하는 것은 효과적인 텍스트 처리에 매우 중요하다. 문자열을 다룰 때는 String과 &amp;str 중 무엇을 선택할지 항상 소유권, 빌림, 사용 사례의 구체적 요구 사항을 고려하라. Rust의 문자열 처리는 안전하고 효율적인 텍스트 처리 애플리케이션을 만드는 견고한 토대를 제공한다.</p>
 <h2 id="컬렉션"><a class="header" href="#컬렉션">컬렉션</a></h2>
 <p>Rust의 컬렉션(collection)은 값들의 그룹을 효율적으로 저장, 접근, 조작하는 방법을 제공한다. 표준 라이브러리는 각기 특성과 용례를 가진 여러 컬렉션 타입을 제공한다. 이 절에서는 벡터(vector), 해시맵(hash map), 배열(array), 튜플(tuple)이라는 네 가지 핵심 컬렉션 타입을 다룬다.</p>
-<p>벡터는 같은 타입의 원소를 저장하는 동적이고 성장 가능한 배열이다. Vec<t> 타입으로 구현되며 T는 벡터가 담는 원소의 타입이다. 크기가 변할 수 있는 컬렉션이 필요할 때 특히 유용하다.</t></p>
+<p>벡터는 같은 타입의 원소를 저장하는 동적이고 성장 가능한 배열이다. Vec&lt;T&gt; 타입으로 구현되며 T는 벡터가 담는 원소의 타입이다. 크기가 변할 수 있는 컬렉션이 필요할 때 특히 유용하다.</p>
 <p>새 벡터를 만들려면 Vec::new() 함수나 vec! 매크로를 사용한다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -1771,7 +1771,7 @@ println!("a == b: {}", a == b);
 <span class="boring">}</span></code></pre>
 <p>Rust 산술 연산에서 가장 중요한 측면 중 하나는 오버플로 처리이다. 오버플로 시 조용히 값이 감겨 넘어가는(wrap around) 일부 언어와 달리, Rust는 오버플로 상황을 명시적으로 감지·처리하는 메커니즘을 제공한다.</p>
 <p>디버그 빌드에서 Rust는 기본적으로 오버플로 검사를 수행하며 오버플로가 발생하면 패닉(panic)한다. 이 동작은 개발 과정 초기에 잠재적 버그를 잡는 데 도움이 된다. 반면 릴리스 빌드에서는 성능상의 이유로 오버플로 검사가 꺼지며 정수 연산은 조용히 값이 감겨 넘어간다.</p>
-<p>잠재적 오버플로를 명시적으로 처리하기 위해 Rust는 정수 타입에 checked_add, checked_sub, checked_mul, checked_div 메서드를 제공한다. 이 메서드들은 Option<t>를 반환하며 오버플로가 발생할 상황에서는 None인다:</t></p>
+<p>잠재적 오버플로를 명시적으로 처리하기 위해 Rust는 정수 타입에 checked_add, checked_sub, checked_mul, checked_div 메서드를 제공한다. 이 메서드들은 Option&lt;T&gt;를 반환하며 오버플로가 발생할 상황에서는 None인다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>let a: u8 = 255;
@@ -1854,7 +1854,7 @@ fn read_file() -&gt; Result&lt;String&gt; {
 }
 
 <span class="boring">}</span></code></pre>
-<p>여기서 Result<t>는 장황한 std::result::Result&lt;T, std::io::Error&gt;의 별칭이다. 덕분에 함수 시그니처가 깔끔하고 이해하기 쉬워진다.</t></p>
+<p>여기서 Result&lt;T&gt;는 장황한 std::result::Result&lt;T, std::io::Error&gt;의 별칭이다. 덕분에 함수 시그니처가 깔끔하고 이해하기 쉬워진다.</p>
 <p>타입 별칭은 유용하지만 원래 타입 이상의 타입 안전성은 제공하지 않는다. 여기서 뉴타입이 등장한다. 뉴타입은 기존 타입을 감싸 완전히 새롭고 구별되는 타입을 만드는 것이다. 뉴타입은 필드가 하나인 튜플 구조체(tuple struct)로 만든다:</p>
 <pre class="playground"><code class="language-rust">struct Meters(f64);
 
@@ -4497,7 +4497,7 @@ fn main() {
 <h2 id="이터레이터에서의-에러-처리"><a class="header" href="#이터레이터에서의-에러-처리">이터레이터에서의 에러 처리</a></h2>
 <p>이터레이터에서의 에러 처리는 견고하고 신뢰할 수 있는 Rust 코드 작성에 매우 중요하다. 이터레이터 작업 시 잠재적 오류를 우아하게 처리하고 예상치 못한 패닉을 피하는 것이 필수이다. 이 절에서는 빈 이터레이터 처리 기법과 이터레이터 연산에서 패닉을 예방하는 안전장치 구현을 살펴본다.</p>
 <p>빈 이터레이터 처리는 Rust 프로그래밍의 흔한 과제이다. 빈 이터레이터는 제대로 처리하지 않으면 예상치 못한 동작이나 오류를 일으킬 수 있다. 빈 이터레이터를 다루는 한 가지 방법은 Option 타입을 이터레이터 메서드와 결합하는 것이다.</p>
-<p>이터레이터의 next() 메서드는 Option<t>(T는 항목 타입)를 반환한다. 이터레이터가 고갈되면 None을 반환한다. 이 동작 덕분에 빈 이터레이터를 우아하게 처리할 수 있다:</t></p>
+<p>이터레이터의 next() 메서드는 Option&lt;T&gt;(T는 항목 타입)를 반환한다. 이터레이터가 고갈되면 None을 반환한다. 이 동작 덕분에 빈 이터레이터를 우아하게 처리할 수 있다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>let empty_vec: Vec&lt;i32&gt; = vec![];
@@ -5216,7 +5216,7 @@ fn main() {
 }
 </code></pre>
 <p>이 예제에서 SharedData는 Send이면서 Sync인다. Arc(Atomic Reference Counting)를 사용해 스레드 간에 데이터를 안전하게 공유한다.</p>
-<p>모든 타입이 Send 또는 Sync인 것은 아니라는 점에 유의하라. 예를 들어 raw 포인터(*const T와 *mut T)는 Rust가 스레드 간 안전한 사용을 보장할 수 없으므로 Send도 Sync도 아니다. 마찬가지로 Rc<t>(Reference Counted)는 참조 카운트가 원자적이지 않아 스레드 안전하지 않으므로 Send나 Sync가 아니다.</t></p>
+<p>모든 타입이 Send 또는 Sync인 것은 아니라는 점에 유의하라. 예를 들어 raw 포인터(*const T와 *mut T)는 Rust가 스레드 간 안전한 사용을 보장할 수 없으므로 Send도 Sync도 아니다. 마찬가지로 Rc&lt;T&gt;(Reference Counted)는 참조 카운트가 원자적이지 않아 스레드 안전하지 않으므로 Send나 Sync가 아니다.</p>
 <p>Rust의 타입 시스템은 이 트레이트들을 사용해 컴파일 타임에 스레드 안전을 강제한다. non-Send 타입을 스레드로 보내거나 non-Sync 타입을 스레드 간에 공유하려고 하면 컴파일 타임 오류가 발생한다. 덕분에 많은 흔한 동시성 버그가 코드가 실행되기도 전에 예방된다.</p>
 <p>non-Send 타입을 스레드로 보내려다 컴파일 타임 오류가 나는 예제이다:</p>
 <pre class="playground"><code class="language-rust">use std::rc::Rc;
@@ -5230,7 +5230,7 @@ fn main() {
     );
 }
 </code></pre>
-<p>Rc<t>가 Send가 아니므로 이 코드는 컴파일에 실패한다.</t></p>
+<p>Rc&lt;T&gt;가 Send가 아니므로 이 코드는 컴파일에 실패한다.</p>
 <p>커스텀 타입을 다룰 때 Send와 Sync의 이해가 특히 중요해진다. 기본적으로 구조체나 열거형은 모든 필드가 Send이고 Sync이면 Send이고 Sync인다. 하지만 필요할 때는 타입에 대해 이 트레이트들을 수동으로 구현하거나 금지할 수 있다.</p>
 <p>예를 들어 타입이 Send 또는 Sync가 되지 않도록 막고 싶을 수 있다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
@@ -5599,7 +5599,7 @@ fn main() -&gt; std::io::Result&lt;()&gt; {
     Ok(())
 }
 </code></pre>
-<p>이 코드는 localhost 8080 포트에 TCP 리스너를 설정한다. Arc&lt;Mutex&lt;Vec<tcpstream>&gt;&gt;을 사용해 클라이언트 연결 목록을 스레드 간에 공유한다. for 루프는 들어오는 연결을 수락하고 각각에 대해 새 스레드를 생성하여 Arc의 클론을 handle_client 함수로 전달한다.</tcpstream></p>
+<p>이 코드는 localhost 8080 포트에 TCP 리스너를 설정한다. Arc&lt;Mutex&lt;Vec&lt;TcpStream&gt;&gt;&gt;을 사용해 클라이언트 연결 목록을 스레드 간에 공유한다. for 루프는 들어오는 연결을 수락하고 각각에 대해 새 스레드를 생성하여 Arc의 클론을 handle_client 함수로 전달한다.</p>
 <p>다음은 handle_client 함수 구현이다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -7280,7 +7280,7 @@ mock!
 // No warning
 
 <span class="boring">}</span></code></pre>
-<p>스타일 관련 또 하나의 린트는 함수 매개변수에 &amp;Vec<t> 대신 &amp;[T]를 쓰라는 제안이다:</t></p>
+<p>스타일 관련 또 하나의 린트는 함수 매개변수에 &amp;Vec&lt;T&gt; 대신 &amp;[T]를 쓰라는 제안이다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>fn process(v: &amp;Vec&lt;i32&gt;) {
@@ -8579,7 +8579,7 @@ impl&lt;T: Display&gt; ConvertTo&lt;String&gt; for T {
 }
 
 <span class="boring">}</span></code></pre>
-<p>ConvertTo<string>의 이 구현은 Display를 구현하는 타입에만 적용된다.</string></p>
+<p>ConvertTo&lt;String&gt;의 이 구현은 Display를 구현하는 타입에만 적용된다.</p>
 <p>고급 트레이트 활용은 종종 여러 개념의 조합을 포함한다. 예를 들어 연관 타입을 바운드와 함께 사용할 수 있다:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {

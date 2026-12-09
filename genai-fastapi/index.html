@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a0d22d2a.js";
+            window.path_to_searchindex_js = "../searchindex-4b713148.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-5c87700a.js"></script>
@@ -1015,7 +1015,7 @@ def get_current_user_messages(email, db = Depends(get_db)):
 <h5 id="자기회귀-예측"><a class="header" href="#자기회귀-예측">자기회귀 예측</a></h5>
 <p><a href="#autoregressive_prediction3">그림 3-10</a>에서 볼 수 있듯이, 미래의 예측이 과거 값에 기초하므로 트랜스포머는 자기회귀(Autoregressive, 즉 순차적) 모델이다.</p>
 <h5 id="그림-3-10-자기회귀-예측"><a class="header" href="#그림-3-10-자기회귀-예측">그림 3-10. 자기회귀 예측</a></h5>
-<p>모델은 입력 토큰을 받아 임베딩한 후 네트워크를 통과시켜 다음으로 가장 적절한 토큰을 예측한다. 이 과정은 <stop> 또는 문장 끝 <eos> 토큰이 생성될 때까지 반복된다.</eos></stop></p>
+<p>모델은 입력 토큰을 받아 임베딩한 후 네트워크를 통과시켜 다음으로 가장 적절한 토큰을 예측한다. 이 과정은 &lt;stop&gt; 또는 문장 끝 &lt;eos&gt; 토큰이 생성될 때까지 반복된다.</p>
 <p>그러나 모델이 다음 토큰을 생성하기 위해 메모리에 저장할 수 있는 토큰 수에는 한계가 있다. 이 토큰 한도를 모델의 *컨텍스트 윈도우(Context window)*라고 부르며 이는 생성형 AI 서비스를 위한 모델 선택 단계에서 고려해야 할 중요한 요소다.</p>
 <p>컨텍스트 윈도우 한계에 도달하면 모델은 가장 오래전에 사용된 토큰을 단순히 폐기한다. 이는 문서에서 가장 오래전에 언급된 문장이나 대화의 이전 메시지를 <em>잊어버릴</em> 수 있음을 의미한다.</p>
 <h5 id="참고-7"><a class="header" href="#참고-7">참고</a></h5>
@@ -10505,20 +10505,20 @@ http_app_func: [GET,POST,DELETE,HEAD,PATCH,PUT,OPTIONS] <br>http://localhost:707
 
 </code></pre>
 <p>http://localhost:7071/generate/text
-http://localhost:7071/<other-paths></other-paths></p>
+http://localhost:7071/&lt;other-paths&gt;</p>
 <pre><code>
 준비가 완료되면 FastAPI로 감싼 서버리스 함수를 Azure 클라우드에 배포할 수 있으며 다음 명령을 실행하면 된다.
 
 </code></pre>
-<p>$ func azure functionapp publish <functionappname></functionappname></p>
+<p>$ func azure functionapp publish &lt;FunctionAppName&gt;</p>
 <pre><code>
 publish 명령은 프로젝트 디렉터리의 프로젝트 파일들을 ZIP 배포 패키지 형태로 &lt;FunctionAppName&gt;에 게시한다.
 
 배포 후에는 배포된 URL에서 다양한 경로를 테스트할 수 있다.
 
 </code></pre>
-<p>http://<functionappname>.azurewebsites.net/generate/text
-http://<functionappname>.azurewebsites.net/<other-paths></other-paths></functionappname></functionappname></p>
+<p>http://&lt;FunctionAppName&gt;.azurewebsites.net/generate/text
+http://&lt;FunctionAppName&gt;.azurewebsites.net/&lt;other-paths&gt;</p>
 <pre><code>
 #### 경고
 
