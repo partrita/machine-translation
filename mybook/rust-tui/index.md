@@ -1,0 +1,22773 @@
+---
+title: "Rust 기반 TUI 개발 완벽 가이드"
+subtitle: "Ratatui 아키텍처, 위젯, 비동기 실전 앱 구축까지"
+author: "Taeyoon Kim"
+date: "2025-11-11"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    code-copy: true
+lang: ko
+---
+## 이 책을 읽는 방법
+
+이 책은 Ratatui 문서를 그대로 옮긴 reference가 아니라, 직접 만들면서 배우는 순서로 다시 엮은 학습서입니다. 처음부터 끝까지 읽는 책이 아니라, 2부의 튜토리얼을 따라 앱을 하나씩 완성해 가고, 필요할 때 부록을 사전처럼 꺼내 보는 구성을 의도했습니다.
+
+## 대상 독자
+
+- Rust의 소유권, 트레이트, `Result`를 어느 정도 다뤄 본 개발자
+- CLI 도구는 만들어 봤지만 화면이 있는 터미널 앱은 처음인 개발자
+- Ratatui로 사내 도구, 모니터링 대시보드, 파일 관리자 같은 실용 앱을 만들고 싶은 개발자
+
+터미널 제어 시퀀스나 ANSI 이스케이프를 몰라도 됩니다. 다만 `cargo run`이 무엇을 하는지, `Result`가 왜 필요한지는 알고 시작하는 편이 좋습니다. 그 부분이 낯설다면 이 책의 자매 편인 Rust 기초 문서를 먼저 훑어보시길 권합니다.
+
+## 학습 경로
+
+처음부터 순서대로 따라오는 경로를 기준으로 잡았습니다. 각 단계는 앞 단계의 코드를 그대로 이어받습니다.
+
+| 단계 | 장 | 만드는 것 | 익히는 것 | 예상 시간 |
+|------|-----|-----------|-----------|-----------|
+| 1 | 1부 워밍업 | 20줄짜리 정적 화면 | `ratatui::run`, `Frame`, `Block`, `Paragraph` | 20분 |
+| 2 | 2부 1장 Hello | 템플릿 프로젝트 해부 | 프로젝트 구조, 터미널 초기화·복원 | 40분 |
+| 3 | 2부 2장 카운터 | 키 입력으로 숫자를 바꾸는 앱 | 상태, 이벤트 루프, 렌더링 사이클 | 1시간 |
+| 4 | 2부 3장 견고한 카운터 | 패닉에도 터미널이 살아남는 앱 | 에러 처리, 패닉 훅, 모듈화 | 1시간 30분 |
+| 5 | 2부 4장 비동기 카운터 | Tokio 기반 액션 파이프라인 | `Action`, 채널, 비동기 이벤트 스트림 | 2시간 |
+| 6 | 2부 5장 JSON 에디터 | 여러 화면을 가진 실전 앱 | 모드 전환, 레이아웃 분할, 입력 처리 | 2시간 30분 |
+| 7 | 3부 심화 1~2 | 파일 탐색기, 실시간 로그 뷰어 | 상태 저장 위젯, 파일 시스템, 백프레셔 | 3시간 |
+| 8 | 3부 심화 3~5 | 할 일 보드, 테스트, 성능 측정 | 영속화, `TestBackend`, 프레임 예산 | 3시간 |
+
+하루에 한 단계씩 잡으면 일주일, 주말에 몰아서 하면 이틀 정도입니다. 4장(비동기)에서 막히면 3장까지의 코드만으로도 충분히 쓸 만한 앱이 나오니, 거기서 멈추고 3부로 건너뛰어도 됩니다.
+
+## 이 책의 구성
+
+본문은 두 부분입니다. 1부는 설치와 워밍업, 2부는 난이도 순으로 이어지는 네 개의 앱, 3부는 앞의 앱들에서 다루지 않은 실전 주제를 각각 독립된 예제로 풀어냅니다.
+
+부록은 본문을 읽다가 필요할 때 찾아보는 참조 자료입니다.
+
+- 부록 A. 핵심 개념 레퍼런스 — 렌더링 파이프라인, `Buffer`, `Widget` 트레이트, 레이아웃 제약, Elm/Flux 아키텍처, `no_std`
+- 부록 B. 위젯 및 스타일 레퍼런스 — 내장 위젯 13종의 전체 예제와 스타일 API
+- 부록 C. 실전 레시피 — 패닉 훅, 로깅, CLI 인자, 외부 에디터 호출, 마이그레이션
+- 부록 D. 프로덕션 템플릿 해설 — 컴포넌트 기반 템플릿의 전체 구조
+- 부록 E. 생태계와 쇼케이스 — 서드파티 위젯, 실제 앱 사례
+- 부록 F. 릴리스 하이라이트와 FAQ — 버전별 변경 사항, 자주 묻는 질문
+
+개념을 먼저 알아야 코드가 읽히는 편이라면 2부 2장을 마친 뒤 부록 A의 앞부분(렌더링 파이프라인, `Widget` 트레이트)만 곁들여 읽는 방법도 좋습니다. 반대로 "일단 돌아가는 걸 보고 싶다"면 부록은 나중으로 미루십시오.
+
+## 읽는 법
+
+버전. 이 책의 코드는 Ratatui 0.30.2, Crossterm 0.29, Rust 1.88 이상을 기준으로 합니다. 예제마다 `Cargo.toml`을 제시하니 그대로 맞춰 주세요. 버전이 어긋나면 컴파일 오류보다 먼저 "타입을 찾을 수 없음"이 뜨는 경우가 많습니다.
+
+의존성 추가. 본문에서는 `cargo add`를 씁니다. `cargo add`는 `Cargo.toml`에 현재 크레이트의 최신 호환 버전을 적어 주므로, 손으로 버전을 적는 것보다 실수가 적습니다.
+
+코드 블록. `// -- snip --`은 "앞에서 이미 작성한 부분은 그대로 두라"는 표시입니다. 코드 블록 전체를 지우고 새로 붙여 넣지 말고, 달라진 부분만 반영하세요. 그래야 각 단계에서 무엇이 바뀌었는지 몸에 남습니다.
+
+스스로 해보기. 각 장 끝에는 응용 과제가 있습니다. 정답은 없고, 다음 장에서 다시 쓰이는 개념을 미리 손으로 익히도록 고른 문제입니다. 최소한 한 문제는 직접 풀어 보시길 권합니다. 읽기만 해서는 키 입력과 상태가 어떻게 맞물리는지 감이 오지 않습니다.
+
+막혔을 때. 컴파일이 안 되면 ① `Cargo.toml`의 버전, ② `use` 목록, ③ 터미널이 깨졌을 때는 `reset` 명령 순으로 확인하세요. 세 번째는 앱이 패닉으로 죽으면서 터미널 상태를 되돌리지 못한 경우이고, 3장에서 이 문제를 근본적으로 해결합니다.
+
+# 1부. 시작하기: 설치와 첫 화면
+
+## Ratatui 소개
+
+터미널 사용자 인터페이스(TUI, Terminal User Interface)는 CLI의 기동성과 GUI의 직관적인 상호작용을 동시에 제공할 수 있는 가장 강력한 인터페이스 방식 중 하나입니다. Ratatui는 Rust 생태계에서 가장 널리 사용되는 터미널 UI 라이브러리로, 이전 `tui-rs`의 공식 계승 프로젝트입니다.
+
+**[참고]**
+>
+> ### 핵심 설계 철학: Immediate Mode (즉시 모드 렌더링)
+>
+> Ratatui는 웹의 DOM과 같은 무거운 가상 노드 트리를 유지하지 않습니다. 매 프레임마다 현재 애플리케이션 상태(State)를 바탕으로 화면 버퍼(Buffer)에 셀을 '즉시' 그려 넣고, 이전 프레임과의 더블 버퍼링(Double Buffering) 차분(Diff)만 계산해 터미널 ANSI 이스케이프 시퀀스로 전송합니다. 이를 통해 극도로 빠르고 메모리 누수가 없는 TUI를 구성할 수 있습니다.
+>
+
+## 설치 가이드 및 컴파일 기능 플래그
+
+Ratatui는 사용 환경에 따라 다양한 터미널 백엔드(`crossterm`, `termion`, `termwiz`)와 직렬화 라이브러리(`serde`) 등을 선택할 수 있는 컴파일 피처 플래그를 제공합니다.
+
+Ratatui 0.30.2는 Rust 1.88 이상을 필요로 합니다. [`rustup`](https://rustup.rs/)을 통해 최신 안정화(stable) 버전의 Rust 툴체인을 설치한 뒤, 카고(Cargo) 프로젝트에 Ratatui와 기본 백엔드인 Crossterm을 추가합니다:
+
+```bash
+cargo add ratatui crossterm
+```
+
+이 명령어를 실행하면 `Cargo.toml`에 두 의존성이 추가됩니다:
+
+```toml
+[dependencies]
+crossterm = "0.29"
+ratatui = "0.30.2"
+```
+
+Ratatui 0.30.2는 기본적으로 Crossterm 0.29를 사용하므로 두 버전이 일치합니다. 애플리케이션에서 직접 선언하는 Crossterm 의존성은 항상 Ratatui가 선택하는 메이저 버전과 동일하게 유지해야 합니다. 카고는 호환되지 않는 두 Crossterm 버전을 하나의 애플리케이션으로 함께 컴파일할 수 있지만, 각각의 이벤트 타입과 터미널 상태가 분리되어 버립니다. 이전 버전을 선택해야 한다면 먼저 [Crossterm 버전 호환성](#crossterm-version-compatibility)을 확인하세요.
+
+기본적으로 `ratatui`는 `crossterm` 기능을 활성화하지만, 기본 기능을 비활성화하고 알맞은 기능 플래그를 켬으로써 `termion`, `termwiz`, `termina`를 대안으로 사용할 수도 있습니다. 자세한 내용은 백엔드(Backend) 섹션을 참조하세요.
+
+**[참고]**
+>
+> Ratatui는 [`ratatui::crossterm`]처럼 선택한 백엔드 크레이트를 재내보내기(re-export)합니다. 이를 통해 라이브러리 코드는 Ratatui가 사용하는 백엔드 버전을 정확히 참조할 수 있습니다. 반면 일반 애플리케이션에서는 직접 백엔드 의존성을 추가하고 [`crossterm::event`]처럼 직접 임포트하는 것이 소스 코드를 더 명확하게 만들고, 백엔드 전용 기능 플래그를 직접 선택할 수 있어 권장됩니다.
+>
+
+Termion을 사용하는 경우:
+
+```bash
+cargo add ratatui --no-default-features --features termion
+cargo add termion
+```
+
+또는 `Cargo.toml`에 직접 명시합니다:
+
+```toml
+[dependencies]
+ratatui = { version = "0.30.2", default-features = false, features = ["termion"] }
+termion = "4"
+```
+
+Termwiz를 사용하는 경우:
+
+```bash
+cargo add ratatui --no-default-features --features termwiz
+cargo add termwiz
+```
+
+또는 `Cargo.toml`에 직접 명시합니다:
+
+```toml
+[dependencies]
+ratatui = { version = "0.30.2", default-features = false, features = ["termwiz"] }
+termwiz = "0.23"
+```
+
+Termina를 사용하는 경우:
+
+```bash
+cargo add ratatui --no-default-features --features termina
+cargo add termina
+```
+
+또는 `Cargo.toml`에 직접 명시합니다:
+
+```toml
+[dependencies]
+ratatui = { version = "0.30.2", default-features = false, features = ["termina"] }
+termina = "0.3"
+```
+
+기능 플래그(Feature flags)를 활용하면 터미널 백엔드를 선택하고, 외부 라이브러리 연동 기능을 켜며, 애플리케이션에서 사용하지 않는 불필요한 코드의 컴파일을 방지할 수 있습니다. 이 페이지에서는 Ratatui 0.30.2에서 제공하는 플래그들을 설명합니다. 어떤 기능이 다른 기능을 함께 활성화하는지는 docs.rs 기능 의존성 그래프(feature graph)에서 확인할 수 있습니다. 다른 릴리스 버전을 사용하는 경우 Ratatui 소스 코드의 기능 정의(feature definitions)를 참조하세요.
+
+기본 활성화 기능
+
+추가 옵션 없이 `ratatui` 의존성을 기본 추가하면 다음 기능들이 자동으로 활성화됩니다:
+
+| 기능 플래그(Feature) | 활성화되는 내용 |
+| ----------------- | --------------------------------------------------------------- |
+| `all-widgets`     | 의존성 제약을 받는 모든 위젯 (현재는 `widget-calendar`만 해당) |
+| `crossterm`       | Crossterm 0.29 기반 Crossterm 백엔드 |
+| `layout-cache`    | 반복적인 레이아웃 계산을 캐싱하기 위한 레이아웃 캐시 |
+| `macros`          | 스팬(span), 라인(line), 텍스트(text), 행(row), 레이아웃 생성을 위한 매크로(Macros) |
+| `underline-color` | 지원 백엔드 및 플랫폼에서 [`Style::underline_color`] 지원 |
+
+기본 기능을 추가하는 대신 완전히 대체하려면 `default-features = false`를 지정합니다. 기능 플래그는 덧셈 방식(additive)으로 동작하므로, 기본값을 비활성화하면 필요한 모든 기능을 명시적으로 활성화해야 합니다.
+
+## 백엔드 선택
+
+대부분의 경우 기본 제공되는 `crossterm` 백엔드가 가장 적합한 선택입니다. 자세한 내용은 [백엔드 선택](#appendix-concepts) 문서를 참조하세요. 필요에 따라 termion, termwiz, termina로 변경할 수도 있습니다.
+
+| 기능 플래그(Feature) | 기본 활성화 | 선택되는 터미널 백엔드 |
+| ---------------- | ------- | ----------------------------------------------------- |
+| `crossterm`      | Yes     | Crossterm 및 [`CrosstermBackend`] |
+| `crossterm_0_28` | No      | Crossterm 0.28 지원 (아래 버전 주의사항 참조) |
+| `crossterm_0_29` | No      | Crossterm 0.29 지원 (`crossterm`에 의해서도 선택됨) |
+| `termina`        | No      | Termina 및 [`TerminaBackend`] |
+| `termion`        | No      | Termion 및 비-Windows 대상 [`TermionBackend`] |
+| `termwiz`        | No      | Termwiz 및 [`TermwizBackend`] |
+
+Ratatui는 각 기능 플래그가 선택한 백엔드 크레이트를 재내보내기합니다. 이를 통해 라이브러리는 Ratatui가 사용하는 백엔드 버전을 일관되게 참조할 수 있습니다. 일반 애플리케이션의 경우 백엔드를 직접 의존성으로 추가하고 `crossterm::event`처럼 직접 임포트하는 것이 좋습니다. 이렇게 하면 각 타입의 출처가 명확해지고, 애플리케이션 수준에서 백엔드 고유의 기능을 직접 선택할 수 있습니다.
+
+```bash
+// 기본값인 crossterm 사용
+cargo add ratatui crossterm
+
+// termion 사용 시: 기본 crossterm 기능을 해제하고 termion 기능 활성화
+cargo add ratatui --no-default-features --features=termion
+cargo add termion
+
+// termwiz 사용 시: 기본 crossterm 기능을 해제하고 termwiz 기능 활성화
+cargo add ratatui --no-default-features --features=termwiz
+cargo add termwiz
+
+// termina 사용 시: 기본 crossterm 기능을 해제하고 termina 기능 활성화
+cargo add ratatui --no-default-features --features=termina
+cargo add termina
+```
+
+### Crossterm 버전 호환성
+
+Ratatui 0.30.2의 기본 `crossterm` 기능은 Crossterm 0.29를 선택하므로, 대다수의 애플리케이션은 다음과 같이 추가하면 됩니다:
+
+```bash
+cargo add ratatui crossterm
+```
+
+버전별 특정 기능 플래그는 분리된 [`ratatui-crossterm`] 패키지에 속합니다. 메인 `ratatui` 패키지가 이 플래그들을 전달(forward)하지만, 메인 패키지에서 `crossterm_0_28`을 활성화하면 `ratatui-crossterm`의 기본 기능인 Crossterm 0.29도 함께 활성화됩니다. 결국 두 버전이 모두 컴파일되며, 활성화된 버전 중 더 최신 버전이 우선권을 갖게 되어 백엔드는 0.29를 사용하게 됩니다.
+
+반드시 Crossterm 0.28을 사용해야 하는 애플리케이션은 `ratatui-crossterm`에서 직접 버전을 선택해야 합니다:
+
+```toml
+[dependencies]
+crossterm = "0.28"
+ratatui = { version = "0.30.2", default-features = false }
+ratatui-crossterm = { version = "0.1.2", default-features = false, features = ["crossterm_0_28"] }
+```
+
+이렇게 구성하면 메인 패키지가 다시 내보내는 백엔드 및 설정 헬퍼 대신 `ratatui_crossterm::CrosstermBackend`를 통해 백엔드를 사용하게 됩니다. 애플리케이션에 필요한 다른 Ratatui 기능들도 명시적으로 활성화해 주어야 합니다.
+
+두 버전별 기능 플래그를 동시에 활성화하지 마십시오. 둘 다 활성화되면 백엔드는 더 최신 버전을 사용합니다. 이전 버전을 직접 의존성에 추가한 상태라면 서로 다른 두 개의 Crossterm 타입과 터미널 상태 복사본이 생겨나 충돌이 발생합니다.
+
+카고가 어떤 버전을 해석(resolve)했는지 확인하려면 `cargo tree -p crossterm`을 실행하세요. 버전 불일치로 인해 발생하는 컴파일 오류, 이벤트 누락, 터미널 복원 실패 문제 등은 백엔드 호환성 가이드(backend compatibility guide)에 자세히 설명되어 있습니다.
+
+코어 및 서드파티 연동 기능
+
+별도 설명이 없는 한, 이 기능들은 선택된 백엔드와 무관하게 독립적으로 동작합니다:
+
+| 기능 플래그(Feature) | 기본 활성화 | 활성화되는 구성요소 |
+| ------------------- | ------- | ---------------------------------------------------------- |
+| `std`               | Yes[^1] | 표준 라이브러리 지원 |
+| `serde`             | No      | 스타일 및 색상 타입의 직렬화(Serialization) 지원 |
+| `layout-cache`      | Yes     | [`Layout::init_cache`]로 설정 가능한 LRU 캐시 |
+| `macros`            | Yes     | 스팬, 라인, 텍스트, 행, 레이아웃 생성을 위한 매크로(Macros) |
+| `palette`           | No      | [`palette`] 색상에서 Ratatui의 [`Color`]로의 변환 지원 |
+| `portable-atomic`   | No      | 네이티브 원자적 연산을 지원하지 않는 타깃을 위한 [`portable-atomic`] |
+| `scrolling-regions` | No      | [`Terminal::insert_before`]에서 사용하는 스크롤 영역 지원 |
+| `underline-color`   | Yes     | 지원 터미널에서의 [`Style::underline_color`] |
+
+[^1]: 기본 백엔드인 `crossterm`을 포함하여 각 백엔드 기능 플래그가 `std`를 활성화합니다.
+
+`scrolling-regions`는 인라인 뷰포트 위에 콘텐츠를 추가할 때 [`Terminal::insert_before`]의 화면 깜빡임을 줄여줍니다. `underline-color`는 Crossterm, Termina, Termwiz에서 동작하며 Windows 7에서는 지원되지 않습니다.
+
+기본 설정을 유지하면서 추가 기능을 활성화하려면 다음과 같이 실행합니다:
+
+```bash
+cargo add ratatui --features serde
+```
+
+Ratatui는 `no_std` 빌드를 지원합니다. 기본 기능을 비활성화하고 백엔드를 선택하지 않으면 `std`를 비활성화 상태로 둘 수 있습니다. 대부분의 터미널 애플리케이션은 `std`가 필요하므로, 이 구성은 주로 라이브러리나 커스텀 통합 환경에서 유용합니다.
+
+## 위젯별 기능 플래그
+
+추가 의존성을 도입하는 위젯은 개별 기능 플래그를 가집니다. `all-widgets`는 이들을 모두 활성화합니다. Ratatui 0.30.2에서는 캘린더가 유일한 위젯입니다:
+
+| 기능 플래그(Feature) | 기본 활성화 | 활성화되는 구성요소 |
+| ----------------- | ------- | -------------------------------------------------- |
+| `all-widgets`     | Yes     | 외부 의존성이 필요한 모든 위젯 |
+| `widget-calendar` | Yes[^2] | 캘린더 위젯(calendar widget) 및 `time` 크레이트 의존성 |
+
+[^2]: `all-widgets`를 통해 활성화됩니다.
+
+**[참고]**
+>
+> `all-widgets`는 기본적으로 활성화되어 있습니다. 다른 기본 기능 없이 캘린더 위젯만 단독으로 사용하려면 기본 기능을 비활성화한 뒤 `widget-calendar`를 직접 활성화하세요.
+>
+
+```bash
+cargo add ratatui --no-default-features --features=all-widgets
+```
+
+```bash
+cargo add ratatui --no-default-features --features=widget-calendar
+```
+
+## 불안정(Unstable) 기능 플래그
+
+불안정 기능 플래그는 향후 릴리스에서 변경될 수 있는 실험적 API를 제공합니다. 모든 불안정 기능을 묶어놓은 `unstable` 플래그를 활성화하기보다, 실제로 필요한 API만 제공하는 가장 좁은 범위의 플래그를 활성화하는 것이 좋습니다.
+
+| 기능 플래그(Feature) | 활성화되는 내용 |
+| ----------------------------- | ----------------------------------------------------------- |
+| `unstable`                    | 모든 불안정 기능 |
+| `unstable-backend-writer`     | 백엔드 [`writer()`] 및 [`writer_mut()`] 접근자 |
+| `unstable-rendered-line-info` | [`Paragraph::line_count()`] 및 [`Paragraph::line_width()`] |
+| `unstable-widget-ref`         | [`WidgetRef`] 및 [`StatefulWidgetRef`] 트레이트 |
+
+예를 들어 렌더링된 라인 정보 관련 API만 활성화하려면 다음과 같이 지정합니다:
+
+```bash
+cargo add ratatui --features unstable-rendered-line-info
+```
+
+**[팁]**
+>
+> ### 💡 백엔드 선택 권장 사항
+>
+> - Crossterm (기본 권장): Windows, macOS, Linux 크로스 플랫폼을 완벽 지원하며 가장 활발히 유지보수됩니다.
+> - Termion: Unix 전용으로 극단적인 미니멀리즘과 성능을 추구할 때 사용합니다.
+> - Termwiz: WezTerm 터미널의 에뮬레이터 코어를 사용하는 고급 백엔드입니다.
+>
+
+## 워밍업: 20줄로 첫 화면 띄우기
+
+설치가 끝났으니 바로 화면부터 띄워 봅니다. 이 절의 목표는 예쁜 앱이 아니라, "상태를 그리고, 키를 읽고, 다시 그린다"는 Ratatui의 기본 순환을 손에 익히는 것입니다.
+
+설치가 끝났으니 바로 화면부터 띄워 봅니다. 이 절의 목표는 예쁜 앱이
+### 프로젝트 만들기
+
+```bash
+cargo new hello-ratatui
+cd hello-ratatui
+cargo add ratatui crossterm
+```
+
+### `src/main.rs`
+
+```rust
+use std::io;
+
+use crossterm::event::{self, KeyCode};
+use ratatui::{
+    layout::Alignment,
+    style::{Color, Style},
+    widgets::{Block, Paragraph},
+    DefaultTerminal, Frame,
+};
+
+fn main() -> io::Result<()> {
+    ratatui::run(|terminal| run(terminal))
+}
+
+fn run(terminal: &mut DefaultTerminal) -> io::Result<()> {
+    loop {
+        terminal.draw(draw)?;
+        if let Some(key) = event::read()?.as_key_press_event() {
+            if key.code == KeyCode::Char('q') {
+                return Ok(());
+            }
+        }
+    }
+}
+
+fn draw(frame: &mut Frame) {
+    let block = Block::bordered()
+        .title(" 첫 화면 ")
+        .border_style(Style::new().fg(Color::Cyan));
+    let text = Paragraph::new("q를 누르면 종료합니다.")
+        .block(block)
+        .alignment(Alignment::Center);
+    frame.render_widget(text, frame.area());
+}
+```
+
+```bash
+cargo run
+```
+
+화면이 지워지고 청록색 테두리 상자가 뜨면 성공입니다. `q`를 누르면 원래 셸로 돌아옵니다. 돌아오지 않고 프롬프트가 깨졌다면 터미널에 `reset`을 입력하세요. 원인은 뒤에서 다룹니다.
+
+코드에서 눈여겨볼 세 가지
+
+`ratatui::run`이 터미널을 책임진다. 이 함수가 진입 시 대체 화면(alternate screen)으로 전환하고, 원시 모드(raw mode)를 켜고, 클로저가 끝나면(에러로 끝나더라도) 원래 상태로 복원합니다. 그래서 `main`에는 초기화 코드가 한 줄도 없습니다. 예전 예제에서 보던 `enable_raw_mode`, `execute!(stdout, EnterAlternateScreen)` 조합은 이제 직접 쓸 일이 거의 없습니다.
+
+`terminal.draw`는 한 프레임을 통째로 그린다. 클로저 안에서 위젯을 버퍼에 배치하면, 클로저가 끝나는 순간 Ratatui가 이전 프레임과의 차이만 계산해 터미널로 보냅니다. DOM을 유지하지 않고 매번 처음부터 그리는 방식이라 즉시 모드(immediate mode) 렌더링이라고 부릅니다. 자세한 내부 동작은 [부록 A의 렌더링 파이프라인](#appendix-concepts)에서 다룹니다.
+
+`frame.area()`가 캔버스다. 화면 전체를 나타내는 `Rect`이고, 여기에 위젯을 그립니다. 창 크기를 바꾸면 다음 `draw` 호출에서 `area`가 달라지므로, 좌표를 상수로 박아 두면 안 됩니다.
+
+### 조금씩 바꿔 보기
+
+세 가지를 직접 고쳐 보세요. 1분이면 끝나고, 다음 장에서 이 감각이 크게 도움이 됩니다.
+
+1. 테두리를 둥글게: `Block::bordered().border_type(BorderType::Rounded)` (`ratatui::widgets::BorderType` 임포트)
+2. 문구를 화면 아래쪽으로: `Alignment::Center` 대신 `Alignment::Left`로 바꾸고, `frame.area()`의 아래쪽 절반만 넘겨 보기
+3. 종료 키를 `q`와 `Esc` 둘 다로: `key.code == KeyCode::Char('q') || key.code == KeyCode::Esc`
+
+2번은 `Layout`이 필요한데, 다음과 같이 쓰면 됩니다.
+
+```rust
+use ratatui::layout::{Constraint, Layout};
+
+let [top, bottom] = Layout::vertical([Constraint::Fill(1); 2]).areas(frame.area());
+frame.render_widget(Paragraph::new("위쪽"), top);
+frame.render_widget(Paragraph::new("아래쪽"), bottom);
+```
+
+`Constraint::Fill(1)`은 "남는 공간을 같은 비율로 나눠 가져라"는 뜻입니다. `[Constraint::Fill(1); 2]`는 같은 제약을 두 개 만드는 배열 문법입니다. 레이아웃 제약의 전체 목록은 부록 A에 정리해 두었습니다.
+
+다음 단계
+
+지금 만든 앱은 상태가 없습니다. 화면에 늘 같은 글자만 나오죠. 다음 장에서는 템플릿으로 만든 프로젝트를 뜯어보면서, 상태를 보관하는 구조체와 이벤트 루프를 분리하는 방법을 배웁니다. 그 구조가 이 책의 모든 예제에 반복해서 등장합니다.
+
+# 2부. 만들어보며 배우기
+
+## 학습 순서
+
+이 부의 다섯 장은 앞 장의 코드를 이어받아 조금씩 키워 갑니다. 각 장이 끝날 때마다 실행되는 앱이 하나씩 남으므로, 중간에 멈춰도 손에 남는 것이 있습니다.
+
+| 장 | 앱 | 이 장에서 늘어나는 것 |
+|----|-----|----------------------|
+| 1장 | Hello Ratatui | 프로젝트 구조, 터미널 초기화와 복원, 첫 위젯 |
+| 2장 | 카운터 | 앱 상태, 이벤트 루프, 키 입력, 렌더링 사이클 |
+| 3장 | 견고한 카운터 | 에러 처리, 패닉 훅, 터미널 복구, 모듈 분리 |
+| 4장 | 비동기 카운터 | `Action` 패턴, Tokio 채널, 비동기 이벤트 스트림 |
+| 5장 | JSON 에디터 | 다중 화면, 레이아웃 분할, 텍스트 입력 |
+
+1장은 공식 템플릿을 생성해서 뜯어보는 방식입니다. 코드를 한 줄씩 타이핑하기보다, 이미 만들어진 프로젝트가 왜 그렇게 생겼는지 이해하는 데 초점을 둡니다.
+
+2장부터는 직접 작성합니다. 카운터 앱은 우스워 보이지만, 상태·이벤트·렌더링이 맞물리는 구조를 담고 있어서 이후 모든 예제가 이 뼈대를 재사용합니다.
+
+3장은 2장의 코드를 이어받아 "실제로 배포해도 되는 수준"으로 끌어올립니다. 패닉이 나도 터미널이 깨지지 않게 만드는 작업이라, 눈에 띄는 기능은 없지만 실무에서 가장 중요한 장입니다.
+
+4장은 같은 카운터를 비동기로 다시 만듭니다. 여기서 등장하는 `Action` 열거형과 이벤트 파이프라인은 뒤의 심화 예제와 프로덕션 템플릿에서 계속 나옵니다.
+
+5장은 여러 화면을 가진 앱입니다. 목록, 입력 팝업, 종료 확인을 오가면서 "화면 상태"라는 개념을 익힙니다.
+
+**[참고]**
+>
+> 바로 코드를 만지고 싶다면 [공식 예제 모음](https://github.com/ratatui/ratatui/tree/main/examples)을 클론해 실행해 보세요. 예제 하나를 실행해 보고 그 코드를 읽는 것이, 문서만 읽는 것보다 훨씬 빠릅니다.
+>
+> 터미널이 처음이라면 [How Terminals Work](https://how-terminals-work.vercel.app/)를 먼저 훑어보시길 권합니다. 커서 이동과 화면 버퍼가 어떻게 동작하는지 알면, 뒤에 나오는 `Buffer`와 즉시 모드 렌더링이 훨씬 쉽게 읽힙니다.
+>
+
+각 장 끝에는 스스로 해보기가 있습니다. 정답은 없고, 다음 장이나 심화 예제에서 다시 쓰이는 개념을 미리 손으로 익히도록 고른 문제입니다. 한 장에 최소 하나는 풀어 보세요.
+
+## 1. Hello Ratatui: 템플릿에서 시작하기
+
+**[참고]**
+>
+> 이 튜토리얼의 전체 코드는 다음 링크에서 확인하실 수 있습니다.  
+> <https://github.com/ratatui/ratatui-website/tree/main/code/tutorials/hello-ratatui>
+>
+
+이 튜토리얼에서는 Ratatui의 `hello-world` 템플릿을 사용하여 간단한 "Hello world" TUI를 만드는 과정을 살펴봅니다. 이 애플리케이션은 화면 왼쪽 상단에 텍스트를 표시하고 사용자가 키를 누를 때까지 대기한 후 터미널로 복귀합니다. 여기서의 목표는 앱을 직접 실행해 보고, 모든 Ratatui 애플리케이션에 공통으로 필요한 핵심 구성 요소들을 이해하는 것입니다.
+
+독자 여러분이 터미널에 대한 기본적인 이해가 있고 텍스트 에디터나 IDE를 갖추고 있다고 가정합니다. 선호하는 에디터가 없다면 rust-analyzer 확장이 설치된 VSCode를 추천합니다.
+
+### 사전 준비
+
+#### Rust 설치
+
+아직 Rust가 설치되어 있지 않다면 먼저 Rust를 설치하십시오. 자세한 내용은 공식 Rust Book의 설치(Installation) 섹션을 참조하세요. 일반적으로 Rust 버전 및 관련 도구를 관리하는 커맨드라인 도구인 `rustup`을 사용합니다. Ratatui 0.30.2는 Rust 1.88 이상 버전을 요구합니다. Rust 설치가 완료되면 다음 명령어를 실행하여 활성화된 컴파일러 버전을 확인합니다.
+
+```shell
+rustc --version
+```
+
+다음과 유사한 출력이 표시되어야 합니다 (정확한 버전, 날짜, 커밋 해시는 다를 수 있습니다).
+
+```text
+rustc 1.88.0 (6b00bc388 2025-06-23)
+```
+
+#### Cargo generate 설치
+
+Ratatui는 새 프로젝트를 빠르게 시작할 수 있는 몇 가지 템플릿(templates)을 제공합니다. Cargo generate를 사용하면 이러한 템플릿으로부터 Rust 프로젝트를 손쉽게 생성할 수 있습니다. 여기서는 `hello-world` 템플릿을 사용하겠습니다.
+
+다음 명령어로 `cargo-generate`를 설치합니다. 다른 설치 방법은 설치 가이드(installation instructions)를 참고하세요.
+
+```bash
+cargo install --locked cargo-generate
+```
+
+### 새 프로젝트 생성
+
+프로젝트를 생성해 보겠습니다. 터미널에서 프로젝트를 보관할 디렉토리로 이동한 후 다음 명령어를 실행합니다. 두 번째 인수는 사용할 `hello-world` 템플릿을 지정합니다. 기타 옵션에 대한 설명은 Hello World Template README를 참조하세요.
+
+```bash
+cargo generate ratatui/templates hello-world
+```
+
+**[참고]**
+>
+> 예제 코드는 MIT 라이선스에 따라 제공됩니다.
+>
+
+프로젝트 이름을 묻는 프롬프트가 나타나면 `hello-ratatui`를 입력합니다. Cargo Generate는 프로젝트에 대한 간단한 설명도 요청합니다.
+
+```bash
+$ cargo generate ratatui/templates hello-world
+⚠️   Favorite `ratatui/templates` not found in config, using it as a git repository: https://github.com/ratatui/templates.git
+🤷   Project Name: hello-ratatui
+🔧   Destination: /path/to/projects/hello-ratatui ...
+🔧   project-name: hello-ratatui ...
+🔧   Generating template ...
+🤷   Short description of the project: A Ratatui Hello World app
+🔧   Moving generated files into: `/path/to/projects/hello-ratatui`...
+🔧   Initializing a fresh Git repository
+✨   Done! New project created /path/to/projects/hello-ratatui
+```
+
+#### 프로젝트 구조 살펴보기
+
+명령어를 실행하면 기본적인 바이너리 애플리케이션이 포함된 새 `hello-ratatui` 디렉토리가 생성됩니다. 최상위 파일 구조는 다음과 같습니다.
+
+```bash
+hello-ratatui/
+├── src/
+│  └── main.rs
+├── Cargo.toml
+├── LICENSE
+└── README.md
+```
+
+생성된 [`Cargo.toml`]에는 애플리케이션에서 사용하는 의존성들이 포함되어 있습니다. Ratatui는 인터페이스를 그리고, Crossterm은 터미널과 통신하며, [`color-eyre`]는 오류를 보고하는 데 사용됩니다.
+
+```toml
+[package]
+name = "hello-ratatui"
+version = "0.1.0"
+description = "A Ratatui Hello World app"
+authors = ["Josh McKinney <joshka@users.noreply.github.com>"]
+license = "MIT"
+edition = "2024"
+rust-version = "1.88"
+
+[dependencies]
+color-eyre = "0.6.5"
+crossterm = "0.29.0"
+ratatui = "0.30.2"
+
+// 자세한 최적화 가이드라인: https://ratatui.rs/recipes/apps/release-your-app/#optimizations
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+```
+
+템플릿 생성 명령어를 통해 다음과 같은 기본 `main.rs`가 작성됩니다.
+
+```rust
+use ratatui::{DefaultTerminal, Frame};
+
+fn main() -> color_eyre::Result<()> {
+    color_eyre::install()?;
+    ratatui::run(app)?;
+    Ok(())
+}
+
+fn app(terminal: &mut DefaultTerminal) -> std::io::Result<()> {
+    loop {
+        terminal.draw(render)?;
+        if crossterm::event::read()?.is_key_press() {
+            break Ok(());
+        }
+    }
+}
+
+fn render(frame: &mut Frame) {
+    frame.render_widget("hello world", frame.area());
+}
+```
+
+**[팁]**
+>
+> 과거의 Ratatui 애플리케이션은 보통 로우 모드(raw mode) 전환과 대체 화면(alternate screen) 설정을 명시적으로 작성하곤 했습니다. Ratatui 0.28.1에서는 `ratatui::init()`과 `ratatui::restore()`가 추가되었으며, Ratatui 0.30.0에서는 애플리케이션 클로저의 실행 전후로 이러한 터미널 설정 및 복원을 자동으로 처리해 주는 [`ratatui::run()`]이 추가되었습니다. 단, 커스텀 백엔드나 출력 스트림을 다루는 경우에는 여전히 수동 설정 방식이 유용합니다.
+>
+
+#### 앱 실행하기
+
+프로젝트를 빌드하고 실행해 보겠습니다. 다음 명령어를 실행합니다.
+
+```bash
+cd hello-ratatui
+cargo run
+```
+
+빌드 출력이 나타난 후, `hello world` 메시지가 표시되는 TUI 애플리케이션이 실행됩니다.
+
+![Hello Ratatui](images/hello-ratatui.gif)
+
+아무 키나 누르면 앱이 종료되고 이전 터미널 상태로 깨끗하게 복귀합니다.
+
+아무 키나 누르면 앱이 종료되고 이전 터미널 상태로 깨끗하게 복귀합니다.
+
+### 다음 단계
+
+축하합니다! 이제 정상적으로 동작하는 Ratatui 애플리케이션을 완성했습니다. 이어지는 [동기식 카운터 앱(Counter App)](#tutorial-counter) 튜토리얼에서는 템플릿 없이 애플리케이션 상태, 명시적인 키 이벤트 처리, 렌더링 테스트를 직접 구현해 봅니다.
+
+### 스스로 해보기
+
+1. `draw` 함수에서 `Block` 없이 텍스트만 그려 보세요. `frame.area()` 전체가 캔버스라는 감각이 잡힙니다.
+2. 화면 중앙에 가로 40, 세로 5짜리 영역만 만들고, 그 안에만 글자를 그려 보세요. `Layout::horizontal`과 `Layout::vertical`을 조합하면 됩니다.
+3. 키를 누를 때마다 화면 어딘가에 눌린 키 이름이 바뀌도록 만들어 보세요. 상태를 하나 추가하고, `draw`가 그 상태를 읽게 하면 됩니다. 이것이 다음 장 카운터 앱의 축소판입니다.
+
+## 2. 동기식 카운터 앱: 상태와 이벤트
+
+앞선 Hello Ratatui 튜토리얼에서는 화면에 텍스트를 출력하고 사용자가 키를 누를 때까지 대기하는 간단한 TUI를 만들어 보았습니다. 이번 튜토리얼에서는 애플리케이션의 상태(State) 관리와 보다 복잡한 사용자 인터랙션을 다루는 방법을 알아봅니다. 사용자가 화면의 숫자를 증가시키거나 감소시킬 수 있는 카운터 애플리케이션을 구축하게 됩니다.
+
+완성된 애플리케이션의 모습은 다음과 같습니다.
+
+![기본 앱 데모](images/basic-app.png)
+
+애플리케이션은 [`Paragraph`] 위젯 안에 카운터 값을 렌더링합니다. 사용자가 좌우 화살표 키를 누르면 카운터 값이 1씩 증가하거나 감소합니다.
+
+이 장에서 다루는 전체 코드는 웹사이트 공식 GitHub 저장소에서 확인할 수 있습니다.
+
+<https://github.com/ratatui/ratatui-website/tree/main/code/tutorials/counter-app-basic>
+
+### 새 프로젝트 생성
+
+새로운 Rust 프로젝트를 생성하고 편집기로 엽니다.
+
+```shell
+cargo new ratatui-counter-app
+cd ratatui-counter-app
+$EDITOR .
+```
+
+Ratatui와 Crossterm 크레이트를 추가합니다 (Crossterm을 사용하는 이유는 백엔드(backends) 섹션을 참조하세요).
+
+```shell
+cargo add ratatui crossterm
+```
+
+이제 `Cargo.toml` 파일의 의존성 섹션에 다음 항목들이 추가됩니다.
+
+```toml
+[dependencies]
+ratatui = "0.30.2"
+crossterm = "0.29.0"
+```
+
+### 애플리케이션 설정
+
+#### 주요 모듈 임포트
+
+`main.rs`에 Ratatui와 crossterm에서 필요한 모듈들을 가져오는 코드를 추가합니다. 이 모듈들은 튜토리얼을 진행하면서 사용하게 됩니다. 튜토리얼에서는 코드의 간결함을 위해 와일드카드 임포트(`*`)나 묶음 임포트를 자주 사용하지만, 선호하는 코딩 스타일에 따라 명시적 임포트를 사용하셔도 좋습니다.
+
+```rust
+use std::io;
+
+use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
+use ratatui::{
+    buffer::Buffer,
+    layout::Rect,
+    style::Stylize,
+    symbols::border,
+    text::{Line, Text},
+    widgets::{Block, Paragraph, Widget},
+    DefaultTerminal, Frame,
+};
+```
+
+**[주의]**
+>
+> 일부 코드 편집기는 사용하지 않는 임포트를 자동으로 제거하기도 합니다. 따라서 타입을 찾을 수 없다는 등의 컴파일 에러가 발생하면 임포트가 제대로 유지되어 있는지 확인하세요. 특히 충돌을 방지하기 위해 `Stylize`와 같이 공통으로 존재하는 트레이트는 crossterm이 아닌 ratatui에서 임포트했는지 다시 한 번 점검하십시오.
+>
+
+#### 메인 함수
+
+대부분의 Ratatui 애플리케이션에서 공통적으로 발견되는 패턴은 다음과 같습니다.
+
+1. 터미널을 초기화합니다.
+2. 사용자가 애플리케이션을 종료할 때까지 루프 내에서 앱을 실행합니다.
+3. 터미널을 원래 상태로 복원합니다.
+
+`main` 함수는 `ratatui::run()`을 호출합니다. `ratatui::run()` 함수는 `ratatui::init`과 `ratatui::restore` 메서드를 호출하여 터미널 환경을 설정 및 복원하고, 그 사이에서 App(뒤에서 정의)을 생성 및 실행합니다. 또한 터미널이 완전히 복원된 후에 `App::run()`의 반환 결과를 상위로 전파(defer)하므로, 애플리케이션 종료 후 발생한 모든 `Error` 결과가 터미널 화면에 정상적으로 출력되도록 보장합니다.
+
+`main` 함수를 다음과 같이 작성합니다.
+
+```rust
+fn main() -> io::Result<()> {
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+```
+
+#### 애플리케이션 상태
+
+카운터 앱은 카운터 값과 애플리케이션의 종료 여부를 나타내는 플래그라는 아주 적은 양의 상태만 저장하면 됩니다. 카운터는 8비트 부호 없는 정수(`u8`)로, 종료 플래그는 단순한 `bool` 타입으로 지정할 수 있습니다. 상태나 모드가 여러 개인 애플리케이션의 경우에는 이 플래그 대신 열거형(enum)을 사용할 수도 있습니다.
+
+애플리케이션 상태를 표현할 `App` 구조체를 작성합니다.
+
+```rust
+#[derive(Debug, Default)]
+pub struct App {
+    counter: u8,
+    exit: bool,
+}
+```
+
+`App::default()`를 호출하면 `counter`는 0, `exit`는 `false`로 초기화된 `App` 인스턴스가 생성됩니다.
+
+#### 애플리케이션 메인 루프
+
+대부분의 앱은 사용자가 종료를 선택할 때까지 실행되는 메인 루프를 가지고 있습니다. 루프의 각 반복마다 `Terminal::draw()`를 호출하여 단일 프레임을 그리고, 이어서 앱의 상태를 업데이트합니다.
+
+애플리케이션의 메인 루프 역할을 수행할 `run` 메서드를 포함하는 `App`의 `impl` 블록을 작성합니다.
+
+```rust
+impl App {
+    
+    /// 사용자가 종료할 때까지 애플리케이션의 메인 루프를 실행합니다.
+    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
+        while !self.exit {
+            terminal.draw(|frame| self.draw(frame))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    fn draw(&self, frame: &mut Frame) {
+        frame.render_widget(self, frame.area());
+    }
+
+    /// 사용자 입력을 바탕으로 애플리케이션 상태를 업데이트합니다.
+    fn handle_events(&mut self) -> io::Result<()> {
+        match event::read()? {
+            // Windows에서는 crossterm이 키 릴리스 및 반복 이벤트도 발생시키므로
+            // 이벤트가 키 누름(Press) 이벤트인지 확인하는 것이 중요합니다.
+            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
+                self.handle_key_event(key_event)
+            }
+            _ => {}
+        };
+        Ok(())
+    }
+
+    // ANCHOR: handle_key_event fn
+    fn handle_key_event(&mut self, key_event: KeyEvent) {
+        match key_event.code {
+            KeyCode::Char('q') => self.exit(),
+            KeyCode::Left => self.decrement_counter(),
+            KeyCode::Right => self.increment_counter(),
+            _ => {}
+        }
+    }
+    // ANCHOR_END: handle_key_event fn
+
+    fn exit(&mut self) {
+        self.exit = true;
+    }
+
+    fn increment_counter(&mut self) {
+        self.counter += 1;
+    }
+
+    fn decrement_counter(&mut self) {
+        self.counter -= 1;
+    }
+}
+
+    fn draw(&self, frame: &mut Frame) {
+        todo!()
+    }
+
+    fn handle_events(&mut self) -> io::Result<()> {
+        todo!()
+    }
+}
+```
+
+### 애플리케이션 화면 표시
+
+#### 프레임 렌더링
+
+UI를 렌더링하기 위해 애플리케이션은 `Frame`을 인자로 받는 클로저와 함께 `Terminal::draw()`를 호출합니다. `Frame`에서 가장 중요한 메서드는 `Paragraph`, `List` 등과 같이 [`Widget` 트레이트](#appendix-concepts)를 구현한 모든 타입을 렌더링하는 `render_widget()`입니다. 렌더링 관련 코드를 한곳에 모아 체계적으로 관리하기 위해 `App` 구조체에 `Widget` 트레이트를 직접 구현하겠습니다. 이렇게 하면 `Terminal::draw`에 전달되는 클로저 안에서 앱 인스턴스를 전달하여 `Frame::render_widget()`을 바로 호출할 수 있습니다.
+
+먼저 새로운 `impl Widget for &App` 블록을 추가합니다. 렌더 함수는 상태를 전혀 변경하지 않으며, `draw` 호출 이후에도 앱 인스턴스를 계속 사용할 수 있어야 하므로 `App` 타입의 참조자(`&App`)에 트레이트를 구현합니다. 렌더 함수는 제목, 하단 안내 문구, 테두리를 가진 블록을 생성합니다. 그리고 블록 내부에는 애플리케이션의 상태(`App`의 counter 필드 값)를 표시하는 `Paragraph` 위젯을 렌더링합니다. 블록과 문단 위젯은 전달된 전체 영역을 차지하게 됩니다.
+
+```rust
+impl Widget for &App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let title = Line::from(" Counter App Tutorial ".bold());
+        let instructions = Line::from(vec![
+            " Decrement ".into(),
+            "<Left>".blue().bold(),
+            " Increment ".into(),
+            "<Right>".blue().bold(),
+            " Quit ".into(),
+            "<Q> ".blue().bold(),
+        ]);
+        let block = Block::bordered()
+            .title(title.centered())
+            .title_bottom(instructions.centered())
+            .border_set(border::THICK);
+
+        let counter_text = Text::from(vec![Line::from(vec![
+            "Value: ".into(),
+            self.counter.to_string().yellow(),
+        ])]);
+
+        Paragraph::new(counter_text)
+            .centered()
+            .block(block)
+            .render(area, buf);
+    }
+}
+```
+
+다음으로 앱을 위젯으로서 렌더링합니다.
+
+```rust
+impl App {
+    fn draw(&self, frame: &mut Frame) {
+        frame.render_widget(self, frame.area());
+    }
+}
+```
+
+**[참고]**
+>
+> `Terminal::draw()` 메서드에 전달되는 클로저는 전체 UI를 한 번에 렌더링해야 합니다. 애플리케이션의 메인 루프를 한 번 순회할 때마다 draw 메서드는 단 한 번만 호출해야 합니다. [자세한 내용은 FAQ를 참조하세요.](/faq/)
+>
+
+#### UI 출력 테스트
+
+`render`가 호출되었을 때 Ratatui가 위젯을 어떻게 화면에 표시하는지 테스트하기 위해, 단위 테스트에서 앱을 메모리 버퍼로 직접 렌더링해 볼 수 있습니다.
+
+`main.rs`에 다음 `tests` 모듈을 추가합니다.
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ratatui::style::Style;
+
+    #[test]
+    fn render() {
+        let app = App::default();
+        let mut buf = Buffer::empty(Rect::new(0, 0, 50, 4));
+
+        app.render(buf.area, &mut buf);
+
+        let mut expected = Buffer::with_lines(vec![
+            "┏━━━━━━━━━━━━━ Counter App Tutorial ━━━━━━━━━━━━━┓",
+            "┃                    Value: 0                    ┃",
+            "┃                                                ┃",
+            "┗━ Decrement <Left> Increment <Right> Quit <Q> ━━┛",
+        ]);
+        let title_style = Style::new().bold();
+        let counter_style = Style::new().yellow();
+        let key_style = Style::new().blue().bold();
+        expected.set_style(Rect::new(14, 0, 22, 1), title_style);
+        expected.set_style(Rect::new(28, 1, 1, 1), counter_style);
+        expected.set_style(Rect::new(13, 3, 6, 1), key_style);
+        expected.set_style(Rect::new(30, 3, 7, 1), key_style);
+        expected.set_style(Rect::new(43, 3, 4, 1), key_style);
+
+        assert_eq!(buf, expected);
+    }
+}
+```
+
+이 테스트를 실행하려면 터미널에서 다음 명령을 실행합니다.
+
+```bash
+cargo test
+```
+
+다음과 같은 결과가 출력되어야 합니다.
+
+```text
+running 1 test
+test tests::render ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### 인터랙션 처리
+
+애플리케이션은 표준 입력을 통해 사용자로부터 발생하는 이벤트를 수신해야 합니다. 이 예제 애플리케이션에서 다루어야 하는 이벤트는 키 이벤트뿐입니다. 지원되는 다른 이벤트들에 대한 정보는 Crossterm events module 문서를 참조하세요. 창 크기 변경(Resize), 포커스(Focus), 붙여넣기(Paste), 마우스(Mouse) 이벤트 등이 포함됩니다.
+
+보다 발전된 복잡한 애플리케이션에서는 운영체제 시스템, 네트워크 연결 또는 애플리케이션의 다른 백그라운드 작업으로부터 이벤트가 발생할 수도 있습니다.
+
+#### 이벤트 처리
+
+앞서 정의한 `handle_events` 메서드는 애플리케이션이 crossterm으로부터 전달되는 이벤트를 기다리고 처리하는 곳입니다.
+
+이전에 작성했던 `handle_events` 메서드를 다음과 같이 업데이트합니다.
+
+```rust
+impl App {
+    // -- snip --
+
+    /// 사용자 입력에 따라 애플리케이션의 상태를 업데이트합니다.
+    fn handle_events(&mut self) -> io::Result<()> {
+        match event::read()? {
+            // crossterm은 Windows 환경에서 키 뗌(Release) 및 반복(Repeat) 이벤트도
+            // 발생시키므로, 키 누름(Press) 이벤트인지 확인하는 것이 중요합니다.
+            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
+                self.handle_key_event(key_event)
+            }
+            _ => {}
+        };
+        Ok(())
+    }
+}
+```
+
+**[참고]**
+>
+> [`event::read`] 함수는 이벤트가 발생할 때까지 블로킹(대기)됩니다. 만약 애플리케이션이 UI 처리 외에 다른 백그라운드 작업도 수행해야 한다면, 애플리케이션 요구사항에 맞는 적절한 타임아웃을 지정하여 [`event::poll`]을 호출함으로써 대기 중인 이벤트가 있는지 주기적으로 확인해야 합니다. 이에 대한 자세한 내용은 이후 챕터에서 다룹니다.
+>
+
+#### 키보드 이벤트 처리
+
+이번 카운터 애플리케이션은 사용자가 누른 키에 따라 `App` 구조체의 필드 상태를 업데이트합니다. 키보드 이벤트에는 이 앱에서 중요하게 다루는 두 가지 필드가 있습니다.
+
+- `kind`: 이벤트가 키를 누른 시점에 해당하는 `KeyEventKind::Press`인지 확인하는 것이 중요합니다. 그렇지 않으면 애플리케이션이 키 누름(Press), 반복(Repeat), 뗌(Release) 이벤트가 중복 처리될 수 있기 때문입니다.
+- `code`: 구체적으로 어떤 키가 눌렸는지를 나타내는 `KeyCode`입니다.
+
+키 이벤트를 처리할 수 있도록 `App`에 `handle_key_event` 메서드를 추가합니다.
+
+```rust
+impl App {
+
+    // -- snip --
+
+    fn handle_key_event(&mut self, key_event: KeyEvent) {
+        match key_event.code {
+            KeyCode::Char('q') => self.exit(),
+            KeyCode::Left => self.decrement_counter(),
+            KeyCode::Right => self.increment_counter(),
+            _ => {}
+        }
+    }
+}
+```
+
+다음으로 애플리케이션의 상태 변경을 담당할 메서드들을 추가합니다. 상태 변경 로직을 match 문 내부에 직접 작성하기보다는 `App`의 메서드로 분리하여 정의하는 것이 좋습니다. 이렇게 하면 이벤트 처리와 무관하게 애플리케이션 동작만을 독립적으로 단위 테스트(unit test)하기가 훨씬 수월해집니다.
+
+```rust
+impl App {
+    // -- snip --
+
+    fn exit(&mut self) {
+        self.exit = true;
+    }
+
+    fn increment_counter(&mut self) {
+        self.counter += 1;
+    }
+
+    fn decrement_counter(&mut self) {
+        self.counter -= 1;
+    }
+}
+```
+
+**[주의]**
+>
+> 일반적으로 애플리케이션은 패닉(panic)이 발생하지 않도록 방어적으로 작성해야 하지만, 여기서는 다음 섹션에서 에러 핸들링 기법을 보여주기 위해 의도적으로 오버플로 버그를 남겨두었습니다. 실제 상용 앱에서는 이러한 패닉을 방지하기 위해 `saturating_sub`나 `saturating_add`를 사용하는 것이 좋습니다.
+>
+
+#### 키보드 이벤트 테스트하기
+
+이와 같이 키보드 이벤트 처리 로직을 별도의 함수로 분리해 두면 실제 터미널을 에뮬레이션하지 않고도 애플리케이션을 쉽게 테스트할 수 있습니다. 원하는 키보드 이벤트를 직접 넘겨주고, 그에 따라 애플리케이션 상태가 의도한 대로 바뀌는지 검증하는 테스트를 작성할 수 있습니다.
+
+`tests` 모듈에 `handle_key_event` 테스트를 추가합니다.
+
+```rust
+#[cfg(test)]
+mod tests {
+
+    // -- snip --
+
+    #[test]
+    fn handle_key_event() {
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Right.into());
+        assert_eq!(app.counter, 1);
+
+        app.handle_key_event(KeyCode::Left.into());
+        assert_eq!(app.counter, 0);
+
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Char('q').into());
+        assert!(app.exit);
+    }
+}
+```
+
+테스트를 실행합니다.
+
+```bash
+cargo test
+```
+
+다음과 같은 결과가 출력될 것입니다.
+
+```text
+running 2 tests
+test tests::handle_key_event ... ok
+test tests::render ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### 완성된 애플리케이션
+
+지금까지 작성한 코드를 모두 합치면 다음과 같은 파일 구성이 완성됩니다.
+
+```rust
+// ANCHOR: imports
+use std::io;
+
+use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
+use ratatui::{
+    buffer::Buffer,
+    layout::Rect,
+    style::Stylize,
+    symbols::border,
+    text::{Line, Text},
+    widgets::{Block, Paragraph, Widget},
+    DefaultTerminal, Frame,
+};
+// ANCHOR_END: imports
+
+fn main() -> io::Result<()> {
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+
+// ANCHOR: app
+#[derive(Debug, Default)]
+pub struct App {
+    counter: u8,
+    exit: bool,
+}
+// ANCHOR_END: app
+
+// ANCHOR: impl App
+impl App {
+    /// 사용자가 종료할 때까지 애플리케이션의 메인 루프를 실행합니다.
+    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
+        while !self.exit {
+            terminal.draw(|frame| self.draw(frame))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    fn draw(&self, frame: &mut Frame) {
+        frame.render_widget(self, frame.area());
+    }
+
+    /// 사용자 입력에 따라 애플리케이션의 상태를 업데이트합니다.
+    fn handle_events(&mut self) -> io::Result<()> {
+        match event::read()? {
+            // crossterm은 Windows 환경에서 키 뗌 및 반복 이벤트도 발생시키므로,
+            // 키 누름 이벤트인지 확인하는 것이 중요합니다.
+            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
+                self.handle_key_event(key_event)
+            }
+            _ => {}
+        };
+        Ok(())
+    }
+
+    // ANCHOR: handle_key_event fn
+    fn handle_key_event(&mut self, key_event: KeyEvent) {
+        match key_event.code {
+            KeyCode::Char('q') => self.exit(),
+            KeyCode::Left => self.decrement_counter(),
+            KeyCode::Right => self.increment_counter(),
+            _ => {}
+        }
+    }
+    // ANCHOR_END: handle_key_event fn
+
+    fn exit(&mut self) {
+        self.exit = true;
+    }
+
+    fn increment_counter(&mut self) {
+        self.counter += 1;
+    }
+
+    fn decrement_counter(&mut self) {
+        self.counter -= 1;
+    }
+}
+// ANCHOR_END: impl App
+
+// ANCHOR: impl Widget
+impl Widget for &App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let title = Line::from(" Counter App Tutorial ".bold());
+        let instructions = Line::from(vec![
+            " Decrement ".into(),
+            "<Left>".blue().bold(),
+            " Increment ".into(),
+            "<Right>".blue().bold(),
+            " Quit ".into(),
+            "<Q> ".blue().bold(),
+        ]);
+        let block = Block::bordered()
+            .title(title.centered())
+            .title_bottom(instructions.centered())
+            .border_set(border::THICK);
+
+        let counter_text = Text::from(vec![Line::from(vec![
+            "Value: ".into(),
+            self.counter.to_string().yellow(),
+        ])]);
+
+        Paragraph::new(counter_text)
+            .centered()
+            .block(block)
+            .render(area, buf);
+    }
+}
+// ANCHOR_END: impl Widget
+
+// ANCHOR: tests
+#[cfg(test)]
+mod tests {
+
+    // ANCHOR: render test
+    use super::*;
+    use ratatui::style::Style;
+
+    #[test]
+    fn render() {
+        let app = App::default();
+        let mut buf = Buffer::empty(Rect::new(0, 0, 50, 4));
+
+        app.render(buf.area, &mut buf);
+
+        let mut expected = Buffer::with_lines(vec![
+            "┏━━━━━━━━━━━━━ Counter App Tutorial ━━━━━━━━━━━━━┓",
+            "┃                    Value: 0                    ┃",
+            "┃                                                ┃",
+            "┗━ Decrement <Left> Increment <Right> Quit <Q> ━━┛",
+        ]);
+        let title_style = Style::new().bold();
+        let counter_style = Style::new().yellow();
+        let key_style = Style::new().blue().bold();
+        expected.set_style(Rect::new(14, 0, 22, 1), title_style);
+        expected.set_style(Rect::new(28, 1, 1, 1), counter_style);
+        expected.set_style(Rect::new(13, 3, 6, 1), key_style);
+        expected.set_style(Rect::new(30, 3, 7, 1), key_style);
+        expected.set_style(Rect::new(43, 3, 4, 1), key_style);
+
+        assert_eq!(buf, expected);
+    }
+    // ANCHOR_END: render test
+
+    // ANCHOR: handle_key_event test
+    #[test]
+    fn handle_key_event() {
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Right.into());
+        assert_eq!(app.counter, 1);
+
+        app.handle_key_event(KeyCode::Left.into());
+        assert_eq!(app.counter, 0);
+
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Char('q').into());
+        assert!(app.exit);
+    }
+    // ANCHOR_END: handle_key_event test
+}
+// ANCHOR_END: tests
+```
+
+#### 애플리케이션 실행하기
+
+모든 파일을 저장했는지 확인하고, 위에 기재된 imports 목록이 파일 맨 위에 온전히 유지되어 있는지 확인하세요(일부 에디터는 사용되지 않는 import 문을 자동으로 삭제하기도 합니다).
+
+이제 앱을 실행해 봅니다.
+
+```bash
+cargo run
+```
+
+다음과 같은 UI가 표시됩니다.
+
+![기본 앱 데모](images/basic-app.gif)
+
+왼쪽 및 오른쪽 방향키를 눌러 카운터 값을 조작해 보세요. Q를 누르면 종료됩니다.
+
+카운터 값이 0일 때 왼쪽 방향키를 누르면 어떻게 되는지 확인해 보세요.
+
+![basic-app demo](images/basic-app-error.png)
+
+macOS/Linux 콘솔에서는 `reset` 명령을 실행하여 깨진 화면 상태를 복구할 수 있습니다. Windows 환경의 경우 콘솔 창을 닫고 다시 열어야 할 수도 있습니다. 이 문제는 다음 섹션인 에러 핸들링(Error Handling)에서 올바르게 처리하는 방법을 배울 것입니다.
+
+### 요약 및 결론
+
+이 간단한 카운터 애플리케이션에 사용된 구조와 구성 요소를 이해함으로써, 이제 `ratatui`를 사용하여 더욱 정교하고 복잡한 터미널 기반 인터페이스를 구축할 준비를 마쳤습니다.
+
+### 스스로 해보기
+
+1. `counter`를 `u8`에서 `i32`로 바꾸고, 한 번에 1이 아니라 10씩 움직이게 해 보세요. 타입을 바꿀 때 컴파일러가 어디를 지적하는지 관찰하는 것이 목적입니다.
+2. `r` 키로 0으로 초기화하는 기능을 추가해 보세요. 상태를 바꾸는 경로가 하나 더 생기는데, 이때 `handle_key`와 `draw`가 어떻게 분리되어 있는지 확인해 보세요.
+3. 카운터 값 아래에 `Gauge` 위젯으로 0~255 범위의 진행률을 함께 표시해 보세요. `Gauge::default().ratio(...)`는 0.0~1.0을 받습니다. 위젯 여러 개를 세로로 쌓으려면 `Layout`이 필요합니다.
+4. `App`에 `history: Vec<i32>`를 두고, 최근 값 5개를 화면 아래에 나열해 보세요. 벡터가 길어질 때 어디서 잘라야 하는지 고민해 보시길 권합니다.
+
+## 3. 견고한 카운터 앱: 실패해도 살아남기
+
+### 에러 핸들링 및 터미널 복구
+
+**[참고] Source Code**
+>
+> 전체 소스 코드는 다음 저장소에서 확인할 수 있습니다:
+> <https://github.com/ratatui/ratatui-website/tree/main/code/tutorials/counter-app-error-handling>.
+>
+
+이전 섹션에서는 사용자가 왼쪽 및 오른쪽 방향키를 눌러 카운터 값을 제어하는 [기본 카운터 앱](#tutorial-counter)을 만들었습니다. 이번 튜토리얼에서는 해당 코드에서 출발하여 에러 및 패닉 핸들링 기능을 추가해 봅니다.
+
+기본 카운터 앱을 마쳤던 시점의 코드를 간단히 상기해 보겠습니다.
+
+<!-- Note: these includes are correct - they link to the basic app as it's the starting point -->
+
+```toml
+// -- snip --
+
+[dependencies]
+ratatui = "0.30.2"
+crossterm = "0.29.0"
+```
+
+```rust
+// ANCHOR: imports
+use std::io;
+
+use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
+use ratatui::{
+    buffer::Buffer,
+    layout::Rect,
+    style::Stylize,
+    symbols::border,
+    text::{Line, Text},
+    widgets::{Block, Paragraph, Widget},
+    DefaultTerminal, Frame,
+};
+// ANCHOR_END: imports
+
+fn main() -> io::Result<()> {
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+
+// ANCHOR: app
+#[derive(Debug, Default)]
+pub struct App {
+    counter: u8,
+    exit: bool,
+}
+// ANCHOR_END: app
+
+// ANCHOR: impl App
+impl App {
+    /// 사용자가 종료할 때까지 애플리케이션의 메인 루프를 실행합니다.
+    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
+        while !self.exit {
+            terminal.draw(|frame| self.draw(frame))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    fn draw(&self, frame: &mut Frame) {
+        frame.render_widget(self, frame.area());
+    }
+
+    /// 사용자 입력에 따라 애플리케이션의 상태를 업데이트합니다.
+    fn handle_events(&mut self) -> io::Result<()> {
+        match event::read()? {
+            // crossterm은 Windows 환경에서 키 뗌 및 반복 이벤트도 발생시키므로,
+            // 키 누름 이벤트인지 확인하는 것이 중요합니다.
+            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
+                self.handle_key_event(key_event)
+            }
+            _ => {}
+        };
+        Ok(())
+    }
+
+    // ANCHOR: handle_key_event fn
+    fn handle_key_event(&mut self, key_event: KeyEvent) {
+        match key_event.code {
+            KeyCode::Char('q') => self.exit(),
+            KeyCode::Left => self.decrement_counter(),
+            KeyCode::Right => self.increment_counter(),
+            _ => {}
+        }
+    }
+    // ANCHOR_END: handle_key_event fn
+
+    fn exit(&mut self) {
+        self.exit = true;
+    }
+
+    fn increment_counter(&mut self) {
+        self.counter += 1;
+    }
+
+    fn decrement_counter(&mut self) {
+        self.counter -= 1;
+    }
+}
+// ANCHOR_END: impl App
+
+// ANCHOR: impl Widget
+impl Widget for &App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let title = Line::from(" Counter App Tutorial ".bold());
+        let instructions = Line::from(vec![
+            " Decrement ".into(),
+            "<Left>".blue().bold(),
+            " Increment ".into(),
+            "<Right>".blue().bold(),
+            " Quit ".into(),
+            "<Q> ".blue().bold(),
+        ]);
+        let block = Block::bordered()
+            .title(title.centered())
+            .title_bottom(instructions.centered())
+            .border_set(border::THICK);
+
+        let counter_text = Text::from(vec![Line::from(vec![
+            "Value: ".into(),
+            self.counter.to_string().yellow(),
+        ])]);
+
+        Paragraph::new(counter_text)
+            .centered()
+            .block(block)
+            .render(area, buf);
+    }
+}
+// ANCHOR_END: impl Widget
+
+// ANCHOR: tests
+#[cfg(test)]
+mod tests {
+
+    // ANCHOR: render test
+    use super::*;
+    use ratatui::style::Style;
+
+    #[test]
+    fn render() {
+        let app = App::default();
+        let mut buf = Buffer::empty(Rect::new(0, 0, 50, 4));
+
+        app.render(buf.area, &mut buf);
+
+        let mut expected = Buffer::with_lines(vec![
+            "┏━━━━━━━━━━━━━ Counter App Tutorial ━━━━━━━━━━━━━┓",
+            "┃                    Value: 0                    ┃",
+            "┃                                                ┃",
+            "┗━ Decrement <Left> Increment <Right> Quit <Q> ━━┛",
+        ]);
+        let title_style = Style::new().bold();
+        let counter_style = Style::new().yellow();
+        let key_style = Style::new().blue().bold();
+        expected.set_style(Rect::new(14, 0, 22, 1), title_style);
+        expected.set_style(Rect::new(28, 1, 1, 1), counter_style);
+        expected.set_style(Rect::new(13, 3, 6, 1), key_style);
+        expected.set_style(Rect::new(30, 3, 7, 1), key_style);
+        expected.set_style(Rect::new(43, 3, 4, 1), key_style);
+
+        assert_eq!(buf, expected);
+    }
+    // ANCHOR_END: render test
+
+    // ANCHOR: handle_key_event test
+    #[test]
+    fn handle_key_event() {
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Right.into());
+        assert_eq!(app.counter, 1);
+
+        app.handle_key_event(KeyCode::Left.into());
+        assert_eq!(app.counter, 0);
+
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Char('q').into());
+        assert!(app.exit);
+    }
+    // ANCHOR_END: handle_key_event test
+}
+// ANCHOR_END: tests
+```
+
+### 문제점
+
+이전 섹션에서 빌드한 앱에는 카운터가 이미 0인 상태에서 사용자가 왼쪽 방향키를 누를 때 패닉을 일으키는 의도적인 버그가 포함되어 있습니다. 패닉이 발생하면 프로그램이 즉시 종료되면서 `main` 함수가 터미널 상태를 정상적으로 복구(restore)할 기회를 얻지 못합니다.
+
+```rust
+fn main() -> io::Result<()> {
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+```
+
+결과적으로 애플리케이션의 기본 패닉 핸들러가 실행되어 에러 내용이 뒤죽박죽으로 깨져서 표시됩니다. 이는 로우 모드(raw mode) 상태가 유지되어 터미널이 개행 문자(newline)를 정상적으로 해석하지 못하기 때문입니다. 또한 셸 프롬프트도 엉뚱한 위치에 렌더링됩니다.
+
+![Basic App Error](images/basic-app-error.gif)
+
+이를 복구하려면 macOS나 Linux 콘솔에서는 `reset` 명령을 실행해야 하며, Windows 콘솔에서는 콘솔 창을 다시 시작해야 할 수 있습니다.
+
+이를 복구하려면 macOS나 Linux 콘솔에서는 `reset` 명령을
+### 훅 설정하기
+
+Rust 애플리케이션이 실패하는 방식에는 크게 두 가지가 있습니다. The Rust Programming Language(러스트 공식 가이드북)의 에러 처리(error handling) 챕터에서 이 내용을 자세히 다룹니다.
+
+
+처리되지 않은 에러를 깔끔하게 표시하는 효과적인 방법 중 하나는 color-eyre 크레이트를 사용해 에러 보고 훅을 확장하는 것입니다. 대체 화면(alternate screen)과 로우 모드(raw mode)에서 실행되는 ratatui 애플리케이션에서는 이러한 에러를 사용자에게 표시하기 전에 반드시 터미널을 원래 상태로 복구해야 합니다.
+
+
+`color-eyre` 크레이트를 추가합니다.
+
+```bash
+cargo add color-eyre
+```
+
+`main` 함수의 반환 타입을 [`color_eyre::Result<()>`]로 업데이트하고 [`color_eyre::install`] 함수를 호출합니다. 또한 터미널 복구에 실패할 경우 앱 사용자에게 대처 방법을 안내하는 에러 메시지를 추가할 수도 있습니다.
+
+```rust
+// main.rs
+
+use color_eyre::{
+    eyre::{bail, WrapErr},
+    Result,
+};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    let mut terminal = ratatui::init();
+    let app_result = App::default().run(&mut terminal);
+    ratatui::restore();
+    app_result
+}
+```
+
+### color_eyre 사용하기
+
+Color eyre는 `Result`에 부가적인 맥락 정보를 추가하는 방식으로 동작합니다. `wrap_err`(`color_eyre::eyre::WrapErr` 트레이트에 정의됨)를 호출하여 에러에 컨텍스트를 덧붙일 수 있습니다.
+
+`App::run` 함수를 업데이트하여 업데이트 로직 실패에 대한 정보를 추가하고 반환 타입을 변경합니다.
+
+```rust
+// main.rs
+impl App {
+    /// 사용자가 종료할 때까지 애플리케이션의 메인 루프를 실행합니다.
+    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> Result<()> {
+        while !self.exit {
+            terminal.draw(|frame| self.render_frame(frame))?;
+            self.handle_events().wrap_err("handle events failed")?;
+        }
+        Ok(())
+    }
+}
+```
+
+**[팁]**
+>
+> 좋은 Rust API 에러 메시지(Good Rust API error messages)는 일반적으로 소문자로 작성하고, 끝에 마침표를 찍지 않으며 간결하게 작성합니다. 다만 여러분의 애플리케이션에서는 개발자가 아닌 일반 사용자가 에러를 보게 되는 경우가 많으므로, 이러한 관례보다 더 구체적인 설명을 제공하도록 선택할 수도 있습니다.
+>
+
+### 복구 가능한 에러 생성하기
+
+이번 튜토리얼에서는 복구 가능한 에러를 처리하는 방법을 보여주기 위해 인위적인 에러를 하나 추가합니다. `handle_key_event`가 `color_eyre::Result`를 반환하도록 변경하고, 호출자에게 에러를 전파할 수 있도록 증가 및 감소 호출 시 `?` 연산자를 붙여줍니다.
+
+```rust
+// main.rs
+impl App {
+    fn handle_key_event(&mut self, key_event: KeyEvent) -> Result<()> {
+        match key_event.code {
+            KeyCode::Char('q') => self.exit(),
+            KeyCode::Left => self.decrement_counter()?,
+            KeyCode::Right => self.increment_counter()?,
+            _ => {}
+        }
+        Ok(())
+    }
+}
+```
+
+이제 카운터 값이 2를 초과할 때 발생하는 에러를 추가해 보겠습니다. 두 메서드의 반환 타입도 함께 변경합니다. `increment_counter` 메서드에 새 에러 로직을 추가합니다. 이때 `bail!` 매크로를 유용하게 사용할 수 있습니다.
+
+```rust
+// main.rs
+impl App {
+    fn decrement_counter(&mut self) -> Result<()> {
+        self.counter -= 1;
+        Ok(())
+    }
+
+    fn increment_counter(&mut self) -> Result<()> {
+        self.counter += 1;
+        if self.counter > 2 {
+            bail!("counter overflow");
+        }
+        Ok(())
+    }
+}
+```
+
+`handle_events` 메서드에서는 어떤 키로 인해 실패가 발생했는지에 대한 부가 정보를 추가하고 반환 타입을 업데이트합니다.
+
+```rust
+// main.rs
+impl App {
+    /// 사용자 입력에 따라 애플리케이션의 상태를 업데이트합니다.
+    fn handle_events(&mut self) -> Result<()> {
+        match event::read()? {
+            // crossterm은 Windows 환경에서 키 뗌 및 반복 이벤트도 발생시키므로,
+            // 키 누름 이벤트인지 확인하는 것이 중요합니다.
+            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => self
+                .handle_key_event(key_event)
+                .wrap_err_with(|| format!("handling key event failed:\n{key_event:#?}")),
+            _ => Ok(()),
+        }
+    }
+}
+```
+
+이 메서드에 대한 테스트 코드도 수정하여 `handle_key_event` 호출 시 `unwrap`을 수행하도록 합니다. 이렇게 하면 에러가 반환될 경우 테스트가 실패하게 됩니다.
+
+```rust
+// main.rs
+mod tests {
+    #[test]
+    fn handle_key_event() {
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Right.into()).unwrap();
+        assert_eq!(app.counter, 1);
+
+        app.handle_key_event(KeyCode::Left.into()).unwrap();
+        assert_eq!(app.counter, 0);
+
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Char('q').into()).unwrap();
+        assert!(app.exit);
+    }
+}
+```
+
+패닉 상황과 오버플로 조건에 대한 테스트를 추가합니다.
+
+```rust
+// main.rs
+mod tests {
+    #[test]
+    #[should_panic(expected = "attempt to subtract with overflow")]
+    fn handle_key_event_panic() {
+        let mut app = App::default();
+        let _ = app.handle_key_event(KeyCode::Left.into());
+    }
+
+    #[test]
+    fn handle_key_event_overflow() {
+        let mut app = App::default();
+        assert!(app.handle_key_event(KeyCode::Right.into()).is_ok());
+        assert_eq!(
+            app.handle_key_event(KeyCode::Right.into())
+                .unwrap_err()
+                .to_string(),
+            "counter overflow"
+        );
+    }
+}
+```
+
+테스트를 실행합니다.
+
+```bash
+cargo test
+```
+
+```text
+running 4 tests
+thread 'tests::handle_key_event_panic' panicked at code/counter-app-error-handling/src/main.rs:94:9:
+attempt to subtract with overflow
+test tests::handle_key_event ... okstack backtrace:
+
+test tests::handle_key_event_overflow ... ok
+test tests::render ... ok
+   0: rust_begin_unwind
+             at /rustc/07dca489ac2d933c78d3c5158e3f43beefeb02ce/library/std/src/panicking.rs:645:5
+   1: core::panicking::panic_fmt
+             at /rustc/07dca489ac2d933c78d3c5158e3f43beefeb02ce/library/core/src/panicking.rs:72:14
+   2: core::panicking::panic
+             at /rustc/07dca489ac2d933c78d3c5158e3f43beefeb02ce/library/core/src/panicking.rs:144:5
+   3: counter_app_error_handling::App::decrement_counter
+             at ./src/main.rs:94:9
+   4: counter_app_error_handling::App::handle_key_event
+             at ./src/main.rs:79:30
+   5: counter_app_error_handling::tests::handle_key_event_panic
+             at ./src/main.rs:200:17
+   6: counter_app_error_handling::tests::handle_key_event_panic::{{closure}}
+             at ./src/main.rs:198:32
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/07dca489ac2d933c78d3c5158e3f43beefeb02ce/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/07dca489ac2d933c78d3c5158e3f43beefeb02ce/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+test tests::handle_key_event_panic - should panic ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### 완성된 애플리케이션
+
+이 모든 과정을 합치면 다음과 같은 최종 코드가 됩니다.
+
+```rust
+// ANCHOR: new-imports
+use color_eyre::{
+    eyre::{bail, WrapErr},
+    Result,
+};
+// ANCHOR_END: new-imports
+use ratatui::{
+    buffer::Buffer,
+    crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind},
+    layout::Rect,
+    style::Stylize,
+    symbols::border,
+    text::{Line, Text},
+    widgets::{Block, Borders, Paragraph, Widget},
+    DefaultTerminal, Frame,
+};
+
+// ANCHOR: main
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    let mut terminal = ratatui::init();
+    let app_result = App::default().run(&mut terminal);
+    ratatui::restore();
+    app_result
+}
+// ANCHOR_END: main
+
+// ANCHOR: app
+#[derive(Debug, Default)]
+pub struct App {
+    counter: u8,
+    exit: bool,
+}
+// ANCHOR_END: app
+
+// ANCHOR: impl App
+impl App {
+    // ANCHOR: run
+    /// 사용자가 종료할 때까지 애플리케이션의 메인 루프를 실행합니다.
+    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> Result<()> {
+        while !self.exit {
+            terminal.draw(|frame| self.render_frame(frame))?;
+            self.handle_events().wrap_err("handle events failed")?;
+        }
+        Ok(())
+    }
+    // ANCHOR_END: run
+
+    // ANCHOR: render_frame
+    fn render_frame(&self, frame: &mut Frame) {
+        frame.render_widget(self, frame.area());
+    }
+    // ANCHOR_END: render_frame
+
+    // ANCHOR: handle_events
+    /// 사용자 입력에 따라 애플리케이션의 상태를 업데이트합니다.
+    fn handle_events(&mut self) -> Result<()> {
+        match event::read()? {
+            // crossterm은 Windows 환경에서 키 뗌 및 반복 이벤트도 발생시키므로,
+            // 키 누름 이벤트인지 확인하는 것이 중요합니다.
+            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => self
+                .handle_key_event(key_event)
+                .wrap_err_with(|| format!("handling key event failed:\n{key_event:#?}")),
+            _ => Ok(()),
+        }
+    }
+    // ANCHOR_END: handle_events
+
+    // ANCHOR: handle_key_event
+    fn handle_key_event(&mut self, key_event: KeyEvent) -> Result<()> {
+        match key_event.code {
+            KeyCode::Char('q') => self.exit(),
+            KeyCode::Left => self.decrement_counter()?,
+            KeyCode::Right => self.increment_counter()?,
+            _ => {}
+        }
+        Ok(())
+    }
+    // ANCHOR_END: handle_key_event
+
+    // ANCHOR: methods
+    fn exit(&mut self) {
+        self.exit = true;
+    }
+
+    // ANCHOR: increment_decrement
+    fn decrement_counter(&mut self) -> Result<()> {
+        self.counter -= 1;
+        Ok(())
+    }
+
+    fn increment_counter(&mut self) -> Result<()> {
+        self.counter += 1;
+        if self.counter > 2 {
+            bail!("counter overflow");
+        }
+        Ok(())
+    }
+    // ANCHOR_END: increment_decrement
+    // ANCHOR_END: methods
+}
+// ANCHOR_END: impl App
+
+// ANCHOR: impl Widget
+impl Widget for &App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let title = Line::from(" Counter App Tutorial ".bold());
+        let instructions = Line::from(vec![
+            " Decrement ".into(),
+            "<Left>".blue().bold(),
+            " Increment ".into(),
+            "<Right>".blue().bold(),
+            " Quit ".into(),
+            "<Q> ".blue().bold(),
+        ]);
+        let block = Block::default()
+            .title(title.centered())
+            .title_bottom(instructions.centered())
+            .borders(Borders::ALL)
+            .border_set(border::THICK);
+
+        let counter_text = Text::from(vec![Line::from(vec![
+            "Value: ".into(),
+            self.counter.to_string().yellow(),
+        ])]);
+
+        Paragraph::new(counter_text)
+            .centered()
+            .block(block)
+            .render(area, buf);
+    }
+}
+// ANCHOR_END: impl Widget
+
+// ANCHOR: tests
+#[cfg(test)]
+mod tests {
+    use ratatui::style::Style;
+
+    // ANCHOR: render test
+    use super::*;
+
+    #[test]
+    fn render() {
+        let app = App::default();
+        let mut buf = Buffer::empty(Rect::new(0, 0, 50, 4));
+
+        app.render(buf.area, &mut buf);
+
+        let mut expected = Buffer::with_lines(vec![
+            "┏━━━━━━━━━━━━━ Counter App Tutorial ━━━━━━━━━━━━━┓",
+            "┃                    Value: 0                    ┃",
+            "┃                                                ┃",
+            "┗━ Decrement <Left> Increment <Right> Quit <Q> ━━┛",
+        ]);
+        let title_style = Style::new().bold();
+        let counter_style = Style::new().yellow();
+        let key_style = Style::new().blue().bold();
+        expected.set_style(Rect::new(14, 0, 22, 1), title_style);
+        expected.set_style(Rect::new(28, 1, 1, 1), counter_style);
+        expected.set_style(Rect::new(13, 3, 6, 1), key_style);
+        expected.set_style(Rect::new(30, 3, 7, 1), key_style);
+        expected.set_style(Rect::new(43, 3, 4, 1), key_style);
+
+        assert_eq!(buf, expected);
+    }
+    // ANCHOR_END: render test
+
+    // ANCHOR: handle_key_event test
+    #[test]
+    fn handle_key_event() {
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Right.into()).unwrap();
+        assert_eq!(app.counter, 1);
+
+        app.handle_key_event(KeyCode::Left.into()).unwrap();
+        assert_eq!(app.counter, 0);
+
+        let mut app = App::default();
+        app.handle_key_event(KeyCode::Char('q').into()).unwrap();
+        assert!(app.exit);
+    }
+    // ANCHOR_END: handle_key_event test
+
+    // ANCHOR: handle_key_event_panic
+    #[test]
+    #[should_panic(expected = "attempt to subtract with overflow")]
+    fn handle_key_event_panic() {
+        let mut app = App::default();
+        let _ = app.handle_key_event(KeyCode::Left.into());
+    }
+    // ANCHOR_END: handle_key_event_panic
+
+    // ANCHOR: handle_key_event_overflow
+    #[test]
+    fn handle_key_event_overflow() {
+        let mut app = App::default();
+        assert!(app.handle_key_event(KeyCode::Right.into()).is_ok());
+        assert_eq!(
+            app.handle_key_event(KeyCode::Right.into())
+                .unwrap_err()
+                .to_string(),
+            "counter overflow"
+        );
+    }
+    // ANCHOR_END: handle_key_event_overflow
+}
+// ANCHOR_END: tests
+```
+
+### 패닉 처리하기
+
+애플리케이션에서 패닉이 발생할 때 어떤 일이 일어나는지 직접 시험해 보겠습니다. 이 앱에는 카운터 필드에 `u8` 타입을 사용하면서도 0 미만으로 감소하는 것을 방지하지 않는 의도적인 버그가 있습니다. 앱을 실행하고 왼쪽 방향키를 눌러보세요.
+
+![panic demo](images/panic.png)
+
+에러가 발생한 위치에 대한 더 자세한 정보를 얻으려면 실행 명령 앞에 `RUST_BACKTRACE=full`을 추가합니다.
+
+![panic-full demo](images/panic-full.png)
+
+### 에러 처리하기
+
+애플리케이션이 처리되지 않은 에러를 `Result`로 반환할 때 어떤 일이 일어나는지 시험해 보겠습니다. 이 앱은 카운터가 2를 초과하여 증가할 때 에러를 발생시킵니다. 앱을 실행하고 오른쪽 방향키를 세 번 눌러보세요.
+
+![error demo](images/error.png)
+
+에러가 발생한 위치에 대한 더 자세한 정보를 얻으려면 실행 명령 앞에 `RUST_BACKTRACE=full`을 추가합니다.
+
+![error-full demo](images/error-full.png)
+
+#### 다중 파일 모듈화
+
+지금까지는 모든 코드를 단 하나의 파일에 작성했습니다. 하지만 애플리케이션의 규모를 더 확장하려 할 때 이러한 단일 파일 방식은 비실용적입니다.
+
+이전 섹션에서 다룬 다양한 개념들을 역할별로 나타낼 수 있도록 여러 개의 파일을 생성하는 것으로 시작해 보겠습니다.
+
+```bash
+$ tree .
+├── Cargo.toml
+├── LICENSE
+└── src
+   ├── app.rs
+   ├── event.rs
+   ├── main.rs
+   ├── tui.rs
+   ├── ui.rs
+   └── update.rs
+```
+
+코드를 직접 둘러보고 싶다면 다음 링크에서 완성된 소스 코드를 확인할 수 있습니다:
+<https://github.com/ratatui/ratatui-website/tree/main/code/tutorials/ratatui-counter-app>
+
+이제 `src/main.rs`에 이 파일들을 모듈로 선언해 보겠습니다.
+
+```rust
+/// Application.
+pub mod app;
+
+/// Terminal events handler.
+pub mod event;
+
+/// Widget renderer.
+pub mod ui;
+
+/// Terminal user interface.
+pub mod tui;
+
+/// Application updater.
+pub mod update;
+```
+
+튜토리얼의 이번 섹션에서는 `anyhow`를 사용합니다.
+
+```bash
+cargo add anyhow
+```
+
+**[팁]**
+>
+> `anyhow` 대신 [`eyre`](https://github.com/eyre-rs/eyre)나 [`color-eyre`](https://github.com/eyre-rs/color-eyre)를 사용할 수도 있습니다.
+>
+> ```diff
+> - use anyhow::Result;
+> + use color_eyre::eyre::Result;
+> ```
+>
+> 그럴 경우 `color-eyre`를 추가하고 `anyhow`를 제거해야 합니다.
+>
+> ```bash
+> cargo remove anyhow
+> cargo add color-eyre
+> ```
+>
+> `color_eyre`를 사용하는 경우, `main()` 함수의 시작 부분에 `color_eyre::install()?`을 호출해야 합니다.
+>
+> ```rust
+> use color_eyre::eyre::Result;
+>
+> fn main() -> Result<()> {
+>     color_eyre::install()?;
+>     // ...
+>     Ok(())
+> }
+> ```
+>
+> `color_eyre`는 다양한 종류의 에러를 알록달록하고 일관되며 보기 좋게 포맷팅해 주는 에러 리포트 핸들러입니다. color-eyre로 패닉 훅을 설정하는 방법은 [해당 섹션](/recipes/apps/panic-hooks/)을 참조하세요.
+>
+
+이제 애플리케이션 리팩터링을 시작할 준비가 되었습니다.
+
+##### main.rs
+
+모든 구성 요소를 종합한 `main.rs` 함수는 다음과 같습니다.
+
+```rust
+// ANCHOR: declare_mods
+/// Application.
+pub mod app;
+
+/// Terminal events handler.
+pub mod event;
+
+/// Widget renderer.
+pub mod ui;
+
+/// Terminal user interface.
+pub mod tui;
+
+/// Application updater.
+pub mod update;
+// ANCHOR_END: declare_mods
+use app::App;
+use color_eyre::Result;
+use event::{Event, EventHandler};
+use ratatui::{backend::CrosstermBackend, Terminal};
+use tui::Tui;
+use update::update;
+
+fn main() -> Result<()> {
+    // Create an application.
+    let mut app = App::new();
+
+    // Initialize the terminal user interface.
+    let backend = CrosstermBackend::new(std::io::stderr());
+    let terminal = Terminal::new(backend)?;
+    let events = EventHandler::new(250);
+    let mut tui = Tui::new(terminal, events);
+    tui.enter()?;
+
+    // Start the main loop.
+    while !app.should_quit {
+        // Render the user interface.
+        tui.draw(&mut app)?;
+        // Handle events.
+        match tui.events.next()? {
+            Event::Tick => {}
+            Event::Key(key_event) => update(&mut app, key_event),
+            Event::Mouse(_) => {}
+            Event::Resize(_, _) => {}
+        };
+    }
+
+    // Exit the user interface.
+    tui.exit()?;
+    Ok(())
+}
+```
+
+이벤트 루프 내부에서 `tui.events.next()`를 호출하므로 새 이벤트가 도착할 때까지 실행이 블로킹(대기)됩니다. 키 누름 이벤트가 발생하면 상태가 업데이트되고 UI가 새로고침됩니다. 만약 키 입력이 없더라도 250밀리초마다 `Tick` 이벤트가 발생하므로 UI가 정기적으로 새로고침됩니다.
+
+실제 동작 흐름은 다음과 같습니다.
+
+- TUI 실행
+- 2.5초 대기
+- `j` 키 5회 누름
+- 2.5초 대기
+- `k` 키 5회 누름
+- 2.5초 대기
+- `q` 키 누름
+
+<!--
+
+```bash
+Set Shell zsh
+Sleep 2.5s
+Type "cargo run"
+Enter
+Sleep 5s
+Type "jjjjj"
+Sleep 500ms
+Type "kkkkk"
+Sleep 5s
+Type "q"
+Sleep 2.5s
+```
+
+-->
+
+![비동기 카운터 데모](https://user-images.githubusercontent.com/1813121/263404720-41bd81a0-4eec-479c-9333-44363a183613.gif)
+
+이 다중 파일 튜토리얼의 전체 소스 코드는 다음 링크에서 확인할 수 있습니다:
+
+**[참고] 과제**
+>
+> 현재 이 TUI 애플리케이션은 키가 눌릴 때마다 화면을 렌더링합니다. 연습 삼아 미리 정의된 틱 레이트(tick rate) 주기에만 렌더링하도록 앱을 수정해 보시겠습니까?
+>
+
+##### app.rs
+
+이전과 동일한 `struct` 정의부터 시작해 보겠습니다.
+
+```rust
+/// Application.
+#[derive(Debug, Default)]
+pub struct App {
+    /// should the application exit?
+    pub should_quit: bool,
+    /// counter
+    pub counter: u8,
+}
+```
+
+이 `Application` 구조체에 추가 메서드들을 구현할 수 있습니다.
+
+```rust
+impl App {
+    /// Constructs a new instance of [`App`].
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Handles the tick event of the terminal.
+    pub fn tick(&self) {}
+
+    /// Set should_quit to true to quit the application.
+    pub fn quit(&mut self) {
+        self.should_quit = true;
+    }
+
+    pub fn increment_counter(&mut self) {
+        if let Some(res) = self.counter.checked_add(1) {
+            self.counter = res;
+        }
+    }
+
+    pub fn decrement_counter(&mut self) {
+        if let Some(res) = self.counter.checked_sub(1) {
+            self.counter = res;
+        }
+    }
+}
+```
+
+여기서는 캡슐화(encapsulation) 원칙을 적용하여 상태를 수정할 수 있는 인터페이스를 메서드로 노출했습니다. 이 예제에서는 다소 과하게 느껴질 수도 있지만, 여전히 좋은 개발 습관입니다.
+
+이렇게 작성했을 때 얻을 수 있는 실질적인 이점은 상태 변화를 손쉽게 테스트할 수 있다는 점입니다.
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn test_app_increment_counter() {
+        let mut app = App::default();
+        app.increment_counter();
+        assert_eq!(app.counter, 1);
+    }
+
+    #[test]
+    fn test_app_decrement_counter() {
+        let mut app = App::default();
+        app.decrement_counter();
+        assert_eq!(app.counter, 0);
+    }
+}
+```
+
+**[팁]**
+>
+> 특정 단일 테스트 함수만 실행하려면 다음과 같이 테스트 함수의 전체 모듈 경로(fully qualified module path)를 명시하여 실행할 수 있습니다.
+>
+> ```bash
+> cargo test -- app::tests::test_app_increment_counter --nocapture
+> ```
+>
+> 더 나아가 다음과 같이 `test_app_`로 시작하는 모든 테스트 함수를 한 번에 실행할 수도 있습니다.
+>
+> ```bash
+> cargo test -- app::tests::test_app_ --nocapture
+> ```
+>
+> `--nocapture` 플래그는 테스트 중 stdout과 stderr 출력을 콘솔에 그대로 표시해 주므로 테스트 디버깅에 매우 유용합니다.
+>
+
+##### ui.rs
+
+이전에는 스타일이 전혀 적용되지 않은 `Paragraph`를 렌더링했습니다.
+
+이번에는 몇 가지 개선을 진행해 보겠습니다.
+
+1. 모서리가 둥근 테두리와 `"Counter App"`이라는 제목을 가진 `Block`을 추가합니다.
+2. `Paragraph` 내부의 모든 텍스트 전경색(글자색)을 `Color::Yellow`로 지정합니다.
+
+이제 작성할 코드는 다음과 같습니다.
+
+```rust
+use ratatui::{
+    layout::Alignment,
+    style::{Color, Style},
+    widgets::{Block, BorderType, Borders, Paragraph},
+    Frame,
+};
+
+use crate::app::App;
+
+pub fn render(app: &mut App, frame: &mut Frame) {
+    frame.render_widget(
+        Paragraph::new(format!(
+            "
+        Press `Esc`, `Ctrl-C` or `q` to stop running.\n\
+        Press `j` and `k` to increment and decrement the counter respectively.\n\
+        Counter: {}
+      ",
+            app.counter
+        ))
+        .block(
+            Block::default()
+                .title("Counter App")
+                .title_alignment(Alignment::Center)
+                .borders(Borders::ALL)
+                .border_type(BorderType::Rounded),
+        )
+        .style(Style::default().fg(Color::Yellow))
+        .alignment(Alignment::Center),
+        frame.area(),
+    )
+}
+```
+
+단, 이 코드는 이후 단계에서 `tui::Frame`과 연동하기 전까지는 화면에 직접 렌더링되지 않는다는 점에 유의하세요.
+
+렌더링이 완료되면 UI는 다음과 같은 모습이 됩니다.
+
+![비동기 카운터 데모](https://user-images.githubusercontent.com/1813121/263155937-d8a8b6f6-97f4-4839-b855-ffd0249c2ae0.png)
+
+##### update.rs
+
+마지막으로 `update.rs` 파일입니다. 여기서 `update()` 함수는 두 개의 인수를 받습니다.
+
+- `key_event`: 사용자의 키 입력을 나타내는 `crossterm` 크레이트 제공 이벤트입니다.
+- `app`: `App` 구조체로 표현되는 애플리케이션 상태에 대한 가변 참조(`&mut App`)입니다.
+
+```rust
+use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+
+use crate::app::App;
+
+pub fn update(app: &mut App, key_event: KeyEvent) {
+    match key_event.code {
+        KeyCode::Esc | KeyCode::Char('q') => app.quit(),
+        KeyCode::Char('c') | KeyCode::Char('C') if key_event.modifiers == KeyModifiers::CONTROL => {
+            app.quit()
+        }
+        KeyCode::Right | KeyCode::Char('j') => app.increment_counter(),
+        KeyCode::Left | KeyCode::Char('k') => app.decrement_counter(),
+        _ => {}
+    };
+}
+```
+
+여기서는 `key_event.kind`가 `KeyEventKind::Press`인지 검사할 필요가 없습니다. [event.rs](#tutorial-async)에서 이미 해당 검사를 수행하여 채널에는 `KeyEventKind::Press` 이벤트만 전송하기 때문입니다.
+
+**[참고] 과제**
+>
+> 연습 과제로, 이 앱을 "엘름 아키텍처(The Elm Architecture)" 원칙에 따라 리팩터링해 볼 수 있을까요?
+>
+> 참고 자료로 [엘름 아키텍처 개념 페이지](#appendix-concepts)를 살펴보세요.
+>
+
+##### event.rs
+
+대부분의 애플리케이션은 다음과 같은 형태의 메인 이벤트 루프를 갖춥니다.
+
+```rust
+fn main() -> Result<()> {
+  crossterm::terminal::enable_raw_mode()?; // enter raw mode
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::EnterAlternateScreen)?;
+  let mut app = App::new();
+  let mut terminal = Terminal::new(CrosstermBackend::new(std::io::stderr()))?;
+  // --snip--
+  loop {
+    // --snip--
+    terminal.draw(|f| { // <- `terminal.draw` is the only ratatui function here
+      ui(app, f) // render state to terminal
+    })?;
+  }
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::LeaveAlternateScreen)?;
+  crossterm::terminal::disable_raw_mode()?; // exit raw mode
+  Ok(())
+}
+```
+
+애플리케이션이 "로우 모드(raw mode)"로 동작할 때는 터미널 창의 모든 키 입력이 가공 없이 `stdin`으로 직접 전달됩니다. 따라서 사용자의 키 입력에 반응하도록 만들려면 애플리케이션이 `stdin`으로부터 입력을 직접 읽어 처리해야 합니다.
+
+지금까지 살펴본 튜토리얼에서는 `crossterm::event::poll()`과 `crossterm::event::read()`를 다음과 같이 조합하여 사용했습니다.
+
+```rust
+fn main() -> Result {
+  let mut app = App::new();
+
+  let mut t = Tui::new()?;
+
+  t.enter()?;
+
+  loop {
+    // crossterm::event::poll() here will block for a maximum 250ms
+    // will return true as soon as key is available to read
+    if crossterm::event::poll(Duration::from_millis(250))? {
+
+      // crossterm::event::read() blocks till it can read single key
+      // when used with poll, key is always available
+      if let Event::Key(key) = crossterm::event::read()? {
+
+        if key.kind == event::KeyEventKind::Press {
+          match key.code {
+            KeyCode::Char('j') => app.increment(),
+            KeyCode::Char('k') => app.decrement(),
+            KeyCode::Char('q') => break,
+            _ => {},
+          }
+        }
+
+      }
+
+    };
+    t.terminal.draw(|f| {
+      ui(app, f)
+    })?;
+  }
+
+   t.exit()?;
+
+   Ok(())
+ }
+```
+
+`crossterm::event::poll()`은 `stdin`에 키 입력이 들어올 때까지 대기(블로킹)하다가, 입력이 들어오는 즉시 `true`를 반환합니다. 이어서 `crossterm::event::read()`를 호출하면 입력된 단일 키 이벤트를 읽어 들입니다.
+
+이 방식은 직관적이고 잘 동작하며, 중소형 규모의 프로그램 대다수는 이 방식만으로도 충분히 원하는 동작을 구현할 수 있습니다.
+
+하지만 이 방식은 키 입력 처리와 애플리케이션 상태 업데이트를 화면 렌더링 루프(draw 루프) 내부에서 한데 섞어 처리한다는 단점이 있습니다. 특히 실질적인 문제는 입력을 기다리는 동안 draw 루프가 최대 250ms 동안 멈춘다(블로킹된다)는 점입니다. 이로 인해 기이한 부작용이 발생할 수 있는데, 대표적으로 키를 계속 누르고 있으면 터미널 화면 갱신 주기가 비정상적으로 빨라집니다. 아무 키나 누른 채 `top`이나 `htop`으로 CPU 사용량을 확인해 보면 이러한 현상을 직접 체감할 수 있습니다.
+
+아키텍처 관점에서도 코드 흐름을 파악하고 상태를 추론하기가 까다로워집니다. 예를 들어 앱의 현재 상태에 따라 동일한 키 입력이라도 _전혀 다른_ 동작을 수행해야 할 수 있습니다(가령 텍스트 입력 필드에 포커스가 있을 때는 `"j"`를 글자로 입력해야 하지만, 목록에 포커스가 있을 때는 커서를 아래로 이동해야 하는 경우 등).
+
+![`j` 키 3번 누름과 텍스트 필드 입력 데모](https://user-images.githubusercontent.com/1813121/254444604-de8cfcfa-eeec-417a-a8b0-92a7ccb5fcb5.gif)
+
+<!--
+```vhs
+Set Shell zsh
+Sleep 1s
+Hide
+Type "cargo run"
+Enter
+Sleep 1s
+Show
+Type "jjj"
+Sleep 5s
+Sleep 5s
+Type "/jjj"
+Sleep 5s
+Escape
+Type "q"
+```
+-->
+
+탄탄한 아키텍처를 갖추기 위해 몇 가지 구조적 개선이 필요하므로, 단계별로 차근차근 살펴보겠습니다.
+
+먼저 메인 루프에서 직접 폴링하는 대신, 별도의 채널(channel)을 도입하여 키 입력을 "백그라운드 스레드"에서 수신한 뒤 메인 루프로 전달하도록 분리하겠습니다. 메인 루프는 이 채널로부터 이벤트가 도착할 때만 깔끔하게 수신하여 처리합니다.
+
+발생 가능한 다양한 이벤트 유형을 명확히 표현하기 위해 다음과 같이 `Event` 열거형을 정의합니다.
+
+```rust
+use ratatui::crossterm::event::{KeyEvent, MouseEvent};
+
+/// Terminal events.
+#[derive(Clone, Copy, Debug)]
+pub enum Event {
+    /// Terminal tick.
+    Tick,
+    /// Key press.
+    Key(KeyEvent),
+    /// Mouse click/scroll.
+    Mouse(MouseEvent),
+    /// Terminal resize.
+    Resize(u16, u16),
+}
+```
+
+이어서 이벤트 채널과 백그라운드 수신 스레드를 관리할 `EventHandler` 구조체를 정의합니다.
+
+```rust
+use std::{sync::mpsc, thread};
+
+/// Terminal event handler.
+#[derive(Debug)]
+pub struct EventHandler {
+    /// Event sender channel.
+    #[allow(dead_code)]
+    sender: mpsc::Sender<Event>,
+    /// Event receiver channel.
+    receiver: mpsc::Receiver<Event>,
+    /// Event handler thread.
+    #[allow(dead_code)]
+    handler: thread::JoinHandle<()>,
+}
+```
+
+여기서는 Rust 표준 라이브러리의 MPSC(Multiple Producer Single Consumer, 다중 생산자·단일 소비자) 채널인 [`std::sync::mpsc`](https://doc.rust-lang.org/std/sync/mpsc/)를 사용합니다.
+
+**[팁]**
+>
+> 채널(Channel)은 여러 스레드 간에 데이터를 안전하게 전송할 수 있도록 돕는 스레드 안전(thread-safe) 통신 메커니즘입니다. 하나 이상의 스레드(생산자)가 데이터를 보내면 다른 스레드(소비자)가 이를 받아 처리할 수 있는 일종의 파이프라인 역할을 합니다.
+>
+
+Rust에서 채널을 활용하면 뮤텍스 등의 락(lock)이나 복잡한 동기화 원어를 명시적으로 다루지 않고도 스레드 간 안전하게 통신할 수 있습니다. `std::sync::mpsc`는 여러 생산자 스레드가 채널로 데이터를 전송하더라도 단 하나의 소비자 스레드만이 이를 수신할 수 있으므로, 이벤트 흐름을 단방향으로 명확하고 질서정연하게 유지할 수 있습니다.
+
+**[참고]**
+>
+> 현재 예제 코드에서는 생산자가 하나뿐이지만, 향후 백그라운드 작업이나 네트워크 이벤트 등 다양한 출처에서 이벤트를 보낼 수 있도록 확장성을 고려하여 `mpsc` 채널을 사용합니다.
+>
+
+마지막으로 `crossterm`으로부터 터미널 입력을 폴링하여 앞서 정의한 `Event` 열거형으로 변환한 뒤 채널로 전달하는 백그라운드 스레드 구현 코드입니다.
+
+```rust
+use std::{
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
+};
+
+use color_eyre::Result;
+use ratatui::crossterm::event::{self, Event as CrosstermEvent, KeyEvent, MouseEvent};
+
+// -- snip --
+
+impl EventHandler {
+    /// Constructs a new instance of [`EventHandler`].
+    pub fn new(tick_rate: u64) -> Self {
+        let tick_rate = Duration::from_millis(tick_rate);
+        let (sender, receiver) = mpsc::channel();
+        let handler = {
+            let sender = sender.clone();
+            thread::spawn(move || {
+                let mut last_tick = Instant::now();
+                loop {
+                    let timeout = tick_rate
+                        .checked_sub(last_tick.elapsed())
+                        .unwrap_or(tick_rate);
+
+                    // ANCHOR: eventhandler_poll
+                    if event::poll(timeout).expect("unable to poll for event") {
+                        match event::read().expect("unable to read event") {
+                            CrosstermEvent::Key(e) => {
+                                if e.kind == event::KeyEventKind::Press {
+                                    sender.send(Event::Key(e))
+                                } else {
+                                    Ok(()) // ignore KeyEventKind::Release on windows
+                                }
+                            }
+                            CrosstermEvent::Mouse(e) => sender.send(Event::Mouse(e)),
+                            CrosstermEvent::Resize(w, h) => sender.send(Event::Resize(w, h)),
+                            _ => unimplemented!(),
+                        }
+                        .expect("failed to send terminal event")
+                    }
+                    // ANCHOR_END: eventhandler_poll
+
+                    if last_tick.elapsed() >= tick_rate {
+                        sender.send(Event::Tick).expect("failed to send tick event");
+                        last_tick = Instant::now();
+                    }
+                }
+            })
+        };
+        Self {
+            sender,
+            receiver,
+            handler,
+        }
+    }
+
+    /// Receive the next event from the handler thread.
+    ///
+    /// This function will always block the current thread if
+    /// there is no data available and it's possible for more data to be sent.
+    pub fn next(&self) -> Result<Event> {
+        Ok(self.receiver.recv()?)
+    }
+}
+```
+
+`EventHandler::new` 메서드의 시작 부분에서 `mpsc::channel()`을 사용해 채널을 생성합니다.
+
+```rust
+let (sender, receiver) = mpsc::channel();
+```
+
+이를 통해 `sender`와 `receiver` 쌍이 생성됩니다. `sender`는 이벤트를 채널로 전송할 때 사용하고, `receiver`는 전송된 이벤트를 읽어 들일 때 사용합니다.
+
+여기서는 `std::thread::spawn`을 통해 운영체제 스레드를 직접 생성하여 사용하고 있습니다. 이 스레드는 백그라운드에서 상시 실행되면서 터미널 입력을 폴링하고 채널을 통해 메인 애플리케이션 루프로 전달하는 역할을 전담합니다. 이후 [비동기 카운터 튜토리얼](#tutorial-async)에서는 OS 스레드 대신 `tokio::task::spawn`을 활용하는 비동기 태스크 방식으로 전환해 볼 것입니다.
+
+백그라운드 스레드 내부에서는 `event::poll(timeout)`을 통해 주기적으로 이벤트를 확인합니다. 처리 가능한 이벤트가 감지되면 이를 즉시 읽어 송신 채널로 전달합니다. 이때 키 누름, 마우스 조작, 창 크기 변경 이벤트뿐만 아니라 일정한 주기마다 발생하는 타이머 틱(`Tick`) 이벤트도 함께 처리합니다.
+
+```rust
+if event::poll(timeout)? {
+  match event::read()? {
+    CrosstermEvent::Key(e) => {
+        if e.kind == event::KeyEventKind::Press {
+            sender.send(Event::Key(e))
+        } else {
+            Ok(()) // ignore KeyEventKind::Release on windows
+        }
+    },
+    CrosstermEvent::Mouse(e) => sender.send(Event::Mouse(e))?,
+    CrosstermEvent::Resize(w, h) => sender.send(Event::Resize(w, h))?,
+    _ => unimplemented!(),
+  }
+}
+```
+
+외부에서는 `next()` 메서드를 통해 `receiver`로부터 다음 이벤트를 순차적으로 꺼내올 수 있습니다.
+
+```rust
+  pub fn next(&self) -> Result<Event> {
+    Ok(self.receiver.recv()?)
+  }
+```
+
+`event_handler.next()`를 호출하면 내부적으로 `receiver.recv()`가 실행되어 채널에 새 이벤트가 도착할 때까지 현재 스레드가 대기(블로킹) 상태에 들어갑니다.
+
+마지막으로 이전 `Tick` 발생 시점으로부터 설정한 주기 이상의 시간이 흐르면 채널로 `Event::Tick`을 전송하고 `last_tick`을 현재 시각으로 갱신합니다.
+
+```rust
+if last_tick.elapsed() >= tick_rate {
+    sender.send(Event::Tick).expect("failed to send tick event");
+    last_tick = Instant::now();
+}
+```
+
+정리하자면, `EventHandler`는 이벤트 폴링과 타이머 틱 생성의 복잡한 로직을 전담 백그라운드 스레드 뒤로 깔끔하게 캡슐화해 줍니다.
+
+전체 비동기 액션 파이프라인이 통합된 카운터 앱의 전체 코드는 다음과 같습니다.
+
+```rust
+// ANCHOR: event_import
+use std::{
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
+};
+
+use color_eyre::Result;
+use ratatui::crossterm::event::{self, Event as CrosstermEvent, KeyEvent, MouseEvent};
+// ANCHOR_END: event_import
+
+// ANCHOR: event
+
+/// Terminal events.
+#[derive(Clone, Copy, Debug)]
+pub enum Event {
+    /// Terminal tick.
+    Tick,
+    /// Key press.
+    Key(KeyEvent),
+    /// Mouse click/scroll.
+    Mouse(MouseEvent),
+    /// Terminal resize.
+    Resize(u16, u16),
+}
+// ANCHOR_END: event
+
+// ANCHOR: eventhandler
+/// Terminal event handler.
+#[derive(Debug)]
+pub struct EventHandler {
+    /// Event sender channel.
+    #[allow(dead_code)]
+    sender: mpsc::Sender<Event>,
+    /// Event receiver channel.
+    receiver: mpsc::Receiver<Event>,
+    /// Event handler thread.
+    #[allow(dead_code)]
+    handler: thread::JoinHandle<()>,
+}
+// ANCHOR_END: eventhandler
+
+// ANCHOR: eventhandler_impl
+impl EventHandler {
+    /// Constructs a new instance of [`EventHandler`].
+    pub fn new(tick_rate: u64) -> Self {
+        let tick_rate = Duration::from_millis(tick_rate);
+        let (sender, receiver) = mpsc::channel();
+        let handler = {
+            let sender = sender.clone();
+            thread::spawn(move || {
+                let mut last_tick = Instant::now();
+                loop {
+                    let timeout = tick_rate
+                        .checked_sub(last_tick.elapsed())
+                        .unwrap_or(tick_rate);
+
+                    // ANCHOR: eventhandler_poll
+                    if event::poll(timeout).expect("unable to poll for event") {
+                        match event::read().expect("unable to read event") {
+                            CrosstermEvent::Key(e) => {
+                                if e.kind == event::KeyEventKind::Press {
+                                    sender.send(Event::Key(e))
+                                } else {
+                                    Ok(()) // ignore KeyEventKind::Release on windows
+                                }
+                            }
+                            CrosstermEvent::Mouse(e) => sender.send(Event::Mouse(e)),
+                            CrosstermEvent::Resize(w, h) => sender.send(Event::Resize(w, h)),
+                            _ => unimplemented!(),
+                        }
+                        .expect("failed to send terminal event")
+                    }
+                    // ANCHOR_END: eventhandler_poll
+
+                    if last_tick.elapsed() >= tick_rate {
+                        sender.send(Event::Tick).expect("failed to send tick event");
+                        last_tick = Instant::now();
+                    }
+                }
+            })
+        };
+        Self {
+            sender,
+            receiver,
+            handler,
+        }
+    }
+
+    /// Receive the next event from the handler thread.
+    ///
+    /// This function will always block the current thread if
+    /// there is no data available and it's possible for more data to be sent.
+    pub fn next(&self) -> Result<Event> {
+        Ok(self.receiver.recv()?)
+    }
+}
+// ANCHOR_END: eventhandler_impl
+```
+
+##### tui.rs
+
+이제 터미널 진입/종료 및 화면 렌더링 관련 기능들을 한데 묶어 `Tui` 구조체로 한 단계 더 추상화해 보겠습니다.
+
+`Tui` 구조체는 터미널 수명주기를 관리하고, 이벤트를 처리하며, 화면 위젯을 렌더링하는 작업을 일관되고 간결하게 다룰 수 있도록 지원합니다. 구조체 구성과 세부 기능을 하나씩 살펴보겠습니다.
+
+파일 시작 부분에는 크로스터름 및 Ratatui 관련 임포트와 함께, 터미널 백엔드 타입을 편리하게 다루기 위한 `CrosstermTerminal` 타입 별칭을 정의합니다.
+
+```rust
+use std::{io, panic};
+
+use color_eyre::Result;
+use ratatui::crossterm::{
+    event::{DisableMouseCapture, EnableMouseCapture},
+    execute,
+    terminal::{self, EnterAlternateScreen, LeaveAlternateScreen},
+};
+
+pub type CrosstermTerminal = ratatui::Terminal<ratatui::backend::CrosstermBackend<std::io::Stderr>>;
+
+use crate::{app::App, event::EventHandler, ui};
+```
+
+`Tui` 구조체는 다음처럼 두 개의 핵심 필드로 구성됩니다.
+
+- `terminal`: 화면 그리기, 화면 지우기, 커서 제어 등 실제 터미널과 직접 상호작용하는 Ratatui 터미널 인스턴스입니다.
+- `events`: 앞서 정의한 이벤트 핸들러로, 키보드 및 마우스 입력, 창 크기 조정, 타이머 틱 등의 이벤트를 수신하는 역할을 담당합니다.
+
+```rust
+/// Representation of a terminal user interface.
+///
+/// It is responsible for setting up the terminal,
+/// initializing the interface and handling the draw events.
+pub struct Tui {
+    /// Interface to the Terminal.
+    terminal: CrosstermTerminal,
+    /// Terminal event handler.
+    pub events: EventHandler,
+}
+```
+
+`Tui` 구조체에 터미널 초기화와 상태 복원을 담당하는 헬퍼 메서드를 추가합니다. 터미널 인터페이스를 초기화하는 `enter` 메서드는 다음과 같습니다.
+
+```rust
+impl Tui {
+    /// Constructs a new instance of [`Tui`].
+    pub fn new(terminal: CrosstermTerminal, events: EventHandler) -> Self {
+        Self { terminal, events }
+    }
+
+    /// Initializes the terminal interface.
+    ///
+    /// It enables the raw mode and sets terminal properties.
+    pub fn enter(&mut self) -> Result<()> {
+        terminal::enable_raw_mode()?;
+        execute!(io::stderr(), EnterAlternateScreen, EnableMouseCapture)?;
+
+        // Define a custom panic hook to reset the terminal properties.
+        // This way, you won't have your terminal messed up if an unexpected error happens.
+        let panic_hook = panic::take_hook();
+        panic::set_hook(Box::new(move |panic| {
+            Self::reset().expect("failed to reset the terminal");
+            panic_hook(panic);
+        }));
+
+        self.terminal.hide_cursor()?;
+        self.terminal.clear()?;
+        Ok(())
+    }
+}
+```
+
+이 코드는 앞서 살펴본 `startup` 함수의 로직과 기본적으로 동일합니다. 다만 여기서 눈여겨볼 점은, 애플리케이션에 예기치 못한 패닉이 발생하더라도 터미널을 원상태로 복구할 수 있도록 `reset()`을 호출하는 패닉 훅(panic hook)을 함께 설정한다는 것입니다.
+
+```rust
+impl Tui {
+  // --snip--
+
+    /// Resets the terminal interface.
+    ///
+    /// This function is also used for the panic hook to revert
+    /// the terminal properties if unexpected errors occur.
+    fn reset() -> Result<()> {
+        terminal::disable_raw_mode()?;
+        execute!(io::stderr(), LeaveAlternateScreen, DisableMouseCapture)?;
+        Ok(())
+    }
+
+    /// Exits the terminal interface.
+    ///
+    /// It disables the raw mode and reverts back the terminal properties.
+    pub fn exit(&mut self) -> Result<()> {
+        Self::reset()?;
+        self.terminal.show_cursor()?;
+        Ok(())
+    }
+
+  // --snip--
+}
+```
+
+이렇게 패닉 훅을 등록해 두면 프로그램 실행 중 불시에 오류나 패닉이 발생하더라도 터미널 모드가 정상적으로 복구되므로, 터미널 화면이 깨지거나 로우 모드가 풀리지 않아 쉘을 못 쓰게 되는 불상사를 방지할 수 있습니다.
+
+마지막으로 위젯을 화면에 렌더링하는 `draw` 메서드를 구현합니다.
+
+```rust
+impl Tui {
+    // --snip--
+
+    /// [`Draw`] the terminal interface by [`rendering`] the widgets.
+    ///
+    /// [`Draw`]: tui::Terminal::draw
+    /// [`rendering`]: crate::ui:render
+    pub fn draw(&mut self, app: &mut App) -> Result<()> {
+        self.terminal.draw(|frame| ui::render(app, frame))?;
+        Ok(())
+    }
+}
+```
+
+이 `draw` 메서드는 앞서 다룬 `ui::render` 함수를 호출하여 현재 애플리케이션 상태를 위젯으로 그려 터미널 화면에 출력합니다.
+
+참고를 위한 전체 `tui.rs` 파일 코드는 다음과 같습니다.
+
+```rust
+
+// ANCHOR: tui_imports
+use std::{io, panic};
+
+use color_eyre::Result;
+use ratatui::crossterm::{
+    event::{DisableMouseCapture, EnableMouseCapture},
+    execute,
+    terminal::{self, EnterAlternateScreen, LeaveAlternateScreen},
+};
+
+pub type CrosstermTerminal = ratatui::Terminal<ratatui::backend::CrosstermBackend<std::io::Stderr>>;
+
+use crate::{app::App, event::EventHandler, ui};
+// ANCHOR_END: tui_imports
+
+// ANCHOR: tui
+/// Representation of a terminal user interface.
+///
+/// It is responsible for setting up the terminal,
+/// initializing the interface and handling the draw events.
+pub struct Tui {
+    /// Interface to the Terminal.
+    terminal: CrosstermTerminal,
+    /// Terminal event handler.
+    pub events: EventHandler,
+}
+// ANCHOR_END: tui
+
+// ANCHOR: tui_enter
+impl Tui {
+    /// Constructs a new instance of [`Tui`].
+    pub fn new(terminal: CrosstermTerminal, events: EventHandler) -> Self {
+        Self { terminal, events }
+    }
+
+    /// Initializes the terminal interface.
+    ///
+    /// It enables the raw mode and sets terminal properties.
+    pub fn enter(&mut self) -> Result<()> {
+        terminal::enable_raw_mode()?;
+        execute!(io::stderr(), EnterAlternateScreen, EnableMouseCapture)?;
+
+        // Define a custom panic hook to reset the terminal properties.
+        // This way, you won't have your terminal messed up if an unexpected error happens.
+        let panic_hook = panic::take_hook();
+        panic::set_hook(Box::new(move |panic| {
+            Self::reset().expect("failed to reset the terminal");
+            panic_hook(panic);
+        }));
+
+        self.terminal.hide_cursor()?;
+        self.terminal.clear()?;
+        Ok(())
+    }
+
+    // ANCHOR_END: tui_enter
+
+    // ANCHOR: tui_draw
+    /// [`Draw`] the terminal interface by [`rendering`] the widgets.
+    ///
+    /// [`Draw`]: tui::Terminal::draw
+    /// [`rendering`]: crate::ui:render
+    pub fn draw(&mut self, app: &mut App) -> Result<()> {
+        self.terminal.draw(|frame| ui::render(app, frame))?;
+        Ok(())
+    }
+    // ANCHOR_END: tui_draw
+
+    // ANCHOR: tui_exit
+    /// Resets the terminal interface.
+    ///
+    /// This function is also used for the panic hook to revert
+    /// the terminal properties if unexpected errors occur.
+    fn reset() -> Result<()> {
+        terminal::disable_raw_mode()?;
+        execute!(io::stderr(), LeaveAlternateScreen, DisableMouseCapture)?;
+        Ok(())
+    }
+
+    /// Exits the terminal interface.
+    ///
+    /// It disables the raw mode and reverts back the terminal properties.
+    pub fn exit(&mut self) -> Result<()> {
+        Self::reset()?;
+        self.terminal.show_cursor()?;
+        Ok(())
+    }
+    // ANCHOR_END: tui_exit
+}
+```
+
+### 스스로 해보기
+
+1. `color_eyre` 대신 `thiserror`로 직접 에러 열거형을 정의해 보세요. `#[derive(Debug, thiserror::Error)]`와 `#[error("...")]` 속성만으로 충분합니다.
+2. 지금까지의 코드를 `app.rs`, `ui.rs`, `main.rs` 세 파일로 나눠 보세요. 나누는 기준은 "터미널을 아는 코드"와 "모르는 코드"입니다. `app.rs`에는 `crossterm` 임포트가 하나도 없어야 정상입니다.
+3. 패닉 훅에서 남긴 메시지를 파일로도 기록해 보세요. 패닉 직후에는 화면이 이미 복원된 상태이므로, `eprintln!`만으로는 놓치는 경우가 있습니다.
+4. 일부러 `panic!()`을 넣고 앱을 죽여 보세요. 터미널이 깨지지 않는지, 에러 메시지가 어디에 출력되는지 확인하는 것이 이 장의 핵심 점검입니다.
+
+## 4. 비동기 카운터 앱: Tokio 액션 파이프라인
+
+앞서 구현한 카운터 앱은 순차적이고 동기적인(블로킹) 방식으로 동작하는 애플리케이션이었습니다. 하지만 네트워크 I/O 작업이나 시간이 오래 걸리는 무거운 연산을 비동기로 처리해야 하는 상황도 빈번히 발생합니다.
+
+이번 튜토리얼에서는 Rust의 대표적인 비동기 런타임인 [Tokio](https://tokio.rs/)를 활용하여 단일 파일 기반의 비동기 TUI 애플리케이션을 만들어 봅니다. 이 예제는 공식 [비동기 Ratatui 카운터 앱 템플릿](https://github.com/ratatui/async-template/tree/main/ratatui-counter)을 핵심 로직 위주로 간소화한 것입니다.
+
+### 설치
+
+이번 튜토리얼에 필요한 `Cargo.toml` 파일의 예시는 다음과 같습니다.
+
+```toml
+[package]
+name = "ratatui-counter-async-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+color-eyre = "0.6.2"
+crossterm = { version = "0.28.0", features = ["event-stream"] }
+ratatui = "0.28.0"
+tokio = { version = "1.32.0", features = ["full"] }
+tokio-util = "0.7.9"
+futures = "0.3.28"
+```
+
+**[참고]**
+>
+> 기존에 `crossterm`을 프로젝트에서 사용 중이었다면, 크로스터름의 비동기 스트림 기능을 활용할 수 있도록 `features = ["event-stream"]`을 활성화해야 합니다.
+>
+> 명령줄에서 `cargo add` 명령을 사용하여 위의 모든 의존성을 한 번에 추가할 수도 있습니다.
+>
+> ```bash
+> cargo add ratatui crossterm color-eyre tokio tokio-util futures --features tokio/full,crossterm/event-stream
+> ```
+>
+
+### 초기 설정
+
+앞선 카운터 앱에서 작성했던 단일 파일 다중 함수 예제를 다시 가져와 보겠습니다.
+
+```rust
+fn main() -> Result<()> {
+  // setup terminal
+  startup()?;
+
+  let result = run();
+
+  // teardown terminal before unwrapping Result of app run
+  shutdown()?;
+
+  result?;
+
+  Ok(())
+}
+```
+
+Tokio는 신뢰성 높은 네트워크 애플리케이션과 비동기 시스템을 구축하기 위한 Rust의 비동기 이벤트 기반 런타임입니다. 자세한 개념과 배경지식은 [Tokio 공식 튜토리얼](https://tokio.rs/tokio/tutorial)을 참고하세요.
+
+비동기 구조로 전환하기 위한 첫걸음으로, 코드에 딱 한 가지 변경사항만 적용해 보겠습니다. 바로 `main` 함수에 `#[tokio::main]` 속성을 부여하여 Tokio 비동기 진입점으로 전환하는 것입니다.
+
+```rust
+#[tokio::main]
+async fn main() -> Result<()> {
+  // setup terminal
+  startup()?;
+
+  let result = run();
+
+  // teardown terminal before unwrapping Result of app run
+  shutdown()?;
+
+  result?;
+
+  Ok(())
+}
+```
+
+`#[tokio::main]` 매크로를 적용하면 Tokio 런타임이 초기화되면서 `main` 함수 내부에서 비동기 태스크를 자유롭게 스폰할 수 있게 됩니다. 현재 단계에서는 `main` 외에 별도의 비동기 함수가 없고 `.await`도 사용하지 않았지만, 이어지는 절에서 차근차근 비동기 코드로 전환해 나가겠습니다. 그에 앞서 먼저 `Action` 패턴의 핵심인 액션 열거형을 살펴보겠습니다.
+
+#### 동기 증가/감소 구현
+
+비동기(`async`) 아키텍처를 제대로 구현하려면 사용자의 키 입력 등을 기반으로 `Action`을 발행하는 과정을 비동기 방식으로 분리하는 것이 매우 중요합니다.
+
+다음과 같이 Tokio 백그라운드 태스크를 스폰하여 이벤트 감지 및 액션 발행 루프를 별도로 구동할 수 있습니다.
+
+```rust
+fn start_event_handler(app: &App, tx: mpsc::UnboundedSender<Action>) -> tokio::task::JoinHandle<()> {
+  let tick_rate = std::time::Duration::from_millis(250);
+  tokio::spawn(async move {
+    loop {
+      let action = if crossterm::event::poll(tick_rate).unwrap() {
+        if let crossterm::event::Event::Key(key) = crossterm::event::read().unwrap() {
+          if key.kind == event::KeyEventKind::Press {
+            match key.code {
+              crossterm::event::KeyCode::Char('j') => Action::Increment,
+              crossterm::event::KeyCode::Char('k') => Action::Decrement,
+              crossterm::event::KeyCode::Char('q') => Action::Quit,
+              _ => Action::None,
+            }
+          } else {
+            Action::None
+          }
+        } else {
+          Action::None
+        }
+      } else {
+        Action::None
+      };
+      if let Err(_) = tx.send(action) {
+        break;
+      }
+    }
+  })
+}
+```
+
+다음 다이어그램은 별도의 Tokio 태스크에서 `Action`을 감지하여 메인 루프로 전달하는 애플리케이션의 동작 흐름을 나타냅니다.
+
+```mermaid
+graph TD
+    MainRun[Main: Run];
+    CheckAction[Main: Check action_rx];
+    UpdateTicker[Main: Update Ticker];
+    UpdateApp[Main: Update App with Action];
+    ShouldQuit[Main: Check should_quit?];
+    BreakLoop[Main: Break Loop];
+    MainStart[Main: Start];
+    MainEnd[Main: End];
+    MainStart --> MainRun;
+    MainRun --> CheckAction;
+    CheckAction -->|No Action| UpdateTicker;
+    UpdateTicker --> ShouldQuit;
+    CheckAction -->|Action Received| UpdateApp;
+    UpdateApp --> ShouldQuit;
+    ShouldQuit -->|Yes| BreakLoop;
+    BreakLoop --> MainEnd;
+    ShouldQuit -->|No| CheckAction;
+    EventStart[Event: start_event_handler];
+    PollEvent[Event: Poll];
+    ProcessKeyPress[Event: Process Key Press];
+    SendAction[Event: Send Action];
+    ContinueLoop[Event: Continue Loop];
+    EventStart --> PollEvent;
+    PollEvent -->|Event Detected| ProcessKeyPress;
+    ProcessKeyPress --> SendAction;
+    SendAction --> ContinueLoop;
+    ContinueLoop --> PollEvent;
+    PollEvent -->|No Event| ContinueLoop;
+    SendAction -.-> CheckAction;
+```
+
+전체 비동기 액션 파이프라인이 통합된 카운터 앱의 전체 코드는 다음과 같습니다.
+
+```rust
+use color_eyre::eyre::Result;
+use ratatui::{
+    Frame, Terminal,
+    backend::CrosstermBackend,
+    crossterm::{self, event},
+    layout::Alignment,
+    style::{Color, Style},
+    widgets::{Block, BorderType, Borders, Paragraph},
+};
+use tokio::sync::mpsc;
+
+pub fn initialize_panic_handler() {
+  let original_hook = std::panic::take_hook();
+  std::panic::set_hook(Box::new(move |panic_info| {
+    shutdown().unwrap();
+    original_hook(panic_info);
+  }));
+}
+
+fn startup() -> Result<()> {
+  crossterm::terminal::enable_raw_mode()?;
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::EnterAlternateScreen)?;
+  Ok(())
+}
+
+fn shutdown() -> Result<()> {
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::LeaveAlternateScreen)?;
+  crossterm::terminal::disable_raw_mode()?;
+  Ok(())
+}
+
+struct App {
+  action_tx: mpsc::UnboundedSender<Action>,
+  counter: i64,
+  should_quit: bool,
+  ticker: i64,
+}
+
+fn ui(f: &mut Frame, app: &mut App) {
+  let area = f.area();
+  f.render_widget(
+    Paragraph::new(format!(
+      "Press j or k to increment or decrement.\n\nCounter: {}\n\nTicker: {}",
+      app.counter, app.ticker
+    ))
+    .block(
+      Block::default()
+        .title("ratatui async counter app")
+        .title_alignment(Alignment::Center)
+        .borders(Borders::ALL)
+        .border_type(BorderType::Rounded),
+    )
+    .style(Style::default().fg(Color::Cyan))
+    .alignment(Alignment::Center),
+    area,
+  );
+}
+
+#[derive(PartialEq)]
+enum Action {
+  Increment,
+  Decrement,
+  Quit,
+  None,
+}
+
+fn update(app: &mut App, msg: Action) -> Action {
+  match msg {
+    Action::Increment => {
+      app.counter += 1;
+    },
+    Action::Decrement => {
+      app.counter -= 1;
+    },
+    Action::Quit => app.should_quit = true, // You can handle cleanup and exit here
+    _ => {},
+  };
+  Action::None
+}
+
+fn start_event_handler(app: &App, tx: mpsc::UnboundedSender<Action>) -> tokio::task::JoinHandle<()> {
+  let tick_rate = std::time::Duration::from_millis(250);
+  tokio::spawn(async move {
+    loop {
+      let action = if crossterm::event::poll(tick_rate).unwrap() {
+        if let crossterm::event::Event::Key(key) = crossterm::event::read().unwrap() {
+          if key.kind == event::KeyEventKind::Press {
+            match key.code {
+              crossterm::event::KeyCode::Char('j') => Action::Increment,
+              crossterm::event::KeyCode::Char('k') => Action::Decrement,
+              crossterm::event::KeyCode::Char('q') => Action::Quit,
+              _ => Action::None,
+            }
+          } else {
+            Action::None
+          }
+        } else {
+          Action::None
+        }
+      } else {
+        Action::None
+      };
+      if let Err(_) = tx.send(action) {
+        break;
+      }
+    }
+  })
+}
+
+async fn run() -> Result<()> {
+  let mut t = Terminal::new(CrosstermBackend::new(std::io::stderr()))?;
+
+  let (action_tx, mut action_rx) = mpsc::unbounded_channel();
+
+  let mut app = App { counter: 0, should_quit: false, action_tx, ticker: 0 };
+
+  let task = start_event_handler(&app, app.action_tx.clone());
+
+  loop {
+    t.draw(|f| {
+      ui(f, &mut app);
+    })?;
+
+    if let Some(action) = action_rx.recv().await {
+      update(&mut app, action);
+    }
+
+    if app.should_quit {
+      break;
+    }
+    app.ticker += 1;
+  }
+
+  task.abort();
+
+  Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+  initialize_panic_handler();
+  startup()?;
+  run().await?;
+  shutdown()?;
+  Ok(())
+}
+```
+
+### 비동기 증가/감소 구현
+
+나아가 `tokio::spawn`을 활용하면 카운터 증가/감소와 같은 상태 변경 작업 자체를 특정 지연 후 실행되도록 비동기 스케줄링할 수도 있습니다.
+
+전체 비동기 액션 파이프라인이 통합된 카운터 앱의 전체 코드는 다음과 같습니다.
+
+```rust
+use std::time::Duration;
+
+use color_eyre::eyre::Result;
+use ratatui::{
+    Frame, Terminal,
+    backend::CrosstermBackend,
+    crossterm,
+    layout::Alignment,
+    style::{Color, Style},
+    widgets::{Block, BorderType, Borders, Paragraph},
+};
+use tokio::sync::mpsc;
+
+pub fn initialize_panic_handler() {
+  let original_hook = std::panic::take_hook();
+  std::panic::set_hook(Box::new(move |panic_info| {
+    shutdown().unwrap();
+    original_hook(panic_info);
+  }));
+}
+
+fn startup() -> Result<()> {
+  crossterm::terminal::enable_raw_mode()?;
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::EnterAlternateScreen)?;
+  Ok(())
+}
+
+fn shutdown() -> Result<()> {
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::LeaveAlternateScreen)?;
+  crossterm::terminal::disable_raw_mode()?;
+  Ok(())
+}
+
+struct App {
+  action_tx: mpsc::UnboundedSender<Action>,
+  counter: i64,
+  should_quit: bool,
+  ticker: i64,
+}
+
+fn ui(f: &mut Frame, app: &mut App) {
+  let area = f.area();
+  f.render_widget(
+    Paragraph::new(format!(
+      "Press j or k to increment or decrement.\n\nCounter: {}\n\nTicker: {}",
+      app.counter, app.ticker
+    ))
+    .block(
+      Block::default()
+        .title("ratatui async counter app")
+        .title_alignment(Alignment::Center)
+        .borders(Borders::ALL)
+        .border_type(BorderType::Rounded),
+    )
+    .style(Style::default().fg(Color::Cyan))
+    .alignment(Alignment::Center),
+    area,
+  );
+}
+
+#[derive(PartialEq)]
+enum Action {
+  ScheduleIncrement,
+  ScheduleDecrement,
+  Increment,
+  Decrement,
+  Quit,
+  None,
+}
+
+fn update(app: &mut App, msg: Action) -> Action {
+  match msg {
+    Action::Increment => {
+      app.counter += 1;
+    },
+    Action::Decrement => {
+      app.counter -= 1;
+    },
+    Action::ScheduleIncrement => {
+      let tx = app.action_tx.clone();
+      tokio::spawn(async move {
+        tokio::time::sleep(Duration::from_secs(5)).await;
+        tx.send(Action::Increment).unwrap();
+      });
+    },
+    Action::ScheduleDecrement => {
+      let tx = app.action_tx.clone();
+      tokio::spawn(async move {
+        tokio::time::sleep(Duration::from_secs(5)).await;
+        tx.send(Action::Decrement).unwrap();
+      });
+    },
+    Action::Quit => app.should_quit = true, // You can handle cleanup and exit here
+    _ => {},
+  };
+  Action::None
+}
+
+fn handle_event(app: &App, tx: mpsc::UnboundedSender<Action>) -> tokio::task::JoinHandle<()> {
+  let tick_rate = std::time::Duration::from_millis(250);
+  tokio::spawn(async move {
+    loop {
+      let action = if crossterm::event::poll(tick_rate).unwrap() {
+        if let crossterm::event::Event::Key(key) = crossterm::event::read().unwrap() {
+          if key.kind == crossterm::event::KeyEventKind::Press {
+            match key.code {
+              crossterm::event::KeyCode::Char('j') => Action::ScheduleIncrement,
+              crossterm::event::KeyCode::Char('k') => Action::ScheduleDecrement,
+              crossterm::event::KeyCode::Char('q') => Action::Quit,
+              _ => Action::None,
+            }
+          } else {
+            Action::None
+          }
+        } else {
+          Action::None
+        }
+      } else {
+        Action::None
+      };
+      if let Err(_) = tx.send(action) {
+        break;
+      }
+    }
+  })
+}
+
+async fn run() -> Result<()> {
+  let mut t = Terminal::new(CrosstermBackend::new(std::io::stderr()))?;
+
+  let (action_tx, mut action_rx) = mpsc::unbounded_channel();
+
+  let mut app = App { counter: 0, should_quit: false, action_tx, ticker: 0 };
+
+  let task = handle_event(&app, app.action_tx.clone());
+
+  loop {
+    t.draw(|f| {
+      ui(f, &mut app);
+    })?;
+
+    if let Some(action) = action_rx.recv().await {
+      update(&mut app, action);
+    }
+
+    if app.should_quit {
+      break;
+    }
+    app.ticker += 1;
+  }
+
+  task.abort();
+
+  Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+  initialize_panic_handler();
+  startup()?;
+  run().await?;
+  shutdown()?;
+  Ok(())
+}
+```
+
+### 비동기 이벤트 스트림
+
+이번 절에서는 Rust의 `async`/`await` 문법과 경량 그린 스레드(태스크)를 지원하는 Tokio 런타임을 활용하여 완전한 비동기 `EventHandler`를 구현해 보겠습니다.
+
+다음은 OS 스레드 기반 `std::thread`에서 비동기 태스크 기반 `tokio::spawn`으로 전환하는 과정을 보여주는 diff입니다. 동기 채널 `std::sync::mpsc` 대신 비동기 채널인 `tokio::sync::mpsc`를 사용하며, 채널에서 이벤트를 수신할 때 `.await`로 대기해야 하므로 `next()` 메서드 역시 `async fn`으로 변경됩니다.
+
+```diff
+  enum Event {
+    Key(crossterm::event::KeyEvent)
+  }
+
+  struct EventHandler {
+-   rx: std::sync::mpsc::Receiver<Event>,
++   rx: tokio::sync::mpsc::UnboundedReceiver<Event>,
+  }
+
+  impl EventHandler {
+    fn new() -> Self {
+      let tick_rate = std::time::Duration::from_millis(250);
+-     let (tx, rx) =  std::sync::mpsc::channel();
++     let (tx, mut rx) =  tokio::sync::mpsc::unbounded_channel();
+-     std::thread::spawn(move || {
++     tokio::spawn(async move {
+        loop {
+          if crossterm::event::poll(tick_rate).unwrap() {
+            match crossterm::event::read().unwrap() {
+              CrosstermEvent::Key(key) => {
+                if key.kind == event::KeyEventKind::Press {
+                  tx.send(Event::Key(key)).unwrap()
+                }
+              },
+              _ => unimplemented!(),
+            }
+          }
+        }
+      });
+
+      EventHandler { rx }
+    }
+
+-   fn next(&self) -> Result<Event> {
++   async fn next(&mut self) -> Result<Event> {
+-     Ok(self.rx.recv()?)
++     self.rx.recv().await.ok_or(color_eyre::eyre::eyre!("Unable to get event"))
+    }
+  }
+```
+
+이 단계까지는 동작 방식이 기존과 거의 같습니다. Tokio의 진정한 강력함을 끌어내려면 다중 비동기 스트림을 동시에 대기할 수 있는 `tokio::select!` 매크로를 함께 활용해야 합니다.
+
+[`tokio::select!` 매크로](https://tokio.rs/tokio/tutorial/select)를 사용하면 여러 비동기 퓨처나 스트림을 동시에 대기하면서, 그중 가장 먼저 완료되는 작업의 결과를 즉각 처리할 수 있습니다.
+
+**[참고]**
+>
+> `crossterm::event::EventStream::new()`를 사용하여 비동기 이벤트 스트림을 생성하려면 `event-stream` 피처가 켜져 있어야 합니다. 또한 스트림 조작을 위한 `futures` 크레이트와 `tokio` 런타임도 필요합니다.
+>
+> 아직 설정하지 않았다면 `Cargo.toml` 파일에 다음 내용을 추가하십시오.
+>
+> ```toml
+> crossterm = { version = "0.28.0", features = ["event-stream"] }
+> futures = "0.3.28"
+> tokio = { version = "1.32.0", features = ["full"] }
+> tokio-util = "0.7.9" # 다음 절에서 소개할 `CancellationToken`에 필요합니다.
+> ```
+>
+
+`select!` 매크로를 적용한 `EventHandler`의 모습은 다음과 같습니다.
+
+```rust
+use color_eyre::eyre::Result;
+use ratatui::crossterm::event::KeyEvent;
+use futures::{FutureExt, StreamExt};
+use tokio::{sync::mpsc, task::JoinHandle};
+
+#[derive(Clone, Copy, Debug)]
+pub enum Event {
+  Error,
+  Tick,
+  Key(KeyEvent),
+}
+
+#[derive(Debug)]
+pub struct EventHandler {
+  _tx: mpsc::UnboundedSender<Event>,
+  rx: mpsc::UnboundedReceiver<Event>,
+  task: Option<JoinHandle<()>>,
+}
+
+impl EventHandler {
+  pub fn new() -> Self {
+    let tick_rate = std::time::Duration::from_millis(250);
+
+    let (tx, rx) = mpsc::unbounded_channel();
+    let _tx = tx.clone();
+
+    let task = tokio::spawn(async move {
+      let mut reader = crossterm::event::EventStream::new();
+      let mut interval = tokio::time::interval(tick_rate);
+      loop {
+        let delay = interval.tick();
+        let crossterm_event = reader.next().fuse();
+        tokio::select! {
+          maybe_event = crossterm_event => {
+            match maybe_event {
+              Some(Ok(evt)) => {
+                match evt {
+                  crossterm::event::Event::Key(key) => {
+                    if key.kind == crossterm::event::KeyEventKind::Press {
+                      tx.send(Event::Key(key)).unwrap();
+                    }
+                  },
+                  _ => {},
+                }
+              }
+              Some(Err(_)) => {
+                tx.send(Event::Error).unwrap();
+              }
+              None => {},
+            }
+          },
+          _ = delay => {
+              tx.send(Event::Tick).unwrap();
+          },
+        }
+      }
+    });
+
+    Self { _tx, rx, task: Some(task) }
+  }
+
+  pub async fn next(&mut self) -> Result<Event> {
+    self.rx.recv().await.ok_or(color_eyre::eyre::eyre!("Unable to get event"))
+  }
+}
+```
+
+앞서 살펴보았듯이 `EventHandler::next()`가 `async` 메서드로 변경되었으므로 호출 시 반드시 `.await`를 지정해야 합니다. 이에 따라 `event_handler.next().await`를 호출하는 `run()` 함수 역시 `async fn run() -> Result<()>` 형태로 전환합니다.
+
+또한 이벤트 수신이 비동기 루프로 완전히 분리되었으므로, `update` 함수 내부에서 `crossterm::event::poll()`을 직접 호출할 필요가 없어졌습니다. 이제 `update` 함수가 가공된 `Event`를 인자로 직접 전달받도록 단순화합니다.
+
+`EventHandler` 코드를 `src/tui.rs` 모듈로 분리해 작성했다면, 메인 애플리케이션 코드는 다음과 같이 정돈됩니다.
+
+```rust
+mod tui;
+
+fn update(app: &mut App, event: Event) -> Result<()> {
+  if let Event::Key(key) = event {
+    match key.code {
+      Char('j') => app.counter += 1,
+      Char('k') => app.counter -= 1,
+      Char('q') => app.should_quit = true,
+      _ => {},
+    }
+  }
+  Ok(())
+}
+
+async fn run() -> Result<()> {
+
+  let mut events = tui::EventHandler::new(); // 변경됨
+
+  // ratatui 터미널
+  let mut t = Terminal::new(CrosstermBackend::new(std::io::stderr()))?;
+
+  // 애플리케이션 상태
+  let mut app = App { counter: 0, should_quit: false };
+
+  loop {
+    let event = events.next().await?; // 변경됨
+
+    // 애플리케이션 상태 업데이트
+    update(&mut app, event)?;
+
+    // 애플리케이션 렌더링
+    t.draw(|f| {
+      ui(f, &app);
+    })?;
+
+    // 애플리케이션 종료 처리
+    if app.should_quit {
+      break;
+    }
+  }
+
+  Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+  // 터미널 설정 초기화
+  startup()?;
+
+  let result = run().await;
+
+  // 앱 실행 결과(Result)를 언래핑하기 전에 터미널 설정을 원상 복구
+  shutdown()?;
+
+  result?;
+
+  Ok(())
+}
+```
+
+하지만 이 방식은 키 이벤트 감지만 비동기화했을 뿐, 애플리케이션 내부 로직 파이프라인 전체가 비동기로 동작하는 것은 아닙니다. 진정한 비동기 아키텍처를 완성하는 방법은 다음 절에서 다루겠습니다.
+
+### 액션 디스패치 시스템
+
+규모가 확장 가능한 완전한 비동기 TUI 애플리케이션을 구축하기 위한 핵심 기법 중 하나는 커맨드/액션/메시지 패턴(`Command`, `Action`, `Message`)을 도입하는 것입니다.
+
+**[팁]**
+>
+> 커맨드(Command) 패턴은 "메서드 호출 자체를 일급 객체로 실체화(reified method call)"하여 전달·보관·스케줄링할 수 있게 만드는 디자인 패턴입니다. 이 패턴에 대한 깊이 있는 설명은 로버트 나이스트롬의 [게임 프로그래밍 패턴 (Game Programming Patterns)](http://gameprogrammingpatterns.com/command.html)에서 확인하실 수 있습니다.
+>
+
+이 개념에 대한 자세한 내용은 공식 문서의 [Elm 아키텍처 (The Elm Architecture)](#appendix-concepts) 절에서도 살펴보실 수 있습니다.
+
+앞서 다룬 JSON 에디터 튜토리얼에서 배운 열거형(enum)을 활용하여 카운터 애플리케이션을 `Action` 중심 구조로 리팩터링해 보겠습니다. 핵심 아이디어는 애플리케이션이 취할 수 있는 모든 의도된 동작을 `Action` 열거형의 배리언트로 명확하게 정의하는 것입니다.
+
+```rust
+pub enum Action {
+  Tick,
+  Increment,
+  Decrement,
+  Quit,
+  None,
+}
+```
+
+원시 입력인 `Event`를 애플리케이션 도메인 의미를 갖는 `Action`으로 변환하는 `get_action` 함수를 추가합니다.
+
+```rust
+fn get_action(_app: &App, event: Event) -> Action {
+  if let Key(key) = event {
+    return match key.code {
+      Char('j') => Action::Increment,
+      Char('k') => Action::Decrement,
+      Char('q') => Action::Quit,
+      _ => Action::None,
+    };
+  };
+  Action::None
+}
+```
+
+**[팁]**
+>
+> `Action`에 `None` 배리언트를 직접 두는 대신, Rust의 표준 `Option<Action>` 타입을 활용하여 아무런 액션도 발생하지 않는 상태(`None`)를 표현할 수도 있습니다. 이 경우 코드는 다음과 같은 모습이 됩니다.
+>
+> ```rust
+> fn get_action(_app: &App, event: Event) -> Result<Option<Action>> {
+>   if let Key(key) = event {
+>     let action = match key.code {
+>       Char('j') => Action::Increment,
+>       Char('k') => Action::Decrement,
+>       Char('q') => Action::Quit,
+>       _ => return Ok(None),
+>     };
+>     return Ok(Some(action))
+>   };
+>   Ok(None)
+> }
+> ```
+>
+> 다만 튜토리얼의 명확한 흐름을 위해, 여기서는 당분간 `Action::None` 배리언트를 명시적으로 사용하는 방식을 유지하겠습니다.
+>
+
+`update` 함수는 이제 하위 레벨의 터미널 이벤트 대신 상위 레벨의 `Action`을 인자로 전달받아 상태를 변경합니다.
+
+```rust
+fn update(app: &mut App, action: Action) {
+  match action {
+    Action::Quit => app.should_quit = true,
+    Action::Increment => app.counter += 1,
+    Action::Decrement => app.counter -= 1,
+    Action::Tick => {},
+    _ => {},
+  };
+}
+
+```
+
+지금까지 살펴본 `Action` 열거형 기반의 단일 파일 카운터 앱 전체 코드는 다음과 같습니다.
+
+```rust
+mod tui;
+
+use color_eyre::eyre::Result;
+use ratatui::crossterm::event::Event;
+use ratatui::widgets::Paragraph;
+use ratatui::{
+    Frame,
+    crossterm::{
+        event::{self, Event::Key, KeyCode::Char},
+        execute,
+        terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
+    },
+};
+
+// 앱 상태
+struct App {
+  counter: i64,
+  should_quit: bool,
+}
+
+// 앱 액션
+pub enum Action {
+  Tick,
+  Increment,
+  Decrement,
+  Quit,
+  None,
+}
+
+// 앱 UI 렌더링 함수
+fn ui(app: &App, f: &mut Frame) {
+  f.render_widget(Paragraph::new(format!("Counter: {}", app.counter)), f.area());
+}
+
+fn get_action(_app: &App, event: Event) -> Action {
+  if let Key(key) = event {
+    return match key.code {
+      Char('j') => Action::Increment,
+      Char('k') => Action::Decrement,
+      Char('q') => Action::Quit,
+      _ => Action::None,
+    };
+  };
+  Action::None
+}
+
+fn update(app: &mut App, action: Action) {
+  match action {
+    Action::Quit => app.should_quit = true,
+    Action::Increment => app.counter += 1,
+    Action::Decrement => app.counter -= 1,
+    Action::Tick => {},
+    _ => {},
+  };
+}
+
+fn run() -> Result<()> {
+  // ratatui 터미널
+  let mut tui = tui::Tui::new()?.tick_rate(1.0).frame_rate(30.0);
+  tui.enter()?;
+
+  // 애플리케이션 상태
+  let mut app = App { counter: 0, should_quit: false };
+
+  loop {
+    let event = tui.next().await?; // 다음 이벤트가 올 때까지 블록 대기
+
+    if let Event::Render = event.clone() {
+      // 애플리케이션 렌더링
+      tui.draw(|f| {
+        ui(f, &app);
+      })?;
+    }
+    let action = get_action(&mut app, event); // 신규
+
+    // 애플리케이션 상태 업데이트
+    update(&mut app, action); // 신규
+
+    // 애플리케이션 종료
+    if app.should_quit {
+      break;
+    }
+  }
+
+  Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+  let result = run().await;
+
+  result?;
+
+  Ok(())
+}
+```
+
+단순한 카운터 기능을 구현하는 데 다소 많은 상용구(boilerplate) 코드가 들어간 것처럼 보일 수 있지만, `Action` 중심 설계를 도입하면 다음과 같은 강력한 이점들을 얻을 수 있습니다.
+
+첫째, 키 바인딩을 정적으로 고정하지 않고 동적으로 유연하게 매핑할 수 있습니다. 예를 들어 사용자가 키 매핑을 커스터마이징할 수 있도록 다음과 같은 TOML 설정 파일을 구성할 수 있습니다.
+
+```toml
+[keymap]
+"q" = "Quit"
+"j" = "Increment"
+"k" = "Decrement"
+```
+
+그런 다음 `App` 구조체에 키 매핑 테이블을 보관하는 필드를 추가합니다.
+
+```rust
+struct App {
+  counter: i64,
+  should_quit: bool,
+  // 신규 필드
+  keyconfig: HashMap<KeyCode, Action>
+}
+```
+
+사용자의 TOML 설정 파일로부터 `keyconfig` 맵을 구성해 두면, `get_action()` 함수에서 설정된 매핑 테이블을 조회하여 해당 키에 지정된 액션을 유연하게 찾아낼 수 있습니다.
+
+```rust
+fn get_action(app: &App, event: Event) -> Action {
+  if let Event::Key(key) = event {
+    return app.keyconfig.get(key.code).unwrap_or(Action::None)
+  };
+  Action::None
+}
+```
+
+둘째, 터미널 환경(`Tui`)이나 이벤트 수신 스레드(`EventHandler`)를 전혀 띄우지 않고도 `App`의 핵심 비즈니스 로직을 순수한 단위 테스트(Unit Test)로 격리 검증할 수 있습니다.
+
+```rust
+mod tests {
+  #[test]
+  fn test_app() {
+    let mut app = App::new();
+    let old_counter = app.counter;
+    update(&mut app, Action::Increment);
+    assert!(app.counter == old_counter + 1);
+  }
+}
+```
+
+위 테스트 코드처럼 실제 터미널이나 이벤트 루프를 구동하지 않고도, 특정 액션에 따른 상태 변화를 명확하게 단언(assert)할 수 있습니다. `Action`을 매개로 상태를 갱신하는 구조는 애플리케이션을 하나의 명확한 "상태 머신(State Machine)"으로 만들어 주므로, 코드의 예측 가능성과 테스트 용이성이 비약적으로 향상됩니다.
+
+순수 함수형 아키텍처를 선호한다면 불변(immutable) `AppState` 구조체를 정의하고, `update` 함수가 기존 상태를 변경하는 대신 새로운 `AppState` 인스턴스를 계산하여 반환하도록 설계할 수도 있습니다.
+
+```rust
+fn update(app_state: AppState, action: Action) -> AppState {
+  let mut state = app_state.clone();
+  state.counter += 1;
+  state
+}
+```
+
+**[참고]**
+>
+> [`Charm`의 `bubbletea`](https://github.com/charmbracelet/bubbletea) 역시 이러한 TEA(The Elm Architecture) 패러다임을 따릅니다. Go 언어로 작성된 카운터 예제의 `Update` 함수는 다음과 같습니다.
+>
+> ```go
+> func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+>     switch msg := msg.(type) {
+>
+>     // 키 입력 이벤트인가?
+>     case tea.KeyMsg:
+>         // 프로그램 종료 키 처리
+>         case "q":
+>             return m, tea.Quit
+>
+>         case "k":
+>             m.counter--
+>
+>         case "j":
+>             m.counter++
+>     }
+>
+>     // 커맨드를 반환하지 않는 경우
+>     return m, nil
+> }
+> ```
+>
+
+Go의 Bubbletea 프레임워크처럼, `update` 실행 결과로 새로운 상태와 함께 다음에 즉시 실행할 후속 `Action`이나 커맨드를 반환하도록 구성하는 것도 가능합니다.
+
+```rust
+fn update(app_state: AppState, action: Action) -> (AppState, Action) {
+  let mut state = app_state.clone();
+  state.counter += 1;
+  (state, Action::None) // 후속 액션 없음
+  // 또는
+  (state, Action::Tick) // 앱이 강제로 틱을 발생시키도록 지정
+}
+```
+
+다만 이러한 순수 함수형 방식을 도입하려면 이벤트 루프의 `run` 함수 구조를 추가로 손봐야 하며, Rust의 소유권 모델상 상태 구조체를 효율적으로 복제(`Clone`)하거나 공유하기 위한 추가적인 설계 비용이 발생합니다.
+
+따라서 본 튜토리얼에서는 보다 직관적이고 실용적인 가변(mutable) `&mut App` 갱신 방식을 유지하겠습니다.
+
+```rust
+fn update(app: &mut App, action: Action) {
+  match action {
+    Action::Quit => app.should_quit = true,
+    Action::Increment => app.counter += 1,
+    Action::Decrement => app.counter -= 1,
+    Action::Tick => {},
+    _ => {},
+  };
+}
+```
+
+`Action` 패턴의 또 다른 핵심 이점은 채널을 통해 액션 메시지를 전송함으로써 백그라운드 태스크나 다른 컴포넌트가 애플리케이션의 다음 동작을 자유롭게 트리거할 수 있다는 것입니다. 이 메커니즘을 다음 절에서 본격적으로 살펴보겠습니다.
+
+### 전체 비동기 액션 파이프라인
+
+`Event`와 `Action`이 분리되었으므로, 이제 `Action` 전용의 `tokio::sync::mpsc` 채널을 신설해 보겠습니다. 이렇게 액션 채널을 구축하면 어느 비동기 태스크에서든 채널로 `Action`을 보내기만 하면 안전하게 상태 업데이트를 발생시킬 수 있습니다.
+
+다음은 액션 채널을 도입하여 리팩터링한 `run` 함수입니다. 비동기 작업에서도 액션을 발행할 수 있도록 송신자(`action_tx`) 복제본을 `App` 내부에 보관합니다.
+
+```rust
+async fn run() -> Result<()> {
+    let (action_tx, mut action_rx) = mpsc::unbounded_channel(); // 신규
+
+    // ratatui 터미널
+    let mut tui = tui::Tui::new()?.tick_rate(1.0).frame_rate(30.0);
+    tui.enter()?;
+
+    // 애플리케이션 상태
+    let mut app = App {
+        counter: 0,
+        should_quit: false,
+        action_tx: action_tx.clone(),
+    };
+
+    loop {
+        let e = tui.next().await?;
+        match e {
+            tui::Event::Quit => action_tx.send(Action::Quit)?,
+            tui::Event::Tick => action_tx.send(Action::Tick)?,
+            tui::Event::Render => action_tx.send(Action::Render)?,
+            tui::Event::Key(_) => {
+                let action = get_action(&app, e);
+                action_tx.send(action.clone())?;
+            }
+            _ => {}
+        };
+
+        while let Ok(action) = action_rx.try_recv() {
+            // 애플리케이션 상태 업데이트
+            update(&mut app, action.clone());
+            // Action::Render를 수신했을 때만 렌더링 수행
+            if let Action::Render = action {
+                tui.draw(|f| {
+                    ui(f, &mut app);
+                })?;
+            }
+        }
+
+        // 애플리케이션 종료
+        if app.should_quit {
+            break;
+        }
+    }
+    tui.exit()?;
+
+    Ok(())
+}
+```
+
+이렇게 코드를 재구성해도 외부에서 볼 때는 기존과 동일하게 동작합니다.
+
+하지만 이제 `App`이 액션 송신단인 `action_tx`를 가지고 있으므로, 백그라운드에서 임의의 비동기 작업을 스케줄링하고 그 결과를 다시 메인 루프로 전달할 수 있게 되었습니다. 예를 들어 대문자 `J`와 `K` 키를 눌렀을 때 비동기 네트워크 요청을 모사한 후 카운터를 변경하는 시나리오를 구현해 보겠습니다.
+
+먼저 새로운 동작을 표현할 수 있도록 `Action` 열거형을 확장합니다.
+
+```rust
+#[derive(Clone)]
+pub enum Action {
+    Tick,
+    Increment,
+    Decrement,
+    NetworkRequestAndThenIncrement, // 신규
+    NetworkRequestAndThenDecrement, // 신규
+    Quit,
+    Render,
+    None,
+}
+```
+
+이어서 대문자 `J`, `K` 입력을 새 액션에 매핑하도록 `get_action` 함수를 수정합니다.
+
+```rust
+fn get_action(_app: &App, event: Event) -> Action {
+    match event {
+        Event::Error => Action::None,
+        Event::Tick => Action::Tick,
+        Event::Render => Action::Render,
+        Event::Key(key) => {
+            match key.code {
+                Char('j') => Action::Increment,
+                Char('k') => Action::Decrement,
+                Char('J') => Action::NetworkRequestAndThenIncrement, // 신규
+                Char('K') => Action::NetworkRequestAndThenDecrement, // 신규
+                Char('q') => Action::Quit,
+                _ => Action::None,
+            }
+        }
+        _ => Action::None,
+    }
+}
+```
+
+마지막으로 `update` 함수 내에서 `tokio::spawn`을 호출하여 비동기 작업을 백그라운드로 실행하고, 작업이 끝나면 송신 채널로 후속 액션을 보내도록 구현합니다.
+
+```rust
+fn update(app: &mut App, action: Action) {
+    match action {
+        Action::Increment => {
+            app.counter += 1;
+        }
+        Action::Decrement => {
+            app.counter -= 1;
+        }
+        Action::NetworkRequestAndThenIncrement => {
+            let tx = app.action_tx.clone();
+            tokio::spawn(async move {
+                tokio::time::sleep(Duration::from_secs(5)).await; // 네트워크 요청 시뮬레이션
+                tx.send(Action::Increment).unwrap();
+            });
+        }
+        Action::NetworkRequestAndThenDecrement => {
+            let tx = app.action_tx.clone();
+            tokio::spawn(async move {
+                tokio::time::sleep(Duration::from_secs(5)).await; // 네트워크 요청 시뮬레이션
+                tx.send(Action::Decrement).unwrap();
+            });
+        }
+        Action::Quit => app.should_quit = true,
+        _ => {}
+    };
+}
+```
+
+전체 비동기 액션 파이프라인이 통합된 카운터 앱의 전체 코드는 다음과 같습니다.
+
+```rust
+mod tui;
+
+use std::time::Duration;
+
+use color_eyre::eyre::Result;
+use ratatui::{
+    crossterm::event::KeyCode::Char,
+    layout::Alignment,
+    style::{Color, Style},
+    widgets::{Block, BorderType, Borders, Paragraph},
+    Frame,
+};
+use tokio::sync::mpsc::{self, UnboundedSender};
+use tui::Event;
+
+// 앱 상태
+struct App {
+    counter: i64,
+    should_quit: bool,
+    action_tx: UnboundedSender<Action>,
+}
+
+// 앱 액션
+// ANCHOR: action_enum
+#[derive(Clone)]
+pub enum Action {
+    Tick,
+    Increment,
+    Decrement,
+    NetworkRequestAndThenIncrement, // 신규
+    NetworkRequestAndThenDecrement, // 신규
+    Quit,
+    Render,
+    None,
+}
+// ANCHOR_END: action_enum
+
+// 앱 UI 렌더링 함수
+fn ui(frame: &mut Frame, app: &mut App) {
+    let area = frame.area();
+    frame.render_widget(
+        Paragraph::new(format!(
+            "Press j or k to increment or decrement.\n\nCounter: {}",
+            app.counter,
+        ))
+        .block(
+            Block::default()
+                .title("ratatui async counter app")
+                .title_alignment(Alignment::Center)
+                .borders(Borders::ALL)
+                .border_type(BorderType::Rounded),
+        )
+        .style(Style::default().fg(Color::Cyan))
+        .alignment(Alignment::Center),
+        area,
+    );
+}
+
+// ANCHOR: get_action
+fn get_action(_app: &App, event: Event) -> Action {
+    match event {
+        Event::Error => Action::None,
+        Event::Tick => Action::Tick,
+        Event::Render => Action::Render,
+        Event::Key(key) => {
+            match key.code {
+                Char('j') => Action::Increment,
+                Char('k') => Action::Decrement,
+                Char('J') => Action::NetworkRequestAndThenIncrement, // 신규
+                Char('K') => Action::NetworkRequestAndThenDecrement, // 신규
+                Char('q') => Action::Quit,
+                _ => Action::None,
+            }
+        }
+        _ => Action::None,
+    }
+}
+// ANCHOR_END: get_action
+
+// ANCHOR: update
+fn update(app: &mut App, action: Action) {
+    match action {
+        Action::Increment => {
+            app.counter += 1;
+        }
+        Action::Decrement => {
+            app.counter -= 1;
+        }
+        Action::NetworkRequestAndThenIncrement => {
+            let tx = app.action_tx.clone();
+            tokio::spawn(async move {
+                tokio::time::sleep(Duration::from_secs(5)).await; // 네트워크 요청 시뮬레이션
+                tx.send(Action::Increment).unwrap();
+            });
+        }
+        Action::NetworkRequestAndThenDecrement => {
+            let tx = app.action_tx.clone();
+            tokio::spawn(async move {
+                tokio::time::sleep(Duration::from_secs(5)).await; // 네트워크 요청 시뮬레이션
+                tx.send(Action::Decrement).unwrap();
+            });
+        }
+        Action::Quit => app.should_quit = true,
+        _ => {}
+    };
+}
+// ANCHOR_END: update
+
+// ANCHOR: run
+async fn run() -> Result<()> {
+    let (action_tx, mut action_rx) = mpsc::unbounded_channel(); // 신규
+
+    // ratatui 터미널
+    let mut tui = tui::Tui::new()?.tick_rate(1.0).frame_rate(30.0);
+    tui.enter()?;
+
+    // 애플리케이션 상태
+    let mut app = App {
+        counter: 0,
+        should_quit: false,
+        action_tx: action_tx.clone(),
+    };
+
+    loop {
+        let e = tui.next().await?;
+        match e {
+            tui::Event::Quit => action_tx.send(Action::Quit)?,
+            tui::Event::Tick => action_tx.send(Action::Tick)?,
+            tui::Event::Render => action_tx.send(Action::Render)?,
+            tui::Event::Key(_) => {
+                let action = get_action(&app, e);
+                action_tx.send(action.clone())?;
+            }
+            _ => {}
+        };
+
+        while let Ok(action) = action_rx.try_recv() {
+            // 애플리케이션 상태 업데이트
+            update(&mut app, action.clone());
+            // Action::Render를 수신했을 때만 렌더링 수행
+            if let Action::Render = action {
+                tui.draw(|f| {
+                    ui(f, &mut app);
+                })?;
+            }
+        }
+
+        // 애플리케이션 종료
+        if app.should_quit {
+            break;
+        }
+    }
+    tui.exit()?;
+
+    Ok(())
+}
+// ANCHOR_END: run
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let result = run().await;
+
+    result?;
+
+    Ok(())
+}
+```
+
+이로써 비동기 I/O나 백그라운드 작업을 자유롭게 스폰하면서도, 스레드 안전하게 상태를 갱신하고 화면을 렌더링하는 견고한 Tokio 기반 TUI 애플리케이션 아키텍처가 완성되었습니다.
+
+### 전체 비동기 이벤트 핸들링
+
+애플리케이션을 보다 비동기적인 방식으로 동작하게 만드는 방법에는 여러 가지가 있습니다. 가장 손쉬운 방법은 기존의 `EventHandler`에 더 다양한 `Event` 배리언트를 추가하는 것입니다. 구체적으로는 메인 실행 루프에서 `Event::Render` 배리언트를 수신했을 때만 렌더링을 수행하도록 구성하고 싶습니다.
+
+```rust
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub enum Event {
+  Quit,
+  Error,
+  Tick,
+  Render, // 신규
+  Key(KeyEvent),
+}
+```
+
+개인적으로 선호하는 또 다른 방법은 `EventHandler` 구조체와 `Terminal` 기능을 하나로 통합하는 것입니다. 이를 위해 기존의 `EventHandler` 구조체 이름을 `Tui` 구조체로 변경하겠습니다. 또한 애플리케이션의 기능을 더욱 확장하기 위해 몇 가지 `Event` 배리언트를 추가하겠습니다.
+
+다음은 업데이트된 `Tui` 구조체의 핵심 코드 일부입니다. 코드 블록 오른쪽 상단의 "숨겨진 줄 표시(Show hidden lines)" 버튼을 클릭하거나 본서의 [터미널 및 이벤트 핸들러 레시피](/recipes/apps/terminal-and-event-handler/) 절에서 이 구조체의 전체 코드를 확인하실 수 있습니다.
+
+여기서 주목해야 할 핵심은 `tokio::select!`를 통해 폴링할 수 있는 `tick_interval`, `render_interval`, 그리고 `reader` 스트림을 생성한다는 점입니다. 이를 통해 키 입력을 기다리는 동안에도 일정한 주기마다 `Event::Tick`과 `Event::Render`가 계속해서 전송됩니다.
+
+```rust
+#[derive(Clone, Debug)]
+pub enum Event {
+  Init,
+  Quit,
+  Error,
+  Closed,
+  Tick,
+  Render,
+  FocusGained,
+  FocusLost,
+  Paste(String),
+  Key(KeyEvent),
+  Mouse(MouseEvent),
+  Resize(u16, u16),
+}
+
+pub struct Tui {
+  pub terminal: ratatui::Terminal<Backend<std::io::Stderr>>,
+  pub task: JoinHandle<()>,
+  pub event_rx: UnboundedReceiver<Event>,
+  pub event_tx: UnboundedSender<Event>,
+  pub frame_rate: f64,
+  pub tick_rate: f64,
+}
+
+impl Tui {
+  pub fn start(&mut self) {
+    let tick_delay = std::time::Duration::from_secs_f64(1.0 / self.tick_rate);
+    let render_delay = std::time::Duration::from_secs_f64(1.0 / self.frame_rate);
+    let _event_tx = self.event_tx.clone();
+    self.task = tokio::spawn(async move {
+      let mut reader = crossterm::event::EventStream::new();
+      let mut tick_interval = tokio::time::interval(tick_delay);
+      let mut render_interval = tokio::time::interval(render_delay);
+      loop {
+        let tick_delay = tick_interval.tick();
+        let render_delay = render_interval.tick();
+        let crossterm_event = reader.next().fuse();
+        tokio::select! {
+          maybe_event = crossterm_event => {
+            match maybe_event {
+              Some(Ok(evt)) => {
+                match evt {
+                  CrosstermEvent::Key(key) => {
+                    if key.kind == KeyEventKind::Press {
+                      _event_tx.send(Event::Key(key)).unwrap();
+                    }
+                  },
+                }
+              }
+              Some(Err(_)) => {
+                _event_tx.send(Event::Error).unwrap();
+              }
+              None => {},
+            }
+          },
+          _ = tick_delay => {
+              _event_tx.send(Event::Tick).unwrap();
+          },
+          _ = render_delay => {
+              _event_tx.send(Event::Render).unwrap();
+          },
+        }
+      }
+    });
+  }
+```
+
+이 `Tui` 구조체에는 여러 가지 개선 사항이 적용되었습니다.
+
+1. `Deref`와 `DerefMut`를 구현하여, `tui.draw(|f| ...)`를 호출하면 내부적으로 `tui.terminal.draw(|f| ...)`가 호출되도록 했습니다.
+2. `startup()` 및 `shutdown()` 기능을 `Tui` 구조체 내부로 이전했습니다.
+3. tokio 태스크의 시작과 중지를 더욱 원활하게 관리할 수 있도록 `CancellationToken`을 추가했습니다.
+4. `Resize`, `Focus`, `Paste`에 대응하는 `Event` 배리언트를 추가했습니다.
+5. `tick_rate`와 `frame_rate`를 설정하고, `mouse` 또는 `paste` 이벤트 활성화 여부를 지정할 수 있는 메서드를 추가했습니다.
+
+다음은 완전히 비동기화된 애플리케이션의 전체 코드입니다.
+
+```rust
+mod tui;
+
+use color_eyre::eyre::Result;
+use ratatui::{Frame, crossterm::event::KeyCode::Char, widgets::Paragraph};
+use tui::Event;
+use tui::Event;
+
+// 앱 상태
+struct App {
+  counter: i64,
+  should_quit: bool,
+}
+
+// 앱 UI 렌더링 함수
+fn ui(f: &mut Frame, app: &App) {
+  f.render_widget(Paragraph::new(format!("Counter: {}", app.counter)), f.area());
+}
+
+fn update(app: &mut App, event: Event) {
+  match event {
+    Event::Key(key) => {
+      match key.code {
+        Char('j') => app.counter += 1,
+        Char('k') => app.counter -= 1,
+        Char('q') => app.should_quit = true,
+        _ => {}
+      }
+    },
+    _ => {},
+  };
+}
+
+async fn run() -> Result<()> {
+  // ratatui 터미널
+  let mut tui = tui::Tui::new()?.tick_rate(1.0).frame_rate(30.0);
+  tui.enter()?;
+
+  // 애플리케이션 상태
+  let mut app = App { counter: 0, should_quit: false };
+
+  loop {
+    let event = tui.next().await?; // 다음 이벤트가 올 때까지 대기
+
+    if let Event::Render = event.clone() {
+      // 애플리케이션 렌더링
+      tui.draw(|f| {
+        ui(f, &app);
+      })?;
+    }
+
+    // 애플리케이션 상태 업데이트
+    update(&mut app, event);
+
+    // 애플리케이션 종료
+    if app.should_quit {
+      break;
+    }
+  }
+  tui.exit()?;
+
+  Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+  let result = run().await;
+
+  result?;
+
+  Ok(())
+}
+```
+
+위 코드는 일정한 프레임 레이트로 렌더링이 수행되도록 보장합니다. 직접 프레임 레이트와 틱 레이트 값을 변경해 보면서 CPU 사용량이 어떻게 달라지는지 확인해 보는 것도 좋은 실습이 될 것입니다.
+
+비록 애플리케이션 렌더링은 비동기식으로 동작하지만, 사용자 "액션" 역시 비동기 방식으로 수행할 수 있어야 합니다. 다음 절에서는 애플리케이션이 진정한 비동기 기능을 갖추도록 이를 개선해 보겠습니다.
+
+### 결론 및 정리
+
+지금까지 Ratatui를 사용하여 `async` 비동기 애플리케이션을 구축하는 기본 프레임워크를 살펴보았습니다. 구체적으로는 `tokio`와 `crossterm`의 비동기 기능을 활용하여 `Render` 배리언트를 포함하는 `Event` 및 `Action` 열거형을 만드는 방법을 배웠습니다. 또한 `tokio` 채널을 사용하여 도메인 고유의 비동기 작업을 병행 실행하기 위해 `Action`을 전달하는 방법도 확인했습니다.
+
+공식 문서에는 [`컴포넌트 기반 아키텍처 (Component-based Architecture)`](#appendix-concepts) 설정을 다루는 템플릿에 관한 추가 정보가 수록되어 있습니다.
+
+### 스스로 해보기
+
+1. 틱 레이트를 250ms에서 16ms로 바꾸고 `top` 명령으로 CPU 사용량을 비교해 보세요. 화면에 변화가 없는데도 매 틱마다 다시 그리는 비용이 얼마인지 몸으로 확인하는 실험입니다.
+2. 1초에 한 번 자동으로 카운터가 증가하는 모드를 추가해 보세요. `Action::Tick`을 만들고, 이벤트 핸들러 태스크에서 시간을 재면 됩니다.
+3. `Action`을 화면에 로그로 남겨 보세요. 최근 10개만 보관하면 디버깅할 때 매우 유용합니다. 3부의 로그 뷰어 예제와 거의 같은 구조입니다.
+4. `mpsc::unbounded_channel`과 `mpsc::channel(16)`의 차이를 실험해 보세요. 전자는 생산자가 절대 막히지 않고, 후자는 수신자가 느리면 생산자가 기다립니다. 어느 쪽이 여러분의 앱에 맞는지는 "입력을 잃어도 되는가"로 결정하면 됩니다.
+
+## 5. 실전 복합 앱: 대화형 JSON 에디터
+
+앞서 Hello Ratatui와 Counter 앱의 기초를 다루었으므로, 이제 보다 복합적이고 완성도 높은 애플리케이션을 구축하고 관리할 준비가 되었습니다.
+
+이번 튜토리얼에서는 사용자가 키-값(key-value) 쌍을 손쉽게 입력할 수 있는 인터페이스를 제공하고, 이를 JSON 형식으로 변환하여 `stdout`으로 출력하는 애플리케이션을 제작합니다. 이 애플리케이션의 목적은 사용자가 쉼표나 대괄호, 중괄호 같은 문법 기호를 직접 신경 쓸 필요 없이, 깔끔하고 올바른 JSON 데이터를 생성할 수 있는 직관적인 인터페이스를 제공하는 것입니다.
+
+완성된 프로그램을 실행했을 때의 동작 예시는 다음 GIF와 같습니다.
+
+![데모](https://vhs.charm.sh/vhs-5VaEPLZP2OlOxPPAIiLqbF.gif)
+
+### 프로젝트 초기화
+
+먼저 다음 명령어로 새 Rust 프로젝트를 생성합니다.
+
+```bash
+cargo new ratatui-json-editor
+```
+
+그리고 `Cargo.toml` 파일에 다음 의존성을 추가합니다.
+
+```toml
+
+[dependencies]
+ratatui = "0.30.2"
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+```
+
+또는 해당 라이브러리들의 최신 버전을 사용해도 무방합니다.
+
+또는 해당 라이브러리들의 최신 버전을 사용해도 무방합니다.
+### 파일 구조
+
+이제 `src/` 디렉터리 안에 두 개의 파일을 새로 생성하여 다음과 같은 구조를 만듭니다.
+
+```text
+src
+├── main.rs
+├── ui.rs
+└── app.rs
+```
+
+이 구조는 상태(state) 파일, UI 파일, 그리고 이 둘을 하나로 엮어주는 메인 파일로 구성되는 `ratatui` 소규모 애플리케이션의 일반적인 설계 패턴을 따릅니다.
+
+#### main.rs 구조
+
+많은 Ratatui 애플리케이션에서 `main` 파일은 시작/종료 루프와 때에 따라 이벤트 핸들링을 담당하는 진입점 역할을 합니다. 이벤트를 처리하는 다양한 방법은 [이벤트 핸들링 (Event Handling)](#appendix-concepts) 문서를 참조하세요.
+
+이 애플리케이션의 `main` 함수에서는 초기화 단계를 실행하고 메인 루프를 시작합니다. 또한 메인 루프의 제어 로직과 이벤트 핸들링 역시 이 파일에 함께 작성할 것입니다.
+
+### Main 함수
+
+`main` 함수에서는 터미널을 설정하고, 애플리케이션 상태를 생성한 뒤 앱을 실행하며, 마지막으로 터미널을 진입 전의 원래 상태로 복원합니다.
+
+애플리케이션 실행 전 준비 단계
+
+`ratatui` 애플리케이션은 화면 전체를 차지하고 모든 키보드 입력을 가로채므로, `main` 함수의 시작 부분에 몇 가지 상용구 코드가 필요합니다.
+
+```rust
+use ratatui::crossterm::event::EnableMouseCapture;
+use ratatui::crossterm::execute;
+use ratatui::crossterm::terminal::{enable_raw_mode, EnterAlternateScreen};
+use std::io;
+```
+
+```rust
+fn main() -> Result<(), Box<dyn Error>> {
+    // 터미널 설정
+    enable_raw_mode()?;
+    let mut stderr = io::stderr(); // 특수한 경우입니다. 일반적으로는 stdout을 사용해도 좋습니다.
+    execute!(stderr, EnterAlternateScreen, EnableMouseCapture)?;
+    // --생략--
+```
+
+여기서 출력 대상으로 `stderr`를 사용하고 있음을 알 수 있습니다. 그 이유는 사용자가 완성된 JSON 출력을 `ratatui-tutorial > output.json`과 같이 다른 프로그램이나 파일로 파이프 연결할 수 있도록 지원하기 위함입니다. 이를 구현하기 위해 `stderr`가 `stdout`과 별개의 스트림으로 리다이렉트된다는 점을 이용합니다. 즉, TUI 화면 렌더링 출력은 `stderr`로 보내고, 최종 완성된 JSON 데이터는 `stdout`으로 출력하는 것입니다.
+
+자세한 내용은 [crossterm 공식 문서](https://docs.rs/crossterm/latest/crossterm/)를 참조하세요.
+
+상태 생성 및 루프 시작
+
+애플리케이션 실행을 위한 터미널 환경 준비가 끝났으므로, 이제 애플리케이션을 실제로 구동할 차례입니다.
+
+먼저 프로그램의 모든 상태를 보관할 `App` 인스턴스를 생성한 다음, 이벤트 처리 및 화면 렌더링 루프를 담당하는 함수를 호출합니다.
+
+```rust
+    // --생략--
+    let backend = CrosstermBackend::new(stderr);
+    let mut terminal = Terminal::new(backend)?;
+
+    // 앱 생성 및 실행
+    let mut app = App::new();
+    let res = run_app(&mut terminal, &mut app);
+    // --생략--
+```
+
+애플리케이션 실행 후 복원 단계
+
+`ratatui` 애플리케이션은 [실행 전 상용구](#애플리케이션-실행-전-준비-단계)를 통해 사용자의 터미널 상태를 변경했기 때문에, 애플리케이션이 종료될 때 변경 사항을 취소하고 터미널을 진입 전 원래 상태로 되돌려 놓아야 합니다.
+
+이 복원 함수들은 대부분 앞서 실행했던 설정 함수의 반대 동작을 수행합니다.
+
+```rust
+use ratatui::crossterm::event::DisableMouseCapture;
+use ratatui::crossterm::terminal::{disable_raw_mode, LeaveAlternateScreen};
+```
+
+```rust
+    // --생략--
+    // 터미널 복원
+    disable_raw_mode()?;
+    execute!(
+        terminal.backend_mut(),
+        LeaveAlternateScreen,
+        DisableMouseCapture
+    )?;
+    terminal.show_cursor()?;
+    // --생략--
+```
+
+만약 이 종료 상용구 코드를 거치지 않고 애플리케이션이 비정상 종료되면 터미널이 매우 이상하게 동작하며, 대개의 경우 사용자가 해당 터미널 세션을 닫고 새 창을 열어야 합니다. 따라서 오류가 발생하더라도 마지막 복원 코드가 반드시 실행될 수 있도록 에러를 적절히 처리하는 것이 매우 중요합니다.
+
+```rust
+    // --생략--
+    if let Ok(do_print) = res {
+        if do_print {
+            app.print_json()?;
+        }
+    } else if let Err(err) = res {
+        println!("{err:?}");
+    }
+
+    Ok(())
+}
+```
+
+상용구 끝부분의 `if` 문은 `run_app` 함수에서 에러가 발생했는지, 아니면 정상적인 `Ok` 상태를 반환했는지를 검사합니다. `Ok` 상태를 반환받았다면 JSON 데이터를 출력해야 하는지 여부를 확인합니다.
+
+만약 `execute!(LeaveAlternateScreen)`을 호출하기 전에 JSON 출력 함수를 먼저 호출하면, 출력 내용이 이전 대체 화면(alternate screen)에 렌더링되어 화면을 빠져나오는 순간 함께 사라져 버립니다. (이 동작 원리는 [Crossterm 문서](https://docs.rs/crossterm/latest/crossterm/terminal/struct.LeaveAlternateScreen.html)를 참조하세요.)
+
+따라서 이 모든 과정을 종합한 완성된 `main` 함수는 다음과 같습니다.
+
+```rust
+// ANCHOR: setup_boilerplate
+fn main() -> Result<(), Box<dyn Error>> {
+    // 터미널 설정
+    enable_raw_mode()?;
+    let mut stderr = io::stderr(); // 특수한 경우입니다. 일반적으로는 stdout을 사용해도 좋습니다.
+    execute!(stderr, EnterAlternateScreen, EnableMouseCapture)?;
+    // ANCHOR_END: setup_boilerplate
+    // ANCHOR: application_startup
+    let backend = CrosstermBackend::new(stderr);
+    let mut terminal = Terminal::new(backend)?;
+
+    // 앱 생성 및 실행
+    let mut app = App::new();
+    let res = run_app(&mut terminal, &mut app);
+    // ANCHOR_END: application_startup
+
+    // ANCHOR: ending_boilerplate
+    // 터미널 원상 복원
+    disable_raw_mode()?;
+    execute!(
+        terminal.backend_mut(),
+        LeaveAlternateScreen,
+        DisableMouseCapture
+    )?;
+    terminal.show_cursor()?;
+    // ANCHOR_END: ending_boilerplate
+
+    // ANCHOR: final_print
+    if let Ok(do_print) = res {
+        if do_print {
+            app.print_json()?;
+        }
+    } else if let Err(err) = res {
+        println!("{err:?}");
+    }
+
+    Ok(())
+}
+// ANCHOR_END: final_print
+```
+
+### `run_app` 함수
+
+이 함수에서 실제 애플리케이션 로직을 구현하기 시작합니다.
+
+#### 메서드 시그니처
+
+먼저 메서드 시그니처부터 살펴보겠습니다.
+
+```rust
+fn run_app<B: Backend>(terminal: &mut Terminal<B>, app: &mut App) -> io::Result<bool>
+where
+    io::Error: From<B::Error>,
+{
+    // --생략--
+```
+
+이 함수가 `ratatui::backend::Backend` 트레이트를 제네릭 매개변수로 작성되었음을 알 수 있습니다. 이전 섹션들에서는 `CrosstermBackend`를 직접 명시(하드코딩)했으나, 이와 같이 트레이트 접근법을 취하면 특정 백엔드에 종속되지 않는 백엔드 독립적(backend-agnostic) 코드를 작성할 수 있습니다.
+
+이 메서드는 `ratatui::backend::Backend` 트레이트를 구현하는 `Terminal` 타입의 객체를 인자로 받습니다. 이 트레이트는 `ratatui`에 기본 포함된 세 가지 공식 지원 백엔드(`TestBackend`까지 포함하면 네 가지)를 포괄하며, 서드파티 백엔드 구현도 지원합니다.
+
+또한 `run_app`은 본 프로젝트에서 정의한 애플리케이션 상태 객체에 대한 가변 참조(`&mut App`)를 필요로 합니다.
+
+반환 타입은 기본적으로 `io::Result<bool>`이지만, 한 가지 추가 제약 조건이 붙어 있습니다: 바로 `io::Error: From<B::Error>`입니다. 이는 `Terminal::draw()`가 백엔드 고유의 에러 타입을 사용하는 `Result`를 반환하기 때문에, `?` 연산자로 에러를 전파하려면 해당 에러가 `io::Error`로 변환될 수 있어야 하기 때문입니다.
+
+이러한 에러 변환 조건을 설정해 두면, `run_app` 내부에서 `event::read()`와 `terminal.draw(...)` 양쪽 모두에 `?` 연산자를 자유롭게 사용하면서도, 완성된 JSON의 출력 여부를 나타내는 `Ok(true)` 또는 `Ok(false)`를 깔끔하게 반환할 수 있습니다.
+
+#### UI 루프
+
+`ratatui`는 개발자가 직접 이벤트 및 UI 루프를 구현해야 하므로, 다음과 같은 코드로 메인 루프를 갱신합니다.
+
+```rust
+    // --생략--
+    loop {
+        terminal.draw(|f| ui(f, app))?;
+        // --생략--
+```
+
+위의 `draw` 호출 동작을 간략히 분석해 보겠습니다.
+
+- `terminal`은 인자로 전달받은 `Terminal<Backend>` 인스턴스입니다.
+- `draw`는 터미널에 `Frame`을 그리도록 지시하는 `ratatui` 명령입니다[^note].
+- `|f| ui(f, &app)`는 클로저로 전달된 `f: <Frame>`을 `ui` 함수에 전달하며, `ui` 함수가 해당 `Frame` 위에 위젯을 렌더링하도록 지시합니다.
+
+<!-- prettier-ignore -->
+
+[^note]: 엄밀히 말하면 이는 `Terminal<Backend>`에 전달하는 명령이지만, 이 차이가 유의미한 경우는 `TestBackend`를 다룰 때뿐입니다.
+
+여기서 `ui` 함수에 애플리케이션 상태의 불변 참조를 전달한다는 점에 주목하십시오. 이는 나중에 중요한 의미를 갖습니다.
+
+### 이벤트 핸들링
+
+앱 구동 준비를 마치고 UI 렌더링 설정까지 완료했으므로, 이제 이벤트 핸들링을 구현해 보겠습니다.
+
+#### 폴링
+
+`crossterm`을 사용하고 있으므로, 다음과 같이 키보드 이벤트를 간단히 폴링할 수 있습니다.
+
+```rust
+if let Event::Key(key) = event::read()? {
+    dbg!(key.code)
+}
+```
+
+그런 다음 그 결과를 매칭하면 됩니다.
+
+대안으로 백그라운드에서 스레드를 실행하여 `Event`를 폴링하고 전송하도록 구성할 수도 있지만, 여기서는 설명의 편의를 위해 단순한 방식을 유지하겠습니다.
+
+이벤트 폴링 프로세스는 사용하는 백엔드에 따라 달라질 수 있으므로, 자세한 내용은 해당 백엔드의 문서를 참조해야 합니다.
+
+##### 메인 화면
+
+먼저 `CurrentScreen::Main`에 대한 키 바인딩 및 이벤트 처리를 살펴보겠습니다.
+
+```rust
+        // --snip--
+        if let Event::Key(key) = event::read()? {
+            if key.kind == event::KeyEventKind::Release {
+                // Skip events that are not KeyEventKind::Press
+                continue;
+            }
+            match app.current_screen {
+                CurrentScreen::Main => match key.code {
+                    KeyCode::Char('e') => {
+                        app.current_screen = CurrentScreen::Editing;
+                        app.currently_editing = Some(CurrentlyEditing::Key);
+                    }
+                    KeyCode::Char('q') => {
+                        app.current_screen = CurrentScreen::Exiting;
+                    }
+                    _ => {}
+                },
+                // --snip--
+```
+
+`Main` 열거형 배리언트와 매칭한 후 이벤트를 매칭합니다. 사용자가 메인 화면에 있을 때는 두 가지 키 바인딩만 존재하며, 나머지는 모두 무시됩니다.
+
+이 경우 `KeyCode::Char('e')`는 현재 화면을 `CurrentScreen::Editing`으로 전환하고, `CurrentlyEditing`을 `Some`으로 설정하여 사용자가 `Value` 필드가 아닌 `Key` 필드를 편집해야 함을 지정합니다.
+
+`KeyCode::Char('q')`는 매우 직관적입니다. 애플리케이션을 `Exiting` 화면으로 전환하기만 하면, UI와 후속 이벤트 루프가 나머지 처리를 담당합니다.
+
+##### 종료 화면
+
+다음으로 작성할 핸들러는 애플리케이션이 `CurrentScreen::Exiting` 상태일 때의 이벤트를 처리합니다. 이 화면의 역할은 사용자가 JSON을 출력하지 않고 종료할 것인지 묻는 것입니다. 단순히 `y/n` 질문이므로 해당 입력만 감지합니다. 또한 `q`를 눌러 종료할 수도 있도록 대체 종료 키도 추가합니다. 만약 사용자가 JSON 출력을 선택하면 `Ok(true)`를 반환하며, 이는 터미널을 정상 상태로 복원한 뒤 `main` 함수에서 `app.print_json()`을 호출하여 직렬화 및 출력을 수행하도록 알려줍니다.
+
+```rust
+                // --snip--
+                CurrentScreen::Exiting => match key.code {
+                    KeyCode::Char('y') => {
+                        return Ok(true);
+                    }
+                    KeyCode::Char('n') | KeyCode::Char('q') => {
+                        return Ok(false);
+                    }
+                    _ => {}
+                },
+                // --snip--
+```
+
+##### 편집 화면
+
+마지막 핸들러는 내부 변수의 상태를 변경하므로 조금 더 복잡합니다.
+
+여기서 `Enter` 키는 두 가지 용도로 동작하도록 구현합니다. 사용자가 `Key`를 편집 중일 때 Enter 키를 누르면 `Value` 편집으로 포커스가 전환됩니다. 반면 현재 편집 중인 대상이 `Value`라면, `Enter` 키는 해당 키-값 쌍을 저장하고 `Main` 화면으로 복귀합니다.
+
+```rust
+                // --snip--
+                CurrentScreen::Editing if key.kind == KeyEventKind::Press => {
+                    match key.code {
+                        KeyCode::Enter => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.currently_editing = Some(CurrentlyEditing::Value);
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.save_key_value();
+                                        app.current_screen = CurrentScreen::Main;
+                                    }
+                                }
+                            }
+                        }
+                        // --snip--
+```
+
+`Backspace`를 누르면 먼저 사용자가 `Key`를 편집 중인지 `Value`를 편집 중인지 확인한 다음, 해당 문자열의 끝에서 문자를 `pop()`하여 삭제합니다.
+
+```rust
+                        // --snip--
+                        KeyCode::Backspace => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.key_input.pop();
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.value_input.pop();
+                                    }
+                                }
+                            }
+                        }
+                        // --snip--
+```
+
+`Escape` 키를 누르면 편집 모드를 종료합니다.
+
+```rust
+                        // --snip--
+                        KeyCode::Esc => {
+                            app.current_screen = CurrentScreen::Main;
+                            app.currently_editing = None;
+                        }
+                        // --snip--
+```
+
+`Tab` 키를 누르면 현재 편집 중인 선택 대상이 전환됩니다.
+
+```rust
+                        // --snip--
+                        KeyCode::Tab => {
+                            app.toggle_editing();
+                        }
+                        // --snip--
+```
+
+마지막으로 유효한 문자를 입력하면 이를 캡처하여 최종 키 또는 값 문자열에 추가합니다.
+
+```rust
+                        // --snip--
+                        KeyCode::Char(value) => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.key_input.push(value);
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.value_input.push(value);
+                                    }
+                                }
+                            }
+                        }
+                        // --snip--
+```
+
+이를 종합한 전체 이벤트 루프의 모습은 다음과 같습니다:
+
+```rust
+        // --snip--
+        // ANCHOR: main_screen
+        if let Event::Key(key) = event::read()? {
+            if key.kind == event::KeyEventKind::Release {
+                // Skip events that are not KeyEventKind::Press
+                continue;
+            }
+            match app.current_screen {
+                CurrentScreen::Main => match key.code {
+                    KeyCode::Char('e') => {
+                        app.current_screen = CurrentScreen::Editing;
+                        app.currently_editing = Some(CurrentlyEditing::Key);
+                    }
+                    KeyCode::Char('q') => {
+                        app.current_screen = CurrentScreen::Exiting;
+                    }
+                    _ => {}
+                },
+                // ANCHOR_END: main_screen
+                // ANCHOR: exiting_screen
+                CurrentScreen::Exiting => match key.code {
+                    KeyCode::Char('y') => {
+                        return Ok(true);
+                    }
+                    KeyCode::Char('n') | KeyCode::Char('q') => {
+                        return Ok(false);
+                    }
+                    _ => {}
+                },
+                // ANCHOR_END: exiting_screen
+                // ANCHOR: editing_enter
+                CurrentScreen::Editing if key.kind == KeyEventKind::Press => {
+                    match key.code {
+                        KeyCode::Enter => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.currently_editing = Some(CurrentlyEditing::Value);
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.save_key_value();
+                                        app.current_screen = CurrentScreen::Main;
+                                    }
+                                }
+                            }
+                        }
+                        // ANCHOR_END: editing_enter
+                        // ANCHOR: backspace_editing
+                        KeyCode::Backspace => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.key_input.pop();
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.value_input.pop();
+                                    }
+                                }
+                            }
+                        }
+                        // ANCHOR_END: backspace_editing
+                        // ANCHOR: escape_editing
+                        KeyCode::Esc => {
+                            app.current_screen = CurrentScreen::Main;
+                            app.currently_editing = None;
+                        }
+                        // ANCHOR_END: escape_editing
+                        // ANCHOR: tab_editing
+                        KeyCode::Tab => {
+                            app.toggle_editing();
+                        }
+                        // ANCHOR_END: tab_editing
+                        // ANCHOR: character_editing
+                        KeyCode::Char(value) => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.key_input.push(value);
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.value_input.push(value);
+                                    }
+                                }
+                            }
+                        }
+                        // ANCHOR_END: character_editing
+                        _ => {}
+                    }
+                }
+                _ => {}
+            }
+        }
+        // --snip--
+```
+
+#### app.rs 상태 모델
+
+앞 절에서 살펴보았듯이 규모가 작은 `ratatui` 애플리케이션에서는 흔히 `App` 또는 이와 유사한 이름의 단일 애플리케이션 상태 구조체를 둡니다. 이번 애플리케이션에서도 동일한 패러다임을 따릅니다.
+
+이 구조체는 모든 "영속(persistent)" 데이터를 포함하며, 애플리케이션의 현재 상태를 파악해야 하는 모든 함수에 전달됩니다.
+
+<!--
+    (다른 상태 모델을 살펴보려면 [애플리케이션 패턴 개념](#appendix-concepts)을 참고하세요)
+-->
+
+### 애플리케이션 모드
+
+애플리케이션이 가질 수 있는 여러 "모드(mode)"를 고려해보는 것이 유용합니다. 모드 단위로 사고하면 화면에 렌더링할 창부터 수신 대기할 키 바인딩에 이르기까지 모든 요소를 명확히 분리하기 쉬워집니다.
+
+여기서는 애플리케이션 상태를 사용하여 다음 두 가지를 추적합니다:
+
+1. 사용자가 현재 보고 있는 화면
+2. "키" 또는 "값" 중 어느 상자가 강조 표시되어야 하는지 (사용자가 키-값 쌍을 편집 중일 때만 해당)
+
+#### 현재 화면 열거형
+
+이 튜토리얼 애플리케이션에는 세 가지 "화면"이 있습니다:
+
+- `Main`: 지금까지 입력된 모든 키-값 쌍을 보여주는 메인 요약 화면
+- `Editing`: 사용자가 새로운 키-값 쌍을 생성하고자 할 때 표시되는 화면
+- `Exiting`: 입력한 키-값 쌍을 출력할 것인지 묻는 프롬프트를 표시하는 화면
+
+이러한 모드들을 다음과 같은 단순한 열거형으로 표현합니다:
+
+```rust
+pub enum CurrentScreen {
+    Main,
+    Editing,
+    Exiting,
+}
+```
+
+#### 현재 편집 대상 열거형
+
+이미 알고 계실 수도 있듯이, `ratatui`는 화면을 자동으로 다시 그리지 않습니다[^note2]. 또한 `ratatui`는 이전 프레임에서 무엇을 그렸는지 전혀 기억하지 않습니다.
+
+이는 프로그래머가 모든 상태를 관리하고 변경 사항을 반영하도록 위젯을 직접 업데이트해야 함을 의미합니다. 이번 예제에서는 `Editing` 모드에서 사용자가 키와 값이라는 두 개의 문자열을 입력할 수 있도록 합니다. 따라서 사용자가 둘 중 어느 쪽을 편집하려 하는지 추적하는 것은 온전히 프로그래머의 몫입니다.
+
+이를 위해 사용자가 현재 입력 중인 필드를 추적할 또 다른 열거형 `CurrentlyEditing`을 애플리케이션 상태용으로 정의합니다:
+
+```rust
+pub enum CurrentlyEditing {
+    Key,
+    Value,
+}
+```
+
+### 전체 애플리케이션 상태
+
+사용자의 현재 위치를 추적할 열거형을 갖추었으므로, 이제 필요한 곳 어디든 전달할 수 있는 실제 데이터 저장용 구조체를 만듭니다.
+
+```rust
+pub struct App {
+    pub key_input: String,              // the currently being edited json key.
+    pub value_input: String,            // the currently being edited json value.
+    pub pairs: HashMap<String, String>, // The representation of our key and value pairs with serde Serialize support
+    pub current_screen: CurrentScreen, // the current screen the user is looking at, and will later determine what is rendered.
+    pub currently_editing: Option<CurrentlyEditing>, // the optional state containing which of the key or value pair the user is editing. It is an option, because when the user is not directly editing a key-value pair, this will be set to `None`.
+}
+```
+
+### 헬퍼 함수
+
+애플리케이션 상태를 단순한 값 보관용으로만 둘 수도 있지만, 코드의 다른 부분에서 작업을 수월하게 해줄 몇 가지 헬퍼 함수를 추가할 수도 있습니다. 물론 이러한 함수들은 애플리케이션 상태 자체에만 영향을 미쳐야 하며, 상태 외부의 어떤 것에도 영향을 주어서는 안 됩니다.
+
+#### `new()`
+
+이 함수는 단순히 상태 인스턴스를 보다 쉽게 생성하기 위해 추가합니다. 변수 인스턴스화 시점에 모든 필드를 직접 지정하여 생략할 수도 있지만, 생성자 함수를 두면 상태의 전역 기본값을 손쉽게 변경할 수 있습니다.
+
+```rust
+impl App {
+    pub fn new() -> App {
+        App {
+            key_input: String::new(),
+            value_input: String::new(),
+            pairs: HashMap::new(),
+            current_screen: CurrentScreen::Main,
+            currently_editing: None,
+        }
+    }
+    // --snip--
+```
+
+#### `save_key_value()`
+
+이 함수는 사용자가 편집기에서 키-값 쌍을 저장할 때 호출됩니다. 보관 중이던 두 변수를 키-값 쌍 `HashMap`에 추가하고, 모든 편집 관련 변수의 상태를 초기화합니다.
+
+```rust
+    // --snip--
+    pub fn save_key_value(&mut self) {
+        self.pairs
+            .insert(self.key_input.clone(), self.value_input.clone());
+
+        self.key_input = String::new();
+        self.value_input = String::new();
+        self.currently_editing = None;
+    }
+    // --snip--
+```
+
+#### `toggle_editing()`
+
+단순한 로직은 편의 함수로 분리해 두면 메인 코드 블록에서 신경 쓸 필요가 없어 편리한 경우가 많습니다. `toggle_editing`이 바로 그런 예입니다. 현재 무언가 편집 중인지 확인하고, 그렇다면 Key 필드와 Value 필드 간 편집 대상을 맞바꿔 주는 것이 전부입니다.
+
+```rust
+    // --snip--
+    pub fn toggle_editing(&mut self) {
+        if let Some(edit_mode) = &self.currently_editing {
+            match edit_mode {
+                CurrentlyEditing::Key => self.currently_editing = Some(CurrentlyEditing::Value),
+                CurrentlyEditing::Value => self.currently_editing = Some(CurrentlyEditing::Key),
+            };
+        } else {
+            self.currently_editing = Some(CurrentlyEditing::Key);
+        }
+    }
+    // --snip--
+```
+
+#### `print_json()`
+
+마지막으로 저장된 모든 키-값 쌍을 직렬화된 JSON 형태로 출력해 주는 또 하나의 편의 함수입니다.
+
+```rust
+    // --snip--
+    pub fn print_json(&self) -> serde_json::Result<()> {
+        let output = serde_json::to_string(&self.pairs)?;
+        println!("{output}");
+        Ok(())
+    }
+    // --snip--
+```
+
+<!-- prettier-ignore -->
+
+[^note2]: ratatui에서는 매 프레임마다 UI를 새로 그립니다. 자세한 내용은 [렌더링(Rendering) 섹션](#appendix-concepts)을 참조하세요.
+
+#### ui.rs 화면 구성
+
+마지막으로 퍼즐의 마지막 조각이자, 처음 `ratatui` TUI를 만들기 시작할 때 가장 까다롭게 느껴지는 부분인 UI를 다룰 차례입니다. 이전 튜토리얼에서는 단 하나의 위젯만으로 구성된 매우 단순한 UI를 만들었지만, 여기서는 좀 더 정교한 레이아웃을 살펴보겠습니다.
+
+**[참고]**
+>
+> 이전에 UI를 만들어 본 경험이 있다면 UI 코드가 생각보다 훨씬 많은 분량을 차지한다는 사실을 잘 알고 계실 것이며, 이번 예제 역시 예외는 아닙니다. 여기서는 `ratatui`에서 제공하는 전반적인 기능과 핵심 설계 원리를 간략히만 살펴봅니다.
+>
+> 이어지는 절에서 자세히 다루고 있는 관련 자료 링크를 제공합니다.
+>
+
+### 레이아웃 기초
+
+첫 번째 단계는 위젯을 터미널에 렌더링하는 방식을 이해하는 것입니다.
+
+핵심 원리는 다음과 같습니다: 위젯을 생성한 후 지정된 `Rect` 내에 배치되는 `Frame`을 사용하여 화면에 그립니다.
+
+이제 렌더링 가능한 `Rect` 영역을 세 개의 개별 영역으로 분할하는 시나리오를 상상해 보겠습니다. 이를 위해 `ratatui`의 `Layout` 기능을 사용할 수 있습니다.
+
+```rust
+    let chunks = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([
+            Constraint::Length(3),
+            Constraint::Min(1),
+            Constraint::Length(3),
+        ])
+        .split(frame.area());
+```
+
+이는 커다란 직사각형을 더 작은 구획으로 나누는 것에 비유할 수 있습니다.
+
+**[팁]**
+>
+> 레이아웃과 제약 조건(Constraints)을 더 자세히 알아보려면 [레이아웃(Layout)](#appendix-concepts) 개념 페이지를 참조하세요.
+>
+
+위의 예제 코드는 다음과 같이 말로 풀어 설명할 수 있습니다:
+
+1. `f.area()` 영역(직사각형)을 가져와 수평으로 잘라 세 개의 수직 조각으로 분할합니다.
+2. 첫 번째 구역의 높이는 3줄입니다.
+3. 두 번째 구역의 높이는 1줄보다 작아지지 않으며, 필요 시 확장될 수 있습니다.
+4. 마지막 구역의 높이 역시 3줄입니다.
+
+시각적인 이해를 돕기 위해 다음 다이어그램을 참고하세요:
+
+```svgbob
++--------------------------------------------+
+|          Top segment always                | Constraint::Length  == 3
+|          remains 3 lines                   |
++--------------------------------------------+
+|                                            |
+|      Middle segment maintains a minimum    |
+|      height of 1 line, but can expand if   |
+|      additional space is present.          | Constraint::Length  > = 1
+|                                            |
++--------------------------------------------|
+|          Bottom segment is                 | Constraint::Length  == 3
+|          consistently 3 lines              |
++--------------------------------------------+
+```
+
+기본 개념을 파악했으니 이제 애플리케이션의 TUI를 만들어 보겠습니다.
+
+기본 개념을 파악했으니 이제 애플리케이션의 TUI를 만들어 보겠습니다.
+### 함수 시그니처
+
+UI 요소들을 성공적으로 생성하기 위해 UI 함수에는 두 가지가 필요합니다. 렌더링 시점의 터미널 크기를 담고 있는 `Frame`(터미널 창 크기 조정을 지원하는 데 필수적임)과 애플리케이션 상태입니다.
+
+```rust
+pub fn ui(frame: &mut Frame, app: &App) {
+```
+
+본격적으로 진행하기 전에 `centered_rect` 헬퍼 함수를 구현해 보겠습니다. 이 코드는 [팝업 예제](https://ratatui.rs/examples/apps/popup/)를 응용한 것입니다.
+
+```rust
+/// helper function to create a centered rect using up certain percentage of the available rect `r`
+fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
+    // Cut the given rectangle into three vertical pieces
+    let popup_layout = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([
+            Constraint::Percentage((100 - percent_y) / 2),
+            Constraint::Percentage(percent_y),
+            Constraint::Percentage((100 - percent_y) / 2),
+        ])
+        .split(r);
+
+    // Then cut the middle vertical piece into three width-wise pieces
+    Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([
+            Constraint::Percentage((100 - percent_x) / 2),
+            Constraint::Percentage(percent_x),
+            Constraint::Percentage((100 - percent_x) / 2),
+        ])
+        .split(popup_layout[1])[1] // Return the middle chunk
+}
+```
+
+이 함수는 이후 하위 절에서 유용하게 사용됩니다.
+
+#### ui-main.rs 메인 뷰
+
+`Main` 화면은 편집 팝업 뒤에 깔려서 렌더링되어야 하므로 메인 화면을 먼저 그리고, 그 위에 팝업을 표시하는 추가 로직을 적용합니다.
+
+### 레이아웃 구성
+
+`Frame`이 준비되었으므로 본격적으로 위젯을 그릴 수 있습니다. 먼저 레이아웃을 정의하는 것부터 시작하겠습니다.
+
+```rust
+    let chunks = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([
+            Constraint::Length(3),
+            Constraint::Min(1),
+            Constraint::Length(3),
+        ])
+        .split(frame.area());
+```
+
+`chunks` 변수에는 각 영역의 좌상단 모서리 좌표와 크기를 담고 있는 길이 3짜리 `Rect` 배열이 저장됩니다. 위젯을 준비한 뒤 이 청크들을 사용할 것입니다.
+
+`chunks` 변수에는 각 영역의 좌상단 모서리 좌표와 크기를 담고 있
+### 타이틀
+
+타이틀은 모든 애플리케이션에서 중요한 요소입니다. 사용자가 무엇을 할 수 있고 현재 어디에 위치해 있는지 이해하는 데 도움을 줍니다. 타이틀을 만들기 위해 텍스트 전용 표시에 사용되는 `Paragraph` 위젯을 사용할 것이며, 테두리가 활성화된 `Block`을 전달하여 `Paragraph` 주위에 테두리를 두르도록 설정합니다. `Block`과 `Paragraph`에 대한 자세한 내용은 [Block 레시피](/recipes/widgets/block/) 및 [Paragraph 레시피](/recipes/widgets/paragraph/)를 참조하세요.
+
+```rust
+    let title_block = Block::default()
+        .borders(Borders::ALL)
+        .style(Style::default());
+
+    let title = Paragraph::new(Text::styled(
+        "Create New Json",
+        Style::default().fg(Color::Green),
+    ))
+    .block(title_block);
+
+    frame.render_widget(title, chunks[0]);
+```
+
+이 코드에서 먼저 모든 테두리가 켜진 기본 스타일의 `Block`을 생성합니다. 다음으로 녹색 스타일이 적용된 "Create New Json" 텍스트를 가진 단락(Paragraph) 위젯을 생성합니다. 단락 위젯 생성에 대한 자세한 내용은 [Paragraph 레시피](/recipes/widgets/paragraph/)를, 텍스트 스타일링에 대한 내용은 [텍스트 스타일 레시피](/recipes/render/style-text/)를 참고하세요. 마지막으로 `Frame`의 `render_widget`을 호출하여 렌더링할 위젯과 배치될 위치 및 크기를 나타내는 `Rect`를 전달합니다. (모든 위젯은 이러한 방식으로 그려집니다)
+
+### 기존 키-값 쌍 목록
+
+또한 사용자가 이미 입력한 키-값 쌍을 확인할 수 있도록 지원하고자 합니다. 이를 위해 또 다른 위젯인 `List`를 사용합니다. 이름 그대로 `List`는 각 `ListItem`마다 새로운 줄을 생성하며, 상태(State) 전달을 지원하므로 약간의 추가 작업만으로 목록의 항목 선택 기능을 구현할 수 있습니다. 여기서는 이미 입력된 내용을 단순히 보여주기만 하면 되므로 선택 기능은 구현하지 않습니다.
+
+```rust
+    let mut list_items = Vec::<ListItem>::new();
+
+    for key in app.pairs.keys() {
+        list_items.push(ListItem::new(Line::from(Span::styled(
+            format!("{: <25} : {}", key, app.pairs.get(key).unwrap()),
+            Style::default().fg(Color::Yellow),
+        ))));
+    }
+
+    let list = List::new(list_items);
+
+    frame.render_widget(list, chunks[1]);
+```
+
+Line, Span 및 Style에 대한 자세한 내용은 [텍스트 표시 레시피](/recipes/render/display-text/)를 참조하세요.
+
+이 함수 부분에서는 `ListItem`의 벡터를 생성하고, 스타일과 서식이 지정된 키-값 쌍으로 채웁니다. 마지막으로 `List` 위젯을 생성하여 렌더링합니다.
+
+### 하단 내비게이션 바
+
+어떤 키를 누를 수 있는지 힌트를 제공하면 애플리케이션을 처음 접하는 사용자에게 큰 도움이 됩니다. 이를 위해 두 개의 바와 또 다른 레이아웃을 구현하겠습니다. 이 두 바에는 1) 현재 화면(`Main`, `Editing`, `Exiting`)에 대한 정보와 2) 사용 가능한 키 바인딩 정보가 표시됩니다.
+
+여기서는 `Paragraph`에 의해 나중에 한 줄로 변환될 `Span` 벡터를 생성합니다. (`Span`은 스타일이 적용된 `Text`의 일부분을 나타내며 개행 문자로 끝나지 않는다는 점에서 `Line`과 구별됩니다)
+
+```rust
+    let current_navigation_text = vec![
+        // The first half of the text
+        match app.current_screen {
+            CurrentScreen::Main => Span::styled("Normal Mode", Style::default().fg(Color::Green)),
+            CurrentScreen::Editing => {
+                Span::styled("Editing Mode", Style::default().fg(Color::Yellow))
+            }
+            CurrentScreen::Exiting => Span::styled("Exiting", Style::default().fg(Color::LightRed)),
+        }
+        .to_owned(),
+        // A white divider bar to separate the two sections
+        Span::styled(" | ", Style::default().fg(Color::White)),
+        // The final section of the text, with hints on what the user is editing
+        {
+            if let Some(editing) = &app.currently_editing {
+                match editing {
+                    CurrentlyEditing::Key => {
+                        Span::styled("Editing Json Key", Style::default().fg(Color::Green))
+                    }
+                    CurrentlyEditing::Value => {
+                        Span::styled("Editing Json Value", Style::default().fg(Color::LightGreen))
+                    }
+                }
+            } else {
+                Span::styled("Not Editing Anything", Style::default().fg(Color::DarkGray))
+            }
+        },
+    ];
+
+    let mode_footer = Paragraph::new(Line::from(current_navigation_text))
+        .block(Block::default().borders(Borders::ALL));
+```
+
+다음으로 사용 가능한 키에 대한 힌트를 내비게이션 바에 만듭니다. 이 부분은 서로 다른 스타일이 적용된 여러 텍스트 섹션이 필요하지 않으므로 코드가 훨씬 간결합니다.
+
+```rust
+    let current_keys_hint = {
+        match app.current_screen {
+            CurrentScreen::Main => Span::styled(
+                "(q) to quit / (e) to make new pair",
+                Style::default().fg(Color::Red),
+            ),
+            CurrentScreen::Editing => Span::styled(
+                "(ESC) to cancel/(Tab) to switch boxes/enter to complete",
+                Style::default().fg(Color::Red),
+            ),
+            CurrentScreen::Exiting => Span::styled(
+                "(q) to quit / (e) to make new pair",
+                Style::default().fg(Color::Red),
+            ),
+        }
+    };
+
+    let key_notes_footer =
+        Paragraph::new(Line::from(current_keys_hint)).block(Block::default().borders(Borders::ALL));
+```
+
+마지막으로 첫 번째 중첩 레이아웃을 생성합니다. `Layout.split` 함수는 `Frame`이 아닌 `Rect`를 인수로 받으므로, 이전 레이아웃에서 얻은 청크 중 하나를 새 레이아웃의 공간으로 전달할 수 있습니다. 위 다이어그램의 맨 아래 섹션을 다시 떠올려보십시오:
+
+```svgbob
++----------------------------------+ Constraint::Length  == 3
+|       This section should        |
+|     always be 3 lines tall       |
+|                                  |
++----------------------------------+
+```
+
+이 공간(`chunks[2]`)을 `split`의 인수로 전달하여 새로운 레이아웃을 생성합니다.
+
+```rust
+    let footer_chunks = Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
+        .split(chunks[2]);
+```
+
+이 코드의 시각적 표현은 다음과 같습니다:
+
+```svgbob
++---------------------------------+ Constraint::Length  == 3
+|                |                |
+| Length == 50%  | Length == 50%  |
+|                |                |
++---------------------------------+
+```
+
+이제 푸터 단락 위젯들을 해당 영역에 렌더링할 수 있습니다.
+
+```rust
+    frame.render_widget(mode_footer, footer_chunks[0]);
+    frame.render_widget(key_notes_footer, footer_chunks[1]);
+```
+
+#### ui-editing.rs 팝업 입력 모달
+
+`Main` 화면을 렌더링했으므로, 이제 `Editing` 팝업을 렌더링해야 하는지 확인할 차례입니다. `ratatui` 렌더러는 `render_widget` 실행 시 `Rect` 내부의 셀에 단순히 덮어쓰기 방식으로 그리므로, `Main` 화면 위에 겹치는 영역을 `render_widget`에 전달하기만 하면 팝업 효과를 쉽게 연출할 수 있습니다.
+
+### 팝업 영역과 타이틀
+
+가장 먼저 할 일은 팝업을 담을 `Block`을 그리는 것입니다. 이 `Block`에는 사용자에게 용도를 설명하는 타이틀도 함께 지정합니다.
+
+```rust
+    if let Some(editing) = &app.currently_editing {
+        let popup_block = Block::default()
+            .title("Enter a new key-value pair")
+            .borders(Borders::NONE)
+            .style(Style::default().bg(Color::DarkGray));
+
+        let area = centered_rect(60, 25, frame.area());
+        frame.render_widget(popup_block, area);
+```
+
+### 팝업 내용
+
+팝업이 위치할 영역이 정해졌으므로 팝업의 내부 레이아웃을 만들고, 그 안에 들어갈 위젯들을 생성하여 그릴 수 있습니다.
+
+먼저 `centered_rect`로부터 받은 `Rect`를 분할하여 레이아웃을 구성합니다. `margin(1)`을 사용한 점에 주목하세요. 이는 모든 레이아웃 블록 주위에 1칸의 여백을 두어, 새로 추가되는 블록과 위젯이 첫 번째 팝업 블록의 테두리나 내용을 덮어쓰지 않도록 방지합니다.
+
+```rust
+        let popup_chunks = Layout::default()
+            .direction(Direction::Horizontal)
+            .margin(1)
+            .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
+            .split(area);
+```
+
+키와 값을 표시할 레이아웃이 준비되었으므로, 이제 사용자가 이미 입력한 내용을 보여줄 블록과 단락 위젯을 생성합니다.
+
+```rust
+        let mut key_block = Block::default().title("Key").borders(Borders::ALL);
+        let mut value_block = Block::default().title("Value").borders(Borders::ALL);
+
+        let active_style = Style::default().bg(Color::LightYellow).fg(Color::Black);
+
+        match editing {
+            CurrentlyEditing::Key => key_block = key_block.style(active_style),
+            CurrentlyEditing::Value => value_block = value_block.style(active_style),
+        };
+
+        let key_text = Paragraph::new(app.key_input.clone()).block(key_block);
+        frame.render_widget(key_text, popup_chunks[0]);
+
+        let value_text = Paragraph::new(app.value_input.clone()).block(value_block);
+        frame.render_widget(value_text, popup_chunks[1]);
+    }
+```
+
+블록을 변수로 선언한 뒤, 사용자가 현재 편집 중인 블록에만 추가 스타일을 적용하고 있음을 유의 깊게 살펴보세요. 그런 다음 `Paragraph` 위젯을 생성하고 해당 블록 변수들을 할당합니다. 또한 이 위젯들을 렌더링할 때 `popup_block` 영역 대신 `popup_chunks` 레이아웃 영역을 전달했다는 점도 확인하세요.
+
+#### ui-exit.rs 종료 확인 다이얼로그
+
+이미 입력된 키-값 쌍을 확인하는 방법과 새 항목을 입력하는 방법을 모두 갖추었습니다. 이제 마지막으로 구현할 화면은 종료/확인 다이얼로그 화면입니다.
+
+이 화면에서는 입력한 키-값 쌍을 `stdout` 파이프로 출력할 것인지, 아니면 아무것도 출력하지 않고 종료할 것인지를 사용자에게 묻습니다.
+
+```rust
+    if let CurrentScreen::Exiting = app.current_screen {
+        frame.render_widget(Clear, frame.area()); //this clears the entire screen and anything already drawn
+        let popup_block = Block::default()
+            .title("Y/N")
+            .borders(Borders::NONE)
+            .style(Style::default().bg(Color::DarkGray));
+
+        let exit_text = Text::styled(
+            "Would you like to output the buffer as json? (y/n)",
+            Style::default().fg(Color::Red),
+        );
+        // the `trim: false` will stop the text from being cut off when over the edge of the block
+        let exit_paragraph = Paragraph::new(exit_text)
+            .block(popup_block)
+            .wrap(Wrap { trim: false });
+
+        let area = centered_rect(60, 25, frame.area());
+        frame.render_widget(exit_paragraph, area);
+    }
+```
+
+이 부분에서 이전과 다른 유일한 점은 [`Clear`](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Clear.html) 위젯을 사용했다는 것입니다. 이는 이름 그대로 렌더링되는 영역의 모든 내용을 깨끗이 지워주는 특수 위젯입니다.
+
+#### 결론 및 확장 방향
+
+이 튜토리얼로 `ratatui` 프로그램의 기본적인 동작 흐름을 이해하셨길 바랍니다. 그러나 이는 `ratatui` 애플리케이션을 작성하는 _수많은 방법 중 하나_일 뿐입니다. `ratatui`는 다른 UI 프레임워크에 비해 상대적으로 저수준(low-level)이므로 거의 모든 애플리케이션 아키텍처 모델을 구현할 수 있습니다. [개념: 애플리케이션 패턴](#appendix-concepts)에서 다양한 패턴을 살펴보고, 여러분의 애플리케이션에 가장 적합한 모델에 관한 영감을 얻어보세요.
+
+### 완성된 파일
+
+튜토리얼에 사용된 완성된 프로젝트는 [GitHub](https://github.com/ratatui/ratatui-website/tree/main/code/tutorials/json-editor)에서 확인할 수 있습니다. 전체 코드는 이 페이지 하단에도 함께 수록되어 있습니다.
+
+다음 명령어를 실행하여 애플리케이션을 직접 테스트할 수 있습니다:
+
+```bash
+cargo run > test.json
+```
+
+그리고 출력 결과를 다시 한 번 확인해 보세요.
+
+#### Main.rs
+
+```rust
+use std::{error::Error, io};
+
+use ratatui::{
+    backend::{Backend, CrosstermBackend},
+    crossterm::{
+        event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEventKind},
+        execute,
+        terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+    },
+    Terminal,
+};
+
+mod app;
+mod ui;
+use crate::{
+    app::{App, CurrentScreen, CurrentlyEditing},
+    ui::ui,
+};
+
+// ANCHOR: main_all
+// ANCHOR: setup_boilerplate
+fn main() -> Result<(), Box<dyn Error>> {
+    // setup terminal
+    enable_raw_mode()?;
+    let mut stderr = io::stderr(); // This is a special case. Normally using stdout is fine
+    execute!(stderr, EnterAlternateScreen, EnableMouseCapture)?;
+    // ANCHOR_END: setup_boilerplate
+    // ANCHOR: application_startup
+    let backend = CrosstermBackend::new(stderr);
+    let mut terminal = Terminal::new(backend)?;
+
+    // create app and run it
+    let mut app = App::new();
+    let res = run_app(&mut terminal, &mut app);
+    // ANCHOR_END: application_startup
+
+    // ANCHOR: ending_boilerplate
+    // restore terminal
+    disable_raw_mode()?;
+    execute!(
+        terminal.backend_mut(),
+        LeaveAlternateScreen,
+        DisableMouseCapture
+    )?;
+    terminal.show_cursor()?;
+    // ANCHOR_END: ending_boilerplate
+
+    // ANCHOR: final_print
+    if let Ok(do_print) = res {
+        if do_print {
+            app.print_json()?;
+        }
+    } else if let Err(err) = res {
+        println!("{err:?}");
+    }
+
+    Ok(())
+}
+// ANCHOR_END: final_print
+// ANCHOR_END: main_all
+
+// ANCHOR: run_app_all
+// ANCHOR: run_method_signature
+fn run_app<B: Backend>(terminal: &mut Terminal<B>, app: &mut App) -> io::Result<bool>
+where
+    io::Error: From<B::Error>,
+{
+    // ANCHOR_END: run_method_signature
+    // ANCHOR: ui_loop
+    loop {
+        terminal.draw(|f| ui(f, app))?;
+        // ANCHOR_END: ui_loop
+
+        // ANCHOR: event_poll
+        // ANCHOR: main_screen
+        if let Event::Key(key) = event::read()? {
+            if key.kind == event::KeyEventKind::Release {
+                // Skip events that are not KeyEventKind::Press
+                continue;
+            }
+            match app.current_screen {
+                CurrentScreen::Main => match key.code {
+                    KeyCode::Char('e') => {
+                        app.current_screen = CurrentScreen::Editing;
+                        app.currently_editing = Some(CurrentlyEditing::Key);
+                    }
+                    KeyCode::Char('q') => {
+                        app.current_screen = CurrentScreen::Exiting;
+                    }
+                    _ => {}
+                },
+                // ANCHOR_END: main_screen
+                // ANCHOR: exiting_screen
+                CurrentScreen::Exiting => match key.code {
+                    KeyCode::Char('y') => {
+                        return Ok(true);
+                    }
+                    KeyCode::Char('n') | KeyCode::Char('q') => {
+                        return Ok(false);
+                    }
+                    _ => {}
+                },
+                // ANCHOR_END: exiting_screen
+                // ANCHOR: editing_enter
+                CurrentScreen::Editing if key.kind == KeyEventKind::Press => {
+                    match key.code {
+                        KeyCode::Enter => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.currently_editing = Some(CurrentlyEditing::Value);
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.save_key_value();
+                                        app.current_screen = CurrentScreen::Main;
+                                    }
+                                }
+                            }
+                        }
+                        // ANCHOR_END: editing_enter
+                        // ANCHOR: backspace_editing
+                        KeyCode::Backspace => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.key_input.pop();
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.value_input.pop();
+                                    }
+                                }
+                            }
+                        }
+                        // ANCHOR_END: backspace_editing
+                        // ANCHOR: escape_editing
+                        KeyCode::Esc => {
+                            app.current_screen = CurrentScreen::Main;
+                            app.currently_editing = None;
+                        }
+                        // ANCHOR_END: escape_editing
+                        // ANCHOR: tab_editing
+                        KeyCode::Tab => {
+                            app.toggle_editing();
+                        }
+                        // ANCHOR_END: tab_editing
+                        // ANCHOR: character_editing
+                        KeyCode::Char(value) => {
+                            if let Some(editing) = &app.currently_editing {
+                                match editing {
+                                    CurrentlyEditing::Key => {
+                                        app.key_input.push(value);
+                                    }
+                                    CurrentlyEditing::Value => {
+                                        app.value_input.push(value);
+                                    }
+                                }
+                            }
+                        }
+                        // ANCHOR_END: character_editing
+                        _ => {}
+                    }
+                }
+                _ => {}
+            }
+        }
+        // ANCHOR_END: event_poll
+    }
+}
+// ANCHOR: run_app_all
+```
+
+#### App.rs
+
+```rust
+use std::collections::HashMap;
+
+// ANCHOR: screen_modes
+pub enum CurrentScreen {
+    Main,
+    Editing,
+    Exiting,
+}
+// ANCHOR_END: screen_modes
+
+// ANCHOR: currently_editing
+pub enum CurrentlyEditing {
+    Key,
+    Value,
+}
+// ANCHOR_END: currently_editing
+
+// ANCHOR: app_fields
+pub struct App {
+    pub key_input: String,              // the currently being edited json key.
+    pub value_input: String,            // the currently being edited json value.
+    pub pairs: HashMap<String, String>, // The representation of our key and value pairs with serde Serialize support
+    pub current_screen: CurrentScreen, // the current screen the user is looking at, and will later determine what is rendered.
+    pub currently_editing: Option<CurrentlyEditing>, // the optional state containing which of the key or value pair the user is editing. It is an option, because when the user is not directly editing a key-value pair, this will be set to `None`.
+}
+// ANCHOR_END: app_fields
+
+// ANCHOR: impl_new
+impl App {
+    pub fn new() -> App {
+        App {
+            key_input: String::new(),
+            value_input: String::new(),
+            pairs: HashMap::new(),
+            current_screen: CurrentScreen::Main,
+            currently_editing: None,
+        }
+    }
+    // ANCHOR_END: impl_new
+
+    // ANCHOR: save_key_value
+    pub fn save_key_value(&mut self) {
+        self.pairs
+            .insert(self.key_input.clone(), self.value_input.clone());
+
+        self.key_input = String::new();
+        self.value_input = String::new();
+        self.currently_editing = None;
+    }
+    // ANCHOR_END: save_key_value
+
+    // ANCHOR: toggle_editing
+    pub fn toggle_editing(&mut self) {
+        if let Some(edit_mode) = &self.currently_editing {
+            match edit_mode {
+                CurrentlyEditing::Key => self.currently_editing = Some(CurrentlyEditing::Value),
+                CurrentlyEditing::Value => self.currently_editing = Some(CurrentlyEditing::Key),
+            };
+        } else {
+            self.currently_editing = Some(CurrentlyEditing::Key);
+        }
+    }
+    // ANCHOR_END: toggle_editing
+
+    // ANCHOR: print_json
+    pub fn print_json(&self) -> serde_json::Result<()> {
+        let output = serde_json::to_string(&self.pairs)?;
+        println!("{output}");
+        Ok(())
+    }
+    // ANCHOR_END: print_json
+}
+```
+
+#### UI.rs
+
+```rust
+use ratatui::{
+    layout::{Constraint, Direction, Layout, Rect},
+    style::{Color, Style},
+    text::{Line, Span, Text},
+    widgets::{Block, Borders, Clear, List, ListItem, Paragraph, Wrap},
+    Frame,
+};
+
+use crate::app::{App, CurrentScreen, CurrentlyEditing};
+
+// ANCHOR: method_sig
+pub fn ui(frame: &mut Frame, app: &App) {
+    // ANCHOR_END: method_sig
+    // Create the layout sections.
+    // ANCHOR: ui_layout
+    let chunks = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([
+            Constraint::Length(3),
+            Constraint::Min(1),
+            Constraint::Length(3),
+        ])
+        .split(frame.area());
+    // ANCHOR_END: ui_layout
+
+    // ANCHOR: title_paragraph
+    let title_block = Block::default()
+        .borders(Borders::ALL)
+        .style(Style::default());
+
+    let title = Paragraph::new(Text::styled(
+        "Create New Json",
+        Style::default().fg(Color::Green),
+    ))
+    .block(title_block);
+
+    frame.render_widget(title, chunks[0]);
+    // ANCHOR_END: title_paragraph
+    // ANCHOR: key_value_list
+    let mut list_items = Vec::<ListItem>::new();
+
+    for key in app.pairs.keys() {
+        list_items.push(ListItem::new(Line::from(Span::styled(
+            format!("{: <25} : {}", key, app.pairs.get(key).unwrap()),
+            Style::default().fg(Color::Yellow),
+        ))));
+    }
+
+    let list = List::new(list_items);
+
+    frame.render_widget(list, chunks[1]);
+    // ANCHOR_END: key_value_list
+    // ANCHOR: lower_navigation_current_screen
+    let current_navigation_text = vec![
+        // The first half of the text
+        match app.current_screen {
+            CurrentScreen::Main => Span::styled("Normal Mode", Style::default().fg(Color::Green)),
+            CurrentScreen::Editing => {
+                Span::styled("Editing Mode", Style::default().fg(Color::Yellow))
+            }
+            CurrentScreen::Exiting => Span::styled("Exiting", Style::default().fg(Color::LightRed)),
+        }
+        .to_owned(),
+        // A white divider bar to separate the two sections
+        Span::styled(" | ", Style::default().fg(Color::White)),
+        // The final section of the text, with hints on what the user is editing
+        {
+            if let Some(editing) = &app.currently_editing {
+                match editing {
+                    CurrentlyEditing::Key => {
+                        Span::styled("Editing Json Key", Style::default().fg(Color::Green))
+                    }
+                    CurrentlyEditing::Value => {
+                        Span::styled("Editing Json Value", Style::default().fg(Color::LightGreen))
+                    }
+                }
+            } else {
+                Span::styled("Not Editing Anything", Style::default().fg(Color::DarkGray))
+            }
+        },
+    ];
+
+    let mode_footer = Paragraph::new(Line::from(current_navigation_text))
+        .block(Block::default().borders(Borders::ALL));
+    // ANCHOR_END: lower_navigation_current_screen
+
+    // ANCHOR: lower_navigation_key_hint
+    let current_keys_hint = {
+        match app.current_screen {
+            CurrentScreen::Main => Span::styled(
+                "(q) to quit / (e) to make new pair",
+                Style::default().fg(Color::Red),
+            ),
+            CurrentScreen::Editing => Span::styled(
+                "(ESC) to cancel/(Tab) to switch boxes/enter to complete",
+                Style::default().fg(Color::Red),
+            ),
+            CurrentScreen::Exiting => Span::styled(
+                "(q) to quit / (e) to make new pair",
+                Style::default().fg(Color::Red),
+            ),
+        }
+    };
+
+    let key_notes_footer =
+        Paragraph::new(Line::from(current_keys_hint)).block(Block::default().borders(Borders::ALL));
+    // ANCHOR_END: lower_navigation_key_hint
+
+    // ANCHOR: lower_navigation_layout
+    let footer_chunks = Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
+        .split(chunks[2]);
+    // ANCHOR_END: lower_navigation_layout
+
+    // ANCHOR: lower_navigation_rendering
+    frame.render_widget(mode_footer, footer_chunks[0]);
+    frame.render_widget(key_notes_footer, footer_chunks[1]);
+    // ANCHOR_END: lower_navigation_rendering
+
+    // ANCHOR: editing_popup
+    if let Some(editing) = &app.currently_editing {
+        let popup_block = Block::default()
+            .title("Enter a new key-value pair")
+            .borders(Borders::NONE)
+            .style(Style::default().bg(Color::DarkGray));
+
+        let area = centered_rect(60, 25, frame.area());
+        frame.render_widget(popup_block, area);
+        // ANCHOR_END: editing_popup
+
+        // ANCHOR: popup_layout
+        let popup_chunks = Layout::default()
+            .direction(Direction::Horizontal)
+            .margin(1)
+            .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
+            .split(area);
+        // ANCHOR_END: popup_layout
+
+        // ANCHOR: key_value_blocks
+        let mut key_block = Block::default().title("Key").borders(Borders::ALL);
+        let mut value_block = Block::default().title("Value").borders(Borders::ALL);
+
+        let active_style = Style::default().bg(Color::LightYellow).fg(Color::Black);
+
+        match editing {
+            CurrentlyEditing::Key => key_block = key_block.style(active_style),
+            CurrentlyEditing::Value => value_block = value_block.style(active_style),
+        };
+
+        let key_text = Paragraph::new(app.key_input.clone()).block(key_block);
+        frame.render_widget(key_text, popup_chunks[0]);
+
+        let value_text = Paragraph::new(app.value_input.clone()).block(value_block);
+        frame.render_widget(value_text, popup_chunks[1]);
+    }
+    // ANCHOR_END: key_value_blocks
+
+    // ANCHOR: exit_screen
+    if let CurrentScreen::Exiting = app.current_screen {
+        frame.render_widget(Clear, frame.area()); //this clears the entire screen and anything already drawn
+        let popup_block = Block::default()
+            .title("Y/N")
+            .borders(Borders::NONE)
+            .style(Style::default().bg(Color::DarkGray));
+
+        let exit_text = Text::styled(
+            "Would you like to output the buffer as json? (y/n)",
+            Style::default().fg(Color::Red),
+        );
+        // the `trim: false` will stop the text from being cut off when over the edge of the block
+        let exit_paragraph = Paragraph::new(exit_text)
+            .block(popup_block)
+            .wrap(Wrap { trim: false });
+
+        let area = centered_rect(60, 25, frame.area());
+        frame.render_widget(exit_paragraph, area);
+    }
+    // ANCHOR_END: exit_screen
+}
+
+// ANCHOR: centered_rect
+/// helper function to create a centered rect using up certain percentage of the available rect `r`
+fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
+    // Cut the given rectangle into three vertical pieces
+    let popup_layout = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([
+            Constraint::Percentage((100 - percent_y) / 2),
+            Constraint::Percentage(percent_y),
+            Constraint::Percentage((100 - percent_y) / 2),
+        ])
+        .split(r);
+
+    // Then cut the middle vertical piece into three width-wise pieces
+    Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([
+            Constraint::Percentage((100 - percent_x) / 2),
+            Constraint::Percentage(percent_x),
+            Constraint::Percentage((100 - percent_x) / 2),
+        ])
+        .split(popup_layout[1])[1] // Return the middle chunk
+}
+// ANCHOR_END: centered_rect
+```
+
+### 스스로 해보기
+
+1. 기존 키-값 쌍을 선택해서 수정하는 기능을 추가해 보세요. 지금 구조에서는 `CurrentScreen`에 `EditingKey` 같은 상태를 하나 더 넣는 것이 가장 자연스럽습니다.
+2. 저장 위치를 `stdout` 대신 파일로 바꿔 보세요. `cargo run > test.json`으로 리다이렉트하는 방법과, 앱 안에서 경로를 입력받는 방법의 장단점을 비교해 보시길 권합니다.
+3. 중첩된 JSON(객체 안의 객체)은 왜 지금 구조로 다루기 어려운지 생각해 보세요. 화면에 트리를 그리려면 어떤 상태가 더 필요한지 정리해 보면, 3부의 파일 탐색기 예제가 왜 그렇게 생겼는지 이해가 됩니다.
+4. 값을 입력하는 팝업에서 커서 이동(←/→)과 중간 삽입을 지원해 보세요. `String`을 `Vec<char>`로 바꾸는 순간 한글 입력에서 무엇이 달라지는지도 함께 관찰해 보시길 권합니다.
+
+# 3부. 심화 예제
+
+2부에서 만든 앱들은 한 파일 안에서 돌아갑니다. 실제로 쓰는 도구는 그렇지 않습니다. 파일을 읽고, 네트워크에서 데이터를 받고, 상태를 디스크에 남기고, 깨지지 않는지 테스트해야 하죠.
+
+이 부의 예제는 각각 독립되어 있습니다. 앞의 예제 코드를 이어받지 않으므로 관심 가는 것부터 골라 읽어도 됩니다. 다만 난이도는 순서대로 올라갑니다.
+
+| 예제 | 만드는 것 | 새로 등장하는 개념 |
+|------|-----------|-------------------|
+| 심화 1 | 파일 탐색기 | `ListState`, 파일 시스템 에러, 가변 상태와 렌더링 분리 |
+| 심화 2 | 실시간 로그 뷰어 | Tokio `select!`, bounded 채널, 백프레셔, 자동 스크롤 |
+| 심화 3 | 할 일 보드 | 화면 상태 기계, 텍스트 입력, JSON 영속화 |
+| 심화 4 | 테스트 가능한 UI | `TestBackend`, 순수 업데이트 함수, 스냅샷 테스트 |
+| 심화 5 | 프레임 예산 측정 | 렌더링 비용 측정, 캐싱, 불필요한 재렌더링 제거 |
+
+각 예제는 "일단 돌아가게 만들고 → 기능을 하나씩 얹고 → 마지막에 구조를 정리"하는 순서로 진행합니다. 중간에 컴파일이 안 되면 그 단계의 코드만 붙여 넣고 확인한 뒤 다음으로 넘어가세요.
+
+## 심화 1. 파일 탐색기: 상태 저장 위젯과 파일 시스템
+
+터미널 파일 관리자는 TUI의 고전입니다. `joshuto`, `yazi`, `xplr` 모두 같은 뼈대를 씁니다. 왼쪽에 목록, 오른쪽에 미리보기, 위에 현재 경로. 단순해 보이지만 가변 상태를 가진 위젯(`ListState`)과 실패할 수 있는 I/O를 함께 다뤄야 해서 연습에 딱 좋습니다.
+
+이 예제에서 만드는 것은 다음 세 가지입니다.
+
+- 현재 디렉터리를 읽어 디렉터리 우선으로 정렬
+- 커서 이동, 디렉터리 진입, 상위로 복귀
+- 선택한 파일의 앞부분을 미리보기
+
+- 커서 이동, 디렉터리 진입, 상위로 복귀
+### 준비
+
+```bash
+cargo new ratatui-explorer
+cd ratatui-explorer
+cargo add ratatui crossterm
+```
+
+외부 크레이트는 더 쓰지 않습니다. 파일 읽기는 표준 라이브러리만으로 충분합니다.
+
+### 1단계: 디렉터리를 읽어 오는 함수
+
+먼저 화면 없이 데이터만 다뤄 봅니다. 목록 항목은 이름과 디렉터리 여부만 있으면 됩니다.
+
+```rust
+use std::{fs, io, path::PathBuf};
+
+#[derive(Debug)]
+struct Entry {
+    name: String,
+    is_dir: bool,
+}
+
+fn read_entries(dir: &PathBuf) -> io::Result<Vec<Entry>> {
+    let mut entries = Vec::new();
+
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        entries.push(Entry {
+            name: entry.file_name().to_string_lossy().into_owned(),
+            is_dir: entry.file_type()?.is_dir(),
+        });
+    }
+
+    // 디렉터리를 먼저, 그 다음 이름순으로.
+    entries.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.cmp(&b.name)));
+    Ok(entries)
+}
+```
+
+여기서 세 가지를 짚고 갑니다.
+
+`read_dir`은 반복자입니다. 각 항목을 꺼낼 때마다 `Result`가 나오므로 `?`를 두 번 씁니다. 하나는 디렉터리를 열 때, 다른 하나는 항목 하나를 읽을 때입니다. 두 번째 실패(권한 문제, 깨진 심볼릭 링크)는 전체를 중단시키지 않고 건너뛰는 편이 나을 때도 많습니다. 그 판단은 뒤에서 다시 합니다.
+
+`to_string_lossy`는 파일명이 유효한 UTF-8이 아닐 때 깨진 문자로 대체합니다. 유닉스 파일명은 바이트열이라 한글 파일명이 항상 UTF-8이라는 보장이 없습니다. 실무에서는 원본 `OsString`을 보관하고 표시할 때만 변환하는 편이 정확하지만, 이 예제에서는 단순하게 갑니다.
+
+정렬은 `bool`을 비교하는 트릭을 씁니다. `true > false`이므로 `b.is_dir.cmp(&a.is_dir)`는 디렉터리를 앞으로 보냅니다.
+
+### 2단계: `List`와 `ListState`
+
+`List`는 상태 저장 위젯입니다. 목록 자체는 "무엇을 그릴지"만 알고, "몇 번째가 선택됐는지"는 `ListState`가 따로 보관합니다. 이 분리가 처음에는 번거롭게 느껴지지만, 상태를 앱이 소유하게 되면서 선택 위치를 저장하거나 복원하기가 쉬워집니다.
+
+```rust
+use ratatui::widgets::{List, ListItem, ListState};
+
+let items: Vec<ListItem> = entries
+    .iter()
+    .map(|e| {
+        let marker = if e.is_dir { "▸ " } else { "  " };
+        ListItem::new(format!("{marker}{}", e.name))
+    })
+    .collect();
+
+let list = List::new(items)
+    .block(Block::bordered().title(" 파일 "))
+    .highlight_style(Style::new().reversed())
+    .highlight_symbol("> ");
+
+frame.render_stateful_widget(list, area, &mut self.state);
+```
+
+`render_widget`이 아니라 `render_stateful_widget`이라는 점만 다릅니다. `ListState`는 `select(Some(i))`로 선택을 바꾸고, `select_next()` / `select_previous()`로 한 칸씩 움직입니다. 다만 이 두 메서드는 끝에서 멈추고 감싸지 않습니다. 파일 목록에서는 마지막에서 처음으로 넘어가는 쪽이 자연스러우므로 직접 계산합니다.
+
+```rust
+fn move_by(&mut self, delta: isize) {
+    if self.entries.is_empty() {
+        return;
+    }
+    let len = self.entries.len() as isize;
+    let current = self.state.selected().unwrap_or(0) as isize;
+    self.state.select(Some((current + delta).rem_euclid(len) as usize));
+}
+```
+
+`rem_euclid`를 쓰면 `-1`도 안전하게 마지막 인덱스가 됩니다. `%`는 음수에서 음수를 돌려주므로 여기서는 쓰면 안 됩니다.
+
+`rem_euclid`를 쓰면 `-1`도 안전하게 마지막 인덱스가 됩니다
+### 3단계: 앱 상태
+
+이제 상태를 한 구조체에 모읍니다. 렌더링에 필요한 것은 전부 여기 있어야 합니다. `draw`가 외부 상태를 읽으면 테스트가 어려워집니다.
+
+```rust
+struct App {
+    dir: PathBuf,
+    entries: Vec<Entry>,
+    state: ListState,
+    preview: Vec<String>,
+    status: String,
+    exit: bool,
+}
+
+impl App {
+    fn new() -> io::Result<Self> {
+        let mut app = Self {
+            dir: std::env::current_dir()?,
+            entries: Vec::new(),
+            state: ListState::default(),
+            preview: Vec::new(),
+            status: String::new(),
+            exit: false,
+        };
+        app.reload()?;
+        Ok(app)
+    }
+
+    fn reload(&mut self) -> io::Result<()> {
+        self.entries = read_entries(&self.dir)?;
+        self.state
+            .select((!self.entries.is_empty()).then_some(0));
+        self.refresh_preview();
+        Ok(())
+    }
+}
+```
+
+`then_some(0)`은 조건이 참이면 `Some(0)`, 거짓이면 `None`입니다. 빈 디렉터리에서 `Some(0)`을 선택하면 목록 밖을 가리키게 되므로 이 처리가 필요합니다.
+
+### 4단계: 선택 항목 미리보기
+
+미리보기는 파일 앞부분 200줄만 읽습니다. 큰 파일을 통째로 읽으면 앱이 멈춥니다.
+
+```rust
+use std::io::{BufRead, BufReader};
+
+const PREVIEW_LINES: usize = 200;
+
+fn refresh_preview(&mut self) {
+    self.preview.clear();
+
+    let Some(entry) = self.selected().cloned() else {
+        return;
+    };
+    if entry.is_dir {
+        self.preview.push(format!("디렉터리: {}", entry.name));
+        return;
+    }
+
+    let path = self.dir.join(&entry.name);
+    let file = match fs::File::open(&path) {
+        Ok(file) => file,
+        Err(err) => {
+            self.preview.push(format!("열 수 없음: {err}"));
+            return;
+        }
+    };
+
+    for line in BufReader::new(file).lines().take(PREVIEW_LINES) {
+        match line {
+            Ok(line) => self.preview.push(line),
+            Err(err) => {
+                self.preview.push(format!("(읽기 중단: {err})"));
+                break;
+            }
+        }
+    }
+}
+```
+
+`selected().cloned()`이 눈에 띕니다. `Entry`를 빌린 채로 `self.preview`를 고치면 빌림 충돌이 납니다. 이름과 종류만 복사하고 빌림을 끝내는 것이 가장 간단한 해법입니다. `Entry`에 큰 데이터가 들어 있다면 인덱스만 복사하는 편이 낫습니다.
+
+여기서 파일을 읽는 시점은 선택이 바뀔 때입니다. 매 프레임 읽으면 안 됩니다. 렌더링은 화면에 그리는 일만 해야 하고, I/O는 상태를 바꾸는 쪽에서 처리해야 합니다. 이 원칙은 5장의 성능 이야기로 이어집니다.
+
+### 5단계: 화면 구성
+
+위아래로 헤더·본문·푸터를 나누고, 본문을 다시 좌우로 쪼갭니다. `Layout`은 한 번만 계산하면 되므로 `draw` 안에서 지역 변수로 두면 충분합니다.
+
+```rust
+fn draw(&mut self, frame: &mut Frame) {
+    let [header, body, footer] = Layout::vertical([
+        Constraint::Length(1),
+        Constraint::Min(0),
+        Constraint::Length(1),
+    ])
+    .areas(frame.area());
+
+    let [list_area, preview_area] = Layout::horizontal([
+        Constraint::Percentage(40),
+        Constraint::Percentage(60),
+    ])
+    .areas(body);
+
+    let path = Line::from(format!(" {}", self.dir.display())).bold();
+    frame.render_widget(path, header);
+
+    // ... 목록과 미리보기 렌더링 ...
+
+    let hint = Line::from(" ↑/↓ 이동  Enter 열기  Backspace 상위  q 종료").dim();
+    frame.render_widget(hint, footer);
+}
+```
+
+`Constraint::Min(0)`은 "최소 0, 남는 공간 전부"라는 뜻입니다. `Length(1)` 두 개가 먼저 자리를 차지하고, 나머지를 본문이 가져갑니다. `Fill(1)`과 결과는 같지만 의도가 더 분명합니다.
+
+`Constraint::Min(0)`은 "최소 0, 남는 공간 전부"라는
+### 6단계: 키 처리
+
+키 매핑은 별도 함수로 빼 둡니다. 나중에 설정 파일로 빼거나, 테스트에서 직접 호출하기 위해서입니다.
+
+```rust
+fn on_key(&mut self, code: KeyCode) -> io::Result<()> {
+    match code {
+        KeyCode::Char('q') | KeyCode::Esc => self.exit = true,
+        KeyCode::Down | KeyCode::Char('j') => self.move_by(1),
+        KeyCode::Up | KeyCode::Char('k') => self.move_by(-1),
+        KeyCode::Enter | KeyCode::Right => self.enter()?,
+        KeyCode::Backspace | KeyCode::Left => self.up()?,
+        KeyCode::Char('g') => self.move_to(0),
+        KeyCode::Char('G') => self.move_to(self.entries.len().saturating_sub(1)),
+        _ => {}
+    }
+    Ok(())
+}
+```
+
+`enter`와 `up`은 디렉터리를 바꾸므로 `io::Result`를 돌려줍니다.
+
+```rust
+fn enter(&mut self) -> io::Result<()> {
+    let Some(name) = self.selected().filter(|e| e.is_dir).map(|e| e.name.clone()) else {
+        return Ok(());
+    };
+    self.dir = self.dir.join(name);
+    self.reload()
+}
+
+fn up(&mut self) -> io::Result<()> {
+    if let Some(parent) = self.dir.parent() {
+        self.dir = parent.to_path_buf();
+        self.reload()?;
+    }
+    Ok(())
+}
+```
+
+`self.dir.join(name)`은 절대 경로로 들어온 파일명을 만나면 경로를 통째로 바꿔 버립니다. `read_dir`이 돌려주는 이름은 항상 단일 구성 요소이므로 문제가 없지만, 외부에서 받은 문자열을 조합할 때는 `Path::components`를 확인하는 편이 안전합니다.
+
+`self.dir.join(name)`은 절대 경로로 들어온 파일명을 만
+### 동작 확인
+
+```bash
+cargo run
+```
+
+다음 순서로 확인해 보세요.
+
+1. 목록이 디렉터리 우선으로 정렬되는가
+2. `j`/`k`로 커서가 움직이고, 끝에서 반대편으로 넘어가는가
+3. 디렉터리에서 `Enter`를 누르면 그 안으로 들어가고, 헤더 경로가 바뀌는가
+4. `Backspace`로 상위로 나오면 원래 위치가 아니라 첫 항목이 선택되는가 (의도한 동작입니다)
+5. 텍스트 파일을 선택하면 오른쪽에 앞부분이 보이는가
+
+4. `Backspace`로 상위로 나오면 원래 위치가 아니라 첫 항목이
+설계 메모: 실패를 어떻게 다룰 것인가
+
+지금 코드는 `reload()`에서 에러가 나면 앱이 종료됩니다. 권한이 없는 디렉터리에 들어가면 화면이 사라지고 에러 메시지가 출력되죠. 실제 도구라면 이렇게 고칩니다.
+
+```rust
+// enter() 안에서
+match self.reload() {
+    Ok(()) => self.status.clear(),
+    Err(err) => self.status = format!("이동 실패: {err}"),
+}
+```
+
+그리고 푸터에 `self.status`를 우선 표시합니다. 중요한 점은 실패해도 `self.dir`을 되돌려야 한다는 것입니다. 경로를 먼저 바꾸고 실패를 감지하면 이미 잘못된 상태가 됩니다. 순서를 지키려면 새 경로를 지역 변수로 만들고, 성공한 뒤에만 `self.dir`에 대입하세요.
+
+또 하나. 미리보기는 바이너리 파일에서 제어 문자를 그대로 그립니다. 커서를 옮기는 문자(`\x1b`)가 섞이면 화면이 깨질 수 있습니다. `char::is_control`로 걸러내고 `\t`만 공백으로 바꾸는 처리가 필요합니다. 이 책의 예제에서는 생략했지만, 실제 배포 전에는 반드시 넣어야 하는 방어입니다.
+
+### 전체 코드
+
+지금까지의 조각을 합치면 다음과 같습니다.
+
+```rust
+use std::{
+    fs,
+    io::{self, BufRead, BufReader},
+    path::PathBuf,
+};
+
+use crossterm::event::{self, KeyCode};
+use ratatui::{
+    layout::{Constraint, Layout},
+    style::{Style, Stylize},
+    text::Line,
+    widgets::{Block, List, ListItem, ListState, Paragraph, Wrap},
+    DefaultTerminal, Frame,
+};
+
+const PREVIEW_LINES: usize = 200;
+
+#[derive(Debug, Clone)]
+struct Entry {
+    name: String,
+    is_dir: bool,
+}
+
+struct App {
+    dir: PathBuf,
+    entries: Vec<Entry>,
+    state: ListState,
+    preview: Vec<String>,
+    exit: bool,
+}
+
+impl App {
+    fn new() -> io::Result<Self> {
+        let mut app = Self {
+            dir: std::env::current_dir()?,
+            entries: Vec::new(),
+            state: ListState::default(),
+            preview: Vec::new(),
+            exit: false,
+        };
+        app.reload()?;
+        Ok(app)
+    }
+
+    fn reload(&mut self) -> io::Result<()> {
+        let mut entries = Vec::new();
+        for entry in fs::read_dir(&self.dir)? {
+            let entry = entry?;
+            entries.push(Entry {
+                name: entry.file_name().to_string_lossy().into_owned(),
+                is_dir: entry.file_type()?.is_dir(),
+            });
+        }
+        entries.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.cmp(&b.name)));
+
+        self.entries = entries;
+        self.state.select((!self.entries.is_empty()).then_some(0));
+        self.refresh_preview();
+        Ok(())
+    }
+
+    fn selected(&self) -> Option<&Entry> {
+        self.state.selected().and_then(|i| self.entries.get(i))
+    }
+
+    fn move_to(&mut self, index: usize) {
+        if self.entries.is_empty() {
+            return;
+        }
+        self.state.select(Some(index.min(self.entries.len() - 1)));
+        self.refresh_preview();
+    }
+
+    fn move_by(&mut self, delta: isize) {
+        if self.entries.is_empty() {
+            return;
+        }
+        let len = self.entries.len() as isize;
+        let current = self.state.selected().unwrap_or(0) as isize;
+        self.move_to((current + delta).rem_euclid(len) as usize);
+    }
+
+    fn enter(&mut self) -> io::Result<()> {
+        let Some(name) = self.selected().filter(|e| e.is_dir).map(|e| e.name.clone()) else {
+            return Ok(());
+        };
+        self.dir = self.dir.join(name);
+        self.reload()
+    }
+
+    fn up(&mut self) -> io::Result<()> {
+        if let Some(parent) = self.dir.parent() {
+            self.dir = parent.to_path_buf();
+            self.reload()?;
+        }
+        Ok(())
+    }
+
+    fn refresh_preview(&mut self) {
+        self.preview.clear();
+
+        let Some(entry) = self.selected().cloned() else {
+            return;
+        };
+        if entry.is_dir {
+            self.preview.push(format!("디렉터리: {}", entry.name));
+            return;
+        }
+
+        let file = match fs::File::open(self.dir.join(&entry.name)) {
+            Ok(file) => file,
+            Err(err) => {
+                self.preview.push(format!("열 수 없음: {err}"));
+                return;
+            }
+        };
+
+        for line in BufReader::new(file).lines().take(PREVIEW_LINES) {
+            match line {
+                Ok(line) => self.preview.push(line),
+                Err(err) => {
+                    self.preview.push(format!("(읽기 중단: {err})"));
+                    break;
+                }
+            }
+        }
+    }
+
+    fn on_key(&mut self, code: KeyCode) -> io::Result<()> {
+        match code {
+            KeyCode::Char('q') | KeyCode::Esc => self.exit = true,
+            KeyCode::Down | KeyCode::Char('j') => self.move_by(1),
+            KeyCode::Up | KeyCode::Char('k') => self.move_by(-1),
+            KeyCode::Enter | KeyCode::Right => self.enter()?,
+            KeyCode::Backspace | KeyCode::Left => self.up()?,
+            KeyCode::Char('g') => self.move_to(0),
+            KeyCode::Char('G') => self.move_to(self.entries.len().saturating_sub(1)),
+            _ => {}
+        }
+        Ok(())
+    }
+
+    fn draw(&mut self, frame: &mut Frame) {
+        let [header, body, footer] = Layout::vertical([
+            Constraint::Length(1),
+            Constraint::Min(0),
+            Constraint::Length(1),
+        ])
+        .areas(frame.area());
+
+        let [list_area, preview_area] =
+            Layout::horizontal([Constraint::Percentage(40), Constraint::Percentage(60)])
+                .areas(body);
+
+        frame.render_widget(Line::from(format!(" {}", self.dir.display())).bold(), header);
+
+        let items: Vec<ListItem> = self
+            .entries
+            .iter()
+            .map(|entry| {
+                let marker = if entry.is_dir { "▸ " } else { "  " };
+                ListItem::new(format!("{marker}{}", entry.name))
+            })
+            .collect();
+
+        let list = List::new(items)
+            .block(Block::bordered().title(" 파일 "))
+            .highlight_style(Style::new().reversed())
+            .highlight_symbol("> ");
+
+        frame.render_stateful_widget(list, list_area, &mut self.state);
+
+        let preview = Paragraph::new(self.preview.join("\n"))
+            .block(Block::bordered().title(" 미리보기 "))
+            .wrap(Wrap { trim: false });
+
+        frame.render_widget(preview, preview_area);
+        frame.render_widget(
+            Line::from(" ↑/↓ 이동  Enter 열기  Backspace 상위  q 종료").dim(),
+            footer,
+        );
+    }
+
+    fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
+        while !self.exit {
+            terminal.draw(|frame| self.draw(frame))?;
+            if let Some(key) = event::read()?.as_key_press_event() {
+                self.on_key(key.code)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+fn main() -> io::Result<()> {
+    ratatui::run(|terminal| App::new()?.run(terminal))
+}
+```
+
+`main`이 한 줄인 이유는 `ratatui::run`이 초기화와 복원을 모두 처리하기 때문입니다. 2부 3장에서 다룬 패닉 훅을 붙이면 이 한 줄이 조금 길어지지만, 구조는 그대로 유지됩니다.
+
+### 스스로 해보기
+
+1. 파일 크기와 수정 시간을 목록 오른쪽에 표시해 보세요. `entry.metadata()`가 필요하고, 열 너비 계산이 함께 필요합니다. `Constraint::Length`를 써서 오른쪽 정렬 열을 만드는 것이 자연스럽습니다.
+2. 상위로 나올 때 이전 디렉터리에서 보던 항목을 다시 선택하게 해 보세요. 경로별로 마지막 선택 인덱스를 `HashMap<PathBuf, usize>`에 저장하면 됩니다.
+3. 숨김 파일 토글(`.` 키)을 추가해 보세요. `is_hidden` 필드를 만들고 `read_entries`에서 필터링합니다.
+4. 디렉터리를 읽다가 권한 오류가 난 항목은 건너뛰고, 몇 개를 건너뛰었는지 푸터에 표시해 보세요. `read_dir` 반복자 안에서 `continue`를 쓰면 됩니다.
+5. 미리보기에서 제어 문자를 걸러내 보세요. `line.chars().filter(|c| !c.is_control() || *c == '\t').collect::<String>()`로 시작하면 됩니다.
+
+## 심화 2. 실시간 로그 뷰어: 비동기 스트림과 백프레셔
+
+`tail -f`를 TUI로 만든다고 생각하면 됩니다. 로그가 계속 들어오고, 화면은 마지막 줄을 따라가다가 사용자가 위로 올리면 멈춥니다. 여기에 두 가지 어려운 점이 있습니다.
+
+첫째, 입력이 화면보다 빠를 수 있습니다. 로그가 초당 수천 줄 들어오는데 매 줄마다 다시 그리면 앱이 죽습니다.
+둘째, 이벤트와 데이터가 서로 다른 출처에서 비동기로 옵니다. 키 입력은 Crossterm에서, 로그는 채널에서, 화면 갱신은 타이머에서 옵니다. 이 셋을 하나의 루프에서 기다려야 합니다.
+
+2부 4장에서 `select` 없이 채널을 폴링하는 방식을 봤다면, 이번에는 Tokio의 `select!`로 세 출처를 동시에 기다립니다.
+
+### 준비
+
+```toml
+[package]
+name = "ratatui-log-viewer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ratatui = "0.30.2"
+crossterm = { version = "0.29", features = ["event-stream"] }
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+```
+
+```bash
+cargo add ratatui crossterm --features crossterm/event-stream
+cargo add tokio --features full
+cargo add futures
+```
+
+`event-stream` 기능이 없으면 `EventStream` 타입 자체가 없습니다. Crossterm 버전은 반드시 Ratatui가 쓰는 버전과 맞추세요. 어긋나면 "expected `crossterm::Event`, found `crossterm::Event`"처럼 정체불명의 오류가 납니다.
+
+### 1단계: 로그를 담는 그릇
+
+화면에 보이는 줄은 최근 것만 있으면 됩니다. 전체 로그를 메모리에 쌓으면 몇 시간 만에 수백 MB가 됩니다. 앞에서부터 버리는 링 버퍼를 씁니다.
+
+```rust
+use std::collections::VecDeque;
+
+const MAX_LINES: usize = 2_000;
+
+struct App {
+    lines: VecDeque<String>,
+    follow: bool,   // true면 항상 마지막 줄을 보여준다
+    scroll: u16,    // follow가 false일 때의 첫 줄 위치
+    total: u64,     // 지금까지 받은 전체 줄 수
+    exit: bool,
+}
+```
+
+`total`은 화면에 "전체 12,430줄 중 최근 2,000줄"처럼 표시하기 위한 것입니다. 버퍼에서 잘려 나간 줄까지 세려면 별도 카운터가 필요합니다.
+
+```rust
+fn push(&mut self, line: String) {
+    if self.lines.len() == MAX_LINES {
+        self.lines.pop_front();
+        // 스크롤 위치도 한 줄 당겨야 화면이 튀지 않는다.
+        self.scroll = self.scroll.saturating_sub(1);
+    }
+    self.lines.push_back(line);
+    self.total += 1;
+}
+```
+
+`pop_front`를 빠뜨리면 `VecDeque`가 무한히 자랍니다. `Vec`로 같은 일을 하면 매번 앞 원소를 지우느라 O(n)이 걸리므로, 앞뒤에서 꺼내는 자료구조는 `VecDeque`가 맞습니다.
+
+`pop_front`를 빠뜨리면 `VecDeque`가 무한히 자랍니다.
+2단계: 생산자와 소비자
+
+로그를 만드는 쪽은 별도 태스크로 돌립니다. 실제 앱에서는 `tail -f`나 소켓이 이 자리에 오겠지만, 여기서는 80ms마다 한 줄씩 만드는 가짜 소스를 씁니다.
+
+```rust
+use tokio::sync::mpsc;
+
+const CHANNEL_CAPACITY: usize = 256;
+
+fn spawn_source(tx: mpsc::Sender<String>) -> tokio::task::JoinHandle<()> {
+    tokio::spawn(async move {
+        let mut seq = 0u64;
+        loop {
+            seq += 1;
+            let level = match seq % 10 {
+                0 => "WARN ",
+                1..=2 => "DEBUG",
+                _ => "INFO ",
+            };
+            let line = format!("{seq:06} {level} 요청 #{seq} 처리 완료 {}ms", seq % 97);
+
+            // 수신자가 느리면 여기서 기다린다. 이것이 백프레셔다.
+            if tx.send(line).await.is_err() {
+                break; // 수신자가 사라졌다
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(80)).await;
+        }
+    })
+}
+```
+
+`mpsc::channel(256)`은 bounded 채널입니다. 버퍼가 256개 차면 `send().await`가 잠들고, 소비자가 하나를 꺼내야 깨어납니다. 생산자가 무한정 앞서 나가지 못하니 메모리가 폭발하지 않습니다.
+
+반대로 `unbounded_channel()`은 절대 막히지 않지만, 소비자가 느리면 큐가 끝없이 자랍니다. 로그처럼 버려도 되는 데이터라면 세 번째 선택지가 있습니다.
+
+```rust
+// 프레임을 기다리지 않고, 자리가 없으면 버린다.
+if tx.try_send(line).is_err() {
+    dropped += 1;
+}
+```
+
+`try_send`는 즉시 `Err(TrySendError::Full(..))`를 돌려줍니다. 버린 개수를 화면에 표시하면 "지금 처리량이 밀리고 있다"는 신호가 됩니다. 어느 쪽을 고를지는 데이터의 성격이 정합니다. 감사 로그는 절대 버리면 안 되고, 디버그 로그는 버려도 됩니다.
+
+### 3단계: 세 출처를 동시에 기다리기
+
+이제 핵심입니다. `tokio::select!`는 여러 future 중 먼저 완료되는 것 하나의 분기를 실행하고 나머지는 취소합니다. 취소된 future는 버려지므로, `EventStream::next()`처럼 상태를 가진 future를 매 반복마다 새로 만들면 이벤트를 놓칩니다. `select!` 안에서 `events.next()`를 호출하면 future가 그 자리에서 만들어지고, 다른 분기가 이기면 취소됩니다. Crossterm의 `EventStream`은 취소에 안전하도록 설계되어 있어 이 패턴이 성립합니다.
+
+```rust
+use std::time::Duration;
+
+use crossterm::event::{Event, EventStream, KeyCode, KeyEventKind};
+use futures::StreamExt;
+
+async fn run(
+    &mut self,
+    terminal: &mut DefaultTerminal,
+    mut rx: mpsc::Receiver<String>,
+) -> io::Result<()> {
+    let mut events = EventStream::new();
+    let mut ticker = tokio::time::interval(Duration::from_millis(100));
+
+    while !self.exit {
+        terminal.draw(|frame| self.draw(frame))?;
+
+        tokio::select! {
+            maybe_event = events.next() => {
+                match maybe_event {
+                    Some(Ok(Event::Key(key))) if key.kind == KeyEventKind::Press => {
+                        self.on_key(key.code);
+                    }
+                    Some(Err(err)) => return Err(err),
+                    _ => {}
+                }
+            }
+            Some(line) = rx.recv() => self.push(line),
+            _ = ticker.tick() => {}
+        }
+    }
+
+    Ok(())
+}
+```
+
+세 분기의 역할이 다릅니다.
+
+- 이벤트 분기: 키 입력이 오면 즉시 처리합니다. 블로킹이 없으므로 반응이 빠릅니다.
+- 로그 분기: 한 줄이 올 때마다 버퍼에 넣습니다. 그리지는 않습니다.
+- 틱 분기: 아무 일도 없어도 100ms마다 루프를 한 바퀴 돌려 화면을 갱신합니다. 시계나 애니메이션, "마지막 수신 3초 전" 같은 표시에 필요합니다.
+
+`select!`는 기본적으로 공정(fair)하게 분기를 고릅니다. 로그가 끊임없이 들어와도 키 입력이 굶지 않습니다. 만약 특정 분기를 우선하고 싶다면 `biased;`를 첫 줄에 넣습니다. 다만 그렇게 하면 나머지 분기가 기아 상태에 빠질 수 있으니, 정말 필요할 때만 쓰세요.
+
+### 4단계: 그리기와 자동 스크롤
+
+`follow`가 켜져 있으면 스크롤 위치를 매번 마지막으로 맞춥니다. 화면 높이가 바뀌어도(터미널 리사이즈) 자동으로 따라갑니다.
+
+```rust
+fn draw(&mut self, frame: &mut Frame) {
+    let [header_area, body, footer_area] = Layout::vertical([
+        Constraint::Length(1),
+        Constraint::Min(0),
+        Constraint::Length(1),
+    ])
+    .areas(frame.area());
+
+    let inner_height = body.height.saturating_sub(2) as usize;
+    let max_scroll = self.lines.len().saturating_sub(inner_height);
+
+    self.scroll = self.scroll.min(max_scroll as u16);
+    if self.follow {
+        self.scroll = max_scroll as u16;
+    }
+
+    let status = if self.follow { "FOLLOW" } else { "PAUSED" };
+    let header = Line::from(vec![
+        " 로그 ".bold(),
+        format!("{}줄", self.total).into(),
+        format!("  [{}]", status).into(),
+    ]);
+    frame.render_widget(header, header_area);
+
+    let text: Vec<Line> = self
+        .lines
+        .iter()
+        .map(|line| Line::from(line.as_str()))
+        .collect();
+
+    let paragraph = Paragraph::new(text)
+        .block(Block::bordered().title(" 로그 "))
+        .scroll((self.scroll, 0));
+
+    frame.render_widget(paragraph, body);
+
+    let hint = Line::from(" j/k 스크롤  G 따라가기  g 처음  c 비우기  q 종료").dim();
+    frame.render_widget(hint, footer_area);
+}
+```
+
+변수 이름이 겹치지 않도록 레이아웃에서 받는 이름을 `header_area`, `footer_area`로 두었습니다. `Line::from(vec![...])`에 `String`과 `&'static str`을 섞어 넣을 수 있는 이유는 `Span`이 `Into<Cow<str>>`를 받기 때문입니다.
+
+`inner_height`에서 2를 빼는 이유는 테두리 두 줄입니다. 이 계산을 틀리면 마지막 줄이 잘리거나 빈 줄이 하나 남습니다.
+
+`Paragraph::scroll((y, x))`는 내용을 위로 `y`줄 밀어 올립니다. 즉 `scroll = 0`이면 첫 줄부터, `scroll = max_scroll`이면 마지막 줄까지 보입니다.
+
+키 처리에서 `follow`를 끄는 것이 핵심입니다.
+
+```rust
+fn on_key(&mut self, code: KeyCode) {
+    match code {
+        KeyCode::Char('q') | KeyCode::Esc => self.exit = true,
+        KeyCode::Char('j') | KeyCode::Down => {
+            self.follow = false;
+            self.scroll = self.scroll.saturating_add(1);
+        }
+        KeyCode::Char('k') | KeyCode::Up => {
+            self.follow = false;
+            self.scroll = self.scroll.saturating_sub(1);
+        }
+        KeyCode::Char('G') | KeyCode::End => self.follow = true,
+        KeyCode::Char('g') | KeyCode::Home => {
+            self.follow = false;
+            self.scroll = 0;
+        }
+        KeyCode::Char('c') => {
+            self.lines.clear();
+            self.total = 0;
+            self.scroll = 0;
+        }
+        _ => {}
+    }
+}
+```
+
+`G`를 누르면 다시 따라가기가 켜집니다. `j`/`k`는 즉시 끕니다. 사용자가 위로 올리는 순간 화면이 아래로 튀면 안 되니까요. 이런 사소한 규칙이 "쓸 만한 도구"와 "데모"를 가릅니다.
+
+`G`를 누르면 다시 따라가기가 켜집니다. `j`/`k`는 즉시 끕니다.
+### 5단계: 실제 로그에 연결하기
+
+가짜 소스를 진짜로 바꾸는 것은 함수 하나를 교체하는 일입니다.
+
+```rust
+use tokio::{io::{AsyncBufReadExt, BufReader}, process::{Command, Stdio}};
+
+async fn tail_file(path: String, tx: mpsc::Sender<String>) -> io::Result<()> {
+    let mut child = Command::new("tail")
+        .args(["-n", "0", "-F", &path])
+        .stdout(Stdio::piped())
+        .spawn()?;
+
+    let stdout = child.stdout.take().expect("stdout is piped");
+    let mut lines = BufReader::new(stdout).lines();
+
+    while let Some(line) = lines.next_line().await? {
+        if tx.send(line).await.is_err() {
+            break;
+        }
+    }
+
+    child.kill().await?;
+    Ok(())
+}
+```
+
+`tail`의 `-F`는 파일이 회전(rotate)되어도 다시 따라갑니다. 로그 파일을 직접 열어 읽으면 회전 후에 멈추므로, 실무에서는 이런 외부 프로세스나 플랫폼별 파일 감시 API를 씁니다.
+
+`tail`의 `-F`는 파일이 회전(rotate)되어도 다시 따라갑니다
+### 6단계: 조립
+
+이제 조각을 합칩니다. `Default`를 직접 구현해 `follow`를 처음부터 켜 두는 것이 포인트입니다.
+
+```rust
+use std::{
+    collections::VecDeque,
+    io,
+    time::Duration,
+};
+
+use crossterm::event::{Event, EventStream, KeyCode, KeyEventKind};
+use futures::StreamExt;
+use ratatui::{
+    layout::{Constraint, Layout},
+    style::Stylize,
+    text::Line,
+    widgets::{Block, Paragraph},
+    DefaultTerminal, Frame,
+};
+use tokio::sync::mpsc;
+
+impl Default for App {
+    fn default() -> Self {
+        Self {
+            lines: VecDeque::new(),
+            follow: true,
+            scroll: 0,
+            total: 0,
+            exit: false,
+        }
+    }
+}
+
+#[tokio::main]
+async fn main() -> io::Result<()> {
+    let (tx, rx) = mpsc::channel(CHANNEL_CAPACITY);
+    let source = spawn_source(tx);
+
+    let mut terminal = ratatui::init();
+    let result = App::default().run(&mut terminal, rx).await;
+    ratatui::restore();
+
+    source.abort();
+    result
+}
+```
+
+`ratatui::run` 대신 `init`/`restore`를 쓴 이유는 `main`이 비동기이기 때문입니다. `run`은 동기 클로저를 받으므로 `async` 블록을 넘길 수 없습니다. `init`과 `restore`를 직접 부르면 복원 책임이 생기지만, 패닉 훅(2부 3장)을 함께 걸어 두면 안전합니다.
+
+`source.abort()`는 정리 단계입니다. 태스크가 남아 있어도 프로세스가 종료되면 같이 사라지지만, 명시적으로 끊어 두면 종료가 깔끔합니다.
+
+`source.abort()`는 정리 단계입니다. 태스크가 남아 있어도
+### 동작 확인
+
+```bash
+cargo run
+```
+
+1. 로그가 80ms마다 한 줄씩 올라오는가
+2. `k`를 누르면 화면이 멈추고, 새 로그가 와도 위치가 유지되는가
+3. `G`를 누르면 다시 아래를 따라가는가
+4. `c`를 누르면 비워지고, 이후 로그부터 다시 쌓이는가
+5. 터미널 창을 줄였다 늘렸을 때 스크롤이 깨지지 않는가
+
+5번은 `max_scroll`을 매 프레임 다시 계산하기 때문에 맞는 동작입니다. 스크롤 위치를 "마지막에서 3줄 위"처럼 저장했다면 리사이즈 때 보정이 더 복잡해집니다.
+
+설계 메모: 그리기는 언제 하는가
+
+지금 코드는 `select!`가 무엇을 기다리든 매 반복마다 그립니다. 로그가 초당 1만 줄 들어오면 초당 1만 번 그리게 됩니다. Ratatui는 변경된 셀만 보내므로 비용이 0은 아니지만, 레이아웃 계산과 위젯 생성은 매번 일어납니다.
+
+해결책은 두 가지입니다.
+
+```rust
+let mut dirty = true;
+loop {
+    if dirty {
+        terminal.draw(|frame| self.draw(frame))?;
+        dirty = false;
+    }
+    tokio::select! {
+        Some(line) = rx.recv() => {
+            self.push(line);
+            dirty = true;
+        }
+        // ...
+    }
+}
+```
+
+이렇게 하면 입력이 없을 때는 아예 그리지 않습니다. 다만 틱 기반 애니메이션이 있다면 틱에서도 `dirty = true`를 해야 합니다. 어느 쪽이 나은지는 앱마다 다르며, 5장에서 실제로 측정해 봅니다.
+
+이렇게 하면 입력이 없을 때는 아예 그리지 않습니다. 다만 틱 기반 애니
+### 스스로 해보기
+
+1. 로그 수신을 잠시 멈추는 일시정지 키(`p`)를 추가해 보세요. `select!`에서 로그 분기를 조건부로 비활성화하거나, 받은 줄을 별도 큐에 쌓아 두었다가 재개할 때 흘려보내면 됩니다.
+2. 레벨별 색상을 입혀 보세요. `Line::from(vec![Span::raw(...), Span::styled("WARN", Style::new().red())])`처럼 조각을 나누면 됩니다.
+3. `/`를 눌러 검색 필터를 만들어 보세요. 필터가 켜지면 `lines` 대신 필터링된 뷰를 그립니다. 원본과 뷰를 분리하지 않으면 필터를 끌 때 데이터를 복원할 수 없습니다.
+4. 버린 줄 수를 푸터에 표시해 보세요. `try_send`로 바꾸고 카운터를 두면 됩니다.
+5. `total`과 버퍼 크기를 함께 표시해 "최근 2,000줄 / 전체 45,120줄"처럼 만들어 보세요.
+
+## 심화 3. 할 일 보드: 화면 상태 기계와 영속화
+
+지금까지는 화면이 하나였습니다. 실제 앱은 화면이 여러 개고, 어떤 키가 어떤 동작을 하는지는 지금 어떤 화면인지에 달려 있습니다. 여기에 더해 앱을 껐다 켜도 데이터가 남아야 하죠.
+
+이 예제에서는 다음을 만듭니다.
+
+- 목록 화면과 입력 팝업, 두 개의 화면
+- 추가·완료 토글·삭제
+- JSON 파일로 자동 저장, 다음 실행 때 복원
+- 화면 코드와 데이터 코드의 분리
+
+2부의 JSON 에디터와 비슷해 보이지만, 이번에는 파일에 남는 상태와 화면 전환이 중심입니다.
+
+### 준비
+
+```bash
+cargo new ratatui-tasks
+cd ratatui-tasks
+cargo add ratatui crossterm serde --features serde/derive
+cargo add serde_json
+```
+
+`directories` 크레이트를 써도 되지만, 여기서는 표준 라이브러리만으로 경로를 계산합니다.
+
+### 파일 구성
+
+```text
+src/
+├── main.rs   — 터미널 진입점
+├── app.rs    — 상태와 상태 전이 (터미널을 모른다)
+├── store.rs  — 파일 읽기/쓰기
+└── ui.rs     — 그리기 (상태를 읽기만 한다)
+```
+
+이 네 파일의 경계가 이 예제의 핵심입니다. `app.rs`에는 그리기 코드가 없고, `ui.rs`에는 상태를 바꾸는 코드가 없습니다. `app.rs`가 `ratatui`에서 가져오는 것은 `ListState` 하나뿐이고, 나머지는 전부 순수한 데이터와 상태 전이입니다. 그래야 4장에서 테스트를 붙일 수 있습니다.
+
+### 1단계: 데이터 모델
+
+```rust
+// src/store.rs
+use std::{fs, io, path::{Path, PathBuf}};
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Task {
+    pub title: String,
+    #[serde(default)]
+    pub done: bool,
+}
+
+pub fn data_file() -> PathBuf {
+    let base = std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/share"))
+        })
+        .unwrap_or_else(|| PathBuf::from("."));
+
+    base.join("ratatui-tasks").join("tasks.json")
+}
+```
+
+`XDG_DATA_HOME`을 먼저 보고, 없으면 `~/.local/share`를 씁니다. 리눅스 데스크톱의 관례입니다. macOS라면 `~/Library/Application Support`를 쓰는 편이 맞고, 그 판단은 `directories` 크레이트가 대신해 줍니다(부록 C 참고).
+
+`#[serde(default)]`는 나중에 필드를 추가할 때 유용합니다. 예전 파일에 `done`이 없어도 `false`로 채워 읽습니다. 스키마가 자라날 것을 미리 대비하는 습관입니다.
+
+`#[serde(default)]`는 나중에 필드를 추가할 때 유용합니다
+### 2단계: 원자적 저장
+
+파일에 그냥 덮어쓰면, 쓰는 도중에 프로세스가 죽었을 때 파일이 반쯤 잘린 채로 남습니다. 임시 파일에 쓰고 이름을 바꾸는 방식이 표준입니다. 같은 파일 시스템 안에서의 `rename`은 원자적입니다.
+
+```rust
+pub fn load(path: &Path) -> io::Result<Vec<Task>> {
+    match fs::read_to_string(path) {
+        Ok(text) => serde_json::from_str(&text)
+            .map_err(|err| io::Error::new(io::ErrorKind::InvalidData, err)),
+        Err(err) if err.kind() == io::ErrorKind::NotFound => Ok(Vec::new()),
+        Err(err) => Err(err),
+    }
+}
+
+pub fn save(path: &Path, tasks: &[Task]) -> io::Result<()> {
+    if let Some(dir) = path.parent() {
+        fs::create_dir_all(dir)?;
+    }
+
+    let tmp = path.with_extension("json.tmp");
+    let text = serde_json::to_string_pretty(tasks)
+        .map_err(|err| io::Error::new(io::ErrorKind::InvalidData, err))?;
+
+    fs::write(&tmp, text)?;
+    fs::rename(&tmp, path)
+}
+```
+
+`load`는 파일이 없으면 빈 목록을 돌려줍니다. 첫 실행이 에러가 아니라는 뜻입니다. 반면 JSON이 깨졌으면 에러를 냅니다. 빈 목록으로 조용히 넘어가면 사용자는 데이터를 잃었다는 사실조차 모릅니다. 이 구분이 중요합니다.
+
+### 3단계: 화면 상태 기계
+
+화면을 열거형으로 만듭니다. `bool` 플래그 두 개(`is_input_open`, `is_confirm_open`)로 관리하면 조합이 4가지가 되고, 그중 3가지가 불가능한 상태입니다. 열거형은 불가능한 상태를 표현할 수 없게 만듭니다.
+
+```rust
+// src/app.rs
+use ratatui::widgets::ListState;
+use crate::store::{self, Task};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Screen {
+    List,
+    Input,
+}
+
+pub struct App {
+    pub tasks: Vec<Task>,
+    pub state: ListState,
+    pub screen: Screen,
+    pub input: String,
+    pub path: std::path::PathBuf,
+    pub status: String,
+    pub exit: bool,
+}
+
+impl App {
+    pub fn new() -> std::io::Result<Self> {
+        let path = store::data_file();
+        let tasks = store::load(&path)?;
+        let mut state = ListState::default();
+        state.select((!tasks.is_empty()).then_some(0));
+
+        Ok(Self {
+            tasks,
+            state,
+            screen: Screen::List,
+            input: String::new(),
+            path,
+            status: String::new(),
+            exit: false,
+        })
+    }
+}
+```
+
+4단계: 상태 전이
+
+키 처리와 상태 변경을 한 함수에 모읍니다. 반환값은 `()`여도 되지만, 저장 실패를 화면에 알려야 하므로 `io::Result<()>`를 씁니다.
+
+```rust
+impl App {
+    pub fn selected(&self) -> Option<usize> {
+        self.state.selected().filter(|&i| i < self.tasks.len())
+    }
+
+    pub fn move_by(&mut self, delta: isize) {
+        if self.tasks.is_empty() {
+            return;
+        }
+        let len = self.tasks.len() as isize;
+        let current = self.state.selected().unwrap_or(0) as isize;
+        self.state.select(Some((current + delta).rem_euclid(len) as usize));
+    }
+
+    pub fn toggle(&mut self) -> std::io::Result<()> {
+        if let Some(index) = self.selected() {
+            self.tasks[index].done = !self.tasks[index].done;
+            self.persist()?;
+        }
+        Ok(())
+    }
+
+    pub fn delete(&mut self) -> std::io::Result<()> {
+        if let Some(index) = self.selected() {
+            self.tasks.remove(index);
+            if self.tasks.is_empty() {
+                self.state.select(None);
+            } else {
+                self.state.select(Some(index.min(self.tasks.len() - 1)));
+            }
+            self.persist()?;
+        }
+        Ok(())
+    }
+
+    pub fn submit_input(&mut self) -> std::io::Result<()> {
+        let title = self.input.trim().to_string();
+        if !title.is_empty() {
+            self.tasks.push(Task { title, done: false });
+            self.state.select(Some(self.tasks.len() - 1));
+            self.persist()?;
+        }
+        self.input.clear();
+        self.screen = Screen::List;
+        Ok(())
+    }
+
+    fn persist(&mut self) -> std::io::Result<()> {
+        match store::save(&self.path, &self.tasks) {
+            Ok(()) => self.status.clear(),
+            Err(err) => self.status = format!("저장 실패: {err}"),
+        }
+        Ok(())
+    }
+}
+```
+
+`persist`가 에러를 삼키고 `status`에 담는 점을 눈여겨보세요. 저장 실패로 앱을 죽이는 것은 과합니다. 하지만 조용히 넘어가지도 않습니다. 사용자에게 보여 주고 계속 실행합니다.
+
+### 5단계: 키 입구
+
+화면별 키 매핑은 `main.rs`가 아니라 `app.rs`에 둡니다. 터미널 이벤트 타입에 의존하지 않도록 `KeyCode`만 받습니다. `crossterm::event::KeyCode`를 임포트하는 순간 `app.rs`가 터미널에 묶이므로, 자체 열거형으로 바꾸는 편이 더 깔끔하지만 여기서는 실용적으로 `KeyCode`를 그대로 씁니다.
+
+```rust
+use crossterm::event::KeyCode;
+
+impl App {
+    pub fn on_key(&mut self, code: KeyCode) -> std::io::Result<()> {
+        match (self.screen, code) {
+            (Screen::Input, KeyCode::Esc) => {
+                self.input.clear();
+                self.screen = Screen::List;
+            }
+            (Screen::Input, KeyCode::Enter) => self.submit_input()?,
+            (Screen::Input, KeyCode::Backspace) => {
+                self.input.pop();
+            }
+            (Screen::Input, KeyCode::Char(c)) => self.input.push(c),
+
+            (Screen::List, KeyCode::Char('q')) => self.exit = true,
+            (Screen::List, KeyCode::Char('j') | KeyCode::Down) => self.move_by(1),
+            (Screen::List, KeyCode::Char('k') | KeyCode::Up) => self.move_by(-1),
+            (Screen::List, KeyCode::Char(' ')) => self.toggle()?,
+            (Screen::List, KeyCode::Char('a')) => {
+                self.input.clear();
+                self.screen = Screen::Input;
+            }
+            (Screen::List, KeyCode::Char('d')) => self.delete()?,
+            _ => {}
+        }
+        Ok(())
+    }
+}
+```
+
+`match (self.screen, code)`는 화면과 키를 한 번에 분기합니다. `Screen`은 데이터가 없는 열거형이라 복사 비용이 없으므로 참조를 피할 이유도 없습니다. 이 패턴은 화면이 늘어나도 규칙이 한눈에 보인다는 장점이 있습니다.
+
+한 가지 함정. `(Screen::List, KeyCode::Char('q'))` 같은 분기는 화면이 `Input`일 때 자동으로 빠집니다. 그래서 입력 팝업에서 `q`를 치면 글자 `q`가 들어갑니다. 의도한 동작이죠. 이 "자동 배제"가 열거형 기반 상태 기계의 가장 큰 이점입니다.
+
+### 6단계: 그리기
+
+`ui.rs`는 상태를 읽기만 합니다. `&App`을 받고 `&mut`을 받지 않으면, 렌더링이 상태를 바꾸는 사고를 컴파일러가 막아 줍니다. 다만 `ListState`는 `render_stateful_widget`에 `&mut`으로 넘겨야 하므로 그 부분만 예외입니다.
+
+```rust
+// src/ui.rs
+use ratatui::{
+    layout::{Constraint, Flex, Layout, Rect},
+    style::{Modifier, Style, Stylize},
+    text::Line,
+    widgets::{Block, Clear, List, ListItem, Paragraph},
+    Frame,
+};
+
+use crate::app::{App, Screen};
+
+pub fn draw(app: &mut App, frame: &mut Frame) {
+    let [header, body, footer] = Layout::vertical([
+        Constraint::Length(1),
+        Constraint::Min(0),
+        Constraint::Length(1),
+    ])
+    .areas(frame.area());
+
+    let done = app.tasks.iter().filter(|task| task.done).count();
+    let title = format!(" 할 일 {}/{} ", done, app.tasks.len());
+    frame.render_widget(Line::from(title).bold(), header);
+
+    let items: Vec<ListItem> = app
+        .tasks
+        .iter()
+        .map(|task| {
+            let mark = if task.done { "[x]" } else { "[ ]" };
+            let item = ListItem::new(format!("{mark} {}", task.title));
+            if task.done {
+                item.style(Style::new().add_modifier(Modifier::DIM | Modifier::CROSSED_OUT))
+            } else {
+                item
+            }
+        })
+        .collect();
+
+    let list = List::new(items)
+        .block(Block::bordered().title(" 목록 "))
+        .highlight_style(Style::new().reversed())
+        .highlight_symbol("> ");
+
+    frame.render_stateful_widget(list, body, &mut app.state);
+
+    let hint = match app.screen {
+        Screen::List => " a 추가  Space 완료  d 삭제  q 종료",
+        Screen::Input => " Enter 저장  Esc 취소",
+    };
+    frame.render_widget(Line::from(hint).dim(), footer);
+
+    if app.screen == Screen::Input {
+        draw_input(app, frame);
+    }
+}
+
+fn draw_input(app: &App, frame: &mut Frame) {
+    let area = centered_rect(60, 3, frame.area());
+    frame.render_widget(Clear, area);
+
+    let input = Paragraph::new(app.input.as_str()).block(
+        Block::bordered()
+            .title(" 새 할 일 ")
+            .border_style(Style::new().cyan()),
+    );
+    frame.render_widget(input, area);
+
+    // 커서를 입력 끝에 놓는다.
+    frame.set_cursor_position((area.x + 1 + app.input.chars().count() as u16, area.y + 1));
+}
+
+fn centered_rect(percent_x: u16, height: u16, area: Rect) -> Rect {
+    let [area] = Layout::vertical([Constraint::Length(height)])
+        .flex(Flex::Center)
+        .areas(area);
+    let [area] = Layout::horizontal([Constraint::Percentage(percent_x)])
+        .flex(Flex::Center)
+        .areas(area);
+    area
+}
+```
+
+`Clear` 위젯은 지정한 영역을 공백으로 지웁니다. 팝업을 띄우기 전에 호출하지 않으면 뒤의 목록 글자가 그대로 비쳐 지저분해집니다.
+
+`frame.set_cursor_position`은 터미널 커서를 옮깁니다. `app.input.chars().count()`를 쓰는 이유는 한글이 `char` 하나에 폭 2를 차지하기 때문입니다. 정확히 하려면 `unicode-width` 크레이트로 표시 폭을 계산해야 합니다. 지금 코드는 한글 입력에서 커서가 한 칸씩 어긋납니다. 다음 장의 테스트 대상으로 남겨 두겠습니다.
+
+`frame.set_cursor_position`은 터미널 커서를 옮깁니
+### main.rs
+
+```rust
+mod app;
+mod store;
+mod ui;
+
+use std::io;
+
+use crossterm::event::{self, Event, KeyEventKind};
+use ratatui::DefaultTerminal;
+
+fn main() -> io::Result<()> {
+    ratatui::run(|terminal| run(terminal))
+}
+
+fn run(terminal: &mut DefaultTerminal) -> io::Result<()> {
+    let mut app = app::App::new()?;
+
+    while !app.exit {
+        terminal.draw(|frame| ui::draw(&mut app, frame))?;
+
+        if let Event::Key(key) = event::read()? {
+            if key.kind == KeyEventKind::Press {
+                app.on_key(key.code)?;
+            }
+        }
+    }
+
+    Ok(())
+}
+```
+
+`terminal.draw(|frame| ui::draw(&mut app, frame))`에서 `app`을 가변으로 빌려주는 이유는 `ListState` 때문입니다. `ui::draw`가 `&App`만 받도록 만들려면 `ListState`를 복제해 넘기고 결과를 다시 반영해야 하는데, 복제 비용이 더 큽니다. 실용적인 타협입니다.
+
+### 동작 확인
+
+1. `a`를 눌러 항목을 추가하고, 앱을 종료(`q`)한 뒤 다시 실행했을 때 목록이 남아 있는가
+2. `Space`로 완료 표시가 토글되고, 완료된 항목이 흐리게 표시되는가
+3. `d`로 삭제하면 선택이 자연스럽게 옮겨 가는가 (마지막 항목을 지웠을 때 특히)
+4. 입력 팝업에서 `q`를 눌러도 종료되지 않고 글자만 들어가는가
+5. `~/.local/share/ratatui-tasks/tasks.json`을 열어 JSON이 예쁘게 저장됐는지 확인
+
+5번에서 파일을 직접 지우고 앱을 다시 켜 보세요. 빈 목록으로 시작해야 정상입니다.
+
+5번에서 파일을 직접 지우고 앱을 다시 켜 보세요. 빈 목록으로 시작해야
+### 설계 메모: 저장 시점
+
+지금은 변경이 있을 때마다 파일을 씁니다. 할 일 목록은 작아서 문제가 없지만, 항목이 1만 개라면 키 입력마다 JSON 직렬화와 `fsync`가 일어나 체감 지연이 생깁니다. 실제 앱이라면 다음 중 하나를 고릅니다.
+
+- 디바운스: 마지막 변경 후 500ms 뒤에 한 번 저장
+- 주기 저장: 5초마다 변경 플래그가 있으면 저장
+- 종료 시 저장: 가장 단순하지만 크래시에 취약
+
+어느 쪽이든 "저장되지 않은 변경이 있다"는 상태를 앱이 알아야 합니다. `dirty: bool` 필드 하나면 충분합니다.
+
+또 하나, 지금 코드는 저장 실패 시 `status`에만 남기고 다음 변경에서 덮어씁니다. 사용자가 놓치기 쉽습니다. 저장 실패는 푸터를 빨갛게 칠하거나, 종료 시 확인을 받는 편이 안전합니다.
+
+### 스스로 해보기
+
+1. 우선순위 필드(`High`/`Normal`/`Low`)를 추가하고, 정렬 순서를 바꿔 보세요. `serde`의 `#[serde(rename_all = "lowercase")]`를 쓰면 JSON이 읽기 좋아집니다.
+2. 항목 수정(`e`) 기능을 추가해 보세요. `Screen::Edit(index)` 변형을 만들면 `Screen`이 데이터를 들고 있게 됩니다. 이때 `Screen`에 `PartialEq`를 derive하면 인덱스 비교가 됩니다.
+3. 삭제 확인 다이얼로그를 추가해 보세요. `Screen::Confirm(index)`를 만들고, `y`/`n`만 받습니다.
+4. 완료된 항목 숨기기(`h`)를 추가해 보세요. 화면에 보이는 목록과 실제 데이터를 분리하지 않으면 삭제할 인덱스가 어긋납니다. 이 함정은 꼭 한 번 겪어 보시길 권합니다.
+5. `tasks.json`이 깨졌을 때 백업 파일을 남기고 빈 목록으로 시작해 보세요. `fs::rename(path, path.with_extension("bak"))` 후 새로 시작하면 됩니다.
+
+## 심화 4. 테스트 가능한 UI: `TestBackend`와 스냅샷
+
+TUI는 눈으로 확인하기 쉬워서 테스트를 건너뛰기 쉽습니다. 하지만 "화면이 대충 맞아 보인다"와 "40×10 터미널에서 마지막 줄이 잘리지 않는다"는 다른 문제입니다. 창 크기를 바꿀 때마다 손으로 확인할 수는 없죠.
+
+Ratatui는 이 문제를 위해 `TestBackend`를 제공합니다. 실제 터미널 대신 메모리 버퍼에 그리는 백엔드라서, 결과를 문자열로 뽑아 비교할 수 있습니다.
+
+Ratatui는 이 문제를 위해 `TestBackend`를 제공합니다.
+### 준비
+
+```bash
+cargo new ratatui-testable
+cd ratatui-testable
+cargo add ratatui crossterm
+```
+
+스냅샷 테스트까지 해 보려면 `insta`를 추가합니다. 없어도 이 장의 내용은 따라올 수 있습니다.
+
+```bash
+cargo add --dev insta
+```
+
+### 1단계: 테스트하기 좋은 구조
+
+테스트가 어려운 코드에는 공통된 신호가 있습니다.
+
+- `draw` 함수가 파일을 읽거나 네트워크를 호출한다
+- 키 처리 함수 안에서 상태 변경과 렌더링이 섞여 있다
+- `Instant::now()`나 `SystemTime`을 직접 부른다
+- 전역 상태나 싱글턴에 의존한다
+
+반대로 테스트하기 좋은 구조는 세 가지로 나뉩니다.
+
+```rust
+// app.rs — 순수한 상태 전이
+#[derive(Debug, Default)]
+pub struct App {
+    pub count: i32,
+    pub exit: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Action {
+    Increment,
+    Decrement,
+    Quit,
+}
+
+pub fn update(app: &mut App, action: Action) {
+    match action {
+        Action::Increment => app.count += 1,
+        Action::Decrement => app.count -= 1,
+        Action::Quit => app.exit = true,
+    }
+}
+```
+
+`update`는 터미널을 모릅니다. `App`과 `Action`만 있으면 되므로 테스트가 즉시 가능합니다.
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn increment_and_decrement() {
+        let mut app = App::default();
+        update(&mut app, Action::Increment);
+        update(&mut app, Action::Decrement);
+        assert_eq!(app.count, 1);
+    }
+
+    #[test]
+    fn quit_sets_flag() {
+        let mut app = App::default();
+        update(&mut app, Action::Quit);
+        assert!(app.exit);
+    }
+}
+```
+
+이 두 테스트는 터미널도, 비동기도, 시간도 필요 없습니다. 밀리초 단위로 끝납니다. 상태 전이의 대부분은 이런 테스트로 덮을 수 있습니다.
+
+### 2단계: 그리기 함수를 분리
+
+```rust
+// ui.rs
+use ratatui::{
+    layout::Alignment,
+    widgets::{Block, Paragraph},
+    Frame,
+};
+
+use crate::app::App;
+
+pub fn draw(app: &App, frame: &mut Frame) {
+    let block = Block::bordered().title(" Counter ");
+    let text = Paragraph::new(format!("Count: {}", app.count))
+        .block(block)
+        .alignment(Alignment::Center);
+
+    frame.render_widget(text, frame.area());
+}
+```
+
+`draw`는 `&App`만 받습니다. 상태를 바꾸지 않으므로 같은 상태에서는 항상 같은 결과가 나옵니다. 이것이 스냅샷 테스트의 전제입니다.
+
+### 3단계: `TestBackend`로 그려 보기
+
+```rust
+#[cfg(test)]
+mod tests {
+    use ratatui::{backend::TestBackend, buffer::Buffer, Terminal};
+
+    use super::*;
+    use crate::app::App;
+
+    fn render(app: &App, width: u16, height: u16) -> String {
+        let backend = TestBackend::new(width, height);
+        let mut terminal = Terminal::new(backend).expect("terminal");
+        terminal
+            .draw(|frame| draw(app, frame))
+            .expect("draw succeeds");
+        buffer_to_string(terminal.backend().buffer())
+    }
+
+    fn buffer_to_string(buffer: &Buffer) -> String {
+        let width = buffer.area.width as usize;
+        let mut out = String::new();
+
+        for row in buffer.content.chunks(width) {
+            let line: String = row.iter().map(|cell| cell.symbol()).collect();
+            out.push_str(line.trim_end());
+            out.push('\n');
+        }
+
+        out
+    }
+
+    #[test]
+    fn shows_the_count() {
+        let app = App { count: 7, ..App::default() };
+        let screen = render(&app, 24, 5);
+
+        assert!(screen.contains("Count: 7"), "실제 화면:\n{screen}");
+    }
+}
+```
+
+`Terminal::new`은 백엔드를 받습니다. 실제 앱에서는 `CrosstermBackend`가 들어가지만, 테스트에서는 `TestBackend`가 같은 트레이트를 구현합니다. `terminal.draw`의 호출 방식도 동일합니다. 앱 코드를 한 줄도 바꾸지 않고 테스트가 되는 것이 이 구조의 요점입니다.
+
+`buffer_to_string`은 버퍼를 사람이 읽을 수 있는 문자열로 바꿉니다. `buffer.content`는 행 우선으로 평평하게 저장되어 있어서, 폭으로 잘라야 줄이 됩니다. `trim_end`를 하는 이유는 오른쪽 공백이 스냅샷마다 흔들리지 않게 하기 위해서입니다.
+
+`buffer_to_string`은 버퍼를 사람이 읽을 수 있는 문자열로
+### 4단계: 스냅샷 테스트
+
+문자열 비교는 "무엇이 있어야 하는가"를 확인합니다. 스냅샷은 "화면 전체가 어떻게 생겼는가"를 저장합니다. 레이아웃이 바뀌면 의도치 않은 변화까지 잡아냅니다.
+
+```rust
+#[test]
+fn snapshot_idle() {
+    let app = App { count: 0, ..App::default() };
+    insta::assert_snapshot!(render(&app, 24, 5));
+}
+```
+
+처음 실행하면 `snapshots/` 폴더에 `.snap.new` 파일이 생기고 테스트는 실패합니다. 내용을 확인한 뒤 `cargo insta accept`로 승인하면 기준 스냅샷이 됩니다. 이후 화면이 달라지면 diff가 출력됩니다.
+
+스냅샷 테스트를 쓸 때의 규칙이 있습니다.
+
+- 화면 크기를 고정하세요. 24×5와 80×24는 다른 스냅샷입니다. 경계 크기(아주 좁은 화면, 아주 낮은 화면)를 몇 개 골라 두면 유용합니다.
+- 시간과 난수를 넣지 마세요. 시계를 그린다면 시간을 주입할 수 있게 만들어야 합니다.
+- 의도한 변경일 때만 승인하세요. 실패를 습관적으로 `accept`하면 스냅샷은 있으나 마나 한 파일이 됩니다.
+
+- 시간과 난수를 넣지 마세요. 시계를 그린다면 시간을 주입할 수 있게
+### 5단계: 엣지 케이스 테스트
+
+`TestBackend`의 진짜 값은 여기서 나옵니다. 사람이 매번 확인하지 않는 크기와 상태를 테스트합니다.
+
+```rust
+#[test]
+fn narrow_terminal_does_not_panic() {
+    let app = App { count: 12345, ..App::default() };
+    let screen = render(&app, 8, 3);
+    assert!(!screen.is_empty());
+}
+
+#[test]
+fn negative_count_is_visible() {
+    let app = App { count: -42, ..App::default() };
+    let screen = render(&app, 24, 5);
+    assert!(screen.contains("Count: -42"));
+}
+```
+
+Run: `cargo test`.
+
+두 번째 테스트는 `i32`를 `u32`로 바꾸면 컴파일 단계에서 잡히는 종류의 버그입니다. 타입이 잡아 주지 못하는 것은 테스트가 잡아야 합니다.
+
+두 번째 테스트는 `i32`를 `u32`로 바꾸면 컴파일 단계에서 잡히는
+### 6단계: 상태 저장 위젯 테스트
+
+`ListState`를 쓰는 화면은 조금 다릅니다. 선택 위치가 상태에 있으므로, 렌더링 후 상태를 확인하거나 특정 셀의 스타일을 검사합니다.
+
+```rust
+#[test]
+fn selection_stays_in_bounds() {
+    let mut state = ListState::default().with_selected(Some(5));
+    let backend = TestBackend::new(20, 4);
+    let mut terminal = Terminal::new(backend).unwrap();
+
+    let items = ["a", "b", "c"];
+    let list = List::new(items);
+
+    terminal
+        .draw(|frame| frame.render_stateful_widget(list, frame.area(), &mut state))
+        .unwrap();
+
+    // 범위를 벗어난 선택은 Ratatui가 그리지 않는다. 패닉이 없다는 것 자체가 assertion.
+}
+```
+
+셀 단위로 확인하고 싶다면 버퍼를 직접 인덱싱합니다.
+
+```rust
+let buffer = terminal.backend().buffer();
+let cell = &buffer[(0, 1)];
+assert_eq!(cell.symbol(), "a");
+```
+
+`Buffer`는 `(x, y)` 인덱싱을 지원합니다. 스타일까지 보려면 `cell.style()`을, 전경색은 `cell.fg`를 봅니다. 다만 스타일 비교는 색 공간 변환 때문에 깨지기 쉬우므로, 꼭 필요한 곳에만 쓰세요.
+
+### 7단계: 키 매핑 테스트
+
+키 매핑은 순수 함수로 빼 두면 그대로 테스트할 수 있습니다.
+
+```rust
+use crossterm::event::KeyCode;
+
+fn key_to_action(code: KeyCode) -> Action {
+    match code {
+        KeyCode::Char('j') | KeyCode::Down => Action::Increment,
+        KeyCode::Char('k') | KeyCode::Up => Action::Decrement,
+        KeyCode::Char('q') | KeyCode::Esc => Action::Quit,
+        _ => Action::Increment, // 여기 버그를 심어 두고 테스트가 잡는지 확인해 보세요
+    }
+}
+```
+
+```rust
+#[test]
+fn unknown_keys_do_nothing() {
+    let mut app = App::default();
+    update(&mut app, key_to_action(KeyCode::Char('z')));
+    assert_eq!(app.count, 0, "알 수 없는 키는 상태를 바꾸면 안 된다");
+}
+```
+
+`Action::None` 변형을 추가하는 편이 낫습니다. 위 코드는 일부러 틀린 예이고, 테스트가 실제로 실패하는지 확인하는 것도 좋은 훈련입니다. 테스트를 한 번도 실패시켜 보지 않으면, 그 테스트가 정말 검사하고 있는지 알 수 없습니다.
+
+### 테스트 전략 정리
+
+| 대상 | 도구 | 비용 |
+|------|------|------|
+| 상태 전이 | 순수 함수 단위 테스트 | 매우 낮음 |
+| 키 매핑 | 단위 테스트 | 매우 낮음 |
+| 레이아웃·텍스트 | `TestBackend` + 문자열 포함 검사 | 낮음 |
+| 전체 화면 모양 | `insta` 스냅샷 | 중간 (변경 시 검토 필요) |
+| 실제 터미널 동작 | 수동 확인, VHS 녹화 | 높음 |
+
+대부분의 버그는 위 두 줄에서 잡힙니다. 스냅샷은 회귀 방지용이고, 실제 터미널 확인은 릴리스 전에 한 번이면 충분합니다.
+
+### 스스로 해보기
+
+1. 3장의 할 일 보드에 이 구조를 적용해 보세요. `App::on_key`에서 `Action`을 뽑아내고, `update`를 순수 함수로 만든 뒤, 추가·토글·삭제를 각각 테스트하세요.
+2. 입력 팝업의 커서 위치를 테스트해 보세요. `TestBackend`는 `terminal.backend().cursor_position()`으로 커서 위치를 돌려줍니다. 한글 입력에서 어긋나는 문제를 이 테스트로 먼저 재현한 뒤 고쳐 보세요.
+3. 0×0, 1×1 크기로 렌더링해 보세요. 패닉이 난다면 그 지점이 실제 버그입니다. 터미널을 아주 작게 줄인 사용자가 겪을 문제입니다.
+4. `insta` 없이 스냅샷을 흉내 내 보세요. 기준 문자열을 `tests/snapshots/*.txt`에 두고 `fs::read_to_string`으로 비교하면 됩니다. 차이가 있을 때 diff를 직접 출력하는 코드를 짜 보면 스냅샷 도구가 무엇을 해 주는지 이해가 됩니다.
+5. `cargo test`가 터미널을 건드리지 않는지 확인해 보세요. 테스트 중에 화면이 깜빡이면 어딘가에서 `ratatui::init()`을 부르고 있는 것입니다.
+
+## 심화 5. 프레임 예산: 렌더링 비용 측정과 최적화
+
+TUI는 가볍다고들 합니다. 맞습니다. 대개는. 하지만 로그 5,000줄을 매 프레임 다시 조판하고, 리스트 항목을 매번 `format!`으로 만들고, 파일을 `draw` 안에서 읽기 시작하면 60fps는 금방 무너집니다. 그리고 그런 앱은 "왜인지 모르게 버벅인다"는 평을 듣습니다.
+
+이 장에서는 먼저 측정하고, 그다음 고칩니다. 측정 없이 고치면 대개 엉뚱한 곳을 손봅니다.
+
+### 프레임 예산이라는 개념
+
+60fps는 프레임당 16.6ms입니다. 그 안에 해야 할 일은 다음과 같습니다.
+
+1. 상태 갱신 (보통 마이크로초)
+2. 레이아웃 계산 (마이크로초)
+3. 위젯이 버퍼에 쓰기 (여기가 대부분)
+4. 이전 프레임과 diff (버퍼 크기에 비례, 보통 수십 마이크로초)
+5. 터미널로 쓰기 (변경된 셀 수에 비례, I/O)
+
+Ratatui의 `draw`는 2~4번을 담당합니다. 일반적인 앱에서 1ms를 넘기기 어렵습니다. 즉 예산의 90%는 놀고 있습니다. 문제는 3번에서 갑자기 20ms가 튀는 경우입니다. 원인은 거의 항상 "매 프레임 반복되는 할당" 또는 "draw 안의 I/O"입니다.
+
+### 1단계: 측정 도구 만들기
+
+`draw` 호출을 감싸는 것만으로 시작할 수 있습니다.
+
+```rust
+use std::time::{Duration, Instant};
+
+#[derive(Default)]
+struct FrameStats {
+    samples: Vec<Duration>,
+    last: Duration,
+    worst: Duration,
+}
+
+impl FrameStats {
+    fn record(&mut self, elapsed: Duration) {
+        self.last = elapsed;
+        self.worst = self.worst.max(elapsed);
+        self.samples.push(elapsed);
+        if self.samples.len() > 240 {
+            self.samples.remove(0);
+        }
+    }
+
+    fn average(&self) -> Duration {
+        if self.samples.is_empty() {
+            return Duration::ZERO;
+        }
+        let total: Duration = self.samples.iter().sum();
+        total / self.samples.len() as u32
+    }
+
+    fn p99(&self) -> Duration {
+        if self.samples.is_empty() {
+            return Duration::ZERO;
+        }
+        let mut sorted = self.samples.clone();
+        sorted.sort_unstable();
+        sorted[(sorted.len() * 99 / 100).min(sorted.len() - 1)]
+    }
+}
+```
+
+평균만 보면 놓치는 것이 있습니다. 한 번의 40ms 튐은 평균을 0.2ms밖에 올리지 않지만, 사용자는 그 한 번을 느낍니다. p99와 최악값을 함께 보세요.
+
+루프에 붙이면 이렇게 됩니다.
+
+```rust
+while !app.exit {
+    let start = Instant::now();
+    terminal.draw(|frame| ui::draw(&mut app, frame))?;
+    app.stats.record(start.elapsed());
+
+    // ... 이벤트 처리 ...
+}
+```
+
+`stats`를 화면 구석에 표시하면 실기기에서 바로 확인할 수 있습니다.
+
+```rust
+let fps_text = format!(
+    "{:.1}ms avg  {:.1}ms p99",
+    app.stats.average().as_secs_f64() * 1_000.0,
+    app.stats.p99().as_secs_f64() * 1_000.0,
+);
+frame.render_widget(Line::from(fps_text).dim(), footer);
+```
+
+주의: 이 문자열 자체가 매 프레임 `format!`을 합니다. 측정 코드가 측정 대상에 영향을 주는 대표적인 예입니다. 오버레이는 디버그 빌드에서만 켜거나, 250ms에 한 번만 갱신하세요.
+
+### 2단계: 기준선 측정
+
+최적화 전에 숫자를 남깁니다. 예제로 로그 5,000줄을 그리는 화면을 준비합니다.
+
+```rust
+fn draw(&mut self, frame: &mut Frame) {
+    let [body, footer] = Layout::vertical([Constraint::Min(0), Constraint::Length(1)])
+        .areas(frame.area());
+
+    let text: Vec<Line> = self
+        .lines
+        .iter()
+        .map(|line| Line::from(line.as_str()))
+        .collect();
+
+    let paragraph = Paragraph::new(text)
+        .block(Block::bordered().title(" 로그 "))
+        .scroll((self.scroll, 0));
+
+    frame.render_widget(paragraph, body);
+    frame.render_widget(Line::from(format!(" {}줄", self.lines.len())).dim(), footer);
+}
+```
+
+50×20 터미널에서 이 코드는 대략 0.4~1.2ms 정도 나옵니다. 나쁘지 않습니다. 그런데 `wrap`을 켜거나, `Line`에 `Span`을 여러 개 넣거나, 항목마다 문자열을 `format!`하면 3~8ms로 뜁니다. 5,000줄이 아니라 50,000줄이면 40ms를 넘습니다.
+
+기준선을 적어 두는 이유는, 최적화 후 "빨라진 것 같은데?"가 아니라 "1.2ms에서 0.3ms로 줄었다"고 말하기 위해서입니다.
+
+기준선을 적어 두는 이유는, 최적화 후 "빨라진 것 같은데?"가 아니라
+### 3단계: 최적화 1 — 보이는 줄만 조판하기
+
+`Paragraph::scroll`은 편리하지만, 모든 줄을 조판한 뒤 잘라 냅니다. 5,000줄 중 18줄만 보이는데 5,000줄을 매번 처리하는 셈입니다.
+
+```rust
+let inner_height = body.height.saturating_sub(2) as usize;
+let start = self.scroll as usize;
+let end = (start + inner_height).min(self.lines.len());
+
+let text: Vec<Line> = self.lines[start..end]
+    .iter()
+    .map(|line| Line::from(line.as_str()))
+    .collect();
+
+let paragraph = Paragraph::new(text).block(Block::bordered().title(" 로그 "));
+// scroll을 쓰지 않는다. 이미 필요한 구간만 잘라 냈다.
+```
+
+이렇게 하면 줄 수와 무관하게 비용이 화면 높이에 비례합니다. 대신 스크롤 계산을 직접 해야 하고, `wrap`을 켜면 줄 높이가 가변이라 계산이 복잡해집니다. `wrap`이 필요 없다면 이 방법이 가장 효과가 큽니다.
+
+주의할 점: `start > self.lines.len()`이면 슬라이스가 패닉합니다. `scroll`을 항상 `max_scroll` 이하로 클램프해야 합니다. 2장에서 리사이즈 때 클램프한 이유가 여기에도 있습니다.
+
+### 4단계: 최적화 2 — 매 프레임 할당하지 않기
+
+`format!`은 매번 `String`을 힙에 만듭니다. 프레임당 20개면 초당 1,200개, 1시간이면 400만 개입니다. 대부분은 금방 버려지지만, 할당과 해제 자체가 비용입니다.
+
+```rust
+// 매 프레임 할당
+let title = format!(" 로그 {}줄 ", self.lines.len());
+
+// 상태가 바뀔 때만 갱신
+struct App {
+    // ...
+    title_cache: String,
+    title_rev: u64,
+}
+```
+
+더 간단한 방법도 있습니다. 정적인 조각은 `&'static str`로 두고, 숫자만 바꿉니다.
+
+```rust
+let title = Line::from(vec![
+    Span::raw(" 로그 "),
+    Span::raw(self.total.to_string()),
+    Span::raw("줄 "),
+]);
+```
+
+`to_string()` 하나만 할당합니다. `Span::raw`는 `Into<Cow<'a, str>>`를 받으므로 `&'static str`은 복사 없이 들어갑니다.
+
+리스트 항목은 더 조심해야 합니다. `List::new(items)`는 항목을 소유하므로 매 프레임 `Vec<ListItem>`을 새로 만듭니다. 항목 1,000개짜리 목록이면 프레임당 1,000번 할당입니다.
+
+```rust
+// 나쁜 예: 매 프레임 1,000개 생성
+let items: Vec<ListItem> = self.tasks.iter().map(|t| ListItem::new(t.title.clone())).collect();
+
+// 나쁜 예 2: 렌더링할 때마다 문자열 조합
+ListItem::new(format!("[{}] {}", if t.done { "x" } else { " " }, t.title))
+```
+
+해결은 간단합니다. 표시용 데이터를 상태가 바뀔 때 한 번 만들고 재사용합니다.
+
+```rust
+struct App {
+    tasks: Vec<Task>,
+    items: Vec<ListItem<'static>>, // 표시용 캐시
+    items_rev: u64,                // tasks가 바뀔 때마다 증가
+}
+
+fn rebuild_items(&mut self) {
+    self.items = self
+        .tasks
+        .iter()
+        .map(|task| {
+            let mark = if task.done { "[x]" } else { "[ ]" };
+            ListItem::new(format!("{mark} {}", task.title))
+        })
+        .collect();
+}
+```
+
+`ListItem::new(String)`은 `ListItem<'static>`이 되므로 캐시에 담을 수 있습니다. 이 패턴은 "상태 변경 → 표시 캐시 무효화 → 다음 draw에서 재생성"으로 이어집니다. 4장의 `dirty` 플래그와 같은 사고방식입니다.
+
+### 5단계: 최적화 3 — 필요할 때만 그리기
+
+2장에서 본 `dirty` 플래그를 다시 꺼내 봅니다.
+
+```rust
+let mut dirty = true;
+loop {
+    if dirty {
+        terminal.draw(|frame| self.draw(frame))?;
+        dirty = false;
+    }
+
+    tokio::select! {
+        Some(line) = rx.recv() => {
+            self.push(line);
+            dirty = true;
+        }
+        // ...
+        _ = ticker.tick() => {}
+    }
+}
+```
+
+이 최적화는 측정 결과가 "draw가 병목"일 때만 의미가 있습니다. 이벤트 처리나 I/O가 병목이면 그리기를 줄여도 체감은 그대로입니다. 또 커서 깜빡임이나 애니메이션을 넣으면 틱마다 `dirty = true`가 필요하므로 이득이 사라집니다.
+
+이 최적화는 측정 결과가 "draw가 병목"일 때만 의미가 있습니다. 이
+### 6단계: 그 밖에 자주 하는 실수
+
+draw 안에서 파일 읽기. 1장의 파일 탐색기에서 미리보기를 선택 변경 시에만 갱신한 이유입니다. `draw`는 순수해야 하고, 순수해야 캐시도 의미가 있습니다.
+
+레이아웃을 매번 새로 만들기. Ratatui는 같은 제약 조건에 대한 레이아웃 계산을 캐시합니다. 그런데 `Constraint::Percentage(self.percent)`처럼 값이 매번 달라지면 캐시가 무효가 됩니다. 값이 고정이라면 상수 배열로 두세요.
+
+`frame.area()`를 여러 번 호출. 비용은 무시할 수준이지만, 코드를 읽을 때 "왜 매번 묻지?"라는 의문을 만듭니다. 변수에 한 번 받으세요.
+
+매 프레임 `Vec<String>` 복제. `self.lines.clone()` 같은 코드가 보이면 대개 실수입니다. 렌더링은 빌리기만 하면 됩니다.
+
+터미널 크기보다 큰 위젯 그리기. Ratatui가 클리핑하므로 패닉은 없지만, 계산은 그대로 일어납니다. 큰 텍스트는 가시 영역만 넘기세요.
+
+`Style`을 매 프레임 새로 만들기. `Style::new().fg(Color::Red)`는 값 타입이라 비용이 작지만, `Stylize` 체인을 수천 번 반복하면 누적됩니다. 상수로 뽑아 두면 읽기도 좋아집니다.
+
+```rust
+const ERROR_STYLE: Style = Style::new().fg(Color::Red);
+```
+
+`Style::new()`가 `const fn`이라서 가능합니다. 버전에 따라 안 된다면 `once_cell`이나 `LazyLock`을 쓰세요.
+
+`Style::new()`가 `const fn`이라서 가능합니다. 버전에
+### 7단계: 최적화 결과 기록하기
+
+최적화는 반드시 표로 남깁니다. 그래야 다음 사람이(또는 6개월 뒤의 내가) 왜 이렇게 짰는지 알 수 있습니다.
+
+| 변경 | 평균 | p99 | 비고 |
+|------|------|-----|------|
+| 기준선 (5,000줄 전체 조판) | 1.18ms | 3.40ms | |
+| 가시 영역만 조판 | 0.21ms | 0.45ms | `wrap` 미사용 |
+| 표시 캐시 적용 | 0.14ms | 0.31ms | 상태 변경 시에만 재생성 |
+| dirty 플래그 | — | — | 입력 없을 때 draw 생략 |
+
+측정 환경을 함께 적는 것도 잊지 마세요. 터미널 에뮬레이터, 폰트, 창 크기, 릴리스/디버그 빌드에 따라 숫자가 크게 달라집니다. `cargo run --release`로 측정해야 의미가 있습니다. 디버그 빌드는 최적화가 꺼져 있어 5~20배 느립니다.
+
+### 스스로 해보기
+
+1. 2장의 로그 뷰어에 `FrameStats`를 붙이고, `wrap`을 켜고 끄면서 차이를 재 보세요. `wrap`이 왜 비싼지 숫자로 확인하는 것이 목적입니다.
+2. 1장의 파일 탐색기에서 목록 항목 10,000개를 가짜로 만들어 렌더링 시간을 재 보세요. `ListItem`을 매 프레임 만드는 버전과 캐시하는 버전을 비교하면 차이가 뚜렷합니다.
+3. `dirty` 플래그를 넣고, 로그가 초당 1,000줄 들어오는 상황에서 CPU 사용량을 비교해 보세요.
+4. 3장의 할 일 보드에서 `persist()`를 500ms 디바운스로 바꾸고, 타이핑 중 저장이 몇 번 일어나는지 세어 보세요.
+5. p99가 평균의 10배 이상이면 무엇을 의심해야 할까요? 답을 코드로 확인해 보세요. 대개는 첫 프레임, 터미널 리사이즈, 또는 한 번에 몰아서 일어나는 대량 할당입니다.
+
+## 심화 과제: 다음에 만들 것
+
+여기까지 왔다면 상태, 이벤트, 레이아웃, 비동기, 영속화, 테스트, 성능을 모두 한 번씩 다뤄 본 것입니다. 이제 스스로 정할 차례입니다. 아래는 난이도와 주제가 다른 과제들입니다. 각각 어떤 부록을 곁들여 읽으면 좋은지도 적어 두었습니다.
+
+| 과제 | 핵심 기술 | 참고 |
+|------|-----------|------|
+| Git 저장소 브라우저 | 프로세스 호출, 트리 렌더링, 비동기 로딩 | 부록 C의 서브프로세스 절 |
+| 프로세스 모니터 (`top` 클론) | 주기 갱신, 정렬, 숫자 포매팅 | 부록 B의 `Table`, `Gauge` |
+| 마크다운 뷰어 | 스크롤, 텍스트 래핑, 검색 | 부록 B의 `Paragraph`, `Scrollbar` |
+| HTTP 클라이언트 | `reqwest`, 스피너, 취소 가능한 요청 | 부록 C의 에러 처리 |
+| 데이터베이스 클라이언트 | `sqlx`, 결과 표, 페이지네이션 | 부록 D의 컴포넌트 구조 |
+| 이미지 갤러리 | `ratatui-image`, 터미널 그래픽 프로토콜 | 부록 E의 서드파티 위젯 |
+| 게임 (지뢰찾기, 스네이크) | 캔버스, 게임 루프, 결정론적 난수 | 부록 B의 `Canvas` |
+| 채팅 클라이언트 | WebSocket, 입력 중 상태, 알림 | 부록 A의 Elm 아키텍처 |
+
+### 만들 때 지키면 좋은 순서
+
+1. 한 화면, 한 기능으로 시작합니다. 파일 목록만, 표만, 폼만. 레이아웃을 예쁘게 만드는 데 첫 주를 쓰면 대개 완성하지 못합니다.
+2. 상태를 먼저 정의합니다. `struct App`에 무엇이 들어가야 하는지 적고, 그다음 키 매핑을 적습니다. 화면은 마지막입니다.
+3. 순수 함수를 테스트합니다. 심화 4의 구조를 처음부터 적용하면 나중에 붙이는 것보다 훨씬 싸게 먹힙니다.
+4. 실제 데이터로 돌려 봅니다. 가짜 데이터 10개로는 절대 드러나지 않는 문제가 10,000개에서 드러납니다.
+5. 릴리스 전에 체크리스트를 돌립니다. 패닉 시 터미널 복구, 작은 창, 잘못된 입력, 로그 파일 회전. 부록 C의 릴리스 체크리스트를 그대로 써도 됩니다.
+
+4. 실제 데이터로 돌려 봅니다. 가짜 데이터 10개로는 절대 드러나지
+### 더 읽을거리
+
+- 컴포넌트 기반으로 규모를 키우고 싶다면 부록 D의 템플릿 구조를 그대로 참고하세요. `Component` 트레이트와 액션 디스패치가 어떻게 맞물리는지 전체 코드로 확인할 수 있습니다.
+- 위젯이 부족하면 부록 B와 부록 E를 보세요. 대부분은 이미 누군가 만들었고, 직접 만드는 것보다 가져다 쓰는 편이 낫습니다.
+- Ratatui 자체에 기여하고 싶다면 공식 저장소의 `ratatui-widgets/examples`를 실행해 보는 것부터 시작하세요. 예제 하나를 읽고 자기 앱에 적용하는 것이 가장 빠른 학습법입니다.
+
+이 책의 예제들은 일부러 완성하지 않았습니다. 저장, 검색, 취소, 되돌리기 같은 기능은 독자가 붙이도록 남겨 두었습니다. 그 빈칸을 채우는 과정에서 배우는 것이 이 책에서 가장 오래 남습니다.
+
+# 부록 A. 핵심 개념 레퍼런스
+
+본문에서 "왜 이렇게 동작하지?" 싶을 때 펼쳐 보는 참조 자료입니다. 렌더링 파이프라인, 버퍼, 위젯 트레이트, 레이아웃 제약, 아키텍처 패턴, `no_std`를 순서대로 정리했습니다. 처음부터 읽을 필요는 없습니다.
+
+## 개념 총론
+
+이 장에서는 터미널 사용자 인터페이스(TUI) 개발의 토대가 되는 핵심 개념들을 종합적으로 다룹니다:
+
+- 렌더링 (Rendering)
+- 레이아웃 (Layout)
+- 애플리케이션 아키텍처 패턴 (Application patterns)
+- 백엔드 (Backends)
+- 이벤트 처리 (Event handling)
+- `no_std` 환경에서의 활용 (Using `no_std`)
+
+## 렌더링 파이프라인 심층 분석
+
+Ratatui가 `terminal.draw(...)`를 호출했을 때 터미널 화면에 문자가 나타나기까지의 내부 메커니즘을 상세히 이해하는 것은 복잡한 UI를 효율적으로 설계하는 첫걸음입니다.
+
+이전 섹션에서 Ratatui가 즉시 모드 렌더링(immediate mode rendering) 라이브러리라는 설명을 보셨을 것입니다. 하지만 이는 실제로 무엇을 의미하며 어떻게 구현되어 있을까요? 이 섹션에서는 `Terminal`의 `draw` 메서드 호출부터 선택된 백엔드 라이브러리에 이르기까지, Ratatui가 화면에 위젯을 렌더링하는 전 과정을 살펴봅니다.
+
+## 개요 및 원리
+
+Ratatui에서 UI를 렌더링하려면 애플리케이션이 [`Terminal::draw()`] 메서드를 호출합니다. 이 메서드는 [`Frame`] 인스턴스를 인자로 전달받는 클로저(closure)를 매개변수로 받습니다. 애플리케이션은 `draw` 메서드 내부에서 [`Frame::render_widget()`]을 호출하여 가용한 렌더링 영역 내에 위젯의 상태를 그릴 수 있습니다. 이 페이지에서는 `Frame::render_widget()`을 중심으로 설명하지만, 여기서 다루는 렌더링 원리는 [`Frame::render_stateful_widget()`]에도 동일하게 적용됩니다.
+
+예를 들어, Ratatui를 사용한 간단한 "hello world" 예제의 `terminal.draw()` 호출은 다음과 같습니다.
+
+```rust
+terminal.draw(|frame| {
+    frame.render_widget(Paragraph::new("Hello World!"), frame.area());
+});
+```
+
+클로저는 `&mut Frame` 타입의 `frame` 인자를 받습니다.
+
+`frame.area()`는 전체 렌더링 가능한 영역을 나타내는 `Rect`를 반환합니다. 또한 `Frame`은 `render_widget()` 메서드를 통해 위젯을 그릴 수 있는 중간 버퍼(intermediate buffer)에 대한 참조를 보유합니다. `draw` 메서드가 종료되는 시점(클로저 실행이 끝난 후), Ratatui는 버퍼의 내용을 실제 터미널 화면에 영구 출력(persist)합니다. 다음 섹션에서 보다 구체적인 메커니즘을 살펴보겠습니다.
+
+## `Widget` 트레이트
+
+Ratatui에서 `frame.render_widget()` 메서드는 [`Widget`] 트레이트를 구현한 구조체의 `Widget::render()` 메서드를 호출합니다.
+
+```rust
+pub trait Widget {
+    /// 주어진 버퍼에 위젯의 현재 상태를 그립니다.
+    fn render(self, area: Rect, buf: &mut Buffer);
+}
+```
+
+Ratatui 내부 구조체이든 서드파티 크레이트이든 관계없이 모든 구조체는 `Widget` 트레이트를 구현하여 터미널에 렌더링 가능한 위젯 인스턴스가 될 수 있습니다. 어떤 구조체를 렌더링 가능한 위젯으로 만들기 위해 필요한 메서드는 `Widget::render()` 하나뿐입니다.
+
+<!--prettier-ignore-->
+
+앞선 `Paragraph` 예제에서 `frame.render_widget()`은 [`Paragraph에 구현된 Widget::render() 메서드`]를 호출합니다. 콘텐츠를 어떻게 그리는지 살펴보려면 다른 위젯들의 `render` 구현체를 확인해 볼 수 있습니다.
+
+간단한 예시로 내장된 `Clear` 위젯을 살펴보겠습니다. `Clear` 위젯은 버퍼 내 모든 셀의 스타일 정보를 기본값으로 리셋합니다. 다음은 `Clear` 위젯의 전체 구현 코드입니다.
+
+```rust
+pub struct Clear;
+
+impl Widget for Clear {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        for x in area.left()..area.right() {
+            for y in area.top()..area.bottom() {
+                buf.get_mut(x, y).reset();
+            }
+        }
+    }
+}
+```
+
+위 `Clear` 위젯 예제에서 애플리케이션이 `Frame::render_widget()` 메서드를 호출하면, 영역(`Rect` 값)과 프레임의 [`Buffer`]에 대한 가변 참조를 전달하며 `Clear`의 `Widget::render()` 메서드를 호출합니다. `render` 메서드가 전체 영역을 순회하며 `buf.get_mut(x, y).reset()`을 호출하는 것을 볼 수 있습니다. 여기서 사용된 `get_mut(x, y)`는 `Cell`을 반환하는 수많은 `Buffer` 메서드 중 하나이며, `reset()`은 [`Cell`]에 정의된 메서드입니다.
+
+## 터미널 버퍼 구조 (`Buffer`)
+
+[`Buffer`]는 애플리케이션이 내용을 조작하여 그릴 수 있는 터미널 [`Viewport`]를 덮는 직사각형 영역을 나타냅니다. `Buffer`는 터미널 디스플레이 영역의 행(row)과 열(column)을 표현하기 위해 [`Cell`] 컬렉션을 포함합니다. 앞선 `Clear` 예제에서 보았듯이, 위젯은 `Buffer`의 메서드를 통해 이 `Cell`들과 상호작용합니다.
+
+다음은 가로 12개의 `Cell`, 세로 4개의 `Cell` 크기를 가진 `Buffer`의 시각적 표현입니다:
+
+```svgbob
+        0     1     2     3     4     5     6     7     8     9    10    11
+     ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+   0 │  H  │  e  │  l  │  l  │  o  │     │  W  │  o  │  r  │  l  │  d  │  !  │
+     ├─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+   1 │     │     │     │     │  ▲  │     │     │     │     │     │     │     │
+     ├─────┼─────┼─────┼─────┼─ │ ─┼─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+   2 │     │     │     │     │  │  │     │     │     │     │     │     │     │
+     ├─────┼─────┼─────┼─────┼─ │ ─┼─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+   3 │     │     │   ┌──────────┴──────────┐   │     │     │     │     │     │
+     └─────┴─────┴── │ ┴─────┴─────┴─────┴ │ ──┴─────┴─────┴─────┴─────┴─────┘
+                     │                     │
+              ┌──────┴──────┐       ┌──────┴──────┐
+              │   symbol    │       │    style    │
+              │             │       │             │
+              │     “o”     │       │ fg":"Reset  │
+              │             │       │ bg":"Reset  │
+              │             │       │             │
+              └─────────────┘       └─────────────┘
+
+
+```
+
+Ratatui에서 `Cell` 구조체는 화면에 렌더링되는 가장 작은 기본 단위입니다. 각 `Cell`은 기호(symbol, 문자)와 스타일 정보(전경색, 배경색, 속성 변경자 등)를 추적합니다. `Cell`은 그래픽 UI의 "픽셀(pixel)"과 유사합니다. 일반적으로 터미널은 각 셀의 높이가 너비의 약 2배가 되도록 텍스트를 렌더링합니다. Ratatui의 `Cell`은 보통 폭이 1인 문자열 콘텐츠를 담습니다.
+
+`Buffer`는 텍스트 작성, 특정 영역에 스타일 적용, 개별 셀 조작 등을 위한 다양한 메서드를 구현합니다. 예를 들어 다음과 같습니다:
+
+- `buf.get_mut(0, 0)`: row = 0, col = 0 위치의 셀에 대한 기호 및 스타일 정보가 담긴 `Cell`을 반환합니다.
+- `buf.set_string(0, 0, "Hello World!", Style::default())`: row = 0, col = 0부터 시작하여 모든 셀의 스타일을 기본값으로 설정하고 `Buffer`에 `Hello World!`를 렌더링합니다.
+
+이러한 메서드들을 통해 `Widget` 트레이트의 모든 구현체가 `Buffer`의 다양한 위치에 원하는 내용을 기록할 수 있습니다.
+
+애플리케이션이 `terminal.draw(|frame| ...)`를 호출할 때마다, Ratatui는 `Buffer` 인스턴스에 대한 가변 참조를 담고 있는 새로운 [`Frame`] 인스턴스를 클로저에 전달합니다. 터미널 화면에 정보가 실제로 출력되기 전에 Ratatui 위젯들은 먼저 이 중간 버퍼에 렌더링되며, `Buffer`에 렌더링된 모든 내용은 오직 해당 `draw` 호출 동안 프레임에 연결된 버퍼에만 유지됩니다. 이는 터미널 화면에 즉시 텍스트가 출력될 수 있는 `crossterm` 같은 라이브러리를 직접 사용하는 방식과 대비되는 핵심적인 차이점입니다.
+
+**[참고]**
+>
+> 셀의 문자열 콘텐츠 내에 포함된 색상 및 스타일 관련 ANSI 이스케이프 시퀀스는 렌더링되지 않습니다. 스타일 정보는 셀 내에 별도로 분리되어 저장되기 때문입니다. 텍스트에 ANSI 스타일 정보가 포함되어 있다면, 렌더링하기 전에 [`ansi-to-tui`](https://crates.io/crates/ansi-to-tui) 크레이트를 사용하여 `Text` 값으로 변환하는 것을 고려해 보세요. 텍스트 관련 Ratatui 기능과 텍스트 표시에 대한 자세한 내용은 [여기(/recipes/render/display-text/)](/recipes/render/display-text/)에서 확인할 수 있습니다.
+>
+
+## 화면 출력 플러시 (`flush()`)
+
+`draw` 메서드에 전달된 클로저의 실행이 완료되면, `draw` 메서드는 내부적으로 [`Terminal::flush()`]를 호출합니다. `flush()`는 버퍼의 내용을 터미널 화면에 직접 출력합니다. Ratatui는 더블 버퍼링(double buffering) 방식을 채택하고 있습니다. 현재 버퍼와 이전 버퍼 사이의 `차분(diff)`을 계산하여 터미널 화면에 효율적으로 출력할 변경 사항만을 찾아냅니다. `flush()`가 끝나면 Ratatui는 두 버퍼를 교체(swap)하고, 다음 `terminal.draw(|frame| ...)` 호출 시 다른 쪽 `Buffer`를 사용하여 `Frame`을 구성합니다.
+
+단일 `terminal.draw(|frame| ...)` 호출 내에서는 모든 위젯이 동일한 `Buffer`에 렌더링되므로, 서로 다른 위젯을 렌더링할 때 버퍼의 동일한 `Cell`을 덮어쓸 수 있습니다. 이는 위젯이 렌더링되는 순서가 최종 UI 결과물에 직접적인 영향을 미친다는 것을 의미합니다.
+
+예를 들어, 아래의 `draw` 예제에서 `"content1"`은 `"content2"`에 의해 덮어씌워지고, 이는 다시 `Buffer` 내에서 `"content3"`에 의해 덮어씌워지므로, Ratatui는 최종적으로 터미널에 `"content3"`만을 출력합니다:
+
+```rust
+terminal.draw(|frame| {
+    frame.render_widget(Paragraph::new("content1"), frame.area());
+    frame.render_widget(Paragraph::new("content2"), frame.area());
+    frame.render_widget(Paragraph::new("content3"), frame.area());
+})
+```
+
+새로운 `Frame`이 생성되기 전에 Ratatui는 현재 버퍼를 깨끗이 지웁니다. 따라서 애플리케이션이 `terminal.draw()`를 호출할 때는 화면의 일부분만이 아니라 터미널에 렌더링되어야 하는 모든 위젯을 매 프레임 빠짐없이 그려야 합니다. Ratatui의 차분 계산(diffing) 알고리즘이 터미널 화면으로의 효율적인 쓰기 작업을 보장합니다.
+
+## 요약 및 결론
+
+요약하자면, 애플리케이션이 `terminal.draw(|frame| ...)`를 호출하면 터미널은 프레임을 생성하여 애플리케이션이 전달한 클로저에 넘겨줍니다. 클로저는 `Frame::render_widget`을 호출하여 각 위젯을 버퍼에 그리고, 이 메서드는 다시 각 위젯의 `render` 메서드를 호출합니다. 마지막으로 Ratatui는 버퍼의 내용을 실제 터미널에 기록합니다.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Crossterm
+    participant T as Terminal
+    participant B as Buffer
+    A ->>+ T: draw
+    create participant F as frame
+    T ->> F: new
+    T ->>+ A: ui
+    create participant W as widget
+    A ->> W: new
+    A ->>+ F: render_widget
+    F ->>+ W: render
+    opt
+    W ->> B: get_cell
+    W ->> B: set_string
+    W ->> B: set_line
+    W ->>- B: set_style
+    end
+    deactivate A
+    T -->> C: flush()
+    T -->> A: return
+```
+
+UI 개발의 세계는 크게 보존 모드(retained mode)와 즉시 모드(immediate mode)라는 두 가지 지배적인 패러다임으로 나뉩니다. 대부분의 전통적인 GUI 라이브러리는 보존 모드 패러다임 하에서 동작합니다. 그러나 `ratatui`는 TUI 개발을 위해 즉시 모드 렌더링 방식을 채택하고 있습니다.
+
+따라서 `ratatui`는 기존 GUI 프레임워크와 다르게 동작하며, 개발자가 명시적으로 지시할 때만 화면을 갱신합니다.
+
+즉시 모드 렌더링이란 무엇인가?
+
+즉시 모드 렌더링은 매 프레임마다 UI를 처음부터 다시 생성하는 UI 패러다임입니다. 고정된 UI 위젯 세트를 생성해 두고 그 상태를 수정하는 대신, 현재 애플리케이션 상태에 기반하여 매 프레임 화면을 백지 상태에서 새로 "그립니다".
+
+간단히 요약하면 다음과 같습니다:
+
+- 보존 모드 (Retained Mode): UI를 한 번 설정하고 위젯을 생성한 뒤, 나중에 해당 위젯의 속성을 변경하거나 이벤트를 처리합니다.
+- 즉시 모드 (Immediate Mode): 애플리케이션 상태에 따라 매 프레임 UI를 다시 그립니다. 메모리에 영구적인 위젯 객체가 유지되지 않습니다.
+
+`ratatui`에서는 매 프레임마다 UI를 완전히 새로 그립니다.
+
+```rust
+loop {
+    terminal.draw(|f| {
+        if state.condition {
+            f.render_widget(SomeWidget::new(), layout);
+        } else {
+            f.render_widget(AnotherWidget::new(), layout);
+        }
+    })?;
+}
+```
+
+즉시 모드 렌더링 패러다임이 낯설다면, [이 아티클(Casey Muratori의 글)](https://caseymuratori.com/blog_0001)과 관련 유튜브 영상을 참고하세요.
+
+<https://www.youtube.com/watch?v=Z1qyvQsjK5Y>
+
+`IMGUI`에 관한 아래의 4분짜리 강연 영상도 이 개념을 이해하는 데 도움이 됩니다.
+
+<https://www.youtube.com/watch?v=LSRJ1jZq90k>
+
+### 즉시 모드 렌더링의 장점
+
+- 단순성 (Simplicity): 영구적인 위젯 상태가 존재하지 않으므로, UI 로직은 애플리케이션 상태를 그대로 반영하는 직관적인 결과물이 됩니다. 상태를 동기화할 필요도 없고 이전 위젯의 잔여 상태를 신경 쓸 필요도 없습니다.
+- 유연성 (Flexibility): 고정된 것이 없으므로 UI 레이아웃이나 로직을 언제든 쉽게 변경할 수 있습니다. 특정 조건에서 위젯을 숨기고 싶다면, 해당 조건에서 위젯을 렌더링하지 않으면 됩니다.
+
+- 단순성 (Simplicity): 영구적인 위젯 상태가 존재하지 않으므
+### 즉시 모드 렌더링의 고려 사항 및 단점
+
+- 렌더링 루프 관리 (Render loop management): 즉시 모드 렌더링에서는 렌더링을 트리거할 책임이 전적으로 프로그래머에게 있습니다. 시각적 변경이 일어날 때마다 `Backend.draw()`를 호출해야 합니다. 따라서 렌더링 스레드가 부주의로 블로킹되면 스레드가 재개될 때까지 UI가 갱신되지 않습니다. 특히 `ratatui` 라이브러리는 위젯이 "백엔드"(예: `CrosstermBackend`)에 어떻게 렌더링되는지만을 처리합니다. 백엔드는 다시 외부 크레이트(예: `crossterm`)를 사용해 터미널에 실제로 출력합니다.
+
+- 이벤트 루프 조율 (Event loop orchestration): "렌더링 루프"를 관리하는 것과 함께 개발자는 "이벤트 루프" 역시 직접 처리해야 합니다. 이를 위해 적절한 서드파티 라이브러리를 선택해야 합니다. `crossterm`은 키 입력을 처리하는 데 널리 쓰이는 크레이트이며, 공식 저장소와 온라인 자료에서 수많은 사용 예제를 찾을 수 있습니다. `tokio`를 사용하려면 `crossterm`의 비동기(`async`) 이벤트 스트림을 사용할 수도 있습니다.
+
+- 아키텍처 설계 고려사항 (Architecture design considerations): 기본 상태의 `ratatui`는 대규모 애플리케이션을 구조화하는 데 있어 거의 아무런 가이드를 제공하지 않습니다. 궁극적으로 코드 구조를 잡고 일관된 규칙을 세우는 것은 개발자의 몫입니다. 다만 시작을 돕기 위해 여러 템플릿(templates)을 제공하고 있습니다.
+
+**[참고]**
+>
+> ### 🔍 렌더링 라이프사이클 다이어그램
+>
+> 1. Model/State (데이터): 앱 구조체 내부의 순수 데이터
+> 2. `Terminal::draw(|frame| ...)`: 프레임 할당 및 현재 버퍼 초기화
+> 3. `Widget::render(area, buf)`: 지정된 사각 영역(`Rect`)의 버퍼 셀(`Cell`) 속성 변경
+> 4. Buffer Diff & Flush: 이전 프레임 버퍼와 바뀐 셀만 터미널 드라이버(`crossterm`)로 전송
+>
+
+
+## 레이아웃 시스템
+
+화면을 수평/수직으로 분할하고 비례, 고정 크기, 최소/최대 제약조건을 부여하는 Ratatui의 레이아웃 엔진입니다.
+
+Ratatui의 좌표계는 좌측 상단 `(0, 0)`을 원점으로 하여 왼쪽에서 오른쪽, 위에서 아래로 향합니다. x축과 y축 좌표는 `u16` 값으로 표현되며, 일반적으로 이 순서대로 지정됩니다.
+
+```svgbob
+"(0,0)"-------------> x "(columns)"
+
+   |
+   |
+   |
+   |
+   v
+
+   y "(rows)"
+```
+
+레이아웃과 위젯은 Ratatui UI의 근간을 이룹니다. 레이아웃은 제약조건을 사용하여 화면을 여러 구역으로 나누며 인터페이스 구조를 결정하고, 위젯은 이 구역들을 다양한 콘텐츠로 채웁니다.
+
+화면에 위젯을 렌더링하려면 먼저 위젯이 표시될 영역을 정의해야 합니다. 이 영역은 버퍼 내에서 특정 높이와 너비를 갖는 직사각형(사각 영역)으로 표현됩니다. 이 사각형을 절대 위치와 크기로 직접 지정할 수도 있고, [`Layout`] 구조체를 사용하여 `Length`, `Min`, `Max`, `Ratio`, `Percentage`와 같은 제약조건에 따라 터미널 창을 동적으로 분할할 수도 있습니다.
+
+다음 예제는 렌더링 영역을 수동으로 계산하여 "Hello world!"를 10번 렌더링합니다:
+
+```rust
+for i in 0..10 {
+    let area = Rect::new(0, i, frame.area().width, 1);
+    frame.render_widget(Paragraph::new("Hello world!"), area);
+}
+```
+
+## `Layout` 구조체
+
+레이아웃 구조체를 사용하는 간단한 예제는 다음과 같습니다:
+
+```rust
+use ratatui::layout::{Constraint, Direction, Layout};
+
+let layout = Layout::default()
+    .direction(Direction::Vertical)
+    .constraints(vec![
+        Constraint::Percentage(50),
+    ])
+    .split(frame.area());
+```
+
+이 예제에서는 가용한 공간을 수직으로 2등분하여 화면 높이의 50%씩을 각각 할당하도록 지정했습니다. [`Layout::split`] 함수는 [`Frame::area()`] 메서드가 반환하는 터미널 창의 전체 크기를 인자로 받아, 지정된 제약조건에 따라 각 직사각형 영역의 적절한 크기와 위치를 계산합니다.
+
+레이아웃(또는 일련의 중첩 레이아웃)을 정의하고 나면, 분할된 사각 영역 중 하나를 사용하여 위젯을 렌더링할 수 있습니다. 이는 [`Frame::render_widget`]이나 [`frame::render_stateful_widget`] 메서드를 호출하여 수행합니다.
+
+```rust
+frame.render_widget(
+    Paragraph::new("Top")
+        .block(Block::new().borders(Borders::ALL)),
+    layout[0]);
+frame.render_widget(
+    Paragraph::new("Bottom")
+        .block(Block::new().borders(Borders::ALL)),
+    layout[1]);
+```
+
+결과는 대략 다음과 같이 표시됩니다:
+
+```svgbob
+┌───────────────────────────────────┐
+│Top                                │
+│                                   │
+└───────────────────────────────────┘
+┌───────────────────────────────────┐
+│Bottom                             │
+│                                   │
+└───────────────────────────────────┘
+```
+
+이 예제에서는 "Top"과 "Bottom"이라는 두 개의 `Paragraph` 위젯을 생성했습니다. 그런 다음 이 위젯들을 분할된 버퍼의 첫 번째 영역(`layout[0]`)과 두 번째 영역(`layout[1]`)에 각각 렌더링합니다. 레이아웃은 각 제약조건에 따라 정의된 사각형 영역들을 인덱싱 가능한 목록 형태로 반환한다는 점에 유의하세요. 이 경우 `layout[0]`은 화면 상단 절반을, `layout[1]`은 하단 절반을 가리킵니다.
+
+## 레이아웃 중첩
+
+이해해야 할 중요한 개념 중 하나는 레이아웃을 중첩할 수 있다는 점입니다. 즉, 바깥쪽 레이아웃의 직사각형 영역 안에 또 다른 레이아웃을 정의할 수 있습니다. 이러한 중첩 레이아웃을 활용하면 터미널 창 크기 조절에 따라 위젯 격자가 반응하는 방식을 완벽히 제어하면서도, 복잡하고 유연한 UI 디자인을 구현할 수 있습니다.
+
+중첩 레이아웃은 다음과 같이 작성할 수 있습니다.
+
+```rust
+let outer_layout = Layout::default()
+    .direction(Direction::Vertical)
+    .constraints(vec![
+        Constraint::Percentage(50),
+    ])
+    .split(f.area());
+
+let inner_layout = Layout::default()
+    .direction(Direction::Horizontal)
+    .constraints(vec![
+        Constraint::Percentage(25),
+        Constraint::Percentage(75),
+    ])
+    .split(outer_layout[1]);
+```
+
+이 코드에서 터미널 창은 먼저 `outer_layout`에 의해 수직으로 2등분됩니다. 그 후 `inner_layout`은 `outer_layout`의 두 번째 사각형 영역을 수평으로 분할하여, 원래 사각형 너비의 각각 25%와 75%를 차지하는 두 영역을 생성합니다.
+
+위 레이아웃 영역에 여러 텍스트 문단(`Paragraph`)을 렌더링하면 다음과 같은 결과가 나타납니다.
+
+```rust
+frame.render_widget(
+    Paragraph::new("outer 0")
+        .block(Block::new().borders(Borders::ALL)),
+    outer_layout[0]);
+frame.render_widget(
+    Paragraph::new("inner 0")
+        .block(Block::new().borders(Borders::ALL)),
+    inner_layout[0]);
+frame.render_widget(
+    Paragraph::new("inner 1")
+        .block(Block::new().borders(Borders::ALL)),
+    inner_layout[1]);
+```
+
+```svgbob
+┌───────────────────────────────────┐
+│outer 0                            │
+│                                   │
+└───────────────────────────────────┘
+┌────────┐┌─────────────────────────┐
+│inner 0 ││inner 1                  │
+│        ││                         │
+└────────┘└─────────────────────────┘
+```
+
+이를 통해 터미널 창을 다양한 크기의 여러 구역으로 나눌 수 있으며, 복잡하고 반응형 인터페이스를 자유자재로 구성할 수 있습니다.
+
+## 제약조건
+
+[`Constraint`]는 레이아웃 내 구성요소들의 크기와 배치를 결정합니다. Ratatui 프레임워크는 인터페이스 레이아웃을 정밀하게 조정할 수 있도록 다양한 제약조건 타입을 제공합니다:
+
+- `Constraint::Length(u16)`: 사각형이 차지해야 하는 구체적인 행 또는 열의 수를 지정합니다. 이는 절대적인 크기로 결정되며 전체 터미널 창 크기에 반응하여 변하지 않습니다.
+
+- `Constraint::Percentage(u16)`: 부모 레이아웃 또는 터미널 창 전체 크기에 대한 상대적인 비율 크기를 제공합니다. 예를 들어 `Constraint::Percentage(50)`은 사각형이 부모 크기의 절반을 차지해야 함을 의미합니다.
+
+- `Constraint::Ratio(u16, u16)`: 비율을 활용하여 레이아웃을 더욱 세밀하게 분할할 수 있도록 합니다. 예를 들어 `Constraint::Ratio(1, 3)`은 부모 크기의 3분의 1을 해당 제약조건에 할당합니다.
+
+- `Constraint::Min(u16)`: 구성요소 크기의 최소 한도를 강제합니다. `Min` 제약조건을 `Percentage`나 `Ratio`와 함께 사용하면 구성요소가 지정된 최소 크기 이하로 줄어들지 않습니다.
+
+- `Constraint::Max(u16)`: 구성요소 크기의 최대 한도를 제한합니다. `Min`과 마찬가지로 `Percentage`나 `Ratio`와 조합하면 구성요소가 지정된 최대 크기를 초과하여 커지지 않습니다.
+
+- `Constraint::Fill(u16)`: 다른 모든 `Constraint::Fill` 요소들과 비례하는 스케일링 계수를 적용하여 여분의 남은 공간을 채웁니다.
+
+  해당 요소는 다른 모든 제약조건을 충족한 뒤 남은 유휴 공간으로만 확장되며, 다른 `Constraint::Fill` 요소들과 지정된 비율에 맞추어 공간을 균등 분할합니다.
+
+**[주의]**
+>
+> `Ratio`와 `Percentage` 제약조건은 부모의 크기를 기준으로 계산됩니다.
+>
+> 이로 인해 고정 크기 사각형과 유연한 크기의 사각형을 동일한 레이아웃에 함께 배치할 때 예상치 못한 결과가 발생할 수 있습니다. 복잡한 레이아웃을 구성할 때는 필요에 따라 중첩 레이아웃을 사용하거나 크기를 직접 계산하는 것을 고려하세요.
+>
+
+하나의 레이아웃 안에서 여러 제약조건을 유연하게 조합하여 동적이고 조절 가능한 인터페이스를 만들 수 있습니다. 애플리케이션의 레이아웃을 정의할 때 다음과 같이 제약조건들을 사용할 수 있습니다:
+
+```rust
+let layout = Layout::default()
+    .direction(Direction::Horizontal)
+    .constraints([
+        Constraint::Length(10),
+        Constraint::Percentage(70),
+        Constraint::Min(5),
+    ]
+    .into_iter())
+    .split(frame.area());
+```
+
+이 예제에서 첫 번째 `Length` 제약조건으로 인해 첫 번째 사각형의 너비는 10자가 됩니다. 다음 사각형은 전체 너비의 70%를 차지합니다. 마지막 사각형은 남은 공간을 모두 차지하되, 결코 5자 미만으로 줄어들지 않습니다.
+
+제약조건을 지정한 순서가 화면 공간에 적용되는 순서와 동일하다는 점에 유의하세요.
+
+기본적으로 `split` 메서드는 가용 영역 내에서 남는 여유 공간을 레이아웃의 마지막 영역에 모두 몰아줍니다. 이러한 동작을 방지하려면 레이아웃의 마지막 제약조건으로 사용하지 않는 `Min(0)`을 추가하세요.
+
+Ratatui는 사각 영역들의 적절한 크기를 결정하기 위해 [Cassowary](https://crates.io/crates/cassowary)라는 제약조건 해결(solver) 알고리즘을 사용합니다. 특정 상황에서는 모든 제약조건을 완벽히 만족시키는 것이 불가능할 수 있으며, 이 경우 솔버는 제약조건을 최대한 충족하는 근사해를 임의로 반환할 수 있습니다. 이런 상황이 발생할 때의 구체적인 결과는 비결정론적(non-deterministic)일 수 있습니다.
+
+## Flex 레이아웃
+
+[`Flex`] 시스템은 제약조건들의 합이 가용 영역을 완벽하게 채우지 못할 때 요소들이 배치되는 방식을 결정합니다.
+
+[`Flex`] 시스템은 제약조건들의 합이 가용 영역을 완벽하게 채우지
+### 정렬 전략
+
+| Flex 변형 (Variant) | 동작 방식 |
+| :------------------- | :------------------------------------------------------------------------------------------ |
+| `Flex::Legacy`       | 컨테이너 내의 가용 공간을 채우되, 남는 공간을 마지막 요소에 할당합니다. |
+| `Flex::Start`        | 요소들을 컨테이너의 시작 부분에 정렬합니다. |
+| `Flex::End`          | 요소들을 컨테이너의 끝 부분에 정렬합니다. |
+| `Flex::Center`       | 컨테이너 중앙에 요소들을 정렬합니다. |
+| `Flex::SpaceBetween` | 요소들 사이에 여유 공간을 균등하게 추가합니다. |
+| `Flex::SpaceAround`  | 각 요소의 양옆 둘레에 여유 공간을 균등하게 추가합니다. |
+
+| `Flex::SpaceBetween` | 요소들 사이에 여유 공간을
+### 예제
+
+다음은 동일한 80셀 너비의 영역에서 서로 다른 `Flex` 전략을 적용했을 때 두 개의 `Length(20)` 요소가 배치되는 방식입니다:
+
+#### Flex::Start
+
+```svgbob
+<--------------------------------------- 80 px ---------------------------------------->
+┌────────────────────┐┌────────────────────┐┌╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┐
+│    Length(20)      ││    Length(20)      ││              40 px Spacer                │
+└────────────────────┘└────────────────────┘└╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┘
+```
+
+#### Flex::Center
+
+```svgbob
+<--------------------------------------- 80 px ---------------------------------------->
+┌╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┐┌────────────────────┐┌────────────────────┐┌╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┐
+│   20 px Spacer     ││    Length(20)      ││    Length(20)      ││   20 px Spacer     │
+└╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┘└────────────────────┘└────────────────────┘└╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┘
+```
+
+#### Flex::End
+
+```svgbob
+<--------------------------------------- 80 px ---------------------------------------->
+┌╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┐┌────────────────────┐┌────────────────────┐
+│              40 px Spacer                ││    Length(20)      ││    Length(20)      │
+└╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┘└────────────────────┘└────────────────────┘
+```
+
+#### Flex::SpaceAround
+
+```svgbob
+<--------------------------------------- 80 px ---------------------------------------->
+┌╌ ╌ ╌ ╌ ╌ ┐┌────────────────────┐┌╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┐┌────────────────────┐┌╌ ╌ ╌ ╌ ╌ ┐
+│  Spacer  ││    Length(20)      ││      Spacer      ││    Length(20)      ││  Spacer  │
+└╌ ╌ ╌ ╌ ╌ ┘└────────────────────┘└╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┘└────────────────────┘└╌ ╌ ╌ ╌ ╌ ┘
+```
+
+#### Flex::SpaceBetween
+
+```svgbob
+<--------------------------------------- 80 px ---------------------------------------->
+┌────────────────────┐┌╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┐┌────────────────────┐
+│    Length(20)      ││                 40 px Spacer             ││    Length(20)      │
+└────────────────────┘└╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ┘└────────────────────┘
+```
+
+**[팁]**
+>
+> 레이아웃에 [`.spacing(u16)`]을 호출하여 각 요소 사이에 간격을 자동으로 추가할 수도 있습니다:
+>
+> ```rust
+> let layout = Layout::horizontal([Length(10), Length(10)])
+>     .flex(Flex::Center)
+>     .spacing(2) // 항목 사이에 2셀 간격 추가
+>     .split(area);
+> ```
+>
+
+## 기타 레이아웃 접근 방식
+
+CSS와 유사한 flexbox/grid 알고리즘으로 사각형들을 배치하기 위해 [Taffy](https://crates.io/crates/taffy)를 사용하는 몇 가지 PoC(개념 증명)가 존재합니다. 이 방식은 훌륭하게 동작하지만 아직 Ratatui에 공식 내장되지는 않았습니다. 자세한 내용은 [Ratatui의 Taffy 관련 PR](https://github.com/search?q=repo%3Aratatui%2Fratatui%20taffy&type=pullrequests)을 참조하세요.
+
+## 참고 자료
+
+- [FAQ: 버퍼 유효 범위를 벗어난 셀 접근](#appendix-release-faq)
+
+
+## 위젯 시스템과 상태 저장
+
+Ratatui에서 UI 컴포넌트는 `Widget`과 `StatefulWidget` 트레이트를 통해 구현됩니다.
+
+위젯은 Ratatui에서 사용자 인터페이스를 구성하는 기본 벽돌(building blocks)입니다. 위젯은 터미널 인터페이스의 레이아웃과 스타일을 생성하고 관리하는 데 사용됩니다. 여러 위젯을 조합하고 중첩하여 복잡한 UI를 구성할 수 있으며, 애플리케이션의 필요에 맞게 손쉽게 커스터마이징할 수 있습니다.
+
+Ratatui는 신속하게 UI를 구축할 수 있도록 매우 다양한 내장 위젯을 제공합니다. 제공되는 위젯 목록은 다음과 같습니다:
+
+- [`Block`]|[`예제`](/examples/widgets/block): 테두리(border), 제목(title), 스타일 옵션을 제공하는 가장 기본적인 블록 위젯.
+- [`BarChart`]|[`예제`](/examples/widgets/barchart): 여러 데이터셋을 막대 그래프로 표시하며 그룹화 옵션을 지원합니다.
+- [`Calendar`]|[`예제`](/examples/widgets/calendar): 한 달 달력을 표시합니다.
+- [`Canvas`]|[`예제`](/examples/widgets/canvas): 그리기 전용 문자를 활용하여 임의의 도형이나 그래프를 그립니다.
+- [`Chart`]|[`예제`](/examples/widgets/chart): 여러 데이터셋을 선 그래프나 산점도(scatter graph)로 표시합니다.
+- [`Clear`]: 점유한 영역을 깨끗이 지웁니다. 이전에 그려진 위젯 위에 새 위젯을 덮어 그릴 때 유용합니다.
+- [`Gauge`]|[`예제`](/examples/widgets/gauge): 블록 문자를 사용하여 진행률 퍼센티지를 표시합니다.
+- [`LineGauge`]: 진행률을 한 줄 라인 형태로 표시합니다.
+- [`List`]|[`예제`](/examples/widgets/list): 항목 목록을 표시하고 선택 기능을 지원합니다.
+- [`Paragraph`]|[`예제`](/examples/widgets/paragraph): 스타일 적용 및 줄바꿈을 지원하는 텍스트 단락을 표시합니다.
+- [`Scrollbar`]|[`예제`](/examples/widgets/scrollbar): 스크롤바를 표시합니다.
+- [`Sparkline`]|[`예제`](/examples/widgets/sparkline): 단일 데이터 세트를 스파크라인(미니 선 그래프)으로 표시합니다.
+- [`Table`]|[`예제`](/examples/widgets/table): 여러 행과 열을 격자 형태로 표시하며 행 선택을 지원합니다.
+- [`Tabs`]|[`예제`](/examples/widgets/tabs): 탭 바를 표시하고 탭 선택 기능을 지원합니다.
+
+또한 [`String`], [`&str`], [`Span`], [`Line`], [`Text`] 역시 위젯으로 직접 사용할 수 있습니다 (다만 이를 직접 위젯으로 쓰기보다는 대개 `Paragraph`로 감싸서 사용하는 것이 일반적입니다).
+
+이들 위젯에 대한 자세한 정보는 [위젯 API 문서](https://docs.rs/ratatui/latest/ratatui/widgets/index.html)와 [위젯 쇼케이스](#appendix-ecosystem)에서 확인할 수 있습니다. 아울러 Ratatui와 함께 사용할 수 있는 다양한 서드파티 위젯들이 존재하며, 이는 [서드파티 위젯 쇼케이스](https://github.com/ratatui/ratatui-website/tree/main/code/showcase/widget-showcase-third-party)와 Awesome Ratatui 저장소에서 찾아볼 수 있습니다.
+
+## 위젯 트레이트
+
+Ratatui에서 위젯은 Rust 트레이트로 구현되어 손쉬운 구현과 확장이 가능합니다. 위젯을 위한 핵심 트레이트 두 가지는 [`Widget`]과 [`StatefulWidget`]이며, 각각 위젯 렌더링 및 상태 관리를 위한 기본 기능을 제공합니다.
+
+또한, [`WidgetRef`] 및 [`StatefulWidgetRef`] 트레이트를 사용하면 참조를 통한 위젯 렌더링이 가능하여, 위젯 컬렉션을 저장하고 렌더링할 때 유용합니다. 후자의 두 트레이트는 Ratatui 0.26에서 추가되었으며, 작성 시점 기준으로는 불안정(unstable) 기능 플래그로 보호되어 있어 서드파티에서의 활용은 제한적일 수 있습니다. 모든 내부 위젯은 ref 트레이트를 구현하도록 업데이트되었으며, `T: WidgetRef`인 경우 `Widget for &T`에 대한 포괄적 구현(blanket implementation)도 제공됩니다.
+
+### Widget
+
+[`Widget`] 트레이트는 Ratatui 위젯 중 가장 기본이 되는 트레이트입니다. 위젯을 버퍼(buffer)에 렌더링하기 위한 기초 기능을 제공합니다.
+
+```rust
+pub trait Widget {
+    fn render(self, area: Rect, buf: &mut Buffer);
+}
+```
+
+### StatefulWidget
+
+[`StatefulWidget`] 트레이트는 [`Widget`] 트레이트와 유사하지만, 렌더링 도중 관리하고 업데이트할 수 있는 상태(state)가 포함되어 있습니다.
+
+```rust
+pub trait StatefulWidget {
+    type State;
+    fn render(self, area: Rect, buf: &mut Buffer, state: &mut Self::State);
+}
+```
+
+### WidgetRef 및 StatefulWidgetRef
+
+[`WidgetRef`] 트레이트를 사용하면 위젯의 소유권을 소비(consume)하는 대신 참조를 통해 위젯을 렌더링할 수 있어, 개별 위젯이나 위젯 컬렉션을 보관하고 렌더링하는 데 유용합니다.
+
+[`StatefulWidgetRef`] 트레이트는 [`WidgetRef`] 트레이트와 유사하지만, 렌더링 도중 관리하고 업데이트할 수 있는 상태가 포함됩니다.
+
+이 두 트레이트는 Ratatui 0.26.0에서 도입되었으며, 렌더링 시 위젯이 항상 소비되던 기존의 한계를 해결하면서도 해당 가정을 기반으로 작성된 기존 코드가 깨지지 않도록 하기 위해 추가되었습니다. 두 위젯 트레이트는 현재 불안정 상태로 표시되어 있으며 `unstable-widget-ref` 기능 플래그 뒤에 숨겨져 있습니다.
+
+```rust
+pub trait WidgetRef {
+    fn render_ref(&self, area: Rect, buf: &mut Buffer);
+}
+
+pub trait StatefulWidgetRef {
+    type State;
+    fn render_ref(&self, area: Rect, buf: &mut Buffer, state: &mut Self::State);
+}
+```
+
+위젯 사용하기
+
+Ratatui에서 위젯은 터미널 인터페이스의 레이아웃과 스타일을 구성하고 관리하는 데 사용됩니다. 위젯들을 조합하고 중첩하여 복잡한 UI를 제작할 수 있으며, 애플리케이션 요구에 맞게 손쉽게 커스터마이징할 수 있습니다.
+
+애플리케이션에서 위젯을 사용하려면 일반적으로 [`Frame`] 타입을 활용합니다. 이 타입은 위젯 렌더링을 위한 두 가지 메서드인 [`render_widget`]과 [`render_stateful_widget`](그리고 이에 대응하는 `_ref` 메서드)을 제공합니다. 이 메서드들은 애플리케이션이 위젯을 그리기 위한 진입점이며, 통상 [`Terminal::draw`] 메서드에 전달되는 클로저 내부에서 호출됩니다.
+
+다음은 `render_widget` 메서드를 사용하여 Widget을 그리는 예제입니다:
+
+```rust
+terminal.draw(|frame| {
+    frame.render_widget(some_widget, frame.area());
+});
+```
+
+다음은 `render_stateful_widget` 메서드를 사용하여 StatefulWidget을 그리는 예제입니다:
+
+```rust
+terminal.draw(|frame| {
+    frame.render_stateful_widget(some_stateful_widget, frame.area(), &mut some_state);
+});
+```
+
+이 메서드들은 내부적으로 [`Widget`] 또는 [`StatefulWidget`] 트레이트의 `render` 함수를 호출하며, 이는 다시 구현된 특정 [`WidgetRef`] 또는 [`StatefulWidgetRef`]의 `render` 함수를 호출하게 됩니다.
+
+흔히 사용되는 컴포지션 패턴 중 하나는 `Frame::render_widget()`에 전달되는 단일 루트 위젯(아래 예제의 `App` 구조체)만을 두고, 해당 위젯 내부 및 하위 위젯들에서 렌더링하려는 영역을 전달하며 직접 render 메서드를 호출하는 방식입니다.
+
+```rust
+#[derive(Default)]
+struct App {
+    // ...
+    should_quit: bool
+}
+
+fn main() {
+    let app = App::default();
+    // ...
+    while !app.should_quit {
+        terminal.draw(|frame| {
+            frame.render_widget(&app, frame.area())
+        })
+    }
+}
+
+impl Widget for &App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        // ...
+        MyHeaderWidget::new("Header text")
+            .render(Rect::new(0, 0, area.width, 1), buf);
+    }
+}
+```
+
+## 위젯 구현하기
+
+Ratatui에서 위젯은 Rust 트레이트로 구현되어 손쉬운 구현과 확장이 가능합니다. 위젯을 위한 핵심 트레이트 두 가지는 [`Widget`]과 [`StatefulWidget`]이며, 각각 위젯 렌더링 및 상태 관리를 위한 기본 기능을 제공합니다.
+
+언제 커스텀 위젯을 만들어야 할까?
+
+다음 방식들은 모두 렌더링을 구성하는 유효한 방법입니다:
+
+- 작은 규모의 UI를 단일 렌더 함수에 유지하기
+- 더 큰 영역을 헬퍼 렌더 함수들로 분할하기
+- [`Widget`] 또는 [`StatefulWidget`]을 구현하는 구조체 생성하기
+
+위젯을 구현하는 것은 단순히 재사용성 때문만이 아니라, UI의 특정 구역에 명확한 경계(boundary)가 필요할 때 유용합니다. `fn render_sidebar(area, buf, app: &App)`와 같은 헬퍼 함수는 실수로 `App`의 임의의 필드에 의존하게 될 수 있습니다. 반면 위젯 구조체는 `Sidebar { selected, items }`와 같이 입력을 명시적으로 정의하므로, 렌더 구현부는 해당 필드만 접근하여 사용할 수 있습니다.
+
+이러한 경계는 해당 구역이 명확한 규약(contract)을 가질 때, 재사용될 때, 규모가 커질 때, 혹은 애플리케이션 상태의 제한된 하위 집합에만 접근해야 할 때 유용합니다. 일회성으로 쓰이는 작은 구역은 위젯 경계를 도입하는 것이 코드 이해에 더 도움이 되기 전까지는 렌더 함수 형태로 유지해도 무방합니다.
+
+소유권과 상태에 따라 알맞은 구현 방식을 선택하십시오:
+
+- 렌더링 중 자신을 변경(mutate)하지 않는 재사용 가능한 위젯의 경우 `impl Widget for &MyWidget` 사용
+- 매 프레임마다 새로 생성되는 비용이 적은 일회성(ephemeral) 위젯의 경우 `impl Widget for MyWidget` 사용
+- 렌더링 시 위젯이 소유한 상태를 업데이트해야 하는 경우 `impl Widget for &mut MyWidget` 사용
+- 선택 항목, 스크롤 오프셋, 커서 위치처럼 상태가 위젯 외부에 존재하면서 독립적으로 유지되어야 하는 경우 [`StatefulWidget`] 사용
+
+상태 설계 시 던져볼 만한 유용한 질문은 다음과 같습니다: "이 위젯 값이 재생성될 때 상태도 초기화되어야 하는가?" 그렇다면 위젯이 소유하는 상태로 두어도 좋습니다. 그렇지 않다면 상태를 위젯 외부에 유지하고 이를 인자로 전달하십시오.
+
+다음은 간단한 인사말 Widget에 [`Widget`] 트레이트를 구현한 예제입니다:
+
+```rust
+struct GreetingWidget {
+    name: String,
+}
+
+impl Widget for GreetingWidget {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let greeting = format!("Hello, {}!", self.name);
+        buf.set_string(area.x, area.y, greeting, Style::default());
+    }
+}
+```
+
+이 예제에서 `GreetingWidget` 구조체는 `String` 타입의 단일 필드 `name`을 가집니다. `render` 함수는 `Rect`와 `Buffer`에 대한 가변 참조를 받아 버퍼의 지정된 좌표에 문자열을 기록합니다.
+
+위젯은 단순히 `Buffer`의 메서드를 호출하는 것에만 국한되지 않습니다. 자신의 `render` 메서드 안에서 다른 위젯을 생성하고 렌더링할 수도 있습니다. 예를 들어 `buf`의 메서드를 직접 호출하는 대신, 이름 부분의 `Span`에 스타일이 적용된 `Span` 벡터를 포함하는 `Line` 위젯을 생성할 수 있습니다. 그런 다음 이 `Line` 위젯을 해당 Widget의 `render` 메서드 내부에서 렌더링할 수 있습니다.
+
+다음은 중첩된 위젯을 사용한 동일한 인사말 예제입니다:
+
+```rust
+struct GreetingWidget {
+    name: String,
+}
+
+impl Widget for GreetingWidget {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let hello = Span::raw("Hello, ");
+        let name = Span::styled(self.name, Modifier::BOLD);
+        let line = Line::from(vec![hello, name]);
+        line.render(area, buf);
+    }
+}
+```
+
+이러한 접근법을 통해 위젯을 조합하고 재사용할 수 있습니다. 예를 들어 `Line` 위젯은 다른 위젯 내부나 애플리케이션의 다른 부분에서도 재사용할 수 있습니다. 또한 렌더링 관련 코드가 일관된 위치(`impl Widget` 블록)에 정리되므로 위젯의 테스트와 유지보수가 훨씬 수월해집니다.
+
+상태 보존 위젯 (StatefulWidget) 구현하기
+
+특정 상황에서는 위젯이 자체 렌더링 과정에서 추가적인 상태를 변경(mutate)해야 할 수도 있습니다. 기본 내장된 `List` 위젯의 동작 방식이 대표적인 예입니다. `List`는 렌더링 도중 렌더링 영역 내에 선택된 항목이 보이도록 상태의 스크롤 위치를 업데이트합니다.
+
+다음은 프레임 수를 계산하는 위젯에 `StatefulWidget` 트레이트를 구현한 예제입니다:
+
+```rust
+struct FrameCountWidget {
+    style: Style,
+}
+
+impl StatefulWidget for FrameCountWidget {
+    type State = i32;
+
+    fn render(self, area: Rect, buf: &mut Buffer, state: &mut i32) {
+        *state += 1;
+        let text = format!("Frame count: {state}");
+        Line::styled(text, self.style).render(area, buf);
+    }
+}
+```
+
+이 예제에서 `FrameCount` 위젯은 렌더링될 때마다 상태를 1씩 증가시켜 렌더링된 프레임 수를 카운트합니다.
+
+WidgetRef 구현하기
+
+Ratatui 0.26.0에서는 [`WidgetRef`](및 유사한 [`StatefulWidgetRef`]) 트레이트가 추가되었습니다. 이를 통해 참조로 렌더링되는 위젯을 생성할 수 있어, 매 프레임마다 새로 구성하는 대신 한 번 저장해 두고 여러 번 렌더링할 수 있습니다. 또한 `Box<dyn T>`를 사용하여 위젯을 박싱함으로써 동적인 위젯 컬렉션(예: 레이아웃 내의 여러 패널/Pane)을 손쉽게 구성할 수 있습니다.
+
+**[참고]**
+>
+> 이 기능을 사용하려면 `unstable-widget-ref` 기능 플래그를 활성화해야 합니다 (조만간 안정화될 예정입니다).
+>
+
+`WidgetRef` / `StatefulWidgetRef` 구현은 소비 버전의 트레이트를 구현하는 것과 유사합니다 (차이점은 메서드 이름이 `render_ref`이며 self가 참조형이라는 점입니다).
+
+```rust
+struct GreetingWidget {
+    name: String,
+}
+
+impl WidgetRef for GreetingWidget {
+    fn render_ref(&self, area: Rect, buf: &mut Buffer) {
+        let hello = Span::raw("Hello, ");
+        let name = Span::styled(self.name, Modifier::BOLD);
+        let line = Line::from(vec![hello, name]);
+        line.render(area, buf);
+    }
+}
+```
+
+이는 프레임 간에 위젯을 보관하는 용도로 유용하게 쓰일 수 있습니다. 예시:
+
+```rust
+struct App {
+    greeting: GreetingWidget,
+}
+
+// 이후 렌더링 시점:
+
+frame.render_widget_ref(&app.greeting, area);
+```
+
+서로 다른 타입의 위젯 컬렉션이 있거나, 컴파일 타임에 타입을 알 수 없는 단일 위젯이 있는 경우, ref 트레이트를 사용하면 [`Box<T>`]를 통해 위젯을 트레이트 객체로 저장할 수 있습니다.
+
+예를 들어 다음 코드는 `Vec`에 저장된 서로 다른 두 위젯을 런타임에 각 위젯의 구체적인 타입을 알지 못한 채 나중에 렌더링하는 방법을 보여줍니다.
+
+```rust
+struct Greeting { ... }
+struct Farewell { ... }
+impl WidgetRef for Greeting { ... }
+impl WidgetRef for Farewell { ... }
+
+let widgets: Vec<Box<dyn WidgetRef>> = vec![
+    Box::new(Greeting { name: "alice".into() }),
+    Box::new(Farewell { name: "bob".into() })
+];
+for widget in widgets {
+    widget.render_ref(area, buf);
+}
+```
+
+이 페이지에서는 프로그래머가 애플리케이션의 상태를 저장할 수 있는 몇 가지 방법을 다룹니다.
+
+## 단일 사일로 방식
+
+이 방법은 아마도 가장 이해하기 쉬운 방식이며, 기억해야 할 상태의 양이 많지 않은 소규모 애플리케이션에 가장 적합합니다. 이 방식의 기본 아이디어는 단순합니다. "모든 상태를 담는 하나의 구조체"를 두고, 특정 컴포넌트가 애플리케이션 상태를 알아야 할 때마다 `app` 상태에 대한 참조를 요청하는 것입니다.
+
+이것이 바로 튜토리얼에서 사용된 방식입니다.
+
+이것이 바로 튜토리얼에서 사용된 방식입니다.
+### 장점
+
+개념적으로 이해하기 매우 쉽습니다. 모든 상태가 한곳에 저장되므로 서브 컴포넌트로 전달하기가 간단합니다.
+
+### 단점
+
+그러나 애플리케이션 규모가 커져 단일 사일로 상태 관리의 한계를 넘어서게 되면, 다음과 같은 코드를 작성하기 시작하면서 문제점을 체감하게 됩니다:
+
+```rust
+        let selected_item = &app.states.history.transacts_list.items[app.states.history.transacts_list.state.selected().unwrap()];
+```
+
+이 방식의 또 다른 단점은 멀티스레드 지원의 부재입니다. 애플리케이션 상태에 접근해야 하는 스레드가 여러 개 생겨나면, `Mutex`와 락(lock)이 여기저기 공유되면서 `app`에 대한 접근이 병목이 될 수 있습니다.
+
+
+## 터미널 백엔드 및 모드
+
+터미널 애플리케이션이 정상적으로 키보드 입력을 처리하고 화면 깨짐 없이 실행되기 위해서는 Raw Mode와 Alternate Screen의 제어가 필수적입니다.
+
+Ratatui는 백엔드(backend)를 통해 터미널 에뮬레이터와 인터페이스합니다. 이러한 백엔드 라이브러리들은 [`Terminal`] 타입을 통해 Ratatui가 화면에 스타일이 적용된 텍스트를 그리고, 커서를 조작하며, 콘솔이나 윈도우 크기 같은 터미널 속성을 조회할 수 있도록 지원합니다. 애플리케이션은 일반적으로 백엔드를 직접 사용하여 키보드, 마우스 및 창 이벤트를 캡처하고, 로우 모드(raw mode)와 대체 화면(alternate screen)을 활성화합니다.
+
+Ratatui는 다음 백엔드들을 지원합니다:
+
+- [`CrosstermBackend`] 및 `crossterm` 기능 플래그(기본 활성화됨)를 통한 Crossterm. 특정 버전 선택에 대한 자세한 내용은 아래의 [Crossterm 버전 호환성](#crossterm-version-compatibility)을 참조하세요.
+- [`TermionBackend`] 및 `termion` 기능 플래그를 통한 Termion.
+- [`TermwizBackend`] 및 `termwiz` 기능 플래그를 통한 Termwiz.
+- [`TerminaBackend`] 및 `termina` 기능 플래그를 통한 Termina.
+- 애플리케이션 UI의 단위 테스트에 유용한 [`TestBackend`].
+
+백엔드 선택에 대한 자세한 내용은 [비교 (Comparison)](./comparison/) 문서를 참조하세요.
+
+각 백엔드는 [로우 모드 (Raw Mode)](./raw-mode/)(터미널의 입출력 처리 방식을 변경), 셸 명령이 사용하는 버퍼와 별도의 버퍼에 렌더링할 수 있게 해주는 [대체 화면 (Alternate Screen)](./alternate-screen/), 그리고 애플리케이션이 마우스 이벤트를 캡처할 수 있도록 하는 [마우스 캡처 (Mouse Capture)](./mouse-capture/)를 지원합니다.
+
+## Crossterm 버전 호환성
+
+유의적 버전(semver) 호환성이 없는 여러 Crossterm 버전을 동시에 가져오는 것은 피해야 합니다. 서로 다른 메이저 버전은 다음과 같은 문제를 야기합니다:
+
+- 별도의 이벤트 큐를 유지함 (경합 조건 및 이벤트 유실 초래 가능)
+- 로우 모드를 개별적으로 추적함 (종료 시 로우 모드가 올바르게 복원되지 않을 수 있음)
+- 이름이 동일하더라도 서로 타입을 교환할 수 없음 (컴파일 에러 발생)
+
+또한, 특정 버전을 사용하면 모든 의존성이 최신 상태로 유지되지 않는 한 Ratatui/위젯을 업그레이드하기 어려워질 수 있습니다.
+
+이를 완화하기 위해 분리된 `ratatui-crossterm` 패키지는 `crossterm_{version}` 기능 플래그를 통해 여러 Crossterm 메이저 버전을 지원합니다. 메인 `ratatui` 패키지는 기본적으로 Crossterm 0.29를 사용합니다.
+
+Ratatui 0.30.2는 기본적으로 Crossterm 0.29를 사용합니다:
+
+```toml
+ratatui = "0.30"
+crossterm = "0.29"
+```
+
+Crossterm 0.28을 선택하려면 분리된 백엔드 패키지를 직접 사용하십시오. Crossterm 0.29가 함께 활성화되지 않도록 기본 기능을 비활성화해야 합니다:
+
+```toml
+crossterm = "0.28"
+ratatui = { version = "0.30", default-features = false }
+ratatui-crossterm = { version = "0.1", default-features = false, features = ["crossterm_0_28"] }
+```
+
+**[참고]**
+>
+> - 여러 플래그가 활성화된 경우 Ratatui는 최신 버전을 선택합니다.
+> - 이 방식은 `ratatui_crossterm::CrosstermBackend`를 사용하며, 메인 `ratatui` 패키지의 Crossterm 설정 헬퍼는 활성화되지 않습니다.
+> - Ratatui의 기본 기능을 비활성화하면 다른 기본 기능들도 비활성화됩니다. 애플리케이션에 필요한 기능들을 다시 활성화하십시오.
+> - 메인 `ratatui` 패키지도 버전 플래그를 전달하지만, 메인 패키지의 백엔드를 활성화하면 `ratatui-crossterm`의 기본 버전도 함께 활성화됩니다.
+> - `cargo tree -p crossterm`을 사용하여 의존성 그래프를 확인하고, 다른 Crossterm 메이저 버전을 끌어오는 의존성의 기본 기능을 비활성화하십시오.
+> - Ratatui 0.30+부터는 `ratatui-core`가 도입되어 백엔드가 별도의 크레이트로 분리되었습니다. 이를 통해 백엔드 변경 사항이 메인 라이브러리와 독립적으로 발전할 수 있으며, 단 하나의 백엔드만 필요한 애플리케이션에서 버전 충돌을 방지하는 데도 도움이 됩니다.
+>
+
+**[팁] 요약 (TLDR)**
+>
+> 대부분의 작업에는 [Crossterm](https://crates.io/crates/crossterm)을 선택하십시오.
+>
+
+Ratatui는 "백엔드"를 통해 터미널 에뮬레이터와 상호작용합니다. 백엔드는 `ratatui`가 키 입력을 캡처하고, 커서를 이동시키며, 색상 및 다양한 기능으로 텍스트 스타일을 지정할 수 있는 권한을 부여하는 강력한 라이브러리입니다. 현재 `ratatui`는 네 가지 백엔드를 지원합니다:
+
+- [Crossterm](https://crates.io/crates/crossterm)
+- [Termion](https://crates.io/crates/termion)
+- [Termwiz](https://crates.io/crates/termwiz)
+- [Termina](https://crates.io/crates/termina)
+
+백엔드 선택에 따라 프로젝트 구조가 다소 달라질 수 있지만, 핵심 기능은 모든 옵션에서 동일하게 유지됩니다. 다음 순서도는 결정에 도움을 줄 수 있습니다.
+
+```mermaid
+graph TD;
+    Q1[Is the TUI only for Wezterm users?]
+    Q2[Is Windows compatibility important?]
+    Q3[Are you familiar with Crossterm?]
+    Q4[Are you familiar with Termion?]
+    Q5[Are you familiar with Termina?]
+    Crossterm
+    Termwiz
+    Termion
+    Termina
+
+    Q1 -->|Yes| Termwiz
+    Q1 -->|No| Q2
+    Q2 -->|Yes| Crossterm
+    Q2 -->|No| Q3
+    Q3 -->|Yes| Crossterm
+    Q3 -->|No| Q4
+    Q4 -->|Yes| Termion
+    Q4 -->|No| Q5
+    Q5 -->|Yes| Termina
+    Q5 -->|No| Crossterm
+```
+
+모든 백엔드를 완벽하게 지원하기 위해 노력하고 있지만, 가장 널리 사용되는 백엔드는 Crossterm입니다. Termion, Termwiz 또는 Termina를 사용해야 할 특별한 이유가 없다면, 대중성 덕분에 Crossterm을 배우는 것이 가장 수월할 것입니다.
+
+로우 모드(Raw mode)는 터미널이 입력과 출력을 전혀 가공하거나 조작하지 않는 모드입니다. 즉, 입력된 문자의 에코(화면 출력), 라인 버퍼링, 특수 문자 처리(예: `CTRL-C` 또는 `SIGINT`)와 같은 기능이 비활성화됩니다. 이는 터미널 입출력을 완벽하게 제어하여 각 키 입력을 직접 처리하려는 애플리케이션에 유용합니다.
+
+예를 들어 로우 모드에서는 터미널이 입력 라인 버퍼링을 수행하지 않으므로, 사용자가 엔터 키를 누를 때까지 기다리지 않고 키를 누르는 즉시 애플리케이션에 전달됩니다. 따라서 텍스트 에디터, 터미널 기반 게임 등 실시간 반응형 애플리케이션에 적합합니다.
+
+각 백엔드는 로우 모드를 서로 다르게 처리하므로 사용하는 백엔드에 따라 동작 방식이 달라질 수 있습니다. 로우 모드를 구현하는 구체적인 세부 사항은 해당 백엔드의 문서를 반드시 참조하세요.
+
+- [`CrosstermBackend`]
+- [`TermionBackend`]
+- [`TermwizBackend`]
+- [`TerminaBackend`]
+
+대체 화면(Alternate Screen)은 일부 터미널이 메인 화면과 별도로 제공하는 독립된 버퍼입니다. 활성화되면 터미널은 대체 화면을 표시하고 메인 화면의 기존 내용을 숨깁니다. 애플리케이션은 일반 터미널 화면인 것처럼 이 화면에 쓸 수 있지만, 애플리케이션이 종료되면 터미널은 메인 화면으로 다시 전환되며 대체 화면의 내용은 지워집니다. 이는 명령줄 프롬프트나 다른 터미널 내용을 흐트러뜨리지 않고 터미널 창 전체를 활용하고자 하는 텍스트 에디터나 터미널 게임 같은 애플리케이션에 유용합니다.
+
+이를 통해 애플리케이션 실행 전에 표시되었던 내용이 종료 후 다시 나타나므로, 애플리케이션과 일반 터미널 세션 간에 매끄러운 전환이 가능합니다.
+
+아래의 "hello world" 프로그램을 살펴보십시오. `std::io::stderr().execute(EnterAlternateScreen)?`(및 이에 대응하는 `LeaveAlternateScreen`)을 포함하거나 제외하고 실행해 보면 프로그램이 어떻게 다르게 동작하는지 확인할 수 있습니다.
+
+```rust
+use std::{
+    io::{Result, stderr},
+    thread::sleep,
+    time::Duration,
+};
+
+use ratatui::{
+    Terminal,
+    backend::CrosstermBackend,
+    crossterm::{
+        ExecutableCommand,
+        terminal::{EnterAlternateScreen, LeaveAlternateScreen},
+    },
+    layout::Rect,
+    widgets::Paragraph,
+};
+
+fn main() -> Result<()> {
+  let should_enter_alternate_screen = std::env::args().nth(1).unwrap().parse::<bool>().unwrap();
+  if should_enter_alternate_screen {
+  stderr().execute(EnterAlternateScreen)?; // remove this line
+  }
+  let mut terminal = Terminal::new(CrosstermBackend::new(stderr()))?;
+
+  terminal.draw(|f| {
+    f.render_widget(Paragraph::new("Hello World!"), Rect::new(10, 20, 20, 1));
+  })?;
+  sleep(Duration::from_secs(2));
+
+  if should_enter_alternate_screen {
+  stderr().execute(LeaveAlternateScreen)?; // remove this line
+  }
+  Ok(())
+}
+```
+
+<!--
+Output ./demo.gif
+
+Set FontSize 18
+Set Width 1200
+Set Height 800
+Set Theme "Catppuccin Mocha"
+
+Type "# WITH Alternate Screen"
+Enter
+Type "# Cursor is here before program starts"
+Enter
+
+Sleep 5s
+
+Type "cargo run -- true"
+Enter
+Sleep 5s
+
+Type "# Cursor is here after program completes"
+Enter
+
+Sleep 5s
+
+Type "reset"
+
+Enter
+
+Sleep 2s
+
+Type "# WITHOUT Alternate Screen"
+Enter
+Type "# Cursor is here before program starts"
+Enter
+
+Sleep 5s
+
+Type "cargo run -- false"
+Enter
+Sleep 5s
+
+Type "# Cursor is here after program completes"
+Enter
+
+Sleep 5s
+-->
+
+![위젯 쇼케이스 데모](https://user-images.githubusercontent.com/1813121/272299743-f666980f-93b8-40d4-a979-1fce26d0f84a.gif)
+
+이 코드를 직접 실행해 보면서 `EnterAlternateScreen`과 `LeaveAlternateScreen`을 실험해 보십시오.
+
+모든 터미널 에뮬레이터가 대체 화면을 지원하는 것은 아니며, 지원하더라도 처리 방식이 다를 수 있습니다. 따라서 사용하는 백엔드에 따라 동작이 달라질 수 있습니다. 대체 화면을 어떻게 구현하는지 이해하려면 항상 해당 백엔드의 설명서를 참조하세요.
+
+마우스 캡처(Mouse capture)는 터미널이 클릭, 스크롤, 마우스 이동과 같은 마우스 이벤트를 감지하여 특수 시퀀스나 이벤트 형태로 애플리케이션에 전달하는 모드입니다. 이를 통해 애플리케이션은 마우스 동작을 처리하고 이에 반응하여 터미널 내에서 보다 대화형이고 그래픽적인 사용자 경험을 제공할 수 있습니다. 이는 터미널 기반 게임, 텍스트 에디터 또는 사용자의 보다 직접적인 상호작용이 필요한 프로그램에 특히 유용합니다.
+
+각 백엔드는 마우스 캡처를 다르게 처리하며, 캡처할 수 있는 이벤트의 종류와 표현 방식에 차이가 있습니다. 따라서 사용하는 백엔드에 따라 동작이 달라질 수 있으므로 개발자는 마우스 캡처 구현 방식에 관한 해당 백엔드의 문서를 확인해야 합니다.
+
+
+## 이벤트 핸들링
+
+`ratatui` 라이브러리를 사용하여 이벤트를 처리하는 방법에는 여러 가지가 있습니다. 이는 주로 `ratatui`가 이벤트 캐칭 기능을 직접 노출하지 않기 때문이며, 프로그래머는 선택한 백엔드 라이브러리에 의존하게 됩니다.
+
+하지만 이벤트 처리를 고민할 때 도움이 될 만한 몇 가지 접근 방식이 있습니다. 이것이 전부는 아니지만, 보다 일반적인 구현 패턴들을 소개합니다. 다만 기억해야 할 점은, 여러분의 현재 애플리케이션에 가장 잘 맞는 방식이 곧 정답이라는 것입니다.
+
+## 중앙 집중식 이벤트 핸들링
+
+이것은 이벤트가 발생하는 즉시 처리하므로 가장 단순한 방식입니다. 대개 지원되는 다양한 키에 따라 (crossterm의 경우) `event::read()?`의 결과를 매칭하는 단순한 형태입니다.
+
+장점: 메시지 전달이 필요 없다는 장점이 있으며, 가능한 모든 키보드 이벤트를 한곳에서 편집하고 관리할 수 있습니다.
+
+단점: 그러나 이 방식은 확장성이 떨어집니다. _모든_ 이벤트가 한곳에서 처리되기 때문에, 키 바인딩 그룹을 여러 위치로 분리하여 관리하기가 어렵습니다.
+
+## 중앙 집중식 캡처 및 메시지 전달
+
+이 방식은 한곳에서 이벤트를 폴링(polling)한 다음, 캡처된 이벤트를 담아 메시지를 보내거나 하위 함수를 호출하는 구조입니다.
+
+장점: 첫 번째 방식과 마찬가지로 단순하다는 매력이 있습니다. 이 패러다임을 사용하면 방대한 패턴 매칭을 별도의 파일로 분리할 수 있는 하위 함수들로 쉽게 쪼갤 수 있습니다. 또한 스레드 안전한 메시지 전달을 위해 채널(channel)을 사용하므로 기본적인 멀티스레드 애플리케이션에서 자주 활용되는 개념이기도 합니다.
+
+단점: 중앙 집중화된 위치에서 이벤트를 지속적으로 폴링하기 위해 메인 루프가 계속 실행되고 있어야 합니다.
+
+## 분산 이벤트 루프 / 세그먼트화된 애플리케이션
+
+이 스타일에서는 `Terminal`과 메인 루프의 제어권을 서브 모듈에 위임합니다. 이 경우 전체 렌더링 및 이벤트 처리 책임이 서브 모듈로 안전하게 넘어갈 수 있습니다. 이론적으로 이렇게 구축된 애플리케이션은 중앙 집중식 이벤트 리스너가 필요하지 않습니다.
+
+장점: 새 서브 모듈을 생성할 때마다 업데이트해야 하는 중앙 이벤트 루프가 없습니다.
+
+단점: 하지만 애플리케이션의 여러 서브 모듈이 서로 유사한 이벤트 처리 루프를 갖게 되면, 상당한 양의 코드 중복이 발생할 수 있습니다.
+
+
+## 애플리케이션 아키텍처 패턴
+
+Ratatui 앱의 규모가 커짐에 따라 유지보수성을 극대화하기 위한 구조적 패턴들입니다.
+
+패턴 개요
+
+이 페이지에서는 애플리케이션에 적용할 수 있는 여러 패턴을 다루며, 이러한 패턴들을 더 심도 있게 탐구하는 다음 글들의 상위 개요 역할을 합니다.
+
+- [엘름 아키텍처 (The Elm Architecture)](./the-elm-architecture/)
+- [컴포넌트 아키텍처 (Component Architecture)](./component-architecture/)
+- [플럭스 아키텍처 (Flux Architecture)](./flux-architecture/)
+
+- [컴포넌트 아키텍처 (Component Architecture)](.
+### 컴포넌트 아키텍처
+
+TUI를 구성하는 데 있어 보다 객체 지향적인 접근 방식에 관심이 있다면 `컴포넌트(Component)` 기반 아키텍처를 사용할 수 있습니다.
+
+실제 오픈소스 생태계의 여러 프로젝트가 이 방식을 사용하고 있습니다:
+
+- <https://github.com/TaKO8Ki/gobang>
+- <https://github.com/nomadiz/edma>
+
+또한 이러한 `Component` 기반 접근법의 예제를 담은 공식 템플릿도 제공하고 있습니다:
+
+- <https://github.com/ratatui/templates/tree/main/component>
+
+앞선 섹션에서 이미 [TEA](../the-elm-architecture/)를 다루었습니다. `Component` 아키텍처는 조금 더 객체 지향적이고 트레이트 기반의 접근 방식을 취합니다.
+
+각 컴포넌트는 자체 상태, 이벤트 핸들러 및 렌더링 로직을 캡슐화합니다.
+
+1. 컴포넌트 초기화 (`init`) - 컴포넌트가 필요로 하는 초기 상태나 리소스를 설정하는 단계입니다. 이벤트 처리나 렌더링과는 분리된 독립적인 프로세스입니다.
+
+2. 이벤트 처리 (`handle_events`, `handle_key_events`, `handle_mouse_events`) - 각 컴포넌트는 자체 이벤트 핸들러를 가집니다. 이를 통해 각 컴포넌트가 관심 있는 이벤트만 처리하는 세분화된 이벤트 핸들링이 가능해집니다. 이는 전체 애플리케이션의 메시지를 단일 함수에서 처리하는 Elm의 update 함수와 대조적입니다.
+
+3. 상태 업데이트 (`update`) - 컴포넌트는 자체 로컬 상태를 가질 수 있으며 액션에 반응하여 이를 업데이트할 수 있습니다. 이 상태는 컴포넌트의 비공개(private) 상태이며, Elm의 전역 모델과는 다릅니다.
+
+4. 렌더링 (`render`) - 각 컴포넌트는 자체 렌더링 로직을 정의합니다. 렌더링 컨텍스트가 주어지면 스스로를 그리는 방법을 알고 있습니다. 이는 Elm의 view 함수와 유사하지만 컴포넌트 단위로 개별 수행됩니다.
+
+다음은 사용할 수 있는 `Component` 트레이트 구현의 한 예시입니다:
+
+```rust
+use color_eyre::eyre::Result;
+use ratatui::crossterm::event::{KeyEvent, MouseEvent};
+use ratatui::layout::Rect;
+
+use crate::{action::Action, event::Event, terminal::Frame};
+
+pub trait Component {
+  fn init(&mut self) -> Result<()> {
+    Ok(())
+  }
+  fn handle_events(&mut self, event: Option<Event>) -> Action {
+    match event {
+      Some(Event::Quit) => Action::Quit,
+      Some(Event::Tick) => Action::Tick,
+      Some(Event::Key(key_event)) => self.handle_key_events(key_event),
+      Some(Event::Mouse(mouse_event)) => self.handle_mouse_events(mouse_event),
+      Some(Event::Resize(x, y)) => Action::Resize(x, y),
+      Some(_) => Action::Noop,
+      None => Action::Noop,
+    }
+  }
+  fn handle_key_events(&mut self, key: KeyEvent) -> Action {
+    Action::Noop
+  }
+  fn handle_mouse_events(&mut self, mouse: MouseEvent) -> Action {
+    Action::Noop
+  }
+  fn update(&mut self, action: Action) -> Action {
+    Action::Noop
+  }
+  fn render(&mut self, f: &mut Frame, rect: Rect);
+}
+```
+
+이 접근 방식의 장점 중 하나는 컴포넌트 수준에서 `handle_events`, `update`, `render` 함수를 한곳에 응집(co-locate)시키도록 유도한다는 점입니다.
+
+### 엘름 아키텍처
+
+`ratatui`로 터미널 사용자 인터페이스(TUI)를 구축할 때 애플리케이션을 구조화하기 위한 견고한 아키텍처를 갖추는 것이 큰 도움이 됩니다. 입증된 아키텍처 중 하나는 Elm 언어에서 유래한 '엘름 아키텍처(The Elm Architecture, TEA)'입니다.
+
+**[팁]**
+>
+> The Elm Architecture를 기반으로 `ratatui`를 사용하는 프레임워크에 관심이 있다면 <https://github.com/veeso/tui-realm/>을 확인해 보세요. 본 페이지의 설명은 이론적 이해와 교육적 목적을 위한 것입니다.
+>
+
+이 섹션에서는 The Elm Architecture 원칙을 `ratatui` TUI 애플리케이션에 적용하는 방법을 살펴봅니다.
+
+## 엘름 아키텍처: 핵심 개요 (The Elm Architecture: A Quick Overview)
+
+기본적으로 TEA는 세 가지 주요 구성 요소로 나뉩니다:
+
+- 모델 (Model): 애플리케이션의 상태입니다. 애플리케이션이 다루는 모든 데이터가 포함됩니다.
+- 업데이트 (Update): 사용자 입력과 같은 변화가 발생했을 때, update 함수는 현재 모델과 입력을 받아 새로운 모델을 생성합니다.
+- 뷰 (View): 이 함수는 사용자에게 모델을 화면으로 표시하는 역할을 담당합니다. Elm에서는 HTML을 생성하지만, 우리의 경우에는 터미널 UI 요소를 생성합니다.
+
+```mermaid
+sequenceDiagram
+participant User
+participant TUI Application
+
+User->>TUI Application: Input/Event/Message
+TUI Application->>TUI Application: Update (based on Model and Message)
+TUI Application->>TUI Application: Render View (from Model)
+TUI Application-->>User: Display UI
+```
+
+## `ratatui`에 엘름 아키텍처 적용하기
+
+TEA 원칙을 따를 때는 일반적으로 다음 단계들을 구현하게 됩니다:
+
+1. 모델 정의하기 (Define Your Model)
+2. 업데이트 처리하기 (Handling Updates)
+3. 뷰 렌더링하기 (Rendering the View)
+
+2. 업데이트 처리하기 (Handling Updates)
+
+`ratatui`에서는 주로 `struct`를 사용하여 모델을 표현합니다:
+
+```rust
+struct Model {
+    //... 애플리케이션의 데이터가 여기에 들어갑니다
+}
+```
+
+카운터 앱의 경우 모델은 다음과 같은 형태가 될 수 있습니다:
+
+```rust
+#[derive(Debug, Default)]
+struct Model {
+    counter: i32,
+    running_state: RunningState,
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+enum RunningState {
+    #[default]
+    Running,
+    Done,
+}
+```
+
+### 2. 업데이트 처리하기
+
+TEA에서 업데이트는 사용자 입력과 같은 이벤트에 의해 트리거되는 액션입니다. 핵심 개념은 이러한 액션이나 이벤트를 각각 메시지에 매핑하는 것입니다. 이는 메시지를 추적하는 enum을 생성함으로써 구현할 수 있습니다. 수신된 메시지를 기반으로 모델의 현재 상태를 활용하여 다음 상태를 결정합니다.
+
+`Message` 열거형 정의하기
+
+```rust
+enum Message {
+    //... 앱에서 처리하고자 하는 다양한 입력이나 액션
+    // 예: ButtonPressed, TextEntered 등
+}
+```
+
+카운터 앱의 경우 `Message` enum은 다음과 같이 정의할 수 있습니다:
+
+```rust
+#[derive(PartialEq)]
+enum Message {
+    Increment,
+    Decrement,
+    Reset,
+    Quit,
+}
+```
+
+`update()` 함수
+
+update 함수는 이 프로세스의 핵심입니다. 현재 모델과 메시지를 인자로 받아 그 메시지에 반응하여 모델을 어떻게 변경할지 결정합니다.
+
+TEA의 핵심 특징 중 하나는 불변성(immutability)입니다. 따라서 update 함수는 모델을 직접 수정(mutation)하는 것을 지양해야 합니다. 대신 원하는 변경 사항이 반영된 새로운 모델 인스턴스를 반환해야 합니다.
+
+```rust
+fn update(model: &Model, msg: Message) -> Model {
+    match msg {
+        // 가능한 각 메시지를 매칭하여 모델을 어떻게 변경할지 결정
+        // 해당 변경 사항이 반영된 새로운 모델 반환
+    }
+}
+```
+
+TEA에서는 데이터(모델)와 이를 변경하는 로직(업데이트) 사이의 명확한 분리를 유지하는 것이 매우 중요합니다. 이러한 불변성 원칙은 예측 가능성을 보장하고 애플리케이션의 동작을 추론하기 쉽게 만듭니다.
+
+**[참고]**
+>
+> TEA에서는 불변성이 강조되지만, Rust 개발자는 성능과 애플리케이션의 필요에 따라 가장 적합한 방식을 유연하게 선택할 수 있습니다.
+>
+> 예를 들어 다음과 같이 가변 참조를 사용하는 방식도 완전히 유효합니다:
+>
+> ```rust
+> fn update(model: &mut Model, msg: Message) {
+>     match msg {
+>         // 가능한 각 메시지를 매칭하여 모델을 어떻게 변경할지 결정
+>         // 해당 변경 사항을 반영하여 기존 모델 직접 수정
+>     };
+> }
+> ```
+>
+
+TEA에서 `update()` 함수는 `Message`를 기반으로 모델을 수정할 뿐만 아니라 또 다른 `Message`를 반환할 수도 있습니다. 이러한 설계는 메시지를 연쇄적으로 연결(chain)하거나 한 업데이트가 다른 업데이트로 이어지도록 만들고자 할 때 특히 유용합니다.
+
+예를 들어 카운터 앱의 `update()` 함수는 다음과 같이 작성할 수 있습니다:
+
+```rust
+fn update(model: &mut Model, msg: Message) -> Option<Message> {
+    match msg {
+        Message::Increment => {
+            model.counter += 1;
+            if model.counter > 50 {
+                return Some(Message::Reset);
+            }
+        }
+        Message::Decrement => {
+            model.counter -= 1;
+            if model.counter < -50 {
+                return Some(Message::Reset);
+            }
+        }
+        Message::Reset => model.counter = 0,
+        Message::Quit => {
+            // 여기에서 정리(cleanup) 및 종료 작업을 처리할 수 있습니다
+            model.running_state = RunningState::Done;
+        }
+    };
+    None
+}
+```
+
+**[중요]**
+>
+> 이러한 설계를 채택할 경우 `main` 루프에서 반환된 메시지를 처리하여, 반환된 메시지를 기반으로 `update()`를 다시 호출해 주어야 한다는 점을 명심하십시오.
+>
+
+`update()` 함수에서 `Message`를 반환하는 구조를 취하면 개발자는 자신의 코드를 유한 상태 머신(Finite State Machine, FSM)의 관점에서 사고할 수 있게 됩니다. 유한 상태 머신은 정의된 상태와 전이(transition)를 기반으로 동작하며, 초기 상태와 이벤트(여기서는 `Message`)가 주어지면 다음 상태로 전이합니다. 이러한 연쇄적 접근 방식은 일련의 상호 연결된 이벤트를 처리한 후에도 시스템이 일관되고 예측 가능한 상태를 유지하도록 보장합니다.
+
+다음은 앞서 살펴본 카운터 예제의 상태 전이 다이어그램입니다:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Running
+    state Running {
+        state Increment <<choice>>
+        state Decrement <<choice>>
+        [*] --> Counting
+        Counting --> Increment: Increment
+        Increment --> Reset: if counter > 50 Reset
+        Increment --> Up: if counter <= 50
+        Up: counter += 1
+        Up --> Counting
+        Counting --> Decrement: Decrement
+        Decrement --> Down: if counter >= -50
+        Down: counter -= 1
+        Decrement --> Reset: if counter < -50 Reset
+
+        Reset: counter = 0
+        Reset --> Counting
+        Counting --> [*]: Quit
+    }
+    Running --> Done
+    Done --> [*]
+```
+
+TEA가 유한 상태 머신이라는 용어를 직접 사용하거나 해당 패러다임을 엄격하게 강제하지는 않지만, 애플리케이션의 상태를 상태 머신으로 간주하면 복잡한 상태 전이를 더 작고 관리하기 쉬운 단계로 분해할 수 있습니다. 이는 애플리케이션 로직 설계를 한층 명확하게 만들고 코드의 유지보수성을 크게 향상시킵니다.
+
+### 3. 뷰(View) 렌더링
+
+Elm 아키텍처에서 뷰 함수는 현재 모델을 받아 사용자를 위한 시각적 표현을 생성하는 역할을 담당합니다. Ratatui의 경우, 모델의 상태를 터미널 UI 요소로 변환합니다. 여기서 중요한 점은 뷰 함수가 반드시 순수 함수(Pure function)로 유지되어야 한다는 것입니다. 즉, 주어진 모델 상태에서는 항상 동일한 UI 표현을 생성해야 합니다.
+
+```rust
+fn view(model: &Model) {
+    //... 모델의 상태를 바탕으로 ratatui 함수를 사용해 UI를 그립니다.
+}
+```
+
+모델이 업데이트될 때마다 뷰 함수는 이러한 변경 사항을 터미널 UI에 정확하게 반영할 수 있어야 합니다.
+
+간단한 카운터 애플리케이션의 뷰 함수는 다음과 같이 작성할 수 있습니다.
+
+```rust
+fn view(model: &mut Model, frame: &mut Frame) {
+    frame.render_widget(
+        Paragraph::new(format!("Counter: {}", model.counter)),
+        frame.area(),
+    );
+}
+```
+
+TEA에서는 뷰 함수에 부수 효과(Side-effect)가 없도록 보장해야 합니다. `view()` 함수는 전역 상태를 수정하거나 다른 동작을 수행해서는 안 됩니다. 모델을 시각적 표현으로 매핑하는 것만이 유일한 역할입니다.
+
+모델의 특정 상태에서 뷰 함수는 항상 동일한 시각적 결과를 만들어내야 합니다. 이러한 예측 가능성 덕분에 TUI 애플리케이션의 동작을 추론하고 디버깅하기가 훨씬 수월해집니다.
+
+**[참고]**
+>
+> 즉시 모드 렌더링(Immediate Mode Rendering)에서는 한 가지 문제에 부딪힐 수 있습니다. 바로 `view` 함수가 렌더링 시점에만 화면에 그릴 수 있는 영역의 크기를 알 수 있다는 점입니다.
+>
+> 이러한 제약은 즉시 모드 GUI의 잘 알려진 특성입니다. 이를 해결하려면 보통 트레이드오프가 따릅니다. 일반적인 해결책 중 하나는 그릴 수 있는 화면 크기를 저장해 두었다가 다음 프레임에서 참조하는 방식인데, 이는 레이아웃 조정 시 한 프레임 지연을 발생시켜 화면 크기가 바뀔 때 초기 렌더링 시점에 깜빡임(flickering)이 나타날 수 있습니다.
+>
+> 또 다른 대안은 `crossterm`의 `Resize` 이벤트를 감지하여, 해당 이벤트가 발생했을 때 UI를 지우고 모든 것을 강제로 다시 그리는 것입니다.
+>
+
+`ratatui`에는 렌더링 중에 가변 상태 참조가 필요한 [`StatefulWidget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.StatefulWidget.html)(상태 보존 위젯)들도 존재합니다.
+
+이러한 이유로 때로는 `view`의 불변성 원칙을 완화해야 할 수도 있습니다. 예를 들어 `List`를 렌더링하려는 경우, `view` 함수는 다음과 같은 형태가 됩니다.
+
+```rust
+fn view(model: &mut Model, f: &mut Frame) {
+    let items = model.items.items.iter().map(|element| ListItem::new(element)).collect();
+    f.render_stateful_widget(List::new(items), f.area(), &mut model.items.state);
+}
+
+fn main() {
+    loop {
+        ...
+        terminal.draw(|f| view(&mut model, f) )?;
+        ...
+    }
+}
+```
+
+`view()` 함수에서 `Frame`에 접근할 수 있을 때의 또 다른 장점은 커서 위치를 직접 설정할 수 있다는 점입니다. 이는 텍스트 입력 필드를 표시할 때 매우 유용합니다. 예를 들어 [`tui-input`](https://github.com/sayanarijit/tui-input)을 사용하여 입력 필드를 그리는 경우, 다음과 같이 `view`를 작성할 수 있습니다.
+
+```rust
+fn view(model: &mut Model, f: &mut Frame) {
+    let area = f.area();
+    let input = Paragraph::new(app.input.value());
+    f.render_widget(input, area);
+    if model.mode == Mode::Insert {
+        f.set_cursor(
+            (area.x + 1 + self.input.cursor() as u16).min(area.x + area.width - 2),
+            area.y + 1
+        )
+    }
+}
+```
+
+## 종합 정리
+
+모든 구성 요소를 하나로 합치면 애플리케이션의 메인 루프는 대략 다음과 같은 흐름으로 동작합니다.
+
+- 사용자 입력을 대기(Listen)합니다.
+- 입력을 `Message`로 매핑합니다.
+- 해당 메시지를 업데이트(update) 함수로 전달합니다.
+- 뷰(view) 함수를 호출하여 UI를 그립니다.
+
+이 주기가 계속 반복되면서 사용자의 상호작용에 맞춰 TUI가 항상 최신 상태를 유지하게 됩니다.
+
+이해를 돕기 위해, 앞서 살펴본 [카운터 앱](#tutorial-counter)을 TEA 패턴으로 리팩터링한 전체 예제를 살펴보겠습니다.
+
+기존 코드와의 주목할 만한 차이점은 애플리케이션 상태를 담는 `Model` 구조체와 애플리케이션이 취할 수 있는 다양한 액션을 정의하는 `Message` 열거형을 사용한다는 점입니다.
+
+```rust
+use std::time::Duration;
+
+use ratatui::{
+    crossterm::event::{self, Event, KeyCode},
+    widgets::Paragraph,
+    Frame,
+};
+
+// ANCHOR: model
+#[derive(Debug, Default)]
+struct Model {
+    counter: i32,
+    running_state: RunningState,
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+enum RunningState {
+    #[default]
+    Running,
+    Done,
+}
+// ANCHOR_END: model
+
+// ANCHOR: message
+#[derive(PartialEq)]
+enum Message {
+    Increment,
+    Decrement,
+    Reset,
+    Quit,
+}
+// ANCHOR_END: message
+
+// ANCHOR: main
+fn main() -> color_eyre::Result<()> {
+    tui::install_panic_hook();
+    let mut terminal = tui::init_terminal()?;
+    let mut model = Model::default();
+
+    while model.running_state != RunningState::Done {
+        // 현재 뷰 렌더링
+        terminal.draw(|f| view(&mut model, f))?;
+
+        // 이벤트 처리 및 Message로 매핑
+        let mut current_msg = handle_event(&model)?;
+
+        // None이 아닌 메시지가 반환되는 동안 업데이트 처리 반복
+        while current_msg.is_some() {
+            current_msg = update(&mut model, current_msg.unwrap());
+        }
+    }
+
+    tui::restore_terminal()?;
+    Ok(())
+}
+// ANCHOR_END: main
+
+// ANCHOR: view
+fn view(model: &mut Model, frame: &mut Frame) {
+    frame.render_widget(
+        Paragraph::new(format!("Counter: {}", model.counter)),
+        frame.area(),
+    );
+}
+// ANCHOR_END: view
+
+/// Event를 Message로 변환합니다.
+///
+/// 이 예제에서는 이 함수에 `model`을 전달할 필요가 없지만,
+/// 프로젝트가 확장됨에 따라 필요할 수 있습니다.
+fn handle_event(_: &Model) -> color_eyre::Result<Option<Message>> {
+    if event::poll(Duration::from_millis(250))?
+        && let Event::Key(key) = event::read()?
+        && key.kind == event::KeyEventKind::Press
+    {
+        return Ok(handle_key(key));
+    }
+    Ok(None)
+}
+
+fn handle_key(key: event::KeyEvent) -> Option<Message> {
+    match key.code {
+        KeyCode::Char('j') => Some(Message::Increment),
+        KeyCode::Char('k') => Some(Message::Decrement),
+        KeyCode::Char('q') => Some(Message::Quit),
+        _ => None,
+    }
+}
+
+// ANCHOR: update
+fn update(model: &mut Model, msg: Message) -> Option<Message> {
+    match msg {
+        Message::Increment => {
+            model.counter += 1;
+            if model.counter > 50 {
+                return Some(Message::Reset);
+            }
+        }
+        Message::Decrement => {
+            model.counter -= 1;
+            if model.counter < -50 {
+                return Some(Message::Reset);
+            }
+        }
+        Message::Reset => model.counter = 0,
+        Message::Quit => {
+            // 정리(clean up) 및 종료 처리
+            model.running_state = RunningState::Done;
+        }
+    };
+    None
+}
+// ANCHOR_END: update
+
+mod tui {
+    use ratatui::{
+        backend::{Backend, CrosstermBackend},
+        crossterm::{
+            terminal::{
+                disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen,
+            },
+            ExecutableCommand,
+        },
+        Terminal,
+    };
+    use std::{io::{self, stdout}, panic};
+
+    pub fn init_terminal() -> color_eyre::Result<Terminal<impl Backend<Error = io::Error>>> {
+        enable_raw_mode()?;
+        stdout().execute(EnterAlternateScreen)?;
+        let terminal = Terminal::new(CrosstermBackend::new(stdout()))?;
+        Ok(terminal)
+    }
+
+    pub fn restore_terminal() -> color_eyre::Result<()> {
+        stdout().execute(LeaveAlternateScreen)?;
+        disable_raw_mode()?;
+        Ok(())
+    }
+
+    pub fn install_panic_hook() {
+        let original_hook = panic::take_hook();
+        panic::set_hook(Box::new(move |panic_info| {
+            stdout().execute(LeaveAlternateScreen).unwrap();
+            disable_raw_mode().unwrap();
+            original_hook(panic_info);
+        }));
+    }
+}
+```
+
+### Flux 아키텍처
+
+[Flux](https://facebookarchive.github.io/flux/docs/in-depth-overview/)는 Facebook에서 대규모 웹 애플리케이션 구축 시 발생하는 문제들을 해결하기 위해 고안한 디자인 패턴입니다. 원래는 웹 애플리케이션을 염두에 두고 설계되었지만, Flux 아키텍처는 터미널 애플리케이션을 포함한 모든 클라이언트 사이드 프로젝트에 적용할 수 있습니다. `Flux` 아키텍처를 `ratatui`에 적용한 실제 사례는 <https://github.com/Yengas/rust-chat-server/tree/main/tui> 에서 확인할 수 있습니다.
+
+## 왜 `ratatui`에 `Flux`를 사용하는가?
+
+터미널 애플리케이션은 종종 복잡한 사용자 상호작용, 여러 개의 뷰, 동적 데이터 소스를 처리해야 합니다. 애플리케이션의 동작을 예측 가능하게 유지하고 로직 간의 결합도를 낮추는(decoupling) 것은 매우 중요합니다. 단방향 데이터 흐름을 갖는 `Flux`는 `ratatui` 개발자에게 사용자 입력 처리, 데이터 가공, 뷰 업데이트를 구조화된 방식으로 수행할 수 있는 기반을 제공합니다.
+
+`Flux` `ratatui` 구조 개요
+
+`Flux` `ratatui` 구조 개요
+### 디스패처
+
+디스패처는 애플리케이션의 모든 데이터 흐름을 관리하는 중앙 허브 역할을 합니다. 사용자 입력이든 서버로부터의 응답이든, 애플리케이션 내의 모든 액션(Action)은 디스패처를 거쳐 전달됩니다. 이를 통해 일원화된 방식으로 데이터를 다룰 수 있으며, 디스패처 자체는 별도의 로직을 갖지 않고 등록된 모든 콜백 함수에 액션 데이터가 올바르게 전달되도록 보장하기만 합니다.
+
+```rust
+struct Dispatcher {
+    store: Store,
+}
+
+impl Dispatcher {
+    fn dispatch(&mut self, action: Action) {
+        self.store.update(action);
+    }
+}
+```
+
+### 스토어
+
+Ratatui에서 스토어는 애플리케이션의 상태와 비즈니스 로직을 보관합니다. 스토어는 다음과 같은 데이터를 표현할 수 있습니다.
+
+- 메뉴의 항목 목록
+- 텍스트 에디터나 뷰어의 내용
+- 사용자 설정 및 환경 설정(Preferences)
+
+스토어는 디스패처로부터 디스패치된 액션을 감지(listen)합니다. 관련 액션이 디스패치되면 스토어는 자신의 상태를 업데이트하고, 변경 사항이 발생했음을 구독 중인 컴포넌트(또는 뷰)에 알립니다.
+
+```rust
+struct Store {
+    counter: i32,
+}
+
+impl Store {
+    fn new() -> Self {
+        Self { counter: 0 }
+    }
+
+    fn update(&mut self, action: Action) {
+        match action {
+            Action::Increment => self.counter += 1,
+            Action::Decrement => self.counter -= 1,
+        }
+    }
+
+    fn get_state(&self) -> i32 {
+        self.counter
+    }
+}
+
+```
+
+### 액션
+
+액션은 애플리케이션에서 일어나는 모든 변경 사항이나 이벤트를 나타냅니다. 예를 들어 사용자가 키를 누르거나, 메뉴 항목을 선택하거나, 텍스트를 입력할 때 액션이 생성됩니다. 이 액션은 디스패처를 통해 전달되어 관련 스토어에서 처리되며, 결과적으로 애플리케이션 상태의 변경으로 이어집니다.
+
+```rust
+enum Action {
+    Increment,
+    Decrement,
+}
+```
+
+### 뷰 / 위젯
+
+`ratatui`의 위젯은 애플리케이션의 UI를 화면에 표시합니다. 위젯 자체는 애플리케이션 상태를 직접 보관하거나 관리하지 않고 오직 표시하는 역할만 합니다. 사용자가 위젯과 상호작용하면 디스패치될 액션이 생성되고, 이 액션이 스토어의 변경을 일으키며, 최종적으로 위젯이 업데이트되어 다시 렌더링됩니다.
+
+### 경량 빌더 패턴 (Builder Lite Pattern) & no_std 지원
+
+Ratatui에서는 대부분의 위젯(및 기타 여러 객체)이 필드를 설정할 때 경량 빌더(Builder Lite) 패턴을 사용합니다. 이를 통해 위젯을 별도의 변수에 저장하고 가변(mutable) 상태로 수정할 필요 없이, 위젯의 표시 방식을 설정하는 메서드를 연쇄 호출하여 단번에 객체를 생성할 수 있습니다.
+
+경량 빌더 패턴은 각 메서드에서 `self` 매개변수를 소유권째 소비(consume)한 뒤, 필드가 업데이트된 새로운 값을 반환합니다. 다음은 Paragraph(및 블록으로 자동 감싸기를 지원하는 다른 모든 위젯)의 구현 예시입니다.
+
+```rust
+#[must_use]
+pub fn block(mut self, block: Block<'a>) -> Self {
+    self.block = Some(block);
+    self
+}
+```
+
+이 메서드는 다음과 같이 호출하여 사용합니다.
+
+```rust
+let paragraph = Paragraph::new("foobar").block(Block::bordered())
+```
+
+애플리케이션을 컴파일할 때 오류나 경고를 보고 이 페이지를 찾아오셨다면, 객체에 설정자(setter) 메서드를 호출하면서 그 결과값을 저장하거나 사용하지 않았을 가능성이 높습니다. 결과값을 사용하지 않으면 위젯의 실제 렌더링 결과에 아무런 영향을 주지 않으므로 보통 실수로 작성된 코드입니다.
+
+예를 들어, 다음과 같은 코드는:
+
+```rust
+let text = Text::raw("wrong");
+text.centered();
+```
+
+다음과 같이 수정해야 합니다.
+
+```rust
+let text = Text::raw("right").centered();
+```
+
+또는 위젯 설정을 여러 번 재사용하려는 경우에는 다음과 같이 작성할 수 있습니다.
+
+```rust
+let text = Text::raw("right");
+let centered_text = text.clone().centered();
+let bold_text = text.bold();
+```
+
+**[참고]**
+>
+> `no_std`는 Rust의 표준 라이브러리(std)를 비활성화하는 속성입니다.
+>
+> 이 모드에서는 코드가 `std` 대신 제한적인 기능만 제공하는 `core` 크레이트만 사용할 수 있으므로, 별도로 제공하지 않는 한 운영체제 연동, 파일 입출력(I/O), 스레드, 힙 할당자(heap allocator)를 사용할 수 없습니다.
+>
+
+Ratatui는 `no_std`와 호환되므로 임베디드 및 자원이 제약된 환경에서도 실행할 수 있습니다. 즉, 데스크톱과 임베디드 환경 모두에서 동일한 위젯을 재사용할 수 있으며 훨씬 더 다양한 플랫폼을 대상으로 TUI를 구동할 수 있습니다.
+
+## `std` 없이 Ratatui 사용하기
+
+1. 기본 기능(default features)을 비활성화하여 크레이트가 `std` 전용 의존성을 가져오지 않도록 합니다.
+
+```toml
+ratatui = { version = "0.30", default-features = false }
+```
+
+**[참고]**
+>
+> 표준 라이브러리에 의존하지 않는 필요한 기능들(예: `macros`, `all-widgets` 등)만 다시 활성화할 수 있습니다.
+>
+> `crossterm`, `serde` 등 명시적으로 `std`가 필요한 기능들은 제외해야 합니다.
+>
+
+**[주의]**
+>
+> 원자적 명령어(atomic instructions)를 지원하지 않는 타깃 플랫폼에서는 소프트웨어 수준의 원자성을 제공하기 위해 `portable-atomic` 기능을 활성화해야 합니다.
+>
+> ```toml
+> ratatui = { version = "0.30", default-features = false, features = ["portable-atomic"] }
+> ```
+>
+> 추가로, 대상 타깃에 따라 특정 `portable-atomic` 기능을 활성화해야 할 수도 있습니다. 자세한 내용은 [`portable-atomic` 크레이트 문서](https://docs.rs/portable-atomic)를 참조하세요.
+>
+
+2. 대상 플랫폼에서 동작하는 백엔드를 선택합니다.
+
+기본 내장 백엔드들은 `std`에 의존하므로, `no_std` 타깃에서는 `ratatui::backend::Backend`를 구현한 커스텀 백엔드나 [`mousefood`](/ecosystem/mousefood/) 🧀 와 같은 서드파티 옵션을 사용해야 합니다.
+
+3. `no_std` 빌드를 검사할 때는 `no_std` 타깃을 지정하여 컴파일합니다.
+
+예를 들어 ESP32 타깃의 경우 다음과 같이 실행합니다.
+
+```bash
+cargo check --target riscv32imc-unknown-none-elf
+```
+
+## `no_std` 위젯 제작하기
+
+이미 Ratatui 위젯을 가지고 있다면 몇 가지 간단한 수정만으로 `no_std`와 호환되도록 만들 수 있습니다. 임베디드 개발 경험이 전혀 없더라도 가능합니다!
+
+**[팁] 왜 `no_std` 위젯인가?**
+>
+> 동일한 위젯을 Linux 터미널 앱, 마이크로컨트롤러의 대시보드, WebAssembly로 컴파일된 웹 앱 어디서든 재사용할 수 있습니다. 또한, 추가적인 OS 의존성을 끌어오지 않고 핵심 Rust 기능에만 의존하므로 바이너리 크기가 줄어들고 플랫폼 전반에 걸쳐 예측 가능성이 더욱 높아집니다.
+>
+
+1. `no_std`를 선언하고 `alloc` 크레이트를 추가합니다.
+
+   ```rust
+   // lib.rs
+   #![no_std]
+   extern crate alloc;
+   ```
+
+2. 백엔드 의존성을 방지하기 위해 전체 `ratatui` 크레이트 대신 `ratatui-core`에 의존하도록 설정합니다.
+
+   ```toml
+   ratatui-core = { version = "0.1", default-features = false }
+   ```
+
+3. `std` 타입을 이에 상응하는 `core`/`alloc` 타입으로 교체합니다. 예를 들어 `core::fmt`, `alloc::string::String`, `alloc::vec::Vec`, `alloc::boxed::Box` 등이 있습니다.
+
+4. 테스트나 예제 코드와 같은 편의 기능을 위해 `std` 피처(기본 비활성화)를 유지하되, 핵심 위젯 로직은 `std` 없이도 동작하도록 작성합니다.
+
+5. 위젯 코드 경로에서 `std` 전용 API 사용을 피합니다. 예를 들어 `std::time::Duration` 대신 `core::time::Duration`을 사용하고, 파일을 직접 읽는 대신 데이터를 외부에서 전달받도록 하며, I/O가 없는 타깃에서도 사용할 수 있도록 로깅 기능은 별도 피처 뒤에 둡니다.
+
+다음은 최소한의 `no_std` 위젯 구현 예시입니다.
+
+```rust
+#![no_std]
+extern crate alloc;
+
+use alloc::string::String;
+
+use ratatui_core::buffer::Buffer;
+use ratatui_core::layout::Rect;
+use ratatui_core::text::Line;
+use ratatui_core::widgets::Widget;
+
+struct Greeting {
+    message: String,
+}
+
+impl Widget for &Greeting {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        Line::raw(&self.message).render(area, buf);
+    }
+}
+```
+
+**[참고]**
+>
+> `no_std` 호환성을 테스트하고 유지하기 위한 몇 가지 팁:
+>
+> - 회귀(regression)를 방지하기 위해 `cargo check --no-default-features`를 (필요시 `no_std` 타깃과 함께) 실행합니다.
+> - 사용자가 필요한 기능을 올바르게 켤 수 있도록 어떤 선택적 피처가 `no_std`와 호환되는지 문서화합니다.
+> - 피처는 항상 추가적(additive)으로 설계합니다. `no_std`를 깨뜨리지 않으면서 추가 기능(예: 로깅)을 얹을 수 있도록 `cfg(feature = "std")`를 활용합니다.
+>
+
+
+# 부록 B. 위젯 및 스타일 레퍼런스
+
+내장 위젯 13종의 전체 예제와 스타일 API입니다. 필요한 위젯을 찾아 복사해 쓰는 용도이므로, 본문을 다 읽은 뒤에 훑어보는 편이 효율적입니다.
+
+
+## 내장 위젯 모음
+### Block 위젯
+
+[`Block`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Block.html) 위젯의 구조와 실제 렌더링 사용법을 설명합니다.
+
+출처: [block.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/block.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example block
+```
+
+![Block](images/block.gif)
+
+```rust
+//! # [Ratatui] `Block` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Block, BorderType};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// 다양한 블록을 사용하여 UI를 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let vertical = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let horizontal = Layout::horizontal([Constraint::Percentage(33); 3]).spacing(1);
+    let [top, main] = frame.area().layout(&vertical);
+    let [left, middle, right] = main.layout(&horizontal);
+
+    let title = Line::from_iter([
+        Span::from("Block Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_bordered_block(frame, left);
+    render_styled_block(frame, middle);
+    render_custom_bordered_block(frame, right);
+}
+
+/// 테두리가 있는 블록을 렌더링합니다.
+pub fn render_bordered_block(frame: &mut Frame, area: Rect) {
+    let block = Block::bordered().title("Bordered block");
+    frame.render_widget(block, area);
+}
+
+/// 스타일이 적용된 블록을 렌더링합니다.
+pub fn render_styled_block(frame: &mut Frame, area: Rect) {
+    let block = Block::bordered()
+        .style(Style::new().blue().on_black().bold().italic())
+        .title("Styled block");
+    frame.render_widget(block, area);
+}
+
+/// 사용자 정의 테두리가 적용된 블록을 렌더링합니다.
+pub fn render_custom_bordered_block(frame: &mut Frame, area: Rect) {
+    let block = Block::bordered()
+        .border_type(BorderType::Rounded)
+        .border_style(Style::new().red())
+        .title("Custom borders");
+    frame.render_widget(block, area);
+}
+```
+
+### Paragraph 위젯
+
+[`Paragraph`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Paragraph.html) 위젯의 구조와 실제 렌더링 사용법을 설명합니다.
+출처: [paragraph.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/paragraph.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example paragraph
+```
+
+![paragraph](images/paragraph.gif)
+
+```rust
+//! # [Ratatui] `Paragraph` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Alignment, Constraint, Layout, Rect};
+use ratatui::style::{Color, Stylize};
+use ratatui::text::{Line, Masked, Span};
+use ratatui::widgets::{Paragraph, Wrap};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// 다양한 텍스트 서식을 사용하여 UI를 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let vertical = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let horizontal = Layout::horizontal([Constraint::Percentage(50); 2]).spacing(1);
+    let [top, main] = frame.area().layout(&vertical);
+    let [first, second] = main.layout(&horizontal);
+
+    let title = Line::from_iter([
+        Span::from("Paragraph Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_centered_paragraph(frame, first);
+    render_wrapped_paragraph(frame, second);
+}
+
+/// 중앙 정렬된 텍스트 단락을 렌더링합니다.
+pub fn render_centered_paragraph(frame: &mut Frame, area: Rect) {
+    let text = "Centered text\nwith multiple lines.\nCheck out the recipe!";
+    let paragraph = Paragraph::new(text)
+        .style(Color::White)
+        .alignment(Alignment::Center);
+
+    frame.render_widget(paragraph, area);
+}
+
+/// 자동 줄바꿈이 적용된 긴 단락을 렌더링합니다.
+pub fn render_wrapped_paragraph(frame: &mut Frame, area: Rect) {
+    let paragraph = Paragraph::new(create_lines(area))
+        .style(Color::White)
+        .scroll((0, 0))
+        .wrap(Wrap { trim: true });
+
+    frame.render_widget(paragraph, area);
+}
+
+/// 단락에 사용할 텍스트 라인들을 생성합니다.
+fn create_lines(area: Rect) -> Vec<Line<'static>> {
+    let short_line = "Slice, layer, and bake the vegetables. ";
+    let long_line = short_line.repeat((area.width as usize) / short_line.len() + 2);
+    vec![
+        "Recipe: Ratatouille".into(),
+        "Ingredients:".bold().into(),
+        Line::from_iter([
+            "Bell Peppers".into(),
+            ", Eggplant".italic(),
+            ", Tomatoes".bold(),
+            ", Onion".into(),
+        ]),
+        Line::from_iter([
+            "Secret Ingredient: ".underlined(),
+            Span::styled(Masked::new("herbs de Provence", '*'), Color::Red),
+        ]),
+        "Instructions:".bold().yellow().into(),
+        long_line.green().italic().into(),
+    ]
+}
+```
+
+### List 위젯
+
+[`List`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.List.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [list.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/list.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example list
+```
+
+![list](https://raw.githubusercontent.com/ratatui/ratatui/images/widget-examples/list.gif)
+
+```rust
+//! # [Ratatui] `List` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use crossterm::event::{self, KeyCode};
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Color, Modifier, Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{List, ListDirection, ListState};
+
+fn main() -> color_eyre::Result<()> {
+    color_eyre::install()?;
+
+    let mut list_state = ListState::default().with_selected(Some(0));
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(|frame| render(frame, &mut list_state))?;
+            if let Some(key) = event::read()?.as_key_press_event() {
+                match key.code {
+                    KeyCode::Char('j') | KeyCode::Down => list_state.select_next(),
+                    KeyCode::Char('k') | KeyCode::Up => list_state.select_previous(),
+                    KeyCode::Char('q') | KeyCode::Esc => break Ok(()),
+                    _ => {}
+                }
+            }
+        }
+    })
+}
+
+/// 다양한 목록을 구성하여 UI를 렌더링합니다.
+fn render(frame: &mut Frame, list_state: &mut ListState) {
+    let constraints = [
+        Constraint::Length(1),
+        Constraint::Fill(1),
+        Constraint::Fill(1),
+    ];
+    let layout = Layout::vertical(constraints).spacing(1);
+    let [top, first, second] = frame.area().layout(&layout);
+
+    let title = Line::from_iter([
+        Span::from("List Widget").bold(),
+        Span::from(" (Press 'q' to quit and arrow keys to navigate)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_list(frame, first, list_state);
+    render_bottom_list(frame, second);
+}
+
+/// 목록(List)을 렌더링합니다.
+pub fn render_list(frame: &mut Frame, area: Rect, list_state: &mut ListState) {
+    let items = ["Item 1", "Item 2", "Item 3", "Item 4"];
+    let list = List::new(items)
+        .style(Color::White)
+        .highlight_style(Modifier::REVERSED)
+        .highlight_symbol("> ");
+
+    frame.render_stateful_widget(list, area, list_state);
+}
+
+/// 아래에서 위로 쌓이는(Bottom-to-Top) 목록을 렌더링합니다.
+pub fn render_bottom_list(frame: &mut Frame, area: Rect) {
+    let items = [
+        "[Remy]: I'm building one now.\nIt even supports multiline text!",
+        "[Gusteau]: With enough passion, yes.",
+        "[Remy]: But can anyone build a TUI in Rust?",
+        "[Gusteau]: Anyone can cook!",
+    ];
+    let list = List::new(items)
+        .style(Color::White)
+        .highlight_style(Style::new().yellow().italic())
+        .highlight_symbol("> ".red())
+        .scroll_padding(1)
+        .direction(ListDirection::BottomToTop)
+        .repeat_highlight_symbol(true);
+
+    let mut state = ListState::default();
+    state.select_first();
+
+    frame.render_stateful_widget(list, area, &mut state);
+}
+```
+
+### Table 위젯
+
+[`Table`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Table.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [table.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/table.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example table
+```
+
+![table](images/table.gif)
+
+```rust
+//! # [Ratatui] `Table` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event::{self, KeyCode};
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Color, Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Row, Table, TableState};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+
+    let mut table_state = TableState::default();
+    table_state.select_first();
+    table_state.select_first_column();
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(|frame| render(frame, &mut table_state))?;
+            if let Some(key) = event::read()?.as_key_press_event() {
+                match key.code {
+                    KeyCode::Char('q') | KeyCode::Esc => return Ok(()),
+                    KeyCode::Char('j') | KeyCode::Down => table_state.select_next(),
+                    KeyCode::Char('k') | KeyCode::Up => table_state.select_previous(),
+                    KeyCode::Char('l') | KeyCode::Right => table_state.select_next_column(),
+                    KeyCode::Char('h') | KeyCode::Left => table_state.select_previous_column(),
+                    KeyCode::Char('g') => table_state.select_first(),
+                    KeyCode::Char('G') => table_state.select_last(),
+                    _ => {}
+                }
+            }
+        }
+    })
+}
+
+/// 테이블을 포함한 UI를 렌더링합니다.
+fn render(frame: &mut Frame, table_state: &mut TableState) {
+    let layout = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let [top, main] = frame.area().layout(&layout);
+
+    let title = Line::from_iter([
+        Span::from("Table Widget").bold(),
+        Span::from(" (Press 'q' to quit and arrow keys to navigate)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_table(frame, main, table_state);
+}
+
+/// 행과 열이 포함된 테이블을 렌더링합니다.
+pub fn render_table(frame: &mut Frame, area: Rect, table_state: &mut TableState) {
+    let header = Row::new(["Ingredient", "Quantity", "Macros"])
+        .style(Style::new().bold())
+        .bottom_margin(1);
+
+    let rows = [
+        Row::new(["Eggplant", "1 medium", "25 kcal, 6g carbs, 1g protein"]),
+        Row::new(["Tomato", "2 large", "44 kcal, 10g carbs, 2g protein"]),
+        Row::new(["Zucchini", "1 medium", "33 kcal, 7g carbs, 2g protein"]),
+        Row::new(["Bell Pepper", "1 medium", "24 kcal, 6g carbs, 1g protein"]),
+        Row::new(["Garlic", "2 cloves", "9 kcal, 2g carbs, 0.4g protein"]),
+    ];
+    let footer = Row::new([
+        "Ratatouille Recipe",
+        "",
+        "135 kcal, 31g carbs, 6.4g protein",
+    ]);
+    let widths = [
+        Constraint::Percentage(30),
+        Constraint::Percentage(20),
+        Constraint::Percentage(50),
+    ];
+    let table = Table::new(rows, widths)
+        .header(header)
+        .footer(footer.italic())
+        .column_spacing(1)
+        .style(Color::White)
+        .row_highlight_style(Style::new().on_black().bold())
+        .column_highlight_style(Color::Gray)
+        .cell_highlight_style(Style::new().reversed().yellow())
+        .highlight_symbol("🍴 ");
+
+    frame.render_stateful_widget(table, area, table_state);
+}
+```
+
+### BarChart 위젯
+
+[`BarChart`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.BarChart.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [barchart.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/barchart.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example barchart
+```
+
+![Barchart](https://raw.githubusercontent.com/ratatui/ratatui/images/widget-examples/barchart.gif)
+
+```rust
+//! # [Ratatui] `BarChart` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::Stylize;
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Bar, BarChart};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// 제목과 두 개의 바 차트로 UI를 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let vertical = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let horizontal = Layout::horizontal([Constraint::Length(28), Constraint::Fill(1)]).spacing(1);
+    let [top, main] = frame.area().layout(&vertical);
+    let [left, right] = main.layout(&horizontal);
+
+    let title = Line::from_iter([
+        Span::from("BarChart Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+    render_vertical_barchart(frame, left);
+    render_horizontal_barchart(frame, right);
+}
+
+/// 샘플 데이터를 사용하여 가로 바 차트를 렌더링합니다.
+fn render_horizontal_barchart(frame: &mut Frame, area: Rect) {
+    let bars = vec![
+        Bar::with_label("Red", 30).red(),
+        Bar::with_label("Blue", 20).blue(),
+        Bar::with_label("Green", 15).green(),
+        Bar::with_label("Yellow", 10).yellow(),
+    ];
+    let chart = BarChart::horizontal(bars).bar_width(3);
+    frame.render_widget(chart, area);
+}
+
+/// 샘플 데이터를 사용하여 세로 바 차트를 렌더링합니다.
+fn render_vertical_barchart(frame: &mut Frame, area: Rect) {
+    let bars = vec![
+        Bar::with_label("Red", 30).red(),
+        Bar::with_label("Blue", 20).blue(),
+        Bar::with_label("Green", 15).green(),
+        Bar::with_label("Yellow", 10).yellow(),
+    ];
+    let chart = BarChart::vertical(bars).bar_width(6);
+    frame.render_widget(chart, area);
+}
+```
+
+### Chart (차트 및 산점도/선 그래프)
+
+[`Chart`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Chart.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [chart.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/chart.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example chart
+```
+
+![chart](images/chart.gif)
+
+```rust
+//! # [Ratatui] `Chart` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Color, Stylize};
+use ratatui::symbols::Marker;
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Axis, Chart, Dataset, GraphType};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// 차트를 포함한 UI를 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let layout = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let [top, main] = frame.area().layout(&layout);
+
+    let title = Line::from_iter([
+        Span::from("Chart Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_chart(frame, main);
+}
+
+/// 2개의 차트 데이터셋을 렌더링합니다. 첫 번째는 상승 곡선이며, 두 번째는 하강 곡선에 아래쪽 영역이 채워집니다.
+pub fn render_chart(frame: &mut Frame, area: Rect) {
+    let dataset_upward = Dataset::default()
+        .name("Stonks")
+        .marker(Marker::Braille)
+        .graph_type(GraphType::Line)
+        .style(Color::Blue)
+        .data(&[
+            (0.0, 10.0),
+            (1.0, 14.0),
+            (2.0, 12.0),
+            (3.0, 15.0),
+            (4.0, 12.5),
+            (5.0, 16.0),
+            (6.0, 13.0),
+            (7.0, 18.0),
+            (8.0, 17.0),
+            (9.0, 19.0),
+            (10.0, 20.0),
+        ]);
+
+    let dataset_downward = Dataset::default()
+        .name("Not stonks")
+        .marker(Marker::Braille)
+        .graph_type(GraphType::Area)
+        .fill_to_y(0.0)
+        .style(Color::Red)
+        .data(&[
+            (0.0, 10.0),
+            (1.0, 8.0),
+            (2.0, 8.5),
+            (3.0, 6.0),
+            (4.0, 7.0),
+            (5.0, 5.0),
+            (6.0, 5.5),
+            (7.0, 4.0),
+            (8.0, 3.5),
+            (9.0, 1.5),
+            (10.0, 2.5),
+        ]);
+
+    let x_axis = Axis::default()
+        .title("Hustle".blue())
+        .bounds([0.0, 10.0])
+        .labels(["0%", "50%", "100%"]);
+
+    let y_axis = Axis::default()
+        .title("Profit".blue())
+        .bounds([0.0, 20.0])
+        .labels(["0", "10", "20"]);
+
+    let chart = Chart::new(vec![dataset_downward, dataset_upward])
+        .x_axis(x_axis)
+        .y_axis(y_axis);
+    frame.render_widget(chart, area);
+}
+```
+
+### Gauge & LineGauge (진행률 표시기)
+
+[`Gauge`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Gauge.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [gauge.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/gauge.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example gauge
+```
+
+![gauge](images/gauge.gif)
+
+```rust
+//! # [Ratatui] `Gauge` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Modifier, Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Gauge, LineGauge};
+use ratatui::{Frame, symbols};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// 다양한 진행률 표시줄(Progress bar)을 UI에 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let constraints = [
+        Constraint::Length(1),
+        Constraint::Max(2),
+        Constraint::Fill(1),
+    ];
+    let layout = Layout::vertical(constraints).spacing(1);
+    let [top, first, second] = frame.area().layout(&layout);
+
+    let title = Line::from_iter([
+        Span::from("Gauge Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_gauge(frame, first);
+    render_line_gauge(frame, second);
+}
+
+/// 커스텀 스타일이 적용된 게이지를 렌더링합니다.
+pub fn render_gauge(frame: &mut Frame, area: Rect) {
+    let gauge = Gauge::default()
+        .style(Modifier::BOLD)
+        .gauge_style(Style::new().blue().on_black())
+        .label("Year Progress")
+        .percent(80);
+    frame.render_widget(gauge, area);
+}
+
+/// 라인 게이지(컴팩트한 한 줄 진행률 표시줄)를 렌더링합니다.
+pub fn render_line_gauge(frame: &mut Frame, area: Rect) {
+    let line_gauge = LineGauge::default()
+        .filled_style(Style::new().white().on_red().bold())
+        .unfilled_style(Style::new().gray().on_black())
+        .label("❤️ HP")
+        .ratio(0.42)
+        .filled_symbol(symbols::line::THICK_HORIZONTAL)
+        .unfilled_symbol(symbols::line::THICK_HORIZONTAL);
+    frame.render_widget(line_gauge, area);
+}
+```
+
+### Sparkline (스파크라인 소형 차트)
+
+[`Sparkline`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Sparkline.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [sparkline.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/sparkline.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example sparkline
+```
+
+![sparkline](images/sparkline.gif)
+
+```rust
+//! # [Ratatui] `Sparkline` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use core::time::Duration;
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Color, Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{RenderDirection, Sparkline};
+use ratatui::{Frame, symbols};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    let frame_timeout = Duration::from_secs_f64(1.0 / 60.0); // 60 FPS로 실행
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::poll(frame_timeout)? && event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// 다양한 스파크라인을 UI에 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let constraints = [
+        Constraint::Length(1),
+        Constraint::Max(2),
+        Constraint::Fill(1),
+        Constraint::Fill(1),
+    ];
+    let layout = Layout::vertical(constraints).spacing(1);
+    let [top, first, second, _] = frame.area().layout(&layout);
+
+    let title = Line::from_iter([
+        Span::from("Sparkline Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_sparkline(frame, first);
+    render_sin_wave(frame, second);
+}
+
+/// 샘플 데이터로 스파크라인을 렌더링합니다.
+pub fn render_sparkline(frame: &mut Frame, area: Rect) {
+    let data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].repeat(area.width.into());
+    let sparkline = Sparkline::default()
+        .data(&data)
+        .max(10)
+        .direction(RenderDirection::LeftToRight)
+        .style(Color::Cyan);
+
+    frame.render_widget(sparkline, area);
+}
+
+/// 현재 프레임 카운트를 기반으로 사인파(sin wave)를 렌더링합니다.
+pub fn render_sin_wave(frame: &mut Frame, area: Rect) {
+    let phase_shift = frame.count() as f64 * 0.2;
+    let data: Vec<u64> = (0..area.width)
+        .map(|v| {
+            let angle = f64::from(v) * 0.5 + phase_shift;
+            ((angle.sin() * 3.0 + 3.0) * 10.0).round() as u64
+        })
+        .collect();
+
+    let sparkline = Sparkline::default()
+        .data(&data)
+        .max(100)
+        .direction(RenderDirection::RightToLeft)
+        .style(Style::default().magenta().on_black())
+        .absent_value_style(Color::Red)
+        .absent_value_symbol(symbols::shade::FULL);
+
+    frame.render_widget(sparkline, area);
+}
+```
+
+### Tabs (탭 내비게이션)
+
+[`Tabs`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Tabs.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [tabs.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/tabs.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example tabs
+```
+
+![tabs](images/tabs.gif)
+
+```rust
+//! # [Ratatui] `Tabs` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event::{self, KeyCode};
+use ratatui::layout::{Alignment, Constraint, Layout, Offset, Rect};
+use ratatui::style::{Color, Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Block, Paragraph, Tabs};
+use ratatui::{Frame, symbols};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+
+    let mut selection = 0;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(|frame| render(frame, selection))?;
+            if let Some(key) = event::read()?.as_key_press_event() {
+                match key.code {
+                    KeyCode::Char('q') | KeyCode::Esc => break Ok(()),
+                    KeyCode::Char('l') | KeyCode::Right => selection = (selection + 1) % 3,
+                    KeyCode::Char('h') | KeyCode::Left => selection = (selection + 2) % 3,
+                    _ => {}
+                }
+            }
+        }
+    })
+}
+
+/// 탭을 포함한 UI를 렌더링합니다.
+fn render(frame: &mut Frame, selected_tab: usize) {
+    let layout = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let [top, main] = frame.area().layout(&layout);
+
+    let title = Line::from_iter([
+        Span::from("Tabs Widget").bold(),
+        Span::from(" (Press 'q' to quit, arrow keys to navigate tabs)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_content(frame, main, selected_tab);
+    render_tabs(frame, main + Offset::new(1, 0), selected_tab);
+}
+
+/// 탭을 렌더링합니다.
+pub fn render_tabs(frame: &mut Frame, area: Rect, selected_tab: usize) {
+    let tabs = Tabs::new(vec!["Tab1", "Tab2", "Tab3"])
+        .style(Color::White)
+        .highlight_style(Style::default().magenta().on_black().bold())
+        .select(selected_tab)
+        .divider(symbols::DOT)
+        .padding(" ", " ");
+    frame.render_widget(tabs, area);
+}
+
+/// 탭의 본문 내용을 렌더링합니다.
+pub fn render_content(frame: &mut Frame, area: Rect, selected_tab: usize) {
+    let text = match selected_tab {
+        0 => "Great terminal interfaces start with a single widget.".into(),
+        1 => "In the terminal, we don't just render widgets; we create dreams.".into(),
+        2 => "Render boldly, style with purpose.".bold(),
+        _ => unreachable!(),
+    };
+    let block = Paragraph::new(text)
+        .alignment(Alignment::Center)
+        .block(Block::bordered());
+    frame.render_widget(block, area);
+}
+```
+
+### Scrollbar (스크롤바)
+
+[`Scrollbar`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Scrollbar.html) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [scrollbar.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/scrollbar.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example scrollbar
+```
+
+![scrollbar](images/scrollbar.gif)
+
+```rust
+//! # [Ratatui] `Scrollbar` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event::{self, KeyCode};
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Margin, Rect};
+use ratatui::style::{Color, Stylize};
+use ratatui::symbols::scrollbar::Set;
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+
+    let mut vertical = ScrollbarState::new(100);
+    let mut horizontal = ScrollbarState::new(100);
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(|frame| render(frame, &mut vertical, &mut horizontal))?;
+            if let Some(key) = event::read()?.as_key_press_event() {
+                match key.code {
+                    KeyCode::Char('q') | KeyCode::Esc => break Ok(()),
+                    KeyCode::Char('j') | KeyCode::Down => vertical.next(),
+                    KeyCode::Char('k') | KeyCode::Up => vertical.prev(),
+                    KeyCode::Char('l') | KeyCode::Right => horizontal.next(),
+                    KeyCode::Char('h') | KeyCode::Left => horizontal.prev(),
+                    _ => {}
+                }
+            }
+        }
+    })
+}
+
+/// 가로 및 세로 스크롤바가 포함된 UI를 렌더링합니다.
+fn render(frame: &mut Frame, vertical: &mut ScrollbarState, horizontal: &mut ScrollbarState) {
+    let layout = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let [top, main] = frame.area().layout(&layout);
+
+    let title = Line::from_iter([
+        Span::from("Scrollbar Widget").bold(),
+        Span::from(" (Press 'q' to quit, arrow keys to scroll)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_content(frame, main, vertical, horizontal);
+    render_vertical_scrollbar(frame, main, vertical);
+    render_horizontal_scrollbar(frame, main, horizontal);
+}
+
+/// 영역 오른쪽에 세로 스크롤바를 렌더링합니다.
+pub fn render_vertical_scrollbar(frame: &mut Frame, area: Rect, vertical: &mut ScrollbarState) {
+    let scrollbar = Scrollbar::new(ScrollbarOrientation::VerticalRight);
+    frame.render_stateful_widget(
+        scrollbar,
+        area.inner(Margin {
+            vertical: 1,
+            horizontal: 0,
+        }),
+        vertical,
+    );
+}
+
+/// 영역 하단에 가로 스크롤바를 렌더링합니다.
+pub fn render_horizontal_scrollbar(frame: &mut Frame, area: Rect, horizontal: &mut ScrollbarState) {
+    let scrollbar = Scrollbar::new(ScrollbarOrientation::HorizontalBottom)
+        .symbols(Set {
+            track: "-",
+            thumb: "▮",
+            begin: "<",
+            end: ">",
+        })
+        .track_style(Color::Yellow)
+        .begin_style(Color::Green)
+        .end_style(Color::Red);
+
+    frame.render_stateful_widget(
+        scrollbar,
+        area.inner(Margin {
+            vertical: 0,
+            horizontal: 1,
+        }),
+        horizontal,
+    );
+}
+
+/// 본문 콘텐츠를 렌더링합니다.
+fn render_content(
+    frame: &mut Frame,
+    area: Rect,
+    vertical: &ScrollbarState,
+    horizontal: &ScrollbarState,
+) {
+    let content = vec![
+        Line::from("This is a paragraph with a vertical and horizontal scrollbar."),
+        Line::from_iter(["Lorem ipsum dolor sit amet, consectetur adipiscing elit.".repeat(10)]),
+        Line::from_iter([
+            "Horizontal: ".bold(),
+            horizontal.get_position().to_string().yellow(),
+        ]),
+        Line::from_iter([
+            "Vertical: ".bold(),
+            vertical.get_position().to_string().yellow(),
+        ]),
+    ];
+    frame.render_widget(
+        Paragraph::new(content).scroll((
+            vertical.get_position() as u16,
+            horizontal.get_position() as u16,
+        )),
+        area,
+    );
+}
+```
+
+### Canvas (아스키 캔버스 그리기 도구)
+
+[`Canvas`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/canvas/index.html) 위젯 및 [`canvas`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/canvas/index.html) 모듈에 포함된 다양한 도형의 활용법을 살펴봅니다.  
+출처: [canvas.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/canvas.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example canvas
+```
+
+![canvas](https://raw.githubusercontent.com/ratatui/ratatui/images/widget-examples/canvas.gif)
+
+```rust
+//! # [Ratatui] `Canvas` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Color, Stylize};
+use ratatui::symbols::Marker;
+use ratatui::text::{Line as TextLine, Span};
+use ratatui::widgets::canvas::{Canvas, Line, Map, MapResolution, Points, Rectangle};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// Canvas 위젯을 사용하여 UI를 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let vertical = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let horizontal = Layout::horizontal([Constraint::Percentage(100)]).spacing(1);
+    let [top, main] = frame.area().layout(&vertical);
+    let [area] = main.layout(&horizontal);
+
+    let title = TextLine::from_iter([
+        Span::from("Canvas Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_canvas(frame, area);
+}
+
+/// 지도 및 다양한 도형들을 포함한 캔버스 위젯을 렌더링합니다.
+pub fn render_canvas(frame: &mut Frame, area: Rect) {
+    let canvas = Canvas::default()
+        .x_bounds([-180.0, 180.0])
+        .y_bounds([-90.0, 90.0])
+        .marker(Marker::Braille)
+        .paint(|ctx| {
+            ctx.draw(&Map {
+                resolution: MapResolution::High,
+                color: Color::White,
+            });
+            ctx.layer();
+            ctx.draw(&Line::new(0.0, 10.0, 10.0, 10.0, Color::Blue));
+            ctx.draw(&Rectangle {
+                x: 10.0,
+                y: 20.0,
+                width: 10.0,
+                height: 10.0,
+                color: Color::Green,
+            });
+            ctx.draw(&Points {
+                coords: &[
+                    (2.3522, 48.8566),    // Paris
+                    (-122.3321, 47.6062), // Seattle
+                    (-79.3837, 43.6511),  // Toronto
+                    (32.8597, 39.9334),   // Ankara
+                ],
+                color: Color::Red,
+            });
+        });
+
+    frame.render_widget(canvas, area);
+}
+```
+
+### Calendar (달력 위젯)
+
+[`Calendar`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/calendar/) 위젯의 구조와 실전 렌더링 사용법을 살펴봅니다.  
+출처: [calendar.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/calendar.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example calendar
+```
+
+![Calendar](images/calendar.gif)
+
+```rust
+//! # [Ratatui] `Calendar` 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Color, Modifier, Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::calendar::{CalendarEventStore, Monthly};
+use ratatui::widgets::{Block, Padding};
+use time::{Date, Month, OffsetDateTime};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+/// 두 개의 월별 달력을 나란히 배치하여 UI를 렌더링합니다.
+fn render(frame: &mut Frame) {
+    let vertical = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let horizontal = Layout::horizontal([Constraint::Percentage(50); 2]).spacing(1);
+    let [top, main] = frame.area().layout(&vertical);
+    let [left, right] = main.layout(&horizontal);
+
+    let title = Line::from_iter([
+        Span::from("Calendar Widget").bold(),
+        Span::from(" (Press 'q' to quit)"),
+    ]);
+    frame.render_widget(title.centered(), top);
+
+    render_current_month(frame, left);
+    render_styled_month(frame, right);
+}
+
+/// 현재 월의 달력을 렌더링합니다.
+fn render_current_month(frame: &mut Frame, area: Rect) {
+    let date = OffsetDateTime::now_utc().date();
+
+    let monthly = Monthly::new(
+        date,
+        CalendarEventStore::today(Style::default().red().bold()),
+    )
+    .block(Block::new().padding(Padding::new(0, 0, 2, 0)))
+    .show_month_header(Modifier::BOLD)
+    .show_weekdays_header(Modifier::ITALIC);
+    frame.render_widget(monthly, area);
+}
+
+/// 스타일을 다양하게 커스텀한 특정 월의 달력을 렌더링합니다.
+fn render_styled_month(frame: &mut Frame, area: Rect) {
+    // 영화 라따뚜이(Ratatouille)의 개봉일
+    let date = Date::from_calendar_date(2007, Month::June, 29).unwrap();
+
+    let mut event_store = CalendarEventStore::today(Style::default().red().bold());
+    event_store.add(date, Style::default().blue().italic());
+
+    let monthly = Monthly::new(date, event_store)
+        .show_surrounding(Modifier::DIM)
+        .show_month_header(Modifier::BOLD)
+        .show_weekdays_header(Style::default().bold().green())
+        .default_style(Style::default().bold().bg(Color::Rgb(50, 50, 50)));
+    frame.render_widget(monthly, area);
+}
+```
+
+### Collapsed Borders (테두리 병합 기법)
+
+중첩 레이아웃 간격(spacing)과 테두리 병합 전략을 조합하여 인접한 [`Block`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Block.html) 간의 테두리를 하나로 깔끔하게 합치는(collapse) 기법을 살펴봅니다.  
+출처: [collapsed-borders.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/collapsed-borders.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example collapsed-borders
+```
+
+![Collapsed Borders](https://raw.githubusercontent.com/ratatui/ratatui/images/widget-examples/collapsed-borders.gif)
+
+```rust
+//! # [Ratatui] 테두리 병합(Collapsed borders) [`Block`] 예제
+//!
+//! 이 예제의 최신 버전은 저장소의 [위젯 예제] 폴더에서 확인할 수 있습니다.
+//!
+//! 예제 코드는 GitHub 저장소의 `main` 브랜치를 기준으로 실행되도록 작성되었습니다.
+//! 따라서 crates.io의 최신 릴리스 버전이나 로컬에 설치된 버전과는 컴파일되지 않을 수 있습니다.
+//!
+//! 사용하는 라이브러리 버전에 맞는 예제를 찾는 방법은 [예제 README]를 참고하십시오.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use std::collections::HashMap;
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect, Spacing};
+use ratatui::style::{Color, Stylize};
+use ratatui::symbols::merge::MergeStrategy;
+use ratatui::text::Line;
+use ratatui::widgets::{Block, BorderType};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        let mut selected_pane = Pane::Top;
+        loop {
+            terminal.draw(|frame| render(frame, selected_pane))?;
+            if let Some(key_event) = event::read()?.as_key_press_event() {
+                match key_event.code {
+                    event::KeyCode::Up => selected_pane = Pane::Top,
+                    event::KeyCode::Left => selected_pane = Pane::Left,
+                    event::KeyCode::Right => selected_pane = Pane::Right,
+                    event::KeyCode::Down => selected_pane = Pane::Bottom,
+                    event::KeyCode::Char('q') => return Ok(()),
+                    _ => {}
+                }
+            }
+        }
+    })
+}
+
+// HashMap 키로 사용하기 위해 Pane에 Eq, PartialEq, Hash를 파생 구현합니다.
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
+enum Pane {
+    Top,
+    Left,
+    Right,
+    Bottom,
+}
+
+/// 다양한 블록을 조합하여 UI를 렌더링합니다.
+fn render(frame: &mut Frame, selected_pane: Pane) {
+    let [title, blocks] = frame.area().layout(&Layout::vertical([
+        Constraint::Length(1),
+        Constraint::Fill(1),
+    ]));
+
+    render_title(frame, title);
+    render_blocks(selected_pane, frame, blocks);
+}
+
+fn render_title(frame: &mut Frame<'_>, area: Rect) {
+    let title = Line::from_iter([
+        "Block With Collapsed Borders".bold(),
+        " (Press 'q' to quit)".into(),
+    ]);
+    frame.render_widget(title.centered(), area);
+}
+
+fn render_blocks(selected_pane: Pane, frame: &mut Frame<'_>, area: Rect) {
+    // 테두리 병합(collapsed borders)을 구현하는 방법은 다음과 같습니다:
+    // 1. `MergeStrategy::Exact`(또는 `MergeStrategy::Fuzzy`)를 사용하여 인접 블록의 테두리를 합칩니다.
+    // 2. 테두리가 정확히 겹치도록 레이아웃 간격을 `Spacing::Overlap(1)`로 지정합니다.
+    // 3. 현재 선택된 패널을 시각적으로 강조하기 위해 `BorderType::Thick`을 사용합니다.
+    // 4. 선택된 패널이 다른 패널 위에 올라와 보이도록 가장 마지막에 렌더링합니다.
+    let [top, middle, bottom] =
+        area.layout(&Layout::vertical([Constraint::Fill(1); 3]).spacing(Spacing::Overlap(1)));
+    let [left, right] =
+        middle.layout(&Layout::horizontal([Constraint::Fill(1); 2]).spacing(Spacing::Overlap(1)));
+
+    // Pane을 키로 삼는 단일 HashMap에 패널의 영역(area)과 제목을 저장합니다. 실제 애플리케이션에서는
+    // 이러한 영역에 실제 데이터나 위젯을 보관할 수 있습니다(`WidgetRef`를 사용하면 서로 다른 위젯 처리 가능).
+    let mut panes = HashMap::new();
+    panes.insert(Pane::Top, (top, "Top Block"));
+    panes.insert(Pane::Left, (left, "Left Block"));
+    panes.insert(Pane::Right, (right, "Right Block"));
+    panes.insert(Pane::Bottom, (bottom, "Bottom Block"));
+
+    // 선택되지 않은 패널들을 먼저 모두 렌더링합니다.
+    for (&pane, &(area, title)) in &panes {
+        if pane != selected_pane {
+            // MergeStrategy::Exact를 적용하면 테두리가 하나로 병합됩니다.
+            let block = Block::bordered()
+                .merge_borders(MergeStrategy::Exact)
+                .title(title);
+            frame.render_widget(block, area);
+        }
+    }
+    // 선택된 패널은 두꺼운 테두리를 둘러 가장 마지막에 렌더링합니다(다른 패널 위에 겹쳐 표시됨).
+    if let Some(&(area, title)) = panes.get(&selected_pane) {
+        // MergeStrategy::Exact를 적용하면 테두리가 하나로 병합됩니다.
+        let block = Block::bordered()
+            .merge_borders(MergeStrategy::Exact)
+            .border_type(BorderType::Thick)
+            .border_style(Color::Yellow)
+            .title(title);
+        frame.render_widget(block, area);
+    }
+}
+```
+
+Shadow 위젯을 활용한 그림자 효과
+
+[`Shadow`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Shadow.html) 위젯에서 지원하는 오버레이(overlay), 블록(block), 심볼(symbol) 및 사용자 정의(custom) 렌더링 모드의 동작 방식과 활용법을 살펴봅니다.
+소스 코드: [shadow.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/shadow.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p ratatui-widgets --example shadow
+```
+
+```rust
+//! # [Ratatui] `Shadow` example
+//!
+//! The latest version of this example is available in the [widget examples] folder in the
+//! repository.
+//!
+//! Please note that the examples are designed to be run against the `main` branch of the Github
+//! repository. This means that you may not be able to compile with the latest release version on
+//! crates.io, or the one that you have installed locally.
+//!
+//! See the [examples readme] for more information on finding examples that match the version of the
+//! library you are using.
+//!
+//! [Ratatui]: https://github.com/ratatui/ratatui
+//! [widget examples]: https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples
+//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+
+use color_eyre::Result;
+use crossterm::event;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Offset, Rect};
+use ratatui::style::{Color, Style, Stylize};
+use ratatui::text::{Line, Text};
+use ratatui::widgets::{Block, Clear, Paragraph, Shadow, Wrap, dimmed};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+fn render(frame: &mut Frame) {
+    let [title_area, content_area] = frame
+        .area()
+        .layout(&Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1));
+    let title = Line::from("Shadow Widget (press any key to quit)").bold();
+    frame.render_widget(title.centered(), title_area);
+
+    let [top, bottom] = content_area.layout(
+        &Layout::vertical([Constraint::Percentage(50), Constraint::Percentage(50)]).spacing(1),
+    );
+    let [top_left, top_right] = top.layout(
+        &Layout::horizontal([Constraint::Percentage(50), Constraint::Percentage(50)]).spacing(1),
+    );
+    let [bottom_left, bottom_right] = bottom.layout(
+        &Layout::horizontal([Constraint::Percentage(50), Constraint::Percentage(50)]).spacing(1),
+    );
+
+    render_overlay_shadow(frame, top_left);
+    render_block_shadow(frame, top_right);
+    render_symbol_shadow(frame, bottom_left);
+    render_dimmed_shadow(frame, bottom_right);
+}
+
+fn render_overlay_shadow(frame: &mut Frame, area: Rect) {
+    render_background_paragraph(frame, area, Style::new().fg(Color::White).bg(Color::Blue));
+    let shadow = Shadow::overlay().style(Style::new().bg(Color::DarkGray));
+    let block = Block::bordered()
+        .title("Overlay shadow")
+        .style(Style::new().black().on_yellow())
+        .shadow(shadow);
+    render_popup(frame, area, block);
+}
+
+fn render_block_shadow(frame: &mut Frame, area: Rect) {
+    render_background_paragraph(frame, area, Style::new().fg(Color::White));
+    let shadow = Shadow::block()
+        .style(Style::new().fg(Color::DarkGray))
+        .offset(Offset::new(2, 1));
+    let block = Block::bordered()
+        .title("Block shadow")
+        .style(Style::new().black().on_yellow())
+        .shadow(shadow);
+    render_popup(frame, area, block);
+}
+
+fn render_symbol_shadow(frame: &mut Frame, area: Rect) {
+    render_background_paragraph(frame, area, Style::new().fg(Color::White));
+    let shadow = Shadow::symbol("$")
+        .style(Style::new().fg(Color::DarkGray))
+        .offset(Offset::new(2, 1));
+    let block = Block::bordered()
+        .title("Symbol shadow")
+        .style(Style::new().white().on_red())
+        .shadow(shadow);
+    render_popup(frame, area, block);
+}
+
+fn render_dimmed_shadow(frame: &mut Frame, area: Rect) {
+    render_background_paragraph(frame, area, Style::new().fg(Color::White).bg(Color::Blue));
+    let shadow = Shadow::custom(dimmed())
+        .style(Style::new().bg(Color::DarkGray))
+        .offset(Offset::new(2, 1));
+    let block = Block::bordered()
+        .title("Dimmed shadow")
+        .style(Style::new().black().on_green())
+        .shadow(shadow);
+    render_popup(frame, area, block);
+}
+
+fn render_background_paragraph(frame: &mut Frame, area: Rect, style: Style) {
+    let background = Paragraph::new(background_text(area))
+        .block(Block::bordered())
+        .wrap(Wrap { trim: true })
+        .style(style);
+    frame.render_widget(background, area);
+}
+
+fn render_popup(frame: &mut Frame, area: Rect, block: Block<'_>) {
+    let popup_area = area.centered(
+        Constraint::Length(area.width.saturating_sub(18)),
+        Constraint::Length(area.height.saturating_sub(8)),
+    );
+    frame.render_widget(Clear, popup_area);
+    frame.render_widget(block, popup_area);
+}
+
+fn background_text(area: Rect) -> Text<'static> {
+    let sentence = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ";
+    let repeated = sentence.repeat(area.height as usize);
+    Text::from(Line::from(repeated))
+}
+```
+
+### 사용자 정의 위젯 구현
+
+[`Widget`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/trait.Widget.html) 트레이트를 직접 구현하여 독자적인 위젯을 제작하는 방법과 마우스 이벤트(클릭, 이동)와의 상호작용 처리 기법을 알아봅니다.
+소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/custom-widget/src/main.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p custom-widget
+```
+
+![custom_widget](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/custom-widget.gif)
+
+```rust
+/// A Ratatui example that demonstrates how to create a custom widget that can be interacted
+/// with using the mouse.
+///
+/// This example runs with the Ratatui library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// release.
+///
+/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+use std::{io::stdout, ops::ControlFlow, time::Duration};
+
+use color_eyre::Result;
+use crossterm::event::{
+    self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEvent, MouseButton,
+    MouseEvent, MouseEventKind,
+};
+use crossterm::execute;
+use ratatui::buffer::Buffer;
+use ratatui::layout::{Constraint, Flex, Layout, Rect};
+use ratatui::style::{Color, Style};
+use ratatui::text::Line;
+use ratatui::widgets::{Paragraph, Widget};
+use ratatui::{DefaultTerminal, Frame};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    let terminal = ratatui::init();
+    execute!(stdout(), EnableMouseCapture)?;
+    let app_result = run(terminal);
+    ratatui::restore();
+    if let Err(err) = execute!(stdout(), DisableMouseCapture) {
+        eprintln!("Error disabling mouse capture: {err}");
+    }
+    app_result
+}
+
+/// A custom widget that renders a button with a label, theme and state.
+#[derive(Debug, Clone)]
+struct Button<'a> {
+    label: Line<'a>,
+    theme: Theme,
+    state: State,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum State {
+    Normal,
+    Selected,
+    Active,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct Theme {
+    text: Color,
+    background: Color,
+    highlight: Color,
+    shadow: Color,
+}
+
+const BLUE: Theme = Theme {
+    text: Color::Rgb(16, 24, 48),
+    background: Color::Rgb(48, 72, 144),
+    highlight: Color::Rgb(64, 96, 192),
+    shadow: Color::Rgb(32, 48, 96),
+};
+
+const RED: Theme = Theme {
+    text: Color::Rgb(48, 16, 16),
+    background: Color::Rgb(144, 48, 48),
+    highlight: Color::Rgb(192, 64, 64),
+    shadow: Color::Rgb(96, 32, 32),
+};
+
+const GREEN: Theme = Theme {
+    text: Color::Rgb(16, 48, 16),
+    background: Color::Rgb(48, 144, 48),
+    highlight: Color::Rgb(64, 192, 64),
+    shadow: Color::Rgb(32, 96, 32),
+};
+
+/// A button with a label that can be themed.
+impl<'a> Button<'a> {
+    pub fn new<T: Into<Line<'a>>>(label: T) -> Self {
+        Button {
+            label: label.into(),
+            theme: BLUE,
+            state: State::Normal,
+        }
+    }
+
+    pub const fn theme(mut self, theme: Theme) -> Self {
+        self.theme = theme;
+        self
+    }
+
+    pub const fn state(mut self, state: State) -> Self {
+        self.state = state;
+        self
+    }
+}
+
+impl Widget for Button<'_> {
+    #[expect(clippy::cast_possible_truncation)]
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let (background, text, shadow, highlight) = self.colors();
+        buf.set_style(area, Style::new().bg(background).fg(text));
+
+        // render top line if there's enough space
+        if area.height > 2 {
+            buf.set_string(
+                area.x,
+                area.y,
+                "▔".repeat(area.width as usize),
+                Style::new().fg(highlight).bg(background),
+            );
+        }
+        // render bottom line if there's enough space
+        if area.height > 1 {
+            buf.set_string(
+                area.x,
+                area.y + area.height - 1,
+                "▁".repeat(area.width as usize),
+                Style::new().fg(shadow).bg(background),
+            );
+        }
+        // render label centered
+        buf.set_line(
+            area.x + (area.width.saturating_sub(self.label.width() as u16)) / 2,
+            area.y + (area.height.saturating_sub(1)) / 2,
+            &self.label,
+            area.width,
+        );
+    }
+}
+
+impl Button<'_> {
+    const fn colors(&self) -> (Color, Color, Color, Color) {
+        let theme = self.theme;
+        match self.state {
+            State::Normal => (theme.background, theme.text, theme.shadow, theme.highlight),
+            State::Selected => (theme.highlight, theme.text, theme.shadow, theme.highlight),
+            State::Active => (theme.background, theme.text, theme.highlight, theme.shadow),
+        }
+    }
+}
+
+fn run(mut terminal: DefaultTerminal) -> Result<()> {
+    let mut selected_button: usize = 0;
+    let mut button_states = [State::Selected, State::Normal, State::Normal];
+    loop {
+        terminal.draw(|frame| render(frame, button_states))?;
+        if !event::poll(Duration::from_millis(100))? {
+            continue;
+        }
+        match event::read()? {
+            Event::Key(key)
+                if handle_key_event(key, &mut button_states, &mut selected_button).is_break() =>
+            {
+                break;
+            }
+            Event::Mouse(mouse) => {
+                handle_mouse_event(mouse, &mut button_states, &mut selected_button);
+            }
+            _ => (),
+        }
+    }
+    Ok(())
+}
+
+fn render(frame: &mut Frame, states: [State; 3]) {
+    let layout = Layout::vertical([
+        Constraint::Length(1),
+        Constraint::Max(3),
+        Constraint::Length(1),
+        Constraint::Min(0), // ignore remaining space
+    ]);
+    let [title, buttons, help, _] = frame.area().layout(&layout);
+
+    frame.render_widget(
+        Paragraph::new("Custom Widget Example (mouse enabled)"),
+        title,
+    );
+    render_buttons(frame, buttons, states);
+    frame.render_widget(Paragraph::new("←/→: select, Space: toggle, q: quit"), help);
+}
+
+fn render_buttons(frame: &mut Frame<'_>, area: Rect, states: [State; 3]) {
+    let layout = Layout::horizontal([Constraint::Length(15); 3]).flex(Flex::Start);
+    let [red, green, blue] = area.layout(&layout);
+
+    frame.render_widget(Button::new("Red").theme(RED).state(states[0]), red);
+    frame.render_widget(Button::new("Green").theme(GREEN).state(states[1]), green);
+    frame.render_widget(Button::new("Blue").theme(BLUE).state(states[2]), blue);
+}
+
+fn handle_key_event(
+    key: KeyEvent,
+    button_states: &mut [State; 3],
+    selected_button: &mut usize,
+) -> ControlFlow<()> {
+    if !key.is_press() {
+        return ControlFlow::Continue(());
+    }
+    match key.code {
+        KeyCode::Char('q') => return ControlFlow::Break(()),
+        KeyCode::Left | KeyCode::Char('h') => {
+            button_states[*selected_button] = State::Normal;
+            *selected_button = selected_button.saturating_sub(1);
+            button_states[*selected_button] = State::Selected;
+        }
+        KeyCode::Right | KeyCode::Char('l') => {
+            button_states[*selected_button] = State::Normal;
+            *selected_button = selected_button.saturating_add(1).min(2);
+            button_states[*selected_button] = State::Selected;
+        }
+        KeyCode::Char(' ') => {
+            if button_states[*selected_button] == State::Active {
+                button_states[*selected_button] = State::Normal;
+            } else {
+                button_states[*selected_button] = State::Active;
+            }
+        }
+        _ => (),
+    }
+    ControlFlow::Continue(())
+}
+
+fn handle_mouse_event(
+    mouse: MouseEvent,
+    button_states: &mut [State; 3],
+    selected_button: &mut usize,
+) {
+    match mouse.kind {
+        MouseEventKind::Moved => {
+            let old_selected_button = *selected_button;
+            *selected_button = match mouse.column {
+                x if x < 15 => 0,
+                x if x < 30 => 1,
+                _ => 2,
+            };
+            if old_selected_button != *selected_button {
+                if button_states[old_selected_button] != State::Active {
+                    button_states[old_selected_button] = State::Normal;
+                }
+                if button_states[*selected_button] != State::Active {
+                    button_states[*selected_button] = State::Selected;
+                }
+            }
+        }
+        MouseEventKind::Down(MouseButton::Left) => {
+            if button_states[*selected_button] == State::Active {
+                button_states[*selected_button] = State::Normal;
+            } else {
+                button_states[*selected_button] = State::Active;
+            }
+        }
+        _ => (),
+    }
+}
+```
+
+
+
+## 레이아웃 및 스타일 실전 예제
+### 레이아웃 제약조건 탐색기
+
+[`Layout`](https://docs.rs/ratatui/0.30.2/ratatui/layout/struct.Layout.html)의 세부 동작 메커니즘을 상세히 다룹니다. 기존 독립형 `layout` 예제는 업스트림 최신 버전에서 정리(제거)되었으며, 현재 레이아웃과 제약조건 동작을 직접 시험해 볼 수 있는 공식 예제는 `constraint-explorer`입니다.
+소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/constraint-explorer/src/main.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p constraint-explorer
+```
+
+![layout](images/constraint-explorer.gif)
+
+```rust
+use std::cmp::Ordering;
+
+/// A Ratatui example that demonstrates how different layout constraints work.
+///
+/// It also supports swapping constraints, adding and removing blocks, and changing the spacing
+/// between blocks.
+///
+/// This example runs with the Ratatui library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// release.
+///
+/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+use color_eyre::Result;
+use crossterm::event::{self, KeyCode};
+use itertools::Itertools;
+use ratatui::DefaultTerminal;
+use ratatui::buffer::Buffer;
+use ratatui::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
+use ratatui::layout::{Flex, Layout, Rect};
+use ratatui::style::palette::tailwind::{BLUE, SKY, SLATE, STONE};
+use ratatui::style::{Color, Style, Stylize};
+use ratatui::symbols::{self, line};
+use ratatui::text::{Line, Span, Text};
+use ratatui::widgets::{Block, Paragraph, Widget, Wrap};
+use strum::{Display, EnumIter, FromRepr};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+
+#[derive(Default)]
+struct App {
+    mode: AppMode,
+    spacing: i16,
+    constraints: Vec<Constraint>,
+    selected_index: usize,
+    value: u16,
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+enum AppMode {
+    #[default]
+    Running,
+    Quit,
+}
+
+/// A variant of [`Constraint`] that can be rendered as a tab.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, EnumIter, FromRepr, Display)]
+enum ConstraintName {
+    #[default]
+    Length,
+    Percentage,
+    Ratio,
+    Min,
+    Max,
+    Fill,
+}
+
+/// A widget that renders a [`Constraint`] as a block. E.g.:
+/// ```plain
+/// ┌──────────────┐
+/// │  Length(16)  │
+/// │     16px     │
+/// └──────────────┘
+/// ```
+struct ConstraintBlock {
+    constraint: Constraint,
+    legend: bool,
+    selected: bool,
+}
+
+/// A widget that renders a spacer with a label indicating the width of the spacer. E.g.:
+///
+/// ```plain
+/// ┌      ┐
+///   8 px
+/// └      ┘
+/// ```
+struct SpacerBlock;
+
+// App behaviour
+impl App {
+    fn run(mut self, terminal: &mut DefaultTerminal) -> Result<()> {
+        self.insert_test_defaults();
+
+        while self.is_running() {
+            terminal.draw(|frame| frame.render_widget(&self, frame.area()))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    // TODO remove these - these are just for testing
+    fn insert_test_defaults(&mut self) {
+        self.constraints = vec![
+            Constraint::Length(20),
+        ];
+        self.value = 20;
+    }
+
+    fn is_running(&self) -> bool {
+        self.mode == AppMode::Running
+    }
+
+    fn handle_events(&mut self) -> Result<()> {
+        if let Some(key) = event::read()?.as_key_press_event() {
+            match key.code {
+                KeyCode::Char('q') | KeyCode::Esc => self.exit(),
+                KeyCode::Char('1') => self.swap_constraint(ConstraintName::Min),
+                KeyCode::Char('2') => self.swap_constraint(ConstraintName::Max),
+                KeyCode::Char('3') => self.swap_constraint(ConstraintName::Length),
+                KeyCode::Char('4') => self.swap_constraint(ConstraintName::Percentage),
+                KeyCode::Char('5') => self.swap_constraint(ConstraintName::Ratio),
+                KeyCode::Char('6') => self.swap_constraint(ConstraintName::Fill),
+                KeyCode::Char('+') => self.increment_spacing(),
+                KeyCode::Char('-') => self.decrement_spacing(),
+                KeyCode::Char('x') => self.delete_block(),
+                KeyCode::Char('a') => self.insert_block(),
+                KeyCode::Char('k') | KeyCode::Up => self.increment_value(),
+                KeyCode::Char('j') | KeyCode::Down => self.decrement_value(),
+                KeyCode::Char('h') | KeyCode::Left => self.prev_block(),
+                KeyCode::Char('l') | KeyCode::Right => self.next_block(),
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
+    fn increment_value(&mut self) {
+        let Some(constraint) = self.constraints.get_mut(self.selected_index) else {
+            return;
+        };
+        match constraint {
+            Constraint::Length(v)
+            | Constraint::Min(v)
+            | Constraint::Max(v)
+            | Constraint::Fill(v)
+            | Constraint::Percentage(v) => *v = v.saturating_add(1),
+            Constraint::Ratio(_n, d) => *d = d.saturating_add(1),
+        }
+    }
+
+    fn decrement_value(&mut self) {
+        let Some(constraint) = self.constraints.get_mut(self.selected_index) else {
+            return;
+        };
+        match constraint {
+            Constraint::Length(v)
+            | Constraint::Min(v)
+            | Constraint::Max(v)
+            | Constraint::Fill(v)
+            | Constraint::Percentage(v) => *v = v.saturating_sub(1),
+            Constraint::Ratio(_n, d) => *d = d.saturating_sub(1),
+        }
+    }
+
+    /// select the next block with wrap around
+    const fn next_block(&mut self) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        let len = self.constraints.len();
+        self.selected_index = (self.selected_index + 1) % len;
+    }
+
+    /// select the previous block with wrap around
+    const fn prev_block(&mut self) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        let len = self.constraints.len();
+        self.selected_index = (self.selected_index + self.constraints.len() - 1) % len;
+    }
+
+    /// delete the selected block
+    fn delete_block(&mut self) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        self.constraints.remove(self.selected_index);
+        self.selected_index = self.selected_index.saturating_sub(1);
+    }
+
+    /// insert a block after the selected block
+    fn insert_block(&mut self) {
+        let index = self
+            .selected_index
+            .saturating_add(1)
+            .min(self.constraints.len());
+        let constraint = Constraint::Length(self.value);
+        self.constraints.insert(index, constraint);
+        self.selected_index = index;
+    }
+
+    const fn increment_spacing(&mut self) {
+        self.spacing = self.spacing.saturating_add(1);
+    }
+
+    const fn decrement_spacing(&mut self) {
+        self.spacing = self.spacing.saturating_sub(1);
+    }
+
+    const fn exit(&mut self) {
+        self.mode = AppMode::Quit;
+    }
+
+    fn swap_constraint(&mut self, name: ConstraintName) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        let constraint = match name {
+            ConstraintName::Length => Length(self.value),
+            ConstraintName::Percentage => Percentage(self.value),
+            ConstraintName::Min => Min(self.value),
+            ConstraintName::Max => Max(self.value),
+            ConstraintName::Fill => Fill(self.value),
+            ConstraintName::Ratio => Ratio(1, u32::from(self.value) / 4), // for balance
+        };
+        self.constraints[self.selected_index] = constraint;
+    }
+}
+
+impl From<Constraint> for ConstraintName {
+    fn from(constraint: Constraint) -> Self {
+        match constraint {
+            Length(_) => Self::Length,
+            Percentage(_) => Self::Percentage,
+            Ratio(_, _) => Self::Ratio,
+            Min(_) => Self::Min,
+            Max(_) => Self::Max,
+            Fill(_) => Self::Fill,
+        }
+    }
+}
+
+impl Widget for &App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let [
+            header_area,
+            instructions_area,
+            swap_legend_area,
+            _,
+            blocks_area,
+        ] = area.layout(&Layout::vertical([
+            Length(2), // header
+            Length(2), // instructions
+            Length(1), // swap key legend
+            Length(1), // gap
+            Fill(1),   // blocks
+        ]));
+
+        App::header().render(header_area, buf);
+        App::instructions().render(instructions_area, buf);
+        App::swap_legend().render(swap_legend_area, buf);
+        self.render_layout_blocks(blocks_area, buf);
+    }
+}
+
+// App rendering
+impl App {
+    const HEADER_COLOR: Color = SLATE.c200;
+    const TEXT_COLOR: Color = SLATE.c400;
+    const AXIS_COLOR: Color = SLATE.c500;
+
+    fn header() -> impl Widget {
+        let text = "Constraint Explorer";
+        text.bold().fg(Self::HEADER_COLOR).into_centered_line()
+    }
+
+    fn instructions() -> impl Widget {
+        let text = "◄ ►: select, ▲ ▼: edit, 1-6: swap, a: add, x: delete, q: quit, +/-: spacing";
+        Paragraph::new(text)
+            .fg(Self::TEXT_COLOR)
+            .centered()
+            .wrap(Wrap { trim: false })
+    }
+
+    fn swap_legend() -> impl Widget {
+        #[expect(unstable_name_collisions)]
+        Paragraph::new(
+            Line::from(
+                [
+                    ConstraintName::Min,
+                    ConstraintName::Max,
+                    ConstraintName::Length,
+                    ConstraintName::Percentage,
+                    ConstraintName::Ratio,
+                    ConstraintName::Fill,
+                ]
+                .iter()
+                .enumerate()
+                .map(|(i, name)| {
+                    format!("  {i}: {name}  ", i = i + 1)
+                        .fg(SLATE.c200)
+                        .bg(name.color())
+                })
+                .intersperse(Span::from(" "))
+                .collect_vec(),
+            )
+            .centered(),
+        )
+        .wrap(Wrap { trim: false })
+    }
+
+    /// A bar like `<----- 80 px (gap: 2 px) ----->`
+    ///
+    /// Only shows the gap when spacing is not zero
+    fn axis(&self, width: u16) -> impl Widget {
+        let label = match self.spacing.cmp(&0) {
+            Ordering::Greater => format!("{width} px (gap: {} px)", self.spacing),
+            Ordering::Less => {
+                format!("{width} px (overlap: {} px)", self.spacing.unsigned_abs())
+            }
+            Ordering::Equal => format!("{width} px"),
+        };
+        let bar_width = width.saturating_sub(2) as usize; // we want to `<` and `>` at the ends
+        let width_bar = format!("<{label:-^bar_width$}>");
+        Paragraph::new(width_bar).fg(Self::AXIS_COLOR).centered()
+    }
+
+    fn render_layout_blocks(&self, area: Rect, buf: &mut Buffer) {
+        let main_layout = Layout::vertical([Length(3), Fill(1)]).spacing(1);
+        let [user_constraints, area] = area.layout(&main_layout);
+
+        self.render_user_constraints_legend(user_constraints, buf);
+
+        let [
+            start,
+            center,
+            end,
+            space_between,
+            space_around,
+            space_evenly,
+        ] = area.layout(&Layout::vertical([Length(7); 6]));
+
+        self.render_layout_block(Flex::Start, start, buf);
+        self.render_layout_block(Flex::Center, center, buf);
+        self.render_layout_block(Flex::End, end, buf);
+        self.render_layout_block(Flex::SpaceBetween, space_between, buf);
+        self.render_layout_block(Flex::SpaceAround, space_around, buf);
+        self.render_layout_block(Flex::SpaceEvenly, space_evenly, buf);
+    }
+
+    fn render_user_constraints_legend(&self, area: Rect, buf: &mut Buffer) {
+        let constraints = self.constraints.iter().map(|_| Constraint::Fill(1));
+        let blocks = Layout::horizontal(constraints).split(area);
+
+        for (i, (area, constraint)) in blocks.iter().zip(self.constraints.iter()).enumerate() {
+            let selected = self.selected_index == i;
+            ConstraintBlock::new(*constraint, selected, true).render(*area, buf);
+        }
+    }
+
+    fn render_layout_block(&self, flex: Flex, area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(1), Max(1), Length(4)]);
+        let [label_area, axis_area, blocks_area] = area.layout(&layout);
+
+        if label_area.height > 0 {
+            format!("Flex::{flex:?}").bold().render(label_area, buf);
+        }
+
+        self.axis(area.width).render(axis_area, buf);
+
+        let (blocks, spacers) = Layout::horizontal(&self.constraints)
+            .flex(flex)
+            .spacing(self.spacing)
+            .split_with_spacers(blocks_area);
+
+        for (i, (area, constraint)) in blocks.iter().zip(self.constraints.iter()).enumerate() {
+            let selected = self.selected_index == i;
+            ConstraintBlock::new(*constraint, selected, false).render(*area, buf);
+        }
+
+        for area in spacers.iter() {
+            SpacerBlock.render(*area, buf);
+        }
+    }
+}
+
+impl Widget for ConstraintBlock {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        match area.height {
+            1 => self.render_1px(area, buf),
+            2 => self.render_2px(area, buf),
+            _ => self.render_4px(area, buf),
+        }
+    }
+}
+
+impl ConstraintBlock {
+    const TEXT_COLOR: Color = SLATE.c200;
+
+    const fn new(constraint: Constraint, selected: bool, legend: bool) -> Self {
+        Self {
+            constraint,
+            legend,
+            selected,
+        }
+    }
+
+    fn label(&self, width: u16) -> String {
+        let long_width = format!("{width} px");
+        let short_width = format!("{width}");
+        // border takes up 2 columns
+        let available_space = width.saturating_sub(2) as usize;
+        let width_label = if long_width.len() < available_space {
+            long_width
+        } else if short_width.len() < available_space {
+            short_width
+        } else {
+            String::new()
+        };
+        format!("{}\n{}", self.constraint, width_label)
+    }
+
+    fn render_1px(&self, area: Rect, buf: &mut Buffer) {
+        let lighter_color = ConstraintName::from(self.constraint).lighter_color();
+        let main_color = ConstraintName::from(self.constraint).color();
+        let selected_color = if self.selected {
+            lighter_color
+        } else {
+            main_color
+        };
+        Block::new()
+            .fg(Self::TEXT_COLOR)
+            .bg(selected_color)
+            .render(area, buf);
+    }
+
+    fn render_2px(&self, area: Rect, buf: &mut Buffer) {
+        let lighter_color = ConstraintName::from(self.constraint).lighter_color();
+        let main_color = ConstraintName::from(self.constraint).color();
+        let selected_color = if self.selected {
+            lighter_color
+        } else {
+            main_color
+        };
+        Block::bordered()
+            .border_set(symbols::border::QUADRANT_OUTSIDE)
+            .border_style(Style::reset().fg(selected_color).reversed())
+            .render(area, buf);
+    }
+
+    fn render_4px(&self, area: Rect, buf: &mut Buffer) {
+        let lighter_color = ConstraintName::from(self.constraint).lighter_color();
+        let main_color = ConstraintName::from(self.constraint).color();
+        let selected_color = if self.selected {
+            lighter_color
+        } else {
+            main_color
+        };
+        let color = if self.legend {
+            selected_color
+        } else {
+            main_color
+        };
+        let label = self.label(area.width);
+        let block = Block::bordered()
+            .border_set(symbols::border::QUADRANT_OUTSIDE)
+            .border_style(Style::reset().fg(color).reversed())
+            .fg(Self::TEXT_COLOR)
+            .bg(color);
+        Paragraph::new(label)
+            .centered()
+            .fg(Self::TEXT_COLOR)
+            .bg(color)
+            .block(block)
+            .render(area, buf);
+
+        if !self.legend {
+            let border_color = if self.selected {
+                lighter_color
+            } else {
+                main_color
+            };
+            if let Some(last_row) = area.rows().next_back() {
+                buf.set_style(last_row, border_color);
+            }
+        }
+    }
+}
+
+impl Widget for SpacerBlock {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        match area.height {
+            1 => (),
+            2 => Self::render_2px(area, buf),
+            3 => Self::render_3px(area, buf),
+            _ => Self::render_4px(area, buf),
+        }
+    }
+}
+
+impl SpacerBlock {
+    const TEXT_COLOR: Color = SLATE.c500;
+    const BORDER_COLOR: Color = SLATE.c600;
+
+    /// A block with a corner borders
+    fn block() -> impl Widget {
+        let corners_only = symbols::border::Set {
+            top_left: line::NORMAL.top_left,
+            top_right: line::NORMAL.top_right,
+            bottom_left: line::NORMAL.bottom_left,
+            bottom_right: line::NORMAL.bottom_right,
+            vertical_left: " ",
+            vertical_right: " ",
+            horizontal_top: " ",
+            horizontal_bottom: " ",
+        };
+        Block::bordered()
+            .border_set(corners_only)
+            .border_style(Self::BORDER_COLOR)
+    }
+
+    /// A vertical line used if there is not enough space to render the block
+    fn line() -> impl Widget {
+        Paragraph::new(Text::from(vec![
+            Line::from(""),
+            Line::from("│"),
+            Line::from("│"),
+            Line::from(""),
+        ]))
+        .style(Self::BORDER_COLOR)
+    }
+
+    /// A label that says "Spacer" if there is enough space
+    fn spacer_label(width: u16) -> impl Widget {
+        let label = if width >= 6 { "Spacer" } else { "" };
+        label.fg(Self::TEXT_COLOR).into_centered_line()
+    }
+
+    /// A label that says "8 px" if there is enough space
+    fn label(width: u16) -> impl Widget {
+        let long_label = format!("{width} px");
+        let short_label = format!("{width}");
+        let label = if long_label.len() < width as usize {
+            long_label
+        } else if short_label.len() < width as usize {
+            short_label
+        } else {
+            String::new()
+        };
+        Line::styled(label, Self::TEXT_COLOR).centered()
+    }
+
+    fn render_2px(area: Rect, buf: &mut Buffer) {
+        if area.width > 1 {
+            Self::block().render(area, buf);
+        } else {
+            Self::line().render(area, buf);
+        }
+    }
+
+    fn render_3px(area: Rect, buf: &mut Buffer) {
+        if area.width > 1 {
+            Self::block().render(area, buf);
+        } else {
+            Self::line().render(area, buf);
+        }
+
+        let row = area.rows().nth(1).unwrap_or_default();
+        Self::spacer_label(area.width).render(row, buf);
+    }
+
+    fn render_4px(area: Rect, buf: &mut Buffer) {
+        if area.width > 1 {
+            Self::block().render(area, buf);
+        } else {
+            Self::line().render(area, buf);
+        }
+
+        let row = area.rows().nth(1).unwrap_or_default();
+        Self::spacer_label(area.width).render(row, buf);
+
+        let row = area.rows().nth(2).unwrap_or_default();
+        Self::label(area.width).render(row, buf);
+    }
+}
+
+impl ConstraintName {
+    const fn color(self) -> Color {
+        match self {
+            Self::Length => SLATE.c700,
+            Self::Percentage => SLATE.c800,
+            Self::Ratio => SLATE.c900,
+            Self::Fill => SLATE.c950,
+            Self::Min => BLUE.c800,
+            Self::Max => BLUE.c900,
+        }
+    }
+
+    const fn lighter_color(self) -> Color {
+        match self {
+            Self::Length => STONE.c500,
+            Self::Percentage => STONE.c600,
+            Self::Ratio => STONE.c700,
+            Self::Fill => STONE.c800,
+            Self::Min => SKY.c600,
+            Self::Max => SKY.c700,
+        }
+    }
+}
+```
+
+서로 다른 종류의 [`Constraint`](https://docs.rs/ratatui/0.30.2/ratatui/layout/enum.Constraint.html) 설정이 전체 화면 레이아웃에서 어떻게 상호작용하고 분할 영역에 영향을 미치는지 시각적으로 보여줍니다. 소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/constraints/src/main.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p constraints
+```
+
+![constraints](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/constraints.gif)
+
+```rust
+/// A Ratatui example that demonstrates different types of constraints.
+///
+/// This example runs with the Ratatui library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// release.
+///
+/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+use color_eyre::Result;
+use crossterm::event::{self, KeyCode};
+use ratatui::buffer::Buffer;
+use ratatui::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
+use ratatui::layout::{Layout, Rect};
+use ratatui::style::palette::tailwind;
+use ratatui::style::{Color, Modifier, Style, Stylize};
+use ratatui::text::Line;
+use ratatui::widgets::{
+    Block, Padding, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget,
+    Tabs, Widget,
+};
+use ratatui::{DefaultTerminal, symbols};
+use strum::{Display, EnumIter, FromRepr, IntoEnumIterator};
+
+const SPACER_HEIGHT: u16 = 0;
+const ILLUSTRATION_HEIGHT: u16 = 4;
+const EXAMPLE_HEIGHT: u16 = ILLUSTRATION_HEIGHT + SPACER_HEIGHT;
+
+// priority 2
+const MIN_COLOR: Color = tailwind::BLUE.c900;
+const MAX_COLOR: Color = tailwind::BLUE.c800;
+// priority 3
+const LENGTH_COLOR: Color = tailwind::SLATE.c700;
+const PERCENTAGE_COLOR: Color = tailwind::SLATE.c800;
+const RATIO_COLOR: Color = tailwind::SLATE.c900;
+// priority 4
+const FILL_COLOR: Color = tailwind::SLATE.c950;
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+
+#[derive(Default, Clone, Copy)]
+struct App {
+    selected_tab: SelectedTab,
+    scroll_offset: u16,
+    max_scroll_offset: u16,
+    state: AppState,
+}
+
+/// Tabs for the different examples
+///
+/// The order of the variants is the order in which they are displayed.
+#[derive(Default, Debug, Copy, Clone, Display, FromRepr, EnumIter, PartialEq, Eq)]
+enum SelectedTab {
+    #[default]
+    Min,
+    Max,
+    Length,
+    Percentage,
+    Ratio,
+    Fill,
+}
+
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+enum AppState {
+    #[default]
+    Running,
+    Quit,
+}
+
+impl App {
+    fn run(mut self, terminal: &mut DefaultTerminal) -> Result<()> {
+        self.update_max_scroll_offset();
+        while self.is_running() {
+            terminal.draw(|frame| frame.render_widget(self, frame.area()))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    const fn update_max_scroll_offset(&mut self) {
+        self.max_scroll_offset = (self.selected_tab.get_example_count() - 1) * EXAMPLE_HEIGHT;
+    }
+
+    fn is_running(self) -> bool {
+        self.state == AppState::Running
+    }
+
+    fn handle_events(&mut self) -> Result<()> {
+        if let Some(key) = event::read()?.as_key_press_event() {
+            match key.code {
+                KeyCode::Char('q') | KeyCode::Esc => self.quit(),
+                KeyCode::Char('l') | KeyCode::Right => self.next(),
+                KeyCode::Char('h') | KeyCode::Left => self.previous(),
+                KeyCode::Char('j') | KeyCode::Down => self.down(),
+                KeyCode::Char('k') | KeyCode::Up => self.up(),
+                KeyCode::Char('g') | KeyCode::Home => self.top(),
+                KeyCode::Char('G') | KeyCode::End => self.bottom(),
+                _ => (),
+            }
+        }
+        Ok(())
+    }
+
+    const fn quit(&mut self) {
+        self.state = AppState::Quit;
+    }
+
+    fn next(&mut self) {
+        self.selected_tab = self.selected_tab.next();
+        self.update_max_scroll_offset();
+        self.scroll_offset = 0;
+    }
+
+    fn previous(&mut self) {
+        self.selected_tab = self.selected_tab.previous();
+        self.update_max_scroll_offset();
+        self.scroll_offset = 0;
+    }
+
+    const fn up(&mut self) {
+        self.scroll_offset = self.scroll_offset.saturating_sub(1);
+    }
+
+    fn down(&mut self) {
+        self.scroll_offset = self
+            .scroll_offset
+            .saturating_add(1)
+            .min(self.max_scroll_offset);
+    }
+
+    const fn top(&mut self) {
+        self.scroll_offset = 0;
+    }
+
+    const fn bottom(&mut self) {
+        self.scroll_offset = self.max_scroll_offset;
+    }
+}
+
+impl Widget for App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let [tabs, axis, demo] = area.layout(&Layout::vertical([Length(3), Length(3), Fill(0)]));
+
+        self.render_tabs(tabs, buf);
+        Self::render_axis(axis, buf);
+        self.render_demo(demo, buf);
+    }
+}
+
+impl App {
+    fn render_tabs(self, area: Rect, buf: &mut Buffer) {
+        let titles = SelectedTab::iter().map(SelectedTab::to_tab_title);
+        let block = Block::new()
+            .title("Constraints ".bold())
+            .title(" Use h l or ◄ ► to change tab and j k or ▲ ▼  to scroll");
+        Tabs::new(titles)
+            .block(block)
+            .highlight_style(Modifier::REVERSED)
+            .select(self.selected_tab as usize)
+            .padding("", "")
+            .divider(" ")
+            .render(area, buf);
+    }
+
+    fn render_axis(area: Rect, buf: &mut Buffer) {
+        let width = area.width as usize;
+        // a bar like `<----- 80 px ----->`
+        let width_label = format!("{width} px");
+        let width_bar = format!(
+            "<{width_label:-^width$}>",
+            width = width - width_label.len() / 2
+        );
+        Paragraph::new(width_bar.dark_gray())
+            .centered()
+            .block(Block::new().padding(Padding {
+                left: 0,
+                right: 0,
+                top: 1,
+                bottom: 0,
+            }))
+            .render(area, buf);
+    }
+
+    /// Render the demo content
+    ///
+    /// This function renders the demo content into a separate buffer and then splices the buffer
+    /// into the main buffer. This is done to make it possible to handle scrolling easily.
+    #[expect(clippy::cast_possible_truncation)]
+    fn render_demo(self, area: Rect, buf: &mut Buffer) {
+        // render demo content into a separate buffer so all examples fit we add an extra
+        // area.height to make sure the last example is fully visible even when the scroll offset is
+        // at the max
+        let height = self.selected_tab.get_example_count() * EXAMPLE_HEIGHT;
+        let demo_area = Rect::new(0, 0, area.width, height + area.height);
+        let mut demo_buf = Buffer::empty(demo_area);
+
+        let scrollbar_needed = self.scroll_offset != 0 || height > area.height;
+        let content_area = if scrollbar_needed {
+            Rect {
+                width: demo_area.width - 1,
+                ..demo_area
+            }
+        } else {
+            demo_area
+        };
+        self.selected_tab.render(content_area, &mut demo_buf);
+
+        let visible_content = demo_buf
+            .content
+            .into_iter()
+            .skip((demo_area.width * self.scroll_offset) as usize)
+            .take(area.area() as usize);
+        for (i, cell) in visible_content.enumerate() {
+            let x = i as u16 % area.width;
+            let y = i as u16 / area.width;
+            buf[(area.x + x, area.y + y)] = cell;
+        }
+
+        if scrollbar_needed {
+            let mut state = ScrollbarState::new(self.max_scroll_offset as usize)
+                .position(self.scroll_offset as usize);
+            Scrollbar::new(ScrollbarOrientation::VerticalRight).render(area, buf, &mut state);
+        }
+    }
+}
+
+impl SelectedTab {
+    /// Get the previous tab, if there is no previous tab return the current tab.
+    fn previous(self) -> Self {
+        let current_index: usize = self as usize;
+        let previous_index = current_index.saturating_sub(1);
+        Self::from_repr(previous_index).unwrap_or(self)
+    }
+
+    /// Get the next tab, if there is no next tab return the current tab.
+    fn next(self) -> Self {
+        let current_index = self as usize;
+        let next_index = current_index.saturating_add(1);
+        Self::from_repr(next_index).unwrap_or(self)
+    }
+
+    const fn get_example_count(self) -> u16 {
+        #[expect(clippy::match_same_arms)]
+        match self {
+            Self::Length => 4,
+            Self::Percentage => 5,
+            Self::Ratio => 4,
+            Self::Fill => 2,
+            Self::Min => 5,
+            Self::Max => 5,
+        }
+    }
+
+    fn to_tab_title(value: Self) -> Line<'static> {
+        let text = format!("  {value}  ");
+        let color = match value {
+            Self::Length => LENGTH_COLOR,
+            Self::Percentage => PERCENTAGE_COLOR,
+            Self::Ratio => RATIO_COLOR,
+            Self::Fill => FILL_COLOR,
+            Self::Min => MIN_COLOR,
+            Self::Max => MAX_COLOR,
+        };
+        text.fg(tailwind::SLATE.c200).bg(color).into()
+    }
+}
+
+impl Widget for SelectedTab {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        match self {
+            Self::Length => Self::render_length_example(area, buf),
+            Self::Percentage => Self::render_percentage_example(area, buf),
+            Self::Ratio => Self::render_ratio_example(area, buf),
+            Self::Fill => Self::render_fill_example(area, buf),
+            Self::Min => Self::render_min_example(area, buf),
+            Self::Max => Self::render_max_example(area, buf),
+        }
+    }
+}
+
+impl SelectedTab {
+    fn render_length_example(area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(EXAMPLE_HEIGHT); 4]);
+        let [example1, example2, example3, _] = area.layout(&layout);
+
+        Example::new(&[Length(20), Length(20)]).render(example1, buf);
+        Example::new(&[Length(20), Min(20)]).render(example2, buf);
+        Example::new(&[Length(20), Max(20)]).render(example3, buf);
+    }
+
+    fn render_percentage_example(area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(EXAMPLE_HEIGHT); 6]);
+        let [example1, example2, example3, example4, example5, _] = area.layout(&layout);
+
+        Example::new(&[Percentage(75), Fill(0)]).render(example1, buf);
+        Example::new(&[Percentage(25), Fill(0)]).render(example2, buf);
+        Example::new(&[Percentage(50), Min(20)]).render(example3, buf);
+        Example::new(&[Percentage(0), Max(0)]).render(example4, buf);
+        Example::new(&[Percentage(0), Fill(0)]).render(example5, buf);
+    }
+
+    fn render_ratio_example(area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(EXAMPLE_HEIGHT); 5]);
+        let [example1, example2, example3, example4, _] = area.layout(&layout);
+
+        Example::new(&[Ratio(1, 2); 2]).render(example1, buf);
+        Example::new(&[Ratio(1, 4); 4]).render(example2, buf);
+        Example::new(&[Ratio(1, 2), Ratio(1, 3), Ratio(1, 4)]).render(example3, buf);
+        Example::new(&[Ratio(1, 2), Percentage(25), Length(10)]).render(example4, buf);
+    }
+
+    fn render_fill_example(area: Rect, buf: &mut Buffer) {
+        let [example1, example2, _] = area.layout(&Layout::vertical([Length(EXAMPLE_HEIGHT); 3]));
+
+        Example::new(&[Fill(1), Fill(2), Fill(3)]).render(example1, buf);
+        Example::new(&[Fill(1), Percentage(50), Fill(1)]).render(example2, buf);
+    }
+
+    fn render_min_example(area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(EXAMPLE_HEIGHT); 6]);
+        let [example1, example2, example3, example4, example5, _] = area.layout(&layout);
+
+        Example::new(&[Percentage(100), Min(0)]).render(example1, buf);
+        Example::new(&[Percentage(100), Min(20)]).render(example2, buf);
+        Example::new(&[Percentage(100), Min(40)]).render(example3, buf);
+        Example::new(&[Percentage(100), Min(60)]).render(example4, buf);
+        Example::new(&[Percentage(100), Min(80)]).render(example5, buf);
+    }
+
+    fn render_max_example(area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(EXAMPLE_HEIGHT); 6]);
+        let [example1, example2, example3, example4, example5, _] = area.layout(&layout);
+
+        Example::new(&[Percentage(0), Max(0)]).render(example1, buf);
+        Example::new(&[Percentage(0), Max(20)]).render(example2, buf);
+        Example::new(&[Percentage(0), Max(40)]).render(example3, buf);
+        Example::new(&[Percentage(0), Max(60)]).render(example4, buf);
+        Example::new(&[Percentage(0), Max(80)]).render(example5, buf);
+    }
+}
+
+struct Example {
+    constraints: Vec<Constraint>,
+}
+
+impl Example {
+    fn new(constraints: &[Constraint]) -> Self {
+        Self {
+            constraints: constraints.into(),
+        }
+    }
+}
+
+impl Widget for Example {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let vertical = Layout::vertical([Length(ILLUSTRATION_HEIGHT), Length(SPACER_HEIGHT)]);
+        let horizontal = Layout::horizontal(&self.constraints);
+        let [area, _] = area.layout(&vertical);
+        let blocks = area.layout_vec(&horizontal);
+
+        for (block, constraint) in blocks.iter().zip(&self.constraints) {
+            Self::illustration(*constraint, block.width).render(*block, buf);
+        }
+    }
+}
+
+impl Example {
+    fn illustration(constraint: Constraint, width: u16) -> impl Widget {
+        let color = match constraint {
+            Constraint::Length(_) => LENGTH_COLOR,
+            Constraint::Percentage(_) => PERCENTAGE_COLOR,
+            Constraint::Ratio(_, _) => RATIO_COLOR,
+            Constraint::Fill(_) => FILL_COLOR,
+            Constraint::Min(_) => MIN_COLOR,
+            Constraint::Max(_) => MAX_COLOR,
+        };
+        let fg = Color::White;
+        let title = format!("{constraint}");
+        let content = format!("{width} px");
+        let text = format!("{title}\n{content}");
+        let block = Block::bordered()
+            .border_set(symbols::border::QUADRANT_OUTSIDE)
+            .border_style(Style::reset().fg(color).reversed())
+            .style(Style::default().fg(fg).bg(color));
+        Paragraph::new(text).centered().block(block)
+    }
+}
+```
+
+[`flex`](https://docs.rs/ratatui/0.30.2/ratatui/layout/enum.Flex.html) 레이아웃의 다양한 정렬 및 배치 방식을 보여주는 예제입니다. 전체 소스 코드는 [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/flex/src/main.rs)에서 확인할 수 있습니다.
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p flex
+```
+
+![flex](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/flex.gif)
+
+```rust
+/// A Ratatui example that demonstrates different types of flex layouts.
+///
+/// You can also change the spacing between the constraints, and toggle between different types
+/// of flex layouts.
+///
+/// This example runs with the Ratatui library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// release.
+///
+/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+use std::num::NonZeroUsize;
+use std::sync::LazyLock;
+
+use color_eyre::Result;
+use crossterm::event::{self, KeyCode};
+use ratatui::DefaultTerminal;
+use ratatui::buffer::Buffer;
+use ratatui::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
+use ratatui::layout::{Alignment, Flex, Layout, Rect};
+use ratatui::style::palette::tailwind;
+use ratatui::style::{Color, Modifier, Style, Stylize};
+use ratatui::symbols::{self, line};
+use ratatui::text::{Line, Text};
+use ratatui::widgets::{
+    Block, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Tabs, Widget,
+};
+use strum::{Display, EnumIter, FromRepr, IntoEnumIterator};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| App::new().run(terminal))
+}
+
+static THEME: LazyLock<Theme> = LazyLock::new(Theme::new);
+
+const EXAMPLE_DATA: &[(&str, &[Constraint])] = &[
+    (
+        "Min(u16) takes any excess space always",
+        &[Length(10), Min(10), Max(10), Percentage(10), Ratio(1, 10)],
+    ),
+    (
+        "Fill(u16) takes any excess space always",
+        &[Length(20), Percentage(20), Ratio(1, 5), Fill(1)],
+    ),
+    (
+        "Here's all constraints in one line",
+        &[
+            Length(10),
+            Min(10),
+            Max(10),
+            Percentage(10),
+            Ratio(1, 10),
+            Fill(1),
+        ],
+    ),
+    ("", &[Max(50), Min(50)]),
+    ("", &[Max(20), Length(10)]),
+    (
+        "Min grows always but also allows Fill to grow",
+        &[Percentage(50), Fill(1), Fill(2), Min(50)],
+    ),
+    (
+        "In `Legacy`, the last constraint of lowest priority takes excess space",
+        &[Length(20), Length(20), Percentage(20)],
+    ),
+    ("", &[Length(20), Percentage(20), Length(20)]),
+    (
+        "A lowest priority constraint will be broken before a high priority constraint",
+        &[Ratio(1, 4), Percentage(20)],
+    ),
+    (
+        "`Length` is higher priority than `Percentage`",
+        &[Percentage(20), Length(10)],
+    ),
+    (
+        "`Min/Max` is higher priority than `Length`",
+        &[Length(10), Max(20)],
+    ),
+    ("", &[Length(100), Min(20)]),
+    (
+        "`Length` is higher priority than `Min/Max`",
+        &[Max(20), Length(10)],
+    ),
+    ("", &[Min(20), Length(90)]),
+    (
+        "Fill is the lowest priority and will fill any excess space",
+        &[Fill(1), Ratio(1, 4)],
+    ),
+    (
+        "Fill can be used to scale proportionally with other Fill blocks",
+        &[Fill(1), Percentage(20), Fill(2)],
+    ),
+    ("", &[Ratio(1, 3), Percentage(20), Ratio(2, 3)]),
+    (
+        "Legacy will stretch the last lowest priority constraint\nStretch will only stretch equal weighted constraints",
+        &[Length(20), Length(15)],
+    ),
+    ("", &[Percentage(20), Length(15)]),
+    (
+        "`Fill(u16)` fills up excess space, but is lower priority to spacers.\ni.e. Fill will only have widths in Flex::Stretch and Flex::Legacy",
+        &[Fill(1), Fill(1)],
+    ),
+    ("", &[Length(20), Length(20)]),
+    (
+        "When not using `Flex::Stretch` or `Flex::Legacy`,\n`Min(u16)` and `Max(u16)` collapse to their lowest values",
+        &[Min(20), Max(20)],
+    ),
+    ("", &[Max(20)]),
+    ("", &[Min(20), Max(20), Length(20), Length(20)]),
+    ("", &[Fill(0), Fill(0)]),
+    (
+        "`Fill(1)` can be to scale with respect to other `Fill(2)`",
+        &[Fill(1), Fill(2)],
+    ),
+    ("", &[Fill(1), Min(10), Max(10), Fill(2)]),
+    (
+        "`Fill(0)` collapses if there are other non-zero `Fill(_)`\nconstraints. e.g. `[Fill(0), Fill(0), Fill(1)]`:",
+        &[Fill(0), Fill(0), Fill(1)],
+    ),
+];
+
+#[derive(Default, Clone, Copy)]
+struct App {
+    selected_tab: SelectedTab,
+    scroll_offset: u16,
+    spacing: u16,
+    state: AppState,
+}
+
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+enum AppState {
+    #[default]
+    Running,
+    Quit,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Example {
+    constraints: Vec<Constraint>,
+    description: String,
+    flex: Flex,
+    spacing: u16,
+}
+
+/// Tabs for the different layouts
+///
+/// Note: the order of the variants will determine the order of the tabs this uses several derive
+/// macros from the `strum` crate to make it easier to iterate over the variants.
+/// (`FromRepr`,`Display`,`EnumIter`).
+#[derive(Default, Debug, Copy, Clone, PartialEq, Eq, FromRepr, Display, EnumIter)]
+enum SelectedTab {
+    #[default]
+    Legacy,
+    Start,
+    Center,
+    End,
+    SpaceAround,
+    SpaceEvenly,
+    SpaceBetween,
+}
+
+impl App {
+    fn new() -> Self {
+        Self {
+            selected_tab: SelectedTab::default(),
+            scroll_offset: 0,
+            spacing: 0,
+            state: AppState::default(),
+        }
+    }
+    fn run(mut self, terminal: &mut DefaultTerminal) -> Result<()> {
+        // increase the layout cache to account for the number of layout events. This ensures that
+        // layout is not generally reprocessed on every frame (which would lead to possible janky
+        // results when there are more than one possible solution to the requested layout). This
+        // assumes the user changes spacing about a 100 times or so.
+        let cache_size = EXAMPLE_DATA.len() * SelectedTab::iter().len() * 100;
+        Layout::init_cache(NonZeroUsize::new(cache_size).unwrap());
+
+        while self.is_running() {
+            terminal.draw(|frame| frame.render_widget(self, frame.area()))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    fn is_running(self) -> bool {
+        self.state == AppState::Running
+    }
+
+    fn handle_events(&mut self) -> Result<()> {
+        if let Some(key) = event::read()?.as_key_press_event() {
+            match key.code {
+                KeyCode::Char('q') | KeyCode::Esc => self.quit(),
+                KeyCode::Char('l') | KeyCode::Right => self.next(),
+                KeyCode::Char('h') | KeyCode::Left => self.previous(),
+                KeyCode::Char('j') | KeyCode::Down => self.down(),
+                KeyCode::Char('k') | KeyCode::Up => self.up(),
+                KeyCode::Char('g') | KeyCode::Home => self.top(),
+                KeyCode::Char('G') | KeyCode::End => self.bottom(),
+                KeyCode::Char('+') => self.increment_spacing(),
+                KeyCode::Char('-') => self.decrement_spacing(),
+                _ => (),
+            }
+        }
+        Ok(())
+    }
+
+    fn next(&mut self) {
+        self.selected_tab = self.selected_tab.next();
+    }
+
+    fn previous(&mut self) {
+        self.selected_tab = self.selected_tab.previous();
+    }
+
+    const fn up(&mut self) {
+        self.scroll_offset = self.scroll_offset.saturating_sub(1);
+    }
+
+    fn down(&mut self) {
+        self.scroll_offset = self
+            .scroll_offset
+            .saturating_add(1)
+            .min(max_scroll_offset());
+    }
+
+    const fn top(&mut self) {
+        self.scroll_offset = 0;
+    }
+
+    fn bottom(&mut self) {
+        self.scroll_offset = max_scroll_offset();
+    }
+
+    const fn increment_spacing(&mut self) {
+        self.spacing = self.spacing.saturating_add(1);
+    }
+
+    const fn decrement_spacing(&mut self) {
+        self.spacing = self.spacing.saturating_sub(1);
+    }
+
+    const fn quit(&mut self) {
+        self.state = AppState::Quit;
+    }
+}
+
+// when scrolling, make sure we don't scroll past the last example
+fn max_scroll_offset() -> u16 {
+    example_height()
+        - EXAMPLE_DATA
+            .last()
+            .map_or(0, |(desc, _)| get_description_height(desc) + 4)
+}
+
+/// The height of all examples combined
+///
+/// Each may or may not have a title so we need to account for that.
+fn example_height() -> u16 {
+    EXAMPLE_DATA
+        .iter()
+        .map(|(desc, _)| get_description_height(desc) + 4)
+        .sum()
+}
+
+impl Widget for App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(3), Length(1), Fill(0)]);
+        let [tabs, axis, demo] = area.layout(&layout);
+        self.tabs().render(tabs, buf);
+        let scroll_needed = self.render_demo(demo, buf);
+        let axis_width = if scroll_needed {
+            axis.width.saturating_sub(1)
+        } else {
+            axis.width
+        };
+        Self::axis(axis_width, self.spacing).render(axis, buf);
+    }
+}
+
+impl App {
+    fn tabs(self) -> impl Widget {
+        let tab_titles = SelectedTab::iter().map(|tab| SelectedTab::to_tab_title(tab, *THEME));
+        let block = Block::new()
+            .title("Flex Layouts ".bold())
+            .title(" Use ◄ ► to change tab, ▲ ▼  to scroll, - + to change spacing ");
+        Tabs::new(tab_titles)
+            .block(block)
+            .highlight_style(Modifier::REVERSED)
+            .select(self.selected_tab as usize)
+            .divider(" ")
+            .padding("", "")
+    }
+
+    /// a bar like `<----- 80 px (gap: 2 px)? ----->`
+    fn axis(width: u16, spacing: u16) -> impl Widget {
+        let width = width as usize;
+        // only show gap when spacing is not zero
+        let label = if spacing != 0 {
+            format!("{width} px (gap: {spacing} px)")
+        } else {
+            format!("{width} px")
+        };
+        let bar_width = width.saturating_sub(2); // we want to `<` and `>` at the ends
+        let width_bar = format!("<{label:-^bar_width$}>");
+        Paragraph::new(width_bar.dark_gray()).centered()
+    }
+
+    /// Render the demo content
+    ///
+    /// This function renders the demo content into a separate buffer and then splices the buffer
+    /// into the main buffer. This is done to make it possible to handle scrolling easily.
+    ///
+    /// Returns bool indicating whether scroll was needed
+    #[expect(clippy::cast_possible_truncation)]
+    fn render_demo(self, area: Rect, buf: &mut Buffer) -> bool {
+        // render demo content into a separate buffer so all examples fit we add an extra
+        // area.height to make sure the last example is fully visible even when the scroll offset is
+        // at the max
+        let height = example_height();
+        let demo_area = Rect::new(0, 0, area.width, height);
+        let mut demo_buf = Buffer::empty(demo_area);
+
+        let scrollbar_needed = self.scroll_offset != 0 || height > area.height;
+        let content_area = if scrollbar_needed {
+            Rect {
+                width: demo_area.width - 1,
+                ..demo_area
+            }
+        } else {
+            demo_area
+        };
+
+        let mut spacing = self.spacing;
+        self.selected_tab
+            .render(content_area, &mut demo_buf, &mut spacing);
+
+        let visible_content = demo_buf
+            .content
+            .into_iter()
+            .skip((area.width * self.scroll_offset) as usize)
+            .take(area.area() as usize);
+        for (i, cell) in visible_content.enumerate() {
+            let x = i as u16 % area.width;
+            let y = i as u16 / area.width;
+            buf[(area.x + x, area.y + y)] = cell;
+        }
+
+        if scrollbar_needed {
+            let area = area.intersection(buf.area);
+            let mut state = ScrollbarState::new(max_scroll_offset() as usize)
+                .position(self.scroll_offset as usize);
+            Scrollbar::new(ScrollbarOrientation::VerticalRight).render(area, buf, &mut state);
+        }
+        scrollbar_needed
+    }
+}
+
+impl SelectedTab {
+    /// Get the previous tab, if there is no previous tab return the current tab.
+    fn previous(self) -> Self {
+        let current_index: usize = self as usize;
+        let previous_index = current_index.saturating_sub(1);
+        Self::from_repr(previous_index).unwrap_or(self)
+    }
+
+    /// Get the next tab, if there is no next tab return the current tab.
+    fn next(self) -> Self {
+        let current_index = self as usize;
+        let next_index = current_index.saturating_add(1);
+        Self::from_repr(next_index).unwrap_or(self)
+    }
+
+    /// Convert a `SelectedTab` into a `Line` to display it by the `Tabs` widget.
+    fn to_tab_title(value: Self, theme: Theme) -> Line<'static> {
+        let text = value.to_string();
+        let color = match value {
+            Self::Legacy => theme.legacy_tab,
+            Self::Start => theme.start_tab,
+            Self::Center => theme.center_tab,
+            Self::End => theme.end_tab,
+            Self::SpaceEvenly => theme.space_evenly_tab,
+            Self::SpaceBetween => theme.space_between_tab,
+            Self::SpaceAround => theme.space_around_tab,
+        };
+        format!(" {text} ").fg(color).bg(Color::Black).into()
+    }
+}
+
+impl StatefulWidget for SelectedTab {
+    type State = u16;
+    fn render(self, area: Rect, buf: &mut Buffer, spacing: &mut Self::State) {
+        let spacing = *spacing;
+        match self {
+            Self::Legacy => Self::render_examples(area, buf, Flex::Legacy, spacing),
+            Self::Start => Self::render_examples(area, buf, Flex::Start, spacing),
+            Self::Center => Self::render_examples(area, buf, Flex::Center, spacing),
+            Self::End => Self::render_examples(area, buf, Flex::End, spacing),
+            Self::SpaceEvenly => {
+                Self::render_examples(area, buf, Flex::SpaceEvenly, spacing);
+            }
+            Self::SpaceBetween => {
+                Self::render_examples(area, buf, Flex::SpaceBetween, spacing);
+            }
+            Self::SpaceAround => {
+                Self::render_examples(area, buf, Flex::SpaceAround, spacing);
+            }
+        }
+    }
+}
+
+impl SelectedTab {
+    fn render_examples(area: Rect, buf: &mut Buffer, flex: Flex, spacing: u16) {
+        let heights = EXAMPLE_DATA
+            .iter()
+            .map(|(desc, _)| get_description_height(desc) + 4);
+        let areas = Layout::vertical(heights).flex(Flex::Start).split(area);
+        for (area, (description, constraints)) in areas.iter().zip(EXAMPLE_DATA.iter()) {
+            Example::new(constraints, description, flex, spacing).render(*area, buf);
+        }
+    }
+}
+
+impl Example {
+    fn new(constraints: &[Constraint], description: &str, flex: Flex, spacing: u16) -> Self {
+        Self {
+            constraints: constraints.into(),
+            description: description.into(),
+            flex,
+            spacing,
+        }
+    }
+}
+
+impl Widget for Example {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let title_height = get_description_height(&self.description);
+        let layout = Layout::vertical([Length(title_height), Fill(0)]);
+        let [title, illustrations] = area.layout(&layout);
+
+        let (blocks, spacers) = Layout::horizontal(&self.constraints)
+            .flex(self.flex)
+            .spacing(self.spacing)
+            .split_with_spacers(illustrations);
+
+        if !self.description.is_empty() {
+            Paragraph::new(
+                self.description
+                    .split('\n')
+                    .map(|s| format!("// {s}").italic().fg(THEME.description_fg))
+                    .map(Line::from)
+                    .collect::<Vec<Line>>(),
+            )
+            .render(title, buf);
+        }
+
+        for (block, constraint) in blocks.iter().zip(&self.constraints) {
+            Self::illustration(*constraint, block.width, *THEME).render(*block, buf);
+        }
+
+        for spacer in spacers.iter() {
+            Self::render_spacer(*spacer, buf);
+        }
+    }
+}
+
+impl Example {
+    fn render_spacer(spacer: Rect, buf: &mut Buffer) {
+        if spacer.width > 1 {
+            let corners_only = symbols::border::Set {
+                top_left: line::NORMAL.top_left,
+                top_right: line::NORMAL.top_right,
+                bottom_left: line::NORMAL.bottom_left,
+                bottom_right: line::NORMAL.bottom_right,
+                vertical_left: " ",
+                vertical_right: " ",
+                horizontal_top: " ",
+                horizontal_bottom: " ",
+            };
+            Block::bordered()
+                .border_set(corners_only)
+                .border_style(Style::reset().dark_gray())
+                .render(spacer, buf);
+        } else {
+            Paragraph::new(Text::from(vec![
+                Line::from(""),
+                Line::from("│"),
+                Line::from("│"),
+                Line::from(""),
+            ]))
+            .style(Style::reset().dark_gray())
+            .render(spacer, buf);
+        }
+        let width = spacer.width;
+        let label = if width > 4 {
+            format!("{width} px")
+        } else if width > 2 {
+            format!("{width}")
+        } else {
+            String::new()
+        };
+        let text = Text::from(vec![
+            Line::raw(""),
+            Line::raw(""),
+            Line::styled(label, Style::reset().dark_gray()),
+        ]);
+        Paragraph::new(text)
+            .style(Style::reset().dark_gray())
+            .alignment(Alignment::Center)
+            .render(spacer, buf);
+    }
+
+    fn illustration(constraint: Constraint, width: u16, theme: Theme) -> impl Widget {
+        let main_color = color_for_constraint(constraint, theme);
+        let fg_color = Color::White;
+        let title = format!("{constraint}");
+        let content = format!("{width} px");
+        let text = format!("{title}\n{content}");
+        let block = Block::bordered()
+            .border_set(symbols::border::QUADRANT_OUTSIDE)
+            .border_style(Style::reset().fg(main_color).reversed())
+            .style(Style::default().fg(fg_color).bg(main_color));
+        Paragraph::new(text).centered().block(block)
+    }
+}
+const fn color_for_constraint(constraint: Constraint, theme: Theme) -> Color {
+    match constraint {
+        Constraint::Min(_) => theme.min_bg,
+        Constraint::Max(_) => theme.max_bg,
+        Constraint::Length(_) => theme.length_bg,
+        Constraint::Percentage(_) => theme.percentage_bg,
+        Constraint::Ratio(_, _) => theme.ratio_bg,
+        Constraint::Fill(_) => theme.fill_bg,
+    }
+}
+
+#[expect(clippy::cast_possible_truncation)]
+fn get_description_height(s: &str) -> u16 {
+    if s.is_empty() {
+        0
+    } else {
+        s.split('\n').count() as u16
+    }
+}
+
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+struct Theme {
+    min_bg: Color,
+    max_bg: Color,
+    length_bg: Color,
+    percentage_bg: Color,
+    ratio_bg: Color,
+    fill_bg: Color,
+    legacy_tab: Color,
+    start_tab: Color,
+    center_tab: Color,
+    end_tab: Color,
+    space_evenly_tab: Color,
+    space_between_tab: Color,
+    space_around_tab: Color,
+    description_fg: Color,
+}
+
+impl Theme {
+    pub fn new() -> Self {
+        use tailwind::{BLUE, INDIGO, ORANGE, SKY, SLATE};
+
+        let is_true_color = Self::is_true_color_supported();
+        let color = |true_color, ansi_color| {
+            if is_true_color {
+                true_color
+            } else {
+                ansi_color
+            }
+        };
+
+        Self {
+            min_bg: color(BLUE.c900, Color::Indexed(24)),
+            max_bg: color(BLUE.c800, Color::Indexed(25)),
+            length_bg: color(SLATE.c700, Color::Indexed(67)),
+            percentage_bg: color(SLATE.c800, Color::Indexed(18)),
+            ratio_bg: color(SLATE.c900, Color::Indexed(17)),
+            fill_bg: color(SLATE.c950, Color::Indexed(16)),
+            legacy_tab: color(ORANGE.c400, Color::Indexed(173)),
+            start_tab: color(SKY.c400, Color::Indexed(74)),
+            center_tab: color(SKY.c300, Color::Indexed(116)),
+            end_tab: color(SKY.c200, Color::Indexed(152)),
+            space_evenly_tab: color(INDIGO.c400, Color::Indexed(104)),
+            space_between_tab: color(INDIGO.c300, Color::Indexed(146)),
+            space_around_tab: color(INDIGO.c500, Color::Indexed(68)),
+            description_fg: color(SLATE.c400, Color::Indexed(109)),
+        }
+    }
+
+    // Checks whether truecolor (24-bit color) is supported in the current terminal.
+    //
+    // Terminals known *not* to support truecolor:
+    // - Apple Terminal.app: all versions before 2.15 (build 465)
+    //
+    // Environment variables used:
+    // - "TERM_PROGRAM": identifies the terminal application in use
+    // - "TERM_PROGRAM_VERSION": version number of that terminal application
+    fn is_true_color_supported() -> bool {
+        let term = std::env::var("TERM_PROGRAM").unwrap_or_default();
+        if term == "Apple_Terminal" {
+            let term_v = std::env::var("TERM_PROGRAM_VERSION")
+                .unwrap_or_default()
+                .parse()
+                .unwrap_or(0);
+            if term_v < 465 {
+                return false;
+            }
+        }
+        true
+    }
+}
+```
+
+제약 조건 탐색기(Constraint Explorer)는 여러 레이아웃 제약 조건이 서로 어떻게 상호작용하는지 직접 실험하며 살펴볼 수 있는 유용한 도구입니다. 전체 소스 코드는 [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/constraint-explorer/src/main.rs)에서 확인할 수 있습니다.
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p constraint-explorer
+```
+
+![constraint-explorer](images/constraint-explorer.gif)
+
+```rust
+use std::cmp::Ordering;
+
+/// A Ratatui example that demonstrates how different layout constraints work.
+///
+/// It also supports swapping constraints, adding and removing blocks, and changing the spacing
+/// between blocks.
+///
+/// This example runs with the Ratatui library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// release.
+///
+/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+use color_eyre::Result;
+use crossterm::event::{self, KeyCode};
+use itertools::Itertools;
+use ratatui::DefaultTerminal;
+use ratatui::buffer::Buffer;
+use ratatui::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
+use ratatui::layout::{Flex, Layout, Rect};
+use ratatui::style::palette::tailwind::{BLUE, SKY, SLATE, STONE};
+use ratatui::style::{Color, Style, Stylize};
+use ratatui::symbols::{self, line};
+use ratatui::text::{Line, Span, Text};
+use ratatui::widgets::{Block, Paragraph, Widget, Wrap};
+use strum::{Display, EnumIter, FromRepr};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+
+#[derive(Default)]
+struct App {
+    mode: AppMode,
+    spacing: i16,
+    constraints: Vec<Constraint>,
+    selected_index: usize,
+    value: u16,
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+enum AppMode {
+    #[default]
+    Running,
+    Quit,
+}
+
+/// A variant of [`Constraint`] that can be rendered as a tab.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, EnumIter, FromRepr, Display)]
+enum ConstraintName {
+    #[default]
+    Length,
+    Percentage,
+    Ratio,
+    Min,
+    Max,
+    Fill,
+}
+
+/// A widget that renders a [`Constraint`] as a block. E.g.:
+/// ```plain
+/// ┌──────────────┐
+/// │  Length(16)  │
+/// │     16px     │
+/// └──────────────┘
+/// ```
+struct ConstraintBlock {
+    constraint: Constraint,
+    legend: bool,
+    selected: bool,
+}
+
+/// A widget that renders a spacer with a label indicating the width of the spacer. E.g.:
+///
+/// ```plain
+/// ┌      ┐
+///   8 px
+/// └      ┘
+/// ```
+struct SpacerBlock;
+
+// App behaviour
+impl App {
+    fn run(mut self, terminal: &mut DefaultTerminal) -> Result<()> {
+        self.insert_test_defaults();
+
+        while self.is_running() {
+            terminal.draw(|frame| frame.render_widget(&self, frame.area()))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    // TODO remove these - these are just for testing
+    fn insert_test_defaults(&mut self) {
+        self.constraints = vec![
+            Constraint::Length(20),
+        ];
+        self.value = 20;
+    }
+
+    fn is_running(&self) -> bool {
+        self.mode == AppMode::Running
+    }
+
+    fn handle_events(&mut self) -> Result<()> {
+        if let Some(key) = event::read()?.as_key_press_event() {
+            match key.code {
+                KeyCode::Char('q') | KeyCode::Esc => self.exit(),
+                KeyCode::Char('1') => self.swap_constraint(ConstraintName::Min),
+                KeyCode::Char('2') => self.swap_constraint(ConstraintName::Max),
+                KeyCode::Char('3') => self.swap_constraint(ConstraintName::Length),
+                KeyCode::Char('4') => self.swap_constraint(ConstraintName::Percentage),
+                KeyCode::Char('5') => self.swap_constraint(ConstraintName::Ratio),
+                KeyCode::Char('6') => self.swap_constraint(ConstraintName::Fill),
+                KeyCode::Char('+') => self.increment_spacing(),
+                KeyCode::Char('-') => self.decrement_spacing(),
+                KeyCode::Char('x') => self.delete_block(),
+                KeyCode::Char('a') => self.insert_block(),
+                KeyCode::Char('k') | KeyCode::Up => self.increment_value(),
+                KeyCode::Char('j') | KeyCode::Down => self.decrement_value(),
+                KeyCode::Char('h') | KeyCode::Left => self.prev_block(),
+                KeyCode::Char('l') | KeyCode::Right => self.next_block(),
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
+    fn increment_value(&mut self) {
+        let Some(constraint) = self.constraints.get_mut(self.selected_index) else {
+            return;
+        };
+        match constraint {
+            Constraint::Length(v)
+            | Constraint::Min(v)
+            | Constraint::Max(v)
+            | Constraint::Fill(v)
+            | Constraint::Percentage(v) => *v = v.saturating_add(1),
+            Constraint::Ratio(_n, d) => *d = d.saturating_add(1),
+        }
+    }
+
+    fn decrement_value(&mut self) {
+        let Some(constraint) = self.constraints.get_mut(self.selected_index) else {
+            return;
+        };
+        match constraint {
+            Constraint::Length(v)
+            | Constraint::Min(v)
+            | Constraint::Max(v)
+            | Constraint::Fill(v)
+            | Constraint::Percentage(v) => *v = v.saturating_sub(1),
+            Constraint::Ratio(_n, d) => *d = d.saturating_sub(1),
+        }
+    }
+
+    /// select the next block with wrap around
+    const fn next_block(&mut self) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        let len = self.constraints.len();
+        self.selected_index = (self.selected_index + 1) % len;
+    }
+
+    /// select the previous block with wrap around
+    const fn prev_block(&mut self) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        let len = self.constraints.len();
+        self.selected_index = (self.selected_index + self.constraints.len() - 1) % len;
+    }
+
+    /// delete the selected block
+    fn delete_block(&mut self) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        self.constraints.remove(self.selected_index);
+        self.selected_index = self.selected_index.saturating_sub(1);
+    }
+
+    /// insert a block after the selected block
+    fn insert_block(&mut self) {
+        let index = self
+            .selected_index
+            .saturating_add(1)
+            .min(self.constraints.len());
+        let constraint = Constraint::Length(self.value);
+        self.constraints.insert(index, constraint);
+        self.selected_index = index;
+    }
+
+    const fn increment_spacing(&mut self) {
+        self.spacing = self.spacing.saturating_add(1);
+    }
+
+    const fn decrement_spacing(&mut self) {
+        self.spacing = self.spacing.saturating_sub(1);
+    }
+
+    const fn exit(&mut self) {
+        self.mode = AppMode::Quit;
+    }
+
+    fn swap_constraint(&mut self, name: ConstraintName) {
+        if self.constraints.is_empty() {
+            return;
+        }
+        let constraint = match name {
+            ConstraintName::Length => Length(self.value),
+            ConstraintName::Percentage => Percentage(self.value),
+            ConstraintName::Min => Min(self.value),
+            ConstraintName::Max => Max(self.value),
+            ConstraintName::Fill => Fill(self.value),
+            ConstraintName::Ratio => Ratio(1, u32::from(self.value) / 4), // for balance
+        };
+        self.constraints[self.selected_index] = constraint;
+    }
+}
+
+impl From<Constraint> for ConstraintName {
+    fn from(constraint: Constraint) -> Self {
+        match constraint {
+            Length(_) => Self::Length,
+            Percentage(_) => Self::Percentage,
+            Ratio(_, _) => Self::Ratio,
+            Min(_) => Self::Min,
+            Max(_) => Self::Max,
+            Fill(_) => Self::Fill,
+        }
+    }
+}
+
+impl Widget for &App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let [
+            header_area,
+            instructions_area,
+            swap_legend_area,
+            _,
+            blocks_area,
+        ] = area.layout(&Layout::vertical([
+            Length(2), // header
+            Length(2), // instructions
+            Length(1), // swap key legend
+            Length(1), // gap
+            Fill(1),   // blocks
+        ]));
+
+        App::header().render(header_area, buf);
+        App::instructions().render(instructions_area, buf);
+        App::swap_legend().render(swap_legend_area, buf);
+        self.render_layout_blocks(blocks_area, buf);
+    }
+}
+
+// App rendering
+impl App {
+    const HEADER_COLOR: Color = SLATE.c200;
+    const TEXT_COLOR: Color = SLATE.c400;
+    const AXIS_COLOR: Color = SLATE.c500;
+
+    fn header() -> impl Widget {
+        let text = "Constraint Explorer";
+        text.bold().fg(Self::HEADER_COLOR).into_centered_line()
+    }
+
+    fn instructions() -> impl Widget {
+        let text = "◄ ►: select, ▲ ▼: edit, 1-6: swap, a: add, x: delete, q: quit, +/-: spacing";
+        Paragraph::new(text)
+            .fg(Self::TEXT_COLOR)
+            .centered()
+            .wrap(Wrap { trim: false })
+    }
+
+    fn swap_legend() -> impl Widget {
+        #[expect(unstable_name_collisions)]
+        Paragraph::new(
+            Line::from(
+                [
+                    ConstraintName::Min,
+                    ConstraintName::Max,
+                    ConstraintName::Length,
+                    ConstraintName::Percentage,
+                    ConstraintName::Ratio,
+                    ConstraintName::Fill,
+                ]
+                .iter()
+                .enumerate()
+                .map(|(i, name)| {
+                    format!("  {i}: {name}  ", i = i + 1)
+                        .fg(SLATE.c200)
+                        .bg(name.color())
+                })
+                .intersperse(Span::from(" "))
+                .collect_vec(),
+            )
+            .centered(),
+        )
+        .wrap(Wrap { trim: false })
+    }
+
+    /// A bar like `<----- 80 px (gap: 2 px) ----->`
+    ///
+    /// Only shows the gap when spacing is not zero
+    fn axis(&self, width: u16) -> impl Widget {
+        let label = match self.spacing.cmp(&0) {
+            Ordering::Greater => format!("{width} px (gap: {} px)", self.spacing),
+            Ordering::Less => {
+                format!("{width} px (overlap: {} px)", self.spacing.unsigned_abs())
+            }
+            Ordering::Equal => format!("{width} px"),
+        };
+        let bar_width = width.saturating_sub(2) as usize; // we want to `<` and `>` at the ends
+        let width_bar = format!("<{label:-^bar_width$}>");
+        Paragraph::new(width_bar).fg(Self::AXIS_COLOR).centered()
+    }
+
+    fn render_layout_blocks(&self, area: Rect, buf: &mut Buffer) {
+        let main_layout = Layout::vertical([Length(3), Fill(1)]).spacing(1);
+        let [user_constraints, area] = area.layout(&main_layout);
+
+        self.render_user_constraints_legend(user_constraints, buf);
+
+        let [
+            start,
+            center,
+            end,
+            space_between,
+            space_around,
+            space_evenly,
+        ] = area.layout(&Layout::vertical([Length(7); 6]));
+
+        self.render_layout_block(Flex::Start, start, buf);
+        self.render_layout_block(Flex::Center, center, buf);
+        self.render_layout_block(Flex::End, end, buf);
+        self.render_layout_block(Flex::SpaceBetween, space_between, buf);
+        self.render_layout_block(Flex::SpaceAround, space_around, buf);
+        self.render_layout_block(Flex::SpaceEvenly, space_evenly, buf);
+    }
+
+    fn render_user_constraints_legend(&self, area: Rect, buf: &mut Buffer) {
+        let constraints = self.constraints.iter().map(|_| Constraint::Fill(1));
+        let blocks = Layout::horizontal(constraints).split(area);
+
+        for (i, (area, constraint)) in blocks.iter().zip(self.constraints.iter()).enumerate() {
+            let selected = self.selected_index == i;
+            ConstraintBlock::new(*constraint, selected, true).render(*area, buf);
+        }
+    }
+
+    fn render_layout_block(&self, flex: Flex, area: Rect, buf: &mut Buffer) {
+        let layout = Layout::vertical([Length(1), Max(1), Length(4)]);
+        let [label_area, axis_area, blocks_area] = area.layout(&layout);
+
+        if label_area.height > 0 {
+            format!("Flex::{flex:?}").bold().render(label_area, buf);
+        }
+
+        self.axis(area.width).render(axis_area, buf);
+
+        let (blocks, spacers) = Layout::horizontal(&self.constraints)
+            .flex(flex)
+            .spacing(self.spacing)
+            .split_with_spacers(blocks_area);
+
+        for (i, (area, constraint)) in blocks.iter().zip(self.constraints.iter()).enumerate() {
+            let selected = self.selected_index == i;
+            ConstraintBlock::new(*constraint, selected, false).render(*area, buf);
+        }
+
+        for area in spacers.iter() {
+            SpacerBlock.render(*area, buf);
+        }
+    }
+}
+
+impl Widget for ConstraintBlock {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        match area.height {
+            1 => self.render_1px(area, buf),
+            2 => self.render_2px(area, buf),
+            _ => self.render_4px(area, buf),
+        }
+    }
+}
+
+impl ConstraintBlock {
+    const TEXT_COLOR: Color = SLATE.c200;
+
+    const fn new(constraint: Constraint, selected: bool, legend: bool) -> Self {
+        Self {
+            constraint,
+            legend,
+            selected,
+        }
+    }
+
+    fn label(&self, width: u16) -> String {
+        let long_width = format!("{width} px");
+        let short_width = format!("{width}");
+        // border takes up 2 columns
+        let available_space = width.saturating_sub(2) as usize;
+        let width_label = if long_width.len() < available_space {
+            long_width
+        } else if short_width.len() < available_space {
+            short_width
+        } else {
+            String::new()
+        };
+        format!("{}\n{}", self.constraint, width_label)
+    }
+
+    fn render_1px(&self, area: Rect, buf: &mut Buffer) {
+        let lighter_color = ConstraintName::from(self.constraint).lighter_color();
+        let main_color = ConstraintName::from(self.constraint).color();
+        let selected_color = if self.selected {
+            lighter_color
+        } else {
+            main_color
+        };
+        Block::new()
+            .fg(Self::TEXT_COLOR)
+            .bg(selected_color)
+            .render(area, buf);
+    }
+
+    fn render_2px(&self, area: Rect, buf: &mut Buffer) {
+        let lighter_color = ConstraintName::from(self.constraint).lighter_color();
+        let main_color = ConstraintName::from(self.constraint).color();
+        let selected_color = if self.selected {
+            lighter_color
+        } else {
+            main_color
+        };
+        Block::bordered()
+            .border_set(symbols::border::QUADRANT_OUTSIDE)
+            .border_style(Style::reset().fg(selected_color).reversed())
+            .render(area, buf);
+    }
+
+    fn render_4px(&self, area: Rect, buf: &mut Buffer) {
+        let lighter_color = ConstraintName::from(self.constraint).lighter_color();
+        let main_color = ConstraintName::from(self.constraint).color();
+        let selected_color = if self.selected {
+            lighter_color
+        } else {
+            main_color
+        };
+        let color = if self.legend {
+            selected_color
+        } else {
+            main_color
+        };
+        let label = self.label(area.width);
+        let block = Block::bordered()
+            .border_set(symbols::border::QUADRANT_OUTSIDE)
+            .border_style(Style::reset().fg(color).reversed())
+            .fg(Self::TEXT_COLOR)
+            .bg(color);
+        Paragraph::new(label)
+            .centered()
+            .fg(Self::TEXT_COLOR)
+            .bg(color)
+            .block(block)
+            .render(area, buf);
+
+        if !self.legend {
+            let border_color = if self.selected {
+                lighter_color
+            } else {
+                main_color
+            };
+            if let Some(last_row) = area.rows().next_back() {
+                buf.set_style(last_row, border_color);
+            }
+        }
+    }
+}
+
+impl Widget for SpacerBlock {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        match area.height {
+            1 => (),
+            2 => Self::render_2px(area, buf),
+            3 => Self::render_3px(area, buf),
+            _ => Self::render_4px(area, buf),
+        }
+    }
+}
+
+impl SpacerBlock {
+    const TEXT_COLOR: Color = SLATE.c500;
+    const BORDER_COLOR: Color = SLATE.c600;
+
+    /// A block with a corner borders
+    fn block() -> impl Widget {
+        let corners_only = symbols::border::Set {
+            top_left: line::NORMAL.top_left,
+            top_right: line::NORMAL.top_right,
+            bottom_left: line::NORMAL.bottom_left,
+            bottom_right: line::NORMAL.bottom_right,
+            vertical_left: " ",
+            vertical_right: " ",
+            horizontal_top: " ",
+            horizontal_bottom: " ",
+        };
+        Block::bordered()
+            .border_set(corners_only)
+            .border_style(Self::BORDER_COLOR)
+    }
+
+    /// A vertical line used if there is not enough space to render the block
+    fn line() -> impl Widget {
+        Paragraph::new(Text::from(vec![
+            Line::from(""),
+            Line::from("│"),
+            Line::from("│"),
+            Line::from(""),
+        ]))
+        .style(Self::BORDER_COLOR)
+    }
+
+    /// A label that says "Spacer" if there is enough space
+    fn spacer_label(width: u16) -> impl Widget {
+        let label = if width >= 6 { "Spacer" } else { "" };
+        label.fg(Self::TEXT_COLOR).into_centered_line()
+    }
+
+    /// A label that says "8 px" if there is enough space
+    fn label(width: u16) -> impl Widget {
+        let long_label = format!("{width} px");
+        let short_label = format!("{width}");
+        let label = if long_label.len() < width as usize {
+            long_label
+        } else if short_label.len() < width as usize {
+            short_label
+        } else {
+            String::new()
+        };
+        Line::styled(label, Self::TEXT_COLOR).centered()
+    }
+
+    fn render_2px(area: Rect, buf: &mut Buffer) {
+        if area.width > 1 {
+            Self::block().render(area, buf);
+        } else {
+            Self::line().render(area, buf);
+        }
+    }
+
+    fn render_3px(area: Rect, buf: &mut Buffer) {
+        if area.width > 1 {
+            Self::block().render(area, buf);
+        } else {
+            Self::line().render(area, buf);
+        }
+
+        let row = area.rows().nth(1).unwrap_or_default();
+        Self::spacer_label(area.width).render(row, buf);
+    }
+
+    fn render_4px(area: Rect, buf: &mut Buffer) {
+        if area.width > 1 {
+            Self::block().render(area, buf);
+        } else {
+            Self::line().render(area, buf);
+        }
+
+        let row = area.rows().nth(1).unwrap_or_default();
+        Self::spacer_label(area.width).render(row, buf);
+
+        let row = area.rows().nth(2).unwrap_or_default();
+        Self::label(area.width).render(row, buf);
+    }
+}
+
+impl ConstraintName {
+    const fn color(self) -> Color {
+        match self {
+            Self::Length => SLATE.c700,
+            Self::Percentage => SLATE.c800,
+            Self::Ratio => SLATE.c900,
+            Self::Fill => SLATE.c950,
+            Self::Min => BLUE.c800,
+            Self::Max => BLUE.c900,
+        }
+    }
+
+    const fn lighter_color(self) -> Color {
+        match self {
+            Self::Length => STONE.c500,
+            Self::Percentage => STONE.c600,
+            Self::Ratio => STONE.c700,
+            Self::Fill => STONE.c800,
+            Self::Min => SKY.c600,
+            Self::Max => SKY.c700,
+        }
+    }
+}
+```
+
+스타일, 색상 및 텍스트 수식자
+
+이 예제는 사용 가능한 [`Color`](https://docs.rs/ratatui/0.30.2/ratatui/style/enum.Color.html) 옵션들을 보여줍니다. 이 색상들은 모든 스타일 필드에서 활용할 수 있습니다. 소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/color-explorer/src/main.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p color-explorer
+```
+
+![colors](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/color-explorer.gif)
+
+```rust
+//! A Ratatui example that demonstrates how to handle colors.
+//!
+//! This example shows all the colors supported by Ratatui. It will render a grid of foreground
+//! and background colors with their names and indexes.
+//!
+//! This example runs with the Ratatui library code in the branch that you are currently reading.
+//! See the [`latest`] branch for the code which works with the most recent Ratatui release.
+//!
+//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+
+use color_eyre::Result;
+use crossterm::event;
+use itertools::Itertools;
+use ratatui::Frame;
+use ratatui::layout::{Alignment, Constraint, Layout, Rect};
+use ratatui::style::{Color, Style, Stylize};
+use ratatui::text::Line;
+use ratatui::widgets::{Block, Borders, Paragraph};
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                return Ok(());
+            }
+        }
+    })
+}
+
+fn render(frame: &mut Frame) {
+    let [named, indexed_colors, indexed_greys] = Layout::vertical([
+        Constraint::Length(30),
+        Constraint::Length(17),
+        Constraint::Length(2),
+    ])
+    .areas(frame.area());
+
+    render_named_colors(frame, named);
+    render_indexed_colors(frame, indexed_colors);
+    render_indexed_grayscale(frame, indexed_greys);
+}
+
+const NAMED_COLORS: [Color; 16] = [
+    Color::Black,
+    Color::Red,
+    Color::Green,
+    Color::Yellow,
+    Color::Blue,
+    Color::Magenta,
+    Color::Cyan,
+    Color::Gray,
+    Color::DarkGray,
+    Color::LightRed,
+    Color::LightGreen,
+    Color::LightYellow,
+    Color::LightBlue,
+    Color::LightMagenta,
+    Color::LightCyan,
+    Color::White,
+];
+
+fn render_named_colors(frame: &mut Frame, area: Rect) {
+    let layout = Layout::vertical([Constraint::Length(3); 10]).split(area);
+
+    render_fg_named_colors(frame, Color::Reset, layout[0]);
+    render_fg_named_colors(frame, Color::Black, layout[1]);
+    render_fg_named_colors(frame, Color::DarkGray, layout[2]);
+    render_fg_named_colors(frame, Color::Gray, layout[3]);
+    render_fg_named_colors(frame, Color::White, layout[4]);
+
+    render_bg_named_colors(frame, Color::Reset, layout[5]);
+    render_bg_named_colors(frame, Color::Black, layout[6]);
+    render_bg_named_colors(frame, Color::DarkGray, layout[7]);
+    render_bg_named_colors(frame, Color::Gray, layout[8]);
+    render_bg_named_colors(frame, Color::White, layout[9]);
+}
+
+fn render_fg_named_colors(frame: &mut Frame, bg: Color, area: Rect) {
+    let block = title_block(format!("Foreground colors on {bg} background"));
+    let inner = block.inner(area);
+    frame.render_widget(block, area);
+
+    let vertical = Layout::vertical([Constraint::Length(1); 2]);
+    let horizontal = Layout::horizontal([Constraint::Ratio(1, 8); 8]);
+    let areas = inner
+        .layout_vec(&vertical)
+        .into_iter()
+        .flat_map(|area| area.layout_vec(&horizontal));
+    for (fg, area) in NAMED_COLORS.into_iter().zip(areas) {
+        let color_name = fg.to_string();
+        let paragraph = Paragraph::new(color_name).fg(fg).bg(bg);
+        frame.render_widget(paragraph, area);
+    }
+}
+
+fn render_bg_named_colors(frame: &mut Frame, fg: Color, area: Rect) {
+    let block = title_block(format!("Background colors with {fg} foreground"));
+    let inner = block.inner(area);
+    frame.render_widget(block, area);
+
+    let vertical = Layout::vertical([Constraint::Length(1); 2]);
+    let horizontal = Layout::horizontal([Constraint::Ratio(1, 8); 8]);
+    let areas = inner
+        .layout_vec(&vertical)
+        .into_iter()
+        .flat_map(|area| area.layout_vec(&horizontal));
+    for (bg, area) in NAMED_COLORS.into_iter().zip(areas) {
+        let color_name = bg.to_string();
+        let paragraph = Paragraph::new(color_name).fg(fg).bg(bg);
+        frame.render_widget(paragraph, area);
+    }
+}
+
+fn render_indexed_colors(frame: &mut Frame, area: Rect) {
+    let block = title_block("Indexed colors".into());
+    let inner = block.inner(area);
+    frame.render_widget(block, area);
+
+    let layout = Layout::vertical([
+        Constraint::Length(1), // 0 - 15
+        Constraint::Length(1), // blank
+        Constraint::Min(6),    // 16 - 123
+        Constraint::Length(1), // blank
+        Constraint::Min(6),    // 124 - 231
+        Constraint::Length(1), // blank
+    ])
+    .split(inner);
+
+    //    0   1   2   3   4   5    6   7   8   9  10  11   12  13  14  15
+    let color_layout = Layout::horizontal([Constraint::Length(5); 16]).split(layout[0]);
+    for i in 0..16 {
+        let color = Color::Indexed(i);
+        let color_index = format!("{i:0>2}");
+        let bg = if i < 1 { Color::DarkGray } else { Color::Black };
+        let paragraph = Paragraph::new(Line::from(vec![
+            color_index.fg(color).bg(bg),
+            "██".bg(color).fg(color),
+        ]));
+        frame.render_widget(paragraph, color_layout[i as usize]);
+    }
+
+    //   16  17  18  19  20  21   52  53  54  55  56  57   88  89  90  91  92  93
+    //   22  23  24  25  26  27   58  59  60  61  62  63   94  95  96  97  98  99
+    //   28  29  30  31  32  33   64  65  66  67  68  69  100 101 102 103 104 105
+    //   34  35  36  37  38  39   70  71  72  73  74  75  106 107 108 109 110 111
+    //   40  41  42  43  44  45   76  77  78  79  80  81  112 113 114 115 116 117
+    //   46  47  48  49  50  51   82  83  84  85  86  87  118 119 120 121 122 123
+    //
+    //  124 125 126 127 128 129  160 161 162 163 164 165  196 197 198 199 200 201
+    //  130 131 132 133 134 135  166 167 168 169 170 171  202 203 204 205 206 207
+    //  136 137 138 139 140 141  172 173 174 175 176 177  208 209 210 211 212 213
+    //  142 143 144 145 146 147  178 179 180 181 182 183  214 215 216 217 218 219
+    //  148 149 150 151 152 153  184 185 186 187 188 189  220 221 222 223 224 225
+    //  154 155 156 157 158 159  190 191 192 193 194 195  226 227 228 229 230 231
+
+    // the above looks complex but it's so the colors are grouped into blocks that display nicely
+    let index_layout = [layout[2], layout[4]]
+        .iter()
+        // two rows of 3 columns
+        .flat_map(|area| {
+            Layout::horizontal([Constraint::Length(27); 3])
+                .split(*area)
+                .to_vec()
+        })
+        // each with 6 rows
+        .flat_map(|area| {
+            Layout::vertical([Constraint::Length(1); 6])
+                .split(area)
+                .to_vec()
+        })
+        // each with 6 columns
+        .flat_map(|area| {
+            Layout::horizontal([Constraint::Min(4); 6])
+                .split(area)
+                .to_vec()
+        })
+        .collect_vec();
+
+    for i in 16..=231 {
+        let color = Color::Indexed(i);
+        let color_index = format!("{i:0>3}");
+        let paragraph = Paragraph::new(Line::from(vec![
+            color_index.fg(color).bg(Color::Reset),
+            ".".bg(color).fg(color),
+            // There's a bug in VHS that seems to bleed backgrounds into the next
+            // character. This is a workaround to make the bug less obvious.
+            "███".reversed(),
+        ]));
+        frame.render_widget(paragraph, index_layout[i as usize - 16]);
+    }
+}
+
+fn title_block(title: String) -> Block<'static> {
+    Block::new()
+        .borders(Borders::TOP)
+        .title_alignment(Alignment::Center)
+        .border_style(Style::new().dark_gray())
+        .title_style(Style::reset())
+        .title(title)
+}
+
+fn render_indexed_grayscale(frame: &mut Frame, area: Rect) {
+    let layout = Layout::vertical([
+        Constraint::Length(1), // 232 - 243
+        Constraint::Length(1), // 244 - 255
+    ])
+    .split(area)
+    .iter()
+    .flat_map(|area| {
+        Layout::horizontal([Constraint::Length(6); 12])
+            .split(*area)
+            .to_vec()
+    })
+    .collect_vec();
+
+    for i in 232..=255 {
+        let color = Color::Indexed(i);
+        let color_index = format!("{i:0>3}");
+        // make the dark colors easier to read
+        let bg = if i < 244 { Color::Gray } else { Color::Black };
+        let paragraph = Paragraph::new(Line::from(vec![
+            color_index.fg(color).bg(bg),
+            "██".bg(color).fg(color),
+            // There's a bug in VHS that seems to bleed backgrounds into the next
+            // character. This is a workaround to make the bug less obvious.
+            "███████".reversed(),
+        ]));
+        frame.render_widget(paragraph, layout[i as usize - 232]);
+    }
+}
+```
+
+이 예제는 사용 가능한 RGB [`Color`](https://docs.rs/ratatui/0.30.2/ratatui/style/enum.Color.html) 옵션들을 보여줍니다. 이 색상들은 모든 스타일 필드에서 활용할 수 있습니다. 직사각형 터미널 셀 하나에 하프 블록(half block) 기법을 적용하여 거의 정사각형에 가까운 픽셀 2개를 렌더링합니다. 소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/colors-rgb/src/main.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p colors-rgb
+```
+
+<!-- TODO update this to use the mov file -->
+
+![colors_rgb](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/colors-rgb.gif)
+
+```rust
+//! A Ratatui example that shows the full range of RGB colors that can be displayed in the terminal.
+//!
+//! Requires a terminal that supports 24-bit color (true color) and unicode.
+//!
+//! This example also demonstrates how implementing the Widget trait on a mutable reference
+//! allows the widget to update its state while it is being rendered. This allows the fps
+//! widget to update the fps calculation and the colors widget to update a cached version of
+//! the colors to render instead of recalculating them every frame.
+//!
+//! This is an alternative to using the `StatefulWidget` trait and a separate state struct. It
+//! is useful when the state is only used by the widget and doesn't need to be shared with
+//! other widgets.
+//!
+//! This example runs with the Ratatui library code in the branch that you are currently reading.
+//! See the [`latest`] branch for the code which works with the most recent Ratatui release.
+//!
+//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+
+use std::time::{Duration, Instant};
+
+use color_eyre::Result;
+use crossterm::event;
+use palette::convert::FromColorUnclamped;
+use palette::{Okhsv, Srgb};
+use ratatui::DefaultTerminal;
+use ratatui::buffer::Buffer;
+use ratatui::layout::{Constraint, Layout, Position, Rect};
+use ratatui::style::Color;
+use ratatui::text::Text;
+use ratatui::widgets::Widget;
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| App::default().run(terminal))
+}
+
+#[derive(Debug, Default)]
+struct App {
+    /// The current state of the app (running or quit)
+    state: AppState,
+
+    /// A widget that displays the current frames per second
+    fps_widget: FpsWidget,
+
+    /// A widget that displays the full range of RGB colors that can be displayed in the terminal.
+    colors_widget: ColorsWidget,
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+enum AppState {
+    /// The app is running
+    #[default]
+    Running,
+
+    /// The user has requested the app to quit
+    Quit,
+}
+
+/// A widget that displays the current frames per second
+#[derive(Debug)]
+struct FpsWidget {
+    /// The number of elapsed frames that have passed - used to calculate the fps
+    frame_count: usize,
+
+    /// The last instant that the fps was calculated
+    last_instant: Instant,
+
+    /// The current frames per second
+    fps: Option<f32>,
+}
+
+/// A widget that displays the full range of RGB colors that can be displayed in the terminal.
+///
+/// This widget is animated and will change colors over time.
+#[derive(Debug, Default)]
+struct ColorsWidget {
+    /// The colors to render - should be double the height of the area as we render two rows of
+    /// pixels for each row of the widget using the half block character. This is computed any time
+    /// the size of the widget changes.
+    colors: Vec<Vec<Color>>,
+
+    /// the number of elapsed frames that have passed - used to animate the colors by shifting the
+    /// x index by the frame number
+    frame_count: usize,
+}
+
+impl App {
+    /// Run the app
+    ///
+    /// This is the main event loop for the app.
+    pub fn run(mut self, terminal: &mut DefaultTerminal) -> Result<()> {
+        while self.is_running() {
+            terminal.draw(|frame| frame.render_widget(&mut self, frame.area()))?;
+            self.handle_events()?;
+        }
+        Ok(())
+    }
+
+    const fn is_running(&self) -> bool {
+        matches!(self.state, AppState::Running)
+    }
+
+    /// Handle any events that have occurred since the last time the app was rendered.
+    fn handle_events(&mut self) -> Result<()> {
+        // Ensure that the app only blocks for a period that allows the app to render at
+        // approximately 60 FPS (this doesn't account for the time to render the frame, and will
+        // also update the app immediately any time an event occurs)
+        let timeout = Duration::from_secs_f32(1.0 / 60.0);
+        if !event::poll(timeout)? {
+            return Ok(());
+        }
+        if event::read()?.is_key_press() {
+            self.state = AppState::Quit;
+        }
+        Ok(())
+    }
+}
+
+/// Implement the Widget trait for &mut App so that it can be rendered
+///
+/// This is implemented on a mutable reference so that the app can update its state while it is
+/// being rendered. This allows the fps widget to update the fps calculation and the colors widget
+/// to update the colors to render.
+impl Widget for &mut App {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        use Constraint::{Length, Min};
+        let [top, colors] = area.layout(&Layout::vertical([Length(1), Min(0)]));
+        let [title, fps] = top.layout(&Layout::horizontal([Min(0), Length(8)]));
+        Text::from("colors_rgb example. Press q to quit")
+            .centered()
+            .render(title, buf);
+        self.fps_widget.render(fps, buf);
+        self.colors_widget.render(colors, buf);
+    }
+}
+
+/// Default impl for `FpsWidget`
+///
+/// Manual impl is required because we need to initialize the `last_instant` field to the current
+/// instant.
+impl Default for FpsWidget {
+    fn default() -> Self {
+        Self {
+            frame_count: 0,
+            last_instant: Instant::now(),
+            fps: None,
+        }
+    }
+}
+
+/// Widget impl for `FpsWidget`
+///
+/// This is implemented on a mutable reference so that we can update the frame count and fps
+/// calculation while rendering.
+impl Widget for &mut FpsWidget {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        self.calculate_fps();
+        if let Some(fps) = self.fps {
+            let text = format!("{fps:.1} fps");
+            Text::from(text).render(area, buf);
+        }
+    }
+}
+
+impl FpsWidget {
+    /// Update the fps calculation.
+    ///
+    /// This updates the fps once a second, but only if the widget has rendered at least 2 frames
+    /// since the last calculation. This avoids noise in the fps calculation when rendering on slow
+    /// machines that can't render at least 2 frames per second.
+    #[expect(clippy::cast_precision_loss)]
+    fn calculate_fps(&mut self) {
+        self.frame_count += 1;
+        let elapsed = self.last_instant.elapsed();
+        if elapsed > Duration::from_secs(1) && self.frame_count > 2 {
+            self.fps = Some(self.frame_count as f32 / elapsed.as_secs_f32());
+            self.frame_count = 0;
+            self.last_instant = Instant::now();
+        }
+    }
+}
+
+/// Widget impl for `ColorsWidget`
+///
+/// This is implemented on a mutable reference so that we can update the frame count and store a
+/// cached version of the colors to render instead of recalculating them every frame.
+impl Widget for &mut ColorsWidget {
+    /// Render the widget
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        self.setup_colors(area);
+        let colors = &self.colors;
+        for (xi, x) in (area.left()..area.right()).enumerate() {
+            // animate the colors by shifting the x index by the frame number
+            let xi = (xi + self.frame_count) % (area.width as usize);
+            for (yi, y) in (area.top()..area.bottom()).enumerate() {
+                // render a half block character for each row of pixels with the foreground color
+                // set to the color of the pixel and the background color set to the color of the
+                // pixel below it
+                let fg = colors[yi * 2][xi];
+                let bg = colors[yi * 2 + 1][xi];
+                buf[Position::new(x, y)].set_char('▀').set_fg(fg).set_bg(bg);
+            }
+        }
+        self.frame_count += 1;
+    }
+}
+
+impl ColorsWidget {
+    /// Setup the colors to render.
+    ///
+    /// This is called once per frame to setup the colors to render. It caches the colors so that
+    /// they don't need to be recalculated every frame.
+    #[expect(clippy::cast_precision_loss)]
+    fn setup_colors(&mut self, size: Rect) {
+        let Rect { width, height, .. } = size;
+        // double the height because each screen row has two rows of half block pixels
+        let height = height as usize * 2;
+        let width = width as usize;
+        // only update the colors if the size has changed since the last time we rendered
+        if self.colors.len() == height && self.colors[0].len() == width {
+            return;
+        }
+        self.colors = Vec::with_capacity(height);
+        for y in 0..height {
+            let mut row = Vec::with_capacity(width);
+            for x in 0..width {
+                let hue = x as f32 * 360.0 / width as f32;
+                let value = (height - y) as f32 / height as f32;
+                let saturation = Okhsv::max_saturation();
+                let color = Okhsv::new(hue, saturation, value);
+                let color = Srgb::<f32>::from_color_unclamped(color);
+                let color: Srgb<u8> = color.into_format();
+                let color = Color::Rgb(color.red, color.green, color.blue);
+                row.push(color);
+            }
+            self.colors.push(row);
+        }
+    }
+}
+```
+
+이 예제는 스타일 수식자([`Modifiers`](https://docs.rs/ratatui/0.30.2/ratatui/style/struct.Modifier.html))를 다루는 방법을 보여줍니다. 소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/modifiers/src/main.rs).
+
+```bash
+git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
+cd ratatui
+cargo run -p modifiers
+```
+
+![modifiers](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/modifiers.gif)
+
+```rust
+/// A Ratatui example that demonstrates how to use modifiers.
+///
+/// It will render a grid of combinations of foreground and background colors with all
+/// modifiers applied to them.
+///
+/// This example runs with the Ratatui library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// release.
+///
+/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+use std::{error::Error, iter::once, result};
+
+use crossterm::event;
+use itertools::Itertools;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout};
+use ratatui::style::{Color, Modifier, Style, Stylize};
+use ratatui::text::Line;
+use ratatui::widgets::Paragraph;
+
+type Result<T> = result::Result<T, Box<dyn Error>>;
+
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(render)?;
+            if event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+
+fn render(frame: &mut Frame) {
+    let layout = Layout::vertical([Constraint::Length(1), Constraint::Min(0)]);
+    let [text_area, main_area] = frame.area().layout(&layout);
+    frame.render_widget(
+        Paragraph::new("Note: not all terminals support all modifiers")
+            .style(Style::default().fg(Color::Red).add_modifier(Modifier::BOLD)),
+        text_area,
+    );
+    let layout = Layout::vertical([Constraint::Length(1); 50])
+        .split(main_area)
+        .iter()
+        .flat_map(|area| {
+            Layout::horizontal([Constraint::Percentage(20); 5])
+                .split(*area)
+                .to_vec()
+        })
+        .collect_vec();
+
+    let colors = [
+        Color::Black,
+        Color::DarkGray,
+        Color::Gray,
+        Color::White,
+        Color::Red,
+    ];
+    let all_modifiers = once(Modifier::empty())
+        .chain(Modifier::all().iter())
+        .collect_vec();
+    let mut index = 0;
+    for bg in &colors {
+        for fg in &colors {
+            for modifier in &all_modifiers {
+                let modifier_name = format!("{modifier:11?}");
+                let padding = (" ").repeat(12 - modifier_name.len());
+                let paragraph = Paragraph::new(Line::from(vec![
+                    modifier_name.fg(*fg).bg(*bg).add_modifier(*modifier),
+                    padding.fg(*fg).bg(*bg).add_modifier(*modifier),
+                    // This is a hack to work around a bug in VHS which is used for rendering the
+                    // examples to gifs. The bug is that the background color of a paragraph seems
+                    // to bleed into the next character.
+                    ".".black().on_black(),
+                ]));
+                frame.render_widget(paragraph, layout[index]);
+                index += 1;
+            }
+        }
+    }
+}
+```
+
+
+# 부록 C. 실전 레시피
+
+패닉 훅, 로깅, CLI 인자 파싱, 설정 경로, 외부 에디터 호출, 마이그레이션, 패키징처럼 앱을 "배포 가능한 상태"로 만드는 작업을 모았습니다.
+
+
+## 애플리케이션 개발 실전 기법
+### 견고한 패닉 훅과 color-eyre 통합
+
+**[참고]**
+>
+> ## 소스 코드
+> 전체 소스 코드는 다음 위치에서 확인할 수 있습니다:
+> <https://github.com/ratatui/ratatui-website/tree/main/code/how-to-color_eyre/>
+>
+
+[`color_eyre`] 크레이트는 패닉(panic) 및 에러에 대한 리포트 핸들러를 제공합니다. 에러 리포트를 보기 좋게 서식화하고 색상을 입혀 화면에 출력해 줍니다. 이러한 핸들러를 올바르게 사용하려면, Ratatui 애플리케이션이 에러를 출력하기 전에 터미널 화면을 반드시 원래 상태로 복원해야 합니다.
+
+설치 방법
+
+먼저 `Cargo.toml` 파일에 해당 크레이트를 추가합니다.
+
+```bash
+cargo add color_eyre
+```
+
+`main` 함수에서 [`color_eyre::install`] 메서드를 호출하고, 반환 타입을 [`color_eyre::Result<()>`]로 변경합니다.
+
+```rust
+fn main() -> color_eyre::Result<()> {
+    color_eyre::install()?;
+    let terminal = tui::init()?;
+    let result = run(terminal).wrap_err("run failed");
+    if let Err(err) = tui::restore() {
+        eprintln!(
+            "failed to restore terminal. Run `reset` or restart your terminal to recover: {err}"
+        );
+    }
+    result
+}
+```
+
+터미널 초기화 함수에 러스트 기본 패닉 핸들러를 교체하는 코드를 추가합니다. 새 패닉 핸들러는 패닉 상세 정보를 표시하기 전에 터미널을 먼저 복원합니다. 이렇게 구성해 두면 패닉이 발생할 때는 물론, 프로그램 끝까지 처리되지 않고 전파되는 미처리 에러(unhandled error)가 발생해도 터미널이 안전하게 정상 복원됩니다.
+
+```rust
+/// Initialize the terminal
+pub fn init() -> io::Result<ratatui::Terminal<CrosstermBackend<Stdout>>> {
+    execute!(stdout(), EnterAlternateScreen)?;
+    enable_raw_mode()?;
+    set_panic_hook();
+    Terminal::new(CrosstermBackend::new(stdout()))
+}
+
+fn set_panic_hook() {
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |panic_info| {
+        let _ = restore(); // ignore any errors as we are already failing
+        hook(panic_info);
+    }));
+}
+```
+
+## 사용법
+
+애플리케이션 내에서 필요한 경우 에러에 추가 맥락(context) 정보를 덧씌워 래핑합니다.
+
+다음 임포트를 추가합니다:
+
+```rust
+use color_eyre::eyre::WrapErr;
+```
+
+에러가 발생할 가능성이 있는 메서드 뒤에 `wrap_err`를 호출합니다.
+
+```rust
+fn main() -> color_eyre::Result<()> {
+    color_eyre::install()?;
+    let terminal = tui::init()?;
+    let result = run(terminal).wrap_err("run failed");
+    if let Err(err) = tui::restore() {
+        eprintln!(
+            "failed to restore terminal. Run `reset` or restart your terminal to recover: {err}"
+        );
+    }
+    result
+}
+```
+
+## 전체 예제 코드
+
+<details><summary>전체 코드 보기</summary>
+
+```rust
+use std::panic;
+
+// ANCHOR: error_imports
+use color_eyre::eyre::WrapErr;
+// ANCHOR_END: error_imports
+use color_eyre::eyre::bail;
+use ratatui::{
+    crossterm::event::{self, Event, KeyCode, KeyEvent},
+    widgets::Paragraph,
+    DefaultTerminal,
+};
+
+// ANCHOR: modules
+mod tui;
+// ANCHOR_END: modules
+
+// ANCHOR: main
+fn main() -> color_eyre::Result<()> {
+    color_eyre::install()?;
+    let terminal = tui::init()?;
+    let result = run(terminal).wrap_err("run failed");
+    if let Err(err) = tui::restore() {
+        eprintln!(
+            "failed to restore terminal. Run `reset` or restart your terminal to recover: {err}"
+        );
+    }
+    result
+}
+// ANCHOR_END: main
+
+// ANCHOR: run
+fn run(mut terminal: DefaultTerminal) -> color_eyre::Result<()> {
+    loop {
+        terminal.draw(|frame| {
+            let message = "Press <Q> to quit, <P> to panic, or <E> to error";
+            frame.render_widget(Paragraph::new(message), frame.area());
+        })?;
+        match event::read()? {
+            Event::Key(KeyEvent {
+                code: KeyCode::Char('q'),
+                ..
+            }) => break,
+            Event::Key(KeyEvent {
+                code: KeyCode::Char('p'),
+                ..
+            }) => panic!("User triggered panic"),
+            Event::Key(KeyEvent {
+                code: KeyCode::Char('e'),
+                ..
+            }) => {
+                bail!("user triggered error");
+            }
+            _ => {}
+        }
+    }
+    Ok(())
+}
+// ANCHOR_END: run
+```
+
+```rust
+use std::io::{self, stdout, Stdout};
+
+use ratatui::{
+    backend::CrosstermBackend,
+    crossterm::{
+        execute,
+        terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+    },
+    Terminal,
+};
+
+// ANCHOR: init
+/// Initialize the terminal
+pub fn init() -> io::Result<ratatui::Terminal<CrosstermBackend<Stdout>>> {
+    execute!(stdout(), EnterAlternateScreen)?;
+    enable_raw_mode()?;
+    set_panic_hook();
+    Terminal::new(CrosstermBackend::new(stdout()))
+}
+
+fn set_panic_hook() {
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |panic_info| {
+        let _ = restore(); // ignore any errors as we are already failing
+        hook(panic_info);
+    }));
+}
+// ANCHOR_END: init
+
+// ANCHOR: restore
+/// Restore the terminal to its original state
+pub fn restore() -> io::Result<()> {
+    execute!(stdout(), LeaveAlternateScreen)?;
+    disable_raw_mode()?;
+    Ok(())
+}
+// ANCHOR_END: restore
+```
+
+</details>
+
+### 패닉
+
+![Panic](images/panic.png)
+
+`RUST_BACKTRACE=full` 환경 변수를 설정했을 때:
+
+![Panic Full](images/panic-full.png)
+
+### 에러
+
+![Error](images/error.png)
+
+`RUST_BACKTRACE=full` 환경 변수를 설정했을 때:
+
+![Error Full](images/error-full.png)
+
+### 정상 종료
+
+![Quit](images/quit.png)
+
+추가 단계
+
+더 고급 설정은 `color_eyre` 공식 문서 및 예제 모음을 참고하세요. 예:
+
+- [스팬 추적(span traces) 캡처](https://github.com/eyre-rs/eyre/blob/master/color-eyre/examples/usage.rs)
+- [자동 이슈 URL(issue URL) 구성](https://github.com/eyre-rs/eyre/blob/master/color-eyre/examples/github_issue.rs)
+
+Ratatui로 TUI 애플리케이션을 구축할 때, 프로그램에서 패닉이 발생하더라도 터미널을 원래 상태로 깔끔하게 복원하도록 만드는 것은 매우 중요합니다. 그렇지 않으면 터미널이 변경된 상태(로우 모드나 대체 화면 등)에 그대로 갇혀 버려 사용자 터미널 환경이 망가지기 쉽습니다.
+
+러스트 표준 라이브러리는 패닉이 발생할 때마다 실행되는 패닉 훅(panic hook)을 설정할 수 있게 해줍니다. Ratatui 애플리케이션에서는 이 메커니즘을 활용하여 로우 모드(raw mode)를 해제하고 기본 메인 화면으로 안전하게 복귀해야 합니다.
+
+다음과 같이 1초 지연 후 패닉을 발생시키는 간단한 애플리케이션을 기본 뼈대로 삼아, 각 백엔드별로 패닉 훅을 구현하는 방법을 살펴보겠습니다.
+
+```rust
+pub fn main() -> io::Result<()> {
+    init_panic_hook();
+    let mut tui = init_tui()?;
+    tui.draw(|frame| frame.render_widget(Span::from("Hello, world!"), frame.area()))?;
+    sleep(Duration::from_secs(1));
+    panic!("This is a panic!");
+}
+```
+
+## Crossterm
+
+`CrosstermBackend`를 사용하는 애플리케이션에서 터미널 상태를 복원하는 과정은 비교적 직관적입니다. `init_panic_hook` 함수는 현재 등록된 패닉 훅의 복사본을 보관한 다음, 원래 훅을 호출하기 전에 터미널을 원래 상태로 복원하는 새 훅을 설정합니다. 터미널 상태를 복원하는 과정 중에 또 다른 패닉이 발생하지 않도록 주의해야 합니다. 그렇지 않으면 원래 발생했던 패닉 원인이 유실될 수 있기 때문입니다. 실제 애플리케이션에서는 이 복원 과정에 파일 로깅 등의 작업을 추가할 수도 있습니다.
+
+```rust
+use std::{
+    io::{self, stdout, Stdout},
+    panic::{set_hook, take_hook},
+    thread::sleep,
+    time::Duration,
+};
+
+use ratatui::{
+    backend::CrosstermBackend,
+    crossterm::{
+        execute,
+        terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+    },
+    text::Span,
+    Terminal,
+};
+
+// ANCHOR: main
+pub fn main() -> io::Result<()> {
+    init_panic_hook();
+    let mut tui = init_tui()?;
+    tui.draw(|frame| frame.render_widget(Span::from("Hello, world!"), frame.area()))?;
+    sleep(Duration::from_secs(1));
+    panic!("This is a panic!");
+}
+// ANCHOR_END: main
+
+pub fn init_panic_hook() {
+    let original_hook = take_hook();
+    set_hook(Box::new(move |panic_info| {
+        // intentionally ignore errors here since we're already in a panic
+        let _ = restore_tui();
+        original_hook(panic_info);
+    }));
+}
+
+pub fn init_tui() -> io::Result<Terminal<CrosstermBackend<Stdout>>> {
+    enable_raw_mode()?;
+    execute!(stdout(), EnterAlternateScreen)?;
+    Terminal::new(CrosstermBackend::new(stdout()))
+}
+
+pub fn restore_tui() -> io::Result<()> {
+    disable_raw_mode()?;
+    execute!(stdout(), LeaveAlternateScreen)?;
+    Ok(())
+}
+```
+
+## Termion
+
+Termion을 사용할 때는 조금 더 신경을 써야 합니다. 로우 모드를 활성화하고 비활성화하는 코드가 `RawTerminal` 타입에서만 제공되기 때문입니다. 이 타입은 생성될 때 현재 터미널 상태를 저장해 두고, 드롭(drop)될 때 원래 상태로 복원합니다. 또한 터미널 상태를 일시적으로 원래대로 되돌리는 `suspend_raw_mode` 메서드를 가지고 있습니다.
+
+`init_tui` 메서드가 터미널을 쿠크드 모드(cooked mode, 로우 모드의 반대인 일반 모드)로 감지할 수 있게 하려면, `init_panic_hook` 함수에서 패닉 훅 내부에서 사용할 `RawTerminal` 인스턴스를 하나 생성한 직후 즉시 로우 모드를 일시 중단(`suspend_raw_mode`)해야 합니다.
+
+Termion은 대체 화면(Alternate Screen)에 대해서도 유사한 래퍼 타입을 제공하지만, 이 타입은 드롭될 때를 제외하고는 대체 화면을 빠져나가는 메서드를 구현하고 있지 않습니다. 따라서 애플리케이션에서는 `IntoAlternateScreen` 래퍼 대신 `ToAlternateScreen` / `ToMainScreen`을 사용해야 합니다. 또한 변경 사항이 즉시 화면에 반영되도록 `stdout().flush()`를 호출하는 것도 잊지 마세요.
+
+```rust
+use std::{
+    io::{self, stdout, Stdout, Write},
+    panic::{set_hook, take_hook},
+    thread::sleep,
+    time::Duration,
+};
+
+use ratatui::{
+    backend::TermionBackend,
+    termion::{
+        raw::{IntoRawMode, RawTerminal},
+        screen::{ToAlternateScreen, ToMainScreen},
+    },
+    text::Span,
+    Terminal,
+};
+
+pub fn main() -> io::Result<()> {
+    init_panic_hook()?;
+    let mut tui = init_tui()?;
+    tui.draw(|frame| frame.render_widget(Span::from("Hello, world!"), frame.area()))?;
+    sleep(Duration::from_secs(1));
+    panic!("This is a panic!");
+}
+
+pub fn init_panic_hook() -> io::Result<()> {
+    let raw_output = stdout().into_raw_mode()?;
+    raw_output.suspend_raw_mode()?;
+
+    let original_hook = take_hook();
+    set_hook(Box::new(move |panic_info| {
+        // intentionally ignore errors here since we're already in a panic
+        let _ = raw_output.suspend_raw_mode();
+        let _ = restore_tui();
+        original_hook(panic_info);
+    }));
+    Ok(())
+}
+
+pub fn init_tui() -> io::Result<Terminal<TermionBackend<RawTerminal<Stdout>>>> {
+    let mut stdout = stdout().into_raw_mode()?;
+    write!(stdout, "{}", ToAlternateScreen)?;
+    stdout.flush()?;
+    Terminal::new(TermionBackend::new(stdout))
+}
+
+pub fn restore_tui() -> io::Result<()> {
+    write!(stdout(), "{}", ToMainScreen)?;
+    stdout().flush()?;
+    Ok(())
+}
+```
+
+이에 대한 자세한 논의는 다음 이슈를 참고하십시오:
+
+- <https://github.com/ratatui/ratatui/issues/1005>
+- <https://gitlab.redox-os.org/redox-os/termion/-/issues/176>
+
+## Termwiz
+
+Termwiz는 로우 모드를 해제하고 대체 화면을 빠져나가는 메서드가 터미널 인스턴스에 대한 가변 참조(mutable reference)를 요구하기 때문에 다루기가 조금 더 까다롭습니다.
+
+```rust
+// TODO
+```
+
+## 요약 및 결론
+
+일반적인 원칙으로, 원래의 기본 패닉 훅을 보관해 둔 뒤 터미널 복원 작업을 마친 후에 그 훅을 실행해야 합니다. 다음 섹션들에서는 에러와 패닉을 다룰 때 더욱 가독성 높은 출력을 제공해 주는 서드파티 라이브러리들을 살펴보겠습니다.
+
+애플리케이션은 여러 가지 이유로 패닉을 일으킬 수 있습니다(예: `None`에 `.unwrap()`을 호출하는 경우 등). 이러한 상황이 발생했을 때 지켜야 할 모범적인 개발 지침은 다음과 같습니다:
+
+1. 사용자가 오류를 개발자에게 쉽게 제보할 수 있도록 유용한 스택 트레이스(stacktrace)를 제공합니다.
+2. 사용자의 터미널 상태를 엉망인 채로 방치하지 않고, 반드시 원래 상태로 깨끗하게 복원합니다.
+
+## `better-panic`
+
+[`better-panic`](https://github.com/mitsuhiko/better-panic)은 패닉 발생 시 깔끔하고 미려한 백트레이스(Backtrace)를 제공합니다.
+
+```bash
+cargo add better-panic
+```
+
+다음은 기본적으로 더 깔끔한 백트레이스를 제공하도록 `better-panic`을 사용하는 `initialize_panic_handler()`의 예시입니다.
+
+```rust
+use better_panic::Settings;
+
+pub fn initialize_panic_handler() {
+  std::panic::set_hook(Box::new(|panic_info| {
+    crossterm::execute!(std::io::stderr(), crossterm::terminal::LeaveAlternateScreen).unwrap();
+    crossterm::terminal::disable_raw_mode().unwrap();
+    Settings::auto().most_recent_first(false).lineno_suffix(true).create_panic_handler()(panic_info);
+  }));
+}
+```
+
+개인적으로는 패닉 핸들러에서도 [`Tui`](../terminal-and-event-handler/) 구조체를 재사용하는 방식을 선호합니다. 이렇게 하면 향후 `crossterm`에서 `termion`으로 전환하더라도 프로젝트 내에서 리팩터링해야 할 곳이 하나 줄어들기 때문입니다.
+
+다음은 기본적으로 더 보기 좋은 백트레이스를 제공하기 위해 [`better_panic`](https://docs.rs/better-panic/latest/better_panic/)과 [`libc`](https://docs.rs/libc/latest/libc/)를 함께 사용하는 `initialize_panic_handler()`의 예시입니다.
+
+```rust
+use better_panic::Settings;
+
+pub fn initialize_panic_handler() {
+  std::panic::set_hook(Box::new(|panic_info| {
+    match crate::tui::Tui::new() {
+      Ok(t) => {
+        if let Err(r) = t.exit() {
+          error!("Unable to exit Terminal: {r:?}");
+        }
+      },
+      Err(r) => error!("Unable to exit Terminal: {r:?}"),
+    }
+    better_panic::Settings::auto()
+      .most_recent_first(false)
+      .lineno_suffix(true)
+      .verbosity(better_panic::Verbosity::Full)
+      .create_panic_handler()(panic_info);
+    std::process::exit(libc::EXIT_FAILURE);
+  }));
+}
+```
+
+이제 예시 삼아 애플리케이션에 `panic!`을 추가했다고 가정해 보겠습니다.
+
+```diff
+diff --git a/src/components/app.rs b/src/components/app.rs
+index 289e40b..de48392 100644
+--- a/src/components/app.rs
++++ b/src/components/app.rs
+@@ -77,6 +77,7 @@ impl App {
+   }
+
+   pub fn increment(&mut self, i: usize) {
++    panic!("At the disco");
+     self.counter = self.counter.saturating_add(i);
+   }
+```
+
+이때 `better-panic`을 통해 출력되는 깔끔한 스택 트레이스는 다음과 같습니다.
+
+```text
+Backtrace (most recent call last):
+  File "/Users/kd/gitrepos/myapp/src/main.rs:46", in ratatui_async_template::main
+    Ok(())
+  File "/Users/kd/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.28.2/src/runtime/runtime.rs:304", in tokio::runtime::runtime::Runtime::block_on
+    Scheduler::MultiThread(exec) => exec.block_on(&self.handle.inner, future),
+  File "/Users/kd/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.28.2/src/runtime/scheduler/multi_thread/mod.rs:66", in tokio::runtime::scheduler::multi_thread::MultiThread::block_on
+    enter
+  File "/Users/kd/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.28.2/src/runtime/context.rs:315", in tokio::runtime::context::BlockingRegionGuard::block_on
+    park.block_on(f)
+  File "/Users/kd/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.28.2/src/runtime/park.rs:283", in tokio::runtime::park::CachedParkThread::block_on
+    if let Ready(v) = crate::runtime::coop::budget(|| f.as_mut().poll(&mut cx)) {
+  File "/Users/kd/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.28.2/src/runtime/coop.rs:73", in tokio::runtime::coop::budget
+    with_budget(Budget::initial(), f)
+  File "/Users/kd/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.28.2/src/runtime/coop.rs:107", in tokio::runtime::coop::with_budget
+    f()
+  File "/Users/kd/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.28.2/src/runtime/park.rs:283", in tokio::runtime::park::CachedParkThread::block_on::{{closure}}
+    if let Ready(v) = crate::runtime::coop::budget(|| f.as_mut().poll(&mut cx)) {
+  File "/Users/kd/gitrepos/myapp/src/main.rs:44", in ratatui_async_template::main::{{closure}}
+    runner.run().await?;
+  File "/Users/kd/gitrepos/myapp/src/runner.rs:80", in ratatui_async_template::runner::Runner::run::{{closure}}
+    if let Some(action) = component.update(action.clone())? {
+  File "/Users/kd/gitrepos/myapp/src/components/app.rs:132", in <ratatui_async_template::components::app::App as ratatui_async_template::components::Component>::update
+    Action::Increment(i) => self.increment(i),
+  File "/Users/kd/gitrepos/myapp/src/components/app.rs:80", in ratatui_async_template::components::app::App::increment
+    panic!("At the disco");
+
+The application panicked (crashed).
+  At the disco
+in src/components/app.rs:80
+thread: main
+```
+
+`.most_recent_first(false)` 설정을 적용하면 스택 트레이스의 마지막 줄에 일반적으로 오류가 발생한 지점이 표시됩니다. 덕분에 터미널 히스토리를 위로 스크롤할 필요 없이 에러 위치를 빠르고 쉽게 확인할 수 있어, 개발 중 반복 작업(iteration) 속도를 크게 높여줍니다.
+
+이러한 상세 스택 트레이스는 디버그 빌드에서만 제공됩니다. 릴리스 빌드에서는 인라인화되거나 생략된 스택 트레이스가 출력될 수 있습니다.
+
+예를 들어, 모든 최적화를 켠 상태로 컴파일했을 때 출력되는 결과는 다음과 같습니다.
+
+```text
+Backtrace (most recent call last):
+  File "<unknown>:0", in __mh_execute_header
+
+The application panicked (crashed).
+  At the disco
+in src/components/app.rs:80
+thread: main
+```
+
+이러한 출력은 일반 사용자에게 보여주기에 그다지 유용하지 않습니다. 다음 절에서는 애플리케이션 사용자에게 무엇을 보여줄지에 대한 더 나은 해결책들을 살펴봅니다.
+
+## `human-panic`
+
+[`human-panic`](https://github.com/rust-cli/human-panic)을 사용하려면 먼저 의존성으로 추가해야 합니다.
+
+```bash
+cargo add human-panic
+```
+
+개인적으로 사용자가 예기치 않은 패닉을 겪었을 때, `human-panic`이 가장 사용자 친화적인 기본 패닉 처리 화면을 제공한다고 생각합니다.
+
+```text
+Well, this is embarrassing.
+
+myapp had a problem and crashed. To help us diagnose the problem you can send us a crash report.
+
+We have generated a report file at "/var/folders/l4/bnjjc6p15zd3jnty8c_qkrtr0000gn/T/report-ce1e29cb-c17c-4684-b9d4-92d9678242b7.toml". Submit an issue or email with the subject of "myapp Crash Report" and include the report as an attachment.
+
+- Authors: Dheepak Krishnamurthy
+
+We take privacy seriously, and do not perform any automated error collection. In order to improve the software, we rely on people to submit reports.
+
+Thank you kindly!
+```
+
+이 크레이트는 비정상 종료와 관련된 정보를 기록한 리포트 파일을 생성합니다. 다음은 `human-panic`이 생성한 임시 리포트 파일의 내용입니다(최적화 옵션 활성화 상태).
+
+```toml
+name = "myapp"
+operating_system = "Mac OS 13.5.2 [64-bit]"
+crate_version = "0.1.0"
+explanation = """
+Panic occurred in file 'src/components/app.rs' at line 80
+"""
+cause = "At the disco"
+method = "Panic"
+backtrace = """
+
+   0: 0x10448f5f8 - __mh_execute_header
+   1: 0x1044a43c8 - __mh_execute_header
+   2: 0x1044a01ac - __mh_execute_header
+   3: 0x10446f8c0 - __mh_execute_header
+   4: 0x1044ac850 - __mh_execute_header"""
+```
+
+디버그 모드에서는 이전과 마찬가지로 상세한 스택 트레이스가 기록됩니다.
+
+## 구성 설정
+
+여러 패닉 핸들러를 조합하여 사용할 수도 있습니다. 디버그 빌드에는 `better-panic`을 사용하고, 릴리스 빌드에는 `color-eyre`와 `human-panic`을 활용하는 방식입니다. 아래 예제 코드는 신뢰성 있는 로깅을 위해 (ANSI 이스케이프 시퀀스를 제거한 후) `color-eyre`의 스택 트레이스를 `log::error!`로도 기록합니다.
+
+```bash
+cargo add color-eyre human-panic libc better-panic strip-ansi-escapes
+```
+
+다음은 프로젝트에 바로 적용할 수 있는 패닉 핸들러 초기화 코드입니다(터미널 종료 처리에 [`Tui`](./terminal-and-event-handler/) 구조체를 사용하는 경우).
+
+```rust
+pub fn initialize_panic_handler() -> Result<()> {
+  let (panic_hook, eyre_hook) = color_eyre::config::HookBuilder::default()
+    .panic_section(format!("This is a bug. Consider reporting it at {}", env!("CARGO_PKG_REPOSITORY")))
+    .display_location_section(true)
+    .display_env_section(true)
+    .into_hooks();
+  eyre_hook.install()?;
+  std::panic::set_hook(Box::new(move |panic_info| {
+    if let Ok(t) = crate::tui::Tui::new() {
+      if let Err(r) = t.exit() {
+        error!("Unable to exit Terminal: {:?}", r);
+      }
+    }
+
+    let msg = format!("{}", panic_hook.panic_report(panic_info));
+    #[cfg(not(debug_assertions))]
+    {
+        eprintln!("{msg}");
+        use human_panic::{handle_dump, print_msg, Metadata};
+        let author = format!("authored by {}", env!("CARGO_PKG_AUTHORS"));
+        let support = format!(
+            "You can open a support request at {}",
+            env!("CARGO_PKG_REPOSITORY")
+        );
+        let meta = Metadata::new(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))
+            .authors(author)
+            .support(support);
+
+        let file_path = handle_dump(&meta, panic_info);
+        print_msg(file_path, &meta).expect("human-panic: printing error message to console failed");
+    }
+    log::error!("Error: {}", strip_ansi_escapes::strip_str(msg));
+
+    #[cfg(debug_assertions)]
+    {
+      // 디버그 빌드에서만 활성화되는 Better Panic 스택 트레이스입니다.
+      better_panic::Settings::auto()
+        .most_recent_first(false)
+        .lineno_suffix(true)
+        .verbosity(better_panic::Verbosity::Full)
+        .create_panic_handler()(panic_info);
+    }
+
+    std::process::exit(libc::EXIT_FAILURE);
+  }));
+  Ok(())
+}
+```
+
+### 터미널 및 이벤트 핸들러 추상화
+
+**[팁]**
+>
+> 터미널 및 이벤트 핸들러 구현에서 한층 간결하고 모듈화된 방식을 살펴보려면 [`crates-tui`](https://github.com/ratatui/crates-tui/) 저장소의 [`tui.rs`](https://github.com/ratatui/crates-tui/blob/main/src/tui.rs) 및 [`events.rs`](https://github.com/ratatui/crates-tui/blob/main/src/events.rs)를 참조하세요.
+>
+
+다음과 같은 기능을 갖춘 `Tui` 구조체가 필요하다면 이 구현체를 프로젝트에 그대로 복사하여 사용할 수 있습니다:
+
+- `Deref` 및 `DerefMut` 구현을 통한 내부 터미널 메서드 직접 접근
+- `Terminal`의 원시 모드(Raw mode) 진입/해제 및 대체 화면(Alternate Screen) 전환 지원
+- 시그널 처리 지원
+- `crossterm`의 `EventStream`을 지원하는 키 이벤트 `EventHandler`
+- `tokio`의 `select!` 비동기 이벤트 루프 연동
+
+먼저 필요한 의존성을 추가합니다:
+
+```bash
+cargo add ratatui tokio tokio_util futures # 필수(required)
+cargo add color_eyre serde serde_derive # 선택(optional)
+```
+
+아래 코드를 `src/tui.rs` 파일에 작성합니다:
+
+```rust
+use std::{
+  ops::{Deref, DerefMut},
+  time::Duration,
+};
+
+use color_eyre::eyre::Result;
+
+use futures::{FutureExt, StreamExt};
+use ratatui::backend::CrosstermBackend as Backend;
+use ratatui::crossterm::{
+  cursor,
+  event::{
+    DisableBracketedPaste, DisableMouseCapture, EnableBracketedPaste, EnableMouseCapture, Event as CrosstermEvent,
+    KeyEvent, KeyEventKind, MouseEvent,
+  },
+  terminal::{EnterAlternateScreen, LeaveAlternateScreen},
+};
+use serde::{Deserialize, Serialize};
+use tokio::{
+  sync::mpsc::{self, UnboundedReceiver, UnboundedSender},
+  task::JoinHandle,
+};
+use tokio_util::sync::CancellationToken;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub enum Event {
+  Init,
+  Quit,
+  Error,
+  Closed,
+  Tick,
+  Render,
+  FocusGained,
+  FocusLost,
+  Paste(String),
+  Key(KeyEvent),
+  Mouse(MouseEvent),
+  Resize(u16, u16),
+}
+
+pub struct Tui {
+  pub terminal: ratatui::Terminal<Backend<std::io::Stderr>>,
+  pub task: JoinHandle<()>,
+  pub cancellation_token: CancellationToken,
+  pub event_rx: UnboundedReceiver<Event>,
+  pub event_tx: UnboundedSender<Event>,
+  pub frame_rate: f64,
+  pub tick_rate: f64,
+  pub mouse: bool,
+  pub paste: bool,
+}
+
+impl Tui {
+  pub fn new() -> Result<Self> {
+    let tick_rate = 4.0;
+    let frame_rate = 60.0;
+    let terminal = ratatui::Terminal::new(Backend::new(std::io::stderr()))?;
+    let (event_tx, event_rx) = mpsc::unbounded_channel();
+    let cancellation_token = CancellationToken::new();
+    let task = tokio::spawn(async {});
+    let mouse = false;
+    let paste = false;
+    Ok(Self { terminal, task, cancellation_token, event_rx, event_tx, frame_rate, tick_rate, mouse, paste })
+  }
+
+  pub fn tick_rate(mut self, tick_rate: f64) -> Self {
+    self.tick_rate = tick_rate;
+    self
+  }
+
+  pub fn frame_rate(mut self, frame_rate: f64) -> Self {
+    self.frame_rate = frame_rate;
+    self
+  }
+
+  pub fn mouse(mut self, mouse: bool) -> Self {
+    self.mouse = mouse;
+    self
+  }
+
+  pub fn paste(mut self, paste: bool) -> Self {
+    self.paste = paste;
+    self
+  }
+
+  pub fn start(&mut self) {
+    let tick_delay = std::time::Duration::from_secs_f64(1.0 / self.tick_rate);
+    let render_delay = std::time::Duration::from_secs_f64(1.0 / self.frame_rate);
+    self.cancel();
+    self.cancellation_token = CancellationToken::new();
+    let _cancellation_token = self.cancellation_token.clone();
+    let _event_tx = self.event_tx.clone();
+    self.task = tokio::spawn(async move {
+      let mut reader = crossterm::event::EventStream::new();
+      let mut tick_interval = tokio::time::interval(tick_delay);
+      let mut render_interval = tokio::time::interval(render_delay);
+      _event_tx.send(Event::Init).unwrap();
+      loop {
+        let tick_delay = tick_interval.tick();
+        let render_delay = render_interval.tick();
+        let crossterm_event = reader.next().fuse();
+        tokio::select! {
+          _ = _cancellation_token.cancelled() => {
+            break;
+          }
+          maybe_event = crossterm_event => {
+            match maybe_event {
+              Some(Ok(evt)) => {
+                match evt {
+                  CrosstermEvent::Key(key) => {
+                    if key.kind == KeyEventKind::Press {
+                      _event_tx.send(Event::Key(key)).unwrap();
+                    }
+                  },
+                  CrosstermEvent::Mouse(mouse) => {
+                    _event_tx.send(Event::Mouse(mouse)).unwrap();
+                  },
+                  CrosstermEvent::Resize(x, y) => {
+                    _event_tx.send(Event::Resize(x, y)).unwrap();
+                  },
+                  CrosstermEvent::FocusLost => {
+                    _event_tx.send(Event::FocusLost).unwrap();
+                  },
+                  CrosstermEvent::FocusGained => {
+                    _event_tx.send(Event::FocusGained).unwrap();
+                  },
+                  CrosstermEvent::Paste(s) => {
+                    _event_tx.send(Event::Paste(s)).unwrap();
+                  },
+                }
+              }
+              Some(Err(_)) => {
+                _event_tx.send(Event::Error).unwrap();
+              }
+              None => {},
+            }
+          },
+          _ = tick_delay => {
+              _event_tx.send(Event::Tick).unwrap();
+          },
+          _ = render_delay => {
+              _event_tx.send(Event::Render).unwrap();
+          },
+        }
+      }
+    });
+  }
+
+  pub fn stop(&self) -> Result<()> {
+    self.cancel();
+    let mut counter = 0;
+    while !self.task.is_finished() {
+      std::thread::sleep(Duration::from_millis(1));
+      counter += 1;
+      if counter > 50 {
+        self.task.abort();
+      }
+      if counter > 100 {
+        log::error!("Failed to abort task in 100 milliseconds for unknown reason");
+        break;
+      }
+    }
+    Ok(())
+  }
+
+  pub fn enter(&mut self) -> Result<()> {
+    crossterm::terminal::enable_raw_mode()?;
+    crossterm::execute!(std::io::stderr(), EnterAlternateScreen, cursor::Hide)?;
+    if self.mouse {
+      crossterm::execute!(std::io::stderr(), EnableMouseCapture)?;
+    }
+    if self.paste {
+      crossterm::execute!(std::io::stderr(), EnableBracketedPaste)?;
+    }
+    self.start();
+    Ok(())
+  }
+
+  pub fn exit(&mut self) -> Result<()> {
+    self.stop()?;
+    if crossterm::terminal::is_raw_mode_enabled()? {
+      self.flush()?;
+      if self.paste {
+        crossterm::execute!(std::io::stderr(), DisableBracketedPaste)?;
+      }
+      if self.mouse {
+        crossterm::execute!(std::io::stderr(), DisableMouseCapture)?;
+      }
+      crossterm::execute!(std::io::stderr(), LeaveAlternateScreen, cursor::Show)?;
+      crossterm::terminal::disable_raw_mode()?;
+    }
+    Ok(())
+  }
+
+  pub fn cancel(&self) {
+    self.cancellation_token.cancel();
+  }
+
+  pub fn suspend(&mut self) -> Result<()> {
+    self.exit()?;
+    #[cfg(not(windows))]
+    signal_hook::low_level::raise(signal_hook::consts::signal::SIGTSTP)?;
+    Ok(())
+  }
+
+  pub fn resume(&mut self) -> Result<()> {
+    self.enter()?;
+    Ok(())
+  }
+
+  pub async fn next(&mut self) -> Option<Event> {
+    self.event_rx.recv().await
+  }
+}
+
+impl Deref for Tui {
+  type Target = ratatui::Terminal<Backend<std::io::Stderr>>;
+
+  fn deref(&self) -> &Self::Target {
+    &self.terminal
+  }
+}
+
+impl DerefMut for Tui {
+  fn deref_mut(&mut self) -> &mut Self::Target {
+    &mut self.terminal
+  }
+}
+
+impl Drop for Tui {
+  fn drop(&mut self) {
+    self.exit().unwrap();
+  }
+}
+```
+
+**[참고]**
+>
+> 왜 `stderr`를 사용할까요?
+>
+> 자세한 내용은 [FAQ](/faq/#should-i-use-stdout-or-stderr)를 참조하세요.
+>
+
+이제 다음과 같은 방식으로 깔끔하게 애플리케이션 실행 루프를 작성할 수 있습니다:
+
+```rust
+mod tui;
+
+impl App {
+  async fn run(&mut self) -> Result<()> {
+
+    let mut tui = tui::Tui::new()?
+            .tick_rate(4.0) // 초당 4틱
+            .frame_rate(30.0); // 초당 30프레임
+
+    tui.enter()?; // 이벤트 핸들러 시작, 원시 모드 진입, 대체 화면 진입
+
+    loop {
+
+      tui.draw(|f| { // Deref를 통해 tui.terminal.draw를 직접 호출
+        self.ui(f);
+      })?;
+
+      if let Some(evt) = tui.next().await { // 다음 이벤트가 도착할 때까지 비동기 대기
+        let mut maybe_action = self.handle_event(evt);
+        while let Some(action) = maybe_action {
+          maybe_action = self.update(action);
+        }
+      };
+
+      if self.should_quit {
+        break;
+      }
+    }
+
+    tui.exit()?; // 이벤트 핸들러 중지, 원시 모드 해제, 대체 화면 복귀
+
+    Ok(())
+  }
+}
+```
+
+### tracing을 활용한 로그 파일 기록 (터미널 오염 방지)
+
+TUI 애플리케이션에서는 표준 출력/표준 에러에 직접 로그를 출력하면 화면이 깨지므로 파일 로깅이 필수적입니다. `tracing` 및 관련 의존성을 추가합니다:
+
+```bash
+cargo add tracing-error tracing
+cargo add tracing-subscriber --features env-filter
+cargo add directories color-eyre # (선택 사항)
+```
+
+프로젝트의 적절한 모듈에 다음 코드를 배치하여 활용할 수 있습니다:
+
+```rust
+use std::{path::PathBuf, sync::LazyLock};
+
+use color_eyre::eyre::{Context, Result};
+use directories::ProjectDirs;
+use tracing::error;
+use tracing_error::ErrorLayer;
+use tracing_subscriber::{self, layer::SubscriberExt, util::SubscriberInitExt, Layer};
+
+pub static PROJECT_NAME: LazyLock<String> =
+    LazyLock::new(|| env!("CARGO_CRATE_NAME").to_uppercase().to_string());
+pub static DATA_FOLDER: LazyLock<Option<PathBuf>> = LazyLock::new(|| {
+    std::env::var(format!("{}_DATA", PROJECT_NAME.clone()))
+        .ok()
+        .map(PathBuf::from)
+});
+pub static LOG_ENV: LazyLock<String> =
+    LazyLock::new(|| format!("{}_LOGLEVEL", PROJECT_NAME.clone()));
+pub static LOG_FILE: LazyLock<String> = LazyLock::new(|| format!("{}.log", env!("CARGO_PKG_NAME")));
+
+fn project_directory() -> Option<ProjectDirs> {
+  ProjectDirs::from("com", "kdheepak", env!("CARGO_PKG_NAME"))
+}
+
+pub fn get_data_dir() -> PathBuf {
+  let directory = if let Some(s) = DATA_FOLDER.clone() {
+    s
+  } else if let Some(proj_dirs) = project_directory() {
+    proj_dirs.data_local_dir().to_path_buf()
+  } else {
+    PathBuf::from(".").join(".data")
+  };
+  directory
+}
+
+pub fn initialize_logging() -> Result<()> {
+  let directory = get_data_dir();
+  std::fs::create_dir_all(directory.clone())?;
+  let log_path = directory.join(LOG_FILE.clone());
+  let log_file = std::fs::File::create(log_path)?;
+  let log_filter = std::env::var("RUST_LOG")
+    .or_else(|_| std::env::var(LOG_ENV.clone()))
+    .unwrap_or_else(|_| format!("{}=info", env!("CARGO_CRATE_NAME")));
+  let file_subscriber = tracing_subscriber::fmt::layer()
+    .with_file(true)
+    .with_line_number(true)
+    .with_writer(log_file)
+    .with_target(false)
+    .with_ansi(false)
+    .with_filter(tracing_subscriber::filter::EnvFilter::builder().parse_lossy(log_filter));
+  tracing_subscriber::registry().with(file_subscriber).with(ErrorLayer::default()).init();
+  Ok(())
+}
+
+/// `std::dbg!` 매크로와 유사하지만, stdout으로 출력하는 대신
+/// `tracing` 이벤트를 발행합니다.
+///
+/// 발행되는 이벤트의 상세도(verbosity) 기본값은 `DEBUG`이며,
+/// 필요에 따라 직접 지정할 수 있습니다.
+#[macro_export]
+macro_rules! trace_dbg {
+    (target: $target:expr, level: $level:expr, $ex:expr) => {{
+        match $ex {
+            value => {
+                tracing::event!(target: $target, $level, ?value, stringify!($ex));
+                value
+            }
+        }
+    }};
+    (level: $level:expr, $ex:expr) => {
+        trace_dbg!(target: module_path!(), level: $level, $ex)
+    };
+    (target: $target:expr, $ex:expr) => {
+        trace_dbg!(target: $target, level: tracing::Level::DEBUG, $ex)
+    };
+    ($ex:expr) => {
+        trace_dbg!(level: tracing::Level::DEBUG, $ex)
+    };
+}
+```
+
+애플리케이션 시작 시 `main()` 함수에서 `initialize_logging()?`을 호출합니다.
+
+로그 레벨은 `${YOUR_CRATE_NAME}_LOGLEVEL` 환경 변수로 조정할 수 있습니다(지정하지 않을 경우 기본값은 `${CARGO_CRATE_NAME}=info`).
+
+또한 로그 파일의 저장 경로는 환경 변수에 따라 유연하게 결정됩니다. 자세한 내용은 [XDG 디렉터리 관련 절](../config-directories/)을 참조하세요.
+
+**[팁]**
+>
+> `tracing`과 연동되는 TUI 로거 위젯을 구성하려면 [`tui-logger`](https://github.com/gin66/tui-logger) 크레이트를 살펴보세요.
+>
+
+![상단 절반은 tui-logger 위젯으로 수직 분할된 TUI 터미널입니다. 하단 절반은 로그 파일에 `tail -f`를 실행한 출력을 보여주는 터미널입니다.](https://user-images.githubusercontent.com/1813121/254093932-46d8c6fd-c572-4675-bcaf-45a36eed51ff.png)
+
+### CLI 인자 파싱 (clap 연동)
+
+명령줄 인터페이스(CLI) 도구는 동작 방식을 제어하기 위해 다양한 입력 매개변수를 받습니다. [`clap`](https://docs.rs/clap/latest/clap/)(Command Line Argument Parser)은 이러한 인자들을 직관적이고 강력하게 파싱할 수 있도록 지원하는 Rust 라이브러리입니다.
+
+다음 코드처럼 derive 매크로 구문을 사용하려면 반드시 `derive` 피처를 활성화해야 합니다(`cargo add clap --features derive`).
+
+## 명령줄 인자 정의
+
+다음 스니펫에서는 `clap` 라이브러리를 사용하여 애플리케이션 실행 인자를 캡처하고 구조화하는 `Args` 구조체를 정의합니다:
+
+```rust
+use clap::Parser;
+
+#[derive(Parser, Debug)]
+#[command(version = version(), about = "ratatui template with crossterm and tokio")]
+struct Args {
+  /// App tick rate
+  #[arg(short, long, default_value_t = 1000)]
+  app_tick_rate: u64,
+}
+```
+
+여기서 `Args` 구조체는 하나의 명령줄 인자를 정의합니다:
+
+- `app_tick_rate`: 애플리케이션의 틱 속도(Tick rate)를 밀리초 단위로 지정합니다.
+
+기본값(1000)이 제공되므로 인자를 생략하더라도 애플리케이션이 정상적으로 동작합니다.
+
+## 버전 정보 표시
+
+CLI 도구의 일반적인 관례 중 하나는 `--version` 실행 시 상세 버전 정보를 표시하는 것입니다. 여기서는 Git 커밋 해시를 비롯한 다양한 메타데이터를 결합하여 풍부한 정보를 제공합니다.
+
+다음 `version()` 함수는 이러한 세부 정보를 구성합니다:
+
+```rust
+pub fn version() -> String {
+  let author = clap::crate_authors!();
+
+  let commit_hash = env!("RATATUI_TEMPLATE_GIT_INFO");
+
+  // let current_exe_path = PathBuf::from(clap::crate_name!()).display().to_string();
+  let config_dir_path = get_config_dir().unwrap().display().to_string();
+  let data_dir_path = get_data_dir().unwrap().display().to_string();
+
+  format!(
+    "\
+{commit_hash}
+
+Authors: {author}
+
+Config directory: {config_dir_path}
+Data directory: {data_dir_path}"
+  )
+}
+```
+
+이 함수는 [XDG 디렉터리 관련 절](../config-directories/)에 정의된 `get_data_dir()` 및 `get_config_dir()` 도우미 함수를 호출합니다.
+
+또한 Git 커밋 해시를 가져오기 위해 `RATATUI_TEMPLATE_GIT_INFO` 환경 변수를 참조합니다. 이 환경 변수는 빌드 타임에 `build.rs` 스크립트를 통해 주입할 수 있습니다:
+
+```rust
+  println!("cargo:rustc-env=RATATUI_TEMPLATE_GIT_INFO={}", git_describe);
+```
+
+사용자가 `--version` 플래그로 CLI 도구를 실행하면 작성자, 커밋 해시, 설정 디렉터리 및 데이터 디렉터리 경로를 아우르는 상세 버전 정보가 화면에 출력됩니다.
+
+![--version 출력 결과](https://user-images.githubusercontent.com/1813121/252721469-4d5ec38b-e868-46b4-b7b7-1c2c8bc496ac.png)
+
+위 `version()` 함수의 서식은 하나의 예시일 뿐이므로, 프로젝트 요구사항에 맞게 서식 문자열을 자유롭게 변경할 수 있습니다.
+
+참고를 위한 전체 `build.rs` 코드는 다음과 같습니다:
+
+```rust
+fn main() {
+  let git_output = std::process::Command::new("git").args(["rev-parse", "--git-dir"]).output().ok();
+  let git_dir = git_output.as_ref().and_then(|output| {
+    std::str::from_utf8(&output.stdout).ok().and_then(|s| s.strip_suffix('\n').or_else(|| s.strip_suffix("\r\n")))
+  });
+
+  // 헤드(HEAD)나 관련 ref가 변경되면 cargo에게 다시 빌드하도록 알립니다.
+  if let Some(git_dir) = git_dir {
+    let git_path = std::path::Path::new(git_dir);
+    let refs_path = git_path.join("refs");
+    if git_path.join("HEAD").exists() {
+      println!("cargo:rerun-if-changed={}/HEAD", git_dir);
+    }
+    if git_path.join("packed-refs").exists() {
+      println!("cargo:rerun-if-changed={}/packed-refs", git_dir);
+    }
+    if refs_path.join("heads").exists() {
+      println!("cargo:rerun-if-changed={}/refs/heads", git_dir);
+    }
+    if refs_path.join("tags").exists() {
+      println!("cargo:rerun-if-changed={}/refs/tags", git_dir);
+    }
+  }
+
+  let git_output =
+    std::process::Command::new("git").args(["describe", "--always", "--tags", "--long", "--dirty"]).output().ok();
+  let git_info = git_output.as_ref().and_then(|output| std::str::from_utf8(&output.stdout).ok().map(str::trim));
+  let cargo_pkg_version = env!("CARGO_PKG_VERSION");
+
+  // git_describe 기본값을 cargo_pkg_version으로 설정합니다.
+  let mut git_describe = String::from(cargo_pkg_version);
+
+  if let Some(git_info) = git_info {
+    // git_info에 CARGO_PKG_VERSION이 포함되어 있다면 그대로 사용합니다.
+    // 그렇지 않다면 CARGO_PKG_VERSION을 앞에 덧붙입니다.
+    if git_info.contains(cargo_pkg_version) {
+      // 커밋 sha 앞의 'g' 접두사를 제거합니다.
+      let git_info = &git_info.replace('g', "");
+      git_describe = git_info.to_string();
+    } else {
+      git_describe = format!("v{}-{}", cargo_pkg_version, git_info);
+    }
+  }
+
+  println!("cargo:rustc-env=RATATUI_TEMPLATE_GIT_INFO={}", git_describe);
+}
+```
+
+### 설정 디렉터리 표준 경로 관리
+
+명령줄 도구나 TUI 애플리케이션에서 파일과 디렉터리를 올바르게 다루면 사용자의 작업 흐름과 자연스럽게 융합되고 표준화된 환경을 제공할 수 있습니다. Linux 및 유닉스 계열 시스템의 핵심 표준 중 하나는 XDG 기본 디렉터리 명세(XDG Base Directory Specification)입니다.
+
+왜 XDG Base Directory 명세인가?
+
+XDG Base Directory 명세는 사용자 파일의 저장 위치를 체계화하여 홈 디렉터리를 깔끔하게 유지할 수 있도록 돕는 표준 규약입니다. 이 명세를 준수하면 사용자가 예상하는 디렉터리에 설정 및 데이터 파일이 저장되므로 애플리케이션의 동작이 예측 가능해지고 높은 사용성을 확보할 수 있습니다.
+
+## `directories-rs`를 활용한 경로 해석
+
+`directories-rs` 라이브러리는 XDG Base Directory 명세를 포함하여 운영체제별 표준 관례에 따라 공통 디렉터리(설정, 데이터, 캐시 등)를 손쉽게 찾을 수 있는 직관적인 Rust 인터페이스를 제공합니다.
+
+1. `Cargo.toml`에 `directories` 크레이트를 추가합니다:
+
+   ```bash
+   cargo add directories
+   ```
+
+2. `ProjectDirs` 구조체를 사용하여 애플리케이션의 식별자(한정자, 조직, 프로젝트명)를 바탕으로 `data_dir` 및 `config_dir`을 반환하는 도우미 함수를 작성합니다.
+
+3. 사용자가 환경 변수를 통해 임의의 위치를 지정할 수 있도록 오버라이드 기능을 열어둡니다. 이 방식은 격리된 테스트 환경이나 사용자 고유의 파일 구조를 지원할 때 매우 유용합니다.
+
+4. 설정 및 데이터 디렉터리의 위치를 사용자가 손쉽게 확인할 수 있도록 `--version` 실행 시 해당 경로를 출력해 주는 것이 좋습니다. 자세한 내용은 [명령줄 인자 파싱](../cli-arguments/) 절을 참조하세요.
+
+다음은 `get_data_dir()` 및 `get_config_dir()` 함수의 구현 예제입니다:
+
+```rust
+use std::path::PathBuf;
+
+use color_eyre::eyre::{self, WrapErr};
+use directories::ProjectDirs;
+
+pub fn get_data_dir() -> eyre::Result<PathBuf> {
+  let directory = if let Ok(s) = std::env::var("RATATUI_TEMPLATE_DATA") {
+    PathBuf::from(s)
+  } else if let Some(proj_dirs) = ProjectDirs::from("com", "kdheepak", "ratatui-template") {
+    proj_dirs.data_local_dir().to_path_buf()
+  } else {
+    return Err(eyre::eyre!("Unable to find data directory for ratatui-template"));
+  };
+  Ok(directory)
+}
+
+pub fn get_config_dir() -> eyre::Result<PathBuf> {
+  let directory = if let Ok(s) = std::env::var("RATATUI_TEMPLATE_CONFIG") {
+    PathBuf::from(s)
+  } else if let Some(proj_dirs) = ProjectDirs::from("com", "kdheepak", "ratatui-template") {
+    proj_dirs.config_local_dir().to_path_buf()
+  } else {
+    return Err(eyre::eyre!("Unable to find config directory for ratatui-template"));
+  };
+  Ok(directory)
+}
+```
+
+코드의 `"com"`, `"kdheepak"`, `"ratatui-template"` 부분은 개발자 고유 식별자나 조직명, 그리고 실제 CLI 도구의 이름으로 변경하여 사용하면 됩니다.
+
+예를 들어 <https://kdheepak.com> 도메인을 소유하고 있다면 `com.kdheepak.ratatui-app` 형태의 네임스페이스를 지정하여 다른 애플리케이션과의 디렉터리 충돌을 원천 방지할 수 있습니다.
+
+예를 들어 <https://kdheepak.com> 도메인을 소유하고 있
+### 외부 에디터(Vim) 서브프로세스 호출 및 복귀
+
+이번 레시피에서는 실행 중인 TUI 애플리케이션 내부에서 외부 편집기(Vim 등)를 실행하는 기법을 알아봅니다. TUI 화면과 터미널 모드를 일시적으로 해제하고 외부 명령을 실행한 뒤, 작업이 끝나면 원래의 TUI 화면으로 매끄럽게 복귀하는 전체 워크플로를 다룹니다.
+
+전체 소스 코드:
+
+```rust
+// ANCHOR: all
+// ANCHOR: imports
+use ratatui::{
+    backend::CrosstermBackend,
+    crossterm::{
+        event::{self, Event, KeyCode, KeyEventKind},
+        terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+        ExecutableCommand,
+    },
+    widgets::Paragraph,
+    DefaultTerminal, Frame,
+};
+use std::io::{stdout, Result};
+use std::process::Command;
+
+type Terminal = ratatui::Terminal<CrosstermBackend<std::io::Stdout>>;
+// ANCHOR_END: imports
+
+// ANCHOR: action_enum
+enum Action {
+    EditFile,
+    Quit,
+    None,
+}
+// ANCHOR_END: action_enum
+
+// ANCHOR: main
+fn main() -> Result<()> {
+    let terminal = ratatui::init();
+    let app_result = run(terminal);
+    ratatui::restore();
+    app_result
+}
+// ANCHOR_END: main
+
+// ANCHOR: run
+fn run(mut terminal: DefaultTerminal) -> Result<()> {
+    loop {
+        terminal.draw(draw)?;
+        match handle_events()? {
+            Action::EditFile => run_editor(&mut terminal)?,
+            Action::Quit => break,
+            Action::None => {}
+        }
+    }
+    Ok(())
+}
+// ANCHOR_END: run
+
+// ANCHOR: handle-events
+fn handle_events() -> Result<Action> {
+    if !event::poll(std::time::Duration::from_millis(16))? {
+        return Ok(Action::None);
+    }
+    match event::read()? {
+        Event::Key(key) if key.kind == KeyEventKind::Press => match key.code {
+            KeyCode::Char('q') => Ok(Action::Quit),
+            KeyCode::Char('e') => Ok(Action::EditFile),
+            _ => Ok(Action::None),
+        },
+        _ => Ok(Action::None),
+    }
+}
+// ANCHOR_END: handle-events
+
+// ANCHOR: run_editor
+fn run_editor(terminal: &mut Terminal) -> Result<()> {
+    stdout().execute(LeaveAlternateScreen)?;
+    disable_raw_mode()?;
+    Command::new("vim").arg("/tmp/a.txt").status()?;
+    stdout().execute(EnterAlternateScreen)?;
+    enable_raw_mode()?;
+    terminal.clear()?;
+    Ok(())
+}
+// ANCHOR_END: run_editor
+
+// ANCHOR: draw
+fn draw(frame: &mut Frame) {
+    frame.render_widget(
+        Paragraph::new("Hello ratatui! (press 'q' to quit, 'e' to edit a file)"),
+        frame.area(),
+    );
+}
+// ANCHOR_END: draw
+// ANCHOR_END: all
+```
+
+## 환경 구성 및 기본 구조
+
+먼저 `main` 함수와 이벤트 처리 루프를 살펴보겠습니다:
+
+```rust
+enum Action {
+    EditFile,
+    Quit,
+    None,
+}
+
+fn main() -> Result<()> {
+    let terminal = ratatui::init();
+    let app_result = run(terminal);
+    ratatui::restore();
+    app_result
+}
+
+fn run(mut terminal: DefaultTerminal) -> Result<()> {
+    loop {
+        terminal.draw(draw)?;
+        match handle_events()? {
+            Action::EditFile => run_editor(&mut terminal)?,
+            Action::Quit => break,
+            Action::None => {}
+        }
+    }
+    Ok(())
+}
+
+fn handle_events() -> Result<Action> {
+    if !event::poll(std::time::Duration::from_millis(16))? {
+        return Ok(Action::None);
+    }
+    match event::read()? {
+        Event::Key(key) if key.kind == KeyEventKind::Press => match key.code {
+            KeyCode::Char('q') => Ok(Action::Quit),
+            KeyCode::Char('e') => Ok(Action::EditFile),
+            _ => Ok(Action::None),
+        },
+        _ => Ok(Action::None),
+    }
+}
+```
+
+`main` 함수에서 터미널을 초기화한 후 `run` 루프로 진입하여 화면을 렌더링하고 사용자 입력을 처리합니다. `handle_events` 함수는 키 이벤트를 감지하여 그에 알맞은 `Action`을 반환합니다. 사용자가 `'e'`를 누르면 `Action::EditFile`이 발생하여 `run_editor` 함수가 실행됩니다.
+
+## Vim 서브프로세스 실행
+
+이제 `Action::EditFile` 액션을 처리하는 `run_editor` 함수의 세부 동작을 살펴보겠습니다:
+
+```rust
+fn run_editor(terminal: &mut Terminal) -> Result<()> {
+    stdout().execute(LeaveAlternateScreen)?;
+    disable_raw_mode()?;
+    Command::new("vim").arg("/tmp/a.txt").status()?;
+    stdout().execute(EnterAlternateScreen)?;
+    enable_raw_mode()?;
+    terminal.clear()?;
+    Ok(())
+}
+```
+
+TUI 앱 내에서 Vim과 같은 대화형 프로그램을 실행하려면 먼저 터미널 제어권을 완전히 넘겨주어야 합니다.
+
+`run_editor` 함수는 다음과 같은 순서로 제어권을 전환합니다:
+1. 대체 화면에서 빠져나오고(`LeaveAlternateScreen`) 원시 모드를 해제(`disable_raw_mode`)하여 터미널을 기본 상태로 복원합니다. 이는 애플리케이션 종료 시 [`ratatui::restore`](https://docs.rs/ratatui/latest/ratatui/fn.restore.html)가 수행하는 복원 작업과 동일합니다.
+2. `Command::new("vim").arg("/tmp/a.txt").status()`를 실행하여 지정된 파일을 열 자식 프로세스를 띄웁니다. 이 순간 터미널의 모든 입출력 제어권은 Vim에 넘어갑니다.
+3. 부모 프로세스인 TUI 앱은 자식 프로세스가 종료될 때까지 대기합니다.
+4. 사용자가 Vim을 저장하고 종료하면, TUI 앱이 다시 실행 흐름을 이어받아 대체 화면에 진입하고(`EnterAlternateScreen`) 원시 모드를 다시 켭니다(`enable_raw_mode`).
+5. 마지막으로 `terminal.clear()`를 호출해 이전 화면 잔상을 말끔히 지우고 TUI를 다시 렌더링합니다.
+
+**[참고]**
+>
+> 앱 내에서 서브프로세스로 대화형 프로그램을 실행할 때는 입출력 스트림의 완전한 제어권을 넘겨주어야 해당 프로그램이 터미널 화면을 정상적으로 그릴 수 있습니다.
+>
+> 위 예제는 단일 스레드 기반의 단순 루프를 사용했습니다. 그러나 [컴포넌트 템플릿(component template)](https://github.com/ratatui/templates)처럼 비동기 이벤트 스트림을 백그라운드 태스크로 읽는 구조에서는 주의가 필요합니다. Vim을 실행하기 전에 이벤트 수신 태스크를 일시 중지하지 않으면, Vim이 받아야 할 키 입력을 백그라운드 태스크가 가로채어 제대로 동작하지 않을 수 있습니다.
+>
+> 컴포넌트 템플릿의 [`tui` 모듈](https://github.com/ratatui/templates/blob/5e823efc871107345d59e5deff9284235c1f0bbc/component/template/src/tui.rs)을 사용하는 경우 다음과 같이 명시적으로 이벤트 핸들러를 종료한 후 재진입합니다:
+>
+> ```rust
+> Action::EditFile => {
+>   tui.exit()?;
+>   let cmd = String::from("vim");
+>   let cmd_args = vec!["/tmp/a.txt".into()];
+>   let status = std::process::Command::new(&command).args(&args).status()?;
+>   if !status.success() {
+>     eprintln!("\nCommand failed with status: {}", status);
+>   }
+>   tui.enter()?;
+>   tui.terminal.clear();
+> }
+> ```
+>
+> 또한 외부 프로세스에서 TUI로 복귀할 때 터미널 응답 문자열(예: Vim이 배경색 확인을 위해 보낸 쿼리에 대한 터미널의 ANSI 응답)이 TUI 화면에 잔상으로 찍히는 문제가 발생할 수 있습니다. 이는 복귀 시점에 stdin으로 들어오는 응답을 Crossterm 이벤트 스트림이 먼저 소비해 버리기 때문입니다. 관련 논의는 [orhun/rattler-build@84ea16a](https://github.com/orhun/rattler-build/commit/84ea16a4f5af33e2703b6330fcb977065263cef6) 및 [kdheepak/taskwarrior-tui#46](https://github.com/kdheepak/taskwarrior-tui/issues/46)에서 확인할 수 있으며, 컴포넌트 템플릿처럼 `select!` + `cancellation_token` 조합으로 이벤트 태스크를 확실히 정리하면 이 문제를 원천 차단할 수 있습니다.
+>
+
+## 실행 및 동작 확인
+
+프로그램을 실행하면 터미널에 `"Hello ratatui! (press 'q' to quit, 'e' to edit a file)"` 메시지가 렌더링됩니다. `'e'`를 누르면 즉시 Vim이 실행되어 임시 파일을 편집할 수 있으며, `:wq` 등으로 Vim을 닫으면 직전의 Ratatui 화면으로 복귀합니다.
+
+`Action::EditFile` 처리 블록의 실행 명령을 변경하면 사용자가 선호하는 다른 편집기(`nvim`, `nano`, `hx` 등)를 손쉽게 호출할 수 있습니다.
+
+**[팁]**
+>
+> 시스템의 `$EDITOR` 환경 변수에 지정된 편집기를 실행하고, 사용자가 수정한 버퍼 내용을 애플리케이션 내부 변수로 다시 읽어오고 싶다면 [`edit`](https://crates.io/crates/edit) 크레이트를 사용할 수 있습니다. `VISUAL`이나 `EDITOR` 환경 변수를 바탕으로 편집기 호출 로직을 더욱 정밀하게 제어하고 싶다면 [`editor-command`](https://docs.rs/editor-command/latest/editor_command) 크레이트도 유용합니다.
+>
+> 자식 프로세스를 호출하지 않고 애플리케이션 내부에서 직접 Vim 스타일의 텍스트 편집 기능을 제공하고 싶다면 Ratatui 생태계 위젯인 [`edtui`](https://github.com/preiter93/edtui)를 고려해 보세요.
+>
+
+### tui-rs에서 Ratatui로 마이그레이션하기
+
+[Ratatui](https://github.com/tui-rs-revival/ratatui)는 개발이 중단된 [tui-rs](https://github.com/fdehau/tui-rs/) 프로젝트를 이어받아 지속적인 유지보수와 기능 확장을 진행 중인 공식 포크 프로젝트입니다.
+
+기존 애플리케이션이나 라이브러리를 Ratatui로 전환하는 방식은 크게 세 가지가 있습니다:
+
+- `tui-rs` 의존성을 `ratatui`로 완전 교체 (가장 권장되는 방식)
+- 패키지 별칭(package alias)을 활용하여 `ratatui`를 `tui`로 이름 매핑 후 드롭인 대체
+- 피처 플래그를 통해 `tui`와 `ratatui`를 동시 지원
+
+## 1. Ratatui로 완전 교체하기
+
+신규 프로젝트나 자체 유지보수 중인 애플리케이션에 가장 적합한 방식입니다. `Cargo.toml`에서 `tui` 의존성을 `ratatui`로 교체하고, 전체 소스 코드에서 `tui::`를 `ratatui::`로 찾아 바꾸기(find and replace)를 수행합니다.
+
+```toml
+ratatui = { version = "0.28.0" }
+crossterm = { version = "0.28.0" }
+```
+
+## 2. 드롭인 대체재로 사용하기
+
+기존 코드베이스의 `use tui::...` 구문을 수정하지 않고 신속하게 전환하려면, `Cargo.toml`의 패키지 별칭 기능을 사용합니다:
+
+```toml
+tui = { package = "ratatui", version = "0.28.0", features = ["crossterm"] }
+crossterm = { version = "0.28.0" }
+```
+
+## 3. tui와 ratatui 동시 지원하기
+
+다양한 하위 의존성을 수용해야 하는 범용 라이브러리의 경우, Cargo 피처 플래그를 두어 컴파일 타임에 `tui`와 `ratatui` 중 하나를 선택하도록 설계할 수 있습니다. 대표적인 실제 구현 사례로는 [tui-logger](https://github.com/gin66/tui-logger) 크레이트가 있습니다.
+
+## 하위 호환성 및 주요 변경 사항
+
+- [BREAKING-CHANGES.md](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)
+- [breaking changes](https://github.com/ratatui/ratatui/pulls?q=is%3Apr+label%3A%22breaking+change%22+is%3Aclosed) 라벨이 지정된 풀 리퀘스트(PR) 목록
+
+- [BREAKING-CHANGES.md](https://github.c
+### 완성된 TUI 앱 패키징 및 배포
+
+애플리케이션을 완성하고 나면 널리 배포하여 사용자들에게 제공할 단계에 이릅니다. 다음은 Ratatui 커뮤니티(Discord 쇼케이스 채널 및 포럼)에서 널리 권장하는 릴리스 모범 사례 가이드라인입니다.
+
+## 릴리스 체크리스트
+
+- `Cargo.lock` 파일을 버전 관리 시스템(Git)에 반드시 커밋하세요. 바이너리 애플리케이션의 재현 가능한 빌드를 위해 필수적입니다.
+- 설치 안내 명령어에 `--locked` 플래그를 명시하세요(예: `cargo install --locked my-app`). 사용자가 개발자가 검증한 정확한 의존성 버전으로 빌드하도록 보장합니다.
+- 프로젝트에 충실한 `README.md`를 작성하세요. 다음 내용을 포함하는 것이 좋습니다:
+  - 애플리케이션의 핵심 목적 및 특징 요약
+  - 주요 단축키(Keybindings) 및 사용법 안내
+  - 실행 화면을 보여주는 스크린샷 또는 애니메이션 GIF
+- 명확한 `LICENSE` 파일을 포함하세요. 오픈소스 커뮤니티에서는 보통 MIT 또는 Apache-2.0 라이선스가 널리 채택됩니다. 선택에 가이드가 필요하다면 ChooseALicense를 참고하세요.
+- `Cargo.toml`의 릴리스 프로필에 바이너리 크기 및 성능 최적화 옵션을 적용하세요.
+- GitHub Actions 기반의 자동 배포를 위해 `release-plz` 도입을 검토해 보세요. 릴리스 PR 생성부터 태그 발행까지 릴리스 전 과정을 자동화해 줍니다.
+- Awesome Ratatui 목록, Ratatui Discord, Ratatui Forum에 프로젝트를 등록하고 소개하세요. 초기 사용자 피드백을 확보하는 데 큰 도움이 됩니다.
+
+## 스크린샷 및 데모 영상 제작 팁
+
+TUI 도구의 첫인상을 결정짓는 것은 직관적인 스크린샷과 데모 영상입니다. 스크린샷과 GIF 생성을 스크립트로 자동화하려면 [VHS](https://github.com/charmbracelet/vhs) 도구를 사용하는 것을 적극 권장합니다. Ratatui 공식 저장소(Ratatui repository)의 위젯 예제 디렉터리에 포함된 `.tape` 파일들이 훌륭한 레퍼런스가 됩니다.
+
+효과적인 데모 제작을 위한 핵심 팁:
+
+
+- 배경색: 다크 테마(어두운 배경)를 기본으로 채택하세요. 밝은 배경은 가독성이 떨어지고 눈의 피로를 유발하기 쉽습니다.
+- 색상 팔레트: 시각적 완성도가 높은 테마를 선택하세요. Ratatui 공식 문서의 'Aardvark Blue'나 널리 사랑받는 'Catppuccin', 'Solarized' 등이 좋은 선택지입니다.
+- 해상도: 가로 너비를 1200px 내외로 맞추는 것이 좋습니다. GitHub 리포지토리 메인과 crates.io 상세 페이지의 레이아웃 폭에 자연스럽게 들어맞습니다.
+- 폰트 크기: GitHub 본문 텍스트와 시각적 균형을 이룰 수 있는 크기를 선택하세요. VHS의 기본 폰트 크기가 대체로 적당합니다.
+- 터미널 입력 숨김: VHS의 `Hide`와 `Show` 디렉티브를 사용하여 바이너리 실행 명령어 타이핑 과정을 숨기고 완성된 TUI 화면부터 노출하면 한결 정돈된 인상을 줍니다.
+- 화면 전환 딜레이: 화면 구성이 변경된 후에는 최소 2초가량 대기(`Sleep 2s`)하여 시청자가 변경 내용을 충분히 인지할 수 있도록 배려하세요.
+- 저장소 용량 관리: 무거운 GIF 파일을 Git 저장소에 직접 커밋하면 클론 속도가 크게 저하됩니다. VHS의 발행 기능(`vhs publish`)을 이용하거나, GitHub 릴리스/이슈 첨부 이미지 URL을 활용하세요.
+- 신속한 본론 진입: 인트로 스플래시나 로딩 화면에 불필요한 시간을 할애하지 마세요. 사용자의 시선을 즉시 사로잡을 수 있도록 핵심 기능 화면을 곧바로 보여주는 것이 효과적입니다.
+
+## 컴파일 최적화
+
+릴리스 빌드 시 바이너리 크기를 줄이고 실행 성능을 극대화하기 위해 `Cargo.toml`에 컴파일러 최적화 설정을 추가합니다:
+
+```toml
+[profile.release]
+codegen-units = 1 # 컴파일러가 전체 크레이트를 단일 단위로 최적화하도록 설정합니다.
+lto = true        # 링크 타임 최적화(LTO)를 활성화합니다.
+opt-level = "s"   # 바이너리 크기 최소화를 우선합니다(최대 성능이 필요하다면 "3" 사용).
+strip = true      # 최종 바이너리에서 디버그 심볼과 심볼 테이블을 제거합니다.
+```
+
+### 참고 자료
+
+- [codegen-units]: 병렬 코드 생성 단위 수. 값을 줄이면 최적화 효율이 올라가지만 컴파일 시간이 늘어납니다.
+- [lto]: 크레이트 간 경계를 넘어 링크 단계에서 인라인화와 불필요 코드 제거를 수행합니다.
+- [opt-level]: 컴파일러의 최적화 목표 설정(`3`: 최고 속도, `s`/`z`: 크기 최소화).
+- [strip]: 바이너리 용량을 대폭 줄이기 위해 불필요한 디버그 심볼을 분리·제거합니다.
+
+
+
+## 레이아웃, 렌더링 및 테스트 레시피
+### 위젯 정중앙 배치
+
+문제
+
+지정된 터미널 영역의 정중앙에 위젯을 정렬하여 배치하고 싶습니다.
+
+해결 방법
+
+위젯을 중앙에 배치하려면 대상 부모 영역의 너비와 높이에서 위젯 자체의 크기를 뺀 후 이를 2로 나누어 시작 x, y 좌표를 계산하면 됩니다.
+
+Ratatui에서는 이러한 계산을 수동으로 하지 않아도 되도록 [`Rect`]에 `.centered_vertically()` 및 `.centered_horizontally()` 메서드를 제공합니다.
+
+### 가로 중앙 정렬
+
+```rust
+use ratatui::layout::{Constraint, Rect};
+
+fn center_horizontal(area: Rect, width: u16) -> Rect {
+    area.centered_horizontally(Constraint::Length(width))
+}
+```
+
+### 세로 중앙 정렬
+
+```rust
+use ratatui::layout::{Constraint, Rect};
+
+fn center_vertical(area: Rect, height: u16) -> Rect {
+    area.centered_vertically(Constraint::Length(height))
+}
+```
+
+### 가로 및 세로 동시 중앙 정렬
+
+`.centered` 메서드를 사용하면 가로와 세로 제약 조건을 한 번에 전달하여 정중앙 `Rect`를 얻을 수 있습니다:
+
+```rust
+/// Centers a [`Rect`] within another [`Rect`] using the provided [`Constraint`]s.
+///
+/// # Examples
+///
+/// ```rust
+/// use ratatui::layout::{Constraint, Rect};
+/// use recipes::layout::center;
+///
+/// let area = Rect::new(0, 0, 100, 100);
+/// let horizontal = Constraint::Percentage(20);
+/// let vertical = Constraint::Percentage(30);
+///
+/// let centered = center(area, horizontal, vertical);
+/// ```
+pub fn center(area: Rect, horizontal: Constraint, vertical: Constraint) -> Rect {
+    area.centered(horizontal, vertical)
+}
+```
+
+### 위젯 중앙 정렬 렌더링 예제
+
+이 메서드를 활용하면 화면 크기가 변하더라도 텍스트나 위젯을 정중앙에 안정적으로 렌더링할 수 있습니다:
+
+```rust
+fn render(frame: &mut Frame) {
+    let text = Text::raw("Hello world!");
+    let area = frame.area().centered(
+        Constraint::Length(text.width() as u16),
+        Constraint::Length(1),
+    );
+    frame.render_widget(text, area);
+}
+```
+
+### 팝업 다이얼로그
+
+중앙 정렬의 가장 흔한 사용 사례는 모달 형태의 팝업 창입니다. 팝업을 그릴 때는 팝업 아래에 깔린 기존 텍스트가 겹쳐 보이지 않도록 콘텐츠를 그리기 전에 먼저 [`Clear`] 위젯으로 해당 영역을 지워야 합니다:
+
+```rust
+fn render_popup(frame: &mut Frame) {
+    let area = frame.area().centered(
+        Constraint::Percentage(20),
+        Constraint::Length(3), // 상단/하단 테두리 + 내부 텍스트 1줄
+    );
+    let popup = Paragraph::new("Popup content").block(Block::bordered().title("Popup"));
+    frame.render_widget(Clear, area);
+    frame.render_widget(popup, area);
+}
+```
+
+## 요약
+
+위젯을 중앙에 배치할 때는 대상 영역 한가운데에 위치하는 `Rect`를 구하고 그 영역에 위젯을 렌더링합니다. 좌표 계산은 수작업 대신 [`Rect`]의 `.centered`, `.centered_horizontally()`, `.centered_vertically()` 메서드를 활용하면 안전하고 간결합니다.
+
+**[참고]**
+>
+> 영역 내부에서 줄바꿈된 여러 줄의 텍스트를 세로 방향으로 자동 중앙 정렬해 주는 내장 기능은 아직 제공되지 않습니다. 이러한 레이아웃이 필요하다면 textwrap 크레이트 등으로 줄바꿈을 미리 계산하여 텍스트의 실제 높이를 측정한 뒤, 그 높이를 기준으로 `Constraint::Length(height)`를 지정하는 방식을 권장합니다.
+>
+
+이 레시피의 전체 코드는 공식 저장소에서 확인할 수 있습니다:
+<https://github.com/ratatui/ratatui-website/blob/main/code/recipes/how-to-misc/src/layout.rs>
+
+## 관련 참고 자료
+
+팝업 다이얼로그를 더욱 손쉽게 구축할 수 있도록 돕는 서드파티 라이브러리:
+
+- [tui-popup](https://crates.io/crates/tui-popup)
+- [tui-confirm-dialog](https://crates.io/crates/tui-confirm-dialog)
+
+- [tui-popup](https://crates.io/crates/t
+### 테두리 붕괴(Collapse Borders) 기법
+
+화면을 여러 패널로 나누고 각 패널에 테두리를 두르는 레이아웃은 TUI 애플리케이션에서 매우 일반적입니다. 하지만 인접한 두 테두리가 나란히 렌더링되면 경계선이 이중으로 생겨 투박해 보입니다:
+
+![problem](https://user-images.githubusercontent.com/381361/279935613-01b5083d-dcca-4ee3-981c-38fe700bbfe4.png)
+
+위 화면은 다음 코드로 작성된 예제입니다:
+
+```rust
+fn draw(frame: &mut Frame) {
+    // create a layout that splits the screen into 2 equal columns and the right column
+    // into 2 equal rows
+    let [left, right] = Layout::horizontal([Constraint::Fill(1); 2]).areas(frame.area());
+    let [top_right, bottom_right] = Layout::vertical([Constraint::Fill(1); 2]).areas(right);
+
+    frame.render_widget(Block::bordered().title("Left Block"), left);
+    frame.render_widget(Block::bordered().title("Top Right Block"), top_right);
+    frame.render_widget(Block::bordered().title("Bottom Right Block"), bottom_right);
+}
+```
+
+테두리 붕괴(Collapse borders) 기법을 적용하면 맞닿은 경계선을 하나로 깔끔하게 결합할 수 있습니다:
+
+![solution](https://user-images.githubusercontent.com/381361/279935618-3b411b45-1a02-4f4c-af9f-7b68f766023e.png)
+
+Ratatui 0.30부터 도입된 `merge_borders` 메서드와 `Spacing::Overlap` 설정을 이용하면 테두리 붕괴를 손쉽게 구현할 수 있습니다:
+
+1. `Spacing`과 `MergeStrategy`를 임포트합니다:
+
+    ```rust
+    use ratatui::{
+        layout::{Constraint, Layout, Spacing},
+        symbols::merge::MergeStrategy,
+        widgets::Block,
+        DefaultTerminal, Frame,
+    };
+    ```
+
+2. 레이아웃에 `.spacing(Spacing::Overlap(1))`을 지정하여 인접한 패널의 테두리가 1셀씩 겹치도록 배치합니다:
+
+    ```rust
+    // Spacing::Overlap(1)을 지정하여 테두리 1칸을 중첩시킵니다.
+    let [left, right] = Layout::horizontal([Constraint::Fill(1); 2])
+        .spacing(Spacing::Overlap(1))
+        .areas(frame.area());
+    let [top_right, bottom_right] = Layout::vertical([Constraint::Fill(1); 2])
+        .spacing(Spacing::Overlap(1))
+        .areas(right);
+    ```
+
+3. 블록에 `.merge_borders(MergeStrategy::Exact)`를 적용하여 겹쳐진 테두리 교차점이 올바른 연결 기호(`┬`, `┴`, `┼` 등)로 병합되도록 합니다:
+
+    ```rust
+    // merge_borders(MergeStrategy::Exact)를 사용하여 테두리를 자동 병합합니다.
+    let left_block = Block::bordered()
+        .title("Left Block")
+        .merge_borders(MergeStrategy::Exact);
+
+    let top_right_block = Block::bordered()
+        .title("Top Right Block")
+        .merge_borders(MergeStrategy::Exact);
+
+    let bottom_right_block = Block::bordered()
+        .title("Bottom Right Block")
+        .merge_borders(MergeStrategy::Exact);
+    ```
+
+`merge_borders`에 `MergeStrategy::Exact` 또는 `MergeStrategy::Fuzzy`를 전달하면 복잡한 테두리 교차점 병합을 엔진이 자동으로 처리해 줍니다. `Spacing::Overlap(1)`은 두 패널이 경계 셀을 공유하도록 공간을 배치하는 역할을 합니다.
+
+**[팁]**
+>
+> Ratatui 0.30의 이 방식은 이전 버전에서 복잡한 수동 테두리 세트 조합이나 조건부 테두리 렌더링을 일일이 제어해야 했던 번거로움을 완전히 해결해 줍니다. 구버전 Ratatui를 사용 중이라면 커스텀 테두리 기호를 수동 지정하는 기존 기법을 적용해야 합니다.
+>
+
+전체 소스 코드는 공식 저장소에서 확인할 수 있습니다:
+<https://github.com/ratatui/ratatui-website/blob/main/code/recipes/how-to-collapse-borders>
+
+```rust
+use std::time::Duration;
+
+use color_eyre::Result;
+use ratatui::crossterm::event::{self, Event};
+// ANCHOR: imports
+use ratatui::{
+    layout::{Constraint, Layout, Spacing},
+    symbols::merge::MergeStrategy,
+    widgets::Block,
+    DefaultTerminal, Frame,
+};
+// ANCHOR_END: imports
+
+/// This example shows how to use the new Ratatui v0.30 border merging feature to collapse borders
+/// between widgets.
+/// See https://ratatui.rs/how-to/layout/collapse-borders for more info
+fn main() -> Result<()> {
+    color_eyre::install()?;
+    let terminal = ratatui::init();
+    let result = run(terminal);
+    ratatui::restore();
+    result
+}
+
+fn run(mut terminal: DefaultTerminal) -> Result<()> {
+    loop {
+        terminal.draw(draw)?;
+        if key_pressed()? {
+            return Ok(());
+        }
+    }
+}
+
+fn key_pressed() -> Result<bool> {
+    Ok(event::poll(Duration::from_millis(16))? && matches!(event::read()?, Event::Key(_)))
+}
+
+fn draw(frame: &mut Frame) {
+    // create a layout that splits the screen into 2 equal columns and the right column
+    // into 2 equal rows
+
+    // ANCHOR: layout
+    // Use Spacing::Overlap(1) to make the borders overlap
+    let [left, right] = Layout::horizontal([Constraint::Fill(1); 2])
+        .spacing(Spacing::Overlap(1))
+        .areas(frame.area());
+    let [top_right, bottom_right] = Layout::vertical([Constraint::Fill(1); 2])
+        .spacing(Spacing::Overlap(1))
+        .areas(right);
+    // ANCHOR_END: layout
+
+    // ANCHOR: blocks
+    // Use merge_borders(MergeStrategy::Exact) to automatically handle border merging
+    let left_block = Block::bordered()
+        .title("Left Block")
+        .merge_borders(MergeStrategy::Exact);
+
+    let top_right_block = Block::bordered()
+        .title("Top Right Block")
+        .merge_borders(MergeStrategy::Exact);
+
+    let bottom_right_block = Block::bordered()
+        .title("Bottom Right Block")
+        .merge_borders(MergeStrategy::Exact);
+    // ANCHOR_END: blocks
+
+    frame.render_widget(left_block, left);
+    frame.render_widget(top_right_block, top_right);
+    frame.render_widget(bottom_right_block, bottom_right);
+}
+```
+
+### 동적 레이아웃 구성
+
+실제 애플리케이션의 화면 요소는 사용자 인터랙션이나 데이터 상태에 따라 동적으로 달라집니다. 예를 들어 채팅 앱에서는 메시지 목록이 길어짐에 따라 입력창의 크기를 유연하게 조절할 수 있습니다:
+
+```rust
+fn get_layout_based_on_messages(msg_count: usize, f: &Frame) -> Rc<[Rect]> {
+    let msg_percentage = if msg_count > 50 { 80 } else { 50 };
+
+    Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([
+            Constraint::Percentage(msg_percentage),
+            Constraint::Percentage(100 - msg_percentage),
+        ])
+        .split(f.area())
+}
+```
+
+키보드 단축키나 이벤트에 따라 패널 비율을 즉시 변경할 수도 있습니다:
+
+```rust
+match action {
+    Action::IncreaseSize => {
+        current_percentage += 5;
+        if current_percentage > 95 {
+            current_percentage = 95;
+        }
+    },
+    Action::DecreaseSize => {
+        current_percentage -= 5;
+        if current_percentage < 5 {
+            current_percentage = 5;
+        }
+    },
+    _ => {}
+}
+
+let chunks = Layout::default()
+    .direction(Direction::Horizontal)
+    .constraints([
+        Constraint::Percentage(current_percentage),
+        Constraint::Percentage(100 - current_percentage),
+    ])
+    .split(f.area());
+```
+
+### 그리드 시스템 레이아웃
+
+문제
+
+TUI 애플리케이션 화면에 바둑판 형태의 격자(Grid) 구조로 위젯들을 정렬하고 싶습니다.
+
+해결 방법
+
+`Layout` 구조체를 활용하여 행(Row)과 열(Column)에 적용할 제약 조건(Constraints)을 정의합니다. 이러한 제약 조건들을 반복자(Iterator)와 결합하면 바둑판식 격자 배치를 직관적으로 구현할 수 있습니다.
+
+## 예제 코드
+
+열과 행 수를 필드로 갖는 `Grid` 구조체를 정의합니다:
+
+```rust
+struct Grid {
+    cols: usize,
+    rows: usize,
+}
+```
+
+이제 `Grid`용 `Widget` 트레이트를 구현합니다:
+
+```rust
+impl Widget for Grid {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let col_constraints = (0..self.cols).map(|_| Constraint::Length(9));
+        let row_constraints = (0..self.rows).map(|_| Constraint::Length(3));
+        let horizontal = Layout::horizontal(col_constraints).spacing(1);
+        let vertical = Layout::vertical(row_constraints).spacing(1);
+
+        let rows = vertical.split(area);
+        let cells = rows.iter().flat_map(|&row| horizontal.split(row).to_vec());
+
+        for (i, cell) in cells.enumerate() {
+            Paragraph::new(format!("Area {:02}", i + 1))
+                .block(Block::bordered())
+                .render(cell, buf);
+        }
+    }
+}
+```
+
+이 위젯을 렌더링하면 다음과 같은 격자 화면이 표시됩니다:
+
+```text
+┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐
+│Area 01│ │Area 02│ │Area 03│ │Area 04│
+└───────┘ └───────┘ └───────┘ └───────┘
+
+┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐
+│Area 05│ │Area 06│ │Area 07│ │Area 08│
+└───────┘ └───────┘ └───────┘ └───────┘
+
+┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐
+│Area 09│ │Area 10│ │Area 11│ │Area 12│
+└───────┘ └───────┘ └───────┘ └───────┘
+
+┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐
+│Area 13│ │Area 14│ │Area 15│ │Area 16│
+└───────┘ └───────┘ └───────┘ └───────┘
+```
+
+Ratatui 0.30에서는 `Rect`에 추가된 도우미 메서드를 활용하여 중간 바인딩 없이 간결하게 격자 셀 목록을 뽑아낼 수 있습니다:
+
+```rust
+let cells = area.layout_vec(&vertical).iter().flat_map(|row| row.layout_vec(&horizontal));
+```
+
+### 특정 영역 덮어쓰기
+
+**[팁]**
+>
+> ## 핵심 요약
+>
+> 화면의 특정 영역에 새 위젯을 렌더링할 때는 [`Clear`] 위젯을 먼저 렌더링하여 이전에 그려진 문자와 스타일 잔상이 비쳐 보이는 현상(bleed-through)을 방지하세요.
+>
+
+Ratatui는 버퍼에 명령이 기록되는 순서대로 텍스트와 UI 요소를 렌더링합니다. 따라서 뒤에 그려진 위젯이 앞서 그려진 내용을 덮어쓰게 됩니다. 그러나 대부분의 위젯은 자신이 차지하는 영역의 모든 셀을 일일이 지우지 않고 텍스트가 있는 셀만 채우므로, 이전에 그려진 배경색, 스타일, 글자가 빈 공간 사이로 그대로 노출될 수 있습니다.
+
+다음 코드는 이러한 잔상 문제가 발생하는 상황을 보여줍니다:
+
+```rust
+use lipsum::lipsum;
+use ratatui::{
+    backend::CrosstermBackend,
+    crossterm::{
+        event::{self, Event},
+        terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+        ExecutableCommand,
+    },
+    layout::Rect,
+    style::{Style, Stylize},
+    widgets::{Block, Borders, Paragraph, Wrap},
+    Frame, Terminal,
+};
+
+// -- snip --
+
+fn ui(frame: &mut Frame) {
+    let area = frame.area();
+    let background_text = Paragraph::new(lipsum(1000))
+        .wrap(Wrap { trim: true })
+        .light_blue()
+        .italic()
+        .on_black();
+    frame.render_widget(background_text, area);
+
+    // 화면의 가로 절반, 세로 1/3 크기의 팝업 영역을 잡습니다.
+    let popup_area = Rect {
+        x: area.width / 4,
+        y: area.height / 3,
+        width: area.width / 2,
+        height: area.height / 3,
+    };
+    let bad_popup = Paragraph::new("Hello world!")
+        .wrap(Wrap { trim: true })
+        .style(Style::new().yellow())
+        .block(
+            Block::new()
+                .title("Without Clear")
+                .title_style(Style::new().white().bold())
+                .borders(Borders::ALL)
+                .border_style(Style::new().red()),
+        );
+    frame.render_widget(bad_popup, popup_area);
+}
+```
+
+![problem](https://github.com/ratatui/ratatui-website/assets/381361/a32bd6e2-9704-4054-b41d-a34715fc217f)
+
+위 렌더링 결과에서 보듯, 팝업 블록의 빈 공간으로 배경의 검은 바탕색과 이탤릭 립섬 텍스트가 흉하게 투과되어 표시됩니다.
+
+이 문제는 팝업을 그리기 직전에 동일한 영역에 [`Clear`] 위젯을 먼저 렌더링하면 완벽하게 해결됩니다:
+
+```rust
+use derive_setters::Setters;
+use lipsum::lipsum;
+use ratatui::{
+    backend::CrosstermBackend,
+    buffer::Buffer,
+    crossterm::{
+        event::{self, Event},
+        terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+        ExecutableCommand,
+    },
+    layout::Rect,
+    style::{Style, Stylize},
+    text::{Line, Text},
+    widgets::{Block, Borders, Clear, Paragraph, Widget, Wrap},
+    Frame, Terminal,
+};
+
+#[derive(Debug, Default, Setters)]
+struct Popup<'a> {
+    #[setters(into)]
+    title: Line<'a>,
+    #[setters(into)]
+    content: Text<'a>,
+    border_style: Style,
+    title_style: Style,
+    style: Style,
+}
+
+impl Widget for Popup<'_> {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        // 팝업 영역 아래의 모든 셀을 깨끗이 초기화하여 잔상 투과를 차단합니다.
+        Clear.render(area, buf);
+        let block = Block::new()
+            .title(self.title)
+            .title_style(self.title_style)
+            .borders(Borders::ALL)
+            .border_style(self.border_style);
+        Paragraph::new(self.content)
+            .wrap(Wrap { trim: true })
+            .style(self.style)
+            .block(block)
+            .render(area, buf);
+    }
+}
+```
+
+이제 이 커스텀 `Popup` 위젯을 다음과 같이 호출합니다:
+
+```rust
+    let popup = Popup::default()
+        .content("Hello world!")
+        .style(Style::new().yellow())
+        .title("With Clear")
+        .title_style(Style::new().white().bold())
+        .border_style(Style::new().red());
+    frame.render_widget(popup, popup_area);
+```
+
+실행하면 다음과 같이 배경 텍스트가 깨끗이 가려진 깔끔한 팝업을 얻을 수 있습니다:
+
+![demo](https://github.com/ratatui/ratatui-website/assets/381361/39e92dad-8127-4588-8361-45d2f95abf32)
+
+전체 소스 코드는 공식 저장소에서 제공됩니다:
+<https://github.com/ratatui/ratatui-website/tree/main/code/recipes/how-to-overwrite-regions>
+
+### 텍스트 렌더링 및 스타일링 테크닉
+
+이 절에서는 Ratatui에서 텍스트를 화면에 표시하는 기본 원리와 기법을 다룹니다. 텍스트 표시의 핵심 3대 빌딩 블록인 `Span`, `Line`, `Text`의 역할과 이를 생성하고 스타일링하는 실용적인 방법을 살펴봅니다.
+
+## `Span`
+
+`Span`은 단일한 스타일이 적용된 연속된 문자열 조각(세그먼트)을 의미합니다. 부분 문자열(substring)에 전경색, 배경색, 굵기 등의 스타일 속성이 결합된 형태입니다. `Span`은 Ratatui에서 서식 있는 텍스트를 구성하는 가장 기초적인 단위입니다.
+
+아래 예제들은 다음 모듈들이 스코프에 임포트되어 있다고 가정합니다:
+
+```rust
+use ratatui::{
+    Frame,
+    layout::Alignment,
+    style::{Color, Style, Stylize},
+    text::{Line, Span, Text},
+    widgets::*,
+};
+```
+
+`Span`은 표시할 문자열과 스타일로 구성되며, 다음과 같은 방법으로 생성할 수 있습니다:
+
+1. `Span::raw` 사용(기본 스타일):
+
+   ```rust
+   fn ui(_app: &App, f: &mut Frame) {
+       let span = Span::raw("This is text that is not styled");
+       // --snip--
+   }
+   ```
+
+2. `Span::styled` 사용(명시적 스타일 지정):
+
+   ```rust
+   fn ui(_app: &App, f: &mut Frame) {
+       let span = Span::styled("This is text that will be yellow", Style::default().fg(Color::Yellow));
+       // --snip--
+   }
+   ```
+
+3. `Stylize` 트레이트 확장 메서드 사용(간결한 표현):
+
+   ```rust
+   fn ui(_app: &App, f: &mut Frame) {
+       let span = "This is text that will be yellow".yellow();
+       // --snip--
+   }
+   ```
+
+`Span`은 위젯 내부의 텍스트가 렌더링되는 모든 곳에서 블록의 기초 조각으로 활용됩니다.
+
+## `Line`
+
+`Line`은 하나의 수평 줄(행)을 구성하는 문자소(Grapheme) 클러스터의 집합입니다. 줄 내부의 각 조각은 서로 다른 스타일을 가질 수 있으므로, `Line`은 본질적으로 `Vec<Span>`의 래퍼 구조체로 이해할 수 있습니다.
+
+하나의 `Line` 안에 다양한 스타일의 `Span`을 조합하여 한 줄 안에서 단어나 어구별로 다채로운 색상과 서식을 표현할 수 있습니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let line = Line::from(vec![
+        "hello".red(),
+        " ".into(),
+        "world".red().bold()
+    ]);
+    // --snip--
+}
+```
+
+`Into<Cow<'a, &str>>`를 만족하는 일반 문자열로부터 `Line`을 바로 생성할 수도 있습니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let line = Line::from("hello world");
+    // --snip--
+}
+```
+
+줄 전체에 일괄적으로 스타일을 입히는 것도 지원됩니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let line = Line::styled("hello world", Style::default().fg(Color::Yellow));
+    // --snip--
+}
+```
+
+`into()` 호출을 통해 `Line`에 직접 `Stylize` 확장 메서드를 체이닝할 수도 있습니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let line: Line = "hello world".yellow().into();
+    // --snip--
+}
+```
+
+또한 `alignment()` 메서드 또는 `left_aligned()`, `centered()`, `right_aligned()` 축약 메서드로 줄 단위의 가로 정렬 방식을 지정할 수 있습니다. `Line`을 렌더링하는 위젯들은 이 정렬 설정을 기본적으로 준수합니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let line = Line::from("hello world").alignment(Alignment::Center);
+    let line = Line::from("hello world").centered(); // 축약 메서드
+    // --snip--
+}
+```
+
+## `Text`
+
+`Text`는 터미널에 텍스트를 출력하기 위한 최상위 빌딩 블록입니다. `Text` 객체는 여러 줄의 `Line` 객체를 모아둔 컬렉션입니다.
+
+Ratatui의 대부분의 텍스트 위젯은 `Text`로 변환할 수 있는 모든 콘텐츠를 인자로 수용합니다.
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let span1 = "hello".red();
+    let span2 = "world".red().bold();
+    let line = Line::from(vec![span1, " ".into(), span2]);
+    let text = Text::from(line);
+    f.render_widget(Paragraph::new(text).block(Block::bordered()), f.area());
+}
+```
+
+위 코드가 터미널에 렌더링되었을 때의 모습을 HTML로 시뮬레이션하면 다음과 같습니다:
+
+<div style="border: 1px solid black; display: inline-block; padding: 5px;">
+    <span style="color: red;">hello</span>
+    <span style="color: red; font-weight: bold;">world</span>
+</div>
+
+위와 같은 코드는 대개 다음과 같이 훨씬 간결하게 단축할 수 있습니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let line: Line = vec![
+        "hello".red(),
+        " ".into(),
+        "world".red().bold()
+    ].into();
+    f.render_widget(Paragraph::new(line).block(Block::bordered()), f.area());
+}
+```
+
+이것이 가능한 이유는 Rust 컴파일러가 문맥을 바탕으로 타입을 추론하고 적절한 타입 변환(`into()`)을 자동으로 수행해 주기 때문입니다.
+
+`Text` 인스턴스 역시 `raw` 또는 `styled` 생성자를 통해 직접 생성할 수 있습니다.
+
+`Paragraph` 위젯을 작성하다 보면 줄마다 서로 다른 스타일을 적용하고 싶을 때가 많습니다. 다음과 같은 패턴으로 작성할 수 있습니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let text = vec![
+        "hello world 1".into(),
+        "hello world 2".blue().into(),
+        Line::from(vec!["hello".green(), " ".into(), "world".green().bold(), "3".into()]),
+    ];
+    f.render_widget(Paragraph::new(text).block(Block::bordered()), f.area());
+}
+```
+
+<div style="border: 1px solid black; display: inline-block; padding: 5px;">
+    <p>
+        hello world 1
+    </p>
+    <p>
+        <span style="color: blue;">hello world 2</span>
+    </p>
+    <p>
+        <span style="color: green;">hello</span>
+        <span style="color: green; font-weight: bold;">world</span> 3
+    </p>
+</div>
+
+스타일링에 대한 더 구체적인 내용은 다음 섹션에서 살펴봅니다.
+
+`Line`과 마찬가지로 `Text` 역시 `alignment()`나 `left_aligned()`, `centered()`, `right_aligned()` 축약 메서드를 통해 정렬 방식을 지정할 수 있습니다. 내부에서 `Text`를 렌더링하는 위젯들은 이 정렬 속성을 준수합니다. 아래 예제에서 보듯이, 전체 텍스트의 기본 정렬뿐만 아니라 특정 줄(`Line`)의 정렬 방식을 개별적으로 재정의(override)할 수도 있습니다.
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+    let text = Text::from(vec![
+        Line::from("hello world 1").left_aligned(),
+        Line::from("hello world 2"),
+        Line::from("hello world 3").right_aligned(),
+    ]).centered();
+    f.render_widget(Paragraph::new(text).block(Block::bordered()), f.area());
+}
+```
+
+<div style="border: 1px solid black; display: inline-block; padding: 5px; width: 100%">
+    <p style="text-align: left;">hello world 1</p>
+    <p style="text-align: center;">hello world 2</p>
+    <p style="text-align: right;">hello world 3</p>
+</div>
+
+스타일링은 텍스트에 다채로운 색상, 강조 효과 및 시각적 위계를 부여하여 사용자 경험(UX)을 대폭 향상합니다. Ratatui에서 스타일링을 처리하는 핵심 도구는 `ratatui::style::Style` 구조체입니다.
+
+`ratatui::style::Style`은 텍스트에 다양한 스타일 속성을 지정할 수 있는 일련의 빌더 메서드를 제공합니다. 이렇게 정의한 스타일은 `Text`, `Span`, `Line`과 같은 텍스트 구조체뿐만 아니라 다양한 위젯에도 두루 적용할 수 있습니다.
+
+자주 사용되는 대표적인 스타일 속성은 다음과 같습니다:
+
+- 전경색(글자색) 및 배경색 (`fg` 및 `bg`)
+- 텍스트 수정자 (수식어, Modifiers: `bold`, `italic`, `underline` 등)
+
+1. 기본적인 색상 스타일링
+
+   전경색(글자 색상)과 배경색 지정:
+
+   ```rust
+   let styled_text = Span::styled(
+       "Hello, Ratatui!",
+       Style::default().fg(Color::Red).bg(Color::Yellow)
+   );
+   ```
+
+2. `Modifiers` 수정자 활용
+
+   글자를 굵게(볼드) 처리하거나 이탤릭체로 지정:
+
+   ```rust
+   let bold_text = Span::styled(
+       "This is bold",
+       Style::default().add_modifier(Modifier::BOLD)
+   );
+
+   let italic_text = Span::styled(
+       "This is italic",
+       Style::default().add_modifier(Modifier::ITALIC)
+   );
+   ```
+
+   비트 OR(`|`) 연산자를 사용하여 여러 수정자를 동시에 결합할 수도 있습니다:
+
+   ```rust
+   let bold_italic_text = Span::styled(
+       "This is bold and italic",
+       Style::default().add_modifier(Modifier::BOLD | Modifier::ITALIC)
+   );
+   ```
+
+3. 한 줄 안에서의 복합 스타일링
+
+   하나의 줄 안에서 서로 다른 스타일이 적용된 여러 span을 자유롭게 조합할 수 있습니다:
+
+   ```rust
+   let mixed_line = Line::from(vec![
+       Span::styled("This is mixed", Style::default().fg(Color::Green)),
+       Span::styled("styling", Style::default().fg(Color::Red).add_modifier(Modifier::BOLD)),
+       Span::from("!"),
+   ]);
+   ```
+
+각 줄마다 서로 다른 스타일을 부여하여 `Paragraph` 위젯으로 렌더링하는 종합 예제는 다음과 같습니다:
+
+```rust
+fn ui(_: &App, f: &mut Frame) {
+  let styled_text = Span::styled("Hello, Ratatui!", Style::default().fg(Color::Red).bg(Color::Yellow));
+  let bold_text = Span::styled("This is bold", Style::default().add_modifier(Modifier::BOLD));
+  let italic_text = Span::styled("This is italic", Style::default().add_modifier(Modifier::ITALIC));
+  let bold_italic_text =
+    Span::styled("This is bold and italic", Style::default().add_modifier(Modifier::BOLD | Modifier::ITALIC));
+  let mixed_line = vec![
+    Span::styled("This is mixed", Style::default().fg(Color::Green)),
+    Span::styled("styling", Style::default().fg(Color::Red).add_modifier(Modifier::BOLD)),
+    Span::from("!"),
+  ];
+  let text: Vec<Line<'_>> =
+    vec![styled_text.into(), bold_text.into(), italic_text.into(), bold_italic_text.into(), mixed_line.into()];
+  f.render_widget(Paragraph::new(text).block(Block::default().borders(Borders::ALL)), f.area());
+}
+```
+
+위 스타일링 코드가 터미널에 렌더링된 결과를 HTML로 표현하면 다음과 같습니다:
+
+<div style="border: 1px solid black; display: inline-block; padding: 5px;">
+    <p style="color: red; background-color: yellow;">Hello, Ratatui!</p>
+    <p style="font-weight: bold;">This is bold</p>
+    <p style="font-style: italic;">This is italic</p>
+    <p style="font-weight: bold; font-style: italic;">This is bold and italic</p>
+    <p>
+        <span style="color: green;">This is mixed</span>
+        <span style="color: red; font-weight: bold;">styling</span>
+        !
+    </p>
+</div>
+
+**[팁]**
+>
+> 문자열로부터 직접 `Color` 인스턴스를 파싱하여 생성할 수도 있습니다:
+>
+> ```rust
+> use std::str::FromStr;
+>
+> let color: Color = Color::from_str("blue").unwrap();
+> assert_eq!(color, Color::Blue);
+>
+> let color: Color = Color::from_str("#FF0000").unwrap();
+> assert_eq!(color, Color::Rgb(255, 0, 0));
+>
+> let color: Color = Color::from_str("10").unwrap();
+> assert_eq!(color, Color::Indexed(10));
+> ```
+>
+
+더 자세한 사양은 공식 API 레퍼런스 문서의 [`Color` 열거형](https://docs.rs/ratatui/latest/ratatui/style/enum.Color.html) 및 [`Modifier`](https://docs.rs/ratatui/latest/ratatui/style/struct.Modifier.html) 항목을 참고하세요.
+
+### 스냅샷 테스트 및 위젯 상태 디버깅
+
+스냅샷 테스트(Snapshot testing)를 사용하면 기준이 되는 기대 출력값(레퍼런스)을 한 번 캡처해 둠으로써, 향후 모든 테스트 실행 시 지루한 단언문(assertion)을 일일이 손으로 작성하는 수고를 덜 수 있습니다. [insta](https://insta.rs/)와 [cargo-insta](https://crates.io/crates/cargo-insta) 도구를 사용하면 Ratatui 애플리케이션 및 위젯에 대한 스냅샷 테스트를 손쉽게 구축할 수 있습니다.
+
+### 1. 의존성 추가
+
+먼저 `cargo-insta` CLI를 설치하고, `Cargo.toml` 파일의 개발용 의존성(`[dev-dependencies]`)에 [`insta`] 크레이트를 추가합니다:
+
+```bash
+cargo install cargo-insta
+cargo add insta --dev
+```
+
+### 2. 애플리케이션 구조화
+
+TUI의 핵심 로직과 렌더링을 담당하는 `App` 구조체를 구현한 간단한 애플리케이션이 있다고 가정해 보겠습니다. insta 스냅샷으로 이를 테스트하려면 테스트 환경에서 터미널 출력을 캡처해 주는 Ratatui의 [`TestBackend`]를 사용합니다.
+
+애플리케이션과 테스트 코드의 기본 구조는 다음과 같습니다:
+
+```rust
+#[derive(Default)]
+pub struct App { /* Your app struct */ }
+
+impl Widget for App { /* Implement the Widget trait */ }
+
+// Now in tests module:
+#[cfg(test)]
+mod tests {
+    use super::App;
+    use insta::assert_snapshot;
+    use ratatui::{backend::TestBackend, Terminal};
+
+    #[test]
+    fn test_render_app() {
+        let app = App::default();
+        let mut terminal = Terminal::new(TestBackend::new(80, 20)).unwrap();
+        terminal
+            .draw(|frame| frame.render_widget(&app, frame.area()))
+            .unwrap();
+        assert_snapshot!(terminal.backend());
+    }
+}
+```
+
+### 3. 테스트 실행하기
+
+테스트를 실행하면(`cargo test`), `Terminal::draw()` 메서드의 렌더링 출력이 스냅샷과 비교됩니다. 테스트를 처음 실행하거나 출력이 변경된 경우, [`insta`]는 `snapshots/` 디렉터리 아래에 스냅샷 파일을 생성합니다.
+
+예를 들어 테스트를 실행한 후 다음과 같은 위치에 새로운 스냅샷 파일이 생성될 수 있습니다:
+
+```text
+snapshots/demo2__tests__render_app.snap
+```
+
+이 파일은 터미널의 시각적 표현 상태를 문자열 형태로 저장합니다.
+
+```text
+source: examples/demo2/main.rs
+expression: terminal.backend()
+"Ratatui                               Recipe  Email  Traceroute  Weather        "
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄▄███▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄███████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄█████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀████████████▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀                              ▀▀▀▀▀▀▀▀▀▀▀▀▀███████████▀▀▀▀▄▄██████▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀  ──────── Ratatui ─────────  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀███▀▄█▀▀████████▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀  - cooking up terminal user  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄▄▄▄▀▄████████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀  interfaces -                ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀████████████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀                              ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀███▀██████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀  Ratatui is a Rust crate     ▀▀▀▀▀▀▀▀▀▀▀▀▀▄▀▀▄▀▀▀█████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀  that provides widgets       ▀▀▀▀▀▀▀▀▀▀▀▄▀ ▄  ▀▄▀█████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀  (e.g. Paragraph, Table)     ▀▀▀▀▀▀▀▀▀▄▀  ▀▀    ▀▄▀███████▄▄▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀  and draws them to the       ▀▀▀▀▀▀▀▄▀      ▄▄    ▀▄▀█████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀                              ▀▀▀▀▀▄▀         ▀▀     ▀▄▀██▀▀▀███▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█                    ▀▄▀▀▀▄██▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄                    ▀▄▀█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+"     H/←  Left  L/→  Right  K/↑  Up  J/↓  Down  D/Del  Destroy  Q/Esc  Quit     "
+```
+
+스냅샷에서 각 줄은 터미널의 한 행을 나타내며, TUI의 렌더링된 상태를 그대로 캡처합니다. 다음번에 테스트를 실행할 때 출력 결과가 이 파일과 자동으로 비교되어 의도치 않은 변경 사항을 즉시 감지할 수 있습니다.
+
+**[참고]**
+>
+> 현재 색상 정보에 대한 단언(assertion)은 지원되지 않습니다. 자세한 내용은 다음 이슈를 참고하십시오.
+> <https://github.com/ratatui/ratatui/issues/1402>
+>
+
+### 4. 스냅샷 변경 사항 처리하기
+
+UI 변경이 의도된 것이라면 다음 명령을 실행하여 스냅샷을 갱신할 수 있습니다:
+
+```bash
+cargo insta review
+```
+
+이 명령을 통해 차이점(diff)을 검토하고 원하는 경우 새 스냅샷을 승인할 수 있습니다.
+
+**[팁]**
+>
+> - UI가 자주 변경된다면 CI/CD 파이프라인에서 지속적인 실패가 발생하는 것을 방지하기 위해 유의미한 업데이트 이후에 스냅샷을 검토하는 것이 좋습니다.
+> - 재현 가능한 결과를 보장하려면 일관된 터미널 크기(이 예시에서는 `80x20`)를 사용하십시오.
+>
+> 스냅샷 테스트 관리에 대한 자세한 내용은 [cargo-insta 공식 문서](https://insta.rs/docs/cli/)를 확인하십시오.
+>
+
+**[팁] 전체 애플리케이션 테스트하기**
+>
+> `TestBackend`는 프로세스 내에서 렌더링을 테스트하지만, 이벤트 루프, 키 이벤트 처리, 터미널 설정/복원(setup/teardown) 또는 종료 코드는 다루지 않습니다. 애플리케이션의 이러한 영역까지 검증하려면 가상 터미널(PTY) 내에서 컴파일된 바이너리를 실행하고, 입력을 전달한 뒤 렌더링된 화면을 단언(assert)할 수 있습니다.
+>
+> [termlens](https://crates.io/crates/termlens)는 이러한 종류의 엔드투엔드(E2E) 테스트 프레임워크를 제공하는 크레이트 중 하나입니다. 중요한 소수의 핵심 사용자 흐름에서 `TestBackend` 스냅샷을 보완하는 용도로 적합하지만, 빠르고 정밀한 위젯 단위 테스트를 완전히 대체하지는 않습니다.
+>
+> <details>
+> <summary>PTY 통합 테스트 예시</summary>
+>
+> 개발 의존성으로 `termlens`를 추가합니다:
+>
+> ```bash
+> cargo add termlens --dev
+> ```
+>
+> 그런 다음 테스트 코드를 `tests/e2e.rs`에 작성합니다. Cargo는 `CARGO_BIN_EXE_<name>` 환경 변수를 통해 통합 테스트에서 컴파일된 애플리케이션 실행 파일에 접근할 수 있게 해줍니다.
+>
+> ```rust
+> use std::time::Duration;
+> use termlens::{Key, Terminal};
+>
+> #[test]
+> fn counts_up_and_quits() -> termlens::Result<()> {
+>     let mut terminal = Terminal::builder()
+>         .size(80, 24)
+>         .env_clear()
+>         .timeout(Duration::from_secs(5))
+>         .spawn(env!("CARGO_BIN_EXE_counter-app"))?;
+>
+>     terminal.wait_until(|screen| screen.contains("Counter: 0"))?;
+>
+>     terminal.send(Key::Char('j'))?;
+>     terminal.wait_until(|screen| screen.contains("Counter: 2"))?;
+>
+>     // PTY 출력은 비동기적으로 전달됩니다.
+>     // 전체 화면 스냅샷을 찍기 전에 완전한 렌더링이 도착할 때까지 대기합니다.
+>     terminal.wait_idle(Duration::from_millis(50))?;
+>     insta::assert_snapshot!(terminal.screen());
+>
+>     terminal.send(Key::Char('q'))?;
+>     assert!(terminal.wait_exit()?.success());
+>     Ok(())
+> }
+> ```
+>
+> `counter-app`을 실제 바이너리 이름으로 변경하십시오. 고정된 시간 동안 대기(`sleep`)하는 대신 화면에 표시되는 콘텐츠를 기준으로 대기하면 상호작용의 결정론적(deterministic) 동작이 유지됩니다. `wait_idle`은 전체 화면 렌더링이 완전히 완료되어야 하는 전체 화면 스냅샷 직전에 유용합니다.
+>
+> </details>
+>
+
+Ratatui 애플리케이션에서 위젯 상태를 디버깅하는 것은 다소 까다로울 수 있습니다. Ratatui가 터미널 제어권을 완전히 장악하기 때문에 일반적인 `println!`이나 `dbg!` 매크로가 의도한 대로 동작하지 않기 때문입니다. 하지만 파일로 로그를 기록하거나 [tui-logger](https://crates.io/crates/tui-logger)를 사용하면 위젯 상태를 효과적으로 디버깅할 수 있습니다.
+
+때로는 위젯의 상태나 특정 애플리케이션 값을 터미널 내부에서 직접 확인하고 싶을 때가 있습니다. 이 경우 위젯이나 값의 디버그 텍스트를 화면 한구석에 적절히 렌더링하고, 이를 켜고 끌 수 있는 토글 기능을 제공하면 손쉽게 해결할 수 있습니다. 이는 개발 및 디버깅 과정에서 매우 유용합니다.
+
+![Example](images/debug-widget-state.png)
+
+다음 코드는 간단한 폼(form) 상태에서 이를 구현하는 방법을 보여줍니다. 규모가 큰 애플리케이션에서는 더 정교한 디버그 뷰가 필요할 수 있지만 기본 원리는 동일합니다. 애플리케이션 상태에는 켜고 끌 수 있는 `show_debug` 필드가 있으며, `render` 함수는 `show_debug`가 참(`true`)일 때 디버그 정보를 렌더링할 공간을 할당합니다.
+
+```rust
+//! Demonstrates how to debug widget state in a Rust application by showing a debug view of the state.
+
+use crossterm::event::{self, Event, KeyCode, KeyEventKind};
+use ratatui::{
+    buffer::Buffer,
+    layout::{Constraint, Layout, Rect},
+    text::Text,
+    widgets::Widget,
+    DefaultTerminal, Frame,
+};
+
+fn main() -> color_eyre::Result<()> {
+    color_eyre::install()?;
+    let terminal = ratatui::init();
+    let result = run(terminal);
+    ratatui::restore();
+    result
+}
+
+#[derive(Debug, Default)]
+struct AppState {
+    show_debug: bool,
+    form: Form,
+}
+
+#[derive(Debug, Default)]
+struct Form {
+    name: String,
+    age: u8,
+}
+
+impl Widget for &Form {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let [name, age] = Layout::vertical([Constraint::Length(1); 2]).areas(area);
+        format!("Name: {}", self.name).render(name, buf);
+        format!("Age: {}", self.age).render(age, buf);
+    }
+}
+
+fn run(mut terminal: DefaultTerminal) -> color_eyre::Result<()> {
+    let mut state = AppState::default();
+    loop {
+        terminal.draw(|frame| render(frame, &state))?;
+        match event::read()? {
+            Event::Key(key) if key.kind == KeyEventKind::Press => {
+                match key.code {
+                    KeyCode::Char('q') => return Ok(()),
+                    KeyCode::Char('d') => state.show_debug = !state.show_debug, // Toggle debug view
+                    KeyCode::Char('n') => state.form.name.push('a'), // Simulate user input
+                    KeyCode::Char('a') => state.form.age += 1,       // Simulate user input
+                    _ => {}
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+fn render(frame: &mut Frame, state: &AppState) {
+    let debug_width = u16::from(state.show_debug);
+    let [main, debug] = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(debug_width)])
+        .areas(frame.area());
+    frame.render_widget(&state.form, main);
+
+    if state.show_debug {
+        let debug_text = Text::from(format!("state: {state:#?}"));
+        frame.render_widget(debug_text, debug);
+    }
+}
+```
+
+
+# 부록 D. 프로덕션 템플릿 해설
+
+컴포넌트 기반 템플릿의 전체 구조를 파일 단위로 해설합니다. 앱이 커졌을 때 참고할 골격으로 쓰세요.
+
+대규모 TUI 애플리케이션 개발 시 권장되는 비동기 컴포넌트 템플릿 구조입니다.
+
+Ratatui는 [cargo-generate](https://cargo-generate.github.io/cargo-generate/)를 사용해 애플리케이션을 신속하게 시작할 수 있는 [템플릿 모음](https://github.com/ratatui/templates)을 제공합니다.
+
+템플릿을 사용하려면 먼저 `cargo-generate`를 설치한 뒤, 원하는 템플릿을 기반으로 새 애플리케이션을 생성하십시오:
+
+```bash
+cargo install cargo-generate
+cargo generate ratatui/templates
+```
+
+![프로덕션 템플릿 데모](https://user-images.githubusercontent.com/1813121/277114001-0d25a09c-f24e-4ffc-8763-cd258828cec0.gif)
+
+주요 기능
+
+- 비동기 이벤트를 위해 [tokio](https://tokio.rs/) 사용
+  - vim과 같은 외부 TUI 도구로 셸 전환(shell out)할 수 있도록 키 이벤트 시작 및 정지 지원
+  - 일시 중단(suspend) 시그널 훅 지원
+- [tracing](https://github.com/tokio-rs/tracing) 기반 로깅
+- [better-panic](https://github.com/mitsuhiko/better-panic)
+- [color-eyre](https://github.com/eyre-rs/color-eyre)
+- [human-panic](https://github.com/rust-cli/human-panic)
+- 커맨드라인 인자 파싱을 위한 [clap](https://github.com/clap-rs/clap)
+- 예시로 제공되는 [`Home`](https://github.com/ratatui/templates/blob/main/component/template/src/components/home.rs) 및 [`Fps`](https://github.com/ratatui/templates/blob/main/component/template/src/components/fps.rs) 컴포넌트가 포함된 `Component` 트레이트
+
+**[참고]**
+>
+> 또 다른 대안적 시작 지점으로, 테마 지원과 맞춤 설정이 가능한 Ratatui용 컴포넌트를 제공하는 [ratcn](/ecosystem/ratcn/)을 확인해 보십시오.
+>
+
+## 사용법
+
+`cargo-generate`를 사용하여 바로 시작할 수 있습니다:
+
+```bash
+cargo install cargo-generate
+cargo generate --git https://github.com/ratatui/templates component --name ratatui-hello-world
+cd ratatui-hello-world
+```
+
+대화형 프롬프트를 건너뛰려면 [`template.toml`](https://github.com/ratatui/templates/blob/main/component/.github/workflows/template.toml) 파일을 사용할 수도 있습니다:
+
+```bash
+$ cargo generate --git https://github.com/ratatui/templates component --template-values-file ./path/to/template.toml --name ratatui-hello-world
+## 또는 로컬 저장소를 클론한 후 생성:
+$ git clone https://github.com/ratatui/templates
+$ cd templates
+$ cargo generate --path ./component --template-values-file ./.github/workflows/template.toml --name ratatui-hello-world
+```
+
+### 실행
+
+```bash
+cargo run # Press `q` to exit
+```
+
+### 도움말 확인 (`help`)
+
+```bash
+$ cargo run -- --help
+Hello World project using ratatui-template
+
+Usage: ratatui-hello-world [OPTIONS]
+
+Options:
+  -t, --tick-rate <FLOAT>   Tick rate, i.e. number of ticks per second [default: 1]
+  -f, --frame-rate <FLOAT>  Frame rate, i.e. number of frames per second [default: 60]
+  -h, --help                Print help
+  -V, --version             Print version
+```
+
+-V, --version             Print versio
+### 버전 확인 (`version`)
+
+`direnv` 환경 변수 미적용 시:
+
+```bash
+$ cargo run -- --version
+    Finished dev [unoptimized + debuginfo] target(s) in 0.07s
+     Running `target/debug/ratatui-hello-world --version`
+ratatui-hello-world v0.1.0-47-eb0a31a
+
+Authors: Dheepak Krishnamurthy
+
+Config directory: /Users/kd/Library/Application Support/com.kdheepak.ratatui-hello-world
+Data directory: /Users/kd/Library/Application Support/com.kdheepak.ratatui-hello-world
+```
+
+direnv 환경 변수 적용 시:
+
+```bash
+$ direnv allow
+direnv: loading ~/gitrepos/component-template/ratatui-hello-world/.envrc
+direnv: export +RATATUI_HELLO_WORLD_CONFIG +RATATUI_HELLO_WORLD_DATA +RATATUI_HELLO_WORLD_LOG_LEVEL
+
+$ # 또는 다음과 같이 환경 변수 수동 지정:
+
+$ export RATATUI_HELLO_WORLD_CONFIG=`pwd`/.config
+$ export RATATUI_HELLO_WORLD_DATA=`pwd`/.data
+$ export RATATUI_HELLO_WORLD_LOG_LEVEL=debug
+$ cargo run -- --version
+    Finished dev [unoptimized + debuginfo] target(s) in 0.07s
+     Running `target/debug/ratatui-hello-world --version`
+ratatui-hello-world v0.1.0-47-eb0a31a
+
+Authors: Dheepak Krishnamurthy
+
+Config directory: /Users/kd/gitrepos/component-template/ratatui-hello-world/.config
+Data directory: /Users/kd/gitrepos/component-template/ratatui-hello-world/.data
+```
+
+### 문서
+
+템플릿의 설계 결정에 대한 자세한 문서는 다음 링크에서 확인할 수 있습니다:
+<https://ratatui.rs/templates/component/>
+
+## 배경
+
+[`ratatui`](https://github.com/ratatui/ratatui)는 풍부한 터미널 사용자 인터페이스(TUI)와 대시보드를 구축하기 위한 Rust 라이브러리입니다. 본래의 [`tui-rs`](https://github.com/fdehau/tui-rs) 프로젝트를 유지보수하고 개선하기 위해 시작된 커뮤니티 포크(fork)입니다.
+
+[이 프로젝트의 소스 코드](https://github.com/ratatui/templates/tree/main/component)는 Ratatui를 빠르게 시작할 수 있도록 돕는 주관적(opinionated) 템플릿입니다. 필요와 취향에 따라 템플릿의 구성 요소를 선별하여 채택할 수 있습니다. 본 문서의 나머지 부분에서는 코드가 왜 이렇게 구조화되었는지 그 이유를 단계별로 살펴보며, 각자의 요구사항에 맞게 수정할 수 있도록 안내합니다.
+
+Ratatui는 중간 버퍼를 사용하는 즉시 모드 렌더링(immediate mode rendering) 원리를 기반으로 동작합니다. 이는 매 프레임마다 UI에 표시될 모든 위젯을 다시 구성해야 함을 의미합니다. 요컨대 Ratatui 라이브러리는 주로 터미널에 화면을 그리는 역할만을 전담합니다.
+
+또한 라이브러리 자체는 입력 처리나 이벤트 시스템을 별도로 제공하지 않습니다. 키보드 입력 이벤트를 수신하고, 해당 이벤트에 따라 애플리케이션 상태를 변경하며, 그 상태를 가장 잘 반영하는 위젯을 결정하는 책임은 전적으로 개발자에게 있습니다.
+
+Ratatui 프로젝트에는 기본적인 내용을 다루는 템플릿이 이미 포함되어 있으며, 다음 링크에서 확인할 수 있습니다:
+<https://github.com/ratatui/templates/tree/main/simple>
+
+여기서는 `tokio`를 사용하고 코드를 조금 다르게 구성하는 또 다른 형태의 템플릿을 시도해보고자 했습니다. 이는 Ratatui 프로젝트를 구조화하는 하나의 주관적 관점입니다.
+
+**[참고]**
+>
+> Ratatui는 즉시 모드 렌더링 기반 라이브러리이므로 코드를 구성하는 방법에는 _여러 가지_ 방식이 존재하며, 유일한 "정답"은 없습니다. 여러분의 환경에 가장 잘 맞는 방식을 선택하십시오!
+>
+
+이 프로젝트에는 로깅, 명령줄 인자 파싱, 설정 옵션 등 실무에서 흔히 쓰이는 의존성들도 미리 추가되어 있습니다.
+
+본 문서에서는 온전하게 동작하는 터미널 사용자 인터페이스를 구축하기 위해 코드와 프로젝트를 구성할 수 있는 여러 방법들을 살펴봅니다. 마음에 드는 부분을 자유롭게 골라 사용할 수 있습니다.
+
+또한 다음 링크들도 함께 참고하세요(대략 복잡도가 높아지는 순서대로 나열되어 있습니다):
+
+- <https://github.com/ratatui/ratatui/tree/main/examples>: Ratatui의 다양한 위젯과 기능을 설명하는 단일 파일 예제 모음
+- <https://github.com/ratatui/templates/tree/main/simple>: Ratatui 시작 키트
+- <https://github.com/ratatui/templates/tree/main/simple-async>: `tokio` 기반 `async` 환경에서 Ratatui를 사용하는 시작 키트
+- <https://github.com/ratatui/ratatui-website/tree/main/code/tutorials/json-editor>: 사용자가 키-값 쌍을 입력하면 JSON으로 출력해 주는 간단한 인터페이스의 튜토리얼 프로젝트
+- <https://github.com/ratatui/templates/tree/main/component>: 컴포넌트 기반의 비동기 tokio 및 crossterm 주관적 스타터 키트
+- <https://github.com/veeso/tui-realm/>: 프로퍼티와 상태를 가진 재사용 가능한 컴포넌트 방식으로 TUI를 보다 쉽게 구현할 수 있게 해주는 `tui-rs` 기반 프레임워크
+
+- <https://github.com/ratatui/templates/
+### 디렉터리 구조 및 프로젝트 레이아웃
+
+`component` 프로젝트의 Rust 파일들은 다음과 같이 구성되어 있습니다:
+
+```text
+.
+├── build.rs
+└── src
+    ├── action.rs
+    ├── app.rs
+    ├── cli.rs
+    ├── components
+    │   ├── fps.rs
+    │   └── home.rs
+    ├── components.rs
+    ├── config.rs
+    ├── errors.rs
+    ├── logging.rs
+    ├── main.rs
+    └── tui.rs
+```
+
+프로젝트를 한 번 설정하고 나면, `components` 폴더 외부에 있는 파일의 내용을 수정할 일은 거의 없습니다.
+
+먼저 `src` 폴더에 있는 파일들의 내용과 이 파일들이 서로 어떻게 상호작용하는지, 그리고 왜 그렇게 구현되었는지를 살펴보겠습니다.
+
+### main.rs
+
+이 섹션에서는 `main.rs`, `build.rs`, `utils.rs`의 내용을 다룹니다.
+
+`main.rs` 파일은 애플리케이션의 진입점입니다. 전체 `main.rs` 코드는 다음과 같습니다:
+
+```rust
+use clap::Parser;
+use cli::Cli;
+use color_eyre::Result;
+
+use crate::app::App;
+
+mod action;
+mod app;
+mod cli;
+mod components;
+mod config;
+mod errors;
+mod logging;
+mod tui;
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    crate::errors::init()?;
+    crate::logging::init()?;
+
+    let args = Cli::parse();
+    let mut app = App::new(args.tick_rate, args.frame_rate)?;
+    app.run().await?;
+    Ok(())
+}
+```
+
+본질적으로 `main` 함수는 `App`의 인스턴스를 생성하고 `App.run()`을 호출하며, 이 메서드는 "`이벤트 처리` -> `상태 갱신` -> `그리기`" 루프를 실행합니다. 이 내용은 뒤에서 자세히 다루겠습니다.
+
+이 `main.rs` 파일은 반드시 Ratatui에 국한된 것은 아니지만, 터미널 사용자 인터페이스(TUI) 프로그램을 작성할 때 필수적이라고 판단되는 핵심 기능들을 통합하고 있습니다:
+
+- 커맨드라인 인자 파싱 (`clap`)
+- XDG 기본 디렉터리 사양(Base Directory Specification) 지원
+- 로깅 시스템
+- 패닉 핸들러
+
+이러한 내용들은 `config.rs`, `cli.rs`, `errors.rs`, `logging.rs` 파일에 더 자세히 설명되어 있습니다.
+
+### app.rs
+
+이제 모든 조각을 결합하여 `App` 구조체를 살펴볼 준비가 되었습니다. 그 전에 TUI의 일반적인 프로세스 흐름을 짚고 넘어갈 필요가 있습니다.
+
+대부분의 TUI는 단일 프로세스, 단일 스레드 애플리케이션입니다:
+
+```text
+ ,-------------.
+ |Get Key Event|
+ `-----+-------'
+       |
+       |
+ ,-----v------.
+ |Update State|
+ `-----+------'
+       |
+       |
+   ,---v---.
+   | Draw  |
+   `-------'
+```
+
+애플리케이션이 위와 같이 구조화된 경우, TUI는 매 단계마다 블로킹(blocking) 방식으로 동작합니다:
+
+1. 이벤트를 대기합니다.
+   - 250ms 동안 키 또는 마우스 이벤트가 없으면 `Tick`을 전송합니다.
+2. 수신된 `event`나 `action`에 따라 애플리케이션 상태를 갱신합니다.
+3. Ratatui를 사용하여 터미널에 애플리케이션 상태를 그립니다(`draw`).
+
+이 방식은 소규모 애플리케이션에서 완벽하게 잘 작동하며, 처음 시작할 때 강력히 권장하는 방식입니다. _대부분의_ TUI에서는 이러한 프로세스 방법론을 벗어날 필요가 전혀 없습니다.
+
+일반적으로 `draw`와 이벤트 수신은 체감상 문제가 없을 정도로 충분히 빠릅니다. 하지만 상태를 갱신하는 도중에 연산량이 많거나 I/O 집약적인 작업(예: 데이터베이스 조회, 복잡한 연산, 네트워크 요청 등)을 수행해야 한다면, 작업이 진행되는 동안 애플리케이션이 멈추는 프리징(hang) 현상을 겪을 수 있습니다.
+
+예를 들어 사용자가 목록을 아래로 스크롤하기 위해 `j` 키를 누른다고 가정해 봅시다. 그리고 사용자가 `j`를 누를 때마다 목록에 추가할 새 항목을 웹에서 가져오려고 합니다.
+
+사용자가 `j` 키를 계속 누르고 있을 때는 어떤 일이 일어나야 할까요? 이러한 상황에서 TUI 애플리케이션이 어떻게 반응할지 결정하는 것은 개발자의 몫입니다.
+
+목록에 추가할 새 요소를 다운로드하는 동안 애플리케이션이 잠시 대기하도록 하고, 앱이 멈춰 있는 동안 버퍼에 누적된 모든 키 입력을 다운로드가 완료된 후 한꺼번에 처리하도록 결정할 수 있습니다.
+
+혹은 키보드 이벤트가 버퍼에 쌓이지 않도록 모두 비워내는(`flush`) 방식을 선택할 수도 있으며, 다음과 같이 구현할 수 있습니다:
+
+```rust
+let mut app = App::new();
+loop {
+  // ...
+  let before_draw = Instant::now();
+  t.terminal.draw(|f| self.render(f))?;
+  // 터미널 그리기가 지연되면 키보드 이벤트가 버퍼에 누적되지 않도록 플러시합니다.
+  if before_draw.elapsed() > Duration::from_millis(20) {
+      while let Ok(_) = events.try_next() {}
+  }
+  // ...
+}
+```
+
+다른 대안으로, 앱이 백그라운드에서 업데이트되도록 하고 새 요소를 다운로드하는 동안에도 사용자가 기존 목록을 계속 스크롤할 수 있도록 설계할 수도 있습니다.
+
+경험상 이 문제는 개발 복잡도와 사용자 편의성(ergonomics) 간의 트레이드오프인 경우가 많습니다.
+
+복잡성에 크게 구애받지 않고 백그라운드에서 연산 집약적이거나 I/O 집약적인 작업을 처리하고 싶다고 가정해 봅시다.
+
+이를 위해 특정 작업을 수행하기 위한 `Action`을 발행하고 수신하는 디스패치 모델을 채택합니다. 이 모델을 사용하면 하나의 액션이 다른 액션으로 자연스럽게 이어지도록 쉽게 연결할 수 있습니다. 예를 들어 네트워크 요청을 보낸 뒤 UI를 다시 렌더링해야 하는 경우, 다음과 같은 구조의 `update()` 함수를 작성할 수 있습니다:
+
+```rust
+fn update(&mut self, action: Action) -> Option<Action> {
+    match action {
+        Action::Tick => {
+            self.last_tick_key_events.drain(..);
+        }
+        Action::Quit => self.should_quit = true,
+        Action::Suspend => self.should_suspend = true,
+        Action::Resume => self.should_suspend = false,
+        Action::ClearScreen => tui.terminal.clear()?,
+        Action::Resize(w, h) => self.handle_resize(tui, w, h)?,
+        Action::Render => self.render(tui)?,
+        Action::NetworkRequest => {
+            self.perform_expensive_request();
+            Some(Action::Render) // Triggers a render
+        }
+        _ => None,
+    }
+}
+```
+
+각 컴포넌트에도 이와 유사한 메서드가 정의되어, 자신의 `Action`을 애플리케이션의 다른 부분으로 전송할 수 있습니다.
+
+이를 위해 `App` 구조체 내에 `action_tx` 채널 송신자와 `action_rx` 채널 수신자를 둡니다:
+
+```rust
+pub struct App {
+    should_quit: bool,
+    should_suspend: bool,
+    action_tx: mpsc::UnboundedSender<Action>,
+    action_rx: mpsc::UnboundedReceiver<Action>,
+}
+```
+
+여러 컴포넌트가 각자의 로직에 따라 `Render`나 `Tick` 같은 액션을 자체적으로 발생시킬 수 있도록, 각 컴포넌트는 중앙 액션 핸들러로 `Action`을 보낼 수 있는 `register_action_handler()` 메서드를 갖습니다.
+
+그런 다음 컴포넌트들이 보낸 액션을 처리해야 합니다. 각 컴포넌트의 `update` 메서드에서 반환된 액션이 있다면 이를 수신자에게 전파합니다. 이렇게 하면 모든 액션이 누락 없이 처리됩니다. 따라서 `handle_actions` 함수는 다음과 같이 구현됩니다:
+
+```rust
+fn handle_actions(&mut self, tui: &mut Tui) -> Result<()> {
+    while let Ok(action) = self.action_rx.try_recv() {
+        if action != Action::Tick && action != Action::Render {
+            debug!("{action:?}");
+        }
+        match action {
+            Action::Tick => {
+                self.last_tick_key_events.drain(..);
+            }
+            Action::Quit => self.should_quit = true,
+            Action::Suspend => self.should_suspend = true,
+            Action::Resume => self.should_suspend = false,
+            Action::ClearScreen => tui.terminal.clear()?,
+            Action::Resize(w, h) => self.handle_resize(tui, w, h)?,
+            Action::Render => self.render(tui)?,
+            _ => {}
+        }
+        for component in self.components.iter_mut() {
+            if let Some(action) = component.update(action.clone())? {
+                self.action_tx.send(action)?
+            };
+        }
+    }
+    Ok(())
+}
+```
+
+액션과 마찬가지로 애플리케이션이 실행되는 동안 발생할 수 있는 특정 이벤트들이 있습니다. 예를 들어 키 입력, 마우스 클릭 등이 있습니다. 이를 처리하기 위해 `App` 구조체에는 이러한 이벤트를 담당하는 `handle_event`와 `handle_key_event` 메서드가 있습니다. 이 메서드들 역시 모든 컴포넌트에 정의됩니다. 이벤트가 발생하면 필요한 기능을 수행하고, 경우에 따라 해당 이벤트와 관련된 `Action`을 전송합니다. 이 두 함수의 코드는 다음과 같습니다:
+
+```rust
+async fn handle_events(&mut self, tui: &mut Tui) -> Result<()> {
+    let Some(event) = tui.next_event().await else {
+        return Ok(());
+    };
+    let action_tx = self.action_tx.clone();
+    match event {
+        Event::Quit => action_tx.send(Action::Quit)?,
+        Event::Tick => action_tx.send(Action::Tick)?,
+        Event::Render => action_tx.send(Action::Render)?,
+        Event::Resize(x, y) => action_tx.send(Action::Resize(x, y))?,
+        Event::Key(key) => self.handle_key_event(key)?,
+        _ => {}
+    }
+    for component in self.components.iter_mut() {
+        if let Some(action) = component.handle_events(Some(event.clone()))? {
+            action_tx.send(action)?;
+        }
+    }
+    Ok(())
+}
+
+fn handle_key_event(&mut self, key: KeyEvent) -> Result<()> {
+    let action_tx = self.action_tx.clone();
+    let Some(keymap) = self.config.keybindings.get(&self.mode) else {
+        return Ok(());
+    }; // See `config.rs`
+    match keymap.get(&vec![key]) {
+        Some(action) => {
+            info!("Got action: {action:?}");
+            action_tx.send(action.clone())?;
+        }
+        _ => {
+            // 단일 키 동작으로 처리되지 않은 경우,
+            // 복합 키 입력을 위해 버퍼에 추가합니다.
+            self.last_tick_key_events.push(key);
+
+            // 멀티 키 조합 확인
+            if let Some(action) = keymap.get(&self.last_tick_key_events) {
+                info!("Got action: {action:?}");
+                action_tx.send(action.clone())?;
+            }
+        }
+    }
+    Ok(())
+}
+```
+
+이제 최종 아키텍처는 다음과 같은 모습이 됩니다:
+
+```text
+    Render Thread               Event Thread                  Main Thread
+
+                             ,------------------.
+                             |  Get Key Event   |
+                             `--------+---------'
+                                      |
+                            ,---------v-----------.
+                            | Map Event to Action |
+                            `---------+-----------'
+                                      |
+                         ,------------V--------------.        ,-------------.
+                         | Send Action on action_tx  |------->| Recv Action |
+                         `---------------------------'        `-----+-------'
+                                                                    |
+,-------------------.                                      ,--------v--------.
+| Recv on render_rx |<-------------------------------------| Dispatch Action |
+`--------+----------'                                      `--------+--------'
+         |                                                          |
+,--------v---------.                                       ,--------v---------.
+| Render Component |                                       | Update Component |
+`------------------'                                       `------------------'
+```
+
+원하는 경우 애플리케이션에서 각 "스레드" 또는 "태스크"가 담당하는 역할을 유연하게 변경할 수 있습니다.
+
+이 패턴을 도입할 가치가 있는지 판단하는 것은 여러분의 몫입니다. 이 템플릿에서는 복잡도를 낮추기 위해 구조를 조금 더 단순하게 유지합니다. 모든 `Event`를 단 하나의 스레드 또는 태스크에서 처리하도록 구성합니다:
+
+```text
+       Event Thread                            Main Thread
+
+    ,------------------.
+    |  Get Event       |
+    `--------+---------'
+             |
+,------------V--------------.        ,------------------------------.
+| Send Event on event_tx    |------->| Recv Event and Map to Action |
+`---------------------------'        `--------------+---------------'
+                                                    |
+                                           ,--------v---------.
+                                           | Update Component |
+                                           `------------------'
+```
+
+모든 비즈니스 로직은 `App` 구조체에 위치하게 됩니다:
+
+```rust
+#[derive(Default)]
+struct App {
+  counter: i64,
+}
+
+impl App {
+  fn handle_events(&mut self, event: Option<Event>) -> Action {
+    match event {
+      Some(Event::Quit) => Action::Quit,
+      Some(Event::AppTick) => Action::Tick,
+      Some(Event::Render) => Action::Render,
+      Some(Event::Key(key_event)) => {
+        if let Some(key) = event {
+            match key.code {
+              KeyCode::Char('j') => Action::Increment,
+              KeyCode::Char('k') => Action::Decrement
+              _ => {}
+          }
+        }
+      },
+      Some(_) => Action::Noop,
+      None => Action::Noop,
+    }
+  }
+
+  fn update(&mut self, action: Action) {
+    match action {
+      Action::Tick => self.tick(),
+      Action::Increment => self.increment(),
+      Action::Decrement => self.decrement(),
+    }
+  }
+
+  fn increment(&mut self) {
+    self.counter += 1;
+  }
+
+  fn decrement(&mut self) {
+    self.counter -= 1;
+  }
+
+  fn render(&mut self, f: &mut Frame<'_>) {
+    f.render_widget(
+      Paragraph::new(format!(
+        "Press j or k to increment or decrement.\n\nCounter: {}",
+        self.counter
+      ))
+    )
+  }
+}
+```
+
+이에 따라 `App`의 구조는 훨씬 더 단순해집니다:
+
+```rust
+pub struct App {
+  pub tick_rate: (u64, u64),
+  pub component: Home,
+  pub should_quit: bool,
+}
+
+impl Component {
+  pub fn new(tick_rate: (u64, u64)) -> Result<Self> {
+    let component = Home::new();
+    Ok(Self { tick_rate, component, should_quit: false, should_suspend: false })
+  }
+
+  pub async fn run(&mut self) -> Result<()> {
+    let (action_tx, mut action_rx) = mpsc::unbounded_channel();
+
+    let mut tui = Tui::new();
+    tui.enter()
+
+    loop {
+      if let Some(e) = tui.next().await {
+        if let Some(action) = self.component.handle_events(Some(e.clone())) {
+          action_tx.send(action)?;
+        }
+      }
+
+      while let Ok(action) = action_rx.try_recv().await {
+        match action {
+          Action::Render => tui.draw(|f| self.component.render(f, f.area()))?,
+          Action::Quit => self.should_quit = true,
+          _ => self.component.update(action),
+        }
+      }
+      if self.should_quit {
+        tui.stop()?;
+        break;
+      }
+    }
+    tui.exit()
+    Ok(())
+  }
+}
+```
+
+이제 애플리케이션을 구동할 프레임워크가 갖추어졌으므로 앱을 시작하는 `run` 메서드를 정의할 수 있습니다. 이 메서드는 모든 컴포넌트의 이벤트 핸들러를 등록하고, 이벤트와 액션을 처리하는 이벤트 루프를 시작합니다:
+
+```rust
+pub async fn run(&mut self) -> Result<()> {
+    let mut tui = Tui::new()?
+        // .mouse(true) // 마우스 지원을 활성화하려면 주석을 해제하세요
+        .tick_rate(self.tick_rate)
+        .frame_rate(self.frame_rate);
+    tui.enter()?;
+
+    for component in self.components.iter_mut() {
+        component.register_action_handler(self.action_tx.clone())?;
+    }
+    for component in self.components.iter_mut() {
+        component.register_config_handler(self.config.clone())?;
+    }
+    for component in self.components.iter_mut() {
+        component.init(tui.size()?)?;
+    }
+
+    let action_tx = self.action_tx.clone();
+    loop {
+        self.handle_events(&mut tui).await?;
+        self.handle_actions(&mut tui)?;
+        if self.should_suspend {
+            tui.suspend()?;
+            action_tx.send(Action::Resume)?;
+            action_tx.send(Action::ClearScreen)?;
+            // tui.mouse(true);
+            tui.enter()?;
+        } else if self.should_quit {
+            tui.stop()?;
+            break;
+        }
+    }
+    tui.exit()?;
+    Ok(())
+}
+```
+
+애플리케이션의 다양한 모드를 처리하기 위해 `App` 구조체에 `mode` 필드를 둡니다. 또한 설정 가능한 멀티 키 조합 입력을 처리하기 위해 직전 틱(`last tick`)에서 발생한 이벤트를 추적합니다.
+
+`app.rs` 파일의 전체 코드는 다음과 같습니다:
+
+```rust
+use color_eyre::Result;
+use crossterm::event::KeyEvent;
+use ratatui::prelude::Rect;
+use serde::{Deserialize, Serialize};
+use tokio::sync::mpsc;
+use tracing::{debug, info};
+
+use crate::{
+    action::Action,
+    components::{Component, fps::FpsCounter, home::Home},
+    config::Config,
+    tui::{Event, Tui},
+};
+
+pub struct App {
+    config: Config,
+    tick_rate: f64,
+    frame_rate: f64,
+    components: Vec<Box<dyn Component>>,
+    should_quit: bool,
+    should_suspend: bool,
+    mode: Mode,
+    last_tick_key_events: Vec<KeyEvent>,
+    action_tx: mpsc::UnboundedSender<Action>,
+    action_rx: mpsc::UnboundedReceiver<Action>,
+}
+
+#[derive(Default, Debug, Copy, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Mode {
+    #[default]
+    Home,
+}
+
+impl App {
+    pub fn new(tick_rate: f64, frame_rate: f64) -> Result<Self> {
+        let (action_tx, action_rx) = mpsc::unbounded_channel();
+        Ok(Self {
+            tick_rate,
+            frame_rate,
+            components: vec![Box::new(Home::new()), Box::new(FpsCounter::default())],
+            should_quit: false,
+            should_suspend: false,
+            config: Config::new()?,
+            mode: Mode::Home,
+            last_tick_key_events: Vec::new(),
+            action_tx,
+            action_rx,
+        })
+    }
+
+    pub async fn run(&mut self) -> Result<()> {
+        let mut tui = Tui::new()?
+            // .mouse(true) // 마우스 지원을 활성화하려면 주석을 해제하세요
+            .tick_rate(self.tick_rate)
+            .frame_rate(self.frame_rate);
+        tui.enter()?;
+
+        for component in self.components.iter_mut() {
+            component.register_action_handler(self.action_tx.clone())?;
+        }
+        for component in self.components.iter_mut() {
+            component.register_config_handler(self.config.clone())?;
+        }
+        for component in self.components.iter_mut() {
+            component.init(tui.size()?)?;
+        }
+
+        let action_tx = self.action_tx.clone();
+        loop {
+            self.handle_events(&mut tui).await?;
+            self.handle_actions(&mut tui)?;
+            if self.should_suspend {
+                tui.suspend()?;
+                action_tx.send(Action::Resume)?;
+                action_tx.send(Action::ClearScreen)?;
+                // tui.mouse(true);
+                tui.enter()?;
+            } else if self.should_quit {
+                tui.stop()?;
+                break;
+            }
+        }
+        tui.exit()?;
+        Ok(())
+    }
+
+    async fn handle_events(&mut self, tui: &mut Tui) -> Result<()> {
+        let Some(event) = tui.next_event().await else {
+            return Ok(());
+        };
+        let action_tx = self.action_tx.clone();
+        match event {
+            Event::Quit => action_tx.send(Action::Quit)?,
+            Event::Tick => action_tx.send(Action::Tick)?,
+            Event::Render => action_tx.send(Action::Render)?,
+            Event::Resize(x, y) => action_tx.send(Action::Resize(x, y))?,
+            Event::Key(key) => self.handle_key_event(key)?,
+            _ => {}
+        }
+        for component in self.components.iter_mut() {
+            if let Some(action) = component.handle_events(Some(event.clone()))? {
+                action_tx.send(action)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn handle_key_event(&mut self, key: KeyEvent) -> Result<()> {
+        let action_tx = self.action_tx.clone();
+        let Some(keymap) = self.config.keybindings.get(&self.mode) else {
+            return Ok(());
+        };
+        match keymap.get(&vec![key]) {
+            Some(action) => {
+                info!("Got action: {action:?}");
+                action_tx.send(action.clone())?;
+            }
+            _ => {
+                // 단일 키 동작으로 처리되지 않은 경우 복합 키 입력으로 간주
+                self.last_tick_key_events.push(key);
+
+                // 멀티 키 조합 확인
+                if let Some(action) = keymap.get(&self.last_tick_key_events) {
+                    info!("Got action: {action:?}");
+                    action_tx.send(action.clone())?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn handle_actions(&mut self, tui: &mut Tui) -> Result<()> {
+        while let Ok(action) = self.action_rx.try_recv() {
+            if action != Action::Tick && action != Action::Render {
+                debug!("{action:?}");
+            }
+            match action {
+                Action::Tick => {
+                    self.last_tick_key_events.drain(..);
+                }
+                Action::Quit => self.should_quit = true,
+                Action::Suspend => self.should_suspend = true,
+                Action::Resume => self.should_suspend = false,
+                Action::ClearScreen => tui.terminal.clear()?,
+                Action::Resize(w, h) => self.handle_resize(tui, w, h)?,
+                Action::Render => self.render(tui)?,
+                _ => {}
+            }
+            for component in self.components.iter_mut() {
+                if let Some(action) = component.update(action.clone())? {
+                    self.action_tx.send(action)?
+                };
+            }
+        }
+        Ok(())
+    }
+
+    fn handle_resize(&mut self, tui: &mut Tui, w: u16, h: u16) -> Result<()> {
+        tui.resize(Rect::new(0, 0, w, h))?;
+        self.render(tui)?;
+        Ok(())
+    }
+
+    fn render(&mut self, tui: &mut Tui) -> Result<()> {
+        tui.draw(|frame| {
+            for component in self.components.iter_mut() {
+                if let Err(err) = component.draw(frame, frame.area()) {
+                    let _ = self
+                        .action_tx
+                        .send(Action::Error(format!("Failed to draw: {:?}", err)));
+                }
+            }
+        })?;
+        Ok(())
+    }
+}
+```
+
+### tui.rs
+
+이 문서에서는 `components` 템플릿의 `tui.rs` 파일이 어떻게 동작하는지 설명합니다.
+
+## 터미널
+
+이번 튜토리얼 섹션에서는 `Tui` 구조체의 기본 구성 요소들을 살펴보겠습니다.
+
+일반적으로 crossterm을 사용하여 터미널 애플리케이션의 초기 설정(setup)과 정리(teardown)를 다음과 같이 구현합니다:
+
+```rust
+fn setup_terminal() -> Result<Terminal<CrosstermBackend<Stdout>>> {
+  let mut stdout = io::stdout();
+  crossterm::terminal::enable_raw_mode()?;
+  crossterm::execute!(stdout, EnterAlternateScreen, EnableMouseCapture, HideCursor)?;
+  Terminal::new(CrosstermBackend::new(stdout))
+}
+
+fn teardown_terminal(terminal: &mut Terminal<CrosstermBackend<Stdout>>) -> Result<()> {
+  let mut stdout = io::stdout();
+  crossterm::terminal::disable_raw_mode()?;
+  crossterm::execute!(stdout, LeaveAlternateScreen, DisableMouseCapture, ShowCursor)?;
+  Ok(())
+}
+
+fn main() -> Result<()> {
+  let mut terminal = setup_terminal()?;
+  run_app(&mut terminal)?;
+  teardown_terminal(&mut terminal)?;
+  Ok(())
+}
+```
+
+여기서 crossterm 대신 `termion`, `termwiz`, 혹은 `termina`를 사용할 수도 있으며, 백엔드에 맞게 `setup_terminal`과 `teardown_terminal`의 구현을 변경하면 됩니다.
+
+자세한 내용은 [백엔드(backends)](http://ratatui.rs/concepts/backends/) 문서를 참조하세요.
+
+**[참고]**
+>
+> 터미널은 각 창마다 두 개의 화면 버퍼(screen buffer)를 가집니다. 기본 화면 버퍼는 터미널을 처음 시작했을 때 마주하게 되는 화면입니다. 두 번째 화면 버퍼인 대체 화면(Alternate Screen)은 `vim`, `less` 등과 같은 대화형 전체 화면 애플리케이션을 실행할 때 사용됩니다.
+>
+> 터미널 사용자 인터페이스의 작동 방식을 더 자세히 알고 싶다면, 저자가 JuliaCon2020에서 발표한 8분 분량의 강연 영상을 시청해 보세요:
+> <https://www.youtube.com/watch?v=-TASx67pphw>
+>
+
+우리가 구현할 `Tui` 구조체는 다음과 같은 부분들로 구성됩니다:
+
+- 터미널의 초기 설정 및 정리 (Setup and Teardown)
+- `Tui` 구조체 자체
+- `tokio`를 사용한 비동기 이벤트 처리
+
+- `Tui` 구조체 자체
+### 터미널 설정 및 정리
+
+`Tui` 구조체에는 `ratatui::Terminal<Backend<Stdout>>` 타입의 `terminal` 필드가 포함되어 있습니다. 이 템플릿은 백엔드로 crossterm을 사용합니다. `Tui` 구조체의 생성자에서는 새로운 `ratatui::Terminal`을 생성하여 저장합니다. 터미널의 초기 설정과 종료 후 정리는 다음 메서드들로 관리됩니다:
+
+```rust
+impl Tui {
+    pub fn start(&mut self) {
+        self.cancel(); // 진행 중인 기존 태스크 취소
+        self.cancellation_token = CancellationToken::new();
+        let event_loop = Self::event_loop(
+            self.event_tx.clone(),
+            self.cancellation_token.clone(),
+            self.tick_rate,
+            self.frame_rate,
+        );
+        self.task = tokio::spawn(async {
+            event_loop.await;
+        });
+    }
+
+    pub fn enter(&mut self) -> Result<()> {
+        crossterm::terminal::enable_raw_mode()?;
+        crossterm::execute!(stdout(), EnterAlternateScreen, cursor::Hide)?;
+        if self.mouse {
+            crossterm::execute!(stdout(), EnableMouseCapture)?;
+        }
+        if self.paste {
+            crossterm::execute!(stdout(), EnableBracketedPaste)?;
+        }
+        self.start();
+        Ok(())
+    }
+
+    pub fn exit(&mut self) -> Result<()> {
+        self.stop()?;
+        if crossterm::terminal::is_raw_mode_enabled()? {
+            self.flush()?;
+            if self.paste {
+                crossterm::execute!(stdout(), DisableBracketedPaste)?;
+            }
+            if self.mouse {
+                crossterm::execute!(stdout(), DisableMouseCapture)?;
+            }
+            crossterm::execute!(stdout(), LeaveAlternateScreen, cursor::Show)?;
+            crossterm::terminal::disable_raw_mode()?;
+        }
+        Ok(())
+    }
+
+    pub fn stop(&self) -> Result<()> {
+        self.cancel();
+        let mut counter = 0;
+        while !self.task.is_finished() {
+            std::thread::sleep(Duration::from_millis(1));
+            counter += 1;
+            if counter > 50 {
+                self.task.abort();
+            }
+            if counter > 100 {
+                error!("Failed to abort task in 100 milliseconds for unknown reason");
+                break;
+            }
+        }
+        Ok(())
+    }
+}
+```
+
+`App` 구조체의 `run()` 메서드(`main.rs` 파일에서 호출한 함수)를 실행하면 가장 먼저 `Tui::enter()` 함수가 실행됩니다. 이 함수는 터미널을 로우 모드(raw mode)로 전환하고, 대체 화면(Alternate Screen)으로 진입하며, 애플리케이션에 마우스 컨트롤이 활성화되어 있다면 마우스 캡처를 켭니다. 그런 다음 `Tui::start()` 메서드를 호출하여 이벤트 루프를 초기화합니다:
+
+```rust
+self.task = tokio::spawn(async {
+    event_loop.await;
+});
+```
+
+## 이벤트 루프
+
+"로우 모드(raw mode)"에 있는 동안, 즉 `t.enter()`를 호출한 이후에는 해당 터미널 창에서 발생하는 모든 키 입력이 `stdin`으로 전송됩니다. 이 키 입력을 애플리케이션의 동작과 연결하려면 `stdin`으로부터 입력을 직접 읽어 들여야 합니다.
+
+이를 처리하는 방법에는 여러 가지가 있습니다. crossterm에는 이러한 키 입력을 읽어 들일 수 있는 기능을 구현한 `event` 모듈이 제공됩니다.
+
+키보드의 `j`를 누르면 카운터가 증가하고 `k`를 누르면 감소하는 간단한 "카운터(counter)" 애플리케이션을 만든다고 가정해 보겠습니다:
+
+```rust
+fn main() -> Result {
+  let mut app = App::new();
+
+  let mut t = Tui::new()?;
+
+  t.enter()?;
+
+  loop {
+    if crossterm::event::poll(Duration::from_millis(250))? {
+      if let Event::Key(key) = crossterm::event::read()? {
+        match key.code {
+          KeyCode::Char('j') => app.increment(),
+          KeyCode::Char('k') => app.decrement(),
+          KeyCode::Char('q') => break,
+          _ => (),
+        }
+      }
+    };
+
+    t.terminal.draw(|f| {
+      ui(app, f)
+    })?;
+  }
+
+  t.exit()?;
+
+  Ok(())
+}
+```
+
+이 코드는 완벽하게 동작하며, 중소 규모의 수많은 프로그램에서는 이 정도 구조만으로도 충분히 목적을 달성할 수 있습니다.
+
+하지만 이 방식은 키 입력 처리와 앱 상태 업데이트를 하나로 결합하고 있으며, 이를 화면을 그리는 `draw` 루프 내에서 직접 수행합니다. 이 접근 방식의 실제적인 문제점은 키 입력을 기다리느라 draw 루프가 250ms 동안 블로킹된다는 점입니다. 이로 인해 키를 길게 누르고 있을 때 터미널 렌더링이 더 빨라지는 등 기이한 부작용이 발생할 수 있습니다.
+
+소프트웨어 아키텍처 측면에서도 코드의 흐름을 파악하고 추론하기가 점점 복잡해집니다. 예를 들어 애플리케이션의 상태에 따라 키 입력이 서로 *다른* 동작을 수행해야 할 수도 있습니다(텍스트 입력 필드에 포커스가 있을 때는 문자 `"j"`를 입력해야 하지만, 항목 목록에 포커스가 있을 때는 목록 아래로 스크롤해야 합니다).
+
+따라서 우리는 먼저 폴링(polling) 방식 대신 채널(channel)을 도입하여 키 입력을 비동기적으로 읽어 들이고, 이를 채널을 통해 전송하도록 구성할 것입니다. 그런 다음 메인 루프에서 해당 채널의 메시지를 수신하게 됩니다.
+
+다음 코드 블록은 이벤트 루프를 비동기적으로 실행하기 위해 새로운 `tokio::task`를 생성합니다. 이를 통해 `key_events`를 폴링하는 등의 작업으로 인해 메인 스레드가 블로킹되지 않도록 보장합니다.
+
+`event_loop` 함수는 다음과 같이 정의됩니다:
+
+```rust
+    async fn event_loop(
+        event_tx: UnboundedSender<Event>,
+        cancellation_token: CancellationToken,
+        tick_rate: f64,
+        frame_rate: f64,
+    ) {
+        let mut event_stream = EventStream::new();
+        let mut tick_interval = interval(Duration::from_secs_f64(1.0 / tick_rate));
+        let mut render_interval = interval(Duration::from_secs_f64(1.0 / frame_rate));
+
+        // if this fails, then it's likely a bug in the calling code
+        event_tx
+            .send(Event::Init)
+            .expect("failed to send init event");
+        loop {
+            let event = tokio::select! {
+                _ = cancellation_token.cancelled() => {
+                    break;
+                }
+                _ = tick_interval.tick() => Event::Tick,
+                _ = render_interval.tick() => Event::Render,
+                crossterm_event = event_stream.next().fuse() => match crossterm_event {
+                    Some(Ok(event)) => match event {
+                        CrosstermEvent::Key(key) if key.kind == KeyEventKind::Press => Event::Key(key),
+                        CrosstermEvent::Mouse(mouse) => Event::Mouse(mouse),
+                        CrosstermEvent::Resize(x, y) => Event::Resize(x, y),
+                        CrosstermEvent::FocusLost => Event::FocusLost,
+                        CrosstermEvent::FocusGained => Event::FocusGained,
+                        CrosstermEvent::Paste(s) => Event::Paste(s),
+                        _ => continue, // ignore other events
+                    }
+                    Some(Err(_)) => Event::Error,
+                    None => break, // the event stream has stopped and will not produce any more events
+                },
+            };
+            if event_tx.send(event).is_err() {
+                // the receiver has been dropped, so there's no point in continuing the loop
+                break;
+            }
+        }
+        cancellation_token.cancel();
+    }
+```
+
+**[주의]**
+>
+> 실제 수많은 외부 예제 코드에서는 키 입력을 전송할 때 다음과 같은 코드를 자주 사용합니다:
+>
+> ```rust
+>   CrosstermEvent::Key(e) => tx.send(Event::Key(e)),
+> ```
+>
+> 그러나 Windows 환경에서 crossterm을 사용할 경우, 이 코드는 동일한 `Event::Key(e)`를 두 번 전송합니다. 한 번은 키를 눌렀을 때(`KeyEventKind::Press`), 다른 한 번은 키를 뗐을 때(`KeyEventKind::Release`). 반면 macOS와 Linux에서는 `KeyEventKind::Press` 종류의 키 이벤트만 발생합니다.
+>
+> 모든 플랫폼에서 의도한 대로 일관되게 동작하도록 만들려면 다음과 같이 작성해야 합니다:
+>
+> ```rust
+>   CrosstermEvent::Key(key) => {
+>     if key.kind == KeyEventKind::Press {
+>       event_tx.send(Event::Key(key)).unwrap();
+>     }
+>   },
+> ```
+>
+
+이벤트 루프 함수는 `event_tx`를 매개변수로 받습니다. 이 송신자를 사용하여 키 입력과 같은 이벤트를 애플리케이션의 다른 부분으로 전송합니다. 이 통신은 비경계 다중 생산자 단일 소비자(`mpsc`, Multi-Producer Single-Consumer) 채널을 통해 이루어집니다. 이 함수는 틱 레이트(`tick` 사이의 시간 간격), 프레임 레이트, 그리고 `event_stream`을 초기화합니다. 여기서 `tick`은 우리 애플리케이션의 기본 시간 단위입니다. 마이크로컨트롤러에 있는 것과 유사한, 애플리케이션을 위한 `클록(CLOCK)`이라고 생각하시면 됩니다. 매 틱마다 애플리케이션의 실행 상태가 한 단계 전진합니다. 기본 틱 레이트는 초당 4틱(TPS)입니다. 그런 다음 루프는 이벤트를 수신하여 애플리케이션에 전달합니다. 처리 가능한 이벤트 목록은 다음과 같습니다:
+
+```rust
+pub enum Event {
+    Init,
+    Quit,
+    Error,
+    Closed,
+    Tick,
+    Render,
+    FocusGained,
+    FocusLost,
+    Paste(String),
+    Key(KeyEvent),
+    Mouse(MouseEvent),
+    Resize(u16, u16),
+}
+```
+
+## 정리 및 종료
+
+애플리케이션을 종료해야 할 때를 위해, `Tui` 구조체는 `cancellation_token` 필드를 가지고 있습니다. 이는 요청 시 tokio 태스크를 안전하게 중지시키는 데 사용하는 `CancellationToken`입니다. `exit` 메서드가 호출되면 `stop` 메서드를 호출하여 대기 중인 모든 tokio 작업을 중단합니다. 그 후 터미널을 정리하여 사용자의 터미널이 망가진 상태로 남지 않도록 복원합니다. 애플리케이션이 예기치 않게 종료되는 경우에도 사용자의 터미널 상태를 훼손해서는 안 되므로, `Tui` 구조체에 `Drop` 트레이트를 구현합니다. 구조체가 드롭될 때 자동으로 `exit` 함수를 호출하여 터미널을 원래대로 복구합니다.
+
+```rust
+impl Drop for Tui {
+    fn drop(&mut self) {
+        self.exit().unwrap();
+    }
+}
+```
+
+**[참고]**
+>
+> 오류 발생 시 패닉 훅을 활용하여 터미널을 우아하게 정리하는 방법은 [패닉 훅(panic hooks)](https://ratatui.rs/recipes/apps/panic-hooks/) 문서를 참조하세요.
+>
+
+## 완성된 코드
+
+```rust
+use std::{
+    io::{Stdout, stdout},
+    ops::{Deref, DerefMut},
+    time::Duration,
+};
+
+use color_eyre::Result;
+use crossterm::{
+    cursor,
+    event::{
+        DisableBracketedPaste, DisableMouseCapture, EnableBracketedPaste, EnableMouseCapture,
+        Event as CrosstermEvent, EventStream, KeyEvent, KeyEventKind, MouseEvent,
+    },
+    terminal::{EnterAlternateScreen, LeaveAlternateScreen},
+};
+use futures::{FutureExt, StreamExt};
+use ratatui::backend::CrosstermBackend as Backend;
+use serde::{Deserialize, Serialize};
+use tokio::{
+    sync::mpsc::{self, UnboundedReceiver, UnboundedSender},
+    task::JoinHandle,
+    time::interval,
+};
+use tokio_util::sync::CancellationToken;
+use tracing::error;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub enum Event {
+    Init,
+    Quit,
+    Error,
+    Closed,
+    Tick,
+    Render,
+    FocusGained,
+    FocusLost,
+    Paste(String),
+    Key(KeyEvent),
+    Mouse(MouseEvent),
+    Resize(u16, u16),
+}
+
+pub struct Tui {
+    pub terminal: ratatui::Terminal<Backend<Stdout>>,
+    pub task: JoinHandle<()>,
+    pub cancellation_token: CancellationToken,
+    pub event_rx: UnboundedReceiver<Event>,
+    pub event_tx: UnboundedSender<Event>,
+    pub frame_rate: f64,
+    pub tick_rate: f64,
+    pub mouse: bool,
+    pub paste: bool,
+}
+
+impl Tui {
+    pub fn new() -> Result<Self> {
+        let (event_tx, event_rx) = mpsc::unbounded_channel();
+        Ok(Self {
+            terminal: ratatui::Terminal::new(Backend::new(stdout()))?,
+            task: tokio::spawn(async {}),
+            cancellation_token: CancellationToken::new(),
+            event_rx,
+            event_tx,
+            frame_rate: 60.0,
+            tick_rate: 4.0,
+            mouse: false,
+            paste: false,
+        })
+    }
+
+    pub fn tick_rate(mut self, tick_rate: f64) -> Self {
+        self.tick_rate = tick_rate;
+        self
+    }
+
+    pub fn frame_rate(mut self, frame_rate: f64) -> Self {
+        self.frame_rate = frame_rate;
+        self
+    }
+
+    pub fn mouse(mut self, mouse: bool) -> Self {
+        self.mouse = mouse;
+        self
+    }
+
+    pub fn paste(mut self, paste: bool) -> Self {
+        self.paste = paste;
+        self
+    }
+
+    pub fn start(&mut self) {
+        self.cancel(); // 진행 중인 기존 태스크 취소
+        self.cancellation_token = CancellationToken::new();
+        let event_loop = Self::event_loop(
+            self.event_tx.clone(),
+            self.cancellation_token.clone(),
+            self.tick_rate,
+            self.frame_rate,
+        );
+        self.task = tokio::spawn(async {
+            event_loop.await;
+        });
+    }
+
+    // ANCHOR: event_loop
+    async fn event_loop(
+        event_tx: UnboundedSender<Event>,
+        cancellation_token: CancellationToken,
+        tick_rate: f64,
+        frame_rate: f64,
+    ) {
+        let mut event_stream = EventStream::new();
+        let mut tick_interval = interval(Duration::from_secs_f64(1.0 / tick_rate));
+        let mut render_interval = interval(Duration::from_secs_f64(1.0 / frame_rate));
+
+        // if this fails, then it's likely a bug in the calling code
+        event_tx
+            .send(Event::Init)
+            .expect("failed to send init event");
+        loop {
+            let event = tokio::select! {
+                _ = cancellation_token.cancelled() => {
+                    break;
+                }
+                _ = tick_interval.tick() => Event::Tick,
+                _ = render_interval.tick() => Event::Render,
+                crossterm_event = event_stream.next().fuse() => match crossterm_event {
+                    Some(Ok(event)) => match event {
+                        CrosstermEvent::Key(key) if key.kind == KeyEventKind::Press => Event::Key(key),
+                        CrosstermEvent::Mouse(mouse) => Event::Mouse(mouse),
+                        CrosstermEvent::Resize(x, y) => Event::Resize(x, y),
+                        CrosstermEvent::FocusLost => Event::FocusLost,
+                        CrosstermEvent::FocusGained => Event::FocusGained,
+                        CrosstermEvent::Paste(s) => Event::Paste(s),
+                        _ => continue, // ignore other events
+                    }
+                    Some(Err(_)) => Event::Error,
+                    None => break, // the event stream has stopped and will not produce any more events
+                },
+            };
+            if event_tx.send(event).is_err() {
+                // the receiver has been dropped, so there's no point in continuing the loop
+                break;
+            }
+        }
+        cancellation_token.cancel();
+    }
+    // ANCHOR_END: event_loop
+
+    pub fn stop(&self) -> Result<()> {
+        self.cancel();
+        let mut counter = 0;
+        while !self.task.is_finished() {
+            std::thread::sleep(Duration::from_millis(1));
+            counter += 1;
+            if counter > 50 {
+                self.task.abort();
+            }
+            if counter > 100 {
+                error!("Failed to abort task in 100 milliseconds for unknown reason");
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    pub fn enter(&mut self) -> Result<()> {
+        crossterm::terminal::enable_raw_mode()?;
+        crossterm::execute!(stdout(), EnterAlternateScreen, cursor::Hide)?;
+        if self.mouse {
+            crossterm::execute!(stdout(), EnableMouseCapture)?;
+        }
+        if self.paste {
+            crossterm::execute!(stdout(), EnableBracketedPaste)?;
+        }
+        self.start();
+        Ok(())
+    }
+
+    pub fn exit(&mut self) -> Result<()> {
+        self.stop()?;
+        if crossterm::terminal::is_raw_mode_enabled()? {
+            self.flush()?;
+            if self.paste {
+                crossterm::execute!(stdout(), DisableBracketedPaste)?;
+            }
+            if self.mouse {
+                crossterm::execute!(stdout(), DisableMouseCapture)?;
+            }
+            crossterm::execute!(stdout(), LeaveAlternateScreen, cursor::Show)?;
+            crossterm::terminal::disable_raw_mode()?;
+        }
+        Ok(())
+    }
+
+    pub fn cancel(&self) {
+        self.cancellation_token.cancel();
+    }
+
+    pub fn suspend(&mut self) -> Result<()> {
+        self.exit()?;
+        #[cfg(not(windows))]
+        signal_hook::low_level::raise(signal_hook::consts::signal::SIGTSTP)?;
+        Ok(())
+    }
+
+    pub fn resume(&mut self) -> Result<()> {
+        self.enter()?;
+        Ok(())
+    }
+
+    pub async fn next_event(&mut self) -> Option<Event> {
+        self.event_rx.recv().await
+    }
+}
+
+impl Deref for Tui {
+    type Target = ratatui::Terminal<Backend<Stdout>>;
+
+    fn deref(&self) -> &Self::Target {
+        &self.terminal
+    }
+}
+
+impl DerefMut for Tui {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.terminal
+    }
+}
+
+impl Drop for Tui {
+    fn drop(&mut self) {
+        self.exit().unwrap();
+    }
+}
+```
+
+### action.rs
+
+애플리케이션에서 수행할 수 있는 동작을 정의하는 `Action` 열거형(enum)을 살펴봅니다.
+
+**[팁]**
+>
+> `Action` 패턴은 "메서드 호출의 객체화/구체화(reified method calls)" 개념에 기반합니다. 이 패턴에 관한 자세한 내용은 게임 아키텍처 명저인 [Game Programming Patterns의 Command 장](http://gameprogrammingpatterns.com/command.html)을 참고하세요.
+>
+
+이 패턴에서 주고받는 명령 요소를 통상적으로 `Action` 또는 `Message`라고 부릅니다.
+
+**[참고]**
+>
+> 즉시 모드(Immediate mode) 렌더링 라이브러리인 `ratatui`로 터미널 사용자 인터페이스를 구축하는 과정은 게임 개발이나 여타 UI 라이브러리와 구조적으로 매우 유사합니다. 실제로 이들 모두 "입력 처리(input handling)", "이벤트 루프(event loop)", "화면 렌더링(draw)" 단계를 공통적으로 거칩니다.
+>
+> 만약 `Elm` 아키텍처나 `React`에 익숙한 상태에서 `ratatui`를 접하셨거나, 보다 표준적인 UI 디자인 패러다임을 제공하는 상위 프레임워크를 찾고 계시다면, 풍부한 기본 기능을 갖춘 [`tui-realm`](https://github.com/veeso/tui-realm/)을 살펴보시는 것을 추천합니다.
+>
+
+```rust
+pub enum Action {
+    Tick,
+    Render,
+    Resize(u16, u16),
+    Suspend,
+    Resume,
+    Quit,
+    ClearScreen,
+    Error(String),
+    Help,
+}
+```
+
+`action.rs`의 전체 구현 코드는 다음과 같습니다.
+
+```rust
+use serde::{Deserialize, Serialize};
+use strum::Display;
+
+#[derive(Debug, Clone, PartialEq, Eq, Display, Serialize, Deserialize)]
+pub enum Action {
+    Tick,
+    Render,
+    Resize(u16, u16),
+    Suspend,
+    Resume,
+    Quit,
+    ClearScreen,
+    Error(String),
+    Help,
+}
+```
+
+### config.rs
+
+현재 구현에서는 키 바인딩이 애플리케이션 코드 내부에 하드코딩되어 있습니다.
+
+```rust
+impl Component for Home {
+
+  fn handle_key_events(&mut self, key: KeyEvent) -> Action {
+    match self.mode {
+      Mode::Normal | Mode::Processing => {
+        match key.code {
+          KeyCode::Char('q') => Action::Quit,
+          KeyCode::Char('d') if key.modifiers.contains(KeyModifiers::CONTROL) => Action::Quit,
+          KeyCode::Char('c') if key.modifiers.contains(KeyModifiers::CONTROL) => Action::Quit,
+          KeyCode::Char('z') if key.modifiers.contains(KeyModifiers::CONTROL) => Action::Suspend,
+          KeyCode::Char('?') => Action::ToggleShowHelp,
+          KeyCode::Char('j') => Action::ScheduleIncrement,
+          KeyCode::Char('k') => Action::ScheduleDecrement,
+          KeyCode::Char('/') => Action::EnterInsert,
+          _ => Action::Tick,
+        }
+      },
+      Mode::Insert => {
+        match key.code {
+          KeyCode::Esc => Action::EnterNormal,
+          KeyCode::Enter => Action::EnterNormal,
+          _ => {
+            self.input.handle_event(&crossterm::event::Event::Key(key));
+            Action::Update
+          },
+        }
+      },
+    }
+  }
+```
+
+만약 사용자가 `Up`과 `Down` 화살표 키를 사용해 `ScheduleIncrement`와 `ScheduleDecrement`를 실행하고 싶다면, 현재 구조에서는 소스 코드를 직접 고친 뒤 애플리케이션을 다시 빌드해야만 합니다. 따라서 사용자가 키 입력과 동작(Action)을 자유롭게 매핑할 수 있도록 외부 설정 파일을 제공하는 편이 훨씬 유연합니다.
+
+예를 들어, 아래의 `config.toml` 파일처럼 키 이벤트와 액션 간의 매핑을 사용자가 직접 정의할 수 있도록 지원한다고 가정해 보겠습니다.
+
+```toml
+[keymap]
+"q" = "Quit"
+"j" = "ScheduleIncrement"
+"k" = "ScheduleDecrement"
+"l" = "ToggleShowHelp"
+"/" = "EnterInsert"
+"ESC" = "EnterNormal"
+"Enter" = "EnterNormal"
+"Ctrl-d" = "Quit"
+"Ctrl-c" = "Quit"
+"Ctrl-z" = "Suspend"
+```
+
+[`config` 크레이트](https://docs.rs/config/0.13.3/config/)를 활용하면 다음과 같이 `Config` 구조체를 정의할 수 있습니다.
+
+```rust
+use std::collections::HashMap;
+use std::path::PathBuf;
+
+use color_eyre::eyre::Result;
+use ratatui::crossterm::event::KeyEvent;
+use serde::Deserialize;
+
+use crate::action::Action;
+
+#[derive(Clone, Debug, Deserialize, Default)]
+pub struct AppConfig {
+    #[serde(default)]
+    pub data_dir: PathBuf,
+    #[serde(default)]
+    pub config_dir: PathBuf,
+}
+
+#[derive(Clone, Debug, Default, Deref, DerefMut)]
+pub struct KeyBindings(pub HashMap<Mode, HashMap<Vec<KeyEvent>, Action>>);
+
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct Config {
+    #[serde(default, flatten)]
+    pub config: AppConfig,
+    #[serde(default)]
+    pub keybindings: KeyBindings,
+    #[serde(default)]
+    pub styles: Styles,
+}
+```
+
+## 키 바인딩 및 스타일
+
+설정 파일(TOML 등)을 역직렬화(deserialize)하기 위해 `serde`를 사용합니다.
+
+하지만 `KeyEvent`의 기본 직렬화 표현은 사용자가 설정 파일에서 직접 작성하고 편집하기에 다소 까다롭습니다. 따라서 직관적인 키 문자열을 파싱할 수 있도록 커스텀 역직렬화 로직을 구현해 보겠습니다.
+
+```rust
+#[derive(Clone, Debug, Default, Deref, DerefMut)]
+pub struct KeyBindings(pub HashMap<Mode, HashMap<Vec<KeyEvent>, Action>>);
+
+impl<'de> Deserialize<'de> for KeyBindings {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let parsed_map = HashMap::<Mode, HashMap<String, Action>>::deserialize(deserializer)?;
+
+        let keybindings = parsed_map
+            .into_iter()
+            .map(|(mode, inner_map)| {
+                let converted_inner_map = inner_map
+                    .into_iter()
+                    .map(|(key_str, cmd)| (parse_key_sequence(&key_str).unwrap(), cmd))
+                    .collect();
+                (mode, converted_inner_map)
+            })
+            .collect();
+
+        Ok(KeyBindings(keybindings))
+    }
+}
+```
+
+이제 키 문자열을 파싱하는 `parse_key_event` 함수만 구현하면 됩니다.
+[구현 예제 전문은 템플릿 소스 코드](https://github.com/ratatui/templates/blob/main/component/template/src/config.rs#L150-L154)에서 확인하실 수 있습니다.
+
+**[팁]**
+>
+> 설정 파일에 모드별 섹션을 분리해 정의하면, 동일한 키 입력이라도 애플리케이션의 현재 모드(Mode)에 따라 서로 다른 액션이 실행되도록 매핑할 수 있습니다.
+>
+
+이제 `handle_key_events`에서는 입력된 키에 대응하는 `Action`을 `HashMap`에서 조회하여 처리합니다.
+
+```rust
+impl App {
+    fn handle_key_events(&mut self, key: KeyEvent) -> Result<()> {
+        let action_tx = self.action_tx.clone();
+        let Some(keymap) = self.config.keybindings.get(&self.mode) else {
+            return Ok(());
+        };
+        match keymap.get(&vec![key]) {
+            Some(action) => {
+                info!("Got action: {action:?}");
+                action_tx.send(action.clone())?;
+            }
+            _ => {
+                // If the key was not handled as a single key action,
+                // then consider it for multi-key combinations.
+                self.last_tick_key_events.push(key);
+
+                // Check for multi-key combinations
+                if let Some(action) = keymap.get(&self.last_tick_key_events) {
+                    info!("Got action: {action:?}");
+                    action_tx.send(action.clone())?;
+                }
+            }
+        }
+        Ok(())
+    }
+}
+```
+
+템플릿에서는 단일 키뿐 아니라 키 시퀀스 처리를 위해 `Vec<KeyEvent>`를 `Action`에 매핑하도록 설계되었습니다. 덕분에 다음과 같은 다중 키 조합 매핑도 지원합니다.
+
+- `<g><j>` -> `Action::GotoBottom`
+- `<g><k>` -> `Action::GotoTop`
+
+템플릿에서 사용하는 JSON 설정 파일 예시는 다음과 같습니다.
+
+```json
+{
+  "keybindings": {
+    "Home": {
+      "<q>": "Quit", // Quit the application
+      "<j>": "ScheduleIncrement",
+      "<k>": "ScheduleDecrement",
+      "<l>": "ToggleShowHelp",
+      "</>": "EnterInsert",
+      "<Ctrl-d>": "Quit", // Another way to quit
+      "<Ctrl-c>": "Quit", // Yet another way to quit
+      "<Ctrl-z>": "Suspend", // Suspend the application
+    },
+  },
+}
+```
+
+이와 유사한 방식으로, 설정 파일에서 사용자 정의 스타일을 읽어오는 `Styles` 구조체도 구현되어 있습니다.
+
+```rust
+#[derive(Clone, Debug, Default, Deref, DerefMut)]
+pub struct Styles(pub HashMap<Mode, HashMap<String, Style>>);
+
+impl<'de> Deserialize<'de> for Styles {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let parsed_map = HashMap::<Mode, HashMap<String, String>>::deserialize(deserializer)?;
+
+        let styles = parsed_map
+            .into_iter()
+            .map(|(mode, inner_map)| {
+                let converted_inner_map = inner_map
+                    .into_iter()
+                    .map(|(str, style)| (str, parse_style(&style)))
+                    .collect();
+                (mode, converted_inner_map)
+            })
+            .collect();
+
+        Ok(Styles(styles))
+    }
+}
+```
+
+`config.rs`에는 이처럼 스타일과 키 바인딩을 파싱하는 데 필요한 여러 헬퍼 함수가 함께 포함되어 있습니다.
+
+## XDG 디렉터리
+
+이 템플릿은 설정 파일과 데이터 파일을 체계적으로 관리하기 위해 두 개의 주요 디렉터리 경로를 지정합니다.
+
+`directories` 크레이트를 사용하면 운영체제별 표준(Linux의 XDG 표준, macOS/Windows 표준 경로)에 맞는 사용자 디렉터리를 가져올 수 있어, 플랫폼에 구애받지 않고(platform-agnostic) 일관된 위치에 파일들을 저장할 수 있습니다.
+
+```rust
+pub static PROJECT_NAME: LazyLock<String> =
+    LazyLock::new(|| env!("CARGO_CRATE_NAME").to_uppercase().to_string());
+pub static DATA_FOLDER: LazyLock<Option<PathBuf>> = LazyLock::new(|| {
+    env::var(format!("{}_DATA", PROJECT_NAME.clone()))
+        .ok()
+        .map(PathBuf::from)
+});
+pub static CONFIG_FOLDER: LazyLock<Option<PathBuf>> = LazyLock::new(|| {
+    env::var(format!("{}_CONFIG", PROJECT_NAME.clone()))
+        .ok()
+        .map(PathBuf::from)
+});
+
+// -- snip --
+pub fn get_data_dir() -> PathBuf {
+    let directory = if let Some(s) = DATA_FOLDER.clone() {
+        s
+    } else if let Some(proj_dirs) = project_directory() {
+        proj_dirs.data_local_dir().to_path_buf()
+    } else {
+        PathBuf::from(".").join(".data")
+    };
+    directory
+}
+
+pub fn get_config_dir() -> PathBuf {
+    let directory = if let Some(s) = CONFIG_FOLDER.clone() {
+        s
+    } else if let Some(proj_dirs) = project_directory() {
+        proj_dirs.config_local_dir().to_path_buf()
+    } else {
+        PathBuf::from(".").join(".config")
+    };
+    directory
+}
+
+fn project_directory() -> Option<ProjectDirs> {
+    ProjectDirs::from("com", "kdheepak", env!("CARGO_PKG_NAME")) // Replace kdheepak with your name/project name.
+}
+```
+
+## 최종 코드
+
+```rust
+
+use std::{collections::HashMap, env, path::PathBuf, sync::LazyLock};
+
+use color_eyre::Result;
+use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+use derive_deref::{Deref, DerefMut};
+use directories::ProjectDirs;
+use ratatui::style::{Color, Modifier, Style};
+use serde::{Deserialize, de::Deserializer};
+use tracing::error;
+
+use crate::{action::Action, app::Mode};
+
+const CONFIG: &str = include_str!("../.config/config.json5");
+
+#[derive(Clone, Debug, Deserialize, Default)]
+pub struct AppConfig {
+    #[serde(default)]
+    pub data_dir: PathBuf,
+    #[serde(default)]
+    pub config_dir: PathBuf,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct Config {
+    #[serde(default, flatten)]
+    pub config: AppConfig,
+    #[serde(default)]
+    pub keybindings: KeyBindings,
+    #[serde(default)]
+    pub styles: Styles,
+}
+
+pub static PROJECT_NAME: LazyLock<String> =
+    LazyLock::new(|| env!("CARGO_CRATE_NAME").to_uppercase().to_string());
+pub static DATA_FOLDER: LazyLock<Option<PathBuf>> = LazyLock::new(|| {
+    env::var(format!("{}_DATA", PROJECT_NAME.clone()))
+        .ok()
+        .map(PathBuf::from)
+});
+pub static CONFIG_FOLDER: LazyLock<Option<PathBuf>> = LazyLock::new(|| {
+    env::var(format!("{}_CONFIG", PROJECT_NAME.clone()))
+        .ok()
+        .map(PathBuf::from)
+});
+
+impl Config {
+    pub fn new() -> Result<Self, config::ConfigError> {
+        let default_config: Config = json5::from_str(CONFIG).unwrap();
+        let data_dir = get_data_dir();
+        let config_dir = get_config_dir();
+        let mut builder = config::Config::builder()
+            .set_default("data_dir", data_dir.to_str().unwrap())?
+            .set_default("config_dir", config_dir.to_str().unwrap())?;
+
+        let config_files = [
+            ("config.json5", config::FileFormat::Json5),
+            ("config.json", config::FileFormat::Json),
+            ("config.yaml", config::FileFormat::Yaml),
+            ("config.toml", config::FileFormat::Toml),
+            ("config.ini", config::FileFormat::Ini),
+        ];
+        let mut found_config = false;
+        for (file, format) in &config_files {
+            let source = config::File::from(config_dir.join(file))
+                .format(*format)
+                .required(false);
+            builder = builder.add_source(source);
+            if config_dir.join(file).exists() {
+                found_config = true
+            }
+        }
+        if !found_config {
+            error!("No configuration file found. Application may not behave as expected");
+        }
+
+        let mut cfg: Self = builder.build()?.try_deserialize()?;
+
+        for (mode, default_bindings) in default_config.keybindings.iter() {
+            let user_bindings = cfg.keybindings.entry(*mode).or_default();
+            for (key, cmd) in default_bindings.iter() {
+                user_bindings
+                    .entry(key.clone())
+                    .or_insert_with(|| cmd.clone());
+            }
+        }
+        for (mode, default_styles) in default_config.styles.iter() {
+            let user_styles = cfg.styles.entry(*mode).or_default();
+            for (style_key, style) in default_styles.iter() {
+                user_styles.entry(style_key.clone()).or_insert(*style);
+            }
+        }
+
+        Ok(cfg)
+    }
+}
+
+pub fn get_data_dir() -> PathBuf {
+    let directory = if let Some(s) = DATA_FOLDER.clone() {
+        s
+    } else if let Some(proj_dirs) = project_directory() {
+        proj_dirs.data_local_dir().to_path_buf()
+    } else {
+        PathBuf::from(".").join(".data")
+    };
+    directory
+}
+
+pub fn get_config_dir() -> PathBuf {
+    let directory = if let Some(s) = CONFIG_FOLDER.clone() {
+        s
+    } else if let Some(proj_dirs) = project_directory() {
+        proj_dirs.config_local_dir().to_path_buf()
+    } else {
+        PathBuf::from(".").join(".config")
+    };
+    directory
+}
+
+fn project_directory() -> Option<ProjectDirs> {
+    ProjectDirs::from("com", "kdheepak", env!("CARGO_PKG_NAME"))
+}
+
+#[derive(Clone, Debug, Default, Deref, DerefMut)]
+pub struct KeyBindings(pub HashMap<Mode, HashMap<Vec<KeyEvent>, Action>>);
+
+impl<'de> Deserialize<'de> for KeyBindings {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let parsed_map = HashMap::<Mode, HashMap<String, Action>>::deserialize(deserializer)?;
+
+        let keybindings = parsed_map
+            .into_iter()
+            .map(|(mode, inner_map)| {
+                let converted_inner_map = inner_map
+                    .into_iter()
+                    .map(|(key_str, cmd)| (parse_key_sequence(&key_str).unwrap(), cmd))
+                    .collect();
+                (mode, converted_inner_map)
+            })
+            .collect();
+
+        Ok(KeyBindings(keybindings))
+    }
+}
+
+fn parse_key_event(raw: &str) -> Result<KeyEvent, String> {
+    let raw_lower = raw.to_ascii_lowercase();
+    let (remaining, modifiers) = extract_modifiers(&raw_lower);
+    parse_key_code_with_modifiers(remaining, modifiers)
+}
+
+fn extract_modifiers(raw: &str) -> (&str, KeyModifiers) {
+    let mut modifiers = KeyModifiers::empty();
+    let mut current = raw;
+
+    loop {
+        match current {
+            rest if rest.starts_with("ctrl-") => {
+                modifiers.insert(KeyModifiers::CONTROL);
+                current = &rest[5..];
+            }
+            rest if rest.starts_with("alt-") => {
+                modifiers.insert(KeyModifiers::ALT);
+                current = &rest[4..];
+            }
+            rest if rest.starts_with("shift-") => {
+                modifiers.insert(KeyModifiers::SHIFT);
+                current = &rest[6..];
+            }
+            _ => break, // 인식 가능한 접두사가 없으면 루프를 종료합니다.
+        };
+    }
+
+    (current, modifiers)
+}
+
+fn parse_key_code_with_modifiers(
+    raw: &str,
+    mut modifiers: KeyModifiers,
+) -> Result<KeyEvent, String> {
+    let c = match raw {
+        "esc" => KeyCode::Esc,
+        "enter" => KeyCode::Enter,
+        "left" => KeyCode::Left,
+        "right" => KeyCode::Right,
+        "up" => KeyCode::Up,
+        "down" => KeyCode::Down,
+        "home" => KeyCode::Home,
+        "end" => KeyCode::End,
+        "pageup" => KeyCode::PageUp,
+        "pagedown" => KeyCode::PageDown,
+        "backtab" => {
+            modifiers.insert(KeyModifiers::SHIFT);
+            KeyCode::BackTab
+        }
+        "backspace" => KeyCode::Backspace,
+        "delete" => KeyCode::Delete,
+        "insert" => KeyCode::Insert,
+        "f1" => KeyCode::F(1),
+        "f2" => KeyCode::F(2),
+        "f3" => KeyCode::F(3),
+        "f4" => KeyCode::F(4),
+        "f5" => KeyCode::F(5),
+        "f6" => KeyCode::F(6),
+        "f7" => KeyCode::F(7),
+        "f8" => KeyCode::F(8),
+        "f9" => KeyCode::F(9),
+        "f10" => KeyCode::F(10),
+        "f11" => KeyCode::F(11),
+        "f12" => KeyCode::F(12),
+        "space" => KeyCode::Char(' '),
+        "hyphen" => KeyCode::Char('-'),
+        "minus" => KeyCode::Char('-'),
+        "tab" => KeyCode::Tab,
+        c if c.len() == 1 => {
+            let mut c = c.chars().next().unwrap();
+            if modifiers.contains(KeyModifiers::SHIFT) {
+                c = c.to_ascii_uppercase();
+            }
+            KeyCode::Char(c)
+        }
+        _ => return Err(format!("Unable to parse {raw}")),
+    };
+    Ok(KeyEvent::new(c, modifiers))
+}
+
+pub fn key_event_to_string(key_event: &KeyEvent) -> String {
+    let char;
+    let key_code = match key_event.code {
+        KeyCode::Backspace => "backspace",
+        KeyCode::Enter => "enter",
+        KeyCode::Left => "left",
+        KeyCode::Right => "right",
+        KeyCode::Up => "up",
+        KeyCode::Down => "down",
+        KeyCode::Home => "home",
+        KeyCode::End => "end",
+        KeyCode::PageUp => "pageup",
+        KeyCode::PageDown => "pagedown",
+        KeyCode::Tab => "tab",
+        KeyCode::BackTab => "backtab",
+        KeyCode::Delete => "delete",
+        KeyCode::Insert => "insert",
+        KeyCode::F(c) => {
+            char = format!("f({c})");
+            &char
+        }
+        KeyCode::Char(' ') => "space",
+        KeyCode::Char(c) => {
+            char = c.to_string();
+            &char
+        }
+        KeyCode::Esc => "esc",
+        KeyCode::Null => "",
+        KeyCode::CapsLock => "",
+        KeyCode::Menu => "",
+        KeyCode::ScrollLock => "",
+        KeyCode::Media(_) => "",
+        KeyCode::NumLock => "",
+        KeyCode::PrintScreen => "",
+        KeyCode::Pause => "",
+        KeyCode::KeypadBegin => "",
+        KeyCode::Modifier(_) => "",
+    };
+
+    let mut modifiers = Vec::with_capacity(3);
+
+    if key_event.modifiers.intersects(KeyModifiers::CONTROL) {
+        modifiers.push("ctrl");
+    }
+
+    if key_event.modifiers.intersects(KeyModifiers::SHIFT) {
+        modifiers.push("shift");
+    }
+
+    if key_event.modifiers.intersects(KeyModifiers::ALT) {
+        modifiers.push("alt");
+    }
+
+    let mut key = modifiers.join("-");
+
+    if !key.is_empty() {
+        key.push('-');
+    }
+    key.push_str(key_code);
+
+    key
+}
+
+pub fn parse_key_sequence(raw: &str) -> Result<Vec<KeyEvent>, String> {
+    if raw.chars().filter(|c| *c == '>').count() != raw.chars().filter(|c| *c == '<').count() {
+        return Err(format!("Unable to parse ", raw));
+    }
+    let raw = if !raw.contains("><") {
+        let raw = raw.strip_prefix('<').unwrap_or(raw);
+        let raw = raw.strip_prefix('>').unwrap_or(raw);
+        raw
+    } else {
+        raw
+    };
+    let sequences = raw
+        .split("><")
+        .map(|seq| {
+            if let Some(s) = seq.strip_prefix('<') {
+                s
+            } else if let Some(s) = seq.strip_suffix('>') {
+                s
+            } else {
+                seq
+            }
+        })
+        .collect::<Vec<_>>();
+
+    sequences.into_iter().map(parse_key_event).collect()
+}
+
+#[derive(Clone, Debug, Default, Deref, DerefMut)]
+pub struct Styles(pub HashMap<Mode, HashMap<String, Style>>);
+
+impl<'de> Deserialize<'de> for Styles {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let parsed_map = HashMap::<Mode, HashMap<String, String>>::deserialize(deserializer)?;
+
+        let styles = parsed_map
+            .into_iter()
+            .map(|(mode, inner_map)| {
+                let converted_inner_map = inner_map
+                    .into_iter()
+                    .map(|(str, style)| (str, parse_style(&style)))
+                    .collect();
+                (mode, converted_inner_map)
+            })
+            .collect();
+
+        Ok(Styles(styles))
+    }
+}
+
+pub fn parse_style(line: &str) -> Style {
+    let (foreground, background) =
+        line.split_at(line.to_lowercase().find("on ").unwrap_or(line.len()));
+    let foreground = process_color_string(foreground);
+    let background = process_color_string(&background.replace("on ", ""));
+
+    let mut style = Style::default();
+    if let Some(fg) = parse_color(&foreground.0) {
+        style = style.fg(fg);
+    }
+    if let Some(bg) = parse_color(&background.0) {
+        style = style.bg(bg);
+    }
+    style = style.add_modifier(foreground.1 | background.1);
+    style
+}
+
+fn process_color_string(color_str: &str) -> (String, Modifier) {
+    let color = color_str
+        .replace("grey", "gray")
+        .replace("bright ", "")
+        .replace("bold ", "")
+        .replace("underline ", "")
+        .replace("inverse ", "");
+
+    let mut modifiers = Modifier::empty();
+    if color_str.contains("underline") {
+        modifiers |= Modifier::UNDERLINED;
+    }
+    if color_str.contains("bold") {
+        modifiers |= Modifier::BOLD;
+    }
+    if color_str.contains("inverse") {
+        modifiers |= Modifier::REVERSED;
+    }
+
+    (color, modifiers)
+}
+
+fn parse_color(s: &str) -> Option<Color> {
+    let s = s.trim_start();
+    let s = s.trim_end();
+    if s.contains("bright color") {
+        let s = s.trim_start_matches("bright ");
+        let c = s
+            .trim_start_matches("color")
+            .parse::<u8>()
+            .unwrap_or_default();
+        Some(Color::Indexed(c.wrapping_shl(8)))
+    } else if s.contains("color") {
+        let c = s
+            .trim_start_matches("color")
+            .parse::<u8>()
+            .unwrap_or_default();
+        Some(Color::Indexed(c))
+    } else if s.contains("gray") {
+        let c = 232
+            + s.trim_start_matches("gray")
+                .parse::<u8>()
+                .unwrap_or_default();
+        Some(Color::Indexed(c))
+    } else if s.contains("rgb") {
+        let red = (s.as_bytes()[3] as char).to_digit(10).unwrap_or_default() as u8;
+        let green = (s.as_bytes()[4] as char).to_digit(10).unwrap_or_default() as u8;
+        let blue = (s.as_bytes()[5] as char).to_digit(10).unwrap_or_default() as u8;
+        let c = 16 + red * 36 + green * 6 + blue;
+        Some(Color::Indexed(c))
+    } else if s == "bold black" {
+        Some(Color::Indexed(8))
+    } else if s == "bold red" {
+        Some(Color::Indexed(9))
+    } else if s == "bold green" {
+        Some(Color::Indexed(10))
+    } else if s == "bold yellow" {
+        Some(Color::Indexed(11))
+    } else if s == "bold blue" {
+        Some(Color::Indexed(12))
+    } else if s == "bold magenta" {
+        Some(Color::Indexed(13))
+    } else if s == "bold cyan" {
+        Some(Color::Indexed(14))
+    } else if s == "bold white" {
+        Some(Color::Indexed(15))
+    } else if s == "black" {
+        Some(Color::Indexed(0))
+    } else if s == "red" {
+        Some(Color::Indexed(1))
+    } else if s == "green" {
+        Some(Color::Indexed(2))
+    } else if s == "yellow" {
+        Some(Color::Indexed(3))
+    } else if s == "blue" {
+        Some(Color::Indexed(4))
+    } else if s == "magenta" {
+        Some(Color::Indexed(5))
+    } else if s == "cyan" {
+        Some(Color::Indexed(6))
+    } else if s == "white" {
+        Some(Color::Indexed(7))
+    } else {
+        None
+    }
+}
+```
+
+### cli.rs
+
+`cli.rs` 파일에서는 애플리케이션 실행 시 전달받을 명령줄 인자(CLI arguments)를 정의합니다.
+
+```rust
+use clap::Parser;
+
+use crate::config::{get_config_dir, get_data_dir};
+
+#[derive(Parser, Debug)]
+#[command(author, version = version(), about)]
+pub struct Cli {
+    /// 틱 레이트(초당 틱 횟수)
+    #[arg(short, long, value_name = "FLOAT", default_value_t = 4.0)]
+    pub tick_rate: f64,
+
+    /// 프레임 레이트(초당 프레임 수)
+    #[arg(short, long, value_name = "FLOAT", default_value_t = 60.0)]
+    pub frame_rate: f64,
+}
+
+const VERSION_MESSAGE: &str = concat!(
+    env!("CARGO_PKG_VERSION"),
+    "-",
+    env!("VERGEN_GIT_DESCRIBE"),
+    " (",
+    env!("VERGEN_BUILD_DATE"),
+    ")"
+);
+
+pub fn version() -> String {
+    let author = clap::crate_authors!();
+
+    // let current_exe_path = PathBuf::from(clap::crate_name!()).display().to_string();
+    let config_dir_path = get_config_dir().display().to_string();
+    let data_dir_path = get_data_dir().display().to_string();
+
+    format!(
+        "{VERSION_MESSAGE}
+
+Authors: {author}
+
+Config directory: {config_dir_path}
+Data directory: {data_dir_path}"
+    )
+}
+```
+
+명령줄 인터페이스 파싱에는 `clap` 크레이트의 `derive` 매크로를 활용합니다.
+
+명령줄 인터페이스 파싱에는 `clap` 크레이트의 `derive` 매크로
+### components 트레이트
+
+`components/mod.rs`에서는 UI 컴포넌트의 추상 인터페이스인 `Component` 트레이트를 정의합니다.
+
+```rust
+pub trait Component {
+    /// 필요한 경우 액션을 전송하여 처리할 수 있는 액션 핸들러를 등록합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `tx` - 액션을 전송할 수 있는 언바운디드 송신자(UnboundedSender).
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn register_action_handler(&mut self, tx: UnboundedSender<Action>) -> Result<()> {
+        let _ = tx; // clippy 경고 방지용
+        Ok(())
+    }
+    /// 필요한 경우 설정 옵션을 제공하는 설정 핸들러를 등록합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `config` - 설정 옵션.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn register_config_handler(&mut self, config: Config) -> Result<()> {
+        let _ = config; // clippy 경고 방지용
+        Ok(())
+    }
+    /// 필요한 경우 컴포넌트를 지정된 영역에 맞추어 초기화합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `area` - 컴포넌트를 초기화할 직사각형 영역 크기.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn init(&mut self, area: Size) -> Result<()> {
+        let _ = area; // clippy 경고 방지용
+        Ok(())
+    }
+    /// 인입 이벤트를 처리하고 필요한 경우 액션을 생성합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `event` - 처리할 선택적 이벤트.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn handle_events(&mut self, event: Option<Event>) -> Result<Option<Action>> {
+        let action = match event {
+            Some(Event::Key(key_event)) => self.handle_key_event(key_event)?,
+            Some(Event::Mouse(mouse_event)) => self.handle_mouse_event(mouse_event)?,
+            _ => None,
+        };
+        Ok(action)
+    }
+    /// 키 이벤트를 처리하고 필요한 경우 액션을 생성합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `key` - 처리할 키 이벤트.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn handle_key_event(&mut self, key: KeyEvent) -> Result<Option<Action>> {
+        let _ = key; // clippy 경고 방지용
+        Ok(None)
+    }
+    /// 마우스 이벤트를 처리하고 필요한 경우 액션을 생성합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `mouse` - 처리할 마우스 이벤트.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn handle_mouse_event(&mut self, mouse: MouseEvent) -> Result<Option<Action>> {
+        let _ = mouse; // clippy 경고 방지용
+        Ok(None)
+    }
+    /// 수신한 액션을 기반으로 컴포넌트의 상태를 업데이트합니다. (필수 구현)
+    ///
+    /// # Arguments
+    ///
+    /// * `action` - 컴포넌트 상태를 변경할 수 있는 액션.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn update(&mut self, action: Action) -> Result<Option<Action>> {
+        let _ = action; // clippy 경고 방지용
+        Ok(None)
+    }
+    /// 화면에 컴포넌트를 렌더링합니다. (필수 구현)
+    ///
+    /// # Arguments
+    ///
+    /// * `f` - 렌더링에 사용되는 프레임.
+    /// * `area` - 컴포넌트가 그려질 영역.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn draw(&mut self, frame: &mut Frame, area: Rect) -> Result<()>;
+}
+// ANCHOR_END: component
+```
+
+컴포넌트 설계 시 `handle_events`(이벤트 -> 액션 매핑), `update`/`dispatch`(액션 -> 상태 업데이트 매핑), `draw`/`render`(상태 -> 렌더링 매핑) 역할을 담당하는 로직을 컴포넌트 파일 하나에 응집도 있게 모아두면 유지보수가 훨씬 수월해집니다.
+
+`components.rs`(또는 `components/mod.rs`)의 전체 코드는 다음과 같습니다.
+
+```rust
+use color_eyre::Result;
+use crossterm::event::{KeyEvent, MouseEvent};
+use ratatui::{
+    Frame,
+    layout::{Rect, Size},
+};
+use tokio::sync::mpsc::UnboundedSender;
+
+use crate::{action::Action, config::Config, tui::Event};
+
+pub mod fps;
+pub mod home;
+
+/// `Component`는 사용자 인터페이스의 시각적 및 상호작용 가능한 요소를 나타내는 트레이트입니다.
+///
+/// 이 트레이트를 구현한 구조체는 메인 애플리케이션 루프에 등록되어
+/// 이벤트를 수신하고, 상태를 업데이트하며, 화면에 렌더링될 수 있습니다.
+// ANCHOR: component
+pub trait Component {
+    /// 필요한 경우 액션을 전송하여 처리할 수 있는 액션 핸들러를 등록합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `tx` - 액션을 전송할 수 있는 언바운디드 송신자(UnboundedSender).
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn register_action_handler(&mut self, tx: UnboundedSender<Action>) -> Result<()> {
+        let _ = tx; // clippy 경고 방지용
+        Ok(())
+    }
+    /// 필요한 경우 설정 옵션을 제공하는 설정 핸들러를 등록합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `config` - 설정 옵션.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn register_config_handler(&mut self, config: Config) -> Result<()> {
+        let _ = config; // clippy 경고 방지용
+        Ok(())
+    }
+    /// 필요한 경우 컴포넌트를 지정된 영역에 맞추어 초기화합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `area` - 컴포넌트를 초기화할 직사각형 영역 크기.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn init(&mut self, area: Size) -> Result<()> {
+        let _ = area; // clippy 경고 방지용
+        Ok(())
+    }
+    /// 인입 이벤트를 처리하고 필요한 경우 액션을 생성합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `event` - 처리할 선택적 이벤트.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn handle_events(&mut self, event: Option<Event>) -> Result<Option<Action>> {
+        let action = match event {
+            Some(Event::Key(key_event)) => self.handle_key_event(key_event)?,
+            Some(Event::Mouse(mouse_event)) => self.handle_mouse_event(mouse_event)?,
+            _ => None,
+        };
+        Ok(action)
+    }
+    /// 키 이벤트를 처리하고 필요한 경우 액션을 생성합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `key` - 처리할 키 이벤트.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn handle_key_event(&mut self, key: KeyEvent) -> Result<Option<Action>> {
+        let _ = key; // clippy 경고 방지용
+        Ok(None)
+    }
+    /// 마우스 이벤트를 처리하고 필요한 경우 액션을 생성합니다.
+    ///
+    /// # Arguments
+    ///
+    /// * `mouse` - 처리할 마우스 이벤트.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn handle_mouse_event(&mut self, mouse: MouseEvent) -> Result<Option<Action>> {
+        let _ = mouse; // clippy 경고 방지용
+        Ok(None)
+    }
+    /// 수신한 액션을 기반으로 컴포넌트의 상태를 업데이트합니다. (필수 구현)
+    ///
+    /// # Arguments
+    ///
+    /// * `action` - 컴포넌트 상태를 변경할 수 있는 액션.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<Option<Action>>` - 처리할 액션 또는 None.
+    fn update(&mut self, action: Action) -> Result<Option<Action>> {
+        let _ = action; // clippy 경고 방지용
+        Ok(None)
+    }
+    /// 화면에 컴포넌트를 렌더링합니다. (필수 구현)
+    ///
+    /// # Arguments
+    ///
+    /// * `f` - 렌더링에 사용되는 프레임.
+    /// * `area` - 컴포넌트가 그려질 영역.
+    ///
+    /// # Returns
+    ///
+    /// * `Result<()>` - 성공 결과 또는 에러.
+    fn draw(&mut self, frame: &mut Frame, area: Rect) -> Result<()>;
+}
+// ANCHOR_END: component
+```
+
+### 홈 컴포넌트
+
+다양한 상태를 관리하는 `Home` 컴포넌트 구현 예시입니다.
+
+1. `show_help`: 도움말 팝업의 표시 여부를 관리하는 `bool` 플래그입니다.
+2. `counter`, `app_ticker`, `render_ticker`: 틱과 렌더링 주기에 따라 증가하는 카운터입니다.
+
+또한 `Home` 컴포넌트는 사용자 텍스트 입력을 위한 `input: Input` 필드를 포함하며, 비동기 작업 및 이벤트 핸들링 결과를 전달하기 위한 액션 채널 송신자(`action_tx: Option<UnboundedSender<Action>>`)를 보관합니다.
+
+```rust
+use std::{collections::HashMap, time::Duration};
+
+use color_eyre::eyre::Result;
+use log::error;
+use ratatui::{
+  crossterm::event::{KeyCode, KeyEvent},
+  layout::{Alignment, Constraint, Layout, Margin, Position, Rect},
+  style::{Color, Modifier, Style, Stylize},
+  text::{Line, Span},
+  widgets::{Block, BorderType, Borders, Clear, Paragraph, Row, Table},
+  Frame,
+};
+use tokio::sync::mpsc::UnboundedSender;
+use tracing::trace;
+use tui_input::{backend::crossterm::EventHandler, Input};
+
+use super::Component;
+use crate::{action::Action, config::key_event_to_string};
+
+#[derive(Default, Copy, Clone, PartialEq, Eq)]
+pub enum Mode {
+  #[default]
+  Normal,
+  Insert,
+  Processing,
+}
+
+#[derive(Default)]
+pub struct Home {
+  pub show_help: bool,
+  pub counter: usize,
+  pub app_ticker: usize,
+  pub render_ticker: usize,
+  pub mode: Mode,
+  pub input: Input,
+  pub action_tx: Option<UnboundedSender<Action>>,
+  pub keymap: HashMap<KeyEvent, Action>,
+  pub text: Vec<String>,
+  pub last_events: Vec<KeyEvent>,
+}
+
+impl Home {
+  pub fn new() -> Self {
+    Self::default()
+  }
+
+  pub fn keymap(mut self, keymap: HashMap<KeyEvent, Action>) -> Self {
+    self.keymap = keymap;
+    self
+  }
+
+  pub fn tick(&mut self) {
+    log::info!("Tick");
+    self.app_ticker = self.app_ticker.saturating_add(1);
+    self.last_events.drain(..);
+  }
+
+  pub fn render_tick(&mut self) {
+    log::debug!("Render Tick");
+    self.render_ticker = self.render_ticker.saturating_add(1);
+  }
+
+  pub fn add(&mut self, s: String) {
+    self.text.push(s)
+  }
+
+  pub fn schedule_increment(&mut self, i: usize) {
+    let tx = self.action_tx.clone().unwrap();
+    tokio::spawn(async move {
+      tx.send(Action::EnterProcessing).unwrap();
+      tokio::time::sleep(Duration::from_secs(1)).await;
+      tx.send(Action::Increment(i)).unwrap();
+      tx.send(Action::ExitProcessing).unwrap();
+    });
+  }
+
+  pub fn schedule_decrement(&mut self, i: usize) {
+    let tx = self.action_tx.clone().unwrap();
+    tokio::spawn(async move {
+      tx.send(Action::EnterProcessing).unwrap();
+      tokio::time::sleep(Duration::from_secs(1)).await;
+      tx.send(Action::Decrement(i)).unwrap();
+      tx.send(Action::ExitProcessing).unwrap();
+    });
+  }
+
+  pub fn increment(&mut self, i: usize) {
+    self.counter = self.counter.saturating_add(i);
+  }
+
+  pub fn decrement(&mut self, i: usize) {
+    self.counter = self.counter.saturating_sub(i);
+  }
+}
+
+impl Component for Home {
+  fn register_action_handler(&mut self, tx: UnboundedSender<Action>) -> Result<()> {
+    self.action_tx = Some(tx);
+    Ok(())
+  }
+
+  fn handle_key_events(&mut self, key: KeyEvent) -> Result<Option<Action>> {
+    self.last_events.push(key);
+    let action = match self.mode {
+      Mode::Normal | Mode::Processing => return Ok(None),
+      Mode::Insert => match key.code {
+        KeyCode::Esc => Action::EnterNormal,
+        KeyCode::Enter => {
+          if let Some(sender) = &self.action_tx {
+            if let Err(e) = sender.send(Action::CompleteInput(self.input.value().to_string())) {
+              error!("Failed to send action: {:?}", e);
+            }
+          }
+          Action::EnterNormal
+        },
+        _ => {
+          self.input.handle_event(&ratatui::crossterm::event::Event::Key(key));
+          Action::Update
+        },
+      },
+    };
+    Ok(Some(action))
+  }
+
+  fn update(&mut self, action: Action) -> Result<Option<Action>> {
+    match action {
+      Action::Tick => self.tick(),
+      Action::Render => self.render_tick(),
+      Action::ToggleShowHelp => self.show_help = !self.show_help,
+      Action::ScheduleIncrement => self.schedule_increment(1),
+      Action::ScheduleDecrement => self.schedule_decrement(1),
+      Action::Increment(i) => self.increment(i),
+      Action::Decrement(i) => self.decrement(i),
+      Action::CompleteInput(s) => self.add(s),
+      Action::EnterNormal => {
+        self.mode = Mode::Normal;
+      },
+      Action::EnterInsert => {
+        self.mode = Mode::Insert;
+      },
+      Action::EnterProcessing => {
+        self.mode = Mode::Processing;
+      },
+      Action::ExitProcessing => {
+        // TODO: 이전 모드로 안전하게 복귀하도록 개선
+        self.mode = Mode::Normal;
+      },
+      _ => (),
+    }
+    Ok(None)
+  }
+
+  fn draw(&mut self, f: &mut Frame<'_>, rect: Rect) -> Result<()> {
+    let rects = Layout::default().constraints([Constraint::Percentage(100), Constraint::Min(3)].as_ref()).split(rect);
+
+    let mut text: Vec<Line> = self.text.clone().iter().map(|l| Line::from(l.clone())).collect();
+    text.insert(0, "".into());
+    text.insert(0, "Type into input and hit enter to display here".dim().into());
+    text.insert(0, "".into());
+    text.insert(0, format!("Render Ticker: {}", self.render_ticker).into());
+    text.insert(0, format!("App Ticker: {}", self.app_ticker).into());
+    text.insert(0, format!("Counter: {}", self.counter).into());
+    text.insert(0, "".into());
+    text.insert(
+      0,
+      Line::from(vec![
+        "Press ".into(),
+        Span::styled("j", Style::default().fg(Color::Red)),
+        " or ".into(),
+        Span::styled("k", Style::default().fg(Color::Red)),
+        " to ".into(),
+        Span::styled("increment", Style::default().fg(Color::Yellow)),
+        " or ".into(),
+        Span::styled("decrement", Style::default().fg(Color::Yellow)),
+        ".".into(),
+      ]),
+    );
+    text.insert(0, "".into());
+
+    f.render_widget(
+      Paragraph::new(text)
+        .block(
+          Block::default()
+            .title("ratatui async template")
+            .title_alignment(Alignment::Center)
+            .borders(Borders::ALL)
+            .border_style(match self.mode {
+              Mode::Processing => Style::default().fg(Color::Yellow),
+              _ => Style::default(),
+            })
+            .border_type(BorderType::Rounded),
+        )
+        .style(Style::default().fg(Color::Cyan))
+        .alignment(Alignment::Center),
+      rects[0],
+    );
+    let width = rects[1].width.max(3) - 3; // 테두리 2칸, 커서 위치 1칸 확보
+    let scroll = self.input.visual_scroll(width as usize);
+    let input = Paragraph::new(self.input.value())
+      .style(match self.mode {
+        Mode::Insert => Style::default().fg(Color::Yellow),
+        _ => Style::default(),
+      })
+      .scroll((0, scroll as u16))
+      .block(Block::default().borders(Borders::ALL).title(Line::from(vec![
+        Span::raw("Enter Input Mode "),
+        Span::styled("(Press ", Style::default().fg(Color::DarkGray)),
+        Span::styled("/", Style::default().add_modifier(Modifier::BOLD).fg(Color::Gray)),
+        Span::styled(" to start, ", Style::default().fg(Color::DarkGray)),
+        Span::styled("ESC", Style::default().add_modifier(Modifier::BOLD).fg(Color::Gray)),
+        Span::styled(" to finish)", Style::default().fg(Color::DarkGray)),
+      ])));
+    f.render_widget(input, rects[1]);
+    if self.mode == Mode::Insert {
+      let position = Position {
+        x: (rects[1].x + 1 + self.input.cursor() as u16).min(rects[1].x + rects[1].width - 2),
+        y: rects[1].y + 1,
+      };
+      f.set_cursor_position(position)
+    }
+
+    if self.show_help {
+      let rect = rect.inner(Margin { horizontal: 4, vertical: 2 });
+      f.render_widget(Clear, rect);
+      let block = Block::default()
+        .title(Line::from(vec![Span::styled("Key Bindings", Style::default().add_modifier(Modifier::BOLD))]))
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(Color::Yellow));
+      f.render_widget(block, rect);
+      let rows = vec![
+        Row::new(vec!["j", "Increment"]),
+        Row::new(vec!["k", "Decrement"]),
+        Row::new(vec!["/", "Enter Input"]),
+        Row::new(vec!["ESC", "Exit Input"]),
+        Row::new(vec!["Enter", "Submit Input"]),
+        Row::new(vec!["q", "Quit"]),
+        Row::new(vec!["?", "Open Help"]),
+      ];
+      let table = Table::new(rows, [Constraint::Percentage(10), Constraint::Percentage(90)])
+        .header(Row::new(vec!["Key", "Action"]).bottom_margin(1).style(Style::default().add_modifier(Modifier::BOLD)))
+        .column_spacing(1);
+      f.render_widget(table, rect.inner(Margin { vertical: 4, horizontal: 2 }));
+    };
+
+    f.render_widget(
+      Block::default()
+        .title(
+          Line::from(format!(
+            "{:?}",
+            &self.last_events.iter().map(key_event_to_string).collect::<Vec<_>>()
+          ))
+          .alignment(Alignment::Right),
+        )
+        .title_style(Style::default().add_modifier(Modifier::BOLD)),
+      Rect { x: rect.x + 1, y: rect.height.saturating_sub(1), width: rect.width.saturating_sub(2), height: 1 },
+    );
+
+    Ok(())
+  }
+}
+```
+
+`draw` 메서드는 `Frame`을 받아 카운터 정보를 표시하는 `Paragraph` 위젯과 텍스트 입력 위젯을 화면에 렌더링합니다.
+
+![비동기 홈 컴포넌트 화면](https://user-images.githubusercontent.com/1813121/254134161-477b2182-a3ee-4be9-a180-1bcdc56c8a1d.png)
+
+`Home` 컴포넌트의 `schedule_increment`와 `schedule_decrement` 메서드는 비동기 태스크를 실행하면서, 작업 시작과 완료 시점에 `action_tx` 채널로 `Action::EnterProcessing`, `Action::ExitProcessing` 등의 액션을 발행합니다.
+
+```rust
+  pub fn schedule_increment(&mut self, i: usize) {
+    let tx = self.action_tx.clone().unwrap();
+    tokio::task::spawn(async move {
+      tx.send(Action::EnterProcessing).unwrap();
+      tokio::time::sleep(Duration::from_secs(5)).await;
+      tx.send(Action::Increment(i)).unwrap();
+      tx.send(Action::ExitProcessing).unwrap();
+    });
+  }
+
+  pub fn schedule_decrement(&mut self, i: usize) {
+    let tx = self.action_tx.clone().unwrap();
+    tokio::task::spawn(async move {
+      tx.send(Action::EnterProcessing).unwrap();
+      tokio::time::sleep(Duration::from_secs(5)).await;
+      tx.send(Action::Decrement(i)).unwrap();
+      tx.send(Action::ExitProcessing).unwrap();
+    });
+  }
+```
+
+액션 채널로 `Action`이 발행되면, 메인 루프에서 이를 수신한 후 해당 액션을 인자로 넘겨 컴포넌트의 `update`(또는 `dispatch`) 메서드를 호출합니다.
+
+```rust
+  fn dispatch(&mut self, action: Action) -> Option<Action> {
+    match action {
+      Action::Tick => self.tick(),
+      Action::ToggleShowHelp => self.show_help = !self.show_help,
+      Action::ScheduleIncrement=> self.schedule_increment(1),
+      Action::ScheduleDecrement=> self.schedule_decrement(1),
+      Action::Increment(i) => self.increment(i),
+      Action::Decrement(i) => self.decrement(i),
+      Action::EnterNormal => {
+        self.mode = Mode::Normal;
+      },
+      Action::EnterInsert => {
+        self.mode = Mode::Insert;
+      },
+      Action::EnterProcessing => {
+        self.mode = Mode::Processing;
+      },
+      Action::ExitProcessing => {
+        // TODO: 이전 모드로 안전하게 복귀하도록 개선
+        self.mode = Mode::Normal;
+      },
+      _ => (),
+    }
+    None
+  }
+```
+
+이 방식을 취하면 중앙 이벤트 루프에서 수신된 액션을 하위 컴포넌트들에 순차 전파하여, 단 하나의 `Action`으로도 여러 컴포넌트의 상태를 유기적으로 갱신할 수 있습니다.
+
+애플리케이션이 `Insert` 모드로 진입하면 키 이벤트가 서드파티 라이브러리인 [`tui-input`](https://github.com/sayanarijit/tui-input)의 `Input` 핸들러로 전달되어 직관적인 텍스트 입력 및 커서 제어가 이뤄집니다.
+
+![텍스트 입력 및 키 이벤트 데모](https://user-images.githubusercontent.com/1813121/254444604-de8cfcfa-eeec-417a-a8b0-92a7ccb5fcb5.gif)
+
+### FPS 성능 모니터링 컴포넌트
+
+템플릿에 기본 내장된 성능 모니터링 컴포넌트인 `FpsCounter`의 구현을 살펴보겠습니다.
+
+#### 상태
+
+이 컴포넌트는 다음과 같은 상태를 관리합니다.
+
+1. `last_tick_update`: `tick`이 마지막으로 갱신된 시점을 기록하는 `Instant`입니다.
+2. `tick_count`: 1초 동안 누적된 틱 횟수를 세는 `u32` 카운터입니다.
+3. `ticks_per_second`: 초당 틱 횟수(Ticks Per Second, TPS)를 나타내는 `f64` 값입니다.
+4. `last_frame_update`: `render`가 마지막으로 갱신된 시점을 기록하는 `Instant`입니다.
+5. `frames_per_second`: 초당 렌더링 프레임 수(FPS)를 나타내는 `f64` 값입니다.
+
+```rust
+#[derive(Debug, Clone, PartialEq)]
+pub struct FpsCounter {
+    last_tick_update: Instant,
+    tick_count: u32,
+    ticks_per_second: f64,
+
+    last_frame_update: Instant,
+    frame_count: u32,
+    frames_per_second: f64,
+}
+```
+
+
+#### 메서드
+#### `impl FpsCounter`
+
+이 `impl` 블록에서는 `FpsCounter` 인스턴스를 생성하는 `new` 생성자와 함께, 경과 시간을 기반으로 초당 틱 수(`ticks_per_second`)와 렌더링 프레임 수(`frames_per_second`)를 계산하는 보조 메서드들을 정의합니다.
+
+```rust
+
+impl FpsCounter {
+    pub fn new() -> Self {
+        Self {
+            last_tick_update: Instant::now(),
+            tick_count: 0,
+            ticks_per_second: 0.0,
+            last_frame_update: Instant::now(),
+            frame_count: 0,
+            frames_per_second: 0.0,
+        }
+    }
+
+    fn app_tick(&mut self) -> Result<()> {
+        self.tick_count += 1;
+        let now = Instant::now();
+        let elapsed = (now - self.last_tick_update).as_secs_f64();
+        if elapsed >= 1.0 {
+            self.ticks_per_second = self.tick_count as f64 / elapsed;
+            self.last_tick_update = now;
+            self.tick_count = 0;
+        }
+        Ok(())
+    }
+
+    fn render_tick(&mut self) -> Result<()> {
+        self.frame_count += 1;
+        let now = Instant::now();
+        let elapsed = (now - self.last_frame_update).as_secs_f64();
+        if elapsed >= 1.0 {
+            self.frames_per_second = self.frame_count as f64 / elapsed;
+            self.last_frame_update = now;
+            self.frame_count = 0;
+        }
+        Ok(())
+    }
+}
+```
+
+### `impl Component`
+
+마지막으로 `FpsCounter`에 `Component` 트레이트를 구현하여, 다른 UI 구성 요소와 동일하게 메인 루프에서 액션을 받고 화면에 렌더링될 수 있도록 만듭니다.
+
+```rust
+impl Component for FpsCounter {
+    fn update(&mut self, action: Action) -> Result<Option<Action>> {
+        match action {
+            Action::Tick => self.app_tick()?,
+            Action::Render => self.render_tick()?,
+            _ => {}
+        };
+        Ok(None)
+    }
+
+    fn draw(&mut self, frame: &mut Frame, area: Rect) -> Result<()> {
+        let [top, _] = Layout::vertical([Constraint::Length(1), Constraint::Min(0)]).areas(area);
+        let message = format!(
+            "{:.2} ticks/sec, {:.2} FPS",
+            self.ticks_per_second, self.frames_per_second
+        );
+        let span = Span::styled(message, Style::new().dim());
+        let paragraph = Paragraph::new(span).right_aligned();
+        frame.render_widget(paragraph, top);
+        Ok(())
+    }
+}
+```
+
+
+# 부록 E. 생태계와 쇼케이스
+
+서드파티 위젯과 실제 Ratatui 앱 사례입니다. 직접 만들기 전에 이미 있는 것을 찾아보는 습관이 시간을 아껴 줍니다.
+
+## 내장 위젯 쇼케이스
+
+쇼케이스 등록에 기여하는 방법은 [쇼케이스 등록 가이드](https://ratatui.rs/recipes/apps/submitting-to-the-showcase/) 문서를 참고하세요.
+
+다음 위젯들은 `ratatui` 크레이트에 기본 탑재되어 별도 의존성 없이 즉시 사용할 수 있습니다. 각 위젯의 상세 사양은 [공식 API 문서](https://docs.rs/ratatui/latest/ratatui/widgets/index.html)를 참고하세요.
+
+**[참고]**
+>
+> 여기에 수록된 스크린샷들은 widget-showcase 프로젝트와 터미널 녹화 도구인 VHS를 활용하여 생성되었습니다. 쇼케이스에 직접 기여하고자 하실 때도 이 도구들을 활용하실 수 있습니다.
+>
+
+### Block
+
+![Block](images/block.png)
+
+### BarChart
+
+![BarChart](images/bar_chart.png)
+
+### Calendar
+
+![Calendar](images/calendar.png)
+
+### Canvas
+
+![Canvas](images/canvas.png)
+
+### Chart
+
+![BarChart](images/chart.png)
+
+### Gauge
+
+![Gauge](images/gauge.png)
+
+### LineGauge
+
+![LineGauge](images/line_gauge.png)
+
+### List
+
+![List](images/list.png)
+
+### Paragraph
+
+![Paragraph](images/paragraph.png)
+
+### Scrollbar
+
+![Scrollbar](images/scrollbar.png)
+
+### Sparkline
+
+![Sparkline](images/sparkline.png)
+
+### Table
+
+![Table](images/table.png)
+
+### Tabs
+
+![Tabs](images/tabs.png)
+
+## 서드파티 위젯 안내
+
+커뮤니티가 개발한 다양한 외부 서드파티 위젯들은 이어지는 [서드파티 위젯 모음](../third-party-widgets) 절에서 자세히 소개합니다.
+
+
+쇼케이스 등록에 기여하는 방법은 [쇼케이스 등록 가이드](https://ratatui.rs/recipes/apps/submitting-to-the-showcase/) 문서를 참고하세요.
+
+본 목록에 직접 제작한 위젯을 등록하고 싶다면 [서드파티 위젯 기여 안내(README)](https://github.com/ratatui/ratatui-website/blob/main/code/showcase/widget-showcase-third-party/README.md)를 확인해 주세요.
+
+### Ratatui-image
+
+[`ratatui-image`](https://crates.io/crates/ratatui-image)는 다양한 그래픽 프로토콜 백엔드(sixel, iTerm2, kitty 등)를 지원하는 이미지 렌더링 위젯입니다.
+
+![ratatui-image demo](https://github.com/ratatui/ratatui-image/blob/master/assets/Screenshot.png?raw=true)
+
+### Ratatui-textarea
+
+[`ratatui-textarea`](https://crates.io/crates/ratatui-textarea)는 ratatui 및 tui-rs를 위한 HTML의 `<textarea>`와 유사한 단순하면서도 강력한 텍스트 에디터 위젯입니다. TUI 애플리케이션에 다중 라인 텍스트 에디터를 손쉽게 구성할 수 있습니다.
+
+![ratatui-textarea](images/ratatui-textarea.gif)
+
+### Throbber-widgets-tui
+
+[`throbber-widgets-tui`](https://crates.io/crates/throbber-widgets-tui)는 스로버(throbber)를 화면에 표시해 주는 위젯입니다. 활성 표시기(activity indicator), 진행률 바(progress bar), 로딩 아이콘, 스피너(spinner) 또는 빙글빙글(ぐるぐる, guru guru)이라고도 부릅니다.
+
+![throbber-widgets-tui](images/throbber-widgets-tui.gif)
+
+### Tui-big-text
+
+[`tui-big-text`](https://crates.io/crates/tui-big-text)는 [font8x8](https://crates.io/crates/font8x8) 크레이트의 글리프(glyph)를 활용하여 대형 픽셀 텍스트를 위젯 형태로 렌더링해 주는 Rust 크레이트입니다.
+
+![tui-big-text](images/tui-big-text.png)
+
+### Tui-checkbox
+
+[`tui-checkbox`](https://crates.io/crates/tui-checkbox)는 커스텀 스타일, 기호(유니코드, 이모지, ASCII), 선택적 블록 래퍼를 지원하는 사용자 정의 가능한 체크박스 위젯입니다.
+
+![tui-checkbox](images/tui-checkbox.gif)
+
+### Tui-logger
+
+[`tui-logger`](https://crates.io/crates/tui-logger)는 로그를 수집하고 화면에 시각화해 주는 위젯입니다.
+
+![tui-logger](images/tui-logger.png)
+
+### Tui-menu
+
+[`tui-menu`](https://crates.io/crates/tui-menu)는 중첩 메뉴 구성을 지원하는 메뉴 렌더링 위젯입니다.
+
+![tui-menu](images/tui-menu.png)
+
+### Tui-nodes
+
+[`tui-nodes`](https://crates.io/crates/tui-nodes)는 노드 그래프(Node Graph)를 시각화해 주는 위젯입니다.
+
+![tui-nodes](images/tui-nodes.gif)
+
+### Tui-piechart
+
+[`tui-piechart`](https://crates.io/crates/tui-piechart)는 표준 해상도와 고해상도 모두를 지원하는 다재다능한 파이 차트 위젯으로, 풍부한 기본 제공 기호 세트를 갖추고 있으며 사용자가 직접 기호를 추가할 수도 있습니다.
+
+![tui-piechart](images/tui-piechart.gif)
+
+### Tui-scrollview
+
+[`tui-scrollview`](https://crates.io/crates/tui-scrollview)는 스크롤 가능한 뷰를 생성하기 위한 위젯입니다.
+
+![Demo of tui-scrollview](https://vhs.charm.sh/vhs-6PuT3pdwSTp4aTvKrCBx9F.gif)
+
+### Tui-term
+
+[`tui-term`](https://crates.io/crates/tui-term)은 가상 터미널(pseudoterminal) 위젯입니다.
+
+![Demo of tui-term](https://vhs.charm.sh/vhs-4zK1zlTOSueAmlOkZlssBr.gif)
+
+### Tui-tree-widget
+
+[`tui-tree-widget`](https://crates.io/crates/tui-tree-widget)은 트리(Tree) 데이터 구조를 표시하기 위해 만들어진 위젯입니다.
+
+![tui-tree-widget](images/tui-treeview.gif)
+
+### Tui-widget-list
+
+[`tui-widget-list`](https://crates.io/crates/tui-widget-list)는 `Listable` 트레이트를 구현하는 모든 위젯 목록을 다룰 수 있게 해주는 Ratatui용 상태 보존 위젯 목록(`List`) 구현체입니다.
+
+![tui-widget-list](images/tui-widget-list.gif)
+
+## 대표 애플리케이션 쇼케이스
+
+쇼케이스 등록 방법은 [쇼케이스 등록 가이드](https://ratatui.rs/recipes/apps/submitting-to-the-showcase/)를 참고하세요.
+
+<!--
+Before adding an app, read the showcase submission guidance and open a showcase submission issue:
+https://ratatui.rs/recipes/apps/submitting-to-the-showcase/
+https://github.com/ratatui/ratatui-website/issues/new?template=showcase-submission.yml
+-->
+
+### [`atuin`](https://github.com/atuinsh/atuin)
+
+Atuin은 기존 셸 히스토리를 SQLite 데이터베이스로 교체하여, 명령어가 실행된 경로와 종료 코드 등 풍부한 컨텍스트를 함께 기록하고 동기화해 주는 도구입니다.
+
+![atui demo](images/demo.gif)
+
+### [`bandwhich`](https://github.com/imsnif/bandwhich)
+
+실행 중인 프로세스, 네트워크 연결, 원격 호스트 이름별 실시간 대역폭 사용량을 한눈에 보여주는 CLI 유틸리티입니다.
+
+![bandwhich demo](images/demo.gif)
+
+### [`binsider`](https://github.com/orhun/binsider)
+
+터미널 환경에서 직관적인 ELF/바이너리 정밀 분석 기능을 제공합니다.
+
+![binsider demo](https://github.com/orhun/binsider/blob/main/website/src/content/assets/quickstart.gif?raw=true)
+
+### [`bottom`](https://github.com/ClementTsang/bottom)
+
+터미널을 위한 사용자 정의 가능한 크로스 플랫폼 그래픽 프로세스/시스템 모니터입니다.
+
+![bottom demo](images/demo.gif)
+
+### [`chess-tui`](https://github.com/thomas-mauran/chess-tui)
+
+터미널에서 체스를 플레이할 수 있습니다.
+
+![chess-tui demo](https://raw.githubusercontent.com/thomas-mauran/chess-tui/refs/heads/main/examples/ratatui.gif)
+
+### [`codex`](https://github.com/openai/codex)
+
+Codex는 셸에서 애플리케이션을 직접 생성, 편집 및 실행할 수 있는 터미널 네이티브 코딩 에이전트입니다.
+
+![codex demo](images/codex.gif)
+
+### [`crossword`](https://github.com/matrixfrog/crossword)
+
+터미널에서 십자말풀이(크로스워드 퍼즐)를 즐겨보세요.
+
+![crossword demo](https://github.com/user-attachments/assets/8a2bb53b-f461-4ddd-b60c-9ae5170b501d)
+
+### [`csvlens`](https://github.com/YS-L/csvlens)
+
+`csvlens`는 커맨드라인 CSV 파일 뷰어입니다. `less`와 유사하지만 CSV 파일 처리에 특화되어 있습니다.
+
+<!-- This is in the public folder not the app folder as it causes astro to crash during processing
+See https://github.com/withastro/astro/issues/8886 -->
+
+![csvlens demo](images/csvlens.gif)
+
+### [`dua`](https://github.com/Byron/dua-cli)
+
+`dua`는 속도를 고려하여 설계된 디스크 공간 분석 도구로, 병렬 처리를 활용하여 디스크 사용량 정보를 빠르게 제공하며 표준 'rm' 명령에 비해 불필요한 데이터를 훨씬 빠르게 삭제할 수 있습니다.
+
+[![dua demo](https://asciinema.org/a/kDnXUOeqBxZVMoWuFNqzfpeey.svg)](https://asciinema.org/a/kDnXUOeqBxZVMoWuFNqzfpeey)
+
+### [`eilmeldung`](https://github.com/christo-auer/eilmeldung)
+
+`eilmeldung`은 news-flash 라이브러리를 기반으로 하는 RSS 리더로, 여러 RSS 제공자를 지원하고 설정 유연성이 뛰어나며, 기사 쿼리 언어 및 대량 일괄 처리를 지원합니다.
+
+![eilmeldung screenshot](https://github.com/christo-auer/eilmeldung/blob/d20f0c306e152ce0b251a403f224e330637b1c75/docs/images/hero-shot-no-border.png?raw=true)
+
+### [`fzf-make`](https://github.com/kyu08/fzf-make)
+
+미리보기 창과 함께 퍼지 검색기를 사용하여 make 타깃을 실행하는 커맨드라인 도구입니다.
+
+![fzf-make demo](images/demo.gif)
+
+### [`gitui`](https://github.com/extrawurst/gitui)
+
+Rust로 작성된 Git용 터미널 사용자 인터페이스(TUI)입니다.
+
+![gitui demo](images/demo.gif)
+
+### [`gpg-tui`](https://github.com/orhun/gpg-tui)
+
+gpg-tui는 GnuPG를 위한 터미널 사용자 인터페이스(TUI)입니다.
+
+![gpg-tui demo](https://github.com/orhun/gpg-tui/blob/master/demo/gpg-tui-scrolling_rows.gif?raw=true)
+
+### [`joshuto`](https://github.com/kamiyaa/joshuto)
+
+Rust로 작성된 Ranger 스타일의 터미널 파일 관리자입니다.
+
+![joshuto demo](https://github.com/kamiyaa/joshuto/raw/main/screenshot.png?raw=true)
+
+### [`material`](https://crates.io/crates/material)
+
+터미널을 위한 머티리얼 디자인 컬러 팔레트입니다.
+
+![material demo](https://i.ibb.co/2MDKmh7/Screenshot-2022-08-02-at-16-43-12.png)
+
+### [`mdfried`](https://github.com/benjajaja/mdfried)
+
+헤더를 본문보다 더 큰 텍스트로 렌더링하는 터미널용 마크다운 뷰어입니다.
+
+![mdfried-demo](images/mdfried.gif)
+
+### [`minesweep-rs`](https://github.com/cpcloud/minesweep-rs)
+
+Rust로 작성된 지뢰 찾기 게임입니다.
+
+![minesweep-rs demo](images/demo.gif)
+
+### [`nightlightd`](https://github.com/umutdinceryananer/nightlightd)
+
+X11 화면 색온도 데몬을 위한 터미널 대시보드입니다. 인터페이스는 데몬이 적용 중인 색조에서 강조 색상을 가져오므로, 낮의 황금빛에서 밤의 촛불 같은 주황빛으로 따뜻하게 변화합니다.
+
+![nightlightd demo](https://github.com/umutdinceryananer/nightlightd/blob/main/docs/screenshots/nightlight-tui.gif?raw=true)
+
+### [`oatmeal`](https://github.com/dustinblackman/oatmeal/)
+
+Oatmeal은 슬래시 명령어와 멋진 채팅 말풍선을 갖추고 LLM과 대화할 수 있는 터미널 UI 채팅 애플리케이션입니다. 백엔드에 구애받지 않도록 설계되어 막강한 ChatGPT를 사용하거나 Ollama를 통해 비공개로 유지하며 전환할 수 있습니다. Oatmeal은 단독 터미널 애플리케이션으로도 훌륭하지만, Neovim 같은 편집기와 함께 사용할 때 더욱 빛을 발합니다!
+
+![oatmeal-demo](https://github.com/dustinblackman/oatmeal/assets/5246169/9ee5e910-4eff-4deb-8065-aeab8bfe6b00)
+
+### [`oha`](https://github.com/hatoo/oha/)
+
+oha는 웹 애플리케이션에 부하를 전송하고 실시간 TUI를 보여주는 가볍고 실용적인 프로그램입니다.
+
+![oha demo](images/demo.gif)
+
+### [`oxker`](https://github.com/mrjackwills/oxker/)
+
+Docker 컨테이너를 확인하고 제어할 수 있는 심플한 TUI 도구입니다.
+
+![oxker demo](https://raw.githubusercontent.com/mrjackwills/oxker/main/.github/demo_01.webp?raw=true)
+
+### [`openapi-tui`](https://github.com/zaghaghi/openapi-tui)
+
+터미널에서 직접 간단하고 빠르게 API의 강력함을 활용해 보세요. 터미널 환경에서 OpenAPI 문서를 확인할 수 있습니다.
+
+![openapi-tui demo](images/demo.gif)
+
+### [`patent`](https://github.com/r14dd/patent)
+
+개발 도구 아이디어를 위한 선행 기술(선행 사례) 검색 도구입니다. 개발하려는 도구를 일상적인 영어로 설명하면 `patent`가 패키지 레지스트리, GitHub, Hacker News를 검색하고, 시맨틱 유사도에 따라 일치 항목의 순위를 매기며, 해당 영역이 비어 있는지, 혼잡한지, 포화 상태인지를 알려줍니다.
+
+![patent demo](https://vhs.charm.sh/vhs-2nc9g3XRuTkvUhFxuk3EJh.gif)
+
+### [`rainfrog`](https://github.com/achristmascarl/rainfrog)
+
+데이터베이스와 상호작용하기 위한 가볍고 실용적인 터미널 기반 도구입니다.
+
+![rainfrog demo](images/demo.gif)
+
+### [`rucola`](https://github.com/Linus-Mussmaecher/rucola)
+
+터미널에서 마크다운 노트를 관리하고 HTML로 컴파일할 수 있는 애플리케이션입니다.
+
+![rucola demo](https://github.com/Linus-Mussmaecher/rucola/blob/main/readme-images/readme-image-select.png?raw=true)
+
+### [`scope-tui`](https://github.com/alemidev/scope-tui)
+
+터미널을 위한 심플한 오실로스코프/벡터스코프/스펙트로스코프 도구입니다.
+
+![scope-tui demo](https://cdn.alemi.dev/scope-tui-oscilloscope-music.webm)
+
+### [`slumber`](https://github.com/LucasPickering/slumber)
+
+터미널 기반 HTTP/REST 클라이언트입니다.
+
+![slumber demo](images/demo.gif)
+
+### [`steer`](https://github.com/BrendanGraham14/steer)
+
+로컬 개발, 스크립트/CI 및 자동화를 위한 CLI 기반 AI 코딩 에이전트입니다.
+
+![steer demo](images/demo.gif)
+
+### [`suzui-rs`](https://github.com/thatdevsherry/suzui-rs)
+
+스즈키 시리얼 데이터 라인(SDL, Serial Data Line) 뷰어입니다.
+
+![suzui-rs demo](https://github.com/user-attachments/assets/00b2e278-38be-4710-a888-27c678bb7f0d)
+
+### [`taskwarrior-tui`](https://github.com/kdheepak/taskwarrior-tui)
+
+Taskwarrior를 위한 터미널 사용자 인터페이스(TUI)입니다.
+
+![taskwarrior-tui demo](https://user-images.githubusercontent.com/1813121/159858280-3ca31e9a-fc38-4547-a92d-36a7758cf5dc.gif)
+
+### [`television`](https://github.com/alexpasmantier/television)
+
+Television은 빠르고 다재다능한 퍼지 검색(fuzzy finder) TUI입니다.
+
+퍼지 매칭 알고리즘을 사용하여 모든 종류의 데이터 소스(파일, Git 리포지토리, 환경 변수, Docker 이미지 등 원하는 모든 대상)를 빠르게 검색할 수 있으며, 손쉽게 확장할 수 있도록 설계되었습니다.
+
+![television demo](https://github.com/user-attachments/assets/7a967f9c-779e-4915-baa8-160f586f8936)
+
+### [`trippy`](https://github.com/fujiapple852/trippy)
+
+traceroute와 ping의 기능을 결합하여 네트워크 문제 분석을 돕도록 설계된 네트워크 진단 도구입니다.
+
+![trippy demo](images/demo.gif)
+
+### [`twozero48`](https://github.com/de-sh/twozero48)
+
+터미널에서 2048 게임을 플레이해 보세요.
+
+![twozero48 demo](images/twozero48.gif)
+
+### [`xplr`](https://github.com/sayanarijit/xplr)
+
+해킹하기 쉽고, 미니멀하며, 빠른 TUI 파일 탐색기입니다.
+
+<https://www.youtube.com/watch?v=QJaEMeVo9Uw>
+
+### [`yazi`](https://yazi-rs.github.io)
+
+비동기 I/O를 기반으로 한, 압도적으로 빠른 Rust 기반 터미널 파일 관리자입니다.
+
+[기능(Features)](https://yazi-rs.github.io/features)
+
+<video controls>
+  <source src="https://github.com/sxyazi/yazi/assets/17523360/92ff23fa-0cd5-4f04-b387-894c12265cc7" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+### [`yozefu`](https://github.com/MAIF/yozefu)
+
+Yōzefu는 카프카(Kafka) 클러스터의 데이터를 탐색하기 위한 대화형 TUI 애플리케이션입니다.
+
+AKHQ, Redpanda Console 또는 JetBrains IDE용 카프카 플러그인을 대체할 수 있는 훌륭한 대안 도구입니다. SQL에서 영감을 얻은 검색 쿼리 언어를 포함하고 있어 세밀한 필터링 기능을 제공합니다.
+
+![yozefu demo](https://vhs.charm.sh/vhs-UpIJD2h92vKkj01XSS0r0.gif)
+
+
+## 생태계 프로젝트
+### Tachyonfx
+
+> Ratatui 애플리케이션을 위한 이펙트 및 애니메이션 라이브러리입니다.
+
+단순한 효과들을 조합하고 레이어링하여 복잡한 애니메이션을 구축함으로써, 터미널 화면에 부드러운 전환 효과와 시각적 완성도를 더해줍니다.
+
+[![](https://github.com/junkdog/exabind/raw/main/demo/exabind-02.gif)](https://junkdog.github.io/exabind/)
+
+- [시작하기 (Getting Started)](https://github.com/ratatui/tachyonfx?tab=readme-ov-file#getting-started)
+- [이펙트 API (Effects API)](https://docs.rs/tachyonfx/latest/tachyonfx/fx/index.html)
+- [예제 모음 (Examples)](https://github.com/ratatui/tachyonfx/tree/development/examples)
+
+**[팁]**
+>
+> Tachyonfx FTL을 통해 브라우저에서 이러한 이펙트를 직접 체험해 볼 수 있습니다:
+> <https://junkdog.github.io/tachyonfx-ftl/>
+>
+
+![Tachyonfx FTL 데모](https://raw.githubusercontent.com/ratatui/tachyonfx/development/images/tfx-ftl.png)
+
+**[참고]**
+>
+> FTL 웹사이트 역시 Ratatui([Ratzilla](/ecosystem/ratzilla) 활용)로 제작되었습니다.
+>
+
+#### 설치 및 의존성 추가
+
+`tachyonfx`는 기존 Ratatui 프로젝트에 바로 추가해 사용할 수 있습니다. 터미널에서 `cargo add`를 실행하거나 `Cargo.toml`에 직접 추가합니다.
+
+```bash
+cargo add tachyonfx
+```
+
+```toml
+[dependencies]
+ratatui = "0.30"
+tachyonfx = "0.25" # crates.io에서 최신 호환 버전 확인
+```
+
+런타임에 문자열 기반 이펙트 표현식을 파싱·실행하는 DSL 기능이 필요하다면 `dsl` 피처 플래그를 활성화합니다.
+
+```toml
+[dependencies]
+tachyonfx = { version = "0.25", features = ["dsl"] }
+```
+
+#### 동작 원리: 버퍼 후처리(Post-Processing)
+
+`tachyonfx`는 별도의 커스텀 위젯을 그리는 방식이 아니라, **일반 Ratatui 위젯이 먼저 `Buffer`에 렌더링된 뒤 그 셀(Cell)들을 후처리하는 셰이더(Shader) 모델**을 따릅니다.
+
+1. `frame.render_widget(...)`으로 기본 UI(블록, 문단, 테이블 등)를 먼저 버퍼에 그립니다.
+2. 이전 프레임과의 경과 시간(`elapsed`)을 계산합니다.
+3. `tachyonfx`가 버퍼의 각 셀(전경색, 배경색, 문자, 스타일)을 시간 진행도에 따라 변형합니다.
+
+이 구조 덕분에 기존 Ratatui 위젯 코드를 수정하지 않고도 원하는 영역에만 애니메이션과 전환 효과를 얹을 수 있습니다.
+
+#### 기본 적용 예제 (`EffectManager`)
+
+여러 이펙트의 생명주기를 한꺼번에 관리하려면 `EffectManager`를 사용합니다. 매 프레임 `Instant`로 경과 시간을 측정해 `process_effects`에 전달하면, 완료된 이펙트는 자동으로 정리됩니다.
+
+```rust
+use std::{
+    io,
+    time::{Duration, Instant},
+};
+use ratatui::{
+    crossterm::event::{self, Event},
+    layout::Alignment,
+    style::Color,
+    widgets::Paragraph,
+};
+use tachyonfx::{fx, EffectManager, Interpolation};
+
+fn main() -> io::Result<()> {
+    let mut terminal = ratatui::init();
+
+    // 1. 이펙트를 관리할 EffectManager 생성
+    let mut effects: EffectManager<()> = EffectManager::default();
+
+    // 2. 페이드 인(또는 색상 전환) 이펙트 등록
+    let effect = fx::fade_to(
+        Color::Cyan,
+        Color::DarkGray,
+        (1_000, Interpolation::SineIn),
+    );
+    effects.add_effect(effect);
+
+    let mut last_frame = Instant::now();
+
+    loop {
+        let elapsed = last_frame.elapsed();
+        last_frame = Instant::now();
+
+        terminal.draw(|frame| {
+            let area = frame.area();
+
+            // 3. 먼저 일반 Ratatui 위젯을 렌더링
+            let text = Paragraph::new("Hello, TachyonFX!")
+                .alignment(Alignment::Center);
+            frame.render_widget(text, area);
+
+            // 4. 그려진 버퍼 위에 활성 이펙트 적용
+            effects.process_effects(elapsed.into(), frame.buffer_mut(), area);
+        })?;
+
+        // 약 60 FPS 주기로 이벤트 폴링 (키 입력 시 종료)
+        if event::poll(Duration::from_millis(16))? {
+            if let Event::Key(_) = event::read()? {
+                break;
+            }
+        }
+    }
+
+    ratatui::restore();
+    Ok(())
+}
+```
+
+**[팁]**
+>
+> 화면 전환이나 팝업 열기처럼 같은 대상에 이펙트가 겹칠 수 있는 경우에는 `EffectManager::add_unique_effect`를 사용해 고유 ID로 이펙트를 등록하세요. 동일 ID의 새 이펙트가 추가되면 기존 이펙트를 자동으로 취소하고 교체합니다.
+>
+
+#### 단일 이펙트 직접 렌더링 (`EffectRenderer`)
+
+`EffectManager`를 쓰지 않고 특정 상태에 묶인 이펙트 하나만 직접 실행하고 싶다면 `EffectRenderer` 트레이트의 `frame.render_effect` 메서드를 사용할 수 있습니다.
+
+```rust
+use tachyonfx::{fx, EffectRenderer, Interpolation};
+
+// draw 클로저 내부에서 직접 호출
+frame.render_widget(widget, area);
+frame.render_effect(&mut my_effect, area, elapsed.into());
+```
+
+#### 셀 단위 필터링(`CellFilter`)과 공간 패턴(`Pattern`)
+
+`tachyonfx`의 강점은 사각형 영역 전체가 아니라 조건에 맞는 셀만 골라 이펙트를 적용할 수 있다는 점입니다. `.with_filter(...)`와 `.with_pattern(...)`을 체이닝해 세밀하게 제어할 수 있습니다.
+
+```rust
+use ratatui::layout::Margin;
+use ratatui::style::Color;
+use tachyonfx::{fx, CellFilter, DiagonalPattern, EffectTimer, Interpolation, RadialPattern};
+
+// 테두리를 제외한 내부 영역(Margin 1, 1)의 텍스트 셀에만 HSL 색상 이동 적용
+let inner_text_fx = fx::hsl_shift_fg(
+    [180.0, 50.0, 0.0],
+    EffectTimer::from_ms(1_000, Interpolation::Linear),
+)
+.with_filter(CellFilter::AllOf(vec![
+    CellFilter::Inner(Margin::new(1, 1)),
+    CellFilter::Text,
+    CellFilter::Not(Box::new(CellFilter::FgColor(Color::Black))),
+]));
+
+// 중앙에서 바깥으로 퍼지는 방사형 디졸브(Dissolve) 효과
+let radial_dissolve = fx::dissolve(800)
+    .with_pattern(RadialPattern::center());
+
+// 좌상단에서 우하단으로 대각선 색상 스윕
+let diagonal_fade = fx::fade_to_fg(Color::Cyan, 1_000)
+    .with_pattern(DiagonalPattern::top_left_to_bottom_right());
+```
+
+#### 이펙트 조합과 주요 내장 이펙트
+
+`fx::sequence`와 `fx::parallel`을 사용하면 여러 이펙트를 순차적 또는 동시적으로 합성해 복잡한 연출을 만들 수 있습니다.
+
+```rust
+use ratatui::style::Color;
+use tachyonfx::{fx, Interpolation};
+
+let intro = fx::sequence(&[
+    fx::coalesce((600, Interpolation::QuadOut)),
+    fx::parallel(&[
+        fx::fade_from_fg(Color::Yellow, (500, Interpolation::SineInOut)),
+        fx::hsl_shift_fg([30.0, 0.0, 0.0], 500),
+    ]),
+]);
+```
+
+자주 쓰이는 내장 이펙트는 다음과 같습니다.
+
+| 분류 | 주요 함수 (`tachyonfx::fx`) | 설명 |
+|------|----------------------------|------|
+| 색상 전환 | `fade_from`, `fade_to`, `fade_from_fg`, `fade_to_fg` | 전경/배경 색상을 목표 색상으로 부드럽게 보간 |
+| HSL/명도 | `hsl_shift`, `hsl_shift_fg`, `lighten`, `darken`, `saturate` | HSL 색공간 이동 및 명도·채도 조절 |
+| 텍스트/출현 | `dissolve`, `coalesce`, `evolve`, `explode` | 문자가 흩어지거나 나타나고, 기호가 변형되는 효과 |
+| 스윕/슬라이드 | `sweep_in`, `sweep_out`, `slide_in`, `slide_out`, `expand` | 지정 방향으로 영역이 쓸려 들어오거나 펼쳐지는 효과 |
+| 조합/제어 | `sequence`, `parallel`, `repeat`, `sleep`, `never_complete` | 이펙트 순차·병렬 실행, 반복, 지연 제어 |
+
+#### 런타임 DSL 활용
+
+`dsl` 피처를 활성화하면 Rust 문법과 유사한 문자열 표현식으로 이펙트를 정의해 런타임에 컴파일할 수 있습니다. 앞서 소개한 [Tachyonfx FTL](https://junkdog.github.io/tachyonfx-ftl/) 웹 플레이그라운드에서 이펙트를 실시간으로 실험한 뒤, 해당 DSL 코드를 애플리케이션이나 설정 파일에 그대로 가져와 적용할 때 유용합니다.
+
+### Mousefood
+
+
+![mousefood demo1](https://github.com/ratatui/mousefood/raw/599f1026d37c8d6308a6df64a234dbefaedc0c6f/assets/demo.jpg?raw=true)
+
+![mousefood demo2](images/demo.gif)
+
+- [빠른 시작 (Quickstart)](https://github.com/ratatui/mousefood?tab=readme-ov-file#quickstart)
+- [API 문서](https://docs.rs/mousefood/)
+- [Mousefood 기반 프로젝트](https://github.com/ratatui/mousefood?tab=readme-ov-file#built-with-mousefood)
+
+**[참고] 예제 프로젝트**
+>
+> [Tuitar](https://github.com/orhun/tuitar)는 Ratatui와 Mousefood로 제작된 기타 학습 도구이자 DIY 키트입니다.
+>
+> ![Tuitar 프렛보드 데모](https://github.com/orhun/embedded-ratatui-talk/blob/main/assets/tuitar-fretboard-song.gif?raw=true)
+>
+
+**[팁]**
+>
+> Mousefood는 모든 `embedded-graphics` 드로우 타깃(draw target)의 백엔드로 사용할 수 있으므로, 매우 다양한 디스플레이와 플랫폼에서 활용할 수 있습니다.
+>
+> 예시:
+>
+> ![rust-psp ratatui](https://github.com/orhun/rust-rocks/blob/main/assets/ratatui-psp.png?raw=true)
+>
+> `rust-psp`를 통해 [PSP에서 실행되는 Ratatui](https://github.com/overdrivenpotato/rust-psp/tree/master/examples/ratatui)
+>
+> ![ratatui-on-nintendo-switch](https://media.githubusercontent.com/media/sermuns/ratatui-on-nintendo-switch/main/media/ratatui-and-mousefood-logos.jpg)
+>
+> [`nx`](https://github.com/aarch64-switch-rs/nx)를 통해 [닌텐도 스위치에서 실행되는 Ratatui](https://github.com/sermuns/ratatui-on-nintendo-switch)
+>
+
+### ratcn
+
+> shadcn/ui에서 영감을 얻은, 테마 설정이 가능한 Ratatui용 터미널 UI 컴포넌트 라이브러리입니다.
+
+![ratcn demo](images/ratcn.gif)
+
+Ratcn은 Ratatui를 위해 테마 변경이 가능한 버튼, 목록, 탭, 대화상자 및 기타 컴포넌트들을 제공합니다. 크레이트에서 컴포넌트를 직접 사용하거나, `cargo ratcn add` 명령어를 사용하여 소스 코드를 복사하고 커스터마이징할 수 있습니다.
+
+선택적으로 사용할 수 있는 런타임은 포커스, 호버, 키보드 및 마우스 이벤트 라우팅을 처리합니다. 애플리케이션은 상태와 이벤트 루프에 대한 완전한 제어권을 그대로 유지합니다.
+
+브라우저에서 [대화형 데모](https://ratcn.com/docs/demos)를 확인해 보거나, 터미널에서 `ssh ratcn.com`을 입력하여 쇼케이스를 직접 실행해 보세요.
+
+- [시작하기 (Getting Started)](https://ratcn.com/docs/getting-started)
+- [API 문서](https://docs.rs/ratcn/)
+- [GitHub](https://github.com/kristoferlund/ratcn)
+
+**[참고]**
+>
+> 또 다른 출발점을 원하신다면, 비동기 이벤트 처리와 예제 컴포넌트들이 포함된 체계적인 Ratatui 애플리케이션 구조를 제공하는 [Component Template](#appendix-templates)을 확인해 보세요.
+>
+
+### Ratzilla
+
+> Rust와 WebAssembly로 터미널 테마의 웹 애플리케이션을 제작해 보세요.
+
+![Ratzilla demo](images/demo.gif)
+
+➡️ 데모: <https://ratatui.github.io/ratzilla/demo/>
+
+- [빠른 시작 (Quickstart)](https://github.com/ratatui/ratzilla?tab=readme-ov-file#quickstart)
+- [API 문서](https://docs.rs/ratzilla/)
+- [예제 모음 (Examples)](https://github.com/ratatui/ratzilla/tree/main/examples)
+- [Ratzilla로 제작된 웹사이트](https://github.com/ratatui/ratzilla?tab=readme-ov-file#websites-built-with-ratzilla)
+
+다음 크레이트들을 사용하면 운영체제가 부팅되기 전 단계에서 실행되는 EFI 애플리케이션 형태의 Ratatui 앱을 개발할 수 있습니다.
+
+### ratatuefi
+
+> Ratatui를 위한 [uefi](https://docs.rs/uefi) 백엔드를 제공합니다(`no_std`).
+
+![ratatuefi banner](https://raw.githubusercontent.com/sermuns/ratatuefi/refs/heads/main/media/banner.svg)
+
+<video controls src="https://github.com/user-attachments/assets/9c12cd86-6aef-4f9b-9006-e8e9d527dcc2"></video>
+
+- [GitHub](https://github.com/sermuns/ratatuefi)
+- [API 문서](https://docs.rs/ratatuefi)
+- [예제 모음 (Examples)](https://github.com/sermuns/ratatuefi/tree/main/examples)
+
+**[참고] 예제 프로젝트**
+>
+> [efimux](https://github.com/sermuns/efimux)는 Ratatui와 `ratatuefi`로 구축된 부트로더 형태의 EFI 애플리케이션입니다. 감지된 파일 시스템에서 다른 EFI 애플리케이션을 탐색하고 부팅할 수 있습니다.
+>
+> <video controls src="https://github.com/user-attachments/assets/c37e6d62-5e2a-4e62-86b2-3bcd2e930065"></video>
+>
+
+### tui-uefi
+
+> 마찬가지로 Ratatui를 위한 [uefi](https://docs.rs/uefi) 백엔드를 제공합니다(`no_std`).
+
+![screenshot](https://github.com/user-attachments/assets/29a559ff-f2c3-4059-8725-95602fdcba63)
+
+- [GitHub](https://github.com/reubeno/tui-uefi)
+- [예제 모음 (Examples)](https://github.com/reubeno/tui-uefi/tree/main/examples)
+
+
+# 부록 F. 릴리스 하이라이트와 FAQ
+
+버전별 변경 사항과 자주 나오는 질문입니다. 업그레이드할 때, 또는 특정 동작이 버그인지 사양인지 헷갈릴 때 참고하세요.
+
+## 주요 릴리스 하이라이트
+
+## Ratatui v0.30 릴리스
+
+![animation](images/ratatui-animation.gif)
+
+Ratatui 역대 최대 규모의 릴리스 중 하나인 Ratatui 0.30.0 소식을 발표하게 되어 매우 기쁩니다! 🐁🚀🌕
+
+이번 릴리스에서는 [크레이트 모듈화](#modularization)를 단행하고, 임베디드 타깃을 위한 완전한 [`no_std` 지원](#no_std-support)을 추가했으며, 새로운 [`ratatui::run()`](#execution) API를 도입했고, 주요 [위젯](#widgets) 및 [레이아웃](#layout) 기능을 대폭 개선했습니다. 이 모든 개선 사항은 더욱 강화된 [백엔드](#backend) 유연성과 스타일링 개선과 함께 제공됩니다.
+
+변경 사항 전체 목록은 [변경 로그(changelog)](https://github.com/ratatui/ratatui/blob/main/CHANGELOG.md)를 확인하세요. [이번 릴리스의 호환성을 깨는 변경 사항(breaking changes)](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)도 함께 참고하세요.
+
+### 모듈화 (Modularization) 🧩
+
+Ratatui 0.30.0부터 코드베이스가 단일 모놀리식 크레이트에서 여러 특화된 크레이트로 구성된 모듈형 워크스페이스로 재편되었습니다. 이러한 아키텍처 결정은 모듈성을 향상시키고 컴파일 시간을 단축하며, 종속성 관리를 더욱 유연하게 하고, 서드파티 위젯 라이브러리에 더 우수한 API 안정성을 제공하기 위해 이루어졌습니다.
+
+새로운 Ratatui 워크스페이스의 구조는 다음과 같습니다:
+
+```text
+ratatui
+├── ratatui-core
+├── ratatui-widgets (depends on ratatui-core)
+├── ratatui-crossterm (depends on ratatui-core)
+├── ratatui-termion (depends on ratatui-core)
+├── ratatui-termwiz (depends on ratatui-core)
+└── ratatui-macros
+```
+
+자세한 내용은 [아키텍처 개요](https://github.com/ratatui/ratatui/blob/main/ARCHITECTURE.md)를 참고하세요.
+
+#### 마이그레이션 가이드
+
+일반 애플리케이션 개발자라면 이전과 동일하게 `ratatui`를 계속 사용하시면 됩니다 🎉
+
+위젯 작성자라면 더 나은 안정성을 위해 `ratatui-core`로 전환하는 것을 고려해 보세요:
+
+```rust
+// 이전 (0.29.x 및 그 이전, v0.30.0+ 일반 사용자의 경우)
+use ratatui::{
+    widgets::{Widget, StatefulWidget},
+    buffer::Buffer,
+    layout::Rect,
+};
+
+// 이후 (위젯 개발자를 위한 0.30.0+)
+use ratatui_core::{
+    widgets::{Widget, StatefulWidget},
+    buffer::Buffer,
+    layout::Rect,
+};
+```
+
+**[참고]**
+>
+> `ratatui-core` 크레이트는 Ratatui의 기반을 이루는 핵심 타입, 트레이트, 유틸리티를 담고 있습니다. 메인 `ratatui` 크레이트나 백엔드/위젯 크레이트보다 변경 빈도가 낮으므로, 호환성을 깨는 변경 사항이 훨씬 적고 서드파티 위젯 라이브러리에 더욱 예측 가능한 API 표면을 제공합니다.
+>
+
+### `no_std` 지원 🛠️
+
+_이제 진정한 임베디드를 지원합니다._
+
+Ratatui가 이제 `no_std` 타깃 컴파일을 지원합니다! 🎉
+
+이는 운영체제가 없는 베어메탈(bare-metal) 환경이나 마이크로컨트롤러에서도 Ratatui를 실행할 수 있음을 의미합니다. Ratatui는 실험적 백엔드를 통해 ESP32, STM32H7, PSP(휴대용 콘솔 맞습니다), 그리고 UEFI 환경에서 성공적으로 구동 테스트를 마쳤습니다.
+
+![mousefood demo](images/demo.gif)
+
+`no_std` 프로젝트에서 사용하려면 `default-features`를 비활성화하세요:
+
+```toml
+ratatui = { version = "0.30.0", default-features = false }
+```
+
+`std` 기능에 의존하지 않는 모든 기능 플래그는 `no_std`에서도 정상 지원되며, 필요에 따라 다시 활성화할 수 있습니다.
+
+**[참고]**
+>
+> - `no_std` 프로젝트에서 Ratatui를 사용하려면 커스텀 `Backend`를 직접 구현하거나 [mousefood](https://github.com/ratatui/mousefood) 같은 서드파티 백엔드를 사용해야 합니다.
+> - Ratatui는 여전히 메모리 할당을 사용하므로 글로벌 할당자(global allocator) 정의가 필요합니다.
+> - Ratatui는 원자적(atomic) 타입을 필요로 합니다. 타깃이 원자적 연산을 지원하지 않는 경우 `portable-atomic` 기능을 활성화해 보세요. 자세한 내용은 [`portable-atomic`](http://docs.rs/portable-atomic) 크레이트 문서를 확인하세요.
+>
+
+**[팁]**
+>
+> 위젯 크레이트 작성자라면 위젯을 `no_std`와 호환되도록 만드는 팁을 다룬 `ratatui-widgets` 문서를 확인해 보세요.
+>
+
+**[팁]**
+>
+> 임베디드 시스템에서 Ratatui를 사용하는 방법은 Rust impl 서적의 [이 튜토리얼](https://esp32.implrust.com/ratatui/index.html)을 참고하세요.
+>
+
+### 실행 (Execution) 🛠️
+
+대부분의 애플리케이션에 적합한 합리적인 기본값으로 터미널을 초기화한 후 클로저를 실행하는 `ratatui::run()` 메서드가 도입되었습니다.
+
+이 메서드는 클로저를 실행하기 전에 내부적으로 `ratatui::init()`을 호출하고, 클로저가 완료된 후 `ratatui::restore()`를 호출하여 화면을 복원하며, 클로저의 반환 결과를 반환합니다.
+
+새로운 `ratatui::run()` 메서드를 사용한 최소한의 Hello World 예제입니다:
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ratatui::run(|terminal| {
+        loop {
+            terminal.draw(|frame| frame.render_widget("Hello World!", frame.area()))?;
+            if crossterm::event::read()?.is_key_press() {
+                break Ok(());
+            }
+        }
+    })
+}
+```
+
+물론 일반 독립 함수나 구조체를 사용하는 애플리케이션에서도 문제없이 동작합니다:
+
+```rust
+fn run(terminal: &mut DefaultTerminal) -> Result<(), AppError> { ... }
+
+ratatui::run(run)?;
+```
+
+```rust
+struct App { ... }
+
+impl App {
+    fn new() -> Self { ... }
+    fn run(mut self, terminal: &mut DefaultTerminal) -> Result<(), AppError> { ... }
+}
+
+ratatui::run(|terminal| App::new().run(terminal))?;
+```
+
+### 위젯 (Widgets) 🧩
+
+#### BarChart 📊
+
+##### 라벨 처리 간소화
+
+`Bar::label()` 및 `BarGroup::label()`이 이제 `Line<'a>` 대신 `Into<Line<'a>>`를 허용합니다:
+
+```diff
+- Bar::default().label("foo".into());
++ Bar::default().label("foo");
+```
+
+```diff
+- BarGroup::default().label("bar".into());
++ BarGroup::default().label("bar");
+```
+
+##### 새로운 생성자 함수
+
+- `BarChart::new`, `BarChart::vertical`, `BarChart::horizontal`, `BarChart::grouped`
+- `Bar::new`, `Bar::with_label`
+- `BarGroup::new`, `BarGroup::with_label`
+
+이를 통해 빌더 패턴을 쓰지 않고도 막대 차트와 막대를 훨씬 직관적으로 생성할 수 있습니다:
+
+```rust
+BarChart::grouped(vec![
+    BarGroup::with_label(
+        "Group 1",
+        vec![Bar::with_label("A", 10), Bar::with_label("B", 20)],
+    ),
+    BarGroup::with_label(
+        "Group 2",
+        [Bar::with_label("C", 30), Bar::with_label("D", 40)],
+    ),
+]);
+```
+
+##### 기타 개선 사항
+
+`Bar`가 이제 `Styled`를 구현합니다.
+
+#### Canvas 🎨
+
+더 높은 해상도를 지원하기 위해 새로운 마커 타입들이 `Canvas`에 추가되었습니다:
+
+- `Marker::Quadrant`: 문자당 2x2 해상도를 제공하는 조밀하고 균일한 간격의 유사 픽셀(pseudo-pixel)로, 셀 사이에 눈에 띄는 빈 줄(밴드 현상)이 발생하지 않습니다(예: '▌', '▞', '▛').
+- `Marker::Sextant`: `Quadrant`와 동일한 방식이지만 문자당 2x3 해상도를 제공합니다(예: '🬪', '🬫', '🬬').
+- `Marker::Octant`: `Braille`과 유사하지만 문자당 2x4 해상도를 제공합니다(예: '𜶟', '𜶠', '𜶡').
+
+**[참고]**
+>
+> `Octant` 마커는 `Braille` 마커와 해상도는 동일하지만, 행과 열 사이에 눈에 띄는 빈틈 없이 조밀하고 규칙적인 유사 픽셀을 제공하는 훌륭한 대안입니다.
+>
+> 현재 `Sextant`와 `Octant` 유니코드 문자는 폰트나 터미널에 따라 지원 폭이 다소 좁을 수 있어, 여전히 `Braille`이 기본값으로 유지되었습니다.
+>
+
+**[주의]**
+>
+> 다음과 같은 호환성을 깨는 변경 사항이 적용되었습니다:
+>
+> - `symbols::braille::BLANK` 및 `symbols::braille::DOTS`가 제거되고, 모든 점자 문자의 정렬된 배열로 대체되었습니다.
+> - `Marker` 열거형에 `#[non_exhaustive]` 속성이 추가되었으므로, `Marker`를 대상으로 완전한 패턴 매칭을 수행하던 기존 코드는 와일드카드 매치 암(예: `_ => { /* 다른 케이스 처리 */ }`)을 추가해야 합니다.
+>
+
+#### Scrollbar 🖱️
+
+이제 `ScrollbarState::get_position()`을 통해 `ScrollbarState`의 위치 값을 직접 조회할 수 있습니다.
+
+#### Block 🧱
+
+##### 테두리 병합 지원
+
+두 개의 테두리가 겹칠 때 어색하게 덮어쓰지 않고, 하나의 깔끔한 테두리로 자동 병합됩니다.
+
+이를 통해 시각적 선명도가 향상되고 모서리 부분의 렌더링 글리치가 줄어듭니다.
+
+예시:
+
+```rust
+assert_eq!(Cell::new("┘").merge_symbol("┏", MergeStrategy::Exact).symbol(), "╆");
+```
+
+자세한 동작 방식은 `MergeStrategy` 문서를 확인하세요.
+
+간단히 말해, 다음과 같이 테두리를 매끄럽게 합칠 수 있습니다:
+
+```plain
+┌───┐    ┌───┐  ┌───┬───╮┌───┐
+│   │    │   │  │   │   ││   │
+│   │    │ ╭─┼─╮│   │   ││   │
+│   │    │ │ │ ││   │   ││   │
+└───┼───╮└─┼─┘ │└───┴───╯├───┤
+    │   │  │   │         │   │
+    │   │  ╰───╯         │   │
+    │   │                │   │
+    ╰───╯                ╰───╯
+```
+
+##### 새로운 `BorderType`
+
+<details>
+  <summary>확인하려면 여기를 클릭하세요!</summary>
+
+`LightDoubleDashed`:
+
+```plain
+┌╌╌╌╌╌╌╌┐
+╎       ╎
+└╌╌╌╌╌╌╌┘
+```
+
+`HeavyDoubleDashed`:
+
+```plain
+┏╍╍╍╍╍╍╍┓
+╏       ╏
+┗╍╍╍╍╍╍╍┛
+```
+
+`LightTripleDashed`:
+
+```plain
+┌┄┄┄┄┄┄┄┐
+┆       ┆
+└┄┄┄┄┄┄┄┘
+```
+
+`HeavyTripleDashed`:
+
+```plain
+┏┅┅┅┅┅┅┅┓
+┇       ┇
+┗┅┅┅┅┅┅┅┛
+```
+
+`LightQuadrupleDashed`:
+
+```plain
+┌┈┈┈┈┈┈┈┐
+┊       ┊
+└┈┈┈┈┈┈┈┘
+```
+
+`HeavyQuadrupleDashed`:
+
+```plain
+┏┉┉┉┉┉┉┉┓
+┋       ┋
+┗┉┉┉┉┉┉┉┛
+```
+
+</details>
+
+`Block::title` 제거
+
+제목의 정렬 방식은 `Line`에서 직접 표현하는 것이 라이브러리의 나머지 구조와 훨씬 일관성이 높기 때문에 구조가 정리되었습니다.
+
+- `widgets::block` 모듈은 더 이상 export되지 않습니다.
+- `widgets::block::Title`은 더 이상 존재하지 않습니다.
+- `widgets::block::Position`은 이제 `widgets::TitlePosition`으로 변경되었습니다.
+- `Block::title()`은 이제 `Into<Title>` 대신 `Into::<Line>`을 받습니다.
+- `BlockExt`는 이제 `widgets::block::BlockExt`가 아닌 `widgets::BlockExt`에서 export됩니다.
+
+이는 [호환성을 깨는 변경 사항](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md#blocktitle-no-longer-exists-1926)입니다.
+
+#### LineGauge 📏
+
+##### 사용자 정의 심볼 지원
+
+`LineGauge`가 이제 `LineGauge::filled_symbol` 및 `LineGauge::unfilled_symbol` 메서드를 통해 사용자 정의 심볼을 지원합니다:
+
+```rust
+let gauge = LineGauge::default()
+    .filled_symbol("█")
+    .unfilled_symbol("░")
+    .ratio(0.80);
+```
+
+```plain
+80% ████████████░░░░
+```
+
+지원 중단
+
+`LineGauge::line_set` 메서드는 이제 deprecated되었습니다.
+
+#### List 📃
+
+`List::highlight_symbol`이 이제 `&str` 대신 `Into<Line>`을 받습니다.
+
+이를 통해 다음과 같이 하이라이트 심볼의 스타일을 다채롭게 지정할 수 있습니다:
+
+```rust
+let list = List::new(["Item 0", "Item 1", "Item 2"])
+  .highlight_symbol(Line::from(">>").red().bold());
+```
+
+이는 호환성을 깨는 변경 사항이며, 기존 변환 메서드를 사용하던 코드는 수정이 필요합니다. `Into::into`는 const 함수가 아니므로 이 함수를 const 컨텍스트에서 호출할 수 없습니다.
+
+#### Tabs 📑
+
+모든 구분선과 패딩을 포함한 탭의 전체 너비를 쉽게 계산할 수 있는 `Tabs::width` 메서드가 추가되었습니다.
+
+#### `RatatuiMascot` 위젯 🐁
+
+Ratatui 마스코트를 화면에 그려주는 전용 위젯인 `RatatuiMascot`을 소개합니다!
+
+```rust
+let mascot = RatatuiMascot::new().set_eye(MascotEyeColor::Red);
+```
+
+```text
+              ▄▄███
+            ▄███████
+          ▄█████████
+         ████████████
+         ▀███████████▀   ▄▄██████
+               ▀███▀▄█▀▀████████
+             ▄▄▄▄▀▄████████████
+            ████████████████
+            ▀███▀██████████
+          ▄▀▀▄   █████████
+        ▄▀ ▄  ▀▄▀█████████
+      ▄▀  ▀▀    ▀▄▀███████
+    ▄▀      ▄▄    ▀▄▀█████████
+  ▄▀         ▀▀     ▀▄▀██▀  ███
+ █                    ▀▄▀  ▄██
+  ▀▄                    ▀▄▀█
+```
+
+### 공식 실전 예제 모음 🧪
+
+예제 코드가 전면적으로 간소화되고 재구성되었습니다.
+
+- [`ratatui-widgets/examples`](https://github.com/ratatui/ratatui/tree/main/ratatui-widgets/examples):
+  간단한 위젯 예제 모음(손쉽게 복사해서 붙여넣을 수 있도록 구성).
+- [`examples/`](https://github.com/ratatui/ratatui/tree/main/examples):
+  독자적인 애플리케이션을 설계할 때 영감을 얻기 좋은 복합 애플리케이션 및 개념 예제 모음.
+
+또한 [`mouse-drawing`](https://github.com/ratatui/ratatui/tree/main/examples/apps/mouse-drawing),
+[`widget-ref-container`](https://github.com/ratatui/ratatui/tree/main/examples/apps/widget-ref-container),
+[`collapsed-borders`](https://github.com/ratatui/ratatui/blob/main/ratatui-widgets/examples/collapsed-borders.rs)와 같은 새로운 예제들이 추가되었습니다.
+
+### Text 📝
+
+#### `Text`에 대한 `AddAssign` 구현
+
+`Text`가 이제 `AddAssign` 트레이트를 구현합니다.
+
+이를 통해 `+=` 연산자를 사용하여 첫 번째 `Text` 인스턴스에 두 번째 `Text` 인스턴스를 손쉽게 이어 붙일 수 있습니다.
+
+```rust
+let mut text = Text::from("line 1");
+text += Text::from("line 2");
+```
+
+두 번째 텍스트에 적용된 전체 스타일과 정렬은 무시되지만, 개별 행(line)과 스팬(span)의 스타일 및 정렬은 그대로 복사되어 유지됩니다.
+
+#### Text 개선 사항
+
+- `Span`에서 [제어 문자](https://en.wikipedia.org/wiki/Unicode_control_characters)를 렌더링하지 않도록 수정
+
+- `width` 및 `width_cjk`를 통해 표시 폭을 계산할 수 있도록 `Text`/`Line`/`Span`에 `UnicodeWidthStr` 구현
+
+- `width` 및 `width_cjk`를 통해 표시 폭을 계산할 수
+### Styling 🎨
+
+#### `anstyle` 변환 지원
+
+[anstyle](https://crates.io/crates/anstyle) 스타일로부터의 변환을 지원합니다(`anstyle` 기능 플래그 필요):
+
+```rust
+let anstyle_color = anstyle::Ansi256Color(42);
+let color = Color::from(anstyle_color);
+```
+
+#### 튜플 기반 변환 지원
+
+튜플로부터의 제네릭 색상 변환 메서드가 추가되었습니다:
+
+```rust
+Color::from([255, 0, 0]);
+Color::from((255, 0, 0));
+Color::from([255, 0, 0, 255]);
+Color::from((255, 0, 0, 255));
+```
+
+#### 원시 타입 기반 변환 지원
+
+`u8`, `i32`, `f64`, `Cow<'a, str>` 등의 원시(primitive) 타입에 `Styled` 트레이트를 구현했습니다.
+
+```rust
+let s = Cow::Borrowed("a");
+assert_eq!(s.red(), "a".red());
+```
+
+#### `Style`에 직접 스타일 적용 메서드 구현
+
+단축 메서드를 사용하여 상수를 정의하는 것이 가능해졌습니다.
+
+```rust
+const MY_STYLE: Style = Style::new().blue().on_black();
+```
+
+이는 [호환성을 깨는 변경 사항](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md#style-no-longer-implements-styled-1572)입니다.
+
+### Layout 📐
+
+#### 직관적인 레이아웃 메서드
+
+주어진 `Layout`에 따라 하나의 `Rect`를 여러 서브 영역으로 손쉽게 분할할 수 있도록 `Rect`에 새로운 메서드가 도입되었습니다.
+
+`Rect::layout` 및 `Rect::try_layout`:
+
+```rust
+use ratatui_core::layout::{Layout, Constraint, Rect};
+let area = Rect::new(0, 0, 10, 10);
+let layout = Layout::vertical([Constraint::Fill(1); 2]);
+
+// Rect::layout()은 컴파일 타임에 제약 조건의 개수를 유추합니다:
+let [top, main] = area.layout(&layout);
+```
+
+제약 조건 개수에 대한 컴파일 타임 검사와 함께 서브 영역 배열을 반환하는 `Layout::try_areas` 메서드도 추가되었습니다.
+
+이 메서드는 주로 새로운 `Rect` 메서드들과의 일관성을 위해 추가되었습니다.
+
+```rust
+// Rect::try_layout()과 Layout::try_areas()는 동일하게 동작하지만,
+// Result를 반환합니다:
+let [top, main] = area.try_layout(&layout)?;
+let [top, main] = layout.try_areas(area)?;
+```
+
+서브 영역의 `Vec`을 반환하는 `Rect::layout_vec` 메서드:
+
+```rust
+let areas_vec = area.layout_vec(&layout);
+```
+
+#### `Rect` 중앙 정렬을 위한 헬퍼 메서드
+
+가로/세로 동시 중앙 정렬:
+
+```rust
+let area = frame
+  .area()
+  .centered(Constraint::Ratio(1, 2), Constraint::Ratio(1, 3));
+```
+
+수직 중앙 정렬:
+
+```rust
+let area = frame.area().centered_vertically(Constraint::Ratio(1, 2));
+```
+
+수평 중앙 정렬:
+
+```rust
+let area = frame.area().centered_horizontally(Constraint::Length(3));
+```
+
+`Rect::outer` 메서드 추가
+
+각 변에 지정된 마진을 적용하여 현재 영역의 바깥쪽을 둘러싸는 새로운 `Rect`를 생성합니다.
+
+또한 `VerticalAlignment` 타입이 추가되었습니다.
+
+#### `Flex::SpaceEvenly` 도입
+
+이전의 `Flex::SpaceAround` 동작은 이제 `Flex::SpaceEvenly`로 제공되며, 새롭게 정의된 `Flex::SpaceAround`는 요소 주위에 공간을 균등하게 배분하되 가운데 간격이 양 끝 간격의 두 배가 되도록 배치합니다.
+
+이번 변경을 통해 지원되는 `Flex` 변형(variant)은 다음과 같습니다:
+
+- `Flex::Start`: 항목들을 시작 지점에 정렬하고, 남은 공간은 끝부분에 둡니다.
+- `Flex::End`: 항목들을 끝 지점에 정렬하고, 남은 공간은 시작 부분에 둡니다.
+- `Flex::Center`: 양쪽에 동일한 여백을 두고 항목들을 중앙에 정렬합니다.
+- `Flex::SpaceAround` (신규): 항목 _주변_에 공간을 분배합니다. 항목 사이의 간격은 양 끝 여백의 _두 배_입니다.
+- `Flex::SpaceBetween`: 양 끝에는 여백 없이 항목 _사이에만 균등하게_ 공간을 분배합니다.
+- `Flex::SpaceEvenly` (이전의 `Flex::SpaceAround`): 항목 사이와 양 끝 가장자리에 공간을 _동일하게 균등 배분_합니다.
+- `Flex::Legacy`: 모든 남은 여백을 끝부분에 배치하는 기존 레거시 동작을 유지합니다.
+
+이를 통해 `Flex`의 동작이 CSS flexbox 규격과 더욱 일치하게 되었습니다.
+
+실제 동작 화면 스크린샷은 다음과 같습니다:
+
+<img width="1090" alt="image"
+src="https://github.com/user-attachments/assets/2c7cd797-27bd-4242-a824-4565d369227b"
+/>
+
+#### 레이아웃 개선 사항
+
+- 목적을 더 명확히 드러내기 위해 `Alignment`를 `HorizontalAlignment`로 이름 변경
+
+```diff
+- use ratatui::layout::Alignment;
++ use ratatui::layout::HorizontalAlignment;
+
+- use Alignment::*;
++ use HorizontalAlignment::*;
+```
+
+- 새로운 생성자: `Offset::new`
+
+- `Rect::from(size)`는 원점(0, 0)에서 지정된 `Size`를 갖는 새로운 `Rect`를 반환합니다.
+
+- `Rect::from(size)`는 원점(0, 0)에서 지정된 `Si
+### Backend 🖥️
+
+#### 백엔드 변환 트레이트
+
+백엔드 타입에 대한 기존 `From` 구현체가 보다 구체적인 전용 트레이트로 대체되었습니다.
+
+이는 `Color`와 같은 스타일링 변환에 영향을 줍니다:
+
+```diff
++ use ratatui::backend::crossterm::{FromCrossterm, IntoCrossterm};
+
+let crossterm_color = crossterm::style::Color::Black;
+
+- let ratatui_color = crossterm_color.into();
+- let ratatui_color = ratatui::style::Color::from(crossterm_color);
++ let ratatui_color = ratatui::style::Color::from_crossterm(crossterm_color);
+
+- let crossterm_color = ratatui_color.into();
+- let crossterm_color = crossterm::style::Color::from(ratatui_color);
++ let crossterm_color = ratatui_color.into_crossterm();
+```
+
+`crossterm`(`FromCrossterm`, `IntoCrossterm`), `termion`(`FromTermion`, `IntoTermion`), `termwiz`(`FromTermwiz`, `IntoTermwiz`) 전용 트레이트가 각각 추가되었습니다.
+
+자세한 내용은 [호환성을 깨는 변경 사항 항목](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md#the-from-impls-for-backend-types-are-now-replaced-with-more-specific-traits-1464)을 참고하세요.
+
+#### 연관 `Error` 타입 및 필수 `clear_region` 메서드
+
+이제 커스텀 `Backend` 구현체는 연관 타입 `Error`와 `clear_region` 메서드를 반드시 정의해야 합니다.
+
+이 변경은 커스텀 백엔드에 더 큰 유연성을 부여하고, 특히 `no_std` 타깃을 지원하고자 하는 백엔드에서 `std::io`에 대한 명시적 의존성을 제거하기 위해 도입되었습니다.
+
+또한, 여러분의 앱이나 라이브러리가 `Backend` 트레이트를 직접 사용하는 경우(예: 여러 백엔드에 대한 제네릭 구현을 제공하는 경우), 참조하는 에러 타입을 갱신해야 할 수 있습니다.
+
+```diff
+- fn run<B: Backend>(mut terminal: Terminal<B>) -> io::Result<()> {
++ fn run<B: Backend>(mut terminal: Terminal<B>) -> Result<(), B::Error> {
+```
+
+자세한 내용과 대안적 해결 방법은 [호환성을 깨는 변경 사항 항목](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md#backend-now-requires-an-associated-error-type-and-clear_region-method-1778)을 참고하세요.
+
+#### 다중 crossterm 버전 지원
+
+이제 여러 Crossterm 버전에 대응하는 개별 기능 플래그가 제공됩니다. 기본적으로는 최신 버전이 활성화됩니다. 여러 기능 플래그가 동시에 활성화된 경우 가장 최신 버전을 선택합니다.
+
+예:
+
+```toml
+ratatui = { version = "0.30.0", features = ["crossterm_0_28"] } # 또는 "crossterm_0_29"
+```
+
+의존성 그래프에 여러 Crossterm 메이저 버전이 포함되는 경우 위험 요소와 완화 조치는 [Crossterm 버전 호환성](#crossterm-version-compatibility) 문서를 참고하세요.
+
+#### 백엔드 개선 사항
+
+`TestBackend`는 에러 처리를 위해 `std::io::Error` 대신 `core::convert::Infallible`을 사용합니다.
+
+### 트레이트 (Traits) 🔧
+
+#### `State` 연관 타입의 `?Sized` 허용
+
+`StatefulWidget::State` 및 `StatefulWidgetRef::State`가 이제 `?Sized`입니다.
+
+이를 통해 트레이트 구현 시 State 연관 타입에 크기가 정해지지 않은(unsized) 타입을 사용할 수 있습니다. 결과적으로 `Any`를 구현하는 State를 갖는 서로 다른 상태 보존 위젯 타입을 박싱(boxing)하거나, 슬라이스 또는 기타 동적 크기 타입을 다룰 때 매우 유용합니다.
+
+#### `WidgetRef` 트레이트 변경 사항
+
+`WidgetRef`가 더 이상 `Widget`의 블랭킷 구현(blanket implementation)을 갖지 않습니다.
+
+이전에는 `WidgetRef`를 기반으로 `Widget`을 자동으로 구현해 주었으나, 이제는 반대로 `W: Widget`인 모든 `&W`를 대상으로 `WidgetRef`를 구현하도록 방향이 바뀌었습니다.
+
+```diff
+-impl WidgetRef for Foo {
+-    fn render_ref(&self, area: Rect, buf: &mut Buffer)
++impl Widget for &Foo {
++    fn render(self, area: Rect, buf: &mut Buffer)
+}
+```
+
+기존에 `WidgetRef`를 직접 구현하던 모든 위젯은 이제 해당 타입의 참조자(`&Foo`)를 대상으로 `Widget`을 구현하도록 변경해야 합니다.
+
+#### 새로운 `FrameExt` 트레이트
+
+`Frame::render_widget_ref()` 또는 `Frame::render_stateful_widget_ref()`를 호출하려면 이제 `FrameExt` 트레이트를 가져오고(import) `unstable-widget-ref` 기능을 활성화해야 합니다.
+
+```rust
+use ratatui::{
+    layout::Rect,
+    widgets::{Block, FrameExt},
+};
+
+let block = Block::new();
+let area = Rect::new(0, 0, 5, 5);
+frame.render_widget_ref(&block, area);
+```
+
+### 성능 최적화 🚀
+
+`default-features`를 비활성화하면 레이아웃 캐시(layout cache)도 함께 비활성화되므로 성능에 부정적인 영향을 미칠 수 있습니다.
+
+레이아웃 캐시는 이제 `ratatui-core`에서는 선택 사항(opt-in)이며, `ratatui`에서는 기본적으로 활성화되어 있습니다.
+
+애플리케이션이 `no_std` 호환성을 사용하지 않으면서 `default-features = false`로 설정하는 경우, 레이아웃 캐시를 명시적으로 다시 활성화하는 것이 권장됩니다. 그렇지 않으면 레이아웃 계산 성능이 저하될 수 있습니다.
+
+```diff
+- ratatui = { version = "0.29.0", default-features = false }
++ ratatui = { version = "0.30.0", default-features = false, features = ["layout-cache"] }
+```
+
+또한, `Layout::init_cache` 및 `Layout::DEFAULT_CACHE_SIZE`는 `layout-cache` 기능이 활성화된 경우에만 사용할 수 있습니다.
+
+### Ratatui 뱃지 ⭐
+
+다운스트림 프로젝트를 위해 "Built with Ratatui" 뱃지가 추가되었습니다.
+
+응원의 뜻을 전하고 싶다면 프로젝트의 README에 Ratatui 뱃지를 달아보세요:
+
+```md
+[![Built With Ratatui](images/badge.svg)](https://ratatui.rs/)
+```
+
+[![Built With Ratatui](images/badge.svg)](https://ratatui.rs/)
+
+커스텀 뱃지를 원하시는 경우 [shields.io](https://shields.io/)에서도 Ratatui 로고를 사용할 수 있습니다! 예시는 다음과 같습니다:
+
+```md
+![Ratatui badge](https://img.shields.io/badge/Ratatui-000?logo=ratatui&logoColor=fff)
+![Ratatui badge with light background](https://img.shields.io/badge/Ratatui-fff?logo=ratatui&logoColor=000)
+![Built with Ratatui badge](https://img.shields.io/badge/Built_With-Ratatui-000?logo=ratatui&logoColor=fff&labelColor=000&color=fff)
+![Flat square Ratatui badge](https://img.shields.io/badge/Ratatui-000?logo=ratatui&logoColor=fff&style=flat-square)
+![For the badge style Ratatui badge](https://img.shields.io/badge/Ratatui-000?logo=ratatui&logoColor=fff&style=for-the-badge)
+```
+
+![Ratatui badge](https://img.shields.io/badge/Ratatui-000?logo=ratatui&logoColor=fff)
+![Ratatui badge with light background](https://img.shields.io/badge/Ratatui-fff?logo=ratatui&logoColor=000)
+![Built with Ratatui badge](https://img.shields.io/badge/Built_With-Ratatui-000?logo=ratatui&logoColor=fff&labelColor=000&color=fff)
+![Flat square Ratatui badge](https://img.shields.io/badge/Ratatui-000?logo=ratatui&logoColor=fff&style=flat-square)
+![For the badge style Ratatui badge](https://img.shields.io/badge/Ratatui-000?logo=ratatui&logoColor=fff&style=for-the-badge)
+
+### 기타 변경 사항 💼
+
+- MSRV(최소 지원 Rust 버전)가 이제 1.86.0입니다.
+- 코드베이스에서 이제 Rust 2024 에디션을 사용합니다.
+- `Constraint`, `Direction`, `Spacing`, `Layout`, `AccentedPalette`, `NonAccentedPalette`, `Palette`, `Padding`, `Borders`, `BorderType`, `ListDirection`, `ScrollbarOrientation`, `ScrollDirection`, `RenderDirection`, 그리고 `HighlightSpacing`, `HorizontalAlignment`, `VerticalAlignment`에 `Serialize`/`Deserialize`를 파생(derive)하도록 구현했습니다.
+- `Style` 역직렬화 시 `add`/`sub` 한정자(modifier) 필드를 생략할 수 있도록 허용했습니다.
+- VS16 너비 이모지가 이제 버퍼에서 올바르게 지워집니다.
+- 빈 셀을 더 잘 표현할 수 있도록 `Cell::symbol`을 `Option<CompactString>`으로 변경했습니다.
+- `Chart` 및 `Canvas`에서 `Block` 심볼 위에 점자(Braille) 문자를 렌더링할 수 있도록 지원합니다.
+- [AI 기여 가이드라인](https://github.com/ratatui/ratatui/blob/main/CONTRIBUTING.md#ai-generated-content) 및 [Copilot 지침](https://github.com/ratatui/ratatui/blob/main/.github/copilot-instructions.md)을 추가했습니다.
+
+
+_"생쥐는 그저 생존하는 것에 그치지 않고 발견하며, 창조합니다. ... 터미널에서 이들이 무엇을 만들어내는지 한번 보세요!" – 레미 & 오르훈(Remy & Orhun)_
+
+## Ratatui v0.29 릴리스
+
+![animation](images/ratatui-animation.gif)
+
+Ratatui [0.29.0](https://github.com/ratatui/ratatui/releases/tag/v0.29.0) 릴리스 소식을 전하게 되어 기쁩니다! 이번 릴리스의 주요 변경 사항(Breaking Changes)은 [여기](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)에서 확인하실 수 있습니다.
+
+위의 멋진 애니메이션을 제작해 주신 (dekirsu)(https://github.com/dekirisu) 님께 깊은 감사를 드립니다! 곧 공식 웹사이트 개선 작업도 시작할 예정입니다!
+
+### Sparkline: 빈 막대 스타일 📊
+
+이제 `Sparkline` 위젯에서 빈 막대(값이 없는 상태)와 값이 0인 막대를 구분하여 표현할 수 있습니다.
+
+이전:
+
+![image](https://github.com/user-attachments/assets/a32867e0-df31-4d4d-bd43-c0591c29c36f)
+
+이후:
+
+![image](https://github.com/user-attachments/assets/73ccf43b-933a-463b-99d4-d59051c4c3a1)
+
+이를 위해 `Sparkline` 위젯에 `absent_value_style` 및 `absent_value_symbol` 함수를 추가했습니다.
+
+```rust
+let widget = Sparkline::default()
+    .absent_value_style(Style::default().fg(Color::Red)) // new!
+    .absent_value_symbol(symbols::shade::FULL) // new!
+    .data([
+        None, // absent, will be rendered as a red full block
+        Some(1),
+        Some(2),
+        Some(3),
+        Some(4),
+        Some(5),
+        Some(6),
+        Some(7),
+        Some(8),
+    ]);
+let buffer = render(widget, 12);
+let mut expected = Buffer::with_lines(["█▁▂▃▄▅▆▇█xxx"]);
+expected.set_style(Rect::new(0, 0, 1, 1), Style::default().fg(Color::Red));
+assert_eq!(buffer, expected);
+```
+
+**[주의]**
+>
+> `Sparkline::data`는 이제 `&[u64]` 대신 `IntoIterator<Item = SparklineBar>`를 인자로 받으며, 더 이상 `const` 함수가 아닙니다.
+>
+
+### 겹치는 레이아웃 🔄
+
+**[팁] 요약**
+>
+> `Layout::spacing(-1)`을 사용하여 세그먼트가 서로 겹치는 레이아웃을 생성할 수 있습니다.
+>
+
+`Layout::spacing`이 이제 제네릭으로 동작하며 다음과 같은 값을 전달받을 수 있습니다:
+
+- 0 또는 양수 (예: `Layout::spacing(1)`, 기존 기능)
+- 음수 (예: `Layout::spacing(-1)`, 신규 추가!)
+- `Spacing` 열거형 변형(Variant) (신규 추가!)
+  - `Spacing::Space`
+  - `Spacing::Overlap`
+
+이를 통해 세그먼트 간에 픽셀을 공유하는 레이아웃을 만들 수 있습니다. `spacing(음수)`를 사용하면 간격은 무시되며, 모든 세그먼트가 인접하여 픽셀이 겹치게 됩니다.
+
+다음은 [구현체](https://github.com/ratatui/ratatui/pull/1398)의 코드 조각입니다:
+
+```rust
+let (segments, spacers) = Layout::horizontal([Length(10), Length(10), Length(10)])
+    .flex(Flex::Center)
+    .spacing(-1) // new feature
+    .split_with_spacers(lower);
+
+for segment in segments.iter() {
+    frame.render_widget(
+        crate::widgets::Block::bordered()
+            .border_set(crate::symbols::border::DOUBLE),
+        *segment,
+    );
+}
+for spacer in spacers.iter() {
+    frame.render_widget(crate::widgets::Block::bordered(), *spacer);
+}
+```
+
+기존 테두리 위에 테두리를 겹쳐 그리면 이전 테두리를 덮어쓰는 것을 확인할 수 있습니다:
+
+```text
+┌─────────┐╔════════╔════════╔════════╗┌─────────┐
+└─────────┘╚════════╚════════╚════════╝└─────────┘
+```
+
+향후 버전에서는 테두리를 지능적으로 결합하여 겹침을 더욱 자연스럽게 처리하도록 개선할 예정입니다.
+
+### Table: 열 및 셀 선택 지원 🗃️
+
+이제 `Table` 위젯에서 열(Column)과 셀(Cell)을 선택할 수 있습니다!
+
+<video controls>
+  <source src="https://github.com/user-attachments/assets/e5fd2858-4931-4ce1-a2f6-a5ea1eacbecc" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+열이나 셀을 선택하려면 `TableState`의 `select_column` 및 `select_cell` 메서드를 사용합니다. 아울러 `scroll_right_by`, `scroll_left_by`를 비롯한 다양한 편의 메서드도 추가되었습니다.
+
+```rust
+let mut state = TableState::new().with_selected_column(Some(1));
+state.select_first_column();
+state.select_next_column();
+state.select_previous_column();
+state.select_last_column();
+state.scroll_right_by(4);
+state.scroll_left_by(20);
+state.select_column(Some(1));
+state.select_cell(Some((1, 5)));
+```
+
+선택된 열과 셀의 스타일은 `Table::column_highlight_style` 및 `Table::cell_highlight_style`을 사용하여 설정할 수 있습니다.
+
+사용 예시:
+
+```rust
+let table = Table::new(rows, [Constraint::Length(5); 3])
+    .highlight_symbol(">>")
+    .row_highlight_style(Style::new().red())
+    .column_highlight_style(Style::new().blue());
+```
+
+**[주의]**
+>
+> - 상태(State)의 직렬화된 출력에 이제 `selected_column` 필드가 포함됩니다.
+> - `Table::highlight_style`은 이제 지원 중단(deprecated)되었으며, 대신 `Table::row_highlight_style`을 사용해야 합니다.
+>
+
+### Tabs: 탭 선택 해제 지원 🚫
+
+`Tabs::select()`가 이제 `usize` 대신 `Into<Option<usize>>`를 받습니다. 따라서 `None`을 전달하여 모든 탭의 선택을 해제할 수 있습니다.
+
+```rust
+let tabs = Tabs::new(vec!["Tab 1", "Tab 2"]).select(None);
+```
+
+다만, 이 변경 사항으로 인해 매개변수 타입 추론을 사용하던 기존 코드가 깨질 수 있습니다:
+
+```diff
+let selected = 1u8;
+- let tabs = Tabs::new(["A", "B"]).select(selected.into())
++ let tabs = Tabs::new(["A", "B"]).select(selected as usize)
+```
+
+### Terminal: 스크롤 영역 지원 🖥️
+
+기존 `Terminal::insert_before` 구현은 [해당 이슈](https://github.com/ratatui/ratatui/issues/584)에 설명된 바와 같이 뷰포트 깜빡임(flicker)을 유발하는 문제가 있었습니다.
+
+이 문제를 해결하기 위해 `scrolling-regions`라는 새로운 크레이트 피처(feature)를 도입했습니다. 이 피처는 터미널 스크롤 영역을 활용하여 깜빡임 없이 `Terminal::insert_before`를 구현합니다.
+
+**[참고]**
+>
+> 터미널 스크롤 영역(때로는 "스크롤 리전(scroll regions)"이라고도 부름)을 사용하면 터미널의 스크롤 범위를 전체 화면이 아닌 특정 영역으로 지정할 수 있습니다. 기본값이 아닌 스크롤 영역이 설정된 터미널에 스크롤 ANSI 시퀀스가 전송되면, 터미널은 오직 해당 영역 내부에서만 스크롤을 수행합니다.
+>
+> 뷰포트가 전체 화면을 차지할 때, 뷰포트의 최상단 라인(또는 그 이상)만으로 스크롤 영역을 생성한 다음 이를 이용해 출력하고자 하는 라인을 그립니다. 출력이 끝나면 해당 라인을 한 줄 위로 스크롤하여 스크롤백 히스토리로 밀어 넣고, 뷰포트의 최상단 라인을 다시 그립니다.
+>
+> 이를 위해 코드베이스의 모든 백엔드에 구현된 `scroll_region_up`과 `scroll_region_down`이라는 두 가지 새로운 `Backend` 메서드를 추가했습니다.
+>
+
+`Viewport`에 이 기능을 활성화하려면 `Cargo.toml`을 다음과 같이 업데이트하세요:
+
+```toml
+[dependencies]
+ratatui = { version = "0.29", features = ["scrolling-regions"] }
+```
+
+자세한 내용은 [구현 풀 리퀘스트](https://github.com/ratatui/ratatui/pull/1341)를 참조하세요.
+
+### Color: HSLuv 지원 🎨
+
+`palette` 피처를 활성화하면 [HSLuv 색 공간](https://www.hsluv.org/)을 통해 색상을 생성하는 `Hsluv` 구조체를 사용할 수 있습니다:
+
+```rust
+use ratatui::{palette::Hsluv, style::Color};
+
+let color: Color = Color::from_hsluv(Hsluv::new(0.0, 100.0, 0.0));
+assert_eq!(color, Color::Rgb(0, 0, 0));
+```
+
+**[참고]**
+>
+> 또한 `Color::from_hsl` 메서드가 이제 개별 구성 요소 대신 `palette::Hsl` 값을 받도록 변경되었습니다:
+>
+> ```diff
+> - Color::from_hsl(360.0, 100.0, 100.0)
+> + Color::from_hsl(Hsl::new(360.0, 100.0, 100.0))
+> ```
+>
+> 따라서 `Cargo.toml`에서 `palette` 피처를 활성화해야 합니다:
+>
+> ```toml
+> [dependencies]
+> ratatui = { version = "0.29", features = ["palette"] }
+> ```
+>
+
+### Canvas: 그리기 예제 🎨
+
+`Canvas` 예제를 확장하여 그리기(Drawing) 기능을 추가했습니다. 이제 마우스를 사용하여 캔버스 위에 직접 그림을 그릴 수 있습니다:
+
+![캔버스 그리기 데모](https://github.com/user-attachments/assets/cfb2f9f8-773b-4599-9312-29625ff2ca60)
+
+### Ratatui 로고 위젯 🖼️
+
+터미널에 Ratatui 로고를 렌더링할 수 있는 새로운 `RatatuiLogo` 위젯을 추가했습니다.
+
+```rust
+use ratatui::{Frame, widgets::RatatuiLogo};
+
+fn draw(frame: &mut Frame) {
+    frame.render_widget(RatatuiLogo::tiny(), frame.area());  // 2x15 characters
+    frame.render_widget(RatatuiLogo::small(), frame.area()); // 2x27 characters
+}
+```
+
+실행 결과:
+
+```text
+▛▚▗▀▖▜▘▞▚▝▛▐ ▌▌
+▛▚▐▀▌▐ ▛▜ ▌▝▄▘▌
+
+█▀▀▄ ▄▀▀▄▝▜▛▘▄▀▀▄▝▜▛▘█  █ █
+█▀▀▄ █▀▀█ ▐▌ █▀▀█ ▐▌ ▀▄▄▀ █
+```
+
+다음 명령어로 예제를 직접 실행해 볼 수도 있습니다:
+
+```bash
+cargo run --example ratatui-logo
+```
+
+### Line: `From<Cow<str>>` 구현 📜
+
+더 유연한 타입 변환을 지원하기 위해 `Line`에 `From<Cow<str>>`을 구현했습니다.
+
+```rust
+let cow_str: Cow<'static, str> = Cow::Borrowed("hello, world");
+let line = Line::from(cow_str);
+```
+
+이러한 추가 변환으로 인해 모호한 추론 값이 더 이상 컴파일되지 않을 수 있습니다. 그런 경우에는 `Line::from(String::from(...))`을 대신 사용하십시오.
+
+### `Rect::area`가 이제 `u32`를 반환함 📏
+
+더 큰 영역의 계산을 지원하기 위해 `Rect::area()` 함수가 이제 `u16` 대신 `u32`를 반환합니다.
+
+이전에는 `Rect::new()`가 가로세로 비율을 유지하면서 직사각형의 총 영역을 `u16::MAX`로 제한(clamp)했으나, 이제는 너비와 높이를 각각 개별적으로 `u16::MAX` 이내로 제한합니다.
+
+### `block::Title` 사용 중단(Deprecated) ⚠️
+
+제목(Title) 표현 시 `Line`을 사용하는 것을 권장함에 따라 `ratatui::widgets::block::Title`은 사용 중단되었습니다.
+
+이를 통해 불필요한 래핑 계층(string -> Span -> Line -> Title)을 제거할 수 있습니다.
+
+코드를 업데이트하는 방법은 다음과 같습니다:
+
+```rust
+Block::new().title(Title::from("foo"));
+// 다음과 같이 변경할 수 있습니다:
+Block::new().title("foo");
+Block::new().title(Line::from("foo"));
+
+Block::new().title(Title::from("foo").position(Position::TOP));
+// 다음과 같이 변경할 수 있습니다:
+Block::new().title_top("foo");
+Block::new().title_top(Line::from("foo"));
+
+Block::new().title(Title::from("foo").position(Position::BOTTOM));
+// 다음과 같이 변경할 수 있습니다:
+Block::new().title_bottom("foo");
+Block::new().title_bottom(Line::from("foo"));
+```
+
+`Title` 구조체는 향후 Ratatui 릴리스(0.31 예상)에서 완전히 제거될 예정입니다.
+
+자세한 내용은 [이 이슈](https://github.com/ratatui/ratatui/issues/738)를 참조하세요.
+
+### 더 나은 `Debug` 서식 출력 🐞
+
+`Text`, `Line`, `Span`, `Style`의 `Debug` 서식 출력이 더욱 간결하고 읽기 쉽게 개선되었습니다.
+
+예를 들어, 다음과 같은 코드가 있을 때:
+
+```rust
+Text::styled("Hello, world!", Color::Yellow).centered(),
+```
+
+디버그 서식(`{:?}`) 출력은 이제 다음과 같이 나타납니다:
+
+> Text::from(Line::from("Hello, world!")).yellow().centered()
+
+### `Columns` 및 `Rows`를 위한 `DoubleEndedIterator` 지원 🔄
+
+이제 레이아웃의 열(Columns)과 행(Rows)을 역순으로 순회(iteration)할 수 있습니다!
+
+```rust
+let rect = Rect::new(0, 0, 3, 2);
+let mut columns = Columns::new(rect);
+
+assert_eq!(columns.next_back(), Some(Rect::new(2, 0, 1, 2)));
+assert_eq!(columns.next_back(), Some(Rect::new(1, 0, 1, 2)));
+assert_eq!(columns.next_back(), Some(Rect::new(0, 0, 1, 2)));
+assert_eq!(columns.next_back(), None);
+assert_eq!(columns.next(), None);
+```
+
+**[주의]**
+>
+> 또한 `Columns`, `Rows`, `Positions` 반복자(iterator)의 공개(public) 필드는 외부에 공개할 의도가 아니었으며 직접 접근해서는 안 되는 필드였으므로 제거되었습니다.
+>
+
+### `unicode-width` 버전 고정(Pin) 📌
+
+문자 너비를 계산하기 위해 [`unicode-width`](https://crates.io/crates/unicode-width) 크레이트를 사용하고 있습니다. `0.1.14`에서 [논쟁적인 변경](https://github.com/unicode-rs/unicode-width/issues/66)이 발생하여 결과적으로 `0.1.13`이 `0.2.0`으로 재배포되었습니다. 이로 인해 테스트 코드도 실패하게 되었습니다:
+
+```rust
+assert_eq!("👩".width(), 2); // Woman
+assert_eq!("🔬".width(), 2); // Microscope
+assert_eq!("👩‍🔬".width(), 4); // Woman scientist -> should be 4 but it expect 2
+```
+
+라이브러리에 호환성이 깨지는 변경 사항이 발생하더라도 애플리케이션이 영향받지 않도록, 버전을 `0.2.0`으로 고정(pin)하여 이러한 변경 사항을 준수하기로 결정했습니다.
+
+관련 논의는 [#1271](https://github.com/ratatui/ratatui/pull/1271)을 확인하십시오.
+
+### `Cargo.lock` 저장소 커밋 ✔️
+
+다음과 같은 여러 이점 때문에 `Cargo.lock`을 저장소에 추가했습니다:
+
+
+참고 자료:
+
+- https://doc.rust-lang.org/cargo/faq.html#why-have-cargolock-in-version-control
+- https://blog.rust-lang.org/2023/08/29/committing-lockfiles.html
+
+### 기타 변경 사항 💼
+
+- cargo-machete로 감지된 미사용 의존성을 제거했습니다. ([#1362](https://github.com/ratatui/ratatui/pull/1362))
+- 문서 예제에서 프렐류드(prelude) 사용을 제거했습니다. ([#1390](https://github.com/ratatui/ratatui/pull/1390))
+- `Table` 벤치마크를 추가했습니다. ([#1408](https://github.com/ratatui/ratatui/pull/1408))
+- `Rect` 반복자에 대한 size hint를 구현했습니다. ([#1420](https://github.com/ratatui/ratatui/pull/1420))
+- README.md를 업데이트했습니다. ([#1431](https://github.com/ratatui/ratatui/pull/1431) & [#1419](https://github.com/ratatui/ratatui/pull/1419))
+- 뷰포트 크기 조정 및 화면 지우기 문제를 수정했습니다. ([#1353](https://github.com/ratatui/ratatui/pull/1353) & [#1427](https://github.com/ratatui/ratatui/pull/1427))
+
+
+_"음식은 오게 마련이란다, 레미. 요리를 사랑하는 사람에게는 언제나 음식이 찾아오지." – 구스토(Gusteau)_
+
+## Ratatui v0.28 릴리스
+
+<https://github.com/ratatui/ratatui/releases/tag/v0.28.0>
+
+⚠️ 이번 릴리스의 [주요 변경 사항(Breaking Changes)](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)을 확인하십시오.
+
+### Crossterm 0.28.0 ⬆️
+
+Crossterm이 이전 버전(`0.27.0`)과 semver 호환되지 않는 버전인 [0.28.0](https://github.com/crossterm-rs/crossterm/blob/master/CHANGELOG.md#version-028)으로 업데이트되었습니다. Ratatui는 호환되는 버전의 crossterm을 `ratatui::crossterm` 아래에 다시 내보내므로(re-export), 의존성 목록에서 버전 비호환 문제를 방지하는 데 활용할 수 있습니다.
+
+자세한 내용은 [이 이슈](https://github.com/ratatui/ratatui/issues/1298)를 참조하세요.
+
+### Chart: `GraphType::Bar` 추가 📊
+
+데이터셋의 각 포인트마다 막대를 그릴 수 있도록 설계된 `Bar`라는 새로운 `GraphType` 변형(Variant)을 도입했습니다:
+
+```rust
+let chart = Chart::new(vec![Dataset::default()
+    .data(&data)
+    .marker(symbols::Marker::Dot)
+    .graph_type(GraphType::Bar)]);
+```
+
+![Demo](https://vhs.charm.sh/vhs-50v7I5n7lQF7tHCb1VCmFc.gif)
+
+### 비동기 예제 📚
+
+비동기 방식으로 데이터를 가져오는 위젯과 함께 Ratatui를 사용하는 방법을 보여주는 새로운 예제를 추가했습니다.
+
+<img width="1709" alt="352719354-4c70e77d-b24d-4ccf-8af6-1fe1829fb863" src="https://github.com/user-attachments/assets/3150764e-e740-47a2-afd8-2d8d6b810da6">
+
+
+### Barchart: Line 지원 📈
+
+이전에는 `Axis::labels`가 `Vec<Span>`을 인자로 받았습니다. 이를 보다 유연하게 만들기 위해 [`Line`]으로 변환될 수 있는 모든 타입(예: `&str`, `String`, `&Line`, `Span` 등)의 벡터를 허용하도록 변경했습니다. 이에 따라 타입을 추론하는 변환 메서드를 사용하던 기존 코드는 다음과 같이 수정해야 합니다.
+
+```diff
+- Axis::default().labels(vec!["a".into(), "b".into()])
++ Axis::default().labels(["a", "b"])
+```
+
+### Terminal: `try_draw` ✨
+
+`Terminal`에 `try_draw`라는 새로운 메서드를 추가했습니다. 이 메서드는 `Terminal::draw`와 유사하게 동작하지만, 렌더링 콜백 함수나 클로저가 반환값 없음(`()`) 대신 `Result`를 반환할 수 있도록 지원합니다.
+
+덕분에 `?` 연산자를 사용하여 실패할 수 있는 렌더링 메서드를 훨씬 수월하게 처리할 수 있습니다:
+
+```rust
+terminal.try_draw(|frame| {
+    some_method_that_can_fail()?;
+    another_fallible_method()?;
+    Ok(())
+})?;
+```
+
+이 메서드는 성공 시 `CompletedFrame`을 담은 `Result::Ok`를, 실패 시 오류의 원인이 된 `std::io::Error`를 담은 `Result::Err`를 반환합니다.
+
+### Terminal: `terminal` 모듈의 비공개(private) 전환 🔒
+
+이제 terminal 모듈이 비공개(private)로 전환되어 직접 접근할 수 없습니다. 이 모듈 아래에 있던 타입들은 크레이트 루트에서 바로 내보내집니다.
+
+```diff
+- use ratatui::terminal::{CompletedFrame, Frame, Terminal, TerminalOptions, ViewPort};
++ use ratatui::{CompletedFrame, Frame, Terminal, TerminalOptions, ViewPort};
+```
+
+이를 통해 퍼블릭 API를 단순화하여 Rust의 re-export에 익숙하지 않은 사용자에게 편의를 제공하고, 백엔드 코드의 다른 `terminal` 모듈과의 이름 충돌을 방지합니다.
+
+### Backend: `get/set_cursor_position()` 추가 📍
+
+`Backend` 트레이트를 직접 구현하는 경우, 커서의 어떤 속성을 설정하는지 보다 명확하게 드러내는 `get/set_cursor_position` 메서드를 추가하여 구현을 업데이트해야 합니다.
+
+이 새로운 메서드들은 `Position` 또는 `(u16, u16)` 튜플 모두 가능한 `Into<Position>`을 받거나 반환합니다.
+
+```rust
+backend.set_cursor_position(Position { x: 0, y: 20 })?;
+let position = backend.get_cursor_position()?;
+
+terminal.set_cursor_position((0, 20))?;
+let position = terminal.set_cursor_position()?;
+```
+
+기존의 `get/set_cursor` 메서드는 사용 중단(deprecated)되었으며 기본 구현이 제공되므로 직접 구현체에서 제거해도 됩니다.
+
+### 터미널 버퍼 구조 (`Buffer`): `cell`, `cell_mut` 및 인덱스 연산자 지원 🧩
+
+기존 Buffer는 `buf.get(x, y)` 또는 `buf.get_mut(x, y)`로 요소에 접근했습니다. 이제 인덱스 연산자 지원을 추가하고 `buf.cell()` 및 `buf.cell_mut()` 메서드를 도입했습니다.
+
+이 새로운 메서드들은 좌표로 `Into<Position>`을 사용하여 사용하기 편리하며, 패닉을 방지할 수 있도록 `Option<&Cell>`과 `Option<&mut Cell>`을 반환하여 더욱 안전합니다.
+
+```rust
+let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 10));
+
+// 셀 접근
+let cell = buf[(0, 0)];
+let cell = buf[Position::new(0, 0)];
+
+// 심볼 조회
+let symbol = buf.cell((0, 0)).map(|cell| cell.symbol());
+let symbol = buf.cell(Position::new(0, 0)).map(|cell| cell.symbol());
+
+// 심볼 설정
+buf[(0, 0)].set_symbol("🐀");
+buf[Position::new(0, 0)].set_symbol("🐀");
+buf.cell_mut((0, 0)).map(|cell| cell.set_symbol("🐀"));
+buf.cell_mut(Position::new(0, 0)).map(|cell| cell.set_symbol("🐀"));
+```
+
+기존의 `get()`과 `get_mut()` 메서드는 이제 지원 중단(deprecated)으로 표시되었습니다.
+
+### Frame: `size()`를 `area()`로 변경 🔄
+
+단순히 이 이름이 더 정확하기 때문입니다. 🧀
+
+`Frame::size`는 이제 지원 중단되었습니다.
+
+### Text: `Add` 및 `AddAssign` 트레이트 구현 ✏️
+
+이제 타입을 추론하면서 Line, Span, Text 타입을 서로 덧셈 연산으로 결합할 수 있습니다!
+
+```rust
+let line = Span::raw("Red").red() + Span::raw("blue").blue();
+let line = Line::raw("Red").red() + Span::raw("blue").blue();
+let line = Line::raw("Red").red() + Line::raw("Blue").blue();
+let text = Line::raw("Red").red() + Line::raw("Blue").blue();
+let text = Text::raw("Red").red() + Line::raw("Blue").blue();
+
+let mut line = Line::raw("Red").red();
+line += Span::raw("Blue").blue();
+
+let mut text = Text::raw("Red").red();
+text += Line::raw("Blue").blue();
+
+line.extend(vec![Span::raw("1"), Span::raw("2"), Span::raw("3")]);
+```
+
+### Text: 불필요한 라이프타임 제거 🔧
+
+[`ToText`](https://docs.rs/ratatui/latest/ratatui/text/trait.ToText.html) 트레이트에 더 이상 라이프타임 매개변수가 필요하지 않습니다.
+
+이 변경으로 트레이트가 단순해져 구현하기가 훨씬 쉬워졌습니다.
+
+### List/Table: 새로운 스크롤 메서드 🔽
+
+`ListState`와 `TableState` 모두에 지정된 위치 수만큼 항목을 스크롤할 수 있는 새로운 `scroll_down_by(u16)` 및 `scroll_up_by(u16)` 메서드를 구현했습니다.
+
+```rust
+let mut state = ListState::default();
+state.select(Some(2));
+state.scroll_down_by(4);
+assert_eq!(state.selected, Some(6));
+
+let mut state = TableState::default();
+state.select(Some(3));
+state.scroll_up_by(3);
+assert_eq!(state.selected, Some(0));
+```
+
+### Table: 탐색 메서드 🧭
+
+이제 다음 메서드들을 사용하여 `Table` 위젯 내부를 손쉽게 탐색할 수 있습니다!
+
+```rust
+let mut state = TableState::default();
+state.select_first();
+state.select_next();
+state.select_previous();
+state.select_last();
+```
+
+이는 `ListState`에서 제공하는 API와 동일합니다.
+
+### 벤치마크 추적 ⏲️
+
+시간 경과에 따른 벤치마크 추이를 확인하고 성능 저하(회귀)를 조기에 감지하기 위해 [Bencher.dev](https://bencher.dev/)를 사용하기 시작했습니다.
+
+벤치마크 결과는 <https://bencher.dev/console/projects/ratatui>에서 확인할 수 있습니다.
+
+향후 개선 방향에 대한 논의는 [추적 이슈](https://github.com/ratatui/ratatui/issues/1092)를 참조하세요.
+
+### Semver 위반 사항 검사 🚦
+
+CI에서 API의 시맨틱 버저닝(Semver) 위반 여부를 검사하기 위해 [`cargo-semver-checks`](https://github.com/obi1kenobi/cargo-semver-checks)를 시험적으로 도입했습니다!
+
+관련 논의는 [해당 PR](https://github.com/ratatui/ratatui/pull/1166)을 참조하세요.
+
+### 기타 변경 사항 💼
+
+- `Backend::size`에서 `Rect` 대신 `Size`를 반환하도록 변경했습니다. ([#1254](https://github.com/ratatui/ratatui/pull/1254))
+- `Layout` 캐시에서 불필요한 동기화를 제거했습니다. ([#1245](https://github.com/ratatui/ratatui/pull/1245))
+  - `Layout::init_cache`가 더 이상 bool을 반환하지 않으며, `usize` 대신 `NonZeroUsize`를 받습니다.
+- `Line` 생성 시 불필요한 메모리 할당을 제거했습니다. ([#1237](https://github.com/ratatui/ratatui/pull/1237))
+- `List` 및 `Table` 렌더링 시 발생하는 추가 메모리 할당을 방지했습니다. ([#1244](https://github.com/ratatui/ratatui/pull/1244) & [#1242](https://github.com/ratatui/ratatui/pull/1242))
+- `Layout`에 `Size::ZERO` 및 `Position::ORIGIN` 상수를 추가했습니다. ([#1253](https://github.com/ratatui/ratatui/pull/1253))
+- `Margin`, `Position`, `Rect`, `Size`에 serde 지원을 활성화했습니다. ([#1255](https://github.com/ratatui/ratatui/pull/1255))
+- `TestBackend`에서 영역 불일치 문제를 방지했습니다. (serde 표현 방식 변경) ([#1252](https://github.com/ratatui/ratatui/pull/1252))
+- `Chart`에서 모든 축 라벨을 제거할 수 있도록 허용했습니다. ([#1282](https://github.com/ratatui/ratatui/pull/1282))
+- `Line`을 렌더링할 때 첫 번째 라인에만 스타일을 적용하도록 수정했습니다. ([#1247](https://github.com/ratatui/ratatui/pull/1247))
+- 이모지가 정상적으로 렌더링되도록 보장했습니다. ([#1258](https://github.com/ratatui/ratatui/pull/1258))
+- 행동 강령(Code of Conduct)을 추가했습니다. ([#1279](https://github.com/ratatui/ratatui/pull/1279))
+
+
+_"내가 먹는 음식이 곧 나 자신이라면, 난 오직 좋은 음식만을 먹겠어요." – 레미(Remy)_
+
+## Ratatui v0.27 릴리스
+
+<https://github.com/ratatui/ratatui/releases/tag/v0.27.0>
+
+⚠️ 이번 릴리스의 [주요 변경 사항(Breaking Changes)](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)을 확인하십시오.
+
+### LineGauge: 배경 스타일 📊
+
+상태별 전경/배경 스타일을 설정할 수 있는 `filled_style` 및 `unfilled_style` 메서드가 도입됨에 따라 `LineGauge::gauge_style`은 지원 중단되었습니다.
+
+```rust
+let gauge = LineGauge::default()
+    .filled_style(Style::default().fg(Color::Green))
+    .unfilled_style(Style::default().fg(Color::White))
+    .ratio(0.43);
+```
+
+또한 [Line Gauge 예제](https://github.com/ratatui/ratatui/blob/main/examples/line_gauge.rs)를 추가했습니다:
+
+<video controls>
+  <source src="https://github.com/ratatui/ratatui/assets/5149215/5fb2ce65-8607-478f-8be4-092e08612f5b" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+### List: 탐색 메서드 🧭
+
+이제 다음 메서드들을 사용하여 `List` 위젯 내부를 탐색할 수 있습니다!
+
+```rust
+let mut state = ListState::default();
+state.select_first();
+state.select_next();
+state.select_previous();
+state.select_last();
+```
+
+탐색 시 선택된 인덱스가 목록의 범위를 벗어나지 않도록 자동으로 제한(clamp)됩니다.
+
+### Text: Display로부터의 변환 지원 🔄
+
+이제 `Display` 트레이트를 구현하는 모든 타입으로부터 `Text`, `Span`, `Line`으로의 변환을 지원합니다!
+
+```rust
+let text = "line1\nline2".to_text();
+let span = (6.66).to_span();
+let line = 42.to_line();
+```
+
+이는 새로 추가된 `ToText`, `ToSpan`, `ToLine` 트레이트를 통해 가능해졌습니다.
+
+### Palette 색상 🎨
+
+⚠️ 이 기능은 "palette" 피처 플래그 뒤에 숨겨져 있습니다.
+
+이제 Ratatui에서 [palette](https://crates.io/crates/palette) 크레이트의 색상을 직접 사용할 수 있습니다!
+
+```rust
+use palette::{LinSrgb, Srgb};
+use ratatui::style::Color;
+
+let color = Color::from(Srgb::new(1.0f32, 0.0, 0.0));
+let color = Color::from(LinSrgb::new(1.0f32, 0.0, 0.0));
+```
+
+### 새로운 테두리 세트 🖼️
+
+#### `border::EMPTY`
+
+빈 공간 심볼(░)을 사용합니다:
+
+```rust
+let block = Block::bordered().title("Title").border_set(border::EMPTY);
+```
+
+```text
+░░░░░░░░
+░░    ░░
+░░ ░░ ░░
+░░ ░░ ░░
+░░    ░░
+░░░░░░░░
+```
+
+실제로 테두리 선을 그리지 않으면서도 테두리 공간을 할당하고 블록에 테두리 스타일을 적용해야 할 때 유용합니다. 이를 통해 단순히 제목 내용뿐만 아니라 제목 영역 전체나 블록에 스타일을 지정할 수 있습니다.
+
+#### `border::FULL`
+
+채워진 블록 심볼(█)을 사용합니다:
+
+```rust
+let block = Block::bordered().title("Title").border_set(border::FULL);
+```
+
+```text
+████
+█xx█
+█xx█
+████
+```
+
+### 백엔드 재내보내기(Re-export) 📤
+
+`crossterm`, `termion`, `termwiz`에 이제 각각 `ratatui::{crossterm, termion, termwiz}`로 접근할 수 있습니다.
+
+이를 통해 각 백엔드 크레이트를 의존성에 별도로 추가하지 않고도 Ratatui 크레이트 하나만 의존성으로 추가하여 원하는 백엔드를 사용할 수 있습니다.
+
+기존 코드를 업데이트하려면 `crossterm::`을 `ratatui::crossterm::`으로, `termion::`을 `ratatui::termion::`으로, `termwiz::`를 `ratatui::termwiz::`로 일괄 변경하면 됩니다.
+
+`crossterm`의 예시:
+
+```diff
+-use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind};
++use ratatui::crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind};
+```
+
+그런 다음 `Cargo.toml`에서 `crossterm`을 제거할 수 있습니다!
+
+### Prelude 업데이트 📜
+
+[Reddit의 제안](https://www.reddit.com/r/rust/comments/1cle18j/comment/l2uuuh7/)을 바탕으로 `prelude` 모듈을 개선했습니다.
+
+
+다음 항목들이 prelude에서 제거되었습니다:
+
+- `style::Styled` - Stylize 트레이트를 지원하려는 위젯에 유용하지만, 위젯에 두 개의 `style` 메서드와 `set_style` 메서드가 생겨 복잡도를 가중시킵니다.
+- `symbols::Marker` - `Canvas` 위젯에 그릴 때 사용하는 항목이지만, 대부분의 라이브러리 사용자가 일반적으로 사용하는 항목은 아닙니다.
+- `terminal::{CompletedFrame, TerminalOptions, Viewport}` - 터미널과 상호작용하는 코드에서 드물게 사용되며, 애플리케이션 전체에서 보통 한 번만 사용되는 항목들입니다.
+
+다음 항목들이 prelude에 추가되었습니다:
+
+- `layout::{Position, Size}` - 레이아웃 시스템과 상호작용하는 코드에서 사용되는 항목들입니다. 최근 몇 번의 릴리스에 걸쳐 추가된 최신 항목으로, 더 적극적으로 활용하는 것이 권장됩니다.
+
+### Tracing 예제 🔍
+
+TUI 앱을 디버깅하는 방법이 궁금하신가요? `println`을 시도했다가 제대로 동작하지 않아 당황하셨나요? 해결책을 준비했습니다!
+
+파일로 로그를 남기는 방법을 보여주는 예제를 추가했습니다:
+
+![tracing example](https://vhs.charm.sh/vhs-21jgJCedh2YnFDONw0JW7l.gif)
+
+- 소스 코드: <https://github.com/ratatui/ratatui/blob/main/examples/tracing.rs>
+- Ratatui 포럼의 관련 논의: <https://forum.ratatui.rs/t/how-do-you-println-debug-your-tui-programs/66>
+
+### 하이퍼링크 예제 🔗
+
+터미널에서 하이퍼링크를 사용하는 개념 증명(PoC) 예제를 추가했습니다.
+
+![Demo](https://vhs.charm.sh/vhs-2c5cvJzN7KTKR7U3Jbk71J.gif)
+
+
+### Cell: 새로운 메서드 🔧
+
+이제 다음과 같이 빈 `Cell`을 생성할 수 있습니다:
+
+```rust
+let mut cell = Cell::EMPTY;
+assert_eq!(cell.symbol(), " ");
+```
+
+또한 다음과 같이 생성을 단순화할 수 있는 상수형 `Cell::new` 메서드를 추가했습니다:
+
+```diff
+-let mut cell = Cell::default();
+-cell.set_symbol("a");
++let cell = Cell::new("a");
+```
+
+### `Stylize::bg()`의 제네릭화 🔄
+
+이전에는 `Stylize::bg()`가 `Color`만 허용했으나 이제 `Into<Color>`를 허용합니다. 이를 통해 호출하는 범위에서 더 유연한 타입을 전달할 수 있게 되었지만, 호출 스코프의 일부 타입 추론이 깨질 수 있습니다.
+
+```rust
+let srgb_color: Srgb<u8> = Srgb::new(255, 0, 0);
+foo.bg(srgb_color);
+```
+
+### 백엔드 Writer 메서드 🖋️
+
+`crossterm` 및 `termion` 백엔드에 내부 writer에 접근할 수 있는 `writer()` 및 `writer_mut()` 메서드가 추가되었습니다.
+
+지금까지 무엇이 출력되었는지 확인하는 등의 용도에 유용합니다.
+
+```rust
+let terminal = Terminal::new(CrosstermBackend::new(Vec::<u8>::new()));
+let ui = |frame| { ... };
+
+terminal.draw(ui);
+
+let crossterm_backend = terminal.backend();
+let buffer = crossterm_backend.writer();
+```
+
+### 누락된 VHS 녹화본 추가 📼
+
+일부 예제에서 누락되었던 데모 녹화본을 추가했습니다!
+
+[Constraint 탐색기 예제](https://github.com/ratatui/ratatui/blob/main/examples/constraint-explorer.rs):
+
+![constraint-explorer](https://github.com/ratatui/ratatui/assets/381361/9933df57-3afc-4d5b-88bd-15909f6dcdaf)
+
+[최소 예제](https://github.com/ratatui/ratatui/blob/main/examples/minimal.rs):
+
+![minimal](https://github.com/ratatui/ratatui/assets/381361/d39b518e-906b-4725-8cae-6fbad17f3a90)
+
+### List: 지원 중단된 `start_corner()` 제거 🚫
+
+`List::start_corner`는 v0.25에서 지원 중단되었습니다.
+
+대신 `List::direction`과 `ListDirection`을 사용하십시오:
+
+```diff
+- list.start_corner(Corner::TopLeft);
+- list.start_corner(Corner::TopRight);
+// 이것은 오류가 아닙니다. 이전에는 BottomRight가 위에서 아래로 렌더링되었습니다.
+- list.start_corner(Corner::BottomRight);
+// 모두 다음과 같이 변경됩니다:
++ list.direction(ListDirection::TopToBottom);
+```
+
+```diff
+- list.start_corner(Corner::BottomLeft);
+// 다음과 같이 변경됩니다:
++ list.direction(ListDirection::BottomToTop);
+```
+
+`layout::Corner` 역시 완전히 제거되었습니다.
+
+### Padding: `zero()` 지원 중단 🚫
+
+이제 상수로 제공됩니다!
+
+```diff
+-Padding::zero()
++Padding::ZERO
+```
+
+### 터미널 버퍼 구조 (`Buffer`): 성능 개선 ⚡️
+
+`Buffer::filled`가 이제 참조 대신 셀 값을 소유권 이동(move)으로 받습니다:
+
+```diff
+-Buffer::filled(area, &Cell::new("X"));
++Buffer::filled(area, Cell::new("X"));
+```
+
+### Rect: 성능 개선 ⚡️
+
+`Margin`을 이제 참조 없이 직접 전달해야 합니다:
+
+```diff
+-let area = area.inner(&Margin {
++let area = area.inner(Margin {
+     vertical: 0,
+     horizontal: 2,
+ });
+```
+
+### 기타 변경 사항 💼
+
+- `Position` 및 `Size`에 `Display`를 구현했습니다. ([#1162](https://github.com/ratatui/ratatui/pull/1162))
+- 문자열을 `Line`으로 변환할 때 줄바꿈 문자를 분리하도록 개선했습니다. ([#1191](https://github.com/ratatui/ratatui/pull/1191))
+  - `Line::from("a\nb")`가 이제 하나의 `Span` 대신 두 개의 `Span`을 가진 `Line`을 반환합니다.
+- 제로 너비 문자(Zero-width character)가 올바르게 렌더링되도록 보장했습니다. ([#1165](https://github.com/ratatui/ratatui/pull/1165))
+- &str 및 String을 렌더링할 때 영역 너비를 준수하도록 수정했습니다. ([#1177](https://github.com/ratatui/ratatui/pull/1177))
+- 벤치마크 일관성을 향상했습니다. ([#1126](https://github.com/ratatui/ratatui/pull/1126))
+
+
+_"믿을 수가 없어! 진짜 미식 레스토랑 주방을 내 눈으로 직접 보다니!" – 레미(Remy)_
+
+## Ratatui v0.26 릴리스
+
+<https://github.com/ratatui/ratatui/releases/tag/v0.26.0>
+
+⚠️ 이번 릴리스의 [주요 변경 사항(Breaking Changes)](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)을 확인하십시오.
+
+### FOSDEM 발표 📢
+
+이번 릴리스가 게시되는 시점에 핵심 메인테이너 중 한 명인 [Orhun Parmaksız](https://github.com/orhun) 님이 [FOSDEM](https://fosdem.org/2024/)에서 Ratatui 소개 발표를 진행할 예정입니다! 발표는 녹화 및 라이브 스트리밍으로도 중계됩니다.
+
+자세한 행사 정보는 [여기](https://fosdem.org/2024/schedule/event/fosdem-2024-1934-introducing-ratatui-a-rust-library-to-cook-up-terminal-user-interfaces)에서 확인하실 수 있습니다.
+
+현장에 계신다면 잊지 말고 Ratatui 스티커를 꼭 받아 가세요!
+
+발표 녹화본은 [여기](https://www.youtube.com/watch?v=NU0q6NOLJ20)에서 시청할 수 있습니다.
+
+### 데모: 파괴 모드(Destroy Mode) 💥
+
+파괴 모드가 탑재된 새로운 데모가 추가되었습니다! (Ratatui의 1,000번째 커밋을 기념하여 제작되었습니다.)
+
+![Destroy Demo2](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/demo2-destroy.gif)
+
+실행 방법:
+
+```bash
+cargo run --example demo2 --features="crossterm widget-calendar"
+```
+
+`d` 키를 눌러 파괴 모드를 활성화하고 마음껏 즐겨보세요!
+
+### 참조 위젯(Ref Widget) 구현 🧩
+
+이제 많은 위젯을 상태 변경 없이 렌더링할 수 있습니다.
+
+위젯 참조에 `WidgetRef` 트레이트를 구현하고 불변(immutable) 방식으로 구현을 변경했습니다. 이를 통해 `Frame::render_widget()`에 위젯의 참조를 전달하여 위젯을 소모(consume)하지 않고도 렌더링할 수 있습니다. 또한 `Box`로 감싼 위젯(Boxed widget)도 렌더링할 수 있게 되었습니다.
+
+참고: 이 트레이트는 `unstable-widget-ref` 피처 플래그 뒤에 숨겨져 있습니다. 향후 아래 코드가 `WidgetRef` 대신 단순히 `Widget`을 직접 사용할 수 있도록 하는 방안도 논의 중이므로 접근 방식이 변경될 수 있습니다.
+
+```rust
+// 구조체 내부에 보관될 수 있습니다
+let paragraph = Paragraph::new("Hello world!");
+
+let [left, right] = area.split(&Layout::horizontal([20, 20]));
+frame.render_widget(&paragraph, left);
+frame.render_widget(&paragraph, right); // 위젯을 재사용할 수 있습니다
+
+let widgets: Vec<Box<dyn WidgetRef>> = vec![Box::new(Line::raw("hello"), Span::raw("world"))];
+for widget in widgets {
+    widget.render_ref(area, &mut buf);
+}
+```
+
+### 레이아웃: `flex` ✨
+
+이제 `Layout`에서 요소 사이의 간격을 조절하는 새로운 방식인 Flex를 지원합니다! CSS의 [flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) 개념을 느슨하게 차용한 `Flex` 열거형을 새로 추가했습니다:
+
+- `Flex::Start` (새로운 기본값)
+- `Flex::Center`
+- `Flex::End`
+- `Flex::SpaceAround`
+- `Flex::SpaceBetween`
+- `Flex::Legacy` (이전 기본값)
+
+![제약 조건 탐색기](images/constraint-explorer.gif)
+
+기본값을 `Flex::Start`로 변경한 것 외에도 제약 조건(constraint)에 몇 가지 변경을 가했습니다.
+
+1. `Min(v)`는 이제 모든 `Flex` 모드에서 축소되는 대신 초과 공간을 할당받아 커집니다(이전 동작을 유지하는 `Flex::Legacy` 제외).
+2. 초과 공간을 할당받아 확장되며, `Min(v)`와 동등한 비율로 커지는 새로운 제약 조건 변형인 `Fill(1)`을 추가했습니다.
+
+이는 제약 조건 동작에 대한 호환성 변경(breaking change)이지만, 특히 `Min()`이 제약 조건 중 하나로 쓰인 경우 대다수 사용자는 새로운 `Flex::Start`에서도 이전과 동일한 레이아웃 결과를 얻게 됩니다. 만약 이전의 동작을 원한다면 `Flex::Legacy`를 지정할 수 있습니다:
+
+```rust
+Layout::vertical([Length(25), Length(25)]).flex(Flex::Legacy)
+```
+
+또한 불안정(unstable) 기능이었던 `SegmentSize`는 제거되었습니다.
+
+이 기능의 도입 배경과 자세한 정보는 [풀 리퀘스트](https://github.com/ratatui/ratatui/issues/881)를 확인해 보세요.
+
+다양한 `Flex` 모드에서 제약 조건이 어떻게 동작하는지 직접 비교해 볼 수 있는 TUI인 constraint-explorer도 제작했습니다. `constraint-explorer` 데모 영상은 [풀 리퀘스트](https://github.com/ratatui/ratatui/pull/893)에서 확인하실 수 있습니다.
+
+### 컬러 팔레트 🎨
+
+바로 사용할 수 있는 두 가지 신규 컬러 팔레트인 Material과 Tailwind가 추가되었습니다.
+
+[`ratatui::style::palette::material`](https://docs.rs/ratatui/0.26.0/ratatui/style/palette/material/index.html) 모듈에는 Google 2014 머티리얼 디자인(Material Design) 팔레트가 포함되어 있습니다.
+
+```rust
+use ratatui::style::palette::material::BLUE_GRAY;
+Line::styled("Hello", BLUE_GRAY.c500);
+```
+
+[`ratatui::style::palette::tailwind`](https://docs.rs/ratatui/0.26.0/ratatui/style/palette/tailwind/index.html) 모듈에는 기본 Tailwind 컬러 팔레트가 포함되어 있습니다. Tailwind 색상 팔레트와 일치하는 색상으로 컴포넌트를 스타일링할 때 유용합니다.
+
+```rust
+use ratatui::style::palette::tailwind::SLATE;
+Line::styled("Hello", SLATE.c500);
+```
+
+자세한 내용은 <https://m2.material.io/design/color/the-color-system.html#tools-for-picking-colors> 및 <https://tailwindcss.com/docs/customizing-colors>를 참조하세요.
+
+### 정렬 편의 함수 🏗️
+
+`Line`, `Paragraph`, `Text`에 다음과 같은 정렬 편의 함수를 추가했습니다:
+
+- `Line::from("align on left").left_aligned();`
+- `Line::from("centered!").centered();`
+- `Line::from("align on right").right_aligned();`
+
+`Paragraph::new("Hello, world!").centered()`처럼 `Paragraph` 및 `Text`에도 동일하게 적용할 수 있습니다.
+
+반면 `Span`에는 다음과 같은 새로운 메서드가 추가되었습니다:
+
+```rust
+let span = Span::styled("Test Content", Style::new().green().italic());
+
+// span을 좌측 정렬된 line으로 변환
+let line = span.to_left_aligned_line();
+
+// span을 우측 정렬된 line으로 변환
+let line = span.to_right_aligned_line();
+
+// span을 중앙 정렬된 line으로 변환
+let line = span.to_center_aligned_line();
+```
+
+### 패딩: 새로운 생성자 🏗️
+
+`Padding`에 새로운 생성자 메서드가 추가되었습니다:
+
+- `Padding::proportional(4);`: 가로와 세로 여백이 시각적으로 균등하게 보이도록 설정
+- `Padding::symmetric(5, 6);`: 좌우 대칭 여백 및 상하 대칭 여백 정의
+- `Padding::left(3);`: 왼쪽 여백 정의
+- `Padding::right(3);`: 오른쪽 여백 정의
+- `Padding::top(3);`: 위쪽 여백 정의
+- `Padding::bottom(3);`: 아래쪽 여백 정의
+
+- `Padding::top(3);`: 위쪽 여백 정의
+### Block: `bordered` 🧱
+
+테두리 없는 블록을 생성한 뒤 `Borders::ALL`을 명시해야 하는 번거로움을 줄이기 위해, `Block`에 `bordered`라는 새로운 생성자 메서드를 추가했습니다.
+
+이제 코드를 다음과 같이 간결하게 작성할 수 있습니다:
+
+```diff
+- Block::default().borders(Borders::ALL);
++ Block::bordered();
+```
+
+### Color: 새로운 생성자 🏗️
+
+이제 `u32` 값으로부터 `Color`를 생성할 수 있습니다. 포맷은 `0x00RRGGBB`입니다:
+
+```rust
+let white = Color::from_u32(0x00FFFFFF);
+let black = Color::from_u32(0x00000000);
+```
+
+또한 `Color::Rgb` 값을 생성하는 `from_hsl` 메서드도 추가되었습니다.
+
+```rust
+let color: Color = Color::from_hsl(360.0, 100.0, 100.0);
+assert_eq!(color, Color::Rgb(255, 255, 255));
+
+let color: Color = Color::from_hsl(0.0, 0.0, 0.0);
+assert_eq!(color, Color::Rgb(0, 0, 0));
+```
+
+
+> HSL은 색상(Hue, 0~360도), 채도(Saturation, 0
+### 레이아웃: 캐시 크기 증가 📈
+
+레이아웃의 기본 캐시 크기를 16에서 500으로 늘렸습니다.
+
+
+더 큰 캐시가 필요한 경우 `Layout::init_cache()`를 통해 캐시 크기를 직접 설정할 수 있습니다.
+
+관련 논의는 [이 이슈](https://github.com/ratatui/ratatui/issues/820)에서 확인하세요.
+
+### 레이아웃: 가로 및 세로 생성자 🏗️
+
+이제 다음과 같은 생성자를 사용하여 기본값을 가진 수직 또는 수평 레이아웃을 간편하게 생성할 수 있습니다:
+
+```rust
+let layout = Layout::vertical([Constraint::Length(10), Constraint::Min(5)]);
+let layout = Layout::horizontal([Constraint::Length(10), Constraint::Min(5)]);
+```
+
+### 레이아웃: 제약 조건 수용 확장 📐
+
+레이아웃 생성자는 이제 단순 `AsRef<Constraint>`뿐만 아니라 `Into<Constraint>`를 구현하는 모든 타입을 수용합니다. 레이아웃에 고정 크기를 지정하고 싶지만 `Constraint::Length`를 일일이 직접 생성하고 싶지 않을 때 매우 유용합니다.
+
+```rust
+Layout::new(Direction::Vertical, [1, 2, 3]);
+Layout::horizontal([1, 2, 3]);
+Layout::vertical([1, 2, 3]);
+Layout::default().constraints([1, 2, 3]);
+```
+
+### 레이아웃: `spacing` 📏
+
+이제 레이아웃 요소 사이에 간격(spacing)을 추가할 수 있습니다.
+
+```rust
+let layout = Layout::horizontal([Length(20), Length(20), Length(20)]).spacing(2);
+```
+
+### Rect: `contains` 🔲
+
+히트 테스트(예: 사용자가 특정 영역을 클릭했는지 여부)를 수행하고자 할 때 유용한 새로운 메서드입니다.
+
+```rust
+Rect::new(1, 2, 3, 4).contains(Position { x: 1, y: 2 }) // true
+```
+
+또한 x와 y 좌표(열과 행)를 저장하기 위한 `Position` 구조체도 추가되었습니다.
+
+### Rect: `clamp` 🦞
+
+직사각형 영역을 동적으로 이동하면서도 특정 영역 내에만 머물도록 제한하고 싶을 때 매우 유용한 메서드입니다.
+
+예를 들어, 터미널 창 바깥으로 벗어나지 않도록 제한된 드래그 가능한 창을 구현할 때 활용할 수 있습니다.
+
+```rust
+let window_area = Rect::new(state.x, state.y, 20, 20).clamp(area);
+state.x = rect.x;
+state.y = rect.y;
+```
+
+### 레이아웃: `areas` 및 `spacers` 메서드 🍌
+
+이제 `Rect`를 여러 서브 `Rect`로 분할하는 작업을 훨씬 더 간결하게 작성할 수 있습니다:
+
+```rust
+use Constraint::*;
+let layout = Layout::vertical([Length(1), Min(0)]);
+let [top, main] = layout.areas();
+let [above, inbetween, below] = layout.spacers();
+```
+
+### Rect: 행/열 반복자(Iterators) 🔲
+
+Rect의 행(row)과 열(column)을 순회할 수 있어 각 셀을 루프로 처리하기가 훨씬 간편해졌습니다.
+
+```rust
+let area = Rect::new(0, 0, 3, 2);
+let rows: Vec<Rect> = area.rows().collect();
+let columns: Vec<Rect> = area.columns().collect();
+```
+
+### Table: 제약 조건 수용 확장 📊
+
+테이블 생성자 역시 이제 단순 `AsRef<Constraint>`뿐 아니라 `Into<Constraint>`를 구현하는 모든 타입을 허용합니다. 테이블 열의 고정 크기를 지정할 때 `Constraint::Length`를 명시적으로 생성하지 않아도 되므로 편리합니다.
+
+```rust
+Table::new(rows, [1, 2, 3])
+Table::default().widths([1, 2, 3])
+```
+
+### Table: 반복자(Iterator) 수용 📊
+
+이전에는 `Table::new()`가 `IntoIterator<Item=Row<'a>>`를 인자로 받았습니다. 이제 `IntoIterator<Item: Into<Row<'a>>>`로 변경되었습니다. 호출 측에서 더 유연한 타입을 전달할 수 있게 되었지만, 빈 컨테이너의 경우 호출 범위에서 타입 추론이 실패할 수도 있습니다.
+
+```diff
+- let table = Table::new(vec![], widths);
+// 다음과 같이 변경
++ let table = Table::default().widths(widths);
+```
+
+이 변경 덕분에 원소가 `Row`로 변환 가능한 모든 이터레이터를 `Table`로 collect할 수 있게 되었습니다.
+
+### Table: 텍스트 하이라이트 심볼 지원 📊
+
+이제 테이블 항목을 강조 표시할 때 여러 줄로 구성된 기호(multi-line symbol)를 사용할 수 있습니다.
+
+```rust
+let table = Table::new(rows, widths)
+  .highlight_symbol(Text::from(vec![
+      "".into(),
+      " █ ".into(),
+      " █ ".into(),
+      "".into(),
+  ]));
+```
+
+<details>
+<summary>데모 보기</summary>
+
+![Made with VHS](https://vhs.charm.sh/vhs-6z75EkofPu13czwIq1ZhYw.gif)
+
+</details>
+
+### Table: `footer` 📊
+
+`Table`에 하단에 표시할 행들을 설정하는 `footer` 메서드가 추가되었습니다.
+
+```rust
+let footer = Row::new(vec![
+    Cell::from("Footer Cell 1"),
+    Cell::from("Footer Cell 2"),
+]);
+let table = Table::default().footer(footer);
+```
+
+이와 더불어 `Row`에는 새로운 `top_margin` 메서드가 추가되었습니다:
+
+```rust
+let row = Row::default().top_margin(1);
+```
+
+### 위젯 트레이트 구현 🧩
+
+`Line`과 `Span`이 이제 `Widget`을 구현하므로, 다른 위젯의 자식 요소로 직접 사용할 수 있습니다.
+
+또한 `buffer.set_line()`을 호출하는 대신 `Line::render()`를 호출하여 렌더링할 수도 있습니다.
+
+```rust
+frame.render_widget(Line::raw("Hello, world!"), area);
+// 또는
+Line::raw("Hello, world!").render(frame, area);
+```
+
+`Span`도 마찬가지로 `buffer.set_span()` 대신 `Span::render()`를 사용하여 렌더링할 수 있습니다.
+
+### Line: `styled` 🎨
+
+이전에는 `Line`의 스타일이 해당 라인을 구성하는 `Span`들에 분산되어 저장되었습니다. 이제 `Line` 자체에 `style` 필드가 추가되었으며, `Line::styled` 메서드를 통해 지정할 수 있습니다.
+
+```rust
+let style = Style::new().yellow();
+let content = "Hello, world!";
+let line = Line::styled(content, style);
+```
+
+생성자 대신 구조체 초기화 구문으로 `Line`을 생성하는 기존 코드는 새 필드 추가로 인해 컴파일 에러가 발생할 수 있습니다. 이는 필드 목록 끝에 `..Default::default()`를 추가하거나 생성자 메서드(`Line::styled()`, `Line::raw()`) 또는 변환 메서드(`Line::from()`)를 사용하도록 변경하면 쉽게 해결됩니다.
+
+```diff
+  let line = Line {
+      spans: vec!["".into()],
+      alignment: Alignment::Left,
++     ..Default::default()
+  };
+```
+
+### Style: Into 지원 🎨
+
+스타일 관련 모든 메서드가 이제 `Style` 대신 `S: Into<Style>`을 받습니다. `Color`와 `Modifier`가 `Into<Style>`을 구현하므로 훨씬 더 인체공학적으로 사용할 수 있습니다. 예:
+
+```rust
+Line::styled("hello", Style::new().red());
+Line::styled("world", Style::new().bold());
+
+// 이제 다음과 같이 간소화할 수 있습니다:
+
+Line::styled("hello", Color::Red);
+Line::styled("world", Modifier::BOLD);
+```
+
+즉, `Into<Style>`을 구현하는 모호한 타입을 넘기고 있던 기존 코드에서는 중복된 `.into()` 호출을 제거해야 합니다.
+
+### Tabs: `Line` 이터레이터 수용 📑
+
+이전의 `Tabs::new`는 `Vec`을 요구했으나, 이제 아이템 타입이 `Into<Line>`을 구현하는 모든 `IntoIterator` 객체를 수용할 수 있습니다.
+
+이터레이터로부터 수집(collect)된 인자를 받는 `Tabs::new()` 호출은 더 이상 컴파일되지 않습니다.
+
+예를 들어, `Tabs::new(["a","b"].into_iter().collect())`는 `.collect()`의 반환 타입을 `Vec<_>`로 더 이상 추론할 수 없으므로 컴파일되지 않습니다.
+
+```diff
+- let table = Tabs::new((0..3).map(|i| format!("{i}")).collect());
+// 다음과 같이 변경
++ let table = Tabs::new((0..3).map(|i| format!("{i}")));
+```
+
+### 새로운 테두리 세트 🔲
+
+더 조밀하고 컴팩트한 테두리를 구현할 수 있는 [`McGugan`](https://www.willmcgugan.com/blog/tech/post/ceo-just-wants-to-draw-boxes/) 테두리 세트를 추가했습니다.
+
+McGugan 박스 테크닉 기반의 와이드(Wide) 테두리 세트:
+
+```text
+▁▁▁▁▁▁▁
+▏xxxxx▕
+▏xxxxx▕
+▔▔▔▔▔▔▔
+```
+
+McGugan 박스 테크닉 기반의 톨(Tall) 테두리 세트:
+
+```text
+▕▔▔▏
+▕xx▏
+▕xx▏
+▕▁▁▏
+```
+
+### Terminal: 프레임 카운트 🔢
+
+이제 현재 프레임 카운트를 조회할 수 있습니다!
+
+```rust
+let mut frame = terminal.get_frame();
+let current_count = frame.count();
+println!("Current frame count: {}", current_count);
+```
+
+
+> 이 프레임 카운트는 화면 상태가 시간에 따라 변화하는 동적 콘텐츠나
+### 터미널 버퍼 구조 (`Buffer`): SSO 🐜
+
+이제 `buffer::Cell`의 텍스트 버퍼에 SSO(Small String Optimization, 단문자열 최적화) 기법을 적용합니다. 즉, `Cell::symbol` 필드를 저장하는 데 `String` 대신 `CompactString`을 사용합니다. 이를 통해 런타임 메모리 할당 크기를 크게 절감할 수 있습니다.
+
+관련 논의는 [여기](https://github.com/ratatui/ratatui/issues/601)를 참조하세요.
+
+### 기타 변경 사항 💼
+
+- `Constraint::Proportional`을 `Constraint::Fill`로 이름 변경 ([#880](https://github.com/ratatui/ratatui/issues/880))
+- Rect -> Size 변환 메서드 추가 ([#789](https://github.com/ratatui/ratatui/issues/789))
+- `Text`, `Line`, `Span`에 대해 `Display` 구현 ([#826](https://github.com/ratatui/ratatui/issues/826))
+- `serde` 피처를 통한 TableState, ListState, ScrollbarState의 직렬화/역직렬화 지원
+- Row에 대해 FromIterator 구현 ([#755](https://github.com/ratatui/ratatui/issues/755))
+- termwiz 스타일에 대한 `From` 구현 추가 ([#726](https://github.com/ratatui/ratatui/issues/726))
+- `Text`에 스타일 및 정렬 추가 ([#807](https://github.com/ratatui/ratatui/issues/807))
+- `ListItem` 이터레이터를 `List`로 collect 지원 ([#775](https://github.com/ratatui/ratatui/issues/775))
+- 사용 중단(deprecated)된 `Block::title_on_bottom` 제거 ([#757](https://github.com/ratatui/ratatui/issues/757))
+- `patch_style` 및 `reset_style`을 메서드 체이닝 가능하도록 개선 ([#754](https://github.com/ratatui/ratatui/issues/754))
+
+## Ratatui v0.25 릴리스
+
+<https://github.com/ratatui/ratatui/releases/tag/v0.25.0>
+
+**[경고]**
+>
+> 이번 릴리스의 [주요 변경 사항(Breaking Changes)](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)을 반드시 확인하세요.
+>
+
+### Ratatui 공식 웹사이트 📚
+
+[Astro](https://astro.build/) 프레임워크를 사용하여 공식 웹사이트([ratatui.rs](https://ratatui.rs))를 전면 개편하고 문서와 튜토리얼을 업데이트했습니다.
+
+![image](https://github.com/ratatui/ratatui-website/assets/24392180/bdff62e6-89d8-4d4e-9e25-d0652edffde4)
+
+다음 섹션들을 둘러보시기를 추천합니다:
+
+- [튜토리얼 (Tutorials)](https://ratatui.rs/tutorials/)
+- [핵심 개념 (Concepts)](https://ratatui.rs/concepts/)
+- [하우투 가이드 (How-to)](https://ratatui.rs/recipes/)
+- [앱/위젯 쇼케이스 (Apps/Widgets Showcase)](https://ratatui.rs/showcase/)
+
+웹사이트 소스 코드는 <https://github.com/ratatui/ratatui-website>에서 공개되어 있습니다.
+
+웹사이트 개선에 기여하고 싶다면 [Good First Issues](https://github.com/ratatui/ratatui-website/issues)를 확인해 보세요!
+
+### Awesome Ratatui 🦀
+
+`ratatui`로 제작된 훌륭한 애플리케이션과 라이브러리를 모아 큐레이션한 어썸 리스트(Awesome list)를 개설했습니다!
+
+확인하기: <https://github.com/ratatui/awesome-ratatui>
+
+Ratatui를 기반으로 제작했거나 관련 생태계 도구를 만드셨다면, 언제든지 [목록에 추가](https://github.com/ratatui/awesome-ratatui/blob/main/contributing.md)해 주세요!
+
+### Ratatui 템플릿 프로젝트 📝
+
+사용 가능한 `ratatui` 템플릿들을 하나의 저장소로 모았습니다:
+<https://github.com/ratatui/templates>
+
+현재 다음 두 가지 템플릿이 제공됩니다:
+
+- Simple: 간단한 `ratatui` 애플리케이션을 빠르게 부트스트래핑하기 위한 템플릿입니다.
+- Async: 비동기 `ratatui` 애플리케이션 구축을 위해 `tokio` 및 `tracing`과 같은 크레이트를 사용하는 고급 템플릿입니다.
+
+이 템플릿들은 [`cargo-generate`](https://github.com/cargo-generate/cargo-generate)를 사용하여 다음과 같이 실행할 수 있습니다:
+
+```bash
+cargo generate ratatui/ratatui-template
+```
+
+해당 저장소는 현재도 보완 작업 중이므로 자유롭게 둘러보시고 피드백을 남겨주세요. 또 다른 유용한 템플릿이 있어 기여하고 싶으시다면 언제든 환영합니다.
+
+### 신규 및 업데이트된 예제 🆕
+
+반쪽 블록(half blocks) 문자를 활용하여 대형 텍스트를 렌더링하는 방법을 보여주는 신규 예제([`ratatui-logo`](https://github.com/ratatui/ratatui/blob/main/examples/ratatui-logo.rs))를 추가했습니다.
+
+![ratatui-logo](https://raw.githubusercontent.com/ratatui/ratatui/images/examples/ratatui-logo.gif)
+
+또한 애니메이션 효과와 FPS 카운터를 추가하여 [`colors_rgb`](https://github.com/ratatui/ratatui/blob/main/examples/colors_rgb.rs) 예제를 업데이트했습니다.
+
+<video width="80%" controls>
+  <source src="https://github.com/ratatui/ratatui/raw/images/examples/colors_rgb.mov" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+### List: 생성 방식 개선 ✨
+
+`List::new`가 이제 `IntoIterator<Item = Into<ListItem>>`을 인자로 받으므로 다음과 같이 간편하게 `List`를 구축할 수 있습니다:
+
+```rust
+List::new(["Item 1", "Item 2"])
+```
+
+그러나 이 변경으로 인해 요소 타입을 명확히 알 수 없는 `IntoIterator`(예: 빈 벡터)의 경우 컴파일 에러가 발생합니다:
+
+```rust
+let list = List::new(vec![]);
+
+// 대신 다음과 같이 작성해야 합니다:
+let list = List::default();
+```
+
+### List: 라인 정렬 지원 📏
+
+이제 `List` 위젯이 `Line`의 정렬 속성을 존중하여 기대한 대로 렌더링합니다.
+
+예를 들어:
+
+```rust
+let items = [
+    Line::from("Left").alignment(Alignment::Left),
+    Line::from("Center").alignment(Alignment::Center),
+    Line::from("Right").alignment(Alignment::Right),
+]
+```
+
+위 코드는 다음과 같은 리스트로 렌더링됩니다:
+
+```text
+Left
+  Center
+     Right
+```
+
+### List: `start_corner` -> `direction`
+
+기존의 `start_corner`라는 명칭은 메서드의 본래 의도를 명확하게 전달하지 못했습니다.
+
+이에 따라 새로운 메서드 `List::direction`과 신규 열거형 `ListDirection`이 추가되었습니다.
+
+기존 `List::start_corner`는 사용 중단(deprecated)되었습니다.
+
+### 레이아웃: 생성 방식 개선 ✨
+
+빌더 패턴을 통해 설정되던 가장 일반적인 매개변수인 방향(direction)과 제약 조건 목록을 인자로 받아 레이아웃을 생성하는 편의 함수를 추가했습니다.
+
+```rust
+let layout = Layout::new(Direction::Horizontal, [
+  Constraint::Percentage(50),
+]);
+```
+
+제약 조건은 제약 조건을 요소로 갖는 모든 이터레이터 형태로 전달할 수 있습니다.
+
+### 레이아웃: Fill(채우기) 구성 허용 🖌️
+
+일반적으로 레이아웃의 `split()`을 호출하면 남은 영역을 균등하게 채우게 됩니다.
+
+이번 기능을 통해 호출자가 초과 공간을 `Rect`들에 분배하는 방식을 직접 구성할 수 있도록 지원합니다. 특정 `Rect`에 고정 크기를 부여하고 나머지 `Rect`들이 남은 공간을 차지하도록 유연하게 배치하고 싶을 때 유용합니다.
+
+이 기능을 사용하려면 `Cargo.toml`에 `unstable` 또는 `unstable-segment-size` 피처 플래그를 추가해야 합니다. 타입 명칭을 아직 조율 중이기 때문입니다.
+
+기본 동작은 마지막 세그먼트에 남은 공간을 모두 몰아주는 `SegmentSize::LastTakesRemainder`입니다.
+
+```rust
+Layout::new(
+    Direction::Horizontal,
+    [Constraint::Percentage(50), Constraint::Percentage(25)],
+)
+.split(frame.size());
+```
+
+![SegmentSize::LastTakesRemainder](https://github.com/ratatui/ratatui-website/assets/36198422/ef0f8c1c-c931-4ed9-b5a2-2ce6333285af)
+
+`SegmentSize::None`을 지정하면 이러한 여백 할당 동작을 비활성화합니다.
+
+```rust
+Layout::new(
+    Direction::Horizontal,
+    [Constraint::Percentage(50), Constraint::Percentage(25)],
+)
+.segment_size(layout::SegmentSize::None)
+.split(frame.size());
+```
+
+![SegmentSize::None](https://github.com/ratatui/ratatui-website/assets/36198422/90b15c04-8a50-4f6e-98af-58b257575b90)
+
+남은 공간을 균등하게 채우도록 구성하려면 `Layout::segment_size(SegmentSize::EvenDistribution)`을 사용하세요.
+
+자세한 내용은 `Layout::segment_size()` 및 `layout::SegmentSize` 문서를 참조하세요.
+
+### Table: 세그먼트 크기(Segment Size) 🗃️
+
+앞서 살펴본 레이아웃의 세그먼트 크기와 마찬가지로, 테이블에서도 동일하게 동작합니다:
+
+```rust
+let widths = [Constraint::Min(10), Constraint::Min(10), Constraint::Min(10)];
+let table = Table::new([])
+    .widths(widths)
+    .segment_size(SegmentSize::LastTakesRemainder);
+```
+
+이 옵션은 제약 조건이 덜 지정된(underconstrained) 테이블에서 초과 공간을 분배하는 방식을 제어합니다. 기존의 레거시 기본 동작은 초과 공간을 사용하지 않고 비워두는 것이었습니다.
+
+새로운 옵션은 추가 공간을 활용할 수 있는 가장 오른쪽 열에 모두 할당하는 `LastTakesRemainder`와 모든 열에 고르게 분배하는 `EvenDistribution`입니다.
+
+### Table: 너비(Width) 개선 ✨
+
+이제 `Table::new()` 호출 시 열 너비 지정이 필수입니다
+
+이전에는 너비 없이도 `Table`을 생성할 수 있었습니다. 그러나 대부분의 경우 너비를 지정하지 않는 것은 오류로 이어지므로 `widths` 매개변수를 필수로 변경했습니다.
+
+따라서 기존 코드를 다음과 같이 업데이트해야 합니다:
+
+```diff
+- Table::new(rows).widths(widths)
++ Table::new(rows, widths)
+```
+
+이 변경으로 인해 영향을 받는 코드의 양이 방대하거나 복잡한 경우, 자동 치환의 편의를 위해 `Table::new`를 `Table::default().rows`로 변경하는 것이 편리할 수 있습니다:
+
+```diff
+- Table::new(rows).block(block).widths(widths);
++ Table::default().rows(rows).block(block).widths(widths)
+```
+
+`Table::widths()`가 이제 `AsRef<[Constraint]>`를 수용합니다
+
+이제 제약 조건의 배열, 슬라이스 또는 Vec을 유연하게 전달할 수 있어 항상 슬라이스만 요구하던 방식보다 훨씬 인체공학적입니다.
+
+```rust
+Table::default().widths([Constraint::Length(5), Constraint::Length(5)]);
+Table::default().widths(&[Constraint::Length(5), Constraint::Length(5)]);
+
+// 런타임에 너비를 계산하는 것도 가능합니다
+let widths = vec![Constraint::Length(5), Constraint::Length(5)];
+Table::default().widths(widths.clone());
+Table::default().widths(&widths);
+```
+
+### 제약 조건 헬퍼(Constraint Helpers) 🆘
+
+`u16` 값의 이터레이터를 특정 `Constraint` 타입으로 변환해 주는 헬퍼 메서드를 추가했습니다.
+
+이를 통해 다음과 같이 제약 조건을 손쉽게 생성할 수 있습니다:
+
+```rust
+// 고정 레이아웃
+let constraints = Constraint::from_lengths([10, 20, 10]);
+
+// 중앙 정렬 레이아웃
+let constraints = Constraint::from_ratios([(1, 4), (1, 2), (1, 4)]);
+let constraints = Constraint::from_percentages([25, 50, 25]);
+
+// 최소 크기가 지정된 중앙 정렬 레이아웃
+let constraints = Constraint::from_mins([0, 100, 0]);
+
+// 최대 크기가 지정된 사이드바 / 메인 레이아웃
+let constraints = Constraint::from_maxes([30, 200]);
+```
+
+### Paragraph: `line_count` & `line_width` 📏
+
+렌더링된 문단에 대한 정보를 얻을 수 있는 새로운 언스테이블(unstable) 기능이 추가되었습니다.
+
+`unstable` 또는 `unstable-rendered-line-info` 피처 플래그를 활성화하면 다음 메서드를 사용할 수 있습니다:
+
+- `Paragraph::line_count`: 경계 너비(bounding width)를 입력받아 렌더링 시 전체 문단을 표시하는 데 필요한 줄 수를 반환합니다. 스크롤바와 함께 사용할 때 유용합니다. 문단에 줄바꿈된 텍스트(wrapped text)가 포함된 경우 이전에는 필요한 줄 수를 알아내는 것이 불가능했습니다.
+- `Paragraph::line_width`: 문단의 모든 줄을 온전히 표시하는 데 필요한 최소 줄 너비를 반환합니다. 이는 각 줄 너비의 최댓값과 같습니다.
+
+이 두 메서드를 함께 활용하면 문단의 최소 경계 상자(bounding box) 크기를 계산할 수 있습니다. 실험적 기능이므로 향후 변경될 수 있습니다.
+
+### Rect: `offset` 📐
+
+Rect에 `offset`이라는 새로운 메서드가 추가되어, x 및 y 방향으로 지정된 크기만큼 이동된 새로운 Rect를 생성할 수 있습니다. 이 값은 양수 또는 음수일 수 있습니다. 수동 레이아웃 작업 시 매우 유용합니다.
+
+```rust
+let rect = area.offset(Offset { x: 10, y: -10 });
+```
+
+### 제약 조건에 대한 `IntoIterator` 지원 🔄
+
+`Layout`과 `Table`이 이제 원소 타입이 `AsRef<Constraint>`인 `IntoIterator` 형태의 제약 조건을 수용합니다.
+
+이를 통해 배열, 벡터, 슬라이스는 물론 (따로 collect()를 호출할 필요 없이) 이터레이터까지 사실상 거의 모든 형태의 제약 조건 컬렉션을 레이아웃 함수에 바로 전달할 수 있습니다.
+
+```rust
+let layout = Layout::default().constraints([Constraint::Min(0)]);
+let layout = Layout::default().constraints(&[Constraint::Min(0)]);
+let layout = Layout::default().constraints(vec![Constraint::Min(0)]);
+let layout = Layout::default().constraints([Constraint::Min(0)].iter().filter(|_| true));
+let layout = Layout::default().constraints([1, 2, 3].iter().map(|&c| Constraint::Length(c)));
+```
+
+### Chart: 범례 위치 설정 📊
+
+`Chart`에 `legend_position`이라는 새로운 설정자 메서드가 추가되었습니다:
+
+```rust
+let chart: Chart = Chart::new(vec![])
+    .legend_position(Some(LegendPosition::TopLeft));
+```
+
+지정 가능한 다른 값들은 `Chart::LegendPosition`을 참조하세요.
+
+### 기본 강조 스타일 (Default Highlight Style) 🎨
+
+이전에는 기본 `highlight_style`이 `Style::default()`로 설정되어 있어서, 강조 스타일과 일반 스타일이 동일하게 표시되었습니다.
+
+이로 인해 기본 설정 상태의 `Tabs` 위젯 등에서는 선택된 탭이 시각적으로 전혀 구분되지 않는 문제가 있었습니다.
+
+이제 기본값으로 반전 스타일(`Style::new().reversed()`)이 `highlight_style`에 적용됩니다.
+
+### Tab: 커스텀 패딩 📇
+
+Tab 위젯에 `padding_left` 및 `padding_right` 속성이 추가되었습니다.
+
+이 값들은 모두 `Into<Line>`을 수용하는 `padding_left()`, `padding_right()`, 그리고 `padding()` 함수를 통해 설정할 수 있습니다.
+
+편의를 위해 `padding` 메서드로 좌우 패딩을 동시에 지정할 수도 있습니다:
+
+```rust
+// 탭 양쪽에 공백 한 칸 추가
+let tabs = Tabs::new(vec!["Tab 1", "Tab 2"]).padding(" ", " ");
+
+// 탭 양쪽에 여백 없음
+let tabs = Tabs::new(vec!["Tab 1", "Tab 2"]).padding("", "");
+```
+
+### `Cell::symbol` 사용 중단 (Deprecation) 🚫
+
+이제 `Cell::symbol` 필드는 게터 메서드(`symbol()`)를 통해 접근해야 합니다. 이를 통해 향후 내부 `String`을 `compact_str`로 교체하는 등 Cell 내부 구조 개선 작업을 원활하게 진행할 수 있게 됩니다.
+
+```diff
+- cell.symbol
++ cell.symbol()
+```
+
+### 사용 중단된 항목 제거 💀
+
+`0.10` 버전부터 사용 중단(deprecated)되었던 `Axis::title_style`과 `Buffer::set_background`를 완전히 제거했습니다.
+
+### 기타 변경 사항 💼
+
+- 신규 설정자 메서드 추가: `Span::content`, `Span::style`
+- `crossterm`/`termion`에서 `Style` 관련 구조체로의 `From` 트레이트 구현
+- 버그 수정 및 높이 제한 해제를 위해 `Terminal`의 `insert_before` 메서드 재작성
+- reflow 모듈에 `WrappedLine` 구조체 추가
+- `Sparkline`, `Chart`, `ListItem` 및 코드베이스의 다양한 부분에 문서 추가
+- 자연스러운 읽기 순서에 맞추어 모듈 및 문서 재구성
+- 위젯에서 불필요한 동적 디스패치(dynamic dispatch) 및 힙 할당 제거
+- 예제들에 Vim 키 바인딩(이동 키) 추가
+- 플루언트(fluent) 설정자 메서드에 `#[must_use]` 추가
+- [보안 정책](https://github.com/ratatui/ratatui/blob/main/SECURITY.md) 수립
+- MSRV(최소 지원 Rust 버전)를 `1.70.0`으로 상향
+
+마지막으로, 신규 메인테이너로 합류하신 (Valentin271)(https://github.com/Valentin271) 님을 환영합니다! 🥳
+
+### 새로운 공식 SNS 🌐
+
+`ratatui`의 공식 소셜 미디어 채널을 개설했습니다:
+
+- [Mastodon](https://fosstodon.org/ratatui_rs)
+- [Twitter/X](https://twitter.com/ratatui_rs)
+- [LinkedIn](https://www.linkedin.com/company/ratatui-rs)
+
+팔로우하시고 `ratatui`의 최신 소식과 유용한 팁을 받아보세요!
+
+### GitHub Sponsors 💖
+
+Ratatui 조직에 GitHub Sponsors를 활성화했습니다: <https://github.com/sponsors/ratatui>
+
+
+<iframe src="https://github.com/sponsors/ratatui/card" title="Sponsor ratatui" height="225" width="600" style="border: 0;"></iframe>
+
+
+## 자주 묻는 질문
+Windows 환경에서 키 입력 이벤트가 두 번씩 중복 발생하는 이유는 무엇인가요?
+
+실무나 온라인의 수많은 예제에서는 키 입력을 전송할 때 다음과 같은 코드를 흔히 사용합니다:
+
+```rust
+  CrosstermEvent::Key(e) => tx.send(Event::Key(e)),
+```
+
+그러나 Windows 환경에서 `Crossterm`을 사용할 경우, 동일한 `Event::Key(e)` 이벤트가 두 번 전송됩니다. 즉, 키를 누를 때(`KeyEventKind::Press`) 한 번, 키를 뗄 때(`KeyEventKind::Release`) 한 번씩 발생합니다. 반면 `MacOS`와 `Linux`에서는 `KeyEventKind::Press` 종류의 키 이벤트만 생성됩니다.
+
+모든 플랫폼에서 의도한 대로 일관되게 동작하도록 하려면 다음과 같이 키를 눌렀을 때만 처리하도록 작성해야 합니다:
+
+```rust
+  CrosstermEvent::Key(key) => {
+    if key.kind == KeyEventKind::Press {
+      event_tx.send(Event::Key(key)).unwrap();
+    }
+  },
+```
+
+어떤 경우에 `tokio`와 비동기(`async`/`await`) 패턴을 도입해야 하나요?
+
+`ratatui`는 그 자체로 네이티브 비동기(`async`) 라이브러리가 아닙니다. 그렇다면 `tokio`나 `async`/`await`을 도입하는 것이 유익할까요?
+
+`ratatui`를 사용하는 애플리케이션 입장에서 라이브러리와 맞닿는 유일한 접점은 사실상 `terminal.draw(|f| ui(f))` 기능뿐입니다(`ratatui`가 제공하는 위젯들의 생성 작업은 통상 `ui(f)` 내부에서 수행됩니다). 그 외의 모든 코드는 개발자가 원하는 방식대로 자유롭게 작성할 수 있습니다.
+
+그렇다면 `terminal.draw(|f| ui(f))`가 `async`여야 할까요? 그럴 수도 있습니다. 하지만 터미널 버퍼에 렌더링하는 작업은 비교적 매우 빠릅니다. 특히 `ratatui`는 이전 프레임과의 차이점(diff)만 선별적으로 렌더링하는 더블 버퍼링 기법을 사용하므로 렌더링 비용이 매우 낮습니다. 위젯 객체를 생성하는 작업 역시 매우 효율적으로 수행됩니다.
+
+따라서 우리가 던져볼 질문은 "우리가 직접 `terminal.draw(|f| ui(f))`를 `async`로 만들 수 있는가?"입니다. 물론 가능합니다. 그 예시는 <https://github.com/ratatui/async-template/tree/v0.1.0>에서 확인할 수 있습니다.
+
+`ratatui`와 연관된 부분 중 `async`로 전환했을 때 실질적인 이점이 있는 유일한 영역은 `stdin`으로부터 키 이벤트 입력을 읽어오는 부분이며, 이는 `crossterm`의 event-stream 기능을 통해 비동기화할 수 있습니다.
+
+결국 핵심적인 질문은 "애플리케이션의 다른 기능 중 비동기 처리가 필요하거나 비동기를 통해 이점을 얻을 수 있는 부분이 얼마나 되는가?"입니다. 만약 네트워크 통신이나 백그라운드 I/O 작업이 많지 않다면, 굳이 `async`나 `tokio`를 도입하지 않고 동기식으로 단순하게 작성하는 것이 더 나은 선택일 수 있습니다.
+
+다른 관점에서 생각해보면, 여러분의 애플리케이션이 다음과 같은 단일 스레드 구조로 동작하는 것이 더 적합한지 고민해 볼 수 있습니다:
+
+```svgbob
+ ,-------------.
+ |Get Key Event|
+ `-----+-------'
+       |
+       |
+ ,-----v------.
+ |Update State|
+ `-----+------'
+       |
+       |
+   ,---v----.
+   | Render |
+   `--------'
+```
+
+**[참고]**
+>
+> 위와 같은 구조에서도 `Update State`(상태 업데이트) 단계에서 `tokio`를 사용해 백그라운드 태스크를 생성(spawn)하고, 다음 루프 반복에서 해당 태스크가 완료한 작업 결과를 반영하는 방식을 사용할 수 있습니다.
+>
+
+아니면 다음과 같이 3개의 스레드 / `tokio` 태스크로 분리된 구조가 더 적합할까요?
+
+```svgbob
+    Render Thread       ┊         Event Thread             ┊     Main Thread
+                        ┊                                  ┊
+                        ┊      ,------------------.        ┊
+                        ┊      |  Get Key Event   |        ┊
+                        ┊      `--------+---------'        ┊
+                        ┊               |                  ┊
+                        ┊     ,---------v-----------.      ┊
+                        ┊     | Map Event to Action |      ┊
+                        ┊     `---------+-----------'      ┊
+                        ┊               |                  ┊
+                        ┊  ,------------V--------------.   ┊     ,-------------.
+                        ┊  | Send Action on action_tx  |---┊---->| Recv Action |
+                        ┊  `---------------------------'   ┊     `-----+-------'
+                        ┊                                  ┊           |
+,-------------------.   ┊                                  ┊  ,--------v--------.
+| Recv on render_rx |<--┊----------------------------------┊--| Dispatch Action |
+`--------+----------'   ┊                                  ┊  `--------+--------'
+         |              ┊                                  ┊           |
+,--------v---------.    ┊                                  ┊  ,--------v---------.
+| Render Component |    ┊                                  ┊  |   Update State   |
+`------------------'    ┊                                  ┊  `------------------'
+```
+
+`main` 스레드나 `tokio` 태스크 내에서 더 많은 비동기 태스크를 생성할 계획이 있나요? 얼마나 많은 태스크를 생성해야 하나요?
+
+전자의 단일 스레드 방식은 일체의 `async` 코드 없이도 구현할 수 있으며, 후자의 구조는 [`async-template#v1.0`](https://github.com/ratatui/async-template/tree/v0.1.0)에서 `tokio`를 활용하여 구현된 패턴입니다.
+
+반면 `simple-async` 템플릿은 tokio를 활용하여 다음과 같은 아키텍처를 채택하고 있습니다:
+
+```svgbob
+       Event Thread             ┊     Main Thread
+                                ┊
+    ,------------------.        ┊
+    |  Get Key Event   |        ┊
+    `--------+---------'        ┊
+             |                  ┊
+,------------V--------------.   ┊     ,-------------.
+| Send Event on event_tx    |---┊---->| Recv Event  |
+`---------------------------'   ┊     `-----+-------'
+                                ┊           |
+                                ┊  ,--------v------------.
+                                ┊  | Map Event to Action |
+                                ┊  `--------+-----+------'
+                                ┊           |     |
+                                ┊         Tick    '----------.
+                                ┊           |                |
+                                ┊  ,--------v---------.      |
+                                ┊  |   Update State   |    Render
+                                ┊  `------------------'      |
+                                ┊                            |
+                                ┊                   ,--------v---------.
+                                ┊                   | Render Component |
+                                ┊                   `------------------'
+```
+
+프로젝트 내에서 서로 다른 버전의 Crossterm이 충돌할 때 어떻게 해결하나요?
+
+의존성 그래프에 두 개 이상의 서로 다른 Crossterm 메이저 버전이 포함되면, 컴파일러는 다음과 같이 혼란스러운 타입 불일치 에러를 출력합니다:
+
+```text
+error[E0308]: mismatched types
+   --> src/main.rs:12:10
+    |
+12  |     match crossterm::event::read()? {
+    |                                  ^ expected enum `crossterm::event::Event`
+    |                                    found enum `crossterm::event::Event`
+    |
+    = note: perhaps two different versions of crate `crossterm` are being used?
+```
+
+```text
+error[E0599]: no method named `is_key_press` found for enum `crossterm::event::Event` in the current scope
+  --> src/main.rs:12:38
+   |
+12 |         if crossterm::event::read()?.is_key_press() {
+   |                                      ^^^^^^^^^^^^ method not found in `crossterm::event::Event`
+```
+
+이러한 에러는 Ratatui가 컴파일될 때 사용한 Crossterm의 메이저 버전과 다른 의존성 라이브러리가 가져온 Crossterm 메이저 버전이 불일치할 때 발생합니다. Ratatui의 피처 플래그 설정을 통해 Ratatui가 내부적으로 사용할 Crossterm 메이저 버전을 명시적으로 선택함으로써 이러한 충돌을 해결할 수 있습니다.
+
+자세한 내용은 [Crossterm 버전 호환성](#crossterm-version-compatibility) 문서를 참조하세요.
+
+### tui.rs의 역사와 배경
+
+이 프로젝트는 2023년 2월, 원작자인 Florian Dehau((fdehau)(https://github.com/fdehau))의 [공식적인 동의와 축복](https://github.com/fdehau/tui-rs/issues/654)을 받아 [`tui-rs`](https://github.com/fdehau/tui-rs/)에서 포크되었습니다.
+
+기존 저장소에는 당시에 제기되었던 모든 이슈, 풀 리퀘스트(PR), 토론 내용이 보존되어 있으며, Ratatui에 코드나 문서를 기여하거나 문제를 제기할 때 훌륭한 참고 자료가 됩니다.
+
+우리는 기존 저장소의 모든 PR을 가져와 규모가 작은 많은 PR들을 직접 구현 및 병합했으며, 남은 PR들에도 분석 메모를 남겼습니다. 이러한 PR들은 임시(draft) PR로 등록되어 [imported from tui](https://github.com/ratatui/ratatui/pulls?q=is%3Apr+is%3Aopen+label%3A%22imported+from+tui%22) 라벨이 부여되어 있습니다. 각 PR의 현재 상태를 문서화해 두었으므로, 관심 있는 분은 누구든지 이를 이어받아 작업을 계속 진행하실 수 있습니다.
+
+이전 저장소에 등록되었던 모든 이슈를 그대로 이전하지는 않았습니다. 따라서 이전 저장소의 이슈를 계속 논의하거나 작업하고자 하는 경우 다음 절차를 따라 주세요:
+
+- 새로운 이슈를 등록합니다.
+- 본문 시작 부분에 기존 이슈를 다음과 같이 참조 링크로 명시합니다:
+  `Referencing issue #[<issue number>](<original issue link>)`
+- 그 다음, 기존 원본 이슈의 본문 첫 내용을 그대로 복사해 붙여넣습니다.
+
+이후 새로 생성한 이슈에 답변을 달며 논의를 이어가시면 됩니다.
+
+이후 새로 생성한 이슈에 답변을 달며 논의를 이어가시면 됩니다.
+라이브러리(Library)와 프레임워크(Framework)의 차이는 무엇인가요?
+
+소프트웨어 개발에서 라이브러리와 프레임워크라는 용어는 서로 혼용되는 경우가 많지만, 이 둘은 목적이 서로 다르며 뚜렷한 차이점을 지니고 있습니다.
+
+|                  | 라이브러리 (Library)                                                                                                                                                                        | 프레임워크 (Framework)                                                                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 사용 방식 (Usage)        | 라이브러리는 프로그래머가 애플리케이션 내에서 직접 호출할 수 있는 함수와 프로시저의 모음집입니다. 라이브러리는 특정 기능을 제공하지만, 이를 명시적으로 호출하고 사용하는 것은 전적으로 개발자의 몫입니다. | 프레임워크는 개발자가 그 안에서 애플리케이션을 구축하도록 미리 만들어진 구조물이나 뼈대(Scaffold)입니다. 기반 구조를 제공하며, 애플리케이션을 만드는 특정한 방식을 강제합니다.                                  |
+| 제어 흐름 (Control Flow) | 라이브러리의 경우 제어 흐름의 주도권이 개발자의 애플리케이션에 남아 있습니다. 언제 어디서 라이브러리를 사용할지는 개발자가 직접 결정합니다.                                               | 프레임워크에서는 제어 흐름이 역전됩니다. 프레임워크가 개발자에게 자신만의 로직을 끼워 넣을 수 있는 자리(Hook/플러그인 지점)를 제공함으로써 전체 제어 흐름을 결정합니다(이를 흔히 "제어의 역전" 또는 IoC라고 부릅니다). |
+| 특성 (Nature)       | 라이브러리는 본질적으로 수동적(Passive)입니다. 애플리케이션 코드가 메서드를 호출해 주기만을 기다립니다.                                                                                  | 프레임워크는 능동적(Active)이며 스스로 사전 정의된 실행 흐름을 지니고 있습니다. 개발자는 프레임워크의 특정 빈 부분을 자신의 코드로 채워 넣습니다.                                                                 |
+| 비유 (Example)      | 집을 짓는다고 상상해 보세요. 라이브러리는 마음대로 꺼내 쓸 수 있는 도구(함수)들이 들어 있는 공구함과 같습니다. 각 도구를 언제 어디에 쓸지는 사용자가 결정합니다.                                  | 집 짓기 비유를 이어가자면, 프레임워크는 주요 골조가 이미 완공된 조립식 주택과 같습니다. 내장재와 인테리어를 채우는 일은 개발자가 맡지만, 이미 설계된 조립식 구조와 건축 양식을 반드시 따라야 합니다.          |
+
+순수 라이브러리인 `ratatui`와 프레임워크인 [`tui-realm`]은 어떻게 다른가요?
+
+`ratatui`는 터미널 UI를 구축하기 위한 도구(위젯)를 제공하지만, 애플리케이션의 구조를 어떻게 짜야 하는지 강제하거나 지시하지 않습니다. 개발자가 자신의 고유한 상황에 맞게 라이브러리를 가장 잘 활용할 방법을 스스로 결정해야 하므로 훨씬 더 높은 유연성을 누릴 수 있습니다.
+
+반면 `tui-realm`은 애플리케이션 구조나 데이터 흐름에 더 많은 가이드라인과 규칙을 부여합니다. 이러한 자유를 내어주는 대가로, `tui-realm`을 사용하면 다양한 기능을 기본적으로(Out of the box) 즉시 활용할 수 있으며, `ratatui`에서 동일한 작업을 수행할 때보다 애플리케이션에 작성해야 하는 코드의 양이 줄어들 수 있습니다.
+
+반면 `tui-realm`은 애플리케이션 구조나 데이터 흐름에 더 많은
+`ratatui`와 `cursive` 라이브러리의 구조적 차이점은 무엇인가요?
+
+[Cursive](https://github.com/gyscos/cursive)와 Ratatui는 둘 다 TUI 작성을 훨씬 쉽게 만들어 주는 훌륭한 라이브러리입니다! 두 라이브러리 모두 Linux, macOS, Windows를 완벽하게 지원합니다.
+
+#### Cursive
+
+Cursive는 보다 선언적인(Declarative) UI 방식을 사용합니다. 사용자가 레이아웃을 정의해 두면, 이벤트 루프는 Cursive가 알아서 처리합니다. 또한 Cursive는 마우스 클릭을 비롯한 대부분의 입력을 직접 처리하며, 현재 포커스를 가진 뷰(View)로 이벤트를 전달합니다. 따라서 사용자 코드는 저수준 키보드 입력보다는 "이벤트" 자체를 다루는 데 더 집중하게 됩니다. Cursive는 ncurses, pancurses, termion, crossterm 등 다양한 백엔드도 지원합니다.
+
+Cursive의 핵심 특징 중 하나는 내장 이벤트 루프를 갖추고 있다는 점입니다. 클릭이나 키 누름 같은 이벤트에 콜백(Callback) 함수를 손쉽게 등록할 수 있어, 사용자 인터랙션을 매우 직관적으로 처리할 수 있습니다.
+
+```rust
+use cursive::views::{Dialog, TextView};
+
+fn main() {
+    // Cursive 루트 객체 생성 - 모든 애플리케이션에 필수
+    let mut siv = cursive::default();
+
+    // 단일 "Quit" 버튼이 포함된 다이얼로그 생성
+    siv.add_layer(Dialog::around(TextView::new("Hello World!"))
+                         .title("Cursive")
+                         .button("Quit", |s| s.quit()));
+
+    // 이벤트 루프 시작
+    siv.run();
+}
+```
+
+![Ratatui 개요](https://user-images.githubusercontent.com/1813121/271896508-d5f6192c-d51b-4299-9b5e-9d91e4618f64.png)
+
+#### Ratatui
+
+Ratatui에서는 이벤트 루프, 애플리케이션 상태, 매 반복 틱마다 UI 전체를 다시 그리는 작업을 사용자가 직접 제어합니다. 자체적으로 입력을 처리하지 않으므로 사용자는 별도의 라이브러리([crossterm](https://github.com/TimonPost/crossterm) 등)를 함께 사용해야 합니다. Ratatui는 백엔드로 Crossterm, termion, wezterm 등을 지원합니다.
+
+```rust
+use ratatui::{
+    Terminal,
+    backend::CrosstermBackend,
+    crossterm,
+    layout::{Alignment, Constraint, Direction, Layout, Rect},
+    widgets::{Block, Borders, Paragraph},
+};
+
+fn init() -> Result<(), Box<dyn std::error::Error>> {
+  crossterm::terminal::enable_raw_mode()?;
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::EnterAlternateScreen)?;
+  Ok(())
+}
+
+fn exit() -> Result<(), Box<dyn std::error::Error>> {
+  crossterm::execute!(std::io::stderr(), crossterm::terminal::LeaveAlternateScreen)?;
+  crossterm::terminal::disable_raw_mode()?;
+  Ok(())
+}
+
+fn centered_rect(r: Rect, percent_x: u16, percent_y: u16) -> Rect {
+    let popup_layout = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([
+            Constraint::Percentage((100 - percent_y) / 2),
+            Constraint::Percentage(percent_y),
+            Constraint::Percentage((100 - percent_y) / 2),
+        ])
+        .split(r);
+
+    Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([
+            Constraint::Percentage((100 - percent_x) / 2),
+            Constraint::Percentage(percent_x),
+            Constraint::Percentage((100 - percent_x) / 2),
+        ])
+        .split(popup_layout[1])[1]
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+  init()?;
+
+  let mut terminal = Terminal::new(CrosstermBackend::new(std::io::stderr()))?;
+
+  loop {
+    terminal.draw(|f| {
+      let rect = centered_rect(f.area(), 35, 35);
+      f.render_widget(
+        Paragraph::new("Hello World!\n\n\n'q' to quit")
+          .block(
+            Block::default().title("Ratatui").title_alignment(Alignment::Center).borders(Borders::all()),
+          )
+          .alignment(Alignment::Center),
+        rect,
+      );
+    })?;
+
+    if crossterm::event::poll(std::time::Duration::from_millis(250))? {
+      if let crossterm::event::Event::Key(key) = crossterm::event::read()? {
+        if key.code == crossterm::event::KeyCode::Char('q') {
+          break;
+        }
+      }
+    }
+  }
+  exit()?;
+
+  Ok(())
+}
+```
+
+![Ratatui 렌더링 파이프라인](https://user-images.githubusercontent.com/1813121/271896510-c8db19d1-f132-49b5-89da-c32cc21ab765.png)
+
+Ratatui를 사용하면 작성해야 할 코드는 다소 늘어날 수 있지만, 화면에 표시하고자 하는 정확한 UI 구성을 정밀하게 직접 제어할 수 있다는 강력한 이점이 있습니다.
+
+Ratatui 코드를 통해 터미널의 글꼴(폰트) 크기를 임의로 변경할 수 있나요?
+
+`ratatui` 자체는 터미널의 글꼴 크기를 제어하지 않습니다. `ratatui`는 자신이 실행 중인 터미널의 크기와 기능에 맞춰 콘텐츠를 렌더링할 뿐입니다. 글꼴 크기를 변경하려면 사용 중인 터미널 에뮬레이터 자체의 설정을 조정해야 합니다.
+
+![터미널 폰트 설정 예시](https://user-images.githubusercontent.com/1813121/269147939-0ed031f2-1977-4e92-b4b4-6c217d02e79b.png)
+
+하지만 터미널 에뮬레이터에서 이 설정을 변경하는 것은 `ratatui` 기반 애플리케이션을 개발하고 있는 본인의 터미널 환경에만 글꼴 크기를 바꿀 뿐입니다.
+
+사용자가 터미널 단축키를 사용해 화면을 확대/축소하면 일반적으로 터미널의 글꼴 크기가 변경됩니다. 개발자는 사전에 사용자의 터미널 글꼴 크기가 얼마인지 알 방법이 없습니다.
+
+그러나 현재 터미널의 크기(즉, 열(Columns)과 행(Rows)의 수)는 알아낼 수 있습니다. 또한 사용자가 화면을 확대하거나 축소할 때마다 `ratatui` 애플리케이션은 새로운 열과 행 정보를 담은 터미널 크기 조정(Resize) 이벤트를 수신하게 됩니다. 따라서 `ratatui` 애플리케이션이 이러한 크기 변경을 유연하고 자연스럽게 처리할 수 있도록 구현해야 합니다.
+
+선택한 백엔드에서 터미널 리사이즈 이벤트를 수신 대기하여 터미널 크기 변화를 감지할 수 있으며, 이에 맞춰 애플리케이션 레이아웃을 동적으로 조정할 수 있습니다.
+
+예를 들어 [crossterm](https://docs.rs/crossterm/0.27.0/crossterm/event/enum.Event.html#variant.Resize)에서는 다음과 같이 처리할 수 있습니다:
+
+```rust
+    match crossterm::terminal::read() {
+        Ok(evt) => {
+            match evt {
+                crossterm::event::Event::Resize(x, y) => {
+                    // 리사이즈 이벤트 처리
+                },
+                _ => {}
+            }
+        }
+    }
+```
+
+**[팁]**
+>
+> 터미널 확대/축소는 개발자의 통제 범위를 벗어나 사용자 측에서 임의로 발생할 수 있으므로, 다양한 터미널 크기 환경에서도 콘텐츠가 깔끔하게 표시되도록 `ratatui` 기반 터미널 사용자 인터페이스(TUI) 애플리케이션을 유연하게 설계해야 합니다.
+>
+
+`ratatui`는 굵게(Bold), 기울임꼴(Italic), 밑줄(Underline) 등 다양한 스타일을 지원합니다. 비록 글꼴 크기 자체를 바꾸지는 못하지만, 애플리케이션에서 특정 텍스트 콘텐츠를 강조하거나 대비를 낮추는 데 유용하게 활용할 수 있습니다.
+
+추가로 [`figlet`](https://docs.rs/figlet-rs/latest/figlet_rs/)이나 [`tui-big-text`](https://github.com/joshka/tui-big-text/) 같은 크레이트를 사용하면 여러 행에 걸쳐 커다란 텍스트를 렌더링할 수도 있습니다. 다음은 [`tui-big-text`](https://github.com/joshka/tui-big-text/)를 활용한 예시입니다:
+
+![tui-big-text](https://camo.githubusercontent.com/3a738ce21da3ae67660181538ef27473b86bebca73f42944e8012d52f86e500d/68747470733a2f2f7668732e636861726d2e73682f7668732d3364545474724c6b79553534684e61683232504152392e676966)
+
+일부 유니코드 특수문자나 상자 그리기 문자가 화면에서 깨지거나 사라집니다.
+
+`ratatui`를 비롯한 전반적인 TUI 애플리케이션은 box-drawing characters, braille characters, 또는 아이콘과 같은 특수 그래픽 문자를 자주 사용합니다. 만약 터미널 글꼴이 해당 문자를 지원하지 않는다면 빈 네모(□)나 대체 문자로 깨져서 표시될 수 있습니다.
+
+이를 해결하기 위해서는 가장 호환성이 뛰어난 nerd font를 사용하는 것을 적극 권장합니다. Kreative Square 역시 훌륭한 대안입니다. 다만 글꼴마다 일부 문자의 렌더링 형태가 조금씩 다를 수 있다는 점은 유의하세요.
+
+또한 Alacritty (see `builtin_box_drawing`)나 ITerm2와 같은 일부 터미널 에뮬레이터에서는 상자 그리기 문자를 정확하게 렌더링하기 위해 별도의 특수 글꼴을 내부적으로 지정해 사용할 수도 있습니다.
+
+한 이벤트 루프 틱에서 `terminal.draw()`를 연속으로 여러 번 호출해도 되나요?
+
+동일한 `main` 루프의 한 틱 안에서 `terminal.draw()`를 여러 번 호출해서는 안 됩니다.
+
+Ratatui는 더블 버퍼링(Double-buffer) 렌더링 기법을 사용하기 때문에, 다음과 같이 코드를 작성하면 세 위젯이 모두 화면에 표시되지 않습니다:
+
+```rust
+  loop {
+    terminal.draw(|f| {
+      f.render_widget(widget1, f.area());
+    })?;
+    terminal.draw(|f| {
+      f.render_widget(widget2, f.area());
+    })?;
+    terminal.draw(|f| {
+      f.render_widget(widget3, f.area());
+    })?;
+    // 이벤트 처리
+    // 상태 관리
+  }
+```
+
+대신 다음과 같이 하나의 `draw` 클로저 내에서 한 번에 렌더링하도록 작성해야 합니다:
+
+```rust
+  loop {
+    terminal.draw(|f| {
+      f.render_widget(widget1, f.area());
+      f.render_widget(widget2, f.area());
+      f.render_widget(widget3, f.area());
+    })?;
+    // 이벤트 처리
+    // 상태 관리
+  }
+```
+
+터미널 렌더링 출력 스트림으로 `stdout`과 `stderr` 중 어느 것을 사용해야 하나요?
+
+`crossterm`을 사용할 때 개발자는 출력을 `stdout`으로 보낼지, `stderr`로 보낼지 선택할 수 있습니다.
+
+```rust
+let mut t = Terminal::new(CrosstermBackend::new(std::io::stdout()))?;
+// 또는
+let mut t = Terminal::new(CrosstermBackend::new(std::io::stderr()))?;
+```
+
+일반적인 용도로는 둘 다 문제없이 잘 작동합니다. 핵심 질문은 비-TTY(Non-TTY) 파이프라인 환경에서 애플리케이션이 어떻게 동작하기를 원하는가입니다.
+
+예를 들어, `stdout`을 사용하는 상태에서 사용자가 `ratatui-application | grep foo`와 같이 파이프로 실행하면 터미널 화면에는 아무것도 렌더링되지 않으며, 무언가 잘못되었다는 표시조차 나타나지 않습니다. 반면 `stderr`를 사용하면 파이프를 통과하더라도 터미널 화면에 정상적으로 TUI가 렌더링됩니다.
+
+`stdout`을 사용할 경우:
+
+- 출력이 TTY인지 확인하고 그 결과에 따라 분기 처리하는 코드를 앱마다 추가해야 합니다.
+- `my-select-some-value-app | grep foo`와 같이 파이프라인으로 넘겨줄 결과 데이터를 사용자가 표준 출력으로 바로 내보낼 수 없습니다.
+- 대부분의 일반 명령줄 애플리케이션이 따르는 기본 동작 방식입니다.
+
+`stderr`를 사용할 경우:
+
+- 파이프 명령과 함께 실행하더라도 별도의 특수한 설정 작업이 필요 없습니다.
+- 관례적인 방식은 아니므로 사용자의 기대와 다르게 동작할 수 있습니다.
+
+기본적으로 `stdout`은 버퍼링이 적용되어 있어 `stderr`보다 속도가 더 빠릅니다. 하지만 다음과 같이 `stderr`를 [`BufWriter`]로 감싸주면 아주 손쉽게 버퍼링을 적용할 수 있습니다:
+
+```rust
+let mut terminal = Terminal::new(CrosstermBackend::new(BufWriter::new(std::io::stderr())))?;
+```
+
+일반적으로 권장하는 방식은 `stdout`을 사용하는 것입니다. 만약 파이프라인 통신 등을 이유로 반드시 `stderr`가 필요하다면, 성능 손실(대부분의 애플리케이션에서는 체감되지 않을 정도)을 감수하거나 위와 같이 버퍼링을 적용하여 사용하십시오.
+
+더 자세한 내용이 궁금하다면 (orhun의 훌륭한 아티클, 의 훌륭한 아티클)(https://blog.orhun.dev/stdout-vs-stderr/)을 읽어보시는 것을 추천합니다.
+
+버퍼(`Buffer`)의 유효 범위를 벗어난 셀 접근으로 인한 패닉을 어떻게 방지하나요?
+
+일반적으로 Ratatui의 대부분의 코드는 패닉을 방지하기 위해 `Result` 타입을 반환하도록 설계되어 있지 않습니다. 현재 [패닉 문제를 해결하기 위한 이슈](https://github.com/ratatui/ratatui/issues/1011)가 등록되어 논의 중이지만, 현시점에서도 패닉을 손쉽게 방지할 수 있는 몇 가지 좋은 접근법이 있습니다.
+
+거의 모든 위젯에서 버퍼 범위를 벗어난 렌더링을 방지해 이 문제를 깔끔히 해결할 수 있는 한 줄짜리 해법은, 위젯의 영역(`area`)을 버퍼 영역과의 교집합(`intersection`)으로 재할당하는 것입니다. 범위를 벗어나는 문제가 발생하는 위젯을 호출하기 직전에 다음 코드를 적용할 수 있습니다.
+
+```rust
+fn render_ref(&self, area: Rect, buf: &mut Buffer) {
+    let area = area.intersection(buf.area);
+
+    // -- 생략 --
+}
+```
+
+이 방식은 위젯의 내부 구현 로직 자체에서 경계 처리를 세밀하게 핸들링해야 하는 극히 예외적인 상황에서는 한계가 있을 수 있지만, 그런 경우는 매우 드뭅니다(일반적인 위젯에서 이러한 예외 처리가 필요했던 사례는 거의 없습니다).
+
+레이아웃을 직접 계산할 때 지켜야 할 또 다른 일반적인 원칙은, 계산식 결과가 버퍼 바깥의 좌표를 생성하지 않도록 사전에 보장하는 것입니다. 좌표에 수동으로 수행하는 모든 산술 연산은 잠재적 위험 요소로 간주해야 합니다. `Layout` 코드 자체는 항상 입력 제약 조건 내에 위치하도록 설계되어 있지만, Ratatui 코드베이스의 일부 영역에서는 이러한 처리가 완벽히 견고하지 못한 곳이 소수 존재합니다. (만약 그런 버그를 발견하신다면 이슈로 제보해 주세요!)
+
+좌표를 계산할 때는 표준 라이브러리에 내장된 메서드(예: `u16::min()`, `u16::clamp()`)를 반드시 활용하세요. 또한 이와 유사한 제약 조건을 손쉽게 보장할 수 있도록 `Rect::intersection()` 및 `Rect::clamp()` 메서드도 제공되고 있습니다.
+
+추가로 텍스트의 행(Row)이나 열(Column) 단위로 동작하는 위젯을 위해, 범위 초과를 유발할 수 있는 증분 오프셋 계산 대신 안전하게 활용할 수 있는 이터레이터인 `Rect::columns()`와 `Rect::rows()`를 제공합니다. 이를 `Iterator::zip()` 메서드와 결합하면 유효한 데이터와 영역의 튜플 쌍을 매우 안전하게 생성할 수 있습니다. 예를 들어 `Text::render()`의 다음 코드처럼 활용할 수 있습니다:
+
+```rust
+for (line, row) in self.iter().zip(area.rows()) {
+    // -- 생략 --
+}
+```
+
+참고 문헌 및 링크
+
+- [Crate Docs](https://docs.rs/ratatui/latest/ratatui/)
+- [Starter Templates](https://github.com/ratatui/templates)
+- [Apps using Ratatui](https://github.com/ratatui/awesome-ratatui)
+
+
+
+## 참고문헌 (자동 생성)
+
+- `Valentin271`
+- `dekirsu`
+- `fdehau`
+- `orhun`
+- `ratatui_rs`

@@ -1,0 +1,63 @@
+[book]
+title = "기계 번역 모음"
+authors = ["Deepthought"]
+description = "여러 영문 책을 한국어로 기계 번역하여 제공합니다."
+language = "ko"
+src = "mybook"
+
+[output.html]
+mathjax-support = true
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/partrita/machine-translation"
+
+# The full print page would be ~146 MB, beyond GitHub's 100 MB file limit.
+[output.html.print]
+enable = false
+
+# Keep search enabled; reduce index size on this very large book.
+[output.html.search]
+heading-split-level = 1
+
+# Largest chapters are omitted from the index to keep the index file <100 MB.
+[output.html.search.chapter]
+"ai-in-action/index.md" = { enable = false }
+"bible/index.md" = { enable = false }
+"zones-of-thought/index.md" = { enable = false }
+"data-analysis/index.md" = { enable = false }
+"wheel-of-time/06-lord-of-chaos.md" = { enable = false }
+"wheel-of-time/04-the-shadow-rising.md" = { enable = false }
+"wheel-of-time/14-a-memory-of-light.md" = { enable = false }
+"wheel-of-time/05-the-fires-of-heaven.md" = { enable = false }
+"wheel-of-time/13-towers-of-midnight.md" = { enable = false }
+"wheel-of-time/12-the-gathering-storm.md" = { enable = false }
+"stoic-six-pack/index.md" = { enable = false }
+"clinical-immunology/index.md" = { enable = false }
+"anathem/index.md" = { enable = false }
+"wheel-of-time/11-knife-of-dreams.md" = { enable = false }
+"wheel-of-time/01-eye-of-the-world.md" = { enable = false }
+"wheel-of-time/07-a-crown-of-swords.md" = { enable = false }
+"rustc-guide/index.md" = { enable = false }
+"wheel-of-time/02-the-great-hunt.md" = { enable = false }
+"wheel-of-time/09-winters-heart.md" = { enable = false }
+"wheel-of-time/03-the-dragon-reborn.md" = { enable = false }
+"advanced-algorithms-ds/index.md" = { enable = false }
+"biomarkers-immunotherapy/index.md" = { enable = false }
+"data-engineering-best-practices/index.md" = { enable = false }
+"designing-data-intensive-apps/index.md" = { enable = false }
+"wheel-of-time/10-crossroads-of-twilight.md" = { enable = false }
+"wheel-of-time/08-the-path-of-daggers.md" = { enable = false }
+"pkpd-integrated-textbook/index.md" = { enable = false }
+"wicked/index.md" = { enable = false }
+"antibody-engineering/index.md" = { enable = false }
+"financial-data-engineering/index.md" = { enable = false }
+"children-of-time/index.md" = { enable = false }
+"effective-python/index.md" = { enable = false }
+"how-to-read-a-book/index.md" = { enable = false }
+"personal-mba/index.md" = { enable = false }
+"domain-driven-design/index.md" = { enable = false }
+"causal-inference-what-if/index.md" = { enable = false }
+"biologics-safety/index.md" = { enable = false }
+"genai-fastapi/index.md" = { enable = false }
+"nexus-harari/index.md" = { enable = false }
+"dataviz/index.md" = { enable = false }

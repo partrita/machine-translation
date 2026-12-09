@@ -1,0 +1,12535 @@
+---
+title: "파이썬 개발자를 위한 Rust"
+lang: ko
+---
+# 머리말
+
+러스트를 처음 배우는 파이썬 개발자를 위한 책이다. 문법 사전이 아니라, **작은 프로그램을 완성해 가면서 언어의 규칙을 익히는** 구성으로 되어 있다.
+
+파이썬에 익숙한 독자는 러스트의 소유권 규칙 앞에서 한 번쯤 멈추게 된다. 이 책은 그 지점을 피하지 않는다. 왜 어떤 값은 복사되고 어떤 값은 이동하는지, 왜 참조를 빌리는 동안 원본을 고칠 수 없는지를 예제를 통해 반복해서 확인한다. 규칙을 외우기 전에 "이 규칙이 막아 주는 사고가 무엇인지"를 먼저 보는 것이 목표다.
+
+## 이 책의 구성
+
+책은 두 파트와 부록으로 나뉜다.
+
+- **Part I. 러스트 기초와 실전 프로젝트** — 컴파일과 실행에서 시작해 계산기, 가계부, 라이브러리, 테스트, 웹 애플리케이션, 동시성, 알고리즘까지 열 개의 장으로 진행한다. 각 장은 하나의 완성된 프로그램을 중심으로 한다.
+- **Part II. 파이썬에서 러스트로** — 같은 기능을 파이썬과 러스트로 나란히 구현하고 차이를 정리한다. 문법, 자료구조, 소유권, 추상화, 응용, 고급 기능 순서다.
+- **부록 A. 컴파일 에러로 다시 읽는 러스트** — 자주 만나는 컴파일 에러를 에러 코드와 함께 정리했다.
+
+## 읽는 방법
+
+세 가지 방식 모두 가능하도록 구성했다.
+
+1. **순서대로 읽기.** 1장부터 16장까지 따라가면 러스트 프로그램의 전체 생명주기를 한 번 경험하게 된다. 처음 읽는 독자에게 권한다.
+2. **파이썬과 비교하며 읽기.** Part II만 골라 읽어도 된다. 각 장은 파이썬 구현과 러스트 구현을 쌍으로 제시하므로, 이미 아는 코드를 기준으로 삼아 차이만 흡수할 수 있다.
+3. **레퍼런스로 두기.** 특정 주제(예: `HashMap`, 모듈, 테스트)가 필요할 때 해당 장의 '예제 코드' 절만 찾아 읽어도 된다.
+
+각 장은 같은 리듬을 따른다. **이 장에서 배우는 것 → 왜 이 장을 읽는가 → 예제 코드 → 정리**. 급할 때는 '왜 이 장을 읽는가'와 '정리'만 읽고 넘어가도 흐름이 끊기지 않는다.
+
+## 코드와 저장소에 대하여
+
+Part I의 예제는 `rust-insighbook/` 저장소를, Part II의 예제는 `파이썬에서 러스트로 이동하기/` 저장소를 기준으로 한다. 각 예제의 경로는 소제목에 적혀 있으므로, 같은 이름의 파일이 여러 번 나오더라도 위치로 구분할 수 있다.
+
+예제 코드는 원문을 그대로 옮기는 것을 원칙으로 했다. 다만 원문 추출 과정에서 일부 목록이 손상되었거나 중복된 경우가 있어, 그러한 곳은 본문에서 따로 표시했다. 코드를 직접 실행해 보려면 각 프로젝트의 `Cargo.toml`을 함께 확인하기 바란다.
+
+## Part I. 러스트 기초와 실전 프로젝트
+
+러스트를 문법 항목별로 나누어 설명하면 금방 잊힌다. 대신 이 파트는 **하나의 프로그램을 끝까지 만들어 보는 일**을 반복한다. 계산기, 포커 게임, 가계부, 도서 관리 라이브러리, 달력, 할 일 웹 앱, 썸네일 생성기. 각 프로그램은 앞 장에서 배운 개념을 조금씩 더 쓰도록 설계되어 있다.
+
+장의 순서에는 이유가 있다. 1장에서 컴파일과 실행을 익히고, 2장에서 입력과 분기를 다룬다. 3장에서 데이터를 타입으로 표현하는 법을 배우고 나면, 4장에서 상태를 가진 계산기를 만들 수 있다. 5장의 파일 입출력은 그 상태를 디스크에 남기는 일이고, 6장은 코드를 여러 파일로 나누는 일이다. 7장의 테스트와 에러 처리는 앞의 모든 코드를 안전하게 고치기 위한 장치다. 8장부터는 웹, 동시성, 알고리즘으로 범위를 넓힌다.
+
+| 장 | 프로젝트 | 핵심 주제 |
+|----|----------|-----------|
+| 1 | `hello_world` | Cargo, `rustc`, 진입점 |
+| 2 | 계산 퀴즈 | 표준 입출력, 반복, `match` |
+| 3 | 포커 게임 | 구조체, 열거형, 무작위 섞기 |
+| 4 | 계산기 5-2 ~ 5-5 | 메서드, 참조, `HashMap`, 파서 |
+| 5 | 가계부 | `clap`, `serde`, `csv`, `chrono` |
+| 6 | 도서 관리 라이브러리 | 모듈, `pub`, 크레이트, `git` 의존성 |
+| 7 | 스터디 모임 달력 | 단위 테스트, JSON 저장, `thiserror` |
+| 8 | TODO 웹 앱 | Actix-web, `askama`, SQLite |
+| 9 | 썸네일 생성기 | 스레드, `Mutex`, 채널, Rayon |
+| 10 | 알고리즘 문제 | 투 포인터, 스택, 테스트 |
+
+각 장의 '예제 코드' 절에는 해당 장에서 등장하는 파일이 순서대로 실려 있다. 본문을 먼저 읽고, 코드는 필요한 부분만 참조해도 좋다.
+
+## Chapter 1. 시작하기 — Cargo 프로젝트와 첫 컴파일
+
+이 장에서 배우는 것
+
+- `cargo` 프로젝트의 최소 구조(`Cargo.toml` + `src/main.rs`)
+- `main` 함수가 프로그램의 진입점이라는 사실
+- `println!` 매크로로 표준 출력에 쓰는 방법
+- `cargo run`과 `rustc` 직접 컴파일의 차이
+
+왜 이 장을 읽는가
+
+프로그래밍 언어를 배울 때 첫 프로그램이 중요하지만, 사실 더 중요한 것은 **프로젝트가 어떻게 생겼는가**이다. 파이썬에서는 `.py` 파일 하나만 있으면 실행된다. 반면 러스트는 패키지 정의(`Cargo.toml`)와 소스 디렉터리(`src/`)가 분리되어 있고, 실행 파일은 컴파일 결과로 만들어진다. 이 차이를 처음부터 몸에 익히지 않으면 이후 장에서 만나는 모든 예제가 낯설게 느껴진다.
+
+이 장의 예제는 두 갈래다. 하나는 `cargo new`가 만들어 주는 표준적인 프로젝트이고, 다른 하나는 `Cargo.toml` 없이 `rustc main.rs`로 컴파일하는 최소 예제다. 전자는 앞으로 우리가 사용할 기본형이고, 후자는 "러스트는 결국 하나의 소스 파일을 기계어로 번역하는 컴파일러"라는 사실을 보여 준다. 두 방식을 나란히 놓고 보면 `cargo`가 대신 해 주는 일이 무엇인지 분명해진다.
+
+코드를 읽을 때는 `fn main()`의 위치, `Cargo.toml`의 `[package]` 항목, 그리고 `println!` 뒤에 붙은 느낌표에 주목하자. 느낌표는 이것이 함수가 아니라 **매크로**라는 표시다. 지금은 "포맷 문자열을 컴파일 시점에 검사하는 특별한 도구" 정도로 이해하면 충분하다.
+
+### 예제 코드
+
+#### `book.toml`
+
+이 파일은 이 책의 메타데이터를 정의하는 설정 파일입니다. `book` 섹션에서 책의 제목, 저자, 언어, 소스 디렉터리를 지정하고, `build` 섹션에서 빌드 출력 디렉터리를 설정합니다. 파이썬의 `pyproject.toml`이나 Node.js의 `package.json`과 유사한 역할을 하며, Rust 인사이트 북 전체의 성격(타이틀, 언어 등)을 결정짓는 핵심 설정 파일입니다.
+
+```toml
+[book]
+title = "러스트 프로그래밍 입문 예제 코드"
+authors = ["insightbook"]
+description = "러스트 프로그래밍 입문 예제 코드 및 요약"
+language = "ko"
+src = "build_source"
+
+[build]
+build-dir = "book"
+```
+
+#### `chapter2/hello_world/Cargo.toml`
+
+```toml
+[package]
+name = "hello_world"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter2/hello_world/src/main.rs`
+
+- **주요 개념**: 애플리케이션의 **진입점(Entry Point)**, `println!` 매크로
+
+**`Cargo.toml`**는 Cargo 기반 프로젝트의 최소 설정 파일입니다. `package` 이름은 `hello_world`, 버전은 `0.1.0`, Rust 에디션은 `2024`으로 지정합니다. `[dependencies]`는 비어 있으며, 별도의 외부 크레이트가 필요하지 않은 가장 단순한 형태의 프로그램입니다.
+
+**`src/main.rs`**는 Rust 프로그램의 **진입점**입니다. `main` 함수는 운영체제에 의해 프로그램 실행 시 가장 먼저 호출되는 필수 함수입니다. `println!` 매크로는 포맷팅된 텍스트를 표준 출력(콘솔)으로 출력합니다. `println!("Hello, Rust!")`는 "Hello, Rust!"와 개행 문자를, `println!()`는 개행 문자만 출력합니다.
+
+#### `chapter2/rustc/main.rs`
+
+- **주요 개념**: `cargo`를 거치지 않은 **원시 컴파일**, `rustc` 직접 사용
+
+`rustc`는 Rust의 참조 컴파일러로, `cargo` 없이도 파일을 직접 컴파일할 수 있습니다. `Cargo.toml` 없이 `src/main.rs`만 있는 minimal 프로젝트 구조입니다.
+
+```rust
+fn main() {
+    println!("Hello, world!");
+}
+```
+
+위 코드는 `rustc main.rs`와 같이 파일을 직접 컴파일하여 실행할 수 있습니다. `cargo new`로 프로젝트를 초기화하면 자동으로 `Cargo.toml`과 폴더 구조가 생성되지만, `rustc`를 사용하면 가볍게 실험 코드나 학습용 코드를 빠르게 테스트할 수 있습니다. `cargo`가 제공하는 빌드 자동화, 종속성 관리, 테스트 실행 등의 기능은 없지만, 가장 기본적인 Rust 코드의 컴파일과 실행 흐름을 이해하는 데 유용합니다.
+
+### 정리
+
+- 러스트 실행 파일은 소스에서 컴파일되어 만들어진다. 인터프리터가 한 줄씩 읽지 않는다.
+- `Cargo.toml`은 패키지 이름·버전·에디션·의존성을 기록하는 프로젝트 명세서다.
+- `fn main()`은 운영체제가 호출하는 진입점이며, 프로그램마다 하나만 존재한다.
+- `println!`은 매크로다. 괄호 안의 `{}` 자리에 인자를 채워 넣는다.
+
+> **다음 장** — 다음 장에서는 사용자 입력을 받아 프로그램이 반응하게 만들어 본다.
+
+## Chapter 2. 콘솔 입출력과 제어 흐름 — 계산 퀴즈
+
+이 장에서 배우는 것
+
+- `std::io::stdin()`으로 한 줄씩 입력 받기
+- `random_range`로 범위 난수 만들기
+- `match`로 모드 분기, `loop`와 `break`로 재시도 흐름 만들기
+- 문자열을 숫자로 바꾸는 `parse::<i32>()`와 `trim()`
+
+왜 이 장을 읽는가
+
+첫 장의 프로그램은 한 번 출력하고 끝났다. 이제 프로그램이 **입력에 반응**하도록 만든다. 여기서 파이썬과 가장 크게 갈리는 지점이 드러난다. 파이썬의 `input()`은 한 줄을 문자열로 돌려주고, 필요하면 `int()`로 바꾼다. 러스트도 흐름은 같지만, 입력을 담을 **가변 String을 미리 준비**하고 `read_line(&mut buf)`로 그 안에 채워 넣은 뒤, `trim().parse()`로 변환한다. 변환 실패는 `Result`로 돌아오므로 `unwrap()`이나 `match`로 처리해야 한다.
+
+예제는 덧셈·뺄셈 퀴즈를 세 문제 연속으로 출제한다. 구조를 크게 보면 세 덩어리다. 바깥의 `while`은 "맞힌 개수가 3개가 될 때까지"를 반복하고, 안쪽의 `match`는 이번 문제가 덧셈인지 뺄셈인지 고르며, 각 갈래의 `loop`는 정답을 맞힐 때까지 같은 문제를 다시 낸다. `break`가 어느 루프를 빠져나가는지가 이 장을 읽는 핵심이다.
+
+코드를 따라가다 보면 `mut`가 붙은 변수와 그렇지 않은 변수가 섞여 있는 것을 볼 수 있다. 맞힌 개수는 계속 바뀌므로 `let mut num_of_correct`, 입력 버퍼도 채워야 하므로 `let mut ans_input`이다. 반면 한 번 계산된 `op1`, `op2`는 다시 대입하지 않으므로 `mut`가 없다. 러스트는 이 차이를 컴파일러가 검사한다.
+
+### 예제 코드
+
+#### `chapter3/Cargo.toml`
+
+이 장의 예제는 덧셈과 뺄셈 퀴즈를 풀며 콘솔 입출력과 제어 흐름을 학습하는 프로그램입니다. `rand` 크레이트를 통해 난수를 생성하고, 사용자 입력을 받아 결과를 검증하는 흐름을 만듭니다.
+
+```toml
+[package]
+name = "arithmetic-operations-quiz"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rand = "0.9.1"
+```
+
+#### `chapter3/src/main.rs`
+
+- **주요 개념**: `rand` 크레이트를 통한 난수 생성, `match` 패턴 매칭, 가변 참조 관리
+
+이 프로그램은 총 3개의 계산 퀴즈를 출제하고 사용자의 정답을 확인하는 상호작용형 터미널 앱입니다. `rand::Rng` 트레이트를 통해 `random_range`로 난수를 생성하고, `match`로 퀴즈 모드(덧셈/뺄셈)를 분기 처리합니다. 가변 변수(`mut`)를 통해 정답 카운터를 관리하고, `loop` 내부의 `break`로 정답 시 다음 문제로 넘어가며, 오답 시 재시도하게 설계했습니다.
+
+```rust
+// rand 크레이트에서 난수 생성을 위한 Rng 트레이트를 가져옵니다.
+use rand::Rng;
+
+fn main() {
+    // 맞춘 정답 개수를 기록하는 가변 변수(mut)를 선언하고 0으로 초기화합니다.
+    let mut num_of_correct = 0;
+    // 맞춘 정답의 개수가 3개 미만인 동안 반복합니다. (총 3문제를 맞추면 루프 종료)
+    while num_of_correct < 3 {
+        // rand::rng().random_range(1..=2)를 통해 1 또는 2 중 하나의 난수를 생성하여 퀴즈 모드를 결정합니다.
+        let quiz_mode = rand::rng().random_range(1..=2);
+        // 생성된 퀴즈 모드(1 또는 2)에 따라 매칭을 수행합니다.
+        match quiz_mode {
+# 퀴즈 모드가 1인 경우 (덧셈 문제)
+            1 => loop {
+0 이상 100 미만의 정수 난수를 생성하여 첫 번째 피연산자로 지정합니다.
+                let op1 = rand::rng().random_range(0..100);
+0 이상 100 미만의 정수 난수를 생성하여 두 번째 피연산자로 지정합니다.
+                let op2 = rand::rng().random_range(0..100);
+# 화면에 문제를 출력합니다. (예: 30 + 45 = ??)
+                println!("{} + {} = ??", op1, op2);
+사용자에게 정답을 입력하라는 안내 메시지를 출력합니다.
+                println!("??의 값을 입력하세요:");
+입력을 저장할 가변(mut) String 인스턴스를 새롭게 생성합니다.
+                let mut ans_input = String::new();
+표준 입력(stdin)으로부터 한 줄을 읽어 ans_input 변수에 저장합니다. unwrap()은 에러 시 패닉을 발생시킵니다.
+                std::io::stdin().read_line(&mut ans_input).unwrap();
+입력값 앞뒤의 공백/줄바꿈 문자를 제거(.trim())하고 32비트 정수형(i32)으로 변환(.parse::<i32>())합니다.
+                let ans_input = ans_input.trim().parse::<i32>().unwrap();
+입력한 값이 두 피연산자의 합과 같다면 정답 처리합니다.
+                if ans_input == op1 + op2 {
+                    println!("정답!");
+맞춘 개수를 1 증가시킵니다.
+                    num_of_correct += 1;
+현재 루프(loop)를 탈출하여 다음 문제로 넘어갑니다.
+                    break;
+                } else {
+입력값이 틀린 경우 오답 메시지를 출력하고 이 문제(loop)를 다시 풉니다.
+                    println!("오답!");
+                }
+            },
+# 퀴즈 모드가 2인 경우 (뺄셈 문제)
+            2 => loop {
+0 이상 100 미만의 정수 난수를 생성하여 첫 번째 피연산자로 지정합니다.
+                let op1 = rand::rng().random_range(0..100);
+0 이상 100 미만의 정수 난수를 생성하여 두 번째 피연산자로 지정합니다.
+                let op2 = rand::rng().random_range(0..100);
+# 화면에 문제를 출력합니다. (예: 50 - 20 = ??)
+                println!("{} - {} = ??", op1, op2);
+사용자에게 정답을 입력하라는 안내 메시지를 출력합니다.
+                println!("??의 값을 입력하세요:");
+입력을 저장할 가변(mut) String 인스턴스를 새롭게 생성합니다.
+                let mut ans_input = String::new();
+표준 입력(stdin)으로부터 한 줄을 읽어 ans_input 변수에 저장합니다.
+                std::io::stdin().read_line(&mut ans_input).unwrap();
+입력값 앞뒤의 공백/줄바꿈 문자를 제거하고 정수로 파싱합니다.
+                let ans_input = ans_input.trim().parse::<i32>().unwrap();
+입력한 값이 두 피연산자의 차와 같다면 정답 처리합니다.
+                if ans_input == op1 - op2 {
+                    println!("정답!");
+맞춘 개수를 1 증가시킵니다.
+                    num_of_correct += 1;
+현재 루프를 탈출하여 다음 문제로 넘어갑니다.
+                    break;
+                } else {
+틀린 경우 오답 메시지를 출력하고 이 문제(loop)를 다시 풉니다.
+                    println!("오답!");
+                }
+            },
+1과 2 이외의 값은 발생할 수 없으므로 도달 불가능(unreachable!) 처리를 합니다.
+            _ => unreachable!(),
+        }
+    }
+3문제를 모두 맞추어 while 루프를 탈출하면 최종 클리어 메시지를 출력합니다.
+    println!("클리어!")
+}
+```
+
+### 정리
+
+- 입력은 `String` 버퍼에 읽어 들인 뒤 `trim()`과 `parse()`로 변환한다.
+- 난수는 `rand` 크레이트의 `random_range`로 만들고, 범위는 `1..=2`처럼 표현한다.
+- `loop`는 `break`로만 빠져나오는 무한 루프이고, `while`은 조건이 거짓이 되면 끝난다.
+- `match`는 모든 경우를 다루어야 하며, 빠진 갈래가 있으면 컴파일되지 않는다.
+
+> **다음 장** — 프로그램이 커지면 데이터를 변수 하나하나로 들고 다닐 수 없다. 다음 장에서 구조체와 열거형을 도입한다.
+
+## Chapter 3. 자료구조로 도메인 모델링하기 — 포커 게임
+
+이 장에서 배우는 것
+
+- 열거형 `Suit`과 구조체 `Card`로 카드라는 개념 표현하기
+- `derive`로 `Copy`, `Clone`, `PartialEq`, `Debug` 자동 구현하기
+- `shuffle`로 덱 섞기, `sort_by`로 정렬하기
+- 패(hand)의 조합을 판정하는 함수 설계
+
+왜 이 장을 읽는가
+
+앞 장까지 등장한 변수는 숫자와 문자열뿐이었다. 하지만 실제 프로그램은 "카드", "회원", "주문"처럼 **우리 머릿속에 있는 개념**을 다룬다. 러스트에서 이 개념을 타입으로 옮기는 도구가 구조체와 열거형이다. 포커 게임은 그 연습에 알맞다. 카드의 무늬는 정해진 네 가지 중 하나이므로 열거형이 맞고, 카드는 무늬와 숫자를 함께 가지므로 구조체가 맞다.
+
+이 장에서 눈여겨볼 부분은 `#[derive(...)]`다. `Copy`를 붙이면 카드를 함수에 넘길 때 소유권이 이동하지 않고 값이 복사된다. `PartialEq`를 붙이면 `==`로 비교할 수 있고, `Debug`를 붙이면 `{:?}`로 출력할 수 있다. 파이썬에서는 `__eq__`나 `__repr__`를 직접 작성해야 하는 일이지만, 러스트에서는 컴파일러가 기계적으로 만들어 준다.
+
+게임의 흐름은 단순하다. 덱을 만들고, 섞고, 다섯 장을 뽑고, 같은 무늬인지(플러시) 같은 숫자가 있는지(페어)를 검사한다. 여기서 `shuffle`은 `rand::seq::SliceRandom` 트레이트를 가져와야 쓸 수 있다는 점, 그리고 패를 정렬할 때 `sort_by`에 비교 함수를 넘긴다는 점을 기억하자. 정렬 기준을 값이 아니라 **함수로 전달**하는 방식은 파이썬의 `key=`와 비슷하지만, 러스트에서는 클로저의 타입까지 컴파일러가 확인한다.
+
+### 예제 코드
+
+#### `chapter4/Cargo.toml`
+
+이 장의 예제는 포커 카드 게임을 구현하며, 무작위성(`rand`)과 사용자 정의 데이터 모델(`Suit`, `Card`)을 학습합니다.
+
+```toml
+[package]
+name = "simple-poker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rand = "0.9.1"
+```
+
+#### `chapter4/src/main.rs`
+
+- **주요 개념**: `Suit` 열거형과 `Card` 구조체를 통한 도메인 모델링, `shuffle`로 카드 덱 무작위 섞기, 패(hand) 평가 로직
+
+이 프로그램은 덱에서 카드를 뽑아 패를 형성하고, 플러시(Flush), 페어(Pair) 등 포커 핸드 조합을 판정합니다. `rand::seq::SliceRandom` 트레이트의 `shuffle` 메서드로 카드 순서를 무작위로 변경하고, `derive` 매크로를 통해 `Copy`, `Clone`, `PartialEq`, `Debug` 트레이트를 자동으로 구현하여 비교와 디버그 출력을 가능하게 합니다.
+
+```rust
+// rand::seq::SliceRandom 트레이트를 가져옵니다. 벡터나 슬라이스를 무작위로 섞는(.shuffle()) 기능 등을 제공합니다.
+use rand::seq::SliceRandom;
+
+// Copy, Clone, PartialEq, Debug 트레이트를 Suit 열거형에 자동으로 구현(derive)합니다.
+// - Copy, Clone: 값 복사 가능
+// - PartialEq: suit끼리 비교 연산(==) 가능
+// - Debug: println!("{:?}", suit) 형태로 디버그용 출력 가능
+#[derive(Copy, Clone, PartialEq, Debug)]
+enum Suit {
+    Club,    // 클로버
+    Diamond, // 다이아몬드
+    Heart,   // 하트
+    Spade,   // 스페이드
+}
+
+// Card 구조체 역시 값 복사, 비교, 디버그 출력이 가능하도록 derive 매크로를 사용합니다.
+#[derive(Copy, Clone, PartialEq, Debug)]
+struct Card {
+    suit: Suit, // 카드의 무늬 (Club, Diamond, Heart, Spade)
+    rank: i32,  // 카드의 숫자 (1 ~ 13)
+}
+
+fn main() {
+    // 카드를 저장할 덱(deck)을 가변(mut) 벡터로 생성합니다.
+    let mut deck: Vec<Card> = Vec::new();
+    // 포커 카드의 4가지 무늬를 배열로 정의합니다.
+    let suits = [Suit::Club, Suit::Diamond, Suit::Heart, Suit::Spade];
+
+    // 덱 작성: 4가지 무늬와 1부터 13까지의 숫자를 조합하여 총 52장의 카드를 생성합니다.
+    for suit in suits {
+        for rank in 1..=13 {
+            // deck 벡터의 끝에 생성한 Card 구조체 인스턴스를 추가합니다.
+            deck.push(Card { suit, rank });
+        }
+    }
+
+    // 덱 섞기: 난수 생성기(rng)를 생성하고 deck 슬라이스를 무작위로 섞습니다.
+    let mut rng = rand::rng();
+    deck.shuffle(&mut rng);
+
+    // 덱 표시 (주석 처리된 코드)
+    // for card in &deck {
+    //     println!("{:?} {:}", card.suit, card.rank);
+    // }
+
+    // 플레이어가 쥘 카드 5장(패, hand)을 저장할 가변 벡터를 생성합니다.
+    let mut hand: Vec<Card> = Vec::new();
+    // 덱에서 카드 5장을 뽑아 패에 넣습니다.
+    for _ in 0..5 {
+        // deck.pop()은 옵셔널(Option<Card>)을 리턴하므로 unwrap()으로 값을 꺼냅니다. (덱이 비어있지 않다고 가정)
+        hand.push(deck.pop().unwrap());
+    }
+
+    // 패 정렬: 카드의 랭크(rank, 숫자)를 기준으로 오름차순 정렬합니다.
+    // cmp 메소드를 사용해 a의 rank와 b의 rank를 비교합니다.
+    hand.sort_by(|a, b| a.rank.cmp(&b.rank));
+
+    // 현재 가진 패 표시
+    println!("---Hand---");
+    // hand.iter().enumerate()를 통해 인덱스(0부터 시작)와 카드 객체를 함께 가져옵니다.
+    for (i, card) in hand.iter().enumerate() {
+        // 사용자 화면에는 1번부터 표시하기 위해 i + 1을 사용합니다.
+        println!("{:}: {:?} {:}", i + 1, card.suit, card.rank);
+    }
+
+    // 사용자에게 교환을 유도하는 출력
+    println!("교환하고 싶은 카드 번호를 입력하세요(예: 1 2 3)");
+
+    // 패 교환
+    // 표준 입력에서 교환할 카드 번호를 입력받습니다. (예: "1 2 3" 입력 시 1, 2, 3번째 카드를 교환)
+    let mut input = String::new();
+    std::io::stdin().read_line(&mut input).unwrap();
+    // 입력된 공백 기준 문자열들을 분리하고 각각 정수로 파싱하여 usize 형식의 벡터로 수집(collect)합니다.
+    let numbers: Vec<usize> = input
+        .split_whitespace()
+        .map(|x| x.parse().unwrap())
+        .collect::<Vec<usize>>();
+
+    // 입력받은 번호의 카드를 덱에서 새로 뽑은 카드로 바꿉니다.
+    for number in numbers {
+        // 입력 번호는 1-based이므로 0-based 인덱스로 맞추기 위해 number - 1을 사용합니다.
+        // 덱(deck) 맨 위에서 카드를 꺼내(pop) 해당 위치의 패에 덮어씁니다.
+        hand[number - 1] = deck.pop().unwrap();
+    }
+
+    // 패를 다시 숫자를 기준으로 오름차순 정렬합니다.
+    hand.sort_by(|a, b| a.rank.cmp(&b.rank));
+
+    // 교환 후 최종 패 표시
+    println!("---Hand---");
+    for card in &hand {
+        println!("{:?} {:}", card.suit, card.rank);
+    }
+
+    // 플러시(Flush) 확인: 5장의 카드가 모두 동일한 무늬(suit)인지 검사합니다.
+    // 패의 첫 번째 카드를 기준으로 잡고 (비어있지 않으므로 unwrap)
+    let suit = hand.first().unwrap().suit;
+    // 패의 모든(all) 카드가 기준 무늬와 일치하는지 검사합니다.
+    let flash = hand.iter().all(|c| c.suit == suit);
+
+    // 페어(Pair) 확인을 위한 카운트 계산
+    let mut count = 0;
+    // 모든 카드 쌍(i, j)을 비교하여 숫자가 일치하는 경우의 수를 셉니다.
+    for i in 0..hand.len() - 1 {
+        for j in i + 1..hand.len() {
+            // 숫자가 서로 같은 카드가 있으면 카운트를 증가시킵니다.
+            if hand[i].rank == hand[j].rank {
+                count += 1;
+            }
+        }
+    }
+
+    // 족보 판정 및 결과 출력
+    if flash {
+        // 모든 카드가 같은 무늬이면 플러시
+        println!("플러시!");
+    } else if count >= 3 {
+        // 같은 숫자의 쌍이 3개 이상이면 쓰리 카드 또는 그 이상 (예: Full House, Four of a kind 등도 여기에 걸림)
+        println!("쓰리 카드!");
+    } else if count == 2 {
+        // 같은 숫자의 쌍이 2개이면 투 페어
+        println!("투 페어!");
+    } else if count == 1 {
+        // 같은 숫자의 쌍이 1개이면 원 페어
+        println!("원 페어!");
+    } else {
+        // 아무것도 해당하지 않는 경우
+        println!("노 페어...")
+    }
+}
+```
+
+### 정리
+
+- 열거형은 '정해진 선택지', 구조체는 '여러 값을 묶은 레코드'를 표현한다.
+- `derive`는 반복적인 트레이트 구현을 컴파일 시점에 생성한다.
+- `shuffle`은 트레이트 메서드이므로 해당 트레이트를 `use`로 가져와야 한다.
+- 게임 규칙은 `impl` 블록의 메서드로 옮기면 `main`이 짧아진다.
+
+> **다음 장** — 다음 장에서는 카드 게임의 규칙을 메서드로 옮기고, 같은 프로그램을 네 번 고쳐 쓰며 계산기를 완성한다.
+
+## Chapter 4. 함수와 메서드 — 메모리 기능이 있는 계산기
+
+이 장에서 배우는 것
+
+- 토큰 분해 → 연산자 판별 → 결과 출력으로 이어지는 계산기 구조
+- `&mut` 가변 참조로 상태를 안전하게 갱신하기
+- `HashMap`과 `Entry` API로 이름 붙은 메모리 슬롯 관리하기
+- 연산자 우선순위와 괄호를 처리하는 재귀 하강 파서의 뼈대
+
+왜 이 장을 읽는가
+
+이 장은 같은 프로그램을 **네 번 고쳐 쓰는** 방식으로 진행된다. 5-2는 한 줄 입력을 공백으로 쪼개 계산하는 가장 단순한 형태다. 5-3은 `mem+`, `mem-` 명령을 받아 이전 결과를 누적하는 메모리를 추가한다. 5-4는 메모리를 `HashMap`으로 바꿔 `memA+`, `memB-`처럼 이름을 붙인 슬롯을 여러 개 둔다. 5-5는 토큰을 열거형으로 모델링하고 우선순위와 괄호를 처리하는 파서로 확장한다.
+
+이렇게 버전을 나열한 이유는, 기능이 늘어날 때 **코드가 어디에서 아파지는지**를 보여 주기 위해서다. 5-2에서는 `mem`이라는 변수 하나로 충분했다. 슬롯이 여러 개 필요해지는 순간 변수로는 감당할 수 없고, 키-값 자료구조가 필요해진다. `Entry` API는 "키가 있으면 갱신, 없으면 삽입"이라는 두 경우를 한 번에 처리하는 도구다. 파이썬의 `dict.setdefault`나 `collections.defaultdict`와 같은 자리를 러스트에서는 `Entry::Occupied`와 `Entry::Vacant`로 나누어 표현한다.
+
+소유권 관점에서도 이 장은 밀도가 높다. 메모리 갱신 함수는 `&mut f64`를 받고, 구조체 메서드는 `&mut self`를 받는다. 참조를 넘기면 소유권은 넘어가지 않지만, 동시에 **빌려주는 동안에는 다른 곳에서 수정할 수 없다**는 규칙이 따라온다. 계산기 정도의 규모에서는 자연스럽게 느껴지지만, 이 규칙이 뒤에 나오는 동시성 장에서 스레드 안전성을 보장하는 근거가 된다.
+
+
+### 예제 코드
+
+#### `chapter5/calculator-5-2/Cargo.toml`
+
+`calculator-5-2`는 사용자로부터 입력받은 수식을 파싱하고 연산을 수행하는 가장 기본적인 계산기입니다. 별도의 외부 크레이트 없이 표준 라이브러리만으로 구현되어 있으며, `match` 패턴 매칭을 통해 사칙연산을 처리합니다.
+
+```toml
+[package]
+name = "calculator-5-2"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter5/calculator-5-2/src/main.rs`
+
+- **주요 개념**: 표준 입력 기반 계산기, `match` 패턴 매칭, 불변 참조 관리
+
+키보드로 수식을 입력받아 실수형 연산을 수행하는 가장 기본적인 계산기입니다. `stdin().lines()`로 입력을 받아 라인 단위로 처리하며, 공백으로 분리된 토큰을 추출해 연산을 수행합니다. `match` 문으로 연산자에 따라 덧셈, 뺄셈, 곱셈, 나눗셈을 분기처리하고, 결과를 `print_output` 헬퍼 함수를 통해 형식화된 형태로 출력합니다.
+
+```rust
+// 표준 입력을 처리하기 위한 stdin 함수를 std::io 모듈에서 가져옵니다.
+use std::io::stdin;
+
+fn main() {
+    // stdin().lines()는 표준 입력으로부터 들어오는 입력을 한 줄씩 읽는 반복자(Iterator)를 반환합니다.
+    // 각 줄(line)이 입력될 때마다 loop가 수행됩니다.
+    for line in stdin().lines() {
+        // 1줄씩 읽어서 빈 줄이면 종료
+        // Result 에러를 처리하기 위해 unwrap()을 사용합니다.
+        let line = line.unwrap();
+        if line.is_empty() {
+            break;
+        }
+
+        // 공백문자를 기준으로 문자열을 쪼개어(split) 문자열 조각들의 벡토(Vec<&str>)를 만듭니다.
+        // 예: "3 + 5"는 ["3", "+", "5"]가 됩니다.
+        let tokens: Vec<&str> = line.split(char::is_whitespace).collect();
+
+        // 수식 계산
+        // 첫 번째 토큰(왼쪽 피연산자)을 실수형(f64)으로 파싱합니다.
+        let left: f64 = tokens[0].parse().unwrap();
+        // 세 번째 토큰(오른쪽 피연산자)을 실수형(f64)으로 파싱합니다.
+        let right: f64 = tokens[2].parse().unwrap();
+        // 두 번째 토큰(연산자)에 따라 match를 수행하여 적절한 연산을 결정합니다.
+        let result = match tokens[1] {
+            "+" => left + right, // 덧셈
+            "-" => left - right, // 뺄셈
+            "*" => left * right, // 곱셈
+            "/" => left / right, // 나눗셈
+            _ => {
+                // 정의되지 않은 연산자가 입력되면 unreachable!()을 통해 프로그램을 중단(패닉)시킵니다.
+                unreachable!()
+            }
+        };
+
+        // 계산된 결과를 출력 함수로 넘겨서 표시합니다.
+        print_output(result);
+    }
+}
+
+// 계산 결과를 지정된 포맷으로 출력하는 헬퍼 함수입니다.
+fn print_output(value: f64) {
+    println!("  => {}", value);
+}
+```
+
+#### `chapter5/calculator-5-3/Cargo.toml`
+
+`calculator-5-3`은 메모리를 저장하고 이전 결과를 Recall할 수 있는 메모리 기능이 있는 계산기입니다. `mem+` 및 `mem-` 명령을 통해 이전 계산 결과를 누적하거나 차감할 수 있으며, 가변 참조(`&mut`)를 통해 메모리 상태를 안전하게 관리합니다.
+
+```toml
+[package]
+name = "calculator-5-3"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter5/calculator-5-3/src/main.rs`
+
+- **주요 개념**: 메모리 기능이 있는 계산기, 가변 참조(`&mut`) 관리, 상태 유지
+
+계산기의 메모리를 활용해 이전 결과를 저장하고 재사용할 수 있는 계산기입니다. `mem+` 및 `mem-` 명령을 통해 현재 메모리에 값을 누적하거나 차감할 수 있으며, 가변 참조(`&mut f64`)를 통해 메모리 값을 안전하게 업데이트합니다. `eval_token` 함수는 `"mem"` 키워드를 해석해 메모리 값을 불러오거나 숫자로 파싱하고, `eval_expression`은 연산자 우선순위에 따라 사칙연산을 수행합니다.
+
+```rust
+// 표준 입력을 처리하기 위한 stdin 함수를 std::io 모듈에서 가져옵니다.
+use std::io::stdin;
+
+fn main() {
+    // 계산기의 메모리(M) 값을 저장할 64비트 실수형 가변 변수입니다. 0.0으로 초기화합니다.
+    let mut memory: f64 = 0.0;
+    // 이전 계산 결과를 임시 저장할 가변 변수입니다. mem+ / mem- 명령을 수행할 때 사용됩니다.
+    let mut prev_result: f64 = 0.0;
+
+    // 표준 입력으로부터 한 줄씩 읽는 루프입니다.
+    for line in stdin().lines() {
+        // 1줄씩 읽어서 빈 줄이면 종료
+        let line = line.unwrap();
+        if line.is_empty() {
+            break;
+        }
+
+        // 공백문자를 기준으로 문자열을 잘라 토큰 벡터를 만듭니다.
+        let tokens: Vec<&str> = line.split(char::is_whitespace).collect();
+
+        // 메모리 쓰기 명령 처리
+        // 첫 번째 토큰이 "mem+"인 경우: 현재 메모리에 이전 계산 결과를 더합니다.
+        if tokens[0] == "mem+" {
+            add_and_print_memory(&mut memory, prev_result);
+            continue; // 아래 수식 계산 단계를 거치지 않고 다음 루프로 넘어갑니다.
+        // 첫 번째 토큰이 "mem-"인 경우: 현재 메모리에서 이전 계산 결과를 뺍니다.
+        } else if tokens[0] == "mem-" {
+            // -prev_result를 더하는 방식으로 차감을 구현합니다.
+            add_and_print_memory(&mut memory, -prev_result);
+            continue; // 다음 루프로 넘어갑니다.
+        }
+
+        // 수식 계산
+        // 왼쪽 피연산자 토큰을 해석합니다. ("mem" 문자열이면 메모리 값을, 아니면 파싱한 숫자 값을 가져옵니다.)
+        let left: f64 = eval_token(tokens[0], memory);
+        // 오른쪽 피연산자 토큰을 해석합니다.
+        let right: f64 = eval_token(tokens[2], memory);
+        // 계산을 실행하고 결과를 result에 담습니다.
+        let result = eval_expression(left, tokens[1], right);
+
+        // 계산된 결과 표시
+        print_output(result);
+
+        // 이번 계산 결과를 다음 루프를 위해 prev_result에 업데이트합니다.
+        prev_result = result;
+    }
+}
+
+// 계산 결과를 지정된 형식으로 출력하는 함수입니다.
+fn print_output(value: f64) {
+    println!("  => {}", value);
+}
+
+// 메모리에 특정 값을 누적(가산/감산)하고 누적된 결과를 출력하는 헬퍼 함수입니다.
+// memory는 수정이 필요하므로 가변 참조(&mut f64)로 전달받습니다.
+fn add_and_print_memory(memory: &mut f64, prev_result: f64) {
+    // 참조 역참조 연산자(*)를 사용하여 실제 메모리 값을 업데이트합니다.
+    *memory += prev_result;
+    // 변경된 메모리 값을 화면에 출력합니다.
+    print_output(*memory);
+}
+
+// 토큰의 문자열을 실수로 변환하는 함수입니다.
+// 만약 토큰이 "mem"이라면 저장된 메모리(memory) 변수값을 그대로 반환하고,
+// 숫자를 나타내는 문자열이라면 실수형 f64로 파싱합니다.
+fn eval_token(token: &str, memory: f64) -> f64 {
+    if token == "mem" {
+        memory
+    } else {
+        token.parse().unwrap()
+    }
+}
+
+// 왼쪽 피연산자, 연산자 기호, 오른쪽 피연산자를 인자로 받아 연산 결과를 반환하는 함수입니다.
+fn eval_expression(left: f64, operator: &str, right: f64) -> f64 {
+    match operator {
+        "+" => left + right, // 덧셈
+        "-" => left - right, // 뺄셈
+        "*" => left * right, // 곱셈
+        "/" => left / right, // 나눗셈
+        _ => {
+            // 다른 잘못된 연산자가 올 경우 프로그램을 패닉 상태로 중단시킵니다.
+            unreachable!()
+        }
+    }
+}
+
+
+```
+
+#### `chapter5/calculator-5-4/Cargo.toml`
+
+가계부 CLI의 의존성 목록입니다. 날짜 처리(`chrono`), 인자 파싱(`clap`), CSV 입출력(`csv`), 직렬화(`serde`)를 한 번에 선언합니다.
+
+```toml
+[package]
+name = "calculator-5-4"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter5/calculator-5-4/src/main.rs`
+
+- **주요 개념**: 해시맵 기반 메모리 계산기, `Entry` API, 가변 참조 관리
+
+여러 개의 메모리 슬롯을 관리하며, `HashMap`을 통해 메모리 이름("A", "B" 등)을 키로 사용합니다. `memA+`와 같은 명령어로 기존 메모리 값을 누적하거나, 새로운 메모리 슬롯에 값을 저장할 수 있습니다. `Entry::Occupied`와 `Entry::Vacant`을 통해 키의 존재 여부에 따라 동작을 분기하며, 가변 참조(`&mut self`)를 통해 내부 `HashMap`의 무결성을 유지합니다.
+
+```rust
+// std 라이브러리에서 HashMap, Entry 진입점, 그리고 stdin 함수를 가져옵니다.
+use std::{
+    collections::{HashMap, hash_map::Entry},
+    io::stdin,
+};
+
+fn main() {
+    // 여러 개의 메모리 슬롯을 가질 수 있는 Memory 구조체의 인스턴스를 가변 변수로 생성합니다.
+    let mut memory = Memory::new();
+    // 이전 계산 결과를 보관할 변수입니다. (초기값은 0.0)
+    let mut prev_result: f64 = 0.0;
+
+    // 표준 입력으로부터 한 줄씩 받아오는 반복문입니다.
+    for line in stdin().lines() {
+        // 1줄씩 읽어서 빈 줄이면 종료
+        let line = line.unwrap();
+        if line.is_empty() {
+            break;
+        }
+
+        // 공백문자를 기준으로 입력 한 줄을 여러 토큰으로 쪼갭니다.
+        let tokens: Vec<&str> = line.split(char::is_whitespace).collect();
+
+        // 메모리 관련 명령인지 확인 (예: "memA+", "memB-" 등)
+        let is_memory = tokens[0].starts_with("mem");
+        // 메모리 연산이고 맨 끝 문자가 '+'인 경우 (예: memA+는 이전 결과를 memA 메모리에 더함)
+        if is_memory && tokens[0].ends_with('+') {
+            let result = memory.add(tokens[0], prev_result);
+            print_output(result);
+            continue; // 아래 일반 수식 계산을 건너뛰고 다음 입력으로 넘어갑니다.
+        // 메모리 연산이고 맨 끝 문자가 '-'인 경우 (예: memA-는 이전 결과를 memA 메모리에서 뺌)
+        } else if is_memory && tokens[0].ends_with('-') {
+            // 빼야 하므로 음수값(-prev_result)을 넘겨서 더해줍니다.
+            let result = memory.add(tokens[0], -prev_result);
+            print_output(result);
+            continue; // 다음 입력으로 넘어갑니다.
+        }
+
+        // 수식 계산
+        // 왼쪽 토큰을 평가합니다. "memA"와 같이 mem으로 시작하면 메모리에서 불러오고 아니면 숫자로 변환합니다.
+        let left: f64 = eval_token(tokens[0], &memory);
+        // 오른쪽 토큰을 평가합니다.
+        let right: f64 = eval_token(tokens[2], &memory);
+        // 왼쪽 피연산자, 연산자, 오른쪽 피연산자를 이용하여 계산 결과를 얻습니다.
+        let result = eval_expression(left, tokens[1], right);
+        // (기존 코드 유지) 연산자에 대해 한 번 더 매칭을 수행합니다.
+        match tokens[1] {
+            "+" => left + right,
+            "-" => left - right,
+            "*" => left * right,
+            "/" => left / right,
+            _ => {
+                // 입력이 올바르지 않으면 프로그램을 패닉시킵니다.
+                unreachable!()
+            }
+        };
+
+        // 최종 계산 결과 출력
+        print_output(result);
+
+        // 다음 연산을 위해 이번 계산 결과를 prev_result에 보관합니다.
+        prev_result = result;
+    }
+}
+
+// 계산 결과값을 출력하는 함수입니다.
+fn print_output(value: f64) {
+    println!("  => {}", value);
+}
+
+// 여러 메모리 슬롯을 Map 형태로 보관하는 구조체 정의
+struct Memory {
+    // 키는 메모리 이름(예: "A", "B"), 값은 실수형(f64)
+    slots: HashMap<String, f64>,
+}
+impl Memory {
+    // Memory 인스턴스를 초기화하여 생성하는 연관 함수(생성자)
+    fn new() -> Self {
+        Self {
+            slots: HashMap::new(),
+        }
+    }
+
+    // 메모리 슬롯에 값을 가산/감산하는 메서드
+    // 가변 참조(&mut self)를 통해 내부 HashMap을 수정합니다.
+    fn add(&mut self, token: &str, prev_result: f64) -> f64 {
+        // "memA+"에서 메모리 이름 부분인 "A"만 추출합니다. (인덱스 3부터 맨 끝 이전까지)
+        let slot_name = token[3..token.len() - 1].to_string();
+        // HashMap의 entry API를 이용하여 해당 키의 상태에 따라 동작을 분기합니다.
+        match self.slots.entry(slot_name) {
+            // 이미 키가 존재하는 경우 (Occupied)
+            Entry::Occupied(mut entry) => {
+                // 메모리를 찾았으므로 기존 값에 prev_result를 더해 업데이트합니다.
+                *entry.get_mut() += prev_result;
+                // 업데이트된 최종 값을 반환합니다.
+                *entry.get()
+            }
+            // 키가 존재하지 않는 경우 (Vacant)
+            Entry::Vacant(entry) => {
+                // 메모리를 새로 만들고 전달받은 prev_result를 저장합니다.
+                entry.insert(prev_result);
+                // 저장한 결과값을 그대로 반환합니다.
+                prev_result
+            }
+        }
+    }
+
+    // 특정 메모리 슬롯의 값을 조회하는 메서드 (읽기 전용이므로 &self)
+    fn get(&self, token: &str) -> f64 {
+        // "memA"에서 "mem" 이후의 문자열인 "A"만 추출하여 슬롯명으로 사용합니다.
+        let slot_name = &token[3..];
+        // HashMap에서 해당 슬롯명의 값을 찾습니다.
+        match self.slots.get(slot_name) {
+            // 저장된 메모리 값이 있으면 역참조하여 복사된 값을 반환합니다.
+            Some(value) => *value,
+            // 저장된 메모리 값이 없으면 기본값인 0.0을 반환합니다.
+            None => 0.0,
+        }
+    }
+}
+
+// 토큰을 실제 연산 가능한 실수형 f64 값으로 변환(평가)하는 함수
+fn eval_token(token: &str, memory: &Memory) -> f64 {
+    // 토큰이 "mem"으로 시작하면 메모리 객체에서 값을 꺼내옵니다.
+    if token.starts_with("mem") {
+        memory.get(token)
+    // "mem"이 아니면 숫자로 파싱하여 반환합니다.
+    } else {
+        token.parse().unwrap()
+    }
+}
+
+// 사칙연산을 직접 계산해주는 함수
+fn eval_expression(left: f64, operator: &str, right: f64) -> f64 {
+    match operator {
+        "+" => left + right, // 덧셈
+        "-" => left - right, // 뺄셈
+        "*" => left * right, // 곱셈
+        "/" => left / right, // 나눗셈
+        _ => {
+            // 정의되지 않은 연산자가 입력되면 패닉 발생
+            unreachable!()
+        }
+    }
+}
+```
+
+#### `chapter5/calculator-5-5/Cargo.toml`
+
+`calculator-5-5`는 토큰 기반 식 파서 계산기로, 열거형 `Token`을 정의해 산식의 구성 요소를 모델화합니다. 산식의 우선순위(덧셈/뺄셈 > 곱셈/나눗셈 > 단항)를 준수하며, 괄호 표현식까지 지원합니다. `Token::split` 메서드를 통해 입력된 문자열을 토큰화하고, `eval_expression` 등을 통해 전체 산식을 평가합니다.
+
+```toml
+[package]
+name = "calculator-5-5"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter5/calculator-5-5/src/main.rs`
+
+- **주요 개념**: 토큰 기반 식 파서 계산기, 우선순위 해석, 열거형 모델링
+
+입력된 문자열을 토큰으로 분해해 산식의 구조를 분석하고, 연산자 우선순위에 따라 계산을 수행하는 고급 계산기입니다. `Token` 열거형을 통해 숫자, 메모리 참조, 연산자, 괄호를 구분하며, `into_par_iter`를 이용한 파싱 흐름(primary → multiplicative → additive)을 통해 올바른 계산 순서를 보장합니다. `mem` 접두사를 사용한 메모리 명령어 지원으로 메모리 기능까지 겸비하고 있습니다.
+
+```rust
+// std 라이브러리에서 HashMap, Entry 진입점, 그리고 stdin 함수를 가져옵니다.
+use std::{
+ collections::{HashMap, hash_map::Entry},
+ io::stdin,
+};
+
+fn main() {
+ // 여러 개의 메모리 슬롯을 가질 수 있는 Memory 구조체의 인스턴스를 가변 변수로 생성합니다.
+ let mut memory = Memory::new();
+ // 이전 계산 결과를 보관할 변수입니다. (초기값은 0.0)
+ let mut prev_result: f = 0.;
+
+ // 표준 입력으로부터 한 줄씩 받아오는 반복문입니다.
+ for line in stdin().lines() {
+ // 1줄씩 읽어서 빈 줄이면 종료
+ let line = line.unwrap();
+ if line.is_empty() {
+ break;
+ }
+
+ // 공백문자를 기준으로 입력 한 줄을 여러 토큰으로 쪼갭니다.
+ let tokens: Vec<&str> = line.split(char::is_whitespace).collect();
+
+ // 메모리 관련 명령인지 확인 (예: "memA+", "memB-" 등)
+ let is_memory = tokens.starts_with("mem");
+ // 메모리 연산이고 맨 끝 문자가 '+'인 경우 (예: memA+는 이전 결과를 memA 메모리에 더함)
+ if is_memory && tokens.ends_with('+') {
+ let result = memory.add(tokens, prev_result);
+ print_output(result);
+ continue; // 아래 일반 수식 계산을 건너뛰고 다음 입력으로 넘어갑니다.
+ // 메모리 연산이고 맨 끝 문자가 '-'인 경우 (예: memA-는 이전 결과를 memA 메모리에서 뺌)
+ } else if is_memory && tokens.ends_with('-') {
+ // 빼야 하므로 음수값(-prev_result)을 넘겨서 더해줍니다.
+ let result = memory.add(tokens, -prev_result);
+ print_output(result);
+ continue; // 다음 입력으로 넘어갑니다.
+ }
+
+ // 수식 계산
+ // 왼쪽 토큰을 평가합니다. "memA"와 같이 mem으로 시작하면 메모리에서 불러오고 아니면 숫자로 변환합니다.
+ let left: f = eval_token(tokens, &memory);
+ // 오른쪽 토큰을 평가합니다.
+ let right: f = eval_token(tokens, &memory);
+ // 왼쪽 피연산자, 연산자, 오른쪽 피연산자를 이용하여 계산 결과를 얻습니다.
+ let result = eval_expression(left, tokens, right);
+ // (기존 코드 유지) 연산자에 대해 한 번 더 매칭을 수행합니다.
+ match tokens {
+ "+" => left + right,
+ "-" => left - right,
+ "*" => left * right,
+ "/" => left / right,
+ _ => {
+ // 입력이 올바르지 않으면 프로그램을 패닉시킵니다.
+ unreachable!()
+ }
+ };
+
+ // 최종 계산 결과 출력
+ print_output(result);
+
+ // 다음 연산을 위해 이번 계산 결과를 prev_result에 보관합니다.
+ prev_result = result;
+ }
+}
+
+// 계산 결과값을 출력하는 함수입니다.
+fn print_output(value: f64) {
+ println!(" => {}", value);
+}
+
+// 여러 메모리 슬롯을 Map 형태로 보관하는 구조체 정의
+struct Memory {
+ // 키는 메모리 이름(예: "A", "B"), 값은 실수형(f64)
+ slots: HashMap<String, f64>,
+}
+impl Memory {
+ // Memory 인스턴스를 초기화하여 생성하는 연관 함수(생성자)
+ fn new() -> Self {
+ Self {
+ slots: HashMap::new(),
+ }
+ }
+
+ // 메모리 슬롯에 값을 가산/감산하는 메서드
+ // 가변 참조(&mut self)를 통해 내부 HashMap을 수정합니다.
+ fn add(&mut self, token: &str, prev_result: f64) -> f {
+ // "memA+"에서 메모리 이름 부분인 "A"만 추출합니다. (인덱스 3부터 맨 끝 이전까지)
+ let slot_name = token[3..token.len() - 1].to_string();
+ // HashMap의 entry API를 이용하여 해당 키의 상태에 따라 동작을 분기합니다.
+ match self.slots.entry(slot_name) {
+ // 이미 키가 존재하는 경우 (Occupied)
+ Entry::Occupied(mut entry) => {
+ // 메모리를 찾았으므로 기존 값에 prev_result를 더해 업데이트합니다.
+ *entry.get_mut() += prev_result;
+ // 업데이트된 최종 값을 반환합니다.
+ *entry.get()
+ }
+ // 키가 존재하지 않는 경우 (Vacant)
+ Entry::Vacant(entry) => {
+ // 메모리를 새로 만들고 전달받은 prev_result를 저장합니다.
+ entry.insert(prev_result);
+ // 저장한 결과값을 그대로 반환합니다.
+ prev_result
+ }
+ }
+ }
+
+ // 특정 메모리 슬롯의 값을 조회하는 메서드 (읽기 전용이므로 &self)
+ fn get(&self, token: &str) -> f {
+ // "memA"에서 "mem" 이후의 문자열인 "A"만 추출하여 슬롯명으로 사용합니다.
+ let slot_name = &token[3..];
+ // HashMap에서 해당 슬롯명의 값을 찾습니다.
+ match self.slots.get(slot_name) {
+ // 저장된 메모리 값이 있으면 역참조하여 복사된 값을 반환합니다.
+ Some(value) => *value,
+ // 저장된 메모리 값이 없으면 기본값인 0.0을 반환합니다.
+ None => 0.,
+ }
+ }
+}
+
+// 토큰을 실제 연산 가능한 실수형 f 값으로 변환(평가)하는 함수
+fn eval_token(token: &str, memory: &Memory) -> f {
+ // 토큰이 "mem"으로 시작하면 메모리 객체에서 값을 꺼내옵니다.
+ if token.starts_with("mem") {
+ memory.get(token)
+ // "mem"이 아니면 숫자로 파싱하여 반환합니다.
+ } else {
+ token.parse().unwrap()
+ }
+}
+
+// 사칙연산을 직접 계산해주는 함수
+fn eval_expression(left: f, operator: &str, right: f64) -> f {
+ match operator {
+ "+" => left + right, // 덧셈
+ "-" => left - right, // 뺄셈
+ "*" => left * right, // 곱셈
+ "/" => left / right, // 나눗셈
+ _ => {
+ // 정의되지 않은 연산자가 입력되면 패닉 발생
+ unreachable!()
+ }
+ }
+}
+```
+
+### 정리
+
+- 기능이 늘어나면 변수 → 구조체 → 컬렉션 순으로 상태 표현이 바뀐다.
+- `&mut` 참조는 소유권을 넘기지 않고 값을 고치는 유일한 방법이다.
+- `Entry` API는 '있으면 갱신, 없으면 삽입'을 한 번의 조회로 처리한다.
+- 우선순위 파서는 낮은 우선순위부터 재귀적으로 내려가며 식을 나눈다.
+
+> **다음 장** — 다음 장에서는 계산 결과를 파일에 남기는 가계부 CLI를 만든다.
+
+## Chapter 5. 파일 입출력과 CLI — 가계부 프로그램
+
+이 장에서 배우는 것
+
+- `clap`으로 서브커맨드(`New`, `Deposit`, `Withdraw`, `Import`, `Report`) 정의하기
+- `serde`와 `csv`로 구조체를 파일에 쓰고 다시 읽기
+- `chrono`로 날짜를 다루고 `HashMap`으로 월별 집계하기
+- 실패할 수 있는 작업에서 `?`로 에러를 위로 전달하기
+
+왜 이 장을 읽는가
+
+지금까지 프로그램은 실행할 때마다 상태가 초기화되었다. 가계부는 다르다. 프로그램을 껐다 켜도 입출금 내역이 남아 있어야 하므로, 데이터를 파일에 저장하고 다시 읽어야 한다. 이 장은 **작은 CLI 애플리케이션의 전형적인 골격**을 보여 준다. 명령줄 인자를 해석하고, 파일을 읽고, 결과를 표로 출력하는 흐름이다.
+
+`clap`은 인자 파싱을 구조체 선언만으로 처리한다. `#[derive(Parser)]`를 붙인 구조체에 `#[clap(subcommand)]` 필드를 두고, `#[derive(Subcommand)]` 열거형에 각 명령을 나열하면 `--help`와 오류 메시지까지 자동으로 만들어진다. 파이썬의 `argparse`를 손으로 설정하던 일을 타입 선언으로 대신하는 셈이다.
+
+파일 쪽에서는 `serde`가 구조체와 CSV 레코드 사이를 연결한다. `#[derive(Serialize, Deserialize)]`만 붙이면 필드 이름을 기준으로 직렬화 규칙이 생성된다. `csv::Reader`와 `Writer`는 이 규칙을 이용해 한 줄씩 읽고 쓴다. 날짜는 `chrono::NaiveDate`로 받아 `%Y-%m-%d` 형식으로 저장하고, 리포트는 `HashMap<년월, 금액>`에 누적해 만든다.
+
+이 장에서 처음으로 `?` 연산자가 본격적으로 등장한다. 파일 열기, CSV 파싱, 날짜 파싱은 모두 실패할 수 있다. `unwrap()`으로 즉시 죽이는 대신 `?`를 쓰면 에러가 호출자에게 전달되고, 최종적으로 `main`이 `Result`를 돌려주며 종료 코드로 이어진다. "실패는 값이다"라는 러스트의 태도가 코드에 그대로 드러난다.
+
+### 예제 코드
+
+#### `chapter6/Cargo.toml`
+
+가계부 CLI의 의존성 목록입니다. 날짜 처리(`chrono`), 인자 파싱(`clap`), CSV 입출력(`csv`), 직렬화(`serde`)를 한 번에 선언합니다.
+
+```toml
+[package]
+name = "ledger"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4.41", features = ["serde"] }
+clap = { version = "4.5.38", features = ["derive"] }
+csv = "1.3.1"
+serde = { version = "1.0.219", features = ["derive"] }
+```
+
+#### `chapter6/src/main.rs`
+
+- **주요 개념**: CSV 기반 가계부 CLI, 서브커맨드 패턴, 해시맵 기반 월간 리포트
+
+클래식한 명령줄 가계부 프로그램입니다. `clap`로 서브커맨드(`New`, `Deposit`, `Withdraw`, `Import`, `Report`)를 파싱하고, `serde`와 `csv`를 통해 CSV 파일의 저장과 역직렬화를 수행합니다. `chrono`로 날짜를 관리하고, `HashMap`을 활용해 월별 금액 누적 리포트를 생성합니다. 구조체와 열거형에 `#[derive(Args)]` 및 `#[derive(Subcommand)]` 매크로를 적용해 커맨드라인 인자 파싱을 자동화했습니다.
+
+```rust
+use std::{collections::HashMap, fs::OpenOptions};
+
+use chrono::NaiveDate;
+use clap::{Args, Parser, Subcommand};
+use csv::{Reader, Writer, WriterBuilder};
+use serde::{Deserialize, Serialize};
+
+// App 구조체에 Parser 매크로를 유도(derive)하여 커맨드라인 애플리케이션의 시작점으로 설정합니다.
+// 버전 정보를 "1.0"으로 지정합니다.
+#[derive(Parser)]
+#[clap(version = "1.0")]
+struct App {
+    // 세부 명령 처리를 위한 서브커맨드 구조체(Command)를 포함합니다.
+    #[clap(subcommand)]
+    command: Command,
+}
+
+// 하위 명령어(서브커맨드)들을 정의하는 열거형(Enum)입니다.
+#[derive(Subcommand)]
+enum Command {
+    /// 신규 계좌 작성 (NewArgs 인자를 받음)
+    New(NewArgs),
+    /// 계좌 입금 (DepositArgs 인자를 받음)
+    Deposit(DepositArgs),
+    /// 계좌 출금 (WithdrawArgs 인자를 받음)
+    Withdraw(WithdrawArgs),
+    /// CSV에서 가져오기 (ImportArgs 인자를 받음)
+    Import(ImportArgs),
+    /// 리포트 작성 (ReportArgs 인자를 받음)
+    Report(ReportArgs),
+}
+
+// 신규 계좌 생성 명령어의 인자를 정의하는 구조체입니다.
+#[derive(Args)]
+struct NewArgs {
+    // 계좌 이름 (예: 사용자 이름 또는 파일명으로 활용됨)
+    account_name: String,
+}
+
+impl NewArgs {
+    // 신규 계좌 생성 명령을 실행하는 함수입니다.
+    fn run(&self) {
+        // 계좌 이름에 ".csv" 확장자를 붙여 파일명을 생성합니다.
+        let file_name = format!("{}.csv", self.account_name);
+        // 주어진 파일명으로 새로운 CSV 파일을 쓰기 모드로 엽니다. (에러 발생 시 unwrap으로 패닉)
+        let mut writer = Writer::from_path(file_name).unwrap();
+        // 헤더 레코드인 "날짜", "용도", "금액" 열을 파일에 기록합니다.
+        writer.write_record(["날짜", "용도", "금액"]).unwrap();
+        // 버퍼에 남아있는 모든 데이터를 파일에 완전히 저장(플러시)합니다.
+        writer.flush().unwrap();
+    }
+}
+
+// 입금 명령어의 인자를 정의하는 구조체입니다.
+#[derive(Args)]
+struct DepositArgs {
+    account_name: String, // 계좌 이름
+    date: NaiveDate,      // 입금 날짜 (YYYY-MM-DD)
+    usage: String,        // 입금 용도
+    amount: u32,          // 입금 금액 (양수)
+}
+
+impl DepositArgs {
+    // 입금 명령을 실행하는 함수입니다.
+    fn run(&self) {
+        // 기존 파일 끝에 데이터를 추가하기 위해 OpenOptions를 생성하고
+        // 쓰기 권한(write)과 덧붙이기(append) 모드를 켭니다.
+        let open_option = OpenOptions::new()
+            .write(true)
+            .append(true) // 추가 모드 활성화 (기존 데이터 보존)
+            .open(format!("{}.csv", self.account_name))
+            .unwrap();
+        // 파일 쓰기 옵션을 사용하여 CSV Writer 인스턴스를 생성합니다.
+        let mut writer = Writer::from_writer(open_option);
+        // 날짜, 용도, 금액을 순서대로 포맷하여 CSV 레코드로 기록합니다.
+        writer
+            .write_record(&[
+                self.date.format("%Y-%m-%d").to_string(), // 날짜를 YYYY-MM-DD 문자열로 포맷팅
+                self.usage.to_string(),
+                self.amount.to_string(),
+            ])
+            .unwrap();
+        // 버퍼를 비워 변경 내용을 디스크에 반영합니다.
+        writer.flush().unwrap();
+    }
+}
+
+// 출금 명령어의 인자를 정의하는 구조체입니다.
+#[derive(Args)]
+struct WithdrawArgs {
+    account_name: String, // 계좌 이름
+    date: NaiveDate,      // 출금 날짜 (YYYY-MM-DD)
+    usage: String,        // 출금 용도
+    amount: u32,          // 출금 금액
+}
+
+impl WithdrawArgs {
+    // 출금 명령을 실행하는 함수입니다. (입금과 유사하지만 금액 앞에 마이너스가 붙습니다)
+    fn run(&self) {
+        // 기존 파일에 이어서 기록할 수 있도록 쓰기 및 추가 모드로 파일을 엽니다.
+        let open_option = OpenOptions::new()
+            .write(true)
+            .append(true) // 추가 모드
+            .open(format!("{}.csv", self.account_name))
+            .unwrap();
+        // CSV Writer를 생성합니다.
+        let mut writer = Writer::from_writer(open_option);
+        // 출금 금액이므로 금액 앞에 "-"를 붙여서 저장합니다.
+        writer
+            .write_record(&[
+                self.date.format("%Y-%m-%d").to_string(),
+                self.usage.to_string(),
+                format!("-{}", self.amount), // 음수 기호 추가
+            ])
+            .unwrap();
+    }
+}
+
+// 외부 CSV 파일 데이터를 현재 계좌 파일로 가져오는 명령어의 인자입니다.
+#[derive(Args)]
+struct ImportArgs {
+    src_file_name: String,    // 가져올 소스 CSV 파일 경로
+    dst_account_name: String, // 저장할 타겟 계좌 이름
+}
+
+impl ImportArgs {
+    // 파일 가져오기 명령을 실행하는 함수입니다.
+    fn run(&self) {
+        // 대상 계좌 파일의 끝에 추가하기 위해 쓰기 및 추가 모드로 파일을 엽니다.
+        let open_option = OpenOptions::new()
+            .write(true)
+            .append(true) // 추가 모드
+            .open(format!("{}.csv", self.dst_account_name))
+            .unwrap();
+        // 데이터를 단순히 덧붙이기 위해, 헤더 정보(날짜, 용도, 금액 등)는 다시 쓰지 않도록
+        // has_headers(false) 옵션으로 설정된 Writer를 생성합니다.
+        let mut writer = WriterBuilder::new()
+            .has_headers(false)
+            .from_writer(open_option);
+        // 소스 CSV 파일을 읽어들이기 위해 Reader를 엽니다.
+        let mut reader = Reader::from_path(&self.src_file_name).unwrap();
+        // 소스 파일의 행을 돌며 Record 구조체 타입으로 역직렬화(deserialize)합니다.
+        for result in reader.deserialize() {
+            let record: Record = result.unwrap();
+            // 읽어온 레코드를 타겟 파일에 차례대로 직렬화하여 기록합니다.
+            writer.serialize(record).unwrap();
+        }
+    }
+}
+
+// CSV 파일의 레코드 레이아웃에 매핑되는 구조체입니다.
+// serde를 이용해 날짜, 용도, 금액 필드를 자동으로 변환합니다.
+#[derive(Serialize, Deserialize)]
+struct Record {
+    날짜: NaiveDate,
+    용도: String,
+    금액: i32, // 출금은 음수가 될 수 있으므로 부호가 있는 i32를 사용합니다.
+}
+
+// 계좌 정보의 월별 리포트를 요약하기 위한 인자 구조체입니다.
+#[derive(Args)]
+struct ReportArgs {
+    // 리포트를 생성할 여러 CSV 파일들의 목록
+    files: Vec<String>,
+}
+
+impl ReportArgs {
+    // 리포트 생성 명령을 실행하는 함수입니다.
+    fn run(&self) {
+        // 월별 금액의 합계를 저장할 해시맵을 생성합니다. (키: "YYYY-MM", 값: 금액 합계)
+        let mut map = HashMap::new();
+        // 지정된 파일들을 하나씩 처리합니다.
+        for file in &self.files {
+            // 파일을 읽을 Reader를 생성합니다.
+            let mut reader = Reader::from_path(file).unwrap();
+            // 각 행을 돌며 Record로 변환하여 월별 금액 누적을 진행합니다.
+            for result in reader.deserialize() {
+                let record: Record = result.unwrap();
+                // 날짜를 "YYYY-MM" 형식으로 포맷팅하여 해시맵의 키로 사용하며
+                // 키가 없으면 기본값인 0을 삽입한 뒤, 참조를 얻어 해당 키에 해당하는 금액을 더해줍니다.
+                let sum = map
+                    .entry(record.날짜.format("%Y-%m").to_string())
+                    .or_insert(0);
+                *sum += record.금액;
+            }
+        }
+        // 최종 요약된 월별 가계부 금액 상태를 디버그 형식으로 콘솔에 출력합니다.
+        println!("{:?}", map);
+    }
+}
+
+// 애플리케이션의 엔트리 포인트(진입점)인 main 함수입니다.
+fn main() {
+    // 커맨드라인 인자들을 파싱하여 App 구조체 인스턴스를 얻습니다.
+    let args = App::parse();
+    // 매치(match) 문을 통해 입력된 서브커맨드에 해당하는 실행 로직(run)을 처리합니다.
+    match args.command {
+        Command::New(args) => args.run(),
+        Command::Deposit(args) => args.run(),
+        Command::Withdraw(args) => args.run(),
+        Command::Import(args) => args.run(),
+        Command::Report(args) => args.run(),
+    }
+}
+```
+
+### 정리
+
+- CLI는 '인자 파싱 → 파일 읽기 → 로직 → 파일 쓰기/출력'의 네 단계로 나눈다.
+- `derive` 매크로는 인자 파싱과 직렬화 규칙을 선언만으로 만들어 준다.
+- `?`는 실패를 즉시 반환하되, 호출자는 에러의 종류를 타입으로 알 수 있다.
+- 집계는 `HashMap`에 누적하고, 출력 직전에 정렬해 결정적인 순서를 만든다.
+
+> **다음 장** — 다음 장에서는 코드를 여러 파일과 크레이트로 나누는 방법을 다룬다.
+
+## Chapter 6. 라이브러리·모듈·크레이트 — 코드를 나누고 공개하기
+
+이 장에서 배우는 것
+
+- `mod`와 파일 트리로 모듈 나누기
+- `pub`으로 공개 범위 정하기
+- `src/bin/`에 여러 실행 파일 두기
+- `git` 의존성으로 원격 크레이트 가져오기
+
+왜 이 장을 읽는가
+
+파일 하나가 수백 줄을 넘어가면 `main`부터 읽기 어려워진다. 이 장은 코드를 **역할별로 나누고, 필요한 부분만 공개하는** 방법을 다룬다. 러스트의 모듈 시스템은 디렉터리 구조와 거의 일치한다. `src/lib.rs`에서 `pub mod library;`라고 선언하면 `src/library/mod.rs`(또는 `src/library.rs`)가 그 모듈의 본문이 된다. 그 아래 `book.rs`, `bookshelf.rs`는 다시 `pub mod book;`처럼 연결된다.
+
+여기서 중요한 것은 `pub`의 의미다. 러스트는 기본이 비공개이므로, 공개하지 않은 항목은 같은 크레이트 안에서도 모듈 경계를 넘어 접근할 수 없다. 이는 파이썬의 `_private` 관례와 다르다. 관례가 아니라 **컴파일러가 강제하는 규칙**이다. 덕분에 라이브러리의 공개 API를 의도적으로 좁게 유지할 수 있다.
+
+예제는 책 관리 시스템을 두 갈래로 보여 준다. `my_library`는 `Book`과 `Bookshelf`를 담은 라이브러리 크레이트이고, `another_bin`과 `use_remote_crate`는 그것을 소비하는 실행 파일이다. `bookshelf.rs`에서는 외부 크레이트 `fuzzy_matcher`를 사용해 제목 검색을 구현한다. 마지막 예제는 `Cargo.toml`에 `git` 주소를 적어 원격 저장소의 크레이트를 의존성으로 가져오는 방법을 보여 준다.
+
+`#[derive(Debug)]`가 다시 등장하는 것도 눈여겨볼 만하다. 라이브러리를 만들 때는 소비자가 내부 값을 확인할 수 있도록 디버그 출력을 열어 두는 편이 좋다.
+
+### 예제 코드
+
+#### `chapter7/another_bin/Cargo.toml`
+
+```toml
+[package]
+name = "another_bin"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+my_library = { version = "0.1.0", path = "../my_library" }
+```
+
+#### `chapter7/another_bin/src/main.rs`
+
+- **주요 주석 및 개요**: my_library 크레이트 내부의 library 모듈로부터 Book 구조체와 Bookshelf 구조체를 가져온다.
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+// my_library 크레이트 내부의 library 모듈로부터 Book 구조체와 Bookshelf 구조체를 가져옵니다.
+use my_library::library::{book::Book, bookshelf::Bookshelf};
+
+fn main() {
+    // 새로운 책장(Bookshelf) 인스턴스를 가변(mutable) 형태로 생성합니다. (책 추가 및 수정이 필요하므로 mut로 설정)
+    let mut shelf = Bookshelf::new();
+
+    // Book::new 연관 함수를 통해 제목과 저자명을 지정하고 두 권의 책 인스턴스를 생성합니다.
+    let book1 = Book::new("ChatGPT! AI로 배우는 Rust!", "홍길동");
+    let book2 = Book::new("Python 프로그래밍 입문", "최영희");
+
+    // 책장(shelf)에 생성한 책(book1, book2)을 추가(add_book)합니다.
+    shelf.add_book(book1);
+    shelf.add_book(book2);
+
+    // 책장 인스턴스의 search_books 메서드를 활용해 제목에 "chatgpt"가 포함되는 책들을 검색합니다.
+    let found_books = shelf.search_books("chatgpt");
+
+    // 검색된 결과 목록을 화면에 디버그 모드로 출력합니다.
+    println!("{:?}", found_books);
+}
+```
+
+#### `chapter7/my_library/Cargo.toml`
+
+```toml
+[package]
+name = "my_library"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+fuzzy-matcher = "0.3.7"
+```
+
+#### `chapter7/my_library/src/lib.rs`
+
+- **주요 주석 및 개요**: 'library' 모듈을 정의하고 이를 외부(다른 크레이트)에서도 접근하여 사용할 수 있도록 'pub' 키워드로 공개한다. 이 선언은 같은 디렉터리에 있는 'library.rs' 파일이나 'library/mod.rs' 파일을 모듈로 가져온다.
+
+```rust
+// 'library' 모듈을 정의하고 이를 외부(다른 크레이트)에서도 접근하여 사용할 수 있도록 'pub' 키워드로 공개합니다.
+// 이 선언은 같은 디렉터리에 있는 'library.rs' 파일이나 'library/mod.rs' 파일을 모듈로 가져옵니다.
+pub mod library;
+```
+
+#### `chapter7/my_library/src/library/book.rs`
+
+- **주요 주석 및 개요**: 디버깅 목적으로 println!("{:?}", book)과 같이 구조체 내부 정보를 출력할 수 있도록 Debug 트레이트를 유도(derive)한다. [derive(Debug)] 외부 크레이트 및 모듈에서 Book 구조체를 사용하고 인스턴스를 생성할 수 있도록 pub 구조체로 선언한다. 또한 구조체의 각 필드(title, author)도 외부에서 직접 읽고 쓸 수 있도록 pub 키워드를 붙여준다.
+- **구조체 정의**: `Book` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여
+
+```rust
+// 디버깅 목적으로 println!("{:?}", book)과 같이 구조체 내부 정보를 출력할 수 있도록 Debug 트레이트를 유도(derive)합니다.
+#[derive(Debug)]
+// 외부 크레이트 및 모듈에서 Book 구조체를 사용하고 인스턴스를 생성할 수 있도록 pub 구조체로 선언합니다.
+// 또한 구조체의 각 필드(title, author)도 외부에서 직접 읽고 쓸 수 있도록 pub 키워드를 붙여줍니다.
+pub struct Book {
+    pub title: String,  // 책 제목 (소유권이 있는 String 타입)
+    pub author: String, // 저자 이름 (소유권이 있는 String 타입)
+}
+
+impl Book {
+    // Book 인스턴스를 새롭게 생성하여 반환하는 공개 생성자 함수(new)입니다.
+    // 매개변수로 문자열의 참조 즉, 문자열 슬라이스(&str) 타입을 전달받습니다.
+    pub fn new(title: &str, author: &str) -> Self {
+        // 구조체 리터럴을 통해 필드 값을 대입하고 인스턴스를 반환합니다.
+        Self {
+            // 복사 비용이 발생하지만 소유권이 있는 String 타입으로 변환하기 위해 to_string()을 호출합니다.
+            title: title.to_string(),
+            author: author.to_string(),
+        }
+    }
+}
+```
+
+#### `chapter7/my_library/src/library/bookshelf.rs`
+
+- **주요 주석 및 개요**: 외부 크레이트인 fuzzy_matcher에서 퍼지 매칭 인터페이스(FuzzyMatcher)와 구현체(SkimMatcherV2)를 가져온다. 퍼지 매칭이란 문자열의 일부만 일치하거나 오타가 있어도 유사도를 측정하여 검색해 주는 기능이다.
+- **구조체 정의**: `Bookshelf` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `default, new, add_book, search_books, search_books_exact, search_books_partial, test_bookshelf`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 가변 참조(`&mut`) 대여
+
+```rust
+// 외부 크레이트인 fuzzy_matcher에서 퍼지 매칭 인터페이스(FuzzyMatcher)와 구현체(SkimMatcherV2)를 가져옵니다.
+// 퍼지 매칭이란 문자열의 일부만 일치하거나 오타가 있어도 유사도를 측정하여 검색해 주는 기능입니다.
+use fuzzy_matcher::{FuzzyMatcher, skim::SkimMatcherV2};
+
+// 부모 모듈(super 즉, library 모듈) 하위의 book 모듈로부터 Book 구조체를 가져옵니다.
+use super::book::Book;
+
+// 책들을 저장할 책장 구조체입니다. 외부(다른 크레이트)에서 인스턴스화하여 사용할 수 있도록 pub로 선언합니다.
+// 구조체 자체는 공개(pub)되지만 내부 필드(books, matcher)는 pub 키워드가 없으므로
+// 구조체가 속한 모듈 외부에서는 직접 필드에 접근하여 수정하거나 읽을 수 없습니다(캡슐화).
+pub struct Bookshelf {
+    books: Vec<Book>,       // Book 구조체 객체들을 저장하는 동적 배열(Vector) 컬렉션
+    matcher: SkimMatcherV2, // 퍼지 문자열 검색을 수행할 매처 객체
+}
+
+// Default 트레이트를 구현하여 Bookshelf::default()를 호출할 때 기본 인스턴스를 생성할 수 있게 합니다.
+// 보통 struct가 기본값을 가질 수 있도록 할 때 이 트레이트를 구현합니다.
+impl Default for Bookshelf {
+    fn default() -> Self {
+        // 이미 구현된 생성자인 new() 메서드를 호출하여 기본 객체를 반환합니다.
+        Self::new()
+    }
+}
+
+impl Bookshelf {
+    // 새로운 Bookshelf 인스턴스를 생성하여 반환하는 생성자 함수입니다.
+    // pub 키워드가 있으므로 외부에서 Bookshelf::new()로 호출할 수 있습니다.
+    pub fn new() -> Self {
+        // SkimMatcherV2의 기본값을 생성합니다.
+        let matcher = SkimMatcherV2::default();
+        // Bookshelf 인스턴스를 구조체 리터럴 표현으로 생성하여 반환합니다.
+        Self {
+            books: Vec::new(), // 빈 벡터를 생성하여 대입합니다.
+            matcher, // 변수명과 필드명이 같으므로 생략형태(field init shorthand)로 전달합니다.
+        }
+    }
+
+    // 책을 책장에 추가하는 메서드입니다.
+    // self의 내부 상태(books 벡터)를 수정해야 하므로 가변 참조(&mut self)를 매개변수로 받습니다.
+    pub fn add_book(&mut self, book: Book) {
+        // books 벡터의 끝에 전달받은 book 객체를 추가(push)합니다.
+        self.books.push(book);
+    }
+
+    // 퍼지 검색(Fuzzy Search)을 통해 입력된 쿼리와 유사한 제목의 책들을 검색합니다.
+    // &self를 받아 bookshelf 객체의 소유권을 가져가지 않고 읽기 전용으로 참조합니다.
+    // 검색 쿼리 문자열(&str)을 받아, Bookshelf 내부 책들의 불변 참조(&Book) 목록을 담은 벡터를 반환합니다.
+    pub fn search_books(&self, title_query: &str) -> Vec<&Book> {
+        // 검색 결과를 저장할 빈 벡터를 생성합니다.
+        let mut found_books = vec![];
+        // books 벡터의 각 요소에 대해 반복문(for)을 돕니다. 불변 참조(&self.books)이므로 요소도 참조(&book)가 됩니다.
+        for book in &self.books {
+            // 퍼지 매칭 점수를 계산합니다. 일치하는 경우 Some(score)를 반환하고 일치하지 않으면 None을 반환합니다.
+            let match_result = self.matcher.fuzzy_match(&book.title, title_query);
+            // match_result가 Some인 경우 score 값을 바인딩하여 조건문을 실행합니다(if let 패턴 매칭).
+            if let Some(score) = match_result {
+                // 매칭 점수가 0점보다 높은 경우(즉, 연관성이 있는 경우) 결과 벡터에 해당 책의 참조를 추가합니다.
+                if score > 0 {
+                    found_books.push(book);
+                }
+            }
+        }
+        // 찾은 책들의 참조 리스트인 found_books 벡터를 반환합니다 (Rust는 마지막 줄에 세미콜론이 없으면 식의 값이 반환됩니다).
+        found_books
+    }
+
+    // 제목이 완전히 일치하는 책들을 검색하는 메서드입니다.
+    // 반복자(iter)와 filter를 활용한 함수형 스타일의 가독성 높은 컬렉션 처리 방식입니다.
+    pub fn search_books_exact(&self, title_query: &str) -> Vec<&Book> {
+        self.books
+            .iter() // 벡터의 각 요소를 순회하는 반복자(Iterator)를 생성합니다.
+            // filter 메서드는 클로저(|book| ...) 내부 조건이 true인 요소만 남깁니다.
+            .filter(|book| book.title == title_query)
+            // 수집기(collect)를 사용하여 걸러진 반복자의 결과들을 Vec<&Book> 타입의 벡터로 변환합니다.
+            .collect()
+    }
+
+    // 제목의 일부가 포함되어 있는지 일치 여부를 검사하여 책을 검색하는 메서드입니다.
+    pub fn search_books_partial(&self, title_query: &str) -> Vec<&Book> {
+        self.books
+            .iter() // 반복자 생성
+            // 책 제목에 title_query가 부분 문자열로 포함되어 있는지(contains) 확인합니다.
+            .filter(|book| book.title.contains(title_query))
+            .collect() // 필터링된 참조를 수집하여 벡터로 빌드 후 반환
+    }
+}
+
+// 'cargo test' 명령어를 통해 테스트 코드를 빌드하고 실행할 때에만 컴파일에 포함되는 테스트 모듈 정의입니다.
+#[cfg(test)]
+mod tests {
+    // 부모 모듈(super)에 있는 Book 구조체와 Bookshelf 구조체를 가져옵니다.
+    use super::{Book, Bookshelf};
+
+    // 이 함수가 단위 테스트(Unit Test) 메서드임을 컴파일러에 알리는 어트리뷰트입니다.
+    #[test]
+    fn test_bookshelf() {
+        // 가변 책장을 만듭니다.
+        let mut shelf = Bookshelf::new();
+        // 테스트용 Book 구조체 인스턴스를 두 개 생성합니다.
+        let book1 = Book::new("ChatGPT! AI로 배우는 Rust!", "홍길동");
+        let book2 = Book::new("Python 프로그래밍 입문", "최영희");
+        // 생성한 책들을 책장에 추가합니다.
+        shelf.add_book(book1);
+        shelf.add_book(book2);
+        // "chatgpt"로 퍼지 검색을 수행합니다 (대소문자 등을 유연하게 매칭).
+        let found_books = shelf.search_books("chatgpt");
+        // 검색 결과를 터미널 디버그 출력으로 확인합니다.
+        println!("{:?}", found_books);
+    }
+}
+```
+
+#### `chapter7/my_library/src/library/mod.rs`
+
+- **주요 주석 및 개요**: 'library' 디렉터리 내부의 하위 파일/디렉터리 모듈들을 정의하고 외부로 공개하기 위해 pub mod로 선언한다. 'book' 모듈(book.rs 파일)을 공개하여 외부 크레이트 등에서도 Book 구조체를 다룰 수 있게 한다.
+
+```rust
+// 'library' 디렉터리 내부의 하위 파일/디렉터리 모듈들을 정의하고 외부로 공개하기 위해 pub mod로 선언합니다.
+
+// 'book' 모듈(book.rs 파일)을 공개하여 외부 크레이트 등에서도 Book 구조체를 다룰 수 있게 합니다.
+pub mod book;
+
+// 'bookshelf' 모듈(bookshelf.rs 파일)을 공개하여 외부에서 Bookshelf 구조체를 다룰 수 있게 합니다.
+pub mod bookshelf;
+```
+
+#### `chapter7/my_package/Cargo.toml`
+
+```toml
+[package]
+name = "my_package"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter7/my_package/src/lib.rs`
+
+- **주요 주석 및 개요**: 외부(다른 모듈이나 바이너리 크레이트 등)에서 호출할 수 있도록 pub 키워드로 함수를 정의한다. 매개변수로 문자열 슬라이스인 &str 타입을 받아 출력 메시지에 활용한다.
+- **주요 함수**: `hello`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 외부(다른 모듈이나 바이너리 크레이트 등)에서 호출할 수 있도록 pub 키워드로 함수를 정의합니다.
+// 매개변수로 문자열 슬라이스인 &str 타입을 받아 출력 메시지에 활용합니다.
+pub fn hello(name: &str) {
+    // 콘솔에 "Hello, [이름]" 형식을 출력합니다.
+    println!("Hello, {}", name);
+}
+```
+
+#### `chapter7/my_package/src/bin/bin.rs` (예제 1)
+
+- **주요 주석 및 개요**: my_package 크레이트의 라이브러리(lib.rs)에서 공개한 hello 함수를 가져온다.
+
+```rust
+// my_package 크레이트의 라이브러리(lib.rs)에서 공개한 hello 함수를 가져옵니다.
+use my_package::hello;
+
+fn main() {
+    // hello 함수를 호출하면서 매개변수로 "bin_1" 문자열 슬라이스를 전달합니다.
+    hello("bin_1");
+}
+```
+
+#### `chapter7/my_package/src/bin/bin.rs` (예제 2)
+
+- **주요 주석 및 개요**: my_package 크레이트의 라이브러리(lib.rs)에서 공개한 hello 함수를 가져온다.
+
+```rust
+// my_package 크레이트의 라이브러리(lib.rs)에서 공개한 hello 함수를 가져옵니다.
+use my_package::hello;
+
+fn main() {
+    // hello 함수를 호출하면서 매개변수로 "bin_2" 문자열 슬라이스를 전달합니다.
+    hello("bin_2");
+}
+```
+
+#### `chapter7/use_remote_crate/Cargo.toml`
+
+```toml
+[package]
+name = "use_remote_crate"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+my_library = {git="https://github.com/insightbook/rust", package = "my_library", branch = "main"}
+```
+
+#### `chapter7/use_remote_crate/src/main.rs`
+
+- **주요 주석 및 개요**: my_library 크레이트 내의 library 모듈에서 Book 구조체와 Bookshelf 구조체를 가져온다.
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+// my_library 크레이트 내의 library 모듈에서 Book 구조체와 Bookshelf 구조체를 가져옵니다.
+use my_library::library::{book::Book, bookshelf::Bookshelf};
+
+fn main() {
+    // 새로운 책장(Bookshelf) 인스턴스를 가변(mutable) 변수로 생성합니다. (책을 추가해야 하므로 mut 필요)
+    let mut shelf = Bookshelf::new();
+
+    // Book::new 함수를 사용해서 책 제목과 저자명을 지정해 두 권의 책 인스턴스를 생성합니다.
+    let book1 = Book::new("ChatGPT! AI로 배우는 Rust!", "홍길동");
+    let book2 = Book::new("Python 프로그래밍 입문", "최영희");
+
+    // 책장(shelf)에 책 두 권을 추가(add_book)합니다.
+    shelf.add_book(book1);
+    shelf.add_book(book2);
+
+    // 책장에서 제목에 "chatgpt"(대소문자 무관)가 포함된 책을 검색합니다.
+    let found_books = shelf.search_books("chatgpt");
+
+    // 검색된 책들의 목록을 디버그 포맷({:?})을 사용하여 화면에 출력합니다.
+    println!("{:?}", found_books);
+}
+```
+
+### 정리
+
+- 모듈은 파일과 디렉터리 구조로 표현하고, `mod` 선언으로 연결한다.
+- 공개 범위는 기본이 비공개이며 `pub`으로 명시한다.
+- `src/bin/` 아래 파일은 각각 독립적인 실행 파일이 된다.
+- 의존성은 버전뿐 아니라 `git` 저장소로도 지정할 수 있다.
+
+> **다음 장** — 다음 장에서는 테스트와 에러 타입으로 코드를 안전하게 고치는 방법을 다룬다.
+
+## Chapter 7. 단위 테스트와 에러 처리 — 스터디 모임 달력
+
+이 장에서 배우는 것
+
+- `#[cfg(test)]` 모듈과 `#[test]` 함수로 단위 테스트 작성하기
+- `rstest`로 같은 테스트를 여러 입력에 반복 적용하기
+- `serde_json`으로 구조체를 JSON 파일에 저장하고 읽기
+- `thiserror`로 도메인 에러 타입 정의하기
+
+왜 이 장을 읽는가
+
+프로그램이 커지면 "고쳤더니 다른 곳이 깨지는" 문제가 생긴다. 테스트는 이 문제를 줄이는 가장 값싼 방법이다. 러스트에서는 테스트를 별도 프레임워크 없이 언어에 내장된 형태로 작성한다. `#[cfg(test)]`가 붙은 모듈은 테스트 빌드에서만 컴파일되고, 그 안의 `#[test]` 함수가 `cargo test`로 실행된다.
+
+이 장의 예제는 시간 구간이 겹치는지 판정하는 `intersects` 함수에서 출발한다. 경계값이 많은 로직은 손으로 확인하기 어렵기 때문에, `rstest`의 `#[case(...)]`로 입력과 기대값을 표 형태로 나열한다. 같은 함수에 대해 여러 경우를 한눈에 비교할 수 있고, 실패한 케이스가 어느 입력인지 바로 드러난다.
+
+두 번째 주제는 저장과 복원이다. 달력 데이터를 JSON으로 저장할 때 `serde_json::to_writer`를 쓰고, 읽을 때는 `File::open`과 `from_reader`를 쓴다. 이 과정은 모두 실패할 수 있으므로 `?`로 위로 올린다. 여기서 끝내지 않고 `thiserror`로 `Io`와 `Json` 두 가지 변형을 가진 에러 타입을 정의한다. 그러면 호출자는 "파일이 없다"와 "형식이 깨졌다"를 구분해 대응할 수 있다.
+
+에러 타입을 직접 정의하는 습관은 라이브러리를 만들 때 특히 중요하다. 문자열 메시지만 던지면 호출자는 내용을 파싱해야 한다. 열거형으로 정의하면 `match`로 분기할 수 있고, 컴파일러가 빠뜨린 경우를 알려 준다.
+
+### 예제 코드
+
+#### `chapter8/Cargo.toml`
+
+```toml
+[package]
+name = "calendar"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4.41", features = ["serde"] }
+clap = { version = "4.5.39", features = ["derive"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+
+[dev-dependencies]
+rstest = "0.25.0"
+```
+
+#### `chapter8/src/main.rs`
+
+- **주요 주석 및 개요**: 표준 라이브러리에서 파일 입출력 및 버퍼링 처리를 위한 모듈을 가져온다.
+- **구조체 정의**: `Schedule, Calendar, Cli` - 사용자 정의 데이터 타입을 구조화한다.
+- **열거형 정의**: `Commands` - 다양한 상태 및 변형(variants)을 안전하게 모델링한다.
+- **주요 함수**: `intersects, read_calendar, save_calendar, show_list, delete_schedule, test_add_schedule, test_delete_schedule`
+- **핵심 패턴**: `match` 패턴 매칭, `Result`/`?` 에러 전파, 가변 참조(`&mut`) 대여
+
+```rust
+// 표준 라이브러리에서 파일 입출력 및 버퍼링 처리를 위한 모듈을 가져옵니다.
+use std::{
+    fs::File,                   // 파일 열기 및 생성을 위한 구조체
+    io::{BufReader, BufWriter}, // 입출력 속도 향상을 위해 버퍼를 사용하는 리더와 라이터
+};
+
+// 날짜와 시간을 다루기 위한 외부 라이브러리(chrono)의 NaiveDateTime 구조체를 가져옵니다.
+use chrono::NaiveDateTime;
+// 명령줄 인수(CLI) 분석을 쉽게 해주는 외부 라이브러리(clap)의 매크로 및 구조체를 가져옵니다.
+use clap::{Parser, Subcommand};
+// 데이터를 JSON 등의 형식으로 변환(직렬화/역직렬화)해주는 외부 라이브러리(serde)의 매크로를 가져옵니다.
+use serde::{Deserialize, Serialize};
+
+// 일정 정보를 담는 구조체입니다.
+// Debug: println!("{:?}", s);와 같이 디버그 출력을 가능하게 함
+// Clone: 구조체 복사를 가능하게 함
+// PartialEq, Eq: 구조체 간의 값 비교(==)를 가능하게 함
+// Serialize, Deserialize: 이 구조체를 JSON 등 파일 데이터로 쓰거나 읽을 수 있게 함
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct Schedule {
+    // 일정의 고유 ID
+    id: u64,
+    // 스터디 모임의 제목/이름
+    subject: String,
+    // 일정의 시작 시각
+    start: NaiveDateTime,
+    // 일정의 종료 시각
+    end: NaiveDateTime,
+}
+
+impl Schedule {
+    // 두 일정이 시간상으로 서로 겹치는지 판단하는 메서드입니다.
+    // 겹치면 true, 겹치지 않으면 false를 반환합니다.
+    fn intersects(&self, other: &Schedule) -> bool {
+        // [self.start, self.end]와 [other.start, other.end]가 겹치기 위한 조건:
+        // 내 시작 시간이 상대방 종료 시간보다 이전이고 상대방 시작 시간이 내 종료 시간보다 이전이어야 함
+        self.start < other.end && other.start < self.end
+    }
+}
+
+// 여러 일정을 관리하는 캘린더 구조체입니다.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct Calendar {
+    // Schedule 구조체들을 담는 벡터(동적 배열)
+    schedules: Vec<Schedule>,
+}
+
+// 일정을 저장할 JSON 파일 경로를 상수로 정의합니다.
+const SCHEDULE_FILE: &str = "schedule.json";
+
+// CLI(Command Line Interface) 파서를 정의하기 위한 구조체입니다.
+#[derive(Parser)]
+struct Cli {
+    // 서브커맨드(명령 하위에 들어가는 하위 명령어들)를 파싱합니다.
+    #[command(subcommand)]
+    command: Commands,
+}
+
+// 사용자가 실행할 수 있는 하위 명령어(서브커맨드)들을 열거형으로 정의합니다.
+#[derive(Subcommand)]
+enum Commands {
+    /// 일정 목록 표시
+    List,
+    /// 일정 추가 (필요한 매개변수를 함께 지정)
+    Add {
+        /// 제목
+        subject: String,
+        /// 시작 시각 (형식: YYYY-MM-DDThh:mm:ss)
+        start: NaiveDateTime,
+        /// 종료 시각 (형식: YYYY-MM-DDThh:mm:ss)
+        end: NaiveDateTime,
+    },
+    /// 일정 삭제 (ID 기준)
+    Delete {
+        /// 일정 ID
+        id: u64,
+    },
+}
+
+// 프로그램의 진입점(메인 함수)입니다.
+fn main() {
+    // 명령줄 인수를 분석하여 Cli 구조체 형태로 가져옵니다.
+    let options = Cli::parse();
+
+    // 입력된 하위 명령어에 따라 분기 처리합니다.
+    match options.command {
+        // 'list' 명령어가 실행된 경우
+        Commands::List => {
+            // 저장된 JSON 파일에서 일정 정보를 읽어옵니다.
+            let calendar = read_calendar();
+            // 화면에 보기 좋게 목록을 표시합니다.
+            show_list(&calendar);
+        }
+        // 'add' 명령어가 실행된 경우 (제목, 시작일시, 종료일시를 파라미터로 받음)
+        Commands::Add {
+            subject,
+            start,
+            end,
+        } => {
+            // 기존 일정 정보를 읽어옵니다. (가변성 mut 설정)
+            let mut calendar = read_calendar();
+            // 일정을 추가해보고 성공 여부를 판단합니다. (겹치는 일정이 없어야 성공)
+            if add_schedule(&mut calendar, subject, start, end) {
+                // 성공적으로 추가되었다면 파일에 변경 사항을 저장합니다.
+                save_calendar(&calendar);
+                println!("일정을 추가했습니다.");
+            } else {
+                // 기존 일정과 시간이 겹치면 에러 메시지를 출력합니다.
+                println!("오류: 일정 중복입니다.");
+            }
+        }
+        // 'delete' 명령어가 실행된 경우 (삭제할 일정 ID를 파라미터로 받음)
+        Commands::Delete { id } => {
+            // 기존 일정 정보를 읽어옵니다.
+            let mut calendar = read_calendar();
+            // 해당 ID의 일정을 찾아서 삭제해 봅니다.
+            if delete_schedule(&mut calendar, id) {
+                // 성공적으로 삭제되었다면 파일에 변경 사항을 저장합니다.
+                save_calendar(&calendar);
+                println!("일정을 삭제했습니다.");
+            } else {
+                // 존재하지 않는 ID면 에러 메시지를 출력합니다.
+                println!("오류: 잘못된 ID입니다.");
+            }
+        }
+    }
+}
+
+// JSON 파일에서 캘린더 데이터를 읽어오는 헬퍼 함수입니다.
+fn read_calendar() -> Calendar {
+    // 지정된 경로의 파일을 엽니다. 파일이 없으면 빈 Calendar를 반환합니다.
+    let file = match File::open(SCHEDULE_FILE) {
+        Ok(file) => file,
+        Err(ref e) if e.kind() == std::io::ErrorKind::NotFound => {
+            return Calendar {
+                schedules: Vec::new(),
+            };
+        }
+        Err(e) => panic!("파일을 여는 중 오류가 발생했습니다: {:?}", e),
+    };
+    // 성능 향상을 위해 파일 읽기 스트림에 버퍼를 추가합니다.
+    let reader = BufReader::new(file);
+    // JSON 리더를 통해 Calendar 구조체로 역직렬화하여 반환합니다.
+    serde_json::from_reader(reader).unwrap_or_else(|_| Calendar {
+        schedules: Vec::new(),
+    })
+}
+
+// 캘린더 데이터를 JSON 파일로 저장하는 헬퍼 함수입니다.
+fn save_calendar(calendar: &Calendar) {
+    // 지정된 경로에 쓰기 모드로 파일을 새로 생성하거나 덮어씁니다.
+    let file = File::create(SCHEDULE_FILE).unwrap();
+    // 성능 향상을 위해 파일 쓰기 스트림에 버퍼를 추가합니다.
+    let writer = BufWriter::new(file);
+    // Calendar 구조체 데이터를 JSON 포맷으로 직렬화하여 파일에 씁니다.
+    serde_json::to_writer(writer, calendar).unwrap();
+}
+
+// 화면에 전체 일정을 표 형태로 출력하는 함수입니다.
+fn show_list(calendar: &Calendar) {
+    // 헤더(열 이름)를 출력합니다. 탭 문자(\t)로 정렬합니다.
+    println!("ID\tSTART\tEND\tSUBJECT");
+    // 모든 일정을 순회하며 정보를 형식화하여 출력합니다.
+    for schedule in &calendar.schedules {
+        println!(
+            "{}\t{}\t{}\t{}",
+            schedule.id, schedule.start, schedule.end, schedule.subject
+        );
+    }
+}
+
+// 신규 일정을 캘린더에 추가하는 함수입니다.
+fn add_schedule(
+    calendar: &mut Calendar, // 일정을 수정해야 하므로 가변 참조(&mut)를 받습니다.
+    subject: String,
+    start: NaiveDateTime,
+    end: NaiveDateTime,
+) -> bool {
+    // 신규 일정에 할당할 고유 ID를 결정합니다.
+    // 기존 일정이 없으면 0번, 있으면 가장 최근 일정(마지막 원소) ID에 1을 더한 값으로 결정합니다.
+    let id = if calendar.schedules.is_empty() {
+        0
+    } else {
+        calendar.schedules.last().unwrap().id + 1
+    };
+    // 신규 Schedule 객체를 생성합니다.
+    let new_schedule = Schedule {
+        id,
+        subject,
+        start,
+        end,
+    };
+
+    // 기존의 모든 일정과 신규 일정이 시간상으로 겹치는지 검사합니다.
+    for schedule in &calendar.schedules {
+        if schedule.intersects(&new_schedule) {
+            // 하나라도 겹치는 일정이 있다면 false를 반환하고 추가를 중단합니다.
+            return false;
+        }
+    }
+
+    // 시간 겹침이 없다면 캘린더의 일정 리스트(Vec)에 신규 일정을 밀어 넣습니다(push).
+    calendar.schedules.push(new_schedule);
+
+    // 성공의 의미로 true를 반환합니다.
+    true
+}
+
+// 지정된 ID에 해당하는 일정을 찾아 삭제하는 함수입니다.
+fn delete_schedule(calendar: &mut Calendar, id: u64) -> bool {
+    // 인덱스를 기준으로 모든 일정을 검사합니다.
+    for i in 0..calendar.schedules.len() {
+        // 일치하는 ID를 찾은 경우
+        if calendar.schedules[i].id == id {
+            // 해당 인덱스의 일정을 벡터에서 제거합니다.
+            calendar.schedules.remove(i);
+            // 삭제 성공했으므로 true를 즉시 반환합니다.
+            return true;
+        }
+    }
+    // 루프를 다 돌았음에도 ID를 찾지 못했으면 false를 반환합니다.
+    false
+}
+
+// 단위 테스트 모듈 정의입니다.
+// #[cfg(test)] 어노테이션은 cargo test 명령어를 실행할 때만 빌드 및 테스트하도록 지정합니다.
+#[cfg(test)]
+mod tests {
+    use super::*; // 부모 모듈(상위 영역)의 정의들을 가져와서 사용할 수 있게 합니다.
+
+    // 년, 월, 일, 시, 분, 초 정보를 받아 NaiveDateTime 객체를 쉽게 생성해주는 테스트용 헬퍼 함수입니다.
+    fn naive_date_time(
+        year: i32,
+        month: u32,
+        day: u32,
+        hour: u32,
+        minute: u32,
+        second: u32,
+    ) -> NaiveDateTime {
+        // 옵셔널(Option) 처리를 위해 _opt 함수를 사용하고 유효한 날짜 시간임을 가정하여 unwrap()합니다.
+        chrono::NaiveDate::from_ymd_opt(year, month, day)
+            .unwrap()
+            .and_hms_opt(hour, minute, second)
+            .unwrap()
+    }
+
+    // 다양한 테스트 케이스를 간결하게 표현할 수 있는 rstest 라이브러리를 사용합니다.
+    use rstest::rstest;
+
+    // 일정이 겹치는지 판단하는 intersects 함수가 올바르게 작동하는지 확인하는 테스트입니다.
+    // #[case(...)] 매크로를 사용하여 여러 조건의 테스트 데이터를 한 번에 검증합니다.
+    #[rstest]
+    #[case(18, 15, 18, 45, false)] // 기존 일정 18:15 ~ 18:45 이므로 신규 일정(19:00 ~ 20:00)과 겹치지 않음 -> false
+    #[case(18, 15, 19, 45, true)] // 기존 일정 18:15 ~ 19:45 이므로 신규 일정과 일부 겹침 -> true
+    #[case(18, 15, 20, 45, true)] // 기존 일정 18:15 ~ 20:45 이므로 신규 일정을 통째로 포함하여 겹침 -> true
+    #[case(19, 15, 19, 45, true)] // 기존 일정 19:15 ~ 19:45 이므로 신규 일정 내에 포함되어 겹침 -> true
+    #[case(19, 15, 20, 45, true)] // 기존 일정 19:15 ~ 20:45 이므로 신규 일정의 뒷부분과 겹침 -> true
+    #[case(20, 15, 20, 45, false)] // 기존 일정 20:15 ~ 20:45 이므로 신규 일정의 종료 시각보다 늦어 겹치지 않음 -> false
+    fn test_schedule_intersects(
+        #[case] h0: u32, // 테스트 케이스로부터 주입받을 기존 일정의 시작 시(hour)
+        #[case] m0: u32, // 기존 일정의 시작 분(minute)
+        #[case] h1: u32, // 기존 일정의 종료 시(hour)
+        #[case] m1: u32, // 기존 일정의 종료 분(minute)
+        #[case] should_intersect: bool, // 겹침 판정 기대값 (true 또는 false)
+    ) {
+        // 기존 일정을 생성합니다.
+        let schedule = Schedule {
+            id: 0,
+            subject: "기존 일정".to_string(),
+            start: naive_date_time(2025, 1, 1, h0, m0, 0),
+            end: naive_date_time(2025, 1, 1, h1, m1, 0),
+        };
+        // 신규 일정(기준 일정: 19:00 ~ 20:00)을 생성합니다.
+        let new_schedule = Schedule {
+            id: 999,
+            subject: "신규 일정".to_string(),
+            start: naive_date_time(2025, 1, 1, 19, 0, 0),
+            end: naive_date_time(2025, 1, 1, 20, 0, 0),
+        };
+        // 기대하는 겹침 여부 결과와 실제 함수 실행 결과가 일치하는지 단언(assert)합니다.
+        assert_eq!(should_intersect, schedule.intersects(&new_schedule));
+    }
+
+    // 일정 추가 기능(add_schedule)에 대한 테스트입니다.
+    #[test]
+    fn test_add_schedule() {
+        // 테스트용 가변 캘린더 데이터를 초기화합니다.
+        let mut calendar = Calendar {
+            schedules: vec![Schedule {
+                id: 0,
+                subject: "테스트 일정".to_string(),
+                start: naive_date_time(2024, 11, 19, 11, 22, 33),
+                end: naive_date_time(2024, 11, 19, 22, 33, 44),
+            }],
+        };
+        // 캘린더에 신규 일정을 추가해 봅니다.
+        add_schedule(
+            &mut calendar,
+            "테스트 일정2".to_string(),
+            naive_date_time(2024, 12, 8, 9, 0, 0),
+            naive_date_time(2024, 12, 8, 10, 30, 0),
+        );
+        // 추가 후에 기대되는 최종 캘린더 상태(기대값)를 정의합니다.
+        let expected = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 0,
+                    subject: "테스트 일정".to_string(),
+                    start: naive_date_time(2024, 11, 19, 11, 22, 33),
+                    end: naive_date_time(2024, 11, 19, 22, 33, 44),
+                },
+                Schedule {
+                    id: 1, // ID는 자동으로 마지막 일정 ID(0)에 1을 더한 1이 할당되어야 합니다.
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+            ],
+        };
+        // 실제 결과값과 기대값이 일치하는지 비교합니다.
+        assert_eq!(expected, calendar);
+    }
+
+    // 일정 삭제 기능(delete_schedule)에 대한 테스트입니다.
+    #[test]
+    fn test_delete_schedule() {
+        // 테스트용 가변 캘린더를 3개의 일정(ID 0, 1, 2)으로 세팅합니다.
+        let mut calendar = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 0,
+                    subject: "테스트 일정".to_string(),
+                    start: naive_date_time(2024, 11, 19, 11, 22, 33),
+                    end: naive_date_time(2024, 11, 19, 22, 33, 44),
+                },
+                Schedule {
+                    id: 1,
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+                Schedule {
+                    id: 2,
+                    subject: "추가 가능한 일정".to_string(),
+                    start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                    end: naive_date_time(2024, 12, 15, 11, 00, 0),
+                },
+            ],
+        };
+        // 시험삼아 ID = 0번 일정을 삭제합니다.
+        delete_schedule(&mut calendar, 0);
+        // 삭제하면 ID 1번과 2번 일정만 남아야 합니다.
+        let expected = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 1,
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+                Schedule {
+                    id: 2,
+                    subject: "추가 가능한 일정".to_string(),
+                    start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                    end: naive_date_time(2024, 12, 15, 11, 00, 0),
+                },
+            ],
+        };
+        assert_eq!(expected, calendar);
+        // 이어서 ID = 1번 일정을 삭제합니다.
+        delete_schedule(&mut calendar, 1);
+        // 삭제 후에는 ID 2번 일정만 남아 있어야 합니다.
+        let expected = Calendar {
+            schedules: vec![Schedule {
+                id: 2,
+                subject: "추가 가능한 일정".to_string(),
+                start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                end: naive_date_time(2024, 12, 15, 11, 00, 0),
+            }],
+        };
+        assert_eq!(expected, calendar);
+        // 마지막으로 ID = 2번 일정을 삭제하고 삭제 성공(true)이 잘 리턴되는지 확인합니다.
+        assert!(delete_schedule(&mut calendar, 2));
+        // 삭제하면 캘린더가 텅 비어야 합니다.
+        let expected = Calendar { schedules: vec![] };
+        assert_eq!(expected, calendar);
+    }
+}
+```
+
+#### `chapter9/Cargo.toml`
+
+```toml
+[package]
+name = "calendar"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4.41", features = ["serde"] }
+clap = { version = "4.5.39", features = ["derive"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+thiserror = "2.0.12"
+
+[dev-dependencies]
+rstest = "0.25.0"
+```
+
+#### `chapter9/src/main.rs`
+
+- **주요 주석 및 개요**: 표준 라이브러리에서 파일 입출력 및 버퍼링 처리를 위한 모듈을 가져온다.
+- **구조체 정의**: `Schedule, Calendar, Cli` - 사용자 정의 데이터 타입을 구조화한다.
+- **열거형 정의**: `Commands, MyError` - 다양한 상태 및 변형(variants)을 안전하게 모델링한다.
+- **주요 함수**: `intersects, read_calendar, save_calendar, show_list, delete_schedule, test_add_schedule, test_delete_schedule, test_add_after_delete`
+- **핵심 패턴**: `match` 패턴 매칭, `Result`/`?` 에러 전파, 가변 참조(`&mut`) 대여
+
+```rust
+// 표준 라이브러리에서 파일 입출력 및 버퍼링 처리를 위한 모듈을 가져옵니다.
+use std::{
+    fs::File,                   // 파일 열기 및 생성을 위한 구조체
+    io::{BufReader, BufWriter}, // 입출력 속도 향상을 위해 버퍼를 사용하는 리더와 라이터
+};
+
+// 날짜와 시간을 다루기 위한 외부 라이브러리(chrono)의 NaiveDateTime 구조체를 가져옵니다.
+use chrono::NaiveDateTime;
+// 명령줄 인수(CLI) 분석을 쉽게 해주는 외부 라이브러리(clap)의 매크로 및 구조체를 가져옵니다.
+use clap::{Parser, Subcommand};
+// 데이터를 JSON 등의 형식으로 변환(직렬화/역직렬화)해주는 외부 라이브러리(serde)의 매크로를 가져옵니다.
+use serde::{Deserialize, Serialize};
+
+// 일정 정보를 담는 구조체입니다.
+// 외부 모듈에서도 접근할 수 있도록 구조체와 필드들을 공개(pub)로 정의할 수 있습니다.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Schedule {
+    // 일정의 고유 ID
+    id: u64,
+    // 스터디 모임의 제목/이름
+    subject: String,
+    // 일정의 시작 시각
+    start: NaiveDateTime,
+    // 일정의 종료 시각
+    end: NaiveDateTime,
+}
+
+impl Schedule {
+    // 두 일정이 시간상으로 서로 겹치는지 판단하는 메서드입니다.
+    // 겹치면 true, 겹치지 않으면 false를 반환합니다.
+    fn intersects(&self, other: &Schedule) -> bool {
+        // [self.start, self.end]와 [other.start, other.end]가 겹치기 위한 조건:
+        // 내 시작 시간이 상대방 종료 시간보다 이전이고 상대방 시작 시간이 내 종료 시간보다 이전이어야 함
+        self.start < other.end && other.start < self.end
+    }
+}
+
+// 여러 일정을 관리하는 캘린더 구조체입니다.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Calendar {
+    // Schedule 구조체들을 담는 벡터(동적 배열)
+    schedules: Vec<Schedule>,
+}
+
+// 일정을 저장할 JSON 파일 경로를 상수로 정의합니다.
+const SCHEDULE_FILE: &str = "schedule.json";
+
+// CLI(Command Line Interface) 파서를 정의하기 위한 구조체입니다.
+#[derive(Parser)]
+struct Cli {
+    // 서브커맨드(명령 하위에 들어가는 하위 명령어들)를 파싱합니다.
+    #[command(subcommand)]
+    command: Commands,
+}
+
+// 사용자가 실행할 수 있는 하위 명령어(서브커맨드)들을 열거형으로 정의합니다.
+#[derive(Subcommand)]
+enum Commands {
+    /// 일정 목록 표시
+    List,
+    /// 일정 추가 (필요한 매개변수를 함께 지정)
+    Add {
+        /// 제목
+        subject: String,
+        /// 시작 시각 (형식: YYYY-MM-DDThh:mm:ss)
+        start: NaiveDateTime,
+        /// 종료 시각 (형식: YYYY-MM-DDThh:mm:ss)
+        end: NaiveDateTime,
+    },
+    /// 일정 삭제 (ID 기준)
+    Delete {
+        /// 일정 ID
+        id: u64,
+    },
+}
+
+// 프로그램의 진입점(메인 함수)입니다.
+fn main() {
+    // 명령줄 인수를 분석하여 Cli 구조체 형태로 가져옵니다.
+    let options = Cli::parse();
+
+    // 입력된 하위 명령어에 따라 분기 처리합니다.
+    match options.command {
+        // 'list' 명령어가 실행된 경우
+        Commands::List => match read_calendar() {
+            // 달력 데이터를 성공적으로 읽어왔을 때의 처리
+            Ok(calendar) => {
+                show_list(&calendar);
+            }
+            // 읽기에 실패했을 때 (예: 파일이 존재하지 않는 등) 안전하게 에러를 처리합니다.
+            Err(_error) => {
+                println!("달력 읽기에 실패했습니다.");
+            }
+        },
+        // 'add' 명령어가 실행된 경우 (제목, 시작일시, 종료일시를 파라미터로 받음)
+        Commands::Add {
+            subject,
+            start,
+            end,
+        } => match read_calendar() {
+            // 달력 데이터를 성공적으로 읽어왔을 때의 처리
+            Ok(mut calendar) => {
+                // 일정을 추가해보고 중복 여부를 판단합니다.
+                if add_schedule(&mut calendar, subject, start, end) {
+                    // 캘린더 저장을 시도하고 결과에 따라 다르게 메시지를 보냅니다.
+                    match save_calendar(&calendar) {
+                        Ok(()) => {
+                            println!("일정을 추가했습니다.");
+                        }
+                        Err(_error) => {
+                            println!("달력 저장에 실패했습니다.");
+                        }
+                    }
+                } else {
+                    println!("오류: 일정 중복입니다.");
+                }
+            }
+            Err(_error) => {
+                println!("달력 읽기에 실패했습니다.");
+            }
+        },
+        // 'delete' 명령어가 실행된 경우 (삭제할 일정 ID를 파라미터로 받음)
+        Commands::Delete { id } => match read_calendar() {
+            // 달력 데이터를 성공적으로 읽어왔을 때의 처리
+            Ok(mut calendar) => {
+                // 해당 ID의 일정을 삭제해보고 결과에 따라 다르게 처리합니다.
+                if delete_schedule(&mut calendar, id) {
+                    // 삭제에 성공했다면 변경 내용을 저장을 시도합니다.
+                    match save_calendar(&calendar) {
+                        Ok(()) => {
+                            println!("일정을 삭제했습니다.");
+                        }
+                        Err(_error) => {
+                            println!("달력 저장에 실패했습니다.");
+                        }
+                    }
+                } else {
+                    println!("오류: 잘못된 ID입니다.");
+                }
+            }
+            Err(_error) => {
+                println!("달력 읽기에 실패했습니다.");
+            }
+        },
+    }
+}
+
+// JSON 파일에서 캘린더 데이터를 읽어오는 함수입니다.
+// 복구 불가능한 unwrap() 대신 Result를 사용하여 성공 시 Calendar, 에러 시 MyError를 반환합니다.
+fn read_calendar() -> Result<Calendar, MyError> {
+    // File::open 호출 시 에러가 나면 ? 연산자가 에러를 MyError로 자동 변환하여 반환(return)합니다.
+    let file = File::open(SCHEDULE_FILE)?;
+    // 성능 향상을 위해 파일 읽기 스트림에 버퍼를 추가합니다.
+    let reader = BufReader::new(file);
+    // JSON 데이터를 Calendar 구조체로 역직렬화합니다. ? 연산자를 사용하여 파싱 에러를 전파합니다.
+    Ok(serde_json::from_reader(reader)?)
+}
+
+// 캘린더 데이터를 JSON 파일로 저장하는 함수입니다.
+// 작업 완료 후 성공 시 빈 튜플 Ok(()), 에러 시 MyError를 반환합니다.
+fn save_calendar(calendar: &Calendar) -> Result<(), MyError> {
+    // File::create 호출 시 에러가 나면 ? 연산자가 작동하여 바로 호출한 곳으로 에러를 반환합니다.
+    let file = File::create(SCHEDULE_FILE)?;
+    // 성능 향상을 위해 파일 쓰기 스트림에 버퍼를 추가합니다.
+    let writer = BufWriter::new(file);
+    // Calendar 구조체 데이터를 JSON 포맷으로 직렬화하여 파일에 씁니다. 에러가 나면 ? 연산자로 전파합니다.
+    serde_json::to_writer(writer, calendar)?;
+    // 모든 처리가 성공적으로 끝나면 Ok(())를 반환합니다.
+    Ok(())
+}
+
+// 화면에 전체 일정을 표 형태로 출력하는 함수입니다.
+fn show_list(calendar: &Calendar) {
+    // 헤더(열 이름)를 출력합니다. 탭 문자(\t)로 정렬합니다.
+    println!("ID\tSTART\tEND\tSUBJECT");
+    // 모든 일정을 순회하며 정보를 형식화하여 출력합니다.
+    for schedule in &calendar.schedules {
+        println!(
+            "{}\t{}\t{}\t{}",
+            schedule.id, schedule.start, schedule.end, schedule.subject
+        );
+    }
+}
+
+// 신규 일정을 캘린더에 추가하는 함수입니다.
+// 이 함수는 외부 모듈에서도 접근할 수 있도록 pub 키워드를 붙였습니다.
+pub fn add_schedule(
+    calendar: &mut Calendar, // 일정을 수정해야 하므로 가변 참조(&mut)를 받습니다.
+    subject: String,
+    start: NaiveDateTime,
+    end: NaiveDateTime,
+) -> bool {
+    // 신규 일정에 할당할 고유 ID를 결정합니다.
+    // 기존 일정이 없으면 0번, 있으면 가장 최근 일정(마지막 원소) ID에 1을 더한 값으로 결정합니다.
+    let id = if calendar.schedules.is_empty() {
+        0
+    } else {
+        calendar.schedules.last().unwrap().id + 1
+    };
+    // 신규 Schedule 객체를 생성합니다.
+    let new_schedule = Schedule {
+        id,
+        subject,
+        start,
+        end,
+    };
+
+    // 기존의 모든 일정과 신규 일정이 시간상으로 겹치는지 검사합니다.
+    for schedule in &calendar.schedules {
+        if schedule.intersects(&new_schedule) {
+            // 하나라도 겹치는 일정이 있다면 false를 반환하고 추가를 중단합니다.
+            return false;
+        }
+    }
+
+    // 시간 겹침이 없다면 캘린더의 일정 리스트(Vec)에 신규 일정을 밀어 넣습니다(push).
+    calendar.schedules.push(new_schedule);
+
+    // 성공의 의미로 true를 반환합니다.
+    true
+}
+
+// 지정된 ID에 해당하는 일정을 찾아 삭제하는 함수입니다.
+pub fn delete_schedule(calendar: &mut Calendar, id: u64) -> bool {
+    // 인덱스를 기준으로 모든 일정을 검사합니다.
+    for i in 0..calendar.schedules.len() {
+        // 일치하는 ID를 찾은 경우
+        if calendar.schedules[i].id == id {
+            // 해당 인덱스의 일정을 벡터에서 제거합니다.
+            calendar.schedules.remove(i);
+            // 삭제 성공했으므로 true를 즉시 반환합니다.
+            return true;
+        }
+    }
+    // 루프를 다 돌았음에도 ID를 찾지 못했으면 false를 반환합니다.
+    false
+}
+
+// 에러 처리를 위한 커스텀 에러 열거형을 정의합니다.
+// thiserror 라이브러리를 사용해 에러 포맷팅 규칙을 쉽게 지정할 수 있고,
+// #[from] 어노테이션을 통해 특정 에러가 발생했을 때 자동으로 이 열거형 타입으로 변환되도록(From 트레이트 구현) 돕습니다.
+#[derive(thiserror::Error, Debug)]
+enum MyError {
+    // std::io::Error 에러가 발생하면 이 에러 객체를 MyError::Io 형식으로 자동 변환해 줍니다.
+    #[error("io error: {0}")]
+    Io(#[from] std::io::Error),
+
+    // serde_json::Error 에러가 발생하면 MyError::Json 형식으로 자동 변환해 줍니다.
+    #[error("json error: {0}")]
+    Json(#[from] serde_json::Error),
+}
+
+// 단위 테스트 모듈 정의입니다.
+// #[cfg(test)] 어노테이션은 cargo test 명령어를 실행할 때만 빌드 및 테스트하도록 지정합니다.
+#[cfg(test)]
+mod tests {
+    use super::*; // 부모 모듈(상위 영역)의 정의들을 가져와서 사용할 수 있게 합니다.
+
+    // 년, 월, 일, 시, 분, 초 정보를 받아 NaiveDateTime 객체를 쉽게 생성해주는 테스트용 헬퍼 함수입니다.
+    fn naive_date_time(
+        year: i32,
+        month: u32,
+        day: u32,
+        hour: u32,
+        minute: u32,
+        second: u32,
+    ) -> NaiveDateTime {
+        // 옵셔널(Option) 처리를 위해 _opt 함수를 사용하고 유효한 날짜 시간임을 가정하여 unwrap()합니다.
+        chrono::NaiveDate::from_ymd_opt(year, month, day)
+            .unwrap()
+            .and_hms_opt(hour, minute, second)
+            .unwrap()
+    }
+
+    // 다양한 테스트 케이스를 간결하게 표현할 수 있는 rstest 라이브러리를 사용합니다.
+    use rstest::rstest;
+
+    // 일정이 겹치는지 판단하는 intersects 함수가 올바르게 작동하는지 확인하는 테스트입니다.
+    // #[case(...)] 매크로를 사용하여 여러 조건의 테스트 데이터를 한 번에 검증합니다.
+    #[rstest]
+    #[case(18, 15, 18, 45, false)] // 기존 일정 18:15 ~ 18:45 이므로 신규 일정(19:00 ~ 20:00)과 겹치지 않음 -> false
+    #[case(18, 15, 19, 45, true)] // 기존 일정 18:15 ~ 19:45 이므로 신규 일정과 일부 겹침 -> true
+    #[case(18, 15, 20, 45, true)] // 기존 일정 18:15 ~ 20:45 이므로 신규 일정을 통째로 포함하여 겹침 -> true
+    #[case(19, 15, 19, 45, true)] // 기존 일정 19:15 ~ 19:45 이므로 신규 일정 내에 포함되어 겹침 -> true
+    #[case(19, 15, 20, 45, true)] // 기존 일정 19:15 ~ 20:45 이므로 신규 일정의 뒷부분과 겹침 -> true
+    #[case(20, 15, 20, 45, false)] // 기존 일정 20:15 ~ 20:45 이므로 신규 일정의 종료 시각보다 늦어 겹치지 않음 -> false
+    fn test_schedule_intersects(
+        #[case] h0: u32, // 테스트 케이스로부터 주입받을 기존 일정의 시작 시(hour)
+        #[case] m0: u32, // 기존 일정의 시작 분(minute)
+        #[case] h1: u32, // 기존 일정의 종료 시(hour)
+        #[case] m1: u32, // 기존 일정의 종료 분(minute)
+        #[case] should_intersect: bool, // 겹침 판정 기대값 (true 또는 false)
+    ) {
+        // 기존 일정을 생성합니다.
+        let schedule = Schedule {
+            id: 0,
+            subject: "기존 일정".to_string(),
+            start: naive_date_time(2025, 1, 1, h0, m0, 0),
+            end: naive_date_time(2025, 1, 1, h1, m1, 0),
+        };
+        // 신규 일정(기준 일정: 19:00 ~ 20:00)을 생성합니다.
+        let new_schedule = Schedule {
+            id: 999,
+            subject: "신규 일정".to_string(),
+            start: naive_date_time(2025, 1, 1, 19, 0, 0),
+            end: naive_date_time(2025, 1, 1, 20, 0, 0),
+        };
+        // 기대하는 겹침 여부 결과와 실제 함수 실행 결과가 일치하는지 단언(assert)합니다.
+        assert_eq!(should_intersect, schedule.intersects(&new_schedule));
+    }
+
+    // 일정 추가 기능(add_schedule)에 대한 테스트입니다.
+    #[test]
+    fn test_add_schedule() {
+        // 테스트용 가변 캘린더 데이터를 초기화합니다.
+        let mut calendar = Calendar {
+            schedules: vec![Schedule {
+                id: 0,
+                subject: "테스트 일정".to_string(),
+                start: naive_date_time(2024, 11, 19, 11, 22, 33),
+                end: naive_date_time(2024, 11, 19, 22, 33, 44),
+            }],
+        };
+        // 캘린더에 신규 일정을 추가해 봅니다.
+        add_schedule(
+            &mut calendar,
+            "테스트 일정2".to_string(),
+            naive_date_time(2024, 12, 8, 9, 0, 0),
+            naive_date_time(2024, 12, 8, 10, 30, 0),
+        );
+        // 추가 후에 기대되는 최종 캘린더 상태(기대값)를 정의합니다.
+        let expected = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 0,
+                    subject: "테스트 일정".to_string(),
+                    start: naive_date_time(2024, 11, 19, 11, 22, 33),
+                    end: naive_date_time(2024, 11, 19, 22, 33, 44),
+                },
+                Schedule {
+                    id: 1, // ID는 자동으로 마지막 일정 ID(0)에 1을 더한 1이 할당되어야 합니다.
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+            ],
+        };
+        // 실제 결과값과 기대값이 일치하는지 비교합니다.
+        assert_eq!(expected, calendar);
+    }
+
+    // 일정 삭제 기능(delete_schedule)에 대한 테스트입니다.
+    #[test]
+    fn test_delete_schedule() {
+        // 테스트용 가변 캘린더를 3개의 일정(ID 0, 1, 2)으로 세팅합니다.
+        let mut calendar = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 0,
+                    subject: "테스트 일정".to_string(),
+                    start: naive_date_time(2024, 11, 19, 11, 22, 33),
+                    end: naive_date_time(2024, 11, 19, 22, 33, 44),
+                },
+                Schedule {
+                    id: 1,
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+                Schedule {
+                    id: 2,
+                    subject: "추가 가능한 일정".to_string(),
+                    start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                    end: naive_date_time(2024, 12, 15, 11, 00, 0),
+                },
+            ],
+        };
+        // 시험삼아 ID = 0번 일정을 삭제합니다.
+        delete_schedule(&mut calendar, 0);
+        // 삭제하면 ID 1번과 2번 일정만 남아야 합니다.
+        let expected = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 1,
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+                Schedule {
+                    id: 2,
+                    subject: "추가 가능한 일정".to_string(),
+                    start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                    end: naive_date_time(2024, 12, 15, 11, 00, 0),
+                },
+            ],
+        };
+        assert_eq!(expected, calendar);
+        // 이어서 ID = 1번 일정을 삭제합니다.
+        delete_schedule(&mut calendar, 1);
+        // 삭제 후에는 ID 2번 일정만 남아 있어야 합니다.
+        let expected = Calendar {
+            schedules: vec![Schedule {
+                id: 2,
+                subject: "추가 가능한 일정".to_string(),
+                start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                end: naive_date_time(2024, 12, 15, 11, 00, 0),
+            }],
+        };
+        assert_eq!(expected, calendar);
+        // 마지막으로 ID = 2번 일정을 삭제하고 삭제 성공(true)이 잘 리턴되는지 확인합니다.
+        assert!(delete_schedule(&mut calendar, 2));
+        // 삭제하면 캘린더가 텅 비어야 합니다.
+        let expected = Calendar { schedules: vec![] };
+        assert_eq!(expected, calendar);
+    }
+
+    // 일정 삭제 후 신규 추가 시 ID 채번이 잘 되는지 확인하는 테스트입니다.
+    #[test]
+    fn test_add_after_delete() {
+        // ID 0, 1, 2인 일정을 가지는 캘린더를 준비합니다.
+        let mut calendar = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 0,
+                    subject: "테스트 일정".to_string(),
+                    start: naive_date_time(2024, 11, 19, 11, 22, 33),
+                    end: naive_date_time(2024, 11, 19, 22, 33, 44),
+                },
+                Schedule {
+                    id: 1,
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+                Schedule {
+                    id: 2,
+                    subject: "테스트 일정3".to_string(),
+                    start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                    end: naive_date_time(2024, 12, 15, 11, 00, 0),
+                },
+            ],
+        };
+        // 0번 일정을 삭제합니다. (1번, 2번 일정이 남음)
+        delete_schedule(&mut calendar, 0);
+        // 새로운 일정을 추가합니다.
+        add_schedule(
+            &mut calendar,
+            "테스트 일정4".to_string(),
+            naive_date_time(2024, 12, 22, 10, 0, 0),
+            naive_date_time(2024, 12, 22, 11, 00, 0),
+        );
+        // ID가 가장 마지막 ID(2)에 1을 더한 3으로 잘 채번되는지 기대값을 확인합니다.
+        let expected = Calendar {
+            schedules: vec![
+                Schedule {
+                    id: 1,
+                    subject: "테스트 일정2".to_string(),
+                    start: naive_date_time(2024, 12, 8, 9, 0, 0),
+                    end: naive_date_time(2024, 12, 8, 10, 30, 0),
+                },
+                Schedule {
+                    id: 2,
+                    subject: "테스트 일정3".to_string(),
+                    start: naive_date_time(2024, 12, 15, 10, 0, 0),
+                    end: naive_date_time(2024, 12, 15, 11, 00, 0),
+                },
+                Schedule {
+                    id: 3, // 올바르게 3으로 할당되어야 합니다.
+                    subject: "테스트 일정4".to_string(),
+                    start: naive_date_time(2024, 12, 22, 10, 0, 0),
+                    end: naive_date_time(2024, 12, 22, 11, 00, 0),
+                },
+            ],
+        };
+        assert_eq!(expected, calendar);
+    }
+}
+```
+
+### 정리
+
+- 테스트는 `#[cfg(test)]` 모듈 안에 두면 배포 바이너리에는 포함되지 않는다.
+- 경계값이 많은 로직은 케이스 테이블로 테스트를 작성하는 편이 안전하다.
+- 파일·직렬화 오류는 `?`로 전파하고, 최종적으로 타입이 있는 에러로 묶는다.
+- 에러 타입을 열거형으로 정의하면 호출자가 경우를 빠뜨릴 수 없다.
+
+> **다음 장** — 다음 장에서는 같은 코드를 웹 서버로 확장한다.
+
+## Chapter 8. 웹 애플리케이션 — Actix-web과 SQLite
+
+이 장에서 배우는 것
+
+- Actix-web으로 라우팅과 핸들러 구성하기
+- `askama` 템플릿으로 HTML 렌더링하기
+- `SqlitePool`과 파라미터 바인딩으로 DB 접근하기
+- 폼 데이터를 구조체로 역직렬화하기
+
+왜 이 장을 읽는가
+
+지금까지는 터미널에서만 동작하는 프로그램이었다. 이 장은 러스트로 **HTTP 서버**를 만든다. 웹 애플리케이션은 요청을 받고, 데이터베이스를 조회하고, HTML을 돌려주는 일의 반복이다. Actix-web은 이 흐름을 라우트 매크로와 핸들러 함수로 나누어 표현한다.
+
+`#[get("/")]`이나 `#[post("/todo")]` 같은 어트리뷰트가 경로와 메서드를 정의하고, 그 아래 함수가 실제 처리를 담당한다. 함수의 인자로 `web::Data<AppState>`나 `web::Form<Task>`를 선언하면 프레임워크가 알아서 값을 채워 준다. 파이썬의 Flask에서 `request.form`을 직접 꺼내던 일을 타입 선언으로 대신하는 셈이다.
+
+템플릿은 `askama`를 쓴다. 컴파일 시점에 템플릿을 검사하므로, 존재하지 않는 필드를 참조하면 실행 전에 오류가 난다. 이 점이 런타임에 렌더링하는 템플릿 엔진과 큰 차이다.
+
+데이터베이스는 SQLite를 `SqlitePool`로 연결한다. 쿼리에 값을 넣을 때 문자열을 이어 붙이지 않고 `bind`로 전달하는 것이 핵심이다. 사용자 입력이 SQL 문법으로 해석되는 경로를 원천적으로 막기 때문이다. 이 장의 예제는 할 일 목록을 만들고, 추가하고, 목록을 보여 주는 최소 기능에 집중한다.
+
+### 예제 코드
+
+#### `chapter10/Cargo.toml`
+
+```toml
+[package]
+name = "todo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-web = "4.11.0"
+askama = "0.14.0"
+serde = { version = "1.0.219", features = ["derive"] }
+sqlx = { version = "0.8.6", features = ["sqlite", "runtime-tokio"] }
+```
+
+#### `chapter10/src/main.rs`
+
+- **주요 주석 및 개요**: Actix-web 웹 프레임워크에서 웹 애플리케이션 구축 및 HTTP 처리를 위해 필요한 도구들을 가져온다.
+- **구조체 정의**: `HelloTemplate, TodoTemplate, Task` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `hello, todo, update`
+- **핵심 패턴**: `match` 패턴 매칭, `Result`/`?` 에러 전파, `Option` Null 안전성, 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+// Actix-web 웹 프레임워크에서 웹 애플리케이션 구축 및 HTTP 처리를 위해 필요한 도구들을 가져옵니다.
+use actix_web::{
+    App, HttpResponse, HttpResponseBuilder, HttpServer, get, http::StatusCode, post, web,
+};
+// Askama 템플릿 엔진에서 템플릿 렌더링 및 에러 처리를 위한 도구들을 가져옵니다.
+use askama::{Error, Template};
+// sqlx 라이브러리에서 SQLite 비동기 데이터베이스 연결 풀 및 결과를 가져오기 위한 트레이트/구조체를 가져옵니다.
+use sqlx::{Row, SqlitePool};
+
+// Askama 템플릿 객체를 인자로 받아, 렌더링에 성공하면 HttpResponse 객체로 변환하여 반환합니다.
+// 렌더링 중 오류가 발생할 경우 unwrap_or_else 블록에서 500 내부에러(Internal Server Error) 응답을 반환합니다.
+// <T: askama::Template>은 제네릭 타입 매개변수로, Askama의 Template 트레이트를 구현한 모든 구조체를 의미합니다.
+fn into_response<T: askama::Template>(tmpl: &T) -> HttpResponse {
+    try_into_response(tmpl).unwrap_or_else(|err| HttpResponse::from_error(err.into_io_error()))
+}
+
+// 템플릿 객체를 HTML 텍스트 문자열로 실제로 렌더링하는 헬퍼 함수입니다.
+// 에러가 발생할 가능성이 있으므로 Result 타입을 반환합니다.
+fn try_into_response<T: askama::Template>(tmpl: &T) -> Result<HttpResponse, Error> {
+    // 템플릿을 HTML 문자열로 렌더링합니다. 실패하면 ? 연산자가 에러를 즉시 호출자에게 반환합니다.
+    let value = tmpl.render()?;
+    // HTTP 응답 코드를 200 OK로 설정하고 HTML 문서 응답 헤더 및 본문(value)을 세팅하여 응답을 빌드합니다.
+    Ok(HttpResponseBuilder::new(StatusCode::OK)
+        .content_type("text/html; charset=UTF-8")
+        .body(value))
+}
+
+// `hello.html` 템플릿을 렌더링하기 위한 구조체 정의입니다.
+// Template 파생 매크로를 사용하여 templates/hello.html 파일과 매핑합니다.
+#[derive(Template)]
+#[template(path = "hello.html")]
+struct HelloTemplate {
+    // 템플릿 내에서 {{ name }} 형태로 출력될 문자열 변수입니다.
+    name: String,
+}
+
+// "/hello/{name}" GET 요청을 가로채서 처리하는 비동기 라우트 핸들러 함수입니다.
+// web::Path<String>을 사용하면 URL 경로 매개변수 중 {name}에 해당하는 값을 안전하게 추출할 수 있습니다.
+#[get("/hello/{name}")]
+async fn hello(name: web::Path<String>) -> HttpResponse {
+    // URL 경로에서 얻은 name 값을 소유권 채로 가져와 템플릿 구조체를 생성합니다.
+    let hello = HelloTemplate {
+        name: name.into_inner(),
+    };
+    // 템플릿을 렌더링하여 HttpResponse 형태로 반환합니다.
+    into_response(&hello)
+}
+
+// `todo.html` 템플릿을 렌더링하기 위한 구조체 정의입니다.
+// templates/todo.html 파일과 매핑됩니다.
+#[derive(Template)]
+#[template(path = "todo.html")]
+struct TodoTemplate {
+    // 화면의 할 일 목록 리스트에 바인딩할 문자열 벡터입니다.
+    tasks: Vec<String>,
+}
+
+// 루트 경로("/") GET 요청을 처리하는 비동기 핸들러 함수입니다.
+// web::Data<SqlitePool>을 사용하여 Actix-web 앱 내에 공유 등록된 SQLite 데이터베이스 풀 인스턴스를 주입받습니다.
+#[get("/")]
+async fn todo(pool: web::Data<SqlitePool>) -> HttpResponse {
+    // SQL 쿼리를 비동기적으로 실행하여 tasks 테이블의 모든 task를 조회합니다.
+    // pool.as_ref()를 통해 풀에 대한 참조를 sqlx 쿼리에 전달하며 비동기이므로 .await로 결과를 기다린 후 unwrap()합니다.
+    let rows = sqlx::query("SELECT task FROM tasks;")
+        .fetch_all(pool.as_ref())
+        .await
+        .unwrap();
+    // 데이터베이스 조회 행(rows)을 순회하며 task 컬럼의 텍스트(String) 값을 추출하고 벡터로 수집합니다.
+    let tasks: Vec<String> = rows
+        .iter()
+        .map(|row| row.get::<String, _>("task"))
+        .collect();
+    // 할 일 목록 템플릿을 생성합니다.
+    let todo = TodoTemplate { tasks };
+    // 템플릿을 HTML 응답으로 변환하여 반환합니다.
+    into_response(&todo)
+}
+
+// HTML 폼(Form) 전송 데이터를 구조체로 바인딩(역직렬화)하기 위한 구조체입니다.
+// Deserialize 매크로를 통해 HTTP Form의 필드명을 구조체 필드명과 자동으로 일치시켜 줍니다.
+#[derive(serde::Deserialize)]
+struct Task {
+    // 삭제할 대상의 텍스트 ID
+    id: Option<String>,
+    // 신규 추가할 할 일 텍스트
+    task: Option<String>,
+}
+
+// "/update" POST 요청을 처리하여 할 일 목록을 추가하거나 삭제하는 비동기 핸들러입니다.
+// web::Form<Task>를 사용하여 브라우저가 전송한 Form 데이터를 자동으로 Task 구조체 형태로 파싱하여 주입받습니다.
+#[post("/update")]
+async fn update(pool: web::Data<SqlitePool>, form: web::Form<Task>) -> HttpResponse {
+    // web::Form 래퍼 클래스로부터 내부 구조체 Task의 소유권을 획득합니다.
+    let task = form.into_inner();
+
+    // 만약 Form 데이터에 삭제할 항목의 id(일정 내용)가 들어있다면, 데이터베이스에서 삭제 쿼리를 실행합니다.
+    if let Some(id) = task.id {
+        sqlx::query("DELETE FROM tasks WHERE task = ?")
+            .bind(id) // 물음표(?) 플레이스홀더 자리에 id 변수를 바인딩합니다.
+            .execute(pool.as_ref())
+            .await
+            .unwrap();
+    }
+    // Form 데이터에 신규 추가할 task 문자열이 들어있고 비어있지 않다면, 데이터베이스에 추가 쿼리를 실행합니다.
+    match task.task {
+        Some(task) if !task.is_empty() => {
+            sqlx::query("INSERT INTO tasks (task) VALUES (?)")
+                .bind(task) // 플레이스홀더(?) 자리에 task 변수 값을 바인딩하여 SQL 인젝션을 방지합니다.
+                .execute(pool.as_ref())
+                .await
+                .unwrap();
+        }
+        _ => {} // 그 외의 경우는 아무것도 하지 않습니다.
+    }
+
+    // 데이터베이스 갱신 작업 완료 후, 메인 페이지("/")로 사용자 화면을 리다이렉트(302 Found)시킵니다.
+    HttpResponse::Found()
+        .append_header(("Location", "/")) // 리다이렉션 위치 헤더 추가
+        .finish()
+}
+
+// Actix-web 웹 애플리케이션의 비동기 메인 진입점입니다.
+// 이 어노테이션은 actix-web의 비동기 런타임(tokio 기반) 상에서 main 함수가 비동기(async)로 구동되도록 포장해 줍니다.
+#[actix_web::main]
+async fn main() -> std::io::Result<()> {
+    // 메모리에만 상주하는 가상의 SQLite 데이터베이스 풀("sqlite::memory:")을 비동기 연결하여 생성합니다.
+    let pool = SqlitePool::connect("sqlite::memory:").await.unwrap();
+
+    // 비동기 sqlx 실행기를 통해 테이블 생성 쿼리를 보냅니다.
+    sqlx::query("CREATE TABLE tasks (task TEXT);")
+        .execute(&pool)
+        .await
+        .unwrap();
+
+    // 웹 서비스 시작 전에 테스트용 초기 데이터를 3건 삽입합니다.
+    sqlx::query("INSERT INTO tasks (task) VALUES ('작업1');")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO tasks (task) VALUES ('작업2');")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO tasks (task) VALUES ('작업3');")
+        .execute(&pool)
+        .await
+        .unwrap();
+
+    // HTTP 웹 서버 인스턴스를 새롭게 기동시킵니다.
+    HttpServer::new(move || {
+        // move 키워드를 통해 외부 환경의 SQLite pool 변수를 클로저 내부로 캡처(소유권 이동)해옵니다.
+        App::new()
+            .service(hello) // "/hello/{name}" GET 라우트 서비스 등록
+            .service(todo) // "/" GET 라우트 서비스 등록
+            .service(update) // "/update" POST 라우트 서비스 등록
+            // 모든 핸들러에서 안전하게 데이터베이스 풀을 얻어 쓸 수 있도록 애플리케이션 데이터(app_data)에 등록합니다.
+            .app_data(web::Data::new(pool.clone()))
+    })
+    // 로컬 루프백 주소(127.0.0.1)와 포트 번호 8080을 결합하여 대기합니다.
+    .bind(("127.0.0.1", 8080))?
+    // 서버 프로세스를 시작(run)하고 비동기적으로 대기(await)합니다.
+    .run()
+    .await
+}
+```
+
+#### `chapter11/Cargo.toml`
+
+```toml
+[package]
+name = "todo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-web = "4.11.0"
+askama = "0.14.0"
+serde = { version = "1.0.219", features = ["derive"] }
+sqlx = { version = "0.8.6", features = ["sqlite", "runtime-tokio"] }
+```
+
+#### `chapter11/src/main.rs`
+
+- **주요 주석 및 개요**: Actix-web 웹 프레임워크에서 웹 애플리케이션 구축 및 HTTP 처리를 위해 필요한 도구들을 가져온다.
+- **구조체 정의**: `HelloTemplate, TodoTemplate, Task` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `hello, todo, update`
+- **핵심 패턴**: `match` 패턴 매칭, `Result`/`?` 에러 전파, `Option` Null 안전성, 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+// Actix-web 웹 프레임워크에서 웹 애플리케이션 구축 및 HTTP 처리를 위해 필요한 도구들을 가져옵니다.
+use actix_web::{
+    App, HttpResponse, HttpResponseBuilder, HttpServer, get, http::StatusCode, post, web,
+};
+// Askama 템플릿 엔진에서 템플릿 렌더링 및 에러 처리를 위한 도구들을 가져옵니다.
+use askama::{Error, Template};
+// sqlx 라이브러리에서 SQLite 비동기 데이터베이스 연결 풀 및 결과를 가져오기 위한 트레이트/구조체를 가져옵니다.
+use sqlx::{Row, SqlitePool};
+
+// Askama 템플릿 객체를 인자로 받아, 렌더링에 성공하면 HttpResponse 객체로 변환하여 반환합니다.
+// 렌더링 중 오류가 발생할 경우 unwrap_or_else 블록에서 500 내부에러(Internal Server Error) 응답을 반환합니다.
+// <T: askama::Template>은 제네릭 타입 매개변수로, Askama의 Template 트레이트를 구현한 모든 구조체를 의미합니다.
+fn into_response<T: askama::Template>(tmpl: &T) -> HttpResponse {
+    try_into_response(tmpl).unwrap_or_else(|err| HttpResponse::from_error(err.into_io_error()))
+}
+
+// 템플릿 객체를 HTML 텍스트 문자열로 실제로 렌더링하는 헬퍼 함수입니다.
+// 에러가 발생할 가능성이 있으므로 Result 타입을 반환합니다.
+fn try_into_response<T: askama::Template>(tmpl: &T) -> Result<HttpResponse, Error> {
+    // 템플릿을 HTML 문자열로 렌더링합니다. 실패하면 ? 연산자가 에러를 즉시 호출자에게 반환합니다.
+    let value = tmpl.render()?;
+    // HTTP 응답 코드를 200 OK로 설정하고 HTML 문서 응답 헤더 및 본문(value)을 세팅하여 응답을 빌드합니다.
+    Ok(HttpResponseBuilder::new(StatusCode::OK)
+        .content_type("text/html; charset=UTF-8")
+        .body(value))
+}
+
+// `hello.html` 템플릿을 렌더링하기 위한 구조체 정의입니다.
+// Template 파생 매크로를 사용하여 templates/hello.html 파일과 매핑합니다.
+#[derive(Template)]
+#[template(path = "hello.html")]
+struct HelloTemplate {
+    // 템플릿 내에서 {{ name }} 형태로 출력될 문자열 변수입니다.
+    name: String,
+}
+
+// "/hello/{name}" GET 요청을 가로채서 처리하는 비동기 라우트 핸들러 함수입니다.
+// web::Path<String>을 사용하면 URL 경로 매개변수 중 {name}에 해당하는 값을 안전하게 추출할 수 있습니다.
+#[get("/hello/{name}")]
+async fn hello(name: web::Path<String>) -> HttpResponse {
+    // URL 경로에서 얻은 name 값을 소유권 채로 가져와 템플릿 구조체를 생성합니다.
+    let hello = HelloTemplate {
+        name: name.into_inner(),
+    };
+    // 템플릿을 렌더링하여 HttpResponse 형태로 반환합니다.
+    into_response(&hello)
+}
+
+// `todo.html` 템플릿을 렌더링하기 위한 구조체 정의입니다.
+// templates/todo.html 파일과 매핑됩니다.
+#[derive(Template)]
+#[template(path = "todo.html")]
+struct TodoTemplate {
+    // 화면의 할 일 목록 리스트에 바인딩할 문자열 벡터입니다.
+    tasks: Vec<String>,
+}
+
+// 루트 경로("/") GET 요청을 처리하는 비동기 핸들러 함수입니다.
+// web::Data<SqlitePool>을 사용하여 Actix-web 앱 내에 공유 등록된 SQLite 데이터베이스 풀 인스턴스를 주입받습니다.
+#[get("/")]
+async fn todo(pool: web::Data<SqlitePool>) -> HttpResponse {
+    // SQL 쿼리를 비동기적으로 실행하여 tasks 테이블의 모든 task를 조회합니다.
+    // pool.as_ref()를 통해 풀에 대한 참조를 sqlx 쿼리에 전달하며 비동기이므로 .await로 결과를 기다린 후 unwrap()합니다.
+    let rows = sqlx::query("SELECT task FROM tasks;")
+        .fetch_all(pool.as_ref())
+        .await
+        .unwrap();
+    // 데이터베이스 조회 행(rows)을 순회하며 task 컬럼의 텍스트(String) 값을 추출하고 벡터로 수집합니다.
+    let tasks: Vec<String> = rows
+        .iter()
+        .map(|row| row.get::<String, _>("task"))
+        .collect();
+    // 할 일 목록 템플릿을 생성합니다.
+    let todo = TodoTemplate { tasks };
+    // 템플릿을 HTML 응답으로 변환하여 반환합니다.
+    into_response(&todo)
+}
+
+// HTML 폼(Form) 전송 데이터를 구조체로 바인딩(역직렬화)하기 위한 구조체입니다.
+// Deserialize 매크로를 통해 HTTP Form의 필드명을 구조체 필드명과 자동으로 일치시켜 줍니다.
+#[derive(serde::Deserialize)]
+struct Task {
+    // 삭제할 대상의 텍스트 ID
+    id: Option<String>,
+    // 신규 추가할 할 일 텍스트
+    task: Option<String>,
+}
+
+// "/update" POST 요청을 처리하여 할 일 목록을 추가하거나 삭제하는 비동기 핸들러입니다.
+// web::Form<Task>를 사용하여 브라우저가 전송한 Form 데이터를 자동으로 Task 구조체 형태로 파싱하여 주입받습니다.
+#[post("/update")]
+async fn update(pool: web::Data<SqlitePool>, form: web::Form<Task>) -> HttpResponse {
+    // web::Form 래퍼 클래스로부터 내부 구조체 Task의 소유권을 획득합니다.
+    let task = form.into_inner();
+
+    // 만약 Form 데이터에 삭제할 항목의 id(일정 내용)가 들어있다면, 데이터베이스에서 삭제 쿼리를 실행합니다.
+    if let Some(id) = task.id {
+        sqlx::query("DELETE FROM tasks WHERE task = ?")
+            .bind(id) // 물음표(?) 플레이스홀더 자리에 id 변수를 바인딩합니다.
+            .execute(pool.as_ref())
+            .await
+            .unwrap();
+    }
+    // Form 데이터에 신규 추가할 task 문자열이 들어있고 비어있지 않다면, 데이터베이스에 추가 쿼리를 실행합니다.
+    match task.task {
+        Some(task) if !task.is_empty() => {
+            sqlx::query("INSERT INTO tasks (task) VALUES (?)")
+                .bind(task) // 플레이스홀더(?) 자리에 task 변수 값을 바인딩하여 SQL 인젝션을 방지합니다.
+                .execute(pool.as_ref())
+                .await
+                .unwrap();
+        }
+        _ => {} // 그 외의 경우는 아무것도 하지 않습니다.
+    }
+
+    // 데이터베이스 갱신 작업 완료 후, 메인 페이지("/")로 사용자 화면을 리다이렉트(302 Found)시킵니다.
+    HttpResponse::Found()
+        .append_header(("Location", "/")) // 리다이렉션 위치 헤더 추가
+        .finish()
+}
+
+// Actix-web 웹 애플리케이션의 비동기 메인 진입점입니다.
+// 이 어노테이션은 actix-web의 비동기 런타임(tokio 기반) 상에서 main 함수가 비동기(async)로 구동되도록 포장해 줍니다.
+#[actix_web::main]
+async fn main() -> std::io::Result<()> {
+    // 메모리에만 상주하는 가상의 SQLite 데이터베이스 풀("sqlite::memory:")을 비동기 연결하여 생성합니다.
+    let pool = SqlitePool::connect("sqlite::memory:").await.unwrap();
+
+    // 비동기 sqlx 실행기를 통해 테이블 생성 쿼리를 보냅니다.
+    sqlx::query("CREATE TABLE tasks (task TEXT);")
+        .execute(&pool)
+        .await
+        .unwrap();
+
+    // 웹 서비스 시작 전에 테스트용 초기 데이터를 3건 삽입합니다.
+    sqlx::query("INSERT INTO tasks (task) VALUES ('작업1');")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO tasks (task) VALUES ('작업2');")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO tasks (task) VALUES ('작업3');")
+        .execute(&pool)
+        .await
+        .unwrap();
+
+    // HTTP 웹 서버 인스턴스를 새롭게 기동시킵니다.
+    HttpServer::new(move || {
+        // move 키워드를 통해 외부 환경의 SQLite pool 변수를 클로저 내부로 캡처(소유권 이동)해옵니다.
+        App::new()
+            .service(hello) // "/hello/{name}" GET 라우트 서비스 등록
+            .service(todo) // "/" GET 라우트 서비스 등록
+            .service(update) // "/update" POST 라우트 서비스 등록
+            // 모든 핸들러에서 안전하게 데이터베이스 풀을 얻어 쓸 수 있도록 애플리케이션 데이터(app_data)에 등록합니다.
+            .app_data(web::Data::new(pool.clone()))
+    })
+    // 0.0.0.0은 모든 네트워크 인터페이스를 의미하며 클라우드 환경(예: Render, Heroku)이나
+    // 도커 컨테이너 내부에서 실행할 때 외부 클라이언트로부터 접속할 수 있게 바인드합니다.
+    // 포트 번호는 배포 서비스 표준에 맞춰 10000번 포트로 설정합니다.
+    .bind(("0.0.0.0", 10000))?
+    // 서버 프로세스를 시작(run)하고 비동기적으로 대기(await)합니다.
+    .run()
+    .await
+}
+```
+
+### 정리
+
+- 라우트는 어트리뷰트로, 처리는 비동기 핸들러 함수로 나눈다.
+- 핸들러 인자 선언만으로 상태·폼·경로 파라미터를 주입받는다.
+- 템플릿은 컴파일 시점에 검사되어 오타가 실행 전에 잡힌다.
+- SQL 값은 반드시 바인딩으로 전달한다. 문자열 조립은 인젝션의 통로가 된다.
+
+> **다음 장** — 다음 장에서는 작업을 여러 스레드로 나누어 병렬로 처리한다.
+
+## Chapter 9. 동시성과 병렬 처리 — 대용량 썸네일 생성기
+
+이 장에서 배우는 것
+
+- `thread::spawn`으로 작업을 나누고 `join`으로 결과 합치기
+- `Arc<Mutex<T>>`로 여러 스레드가 공유하는 카운터 다루기
+- `mpsc::channel`로 생산자-소비자 패턴 구현하기
+- Rayon의 `into_par_iter`로 데이터 병렬 처리하기
+
+왜 이 장을 읽는가
+
+썸네일 생성처럼 "같은 작업을 여러 파일에 반복"하는 일은 병렬화하기 좋다. 이 장은 같은 문제를 네 가지 방식으로 풀어 보면서, 러스트의 동시성 도구가 각각 어떤 상황에 맞는지 비교한다. 먼저 순수 스레드로 파일 목록을 나누어 처리하고, 다음으로 채널을 통해 결과를 모으고, `Mutex`로 진행 상황을 공유하고, 마지막으로 Rayon으로 반복문 자체를 병렬화한다.
+
+러스트의 동시성에서 가장 낯선 개념은 `Send`와 `Sync`다. 간단히 말해 "이 타입은 스레드 사이로 옮겨도 안전한가", "여러 스레드가 동시에 참조해도 안전한가"를 컴파일러가 표시해 두는 것이다. 그래서 데이터 경합이 있는 코드는 대개 컴파일 단계에서 거부된다. 실행 중에 간헐적으로 터지는 버그를 잡는 대신, 애초에 만들 수 없게 하는 방식이다.
+
+`Arc<Mutex<T>>`는 여러 스레드가 하나의 값을 공유해야 할 때 쓰는 조합이다. `Arc`는 참조 카운팅으로 소유권을 공유하고, `Mutex`는 한 번에 한 스레드만 안쪽 값에 접근하도록 잠근다. 잠금을 잊으면 컴파일되지 않으므로, 파이썬의 GIL에 기대던 습관을 버려야 한다.
+
+채널은 반대 방향의 도구다. 값을 공유하는 대신 **메시지로 넘긴다**. 작업을 큐에 넣고 워커가 꺼내 가는 구조는 자연스럽게 부하 분산이 된다. 마지막의 Rayon 예제는 이 모든 것을 반복자 한 줄로 감춘다. 내부 동작은 다르지만 결과는 같다는 점, 그리고 언제 무엇을 선택할지가 이 장의 결론이다.
+
+### 예제 코드
+
+#### `chapter12/parallel-add/Cargo.toml`
+
+```toml
+[package]
+name = "parallel-add"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter12/parallel-add/src/main.rs`
+
+- **주요 주석 및 개요**: 표준 라이브러리의 동기화(sync) 및 스레드(thread) 관련 도구를 가져온다.
+- **핵심 패턴**: 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`)
+
+```rust
+// 표준 라이브러리의 동기화(sync) 및 스레드(thread) 관련 도구를 가져옵니다.
+use std::{
+    // Arc: 여러 스레드 간에 데이터의 소유권을 안전하게 공유할 수 있는 원자적 참조 카운팅(Atomic Reference Counting) 포인터입니다.
+    // Mutex: 여러 스레드가 동시에 데이터에 접근하는 것을 막고 한 번에 하나의 스레드만 데이터를 수정할 수 있도록 보장하는 상호 배제(Mutual Exclusion) 락입니다.
+    sync::{Arc, Mutex},
+    // OS 스레드를 생성하고 관리하기 위한 스레드 모듈을 가져옵니다.
+    thread,
+};
+
+fn main() {
+    // 0으로 초기화된 Mutex를 생성하고 이를 Arc로 감싸서 여러 스레드가 공동으로 소유할 수 있는 counter 변수를 만듭니다.
+    let counter = Arc::new(Mutex::new(0));
+
+    // 생성할 스레드들의 핸들(Handle)을 보관하여 나중에 모든 스레드가 종료될 때까지 기다릴 수 있도록 벡터를 선언합니다.
+    let mut handles = vec![];
+
+    // 4개의 스레드를 생성하기 위한 루프를 돌립니다.
+    for _ in 0..4 {
+        // Arc의 참조 카운트를 증가시켜 새로운 스레드가 counter에 접근할 수 있도록 포인터를 복제(Clone)합니다.
+        // 실제 데이터인 Mutex(0)은 하나만 존재하고 복제되지 않으며 단지 이를 가리키는 포인터만 복제됩니다.
+        let counter = counter.clone();
+
+        // thread::spawn을 사용하여 새 스레드를 생성하고 실행합니다.
+        // move 키워드는 클로저(익명 함수) 내부에서 외부 변수(여기서는 복제된 counter)를 사용할 때 소유권을 스레드 안으로 완전히 이전(move)시킵니다.
+        handles.push(thread::spawn(move || {
+            // 각 스레드는 250,000,000번 반복하는 루프를 실행합니다.
+            // 러스트에서는 숫자 가독성을 위해 언더바(_)를 사용할 수 있습니다.
+            for _ in 0..2_5000_0000 {
+                // Mutex의 lock()을 호출하여 데이터에 접근하기 위한 잠금(락)을 획득합니다.
+                // lock()은 성공 시 락을 관리하는 스마트 포인터인 MutexGuard를 반환합니다.
+                // 다른 스레드에서 패닉이 발생해 뮤텍스가 손상(poisoned)된 경우를 위해 unwrap()으로 에러를 처리하여 값에 바로 접근합니다.
+                let mut writer = counter.lock().unwrap();
+
+                // 역참조 연산자(*)를 사용하여 Mutex 내부의 값에 접근하고 값을 1 증가시킵니다.
+                *writer += 1;
+
+                // writer 변수가 스레드의 이 반복문 블록을 벗어나면(Drop), 뮤텍스 가드가 해제되어 다른 스레드가 락을 획득할 수 있게 됩니다.
+            }
+        }));
+    }
+
+    // handles 벡터에 저장된 스레드 핸들을 순회하며 모든 스레드의 종료를 기다립니다.
+    for handle in handles {
+        // join()은 스레드가 작업을 끝마치고 완전히 종료될 때까지 현재 스레드(메인 스레드)를 대기(블로킹)시킵니다.
+        // 스레드가 정상적으로 종료되지 않고 패닉이 발생한 경우, unwrap()을 통해 메인 스레드도 함께 패닉을 발생시켜 프로그램을 종료합니다.
+        handle.join().unwrap();
+    }
+
+    // 모든 스레드의 실행이 끝난 후 최종 counter 값을 출력합니다.
+    // as_ref()로 Arc가 가리키는 내부 Mutex의 참조를 가져온 뒤, lock().unwrap()으로 최종 락을 획득하고 출력합니다.
+    println!("counter = {}", counter.as_ref().lock().unwrap());
+}
+```
+
+#### `chapter12/thumbnail-tool(channel)/Cargo.toml`
+
+```toml
+[package]
+name = "thumbnail-tool"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.40", features = ["derive"] }
+image = "0.25.6"
+```
+
+#### `chapter12/thumbnail-tool(channel)/src/main.rs`
+
+- **주요 주석 및 개요**: clap 크레이트에서 명령줄 인수 분석을 위해 Parser 매크로를 가져온다.
+- **구조체 정의**: `Args` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`), MPSC 채널 기반의 스레드 간 안전한 메시지 전달
+
+```rust
+// clap 크레이트에서 명령줄 인수 분석을 위해 Parser 매크로를 가져옵니다.
+use clap::Parser;
+use std::{
+    // 파일 시스템에서 디렉터리를 만들고 읽기 위한 함수들을 가져옵니다.
+    fs::{create_dir_all, read_dir},
+    // 파일 경로 조작을 위해 PathBuf 구조체를 사용합니다.
+    path::PathBuf,
+    // 스레드 간 통신을 위해 다중 생산자, 단일 소비자(Multi-producer, single-consumer) 채널을 가져옵니다.
+    sync::mpsc::channel,
+    // 병렬 처리를 위해 OS 스레드 모듈을 가져옵니다.
+    thread,
+};
+
+// 명령줄 인수를 저장할 Args 구조체를 선언하고 clap 파서 동작을 유도합니다.
+#[derive(Parser)]
+struct Args {
+    /// 썸네일 작성 대상 이미지 폴더
+    input: PathBuf,
+    /// 썸네일을 저장할 폴더
+    output: PathBuf,
+}
+
+fn main() {
+    // 명령줄 인수를 분석하여 args에 담습니다.
+    let args = Args::parse();
+
+    // 썸네일 이미지를 저장할 폴더를 일괄 생성합니다. 실패 시 프로그램이 종료됩니다.
+    create_dir_all(&args.output).unwrap();
+
+    // 생성된 워커(Worker) 스레드들의 조인 핸들을 담을 벡터입니다.
+    let mut handles = vec![];
+    // 각 스레드로 작업(이미지 경로)을 보낼 송신단(Sender)들을 담을 벡터입니다.
+    let mut channels = vec![];
+    // 처리된 이미지 개수를 누적해서 메인 스레드에 전달할 채널을 생성합니다.
+    // counter_tx는 각 스레드가 작업을 끝낼 때마다 1을 송신하고 counter_rx는 이를 수신합니다.
+    let (counter_tx, counter_rx) = channel::<usize>();
+
+    // 4개의 워커 스레드를 생성하여 병렬로 이미지를 처리하도록 세팅합니다.
+    for _ in 0..4 {
+        // 개별 워커 스레드와 통신할 이미지 경로 전송 채널(tx, rx)을 생성합니다.
+        let (tx, rx) = channel::<PathBuf>();
+        // 메인 스레드가 각 워커에 작업을 분배할 수 있도록 송신기(tx)를 외부 벡터에 보관합니다.
+        channels.push(tx);
+
+        // 각 스레드가 완료 신호를 보낼 수 있도록 카운터 송신기(counter_tx)를 복제합니다.
+        let counter_tx = counter_tx.clone();
+        // 각 스레드에서 저장할 출력 디렉터리 경로를 복제합니다.
+        let output = args.output.clone();
+
+        // 스레드를 스폰하여 실행합니다. move 키워드로 클론된 변수들의 소유권을 스레드 내부로 보냅니다.
+        handles.push(thread::spawn(move || {
+            // rx.recv()는 채널이 닫히기 전까지 메시지가 올 때까지 대기(블로킹)합니다.
+            // 송신단(tx)이 모두 drop되어 채널이 닫히면 Ok(path) 대신 에러가 반환되어 while 문이 종료됩니다.
+            while let Ok(path) = rx.recv() {
+                // 원본 파일명을 출력 폴더 경로에 연결하여 최종 저장 경로를 만듭니다.
+                let output_path = output.join(path.file_name().unwrap());
+                // 이미지 파일을 읽습니다.
+                let img = image::open(&path);
+
+                // 이미지 열기에 성공했을 경우에만 썸네일 처리 로직을 실행합니다.
+                if let Ok(img) = img {
+                    // 가로세로 64 크기로 썸네일을 생성합니다.
+                    let thumbnail = img.thumbnail(64, 64);
+                    // 생성된 썸네일 이미지를 파일로 저장합니다.
+                    thumbnail.save(output_path).unwrap();
+
+                    // 성공적으로 이미지를 하나 처리했으므로 카운터 송신기를 통해 '1'을 전송합니다.
+                    counter_tx.send(1).unwrap();
+                }
+            }
+        }));
+    }
+
+    // 메인 스레드가 입력 디렉터리 안의 이미지들을 하나씩 읽으면서 채널을 통해 워커 스레드들에게 분배합니다.
+    // enumerate()를 사용해 이미지의 순서(index)를 가져와서 라운드 로빈(Round Robin) 방식으로 고르게 나눕니다.
+    for (index, item) in read_dir(&args.input).unwrap().enumerate() {
+        let item = item.unwrap();
+        let path = item.path();
+        // 폴더인 경우는 썸네일 제작 대상에서 스킵합니다.
+        if path.is_dir() {
+            continue;
+        }
+        // 인덱스를 채널 개수로 나눈 나머지를 사용해 워커 스레드들에 번갈아가며 이미지 경로를 송신합니다.
+        channels[index % channels.len()].send(path).unwrap();
+    }
+
+    // 메인 스레드가 모든 파일 전송을 마쳤으므로, 작업 채널들의 송신기를 명시적으로 소멸(drop)시킵니다.
+    // 송신기가 다 닫히면 워커 스레드들의 rx.recv()가 에러를 반환하며 while 루프가 끝나고 각 스레드는 종료됩니다.
+    for channel in channels {
+        drop(channel);
+    }
+
+    // 메인 스레드가 가지고 있던 원본 counter_tx 역시 소멸(drop)시켜야 합니다.
+    // 이를 삭제해야 counter_rx가 더 이상 수신할 메시지가 없음을 인지하고 대기를 끝낼 수 있습니다.
+    drop(counter_tx);
+
+    // counter_rx.iter()는 채널로 전송되는 데이터에 대한 반복자(Iterator)를 제공합니다.
+    // 이 반복자는 모든 counter_tx 송신단이 소멸할 때까지 데이터를 계속 꺼내며 대기하다가 채널이 닫히면 종료됩니다.
+    // count() 메서드는 반복자가 처리한 총 아이템 개수를 리턴하므로 최종 완료된 이미지 개수가 됩니다.
+    println!("Processed {} images", counter_rx.iter().count());
+}
+```
+
+#### `chapter12/thumbnail-tool(rayon)/Cargo.toml`
+
+```toml
+[package]
+name = "thumbnail-tool"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.40", features = ["derive"] }
+image = "0.25.6"
+rayon = "1.10.0"
+```
+
+#### `chapter12/thumbnail-tool(rayon)/src/main.rs`
+
+- **주요 주석 및 개요**: clap 크레이트에서 명령줄 인수를 분석하기 위한 Parser 매크로를 가져온다.
+- **구조체 정의**: `Args` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여
+
+```rust
+// clap 크레이트에서 명령줄 인수를 분석하기 위한 Parser 매크로를 가져옵니다.
+use clap::Parser;
+// 병렬 반복자(Parallel Iterator) 사용을 위해 rayon 크레이트의 IntoParallelIterator 트레이트를 가져옵니다.
+use rayon::iter::IntoParallelIterator;
+// rayon의 다양한 병렬 작업 메서드들을 사용할 수 있도록 모든 Prelude 모듈을 가져옵니다.
+use rayon::prelude::*;
+use std::{
+    // 파일 시스템에서 디렉터리를 만들고 읽기 위한 함수들을 가져옵니다.
+    fs::{create_dir_all, read_dir},
+    // 파일 경로를 나타내며 가공할 수 있는 PathBuf 구조체를 가져옵니다.
+    path::PathBuf,
+};
+
+// Parser 매크로를 이용해 인수를 정의합니다.
+#[derive(Parser)]
+struct Args {
+    /// 썸네일 작성 대상 이미지 폴더
+    input: PathBuf,
+    /// 썸네일을 저장할 폴더
+    output: PathBuf,
+}
+
+fn main() {
+    // 프로그램 실행 시 들어온 명령줄 인수를 분석합니다.
+    let args = Args::parse();
+
+    // 썸네일을 저장할 출력 대상 폴더를 생성합니다. (존재하지 않으면 부모 폴더까지 전부 생성)
+    create_dir_all(&args.output).unwrap();
+
+    // 입력 디렉터리 내의 모든 항목을 읽어서 Vec 구조에 모읍니다(collect).
+    // read_dir()이 성공하면 Result에서 ReadDir 반복자를 가져오며 collect()를 통해 Vec<Result<DirEntry, Error>> 타입으로 변환됩니다.
+    let items: Vec<_> = read_dir(&args.input).unwrap().collect();
+
+    // items 벡터를 rayon의 병렬 반복자(Parallel Iterator)인 ParallelIterator 형태로 변환합니다.
+    // into_par_iter()는 내부적으로 Rayon의 글로벌 스레드 풀을 이용하여 반복 작업을 여러 스레드에 나누어 병렬로 처리합니다.
+    let result = items.into_par_iter().map(|item| {
+        // Result 타입인 item의 포장을 unwrap()으로 풀어 실제 DirEntry 데이터를 얻습니다.
+        let item = item.unwrap();
+        // 파일 또는 폴더의 절대/상대 경로를 가져옵니다.
+        let path = item.path();
+
+        // 만약 대상이 폴더인 경우에는 처리를 건너뛰고 0을 반환합니다. (이미지만 처리해야 하므로)
+        if path.is_dir() {
+            return 0;
+        }
+
+        // 출력할 디렉터리에 이미지 파일 이름만 붙여서 최종 저장 파일 경로를 작성합니다.
+        let output_path = args.output.join(path.file_name().unwrap());
+
+        // 이미지 파일을 엽니다. (디코딩 및 읽기 작업)
+        let img = image::open(&path);
+
+        // 이미지 오픈에 성공하면 썸네일을 만들어 저장하고 성공의 의미로 1을 반환합니다.
+        if let Ok(img) = img {
+            // 이미지 비율을 유지하면서 64x64 크기로 축소합니다.
+            let thumbnail = img.thumbnail(64, 64);
+            // 썸네일을 출력 파일 경로에 저장합니다.
+            thumbnail.save(output_path).unwrap();
+            1 // 성공 카운트 리턴
+        } else {
+            0 // 이미지 파일 열기에 실패했거나 이미지가 아니면 0 리턴
+        }
+    });
+
+    // 병렬 작업의 결과(각 스레드가 리턴한 1 또는 0)를 모두 더해(sum) 총 몇 개의 이미지가 처리되었는지 구합니다.
+    // sum 메서드는 병렬 반복을 종결(Reduce)짓고 최종 합계를 u32 타입으로 계산합니다.
+    println!("Processed {} images", result.sum::<u32>());
+}
+```
+
+#### `chapter12/thumbnail-tool(sync)/Cargo.toml`
+
+```toml
+[package]
+name = "thumbnail-tool"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.40", features = ["derive"] }
+image = "0.25.6"
+```
+
+#### `chapter12/thumbnail-tool(sync)/src/main.rs`
+
+- **주요 주석 및 개요**: clap 크레이트에서 명령줄 인수 파싱을 도와주는 Parser 매크로를 가져온다.
+- **구조체 정의**: `Args` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: `Option` Null 안전성, 불변 참조(`&`) 대여
+
+```rust
+// clap 크레이트에서 명령줄 인수 파싱을 도와주는 Parser 매크로를 가져옵니다.
+use clap::Parser;
+use std::{
+    // 파일 시스템(fs) 모듈에서 폴더를 일괄 생성하는 create_dir_all과 디렉터리 내 목록을 읽는 read_dir 함수를 가져옵니다.
+    fs::{create_dir_all, read_dir},
+    // 파일이나 디렉터리 경로를 나타내며 수정/생성이 가능한 PathBuf 구조체를 가져옵니다.
+    path::PathBuf,
+};
+
+// Parser 매크로를 유도(Derive)하여 명령줄 인수 구조체를 정의합니다.
+// 이렇게 하면 자동으로 명령줄 인수 분석 코드가 빌드되어 편리하게 사용 가능합니다.
+#[derive(Parser)]
+struct Args {
+    /// 썸네일을 생성할 대상 이미지들이 있는 입력 폴더 경로
+    input: PathBuf,
+    /// 생성된 썸네일 이미지를 저장할 출력 폴더 경로
+    output: PathBuf,
+}
+
+fn main() {
+    // 프로그램 실행 시 전달받은 명령줄 인수를 분석하여 Args 구조체 인스턴스로 파싱합니다.
+    let args = Args::parse();
+
+    // 썸네일을 저장할 출력 대상 폴더를 생성합니다.
+    // 중간 경로에 없는 폴더들도 한 번에 생성(mkdir -p)하며 실패 시 unwrap()으로 패닉을 발생시킵니다.
+    create_dir_all(&args.output).unwrap();
+
+    // 처리된 이미지 개수를 세기 위한 카운터 변수를 초기화합니다.
+    let mut processed_count = 0;
+
+    // 입력 디렉터리 내부를 읽고 각 항목(파일 또는 폴더)을 하나씩 순회합니다.
+    // read_dir은 Result를 반환하므로 unwrap()으로 성공 시의 ReadDir 반복자를 가져옵니다.
+    for item in read_dir(&args.input).unwrap() {
+        // 반복자가 반환하는 각 항목도 Result 타입이므로 unwrap()을 통해 DirEntry를 가져옵니다.
+        let item = item.unwrap();
+        // DirEntry로부터 파일이나 폴더의 전체 경로를 PathBuf 형태로 추출합니다.
+        let input_path = item.path();
+
+        // 경로가 디렉터리(폴더)인지 확인합니다.
+        if input_path.is_dir() {
+            // 폴더인 경우에는 썸네일 작성 대상에서 제외하고 다음 루프로 넘어갑니다.
+            continue;
+        }
+
+        // image 크레이트를 사용하여 지정된 경로의 이미지 파일을 읽어옵니다.
+        // 이 작업은 동기(Synchronous) 방식으로 작동하며 파일 로딩 및 디코딩을 수행합니다.
+        let img = image::open(&input_path);
+
+        // 이미지 읽기에 성공하여 Result가 Ok(DynamicImage) 형태인 경우에만 블록을 실행합니다.
+        if let Ok(img) = img {
+            // 가로 64, 세로 64 크기의 썸네일 이미지를 생성합니다.
+            // 비율을 유지하면서 썸네일을 제작하는 동기 처리 방식입니다.
+            let thumbnail = img.thumbnail(64, 64);
+
+            // 출력 폴더 경로 뒤에 원본 파일명을 붙여 저장할 전체 경로를 생성합니다.
+            // input_path.file_name()은 Option<&OsStr>을 반환하므로 unwrap()으로 파일명을 꺼냅니다.
+            let output_path = args.output.join(input_path.file_name().unwrap());
+
+            // 생성된 썸네일을 지정된 출력 경로에 파일로 저장합니다.
+            // 저장 실패 시 unwrap()으로 프로그램을 정지시킵니다.
+            thumbnail.save(output_path).unwrap();
+
+            // 성공적으로 저장한 경우 처리된 파일 카운트를 1 증가시킵니다.
+            processed_count += 1;
+        }
+    }
+
+    // 모든 작업이 끝난 후 최종적으로 처리 완료된 이미지 개수를 콘솔에 출력합니다.
+    println!("Processed {} images", processed_count);
+}
+```
+
+#### `chapter12/thumbnail-tool(thread)/Cargo.toml`
+
+```toml
+[package]
+name = "thumbnail-tool"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.40", features = ["derive"] }
+image = "0.25.6"
+```
+
+#### `chapter12/thumbnail-tool(thread)/src/main.rs`
+
+- **주요 주석 및 개요**: clap 크레이트에서 명령줄 인수를 편리하게 파싱하기 위한 Parser 매크로를 가져온다.
+- **구조체 정의**: `Args` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`)
+
+```rust
+// clap 크레이트에서 명령줄 인수를 편리하게 파싱하기 위한 Parser 매크로를 가져옵니다.
+use clap::Parser;
+use std::{
+    // 파일 시스템에서 디렉터리를 생성하고 디렉터리 내 목록을 읽는 함수를 가져옵니다.
+    fs::{create_dir_all, read_dir},
+    // 파일 경로 조작을 위해 PathBuf 구조체를 사용합니다.
+    path::PathBuf,
+    // 여러 스레드가 동시에 안전하게 카운트 값을 공유하고 수정하도록 Arc와 Mutex를 가져옵니다.
+    sync::{Arc, Mutex},
+    // 스레드 생성을 위해 thread 모듈을 가져옵니다.
+    thread,
+};
+
+// Parser 매크로를 사용하여 구조체Args를 명령줄 파서 구조체로 만듭니다.
+#[derive(Parser)]
+struct Args {
+    /// 썸네일 작성 대상 이미지 폴더
+    input: PathBuf,
+    /// 썸네일을 저장할 폴더
+    output: PathBuf,
+}
+
+fn main() {
+    // 명령줄 인수를 분석하여 변수 args에 바인딩합니다.
+    let args = Args::parse();
+
+    // 썸네일을 저장할 폴더를 디스크 상에 생성합니다. (이미 존재하면 아무 일도 하지 않음)
+    create_dir_all(&args.output).unwrap();
+
+    // 입력 디렉터리 안의 모든 파일 경로를 모을 가변 벡터를 생성합니다.
+    let mut all_paths = vec![];
+    // 입력 디렉터리 내부 파일 목록을 순회합니다.
+    for entry in read_dir(&args.input).unwrap() {
+        let entry = entry.unwrap();
+        let path = entry.path();
+        // 폴더인 경우에는 파일만 처리해야 하므로 추가하지 않고 넘어갑니다.
+        if path.is_dir() {
+            continue;
+        }
+        all_paths.push(path);
+    }
+
+    // 처리된 이미지 개수를 누적할 가변 카운터를 생성하고,
+    // 여러 스레드가 동시에 접근해 수정할 수 있도록 Mutex 및 Arc로 안전하게 감쌉니다.
+    let processed_count = Arc::new(Mutex::new(0));
+
+    // 워커 스레드들의 JoinHandle을 저장할 벡터입니다.
+    let mut handles = vec![];
+
+    // 전체 경로 리스트(all_paths)를 4개의 분량(청크)으로 쪼갭니다.
+    // (all_paths.len() + 3) / 4는 4개 스레드로 균등 분할하기 위해 올림(ceiling) 연산을 처리한 크기입니다.
+    for chunk in all_paths.chunks((all_paths.len() + 3) / 4) {
+        // chunk는 &[PathBuf] 슬라이스 형태이므로, 스레드 내부로 값을 넘기기 위해 새로운 벡터로 복사(to_vec)합니다.
+        let chunk = chunk.to_vec();
+        // 각 스레드가 전역 카운터의 락을 얻을 수 있도록 Arc 포인터를 복제합니다.
+        let processed_count = processed_count.clone();
+        // 저장 폴더의 경로를 각 스레드로 넘겨주기 위해 복제합니다.
+        let output = args.output.clone();
+
+        // 스레드를 새롭게 스폰하고 핸들을 벡터에 저장합니다.
+        // move 키워드는 chunk, processed_count, output의 소유권을 스레드 안으로 이동시킵니다.
+        handles.push(thread::spawn(move || {
+            // 할당된 청크 안의 파일 경로들을 순회하며 작업을 수행합니다.
+            for path in chunk {
+                // 출력 폴더 밑에 원본 파일명을 붙인 저장 파일 경로를 작성합니다.
+                let output_path = output.join(path.file_name().unwrap());
+                // 이미지 파일을 읽습니다.
+                let img = image::open(&path);
+
+                // 이미지 로드에 성공했다면 썸네일을 생성하고 파일에 저장합니다.
+                if let Ok(img) = img {
+                    let thumbnail = img.thumbnail(64, 64); // 64x64 크기로 썸네일 렌더링
+                    thumbnail.save(output_path).unwrap(); // 로컬 디스크에 파일 저장
+
+                    // 전역 카운터(processed_count)의 잠금(lock)을 획득합니다.
+                    // 이 락은 lock() 호출 시점부터 MutexGuard인 writer가 활성 상태인 동안 유지됩니다.
+                    let mut writer = processed_count.lock().unwrap();
+                    // 내부의 정수 값을 역참조(*)하여 1 증가시킵니다.
+                    *writer += 1;
+                    // 이 반복문의 중괄호가 끝날 때 writer의 라이프타임이 끝나며 자동으로 락이 해제되어
+                    // 다른 스레드가 대기 상태에서 풀려나 값을 수정할 수 있습니다.
+                }
+            }
+        }));
+    }
+
+    // 메인 스레드가 각 워커 스레드의 실행이 모두 완료될 때까지 블로킹 상태로 기다립니다.
+    for handle in handles {
+        handle.join().unwrap();
+    }
+
+    // 최종적으로 안전하게 누적된 완료 카운트 값을 콘솔에 출력합니다.
+    // as_ref()로 Arc가 가리키는 Mutex 참조를 얻은 뒤, lock().unwrap()으로 락을 얻어 최종 카운트 값을 읽습니다.
+    println!(
+        "Processed {} images",
+        processed_count.as_ref().lock().unwrap()
+    );
+}
+```
+
+### 정리
+
+- 공유가 필요하면 `Arc`로 소유권을 나누고 `Mutex`로 접근을 직렬화한다.
+- 결과만 필요하면 채널로 넘기는 편이 잠금보다 단순하다.
+- Rayon은 데이터 병렬 처리에 적합하고, 스레드 풀을 직접 관리하지 않아도 된다.
+- 경합 가능성이 있는 코드는 컴파일 단계에서 걸러진다.
+
+> **다음 장** — 다음 장에서는 라이브러리 없이 알고리즘을 직접 구현하고 테스트로 검증한다.
+
+## Chapter 10. 알고리즘 문제 풀이 — 배열 병합과 괄호 검증
+
+이 장에서 배우는 것
+
+- 정렬 후 병합과 투 포인터 병합의 복잡도 차이
+- 스택을 이용한 괄호 짝 검증
+- `#[cfg(test)]`로 알고리즘 정답 검증하기
+
+왜 이 장을 읽는가
+
+마지막 장은 라이브러리 없이 순수한 알고리즘을 다룬다. 첫 문제는 정렬된 두 배열을 하나로 합치는 일이다. 가장 쉬운 방법은 이어 붙인 뒤 정렬하는 것이지만, 이미 정렬되어 있다는 조건을 쓰지 않는다. 투 포인터 방식은 두 배열의 앞에서부터 작은 값을 골라 담으므로 선형 시간에 끝난다. 같은 결과를 내는 두 구현을 나란히 두고 비교하는 것이 이 예제의 목적이다.
+
+두 번째 문제는 괄호 문자열의 짝이 맞는지 확인하는 것이다. 여는 괄호를 만나면 스택에 넣고, 닫는 괄호를 만나면 스택에서 꺼내 짝이 맞는지 본다. 문자열을 앞에서 한 번만 훑으면 되므로 선형 시간이다. 러스트에서는 `Vec<char>`를 스택으로 쓰고 `push`/`pop`을 호출한다.
+
+두 예제 모두 끝에 테스트가 붙어 있다. 알고리즘 문제는 입력이 많고 경계 조건이 다양하므로, 손으로 실행해 보는 대신 테스트로 고정하는 편이 낫다. `#[cfg(test)]` 모듈에 정상 입력과 경계 입력을 함께 넣어 두면 이후 리팩터링이 안전해진다.
+
+### 예제 코드
+
+#### `chapter13/merge-array/Cargo.toml`
+
+```toml
+[package]
+name = "merge-array"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter13/merge-array/src/main.rs`
+
+- **주요 주석 및 개요**: 학습용 테스트 코드이므로 사용하지 않는 코드나 클리피(Clippy) 경고가 발생하는 것을 무시하도록 속성(Attribute)을 부여한다. ![allow(clippy::all, unused)]
+- **주요 함수**: `solve, solve, test_solve, test_solve2`
+
+```rust
+// 학습용 테스트 코드이므로 사용하지 않는 코드나 클리피(Clippy) 경고가 발생하는 것을 무시하도록 속성(Attribute)을 부여합니다.
+#![allow(clippy::all, unused)]
+
+fn main() {
+    // 프로그램 진입 시 "Hello, world!"를 콘솔에 출력합니다.
+    println!("Hello, world!");
+}
+
+// 방법 1: 두 벡터를 하나로 합친 다음 정렬하여 정렬된 벡터를 반환하는 단순한 풀이입니다.
+// 매개변수 a와 b는 i32 타입 원소들을 갖는 소유권(ownership)이 넘어오는 벡터(Vec)입니다.
+fn solve1(a: Vec<i32>, b: Vec<i32>) -> Vec<i32> {
+    // 벡터 a와 b의 요소(원소) 개수를 각각 취득합니다.
+    let n = a.len();
+    let m = b.len();
+
+    // 두 벡터의 합친 원소들을 보관하기 위해 가변(mutable) 빈 벡터인 ans를 생성합니다.
+    let mut ans = vec![];
+
+    // 첫 번째 벡터 a의 모든 요소를 순회하면서 ans 벡터의 뒤에 추가합니다.
+    for i in 0..n {
+        ans.push(a[i]);
+    }
+
+    // 두 번째 벡터 b의 모든 요소를 순회하면서 ans 벡터의 뒤에 추가합니다.
+    for i in 0..m {
+        ans.push(b[i]);
+    }
+
+    // 러스트의 표준 정렬 함수인 sort()를 호출하여 ans의 모든 원소들을 오름차순으로 정렬합니다.
+    ans.sort();
+
+    // 최종적으로 정렬이 완료된 벡터인 ans를 반환합니다. (러스트에서는 세미콜론이 없으면 식으로 취급되어 값을 반환하게 됩니다)
+    ans
+}
+
+// 방법 2: 두 벡터가 이미 오름차순으로 정렬되어 있다는 특성을 살려 투 포인터(Two Pointer) 방식으로
+// 시간 복잡도 O(N+M) 안에 선형 병합(Merge)하는 효율적인 풀이입니다.
+fn solve2(a: Vec<i32>, b: Vec<i32>) -> Vec<i32> {
+    // 벡터 a와 b의 크기를 계산합니다.
+    let n = a.len();
+    let m = b.len();
+
+    // 병합된 정렬 결과를 저장하기 위한 빈 가변 벡터를 생성합니다.
+    let mut ans = vec![];
+
+    // a 벡터에서 현재 비교할 대상을 가리키는 인덱스(포인터) i를 정의하고 0으로 초기화합니다.
+    // i에 1을 더해가면 a의 첫 번째 요소를 앞부분부터 순차적으로 처리해 제거하는 효과가 있습니다.
+    // 만약 i == n이 되면 a 벡터의 모든 값을 다 처리했음을 뜻합니다.
+    let mut i = 0;
+
+    // 마찬가지로 b 벡터의 현재 비교 대상 원소를 가리킬 인덱스 j를 정의하고 0으로 초기화합니다.
+    let mut j = 0;
+
+    // a 벡터와 b 벡터의 요소를 전부 처리할 때까지 루프를 반복 수행합니다.
+    // i < n이거나 j < m 이라는 조건은 두 벡터 중 최소한 하나라도 아직 미처리 원소가 남아있다는 뜻입니다.
+    while i < n || j < m {
+        if i == n {
+            // i가 n에 도달했다는 것은 a 벡터의 원소를 모두 처리했음을 의미합니다.
+            // 따라서 남은 b 벡터의 원소(b[j])를 정답 벡터 ans에 바로 추가합니다.
+            ans.push(b[j]);
+
+            // b 벡터에서 처리된 인덱스를 가리키도록 j 포인터를 1 증가시킵니다.
+            j += 1;
+        } else if j == m {
+            // j가 m에 도달했다는 것은 b 벡터의 원소를 모두 처리했음을 의미합니다.
+            // 따라서 남은 a 벡터의 원소(a[i])를 정답 벡터 ans에 바로 추가합니다.
+            ans.push(a[i]);
+
+            // a 벡터에서 처리된 인덱스를 가리키도록 i 포인터를 1 증가시킵니다.
+            i += 1;
+        } else if a[i] < b[j] {
+            // a[i]와 b[j]를 비교하여 a[i]가 더 작다면, 오름차순 유지를 위해
+            // 더 작은 값인 a[i]를 ans에 먼저 추가합니다.
+            ans.push(a[i]);
+
+            // a 벡터에서 비교 완료된 위치를 나타내기 위해 i 포인터를 1 증가시킵니다.
+            i += 1;
+        } else {
+            // b[j]가 a[i]보다 작거나 같은 경우에는
+            // 더 작은 값인 b[j]를 ans에 먼저 추가합니다.
+            ans.push(b[j]);
+
+            // b 벡터에서 비교 완료된 위치를 나타내기 위해 j 포인터를 1 증가시킵니다.
+            j += 1;
+        }
+    }
+
+    // 완전히 병합되어 정렬이 끝난 정답 벡터를 반환합니다.
+    ans
+}
+
+// 단위 테스트 모듈을 설정합니다.
+// #[cfg(test)]는 cargo test를 통해 테스트를 실행할 때만 이 모듈을 빌드하라는 컴파일러 지시문입니다.
+#[cfg(test)]
+mod tests {
+    // 외부 스코프(부모 모듈)의 모든 함수(solve1, solve2 등)를 가져옵니다.
+    use super::*;
+
+    // 실제 테스트 함수로 작동하게 하는 데코레이터입니다.
+    #[test]
+    fn test_solve1() {
+        // 이미 오름차순으로 정렬된 두 개의 입력 벡터를 solve1 함수로 합쳐 봅니다.
+        let ans = solve1(vec![1, 2, 4, 5, 8], vec![2, 3, 4, 5, 6, 7]);
+        // assert_eq! 매크로를 이용해 병합된 결과(ans)가 올바른 오름차순 배열과 완벽히 일치하는지 검증합니다.
+        assert_eq!(ans, vec![1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8]);
+    }
+
+    #[test]
+    fn test_solve2() {
+        // solve2 함수에 대해서도 동일한 케이스를 테스트합니다.
+        let ans = solve2(vec![1, 2, 4, 5, 8], vec![2, 3, 4, 5, 6, 7]);
+        // 병합 정렬 알고리즘의 동작 결과를 assert_eq!로 검증합니다.
+        assert_eq!(ans, vec![1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8]);
+    }
+}
+```
+
+#### `chapter13/parenthesis/Cargo.toml`
+
+```toml
+[package]
+name = "parenthesis"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+```
+
+#### `chapter13/parenthesis/src/main.rs`
+
+- **주요 주석 및 개요**: 학습 목적의 파일이므로 미사용 코드 경고 등을 비활성화하는 속성을 선언한다. ![allow(clippy::all, unused)]
+- **주요 함수**: `solve, test_solve`
+
+```rust
+// 학습 목적의 파일이므로 미사용 코드 경고 등을 비활성화하는 속성을 선언합니다.
+#![allow(clippy::all, unused)]
+
+fn main() {
+    // 프로그램이 정상 동작하는지 테스트하기 위해 콘솔에 출력합니다.
+    println!("Hello, world!");
+}
+
+// 괄호쌍의 짝이 올바르게 맞는지 판별하는 함수입니다.
+// s는 유니코드 문자 타입(char)의 벡터를 소유권 형태로 받습니다.
+// 올바른 괄호 문자열이면 true를, 그렇지 않으면 false를 반환합니다.
+fn solve(s: Vec<char>) -> bool {
+    // 입력받은 문자 벡터의 길이를 구하여 변수 n에 담습니다.
+    let n = s.len();
+
+    // 아직 닫는 괄호 ')'를 만나지 못해 대기 상태인 여는 괄호 '('의 개수를 세기 위해
+    // 가변 정수 변수 left를 0으로 초기화합니다.
+    // 정상적으로 대칭이 맞다면 최종적으로 left의 값은 0이어야 합니다.
+    let mut left = 0;
+
+    // 문자열의 첫 번째 글자(인덱스 0)부터 마지막 글자(인덱스 n-1)까지 차례대로 순회합니다.
+    for i in 0..n {
+        // 현재 인덱스의 문자가 여는 괄호 '('인 경우
+        if s[i] == '(' {
+            // 여는 괄호 개수 카운터인 left를 1 더합니다.
+            left += 1;
+        } else {
+            // 현재 문자가 닫는 괄호 ')'인 경우
+            // 만약 대기 중인 여는 괄호가 전혀 없다면(left == 0),
+            // 짝이 맞지 않는 상황이므로 즉시 올바르지 않은 괄호 구조라고 판단하고 false를 리턴하며 조기 종료합니다.
+            if left == 0 {
+                return false;
+            } else {
+                // 대기 중인 여는 괄호가 남아 있다면 (left > 0)
+                // 방금 만난 닫는 괄호 ')'와 짝을 이루어 하나가 상쇄되므로 left 카운터를 1 감소시킵니다.
+                left -= 1;
+            }
+        }
+    }
+
+    // 문자열 전체를 돌며 짝 맞추기 검사를 모두 끝마쳤을 때,
+    // 대기 중인 여는 괄호가 하나도 없이 깔끔하게 0이 되었다면 성공적으로 올바른 괄호 형태인 것입니다.
+    if left == 0 {
+        return true;
+    } else {
+        // 여는 괄호가 여전히 남은 상태(예: "((")라면 닫히지 않았으므로 false를 리턴합니다.
+        return false;
+    }
+}
+
+// 단위 테스트를 작성하는 특수 모듈입니다.
+// cargo test 명령어 실행 시에만 컴파일 및 수행됩니다.
+#[cfg(test)]
+mod tests {
+    // 부모 스코프의 solve 함수를 가져와 사용 가능하도록 처리합니다.
+    use super::*;
+
+    // 테스트 프레임워크가 이를 실행 테스트 케이스로 인식하게 만듭니다.
+    #[test]
+    fn test_solve() {
+        // 괄호가 교대로 들어간 정상 괄호 배열을 인자로 넘겨 solve 함수를 실행합니다.
+        let ans = solve(vec!['(', ')', '(', ')', '(', ')', '(', ')', '(', ')']);
+        // 반환 결과인 ans가 true인지 확인하여 맞지 않다면 테스트 실패를 일으킵니다.
+        assert_eq!(ans, true);
+    }
+}
+```
+
+### 정리
+
+- 이미 정렬된 입력에는 정렬을 다시 하지 않는다. 조건을 활용하는 것이 최적화의 출발점이다.
+- 투 포인터는 두 배열을 한 번씩만 읽으므로 O(N+M)이다.
+- 괄호 검증은 스택의 전형적인 응용이며, 마지막에 스택이 비어 있는지까지 확인해야 한다.
+- 알고리즘은 테스트로 고정해 두면 구현을 바꿔도 정답이 유지된다.
+
+> **다음 장** — Part II에서는 지금까지 만든 코드를 파이썬 구현과 나란히 놓고 비교한다.
+
+## Part II. 파이썬에서 러스트로
+
+Part I이 "러스트로 무언가를 만드는 법"이었다면, Part II는 **이미 아는 코드를 러스트로 옮기는 법**이다. 모든 절은 같은 방식으로 구성된다. 먼저 파이썬 구현을 보여 주고, 이어서 같은 일을 하는 러스트 구현을 놓는다. 마지막에 두 코드의 차이를 정리한다.
+
+이 구성에는 이유가 있다. 파이썬 개발자는 문법을 모르는 것이 아니라, **당연하다고 생각하는 것들이 러스트에서는 당연하지 않다**는 사실에서 막힌다. 변수 재대입, 동적 타이핑, 예외, 가비지 컬렉션. 이 파트는 그 "당연함"이 하나씩 깨지는 지점을 코드로 보여 준다.
+
+| 장 | 주제 | 다루는 내용 |
+|----|------|-------------|
+| 11 | 기본 문법 | 변수, 조건문, 반복문, 문자열, 정수 타입 |
+| 12 | CLI와 자료구조 | 파일, 해시맵, 명령줄 인자, 벡터 |
+| 13 | 소유권과 참조 | 이동, 복사, 대여, 수명, `String`과 `&str` |
+| 14 | 추상화 | 메서드, 제네릭, 트레잇, 반복자, 모듈 |
+| 15 | 응용 | 이미지, 오디오, TCP 채팅, 웹 폼 |
+| 16 | 고급 | 스마트 포인터, 매크로, PEG, WASM, FFI, 비동기 |
+
+Part II의 예제는 파일 단위로 실려 있다. 같은 이름의 파이썬 파일과 러스트 파일이 연달아 나오는 경우가 많으므로, 두 파일을 나란히 비교하며 읽으면 효과가 크다.
+
+## Chapter 11. 기본 문법과 제어 흐름 — 파이썬과 나란히 보기
+
+이 장에서 배우는 것
+
+- 같은 알고리즘을 파이썬과 러스트로 나란히 비교하기
+- `let`의 불변 기본값과 `mut`의 필요성
+- `if`가 값을 돌려주는 표현식이라는 점
+- 문자열 포매팅과 정수 타입 선택
+
+왜 이 장을 읽는가
+
+여기서부터는 관점을 바꾼다. 앞의 파트는 러스트로 프로그램을 만드는 과정이었고, 이 파트는 **이미 파이썬을 쓰는 사람이 같은 일을 러스트로 옮길 때** 무엇이 달라지는지에 초점을 맞춘다. 각 항목은 파이썬 구현과 러스트 구현을 나란히 제시하고, 마지막에 차이를 정리한다.
+
+첫 장은 문법의 표면적인 차이를 훑는다. 시저 암호, 거스름돈 조합, FizzBuzz, 구구단, 피보나치, 소수 판별처럼 익숙한 예제를 통해 변수 선언, 반복문, 조건문, 함수 정의를 비교한다. 파이썬에서는 `for i in range(1, 101)`로 끝나던 일이 러스트에서는 `for i in 1..=100`이 되고, 문자열 안에 값을 넣을 때는 `f"{x}"` 대신 `format!`이나 `{}` 자리 표시자를 쓴다.
+
+가장 자주 발목을 잡는 것은 `let`의 기본값이 불변이라는 점이다. 파이썬에서는 아무 변수나 다시 대입할 수 있지만, 러스트에서는 `let mut`라고 써야 한다. 이 규칙 덕분에 "언제 값이 바뀌는가"를 선언만 보고 알 수 있다. 또 하나는 `if`가 문이 아니라 식이라는 점이다. `let msg = if n % 2 == 0 { "짝수" } else { "홀수" };`처럼 조건 결과를 바로 변수에 담을 수 있다.
+
+정수 타입도 명시적이다. 거스름돈 조합 예제에서는 동전 개수를 세는 데 `i64`를 쓰고, 소수 배열 예제에서는 `usize` 인덱스를 쓴다. 파이썬의 무한 정수와 달리 러스트의 정수는 비트 폭이 정해져 있으므로, 어떤 범위까지 담을지 미리 정해야 한다.
+
+### 예제 코드
+
+#### `ch1/caesar_enc.py` (예제 1)
+
+- **주요 개요**: 암호화 함수
+- **주요 파이썬 함수**: `encrypt`
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 암호화 함수
+def encrypt(text, shift):
+# 'A'와'Z'의 문자 코드를 취득 --- (*1)
+    code_a = ord('A')
+    code_z = ord('Z')
+# 결과를 대입할 변수를 준비
+    result = ""
+# 한 문자씩 반복 --- (*2)
+    for ch in text:
+# 문자 코드로 변환
+        code = ord(ch)
+# A~Z 사이인가 --- (*3)
+        if code_a <= code <= code_z:
+# shift만큼 뒤의 문자로 변경한다 --- (*4)
+            code = (code - code_a + shift) % 26 + code_a
+# 문자 코드를 문자로 변환 --- (*5)
+        result += chr(code)
+    return result
+
+## 함수 호출
+enc = encrypt("I LOVE RUST.", 3)
+dec = encrypt(enc, -3)
+print(enc, "=>", dec)
+```
+
+#### `ch1/caesar_enc.rs` (예제 1)
+
+- **주요 개요**: 암호화 함수
+- **주요 함수**: `encrypt`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 암호화 함수
+fn encrypt(text: &str, shift: i16) -> String {
+    // 'A'와'Z'의 문자코드를 i16 타입으로 취득 --- (*1)
+    let code_a = 'A' as i16;
+    let code_z = 'Z' as i16;
+    // 결과를 대입할 변수를 선언
+    let mut result = String::new();
+    // 한 글자씩 치환 처리 --- (*2)
+    for ch in text.chars() {
+        // 문자코드를 변환
+        let mut code = ch as i16;
+        // A와Z 사이에 있는 값인가？ --- (*3)
+        if code_a <= code && code <= code_z {
+            // shift만큼 뒤의 문자로 치환 --- (*4)
+            code = (code - code_a + shift + 26) % 26 + code_a;
+        }
+        // 문자코드를 다시 문자로 변환 --- (*5)
+        result.push((code as u8) as char);
+    }
+    return result;
+}
+
+fn main() {
+    // 함수 호출
+    let enc = encrypt("I LOVE RUST.", 3);
+    let dec = encrypt(&enc, -3);
+    println!("{} => {}", enc, dec);
+}
+```
+
+#### `ch1/caesar_enc.py` (예제 2)
+
+- **주요 개요**: 암호화 함수
+- **주요 파이썬 함수**: `encrypt`
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 암호화 함수
+def encrypt(text, shift):
+    a = ord('A')
+    conv = lambda n: chr((ord(n) - a + shift) % 26 + a)
+    enc1 = lambda n: conv(n) if 'A' <= n <= 'Z' else n
+    return ''.join([enc1(n) for n in text])
+
+## 함수를 실행
+enc = encrypt("I LOVE RUST.", 3)
+dec = encrypt(enc, -3)
+print(enc, "=>", dec)
+```
+
+#### `ch1/caesar_enc.rs` (예제 2)
+
+- **주요 개요**: 암호화 함수
+- **주요 함수**: `encrypt`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 암호화 함수
+fn encrypt(text: &str, shift: i16) -> String {
+    let a = 'A' as i16;
+    let is_az = |c| 'A' <= c && c <= 'Z';
+    let conv = |c| (((c-a+shift+26)%26+a) as u8)as char;
+    let enc1 = |c| if is_az(c) { conv(c as i16) } else { c };
+    text.chars().map(|c| enc1(c)).collect()
+}
+
+fn main() {
+    let enc = encrypt("I LOVE RUST.", 3);
+    let dec = encrypt(&enc, -3);
+    println!("{} => {}", enc, dec);
+}
+```
+
+#### `ch1/caesar_enc2x.rs`
+
+- **주요 개요**: 러스트로 시저 암호를 구현하는 함수(2)
+- **주요 함수**: `encrypt`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 러스트로 시저 암호를 구현하는 함수(2)
+fn encrypt(text: &str, shift: i16) -> String {
+    let a = 'A' as i16;
+    let conv = |ch| (((ch+a+shift+26)%26+a) as u8)as char;
+    let is_alpha = |ch| 'A' <= ch && ch <= 'Z';
+    text.chars()
+        .map(|c| if is_alpha(c) { conv(c as i16) } else { c })
+        .collect()
+}
+
+fn main() {
+    let enc = encrypt("I LOVE YOU.", 3);
+    let dec = encrypt(&enc, -3);
+    println!("{} => {}", enc, dec);
+}
+```
+
+#### `ch1/calc_price.rs`
+
+```rust
+fn main() {
+    // 변수 선언
+    let pc_price = 980000.0;
+    let a_ship_fee = 12000.0;
+    let a_rate = 0.8;
+    let b_ship_fee = 0.0;
+    let b_rate = 0.9;
+    // 구입 비용 계산
+    println!("A 쇼핑몰={}원", pc_price * a_rate + a_ship_fee);
+    println!("B 쇼핑몰={}원", pc_price * b_rate + b_ship_fee);
+}
+```
+
+#### `ch1/check.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    for i in 1..51 {
+        if i % 3 == 0 || i % 10 == 3 {
+            println!("A");
+            continue;
+        }
+        if i >= 30 && i <= 39 {
+            println!("A");
+            continue;
+        }
+        println!("{}", i);
+    }
+}
+```
+
+#### `ch1/check_range.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+for s in ['i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64']:
+    f = "    println!(\"N,{},{}\", N::min_value(), N::max_value());"
+    f = f.replace("N", s)
+    print(f)
+```
+
+#### `ch1/check_range.rs`
+
+```rust
+fn main() {
+    println!("--- 부호가 있는 정수 ---");
+    println!("i8={}~{}", i8::MIN, i8::MAX);
+    println!("i16={}~{}", i16::MIN, i16::MAX);
+    println!("i32={}~{}", i32::MIN, i32::MAX);
+    println!("i64={}~{}", i64::MIN, i64::MAX);
+
+    println!("--- 부호가 없는 정수 ---");
+    println!("u8={}~{}", u8::MIN, u8::MAX);
+    println!("u16={}~{}", u16::MIN, u16::MAX);
+    println!("u32={}~{}", u32::MIN, u32::MAX);
+    println!("u64={}~{}", u64::MIN, u64::MAX);
+
+    println!("--- OS 비트에 따라 달라지는 정수 --- ");
+    println!("isize={}~{}", isize::MIN, isize::MAX);
+    println!("usize={}~{}", usize::MIN, usize::MAX);
+    println!("usize=u{}", usize::BITS);
+}
+```
+
+#### `ch1/cmptext.sh`
+
+- **주요 개요**: !/bin/sh fizzbuzz 파일 결과를 저장
+- **쉘 스크립트**: 빌드 및 테스트 자동화 스크립트
+
+```bash
+#!/bin/sh
+## fizzbuzz 파일 결과를 저장
+python3 fizzbuzz.py > fb_python.txt
+rustc fizzbuzz.rs && ./fizzbuzz > fb_rust.txt
+## diff로 파일 내용 차이를 확인
+diff fb_python.txt fb_rust.txt
+```
+
+#### `ch1/coin.py`
+
+- **주요 개요**: 파이썬으로 거스름돈 조합 계산 거스름돈
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파이썬으로 거스름돈 조합 계산
+## 거스름돈
+price = 3950
+## 500원 동전의 수 만큼 반복
+for i500 in range(0, 11):
+# 100원 동전의 수 만큼 반복
+    for i100 in range(0, 4):
+# 50원 동전의 수 만큼 반복
+        for i50 in range(0, 11):
+# 동전의 합계를 계산
+            total = i50 * 50 + i100 * 100 + i500 * 500
+# 동전의 합계가 거스름돈과 동일한 경우 출력
+            if price == total:
+                print("500원x{}+100원x{}+원x{}={}"
+                        .format(i500,i100,i50,total))
+```
+
+#### `ch1/coin.rs`
+
+- **주요 개요**: 러스트로 거스름돈 조합 계산
+
+```rust
+// 러스트로 거스름돈 조합 계산
+fn main() {
+    // 거스름돈 --- (*1)
+    let price = 3950;
+    // 500원 동전의 수 만큼 반복 --- (*2)
+    for i500 in 0..11 {
+        // 100원 동전의 수 만큼 반복
+        for i100 in 0..4 {
+            // 50원 동전의 수 만큼 반복
+            for i50 in 0..11 {
+                // 동전의 합계를 계산 --- (*3)
+                let total = i50 * 50 + i100 * 100 + i500 * 500;
+                // 동전의 합계가 거스름돈과 동일한 경우 출력 --- (*4)
+                if price == total {
+                    println!("500원x{}+100원x{}+50원x{}={}",
+                        i500, i100, i50, total);
+                }
+            }
+        }
+    }
+}
+```
+
+#### `ch1/coin_type.rs`
+
+```rust
+fn main() {
+    // 거스름돈 --- (*1)
+    let price: i64 = 3950;
+    // 각 동전이 몇 개 있는지 정의 --- (*2)
+    let count500: i64 = 10;
+    let count100: i64 = 3;
+    let count50: i64  = 10;
+    // 반복문을 통해 거스름돈 조합 계산
+    for i500 in 0..(count500+1) {
+        for i100 in 0..(count100+1) {
+            for i50 in 0..(count50+1) {
+                // 동전을 더한 금액을 계산 --- (*3)
+                let total: i64 =
+                    i50 * 50 + i100 * 100 + i500 * 500;
+                // 동전을 더한 금액과 거스름돈이 일치하면 출력
+                if price == total {
+                    println!("500원x{}+100x{}+50원x{}={}",
+                        i500, i100, i50, total);
+                }
+            }
+        }
+    }
+}
+```
+
+#### `ch1/era_name.rs`
+
+```rust
+fn main() {
+    for y in 1392..1451 {
+        // 서력을 출력(행을 바꾸지 않음)
+        print!("서력 {} 년 = ", y);
+        // 대응하는 조선 연호를 출력 후 행을 바꿈
+        if y >= 1419 {
+            if y == 1419 { println!("세종 원년"); }
+            else { println!("세종 {} 년", y-1419+1); }
+        } else if y >= 1401 {
+            if y == 1401 { println!("태종 원년"); }
+            else { println!("태종 {} 년", y-1401+1); }
+        } else if y >= 1399 {
+            if y == 1399 { println!("정종 원년"); }
+            else { println!("정종 {} 년", y-1399+1); }
+        } else if y >= 1392 {
+            if y == 1392 { println!("태조 원년"); }
+            else { println!("태조 {} 년", y-1392+1); }
+        }
+    }
+}
+```
+
+#### `ch1/fib.py`
+
+- **주요 개요**: 피보나치 수열 구하기
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 피보나치 수열 구하기
+a = 1
+b = 1
+print(a)
+print(b)
+for _ in range(30):
+    print(a + b)
+    tmp = a
+    a = b
+    b = tmp + b
+```
+
+#### `ch1/fib.rs`
+
+- **주요 개요**: 피보나치 수열 구하기
+
+```rust
+// 피보나치 수열 구하기
+fn main() {
+    let mut a = 1;
+    let mut b = 1;
+    let mut tmp: i32;
+    println!("{}", a);
+    println!("{}", b);
+    for _ in 0..30 {
+        println!("{}", a+b);
+        tmp = a;
+        a = b;
+        b = tmp + b;
+    }
+}
+```
+
+#### `ch1/fizzbuzz.py`
+
+- **주요 개요**: 파이썬으로 FizzBuzz 문제 풀기 1에서 100까지 반복 --- (*1)
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파이썬으로 FizzBuzz 문제 풀기
+## 1에서 100까지 반복 --- (*1)
+for i in range(1, 101):
+# 조건과 일치하는지 확인 --- (*2)
+    if i % 3 == 0 and i % 5 == 0:
+        print("FizzBuzz")
+    elif i % 3 == 0:
+        print("Fizz")
+    elif i % 5 == 0:
+        print("Buzz")
+    else:
+        print(i)
+```
+
+#### `ch1/fizzbuzz.rs`
+
+- **주요 개요**: 러스트로FizzBuzz 문제 풀기
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 러스트로FizzBuzz 문제 풀기
+fn main() {
+    // 1에서 100까지 반복 --- (*1)
+    for i in 1..101 {
+        // 조건과 일치하는지 확인 --- (*2)
+        if i % 3 == 0 && i % 5 == 0 {
+            println!("FizzBuzz");
+        } else if i % 3 == 0 {
+            println!("Fizz");
+        } else if i % 5 == 0 {
+            println!("Buzz");
+        } else {
+            println!("{}", i);
+        }
+    }
+}
+```
+
+#### `ch1/gugu.py` (예제 1)
+
+- **주요 개요**: 파이썬으로 구구단 만들기
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파이썬으로 구구단 만들기
+for y in range(1, 10):
+    for x in range(1, 10):
+        print("{:3},".format(y * x), end="")
+    print("")
+```
+
+#### `ch1/gugu.rs` (예제 1)
+
+- **주요 개요**: 러스트로 구구단 만들기
+
+```rust
+// 러스트로 구구단 만들기
+fn main() {
+    for y in 1..10 {
+        for x in 1..10 {
+            print!("{:3},", x * y);
+        }
+        println!("");
+    }
+}
+```
+
+#### `ch1/gugu.py` (예제 2)
+
+- **주요 개요**: 파이썬으로 구구단 만들기(맨 끝의 쉼표 삭제)
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파이썬으로 구구단 만들기(맨 끝의 쉼표 삭제)
+for y in range(1, 10):
+    a = ["{:3}".format(x * y) for x in range(1, 10)]
+    print(",".join(a))
+```
+
+#### `ch1/gugu.rs` (예제 2)
+
+```rust
+fn main() {
+    for y in 1..10 {
+        let s = (1..10)
+                .map(|x| format!("{:3}", x * y))
+                .collect::<Vec<String>>().join(",");
+        println!("{}", s);
+    }
+}
+```
+
+#### `ch1/hello.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+print("Hello, World!")
+```
+
+#### `ch1/hello.rs`
+
+```rust
+fn main() {
+    println!("Hello, World!");
+}
+```
+
+#### `ch1/if_value.rs`
+
+```rust
+fn main() {
+    let n = 5;
+    let check_even_odd = if n % 2 == 0 { "짝수" } else { "홀수" };
+    println!("{}", check_even_odd);
+}
+```
+
+#### `ch1/let_error.rs`
+
+- **주요 개요**: 에러 발생
+
+```rust
+// 에러 발생
+fn main() {
+    let a = 100;
+    a = a + 1;
+    println!("a is {}", a);
+}
+```
+
+#### `ch1/let_ok.rs`
+
+- **주요 개요**: 에러를 수정한 코드
+
+```rust
+// 에러를 수정한 코드
+fn main() {
+    let mut a = 100; // 가변 변수 a를 정의
+    a = a + 1; // 가변 변수이므로 값 변경이 가능
+    println!("a is {}", a);
+}
+```
+
+#### `ch1/let_test.rs`
+
+```rust
+fn main() {
+    let dog = 100;
+    let cat = 200;
+    println!("dog is {}, cat is {}", dog, cat);
+}
+```
+
+#### `ch1/moon.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+moon = 384400
+car = 80
+btrain = 300
+print("달까지 자동차로 {}일".format(moon / car / 24))
+print("달까지 KTX로 {}일".format(moon / btrain / 24))
+```
+
+#### `ch1/moon.rs`
+
+```rust
+fn main() {
+    let moon: f32 = 384400.0;
+    let car: f32 = 80.0;
+    let btrain: f32 = 300.0;
+    println!("달까지 자동차로 {}일", moon / car / 24.0);
+    println!("달까지 KTX로 {}일", moon / btrain / 24.0);
+}
+```
+
+#### `ch1/multiplication.rs`
+
+- **주요 개요**: 곱셈 함수 정의
+- **주요 함수**: `multiplication`
+
+```rust
+// 곱셈 함수 정의
+fn multiplication(a: i64, b: i64) -> i64 {
+    a * b
+}
+
+fn main() {
+    // 함수 호출
+    let ex1 = multiplication(3, 5);
+    println!("3*5={}", ex1);
+    let ex2 = multiplication(8, 4);
+    println!("8*4={}", ex2);
+}
+```
+
+#### `ch1/prime.py`
+
+- **주요 개요**: 소수인지 판단하는 함수 --- (*1)
+- **주요 파이썬 함수**: `is_prime, get_primes`
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 소수인지 판단하는 함수 --- (*1)
+def is_prime(n):
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+
+## count만큼 소수를 생성 --- (*2)
+def get_primes(count):
+    res = []
+    i = 2
+    while len(res) < count:
+        if is_prime(i):
+            res.append(i)
+        i += 1
+    return res
+
+## 생성한 소수를 출력
+print(get_primes(100))
+```
+
+#### `ch1/prime.rs`
+
+- **주요 개요**: 소수인지 확인하는 함수 --- (*1)
+- **주요 함수**: `is_prime, get_primes`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 가변 참조(`&mut`) 대여
+
+```rust
+// 소수인지 확인하는 함수 --- (*1)
+fn is_prime(n: usize) -> bool {
+    for i in 2..n {
+        if n % i == 0 {
+            return false
+        }
+    }
+    return true
+}
+
+// 소수 100개를 구하는 함수 --- (*2)
+fn get_primes(primes: &mut[usize; 100]) {
+    let mut i = 2;
+    let mut count = 0;
+    // count가 100이 될 때 까지 반복 --- (*3)
+    while count < 100 {
+        if is_prime(i) {
+            primes[count] = i;
+            count += 1;
+        }
+        i += 1;
+    }
+}
+
+fn main() {
+    // 초기 값이 0인 배열 100개를 준비 --- (*4)
+    let mut primes = [0; 100];
+    // 소수 100개를 구함 --- (*5)
+    get_primes(&mut primes);
+    // 결과 표시 --- (*6)
+    println!("{:?}", primes);
+}
+```
+
+#### `ch1/ref_test.rs`
+
+- **주요 함수**: `set_value`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+fn main() {
+    // 변수 v를 10으로 설정 --- (*1)
+    let mut v = 10;
+
+    // 함수를 호출 --- (*2)
+    set_value(&mut v);
+
+    // 변수 v의 값은？ --- (*3)
+    println!("v={}", v);
+}
+
+// 인수의 값을 100으로 변경하는 함수 --- (*4)
+fn set_value(arg: &mut u32) {
+    *arg = 100;
+}
+```
+
+#### `ch1/show_price.py`
+
+- **주요 개요**: 파이썬에서 변수를 문자열에 대입해 표시
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파이썬에서 변수를 문자열에 대입해 표시
+banana = 300
+print("바나나 가격={}원".format(banana))
+```
+
+#### `ch1/show_price.rs`
+
+- **주요 개요**: 러스트에서 변수를 문자열에 대입해 표시
+
+```rust
+// 러스트에서 변수를 문자열에 대입해 표시
+fn main() {
+    let banana = 300;
+    println!("바나나 가격={}원", banana);
+}
+```
+
+#### `ch1/sum1to.rs`
+
+```rust
+fn main() {
+    let mut total = 0;
+    for i in 1..11 {
+        total += i;
+    }
+    println!("{}", total);
+}
+```
+
+#### `ch1/sum1to10array.rs`
+
+```rust
+fn main() {
+    let nums = [1,2,3,4,5,6,7,8,9,10];
+    let mut total = 0;
+    for i in nums {
+        total += i;
+    }
+    println!("{}", total);
+}
+```
+
+#### `ch1/sum1to10v.rs`
+
+```rust
+fn main() {
+    let mut total = 0;
+    for i in 1..=10 {
+        total += i;
+    }
+    println!("{}", total);
+}
+```
+
+#### `ch1/sum1to10vec.rs`
+
+```rust
+fn main() {
+    let nums = vec![1,2,3,4,5,6,7,8,9,10];
+    let mut total = 0;
+    for i in nums {
+        total += i;
+    }
+    println!("{}", total);
+}
+```
+
+#### `ch1/x2_closure.rs`
+
+```rust
+fn main() {
+    // 값을 2배로 해주는 클로저 정의
+    let x2 = |n| n*2;
+    // x2 이용
+    println!("{}", x2(2));
+    println!("{}", x2(8));
+}
+```
+
+#### `ch1/gugu.csv`
+
+- **역할**: 구구단 계산 결과 CSV 데이터 파일
+
+```csv
+1, 2, 3, 4, 5, 6, 7, 8, 9
+2, 4, 6, 8, 10, 12, 14, 16, 18
+3, 6, 9, 12, 15, 18, 21, 24, 27
+4, 8, 12, 16, 20, 24, 28, 32, 36
+5, 10, 15, 20, 25, 30, 35, 40, 45
+6, 12, 18, 24, 30, 36, 42, 48, 54
+7, 14, 21, 28, 35, 42, 49, 56, 63
+8, 16, 24, 32, 40, 48, 56, 64, 72
+9, 18, 27, 36, 45, 54, 63, 72, 81
+```
+
+#### `ch1/cmptext.bat`
+
+- **역할**: Windows 환경에서 Python 및 Rust로 생성된 결과 텍스트 파일(FC 명령어) 비교 배치 스크립트
+
+```bat
+python fizzbuzz.py > fizzbuzz_python.txt
+cargo run --bin fizzbuzz > fizzbuzz_rust.txt
+fc fizzbuzz_python.txt fizzbuzz_rust.txt
+```
+
+### 정리
+
+- 러스트 변수는 기본이 불변이며, 재대입이 필요하면 `mut`를 붙인다.
+- `if`, `match`, 블록은 값을 돌려주는 식이므로 변수 초기화에 쓸 수 있다.
+- 문자열 포매팅은 `format!`과 `{}` 자리 표시자를 사용한다.
+- 정수는 비트 폭이 정해져 있으므로 값의 범위를 보고 타입을 고른다.
+
+> **다음 장** — 다음 장에서는 파일과 해시맵, 명령줄 인자를 다루는 실용적인 도구를 만든다.
+
+## Chapter 12. CLI 도구와 기본 자료구조 — 파일·해시맵·난수
+
+이 장에서 배우는 것
+
+- `std::fs`로 디렉터리와 파일 다루기
+- `HashMap`으로 집계하고 `match`로 조회 결과 처리하기
+- `env::args`로 명령줄 인자 받기
+- 벡터와 배열의 차이, 정수 오버플로 체험
+
+왜 이 장을 읽는가
+
+이 장은 파이썬 표준 라이브러리로 자주 하는 작업들을 러스트로 옮긴다. 디렉터리의 파일 목록을 읽고, 텍스트 파일을 세고, 투표를 집계하고, 주사위를 굴리고, 미로를 만든다. 예제 수가 많지만 패턴은 몇 가지로 반복된다. 파일 경로는 `PathBuf`, 디렉터리 순회는 `read_dir`, 집계는 `HashMap`, 난수는 `rand`다.
+
+`HashMap` 예제는 특히 볼 만하다. 파이썬에서는 `counter[key] += 1`이 키가 없으면 `KeyError`를 낸다. 러스트에서 같은 코드를 쓰면 인덱싱이 패닉을 일으킨다. 그래서 `get`, `entry`, `match`를 조합해 "없으면 0으로 시작"을 명시적으로 표현한다. `hashmap_err.rs`와 `hashmap_match.rs`를 나란히 두면 왜 이런 장치가 필요한지 바로 이해된다.
+
+또 하나의 좋은 예는 `pow1234_5678.rs`다. `1234^5678`은 `i32` 범위를 훨씬 넘으므로, 파이썬에서는 그냥 큰 정수가 나오지만 러스트에서는 오버플로가 발생한다. 디버그 빌드는 패닉으로 알려 주고, 릴리스 빌드는 값을 감싼다. 정수 타입을 고르는 일이 선택이 아니라 정확성의 문제라는 것을 보여 주는 예제다.
+
+문자열 파싱 예제도 여러 번 나온다. `"365".parse::<i32>()`는 `Result`를 돌려주므로 `unwrap`, `match`, `?` 중 하나로 처리해야 한다. 파이썬의 `int()`가 예외를 던지는 것과 같은 상황을, 러스트는 값으로 표현한다.
+
+### 예제 코드
+
+#### `ch2/bingocard.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import random
+1에서 75까지의 수로 이루어진 리스트를 만든다
+nums = list(range(1, 75+1))
+## 섞기
+random.shuffle(nums)
+nums[12] = "*" # 와일드카드 지정
+## 카드 표시
+for y in range(0, 5):
+    for x in range(0, 5):
+        print("{:>3},".format(nums[y*5+x]), end="")
+    print("")
+```
+
+#### `ch2/bmi.py`
+
+- **주요 개요**: 비만도 진단 도구 키와 체중 입력
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 비만도 진단 도구
+## 키와 체중 입력
+height_cm = float(input('키(cm) : '))
+weight = float(input('몸무게(kg) : '))
+
+## BMI 계산
+height = height_cm / 100.0
+bmi = weight / (height ** 2)
+print("BMI={:.1f}".format(bmi))
+
+## 진단 결과 표시
+if bmi < 18.5:
+    print("저체중")
+elif bmi < 23:
+    print("정상")
+elif bmi < 25:
+    print("비만전단계")
+elif bmi < 30:
+    print("1단계 비만")
+elif bmi < 35:
+    print("2단계 비만")
+else:
+    print("3단계 비만")
+```
+
+#### `ch2/bmi.rs`
+
+- **주요 개요**: 비만도 진단 도구
+- **주요 함수**: `input`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// 비만도 진단 도구
+fn main() {
+    // 키와 몸무게 입력 --- (*1)
+    let height_cm = input("키(cm) : ");
+    let weight = input("몸무게(kg) : ");
+    // BMI 계산 --- (*2)
+    let height = height_cm / 100.0;
+    let bmi = weight / height.powf(2.0);
+    println!("BMI={:.1}", bmi);
+    // 비만도 진단 --- (*3)
+    if bmi < 18.5 { println!("저체중"); }
+    else if bmi < 23.0 { println!("정상"); }
+    else if bmi < 25.0 { println!("비만전단계"); }
+    else if bmi < 30.0 { println!("1단계 비만"); }
+    else if bmi < 35.0 { println!("2단계 비만"); }
+    else { println!("3단계 비만"); }
+}
+
+// 표준 입력에서 1줄씩 읽어 f64 타입으로 반환하는 함수 --- (*4)
+fn input(prompt: &str) -> f64 {
+    // 메시지 출력
+    println!("{}", prompt);
+    // 입력 값을 가져옴 --- (*5)
+    let mut s = String::new();
+    std::io::stdin().read_line(&mut s).expect("입력 에러");
+    // 공백을 제거하고 숫자 값으로 변환 --- (*6)
+    return s.trim().parse().expect("숫자가 아닙니다.");
+}
+```
+
+#### `ch2/char_type.rs`
+
+```rust
+fn main() {
+    let a = 'a';  // 문자'a'를 지정
+    let b = b'a'; // ASCII코드 97u8 을 지정
+    let c = '\x61'; // 16진수로 문자 'a'를 지정
+    println!("{},{:2x},{}", a, b, c);
+
+    let d = '곰'; // 문자 '곰'을 지정
+    let e = '곰' as u32; // 문자 '곰'의 문자 코드 'acf0'를 지정
+    let f = '\u{acf0}'; // 16진수로 문자 '곰'을 지정
+    println!("{},{:4x},{}", d, e, f);
+}
+```
+
+#### `ch2/cmptext.py`
+
+- **주요 개요**: 파일 이름 지정 --- (*1)
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파일 이름 지정 --- (*1)
+afile = "./fizzbuzz_python.txt"
+bfile = "./fizzbuzz_rust.txt"
+
+## 파일 내용을 읽어들임 --- (*2)
+with open(afile, "r") as fp:
+    astr = fp.read()
+with open(bfile, "r") as fp:
+    bstr = fp.read()
+
+## 만약을 위해 불필요한 공백 삭제(trim)
+astr = astr.strip()
+bstr = bstr.strip()
+
+## 비교 --- (*3)
+if astr == bstr:
+    print("ok")
+else:
+    print("ng")
+```
+
+#### `ch2/cmptext.rs`
+
+- **주요 개요**: 파일 조작용 라이브러리 이용 선언 --- (*1)
+
+```rust
+// 파일 조작용 라이브러리 이용 선언 --- (*1)
+use std::fs;
+fn main() {
+    // 파일 이름 지정 --- (*2)
+    let afile = "./fizzbuzz_python.txt";
+    let bfile = "./fizzbuzz_rust.txt";
+
+    // 파일 내용을 문자열로 읽어들임 --- (*3)
+    let astr = fs::read_to_string(afile).unwrap();
+    let bstr = fs::read_to_string(bfile).unwrap();
+
+    // 불필요한 공백 삭제
+    let astr = astr.trim();
+    let bstr = bstr.trim();
+
+    // 비교 --- (*4)
+    if astr == bstr {
+        println!("ok");
+    } else {
+        println!("ng");
+    }
+}
+```
+
+#### `ch2/counter.py`
+
+- **주요 개요**: 인기 투표 집계 투표 데이터 --- (*1)
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 인기 투표 집계
+## 투표 데이터 --- (*1)
+V_DATA = "C,C,A,A,A,B,C,C,B,B,B,C,B,C,B,A,C,C,B,C,C,C"
+## 집계용 사전 타입 데이터 초기화 --- (*2)
+c_dic = {"A": 0, "B": 0, "C": 0}
+## 투표 데이터 카운트 --- (*3)
+for w in V_DATA.split(","):
+    c_dic[w] += 1
+## 집계 후 결과 표시 --- (*4)
+for key in ["A", "B", "C"]:
+    print("{}: {:2d}".format(key, c_dic[key]))
+```
+
+#### `ch2/counter.rs`
+
+- **주요 개요**: 인기 투표 집계 HashMap을 사용하기 위한 선언 --- (*1)
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 인기 투표 집계
+// HashMap을 사용하기 위한 선언 --- (*1)
+use std::collections::HashMap;
+
+// 투표 데이터를 상수로 선언 --- (*2)
+const V_DATA: &str =
+    "C,C,A,A,A,B,C,C,B,B,B,C,B,C,B,A,C,C,B,C,C,C";
+
+fn main() {
+    // 집계용 HashMap 생성 --- (*3)
+    let mut c_map = HashMap::new();
+    // HashMap을 0으로 초기화 --- (*4)
+    c_map.insert("A", 0);
+    c_map.insert("B", 0);
+    c_map.insert("C", 0);
+    // 투표 데이터 집계 --- (*5)
+    for w in V_DATA.split(',') {
+        c_map.insert(w, c_map[w]+1);
+    }
+    // 집계 후 결과 표시--- (*6)
+    for k in ["A","B","C"] {
+        println!("{}: {:>2}", k, c_map[k]);
+    }
+}
+```
+
+#### `ch2/cur_files.rs`
+
+```rust
+use std::fs;
+fn main() {
+    // 파일 목록 취득 --- (*1)
+    let files = fs::read_dir(".").expect("올바르지 않은 경로입니다");
+    for ent in files {
+        // 목록을 하나씩 처리 --- (*2)
+        let entry = ent.unwrap();
+        // PathBuf 오브젝트 얻기 --- (*3)
+        let path = entry.path();
+        // 파일 이름 출력 --- (*4)
+        let fname = path.to_str().unwrap_or("올바르지 않은 파일 이름입니다");
+        println!("{}", fname);
+    }
+}
+```
+
+#### `ch2/dice.py`
+
+- **주요 개요**: 주사위를 5번 굴리기
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 주사위를 5번 굴리기
+import random
+for i in range(0, 5):
+    dice = random.randint(1, 6)
+    print(dice)
+```
+
+#### `ch2/dictionary.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import sys
+dicfile = "dict.txt"
+
+## 인수 확인
+if len(sys.argv) < 2:
+    print("[USAGE] dictionary.py word")
+    quit()
+## 인수로 넘어온 단어
+word = sys.argv[1]
+
+## 사전 데이터를 한 줄씩 비교해 일치하는 것이 있으면 출력
+with open(dicfile, "rt", encoding="utf-8") as fp:
+    while True:
+        line = fp.readline()
+        if not line: break
+        if word in line:
+            print(line.strip())
+```
+
+#### `ch2/dictionary.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+fn main() {
+    // 사전 파일 지정 --- (*1)
+    let dicfile = "dict.txt";
+
+    // 명령줄 인수를 벡터에 할당 --- (*2)
+    let args: Vec<String> = std::env::args().collect();
+
+    // 인수 확인
+    if args.len() < 2 {
+        println!("[USAGE] ./dictionary word");
+        return;
+    }
+    // 인수로 전달된 단어 --- (*3)
+    let word = &args[1];
+
+    // 사전 파일 열기 --- (*4)
+    let fp = File::open(dicfile).unwrap();
+    // BufReader로 읽어들임 --- (*5)
+    let reader = BufReader::new(fp);
+    for line in reader.lines() {
+        // 한 줄씩 처리 --- (*6)
+        let line = line.unwrap();
+        // 지정한 단어가 포함되는 줄인지 확인 --- (*7)
+        if line.find(word) == None {
+            continue;
+        }
+        println!("{}", line);
+    }
+}
+```
+
+#### `ch2/findfile.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import sys, os
+
+## 명령줄 인수 확인
+if len(sys.argv) < 3:
+    print("findfile.py (path) (keyword)")
+    quit()
+## 명령줄 인수 얻기
+target_dir = sys.argv[1]
+keyword = sys.argv[2]
+
+## 지정한 디렉토리 검색
+for dirname, dirs, files in os.walk(target_dir):
+    for file in files:
+        if keyword in file:
+            fullpath = os.path.join(dirname, file)
+            print(fullpath)
+```
+
+#### `ch2/findfile.rs`
+
+- **주요 함수**: `findfile`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::{env, path};
+
+fn main() {
+    // 명령줄 인수 확인 --- (*1)
+    let args: Vec<String> = env::args().collect();
+    if args.len() < 3 {
+        println!("findfile (path) (keyword)");
+        return;
+    }
+    // 명령줄 인수 값 얻기 --- (*2)
+    let target_dir = &args[1];
+    let keyword = &args[2];
+    // PathBuf로 변환 --- (*3)
+    let target = path::PathBuf::from(target_dir);
+    findfile(&target, keyword);
+}
+
+// 재귀적으로 파일을 검색하는 함수 --- (*4)
+fn findfile(target: &path::PathBuf, keyword: &str) {
+    // 파일 목록을 취득 --- (*5)
+    let files = target.read_dir().expect("존재하지 않는 경로");
+    for dir_entry in files {
+        // PathBuf로 경로 취득 --- (*6)
+        let path = dir_entry.unwrap().path();
+        // 디렉토리라면 자신을 다시 호출해 파일을 검색 --- (*7)
+        if path.is_dir() {
+            findfile(&path, keyword);
+            continue;
+        }
+        // 파일 이름을 문자열로 변환 --- (*8)
+        let fname = path.file_name().unwrap()
+            .to_string_lossy();
+        // 검색어(파일 이름)를 포함하는지 확인 --- (*9)
+        if None == fname.find(keyword) { continue; }
+        // 검색어를 포함하는 경로를 표시
+        println!("{}", path.to_string_lossy());
+    }
+}
+```
+
+#### `ch2/fizzbuzz_file.rs` (예제 1)
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::fs::{self, File};
+use std::io::{Write, BufWriter};
+
+fn main() {
+    // 저장할 파일 이름 지정 --- (*1)
+    let filename = "fizzbuzz_file_result.txt";
+    // 파일로 저장할 부분을 블록으로 지정(Scope 지정) --- (*2)
+    {
+        // 파일 생성 및 열기 --- (*3)
+        let fp = File::create(filename).unwrap();
+        let mut writer = BufWriter::new(fp);
+        // FizzBuzz를 100까지 구하기
+        for i in 1..=100 {
+            let mut line = format!("{}\n", i);
+            if (i % 3 == 0) && (i % 5 == 0) {
+                line = String::from("FizzBuzz\n");
+            } else if i % 3 == 0 {
+                line = String::from("Fizz\n");
+            } else if i % 5 == 0 {
+                line = String::from("Buzz\n");
+            }
+            // 파일에 쓰기--- (*4)
+            let bytes = line.as_bytes();
+            writer.write(bytes).unwrap();
+        }
+    } // ← 여기서 파일은 자동으로 닫힌다 --- (*5)
+
+    // 저장한 파일의 내용을 읽어들여 출력 --- (*6)
+    let s = fs::read_to_string(filename).unwrap();
+    println!("{}", s);
+}
+```
+
+#### `ch2/fizzbuzz_file.rs` (예제 2)
+
+- **주요 함수**: `get_fizzbuzz`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::fs::File;
+use std::io::Write;
+fn main() {
+    let filename = "fizzbuzz_file2_result.txt";
+    let data = get_fizzbuzz(100);
+    // 파일 생성 --- (*1)
+    let mut fp = File::create(filename).unwrap();
+    // 파일에 쓰기 --- (*2)
+    let bytes = data.as_bytes();
+    fp.write_all(bytes).unwrap();
+}
+
+// FizzBuzz 결과를 구하는 함수
+fn get_fizzbuzz(max: u32) -> String {
+    let mut result = String::new();
+    for i in 1..=max {
+        if (i % 3 == 0) && (i % 5 == 0) {
+            result += "FizzBuzz\n";
+        } else if i % 3 == 0 {
+            result += "Fizz\n";
+        } else if i % 5 == 0 {
+            result += "Buzz\n";
+        } else {
+            result += &format!("{}\n", i);
+        }
+    }
+    result
+}
+```
+
+#### `ch2/float_type.rs`
+
+```rust
+fn main() {
+    let f1 = 10.5; // 부동 소수점 숫자 리터럴
+    let f2 = 10.5f32; // f32 타입 부동 소수점
+    let f3 = 10.5e+8; // 지수 형식으로 1050000000를 지정
+    println!("{},{},{}", f1, f2, f3);
+}
+```
+
+#### `ch2/hashmap_chk.rs`
+
+```rust
+use std::collections::HashMap;
+fn main() {
+    // HashMap을 생성해 초기화
+    let mut map = HashMap::new();
+    map.insert("A", 30);
+    map.insert("B", 50);
+    // 키가 존재하지 않는지 확인
+    if map.get("D") == None {
+        println!("D는 존재하지 않음")
+    } else {
+        // 값을 표시
+        println!("D={}", map["D"]);
+    }
+}
+```
+
+#### `ch2/hashmap_err.rs`
+
+- **주요 개요**: 에러가 발생하는 프로그램
+
+```rust
+// 에러가 발생하는 프로그램
+use std::collections::HashMap;
+fn main() {
+    // HashMap을 생성해 초기화
+    let mut map = HashMap::new();
+    map.insert("A", 30);
+    map.insert("B", 50);
+    // 존재하지 않는 키를 취득
+    let d = map["D"];
+    println!("{}", d);
+}
+```
+
+#### `ch2/hashmap_match.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+use std::collections::HashMap;
+fn main() {
+    // HashMap을 생성해 초기화
+    let mut map = HashMap::new();
+    map.insert("A", 30);
+    map.insert("B", 50);
+    // 키가 존재하지 않는지 확인
+    match map.get("D") {
+        Some(v) => println!("D={}", v),
+        None => println!("D는 존재하지 않음"),
+    }
+}
+```
+
+#### `ch2/hex_oct_bin.rs`
+
+```rust
+fn main() {
+    let v1 = 0xFF;        // 16진수로 255를 지정
+    let v2 = 0o655;       // 8진수로 429를 지정
+    let v3 = 0b1101_0101; // 2진수로 213을 지정
+    println!("{},{},{}", v1, v2, v3);
+}
+```
+
+#### `ch2/input_height.rs`
+
+- **주요 함수**: `input_str, input_f`
+- **핵심 패턴**: `match` 패턴 매칭, 가변 참조(`&mut`) 대여
+
+```rust
+fn main() {
+    let mut height;
+    // 반복문 --- (*1)
+    loop {
+        println!("키(cm) : ");
+        height = input_f(0.0); // 숫자 값 입력
+        if height > 0.0 { break; }
+        println!("숫자만 입력 가능합니다.");
+    }
+    // 표준 체중을 계산해 표시 --- (*2)
+    let weight = 22.0 * (height / 100.0).powf(2.0);
+    println!("표준 체중은 {:.1}kg 입니다.", weight);
+}
+
+// 표준 입력에서 문자열을 얻기 --- (*3)
+fn input_str() -> String {
+    let mut s = String::new();
+    std::io::stdin()
+        .read_line(&mut s)
+        .expect("입력 에러");
+    s.trim_end().to_string()
+}
+
+// 표준 입력에서 실수를 얻기(실패시 def 반환) --- (*4)
+fn input_f(def: f64) -> f64 {
+    let s = input_str();
+    match s.trim().parse() {
+        Ok(v) => v,
+        Err(_) => def,
+    }
+}
+```
+
+#### `ch2/int_type.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::any::type_name;
+
+// 타입 확인을 위한 함수 정의
+fn type_of<T>(_: T) -> &'static str {
+    type_name::<T>()
+}
+
+fn main() {
+    let a = 100u8;   // u8 타입 100
+    let b = 100i128; // i128 타입 100
+    let c = 10_000; // 10000 과 동일한 의미
+    println!("각 타입 확인 : a={}({}), b={}({}), c={}({})", a, type_of(a), b, type_of(b), c, type_of(c));
+}
+```
+
+#### `ch2/korean_month.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::collections::HashMap;
+fn main() {
+    // 우리말 월 이름 목록 --- (*1)
+    let months = ["해오름달", "시샘달", "꽃내음달", "잎새달", "푸른달", "누리달",
+        "빗방울달", "타오름달", "거둠달", "온누리달", "눈마중달", "매듭달"];
+
+    // HashMap 초기화 --- (*2)
+    let mut months_map: HashMap<&str, usize> = HashMap::new();
+    // 월의 이름을 HashMap에 추가 --- (*3)
+    for (i, v) in months.iter().enumerate() {
+        months_map.insert(v, i+1);
+    }
+    // 요소를 선택해 표시 --- (*4)
+    println!("누리달 = {}월", months_map["누리달"]);
+    println!("온누리달 = {}월", months_map["온누리달"]);
+    println!("매듭달 = {}월", months_map["매듭달"]);
+}
+```
+
+#### `ch2/maze.py`
+
+- **주요 개요**: 미로 생성
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 미로 생성
+import random
+
+## 전체 미로의 크기 지정
+MAP_N = 25
+## 미로 초기화
+maze = [] # 배열 변수 선언
+for y in range(0, MAP_N):
+    maze.append([0 for x in range(0, MAP_N)]) #MAP_N x MAP_N 배열 생성
+
+## 둘레를 벽으로 감싸기
+for n in range(0, MAP_N):
+    maze[n][0] = maze[n][MAP_N-1] = 1 #위쪽 벽과 아래쪽 벽을 만든다
+    maze[0][n] = maze[MAP_N-1][n] = 1 #왼쪽 벽과 오른쪽 벽을 만든다
+
+## 2칸마다 1개의 벽을 배치
+for y in range(2, MAP_N-2):
+    for x in range(2, MAP_N-2):
+        if x % 2 == 1 or y % 2 == 1: continue
+        maze[y][x] = 1
+# 상하좌우 중 어느 하나를 벽으로 만들기
+        r = random.randint(0, 3)
+        if r == 0: maze[y-1][x] = 1 # 상
+        if r == 1: maze[y+1][x] = 1 # 하
+        if r == 2: maze[y][x-1] = 1 # 좌
+        if r == 3: maze[y][x+1] = 1 # 우
+
+## 미로를 출력
+tiles = ["⬜️", "⬛️"] # 0과 1을 각각 흰색과 검은색 타일로 치환한다
+for y in range(0, MAP_N):
+    for x in range(0, MAP_N):
+        print(tiles[maze[y][x]], end="")
+    print("")
+```
+
+#### `ch2/mytree.rs`
+
+- **주요 함수**: `tree`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::{env, path};
+fn main() {
+    // 명령줄 인수 취득 --- (*1)
+    let args: Vec<String> = env::args().collect();
+    // 경로가 없는 경우 현재 디렉토리 지정
+    let mut target_dir = ".";
+    if args.len() >= 2 { // 경로를 지정하는 경우
+        target_dir = &args[1];
+    }
+    // PathBuf로 변환
+    let target = path::PathBuf::from(target_dir);
+    println!("{}", target_dir);
+    tree(&target, 0);
+}
+
+// 재귀적으로 파일 목록 표시 --- (*2)
+fn tree(target: &path::PathBuf, level: isize) {
+    // 파일 목록 취득 --- (*3)
+    let files = target.read_dir().expect("존재하지 않는 경로입니다");
+    // 반복해서 표시
+    for ent in files {
+        // PathBuf를 취득 --- (*4)
+        let path = ent.unwrap().path();
+        // level 만큼 들여쓰기 --- (*5)
+        for _ in 1..=level {
+            print!("|   ");
+        }
+        // 파일 이름 취득 --- (*6)
+        let fname = path.file_name().unwrap()
+            .to_string_lossy();
+        // 디렉토리라면 재귀적으로 표시 --- (*7)
+        if path.is_dir() {
+            println!("|-- <{}>", fname);
+            tree(&path, level+1);
+            continue;
+        }
+        // 파일 이름 표시 --- (*8)
+        println!("|-- {}", fname);
+    }
+}
+```
+
+#### `ch2/pow1234_5678.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+print(1234 ** 5678)
+```
+
+#### `ch2/pow1234_5678_err.rs`
+
+- **주요 개요**: (주의) 에러가 발생하는 소스 코드
+
+```rust
+// (주의) 에러가 발생하는 소스 코드
+fn main() {
+    let v: u128 = 1234;
+    println!("{}", v.pow(5678));
+}
+```
+
+#### `ch2/print_args.rs`
+
+```rust
+use std::env;
+
+fn main() {
+    let args = env::args();
+    for arg in args {
+        println!("{}", arg);
+    }
+}
+```
+
+#### `ch2/print_args_vec.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    // 명령줄 인수를 Vec<String>으로 취득
+    let args:Vec<String> = std::env::args().collect();
+    println!("{:?}", args);
+}
+```
+
+#### `ch2/range.rs`
+
+```rust
+fn main() {
+    let r = 3..15;
+    println!("{}..{}", r.start, r.end);
+    for a in r {
+        println!("{}", a);
+    }
+}
+```
+
+#### `ch2/read_file.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::env; // 명령줄 인수 취득용
+use std::fs; // 파일 읽기용
+
+fn main() {
+    // 인수를 벡터로 취득 --- (*1)
+    let args: Vec<String> = env::args().collect();
+    // 인수를 지정했는지 확인 --- (*2)
+    if args.len() < 2 {
+        println!("읽어올 파일을 지정해주세요.");
+        return;
+    }
+    // 두 번째 요소 --- (*3)
+    let filename = &args[1];
+    // 파일을 읽어와 출력 --- (*4)
+    let text = fs::read_to_string(filename).unwrap();
+    println!("{}", text);
+}
+```
+
+#### `ch2/rec_fib.rs`
+
+- **주요 개요**: 피보나치 수를 구하는 함수
+- **주요 함수**: `fib`
+
+```rust
+// 피보나치 수를 구하는 함수
+fn fib(n:i64) -> i64 {
+    if n == 1 { return 0; } // 재귀 호출 종료 조건 --- (*1)
+    if n == 2 { return 1; } //
+    return fib(n-2) + fib(n-1); // 재귀 호출 --- (*2)
+}
+
+fn main() {
+    for i in 2..=20 {
+        println!("{}", fib(i));
+    }
+}
+```
+
+#### `ch2/rec_sum1to.rs`
+
+- **주요 개요**: 재귀적으로 호출할 함수 sum
+- **주요 함수**: `sum`
+
+```rust
+// 재귀적으로 호출할 함수 sum
+fn sum(n:i32) -> i32 {
+    if n <= 0 { return 0; } // 재귀 종료 조건 --- (*1)
+    return sum(n-1) + n; // 재귀 호출 --- (*2)
+}
+
+fn main() {
+    println!("{}", sum(10));
+}
+```
+
+#### `ch2/str_parse_f.rs`
+
+```rust
+fn main() {
+    // 문자열 지정
+    let s = "3.1415";
+    // f64 타입으로 변환
+    let num = s.parse::<f64>().expect("변환 실패");
+    // 변환한 값을 서식에 맞춰 출력
+    println!("{:.2}", num);
+}
+```
+
+#### `ch2/str_parse_i.rs` (예제 1)
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    // 문자열에 숫자 값을 대입
+    let s = "365";
+    // i32 타입 숫자 값으로 변환
+    let i: i32  = match s.parse() {
+        Ok(v) => v,   // 성공했을 때
+        Err(_) => 0,  // 실패했을 때
+    };
+    println!("{}", i);
+}
+```
+
+#### `ch2/str_parse_i.rs` (예제 2)
+
+```rust
+fn main() {
+    let s = "365";
+    let i: i32 = s.parse().unwrap();
+    println!("{}", i);
+}
+```
+
+#### `ch2/sum_args.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import sys
+total = 0
+명령줄 인수를 순서대로 더한다
+for i, v in enumerate(sys.argv):
+    if i == 0: continue # 0번째는 명령어(프로그램) 자신이므로 무시
+    try:
+# 문자열을 숫자로 변환
+        total += float(v)
+    except ValueError:
+        pass;
+## 결과 표시
+print(total)
+```
+
+#### `ch2/sum_args.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    // 명령줄 인수 취득 --- (*1)
+    let args = std::env::args();
+    let mut total = 0.0;
+    // 명령줄 인수를 순서대로 연산 --- (*2)
+    for (i, s) in args.enumerate() {
+        // 0번째는 명령어(프로그램) 자신이므로 무시 --- (*3)
+        if i == 0 { continue; }
+        // 명령줄 인수를 숫자 값으로 변환 --- (*4)
+        let num: f64 = match s.parse() {
+            Ok(v) => v,
+            Err(_) => 0.0,
+        };
+        total += num;
+    }
+    // 결과 표시 --- (*5)
+    println!("{}", total);
+}
+```
+
+#### `ch2/sum_textfile.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import sys
+total = 0
+## 명령줄에 지정한 파일을 처리
+for i, v in enumerate(sys.argv):
+    if i == 0: continue
+# 텍스트 파일을 읽어들임
+    with open(v, "rt") as fp:
+        text = fp.read()
+# 한 줄씩 읽어들여 계산
+        for line in text.split("\n"):
+            try:
+                total += float(line)
+            except ValueError:
+                pass;
+## 결과 표시
+print(total)
+```
+
+#### `ch2/sum_textfile.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+use std::{env, fs};
+
+fn main() {
+    // 명령줄 인수 취득 --- (*1)
+    let args = env::args();
+    let mut total:f64 = 0.0;
+    // 모든 인수를 처리 --- (*2)
+    for (i, fname) in args.enumerate() {
+        if i == 0 { continue; }
+        // 텍스트 파일을 읽어들임 --- (*3)
+        let text = fs::read_to_string(fname).unwrap();
+        // 한 줄씩 분리 --- (*4)
+        let lines = text.split('\n');
+        // 반복해서 계산 --- (*5)
+        for line in lines {
+            // 숫자 값으로 변경 --- (*6)
+            let n:f64 = match line.parse() {
+                Ok(v) => v,
+                Err(_) => 0.0,
+            };
+            total += n;
+        }
+    }
+    // 결과 표시 --- (*7)
+    println!("{}", total);
+}
+```
+
+#### `ch2/vec_macro.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    let nums = vec![1, 2, 3];
+    println!("{:?}", nums);
+}
+```
+
+#### `ch2/vec_nomacro.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    let mut nums = Vec::new();
+    nums.push(1);
+    nums.push(2);
+    nums.push(3);
+    println!("{:?}", nums);
+}
+```
+
+#### `ch2/vec_u32_str.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    // u32 타입 벡터 생성
+    let a_vec: Vec<u32> = vec![100, 200, 300];
+    for i in a_vec {
+        println!("{}", i);
+    }
+    // &str 타입 벡터 생성
+    let s_vec: Vec<&str> = vec!["개", "고양이", "닭"];
+    for i in s_vec {
+        println!("{}", i);
+    }
+}
+```
+
+#### `ch2/bingocard/Cargo.toml`
+
+```toml
+[package]
+name = "bingocard"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+rand = "0.8.0"
+```
+
+#### `ch2/bingocard/src/main.rs`
+
+- **주요 개요**: 배열을 섞기 위한 rand 크레이트 이용 선언 --- (*1)
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// 배열을 섞기 위한 rand 크레이트 이용 선언 --- (*1)
+use rand::seq::SliceRandom;
+
+fn main() {
+    // 1에서 75까지의 숫자로 이루어진 배열을 생성 --- (*2)
+    let mut nums = [0; 75];
+    for i in 1..=75 { nums[i-1] = i; }
+
+    // 섞기 --- (*3)
+    let mut rng = rand::thread_rng();
+    nums.shuffle(&mut rng);
+
+    // 카드 표시 --- (*4)
+    for y in 0..5 {
+        for x in 0..5 {
+            let i = y * 5 + x;
+            if i == 12 { // 와일드 카드
+                print!("  *,");
+            } else {
+                print!("{:3},", nums[i]);
+            }
+        }
+        println!("");
+    }
+}
+```
+
+#### `ch2/bingocard_vec/Cargo.toml`
+
+```toml
+[package]
+name = "bingocard"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+rand = "0.8.0"
+```
+
+#### `ch2/bingocard_vec/src/main.rs`
+
+- **주요 개요**: 배열을 섞기 위한 rand 크레이트 이용
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// 배열을 섞기 위한 rand 크레이트 이용
+use rand::seq::SliceRandom;
+
+fn main() {
+    // 1에서 75까지의 값을 벡터에 대입 --- (*1)
+    let mut nums = vec![];
+    for i in 1..=75 { nums.push(i); }
+
+    // 섞기 --- (*2)
+    let mut rng = rand::thread_rng();
+    nums.shuffle(&mut rng);
+
+    // 카드 표시 --- (*3
+    for i in 0..25 {
+        if i == 12 {
+            print!("  *,");  // 와일드 카드
+        } else {
+            print!("{:3},", nums[i]);
+        }
+        if i % 5 == 4 { println!(""); }
+    }
+}
+```
+
+#### `ch2/dice/Cargo.toml`
+
+```toml
+[package]
+name = "dice"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+rand = "0.8.0"
+```
+
+#### `ch2/dice/src/main.rs`
+
+- **주요 개요**: 주사위를 5번 굴리기 rand 크레이트의 Rng를 이용 --- (*1)
+
+```rust
+// 주사위를 5번 굴리기
+// rand 크레이트의 Rng를 이용 --- (*1)
+use rand::Rng;
+
+fn main() {
+    // 난수 생성기 준비 --- (*2)
+    let mut rng = rand::thread_rng();
+    // 5번 반복 수행
+    for _ in 0..5 {
+        // 1~6 사이의 난수를 생성 --- (*3)
+        let dice = rng.gen_range(1..=6);
+        println!("{}", dice);
+    }
+}
+```
+
+#### `ch2/hello/Cargo.toml`
+
+```toml
+[package]
+name = "hello"
+version = "0.1.0"
+edition = "2021"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch2/hello/src/main.rs`
+
+```rust
+fn main() {
+    let msg_list = [
+        "모든 것에 대한 열쇠는 인내이다.",
+        "계란을 부화시켜야지 깨뜨려서는 닭을 얻을 수 없다.",
+    ];
+    for msg in msg_list {
+        println!("{}", msg);
+    }
+}
+```
+
+#### `ch2/maze/Cargo.toml`
+
+```toml
+[package]
+name = "maze"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+rand = "0.8.0"
+```
+
+#### `ch2/maze/src/main.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+use rand::Rng;
+
+// 전체 미로의 크기 지정 --- (*1)
+const MAP_N: usize = 25;
+
+fn main() {
+    // 난수 생성기 준비 --- (*2)
+    let mut rng = rand::thread_rng();
+    // 미로 초기화 --- (*3)
+    let mut maze = [[0; MAP_N]; MAP_N]; // 배열 변수 선언
+    // 둘레를 벽으로 감싸기--- (*4)
+    for n in 0..MAP_N {
+        maze[n][0] = 1; // 위쪽 벽 만들기
+        maze[0][n] = 1; // 왼쪽 벽 만들기
+        maze[n][MAP_N-1] = 1; // 오른쪽 벽 만들기
+        maze[MAP_N-1][n] = 1; // 아래쪽 벽 만들기
+    }
+    // 2칸마다 1개의 벽을 설치 --- (*5)
+    for y in 2..MAP_N-2 {
+        for x in 2..MAP_N-2 {
+            if x % 2 == 1 || y % 2 == 1 { continue; }
+            maze[y][x] = 1; // 벽
+            // 상하좌우 중 어느 하나를 벽으로 만들기--- (*6)
+            let r = rng.gen_range(0..=3);
+            match r {
+                0 => maze[y-1][x] = 1, // 상
+                1 => maze[y+1][x] = 1, // 하
+                2 => maze[y][x-1] = 1, // 좌
+                3 => maze[y][x+1] = 1, // 우
+                _ => {},
+            }
+        }
+    }
+    // 미로 출력 --- (*7)
+    let tiles = ["⬜️", "⬛️"]; // 0과 1을 각각 흰색과 검은색 타일로 치환
+    for y in 0..MAP_N {
+        for x in 0..MAP_N {
+            print!("{}", tiles[maze[y][x]]);
+        }
+        println!("");
+    }
+}
+```
+
+#### `ch2/pow1234_5678/Cargo.toml`
+
+- **주요 개요**: 프로젝트 기본 정보를 아래에 기입
+
+```toml
+## 프로젝트 기본 정보를 아래에 기입
+[package]
+name = "pow1234_5678"
+version = "0.1.0"
+edition = "2021"
+
+## 의존 라이브러리(크레이트)를 아래에 기입
+[dependencies]
+num-bigint = "0.4"
+```
+
+#### `ch2/pow1234_5678/src/main.rs`
+
+```rust
+extern crate num_bigint;
+// BigInt를 사용하기 위한 선언 --- (*1)
+use num_bigint::BigInt;
+
+fn main() {
+    // BigInt 오브젝트를 만들어 값을 설정 --- (*2)
+    let v = BigInt::from(1234);
+    // 5678 제곱 계산 --- (*3)
+    println!("{}", v.pow(5678));
+}
+```
+
+#### `ch2/pow1234_5678_direct/Cargo.toml`
+
+```toml
+[package]
+name = "tmp"
+version = "0.1.0"
+edition = "2021"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+num-bigint = "0.4"
+```
+
+#### `ch2/pow1234_5678_direct/src/main.rs`
+
+```rust
+fn main() {
+    let v = num_bigint::BigInt::from(1234);
+    println!("{}", v.pow(5678));
+}
+```
+
+#### `ch2/random_essay/Cargo.toml`
+
+```toml
+[package]
+name = "random_essay"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+rand = "0.8.0"
+```
+
+#### `ch2/random_essay/gen_essay.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import random
+
+## 읽어 들인 데이터를 대입할 리스트
+data = []
+
+## 각 파일을 읽어 data에 넣는다 --- (*1)
+files = ["who.txt", "what.txt", "do.txt"]
+for file in files:
+파일을 읽는다
+    with open(file, "rt") as fp:
+        s = fp.read().strip()
+읽은 데이터를 나누어 data에 추가한다
+    lines = s.split("\n")
+    data.append(lines)
+
+## 3회 작문을 한다 --- (*2)
+for i in range(3):
+    words = []
+who/what/do에서 단어를 하나씩 고른다
+    for lines in data:
+        w = lines[random.randint(0, len(lines)-1)]
+        words.append(w)
+고른 어구를 출력한다
+    print("{}が{}を{}。".format(words[0], words[1], words[2]))
+```
+
+#### `ch2/random_essay/src/main.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::fs;
+use rand::Rng;
+
+fn main() {
+    // 읽어 들인 데이터를 대입할 벡터를 준비 --- (*1)
+    let mut data: Vec<Vec<String>> = vec![];
+    // 각 파일을 읽는다 --- (*2)
+    let files = ["who.txt", "what.txt", "do.txt"];
+    for file in files {
+        // 파일을 읽는다 --- (*3)
+        let s = fs::read_to_string(file).expect("읽기 오류");
+        // 나누어 데이터에 대입 --- (*4)
+        let mut lines: Vec<String> = vec![];
+        for line in s.trim().split("\n") {
+            lines.push(String::from(line));
+        }
+        data.push(lines);
+    }
+    // 난수 생성기를 준비 --- (*5)
+    let mut rng = rand::thread_rng();
+    // 3회 작문한다 --- (*6)
+    for _ in 0..3 {
+        // who/what/do에서 한 단어씩 고른다 --- (*7)
+        let mut words = vec![];
+        for lines in data.iter() {
+            let i = rng.gen_range(0..lines.len());
+            let w = &lines[i];
+            words.push(w);
+        }
+        // 작문을 출력 --- (*8)
+        println!("{}が{}を{}。", words[0], words[1], words[2]);
+    }
+}
+```
+
+#### `ch2/nums.txt`
+
+- **역할**: 숫자 합산 및 텍스트 파일 읽기 실습을 위한 데이터 샘플 파일
+
+```text
+10
+20
+30
+40
+50
+```
+
+### 정리
+
+- 파일·디렉터리 작업은 `std::fs`와 `PathBuf`로 명시적으로 처리한다.
+- `HashMap` 조회는 `get`/`entry`로 없을 때의 동작을 반드시 정한다.
+- 정수 오버플로는 타입 선택의 문제이며, 디버그와 릴리스에서 동작이 다르다.
+- 파싱 실패는 `Result`로 돌아오므로 호출자가 처리 방식을 정한다.
+
+> **다음 장** — 다음 장에서는 러스트의 중심 개념인 소유권과 참조를 본격적으로 다룬다.
+
+## Chapter 13. 소유권·대여·참조 — 러스트의 중심 개념
+
+이 장에서 배우는 것
+
+- 이동(move)과 복사(copy)의 차이
+- 불변 참조 `&T`와 가변 참조 `&mut T`
+- 수명(lifetime)이 필요한 이유
+- `String`과 `&str`, 슬라이스, 바이트와 문자 인덱싱
+
+왜 이 장을 읽는가
+
+파이썬 개발자가 러스트에서 가장 크게 넘어지는 지점이 이 장이다. 파이썬은 모든 값이 참조로 다뤄지고, 필요 없어지면 가비지 컬렉터가 회수한다. 러스트는 **누가 값을 소유하는지**를 타입에 새긴다. 소유자가 스코프를 벗어나면 값은 즉시 해제되고, 그 이후의 참조는 컴파일 단계에서 거부된다.
+
+예제는 일부러 에러를 내는 코드와 고친 코드를 쌍으로 둔다. `owner_free.rs`는 값을 넘긴 뒤 원래 변수를 쓰려 해서 실패하고, `owner_func_ref.rs`는 참조를 넘겨 해결한다. `owner_lifetime_err.rs`는 함수 안에서 만든 문자열의 참조를 돌려주려다 실패하고, `owner_lifetime_fix.rs`는 소유권을 넘기거나 입력의 수명에 묶어 해결한다. 에러 메시지를 먼저 읽고 고친 코드를 보는 순서가 학습에 효과적이다.
+
+문자열은 이 장에서 가장 많은 지면을 차지한다. `String`은 소유하는 힙 문자열이고 `&str`은 빌린 슬라이스다. 인덱스로 한 글자를 꺼내는 일(`s[0]`)이 허용되지 않는 이유는 UTF-8 때문이다. 한글은 한 글자가 여러 바이트이므로 바이트 인덱스와 문자 인덱스가 다르다. `chars()`, `bytes()`, `as_bytes()`를 구분해 쓰는 이유가 여기에 있다.
+
+구조체와 튜플도 함께 다룬다. `struct`는 이름 있는 필드, 튜플 구조체는 이름 없는 필드다. 마지막의 테스트 예제들은 이 구조체를 `#[derive(Debug, PartialEq)]`로 비교 가능하게 만든 뒤 검증한다. 소유권 규칙을 이해하고 나면, 왜 어떤 값은 복사되고 어떤 값은 이동하는지가 자연스럽게 구분된다.
+
+### 예제 코드
+
+#### `ch3/array_get.rs`
+
+```rust
+fn main() {
+    let month = ["Jan", "Feb", "Mar", "Apl", "May"];
+    println!("{}", month[0]); // Jan
+    println!("{}", month[1]); // Feb
+}
+```
+
+#### `ch3/array_init.rs` (예제 1)
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    let points = [80, 40, 50, 90, 84];
+    println!("{:?}", points); // 요소 목록 표시
+    println!("len={}", points.len()); // 요소 개수 표시
+}
+```
+
+#### `ch3/array_init.rs` (예제 2)
+
+- **주요 함수**: `print_array`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    let points:[i32;5] = [80, 40, 50, 90, 84];
+    print_array(&points);
+}
+fn print_array(e: &[i32;5]) {
+    println!("{:?}", e); // 요소 목록 표시
+    println!("len={}", e.len()); // 요소 개수 표시
+}
+```
+
+#### `ch3/bmi_struct.py`
+
+- **주요 개요**: 키와 몸무게 입력
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 키와 몸무게 입력
+height_cm = float(input('키 (cm) : '))
+weight = float(input('몸무게(kg) : '))
+
+## BMI 계산
+height = height_cm / 100.0
+bmi = weight / (height ** 2)
+
+## 비만도 판정표 - 판전용 사전 타입 리스트
+bmi_list = [
+    {"min": 0, "max": 18.5, "label": "저체중"},
+    {"min": 18.5, "max": 25, "label": "정상"},
+    {"min": 25, "max": 30, "label": "비만전단계"},
+    {"min": 30, "max": 35, "label": "1단계 비만"},
+    {"min": 35, "max": 40, "label": "2단계 비만"},
+    {"min": 40, "max": 99, "label": "3단계 비만"}]
+
+## 판정
+result = "계산 불가"
+for range in bmi_list:
+    if range["min"] <= bmi < range["max"]:
+        result = range["label"]
+
+## 결과 표시
+print("BMI = {:.1f}, 비만도 = {}".format(bmi, result))
+```
+
+#### `ch3/bmi_struct.rs`
+
+- **주요 개요**: BMI 판정용 구조체 --- (*1)
+- **구조체 정의**: `BmiRange` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `input`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// BMI 판정용 구조체 --- (*1)
+struct BmiRange {
+    min: f64,            // min이상
+    max: f64,            // max미만
+    label: &'static str, // 판정
+}
+fn main() {
+    // 키와 몸무게 입력\ --- (*2)
+    let height_cm = input("키(cm) : ");
+    let weight = input("몸무게(kg) : ");
+    // BMI 계산
+    let height = height_cm / 100.0;
+    let bmi = weight / height.powf(2.0);
+    // 비만도 판정표를 벡터 타입으로 생성 --- (*3)
+    let bmi_list = vec![
+        BmiRange {
+            min: 0.0,
+            max: 18.5,
+            label: "저체중",
+        },
+        BmiRange {
+            min: 18.5,
+            max: 23.0,
+            label: "정상",
+        },
+        BmiRange {
+            min: 23.0,
+            max: 25.0,
+            label: "비만전단계",
+        },
+        BmiRange {
+            min: 25.0,
+            max: 30.0,
+            label: "1단계 비만",
+        },
+        BmiRange {
+            min: 30.0,
+            max: 35.0,
+            label: "2단계 비만",
+        },
+        BmiRange {
+            min: 35.0,
+            max: 99.0,
+            label: "3단계 비만",
+        },
+    ];
+    // 비만도 판단 --- (*4)
+    let mut result = "계산 불가";
+    for range in bmi_list {
+        if range.min <= bmi && bmi < range.max {
+            result = range.label;
+            break;
+        }
+    }
+    // 결과 표시
+    println!("BMI = {:.1}, 비만도 = {}", bmi, result);
+}
+// 한 줄씩 읽어 f64 타입으로 반환 --- (*5)
+fn input(prompt: &str) -> f64 {
+    println!("{}", prompt);
+    let mut s = String::new();
+    std::io::stdin().read_line(&mut s).expect("입력 에러");
+    s.trim().parse().expect("숫자 변환 에러")
+}
+```
+
+#### `ch3/buta.rs`
+
+```rust
+fn main() {
+    let pr = "위키북스";
+    // 1바이트씩 표시 --- (*1)
+    for c in pr.bytes() {
+        print!("{:2x} ", c);
+    }
+}
+```
+
+#### `ch3/globalvars.rs`
+
+- **주요 개요**: 전역 가변 변수 선언 --- (*1)
+- **핵심 패턴**: `unsafe` 블록을 통한 로우 레벨 포인터 제어 및 C ABI FFI 연동
+
+```rust
+// 전역 가변 변수 선언 --- (*1)
+static mut TAX: f32 = 0.1;
+
+fn main() {
+    // 안전하지 않다는 것을 명시 --- (*2)
+    unsafe {
+        // 가변 전역 변수 사용 --- (*3)
+        println!("Price: {}", TAX * 300.0);
+        // 가변 전역 변수의 값 변경 --- (*4)
+        TAX = 0.08;
+        println!("Price: {}", TAX * 300.0);
+    }
+}
+```
+
+#### `ch3/mutarg.rs`
+
+- **주요 개요**: 인수의 값에 2를 곱해 반환하는 함수 --- (*1)
+- **주요 함수**: `x2`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// 인수의 값에 2를 곱해 반환하는 함수 --- (*1)
+fn x2(arg: &mut i32) {
+    *arg = *arg * 2;
+}
+
+fn main() {
+    let mut v = 16;
+    x2(&mut v); // 인수에 2가 곱해진다 --- (*2)
+    println!("{}", v);
+}
+```
+
+#### `ch3/owner_clone.rs`
+
+- **핵심 패턴**: 명시적 `.clone()`을 통한 깊은 복사(Deep Copy)
+
+```rust
+fn main() {
+    let g1 = String::from("온화한 마음은 몸에 좋다");
+    let g2 = g1.clone(); // 복제하면 소유권은 이동하지 않는다
+    println!("{}", g1); // ok
+    println!("{}", g2); // ok
+}
+```
+
+#### `ch3/owner_free.rs` (예제 1)
+
+```rust
+fn main() {
+    // 블록
+    {
+        let s1 = String::from("재능은 한계가 있지만 노력엔 한계가 없다");
+        println!("{}", s1);
+    }
+    // 블록을 벗어나면 s1은 파기된다
+}
+```
+
+#### `ch3/owner_free.rs` (예제 2)
+
+```rust
+fn main() {
+    // 블록1
+    {
+        let s1 = String::from("인생에 뜻을 세우는데 있어 늦은 때라곤 없다.");
+        let s3 = String::from("계단을 밟아야 계단 위에 올라설수 있다");
+        // 블록 2
+        {
+            let s2 = s1;
+            println!("{}", s2);
+        }
+        // s2의 값은 여기서 파기된다
+        println!("{}", s3);
+    }
+    // s3의 값은 여기서 파기된다
+}
+```
+
+#### `ch3/owner_func_err.rs`
+
+- **주요 함수**: `show_message`
+
+```rust
+fn main() {
+    let g1 = String::from("실수할 줄 아는 사람이 아름답다");
+    show_message(g1); // 소유권이 이동한다
+    println!("{}", g1); // g1은 사용할 수 없다
+}
+
+fn show_message(message: String) {
+    println!("{}", message);
+}
+```
+
+#### `ch3/owner_func_mut.rs`
+
+- **주요 개요**: 인수의 문자열을 변경하는 함수 --- (*1)
+- **주요 함수**: `add_quote`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// 인수의 문자열을 변경하는 함수 --- (*1)
+fn add_quote(msg: &mut String) {
+    msg.insert(0, '"');
+    msg.push('"');
+}
+
+fn main() {
+    let mut msg = String::from("건강한 신체에 건강한 정신이 깃든다.");
+    println!("{}", msg); // --- (*2)
+    add_quote(&mut msg); // --- (*3)
+    println!("{}", msg); // --- (*4)
+}
+```
+
+#### `ch3/owner_func_ref.rs`
+
+- **주요 함수**: `show_message`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    let g1 = String::from("실수할 줄 아는 사람이 아름답다");
+    show_message(&g1); // 참조 값을 전달 --- (*1)
+    println!("{}", g1); // 소유권은 이동하지 않음 --- (*2)
+}
+
+fn show_message(message: &String) { // --- (*3)
+    println!("{}", message);
+}
+```
+
+#### `ch3/owner_func_ret.rs`
+
+- **주요 함수**: `show_message`
+
+```rust
+fn main() {
+    let mut g1 = String::from("실수할 줄 아는 사람이 아름답다");
+    g1 = show_message(g1); // --- (*1)
+    println!("{}", g1); // ok --- (*2)
+}
+
+// String을 받아 String을 반환하는 함수 --- (*3)
+fn show_message(message: String) -> String {
+    println!("{}", message);
+    return message;
+}
+```
+
+#### `ch3/owner_int.rs`
+
+```rust
+fn main() {
+    let g1 = 30;
+    let g2 = g1; // 값이 자동으로 복사됨 --- (*1)
+    println!("{}", g1); // ok
+    println!("{}", g2); // ok
+}
+```
+
+#### `ch3/owner_lifetime_err.rs`
+
+- **주요 개요**: 메시지를 생성한 뒤 그 참조자를 반환하는 함수
+- **주요 함수**: `gen_message`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 메시지를 생성한 뒤 그 참조자를 반환하는 함수
+fn gen_message() -> &str {
+    let msg = String::from("실수할 줄 아는 사람이 아름답다");
+    return &msg;
+}
+
+fn main() {
+    let m = gen_message();
+    println!("{}", m);
+}
+```
+
+#### `ch3/owner_lifetime_fix.rs`
+
+- **주요 개요**: 메시지 생성 함수
+- **주요 함수**: `gen_message`
+
+```rust
+// 메시지 생성 함수
+fn gen_message() -> String {
+    let msg = String::from("실수할 줄 아는 사람이 아름답다");
+    return msg; // 소유권이 함수의 반환 값으로 이동 --- (*1)
+}
+fn main() {
+    let m = gen_message(); // 소유권은 m으로 이동 --- (*2)
+    println!("{}", m); // ok
+}
+```
+
+#### `ch3/owner_simple.c`
+
+- **주요 개요**: include<stdio.h> include<stdlib.h> include<string.h>
+- **C 소스 코드**: FFI(Foreign Function Interface)를 통한 Rust-C 상호 운용성 검증
+
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+int main() {
+  // 메모리를 확보한 뒤 문자열을 복사 --- (*1)
+  char *g1 = (char *)malloc(100);
+  strcpy(g1, "온화한 마음은 몸에 좋다.");
+  // 변수 g2에 g1을 대입 --- (*2)
+  char *g2 = g1;
+  // g2의 내용을 출력 --- (*3)
+  printf("%s\n", g2);
+  // 메모리 해제 --- (*4)
+  free(g2);
+  // 실수로 다음을 실행하면 메모리 이중 해제
+  // free(g1);
+  return 0;
+}
+```
+
+#### `ch3/owner_simple.rs`
+
+```rust
+fn main() {
+    let g1 = String::from("온화한 마음은 몸에 좋다."); // --- (*1)
+    let g2 = g1; // 소유권을 g2로 이동 --- (*2)
+    println!("{}", g2); // --- (*3)
+}
+```
+
+#### `ch3/owner_simple_err.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    let g1 = String::from("온화한 마음은 몸에 좋다."); // --- (*1)
+    let g2 = g1; // 소유권을 g2로 이동 --- (*2)
+    println!("{}", g1); // 비어있는 g1을 이용할 수 있을까?
+}
+```
+
+#### `ch3/println_err.rs`
+
+- **주요 함수**: `echo`
+
+```rust
+fn main() {
+    let s = "서로 사랑하면 살고 서로 싸우면 죽는다".to_string();
+    echo(s); // ← 소유권이 이동한다
+    println!("{}", s);
+}
+// println!을 모방한 함수
+fn echo(s: String) {
+    println!("{}", s);
+}
+```
+
+#### `ch3/println_fix.rs`
+
+```rust
+fn main() {
+    let s = "서로 사랑하면 살고 서로 싸우면 죽는다".to_string();
+    println!("{}", s); // 소유권이 이동하지 않는다
+    println!("{}", s); //
+}
+```
+
+#### `ch3/println_fmt.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    // 오른쪽 정렬 및 16진수 출력
+    println!("|{:>8}| #{:06x}", "red", 0xFF0000);
+    println!("|{:>8}| #{:06x}", "green", 0x00FF00);
+    println!("|{:>8}| #{:06x}", "blue", 0x0000FF);
+    // 디버그 출력
+    println!("|{:>8}| RGB{:?}", "yellow", (255,255,0));
+}
+```
+
+#### `ch3/println_name.rs`
+
+```rust
+fn main() {
+    let year = 2023;
+    let month = 12;
+    let day = 1;
+    println!("{yy}년 {mm}월 {dd}일",
+             dd=day, mm=month, yy=year);
+}
+```
+
+#### `ch3/println_pos.rs`
+
+```rust
+fn main() {
+    let year = 2023;
+    let month = 12;
+    let day = 1;
+    println!("KR:{0}/{1}/{2}", year, month, day); // 한국
+    println!("US:{1}/{2}/{0}", year, month, day); // 미국
+    println!("UK:{2}/{1}/{0}", year, month, day); // 영국
+}
+```
+
+#### `ch3/rand_global.rs`
+
+- **주요 함수**: `rand_global`
+- **핵심 패턴**: `unsafe` 블록을 통한 로우 레벨 포인터 제어 및 C ABI FFI 연동
+
+```rust
+use std::time::{SystemTime, UNIX_EPOCH};
+
+// 전역 변수로 이용할 난수 Seed 지정 --- (*1)
+static mut SEED: u32 = 0;
+
+// start부터 end 사이의 난수를 생성하는 unsafe 함수 --- (*2)
+unsafe fn rand_global(start: u32, end: u32) -> u32 {
+    // 필요하다면 Seed 값을 초기화 --- (*3)
+    if SEED == 0 {
+        // 현재 시각을 이용해 난수를 초기화
+        let epoc = SystemTime::now()
+            .duration_since(UNIX_EPOCH).unwrap();
+        SEED = epoc.as_millis() as u32;
+    }
+    // Seed를 이용해 난수 생성 --- (*4)
+    SEED ^= SEED << 13;
+    SEED ^= SEED >> 17;
+    SEED ^= SEED << 5;
+    return SEED % (end - start + 1) + start;
+}
+
+fn main() {
+    // 난수 100개 생성
+    for _ in 0..100 {
+        // 안전하지 않다는 것을 명시 --- (*5)
+        unsafe {
+            // 난수를 생성해 출력
+            let v = rand_global(1, 6);
+            println!("{}", v);
+        }
+    }
+}
+```
+
+#### `ch3/rand_xorshift.py`
+
+- **주요 개요**: 파이썬으로 의사 난수를 생성
+- **주요 파이썬 함수**: `rand`
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파이썬으로 의사 난수를 생성
+import time
+
+## 난수 생성을 위한 seed를 전역으로 지정 --- (*1)
+SEED = 0
+
+## start부터 end까지의 난수 생성 --- (*2)
+def rand(start, end):
+    global SEED
+# 첫 호출에서만 난수를 초기화
+    if SEED == 0:
+# 현재 시각으로 seed 초기화
+        SEED = int(time.time() * 1000)
+# 난수 생성
+    SEED ^= (SEED << 13) & 0xFFFFFFFF
+    SEED ^= (SEED >> 17) & 0xFFFFFFFF
+    SEED ^= (SEED << 5) & 0xFFFFFFFF
+    return SEED % (end - start + 1) + start
+
+## 100회 난수 표시 --- (*3)
+for _ in range(100):
+    print(rand(1, 6))
+```
+
+#### `ch3/rand_xorshift.rs`
+
+- **주요 함수**: `rand_init, rand`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use std::time::{SystemTime, UNIX_EPOCH};
+
+fn main() {
+    // 난수 초기화 --- (*1)
+    let mut seed = rand_init();
+    // 100개의 난수를 만들기 위한 반복문
+    for _ in 0..100 {
+        // 난수 생성 --- (*2)
+        let v = rand(&mut seed, 1, 6);
+        println!("{}", v);
+    }
+}
+
+// 난수를 초기화하는 함수 --- (*3)
+fn rand_init() -> u32 {
+    // 현재 시각을 이용해 난수를 초기화
+    SystemTime::now()
+      .duration_since(UNIX_EPOCH).unwrap()
+      .as_millis() as u32
+}
+
+// start부터 end 사이의 난수를 생성하는 함수 --- (*4)
+fn rand(seed: &mut u32, start: u32, end: u32) -> u32 {
+    *seed ^= *seed << 13;
+    *seed ^= *seed >> 17;
+    *seed ^= *seed << 5;
+    return *seed % (end - start + 1) + start;
+}
+```
+
+#### `ch3/rust.rs`
+
+```rust
+fn main() {
+    let pr = "Rust";
+    // 1바이트씩 표시 --- (*1)
+    for c in pr.bytes() {
+        print!("{:2x} ", c);
+    }
+}
+```
+
+#### `ch3/shadowing.rs`
+
+```rust
+fn main() {
+    // 섀도잉을 이용하지 않음 --- (*1)
+    {
+        let mut v = 300; // v를 가변 변수로 선언
+        v = v + 5;
+        println!("{}", v);
+    }
+    // 섀도잉을 이용 --- (*2)
+    {
+        let v = 300; // v는 불변 변수
+        let v = v + 5;
+        println!("{}", v);
+    }
+}
+```
+
+#### `ch3/slice_show.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    // 배열 초기화
+    let a = [0, 1, 2, 3, 4, 5];
+    // 배열 a의 앞 3개 요소의 슬라이스를 얻음 --- (*1)
+    let a_slice = &a[0..3];
+    println!("{:?}", a_slice); // [0, 1, 2]
+    // a에서 4번째부터 5번째 까지의 슬라이스를 얻음 --- (*2)
+    println!("{:?}", &a[3..5]); // [3, 4]
+    // a에서 4번째 이후의 슬라이스를 얻음 --- (*3)
+    println!("{:?}", &a[4..6]); // [4, 5]
+}
+```
+
+#### `ch3/slice_str.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    // 문자열 생성 --- (*1)
+    let s = String::from("beep");
+    // 슬라이스 생성 --- (*2)
+    let ss = &s[0..3];
+    // 슬라이스 내용 표시 --- (*3)
+    println!("{}", ss);
+}
+```
+
+#### `ch3/slice_sum.rs`
+
+- **주요 개요**: 슬라이스의 각 요소를 더하는 함수 --- (*1)
+- **주요 함수**: `sum_slice`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여
+
+```rust
+// 슬라이스의 각 요소를 더하는 함수 --- (*1)
+fn sum_slice(items: &[i64]) -> i64 {
+    let mut total = 0;
+    for i in items {
+        total += i;
+    }
+    total // 합계 반환
+}
+
+fn main() {
+    // 배열 초기화 --- (*2)
+    let a = [1,2,3,4,5,6,7,8,9,10];
+    println!("a={}", sum_slice(&a[..]));
+    println!("{:?}", a);
+    // 벡터 초기화 --- (*3)
+    let b = vec![1,2,3,4,5,6,7,8,9,10];
+    println!("b={}", sum_slice(&b[..]));
+    println!("{:?}", b);
+}
+```
+
+#### `ch3/str_find.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    let s = "제주도의 특산품 중 귤은 겨울에 많이 먹을 수 있다.";
+
+    // '귤'을 검색 --- (*1)
+    match s.find('귤') {
+        Some(i) => println!("귤 = {}B", i),
+        None => println!("'귤'이라는 단어는 없습니다."),
+    };
+    // "바나나"를 검색 --- (*2)
+    match s.find("바나나") {
+        Some(i) => println!("바나나 = {}B", i),
+        None => println!("'바나나'라는 단어는 없습니다."),
+    };
+}
+```
+
+#### `ch3/str_find_upper.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    // 변수 s에 문장을 대입 --- (*1)
+    let s = format!("{}{}",
+            "There is more happiness in giving ",
+            "than there is in receiving.");
+    // 클로저로 검색 --- (*2)
+    let res = s.find(|c:char| c.to_ascii_uppercase() == 'S');
+    match res {
+        Some(i) => println!("S={}B", i),
+        None => println!("None"),
+    };
+}
+```
+
+#### `ch3/str_hex.rs`
+
+- **주요 함수**: `hex_dump`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    hex_dump("성공하는 사람은 송곳처럼 어느 한 점을 향하여 일한다.");
+}
+
+fn hex_dump(s: &str) {
+    // １바이트씩 표시 --- (*1)
+    for (i, c) in s.bytes().enumerate() {
+        // 주소를 표시
+        if i % 16 == 0 {
+            print!("{:08x}|", i);
+        }
+        // 4자리씩 끊어 문자를 표시
+        if i % 4 == 3 {
+            print!("{:02x}|", c);
+        } else {
+            print!("{:02x} ", c);
+        }
+        // 16바이트마다 줄바꿈
+        if i % 16 == 15 {
+            println!("");
+        }
+    }
+    println!("");
+}
+```
+
+#### `ch3/str_index_err.rs`
+
+```rust
+fn main() {
+    let s = "안녕하세요";
+    println!("{}",s[0]); // 직접 n번째 문자를 가져올 수 없다.
+}
+```
+
+#### `ch3/str_index_fix.rs` (예제 1)
+
+```rust
+fn main() {
+    let s = "안녕하세요";
+    // 첫 1문자를 가져온다.
+    let ch = s.chars().nth(0).unwrap();
+    println!("{}", ch); // 안
+    // 3번째 문자를 가져온다.
+    let ch = s.chars().nth(2).unwrap();
+    println!("{}", ch); // 하
+}
+```
+
+#### `ch3/str_index_fix.rs` (예제 2)
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    // 첫 번째 문자를 출력 --- (*1)
+    let s2 = "abcdefg";
+    println!("{}", &s2[0..1]); // a
+
+    let s = "안녕하세요";
+
+    // 첫 번째 1문자를 출력 --- (*2)
+    let ch = &s[..3];
+    println!("{}", ch); // 안
+
+    // 세 번째 1문자를 출력 --- (*3)
+    let ch = &s[6..9];
+    println!("{}", ch); // 하
+}
+```
+
+#### `ch3/str_replace.rs` (예제 1)
+
+```rust
+fn main() {
+    let s = "내 자신에 대한 자신감을 잃으면 온 세상이 나의 적이 된다.";
+    // 문자열 치환 --- (*1)
+    let s2 = s.replace("잃으면", "가지면");
+    let s3 = s2.replace("적이", "편이");
+    // 치환 전과 후를 출력 --- (*2)
+    println!("수정 전 : {}\n수정 후 : {}", s, s3);
+}
+```
+
+#### `ch3/str_replace.rs` (예제 2)
+
+```rust
+fn main() {
+    let s = "내 자신에 대한 자신감을 잃으면 온 세상이 나의 적이 된다.";
+    let s = s.replace("잃으면", "가지면");
+    let s = s.replace("적이", "편이");
+    println!("{}", s);
+}
+```
+
+#### `ch3/str_slice.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    let pr = "지혜는 무기보다 가치가 있다.";
+    // 앞의 2문자(6바이트)를 얻기 --- (*1)
+    println!("앞 2글자: {}", &pr[0..6]);
+    // '무기' 부분을 얻기 --- (*2)
+    println!("4-5번째 글자: {}", &pr[10..16]);
+}
+```
+
+#### `ch3/str_slice_err.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    let pr = "🥺🐇🧸🥇🤣";
+    // 앞의 2문자(6바이트)를 얻기 --- (*1)
+    println!("앞 2글자: {}", &pr[0..6]);
+}
+```
+
+#### `ch3/str_split_telno.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    // 전화번호 지정
+    let telno = "955-3658";
+
+    // 슬라이스로 분할 --- (*1)
+    println!("-- 슬라이스 --");
+    println!("국번: {}", &telno[..3]);
+    println!("사번: {}", &telno[4..]);
+
+    // split_at으로 분할 --- (*2)
+    println!("--- split_at ---");
+    let (telno1, telno2) = telno.split_at(3);
+    let (telno2, telno3) = telno2.split_at(1);
+    println!("국번: {}", telno1);
+    println!("구분: {}", telno2);
+    println!("사번: {}", telno3);
+
+    // split_off로 분할 --- (*3)
+    println!("-- split_off --");
+    let mut telno1 = String::from(telno);
+    let mut telno2 = telno1.split_off(5);
+    println!("국번ㄲㄱ: {}", telno1);
+    let telno3 = telno2.split_off(1);
+    println!("국번: {}", telno1);
+    println!("구분: {}", telno2);
+    println!("사번: {}", telno3);
+
+    // split으로 분할 --- (*4)
+    println!("-- split --");
+    let telno_a: Vec<&str> = telno.split('-').collect();
+    println!("국번: {}", telno_a[0]);
+    println!("사번: {}", telno_a[1]);
+}
+```
+
+#### `ch3/str_static.rs`
+
+- **주요 개요**: &'static str을 이용하는 함수 --- (*1)
+- **주요 함수**: `echo`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// &'static str을 이용하는 함수 --- (*1)
+fn echo(s: &'static str) {
+    println!("{}", s);
+}
+fn main() {
+    // 문자열 리터럴(&'static str)을 지정 --- (*2)
+    echo("웅변은 은이요");
+    echo("침묵은 금이다");
+
+    // 아래 주석 부분은 에러가 발생한다 --- (*3)
+    // let s = String::from("테스트");
+    // echo(&s);
+}
+```
+
+#### `ch3/str_static_err.rs`
+
+- **주요 개요**: &'static str을 이용하는 함수 --- (*1)
+- **주요 함수**: `echo`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// &'static str을 이용하는 함수 --- (*1)
+fn echo(s: &'static str) {
+    println!("{}", s);
+}
+fn main() {
+    // 문자열 리터럴(&'static str)을 지정 --- (*2)
+    echo("웅변은 은이요");
+    echo("침묵은 금이다");
+
+    // 아래 주석 부분은 에러가 발생한다 --- (*3)
+     let s = String::from("테스트");
+     echo(&s);
+}
+```
+
+#### `ch3/str_string.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    // 문자열 리터럴은 &str 타입 --- (*1)
+    let ss: &str = "베풀면 반드시 돌아온다";
+    // &str을 String으로 변환 --- (*2)
+    let so1: String = String::from(ss);
+    let so2: String = ss.to_string();
+    // String을 &str로 변환 --- (*3)
+    let ss2: &str = &so1;
+    let ss3: &str = so1.as_str();
+    // 출력
+    println!("{}\n{}\n{}\n{}", so1, so2, ss2, ss3);
+    // 참조 타입 포인터 주소를 표시 --- (*4)
+    println!("{:p}\n{:p}", ss2, ss3);
+}
+```
+
+#### `ch3/str_substr.rs` (예제 1)
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    let pr = "🥺🐇🧸🥇🤣";
+
+    // 앞의 2문자를 얻기  --- (*1)
+    let mut sub1 = String::new();
+    for (i, c) in pr.chars().enumerate() {
+        if i < 2 { sub1.push(c); continue; }
+        break;
+    }
+    println!("앞 2문자: {}", sub1);
+
+    // '🥇🤣' 부분 얻기 --- (*2)
+    let mut sub2 = String::new();
+    for (i, c) in pr.chars().enumerate() {
+        if 3 <= i && i <= 4 { sub2.push(c); }
+    }
+    println!("4-5번째 문자: {}", sub2);
+}
+```
+
+#### `ch3/str_substr.rs` (예제 2)
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    let pr = "지혜는 무기보다 가치가 있다.";
+
+    // 앞의 2문자 부분 문자열 얻기 --- (*1)
+    let sub3: String = pr.chars().take(2).collect();
+    println!("앞 2문자: {}", sub3);
+
+    // '무기'부분 문자열 얻기 --- (*2)
+    let pr_chars: Vec<char> = pr.chars().collect(); // 변환
+    //  4-5번째 문자열 얻기
+    let sub_chars = &pr_chars[4..=5]; // 슬라이스
+    // 슬라이스를 문자열로 변환
+    let sub4: String = sub_chars.into_iter().collect();
+    println!("4-5번째 문자: {}", sub4);
+}
+```
+
+#### `ch3/str_tobytes.rs`
+
+```rust
+fn main() {
+    let pr = "구슬이 서 말이라도 꿰어야 보배";
+    // 1 바이트씩 출력 --- (*1)
+    for c in pr.bytes() {
+        print!("{:2x} ", c);
+    }
+    // 바이트 수 구하기 --- (*2)
+    println!("\n바이트 = {}B", pr.len());
+}
+```
+
+#### `ch3/str_tochars.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    let pr = "구슬이 서 말이라도 꿰어야 보배";
+    // 1자씩 표시 --- (*1)
+    for c in pr.chars() {
+        print!("[{}]", c);
+    }
+    // 글자 수를 세기 --- (*2)
+    println!("\n글자 수 = {}자", pr.chars().count());
+
+    // Vec<char>로 변환해 처리 --- (*3)
+    let pr_chars: Vec<char> = pr.chars().collect();
+    println!("Vec<char> : {:?}", pr_chars);
+    for c in pr_chars.iter() {
+        print!("({})", c);
+    }
+    println!("\n글자 수 = {}자", pr_chars.len());
+}
+```
+
+#### `ch3/struct_car.rs`
+
+- **주요 개요**: CarSpec 구조체 정의 --- (*1)
+- **구조체 정의**: `CarSpec` - 사용자 정의 데이터 타입을 구조화한다.
+
+```rust
+// CarSpec 구조체 정의 --- (*1)
+struct CarSpec {
+    model: i32, // 모델
+    cc: i32, // 배기량
+    color: i32, // 색상
+}
+
+fn main() {
+    // CarSpec 객체 생성 --- (*2)
+    let car1 = CarSpec {
+        model: 3001,
+        cc: 1500,
+        color: 0xFF0000,
+    };
+    let car2 = CarSpec {
+        model: 3002,
+        cc: 1200,
+        color: 0x0000FF,
+    };
+    // 객체의 각 필드를 출력 --- (*3)
+    println!("car1: {}, {}cc, {:06x}",
+        car1.model, car1.cc, car1.color);
+    println!("car2: {}, {}cc, {:06x}",
+        car2.model, car2.cc, car2.color);
+}
+```
+
+#### `ch3/struct_wh.rs`
+
+- **주요 개요**: 키와 몸무게 데이터를 가지는 구조체 --- (*1)
+- **구조체 정의**: `Body` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `calc_bmi`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 키와 몸무게 데이터를 가지는 구조체 --- (*1)
+struct Body {
+    weight: f64,
+    height: f64,
+}
+
+fn main() {
+    // 구조체 초기화 --- (*2)
+    let hong = Body {
+        weight: 80.0,
+        height: 165.0
+    };
+    let lim = Body {
+        weight: 65.0,
+        height: 170.0,
+    };
+    // 함수 호출 --- (*3)
+    println!("홍길동 = {:.1}", calc_bmi(&hong));
+    println!("임꺽정 = {:.1}", calc_bmi(&lim));
+}
+
+// BMI를 계산하는 함수 --- (*4)
+fn calc_bmi(body: &Body) -> f64 {
+    let h = body.height / 100.0;
+    body.weight / h.powf(2.0)
+}
+```
+
+#### `ch3/tuple_goods.rs`
+
+- **주요 함수**: `print_tuple`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    // 튜플 만들기 --- (*1)
+    let banana = ("바나나", 300);
+    let apple = ("사과", 200);
+    // 튜플을 참조해 합계 금액 구하기 --- (*2)
+    let total = banana.1 + apple.1;
+    // 튜플 내용 표시 --- (*3)
+    print_tuple(&banana);
+    print_tuple(&apple);
+    println!("합계는 {}원 입니다.", total);
+}
+// (상품 이름, 금액) 튜플을 표시하는 함수 --- (*4)
+fn print_tuple(item: &(&str, i64)) {
+    println!("{}를 {}원에 구입.", item.0, item.1);
+}
+```
+
+#### `ch3/tuple_goods_struct.rs`
+
+- **주요 개요**: Item구조체(튜플) 정의 --- (*1)
+- **구조체 정의**: `Item` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `print_tuple, print_and_sum_items`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// Item구조체(튜플) 정의 --- (*1)
+struct Item(String, i64);
+
+fn main() {
+    // 튜플 만들기 --- (*2)
+    let banana = Item("바나나".to_string(), 300);
+    let apple = Item("사과".to_string(), 200);
+    let mango = Item("망고".to_string(), 500);
+    // Item을 벡터에 추가 --- (*3)
+    let items = vec![banana, apple, mango];
+    // 합계 금액 구하기 --- (*4)
+    let total = print_and_sum_items(&items);
+    println!("합계는 {}원 입니다.", total);
+}
+// 튜플을 표시하는 함수
+fn print_tuple(item: &Item) {
+    println!("{}를 {}원에 구입.", item.0, item.1);
+}
+// 아이템을  순서대로 표시하고 합계 금액 구하기 ---(*5)
+fn print_and_sum_items(items: &Vec<Item>) -> i64 {
+    let mut total = 0;
+    for it in items {
+        print_tuple(&it);
+        total += it.1;
+    }
+    total // 합계 금액 반환
+}
+```
+
+#### `ch3/enc_save_load/Cargo.toml`
+
+```toml
+[package]
+name = "enc_save_load"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+encoding_rs = "0.8.28"
+```
+
+#### `ch3/enc_save_load/src/main.rs`
+
+- **주요 함수**: `save_euckr, load_euckr`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use encoding_rs;
+use std::fs;
+use std::fs::File;
+use std::io::Write;
+
+fn main() {
+    // 저장할 파일 이름 지정
+    let filename = "test-euckr.txt";
+    // EUC_KR로 저장 --- (*1)
+    save_euckr(filename, "맛있게 먹으면 0칼로리");
+    // EUC_KR 파일 읽어오기 --- (*2)
+    let s = load_euckr(filename);
+    println!("{}", s);
+}
+
+fn save_euckr(filename: &str, text: &str) {
+    // EUC_KR로 인코드 -- (*3)
+    let (enc, _, _) = encoding_rs::EUC_KR.encode(text);
+    let buf = enc.into_owned();
+    // 파일 생성 및 내용 쓰기--- (*4)
+    let mut file = File::create(filename).expect("생성");
+    file.write(&buf[..]).expect("쓰기");
+}
+
+fn load_euckr(filename: &str) -> String {
+    // 파일을 한 번에 읽어들임 --- (*5)
+    let buf = fs::read(filename).expect("읽기");
+    // EUC_KR로 디코드 --- (*6)
+    let (dec, _, _) = encoding_rs::EUC_KR.decode(&buf);
+    return dec.into_owned();
+}
+```
+
+#### `ch3/mytest/Cargo.toml`
+
+```toml
+[package]
+name = "mytest"
+version = "0.1.0"
+edition = "2021"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch3/mytest/src/lib.rs`
+
+- **주요 개요**: [cfg(test)]
+- **주요 함수**: `it_works`
+
+```rust
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn it_works() {
+        let result = 2 + 2;
+        assert_eq!(result, 4);
+    }
+}
+```
+
+#### `ch3/mytest2/Cargo.toml`
+
+```toml
+[package]
+name = "mytest2"
+version = "0.1.0"
+edition = "2018"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch3/mytest2/src/lib.rs`
+
+- **주요 개요**: [cfg(test)]
+- **주요 함수**: `calc_test, calc_test2`
+
+```rust
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn calc_test1() {
+        // 간단한 계산 테스트 1
+        assert_eq!(100 * 2, 200);
+        assert_eq!((1 + 2) * 3, 9);
+        assert_eq!(1 + 2 * 3, 7);
+    }
+    #[test]
+    fn calc_test2() {
+        // 간단한 계산 테스트 2
+        assert_eq!(2 * 3, 6);
+        // 일부러 테스트를 실패시켜 본다
+        assert_eq!(2 * 3, 7);
+    }
+}
+```
+
+#### `ch3/mytest_data/Cargo.toml`
+
+```toml
+[package]
+name = "mytest_data"
+version = "0.1.0"
+edition = "2018"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch3/mytest_data/src/lib.rs`
+
+- **주요 개요**: [cfg(test)]
+- **주요 함수**: `array_test, vec_test`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn array_test() {
+        // 숫자 값 배열 생성 및 비교 --- (*1)
+        let a1 = [100, 200, 300];
+        let a2 = [100, 200, 300];
+        assert_eq!(a1, a2);
+        // String 배열 생성 및 비교 --- (*2)
+        let a3 = [
+            "사과".to_string(),
+            "바나나".to_string()];
+        let a4 = [
+            String::from("사과"),
+            String::from("바나나")];
+        assert_eq!(a3, a4);
+    }
+    #[test]
+    fn vec_test() {
+        // 벡터(Vec<&str>) 생성 및 비교 --- (*3)
+        let v1 = vec!["apple", "banana", "mango"];
+        let mut v2:Vec<&str> = Vec::new();
+        v2.push("apple");
+        v2.push("banana");
+        v2.push("mango");
+        assert_eq!(v1, v2);
+    }
+}
+```
+
+#### `ch3/mytest_struct/Cargo.toml`
+
+```toml
+[package]
+name = "mytest_struct"
+version = "0.1.0"
+edition = "2018"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch3/mytest_struct/src/lib.rs`
+
+- **주요 개요**: 구조체 정의 --- (*1) [derive(Debug,PartialEq)]
+- **구조체 정의**: `GItem` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `item_test`
+
+```rust
+// 구조체 정의 --- (*1)
+#[derive(Debug,PartialEq)]
+struct GItem {
+    name: String,
+    price: i64,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*; // 모듈 밖의 요소를 이용한다는 것을 선언 --- (*2)
+    #[test]
+    fn item_test() {
+        // 구조체 초기화 --- (*3)
+        let apple1 = GItem{
+            name: String::from("사과"),
+            price: 2400,
+        };
+        let mut apple2 = GItem{
+            name: "사과".to_string(),
+            price: 0,
+        };
+        apple2.price = 2400;
+
+        // 구조체 필드 비교 --- (*4)
+        assert_eq!(apple1.name, apple2.name);
+        assert_eq!(apple1.price, apple2.price);
+
+        // 구조체 자체를 비교 --- (*5)
+        assert_eq!(apple1, apple2);
+    }
+}
+```
+
+### 정리
+
+- 값에는 소유자가 하나뿐이며, 소유자가 사라지면 값도 사라진다.
+- 참조는 소유권을 넘기지 않지만, 빌린 동안에는 원본을 수정할 수 없다.
+- 수명 표기는 '이 참조가 언제까지 유효한가'를 컴파일러에 알려 주는 장치다.
+- 문자열 인덱싱은 바이트 단위이므로 UTF-8 문자열에서는 `chars()`를 쓴다.
+
+> **다음 장** — 다음 장에서는 제네릭과 트레잇으로 중복을 줄이는 방법을 배운다.
+
+## Chapter 14. 메서드·제네릭·트레잇·모듈 — 추상화의 도구들
+
+이 장에서 배우는 것
+
+- `impl` 블록으로 메서드와 연관 함수 정의하기
+- 제네릭과 `where` 절로 타입에 무관한 코드 작성하기
+- 트레잇으로 공통 동작 정의하기
+- 반복자(`Iterator`) 직접 구현하기
+
+왜 이 장을 읽는가
+
+소유권을 이해했다면 다음은 **중복을 줄이는 방법**이다. 같은 로직을 `i32`용, `f32`용으로 두 번 쓰지 않으려면 제네릭이 필요하다. `fn add<T: Add<Output = T>>(a: T, b: T) -> T`처럼 타입 매개변수에 제약을 걸면, 컴파일러가 각 타입에 맞는 코드를 생성한다. 파이썬의 덕 타이핑과 달리 제약이 명시적이므로, 잘못된 타입을 넘기면 호출 지점에서 바로 오류가 난다.
+
+트레잇은 "이 타입이 할 수 있는 일"을 정의한다. `Display`, `Debug`, `Iterator`가 대표적이다. 예제의 `TreasureBox`는 트레잇을 정의하고 여러 타입에 구현하는 과정을 보여 준다. 파이썬의 추상 기반 클래스와 비슷하지만, 상속이 아니라 **동작의 조합**이라는 점이 다르다.
+
+반복자 구현은 이 장의 하이라이트다. `FibIterator`와 `PrimeIterator`는 `next()`가 `Option<Self::Item>`을 돌려주는 구조를 직접 작성한다. 무한 수열도 `take(n)`으로 잘라 쓸 수 있다. `for` 루프가 내부적으로 `next()`를 호출한다는 사실을 알고 나면, 표준 라이브러리의 수많은 어댑터가 왜 그렇게 설계되었는지 이해된다.
+
+모듈 예제는 파일을 나누고 `pub`으로 공개 범위를 정하는 연습이다. `mod_random.rs`, `mod_rel.rs`, `mod_path.rs`는 각각 다른 방식의 모듈 참조를 보여 준다.
+
+
+### 예제 코드
+
+#### `ch4/add_generics.rs`
+
+- **주요 개요**: 제네릭을 이용해 add 정의
+
+```rust
+// 제네릭을 이용해 add 정의
+fn add <T: std::ops::Add<Output=T>> (a:T, b:T) -> T {
+    a + b
+}
+// 함수 사용하기
+fn main() {
+    println!("{}", add(10, 25));
+    println!("{}", add(10.0, 25.0));
+    println!("{}", add::<i32>(10, 25)); // 타입을 명시할 때
+    // println!("{}", add('a', 'a')); --- char 타입에 대한 것은 구현하지 않았으므로 에러 발생
+}
+```
+
+#### `ch4/add_generics_where.rs`
+
+```rust
+fn add <T> (a:T, b:T) -> T
+    where T: std::ops::Add<Output=T>
+{
+    a + b
+}
+
+fn main() {
+    println!("{}", add(10, 25));
+    println!("{}", add(10.0, 25.0));
+}
+```
+
+#### `ch4/add_i.rs`
+
+- **주요 함수**: `add_i, add_f32`
+
+```rust
+fn add_i32(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+fn add_f32(a: f32, b: f32) -> f32 {
+    a + b
+}
+
+fn main() {
+    println!("{}", add_i32(10, 25));
+    println!("{}", add_f32(10.0, 25.0));
+}
+```
+
+#### `ch4/bmi_checker.rs`
+
+- **주요 개요**: BMI 피만도 파악 --- (*1)
+- **구조체 정의**: `BmiRange, Body` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new, test, new, calc_bmi, print_result`
+- **핵심 패턴**: 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy)
+
+```rust
+// BMI 피만도 파악 --- (*1)
+fn main() {
+    let body = Body::new(163.0, 75.2, "성은");
+    body.print_result();
+    let body = Body::new(158.2, 55.0, "가빈");
+    body.print_result();
+    let body = Body::new(174.2, 54.2, "채연");
+    body.print_result();
+}
+
+// 비만도 판정용 구조체 --- (*2)
+struct BmiRange {
+    min: f64,
+    max: f64,
+    label: String,
+}
+impl BmiRange {
+    // 객체 생성 메서드 --- (*3)
+    fn new(min: f64, max: f64, label: &str) -> Self {
+        BmiRange {
+            min,
+            max,
+            label: label.to_string(),
+        }
+    }
+    // 범위 안에 있는지 테스트하는 함수 --- (*4)
+    fn test(&self, v: f64) -> bool {
+        (self.min <= v) && (v < self.max)
+    }
+}
+
+// 키와 몸무게, 이름을 저장할 구조체 --- (*5)
+struct Body {
+    height: f64,  // cm
+    weight: f64,  // kg
+    name: String, // 이름
+}
+impl Body {
+    // 객체를 생성해 반환 --- (*6)
+    fn new(height: f64, weight: f64, name: &str) -> Self {
+        Body {
+            height,
+            weight,
+            name: name.to_string(),
+        }
+    }
+    // BMI 계산
+    fn calc_bmi(&self) -> f64 {
+        self.weight / (self.height / 100.0).powf(2.0)
+    }
+    // 비만 판정 출력 --- (*7)
+    fn print_result(&self) {
+        // BMI 구하기
+        let bmi = self.calc_bmi();
+        // 판정용 객체를 배열로 생성 --- (*8)
+        let bmi_list = [
+            BmiRange::new(0.0, 18.5, "저체중"),
+            BmiRange::new(18.5, 23.0, "정상"),
+            BmiRange::new(23.0, 25.0, "비만전단계"),
+            BmiRange::new(25.0, 30.0, "1단계 비만"),
+            BmiRange::new(30.0, 35.0, "2단계 비만"),
+            BmiRange::new(35.0, 99.9, "3단계 비만"),
+        ];
+        let mut result = String::from("不明");
+        // 배열을 하나씩 테스트 -- (*9)
+        for range in bmi_list {
+            if range.test(bmi) {
+                result = range.label.clone();
+                break;
+            }
+        }
+        println!("{}님, BMI = {:.1}, 결과 = {}", self.name, bmi, result);
+    }
+}
+```
+
+#### `ch4/counter_err.py`
+
+- **주요 개요**: Counter 클래스 정의 --- (*1)
+- **파이썬 클래스**: `Counter`
+- **주요 파이썬 함수**: `inc, count`
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## Counter 클래스 정의 --- (*1)
+class Counter:
+    value = 0
+# 값을 1 증가시키는 메서드
+    def inc(self):
+        self.value += 1
+        print("value=", self.value)
+
+## Counter 클래스를 인수로 하는 함수 --- (*2)
+def count(counter):
+    counter.inc()
+
+## 올바르게 이용되는 경우 --- (*3)
+a = Counter()
+count(a)
+count(a)
+
+## 문제가 발생하는 경우 --- (*4)
+a = None
+count(a)
+```
+
+#### `ch4/counter_fix.rs`
+
+- **주요 개요**: Counter 구조체를 정의 --- (*1)
+- **구조체 정의**: `Counter` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new, inc, count`
+- **핵심 패턴**: `match` 패턴 매칭, `Option` Null 안전성, 가변 참조(`&mut`) 대여
+
+```rust
+// Counter 구조체를 정의 --- (*1)
+struct Counter {
+    value: i64,
+}
+impl Counter {
+    fn new() -> Self {
+        Counter { value: 0 }
+    }
+    fn inc(&mut self) {
+        self.value += 1;
+        println!("value={}", self.value);
+    }
+}
+
+// Counter 구조체를 인수로 하는 함수 --- (*2)
+fn count(counter: Option<&mut Counter>) {
+    match counter {
+        None => return,
+        Some(c) => c.inc(),
+    };
+}
+
+fn main() {
+    // Counter 구조체를 인수로 해 count 함수를 호출--- (*3)
+    let mut a = Counter::new();
+    count(Some(&mut a));
+    count(Some(&mut a));
+    // None 객체를 인수로 해 호출 --- (*4)
+    let a = None;
+    count(a);
+}
+```
+
+#### `ch4/iter_array.rs`
+
+```rust
+fn main() {
+    let array = [1, 3, 5, 7];
+    for a in array {
+        println!("{}", a);
+    }
+    println!("len={}", array.len());
+}
+```
+
+#### `ch4/iter_array_string_err.rs`
+
+```rust
+fn main() {
+    // 문자열로 이루어진 배열
+    let array = [
+        "Apple".to_string(),
+        "Banana".to_string(),
+        "Mango".to_string(),
+        "Tomato".to_string()
+    ];
+    // 배열을 반복해 화면에 출력
+    for a in array { // 여기서 소유권이 이동한다
+        println!("{}", a);
+    }
+    println!("len={}", array.len()); // ← 에러
+}
+```
+
+#### `ch4/iter_array_string_fix.rs`
+
+```rust
+fn main() {
+    // 문자열로 이루어진 배열
+    let array = [
+        "Apple".to_string(),
+        "Banana".to_string(),
+        "Mango".to_string(),
+        "Tomato".to_string()
+    ];
+    // 배열을 반복해 화면에 출력
+    for a in array.iter() { // ← 수정
+        println!("{}", a);
+    }
+    println!("len={}", array.len()); // ← OK
+}
+```
+
+#### `ch4/iter_fib.rs`
+
+- **주요 개요**: 피보나치 수열을 반환하는 반복자 --- (*1)
+- **구조체 정의**: `FibIterator` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new, next`
+- **핵심 패턴**: `Option` Null 안전성, 가변 참조(`&mut`) 대여
+
+```rust
+// 피보나치 수열을 반환하는 반복자 --- (*1)
+struct FibIterator {
+    a: usize,
+    b: usize,
+}
+impl FibIterator {
+    fn new() -> Self { FibIterator {a: 1, b: 1} }
+}
+// 반복자 구현 --- (*2)
+impl Iterator for FibIterator {
+    type Item = usize;
+    fn next(&mut self) -> Option<Self::Item> {
+        let tmp = self.a;
+        self.a = self.b;
+        self.b += tmp;
+        return Some(self.a);
+    }
+}
+
+fn main() {
+    // for를 이용해 결과를 10개 출력 --- (*3)
+    let fib_iter = FibIterator::new();
+    for (i, n) in fib_iter.enumerate() {
+        if i >= 10 { break; }
+        print!("{},", n);
+    }
+    println!("");
+    // take를 이용하는 경우 --- (*4)
+    let fib_iter = FibIterator::new();
+    fib_iter.take(10).for_each(|f| print!("{},", f));
+    print!("\n")
+}
+```
+
+#### `ch4/iter_prime.rs`
+
+- **주요 개요**: 소수를 반환하는 8비트 반복자
+- **구조체 정의**: `PrimeIterator` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new, is_prime, next`
+- **핵심 패턴**: `Option` Null 안전성, 가변 참조(`&mut`) 대여
+
+```rust
+// 소수를 반환하는 8비트 반복자
+struct PrimeIterator {
+    n: u8,
+}
+// 메서드 정의 --- (*1)
+impl PrimeIterator {
+    fn new() -> Self { PrimeIterator {n: 1} }
+    // self.n이 소수인지 확인
+    fn is_prime(&self) -> bool {
+        for i in 2..self.n {
+            if self.n % i == 0 { return false; }
+        }
+        return true;
+    }
+}
+// 반복자 구현 --- (*2)
+impl Iterator for PrimeIterator {
+    type Item = u8; // --- (*3)
+    // 다음 소수 값을 반환 --- (*4)
+    fn next(&mut self) -> Option<Self::Item> {
+        // 소수를 찾아 반환
+        loop {
+            self.n += 1;
+            // 8비트를 넘는 소수는 찾지 않음 --- (*5)
+            if std::u8::MAX == self.n {
+                return None
+            }
+            // self.n이 소수인지 확인 --- (*6)
+            if self.is_prime() { return Some(self.n); }
+        }
+    }
+}
+
+fn main() {
+    // 반복자 생성 --- (*7)
+    let prime_iter = PrimeIterator::new();
+    // for문으로 반복
+    for n in prime_iter {
+        print!("{},", n);
+    }
+}
+```
+
+#### `ch4/iter_range.rs`
+
+```rust
+fn main() {
+    // 1부터 7 사이의 홀수만을 출력
+    for i in 1..=7 {
+        if i % 2 == 1 {
+            println!("{}", i);
+        }
+    }
+}
+```
+
+#### `ch4/match_age.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    let age = 8;
+    let age_str = match age {
+        0 => "유아",
+        1..=10 => "어린이",
+        11..=18 => "청소년",
+        _ => "어른",
+    };
+    println!("{}살은 {} 요금입니다.", age, age_str);
+}
+```
+
+#### `ch4/match_bmi.rs`
+
+- **주요 개요**: BMI와 비만도를 출력하는 함수 --- (*1)
+- **주요 함수**: `print_bmi`
+- **핵심 패턴**: `match` 패턴 매칭, `Option` Null 안전성
+
+```rust
+// BMI와 비만도를 출력하는 함수 --- (*1)
+fn print_bmi(height: f32, weight: Option<f32>) {
+    // weight에 값이 있다면 BMI를 구해 Option 타입으로 반환 --- (*2)
+    let bmi:Option<f32> = match weight {
+        Some(w) => Some(w / (height / 100.0).powf(2.0)),
+        None => None,
+    };
+    // BMI 값에 따라 비만도 판단 --- (*3)
+    let msg = match bmi {
+        Some(n) if n < 18.5 => "저체중",
+        Some(n) if n < 23.0 => "정상",
+        Some(n) if n < 25.0 => "비만전단계",
+        Some(n) if n < 30.0 => "1단계 비만",
+        Some(n) if n < 35.0 => "2단계 비만",
+        Some(_) => "3단계 비만",
+        None => "계산 불가",
+    };
+    // 판단 결과 출력 --- (*4)
+    println!("BMI = {:.1}, 결과 = {}", bmi.unwrap(), msg);
+}
+// 몇 가지 입력 만들기 --- (*5)
+fn main() {
+    let height = 162.3;
+    print_bmi(height, Some(48.0));
+    print_bmi(height, Some(72.3));
+    print_bmi(height, None);
+}
+```
+
+#### `ch4/match_fizzbuzz.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    for i in 1..=100 {
+        // 값을 match로 분기. 튜플을 이용한다. --- (*1)
+        match (i % 3, i % 5) {
+            (0, 0) => println!("FizzBuzz"), // --- (*2)
+            (0, _) => println!("Fizz"), // --- (*3)
+            (_, 0) => println!("Buzz"),
+            _      => println!("{}", i),
+        }
+    }
+}
+```
+
+#### `ch4/match_fizzbuzz_if.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    for i in 1..=100 {
+        let msg = match i {
+            n if n % 15 == 0 => "FizzBuzz".to_string(),
+            n if n % 3 == 0 => "Fizz".to_string(),
+            n if n % 5 == 0 => "Buzz".to_string(),
+            _ => format!("{}", i),
+        };
+        println!("{}", msg);
+    }
+}
+```
+
+#### `ch4/match_num.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+fn main() {
+    let i = 2u8;
+    match i {
+        0 => println!("zero"),
+        1 => println!("one"),
+        2 => println!("two"),
+        _ => println!("..."),
+    }
+}
+```
+
+#### `ch4/method_bmi.rs`
+
+- **주요 개요**: 키와 몸무게 항목을 가지는 구조체 Body를 정의 --- (*1)
+- **구조체 정의**: `Body` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `calc_bmi, calc_per`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 키와 몸무게 항목을 가지는 구조체 Body를 정의 --- (*1)
+struct Body {
+    height: f64, // 키 cm
+    weight: f64, // 몸무게 kg
+}
+// Body 구조체의 메서드를 정의 --- (*2)
+impl Body {
+    // BMI를 계산하는 메서드 --- (*3)
+    fn calc_bmi(&self) -> f64 {
+        let h = self.height / 100.0;
+        // BMI를 계산해 값을 반환
+        self.weight / h.powf(2.0)
+    }
+    // 비만율을 계산하는 메서드 --- (*4)
+    fn calc_per(&self) -> f64 {
+        self.calc_bmi() / 22.0 * 100.0
+    }
+}
+
+// Body 구조체를 이용 --- (*5)
+fn main() {
+    let yang = Body {
+        height: 160.0,
+        weight: 70.0,
+    };
+    println!("BMI = {:.2}", yang.calc_bmi());
+    println!("비만율 = {:.1}%", yang.calc_per());
+}
+```
+
+#### `ch4/mod_path.rs`
+
+- **주요 함수**: `print, print, print`
+
+```rust
+mod aaa {
+    pub mod bbb {
+        pub mod ccc {
+            // 함수 정의 --- (*1)
+            pub fn print() {
+                println!("aaa::bbb::ccc::print");
+            }
+        }
+    }
+    pub mod ddd {
+        pub mod eee {
+            // 함수 정의 --- (*2)
+            pub fn print() {
+                println!("aaa::ddd:eee:print");
+            }
+        }
+        pub mod fff {
+            // 함수 정의 --- (*3)
+            pub fn print() {
+                // 상대 경로로 함수 호출
+                super::eee::print();
+                super::super::bbb::ccc::print();
+            }
+        }
+    }
+}
+
+fn main() {
+    // 경로를 지정해 함수 호출 --- (*4)
+    aaa::bbb::ccc::print();
+    aaa::ddd::eee::print();
+    // 최상위 경로부터 지정해 함수 호출 --- (*5)
+    crate::aaa::ddd::fff::print();
+}
+```
+
+#### `ch4/mod_random.rs`
+
+- **주요 개요**: random 모듈 선언 --- (*1)
+- **주요 함수**: `rand, rand`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// random 모듈 선언 --- (*1)
+mod random {
+    // linear 모듈 선언 --- (*2)
+    pub mod linear {
+        use std::num::Wrapping;
+        // 선형 합동법으로 난수 생성 --- (*3)
+        pub fn rand(seed: &mut u32) -> u32 {
+            let (a, c) = (134775813u32, 12345u32);
+            *seed = (Wrapping(*seed) * Wrapping(a) +
+                     Wrapping(c)).0;
+            *seed
+        }
+    }
+    // xorshift 모듈 선언 --- (*4)
+    pub mod xorshift {
+        // XorShift 로 난수 생성 --- (*5)
+        pub fn rand(seed: &mut u32) -> u32 {
+            let mut y = *seed;
+            y ^= y << 13;
+            y ^= y >> 17;
+            y ^= y << 5;
+            *seed = y;
+            y
+        }
+    }
+}
+
+// 모듈 이용 선언 --- (*6)
+use random::{linear, xorshift};
+fn main() {
+    // 각 알고리즘으로 10 개의 난수를 생성 --- (*7)
+    let mut seed1 = 12345u32;
+    let mut seed2 = 12345u32;
+    for i in 0..10 {
+        let r1 = linear::rand(&mut seed1) % 6 + 1;
+        let r2 = xorshift::rand(&mut seed2) % 6 + 1;
+        println!("L : {:2} 번째 = {}, {}", i+1, r1, r2);
+    }
+}
+```
+
+#### `ch4/mod_rel.rs`
+
+- **주요 함수**: `rand, rand`
+
+```rust
+mod random {
+    pub mod linear {
+        pub fn rand() -> u32 { // --- (*a)
+            1
+        }
+    }
+    pub mod xorshift {
+        pub fn rand() -> u32 { // --- (*b)
+            // (*a) 의 함수를 호출
+            super::linear::rand()
+        }
+    }
+}
+
+fn main() {
+    // (*b) 의 함수를 호출
+    println!("{}", random::xorshift::rand());
+}
+```
+
+#### `ch4/rpn.py`
+
+- **주요 개요**: 파이썬으로 RPN 계산기의 스택을 준비
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## 파이썬으로 RPN 계산기
+## 계산용 스택을 준비
+stack = []
+표준 입력에서 수식을 얻는다
+s = input('RPN: ')
+## 식을 공백으로 나누어 반복 계산
+tokens = s.split()
+for t in tokens:
+    t = t.strip()
+    try:
+# 숫자면 스택에 PUSH
+        stack.append(float(t))
+    except ValueError:
+# 연산자면 2회 POP해 계산 결과를 PUSH
+        b = stack.pop()
+        a = stack.pop()
+        if   t == "+":  stack.append(a + b)
+        elif t == "-":  stack.append(a - b)
+        elif t == "*":  stack.append(a * b)
+        elif t == "/":  stack.append(a / b)
+        else: raise Exception("정의되지 않은 연산자:" + t)
+## 계산 결과를 표시
+print(stack.pop())
+```
+
+#### `ch4/rpn.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭, 가변 참조(`&mut`) 대여
+
+```rust
+use std::io;
+fn main() {
+    // 계산용 스택 --- (*1)
+    let mut stack: Vec<f64> = vec![];
+    // 표준 입력으로부터 수식 얻기 --- (*2)
+    println!("RPN:");
+    let mut s = String::new();
+    io::stdin().read_line(&mut s).expect("입력 오류");
+    // 수식을 빈칸으로 분할해 배열로 만든 후 반복문을 통해 계산 --- (*3)
+    let tokens = s.split_whitespace();
+    for tok in tokens {
+        let t = tok.trim();
+        // 숫자 값이라면 스택에 PUSH --- (*4)
+        match t.parse::<f64>() {
+            Ok(v) => { stack.push(v); continue; },
+            Err(_) => 0.0,
+        };
+        // 연산자라면 2번 POP을 하고 2개의 값을 계산한 결과를 PUSH --- (*5)
+        let b = stack.pop().unwrap();
+        let a = stack.pop().unwrap();
+        match t {
+            "+" => stack.push(a + b),
+            "-" => stack.push(a - b),
+            "*" => stack.push(a * b),
+            "/" => stack.push(a / b),
+            _ => panic!("계산이 불가능한 연산자 : {}",t),
+        }
+    }
+    // 결과 표시 --- (*6)
+    println!("{}", stack.pop().unwrap());
+}
+```
+
+#### `ch4/struct_copy_err.rs`
+
+- **주요 개요**: [derive(Clone)]
+- **구조체 정의**: `Person` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new`
+- **핵심 패턴**: 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy)
+
+```rust
+#[derive(Clone)]
+struct Person {
+    name: String,
+    age: i32,
+}
+impl Person {
+    fn new(name: &str, age: i32) -> Self {
+        Self { name: name.to_string(), age }
+    }
+}
+
+fn main() {
+    // Alex 생성
+    let alex = Person::new("Alex", 18);
+    // Betty는 Alex를 복사해 이름만 변경하고자 함 --- (*1)
+    let mut betty = alex.clone();
+    betty.name = String::from("Betty");
+    // Alex와 Betty를 출력
+    println!("{},{}", alex.name, alex.age); // ← 에러 --- (*2)
+    println!("{},{}", betty.name, betty.age);
+}
+```
+
+#### `ch4/struct_copy_fix.rs`
+
+- **구조체 정의**: `Person` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+struct Person {
+    name: String,
+    age: i32,
+}
+impl Person {
+    fn new(name: &str, age: i32) -> Self {
+        Self { name: name.to_string(), age }
+    }
+}
+
+fn main() {
+    // Alex 생성
+    let alex = Person::new("Alex", 18);
+    // betty는alex를 복제해 이름만 변경
+    let betty = Person {
+        name: String::from("Betty"),
+        ..alex // 갱신 방법 --- (*1)
+    };
+    // alex와 betty를 출력
+    println!("{},{}", alex.name, alex.age);
+    println!("{},{}", betty.name, betty.age);
+}
+```
+
+#### `ch4/struct_generics.rs`
+
+- **주요 개요**: [derive(Debug)]
+- **구조체 정의**: `Point` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+#[derive(Debug)]
+struct Point<T> {
+    x: T,
+    y: T,
+}
+
+fn main() {
+    let pt_i = Point { x: 20, y: 50 };
+    let pt_f = Point { x: 20.5, y: 15.3 };
+    println!("{:?}", pt_i);
+    println!("{:?}", pt_f);
+}
+```
+
+#### `ch4/struct_method_generics.rs`
+
+- **주요 개요**: 구조체 Point 정의 --- (*1) [derive(Debug)]
+- **구조체 정의**: `Point` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new, add`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 가변 참조(`&mut`) 대여
+
+```rust
+// 구조체 Point 정의 --- (*1)
+#[derive(Debug)]
+struct Point<T> {
+    x: T,
+    y: T,
+}
+
+// 메서드 정의 --- (*2)
+impl<T> Point<T> where T: std::ops::AddAssign {
+    // 생성자 --- (*3)
+    fn new(x: T, y: T) -> Self {
+        Self { x, y }
+    }
+    // 값 더하기 --- (*4)
+    fn add(&mut self, pt: Point<T>) {
+        self.x += pt.x;
+        self.y += pt.y;
+    }
+}
+fn main() {
+    // Point 객체 생성
+    let mut pt = Point::new(10, 10);
+    println!("{:?}", pt);
+    // 좌표 값 더하기
+    pt.add(Point{ x:20, y:30 });
+    println!("{:?}", pt);
+}
+```
+
+#### `ch4/struct_new.rs`
+
+- **주요 개요**: 구조체 Person을 정의
+- **구조체 정의**: `Person` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new`
+
+```rust
+// 구조체 Person을 정의
+struct Person {
+    name: String,
+    age: i32,
+}
+// Person의 메서드를 정의
+impl Person {
+    // Person을 생성하는 함수를 정의 --- (*1)
+    fn new(name: String, age: i32) -> Self {
+        Person { name, age }
+    }
+}
+
+fn main() {
+    // 연관 함수 new를 이용해 객체 생성
+    let yang = Person::new("양현".to_string(), 18);
+    // 객체 출력
+    println!("{}씨는 마음만은 {}살", yang.name, yang.age);
+}
+```
+
+#### `ch4/trait_treasurebox.rs`
+
+- **주요 개요**: 보물 상자의 동작을 정의하는 트레잇 --- (*1)
+- **구조체 정의**: `JewelryBox, TrapBox` - 사용자 정의 데이터 타입을 구조화한다.
+- **트레잇 정의**: `TreasureBox` - 공통 인터페이스 및 행위(behavior)를 규정한다.
+- **주요 함수**: `open, open, check, open, check, open_box`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 보물 상자의 동작을 정의하는 트레잇 --- (*1)
+trait TreasureBox {
+    fn open(&self, key_no: i32) -> bool;
+    fn check(&self);
+}
+
+// 보석이 든 상자의 구조체를 정의 --- (*2)
+struct JewelryBox {
+    price: i32,  // 몇 골드가 있는가
+    key_no: i32, // 몇 번째 열쇠가 있어야 열리는가
+}
+impl TreasureBox for JewelryBox {
+    fn open(&self, key_no: i32) -> bool {
+        // 지정한 열쇠로만 상자가 열림
+        self.key_no == key_no
+    }
+    fn check(&self) {
+        println!("보석 상자였다. {} 골드 입수.", self.price);
+    }
+}
+
+// 함정 상자의 구조체를 정의 --- (*3)
+struct TrapBox {
+    damage: i32,
+}
+impl TreasureBox for TrapBox {
+    fn open(&self, _key: i32) -> bool {
+        return true; // 어떤 키를 가지고 있어도 열림
+    }
+    fn check(&self) {
+        println!("함정이었다. HP가 {} 감소했다.", self.damage);
+    }
+}
+
+// 모험가가 상자를 여는 동작 --- (*4)
+fn open_box(tbox: &impl TreasureBox, key_no: i32) {
+    if !tbox.open(key_no) {
+        println!("열쇠가 맞지 않아 상자가 열리지 않는다.");
+        return;
+    }
+    tbox.check();
+}
+
+fn main() {
+    // 다양한 상자를 준비 --- (*5)
+    let box1 = JewelryBox {
+        price: 30,
+        key_no: 1,
+    };
+    let box2 = TrapBox { damage: 3 };
+    let box3 = JewelryBox {
+        price: 20,
+        key_no: 2,
+    };
+    // 모험가가 가진 열쇠로 상자를 연다 --- (*6)
+    let my_key = 2;
+    open_box(&box1, my_key);
+    open_box(&box2, my_key);
+    open_box(&box3, my_key);
+}
+```
+
+#### `ch4/trait_treasurebox_def.rs`
+
+- **주요 개요**: 보물 상자의 동작을 정의하는 트레잇 --- (*1)
+- **구조체 정의**: `JewelryBox, EmptyBox` - 사용자 정의 데이터 타입을 구조화한다.
+- **트레잇 정의**: `TreasureBox` - 공통 인터페이스 및 행위(behavior)를 규정한다.
+- **주요 함수**: `open, check, get_key_no, check, get_key_no, check, get_key_no, open_box`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 보물 상자의 동작을 정의하는 트레잇 --- (*1)
+trait TreasureBox {
+    // 기본 메서드 --- (*2)
+    fn open(&self, key_no: i32) -> bool {
+        // 열쇠 번호가 맞으면 열림
+        self.get_key_no() == key_no
+    }
+    fn check(&self);
+    fn get_key_no(&self) -> i32;
+}
+
+// 보석이 든 상자 정의 --- (*3)
+struct JewelryBox {
+    price: i32,
+    key_no: i32,
+}
+impl TreasureBox for JewelryBox {
+    fn check(&self) {
+        println!("보석 상자였다. {} 골드 입수.", self.price);
+    }
+    fn get_key_no(&self) -> i32 {
+        self.key_no
+    }
+}
+
+// 빈 상자 --- (*4)
+struct EmptyBox {
+    key_no: i32,
+}
+impl TreasureBox for EmptyBox {
+    fn check(&self) {
+        println!("상자는 비어있다.");
+    }
+    fn get_key_no(&self) -> i32 {
+        self.key_no
+    }
+}
+
+// 모험가가 상자를 여는 동작 --- (*5)
+fn open_box(tbox: &impl TreasureBox, key_no: i32) {
+    if !tbox.open(key_no) {
+        println!("열쇠가 맞지 않아 상자가 열리지 않는다.");
+        return;
+    }
+    tbox.check();
+}
+
+fn main() {
+    // 상자 생성 --- (*6)
+    let box1 = JewelryBox {
+        price: 30,
+        key_no: 1,
+    };
+    let box2 = EmptyBox { key_no: 1 };
+    let box3 = JewelryBox {
+        price: 50,
+        key_no: 2,
+    };
+    // 상자 열기 --- (*7)
+    open_box(&box1, 1);
+    open_box(&box2, 1);
+    open_box(&box3, 1);
+}
+```
+
+#### `ch4/vec_i32_char.rs`
+
+```rust
+fn main() {
+    // i32 타입 Vec을 사용
+    let mut v1: Vec<i32> = Vec::<i32>::new();
+    v1.push(10); // 요소를 v1에 추가 --- (*1a)
+    v1.push(20);
+    v1.push(30);
+    v1.pop(); // 마지막 요소를 꺼내기 --- (*1b)
+    // v1 변수의 요소를 하나씩 출력 --- (*1c)
+    for i in v1.iter() {
+        println!("{}", i);
+    }
+
+    // char 타입 Vec을 사용
+    let mut v2: Vec<char> = Vec::<char>::new();
+    v2.push('a'); // 요소를 v2에 추가 -- (*2a)
+    v2.push('b');
+    v2.push('c');
+    v2.pop(); // 마지막 요소를 꺼내기 --- (*2b)
+    // v2 변수의 요소를 하나씩 출력 --- (*2c)
+    for i in v2.iter() {
+        println!("{}", i);
+    }
+}
+```
+
+#### `ch4/wallet.rs`
+
+- **주요 개요**: 화폐 종류를 나타내기 위한 열거형 --- (*1)
+- **열거형 정의**: `Currency` - 다양한 상태 및 변형(variants)을 안전하게 모델링한다.
+- **주요 함수**: `calc_price`
+- **핵심 패턴**: `match` 패턴 매칭, 불변 참조(`&`) 대여
+
+```rust
+// 화폐 종류를 나타내기 위한 열거형 --- (*1)
+enum Currency {
+    Currency100(isize),
+    Currency500(isize),
+    Currency1000(isize),
+    Currency5000(isize),
+    Currency10000(isize),
+    Currency50000(isize),
+}
+impl Currency {
+    // 화폐 종류로 실제 금액 계산 --- (*2)
+    fn calc_price(&self) -> isize {
+        match *self {
+            Currency::Currency100(v) => v * 100,
+            Currency::Currency500(v) => v * 500,
+            Currency::Currency1000(v) => v * 1000,
+            Currency::Currency5000(v) => v * 5000,
+            Currency::Currency10000(v) => v * 10000,
+            Currency::Currency50000(v) => v * 50000,
+        }
+    }
+}
+
+fn main() {
+    // 지갑 안에 있는 동전 종류와 갯수 지정 --- (*3)
+    let wallet: Vec<Currency> = vec![
+        Currency::Currency100(3),
+        Currency::Currency500(2),
+        Currency::Currency1000(6),
+        Currency::Currency5000(1),
+        Currency::Currency10000(8),
+        Currency::Currency50000(3),
+    ];
+    // 전체 금액을 계산해서 출력 --- (*4)
+    let total = wallet.iter()
+        .fold(0, |sum, v| sum + v.calc_price());
+    println!("지갑 안의 금액은 {} 원입니다", total);
+}
+```
+
+#### `ch4/x2_generics.rs`
+
+- **주요 개요**: 인수 값을 2배로 만드는 제네릭
+
+```rust
+// 인수 값을 2배로 만드는 제네릭
+fn x2 <T: std::ops::Add<Output=T> + Copy> (n: T) -> T {
+    n + n
+}
+fn main() {
+    println!("{}", x2(3));
+    println!("{}", x2(3.0f64));
+    println!("{}", x2::<u64>(3));
+}
+```
+
+#### `ch4/rand/Cargo.toml`
+
+```toml
+[package]
+name = "rand"
+version = "0.1.0"
+edition = "2021"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch4/rand/src/main.rs`
+
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+mod random;
+
+use crate::random::{linear, xorshift};
+fn main() {
+    let mut seed = 1u32;
+    let r1 = linear::rand(&mut seed);
+    let r2 = xorshift::rand(&mut seed);
+    println!("{}, {}", r1, r2);
+}
+```
+
+#### `ch4/rand/src/random/linear.rs`
+
+- **주요 함수**: `rand`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use std::num::Wrapping;
+
+// 선형 합동법으로 의사 난수 생성
+pub fn rand(seed: &mut u32) -> u32 {
+    let (a, c) = (134775813u32, 12345u32);
+    *seed = (Wrapping(*seed) * Wrapping(a) + Wrapping(c)).0;
+    *seed
+}
+```
+
+#### `ch4/rand/src/random/mod.rs`
+
+```rust
+pub mod linear;
+pub mod xorshift;
+```
+
+#### `ch4/rand/src/random/xorshift.rs`
+
+- **주요 개요**: XorShift로 의사 난수 생성
+- **주요 함수**: `rand`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+// XorShift로 의사 난수 생성
+pub fn rand(seed: &mut u32) -> u32 {
+    let mut y = *seed;
+    y ^= y << 13;
+    y ^= y >> 17;
+    y ^= y << 5;
+    *seed = y;
+    y
+}
+```
+
+#### `ch4/rpn_calc/Cargo.toml`
+
+```toml
+[package]
+name = "wikibooks_rpn_calc_test_ver"
+version = "0.1.1"
+authors = ["GuessWho"]
+description = "RPN(Reverse Polish Notatio) library"
+license = "MIT"
+edition = "2021"
+include = ["src/", "README.md"]
+homepage = ""
+
+[package.metadata.docs.rs]
+rustdoc-args = ["--cfg", "doc_cfg"]s
+```
+
+#### `ch4/rpn_calc/src/lib.rs`
+
+- **주요 개요**: 설명 작성 --- (*1) # RPN Calc Reverse Polish notation (RPN) Calc. # Example  let src = String::from(" 2 + 3 * "); let a = rpn_calc::eval(src).unwrap(); println!("{}", a); // →9
+- **주요 함수**: `eval, it_works`
+- **핵심 패턴**: `match` 패턴 매칭, `Result`/`?` 에러 전파
+
+```rust
+// 설명 작성 --- (*1)
+//! # RPN Calc
+//! Reverse Polish notation (RPN) Calc.
+//! # Example
+//! ```
+//! let src = String::from("1 2 + 3 * ");
+//! let a = rpn_calc::eval(src).unwrap();
+//! println!("{}", a); // →9
+//! ```
+
+pub fn eval(src: String) -> Result<f64, String> {
+    // 인수를 공백으로 구분
+    let tokens = src.split_whitespace();
+    let mut stack:Vec<f64> = vec![];
+    // 반복문으로 요소를 계산 --- (*2)
+    for tok in tokens {
+        let t = tok.trim();
+        if t == "" { continue; }
+        // 숫자 값이라면 스택에 PUSH
+        match t.parse::<f64>() {
+            Ok(v) => { stack.push(v); continue; },
+            Err(_) => 0.0,
+        };
+        // 연산자라면 2번 POP 한 뒤 계산 결과를 PUSH
+        let b = stack.pop().unwrap_or(0.0);
+        let a = stack.pop().unwrap_or(0.0);
+        match t {
+            "+" => stack.push(a + b),
+            "-" => stack.push(a - b),
+            "*" => stack.push(a * b),
+            "/" => stack.push(a / b),
+            "%" => stack.push(a % b),
+            _ => return Err(format!("invalid operator: {}", t)),
+        }
+    }
+    // 결과 반환 --- (*3)
+    if stack.len() == 0 { return Err(format!("no result")); }
+    if stack.len() > 1 {
+        return Err(format!("too many value in stack"));
+    }
+    Ok(stack.pop().unwrap_or(0.0))
+}
+
+// 테스트 --- (*4)
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn it_works() {
+        assert_eq!(eval("1 3 +".to_string()), Ok(4.0));
+        assert_eq!(eval("2 3 *".to_string()), Ok(6.0));
+        assert_eq!(eval("6 3 /".to_string()), Ok(2.0));
+        assert_eq!(eval("6 3 - 1 -".to_string()), Ok(2.0));
+    }
+}
+```
+
+#### `ch4/rpn_test/Cargo.toml`
+
+```toml
+[package]
+name = "rpn_test"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+wikibooks_rpn_calc_test_ver = "0.1.1"
+```
+
+#### `ch4/rpn_test/src/main.rs`
+
+```rust
+use wikibooks_rpn_calc_test_ver as rpn_calc;
+
+fn main() {
+    let src = "2 3 4 * +".to_string();
+    let ans = rpn_calc::eval(src).unwrap();
+    println!("{}", ans);
+}
+```
+
+### 정리
+
+- 제네릭은 타입을 매개변수로 만들어 중복을 없앤다.
+- 트레잇은 공통 동작을 정의하고, 구현은 각 타입이 맡는다.
+- `Iterator`는 `next()` 하나만 구현하면 수십 개의 어댑터를 공짜로 얻는다.
+- 모듈 경로는 `crate::`, `super::`, `self::`로 명시한다.
+
+> **다음 장** — 다음 장에서는 이미지·오디오·네트워크 예제로 응용 범위를 넓힌다.
+
+## Chapter 15. 응용 — 멀티미디어, 오디오 합성, 네트워크
+
+이 장에서 배우는 것
+
+- 스레드와 채널로 계산 작업 나누기
+- TCP 소켓으로 다중 사용자 채팅 구현하기
+- `image` 크레이트로 픽셀 단위 이미지 처리하기
+- 사인파 합성과 WAV 파일 출력, 간단한 MML 파서
+- Actix-web으로 폼 입력 처리하기
+
+왜 이 장을 읽는가
+
+이 장은 러스트가 "시스템 프로그래밍 언어"라는 말을 실제로 증명하는 예제들로 구성된다. 이미지의 픽셀을 직접 만지고, 소리의 파형을 계산해 WAV로 저장하고, 소켓으로 여러 클라이언트를 동시에 상대한다. 파이썬에서는 NumPy나 Pillow가 대신해 주던 일을, 여기서는 크레이트의 API를 통해 비교적 직접적으로 다룬다.
+
+오디오 예제는 파형의 종류를 하나씩 구현한다. 사인파, 사각파, 톱니파, 삼각파, 펄스파, 노이즈. 각 프로그램은 샘플 배열을 만들고 WAV 헤더를 붙여 파일로 쓴다. `mml` 예제는 여기서 한 걸음 더 나아가 음표기법을 파싱해 연주 데이터로 바꾼다. 파서와 신시사이저가 분리되어 있다는 점에 주목하자.
+
+이미지 예제는 체커보드 생성, 필터 적용, 썸네일 만들기로 이어진다. 픽셀 배열을 순회하며 값을 바꾸는 일은 단순하지만, 이미지가 커지면 시간이 걸린다. 앞 장에서 배운 병렬 처리가 왜 필요한지 자연스럽게 연결된다.
+
+네트워크 예제는 TCP 서버와 클라이언트 한 쌍이다. 서버는 클라이언트마다 스레드를 만들고, 수신한 메시지를 다른 클라이언트에게 중계한다. 공유 상태를 `Arc<Mutex<...>>`로 감싸는 패턴이 여기서 다시 등장한다. 마지막의 웹 예제들은 8장의 Actix-web을 더 작은 규모로 반복한다.
+
+### 예제 코드
+
+#### `ch5/calc_multi.rs`
+
+- **주요 함수**: `fib, show_time`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`), MPSC 채널 기반의 스레드 간 안전한 메시지 전달
+
+```rust
+use std::sync::mpsc;
+use std::thread;
+use std::time::{Instant, Duration};
+
+fn main() {
+    // 구하려는 피보나치 수 목록
+    let request_nums = [43, 42, 20, 39, 37, 35, 30];
+    let start_time = Instant::now();
+    // 스레드간 통신 채널 생성 --- (*1)
+    let (tx, rx) = mpsc::channel::<(i64,i64)>();
+    // 연속해서 스레드를 생성해 계산 수행 --- (*2)
+    for num in request_nums {
+        let sender = tx.clone();
+        thread::spawn(move || {
+            let answer = fib(num);
+            sender.send((num, answer)).unwrap();
+        });
+    }
+    // 생성한 스레드의 수 구하기 --- (*3)
+    let mut job = request_nums.len();
+
+    // 계산 결과 얻기 --- (*4)
+    loop {
+        if let Ok((arg, answer)) = rx.recv() {
+            job -= 1;
+            println!("[결과] fib({} 번째 수) = {} (남은 계산={})",
+                arg, answer, job);
+            if job <= 0 {
+                show_time(start_time);
+                break;
+            }
+        }
+        thread::sleep(Duration::from_millis(300));
+    }
+}
+// 피보나치 수를 구하는 재귀함수
+fn fib(n: i64) -> i64 {
+    if n == 1 { return 0; }
+    if n == 2 { return 1; }
+    return fib(n-2) + fib(n-1);
+}
+fn show_time(start_time: Instant) {
+    let elapsed = start_time.elapsed();
+    println!("실행 시간 : {:?}", elapsed);
+}
+```
+
+#### `ch5/calc_single.rs`
+
+- **주요 함수**: `fib, show_time`
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+use std::time::Instant;
+fn main() {
+    // 구하려는 피보나치 수 목록
+    let request_nums = [43, 42, 20, 39, 37, 35, 30];
+    let start_time = Instant::now();
+    // 순차적으로 계산
+    for num in request_nums {
+        let answer = fib(num);
+        println!("[결과] fib({} 번째 수) = {}", num, answer);
+    }
+    show_time(start_time);
+}
+// 피보나치 수를 구하는 재귀함수
+fn fib(n: i64) -> i64 {
+    if n == 1 { return 0; }
+    if n == 2 { return 1; }
+    return fib(n - 2) + fib(n - 1);
+}
+fn show_time(start_time: Instant) {
+    let elapsed = start_time.elapsed();
+    println!("실행 시간 : {:?}", elapsed);
+}
+```
+
+#### `ch5/chat_client.rs`
+
+- **주요 함수**: `start_thread, input`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`)
+
+```rust
+use std::io::{stdin, Write, BufRead, BufReader};
+use std::net::TcpStream;
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+    // 접속할 서버의 주소와 포트 지정 --- (*1)
+    let server_addr = "127.0.0.1:8888";
+    // 서버에 접속 --- (*2)
+    let mut socket = TcpStream::connect(server_addr)
+        .expect("서버에 접속할 수 없습니다.");
+    socket.set_nonblocking(true).expect("알 수 없는 에러");
+    println!("{}에 접속했습니다.", server_addr);
+    // 수신용 스레드 시작 --- (*3)
+    start_thread(socket.try_clone().unwrap());
+
+    // 표준 입력으로 사용자 이름 설정 --- (*4)
+    let user = input("이름을 입력하세요.");
+    println!("{}님 메시지를 입력해주세요", user);
+    loop {
+        // 표준 입력으로 입력받은 메시지를 서버로 전달 --- (*5)
+        let msg = input("");
+        let msg = format!("{}> {}\n", user, msg);
+        let buf = msg.as_bytes();
+        socket.write_all(buf).unwrap();
+    }
+}
+// 스레드를 시작해 서버로부터 메시지를 수신 --- (*6)
+fn start_thread(socket: TcpStream) {
+    let mut reader = BufReader::new(socket);
+    thread::spawn(move || loop {
+        // 서버로부터 메시지를 수신
+        let mut buf = String::new();
+        if let Ok(n) = reader.read_line(&mut buf) {
+            if n > 0 { // 수신한 내용을 화면에 표시
+                println!("[받은 메시지] {}", buf.trim());
+            }
+        }
+        thread::sleep(Duration::from_millis(100));
+    });
+}
+// 표준 입력으로부터 문자열 얻기
+fn input(msg: &str) -> String {
+    if msg != "" { println!("{}", msg); }
+    let mut buf = String::new();
+    stdin().read_line(&mut buf).expect("입력 에러");
+    String::from(buf.trim())
+}
+```
+
+#### `ch5/chat_server.rs`
+
+- **주요 함수**: `start_thread, send_all`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`), MPSC 채널 기반의 스레드 간 안전한 메시지 전달
+
+```rust
+use std::io::{BufRead, BufReader, Write};
+use std::net::{TcpListener, TcpStream};
+use std::sync::mpsc;
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+    // 서버 주소와 포트 번호 지정 --- (*1)
+    let server_addr = "127.0.0.1:8888";
+    // 스레드간 통신 준비 --- (*2)
+    let (tx, rx) = mpsc::channel::<String>();
+    // 클라이언트 목록 저장용 변수 선언 --- (*3)
+    let mut clients: Vec<TcpStream> = Vec::new();
+
+    // 서버 시작 --- (*4)
+    let server = TcpListener::bind(server_addr).expect("서버 실행 실패");
+    server.set_nonblocking(true).expect("알 수 없는 에러");
+    println!("{}에서 서버가 실행 중입니다.", server_addr);
+
+    // 메인 스레드 loop 문 --- (*5)
+    loop {
+        // 클라이언트 접속 처리 --- (*6)
+        if let Ok((client, addr)) = server.accept() {
+            println!("클라이언트 접속: {}", addr);
+            clients.push(client.try_clone().unwrap());
+            start_thread(client, tx.clone());
+        }
+        // 스레드간 통신 대기 --- (*7)
+        if let Ok(msg) = rx.try_recv() {
+            println!("전원에게 보내기 : {}", msg.trim());
+            clients = send_all(clients, &msg);
+        }
+        thread::sleep(Duration::from_millis(100));
+    }
+}
+// 클라이언트가 보내는 메시지 수신 스레드 --- (*8)
+fn start_thread(client: TcpStream, tx: mpsc::Sender<String>) {
+    let mut reader = BufReader::new(client);
+    thread::spawn(move || loop {
+        // 메시지 수신 대기 -- (*9)
+        let mut msg = String::new();
+        if let Ok(n) = reader.read_line(&mut msg) {
+            // 수신한 메시지를 메인 스레드로 전달 --- (*10)
+            if n > 0 {
+                tx.send(msg).unwrap();
+            }
+        }
+        thread::sleep(Duration::from_millis(100));
+    });
+}
+// 모든 클라이언트에게 메시지 전송 --- (*11)
+fn send_all(clients: Vec<TcpStream>, s: &str) -> Vec<TcpStream> {
+    let mut collector = vec![];
+    for mut socket in clients.into_iter() {
+        // 문자열을 바이트열로 변환해 전송 --- (*12)
+        let bytes = String::from(s).into_bytes();
+        if let Err(e) = socket.write_all(&bytes) {
+            println!("전송 에러 : {}", e);
+            continue;
+        }
+        collector.push(socket); // 소유권 회수
+    }
+    collector // 소유권 반환
+}
+```
+
+#### `ch5/for_each.rs`
+
+```rust
+fn main() {
+    let notes = [60,64,67,64, 60,64,67,72];
+    for no in notes {
+        // 노트를 하나씩 출력
+        println!("{}", no);
+    }
+}
+```
+
+#### `ch5/mpsctest.rs`
+
+- **주요 함수**: `sleep_sender`
+- **핵심 패턴**: 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy), 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`), MPSC 채널 기반의 스레드 간 안전한 메시지 전달
+
+```rust
+use std::sync::mpsc;
+use std::thread;
+use std::time::Duration;
+
+// 1초마다 메시지를 보내는 함수 --- (*1)
+fn sleep_sender(name: &str, sender: mpsc::Sender<String>) {
+    let whales = ["큰고래", "혹등고래", "향유고래", "남방큰돌고래", "북극고래"];
+    for whale in whales {
+        let msg = format!("{}: {}", name, whale);
+        sender.send(msg).unwrap(); // 송신
+        thread::sleep(Duration::from_millis(1000));
+    }
+    sender.send("quit".to_string()).unwrap();
+}
+
+fn main() {
+    // 스레드간 통신용 채널 --- (*2)
+    let (tx, rx) = mpsc::channel::<String>();
+
+    // 스레드 1 생성 --- (*3)
+    let sender = tx.clone();
+    thread::spawn(|| {
+        sleep_sender("우영우", sender)
+    });
+    // 스레드 2 생성
+    let sender = tx.clone();
+    thread::spawn(|| {
+        sleep_sender("이준호", sender)
+    });
+    // 스레드로부터 메시지를 반복해서 받음 --- (*4)
+    loop {
+        let buf = rx.recv().unwrap();
+        println!("[수신] {}", buf);
+        if buf == "quit" { break; }
+    }
+}
+```
+
+#### `ch5/plot.py`
+
+- **주요 개요**: !/usr/bin/env python
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+#!/usr/bin/env python3
+import numpy as np, sys
+from matplotlib import pyplot as plt
+if len(sys.argv) < 2: quit()
+## read file
+x, y = ([], [])
+lines = open(sys.argv[1], "r").read().split("\n")
+for i, v in enumerate(lines):
+    if v != '':
+        y.append(float(v))
+        x.append(i)
+    if i > 1500: break
+plt.plot(x, y)
+plt.show()
+```
+
+#### `ch5/threadtest.rs`
+
+- **주요 함수**: `sleep_print`
+- **핵심 패턴**: 불변 참조(`&`) 대여, 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`)
+
+```rust
+use std::{thread, time};
+
+// 3초간 1초에 한 번 메시지를 표시하는 함수 --- (*1)
+fn sleep_print(word: &str) {
+    for i in 1..=3 {
+        println!("{}: i={}", word, i);
+        thread::sleep(time::Duration::from_millis(1000));
+    }
+}
+
+fn main() {
+    // 스레드를 이용하지 않는 경우 --- (*2)
+    println!("--- 스레드 없음 ---");
+    sleep_print("스레드 없음");
+
+    // 스레드를 이용하는 경우 --- (*3)
+    println!("--- 스레드 이용 ---");
+    // 스레드 1
+    thread::spawn(|| {
+        sleep_print("토마토")
+    });
+    // 스레드 2
+    thread::spawn(|| {
+        sleep_print("스위스")
+    });
+    // 스레드 3
+    thread::spawn(|| {
+        sleep_print("별똥별")
+    });
+    // 메인 스레드
+    sleep_print("기러기");
+}
+```
+
+#### `ch5/fm_synth/Cargo.toml`
+
+```toml
+[package]
+name = "fm_synth"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/fm_synth/check.sh`
+
+- **주요 개요**: !/bin/sh
+- **쉘 스크립트**: 빌드 및 테스트 자동화 스크립트
+
+```bash
+#!/bin/sh
+rm -f wave.txt
+cargo run > wave.txt
+../plot.py wave.txt
+```
+
+#### `ch5/fm_synth/src/fm.rs`
+
+- **구조체 정의**: `Note` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `make_fm, calc_len, noteno_to_hz`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use std::f32::consts::PI;
+pub const SAMPLE_RATE: f32 = 44100.0;
+// 노트 구조체 정의 --- (*1)
+pub struct Note {
+    pub no: i32, // 노트 번호
+    pub len: isize, // 음 길이
+    pub gain: f32, // 음량
+    pub params: (f32, f32), // 음색 매개변수
+}
+// FM 방식 파형 생성 --- (*2)
+pub fn make_fm(track: &mut Vec<f32>, note: Note) {
+    let tone = noteno_to_hz(note.no); // 주파수
+    let a = 2.0 * PI * tone / SAMPLE_RATE;
+    let len = note.len as usize;
+    let mut wav:Vec<f32> = vec![0.0; len];
+    // 사인파 생성 --- (*3)
+    for i in 0..(note.len as usize) {
+        let t = i as f32;
+        let sin1 = note.params.0 * (a * t).sin();
+        let sin2 = note.params.1 * (a * t + sin1).sin();
+        let sin3 = (a * t + sin2).sin();
+        wav[i] = sin3;
+    }
+    // 음량 조절(ADSR) --- (*4)
+    let a = 3; // Attack(상숭)
+    let d = a + 200; // Decay(감소)
+    let s = 0.90; // Sustain(감소 후 유지)
+    let r = (len as f32 * 0.4) as usize; // Release(여운)
+    let w:Vec<f32> = wav.into_iter().enumerate().map(|(i, v)| {
+        let v = (v * note.gain) as f32;
+        if i < a { return i as f32 / a as f32 * v; }
+        let v2 = v * s;
+        if i < d {
+            let dec = (1.0 - (i as f32 / d as f32)) *
+                (1.0 - s) * v.abs();
+            return if v2 > 0.0 { v + dec } else { v - dec }
+        }
+        else if i > (len - r) {
+            let i2 = i - (len - r);
+            return (1.0 - i2 as f32 / r as f32) * v2
+        }
+        v2
+    }).collect();
+    track.extend(w);
+}
+pub fn calc_len(bpm: usize, n: usize) -> isize {
+    ((4.0 / n as f32) *
+     (60.0 / bpm as f32) * SAMPLE_RATE) as isize
+}
+fn noteno_to_hz(no: i32) -> f32 {
+     440.0 * 2.0f32.powf((no-69) as f32 / 12.0)
+}
+```
+
+#### `ch5/fm_synth/src/main.rs`
+
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+mod fm;
+use hound;
+fn main() {
+    // WavWriter 생성
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: fm::SAMPLE_RATE as u32,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
+    let mut fw = hound::WavWriter::create(
+        "fm.wav", spec).unwrap();
+    // 파형을 track에 추가 --- (*1)
+    let mut track: Vec<f32> = vec![];
+    let bpm = 120;
+    let len = fm::calc_len(bpm, 4);
+    // 음색 매개변수를 변경하며 멜로디 생성 --- (*2)
+    let params = [(4.5,2.0),(7.0,3.0),(3.0,2.0),(11.0,4.0)];
+    for p in params {
+        for note_no in [60,64,67,64, 60,64,67,72] {
+            fm::make_fm(&mut track, fm::Note {
+                no: note_no, len, gain: 0.5, params: p
+            });
+        }
+
+    }
+    // 파일로 저장
+    for v in track.into_iter() {
+        fw.write_sample(v).unwrap();
+        println!("{}", v);
+    }
+}
+```
+
+#### `ch5/image_checkerboard/Cargo.toml`
+
+```toml
+[package]
+name = "image_checkerboard"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+image = "0.23.14"
+```
+
+#### `ch5/image_checkerboard/src/main.rs`
+
+- **핵심 패턴**: `match` 패턴 매칭
+
+```rust
+use image::{Rgb, ImageBuffer};
+fn main() {
+    // RGB 코드로 흰색 지정 --- (*1)
+    let white = Rgb::<u8>([255, 255, 255]);
+    // RGB 코드로 붉은 색을 지정
+    let red = Rgb::<u8>([255, 90, 90]);
+    // 1칸의 크기(픽셀)
+    let w = 64;
+    // 체크무늬를 그리는 클로저 --- (*2)
+    let draw = |x, y| {
+        let (xi, yi) = (x / w, y / w);
+        match (xi % 2, yi % 2) {
+            (0, 0) => white,
+            (1, 0) => red,
+            (0, 1) => red,
+            (1, 1) => white,
+            (_, _) => panic!("error"),
+        }
+    };
+    // 클로저를 지정해 ImageBuffer를 생성 --- (*3)
+    let img = ImageBuffer::from_fn(512, 512, draw);
+    // 파일 저장 --- (*4)
+    img.save("checkerboard.png").unwrap();
+}
+```
+
+#### `ch5/image_filter/Cargo.toml`
+
+```toml
+[package]
+name = "image_filter"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+image = "0.23.14"
+```
+
+#### `ch5/image_filter/src/main.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy)
+
+```rust
+use image::{GenericImage, GenericImageView, Rgba};
+fn main() {
+    // 명령줄 인수 얻기
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() < 2 {
+        println!("[USAGE] image_filter imagefile");
+        return;
+    }
+    // 입력 파일과 출력 파일을 지정 --- (*1)
+    let infile = args[1].clone();
+    let file_name: Vec<&str> = infile.split(".").collect();
+    let outfile = format!("{}-out.jpg", file_name[0]);
+    println!("infile={}", infile);
+    println!("outfile={}", outfile);
+    // 이미지 파일 읽기 --- (*2)
+    let mut img = image::open(infile).expect("파일을 읽어올 수 없습니다");
+    // 이미지의 가로와 세로 크기 얻기 --- (*3)
+    let (w, h) = img.dimensions();
+    // 행과 열을 반복 --- (*4)
+    for y in 0..h {
+        for x in 0..w {
+            // 픽셀 데이터 얻기 --- (*5)
+            let c: Rgba<u8> = img.get_pixel(x, y);
+            // 색상 반전 처리 --- (*6)
+            let c = Rgba([
+                255 - c[0], // 적
+                255 - c[1], // 녹
+                255 - c[2], // 청
+                c[3],       // 투명도
+            ]);
+            // 픽셀 설정 --- (*7)
+            img.put_pixel(x, y, c);
+        }
+    }
+    // 이미지 저장 --- (*8)
+    img.save(outfile).unwrap();
+}
+```
+
+#### `ch5/image_thumb/Cargo.toml`
+
+```toml
+[package]
+name = "image_thumb"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+image = "0.23.14"
+```
+
+#### `ch5/image_thumb/src/main.rs`
+
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use image::{self,imageops,GenericImageView};
+fn main() {
+    // 리사이즈 후의 크기 지정
+    let size = 128;
+    // 명령줄 인수 얻기 --- (*1)
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() < 2 {
+        println!("[USAGE] image_thumb imagefile");
+        return;
+    }
+    // 입력 파일과 출력 파일을 지정 --- (*2)
+    let infile = String::from(&args[1]);
+    let file_name: Vec<&str> = infile.split(".").collect();
+    let outfile = format!("{}-thumb.png", file_name[0]);
+    println!("input: {}", infile);
+    println!("output: {}", outfile);
+    // 이미지 파일 읽기 --- (*3)
+    let mut img = image::open(infile)
+        .expect("파일을 읽어올 수 없습니다.");
+    // 이미지 크기 얻기 --- (*4)
+    let dim = img.dimensions();
+    // 정사각형으로 자르기 --- (*5)
+    let w = if dim.0 > dim.1 {dim.1} else {dim.0};
+    let mut img2 = imageops::crop(&mut img,
+        (dim.0-w)/2, (dim.1-w)/2, w, w).to_image();
+    // 지정한 크기로 리사이즈 --- (*6)
+    let img3 = imageops::resize(&mut img2, size, size,
+        imageops::Lanczos3);
+    // 파일로 저장 --- (*7)
+    img3.save(outfile).unwrap();
+}
+```
+
+#### `ch5/mml/Cargo.toml`
+
+```toml
+[package]
+name = "mml"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/mml/src/main.rs`
+
+```rust
+mod mml_parser;
+mod wav_writer;
+
+fn main() {
+    // 산토끼 --- (*1)
+    let mml = format!("{}{}",
+            "o4 l4 g l8 ee g e l4 cd l8 edce l4 gs",
+            "o5 l8 c o4 l8 g o5 l8 c o4 g o5 c o4 g l4 e g l8 d fed l4 c");
+    // 한 음씩 Vec<Note>에 추가 --- (*2)
+    let notes = mml_parser::parse(mml);
+    // WAV 파일로 저장 --- (*3)
+    let bpm = 120.0;
+    wav_writer::write("rabbit.wav", notes, bpm);
+
+    // 작은별 --- (*4)
+    let mml = format!("{}{}{}",
+        "o5 l4 ccgg aal2g l4 ffee ddl2c",
+        "l4 ggff eel2d l4 ggff eel2d",
+        "l4 ccgg aal2g l4 ffee ddl2c"
+    );
+    let notes = mml_parser::parse(mml);
+    let bpm = 120.0;
+    wav_writer::write("twinkle_star.wav", notes, bpm);
+}
+```
+
+#### `ch5/mml/src/mml_parser.rs`
+
+- **주요 함수**: `parse, parse_test`
+- **핵심 패턴**: `match` 패턴 매칭, 불변 참조(`&`) 대여
+
+```rust
+use crate::wav_writer::Note; // --- (*1)
+
+// MML을 해석해 Vec<Note> 타입으로 변환 --- (*2)
+pub fn parse(src: String) -> Vec<Note> {
+    // 해석 결과를 담을 변수 준비
+    let mut result = vec![];
+    // 옥타브와 음 길이 초기값 지정 --- (*3)
+    let mut octave = 5;
+    let mut length = 4;
+    // 문자열에서 한 문자씩 읽어들임 --- (*4)
+    let mut it = src.chars();
+    while let Some(ch) = it.next() {
+        // MML 코드에서 음, 길이 등을 분기 처리 --- (*5)
+        match ch {
+            'a'..='g' => { // 노트 --- (*6)
+                let note = match ch {
+                    'c' => 0, 'd' => 2, 'e' => 4, 'f' => 5,
+                    'g' => 7, 'a' => 9, 'b' => 11, _ => 0,
+                };
+                let no = note + octave * 12;
+                result.push(Note{no, len: length});
+            },
+            // 쉼표
+            'r' => result.push(Note{no: -1, len: length}),
+            'o' => { // 옥타브 --- (*7)
+                let v = it.next().expect("o 뒤에 숫자를 지정");
+                let o = v as i32 - '0' as i32;
+                if o >= 0 && o < 9 { octave = o; }
+            },
+            'l' => { // 음 길이 --- (*8)
+                let v = it.next().expect("l 뒤에 숫자를 지정");
+                let l = v as i32 - '0' as i32;
+                if l >= 1 && l <= 9 { length = l; }
+            },
+            _ => {}, // 해당하지 않는 문자는 아무 것도 하지 않음
+        };
+    }
+    result
+}
+
+// 테스트 --- (*9)
+#[cfg(test)]
+mod mml_parser_test {
+    use super::*; // 상위 요소 이용 선언
+    #[test]
+    fn parse_test() {
+        let mml = "l2 o5 cde".to_string();
+        let notes = parse(mml);
+        assert_eq!(notes[0].no, 60);
+        assert_eq!(notes[0].len, 2);
+        assert_eq!(notes[1].no, 62);
+        assert_eq!(notes[2].no, 64);
+    }
+}
+```
+
+#### `ch5/mml/src/wav_writer.rs`
+
+- **구조체 정의**: `Note` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `write, notes_test`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use std::f32::consts::PI;
+use hound::WavWriter;
+use std::io::{Write, Seek};
+
+const SAMPLE_RATE: f32 = 44100.0;
+
+// 노트 번호(음계)와 길이를 정의한 구조체 --- (*1)
+#[derive(Debug)]
+pub struct Note {
+    pub no: i32,
+    pub len: i32,
+}
+
+// Vec<Note>를 WAV 파일로 저장하는 함수 --- (*2)
+pub fn write(filename: &str, notes: Vec<Note>, bpm: f32) {
+    // WAV 파일 포맷을 지정
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE as u32,
+        bits_per_sample: 16,
+        sample_format: hound::SampleFormat::Int,
+    };
+    let mut fw = WavWriter::create(filename, spec).unwrap();
+    // 반복문을 이용해 음을 생성 --- (*3)
+    for note in notes.into_iter() {
+        // 음의 길이 계산
+        let len = (4.0 / note.len as f32 *
+                   (60.0 / bpm) * SAMPLE_RATE) as u32;
+        // 주파수 계산 --- (*4)
+        let tone = if note.no >= 0 {
+            440.0 * 2.0f32.powf((note.no - 69) as f32 / 12.0)
+        } else { 0.0 };
+        write_tone(&mut fw, tone, len);
+    }
+}
+
+// 사인 파형을 파일로 저장 --- (*5)
+fn write_tone<W>(fw: &mut WavWriter<W>, tone: f32, len: u32)
+where W: Write + Seek {
+    for t in 0..len {
+        let a = t as f32 / SAMPLE_RATE;
+        let v = (a * tone * 2.0  * PI).sin();
+        fw.write_sample((v * i16::MAX as f32) as i16).unwrap();
+    }
+}
+
+// 라이브러리 테스트 --- (*6)
+#[cfg(test)]
+mod wav_writer_test {
+    use super::*; // 상위 요소 이용 선언
+    #[test]
+    fn notes_test() {
+        // 노트 목록 생성
+        let notes: Vec<Note> = vec![
+            Note{ no: 60, len: 4},
+            Note{ no: 62, len: 4},
+            Note{ no: 64, len: 4},
+        ];
+        // WAV 파일로 저장
+        write("test.wav", notes, 120.0);
+    }
+}
+```
+
+#### `ch5/noise/Cargo.toml`
+
+```toml
+[package]
+name = "noise"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+rand = "0.8.4"
+```
+
+#### `ch5/noise/src/main.rs`
+
+- **주요 함수**: `calc_len, noise`
+
+```rust
+use hound;
+use rand::prelude::*;
+const SAMPLE_RATE: f32 = 44100.0;
+fn main() {
+    // WavWriter 생성
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE as u32,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
+    let mut fw = hound::WavWriter::create(
+        "noise.wav", spec).unwrap();
+    // 노이즈 생성
+    let mut wav: Vec<f32> = vec![];
+    let bpm = 120;
+    // 생성 --- (*1)
+    // 풀 레인지(rull range) 노이즈 생성
+    wav.extend(noise(2.0, -1.0, calc_len(bpm, 2)));
+    // 0.8에서 1.0 사이의 노이즈 생성
+    wav.extend(noise(0.2, 0.8, calc_len(bpm, 2)));
+    // -1.0에서 -0.2 사이의 노이즈 생성
+    wav.extend(noise(0.8, -1.0, calc_len(bpm, 2)));
+    // 파일로 저장
+    for v in wav.into_iter() {
+        fw.write_sample(v).unwrap();
+        println!("{}", v);
+    }
+}
+fn calc_len(bpm: usize, n: usize) -> usize {
+    ((4.0 / n as f32) *
+     (60.0 / bpm as f32) * SAMPLE_RATE) as usize
+}
+// 노이즈 생성 함수 --- (*2)
+fn noise(range: f32, shift: f32, len: usize) -> Vec<f32> {
+    let mut wav:Vec<f32> = vec![0.0; len];
+    let mut rng = rand::thread_rng();
+    for i in 0..len {
+        wav[i] = rng.gen::<f32>() * range + shift;
+    }
+    // 음량 조절
+    let gain = 0.5;
+    wav.into_iter().map(|v| (v * gain) as f32).collect()
+}
+```
+
+#### `ch5/pulsewave/Cargo.toml`
+
+```toml
+[package]
+name = "pulsewave"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/pulsewave/src/main.rs`
+
+- **주요 함수**: `noteno_to_hz, calc_len, pulse`
+
+```rust
+use hound;
+const SAMPLE_RATE: f32 = 44100.0;
+
+fn main() {
+    // WavWriter 생성
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE as u32,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
+    let mut fw = hound::WavWriter::create(
+        "pulse.wav", spec).unwrap();
+    // 노이즈 생성
+    let mut wav: Vec<f32> = vec![];
+    let bpm = 120;
+    // Duty 비율을 바꿔 펄스파 생성 --- (*1)
+    [0.3, 0.1, 0.7, 0.5].iter().for_each(|duty| {
+        [60,64,67,72].iter().for_each(|no| {
+            wav.extend(pulse(
+                *no, calc_len(bpm, 4), 0.5, *duty));
+        });
+    });
+    // 파일로 저장
+    for v in wav.into_iter() {
+        fw.write_sample(v).unwrap();
+        println!("{}", v);
+    }
+}
+fn noteno_to_hz(no: i32) -> f32 {
+     440.0 * 2.0f32.powf((no-69) as f32 / 12.0)
+}
+fn calc_len(bpm: usize, n: usize) -> usize {
+    ((4.0 / n as f32) *
+     (60.0 / bpm as f32) * SAMPLE_RATE) as usize
+}
+// 펄스파 생성 함수 --- (*2)
+fn pulse(no: i32, len: usize, gain: f32, duty: f32) -> Vec<f32> {
+    let tone = noteno_to_hz(no); // 주파수
+    let form_samples = SAMPLE_RATE / tone; // 주기
+    let mut wav:Vec<f32> = vec![0.0; len];
+    for i in 0..len {
+        let saw = (i as f32 / form_samples) % 1.0;
+        wav[i] = if saw > duty { -1.0 } else { 1.0 };
+    }
+    // 음량 조절
+    wav.into_iter().map(|v| (v * gain) as f32).collect()
+}
+```
+
+#### `ch5/sawwave/Cargo.toml`
+
+```toml
+[package]
+name = "sawwave"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/sawwave/src/main.rs`
+
+- **주요 함수**: `noteno_to_hz, calc_len, sawtooth_wave`
+
+```rust
+use hound;
+const SAMPLE_RATE: f32 = 44100.0;
+
+fn main() {
+    // WavWriter 생성 --- (*1)
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE as u32,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
+    let mut fw = hound::WavWriter::create(
+        "saw.wav", spec).unwrap();
+    // 톱니파로 음을 생성 --- (*2)
+    let mut wav: Vec<f32> = vec![];
+    let bpm = 120;
+    wav.extend(sawtooth_wave(60, calc_len(bpm, 4), 0.5));
+    wav.extend(sawtooth_wave(64, calc_len(bpm, 4), 0.5));
+    wav.extend(sawtooth_wave(67, calc_len(bpm, 4), 0.5));
+    // 파일로 쓰기 --- (*3)
+    for v in wav.into_iter() {
+        fw.write_sample(v).unwrap();
+        println!("{}", v);
+    }
+}
+// 노트 번호를 주파수로 변경 --- (*4)
+fn noteno_to_hz(no: i32) -> f32 {
+     440.0 * 2.0f32.powf((no-69) as f32 / 12.0)
+}
+// n 음표 샘플 수를 계산 --- (*5)
+fn calc_len(bpm: usize, n: usize) -> usize {
+    let base_len = (60.0 / bpm as f32) * SAMPLE_RATE;
+    ((4.0 / n as f32) * base_len) as usize
+}
+// 톱니파 생성 --- (*6)
+fn sawtooth_wave(noteno: i32, len: usize, gain: f32) -> Vec<f32> {
+    let tone = noteno_to_hz(noteno); // 주파수 얻기
+    let form_samples = SAMPLE_RATE / tone; // 주기 얻기
+    let mut wav:Vec<f32> = vec![0.0; len];
+    for i in 0..len {
+        let pif = (i as f32 / form_samples) % 1.0;
+        wav[i] = pif * 2.0 - 1.0;
+    }
+    // 음량 조절 --- (*7)
+    wav.into_iter().map(|v| (v * gain) as f32).collect()
+}
+```
+
+#### `ch5/sine_melody/Cargo.toml`
+
+```toml
+[package]
+name = "sine_melody"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/sine_melody/src/main.rs`
+
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use std::f32::consts::PI;
+use std::io::{Write, Seek};
+use hound::WavWriter;
+// 상수
+const SAMPLE_RATE: f32 = 44100.0;
+const BPM: f32 = 122.0; // BPM(템포)
+
+#[allow(unused_variables)]
+fn main() {
+    // WavWriter 객체 생성  --- (*1)
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE as u32,
+        bits_per_sample: 16,
+        sample_format: hound::SampleFormat::Int,
+    };
+    let mut fw = WavWriter::create("melody.wav", spec).unwrap();
+    // 음정 정의 --- (*2)
+    // 도, 레, 미, 파
+    let (c4, d4, e4, f4) = (261.626, 293.665, 329.628, 349.228);
+    // 솔, 라, 시, 도(다음 옥타브)
+    let (g4, a4, b4, c5) = (391.995, 440.000, 493.883, 523.251);
+    // 음 길이 정의 --- (*3)
+    let l4 = ((60.0 / BPM) * SAMPLE_RATE) as u32;
+    let l2 = l4 * 2;
+    // 멜로디 지정 --- (*4)
+    write_tone(&mut fw, g4, l4);
+    write_tone(&mut fw, a4, l4);
+    write_tone(&mut fw, g4, l4);
+    write_tone(&mut fw, e4, l2);
+    write_tone(&mut fw, g4, l4);
+    write_tone(&mut fw, e4, l4);
+    write_tone(&mut fw, d4, l2);
+}
+
+// 지정한 음계를 지정한 길이만큼 쓴다 --- (*5)
+fn write_tone<W>(fw: &mut WavWriter<W>, tone: f32, len: u32)
+where W: Write + Seek {
+    for t in 0..len {
+        let a = t as f32 / SAMPLE_RATE;
+        let v = (a * tone * 2.0  * PI).sin();
+        fw.write_sample((v * i16::MAX as f32) as i16).unwrap();
+    }
+}
+```
+
+#### `ch5/sinewave/Cargo.toml`
+
+```toml
+[package]
+name = "sinewave"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/sinewave/src/main.rs`
+
+```rust
+use hound::WavWriter;
+use std::f32::consts::PI;
+
+// 상수 선언 --- (*1)
+const SAMPLE_RATE: u32 = 44100;
+const TONE: f32 = 440.0; // 440Hz = A
+
+fn main() {
+    // WAV 파일 포맷 지정 --- (*2)
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE,
+        bits_per_sample: 16,
+        sample_format: hound::SampleFormat::Int,
+    };
+    // WavWriter 객체 생성 --- (*3)
+    let mut fw = WavWriter::create("a.wav", spec).unwrap();
+    // 연속으로 사인 파형을 쓴다 --- (*4)
+    let samples = SAMPLE_RATE * 3; // 3초
+    for t in 0..samples {
+        let v = ((t as f32 / SAMPLE_RATE as f32) * TONE * 2.0 * PI).sin();
+        fw.write_sample((v * i16::MAX as f32) as i16).unwrap();
+    }
+}
+```
+
+#### `ch5/squarewave/Cargo.toml`
+
+```toml
+[package]
+name = "squarewave"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/squarewave/src/main.rs`
+
+- **주요 함수**: `noteno_to_hz, calc_len, square_wave`
+
+```rust
+use hound;
+const SAMPLE_RATE: f32 = 44100.0;
+fn main() {
+    // WavWriter 생성 --- (*1)
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE as u32,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
+    let mut fw = hound::WavWriter::create(
+        "sq.wav", spec).unwrap();
+    // 방형파로 음 생성 --- (*2)
+    let mut wav: Vec<f32> = vec![];
+    let bpm = 120;
+    // 멜로디 생성 --- (*3)
+    [60,64,67,64, 60,64,67,72].iter().for_each(|no| {
+        wav.extend(square_wave(*no, calc_len(bpm, 8), 0.5));
+    });
+    // 파일로 쓰기
+    for v in wav.into_iter() {
+        fw.write_sample(v).unwrap();
+        println!("{}", v);
+    }
+}
+fn noteno_to_hz(no: i32) -> f32 {
+     440.0 * 2.0f32.powf((no-69) as f32 / 12.0)
+}
+fn calc_len(bpm: usize, n: usize) -> usize {
+    let base_len = (60.0 / bpm as f32) * SAMPLE_RATE;
+    ((4.0 / n as f32) * base_len) as usize
+}
+// 방형파 생성 함수 --- (*4)
+fn square_wave(noteno: i32, len: usize, gain: f32) -> Vec<f32> {
+    let tone = noteno_to_hz(noteno); // 주파수
+    let form_samples = SAMPLE_RATE / tone; // 주기
+    let mut wav:Vec<f32> = vec![0.0; len];
+    // 방형파 주기 반올림
+    let half_fs = (form_samples / 2.0) as usize;
+    for i in 0..len {
+        let hl = (i / half_fs) % 2;
+        wav[i] = if hl == 0 { -1.0 } else { 1.0 };
+    }
+    // 음량 조절
+    wav.into_iter().map(|v| (v * gain) as f32).collect()
+}
+```
+
+#### `ch5/trianglewave/Cargo.toml`
+
+```toml
+[package]
+name = "trianglewave"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hound = "3.4.0"
+```
+
+#### `ch5/trianglewave/src/main.rs`
+
+- **주요 함수**: `noteno_to_hz, calc_len, tri_wave`
+
+```rust
+use hound;
+const SAMPLE_RATE: f32 = 44100.0;
+fn main() {
+    // WavWriter 생성 --- (*1)
+    let spec = hound::WavSpec {
+        channels: 1,
+        sample_rate: SAMPLE_RATE as u32,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
+    let mut fw = hound::WavWriter::create(
+        "tri.wav", spec).unwrap();
+    // 방형파로 음 생성 --- (*2)
+    let mut wav: Vec<f32> = vec![];
+    let bpm = 120;
+    [60,64,67,64, 60,64,67,72].iter().for_each(|no| {
+        wav.extend(tri_wave(*no, calc_len(bpm, 8), 0.5));
+    });
+    // 파일로 쓰기
+    for v in wav.into_iter() {
+        fw.write_sample(v).unwrap();
+        println!("{}", v);
+    }
+}
+fn noteno_to_hz(no: i32) -> f32 {
+     440.0 * 2.0f32.powf((no-69) as f32 / 12.0)
+}
+fn calc_len(bpm: usize, n: usize) -> usize {
+    ((4.0 / n as f32) *
+     (60.0 / bpm as f32) * SAMPLE_RATE) as usize
+}
+// 삼각파 생성 함수 --- (*3)
+fn tri_wave(noteno: i32, len: usize, gain: f32) -> Vec<f32> {
+    let tone = noteno_to_hz(noteno); // 주파수
+    let form_samples = SAMPLE_RATE / tone; // 주기
+    let mut wav:Vec<f32> = vec![0.0; len];
+    let half_fs = form_samples / 2.0; //주기를 절반으로 나눔
+    for i in 0..len {
+        let hi = i as f32 / half_fs;
+        let mut v: f32 = 2.0 * (hi % 1.0) - 1.0;
+        let is_climbing = hi.floor() as usize % 2 == 0;
+        v = if is_climbing { v } else { -v };
+        wav[i] = v;
+    }
+    // 음량 조절
+    wav.into_iter().map(|v| (v * gain) as f32).collect()
+}
+```
+
+#### `ch5/web_bmi/Cargo.toml`
+
+```toml
+[package]
+name = "web_bmi"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "3"
+serde = "1.0"
+```
+
+#### `ch5/web_bmi/src/main.rs`
+
+- **구조체 정의**: `FormBMI` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `index, calc`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여, `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+use actix_web::{get, web, App, Error, HttpRequest, HttpResponse, HttpServer};
+use serde::Deserialize;
+
+// 서버 주소와 포트 지정 --- (*1)
+const SERVER_ADDR: &str = "127.0.0.1:8888";
+
+// Actix Web 메인 함수 --- (*2)
+#[actix_web::main]
+async fn main() -> std::io::Result<()> {
+    println!("[SERVER] http://{}/", SERVER_ADDR);
+    // 서버 기동 --- (*3)
+    HttpServer::new(|| {
+        // 라우팅 지정 --- (*4)
+        App::new()
+            .service(index)
+            .service(calc)
+    })
+    .bind(SERVER_ADDR)?
+    .run()
+    .await
+}
+
+// 서버 루트. 키와 몸무게를 입력받을 페이지 --- (*5)
+#[get("/")]
+async fn index(_: HttpRequest) -> Result<HttpResponse, Error> {
+    Ok(HttpResponse::Ok()
+        .content_type("text/html; charset=utf-8")
+        .body(r#"
+            <html><body><h1>BMI 계산 및 비만도 판정</h1>
+            <form action='calc'>
+            <div>키: <div><label><input name='height' value='160'></label></div></div>
+            <div>몸무게: <div><label><input name='weight' value='70'></label></div></div>
+            <div><label><input type='submit' value='확인'></label></div>
+            </form></body></html>"#
+        ))
+}
+
+// 입력 폼 데이터 정의 --- (*6)
+#[derive(Deserialize, Debug)]
+pub struct FormBMI {
+    height: f64,
+    weight: f64,
+}
+
+// 실제로 BMI를 계산해 표시해줄 페이지 --- (*7)
+#[get("/calc")]
+async fn calc(q: web::Query<FormBMI>) -> Result<HttpResponse, Error> {
+    // 폼으로 전달받은 매개변수 확인용(CLI)
+    println!("{:?}", q);
+    // BMI 계산
+    let h = q.height / 100.0;
+    let bmi = q.weight / (h * h);
+    let per = (bmi / 22.0) * 100.0;
+    // 결과 표시
+    Ok(HttpResponse::Ok()
+        .content_type("text/html; charset=utf-8")
+        .body(format!("<h3>BMI = {:.1}, 비만율 = {:.0}%</h3>", bmi, per)))
+}
+```
+
+#### `ch5/web_hello/Cargo.toml`
+
+```toml
+[package]
+name = "web_hello"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "3"
+```
+
+#### `ch5/web_hello/src/main.rs`
+
+- **주요 함수**: `index`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여, `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+use actix_web::{web, App, HttpServer, HttpRequest, HttpResponse};
+
+// 서버 주소와 포트를 지정 --- (*1)
+const SERVER_ADDR: &str = "127.0.0.1:8888";
+
+// Actix Web 메인 함수 --- (*2)
+#[actix_web::main]
+async fn main() -> Result<(), actix_web::Error> {
+    println!("[SERVER] http://{}/", SERVER_ADDR);
+    // HTTP 서버 시작 --- (*3)
+    HttpServer::new(|| {
+        // 라우팅 지정 --- (*4)
+        App::new()
+            .route("/", web::get().to(index))
+    })
+    .bind(SERVER_ADDR)?
+    .run()
+    .await?;
+    Ok(())
+}
+
+// 실행할 함수 --- (*5)
+async fn index(req: HttpRequest) -> Result<HttpResponse, actix_web::Error> {
+    println!("request: {:?}", req);
+    let result = "Hello, World!";
+    Ok(HttpResponse::Ok().body(result))
+}
+```
+
+#### `ch5/web_hello_tide/Cargo.toml`
+
+```toml
+[package]
+name = "web_input_name"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tide = "0.16"
+async-std = {version = "1.8.0", features = ["attributes"]}
+```
+
+#### `ch5/web_hello_tide/src/main.rs`
+
+- **주요 개요**: 서버 주소와 포트를 지정 --- (*1)
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여, `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+// 서버 주소와 포트를 지정 --- (*1)
+const SERVER_ADDR: &str = "127.0.0.1:8888";
+
+// 메인 함수 --- (*2)
+#[async_std::main]
+async fn main() -> tide::Result<()> {
+    println!("http://{}/", SERVER_ADDR);
+    // Tide 객체 생성 --- (*3)
+    let mut app = tide::new();
+    // 라우팅 지정 --- (*4)
+    app.at("/").get(|_| async { Ok("Hello, World!") });
+    // 서버 기동 --- (*5)
+    app.listen(SERVER_ADDR).await?;
+    Ok(())
+}
+```
+
+#### `ch5/web_input_name/Cargo.toml`
+
+```toml
+[package]
+name = "web_hello_tide"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tide = "0.16"
+async-std = {version = "1.8.0", features = ["attributes"]}
+serde = {version = "1.0", features = ["derive"]}
+```
+
+#### `ch5/web_input_name/src/main.rs`
+
+- **구조체 정의**: `UserInfo` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여, `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+use tide::prelude::*;
+const SERVER_ADDR: &str = "127.0.0.1:8888";
+
+// 이름 정보를 표시할 구조체 정의 --- (*1)
+#[derive(Deserialize, Serialize)]
+struct UserInfo {
+    name: String,
+}
+
+#[async_std::main]
+async fn main() -> tide::Result<()> {
+    println!("http://{}/", SERVER_ADDR);
+    let mut app = tide::new();
+    // 기본 페이지에 접속할 때의 처리 --- (*2)
+    app.at("/").get(|_| async { // 이 경로에 접속할 때
+        // 다음 HTML 코드를 출력
+        Ok(tide::Response::builder(200)
+            .content_type(tide::http::mime::HTML)
+            .body(r#"
+                <html><body><form action='hello'>
+                name: <input name='name' value='남방큰돌고래'>
+                <input type='submit' value='전송'>
+                </form></body></html>"#)
+            .build())
+    });
+    // "/hello"에 접속할 때의 처리 --- (*3)
+    app.at("/hello").get(|req: tide::Request<()>| async move {
+        // 전송받은 데이터를 구조체에 할당 --- (*4)
+        let user: UserInfo = req.query()?;
+        Ok(tide::Response::builder(200)
+           .content_type(tide::http::mime::HTML)
+           .body(format!("<h1>안녕하세요, {}님</h1>", user.name))
+           .build())
+    });
+    // 서버 실행
+    app.listen(SERVER_ADDR).await?;
+    Ok(())
+}
+```
+
+### 정리
+
+- 미디어 처리는 대부분 '배열을 순회하며 값을 계산하는' 일이다.
+- 파서와 렌더러를 분리하면 형식만 바꿔 재사용할 수 있다.
+- 네트워크 서버는 연결마다 스레드를 두고, 공유 상태는 잠금으로 보호한다.
+- 웹 폼 입력은 구조체 역직렬화로 처리하면 검증 지점이 한 곳으로 모인다.
+
+> **다음 장** — 다음 장에서는 스마트 포인터, 매크로, WASM, FFI 같은 고급 기능을 다룬다.
+
+## Chapter 16. 고급 — 스마트 포인터, PEG, WASM, 매크로, FFI
+
+이 장에서 배우는 것
+
+- `Box`, `Rc`, `RefCell`로 소유권의 한계를 넘기
+- 연결 리스트로 재귀적 자료구조 구현하기
+- `macro_rules!`로 반복 코드 생성하기
+- PEG 파서로 작은 언어 만들기
+- WASM으로 브라우저에서 실행하고, FFI로 C 함수 호출하기
+
+왜 이 장을 읽는가
+
+마지막 장은 러스트의 고급 기능을 한자리에 모았다. 순서대로 보면 "왜 이런 도구가 필요한가"가 자연스럽게 이어진다. 연결 리스트처럼 자기 자신을 가리키는 자료구조는 크기를 알 수 없으므로 `Box`로 힙에 둔다. 여러 곳에서 같은 노드를 공유해야 하면 `Rc`가 필요하고, 그 값을 수정해야 하면 `RefCell`로 런타임 검사를 선택한다. 각 도구는 소유권 규칙을 **포기하는 대신** 유연성을 얻는 거래다.
+
+매크로는 컴파일 시점에 코드를 생성한다. `macro_rules!`로 작성한 `html!`이나 `hashmap!`은 반복되는 보일러플레이트를 줄인다. 함수로는 표현할 수 없는 "인자 개수가 가변적인" 형태를 다룰 수 있다는 점이 다르다.
+
+PEG 파서 예제는 `peg` 크레이트로 문법을 선언하고, 그 문법으로 계산식과 토마토 언어를 해석한다. 문법 규칙이 코드에 가까운 형태로 적히므로, 정규식보다 읽기 쉽고 재귀 구조를 자연스럽게 표현할 수 있다.
+
+WASM 예제는 같은 러스트 코드를 브라우저에서 실행한다. `wasm-bindgen`으로 경계를 넘는 함수를 노출하고, HTML에서 호출한다. FFI 예제는 반대 방향으로, 러스트에서 C 함수를 호출하고 C에서 러스트 함수를 호출한다. `build.rs`로 C 코드를 빌드에 포함시키는 방법도 함께 나온다.
+
+비동기 예제(`async_longtime`, `async_spawn`)는 `async`/`await`가 스레드와 어떻게 다른지 보여 준다. 마지막의 스크래핑 예제는 HTTP 요청과 HTML 파싱을 결합해 실제 웹 페이지에서 데이터를 뽑아낸다.
+
+
+### 예제 코드
+
+#### `ch6/box_test.rs`
+
+```rust
+fn main() {
+    // 힙 메모리에 100을 저장하고 포인터를 반환
+    let x_box = Box::new(100);
+    // 역참조를 해서 원래의 값을 가져온다
+    let x_val = *x_box;
+    println!("{}", x_val);
+}
+```
+
+#### `ch6/cstr_test.rs`
+
+- **핵심 패턴**: `unsafe` 블록을 통한 로우 레벨 포인터 제어 및 C ABI FFI 연동
+
+```rust
+use std::ffi::CString;
+fn main() {
+    // Rust 문자열 준비
+    let msg = "안녕하세요";
+    // C 언어 문자열로 변경
+    let msg_cstr = CString::new(msg).unwrap();
+    // C 라이브러리 호출
+    unsafe {
+        // 여기서 C 라이브러리 호출
+        // c_lang_lib::print_str(msg_cstr.as_ptr());
+    }
+}
+```
+
+#### `ch6/list_enum.rs`
+
+- **주요 개요**: 열거형으로 Node를 정의 --- (*1)
+- **열거형 정의**: `Node` - 다양한 상태 및 변형(variants)을 안전하게 모델링한다.
+- **주요 함수**: `node`
+- **핵심 패턴**: `match` 패턴 매칭, 불변 참조(`&`) 대여
+
+```rust
+// 열거형으로 Node를 정의 --- (*1)
+enum Node {
+    Empty,
+    Cons(i64, Box<Node>),
+}
+// 열거형을 더 쉽게 사용할 수 있게 해주는 선언 및 함수 --- (*2)
+use Node::{Empty, Cons};
+fn node(v: i64, link: Box<Node>) -> Box<Node> {
+    Box::new(Cons(v, link))
+}
+fn main() {
+    // 단방향 연결 리스트 생성 --- (*3)
+    let c = node(10, node(20, node(30, Box::new(Empty))));
+
+    // 가장 앞에서부터 각 요소를 따라가며 값을 표시 --- (*4)
+    let mut ptr: &Box<Node> = &c;
+    loop {
+        // &Box<Node>에서 Node를 꺼내와 출력 --- (*5)
+        let cur_node: &Node = &**ptr;
+        match cur_node {
+            Empty => break,
+            Cons(v, link) => {
+                println!("{}", v);
+                ptr = &link;
+            }
+        }
+    }
+}
+```
+
+#### `ch6/list_err.rs`
+
+- **구조체 정의**: `Node` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: `Option` Null 안전성
+
+```rust
+pub struct Node {
+    data: i64,
+    link: Option<Node>
+}
+fn main() {
+    let mut c = Node{data: 30, link: None};
+    println!("{}", c.data);
+}
+```
+
+#### `ch6/list_fix.rs` (예제 1)
+
+- **주요 개요**: 단방향 연결 리스트 --- (*1)
+- **구조체 정의**: `Node` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `node`
+- **핵심 패턴**: `match` 패턴 매칭, `Option` Null 안전성, 불변 참조(`&`) 대여
+
+```rust
+// 단방향 연결 리스트 --- (*1)
+pub struct Node {
+    data: i64,
+    link: Option<Box<Node>>,
+}
+// 단방향 연결 리스트를 생성하는 함수 --- (*2)
+fn node(v: i64, link: Option<Box<Node>>) -> Option<Box<Node>> {
+    Some(Box::new(Node {
+        data: v,
+        link: link,
+    }))
+}
+fn main() {
+    // 단방향 연결 리스트 생성 --- (*3)
+    let c = node(10, node(20, node(30, None))).unwrap();
+
+    // 가장 앞에서부터 각 요소를 따라가며 값을 표시 --- (*4)
+    let mut p = &c;
+    loop {
+        println!("{}", p.data);
+        // p가 다음 요소를 가리키도록 변경 --- (*5)
+        match p.link {
+            None => break,
+            Some(ref link) => p = &link,
+        }
+    }
+}
+```
+
+#### `ch6/list_fix.rs` (예제 2)
+
+- **구조체 정의**: `Node` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `node`
+- **핵심 패턴**: `match` 패턴 매칭, `Option` Null 안전성, 불변 참조(`&`) 대여
+
+```rust
+pub struct Node {
+    data: i64,
+    link: Option<Box<Node>>
+}
+
+fn node(v: i64, link: Option<Box<Node>>) -> Option<Box<Node>> {
+    Some(Box::new(Node{data:v, link:link}))
+}
+fn main() {
+    let mut c1 = node(10, None).unwrap();
+    let mut c2 = node(20, None).unwrap();
+    let mut c3 = node(30, None).unwrap();
+
+    c2.link = Some(c3);
+    c1.link = Some(c2);
+    let c = c1;
+
+    let mut p = &c;
+    loop {
+        println!("{}", p.data);
+        match p.link {
+            None => break,
+            Some(ref link) => p = &link,
+        }
+    }
+}
+```
+
+#### `ch6/macro_bmi.rs`
+
+- **주요 개요**: 비만도 판정 매크로 --- (*1)
+- **매크로 정의**: `bmi_select`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+// 비만도 판정 매크로 --- (*1)
+macro_rules! bmi_select {
+    // 패턴 지정
+    ( $bmi:expr, $( $label:expr => $range:expr );+) => {{
+        // 매크로 기본 반환 값
+        let mut result = "계산 불가";
+        // 반복 --- (*2)
+        $(
+            if $range.start <= $bmi && $bmi < $range.end {
+                result = $label;
+            }
+        )+
+        result
+    }};
+}
+
+fn main() {
+    // 키와 몸무게 지정
+    let h: f32 = 158.0;
+    let w: f32 = 63.0;
+    let bmi = w / (h / 100.0).powf(2.0);
+    // 비만도 판정 매크로 이용 --- (*3)
+    let label = bmi_select![
+        bmi,
+        "저체중" =>  0.0..18.5;
+        "정상"   => 18.5..23.0;
+        "비만전단계"  => 23.0..25.0;
+        "1단계 비만"  => 25.0..30.0;
+        "2단계 비만"  => 30.0..35.0;
+        "3단계 비만"  => 35.0..99.9];
+    println!("결과 : {}", label);
+}
+```
+
+#### `ch6/macro_echo_num.rs`
+
+- **주요 개요**: 숫자 값을 출력하는 매크로 --- (*1)
+- **매크로 정의**: `echo_num`
+
+```rust
+// 숫자 값을 출력하는 매크로 --- (*1)
+macro_rules! echo_num {
+    ($num:expr) => { println!("{}", $num); }
+}
+
+// 매크로 이용 --- (*2)
+fn main() {
+    echo_num!(10);
+    echo_num![20];
+    echo_num!{30}
+}
+```
+
+#### `ch6/macro_echo_nums.rs`
+
+- **주요 개요**: 2개 이상의 인수를 표시할 수 있는 매크로 정의 --- (*1) [macro_export]
+- **매크로 정의**: `echo_nums`
+
+```rust
+// 2개 이상의 인수를 표시할 수 있는 매크로 정의 --- (*1)
+#[macro_export]
+macro_rules! echo_nums {
+    ( $( $num:expr ),* ) => {
+        $(
+            print!("{}, ", $num);
+        )*
+        println!("");
+    }
+}
+
+// 매크로 이용 --- (*2)
+fn main() {
+    echo_nums![10, 20, 30, 40, 50];
+    echo_nums!(60, 70);
+    echo_nums!{80, 90, 100}
+}
+```
+
+#### `ch6/macro_for.rs`
+
+- **매크로 정의**: `basic_for`
+
+```rust
+macro_rules! basic_for {
+    // for i = 1 to 10 과 같이 작성하는 경우--- (*1)
+    (
+        for $i:ident = $from:tt to $to:tt
+        $block:block
+    ) => {{
+        for $i in $from..=$to {
+            $block
+        }
+    }};
+    // for i = 1 to 10 step 2 와 같이 작성하는 경우 --- (*2)
+    (
+        for $i:ident = $from:tt to $to:tt step $step:tt
+        $block:block
+    ) => {{
+        let mut $i = $from;
+        loop {
+            if $i > $to { break }
+            $block
+            $i += $step
+        }
+    }};
+}
+
+fn main() {
+    // 매크로를 이용해 1부터 10까지의 합계 구하기 --- (*3)
+    let mut total = 0;
+    basic_for! {
+        for i = 1 to 10 {
+            total += i;
+        }
+    }
+    println!("{}", total);
+    // 매크로를 이용해 0부터 10까지 3이 증가할 때 마다 출력하기 --- (*4)
+    basic_for! {
+        for i = 0 to 10 step 3 {
+            println!("i={}", i);
+        }
+    }
+}
+```
+
+#### `ch6/macro_hashmap.rs`
+
+- **주요 개요**: HashMap 초기화 매크로 --- (*1)
+- **매크로 정의**: `map_init`
+
+```rust
+// HashMap 초기화 매크로 --- (*1)
+macro_rules! map_init {
+    ( $($key:expr => $val:expr),* ) => {{
+        // HashMap 객체 생성 --- (*2)
+        let mut tmp = std::collections::HashMap::new();
+        $(
+            // 반복해서 값 넣기 --- (*3)
+            tmp.insert($key, $val);
+        )*
+        tmp // 객체 반환 --- (*4)
+    }}
+}
+
+fn main() {
+    // 매크로로 HashMap 초기화 --- (*5)
+    let week = map_init![
+        "mon" => "월요일",
+        "tue" => "화요일",
+        "wed" => "수요일",
+        "thu" => "목요일",
+        "fri" => "금요일",
+        "sat" => "토요일",
+        "sun" => "일요일"
+    ];
+    println!("mon={}", week["mon"]);
+    println!("wed={}", week["wed"]);
+}
+```
+
+#### `ch6/macro_html.rs`
+
+- **주요 개요**: 재귀적으로 HTML 구조를 출력하는 매크로
+- **매크로 정의**: `out_html`
+
+```rust
+// 재귀적으로 HTML 구조를 출력하는 매크로
+macro_rules! out_html {
+    // 인수가 없을 때 --- (*1)
+    () => {()};
+    // 인수가 1개일 때 --- (*2)
+    ($e:tt) => {print!("{}", $e)};
+    // 태그 [ 안쪽 ] 을 계속 지정하는 경우 --- (*3)
+    ($tag:ident [ $($inner:tt)* ] $($rest:tt)*) => {{
+        print!("<{}>", stringify!($tag));
+        out_html!($($inner)*);
+        println!("</{}>", stringify!($tag));
+        out_html!($($rest)*);
+    }};
+}
+fn main() {
+    // 매크로를 이용해 HTML 구조를 출력 --- (*4)
+    out_html!(
+        html [
+            head[title["test"]]
+            body[
+                h1["test"]
+                p ["This is test."]
+            ]
+        ]
+    );
+}
+```
+
+#### `ch6/mycalc.rs`
+
+- **주요 개요**: [no_mangle]
+- **주요 함수**: `rust_mul`
+
+```rust
+#[no_mangle]
+pub extern "C" fn rust_mul(a: isize, b: isize) -> isize {
+    a * b
+}
+```
+
+#### `ch6/mycalc_test.c`
+
+- **주요 개요**: include<stdio.h> Rust로 만든 함수를 정의
+- **C 소스 코드**: FFI(Foreign Function Interface)를 통한 Rust-C 상호 운용성 검증
+
+```c
+#include<stdio.h>
+
+// Rust로 만든 함수를 정의
+int rust_mul(int a, int b);
+
+int main() {
+  // Rust로 만든 함수를 실행
+  printf("%d\n", rust_mul(10, 8));
+  printf("%d\n", rust_mul(9, 9));
+  return 0;
+}
+```
+
+#### `ch6/mycalc_test.py`
+
+- **주요 개요**: Python에서 동적 라이브러리 이용
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+## Python에서 동적 라이브러리 이용
+import platform, os
+from ctypes import *
+
+## OS 확인 --- (*1)
+pf = platform.system()
+print(pf)
+
+## Windows --- (*2)
+if pf == 'Windows': libfile = 'mycalc.dll'
+## macOS
+elif pf == 'Darwin': libfile = 'libmycalc.dylib'
+## Linux
+else: libfile = 'libmycalc.so'
+
+## 동적 라이브러리 경로 지정 --- (*3)
+libpath = os.path.join(os.path.dirname(__file__), libfile)
+print("lib=", libpath)
+
+## 라이브러리 로드 --- (*4)
+mycalc = cdll.LoadLibrary(libpath)
+## Rust 라이브러리 실행 --- (*5)
+print(mycalc.rust_mul(100, 8))
+print(mycalc.rust_mul(8, 9))
+```
+
+#### `ch6/node_err.rs`
+
+- **구조체 정의**: `Node` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: `Option` Null 안전성, 불변 참조(`&`) 대여
+
+```rust
+use std::rc::Rc;
+use std::cell::RefCell;
+// 양방향 리스트 정의(순환 참조 문제 발생)
+struct Node {
+    data: isize,
+    prev: Option<Rc<RefCell<Node>>>,
+    next: Option<Rc<RefCell<Node>>>,
+}
+
+fn main() {
+    // 값 생성
+    let a = Rc::new(RefCell::new(
+            Node{data:10, prev:None, next:None}));
+    let b = Rc::new(RefCell::new(
+            Node{data:20, prev:None, next:None}));
+    // a와b를 서로 참조
+    b.borrow_mut().prev = Some(Rc::clone(&a));
+    a.borrow_mut().next = Some(Rc::clone(&b));
+    // 참조 카운트 확인
+    println!("a: {}", Rc::strong_count(&a));
+    println!("b: {}", Rc::strong_count(&b));
+    println!("{}", a.borrow().data);
+}
+```
+
+#### `ch6/node_fix.rs`
+
+- **구조체 정의**: `Node` - 사용자 정의 데이터 타입을 구조화한다.
+- **핵심 패턴**: `match` 패턴 매칭, `Option` Null 안전성, 불변 참조(`&`) 대여
+
+```rust
+use std::rc::{Rc,Weak};
+use std::cell::RefCell;
+// 양방향 리스트 정의
+struct Node {
+    data: isize,
+    prev: Option<Weak<RefCell<Node>>>, // 약한 참조
+    next: Option<Rc<RefCell<Node>>>, // 강한 참조
+}
+fn main() {
+    // 값 생성
+    let a = Rc::new(RefCell::new(
+            Node{data:10, prev:None, next:None}));
+    let b = Rc::new(RefCell::new(
+            Node{data:20, prev:None, next:None}));
+    // a와b를 서로 참조
+    a.borrow_mut().next = Some(Rc::clone(&b));
+    b.borrow_mut().prev = Some(Rc::downgrade(&a));
+    // 참조 카운트 확인
+    println!("a: {}", Rc::strong_count(&a));
+    println!("b: {}", Rc::strong_count(&b));
+    // 값 출력
+    println!("b.data= {}", b.borrow().data);
+    // b에서a의 값 얻기
+    match &b.borrow().prev {
+        None => {},
+        Some(prev) => {
+            //
+            let pa = prev.upgrade().unwrap();
+            println!("a.data= {}", pa.borrow().data);
+        },
+    };
+}
+```
+
+#### `ch6/pointer_test.rs`
+
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여
+
+```rust
+fn main() {
+    let val: i32 = 10;
+    let val_ptr: *const i32 = &val;
+    println!("val={}, *val={:?}", val, val_ptr);
+}
+```
+
+#### `ch6/rc_mod_err.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::rc::Rc;
+fn main() {
+    // 힙 영역에 i32 타입 값 1000을 저장
+    let mut a_rc = Rc::new(1000);
+    // a_rc 의 참조를 복제 --- (*1)
+    let mut b_rc = Rc::clone(&a_rc);
+    // b_rc 값 변경 시도
+    *b_rc += 100; // 에러가 발생하는 부분 --- (*2)
+    println!("{}", b_rc);
+}
+```
+
+#### `ch6/rc_mod_fix.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::rc::Rc;
+use std::cell::RefCell;
+fn main() {
+    // 힙 영역 안에 가변형 i32 타입 값 1000을 저장 --- (*1)
+    let a = Rc::new(RefCell::new(1000));
+    // 참조 카운터 증가 --- (*2)
+    let b = Rc::clone(&a);
+    // 값 변경 --- (*3)
+    *b.borrow_mut() += 100;
+    // 변경된 값 출력 --- (*4)
+    println!("{}", a.borrow());
+}
+```
+
+#### `ch6/rc_test_err.rs`
+
+```rust
+fn main() {
+    // 힙 영역에 i32 타입 값 저장  --- (*1)
+    let a_box = Box::new(1000);
+    {
+        let b_box = a_box; // 소유권 이동
+        println!("{}", b_box);
+    }
+    println!("{}", a_box); // 소유권이 변경됐으므로 이용 불가 --- (*3)
+}
+```
+
+#### `ch6/rc_test_fix.rs`
+
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+use std::rc::Rc;
+fn main() {
+    // 힙 영역에 i32 타입 값 저장 --- (*1)
+    let a_rc = Rc::new(1000);
+    {
+        // i32 타입을 참조하는 b_rc도 생성 --- (*2)
+        let b_rc = Rc::clone(&a_rc);
+        println!("{}", b_rc);
+        // a_rc의 참조 카운터 확인 --- (*3)
+        println!("참조 카운트 = {}", Rc::strong_count(&a_rc));
+    } // a_rc의 참조 카운트가 1 감소
+    println!("{}", a_rc); // Rc 타입이므로 이용 가능 --- (*4)
+    println!("참조 카운트 = {}", Rc::strong_count(&a_rc));
+}
+```
+
+#### `ch6/async_longtime/Cargo.toml`
+
+```toml
+[package]
+name = "async_longtime"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+```
+
+#### `ch6/async_longtime/src/main.rs`
+
+- **주요 함수**: `read_longtime`
+- **핵심 패턴**: `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+use tokio::time;
+
+#[tokio::main]
+async fn main() {
+    // 비동기 처리를 연속으로 실행 --- (*1)
+    for i in 1..=3 {
+        println!("#{} 시작", i);
+        // 비동기 처리 함수를 실행해 결과를 얻는다 --- (*2)
+        let s = read_longtime().await;
+        println!("{}", s);
+        // 비동기 처리는 블록에서도 사용 가능 --- (*3)
+        let s = async {
+            time::sleep(time::Duration::from_secs(1)).await;
+            String::from("길게 읽어들이기 완료(block)")
+        }.await;
+        println!("{}", s);
+    }
+}
+
+// 시간이 걸리는 함수 --- (*4)
+async fn read_longtime() -> String {
+    time::sleep(time::Duration::from_secs(1)).await;
+    String::from("길게 읽어들이기 완료(fn)")
+}
+```
+
+#### `ch6/async_spawn/Cargo.toml`
+
+```toml
+[package]
+name = "async_task"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+```
+
+#### `ch6/async_spawn/src/main.rs`
+
+- **주요 함수**: `say_later`
+- **핵심 패턴**: 불변 참조(`&`) 대여, 경량 OS 스레드 또는 비동기 태스크 생성 (`spawn`), `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+use tokio::time;
+
+// sec초 후 msg를 출력하는 비동기 함수 --- (*1)
+async fn say_later(sec: u64, msg: &str) {
+    time::sleep(time::Duration::from_secs(sec)).await;
+    println!("{}: {}", sec, msg);
+}
+
+#[tokio::main]
+async fn main() {
+    // spawn으로 병렬 실행 --- (*2)
+    tokio::spawn(say_later(3, "그냥 두었다"));
+    tokio::spawn(say_later(2, "콧등이 긁혀서 왔다"));
+    tokio::spawn(say_later(1, "마실 나갔던 고양이가"));
+    // 병렬 실행 완료까지 대기
+    time::sleep(time::Duration::from_secs(4)).await;
+    println!("------");
+
+    // join!으로 병렬 실행--- (*3)
+    tokio::join!(
+        say_later(2, "내 구두코도 긁혀 있었다"),
+        say_later(3, "정성껏 갈색 약을 발라 주었다"),
+        say_later(1, "전날 밤 늦게 귀가한"),
+    );
+
+}
+```
+
+#### `ch6/async_test/Cargo.toml`
+
+```toml
+[package]
+name = "async_test"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+```
+
+#### `ch6/async_test/src/main.rs`
+
+- **주요 개요**: 메인 함수 --- (*1) [tokio::main]
+- **주요 함수**: `say_later`
+- **핵심 패턴**: 불변 참조(`&`) 대여, `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+// 메인 함수 --- (*1)
+#[tokio::main]
+async fn main() {
+    // 비동기 함수 준비 --- (*2)
+    let f = say_later("포기에도 때가 있다.");
+
+    // 메시지 표시 --- (*3)
+    println!("아무 때나 포기하지 마라");
+
+    // 비동기 처리 실행 --- (*4)
+    f.await;
+}
+
+// 비동기 함수 정의 --- (*5)
+async fn say_later(msg: &'static str) {
+    println!("{}", msg);
+}
+```
+
+#### `ch6/cipher_browser/Cargo.toml`
+
+```toml
+[package]
+name = "cipher_browser"
+version = "0.1.0"
+edition = "2018"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+aes = "0.7.5"
+block-modes = "0.8.1"
+base64 = "0.13.0"
+sha2 = "0.9.8"
+getrandom = { version = "0.2", features = ["js"] }
+```
+
+#### `ch6/cipher_browser/server.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import http.server, socketserver
+Handler = http.server.SimpleHTTPRequestHandler
+Handler.extensions_map['.wasm'] = 'application/wasm'
+port = 8888
+with socketserver.TCPServer(("", port), Handler) as d:
+    print("[Running] http://localhost:{}".format(port))
+    try:
+        d.serve_forever()
+    except:
+        pass
+    finally:
+        d.server_close()
+```
+
+#### `ch6/cipher_browser/src/cipher_str.rs`
+
+- **주요 함수**: `encrypt, gen_iv, get_key, decrypt, enc_dec_test`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use aes::Aes256;
+use block_modes::{BlockMode, Cbc, block_padding::Pkcs7};
+use sha2::{Sha256, Digest};
+
+// 블록 암호의 종류와 암호 모드 지정 --- (*1)
+type AesCbc = Cbc<Aes256, Pkcs7>;
+const SALT: &str = "LFsMH#kL!IfY:dcEz9F/dvj17nUN";
+
+// password로 data를 암호화하는 함수 --- (*2)
+pub fn encrypt(password: &str, data: &str) -> String {
+    // 패스워드를 고정 길이 키로 변환 --- (*3)
+    let key = get_key(password);
+    let iv = gen_iv(); // 초기 벡터 구하기
+    // 암호화 --- (*4)
+    let cipher = AesCbc::new_from_slices(
+        &key, &iv).unwrap();
+    let result = cipher.encrypt_vec(data.as_bytes());
+    // 암호화 한 결과 앞에 iv를 추가 --- (*5)
+    let mut ivres: Vec<u8> = vec![];
+    ivres.extend(iv);
+    ivres.extend(result);
+    // BASE64로 인코딩해 반환 --- (*6)
+    base64::encode(ivres)
+}
+
+// 초기화 벡터(IV)를 무작위로 생성 --- (*7)
+fn gen_iv() -> Vec<u8> {
+    let mut res:Vec<u8> =
+        vec![0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0];
+    getrandom::getrandom(&mut res).unwrap();
+    res
+}
+
+// 패스워드로부터 32 바이트 암호 키 얻기 --- (*8)
+fn get_key(password: &str) -> Vec<u8> {
+    let pw:String = format!("{}::{}", password, SALT);
+    let mut h = Sha256::new();
+    h.update(pw.as_bytes());
+    h.finalize().to_vec()
+}
+
+// 복호화 함수 --- (*9)
+pub fn decrypt(password: &str, data: &str) -> String {
+    // 패스워드로부터 암호 키 얻기
+    let key = get_key(password);
+    let bytes = base64::decode(data).unwrap();
+    // 데이터의 앞에 있는 초기화 벡터 꺼내기
+    let iv = &bytes[..16];
+    // 복호화
+    let cipher = AesCbc::new_from_slices(&key, iv).unwrap();
+    let result = cipher.decrypt_vec(&bytes[16..]).unwrap();
+    String::from_utf8(result).unwrap()
+}
+
+#[cfg(test)]
+mod cipher_tests {
+    use super::*;
+    #[test]
+    fn enc_dec_test() {
+        // 함수 테스트 --- (*10)
+        let password = "wikibooks";
+        let data = "IT 도서 전문 출판사 위키북스";
+        let enc = encrypt(password, data);
+        let dec = decrypt(password, &enc);
+        assert_eq!(data, dec);
+    }
+}
+```
+
+#### `ch6/cipher_browser/src/lib.rs`
+
+- **주요 함수**: `encrypt, decrypt`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+extern crate wasm_bindgen;
+use wasm_bindgen::prelude::*;
+
+mod cipher_str;
+
+#[wasm_bindgen]
+pub fn encrypt(password: &str, data: &str) -> String {
+    cipher_str::encrypt(password, data)
+}
+#[wasm_bindgen]
+pub fn decrypt(password: &str, data: &str) -> String {
+    cipher_str::decrypt(password, data)
+}
+```
+
+#### `ch6/cipher_cmd/Cargo.toml`
+
+```toml
+[package]
+name = "cipher_cmd"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aes = "0.7.5"
+block-modes = "0.8.1"
+base64 = "0.13.0"
+sha2 = "0.9.8"
+getrandom = "0.2.3"
+```
+
+#### `ch6/cipher_cmd/src/cipher_str.rs`
+
+- **주요 함수**: `encrypt, gen_iv, get_key, decrypt, enc_dec_test`
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+use aes::Aes256;
+use block_modes::{BlockMode, Cbc, block_padding::Pkcs7};
+use sha2::{Sha256, Digest};
+
+// 블록 암호의 종류와 암호 모드 지정 --- (*1)
+type AesCbc = Cbc<Aes256, Pkcs7>;
+const SALT: &str = "LFsMH#kL!IfY:dcEz9F/dvj17nUN";
+
+// password로 data를 암호화하는 함수 --- (*2)
+pub fn encrypt(password: &str, data: &str) -> String {
+    // 패스워드를 고정 길이 키로 변환 --- (*3)
+    let key = get_key(password);
+    let iv = gen_iv(); // 초기 벡터 구하기
+    // 암호화 --- (*4)
+    let cipher = AesCbc::new_from_slices(
+        &key, &iv).unwrap();
+    let result = cipher.encrypt_vec(data.as_bytes());
+    // 암호화 한 결과 앞에 iv를 추가 --- (*5)
+    let mut ivres: Vec<u8> = vec![];
+    ivres.extend(iv);
+    ivres.extend(result);
+    // BASE64로 인코딩해 반환 --- (*6)
+    base64::encode(ivres)
+}
+
+// 초기화 벡터(IV)를 무작위로 생성 --- (*7)
+fn gen_iv() -> Vec<u8> {
+    let mut res:Vec<u8> =
+        vec![0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0];
+    getrandom::getrandom(&mut res).unwrap();
+    res
+}
+
+// 패스워드로부터 32 바이트 암호 키 얻기 --- (*8)
+fn get_key(password: &str) -> Vec<u8> {
+    let pw:String = format!("{}::{}", password, SALT);
+    let mut h = Sha256::new();
+    h.update(pw.as_bytes());
+    h.finalize().to_vec()
+}
+
+// 복호화 함수 --- (*9)
+pub fn decrypt(password: &str, data: &str) -> String {
+    // 패스워드로부터 암호 키 얻기
+    let key = get_key(password);
+    let bytes = base64::decode(data).unwrap();
+    // 데이터의 앞에 있는 초기화 벡터 꺼내기
+    let iv = &bytes[..16];
+    // 복호화
+    let cipher = AesCbc::new_from_slices(&key, iv).unwrap();
+    let result = cipher.decrypt_vec(&bytes[16..]).unwrap();
+    String::from_utf8(result).unwrap()
+}
+
+#[cfg(test)]
+mod cipher_tests {
+    use super::*;
+    #[test]
+    fn enc_dec_test() {
+        // 함수 테스트 --- (*10)
+        let password = "wikibooks";
+        let data = "IT 도서 전문 출판사 위키북스";
+        let enc = encrypt(password, data);
+        let dec = decrypt(password, &enc);
+        assert_eq!(data, dec);
+    }
+}
+```
+
+#### `ch6/cipher_cmd/src/main.rs`
+
+- **주요 함수**: `show_usage`
+- **핵심 패턴**: `match` 패턴 매칭, 불변 참조(`&`) 대여
+
+```rust
+mod cipher_str;
+use std::env;
+
+fn main() {
+    // 명령줄 인수 확인
+    let args: Vec<String> = env::args().collect();
+    if args.len() < 4 {
+        show_usage(); return;
+    }
+    // 명령줄 인수에서 값 얻기
+    let method = String::from(args[1].trim());
+    let password = String::from(args[2].trim());
+    let data = String::from(args[3].trim());
+    // 암호화·복호화
+    let result = match &method[..] {
+        "enc" => cipher_str::encrypt(&password, &data),
+        "dec" => cipher_str::decrypt(&password, &data),
+        _ => { show_usage(); return; },
+    };
+    println!("{}", result);
+}
+
+fn show_usage() {
+    println!("[USAGE] cipher_cmd (enc|dec) password data");
+}
+```
+
+#### `ch6/dlist/Cargo.toml`
+
+```toml
+[package]
+name = "dlist"
+version = "0.1.0"
+edition = "2018"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch6/dlist/src/dlist.rs`
+
+- **구조체 정의**: `Node, List, ListIter` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new, new_node, push, unshift, iter, next`
+- **핵심 패턴**: `match` 패턴 매칭, `Option` Null 안전성, 가변 참조(`&mut`) 대여
+
+```rust
+use std::rc::{Rc, Weak};
+use std::cell::RefCell;
+// 양방향 연결 리스트의 각 노드가 될 구조체 --- (*1)
+pub struct Node {
+    data: isize,
+    next: Option<Rc<RefCell<Node>>>, // 강한 참조
+    prev: Option<Weak<RefCell<Node>>>, // 약한 참조
+}
+// 양방향 연결 리스트 자체를 나타낼 구조체 --- (*2)
+pub struct List {
+    head: Option<Rc<RefCell<Node>>>,
+    foot: Option<Rc<RefCell<Node>>>,
+}
+// List 구조체의 메서드 구현 --- (*3)
+impl List {
+    pub fn new() -> Self { // 생성자
+        Self{ head: None, foot: None}
+    }
+    fn new_node(v: isize) -> Rc<RefCell<Node>> {
+        Rc::new(RefCell::new(Node{
+            data:v, next:None, prev:None}))
+    }
+    // 리스트의 끝에 값을 추가 --- (*4)
+    pub fn push(&mut self, v:isize) {
+        let n = List::new_node(v);
+        match self.foot.take() {
+            None => {
+                self.foot = Some(Rc::clone(&n));
+                self.head = Some(n);
+            },
+            Some(old_foot) => {
+                self.foot = Some(Rc::clone(&n));
+                n.borrow_mut().prev =
+                    Some(Rc::downgrade(&old_foot));
+                old_foot.borrow_mut().next = Some(n);
+            },
+        }
+    }
+    // 리스트의 앞에 값을 추가 --- (*5)
+    pub fn unshift(&mut self, v:isize) {
+        let n = List::new_node(v);
+        match self.head.take() {
+            None => {
+                self.foot = Some(Rc::clone(&n));
+                self.head = Some(n);
+            },
+            Some(old_head) => {
+                old_head.borrow_mut().prev =
+                    Some(Rc::downgrade(&n));
+                n.borrow_mut().next = Some(old_head);
+                self.head = Some(n);
+            }
+        }
+    }
+    // 반복자를 반환하는 메서드 --- (*6)
+    pub fn iter(&mut self) -> ListIter {
+        match &self.head {
+            None => ListIter{cur:None},
+            Some(head) => {
+                let head = Rc::clone(&head);
+                ListIter{cur: Some(head)}
+            },
+        }
+    }
+}
+// 반복자를 위한 구조체 --- (*7)
+pub struct ListIter {
+    pub cur: Option<Rc<RefCell<Node>>>,
+}
+// 반복자 구현 --- (*8)
+impl Iterator for ListIter {
+    type Item = isize;
+    fn next(&mut self) -> Option<Self::Item> {
+        match self.cur.take() {
+            None => None,
+            Some(cur) => {
+                let cb = cur.borrow();
+                let data = cb.data; // 현재 값을 얻음
+                match &cb.next { // 커서를 다음으로 옮김
+                    None => self.cur = None,
+                    Some(next) =>
+                        self.cur = Some(Rc::clone(&next)),
+                }
+                Some(data)
+            }
+        }
+    }
+}
+```
+
+#### `ch6/dlist/src/main.rs`
+
+```rust
+mod dlist;
+fn main() {
+    // 리스트 초기화
+    let mut list = dlist::List::new();
+    // 리스트의 끝에 값 추가
+    list.push(100);
+    list.push(110);
+    // 리스트이 앞에 값 추가
+    list.unshift(10);
+    list.unshift(20);
+    // 반복자로 값을 모두 표시
+    for v in list.iter() {
+        println!("{}", v);
+    }
+}
+```
+
+#### `ch6/ffi_mul/Cargo.toml`
+
+```toml
+[package]
+name = "ffi_mul"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libc = "0.2"
+
+[build-dependencies]
+cc = "1.0"
+```
+
+#### `ch6/ffi_mul/build.rs`
+
+```rust
+extern crate cc;
+
+fn main() {
+    // C 언어 소스 코드 컴파일
+    cc::Build::new()
+        .file("src/mycalc.c") // C 언어 소스 코드 파일 지정
+        .include("src")
+        .compile("mycalc"); // 출력할 라이브러리 이름 지정
+}
+```
+
+#### `ch6/ffi_mul/src/main.rs`
+
+- **주요 개요**: C 언어로 작성한 라이브러리의 이름 지정 --- (*1) [link(name="mycalc", kind="static")]
+- **주요 함수**: `mul`
+- **핵심 패턴**: `unsafe` 블록을 통한 로우 레벨 포인터 제어 및 C ABI FFI 연동
+
+```rust
+// C 언어로 작성한 라이브러리의 이름 지정 --- (*1)
+#[link(name="mycalc", kind="static")]
+extern "C" {
+    // C 언어에서 정의한 함수 지정
+    fn mul(a: isize, b: isize) -> isize;
+}
+
+fn main() {
+    // C 언어 함수 호출 --- (*2)
+    unsafe {
+        let n = mul(30, 5);
+        println!("{}", n);
+        let n = mul(8, 80);
+        println!("{}", n);
+    }
+}
+```
+
+#### `ch6/ffi_mul/src/mycalc.c`
+
+- **주요 개요**: include<stdio.h>
+- **C 소스 코드**: FFI(Foreign Function Interface)를 통한 Rust-C 상호 운용성 검증
+
+```c
+#include<stdio.h>
+
+int mul(int a, int b) {
+  return a * b;
+}
+```
+
+#### `ch6/macro_expand/Cargo.toml`
+
+```toml
+[package]
+name = "macro_expand"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+```
+
+#### `ch6/macro_expand/src/main.rs`
+
+- **매크로 정의**: `map_init`
+
+```rust
+macro_rules! map_init {
+    ( $($key:expr => $val:expr),* ) => {{
+        let mut tmp = std::collections::HashMap::new();
+        $(
+            // 반복해서 값 넣기 --- (*3)
+            tmp.insert($key, $val);
+        )*
+        tmp // 객체 반환 --- (*4)
+    }}
+}
+
+fn main() {
+    // 매크로로 HashMap 초기화 --- (*5)
+    let week = map_init![
+        "mon" => "월요일",
+        "tue" => "화요일",
+        "wed" => "수요일",
+        "thu" => "목요일",
+        "fri" => "금요일",
+        "sat" => "토요일",
+        "sun" => "일요일"
+    ];
+    println!("mon={}", week["mon"]);
+    println!("wed={}", week["wed"]);
+}
+```
+
+#### `ch6/peg_calc/Cargo.toml`
+
+```toml
+[package]
+name = "peg_calc"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+peg = "0.8"
+```
+
+#### `ch6/peg_calc/src/main.rs`
+
+```rust
+peg::parser!( grammar calc() for str {
+
+    // 기본이 되는 규칙 --- (*1)
+    pub rule eval() -> i64
+        = expr()
+
+    // 덧셈과 뺄셈용 규칙 추가 --- (*2)
+    rule expr() -> i64
+        = l:term() "+" r:expr()   { l + r }
+        / l:term() "-" r:expr()   { l - r }
+        / term()
+
+    // 곱셈과 나눗셈용 규칙 추가 --- (*3)
+    rule term() -> i64
+        = l:value() "*" r:term() { l * r }
+        / l:value() "/" r:term() { l / r }
+        / v:value()
+
+    // 값을 읽는 규칙 추가 --- (*4)
+    rule value() -> i64
+        = number()                  // 숫자 값
+        / "(" v:expr() ")" { v }   // (계산식)
+
+    // 숫자 값을 읽는 규칙 추가 --- (*5)
+    rule number() -> i64
+        = n:$(['0'..='9']+)
+        { n.parse().unwrap() }
+});
+
+fn main() {
+    // 계산
+    println!("{}", calc::eval("1+2*3").unwrap());
+    println!("{}", calc::eval("(1+2)*3").unwrap());
+    println!("{}", calc::eval("100/2-1").unwrap());
+}
+```
+
+#### `ch6/peg_plus/Cargo.toml`
+
+```toml
+[package]
+name = "peg_plus"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+peg = "0.8"
+```
+
+#### `ch6/peg_plus/src/main.rs`
+
+- **주요 개요**: 문법 규칙 시작 --- (*1)
+
+```rust
+// 문법 규칙 시작 --- (*1)
+peg::parser!( grammar calc() for str {
+    // 기본이 되는 규칙 추가 --- (*2)
+    pub rule eval() -> i64      // 규칙 이름
+        = term()                // 구문 정의
+
+    // 덧셈을 수행하는 규칙 추가 --- (*3)
+    rule term() -> i64          // 규칙 이름
+        = v1:num() "+" v2:num() // 구문 정의
+        { v1 + v2 }             // 동작
+
+    // 숫자 값을 읽는 규칙 추가 --- (*4)
+    rule num() -> i64               // 규칙 이름
+        = value:$(['0'..='9']+)     // 구문 정의
+        { value.parse().unwrap() }  // 동작
+});
+
+fn main() {
+    // 덧셈 계산식 실행 --- (*5)
+    println!("2+5={}", calc::eval("2+5").unwrap());
+    println!("8+2={}", calc::eval("8+2").unwrap());
+    println!("200+50={}", calc::eval("200+50").unwrap());
+}
+```
+
+#### `ch6/peg_tomato/Cargo.toml`
+
+```toml
+[package]
+name = "peg_tomato"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+peg = "0.8"
+```
+
+#### `ch6/peg_tomato/src/main.rs`
+
+- **주요 함수**: `test_run`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+mod parser;
+mod runner;
+mod node;
+use std::fs;
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() < 2 {
+        println!("[USAGE] peg_tomato file.tomato");
+        return;
+    }
+    // 파일 열기
+    let filename = &args[1];
+    let src = fs::read_to_string(filename).unwrap();
+    runner::run(&src);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn test_run() {
+        assert_eq!(runner::run("print 32"), 32);
+        assert_eq!(runner::run("print 1+2*3"), 7);
+        assert_eq!(runner::run(
+            "a=3;if a==3 { print 1 } else { print 0 }"), 1);
+        assert_eq!(runner::run(
+            "a=0;for i=1 to 10 { a=a+i }; print a"), 55);
+        assert_eq!(runner::run("print \"abc\""), 0);
+    }
+}
+```
+
+#### `ch6/peg_tomato/src/node.rs`
+
+- **주요 개요**: 문법 요소를 Node 라는 타입으로 정의 --- (*1) [derive(Debug, Clone)]
+- **열거형 정의**: `Node` - 다양한 상태 및 변형(variants)을 안전하게 모델링한다.
+- **주요 함수**: `calc, if_`
+
+```rust
+// 문법 요소를 Node 라는 타입으로 정의 --- (*1)
+#[derive(Debug, Clone)]
+pub enum Node {
+    Nop, // 아무것도 하지 않음
+    Number(i64), // 숫자 값을 나타냄
+    Calc(char, Box<Node>, Box<Node>), // 계산식
+    If(Box<Node>, Box<Vec<Node>>, Box<Vec<Node>>), // if문
+    For(String, i64, i64, Box<Vec<Node>>), // for문
+    Print(Box<Node>), // print문(계산 출력)
+    PrintStr(String), // print문(상수 출력)
+    SetVar(String, Box<Node>), // 변수 대입
+    GetVar(String), // 변수 참조
+}
+impl Node {
+    // Node::Calc 타입을 반환하는 함수 --- (*2)
+    pub fn calc(op: char, l: Node, r: Node) -> Node {
+        Node::Calc(op, Box::new(l), Box::new(r))
+    }
+    // Node::If 타입을 반환하는 함수 --- (*3)
+    pub fn if_(cond: Node, t: Vec<Node>, f: Vec<Node>) -> Node {
+        Node::If(Box::new(cond), Box::new(t), Box::new(f))
+    }
+}
+```
+
+#### `ch6/peg_tomato/src/parser.rs`
+
+```rust
+use peg;
+use crate::node::Node;
+// 토마토 언어 문법 정의 --- (*1)
+peg::parser!( pub grammar tomato() for str {
+    // 기본 규칙 정의 --- (*2)
+    pub rule parse() -> Vec<Node>
+        = v:sentences()
+    // 프로그램에서 복문을 쓸 수 있도록 한다 --- (*3)
+    rule sentences() -> Vec<Node>
+        = sentence() ** end_of_line()
+    // 구문 정의 --- (*4)
+    rule sentence() -> Node
+        = print() / if() / for() / let() / _ { Node::Nop }
+
+    // print문 정의 --- (*5)
+    rule print() -> Node
+        = "print" _ "\"" v:$([^ '"']*) "\""
+        { Node::PrintStr(v.to_string()) }
+        / "print" _ v:calc()
+        { Node::Print(Box::new(v)) }
+
+    // if문 정의 --- (*6)
+    rule if() -> Node = "if" _ v:if_cond() { v }
+    rule if_cond() -> Node
+        = if_elif() / if_else() / if_true_only()
+    rule if_elif() -> Node
+        = cond:calc() t:block() lf() "elif" _ f: if_cond()
+        { Node::if_(cond, t, vec![f]) }
+    rule if_else() -> Node
+        = cond:calc() t:block() lf() "else" _ f:block()
+        { Node::if_(cond, t, f) }
+    rule if_true_only() -> Node
+        = cond:calc() t:block()
+        { Node::if_(cond, t, vec![]) }
+    rule block() -> Vec<Node>
+        = "{" _ v:sentences() _ "}" _ { v }
+
+    // for문 정의 --- (*7)
+    rule for() -> Node
+        = "for" _ w:word() _ "=" _ start:number() _
+          "to" _ end:number() _ body:block()
+        { Node::For(w, start, end, Box::new(body)) }
+
+    // 변수 대입 정의 --- (*8)
+    rule let() -> Node
+        = w:word() _ "=" _ v:calc()
+        { Node::SetVar(w, Box::new(v))}
+
+    // 계산 처리 --- (*9)
+    rule calc() -> Node = comp()
+    rule comp() -> Node
+        = l:expr() "==" _ r:comp() { Node::calc('=', l, r) }
+        / l:expr() "!=" _ r:comp() { Node::calc('!', l, r) }
+        / l:expr() ">" _ r:comp() { Node::calc('>', l, r) }
+        / l:expr() ">=" _ r:comp() { Node::calc('g', l, r) }
+        / l:expr() "<" _ r:comp() { Node::calc('<', l, r) }
+        / l:expr() "<=" _ r:comp() { Node::calc('l', l, r) }
+        / expr()
+    rule expr() -> Node
+        = l:term() "+" _ r:calc() { Node::calc('+', l, r) }
+        / l:term() "-" _ r:calc() { Node::calc('-', l, r) }
+        / term()
+    rule term() -> Node
+        = l:val() "*" _ r:term() { Node::calc('*', l, r) }
+        / l:val() "/" _ r:term() { Node::calc('/', l, r) }
+        / l:val() "%" _ r:term() { Node::calc('%', l, r) }
+        / val()
+    rule val() -> Node
+        = "(" _ v:calc() _ ")" _ { v }
+        / v:number() _ { Node::Number(v) }
+        / v:word() _ { Node::GetVar(v) }
+    rule number() -> i64
+        = n:$(['0'..='9']+) { n.parse().unwrap() }
+    rule word() -> String // 변수명 정의 --- (*10)
+        = v:$(['a'..='z'|'A'..='Z'|'_']+ ['0'..='9']*)
+        { String::from(v) }
+
+    rule end_of_line() = [';' | '\n']+ _ // 문장 나누기
+    rule lf() = _ ['\n']* _ // 줄바꿈
+    rule _ = [' ' | '\t']* // 공백문자
+});
+```
+
+#### `ch6/peg_tomato/src/runner.rs`
+
+- **구조체 정의**: `Context` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `run_node, calc_op, run_nodes, run`
+- **핵심 패턴**: `match` 패턴 매칭, 가변 참조(`&mut`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy)
+
+```rust
+use std::collections::HashMap;
+use crate::parser::tomato;
+use crate::node::Node;
+
+// 프로그램 전체에서 이용할 컨텍스트 정의 --- (*1)
+struct Context {
+    // 변수와 값 저장
+    vars: HashMap<String, i64>,
+}
+
+// 구문 트리를 하나씩 실행 --- (*2)
+fn run_node(ctx: &mut Context, node: Node) -> i64 {
+    // 어떤 타입의 노드인지 판단
+    match node {
+        Node::Number(v) => v, // 숫자 값을 반환
+        Node::Calc(op, l, r) => { // 계산식 --- (*3)
+            calc_op(op, run_node(ctx, *l), run_node(ctx, *r))
+        },
+        Node::GetVar(name) => { // 숫자 값 얻기 --- (*4)
+            match ctx.vars.get(&name) {
+                Some(v) => *v,
+                None => 0,
+            }
+        },
+        Node::SetVar(name, node) => { // 변수 대입
+            let val = run_node(ctx, *node);
+            ctx.vars.insert(name, val);
+            val
+        },
+        Node::If(cond, true_n, false_n) => { // if 문 --- (*5)
+            let cond_v = run_node(ctx, *cond);
+            if cond_v > 0 {
+                run_nodes(ctx, &*true_n)
+            } else {
+                run_nodes(ctx, &*false_n)
+            }
+        },
+        Node::For(name, start, end, body) => { // for 문 --- (*6)
+            let mut r = 0;
+            let nodes = *body;
+            for i in start..=end {
+                ctx.vars.insert(name.clone(), i);
+                r = run_nodes(ctx, &nodes);
+            }
+            r
+        },
+        Node::PrintStr(v) => { println!("{}", v); 0}, // --- (*7)
+        Node::Print(node) => { // print文 --- (*8)
+            let v = run_node(ctx, *node);
+            println!("{}", v);
+            v
+        },
+        _ => 0,
+    }
+}
+// 연산자를 바탕으로 계산 --- (*9)
+fn calc_op(op: char, val_l:i64, val_r:i64) -> i64 {
+    match op {
+        '+' => val_l + val_r,
+        '-' => val_l - val_r,
+        '*' => val_l * val_r,
+        '/' => val_l / val_r,
+        '%' => val_l % val_r,
+        '=' => if val_l == val_r {1} else {0},
+        '!' => if val_l != val_r {1} else {0},
+        '>' => if val_l > val_r {1} else {0},
+        'g' => if val_l >= val_r {1} else {0},
+        '<' => if val_l < val_r {1} else {0},
+        'l' => if val_l <= val_r {1} else {0},
+        _ => 0,
+    }
+}
+// 반복해서 Node를 실행 --- (*10)
+fn run_nodes(ctx: &mut Context, nodes: &Vec<Node>) -> i64 {
+    let mut result = 0;
+    nodes.iter().for_each(|node| {
+        result = run_node(ctx, node.clone())});
+    result
+}
+// 프로그램을 실행할 함수 --- (*11)
+pub fn run(src: &str) -> i64 {
+    let nodes = tomato::parse(src).unwrap();
+    let mut ctx = Context{vars:HashMap::new()};
+    run_nodes(&mut ctx, &nodes)
+}
+```
+
+#### `ch6/scraping_shodou/Cargo.toml`
+
+```toml
+[package]
+name = "scraping_shodou"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+reqwest = "0.11.4"
+scraper = "0.12"
+urlencoding = "2.1"
+```
+
+#### `ch6/scraping_shodou/src/main.rs`
+
+- **주요 함수**: `download_images`
+- **핵심 패턴**: `Result`/`?` 에러 전파, 불변 참조(`&`) 대여, `async/await` 비동기 논블로킹 I/O 처리
+
+```rust
+use scraper::Selector;
+use std::{fs::File, io::Write};
+use tokio::time;
+
+#[tokio::main]
+async fn main() {
+    // 특정 제목을 가진 작품 목록을 다운로드 --- (*1)
+    for title in ["test", "yiy"] {
+        download_images(title).await;
+    }
+}
+
+// 지정한 제목의 이미지를 다운받는 함수 --- (*2)
+async fn download_images(title: &str) {
+    let shodou_url = "https://uta.pw/shodou";
+    // 제목으로 작품 검색 --- (*3)
+    let url = format!(
+        "{}/index.php?titles&show&title={}",
+        shodou_url,
+        urlencoding::encode(title));
+    // HTML 취득 --- (*4)
+    println!("get: {}", url);
+    let html = reqwest::get(url)
+        .await.unwrap()
+        .text().await.unwrap();
+    // HTML 구문 분석 --- (*5)
+    let doc = scraper::Html::parse_document(&html);
+    // img 태그 추출 --- (*6)
+    let sel = Selector::parse(".articles img").unwrap();
+    for (i, node) in doc.select(&sel).enumerate() {
+        // <img src="">의 src 속성 값 추출 --- (*7)
+        let src = node.value().attr("src").unwrap();
+        let img_url = format!("{}/{}", shodou_url, src);
+        println!("{}", img_url);
+        // 파일로 이미지를 저장 --- (*8)
+        let filename = format!("shodou_{}_{}.png", title, i);
+        let bytes = reqwest::get(img_url).await.unwrap()
+            .bytes().await.unwrap();
+        let mut file = File::create(filename).unwrap();
+        file.write_all(&bytes).unwrap();
+        // 대기 시간을 설정(중요) --- (*9)
+        time::sleep(time::Duration::from_millis(1000)).await;
+    }
+}
+```
+
+#### `ch6/slist/Cargo.toml`
+
+```toml
+[package]
+name = "slist"
+version = "0.1.0"
+edition = "2018"
+
+## See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+```
+
+#### `ch6/slist/src/main.rs`
+
+```rust
+mod slist;
+fn main() {
+    // 리스트 객체 생성
+    let mut list = slist::List::new();
+    // 리스트의 끝에 값을 추가
+    list.push(100);
+    list.push(200);
+    // 리스트의 앞에 값을 추가
+    list.unshift(10);
+    list.unshift(20);
+    // 지정한 인덱스에서 값 가져오기
+    println!("{}", list.get(0).unwrap());
+    println!("{}", list.get(1).unwrap());
+    println!("{}", list.get(2).unwrap());
+    println!("{}", list.get(3).unwrap());
+}
+```
+
+#### `ch6/slist/src/slist.rs`
+
+- **주요 개요**: 단방향 연결 리스트에서 사용할 한 요소의 구조체 --- (*1)
+- **구조체 정의**: `Node, List` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `new, unshift, push, get`
+- **핵심 패턴**: `match` 패턴 매칭, `Option` Null 안전성, 가변 참조(`&mut`) 대여
+
+```rust
+// 단방향 연결 리스트에서 사용할 한 요소의 구조체 --- (*1)
+pub struct Node {
+    data: isize,
+    link: Option<Box<Node>>,
+}
+// 단방향 연결 리스트 자체의 구조체  --- (*2)
+pub struct List {
+    head: Option<Box<Node>>,
+}
+// List 구조체의 메서드 구현 --- (*3)
+impl List {
+    pub fn new() -> Self { // 생성자
+        Self{head: None}
+    }
+    // 리스트의 제일 앞에 값을 추가 --- (*4)
+    pub fn unshift(&mut self, v:isize) {
+        let new_node = Node{data: v, link: self.head.take()};
+        self.head = Some(Box::new(new_node));
+    }
+    // 리스트의 제일 끝에 값을 추가 --- (*5)
+    pub fn push(&mut self, v:isize) {
+        // 새로운 값
+        let new_node = Node{data: v, link: None};
+        match self.head {
+            None => self.head = Some(Box::new(new_node)),
+            Some(ref mut head) => {
+                // 현재의 가장 끝 노드를 찾아 새로운 노드에 연결
+                let mut p = head;
+                loop {
+                    match p.link {
+                        None => { // 가장 끝 노드
+                            p.link = Some(Box::new(new_node));
+                            break;
+                        },
+                        Some(ref mut next) => p = next,
+                    }
+                }
+            }
+        }
+    }
+    // 지정한 인덱스의 값을 가져오기 --- (*6)
+    pub fn get(&self, index: isize) -> Option<isize> {
+        match self.head {
+            None => return None, // 리스트가 비어있을 때
+            Some(ref top) => {
+                // 지정한 인덱스 값 찾기
+                let mut p = top;
+                let mut i = 0;
+                loop {
+                    if i == index { // 찾았을 때
+                        return Some(p.data);
+                    }
+                    match p.link { // 다음 요소 찾기
+                        None => return None,
+                        Some(ref link) => p = link,
+                    }
+                    i += 1;
+                }
+            }
+        }
+    }
+}
+```
+
+#### `ch6/wasm_hello/Cargo.toml`
+
+```toml
+[package]
+name = "wasm_hello"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+```
+
+#### `ch6/wasm_hello/server.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import http.server, socketserver
+MIME에 application/wasm을 추가
+Handler = http.server.SimpleHTTPRequestHandler
+Handler.extensions_map['.wasm'] = 'application/wasm'
+## 서버 시작
+port = 8888
+with socketserver.TCPServer(("", port), Handler) as d:
+    print("[Running] http://localhost:{}".format(port))
+    try:
+        d.serve_forever()
+    except:
+        pass
+    finally:
+        d.server_close()
+```
+
+#### `ch6/wasm_hello/src/lib.rs`
+
+- **주요 함수**: `alert, hello, rust_mul`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+extern crate wasm_bindgen;
+use wasm_bindgen::prelude::*;
+
+// JavaScript 함수를 러스트에서 사용하기 위해 --- (*1)
+#[wasm_bindgen]
+extern {
+    // JavaScript의 alert 함수를 러스트에서 사용하기 위해
+    pub fn alert(s: &str);
+}
+
+// Rust로 JavaScript에서 사용할 함수를 정의 --- (*2)
+#[wasm_bindgen]
+pub fn hello(name: &str) {
+    let msg = format!("Hello, {}!", name);
+    alert(&msg);
+}
+#[wasm_bindgen]
+pub fn rust_mul(a:i32, b:i32) -> i32 {
+    a * b
+}
+```
+
+#### `ch6/wasm_tomato/Cargo.toml`
+
+```toml
+[package]
+name = "wasm_tomato"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+peg = "0.7"
+wasm-bindgen = "0.2"
+```
+
+#### `ch6/wasm_tomato/server.py`
+
+- **역할**: 러스트 코드와 대응되는 동일 기능의 파이썬 구현체로서, 동적 타이핑과 가비지 컬렉션 기반 동작 방식을 보여준다.
+
+```python
+import http.server, socketserver
+
+MIME에 application/wasm을 추가
+Handler = http.server.SimpleHTTPRequestHandler
+Handler.extensions_map['.wasm'] = 'application/wasm'
+
+## 서버 시작
+port = 8888
+with socketserver.TCPServer(("", port), Handler) as d:
+    print("[Running] http://localhost:{}".format(port))
+    try:
+        d.serve_forever()
+    except:
+        pass
+    finally:
+        print("close")
+        d.server_close()
+```
+
+#### `ch6/wasm_tomato/src/lib.rs`
+
+- **주요 함수**: `tomato_run`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+extern crate wasm_bindgen;
+mod runner;
+mod parser;
+mod node;
+use wasm_bindgen::prelude::*;
+
+#[wasm_bindgen]
+pub fn tomato_run(src: &str) -> String {
+    runner::run(src)
+}
+```
+
+#### `ch6/wasm_tomato/src/node.rs`
+
+- **주요 개요**: 문법 요소를 Node 라는 타입으로 정의 --- (*1) [derive(Debug, Clone)]
+- **열거형 정의**: `Node` - 다양한 상태 및 변형(variants)을 안전하게 모델링한다.
+- **주요 함수**: `calc, if_`
+
+```rust
+// 문법 요소를 Node 라는 타입으로 정의 --- (*1)
+#[derive(Debug, Clone)]
+pub enum Node {
+    Nop, // 아무것도 하지 않음
+    Number(i64), // 숫자 값을 나타냄
+    Calc(char, Box<Node>, Box<Node>), // 계산식
+    If(Box<Node>, Box<Vec<Node>>, Box<Vec<Node>>), // if문
+    For(String, i64, i64, Box<Vec<Node>>), // for문
+    Print(Box<Node>), // print문(계산 출력)
+    PrintStr(String), // print문(상수 출력)
+    SetVar(String, Box<Node>), // 변수 대입
+    GetVar(String), // 변수 참조
+}
+impl Node {
+    // Node::Calc 타입을 반환하는 함수 --- (*2)
+    pub fn calc(op: char, l: Node, r: Node) -> Node {
+        Node::Calc(op, Box::new(l), Box::new(r))
+    }
+    // Node::If 타입을 반환하는 함수 --- (*3)
+    pub fn if_(cond: Node, t: Vec<Node>, f: Vec<Node>) -> Node {
+        Node::If(Box::new(cond), Box::new(t), Box::new(f))
+    }
+}
+```
+
+#### `ch6/wasm_tomato/src/parser.rs`
+
+```rust
+use peg;
+use crate::node::Node;
+// 토마토 언어 문법 정의 --- (*1)
+peg::parser!( pub grammar tomato() for str {
+    // 기본 규칙 정의 --- (*2)
+    pub rule parse() -> Vec<Node>
+        = v:sentences()
+    // 프로그램에서 복문을 쓸 수 있도록 한다 --- (*3)
+    rule sentences() -> Vec<Node>
+        = sentence() ** end_of_line()
+    // 구문 정의 --- (*4)
+    rule sentence() -> Node
+        = print() / if() / for() / let() / _ { Node::Nop }
+
+    // print문 정의 --- (*5)
+    rule print() -> Node
+        = "print" _ "\"" v:$([^ '"']*) "\""
+        { Node::PrintStr(v.to_string()) }
+        / "print" _ v:calc()
+        { Node::Print(Box::new(v)) }
+
+    // if문 정의 --- (*6)
+    rule if() -> Node = "if" _ v:if_cond() { v }
+    rule if_cond() -> Node
+        = if_elif() / if_else() / if_true_only()
+    rule if_elif() -> Node
+        = cond:calc() t:block() lf() "elif" _ f: if_cond()
+        { Node::if_(cond, t, vec![f]) }
+    rule if_else() -> Node
+        = cond:calc() t:block() lf() "else" _ f:block()
+        { Node::if_(cond, t, f) }
+    rule if_true_only() -> Node
+        = cond:calc() t:block()
+        { Node::if_(cond, t, vec![]) }
+    rule block() -> Vec<Node>
+        = "{" _ v:sentences() _ "}" _ { v }
+
+    // for문 정의 --- (*7)
+    rule for() -> Node
+        = "for" _ w:word() _ "=" _ start:number() _
+          "to" _ end:number() _ body:block()
+        { Node::For(w, start, end, Box::new(body)) }
+
+    // 변수 대입 정의 --- (*8)
+    rule let() -> Node
+        = w:word() _ "=" _ v:calc()
+        { Node::SetVar(w, Box::new(v))}
+
+    // 계산 처리 --- (*9)
+    rule calc() -> Node = comp()
+    rule comp() -> Node
+        = l:expr() "==" _ r:comp() { Node::calc('=', l, r) }
+        / l:expr() "!=" _ r:comp() { Node::calc('!', l, r) }
+        / l:expr() ">" _ r:comp() { Node::calc('>', l, r) }
+        / l:expr() ">=" _ r:comp() { Node::calc('g', l, r) }
+        / l:expr() "<" _ r:comp() { Node::calc('<', l, r) }
+        / l:expr() "<=" _ r:comp() { Node::calc('l', l, r) }
+        / expr()
+    rule expr() -> Node
+        = l:term() "+" _ r:calc() { Node::calc('+', l, r) }
+        / l:term() "-" _ r:calc() { Node::calc('-', l, r) }
+        / term()
+    rule term() -> Node
+        = l:val() "*" _ r:term() { Node::calc('*', l, r) }
+        / l:val() "/" _ r:term() { Node::calc('/', l, r) }
+        / l:val() "%" _ r:term() { Node::calc('%', l, r) }
+        / val()
+    rule val() -> Node
+        = "(" _ v:calc() _ ")" _ { v }
+        / v:number() _ { Node::Number(v) }
+        / v:word() _ { Node::GetVar(v) }
+    rule number() -> i64
+        = n:$(['0'..='9']+) { n.parse().unwrap() }
+    rule word() -> String // 변수명 정의 --- (*10)
+        = v:$(['a'..='z'|'A'..='Z'|'_']+ ['0'..='9']*)
+        { String::from(v) }
+
+    rule end_of_line() = [';' | '\n']+ _ // 문장 나누기
+    rule lf() = _ ['\n']* _ // 줄바꿈
+    rule _ = [' ' | '\t']* // 공백문자
+});
+```
+
+#### `ch6/wasm_tomato/src/runner.rs`
+
+- **구조체 정의**: `Context` - 사용자 정의 데이터 타입을 구조화한다.
+- **주요 함수**: `run_node, calc_op, run_nodes, run`
+- **핵심 패턴**: `match` 패턴 매칭, 가변 참조(`&mut`) 대여, 명시적 `.clone()`을 통한 깊은 복사(Deep Copy)
+
+```rust
+use std::collections::HashMap;
+use crate::parser::tomato;
+use crate::node::Node;
+
+struct Context {
+    vars: HashMap<String, i32>,
+    output: String,
+}
+
+fn run_node(ctx: &mut Context, node: Node) -> i32 {
+    match node {
+        Node::Number(v) => v,
+        Node::Calc(op, l, r) => {
+            calc_op(op, run_node(ctx, *l), run_node(ctx, *r))
+        },
+        Node::GetVar(name) => {
+            match ctx.vars.get(&name) {
+                Some(v) => *v,
+                None => 0,
+            }
+        },
+        Node::SetVar(name, node) => {
+            let val = run_node(ctx, *node);
+            ctx.vars.insert(name, val);
+            val
+        },
+        Node::If(cond, true_n, false_n) => {
+            let cond_v = run_node(ctx, *cond);
+            if cond_v > 0 {
+                run_nodes(ctx, &*true_n)
+            } else {
+                run_nodes(ctx, &*false_n)
+            }
+        },
+        Node::For(name, start, end, body) => {
+            let mut r = 0;
+            let nodes = *body;
+            for i in start..=end {
+                ctx.vars.insert(name.clone(), i);
+                r = run_nodes(ctx, &nodes);
+            }
+            r
+        },
+        Node::PrintStr(v) => {
+            ctx.output += &format!("{}\n", v);
+            0
+        },
+        Node::Print(node) => {
+            let v = run_node(ctx, *node);
+            ctx.output += &format!("{}\n", v);
+            v
+        },
+        _ => 0,
+    }
+}
+
+fn calc_op(op: char, val_l:i32, val_r:i32) -> i32 {
+    match op {
+        '+' => val_l + val_r,
+        '-' => val_l - val_r,
+        '*' => val_l * val_r,
+        '/' => val_l / val_r,
+        '%' => val_l % val_r,
+        '=' => if val_l == val_r {1} else {0},
+        '!' => if val_l != val_r {1} else {0},
+        '>' => if val_l > val_r {1} else {0},
+        'g' => if val_l >= val_r {1} else {0},
+        '<' => if val_l < val_r {1} else {0},
+        'l' => if val_l <= val_r {1} else {0},
+        _ => 0,
+    }
+}
+fn run_nodes(ctx: &mut Context, nodes: &Vec<Node>) -> i32 {
+    let mut result = 0;
+    nodes.iter().for_each(|node| {
+        result = run_node(ctx, node.clone())});
+    result
+}
+pub fn run(src: &str) -> String {
+    let nodes = match tomato::parse(src) {
+        Ok(res) => res,
+        Err(e) => return e.to_string(),
+    };
+    let mut ctx = Context{
+        vars:HashMap::new(),
+        output:String::new()
+    };
+    let r = run_nodes(&mut ctx, &nodes);
+    if ctx.output == "" {
+        return format!("{}", r);
+    } else {
+        return ctx.output.clone();
+    }
+}
+```
+
+#### `ch6/wasm_hello/index.html`
+
+- **역할**: WebAssembly로 빌드된 Rust 함수를 브라우저 JavaScript에서 호출하고 결과를 DOM에 표시하는 인터페이스
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Wasm Hello</title>
+</head>
+<body>
+  <h1>Rust Wasm Hello</h1>
+  <div id="msg"></div>
+  <script type="module">
+    import init, { hello } from "./pkg/wasm_hello.js";
+    async function run() {
+      await init();
+      const msg = hello("WebAssembly & Rust");
+      document.getElementById("msg").innerText = msg;
+    }
+    run();
+  </script>
+</body>
+</html>
+```
+
+#### `ch6/wasm_tomato/index.html`
+
+- **역할**: 브라우저 상에서 Rust 기반 Tomato 프로그래밍 언어 인터프리터를 WebAssembly로 실행하는 웹 UI
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>WASM Tomato Interpreter</title>
+</head>
+<body>
+  <h1>Tomato Runner in Browser (Rust + WASM)</h1>
+  <textarea id="src" rows="10" cols="60">
+print "=== Fibonacci ==="
+a = 1
+b = 1
+for i = 1 to 10 {
+  print a
+  tmp = a + b
+  a = b
+  b = tmp
+}
+  </textarea><br>
+  <button id="runBtn">실행</button>
+  <pre id="output"></pre>
+  <script type="module">
+    import init, { run_tomato } from "./pkg/wasm_tomato.js";
+    async function setup() {
+      await init();
+      document.getElementById("runBtn").onclick = () => {
+        const code = document.getElementById("src").value;
+        const res = run_tomato(code);
+        document.getElementById("output").innerText = res;
+      };
+    }
+    setup();
+  </script>
+</body>
+</html>
+```
+
+#### `ch6/cipher_browser/index.html`
+
+- **역할**: WebAssembly로 시저 암호화 및 복호화를 실시간 수행하는 브라우저 클라이언트 UI
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>WASM Cipher</title>
+</head>
+<body>
+  <h1>Caesar Cipher with WebAssembly</h1>
+  <input type="text" id="plain" placeholder="암호화할 평문 입력" value="HELLO RUST">
+  <input type="number" id="shift" value="3">
+  <button id="encBtn">암호화</button>
+  <p>암호문: <span id="cipherResult"></span></p>
+  <script type="module">
+    import init, { encrypt, decrypt } from "./pkg/cipher_browser.js";
+    async function start() {
+      await init();
+      document.getElementById("encBtn").onclick = () => {
+        const txt = document.getElementById("plain").value;
+        const shift = parseInt(document.getElementById("shift").value, 10);
+        const enc = encrypt(txt, shift);
+        document.getElementById("cipherResult").innerText = enc;
+      };
+    }
+    start();
+  </script>
+</body>
+</html>
+```
+
+#### `ch6/peg_tomato/fib.tomato`
+
+- **역할**: Tomato 스크립트 언어로 작성된 피보나치 수열 예제
+
+```tomato
+a = 1
+b = 1
+print a
+print b
+for i = 3 to 10 {
+    c = a + b
+    print c
+    a = b
+    b = c
+}
+```
+
+#### `ch6/peg_tomato/fizzbuzz.tomato`
+
+- **역할**: Tomato 스크립트 언어로 작성된 FizzBuzz 구현 예제
+
+```tomato
+for i = 1 to 20 {
+    if i % 15 == 0 {
+        print "FizzBuzz"
+    } else if i % 3 == 0 {
+        print "Fizz"
+    } else if i % 5 == 0 {
+        print "Buzz"
+    } else {
+        print i
+    }
+}
+```
+
+#### `ch6/peg_tomato/sum1to.tomato`
+
+- **역할**: Tomato 스크립트 언어로 작성된 1부터 10까지의 합 계산 예제
+
+```tomato
+total = 0
+for i = 1 to 10 {
+    total = total + i
+}
+print total
+```
+
+### 정리
+
+- `Box`는 크기 확정, `Rc`는 공유 소유, `RefCell`은 런타임 차용 검사를 담당한다.
+- 재귀 자료구조는 간접 참조(포인터) 없이는 크기를 정할 수 없다.
+- 매크로는 컴파일 시점에 코드를 만들므로 런타임 비용이 없다.
+- PEG는 문법을 선언적으로 적고, 재귀 descent 파서를 자동 생성한다.
+- WASM과 FFI는 러스트 코드가 다른 실행 환경과 만나는 두 방향의 경계다.
+
+> **다음 장** — 여기까지가 본문이다. 부록 A에서는 컴파일 에러를 통해 앞의 개념을 다시 확인한다.
+
+## 부록
+
+## 부록 A. 컴파일 에러로 다시 읽는 러스트
+
+이 부록에서 다루는 것
+
+- 정수 타입 불일치(`i64`와 `i32`)
+- 정수를 문자열로 바꿀 때의 타입 문제
+- 참조를 두 번 빌릴 때의 충돌
+- `split` 결과의 타입과 문자열 리터럴 이스케이프
+
+왜 이 부록을 읽는가
+
+이 부록은 앞의 장들에서 스쳐 지나간 컴파일 에러를 다시 붙잡는다. 각 항목은 에러가 나는 코드와 고친 코드의 쌍으로 되어 있다. 에러 메시지를 먼저 읽고, 어느 규칙에 걸렸는지 생각한 뒤, 수정본을 보는 순서로 읽으면 좋다.
+
+`i64_i32_err.rs`는 타입이 다른 정수를 섞어 쓸 때 발생하는 문제다. 파이썬에서는 모두 같은 정수지만 러스트에서는 비트 폭이 다르면 다른 타입이다. `int_to_str_err.rs`는 정수를 문자열로 바꾸는 과정에서 `to_string`과 포매팅이 어떻게 다른지 보여 준다. `ref2_err.rs`는 같은 값을 가변으로 두 번 빌리려 할 때의 충돌이고, `split_err.rs`는 `split`이 돌려주는 반복자와 `collect`의 타입을 맞추는 문제다. 마지막 `str_quote_err.rs`는 문자열 리터럴 안의 따옴표 처리다.
+
+에러 메시지를 읽는 습관은 러스트에서 특히 중요하다. 컴파일러는 문제의 위치뿐 아니라 **어떤 규칙을 위반했는지**, 그리고 대안까지 제시한다.
+
+### 예제 코드
+
+#### `apx1/i64_i32_err.rs`
+
+`i32` 값을 `i64` 변수에 그대로 넣으면 컴파일되지 않는다. 정수 타입은 비트 폭까지 타입의 일부이기 때문이다.
+
+```rust
+fn main() {
+    // i32 타입 변수를 정의
+    let n: i32 = 100;
+    // i64 타입에 i32 타입 값을 대입
+    let m: i64 = n; // ← 에러
+    println!("{},{}", n, m);
+}
+```
+
+#### `apx1/i64_i32_fix.rs`
+
+`as i64`로 명시적으로 변환하면 해결된다. 변환이 일어나는 지점이 코드에 드러난다는 것이 러스트의 방식이다.
+
+```rust
+fn main() {
+    // i32 타입 변수를 정의
+    let n: i32 = 100;
+    // i64 타입에 i32 타입 값을 대입
+    let m: i64 = n as i64; // as를 이용해 i64 타입으로 변환
+    println!("{},{}", n, m);
+}
+```
+
+#### `apx1/int_to_str_err.rs`
+
+함수 안에서 만든 `String`의 참조를 반환하면, 함수가 끝나는 순간 값이 사라져 참조가 매달린다. 컴파일러가 이 수명을 거부한다.
+
+- **주요 함수**: `int_to_str`
+- **핵심 패턴**: 불변 참조(`&`) 대여
+
+```rust
+fn int_to_str(value: i64) -> &str {
+    let s = format!("{}", value);
+    return &s;
+}
+fn main() {
+    let s = int_to_str(256);
+    println!("{}", s);
+}
+```
+
+#### `apx1/int_to_str_fix.rs`
+
+참조 대신 `String` 자체를 반환하면 소유권이 호출자에게 넘어가 안전하다.
+
+- **주요 개요**: 숫자를 문자열로 변환하는 함수
+- **주요 함수**: `int_to_str`
+
+```rust
+// 숫자를 문자열로 변환하는 함수
+fn int_to_str(value: i64) -> String {
+    let s = format!("{}", value);
+    s
+}
+fn main() {
+    let s = int_to_str(256);
+    println!("{}", s);
+}
+```
+
+#### `apx1/ref2_err.rs`
+
+같은 값을 가변으로 두 번 빌리면, 두 참조가 동시에 값을 바꿀 수 있다. 컴파일러는 이 가능성을 허용하지 않는다.
+
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+fn main() {
+    // 문자열 생성
+    let mut s = String::from("벼는 익을수록 고개를 숙인다");
+    // 참조 값 얻기
+    let ref1 = &mut s;
+    let ref2 = &mut s; // ← 에러 발생
+    // 값 출력
+    println!("ref1={}, ref2={}", ref1, ref2);
+}
+```
+
+#### `apx1/ref2_fix.rs`
+
+스코프를 나누어 첫 번째 참조가 끝난 뒤 두 번째 참조를 만든다. 빌림이 겹치지 않으면 문제없다.
+
+- **핵심 패턴**: 가변 참조(`&mut`) 대여
+
+```rust
+fn main() {
+    // 문자열 생성
+    let mut s = String::from("벼는 익을수록 고개를 숙인다");
+    // 연속으로 가변 참조를 사용하려면 스코프를 나눈다
+    {
+        let ref1 = &mut s;
+        println!("ref1={}", ref1);
+    } // 여기서 ref1은 파기된다
+    {
+        let ref2 = &mut s;
+        println!("ref2={}", ref2);
+    }
+}
+```
+
+#### `apx1/split_err.rs`
+
+`split`은 `&str`을 돌려주는 반복자이므로, `Vec<String>`으로 바로 모을 수 없다. 원소 타입을 맞춰야 한다.
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    let target = "aaa,bbb,ccc";
+    let lines:Vec<String> = target.split(",").collect();
+    println!("{:?}", lines);
+}
+```
+
+#### `apx1/split_fix.rs`
+
+`map(|s| s.to_string())`으로 각 조각을 소유하는 `String`으로 바꾼 뒤 모은다.
+
+- **핵심 패턴**: `Result`/`?` 에러 전파
+
+```rust
+fn main() {
+    let target = "aaa,bbb,ccc";
+    // for 문을 사용해 Vec<String> 으로 변환
+    let mut lines = vec![];
+    for line in target.split(",") {
+        lines.push(line.to_string());
+    }
+    println!("{:?}", lines);
+    // map을 사용해 Vec<String> 으로 변환
+    let lines:Vec<String> =
+        target.split(",").map(|s| s.to_string()).collect();
+    println!("{:?}", lines);
+}
+```
+
+#### `apx1/str_quote_err.rs`
+
+문자열 리터럴은 큰따옴표, 단일 문자는 작은따옴표다. `{}`도 포맷 문자열 안에 있어야 한다.
+
+```rust
+
+fn main() {
+    // 에러
+    let s = 'Hello, World!';
+    println!('{}', s);
+}
+```
+
+#### `apx1/str_quote_fix.rs`
+
+큰따옴표로 문자열을 만들고, 포맷 문자열 전체를 `println!`의 첫 인자로 넘긴다.
+
+```rust
+fn main() {
+    let s = "Hello, World!";
+    println!("{}", s);
+}
+```
+
+### 정리
+
+- 정수 타입이 다르면 명시적으로 변환해야 한다.
+- 에러 메시지의 'help'와 'note'는 수정 방향을 알려 주는 힌트다.
+- 빌림 규칙 위반은 대개 소유권이나 수명 설계를 바꾸면 해결된다.
+
+
