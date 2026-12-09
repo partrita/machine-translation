@@ -1,1313 +1,207 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
-
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-<meta name="author" content="레오 바바우타(Leo Babauta)">
-
-<title>포커스 – Machine translation</title>
-<style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-</style>
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>포커스 - 기계 번역 모음</title>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../journaling-habit/index.html" rel="next">
-<link href="../dopamine-detox/index.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-edf42d386188a2f38fe5b5996bd1cee7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-46e012f61922189f535c18d281633e2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-edf42d386188a2f38fe5b5996bd1cee7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "일치 없음",
-    "search-matching-documents-text": "일치된 문서",
-    "search-copy-link-title": "검색 링크 복사",
-    "search-hide-matches-text": "추가 검색 결과 숨기기",
-    "search-more-match-text": "추가 검색결과",
-    "search-more-matches-text": "추가 검색결과",
-    "search-clear-button-title": "제거",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "취소",
-    "search-submit-button-title": "검색",
-    "search-label": "검색"
-  }
-}</script>
+        <!-- Custom HTML head -->
 
+        <meta name="description" content="여러 영문 책을 한국어로 기계 번역하여 제공합니다.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
 
-</head>
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
 
-<body class="nav-sidebar floating quarto-light">
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
 
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../atomic-habits-workbook/index.html">생산성, 습관 및 삶의 설계</a></li><li class="breadcrumb-item"><a href="../focus-simplicity-manifesto-book/index.html"><span class="chapter-title">포커스</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">Machine translation</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="검색"></div>
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-a0d22d2a.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-5c87700a.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
         </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">기계 번역 모음</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Thinking Forth</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../thinking-forth/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Thinking Forth: 문제 해결을 위한 언어와 철학</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">컴퓨터 과학과 수학의 기초</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../linux-commands/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">기초 리눅스 명령어</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../elements-of-computing-systems/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">컴퓨팅 시스템의 구성 요소</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../linear-algebra/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">선형대수학: 이론과 실습</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../advanced-algorithms-ds/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">고급 알고리즘과 자료구조</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../hamming-science-engineering/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">과학과 공학을 하는 기술</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">프로그래밍 언어와 파이썬</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../effective-python/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">효율적인 파이썬</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../swift-for-py/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">파이썬 개발자를 위한 Swift</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Rust 생태계</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../learn-rust/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">파이썬 개발자를 위한 Rust</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../rust-essentials/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rust 핵심 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../rust-best-practices/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rust 프로그래밍 베스트 프랙티스</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../async-rust/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">비동기 Rust</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../rust-tui/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rust 기반 TUI 개발 완벽 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../rustc-guide/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rust 컴파일러 개발 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../rust-python/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rust-Python 바인딩</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">소프트웨어 설계와 개발자 커리어</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../software-architecture-decisions/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">소프트웨어 아키텍처 의사결정</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../think-like-cto/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CTO처럼 생각하라</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../beyond-vibe-coding/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">바이브 코딩 너머</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../writing-for-developers/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">개발자를 위한 글쓰기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../pragmatic-programmer/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">실용주의 프로그래머</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">소프트웨어 설계</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../philosophy-of-software-design/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">소프트웨어 설계 철학</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../domain-driven-design/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">도메인 주도 설계</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">인공지능과 머신러닝</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../why-machines-learn/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">머신은 어떻게 학습하는가</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../ai-in-action/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI의 실제 적용</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../building-ai-products/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI 제품 만들기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../genai-fastapi/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">FastAPI로 AI 서비스 구축</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../llm-privacy-security/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">LLM 프라이버시와 보안</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../nexus-harari/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">넥서스</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../accelerando/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">컴퓨팅 시스템의 구성 요소</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
- <span class="menu-text">데이터 과학과 데이터 엔지니어링</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../data-analysis/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이터 분석 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../py-gapminder/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">파이썬 데이터 분석 및 시각화 실습</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../becoming-a-data-head/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이터 헤드 되기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../financial-data-engineering/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">금융 데이터 엔지니어링</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../data-engineering-best-practices/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이터 엔지니어링 실습</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../designing-data-intensive-apps/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이터 집약적 애플리케이션 설계</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../data-and-goliath/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이터와 골리앗</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../dataviz/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이터 시각화 실습</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../storytelling-with-data/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이터 스토리텔링</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
- <span class="menu-text">인과추론과 통계 모델링</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../causal-inf-r/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R을 이용한 인과 추론</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../causal-inference-what-if/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">인과추론 개론</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../causal-inference-statistics/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">통계학에서의 인과추론</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../biostatistics-dummies/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">바보도 이해하는 생명통계학</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
- <span class="menu-text">생명정보학과 계산생물학</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../py-biologists/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">생명정보학 프로그래밍(초급)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../py-bioinformatics/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">생명정보학 프로그래밍(중급)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../advanced-python-biologists/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">생물학자를 위한 고급 파이썬</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../effective-python-biologists/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">생물학자를 위한 효과적인 파이썬</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../seq-biopython/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Biopython을 이용한 심화 생명정보학 분석</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../manage-biodata/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">파이썬으로 생물학 데이터 관리하기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../streamline-lab-py/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">파이썬으로 연구실 효율화</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../practical-bioinformatics-lab/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">생명정보학 실용 매뉴얼</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../statistical-bioinformatics/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">계산통계학 핸드북</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../cancer-bioinformatics/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">암 생명정보학</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../cell-biology-numbers/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">숫자로 보는 세포생물학</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../dl-biology/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">생물학을 위한 딥러닝</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../llm-protein/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">단백질 생명정보학의 LLM</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true">
- <span class="menu-text">단백질 공학과 항체 치료제</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../protein-engineering/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">단백질 공학 실전 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../protein-engineering-report/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">단백질 공학: 현황 보고서</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../antibody-engineering/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">항체 엔지니어링: 방법과 프로토콜</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../antibody-therapeutics-dev/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">항체 치료제 개발</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../bispecific-antibodies/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">이중특이성 항체</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../fc-mediated-antibodies/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fc 매개 항체 활성</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../adc-methods/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADC 방법 및 프로토콜</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../adc-metabolic-dynamics/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADC 대사 동역학</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true">
- <span class="menu-text">면역학과 바이오마커</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../clinical-immunology/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">임상면역학</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../cancer-immunotherapy-methods/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">암 면역치료 방법과 프로토콜</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../biomarkers-immunotherapy/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">암 면역치료를 위한 바이오마커</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../cancer-biomarkers/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">암 바이오마커</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="true">
- <span class="menu-text">신약 개발과 바이오의약품 규제</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../ai-drug-discovery/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">약물 발견에서의 인공 지능</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../drug-development-academia/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">학술 환경에서의 신약 개발 실무 안내서</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../pkpd-integrated-textbook/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">약동학과 약력학</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../clinical-trials-brody/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">임상시험 제2판</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../biologics-safety/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">바이오의약품 치료의 안전성</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../biosimilarity-fda/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">바이오시밀러: FDA의 관점</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../healthcare-data/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">실습으로 배우는 의료 데이터</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../bad-pharma/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">제약사가 환자를 해치는 방법</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="true">
- <span class="menu-text">비즈니스, 전략 및 리더십</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../personal-mba/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">퍼스널 MBA</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../zero-to-one/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">제로 투 원</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../the-mom-test/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">엄마 테스트</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../making-futures-work/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">작동하는 미래 만들기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../marketing-research/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">마케팅 조사</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../latte-factor/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">라떼 팩터</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../five-types-of-wealth/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5가지 부의 비밀</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../one-minute-manager/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1분 매니저</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../rules-of-work/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">일의 법칙</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../working-caro/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">일하는 법</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../leaders-coaching-mentoring/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">리더의 코칭과 멘토링</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../leaders-emotional-agility/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">리더를 위한 정서적 민첩성 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../leaders-guide-influence/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">리더를 위한 영향력 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../leaders-guide-presenting/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">리더를 위한 프레젠테이션 가이드</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true">
- <span class="menu-text">커뮤니케이션과 설득</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../communication-book/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">의사소통의 책</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../how-we-communicate/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">우리는 어떻게 소통하는가?</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../just-listen/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">그냥 들어라</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../talk-like-ted/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TED처럼 말하기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../think-again-argue/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">다시 생각하기: 추론과 논증의 기술</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../beyond-your-bubble/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">버블 너머로</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../storytelling-user-experience/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">사용자 경험을 위한 스토리텔링</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="true">
- <span class="menu-text">글쓰기와 연구</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../how-to-read-a-book/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">어떻게 책을 읽을 것인가</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../infinite-jest-readers-guide/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">데이비드 포스터 월리스의 《무한한 농담》: 독자 안내서</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../elements-of-style/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">스타일의 요소들</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../craft-of-research/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">연구의 기술</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../how-to-write-essays/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">에세이 작성법</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../writing-to-learn/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">쓰면서 배우기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../everybody-needs-an-editor/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">누구나 편집자가 필요하다</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../improve-handwriting/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">손글씨 향상시키기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../manufacturing-consent/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">동의하게 만들기</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="true">
- <span class="menu-text">생산성, 습관 및 삶의 설계</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../atomic-habits-workbook/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">아토믹 해빗 워크북</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../high-5-habit/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">하이파이브 습관</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../deep-work/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">딥워크</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../now-habit/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">지금 습관</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../twelve-monotasks/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">열두 가지 단일 과업</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../pomodoro-technique/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">포모도로 테크닉</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../time-management-dummies/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">누구나 쉽게 배우는 시간 관리</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../little-guide-unprocrastination/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">미루지 않기 위한 작은 안내서</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../procrastination-burka/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">미루는 습관 극복하기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../dopamine-detox/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">도파민 디톡스</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../focus-simplicity-manifesto-book/index.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">포커스</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../journaling-habit/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">저널링 습관</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../love-to-learn/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">배우는 것을 사랑하기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../life-hacks/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">라이프핵</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../minimalist-guide/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">미니멀리스트 가이드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../live-more-with-less/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">더 살고 덜 쓰기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../art-of-laziness/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">게으름의 기술</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../art-creative-thinking/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">창의적 사고의 기술</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="true">
- <span class="menu-text">철학, 불교 및 영성</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../meditations-aurelius/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">명상록 (<em>Meditations</em>)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../meditations-hammond/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">명상록 (마틴 해먼드 역)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../letters-from-a-stoic/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">스토아 철학자의 편지</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../epictetus-discourses/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">담화록 및 선집</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../stoic-six-pack/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">스토아 철학 선집</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../little-book-of-stoicism/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">스토아 철학 입문(小要)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../shortness-of-life/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">짧은 인생에 대하여</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../life-is-short/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">인생은 짧고 이 책도 짧다</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../siddhartha/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">시다르타</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../suttanipata/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">숫타니파타 (Sutta Nipāta)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../i-am-a-strange-loop/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">나는 반응한다</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../anathem/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">아나템 (Anathem)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../children-of-time/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">시간의 아이들</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../permutation-city/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">거리 장면</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../starship-troopers/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">스타십 트루퍼스</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../moon-is-a-harsh-mistress/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">달은 무자비한 밤의 여왕</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../zones-of-thought/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">사고의 영역 시리즈 (The Zones of Thought Series)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">시간의 수레바퀴 (The Wheel of Time)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/00-new-spring.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">0권: 새로운 봄 (New Spring)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/01-eye-of-the-world.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1권: 세상의 눈 (The Eye of the World)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/02-the-great-hunt.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2권: 대사냥 (The Great Hunt)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/03-the-dragon-reborn.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3권: 다시 태어난 용 (The Dragon Reborn)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/04-the-shadow-rising.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4권: 솟아오르는 그림자 (The Shadow Rising)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/05-the-fires-of-heaven.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5권: 천상의 불꽃 (The Fires of Heaven)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/06-lord-of-chaos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6권: 혼돈의 군주 (Lord of Chaos)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/07-a-crown-of-swords.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7권: 검의 왕관 (A Crown of Swords)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/08-the-path-of-daggers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8권: 단도들의 길 (The Path of Daggers)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/09-winters-heart.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9권: 겨울의 심장 (Winter’s Heart)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/10-crossroads-of-twilight.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">시간의 수레바퀴 합본 (0–14권)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/11-knife-of-dreams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11권: 칼날의 꿈 (Knife of Dreams)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/12-the-gathering-storm.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12권: 폭풍의 조짐 (The Gathering Storm)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/13-towers-of-midnight.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13권: 자정의 탑 (Towers of Midnight)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wheel-of-time/14-a-memory-of-light.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">14권: 빛의 기억 (A Memory of Light)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../bible/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">성경</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../mindfulness-dummies/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">바보도 이해하는 마음챙김</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../waking-up/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">깨어남</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../power-of-now/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">지금 이 순간의 힘</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="true">
- <span class="menu-text">심리학과 자기계발</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="true" aria-label="토글 섹션">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../ego-is-the-enemy/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">에고는 적이다</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../stop-worrying-start-living/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">자기관리론</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../ikigai/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">이키가이</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../awakening-ikigai/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">이키가이의 각성</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../me-but-better/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">더 나아진 나</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../single-on-purpose/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">혼자라서 완성되는 사람</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../you-are-badass/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">넌 그냥 쩌는 사람이야</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../let-them-theory/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">내버려두기</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../everything-is-fcked/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">나는 완전 망했다</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../david-and-goliath/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">다윗과 골리앗</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../truth-about-everything/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">모든 것에 대한 진실</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../science-of-living/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">삶의 과학</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wicked/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">위키드</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../essay-change-think/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">당신의 생각을 바꾸는 101가지 생각</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../how-to-disagree-better/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">이견을 더 잘 표현하는 법</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
     </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">목차</h2>
-   
-  <ul>
-  <li><a href="#포커스" id="toc-포커스" class="nav-link active" data-scroll-target="#포커스">포커스</a>
-  <ul class="collapse">
-  <li><a href="#서론" id="toc-서론" class="nav-link" data-scroll-target="#서론">1: 서론</a>
-  <ul class="collapse">
-  <li><a href="#내-이야기" id="toc-내-이야기" class="nav-link" data-scroll-target="#내-이야기">내 이야기</a></li>
-  </ul></li>
-  <li><a href="#산만함의-시대" id="toc-산만함의-시대" class="nav-link" data-scroll-target="#산만함의-시대">2: 산만함의 시대</a>
-  <ul class="collapse">
-  <li><a href="#간단한-질문" id="toc-간단한-질문" class="nav-link" data-scroll-target="#간단한-질문">간단한 질문</a></li>
-  </ul></li>
-  <li><a href="#집중을-찾아야-하는-이유" id="toc-집중을-찾아야-하는-이유" class="nav-link" data-scroll-target="#집중을-찾아야-하는-이유">3: 집중을 찾아야 하는 이유</a>
-  <ul class="collapse">
-  <li><a href="#산만함이-창의성을-해치는-방식" id="toc-산만함이-창의성을-해치는-방식" class="nav-link" data-scroll-target="#산만함이-창의성을-해치는-방식">산만함이 창의성을 해치는 방식</a></li>
-  <li><a href="#산만함을-이기고-창조하기" id="toc-산만함을-이기고-창조하기" class="nav-link" data-scroll-target="#산만함을-이기고-창조하기">산만함을 이기고 창조하기</a></li>
-  <li><a href="#집중-산만함-그리고-행복" id="toc-집중-산만함-그리고-행복" class="nav-link" data-scroll-target="#집중-산만함-그리고-행복">집중, 산만함, 그리고 행복</a></li>
-  </ul></li>
-  <li><a href="#연결-끊기의-아름다움" id="toc-연결-끊기의-아름다움" class="nav-link" data-scroll-target="#연결-끊기의-아름다움">4: 연결 끊기의 아름다움</a>
-  <ul class="collapse">
-  <li><a href="#연결-끊기의-이점" id="toc-연결-끊기의-이점" class="nav-link" data-scroll-target="#연결-끊기의-이점">연결 끊기의 이점</a></li>
-  <li><a href="#연결-끊는-방법" id="toc-연결-끊는-방법" class="nav-link" data-scroll-target="#연결-끊는-방법">연결 끊는 방법</a></li>
-  <li><a href="#연결-중독을-이겨내는-법" id="toc-연결-중독을-이겨내는-법" class="nav-link" data-scroll-target="#연결-중독을-이겨내는-법">연결 중독을 이겨내는 법</a></li>
-  </ul></li>
-  <li><a href="#집중-의식" id="toc-집중-의식" class="nav-link" data-scroll-target="#집중-의식">5: 집중 의식</a></li>
-  <li><a href="#산만함-줄이기" id="toc-산만함-줄이기" class="nav-link" data-scroll-target="#산만함-줄이기">6: 산만함 줄이기</a>
-  <ul class="collapse">
-  <li><a href="#산만함의-흐름" id="toc-산만함의-흐름" class="nav-link" data-scroll-target="#산만함의-흐름">산만함의 흐름</a></li>
-  <li><a href="#산만함을-줄여야-하는-이유와-방법" id="toc-산만함을-줄여야-하는-이유와-방법" class="nav-link" data-scroll-target="#산만함을-줄여야-하는-이유와-방법">산만함을 줄여야 하는 이유와 방법</a></li>
-  <li><a href="#중요한-인정" id="toc-중요한-인정" class="nav-link" data-scroll-target="#중요한-인정">중요한 인정</a></li>
-  <li><a href="#정보-디톡스" id="toc-정보-디톡스" class="nav-link" data-scroll-target="#정보-디톡스">정보 디톡스</a></li>
-  <li><a href="#마치며" id="toc-마치며" class="nav-link" data-scroll-target="#마치며">마치며</a></li>
-  </ul></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
-<!-- main -->
-<main class="content" id="quarto-document-content">
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../atomic-habits-workbook/index.html">생산성, 습관 및 삶의 설계</a></li><li class="breadcrumb-item"><a href="../focus-simplicity-manifesto-book/index.html"><span class="chapter-title">포커스</span></a></li></ol></nav>
-<div class="quarto-title">
-<h1 class="title"><span class="chapter-title">포커스</span></h1>
-<p class="subtitle lead">방해받는 시대의 단순함 선언문</p>
-</div>
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
 
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
 
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
 
-<div class="quarto-title-meta">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
-    <div>
-    <div class="quarto-title-meta-heading">저자</div>
-    <div class="quarto-title-meta-contents">
-             <p>레오 바바우타(Leo Babauta) </p>
-          </div>
-  </div>
-    
-  
-    
-  </div>
-  
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
 
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
 
-</header>
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
 
-<section id="포커스" class="level1">
-<h1>포커스</h1>
-<section id="서론" class="level2">
-<h2 class="anchored" data-anchor-id="서론">1: 서론</h2>
-<blockquote class="blockquote">
-<p>“미소 짓고, 숨을 고르며, 천천히 걸어가세요.”<br>
-— 틱낫한(Thích Nhất Hạnh)</p>
+                    <h1 class="menu-title">기계 번역 모음</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/partrita/machine-translation" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <hr>
+<h2 id="title-포커스-subtitle-방해받는-시대의-단순함-선언문-author-레오-바바우타leo-babauta-lang-ko"><a class="header" href="#title-포커스-subtitle-방해받는-시대의-단순함-선언문-author-레오-바바우타leo-babauta-lang-ko">title: “포커스”
+subtitle: “방해받는 시대의 단순함 선언문”
+author: “레오 바바우타(Leo Babauta)”
+lang: ko</a></h2>
+<h1 id="포커스"><a class="header" href="#포커스">포커스</a></h1>
+<h2 id="1-서론"><a class="header" href="#1-서론">1: 서론</a></h2>
+<blockquote>
+<p>“미소 짓고, 숨을 고르며, 천천히 걸어가세요.”<br>— 틱낫한(Thích Nhất Hạnh)</p>
 </blockquote>
 <p>이 책은 결코 길지 않습니다. 현대인의 삶을 구석구석 해부하고 방대한 처방을 늘어놓는 거창한 대작도 아닙니다.</p>
 <p>이 책은 짧고 단순하며 간결함을 지향합니다. 우리는 온갖 산만함이 넘쳐나는 세상에서 무언가를 창조하려 할 때 마주치는 몇 가지 핵심 문제를 다룰 것입니다. 그리고 그 문제들을 풀 수 있는 단순하고 명쾌한 방법들을 함께 살펴보고자 합니다.</p>
 <p>놀랍게도 바로 이 단순한 책의 중심에, 오늘날 우리가 겪는 수많은 어려움을 풀어낼 열쇠가 놓여 있습니다. 목표를 성취하고 생산적으로 일하는 방식부터, 패스트푸드와 운동 부족 속에서 건강을 지키는 일, 그리고 혼란과 소음 한가운데서 단순함과 마음의 평화를 찾는 일까지 모두 해당합니다.</p>
-<p>그 열쇠는 아주 단순합니다. 바로 <strong>집중(Focus)</strong>입니다.</p>
+<p>그 열쇠는 아주 단순합니다. 바로 **집중(Focus)**입니다.</p>
 <p>집중에 몰입하는 능력은 지난 수년 동안 잊고 지냈던 방식으로 우리가 무언가를 창조할 수 있도록 이끌어 줍니다. 삶의 속도를 늦추고 내면의 평화를 되찾게 해주며, 삶을 단순하게 정돈하여 더 적은 것, 가장 본질적인 것, 진정으로 중요한 것에 몰입할 수 있게 돕습니다.</p>
-<p>그 과정에서 우리는 ’더 작은 것’에 집중하는 지혜를 배웁니다. 이는 세상과 맺는 우리의 관계를 근본적으로 변화시킵니다. 단순히 “적을수록 많다(Less is more)”가 아니라, “덜어낼수록 더 좋다(Less is better)”라는 깨달음입니다. 작은 것에 집중할 때 우리는 훨씬 더 효과적인 사람이 됩니다. 덜 일하고 덜 복잡해지면서, 진정으로 중요한 가치를 누릴 자유 시간을 더 많이 확보하게 됩니다. 명확한 선택을 내림으로써, 개인으로서도 사회 전체로서도 심각한 문제를 야기했던 과잉의 악순환을 멈출 수 있습니다.</p>
+<p>그 과정에서 우리는 ’더 작은 것’에 집중하는 지혜를 배웁니다. 이는 세상과 맺는 우리의 관계를 근본적으로 변화시킵니다. 단순히 “적을수록 많다(Less is more)“가 아니라, “덜어낼수록 더 좋다(Less is better)“라는 깨달음입니다. 작은 것에 집중할 때 우리는 훨씬 더 효과적인 사람이 됩니다. 덜 일하고 덜 복잡해지면서, 진정으로 중요한 가치를 누릴 자유 시간을 더 많이 확보하게 됩니다. 명확한 선택을 내림으로써, 개인으로서도 사회 전체로서도 심각한 문제를 야기했던 과잉의 악순환을 멈출 수 있습니다.</p>
 <p>집중, 작은 것, 덜어냄, 단순함. 이것이 바로 우리가 함께 다룰 핵심 개념들이며, 여러분 삶의 모든 영역에 풍성한 결실을 맺어줄 것입니다.</p>
-<section id="내-이야기" class="level3">
-<h3 class="anchored" data-anchor-id="내-이야기">내 이야기</h3>
+<h3 id="내-이야기"><a class="header" href="#내-이야기">내 이야기</a></h3>
 <p>혹시 저를 처음 접하시는 분들을 위해 간단히 소개하자면, 저는 단순한 삶을 다루는 인기 블로그 ’젠 해비츠(Zen Habits)’의 운영자이자 베스트셀러 《The Power of Less》의 저자, 레오 바바우타입니다.</p>
 <p>단순함, 집중, 덜어냄—이 개념들은 제 인생에 거대한 계시와도 같았습니다. 지난 몇 년간 저는 한 번에 딱 한 가지씩 변화를 시도하고, 창조하기 위해 온전히 몰입하는 법을 배웠으며, 삶을 단순하게 비워내고 본질적인 것에 집중함으로써 인생을 송두리째 바꾸었습니다.</p>
 <p>이 아이디어들이 얼마나 강력한 힘을 발휘하는지 저의 경험을 나누고 싶습니다. 이는 저 개인에게만 통한 것이 아니라, 수많은 독자들의 삶에서도 놀라운 변화를 이끌어냈기 때문입니다.</p>
 <p>한 번에 오직 한 가지에만 집중하고, 아주 작은 발걸음부터 차근차근 내딛으며 저는 수많은 습관을 바꾸어 나갔습니다. 담배를 완전히 끊었고, 달리기를 시작했으며, 건강한 식습관을 갖게 되었습니다. 아침 일찍 일어나는 아침형 인간이 되었고, 주변을 깔끔하게 정돈하는 습관을 들였습니다.</p>
 <p>또한 한 번에 하나의 프로젝트에만 전념하며 집중과 즐거움의 힘을 발휘해 상상 이상으로 많은 성과를 이루어냈습니다. 마라톤과 철인 3종 경기를 여러 차례 완주했고, 복잡했던 삶을 단순하게 정돈했으며, 쌓여 있던 빚을 모두 청산했습니다. 세계적인 영향력을 지닌 블로그와 사업을 일구어냈고, 여러 권의 책을 집필하는 등 수많은 결실을 거두었습니다.</p>
 <p>이 방법은 분명하게 효과를 발휘합니다. 그리고 여러분 역시 온전히 집중할 수 있고, 삶을 단순하게 가꿀 수 있으며, 인생을 새롭게 바꿀 수 있다는 사실을 깨닫는 순간, 형언할 수 없는 깊은 해방감을 느끼게 될 것입니다.</p>
-</section>
-</section>
-<section id="산만함의-시대" class="level2">
-<h2 class="anchored" data-anchor-id="산만함의-시대">2: 산만함의 시대</h2>
-<blockquote class="blockquote">
-<p>“우리의 삶은 사소한 일들에 의해 허비된다. 단순하게, 단순하게 살라.”<br>
-— 헨리 데이비드 소로(Henry David Thoreau)</p>
+<h2 id="2-산만함의-시대"><a class="header" href="#2-산만함의-시대">2: 산만함의 시대</a></h2>
+<blockquote>
+<p>“우리의 삶은 사소한 일들에 의해 허비된다. 단순하게, 단순하게 살라.”<br>— 헨리 데이비드 소로(Henry David Thoreau)</p>
 </blockquote>
 <p>우리는 참으로 기묘한 시대에 살고 있습니다. 흔히 ’정보화 시대’라고 부르지만, 다른 관점에서 보면 ’산만함의 시대’라고 불러도 과언이 아닙니다.</p>
 <p>인류 역사상 산만함이 전혀 없었던 시대는 없었습니다. 모닥불 주위를 맴도는 날파리를 쫓는 일부터, 책상 위에 수북이 쌓인 우편물과 요란하게 울리는 전화를 상대하는 일까지 늘 방해 요소는 존재했습니다. 하지만 지금처럼 산만함이 방대하고 압도적이며 강렬하고 집요했던 적은 단 한 번도 없었습니다. 울려 퍼지는 전화벨은 차치하더라도, 끊임없이 쏟아지는 이메일 알림, 소셜 미디어 메시지, 브라우저에 열려 있는 수십 개의 탭, 24시간 켜진 채 쉼 없이 신호음을 울려대는 스마트폰은 차원이 다른 문제입니다. 우리는 그 어느 때보다 촘촘히 연결되어 정보의 바다에 목까지 잠겨 있으며, 주의를 빼앗으려는 포화 속에서 정신없이 소용돌이치는 멀티태스킹의 함정에 빠져 있습니다.</p>
@@ -1332,7 +226,7 @@ ul.task-list li input[type="checkbox"] {
 <p>디지털 기술은 우리의 일상 전체를 집어삼키고 있습니다. 저 역시 누구보다 기술의 혜택을 사랑하고 활용하는 사람이지만, 이 새로운 생활양식이 몰고 올 근본적인 결과를 냉철하게 성찰해 볼 필요가 있습니다.</p>
 <p>우리는 너무나 짧은 시간 안에 이 초연결 라이프스타일을 받아들였지만, 정작 이를 감당할 정신적·문화적 준비는 전혀 되어 있지 않았습니다. 하루의 대부분을 연결된 채 살아가는 방식을 통제할 효과적인 전략도, 건강한 문화적 규범도 정립하지 못했으며, 과연 이것이 진정으로 행복하고 의미 있는 삶의 방식인지에 대한 사회적 합의조차 이루지 못했습니다. 대처할 준비가 갖춰지기도 전에 우리는 거대한 디지털 바다 한가운데로 내던져진 셈입니다.</p>
 <p>이것은 사회의 기대이다</p>
-<p>어느 날 아침 문득 깨달음을 얻고 “나는 이제부터 이 산만함의 시대에 어떤 방식으로도 휘둘리지 않겠다”고 결심했다고 가정해 봅시다. 과연 우리는 아무런 대가 없이 손쉽게 빠져나올 수 있을까요?</p>
+<p>어느 날 아침 문득 깨달음을 얻고 “나는 이제부터 이 산만함의 시대에 어떤 방식으로도 휘둘리지 않겠다“고 결심했다고 가정해 봅시다. 과연 우리는 아무런 대가 없이 손쉽게 빠져나올 수 있을까요?</p>
 <p>물론 개인적인 결단을 내릴 수는 있습니다. 하지만 여러분은 끊임없는 접속과 즉각적인 반응을 당연하게 여기는 거대한 사회적 기대와 맞서 싸워야 합니다.</p>
 <p>좋은 예로, 제가 과거에 이메일 확인을 전면 중단하겠다고 선언했던 경험이 있습니다. 매일 수백 통의 메일에 답장하느라 소진되는 시간을 줄이고, 제가 진정으로 사랑하는 일, 즉 깊이 있는 글을 쓰고 창작하는 일에 집중하기 위한 결정이었습니다. 저는 이것이 제 삶을 지키기 위한 지극히 당연한 선택이라고 여겼지만, 예상보다 훨씬 많은 사람에게서 격렬한 반응이 쏟아졌습니다. 어떤 이들은 거대한 사회적 통념에서 벗어날 용기를 냈다며 진심 어린 응원을 보냈습니다. 반면 어떤 이들은 자신이 무시당했다고 느끼며 큰 분노를 표출했습니다. 제가 그들의 소통 방식을 경시한다고 오해하거나, 상시 연락 가능한 상태를 유지하지 않는 저를 오만한 ‘프리마돈나’ 취급을 하기도 했습니다.</p>
 <p>흥미로운 사실은, 불과 10여 년 전만 해도 이메일을 상시 확인하지 않는 사람이 태반이었고, 누구도 그것을 문제 삼지 않았다는 점입니다.</p>
@@ -1340,15 +234,11 @@ ul.task-list li input[type="checkbox"] {
 <p>늘 접속해 있는 것, 끊임없이 쏟아지는 산만함의 물결 속에서 한 조각이 되어 머무는 것—이것이 오늘날 사회가 우리에게 요구하는 기본값이 되었습니다. 그리고 이 거대한 기대에 역행하기란 대단히 어렵습니다. 큰 용기를 내거나, 타인의 시선과 비난을 담담히 감수할 단단한 각오가 필요하기 때문입니다.</p>
 <p>우리는 언제 이런 삶의 방식에 서명하고 동의했던 것일까요? 우리는 결코 이러한 과도한 기대에 동의한 적이 없습니다. 하지만 지난 10여 년 사이에 이러한 문화는 단단히 굳어졌고, 이제는 벗어나기 힘든 족쇄가 되었습니다.</p>
 <p>제가 말씀드리고 싶은 것은 기술을 전면 거부하고 원시시대로 돌아가자는 것이 아닙니다. 삶의 주도권을 되찾아 다시 생각해보자는 것입니다. 기술과 시스템이 우리의 행복과 성장에 맞추어 작동하도록 사회적 기대를 재설정해야 합니다. 우리가 시스템의 노예가 되는 것이 아니라 말입니다.</p>
-<section id="간단한-질문" class="level3">
-<h3 class="anchored" data-anchor-id="간단한-질문">간단한 질문</h3>
+<h3 id="간단한-질문"><a class="header" href="#간단한-질문">간단한 질문</a></h3>
 <p>스스로의 상태를 점검해 볼 수 있는 간단한 연습을 제안합니다. 이 장을 읽는 동안 여러분은 몇 번이나 주의가 흐트러졌습니까? 다른 탭을 열거나 다른 일을 하고 싶은 충동을 몇 번이나 느꼈습니까? 문득 딴생각이 떠올라 스마트폰을 만지작거리거나 이메일, 메신저를 확인한 적은 없습니까? 주의가 분산되려는 충동을 애써 참아낸 적은 몇 번입니까? 읽는 도중 주변의 소음이나 화면의 알림이 방해한 적은 몇 번이었습니까? 누군가 말을 걸어 집중을 끊으려 하지는 않았습니까?</p>
 <p>가장 이상적인 환경이라면 이 모든 질문의 답은 ’0’이어야 마땅합니다. 아무런 방해 없이 텍스트에 온전히 몰입할 수 있어야 하기 때문입니다. 하지만 현대인의 대다수는 사방에서 몰아치는 산만함의 공격을 받습니다. 이 간단한 질문에 솔직히 답해보는 것만으로도, 우리가 처한 현실을 생생하게 자각하게 될 것입니다.</p>
-</section>
-</section>
-<section id="집중을-찾아야-하는-이유" class="level2">
-<h2 class="anchored" data-anchor-id="집중을-찾아야-하는-이유">3: 집중을 찾아야 하는 이유</h2>
-<blockquote class="blockquote">
+<h2 id="3-집중을-찾아야-하는-이유"><a class="header" href="#3-집중을-찾아야-하는-이유">3: 집중을 찾아야 하는 이유</a></h2>
+<blockquote>
 <p>— 마르쿠스 아우렐리우스(Marcus Aurelius)</p>
 </blockquote>
 <p>어떤 방식으로든 세상에 무언가를 만들어내는 사람이라면, ’집중’은 당신에게 가장 소중한 자산이어야 합니다.</p>
@@ -1370,8 +260,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>결국 현대 사회를 살아가는 우리 대다수는 어떤 형태로든 무언가를 만들어내는 ’창조자’입니다.</p>
 <p>그리고 무언가를 만들어내는 우리 모두에게 집중은 생명과도 같습니다. 온전한 몰입 없이 가치 있는 결과물을 만들어내기란 불가능에 가깝기 때문입니다.</p>
-<section id="산만함이-창의성을-해치는-방식" class="level3">
-<h3 class="anchored" data-anchor-id="산만함이-창의성을-해치는-방식">산만함이 창의성을 해치는 방식</h3>
+<h3 id="산만함이-창의성을-해치는-방식"><a class="header" href="#산만함이-창의성을-해치는-방식">산만함이 창의성을 해치는 방식</a></h3>
 <p>블로그 글을 읽고, 소셜 미디어에 글을 올리고, 이메일에 답장하고, 메신저로 대화를 나누면서 동시에 깊이 있는 결과물을 창작하기란 대단히 어렵습니다. 사실상 이 모든 일을 동시에 진행하며 창조적인 작업을 해내는 것은 불가능합니다.</p>
 <p>물론 작업을 하다가 틈틈이 이메일을 확인하고, 다시 작업으로 돌아오는 식으로 창작과 소비·소통을 번갈아 할 수는 있습니다. 우리 모두가 흔히 겪는 일상입니다.</p>
 <p>하지만 그런 방식이 과연 얼마나 효과적일까요? 창작 작업과 이메일 확인 같은 소통 활동 사이를 오갈 때마다, 우리는 소중한 창작 시간뿐만 아니라 고도의 집중력까지 조금씩 갉아먹히게 됩니다. 뇌는 작업 모드를 전환할 때마다 상당한 에너지와 ’전환 비용(switching cost)’을 치러야 합니다. 그 결과 모드를 바꿀 때마다 창조적 사고의 흐름은 끊기고 작업 속도는 느려지며 깊은 통찰은 산산이 부서집니다.</p>
@@ -1381,17 +270,13 @@ ul.task-list li input[type="checkbox"] {
 <p>한 가지 분명히 해둘 점이 있습니다. 정보 소비와 타인과의 소통 자체가 창작자에게 무조건 해로운 것은 아닙니다. 오히려 적절한 소통과 정보 습득은 큰 도움이 됩니다. 이를 완전히 단절하라는 뜻이 아닙니다. 동료와의 소통은 협업을 가능케 하며, 진정한 협업은 창조력을 몇 배로 증폭시킵니다. 함께 대화하고 아이디어를 주고받을 때 새로운 영감을 얻고, 서로의 지혜를 배우며, 혼자서는 결코 상상할 수 없었던 놀라운 결과물을 만들어낼 수 있습니다.</p>
 <p>양질의 정보를 소비하는 것 역시 창의성의 중요한 자양분이 됩니다. 타인의 훌륭한 성취에서 영감을 얻고, 새로운 지식을 흡수하며, 창작을 위한 풍부한 원재료를 수집할 수 있기 때문입니다.</p>
 <p>하지만 명심해야 합니다. <strong>소비와 소통은 창조 그 자체가 아닙니다.</strong> 그것들은 창작을 돕는 밑거름일 뿐, 결국에는 온전히 홀로 앉아 무언가를 직접 만들어내야 합니다. 일어서서 행동하든 책상 앞에 앉든, 마침내 스스로 창조해내는 고독한 집중의 시간이 반드시 필요합니다.</p>
-</section>
-<section id="산만함을-이기고-창조하기" class="level3">
-<h3 class="anchored" data-anchor-id="산만함을-이기고-창조하기">산만함을 이기고 창조하기</h3>
+<h3 id="산만함을-이기고-창조하기"><a class="header" href="#산만함을-이기고-창조하기">산만함을 이기고 창조하기</a></h3>
 <p>문제가 창조, 소비, 소통이라는 서로 다른 활동들이 뒤섞여 서로를 방해하는 데 있다면, 해결책은 명확합니다. <strong>각 활동의 시간을 명확히 분리하는 것</strong>입니다. 정보를 소비하고 소통하는 시간과, 온전히 창조에 몰입하는 시간을 철저하게 나누어야 합니다.</p>
 <p>물론 말처럼 쉬운 일이 아니라는 점은 잘 알고 있습니다.</p>
 <p>하지만 이 책이 전하고자 하는 핵심이 바로 이것입니다. 어떻게 하면 이 과정들을 명쾌하게 분리해낼 수 있는가 하는 점입니다. 두 영역을 분리하는 순간, 여러분의 시간과 정신은 비로소 자유로워지며, 이전과는 비교할 수 없을 만큼 뛰어난 결과물을 훨씬 더 풍성하게 만들어낼 수 있게 됩니다.</p>
 <p>하루 일과를 명확히 나누십시오. ’온전히 창조하는 시간’과 ’정보를 소비하고 소통하는 시간’을 분리하고, 창조의 시간에는 외부의 소통이 침범하지 못하도록 경계를 세우십시오.</p>
 <p>자신의 상황에 맞추어 하루를 다양한 방식으로 구성할 수 있지만, 두 활동을 무분별하게 섞어두어서는 안 됩니다. 뒤섞이는 순간 창의성은 필연적으로 훼손됩니다. 물론 취미 삼아 즐기는 일이라면 매 순간 극도의 생산성을 고집할 필요는 없습니다. 하지만 진정으로 탁월한 무언가를 만들어내고 싶다면, 반드시 시간을 분리하여 집중을 확보해야 합니다.</p>
-</section>
-<section id="집중-산만함-그리고-행복" class="level3">
-<h3 class="anchored" data-anchor-id="집중-산만함-그리고-행복">집중, 산만함, 그리고 행복</h3>
+<h3 id="집중-산만함-그리고-행복"><a class="header" href="#집중-산만함-그리고-행복">집중, 산만함, 그리고 행복</a></h3>
 <p>집중과 산만함의 문제는 비단 업무 생산성과 창작 활동에만 머무르지 않습니다.</p>
 <p>끊임없이 연결되어 분주하게 흩어지는 주의력, 그리고 깊은 몰입의 부재는 우리의 내면의 평화와 스트레스 수준, 나아가 삶의 궁극적인 행복에 결정적인 영향을 미칩니다.</p>
 <p>컴퓨터가 일상의 일부에 불과했던 과거에는 디지털 기기를 벗어나 자연스럽게 휴식을 취할 수 있었고, 거대한 정보망에서 벗어나 연결을 끊을 수 있었습니다. 비록 많은 이들이 그 시간을 무의미하게 TV를 보며 보내기도 했지만, 지금처럼 쉼 없는 상호작용의 압박에 시달리지는 않았습니다.</p>
@@ -1399,13 +284,9 @@ ul.task-list li input[type="checkbox"] {
 <p>우리에게는 진정한 휴식이 필요합니다. 이는 우리가 생각하는 것 이상으로 중요합니다. 팽팽하게 당겨진 스트레스를 풀고, 소진된 마음의 에너지를 재충전해야 합니다.</p>
 <p>삶 속에 고요와 고독, 그리고 깊은 성찰의 공간이 마련될 때 비로소 진정한 행복이 깃듭니다. 그 고요한 시간에 무엇을 하느냐—책을 읽든, 글을 쓰든, 달리기를 하든, 낮잠을 자든, 가만히 앉아 자연을 바라보든, 잔잔한 음악을 듣든, 소중한 사람과 조용히 대화를 나누든—그것은 ’외부 세상과의 연결을 끊고 온전히 머문다’는 단순하고 위대한 사실보다 중요하지 않습니다.</p>
 <p>이 소중한 시간을 확보하고 깊이 몰입하는 구체적인 실천법은 이어지는 장들에서 다룰 것입니다. 지금은 이 고요한 집중의 시간이 우리의 행복을 지키는 데 얼마나 결정적인지 마음에 새겨두는 것만으로도 충분합니다.</p>
-</section>
-</section>
-<section id="연결-끊기의-아름다움" class="level2">
-<h2 class="anchored" data-anchor-id="연결-끊기의-아름다움">4: 연결 끊기의 아름다움</h2>
-<blockquote class="blockquote">
-<p>“위대한 고독 없이는 어떠한 진지한 예술적 성취도 불가능하다.”<br>
-— 파블로 피카소(Pablo Picasso)</p>
+<h2 id="4-연결-끊기의-아름다움"><a class="header" href="#4-연결-끊기의-아름다움">4: 연결 끊기의 아름다움</a></h2>
+<blockquote>
+<p>“위대한 고독 없이는 어떠한 진지한 예술적 성취도 불가능하다.”<br>— 파블로 피카소(Pablo Picasso)</p>
 </blockquote>
 <p>어떤 날은 아침에 눈을 떠도 인터넷을 켜지 않은 채, 새벽의 맑은 고요가 방 안을 채우는 동안 따뜻한 커피 한 잔을 손에 쥐고 가만히 앉아 있습니다. 고요의 소리에 귀를 기울이고, 지나온 삶을 차분히 되돌아보며, 좋은 소설 속으로 젖어 듭니다. 또 어떤 날은 책상 앞에 앉아 글을 씁니다. 오직 저 자신의 생각과 고요한 공기, 그리고 키보드를 부드럽게 두드리는 타건음만이 공간을 채웁니다.</p>
 <p>그리고 그것은 참으로 아름답고 평화로운 경험입니다.</p>
@@ -1418,8 +299,7 @@ ul.task-list li input[type="checkbox"] {
 <p>오해하지 마시길 바랍니다. 저는 새로운 기술을 무조건 거부하는 러다이트(Luddite)가 결코 아닙니다. 기술을 모두 내다 버리자고 주장하는 것도 아닙니다. 디지털 기술은 제가 평생 꿈꾸던 이상적인 직업과 삶을 선물해 주었습니다. 좋아하는 일을 하며 생계를 유지하고, 창작에 몰입하며, 전업 작가로서 전 세계 독자들을 돕고, 단순하고 자유로운 삶을 누릴 수 있게 해준 것이 바로 기술입니다. 기술은 저에게 강력한 힘을 주었고, 저는 누구보다 기술의 잠재력을 지지하는 사람입니다.</p>
 <p>우리가 경계하고 두려워해야 할 대상은 기술 자체가 아닙니다. 진정으로 두려워해야 할 것은 <strong>24시간 쉼 없이 연결되어, 끊임없이 방해받고, 주의가 산만하게 흩어지며, 쏟아지는 정보와 요구에 무방비로 폭격당하는 삶의 방식</strong>입니다. 깊이 있는 무언가를 창조할 여유도, 눈앞의 소중한 사람들과 온전히 교감할 시간도 모두 빼앗겨 버린 무기력한 삶이야말로 우리가 경계해야 할 대상입니다.</p>
 <p>디지털 연결을 의식적으로 끊어내는 것이야말로 가장 확실한 해결책입니다. 적어도 건강하고 균형 잡힌 삶을 회복하기 위한 필수불가결한 조건입니다. 하지만 많은 사람에게 연결을 끊기란 대단히 어렵습니다. 연결 상태 자체가 이미 강력한 ’중독’이 되었기 때문입니다. 이에 대해 조금 더 깊이 살펴보겠습니다.</p>
-<section id="연결-끊기의-이점" class="level3">
-<h3 class="anchored" data-anchor-id="연결-끊기의-이점">연결 끊기의 이점</h3>
+<h3 id="연결-끊기의-이점"><a class="header" href="#연결-끊기의-이점">연결 끊기의 이점</a></h3>
 <p>정보와 소통의 거미줄에서 의식적으로 플러그를 뽑는 연습을 왜 시작해야 할까요? 연결을 끊음으로써 얻을 수 있는 대표적인 유익은 다음과 같습니다.</p>
 <ul>
 <li>이메일, 소셜 미디어, 메신저, 뉴스 등 끊임없는 방해와 자극을 완벽히 차단할 수 있습니다.</li>
@@ -1433,12 +313,10 @@ ul.task-list li input[type="checkbox"] {
 <li>지나온 삶을 차분히 돌아보고 미래를 성찰할 여유를 얻습니다.</li>
 </ul>
 <p>연결 끊기가 주는 유익은 이 밖에도 수없이 많지만, 위의 이유들만으로도 지금 당장 실천해 볼 가치가 충분합니다.</p>
-</section>
-<section id="연결-끊는-방법" class="level3">
-<h3 class="anchored" data-anchor-id="연결-끊는-방법">연결 끊는 방법</h3>
+<h3 id="연결-끊는-방법"><a class="header" href="#연결-끊는-방법">연결 끊는 방법</a></h3>
 <p>그렇다면 일상에서 어떻게 구체적으로 연결을 끊을 수 있을까요? 실천할 수 있는 전략은 매우 다양하며, 정해진 단 하나의 정답은 없습니다. 여러분 각자의 일과 환경에 무엇이 가장 효과적일지는 스스로 실험해 보아야 합니다. 다양한 방식을 시도해 보면서 자신에게 가장 편안하고 알맞은 조합을 찾아보시길 권합니다. 사람마다 처한 환경과 라이프스타일이 다르므로, 모두에게 일률적으로 적용되는 획일적인 방법은 존재하지 않기 때문입니다.</p>
 <p>실천해 볼 수 있는 몇 가지 효과적인 아이디어를 소개합니다.</p>
-<ol type="1">
+<ol>
 <li><strong>물리적으로 플러그를 뽑으십시오.</strong> 유선 인터넷 케이블을 뽑거나, 공유기 전원을 끄거나, 기기의 네트워크 연결을 일시적으로 비활성화하십시오. 웹 브라우저를 닫고 오프라인 작업 프로그램만 열어둔 채, 방해 없이 창작에만 몰입하십시오. 가능한 한 오랫동안 이 오프라인 상태를 유지해 보시기 바랍니다.</li>
 <li><strong>매일 ’오프라인 몰입 시간’을 고정하십시오.</strong> 대학교수가 학생들과의 면담 시간을 정해두듯, 하루 중 온전히 오프라인으로 집중할 시간을 정하고 주변에 공지하십시오. 예를 들어 매일 오전 8시~10시, 오후 4시~5시, 혹은 매일 오후 2시 이후에는 메신저와 이메일 확인을 중단하겠다고 선언하는 것입니다. 이 시간 동안에는 연락이 닿지 않는다는 원칙을 세우고 오직 창작에만 몰입하십시오.</li>
 <li><strong>인터넷이 되지 않는 공간으로 이동하십시오.</strong> 제 경우 가장 좋아하는 장소는 공공도서관입니다. 인터넷 검색용 PC는 구비되어 있지만, 노트북용 와이파이가 지원되지 않는 열람실이 있습니다. 와이파이가 제공되지 않는 조용한 카페나 한적한 공원을 찾는 것도 좋은 방법입니다. 인터넷이 차단된 구역에 들어갈 때는 오직 창작에 필요한 도구만을 챙겨가거나, 아무런 기기 없이 편안한 휴식과 고요를 누리러 가십시오.</li>
@@ -1446,11 +324,9 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>외출 시 스마트폰을 끄거나 집에 두고 나가십시오.</strong> 이동하는 모든 순간까지 연결되어 있을 필요는 없습니다. 최신 스마트 기기들은 놀랍고 편리하지만, 우리의 중독을 부추기고 주의력을 분산시키는 주범이 되기도 합니다. 운전 중에는 기기를 꺼두십시오. 누군가와 소중한 만남을 가질 때는 상대방에게 온전히 집중할 수 있도록 전원을 꺼두거나 무음으로 가방 깊숙이 넣어두십시오. 휴일에 가족이나 친구와 나들이를 갈 때는 과감히 스마트폰을 집에 두고 가보십시오. 소중한 개인의 휴식 시간이 시시때때로 울리는 알림에 방해받을 이유는 없습니다.</li>
 <li><strong>웹사이트 차단 프로그램을 활용하십시오.</strong> 컴퓨터로 작업해야 하는 환경이라면, 집중을 방해하는 특정 사이트나 앱을 일정 시간 동안 차단해 주는 소프트웨어를 적극 활용하십시오. 웹메일, 소셜 미디어, 뉴스 포털, 동영상 플랫폼 등 자신이 가장 자주 빠져드는 유혹거리를 골라 차단하면 됩니다. 필요하다면 일정 시간 동안 웹 브라우징 전체를 차단할 수도 있습니다.</li>
 <li><strong>’접속’과 ’차단’을 주기적으로 번갈아 진행하십시오.</strong> 포모도로 기법처럼 일정한 주기를 설정하는 방식입니다. 예를 들어 45분 동안 인터넷을 완전히 끊고 고도의 집중력을 발휘해 작업한 뒤, 15분 동안만 인터넷에 접속해 필요한 연락을 처리하는 방식입니다. 혹은 20분 몰입 후 5~10분 접속의 주기를 둘 수도 있습니다. 정해진 시간 동안 몰입을 성공적으로 마친 뒤 주어지는 짧은 보상처럼 활용하는 것입니다.</li>
-<li><strong>일과가 끝나면 완벽히 로그아웃하십시오.</strong> 퇴근 시간이 지나면 업무를 책상에 내려놓고 퇴근하듯, 디지털 연결 역시 확실하게 끊어내는 원칙을 세우십시오. 그렇지 않으면 일과 잡다한 웹서핑이 여러분의 소중한 저녁과 사생활을 잠식하게 됩니다. “오후 6시 이후에는 어떤 업무 메일이나 디지털 알림도 확인하지 않고, 온전히 가족과 나만의 취미에 집중한다”는 확고한 경계선을 그으십시오.</li>
+<li><strong>일과가 끝나면 완벽히 로그아웃하십시오.</strong> 퇴근 시간이 지나면 업무를 책상에 내려놓고 퇴근하듯, 디지털 연결 역시 확실하게 끊어내는 원칙을 세우십시오. 그렇지 않으면 일과 잡다한 웹서핑이 여러분의 소중한 저녁과 사생활을 잠식하게 됩니다. “오후 6시 이후에는 어떤 업무 메일이나 디지털 알림도 확인하지 않고, 온전히 가족과 나만의 취미에 집중한다“는 확고한 경계선을 그으십시오.</li>
 </ol>
-</section>
-<section id="연결-중독을-이겨내는-법" class="level3">
-<h3 class="anchored" data-anchor-id="연결-중독을-이겨내는-법">연결 중독을 이겨내는 법</h3>
+<h3 id="연결-중독을-이겨내는-법"><a class="header" href="#연결-중독을-이겨내는-법">연결 중독을 이겨내는 법</a></h3>
 <p>디지털 연결 상태에 머무는 것은 명백한 중독입니다. 게다가 그 어떤 중독보다 극복하기 까다로운 습관입니다. 저 역시 매일 이 유혹과 치열하게 싸우고 있기에 누구보다 그 어려움을 잘 압니다.</p>
 <p>모든 중독이 그러하듯, 디지털 연결에는 매우 즉각적이고 달콤한 긍정적 강화가 뒤따르는 반면, 그로 인한 부정적인 폐해는 아주 오랜 시간이 흐른 뒤에야 서서히 나타납니다. 달콤한 간식을 먹거나 술을 마실 때 우리는 순간적인 쾌락을 즉시 느끼지만, 건강이 망가지는 결과는 수개월 혹은 수년 뒤 중독이 깊어진 후에야 찾아옵니다. 찰나의 쾌감을 얻기 위해 행동을 반복하고, 뇌는 즉각적인 보상에 중독되어 더 자주, 더 강박적으로 그 행위를 찾게 됩니다.</p>
 <p>인터넷 접속도 정확히 동일한 원리로 작동합니다. 이메일 수신함을 열어 새로운 메시지를 확인하는 순간, 우리는 ’누군가 나를 필요로 하고 관심을 두고 있다’는 인정의 자극을 받습니다. 자존감이 살짝 채워지며 뇌 속에서 기분 좋은 쾌감이 일어납니다. 소셜 미디어나 뉴스 피드를 스크롤하다가 흥미진진한 콘텐츠를 발견했을 때도 마찬가지로 즉각적인 도파민 보상이 주어집니다. 이 사소한 보상에 길들여지면서 우리는 5분마다, 1분마다 스마트폰을 들여다보게 되고 마침내 완벽한 중독 상태에 빠져들게 됩니다.</p>
@@ -1461,49 +337,41 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>자신의 트리거(습관을 촉발하는 방아쇠)를 정확히 파악하십시오.</strong> 어떤 상황이나 감정이 스마트폰을 켜게 만듭니까? 지루할 때, 작업이 막힐 때, 아침에 눈을 떴을 때 등 특정 상황이 무의식적인 접속 행동을 유발합니다. 이를 꼼꼼히 관찰하여 목록으로 적어보십시오.</li>
 <li><strong>각 트리거에 대응할 건강한 대체 습관을 마련하십시오.</strong> 담배를 끊을 때 스트레스가 오면 심호흡을 하거나 산책을 하듯, 스마트폰을 켜고 싶은 충동이 들 때 대신할 긍정적인 행동을 정해두어야 합니다. 예를 들어 작업이 막힐 때는 브라우저를 켜는 대신 자리에서 일어나 가볍게 스트레칭을 하거나 물 한 잔을 마시는 식입니다.</li>
-<li><strong>트리거를 한 번에 하나씩 차근차근 바꾸어 나가십시오.</strong> 욕심을 내어 모든 습관을 하루아침에 뜯어고치려 하지 마십시오. 만약 아침에 눈뜨자마자 스마트폰부터 들여다보는 습관이 있다면, 우선 “기상 직후에는 스마트폰 대신 머리맡의 책을 5페이지 읽거나 가벼운 아침 명상을 한다”는 단 하나의 변화부터 집중하여 정착시키십시오.</li>
+<li><strong>트리거를 한 번에 하나씩 차근차근 바꾸어 나가십시오.</strong> 욕심을 내어 모든 습관을 하루아침에 뜯어고치려 하지 마십시오. 만약 아침에 눈뜨자마자 스마트폰부터 들여다보는 습관이 있다면, 우선 “기상 직후에는 스마트폰 대신 머리맡의 책을 5페이지 읽거나 가벼운 아침 명상을 한다“는 단 하나의 변화부터 집중하여 정착시키십시오.</li>
 <li><strong>새로운 대체 습관에 즉각적인 보상과 즐거움을 부여하십시오.</strong> 새롭게 도입한 습관이 고통스럽고 지루하다면 결코 오래 지속될 수 없습니다. 새로운 습관을 실천했을 때 스스로에게 따뜻한 차 한 잔을 선물하거나, 체크리스트를 채워나가는 성취감을 느끼는 등 긍정적인 감정을 연결해 주어야 합니다.</li>
 <li><strong>오래된 나쁜 습관에는 즉각적인 불편함과 부정적 피드백을 만드십시오.</strong> 장기적인 후회에만 의존하지 말고, 무의식적으로 인터넷에 접속했을 때 즉시 알아차릴 수 있는 장치를 마련하십시오. 스마트폰을 손이 닿지 않는 다른 방에 두거나, 화면을 흑백 모드로 전환하여 시각적 매력을 떨어뜨리는 등 접속 과정에 의도적인 저항과 불편함을 만드십시오.</li>
 <li><strong>새로운 습관을 꾸준히 반복하여 뇌에 각인시키십시오.</strong> 몇 주간 꾸준히 새로운 반응 패턴을 반복하면 뇌의 신경망이 재구성되어 오래된 유혹은 힘을 잃고 건강한 습관이 자연스러운 기본값으로 자리 잡게 됩니다.</li>
 </ul>
 <p>작게 시작하여 한 번에 하나의 트리거씩 정복해 나가는 것, 그것이 디지털 중독을 극복하고 집중력을 되찾는 가장 확실한 지름길입니다.</p>
-</section>
-</section>
-<section id="집중-의식" class="level2">
-<h2 class="anchored" data-anchor-id="집중-의식">5: 집중 의식</h2>
-<blockquote class="blockquote">
-<p>“나에게 유일한 글쓰기 의식이 있다면, 그것은 그저 자리에 앉아 매일 쓰는 것뿐이다.”<br>
-— 어거스틴 버로스(Augusten Burroughs)</p>
+<h2 id="5-집중-의식"><a class="header" href="#5-집중-의식">5: 집중 의식</a></h2>
+<blockquote>
+<p>“나에게 유일한 글쓰기 의식이 있다면, 그것은 그저 자리에 앉아 매일 쓰는 것뿐이다.”<br>— 어거스틴 버로스(Augusten Burroughs)</p>
 </blockquote>
 <p>깊은 몰입과 창조는 단순히 인터넷 플러그를 뽑는 것만으로 완성되지 않습니다. 외부의 온갖 소음을 차단하고 우리의 주의력을 가장 본질적인 과제로 되돌리는 단단한 내적 습관이 형성되어 있다면, 설령 네트워크에 연결된 환경에서도 얼마든지 깊은 집중을 발휘할 수 있습니다.</p>
-<p>이를 실현하는 가장 강력한 도구가 바로 제가 <strong>‘집중 의식(Focus Rituals)’</strong>이라 부르는 일상의 루틴입니다.</p>
+<p>이를 실현하는 가장 강력한 도구가 바로 제가 **‘집중 의식(Focus Rituals)’**이라 부르는 일상의 루틴입니다.</p>
 <p>의식(Ritual)이란 의도를 담아 규칙적으로 반복하는 일련의 정돈된 행동 양식을 의미합니다. 밤에 잠들기 전 마음을 차분히 가라앉히는 취침 의식이 있을 수 있고, 경건한 종교적 의식이 있을 수 있으며, 아침에 일어나 업무를 시작하기 전 책상을 정리하는 시작 의식이 있을 수 있습니다. 의식이 지닌 위대한 힘은 우리가 그 행위에 특별한 의미와 가치를 부여한다는 데 있습니다. 특정한 행위에 의식이라는 의미를 담는 순간, 우리는 매 순간을 대충 흘려보내지 않고 깊은 주의와 정성을 기울이게 됩니다.</p>
 <p>집중력을 발휘하기 위해서는 이러한 의식을 깨어 있는 마음으로 정성스럽게 지키는 태도가 매우 중요합니다. 우리는 대부분 자신이 산만해지고 있다는 사실조차 자각하지 못한 채 무의식적으로 주의를 빼앗기기 때문입니다. 산만함이 힘을 얻는 이유는 우리가 주의를 기울이지 않고 자동 항법 장치처럼 행동하기 때문입니다. 따라서 일상에 정성스러운 집중 의식을 도입하면 흐트러진 마음을 현재로 다잡고, 창작에 필요한 고도의 에너지를 모으는 데 결정적인 도움을 얻을 수 있습니다.</p>
 <p>자신만의 의식에 진지한 중요성을 부여하십시오. 그래야만 분주하고 어수선한 상황 속에서도 흐트러지지 않고 스스로에게 깊은 몰입의 시간을 허락할 수 있습니다.</p>
 <p>예를 들어 어떤 작업을 시작하기 전, 깊고 편안한 심호흡을 세 번 천천히 들이쉬고 내쉬는 것으로 의식을 시작할 수 있습니다. 머릿속을 어지럽히던 잡념을 비워내고, 지금 이 순간의 시공간으로 돌아와 눈앞의 과제에 온 마음을 집중하기 위해서입니다.</p>
 <p>여러분의 일상에 적용해 볼 수 있는 대표적인 집중 의식들을 소개합니다. 이 모든 것을 한꺼번에 따라 할 필요는 없으며, 자신의 라이프스타일에 가장 잘 맞는 몇 가지를 선택해 실험해 보시기 바랍니다.</p>
-<ol type="1">
+<ol>
 <li><strong>아침의 고요 의식 (Morning Quiet)</strong>: 세상의 분주한 소음이 내면의 평화를 어지럽히기 전에, 아침의 맑은 고요 속에서 하루를 시작하십시오. 가족들과 함께 산다면 그들보다 조금 일찍 일어나는 것도 좋은 방법입니다. 이 의식의 핵심은 ’온라인에 접속하지 않는 것’입니다. 디지털 알림 없이 조용히 커피나 차를 마시며 독서를 하거나, 차분히 일기를 써도 좋습니다. 가벼운 명상이나 요가, 아침 조깅을 즐겨도 훌륭합니다. 고요함 속에서 뇌를 평온하게 깨우고 마음의 중심을 잡는 것이 목표입니다.</li>
-<li><strong>하루 시작 의식 (Day Start Ritual)</strong>: 업무를 시작할 때 이메일이나 메신저를 열어보는 것으로 시작하지 마십시오. 대신 백지 한 장이나 단순한 텍스트 문서를 열고 오늘의 <strong>‘가장 중요한 세 가지 일(Most Important Tasks, MITs)’</strong>을 적으십시오. 원한다면 오늘 하루 반드시 끝내고 싶은 ’단 하나의 핵심 과제’만 정해도 좋습니다. 그리고 그 첫 번째 핵심 과제를 다른 어떤 방해도 받지 않고 싱글태스킹으로 곧바로 시작하십시오. 하루를 시작하자마자 가장 중요한 과제를 완수해 냄으로써, 여러분은 하루 전체를 지배하는 강력한 성취감과 추진력을 얻게 될 것입니다.</li>
+<li><strong>하루 시작 의식 (Day Start Ritual)</strong>: 업무를 시작할 때 이메일이나 메신저를 열어보는 것으로 시작하지 마십시오. 대신 백지 한 장이나 단순한 텍스트 문서를 열고 오늘의 **‘가장 중요한 세 가지 일(Most Important Tasks, MITs)’**을 적으십시오. 원한다면 오늘 하루 반드시 끝내고 싶은 ’단 하나의 핵심 과제’만 정해도 좋습니다. 그리고 그 첫 번째 핵심 과제를 다른 어떤 방해도 받지 않고 싱글태스킹으로 곧바로 시작하십시오. 하루를 시작하자마자 가장 중요한 과제를 완수해 냄으로써, 여러분은 하루 전체를 지배하는 강력한 성취감과 추진력을 얻게 될 것입니다.</li>
 <li><strong>재집중 의식 (Refocus Ritual)</strong>: 하루를 훌륭하게 시작했더라도 시간이 흐르면 피로와 함께 주의력이 흐트러지기 마련입니다. 따라서 한두 시간마다 1~2분 정도의 짧은 ’재집중 의식’을 가지십시오. 열려 있는 브라우저 탭과 불필요한 프로그램을 모두 닫고, 가볍게 일어나 기지개를 켜거나 물을 한 잔 마시며 머리를 식히십시오. 그런 다음 다시 할 일 목록을 바라보며 다음에 집중할 핵심 과제를 확인하고, 심호흡을 한 뒤 새로운 몰입을 시작하십시오.</li>
 <li><strong>집중과 휴식의 인터벌 의식 (Focus &amp; Rest Cycles)</strong>: 운동선수들이 인터벌 훈련을 통해 체력을 극대화하듯, 집중력 역시 고강도 몰입과 온전한 휴식을 번갈아 배치할 때 가장 높게 유지됩니다. ‘25분 몰입 + 5분 휴식’(포모도로 방식)이나 ‘45분 몰입 + 15분 휴식’ 등 자신에게 맞는 리듬을 찾아 타이머를 맞추고 실천해 보십시오. 휴식 시간에는 모니터를 보지 않고 눈을 감거나 창밖을 바라보며 뇌에 진정한 이완을 주어야 합니다.</li>
 <li><strong>두 가지 프로젝트 교차 집중 의식</strong>: 휴식 대신 성격이 다른 두 가지 중요한 프로젝트를 번갈아 진행하는 방법도 있습니다. 예를 들어 글쓰기 작업에 45분간 몰입한 뒤, 디자인 작업이나 데이터 분석 작업으로 전환하는 식입니다. 너무 빈번하게 바꾸면 집중력이 깨지지만, 적절한 주기로 작업의 성격을 바꾸어주면 뇌의 다른 부위를 사용하게 되어 새로운 활력과 흥미를 유지할 수 있습니다.</li>
 <li><strong>소통 몰아 처리 후 깊은 몰입 블록</strong>: 타이머를 맞추고 30~45분 동안 이메일 답장, 메신저 확인, 필수적인 업무 연락을 한꺼번에 집중해서 처리하십시오. 그런 다음 인터넷 차단 도구를 켜고 2~3시간 동안 완벽한 오프라인 상태에서 핵심 창작 과제에만 깊이 몰입하는 블록을 만드십시오. 소통과 몰입을 엄격하게 분리하여 처리하는 방식입니다.</li>
-<li><strong>하루 마무리 의식 (Day Shutdown Ritual)</strong>: 일과를 마칠 때 오늘 달성한 성과를 차분히 돌아보고, 미처 끝내지 못한 일은 내일의 계획으로 정리해 두십시오. 그리고 컴퓨터를 끄며 “오늘의 업무는 이것으로 완전히 끝났다”고 선언하십시오. 저녁 시간은 온전히 연결을 끊고 휴식과 가족, 개인의 삶에 몰입하겠다는 다짐을 마음에 새기십시오.</li>
+<li><strong>하루 마무리 의식 (Day Shutdown Ritual)</strong>: 일과를 마칠 때 오늘 달성한 성과를 차분히 돌아보고, 미처 끝내지 못한 일은 내일의 계획으로 정리해 두십시오. 그리고 컴퓨터를 끄며 “오늘의 업무는 이것으로 완전히 끝났다“고 선언하십시오. 저녁 시간은 온전히 연결을 끊고 휴식과 가족, 개인의 삶에 몰입하겠다는 다짐을 마음에 새기십시오.</li>
 <li><strong>주간 리뷰 의식 (Weekly Review)</strong>: 매주 금요일 오후나 일요일 저녁, 15분 정도의 시간을 내어 지난 한 주를 돌아보는 의식을 가지십시오. 진행 중인 프로젝트의 우선순위를 점검하고, 어지러워진 할 일 목록을 단순하게 비워내며, 실천해 온 집중 의식들이 잘 작동했는지 점검하십시오. 다가오는 한 주 동안 가장 집중해야 할 핵심 목표를 정돈하는 소중한 나침반이 되어 줄 것입니다.</li>
 <li><strong>나만의 맞춤형 의식들</strong>: 매시간 5분간 창밖을 바라보며 눈의 피로 풀기, 업무 전 잔잔한 연주곡 한 곡 듣기, 깊은 복식호흡 세 번 하기 등 자신을 가장 편안하고 차분하게 만들어주는 소소한 습관들을 일상 곳곳에 배치해 보십시오.</li>
 </ol>
-</section>
-<section id="산만함-줄이기" class="level2">
-<h2 class="anchored" data-anchor-id="산만함-줄이기">6: 산만함 줄이기</h2>
-<blockquote class="blockquote">
-<p>“시간이란 내가 낚시하러 가는 시냇물에 불과하다.”<br>
-— 헨리 데이비드 소로(Henry David Thoreau)</p>
+<h2 id="6-산만함-줄이기"><a class="header" href="#6-산만함-줄이기">6: 산만함 줄이기</a></h2>
+<blockquote>
+<p>“시간이란 내가 낚시하러 가는 시냇물에 불과하다.”<br>— 헨리 데이비드 소로(Henry David Thoreau)</p>
 </blockquote>
 <p>오늘날 우리를 향해 사방에서 쏟아져 들어오는 뉴스, 정보, 메시지의 거대한 급류는 우리를 통째로 집어삼키기에 충분합니다. 매일 생산되고 유통되는 데이터의 양은 실로 경이로울 지경입니다.</p>
 <p>이토록 거칠게 휘몰아치는 정보의 홍수 속에서, 현대인이 온전한 정신과 집중력을 유지할 수 있다는 것 자체가 기적처럼 보일 정도입니다.</p>
-<section id="산만함의-흐름" class="level3">
-<h3 class="anchored" data-anchor-id="산만함의-흐름">산만함의 흐름</h3>
+<h3 id="산만함의-흐름"><a class="header" href="#산만함의-흐름">산만함의 흐름</a></h3>
 <p>인터넷과 스마트 기기에 더 깊이 연결될수록, 우리가 하루 동안 마주해야 하는 방해와 자극의 가짓수도 기하급수적으로 늘어납니다. 불과 수십 년 전만 해도 직장인이 겪는 산만함이란 유선 전화벨 소리, 팩스 수신음, 책상 위에 놓이는 메모지나 결재 서류, 그리고 사무실 동료들의 대화 정도가 전부였습니다.</p>
 <p>하지만 오늘날 디지털 환경에서 일하는 현대인은 상상을 초월하는 자극의 공격에 노출되어 있습니다.</p>
 <ul>
@@ -1522,25 +390,19 @@ ul.task-list li input[type="checkbox"] {
 <li>쏟아지는 전자책과 문서 파일들</li>
 </ul>
 <p>그리고 우리의 시선을 빼앗으려 호시탐탐 기회를 노리는 수많은 디지털 콘텐츠가 도처에 널려 있습니다.</p>
-</section>
-<section id="산만함을-줄여야-하는-이유와-방법" class="level3">
-<h3 class="anchored" data-anchor-id="산만함을-줄여야-하는-이유와-방법">산만함을 줄여야 하는 이유와 방법</h3>
+<h3 id="산만함을-줄여야-하는-이유와-방법"><a class="header" href="#산만함을-줄여야-하는-이유와-방법">산만함을 줄여야 하는 이유와 방법</a></h3>
 <p>이처럼 사방에서 주의를 분산시키는 소음 속에서는 진정으로 중요한 가치에 깊이 몰입하는 것이 원천적으로 불가능합니다. 우리는 쏟아지는 정보의 폭포수를 온몸으로 받아 마시려 하지만, 그 양이 너무나 방대하여 결국 숨이 막혀 질식하고 말 뿐입니다.</p>
 <p>어떤 이들은 이러한 혼란과 멀티태스킹이 현대 사회를 살아가는 당연한 조건이며, 끊임없이 연결되어 있는 상태에 아무런 문제가 없다고 여깁니다. 현대 비즈니스의 생태계가 원래 그런 것이라고 치부해 버리기도 합니다.</p>
 <p>하지만 일을 처리하고 삶을 살아가는 방식이 오직 그것 하나뿐인 것은 아닙니다. 이 책은 훨씬 더 현명하고 건강하며, 내면의 평온을 지키면서도 탁월한 성과를 내는 ’더 나은 삶의 방식’을 모색하고자 합니다. 저를 비롯한 수많은 사람이 디지털 세상에서 성공적으로 일하면서도, 의식적으로 자극의 유입량을 줄이고 언제 어떻게 연결될지를 스스로 통제하며 살아가고 있습니다.</p>
 <p>우리는 뚜렷한 의도와 자각을 가지고 삶을 정돈합니다. 무심코 구독한 소셜 미디어 계정, 습관적으로 방문하는 뉴스 사이트, 기계적으로 응답하는 메신저 알림—이 모든 것은 주의를 기울이지 않으면 저절로 눈덩이처럼 불어납니다. 아무런 필터 없이 모든 자극을 수용하다 보면, 결국 <strong>내가 정보를 소비하는 것이 아니라 정보가 나라는 존재를 통째로 소비해 버리는 비극</strong>을 맞이하게 됩니다.</p>
 <p>이제부터 여러분이 소비하는 정보와 타인과의 소통에 대해 훨씬 더 의식적인 태도를 취하시길 권합니다. 무엇을 읽고, 무엇을 보며, 얼마나 자주 소통할지를 매우 까다롭게 선별하십시오. 정보와 소통의 흐름을 가장 본질적이고 가치 있는 소수로 엄격하게 제한하십시오. 그 단순한 결단만으로도, 여러분의 하루에서 창조와 성취를 위한 소중한 시간이 매일 몇 시간씩 마법처럼 풀려나게 될 것입니다.</p>
 <p>백지상태에서 삶의 접시를 완전히 비워내고 다시 시작해 보십시오. 그 어떤 정보 소스나 알림도 당연히 존재해야 하는 것은 아닙니다. 우선 접시 위의 모든 것을 깨끗이 비운 뒤, 여러분의 삶과 성장에 ’절대적으로 필요하거나 진심으로 사랑하는 것’만을 엄선하여 하나씩 다시 올려놓으십시오. 그 외의 사소한 찌꺼기들은 미련 없이 흩어지도록 내버려 두십시오.</p>
-</section>
-<section id="중요한-인정" class="level3">
-<h3 class="anchored" data-anchor-id="중요한-인정">중요한 인정</h3>
+<h3 id="중요한-인정"><a class="header" href="#중요한-인정">중요한 인정</a></h3>
 <p>자신의 한계를 겸허하게 인정하는 것이 집중의 시작입니다. <strong>당신은 세상의 모든 정보를 읽고 소비할 수 없으며, 모든 요청에 응답할 수 없고, 모든 일을 다 해낼 수 없습니다.</strong></p>
 <p>모든 것을 완벽하게 파악하고 모든 연락에 즉각 답하려 애쓰는 것은 깨어 있는 모든 시간을 소진시키고 결국 번아웃과 실패로 귀결될 뿐입니다. 세상에는 읽어야 할 글이 너무나 많고, 연락을 주고받을 수 있는 사람이 넘쳐나며, 시도해 볼 만한 매력적인 프로젝트가 끝없이 널려 있습니다.</p>
 <p>모든 것을 다 잡으려는 시도는 애초에 불가능합니다. 이 엄연한 한계를 인정하는 순간, 다음의 명쾌한 결론에 도달하게 됩니다. 모든 것을 할 수 없다면, 우리는 <strong>무엇을 취하고 무엇을 과감히 버릴지 명확히 선택해야 하며, 선택받지 못한 나머지는 홀가분하게 놓아주어야 한다</strong>는 사실입니다.</p>
 <p>선택하지 않은 나머지를 미련 없이 놓아주는 용기, 이것이 무엇보다 중요합니다. 모든 것을 다 알지 못해도 괜찮고, 모든 대화에 끼어들지 않아도 아무런 문제가 없다는 사실을 마음 깊이 받아들이십시오.</p>
-</section>
-<section id="정보-디톡스" class="level3">
-<h3 class="anchored" data-anchor-id="정보-디톡스">정보 디톡스</h3>
+<h3 id="정보-디톡스"><a class="header" href="#정보-디톡스">정보 디톡스</a></h3>
 <p>디지털 정보와 소통에 대한 갈망을 일종의 가벼운 중독으로 인식한다면, 주기적으로 스스로에게 강제적인 ’디지털 휴식기’를 부여하는 것이 정신 건강에 대단히 유익합니다.</p>
 <p>작은 규모의 ’미니 정보 디톡스’부터 시작해 보십시오. 처음부터 거창하게 일주일을 끊으려 하지 말고, 반나절이나 주말 하루 정도로 부담 없이 시작하는 것입니다. 일주일에 단 하루라도 온전히 디지털 자극을 차단하는 경험이 익숙해지면, 점차 2~3일, 나아가 일주일간의 깊은 디톡스로 범위를 넓혀갈 수 있습니다.</p>
 <p>정보 디톡스의 기본 수칙은 다음과 같습니다.</p>
@@ -1559,9 +421,7 @@ ul.task-list li input[type="checkbox"] {
 <li>영화를 보더라도 말초적인 자극을 주는 영상 대신, 깊은 영감과 사유를 선사하는 양질의 작품을 선별하여 감상합니다.</li>
 </ul>
 <p>자신의 일과 환경에 맞추어 유연하게 수칙을 조정해도 좋지만, 핵심은 외부의 무분별한 자극을 완벽히 차단하는 데 있습니다. 다시 강조하지만, 반나절이나 하루 정도 자신이 충분히 감당할 수 있는 작은 규모로 시작하십시오. 일주일에 한 번씩 정기적으로 실천하면서 차츰 디톡스의 깊이와 시간을 늘려가면 됩니다.</p>
-</section>
-<section id="마치며" class="level3">
-<h3 class="anchored" data-anchor-id="마치며">마치며</h3>
+<h3 id="마치며"><a class="header" href="#마치며">마치며</a></h3>
 <p>단 하루라도 진정한 정보 디톡스를 경험해 본다면, 세상과의 연결을 잠시 끊는 것이 얼마나 눈부신 해방감을 주는지 깨닫게 될 것입니다. 매일 24시간 내내 쏟아지는 메시지와 뉴스의 흐름을 쫓아가지 않아도 세상은 아무 문제 없이 잘 돌아가며, 오히려 내면의 평온과 몰입은 비약적으로 깊어진다는 사실을 발견하게 됩니다.</p>
 <p>여러분은 이제 삶의 접시를 깨끗하게 비워냈습니다. 이제 그 위에 무엇을 다시 올려놓을지 현명하게 선택할 차례입니다.</p>
 <p>차분히 스스로에게 물어보십시오. 여러분의 소통 방식 중 삶에 진정으로 가치 있고 본질적인 것은 무엇입니까? 이메일입니까, 전화입니까, 아니면 가족과의 따뜻한 대화입니까?</p>
@@ -1569,427 +429,60 @@ ul.task-list li input[type="checkbox"] {
 <p>무엇을 과감하게 잘라낼 수 있습니까? 지금 매일 습관적으로 들여다보는 콘텐츠의 절반을 덜어낼 수 있습니까? 아니면 그 이상을 비워낼 수 있습니까?</p>
 <p>매일 최소한 한 가지씩 불필요한 디지털 자극을 없애 보십시오. 읽지 않고 쌓아두던 뉴스레터 하나를 구독 취소하고, 무의미하게 방문하던 웹사이트 하나를 차단하며, 스마트폰에서 불필요한 알림 하나를 꺼두는 것입니다. 그렇게 사소한 소음들을 비워낸 자리에는 오롯이 여러분 자신만을 위한 고요와 창조의 시간, 그리고 깊고 눈부신 집중의 기쁨이 가득 차오르게 될 것입니다.</p>
 
+                    </main>
 
-</section>
-</section>
-</section>
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../dopamine-detox/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
 
-</main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "복사완료!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "복사완료!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-        }
-      }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
-      } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
-        }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
-      }
-    }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
-          }
-        } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
-            if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
-  });
-  </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../dopamine-detox/index.html" class="pagination-link" aria-label="도파민 디톡스">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">도파민 디톡스</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="../journaling-habit/index.html" class="pagination-link" aria-label="저널링 습관">
-        <span class="nav-page-text"><span class="chapter-title">저널링 습관</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
-</div> <!-- /content -->
+                            <a rel="next prefetch" href="../journaling-habit/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../dopamine-detox/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../journaling-habit/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
+        <script>
+            window.playground_copyable = true;
+        </script>
 
-</body></html>
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
