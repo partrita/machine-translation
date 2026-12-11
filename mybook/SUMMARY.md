@@ -67,7 +67,7 @@
 - [R을 이용한 인과 추론](causal-inf-r/index.md)
 - [인과추론 개론](causal-inference-what-if/index.md)
 - [통계학에서의 인과추론](causal-inference-statistics/index.md)
-- [The Book of Why](book-of-why/index.md)
+- [왜의 과학 (*The Book of Why*)](book-of-why/index.md)
 - [바보도 이해하는 생명통계학](biostatistics-dummies/index.md)
 
 # 생명정보학과 계산생물학
@@ -131,8 +131,8 @@
 - [리더를 위한 정서적 민첩성 가이드](leaders-emotional-agility/index.md)
 - [리더를 위한 영향력 가이드](leaders-guide-influence/index.md)
 - [리더를 위한 프레젠테이션 가이드](leaders-guide-presenting/index.md)
-- [The Dictator's Handbook](dictators-handbook/index.md)
-- [Creativity, Inc.](creativity-inc/index.md)
+- [독재자의 핸드북: 왜 나쁜 행동이 거의 항상 좋은 정치인가](dictators-handbook/index.md)
+- [창의성을 지휘하라 (Creativity, Inc.)](creativity-inc/index.md)
 
 # 커뮤니케이션과 설득
 
