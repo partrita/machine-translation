@@ -1,0 +1,920 @@
+[book]
+title = "기계 번역 모음"
+authors = ["Deepthought"]
+description = "여러 영문 책을 한국어로 기계 번역하여 제공합니다."
+language = "ko"
+
+[build]
+build-dir = "book"
+
+[output.html]
+mathjax-support = true
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/partrita/machine-translation"
+
+[output.html.print]
+enable = false
+
+[output.html.search]
+heading-split-level = 1
+
+[bookshelf]
+asset-dir = ".mdbook/bookshelf"
+index-title = "기계 번역 모음"
+
+[[bookshelf.book]]
+id = "linux-commands"
+title = "기초 리눅스 명령어"
+src = "mybook/linux-commands"
+
+[[bookshelf.book]]
+id = "elements-of-computing-systems"
+title = "컴퓨팅 시스템의 구성 요소"
+src = "mybook/elements-of-computing-systems"
+
+[[bookshelf.book]]
+id = "linear-algebra"
+title = "선형대수학: 이론과 실습"
+src = "mybook/linear-algebra"
+
+[[bookshelf.book]]
+id = "advanced-algorithms-ds"
+title = "고급 알고리즘과 자료구조"
+src = "mybook/advanced-algorithms-ds"
+
+[[bookshelf.book]]
+id = "hamming-science-engineering"
+title = "과학과 공학을 하는 기술"
+src = "mybook/hamming-science-engineering"
+
+[[bookshelf.book]]
+id = "effective-python"
+title = "효율적인 파이썬"
+src = "mybook/effective-python"
+
+[[bookshelf.book]]
+id = "little-schemer"
+title = "리틀 스키머"
+src = "mybook/little-schemer"
+
+[[bookshelf.book]]
+id = "thinking-forth"
+title = "Thinking Forth: 문제 해결의 언어와 철학"
+src = "mybook/thinking-forth"
+
+[[bookshelf.book]]
+id = "swift-for-py"
+title = "파이썬 개발자를 위한 Swift"
+src = "mybook/swift-for-py"
+
+[[bookshelf.book]]
+id = "learn-rust"
+title = "파이썬 개발자를 위한 Rust"
+src = "mybook/learn-rust"
+
+[[bookshelf.book]]
+id = "rust-essentials"
+title = "Rust 핵심 가이드"
+src = "mybook/rust-essentials"
+
+[[bookshelf.book]]
+id = "rust-best-practices"
+title = "Rust 프로그래밍 베스트 프랙티스"
+src = "mybook/rust-best-practices"
+
+[[bookshelf.book]]
+id = "async-rust"
+title = "비동기 Rust"
+src = "mybook/async-rust"
+
+[[bookshelf.book]]
+id = "rust-tui"
+title = "Rust 기반 TUI 개발 완벽 가이드"
+src = "mybook/rust-tui"
+
+[[bookshelf.book]]
+id = "rustc-guide"
+title = "Rust 컴파일러 개발 가이드"
+src = "mybook/rustc-guide"
+
+[[bookshelf.book]]
+id = "rust-python"
+title = "Rust-Python 바인딩"
+src = "mybook/rust-python"
+
+[[bookshelf.book]]
+id = "software-architecture-decisions"
+title = "소프트웨어 아키텍처 의사결정"
+src = "mybook/software-architecture-decisions"
+
+[[bookshelf.book]]
+id = "think-like-cto"
+title = "CTO처럼 생각하라"
+src = "mybook/think-like-cto"
+
+[[bookshelf.book]]
+id = "beyond-vibe-coding"
+title = "바이브 코딩 너머"
+src = "mybook/beyond-vibe-coding"
+
+[[bookshelf.book]]
+id = "writing-for-developers"
+title = "개발자를 위한 글쓰기"
+src = "mybook/writing-for-developers"
+
+[[bookshelf.book]]
+id = "pragmatic-programmer"
+title = "실용주의 프로그래머"
+src = "mybook/pragmatic-programmer"
+
+[[bookshelf.book]]
+id = "philosophy-of-software-design"
+title = "소프트웨어 설계 철학"
+src = "mybook/philosophy-of-software-design"
+
+[[bookshelf.book]]
+id = "domain-driven-design"
+title = "도메인 주도 설계"
+src = "mybook/domain-driven-design"
+
+[[bookshelf.book]]
+id = "why-machines-learn"
+title = "머신은 어떻게 학습하는가"
+src = "mybook/why-machines-learn"
+
+[[bookshelf.book]]
+id = "ai-in-action"
+title = "AI의 실제 적용"
+src = "mybook/ai-in-action"
+
+[[bookshelf.book]]
+id = "building-ai-products"
+title = "AI 제품 만들기"
+src = "mybook/building-ai-products"
+
+[[bookshelf.book]]
+id = "genai-fastapi"
+title = "FastAPI로 AI 서비스 구축"
+src = "mybook/genai-fastapi"
+
+[[bookshelf.book]]
+id = "llm-privacy-security"
+title = "LLM 프라이버시와 보안"
+src = "mybook/llm-privacy-security"
+
+[[bookshelf.book]]
+id = "nexus-harari"
+title = "넥서스"
+src = "mybook/nexus-harari"
+
+[[bookshelf.book]]
+id = "accelerando"
+title = "컴퓨팅 시스템의 구성 요소"
+src = "mybook/accelerando"
+
+[[bookshelf.book]]
+id = "data-analysis"
+title = "데이터 분석 가이드"
+src = "mybook/data-analysis"
+
+[[bookshelf.book]]
+id = "py-gapminder"
+title = "파이썬 데이터 분석 및 시각화 실습"
+src = "mybook/py-gapminder"
+
+[[bookshelf.book]]
+id = "becoming-a-data-head"
+title = "데이터 헤드 되기"
+src = "mybook/becoming-a-data-head"
+
+[[bookshelf.book]]
+id = "financial-data-engineering"
+title = "금융 데이터 엔지니어링"
+src = "mybook/financial-data-engineering"
+
+[[bookshelf.book]]
+id = "data-engineering-best-practices"
+title = "데이터 엔지니어링 실습"
+src = "mybook/data-engineering-best-practices"
+
+[[bookshelf.book]]
+id = "designing-data-intensive-apps"
+title = "데이터 집약적 애플리케이션 설계"
+src = "mybook/designing-data-intensive-apps"
+
+[[bookshelf.book]]
+id = "data-and-goliath"
+title = "데이터와 골리앗"
+src = "mybook/data-and-goliath"
+
+[[bookshelf.book]]
+id = "dataviz"
+title = "데이터 시각화 실습"
+src = "mybook/dataviz"
+
+[[bookshelf.book]]
+id = "storytelling-with-data"
+title = "데이터 스토리텔링"
+src = "mybook/storytelling-with-data"
+
+[[bookshelf.book]]
+id = "causal-inf-r"
+title = "R을 이용한 인과 추론"
+src = "mybook/causal-inf-r"
+
+[[bookshelf.book]]
+id = "causal-inference-what-if"
+title = "인과추론 개론"
+src = "mybook/causal-inference-what-if"
+
+[[bookshelf.book]]
+id = "causal-inference-statistics"
+title = "통계학에서의 인과추론"
+src = "mybook/causal-inference-statistics"
+
+[[bookshelf.book]]
+id = "book-of-why"
+title = "왜의 과학 (*The Book of Why*)"
+src = "mybook/book-of-why"
+
+[[bookshelf.book]]
+id = "biostatistics-dummies"
+title = "바보도 이해하는 생명통계학"
+src = "mybook/biostatistics-dummies"
+
+[[bookshelf.book]]
+id = "py-biologists"
+title = "생명정보학 프로그래밍(초급)"
+src = "mybook/py-biologists"
+
+[[bookshelf.book]]
+id = "py-bioinformatics"
+title = "생명정보학 프로그래밍(중급)"
+src = "mybook/py-bioinformatics"
+
+[[bookshelf.book]]
+id = "advanced-python-biologists"
+title = "생물학자를 위한 고급 파이썬"
+src = "mybook/advanced-python-biologists"
+
+[[bookshelf.book]]
+id = "effective-python-biologists"
+title = "생물학자를 위한 효과적인 파이썬"
+src = "mybook/effective-python-biologists"
+
+[[bookshelf.book]]
+id = "seq-biopython"
+title = "Biopython을 이용한 심화 생명정보학 분석"
+src = "mybook/seq-biopython"
+
+[[bookshelf.book]]
+id = "manage-biodata"
+title = "파이썬으로 생물학 데이터 관리하기"
+src = "mybook/manage-biodata"
+
+[[bookshelf.book]]
+id = "streamline-lab-py"
+title = "파이썬으로 연구실 효율화"
+src = "mybook/streamline-lab-py"
+
+[[bookshelf.book]]
+id = "practical-bioinformatics-lab"
+title = "생명정보학 실용 매뉴얼"
+src = "mybook/practical-bioinformatics-lab"
+
+[[bookshelf.book]]
+id = "statistical-bioinformatics"
+title = "계산통계학 핸드북"
+src = "mybook/statistical-bioinformatics"
+
+[[bookshelf.book]]
+id = "cancer-bioinformatics"
+title = "암 생명정보학"
+src = "mybook/cancer-bioinformatics"
+
+[[bookshelf.book]]
+id = "cell-biology-numbers"
+title = "숫자로 보는 세포생물학"
+src = "mybook/cell-biology-numbers"
+
+[[bookshelf.book]]
+id = "dl-biology"
+title = "생물학을 위한 딥러닝"
+src = "mybook/dl-biology"
+
+[[bookshelf.book]]
+id = "llm-protein"
+title = "단백질 생명정보학의 LLM"
+src = "mybook/llm-protein"
+
+[[bookshelf.book]]
+id = "protein-engineering"
+title = "단백질 공학 실전 가이드"
+src = "mybook/protein-engineering"
+
+[[bookshelf.book]]
+id = "protein-engineering-report"
+title = "단백질 공학: 현황 보고서"
+src = "mybook/protein-engineering-report"
+
+[[bookshelf.book]]
+id = "antibody-engineering"
+title = "항체 엔지니어링: 방법과 프로토콜"
+src = "mybook/antibody-engineering"
+
+[[bookshelf.book]]
+id = "antibody-therapeutics-dev"
+title = "항체 치료제 개발"
+src = "mybook/antibody-therapeutics-dev"
+
+[[bookshelf.book]]
+id = "bispecific-antibodies"
+title = "이중특이성 항체"
+src = "mybook/bispecific-antibodies"
+
+[[bookshelf.book]]
+id = "fc-mediated-antibodies"
+title = "Fc 매개 항체 활성"
+src = "mybook/fc-mediated-antibodies"
+
+[[bookshelf.book]]
+id = "adc-methods"
+title = "ADC 방법 및 프로토콜"
+src = "mybook/adc-methods"
+
+[[bookshelf.book]]
+id = "adc-metabolic-dynamics"
+title = "ADC 대사 동역학"
+src = "mybook/adc-metabolic-dynamics"
+
+[[bookshelf.book]]
+id = "clinical-immunology"
+title = "임상면역학"
+src = "mybook/clinical-immunology"
+
+[[bookshelf.book]]
+id = "cancer-immunotherapy-methods"
+title = "암 면역치료 방법과 프로토콜"
+src = "mybook/cancer-immunotherapy-methods"
+
+[[bookshelf.book]]
+id = "biomarkers-immunotherapy"
+title = "암 면역치료를 위한 바이오마커"
+src = "mybook/biomarkers-immunotherapy"
+
+[[bookshelf.book]]
+id = "cancer-biomarkers"
+title = "암 바이오마커"
+src = "mybook/cancer-biomarkers"
+
+[[bookshelf.book]]
+id = "ai-drug-discovery"
+title = "약물 발견에서의 인공 지능"
+src = "mybook/ai-drug-discovery"
+
+[[bookshelf.book]]
+id = "drug-development-academia"
+title = "학술 환경에서의 신약 개발 실무 안내서"
+src = "mybook/drug-development-academia"
+
+[[bookshelf.book]]
+id = "pkpd-integrated-textbook"
+title = "약동학과 약력학"
+src = "mybook/pkpd-integrated-textbook"
+
+[[bookshelf.book]]
+id = "clinical-trials-brody"
+title = "임상시험 제2판"
+src = "mybook/clinical-trials-brody"
+
+[[bookshelf.book]]
+id = "biologics-safety"
+title = "바이오의약품 치료의 안전성"
+src = "mybook/biologics-safety"
+
+[[bookshelf.book]]
+id = "biosimilarity-fda"
+title = "바이오시밀러: FDA의 관점"
+src = "mybook/biosimilarity-fda"
+
+[[bookshelf.book]]
+id = "healthcare-data"
+title = "실습으로 배우는 의료 데이터"
+src = "mybook/healthcare-data"
+
+[[bookshelf.book]]
+id = "bad-pharma"
+title = "제약사가 환자를 해치는 방법"
+src = "mybook/bad-pharma"
+
+[[bookshelf.book]]
+id = "personal-mba"
+title = "퍼스널 MBA"
+src = "mybook/personal-mba"
+
+[[bookshelf.book]]
+id = "zero-to-one"
+title = "제로 투 원"
+src = "mybook/zero-to-one"
+
+[[bookshelf.book]]
+id = "the-mom-test"
+title = "엄마 테스트"
+src = "mybook/the-mom-test"
+
+[[bookshelf.book]]
+id = "making-futures-work"
+title = "작동하는 미래 만들기"
+src = "mybook/making-futures-work"
+
+[[bookshelf.book]]
+id = "marketing-research"
+title = "마케팅 조사"
+src = "mybook/marketing-research"
+
+[[bookshelf.book]]
+id = "latte-factor"
+title = "라떼 팩터"
+src = "mybook/latte-factor"
+
+[[bookshelf.book]]
+id = "five-types-of-wealth"
+title = "5가지 부의 비밀"
+src = "mybook/five-types-of-wealth"
+
+[[bookshelf.book]]
+id = "one-minute-manager"
+title = "1분 매니저"
+src = "mybook/one-minute-manager"
+
+[[bookshelf.book]]
+id = "rules-of-work"
+title = "일의 법칙"
+src = "mybook/rules-of-work"
+
+[[bookshelf.book]]
+id = "working-caro"
+title = "일하는 법"
+src = "mybook/working-caro"
+
+[[bookshelf.book]]
+id = "leaders-coaching-mentoring"
+title = "리더의 코칭과 멘토링"
+src = "mybook/leaders-coaching-mentoring"
+
+[[bookshelf.book]]
+id = "leaders-emotional-agility"
+title = "리더를 위한 정서적 민첩성 가이드"
+src = "mybook/leaders-emotional-agility"
+
+[[bookshelf.book]]
+id = "leaders-guide-influence"
+title = "리더를 위한 영향력 가이드"
+src = "mybook/leaders-guide-influence"
+
+[[bookshelf.book]]
+id = "leaders-guide-presenting"
+title = "리더를 위한 프레젠테이션 가이드"
+src = "mybook/leaders-guide-presenting"
+
+[[bookshelf.book]]
+id = "dictators-handbook"
+title = "독재자의 핸드북: 왜 나쁜 행동이 거의 항상 좋은 정치인가"
+src = "mybook/dictators-handbook"
+
+[[bookshelf.book]]
+id = "creativity-inc"
+title = "창의성을 지휘하라 (Creativity, Inc.)"
+src = "mybook/creativity-inc"
+
+[[bookshelf.book]]
+id = "communication-book"
+title = "의사소통의 책"
+src = "mybook/communication-book"
+
+[[bookshelf.book]]
+id = "how-we-communicate"
+title = "우리는 어떻게 소통하는가?"
+src = "mybook/how-we-communicate"
+
+[[bookshelf.book]]
+id = "just-listen"
+title = "그냥 들어라"
+src = "mybook/just-listen"
+
+[[bookshelf.book]]
+id = "talk-like-ted"
+title = "TED처럼 말하기"
+src = "mybook/talk-like-ted"
+
+[[bookshelf.book]]
+id = "think-again-argue"
+title = "다시 생각하기: 추론과 논증의 기술"
+src = "mybook/think-again-argue"
+
+[[bookshelf.book]]
+id = "beyond-your-bubble"
+title = "버블 너머로"
+src = "mybook/beyond-your-bubble"
+
+[[bookshelf.book]]
+id = "storytelling-user-experience"
+title = "사용자 경험을 위한 스토리텔링"
+src = "mybook/storytelling-user-experience"
+
+[[bookshelf.book]]
+id = "how-to-read-a-book"
+title = "어떻게 책을 읽을 것인가"
+src = "mybook/how-to-read-a-book"
+
+[[bookshelf.book]]
+id = "infinite-jest-readers-guide"
+title = "데이비드 포스터 월리스의 《무한한 농담》: 독자 안내서"
+src = "mybook/infinite-jest-readers-guide"
+
+[[bookshelf.book]]
+id = "elements-of-style"
+title = "스타일의 요소들"
+src = "mybook/elements-of-style"
+
+[[bookshelf.book]]
+id = "craft-of-research"
+title = "연구의 기술"
+src = "mybook/craft-of-research"
+
+[[bookshelf.book]]
+id = "how-to-write-essays"
+title = "에세이 작성법"
+src = "mybook/how-to-write-essays"
+
+[[bookshelf.book]]
+id = "writing-to-learn"
+title = "쓰면서 배우기"
+src = "mybook/writing-to-learn"
+
+[[bookshelf.book]]
+id = "everybody-needs-an-editor"
+title = "누구나 편집자가 필요하다"
+src = "mybook/everybody-needs-an-editor"
+
+[[bookshelf.book]]
+id = "improve-handwriting"
+title = "손글씨 향상시키기"
+src = "mybook/improve-handwriting"
+
+[[bookshelf.book]]
+id = "manufacturing-consent"
+title = "동의하게 만들기"
+src = "mybook/manufacturing-consent"
+
+[[bookshelf.book]]
+id = "atomic-habits-workbook"
+title = "아토믹 해빗 워크북"
+src = "mybook/atomic-habits-workbook"
+
+[[bookshelf.book]]
+id = "high-5-habit"
+title = "하이파이브 습관"
+src = "mybook/high-5-habit"
+
+[[bookshelf.book]]
+id = "deep-work"
+title = "딥워크"
+src = "mybook/deep-work"
+
+[[bookshelf.book]]
+id = "now-habit"
+title = "지금 습관"
+src = "mybook/now-habit"
+
+[[bookshelf.book]]
+id = "twelve-monotasks"
+title = "열두 가지 단일 과업"
+src = "mybook/twelve-monotasks"
+
+[[bookshelf.book]]
+id = "pomodoro-technique"
+title = "포모도로 테크닉"
+src = "mybook/pomodoro-technique"
+
+[[bookshelf.book]]
+id = "time-management-dummies"
+title = "누구나 쉽게 배우는 시간 관리"
+src = "mybook/time-management-dummies"
+
+[[bookshelf.book]]
+id = "little-guide-unprocrastination"
+title = "미루지 않기 위한 작은 안내서"
+src = "mybook/little-guide-unprocrastination"
+
+[[bookshelf.book]]
+id = "procrastination-burka"
+title = "미루는 습관 극복하기"
+src = "mybook/procrastination-burka"
+
+[[bookshelf.book]]
+id = "dopamine-detox"
+title = "도파민 디톡스"
+src = "mybook/dopamine-detox"
+
+[[bookshelf.book]]
+id = "focus-simplicity-manifesto-book"
+title = "포커스"
+src = "mybook/focus-simplicity-manifesto-book"
+
+[[bookshelf.book]]
+id = "journaling-habit"
+title = "저널링 습관"
+src = "mybook/journaling-habit"
+
+[[bookshelf.book]]
+id = "love-to-learn"
+title = "배우는 것을 사랑하기"
+src = "mybook/love-to-learn"
+
+[[bookshelf.book]]
+id = "life-hacks"
+title = "라이프핵"
+src = "mybook/life-hacks"
+
+[[bookshelf.book]]
+id = "minimalist-guide"
+title = "미니멀리스트 가이드"
+src = "mybook/minimalist-guide"
+
+[[bookshelf.book]]
+id = "live-more-with-less"
+title = "더 살고 덜 쓰기"
+src = "mybook/live-more-with-less"
+
+[[bookshelf.book]]
+id = "art-of-laziness"
+title = "게으름의 기술"
+src = "mybook/art-of-laziness"
+
+[[bookshelf.book]]
+id = "art-creative-thinking"
+title = "창의적 사고의 기술"
+src = "mybook/art-creative-thinking"
+
+[[bookshelf.book]]
+id = "meditations-aurelius"
+title = "명상록 (*Meditations*)"
+src = "mybook/meditations-aurelius"
+
+[[bookshelf.book]]
+id = "meditations-hammond"
+title = "명상록 (마틴 해먼드 역)"
+src = "mybook/meditations-hammond"
+
+[[bookshelf.book]]
+id = "letters-from-a-stoic"
+title = "스토아 철학자의 편지"
+src = "mybook/letters-from-a-stoic"
+
+[[bookshelf.book]]
+id = "epictetus-discourses"
+title = "담화록 및 선집"
+src = "mybook/epictetus-discourses"
+
+[[bookshelf.book]]
+id = "stoic-six-pack"
+title = "스토아 철학 선집"
+src = "mybook/stoic-six-pack"
+
+[[bookshelf.book]]
+id = "little-book-of-stoicism"
+title = "스토아 철학 입문(小要)"
+src = "mybook/little-book-of-stoicism"
+
+[[bookshelf.book]]
+id = "shortness-of-life"
+title = "짧은 인생에 대하여"
+src = "mybook/shortness-of-life"
+
+[[bookshelf.book]]
+id = "life-is-short"
+title = "인생은 짧고 이 책도 짧다"
+src = "mybook/life-is-short"
+
+[[bookshelf.book]]
+id = "siddhartha"
+title = "시다르타"
+src = "mybook/siddhartha"
+
+[[bookshelf.book]]
+id = "suttanipata"
+title = "숫타니파타 (Sutta Nipāta)"
+src = "mybook/suttanipata"
+
+[[bookshelf.book]]
+id = "i-am-a-strange-loop"
+title = "나는 반응한다"
+src = "mybook/i-am-a-strange-loop"
+
+[[bookshelf.book]]
+id = "anathem"
+title = "아나템 (Anathem)"
+src = "mybook/anathem"
+
+[[bookshelf.book]]
+id = "children-of-time"
+title = "시간의 아이들"
+src = "mybook/children-of-time"
+
+[[bookshelf.book]]
+id = "permutation-city"
+title = "1부: 에덴 동산 구성"
+src = "mybook/permutation-city"
+
+[[bookshelf.book]]
+id = "starship-troopers"
+title = "스타십 트루퍼스"
+src = "mybook/starship-troopers"
+
+[[bookshelf.book]]
+id = "moon-is-a-harsh-mistress"
+title = "달은 무자비한 밤의 여왕"
+src = "mybook/moon-is-a-harsh-mistress"
+
+[[bookshelf.book]]
+id = "zones-of-thought"
+title = "사고의 영역 시리즈 (The Zones of Thought Series)"
+src = "mybook/zones-of-thought"
+
+[[bookshelf.book]]
+id = "bible"
+title = "성경"
+src = "mybook/bible"
+
+[[bookshelf.book]]
+id = "mindfulness-dummies"
+title = "바보도 이해하는 마음챙김"
+src = "mybook/mindfulness-dummies"
+
+[[bookshelf.book]]
+id = "waking-up"
+title = "깨어남"
+src = "mybook/waking-up"
+
+[[bookshelf.book]]
+id = "power-of-now"
+title = "지금 이 순간의 힘"
+src = "mybook/power-of-now"
+
+[[bookshelf.book]]
+id = "wheel-of-time"
+title = "시간의 수레바퀴 (The Wheel of Time)"
+src = "mybook/wheel-of-time"
+
+[[bookshelf.book]]
+id = "ego-is-the-enemy"
+title = "에고는 적이다"
+src = "mybook/ego-is-the-enemy"
+
+[[bookshelf.book]]
+id = "stop-worrying-start-living"
+title = "자기관리론"
+src = "mybook/stop-worrying-start-living"
+
+[[bookshelf.book]]
+id = "ikigai"
+title = "이키가이"
+src = "mybook/ikigai"
+
+[[bookshelf.book]]
+id = "awakening-ikigai"
+title = "이키가이의 각성"
+src = "mybook/awakening-ikigai"
+
+[[bookshelf.book]]
+id = "me-but-better"
+title = "더 나아진 나"
+src = "mybook/me-but-better"
+
+[[bookshelf.book]]
+id = "single-on-purpose"
+title = "혼자라서 완성되는 사람"
+src = "mybook/single-on-purpose"
+
+[[bookshelf.book]]
+id = "you-are-badass"
+title = "넌 그냥 쩌는 사람이야"
+src = "mybook/you-are-badass"
+
+[[bookshelf.book]]
+id = "let-them-theory"
+title = "내버려두기"
+src = "mybook/let-them-theory"
+
+[[bookshelf.book]]
+id = "everything-is-fcked"
+title = "나는 완전 망했다"
+src = "mybook/everything-is-fcked"
+
+[[bookshelf.book]]
+id = "david-and-goliath"
+title = "다윗과 골리앗"
+src = "mybook/david-and-goliath"
+
+[[bookshelf.book]]
+id = "truth-about-everything"
+title = "모든 것에 대한 진실"
+src = "mybook/truth-about-everything"
+
+[[bookshelf.book]]
+id = "science-of-living"
+title = "삶의 과학"
+src = "mybook/science-of-living"
+
+[[bookshelf.book]]
+id = "wicked"
+title = "위키드"
+src = "mybook/wicked"
+
+[[bookshelf.book]]
+id = "essay-change-think"
+title = "당신의 생각을 바꾸는 101가지 생각"
+src = "mybook/essay-change-think"
+
+[[bookshelf.book]]
+id = "how-to-disagree-better"
+title = "이견을 더 잘 표현하는 법"
+src = "mybook/how-to-disagree-better"
+
+[[bookshelf.category]]
+title = "컴퓨터 과학과 수학의 기초"
+books = ["linux-commands", "elements-of-computing-systems", "linear-algebra", "advanced-algorithms-ds", "hamming-science-engineering"]
+
+[[bookshelf.category]]
+title = "프로그래밍 언어와 파이썬"
+books = ["effective-python", "little-schemer", "thinking-forth", "swift-for-py"]
+
+[[bookshelf.category]]
+title = "Rust 생태계"
+books = ["learn-rust", "rust-essentials", "rust-best-practices", "async-rust", "rust-tui", "rustc-guide", "rust-python"]
+
+[[bookshelf.category]]
+title = "소프트웨어 설계와 개발자 커리어"
+books = ["software-architecture-decisions", "think-like-cto", "beyond-vibe-coding", "writing-for-developers", "pragmatic-programmer"]
+
+[[bookshelf.category]]
+title = "소프트웨어 설계"
+books = ["philosophy-of-software-design", "domain-driven-design"]
+
+[[bookshelf.category]]
+title = "인공지능과 머신러닝"
+books = ["why-machines-learn", "ai-in-action", "building-ai-products", "genai-fastapi", "llm-privacy-security", "nexus-harari", "accelerando"]
+
+[[bookshelf.category]]
+title = "데이터 과학과 데이터 엔지니어링"
+books = ["data-analysis", "py-gapminder", "becoming-a-data-head", "financial-data-engineering", "data-engineering-best-practices", "designing-data-intensive-apps", "data-and-goliath", "dataviz", "storytelling-with-data"]
+
+[[bookshelf.category]]
+title = "인과추론과 통계 모델링"
+books = ["causal-inf-r", "causal-inference-what-if", "causal-inference-statistics", "book-of-why", "biostatistics-dummies"]
+
+[[bookshelf.category]]
+title = "생명정보학과 계산생물학"
+books = ["py-biologists", "py-bioinformatics", "advanced-python-biologists", "effective-python-biologists", "seq-biopython", "manage-biodata", "streamline-lab-py", "practical-bioinformatics-lab", "statistical-bioinformatics", "cancer-bioinformatics", "cell-biology-numbers", "dl-biology", "llm-protein"]
+
+[[bookshelf.category]]
+title = "단백질 공학과 항체 치료제"
+books = ["protein-engineering", "protein-engineering-report", "antibody-engineering", "antibody-therapeutics-dev", "bispecific-antibodies", "fc-mediated-antibodies", "adc-methods", "adc-metabolic-dynamics"]
+
+[[bookshelf.category]]
+title = "면역학과 바이오마커"
+books = ["clinical-immunology", "cancer-immunotherapy-methods", "biomarkers-immunotherapy", "cancer-biomarkers"]
+
+[[bookshelf.category]]
+title = "신약 개발과 바이오의약품 규제"
+books = ["ai-drug-discovery", "drug-development-academia", "pkpd-integrated-textbook", "clinical-trials-brody", "biologics-safety", "biosimilarity-fda", "healthcare-data", "bad-pharma"]
+
+[[bookshelf.category]]
+title = "비즈니스, 전략 및 리더십"
+books = ["personal-mba", "zero-to-one", "the-mom-test", "making-futures-work", "marketing-research", "latte-factor", "five-types-of-wealth", "one-minute-manager", "rules-of-work", "working-caro", "leaders-coaching-mentoring", "leaders-emotional-agility", "leaders-guide-influence", "leaders-guide-presenting", "dictators-handbook", "creativity-inc"]
+
+[[bookshelf.category]]
+title = "커뮤니케이션과 설득"
+books = ["communication-book", "how-we-communicate", "just-listen", "talk-like-ted", "think-again-argue", "beyond-your-bubble", "storytelling-user-experience"]
+
+[[bookshelf.category]]
+title = "글쓰기와 연구"
+books = ["how-to-read-a-book", "infinite-jest-readers-guide", "elements-of-style", "craft-of-research", "how-to-write-essays", "writing-to-learn", "everybody-needs-an-editor", "improve-handwriting", "manufacturing-consent"]
+
+[[bookshelf.category]]
+title = "생산성, 습관 및 삶의 설계"
+books = ["atomic-habits-workbook", "high-5-habit", "deep-work", "now-habit", "twelve-monotasks", "pomodoro-technique", "time-management-dummies", "little-guide-unprocrastination", "procrastination-burka", "dopamine-detox", "focus-simplicity-manifesto-book", "journaling-habit", "love-to-learn", "life-hacks", "minimalist-guide", "live-more-with-less", "art-of-laziness", "art-creative-thinking"]
+
+[[bookshelf.category]]
+title = "철학, 불교 및 영성"
+books = ["meditations-aurelius", "meditations-hammond", "letters-from-a-stoic", "epictetus-discourses", "stoic-six-pack", "little-book-of-stoicism", "shortness-of-life", "life-is-short", "siddhartha", "suttanipata", "i-am-a-strange-loop", "anathem", "children-of-time", "permutation-city", "starship-troopers", "moon-is-a-harsh-mistress", "zones-of-thought", "bible", "mindfulness-dummies", "waking-up", "power-of-now"]
+
+[[bookshelf.category]]
+title = "휠 오브 타임 시리즈"
+books = ["wheel-of-time"]
+
+[[bookshelf.category]]
+title = "심리학과 자기계발"
+books = ["ego-is-the-enemy", "stop-worrying-start-living", "ikigai", "awakening-ikigai", "me-but-better", "single-on-purpose", "you-are-badass", "let-them-theory", "everything-is-fcked", "david-and-goliath", "truth-about-everything", "science-of-living", "wicked", "essay-change-think", "how-to-disagree-better"]
