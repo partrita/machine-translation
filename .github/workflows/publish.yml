@@ -25,6 +25,12 @@ jobs:
       - name: Build bookshelf
         run: book build
 
+      # book build writes a ~200 MB site-wide search index into every book
+      # directory; GitHub rejects files over 100 MB, so drop those copies and
+      # keep each book's own (small) search index.
+      - name: Prune oversized shared search indexes
+        run: python3 scripts/prune-search-index.py
+
       - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
