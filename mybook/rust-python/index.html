@@ -1,0 +1,957 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Rust-Python 바인딩 - Rust-Python 바인딩</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="여러 영문 책을 한국어로 기계 번역하여 제공합니다.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href=".mdbook/bookshelf/documentation-return.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-a9d81690.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-f6ec5c95.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Rust-Python 바인딩</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/partrita/machine-translation" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+<hr>
+<h2 id="title-rust-python-바인딩"><a class="header" href="#title-rust-python-바인딩">title: “Rust-Python 바인딩”</a></h2>
+<p>subtitle: “PyO &amp; Maturin 실전 바인딩 기법”
+author: “Taeyoon Kim”
+date: “2026-08-16”
+lang: ko</p>
+<h1 id="rust-python-바인딩-기초와-실전-프로젝트"><a class="header" href="#rust-python-바인딩-기초와-실전-프로젝트">Rust-Python 바인딩 기초와 실전 프로젝트</a></h1>
+<h2 id="개요"><a class="header" href="#개요">개요</a></h2>
+<p>이 문서는 <code>rust-python-binding</code> 저장소에 포함된 모든 예제 프로젝트의 코드와 구조를 설명한다.</p>
+<p>Rust의 메모리 안전성과 고성능 연산 능력, Python의 풍부한 생태계와 빠른 프로토타이핑 장점을 결합하려고 <strong>PyO3</strong>(Rust-Python 바인딩 프레임워크)와 <strong>Maturin</strong>(빌드 및 패키징 도구)을 활용한다.</p>
+<h2 id="저장소-서브프로젝트-구성"><a class="header" href="#저장소-서브프로젝트-구성">저장소 서브프로젝트 구성</a></h2>
+<p>저장소는 난이도와 용도에 따라 다음 6개 프로젝트로 구성된다.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">디렉토리</th><th style="text-align: left">핵심 주제</th><th style="text-align: left">주요 내용</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>string_sum</code></strong></td><td style="text-align: left">기초 바인딩 &amp; 모듈 구성</td><td style="text-align: left">기본 함수 바인딩, <code>Bound</code> 스마트 포인터, 서브모듈(Submodule) 등록</td></tr>
+<tr><td style="text-align: left"><strong><code>fibonacci</code></strong></td><td style="text-align: left">연산 성능 가속</td><td style="text-align: left">CPU 바운드 연산의 Rust 가속 및 Python과의 성능 비교</td></tr>
+<tr><td style="text-align: left"><strong><code>guessing-game</code></strong></td><td style="text-align: left">대화형 I/O 연동</td><td style="text-align: left">Rust의 표준 입출력(<code>std::io</code>) 및 외부 크레이트(<code>rand</code>) 연동</td></tr>
+<tr><td style="text-align: left"><strong><code>gil</code></strong></td><td style="text-align: left">GIL 제어 및 멀티스레딩</td><td style="text-align: left"><code>py.allow_threads</code>를 통한 GIL 해제와 <code>Python::with_gil</code> 재획득</td></tr>
+<tr><td style="text-align: left"><strong><code>quiver-pdb</code></strong></td><td style="text-align: left">파일 파싱 &amp; CLI 패키징</td><td style="text-align: left">대용량 생물정보학 PDB 데이터 파서, 클래스(<code>#[pyclass]</code>) 및 Click CLI 결합</td></tr>
+<tr><td style="text-align: left"><strong><code>polodb-python</code></strong></td><td style="text-align: left">임베디드 NoSQL DB 바인딩</td><td style="text-align: left">Rust 엔진(<code>polodb_core</code>), BSON-Python 타입 변환기, CRUD 인터페이스</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="maturin--pyo-빌드-시스템"><a class="header" href="#maturin--pyo-빌드-시스템">Maturin &amp; PyO 빌드 시스템</a></h2>
+<h3 id="빌드-도구-maturin"><a class="header" href="#빌드-도구-maturin">빌드 도구: Maturin</a></h3>
+<p>Maturin은 Rust 기반 Python 확장 모듈(<code>cdylib</code>)을 빌드하고 휠(Wheel, <code>.whl</code>) 패키지로 배포할 수 있게 돕는 빌드 백엔드다.</p>
+<h4 id="주요-명령어"><a class="header" href="#주요-명령어">주요 명령어</a></h4>
+<ul>
+<li><code>maturin develop</code>: 현재 Python 가상환경에 모듈을 빌드해 바로 설치한다(개발용).</li>
+<li><code>maturin develop --release</code>: 컴파일 최적화(<code>-O3</code> 수준)를 적용한 릴리즈 빌드로 설치한다.</li>
+<li><code>maturin build</code>: 배포 가능한 휠(<code>.whl</code>) 파일을 <code>target/wheels</code>에 생성한다.</li>
+<li><code>maturin sdist</code>: 소스 배포판(Source Distribution)을 생성한다.</li>
+</ul>
+<h3 id="프로젝트-설정-파일-구조"><a class="header" href="#프로젝트-설정-파일-구조">프로젝트 설정 파일 구조</a></h3>
+<p>Rust-Python 혼합 프로젝트는 <code>Cargo.toml</code>과 <code>pyproject.toml</code>을 함께 사용한다.</p>
+<h4 id="cargotoml-설정-예시"><a class="header" href="#cargotoml-설정-예시"><code>Cargo.toml</code> 설정 예시</a></h4>
+<p>Rust 동적 라이브러리로 빌드하려면 <code>crate-type = ["cdylib"]</code> 지정이 필수다.</p>
+<pre><code class="language-toml">[package]
+name = "my_project"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "my_project"
+crate-type = ["cdylib"] # C-호환 동적 라이브러리 생성
+
+[dependencies]
+pyo3 = { version = "0.24.0", features = ["extension-module"] }
+</code></pre>
+<h4 id="pyprojecttoml-설정-예시"><a class="header" href="#pyprojecttoml-설정-예시"><code>pyproject.toml</code> 설정 예시</a></h4>
+<pre><code class="language-toml">[build-system]
+requires = ["maturin&gt;=1.0,&lt;2.0"]
+build-backend = "maturin"
+
+[project]
+name = "my_project"
+requires-python = "&gt;=3.8"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+# 혼합 프로젝트인 경우 파이썬 소스 위치 지정 가능
+## python-source = "python"
+</code></pre>
+<hr>
+<h2 id="프로젝트별-코드-심층-분석"><a class="header" href="#프로젝트별-코드-심층-분석">프로젝트별 코드 심층 분석</a></h2>
+<h3 id="1-string_sum---기본-함수-및-서브모듈-구성"><a class="header" href="#1-string_sum---기본-함수-및-서브모듈-구성">1. <code>string_sum</code> - 기본 함수 및 서브모듈 구성</a></h3>
+<p><code>string_sum</code> 프로젝트는 PyO3의 가장 기본적인 매크로와 서브모듈(Hierarchical Submodule) 선언 방식을 보여준다.</p>
+<h3 id="rust-소스-코드-string_sumsrclibrs"><a class="header" href="#rust-소스-코드-string_sumsrclibrs">Rust 소스 코드 (<code>string_sum/src/lib.rs</code>)</a></h3>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use pyo3::prelude::*;
+
+/// 두 숫자의 합을 문자열(String)로 포맷팅하여 반환하는 함수
+#[pyfunction]
+fn sum_as_string(a: usize, b: usize) -&gt; PyResult&lt;String&gt; {
+    Ok((a + b).to_string())
+}
+
+/// 입력받은 숫자를 2배로 만드는 함수
+#[pyfunction]
+fn double(x: usize) -&gt; usize {
+    x * 2
+}
+
+/// 파이썬 메인 모듈 정의 (string_sum)
+#[pymodule]
+fn string_sum(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    m.add_function(wrap_pyfunction!(sum_as_string, m)?)?;
+    Ok(())
+}
+
+/// 단독 모듈 정의 예시 (double)
+#[pymodule]
+fn double(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    m.add_function(wrap_pyfunction!(double, m)?)?;
+    Ok(())
+}
+
+/// 서브모듈 계층 구조를 갖는 상위 모듈 (parent_module)
+#[pymodule]
+fn parent_module(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    register_child_module(m)?;
+    Ok(())
+}
+
+/// child_module 서브모듈을 생성하여 parent_module에 등록
+fn register_child_module(parent_module: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    let child_module = PyModule::new(parent_module.py(), "child_module")?;
+    child_module.add_function(wrap_pyfunction!(func, &amp;child_module)?)?;
+    parent_module.add_submodule(&amp;child_module)
+}
+
+#[pyfunction]
+fn func() -&gt; String {
+    "func".to_string()
+}
+<span class="boring">}</span></code></pre>
+<h4 id="코드-분석-및-주요-포인트"><a class="header" href="#코드-분석-및-주요-포인트">코드 분석 및 주요 포인트</a></h4>
+<ol>
+<li><strong><code>#[pyfunction]</code></strong>: Rust 함수를 Python에서 호출할 수 있게 노출한다. 반환값으로 <code>PyResult&lt;T&gt;</code>를 사용하면 에러 발생 시 Python 예외를 일으킬 수 있다.</li>
+<li><strong><code>Bound&lt;'_, PyModule&gt;</code> (PyO v.21+ / v.24)</strong>: GIL 수명주기에 안전하게 묶인 PyO3의 스마트 포인터다.</li>
+<li><strong><code>wrap_pyfunction!</code></strong>: <code>#[pyfunction]</code>으로 정의한 Rust 함수를 Python 모듈 객체에 등록하는 래퍼 매크로다.</li>
+<li><strong>서브모듈 등록 (<code>PyModule::new</code> &amp; <code>add_submodule</code>)</strong>: <code>parent_module.child_module.func()</code> 형태의 계층형 Python 네임스페이스를 Rust 쪽에서 구성할 수 있다.</li>
+</ol>
+<hr>
+<ol start="2">
+<li><code>fibonacci</code> - 연산 성능 가속 비교</li>
+</ol>
+<p><code>fibonacci</code> 프로젝트는 반복문 기반 피보나치 계산을 Rust로 작성하고, Python 순수 구현과 실행 속도를 비교 측정한다.</p>
+<h4 id="rust-소스-코드-fibonaccisrclibrs"><a class="header" href="#rust-소스-코드-fibonaccisrclibrs">Rust 소스 코드 (<code>fibonacci/src/lib.rs</code>)</a></h4>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use pyo3::prelude::*;
+
+#[pyfunction]
+fn fib(n: u64) -&gt; u64 {
+    if n &lt; 2 {
+        return n;
+    }
+    let mut a = 0;
+    let mut b = 1;
+    for _ in 2..=n {
+        let temp = a + b;
+        a = b;
+        b = temp;
+    }
+    b
+}
+
+#[pymodule]
+fn fibonacci(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    let py = m.py();
+    m.add_function(wrap_pyfunction!(fib, py)?)?;
+    Ok(())
+}
+<span class="boring">}</span></code></pre>
+<h4 id="python-벤치마크-스크립트-fibonaccimainpy"><a class="header" href="#python-벤치마크-스크립트-fibonaccimainpy">Python 벤치마크 스크립트 (<code>fibonacci/main.py</code>)</a></h4>
+<pre><code class="language-python">import time
+from fibonacci import fib as rust_fib
+
+def py_fib(n: int) -&gt; int:
+    """반복문 기반의 순수 파이썬 피보나치 수열 계산"""
+    if n &lt;= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+N = 42
+
+### 파이썬 측정
+start_python = time.time()
+python_result = py_fib(N)
+python_time = time.time() - start_python
+print(f"Python으로 계산한 결과 (N={N}): {python_result} (소요 시간: {python_time:.6f} 초)")
+
+### Rust 측정
+start_rust = time.time()
+rust_result = rust_fib(N)
+rust_time = time.time() - start_rust
+print(f"Rust로 계산한 결과 (N={N}): {rust_result} (소요 시간: {rust_time:.6f} 초)")
+
+assert python_result == rust_result, "계산 결과가 일치하지 않습니다!"
+</code></pre>
+<h4 id="코드-분석-및-주요-포인트-1"><a class="header" href="#코드-분석-및-주요-포인트-1">코드 분석 및 주요 포인트</a></h4>
+<ul>
+<li><strong>컴파일 최적화 효과</strong>: Rust가 <code>u64</code>를 레지스터에서 직접 다루고 루프 언롤링 최적화를 적용하기 때문에, 반복 연산에서 Python보다 수십~수백 배 빠르다.</li>
+<li><strong>타입 자동 변환</strong>: Python 정수(<code>int</code>)는 Rust <code>u64</code>로 자동 역직렬화(Unmarshaling)되고, 반환 시 다시 Python 객체로 래핑된다.</li>
+</ul>
+<hr>
+<ol start="3">
+<li><code>guessing-game</code> - 표준 입출력 및 외부 크레이트 연동</li>
+</ol>
+<p><code>guessing-game</code>은 Rust 표준 라이브러리의 입출력(<code>std::io</code>)과 외부 난수 생성 라이브러리(<code>rand</code>)를 사용해 Python 프로세스 안에서 완전한 대화형 콘솔 게임을 실행한다.</p>
+<h4 id="rust-소스-코드-guessing-gamesrclibrs"><a class="header" href="#rust-소스-코드-guessing-gamesrclibrs">Rust 소스 코드 (<code>guessing-game/src/lib.rs</code>)</a></h4>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use pyo3::prelude::*;
+use rand::Rng;
+use std::cmp::Ordering;
+use std::io;
+
+#[pyfunction]
+fn guess_the_number() {
+    println!("Guess the number!");
+
+    // 1부터 100까지 난수 생성 (rand v0.9+ API)
+    let secret_number = rand::rng().random_range(1..101);
+
+    loop {
+        println!("Please input your guess.");
+
+        let mut guess = String::new();
+
+        // 표준 입력 읽기
+        io::stdin()
+            .read_line(&amp;mut guess)
+            .expect("Failed to read line");
+
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) =&gt; num,
+            Err(_) =&gt; continue,
+        };
+
+        println!("You guessed: {}", guess);
+
+        match guess.cmp(&amp;secret_number) {
+            Ordering::Less =&gt; println!("Too small!"),
+            Ordering::Greater =&gt; println!("Too big!"),
+            Ordering::Equal =&gt; {
+                println!("You win!");
+                break;
+            }
+        }
+    }
+}
+
+#[pymodule]
+fn guessing_game(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    m.add_function(wrap_pyfunction!(guess_the_number, m)?)?;
+    Ok(())
+}
+<span class="boring">}</span></code></pre>
+<h4 id="코드-분석-및-주요-포인트-2"><a class="header" href="#코드-분석-및-주요-포인트-2">코드 분석 및 주요 포인트</a></h4>
+<ul>
+<li><strong>I/O 스트림 공유</strong>: Rust 함수 안에서 <code>println!</code>과 <code>io::stdin()</code>을 호출하면 Python 인터프리터가 점유한 표준 입출력 파일 디스크립터(stdout/stdin)를 그대로 공유하므로 곧바로 콘솔과 상호작용한다.</li>
+<li><strong>Cargo 의존성 연동</strong>: <code>Cargo.toml</code>에 명시한 <code>rand</code> 의존성이 바인딩 바이너리에 정적 링크되어, 별도의 C/C++ 런타임 종속성 없이 Python에서 쓸 수 있다.</li>
+</ul>
+<hr>
+<ol start="4">
+<li><code>gil</code> - GIL 릴리즈와 멀티스레딩</li>
+</ol>
+<p>Python의 CPython 구현체는 멀티스레드 환경에서도 한 번에 하나의 스레드만 바이트코드를 실행할 수 있도록 GIL을 사용한다. <code>gil</code> 프로젝트는 Rust가 연산을 수행하는 동안 GIL을 해제해서 Python 스레드와 진짜 병렬 실행을 이루는 기법을 보여준다.</p>
+<h4 id="rust-소스-코드-gilsrclibrs"><a class="header" href="#rust-소스-코드-gilsrclibrs">Rust 소스 코드 (<code>gil/src/lib.rs</code>)</a></h4>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::thread;
+use std::time::Duration;
+
+use pyo3::prelude::*;
+use pyo3::types::PyList;
+
+#[pyfunction]
+fn double_list(
+    py: Python&lt;'_&gt;,
+    list: Bound&lt;'_, PyList&gt;,
+    result: Bound&lt;'_, PyList&gt;,
+    idx: usize,
+) -&gt; PyResult&lt;()&gt; {
+    println!("Rust: Enter double_list...");
+
+    // 1. GIL 해제 블록: 무거운 I/O나 연산 수행 시 Python 스레드가 동작할 수 있게 허용
+    py.allow_threads(|| {
+        println!("Rust: Release GIL...");
+        thread::sleep(Duration::from_secs(1));
+    });
+
+    // 2. Python 객체에서 Rust 네이티브 데이터 추출 및 변환
+    let doubled: Vec&lt;i32&gt; = list.extract::&lt;Vec&lt;i32&gt;&gt;()?.iter().map(|x| x * 2).collect();
+
+    // 3. Python 힙에 접근하거나 객체를 수정하기 위해 GIL 재획득
+    Python::with_gil(|py| {
+        println!("Rust: Acquire GIL...");
+        thread::sleep(Duration::from_secs(1));
+        let py_list = PyList::new(py, &amp;doubled)?;
+        println!("Rust: Exit...");
+        result.set_item(idx, py_list)
+    })
+}
+
+#[pymodule]
+fn gil(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    let py = m.py();
+    m.add_function(wrap_pyfunction!(double_list, py)?)?;
+    Ok(())
+}
+<span class="boring">}</span></code></pre>
+<h4 id="python-동시성-테스트-gilmainpy"><a class="header" href="#python-동시성-테스트-gilmainpy">Python 동시성 테스트 (<code>gil/main.py</code>)</a></h4>
+<pre><code class="language-python">import time
+import threading
+from gil import double_list
+
+def double_list_py(lst, result, idx):
+    print("Py: Enter double_list_py...")
+    time.sleep(0.1)
+    result[idx] = [x * 2 for x in lst]
+    print("Py: Exit...")
+
+result = [[], []]
+nums = [1, 2, 3]
+
+### t1: Python 함수 실행 스레드
+t1 = threading.Thread(target=double_list_py, args=(nums, result, 0))
+### t2: Rust 함수 실행 스레드 (내부에서 allow_threads 호출)
+t2 = threading.Thread(target=double_list, args=(nums, result, 1))
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+
+print(f"Py 결과: {result[0]}")
+print(f"Rust 결과: {result[1]}")
+</code></pre>
+<h4 id="핵심-메커니즘"><a class="header" href="#핵심-메커니즘">핵심 메커니즘</a></h4>
+<pre><code>[Python Main Process]
+  │
+  ├─ Thread 1 (Python): ──────[ sleep 0.1s ]───[ x*2 ]───[ Exit ]
+  │                                ▲
+  │                       GIL 해제 상태로 병렬 진입
+  │                                │
+  └─ Thread 2 (Rust)  : ──[ allow_threads(1s) ]───[ extract &amp; map ]───[ with_gil(1s) ]───[ Exit ]
+</code></pre>
+<ul>
+<li><strong><code>py.allow_threads</code></strong>: 호출 블록 동안 CPython 인터프리터 잠금을 푼다. 이 구간에서는 다른 Python 스레드가 CPU를 양보받아 동작할 수 있다.</li>
+<li><strong><code>Python::with_gil</code></strong>: GIL이 풀린 상태의 네이티브 스레드에서 Python 객체(<code>PyList</code>, <code>PyDict</code> 등)를 만들거나 수정할 때 다시 락(Lock)을 얻는다.</li>
+</ul>
+<hr>
+<ol start="5">
+<li><code>quiver-pdb</code> - 대용량 단백질 데이터 파서 &amp; Python CLI</li>
+</ol>
+<p><code>quiver-pdb</code>는 생물정보학에서 쓰는 여러 PDB(Protein Data Bank) 구조 파일을 하나의 압축/태그 기반 아카이브(<code>.qv</code>) 파일로 병합, 추출, 분할, 스코어링하는 실전 라이브러리다.</p>
+<h4 id="구조체-설계-및-구현-quiver-pdbsrclibrs"><a class="header" href="#구조체-설계-및-구현-quiver-pdbsrclibrs">구조체 설계 및 구현 (<code>quiver-pdb/src/lib.rs</code>)</a></h4>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use pyo3::prelude::*;
+use pyo3::wrap_pyfunction;
+use std::fs::{File, OpenOptions};
+use std::io::{self, BufRead, BufReader, Write, Read};
+use std::path::Path;
+use std::collections::{HashSet, HashMap};
+use std::str::FromStr;
+
+// 1. Rust 순수 비즈니스 로직 구조체
+#[derive(Debug)]
+pub struct QuiverCore {
+    fnm: String,
+    mode: String,
+    tags: Vec&lt;String&gt;,
+}
+
+impl QuiverCore {
+    pub fn new(filename: String, mode: String) -&gt; Result&lt;Self, String&gt; {
+        if mode != "r" &amp;&amp; mode != "w" {
+            return Err(format!("Quiver file must be opened in 'r' or 'w' mode, not '{}'", mode));
+        }
+        let tags = Self::read_tags(&amp;filename)?;
+        Ok(QuiverCore { fnm: filename, mode, tags })
+    }
+
+    fn read_tags(filename: &amp;str) -&gt; Result&lt;Vec&lt;String&gt;, String&gt; {
+        if !Path::new(filename).exists() {
+            return Ok(vec![]);
+        }
+        let file = File::open(filename).map_err(|e| e.to_string())?;
+        let reader = BufReader::new(file);
+        let mut tags = Vec::new();
+        for line in reader.lines() {
+            let line = line.map_err(|e| e.to_string())?;
+            if line.starts_with("QV_TAG") {
+                let parts: Vec&lt;_&gt; = line.split_whitespace().collect();
+                if parts.len() &gt; 1 {
+                    tags.push(parts[1].to_string());
+                }
+            }
+        }
+        Ok(tags)
+    }
+
+    // 파일 분할 기능: ntags 단위로 새로운 .qv 파일 생성
+    pub fn split(&amp;self, ntags: usize, outdir: &amp;str, prefix: &amp;str) -&gt; Result&lt;(), String&gt; {
+        if self.mode != "r" {
+            return Err("Quiver file must be opened in read mode.".to_string());
+        }
+        std::fs::create_dir_all(outdir).map_err(|e| e.to_string())?;
+        // ... (버퍼 기반 스트리밍 분할 로직) ...
+        Ok(())
+    }
+}
+
+// 2. PyO3 노출용 래퍼 클래스
+#[pyclass]
+struct Quiver {
+    core: QuiverCore,
+}
+
+#[pymethods]
+impl Quiver {
+    #[new]
+    fn new(filename: String, mode: String) -&gt; PyResult&lt;Self&gt; {
+        match QuiverCore::new(filename, mode) {
+            Ok(core) =&gt; Ok(Quiver { core }),
+            Err(e) =&gt; Err(pyo3::exceptions::PyValueError::new_err(e)),
+        }
+    }
+
+    fn get_tags(&amp;self) -&gt; Vec&lt;String&gt; {
+        self.core.get_tags()
+    }
+
+    fn size(&amp;self) -&gt; usize {
+        self.core.size()
+    }
+    // ... add_pdb, get_pdblines, split 등 바인딩 메서드 ...
+}
+
+// 3. 독립 pyfunction들: 파일 조작 유틸리티
+#[pyfunction]
+fn extract_pdbs(py: Python, quiver_file: String) -&gt; PyResult&lt;()&gt; { /* ... */ Ok(()) }
+
+#[pyfunction]
+fn extract_scorefile(py: Python, quiver_file: String) -&gt; PyResult&lt;()&gt; { /* ... */ Ok(()) }
+
+#[pyfunction]
+fn qvsplit(py: Python, file: String, ntags: usize, prefix: String, output_dir: String) -&gt; PyResult&lt;()&gt; { /* ... */ Ok(()) }
+
+#[pymodule]
+fn quiver_pdb(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
+    m.add_function(wrap_pyfunction!(qvfrompdbs, m)?)?;
+    m.add_function(wrap_pyfunction!(extract_pdbs, m)?)?;
+    m.add_function(wrap_pyfunction!(list_tags, m)?)?;
+    m.add_function(wrap_pyfunction!(rename_tags, m)?)?;
+    m.add_function(wrap_pyfunction!(qvslice, m)?)?;
+    m.add_function(wrap_pyfunction!(qvsplit, m)?)?;
+    m.add_function(wrap_pyfunction!(extract_scorefile, m)?)?;
+    m.add_class::&lt;Quiver&gt;()?;
+    Ok(())
+}
+<span class="boring">}</span></code></pre>
+<h4 id="python-click-cli-통합-qvsplitpy-예시"><a class="header" href="#python-click-cli-통합-qvsplitpy-예시">Python Click CLI 통합 (<code>qvsplit.py</code> 예시)</a></h4>
+<pre><code class="language-python">#!/usr/bin/env python3
+import click
+from quiver_pdb import qvsplit as rust_qvsplit
+
+@click.command()
+@click.argument("file", type=click.Path(exists=True, dir_okay=False))
+@click.argument("ntags", type=int)
+@click.option("--prefix", default="split", help="출력 파일 접두사")
+@click.option("--output-dir", type=click.Path(file_okay=False, writable=True), default=".")
+def qvsplit(file, ntags, prefix, output_dir):
+    """Quiver 파일을 NTAGS 단위의 작은 파일들로 분할합니다."""
+    if ntags &lt;= 0:
+        click.secho("❌ NTAGS는 양의 정수여야 합니다.", fg="red", err=True)
+        raise click.Abort()
+
+    click.secho(f"📂 파일 읽는 중: {file}", fg="blue")
+    try:
+        rust_qvsplit(file, ntags, prefix, output_dir)
+    except Exception as e:
+        click.secho(f"오류 발생: {e}", fg="red", err=True)
+        raise click.Abort()
+
+if __name__ == "__main__":
+    qvsplit()
+</code></pre>
+<h4 id="프로젝트-특징"><a class="header" href="#프로젝트-특징">프로젝트 특징</a></h4>
+<ul>
+<li><strong><code>#[pyclass]</code> 및 <code>#[pymethods]</code></strong>: Rust 구조체를 Python에서 인스턴스화할 수 있는 클래스로 노출한다 (<code>Quiver(filename, mode)</code>).</li>
+<li><strong>스트리밍 I/O 성능</strong>: 수 GB 크기의 바이오 데이터셋을 다룰 때는 Python 반복문 대신 Rust의 <code>BufReader</code>와 바이트 단위 쓰기를 써서 메모리 점유율을 낮추고 I/O 처리량을 극대화한다.</li>
+<li><strong>Python CLI 생태계 활용</strong>: 파싱은 Rust 성능에 맡기고, 터미널 UI는 Python의 <code>click</code> 라이브러리로 구축한다.</li>
+</ul>
+<hr>
+<ol start="6">
+<li><code>polodb-python</code> - 임베디드 NoSQL 데이터베이스 바인딩</li>
+</ol>
+<p><code>polodb-python</code>은 Rust로 작성된 임베디드 문서 지향 데이터베이스 엔진인 <code>polodb_core</code>를 Python에서 MongoDB와 비슷한 인터페이스로 쓸 수 있게 바인딩한 프로젝트다.</p>
+<h4 id="아키텍처-다이어그램"><a class="header" href="#아키텍처-다이어그램">아키텍처 다이어그램</a></h4>
+<pre><code>┌──────────────────────────────────────────────────────────┐
+│                   Python 사용자 레이어                    │
+│     PoloDB("test.db") -&gt; Collection -&gt; insert / find     │
+└─────────────────────────────┬────────────────────────────┘
+                              │ (polodb/core.py)
+┌─────────────────────────────▼────────────────────────────┐
+│                    PyO3 바인딩 레이어                     │
+│               PyDatabase / PyCollection                  │
+└─────────────────────────────┬────────────────────────────┘
+                              │ (helper_type_translator.rs)
+┌─────────────────────────────▼────────────────────────────┐
+│                  양방향 타입 변환 계층                   │
+│   PyDict / PyList / PyAny   &lt;---&gt;   BSON Document / Value │
+└─────────────────────────────┬────────────────────────────┘
+                              │
+┌─────────────────────────────▼────────────────────────────┐
+│                    Rust 네이티브 코어                     │
+│                  polodb_core (NoSQL 엔진)                 │
+└──────────────────────────────────────────────────────────┘
+</code></pre>
+<ol>
+<li>타입 변환기 (<code>src/helper_type_translator.rs</code>)</li>
+</ol>
+<p>BSON 포맷과 Python 데이터 타입 간의 재귀적 상호 변환을 담당한다.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use polodb_core::bson::{Bson, Document};
+use pyo3::prelude::*;
+use pyo3::types::{PyBool, PyBytes, PyDict, PyFloat, PyList, PyString};
+
+// Python Dictionary -&gt; Rust BSON Document
+pub fn convert_py_obj_to_document(py_obj: &amp;Py&lt;PyAny&gt;) -&gt; PyResult&lt;Document&gt; {
+    Python::with_gil(|py| {
+        if let Ok(dict) = py_obj.downcast_bound::&lt;PyDict&gt;(py) {
+            let mut doc = Document::new();
+            for (key, value) in dict.iter() {
+                let key_str: String = key.extract()?;
+                let bson_value = convert_py_obj_to_bson(value.into_pyobject(py).unwrap().as_unbound())?;
+                doc.insert(key_str, bson_value);
+            }
+            Ok(doc)
+        } else {
+            Err(PyErr::new::&lt;pyo3::exceptions::PyTypeError, _&gt;("BSON 변환을 지원하지 않는 타입입니다."))
+        }
+    })
+}
+
+// Rust BSON -&gt; Python Object (PyDict, PyList, PyString, PyFloat 등)
+pub fn bson_to_py_obj(py: Python, bson: &amp;Bson) -&gt; PyObject {
+    match bson {
+        Bson::Null =&gt; py.None(),
+        Bson::Int32(i) =&gt; i.into_pyobject(py).unwrap().into(),
+        Bson::Int64(i) =&gt; i.into_pyobject(py).unwrap().into(),
+        Bson::Double(f) =&gt; PyFloat::new(py, *f).into_pyobject(py).unwrap().into(),
+        Bson::String(s) =&gt; PyString::new(py, s).into_pyobject(py).unwrap().into(),
+        Bson::Boolean(b) =&gt; PyBool::new(py, *b).as_unbound().clone_ref(py).into_any(),
+        Bson::Array(arr) =&gt; {
+            let py_list = PyList::empty(py);
+            for item in arr {
+                py_list.append(bson_to_py_obj(py, item)).unwrap();
+            }
+            py_list.into_pyobject(py).unwrap().into()
+        }
+        Bson::Document(doc) =&gt; {
+            let py_dict = PyDict::new(py);
+            for (key, value) in doc.iter() {
+                py_dict.set_item(key, bson_to_py_obj(py, value)).unwrap();
+            }
+            py_dict.into_pyobject(py).unwrap().into()
+        }
+        Bson::DateTime(dt) =&gt; {
+            let timestamp = dt.timestamp_millis() / 1000;
+            let datetime = py.import("datetime").unwrap().getattr("datetime").unwrap();
+            datetime.call1((timestamp,)).unwrap().into_pyobject(py).unwrap().into()
+        }
+        _ =&gt; py.None(),
+    }
+}
+<span class="boring">}</span></code></pre>
+<ol start="2">
+<li>데이터베이스 &amp; 컬렉션 래퍼 (<code>src/py_database.rs</code>)</li>
+</ol>
+<p>데이터베이스 인스턴스를 스레드 안전하게 공유하려고 <code>Arc&lt;Mutex&lt;Database&gt;&gt;</code>를 쓴다.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>#[pyclass]
+pub struct PyDatabase {
+    inner: Arc&lt;Mutex&lt;Database&gt;&gt;,
+}
+
+#[pymethods]
+impl PyDatabase {
+    #[new]
+    fn new(path: &amp;str) -&gt; PyResult&lt;Self&gt; {
+        let db_path = Path::new(path);
+        match Database::open_path(db_path) {
+            Ok(db) =&gt; Ok(PyDatabase {
+                inner: Arc::new(Mutex::new(db)),
+            }),
+            Err(e) =&gt; Err(PyOSError::new_err(e.to_string())),
+        }
+    }
+
+    pub fn collection(&amp;self, name: &amp;str) -&gt; PyResult&lt;PyCollection&gt; {
+        let guard = self.inner.lock()
+            .map_err(|e| PyRuntimeError::new_err(format!("Failed to lock: {}", e)))?;
+        let rust_collection = guard.collection::&lt;Document&gt;(name);
+        Ok(PyCollection::from(rust_collection))
+    }
+}
+
+#[pyclass]
+pub struct PyCollection {
+    inner: Arc&lt;Collection&lt;Document&gt;&gt;,
+}
+
+#[pymethods]
+impl PyCollection {
+    pub fn insert_one(&amp;self, doc: Py&lt;PyDict&gt;) -&gt; PyResult&lt;PyObject&gt; {
+        Python::with_gil(|py| {
+            let bson_doc = convert_py_obj_to_document(&amp;doc.into_py_any(py).unwrap())?;
+            match self.inner.insert_one(bson_doc) {
+                Ok(result) =&gt; {
+                    let dict = PyDict::new(py);
+                    dict.set_item("inserted_id", bson_to_py_obj(py, &amp;result.inserted_id))?;
+                    Ok(dict.into_py_any(py).unwrap())
+                }
+                Err(e) =&gt; Err(PyRuntimeError::new_err(format!("Insert error: {}", e))),
+            }
+        })
+    }
+
+    pub fn find_one(&amp;self, py: Python, filter: Py&lt;PyDict&gt;) -&gt; PyResult&lt;Option&lt;PyObject&gt;&gt; {
+        let filter_doc = convert_py_obj_to_document(&amp;filter.into_py_any(py).unwrap())?;
+        match self.inner.find_one(filter_doc) {
+            Ok(Some(result_doc)) =&gt; Ok(Some(document_to_pydict(py, result_doc)?.into_py_any(py).unwrap())),
+            Ok(None) =&gt; Ok(None),
+            Err(err) =&gt; Err(PyRuntimeError::new_err(format!("Find error: {}", err))),
+        }
+    }
+}
+<span class="boring">}</span></code></pre>
+<ol start="3">
+<li>Pythonic 래퍼 인터페이스 (<code>polodb/core.py</code>)</li>
+</ol>
+<p>Python 사용자가 Rust 모듈임을 의식하지 않고 직관적으로 쓰도록 Context Manager(<code>with</code>)와 딕셔너리 접근자(<code>db["users"]</code>)를 지원한다.</p>
+<pre><code class="language-python">from rust_polodb import PyDatabase, PyCollection
+from typing import List
+
+class PoloDB:
+    def __init__(self, path: str) -&gt; None:
+        self._path = path
+        self.__rust_db = PyDatabase(self._path)
+
+    def __enter__(self):
+        self.__rust_db = PyDatabase(self._path)
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        pass
+
+    def __getitem__(self, name: str):
+        return self.collection(name)
+
+    def __getattr__(self, name: str):
+        return self.__getitem__(name)
+
+    def collection(self, name: str):
+        if name not in self.list_collection_names():
+            self.__rust_db.create_collection(name)
+        return Collection(self.__rust_db.collection(name))
+
+    def list_collection_names(self):
+        return self.__rust_db.list_collection_names()
+
+
+class Collection:
+    def __init__(self, rust_collection: PyCollection) -&gt; None:
+        self.__rust_collection: PyCollection = rust_collection
+
+    def insert_one(self, entry: dict):
+        return self.__rust_collection.insert_one(entry)
+
+    def insert_many(self, entries: list):
+        return self.__rust_collection.insert_many(entries)
+
+    def find_one(self, filter: dict):
+        return self.__rust_collection.find_one(filter)
+
+    def find(self, filter: dict):
+        return self.__rust_collection.find(filter)
+
+    def update_one(self, filter: dict, update_doc: dict, upsert: bool = False):
+        if not upsert:
+            return self.__rust_collection.update_one(filter, update_doc)
+        return self.__rust_collection.upsert(filter, update_doc)
+
+    def delete_one(self, filter: dict):
+        return self.__rust_collection.delete_one(filter)
+
+    def len(self) -&gt; int:
+        return self.__rust_collection.count_documents()
+</code></pre>
+<hr>
+<h1 id="pyo-개발-모범-사례-및-요약"><a class="header" href="#pyo-개발-모범-사례-및-요약">PyO 개발 모범 사례 및 요약</a></h1>
+<h2 id="pyo-개발-모범-사례"><a class="header" href="#pyo-개발-모범-사례">PyO 개발 모범 사례</a></h2>
+<ol>
+<li>Rust-Python 데이터 복사 비용 최소화</li>
+</ol>
+<ul>
+<li>Python과 Rust 간에 대규모 데이터셋(리스트, 딕셔너리)을 주고받을 때는 반복적인 직렬화/역직렬화가 오버헤드로 이어진다.</li>
+<li>가능하면 Rust 내부에서 일괄 처리(Batching)를 하거나, <code>numpy</code> 배열이나 <code>pyo3-polars</code>처럼 버퍼 포인터 기반 무복사(Zero-Copy) 인터페이스를 검토한다.</li>
+</ul>
+<h3 id="2-gil-스코프-최소화"><a class="header" href="#2-gil-스코프-최소화">2. GIL 스코프 최소화</a></h3>
+<ul>
+<li>CPU 바운드 연산이나 대기 시간이 긴 I/O 작업은 반드시 <code>py.allow_threads</code>로 감싸 GIL을 해제해야 Python 멀티스레드 환경의 응답성을 해치지 않는다.</li>
+</ul>
+<h3 id="3-명확한-예외-매핑"><a class="header" href="#3-명확한-예외-매핑">3. 명확한 예외 매핑</a></h3>
+<ul>
+<li>Rust의 <code>Result&lt;T, E&gt;</code>는 PyO3의 <code>PyResult&lt;T&gt;</code>로 변환하고 상황에 맞는 표준 Python 예외(<code>PyValueError</code>, <code>PyTypeError</code>, <code>PyIOError</code>, <code>PyRuntimeError</code>)를 적절히 매핑해야 Python 사용자가 직관적인 에러 핸들링(<code>try-except</code>)을 구현할 수 있다.</li>
+</ul>
+<hr>
+<h2 id="요약"><a class="header" href="#요약">요약</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">단계</th><th style="text-align: left">도구/방법</th><th style="text-align: left">주요 이점</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>바인딩 작성</strong></td><td style="text-align: left"><code>PyO3</code> (<code>#[pyfunction]</code>, <code>#[pyclass]</code>, <code>Bound</code>)</td><td style="text-align: left">컴파일 타임 타입 검사 및 안전한 GIL 관리</td></tr>
+<tr><td style="text-align: left"><strong>빌드 &amp; 패키징</strong></td><td style="text-align: left"><code>Maturin</code> (<code>maturin develop</code>, <code>maturin build</code>)</td><td style="text-align: left"><code>Cargo.toml</code> 기반의 설정 없는 자동 바이너리 휠 생성</td></tr>
+<tr><td style="text-align: left"><strong>최적화 &amp; 동시성</strong></td><td style="text-align: left"><code>py.allow_threads</code> &amp; <code>Python::with_gil</code></td><td style="text-align: left">GIL 제약을 우회한 진짜 멀티코어 병렬화</td></tr>
+<tr><td style="text-align: left"><strong>Pythonic 래핑</strong></td><td style="text-align: left">Python 레이어 (<code>__getitem__</code>, <code>Context Manager</code>)</td><td style="text-align: left">순수 Python 라이브러리와 동일한 사용자 경험 제공</td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src=".mdbook/bookshelf/documentation-return.js"></script>
+        <script src=".mdbook/bookshelf/documentation-search.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
