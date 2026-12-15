@@ -26,821 +26,985 @@ index-title = "기계 번역 모음"
 [[bookshelf.book]]
 id = "linux-commands"
 title = "기초 리눅스 명령어"
+description = "ls 명령어는 특정 디렉터리(기본값: 현재 작업 디렉터리) 내의 파일과 디렉터리 목록을 확인할 때 사용한다. 기본적으로 파일과 디렉터리를 알파벳 오름차순으로 정렬하여 나열한다."
 src = "mybook/linux-commands"
 
 [[bookshelf.book]]
 id = "elements-of-computing-systems"
 title = "컴퓨팅 시스템의 구성 요소"
+description = "기초 원리부터 현대 컴퓨터 만들기 (제2판)"
 src = "mybook/elements-of-computing-systems"
 
 [[bookshelf.book]]
 id = "linear-algebra"
 title = "선형대수학: 이론과 실습"
+description = "선형대수학을 처음 배울 때는 가장 단순한 구성 요소인 스칼라와 벡터에서 출발한다. 스칼라는 3, 7, π처럼 하나의 숫자로 이루어진다. 크기만 있고 방향은 없다."
 src = "mybook/linear-algebra"
 
 [[bookshelf.book]]
 id = "advanced-algorithms-ds"
 title = "고급 알고리즘과 자료구조"
+description = "공구 벨트에 망치밖에 없다면 모든 것을 못으로 취급하고 싶은 유혹에 빠질 것이다. 정렬하는 법만 알고 있다면, 새로운 작업을 추가하거나 다음 작업을 선택해야 할 때마다 작업 목록 전체를…"
 src = "mybook/advanced-algorithms-ds"
 
 [[bookshelf.book]]
 id = "hamming-science-engineering"
 title = "과학과 공학을 하는 기술"
+description = "학습을 위한 학습"
 src = "mybook/hamming-science-engineering"
 
 [[bookshelf.book]]
 id = "effective-python"
 title = "효율적인 파이썬"
+description = "더 나은 파이썬을 위한 125가지 구체적인 방법"
 src = "mybook/effective-python"
 
 [[bookshelf.book]]
 id = "little-schemer"
 title = "리틀 스키머"
+description = "리스트를 만들 때는 첫 번째 전형적인 원소를 서술한 다음, 그것을 자연 재귀 위에 cons한다."
 src = "mybook/little-schemer"
 
 [[bookshelf.book]]
 id = "thinking-forth"
 title = "Thinking Forth: 문제 해결의 언어와 철학"
+description = "컴퓨터 프로그래밍은 사람을 미치게 만들 수도 있다. 다른 직업들은 자신의 노력이 만들어 낸 구체적인 결과물을 눈으로 확인할 수 있는 호사를 누린다."
 src = "mybook/thinking-forth"
 
 [[bookshelf.book]]
 id = "swift-for-py"
 title = "파이썬 개발자를 위한 Swift"
+description = "Swift 문법, 고급 기능 및 연습 문제"
 src = "mybook/swift-for-py"
 
 [[bookshelf.book]]
 id = "learn-rust"
 title = "파이썬 개발자를 위한 Rust"
+description = "러스트를 처음 배우는 파이썬 개발자를 위한 책이다. 문법 사전이 아니라, 작은 프로그램을 완성해 가면서 언어의 규칙을 익히는 구성으로 되어 있다."
 src = "mybook/learn-rust"
 
 [[bookshelf.book]]
 id = "rust-essentials"
 title = "Rust 핵심 가이드"
+description = "프로그래밍은 스마트폰부터 우주 탐사까지 현대 기술의 모든 것을 움직이는 근간이다. 프로그래밍은 문제 해결 능력과 창의력, 그리고 수백만 명에게 영향을 줄 솔루션을 만들 수 있는 능력을…"
 src = "mybook/rust-essentials"
 
 [[bookshelf.book]]
 id = "rust-best-practices"
 title = "Rust 프로그래밍 베스트 프랙티스"
+description = "이 문서는 원본 repo 전체를 하나의 Quarto 문서로 합친 합본으로 Rust 공식 API 가이드라인의 보완 자료이다:"
 src = "mybook/rust-best-practices"
 
 [[bookshelf.book]]
 id = "async-rust"
 title = "비동기 Rust"
+description = "두려움 없는 동시성의 힘을 발휘하다"
 src = "mybook/async-rust"
 
 [[bookshelf.book]]
 id = "rust-tui"
 title = "Rust 기반 TUI 개발 완벽 가이드"
+description = "Ratatui 아키텍처, 위젯, 비동기 실전 앱 구축까지"
 src = "mybook/rust-tui"
 
 [[bookshelf.book]]
 id = "rustc-guide"
 title = "Rust 컴파일러 개발 가이드"
+description = "Rust 프로젝트에 기여하는 데 관심을 가져주셔서 감사한다! Rust 프로젝트에 기여할 수 있는 방법은 다양하며 여러분의 모든 참여를 진심으로 환영한다."
 src = "mybook/rustc-guide"
 
 [[bookshelf.book]]
 id = "rust-python"
 title = "Rust-Python 바인딩"
+description = "이 문서는 rust-python-binding 저장소에 포함된 모든 예제 프로젝트의 코드와 구조를 설명한다."
 src = "mybook/rust-python"
 
 [[bookshelf.book]]
 id = "software-architecture-decisions"
 title = "소프트웨어 아키텍처 의사결정"
+description = "리더십, 기술, 프로덕트 관리를 활용해 훌륭한 제품을 만들다"
 src = "mybook/software-architecture-decisions"
 
 [[bookshelf.book]]
 id = "think-like-cto"
 title = "CTO처럼 생각하라"
+description = "최고기술책임자(CTO, Chief Technology Officer)는 기술자가 커리어에서 맡을 수 있는 가장 흥미롭고 보람찬 직책 중 하나이다."
 src = "mybook/think-like-cto"
 
 [[bookshelf.book]]
 id = "beyond-vibe-coding"
 title = "바이브 코딩 너머"
+description = "지금 우리는 소프트웨어를 만드는 방식의 깊은 전환점 한복판에 서 있다. 프로페셔널한 바이브 코딩(vibe coding), 즉 AI와 협업해 소프트웨어를 만드는 기술은 개발자를 코드…"
 src = "mybook/beyond-vibe-coding"
 
 [[bookshelf.book]]
 id = "writing-for-developers"
 title = "개발자를 위한 글쓰기"
+description = "블로그 포스트가 끝까지 읽히고, 널리 공유되며, 활발한 토론을 불러일으키는 요인은 무엇일까? 자신의 엔지니어링 경험을 살릴 수 있는 유망한 글쓰기 주제를 어떻게 찾고 우선순위를 정할 수…"
 src = "mybook/writing-for-developers"
 
 [[bookshelf.book]]
 id = "pragmatic-programmer"
 title = "실용주의 프로그래머"
+description = "숙련으로 가는 여정, 20주년 기념판 (제2판)"
 src = "mybook/pragmatic-programmer"
 
 [[bookshelf.book]]
 id = "philosophy-of-software-design"
 title = "소프트웨어 설계 철학"
+description = "전자 컴퓨터로 프로그램을 작성하기 시작한 지 80년이 넘었지만, 프로그램 설계를 논의하거나 좋은 프로그램이 어떤 모습이어야 하는지에 대한 대화는 놀라울 정도로 드물었습니다."
 src = "mybook/philosophy-of-software-design"
 
 [[bookshelf.book]]
 id = "domain-driven-design"
 title = "도메인 주도 설계"
+description = "소프트웨어의 복잡성을 다루는 실용적 접근"
 src = "mybook/domain-driven-design"
 
 [[bookshelf.book]]
 id = "why-machines-learn"
 title = "머신은 어떻게 학습하는가"
+description = "1958년 7월 8일 자 〈뉴욕 타임스〉 지면 깊숙한 곳에 꽤 비범한 기사 하나가 실렸다. 헤드라인은 다음과 같았다."
 src = "mybook/why-machines-learn"
 
 [[bookshelf.book]]
 id = "ai-in-action"
 title = "AI의 실제 적용"
+description = "인공지능은 더 이상 컴퓨터 과학의 변두리에 머무는 추측성 분야가 아니다. 이제 인공지능은 현대 사회를 지탱하는 핵심 구조의 일부가 되었다."
 src = "mybook/ai-in-action"
 
 [[bookshelf.book]]
 id = "building-ai-products"
 title = "AI 제품 만들기"
+description = "AI와 GenAI(생성형 AI) 제품 관리를 위한 필수 안내서"
 src = "mybook/building-ai-products"
 
 [[bookshelf.book]]
 id = "genai-fastapi"
 title = "FastAPI로 AI 서비스 구축"
+description = "챗GPT(ChatGPT)와 같은 기술이 출시된 이래, 생성형 AI(Generative AI, GenAI)는 전 세계를 휩쓸고 있다."
 src = "mybook/genai-fastapi"
 
 [[bookshelf.book]]
 id = "llm-privacy-security"
 title = "LLM 프라이버시와 보안"
+description = "개인화 AI를 위한 실전 프라이버시 보호 기법"
 src = "mybook/llm-privacy-security"
 
 [[bookshelf.book]]
 id = "nexus-harari"
 title = "넥서스"
+description = "우리는 우리 종을 호모 사피엔스, 즉 '현명한 인간'이라 부른다. 하지만 그 이름에 걸맞은 삶을 살았는지에 대해서는 의문의 여지가 있다."
 src = "mybook/nexus-harari"
 
 [[bookshelf.book]]
 id = "accelerando"
 title = "컴퓨팅 시스템의 구성 요소"
+description = "21세기의 교양인이라면 BANG, 즉 비트(Bits), 원자(Atoms), 뉴런(Neurons), 유전자(Genes)의 핵심 원리를 두루 익혀야 한다는 말이 널리 회자된다."
 src = "mybook/accelerando"
 
 [[bookshelf.book]]
 id = "data-analysis"
 title = "데이터 분석 가이드"
+description = "이 책은 복잡한 데이터 분석 과정을 명쾌하고 알기 쉽게 풀어내어 누구나 쉽게 접근할 수 있도록 돕고자 기획되었다."
 src = "mybook/data-analysis"
 
 [[bookshelf.book]]
 id = "py-gapminder"
 title = "파이썬 데이터 분석 및 시각화 실습"
+description = "이 과정은 프로그래밍 비전공자를 위해 데이터 분석 및 시각화에 중점을 둔 파이썬 입문 실습이다. 공식 웹페이지는 Software Carpentry Gapminder에서 확인할 수 있으며…"
 src = "mybook/py-gapminder"
 
 [[bookshelf.book]]
 id = "becoming-a-data-head"
 title = "데이터 헤드 되기"
+description = "당신이 원하든 원치 않든, 데이터야말로 당신 직업의 가장 중요한 축일지 모른다. 그리고 아마 그게 무슨 이야기인지 이해할 수 있어지길 바라며 이 책을 펼친 것이겠지."
 src = "mybook/becoming-a-data-head"
 
 [[bookshelf.book]]
 id = "financial-data-engineering"
 title = "금융 데이터 엔지니어링"
+description = "이 책의 1부는 총 5개 장으로 구성되며 금융 데이터의 핵심 개념과 기본 요소, 그리고 데이터 관리와 관련된 과제에 초점을 맞춘다."
 src = "mybook/financial-data-engineering"
 
 [[bookshelf.book]]
 id = "data-engineering-best-practices"
 title = "데이터 엔지니어링 실습"
+description = "효과적인 대규모 데이터 엔지니어링 솔루션 플랫폼을 찾고 있는 IT 전문가, IT 관리자 또는 비즈니스 리더이신가요? 방대한 양의 기술 문헌을 헤치며 씨름하는 고통을 겪어보셨는가?"
 src = "mybook/data-engineering-best-practices"
 
 [[bookshelf.book]]
 id = "designing-data-intensive-apps"
 title = "데이터 집약적 애플리케이션 설계"
+description = "신뢰성, 확장성, 유지보수성을 갖춘 시스템의 핵심 아이디어"
 src = "mybook/designing-data-intensive-apps"
 
 [[bookshelf.book]]
 id = "data-and-goliath"
 title = "데이터와 골리앗"
+description = "우리가 SF 소설 같은 세상에 살고 있다는 사실을 실감하고 싶다면, 주머니 속 휴대전화를 꺼내 보라. 이 작고 매끄러우며 믿을 수 없을 정도로 강력한 기기는 이미 우리 삶의 중심에 깊숙이…"
 src = "mybook/data-and-goliath"
 
 [[bookshelf.book]]
 id = "dataviz"
 title = "데이터 시각화 실습"
+description = "스프레드시트부터 코드까지, 인터랙티브 스토리텔링"
 src = "mybook/dataviz"
 
 [[bookshelf.book]]
 id = "storytelling-with-data"
 title = "데이터 스토리텔링"
+description = "업무에서도 일상에서도 만족스럽지 못한 시각자료를 수없이 마주한다(이 분야에 대한 안목이 생기면 그냥 지나치기가 어렵다). 누구도 처음부터 나쁜 그래프를 만들려고 작정하지는 않는다."
 src = "mybook/storytelling-with-data"
 
 [[bookshelf.book]]
 id = "causal-inf-r"
 title = "R을 이용한 인과 추론"
+description = "R을 이용한 인과 추론(Causal Inference in R)에 오신 것을 환영한다. 인과 관계 질문에 답하는 것은 과학 및 비즈니스 목적 모두에 중요하지만 무작위 임상…"
 src = "mybook/causal-inf-r"
 
 [[bookshelf.book]]
 id = "causal-inference-what-if"
 title = "인과추론 개론"
+description = "『인과 추론』(Causal Inference)은 저자 스스로 인정하건대 다소 거창한 제목이다. 인과 추론(causal inference)은 여러 출처의 증거를 교차…"
 src = "mybook/causal-inference-what-if"
 
 [[bookshelf.book]]
 id = "causal-inference-statistics"
 title = "통계학에서의 인과추론"
+description = "데이터를 이해하려 할 때, 통계학자들은 언제나 인과적 질문에 이끌린다. 예컨대 \"주어진 처치(treatment)는 병을 예방하는 데 얼마나 효과적인가?\", \"비만과 관련된 의료 비용을…"
 src = "mybook/causal-inference-statistics"
 
 [[bookshelf.book]]
 id = "book-of-why"
 title = "왜의 과학 (*The Book of Why*)"
+description = "원인과 결과의 새로운 과학"
 src = "mybook/book-of-why"
 
 [[bookshelf.book]]
 id = "biostatistics-dummies"
 title = "바보도 이해하는 생명통계학"
+description = "생물통계학(Biostatistics)은 통계학적 개념과 기법을 생물학 분야의 여러 주제에 실용적으로 응용하는 학문이다."
 src = "mybook/biostatistics-dummies"
 
 [[bookshelf.book]]
 id = "py-biologists"
 title = "생명정보학 프로그래밍(초급)"
+description = "Martin은 진화 생물학 박사 과정 중 Perl을 배우면서 프로그래밍 경력을 시작했으며 그 이후 수백 명의 생물학자에게 프로그래밍을 가르쳐 왔다."
 src = "mybook/py-biologists"
 
 [[bookshelf.book]]
 id = "py-bioinformatics"
 title = "생명정보학 프로그래밍(중급)"
+description = "프로그래밍은 역량을 비약적으로 증폭시켜 주는 승수(force multiplier)와 같다. 컴퓨터 프로그램을 작성하면 지루한 수작업에서 벗어나 연구 속도를 크게 높일 수 있다."
 src = "mybook/py-bioinformatics"
 
 [[bookshelf.book]]
 id = "advanced-python-biologists"
 title = "생물학자를 위한 고급 파이썬"
+description = "『Advanced Python for Biologists』에 오신 것을 환영한다. 첫 번째 책인 『Python for Biologists』를 마무리하면서 그 책이 언어의 핵심 부분은 모두…"
 src = "mybook/advanced-python-biologists"
 
 [[bookshelf.book]]
 id = "effective-python-biologists"
 title = "생물학자를 위한 효과적인 파이썬"
+description = "파이썬 기초를 막 끝낸 생물학자들에게 자주 듣는 질문이 있다. \"다음엔 무엇을 배워야 할까요?\" 한 가지 그럴듯한 답은 컴프리헨션(comprehension), 커스텀 클래스(custom…"
 src = "mybook/effective-python-biologists"
 
 [[bookshelf.book]]
 id = "seq-biopython"
 title = "Biopython을 이용한 심화 생명정보학 분석"
+description = "생명정보학(Bioinformatics)은 현대 생물학 연구의 중심에 있다. 수조 개의 염기서열 데이터가 쏟아지는 유전체학 시대에 데이터를 수동으로 처리하기란 불가능에 가깝다."
 src = "mybook/seq-biopython"
 
 [[bookshelf.book]]
 id = "manage-biodata"
 title = "파이썬으로 생물학 데이터 관리하기"
+description = "불과 몇 년 전만 해도 프로그래밍(programming)은 계산 과학자의 전유물에 가까웠다. 하지만 이제 프로그래밍은 생물학을 비롯한 여러 분야의 전문가에게도 필수 역량으로 자리 잡고…"
 src = "mybook/manage-biodata"
 
 [[bookshelf.book]]
 id = "streamline-lab-py"
 title = "파이썬으로 연구실 효율화"
+description = "실무 도구, 기법, 그리고 해결법"
 src = "mybook/streamline-lab-py"
 
 [[bookshelf.book]]
 id = "practical-bioinformatics-lab"
 title = "생명정보학 실용 매뉴얼"
+description = "생명정보학(bioinformatics) 분야는 놀라운 속도로 발전하고 있다. 기계학습과 데이터과학의 최신 성과를 활용하는 새로운 분석 기법들이 빠르게 개발됨에 따라, 오늘날의 생물학자들은…"
 src = "mybook/practical-bioinformatics-lab"
 
 [[bookshelf.book]]
 id = "statistical-bioinformatics"
 title = "계산통계학 핸드북"
+description = "생명정보 통계학"
 src = "mybook/statistical-bioinformatics"
 
 [[bookshelf.book]]
 id = "cancer-bioinformatics"
 title = "암 생명정보학"
+description = "암 유전체 빅데이터 및 워크플로"
 src = "mybook/cancer-bioinformatics"
 
 [[bookshelf.book]]
 id = "cell-biology-numbers"
 title = "숫자로 보는 세포생물학"
+description = "정량적 사고와 페르미 추정을 통한 세포 생물학의 탐구"
 src = "mybook/cell-biology-numbers"
 
 [[bookshelf.book]]
 id = "dl-biology"
 title = "생물학을 위한 딥러닝"
+description = "본서는 생물학과 딥러닝이 교차하는 흥미로운 지점을 다룬다. 컴퓨팅 역량을 확장하려는 생물학자와, 생물학적 난제에 최신 머신러닝 기술을 접목하고자 하는 컴퓨터 과학자 모두를 위한 가이드이다."
 src = "mybook/dl-biology"
 
 [[bookshelf.book]]
 id = "llm-protein"
 title = "단백질 생명정보학의 LLM"
+description = "자연어 처리(NLP) 분야에서 거대 언어 모델(LLM)이 거둔 성공에 힘입어, 최근 수많은 단백질 언어 모델(PLM)이 등장하며 단백질 생물정보학 분야에 큰 변화를 일으키고 있다."
 src = "mybook/llm-protein"
 
 [[bookshelf.book]]
 id = "protein-engineering"
 title = "단백질 공학 실전 가이드"
+description = "지도교수가 토양의 섬유소 분해 세균인 Thermobifida fusca를 발견했고 이 세균에서 유래한 효소들을 조합하여 셀룰로오스 분해용 효소 칵테일을 준비하되, 필요하다면 단백질 공학…"
 src = "mybook/protein-engineering"
 
 [[bookshelf.book]]
 id = "protein-engineering-report"
 title = "단백질 공학: 현황 보고서"
+description = "본 보고서는 맞춤형 구조와 기능을 갖춘 단백질을 설계·제작하기 위해 계산과학, 분자생물학, 구조생물학, 유도진화, 합성생물학을 융합하는 단백질 공학의 현주소를 조망한다."
 src = "mybook/protein-engineering-report"
 
 [[bookshelf.book]]
 id = "antibody-engineering"
 title = "항체 엔지니어링: 방법과 프로토콜"
+description = "분자생물학 방법론, 제2998권 (4판)"
 src = "mybook/antibody-engineering"
 
 [[bookshelf.book]]
 id = "antibody-therapeutics-dev"
 title = "항체 치료제 개발"
+description = "오늘날 바이오의약품(biologics)은 제약 및 바이오헬스 산업에서 가장 빠르게 성장하는 핵심 분야 중 하나이다."
 src = "mybook/antibody-therapeutics-dev"
 
 [[bookshelf.book]]
 id = "bispecific-antibodies"
 title = "이중특이성 항체"
+description = "이중특이성 항체는 50년 전 Nisonoff와 Rivers가 서로 다른 특이성을 지닌 일가 항체 단편 혼합물의 재조합을 보고하면서 처음 등장했다."
 src = "mybook/bispecific-antibodies"
 
 [[bookshelf.book]]
 id = "fc-mediated-antibodies"
 title = "Fc 매개 항체 활성"
+description = "구조적 기능적 다양성에 대해"
 src = "mybook/fc-mediated-antibodies"
 
 [[bookshelf.book]]
 id = "adc-methods"
 title = "ADC 방법 및 프로토콜"
+description = "항원 매개 세포 내 유입과 리소좀 내 방출로 이어지는 전형적인 항체-약물 접합체(ADC, Antibody-Drug Conjugate) 메커니즘은 단순하면서도 과학적으로 매우 설득력이 높다."
 src = "mybook/adc-methods"
 
 [[bookshelf.book]]
 id = "adc-metabolic-dynamics"
 title = "ADC 대사 동역학"
+description = "암은 전 세계적으로 이환율과 사망의 주요 원인이다. 세계보건기구(WHO)의 통계에 따르면 2015년 전 세계에서 발생한 사망자 5천640만 명 가운데 암으로 인한 사망자는 880만…"
 src = "mybook/adc-metabolic-dynamics"
 
 [[bookshelf.book]]
 id = "clinical-immunology"
 title = "임상면역학"
+description = "여러분이 고대의 생명체, 어쩌면 모든 포유류의 먼 조상이라고 상상해 보십시오. 여러분의 생명은 단순한 방어 체계에 의존한다."
 src = "mybook/clinical-immunology"
 
 [[bookshelf.book]]
 id = "cancer-immunotherapy-methods"
 title = "암 면역치료 방법과 프로토콜"
+description = "유세포 분석법에 의한 암세포 면역원성 및 항원특이적 T세포 세포독성 평가"
 src = "mybook/cancer-immunotherapy-methods"
 
 [[bookshelf.book]]
 id = "biomarkers-immunotherapy"
 title = "암 면역치료를 위한 바이오마커"
+description = "방법 및 프로토콜"
 src = "mybook/biomarkers-immunotherapy"
 
 [[bookshelf.book]]
 id = "cancer-biomarkers"
 title = "암 바이오마커"
+description = "암 진단 및 치료"
 src = "mybook/cancer-biomarkers"
 
 [[bookshelf.book]]
 id = "ai-drug-discovery"
 title = "약물 발견에서의 인공 지능"
+description = "지난 10년 동안 인공 지능 연구의 부활과 성공적인 응용은 약물 발견에 대한 응용, 특히 약물 특성을 가장 잘 모델링하고 원하는 프로필을 만족시키는 분자 구조를 설계하는 방법에 대한…"
 src = "mybook/ai-drug-discovery"
 
 [[bookshelf.book]]
 id = "drug-development-academia"
 title = "학술 환경에서의 신약 개발 실무 안내서"
+description = "『학술 환경에서의 신약 개발 실무 안내서: SPARK 접근법』을 엮은 목적은 포괄적인 실무 매뉴얼을 만드는 데 있지 않았다."
 src = "mybook/drug-development-academia"
 
 [[bookshelf.book]]
 id = "pkpd-integrated-textbook"
 title = "약동학과 약력학"
+description = "약물은 체내의 생리학적 또는 생화학적 과정을 변화시켜 질병의 치료, 예방 또는 완치에 유용하게 작용하도록 하는 화학물질로 정의할 수 있다."
 src = "mybook/pkpd-integrated-textbook"
 
 [[bookshelf.book]]
 id = "clinical-trials-brody"
 title = "임상시험 제2판"
+description = "본 서적은 약리학 교과서이다. 미국 식품의약국(FDA) 및 유럽 의약품청(EMA) 직원을 비롯하여 규제 대상 임상시험에 참여하는 모든 실무자를 위한 실무 편람(핸드북) 역할을 할 수 있다."
 src = "mybook/clinical-trials-brody"
 
 [[bookshelf.book]]
 id = "biologics-safety"
 title = "바이오의약품 치료의 안전성"
+description = "생물의약품 치료를 다루는 이들에게 특히 \"유사\"라는 용어는 명확히 정의되지 않은 채 다양한 정도의 관련성을 포괄했다."
 src = "mybook/biologics-safety"
 
 [[bookshelf.book]]
 id = "biosimilarity-fda"
 title = "바이오시밀러: FDA의 관점"
+description = "2005년, 필자가 바이오시밀러 의약품에 관한 첫 저서인 『바이오제네릭 치료용 단백질 핸드북(Handbook of Biogeneric Therapeutic Proteins)』을 출간했을…"
 src = "mybook/biosimilarity-fda"
 
 [[bookshelf.book]]
 id = "healthcare-data"
 title = "실습으로 배우는 의료 데이터"
+description = "현실 데이터의 복잡함을 길들이기"
 src = "mybook/healthcare-data"
 
 [[bookshelf.book]]
 id = "bad-pharma"
 title = "제약사가 환자를 해치는 방법"
+description = "시작하기 전에 우리는 의심의 여지 없이 한 가지를 확립해야 한다. 업계 지원 시험은 독립적으로 지원되는 시험보다 긍정적이고 칭찬할 만한 결과를 낼 가능성이 더 높다."
 src = "mybook/bad-pharma"
 
 [[bookshelf.book]]
 id = "personal-mba"
 title = "퍼스널 MBA"
+description = "당신이 이 책을 펼쳐 들었다면, 무언가 중요한 성취를 이루고 싶어서일 것이다. 새로운 사업을 시작하고 싶거나, 승진을 꿈꾸거나, 세상에 없던 가치를 창조하고 싶을지도 모른다."
 src = "mybook/personal-mba"
 
 [[bookshelf.book]]
 id = "zero-to-one"
 title = "제로 투 원"
+description = "스타트업에 대한 단상, 또는 미래를 만드는 법"
 src = "mybook/zero-to-one"
 
 [[bookshelf.book]]
 id = "the-mom-test"
 title = "엄마 테스트"
+description = "모두가 거짓말을 할 때, 고객과 대화하며 내 비즈니스 아이디어가 괜찮은지 알아내는 법"
 src = "mybook/the-mom-test"
 
 [[bookshelf.book]]
 id = "making-futures-work"
 title = "작동하는 미래 만들기"
+description = "《Making Futures Work》는 내가 미래 사고(Futures Thinking)를 연구하고 이를 나의 디자인 실무에 통합하려고 시도하면서 수집한 관찰, 대화, 실험, 이야기…"
 src = "mybook/making-futures-work"
 
 [[bookshelf.book]]
 id = "marketing-research"
 title = "마케팅 조사"
+description = "기술적·학술적 접근"
 src = "mybook/marketing-research"
 
 [[bookshelf.book]]
 id = "latte-factor"
 title = "라떼 팩터"
+description = "부자가 되는 쉬운 방법"
 src = "mybook/latte-factor"
 
 [[bookshelf.book]]
 id = "five-types-of-wealth"
 title = "5가지 부의 비밀"
+description = "\"너는 부모님이 돌아가시기 전까지 앞으로 겨우 열다섯 번 정도 더 만나게 될 거야.\""
 src = "mybook/five-types-of-wealth"
 
 [[bookshelf.book]]
 id = "one-minute-manager"
 title = "1분 매니저"
+description = "『1분 매니저』는 세 가지 실용적인 관리 기법을 알기 쉽게 보여주는 우화입니다. 이야기가 전개되면서 행동과학과 심리학 연구 결과가 자연스럽게 녹아들고, 언뜻 단순해 보이는 이 방법들이 왜…"
 src = "mybook/one-minute-manager"
 
 [[bookshelf.book]]
 id = "rules-of-work"
 title = "일의 법칙"
+description = "우리 대부분은 자기 일을 잘하고 싶어 한다. 더 중요한 직책, 더 많은 급여, 더 확실한 안정, 더 높은 지위, 밝은 미래를 바란다."
 src = "mybook/rules-of-work"
 
 [[bookshelf.book]]
 id = "working-caro"
 title = "일하는 법"
+description = "연구하고, 인터뷰하고, 쓰기"
 src = "mybook/working-caro"
 
 [[bookshelf.book]]
 id = "leaders-coaching-mentoring"
 title = "리더의 코칭과 멘토링"
+description = "훌륭한 코치이자 멘토가 되는 능력은 이제 비즈니스와 조직에서 반드시 갖춰야 할 핵심 역량이다. 이 능력은 리더로서의 독자를 남들과 구별되게 만들고 사람을 관리하는 매니저로서 성공과 신뢰…"
 src = "mybook/leaders-coaching-mentoring"
 
 [[bookshelf.book]]
 id = "leaders-emotional-agility"
 title = "리더를 위한 정서적 민첩성 가이드"
+description = "이 책은 정서적 민첩성을 개발해 리더십 임팩트를 높이는 일곱 가지 쉬운 단계를 제안한다. 정서적 민첩성(emotional agility, EA)은 수잔 데이비드와 크리스티나 콩글턴이…"
 src = "mybook/leaders-emotional-agility"
 
 [[bookshelf.book]]
 id = "leaders-guide-influence"
 title = "리더를 위한 영향력 가이드"
+description = "관계는 인간 존재의 초석이다. 인간은 개미와 흰개미, 벌 다음으로 가장 사회적인 종이다. 우리는 독립적이면서도 상호의존적인 정체성을 지닌 사회적 존재이며, 정치적 동물이다."
 src = "mybook/leaders-guide-influence"
 
 [[bookshelf.book]]
 id = "leaders-guide-presenting"
 title = "리더를 위한 프레젠테이션 가이드"
+description = "‘프레젠테이션을 할 때는 당신이 발표하는 내용만큼이나 당신이라는 사람이 그대로 드러난다. 톰과 제러미는 이 사실을 간단하면서도 실용적인 연습으로 정확히 짚어 주며 발표자 누구나 자신이…"
 src = "mybook/leaders-guide-presenting"
 
 [[bookshelf.book]]
 id = "dictators-handbook"
 title = "독재자의 핸드북: 왜 나쁜 행동이 거의 항상 좋은 정치인가"
+description = "신판 및 개정판"
 src = "mybook/dictators-handbook"
 
 [[bookshelf.book]]
 id = "creativity-inc"
 title = "창의성을 지휘하라 (Creativity, Inc.)"
+description = "진정한 영감을 가로막는 보이지 않는 힘들을 극복하는 법"
 src = "mybook/creativity-inc"
 
 [[bookshelf.book]]
 id = "communication-book"
 title = "의사소통의 책"
+description = "매일 더 나은 대화를 위한 44가지 아이디어"
 src = "mybook/communication-book"
 
 [[bookshelf.book]]
 id = "how-we-communicate"
 title = "우리는 어떻게 소통하는가?"
+description = "소통(Communication). 인간은 언제나 소통하며 살아가고, 대부분의 경우 깊이 생각하지 않고도 자연스럽게 소통한다."
 src = "mybook/how-we-communicate"
 
 [[bookshelf.book]]
 id = "just-listen"
 title = "그냥 들어라"
+description = "누구에게나 통하는 대화의 비밀"
 src = "mybook/just-listen"
 
 [[bookshelf.book]]
 id = "talk-like-ted"
 title = "TED처럼 말하기"
+description = "아이디어야말로 21세기의 화폐다. 어떤 사람들은 자신의 아이디어를 놀라울 만큼 잘 전달한다. 그런 능력이 오늘날 사회에서 그들의 위상과 영향력을 높인다."
 src = "mybook/talk-like-ted"
 
 [[bookshelf.book]]
 id = "think-again-argue"
 title = "다시 생각하기: 추론과 논증의 기술"
+description = "재앙이 우리의 세계를 위협하고 있다. 전쟁은 끊이지 않고, 테러는 일상화되었으며, 난민들은 피난처를 찾아 헤맨다."
 src = "mybook/think-again-argue"
 
 [[bookshelf.book]]
 id = "beyond-your-bubble"
 title = "버블 너머로"
+description = "정치적 분열을 넘어 연결되는 법: 통하는 대화를 위한 기술과 전략"
 src = "mybook/beyond-your-bubble"
 
 [[bookshelf.book]]
 id = "storytelling-user-experience"
 title = "사용자 경험을 위한 스토리텔링"
+description = "이 책은 모든 사용자 경험 실무자, 그리고 사실상 무언가를 디자인하는 모든 사람을 위한 책이다. 이 분야에 첫발을 내딛는 입문자이든, 오랜 실무 경험을 한 단계 끌어올리고자 하는…"
 src = "mybook/storytelling-user-experience"
 
 [[bookshelf.book]]
 id = "how-to-read-a-book"
 title = "어떻게 책을 읽을 것인가"
+description = "이 책은 독자, 곧 책을 읽는 이들이나 진정한 독자가 되기를 갈망하는 이들을 위해 쓰였다. 여타의 잡다한 인쇄물이 아니라 온전한 생명력을 지닌 ‘책’을 제대로 읽고자 하는 이들을 위한…"
 src = "mybook/how-to-read-a-book"
 
 [[bookshelf.book]]
 id = "infinite-jest-readers-guide"
 title = "데이비드 포스터 월리스의 《무한한 농담》: 독자 안내서"
+description = "데이비드 포스터 월리스의 소설은 시간에서 떨어져 나온 유령들로 가득하다. 〈굿 올드 네온(Good Old Neon)〉(2004)에서 한 인물은 죽음에서 돌아와 독자에게 “내가 어떻게…"
 src = "mybook/infinite-jest-readers-guide"
 
 [[bookshelf.book]]
 id = "elements-of-style"
 title = "스타일의 요소들"
+description = "클래식 에디션 (2018 업데이트)"
 src = "mybook/elements-of-style"
 
 [[bookshelf.book]]
 id = "craft-of-research"
 title = "연구의 기술"
+description = "연구자라고 하면 떠오르는 이미지가 있는가? 실험복을 입고 현미경을 들여다보는 사람? 도서관 혼자서 메모를 하는 고독한 인물? 대부분의 사람이 그렇게 상상할 것이다."
 src = "mybook/craft-of-research"
 
 [[bookshelf.book]]
 id = "how-to-write-essays"
 title = "에세이 작성법"
+description = "이 책에 실린 10편의 모범 샘플 에세이를 살펴보기 전에, 먼저 책의 1장부터 5장까지의 핵심 기초 단계를 꼼꼼히 학습하고 체화할 것을 강력히 권합니다."
 src = "mybook/how-to-write-essays"
 
 [[bookshelf.book]]
 id = "writing-to-learn"
 title = "쓰면서 배우기"
+description = "소년 시절 나는 매사추세츠의 디어필드 아카데미라는 기숙사 학교에서 4년을 보냈다. 그 학교에는 두 가지 전설이 붙어 있었다. 첫 번째는 교장 프랭크 L. 보이든이었다."
 src = "mybook/writing-to-learn"
 
 [[bookshelf.book]]
 id = "everybody-needs-an-editor"
 title = "누구나 편집자가 필요하다"
+description = "아니, 정정하겠다. 글쓴이들은 글쓰기를 시작하는 것을 싫어한다. 빈 페이지는 단순히 위협적인 수준이 아니다. 식은땀까지 흘리게 만든다."
 src = "mybook/everybody-needs-an-editor"
 
 [[bookshelf.book]]
 id = "improve-handwriting"
 title = "손글씨 향상시키기"
+description = "손글씨는 디지털 시대에 더 이상 가르칠 필요가 없다고 생각하는 이들이 있다. 하지만 결코 그렇지 않다. 손글씨는 일상과 학업, 업무 현장에서 여전히 중요한 실용 기술이다."
 src = "mybook/improve-handwriting"
 
 [[bookshelf.book]]
 id = "manufacturing-consent"
 title = "동의하게 만들기"
+description = "대중 매체의 정치경제학"
 src = "mybook/manufacturing-consent"
 
 [[bookshelf.book]]
 id = "atomic-habits-workbook"
 title = "아토믹 해빗 워크북"
+description = "목표를 현실로 바꾸는 단계별 가이드"
 src = "mybook/atomic-habits-workbook"
 
 [[bookshelf.book]]
 id = "high-5-habit"
 title = "하이파이브 습관"
+description = "매일 아침 거울 속 나에게 하이파이브 나를 응원하는 가장 작고 강력한 습관"
 src = "mybook/high-5-habit"
 
 [[bookshelf.book]]
 id = "deep-work"
 title = "딥워크"
+description = "스위스 장크트갈렌주의 취리히 호수 북쪽 기슭에는 볼링겐(Bollingen)이라는 작은 마을이 있다. 1922년 정신의학자 칼 구스타프 융(Carl Gustav Jung)은 이곳을 안식처로…"
 src = "mybook/deep-work"
 
 [[bookshelf.book]]
 id = "now-habit"
 title = "지금 습관"
+description = "미루기를 끝내고 죄책감 없이 즐기는 전략"
 src = "mybook/now-habit"
 
 [[bookshelf.book]]
 id = "twelve-monotasks"
 title = "열두 가지 단일 과업"
+description = "한 번에 한 가지 일에 집중하는 12가지 기술"
 src = "mybook/twelve-monotasks"
 
 [[bookshelf.book]]
 id = "pomodoro-technique"
 title = "포모도로 테크닉"
+description = "업무와 학습 방식을 혁신한 시간 관리 시스템"
 src = "mybook/pomodoro-technique"
 
 [[bookshelf.book]]
 id = "time-management-dummies"
 title = "누구나 쉽게 배우는 시간 관리"
+description = "누구나 무언가를 향해 나아가려 하지만 한 걸음 한 걸음이 천근만근 무겁게 느껴지는 꿈을 꿔본 적이 있을 것이다. 마치 물속을 달리는 것처럼 다리가 납덩이처럼 무겁다."
 src = "mybook/time-management-dummies"
 
 [[bookshelf.book]]
 id = "little-guide-unprocrastination"
 title = "미루지 않기 위한 작은 안내서"
+description = "이 책은 부담 없이 읽을 수 있는 '작은 안내서'입니다. 장황하게 늘어놓기보다는, 거의 모든 장을 아주 짧고 명쾌하게 구성했습니다."
 src = "mybook/little-guide-unprocrastination"
 
 [[bookshelf.book]]
 id = "procrastination-burka"
 title = "미루는 습관 극복하기"
+description = "왜 미루는가, 지금 무엇을 해야 하는가"
 src = "mybook/procrastination-burka"
 
 [[bookshelf.book]]
 id = "dopamine-detox"
 title = "도파민 디톡스"
+description = "방해 요소를 없애고 어려운 일을 해내도록 뇌를 단련하는 짧은 안내서"
 src = "mybook/dopamine-detox"
 
 [[bookshelf.book]]
 id = "focus-simplicity-manifesto-book"
 title = "포커스"
+description = "방해받는 시대의 단순함 선언문"
 src = "mybook/focus-simplicity-manifesto-book"
 
 [[bookshelf.book]]
 id = "journaling-habit"
 title = "저널링 습관"
+description = "지난 11월, 나는 마침내 심리 상담사를 찾아갔다. 공식적으로 말이다. \"나도 상담받는데, 그게 뭐 대수라고?\" 하며 대수롭지 않게 여길 수도 있다. 맞는 말이다."
 src = "mybook/journaling-habit"
 
 [[bookshelf.book]]
 id = "love-to-learn"
 title = "배우는 것을 사랑하기"
+description = "초기 교육에서 돌봄과 연결이 지닌 변화의 힘"
 src = "mybook/love-to-learn"
 
 [[bookshelf.book]]
 id = "life-hacks"
 title = "라이프핵"
+description = "생산성을 극대화하는 기발한 생활의 지혜"
 src = "mybook/life-hacks"
 
 [[bookshelf.book]]
 id = "minimalist-guide"
 title = "미니멀리스트 가이드"
+description = "첫째, 이 책은 처음부터 끝까지 순서대로 읽고 따라야 하는 단계별 지침서가 아닙니다."
 src = "mybook/minimalist-guide"
 
 [[bookshelf.book]]
 id = "live-more-with-less"
 title = "더 살고 덜 쓰기"
+description = "80년대에 자란 나는 지역 크리켓 경기장에서 캔을 줍는 일보다 '펑키 브루스터(Punky Brewster)'처럼 옷 입는 데 더 관심이 많았다."
 src = "mybook/live-more-with-less"
 
 [[bookshelf.book]]
 id = "art-of-laziness"
 title = "게으름의 기술"
+description = "인생은 짧다. 시간은 흐르고, 날은 지나가며, 달이 바뀌고, 해가 저문다. 당신이 100세까지 산다고 가정해 보자. 운이 좋아도 세계 평균 수명은 겨우 72세(약 3,700주)에 불과하다."
 src = "mybook/art-of-laziness"
 
 [[bookshelf.book]]
 id = "art-creative-thinking"
 title = "창의적 사고의 기술"
+description = "오늘날 창의적 사고의 중요성은 강조할 필요도 없다. 여러분의 직업이나 업무 분야에서 새로운 아이디어를 내는 능력을 키운다면 경쟁 우위를 갖게 될 것이다."
 src = "mybook/art-creative-thinking"
 
 [[bookshelf.book]]
 id = "meditations-aurelius"
 title = "명상록 (*Meditations*)"
+description = "이 번역의 저자들은, 안토니누스의 이 신적인 감상들이 학술 언어 속에 갇혀 있어 접근하지 못하는 많은 이들에게 유익할 수 있다고 여겨, 주제가 허락하는 한 가장 평이하게 만들기를 시도했다."
 src = "mybook/meditations-aurelius"
 
 [[bookshelf.book]]
 id = "meditations-hammond"
 title = "명상록 (마틴 해먼드 역)"
+description = "마르쿠스 아우렐리우스 안토니누스(MARCUS AURELIUS ANTONINUS)는 하드리아누스(Hadrian) 황제 치세인 서기 121년에 태어났다."
 src = "mybook/meditations-hammond"
 
 [[bookshelf.book]]
 id = "letters-from-a-stoic"
 title = "스토아 철학자의 편지"
+description = "루키우스 안나이우스 세네카(LUCIUS ANNAEUS SENECA)는 예수와 거의 동시대에, 당시 로마령 히스파니아의 중심 도시였던 코르도바(Cordoba)에서 태어났다."
 src = "mybook/letters-from-a-stoic"
 
 [[bookshelf.book]]
 id = "epictetus-discourses"
 title = "담화록 및 선집"
+description = "서기 2세기 초, 트라야누스(Trajan) 황제의 치세에 에페이로스(그리스 북서부)의 로마 식민지 니코폴리스(Nicopolis)에 있는 한 기숙학교에서 젊은이들이 철학을 공부하고 있었다."
 src = "mybook/epictetus-discourses"
 
 [[bookshelf.book]]
 id = "stoic-six-pack"
 title = "스토아 철학 선집"
+description = "마르쿠스 아우렐리우스, 에픽테토스, 세네카의 고전 철학"
 src = "mybook/stoic-six-pack"
 
 [[bookshelf.book]]
 id = "little-book-of-stoicism"
 title = "스토아 철학 입문(小要)"
+description = "행복과 자신감, 평온을 얻기 위한 시간의 지혜"
 src = "mybook/little-book-of-stoicism"
 
 [[bookshelf.book]]
 id = "shortness-of-life"
 title = "짧은 인생에 대하여"
+description = "대부분의 인간은, 파울리누스(Paulinus)여, 자연이 인생을 너무나 짧게 주었다고 불평하며 자연의 인색함을 원망합니다."
 src = "mybook/shortness-of-life"
 
 [[bookshelf.book]]
 id = "life-is-short"
 title = "인생은 짧고 이 책도 짧다"
+description = "인생을 최대한 살아내기 위한 짧은 생각들"
 src = "mybook/life-is-short"
 
 [[bookshelf.book]]
 id = "siddhartha"
 title = "시다르타"
+description = "인도의 한 이야기"
 src = "mybook/siddhartha"
 
 [[bookshelf.book]]
 id = "suttanipata"
 title = "숫타니파타 (Sutta Nipāta)"
+description = "가장 오래된 초기 불교 경전인 『숫타니파타』의 전문 기록이다. 집착과 탐욕을 여의고 \"소리에 놀라지 않는 사자처럼, 그물에 걸리지 않는 바람처럼, 진흙에 물들지 않는 연꽃처럼, 무소의…"
 src = "mybook/suttanipata"
 
 [[bookshelf.book]]
 id = "i-am-a-strange-loop"
 title = "나는 반응한다"
+description = "아이들 사이에서 나는 내 마음이 무엇인지 알고, 그리고 더 노력하려면 모든 마음이란 무엇인지를 골똘히 생각하는 것입니다."
 src = "mybook/i-am-a-strange-loop"
 
 [[bookshelf.book]]
 id = "anathem"
 title = "아나템 (Anathem)"
+description = "추측 소설을 읽는 데 익숙하고 스스로 퍼즐을 푸는 것을 즐기는 독자라면 이 글을 건너뛰어도 좋다. 그렇지 않다면, 이 책의 무대는 지구가 아니라 지구와 여러모로 닮은…"
 src = "mybook/anathem"
 
 [[bookshelf.book]]
 id = "children-of-time"
 title = "시간의 아이들"
+description = "브린 2호 시설에는 창문이 없었다. 회전하는 탓에 '바깥'은 언제나 '아래', 발밑에 있었고 마음에서도 잊혀 있었다. 벽면 스크린은 기분 좋은 거짓을 보여주었다."
 src = "mybook/children-of-time"
 
 [[bookshelf.book]]
 id = "permutation-city"
 title = "1부: 에덴 동산 구성"
+description = "거리에 있는 사이클리스트와 보행자는 모두 기록된 영상이었다. 그들은 유령 같지는 않았지만 섬뜩할 정도로 '고체'였고, 멈출 수도 흔들 수도 없는, 무한히 강하고 무한히 무관심한 로봇과도…"
 src = "mybook/permutation-city"
 
 [[bookshelf.book]]
 id = "starship-troopers"
 title = "스타십 트루퍼스"
+description = "나는 강하 전엔 늘 떨린다. 물론 주사도 맞았고 최면 준비도 끝났으니, 내가 정말로 겁을 먹을 리가 없다는 건 당연한 일이다."
 src = "mybook/starship-troopers"
 
 [[bookshelf.book]]
 id = "moon-is-a-harsh-mistress"
 title = "달은 무자비한 밤의 여왕"
+description = "루나야 프라우다를 보니 루나 시 의회가 시 압력 구역 안에서 영업하는 공공 식품 상인들을 심사하고, 면허를 내주고, 단속하고—그리고 세금을 매기는—법안을 제1독회에서 통과시켰다고 한다."
 src = "mybook/moon-is-a-harsh-mistress"
 
 [[bookshelf.book]]
 id = "zones-of-thought"
 title = "사고의 영역 시리즈 (The Zones of Thought Series)"
+description = "심연 위의 불길 · 하늘의 심연 · 하늘의 아이들"
 src = "mybook/zones-of-thought"
 
 [[bookshelf.book]]
 id = "bible"
 title = "성경"
+description = "하나님의 특별 계시인 성경의 첫 막(幕)을 여는 창세기는 우주에 있는 모든 것들의 시작에 관한 책이다. 하늘, 땅, 동식물, 사람 등의 시작에 관해 알려 주는 책이다."
 src = "mybook/bible"
 
 [[bookshelf.book]]
 id = "mindfulness-dummies"
 title = "바보도 이해하는 마음챙김"
+description = "더 행복하고 집중력 있는 마음 상태에 도달해보자. 스트레스, 피로, 질병으로 힘들어하고 있든, 단순히 삶의 균형을 되찾고 싶든 간에 마음챙김 명상은 한층 자신감 넘치고 차분한 시각을…"
 src = "mybook/mindfulness-dummies"
 
 [[bookshelf.book]]
 id = "waking-up"
 title = "깨어남"
+description = "종교 없는 영성의 길"
 src = "mybook/waking-up"
 
 [[bookshelf.book]]
 id = "power-of-now"
 title = "지금 이 순간의 힘"
+description = "영적 깨달음으로 가는 안내서"
 src = "mybook/power-of-now"
 
 [[bookshelf.book]]
 id = "wheel-of-time"
 title = "시간의 수레바퀴 (The Wheel of Time)"
+description = "로버트 조던(Robert Jordan)과 브랜든 샌더슨(Brandon Sanderson)의 대하 판타지 소설 《시간의 수레바퀴(The Wheel of Time)》 전권(0~14권)을…"
 src = "mybook/wheel-of-time"
 
 [[bookshelf.book]]
 id = "ego-is-the-enemy"
 title = "에고는 적이다"
+description = "젊고 야망으로 가득 차 있을 수도 있다. 젊은데 고전하고 있을 수도 있다. 첫 몇백만 달러를 벌었거나, 첫 계약에 서명했거나, 어떤 엘리트 그룹에 뽑혔을 수도 있고 아니면 이미 평생을…"
 src = "mybook/ego-is-the-enemy"
 
 [[bookshelf.book]]
 id = "stop-worrying-start-living"
 title = "자기관리론"
+description = "걱정을 멈추고 새로운 삶을 시작하는 법"
 src = "mybook/stop-worrying-start-living"
 
 [[bookshelf.book]]
 id = "ikigai"
 title = "이키가이"
+description = "길고 행복한 삶을 부르는 비밀"
 src = "mybook/ikigai"
 
 [[bookshelf.book]]
 id = "awakening-ikigai"
 title = "이키가이의 각성"
+description = "이 책 전체에서 나는 이키가이의 다섯 기둥을 계속 언급할 것이다. 다음과 같다."
 src = "mybook/awakening-ikigai"
 
 [[bookshelf.book]]
 id = "me-but-better"
 title = "더 나아진 나"
+description = "2021년 12월, 나는 마이애미의 한 비건 레스토랑에서 점심을 기다리다 내가 일하는 잡지사의 아트 디렉터로부터 전화를 받았다."
 src = "mybook/me-but-better"
 
 [[bookshelf.book]]
 id = "single-on-purpose"
 title = "혼자라서 완성되는 사람"
+description = "일부러 혼자 되기"
 src = "mybook/single-on-purpose"
 
 [[bookshelf.book]]
 id = "you-are-badass"
 title = "넌 그냥 쩌는 사람이야"
+description = "나는 예전에 이런 종류의 명언을 그저 헛소리라고 생각했다. 게다가 대체 무슨 소리를 하는 건지 하나도 모르겠었다. 아니, 정확히는 알고 싶지도 않았다. 나는 그럴 만큼 쿨했으니까."
 src = "mybook/you-are-badass"
 
 [[bookshelf.book]]
 id = "let-them-theory"
 title = "내버려두기"
+description = "41세에 나는 80만 달러의 빚, 실직, 그리고 남편의 식당 사업이 무너지는 것을 지켜보고 있었다. 우리는 인생에 실패했고 빚에서 벗어날 희망이 전혀 없어 보였다."
 src = "mybook/let-them-theory"
 
 [[bookshelf.book]]
 id = "everything-is-fcked"
 title = "나는 완전 망했다"
+description = "중유럽의 단조로운 시골, 옛 군사 기지 창고들 사이의 좁은 땅 위에, 세계가 그동안 본 적 없는 것보다 더 짙고 더 어두운 악의 집결지가 솟아날 것이었다."
 src = "mybook/everything-is-fcked"
 
 [[bookshelf.book]]
 id = "david-and-goliath"
 title = "다윗과 골리앗"
+description = "고대 팔레스타인의 중심에는 동쪽의 유대산맥과 지중해 평야의 넓고 평평한 넓이를 연결하는 일련의 능선과 계곡인 셰펠라로 알려져 있는 지역이 있다."
 src = "mybook/david-and-goliath"
 
 [[bookshelf.book]]
 id = "truth-about-everything"
 title = "모든 것에 대한 진실"
+description = "이 책은 제 인생의 서로 다른 시기에, 서로 다른 사건들에서 영감을 받아 쓰였지만 어떻게든 모두 Thought Catalog 홈페이지에 오르게 된 글들을 한데 엮은 것이다."
 src = "mybook/truth-about-everything"
 
 [[bookshelf.book]]
 id = "science-of-living"
 title = "삶의 과학"
+description = "일상의 루틴을 재고해야 하는 219가지 이유"
 src = "mybook/science-of-living"
 
 [[bookshelf.book]]
 id = "wicked"
 title = "위키드"
+description = "서쪽 마녀의 시간"
 src = "mybook/wicked"
 
 [[bookshelf.book]]
 id = "essay-change-think"
 title = "당신의 생각을 바꾸는 101가지 생각"
+description = "유발 하라리(Yuval Noah Harari) 박사는 저서 『사피엔스』에서 한때 지구상에 호모 사피엔스뿐만 아니라 다른 인류 종들도 공존했었다고 설명한다."
 src = "mybook/essay-change-think"
 
 [[bookshelf.book]]
 id = "how-to-disagree-better"
 title = "이견을 더 잘 표현하는 법"
+description = "문제에 맞닥뜨렸을 때(가계 예산을 어떻게 짤까? 아이들을 어떻게 유능한 어른으로 키울까?)든 위기에 처했을 때(전 세계적인 전염병에 어떻게 대응할까?"
 src = "mybook/how-to-disagree-better"
 
 [[bookshelf.category]]
