@@ -3629,11 +3629,7 @@ illustration (c. 1325-35) (삽화, 약 1325-1335년경)
 
 Errare humanum est (‘인간은 누구나 실수를 한다’)
 
-세네카의 자결과 그의 아내 폼페이아 파울리나(Pompeia Paulina)의 자결 시도를 묘사한 목판화 삽화
-
-스토아학파의 창시자 키티온의 제논(Zeno of Citium), 나폴리 국립고고학박물관 원작을 본뜬 모스크바 푸시킨 미술관 소장 석고상
-
-견유학파(Cynic) 철학의 창시자 안티스테네스(Antisthenes)
+세네카의 자결과 그의 아내 폼페이아 파울리나(Pompeia Paulina)의 자결 시도를 묘사한 목판화 삽화스토아학파의 창시자 키티온의 제논(Zeno of Citium), 나폴리 국립고고학박물관 원작을 본뜬 모스크바 푸시킨 미술관 소장 석고상견유학파(Cynic) 철학의 창시자 안티스테네스(Antisthenes)
 
 스토아주의자 황제 마르쿠스 아우렐리우스(Marcus Aurelius)
 

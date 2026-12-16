@@ -48,7 +48,6 @@
 - [FastAPI로 AI 서비스 구축](genai-fastapi/index.md)
 - [LLM 프라이버시와 보안](llm-privacy-security/index.md)
 - [넥서스](nexus-harari/index.md)
-- [컴퓨팅 시스템의 구성 요소](accelerando/index.md)
 
 # 데이터 과학과 데이터 엔지니어링
 

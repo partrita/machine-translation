@@ -1132,9 +1132,7 @@ fn main() -> Result<Config> {
 * `anyhow::Result`는 호출자가 필요로 할 수 있는 문맥을 지워버리므로, 라이브러리에서는 사용하지 마세요.
 * 테스트 헬퍼 함수에서는 별 문제 없이 `anyhow`를 써도 됩니다.
 
-`?`로 에러를 전파하세요
-
-장황한 `match` 체인 대신 `?` 사용을 선호하세요.
+`?`로 에러를 전파하세요장황한 `match` 체인 대신 `?` 사용을 선호하세요.
 ```rust
 fn handle_request(req: &Request) -> Result<ValidatedRequest, RequestValidationError> {
     validate_headers(req)?;

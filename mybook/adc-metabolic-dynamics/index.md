@@ -794,9 +794,7 @@ Fig. 6.
 
 Fig. 6.
 
-Fab-vcMMAE, Fab-CH3mut-vcMMAE, OFA-vcMMAE의 생체 내 효능 및 독성. (a) Fab-vcMMAE, Fab-CH3mut-vcMMAE, OFA-vcMMAE의 생체 내 항종양 활성; (b) 약물 투여 후 마우스 체중 모니터링; (c) 주요 장기의 H&E 염색 조직 절편을 통한 독성 평가
-
-체중은 생체 내 독성의 중요 지표로 아홉 개 처리군 모두에서 모니터링되었다. 결과적으로 모든 처리군의 체중은 대조군에 비해 유의미한 변화가 없었다(그림 6.7b). 또한 아홉 군의 주요 장기에 대한 독성도 평가했는데, 어떤 장기 절편에서도 뚜렷한 조직형태학적 변화는 발견되지 않았다(그림 6.7c). 단 한 가지 예외는 110 nmol-vcMMAE/kg OFA-vcMMAE군으로, 뚜렷한 간 지방증을 보였다.
+Fab-vcMMAE, Fab-CH3mut-vcMMAE, OFA-vcMMAE의 생체 내 효능 및 독성. (a) Fab-vcMMAE, Fab-CH3mut-vcMMAE, OFA-vcMMAE의 생체 내 항종양 활성; (b) 약물 투여 후 마우스 체중 모니터링; (c) 주요 장기의 H&E 염색 조직 절편을 통한 독성 평가체중은 생체 내 독성의 중요 지표로 아홉 개 처리군 모두에서 모니터링되었다. 결과적으로 모든 처리군의 체중은 대조군에 비해 유의미한 변화가 없었다(그림 6.7b). 또한 아홉 군의 주요 장기에 대한 독성도 평가했는데, 어떤 장기 절편에서도 뚜렷한 조직형태학적 변화는 발견되지 않았다(그림 6.7c). 단 한 가지 예외는 110 nmol-vcMMAE/kg OFA-vcMMAE군으로, 뚜렷한 간 지방증을 보였다.
 
 6. 항체 단편 개요
 
@@ -1144,9 +1142,7 @@ ADC 생성을 위한 화학-효소적 전략. (Chemo-enzymatic (Srt A) strategy 
 
 재조합 항체(경쇄 및 중쇄 C 말단에 LPETG 라벨 보유); SrtA; GGG-PEG-N3(이하 GPN); DBCO-PEG-vc-PAB-MMAE. (Recombinant antibody ; SrtA; GGG-PEG-N (referred to as GPN); DBCO-PEG-vc-PAB-MMAE.)
 
-8... 실험 방법
-
-이관능성 소분자 GPN과 항체를 SrtA로 촉매·접합한 후 단백질 A 컬럼으로 정제하여 아지드기를 지닌 항체를 얻는다. 
+8... 실험 방법이관능성 소분자 GPN과 항체를 SrtA로 촉매·접합한 후 단백질 A 컬럼으로 정제하여 아지드기를 지닌 항체를 얻는다. 
 
 아지드기 함유 항체 : DBCO-PEG-vc-PAB-MMAE = 1:8 비율로 PBS에서 실온 하룻밤 동안 반응시키고 독소 소분자 농도가 0. nmol/L 미만이 될 때까지 PBS로 한외여과한다. 
 
@@ -1156,9 +1152,7 @@ ADC 생성을 위한 화학-효소적 전략. (Chemo-enzymatic (Srt A) strategy 
 
 구아니딘 염산염; 디티오트레이톨(DTT); 요오도아세트아미드; 트립신. (Guanidine hydrochloride; Dithiothreitol (DTT); Iodoacetamide; Trypsin.)
 
-8.. 분석 방법
-
-시료를 구아니딘 염산염-트리스 용액(pH 8.0)으로 2 mg/mL로 희석하고 DTT(20 mmol/L)를 넣어 실온에서 1.5시간 반응시킨다. 이어 요오도아세트아미드(60 mmol/L)를 첨가하고 실온 암실에서 40분간 반응시켜 유리 시스테인 잔기를 차단한다. (Dilute the sample with guanidine hydrochloride-Tris solution (pH 8.0) to 2 mg/mL, add DTT (20 mmol/L) and react at room temperature for 1. h. Then add iodoacetamide (60 mmol/L) and react at room temperature in the dark for 40 min to block free cysteine residues.) 반응이 끝나면 반응 용액을 4 °C에서 한외여과하고 100 mmol/L Na3PO 용액(pH 7.4)으로 버퍼를 교체하였다..) 그런 다음 37 °C에서 24시간 동안 트립신을 처리하고 마지막으로 포름산(1%)으로 반응을 멈춰 분석에 사용한다. for testing.)
+8.. 분석 방법시료를 구아니딘 염산염-트리스 용액(pH 8.0)으로 2 mg/mL로 희석하고 DTT(20 mmol/L)를 넣어 실온에서 1.5시간 반응시킨다. 이어 요오도아세트아미드(60 mmol/L)를 첨가하고 실온 암실에서 40분간 반응시켜 유리 시스테인 잔기를 차단한다. (Dilute the sample with guanidine hydrochloride-Tris solution (pH 8.0) to 2 mg/mL, add DTT (20 mmol/L) and react at room temperature for 1. h. Then add iodoacetamide (60 mmol/L) and react at room temperature in the dark for 40 min to block free cysteine residues.) 반응이 끝나면 반응 용액을 4 °C에서 한외여과하고 100 mmol/L Na3PO 용액(pH 7.4)으로 버퍼를 교체하였다..) 그런 다음 37 °C에서 24시간 동안 트립신을 처리하고 마지막으로 포름산(1%)으로 반응을 멈춰 분석에 사용한다. for testing.)
 
 초고성능 액체 분리에는 Acquity UPLC BEH C 크로마토그래피 컬럼을 사용하며 컬럼 온도는 40 °C, 유속은 0. mL/min이다. 이동상: A상은 0.1% 포름산/수용액, B상은 0.1% 포름산/아세토니트릴 용액이다. 용출 구배는 Table [8.1](#Tab1)과 같고 Xevo G2-S Q-TOF 질량분석기 파라미터 설정은 Table [8.2](#Tab2)에 나타냈다.
 
@@ -1251,9 +1245,7 @@ DAR을 결정하는 일반적인 방법에는 분광광도법, 방사선 측정�
 
 RP-HPLC는 비극성 고정상과 극성 이동상으로 이루어진 액체크로마토그래피 시스템이다. RP-HPLC는 유기용매와 소량의 유기산을 쓰기 때문에 Cys로 접합된 ADC에는 큰 손상을 입힌다. 이런 유형의 ADC는 분석 중 높은 변성 조건을 견디지 못해 항체 단편으로 쪼개진다. 항체 내 사슬간 이황화 결합 일부가 접합 과정에서 환원되어 독성 소분자에 붙고 ADC는 비공유 소수성 상호작용으로 서로 묶여 있기 때문이다. Cys 접합 ADC를 디티오트레이톨(DTT) 같은 환원제로 처리하면 남은 사슬간 이황화 결합이 완전히 환원되어 경쇄, 독성 소분자 하나가 붙은 경쇄, 중쇄, 독성 소분자가 각각 하나·둘·셋 붙은 중쇄까지 여섯 형태가 만들어진다., the remaining interchain disulfide bonds can be completely reduced, and six forms are produced: the light chain, the light chain with single toxic small molecules attached, heavy chain, the heavy chain with single, two or three toxic small molecules attached respectively.) 이 형태들은 변성된 유기 환경에서도 안정하므로 역상 크로마토그래피 컬럼으로 분석할 수 있다. 경쇄와 중쇄 피크의 적분 면적을 기준으로, 각 피크에 해당하는 독성 소분자 개수를 반영해 피크 면적 백분율을 계산하면 가중평균 DAR을 구할 수 있다. 
 
-9... 실험 조건 및 방법
-
-컬럼: Varian PLRP-S 100 Å 컬럼(150 mm × 25 mm, 8 μm). (Column: Varian PLRP-S 100 Å column (150 mm × 25 mm, 8 μm).)
+9... 실험 조건 및 방법컬럼: Varian PLRP-S 100 Å 컬럼(150 mm × 25 mm, 8 μm). (Column: Varian PLRP-S 100 Å column (150 mm × 25 mm, 8 μm).)
 
 이동상 A는 0.1% 트리플루오로아세트산/물이다. (Mobile phase A is 0.1% trifluoroacetic acid/water.)
 
@@ -1277,9 +1269,7 @@ RP-HPLC는 비극성 고정상과 극성 이동상으로 이루어진 액체크�
 
 HIC는 시료 분자와 고정상 사이의 소수성 힘 차이를 이용한다. 이동상으로 용출할 때 각 성분의 이동 속도가 달라지므로 분리라는 목적을 달성할 수 있다. 일반적으로 독성 소분자는 소수성이 상대적으로 높아서 항체에 접합된 뒤에는 소수성 고정상(예: TOSOH Butyl-NPR)에 머무는 시간이 늘어난다. increases after the antibody is conjugated to the hydrophobic toxic small molecule.) 이동상의 염 농도 구배가 줄고 유기상이 커짐에 따라 나체 항체가 먼저 용출되고 독성 소분자를 더 많이 지닌 항체일수록 나중에 용출된다. 사슬간 이황화 시스테인을 통해 독성 소분자와 연결된 ADC의 경우 HIC는 비변성 처리와 비교적 온화한 조건 덕분에 이런 형태의 항체 분리를 일으키지 않는다., HIC will not cause the separation of these forms of antibodies due to the non-denaturing treatment and relatively mild conditions.) 각 피크의 적분 면적은 특정 개수의 독성 소분자를 지닌 ADC의 상대 비율을 나타낸다. 피크 면적 백분율과 대응하는 독성 소분자 수로부터 ADC의 가중평균 DAR을 계산할 수 있다. 
 
-9... 실험 조건 및 방법
-
-컬럼: TOSOH Butyl-NPR(4. mm × 3. cm, 2. μm). (Column: TOSOH Butyl-NPR (4. mm × 3. cm, 2. μm).)
+9... 실험 조건 및 방법컬럼: TOSOH Butyl-NPR(4. mm × 3. cm, 2. μm). (Column: TOSOH Butyl-NPR (4. mm × 3. cm, 2. μm).)
 
 이동상 A는 1. mol/L (NH4)2SO, 25 mmol/L NaH2PO4(pH 7.0)이다. (Mobile phase A is 1. mol/L (NH4) 2SO, 25 mmol/L NaH2PO (pH 7.0).)
 
@@ -1473,9 +1463,7 @@ Table 9.
 
 데이터 분석: Biopharmalynx 1..3(Waters) 소프트웨어로 LC/MS 데이터를 분석한다. (Data analysis: Use Biopharmalynx 1.. (Waters) software to analyze the data obtained by LC/MS.)
 
-9... 결과
-
-제조한 ADC는 RP-HPLC와 HIC로 분석하였다. 위의 실험 조건에 따라 다음 결과를 얻을 수 있다(Figs. [9.4](#Fig4) and [9.5](#Fig5)). and [9.5](#Fig5)).)
+9... 결과제조한 ADC는 RP-HPLC와 HIC로 분석하였다. 위의 실험 조건에 따라 다음 결과를 얻을 수 있다(Figs. [9.4](#Fig4) and [9.5](#Fig5)). and [9.5](#Fig5)).)
 
 OFA-2G4S-His 및 OFA-GPN-vcMMAE의 RP-HPLC 분석 선 그래프로, 검출기 신호(밀리 흡광도 단위)를 시간(분)에 대해 나타낸다. 두 곡선은 변동하는 추세를 보인다. 10~20분 사이에 형성된 피크는 각각 L, H, 비환원 OFA-2G4S-His, L + H1로 표시된다. 
 
@@ -1577,9 +1565,7 @@ HPLC 선 그래프로 검출기 신호(밀리 흡광도 단위)를 시간(분)�
 
 Fig. 10.
 
-부분적으로 로딩된 E4-혼합물의 소수성 상호작용 크로마토그래피-고성능 액체크로마토그래피 크로마토그램 
-
-농도(μg/mL) 대 시간(일)의 오차막달린 다중 선 그래프. cAC, E, E, E 네 곡선은 오차막대와 함께 감소 추세를 보인다. 값은 추정치이다. 
+부분적으로 로딩된 E4-혼합물의 소수성 상호작용 크로마토그래피-고성능 액체크로마토그래피 크로마토그램 농도(μg/mL) 대 시간(일)의 오차막달린 다중 선 그래프. cAC, E, E, E 네 곡선은 오차막대와 함께 감소 추세를 보인다. 값은 추정치이다. 
 
 Fig. 10.
 
@@ -1962,9 +1948,7 @@ Fig. 10.
 
 (a) OFA-HL 정량 유세포 분석 방법의 선형성. ((a)The linearity of quantitative OFA-HL flow cytometry method.) (b) OFA-HL-MMAE 정량 유세포 분석 방법의 선형성 ((b) The linearity of quantitative OFA-HL-MMAE flow cytometry method )
 
-10.. 하한 정량한계는 형광물질 선택의 영향을 받는다
-
-하한 LOQ는 검출 감도를 바꿀 수 있는 형광물질의 영향을 받는다. 실험 절차는 [10..2](#Sec15)와 같다..) FITC 표지 염소 항-인간 IgG(H + L) 대신 PE 표지 염소 항-인간 IgG(H + L)를 사용하자 하한 LOQ가 200 ng/mL에서 25 ng/mL로 내려갔다. 시스템의 감도는 여덟 배 향상되었다(Fig. [10.11](#Fig11)). to replace FITC-labeled goat anti-human IgG (H + L), the lower LOQ is down to 25 ng/mL from 200 ng/mL. The sensitivity of this system is improved by eight times (Fig. [10.11](#Fig11)).)
+10.. 하한 정량한계는 형광물질 선택의 영향을 받는다하한 LOQ는 검출 감도를 바꿀 수 있는 형광물질의 영향을 받는다. 실험 절차는 [10..2](#Sec15)와 같다..) FITC 표지 염소 항-인간 IgG(H + L) 대신 PE 표지 염소 항-인간 IgG(H + L)를 사용하자 하한 LOQ가 200 ng/mL에서 25 ng/mL로 내려갔다. 시스템의 감도는 여덟 배 향상되었다(Fig. [10.11](#Fig11)). to replace FITC-labeled goat anti-human IgG (H + L), the lower LOQ is down to 25 ng/mL from 200 ng/mL. The sensitivity of this system is improved by eight times (Fig. [10.11](#Fig11)).)
 
 농도(μg/mL)에 대한 MFI의 선그래프가 증가 추세의 대각선을 나타낸다. 직선 값은 y = 86.663x − 0., R제곱 = 0.9990이다. 값은 추정치이다. 
 

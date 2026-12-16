@@ -15568,8 +15568,7 @@ fn render(frame: &mut Frame) {
 fn render_popup(frame: &mut Frame) {
     let area = frame.area().centered(
         Constraint::Percentage(20),
-        Constraint::Length(3), // 상단/하단 테두리 + 내부 텍스트 1줄
-    );
+        Constraint::Length(3), // 상단/하단 테두리 + 내부 텍스트 1줄);
     let popup = Paragraph::new("Popup content").block(Block::bordered().title("Popup"));
     frame.render_widget(Clear, area);
     frame.render_widget(popup, area);
@@ -22170,9 +22169,7 @@ let table = Table::new([])
 + Table::default().rows(rows).block(block).widths(widths)
 ```
 
-`Table::widths()`가 이제 `AsRef<[Constraint]>`를 수용합니다
-
-이제 제약 조건의 배열, 슬라이스 또는 Vec을 유연하게 전달할 수 있어 항상 슬라이스만 요구하던 방식보다 훨씬 인체공학적입니다.
+`Table::widths()`가 이제 `AsRef<[Constraint]>`를 수용합니다이제 제약 조건의 배열, 슬라이스 또는 Vec을 유연하게 전달할 수 있어 항상 슬라이스만 요구하던 방식보다 훨씬 인체공학적입니다.
 
 ```rust
 Table::default().widths([Constraint::Length(5), Constraint::Length(5)]);

@@ -7098,7 +7098,7 @@ fn main() {
 fn print_tuple(item: &Item) {
     println!("{}를 {}원에 구입.", item.0, item.1);
 }
-// 아이템을  순서대로 표시하고 합계 금액 구하기 ---(*5)
+// 아이템을 순서대로 표시하고 합계 금액 구하기 ---(*5)
 fn print_and_sum_items(items: &Vec<Item>) -> i64 {
     let mut total = 0;
     for it in items {

@@ -3256,9 +3256,7 @@ $$
 
 연구를 계획할 때 연구자들은 종종 z-검정에 기반한 근사치로 시작하여 t-검정의 특성에 맞게 조정한다. 절차는 다음과 같다.
 
-1\. z-검정에 대한 표본 크기로 시작
-
-양측 검정의 경우:
+1\. z-검정에 대한 표본 크기로 시작양측 검정의 경우:
 $$
 n_z = \frac{\left(z_{\alpha/2} + z_\beta\right)^2 \sigma^2}{\delta^2}
 $$
@@ -4837,8 +4835,7 @@ wilcox_result <- wilcox.test(
     alternative = "two.sided", # 양측 검정
     conf.level = 0.95,         # 신뢰수준
     exact = FALSE,             # 대표본 근사 검정
-    correct = TRUE             # 연속성 수정 적용
-)
+    correct = TRUE             # 연속성 수정 적용)
 
 ## 결과 출력
 wilcox_result
@@ -4954,8 +4951,7 @@ mann_whitney <- wilcox.test(
     alternative = "two.sided", 
     conf.level = 0.95,
     exact = FALSE,   # 대표본 근사 검정
-    correct = TRUE   # 연속성 수정 적용
-)
+    correct = TRUE   # 연속성 수정 적용)
 
 ## 결과 출력
 mann_whitney
@@ -5704,8 +5700,7 @@ $$
 satisfaction_table <- matrix(c(
     30, 10, 5,  # 전: 낮음
     8, 50, 12,  # 전: 보통
-    6, 10, 40   # 전: 높음
-), nrow = 3, byrow = TRUE,
+    6, 10, 40   # 전: 높음), nrow = 3, byrow = TRUE,
 dimnames = list(
     "Before" = c("Low", "Medium", "High"),
     "After" = c("Low", "Medium", "High")
@@ -5802,8 +5797,7 @@ $$
 satisfaction_table <- matrix(c(
     40, 10, 5,  # 전: 낮음
     8, 50, 12,  # 전: 보통
-    6, 10, 40   # 전: 높음
-), nrow = 3, byrow = TRUE,
+    6, 10, 40   # 전: 높음), nrow = 3, byrow = TRUE,
 dimnames = list(
     "Before" = c("Low", "Medium", "High"),
     "After" = c("Low", "Medium", "High")
@@ -9688,9 +9682,7 @@ library(MASS)
 | 추정 방법 (Estimation) | 닫힌 형태의 해 (Closed-form solutions) | 반복 알고리즘 (Iterative algorithms) |
 | 계산 비용 (Computational Cost) | 낮음 (Low) | 높음 (Higher) |
 
-: 요약 표: 선형 회귀 vs. 비선형 회귀
-
-비선형 회귀의 주요 특징(Key Features of Non-linear regression):
+: 요약 표: 선형 회귀 vs. 비선형 회귀비선형 회귀의 주요 특징(Key Features of Non-linear regression):
 
 - 복잡한 함수 형태(Complex Functional Forms): 비선형 회귀는 직선이나 평면이 아닌 다양한 형태의 곡선 관계를 허용한다.
 - 해석상의 난점(Interpretability Challenges): 특히 함수 형태가 복잡한 경우 비선형 모델은 해석하기 어려울 수 있다.
@@ -11012,8 +11004,7 @@ result <- optim(
     fn = function(theta) sse(theta, x, y),  # SSE 최소화
     method = "BFGS",
     control = list(trace = 0)  # 최적화 진행 상황 출력 생략
-# control = list(trace = 1, REPORT = 1)  # 최적화 진행 상황 출력
-)
+# control = list(trace = 1, REPORT = 1)  # 최적화 진행 상황 출력)
 
 ## 결과 추출
 estimated_theta <- result$par
@@ -18715,8 +18706,7 @@ imputed_Data <- mice(
   m = 5,             # 대체된 데이터셋 수
   maxit = 10,        # 반복 횟수
   method = 'pmm',    # 대체 방법
-  seed = 500         # 재현성을 위한 난수 시드
-)
+  seed = 500         # 재현성을 위한 난수 시드)
 
 ```
 
@@ -18788,8 +18778,7 @@ amelia_fit <- amelia(
   iris.mis,
   m = 5,                      # 대체 횟수
   parallel = "multicore",     # 멀티코어 프로세싱 사용
-  noms = "Species"            # 명목 변수
-)
+  noms = "Species"            # 명목 변수)
 
 ## 대체된 출력 결과에 접근
 ## amelia_fit$imputations[[1]]
@@ -19962,8 +19951,7 @@ n <- 100
 data <- data.frame(
   treat = rbinom(n, 1, 0.5),       # 이진 처치
   med = rnorm(n),                   # 연속형 매개변수
-  outcome = rnorm(n)                 # 연속형 결과변수
-)
+  outcome = rnorm(n)                 # 연속형 결과변수)
 
 ## 매개변수 모델 적합 (med ~ treat)
 med_model <- lm(med ~ treat, data = data)
@@ -20277,8 +20265,7 @@ marketing_data <- data.frame(
   Campaign = c("A", "A", "B", "B"),
   Segment  = c("High-Value", "Low-Value", "High-Value", "Low-Value"),
   Visitors = c(500, 2000, 300, 3000),    # 각 세그먼트의 총 방문자 수
-  Conversions = c(290, 170, 180, 270)   # 전환 성공 수
-)
+  Conversions = c(290, 170, 180, 270)   # 전환 성공 수)
 
 ## 세그먼트별 전환율 계산
 marketing_data <- marketing_data %>%
@@ -23117,8 +23104,7 @@ latin_square <- data.frame(
   Method = c("A", "B", "C", "C", "A", "B", "B", "C", "A"), 
   Time = c(rnorm(3, mean = 30, sd = 3),
            rnorm(3, mean = 28, sd = 3),
-           rnorm(3, mean = 32, sd = 3)) # 조립 시간
-)
+           rnorm(3, mean = 32, sd = 3)) # 조립 시간)
 
 ## 라틴 방격 설계를 위한 ANOVA
 anova_latin <-
@@ -23490,8 +23476,7 @@ set.seed(123)
 ## 1단계 무작위 배정 생성 (초기 광고)
 data <- data.frame(
   stage1 = sample(c("Ad A", "Ad B"), 100, replace = TRUE),
-  stage2 = rep(NA, 100)  # 2단계 무작위 배정을 위한 플레이스홀더
-)
+  stage2 = rep(NA, 100)  # 2단계 무작위 배정을 위한 플레이스홀더)
 
 ## 1단계 반응에 기반한 2단계 배정
 data$stage2[data$stage1 == "Ad A"] <-
@@ -23738,8 +23723,7 @@ data <- data.frame(
     ID = 1:n,
     Treatment = D,
     Outcome = Y_observed,
-    X = rnorm(n) # 통제변수
-) |>
+    X = rnorm(n) # 통제변수) |>
     dplyr::mutate(positive = Outcome > 0) # 외연적 마진 지시변수
 
 ## 처음 몇 행 확인
@@ -32731,8 +32715,7 @@ profile_fit <- pbg(
     data = as.matrix(heart[, 2:5]),   # 반응 변수
     group = as.matrix(heart[, 1]),    # 처치 그룹
     original.names = TRUE,            # 원래 변수명 유지
-    profile.plot = FALSE              # 자동 플롯 비활성화
-)
+    profile.plot = FALSE              # 자동 플롯 비활성화)
 
 ## 프로파일 분석 결과 요약
 summary(profile_fit)
@@ -37148,8 +37131,7 @@ X <- model.matrix(~ time + intervention + time_after, data = its_data)[, -1]
 arima_fit <- Arima(
     y     = its_data$outcome,
     xreg  = X,
-    order = c(1, 0, 1)   # ARMA(1,1) 오차; auto.arima(...)로 튜닝
-)
+    order = c(1, 0, 1)   # ARMA(1,1) 오차; auto.arima(...)로 튜닝)
 summary(arima_fit)
 ```
 
@@ -41554,8 +41536,7 @@ runPanelMatch <- function(method, lag, size.match=NULL, qoi="att") {
         qoi = qoi,
         lead = 0:4,
         forbid.treatment.reversal = FALSE,
-        size.match = size.match  # 모든 방법에 대해 size.match 설정
-    )
+        size.match = size.match  # 모든 방법에 대해 size.match 설정)
     
     if(method == "mahalanobis") {
         common.args$refinement.method <- "mahalanobis"
@@ -43630,8 +43611,7 @@ att_did <- att_gt(
   gname  = "first_treat",
   data   = panel_did,
   control_group = "nevertreated",
-  est_method    = "dr"  # 이중 강건 추정량
-)
+  est_method    = "dr"  # 이중 강건 추정량)
 summary(att_did)
 ggdid(att_did)
 ```
@@ -43970,8 +43950,7 @@ mod <- etwfe(
     data   = simdat,
 xvar   = moderator, # 이질적 처치 효과
     vcov   = ~id,
-    cgroup = "never"  # 전혀 처치받지 않은 단위를 기준선으로 설정
-)
+    cgroup = "never"  # 전혀 처치받지 않은 단위를 기준선으로 설정)
 ```
 
 모형이 상호작용으로 포화되어 있으므로 원시 계수 목록 자체는 많은 정보를 주지 않는다. 실질적인 결과는 집계된 처치 효과이며 다음 단계에서 도출한다.
@@ -44108,8 +44087,7 @@ plot(
     xlab = "",
     main = "",
     sub  = ""
-# file = "event-study.png", width = 8, height = 5. # 파일 저장
-)
+# file = "event-study.png", width = 8, height = 5. # 파일 저장)
 ```
 
 7. 회귀 표를 통한 재확인 (선택 사항)
@@ -45233,8 +45211,7 @@ mod =
     ivar  = countyreal,   # 단위 ID
     dat   = dat,          # 데이터셋
     boot  = "weighted",   # 붓스트랩 절차 ("no", "normal", "weighted")
-    nReps = 3             # 붓스트랩 반복 횟수
-    )
+    nReps = 3             # 붓스트랩 반복 횟수)
 mod_res <- summary(mod)
 mod_res
 
@@ -45855,8 +45832,7 @@ df <- data.frame(
   state     = rep(LETTERS[1:10], each = 30),  # 주 A부터 J
   X1        = round(rnorm(300, 2, 1), 2),     # 연속형 공변량
   X2        = round(rbinom(300, 1, 0.5) + rnorm(300), 2),  # 이항 + 잡음
-  state.num = rep(1:10, each = 30)    # 주 숫자 식별자
-)
+  state.num = rep(1:10, each = 30)    # 주 숫자 식별자)
 
 ## 결과 변수: Y = 1 + 2 * X1 + noise
 df$Y <- round(1 + 2 * df$X1 + rnorm(300), 2)
@@ -50221,8 +50197,7 @@ ate_ow <- weighted.mean(dat$y[dat$d == 1], w_ow[dat$d == 1]) -
 
 ess <- function(w) sum(w)^2 / sum(w^2)
 
-data.frame(
-    추정량 = c("단순 비교", "회귀 보정", "IPW (ATE)", "중첩 가중치"),
+data.frame(추정량 = c("단순 비교", "회귀 보정", "IPW (ATE)", "중첩 가중치"),
     추정치  = round(c(ate_naive, ate_reg, ate_ipw, ate_ow), 3),
     통제군_ESS = round(c(NA, NA, ess(w_ipw[dat$d == 0]),
                            ess(w_ow[dat$d == 0])))
@@ -51228,8 +51203,7 @@ mat <- cem(
     treatment = "treated",
     data = Le,
     drop = "re78",     # 결과변수
-    keep.all = TRUE    # 매칭되지 않은 단위도 출력에 유지
-)
+    keep.all = TRUE    # 매칭되지 않은 단위도 출력에 유지)
 mat
 
 ```
@@ -51810,8 +51784,7 @@ w.out <- weightit(
   treat ~ cov1 + cov2 + cov3,
   data = df,
   estimand = "ATE",
-  method = "glm"  # 3개 이상의 범주형 처치일 때 다항 모형 적용
-)
+  method = "glm"  # 3개 이상의 범주형 처치일 때 다항 모형 적용)
 
 ## 공변량 균형 점검
 bal.tab(w.out)
@@ -52642,8 +52615,7 @@ delta_tbl <- o_delta(
 beta_val  <- beta_tbl  %>% filter(Name == "beta*")  %>% pull(Value)
 delta_val <- delta_tbl %>% filter(Name == "delta*") %>% pull(Value)
 
-list(
-  편향조정_beta = beta_val,
+list(편향조정_beta = beta_val,
   무효화_delta = delta_val
 )
 ```
@@ -53133,8 +53105,7 @@ ye2025deep 은 숏폼 동영상 플랫폼의 3개 동시 A/B 테스트 데이터
 
 ```r
 knitr::kable(
-  data.frame(
-    조합 = c("(0,0,0)", "(0,0,1)", "(0,1,0)", "(1,0,0)", "(1,1,1)", "(1,1,0)", "(1,0,1)", "(0,1,1)"),
+  data.frame(조합 = c("(0,0,0)", "(0,0,1)", "(0,1,0)", "(1,0,0)", "(1,1,1)", "(1,1,0)", "(1,0,1)", "(0,1,1)"),
     `상대적 ATE` = c("0.000%", "-1.091%", "-0.267%", "-0.758%", "-2.121%", "-0.689%", "-2.299%", "-1.387%"),
     `관측 여부` = c("예", "예", "예", "예", "예", "아니오", "아니오", "아니오"),
     check.names = FALSE
@@ -53146,8 +53117,7 @@ knitr::kable(
 
 ```r
 knitr::kable(
-  data.frame(
-    추정량 = c("선형 가산", "선형 회귀", "순수 DNN", "구조화 DNN (편향 미제거)", "DeDL"),
+  data.frame(추정량 = c("선형 가산", "선형 회귀", "순수 DNN", "구조화 DNN (편향 미제거)", "DeDL"),
     `올바른 방향 (제외된 조합)` = c("2/3", "2/3", "2/3", "2/3", "3/3"),
     `MAPE (제외된 조합)` = c("30.06%", "4.90%", "6.86%", "14.71%", "1.75%"),
     `올바른 방향 (8개 전체)` = c("7/8", "7/8", "6/8", "6/8", "8/8"),
@@ -53651,8 +53621,7 @@ tau_hat <- predict(cf)$predictions
 
 ```r
 knitr::kable(
-  data.frame(
-    통계량 = c("평균 처치효과 (방문 확률)",
+  data.frame(통계량 = c("평균 처치효과 (방문 확률)",
                "이질성 검정 (differential.forest.prediction)"),
     추정치 = c(round(ate[["estimate"]], 4),
                round(calib["differential.forest.prediction", "Estimate"], 3)),
@@ -53713,8 +53682,7 @@ send <- predict(ptree, X) == 2
 ## 각 정책의 이중 강건 가치: 아무에게도 발송하지 않았을 때 대비 고객당 기대 증분 방문 수
 policy_value <- function(treat) mean(ifelse(treat, dr_scores[, 2], dr_scores[, 1]) - dr_scores[, 1])
 
-value_table <- data.frame(
-  정책 = c("아무에게도 발송 안 함", "모두에게 발송",
+value_table <- data.frame(정책 = c("아무에게도 발송 안 함", "모두에게 발송",
            "추정 효과 > 0일 때 발송", "학습된 정책 트리"),
   `발송 고객 비율` = c(0, 1, mean(tau_hat > 0), mean(send)),
   `고객당 증분 방문 수` = c(
@@ -53936,8 +53904,7 @@ opt_tree
 pi_hat <- predict(opt_tree, Xp) == 2L          # 행동 2 = 처치
 value  <- function(rule) mean(tau * rule)
 knitr::kable(
-  data.frame(
-    정책 = c("모두 처치", "학습된 정책 트리", "오라클 (tau > 0일 때 처치)"),
+  data.frame(정책 = c("모두 처치", "학습된 정책 트리", "오라클 (tau > 0일 때 처치)"),
     `정책 가치` = c(value(rep(TRUE, n)), value(pi_hat), value(tau > 0)),
     `오라클 일치율` = c(mean(tau > 0), mean(pi_hat == (tau > 0)), 1),
     check.names = FALSE
@@ -54411,16 +54378,14 @@ estimate_all <- function(dat) {
   term_names <- grep("^term", names(dat), value = TRUE)
   form_text <- as.formula(paste("Y ~ D +", paste(term_names, collapse = " + ")))
   pull <- function(fit) summary(fit)$coefficients["D", c("Estimate", "Std. Error")]
-  rbind(
-    단순추정           = pull(lm(Y ~ D, data = dat)),
+  rbind(단순추정           = pull(lm(Y ~ D, data = dat)),
     `텍스트 조정`     = pull(lm(form_text, data = dat)),
     오라클             = pull(lm(Y ~ D + U, data = dat))
   )
 }
 
 to_df <- function(mat, scenario) {
-  data.frame(
-    시나리오 = scenario, 추정량 = rownames(mat),
+  data.frame(시나리오 = scenario, 추정량 = rownames(mat),
     추정치 = mat[, 1], `표준오차` = mat[, 2],
     check.names = FALSE, row.names = NULL
   )
@@ -54495,8 +54460,7 @@ stm_eff <- estimateEffect(1:3 ~ treatment + s(pid_rep), stm_fit,
 labs <- labelTopics(stm_fit, n = 5)
 stm_tab <- do.call(rbind, lapply(1:3, function(k) {
   s <- summary(stm_eff, topics = k)$tables[[1]]
-  data.frame(
-    토픽 = k,
+  data.frame(토픽 = k,
     `주요 단어` = paste(labs$prob[k, ], collapse = ", "),
     추정치 = round(s["treatment", "Estimate"], 3),
     `표준오차` = round(s["treatment", "Std. Error"], 3),
@@ -54574,8 +54538,7 @@ colnames(themes) <- paste0("theme", seq_len(K))
 
 bio_fit <- lm(Y[test] ~ themes)
 ci <- confint(bio_fit)
-amce_tab <- data.frame(
-  처치 = c("테마 1: 공공 서비스",
+amce_tab <- data.frame(처치 = c("테마 1: 공공 서비스",
            "테마 2: 개인적 배경",
            "테마 3: 법조계 경력"),
   `평점에 미치는 효과` = round(coef(bio_fit)[-1], 2),
@@ -54592,8 +54555,7 @@ knitr::kable(
 
 ```r
 library(ggplot2)
-plot_df <- data.frame(
-  처치 = c("공공 서비스", "개인적 배경", "법조계 경력"),
+plot_df <- data.frame(처치 = c("공공 서비스", "개인적 배경", "법조계 경력"),
   effect = coef(bio_fit)[-1], L = ci[-1, 1], U = ci[-1, 2]
 )
 plot_df$처치 <- factor(plot_df$처치, levels = rev(plot_df$처치))
@@ -54664,8 +54626,7 @@ one_rep <- function(seed) {
 }
 
 bias_mat <- t(vapply(seq_len(200), one_rep, numeric(3)))
-dsl_summary <- data.frame(
-  추정량 = colnames(bias_mat),
+dsl_summary <- data.frame(추정량 = colnames(bias_mat),
   `평균 편향` = round(colMeans(bias_mat), 4),
   `반복간 표준편차` = round(apply(bias_mat, 2, sd), 4),
   check.names = FALSE, row.names = NULL
@@ -54803,8 +54764,7 @@ se_adj      <- summary(fit_adj)$coefficients["S_hat", "Std. Error"]
 coef_mc     <- coef_adj    / reliability
 se_mc       <- se_adj      / reliability
 
-pryz_res <- data.frame(
-  추정량 = c("단순추정 (무조정)",
+pryz_res <- data.frame(추정량 = c("단순추정 (무조정)",
              "교란변수 조정",
              "조정 + 측정오차 보정"),
   추정치  = c(coef(fit_naive)["S_hat"],
@@ -58138,8 +58098,7 @@ alpha <- 0.05
 below <- sum(p_sig < alpha/2)
 p_binom <- binom.test(below, n_sig, 0.5, alternative = "greater")$p.value
 
-list(
-  유의_p값_수 = n_sig,
+list(유의_p값_수 = n_sig,
   alpha_절반이하_개수 = below,
   우하향_검정_p값 = p_binom
 )
@@ -58196,8 +58155,7 @@ est <- lapply(specs, function(ctrls) {
     f <- as.formula(paste0("Y ~ D + ", paste(ctrls, collapse = "+")))
     m <- lm(f, data = data.frame(Y, D, X))
     co <- summary(m)$coef["D", ]
-    data.frame(
-        사양 = paste(ctrls, collapse = "+"),
+    data.frame(사양 = paste(ctrls, collapse = "+"),
         추정치 = co["Estimate"],
         표준오차 = co["Std. Error"]
     )
@@ -58389,8 +58347,7 @@ gridExtra::grid.arrange(p1, p2, p3, ncol = 3)
 ```
 
 ```r
-roles <- data.frame(
-  역할 = c("교란변수 (Confounder)", "매개체 (Mediator)", "충돌체 (Collider)"),
+roles <- data.frame(역할 = c("교란변수 (Confounder)", "매개체 (Mediator)", "충돌체 (Collider)"),
   구조 = c("X <- Z -> Y", "X -> Z -> Y", "X -> Z <- Y"),
   `기본 상태` = c("경로 열림", "경로 열림", "경로 차단됨"),
   `Z를 조건부화할 때의 효과` = c(
@@ -59990,8 +59947,7 @@ skim(tx)
 ## 도시-연도별 비즈니스 KPI
 city_year <- tx %>%
   group_by(city, year) %>%
-  summarise(
-    월수          = n(),
+  summarise(월수          = n(),
     총_판매수     = sum(sales, na.rm = TRUE),
     총_거래규모   = sum(volume, na.rm = TRUE),
     가격_중앙값   = median(median, na.rm = TRUE),
@@ -61115,8 +61071,7 @@ measure_resources <- function(expr, approach_name, data_size, cores) {
   time_elapsed <- as.numeric(difftime(end_time, start_time, units = "secs"))
   used_mem <- as.numeric(object.size(result)) / 1e6
   
-  data.frame(
-    방식 = approach_name,
+  data.frame(방식 = approach_name,
     데이터크기 = data_size,
     코어수 = cores,
     소요시간_초 = time_elapsed,
@@ -61581,8 +61536,7 @@ ggplot(data.frame(mu = grid, obj = obj_curve), aes(mu, obj)) +
 
 ```r
 knitr::kable(
-  data.frame(
-    모수 = "mu",
+  data.frame(모수 = "mu",
     `참값` = mu_true,
     `MSM 추정치` = round(mu_hat, 3),
     check.names = FALSE
@@ -61673,8 +61627,7 @@ est_sd   <- exp(fit$par[2])
 
 ```r
 knitr::kable(
-  data.frame(
-    모수 = c("확률계수 평균 (Mean)", "확률계수 표준편차 (SD)"),
+  data.frame(모수 = c("확률계수 평균 (Mean)", "확률계수 표준편차 (SD)"),
     `참값` = c(b_mean, b_sd),
     `MSL 추정치` = round(c(est_mean, est_sd), 3),
     check.names = FALSE
@@ -61784,8 +61737,7 @@ clog2 <- mlogit(depvar ~ ic + oc, data = H, reflevel = "hp") # 대안별 상수�
 ```
 
 ```r
-rep_tab <- data.frame(
-  계수 = c("설치비용 (ic)", "연간 운영비용 (oc)"),
+rep_tab <- data.frame(계수 = c("설치비용 (ic)", "연간 운영비용 (oc)"),
   추정치 = c(-0.00623, -0.00458),
   `표준오차` = c(0.00035, 0.00032),
   check.names = FALSE
@@ -61894,8 +61846,7 @@ first_stage <- lm(price ~ x + w, data = dcd_data)
 price_hat   <- fitted(first_stage)
 iv_fit      <- lm(y_logit ~ x + price_hat, data = dcd_data)
 
-logit_tab <- data.frame(
-  모수 = c("절편", "특성 (beta_x)", "가격 (-alpha)"),
+logit_tab <- data.frame(모수 = c("절편", "특성 (beta_x)", "가격 (-alpha)"),
   참값 = c(beta0, beta_x, -alpha),
   OLS = coef(ols_fit),
   `2SLS (IV)` = coef(iv_fit),
@@ -61944,8 +61895,7 @@ nl_df$price_hat   <- fitted(fs_price)
 nl_df$ln_s_jg_hat <- fitted(fs_lnsjg)
 nl_fit <- lm(y_nl ~ x + price_hat + ln_s_jg_hat, data = nl_df)
 
-nested_tab <- data.frame(
-  모수 = c("절편", "특성 (beta_x)", "가격 (-alpha)", "중첩 모수 (sigma)"),
+nested_tab <- data.frame(모수 = c("절편", "특성 (beta_x)", "가격 (-alpha)", "중첩 모수 (sigma)"),
   참값 = c(beta0, beta_x, -alpha, sigma_true),
   추정치 = round(coef(nl_fit), 3),
   row.names = NULL
@@ -62019,8 +61969,7 @@ delta_hat <- berry_contraction(sigp_hat, pb, mkt_b, nu, ln_S)
 PZ   <- Zb %*% solve(crossprod(Zb), t(Zb))
 bhat <- as.numeric(solve(t(Xb) %*% PZ %*% Xb, t(Xb) %*% PZ %*% delta_hat))
 
-blp_tab <- data.frame(
-  모수 = c("절편", "특성 (beta_x)", "가격 (-alpha)", "가격 확률계수 표준편차 (sigma_p)"),
+blp_tab <- data.frame(모수 = c("절편", "특성 (beta_x)", "가격 (-alpha)", "가격 확률계수 표준편차 (sigma_p)"),
   참값 = c(beta0_b, betax_b, -alpha_b, sigp_b),
   추정치 = round(c(bhat, sigp_hat), 3),
   row.names = NULL
@@ -62060,8 +62009,7 @@ Omega_single <- diag(Jt)
 markup <- as.numeric(-solve(Omega_single * dSdp) %*% s_t)
 mc_hat <- p_t - markup
 
-markup_tab <- data.frame(
-  상품 = paste0("상품 ", seq_len(Jt)),
+markup_tab <- data.frame(상품 = paste0("상품 ", seq_len(Jt)),
   가격 = round(p_t, 3),
   마크업 = round(markup, 3),
   추정한계비용 = round(mc_hat, 3),
@@ -62103,8 +62051,7 @@ betax_hat <- coef(iv_fit)["x"]
 p_pre  <- solve_prices(Omega_single, mc_hat, x_t, alpha_hat, beta0_hat, betax_hat, p_t)
 p_post <- solve_prices(Omega_merge,  mc_hat, x_t, alpha_hat, beta0_hat, betax_hat, p_pre)
 
-merger_tab <- data.frame(
-  상품 = paste0("상품 ", seq_len(Jt)),
+merger_tab <- data.frame(상품 = paste0("상품 ", seq_len(Jt)),
   합병전자격 = round(p_pre, 3),
   합병후가격 = round(p_post, 3),
   `가격변화율(%)` = round(100 * (p_post - p_pre) / p_pre, 2),
@@ -62338,8 +62285,7 @@ fit <- optim(par = log(c(0.02, 2.0)), fn = neg_loglik,
 theta1_hat <- exp(fit$par[1])
 R_hat      <- exp(fit$par[2])
 
-results <- data.frame(
-    모수 = c("운영비용 기울기 (theta_1)", "교체비용 (R)"),
+results <- data.frame(모수 = c("운영비용 기울기 (theta_1)", "교체비용 (R)"),
     참값 = c(theta1_true, R_true),
     추정치 = c(round(theta1_hat, 4), round(R_hat, 3))
 )
@@ -62468,8 +62414,7 @@ states <- c("독점 (Monopoly)", "복점 (Duopoly)", "빈 시장 (Empty)")
 P <- matrix(c(
   0.70, 0.20, 0.10,   # 독점에서: 유지, 진입 발생, 퇴출 발생
   0.25, 0.65, 0.10,   # 복점에서: 1개사 퇴출, 유지, 전원 퇴출
-  0.40, 0.05, 0.55    # 빈 시장에서: 1개사 진입, 2개사 진입, 공백 유지
-), nrow = 3, byrow = TRUE, dimnames = list(states, states))
+  0.40, 0.05, 0.55    # 빈 시장에서: 1개사 진입, 2개사 진입, 공백 유지), nrow = 3, byrow = TRUE, dimnames = list(states, states))
 
 set.seed(46)
 n_periods <- 20
@@ -62558,8 +62503,7 @@ ATE <- mean(gain)
 TT  <- mean(gain[D == 1])
 OLS <- coef(lm(Yobs ~ D + X))["D"]
 
-roy_tab <- data.frame(
-  모수 = c("단순 OLS (편향)", "평균 처치효과 (ATE)", "처치받은 집단 효과 (TT)"),
+roy_tab <- data.frame(모수 = c("단순 OLS (편향)", "평균 처치효과 (ATE)", "처치받은 집단 효과 (TT)"),
   추정치 = round(c(OLS, ATE, TT), 3)
 )
 knitr::kable(roy_tab, caption = "본질적 이질성(이득 선택) 하에서의 모수 비교: TT가 ATE보다 크며 단순 OLS는 심각하게 왜곡됨.")
@@ -62681,8 +62625,7 @@ em_gaussian <- function(y, K = 2, iter = 200, tol = 1e-8) {
 }
 
 fit <- em_gaussian(y, K = 2)
-em_tab <- data.frame(
-  유형 = c("유형 1", "유형 2"),
+em_tab <- data.frame(유형 = c("유형 1", "유형 2"),
   참점유율 = pi_true,
   추정점유율 = round(fit$pi, 3),
   참평균 = mu_true,
@@ -62712,8 +62655,7 @@ ml <- selection(lfp ~ educ + exper + I(exper^2) + age + kids + huswage,
                 log(wage) ~ educ + exper + I(exper^2), data = Mroz87, method = "ml")
 
 knitr::kable(
-  data.frame(
-    추정방법 = c("단순 OLS (취업자 표본)", "Heckman 2단계", "Heckman 완전최대우도(ML)"),
+  data.frame(추정방법 = c("단순 OLS (취업자 표본)", "Heckman 2단계", "Heckman 완전최대우도(ML)"),
     `교육 수익률` = round(c(coef(ols)[["educ"]], coef(two_step)[["educ"]], coef(ml)[["educ"]]), 4),
     `선택 상관계수(rho)` = c(NA, round(two_step$rho, 3), round(coef(ml)[["rho"]], 3)),
     check.names = FALSE
@@ -62805,8 +62747,7 @@ ols <- lm(d$Y ~ d$fX1 + d$fX2 + d$sX)
 ```
 
 ```r
-rep_results <- data.frame(
-    투입요소 = c("노동 (fX1)", "원자재 (fX2)", "자본 (sX)", "규모수익 (합계)"),
+rep_results <- data.frame(투입요소 = c("노동 (fX1)", "원자재 (fX2)", "자본 (sX)", "규모수익 (합계)"),
     `단순 OLS` = c(0.458, 0.365, 0.321, 1.144),
     `Olley-Pakes (OP)` = c(0.198, 0.169, 0.117, 0.484),
     `Levinsohn-Petrin (LP)` = c(0.198, 0.169, 0.117, 0.484),
@@ -62890,8 +62831,7 @@ proxy_coef <- c(labor = unname(beta_l_hat), k = beta_k_hat)
 ```
 
 ```r
-results <- data.frame(
-    모수 = c("노동 탄력성 (beta_l)", "자본 탄력성 (beta_k)"),
+results <- data.frame(모수 = c("노동 탄력성 (beta_l)", "자본 탄력성 (beta_k)"),
     참값 = c(beta_l, beta_k),
     `단순 OLS` = round(unname(ols_coef), 3),
     `고정효과 (FE)` = round(unname(fe_coef), 3),
@@ -63059,8 +62999,7 @@ gamma    <- sigma_u^2 / (sigma_u^2 + sigma_v^2)
 ```
 
 ```r
-coef_tbl <- data.frame(
-    모수 = c("절편 (b0)", "자본 계수 (b1)", "노동 계수 (b2)", "sigma_v", "sigma_u", "gamma"),
+coef_tbl <- data.frame(모수 = c("절편 (b0)", "자본 계수 (b1)", "노동 계수 (b2)", "sigma_v", "sigma_u", "gamma"),
     추정치  = round(c(fit$par[1:3], sigma_v, sigma_u, gamma), 3),
     참값     = round(c(b0_true, b1_true, b2_true, sigma_v_true, sigma_u_true,
                         sigma_u_true^2 / (sigma_u_true^2 + sigma_v_true^2)), 3)
@@ -63112,8 +63051,7 @@ eff <- efficiencies(fm)
 ```
 
 ```r
-rep_tbl <- data.frame(
-    변수 = c("경작 면적 log(AREA)", "노동 투입 log(LABOR)", "비료 투입 log(NPK)",
+rep_tbl <- data.frame(변수 = c("경작 면적 log(AREA)", "노동 투입 log(LABOR)", "비료 투입 log(NPK)",
              "sigma_u^2 (비효율성 분산)", "sigma_v^2 (잡음 분산)", "gamma (비효율성 비중)", "lambda"),
     추정계수 = c(0.356, 0.333, 0.271, 0.211, 0.027, 0.885, 2.78),
     `표준오차` = c(0.060, 0.063, 0.035, NA, NA, NA, NA),
@@ -63153,8 +63091,7 @@ dea_eff <- function(o, X, Y, vrs = FALSE) {
     sol$solution[1]
 }
 
-dmu <- data.frame(
-    단위 = LETTERS[1:6],
+dmu <- data.frame(단위 = LETTERS[1:6],
     자본 = c(2, 3, 3, 4, 5, 6),
     노동 = c(2, 2, 4, 3, 5, 4),
     산출 = c(1, 3, 4, 4, 5, 6)
@@ -63291,8 +63228,7 @@ delta <- x - alpha * p_eq + xi
 s_eq  <- logit_shares(delta)
 markup_d <- 1 / (alpha * (1 - s_eq))
 
-demand_tab <- data.frame(
-  제품 = seq_len(J),
+demand_tab <- data.frame(제품 = seq_len(J),
   균형가격 = round(p_eq, 3),
   점유율 = round(s_eq, 3),
   마크업 = round(markup_d, 3),
@@ -63337,8 +63273,7 @@ efficiency <- 0.05
 upp_1 <- D12 * margins[2] - efficiency * mc[1]
 upp_2 <- D21 * margins[1] - efficiency * mc[2]
 
-upp_tab <- data.frame(
-  제품 = c("제품 1", "제품 2"),
+upp_tab <- data.frame(제품 = c("제품 1", "제품 2"),
   상대제품_전이율 = round(c(D12, D21), 3),
   상대제품_마진 = round(c(margins[2], margins[1]), 3),
   총_UPP = round(c(D12 * margins[2], D21 * margins[1]), 3),
@@ -63370,8 +63305,7 @@ Omega_post[1, 2] <- Omega_post[2, 1] <- 1  # 1번과 2번 제품의 공동 소�
 p_pre  <- eq_prices(Omega_pre)
 p_post <- eq_prices(Omega_post, p_start = p_pre)
 
-merger_tab <- data.frame(
-  제품 = seq_len(J),
+merger_tab <- data.frame(제품 = seq_len(J),
   합병전_가격 = round(p_pre, 3),
   합병후_가격 = round(p_post, 3),
   가격변화 = round(p_post - p_pre, 3),
@@ -63458,8 +63392,7 @@ el <- aidsElas(est$coef,
 ```
 
 ```r
-coef_tab <- data.frame(
-  품목 = paste0("식료품군 ", 1:4),
+coef_tab <- data.frame(품목 = paste0("식료품군 ", 1:4),
 ## 절편_alpha = est$coef$alpha,
   지출계수_beta  = est$coef$beta,
   est$coef$gamma
@@ -63472,8 +63405,7 @@ knitr::kable(coef_tab, row.names = FALSE, digits = 3, caption = "미국 4대 식
 exp_elas   <- el[[grep("^exp", names(el), value = TRUE)[1]]]
 marsh_elas <- el[[grep("marsh", names(el), value = TRUE)[1]]]
 
-elas_tab <- data.frame(
-  품목 = paste0("식료품군 ", 1:4),
+elas_tab <- data.frame(품목 = paste0("식료품군 ", 1:4),
   지출탄력성 = as.numeric(exp_elas),
   자체마샬탄력성 = diag(as.matrix(marsh_elas))
 )
@@ -63544,8 +63476,7 @@ E_H <- E_M + outer(e_exp, w_bar)
 ```
 
 ```r
-elast_tab <- data.frame(
-  상품 = paste0("상품 ", 1:n_goods),
+elast_tab <- data.frame(상품 = paste0("상품 ", 1:n_goods),
   자체마샬탄력성 = diag(E_M),
   자체힉스탄력성 = diag(E_H),
   지출탄력성 = e_exp,
@@ -63652,8 +63583,7 @@ v_true_trim <- v_true[keep]
 
 ```r
 probs <- c(0.10, 0.25, 0.50, 0.75, 0.90)
-auc_tab <- data.frame(
-  분위수 = probs,
+auc_tab <- data.frame(분위수 = probs,
   참_가치평가 = round(quantile(v_true_trim, probs), 3),
   복원된_가치평가_GPV = round(quantile(v_hat_trim, probs), 3)
 )
@@ -63788,8 +63718,7 @@ se_ml <- sqrt(mean(psi^2) / Jhat^2 / n)
 ```
 
 ```r
-results <- data.frame(
-    추정방법 = c("참값 (True)", "단순 선형 1단계", "머신러닝 1단계 (랜덤포레스트 + 교차적합)"),
+results <- data.frame(추정방법 = c("참값 (True)", "단순 선형 1단계", "머신러닝 1단계 (랜덤포레스트 + 교차적합)"),
     추정치  = c(theta_true, theta_naive, theta_ml),
     표준오차 = c(NA, NA, se_ml)
 )
@@ -63861,8 +63790,7 @@ clog2 <- mlogit(choice ~ disp + feat + price, data = Cr, reflevel = "private")
 ```
 
 ```r
-coef_tab <- data.frame(
-  변수 = c("매장 진열 (Display)", "전단지 광고 (Feature)", "가격 (Price)"),
+coef_tab <- data.frame(변수 = c("매장 진열 (Display)", "전단지 광고 (Feature)", "가격 (Price)"),
   추정계수 = c(0.726, 0.597, -0.00955),
   표준오차 = c(0.053, 0.084, 0.00088)
 )
@@ -63870,8 +63798,7 @@ knitr::kable(coef_tab, row.names = FALSE, digits = 5, caption = "브랜드 고�
 ```
 
 ```r
-int_tab <- data.frame(
-  모수 = c("Nabisco 브랜드 절편", "Sunshine 브랜드 절편", "Keebler 브랜드 절편", "가격 계수 (통제 후)"),
+int_tab <- data.frame(모수 = c("Nabisco 브랜드 절편", "Sunshine 브랜드 절편", "Keebler 브랜드 절편", "가격 계수 (통제 후)"),
   추정치 = c(1.793, -0.662, -0.169, -0.0312)
 )
 knitr::kable(int_tab, row.names = FALSE, digits = 4, caption = "브랜드 고유 절편 포함 시 추정치 (PB 대비 Nabisco의 브랜드 자산 확인 및 가격 민감도 3배 이상 증가).")
@@ -63933,8 +63860,7 @@ logit_fit <- ivreg(iv_formula, data = cereal)
 
 alpha <- -coef(logit_fit)[["price"]]
 fe <- coef(logit_fit)[grep("product_id", names(coef(logit_fit)))]
-brand_equity <- data.frame(
-  브랜드 = sub("factor\\(product_id\\)", "", names(fe)),
+brand_equity <- data.frame(브랜드 = sub("factor\\(product_id\\)", "", names(fe)),
   브랜드자산_달러 = as.numeric(fe) / alpha
 )
 brand_equity <- rbind(brand_equity, data.frame(브랜드 = "cereal_1", 브랜드자산_달러 = 0))
@@ -64015,8 +63941,7 @@ res <- gmm(z ~ zm, x = zm)
 ```r
 sm <- summary(res)$coefficients
 stocks <- c("WMK", "UIS", "ORB", "MAT", "ABAX")
-capm_tab <- data.frame(
-    종목   = stocks,
+capm_tab <- data.frame(종목   = stocks,
     젠센알파 = round(sm[paste0(stocks, "_(Intercept)"), "Estimate"], 4),
     알파_p값 = round(sm[paste0(stocks, "_(Intercept)"), "Pr(>|t|)"], 3),
 ## 시장베타 = round(sm[paste0(stocks, "_zm"), "Estimate"], 3),
@@ -64033,8 +63958,7 @@ knitr::kable(
 library(ggplot2)
 
 beta_hat <- summary(res)$coefficients[paste0(c("WMK", "UIS", "ORB", "MAT", "ABAX"), "_zm"), "Estimate"]
-beta_df <- data.frame(
-    종목 = factor(c("WMK", "UIS", "ORB", "MAT", "ABAX"), levels = c("WMK", "MAT", "ABAX", "UIS", "ORB")),
+beta_df <- data.frame(종목 = factor(c("WMK", "UIS", "ORB", "MAT", "ABAX"), levels = c("WMK", "MAT", "ABAX", "UIS", "ORB")),
     베타  = as.numeric(beta_hat)
 )
 ggplot(beta_df, aes(x = 종목, y = 베타)) +

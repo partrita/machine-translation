@@ -1845,8 +1845,7 @@ set.seed(113)
 data_observed_exch <- data |>
   mutate(
     prefer_chocolate = y_chocolate > y_vanilla,
-    exposure = case_when(
-초콜릿을 더 좋아하는 사람들은 80%의 확률로 그것을 선택했습니다
+    exposure = case_when(초콜릿을 더 좋아하는 사람들은 80%의 확률로 그것을 선택했습니다
       prefer_chocolate ~ if_else(
         rbinom(n(), 1, 0.8) == 1,
         "chocolate",
@@ -2808,8 +2807,7 @@ partners <- tibble(
 )
 partners_observed <- data |>
   left_join(partners, by = "partner_id") |>
-  mutate(
-모든 파트너십은 동일한 노출을 가집니다
+  mutate(모든 파트너십은 동일한 노출을 가집니다
     exposure_partner = exposure,
     observed_outcome = case_when(
       exposure == "chocolate" & exposure_partner == "chocolate" ~
@@ -2959,9 +2957,7 @@ partners_observed |>
 | 관심 있는 인과적 대비 | 어떤 인과 추정 대상이 추정될 것인가? | 평균 처치 효과 (ATE). | 목표 시험과 동일. |
 | 분석 계획 | 어떤 통계적 절차가 적용될 것인가? | ATE는 기준점 행복도, 연령, 소득, 교육 수준 등에 대해 가중치를 둔 역확률 가중치 부여를 사용하여 계산 된다. | ATE는 교란 요인 및 추가적인 예후 변수들에 대해 가중치를 둔 역확률 가중치 부여를 사용하여 계산 된다. |
 
-: 행복도에 대한 아이스크림 맛의 효과를 알아보는 목표 시험 프로토콜 및 이를 모방하는 관찰 연구 프로토콜 
-
-표 5 의 프로토콜은 다양한 방식으로 인과적 가정을 충족하도록 도와준다.
+: 행복도에 대한 아이스크림 맛의 효과를 알아보는 목표 시험 프로토콜 및 이를 모방하는 관찰 연구 프로토콜 표 5 의 프로토콜은 다양한 방식으로 인과적 가정을 충족하도록 도와준다.
 예를 들어, 알레르기나 민감성이 있는 사람들을 제외하면 긍정성이 유지될 가능성이 더 높다.
 노출이 잘 정의되어 있으면 일관성이 유지될 가능성이 더 높다.
 만약 간섭이 문제라고 생각된다면, 무작위 배정 절차를 클러스터 설계로 바꾸거나 서로 간섭할 것으로 생각되는 사람들을 제외(예: 그룹당 한 명만 포함)할 수도 있다.
@@ -3406,8 +3402,7 @@ DAG 객체를 생성하기 위해 우리는 `dagify` 함수를 사용한다. `da
 이는 R의 대부분의 회귀 모델에서 지정하는 공식 유형과 매우 유사하다.
 
 ```r
-dagify(
-  결과1 ~ 원인1 + 원인2 + 원인3,
+dagify(결과1 ~ 원인1 + 원인2 + 원인3,
   결과2 ~ 원인1 + 원인4,
   ...
 )
@@ -4950,7 +4945,7 @@ DAG가 불완전하거나 불확실할 때 특히 유용한 휴리스틱(heurist
 
 이 DAG를 고려해 봅시다. 이는 `covariate`가 기준점과 추적 관찰 시점 모두에서 측정된 콜라이더 DAG의 시간 순서 버전이다.
 원래의 DAG는 사실 두 번째 측정을 나타내는데, 여기서 `covariate`는 결과와 노출 모두의 후손이다.
-하지만 연구 시작 시점에 측정된 동일한 `covariate`를 통제한다면 , 그것은 아직 일어나지 않았기 때문에 추적 관찰 시점의 결과의 후손이 될 수 없다.
+하지만 연구 시작 시점에 측정된 동일한 `covariate`를 통제한다면, 그것은 아직 일어나지 않았기 때문에 추적 관찰 시점의 결과의 후손이 될 수 없다.
 따라서 `covariate`의 인과 구조에 대한 배경 지식이 부족할 때, 편향을 피하기 위한 방어적 조치로 시간 순서를 사용할 수 있다.
 오직 결과보다 먼저 일어난 변수들만 통제하라.
 
@@ -6895,8 +6890,7 @@ dag_plot +
 아래는 로지스틱 회귀를 사용하여 성향 점수 모델을 적합하기 위해 `glm`을 사용하는 가상 코드이다. 첫 번째 인자는 모델로, 왼쪽에는 노출이 있고 오른쪽에는 교란 요인이 있다. `data` 인자는 데이터 프레임을 받고 `family = binomial` 인자는 모델이 로지스틱 회귀를 사용하여 적합되어야 함을 나타냅니다. 이와 같은 모델을 적합해 본 적이 있을 텐데, 중요한 세부 사항은 우리가 (결과와 관련된 무엇이 아닌!) 노출 확률을 예측하고 있다는 점과 예측 변수들이 DAG로부터 결정된 교란 요인이라는 점이다. 무작위 시험에서의 인과 방법론장에서 보았듯이 노출과는 관련이 없지만 결과의 예측 변수인 요인이 있다면, 정밀도를 위해 이들도 포함하는 것이 좋다.
 
 ```r
-glm(
-처치 확률을 예측합니다
+glm(처치 확률을 예측합니다
   exposure ~ confounder_1 + confounder_2,
   data = df,
 로지스틱 회귀를 사용합니다
@@ -7527,8 +7521,7 @@ smds <- tidy_smd(
   df,
   .vars = c(confounder_1, confounder_2, ...),
   .group = exposure,
-  .wts = wts # 가중치는 선택 사항입니다
-)
+  .wts = wts # 가중치는 선택 사항입니다)
 ```
 
 성향 점수 사용하기 와 동일한 데이터를 사용한 예시를 살펴본다.
@@ -7940,8 +7933,7 @@ $$
 
 ```r
 set.seed(928)
-ab <- tibble(
-노출 x를 이항 분포로부터 생성합니다.
+ab <- tibble(노출 x를 이항 분포로부터 생성합니다.
 노출 A일 확률은 0.5입니다.
   x = rbinom(100, 1, 0.5),
 "진정한" 평균 처치 효과를 1로 생성합니다.
@@ -9966,8 +9958,7 @@ seven_dwarfs_9 <- seven_dwarfs_train_2018 |>
 # 티켓 시즌을 명시적으로 factor로 지정
     park_ticket_season = factor(
       park_ticket_season,
-      levels = c("value", "regular", "peak")  # value를 기준 범주로
-    )
+      levels = c("value", "regular", "peak")  # value를 기준 범주로)
   )
 
 cat("티켓 시즌 분포:\n")
@@ -10711,9 +10702,7 @@ tidy(fit_interaction, conf.int = TRUE)
 결과에서 `park_extra_magic_morning:park_ticket_seasonvalue` 같은 항들이 상호작용 추정치이다.
 이 계수들은 각 티켓 시즌의 엑스트라 매직 아워 효과가 기준 시즌(peak)과 얼마나 다른지 보여준다.
 
-상호작용의 가산적($\times$ 절대적) vs. 승법적($\times$ 상대적) 척도
-
-상호작용은 **가산적(additive) 척도**와 **승법적(multiplicative) 척도** 모두에서 정의할 수 있으며 두 척도의 상호작용이 항상 일치하지는 않는다.
+상호작용의 가산적($\times$ 절대적) vs. 승법적($\times$ 상대적) 척도상호작용은 **가산적(additive) 척도**와 **승법적(multiplicative) 척도** 모두에서 정의할 수 있으며 두 척도의 상호작용이 항상 일치하지는 않는다.
 
 - **가산적 상호작용(additive interaction)**: 두 요인이 결합했을 때의 효과가 각 효과의 합보다 크거나 작은 경우
 - **승법적 상호작용(multiplicative interaction)**: 로지스틱 회귀 등 곱셈 척도에서 두 요인의 효과를 곱한 것보다 효과가 크거나 작은 경우
@@ -11695,8 +11684,7 @@ effect_mi_all |>
     u_bar = mean(std.err^2),         # 대치 내 평균 분산
     b = var(estimate),               # 대치 간 분산
     t_var = u_bar + (1 + 1/n()) * b, # 총 분산
-    se_mi = sqrt(t_var)              # 통합 표준 오차
-  ) |>
+    se_mi = sqrt(t_var)              # 통합 표준 오차) |>
   select(effect_mi, se_mi)
 ```
 
@@ -12059,8 +12047,7 @@ ggplot(tibble(coefs = coefs, x = 1:63), aes(x = x, y = coefs)) +
 
 ```r
 seven_dwarfs_sim <- seven_dwarfs_train_2018 |>
-  mutate(
-합리적인 유니버설 대기 시간을 시뮬레이션하기 위해
+  mutate(합리적인 유니버설 대기 시간을 시뮬레이션하기 위해
 각 변수를 스케일링하고 약간의 무작위 노이즈를 추가합니다
     wait_time_universal =
       park_temperature_high / 150 +
@@ -13291,8 +13278,7 @@ survival_sim <- tibble(
   treatment = rbinom(n, 1, 0.5),
 # 공변량 (교란 요인)
   age_group = sample(c("young", "middle", "old"), n, replace = TRUE),
-  severity = rnorm(n, 5, 1.5),  # 질병 중증도
-) |>
+  severity = rnorm(n, 5, 1.5),  # 질병 중증도) |>
   mutate(
 # 처치가 사건 발생 위험을 감소시킨다고 가정
     baseline_hazard = 0.05 * exp(0.3 * (severity - 5)),
@@ -13441,8 +13427,7 @@ survival_at_time <- survival_curves |>
   pivot_wider(names_from = treatment_label, values_from = survival) |>
   mutate(
     risk_difference = 처치군 - 대조군,
-    risk_ratio = 처치군 / 대조군
-  )
+    risk_ratio = 처치군 / 대조군)
 
 cat("시점별 생존율 비교:\n")
 print(survival_at_time)
@@ -13764,8 +13749,7 @@ summary(tmle_fit)
 library(ggplot2)
 
 ## 각 추정량의 특성 비교를 위한 시각화
-methods_comparison <- tibble(
-  방법 = c("G-공식\n(결과 모델만)", "IPTW\n(성향 점수만)", "AIPW\n(이중 로버스트)", "TMLE\n(이중 로버스트)"),
+methods_comparison <- tibble(방법 = c("G-공식\n(결과 모델만)", "IPTW\n(성향 점수만)", "AIPW\n(이중 로버스트)", "TMLE\n(이중 로버스트)"),
   이중_로버스트 = c("아니요", "아니요", "예", "예"),
   효율성 = c("중간", "낮음", "높음", "가장 높음"),
   ATE = c(gcomp_estimate, iptw_estimate, aipw_ate, tmle_ate),
@@ -14593,8 +14577,7 @@ staggered_data <- expand.grid(
     treat_cohort = case_when(
       unit <= 10 ~ 3,   # 시점 3에 처치
       unit <= 20 ~ 5,   # 시점 5에 처치
-      TRUE ~ Inf         # 처치 없음
-    ),
+      TRUE ~ Inf         # 처치 없음),
     treatment = as.integer(time >= treat_cohort),
     unit_fe = rep(rnorm(30, 0, 1), each = 8),
     time_trend = time * 0.3,
@@ -14893,8 +14876,7 @@ Hill(1965)의 **인과성 기준(Hill's criteria)**은 역학에서 인과성을
 
 library(gt)
 
-tibble(
-  기준 = c(
+tibble(기준 = c(
     "강도 (Strength)",
     "일관성 (Consistency)",
     "특이성 (Specificity)",
@@ -14919,8 +14901,7 @@ tibble(
 ) |>
   gt() |>
   tab_header(title = "Hill의 인과성 기준") |>
-  cols_label(
-    기준 = "기준",
+  cols_label(기준 = "기준",
     설명 = "설명"
   )
 ```
@@ -15127,8 +15108,7 @@ ggplot(meta_results, aes(y = study, x = estimate, color = type)) +
 
 ```r
 
-evidence_types <- tibble(
-  유형 = c("무작위 대조 실험\n(RCT)", "자연 실험\n(IV/RDD/DiD)", "관찰 연구\n(관측 데이터)", "메커니즘 연구\n(동물/세포)"),
+evidence_types <- tibble(유형 = c("무작위 대조 실험\n(RCT)", "자연 실험\n(IV/RDD/DiD)", "관찰 연구\n(관측 데이터)", "메커니즘 연구\n(동물/세포)"),
   내적_타당성 = c(9, 7, 5, 3),
   외적_타당성 = c(5, 6, 8, 2),
   실용성 = c(4, 6, 9, 7)
@@ -15538,7 +15518,7 @@ coverage <- between(
 그 이유는 원래의 모집단과 그것이 샘플링되는 방식과 관련이 있다.
 각 샘플은 서로 독립적이며 이는 한 개인이 하나 이상의 샘플에 포함될 수 있음을 의미한다.
 만약 이전 샘플에 포함된 개인을 제외하도록 샘플링을 제한한다면, 여러분의 샘플링 계획은 더 이상 독립적이지 않게 될 것이다; 각 샘플이 이전 샘플들에 의존하게 되기 때문이다.
-재표본 추출에서 각 관측치를 독립적으로 허용하는 것은, 마치 역확률 가중치 부여에서 샘플들의 가중치를 높이는 것과 비슷하게( 성향 점수 사용하기 참조), 해당 관측치가 원래 모집단에서 자신과 유사한 다른 관측치들을 대리할 수 있게 해준다.
+재표본 추출에서 각 관측치를 독립적으로 허용하는 것은, 마치 역확률 가중치 부여에서 샘플들의 가중치를 높이는 것과 비슷하게(성향 점수 사용하기 참조), 해당 관측치가 원래 모집단에서 자신과 유사한 다른 관측치들을 대리할 수 있게 해준다.
 
 부트스트랩 재표본은 몇 번이나 해야 할까?
 

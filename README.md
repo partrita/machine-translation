@@ -4,9 +4,7 @@
 [![License](https://img.shields.io/github/license/partrita/machine-translation.svg)](https://github.com/partrita/machine-translation/blob/main/LICENSE)
 [![Live demo](https://img.shields.io/badge/live%20demo-visit-2ea44f)](https://partrita.github.io/machine-translation/)
 
-이 저장소는 문서를 번역하고 정리하여 [mdBook](https://rust-lang.github.io/mdBook/) 기반의 전자책(Web Book) 형태로 빌드 및 호스팅하기 위한 프로젝트입니다. 2026년 12월 Quarto에서 mdBook으로 마이그레이션했습니다.
-
----
+이 저장소는 문서를 번역하고 정리하여 [mdBook](https://rust-lang.github.io/mdBook/) 기반의 전자책(Web Book) 형태로 빌드 및 호스팅하기 위한 프로젝트입니다.
 
 ## mdBook 작동 방식
 
@@ -15,9 +13,6 @@
 3. **콘텐츠 (`mybook/**/*.md`)**: 장별로 하나의 큰 마크다운 파일을 작성합니다. 이미지와 데이터는 기존 경로를 그대로 사용합니다.
 4. **렌더링 & 배포**: `mdbook build`로 `book/`에 정적 사이트를 만들고, GitHub Actions가 이를 `gh-pages`에 게시합니다.
 
-> 참고: 원문의 Quarto 전용 문법은 단순한 마크다운으로 변환했습니다. callout은 굵은 라벨 인용문으로, 상호 참조는 "그림 N"/"표 N"/섹션 제목 텍스트로, 탭셋은 일반 소제목으로 바뀌었습니다. 수식(MathJax), 각주, 원시 HTML은 그대로 유지됩니다.
-
----
 
 ## 프로젝트 구조
 
@@ -33,7 +28,6 @@
 └── README.md
 ```
 
----
 
 ## 사용법
 
@@ -59,7 +53,6 @@ time mdbook build
 2. `mybook/SUMMARY.md`에 해당 챕터 링크를 추가합니다.
 3. `mdbook build`로 빌드가 통과하는지 확인합니다.
 
----
 
 ## 자동 배포
 
