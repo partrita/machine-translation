@@ -198,12 +198,6 @@ description = "우리는 우리 종을 호모 사피엔스, 즉 '현명한 인�
 src = "mybook/nexus-harari"
 
 [[bookshelf.book]]
-id = "accelerando"
-title = "컴퓨팅 시스템의 구성 요소"
-description = "21세기의 교양인이라면 BANG, 즉 비트(Bits), 원자(Atoms), 뉴런(Neurons), 유전자(Genes)의 핵심 원리를 두루 익혀야 한다는 말이 널리 회자된다."
-src = "mybook/accelerando"
-
-[[bookshelf.book]]
 id = "data-analysis"
 title = "데이터 분석 가이드"
 description = "이 책은 복잡한 데이터 분석 과정을 명쾌하고 알기 쉽게 풀어내어 누구나 쉽게 접근할 수 있도록 돕고자 기획되었다."
@@ -1029,7 +1023,7 @@ books = ["philosophy-of-software-design", "domain-driven-design"]
 
 [[bookshelf.category]]
 title = "인공지능과 머신러닝"
-books = ["why-machines-learn", "ai-in-action", "building-ai-products", "genai-fastapi", "llm-privacy-security", "nexus-harari", "accelerando"]
+books = ["why-machines-learn", "ai-in-action", "building-ai-products", "genai-fastapi", "llm-privacy-security", "nexus-harari"]
 
 [[bookshelf.category]]
 title = "데이터 과학과 데이터 엔지니어링"
