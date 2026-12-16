@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-e8b277c8.js";
+            window.path_to_searchindex_js = "searchindex-436ff529.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b0eb0da8.js"></script>
@@ -633,8 +633,7 @@ tx = optax.adam(1.0)
 state = train_state.TrainState.create(
     apply_fn=model.apply, # 모델의 순전파(forward pass) 함수
     params=variables["params"], # 초기화된 모델 파라미터
-    tx=tx # 옵티마이저
-)
+    tx=tx # 옵티마이저)
 </code></pre>
 <p><code>TrainState</code> 객체는 Flax에서의 훈련을 더 깔끔하고 관리하기 쉽게 만들기 위해 설계되었다. 모델 업데이트에 필요한 모든 것을 보유한다.</p>
 <ul>
@@ -2425,7 +2424,7 @@ sns.barplot( x="description",  y = "value",  hue = "variable",  data = best_perf
 <li>염기에서 큰 음의 그래디언트는 해당 염기를 변경하면 결합 확률이 크게 낮아질 수 있음을 시사하며 아마도 TF가 적절히 들어맞는 데 필요한 모티프를 파괴할 것이다.</li>
 <li>큰 양의 그래디언트는 해당 염기를 변경하면 결합 확률이 크게 높아질 수 있음을 시사하며 기존 모티프를 강화하거나 새로운 모티프를 생성하여 DNA와 TF 사이의 물리적 결합 친화력을 향상시킬 수 있다.</li>
 </ul>
-<p>입력이 연속적인 스칼라 값이 아니라 원-핫 인코딩된 DNA 서열일 때 “입력에 작은 변화를 준다“는 것은 무엇을 의미할까? 각 DNA 서열과 각 염기(A, T, C, G)는 일반적으로 이진 벡터(예: A의 경우 )로 표현된다. 그러나 그래디언트 계산 중에는 이러한 벡터를 마치 연속적으로 변할 수 있는 것처럼 취급하여 [0., 0., 0, 0]과 같은 소수 값을 허용한다. 이러한 소수 염기는 생물학적으로 의미가 없지만 이 수학적 추상화 덕분에 그래디언트를 계산하고 어떤 위치가 예측에 영향력이 있는지에 대한 통찰을 얻을 수 있다.</p>
+<p>입력이 연속적인 스칼라 값이 아니라 원-핫 인코딩된 DNA 서열일 때 “입력에 작은 변화를 준다“는 것은 무엇을 의미할까? 각 DNA 서열과 각 염기(A, T, C, G)는 일반적으로 이진 벡터(예: A의 경우)로 표현된다. 그러나 그래디언트 계산 중에는 이러한 벡터를 마치 연속적으로 변할 수 있는 것처럼 취급하여 [0., 0., 0, 0]과 같은 소수 값을 허용한다. 이러한 소수 염기는 생물학적으로 의미가 없지만 이 수학적 추상화 덕분에 그래디언트를 계산하고 어떤 위치가 예측에 영향력이 있는지에 대한 통찰을 얻을 수 있다.</p>
 <p>입력 그래디언트를 인 실리코 포화 돌연변이 생성에 대한 더 빠르지만 더 근사적인 대안으로 생각할 수 있다. 입력 그래디언트는 중요한 영역에 대한 일반적인 아이디어를 제공하는 반면, 포화 돌연변이 생성은 가능한 모든 돌연변이의 효과를 직접 테스트하지만 계산 비용이 많이 드ㄴ다.</p>
 <p>이것으로 생물학 및 머신러닝 입문을 마친다. 이제 데이터를 탐구하고 모델링하여 DNA 서열에서의 전사 인자 결합을 예측해 본다.</p>
 <h2 id="단순한-프로토타입-구축하기"><a class="header" href="#단순한-프로토타입-구축하기">단순한 프로토타입 구축하기</a></h2>
@@ -8000,8 +7999,7 @@ plot_stacked_histograms(
 <pre><code class="language-python">dataset_splits = DatasetBuilder(data_path=assets("localization/datasets")).build(
     rng=rng_dataset,
     splits={"train": 0.80, "valid": 0.10, "test": 0.10},
-    n_proteins=500 # 더 많은 단백질 수
-)
+    n_proteins=500 # 더 많은 단백질 수)
 model = LocalizationModel(
     num_classes=count_unique_proteins(dataset_splits),
     embedding_dim=64,

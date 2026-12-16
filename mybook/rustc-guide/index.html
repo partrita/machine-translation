@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ec96c5ff.js";
+            window.path_to_searchindex_js = "searchindex-237b909b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-481eee3d.js"></script>
@@ -398,8 +398,7 @@ cd rust
 <p>다음과 같이 대체할 수 있다:</p>
 <pre><code class="language-bash">./x.py check
 </code></pre>
-<p><code>x.py</code> 실행 방법</p>
-<p>대부분의 Unix 시스템에서는 다음과 같은 형식으로 <code>x.py</code> 명령을 직접 실행할 수 있다:</p>
+<p><code>x.py</code> 실행 방법대부분의 Unix 시스템에서는 다음과 같은 형식으로 <code>x.py</code> 명령을 직접 실행할 수 있다:</p>
 <pre><code class="language-sh">./x &lt;subcommand&gt; [flags]
 </code></pre>
 <p>본 문서와 예제에서는 여러분이 이 방식으로 <code>x.py</code>를 실행하고 있다고 가정한다.
@@ -19267,7 +19266,7 @@ unsafe {
 데이터플로우 분석의 도메인은 올바르게 동작하는 <code>join</code> 연산자를 가진 [격자(lattice)](엄밀히 말해 join-반격자(join-semilattice))이어야 한다.
 자세한 내용은 <a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_dataflow/lattice/index.html"><code>lattice</code></a> 모듈 문서 및 <a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_dataflow/lattice/trait.JoinSemiLattice.html"><code>JoinSemiLattice</code></a> 트레이트를 참조하라.</p>
 <h4 id="전이-함수-및-이펙트"><a class="header" href="#전이-함수-및-이펙트">전이 함수 및 이펙트</a></h4>
-<p><code>rustc</code>의 데이터플로우 프레임워크는 기본 블록 내부의 각 문장( 및 종결자(terminator))이 자신만의 전이 함수를 정의할 수 있도록 허용한다.
+<p><code>rustc</code>의 데이터플로우 프레임워크는 기본 블록 내부의 각 문장(및 종결자(terminator))이 자신만의 전이 함수를 정의할 수 있도록 허용한다.
 간결성을 위해 이러한 개별 전이 함수는 “이펙트(effects)“로 알려져 있다.
 각 이펙트는 데이터플로우 순서대로 연속적으로 적용되며 함께 전체 기본 블록에 대한 전이 함수를 정의한다.
 또한 일부 종결자의 특정 나가는 엣지(outgoing edge)에 대한 이펙트를 정의하는 것도 가능하다 (예: <code>Call</code> 종결자의 <code>success</code> 엣지에 대한 <a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_dataflow/trait.Analysis.html#tymethod.apply_call_return_effect"><code>apply_call_return_effect</code></a>).

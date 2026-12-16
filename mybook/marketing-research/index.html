@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-bcb95a59.js";
+            window.path_to_searchindex_js = "searchindex-f966c081.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-934b3867.js"></script>
@@ -1891,8 +1891,7 @@ naive &lt;- lm(perf ~ mo_obs, data = firms)
 ## (2) 역량을 통제한 조절 회귀분석: 참 구조를 회복함
 moderated &lt;- lm(perf ~ mo_obs * intensity + quality, data = firms)
 
-round(rbind(
-  단순회귀   = c(coef(naive)["mo_obs"], NA, NA),
+round(rbind(단순회귀   = c(coef(naive)["mo_obs"], NA, NA),
 ## 조절회귀   = coef(moderated)[c("mo_obs", "intensity", "mo_obs:intensity")]
 ), 3)
 </code></pre>
@@ -2810,8 +2809,7 @@ post &lt;- geo_base + period_shock +
 
 did &lt;- data.frame(
   geo = 1:n_geo, treated = treated,
-  delta = post - pre                               # 지역 내 사전-사후 변화량
-)
+  delta = post - pre                               # 지역 내 사전-사후 변화량)
 
 ## 이중차분법 (DiD): 처치군 변화량 - 통제군 변화량
 est_lift_pct &lt;- (mean(did$delta[did$treated]) -
@@ -2926,8 +2924,7 @@ b_ratio_hat &lt;- exp(-b[["log(r_p)"]] / b[["log(price)"]])
 D_t       &lt;- sum(downloads)
 b_p_hat   &lt;- D_t / sum(r_p^(-a_p_hat))
 
-data.frame(
-  모수      = c("a_p", "a_g", "b_g/b_p", "b_p"),
+data.frame(모수      = c("a_p", "a_g", "b_g/b_p", "b_p"),
   참값      = c(a_p_true, a_g_true, b_g_true / b_p_true, b_p_true),
   추정치    = c(a_p_hat, a_g_hat, b_ratio_hat, b_p_hat)
 )
@@ -2983,8 +2980,7 @@ em_mixreg &lt;- function(y, x, K = 2, iters = 100) {
 }
 
 out &lt;- em_mixreg(dat$value, dat$train, K = 2)
-data.frame(
-  세그먼트      = c(1, 2),
+data.frame(세그먼트      = c(1, 2),
   혼합_가중치   = round(out$pi, 3),
   교육_기울기   = round(out$slope, 3)
 )
@@ -3589,8 +3585,7 @@ frac_beyond_y1 &lt;- 1 - sum(m * S_curve[1:13]) / sum(m * S_curve)
 <p><em>그림 47: 의미 이전 모형 (McCracken 1989). 문화적 의미는 세계에서 유명인으로, 광고를 통해 브랜드로, 소비 의례를 거쳐 소비자의 자아로 이동한다.</em></p>
 <p>보증 모드는 명시적(“내가 보증합니다”), 묵시적(“내가 사용합니다”), 명령적(“당신도 사용해야 합니다”), 병치적(단순 동시 등장)으로 나뉜다.</p>
 <pre><code class="language-r">library(knitr)
-m &lt;- data.frame(
-  모형 = c("정보원 신뢰성", "정보원 매력도", "의미 이전"),
+m &lt;- data.frame(모형 = c("정보원 신뢰성", "정보원 매력도", "의미 이전"),
   `설득의 원천` = c("인식적 권위 및 전문 지식",
                     "대중적 친밀감과 호감도",
                     "보증인이 체화한 문화적 상징 의미"),
@@ -3690,8 +3685,7 @@ cat("t 통계량          :", round(t_stat, 2), "\n")
 </code></pre>
 <p>실증 연구에 따르면 유명인 및 운동선수 보증 계약 공시는 평균적으로 유의한 양(+)의 비정상 수익률과 매출 증대를 창출하지만 (agrawal; elberse2003), 스캔들 발생 시에는 브랜드 자산과 주가에 즉각적인 손실을 초래한다 (chuluun2017firm).</p>
 <pre><code class="language-r">library(knitr)
-risk &lt;- data.frame(
-  구성요소 = c("상승 잠재력 (성공 캠페인)",
+risk &lt;- data.frame(구성요소 = c("상승 잠재력 (성공 캠페인)",
                "하락 위험 (보증인 스캔들)",
                "계약 비용",
                "순 기대 가치"),
@@ -4565,8 +4559,7 @@ intervention_week &lt;- 7
 df_users &lt;- tibble(
   user_id = 1:n_users,
   treated = rbinom(n_users, 1, 0.4),              # 40% 청소년
-  base_hours = rlnorm(n_users, log(10), 0.5)      # 주당 플레이 시간
-)
+  base_hours = rlnorm(n_users, log(10), 0.5)      # 주당 플레이 시간)
 
 df_panel &lt;- expand_grid(user_id = 1:n_users, week = 1:n_weeks) |&gt;
   left_join(df_users, by = "user_id") |&gt;
@@ -5182,8 +5175,7 @@ df_compustat &lt;- df_compustat |&gt;
 $$</p>
 <h3 id="compustat-항목-참조표"><a class="header" href="#compustat-항목-참조표">Compustat 항목 참조표</a></h3>
 <pre><code class="language-r">library(knitr)
-core_tbl &lt;- data.frame(
-  지표 = c("기업 규모 (Size)", "토빈의 q (Tobin's q)", "레버리지 (Leverage)",
+core_tbl &lt;- data.frame(지표 = c("기업 규모 (Size)", "토빈의 q (Tobin's q)", "레버리지 (Leverage)",
             "현금 보유 비중 (Cash Holdings)", "자본적 지출 집약도 (Capex Intensity)",
             "광고 집약도 (Ad Intensity)", "R&amp;D 집약도 (R&amp;D Intensity)"),
   `Compustat/CRSP 수식` = c("log(at) 또는 log(prcc_f * csho)",
@@ -5205,8 +5197,7 @@ core_tbl &lt;- data.frame(
 kable(core_tbl)
 </code></pre>
 <p><em>표 24: 핵심 기업 수준 지표 및 Compustat/CRSP 변수 매핑.</em></p>
-<pre><code class="language-r">kahle_tbl &lt;- data.frame(
-  지표 = c("수익성 (Operating Profitability)", "잉여현금흐름 (FCF)",
+<pre><code class="language-r">kahle_tbl &lt;- data.frame(지표 = c("수익성 (Operating Profitability)", "잉여현금흐름 (FCF)",
             "총 주주 환원 (Total Payout)", "배당 수익률 (Dividend Yield)"),
   `Compustat 수식` = c("(sale - cogs - xsga) / at",
                        "(oancf - capx) / at",
@@ -9378,8 +9369,7 @@ $$</p>
 set.seed(123)
 
 ## 4개 속성(2수준씩) 가상 직교 부분설계 생성 (16개 -&gt; 8개 프로파일 축소)
-attribs &lt;- list(
-  가격   = c("저가", "고가"),
+attribs &lt;- list(가격   = c("저가", "고가"),
   브랜드 = c("자사", "경쟁사"),
   배터리 = c("기본", "대용량"),
   보증   = c("1년", "3년")
@@ -9458,8 +9448,7 @@ $$</p>
 <pre><code class="language-r">library(irr)        # 신뢰도 함수: agree, kappa2, kappam.fleiss, kappam.light, kripp.alpha, icc
 library(DescTools)  # CohenKappa, KendallW, ICC 함수
 </code></pre>
-<pre><code class="language-r">irr_map &lt;- data.frame(
-  지표 = c("단순 일치율 (Percent agreement)", "코헨의 κ (Cohen's κ)", "가중 κ (Weighted κ)",
+<pre><code class="language-r">irr_map &lt;- data.frame(지표 = c("단순 일치율 (Percent agreement)", "코헨의 κ (Cohen's κ)", "가중 κ (Weighted κ)",
             "플라이스의 κ (Fleiss' κ)", "크립펜도르프의 α (Krippendorff's α)",
             "켄달의 W (Kendall's W)", "급내상관계수 (ICC)"),
   `평가자 수` = c("2인 또는 다수", "정확히 2인", "정확히 2인", "3인 이상 다수",
@@ -9764,8 +9753,7 @@ cat("합성 대조군 기증자 가중치 합:", sum(donor_weights), "\n")
 </code></pre>
 <p><em>그림 130: 연구 상황에 따른 최적 인과 설계 선택 의사결정 트리.</em></p>
 <pre><code class="language-r">library(knitr)
-des_tbl &lt;- data.frame(
-  설계 = c("무작위 통제 실험 (A/B Test)", "회귀 불연속 설계 (RDD)", "도구변수법 (IV / 2SLS)", "이중차분법 (DiD)", "합성 대조군 (Synthetic Control)"),
+des_tbl &lt;- data.frame(설계 = c("무작위 통제 실험 (A/B Test)", "회귀 불연속 설계 (RDD)", "도구변수법 (IV / 2SLS)", "이중차분법 (DiD)", "합성 대조군 (Synthetic Control)"),
   식별모수 = c("전체 평균 처치 효과 (ATE)", "기준점 국소 효과 (Local ATE)", "순응자 국소 효과 (LATE)", "처치집단 처치효과 (ATT)", "단일 단위 처치효과 (ATT_1)"),
   핵심식별가정 = c("무작위 배정 (독립성)", "기준점 주변 잠재결과 연속성", "1단계 적합성 + 배제 제약", "사전 평행 추세 가정", "기증자 볼록 결합의 반사실 복원력"),
   주요위협요인 = c("실험군 이탈, 파괴적 간섭", "기준점 인위적 조작(Sorting)", "약한 도구변수, 배제 제약 위배", "시차 처치 시 TWFE 가중 왜곡", "표본 외 과적합, 구조 변화"),
@@ -10013,8 +10001,7 @@ cat("표본 크기 증가 시 상호정보량 편향 감소 확인\n")
 <p><em>그림 138: 텍스트 데이터 분석 파이프라인: 수집 및 정제 $\to$ 벡터 표현 $\to$ 특성 추출 $\to$ 계량경제학적 실증 분석.</em></p>
 <h2 id="텍스트의-벡터-표현-체계"><a class="header" href="#텍스트의-벡터-표현-체계">텍스트의 벡터 표현 체계</a></h2>
 <pre><code class="language-r">library(knitr)
-rep_tbl &lt;- data.frame(
-  표현체계 = c("단어 가방 (Bag-of-Words)", "TF-IDF 가중치", "Word2Vec / GloVe", "트랜스포머 (BERT / RoBERTa)", "LLM 임베딩 (OpenAI / Gemini)"),
+rep_tbl &lt;- data.frame(표현체계 = c("단어 가방 (Bag-of-Words)", "TF-IDF 가중치", "Word2Vec / GloVe", "트랜스포머 (BERT / RoBERTa)", "LLM 임베딩 (OpenAI / Gemini)"),
   차원성 = c("매우 고차원 (어휘 사전 크기 V)", "고차원 (희소 벡터)", "저차원 밀집 (100~300차원)", "문맥 인식 밀집 (768차원)", "고성능 문맥 밀집 (1536~3072차원)"),
   문맥인식 = c("단어 순서 무시", "단어 순서 무시 (희소성 보정)", "국소 윈도우 문맥 반영", "양방향 어텐션 문맥 완전 반영", "심층 복합 의미 완전 반영"),
   마케팅활용 = c("기초 텍스트 분류", "핵심 키워드 및 검색어 추출", "단어 간 의미 유사도 및 브랜드 연상", "속성별 정밀 감성 분석 (ABSA)", "개방형 설문 및 복합 구성개념 추출"),
@@ -10161,8 +10148,7 @@ df_reviews &lt;- tibble(
     "I just love waiting 3 weeks for shipping"
   ),
   stars = c(1, 1, 5, 1, 1),
-  lexicon_positive_words = c(1, 1, 1, 0, 1) # 단순 긍정 단어 포함 여부
-)
+  lexicon_positive_words = c(1, 1, 1, 0, 1) # 단순 긍정 단어 포함 여부)
 
 ## 부조화 플래그: 별점 &lt;= 2점인데 긍정 단어가 포함된 경우 반어 의심
 df_reviews &lt;- df_reviews |&gt;
@@ -10250,8 +10236,7 @@ cat("CNN 전이학습 임베딩 로지스틱 헤드 적합 완료 (표본 수:",
 </code></pre>
 <h2 id="마케팅-이미지-특성의-3대-범주"><a class="header" href="#마케팅-이미지-특성의-3대-범주">마케팅 이미지 특성의 3대 범주</a></h2>
 <pre><code class="language-r">library(knitr)
-ff &lt;- data.frame(
-  특성범주 = c("브랜드 특성 (Brand Features)", "미학 특성 (Aesthetic Features)", "콘텐츠 특성 (Content Features)"),
+ff &lt;- data.frame(특성범주 = c("브랜드 특성 (Brand Features)", "미학 특성 (Aesthetic Features)", "콘텐츠 특성 (Content Features)"),
   측정구성개념 = c("로고 존재 여부, 로고 면적 비중, 로고 돌출도", "시각적 복잡성, 색상 조화, 대칭성, 감성 유발도", "인물 얼굴 표정, 시선 방향, 텍스트 오버레이, 제품 전면 배치"),
   추출도구 = c("YOLO 객체 탐지, Faster R-CNN", "NIMA 미학 점수 모형, HSV 색채 분석", "DeepFace 표정 분석, OCR (Tesseract / EasyOCR)"),
   check.names = FALSE
@@ -10514,8 +10499,7 @@ head(events, 5)
 <p><em>표 31: 사용자 및 시간 순으로 정렬된 시뮬레이션 원시 클릭스트림 이벤트 로그의 상위 행.</em></p>
 <pre><code class="language-r">## 시뮬레이션 로그의 전체 규모 요약
 events |&gt;
-  summarise(
-    총이벤트수 = n(),
+  summarise(총이벤트수 = n(),
     고유사용자수 = n_distinct(user_id)
   )
 </code></pre>
@@ -10903,8 +10887,7 @@ beta_zip_true &lt;- rnorm(n_zips, beta_pop, 0.15)
 df_store &lt;- tibble(
   zip = rep(1:n_zips, n_zips),
   n_obs = n_obs_per_zip,
-  raw_beta = beta_zip_true + rnorm(n_zips, 0, sqrt(10 / n_obs_per_zip)) # 표본 작을수록 노이즈 큼
-)
+  raw_beta = beta_zip_true + rnorm(n_zips, 0, sqrt(10 / n_obs_per_zip)) # 표본 작을수록 노이즈 큼)
 
 ## 경험적 베이즈 수축(Shrinkage) 계산
 shrinkage_weight &lt;- df_store$n_obs / (df_store$n_obs + 30)
@@ -11499,8 +11482,7 @@ cat("판매자 측 최적 가격 p2* : $", round(p2_opt, 2), " (수익 창출 �
 <pre><code class="language-r">library(knitr)
 library(tidyverse)
 </code></pre>
-<pre><code class="language-r">reg_tbl &lt;- data.frame(
-  독립변수 = c("광고 지출 (Ad Spend)", "가격 (Price)", "브랜드 자산 (Brand Equity)", "통제변수 (기업 규모, R&amp;D)", "관찰치 수 (N)", "R-squared"),
+<pre><code class="language-r">reg_tbl &lt;- data.frame(독립변수 = c("광고 지출 (Ad Spend)", "가격 (Price)", "브랜드 자산 (Brand Equity)", "통제변수 (기업 규모, R&amp;D)", "관찰치 수 (N)", "R-squared"),
   `모형 (1): 단순 OLS` = c("0.245 (0.042)", "-0.512* (0.081)", "", "포함", "1,200", "0.342"),
   `모형 (2): 고정효과` = c("0.182* (0.035)", "-0.684* (0.075)", "0.315* (0.062)", "포함", "1,200", "0.485"),
   `모형 (3): 2SLS IV` = c("0.154* (0.040)", "-0.812* (0.092)", "0.298* (0.059)", "포함", "1,200", "0.461"),

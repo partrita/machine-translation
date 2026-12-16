@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1bc8abbc.js";
+            window.path_to_searchindex_js = "searchindex-fd007ec1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-45ccb5ef.js"></script>
@@ -14300,8 +14300,7 @@ pub fn center(area: Rect, horizontal: Constraint, vertical: Constraint) -&gt; Re
 </span>fn render_popup(frame: &amp;mut Frame) {
     let area = frame.area().centered(
         Constraint::Percentage(20),
-        Constraint::Length(3), // 상단/하단 테두리 + 내부 텍스트 1줄
-    );
+        Constraint::Length(3), // 상단/하단 테두리 + 내부 텍스트 1줄);
     let popup = Paragraph::new("Popup content").block(Block::bordered().title("Popup"));
     frame.render_widget(Clear, area);
     frame.render_widget(popup, area);
@@ -19884,8 +19883,7 @@ let table = Table::new([])
 <pre><code class="language-diff">- Table::new(rows).block(block).widths(widths);
 + Table::default().rows(rows).block(block).widths(widths)
 </code></pre>
-<p><code>Table::widths()</code>가 이제 <code>AsRef&lt;[Constraint]&gt;</code>를 수용합니다</p>
-<p>이제 제약 조건의 배열, 슬라이스 또는 Vec을 유연하게 전달할 수 있어 항상 슬라이스만 요구하던 방식보다 훨씬 인체공학적입니다.</p>
+<p><code>Table::widths()</code>가 이제 <code>AsRef&lt;[Constraint]&gt;</code>를 수용합니다이제 제약 조건의 배열, 슬라이스 또는 Vec을 유연하게 전달할 수 있어 항상 슬라이스만 요구하던 방식보다 훨씬 인체공학적입니다.</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>Table::default().widths([Constraint::Length(5), Constraint::Length(5)]);
