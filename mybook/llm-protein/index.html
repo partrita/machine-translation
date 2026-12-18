@@ -360,7 +360,7 @@ lang: ko</p>
 <h3 id="2-구조-인식-단백질-언어-모델-s-plm"><a class="header" href="#2-구조-인식-단백질-언어-모델-s-plm">2. 구조 인식 단백질 언어 모델 (S-PLM)</a></h3>
 <p>2.. S-PLM 프레임워크 개요</p>
 <p>S-PLM1과 S-PLM 모두의 구조 개요가 그림 1a에 나와 있으며 서로 다른 인코더를 통한 서열 및 구조 정보의 통합과 서로 다른 수준에서의 대조 학습 적용을 보여준다. S-PLM1은 단백질 수준에서 서열 및 구조 표현을 정렬하는 데 집중하는 반면, S-PLM2는 이를 확장하여 잔기 수준의 대조 학습을 포함한다. 이러한 모델들은 전역적 특성과</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/859c63496ce46cd85ec6c4cbb3ed33205f16e32e4281251e10094f8ed98bc6f.jpg" alt=""><span class="img-wrapper"><img src="images/859c63496ce46cd85ec6c4cbb3ed33205f16e32e4281251e10094f8ed98bc6f.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/859c63496ce46cd85ec6c4cbb3ed33205f16e32e4281251e10094f8ed98bc6f8.jpg" alt=""><span class="img-wrapper"><img src="images/859c63496ce46cd85ec6c4cbb3ed33205f16e32e4281251e10094f8ed98bc6f8.jpg" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/30ef1da6cc6f3044e2d11950cf93a5382375151333b15c3ae08cc0607cdae75d.jpg" alt=""><span class="img-wrapper"><img src="images/30ef1da6cc6f3044e2d11950cf93a5382375151333b15c3ae08cc0607cdae75d.jpg" alt=""></span></label>
 그림 1 S-PLM의 프레임워크. (a) S-PLM 및 S-PLM2의 프레임워크. 사전 학습 과정에서 S-PLM의 프레임워크는 ( ) S-PLM 및 S-PLM2의 프레임워크와 같다. 사전 학습 동안 모델은 단백질의 아미노산 서열을 시퀀스 α 인코더(ESM + 구조 인지 모듈)를 통해 잔기 수준 임베딩(RE)으로 변환하는 한편, 백본 C 접촉 지도(S-PLM1)는 단백질 구조의 좌표로 변환된다. 단백질 구조의 좌표는 구조 인코더(기하학적 벡터 퍼셉트론, GVP)를 통해 처리되어 PE와 RE를 모두 생성한다. 각각의 프로젝터를 사용하여 S-PLM1과 S-PLM2는 각 모달리티의 임베딩에 대해 대조 학습을 통해 훈련된다. 사전 학습 후, 프로젝터 레이어 이전의 RE를 생성하는 시퀀스 인코더는 단백질 수준 클러스터링, 단백질 수준 분류 및 잔기 수준 분류 작업과 같은 다운스트림 작업에 사용된다. (b) 시퀀스 인코더의 아키텍처. S-PLM 및 S-PLM2의 시퀀스 인코더는 모두 ESM2의 상위 K개 트랜스포머 레이어에서 미세 조정되며 각 레이어에는 컴팩트한 구조 인지 모듈이 추가된다.</p>
 <p>단백질의 미세한 구조 정보를 파악하여 클러스터링 및 분류와 같은 다운스트림 작업에서의 유용성을 높이다.</p>
@@ -422,9 +422,9 @@ $$</p>
 <li>다운스트림 작업을 위한 시퀀스 인코더의 효율적인 미세 조정</li>
 </ol>
 <p>사전 학습된 모델인 S-PLM1과 S-PLM2는 크기가 크기 때문에, 전체 모델 미세 조정은 높은 계산 및 메모리 요구 사항으로 인해 다운스트림 작업에 효율적이지 않으며 특정 다운스트림 작업에 대해 최적화되지 않은 성능을 초래할 수도 있다. 이러한 과제를 해결하기 위해 우리는 효율적인 미세 조정 전략을 채택하여</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/174a9133af80861f9c6af3c0543ffcb68e21514ad28e539fafcd768ba9f8d.jpg" alt=""><span class="img-wrapper"><img src="images/174a9133af80861f9c6af3c0543ffcb68e21514ad28e539fafcd768ba9f8d.jpg" alt=""></span></label></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/2bf16a11d15dccc91f9a9b7d757f133ae30395150e195a6421404023aad.jpg" alt=""><span class="img-wrapper"><img src="images/2bf16a11d15dccc91f9a9b7d757f133ae30395150e195a6421404023aad.jpg" alt=""></span></label></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/8b5e4c75c9d8ab980c8077e32e0b21d5a92380a3264a420346295b5c057738e.jpg" alt=""><span class="img-wrapper"><img src="images/8b5e4c75c9d8ab980c8077e32e0b21d5a92380a3264a420346295b5c057738e.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/174a9133af80861f9c6af3c0543ffcb68e21514ad28e539fafcd768ba9f8d006.jpg" alt=""><span class="img-wrapper"><img src="images/174a9133af80861f9c6af3c0543ffcb68e21514ad28e539fafcd768ba9f8d006.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/2bf16a11d15dccc91f9a9b7d757f133ae30395150e195a6421404023aad05465.jpg" alt=""><span class="img-wrapper"><img src="images/2bf16a11d15dccc91f9a9b7d757f133ae30395150e195a6421404023aad05465.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/8b5e4c75c9d8ab980c8077e32e0b21d5a92380a3264a420346295b5c057738e0.jpg" alt=""><span class="img-wrapper"><img src="images/8b5e4c75c9d8ab980c8077e32e0b21d5a92380a3264a420346295b5c057738e0.jpg" alt=""></span></label>
 그림 3 S-PLM 모델의 시퀀스 인코더에 대한 효율적인 미세 조정 전략. (a) 상위 레이어 미세 조정. (b) 상위 K개의 트랜스포머 레이어만 업데이트되고 하위 레이어는 고정된 상태로 유지된다. (c) LoRA. 훈련 가능한 랭크 분해 행렬이 상위 K개의 셀프 어텐션 레이어에 삽입된다.</p>
 <p>그림 3에 나타난 것처럼, 여기서 소개하는 전략들은 S-PLM 모델의 시퀀스 인코더에 적용되어 다운스트림 단백질 예측 작업에 맞춘 표적 수정을 가능하게 한다. 전략으로는 상위 레이어 미세 조정, LoRA, 어댑터 튜닝이 있다.</p>
 <p>상위 레이어 미세 조정 방법(그림 3a)은 33개 레이어로 구성된 ESM 백본의 상위 $K$개 트랜스포머 레이어만 업데이트한다. 사전 학습에서 일반적인 지식을 유지하는 하위 레이어를 고정하고 상위 레이어만 미세 조정함으로써 계산 부담을 완화할 뿐만 아니라 훈련 가능한 파라미터의 수도 줄이다. 이는 특정 작업에 대한 과적합을 완화하고 사전 학습된 지식을 잊어버리는 것을 방지하는 데 도움이 된다. $K$ 값을 조정하면 계산 효율성과 작업별 성능 사이의 균형을 맞출 수 있는 유연성이 제공된다.</p>
@@ -488,11 +488,11 @@ $$</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/eeb7a74c466835262f2577f120a040c01ab19f5c0969f143a14fdfa0cd1ba2ba.jpg" alt=""><span class="img-wrapper"><img src="images/eeb7a74c466835262f2577f120a040c01ab19f5c0969f143a14fdfa0cd1ba2ba.jpg" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/f2d9ed5919c481f556927c87e4506379c2b7d06b2a097d0f7159d6f23a19d74c.jpg" alt=""><span class="img-wrapper"><img src="images/f2d9ed5919c481f556927c87e4506379c2b7d06b2a097d0f7159d6f23a19d74c.jpg" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/d00c3e700e99cfcac8d244788721edeb8e7a7c8ef1dbe92ea240162352e524ee.jpg" alt=""><span class="img-wrapper"><img src="images/d00c3e700e99cfcac8d244788721edeb8e7a7c8ef1dbe92ea240162352e524ee.jpg" alt=""></span></label></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/0415f12bf5144f67e83b72708d476beadabfda03abcd454c38154f9cd3f.jpg" alt=""><span class="img-wrapper"><img src="images/0415f12bf5144f67e83b72708d476beadabfda03abcd454c38154f9cd3f.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/0415f12bf5144f67e83b72708d476beadabfda03abcd454c38154f9cd3f44952.jpg" alt=""><span class="img-wrapper"><img src="images/0415f12bf5144f67e83b72708d476beadabfda03abcd454c38154f9cd3f44952.jpg" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/765bf291df69ca78deb420e84736e8a0a58150603b613bdd1278ffb8aea6725e.jpg" alt=""><span class="img-wrapper"><img src="images/765bf291df69ca78deb420e84736e8a0a58150603b613bdd1278ffb8aea6725e.jpg" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/abdc6951a2abc042b5817e58ada64dda4e13d1f42f0e7e6366225e23972c69ec.jpg" alt=""><span class="img-wrapper"><img src="images/abdc6951a2abc042b5817e58ada64dda4e13d1f42f0e7e6366225e23972c69ec.jpg" alt=""></span></label></p>
 <p>그림 7 S-PLM 및 S-PLM2의 다양한 구성에 대한 정량적 평가. 튜닝 방법은 클래스, 아키텍처 및 토폴로지별로 분류하는 CATH 클러스터링, 데아미나제 단백질 클러스터링 및 키나제 그룹 클러스터링 작업을 활용한다. 성능은 K-평균 클러스터링 할당을 실제 라벨과 비교하여 조정 랜드 인덱스(ARI)를 사용하여 측정한다. 숫자는 ESM 트랜스포머 레이어의 특정 개수를 나타낸다.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/70d478a2fc333030f0898da4f68bdfebd79ab82a33d25cacb0b2df8d276b7e.jpg" alt=""><span class="img-wrapper"><img src="images/70d478a2fc333030f0898da4f68bdfebd79ab82a33d25cacb0b2df8d276b7e.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/70d478a2fc333030f0898da4f68bdfebd79ab82a33d25cacb0b2df8d276b7e45.jpg" alt=""><span class="img-wrapper"><img src="images/70d478a2fc333030f0898da4f68bdfebd79ab82a33d25cacb0b2df8d276b7e45.jpg" alt=""></span></label>
 Adapter S-PLM Finetune S-PLM LoRA S-PLM
 Adapter S-PLM Finetune S-PLM Adapter S-PLM2-atch
 Adapter S-PLM Finetune S-PLM Adapter S-PLM2-onehot</p>
@@ -1200,18 +1200,18 @@ dtu.dk 사이트의 서버 부하가 높을 때 이용할 수 있다. DeepLoc 2.
 <p>모델 모드(Model Mode): ‘Fast’와 ‘Slow’ 모드가 있다. SignalP 6.0은 3중 중첩 교차 검증(Three-fold nested cross-validation)으로 학습되었다. 즉, 데이터셋을 3개의 파티션으로 나누고(어떤 시퀀스도 다른 파티션의 시퀀스와 30% 이상의 정체성을 갖지 않도록 함), 각 파티션을 테스트 세트로 사용하는 동안 나머지 두 파티션을 다양한 조합의 학습 및 검증용으로 사용했다. 이를 통해 총 6개의 네트워크가 학습되었다. 미세 조정(fine-tuning)을 거쳤으므로 이 6개의 ProtBERT 모델은 서로 동일하지 않는다. ‘Slow’ 모드는 이 6개 모델을 순차적으로 실행하여 출력 확률의 평균을 낸다. ‘Fast’ 모드는 ‘모델 증류(model distillation)’ 기법을 기반으로 하며 하나의 네트워크가 ‘Slow’ 모드의 출력을 모방하도록 학습되었다(SignalP 6. 논문의 보충 참고 사항 1 참조). 따라서 ‘Fast’ 모드는 ‘Slow’ 모드에 비해 시간 소모가 6분의 1에 불과한다. 비신호 펩타이드(non-SP)와 5가지 SP 유형 사이의 식별 성능은 원래 모델과 매우 흡사하지만(SignalP 6. 논문의 보충 표 12 참조), 절단 부위(cleavage site) 예측 성능은 다소 떨어질 수 있다. 정확한 절단 부위와 영역 경계가 중요하다면 ‘Slow’ 모드를 사용하라.</p>
 <h4 id="3-출력"><a class="header" href="#3-출력">3. 출력</a></h4>
 <p>‘Long’ 출력 형식을 사용하면 입력된 각 시퀀스에 대해 표와 플롯이 생성된다. 표는 5가지 SP 유형과 ‘Other’(비신호 펩타이드)에 대한 시퀀스별 확률을 보여준다. SP로 예측된 경우 절단 부위도 표시된다. 플롯(그림 2, 3, 4, 5, 6 참조)은 영역 확률을 나타낸다.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/408cd99cf2052ae1aefc58afa0d7d252091da6958f9c8cc6a5d1fec82ffcf0d.jpg" alt=""><span class="img-wrapper"><img src="images/408cd99cf2052ae1aefc58afa0d7d252091da6958f9c8cc6a5d1fec82ffcf0d.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/408cd99cf2052ae1aefc58afa0d7d252091da6958f9c8cc6a5d1fec82ffcf0d3.jpg" alt=""><span class="img-wrapper"><img src="images/408cd99cf2052ae1aefc58afa0d7d252091da6958f9c8cc6a5d1fec82ffcf0d3.jpg" alt=""></span></label>
 SignalP 6. 예측: Sp_P94691_CYC3B_DESAF 염기성 사이토크롬 c Desulfocurvibacter africanus
 그림 2 n-, h- 영역을 포함하는 Sec/SPI 신호 펩타이드 예측 결과를 보여주는 SignalP 6. 플롯 예시</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/270bb0593f8407336d9c63aed683a72be32693324b2b23eb38412318601b8da.jpg" alt=""><span class="img-wrapper"><img src="images/270bb0593f8407336d9c63aed683a72be32693324b2b23eb38412318601b8da.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/270bb0593f8407336d9c63aed683a72be32693324b2b23eb38412318601b8da2.jpg" alt=""><span class="img-wrapper"><img src="images/270bb0593f8407336d9c63aed683a72be32693324b2b23eb38412318601b8da2.jpg" alt=""></span></label>
 SignalP 6. 예측: sp_POA912_PAL_ECOLI 펩티도글리칸 결합 지질단백질(Peptidoglycan-associated lipoprotein) 대장균
 그림 3 n- 영역을 포함하는 Sec/SPII 신호 펩타이드 예측 결과를 보여주는 SignalP 6. 플롯 예시</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/88c7093024999499465a2876d0eff16ba38c7a70d50313c1f15f30b428ecd.jpg" alt=""><span class="img-wrapper"><img src="images/88c7093024999499465a2876d0eff16ba38c7a70d50313c1f15f30b428ecd.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/88c7093024999499465a2876d0eff16ba38c7a70d50313c1f15f30b428ecd713.jpg" alt=""><span class="img-wrapper"><img src="images/88c7093024999499465a2876d0eff16ba38c7a70d50313c1f15f30b428ecd713.jpg" alt=""></span></label>
 SignalP 6. 예측: sp_P46923_TORZ_ECOLI 트리메틸아민-N-옥사이드 환원효소 2 대장균
 그림 4 h- 영역을 포함하는 Tat/SPI 신호 펩타이드 예측 결과를 보여주는 SignalP 6. 플롯 예시</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/5d38933ee98df40f37439f5a78bd7369373d9e82ed23005884d80396fcfc.jpg" alt=""><span class="img-wrapper"><img src="images/5d38933ee98df40f37439f5a78bd7369373d9e82ed23005884d80396fcfc.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/5d38933ee98df40f37439f5a78bd7369373d9e82ed23005884d80396fcfc8971.jpg" alt=""><span class="img-wrapper"><img src="images/5d38933ee98df40f37439f5a78bd7369373d9e82ed23005884d80396fcfc8971.jpg" alt=""></span></label>
 그림 5 Tat-지질(Tat-lipo) 신호 펩타이드 예측 결과를 보여주는 SignalP 6. 플롯 예시</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/9f70bbc893d88e19d195f6f614f985bf349dfe949292e7d53b7820dceb2dccc.jpg" alt=""><span class="img-wrapper"><img src="images/9f70bbc893d88e19d195f6f614f985bf349dfe949292e7d53b7820dceb2dccc.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/9f70bbc893d88e19d195f6f614f985bf349dfe949292e7d53b7820dceb2dccc2.jpg" alt=""><span class="img-wrapper"><img src="images/9f70bbc893d88e19d195f6f614f985bf349dfe949292e7d53b7820dceb2dccc2.jpg" alt=""></span></label>
 그림 6 컨센서스 서열을 포함하는 Sec/SPIII 신호 펩타이드 예측 결과를 보여주는 SignalP 6. 플롯 예시각 위치별 확률은 시퀀스의 처음 70개 잔기로 제한하여 표시된다. 플롯 하단에는 시퀀스가 표시되고 시퀀스 위쪽으로는 할당된 영역들이 나타난다. SPI에 의해 절단되는 SP(그림 2)의 경우 n-, h-, c-영역이 할당된다(참고 5 확인). 절단 부위는 정의상 c-영역의 마지막 위치이며 수직 점선으로 표시된다. 절단 부위는 CRF 층에서 독자적인 상태를 갖지 않으므로, 절단 부위 확률은 절단 위치에서 ‘c-영역’의 주변부 확률(marginal probability)로 정의된다는 점에 유의해야 한다(참고 6 확인).</p>
 <p>SPII에 의해 절단되는 지질단백질 SP는 c-영역이 없지만 n- 및 h-영역은 표시된다(그림 3). 또한 지질 수식된 시스테인(lipid-modified cysteine)은 절단 부위 바로 뒤에 피크로 표시된다(참고 7 확인). Tat/SPI SP는 n-영역 내에 트윈-아르기닌(twin-arginine) 모티프가 표시된다(그림 4). Tat SP의 특징인 긴 h-영역을 눈여겨보라. 희귀한 Tat/SPII 유형의 예시는 그림 5에서 볼 수 있으며 트윈-아르기닌 모티프와 지질 수식 시스테인이 모두 나타난다. 마지막으로 짧은 Sec/SPIII 프리필린(prepilin) SP는 여러 영역으로 나뉘지 않으나 절단 부위 이후에 컨센서스 영역과 소수성 영역이 나타난다(그림 6 참조).</p>
 <p>‘Long’ 출력 형식이나 ‘-fmt all’ 옵션을 통해 얻을 수 있는 SignalP 6의 전체 출력물은 전체 예측에 관한 5개 파일과 시퀀스당 3개 파일로 구성된다. 전체 예측에 대해 제공되는 5개 파일은 다음과 같다:</p>
@@ -1335,9 +1335,9 @@ SignalP 6. 예측: sp_P46923_TORZ_ECOLI 트리메틸아민-N-옥사이드 환원
 <h3 id="2-특징-표현"><a class="header" href="#2-특징-표현">2. 특징 표현</a></h3>
 <p>CNN-Meth의 특징 표현은 타깃 리신을 기준으로 상위 15개 및 하위 15개 아미노산 시퀀스에서 추출되었다 . 이 윈도우 크기는 이전 연구에서 입증된 효과를 바탕으로 선택되었다. 리신이 말단 근처에 위치한 시퀀스의 경우, 그림 1에 묘사된 것과 같이 일관된 윈도우 크기를 보장하기 위해 미러링(mirroring) 기법을 사용했다 .</p>
 <p>진화적 특징: 진화 정보는 PSI-BLAST를 통해 계산된 위치 특이적 점수 행렬(PSSM)을 사용하여 추출되었다 . PSI-BLAST는 주어진 시퀀스를 8,000만 개 이상의 단백질을 포함하는 비중복 단백질 데이터셋(NR)에 정렬한다. 이러한 모델링은 단백질 모델링을 위해 PLM을 사용하는 것과 유사하다. PSSM은 시퀀스의 각 위치에서 진화적 보존성을 포착하는 치환 확률 행렬을 제공한다. CNN-Meth는 PSSM에서 수동으로 특징을 추출하는 대신 전체 PSSM 행렬을 합성곱 신경망에 직접 입력하여 자동 특징 추출을 수행한다.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/7225b66a7961e79f60ae21ca02b93538c42e2be531ab9974eb7aabe0221c61a.jpg" alt=""><span class="img-wrapper"><img src="images/7225b66a7961e79f60ae21ca02b93538c42e2be531ab9974eb7aabe0221c61a.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/7225b66a7961e79f60ae21ca02b93538c42e2be531ab9974eb7aabe0221c61a5.jpg" alt=""><span class="img-wrapper"><img src="images/7225b66a7961e79f60ae21ca02b93538c42e2be531ab9974eb7aabe0221c61a5.jpg" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/721fae40be89b6d007a555a58ea10c77ba7ebea896d0109b87d4d0a375c289ea.jpg" alt=""><span class="img-wrapper"><img src="images/721fae40be89b6d007a555a58ea10c77ba7ebea896d0109b87d4d0a375c289ea.jpg" alt=""></span></label></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/58c982dd2ffa498a887f87739c3e9c791f4da2781ada131c3d914f654b3c.jpg" alt=""><span class="img-wrapper"><img src="images/58c982dd2ffa498a887f87739c3e9c791f4da2781ada131c3d914f654b3c.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/58c982dd2ffa498a887f87739c3e9c791f4da2781ada131c3d914f654b3c3514.jpg" alt=""><span class="img-wrapper"><img src="images/58c982dd2ffa498a887f87739c3e9c791f4da2781ada131c3d914f654b3c3514.jpg" alt=""></span></label>
 그림 1</p>
 <p>구조적 특성: 구조적 특징은 SPIDER2를 사용하여 계산되었으며 용매 접근 면적(ASA), 비틀림 각도(torsion angles, $\theta, \tau, \psi, \varphi$), 그리고 2차 구조 상태(헬릭스, 시트, 코일)를 포함한다 . 이러한 특성은 단백질의 3차원 구조와 국소 접힘 패턴에 대한 중요한 정보를 제공한다. SPIDER2의 입력값은 주어진 단백질의 PSSM이므로, 이 역시 특징 인코딩을 위해 PSSM 모델링을 사용한다. 따라서 이는 PLM과 유사한 모델링으로 간주될 수 있다. 다만 닮았다고 해서 PSSM과 PLM 단백질 모델링의 차이를 간과해서는 안 된다. 여기서 PSSM을 쓰는 것은 어디까지나 향후 PLM 활용을 위한 개념 증명일 뿐, 메틸화 부위 예측에서 PLM의 효과를 절대적으로 보여주는 것은 아니다.</p>
 <p>물리화학적 특성: 각 아미노산의 물리화학적 속성은 AAIndex 데이터베이스에서 가져왔으며 이전 연구에서 효과적임이 입증된 55개의 속성을 선택했다 . 그 결과 각 샘플에 대해 물리화학적 특성을 포괄적으로 담고 있는 31x 특징 행렬이 생성된다.</p>
@@ -1356,7 +1356,7 @@ SignalP 6. 예측: sp_P46923_TORZ_ECOLI 트리메틸아민-N-옥사이드 환원
 <p>GitHub 링크: https://github.com/MLBC-lab/CNN-Meth</p>
 <p>CNN-Meth를 인용할 때는 다음 문헌을 참조해 주라:</p>
 <p>Methods (Vol. 226, pp. 127-132). Elsevier BV. https://doi.org/10.1016/j.ymeth…</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/1659ca2406d78b702dc827d980cc1826540442dd2f18b2c6baa9b3b467e.jpg" alt=""><span class="img-wrapper"><img src="images/1659ca2406d78b702dc827d980cc1826540442dd2f18b2c6baa9b3b467e.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/1659ca2406d78b702dc827d980cc1826540442dd2f18b2c6baa9b3b467e50028.jpg" alt=""><span class="img-wrapper"><img src="images/1659ca2406d78b702dc827d980cc1826540442dd2f18b2c6baa9b3b467e50028.jpg" alt=""></span></label>
 그림 2
 그림 3</p>
 <h3 id="2-알고리즘"><a class="header" href="#2-알고리즘">2. 알고리즘</a></h3>
@@ -1431,7 +1431,7 @@ SignalP 6. 예측: sp_P46923_TORZ_ECOLI 트리메틸아민-N-옥사이드 환원
 <h3 id="3-단백질-안정성에-미치는-영향-예측"><a class="header" href="#3-단백질-안정성에-미치는-영향-예측">3. 단백질 안정성에 미치는 영향 예측</a></h3>
 <p>단백질 영역의 병원성 변이와 관련된 속성 중 하나는 치환이 단백질 안정성에 영향을 미치는지 여부이다. Bioinformatic Sweeties에서는 기계 학습과 서포트 벡터 머신(SVM)의 입력으로 사용되는 서열 프로파일을 기반으로 한 고전적인 예측 도구인 INPS 를 사용할 수 있다. 조만간 임베딩 기술과 딥러닝을 기반으로 한 아직 출시되지 않은 또 다른 예측 도구 가 보완될 예정이다. INPS는 단백질 변이와 관련된 자유 에너지 변화(DDG)를 계산한다(그림 4). INPS에 따르면, 6개의 병원성 변이 중 3개만이 단백질 안정성에 영향을 미친다.</p>
 <p><strong>서열 특징 뷰</strong></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/335445459def365766a7936b5ec4a7cc4a90938833f37c06c5546ae6ebf3ce.jpg" alt=""><span class="img-wrapper"><img src="images/335445459def365766a7936b5ec4a7cc4a90938833f37c06c5546ae6ebf3ce.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/335445459def365766a7936b5ec4a7cc4a90938833f37c06c5546ae6ebf3ce54.jpg" alt=""><span class="img-wrapper"><img src="images/335445459def365766a7936b5ec4a7cc4a90938833f37c06c5546ae6ebf3ce54.jpg" alt=""></span></label>
 그림 3 E-pRSA 및 ISPRED-SEQ의 출력 결과. E-pRSA 에서의 단백질 서열 임베딩 체계는 상대적 용매 접근성 예측을 향상시킨다. 또한 동일한 절차를 통해 상호작용 부위 예측 성능도 개선되었다 . 두 예측 도구는 동일한 웹사이트에서 작동한다. 출력 결과에서는 노출된 잔기를 상호작용 부위와 연관 지을 수 있다. 주황색과 파란색은 단백질 서열을 따라 노출된 영역과 매몰된 영역을 식별한다. 빨간색은 상호작용 부위를 나타낸다. 그림에서는 병원성 변이인 R419H를 포함하는 영역이 강조되어 있으며 이 잔기가 매몰되어 있고 단백질 상호작용 부위가 아님을 보여준다.</p>
 <h3 id="3-다양한-도구의-결과-비교"><a class="header" href="#3-다양한-도구의-결과-비교">3. 다양한 도구의 결과 비교</a></h3>
 <p>표 1에는 예측 결과를 요약했다. RCDP3와 관련된 6개의 알려진 병원성 변이를 고려할 때, 이들은 모두 병원성으로 정확히 예측되었으며 내부에 매몰되어 있고 상호작용 부위에 관여하지 않는 것으로 나타났다. 우리는 동일한 작업에 대한 다른 최신 예측 도구들과 비교한 후 중립, 불안정화 및 안정화 변이 사이의 임계값을 이전에 정의한 바 있다 .</p>
@@ -1459,7 +1459,7 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 <p>단백질 ID: sp_O00116_ADAS_HUMAN</p>
 <p>단백질 길이: 658</p>
 <p><strong>서열 뷰</strong></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/15338606bdf8b4234ac17d93809f204d8b05b5767b8331ef7da6fee33ad77ee.jpg" alt=""><span class="img-wrapper"><img src="images/15338606bdf8b4234ac17d93809f204d8b05b5767b8331ef7da6fee33ad77ee.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/15338606bdf8b4234ac17d93809f204d8b05b5767b8331ef7da6fee33ad77ee3.jpg" alt=""><span class="img-wrapper"><img src="images/15338606bdf8b4234ac17d93809f204d8b05b5767b8331ef7da6fee33ad77ee3.jpg" alt=""></span></label>
 그림 4 INPS 출력 결과. INPS 는 서열로부터 단백질 안정성에 미치는 비동의적 변이(non-synonymous variations)의 영향을 주석 처리하는 예측 도구다. 이는 SVM 회귀를 기반으로 하며 단백질 서열의 단일 지점 변이에 따른 열역학적 자유 에너지 변화를 예측하도록 훈련되었다. 6개 중 3개에서 결과가 나타난다.</p>
 <p><strong>변이 안정성 변화 (DDG) 단위: kcal/mol</strong></p>
 <table>
@@ -1476,7 +1476,7 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 
 <p>DDG $&lt;$ -1. kcal/mol인 불안정화 돌연변이는 빨간색으로 강조 표시된다.</p>
 <p>병원성 변이를 매핑하고 단백질 구조 내 위치가 표 1의 예측된 특징과 어느 정도 일치하는지 확인할 수 있다(그림 5, ).</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/d72228eb4ef9637e74f6a87e719ac67caf2f1cb872a1b0a4961328765153f5a.jpg" alt=""><span class="img-wrapper"><img src="images/d72228eb4ef9637e74f6a87e719ac67caf2f1cb872a1b0a4961328765153f5a.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/d72228eb4ef9637e74f6a87e719ac67caf2f1cb872a1b0a4961328765153f5a3.jpg" alt=""><span class="img-wrapper"><img src="images/d72228eb4ef9637e74f6a87e719ac67caf2f1cb872a1b0a4961328765153f5a3.jpg" alt=""></span></label>
 그림 5 ESMFold(녹색) 및 AlphaFold2(보라색)로 예측된 ADAS_HUMAN(UniProt ID: O00116)의 3차원 구조 모델 시각화. 쌍별 모델은 Alpha&amp;ESMhFolds(https:/alpha-esmhfolds.biocomp.unibo.it/viewer/O00116)에서 다운로드되었다. 두 모델은 양호한 겹침(TM-score 0.88)을 보이다. 하늘색 영역은 단백질의 FAD 결합 도메인(Pfam PF, 잔기 206-345)을 나타내고 진한 파란색 영역은 FAD 연결 산화효소 C-말단 도메인(Pfam PF, 잔기 385-654)을 나타낸다. Pfam 도메인은 두 모델에서 겹치지만 N-말단에서는 겹치지 않는 영역이 존재한다. 본 사례 연구에서 특성화된 6개의 병원성 변이는 빨간색으로 표시되었다. 하나는 두 도메인 외부에 있고(R182Q), 하나는 하늘색 도메인(T309I, FAD 결합 도메인으로 주석 처리됨)에 있으며 4개는 진한 파란색 도메인의 동일한 베타 시트에 위치한다(R419H, L469P, E471K, T568M). 단백질의 N-말단에서 발견되는 3개의 양성 변이는 두 모델이 갈라지는 부분에 위치하며 이는 전이 펩타이드(1-58)에 해당한다. 그림에서 노란색으로 표시되었으며 점선이 두 모델의 대응하는 위치를 연결한다. E-pRSA는 6개의 병원성 변이를 매몰된 것으로 예측하며 이는 어느 모델을 채택하든 DSSP 공개 웹 서버(swift.cmbi.ru.nl/gv/dssp)에서 DSSP 프로그램 을 실행하여 확인할 수 있다. 병원성 변이의 RSA 값은 1%에서 5% 사이이다. 양성 변이(E-pRSA에서 노출된 것으로 예측됨)는 용매 접근이 가능하다(RSA 값 범위 86%~99%). 분자 시각화에는 PDBe Mol* v를 채택했다.</p>
 <h3 id="3-생물학적-과정-분석"><a class="header" href="#3-생물학적-과정-분석">3. 생물학적 과정 분석</a></h3>
 <p>마지막으로, 구성 요소 및 그 관계에 대한 상세한 정보를 포함하며 생물학적 과정 및 경로가 계층적 그래픽 구조로 조직된 Reactome 프레임워크 내에 단백질을 배치할 수 있다(https://curator.reactome.org/).</p>
@@ -1597,8 +1597,8 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 <p>진화적 관계가 매우 먼 경우에는 서열의 변이가 심해져 관련성을 감지하기가 더욱 어려워진다. 단백질 구조는 서열보다 진화 속도가 느리다는 점을 고려할 때, 3D 구조 중첩을 통한 유사성 감지가 더 높은 민감도를 제공할 수 있다[23~27]. 그럼에도 불구하고 대부분의 상황에서는 서열 검색 방법이 여전히 더 빠르고 편리하다.</p>
 <p>한편, 수억 개의 레이블 없는 단백질 서열에 대해 마스킹된 아미노산 예측과 같은 자기 지도 학습 과제를 수행하며 학습된 ESM[28~31] 및 ProtTrans와 같은 단백질 언어 모델(PLM)은 다양한 하위 과제에서 인상적인 성능을 보여주었다. 여기에는 이차 구조 예측 및 접촉 예측과 같은 구조 관련 과제가 포함된다. 최근 DEDAL, DeepBLAST, 그리고 최신 pLM-BLAST 등은 단백질 서열의 심층 표현을 Smith-Waterman(SW)이나 Needleman-Wunsch(NW) 같은 정렬 알고리즘과 통합함으로써 더 정확한 쌍별 서열 정렬과 상동성 감지가 가능함을 입증했다. 그러나 대규모 단백질 서열 검색에 단백질 언어 모델이 완전히 활용되지는 못하고 있다.</p>
 <p>본 연구에서는 서열 검색의 범용성과 효율성을 유지하면서 민감도를 높이기 위해 PLMSearch(그림 1a~c , ’PLMSearch: Protein language model powers accurate and fast sequence search for remote homology 2024’에서 Nature Communications의 허가를 받아 재수록)를 소개한다. 또한 단백질 언어 모델을 바탕으로 PLMSearch가 식별한 상동 쌍을 정밀하게 정렬하도록 설계된 도구인 PLMAlign(그림 1d)을 함께 제시한다. 각 방법의 아키텍처를 개괄하고 웹 서버 사용법 및 결과 해석에 관한 상세 가이드를 제공한다. 마지막으로 우리가 제공하는 방대한 오픈 소스 자원을 활용하여 로컬이나 클라우드에서 PLMSearch 및 PLMAlign을 실행하고 실험 결과를 재현하는 방법을 설명한다.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/42b5b27e62b6458dcc2d68d685bf018942b53f6d220e31fc8a80d8736e28a.jpg" alt=""><span class="img-wrapper"><img src="images/42b5b27e62b6458dcc2d68d685bf018942b53f6d220e31fc8a80d8736e28a.jpg" alt=""></span></label></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/1824984fc6d2de03228e60986a2940d54aa3a55e4fa8bf2bfeb8798ee3a380c.jpg" alt=""><span class="img-wrapper"><img src="images/1824984fc6d2de03228e60986a2940d54aa3a55e4fa8bf2bfeb8798ee3a380c.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/42b5b27e62b6458dcc2d68d685bf018942b53f6d220e31fc8a80d8736e28a087.jpg" alt=""><span class="img-wrapper"><img src="images/42b5b27e62b6458dcc2d68d685bf018942b53f6d220e31fc8a80d8736e28a087.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/1824984fc6d2de03228e60986a2940d54aa3a55e4fa8bf2bfeb8798ee3a380c7.jpg" alt=""><span class="img-wrapper"><img src="images/1824984fc6d2de03228e60986a2940d54aa3a55e4fa8bf2bfeb8798ee3a380c7.jpg" alt=""></span></label>
 그림 1 PLMSearch 및 PLMAlign 개요</p>
 <p>재료 및 방법</p>
 <h3 id="2-아키텍처"><a class="header" href="#2-아키텍처">2. 아키텍처</a></h3>
@@ -1609,7 +1609,7 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 <p>또한 원본 논문에 따르면, 모든 단백질 쌍에 대해 실제 구조 유사성(TM-score)을 계산하는 대신 SS-예측기를 사용하여 유사도를 추정할 경우 SS-예측기(10초)와 PLMSearch(4초) 모두 현존하는 방법 중 가장 빠른 축에 속하며 TM-align(11,303초)보다 40,000배 이상 빠른 속도를 달성했다.</p>
 <p>종합적으로 PLMSearch는 정확도와 속도 사이의 최적의 균형을 제공하며 일관되게 최상위권의 성적을 기록하고 있다. 특히 MMseqs2와 마찬가지로 수백만 개의 쿼리-타겟 단백질 쌍을 몇 초 내에 처리할 수 있으면서도 민감도는 3배 이상 높으며 이는 최첨단 구조 검색 방식에 필적하는 수준이다. 아울러 PLMSearch + PLMAlign 통합 파이프라인은 정렬을 제공하지 못하는 PLMSearch의 한계를 해결하는 동시에, 사전 필터링 없이 PLMAlign을 직접 사용할 때 발생하는 비효율성을 방지하여 전체 시스템의 효율성을 보장한다.</p>
 <p>PLMSearch는 CPU(512GB RAM 기반 64 * Intel(R) Xeon(R) CPU E v @ 2. GHz)만을 사용하는 공개 웹 서버에서도 뛰어난 효율성을 보여준다. 쿼리 단백질을 Swiss-Prot(56.8만 개 단백질) 및 UniRef50(5,360만 개 단백질)에 대해 검색한 뒤 PLMAlign을 사용하여 상위 10개 타겟과 정렬하는 데 각각 약 0.2분과 2.3분이 소요된다(그림 2). 이러한 효율성은 PLMSearch가 모든 타겟 단백질에 대한 임베딩을 미리 생성하여 로드해두기 때문에 가능하다. 이 전략을 통해 매개변수가 많은 단백질 언어 모델의 반복적인 순방향 전파 과정을 생략하고 디스크에서 RAM으로 임베딩을 로드하는 시간을 최소화할 수 있다. 결과적으로 SS-예측기 네트워크를 단 한 번만 통과시키면 수백만 개의 쿼리-타겟 쌍에 대한 유사도를 예측할 수 있다.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/5759540c63b29a731324c04768c5571ea86653ae200a54fa63f1982ed7b366f.jpg" alt=""><span class="img-wrapper"><img src="images/5759540c63b29a731324c04768c5571ea86653ae200a54fa63f1982ed7b366f.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/5759540c63b29a731324c04768c5571ea86653ae200a54fa63f1982ed7b366f6.jpg" alt=""><span class="img-wrapper"><img src="images/5759540c63b29a731324c04768c5571ea86653ae200a54fa63f1982ed7b366f6.jpg" alt=""></span></label>
 그림 2</p>
 <h2 id="웹-서버"><a class="header" href="#웹-서버">웹 서버</a></h2>
 <p>PLMSearch와 PLMAlign의 웹 서버 인터페이스는 사용자 친화적이다. PLMSearch는 https://dmiip.sjtu.edu.cn/PLMSearch 에서, PLMAlign은 https://dmiip.sjtu.edu.cn/PLMAlign 에서 무료로 이용할 수 있다. 최신 웹 브라우저(Firefox, Internet Explorer, Microsoft Edge, Mac Safari, Chrome 등)와 인터넷 연결만 있으면 웹 서버에 접속할 수 있다.</p>
@@ -1621,9 +1621,9 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 <li>단백질 서열 입력: 제공된 텍스트 영역에 서열을 직접 입력하거나 파일로 업로드할 수 있다. 두 방법을 모두 사용할 경우 업로드된 파일의 서열이 우선적으로 처리된다. FASTA 형식만 허용되며 모든 서열은 표준 단일 문자 아미노산 코드(ACDEFGHIKLMNPQRSTVWYVBZX*)로 작성되어야 한다.</li>
 <li>타겟 데이터셋 선택: 타겟 데이터셋으로 Swiss-Prot(56.8만 개 단백질), PDB(68만 개 단백질), UniRef50(5,360만 개 단백질), 또는 쿼리 데이터셋 자체(Self) 중 하나를 선택할 수 있다.</li>
 </ol>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/d4b873334b27415f81548a43760708b4b311e2a8212d4ecdd5edee5167be.jpg" alt=""><span class="img-wrapper"><img src="images/d4b873334b27415f81548a43760708b4b311e2a8212d4ecdd5edee5167be.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/d4b873334b27415f81548a43760708b4b311e2a8212d4ecdd5edee5167be3082.jpg" alt=""><span class="img-wrapper"><img src="images/d4b873334b27415f81548a43760708b4b311e2a8212d4ecdd5edee5167be3082.jpg" alt=""></span></label>
 그림 3</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/03dc084c4555c0ae399385706cf71918d44a2ab8df92f631f28403e68095d.jpg" alt=""><span class="img-wrapper"><img src="images/03dc084c4555c0ae399385706cf71918d44a2ab8df92f631f28403e68095d.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/03dc084c4555c0ae399385706cf71918d44a2ab8df92f631f28403e68095d973.jpg" alt=""><span class="img-wrapper"><img src="images/03dc084c4555c0ae399385706cf71918d44a2ab8df92f631f28403e68095d973.jpg" alt=""></span></label>
 그림 4 제출 후 나타나는 PLMSearch 가이드 페이지</p>
 <ol start="3">
 <li>방법 선택: PLMSearch 또는 SS-예측기 중 하나를 선택할 수 있다. 간단한 설명은 다음과 같다.</li>
@@ -1635,7 +1635,7 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/7d59087e390e2019282f95aae5efcca14f1b96bb90564200f4a8bd88fe154dde.jpg" alt=""><span class="img-wrapper"><img src="images/7d59087e390e2019282f95aae5efcca14f1b96bb90564200f4a8bd88fe154dde.jpg" alt=""></span></label>
 그림 5</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/44a543a167e50b1b8a0f1ed629a673c85084df2aac2b5450097ce208df637b.jpg" alt=""><span class="img-wrapper"><img src="images/44a543a167e50b1b8a0f1ed629a673c85084df2aac2b5450097ce208df637b.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/44a543a167e50b1b8a0f1ed629a673c85084df2aac2b5450097ce208df637b02.jpg" alt=""><span class="img-wrapper"><img src="images/44a543a167e50b1b8a0f1ed629a673c85084df2aac2b5450097ce208df637b02.jpg" alt=""></span></label>
 그림 6</p>
 <p>“1723984300“이 된다. “Reset” 버튼을 사용하여 모든 입력값을 초기화할 수도 있다.</p>
 <ol start="5">
@@ -1686,7 +1686,7 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 • Score: 쿼리-타겟 쌍과 해당 점수이다.
 • Alignment: 쿼리-타겟 쌍의 서열 정렬 결과다.
 • Sorted score: ’Score’와 동일하지만 단백질 쌍이 점수 높은 순으로 정렬되어 있다.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/50139c6c2c5b8989e263765a0c63e7558de6e19bf9df55e29609313484e3a.jpg" alt=""><span class="img-wrapper"><img src="images/50139c6c2c5b8989e263765a0c63e7558de6e19bf9df55e29609313484e3a.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/50139c6c2c5b8989e263765a0c63e7558de6e19bf9df55e29609313484e3a101.jpg" alt=""><span class="img-wrapper"><img src="images/50139c6c2c5b8989e263765a0c63e7558de6e19bf9df55e29609313484e3a101.jpg" alt=""></span></label>
 그림 8</p>
 <h4 id="미리보기-1"><a class="header" href="#미리보기-1">미리보기</a></h4>
 <p>각 테이블은 쿼리 단백질별로 제시된다.</p>
@@ -1886,7 +1886,7 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 <h3 id="2-아키텍처-1"><a class="header" href="#2-아키텍처-1">2. 아키텍처</a></h3>
 <p>최근 우리는 입력 단백질 서열에서 단백질-펩타이드 결합 잔기를 예측하는 PepBCL 방법을 개발했다. 우리 방법은 효율적인 4개 모듈 설계에 기반한다(그림 1 참조). 첫째, 서열 임베딩 모듈을 사용하여 입력 단백질을 표현한다. 둘째, 이러한 임베딩을 BERT 기반 인코더 모듈에서 처리한다. 셋째, 대조 학습 모듈이 특징 표현을 최적화한다. 넷째, 출력 모듈이 최종 예측을 생성한다. 아래에서 보다 상세히 설명한다.</p>
 <p>서열 임베딩 모듈에서는 정의된 어휘 사전에 따라 원시 단백질 서열을 디지털 서열로 변환한다. 각 아미노산은 숫자 값으로 매핑되며 희귀 아미노산은 특정 숫자로 일괄 대체된다. 인코딩된 벡터는 사전 학습된 임베딩 레이어에 의해 임베딩되어</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/c08dbed54e450538e822b667c752350acf9c33df03f42aa0d7e5eea86f1ca.jpg" alt=""><span class="img-wrapper"><img src="images/c08dbed54e450538e822b667c752350acf9c33df03f42aa0d7e5eea86f1ca.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/c08dbed54e450538e822b667c752350acf9c33df03f42aa0d7e5eea86f1ca577.jpg" alt=""><span class="img-wrapper"><img src="images/c08dbed54e450538e822b667c752350acf9c33df03f42aa0d7e5eea86f1ca577.jpg" alt=""></span></label>
 그림 1 PepBCL 방법의 아키텍처. 4개의 모듈은 해당 문자 (a), (b), (c), (d)로 표시된다. (a) 서열 임베딩 모듈은 원시 단백질 서열을 수치형 임베딩으로 변환한다. (b) ProtBert-BFD 모델을 사용하는 서열 임베딩 모듈. (c) BERT 기반 인코더 모듈은 멀티 헤드 어텐션을 적용하여 아미노산 간의 문맥적 관계를 포착하고 고차원 특징 표현을 생성한다. (d) 출력 모듈은 특징 벡터를 잔기 수준의 펩타이드 결합 확률로 변환한다. (e) 대조 학습 모듈 최적화.</p>
 <p>개선된 초기 임베딩을 생성한다. BERT 기반 인코더 모듈에서는 21억 개의 단백질 서열 로 학습된 ProtBert-BFD 라는 사전 학습 BERT 모델을 활용한다. 이 모듈은 멀티 헤드 어텐션을 적용하여 아미노산 간의 문맥적 관계를 포착하고 고차원 특징 표현을 생성한다. 이러한 표현은 완전 연결 레이어(fully connected layers)를 통해 차원을 축소하고 예측 정확도를 높이도록 정제된다. PepBCL의 혁신적인 구성 요소인 대조 학습 모듈은 대조 손실 함수(contrastive loss function)를 적용하여 결합 부위와 비결합 부위 간의 특징 구별력을 높이다. 이 모듈은 양성 및 음성 샘플 쌍으로부터 학습함으로써 결합 부위 데이터셋에 내재된 불균형 문제를 해결하도록 설계되었다. 출력 모듈에서는 이전 모듈에서 생성된 잔기 표현 벡터를 다층 퍼셉트론(MLP)에 입력하여 특징 벡터를 잔기 수준의 범주형 출력으로 변환한다. 이 모듈은 잔기 수준의 펩타이드 결합 확률을 생성하고 입력 서열의 각 잔기가 펩타이드와 결합하는지 여부를 결정한다.</p>
 <p>PepBCL의 아키텍처는 복잡한 특징 엔지니어링이나 구조 데이터에 의존하지 않고 원시 단백질 서열을 처리하면서도 정확한 예측을 제공하도록 설계되었다. 사전 학습된 언어 모델과 대조 학습을 활용함으로써 PepBCL은 단백질-펩타이드 결합 부위 예측을 위한 보다 자동화되고 확장 가능한 솔루션을 제공한다.</p>
@@ -1898,7 +1898,7 @@ e 각각 결합 부위 및 효소 활성에 중요한 부위임</p>
 <p>87% 이상의 단백질 서열에 대해 높은 AUC 값을 유지하여 다양한 맥락에서 견고한 예측 능력을 보여주었다. 이러한 지표 외에도 PepBCL은 불균형 데이터를 처리하는 면에서 상당한 개선을 보여주었다. 대조 학습 모듈은 결합 부위와 비결합 부위 특징 사이의 분리도를 높임으로써 보다 정확한 예측에 기여했다. 대조 학습 모듈을 제거한 절제 연구(ablation studies) 결과 성능이 뚜렷하게 하락하여 해당 모듈의 중요성이 입증되었다.</p>
 <h4 id="2-실행-시간"><a class="header" href="#2-실행-시간">2.. 실행 시간</a></h4>
 <p>최신 GPU(Nvidia RTX 3090)를 사용하여 PepBind와 대비되는 PepBCL의 계산 효율성을 평가했다. 그림 2에서 보듯, 단일 단백질(PDBID: 1a81A)에 대한 PepBCL의 실행 시간은 약 28초이며 10개의 단백질을 처리하는 데는 약 44초가 걸린다. 반면 PepBind는 단일 단백질 처리에 약 600초가 소요된다. 이러한 처리 시간의 현저한 차이는 PepBCL의 우수한 계산 효율성을 입증한다. 우리 방법은 PyTorch 프레임워크를 사용하는 Python으로 구현되어 GPU 자원을 최적으로 활용할 수 있다. 또한 CPU에서 PepBCL을 실행하는 방법에 대한 가이드도 제공한다(참고 1 참조).</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/ad235ecc4d56e60533b56af49a43ada54a1f710df597ad284c4cc26234e226c.jpg" alt=""><span class="img-wrapper"><img src="images/ad235ecc4d56e60533b56af49a43ada54a1f710df597ad284c4cc26234e226c.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/ad235ecc4d56e60533b56af49a43ada54a1f710df597ad284c4cc26234e226c8.jpg" alt=""><span class="img-wrapper"><img src="images/ad235ecc4d56e60533b56af49a43ada54a1f710df597ad284c4cc26234e226c8.jpg" alt=""></span></label>
 그림 2 우리 방법과 PepBind 모델 간의 소요 시간 비교</p>
 <p>종합적인 비교를 위해 그림 2는 세 가지 구체적인 실행 시나리오를 보여준다. PepBind-1(PepBind가 한 서열을 처리하는 시간), PepBCL-1(PepBCL이 한 서열을 처리하는 시간), 그리고 PepBCL-10(PepBCL이 10개 서열을 처리하는 시간)인다. PepBCL-10 테스트를 위해 단일 서열(1a81A)을 10번 반복하여 다중 단백질 예측 시나리오를 시뮬레이션했다. 이러한 결과는 PepBCL이 대규모 단백질 데이터셋을 효율적으로 처리할 수 있음을 나타내며 특히 전체 프로테옴이나 게놈의 고속 대량 분석에 적합함을 시사한다. 그림 2에 시각화된 것처럼 한 서열에서 열 서열로 늘어날 때 처리 시간 증가가 최소한이라는 점은 PepBCL의 확장성과 대규모 단백질-펩타이드 결합 부위 예측의 잠재력을 더욱 강조한다. 실행 시간에 영향을 미치는 요인에 대한 논의는 참고 2에 제시되어 있다.</p>
 <h2 id="pepbcl의-재현"><a class="header" href="#pepbcl의-재현">PepBCL의 재현</a></h2>
@@ -2076,8 +2076,8 @@ pred_class = (pred_prob_positive &gt; threshold).long()
         results = esm2(batch_tokens, repr_layers=[6], return_contacts=False)
         token_Representations = results["representations"][6].cpu()  # 각 아미노산 잔기에 대해 표현이 생성됨. 예를 들어 잔기가 3개면 출력 형태는 3 x 320이며 3은 잔기 수이고 320은 단일 잔기에 대한 벡터임
 </code></pre>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/9e0330c24ccc4ec82f7ad39d76aab6003d18373b3b6a2a43dbdc05e43f3645b.jpg" alt=""><span class="img-wrapper"><img src="images/9e0330c24ccc4ec82f7ad39d76aab6003d18373b3b6a2a43dbdc05e43f3645b.jpg" alt=""></span></label></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/7bdd5045fc4800fb933f977cded7af0fbcd2cdb2f1e37e2952309415abc396d.jpg" alt=""><span class="img-wrapper"><img src="images/7bdd5045fc4800fb933f977cded7af0fbcd2cdb2f1e37e2952309415abc396d.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/9e0330c24ccc4ec82f7ad39d76aab6003d18373b3b6a2a43dbdc05e43f3645b9.jpg" alt=""><span class="img-wrapper"><img src="images/9e0330c24ccc4ec82f7ad39d76aab6003d18373b3b6a2a43dbdc05e43f3645b9.jpg" alt=""></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/7bdd5045fc4800fb933f977cded7af0fbcd2cdb2f1e37e2952309415abc396d2.jpg" alt=""><span class="img-wrapper"><img src="images/7bdd5045fc4800fb933f977cded7af0fbcd2cdb2f1e37e2952309415abc396d2.jpg" alt=""></span></label></p>
 <p>그림 1 (a) 1단계부터 (b) 2단계, (c) 3단계까지 본 프로토콜을 Google Colab에서 사용하기 위한 가이드라인</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/74ab26e353b6fe4e11ff71aa21af41a313750142cd3e3ba827925d336ca318ae.jpg" alt=""><span class="img-wrapper"><img src="images/74ab26e353b6fe4e11ff71aa21af41a313750142cd3e3ba827925d336ca318ae.jpg" alt=""></span></label>
 (c)
@@ -2299,7 +2299,7 @@ dataset.to_excel('new_data_prediction_result.xlsx')
 <h2 id="재료-5"><a class="header" href="#재료-5">재료</a></h2>
 <h3 id="2-clape의-모델-아키텍처"><a class="header" href="#2-clape의-모델-아키텍처">2. CLAPE의 모델 아키텍처</a></h3>
 <p>단백질-리간드 결합 부위 예측을 위한 포괄적인 프레임워크를 제공하고자 CLAPE 모델을 개발했다. 그림 1에 나타난 CLAPE의 전체 아키텍처는 서열 임베딩 모듈, 백본 네트워크 모듈, 손실 계산 모듈의 세 가지 핵심 모듈로 구성된다. 서열 임베딩 모듈에서는 사전 학습된 단백질 언어 모델인 ProtBert 를 활용하여 단백질 서열을 인코딩하고 잔기 수준의 특징을 추출한다. 추출된 특징은 백본 네트워크에서 처리되는데, CLAPE 모델에서는 4층의 1D 합성곱 신경망(CNN)으로 구성되었다. 손실 계산 모듈은 이진 분류 손실에 따라 유도되는 대조 손실 함수를 사용한다.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fe8674583848a6013932e533566532e92bde5ab688e85ea17ca755036eded.jpg" alt=""><span class="img-wrapper"><img src="images/fe8674583848a6013932e533566532e92bde5ab688e85ea17ca755036eded.jpg" alt=""></span></label>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fe8674583848a6013932e533566532e92bde5ab688e85ea17ca755036eded638.jpg" alt=""><span class="img-wrapper"><img src="images/fe8674583848a6013932e533566532e92bde5ab688e85ea17ca755036eded638.jpg" alt=""></span></label>
 그림 1 CLAPE 모델 아키텍처의 개략도. 서열 임베딩 모듈은 사전 학습된 단백질 언어 모델을 특징 추출기로 사용하여 번거로운 수동 특징 추출 과정을 생략할 수 있게 해준다. 백본 네트워크 모듈은 다양한 신경망의 유연한 구현을 통해 이러한 임베딩을 처리한다. 손실 계산 모듈은 분류 손실과 대조 손실을 계산하여 역전파를 통해 모델을 정교화하는 역할을 담당한다. 또한 서열 임베딩 모듈에는 다양한 사전 학습 단백질 언어 모델을 적용할 수 있다. 다음 섹션에서는 모델의 각 구성 요소를 수정할 수 있도록 설계된 CLAPE의 학습 체계를 소개한다.</p>
 <h3 id="2-clape의-예측-성능"><a class="header" href="#2-clape의-예측-성능">2. CLAPE의 예측 성능</a></h3>
 <p>원래의 연구 논문에서 CLAPE-DB(DNA 결합), CLAPE-RB(RNA 결합), CLAPE-AB(항체-항원 결합)로 명명된 CLAPE 시리즈 모델은 세 가지 리간드 결합 과업 모두에서 뛰어난 성능을 입증했다. DNA 결합 데이터셋에서 CLAPE-DB 모델은 모든 서열 기반 모델의 성능을 넘어섰으며 두 번째로 우수한 모델 대비 AUC가 9.6% 향상되는 상당한 발전을 이루었다. 놀랍게도 CLAPE-DB는 어떠한 구조 정보도 포함하지 않았음에도 불구하고 대부분의 구조 기반 모델보다 우수한 성능을 보였다. 나아가 품질이 낮은 예측 구조를 활용한 구조 기반 모델보다도 CLAPE-DB의 성능이 뛰어난 것으로 나타나, 고품질 구조 데이터가 없는 상황에서 단백질 언어 모델이 갖는 장점을 확인시켜 주었다. 또한 CLAPE-DB 모델은 교차 예측(cross-prediction) 설정에서도 탁월한 일반화 능력을 보였다. RNA 결합 및 항체-항원 결합 과업에서도 CLAPE-RB와 CLAPE-AB 모델은 기존 모델 대비 최상위권의 성능을 달성했다. 특히 CLAPE-AB 모델은 0.920이라는 비교적 높은 AUC를 기록하여 주어진 항체 서열의 파라토프(paratope)를 정확히 예측하는 실제 응용에서의 가능성을 시사했다.</p>
