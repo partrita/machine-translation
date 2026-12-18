@@ -67,7 +67,7 @@ author: 마틴 클레프만과 크리스 리코미니
 
 ### 운영 시스템 대 분석 시스템
 
-기업에서 데이터 시스템으로 일하는 경우, 데이터와 함께 일하는 여러 유형의 사람들을 접하게 될 것입니다. 첫 번째 유형은 읽기 및 업데이트 요청을 처리하는 서비스를 구축하는 백엔드 엔지니어입니다. 이러한 서비스는 종종 외부 사용자에게 직접 또는 다른 서비스를 통해 간접적으로 서비스합니다("마이크로서비스와 서버리스" 참조). 때로는 조직의 다른 부분에서 내부적으로 사용하기 위한 서비스가 있습니다.
+기업에서 데이터 시스템으로 일하는 경우, 데이터와 함께 일하는 여러 유형의 사람들을 접하게 될 것입니다. 첫 번째 유형은 읽기 및 업데이트 요청을 처리하는 서비스를 구축하는 백엔드 엔지니어입니다. 이러한 서비스는 종종 외부 사용자에게 직접 또는 다른 서비스를 통해 간접적으로 서비스합니다. 때로는 조직의 다른 부분에서 내부적으로 사용하기 위한 서비스가 있습니다.
 
 백엔드 서비스를 관리하는 팀 외에도, 일반적으로 조직의 데이터에 접근이 필요한 두 가지 다른 그룹이 있습니다. 조직의 활동에 대한 보고서를 생성하여 관리자가 더 나은 결정을 내릴 수 있도록 돕는 비즈니스 분석가(비즈니스 인텔리전스 또는 BI)와 데이터에서 새로운 통찰력을 찾거나 데이터 분석 및 머신러닝(ML)/AI를 통해 사용자 대면 제품 기능을 만드는 데이터 과학자입니다(예: 전자상거래 웹사이트에서 "X를 구매한 사용자는 Y도 구매했습니다" 추천, 위험 스코어링 또는 스팸 필터링과 같은 예측 분석, 검색 결과 순위 매기기).
 
@@ -115,7 +115,7 @@ author: 마틴 클레프만과 크리스 리코미니
 비즈니스 분석가와 데이터 과학자가 이러한 OLTP 시스템에 직접 쿼리하는 것은 여러 이유로 바람직하지 않습니다:
 
 - 관심 데이터가 여러 운영 시스템에 퍼져 있을 수 있어, 단일 쿼리에서 해당 데이터 세트를 결합하는 것이 어렵습니다(데이터 사일로로 알려진 문제).
-- OLTP에 적합한 스키마와 데이터 레이아웃은 분석에 덜 적합합니다("별 스키마와 눈송이 스키마: 분석을 위한 스키마" 참조).
+- OLTP에 적합한 스키마와 데이터 레이아웃은 분석에 덜 적합합니다.
 - 분석 쿼리는 상당히 비용이 많이 들 수 있으며, OLTP 데이터베이스에서 실행하면 다른 사용자의 성능에 영향을 미칠 수 있습니다.
 - OLTP 시스템은 보안 또는 규정 준수 이유로 사용자가 직접 접근할 수 없는 별도의 네트워크에 있을 수 있습니다.
 
@@ -129,7 +129,7 @@ author: 마틴 클레프만과 크리스 리코미니
 
 일부 데이터베이스 시스템은 하이브리드 트랜잭션/분석 처리(HTAP)를 제공합니다. 이는 한 시스템에서 다른 시스템으로 ETL을 요구하지 않고 단일 시스템에서 OLTP와 분석을 모두 가능하게 하는 것을 목표로 합니다. 그러나 많은 HTAP 시스템은 내부적으로 OLTP 시스템과 별도의 분석 시스템으로 구성되어 공통 인터페이스 뒤에 숨겨져 있으므로, 이 두 가지 간의 구별은 이러한 시스템이 작동 방식을 이해하는 데 여전히 중요합니다.
 
-게다가 HTAP가 존재하더라도, 서로 다른 목표와 요구 사항으로 인해 트랜잭션 시스템과 분석 시스템 간의 분리를 유지하는 것이 일반적입니다. 특히 각 운영 시스템이 자체 데이터베이스를 가지는 것이 좋은 관행으로 간주됩니다("마이크로서비스와 서버리스" 참조), 이는 잠재적으로 수백 개의 별도 운영 데이터베이스로 이어집니다. 반면 기업은 일반적으로 단일 데이터 웨어하우스를 보유하므로 비즈니스 분석가가 여러 운영 시스템의 데이터를 단일 쿼리에서 결합할 수 있습니다.
+게다가 HTAP가 존재하더라도, 서로 다른 목표와 요구 사항으로 인해 트랜잭션 시스템과 분석 시스템 간의 분리를 유지하는 것이 일반적입니다. 특히 각 운영 시스템이 자체 데이터베이스를 가지는 것이 좋은 관행으로 간주됩니다, 이는 잠재적으로 수백 개의 별도 운영 데이터베이스로 이어집니다. 반면 기업은 일반적으로 단일 데이터 웨어하우스를 보유하므로 비즈니스 분석가가 여러 운영 시스템의 데이터를 단일 쿼리에서 결합할 수 있습니다.
 
 따라서 HTAP는 데이터 웨어하우스를 대체하지 않습니다. 오히려 동일한 애플리케이션이 많은 수의 행을 스캔하는 분석 쿼리를 수행하면서도 개별 레코드를 낮은 지연 시간으로 읽고 업데이트해야 할 때 유용합니다. 사기 탐지가 그러한 워크로드를 포함할 수 있습니다.
 
@@ -137,14 +137,14 @@ author: 마틴 클레프만과 크리스 리코미니
 
 데이터 웨어하우스에서 데이터 레이크로
 
-데이터 웨어하우스는 종종 관계형 데이터 모델을 사용하며 SQL을 통해 쿼리됩니다(3장 참조), 아마도 전문 BI 소프트웨어를 사용하여. 이 모델은 비즈니스 분석가가 수행해야 하는 유형의 쿼리에 잘 작동하지만, 머신러닝 모델을 훈련하기 위해 데이터를 변환하는 것과 같은 작업을 수행하는 데이터 과학자의 요구 사항에는 덜 적합합니다:
+데이터 웨어하우스는 종종 관계형 데이터 모델을 사용하며 SQL을 통해 쿼리됩니다, 아마도 전문 BI 소프트웨어를 사용하여. 이 모델은 비즈니스 분석가가 수행해야 하는 유형의 쿼리에 잘 작동하지만, 머신러닝 모델을 훈련하기 위해 데이터를 변환하는 것과 같은 작업을 수행하는 데이터 과학자의 요구 사항에는 덜 적합합니다:
 
 - ML 모델을 훈련하는 데 적합한 형태로 데이터를 변환하기. 이는 종종 데이터베이스 테이블의 행과 열을 특성이라고 하는 수치 벡터 또는 행렬로 변환하는 것을 요구합니다. 훈련된 모델의 성능을 최대화하기 위해 이 변환을 수행하는 과정은 피처 엔지니어링이라고 불리며, 일반적으로 SQL로 표현하기 어려운 사용자 정의 코드를 필요로 합니다.
 - 텍스트 데이터(예: 제품 리뷰)에 자연어 처리(NLP) 기법을 사용하여 구조화된 정보를 추출해 내기(예: 저자의 감정이나 언급된 주제). 마찬가지로 데이터 과학자는 컴퓨터 비전 기법을 사용하여 사진에서 구조화된 정보를 추출해야 할 수 있습니다.
 
 SQL 데이터 모델에 ML 연산자를 추가하려는 노력과 관계형 기반 위에 효율적인 ML 시스템을 구축하려는 노력이 있었지만, 많은 데이터 과학자는 데이터 웨어하우스와 같은 관계형 데이터베이스에서 작업하기를 선호하지 않습니다. 대신, 많은 이들이 판다스와 사이킷런과 같은 Python 데이터 분석 라이브러리, R과 같은 통계 분석 언어, 스파크와 같은 분산 분석 프레임워크를 사용하기를 선호합니다. 우리는 "DataFrames, Matrices, and Arrays"에서 이것들을 더 다룰 것입니다.
 
-따라서 조직은 데이터 과학자가 사용하기에 적합한 형태로 데이터를 제공해야 할 필요가 있습니다. 그 답은 데이터 레이크입니다. 데이터 레이크는 분석에 유용할 수 있는 모든 데이터의 사본을 보유하는 중앙 집중식 데이터 저장소로, 운영 시스템에서 ETL 프로세스를 통해 얻습니다. 데이터 웨어하우스와의 차이점은 데이터 레이크가 단순히 파일을 포함하며 특정 파일 형식, 데이터 모델 또는 스키마를 강제하지 않는다는 것입니다. 데이터 레이크의 파일은 Avro 또는 Parquet[5 장 참조]과 같은 파일 형식으로 인코딩된 데이터베이스 레코드 모음일 수 있지만, 데이터 레이크는 텍스트, 이미지, 비디오, 센서 측정값, 희소 행렬, 특성 벡터, 게놈 서열 또는 다른 종류의 데이터를 포함할 수도 있습니다. 더 유연할 뿐만 아니라, 데이터 레이크는 객체 스토어("클라우드 네이티브 시스템 아키텍처" 참조)와 같은 상품화된 파일 스토리지를 사용할 수 있으므로 관계형 데이터 저장소보다 종종 더 저렴합니다.
+따라서 조직은 데이터 과학자가 사용하기에 적합한 형태로 데이터를 제공해야 할 필요가 있습니다. 그 답은 데이터 레이크입니다. 데이터 레이크는 분석에 유용할 수 있는 모든 데이터의 사본을 보유하는 중앙 집중식 데이터 저장소로, 운영 시스템에서 ETL 프로세스를 통해 얻습니다. 데이터 웨어하우스와의 차이점은 데이터 레이크가 단순히 파일을 포함하며 특정 파일 형식, 데이터 모델 또는 스키마를 강제하지 않는다는 것입니다. 데이터 레이크의 파일은 Avro 또는 Parquet과 같은 파일 형식으로 인코딩된 데이터베이스 레코드 모음일 수 있지만, 데이터 레이크는 텍스트, 이미지, 비디오, 센서 측정값, 희소 행렬, 특성 벡터, 게놈 서열 또는 다른 종류의 데이터를 포함할 수도 있습니다. 더 유연할 뿐만 아니라, 데이터 레이크는 객체 스토어와 같은 상품화된 파일 스토리지를 사용할 수 있으므로 관계형 데이터 저장소보다 종종 더 저렴합니다.
 
 ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어떤 경우에는 데이터 레이크가 운영 시스템에서 데이터 웨어하우스로 가는 경로의 중간 정류장이 되었습니다. 데이터 레이크는 운영 시스템에서 생성된 "원시" 형태의 데이터를 포함하며, 관계형 데이터 웨어하우스 스키마로의 변환은 없습니다. 이 접근 방식의 장점은 데이터의 각 소비자가 원시 데이터를 자신의 필요에 가장 적합한 형태로 변환할 수 있다는 것입니다. 때로는 "원시 데이터가 더 좋다"라는 스시 원칙이라고 불립니다.
 
@@ -152,7 +152,7 @@ ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어�
 
 분석 관행이 성숙해짐에 따라 조직은 데이터 운영 및 데이터 파이프라인의 관리에 점점 더 주의를 기울이고 있으며, 이는 예를 들어 DataOps 선언문에 담겨 있습니다. 이는 부분적으로 일반 데이터 보호 규정(GDPR)과 캘리포니아 소비자 개인정보 보호법(CCPA)과 같은 규정의 거버넌스, 개인정보 보호 및 규정 준수 문제로 인한 것입니다. 이는 "데이터 시스템, 법, 사회"와 14장에서 논의할 것입니다.
 
-또 다른 중요한 요소는 분석을 위한 데이터가 파일과 관계형 테이블뿐만 아니라 이벤트 스트림(12장 참조)으로 점점 더 제공된다는 점입니다. 파일 기반 데이터 분석을 사용하면 주기적으로(예: 매일) 분석을 다시 실행하여 데이터의 변화에 대응할 수 있지만, 스트림 처리는 분석 시스템이 이벤트에 훨씬 더 빠르게(초 단위로) 대응할 수 있게 합니다. 애플리케이션과 그 시간 민감도에 따라 스트림 처리 접근 방식은 예를 들어 잠재적으로 사기 행위나 학대 행위를 식별하고 차단하는 데 유용할 수 있습니다.
+또 다른 중요한 요소는 분석을 위한 데이터가 파일과 관계형 테이블뿐만 아니라 이벤트 스트림으로 점점 더 제공된다는 점입니다. 파일 기반 데이터 분석을 사용하면 주기적으로(예: 매일) 분석을 다시 실행하여 데이터의 변화에 대응할 수 있지만, 스트림 처리는 분석 시스템이 이벤트에 훨씬 더 빠르게(초 단위로) 대응할 수 있게 합니다. 애플리케이션과 그 시간 민감도에 따라 스트림 처리 접근 방식은 예를 들어 잠재적으로 사기 행위나 학대 행위를 식별하고 차단하는 데 유용할 수 있습니다.
 
 일부 경우 분석 시스템의 출력은 운영 시스템에 제공됩니다(이 프로세스는 때때로 역 ETL로 알려져 있습니다). 예를 들어 분석 시스템의 데이터를 훈련한 ML 모델은 최종 사용자에게 "X를 구매한 사용자는 Y도 구매했습니다"와 같은 추천을 생성하기 위해 프로덕션에 배포될 수 있습니다. 머신러닝 모델은 TFX, Kubeflow 또는 MLflow와 같은 전문 도구를 사용하여 운영 시스템에 배포될 수 있습니다.
 
@@ -162,7 +162,7 @@ ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어�
 
 진실 기록 시스템
 
-진실 기록 시스템(소스 오브 트루스라고도 함)은 데이터의 권위 있거나 표준 버전을 보유합니다. 사용자 입력과 같은 새로운 데이터가 들어오면 먼저 여기에 기록됩니다. 각 사실은 정확히 한 번 표현됩니다(표현은 일반적으로 정규화됩니다; "정규화, 비정규화 및 조인" 참조). 다른 시스템과 진실 기록 시스템 사이에 불일치가 있는 경우, 진실 기록 시스템의 값이(정의상) 올바른 값입니다.
+진실 기록 시스템(소스 오브 트루스라고도 함)은 데이터의 권위 있거나 표준 버전을 보유합니다. 사용자 입력과 같은 새로운 데이터가 들어오면 먼저 여기에 기록됩니다. 각 사실은 정확히 한 번 표현됩니다(표현은 일반적으로 정규화됩니다). 다른 시스템과 진실 기록 시스템 사이에 불일치가 있는 경우, 진실 기록 시스템의 값이(정의상) 올바른 값입니다.
 
 파생 데이터 시스템
 
@@ -198,7 +198,7 @@ ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어�
 
 그러나 클라우드 서비스를 사용하는 것이 실제로 자체 호스팅보다 더 저렴하고 쉬운지는 기술과 시스템의 워크로드에 매우 의존합니다. 필요한 시스템을 설정하고 운영하는 경험이 이미 있고 부하가 상당히 예측 가능한 경우(즉, 필요한 머신 수가 크게 변동하지 않는 경우), 자체 머신을 구매하여 직접 소프트웨어를 실행하는 것이 종종 더 저렴합니다.
 
-반면에 배포 및 운영 방법을 이미 알고 있지 않은 시스템이 필요한 경우, 클라우드 서비스를 채택하는 것이 시스템을 관리하는 방법을 배우는 것보다 종종 더 쉽고 빠릅니다. 시스템을 유지하고 운영하기 위해 직원을 고용하고 교육하는 데 비용이 많이 들 수 있습니다. 클라우드를 사용하더라도 여전히 운영 팀이 필요합니다("클라우드 시대의 운영" 참조), 하지만 기본 시스템 관리를 아웃소싱하면 팀이 더 높은 수준의 문제에 집중할 수 있습니다.
+반면에 배포 및 운영 방법을 이미 알고 있지 않은 시스템이 필요한 경우, 클라우드 서비스를 채택하는 것이 시스템을 관리하는 방법을 배우는 것보다 종종 더 쉽고 빠릅니다. 시스템을 유지하고 운영하기 위해 직원을 고용하고 교육하는 데 비용이 많이 들 수 있습니다. 클라우드를 사용하더라도 여전히 운영 팀이 필요합니다, 하지만 기본 시스템 관리를 아웃소싱하면 팀이 더 높은 수준의 문제에 집중할 수 있습니다.
 
 시스템 운영을 해당 시스템을 전문으로 하는 회사에 아웃소싱하면 제공업체가 많은 고객에게 서비스를 제공하면서 얻은 운영 전문 지식으로 인해 더 나은 서비스를 제공할 수 있습니다. 반면, 자신이 서비스를 실행하면 특정 워크로드에 잘 작동하도록 구성하고 조정할 수 있습니다. 클라우드 서비스는 귀하를 대신하여 그러한 맞춤화를 기꺼이 수행하지 않을 가능성이 높습니다.
 
@@ -254,7 +254,7 @@ ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어�
 
 운영의 역할은 서비스가 사용자에게 안정적으로 제공되도록 보장하는 것(인프라 구성 및 애플리케이션 배포 포함)과 안정적인 프로덕션 환경을 보장하는 것(문제 모니터링 및 진단 포함)입니다. 자체 호스팅 시스템에서 운영은 전통적으로 개별 머신 수준에서 상당한 작업을 포함합니다. 예를 들어 용량 계획(사용 가능한 디스크 공간 모니터링 및 공간 부족 전에 더 많은 디스크 추가), 새 머신 프로비저닝, 서비스를 한 머신에서 다른 머신으로 이동, 운영 체제 패치 설치 등입니다.
 
-많은 클라우드 서비스는 개별 머신을 숨기는 API를 제공합니다. 예를 들어, 클라우드 스토리지는 고정 크기 디스크를 미터링된 청구로 대체하여 용량 필요 사전 계획 없이 데이터를 저장할 수 있으며, 사용된 공간에 따라 요금이 부과됩니다. 또한, 많은 클라우드 서비스는 개별 머신이 실패하더라도 높은 가용성을 유지합니다("신뢰성 및 내결함성" 참조).
+많은 클라우드 서비스는 개별 머신을 숨기는 API를 제공합니다. 예를 들어, 클라우드 스토리지는 고정 크기 디스크를 미터링된 청구로 대체하여 용량 필요 사전 계획 없이 데이터를 저장할 수 있으며, 사용된 공간에 따라 요금이 부과됩니다. 또한, 많은 클라우드 서비스는 개별 머신이 실패하더라도 높은 가용성을 유지합니다.
 
 개별 머신에서 서비스로의 이러한 강조점 전환은 운영 역할의 변화와 수반되었습니다. 신뢰할 수 있는 서비스를 제공한다는 고차원적 목표는 동일하지만, 프로세스와 도구는 진화했습니다.
 
@@ -270,7 +270,7 @@ ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어�
 
 클라우드 서비스 고객은 여전히 운영이 필요하지만, 특정 작업에 가장 적합한 서비스를 선택하고, 서비스 간을 통합하며, 한 서비스에서 다른 서비스로 마이그레이션하는 것과 같은 다른 측면에 집중합니다. 미터링된 청구가 기존 의미의 용량 계획 필요성을 제거하지만, 불필요한 클라우드 리소스에 비용을 낭비하지 않기 위해 어떤 목적으로 어떤 리소스를 사용하는지 아는 것이 여전히 중요합니다. 용량 계획은 재무 계획이 되고, 성능 최적화는 비용 최적화가 됩니다. 또한, 클라우드 서비스에는 한 번에 동시에 실행할 수 있는 프로세스의 최대 수와 같은 리소스 제한 또는 할당량이 있으며, 이것에 도달하기 전에 알고 계획해야 합니다.
 
-클라우드 서비스를 채택하는 것은 자체 인프라를 프로비저닝하고 실행하는 것보다 더 쉽고 빠를 수 있지만, 여전히 클라우드 서비스를 사용하는 방법을 배우고 그 제한 사항을 우회해야 할 수도 있습니다. 점점 더 많은 벤더가 서로 다른 사용 사례를 대상으로 더 넓은 범위의 클라우드 서비스를 제공함에 따라 서비스 간 통합이 특히 큰 도전 과제가 됩니다. ETL("데이터 웨어하우징" 참조)는 이야기의 일부에 불과하며, 운영 클라우드 서비스도 서로 통합되어야 합니다. 현재 이러한 통합을 촉진하기 위한 표준이 부족하므로 종종 상당한 수동 노력이 필요합니다.
+클라우드 서비스를 채택하는 것은 자체 인프라를 프로비저닝하고 실행하는 것보다 더 쉽고 빠를 수 있지만, 여전히 클라우드 서비스를 사용하는 방법을 배우고 그 제한 사항을 우회해야 할 수도 있습니다. 점점 더 많은 벤더가 서로 다른 사용 사례를 대상으로 더 넓은 범위의 클라우드 서비스를 제공함에 따라 서비스 간 통합이 특히 큰 도전 과제가 됩니다. ETL은 이야기의 일부에 불과하며, 운영 클라우드 서비스도 서로 통합되어야 합니다. 현재 이러한 통합을 촉진하기 위한 표준이 부족하므로 종종 상당한 수동 노력이 필요합니다.
 
 클라우드 서비스에 완전히 아웃소싱할 수 없는 기타 운영 측면에는 애플리케이션 및 해당 라이브러리의 보안 유지, 자체 서비스 간의 상호 작용 관리, 서비스 부하 모니터링, 성능 저하 또는 장애 원인 추적 등이 포함됩니다. 클라우드가 운영 역할을 변화시키고 있지만, 운영의 필요성은 여전히 매우 큽니다.
 
@@ -284,19 +284,19 @@ ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어�
 
 클라우드 서비스 간의 요청
 
-데이터가 한 서비스에 저장되지만 다른 서비스에서 처리되는 경우, 해당 데이터는 한 서비스에서 다른 서비스로 네트워크를 통해 전송되어야 합니다. 따라서 클라우드 네이티브 시스템과 마이크로서비스("마이크로서비스와 서버리스" 참조)는 분산됩니다.
+데이터가 한 서비스에 저장되지만 다른 서비스에서 처리되는 경우, 해당 데이터는 한 서비스에서 다른 서비스로 네트워크를 통해 전송되어야 합니다. 따라서 클라우드 네이티브 시스템과 마이크로서비스는 분산됩니다.
 
 내결함성/고가용성
 
-애플리케이션이 하나 또는 여러 머신, 네트워크 또는 전체 데이터 센터가 다운되어도 계속 작동해야 하는 경우, 여러 머신을 사용하여 중복성을 확보할 수 있습니다. 하나가 실패하면 다른 하나가 대체할 수 있습니다. "신뢰성 및 내결함성" 및 6장을 참조하세요.
+애플리케이션이 하나 또는 여러 머신, 네트워크 또는 전체 데이터 센터가 다운되어도 계속 작동해야 하는 경우, 여러 머신을 사용하여 중복성을 확보할 수 있습니다. 하나가 실패하면 다른 하나가 대체할 수 있습니다.
 
 확장성
 
-데이터 볼륨이나 컴퓨팅 요구 사항이 단일 머신이 처리할 수 있을 정도로 커지면 부담을 여러 머신에 분산시킬 수 있습니다. "확장성"을 참조하세요.
+데이터 볼륨이나 컴퓨팅 요구 사항이 단일 머신이 처리할 수 있을 정도로 커지면 부담을 여러 머신에 분산시킬 수 있습니다.
 
 지연 시간
 
-전 세계에 사용자가 있는 경우, 전 세계 여러 지역에 서버를 두어 각 사용자가 지리적으로 가까운 서버에서 서비스를 받을 수 있도록 하고 싶을 수 있습니다. 그러면 사용자가 네트워크 패킷이 세계 반대편을 이동하여 요청에 응답하기를 기다릴 필요가 없습니다. "성능 설명"을 참조하세요.
+전 세계에 사용자가 있는 경우, 전 세계 여러 지역에 서버를 두어 각 사용자가 지리적으로 가까운 서버에서 서비스를 받을 수 있도록 하고 싶을 수 있습니다. 그러면 사용자가 네트워크 패킷이 세계 반대편을 이동하여 요청에 응답하기를 기다릴 필요가 없습니다.
 
 탄력성
 
@@ -393,132 +393,6 @@ ETL 프로세스는 데이터 파이프라인으로 일반화되었으며, 어�
 클라우드 시스템은 본질적으로 분산되어 있으며, 단일 머신을 사용하는 것보다 분산 시스템의 몇 가지 트레이드오프를 간략히 살펴보았습니다. 일부 상황에서는 분산화를 피할 수 없지만, 단일 머신에 유지할 수 있다면 서둘러 시스템을 분산하지 않는 것이 좋습니다. 9장에서는 분산 시스템의 과제를 더 자세히 다루겠습니다.
 
 마지막으로, 데이터 시스템의 아키텍처는 시스템을 배포하는 조직의 요구뿐만 아니라 데이터를 처리하는 사람들의 권리를 보호하는 개인정보 보호 규정에도 의해 결정된다는 것을 확인했습니다. 법적 요구 사항을 기술 구현으로 변환하는 방법에 대해서는 아직 공식화되지 않았지만, 이 책의 나머지 부분으로 나아가면서 이 질문을 염두에 두는 것이 중요합니다.
-
-#### 참조
-
-[1 ] Richard T. Kouzes, Gordon A. Anderson, Stephen T. Elbert, Ian Gorton, and Deborah K. Gracio.“The Changing Paradigm of Data-Intensive Computing.” IEEE Computer, volume 42, issue 1, pages 26–34, January 2009. doi:10.1109/MC.2009.26
-
-[2 ] Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan.“Local-First Software: You Own Your Data, in Spite of the Cloud.” At 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward!), October 2019. doi:10.1145/3359591.3359737
-
-[3 ] Joe Reis and Matt Housley. Fundamentals of Data Engineering. O’Reilly Media, 2022. ISBN: 9781098108304
-
-[4 ] Rui Pedro Machado and Helder Russa. Analytics Engineering with SQL and dbt. O’Reilly Media, 2023. ISBN: 9781098142384
-
-[5 ] Edgar F. Codd, S. B. Codd, and C. T. Salley.“Providing OLAP to User-Analysts: An IT Mandate.” E. F. Codd Associates, 1993. Archived at perma.cc/RKX8-2GEE
-
-[6 ] Chinmay Soman and Neha Pawar.“Comparing Three Real-Time OLAP Databases: Apache Pinot, Apache Druid, and ClickHouse.” startree.ai, April 2023. Archived at perma.cc/8BZP-VWPA
-
-[7 ] Surajit Chaudhuri and Umeshwar Dayal.“An Overview of Data Warehousing and OLAP Technology.” ACM SIGMOD Record, volume 26, issue 1, pages 65–74, March 1997. doi:10.1145/248603.248616
-
-[8 ] Fatma Özcan, Yuanyuan Tian, and Pinar Tözün.“Hybrid Transactional/Analytical Processing: A Survey.” At ACM International Conference on Management of Data (SIGMOD), May 2017. doi:10.1145/3035918.3054784
-
-[9 ] Adam Prout, Szu-Po Wang, Joseph Victor, Zhou Sun, Yongzhu Li, Jack Chen, Evan Bergeron, Eric Hanson, Robert Walzer, Rodrigo Gomes, and Nikita Shamgunov.“Cloud-Native Transactions and Analytics in SingleStore.” At International Conference on Management of Data (SIGMOD), June 2022. doi:10.1145/3514221.3526055
-
-[10 ] Chao Zhang, Guoliang Li, Jintao Zhang, Xinning Zhang, and Jianhua Feng.“HTAP Databases: A Survey.” IEEE Transactions on Knowledge and Data Engineering, volume 36, issue 11, pages 6410–6429, April 2024. doi:10.1109/TKDE.2024.3389693
-
-[11 ] Michael Stonebraker and Uğur Çetintemel.“‘One Size Fits All’: An Idea Whose Time Has Come and Gone.” At 21st International Conference on Data Engineering (ICDE), April 2005. doi:10.1109/ICDE.2005.1
-
-[12 ] Jeffrey Cohen, Brian Dolan, Mark Dunlap, Joseph M. Hellerstein, and Caleb Welton.“MAD Skills: New Analysis Practices for Big Data.” Proceedings of the VLDB Endowment, volume 2, issue 2, pages 1481–1492, August 2009. doi:10.14778/1687553.1687576
-
-[13 ] Dan Olteanu.“The Relational Data Borg Is Learning.” Proceedings of the VLDB Endowment, volume 13, issue 12, pages 3502–3515, August 2020. doi:10.14778/3415478.3415572
-
-[14 ] Matt Bornstein, Martin Casado, and Jennifer Li.“Emerging Architectures for Modern Data Infrastructure: 2020.” future.a16z.com, October 2020. Archived at perma.cc/LF8W-KDCC
-
-[15 ] Rihan Hai, Christos Koutras, Christoph Quix, and Matthias Jarke.“Data Lakes: A Survey of Functions and Systems.” IEEE Transactions on Knowledge and Data Engineering (TKDE), volume 35, issue 12, pages 12571–12590, December 2023. doi:10.1109/TKDE.2023.3270101
-
-[16 ] Martin Fowler.“Data Lake.” martinfowler.com, February 2015. Archived at perma.cc/4WKN-CZUK
-
-[17 ] Bobby Johnson and Joseph Adler.“The Sushi Principle: Raw Data Is Better.” At Strata+Hadoop World, February 2015.
-
-[18 ] DataKitchen, Inc.“The DataOps Manifesto.” dataopsmanifesto.org, 2017. Archived at perma.cc/3F5N-FUQ4
-
-[19 ] Tejas Manohar.“What Is Reverse ETL: A Definition & Why It’s Taking Off.” hightouch.io, November 2021. Archived at perma.cc/A7TN-GLYJ
-
-[20 ] Camille Fournier.“Why Is It So Hard to Decide to Buy?” skamille.medium.com, July 2021. Archived at perma.cc/6VSG-HQ5X
-
-[21 ] David Heinemeier Hansson.“Why We’re Leaving the Cloud.” world.hey.com, October 2022. Archived at perma.cc/82E6-UJ65
-
-[22 ] Nima Badizadegan.“Use One Big Server.” specbranch.com, August 2022. Archived at perma.cc/M8NB-95UK
-
-[23 ] Steve Yegge.“Dear Google Cloud: Your Deprecation Policy Is Killing You.” steve-yegge.medium.com, August 2020. Archived at perma.cc/KQP9-SPGU
-
-[24 ] Alexandre Verbitski, Anurag Gupta, Debanjan Saha, Murali Brahmadesam, Kamal Gupta, Raman Mittal, Sailesh Krishnamurthy, Sandor Maurice, Tengiz Kharatishvili, and Xiaofeng Bao.“Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases.” At ACM International Conference on Management of Data (SIGMOD), May 2017. doi:10.1145/3035918.3056101
-
-[25 ] Panagiotis Antonopoulos, Alex Budovski, Cristian Diaconu, Alejandro Hernandez Saenz, Jack Hu, Hanuma Kodavalla, Donald Kossmann, Sandeep Lingam, Umar Farooq Minhas, Naveen Prakash, Vijendra Purohit, Hugh Qu, Chaitanya Sreenivas Ravella, Krystyna Reisteter, Sheetal Shrotri, Dixin Tang, and Vikram Wakade.“Socrates: The New SQL Server in the Cloud.” At ACM International Conference on Management of Data (SIGMOD), June 2019. doi:10.1145/3299869.3314047
-
-[26 ] Midhul Vuppalapati, Justin Miron, Rachit Agarwal, Dan Truong, Ashish Motivala, and Thierry Cruanes.“Building an Elastic Query Engine on Disaggregated Storage.” At 17th USENIX Symposium on Networked Systems Design and Implementation (NSDI), February 2020.
-
-[27 ] Nick Van Wiggeren.“The Real Failure Rate of EBS.” planetscale.com, March 2025. Archived at perma.cc/43CR-SAH5
-
-[28 ] Colin Breck.“Predicting the Future of Distributed Systems.” blog.colinbreck.com, August 2024. Archived at perma.cc/K5FC-4XX2
-
-[29 ] Gwen Shapira.“Compute-Storage Separation Explained.” thenile.dev, January 2023. Archived at perma.cc/QCV3-XJNZ
-
-[30 ] Ravi Murthy and Gurmeet Goindi.“AlloyDB for PostgreSQL Under the Hood: Intelligent, Database-Aware Storage.” cloud.google.com, May 2022. Archived at archive.org
-
-[31 ] Jack Vanlightly.“The Architecture of Serverless Data Systems.” jack-vanlightly.com, November 2023. Archived at perma.cc/UDV4-TNJ5
-
-[32 ] Eric Jonas, Johann Schleier-Smith, Vikram Sreekanti, Chia-Che Tsai, Anurag Khandelwal, Qifan Pu, Vaishaal Shankar, Joao Carreira, Karl Krauth, Neeraja Yadwadkar, Joseph E. Gonzalez, Raluca Ada Popa, Ion Stoica, and David A. Patterson.“Cloud Programming Simplified: A Berkeley View on Serverless Computing.” arXiv:1902.03383, February 2019.
-
-[33 ] Betsy Beyer, Jennifer Petoff, Chris Jones, and Niall Richard Murphy. Site Reliability Engineering: How Google Runs Production Systems. O’Reilly Media, 2016. ISBN: 9781491929124
-
-[34 ] Thomas Limoncelli.“The Time I Stole $10,000 from Bell Labs.” ACM Queue, volume 18, issue 5, November 2020. doi:10.1145/3434571.3434773
-
-[35 ] Charity Majors.“The Future of Ops Jobs.” acloudguru.com, August 2020. Archived at perma.cc/GRU2-CZG3
-
-[36 ] Boris Cherkasky.“(Over)Pay as You Go for Your Datastore.” medium.com, September 2021. Archived at perma.cc/Q8TV-2AM2
-
-[37 ] Shlomi Kushchi.“Serverless Doesn’t Mean DevOpsLess or NoOps.” thenewstack.io, February 2023. Archived at perma.cc/3NJR-AYYU
-
-[38 ] Erik Bernhardsson.“Storm in the Stratosphere: How the Cloud Will Be Reshuffled.” erikbern.com, November 2021. Archived at perma.cc/SYB2-99P3
-
-[39 ] Benn Stancil.“The Data OS.” benn.substack.com, September 2021. Archived at perma.cc/WQ43-FHS6
-
-[40 ] Maria Korolov.“Data Residency Laws Pushing Companies Toward Residency as a Service.” csoonline.com, January 2022. Archived at perma.cc/CHE4-XZZ2
-
-[41 ] Severin Borenstein.“Can Data Centers Flex Their Power Demand?” energyathaas.wordpress.com, April 2025. Archived at perma.cc/MUD3-A6FF
-
-[42 ] Bilge Acun, Benjamin Lee, Fiodar Kazhamiaka, Aditya Sundarrajan, Kiwan Maeng, Manoj Chakkaravarthy, David Brooks, and Carole-Jean Wu.“Carbon Dependencies in Datacenter Design and Management.” ACM SIGENERGY Energy Informatics Review, volume 3, issue 3, pages 21–26, October 2023. doi:10.1145/3630614.3630619
-
-[43 ] Kousik Nath.“These Are the Numbers Every Computer Engineer Should Know.” freecodecamp.org, September 2019. Archived at perma.cc/RW73-36RL
-
-[44 ] Joseph M. Hellerstein, Jose Faleiro, Joseph E. Gonzalez, Johann Schleier-Smith, Vikram Sreekanti, Alexey Tumanov, and Chenggang Wu.“Serverless Computing: One Step Forward, Two Steps Back.” arXiv:1812.03651, December 2018.
-
-[45 ] Frank McSherry, Michael Isard, and Derek G. Murray.“Scalability! But at What COST?” At 15th USENIX Workshop on Hot Topics in Operating Systems (HotOS), May 2015.
-
-[46 ] Cindy Sridharan. Distributed Systems Observability: A Guide to Building Robust Systems. Report, O’Reilly Media, 2018. Archived at perma.cc/M6JL-XKCM
-
-[47 ] Charity Majors.“Observability—A 3-Year Retrospective.” thenewstack.io, August 2019. Archived at perma.cc/CG62-TJWL
-
-[48 ] Benjamin H. Sigelman, Luiz André Barroso, Mike Burrows, Pat Stephenson, Manoj Plakal, Donald Beaver, Saul Jaspan, and Chandan Shanbhag.“Dapper, a Large-Scale Distributed Systems Tracing Infrastructure.” Google Technical Report dapper-2010-1, April 2010. Archived at perma.cc/K7KU-2TMH
-
-[49 ] Rodrigo Laigner, Yongluan Zhou, Marcos Antonio Vaz Salles, Yijian Liu, and Marcos Kalinowski.“Data Management in Microservices: State of the Practice, Challenges, and Research Directions.” Proceedings of the VLDB Endowment, volume 14, issue 13, pages 3348–3361, September 2021. doi:10.14778/3484224.3484232
-
-[50 ] Jordan Tigani.“Big Data Is Dead.” motherduck.com, February 2023. Archived at perma.cc/HT4Q-K77U
-
-[51 ] Sam Newman. Building Microservices, 2nd edition. O’Reilly Media, 2021. ISBN: 9781492034025
-
-[52 ] Chris Richardson.“Microservices: Decomposing Applications for Deployability and Scalability.” infoq.com, May 2014. Archived at perma.cc/CKN4-YEQ2
-
-[53 ] Mohammad Shahrad, Rodrigo Fonseca, Íñigo Goiri, Gohar Chaudhry, Paul Batum, Jason Cooke, Eduardo Laureano, Colby Tresness, Mark Russinovich, and Ricardo Bianchini.“Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider.” At USENIX Annual Technical Conference (ATC), July 2020.
-
-[54 ] Luiz André Barroso, Urs Hölzle, and Parthasarathy Ranganathan. The Datacenter as a Computer: Designing Warehouse-Scale Machines, 3rd edition. Springer Nature, 2019. ISBN: 9783031017612
-
-[55 ] David Fiala, Frank Mueller, Christian Engelmann, Rolf Riesen, Kurt Ferreira, and Ron Brightwell.“Detection and Correction of Silent Data Corruption for Large-Scale High-Performance Computing.” At International Conference for High Performance Computing, Networking, Storage and Analysis (SC), November 2012. doi:10.1109/SC.2012.49
-
-[56 ] Anna Kornfeld Simpson, Adriana Szekeres, Jacob Nelson, and Irene Zhang.“Securing RDMA for High-Performance Datacenter Storage Systems.” At 12th USENIX Workshop on Hot Topics in Cloud Computing (HotCloud), July 2020.
-
-[57 ] Arjun Singh, Joon Ong, Amit Agarwal, Glen Anderson, Ashby Armistead, Roy Bannon, Seb Boving, Gaurav Desai, Bob Felderman, Paulie Germano, Anand Kanagala, Jeff Provost, Jason Simmons, Eiichi Tanda, Jim Wanderer, Urs Hölzle, Stephen Stuart, and Amin Vahdat.“Jupiter Rising: A Decade of Clos Topologies and Centralized Control in Google’s Datacenter Network.” At Annual Conference of the ACM Special Interest Group on Data Communication (SIGCOMM), August 2015. doi:10.1145/2785956.2787508
-
-[58 ] Glenn K. Lockwood.“Hadoop’s Uncomfortable Fit in HPC.” glennklockwood.blogspot.co.uk, May 2014. Archived at perma.cc/S8XX-Y67B
-
-[59 ] Cathy O’Neil. Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy. Crown Publishing, 2016. ISBN: 9780553418811
-
-[60 ] Supreeth Shastri, Vinay Banakar, Melissa Wasserman, Arun Kumar, and Vijay Chidambaram.“Understanding and Benchmarking the Impact of GDPR on Database Systems.” Proceedings of the VLDB Endowment, volume 13, issue 7, pages 1064–1077, March 2020. doi:10.14778/3384345.3384354
-
-[61 ] Martin Fowler.“Datensparsamkeit.” martinfowler.com, December 2013. Archived at perma.cc/R9QX-CME6
-
-[62 ]“Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 (General Data Protection Regulation).” Official Journal of the European Union L 119/1, May 2016.
 
 <!-- Source: ch02.html -->
 
@@ -744,7 +618,7 @@ SELECT posts.*, users.* FROM posts
 
 이러한 종류의 소프트웨어 결함을 일으키는 버그는 종종 오랜 기간 휴면 상태에 있다가 특이한 상황 세트에 의해 촉발될 때까지 잠복해 있습니다. 그 상황에서 소프트웨어가 환경에 대한 어떤 가정을 하고 있다는 것이 드러나며, 그 가정은 보통 참이지만 어떤 이유로 인해 더 이상 참이 아닐 때가 있습니다.
 
-소프트웨어의 체계적 결함 문제에는 빠른 해결책이 없습니다. 많은 작은 도움이 될 수 있습니다: 시스템의 가정과 상호 작용을 신중하게 생각하고, 철저한 테스트, 프로세스 격리 보장, 프로세스가 크래시하고 재시작할 수 있도록 허용, 재시도 폭풍과 같은 피드백 루프 피하기("과부하 상태에서 회복되지 않는 시스템" 참조), 프로덕션에서 시스템 동작 측정, 모니터링 및 분석.
+소프트웨어의 체계적 결함 문제에는 빠른 해결책이 없습니다. 많은 작은 도움이 될 수 있습니다: 시스템의 가정과 상호 작용을 신중하게 생각하고, 철저한 테스트, 프로세스 격리 보장, 프로세스가 크래시하고 재시작할 수 있도록 허용, 재시도 폭풍과 같은 피드백 루프 피하기, 프로덕션에서 시스템 동작 측정, 모니터링 및 분석.
 
 #### 인간과 신뢰성
 
@@ -752,7 +626,7 @@ SELECT posts.*, users.* FROM posts
 
 이러한 문제를 "인간 실수"라고 규정하고, 더 엄격한 절차와 규칙 준수를 통해 인간 행동을 더 잘 통제함으로써 해결되기를 바라는 것은 유혹적입니다. 그러나 사람들의 실수를 비난하는 것은 역효과를 낳습니다. 우리가 "인간 실수"라고 부르는 것은 그 자체로 사건의 원인이라기보다는 사람들이 최선을 다해 업무를 수행하려고 하는 사회 기술 시스템의 문제의 증상일 뿐입니다. 종종 복잡한 시스템은 구성 요소 간의 예기치 않은 상호 작용이 실패로 이어질 수 있는 부상 행동을 보입니다.
 
-인간의 실수 영향을 최소화하는 데 도움이 되는 다양한 기술 조치가 있습니다. 철저한 테스트(수작업 테스트와 많은 무작위 입력에 대한 속성 테스트 포함), 구성을 빠르게 되돌릴 수 있는 롤백 메커니즘, 새로운 코드의 점진적 배포, 상세하고 명확한 모니터링, 프로덕션 문제 진단을 위한 관측 가능성 도구("분산 시스템의 문제" 참조), 그리고 "올바른 것"을 장려하고 "잘못된 것"을 억제하는 잘 설계된 인터페이스입니다.
+인간의 실수 영향을 최소화하는 데 도움이 되는 다양한 기술 조치가 있습니다. 철저한 테스트(수작업 테스트와 많은 무작위 입력에 대한 속성 테스트 포함), 구성을 빠르게 되돌릴 수 있는 롤백 메커니즘, 새로운 코드의 점진적 배포, 상세하고 명확한 모니터링, 프로덕션 문제 진단을 위한 관측 가능성 도구, 그리고 "올바른 것"을 장려하고 "잘못된 것"을 억제하는 잘 설계된 인터페이스입니다.
 
 그러나 이 모든 것에는 시간과 비용 투자가 필요하며, 일상적인 비즈니스의 실용적인 현실에서 조직은 종종 시스템의 실수에 대한 복원력을 높이는 조치보다 수익 창출 활동을 우선시합니다. 더 많은 기능과 더 많은 테스트 사이의 선택에서 많은 조직은 이해할 만하게 기능과 테스트 중 기능을 선택합니다. 그런 다음, 예방 가능한 실수가 필연적으로 발생했을 때, 실수를 한 사람을 비난하는 것은 의미가 없습니다. 문제는 조직의 우선순위입니다.
 
@@ -797,7 +671,7 @@ SELECT posts.*, users.* FROM posts
 - 특정 방식으로 부하를 증가시키고 시스템 리소스(CPU, 메모리, 네트워크 대역폭 등)를 그대로 유지하면 시스템 성능에 어떤 영향을 미칩니까?
 - 특정 방식으로 부하를 증가시키면 성능을 그대로 유지하려면 리소스를 얼마나 늘려야 합니까?
 
-일반적으로 목표는 SLA("응답 시간 메트릭의 사용" 참조)에서 요구하는 성능을 유지하면서도 시스템 실행 비용을 최소화하는 것입니다. 필요한 컴퓨팅 리소스가 클수록 비용이 높아집니다. 일부 유형의 하드웨어는 다른 유형보다 더 비용 효율적일 수 있으며, 새로운 유형의 하드웨어가 출시됨에 따라 이러한 요소는 시간이 지남에 따라 변경될 수 있습니다.
+일반적으로 목표는 SLA에서 요구하는 성능을 유지하면서도 시스템 실행 비용을 최소화하는 것입니다. 필요한 컴퓨팅 리소스가 클수록 비용이 높아집니다. 일부 유형의 하드웨어는 다른 유형보다 더 비용 효율적일 수 있으며, 새로운 유형의 하드웨어가 출시됨에 따라 이러한 요소는 시간이 지남에 따라 변경될 수 있습니다.
 
 리소스를 두 배로 늘리면 성능을 유지하면서 두 배의 부하를 처리할 수 있다면, 이를 선형 확장성(linear scalability)이라고 하며, 이는 좋은 것으로 간주됩니다. 때로는 규모의 경제 또는 피크 부하 분배의 더 나은 방식으로 두 배의 부하를 두 배 미만의 리소스로 처리할 수 있는 경우도 있습니다. 훨씬 더 가능성 있는 것은 비용이 선형보다 빠르게 증가한다는 것입니다. 비효율성의 이유는 많을 수 있습니다. 예를 들어, 데이터가 많은 경우 단일 쓰기 요청을 처리하는 데 더 많은 작업이 필요할 수 있으며, 요청의 크기가 동일하더라도 그렇습니다.
 
@@ -811,9 +685,9 @@ SELECT posts.*, users.* FROM posts
 
 반면에 공유 없음(shared-nothing) 아키텍처(또는 수평 확장(horizontal scaling) 또는 스케일 아웃(scaling out))은 각 노드가 자체 CPU, RAM 및 디스크를 가진 분산 시스템을 포함합니다. 노드 간의 모든 조정은 소프트웨어 수준에서 기존 네트워크를 통해 수행됩니다.
 
-최근 몇 년 동안 인기를 얻은 이 접근 방식의 장점은 선형으로 확장할 수 있는 잠재력이 있고, 가격/성능 비율이 가장 좋은 하드웨어(특히 클라우드에서)를 사용할 수 있으며, 부하 증가 또는 감소에 따라 하드웨어 리소스를 더 쉽게 조정할 수 있으며, 여러 데이터 센터와 지역에 시스템을 분산하여 더 큰 내결함성을 달성할 수 있다는 점입니다. 단점은 명시적인 샤딩(sharding)(7장 참조)이 필요하며 분산 시스템의 모든 복잡성(9장에서 논의)을 수반한다는 점입니다.
+최근 몇 년 동안 인기를 얻은 이 접근 방식의 장점은 선형으로 확장할 수 있는 잠재력이 있고, 가격/성능 비율이 가장 좋은 하드웨어(특히 클라우드에서)를 사용할 수 있으며, 부하 증가 또는 감소에 따라 하드웨어 리소스를 더 쉽게 조정할 수 있으며, 여러 데이터 센터와 지역에 시스템을 분산하여 더 큰 내결함성을 달성할 수 있다는 점입니다. 단점은 명시적인 샤딩(sharding)이 필요하며 분산 시스템의 모든 복잡성을 수반한다는 점입니다.
 
-일부 클라우드 네이티브 데이터베이스 시스템은 스토리지와 트랜잭션 실행을 위한 별도 서비스를 사용하며("스토리지와 컴퓨팅의 분리" 참조), 여러 컴퓨팅 노드가 동일한 스토리지 서비스에 접근합니다. 이 모델은 공유 디스크 아키텍처와 일부 유사점이 있지만, 이전 시스템의 확장성 문제는 피합니다. NAS 파일 시스템이나 SAN 블록 디바이스 추상화를 제공하는 대신, 스토리지 서비스는 데이터베이스의 특정 요구 사항을 위해 설계된 전문 API를 제공합니다.
+일부 클라우드 네이티브 데이터베이스 시스템은 스토리지와 트랜잭션 실행을 위한 별도 서비스를 사용하며, 여러 컴퓨팅 노드가 동일한 스토리지 서비스에 접근합니다. 이 모델은 공유 디스크 아키텍처와 일부 유사점이 있지만, 이전 시스템의 확장성 문제는 피합니다. NAS 파일 시스템이나 SAN 블록 디바이스 추상화를 제공하는 대신, 스토리지 서비스는 데이터베이스의 특정 요구 사항을 위해 설계된 전문 API를 제공합니다.
 
 #### 확장성 원칙
 
@@ -821,9 +695,9 @@ SELECT posts.*, users.* FROM posts
 
 또한 특정 부하 수준에 적합한 아키텍처는 그 10배의 부하를 처리하지 못할 가능성이 높습니다. 따라서 급속하게 성장하는 서비스를 작업 중이라면 부하가 주문 단위로 증가할 때마다 아키텍처를 재고해야 할 가능성이 높습니다. 애플리케이션의 요구 사항은 진화할 가능성이 높으므로, 미래 확장 요구 사항을 주문 단위 이상으로 미리 계획하는 것은 일반적으로 가치가 없습니다.
 
-확장성에 대한 좋은 일반적인 원칙은 시스템을 서로 독립적으로 작동할 수 있는 더 작은 구성 요소로 분해하는 것입니다. 이것이 마이크로서비스("마이크로서비스와 서버리스" 참조), 샤딩(7장), 스트림 처리(12장), 공유 없음 아키텍처의 기본 원리입니다. 어려움은 무엇이 함께 있고 무엇이 떨어져 있어야 하는지 경계를 아는 데 있습니다. 마이크로서비스에 대한 설계 지침은 다른 책에서 찾을 수 있습니다, 그리고 공유 없음 시스템의 샤딩은 7장에서 논의합니다.
+확장성에 대한 좋은 일반적인 원칙은 시스템을 서로 독립적으로 작동할 수 있는 더 작은 구성 요소로 분해하는 것입니다. 이것이 마이크로서비스, 샤딩, 스트림 처리, 공유 없음 아키텍처의 기본 원리입니다. 어려움은 무엇이 함께 있고 무엇이 떨어져 있어야 하는지 경계를 아는 데 있습니다. 마이크로서비스에 대한 설계 지침은 다른 책에서 찾을 수 있습니다, 그리고 공유 없음 시스템의 샤딩은 7장에서 논의합니다.
 
-또 다른 좋은 원칙은 필요 이상으로 복잡하게 만들지 않는 것입니다. 단일 머신 데이터베이스가 일을 수행할 수 있다면 복잡한 분산 구성보다 선호될 것입니다. 수요에 따라 자동으로 리소스를 추가하거나 제거하는 자동 확장(autoscaling) 시스템은 멋지지만, 부하가 상당히 예측 가능한 경우 수동으로 확장되는 시스템이 운영상의 놀라움이 적을 수 있습니다("운영: 자동 대 수동 재균형" 참조). 5개의 서비스가 있는 시스템은 50개의 서비스가 있는 시스템보다 더 간단합니다. 좋은 아키텍처는 일반적으로 실용적인 접근 방식의 혼합을 포함합니다.
+또 다른 좋은 원칙은 필요 이상으로 복잡하게 만들지 않는 것입니다. 단일 머신 데이터베이스가 일을 수행할 수 있다면 복잡한 분산 구성보다 선호될 것입니다. 수요에 따라 자동으로 리소스를 추가하거나 제거하는 자동 확장(autoscaling) 시스템은 멋지지만, 부하가 상당히 예측 가능한 경우 수동으로 확장되는 시스템이 운영상의 놀라움이 적을 수 있습니다. 5개의 서비스가 있는 시스템은 50개의 서비스가 있는 시스템보다 더 간단합니다. 좋은 아키텍처는 일반적으로 실용적인 접근 방식의 혼합을 포함합니다.
 
 ### 유지보수성
 
@@ -857,7 +731,7 @@ SELECT posts.*, users.* FROM posts
 
 좋은 운영성은 일상적인 작업을 쉽게 만들어 운영 팀이 고부가가치 활동에 집중할 수 있게 합니다. 데이터 시스템은 다음을 수행하여 도움을 줄 수 있습니다:
 
-- 모니터링 도구가 시스템의 주요 지표를 확인하고, 시스템의 런타임 동작에 대한 통찰력을 제공하는 관측 가능성 도구("분산 시스템의 문제" 참조)를 지원할 수 있도록 허용합니다. 다양한 상용 및 오픈 소스 도구가 여기에 도움이 될 수 있습니다.
+- 모니터링 도구가 시스템의 주요 지표를 확인하고, 시스템의 런타임 동작에 대한 통찰력을 제공하는 관측 가능성 도구를 지원할 수 있도록 허용합니다. 다양한 상용 및 오픈 소스 도구가 여기에 도움이 될 수 있습니다.
 - 개별 머신에 의존하지 않도록 합니다(시스템 전체가 중단 없이 계속 실행되는 동안 머신을 유지보수 위해 중단할 수 있도록 허용).
 - 좋은 문서와 이해하기 쉬운 운영 모델 제공("내가 X를 하면 Y가 일어날 것").
 - 좋은 기본 동작 제공, 하지만 필요할 때 관리자가 기본값을 재정의할 수 있는 자유 제공.
@@ -900,208 +774,6 @@ SELECT posts.*, users.* FROM posts
 
 마지막으로 유지보수성의 여러 측면을 살펴보았습니다. 운영 팀의 작업을 지원하고, 복잡성을 관리하며, 애플리케이션의 기능을 시간에 따라 진화시키기 쉽게 만드는 것이 포함됩니다. 이러한 목표를 달성하는 간단한 답은 없지만, 유용한 추상화를 제공하는 잘 이해된 구성 요소를 사용하여 애플리케이션을 구축하는 것이 한 가지 접근 방식이 될 수 있습니다. 이 책의 나머지 부분에서는 실제로 유용하다고 입증된 구성 요소 선택을 다룰 것입니다.
 
-#### 참조
-
-[1 ] Mike Cvet.“How We Learned to Stop Worrying and Love Fan-in at Twitter.” At QCon San Francisco, December 2016.
-
-[2 ] Raffi Krikorian.“Timelines at Scale.” At QCon San Francisco, November 2012. Archived at perma.cc/V9G5-KLYK
-
-[3 ] Twitter.“Twitter’s Recommendation Algorithm.” blog.x.com, March 2023. Archived at perma.cc/L5GT-229T
-
-[4 ] Raffi Krikorian.“New Tweets per Second Record, and How!” blog.x.com, August 2013. Archived at perma.cc/6JZN-XJYN
-
-[5 ] Jaz Volpert.“When Imperfect Systems Are Good, Actually: Bluesky’s Lossy Timelines.” jazco.dev, February 2025. Archived at perma.cc/2PVE-L2MX
-
-[6 ] Samuel Axon.“3% of Twitter’s Servers Dedicated to Justin Bieber.” mashable.com, September 2010. Archived at perma.cc/F35N-CGVX
-
-[7 ] Nathan Bronson, Abutalib Aghayev, Aleksey Charapko, and Timothy Zhu.“Metastable Failures in Distributed Systems.” At Workshop on Hot Topics in Operating Systems (HotOS), May 2021. doi:10.1145/3458336.3465286
-
-[8 ] Marc Brooker.“Metastability and Distributed Systems.” brooker.co.za, May 2021. Archived at perma.cc/7FGJ-7XRK
-
-[9 ] Lexiang Huang, Matthew Magnusson, Abishek Bangalore Muralikrishna, Salman Estyak, Rebecca Isaacs, Abutalib Aghayev, Timothy Zhu, and Aleksey Charapko.“Metastable Failures in the Wild.” At 16th USENIX Symposium on Operating Systems Design and Implementation (OSDI), July 2022.
-
-[10 ] Marc Brooker.“Exponential Backoff and Jitter.” aws.amazon.com, March 2015. Archived at perma.cc/R6MS-AZKH
-
-[11 ] Marc Brooker.“What Is Backoff For?” brooker.co.za, August 2022. Archived at perma.cc/PW9N-55Q5
-
-[12 ] Michael T. Nygard. Release It!, 2nd edition. Pragmatic Bookshelf, 2018. ISBN: 9781680502398
-
-[13 ] Frank Chen.“Slowing Down to Speed Up—Circuit Breakers for Slack’s CI/CD.” slack.engineering, August 2022. Archived at perma.cc/5FGS-ZPH3
-
-[14 ] Marc Brooker.“Fixing Retries with Token Buckets and Circuit Breakers.” brooker.co.za, February 2022. Archived at perma.cc/MD6N-GW26
-
-[15 ] David Yanacek.“Using Load Shedding to Avoid Overload.” Amazon Builders’ Library, aws.amazon.com. Archived at perma.cc/9SAW-68MP
-
-[16 ] Matthew Sackman.“Pushing Back.” wellquite.org, May 2016. Archived at perma.cc/3KCZ-RUFY
-
-[17 ] Dmitry Kopytkov and Patrick Lee.“Meet Bandaid, the Dropbox Service Proxy.” dropbox.tech, March 2018. Archived at perma.cc/KUU6-YG4S
-
-[18 ] Haryadi S. Gunawi, Riza O. Suminto, Russell Sears, Casey Golliher, Swaminathan Sundararaman, Xing Lin, Tim Emami, Weiguang Sheng, Nematollah Bidokhti, Caitie McCaffrey, Gary Grider, Parks M. Fields, Kevin Harms, Robert B. Ross, Andree Jacobson, Robert Ricci, Kirk Webb, Peter Alvaro, H. Birali Runesha, Mingzhe Hao, and Huaicheng Li.“Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems.” At 16th USENIX Conference on File and Storage Technologies, February 2018.
-
-[19 ] Marc Brooker.“Is the Mean Really Useless?” brooker.co.za, December 2017. Archived at perma.cc/U5AE-CVEM
-
-[20 ] Giuseppe DeCandia, Deniz Hastorun, Madan Jampani, Gunavardhan Kakulapati, Avinash Lakshman, Alex Pilchin, Swaminathan Sivasubramanian, Peter Vosshall, and Werner Vogels.“Dynamo: Amazon’s Highly Available Key-Value Store.” At 21st ACM Symposium on Operating Systems Principles (SOSP), October 2007. doi:10.1145/1294261.1294281
-
-[21 ] Kathryn Whitenton.“The Need for Speed, 23 Years Later.” nngroup.com, May 2020. Archived at perma.cc/C4ER-LZYA
-
-[22 ] Greg Linden.“Marissa Mayer at Web 2.0.” glinden.blogspot.com, November 2005. Archived at perma.cc/V7EA-3VXB
-
-[23 ] Jake Brutlag.“Speed Matters for Google Web Search.” services.google.com, June 2009. Archived at perma.cc/BK7R-X7M2
-
-[24 ] Eric Schurman and Jake Brutlag.“Performance Related Changes and Their User Impact.” Talk at Velocity 2009.
-
-[25 ] Akamai Technologies, Inc.“The State of Online Retail Performance.” akamai.com, April 2017. Archived at perma.cc/UEK2-HYCS
-
-[26 ] Xiao Bai, Ioannis Arapakis, B. Barla Cambazoglu, and Ana Freire.“Understanding and Leveraging the Impact of Response Latency on User Behaviour in Web Search.” ACM Transactions on Information Systems, volume 36, issue 2, article 21, April 2018. doi:10.1145/3106372
-
-[27 ] Jeffrey Dean and Luiz André Barroso.“The Tail at Scale.” Communications of the ACM, volume 56, issue 2, pages 74–80, February 2013. doi:10.1145/2408776.2408794
-
-[28 ] Alex Hidalgo. Implementing Service Level Objectives: A Practical Guide to SLIs, SLOs, and Error Budgets. O’Reilly Media, 2020. ISBN: 9781492076813
-
-[29 ] Jeffrey C. Mogul and John Wilkes.“Nines Are Not Enough: Meaningful Metrics for Clouds.” At 17th Workshop on Hot Topics in Operating Systems (HotOS), May 2019. doi:10.1145/3317550.3321432
-
-[30 ] Tamás Hauer, Philipp Hoffmann, John Lunney, Dan Ardelean, and Amer Diwan.“Meaningful Availability.” At 17th USENIX Symposium on Networked Systems Design and Implementation (NSDI), February 2020.
-
-[31 ] Gil Tene.“HdrHistogram: A High Dynamic Range Histogram.” hdrhistogram.github.io/HdrHistogram
-
-[32 ] Ted Dunning.“The t-digest: Efficient Estimates of Distributions.” Software Impacts, volume 7, article 100049, February 2021. doi:10.1016/j.simpa.2020.100049
-
-[33 ] David Kohn.“How Percentile Approximation Works (and Why It’s More Useful than Averages).” timescale.com, September 2021. Archived at perma.cc/3PDP-NR8B
-
-[34 ] Heinrich Hartmann and Theo Schlossnagle.“Circllhist—A Log-Linear Histogram Data Structure for IT Infrastructure Monitoring.” arXiv:2001.06561, January 2020.
-
-[35 ] Charles Masson, Jee E. Rim, and Homin K. Lee.“DDSketch: A Fast and Fully-Mergeable Quantile Sketch with Relative-Error Guarantees.” Proceedings of the VLDB Endowment, volume 12, issue 12, pages 2195–2205, August 2019. doi:10.14778/3352063.3352135
-
-[36 ] Baron Schwartz.“Why Percentiles Don’t Work the Way You Think.” solarwinds.com, November 2016. Archived at perma.cc/469T-6UGB
-
-[37 ] Walter L. Heimerdinger and Charles B. Weinstock.“A Conceptual Framework for System Fault Tolerance.” Technical Report CMU/SEI-92-TR-033, Software Engineering Institute, Carnegie Mellon University, October 1992. Archived at perma.cc/GD2V-DMJW
-
-[38 ] Felix C. Gärtner.“Fundamentals of Fault-Tolerant Distributed Computing in Asynchronous Environments.” ACM Computing Surveys, volume 31, issue 1, pages 1–26, March 1999. doi:10.1145/311531.311532
-
-[39 ] Algirdas Avižienis, Jean-Claude Laprie, Brian Randell, and Carl Landwehr.“Basic Concepts and Taxonomy of Dependable and Secure Computing.” IEEE Transactions on Dependable and Secure Computing, volume 1, issue 1, pages 11–33, January 2004. doi:10.1109/TDSC.2004.2
-
-[40 ] Ding Yuan, Yu Luo, Xin Zhuang, Guilherme Renna Rodrigues, Xu Zhao, Yongle Zhang, Pranay U. Jain, and Michael Stumm.“Simple Testing Can Prevent Most Critical Failures: An Analysis of Production Failures in Distributed Data-Intensive Systems.” At 11th USENIX Symposium on Operating Systems Design and Implementation (OSDI), October 2014.
-
-[41 ] Casey Rosenthal and Nora Jones. Chaos Engineering. O’Reilly Media, 2020. ISBN: 9781492043867
-
-[42 ] Eduardo Pinheiro, Wolf-Dietrich Weber, and Luiz Andre Barroso.“Failure Trends in a Large Disk Drive Population.” At 5th USENIX Conference on File and Storage Technologies (FAST), February 2007.
-
-[43 ] Bianca Schroeder and Garth A. Gibson.“Disk Failures in the Real World: What Does an Mttf of 1,000,000 Hours Mean to You?” At 5th USENIX Conference on File and Storage Technologies (FAST), February 2007.
-
-[44 ] Andy Klein.“Backblaze Drive Stats for Q2 2021.” backblaze.com, August 2021. Archived at perma.cc/2943-UD5E
-
-[45 ] Iyswarya Narayanan, Di Wang, Myeongjae Jeon, Bikash Sharma, Laura Caulfield, Anand Sivasubramaniam, Ben Cutler, Jie Liu, Badriddine Khessib, and Kushagra Vaid.“SSD Failures in Datacenters: What? When? And Why?” At 9th ACM International on Systems and Storage Conference (SYSTOR), June 2016. doi:10.1145/2928275.2928278
-
-[46 ] Alibaba Cloud Storage Team.“Storage System Design Analysis: Factors Affecting NVMe SSD Performance (1).” alibabacloud.com, January 2019. Archived at archive.org
-
-[47 ] Bianca Schroeder, Raghav Lagisetty, and Arif Merchant.“Flash Reliability in Production: The Expected and the Unexpected.” At 14th USENIX Conference on File and Storage Technologies (FAST), February 2016.
-
-[48 ] Jacob Alter, Ji Xue, Alma Dimnaku, and Evgenia Smirni.“SSD Failures in the Field: Symptoms, Causes, and Prediction Models.” At International Conference for High Performance Computing, Networking, Storage and Analysis (SC), November 2019. doi:10.1145/3295500.3356172
-
-[49 ] Daniel Ford, François Labelle, Florentina I. Popovici, Murray Stokely, Van-Anh Truong, Luiz Barroso, Carrie Grimes, and Sean Quinlan.“Availability in Globally Distributed Storage Systems.” At 9th USENIX Symposium on Operating Systems Design and Implementation (OSDI), October 2010.
-
-[50 ] Kashi Venkatesh Vishwanath and Nachiappan Nagappan.“Characterizing Cloud Computing Hardware Reliability.” At 1st ACM Symposium on Cloud Computing (SoCC), June 2010. doi:10.1145/1807128.1807161
-
-[51 ] Peter H. Hochschild, Paul Turner, Jeffrey C. Mogul, Rama Govindaraju, Parthasarathy Ranganathan, David E. Culler, and Amin Vahdat.“Cores That Don’t Count.” At Workshop on Hot Topics in Operating Systems (HotOS), June 2021. doi:10.1145/3458336.3465297
-
-[52 ] Harish Dattatraya Dixit, Sneha Pendharkar, Matt Beadon, Chris Mason, Tejasvi Chakravarthy, Bharath Muthiah, and Sriram Sankar. Silent Data Corruptions at Scale. arXiv:2102.11245, February 2021.
-
-[53 ] Diogo Behrens, Marco Serafini, Sergei Arnautov, Flavio P. Junqueira, and Christof Fetzer.“Scalable Error Isolation for Distributed Systems.” At 12th USENIX Symposium on Networked Systems Design and Implementation (NSDI), May 2015.
-
-[54 ] Bianca Schroeder, Eduardo Pinheiro, and Wolf-Dietrich Weber.“DRAM Errors in the Wild: A Large-Scale Field Study.” At 11th International Joint Conference on Measurement and Modeling of Computer Systems (SIGMETRICS), June 2009. doi:10.1145/1555349.1555372
-
-[55 ] Yoongu Kim, Ross Daly, Jeremie Kim, Chris Fallin, Ji Hye Lee, Donghyuk Lee, Chris Wilkerson, Konrad Lai, and Onur Mutlu.“Flipping Bits in Memory Without Accessing Them: An Experimental Study of DRAM Disturbance Errors.” At 41st Annual International Symposium on Computer Architecture (ISCA), June 2014. doi:10.5555/2665671.2665726
-
-[56 ] Tim Bray.“Worst Case.” tbray.org, October 2021. Archived at perma.cc/4QQM-RTHN
-
-[57 ] Sangeetha Abdu Jyothi.“Solar Superstorms: Planning for an Internet Apocalypse.” At ACM SIGCOMM Conference, August 2021. doi:10.1145/3452296.3472916
-
-[58 ] Adrian Cockcroft.“Failure Modes and Continuous Resilience.” adrianco.medium.com, November 2019. Archived at perma.cc/7SYS-BVJP
-
-[59 ] Shujie Han, Patrick P. C. Lee, Fan Xu, Yi Liu, Cheng He, and Jiongzhou Liu.“An In-Depth Study of Correlated Failures in Production SSD-Based Data Centers.” At 19th USENIX Conference on File and Storage Technologies (FAST), February 2021.
-
-[60 ] Edmund B. Nightingale, John R. Douceur, and Vince Orgovan.“Cycles, Cells and Platters: An Empirical Analysis of Hardware Failures on a Million Consumer PCs.” At 6th European Conference on Computer Systems (EuroSys), April 2011. doi:10.1145/1966445.1966477
-
-[61 ] Haryadi S. Gunawi, Mingzhe Hao, Tanakorn Leesatapornwongsa, Tiratat Patana-anake, Thanh Do, Jeffry Adityatama, Kurnia J. Eliazar, Agung Laksono, Jeffrey F. Lukman, Vincentius Martin, and Anang D. Satria.“What Bugs Live in the Cloud? A Study of 3000+ Issues in Cloud Systems.” At 5th ACM Symposium on Cloud Computing (SoCC), November 2014. doi:10.1145/2670979.2670986
-
-[62 ] Jay Kreps.“Getting Real About Distributed System Reliability.” blog.empathybox.com, March 2012. Archived at perma.cc/9B5Q-AEBW
-
-[63 ] Nelson Minar.“Leap Second Crashes Half the Internet.” somebits.com, July 2012. Archived at perma.cc/2WB8-D6EU
-
-[64 ] Hewlett Packard Enterprise.“Support Alerts—Customer Bulletin a00092491en_us.” support.hpe.com, November 2019. Archived at perma.cc/S5F6-7ZAC
-
-[65 ] Lorin Hochstein.“Awesome Limits.” github.com, November 2020. Archived at perma.cc/3R5M-E5Q4
-
-[66 ] Caitie McCaffrey.“Clients Are Jerks: AKA How Halo 4 DoSed the Services at Launch & How We Survived.” caitiem.com, June 2015. Archived at perma.cc/MXX4-W373
-
-[67 ] Lilia Tang, Chaitanya Bhandari, Yongle Zhang, Anna Karanika, Shuyang Ji, Indranil Gupta, and Tianyin Xu.“Fail Through the Cracks: Cross-System Interaction Failures in Modern Cloud Systems.” At 18th European Conference on Computer Systems (EuroSys), May 2023. doi:10.1145/3552326.3587448
-
-[68 ] Mike Ulrich. Addressing Cascading Failures. In Betsy Beyer, Jennifer Petoff, Chris Jones, and Niall Richard Murphy (ed). Site Reliability Engineering: How Google Runs Production Systems. O’Reilly Media, 2016. ISBN: 9781491929124
-
-[69 ] Harri Faßbender.“Cascading Failures in Large-Scale Distributed Systems.” blog.mi.hdm-stuttgart.de, March 2022. Archived at perma.cc/K7VY-YJRX
-
-[70 ] Richard I. Cook.“How Complex Systems Fail.” Cognitive Technologies Laboratory, April 2000. Archived at perma.cc/RDS6-2YVA
-
-[71 ] David D. Woods.“STELLA: Report from the SNAFUcatchers Workshop on Coping with Complexity.” snafucatchers.github.io, March 2017. Archived at archive.org
-
-[72 ] David Oppenheimer, Archana Ganapathi, and David A. Patterson.“Why Do Internet Services Fail, and What Can Be Done About It?” At 4th USENIX Symposium on Internet Technologies and Systems (USITS), March 2003.
-
-[73 ] Sidney Dekker. The Field Guide to Understanding “Human Error”, 3rd edition. CRC Press, 2017. ISBN: 9781472439055
-
-[74 ] Sidney Dekker. Drift into Failure: From Hunting Broken Components to Understanding Complex Systems. CRC Press, 2011. ISBN: 9781315257396
-
-[75 ] John Allspaw.“Blameless PostMortems and a Just Culture.” etsy.com, May 2012. Archived at perma.cc/YMJ7-NTAP
-
-[76 ] Itzy Sabo.“Uptime Guarantees—A Pragmatic Perspective.” world.hey.com, March 2023. Archived at perma.cc/F7TU-78JB
-
-[77 ] Michael Jurewitz.“The Human Impact of Bugs.” jury.me, March 2013. Archived at perma.cc/5KQ4-VDYL
-
-[78 ] Mark Halper.“How Software Bugs Led to ‘One of the Greatest Miscarriages of Justice’ in British History.” Communications of the ACM, volume 68, issue 3, pages 12–14, January 2025. doi:10.1145/3703779
-
-[79 ] Nicholas Bohm, James Christie, Peter Bernard Ladkin, Bev Littlewood, Paul Marshall, Stephen Mason, Martin Newby, Steven J. Murdoch, Harold Thimbleby, and Martyn Thomas.“The Legal Rule That Computers Are Presumed to be Operating Correctly—Unforeseen and Unjust Consequences.” Briefing note, benthamsgaze.org, June 2022. Archived at perma.cc/WQ6X-TMW4
-
-[80 ] Dan McKinley.“Choose Boring Technology.” mcfunley.com, March 2015. Archived at perma.cc/7QW7-J4YP
-
-[81 ] Andy Warfield.“Building and Operating a Pretty Big Storage System Called S3.” allthingsdistributed.com, July 2023. Archived at perma.cc/7LPK-TP7V
-
-[82 ] Marc Brooker.“Surprising Scalability of Multitenancy.” brooker.co.za, March 2023. Archived at perma.cc/ZZD9-VV8T
-
-[83 ] Ben Stopford.“Shared Nothing vs. Shared Disk Architectures: An Independent View.” benstopford.com, November 2009. Archived at perma.cc/7BXH-EDUR
-
-[84 ] Michael Stonebraker.“The Case for Shared Nothing.” IEEE Database Engineering Bulletin, volume 9, issue 1, pages 4–9, March 1986. perma.cc/P9YL-C4PS
-
-[85 ] Panagiotis Antonopoulos, Alex Budovski, Cristian Diaconu, Alejandro Hernandez Saenz, Jack Hu, Hanuma Kodavalla, Donald Kossmann, Sandeep Lingam, Umar Farooq Minhas, Naveen Prakash, Vijendra Purohit, Hugh Qu, Chaitanya Sreenivas Ravella, Krystyna Reisteter, Sheetal Shrotri, Dixin Tang, and Vikram Wakade.“Socrates: The New SQL Server in the Cloud.” At ACM International Conference on Management of Data (SIGMOD), June 2019. doi:10.1145/3299869.3314047
-
-[86 ] Sam Newman. Building Microservices, 2nd edition. O’Reilly Media, 2021. ISBN: 9781492034025
-
-[87 ] Nathan Ensmenger.“When Good Software Goes Bad: The Surprising Durability of an Ephemeral Technology.” At The Maintainers Conference, April 2016. Archived at perma.cc/ZXT4-HGZB
-
-[88 ] Robert L. Glass. Facts and Fallacies of Software Engineering. Addison-Wesley Professional, 2002. ISBN: 9780321117427
-
-[89 ] Marianne Bellotti. Kill It with Fire. No Starch Press, 2021. ISBN: 9781718501188
-
-[90 ] Lisanne Bainbridge.“Ironies of Automation.” Automatica, volume 19, issue 6, pages 775–779, November 1983. doi:10.1016/0005-1098(83)90046-8
-
-[91 ] James Hamilton.“On Designing and Deploying Internet-Scale Services.” At 21st Large Installation System Administration Conference (LISA), November 2007.
-
-[92 ] Dotan Horovits.“Open Source for Better Observability.” horovits.medium.com, October 2021. Archived at perma.cc/R2HD-U2ZT
-
-[93 ] Brian Foote and Joseph Yoder.“Big Ball of Mud.” At 4th Conference on Pattern Languages of Programs (PLoP), September 1997. Archived at perma.cc/4GUP-2PBV
-
-[94 ] Marc Brooker.“What Is a Simple System?” brooker.co.za, May 2022. Archived at perma.cc/U72T-BFVE
-
-[95 ] Frederick P. Brooks.“No Silver Bullet—Essence and Accident in Software Engineering.” In The Mythical Man-Month, Anniversary edition, Addison-Wesley, 1995. ISBN: 9780201835953
-
-[96 ] Dan Luu.“Against Essential and Accidental Complexity.” danluu.com, December 2020. Archived at perma.cc/H5ES-69KC
-
-[97 ] Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides. Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley Professional, 1994. ISBN: 9780201633610
-
-[98 ] Eric Evans. Domain-Driven Design: Tackling Complexity in the Heart of Software. Addison-Wesley Professional, 2003. ISBN: 9780321125217
-
-[99 ] Hongyu Pei Breivold, Ivica Crnkovic, and Peter J. Eriksson.“Analyzing Software Evolvability.” At 32nd Annual IEEE International Computer Software and Applications Conference (COMPSAC), July 2008. doi:10.1109/COMPSAC.2008.50
-
-[100 ] Enrico Zaninotto.“From X Programming to the X Organisation.” At XP Conference, May 2002. Archived at perma.cc/R9AR-QCKZ
-
 <!-- Source: ch03.html -->
 
 ## 3장. 데이터 모델과 쿼리 언어
@@ -1134,7 +806,7 @@ SELECT posts.*, users.* FROM posts
 
 오늘날 가장 잘 알려진 데이터 모델은 아마도 1970년 Edgar Codd가 제안한 관계형 모델에 기반한 SQL의 데이터 모델일 것입니다. 이 모델에서 데이터는 관계(SQL에서는 테이블이라고 함)로 구성되며, 각 관계는 튜플(SQL에서는 행이라고 함)의 순서 없는 집합입니다.
 
-관계형 모델은 원래 이론적 제안이었으며, 당시 많은 사람들은 그것이 효율적으로 구현될 수 있을지 의심했습니다. 그러나 1980년대 중반까지 관계형 데이터베이스 관리 시스템(RDBMS)과 SQL은 일종의 규칙적인 구조로 데이터를 저장하고 쿼리해야 하는 대부분의 사람들에게 선택의 도구가 되었습니다. 비즈니스 분석("별 스키마와 눈송이 스키마: 분석을 위한 스키마" 참조)과 같은 많은 데이터 관리 사용 사례는 수십 년이 지난 지금까지도 관계형 데이터에 의해 지배됩니다.
+관계형 모델은 원래 이론적 제안이었으며, 당시 많은 사람들은 그것이 효율적으로 구현될 수 있을지 의심했습니다. 그러나 1980년대 중반까지 관계형 데이터베이스 관리 시스템(RDBMS)과 SQL은 일종의 규칙적인 구조로 데이터를 저장하고 쿼리해야 하는 대부분의 사람들에게 선택의 도구가 되었습니다. 비즈니스 분석과 같은 많은 데이터 관리 사용 사례는 수십 년이 지난 지금까지도 관계형 데이터에 의해 지배됩니다.
 
 수년에 걸쳐 데이터 저장 및 쿼리를 위한 많은 경쟁 방식이 있었습니다. 1970년대와 1980년대 초반에는 네트워크 모델과 계층 모델이 주요 대안이었지만, 관계형 모델이 이들을 지배하게 되었습니다. 객체 데이터베이스(오늘날 인기 있는 클라우드 서비스인 대용량 파일용 오브젝트 스토리지와 혼동되지 않음)는 1980년대 후반과 1990년대 초반에 왔다가 사라졌습니다. XML 데이터베이스는 2000년대 초반에 등장했지만 틈새 채택만 보았습니다. 관계형 모델의 각 경쟁자는 그 시대에 많은 과대 광고를 낳았지만, 어느 것도 오래 가지 못했습니다. 대신 SQL은 XML, JSON 및 그래프 데이터 지원과 같은 다른 유형의 데이터를 포함하도록 성장했습니다.
 
@@ -1156,7 +828,7 @@ NoSQL 운동의 지속적인 효과 중 하나는 문서 모델의 인기입니�
 객체-관계 매핑(ORM) 프레임워크(ActiveRecord 및 Hibernate 등)는 이러한 번역 계층에 필요한 상용 코드 양을 줄이지만, 종종 비판받습니다. 일반적으로 인용되는 문제는 다음과 같습니다:
 
 - ORM은 복잡하며 두 모델 간의 차이를 완전히 숨길 수 없으므로, 개발자는 여전히 관계형 및 객체 표현 모두에 대해 생각해야 합니다.
-- ORM은 일반적으로 OLTP 앱 개발에만 사용됩니다("트랜잭션 처리 및 분석의 특성화" 참조). 분석 목적으로 데이터를 제공하는 데이터 엔지니어는 기본 관계형 표현으로 작업해야 하므로, ORM을 사용할 때에도 관계형 스키마 설계가 중요합니다.
+- ORM은 일반적으로 OLTP 앱 개발에만 사용됩니다. 분석 목적으로 데이터를 제공하는 데이터 엔지니어는 기본 관계형 표현으로 작업해야 하므로, ORM을 사용할 때에도 관계형 스키마 설계가 중요합니다.
 - 많은 ORM은 관계형 OLTP 데이터베이스에서만 작동합니다. 검색 엔진, 그래프 데이터베이스 및 NoSQL 시스템과 같은 다양한 데이터 시스템을 가진 조직은 ORM 지원이 부족할 수 있습니다.
 - 일부 ORM은 자동으로 관계형 스키마를 생성하지만, 이는 관계형 데이터에 직접 접근하는 사용자에게 어색할 수 있으며 기본 데이터베이스에서 비효율적일 수 있습니다. ORM의 스키마 및 쿼리 생성을 사용자 지정하는 것은 복잡할 수 있으며 처음에 ORM을 사용하는 이점을 무효화할 수 있습니다.
 - ORM은 실수로 비효율적인 쿼리를 작성하기 쉽게 만듭니다. 이를 예로 들 수 있는 것이 N+1 쿼리 문제입니다. 예를 들어, 댓글 목록을 표시하려면 N개의 댓글을 반환하는 하나의 쿼리를 실행하고, 각 댓글은 작성자 ID를 포함한다고 가정해 보십시오. 각 댓글의 작성자 이름을 표시하려면 `users` 테이블에서 ID를 조회해야 합니다. 직접 작성한 SQL에서는 아마도 조인을 수행하고 각 댓글과 함께 작성자 이름을 반환할 것입니다. 그러나 ORM을 사용하면 댓글마다 `users` 테이블에 대한 별도의 쿼리를 수행하여 작성자를 조회하게 되어 총 N+1개의 데이터베이스 쿼리가 발생하며, 이는 데이터베이스에서 조인을 수행하는 것보다 느립니다. 이 문제를 피하려면 ORM에 댓글을 가져올 때 작성자 정보도 함께 가져오도록 지시해야 할 수 있습니다.
@@ -1171,9 +843,9 @@ NoSQL 운동의 지속적인 효과 중 하나는 문서 모델의 인기입니�
 
 모든 데이터가 관계형 표현에 적합한 것은 아닙니다. 관계형 모델의 한계를 탐구하기 위해 예를 살펴보겠습니다. 그림 3-1은 이력서(LinkedIn 프로필)가 관계형 스키마로 어떻게 표현될 수 있는지 보여줍니다. 프로필 전체는 고유 식별자인 `user_id`로 식별될 수 있습니다. `first_name`과 `last_name`과 같은 필드는 사용자당 정확히 한 번 나타나므로 `users` 테이블의 열로 모델링할 수 있습니다.
 
-대부분의 사람은 한 번 이상의 직위(position)를 가졌으며, 사람들은 다양한 수의 교육 기간과 어떤 수의 연락처 정보를 가질 수 있습니다. 1 대 다 관계를 표현하는 한 가지 방법은 직위, 교육, 연락처 정보를 별도의 테이블에 두는 것으로, 각 테이블은 `users` 테이블에 대한 외부 키 참조를 가집니다(그림 3-1 참조).
+대부분의 사람은 한 번 이상의 직위(position)를 가졌으며, 사람들은 다양한 수의 교육 기간과 어떤 수의 연락처 정보를 가질 수 있습니다. 1 대 다 관계를 표현하는 한 가지 방법은 직위, 교육, 연락처 정보를 별도의 테이블에 두는 것으로, 각 테이블은 `users` 테이블에 대한 외부 키 참조를 가집니다.
 
-동일한 정보를 표현하는 또 다른 방법은 아마도 더 자연스럽고 애플리케이션 코드의 객체 구조에 더 매핑되는 JSON 문서로 표현하는 것입니다(예 3-1 참조).
+동일한 정보를 표현하는 또 다른 방법은 아마도 더 자연스럽고 애플리케이션 코드의 객체 구조에 더 매핑되는 JSON 문서로 표현하는 것입니다.
 
 ![3-1. 관계형 스키마를 사용하여 LinkedIn 프로필 나타내기](images/ddia_0301.png)
 
@@ -1204,9 +876,9 @@ NoSQL 운동의 지속적인 효과 중 하나는 문서 모델의 인기입니�
 
 일부 개발자는 JSON 모델이 애플리케이션 코드와 스토리지 계층 간의 임피던스 불일치를 줄인다고 느낍니다. 스키마가 없다는 것도 종종 이점으로 언급됩니다. 이에 대해서는 "문서 모델의 스키마 유연성"에서 논의할 것입니다. 그러나 5장에서 보게 되겠지만 JSON을 데이터 인코딩 형식으로 사용하는 데도 문제가 있습니다.
 
-JSON 표현은 그림 3-1의 다중 테이블 스키마보다 읽기 및 쓰기를 위한 지역성이 더 좋습니다("읽기 및 쓰기를 위한 데이터 지역성" 참조). 관계형 예에서 프로필을 가져오려면 여러 쿼리를 수행하거나(`user_id`별로 각 테이블 쿼리) `users` 테이블과 그 종속 테이블 간의 지저분한 다중 방향 조인을 수행해야 합니다. JSON 표현에서는 모든 관련 정보가 한 곳에 있으므로 쿼리가 더 빠르고 간단합니다.
+JSON 표현은 그림 3-1의 다중 테이블 스키마보다 읽기 및 쓰기를 위한 지역성이 더 좋습니다. 관계형 예에서 프로필을 가져오려면 여러 쿼리를 수행하거나(`user_id`별로 각 테이블 쿼리) `users` 테이블과 그 종속 테이블 간의 지저분한 다중 방향 조인을 수행해야 합니다. JSON 표현에서는 모든 관련 정보가 한 곳에 있으므로 쿼리가 더 빠르고 간단합니다.
 
-사용자 프로필에서 사용자의 직위, 학력 및 연락처 정보로의 1 대 다 관계는 데이터의 트리 구조를 암시하며, JSON 표현은 이 트리 구조를 명시적으로 만듭니다(그림 3-2 참조).
+사용자 프로필에서 사용자의 직위, 학력 및 연락처 정보로의 1 대 다 관계는 데이터의 트리 구조를 암시하며, JSON 표현은 이 트리 구조를 명시적으로 만듭니다.
 
 ![3-2. 1 대 다 관계로 형성된 트리 구조](images/ddia_0302.png)
 
@@ -1261,15 +933,15 @@ db.users.aggregate\(\[
 - 비정규화된 표현에서는 각 개별 사람의 프로필에 로고 이미지 URL을 포함합니다. 이렇게 하면 JSON 문서가 자체 완결되지만, 로고를 변경해야 할 때마다 오래된 URL의 모든 항목을 찾아 업데이트해야 하는 두통이 발생합니다.
 - 정규화된 표현에서는 조직 또는 학교를 나타내는 엔티티를 생성하고 해당 이름, 로고 URL 및 기타 속성(설명, 뉴스 피드 등)을 그 엔티티의 일부로 한 번 저장합니다. 조직을 언급하는 모든 이력서는 해당 ID만 참조하면 되며, 로고 업데이트는 쉬워집니다.
 
-일반적인 원칙으로, 정규화된 데이터는 쓰기 속도는 더 빠릅니다(사본이 하나만 있기 때문) 하지만 쿼리 속도는 더 느립니다(조인이 필요하기 때문). 반면 비정규화된 데이터는 읽기 속도는 더 빠릅니다(조인이 더 적기 때문) 하지만 쓰기 비용이 더 많이 듭니다(더 많은 사본을 업데이트해야 하고 디스크 공간을 더 많이 사용하기 때문). 비정규화를 파생 데이터의 한 형태로 보는 것이 도움이 될 수 있습니다("진실 기록 시스템과 파생 데이터" 참조). 중복 사본을 업데이트하는 프로세스를 설정해야 하기 때문입니다.
+일반적인 원칙으로, 정규화된 데이터는 쓰기 속도는 더 빠릅니다(사본이 하나만 있기 때문) 하지만 쿼리 속도는 더 느립니다(조인이 필요하기 때문). 반면 비정규화된 데이터는 읽기 속도는 더 빠릅니다(조인이 더 적기 때문) 하지만 쓰기 비용이 더 많이 듭니다(더 많은 사본을 업데이트해야 하고 디스크 공간을 더 많이 사용하기 때문). 비정규화를 파생 데이터의 한 형태로 보는 것이 도움이 될 수 있습니다. 중복 사본을 업데이트하는 프로세스를 설정해야 하기 때문입니다.
 
-이러한 모든 업데이트의 비용 외에도, 프로세스가 업데이트 중간에 크래시할 경우 데이터베이스의 일관성을 고려해야 합니다. 원자적 트랜잭션("원자성" 참조)을 제공하는 데이터베이스는 일관성을 유지하는 것을 더 쉽게 만들어 주지만, 모든 데이터베이스가 여러 문서에 걸친 원자성을 제공하는 것은 아닙니다. 스트림 처리를 통해 일관성을 보장할 수도 있으며, 12장에서 다룰 것입니다.
+이러한 모든 업데이트의 비용 외에도, 프로세스가 업데이트 중간에 크래시할 경우 데이터베이스의 일관성을 고려해야 합니다. 원자적 트랜잭션을 제공하는 데이터베이스는 일관성을 유지하는 것을 더 쉽게 만들어 주지만, 모든 데이터베이스가 여러 문서에 걸친 원자성을 제공하는 것은 아닙니다. 스트림 처리를 통해 일관성을 보장할 수도 있으며, 12장에서 다룰 것입니다.
 
 정규화는 일반적으로 읽기와 쓰기 모두가 빠르게 수행되어야 하는 OLTP 시스템에 더 적합하며, 분석 시스템은 대량으로 업데이트를 수행하고 읽기 전용 쿼리의 성능이 주요 관심사인 경우가 많아 비정규화된 데이터로 더 잘 작동하는 경우가 많습니다. 소규모에서 중규모 시스템의 경우 여러 사본을 일관되게 유지할 필요가 없고 조인 비용이 허용 가능하므로 정규화된 데이터 모델이 종종 최적입니다. 그러나 매우 대규모 시스템에서는 조인 비용이 문제가 될 수 있습니다.
 
 ##### 소셜 네트워크 사례 연구에서의 비정규화
 
-"사례 연구: 소셜 네트워크 홈 타임라인"에서는 정규화된 표현(그림 2-1)과 비정규화된 표현(사전 계산된 물질화된 타임라인)을 비교했습니다. 여기서 `posts`와 `follows` 간의 조인이 너무 비쌌으며, 물질화된 타임라인은 해당 조인의 결과를 캐시한 것입니다. 팔로워의 타임라인에 새 게시물을 삽입하는 팬아웃 프로세스가 비정규화된 표현을 일관되게 유지하는 방법이었습니다.
+"사례 연구: 소셜 네트워크 홈 타임라인"에서는 정규화된 표현과 비정규화된 표현(사전 계산된 물질화된 타임라인)을 비교했습니다. 여기서 `posts`와 `follows` 간의 조인이 너무 비쌌으며, 물질화된 타임라인은 해당 조인의 결과를 캐시한 것입니다. 팔로워의 타임라인에 새 게시물을 삽입하는 팬아웃 프로세스가 비정규화된 표현을 일관되게 유지하는 방법이었습니다.
 
 그러나 X(구 트위터)에서 물질화된 타임라인의 구현은 실제 게시물 텍스트를 저장하지 않습니다. 각 항목은 게시물 ID, 게시한 사용자 ID 및 리포스트와 답글을 식별하기 위한 약간의 추가 정보만 저장합니다. 즉, 대략 다음과 같은 쿼리의 사전 계산된 결과입니다:
 
@@ -1318,13 +990,13 @@ SELECT posts.id, posts.sender\_id FROM posts
 
 ![3-4. 문서 모델의 다 대 다 관계. 점선 상자 내 데이터는 하나의 문서로 그룹화될 수 있습니다.](images/ddia_0304.png)
 
-정규화된 표현은 관계를 한 곳에만 저장하며, 관계를 양방향으로 효율적으로 쿼리할 수 있도록 하는 보조 인덱스(4장에서 다룸)에 의존합니다. 그림 3-3에 표시된 관계형 스키마에서는 `positions` 테이블의 `user\_id` 및 `org\_id` 열에 인덱스를 생성하도록 데이터베이스에 지시할 것입니다.
+정규화된 표현은 관계를 한 곳에만 저장하며, 관계를 양방향으로 효율적으로 쿼리할 수 있도록 하는 보조 인덱스에 의존합니다. 그림 3-3에 표시된 관계형 스키마에서는 `positions` 테이블의 `user\_id` 및 `org\_id` 열에 인덱스를 생성하도록 데이터베이스에 지시할 것입니다.
 
 예 3-2의 문서 모델에서는 데이터베이스가 `positions` 배열 내 객체의 `org\_id` 필드에 인덱스를 생성해야 합니다. 많은 문서 데이터베이스와 JSON 지원이 있는 관계형 데이터베이스는 문서 내 값에 대해 이러한 인덱스를 생성할 수 있습니다.
 
 #### 별 스키마와 눈송이 스키마: 분석을 위한 스키마
 
-데이터 웨어하우스("데이터 웨어하우징" 참조)는 일반적으로 관계형이며, 데이터 웨어하우스의 테이블 구조에는 몇 가지 널리 사용되는 관례가 있습니다. 즉, 별 스키마, 눈송이 스키마, 차원 모델링, 그리고 단일 대형 테이블(OBT)입니다. 이러한 구조는 비즈니스 분석가의 요구 사항에 최적화되어 있습니다. ETL 프로세스는 운영 시스템의 데이터를 선택된 스키마로 변환합니다.
+데이터 웨어하우스는 일반적으로 관계형이며, 데이터 웨어하우스의 테이블 구조에는 몇 가지 널리 사용되는 관례가 있습니다. 즉, 별 스키마, 눈송이 스키마, 차원 모델링, 그리고 단일 대형 테이블(OBT)입니다. 이러한 구조는 비즈니스 분석가의 요구 사항에 최적화되어 있습니다. ETL 프로세스는 운영 시스템의 데이터를 선택된 스키마로 변환합니다.
 
 그림 3-5는 식료품 소매점의 데이터 웨어하우스에 있을 수 있는 별 스키마의 예를 보여줍니다. 스키마 중앙에는 사실 테이블(fact table, 이 예에서는 `fact\_sales`이라고 함)이 있습니다. 사실 테이블의 각 행은 특정 시간에 발생한 이벤트를 나타냅니다(여기서 각 행은 고객이 제품을 구매한 것을 나타냅니다). 웹 트래픽을 분석하는 경우라면 각 행이 사용자의 페이지 조회 또는 클릭을 나타낼 수 있습니다.
 
@@ -1398,7 +1070,7 @@ UPDATE users SET first_name = substring_index(name, ' ', 1);      -- MySQL
 
 ##### 읽기 및 쓰기를 위한 데이터 지역성
 
-문서는 일반적으로 단일 연속 문자열(JSON, XML 또는 이진 변형, 예를 들어 MongoDB의 BSON)으로 저장됩니다. 애플리케이션이 종종 전체 문서에 접근해야 하는 경우(예: 웹 페이지에 렌더링하기 위해), 이 저장 지역성은 성능상의 이점을 가집니다. 데이터가 여러 테이블에 분산되어 있는 경우(그림 3-1 참조), 모든 데이터를 검색하려면 여러 인덱스 조회가 필요하며, 더 많은 디스크 탐색이 필요하고 시간이 더 걸릴 수 있습니다.
+문서는 일반적으로 단일 연속 문자열(JSON, XML 또는 이진 변형, 예를 들어 MongoDB의 BSON)으로 저장됩니다. 애플리케이션이 종종 전체 문서에 접근해야 하는 경우(예: 웹 페이지에 렌더링하기 위해), 이 저장 지역성은 성능상의 이점을 가집니다. 데이터가 여러 테이블에 분산되어 있는 경우, 모든 데이터를 검색하려면 여러 인덱스 조회가 필요하며, 더 많은 디스크 탐색이 필요하고 시간이 더 걸릴 수 있습니다.
 
 지역성 이점은 문서의 큰 부분을 동시에 필요로 하는 경우에만 적용됩니다. 데이터베이스는 일반적으로 전체 문서를 로드해야 하므로, 큰 문서의 작은 부분에만 접근해야 하는 경우 낭비가 될 수 있습니다. furthermore, 문서 업데이트 시 전체 문서를 다시 작성해야 하는 경우가 많습니다. 이러한 이유로 문서를 상당히 작게 유지하고 빈번한 작은 업데이트를 피하는 것이 일반적으로 권장됩니다.
 
@@ -1472,7 +1144,7 @@ db.observations.aggregate([
 
 잘 알려진 알고리즘이 이러한 그래프에서 작동할 수 있습니다. 예를 들어, 맵 내비게이션 앱은 도로망에서 두 지점 사이의 최단 경로를 찾고, PageRank는 웹 그래프에서 웹 페이지의 인기도를 결정하여 검색 결과에서 순위를 매길 수 있습니다.
 
-그래프를 표현하는 방법에는 여러 가지가 있습니다. 인접 리스트 모델에서는 각 정점이 한 간선 떨어진 이웃 정점의 ID를 저장합니다. 또는 인접 행렬을 사용할 수 있는데, 이는 2차원 배열로서 각 행과 열은 정점에 대응하며, 행 정점과 열 정점 사이에 간선이 없으면 0, 있으면 1입니다. 인접 리스트는 그래프 순회에 적합하고, 행렬은 머신러닝("DataFrames, Matrices, and Arrays" 참조)에 적합합니다.
+그래프를 표현하는 방법에는 여러 가지가 있습니다. 인접 리스트 모델에서는 각 정점이 한 간선 떨어진 이웃 정점의 ID를 저장합니다. 또는 인접 행렬을 사용할 수 있는데, 이는 2차원 배열로서 각 행과 열은 정점에 대응하며, 행 정점과 열 정점 사이에 간선이 없으면 0, 있으면 1입니다. 인접 리스트는 그래프 순회에 적합하고, 행렬은 머신러닝에 적합합니다.
 
 지금까지의 예에서 그래프의 모든 정점은 같은 종류의 것(사람, 웹 페이지, 도로 교차로 등)을 나타냅니다. 그러나 그래프는 그러한 동질적인 데이터에 국한되지 않습니다. 완전히 다른 유형의 객체를 단일 데이터베이스에 일관된 방식으로 저장하는 그래프의 동등하게 강력한 용도가 있습니다. 예를 들어:
 
@@ -1708,7 +1380,7 @@ _:namerica :type "continent".
 
 이 예에서 그래프의 정점은 `_:someName`으로 작성됩니다. 이 이름은 이 파일 외부에서는 아무것도 의미하지 않으며, 그렇지 않으면 어떤 트리플이 어떤 정점을 참조하는지 알 수 없기 때문에 존재하는 것입니다. 술어가 간선을 나타낼 때, 객체는 정점입니다(예: `_:idaho :within _:usa`). 술어가 속성을 나타낼 때, 객체는 문자열 리터럴입니다(예: `_:usa :name "United States"`).
 
-보다 간결한 표현을 위해 세미콜론을 사용하여 동일한 주제에 대해 여러 가지를 말할 수 있습니다(예 3-8 참조). 이렇게 하면 Turtle 형식이 상당히 읽기 쉬워집니다.
+보다 간결한 표현을 위해 세미콜론을 사용하여 동일한 주제에 대해 여러 가지를 말할 수 있습니다. 이렇게 하면 Turtle 형식이 상당히 읽기 쉬워집니다.
 
 예 3-8. 예 3-7의 데이터를 더 간결하게 작성하는 방법
 
@@ -1728,7 +1400,7 @@ _:namerica a :Location; :name "North America"; :type "continent".
 
 #### RDF 데이터 모델
 
-예 3-8에서 사용된 Turtle 언어는 실제로 자원 설명 프레임워크(Resource Description Framework, RDF)에 데이터를 인코딩하는 방법입니다. RDF 데이터는 XML과 같은 다른 방식으로 인코딩될 수도 있으며, 이는 더 상세하게 표현됩니다(예 3-9 참조). Apache Jena와 같은 도구는 서로 다른 RDF 인코딩 간에 자동으로 변환할 수 있습니다.
+예 3-8에서 사용된 Turtle 언어는 실제로 자원 설명 프레임워크(Resource Description Framework, RDF)에 데이터를 인코딩하는 방법입니다. RDF 데이터는 XML과 같은 다른 방식으로 인코딩될 수도 있으며, 이는 더 상세하게 표현됩니다. Apache Jena와 같은 도구는 서로 다른 RDF 인코딩 간에 자동으로 변환할 수 있습니다.
 
 ##### 예 3-9. RDF/XML 구문으로 표현된 예 3-8의 데이터
 
@@ -1768,7 +1440,7 @@ RDF에는 인터넷 전체 데이터 교환을 위해 설계되었기 때문에 
 
 SPARQL은 RDF 데이터 모델을 사용하는 트리플 스토어를 위한 쿼리 언어입니다. (이름은 SPARQL Protocol and RDF Query Language의 재귀 약어로 "sparkle"로 발음됩니다.) 이는 Cypher보다 앞서는 언어이며, Cypher의 패턴 매칭은 SPARQL에서 차용되었기 때문에 둘은 상당히 유사합니다.
 
-이전과 동일한 쿼리(미국에서 유럽으로 이주한 사람 찾기)는 SPARQL에서도 마찬가지로 간결합니다(예 3-10 참조).
+이전과 동일한 쿼리(미국에서 유럽으로 이주한 사람 찾기)는 SPARQL에서도 마찬가지로 간결합니다.
 
 ##### 예 3-10. 예 3-5와 동일한 쿼리, SPARQL로 표현
 
@@ -1864,7 +1536,7 @@ Datalog 접근 방식은 이 장에서 논의된 다른 쿼리 언어와는 다�
 
 GraphQL은 이 장에서 본 다른 언어보다 훨씬 제한적인 쿼리 언어입니다. OLTP 쿼리를 목적으로 설계되었으며, 사용자 기기(모바일 앱 또는 JavaScript 웹 앱 프런트엔드 등)에서 실행되는 클라이언트 소프트웨어가 UI 렌더링에 필요한 필드를 포함하는 특정 구조의 JSON 문서를 요청할 수 있도록 하는 것이 목적입니다.
 
-GraphQL 인터페이스를 사용하면 개발자가 서버 측 API를 변경하지 않고도 클라이언트 코드의 쿼리를 빠르게 변경할 수 있습니다. 그러나 이러한 유연성에는 비용이 따릅니다. GraphQL을 채택하는 조직은 종종 쿼리를 일반적으로 REST 또는 gRPC(5장 참조)를 사용하는 내부 서비스로 변환하는 도구가 필요합니다. 인증, 속도 제한 및 성능 문제는 추가적인 우려 사항입니다.
+GraphQL 인터페이스를 사용하면 개발자가 서버 측 API를 변경하지 않고도 클라이언트 코드의 쿼리를 빠르게 변경할 수 있습니다. 그러나 이러한 유연성에는 비용이 따릅니다. GraphQL을 채택하는 조직은 종종 쿼리를 일반적으로 REST 또는 gRPC를 사용하는 내부 서비스로 변환하는 도구가 필요합니다. 인증, 속도 제한 및 성능 문제는 추가적인 우려 사항입니다.
 
 이 언어는 의도적으로 제한되어 있습니다. GraphQL 쿼리는 신뢰할 수 없는 출처에서 오기 때문입니다. 사용자가 실수로라도 많은 비용이 드는 쿼리를 실행하여 서버에서 서비스 거부(DoS) 조건을 초래할 수 있는 작업은 허용되지 않습니다. 특히 GraphQL은 재귀 쿼리(Cypher, SPARQL, SQL 또는 Datalog와 달리)를 허용하지 않으며, 서비스 소유자가 명시적으로 그러한 검색 기능을 제공하기로 선택하지 않는 한 "미국에서 태어났고 현재 유럽에 사는 사람 찾기"와 같은 임의의 검색 조건을 허용하지 않습니다.
 
@@ -1945,7 +1617,7 @@ GraphQL 쿼리에 대한 응답이 문서 데이터베이스의 응답과 유사
 
 그림 3-8에서 컨퍼런스 상태의 모든 변경(주최자 등록 개설, 참가자 등록 및 취소 등)은 먼저 이벤트로 저장됩니다. 이벤트가 로그에 추가될 때마다 여러 물질화된 뷰(프로젝션 또는 읽기 모델라고도 함)도 해당 이벤트의 효과를 반영하도록 업데이트됩니다. 컨퍼런스 예에서는 예약 상태와 관련된 모든 정보를 수집하는 한 가지 물질화된 뷰, 컨퍼런스 주최자 대시보드의 차트를 계산하는 또 다른 뷰, 참가자 배지를 인쇄하는 파일 생성 프로세스를 위한 세 번째 뷰가 있을 수 있습니다.
 
-이벤트를 진실 기록으로 사용하고 모든 상태 변경을 이벤트로 표현하는 아이디어는 이벤트 소싱(event sourcing)으로 알려져 있습니다. 쓰기에 최적화된 표현으로부터 읽기에 최적화된 별도의 표현을 유지하고 파생하는 원리는 명령 쿼리 책임 분할(Command Query Responsibility Segregation, CQRS)이라고 합니다. 이러한 용어는 DDD 커뮤니티에서 비롯되었지만, 유사한 아이디어는 오래전부터 존재해 왔습니다(예: 상태 머신 복제 "공유 로그 사용" 참조).
+이벤트를 진실 기록으로 사용하고 모든 상태 변경을 이벤트로 표현하는 아이디어는 이벤트 소싱(event sourcing)으로 알려져 있습니다. 쓰기에 최적화된 표현으로부터 읽기에 최적화된 별도의 표현을 유지하고 파생하는 원리는 명령 쿼리 책임 분할(Command Query Responsibility Segregation, CQRS)이라고 합니다. 이러한 용어는 DDD 커뮤니티에서 비롯되었지만, 유사한 아이디어는 오래전부터 존재해 왔습니다(예: 상태 머신 복제).
 
 사용자의 요청이 들어오면 이를 명령이라고 하며, 먼저 검증해야 합니다. 명령이 실행되고 유효한 것으로 판단되면(예: 요청된 예약을 위해 충분한 좌석이 사용 가능한 경우) 해당 사실이 확정되고 해당 이벤트가 로그에 추가됩니다. 따라서 이벤트 로그에는 유효한 이벤트만 포함되어야 하며, 이벤트 로그를 소비하여 물질화된 뷰를 구축하는 소비자는 이벤트를 거부할 수 없습니다.
 
@@ -1959,7 +1631,7 @@ GraphQL 쿼리에 대한 응답이 문서 데이터베이스의 응답과 유사
 - 이벤트 소싱의 핵심 원칙은 물질화된 뷰가 이벤트 로그에서 재현 가능한 방식으로 파생된다는 점입니다. 동일한 코드를 사용하여 동일한 이벤트를 동일한 순서로 처리하여 물질화된 뷰를 삭제하고 다시 계산할 수 있어야 합니다. 뷰 유지 관리 코드에 버그가 있었다면 새 코드로 뷰를 삭제하고 다시 계산하면 됩니다. 뷰 유지 관리 코드를 원하는 만큼 자주 실행하고 그 동작을 검사할 수 있으므로 버그를 찾기도 더 쉽습니다.
 - 애플리케이션에 필요한 특정 쿼리에 최적화된 여러 물질화된 뷰를 가질 수 있습니다. 이러한 뷰는 이벤트와 동일한 데이터베이스 또는 다른 데이터베이스에 저장될 수 있으며, 필요에 따라 선택할 수 있습니다. 모든 데이터 모델을 사용할 수 있으며 읽기 속도를 위해 비정규화할 수도 있습니다. 서비스가 재시작할 때마다 이벤트 로그에서 뷰를 다시 계산하는 것이 괜찮다면 뷰를 메모리에만 유지하고 영구 저장하지 않을 수도 있습니다.
 - 기존 정보를 새로운 방식으로 제시하기로 결정했다면, 기존 이벤트 로그에서 새로운 물질화된 뷰를 구축하는 것은 쉽습니다. 또한 새로운 이벤트 유형을 추가하거나 기존 이벤트 유형에 새로운 속성을 추가하여 새로운 기능을 지원하도록 시스템을 진화시킬 수 있습니다(이전 이벤트는 수정되지 않습니다). 기존 이벤트에 새로운 동작을 연결할 수도 있습니다(예: 컨퍼런스 참가자가 취소하면 해당 좌석을 대기자 명단의 다음 사람에게 제공할 수 있음).
-- 이벤트가 잘못 작성된 경우, 이를 취소하는 후속 이벤트를 작성하여 취소할 수 있습니다. 다운스트림 뷰는 이 취소를 자동으로 반영하므로 데이터가 수정됩니다. 반면에 데이터를 직접 업데이트 및 삭제하는 데이터베이스에서는 커밋된 트랜잭션을 되돌리는 것이 종종 어렵습니다. 따라서 이벤트 소싱은 시스템의 돌이킬 수 없는 작업 수를 줄여 변경을 더 쉽게 만듭니다("변경 용이성" 참조).
+- 이벤트가 잘못 작성된 경우, 이를 취소하는 후속 이벤트를 작성하여 취소할 수 있습니다. 다운스트림 뷰는 이 취소를 자동으로 반영하므로 데이터가 수정됩니다. 반면에 데이터를 직접 업데이트 및 삭제하는 데이터베이스에서는 커밋된 트랜잭션을 되돌리는 것이 종종 어렵습니다. 따라서 이벤트 소싱은 시스템의 돌이킬 수 없는 작업 수를 줄여 변경을 더 쉽게 만듭니다.
 - 이벤트 로그는 시스템에서 발생한 일에 대한 감사 로그 역할도 할 수 있으며, 이는 이러한 감사 추적을 요구하는 규제 산업에서 유용합니다.
 - 이벤트 로그는 순차적 접근 패턴 때문에 데이터베이스보다 일반적으로 더 높은 쓰기 처리량을 처리할 수 있습니다. 이벤트가 일시적으로 폭증하는 경우 로그는 이를 흡수할 수 있으며, 다운스트림 시스템은 자체 속도로 물질화된 뷰를 따라잡을 수 있으므로 과부하가 발생하지 않습니다.
 
@@ -1975,7 +1647,7 @@ GraphQL 쿼리에 대한 응답이 문서 데이터베이스의 응답과 유사
 
 ### DataFrames, 행렬 및 배열
 
-지금까지 이 장에서 본 데이터 모델은 일반적으로 트랜잭션 처리와 분석 목적으로 모두 사용됩니다("운영 시스템 대 분석 시스템" 참조). 그러나 분석 또는 과학적 맥락에서 자주 접하지만 OLTP 시스템에서는 거의 사용되지 않는 몇 가지 데이터 모델이 있습니다. 여기에는 DataFrames와 행렬 및 같은 다차원 숫자 배열이 포함됩니다.
+지금까지 이 장에서 본 데이터 모델은 일반적으로 트랜잭션 처리와 분석 목적으로 모두 사용됩니다. 그러나 분석 또는 과학적 맥락에서 자주 접하지만 OLTP 시스템에서는 거의 사용되지 않는 몇 가지 데이터 모델이 있습니다. 여기에는 DataFrames와 행렬 및 같은 다차원 숫자 배열이 포함됩니다.
 
 DataFrame 데이터 모델은 R 언어, Python의 Pandas 라이브러리, Apache Spark, ArcticDB, Dask 및 기타 시스템에서 지원됩니다. DataFrames는 데이터 과학자가 ML 모델을 위한 데이터를 준비하는 데 인기 있는 도구이지만, 데이터 탐색, 통계 데이터 분석, 데이터 시각화 등에도 널리 사용됩니다.
 
@@ -2012,7 +1684,7 @@ DataFrame API는 관계형 데이터베이스가 제공하는 것보다 훨씬 �
 
 따라서 각 데이터 모델에 최적화된 쿼리 언어와 스토리지 엔진을 제공하는 다양한 전문 데이터베이스가 개발되었습니다. 그러나 데이터베이스가 인접한 틈새 시장으로 확장되어 다른 데이터 모델을 지원하도록 하는 추세도 있습니다. 예를 들어, 관계형 데이터베이스는 JSON 열 형태로 문서 데이터 지원을 추가했고, 문서 데이터베이스는 관계형 스타일의 조인을 추가했으며, SQL 내에서 그래프 데이터에 대한 지원은 점차 개선되고 있습니다.
 
-또 다른 모델은 이벤트 소싱입니다. 이는 데이터를 불변 이벤트의 추가 전용 로그로 표현하며 복잡한 비즈니스 도메인에서 활동을 모델링하는 데 유리할 수 있습니다. 추가 전용 로그는 데이터를 쓰는 데 좋으며(4장에서 보게 될 것입니다), 효율적인 쿼리를 지원하기 위해 이벤트 로그는 CQRS를 통해 읽기에 최적화된 물질화된 뷰로 변환됩니다.
+또 다른 모델은 이벤트 소싱입니다. 이는 데이터를 불변 이벤트의 추가 전용 로그로 표현하며 복잡한 비즈니스 도메인에서 활동을 모델링하는 데 유리할 수 있습니다. 추가 전용 로그는 데이터를 쓰는 데 좋으며, 효율적인 쿼리를 지원하기 위해 이벤트 로그는 CQRS를 통해 읽기에 최적화된 물질화된 뷰로 변환됩니다.
 
 비관계형 데이터 모델이 공통적으로 가지는 한 가지는 일반적으로 저장하는 데이터에 대해 스키마를 강제하지 않는다는 것입니다. 이는 애플리케이션을 변화하는 요구 사항에 더 쉽게 적응할 수 있게 합니다. 그러나 애플리케이션은 여전히 데이터가 특정 구조를 가진다고 가정할 가능성이 높으며, 스키마가 명시적(쓰기 시 강제)인지 암시적(읽기 시 가정)의 문제일 뿐입니다.
 
@@ -2023,154 +1695,6 @@ DataFrame API는 관계형 데이터베이스가 제공하는 것보다 훨씬 �
 - 전체 텍스트 검색은 아마도 데이터베이스와 함께 자주 사용되는 일종의 데이터 모델일 것입니다. 정보 검색은 방대한 전문 주제이며 이 책에서 자세히 다루지는 않지만, "전체 텍스트 검색"에서 검색 인덱스 및 벡터 검색에 대해 간략히 다룰 것입니다.
 
 여기까지 하겠습니다. 다음 장에서는 이 장에서 설명한 데이터 모델을 구현할 때 발생하는 트레이드오프에 대해 논의할 것입니다.
-
-#### 참조
-
-[1 ] Edgar F. Codd.“A Relational Model of Data for Large Shared Data Banks.” Communications of the ACM, volume 13, issue 6, pages 377–387, June 1970. doi:10.1145/362384.362685
-
-[2 ] Michael Stonebraker and Joseph M. Hellerstein.“What Goes Around Comes Around.” In Readings in Database Systems, 4th edition, MIT Press, 2005, pages 2–41. ISBN: 9780262693141
-
-[3 ] Joseph M. Hellerstein.“The Declarative Imperative: Experiences and Conjectures in Distributed Logic.” Tech report UCB/EECS-2010-90, Electrical Engineering and Computer Sciences, University of California at Berkeley, June 2010. Archived at perma.cc/K56R-VVQM
-
-[4 ] Edgar F. Codd.“A Relational Model of Data for Large Shared Data Banks.” Communications of the ACM, volume 13, issue 6, pages 377–387, June 1970. doi:10.1145/362384.362685
-
-[5 ] Michael Stonebraker and Joseph M. Hellerstein.“What Goes Around Comes Around.” In Readings in Database Systems, 4th edition, MIT Press, 2005, pages 2–41. ISBN: 9780262693141
-
-[6 ] Markus Winand.“Modern SQL: Beyond Relational.” modern-sql.com, 2015. Archived at perma.cc/D63V-WAPN
-
-[7 ] Martin Fowler.“Orm Hate.” martinfowler.com, May 2012. Archived at perma.cc/VCM8-PKNG
-
-[8 ] Vlad Mihalcea.“N+1 Query Problem with JPA and Hibernate.” vladmihalcea.com, January 2023. Archived at perma.cc/79EV-TZKB
-
-[9 ] Jens Schauder.“This Is the Beginning of the End of the N+1 Problem: Introducing Single Query Loading.” spring.io, August 2023. Archived at perma.cc/6V96-R333
-
-[10 ] Jamie Brandon.“SQL Needed Structure.” scattered-thoughts.net, September 2025. Archived at perma.cc/9EVK-HLVR
-
-[11 ] William Zola.“6 Rules of Thumb for MongoDB Schema Design.” mongodb.com, June 2014. Archived at perma.cc/T2BZ-PPJB
-
-[12 ] Sidney Andrews and Christopher McClister.“Data Modeling in Azure Cosmos DB.” learn.microsoft.com, February 2023. Archived at archive.org
-
-[13 ] Raffi Krikorian.“Timelines at Scale.” At QCon San Francisco, November 2012. Archived at perma.cc/V9G5-KLYK
-
-[14 ] Ralph Kimball and Margy Ross. The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling, 3rd edition. John Wiley & Sons, 2013. ISBN: 9781118530801
-
-[15 ] Michael Kaminsky.“Data Warehouse Modeling: Star Schema vs. OBT.” fivetran.com, August 2022. Archived at perma.cc/2PZK-BFFP
-
-[16 ] Joe Nelson.“User-defined Order in SQL.” begriffs.com, March 2018. Archived at perma.cc/GS3W-F7AD
-
-[17 ] Evan Wallace.“Realtime Editing of Ordered Sequences.” figma.com, March 2017. Archived at perma.cc/K6ER-CQZW
-
-[18 ] David Greenspan.“Implementing Fractional Indexing.” observablehq.com, October 2020. Archived at perma.cc/5N4R-MREN
-
-[19 ] Martin Fowler.“Schemaless Data Structures.” martinfowler.com, January 2013.
-
-[20 ] Amr Awadallah.“Schema-on-Read vs. Schema-on-Write.” At Berkeley EECS RAD Lab Retreat, May 2009. Archived at perma.cc/DTB2-JCFR
-
-[21 ] Martin Odersky.“The Trouble with Types.” At Strange Loop, September 2013. Archived at perma.cc/85QE-PVEP
-
-[22 ] Conrad Irwin.“MongoDB—Confessions of a PostgreSQL Lover.” At HTML5DevConf, October 2013. Archived at perma.cc/C2J6-3AL5
-
-[23 ]“Percona Toolkit Documentation: pt-online-schema-change.” docs.percona.com, 2023. Archived at perma.cc/9K8R-E5UH
-
-[24 ] Shlomi Noach.“gh-ost: GitHub’s Online Schema Migration Tool for MySQL.” github.blog, August 2016. Archived at perma.cc/7XAG-XB72
-
-[25 ] Shayon Mukherjee.“pg-osc: Zero Downtime Schema Changes in PostgreSQL.” shayon.dev, February 2022. Archived at perma.cc/35WN-7WMY
-
-[26 ] Carlos Pérez-Aradros Herce.“Introducing pgroll: Zero-Downtime, Reversible, Schema Migrations for Postgres.” xata.io, October 2023. Archived at archive.org
-
-[27 ] James C. Corbett, Jeffrey Dean, Michael Epstein, Andrew Fikes, Christopher Frost, JJ Furman, Sanjay Ghemawat, Andrey Gubarev, Christopher Heiser, Peter Hochschild, Wilson Hsieh, Sebastian Kanthak, Eugene Kogan, Hongyi Li, Alexander Lloyd, Sergey Melnik, David Mwaura, David Nagle, Sean Quinlan, Rajesh Rao, Lindsay Rolig, Dale Woodford, Yasushi Saito, Christopher Taylor, Michal Szymaniak, and Ruth Wang.“Spanner: Google’s Globally-Distributed Database.” At 10th USENIX Symposium on Operating System Design and Implementation (OSDI), October 2012.
-
-[28 ] Donald K. Burleson.“Reduce I/O with Oracle Cluster Tables.” dba-oracle.com. Archived at perma.cc/7LBJ-9X2C
-
-[29 ] Fay Chang, Jeffrey Dean, Sanjay Ghemawat, Wilson C. Hsieh, Deborah A. Wallach, Mike Burrows, Tushar Chandra, Andrew Fikes, and Robert E. Gruber.“Bigtable: A Distributed Storage System for Structured Data.” At 7th USENIX Symposium on Operating System Design and Implementation (OSDI), November 2006.
-
-[30 ] Priscilla Walmsley. XQuery, 2nd edition. O’Reilly Media, 2015. ISBN: 9781491915080
-
-[31 ] Paul C. Bryan, Kris Zyp, and Mark Nottingham.“JavaScript Object Notation (JSON) Pointer.” RFC 6901, IETF, April 2013.
-
-[32 ] Stefan Gössner, Glyn Normington, and Carsten Bormann.“JSONPath: Query Expressions for JSON.” RFC 9535, IETF, February 2024.
-
-[33 ] Michael Stonebraker and Andrew Pavlo.“What Goes Around Comes Around… And Around….” ACM SIGMOD Record, volume 53, issue 2, pages 21–37, July 2024. doi:10.1145/3685980.3685984
-
-[34 ] Lawrence Page, Sergey Brin, Rajeev Motwani, and Terry Winograd.“The PageRank Citation Ranking: Bringing Order to the Web.” Technical Report 1999-66, Stanford University InfoLab, November 1999. Archived at perma.cc/UML9-UZHW
-
-[35 ] Nathan Bronson, Zach Amsden, George Cabrera, Prasad Chakka, Peter Dimov, Hui Ding, Jack Ferris, Anthony Giardullo, Sachin Kulkarni, Harry Li, Mark Marchukov, Dmitri Petrov, Lovro Puzar, Yee Jiun Song, and Venkat Venkataramani.“TAO: Facebook’s Distributed Data Store for the Social Graph.” At USENIX Annual Technical Conference (ATC), June 2013.
-
-[36 ] Natasha Noy, Yuqing Gao, Anshu Jain, Anant Narayanan, Alan Patterson, and Jamie Taylor.“Industry-Scale Knowledge Graphs: Lessons and Challenges.” Communications of the ACM, volume 62, issue 8, pages 36–43, August 2019. doi:10.1145/3331166
-
-[37 ] Xiyang Feng, Guodong Jin, Ziyi Chen, Chang Liu, and Semih Salihoğlu.“KÙZU Graph Database Management System.” At 13th Annual Conference on Innovative Data Systems Research (CIDR 2023), January 2023. Archived at perma.cc/PS6J-ZBZU
-
-[38 ] Maciej Besta, Emanuel Peter, Robert Gerstenberger, Marc Fischer, Michał Podstawski, Claude Barthels, Gustavo Alonso, Torsten Hoefler.“Demystifying Graph Databases: Analysis and Taxonomy of Data Organization, System Designs, and Graph Queries.” arXiv:1910.09017, October 2019.
-
-[39 ]“Apache TinkerPop. TinkerPop 3.6.3 Documentation.” tinkerpop.apache.org, May 2023. Archived at perma.cc/KM7W-7PAT
-
-[40 ] Nadime Francis, Alastair Green, Paolo Guagliardo, Leonid Libkin, Tobias Lindaaker, Victor Marsault, Stefan Plantikow, Mats Rydberg, Petra Selmer, and Andrés Taylor.“Cypher: An Evolving Query Language for Property Graphs.” At International Conference on Management of Data (SIGMOD), May 2018. doi:10.1145/3183713.3190657
-
-[41 ] Emil Eifrem. Twitter correspondence, January 2014. Archived at perma.cc/WM4S-BW64
-
-[42 ] Francesco Tisiot.“Explore the New SEARCH and CYCLE Features in PostgreSQL® 14.” aiven.io, December 2021. Archived at perma.cc/J6BT-83UZ
-
-[43 ] Gaurav Goel.“Understanding Hierarchies in Oracle.” towardsdatascience.com, May 2020. Archived at perma.cc/5ZLR-Q7EW
-
-[44 ] Alin Deutsch, Yu Xu, and Mingxi Wu.“Seamless Syntactic and Semantic Integration of Query Primitives over Relational and Graph Data in GSQL.” tigergraph.com, November 2018. Archived at perma.cc/JG7J-Y35X
-
-[45 ] Oskar van Rest, Sungpack Hong, Jinha Kim, Xuming Meng, and Hassan Chafi.“PGQL: A Property Graph Query Language.” At 4th International Workshop on Graph Data Management Experiences and Systems (GRADES), June 2016. doi:10.1145/2960414.2960421
-
-[46 ] Philip Rathle and Brad Bebee.“GQL: The ISO Standard for Graphs Has Arrived.” aws.amazon.com, April 2024. Archived at perma.cc/5TEU-N2Y8
-
-[47 ] Alin Deutsch, Nadime Francis, Alastair Green, Keith Hare, Bei Li, Leonid Libkin, Tobias Lindaaker, Victor Marsault, Wim Martens, Jan Michels, Filip Murlak, Stefan Plantikow, Petra Selmer, Oskar van Rest, Hannes Voigt, Domagoj Vrgoč, Mingxi Wu, and Fred Zemke.“Graph Pattern Matching in GQL and SQL/PGQ.” At International Conference on Management of Data (SIGMOD), June 2022. doi:10.1145/3514221.3526057
-
-[48 ] Alastair Green.“SQL...And Now GQL.” opencypher.org, September 2019. Archived at perma.cc/AFB2-3SY7
-
-[49 ] Amazon Web Services.“Neptune Graph Data Model.” Amazon Neptune User Guide, docs.aws.amazon.com. Archived at perma.cc/CX3T-EZU9
-
-[50 ] Cognitect.“Datomic Data Model.” Datomic Cloud Documentation, docs.datomic.com. Archived at perma.cc/LGM9-LEUT
-
-[51 ] David Beckett and Tim Berners-Lee.“Turtle—Terse RDF Triple Language.” W3C Team Submission, March 2011.
-
-[52 ] Sinclair Target.“Whatever Happened to the Semantic Web?” twobithistory.org, May 2018. Archived at perma.cc/M8GL-9KHS
-
-[53 ] Gavin Mendel-Gleason.“The Semantic Web Is Dead—Long Live the Semantic Web!” terminusdb.com, August 2022. Archived at perma.cc/G2MZ-DSS3
-
-[54 ] Manu Sporny.“JSON-LD and Why I Hate the Semantic Web.” manu.sporny.org, January 2014. Archived at perma.cc/7PT4-PJKF
-
-[55 ] University of Michigan Library.“Biomedical Ontologies and Controlled Vocabularies.” guides.lib.umich.edu/ontology. Archived at perma.cc/Q5GA-F2N8
-
-[56 ] Facebook.“The Open Graph Protocol.” ogp.me. Archived at perma.cc/C49A-GUSY
-
-[57 ] Matt Haughey.“Everything You Ever Wanted to Know About Unfurling but Were Afraid to Ask /or/ How to Make Your Site Previews Look Amazing in Slack.” medium.com, November 2015. Archived at perma.cc/C7S8-4PZN
-
-[58 ] W3C RDF Working Group.“Resource Description Framework (RDF).” w3.org, February 2004.
-
-[59 ] Steve Harris, Andy Seaborne, and Eric Prud’hommeaux.“SPARQL 1.1 Query Language.” W3C Recommendation, March 2013.
-
-[60 ] Todd J. Green, Shan Shan Huang, Boon Thau Loo, and Wenchao Zhou.“Datalog and Recursive Query Processing.” Foundations and Trends in Databases, volume 5, issue 2, pages 105–195, November 2013. doi:10.1561/1900000017
-
-[61 ] Stefano Ceri, Georg Gottlob, and Letizia Tanca.“What You Always Wanted to Know About Datalog (And Never Dared to Ask).” IEEE Transactions on Knowledge and Data Engineering, volume 1, issue 1, pages 146–166, March 1989. doi:10.1109/69.43410
-
-[62 ] Serge Abiteboul, Richard Hull, and Victor Vianu. Foundations of Databases. Addison-Wesley, 1995. ISBN: 9780201537710. Available online at webdam.inria.fr/Alice.
-
-[63 ] Scott Meyer, Andrew Carter, and Andrew Rodriguez.“LIquid: The Soul of a New Graph Database, Part 2.” engineering.linkedin.com, September 2020. Archived at perma.cc/K9M4-PD6Q
-
-[64 ] Matt Bessey.“Why, After 6 Years, I’m over GraphQL.” bessey.dev, May 2024. Archived at perma.cc/2PAU-JYRA
-
-[65 ] Dominic Betts, Julián Domínguez, Grigori Melnik, Fernando Simonazzi, and Mani Subramanian. Exploring CQRS and Event Sourcing. Microsoft Patterns & Practices, 2012. ISBN: 9781621140164. Archived at perma.cc/7A39-3NM8
-
-[66 ] Greg Young.“CQRS and Event Sourcing.” At Code on the Beach, August 2014.
-
-[67 ] Greg Young.“CQRS Documents.” cqrs.wordpress.com, November 2010. Archived at perma.cc/X5R6-R47F
-
-[68 ] Brent Robinson.“Crypto Shredding: How It Can Solve Modern Data Retention Challenges.” medium.com, January 2019. Archived at perma.cc/4LFK-S6XE
-
-[69 ] Devin Petersohn, Stephen Macke, Doris Xin, William Ma, Doris Lee, Xiangxi Mo, Joseph E. Gonzalez, Joseph M. Hellerstein, Anthony D. Joseph, and Aditya Parameswaran.“Towards Scalable Dataframe Systems.” Proceedings of the VLDB Endowment, volume 13, issue 11, pages 2033–2046, July 2020. doi:10.14778/3407790.3407807
-
-[70 ] Stavros Papadopoulos, Kushal Datta, Samuel Madden, and Timothy Mattson.“The TileDB Array Data Storage Manager.” Proceedings of the VLDB Endowment, volume 10, issue 4, pages 349–360, November 2016. doi:10.14778/3025111.3025117
-
-[71 ] Florin Rusu.“Multidimensional Array Data Management.” Foundations and Trends in Databases, volume 12, issues 2–3, pages 69–220, February 2023. doi:10.1561/1900000069
-
-[72 ] Ed Targett.“Bloomberg, Man Group Team Up to Develop Open Source ‘ArcticDB’ Database.” thestack.technology, March 2023. Archived at perma.cc/M5YD-QQYV
-
-[73 ] Dennis A. Benson, Ilene Karsch-Mizrachi, David J. Lipman, James Ostell, and David L. Wheeler. GenBank. Nucleic Acids Research, volume 36, issue suppl_1, pages D25–D30, January 2008. doi:10.1093/nar/gkm929
 
 <!-- Source: ch04.html -->
 
@@ -2250,7 +1774,7 @@ $db\_get 42
 
 #### SSTable 파일 형식
 
-실제로 해시 테이블은 데이터베이스 인덱스에 거의 사용되지 않습니다. 대신, 키로 정렬된 구조에 데이터를 보관하는 것이 훨씬 더 일반적입니다. 그러한 구조의 예는 정렬된 문자열 테이블, 즉 SSTable(그림 4-2 참조)입니다. 이 파일 형식도 키-값 쌍을 저장하지만, 키로 정렬되어 있으며 각 키가 파일에 한 번만 나타나는 것이 보장됩니다.
+실제로 해시 테이블은 데이터베이스 인덱스에 거의 사용되지 않습니다. 대신, 키로 정렬된 구조에 데이터를 보관하는 것이 훨씬 더 일반적입니다. 그러한 구조의 예는 정렬된 문자열 테이블, 즉 SSTable입니다. 이 파일 형식도 키-값 쌍을 저장하지만, 키로 정렬되어 있으며 각 키가 파일에 한 번만 나타나는 것이 보장됩니다.
 
 ![4-2. 스파스 인덱스가 있는 SSTable로 쿼리에서 올바른 블록으로 점프할 수 있습니다.](images/ddia_0402.png)
 
@@ -2421,7 +1945,7 @@ B-트리 인덱스는 데이터를 최소 두 번 작성해야 합니다. 한 �
 
 B-트리는 시간이 지남에 따라 단편화될 수 있습니다. 예를 들어, 많은 수의 키가 삭제되면 데이터베이스 파일에 B-트리가 더 이상 사용하지 않는 페이지가 많이 포함될 수 있습니다. B-트리에 이후 추가되는 항목은 해당 빈 페이지를 사용할 수 있지만, 파일의 중간에 위치하기 때문에 운영 체제로 쉽게 반환될 수 없으므로 파일 시스템 상에서 공간을 계속 차지합니다. 따라서 데이터베이스는 페이지를 더 나은 위치로 이동하는 백그라운드 프로세스가 필요합니다. 예를 들어 PostgreSQL의 진공(vacuum) 프로세스가 그렇습니다.
 
-단편화는 LSM-트리에서는 덜 문제가 됩니다. 압축 프로세스가 주기적으로 데이터 파일을 다시 쓰기 때문이며, SSTable은 사용되지 않는 공간이 있는 페이지를 가지지 않습니다. 또한 키-값 쌍 블록은 SSTable에서 더 잘 압축될 수 있으므로 종종 B-트리보다 더 작은 파일이 디스크에 저장됩니다. 덮어쓰기된 키와 값은 압축을 통해 제거될 때까지 계속 공간을 차지하지만, 레벨 압축을 사용할 때 이 오버헤드는 상당히 낮습니다. 크기 계층 압축(size-tiered compaction)은 더 많은 디스크 공간을 사용하며, 특히 압축 중 일시적으로 더 많은 공간을 사용합니다("압축 전략" 참조).
+단편화는 LSM-트리에서는 덜 문제가 됩니다. 압축 프로세스가 주기적으로 데이터 파일을 다시 쓰기 때문이며, SSTable은 사용되지 않는 공간이 있는 페이지를 가지지 않습니다. 또한 키-값 쌍 블록은 SSTable에서 더 잘 압축될 수 있으므로 종종 B-트리보다 더 작은 파일이 디스크에 저장됩니다. 덮어쓰기된 키와 값은 압축을 통해 제거될 때까지 계속 공간을 차지하지만, 레벨 압축을 사용할 때 이 오버헤드는 상당히 낮습니다. 크기 계층 압축(size-tiered compaction)은 더 많은 디스크 공간을 사용하며, 특히 압축 중 일시적으로 더 많은 공간을 사용합니다.
 
 일부 데이터의 여러 사본이 디스크에 존재한다는 것은 데이터를 삭제하고 실제로 삭제되었는지 확신해야 할 때(예: 데이터 보호 규정 준수를 위해) 문제가 될 수 있습니다. 예를 들어, 대부분의 LSM 스토리지 엔진에서 삭제된 레코드는 상석(tombstone)이 모든 압축 수준을 통해 전파될 때까지 더 높은 수준에 계속 존재할 수 있으며, 이는 오랜 시간이 걸릴 수 있습니다. 전문적인 스토리지 엔진 설계는 삭제를 더 빠르게 전파할 수 있습니다.
 
@@ -2443,7 +1967,7 @@ B-트리는 시간이 지남에 따라 단편화될 수 있습니다. 예를 들
 - 또는 값은 실제 데이터에 대한 참조일 수 있습니다. 즉, 문제의 행의 기본 키(InnoDB는 보조 인덱스에 이렇게 함) 또는 디스크 위치에 대한 직접 참조입니다. 후자의 경우 행이 저장되는 위치를 힙 파일(heap file)이라고 하며, 순서 없이 데이터를 저장합니다(추가 전용이거나 나중에 새 데이터로 덮어쓰기 위해 삭제된 행을 추적할 수 있음). 예를 들어 PostgreSQL은 힙 파일 접근 방식을 사용합니다.
 - 두 가지의 중간 형태는 포함된 열이 있는 포함 인덱스(covering index)라고 하며, 인덱스에 테이블의 일부 열을 기본 키 또는 집중 인덱스에 대한 전체 행 또는 힙 파일의 행과 함께 저장합니다. 이를 통해 일부 쿼리는 인덱스만 사용하여 답변할 수 있으며, 기본 키를 해결하거나 힙 파일을 조회할 필요가 없습니다(이 경우 인덱스가 쿼리를 포함한다고 함). 이는 일부 쿼리를 더 빠르게 만들 수 있지만 데이터 중복으로 인해 인덱스가 더 많은 디스크 공간을 사용하고 쓰기 속도를 늦춥니다.
 
-지금까지 논의된 인덱스는 단일 키를 값에 매핑합니다. 테이블의 여러 열(또는 문서의 여러 필드)을 동시에 쿼리해야 하는 경우 "다차원 및 전체 텍스트 인덱스"를 참조하십시오.
+지금까지 논의된 인덱스는 단일 키를 값에 매핑합니다. 테이블의 여러 열(또는 문서의 여러 필드)을 동시에 쿼리해야 하는 경우
 
 키를 변경하지 않고 값을 업데이트할 때, 힙 파일 접근 방식은 새 값이 이전 값보다 크지 않은 경우 레코드를 제자리에서 덮어쓸 수 있습니다. 새 값이 더 큰 경우에는 더 많은 공간이 있는 힙의 새 위치로 이동해야 할 가능성이 높습니다.この場合, 모든 인덱스는 레코드의 새 힙 위치를 가리키도록 업데이트하거나 이전 힙 위치에 포워딩 포인터를 남겨야 합니다.
 
@@ -2546,7 +2070,7 @@ Figure 4-7의 각 열 값 시퀀스를 살펴보십시오. 반복이 상당히 �
 
 일반적으로 열의 고유 값 수는 행 수보다 작습니다(예: 소매업체는 수십억 개의 판매 트랜잭션이 있지만 고유 제품은 100,000개만 있을 수 있음). 이제 고유 값이 n개인 열을 n개의 별도 비트맵으로 변환할 수 있습니다. 각 값에 대한 하나의 비트맵으로, 각 행당 하나의 비트가 있습니다. 비트는 행에 해당 값이 있으면 1이고, 없으면 0입니다.
 
-한 가지 옵션은 비트맵을 행당 1비트로 저장하는 것입니다. 그러나 이러한 비트맵에는 0이 많이 포함되는 경우가 많습니다(희소하다고 함). 이 경우 비트맵을 추가로 런 길이 인코딩할 수 있으며, 연속된 0 또는 1을 세고 횟수를 저장합니다(Figure 4-8 하단 참조). 로어링 비트맵(roaring bitmaps)과 같은 기술은 가장 컴팩트한 두 비트맵 표현 간에 전환됩니다. 이렇게 하면 열 인코딩이 놀랍도록 효율적일 수 있습니다.
+한 가지 옵션은 비트맵을 행당 1비트로 저장하는 것입니다. 그러나 이러한 비트맵에는 0이 많이 포함되는 경우가 많습니다(희소하다고 함). 이 경우 비트맵을 추가로 런 길이 인코딩할 수 있으며, 연속된 0 또는 1을 세고 횟수를 저장합니다. 로어링 비트맵(roaring bitmaps)과 같은 기술은 가장 컴팩트한 두 비트맵 표현 간에 전환됩니다. 이렇게 하면 열 인코딩이 놀랍도록 효율적일 수 있습니다.
 
 이러한 비트맵 인덱스는 데이터 웨어하우스에서 일반적인 유형의 쿼리에 매우 적합합니다. 예를 들어:
 
@@ -2603,7 +2127,7 @@ Figure 4-7의 각 열 값 시퀀스를 살펴보십시오. 반복이 상당히 �
 
 쿼리는 컴파일되지 않고 인터프리터 방식으로 실행되지만, 행을 하나씩 반복하는 대신 열의 여러 값을 한 번에 배치(batch)로 처리하여 빠르게 만듭니다. 데이터베이스에는 미리 정의된 고정 연산자 세트가 내장되어 있으며, 인수를 전달하고 배치 결과를 받을 수 있습니다.
 
-예를 들어, `product_sk` 열과 제품 ID(예: "바나나")를 평등 연산자에 전달하고 일치하는 값이 1인 비트맵(입력 열의 각 값에 대한 비트)을 받을 수 있습니다. 그런 다음 `store_sk` 열과 관심 있는 상점의 ID를 동일한 평등 연산자에 전달하여 또 다른 비트맵을 받을 수 있습니다. 마지막으로 두 비트맵을 비트별 AND 연산자에 전달하여(Figure 4-9 참조) 결과로 특정 상점에서 바나나를 구매한 모든 판매에 대해 1이 포함된 비트맵을 얻을 수 있습니다.
+예를 들어, `product_sk` 열과 제품 ID(예: "바나나")를 평등 연산자에 전달하고 일치하는 값이 1인 비트맵(입력 열의 각 값에 대한 비트)을 받을 수 있습니다. 그런 다음 `store_sk` 열과 관심 있는 상점의 ID를 동일한 평등 연산자에 전달하여 또 다른 비트맵을 받을 수 있습니다. 마지막으로 두 비트맵을 비트별 AND 연산자에 전달하여 결과로 특정 상점에서 바나나를 구매한 모든 판매에 대해 1이 포함된 비트맵을 얻을 수 있습니다.
 
 ![4-9. 두 비트맵 간의 비트별 AND 연산은 벡터화에 적합합니다.](images/ddia_0409.png)
 
@@ -2657,9 +2181,9 @@ SELECT * FROM restaurants WHERE latitude  > 51.4946 AND latitude  < 51.5079
 
 그러나 핵심적으로 전체 텍스트 검색을 또 다른 유형의 다차원 쿼리로 생각할 수 있습니다. 이 경우 텍스트에 나타날 수 있는 각 단어(용어)가 차원입니다. 문서에 용어 x가 포함되어 있으면 차원 x의 값이 1이고, 포함되어 있지 않으면 0입니다. "red apples"를 언급하는 문서를 검색한다는 것은 빨강 차원과 사과 차원 모두에서 1을 찾으려는 쿼리를 의미합니다. 차원의 수는 매우 클 수 있습니다.
 
-많은 검색 엔진이 이러한 쿼리에 답하는 데 사용하는 데이터 구조는 역색인(inverted index)이라고 불립니다. 이는 키가 용어이고 값이 해당 용어를 포함하는 모든 문서 ID 목록(게시물 목록)인 키-값 구조입니다. 문서 ID가 순차 숫자인 경우 게시물 목록은 희소 비트맵(Figure 4-8 참조)으로도 표현될 수 있습니다. 용어 x의 비트맵에서 n번째 비트는 문서 ID가 n인 문서에 용어 x가 포함되어 있으면 1입니다.
+많은 검색 엔진이 이러한 쿼리에 답하는 데 사용하는 데이터 구조는 역색인(inverted index)이라고 불립니다. 이는 키가 용어이고 값이 해당 용어를 포함하는 모든 문서 ID 목록(게시물 목록)인 키-값 구조입니다. 문서 ID가 순차 숫자인 경우 게시물 목록은 희소 비트맵으로도 표현될 수 있습니다. 용어 x의 비트맵에서 n번째 비트는 문서 ID가 n인 문서에 용어 x가 포함되어 있으면 1입니다.
 
-용어 x와 y를 모두 포함하는 모든 문서를 찾는 것은 이제 벡터화된 데이터 웨어하우스 쿼리와 유사합니다(Figure 4-9 참조). 용어 x 및 y에 대한 두 비트맵을 로드하고 비트별 AND를 계산합니다. 비트맵이 런 길이 인코딩되어 있어도 매우 효율적으로 수행할 수 있습니다.
+용어 x와 y를 모두 포함하는 모든 문서를 찾는 것은 이제 벡터화된 데이터 웨어하우스 쿼리와 유사합니다. 용어 x 및 y에 대한 두 비트맵을 로드하고 비트별 AND를 계산합니다. 비트맵이 런 길이 인코딩되어 있어도 매우 효율적으로 수행할 수 있습니다.
 
 예를 들어, Elasticsearch 및 Solr에서 사용되는 전체 텍스트 인덱싱 엔진인 Lucene은 이와 같이 작동합니다. Lucene은 SSTable과 유사한 정렬된 파일에 용어에서 게시물 목록으로의 매핑을 저장하며, 이번 장에서 앞서 살펴본 것과 동일한 로그 구조 접근 방식을 사용하여 백그라운드에서 병합됩니다. PostgreSQL의 GIN 인덱스 유형도 전체 텍스트 검색 및 JSON 문서 내 인덱싱을 지원하기 위해 게시물 목록을 사용합니다.
 
@@ -2722,216 +2246,6 @@ OLTP 측면에서는 두 가지 주요 사상에 속하는 스토리지 엔진�
 
 이 장이 특정 스토리지 엔진을 조정하는 전문가로 만들어주지는 못했지만, 선택한 데이터베이스의 문서를 이해할 수 있는 충분한 어휘와 아이디어를 제공했을 것입니다.
 
-#### 참조
-
-[1 ] Nikolay Samokhvalov.“How Partial, Covering, and Multicolumn Indexes May Slow Down UPDATEs in PostgreSQL.” postgres.ai, October 2021. Archived at perma.cc/PBK3-F4G9
-
-[2 ] Goetz Graefe.“Modern B-Tree Techniques.” Foundations and Trends in Databases, volume 3, issue 4, pages 203–402, August 2011. doi:10.1561/1900000028
-
-[3 ] Evan Jones.“Why Databases Use Ordered Indexes but Programming Uses Hash Tables.” evanjones.ca, December 2019. Archived at perma.cc/NJX8-3ZZD
-
-[4 ] Branimir Lambov.“CEP-25: Trie-Indexed SSTable Format.” cwiki.apache.org, November 2022. Archived at perma.cc/HD7W-PW8U (linked Google Doc archived at perma.cc/UL6C-AAAE)
-
-[5 ] Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. Introduction to Algorithms, 3rd edition. MIT Press, 2009. ISBN: 9780262533058
-
-[6 ] Branimir Lambov.“Trie Memtables in Cassandra.” Proceedings of the VLDB Endowment, volume 15, issue 12, pages 3359–3371, August 2022. doi:10.14778/3554821.3554828
-
-[7 ] Dhruba Borthakur.“The History of RocksDB.” rocksdb.blogspot.com, November 2013. Archived at perma.cc/Z7C5-JPSP
-
-[8 ] Matteo Bertozzi.“Apache HBase I/O—HFile.” blog.cloudera.com, June 2012. Archived at perma.cc/U9XH-L2KL
-
-[9 ] Fay Chang, Jeffrey Dean, Sanjay Ghemawat, Wilson C. Hsieh, Deborah A. Wallach, Mike Burrows, Tushar Chandra, Andrew Fikes, and Robert E. Gruber.“Bigtable: A Distributed Storage System for Structured Data.” At 7th USENIX Symposium on Operating System Design and Implementation (OSDI), November 2006.
-
-[10 ] Patrick O’Neil, Edward Cheng, Dieter Gawlick, and Elizabeth O’Neil.“The Log-Structured Merge-Tree (LSM-Tree).” Acta Informatica, volume 33, issue 4, pages 351–385, June 1996. doi:10.1007/s002360050048
-
-[11 ] Mendel Rosenblum and John K. Ousterhout.“The Design and Implementation of a Log-Structured File System.” ACM Transactions on Computer Systems, volume 10, issue 1, pages 26–52, February 1992. doi:10.1145/146941.146943
-
-[12 ] Michael Armbrust, Tathagata Das, Liwen Sun, Burak Yavuz, Shixiong Zhu, Mukul Murthy, Joseph Torres, Herman van Hovell, Adrian Ionescu, Alicja Łuszczak, Michał Świtakowski, Michał Szafrański, Xiao Li, Takuya Ueshin, Mostafa Mokhtar, Peter Boncz, Ali Ghodsi, Sameer Paranjpye, Pieter Senster, Reynold Xin, and Matei Zaharia.“Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores.” Proceedings of the VLDB Endowment, volume 13, issue 12, pages 3411–3424, August 2020. doi:10.14778/3415478.3415560
-
-[13 ] Burton H. Bloom.“Space/Time Trade-offs in Hash Coding with Allowable Errors.” Communications of the ACM, volume 13, issue 7, pages 422–426, July 1970. doi:10.1145/362686.362692
-
-[14 ] Adam Kirsch and Michael Mitzenmacher.“Less Hashing, Same Performance: Building a Better Bloom Filter.” Random Structures & Algorithms, volume 33, issue 2, pages 187–218, September 2008. doi:10.1002/rsa.20208
-
-[15 ] Thomas Hurst.“Bloom Filter Calculator.” hur.st, September 2023. Archived at perma.cc/L3AV-6VC2
-
-[16 ] Chen Luo and Michael J. Carey.“LSM-Based Storage Techniques: a Survey.” The VLDB Journal, volume 29, pages 393–418, July 2019. doi:10.1007/s00778-019-00555-y
-
-[17 ] Subhadeep Sarkar and Manos Athanassoulis.“Dissecting, Designing, and Optimizing LSM-Based Data Stores.” Tutorial at ACM International Conference on Management of Data (SIGMOD), June 2022. Slides archived at perma.cc/93B3-E827
-
-[18 ] Mark Callaghan.“Name That Compaction Algorithm.” smalldatum.blogspot.com, August 2018. Archived at perma.cc/CN4M-82DY
-
-[19 ] Prashanth Rao.“Embedded Databases (1): The Harmony of DuckDB, KùzuDB and LanceDB.” thedataquarry.com, August 2023. Archived at perma.cc/PA28-2R35
-
-[20 ] Hacker News discussion.“Bluesky Migrates to Single-Tenant SQLite.” news.ycombinator.com, October 2023. Archived at perma.cc/69LM-5P6X
-
-[21 ] Rudolf Bayer and Edward M. McCreight.“Organization and Maintenance of Large Ordered Indices.” Boeing Scientific Research Laboratories, Mathematical and Information Sciences Laboratory, report no. 20, July 1970. doi:10.1145/1734663.1734671
-
-[22 ] Douglas Comer.“The Ubiquitous B-Tree.” ACM Computing Surveys, volume 11, issue 2, pages 121–137, June 1979. doi:10.1145/356770.356776
-
-[23 ] Alex Miller.“Torn Write Detection and Protection.” transactional.blog, April 2025. Archived at perma.cc/G7EB-33EW
-
-[24 ] C. Mohan and Frank Levine.“ARIES/IM: An Efficient and High Concurrency Index Management Method Using Write-Ahead Logging.” At ACM International Conference on Management of Data (SIGMOD), June 1992. doi:10.1145/130283.130338
-
-[25 ] Hironobu Suzuki.“The Internals of PostgreSQL.” interdb.jp, 2017. Archived at archive.org
-
-[26 ] Howard Chu.“LDAP at Lightning Speed.” At Build Stuff ’14, November 2014. Archived at perma.cc/GB6Z-P8YH
-
-[27 ] Manos Athanassoulis, Michael S. Kester, Lukas M. Maas, Radu Stoica, Stratos Idreos, Anastasia Ailamaki, and Mark Callaghan.“Designing Access Methods: The RUM Conjecture.” At 19th International Conference on Extending Database Technology (EDBT), March 2016. doi:10.5441/002/edbt.2016.42
-
-[28 ] Ben Stopford.“Log Structured Merge Trees.” benstopford.com, February 2015. Archived at perma.cc/E5BV-KUJ6
-
-[29 ] Mark Callaghan.“The Advantages of an LSM vs. a B-Tree.” smalldatum.blogspot.co.uk, January 2016. Archived at perma.cc/3TYZ-EFUD
-
-[30 ] Oana Balmau, Florin Dinu, Willy Zwaenepoel, Karan Gupta, Ravishankar Chandhiramoorthi, and Diego Didona.“SILK: Preventing Latency Spikes in Log-Structured Merge Key-Value Stores.” At USENIX Annual Technical Conference, July 2019.
-
-[31 ] Igor Canadi, Siying Dong, Mark Callaghan, et al.“RocksDB Tuning Guide.” github.com, 2023. Archived at perma.cc/UNY4-MK6C
-
-[32 ] Gabriel Haas and Viktor Leis.“What Modern NVMe Storage Can Do, and How to Exploit It: High-Performance I/O for High-Performance Storage Engines.” Proceedings of the VLDB Endowment, volume 16, issue 9, pages 2090–2102. May 2023. doi:10.14778/3598581.3598584
-
-[33 ] Emmanuel Goossaert.“Coding for SSDs.” codecapsule.com, February 2014.
-
-[34 ] Jack Vanlightly.“Is Sequential IO Dead in the Era of the NVMe Drive?” jack-vanlightly.com, May 2023. Archived at perma.cc/7TMZ-TAPU
-
-[35 ] Alibaba Cloud Storage Team.“Storage System Design Analysis: Factors Affecting NVMe SSD Performance (2).” alibabacloud.com, January 2019. Archived at archive.org
-
-[36 ] Xiao-Yu Hu and Robert Haas.“The Fundamental Limit of Flash Random Write Performance: Understanding, Analysis and Performance Modelling.” dominoweb.draco.res.ibm.com, March 2010. Archived at perma.cc/8JUL-4ZDS
-
-[37 ] Lanyue Lu, Thanumalayan Sankaranarayana Pillai, Andrea C. Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau.“WiscKey: Separating Keys from Values in SSD-Conscious Storage.” At 4th USENIX Conference on File and Storage Technologies (FAST), February 2016.
-
-[38 ] Peter Zaitsev.“Innodb Double Write.” percona.com, August 2006. Archived at perma.cc/NT4S-DK7T
-
-[39 ] Tomas Vondra.“On the Impact of Full-Page Writes.” 2ndquadrant.com, November 2016. Archived at perma.cc/7N6B-CVL3
-
-[40 ] Mark Callaghan.“Read, Write & Space Amplification—B-Tree vs. LSM.” smalldatum.blogspot.com, November 2015. Archived at perma.cc/S487-WK5P
-
-[41 ] Mark Callaghan.“Choosing Between Efficiency and Performance with RocksDB.” At Code Mesh, November 2016
-
-[42 ] Subhadeep Sarkar, Tarikul Islam Papon, Dimitris Staratzis, Zichen Zhu, and Manos Athanassoulis.“Enabling Timely and Persistent Deletion in LSM-Engines.” ACM Transactions on Database Systems, volume 48, issue 3, article no. 8, August 2023. doi:10.1145/3599724
-
-[43 ] Lukas Fittl.“Postgres vs. SQL Server: B-Tree Index Differences & the Benefit of Deduplication.” pganalyze.com, April 2025. Archived at perma.cc/XY6T-LTPX
-
-[44 ] Drew Silcock.“How Postgres Stores Data on Disk—This One’s a Page Turner.” drew.silcock.dev, August 2024. Archived at perma.cc/8K7K-7VJ2
-
-[45 ] Joe Webb.“Using Covering Indexes to Improve Query Performance.” simple-talk.com, September 2008. Archived at perma.cc/6MEZ-R5VR
-
-[46 ] Michael Stonebraker, Samuel Madden, Daniel J. Abadi, Stavros Harizopoulos, Nabil Hachem, and Pat Helland.“The End of an Architectural Era (It’s Time for a Complete Rewrite).” At 33rd International Conference on Very Large Data Bases (VLDB), September 2007.
-
-[47 ]“VoltDB Technical Overview White Paper.” VoltDB, 2017. Archived at perma.cc/B9SF-SK5G
-
-[48 ] Stephen M. Rumble, Ankita Kejriwal, and John K. Ousterhout.“Log-Structured Memory for DRAM-Based Storage.” At 12th USENIX Conference on File and Storage Technologies (FAST), February 2014.
-
-[49 ] Stavros Harizopoulos, Daniel J. Abadi, Samuel Madden, and Michael Stonebraker.“OLTP Through the Looking Glass, and What We Found There.” At ACM International Conference on Management of Data (SIGMOD), June 2008. doi:10.1145/1376616.1376713
-
-[50 ] Per-Åke Larson, Cipri Clinciu, Campbell Fraser, Eric N. Hanson, Mostafa Mokhtar, Michal Nowakiewicz, Vassilis Papadimos, Susan L. Price, Srikumar Rangarajan, Remus Rusanu, and Mayukh Saubhasik.“Enhancements to SQL Server Column Stores.” At ACM International Conference on Management of Data (SIGMOD), June 2013. doi:10.1145/2463676.2463708
-
-[51 ] Franz Färber, Norman May, Wolfgang Lehner, Philipp Große, Ingo Müller, Hannes Rauhe, and Jonathan Dees.“The SAP HANA Database—An Architecture Overview.” IEEE Data Engineering Bulletin, volume 35, issue 1, pages 28–33, March 2012. Archived at perma.cc/H2WC-YQZY
-
-[52 ] Michael Stonebraker.“The Traditional RDBMS Wisdom Is (Almost Certainly) All Wrong.” Presentation at EPFL, May 2013.
-
-[53 ] Adam Prout, Szu-Po Wang, Joseph Victor, Zhou Sun, Yongzhu Li, Jack Chen, Evan Bergeron, Eric Hanson, Robert Walzer, Rodrigo Gomes, and Nikita Shamgunov.“Cloud-Native Transactions and Analytics in SingleStore.” At ACM International Conference on Management of Data (SIGMOD), June 2022. doi:10.1145/3514221.3526055
-
-[54 ] Tino Tereshko and Jordan Tigani.“BigQuery Under the Hood.” cloud.google.com, January 2016. Archived at perma.cc/WP2Y-FUCF
-
-[55 ] Wes McKinney.“The Road to Composable Data Systems: Thoughts on the Last 15 Years and the Future.” wesmckinney.com, September 2023. Archived at perma.cc/6L2M-GTJX
-
-[56 ] Michael Stonebraker, Daniel J. Abadi, Adam Batkin, Xuedong Chen, Mitch Cherniack, Miguel Ferreira, Edmond Lau, Amerson Lin, Sam Madden, Elizabeth O’Neil, Pat O’Neil, Alex Rasin, Nga Tran, and Stan Zdonik.“C-Store: A Column-Oriented DBMS.” At 31st International Conference on Very Large Data Bases (VLDB), September 2005.
-
-[57 ] Julien Le Dem.“Dremel Made Simple with Parquet.” blog.x.com, September 2013. Archived at archive.org
-
-[58 ] Sergey Melnik, Andrey Gubarev, Jing Jing Long, Geoffrey Romer, Shiva Shivakumar, Matt Tolton, and Theo Vassilakis.“Dremel: Interactive Analysis of Web-Scale Datasets.” At 36th International Conference on Very Large Data Bases (VLDB), September 2010. doi:10.14778/1920841.1920886
-
-[59 ] Joe Kearney.“Understanding Record Shredding: Storing Nested Data in Columns.” joekearney.co.uk, December 2016. Archived at perma.cc/ZD5N-AX5D
-
-[60 ] Jamie Brandon.“A Shallow Survey of OLAP and HTAP Query Engines.” scattered-thoughts.net, September 2023. Archived at perma.cc/L3KH-J4JF
-
-[61 ] Benoit Dageville, Thierry Cruanes, Marcin Zukowski, Vadim Antonov, Artin Avanes, Jon Bock, Jonathan Claybaugh, Daniel Engovatov, Martin Hentschel, Jiansheng Huang, Allison W. Lee, Ashish Motivala, Abdul Q. Munir, Steven Pelley, Peter Povinec, Greg Rahn, Spyridon Triantafyllis, and Philipp Unterbrunner.“The Snowflake Elastic Data Warehouse.” At ACM International Conference on Management of Data (SIGMOD), June 2016. doi:10.1145/2882903.2903741
-
-[62 ] Mark Raasveldt and Hannes Mühleisen.“Data Management for Data Science Towards Embedded Analytics.” At 10th Conference on Innovative Data Systems Research (CIDR), January 2020. Archived at perma.cc/65G2-NYDT
-
-[63 ] Jean-François Im, Kishore Gopalakrishna, Subbu Subramaniam, Mayank Shrivastava, Adwait Tumbde, Xiaotian Jiang, Jennifer Dai, Seunghyun Lee, Neha Pawar, Jialiang Li, and Ravi Aringunram.“Pinot: Realtime OLAP for 530 Million Users.” At ACM International Conference on Management of Data (SIGMOD), May 2018. doi:10.1145/3183713.3190661
-
-[64 ] Fangjin Yang, Eric Tschetter, Xavier Léauté, Nelson Ray, Gian Merlino, and Deep Ganguli.“Druid: A Real-Time Analytical Data Store.” At ACM International Conference on Management of Data (SIGMOD), June 2014. doi:10.1145/2588555.2595631
-
-[65 ] Chunwei Liu, Anna Pavlenko, Matteo Interlandi, and Brandon Haynes.“Deep Dive into Common Open Formats for Analytical DBMSs.” Proceedings of the VLDB Endowment, volume 16, issue 11, pages 3044–3056, July 2023. doi:10.14778/3611479.3611507
-
-[66 ] Xinyu Zeng, Yulong Hui, Jiahong Shen, Andrew Pavlo, Wes McKinney, and Huanchen Zhang.“An Empirical Evaluation of Columnar Storage Formats.” Proceedings of the VLDB Endowment, volume 17, issue 2, pages 148–161. doi:10.14778/3626292.3626298
-
-[67 ] Weston Pace.“Lance v2: A Columnar Container Format for Modern Data.” blog.lancedb.com, April 2024. Archived at perma.cc/ZK3Q-S9VJ
-
-[68 ] Yoav Helfman.“Nimble, A New Columnar File Format.” At VeloxCon, April 2024.
-
-[69 ] Wes McKinney.“Apache Arrow: High-Performance Columnar Data Framework.” At CMU Database Group—Vaccination Database Tech Talks, December 2021.
-
-[70 ] Wes McKinney. Python for Data Analysis, 3rd edition. O’Reilly Media, 2022. ISBN: 9781098104023
-
-[71 ] Paul Dix.“The Design of InfluxDB IOx: An In-Memory Columnar Database Written in Rust with Apache Arrow.” At CMU Database Group—Vaccination Database Tech Talks, May 2021.
-
-[72 ] Carlota Soto and Mike Freedman.“Building Columnar Compression for Large PostgreSQL Databases.” timescale.com, March 2024. Archived at perma.cc/7KTF-V3EH
-
-[73 ] Daniel J. Abadi, Peter Boncz, Stavros Harizopoulos, Stratos Idreos, and Samuel Madden.“The Design and Implementation of Modern Column-Oriented Database Systems.” Foundations and Trends in Databases, volume 5, issue 3, pages 197–280, December 2013. doi:10.1561/1900000024
-
-[74 ] Daniel Lemire, Gregory Ssi‐Yan‐Kai, and Owen Kaser.“Consistently Faster and Smaller Compressed Bitmaps with Roaring.” Software: Practice and Experience, volume 46, issue 11, pages 1547–1569, November 2016. doi:10.1002/spe.2402
-
-[75 ] Jaz Volpert.“An Entire Social Network in 1.6GB (GraphD Part 2).” jazco.dev, April 2024. Archived at perma.cc/L27Z-QVMG
-
-[76 ] Andrew Lamb, Matt Fuller, Ramakrishna Varadarajan, Nga Tran, Ben Vandiver, Lyric Doshi, and Chuck Bear.“The Vertica Analytic Database: C-Store 7 Years Later.” Proceedings of the VLDB Endowment, volume 5, issue 12, pages 1790–1801, August 2012. doi:10.14778/2367502.2367518
-
-[77 ] Timo Kersten, Viktor Leis, Alfons Kemper, Thomas Neumann, Andrew Pavlo, and Peter Boncz.“Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask.” Proceedings of the VLDB Endowment, volume 11, issue 13, pages 2209–2222, September 2018. doi:10.14778/3275366.3284966
-
-[78 ] Forrest Smith.“Memory Bandwidth Napkin Math.” forrestthewoods.com, February 2020. Archived at perma.cc/Y8U4-PS7N
-
-[79 ] Peter Boncz, Marcin Zukowski, and Niels Nes.“MonetDB/X100: Hyper-Pipelining Query Execution.” At 2nd Biennial Conference on Innovative Data Systems Research (CIDR), January 2005. Archived at perma.cc/R4KF-QKHF
-
-[80 ] Jingren Zhou and Kenneth A. Ross.“Implementing Database Operations Using SIMD Instructions.” At ACM International Conference on Management of Data (SIGMOD), June 2002. doi:10.1145/564691.564709
-
-[81 ] Kevin Bartley.“OLTP Queries: Transfer Expensive Workloads to Materialize.” materialize.com, August 2024. Archived at perma.cc/4TYM-TYD8
-
-[82 ] Jim Gray, Surajit Chaudhuri, Adam Bosworth, Andrew Layman, Don Reichart, Murali Venkatrao, Frank Pellow, and Hamid Pirahesh.“Data Cube: A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals.” Data Mining and Knowledge Discovery, volume 1, issue 1, pages 29–53, March 2007. doi:10.1023/A:1009726021843
-
-[83 ] Frank Ramsak, Volker Markl, Robert Fenk, Martin Zirkel, Klaus Elhardt, and Rudolf Bayer.“Integrating the UB-Tree into a Database System Kernel.” At 26th International Conference on Very Large Data Bases (VLDB), September 2000.
-
-[84 ] Octavian Procopiuc, Pankaj K. Agarwal, Lars Arge, and Jeffrey Scott Vitter.“Bkd-Tree: A Dynamic Scalable kd-Tree.” At 8th International Symposium on Spatial and Temporal Databases (SSTD), July 2003. doi:10.1007/978-3-540-45072-6_4
-
-[85 ] Joseph M. Hellerstein, Jeffrey F. Naughton, and Avi Pfeffer.“Generalized Search Trees for Database Systems.” At 21st International Conference on Very Large Data Bases (VLDB), September 1995.
-
-[86 ] Isaac Brodsky.“H3: Uber’s Hexagonal Hierarchical Spatial Index.” eng.uber.com, June 2018. Archived at archive.org
-
-[87 ] Robert Escriva, Bernard Wong, and Emin Gün Sirer.“HyperDex: A Distributed, Searchable Key-Value Store.” At ACM SIGCOMM Conference, August 2012. doi:10.1145/2377677.2377681
-
-[88 ] Christopher D. Manning, Prabhakar Raghavan, and Hinrich Schütze. Introduction to Information Retrieval. Cambridge University Press, 2008. ISBN: 9780521865715. Available online at nlp.stanford.edu/IR-book.
-
-[89 ] Jianguo Wang, Chunbin Lin, Yannis Papakonstantinou, and Steven Swanson.“An Experimental Study of Bitmap Compression vs. Inverted List Compression.” At ACM International Conference on Management of Data (SIGMOD), May 2017. doi:10.1145/3035918.3064007
-
-[90 ] Adrien Grand.“What Is in a Lucene Index?” At Lucene/Solr Revolution, November 2013. Archived at perma.cc/Z7QN-GBYY
-
-[91 ] Michael McCandless.“Visualizing Lucene’s Segment Merges.” blog.mikemccandless.com, February 2011. Archived at perma.cc/3ZV8-72W6
-
-[92 ] Lukas Fittl.“Understanding Postgres GIN Indexes: The Good and the Bad.” pganalyze.com, December 2021. Archived at perma.cc/V3MW-26H6
-
-[93 ] Jimmy Angelakos.“The State of (Full) Text Search in PostgreSQL 12.” At FOSDEM, February 2020. Archived at perma.cc/J6US-3WZS
-
-[94 ] Alexander Korotkov.“Index Support for Regular Expression Search.” At PGConf.EU Prague, October 2012. Archived at perma.cc/5RFZ-ZKDQ
-
-[95 ] Michael McCandless.“Lucene’s FuzzyQuery Is 100 Times Faster in 4.0.” blog.mikemccandless.com, March 2011. Archived at perma.cc/E2WC-GHTW
-
-[96 ] Steffen Heinz, Justin Zobel, and Hugh E. Williams.“Burst Tries: A Fast, Efficient Data Structure for String Keys.” ACM Transactions on Information Systems, volume 20, issue 2, pages 192–223, April 2002. doi:10.1145/506309.506312
-
-[97 ] Klaus U. Schulz and Stoyan Mihov.“Fast String Correction with Levenshtein Automata.” International Journal on Document Analysis and Recognition, volume 5, issue 1, pages 67–85, November 2002. doi:10.1007/s10032-002-0082-8
-
-[98 ] Tomas Mikolov, Kai Chen, Greg Corrado, and Jeffrey Dean.“Efficient Estimation of Word Representations in Vector Space.” arXiv:1301.3781, September 2013
-
-[99 ] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.“BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding.” At Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, June 2019. doi:10.18653/v1/N19-1423
-
-[100 ] Alec Radford, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever.“Improving Language Understanding by Generative Pre-Training.” openai.com, June 2018. Archived at perma.cc/5N3C-DJ4C
-
-[101 ] Matthijs Douze, Maria Lomeli, and Lucas Hosseini.“Faiss Indexes.” github.com, August 2024. Archived at perma.cc/2EWG-FPBS
-
-[102 ] Varik Matevosyan.“Understanding pgvector’s HNSW Index Storage in Postgres.” lantern.dev, August 2024. Archived at perma.cc/B2YB-JB59
-
-[103 ] Dmitry Baranchuk, Artem Babenko, and Yury Malkov.“Revisiting the Inverted Indices for Billion-Scale Approximate Nearest Neighbors.” At European Conference on Computer Vision (ECCV), September 2018. doi:10.1007/978-3-030-01258-8_13
-
-[104 ] Yury A. Malkov and Dmitry A. Yashunin.“Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs.” IEEE Transactions on Pattern Analysis and Machine Intelligence, volume 42, issue 4, pages 824–836, April 2020. doi:10.1145/TPAMI.2018.2889473
-
 <!-- Source: ch05.html -->
 
 ## 5장. 인코딩과 진화
@@ -2939,11 +2253,11 @@ OLTP 측면에서는 두 가지 주요 사상에 속하는 스토리지 엔진�
 > "모든 것은 변하고, 아무것도 멈추지 않는다."
 > 헤라클레이토스, 크라튈로스에서 플라톤이 인용(기원전 360년)
 
-애플리케이션은 시간이 지나면서 필연적으로 변합니다. 새로운 제품이 출시되거나 사용자 요구사항이 더 잘 이해되거나 비즈니스 환경이 변화함에 따라 기능이 추가되거나 수정됩니다. 2장에서는 진화 가능성(이전 섹션 "진화 가능성: 변경 용이성" 참조)이라는 아이디어를 소개했습니다. 우리는 변화에 쉽게 적응할 수 있는 시스템을 구축하는 것을 목표로 해야 합니다.
+애플리케이션은 시간이 지나면서 필연적으로 변합니다. 새로운 제품이 출시되거나 사용자 요구사항이 더 잘 이해되거나 비즈니스 환경이 변화함에 따라 기능이 추가되거나 수정됩니다. 2장에서는 진화 가능성이라는 아이디어를 소개했습니다. 우리는 변화에 쉽게 적응할 수 있는 시스템을 구축하는 것을 목표로 해야 합니다.
 
 대부분의 경우, 애플리케이션 기능의 변경은 애플리케이션이 저장하는 데이터의 변경을 수반합니다. 새로운 필드나 레코드 유형을 캡처해야 하거나, 기존 데이터를 새로운 방식으로 제시해야 할 수도 있습니다.
 
-3장에서 논의한 데이터 모델은 이러한 변화에 대처하는 다양한 방식을 가지고 있습니다. 관계형 데이터베이스는 일반적으로 데이터베이스 내 모든 데이터가 하나의 스키마에 부합한다고 가정합니다. 스키마는 변경될 수 있습니다(스키마 마이그레이션, 즉 `ALTER` 문 등을 통해), 하지만 한 시점에 정확히 하나의 스키마만 효력을 갖습니다. 반면, 읽기 시 스키마("스키마 없는" 데이터베이스)는 스키마를 강제하지 않으므로 데이터베이스는 서로 다른 시간에 작성된 이전 및 최신 데이터 형식을 혼합하여 포함할 수 있습니다("문서 모델의 스키마 유연성" 참조).
+3장에서 논의한 데이터 모델은 이러한 변화에 대처하는 다양한 방식을 가지고 있습니다. 관계형 데이터베이스는 일반적으로 데이터베이스 내 모든 데이터가 하나의 스키마에 부합한다고 가정합니다. 스키마는 변경될 수 있습니다(스키마 마이그레이션, 즉 `ALTER` 문 등을 통해), 하지만 한 시점에 정확히 하나의 스키마만 효력을 갖습니다. 반면, 읽기 시 스키마("스키마 없는" 데이터베이스)는 스키마를 강제하지 않으므로 데이터베이스는 서로 다른 시간에 작성된 이전 및 최신 데이터 형식을 혼합하여 포함할 수 있습니다.
 
 데이터 형식이나 스키마가 변경되면 애플리케이션 코드에도 해당 변경이 수반되는 경우가 많습니다(예: 레코드에 새 필드를 추가하고 애플리케이션 코드가 해당 필드를 읽고 쓰기 시작함). 그러나 대규모 애플리케이션에서는 여러 이유로 코드 변경이 즉시 이루어질 수 없습니다. 예를 들어:
 
@@ -2964,7 +2278,7 @@ API의 경우, 이전 클라이언트가 최신 서비스를 성공적으로 호
 
 하위 호환성은 일반적으로 달성하기 어렵지 않습니다. 최신 코드의 작성자로서 이전 코드로 작성된 데이터 형식을 알고 있으므로 명시적으로 처리할 수 있습니다(필요한 경우 이전 코드를 유지하여 이전 데이터를 읽음). 상위 호환성은 이전 코드가 최신 버전의 코드에서 추가된 사항을 무시해야 하므로 더 까다로울 수 있습니다.
 
-상위 호환성의 또 다른 어려움은 그림 5-1에 설명되어 있습니다. 예를 들어 레코드 스키마에 새 필드를 추가하고 최신 코드가 해당 새 필드를 포함한 레코드를 생성하여 데이터베이스에 저장한다고 가정해 보겠습니다. 이후 이전 코드 버전(새 필드에 대해 아직 알지 못함)이 레코드를 읽고, 업데이트한 후 다시 저장합니다. 이러한 상황에서는 바람직한 동작은 일반적으로 이전 코드가 해석할 수 없어도 새 필드를 그대로 유지하는 것입니다. 그러나 레코드를 명시적으로 알 수 없는 필드를 보존하지 않는 모델 객체로 디코딩하면 데이터가 손실될 수 있습니다(아래 그림 참조).
+상위 호환성의 또 다른 어려움은 그림 5-1에 설명되어 있습니다. 예를 들어 레코드 스키마에 새 필드를 추가하고 최신 코드가 해당 새 필드를 포함한 레코드를 생성하여 데이터베이스에 저장한다고 가정해 보겠습니다. 이후 이전 코드 버전(새 필드에 대해 아직 알지 못함)이 레코드를 읽고, 업데이트한 후 다시 저장합니다. 이러한 상황에서는 바람직한 동작은 일반적으로 이전 코드가 해석할 수 없어도 새 필드를 그대로 유지하는 것입니다. 그러나 레코드를 명시적으로 알 수 없는 필드를 보존하지 않는 모델 객체로 디코딩하면 데이터가 손실될 수 있습니다.
 
 이 장에서는 JSON, XML, 프로토콜 버퍼, 아브로 등을 포함한 여러 데이터 인코딩 형식을 살펴볼 것입니다. 특히 이러한 형식이 스키마 변경을 어떻게 처리하고, 이전 및 최신 데이터와 코드가 공존해야 하는 시스템을 어떻게 지원하는지 살펴볼 것입니다. 그런 다음 이러한 형식이 데이터베이스, 웹 서비스, REST API, 원격 프로시저 호출(RPC), 워크플로 엔진, 액터 및 메시지 큐와 같은 이벤트 기반 시스템과 같은 데이터 스토리지 및 통신에 어떻게 사용되는지 논의할 것입니다.
 
@@ -2981,7 +2295,7 @@ API의 경우, 이전 클라이언트가 최신 서비스를 성공적으로 호
 
 ### 용어 충돌
 
-직렬화라는 용어는 트랜잭션(8장 참조)의 맥락에서 완전히 다른 의미로 사용되기도 하여 불행하게도 용어 충돌이 발생합니다. 용어를 중복 사용하지 않기 위해 이 책에서는 직렬화보다 더 흔할지라도 인코딩이라는 용어를 사용하겠습니다.
+직렬화라는 용어는 트랜잭션의 맥락에서 완전히 다른 의미로 사용되기도 하여 불행하게도 용어 충돌이 발생합니다. 용어를 중복 사용하지 않기 위해 이 책에서는 직렬화보다 더 흔할지라도 인코딩이라는 용어를 사용하겠습니다.
 
 때로는 인코딩/디코딩이 필요하지 않습니다. 예를 들어, 데이터베이스가 디스크에서 로드된 압축된 데이터에 직접 작동하는 경우("쿼리 실행: 컴파일 및 벡터화"에서 논의됨) 그렇습니다. 또한 명시적인 변환 단계 없이 런타임과 디스크/네트워크에서 모두 사용되도록 설계된 제로-복사 데이터 형식이 있습니다(예: Cap’n Proto 및 FlatBuffers).
 
@@ -3016,13 +2330,13 @@ JSON, XML, CSV는 텍스트 형식입니다. 따라서 구문은 논쟁의 대�
 
 ##### JSON 스키마
 
-JSON 스키마는 시스템 간에 데이터가 교환되거나 스토리지에 작성될 때 데이터를 모델링하는 방법으로 널리 채택되었습니다. JSON 스키마는 웹 서비스("웹 서비스" 참조)의 OpenAPI 웹 서비스 사양의 일부, Confluent의 스키마 레지스트리 및 Red Hat의 Apicurio Registry와 같은 스키마 레지스트리, 데이터베이스(예: PostgreSQL의 `pg_jsonschema` 검증자 확장 및 MongoDB의 `$jsonSchema` 검증자 구문)에서 볼 수 있습니다.
+JSON 스키마는 시스템 간에 데이터가 교환되거나 스토리지에 작성될 때 데이터를 모델링하는 방법으로 널리 채택되었습니다. JSON 스키마는 웹 서비스의 OpenAPI 웹 서비스 사양의 일부, Confluent의 스키마 레지스트리 및 Red Hat의 Apicurio Registry와 같은 스키마 레지스트리, 데이터베이스(예: PostgreSQL의 `pg_jsonschema` 검증자 확장 및 MongoDB의 `$jsonSchema` 검증자 구문)에서 볼 수 있습니다.
 
 JSON 스키마 사양은 여러 기능을 제공합니다. 스키마에는 `string`, `number`, `integer`, `object`, `array`, `boolean`, `null`과 같은 표준 원시 타입이 포함됩니다. 그러나 JSON 스키마는 필드에 제약 조건을 적용할 수 있는 별도의 검증 사양도 제공합니다. 예를 들어, `port` 필드는 최소값 1과 최대값 65,535를 가질 수 있습니다.
 
 JSON 스키마는 개방형 또는 폐쇄형 콘텐츠 모델을 가질 수 있습니다. 개방형 콘텐츠 모델은 스키마에 정의되지 않은 모든 필드가 어떤 데이터 타입이든 존재할 수 있도록 허용하는 반면, 폐쇄형 콘텐츠 모델은 명시적으로 정의된 필드만 허용할 수 있습니다. JSON 스키마의 개방형 콘텐츠 모델은 `additionalProperties`가 `true`로 설정되어 있을 때 활성화되며, 이는 기본값입니다. 따라서 JSON 스키마는 일반적으로 허용되는 것(정의된 필드의 잘못된 값이 아님)이 아니라 허용되지 않는 것을 정의하는 경우가 많습니다.
 
-개방형 콘텐츠 모델은 강력하지만 복잡할 수 있습니다. 예를 들어, 정수(ID 등)를 문자열에 매핑하는 맵을 정의하려면 어떻게 해야 할까요? JSON은 정수 키를 허용하는 맵 또는 사전 타입이 없습니다. JSON 객체는 항상 문자열을 키로 사용합니다. 요구 사항을 충족하기 위해 `patternProperties` 및 `additionalProperties`를 사용하여 키가 숫자만 포함하고 값은 문자열만 포함하도록 JSON 스키마로 이 타입을 제한할 수 있습니다(예 5-1 참조).
+개방형 콘텐츠 모델은 강력하지만 복잡할 수 있습니다. 예를 들어, 정수(ID 등)를 문자열에 매핑하는 맵을 정의하려면 어떻게 해야 할까요? JSON은 정수 키를 허용하는 맵 또는 사전 타입이 없습니다. JSON 객체는 항상 문자열을 키로 사용합니다. 요구 사항을 충족하기 위해 `patternProperties` 및 `additionalProperties`를 사용하여 키가 숫자만 포함하고 값은 문자열만 포함하도록 JSON 스키마로 이 타입을 제한할 수 있습니다.
 
 ##### 예 5-1. 정수 키와 문자열 값을 가진 JSON 스키마
 
@@ -3090,7 +2404,7 @@ message Person {
 
 프로토콜 버퍼에는 위에 표시된 것과 같은 스키마 정의를 가져와 다양한 프로그래밍 언어로 스키마를 구현하는 클래스를 생성하는 코드 생성 도구가 함께 제공됩니다. 애플리케이션 코드는 이 생성된 코드를 호출하여 스키마에 부합하는 레코드를 인코딩 또는 디코딩할 수 있습니다. 스키마 언어는 JSON 스키마보다 훨씬 간단합니다. 각 레코드의 필드와 그 타입을 정의하지만 필드의 가능한 값에 대한 다른 제한을 지원하지 않습니다.
 
-예 5-2를 프로토콜 버퍼 인코더로 인코딩하려면 33바이트가 필요합니다(그림 5-3 참조). 그림 5-2와 마찬가지로 각 필드에는 타입 주석(문자열, 정수 등을 나타냄)과 필요한 경우 길이 표시(예: 문자열 길이)가 있습니다. 데이터에 나타나는 문자열(`Martin`, `daydreaming`, `hacking`)은 이전과 마찬가지로 ASCII(정확히 UTF-8)로 인코딩됩니다.
+예 5-2를 프로토콜 버퍼 인코더로 인코딩하려면 33바이트가 필요합니다. 그림 5-2와 마찬가지로 각 필드에는 타입 주석(문자열, 정수 등을 나타냄)과 필요한 경우 길이 표시(예: 문자열 길이)가 있습니다. 데이터에 나타나는 문자열(`Martin`, `daydreaming`, `hacking`)은 이전과 마찬가지로 ASCII(정확히 UTF-8)로 인코딩됩니다.
 
 ![5-3. 인코딩된 예시 레코드](images/ddia_0503.png)
 
@@ -3112,7 +2426,7 @@ message Person {
 
 필드를 제거하는 것은 필드를 추가하는 것과 유사하며, 하위 및 상위 호환성 우려가 반대입니다. 이전 데이터를 작성할 때 포함될 수 있는 이전 태그 번호가 새 코드에 의해 무시되어야 하므로 동일한 태그 번호를 다시 사용할 수 없습니다. 과거에 사용된 태그 번호는 스키마 정의에 예약되어 잊혀지지 않도록 할 수 있습니다.
 
-필드의 데이터 타입을 변경하는 것은 어떨까요? 일부 타입의 경우 가능합니다(자세한 내용은 문서 참조). 그러나 값이 잘릴 위험이 있습니다. 예를 들어, 32비트 정수를 64비트 정수로 변경한다고 가정해 보겠습니다. 새로운 코드는 파서가 누락된 비트를 0으로 채울 수 있으므로 이전 코드로 작성된 데이터를 쉽게 읽을 수 있습니다. 그러나 이전 코드가 새로운 코드로 작성된 데이터를 읽는 경우, 이전 코드는 여전히 32비트 변수를 사용하여 값을 보유하므로 디코딩된 64비트 값이 32비트에 맞지 않으면 잘립니다.
+필드의 데이터 타입을 변경하는 것은 어떨까요? 일부 타입의 경우 가능합니다. 그러나 값이 잘릴 위험이 있습니다. 예를 들어, 32비트 정수를 64비트 정수로 변경한다고 가정해 보겠습니다. 새로운 코드는 파서가 누락된 비트를 0으로 채울 수 있으므로 이전 코드로 작성된 데이터를 쉽게 읽을 수 있습니다. 그러나 이전 코드가 새로운 코드로 작성된 데이터를 읽는 경우, 이전 코드는 여전히 32비트 변수를 사용하여 값을 보유하므로 디코딩된 64비트 값이 32비트에 맞지 않으면 잘립니다.
 
 #### Avro
 
@@ -3221,7 +2535,7 @@ Avro의 장점 중 하나는 프로토콜 버퍼와 비교했을 때 스키마�
 - 스키마 데이터베이스를 유지하면 배포되기 전에 스키마 변경의 전방 및 하위 호환성을 확인할 수 있습니다.
 - 정적 타입 프로그래밍 언어 사용자의 경우 스키마에서 코드를 생성할 수 있는 기능이 유용하여 컴파일 시간에 타입 검사를 가능하게 합니다.
 
-요약하자면, 스키마 진화는 스키마 없는/읽기 시 스키마 JSON 데이터베이스가 제공하는("문서 모델의 스키마 유연성" 참조) 것과 유사한 유연성을 제공하면서 데이터에 대한 더 나은 보장과 더 나은 도구를 제공합니다. 그러나 운영을 단순하게 유지하기 위해 동시에 사용하는 스키마 형식의 수를 최소한으로 유지하는 것이 좋습니다.
+요약하자면, 스키마 진화는 스키마 없는/읽기 시 스키마 JSON 데이터베이스가 제공하는 것과 유사한 유연성을 제공하면서 데이터에 대한 더 나은 보장과 더 나은 도구를 제공합니다. 그러나 운영을 단순하게 유지하기 위해 동시에 사용하는 스키마 형식의 수를 최소한으로 유지하는 것이 좋습니다.
 
 ### 데이터 흐름 모드
 
@@ -3245,15 +2559,15 @@ Avro의 장점 중 하나는 프로토콜 버퍼와 비교했을 때 스키마�
 
 애플리케이션의 새 버전을 배포할 때(서버 측 애플리케이션의 경우), 이전 버전을 몇 분 안에 새 버전으로 완전히 대체할 수 있습니다. 그러나 데이터베이스 내용의 경우에는 그와 다릅니다. 5년 전의 데이터는 명시적으로 다시 작성하지 않는 한 원래 인코딩으로 그대로 남아 있습니다. 이러한 관찰은 때때로 "데이터는 코드보다 오래 지속된다(data outlives code)"라고 요약됩니다.
 
-데이터를 새 스키마로 마이그레이션(다시 작성)하는 것은 확실히 가능하지만 대규모 데이터세트에서는 비용이 많이 듭니다. 따라서 대부분의 데이터베이스는 이 작업을 미루고, 비동기적으로 최선의 노력 기반으로 수행합니다. 예를 들어, LSM-트리 스토리지 엔진("로그 구조 스토리지" 참조)은 압축 중에 최신 형식으로 데이터를 다시 씁니다. 대부분의 관계형 데이터베이스는 기존 데이터를 다시 쓰지 않고 기본값이 null인 새 열 추가와 같은 간단한 스키마 변경을 허용합니다. 이전 행이 읽힐 때 데이터베이스는 디스크의 인코딩된 데이터에 누락된 열에 대해 null을 채웁니다. 스키마 진화를 통해 기본 저장소는 다양한 기록 버전의 스키마로 인코딩된 레코드를 포함할 수 있지만, 전체 데이터베이스가 단일 스키마로 인코딩된 것처럼 보일 수 있습니다.
+데이터를 새 스키마로 마이그레이션(다시 작성)하는 것은 확실히 가능하지만 대규모 데이터세트에서는 비용이 많이 듭니다. 따라서 대부분의 데이터베이스는 이 작업을 미루고, 비동기적으로 최선의 노력 기반으로 수행합니다. 예를 들어, LSM-트리 스토리지 엔진은 압축 중에 최신 형식으로 데이터를 다시 씁니다. 대부분의 관계형 데이터베이스는 기존 데이터를 다시 쓰지 않고 기본값이 null인 새 열 추가와 같은 간단한 스키마 변경을 허용합니다. 이전 행이 읽힐 때 데이터베이스는 디스크의 인코딩된 데이터에 누락된 열에 대해 null을 채웁니다. 스키마 진화를 통해 기본 저장소는 다양한 기록 버전의 스키마로 인코딩된 레코드를 포함할 수 있지만, 전체 데이터베이스가 단일 스키마로 인코딩된 것처럼 보일 수 있습니다.
 
 단일 값 속성을 다중 값으로 변경하거나 데이터를 별도의 테이블로 이동하는 등 더 복잡한 스키마 변경은 여전히 애플리케이션 수준에서 데이터를 다시 작성해야 하는 경우가 많습니다. 그러한 마이그레이션에 걸친 전방 및 하위 호환성 유지 관리는 여전히 연구 문제입니다.
 
 아카이브 스토리지
 
-때때로 데이터베이스의 스냅샷을 찍을 수도 있습니다(예: 백업 목적이나 데이터 웨어하우스로 로드하기 위해 "데이터 웨어하우징" 참조). 이 경우 데이터 덤프는 일반적으로 소스 데이터베이스의 원래 인코딩이 서로 다른 시대의 다양한 스키마 버전 혼합을 포함하고 있을지라도 최신 스키마를 사용하여 인코딩됩니다. 데이터를 어쨌든 복사하는 것이므로 사본의 데이터를 일관되게 인코딩하는 것이 좋습니다.
+때때로 데이터베이스의 스냅샷을 찍을 수도 있습니다(예: 백업 목적이나 데이터 웨어하우스로 로드하기 위해). 이 경우 데이터 덤프는 일반적으로 소스 데이터베이스의 원래 인코딩이 서로 다른 시대의 다양한 스키마 버전 혼합을 포함하고 있을지라도 최신 스키마를 사용하여 인코딩됩니다. 데이터를 어쨌든 복사하는 것이므로 사본의 데이터를 일관되게 인코딩하는 것이 좋습니다.
 
-데이터 덤프는 한 번에 기록되고 이후에는 불변이므로 Avro 객체 컨테이너 파일과 같은 형식이 적합합니다. 이는 또한 데이터를 분석 친화적인 열 지향 형식(예: Parquet("열 압축" 참조))으로 인코딩할 수 있는 좋은 기회이기도 합니다.
+데이터 덤프는 한 번에 기록되고 이후에는 불변이므로 Avro 객체 컨테이너 파일과 같은 형식이 적합합니다. 이는 또한 데이터를 분석 친화적인 열 지향 형식(예: Parquet)으로 인코딩할 수 있는 좋은 기회이기도 합니다.
 
 11장에서는 아카이브 스토리지의 데이터 사용에 대해 더 자세히 이야기하겠습니다.
 
@@ -3281,7 +2595,7 @@ HTTP를 서비스를 통신하는 데 사용할 때 이를 웹 서비스라고 �
 
 웹 서비스 API를 호출해야 하는 코드는 어떤 HTTP 엔드포인트를 쿼리해야 하는지, 그리고 응답에서 어떤 데이터 형식을 보내고 받을지 알아야 합니다. 서비스에 RESTful 설계 원칙이 채택되어 있더라도 클라이언트는 이러한 세부 사항을 어떻게든 알아야 합니다. 서비스 개발자는 종종 서비스 API 엔드포인트와 데이터 모델을 정의하고 문서화하며 시간이 지남에 따라 진화시키기 위해 IDL을 사용합니다. 다른 개발자는 서비스 정의를 사용하여 서비스를 쿼리하는 방법을 결정할 수 있습니다. 가장 인기 있는 서비스 IDL은 두 가지입니다. JSON을 보내고 받는 웹 서비스에 사용되는 OpenAPI(스웨거라고도 함) 및 gRPC 서비스에 사용되는 프로토콜 버퍼입니다.
 
-개발자는 일반적으로 OpenAPI 서비스 정의를 JSON 또는 YAML로 작성합니다(예 5-3 참조). 서비스 정의는 서비스 엔드포인트, 문서, 버전, 데이터 모델 등 더 많은 것을 정의할 수 있도록 합니다. 프로토콜 버퍼 서비스 정의는 "프로토콜 버퍼"에서 본 IDL을 사용합니다.
+개발자는 일반적으로 OpenAPI 서비스 정의를 JSON 또는 YAML로 작성합니다. 서비스 정의는 서비스 엔드포인트, 문서, 버전, 데이터 모델 등 더 많은 것을 정의할 수 있도록 합니다. 프로토콜 버퍼 서비스 정의는 "프로토콜 버퍼"에서 본 IDL을 사용합니다.
 
 ##### 예 5-3. YAML로 작성된 OpenAPI 서비스 정의
 
@@ -3341,7 +2655,7 @@ async def ping():
 - 실패한 네트워크 요청을 재시도하면 이전 요청이 실제로 도달했고 응답만 손실된 경우, 재시도로 인해 작업이 여러 번 수행될 수 있습니다. 프로토콜에 중복 제거(멱등성) 메커니즘을 구축하지 않는 한 말입니다. 로컬 함수 호출에는 이러한 문제가 없습니다. (멱등성에 대해서는 12장에서 더 자세히 논의합니다.)
 - 로컬 함수를 호출할 때마다 일반적으로 실행 시간이 거의 동일합니다. 네트워크 요청은 함수 호출보다 훨씬 느리며, 지연 시간도 매우 가변적입니다. 좋은 경우에는 1밀리초 미만에 완료될 수 있지만, 네트워크가 혼잡하거나 원격 서비스가 과부하 상태인 경우 동일한 작업을 수행하는 데 몇 초가 걸릴 수 있습니다.
 - 로컬 함수를 호출할 때 효율적으로 로컬 메모리의 객체에 대한 참조(포인터)를 전달할 수 있습니다. 네트워크 요청을 할 때는 모든 매개변수를 네트워크를 통해 전송할 수 있는 바이트 시퀀스로 인코딩해야 합니다. 매개변수가 불변의 원시 타입(숫자 또는 짧은 문자열 등)이라면 괜찮지만, 더 많은 양의 데이터와 가변 객체를 다룰 때는 빠르게 문제가 됩니다.
-- 클라이언트와 서비스가 서로 다른 프로그래밍 언어로 구현되었을 수 있으므로 RPC 프레임워크는 한 언어의 데이터 타입을 다른 언어의 데이터 타입으로 번역해야 합니다. 이는 추해질 수 있습니다. 모든 언어가 동일한 타입을 가지지는 않기 때문입니다(예: JavaScript의 2^53보다 큰 숫자에 대한 문제("JSON, XML 및 이진 변형" 참조) 참조). 단일 언어의 단일 프로세스에서는 이러한 문제가 존재하지 않습니다.
+- 클라이언트와 서비스가 서로 다른 프로그래밍 언어로 구현되었을 수 있으므로 RPC 프레임워크는 한 언어의 데이터 타입을 다른 언어의 데이터 타입으로 번역해야 합니다. 이는 추해질 수 있습니다. 모든 언어가 동일한 타입을 가지지는 않기 때문입니다. 단일 언어의 단일 프로세스에서는 이러한 문제가 존재하지 않습니다.
 
 이러한 모든 요소로 인해 원격 서비스를 프로그래밍 언어의 로컬 객체처럼 보이게 하려는 시도는 의미가 없습니다. 근본적으로 다른 것이기 때문입니다. REST의 매력 중 일부는 네트워크를 통한 상태 전송을 함수 호출과 다른 프로세스로 취급한다는 점에 있습니다.
 
@@ -3365,7 +2679,7 @@ async def ping():
 
 서비스 검색 시스템
 
-DNS 대신 etcd 또는 Apache ZooKeeper와 같은 중앙 레지스트리를 사용하여 사용 가능한 서비스 엔드포인트를 추적합니다(이 시스템에 대해서는 "조정 서비스"에서 다시 다룰 것입니다). 새로운 서비스 인스턴스가 시작되면 호스트와 포트를 선언하고 관련 메타데이터(예: 샤드 소유권 정보(7장 참조), 데이터 센터 위치 등)와 함께 서비스 검색 시스템에 자체를 등록합니다. 서비스는 여전히 사용 가능함을 신호로 보내기 위해 정기적으로 검색 시스템에 하트비트 신호를 보냅니다.
+DNS 대신 etcd 또는 Apache ZooKeeper와 같은 중앙 레지스트리를 사용하여 사용 가능한 서비스 엔드포인트를 추적합니다. 새로운 서비스 인스턴스가 시작되면 호스트와 포트를 선언하고 관련 메타데이터(예: 샤드 소유권 정보, 데이터 센터 위치 등)와 함께 서비스 검색 시스템에 자체를 등록합니다. 서비스는 여전히 사용 가능함을 신호로 보내기 위해 정기적으로 검색 시스템에 하트비트 신호를 보냅니다.
 
 클라이언트가 서비스에 연결하려 할 때 먼저 검색 시스템을 쿼리하여 사용 가능한 엔드포인트 목록을 가져온 다음 해당 엔드포인트에 직접 연결합니다. DNS와 비교할 때 서비스 검색은 서비스 인스턴스가 자주 변경되는 훨씬 더 동적인 환경을 지원합니다. 검색 시스템은 클라이언트가 연결 중인 서비스에 대한 더 많은 메타데이터를 제공하므로 클라이언트가 더 스마트한 로드 밸런싱 결정을 내릴 수 있게 합니다.
 
@@ -3394,7 +2708,7 @@ API 버전 관리가 어떻게 작동해야 하는지(즉, 클라이언트가 �
 
 정의상 서비스 기반 아키텍처에는 여러 서비스가 있으며, 각 서비스는 애플리케이션의 서로 다른 부분을 담당합니다. 예를 들어, 신용 카드 청구 처리 및 자금을 은행 계좌에 예금하는 결제 처리 애플리케이션의 경우 사기 탐지, 신용 카드 연동, 은행 연동 등을 담당하는 여러 서비스가 있을 것입니다.
 
-예시 결제를 처리하려면 여러 서비스 호출이 필요합니다. 결제 프로세서 서비스는 사기 탐지 서비스를 호출하여 사기를 확인하고, 신용 카드 서비스를 호출하여 신용 카드를 차감하며, 은행 서비스를 호출하여 차감된 자금을 예금할 수 있습니다(그림 5-7 참조). 이러한 일련의 단계를 워크플로라고 하며, 각 단계는 태스크라고 합니다. 워크플로는 일반적으로 태스크의 그래프로 정의됩니다. 워크플로 정의는 범용 프로그래밍 언어, 도메인 고정 언어(DSL) 또는 비즈니스 프로세스 실행 언어(BPEL)와 같은 마크업 언어로 작성될 수 있습니다.
+예시 결제를 처리하려면 여러 서비스 호출이 필요합니다. 결제 프로세서 서비스는 사기 탐지 서비스를 호출하여 사기를 확인하고, 신용 카드 서비스를 호출하여 신용 카드를 차감하며, 은행 서비스를 호출하여 차감된 자금을 예금할 수 있습니다. 이러한 일련의 단계를 워크플로라고 하며, 각 단계는 태스크라고 합니다. 워크플로는 일반적으로 태스크의 그래프로 정의됩니다. 워크플로 정의는 범용 프로그래밍 언어, 도메인 고정 언어(DSL) 또는 비즈니스 프로세스 실행 언어(BPEL)와 같은 마크업 언어로 작성될 수 있습니다.
 
 ##### 태스크, 활동 및 함수
 
@@ -3466,9 +2780,9 @@ Temporal과 같은 프레임워크는 과제 없이 존재하지 않습니다. �
 
 메시지 브로커는 일반적으로 특정 데이터 모델을 강제하지 않습니다. 메시지는 일부 메타데이터가 있는 바이트 시퀀스일 뿐이므로 모든 인코딩 형식을 사용할 수 있습니다. 일반적인 접근 방식은 프로토콜 버퍼, Avro 또는 JSON을 사용하고, 메시지 브로커와 함께 스키마 레지스트리를 배포하여 모든 유효한 스키마 버전을 저장하고 호환성을 확인하는 것입니다. AsyncAPI는 메시지의 스키마를 지정하는 데 사용할 수 있는 OpenAPI에 해당하는 메시징 기반 사양입니다.
 
-메시지 브로커는 메시지의 내구성 측면에서 다릅니다. 많은 브로커가 크래시하거나 재시작이 필요할 경우 메시지가 손실되지 않도록 디스크에 메시지를 씁니다. 데이터베이스와 달리 많은 메시지 브로커는 소비되었을 때 메시지를 자동으로 삭제합니다. 그러나 일부 브로커는 메시지를 무기한 저장하도록 구성될 수 있으며, 이는 이벤트 소싱("이벤트 소싱과 CQRS" 참조)을 사용하려는 경우 필요할 수 있습니다.
+메시지 브로커는 메시지의 내구성 측면에서 다릅니다. 많은 브로커가 크래시하거나 재시작이 필요할 경우 메시지가 손실되지 않도록 디스크에 메시지를 씁니다. 데이터베이스와 달리 많은 메시지 브로커는 소비되었을 때 메시지를 자동으로 삭제합니다. 그러나 일부 브로커는 메시지를 무기한 저장하도록 구성될 수 있으며, 이는 이벤트 소싱을 사용하려는 경우 필요할 수 있습니다.
 
-소비자가 메시지를 다른 토픽으로 재게시하는 경우, 데이터베이스에 설명된 문제(그림 5-1 참조)와 같은 문제를 방지하기 위해 알 수 없는 필드를 보존하는 데 주의해야 할 수 있습니다.
+소비자가 메시지를 다른 토픽으로 재게시하는 경우, 데이터베이스에 설명된 문제와 같은 문제를 방지하기 위해 알 수 없는 필드를 보존하는 데 주의해야 할 수 있습니다.
 
 분산 액터 프레임워크
 
@@ -3510,112 +2824,6 @@ RPC 및 REST API
 
 조금의 주의를 기울이면 전방/하위 호환성과 롤링 업그레이드는 상당히 달성 가능하다는 결론을 내릴 수 있습니다. 애플리케이션의 진화가 빠르고 배포가 빈번하기를 바랍니다.
 
-#### 참조
-
-[1 ]“CWE-502: 신뢰할 수 없는 데이터의 역직렬화.” Common Weakness Enumeration, cwe.mitre.org, 2006년 7월. perma.cc/26EU-UK9Y에서 보관됨.
-
-[2 ] Steve Breen.“WebLogic, WebSphere, JBoss, Jenkins, OpenNMS 및 귀하의 애플리케이션이 공통적으로 가지는 것: 이 취약성.” foxglovesecurity.com, 2015년 11월. perma.cc/9U97-UVVD에서 보관됨.
-
-[3 ] Patrick McKenzie.“래일스 보안 문제가 귀하의 스타트업에 의미하는 바.” kalzumeus.com, 2013년 1월. perma.cc/2MBJ-7PZ6에서 보관됨.
-
-[4 ] Brian Goetz.“더 나은 직렬화를 향하여.” openjdk.org, 2019년 6월. perma.cc/UK6U-GQDE에서 보관됨.
-
-[5 ] Eishay Smith.“jvm-serializers Wiki.” github.com, 2023년 10월. perma.cc/PJP7-WCNG에서 보관됨.
-
-[6 ]“XML은 S-표현의 빈약한 사본입니다.” wiki.c2.com, 2013년 5월. perma.cc/7FAN-YBKL에서 보관됨.
-
-[7 ] Julia Evans.“부동 소수점 문제의 예.” jvns.ca, 2023년 1월. perma.cc/M57L-QKKW에서 보관됨.
-
-[8 ] Matt Harris.“스노우플레이크: 업데이트 및 매우 중요한 정보.” X 개발자 토크 메일링 리스트로 보낸 이메일, 2010년 10월. perma.cc/8UBV-MZ3D에서 보관됨.
-
-[9 ] Yakov Shafranovich.“RFC 4180: 쉼표로 구분된 값(CSV) 파일에 대한 공통 형식 및 MIME 타입.” IETF, 2005년 10월.
-
-[10 ] Andy Coates.“JSON 스키마 진화하기—파트 1.” creekservice.org, 2024년 1월. perma.cc/MZW3-UA54에서 보관됨.
-
-[11 ] Andy Coates.“JSON 스키마 진화하기—파트 2.” creekservice.org, 2024년 1월. perma.cc/GT5H-WKZ5에서 보관됨.
-
-[12 ] Pierre Genevès, Nabil Layaïda, and Vincent Quint.“진화하는 XML 스키마와의 쿼리 호환성 보장.” INRIA 기술 보고서 6711, 2008년 11월. arxiv.org에서 보관됨.
-
-[13 ] Tim Bray.“와이어상의 비트.” tbray.org, 2019년 11월. perma.cc/3BT3-BQU3에서 보관됨.
-
-[14 ] Mark Slee, Aditya Agarwal, and Marc Kwiatkowski.“Thrift: 확장 가능한 크로스 언어 서비스 구현.” Facebook 기술 보고서, 2007년 4월. perma.cc/22BS-TUFB에서 보관됨.
-
-[15 ] Martin Kleppmann.“Avro, 프로토콜 버퍼 및 Thrift의 스키마 진화.” martin.kleppmann.com, 2012년 12월. perma.cc/E4R2-9RJT에서 보관됨.
-
-[16 ] Doug Cutting et al.“[제안] 하위 프로젝트: Avro.” hadoop-general 메일링 리스트의 이메일 스레드, lists.apache.org, 2009년 4월. perma.cc/4A79-BMEB에서 보관됨.
-
-[17 ] Apache Software Foundation.“Apache Avro 1.12.0 사양.” avro.apache.org, 2024년 8월. perma.cc/C36P-5EBQ에서 보관됨.
-
-[18 ] Apache Software Foundation.“Avro 스키마로서의 LL(1) CFG 정의.” avro.apache.org, 2024년 8월. perma.cc/JB44-EM9Q에서 보관됨.
-
-[19 ] Tony Hoare.“참조 null: 10억 달러의 실수.” QCon London, 2009년 3월.
-
-[20 ] Confluent, Inc.“스키마 레지스트리 개요.” docs.confluent.io, 2024. perma.cc/92C3-A9JA에서 보관됨.
-
-[21 ] Aditya Auradkar and Tom Quiggle.“Espresso 소개—LinkedIn의 핫한 새로운 분산 문서 저장소.” engineering.linkedin.com, 2015년 1월. perma.cc/FX4P-VW9T에서 보관됨.
-
-[22 ] Jay Kreps.“Apache Kafka를 사용하여 스트림 데이터 플랫폼 구축하기(2부).” confluent.io, 2015년 2월. perma.cc/8UA4-ZS5S에서 보관됨.
-
-[23 ] Gwen Shapira.“스키마 관리의 문제점.” oreilly.com, 2014년 11월. perma.cc/BY8Q-RYV3에서 보관됨.
-
-[24 ] John Larmouth. ASN.1 완전판. Morgan Kaufmann, 1999. ISBN: 9780122334351. perma.cc/GB7Y-XSXQ에서 보관됨.
-
-[25 ] Burton S. Kaliski Jr.“ASN.1, BER 및 DER의 부분집합에 대한 입문서.” RSA Data Security, Inc. 기술 노트, 1993년 11월. perma.cc/2LMN-W9U8에서 보관됨.
-
-[26 ] Jacob Hoffman-Andrews.“ASN.1과 DER에 오신 것을 환영합니다.” letsencrypt.org, 2020년 4월. perma.cc/CYT2-GPQ8에서 보관됨.
-
-[27 ] Lev Walkin.“질문: 확장성 및 필드 제거.” lionet.info, 2010년 9월. perma.cc/VX8E-NLH3에서 보관됨.
-
-[28 ] Jacqueline Xu.“규모에 따른 온라인 마이그레이션.” stripe.com, 2017년 2월. perma.cc/X59W-DK7Y에서 보관됨.
-
-[29 ] Geoffrey Litt, Peter van Hardenberg, and Orion Henry.“프로젝트 캄브리아: 렌즈로 데이터 변환.” 기술 보고서, 2020년 10월. perma.cc/WA4V-VKDB에서 보관됨.
-
-[30 ] Pat Helland.“외부 데이터 대 내부 데이터.” 2회 이상 데이터 시스템 연구 혁신 회의(CIDR), 2005년 1월. perma.cc/GH56-WYZS에서 보관됨.
-
-[31 ] Roy Thomas Fielding.“네트워크 기반 소프트웨어 아키텍처의 양식.” 캘리포니아 대학교 어바인 박사 논문, 2000년. perma.cc/LWY9-7BPE에서 보관됨.
-
-[32 ] Roy Thomas Fielding.“REST API는 하이퍼텍스트 기반이어야 합니다.” roy.gbiv.com, 2008년 10월. perma.cc/M2ZW-8ATG에서 보관됨.
-
-[33 ]“OpenAPI 사양 버전 3.1.0.” swagger.io, 2021년 2월. perma.cc/3S6S-K5M4에서 보관됨.
-
-[34 ] Michi Henning.“CORBA의 부상과 쇠퇴.” ACM 커뮤니케이션, 제51권, 제8호, 52–57쪽, 2008년 8월. doi:10.1145/1378704.1378718.
-
-[35 ] Pete Lacey.“S는 심플을 의미합니다.” harmful.cat-v.org, 2006년 11월. perma.cc/4PMK-Z9X7에서 보관됨.
-
-[36 ] Stefan Tilkov.“인터뷰: Pete Lacey가 웹 서비스를 비판합니다.” infoq.com, 2006년 12월. perma.cc/JWF4-XY3P에서 보관됨.
-
-[37 ] Tim Bray.“충실한 WS-반대론자.” tbray.org, 2004년 9월. perma.cc/J5Q8-69Q2에서 보관됨.
-
-[38 ] Andrew D. Birrell and Bruce Jay Nelson.“원격 프로시저 호출 구현.” ACM 컴퓨터 시스템 토픽스(TOCS), 제2권, 제1호, 39–59쪽, 1984년 2월. doi:10.1145/2080.357392.
-
-[39 ] Jim Waldo, Geoff Wyant, Ann Wollrath, and Sam Kendall.“분산 컴퓨팅에 대한 메모.” Sun Microsystems Laboratories 기술 보고서 TR-94-29, 1994년 11월. perma.cc/8LRZ-BSZR에서 보관됨.
-
-[40 ] Steve Vinoski.“편리함 대 정확성.” IEEE 인터넷 컴퓨팅, 제12권, 제4호, 89–92쪽, 2008년 7월. doi:10.1109/MIC.2008.75.
-
-[41 ] Brandur Leach.“견고하고 예측 가능한 API 설계: 멱등성.” stripe.com, 2017년 2월. perma.cc/JD22-XZQT에서 보관됨.
-
-[42 ] Sam Rose.“로드 밸런싱.” samwho.dev, 2023년 4월. perma.cc/Q7BA-9AE2에서 보관됨.
-
-[43 ] Troy Hunt.“귀하의 API 버전 관리는 잘못되었습니다.” troyhunt.com, 2014년 2월. perma.cc/9DSW-DGR5에서 보관됨.
-
-[44 ] Brandur Leach.“API를 인프라스트럭처로: 스트라이프의 버전 관리로 미래에 대비하기.” stripe.com, 2017년 8월. perma.cc/L63K-USFW에서 보관됨.
-
-[45 ] AOASIS 웹 서비스 비즈니스 프로세스 실행 언어(WSBPEL) 기술 위원회.“웹 서비스 비즈니스 프로세스 실행 언어 버전 2.0.” docs.oasis-open.org, 2007년 4월.
-
-[46 ]“Temporal. Temporal 서비스.” docs.temporal.io, 2024. perma.cc/32P3-CJ9V에서 보관됨.
-
-[47 ] Stephan Ewen.“왜 우리는 Restate를 구축했는가?” restate.dev, 2023년 8월. perma.cc/BJJ2-X75K에서 보관됨.
-
-[48 ] Keith Tenzer and Joshua Smith.“분산 시스템에서 멱등성 이해하기.” temporal.io, 2024년 2월. perma.cc/TY4U-EH3W에서 보관됨.
-
-[49 ]“Temporal. Temporal 워크플로.” docs.temporal.io, 2024. perma.cc/B5C5-Y396에서 보관됨.
-
-[50 ] Jack Kleeman.“내구성 실행의 불변성 문제 해결.” restate.dev, 2024년 2월. perma.cc/G55L-EYH5에서 보관됨.
-
-[51 ] Srinath Perera.“이벤트 기반 아키텍처 탐구: 클라우드 네이티브 개발자를 위한 초보자 가이드.” wso2.com, 2023년 8월. archive.org에서 보관됨.
-
-[52 ] Philip A. Bernstein, Sergey Bykov, Alan Geller, Gabriel Kliot, and Jorgen Thelin.“Orleans: 프로그래밍 및 확장을 위한 분산 가상 액터.” Microsoft Research 기술 보고서 MSR-TR-2014-41, 2014년 3월. perma.cc/PD3U-WDMF에서 보관됨.
-
 <!-- Source: ch06.html -->
 
 ## 6장. 복제
@@ -3648,7 +2856,7 @@ RPC 및 REST API
 
 데이터베이스 사본을 저장하는 각 노드를 복제본이라고 합니다. 여러 복제본이 있을 때, 모든 데이터가 모든 복제본에 도달하도록 어떻게 보장할까 하는 질문이 필연적으로 발생합니다.
 
-데이터베이스에 대한 모든 쓰기는 모든 복제본에서 처리되어야 합니다. 그렇지 않으면 복제본은 더 이상 동일한 데이터를 포함하지 않게 됩니다. 가장 일반적인 해결책은 리더 기반, 기본-백업 또는 활성/수동 복제라고 불리는 것입니다. 다음 방식으로 작동합니다(그림 6-1 참조):
+데이터베이스에 대한 모든 쓰기는 모든 복제본에서 처리되어야 합니다. 그렇지 않으면 복제본은 더 이상 동일한 데이터를 포함하지 않게 됩니다. 가장 일반적인 해결책은 리더 기반, 기본-백업 또는 활성/수동 복제라고 불리는 것입니다. 다음 방식으로 작동합니다:
 
 1. 복제본 중 하나를 리더(기본 또는 소스라고도 함)로 지정합니다. 클라이언트가 데이터베이스에 쓰기를 원하면 요청을 리더로 보내야 하며, 리더는 먼저 새 데이터를 로컬 스토리지에 기록합니다.
 2. 다른 복제본은 팔로워(읽기 복제본, 세컨더리 또는 핫 스탠바이라고도 함)로 알려져 있습니다. 리더가 로컬 스토리지에 새 데이터를 쓸 때마다, 리더는 해당 데이터 변경을 모든 팔로워에게 복제 로그 또는 변경 스트림의 일부로 보냅니다. 각 팔로워는 리더로부터 로그를 가져와 리더가 처리한 것과 동일한 순서로 모든 쓰기를 적용하여 로컬 데이터베이스 사본을 업데이트합니다.
@@ -3656,7 +2864,7 @@ RPC 및 REST API
 
 ![6-1. 단일 리더 복제는 모든 쓰기를 지정된 리더로 전달하며, 리더는 변경 사항 스트림을 팔로워 복제본에 보냅니다.](images/ddia_0601.png)
 
-데이터베이스가 샤드된 경우(7장 참조), 각 샤드에 하나의 리더가 있습니다. 서로 다른 샤드는 서로 다른 노드에 리더를 가질 수 있지만, 각 샤드는 여전히 하나의 리더 노드를 가져야 합니다. "다중 리더 복제"에서는 동일한 샤드에 여러 리더가 동시에 있을 수 있는 대체 모델에 대해 논의할 것입니다.
+데이터베이스가 샤드된 경우, 각 샤드에 하나의 리더가 있습니다. 서로 다른 샤드는 서로 다른 노드에 리더를 가질 수 있지만, 각 샤드는 여전히 하나의 리더 노드를 가져야 합니다. "다중 리더 복제"에서는 동일한 샤드에 여러 리더가 동시에 있을 수 있는 대체 모델에 대해 논의할 것입니다.
 
 단일 리더 복제는 매우 널리 사용됩니다. PostgreSQL, MySQL, Oracle Data Guard, SQL Server의 Always On 가용성 그룹과 같은 많은 관계형 데이터베이스의 기본 기능입니다. 또한 MongoDB 및 DynamoDB와 같은 일부 문서 데이터베이스, Kafka와 같은 메시지 브로커, DRBD와 같은 복제 블록 장치, 일부 네트워크 파일 시스템에서 사용됩니다. Raft와 같은 많은 합의 알고리즘도(CockroachDB, TiDB, etcd 및 RabbitMQ 쿼럼 큐 등에서 복제에 사용됨) 단일 리더를 기반으로 하며, 이전 리더가 실패하면 새 리더를 자동으로 선출합니다(합의에 대해서는 10장에서 더 자세히 논의할 것입니다).
 
@@ -3707,7 +2915,7 @@ RPC 및 REST API
 - 오브젝트 스토리지는 다른 클라우드 스토리지 옵션보다 저렴합니다. 이를 통해 클라우드 데이터베이스는 덜 자주 쿼리되는 데이터를 더 저렴하고 지연 시간이 더 높은 스토리지에 저장하면서 작업 집합은 메모리, SSD 및 NVMe에서 제공할 수 있습니다.
 - 오브젝트 스토어는 다중 영역, 이중 리전 또는 다중 리전 복제와 매우 높은 내구성 보장을 제공합니다. 이를 통해 데이터베이스는 영역 간 네트워크 요금을 우회할 수 있습니다.
 - 데이터베이스는 오브젝트 스토어의 조건부 쓰기 기능(본질적으로 비교-설정(CAS) 연산)을 사용하여 트랜잭션 및 리더십 선출을 구현할 수 있습니다.
-- 동일한 오브젝트 스토어에 여러 데이터베이스의 데이터를 저장하면("클라우드 데이터 웨어하우스" 참조) 특히 Parquet 및 Iceberg와 같은 오픈 형식을 사용할 때 데이터 통합이 간소화될 수 있습니다.
+- 동일한 오브젝트 스토어에 여러 데이터베이스의 데이터를 저장하면 특히 Parquet 및 Iceberg와 같은 오픈 형식을 사용할 때 데이터 통합이 간소화될 수 있습니다.
 
 이러한 이점은 트랜잭션, 리더십 선출 및 복제의 책임을 오브젝트 스토리지로 이전함으로써 데이터베이스 아키텍처를 극적으로 단순화합니다.
 
@@ -3743,7 +2951,7 @@ RPC 및 REST API
 
 - 비동기식 복제를 사용하는 경우, 새로운 리더는 이전 리더가 실패하기 전에 모든 쓰기를 수신하지 않았을 수 있습니다. 새로운 리더가 선택된 후 이전 리더가 클러스터에 다시 합류하면 해당 쓰기는 어떻게 해야 할까요? 새로운 리더는 그 사이에 상충되는 쓰기를 수신했을 수 있습니다. 가장 일반적인 해결책은 이전 리더의 복제되지 않은 쓰기를 단순히 버리는 것으로, 이는 커밋되었다고 믿었던 쓰기가 내구성이 없었음을 의미합니다.
 - 쓰기를 버리는 것은 특히 데이터베이스 외부의 다른 스토리지 시스템이 데이터베이스 내용과 조율되어야 할 때 위험합니다. 예를 들어 GitHub에서 한 사고에서 오래된 MySQL 팔로워가 새로운 리더로 승격되었습니다. 데이터베이스는 새 행에 기본 키를 할당하기 위해 자동 증가 카운터를 사용했지만, 새로운 리더의 카운터가 이전 리더보다 뒤처져 이전 리더가 이전에 할당했던 일부 기본 키를 재사용했습니다. 이 기본 키는 Redis 저장소에서도 사용되었으므로 기본 키 재사용으로 인해 MySQL과 Redis 간에 불일치가 발생하여 잘못된 사용자에게 일부 개인 데이터가 노출되었습니다.
-- 특정 결함 시나리오(9장 참조)에서는 두 노드가 모두 자신이 리더라고 생각할 수 있습니다. 이 상황은 스플릿 브레인(split brain)이라고 불리며 위험합니다. 두 리더 모두 쓰기를 수락하고 충돌을 해결하는 프로세스("다중 리더 복제" 참조)가 없는 경우 데이터가 손실되거나 손상될 가능성이 높습니다. 안전 장치로 일부 시스템에는 두 리더가 감지되면 하나의 노드를 종료하는 메커니즘이 있습니다. 그러나 이 메커니즘이 주의 깊게 설계되지 않으면 두 노드 모두 종료될 수 있습니다. 더욱이 스플릿 브레인이 감지되고 이전 노드가 종료될 때까지 이미 너무 늦어 데이터가 이미 손상되었을 위험이 있습니다.
+- 특정 결함 시나리오에서는 두 노드가 모두 자신이 리더라고 생각할 수 있습니다. 이 상황은 스플릿 브레인(split brain)이라고 불리며 위험합니다. 두 리더 모두 쓰기를 수락하고 충돌을 해결하는 프로세스가 없는 경우 데이터가 손실되거나 손상될 가능성이 높습니다. 안전 장치로 일부 시스템에는 두 리더가 감지되면 하나의 노드를 종료하는 메커니즘이 있습니다. 그러나 이 메커니즘이 주의 깊게 설계되지 않으면 두 노드 모두 종료될 수 있습니다. 더욱이 스플릿 브레인이 감지되고 이전 노드가 종료될 때까지 이미 너무 늦어 데이터가 이미 손상되었을 위험이 있습니다.
 - 리더를 죽은 것으로 선언하기 전에 적절한 타임아웃을 결정하는 것이 까다로울 수 있습니다. 더 긴 타임아웃은 리더가 실패한 경우 복구 시간을 길게 만듭니다. 그러나 타임아웃이 너무 짧으면 불필요한 장애 조치가 발생할 수 있습니다. 예를 들어 일시적인 부하 급증으로 인해 노드의 응답 시간이 타임아웃을 초과하거나 네트워크 결함으로 패킷이 지연될 수 있습니다. 시스템이 이미 높은 부하 또는 네트워크 문제로 어려움을 겪고 있는 경우 불필요한 장애 조치는 상황을 개선하지 않고 악화시킬 가능성이 높습니다.
 
 이전 리더를 제한하거나 종료하여 스플릿 브레인을 방지하는 것을 펜싱(fencing)이라고 합니다. 이에 대해서는 "분산 잠금 및 임대"에서 더 자세히 논의할 것입니다. 그러나 이러한 문제에는 쉬운 해결책이 없습니다. 이러한 이유로 일부 운영 팀은 소프트웨어가 자동 장애 조치를 지원하더라도 수동으로 장애 조치를 수행하는 것을 선호합니다.
@@ -3815,7 +3023,7 @@ RPC 및 REST API
 
 많은 애플리케이션은 사용자가 데이터를 제출한 다음 자신이 제출한 내용을 보도록 합니다. 이는 고객 데이터베이스의 레코드이거나, 토론 게시판의 댓글이거나, 기타 그런 종류의 것일 수 있습니다. 새로운 데이터가 제출되면 리더로 전송되어야 하지만, 데이터를 볼 때는 팔로워에서 읽을 수 있습니다. 이는 데이터가 자주 읽히고 간헐적으로만 쓰이는 경우에 특히 적합합니다.
 
-비동기식 복제에서 문제가 발생합니다(그림 6-3 참조). 사용자가 쓰기를 한 직후에 데이터를 보면 새 데이터가 아직 복제본에 도달하지 않았을 수 있습니다. 사용자에게는 자신이 제출한 데이터가 손실된 것처럼 보이므로 당연히 dissatisfied할 것입니다.
+비동기식 복제에서 문제가 발생합니다. 사용자가 쓰기를 한 직후에 데이터를 보면 새 데이터가 아직 복제본에 도달하지 않았을 수 있습니다. 사용자에게는 자신이 제출한 데이터가 손실된 것처럼 보이므로 당연히 dissatisfied할 것입니다.
 
 ![6-3. 사용자가 쓰기를 한 후 오래된 복제본에서 읽을 때 불일치가 발생할 수 있음](images/ddia_0603.png)
 
@@ -3825,7 +3033,7 @@ RPC 및 REST API
 
 - 사용자가 수정했을 수 있는 데이터를 읽을 때는 리더 또는 동기식으로 업데이트된 팔로워에서 읽고, 그렇지 않은 경우에는 비동기식 팔로워에서 읽습니다. 이렇게 하려면 해당 데이터를 조회하지 않고도 수정되었을 가능성이 있는지 알 수 있는 방법이 필요합니다. 예를 들어 소셜 네트워크의 사용자 프로필 정보는 일반적으로 프로필 소유자만 편집할 수 있으므로, 간단한 규칙은 다음과 같습니다: 사용자의 프로필은 항상 리더에서 읽고, 다른 사용자의 프로필은 팔로워에서 읽습니다.
 - 애플리케이션의 대부분의 사항이 사용자에 의해 잠재적으로 수정될 수 있다면 해당 접근 방식은 효과적이지 않으며, 대부분 리더에서 읽어야 하므로 읽기 확장의 이점이 사라집니다. 이 경우 다른 기준을 사용하여 리더에서 읽을지 여부를 결정할 수 있습니다. 예를 들어, 마지막 업데이트 시간을 추적하여 마지막 업데이트 후 1분 동안 모든 읽기를 리더에서 처리할 수 있습니다. 또는 팔로워의 복제 지연을 모니터링하여 리더보다 1분 이상 뒤처진 팔로워에 대한 쿼리를 방지할 수 있습니다.
-- 클라이언트가 자신의 가장 최근 쓰기 타임스탬프를 기억하고, 시스템은 해당 사용자에 대한 모든 읽기를 제공하는 복제본이 최소한 해당 타임스탬프까지의 업데이트를 반영하도록 합니다. 복제본이 충분히 최신 상태가 아니면 다른 복제본에서 읽기를 처리하거나 복제본이 따라잡을 때까지 쿼리를 기다리게 할 수 있습니다. 타임스탬프는 논리적 타임스탬프(쓰기 순서를 나타내는 로그 시퀀스 번호 등) 또는 실제 시스템 클럭일 수 있으며, 이 경우 클럭 동기화가 중요합니다("신뢰할 수 없는 클럭" 참조).
+- 클라이언트가 자신의 가장 최근 쓰기 타임스탬프를 기억하고, 시스템은 해당 사용자에 대한 모든 읽기를 제공하는 복제본이 최소한 해당 타임스탬프까지의 업데이트를 반영하도록 합니다. 복제본이 충분히 최신 상태가 아니면 다른 복제본에서 읽기를 처리하거나 복제본이 따라잡을 때까지 쿼리를 기다리게 할 수 있습니다. 타임스탬프는 논리적 타임스탬프(쓰기 순서를 나타내는 로그 시퀀스 번호 등) 또는 실제 시스템 클럭일 수 있으며, 이 경우 클럭 동기화가 중요합니다.
 - 복제본이 여러 지역에 분산되어 있는 경우(사용자와의 근접성, 가용성 또는 내구성을 위해) 추가적인 복잡성이 발생합니다. 리더에서 제공해야 하는 요청은 리더가 있는 지역으로 라우팅되어야 합니다.
 
 동일한 사용자가 데스크톱 웹 브라우저와 모바일 앱과 같은 여러 장치에서 서비스에 접근하는 경우 추가적인 문제가 발생합니다. 이 경우 사용자가 한 장치에서 정보를 입력한 후 다른 장치에서 볼 때, 방금 입력한 정보를 볼 수 있도록 크로스 디바이스 읽기-자신의-쓰기 일관성을 제공하고 싶을 수 있습니다.
@@ -3862,7 +3070,7 @@ RPC 및 REST API
 
 이 두 문장 사이에는 인과적 의존 관계가 있습니다. Mrs. Cake은 Mr. Poons의 질문을 듣고 대답한 것입니다.
 
-이제 제3자가 팔로워를 통해 이 대화를 듣고 있다고 상상해 보십시오. Mrs. Cake의 말은 지연 시간이 적은 팔로워를 통해 전달되지만, Mr. Poons의 말은 지연 시간이 더 긴 팔로워를 통해 전달됩니다(그림 6-5 참조). 그러면 관찰자는 다음과 같은 말을 듣게 됩니다:
+이제 제3자가 팔로워를 통해 이 대화를 듣고 있다고 상상해 보십시오. Mrs. Cake의 말은 지연 시간이 적은 팔로워를 통해 전달되지만, Mr. Poons의 말은 지연 시간이 더 긴 팔로워를 통해 전달됩니다. 그러면 관찰자는 다음과 같은 말을 듣게 됩니다:
 
 > Mrs. Cake: 보통 약 10초 정도요, Mr. Poons.
 > Mr. Poons: 미래를 얼마나 볼 수 있나요, Mrs. Cake?
@@ -3883,7 +3091,7 @@ RPC 및 REST API
 
 앞서 논의한 바와 같이, 애플리케이션이 기본 데이터베이스보다 더 강한 보장을 제공하는 방법이 있습니다. 예를 들어 특정 종류의 읽기를 리더 또는 동기식으로 업데이트된 팔로워에서 수행하는 것입니다. 그러나 이러한 문제를 애플리케이션 코드에서 처리하는 것은 복잡하고 실수하기 쉽습니다.
 
-애플리케이션 개발자를 위한 가장 단순한 프로그래밍 모델은 복제본에 대한 강한 일관성 보장(예: 10장에서 다룰 선형화 가능성)을 제공하고 ACID 트랜잭션(8장에서 다룰)을 지원하는 데이터베이스를 선택하는 것입니다. 이를 통해 복제에서 발생하는 문제를 대부분 무시하고 데이터베이스가 단일 노드인 것처럼 취급할 수 있습니다. 2010년대 초반, NoSQL 운동은 이러한 기능이 확장성을 제한하며 대규모 시스템은 궁극적 일관성을 받아들여야 한다는 관점을 장려했습니다.
+애플리케이션 개발자를 위한 가장 단순한 프로그래밍 모델은 복제본에 대한 강한 일관성 보장(예: 10장에서 다룰 선형화 가능성)을 제공하고 ACID 트랜잭션을 지원하는 데이터베이스를 선택하는 것입니다. 이를 통해 복제에서 발생하는 문제를 대부분 무시하고 데이터베이스가 단일 노드인 것처럼 취급할 수 있습니다. 2010년대 초반, NoSQL 운동은 이러한 기능이 확장성을 제한하며 대규모 시스템은 궁극적 일관성을 받아들여야 한다는 관점을 장려했습니다.
 
 그러나 그 이후로 여러 데이터베이스가 강한 일관성과 트랜잭션 지원을 제공하면서도 분산 데이터베이스의 내결함성, 고가용성 및 확장성 이점을 제공하기 시작했습니다. "관계형 모델 대 문서 모델"에서 언급했듯이 이 추세는 NoSQL과 대조되는 NewSQL로 알려져 있습니다(사실 SQL 자체보다는 확장 가능한 트랜잭션 관리에 대한 새로운 접근 방식에 관한 것입니다).
 
@@ -3944,7 +3152,7 @@ RPC 및 REST API
 가장 일반적인 토폴로지는 모두 대 모두(all-to-all)로, 그림 6-7(c)에 표시된 대로 모든 리더가 모든 쓰기를 다른 모든 리더로 보냅니다. 그러나 더 제한적인 토폴로지도 사용됩니다. 예를 들어 원형 토폴로지(circular topology)는 그림 6-7(a)에 표시된 대로 각 노드가 한 노드로부터 쓰기를 받아 해당 쓰기(자신의 쓰기 포함)를 한 다른 노드로 전달하는 것입니다. 스타 토폴로지(star topology)는 그림 6-7(b)에 표시된 대로 인기가 있는데, 한 지정된 루트 노드가 쓰기를 다른 모든 노드로 전달합니다. 스타 토폴로지는 트리로 일반화할 수 있습니다.
 
 **[참고]**
-> 스타 형태의 네트워크 토폴로지는 데이터 모델의 구조를 설명하는 스타 스키마("별 스키마와 눈송이 스키마: 분석을 위한 스키마" 참조)와는 무관합니다.
+> 스타 형태의 네트워크 토폴로지는 데이터 모델의 구조를 설명하는 스타 스키마와는 무관합니다.
 
 원형 및 스타 토폴로지에서 쓰기가 모든 복제본에 도달하기 위해 여러 노드를 거쳐야 할 수 있습니다. 따라서 노드는 다른 노드로부터 받은 데이터 변경을 전달해야 합니다. 무한 복제 루프를 방지하기 위해 각 노드에 고유 식별자가 부여되며, 복제 로그의 각 쓰기에는 해당 쓰기가 통과한 모든 노드의 식별자가 태그됩니다. 노드는 자신의 식별자가 태그된 데이터 변경을 받으면 해당 변경이 이미 처리되었음을 알므로 무시합니다.
 
@@ -3958,7 +3166,7 @@ RPC 및 REST API
 
 ![6-8. 다중 리더 복제에서 일부 복제본에 쓰기가 잘못된 순서로 도착할 수 있음](images/ddia_0608.png)
 
-이는 "일관된 접두사 읽기"에서 본 인과 문제와 유사합니다. 업데이트는 이전 삽입에 의존하므로 모든 노드가 먼저 삽입을 처리한 다음 업데이트를 처리하도록 해야 합니다. 단순히 모든 쓰기에 타임스탬프를 붙이는 것으로는 충분하지 않습니다. 리더 2에서 이 이벤트를 올바르게 정렬하기 위해 시계를 충분히 신뢰할 수 없기 때문입니다(9장 참조).
+이는 "일관된 접두사 읽기"에서 본 인과 문제와 유사합니다. 업데이트는 이전 삽입에 의존하므로 모든 노드가 먼저 삽입을 처리한 다음 업데이트를 처리하도록 해야 합니다. 단순히 모든 쓰기에 타임스탬프를 붙이는 것으로는 충분하지 않습니다. 리더 2에서 이 이벤트를 올바르게 정렬하기 위해 시계를 충분히 신뢰할 수 없기 때문입니다.
 
 이러한 이벤트를 올바르게 정렬하기 위해 버전 벡터(version vectors)라는 기술을 사용할 수 있으며, 이는 "동시 쓰기 감지"에서 다룰 것입니다. 그러나 많은 다중 리더 복제 시스템은 업데이트 정렬에 좋은 기술을 사용하지 않아 그림 6-8과 같은 문제에 취약할 수 있습니다. 다중 리더 복제를 사용하는 경우 이러한 문제를 인식하고, 설명서를 주의 깊게 읽고, 데이터베이스가 실제로 제공한다고 믿는 보장을 제공하는지 철저히 테스트할 가치가 있습니다.
 
@@ -3999,7 +3207,7 @@ RPC 및 REST API
 
 다중 리더 복제(지리적으로 분산된 서버 측 데이터베이스 및 최종 사용자 장치의 로컬 퍼스트 동기화 엔진 모두)의 가장 큰 문제는 서로 다른 리더에서 발생한 동시 쓰기가 해결해야 할 충돌을 초래할 수 있다는 것입니다.
 
-예를 들어, 두 사용자가 동시에 위키 페이지를 편집하고 있다고 가정해 보십시오(그림 6-9 참조). 사용자 1은 페이지 제목을 A에서 B로 변경하고, 사용자 2는 독립적으로 제목을 A에서 C로 변경합니다. 각 사용자의 변경 사항은 각자의 로컬 리더에 성공적으로 적용됩니다. 그러나 변경 사항이 비동기식으로 복제될 때 충돌이 감지됩니다. 이 문제는 단일 리더 데이터베이스에서는 발생하지 않습니다.
+예를 들어, 두 사용자가 동시에 위키 페이지를 편집하고 있다고 가정해 보십시오. 사용자 1은 페이지 제목을 A에서 B로 변경하고, 사용자 2는 독립적으로 제목을 A에서 C로 변경합니다. 각 사용자의 변경 사항은 각자의 로컬 리더에 성공적으로 적용됩니다. 그러나 변경 사항이 비동기식으로 복제될 때 충돌이 감지됩니다. 이 문제는 단일 리더 데이터베이스에서는 발생하지 않습니다.
 
 ![6-9. 두 리더가 동시에 동일한 레코드를 업데이트하여 발생한 쓰기 충돌](images/ddia_0609.png)
 
@@ -4022,7 +3230,7 @@ RPC 및 REST API
 
 충돌을 피할 수 없는 경우 충돌을 해결하는 가장 간단한 방법은 각 쓰기에 타임스탬프를 붙이고 가장 최근(가장 큰) 타임스탬프를 가진 값을 항상 사용하는 것입니다. 예를 들어 그림 6-9에서 사용자 1의 쓰기 타임스탬프가 사용자 2의 쓰기 타임스탬프보다 크다고 가정해 보겠습니다. 이 경우 두 리더 모두 새 페이지 제목은 B가 되어야 한다고 판단하고 C로 설정하는 쓰기를 버립니다. 쓰기 타임스탬프가 우연히 동일한 경우 값을 비교하여 승자를 선택할 수 있습니다(예: 문자열의 경우 알파벳 순서로 앞서는 것을 선택).
 
-이 접근 방식은 마지막 쓰기 승리(last write wins, LWW)라고 불립니다. 가장 큰 타임스탬프를 가진 쓰기를 "마지막" 쓰기로 간주할 수 있기 때문입니다. 그러나 이 용어는 오해의 소지가 있습니다. 두 쓰기가 동시인 경우(그림 6-9 참조) 어느 것이 가장 최근인지는 정의되지 않으므로 동시 쓰기의 타임스탬프 순서는 본질적으로 무작위입니다.
+이 접근 방식은 마지막 쓰기 승리(last write wins, LWW)라고 불립니다. 가장 큰 타임스탬프를 가진 쓰기를 "마지막" 쓰기로 간주할 수 있기 때문입니다. 그러나 이 용어는 오해의 소지가 있습니다. 두 쓰기가 동시인 경우 어느 것이 가장 최근인지는 정의되지 않으므로 동시 쓰기의 타임스탬프 순서는 본질적으로 무작위입니다.
 
 따라서 LWW의 실제 의미는 다음과 같습니다. 동일한 레코드가 서로 다른 리더에서 동시에 기록될 때, 그 중 하나의 쓰기가 무작위로 승자가 선택되고 다른 쓰기는 각각의 리더에서 성공적으로 처리되었음에도 불구하고 조용히 버려집니다. 이는 결국 모든 복제본이 일관된 상태에 도달한다는 목표를 달성하지만, 데이터 손실이라는 대가를 치르게 됩니다.
 
@@ -4101,7 +3309,7 @@ OT는 주로 Google Docs와 같은 텍스트의 실시간 공동 편집에 사�
 
 #### 노드가 다운되어 있을 때 데이터베이스에 쓰기
 
-세 개의 복제본이 있는 데이터베이스가 있다고 상상해 보십시오. 현재 하나의 복제본을 사용할 수 없습니다. 아마도 시스템 업데이트를 위해 재부팅 중일 수 있습니다. 단일 리더 구성에서는 쓰기 처리를 계속하려면 장애 조치("노드 장애 처리" 참조)를 수행해야 할 수 있습니다.
+세 개의 복제본이 있는 데이터베이스가 있다고 상상해 보십시오. 현재 하나의 복제본을 사용할 수 없습니다. 아마도 시스템 업데이트를 위해 재부팅 중일 수 있습니다. 단일 리더 구성에서는 쓰기 처리를 계속하려면 장애 조치를 수행해야 할 수 있습니다.
 
 반면에 리더 없는 구성에서는 장애 조치라는 것이 없습니다. 모든 복제본이 동등하고 리더가 없기 때문입니다. 그림 6-12는 어떤 일이 발생하는지 보여줍니다.
 
@@ -4113,7 +3321,7 @@ OT는 주로 Google Docs와 같은 텍스트의 실시간 공동 편집에 사�
 
 이 문제를 해결하기 위해 클라이언트가 데이터베이스를 읽을 때 요청을 하나의 복제본에만 보내지 않습니다. 읽기 요청도 여러 노드에 병렬로 보냅니다. 클라이언트는 서로 다른 노드로부터 서로 다른 응답을 받을 수 있습니다. 예를 들어, 한 노드에서는 최신 값을, 다른 노드에서는 오래된 값을 받을 수 있습니다.
 
-클라이언트가 어떤 응답이 최신이고 어떤 응답이 오래된 것인지를 결정하려면, 작성된 모든 값에는 "마지막 쓰기 승리(동시 쓰기 버림)"에서 본 것과 마찬가지로 버전 번호 또는 타임스탬프가 태그되어 있어야 합니다. 클라이언트가 읽기 요청에 응답하여 여러 값을 받으면 가장 큰 타임스탬프가 있는 값을 사용합니다(단일 복제본만 반환하고 여러 복제본이 더 오래된 값을 반환한 경우에도). 자세한 내용은 "동시 쓰기 감지"를 참조하십시오.
+클라이언트가 어떤 응답이 최신이고 어떤 응답이 오래된 것인지를 결정하려면, 작성된 모든 값에는 "마지막 쓰기 승리(동시 쓰기 버림)"에서 본 것과 마찬가지로 버전 번호 또는 타임스탬프가 태그되어 있어야 합니다. 클라이언트가 읽기 요청에 응답하여 여러 값을 받으면 가장 큰 타임스탬프가 있는 값을 사용합니다(단일 복제본만 반환하고 여러 복제본이 더 오래된 값을 반환한 경우에도).
 
 ##### 놓친 쓰기 따라잡기
 
@@ -4159,7 +3367,7 @@ Dynamo 스타일 데이터베이스에서는 n, w, r 매개변수가 일반적�
 
 ##### 쿼럼 일관성의 한계 이해
 
-n개의 복제본이 있고 w + r > n이 되도록 w와 r을 선택하면 일반적으로 모든 읽기가 키에 대해 가장 최근에 쓰인 값을 반환할 것으로 기대할 수 있습니다. 그 이유는 읽기 위해 선택한 노드 집합과 쓰기 위해 선택한 노드 집합이 반드시 중첩되어야 하기 때문입니다. 즉, 읽는 노드 중 적어도 하나는 최신 값을 가진 노드여야 합니다(그림 6-13 참조).
+n개의 복제본이 있고 w + r > n이 되도록 w와 r을 선택하면 일반적으로 모든 읽기가 키에 대해 가장 최근에 쓰인 값을 반환할 것으로 기대할 수 있습니다. 그 이유는 읽기 위해 선택한 노드 집합과 쓰기 위해 선택한 노드 집합이 반드시 중첩되어야 하기 때문입니다. 즉, 읽는 노드 중 적어도 하나는 최신 값을 가진 노드여야 합니다.
 
 종종 r과 w는 다수(노드의 절반 이상)로 선택되는데, 그 이유는 w + r > n을 보장하면서 노드 장애의 최대 n/2(내림)까지 허용할 수 있기 때문입니다. 그러나 쿼럼이 반드시 다수일 필요는 없습니다. 읽기 및 쓰기 작업에 사용된 노드 집합이少なくとも 하나의 노드에서 중첩되는 것만 중요합니다. 다른 쿼럼 할당이 가능하므로 분산 알고리즘 설계에 어느 정도 유연성을 제공합니다.
 
@@ -4170,11 +3378,11 @@ w와 r이 더 작으면 오래된 값을 읽을 가능성이 더 높습니다. �
 그러나 w + r > n인 경우에도 특정 엣지 케이스에서 일관성 속성은 혼란스러울 수 있습니다. 일부 시나리오는 다음과 같습니다:
 
 - 최신 값을 가진 노드가 실패하고 그 데이터가 오래된 값을 가진 복제본에서 복원되는 경우, 새로운 값을 저장하는 복제본의 수가 w 아래로 떨어져 쿼럼 조건이 깨질 수 있습니다.
-- 재균형 진행 중(일부 데이터가 한 노드에서 다른 노드로 이동되는 중, 7장 참조)에는 노드가 특정 값에 대한 n개의 복제본을 보유해야 하는 노드에 대해 일관성 없는 관점을 가질 수 있습니다. 이로 인해 읽기 및 쓰기 쿼럼이 더 이상 중첩되지 않을 수 있습니다.
+- 재균형 진행 중(일부 데이터가 한 노드에서 다른 노드로 이동되는 중)에는 노드가 특정 값에 대한 n개의 복제본을 보유해야 하는 노드에 대해 일관성 없는 관점을 가질 수 있습니다. 이로 인해 읽기 및 쓰기 쿼럼이 더 이상 중첩되지 않을 수 있습니다.
 - 읽기가 쓰기 작업과 동시에 발생하는 경우, 읽기가 동시 쓰기 값을 볼 수도 있고 보지 못할 수도 있습니다. 특히 한 읽기가 새 값을 보고 이후 읽기가 오래된 값을 볼 수 있으며, 이는 "선형화 가능 시스템 구현"에서 다룰 것입니다.
 - 쓰기가 일부 복제본에서는 성공했지만 다른 복제본에서는 실패한 경우(예: 일부 노드의 디스크가 가득 찼음), 전체적으로 w개 미만의 복제본에서 성공하면 쓰기는 성공한 복제본에서 롤백되지 않습니다. 즉, 쓰기가 실패했다고 보고된 경우, 이후 읽기가 해당 쓰기의 값을 반환할 수도 있고 그렇지 않을 수도 있습니다.
 - 데이터베이스가 실시간 시계의 타임스탬프를 사용하여 어느 쓰기가 더 최신인지 결정하는 경우(예: Cassandra 및 ScyllaDB), 다른 노드가 더 빠른 시계를 가지고 동일한 키에 쓴 경우 쓰기가 조용히 버려질 수 있습니다. 이는 이전에 "마지막 쓰기 승리(동시 쓰기 버림)"에서 본 문제입니다. 이에 대해서는 "동기화된 시계에 의존"에서 더 자세히 다룰 것입니다.
-- 두 쓰기가 동시에 발생하면, 하나는 한 복제본에서 먼저 처리되고 다른 하나는 다른 복제본에서 먼저 처리될 수 있습니다. 이는 충돌을 초래하며, 이는 앞서 다중 리더 복제에서 본 것과 유사합니다("충돌하는 쓰기 처리" 참조). "동시 쓰기 감지"에서 다시 다룰 것입니다.
+- 두 쓰기가 동시에 발생하면, 하나는 한 복제본에서 먼저 처리되고 다른 하나는 다른 복제본에서 먼저 처리될 수 있습니다. 이는 충돌을 초래하며, 이는 앞서 다중 리더 복제에서 본 것과 유사합니다. "동시 쓰기 감지"에서 다시 다룰 것입니다.
 
 따라서 쿼럼은 읽기가 가장 최근에 쓰여진 값을 반환하는 것으로 보이지만, 실제로는 그리 간단하지 않습니다. Dynamo 스타일 데이터베이스는 일반적으로 궁극적 일관성을 허용할 수 있는 사용 사례에 최적화되어 있습니다. 매개변수 w와 r은 오래된 값이 읽힐 확률을 조정할 수 있게 하지만, 절대적인 보장으로 간주해서는 안 됩니다.
 
@@ -4203,14 +3411,14 @@ w와 r이 더 작으면 오래된 값을 읽을 가능성이 더 높습니다. �
 그러나 리더 없는 시스템도 성능 문제가 있을 수 있습니다:
 
 - 시스템에 장애 조치가 필요하지 않더라도, 하나의 복제본이 다른 복제본이 사용할 수 없음을 감지하여 사용할 수 없는 복제본이 놓친 쓰기에 대한 힌트를 저장해야 합니다. 사용할 수 없는 복제본이 다시 돌아오면 핸드오프 프로세스가 힌트를 전송해야 합니다. 이는 시스템이 이미 부담이 되는 시점에 복제본에 추가 부하를 발생시킵니다.
-- 복제본이 많을수록 쿼럼 크기가 커지고 요청이 완료되기 전에 기다려야 하는 응답이 더 많아집니다. 가장 빠른 r 또는 w 복제본만 기다리더라도, 요청을 병렬로 하더라도 r이나 w가 클수록 느린 복제본에 걸릴 가능성이 더 높아져 전체 응답 시간이 증가합니다("응답 시간 메트릭의 사용" 참조). 실제로는 쿼럼이 7개 중 4개 또는 9개 중 5개를 넘는 경우는 거의 없습니다.
+- 복제본이 많을수록 쿼럼 크기가 커지고 요청이 완료되기 전에 기다려야 하는 응답이 더 많아집니다. 가장 빠른 r 또는 w 복제본만 기다리더라도, 요청을 병렬로 하더라도 r이나 w가 클수록 느린 복제본에 걸릴 가능성이 더 높아져 전체 응답 시간이 증가합니다. 실제로는 쿼럼이 7개 중 4개 또는 9개 중 5개를 넘는 경우는 거의 없습니다.
 - 대규모 네트워크 중단으로 클라이언트와 많은 수의 복제본 간의 연결이 끊기면 쿼럼을 형성할 수 없게 됩니다. 일부 리더 없는 데이터베이스는 연결 가능한 모든 복제본이 키의 일반적인 복제본이 아니더라도 쓰기를 수락할 수 있는 구성 옵션을 제공합니다(리액과 Dynamo에서는 슬로피 쿼럼(sloppy quorum)이라고 함, Cassandra 및 ScyllaDB에서는 일관성 수준 ANY). 이후 읽기가 작성된 값을 볼 것이라는 보장은 없지만, 애플리케이션에 따라 쓰기가 실패하는 것보다 나을 수도 있습니다.
 
 다중 리더 복제는 읽기와 쓰기가 클라이언트와 동일 지역에 있을 수 있는 단일 리더와만 통신하면 되므로 네트워크 중단에 대한 복원력이 더욱 높을 수 있습니다. 그러나 한 리더에서의 쓰기는 비동기식으로 다른 리더에 전파되므로, 읽기는 임의로 오래된 상태일 수 있습니다. 쿼럼 읽기 및 쓰기는 좋은 내결함성과 최신 데이터를 읽을 확률이 높은 것 사이의 타협을 제공합니다.
 
 ### 다중 지역 운영
 
-지역 간 복제는 이전에 다중 리더 복제의 사용 사례로 논의했습니다("지리적으로 분산된 운영" 참조). 리더 없는 복제는 네트워크 중단, 지연 시간 급증 및 충돌하는 동시 쓰기를 견딜 수 있도록 설계되었기 때문에 다중 지역 운영에도 적합합니다.
+지역 간 복제는 이전에 다중 리더 복제의 사용 사례로 논의했습니다. 리더 없는 복제는 네트워크 중단, 지연 시간 급증 및 충돌하는 동시 쓰기를 견딜 수 있도록 설계되었기 때문에 다중 지역 운영에도 적합합니다.
 
 Cassandra 및 ScyllaDB에서 클라이언트가 다중 지역 쓰기를 수행하려면 먼저 로컬 지역의 노드를 코디네이터 노드로 선택하고 해당 노드에 쓰기를 보냅니다. 코디네이터 노드는 쓰기를 자체 지역의 모든 복제본과 다른 지역의 하나의 복제본에 전달하며, 해당 복제본은 다시 해당 지역의 다른 복제본에 전달합니다. 이 최적화는 지역 간 요청을 여러 번 하지 않도록 합니다.
 
@@ -4296,7 +3504,7 @@ LWW는 구현하기 쉽습니다. 각 쓰기에 타임스탬프가 태그되며,
 
 #### 버전 벡터와 벡터 클럭
 
-버전 벡터는 때로 벡터 클럭(vector clock)이라고도 불리지만, 둘은 정확히 동일하지 않습니다. 차이점은 미묘합니다. 자세한 내용은 참조를 참조하십시오. 간단히 설명하면, 복제본의 상태를 비교할 때는 버전 벡터를 사용하는 것이 적절한 데이터 구조입니다.
+버전 벡터는 때로 벡터 클럭(vector clock)이라고도 불리지만, 둘은 정확히 동일하지 않습니다. 차이점은 미묘합니다. 간단히 설명하면, 복제본의 상태를 비교할 때는 버전 벡터를 사용하는 것이 적절한 데이터 구조입니다.
 
 ### 요약
 
@@ -4359,138 +3567,6 @@ LWW는 구현하기 쉽습니다. 각 쓰기에 타임스탬프가 태그되며,
 마지막으로, 다중 리더 및 리더 없는 복제가 모든 복제본이 결국 일관된 상태에 수렴하도록 하는 방법에 대해 논의했습니다. 즉, 버전 벡터 또는 유사한 알고리즘을 사용하여 어떤 쓰기가 동시인지 감지하고, CRDT와 같은 충돌 해결 알고리즘을 사용하여 동시 작성된 값을 병합하는 방식입니다. LWW 및 수동 충돌 해결도 가능합니다.
 
 이 장에서는 모든 복제본이 전체 데이터베이스의 사본을 저장한다고 가정했으며, 이는 큰 데이터 세트에 대해서는 비현실적입니다. 다음 장에서는 각 머신이 데이터의 하위 집합만 저장할 수 있도록 하는 샤딩에 대해 살펴볼 것입니다.
-
-#### 참조
-
-[1 ] B. G. Lindsay, P. G. Selinger, C. Galtieri, J. N. Gray, R. A. Lorie, T. G. Price, F. Putzolu, I. L. Traiger, and B. W. Wade.“Notes on Distributed Databases.” IBM Research, Research Report RJ2571(33471), July 1979. Archived at perma.cc/EPZ3-MHDD
-
-[2 ] Kenny Gryp.“MySQL Terminology Updates.” dev.mysql.com, July 2020. Archived at perma.cc/S62G-6RJ2
-
-[3 ] Oracle Corporation.“Oracle (Active) Data Guard 19c: Real-Time Data Protection and Availability.” White Paper, oracle.com, March 2019. Archived at perma.cc/P5ST-RPKE
-
-[4 ] Microsoft.“What Is an Always On Availability Group?” learn.microsoft.com, September 2024. Archived at perma.cc/ABH6-3MXF
-
-[5 ] Mostafa Elhemali, Niall Gallagher, Nicholas Gordon, Joseph Idziorek, Richard Krog, Colin Lazier, Erben Mo, Akhilesh Mritunjai, Somu Perianayagam, Tim Rath, Swami Sivasubramanian, James Christopher Sorenson III, Sroaj Sosothikul, Doug Terry, and Akshat Vig.“Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service.” At USENIX Annual Technical Conference (ATC), July 2022.
-
-[6 ] Rebecca Taft, Irfan Sharif, Andrei Matei, Nathan VanBenschoten, Jordan Lewis, Tobias Grieger, Kai Niemi, Andy Woods, Anne Birzin, Raphael Poss, Paul Bardea, Amruta Ranade, Ben Darnell, Bram Gruneir, Justin Jaffray, Lucy Zhang, and Peter Mattis.“CockroachDB: The Resilient Geo-Distributed SQL Database.” At ACM SIGMOD International Conference on Management of Data (SIGMOD), June 2020. doi:10.1145/3318464.3386134
-
-[7 ] Dongxu Huang, Qi Liu, Qiu Cui, Zhuhe Fang, Xiaoyu Ma, Fei Xu, Li Shen, Liu Tang, Yuxing Zhou, Menglong Huang, Wan Wei, Cong Liu, Jian Zhang, Jianjun Li, Xuelian Wu, Lingyu Song, Ruoxi Sun, Shuaipeng Yu, Lei Zhao, Nicholas Cameron, Liquan Pei, and Xin Tang.“TiDB: A Raft-Based HTAP Database.” Proceedings of the VLDB Endowment, volume 13, issue 12, pages 3072–3084, August 2020. doi:10.1145/3415478.3415535
-
-[8 ] Mallory Knodel and Niels ten Oever.“Terminology, Power, and Inclusive Language in Internet-Drafts and RFCs.” IETF Internet-Draft, August 2023. Archived at perma.cc/5ZY9-725E
-
-[9 ] Buck Hodges.“Postmortem: VSTS 4 September 2018.” devblogs.microsoft.com, September 2018. Archived at perma.cc/ZF5R-DYZS
-
-[10 ] Gunnar Morling.“Leader Election with S3 Conditional Writes.” www.morling.dev, August 2024. Archived at perma.cc/7V2N-J78Y
-
-[11 ] Vignesh Chandramohan, Rohan Desai, and Chris Riccomini.“SlateDB Manifest Design.” github.com, May 2024. Archived at perma.cc/8EUY-P32Z
-
-[12 ] Stas Kelvich.“Why Does Neon Use Paxos Instead of Raft, and What’s the Difference?” neon.tech, August 2022. Archived at perma.cc/SEZ4-2GXU
-
-[13 ] Dimitri Fontaine.“An Introduction to the pg_auto_failover Project.” tapoueh.org, November 2021. Archived at perma.cc/3WH5-6BAF
-
-[14 ] Jesse Newland.“GitHub Availability This Week.” github.blog, September 2012. Archived at perma.cc/3YRF-FTFJ
-
-[15 ] Mark Imbriaco.“Downtime Last Saturday.” github.blog, December 2012. Archived at perma.cc/M7X5-E8SQ
-
-[16 ] John Hugg.“‘All In’ with Determinism for Performance and Testing in Distributed Systems.” At Strange Loop, September 2015.
-
-[17 ] Hironobu Suzuki.“The Internals of PostgreSQL.” interdb.jp, 2017. Archived at archive.org
-
-[18 ] Amit Kapila.“WAL Internals of PostgreSQL.” At PostgreSQL Conference (PGCon), May 2012. Archived at perma.cc/6225-3SUX
-
-[19 ] Amit Kapila.“Evolution of Logical Replication.” amitkapila16.blogspot.com, September 2023. Archived at perma.cc/F9F9-XJLER
-
-[20 ] Aru Petchimuthu.“Upgrade Your Amazon RDS for PostgreSQL or Amazon Aurora PostgreSQL Database, Part 2: Using the pglogical Extension.” aws.amazon.com, August 2021. Archived at perma.cc/RXT8-FS2T
-
-[21 ] Yogeshwer Sharma, Philippe Ajoux, Petchean Ang, David Callies, Abhishek Choudhary, Laurent Demailly, Thomas Fersch, Liat Atsmon Guz, Andrzej Kotulski, Sachin Kulkarni, Sanjeev Kumar, Harry Li, Jun Li, Evgeniy Makeev, Kowshik Prakasam, Robbert van Renesse, Sabyasachi Roy, Pratyush Seth, Yee Jiun Song, Benjamin Wester, Kaushik Veeraraghavan, and Peter Xie.“Wormhole: Reliable Pub-Sub to Support Geo-Replicated Internet Services.” At 12th USENIX Symposium on Networked Systems Design and Implementation (NSDI), May 2015.
-
-[22 ] Douglas B. Terry.“Replicated Data Consistency Explained Through Baseball.” Microsoft Research, Technical Report MSR-TR-2011-137, October 2011. Archived at perma.cc/F4KZ-AR38
-
-[23 ] Douglas B. Terry, Alan J. Demers, Karin Petersen, Mike J. Spreitzer, Marvin M. Theimer, and Brent B. Welch.“Session Guarantees for Weakly Consistent Replicated Data.” At 3rd International Conference on Parallel and Distributed Information Systems (PDIS), September 1994. doi:10.1109/PDIS.1994.331722
-
-[24 ] Werner Vogels.“Eventually Consistent.” ACM Queue, volume 6, issue 6, pages 14–19, October 2008. doi:10.1145/1466443.1466448
-
-[25 ] Simon Willison. Reply to: “My thoughts about Fly.io (so far) and other newish technology I’m getting into”. news.ycombinator.com, May 2022.
-
-[26 ] Nithin Tharakan.“Scaling Bitbucket’s Database.” atlassian.com, October 2020. Archived at perma.cc/JAB7-9FGX
-
-[27 ] Terry Pratchett. Reaper Man: A Discworld Novel. Victor Gollancz, 1991. ISBN: 9780575049796
-
-[28 ] Peter Bailis, Alan Fekete, Michael J. Franklin, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“Coordination Avoidance in Database Systems.” Proceedings of the VLDB Endowment, volume 8, issue 3, pages 185–196, November 2014. doi:10.14778/2735508.2735509
-
-[29 ] Yaser Raja and Peter Celentano.“PostgreSQL Bi-Directional Replication Using pglogical.” aws.amazon.com, January 2022. Archived at perma.cc/BUQ2-5QWN
-
-[30 ] Robert Hodges.“If You *Must* Deploy Multi-Master Replication, Read This First.” scale-out-blog.blogspot.com, April 2012. Archived at perma.cc/C2JN-F6Y8
-
-[31 ] Lars Hofhansl.“HBASE-7709: Infinite Loop Possible in Master/Master Replication.” issues.apache.org, January 2013. Archived at perma.cc/24G2-8NLC
-
-[32 ] John Day-Richter.“What’s Different About the New Google Docs: Making Collaboration Fast.” drive.googleblog.com, September 2010. Archived at perma.cc/5TL8-TSJ2
-
-[33 ] Evan Wallace.“How Figma’s Multiplayer Technology Works.” figma.com, October 2019. Archived at perma.cc/L49H-LY4D
-
-[34 ] Tuomas Artman.“Scaling the Linear Sync Engine.” linear.app, June 2023.
-
-[35 ] Amr Saafan.“Why Sync Engines Might Be the Future of Web Applications.” nilebits.com, September 2024. Archived at perma.cc/5N73-5M3V
-
-[36 ] Isaac Hagoel.“Are Sync Engines the Future of Web Applications?” dev.to, July 2024. Archived at perma.cc/R9HF-BKKL
-
-[37 ] Sujay Jayakar.“A Map of Sync.” stack.convex.dev, October 2024. Archived at perma.cc/82R3-H42A
-
-[38 ] Alex Feyerke.“Designing Offline-First Web Apps.” alistapart.com, December 2013. Archived at perma.cc/WH7R-S2DS
-
-[39 ] Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan.“Local-First Software: You Own Your Data, in Spite of the Cloud.” At ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward!), October 2019. doi:10.1145/3359591.3359737
-
-[40 ] Martin Kleppmann.“The Past, Present, and Future of Local-First.” At Local-First Conference, May 2024.
-
-[41 ] Conrad Hofmeyr.“API Calling Is to Sync Engines as jQuery Is to React.” powersync.com, November 2024. Archived at perma.cc/2FP9-7WJJ
-
-[42 ] Peter van Hardenberg and Martin Kleppmann.“PushPin: Towards Production-Quality Peer-to-Peer Collaboration.” At 7th Workshop on Principles and Practice of Consistency for Distributed Data (PaPoC), April 2020. doi:10.1145/3380787.3393683
-
-[43 ] Leonard Kawell, Jr., Steven Beckhardt, Timothy Halvorsen, Raymond Ozzie, and Irene Greif.“Replicated Document Management in a Group Communication System.” At ACM Conference on Computer-Supported Cooperative Work (CSCW), September 1988. doi:10.1145/62266.1024798
-
-[44 ] Ricky Pusch.“Explaining How Fighting Games Use Delay-Based and Rollback Netcode.” words.infil.net and arstechnica.com, October 2019. Archived at perma.cc/DE7W-RDJ8
-
-[45 ] Giuseppe DeCandia, Deniz Hastorun, Madan Jampani, Gunavardhan Kakulapati, Avinash Lakshman, Alex Pilchin, Swaminathan Sivasubramanian, Peter Vosshall, and Werner Vogels.“Dynamo: Amazon’s Highly Available Key-Value Store.” At 21st ACM Symposium on Operating Systems Principles (SOSP), October 2007. doi:10.1145/1323293.1294281
-
-[46 ] Marc Shapiro, Nuno Preguiça, Carlos Baquero, and Marek Zawirski.“Conflict-Free Replicated Data Types.” At 13th International Symposium on Stabilization, Safety, and Security of Distributed Systems (SSS), October 2011. doi:10.1007/978-3-642-24550-3_29
-
-[47 ] Chengzheng Sun and Clarence Ellis.“Operational Transformation in Real-Time Group Editors: Issues, Algorithms, and Achievements.” At ACM Conference on Computer Supported Cooperative Work (CSCW), November 1998. doi:10.1145/289444.289469
-
-[48 ] Joseph Gentle and Martin Kleppmann.“Collaborative Text Editing with Eg-walker: Better, Faster, Smaller.” At 20th European Conference on Computer Systems (EuroSys), March 2025. doi:10.1145/3689031.3696076
-
-[49 ] Dharma Shukla.“Azure Cosmos DB: Pushing the Frontier of Globally Distributed Databases.” azure.microsoft.com, September 2018. Archived at perma.cc/UT3B-HH6R
-
-[50 ] David K. Gifford.“Weighted Voting for Replicated Data.” At 7th ACM Symposium on Operating Systems Principles (SOSP), December 1979. doi:10.1145/800215.806583
-
-[51 ] Marc Brooker.“Dynamo, DynamoDB, and Aurora DSQL.” brooker.co.za, August 2025. Archived at perma.cc/XG3C-ALDQ
-
-[52 ] Heidi Howard, Dahlia Malkhi, and Alexander Spiegelman.“Flexible Paxos: Quorum Intersection Revisited.” At 20th International Conference on Principles of Distributed Systems (OPODIS), December 2016. doi:10.4230/LIPIcs.OPODIS.2016.25
-
-[53 ] Joseph Blomstedt.“Bringing Consistency to Riak.” At RICON West, October 2012. Archived at archive.org
-
-[54 ] Peter Bailis, Shivaram Venkataraman, Michael J. Franklin, Joseph M. Hellerstein, and Ion Stoica.“Quantifying Eventual Consistency with PBS.” The VLDB Journal, volume 23, issue 2, pages 279–302, April 2014. doi:10.1007/s00778-013-0330-1
-
-[55 ] Colin Breck.“Shared-Nothing Architectures for Server Replication and Synchronization.” blog.colinbreck.com, December 2019. Archived at perma.cc/48P3-J6CJ
-
-[56 ] Jeffrey Dean and Luiz André Barroso.“The Tail at Scale.” Communications of the ACM, volume 56, issue 2, pages 74–80, February 2013. doi:10.1145/2408776.2408794
-
-[57 ] Peng Huang, Chuanxiong Guo, Lidong Zhou, Jacob R. Lorch, Yingnong Dang, Murali Chintalapati, and Randolph Yao.“Gray Failure: The Achilles’ Heel of Cloud-Scale Systems.” At 16th Workshop on Hot Topics in Operating Systems (HotOS), May 2017. doi:10.1145/3102980.3103005
-
-[58 ] Leslie Lamport.“Time, Clocks, and the Ordering of Events in a Distributed System.” Communications of the ACM, volume 21, issue 7, pages 558–565, July 1978. doi:10.1145/359545.359563
-
-[59 ] D. Stott Parker Jr., Gerald J. Popek, Gerard Rudisin, Allen Stoughton, Bruce J. Walker, Evelyn Walton, Johanna M. Chow, David Edwards, Stephen Kiser, and Charles Kline.“Detection of Mutual Inconsistency in Distributed Systems.” IEEE Transactions on Software Engineering, volume SE-9, issue 3, pages 240–247, May 1983. doi:10.1109/TSE.1983.236733
-
-[60 ] Nuno Preguiça, Carlos Baquero, Paulo Sérgio Almeida, Victor Fonte, and Ricardo Gonçalves.“Dotted Version Vectors: Logical Clocks for Optimistic Replication.” arXiv:1011.5808, November 2010.
-
-[61 ] Giridhar Manepalli.“Clocks and Causality—Ordering Events in Distributed Systems.” exhypothesi.com, November 2022. Archived at perma.cc/8REU-KVLQ
-
-[62 ] Sean Cribbs.“A Brief History of Time in Riak.” At RICON, October 2014. Archived at perma.cc/7U9P-6JFX
-
-[63 ] Russell Brown.“Vector Clocks Revisited Part 2: Dotted Version Vectors.” riak.com, November 2015. Archived at perma.cc/96QP-W98R
-
-[64 ] Carlos Baquero.“Version Vectors Are Not Vector Clocks.” haslab.wordpress.com, July 2011. Archived at perma.cc/7PNU-4AMG
-
-[65 ] Reinhard Schwarz and Friedemann Mattern.“Detecting Causal Relationships in Distributed Computations: In Search of the Holy Grail.” Distributed Computing, volume 7, issue 3, pages 149–174, March 1994. doi:10.1007/BF02277859
 
 <!-- Source: ch07.html -->
 
@@ -4609,7 +3685,7 @@ GDPR 및 CCPA와 같은 데이터 프라이버시 규정은 기업이 개인에 
 
 데이터베이스를 처음 설정할 때 분할할 키 범위는 없습니다. 일부 데이터베이스(HBase 및 MongoDB 등)는 빈 데이터베이스에 대한 초기 샤드 집합을 구성할 수 있으며, 이를 사전 분할(pre-splitting)이라고 합니다. 이는 이미 키 분포가 어떻게 될지 알고 있어야 하므로 적절한 키 범위 경계를 선택할 수 있습니다.
 
-나중에 데이터 볼륨과 쓰기 처리량이 증가함에 따라 키 범위 샤딩을 사용하는 시스템은 기존 샤드를 두 개 이상의 더 작은 샤드로 분할하여 성장하며, 각 샤드는 원래 샤드의 키 범위의 연속된 하위 범위를 보유합니다. 결과적으로 더 작은 샤드는 여러 노드에 분산될 수 있습니다. 많은 양의 데이터가 삭제되면 너무 작아진 여러 인접 샤드를 하나로 병합해야 할 수도 있습니다. 이 과정은 B-트리의 최상위 수준에서 발생하는 과정과 유사합니다("B-트리" 참조).
+나중에 데이터 볼륨과 쓰기 처리량이 증가함에 따라 키 범위 샤딩을 사용하는 시스템은 기존 샤드를 두 개 이상의 더 작은 샤드로 분할하여 성장하며, 각 샤드는 원래 샤드의 키 범위의 연속된 하위 범위를 보유합니다. 결과적으로 더 작은 샤드는 여러 노드에 분산될 수 있습니다. 많은 양의 데이터가 삭제되면 너무 작아진 여러 인접 샤드를 하나로 병합해야 할 수도 있습니다. 이 과정은 B-트리의 최상위 수준에서 발생하는 과정과 유사합니다.
 
 샤드 경계를 자동으로 관리하는 데이터베이스에서는 샤드 분할이 일반적으로 샤드가 구성된 크기(예: HBase의 기본값은 10GB)에 도달하거나, 일부 시스템에서는 쓰기 처리량이 지속적으로 특정 임계값을 초과할 때 트리거됩니다. 따라서 핫 샤드는 많은 데이터를 저장하지 않더라도 쓰기 부하를 더 균일하게 분산하기 위해 분할될 수 있습니다.
 
@@ -4684,7 +3760,7 @@ YugabyteDB 및 DynamoDB는 해시-범위 샤딩을 사용하며 MongoDB의 옵�
 - 각 샤드에 매핑되는 키의 수가 대략 동일함
 - 샤드 수가 변경될 때, 가능한 한 적은 수의 키가 한 샤드에서 다른 샤드로 이동함
 
-여기서 '일관성'은 복제 일관성(6장 참조) 또는 ACID 일관성(8장 참조)과 아무 관련이 없으며, 가능한 한 키가 동일한 샤드에 머무는 경향을 설명합니다.
+여기서 '일관성'은 복제 일관성 또는 ACID 일관성과 아무 관련이 없으며, 가능한 한 키가 동일한 샤드에 머무는 경향을 설명합니다.
 
 Cassandra 및 ScyllaDB가 사용하는 샤딩 알고리즘은 원래의 일관성 해싱 정의와 유사하지만, 여러 다른 일관성 해싱 알고리즘이 제안되었습니다. 예를 들어, 최고 랜덤 가중치(highest random weight, 만남 해싱(rendezvous hashing)이라고도 함) 및 점프 일관성 해싱(jump consistent hashing)이 있습니다. 이러한 접근 방식에서는 기존의 소수 샤드를 하위 범위로 분할하여 새 노드를 위한 새 샤드를 만드는 대신, 새 노드가 이전에 모든 다른 노드에 분산되어 있었던 개별 키를 할당받습니다. 어느 방식이 더 나은지는 애플리케이션에 따라 다릅니다.
 
@@ -4734,17 +3810,17 @@ Cassandra 및 ScyllaDB가 사용하는 샤딩 알고리즘은 원래의 일관�
 
 각 경우에는 몇 가지 주요 문제가 있습니다:
 
-- 누가 어떤 샤드가 어떤 노드에 살지 결정할까요? 단일 코디네이터가 그 결정을 내리는 것이 가장 간단하지만, 코디네이터가 실행 중인 노드가 다운되면 어떻게 내결함성을 보장할 수 있을까요? 그리고 코디네이터 역할이 다른 노드로 장애 조치될 수 있다면, 두 명의 서로 다른 코디네이터가 모순되는 샤드 할당을 내리는 스플릿 브레인(split brain) 상황("노드 장애 처리" 참조)을 어떻게 방지할 수 있을까요?
+- 누가 어떤 샤드가 어떤 노드에 살지 결정할까요? 단일 코디네이터가 그 결정을 내리는 것이 가장 간단하지만, 코디네이터가 실행 중인 노드가 다운되면 어떻게 내결함성을 보장할 수 있을까요? 그리고 코디네이터 역할이 다른 노드로 장애 조치될 수 있다면, 두 명의 서로 다른 코디네이터가 모순되는 샤드 할당을 내리는 스플릿 브레인(split brain) 상황을 어떻게 방지할 수 있을까요?
 - 라우팅을 수행하는 구성 요소(노드 중 하나일 수도, 라우팅 계층일 수도, 클라이언트일 수도)는 노드에 대한 샤드 할당의 변경 사항을 어떻게 알 수 있을까요?
 - 샤드가 한 노드에서 다른 노드로 이동하는 동안, 새 노드는 인수했지만 이전 노드로 전송 중인 요청이 여전히 있을 수 있는 컷오버 기간이 있습니다. 이러한 요청은 어떻게 처리할까요?
 
-많은 분산 데이터 시스템은 ZooKeeper 또는 etcd와 같은 별도의 조정 서비스를 사용하여 샤드 할당을 추적합니다(그림 7-8에 설명되어 있음). 이들은 합의 알고리즘(10장 참조)을 사용하여 내결함성과 스플릿 브레인 보호를 제공합니다. 각 노드는 ZooKeeper에 자체를 등록하며, ZooKeeper는 샤드에서 노드로의 권위 있는 매핑을 유지 관리합니다. 라우팅 계층이나 샤딩 인지 클라이언트와 같은 다른 행위자는 이 정보를 ZooKeeper에서 구독할 수 있습니다. 샤드의 소유권이 변경되거나 노드가 추가 또는 제거될 때마다 ZooKeeper는 라우팅 계층에 알림을 보내 라우팅 정보를 최신 상태로 유지할 수 있습니다.
+많은 분산 데이터 시스템은 ZooKeeper 또는 etcd와 같은 별도의 조정 서비스를 사용하여 샤드 할당을 추적합니다(그림 7-8에 설명되어 있음). 이들은 합의 알고리즘을 사용하여 내결함성과 스플릿 브레인 보호를 제공합니다. 각 노드는 ZooKeeper에 자체를 등록하며, ZooKeeper는 샤드에서 노드로의 권위 있는 매핑을 유지 관리합니다. 라우팅 계층이나 샤딩 인지 클라이언트와 같은 다른 행위자는 이 정보를 ZooKeeper에서 구독할 수 있습니다. 샤드의 소유권이 변경되거나 노드가 추가 또는 제거될 때마다 ZooKeeper는 라우팅 계층에 알림을 보내 라우팅 정보를 최신 상태로 유지할 수 있습니다.
 
 ![7-8. ZooKeeper를 사용하여 노드에 대한 샤드 할당 추적](images/ddia_0708.png)
 
 예를 들어, HBase 및 SolrCloud는 샤드 할당 관리를 위해 ZooKeeper를 사용하며, Kubernetes는 어떤 서비스 인스턴스가 어디에서 실행 중인지 추적하기 위해 etcd를 사용합니다. MongoDB는 유사한 아키텍처를 가지고 있지만 자체 구성 서버 구현 및 mongos 데몬을 라우팅 계층으로 의존합니다. Kafka, YugabyteDB, TiDB 및 ScyllaDB는 이 조정 기능을 수행하기 위해 Raft 합의 프로토콜의 기본 구현을 사용합니다.
 
-Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜을 사용하여 클러스터 상태의 변경 사항을 전파합니다. 이는 합의 프로토콜보다 훨씬 더 약한 일관성을 제공하며, 클러스터의 서로 다른 부분이 동일한 샤드에 대한 서로 다른 노드 할당을 가진 스플릿 브레인이 발생할 수 있습니다. 리더 없는 데이터베이스는 일반적으로 약한 일관성 보장만 하기 때문에("쿼럼 일관성의 한계 이해" 참조) 이를 허용할 수 있습니다.
+Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜을 사용하여 클러스터 상태의 변경 사항을 전파합니다. 이는 합의 프로토콜보다 훨씬 더 약한 일관성을 제공하며, 클러스터의 서로 다른 부분이 동일한 샤드에 대한 서로 다른 노드 할당을 가진 스플릿 브레인이 발생할 수 있습니다. 리더 없는 데이터베이스는 일반적으로 약한 일관성 보장만 하기 때문에 이를 허용할 수 있습니다.
 
 라우팅 계층을 사용하거나 임의 노드에 요청을 보내는 경우, 클라이언트는 여전히 연결할 IP 주소를 알아야 합니다. 이는 샤드와 노드 간 할당만큼 자주 변경되지 않으므로, 이 목적으로 DNS를 사용하는 것으로 충분할 수 있습니다.
 
@@ -4754,7 +3830,7 @@ Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜�
 
 지금까지 논의한 샤딩 방식은 클라이언트가 접근하려는 레코드에 대한 파티션 키를 알고 있는 것에 의존합니다. 이는 키-값 데이터 모델에서 가장 쉽게 달성할 수 있습니다. 파티션 키는 기본 키의 첫 번째 부분이거나 전체 기본 키이므로, 파티션 키를 사용하여 샤드를 결정하고 읽기 및 쓰기를 해당 키를 담당하는 노드로 라우팅할 수 있습니다.
 
-상황은 보조 인덱스("다중 열 및 보조 인덱스" 참조)가 포함될 때 더 복잡해집니다. 보조 인덱스는 일반적으로 레코드를 고유하게 식별하지 않고 특정 값의 발생을 검색하는 방법입니다. 즉, 사용자 `123`의 모든 동작 찾기, 단어 `hogwash`를 포함하는 모든 문서 찾기, 색상이 `red`인 모든 자동차 찾기 등을 의미합니다.
+상황은 보조 인덱스가 포함될 때 더 복잡해집니다. 보조 인덱스는 일반적으로 레코드를 고유하게 식별하지 않고 특정 값의 발생을 검색하는 방법입니다. 즉, 사용자 `123`의 모든 동작 찾기, 단어 `hogwash`를 포함하는 모든 문서 찾기, 색상이 `red`인 모든 자동차 찾기 등을 의미합니다.
 
 키-값 저장소는 종종 보조 인덱스를 가지고 있지 않지만, 보조 인덱스는 관계형 데이터베이스의 표준 기능이며 문서 데이터베이스에서도 일반적입니다. 이러한 유형의 인덱싱은 Solr 및 Elasticsearch와 같은 전체 텍스트 검색 엔진의 존재 이유이기도 합니다. 보조 인덱스의 문제는 샤드에 깔끔하게 매핑되지 않는다는 것입니다. 보조 인덱스가 있는 데이터베이스를 샤딩하는 방법에는 두 가지 주요 접근 방식이 있습니다. 즉, 로컬 및 글로벌입니다.
 
@@ -4762,16 +3838,16 @@ Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜�
 
 첫 번째 인덱싱 접근 방식에서 각 샤드는 자체 보조 인덱스를 독립적으로 유지하며, 해당 샤드에 포함된 레코드만 다룹니다. 다른 샤드에 어떤 데이터가 저장되는지 신경 쓰지 않습니다. 데이터베이스에 쓰기를 할 때마다(레코드를 추가, 제거 또는 업데이트) 해당 레코드가 포함된 샤드만 처리하면 됩니다. 이러한 이유로 이러한 유형의 보조 인덱스를 로컬 인덱스라고 합니다. 정보 검색 문서에서는 문서 파티션 인덱스(document-partitioned index)라고도 합니다.
 
-예를 들어, 중고차를 판매하는 웹사이트를 운영하고 있다고 상상해 보십시오. 각 매물에는 고유 ID가 있으며, 해당 ID를 파티션 키로 사용하여 샤딩합니다(그림 7-9 참조, ID 0~499는 샤드 0, ID 500~999는 샤드 1 등). 사용자가 자동차를 검색하고 색상 및 제조업체별로 필터링할 수 있도록 하려면 `color` 및 `make`에 대한 보조 인덱스가 필요합니다(문서 데이터베이스에서는 필드, 관계형 데이터베이스에서는 열). 인덱스를 선언하면 데이터베이스가 인덱싱을 자동으로 수행할 수 있습니다. 예를 들어, 빨간 자동차가 데이터베이스에 추가될 때마다 데이터베이스 샤드는 자동으로 해당 ID를 색인 항목 `color:red`의 ID 목록에 추가합니다. 4장에서 논의한 바와 같이, 이 ID 목록은 게시물 목록(postings list)이라고도 합니다.
+예를 들어, 중고차를 판매하는 웹사이트를 운영하고 있다고 상상해 보십시오. 각 매물에는 고유 ID가 있으며, 해당 ID를 파티션 키로 사용하여 샤딩합니다(ID 0~499는 샤드 0, ID 500~999는 샤드 1 등). 사용자가 자동차를 검색하고 색상 및 제조업체별로 필터링할 수 있도록 하려면 `color` 및 `make`에 대한 보조 인덱스가 필요합니다(문서 데이터베이스에서는 필드, 관계형 데이터베이스에서는 열). 인덱스를 선언하면 데이터베이스가 인덱싱을 자동으로 수행할 수 있습니다. 예를 들어, 빨간 자동차가 데이터베이스에 추가될 때마다 데이터베이스 샤드는 자동으로 해당 ID를 색인 항목 `color:red`의 ID 목록에 추가합니다. 4장에서 논의한 바와 같이, 이 ID 목록은 게시물 목록(postings list)이라고도 합니다.
 
 ![7-9. 로컬 보조 인덱스를 사용하면 각 샤드가 포함하는 레코드만 인덱스화함](images/ddia_0709.png)
 
 **[경고]**
-> 데이터베이스가 키-값 모델만 지원하는 경우, 애플리케이션 코드에서 값에서 ID로의 매핑을 생성하여 보조 인덱스를 직접 구현하려는 유혹을 느낄 수 있습니다. 이 경로를 선택한다면, 인덱스가 기본 데이터와 일관되게 유지되도록 매우 주의해야 합니다. 경쟁 조건 및 간헐적인 쓰기 실패(일부 변경 사항만 저장되고 다른 변경 사항은 저장되지 않는 경우)는 매우 쉽게 데이터를 동기화되지 않게 만들 수 있습니다("다중 객체 트랜잭션의 필요성" 참조).
+> 데이터베이스가 키-값 모델만 지원하는 경우, 애플리케이션 코드에서 값에서 ID로의 매핑을 생성하여 보조 인덱스를 직접 구현하려는 유혹을 느낄 수 있습니다. 이 경로를 선택한다면, 인덱스가 기본 데이터와 일관되게 유지되도록 매우 주의해야 합니다. 경쟁 조건 및 간헐적인 쓰기 실패(일부 변경 사항만 저장되고 다른 변경 사항은 저장되지 않는 경우)는 매우 쉽게 데이터를 동기화되지 않게 만들 수 있습니다.
 
 로컬 보조 인덱스에서 읽을 때, 찾는 레코드의 파티션 키를 이미 알고 있다면 해당 샤드에서 검색을 수행하기만 하면 됩니다. 또한 모든 결과를 필요로 하지 않고 일부 결과만 필요로 하는 경우, 아무 샤드에나 요청을 보낼 수 있습니다. 그러나 모든 결과를 필요로 하고 파티션 키를 미리 알지 못하는 경우, 일치하는 레코드가 모든 샤드에 분산되어 있을 수 있으므로 모든 샤드에 쿼리를 전송하고 받은 결과를 결합해야 합니다. 예를 들어 그림 7-9에서 빨간색 자동차는 샤드 0과 샤드 1에 모두 나타납니다.
 
-이 접근 방식은 샤딩된 데이터베이스에서 보조 인덱스에 대한 읽기 쿼리를 상당히 비용이 많이 들게 만들 수 있습니다. 샤드를 병렬로 쿼리하더라도 테일 레이턴시 증폭("응답 시간 메트릭의 사용" 참조)에 취약하며, 모든 샤드가 모든 쿼리를 처리해야 하므로 애플리케이션의 확장성도 제한됩니다(더 많은 샤드를 추가하면 더 많은 데이터를 저장할 수 있지만 쿼리 처리량은 증가하지 않습니다).
+이 접근 방식은 샤딩된 데이터베이스에서 보조 인덱스에 대한 읽기 쿼리를 상당히 비용이 많이 들게 만들 수 있습니다. 샤드를 병렬로 쿼리하더라도 테일 레이턴시 증폭에 취약하며, 모든 샤드가 모든 쿼리를 처리해야 하므로 애플리케이션의 확장성도 제한됩니다(더 많은 샤드를 추가하면 더 많은 데이터를 저장할 수 있지만 쿼리 처리량은 증가하지 않습니다).
 
 그러나 로컬 보조 인덱스는 널리 사용됩니다. 예를 들어 MongoDB, Riak, Cassandra, Elasticsearch, SolrCloud 및 VoltDB는 모두 로컬 보조 인덱스를 사용합니다.
 
@@ -4785,13 +3861,13 @@ Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜�
 
 이 유형의 인덱스는 용어 파티션(term-partitioned)이라고도 합니다. "전체 텍스트 검색"에서 본 바와 같이 전체 텍스트 검색에서 용어는 검색할 수 있는 텍스트 내의 키워드입니다. 여기서는 보조 인덱스에서 검색할 수 있는 모든 값을 의미하도록 일반화합니다.
 
-글로벌 인덱스는 용어를 파티션 키로 사용하므로, 특정 용어 또는 값을 찾으려면 쿼리해야 할 샤드를 결정할 수 있습니다. 다시 말해, 샤드에는 연속된 용어 범위(그림 7-10 참조)가 포함될 수 있으며, 또는 용어를 해시하여 샤드에 할당할 수 있습니다.
+글로벌 인덱스는 용어를 파티션 키로 사용하므로, 특정 용어 또는 값을 찾으려면 쿼리해야 할 샤드를 결정할 수 있습니다. 다시 말해, 샤드에는 연속된 용어 범위가 포함될 수 있으며, 또는 용어를 해시하여 샤드에 할당할 수 있습니다.
 
 글로벌 인덱스의 장점은 단일 조건(예: `color = red`)이 있는 쿼리가 게시물 목록을 가져오기 위해 단일 샤드에서만 읽으면 된다는 것입니다. 그러나 ID뿐만 아니라 레코드를 가져오려면 해당 ID를 담당하는 모든 샤드에서 읽어야 합니다.
 
 다수의 검색 조건 또는 용어(예: 특정 색상과 제조업체의 자동차를 검색하거나 동일한 텍스트에 여러 단어가 포함된 문서를 검색하는 경우)가 있는 경우 해당 용어는 서로 다른 샤드에 할당될 가능성이 높습니다. 두 조건의 논리적 AND를 계산하려면 시스템은 두 게시물 목록에 모두 나타나는 모든 ID를 찾아야 합니다. 게시물 목록이 짧다면 문제가 되지 않지만, 길다면 네트워크를 통해 전송하여 교집합을 계산하는 데 시간이 많이 걸릴 수 있습니다.
 
-글로벌 보조 인덱스의 또 다른 과제는 쓰기가 로컬 인덱스보다 더 복잡하다는 것입니다. 단일 레코드에 대한 쓰기가 인덱스의 여러 샤드에 영향을 미칠 수 있기 때문입니다(문서의 모든 용어가 서로 다른 샤드에 있을 수 있음). 이로 인해 보조 인덱스를 기본 데이터와 동기화된 상태로 유지하기가 더 어려워집니다. 한 가지 옵션은 기본 레코드와 그 보조 인덱스를 저장하는 샤드를 원자적으로 업데이트하기 위해 분산 트랜잭션을 사용하는 것입니다(8장 참조).
+글로벌 보조 인덱스의 또 다른 과제는 쓰기가 로컬 인덱스보다 더 복잡하다는 것입니다. 단일 레코드에 대한 쓰기가 인덱스의 여러 샤드에 영향을 미칠 수 있기 때문입니다(문서의 모든 용어가 서로 다른 샤드에 있을 수 있음). 이로 인해 보조 인덱스를 기본 데이터와 동기화된 상태로 유지하기가 더 어려워집니다. 한 가지 옵션은 기본 레코드와 그 보조 인덱스를 저장하는 샤드를 원자적으로 업데이트하기 위해 분산 트랜잭션을 사용하는 것입니다.
 
 글로벌 보조 인덱스는 CockroachDB, TiDB 및 YugabyteDB에서 사용되며, DynamoDB는 로컬 및 글로벌 보조 인덱스를 모두 지원합니다. DynamoDB의 경우 쓰기가 글로벌 인덱스에 비동기식으로 반영되므로 글로벌 인덱스에서 읽기는 오래된 값일 수 있습니다(이는 "복제 지연의 문제"에서 논의한 상황과 유사합니다). 그럼에도 불구하고 글로벌 인덱스는 읽기 처리량이 쓰기 처리량보다 높고 게시물 목록이 너무 길지 않은 경우 유용합니다.
 
@@ -4831,74 +3907,6 @@ Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜�
 
 설계에 따라 모든 셀드는 대부분 독립적으로 작동합니다. 이것이 셀링된 데이터베이스가 여러 머신으로 확장될 수 있는 이유입니다. 그러나 여러 셀드에 쓰기가 필요한 작업은 문제가 될 수 있습니다. 예를 들어, 한 셀드에 대한 쓰기는 성공했지만 다른 셀드에 대한 쓰기는 실패하면 어떻게 됩니까? 이 질문에 대해서는 다음 장에서 다루겠습니다.
 
-#### 참조
-
-[1 ] Claire Giordano.“Understanding Partitioning and Sharding in Postgres and Citus.” citusdata.com, August 2023. Archived at perma.cc/8BTK-8959
-
-[2 ] Brandur Leach.“Partitioning in Postgres, 2022 Edition.” brandur.org, October 2022. Archived at perma.cc/Z5LE-6AKX
-
-[3 ] Raph Koster.“Database ‘Sharding’ Came from UO?” raphkoster.com, January 2009. Archived at perma.cc/4N9U-5KYF
-
-[4 ] Garrett Fidalgo.“Herding Elephants: Lessons Learned from Sharding Postgres at Notion.” notion.com, October 2021. Archived at perma.cc/5J5V-W2VX
-
-[5 ] Ulrich Drepper.“What Every Programmer Should Know About Memory.” akkadia.org, November 2007. Archived at perma.cc/NU6Q-DRXZ
-
-[6 ] Jingyu Zhou, Meng Xu, Alexander Shraer, Bala Namasivayam, Alex Miller, Evan Tschannen, Steve Atherton, Andrew J. Beamon, Rusty Sears, John Leach, Dave Rosenthal, Xin Dong, Will Wilson, Ben Collins, David Scherer, Alec Grieser, Young Liu, Alvin Moore, Bhaskar Muppana, Xiaoge Su, and Vishesh Yadav.“FoundationDB: A Distributed Unbundled Transactional Key Value Store.” At ACM International Conference on Management of Data (SIGMOD), June 2021. doi:10.1145/3448016.3457559
-
-[7 ] Marco Slot.“Citus 12: Schema-Based Sharding for PostgreSQL.” citusdata.com, July 2023. Archived at perma.cc/R874-EC9W
-
-[8 ] Robisson Oliveira.“Reducing the Scope of Impact with Cell-Based Architecture.” AWS Well-Architected White Paper, Amazon Web Services, September 2023. Archived at perma.cc/4KWW-47NR
-
-[9 ] Gwen Shapira.“Things DBs Don’t Do—But Should.” thenile.dev, February 2023. Archived at perma.cc/C3J4-JSFW
-
-[10 ] Malte Schwarzkopf, Eddie Kohler, M. Frans Kaashoek, and Robert Morris.“Position: GDPR Compliance by Construction.” At Towards Polystores That Manage Multiple Databases, Privacy, Security and/or Policy Issues for Heterogenous Data (Poly), August 2019. doi:10.1007/978-3-030-33752-0_3
-
-[11 ] Gwen Shapira.“Introducing pg_karnak: Transactional Schema Migration Across Tenant Databases.” thenile.dev, November 2024. Archived at perma.cc/R5RD-8HR9
-
-[12 ] Arka Ganguli, Guido Iaquinti, Maggie Zhou, and Rafael Chacón.“Scaling Datastores at Slack with Vitess.” slack.engineering, December 2020. Archived at perma.cc/UW8F-ALJK
-
-[13 ] Ikai Lan.“App Engine Datastore Tip: Monotonically Increasing Values Are Bad.” ikaisays.com, January 2011. Archived at perma.cc/BPX8-RPJB
-
-[14 ] Enis Soztutar.“Apache HBase Region Splitting and Merging.” cloudera.com, February 2013. Archived at perma.cc/S9HS-2X2C
-
-[15 ] Eric Evans.“Rethinking Topology in Cassandra.” At Cassandra Summit, June 2013. Archived at perma.cc/2DKM-F438
-
-[16 ] Martin Kleppmann.“Java’s hashCode Is Not Safe for Distributed Systems.” martin.kleppmann.com, June 2012. Archived at perma.cc/LK5U-VZSN
-
-[17 ] Mostafa Elhemali, Niall Gallagher, Nicholas Gordon, Joseph Idziorek, Richard Krog, Colin Lazier, Erben Mo, Akhilesh Mritunjai, Somu Perianayagam, Tim Rath, Swami Sivasubramanian, James Christopher Sorenson III, Sroaj Sosothikul, Doug Terry, and Akshat Vig.“Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service.” At USENIX Annual Technical Conference (ATC), July 2022.
-
-[18 ] David Karger, Eric Lehman, Tom Leighton, Rina Panigrahy, Matthew Levine, and Daniel Lewin.“Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web.” At 29th Annual ACM Symposium on Theory of Computing (STOC), May 1997. doi:10.1145/258533.258660
-
-[19 ] Damian Gryski.“Consistent Hashing: Algorithmic Tradeoffs.” dgryski.medium.com, April 2018. Archived at perma.cc/B2WF-TYQ8
-
-[20 ] David G. Thaler and Chinya V. Ravishankar.“Using Name-Based Mappings to Increase Hit Rates.” IEEE/ACM Transactions on Networking, volume 6, issue 1, pages 1–14, February 1998. doi:10.1109/90.663936
-
-[21 ] John Lamping and Eric Veach.“A Fast, Minimal Memory, Consistent Hash Algorithm.” arXiv:1406.2294, June 2014.
-
-[22 ] Samuel Axon.“3% of Twitter’s Servers Dedicated to Justin Bieber.” mashable.com, September 2010. Archived at perma.cc/F35N-CGVX
-
-[23 ] Gerald Guo and Thawan Kooburat.“Scaling Services with Shard Manager.” engineering.fb.com, August 2020. Archived at perma.cc/EFS3-XQYT
-
-[24 ] Sangmin Lee, Zhenhua Guo, Omer Sunercan, Jun Ying, Thawan Kooburat, Suryadeep Biswal, Jun Chen, Kun Huang, Yatpang Cheung, Yiding Zhou, Kaushik Veeraraghavan, Biren Damani, Pol Mauri Ruiz, Vikas Mehta, and Chunqiang Tang.“Shard Manager: A Generic Shard Management Framework for Geo-Distributed Applications.” At 28th ACM SIGOPS Symposium on Operating Systems Principles (SOSP), October 2021. doi:10.1145/3477132.3483546
-
-[25 ] Scott Lystig Fritchie.“A Critique of Resizable Hash Tables: Riak Core & Random Slicing.” infoq.com, August 2018. Archived at perma.cc/RPX7-7BLN
-
-[26 ] Andy Warfield.“Building and Operating a Pretty Big Storage System Called S3.” allthingsdistributed.com, July 2023. Archived at perma.cc/6S7P-GLM4
-
-[27 ] Rich Houlihan.“DynamoDB Adaptive Capacity: Smooth Performance for Chaotic Workloads (DAT327).” At AWS re:Invent, November 2017.
-
-[28 ] Kostja Osipov.“ScyllaDB’s Safe Topology and Schema Changes on Raft.” scylladb.com, June 2024. Archived at perma.cc/4S82-M277
-
-[29 ] Christopher D. Manning, Prabhakar Raghavan, and Hinrich Schütze. Introduction to Information Retrieval. Cambridge University Press, 2008. ISBN: 9780521865715. Available online at nlp.stanford.edu/IR-book.
-
-[30 ] Michael Busch, Krishna Gade, Brian Larson, Patrick Lok, Samuel Luckenbill, and Jimmy Lin.“Earlybird: Real-Time Search at Twitter.” At 28th IEEE International Conference on Data Engineering (ICDE), April 2012. doi:10.1109/ICDE.2012.149
-
-[31 ] Nadav Har’El.“Indexing in Cassandra 3.” github.com, April 2017. Archived at perma.cc/3ENV-8T9P
-
-[32 ] Zachary Tong.“Customizing Your Document Routing.” elastic.co, June 2013. Archived at perma.cc/97VM-MREN
-
-[33 ] Andrew Pavlo.“H-Store Documentation: Frequently Asked Questions.” hstore.cs.brown.edu, October 2013. Archived at perma.cc/X3ZA-DW6Z
-
 <!-- Source: ch08.html -->
 
 ## 8장. 트랜잭션
@@ -4920,7 +3928,7 @@ Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜�
 
 트랜잭션에 익숙하다면 당연하게 여길 수 있지만, 우리는 이를 당연시해서는 안 됩니다. 트랜잭션은 자연의 법칙이 아니라 목적을 가지고 만들어졌습니다. 즉, 데이터베이스에 접근하는 애플리케이션의 프로그래밍 모델을 단순화하는 것입니다. 트랜잭션을 사용하면 애플리케이션은 특정 오류 시나리오와 경쟁 문제를 무시할 수 있습니다. 데이터베이스가 이를 대신 처리하기 때문입니다(이를 안전 보장이라고 부릅니다).
 
-모든 애플리케이션에 트랜잭션이 필요한 것은 아니며, 때로는 트랜잭션 보장을 약화시키거나 완전히 버리는 것이 유리할 수 있습니다(예: 더 나은 성능이나 더 높은 가용성을 달성하기 위해). 일부 안전 속성은 트랜잭션 없이도 달성할 수 있습니다. 반면 트랜잭션은 많은 문제를 예방할 수 있습니다. 예를 들어, 영국 우체국 호라이즌 스캔들("신뢰성은 얼마나 중요한가?" 참조)의 기술적 원인은 기반 회계 시스템에 ACID 트랜잭션이 부족했기 때문일 것입니다.
+모든 애플리케이션에 트랜잭션이 필요한 것은 아니며, 때로는 트랜잭션 보장을 약화시키거나 완전히 버리는 것이 유리할 수 있습니다(예: 더 나은 성능이나 더 높은 가용성을 달성하기 위해). 일부 안전 속성은 트랜잭션 없이도 달성할 수 있습니다. 반면 트랜잭션은 많은 문제를 예방할 수 있습니다. 예를 들어, 영국 우체국 호라이즌 스캔들의 기술적 원인은 기반 회계 시스템에 ACID 트랜잭션이 부족했기 때문일 것입니다.
 
 트랜잭션이 필요한지 어떻게 알 수 있을까요? 이 질문에 답하려면 먼저 트랜잭션이 제공할 수 있는 정확한 안전 보장과それと 연관된 비용을 이해해야 합니다. 트랜잭션은 겉보기에는 간단해 보이지만, 많은 미묘하지만 중요한 세부 사항이 작동합니다.
 
@@ -4930,7 +3938,7 @@ Riak은 다른 접근 방식을 취합니다. 노드 간의 고십 프로토콜�
 
 오늘날 거의 모든 관계형 데이터베이스와 일부 비관계형 데이터베이스는 트랜잭션을 지원합니다. 대부분은 1975년 IBM System R(첫 번째 SQL 데이터베이스)에서 도입된 스타일을 따릅니다. 일부 구현 세부 사항은 변경되었지만, 일반적인 아이디어는 거의 50년 동안 거의 변함없이 유지되었습니다: MySQL, PostgreSQL, Oracle, SQL Server 등의 트랜잭션 지원은 System R과 놀랍도록 유사합니다.
 
-2000년대 후반, 비관계형(NoSQL) 데이터베이스가 인기를 얻기 시작했습니다. 이들은 관계형 현상(3장 참조)을 개선하고 기본적으로 복제 및 샤딩(6장과 7장에서 논의)을 제공하는 것을 목표로 했습니다. 트랜잭션은 이 운동의 주요 희생자 중 하나였습니다. 이 세대의 많은 데이터베이스는 트랜잭션을 완전히 버리거나, 이전에 이해되었던 것보다 훨씬 더 약한 보장 집합을 설명하기 위해 그 단어를 재정의했습니다.
+2000년대 후반, 비관계형(NoSQL) 데이터베이스가 인기를 얻기 시작했습니다. 이들은 관계형 현상을 개선하고 기본적으로 복제 및 샤딩(6장과 7장에서 논의)을 제공하는 것을 목표로 했습니다. 트랜잭션은 이 운동의 주요 희생자 중 하나였습니다. 이 세대의 많은 데이터베이스는 트랜잭션을 완전히 버리거나, 이전에 이해되었던 것보다 훨씬 더 약한 보장 집합을 설명하기 위해 그 단어를 재정의했습니다.
 
 NoSQL 분산 데이터베이스에 대한 과대 광고는 트랜잭션이 근본적으로 확장성이 없으며, 모든 대규모 시스템은 좋은 성능과 높은 가용성을 유지하기 위해 트랜잭션을 버려야 한다는 대중적인 신념으로 이어졌습니다. 그러나 최근에는 그 신념이 틀렸음이 밝혀졌습니다. 소위 "NewSQL" 데이터베이스(CockroachDB, TiDB, Spanner, FoundationDB, YugabyteDB)는 트랜잭션 시스템이 대규모 데이터 볼륨과 높은 처리량으로 확장될 수 있음을 보여주었습니다. 이 시스템들은 10장에서 탐구할 합의 프로토콜과 함께 샤딩을 결합하여 대규모에서 강력한 ACID 보장을 제공합니다.
 
@@ -4951,7 +3959,7 @@ NoSQL 분산 데이터베이스에 대한 과대 광고는 트랜잭션이 근�
 
 일반적으로 원자적(atomic)이라고 불리는 것은 더 작은 부분으로 나눌 수 없는 것을 의미합니다. 이 단어는 컴퓨팅의 여러 분야에서 유사하지만 미묘하게 다른 의미를 가집니다. 예를 들어, 다중 스레드 프로그래밍에서 한 스레드가 원자적 연산을 실행하면, 다른 스레드가 연산의 중간 결과를 볼 수 있는 방법이 없다는 의미입니다. 시스템은 연산 전 상태 또는 연산 후 상태일 뿐, 그 중간 상태는 아닙니다.
 
-대조적으로, ACID 맥락에서 원자성은 동시성에 관한 것이 아닙니다. 여러 프로세스가 동시에 동일한 데이터에 접근하는 경우에 대해서는 설명하지 않으며, 이는 I(격리성, "격리성" 참조)에서 다룹니다.
+대조적으로, ACID 맥락에서 원자성은 동시성에 관한 것이 아닙니다. 여러 프로세스가 동시에 동일한 데이터에 접근하는 경우에 대해서는 설명하지 않으며, 이는 I(격리성)에서 다룹니다.
 
 오히려 ACID 원자성은 클라이언트가 여러 쓰기를 수행하려고 하지만 일부 쓰기만 처리된 후에 오류(예: 프로세스 크래시, 네트워크 연결 중단, 디스크 가득 참, 무결성 제약 조건 위반)가 발생할 때 무슨 일이 일어나는지 설명합니다. 쓰기가 원자적 트랜잭션으로 그룹화되고, 오류로 인해 트랜잭션을 완료(커밋)할 수 없는 경우, 트랜잭션은 중단되고 데이터베이스는 해당 트랜잭션에서 지금까지 수행한 모든 쓰기를 폐기하거나 취소해야 합니다.
 
@@ -4963,10 +3971,10 @@ NoSQL 분산 데이터베이스에 대한 과대 광고는 트랜잭션이 근�
 
 일관성(consistency)이라는 단어는 terribly 과도하게 사용됩니다:
 
-- 6장에서는 복제 일관성과 비동기식 복제 시스템에서 발생하는 궁극적 일관성 문제에 대해 논의했습니다("복제 지연의 문제" 참조).
-- 일관된 스냅샷(예: 백업용)은 특정 시점에 존재했던 전체 데이터베이스의 스냅샷입니다. 보다 정확하게, 일관된 스냅샷은 happens-before 관계("happens-before 관계와 동시성" 참조)와 일관됩니다. 즉, 스냅샷이 특정 시간에 작성된 값을 포함한다면, 그 스냅샷은 그 값보다 먼저 발생한 모든 쓰기 또한 반영합니다.
-- 일관성 해싱은 일부 시스템이 재균형을 위해 사용하는 샤딩 방식입니다("일관성 해싱" 참조).
-- CAP 정리(10장에서 논의)에서 일관성이라는 단어는 선형화 가능성("선형화 가능성" 참조)을 의미하는 데 사용됩니다.
+- 6장에서는 복제 일관성과 비동기식 복제 시스템에서 발생하는 궁극적 일관성 문제에 대해 논의했습니다.
+- 일관된 스냅샷(예: 백업용)은 특정 시점에 존재했던 전체 데이터베이스의 스냅샷입니다. 보다 정확하게, 일관된 스냅샷은 happens-before 관계와 일관됩니다. 즉, 스냅샷이 특정 시간에 작성된 값을 포함한다면, 그 스냅샷은 그 값보다 먼저 발생한 모든 쓰기 또한 반영합니다.
+- 일관성 해싱은 일부 시스템이 재균형을 위해 사용하는 샤딩 방식입니다.
+- CAP 정리에서 일관성이라는 단어는 선형화 가능성을 의미하는 데 사용됩니다.
 - ACID 맥락에서 일관성은 데이터베이스가 "좋은 상태"에 있다는 애플리케이션별 개념을 의미합니다.
 
 같은 단어가 최소 다섯 가지 의미를 가진다는 것은 불행한 일입니다.
@@ -4993,7 +4001,7 @@ ACID 의미에서의 격리성은 동시에 실행되는 트랜잭션이 서로 
 
 데이터베이스 시스템의 목적은 데이터가 손실될 염려 없이 안전하게 저장할 수 있는 장소를 제공하는 것입니다. 내구성은 트랜잭션이 성공적으로 커밋된 후 해당 트랜잭션이 쓴 데이터가 하드웨어 오류나 데이터베이스 크래시에도 잊혀지지 않는다는 약속입니다.
 
-단일 노드 데이터베이스에서 내구성은 일반적으로 데이터가 하드 드라이브나 SSD와 같은 비휘발성 스토리지에 기록되었음을 의미합니다. 일반 파일 쓰기는 일반적으로 디스크로 전송되기 전에 메모리에 버퍼링되므로 갑작스러운 전원 장애 시 손실될 수 있습니다. 따라서 많은 데이터베이스는 데이터가 실제로 디스크에 기록되었는지 확인하기 위해 `fsync` 시스템 호출을 사용합니다. 데이터베이스는 일반적으로 WAL(Write-Ahead Log) 또는 유사한 기능("B-트리를 신뢰할 수 있게 만들기" 참조)을 가지고 있어, 쓰기 도중에 크래시가 발생해도 복구할 수 있습니다. MySQL, MongoDB, PostgreSQL과 같은 많은 데이터베이스는 체크섬으로 데이터를 저장하여 크래시 후 손상되거나 불완전한 로그 항목을 감지하고 데이터베이스를 일관된 스냅샷으로 복원하는 데 도움을 줍니다.
+단일 노드 데이터베이스에서 내구성은 일반적으로 데이터가 하드 드라이브나 SSD와 같은 비휘발성 스토리지에 기록되었음을 의미합니다. 일반 파일 쓰기는 일반적으로 디스크로 전송되기 전에 메모리에 버퍼링되므로 갑작스러운 전원 장애 시 손실될 수 있습니다. 따라서 많은 데이터베이스는 데이터가 실제로 디스크에 기록되었는지 확인하기 위해 `fsync` 시스템 호출을 사용합니다. 데이터베이스는 일반적으로 WAL(Write-Ahead Log) 또는 유사한 기능을 가지고 있어, 쓰기 도중에 크래시가 발생해도 복구할 수 있습니다. MySQL, MongoDB, PostgreSQL과 같은 많은 데이터베이스는 체크섬으로 데이터를 저장하여 크래시 후 손상되거나 불완전한 로그 항목을 감지하고 데이터베이스를 일관된 스냅샷으로 복원하는 데 도움을 줍니다.
 
 복제된 데이터베이스에서 내구성은 데이터가 특정 수의 노드에 성공적으로 복사되었음을 의미할 수 있습니다. 내구성 보장을 제공하려면 데이터베이스는 이 쓰기 또는 복제가 완료될 때까지 기다린 후 트랜잭션을 성공적으로 커밋했다고 보고해야 합니다. 그러나 "신뢰성과 내결함성"에서 논의된 바와 같이, 완벽한 내구성은 존재하지 않습니다. 모든 하드 디스크와 모든 백업이 동시에 파괴된다면 데이터베이스는 여러분을 구할 방법이 없습니다.
 
@@ -5004,8 +4012,8 @@ ACID 의미에서의 격리성은 동시에 실행되는 트랜잭션이 서로 
 진실은, 어떤 것도 완벽하지 않습니다:
 
 - 디스크에 쓰고 머신이 죽어도 데이터는 손실되지 않지만 접근할 수 없습니다. 머신을 수리하거나 디스크를 다른 머신으로 이전할 때까지 데이터에 접근할 수 없습니다. 복제 시스템은 계속 사용할 수 있습니다.
-- 상관된 오류(예: 정전 또는 특정 입력에서 모든 노드를 크래시하는 버그)는 모든 복제본을 동시에 무너뜨릴 수 있으며("신뢰성과 내결함성" 참조), 메모리에 있는 데이터만 손실될 수 있습니다. 따라서 디스크에 쓰는 것은 복제된 데이터베이스에서도 여전히 관련이 있습니다.
-- 비동기식으로 복제된 시스템에서는 리더가 사용 불가능해지면 최근 쓰기가 손실될 수 있습니다("노드 장애 처리" 참조).
+- 상관된 오류(예: 정전 또는 특정 입력에서 모든 노드를 크래시하는 버그)는 모든 복제본을 동시에 무너뜨릴 수 있으며, 메모리에 있는 데이터만 손실될 수 있습니다. 따라서 디스크에 쓰는 것은 복제된 데이터베이스에서도 여전히 관련이 있습니다.
+- 비동기식으로 복제된 시스템에서는 리더가 사용 불가능해지면 최근 쓰기가 손실될 수 있습니다.
 - 전원이 갑자기 끊기면 SSD는 제공해야 하는 보장을 위반하는 경우가 때때로 있으며, 심지어 `fsync`도 올바르게 작동하지 않을 수 있습니다. 디스크 펌웨어도 다른 소프트웨어와 마찬가지로 버그를 가질 수 있습니다. 예를 들어, 특정 시간(32,768시간, 4년 미만) 작동 후 드라이브가 실패하게 만드는 버그가 있습니다. 그리고 `fsync`는 사용하기 어렵습니다. PostgreSQL조차 20년 넘게 잘못 사용해 왔습니다.
 - 스토리지 엔진과 파일 시스템 구현 간의 미묘한 상호 작용은 추적하기 어려운 버그를 초래하여 크래시 후 디스크 파일이 손상될 수 있습니다. 한 복제본의 파일 시스템 오류는 다른 복제본으로 전파될 수도 있습니다.
 - 데이터는 디스크에 서서히 손상될 수 있으며, 이 사실이 감지되지 않을 수 있습니다. 데이터가しばらく 손상된 상태라면, 복제본과 최근 백업도 손상될 수 있습니다. 이 경우 과거 백업에서 데이터를 복원해야 할 수 있습니다.
@@ -5054,14 +4062,14 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 - 데이터베이스가 디스크에 이전 값을 덮어쓰는 도중에 전원 장애가 발생하면 이전 값과 새 값이 합쳐진 상태가 될까요?
 - 다른 클라이언트가 쓰기 진행 중인 동안 해당 문서를 읽으면 부분적으로 업데이트된 값을 볼까요?
 
-이런 결과 중 어느 것이든 매우 혼란스러울 것이므로, 스토리지 엔진은 거의 보편적으로 단일 객체(예: 키-값 쌍)의 단일 노드 수준에서 원자성과 격리성을 제공하는 것을 목표로 합니다. 원자성은 크래시 복구를 위한 로그("B-트리를 신뢰할 수 있게 만들기" 참조)를 사용하여 구현할 수 있으며, 격리성은 잠금(한 번에 하나의 스레드만 객체에 접근할 수 있도록 허용)을 사용하여 구현할 수 있습니다.
+이런 결과 중 어느 것이든 매우 혼란스러울 것이므로, 스토리지 엔진은 거의 보편적으로 단일 객체(예: 키-값 쌍)의 단일 노드 수준에서 원자성과 격리성을 제공하는 것을 목표로 합니다. 원자성은 크래시 복구를 위한 로그를 사용하여 구현할 수 있으며, 격리성은 잠금(한 번에 하나의 스레드만 객체에 접근할 수 있도록 허용)을 사용하여 구현할 수 있습니다.
 
-일부 데이터베이스는 증가 연산과 같은 더 복잡한 원자적 연산을 제공하여 읽기-수정-쓰기 사이클(그림 8-1 참조)을 구현할 필요를 없애줍니다. 비슷하게 인기 있는 것은 조건부 쓰기 연산으로, 값이 다른 사람에 의해 동시에 변경되지 않은 경우에만 쓰기가 발생하도록 합니다("비교-설정(compare-and-set) 연산" 참조). 이는 공유 메모리 동시성의 비교-설정(compare-and-swap, CAS) 연산과 유사합니다.
+일부 데이터베이스는 증가 연산과 같은 더 복잡한 원자적 연산을 제공하여 읽기-수정-쓰기 사이클을 구현할 필요를 없애줍니다. 비슷하게 인기 있는 것은 조건부 쓰기 연산으로, 값이 다른 사람에 의해 동시에 변경되지 않은 경우에만 쓰기가 발생하도록 합니다. 이는 공유 메모리 동시성의 비교-설정(compare-and-swap, CAS) 연산과 유사합니다.
 
 **[참고]**
 > 엄격하게 말하면, 원자적 증가(atomic increment)라는 용어는 다중 스레드 프로그래밍의 의미에서 원자적이라는 단어를 사용합니다. ACID 맥락에서는 격리적(isolated) 또는 직렬izable(serializable) 증가라고 불러야 하지만, 이것이 일반적인 용어는 아닙니다.
 
-이러한 단일 객체 연산은 여러 클라이언트가 동시에 동일한 객체에 쓰려고 할 때 손실된 업데이트(lost updates)를 방지할 수 있으므로 유용합니다("손실된 업데이트 방지" 참조). 그러나 이는 일반적인 의미의 트랜잭션은 아닙니다. 예를 들어, Aerospike의 "강력한 일관성" 모드와 Cassandra 및 ScyllaDB의 "경량 트랜잭션" 기능은 단일 객체에 대한 선형화 가능(선형화 가능성 참조) 읽기 및 조건부 쓰기를 제공하지만, 여러 객체에 걸친 보장은 제공하지 않습니다.
+이러한 단일 객체 연산은 여러 클라이언트가 동시에 동일한 객체에 쓰려고 할 때 손실된 업데이트(lost updates)를 방지할 수 있으므로 유용합니다. 그러나 이는 일반적인 의미의 트랜잭션은 아닙니다. 예를 들어, Aerospike의 "강력한 일관성" 모드와 Cassandra 및 ScyllaDB의 "경량 트랜잭션" 기능은 단일 객체에 대한 선형화 가능 읽기 및 조건부 쓰기를 제공하지만, 여러 객체에 걸친 보장은 제공하지 않습니다.
 
 ##### 다중 객체 트랜잭션의 필요성
 
@@ -5070,8 +4078,8 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 일부 사용 사례에서는 단일 객체 삽입, 업데이트 및 삭제만으로 충분합니다. 그러나 많은 다른 경우에는 여러 객체에 대한 쓰기를 조율해야 합니다:
 
 - 관계형 데이터 모델에서 한 테이블의 행은 종종 다른 테이블의 행에 대한 외부 키 참조를 가집니다. 마찬가지로, 그래프 유사 데이터 모델에서 정점은 다른 정점에 대한 에지를 가집니다. 다중 객체 트랜잭션을 사용하면 이러한 참조가 유효하게 유지되도록 할 수 있습니다. 서로 참조하는 여러 레코드를 삽입할 때 외부 키가 정확하고 최신 상태여야 하며, 그렇지 않으면 데이터가 의미 없게 됩니다.
-- 문서 데이터 모델에서 업데이트해야 하는 필드는 종종 동일한 문서 내에 있으며, 이는 단일 객체로 취급되므로 단일 문서를 업데이트할 때 다중 객체 트랜잭션이 필요하지 않습니다. 그러나 조인 기능이 부족한 문서 데이터베이스는 비정규화를 장려합니다("어떤 모델을 사용할 것인가" 참조). 비정규화된 정보가 업데이트되어야 하는 경우(예: 그림 8-2의 예) 여러 문서를 한 번에 업데이트해야 합니다. 이러한 상황에서 트랜잭션은 비정규화된 데이터가 동기화되지 않도록 방지하는 데 매우 유용합니다.
-- 보조 인덱스가 있는 데이터베이스(거의 모든 순수 키-값 저장소 제외)의 경우, 인덱스도 값이 변경될 때마다 업데이트되어야 합니다. 이러한 인덱스는 트랜잭션 관점에서 다른 데이터베이스 객체입니다. 예를 들어, 트랜잭션 격리가 없으면 두 번째 인덱스에 대한 업데이트가 아직 이루어지지 않았기 때문에 레코드가 한 인덱스에는 나타나지만 다른 인덱스에는 나타나지 않을 수 있습니다("샤딩과 보조 인덱스" 참조).
+- 문서 데이터 모델에서 업데이트해야 하는 필드는 종종 동일한 문서 내에 있으며, 이는 단일 객체로 취급되므로 단일 문서를 업데이트할 때 다중 객체 트랜잭션이 필요하지 않습니다. 그러나 조인 기능이 부족한 문서 데이터베이스는 비정규화를 장려합니다. 비정규화된 정보가 업데이트되어야 하는 경우(예: 그림 8-2의 예) 여러 문서를 한 번에 업데이트해야 합니다. 이러한 상황에서 트랜잭션은 비정규화된 데이터가 동기화되지 않도록 방지하는 데 매우 유용합니다.
+- 보조 인덱스가 있는 데이터베이스(거의 모든 순수 키-값 저장소 제외)의 경우, 인덱스도 값이 변경될 때마다 업데이트되어야 합니다. 이러한 인덱스는 트랜잭션 관점에서 다른 데이터베이스 객체입니다. 예를 들어, 트랜잭션 격리가 없으면 두 번째 인덱스에 대한 업데이트가 아직 이루어지지 않았기 때문에 레코드가 한 인덱스에는 나타나지만 다른 인덱스에는 나타나지 않을 수 있습니다.
 
 이러한 애플리케이션은 트랜잭션 없이도 구현할 수 있습니다. 그러나 원자성 없이는 오류 처리가 훨씬 더 복잡해지고, 격리성 부족은 동시성 문제를 초래할 수 있습니다. 우리는 이러한 문제를 "약한 격리 수준"에서 논의하고, 대안적인 접근 방식은 13장에서 탐구할 것입니다.
 
@@ -5079,16 +4087,16 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 
 트랜잭션의 핵심 기능은 오류가 발생했을 때 중지되고 안전하게 재시도될 수 있다는 것입니다. ACID 데이터베이스는 이러한 철학을 기반으로 합니다. 데이터베이스가 원자성, 격리성 또는 내구성 보장을 위반할 위험이 있다면, 반쯤 완료된 상태를 허용하기보다는 트랜잭션 전체를 완전히 중단하는 것을 선택합니다.
 
-모든 시스템이 이러한 철학을 따르는 것은 아닙니다. 특히 리더 없는 복제를 사용하는 데이터 저장소("리더 없는 복제" 참조)는 보다 "최선의 노력" 기반으로 작동하며, 요약하면 "데이터베이스는 할 수 있는 만큼만 수행하고, 오류가 발생하면 이미 수행한 작업을 취소하지 않습니다"입니다. 따라서 오류 복구는 애플리케이션의 책임입니다.
+모든 시스템이 이러한 철학을 따르는 것은 아닙니다. 특히 리더 없는 복제를 사용하는 데이터 저장소는 보다 "최선의 노력" 기반으로 작동하며, 요약하면 "데이터베이스는 할 수 있는 만큼만 수행하고, 오류가 발생하면 이미 수행한 작업을 취소하지 않습니다"입니다. 따라서 오류 복구는 애플리케이션의 책임입니다.
 
 오류는 필연적으로 발생하지만, 많은 소프트웨어 개발자는 오류 처리 세부 사항보다는 행복한 경로에만 집중하는 것을 선호합니다. 예를 들어, Rails ActiveRecord 및 Django와 같은 인기 있는 객체-관계 매핑(ORM) 프레임워크는 중단된 트랜잭션을 재시도하지 않습니다. 대신 오류가 스택 위로 예외로 버블링되어 사용자 입력이 버려지고 사용자에게 오류 메시지가 표시됩니다. 이는 아쉽습니다. 트랜잭션 롤백의 핵심 목적은 안전한 재시도를 가능하게 하기 때문입니다.
 
 중단된 트랜잭션을 재시도하는 것은 단순하고 효과적인 오류 처리 메커니즘이지만, 완벽하지는 않습니다:
 
 - 트랜잭션이 실제로 성공했지만 서버가 클라이언트에게 성공 커밋을 확인하려 할 때 네트워크가 중단되어 클라이언트 관점에서 타임아웃이 발생한 경우, 트랜잭션을 재시도하면 애플리케이션 수준 중복 제거 메커니즘이 없는 한 트랜잭션이 두 번 수행됩니다.
-- 오류가 과부하 또는 동시 트랜잭션 간의 경합으로 인한 경우, 트랜잭션을 재시도하면 문제가 해결되지 않고 악화됩니다. 이러한 피드백 사이클을 피하려면 재시도 횟수를 제한하고, 지수 백오프를 사용하며, 과부하 관련 오류를 다른 오류와 다르게 처리할 수 있습니다("과부하 상태에서 회복되지 않는 시스템" 참조).
+- 오류가 과부하 또는 동시 트랜잭션 간의 경합으로 인한 경우, 트랜잭션을 재시도하면 문제가 해결되지 않고 악화됩니다. 이러한 피드백 사이클을 피하려면 재시도 횟수를 제한하고, 지수 백오프를 사용하며, 과부하 관련 오류를 다른 오류와 다르게 처리할 수 있습니다.
 - 일시적인 오류(예: 교착 상태, 격리성 위반, 일시적인 네트워크 중단 또는 장애 조치) 후에만 재시도할 가치가 있습니다. 영구적인 오류(예: 제약 조건 위반) 후에는 재시도가 무의미합니다.
-- 트랜잭션이 데이터베이스 외부의 부작용을 가지는 경우, 트랜잭션이 중단되어도 해당 부작용이 발생할 수 있습니다. 예를 들어 이메일을 보내는 경우, 트랜잭션을 재시도할 때마다 이메일을 다시 보내고 싶지 않을 것입니다. 여러 시스템이 함께 커밋되거나 중단되도록 하려면 두 단계 커밋이 도움이 될 수 있습니다("두 단계 커밋" 참조).
+- 트랜잭션이 데이터베이스 외부의 부작용을 가지는 경우, 트랜잭션이 중단되어도 해당 부작용이 발생할 수 있습니다. 예를 들어 이메일을 보내는 경우, 트랜잭션을 재시도할 때마다 이메일을 다시 보내고 싶지 않을 것입니다. 여러 시스템이 함께 커밋되거나 중단되도록 하려면 두 단계 커밋이 도움이 될 수 있습니다.
 - 클라이언트 프로세스가 재시도하는 동안 크래시하면 데이터베이스에 쓰려고 했던 데이터는 손실됩니다.
 
 약한 격리 수준
@@ -5108,7 +4116,7 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 
 이러한 예들은 또한 중요한 요점을 강조합니다. 즉, 동시성 문제가 정상 작동 시에는 드물게 발생하더라도, 공격자가 의도적으로 고도로 동시적인 요청의 폭증을 API에 전송하여 동시성 버그를 악용하려고 시도할 가능성을 고려해야 합니다. 따라서 신뢰할 수 있고 안전한 애플리케이션을 구축하려면 이러한 버그가 체계적으로 방지되도록 해야 합니다.
 
-이 섹션에서는 실제 사용되는 여러 약한(비직렬izable) 격리 수준을 살펴보고 각 수준에서 발생할 수 있거나 발생할 수 없는 경쟁 조건 유형을 자세히 논의하여 애플리케이션에 적절한 수준을 결정할 수 있도록 하겠습니다. 그런 다음 직렬izable 격리에 대해 자세히 논의할 것입니다("직렬izable" 참조). 격리 수준에 대한 논의는 예시를 사용하는 비공식적인 방식이 될 것입니다. 엄격한 정의와 속성 분석을 원하신다면 학술 문헌에서 찾을 수 있습니다.
+이 섹션에서는 실제 사용되는 여러 약한(비직렬izable) 격리 수준을 살펴보고 각 수준에서 발생할 수 있거나 발생할 수 없는 경쟁 조건 유형을 자세히 논의하여 애플리케이션에 적절한 수준을 결정할 수 있도록 하겠습니다. 그런 다음 직렬izable 격리에 대해 자세히 논의할 것입니다. 격리 수준에 대한 논의는 예시를 사용하는 비공식적인 방식이 될 것입니다. 엄격한 정의와 속성 분석을 원하신다면 학술 문헌에서 찾을 수 있습니다.
 
 #### 읽기 커밋
 
@@ -5130,7 +4138,7 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 더티 읽기 방지는 몇 가지 이유로 유용합니다:
 
 - 트랜잭션이 여러 행을 업데이트해야 하는 경우, 더티 읽기는 다른 트랜잭션이 일부 업데이트는 보지만 다른 업데이트는 보지 못할 수 있습니다. 예를 들어, 그림 8-2에서 사용자는 새 읽지 않은 이메일은 보지만 업데이트된 카운터는 보지 못합니다. 이는 이메일에 대한 더티 읽기입니다. 데이터베이스가 부분적으로 업데이트된 상태를 보이는 것은 사용자에게 혼란을 줄 수 있으며, 다른 트랜잭션이 잘못된 결정을 내리게 할 수 있습니다.
-- 트랜잭션이 중단되면 수행한 모든 쓰기를 롤백해야 합니다(그림 8-3 참조). 데이터베이스가 더티 읽기를 허용하면, 트랜잭션이 나중에 롤백될 데이터(즉, 데이터베이스에 실제로 커밋되지 않은 데이터)를 볼 수 있습니다. 그러한 데이터를 읽은 트랜잭션도 중단되어야 하므로 연쇄 중단(cascading aborts) 문제가 발생합니다.
+- 트랜잭션이 중단되면 수행한 모든 쓰기를 롤백해야 합니다. 데이터베이스가 더티 읽기를 허용하면, 트랜잭션이 나중에 롤백될 데이터(즉, 데이터베이스에 실제로 커밋되지 않은 데이터)를 볼 수 있습니다. 그러한 데이터를 읽은 트랜잭션도 중단되어야 하므로 연쇄 중단(cascading aborts) 문제가 발생합니다.
 
 더티 쓰기 방지
 
@@ -5157,7 +4165,7 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 
 그러나 일부 데이터베이스(예: IBM Db2 및 Microsoft SQL Server의 `read_committed_snapshot=off` 설정)는 더티 읽기를 방지하기 위해 잠금을 사용합니다.
 
-더티 읽기를 방지하기 위해 더 일반적으로 사용되는 접근 방식은 그림 8-4에 설명되어 있습니다. 각 행에 대해 데이터베이스는 이전 커밋된 값과 현재 쓰기 잠금을 보유한 트랜잭션이 설정한 새 값을 모두 기억합니다. 트랜잭션이 진행 중인 동안 해당 행을 읽는 다른 트랜잭션에는 단순히 이전 값이 제공됩니다. 새 값이 커밋되기만 하면 트랜잭션이 새 값을 읽도록 전환됩니다(자세한 내용은 "멀티버전 동시성 제어" 참조).
+더티 읽기를 방지하기 위해 더 일반적으로 사용되는 접근 방식은 그림 8-4에 설명되어 있습니다. 각 행에 대해 데이터베이스는 이전 커밋된 값과 현재 쓰기 잠금을 보유한 트랜잭션이 설정한 새 값을 모두 기억합니다. 트랜잭션이 진행 중인 동안 해당 행을 읽는 다른 트랜잭션에는 단순히 이전 값이 제공됩니다. 새 값이 커밋되기만 하면 트랜잭션이 새 값을 읽도록 전환됩니다.
 
 일부 데이터베이스는 더 약한 격리 수준인 읽기 미커밋(read uncommitted)을 지원합니다. 이는 더티 쓰기는 방지하지만 더티 읽기는 방지하지 않습니다. 즉, 쓰기 트랜잭션이 아직 커밋하지 않았더라도 최신 작성된 값을 즉시 반환합니다. 이는 데이터베이스가 행의 두 버전을 저장할 필요가 없으므로 더 나은 성능을 제공할 수 있으며, 손실된 업데이트의 가능성을 줄이지는 못하지만 방지하지도 못합니다. 손실된 업데이트에 대해서는 "손실된 업데이트 방지"에서 논의할 것입니다.
 
@@ -5172,7 +4180,7 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 이 이상 현상은 읽기 편향(read skew)이라고 하며, 반복 불가능한 읽기의 예입니다. 즉, 아일리야가 트랜잭션이 끝날 때 계좌 1 잔액을 다시 읽으면 이전 쿼리에서 본 값(600달러)과 다른 값을 보게 됩니다. 읽기 편향은 읽기 커밋 격리 수준에서는 허용 가능한 것으로 간주됩니다. 아일리야가 읽을 때 계좌 잔액은 실제로 커밋된 상태였기 때문입니다.
 
 **[참고]**
-> 편향(skew)이라는 용어는 불행하게도 과도하게 사용됩니다. 우리는 이전에 핫 스팟이 있는 불균형 워크로드의 의미로 사용했습니다("편향된 워크로드와 핫 스팟 완화" 참조), 여기서는 시점 이상 현상을 의미합니다.
+> 편향(skew)이라는 용어는 불행하게도 과도하게 사용됩니다. 우리는 이전에 핫 스팟이 있는 불균형 워크로드의 의미로 사용했습니다, 여기서는 시점 이상 현상을 의미합니다.
 
 아일리야의 경우, 이는 지속적인 문제는 아닙니다. 아마도 몇 초 후에 온라인 뱅킹 웹사이트를 새로 고치면 일관된 계좌 잔액을 보게 될 것이기 때문입니다. 그러나 다음과 같은 경우에는 이러한 일시적인 불일치가 용납될 수 없습니다:
 
@@ -5182,7 +4190,7 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 
 분석 쿼리 및 무결성 검사
 
-때로는 데이터베이스의 상당 부분을 스캔하는 쿼리를 실행하고 싶을 수 있습니다. 이러한 쿼리는 분석에서 흔합니다("운영 시스템 대 분석 시스템" 참조) 또는 모든 것이 정상인지 주기적으로 확인하는 무결성 검사의 일부일 수 있습니다(데이터 손상 모니터링). 이러한 쿼리는 데이터베이스의 서로 다른 시점의 부분을 관찰할 경우 의미 없는 결과를 반환할 가능성이 높습니다.
+때로는 데이터베이스의 상당 부분을 스캔하는 쿼리를 실행하고 싶을 수 있습니다. 이러한 쿼리는 분석에서 흔합니다 또는 모든 것이 정상인지 주기적으로 확인하는 무결성 검사의 일부일 수 있습니다(데이터 손상 모니터링). 이러한 쿼리는 데이터베이스의 서로 다른 시점의 부분을 관찰할 경우 의미 없는 결과를 반환할 가능성이 높습니다.
 
 스냅샷 격리(snapshot isolation)는 이 문제에 대한 가장 일반적인 해결책입니다. 아이디어는 각 트랜잭션이 데이터베이스의 일관된 스냅샷에서 읽는다는 것입니다. 즉, 트랜잭션 시작 시 데이터베이스에 커밋된 모든 데이터를 봅니다. 이후 다른 트랜잭션에 의해 데이터가 변경되더라도 각 트랜잭션은 해당 특정 시점의 이전 데이터만 봅니다.
 
@@ -5192,7 +4200,7 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 
 ##### 멀티버전 동시성 제어
 
-읽기 커밋 격리와의 구현에서와 같이, 스냅샷 격리 구현은 일반적으로 더티 쓰기를 방지하기 위해 쓰기 잠금을 사용합니다("읽기 커밋 구현" 참조). 즉, 쓰기를 수행하는 트랜잭션은 동일한 행에 쓰기를 수행하려는 다른 트랜잭션의 진행을 차단할 수 있습니다. 그러나 읽기는 어떠한 잠금도 필요하지 않습니다. 성능 관점에서 볼 때, 스냅샷 격리의 핵심 원칙은 "읽기는 쓰기를 차단하지 않으며, 쓰기는 읽기를 차단하지 않는다"는 것입니다. 이를 통해 데이터베이스는 일관된 스냅샷에 대한 장기 실행 읽기 쿼리와 동시에 쓰기를 정상적으로 처리하면서 두 작업 간의 잠금 경합 없이 작동할 수 있습니다.
+읽기 커밋 격리와의 구현에서와 같이, 스냅샷 격리 구현은 일반적으로 더티 쓰기를 방지하기 위해 쓰기 잠금을 사용합니다. 즉, 쓰기를 수행하는 트랜잭션은 동일한 행에 쓰기를 수행하려는 다른 트랜잭션의 진행을 차단할 수 있습니다. 그러나 읽기는 어떠한 잠금도 필요하지 않습니다. 성능 관점에서 볼 때, 스냅샷 격리의 핵심 원칙은 "읽기는 쓰기를 차단하지 않으며, 쓰기는 읽기를 차단하지 않는다"는 것입니다. 이를 통해 데이터베이스는 일관된 스냅샷에 대한 장기 실행 읽기 쿼리와 동시에 쓰기를 정상적으로 처리하면서 두 작업 간의 잠금 경합 없이 작동할 수 있습니다.
 
 스냅샷 격리를 구현하기 위해 데이터베이스는 그림 8-4에서 본 더티 읽기 방지 메커니즘의 일반화를 사용합니다. 커밋된 버전과 덮어쓰기되었지만 아직 커밋되지 않은 버전이라는 두 개의 버전만 유지하는 대신, 데이터베이스는 여러 커밋된 버전의 행을 잠재적으로 보관해야 합니다. 서로 다른 시점의 데이터베이스 상태를 봐야 하는 진행 중인 트랜잭션이 여러 개 있을 수 있기 때문입니다. 여러 버전의 행을 나란히 유지하기 때문에 이 기술은 멀티버전 동시성 제어(multiversion concurrency control, MVCC)라고 알려져 있습니다.
 
@@ -5204,7 +4212,7 @@ SELECT COUNT(*) FROM emails WHERE recipient_id = 2 AND unread_flag = true
 
 업데이트는 내부적으로 삭제와 삽입으로 변환됩니다. 예를 들어 그림 8-7에서 트랜잭션 13이 계좌 2에서 $100을 차감하여 잔액을 $500에서 $400으로 변경합니다. 이제 `accounts` 테이블에는 계좌 2에 대한 두 개의 행이 포함됩니다. 하나는 트랜잭션 13에 의해 삭제로 표시된 $500 잔액 행이고, 다른 하나는 트랜잭션 13에 의해 삽입된 $400 잔액 행입니다.
 
-행의 모든 버전은 동일한 데이터베이스 힙("인덱스 내에 값 저장" 참조)에 저장되며, 해당 트랜잭션이 커밋되었는지 여부와는 무관합니다. 동일한 행의 모든 버전은 연결 리스트를 형성하며, 최신 버전에서 오래된 버전으로 또는 그 반대로 순차적으로 반복하여 쿼리 내부의 모든 행 버전을 반복할 수 있습니다.
+행의 모든 버전은 동일한 데이터베이스 힙에 저장되며, 해당 트랜잭션이 커밋되었는지 여부와는 무관합니다. 동일한 행의 모든 버전은 연결 리스트를 형성하며, 최신 버전에서 오래된 버전으로 또는 그 반대로 순차적으로 반복하여 쿼리 내부의 모든 행 버전을 반복할 수 있습니다.
 
 ##### 일관된 스냅샷 관측을 위한 가시성 규칙
 
@@ -5234,7 +4242,7 @@ MVCC는 데이터베이스의 일반적으로 사용되는 구현 기술이며, 
 
 손실된 업데이트 방지
 
-지금까지 읽기 커밋 및 스냅샷 격리 수준에 대한 우리의 논의는 주로 읽기 전용 트랜잭션이 동시 쓰기가 있는 상태에서 무엇을 볼 수 있는지에 대한 보장에 초점을 맞추었습니다. 우리는 주로 동시에 쓰기를 수행하는 두 트랜잭션의 문제는 다루지 않았습니다. 더티 쓰기("더티 쓰기 방지" 참조), 즉 쓰기-쓰기 충돌의 한 유형만 다루었습니다.
+지금까지 읽기 커밋 및 스냅샷 격리 수준에 대한 우리의 논의는 주로 읽기 전용 트랜잭션이 동시 쓰기가 있는 상태에서 무엇을 볼 수 있는지에 대한 보장에 초점을 맞추었습니다. 우리는 주로 동시에 쓰기를 수행하는 두 트랜잭션의 문제는 다루지 않았습니다. 더티 쓰기, 즉 쓰기-쓰기 충돌의 한 유형만 다루었습니다.
 
 동시에 쓰기를 수행하는 트랜잭션 간에 발생할 수 있는 여러 다른 유형의 충돌이 있습니다. 가장 잘 알려진 것은 그림 8-1의 카운터 증가 예시로 설명된 손실된 업데이트(lost update) 문제입니다.
 
@@ -5264,7 +4272,7 @@ UPDATE counters SET value = value + 1 WHERE key = 'foo';
 
 데이터베이스의 기본 원자적 연산이 필요한 기능을 제공하지 않는 경우, 애플리케이션이 업데이트할 객체에 명시적으로 잠금을 거는 또 다른 옵션이 있습니다. 그러면 애플리케이션이 읽기-수정-쓰기 사이클을 수행할 수 있으며, 다른 트랜잭션이 동일한 객체를 동시에 업데이트하거나 잠그려고 하면 첫 번째 읽기-수정-쓰기 사이클이 완료될 때까지 기다려야 합니다.
 
-예를 들어, 여러 플레이어가 동시에 동일한 피규어를 이동시킬 수 있는 멀티플레이어 게임을 고려해 보겠습니다. 이 경우 원자적 연산만으로는 충분하지 않을 수 있습니다. 애플리케이션은 플레이어의 이동이 게임 규칙을 준수하는지 확인해야 하며, 이는 데이터베이스 쿼리로 합리적으로 구현할 수 없는 일종의 논리가 필요하기 때문입니다. 대신, 잠금을 사용하여 두 플레이어가 동시에 동일한 피규어를 이동하는 것을 방지할 수 있습니다(예 8-1 참조).
+예를 들어, 여러 플레이어가 동시에 동일한 피규어를 이동시킬 수 있는 멀티플레이어 게임을 고려해 보겠습니다. 이 경우 원자적 연산만으로는 충분하지 않을 수 있습니다. 애플리케이션은 플레이어의 이동이 게임 규칙을 준수하는지 확인해야 하며, 이는 데이터베이스 쿼리로 합리적으로 구현할 수 없는 일종의 논리가 필요하기 때문입니다. 대신, 잠금을 사용하여 두 플레이어가 동시에 동일한 피규어를 이동하는 것을 방지할 수 있습니다.
 
 ##### 예 8-1. 손실된 업데이트 방지를 위한 행 명시적 잠금
 
@@ -5310,11 +4318,11 @@ UPDATE wiki_pages SET content = 'new content'
 
 내용이 변경되어 더 이상 `old content`와 일치하지 않으면 이 업데이트는 효과가 없으므로, 업데이트가 적용되었는지 확인하고 필요한 경우 재시도해야 합니다. 전체 내용을 비교하는 대신, 업데이트할 때마다 증가하는 버전 번호 열을 사용하고 현재 버전 번호가 변경되지 않았을 때만 업데이트를 적용할 수 있습니다. 이 접근 방식은 때때로 낙관적 잠금(optimistic locking)이라고 합니다.
 
-다른 트랜잭션이 동시에 `content`를 수정한 경우, 새로운 내용이 MVCC 가시성 규칙("일관된 스냅샷 관측을 위한 가시성 규칙" 참조)에 따라 표시되지 않을 수 있다는 점에 유의하십시오. 많은 MVCC 구현은 가시성 규칙에 예외를 두고, `UPDATE` 및 `DELETE` 쿼리의 `WHERE` 절 평가에 다른 트랜잭션이 작성한 값은 스냅샷에서 그렇지 않으면 가시화되지 않더라도 가시화되는 시나리오가 있습니다.
+다른 트랜잭션이 동시에 `content`를 수정한 경우, 새로운 내용이 MVCC 가시성 규칙에 따라 표시되지 않을 수 있다는 점에 유의하십시오. 많은 MVCC 구현은 가시성 규칙에 예외를 두고, `UPDATE` 및 `DELETE` 쿼리의 `WHERE` 절 평가에 다른 트랜잭션이 작성한 값은 스냅샷에서 그렇지 않으면 가시화되지 않더라도 가시화되는 시나리오가 있습니다.
 
 ##### 충돌 해결 및 복제
 
-복제된 데이터베이스(6장 참조)에서 손실된 업데이트 방지는 또 다른 차원을 갖습니다. 이러한 데이터베이스에는 여러 노드에 데이터 사본이 있으며 데이터가 서로 다른 노드에서 동시에 수정될 수 있으므로, 추가 단계가 필요합니다.
+복제된 데이터베이스에서 손실된 업데이트 방지는 또 다른 차원을 갖습니다. 이러한 데이터베이스에는 여러 노드에 데이터 사본이 있으며 데이터가 서로 다른 노드에서 동시에 수정될 수 있으므로, 추가 단계가 필요합니다.
 
 잠금 및 조건부 쓰기 연산은 데이터의 단일 최신 사본이 있다고 가정합니다. 그러나 다중 리더 또는 리더 없는 복제를 사용하는 데이터베이스는 일반적으로 여러 쓰기가 동시에 발생하고 비동기적으로 복제되므로 단일 최신 사본을 보장할 수 없습니다. 따라서 잠금 또는 조건부 쓰기 연산에 기반한 기술은 이 경우 적용되지 않습니다("선형화 가능성"에서 더 자세히 다룰 예정).
 
@@ -5348,9 +4356,9 @@ UPDATE wiki_pages SET content = 'new content'
 
 - 원자적 단일 객체 연산은 여러 객체가 관여되므로 도움이 되지 않습니다.
 
-- 일부 스냅샷 격리 구현에서 찾을 수 있는 손실된 업데이트 자동 감지 기능도 도움이 되지 않습니다. 쓰기 편향은 PostgreSQL의 반복 가능 읽기, MySQL/InnoDB의 반복 가능 읽기, Oracle의 직렬izable, SQL Server의 스냅샷 격리 수준에서 자동으로 감지되지 않습니다. 쓰기 편향을 자동으로 방지하려면 진정한 직렬izable 격리가 필요합니다("직렬izable" 참조).
+- 일부 스냅샷 격리 구현에서 찾을 수 있는 손실된 업데이트 자동 감지 기능도 도움이 되지 않습니다. 쓰기 편향은 PostgreSQL의 반복 가능 읽기, MySQL/InnoDB의 반복 가능 읽기, Oracle의 직렬izable, SQL Server의 스냅샷 격리 수준에서 자동으로 감지되지 않습니다. 쓰기 편향을 자동으로 방지하려면 진정한 직렬izable 격리가 필요합니다.
 
-- 일부 데이터베이스는 고유성, 외부 키 제약 조건 또는 특정 값에 대한 제한과 같은 제약 조건을 구성하여 데이터베이스가 이를 강제하도록 허용할 수 있습니다. 그러나 적어도 한 명의 의사가 당번으로 있어야 한다는 조건을 지정하려면 여러 객체를 포함하는 제약 조건이 필요합니다. 대부분의 데이터베이스는 그러한 제약 조건에 대한 기본 지원을 가지고 있지 않지만, 트리거나 물질화된 뷰를 사용하여 구현할 수 있습니다("일관성" 참조).
+- 일부 데이터베이스는 고유성, 외부 키 제약 조건 또는 특정 값에 대한 제한과 같은 제약 조건을 구성하여 데이터베이스가 이를 강제하도록 허용할 수 있습니다. 그러나 적어도 한 명의 의사가 당번으로 있어야 한다는 조건을 지정하려면 여러 객체를 포함하는 제약 조건이 필요합니다. 대부분의 데이터베이스는 그러한 제약 조건에 대한 기본 지원을 가지고 있지 않지만, 트리거나 물질화된 뷰를 사용하여 구현할 수 있습니다.
 
 - 직렬izable 격리 수준을 사용할 수 없는 경우, 이 경우 두 번째로 좋은 옵션은 아마도 트랜잭션이 의존하는 행에 명시적으로 잠금을 거는 것입니다. 의사 예에서는 다음과 같이 작성할 수 있습니다. `BEGIN TRANSACTION; SELECT * FROM doctors WHERE on_call = true AND shift_id = 1234 FOR UPDATE;`(이전에 본 것처럼, `FOR UPDATE`는 데이터베이스가 이 쿼리에 의해 반환된 모든 행에 잠금을 걸도록 합니다.) `UPDATE doctors SET on_call = false WHERE name = 'Aaliyah' AND shift_id = 1234; COMMIT;`![1](images/1.png)
 
@@ -5360,7 +4368,7 @@ UPDATE wiki_pages SET content = 'new content'
 
 회의실 예약 시스템
 
-동일한 회의실에 동일한 시간에 두 예약이 있을 수 없도록 하려고 한다고 가정해 보십시오. 누군가 예약을 하려면 먼저 충돌하는 예약(동일한 회의실과 겹치는 시간 범위의 예약)이 있는지 확인하고, 없으면 회의를 생성합니다(예 8-2 참조).
+동일한 회의실에 동일한 시간에 두 예약이 있을 수 없도록 하려고 한다고 가정해 보십시오. 누군가 예약을 하려면 먼저 충돌하는 예약(동일한 회의실과 겹치는 시간 범위의 예약)이 있는지 확인하고, 없으면 회의를 생성합니다.
 
 ##### 예 8-2. 중복 예약을 피하려는 회의실 예약 시스템(스냅샷 격리에서는 안전하지 않음)
 
@@ -5431,9 +4439,9 @@ COMMIT;
 
 직렬izable 격리가 약한 격리 수준의 혼란보다 훨씬 나은데 왜 모든 사람이 사용하지 않을까요? 이 질문에 답하려면 직렬izable을 구현하는 옵션과 그 성능을 살펴봐야 합니다. 오늘날 직렬izable을 제공하는 대부분의 데이터베이스는 다음 세 가지 기술 중 하나를 사용합니다:
 
-- 트랜잭션을 직렬 순서대로 실제로 실행(다음 섹션 참조)
-- 두 단계 잠금("두 단계 잠금" 참조), 이는 몇 십 년 동안 유일한 실행 가능한 옵션이었습니다.
-- 스냅샷 직렬izable(serializable snapshot isolation)과 같은 낙관적 동시성 제어 기술("스냅샷 직렬izable" 참조)
+- 트랜잭션을 직렬 순서대로 실제로 실행
+- 두 단계 잠금, 이는 몇 십 년 동안 유일한 실행 가능한 옵션이었습니다.
+- 스냅샷 직렬izable(serializable snapshot isolation)과 같은 낙관적 동시성 제어 기술
 
 #### 직렬 실행
 
@@ -5443,8 +4451,8 @@ COMMIT;
 
 두 가지 발전이 이러한 재검토를 일으켰습니다:
 
-- RAM이 저렴해져서 많은 사용 사례에서 활성 데이터 세트 전체를 메모리에 보관하는 것이 가능해졌습니다("메모리 전체 유지" 참조). 트랜잭션에 필요한 모든 데이터가 메모리에 있으면 디스크에서 데이터를 로드할 때까지 기다려야 하는 것보다 트랜잭션을 훨씬 빠르게 실행할 수 있습니다.
-- 데이터베이스 디자이너들은 OLTP 트랜잭션이 일반적으로 짧고 적은 수의 읽기 및 쓰기만 수행한다는 사실을 깨달았습니다("운영 시스템 대 분석 시스템" 참조). 반면 장기 실행 분석 쿼리는 일반적으로 읽기 전용이므로 스냅샷 격리를 사용하여 일관된 스냅샷에서 직렬 실행 루프 외부에서 실행할 수 있습니다.
+- RAM이 저렴해져서 많은 사용 사례에서 활성 데이터 세트 전체를 메모리에 보관하는 것이 가능해졌습니다. 트랜잭션에 필요한 모든 데이터가 메모리에 있으면 디스크에서 데이터를 로드할 때까지 기다려야 하는 것보다 트랜잭션을 훨씬 빠르게 실행할 수 있습니다.
+- 데이터베이스 디자이너들은 OLTP 트랜잭션이 일반적으로 짧고 적은 수의 읽기 및 쓰기만 수행한다는 사실을 깨달았습니다. 반면 장기 실행 분석 쿼리는 일반적으로 읽기 전용이므로 스냅샷 격리를 사용하여 일관된 스냅샷에서 직렬 실행 루프 외부에서 실행할 수 있습니다.
 
 직렬 실행 방식으로 트랜잭션을 실행하는 접근 방식은 VoltDB/H-Store, Redis 및 Datomic에서 구현된 예입니다. 단일 스레드 실행을 위해 설계된 시스템은 잠금의 조정 오버헤드를 피할 수 있으므로 동시성을 지원하는 시스템보다 성능이 더 좋을 수 있습니다. 그러나 처리량은 단일 CPU 코어의 성능으로 제한됩니다. 그 단일 스레드를 최대한 활용하려면 트랜잭션을 기존 형태와 다르게 구성해야 합니다.
 
@@ -5479,19 +4487,19 @@ COMMIT;
 
 저장 프로시저와 인메모리 데이터를 사용하면 모든 트랜잭션을 단일 스레드에서 실행하는 것이 가능해집니다. 저장 프로시저가 I/O를 기다릴 필요가 없고 다른 동시성 제어 메커니즘의 오버헤드를 피하면 단일 스레드에서도 상당히 좋은 처리량을 달성할 수 있습니다.
 
-VoltDB는 복제를 위해서도 저장 프로시저를 사용합니다. 트랜잭션의 쓰기를 한 노드에서 다른 노드로 복사하는 대신 각 복제본에서 동일한 저장 프로시저를 실행합니다. 따라서 VoltDB는 저장 프로시저가 결정론적이어야 합니다(다른 노드에서 실행될 때 동일한 결과를 생성해야 함). 예를 들어 트랜잭션이 현재 날짜와 시간을 사용해야 하는 경우("내구성 실행 및 워크플로"에서 결정론적 작업에 대한 자세한 내용 참조), 특수한 결정론적 API를 통해 수행해야 합니다. 이 접근 방식은 상태 머신 복제(state machine replication)이라고 하며, 10장에서 다시 다룰 것입니다.
+VoltDB는 복제를 위해서도 저장 프로시저를 사용합니다. 트랜잭션의 쓰기를 한 노드에서 다른 노드로 복사하는 대신 각 복제본에서 동일한 저장 프로시저를 실행합니다. 따라서 VoltDB는 저장 프로시저가 결정론적이어야 합니다(다른 노드에서 실행될 때 동일한 결과를 생성해야 함). 예를 들어 트랜잭션이 현재 날짜와 시간을 사용해야 하는 경우, 특수한 결정론적 API를 통해 수행해야 합니다. 이 접근 방식은 상태 머신 복제(state machine replication)이라고 하며, 10장에서 다시 다룰 것입니다.
 
 ##### 샤딩
 
 모든 트랜잭션을 직렬로 실행하면 동시성 제어가 훨씬 간단해지지만, 데이터베이스의 트랜잭션 처리량을 단일 머신의 단일 CPU 코어 속도로 제한합니다. 읽기 전용 트랜잭션은 스냅샷 격리를 사용하여 다른 곳에서 실행될 수 있지만, 높은 쓰기 처리량을 가진 애플리케이션의 경우 단일 스레드 트랜잭션 프로세서가 심각한 병목이 될 수 있습니다.
 
-여러 CPU 코어와 여러 노드로 확장하려면 데이터를 샤드할 수 있습니다(7장 참조). VoltDB는 이를 지원합니다. 데이터셋을 샤딩하여 각 트랜잭션이 단일 샤드 내의 데이터만 읽고 쓰도록 할 수 있다면, 각 샤드가 자체 트랜잭션 처리 스레드를 독립적으로 실행할 수 있습니다. 이 경우 각 CPU 코어에 자체 샤드를 할당하여 트랜잭션 처리량이 CPU 코어 수에 따라 선형적으로 확장될 수 있습니다.
+여러 CPU 코어와 여러 노드로 확장하려면 데이터를 샤드할 수 있습니다. VoltDB는 이를 지원합니다. 데이터셋을 샤딩하여 각 트랜잭션이 단일 샤드 내의 데이터만 읽고 쓰도록 할 수 있다면, 각 샤드가 자체 트랜잭션 처리 스레드를 독립적으로 실행할 수 있습니다. 이 경우 각 CPU 코어에 자체 샤드를 할당하여 트랜잭션 처리량이 CPU 코어 수에 따라 선형적으로 확장될 수 있습니다.
 
 그러나 여러 샤드에 접근해야 하는 트랜잭션의 경우 데이터베이스는 트랜잭션이 터치하는 모든 샤드에 걸쳐 트랜잭션을 조정해야 합니다. 저장 프로시저는 전체 시스템에서 직렬izability를 보장하기 위해 모든 샤드에서 잠금 단계로 수행되어야 합니다.
 
 다중 샤드 트랜잭션은 추가 조정 오버헤드로 인해 단일 샤드 트랜잭션보다 훨씬 느립니다. VoltDB는 초당 약 1,000개의 다중 샤드 쓰기 처리량을 보고하는데, 이는 단일 샤드 처리량보다 몇 차원 낮으며 머신을 더 추가해도 증가할 수 없습니다. 최근 연구는 다중 샤드 트랜잭션을 더 확장 가능하게 만드는 방법을 탐구하고 있습니다.
 
-트랜잭션이 단일 샤드에서 수행될 수 있는지 여부는 애플리케이션이 사용하는 데이터 구조에 크게 의존합니다. 단순한 키-값 데이터는 종종 쉽게 샤딩될 수 있지만, 여러 보조 인덱스를 가진 데이터는 다중 샤드 조정이 많이 필요할 가능성이 높습니다("샤딩과 보조 인덱스" 참조).
+트랜잭션이 단일 샤드에서 수행될 수 있는지 여부는 애플리케이션이 사용하는 데이터 구조에 크게 의존합니다. 단순한 키-값 데이터는 종종 쉽게 샤딩될 수 있지만, 여러 보조 인덱스를 가진 데이터는 다중 샤드 조정이 많이 필요할 가능성이 높습니다.
 
 ##### 직렬 실행 요약
 
@@ -5508,16 +4516,16 @@ VoltDB는 복제를 위해서도 저장 프로시저를 사용합니다. 트랜�
 
 2PL은 2PC가 아닙니다
 
-2PL과 2PC는 매우 다른 것들입니다. 2PL은 직렬izable 격리를 제공하는 반면, 2PC는 분산 데이터베이스에서 원자적 커밋을 제공합니다("두 단계 커밋" 참조). 혼란을 피하기 위해 이름의 불행한 유사성을 완전히 별개의 개념으로 취급하는 것이 가장 좋습니다.
+2PL과 2PC는 매우 다른 것들입니다. 2PL은 직렬izable 격리를 제공하는 반면, 2PC는 분산 데이터베이스에서 원자적 커밋을 제공합니다. 혼란을 피하기 위해 이름의 불행한 유사성을 완전히 별개의 개념으로 취급하는 것이 가장 좋습니다.
 
-이전에 보았듯이 잠금은 종종 더티 쓰기를 방지하는 데 사용됩니다("더티 쓰기 방지" 참조). 두 트랜잭션이 동시에 동일한 객체에 쓰려고 하면 잠금은 두 번째 작성자가 첫 번째 트랜잭션이 끝날 때까지(중단되거나 커밋될 때까지) 기다려야 함을 보장합니다.
+이전에 보았듯이 잠금은 종종 더티 쓰기를 방지하는 데 사용됩니다. 두 트랜잭션이 동시에 동일한 객체에 쓰려고 하면 잠금은 두 번째 작성자가 첫 번째 트랜잭션이 끝날 때까지(중단되거나 커밋될 때까지) 기다려야 함을 보장합니다.
 
 2PL은 비슷하지만 잠금 요구 사항을 훨씬 더 강력하게 만듭니다. 여러 트랜잭션이 누군가 쓰고 있지 않은 한 동일한 객체를 동시에 읽을 수 있습니다. 그러나 누군가 쓰기(수정 또는 삭제)를 하려면 배타적 접근이 필요합니다:
 
 - 트랜잭션 A가 객체를 읽었고 트랜잭션 B가 해당 객체에 쓰려고 하면, B는 A가 커밋하거나 중단될 때까지 기다려야 합니다(이렇게 하면 B가 A의 입장에서 객체를 예기치 않게 변경할 수 없습니다).
 - 트랜잭션 A가 객체를 썼고 트랜잭션 B가 해당 객체를 읽으려고 하면, B는 A가 커밋하거나 중단될 때까지 기다려야 합니다(그림 8-4에서처럼 이전 버전을 읽는 것은 2PL 하에서는 허용되지 않습니다).
 
-2PL에서 쓰기는 다른 쓰기뿐만 아니라 읽기도 차단하고, 그 반대도 마찬가지입니다. 스냅샷 격리의 "읽기는 쓰기를 차단하지 않으며, 쓰기는 읽기를 차단하지 않는다"는 격언("멀티버전 동시성 제어" 참조)이 스냅샷 격리와 2PL 사이의 핵심 차이점을 포착합니다. 반면, 2PL은 직렬izability를 제공하므로 앞서 논의한 모든 경쟁 조건(손실된 업데이트 및 쓰기 편향 포함)을 방지합니다.
+2PL에서 쓰기는 다른 쓰기뿐만 아니라 읽기도 차단하고, 그 반대도 마찬가지입니다. 스냅샷 격리의 "읽기는 쓰기를 차단하지 않으며, 쓰기는 읽기를 차단하지 않는다"는 격언이 스냅샷 격리와 2PL 사이의 핵심 차이점을 포착합니다. 반면, 2PL은 직렬izability를 제공하므로 앞서 논의한 모든 경쟁 조건(손실된 업데이트 및 쓰기 편향 포함)을 방지합니다.
 
 #### 2PL 구현
 
@@ -5540,7 +4548,7 @@ VoltDB는 복제를 위해서도 저장 프로시저를 사용합니다. 트랜�
 
 예를 들어, 전체 테이블을 읽어야 하는 트랜잭션(예: 백업, 분석 쿼리 또는 무결성 검사("스냅샷 격리 및 반복 가능 읽기"에서 논의함))이 있는 경우 해당 트랜잭션은 테이블 전체에 공유 잠금을 가져야 합니다. 따라서 읽기 트랜잭션은 먼저 해당 테이블에 쓰기 중인 모든 진행 중인 트랜잭션이 완료될 때까지 기다려야 하고, 그 다음 테이블 전체를 읽는 동안(큰 테이블의 경우 오랜 시간이 걸릴 수 있음) 해당 테이블에 쓰기 하려는 다른 모든 트랜잭션은 큰 읽기 전용 트랜잭션이 커밋될 때까지 차단됩니다. 즉, 데이터베이스가 장기간 쓰기 불가능 상태가 됩니다.
 
-이러한 이유로 2PL을 실행하는 데이터베이스는 상당히 불안정한 지연 시간을 가질 수 있으며, 워크로드에 경합이 있는 경우 지연 시간 백분위수("성능 설명" 참조)가 매우 느려질 수 있습니다. 단 하나의 느린 트랜잭션이나 많은 양의 데이터에 접근하고 많은 잠금을 획득하는 트랜잭션만으로도 시스템 전체가 멈출 수 있습니다. 트랜잭션 시간 초과 및 느린 쿼리 모니터링이 잘못된 동작을 하는 쿼리를 감지하고 제한하는 데 사용됩니다.
+이러한 이유로 2PL을 실행하는 데이터베이스는 상당히 불안정한 지연 시간을 가질 수 있으며, 워크로드에 경합이 있는 경우 지연 시간 백분위수가 매우 느려질 수 있습니다. 단 하나의 느린 트랜잭션이나 많은 양의 데이터에 접근하고 많은 잠금을 획득하는 트랜잭션만으로도 시스템 전체가 멈출 수 있습니다. 트랜잭션 시간 초과 및 느린 쿼리 모니터링이 잘못된 동작을 하는 쿼리를 감지하고 제한하는 데 사용됩니다.
 
 읽기 커밋 격리 수준에서도 데드락이 발생할 수 있지만, 2PL 직렬izable 격리 수준에서는 더 자주 발생합니다(트랜잭션의 접근 패턴에 따라 다름). 이는 추가적인 성능 문제가 될 수 있습니다. 즉, 데드락으로 인해 트랜잭션이 중단되고 재시도될 때 처음부터 모든 작업을 다시 수행해야 하기 때문입니다. 데드락이 자주 발생하면 이는 상당한 낭비된 노력을 의미할 수 있습니다.
 
@@ -5548,7 +4556,7 @@ VoltDB는 복제를 위해서도 저장 프로시저를 사용합니다. 트랜�
 
 앞의 잠금 설명에서 우리는 미묘하지만 중요한 세부 사항을 간과했습니다. "팬텀으로 인한 쓰기 편향"에서 논의한 바와 같이, 팬텀(즉, 한 트랜잭션이 다른 트랜잭션의 검색 쿼리 결과를 변경하는 문제)이 있습니다. 직렬izable 격리를 가진 데이터베이스는 팬텀을 방지해야 합니다.
 
-회의실 예약 예에서 이는 한 트랜잭션이 특정 시간 범위 내의 회의실에 대한 기존 예약을 검색한 경우(예 8-2 참조), 다른 트랜잭션이 동일한 회의실 및 시간 범위의 다른 예약을 동시에 삽입하거나 업데이트할 수 없음을 의미합니다(회의실이 다른 경우이거나 동일한 회의실이더라도 제안된 예약에 영향을 미치지 않는 다른 시간인 경우에는 예약이 가능함).
+회의실 예약 예에서 이는 한 트랜잭션이 특정 시간 범위 내의 회의실에 대한 기존 예약을 검색한 경우, 다른 트랜잭션이 동일한 회의실 및 시간 범위의 다른 예약을 동시에 삽입하거나 업데이트할 수 없음을 의미합니다(회의실이 다른 경우이거나 동일한 회의실이더라도 제안된 예약에 영향을 미치지 않는 다른 시간인 경우에는 예약이 가능함).
 
 이것을 어떻게 구현할까요? 개념적으로 조건부 잠금(predicate lock)이 필요합니다. 이는 앞에서 설명한 공유/배타 잠금과 유사하게 작동하지만, 특정 객체(예: 테이블의 한 행)에 속하는 것이 아니라 검색 조건에 일치하는 모든 객체에 속합니다. 예를 들어:
 
@@ -5603,11 +4611,11 @@ SELECT * FROM bookings
 
 그러나 여분 용량이 충분하고 트랜잭션 간의 경합이 높지 않으면, 낙관적 동시성 제어 기술은 일반적으로 비관적 기술보다 성능이 더 좋습니다. 교환 가능한 원자적 연산으로 경합을 줄일 수 있습니다. 예를 들어, 여러 트랜잭션이 동시에 카운터를 증가시키려 할 때, 증가 연산이 적용되는 순서는 중요하지 않으므로(동일 트랜잭션에서 카운터를 읽지 않는 한) 동시 증가 연산이 충돌 없이 모두 적용될 수 있습니다.
 
-이름이 암시하는 것처럼, SSI는 스냅샷 격리에 기반합니다("스냅샷 격리 및 반복 가능 읽기" 참조). 즉, 트랜잭션 내의 모든 읽기는 데이터베이스의 일관된 스냅샷에서 수행됩니다. 스냅샷 격리 위에 SSI는 읽기 및 쓰기 간의 직렬ization 충돌을 감지하고 중단할 트랜잭션을 결정하는 알고리즘을 추가합니다.
+이름이 암시하는 것처럼, SSI는 스냅샷 격리에 기반합니다. 즉, 트랜잭션 내의 모든 읽기는 데이터베이스의 일관된 스냅샷에서 수행됩니다. 스냅샷 격리 위에 SSI는 읽기 및 쓰기 간의 직렬ization 충돌을 감지하고 중단할 트랜잭션을 결정하는 알고리즘을 추가합니다.
 
 ##### 오래된 전제에 기반한 결정
 
-이전에 스냅샷 격리에서 쓰기 편향에 대해 논의할 때("쓰기 편향 및 팬텀" 참조), 반복되는 패턴을 관찰했습니다. 트랜잭션이 데이터베이스에서 데이터를 읽고, 쿼리 결과를 조사한 다음, 본 결과를 바탕으로 쓰기를 수행합니다. 그러나 스냅샷 격리 하에서는 트랜잭션이 커밋할 때까지 원래 쿼리 결과가 최신 상태가 아닐 수 있습니다. 데이터가 그 사이에 수정되었을 수 있기 때문입니다.
+이전에 스냅샷 격리에서 쓰기 편향에 대해 논의할 때, 반복되는 패턴을 관찰했습니다. 트랜잭션이 데이터베이스에서 데이터를 읽고, 쿼리 결과를 조사한 다음, 본 결과를 바탕으로 쓰기를 수행합니다. 그러나 스냅샷 격리 하에서는 트랜잭션이 커밋할 때까지 원래 쿼리 결과가 최신 상태가 아닐 수 있습니다. 데이터가 그 사이에 수정되었을 수 있기 때문입니다.
 
 다시 말해, 트랜잭션은 전제(트랜잭션 시작 시 참이었던 사실, 예를 들어 "현재 당번 의사 2명 있음")에 기반하여 동작을 취합니다. 커밋하려 할 때 원래 데이터가 변경되었을 수 있으며, 전제가 더 이상 참이 아닐 수 있습니다.
 
@@ -5620,9 +4628,9 @@ SELECT * FROM bookings
 
 오래된 MVCC 읽기 감지
 
-스냅샷 격리는 일반적으로 MVCC("멀티버전 동시성 제어" 참조)를 사용하여 구현됩니다. 트랜잭션이 일관된 스냅샷에서 MVCC 데이터베이스를 읽을 때, 스냅샷이 찍힐 당시에 커밋되지 않은 다른 트랜잭션에 의해 이루어진 쓰기는 무시합니다.
+스냅샷 격리는 일반적으로 MVCC를 사용하여 구현됩니다. 트랜잭션이 일관된 스냅샷에서 MVCC 데이터베이스를 읽을 때, 스냅샷이 찍힐 당시에 커밋되지 않은 다른 트랜잭션에 의해 이루어진 쓰기는 무시합니다.
 
-그림 8-10에서 트랜잭션 43은 트랜잭션 42(아일리야의 당번 상태를 수정)가 커밋되지 않았기 때문에 아일리야가 `on_call = true`인 것을 봅니다. 그러나 트랜잭션 43이 커밋하려 할 때 트랜잭션 42가 이미 커밋되었습니다. 즉, 일관된 스냅샷에서 읽을 때 무시된 쓰기가 이제 효력을 발휘했으며, 트랜잭션 43의 전제는 더 이상 참이 아닙니다. 작가가 이전에 존재하지 않는 데이터를 삽입하는 경우("팬텀으로 인한 쓰기 편향" 참조) 문제는 더욱 복잡해집니다. 팬텀 쓰기 감지에 대해서는 다음에서 논의하겠습니다.
+그림 8-10에서 트랜잭션 43은 트랜잭션 42(아일리야의 당번 상태를 수정)가 커밋되지 않았기 때문에 아일리야가 `on_call = true`인 것을 봅니다. 그러나 트랜잭션 43이 커밋하려 할 때 트랜잭션 42가 이미 커밋되었습니다. 즉, 일관된 스냅샷에서 읽을 때 무시된 쓰기가 이제 효력을 발휘했으며, 트랜잭션 43의 전제는 더 이상 참이 아닙니다. 작가가 이전에 존재하지 않는 데이터를 삽입하는 경우 문제는 더욱 복잡해집니다. 팬텀 쓰기 감지에 대해서는 다음에서 논의하겠습니다.
 
 ![8-10. 트랜잭션이 MVCC 스냅샷에서 오래된 값을 읽을 때 감지](images/ddia_0810.png)
 
@@ -5634,7 +4642,7 @@ SELECT * FROM bookings
 
 두 번째로 고려할 경우는 다른 트랜잭션이 읽은 후에 데이터를 수정하는 경우입니다. 이 경우는 그림 8-11에 설명되어 있습니다.
 
-2PL의 맥락에서 우리는 인덱스 범위 잠금에 대해 논의했습니다("인덱스 범위 잠금" 참조). 이는 데이터베이스가 검색 쿼리에 일치하는 모든 행에 대한 접근을 잠글 수 있도록 합니다(예: `WHERE shift_id = 1234`). SSI에서도 유사한 기술을 사용할 수 있지만, SSI 잠금은 다른 트랜잭션을 차단하지는 않습니다.
+2PL의 맥락에서 우리는 인덱스 범위 잠금에 대해 논의했습니다. 이는 데이터베이스가 검색 쿼리에 일치하는 모든 행에 대한 접근을 잠글 수 있도록 합니다(예: `WHERE shift_id = 1234`). SSI에서도 유사한 기술을 사용할 수 있지만, SSI 잠금은 다른 트랜잭션을 차단하지는 않습니다.
 
 그림 8-11에서 트랜잭션 42와 43은 모두 교대 `1234` 당번 의사를 검색합니다. `shift_id`에 인덱스가 있다면 데이터베이스는 인덱스 항목 `1234`를 사용하여 트랜잭션 42와 43이 이 데이터를 읽었다는 사실을 기록할 수 있습니다(인덱스가 없는 경우 이 정보는 테이블 수준에서 추적할 수 있습니다). 이 정보는 일정 기간만 보관하면 되며, 트랜잭션이 완료되고(커밋 또는 중단) 모든 동시 트랜잭션이 완료된 후 데이터베이스는 읽은 데이터를 잊을 수 있습니다.
 
@@ -5662,17 +4670,17 @@ SELECT * FROM bookings
 
 단일 노드 트랜잭션에서는 단일 머신이 트랜잭션 로직(예: 트랜잭션 격리를 위한 동시성 제어 알고리즘)을 실행하는 책임을 집니다. 데이터베이스가 단일 리더 복제를 사용하는 경우, 트랜잭션 실행은 리더에서만 수행되며 팔로워는 리더에서 커밋된 트랜잭션의 쓰기 로그를 단순히 적용합니다.
 
-그러나 여러 노드가 트랜잭션에 연관된 경우는 어떻게 될까요? 예를 들어, 샤딩된 데이터베이스의 여러 샤드에 접근해야 하는 트랜잭션이 있거나, 글로벌 보조 인덱스(인덱스 항목이 기본 데이터와 다른 노드에 있는 경우, "샤딩과 보조 인덱스" 참조)에 접근해야 하는 경우가 있을 수 있습니다. 이를 분산 트랜잭션이라고 합니다.
+그러나 여러 노드가 트랜잭션에 연관된 경우는 어떻게 될까요? 예를 들어, 샤딩된 데이터베이스의 여러 샤드에 접근해야 하는 트랜잭션이 있거나, 글로벌 보조 인덱스(인덱스 항목이 기본 데이터와 다른 노드에 있는 경우)에 접근해야 하는 경우가 있을 수 있습니다. 이를 분산 트랜잭션이라고 합니다.
 
 분산 트랜잭션의 동시성 제어 알고리즘은 단일 노드 동시성 제어 알고리즘과 대체로 유사합니다. 우리는 이전에 샤딩된 데이터베이스에서 직렬 실행에 대해 논의했으며, 2PL도 분산 환경에서 작동하고 SSI의 경우 분산 직렬ization 체커가 있습니다. 이에 대해서는 더 이상 자세히 다루지 않겠습니다.
 
 그러나 분산 트랜잭션에서 원자성을 달성하는 것은 완전히 새로운 과제이며, 이 장의 나머지 부분은 이에 초점을 맞출 것입니다.
 
-단일 노드 트랜잭션에서 원자성은 일반적으로 스토리지 엔진을 통해 구현됩니다. 클라이언트가 데이터베이스 노드에 트랜잭션 커밋을 요청하면, 데이터베이스는 트랜잭션의 쓰기를 내구성 있게 만듭니다(일반적으로 WAL("B-트리를 신뢰할 수 있게 만들기" 참조)에 기록). 그런 다음 디스크의 로그에 커밋 레코드를 추가합니다. 이 프로세스 중간에 데이터베이스가 크래시되면 노드가 재시작될 때 로그에서 트랜잭션이 복구됩니다. 커밋 레코드가 크래시 전에 디스크에 성공적으로 기록되었다면 트랜잭션은 커밋된 것으로 간주됩니다. 그렇지 않으면 해당 트랜잭션의 모든 쓰기는 롤백됩니다.
+단일 노드 트랜잭션에서 원자성은 일반적으로 스토리지 엔진을 통해 구현됩니다. 클라이언트가 데이터베이스 노드에 트랜잭션 커밋을 요청하면, 데이터베이스는 트랜잭션의 쓰기를 내구성 있게 만듭니다(일반적으로 WAL에 기록). 그런 다음 디스크의 로그에 커밋 레코드를 추가합니다. 이 프로세스 중간에 데이터베이스가 크래시되면 노드가 재시작될 때 로그에서 트랜잭션이 복구됩니다. 커밋 레코드가 크래시 전에 디스크에 성공적으로 기록되었다면 트랜잭션은 커밋된 것으로 간주됩니다. 그렇지 않으면 해당 트랜잭션의 모든 쓰기는 롤백됩니다.
 
 따라서 단일 노드에서 트랜잭션 커밋은 디스크에 데이터가 내구성 있게 기록되는 순서에 달려 있습니다. 즉, 먼저 데이터, 그다음 커밋 레코드입니다. 트랜잭션이 커밋될지 중단될지 결정하는 핵심 순간은 디스크가 커밋 레코드 기록을 완료할 때입니다. 그 이전에는 크래시로 인해 중단이 여전히 가능하지만, 그 후에는 데이터베이스가 크래시하더라도 트랜잭션은 커밋된 것입니다. 따라서 단일 디바이스(특정 디스크 드라이브를 제어하는 특정 노드에 연결된 컨트롤러)가 커밋을 원자적으로 만듭니다.
 
-분산 트랜잭션에서는 트랜잭션이 커밋되었는지 여부를 결정하는 것이 그렇게 간단하지 않습니다. 예를 들어, 트랜잭션이 커밋하려고 할 때, 모든 노드에 커밋 요청을 보내고 각 노드에서 독립적으로 트랜잭션을 커밋하는 것만으로는 충분하지 않습니다. 커밋이 일부 노드에서는 성공하고 다른 노드에서는 실패할 수 있습니다(그림 8-12 참조), 여러 가지 이유로:
+분산 트랜잭션에서는 트랜잭션이 커밋되었는지 여부를 결정하는 것이 그렇게 간단하지 않습니다. 예를 들어, 트랜잭션이 커밋하려고 할 때, 모든 노드에 커밋 요청을 보내고 각 노드에서 독립적으로 트랜잭션을 커밋하는 것만으로는 충분하지 않습니다. 커밋이 일부 노드에서는 성공하고 다른 노드에서는 실패할 수 있습니다, 여러 가지 이유로:
 
 - 일부 노드는 제약 조건 위반 또는 충돌을 감지하여 중단해야 할 수 있고, 다른 노드는 성공적으로 커밋할 수 있습니다.
 - 일부 커밋 요청은 네트워크에서 손실되어 타임아웃으로 인해 중단될 수 있고, 다른 커밋 요청은 전달될 수 있습니다.
@@ -5736,7 +4744,7 @@ SELECT * FROM bookings
 
 2PC는 코디네이터가 복구될 때까지 무기한 대기할 수 있는 차단형 원자적 커밋 프로토콜입니다. 노드 실패로 인해 막히지 않는 비차단형 원자적 커밋 프로토콜을 만드는 것이 가능합니다. 그러나 실제로는 그렇게 구현하기가 쉽지 않습니다.
 
-2PC의 대안으로 3단계 커밋(three-phase commit, 3PC)이라는 알고리즘이 제안되었습니다. 그러나 3PC는 유한한 지연 시간의 네트워크와 유한한 응답 시간의 노드를 가정합니다. 대부분의 실제 시스템에서 네트워크 지연 시간과 프로세스 일시 중지(9장 참조)가 유한하지 않은 경우 3PC는 원자성을 보장할 수 없습니다.
+2PC의 대안으로 3단계 커밋(three-phase commit, 3PC)이라는 알고리즘이 제안되었습니다. 그러나 3PC는 유한한 지연 시간의 네트워크와 유한한 응답 시간의 노드를 가정합니다. 대부분의 실제 시스템에서 네트워크 지연 시간과 프로세스 일시 중지가 유한하지 않은 경우 3PC는 원자성을 보장할 수 없습니다.
 
 실제로 더 나은 해결책은 단일 노드 코디네이터를 내결함성 합의 프로토콜로 대체하는 것입니다. 이를 10장에서 어떻게 구현하는지 알아보겠습니다.
 
@@ -5804,9 +4812,9 @@ XA 트랜잭션의 문제
 
 원칙적으로 XA 트랜잭션의 코디네이터는 다른 중요한 데이터베이스처럼 고가용성으로 복제될 수 있습니다. 그러나 이는 여전히 근본적인 문제를 해결하지 못합니다. XA는 코디네이터와 트랜잭션의 참여자가 직접 서로 통신할 방법이 없다는 것입니다. 그들은 트랜잭션을 호출한 애플리케이션 코드와 참여자를 호출하는 데이터베이스 드라이버를 통해서만 통신할 수 있습니다.
 
-코디네이터가 복제된 경우에도 애플리케이션 코드는 여전히 단일 장애 지점입니다. 이 문제를 해결하려면 애플리케이션 코드가 실행되는 방식을 완전히 재설계하여 복제되거나 재시작 가능하도록 해야 하며, 이는 내구성 실행("내구성 실행 및 워크플로" 참조)과 유사해 보일 수 있습니다. 그러나 실제로는 이러한 접근 방식을 취하는 도구는 없는 것으로 보입니다.
+코디네이터가 복제된 경우에도 애플리케이션 코드는 여전히 단일 장애 지점입니다. 이 문제를 해결하려면 애플리케이션 코드가 실행되는 방식을 완전히 재설계하여 복제되거나 재시작 가능하도록 해야 하며, 이는 내구성 실행과 유사해 보일 수 있습니다. 그러나 실제로는 이러한 접근 방식을 취하는 도구는 없는 것으로 보입니다.
 
-또 다른 문제는 XA가 다양한 데이터 시스템과 호환되어야 하므로 반드시 최저 공통 분모일 수밖에 없다는 것입니다. 예를 들어, 서로 다른 시스템 간의 교착 상태를 감지할 수 없습니다(이는 시스템이 각 트랜잭션이 대기하는 잠금에 대한 정보를 교환할 수 있는 표준화된 프로토콜이 필요하기 때문이며), SSI("스냅샷 직렬izable 격리" 참조)와도 작동하지 않습니다(이는 서로 다른 시스템 간의 충돌을 식별하기 위한 프로토콜이 필요하기 때문입니다).
+또 다른 문제는 XA가 다양한 데이터 시스템과 호환되어야 하므로 반드시 최저 공통 분모일 수밖에 없다는 것입니다. 예를 들어, 서로 다른 시스템 간의 교착 상태를 감지할 수 없습니다(이는 시스템이 각 트랜잭션이 대기하는 잠금에 대한 정보를 교환할 수 있는 표준화된 프로토콜이 필요하기 때문이며), SSI와도 작동하지 않습니다(이는 서로 다른 시스템 간의 충돌을 식별하기 위한 프로토콜이 필요하기 때문입니다).
 
 이러한 문제는 이질적 기술 간에 트랜잭션을 수행할 때 본질적인 어려움입니다. 그러나 여러 이질적 데이터 시스템을 일관성 있게 유지하는 것은 여전히 실제적이고 중요한 문제이므로, 다른 솔루션을 찾아야 합니다. 이는 다음 섹션과 12장에서 살펴볼 수 있는 방법으로 가능합니다.
 
@@ -5840,7 +4848,7 @@ XA의 가장 큰 문제는 다음을 통해 수정할 수 있습니다:
 
 메시지 프로세서가 데이터베이스 트랜잭션을 커밋하기 전에 크래시하면 트랜잭션이 중단되고 브로커가 메시지 처리를 재시도합니다. 커밋 후 브로커에 확인하기 전에 크래시하면 재시도 시 메시지 ID가 데이터베이스에 있으므로 메시지를 폐기합니다. 확인 후 메시지 ID를 데이터베이스에서 삭제하기 전에 크래시하면 약간의 저장 공간만 차지하는 오래된 메시지 ID가 남지만 해롭지는 않습니다. 데이터베이스 트랜잭션이 중단되기 전에 재시도가 발생하는 경우(예: 메시지 프로세서와 데이터베이스 간 통신 중단으로 인해), 메시지 ID 테이블에 대한 고유성 제약 조건으로 인해 두 동시 트랜잭션이 동일한 메시지 ID를 삽입하는 것을 방지할 수 있습니다.
 
-따라서 정확히 한 번 처리를 달성하려면 데이터베이스 내의 트랜잭션만 있으면 되며, 데이터베이스와 메시지 브로커 간의 원자성은 이 사용 사례에 필요하지 않습니다. 데이터베이스에 메시지 ID를 기록함으로써 메시지 처리를 멱등성 있게 만들 수 있으므로, 메시지 처리를 부작용을 중복하지 않고 안전하게 재시도할 수 있습니다. Kafka Streams와 같은 스트림 처리 프레임워크에서도 유사한 접근 방식이 정확히 한 번 의미론을 달성하는 데 사용됩니다(12장에서 다룰 예정).
+따라서 정확히 한 번 처리를 달성하려면 데이터베이스 내의 트랜잭션만 있으면 되며, 데이터베이스와 메시지 브로커 간의 원자성은 이 사용 사례에 필요하지 않습니다. 데이터베이스에 메시지 ID를 기록함으로써 메시지 처리를 멱등성 있게 만들 수 있으므로, 메시지 처리를 부작용을 중복하지 않고 안전하게 재시도할 수 있습니다. Kafka Streams와 같은 스트림 처리 프레임워크에서도 유사한 접근 방식이 정확히 한 번 의미론을 달성하는 데 사용됩니다.
 
 그러나 데이터베이스 내의 내부 분산 트랜잭션은 이러한 패턴의 확장성에 여전히 유용합니다. 예를 들어 메시지 ID는 한 샤드에 저장하고 메시지 처리로 업데이트되는 주요 데이터는 다른 샤드에 저장하면서, 이러한 샤드 간 트랜잭션 커밋의 원자성을 보장할 수 있습니다.
 
@@ -5873,182 +4881,6 @@ XA의 가장 큰 문제는 다음을 통해 수정할 수 있습니다:
 
 이 장의 예시들은 관계형 데이터 모델을 사용했습니다. 그러나 "다중 객체 트랜잭션의 필요성"에서 논의된 바와 같이, 트랜잭션은 어떤 데이터 모델이든 상관없이 귀중한 데이터베이스 기능입니다.
 
-#### 참조
-
-[1 ] Steven J. Murdoch.“What Went Wrong with Horizon: Learning from the Post Office Trial.” benthamsgaze.org, July 2021. Archived at perma.cc/CNM4-553F
-
-[2 ] Donald D. Chamberlin, Morton M. Astrahan, Michael W. Blasgen, James N. Gray, W. Frank King, Bruce G. Lindsay, Raymond Lorie, James W. Mehl, Thomas G. Price, Franco Putzolu, Patricia Griffiths Selinger, Mario Schkolnick, Donald R. Slutz, Irving L. Traiger, Bradford W. Wade, and Robert A. Yost.“A History and Evaluation of System R.” Communications of the ACM, volume 24, issue 10, pages 632–646, October 1981. doi:10.1145/358769.358784
-
-[3 ] Jim N. Gray, Raymond A. Lorie, Gianfranco R. Putzolu, and Irving L. Traiger.“Granularity of Locks and Degrees of Consistency in a Shared Data Base.” In Modelling in Data Base Management Systems: Proceedings of the IFIP Working Conference on Modelling in Data Base Management Systems, edited by G. M. Nijssen, pages 364–394, Elsevier/North Holland Publishing, 1976. Also in Readings in Database Systems, 4th edition, edited by Joseph M. Hellerstein and Michael Stonebraker, MIT Press, 2005. ISBN: 9780262693141
-
-[4 ] Kapali P. Eswaran, Jim N. Gray, Raymond A. Lorie, and Irving L. Traiger.“The Notions of Consistency and Predicate Locks in a Database System.” Communications of the ACM, volume 19, issue 11, pages 624–633, November 1976. doi:10.1145/360363.360369
-
-[5 ] Rebecca Taft, Irfan Sharif, Andrei Matei, Nathan VanBenschoten, Jordan Lewis, Tobias Grieger, Kai Niemi, Andy Woods, Anne Birzin, Raphael Poss, Paul Bardea, Amruta Ranade, Ben Darnell, Bram Gruneir, Justin Jaffray, Lucy Zhang, and Peter Mattis.“CockroachDB: The Resilient Geo-Distributed SQL Database.” At ACM SIGMOD International Conference on Management of Data (SIGMOD), June 2020. doi:10.1145/3318464.3386134
-
-[6 ] Dongxu Huang, Qi Liu, Qiu Cui, Zhuhe Fang, Xiaoyu Ma, Fei Xu, Li Shen, Liu Tang, Yuxing Zhou, Menglong Huang, Wan Wei, Cong Liu, Jian Zhang, Jianjun Li, Xuelian Wu, Lingyu Song, Ruoxi Sun, Shuaipeng Yu, Lei Zhao, Nicholas Cameron, Liquan Pei, and Xin Tang.“TiDB: A Raft-Based HTAP Database.” Proceedings of the VLDB Endowment, volume 13, issue 12, pages 3072–3084, August 2020. doi:10.1145/3415478.3415535
-
-[7 ] James C. Corbett, Jeffrey Dean, Michael Epstein, Andrew Fikes, Christopher Frost, JJ Furman, Sanjay Ghemawat, Andrey Gubarev, Christopher Heiser, Peter Hochschild, Wilson Hsieh, Sebastian Kanthak, Eugene Kogan, Hongyi Li, Alexander Lloyd, Sergey Melnik, David Mwaura, David Nagle, Sean Quinlan, Rajesh Rao, Lindsay Rolig, Dale Woodford, Yasushi Saito, Christopher Taylor, Michal Szymaniak, and Ruth Wang.“Spanner: Google’s Globally-Distributed Database.” At 10th USENIX Symposium on Operating System Design and Implementation (OSDI), October 2012.
-
-[8 ] Jingyu Zhou, Meng Xu, Alexander Shraer, Bala Namasivayam, Alex Miller, Evan Tschannen, Steve Atherton, Andrew J. Beamon, Rusty Sears, John Leach, Dave Rosenthal, Xin Dong, Will Wilson, Ben Collins, David Scherer, Alec Grieser, Young Liu, Alvin Moore, Bhaskar Muppana, Xiaoge Su, and Vishesh Yadav.“FoundationDB: A Distributed Unbundled Transactional Key Value Store.” At ACM International Conference on Management of Data (SIGMOD), June 2021. doi:10.1145/3448016.3457559
-
-[9 ] Theo Härder and Andreas Reuter.“Principles of Transaction-Oriented Database Recovery.” ACM Computing Surveys, volume 15, issue 4, pages 287–317, December 1983. doi:10.1145/289.291
-
-[10 ] Peter Bailis, Alan Fekete, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“HAT, not CAP: Towards Highly Available Transactions.” At 14th USENIX Workshop on Hot Topics in Operating Systems (HotOS), May 2013.
-
-[11 ] Armando Fox, Steven D. Gribble, Yatin Chawathe, Eric A. Brewer, and Paul Gauthier.“Cluster-Based Scalable Network Services.” At 16th ACM Symposium on Operating Systems Principles (SOSP), October 1997. doi:10.1145/268998.266662
-
-[12 ] Tony Andrews.“Enforcing Complex Constraints in Oracle.” tonyandrews.blogspot.co.uk, October 2004. Archived at archive.org
-
-[13 ] Philip A. Bernstein, Vassos Hadzilacos, and Nathan Goodman. Concurrency Control and Recovery in Database Systems. Addison-Wesley, 1987. ISBN: 9780201107159. Available online at microsoft.com.
-
-[14 ] Alan Fekete, Dimitrios Liarokapis, Elizabeth O’Neil, Patrick O’Neil, and Dennis Shasha.“Making Snapshot Isolation Serializable.” ACM Transactions on Database Systems, volume 30, issue 2, pages 492–528, June 2005. doi:10.1145/1071610.1071615
-
-[15 ] Mai Zheng, Joseph Tucek, Feng Qin, and Mark Lillibridge.“Understanding the Robustness of SSDs Under Power Fault.” At 11th USENIX Conference on File and Storage Technologies (FAST), February 2013.
-
-[16 ] Laurie Denness.“SSDs: A Gift and a Curse.” laur.ie, June 2015. Archived at perma.cc/6GLP-BX3T
-
-[17 ] Adam Surak.“When Solid State Drives Are Not That Solid.” blog.algolia.com, June 2015. Archived at perma.cc/CBR9-QZEE
-
-[18 ] Hewlett Packard Enterprise.“Bulletin: (Revision) HPE SAS Solid State Drives—Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 32,768 Hours of Operation.” support.hpe.com, November 2019. Archived at perma.cc/CZR4-AQBS
-
-[19 ] Craig Ringer et al.“PostgreSQL’s Handling of fsync() Errors Is Unsafe and Risks Data Loss at Least on XFS.” Email thread on pgsql-hackers mailing list, postgresql.org, March 2018. Archived at perma.cc/5RKU-57FL
-
-[20 ] Anthony Rebello, Yuvraj Patel, Ramnatthan Alagappan, Andrea C. Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau.“Can Applications Recover from fsync Failures?” At USENIX Annual Technical Conference (ATC), July 2020.
-
-[21 ] Thanumalayan Sankaranarayana Pillai, Vijay Chidambaram, Samer Al-Kiswany, Andrea C. Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau.“Crash Consistency: Rethinking the Fundamental Abstractions of the File System.” ACM Queue, volume 13, issue 7, pages 20–28, July 2015. doi:10.1145/2800695.2801719
-
-[22 ] Thanumalayan Sankaranarayana Pillai, Vijay Chidambaram, Samer Al-Kiswany, Andrea C. Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau.“All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications.” At 11th USENIX Symposium on Operating Systems Design and Implementation (OSDI), October 2014.
-
-[23 ] Chris Siebenmann.“Unix’s File Durability Problem.” utcc.utoronto.ca, April 2016. Archived at perma.cc/VSS8-5MC4
-
-[24 ] Aishwarya Ganesan, Ramnatthan Alagappan, Andrea C. Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau.“Redundancy Does Not Imply Fault Tolerance: Analysis of Distributed Storage Reactions to Single Errors and Corruptions.” At 15th USENIX Conference on File and Storage Technologies (FAST), February 2017.
-
-[25 ] Lakshmi N. Bairavasundaram, Garth R. Goodson, Bianca Schroeder, Andrea C. Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau.“An Analysis of Data Corruption in the Storage Stack.” At 6th USENIX Conference on File and Storage Technologies (FAST), February 2008.
-
-[26 ] Richard van der Hoff.“How We Discovered, and Recovered from, Postgres Corruption on the matrix.org Homeserver.” matrix.org, July 2025. Archived at perma.cc/CDF5-NRBK
-
-[27 ] Bianca Schroeder, Raghav Lagisetty, and Arif Merchant.“Flash Reliability in Production: The Expected and the Unexpected.” At 14th USENIX Conference on File and Storage Technologies (FAST), February 2016.
-
-[28 ] Don Allison.“SSD Storage—Ignorance of Technology Is No Excuse.” blog.korelogic.com, March 2015. Archived at perma.cc/9QN4-9SNJ
-
-[29 ] Gordon Mah Ung.“Debunked: Your SSD Won’t Lose Data If Left Unplugged After All.” pcworld.com, May 2015. Archived at perma.cc/S46H-JUDU
-
-[30 ] Martin Kleppmann.“Hermitage: Testing the ‘I’ in ACID.” martin.kleppmann.com, November 2014. Archived at perma.cc/KP2Y-AQGK
-
-[31 ] Vlad Mihalcea.“The Race Condition That Led to Flexcoin Bankruptcy.” vladmihalcea.com, February 2025. Archived at perma.cc/RRK5-TFAU
-
-[32 ] Todd Warszawski and Peter Bailis.“ACIDRain: Concurrency-Related Attacks on Database-Backed Web Applications.” At ACM International Conference on Management of Data (SIGMOD), May 2017. doi:10.1145/3035918.3064037
-
-[33 ] Tristan D’Agosta.“BTC Stolen from Poloniex.” bitcointalk.org, March 2014. Archived at perma.cc/YHA6-4C5D
-
-[34 ] bitcointhief2.“How I Stole Roughly 100 BTC from an Exchange and How I Could Have Stolen More!” reddit.com, February 2014. Archived at archive.org
-
-[35 ] Sudhir Jorwekar, Alan Fekete, Krithi Ramamritham, and S. Sudarshan.“Automating the Detection of Snapshot Isolation Anomalies.” At 33rd International Conference on Very Large Data Bases (VLDB), September 2007.
-
-[36 ] Michael Melanson.“Transactions: The Limits of Isolation.” michaelmelanson.net, November 2014. Archived at perma.cc/RG5R-KMYZ
-
-[37 ] Edward Kim.“How ACH Works: A Developer Perspective—Part 1.” engineering.gusto.com, April 2014. Archived at perma.cc/7B2H-PU94
-
-[38 ] Hal Berenson, Philip A. Bernstein, Jim N. Gray, Jim Melton, Elizabeth O’Neil, and Patrick O’Neil.“A Critique of ANSI SQL Isolation Levels.” At ACM International Conference on Management of Data (SIGMOD), May 1995. doi:10.1145/568271.223785
-
-[39 ] Atul Adya.“Weak Consistency: A Generalized Theory and Optimistic Implementations for Distributed Transactions.” PhD thesis, Massachusetts Institute of Technology, March 1999. Archived at perma.cc/E97M-HW5Q
-
-[40 ] Peter Bailis, Aaron Davidson, Alan Fekete, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“Highly Available Transactions: Virtues and Limitations.” Proceedings of the VLDB Endowment, volume 7, issue 3, pages 181–192, November 2013. doi:10.14778/2732232.2732237.
-
-[41 ] Natacha Crooks, Youer Pu, Lorenzo Alvisi, and Allen Clement.“Seeing Is Believing: A Client-Centric Specification of Database Isolation.” At ACM Symposium on Principles of Distributed Computing (PODC), July 2017. doi:10.1145/3087801.3087802
-
-[42 ] Bruce Momjian.“MVCC Unmasked.” momjian.us, July 2014. Archived at perma.cc/KQ47-9GYB
-
-[43 ] Peter Alvaro and Kyle Kingsbury.“MySQL 8.0.34.” jepsen.io, December 2023. Archived at perma.cc/HGE2-Z878
-
-[44 ] Egor Rogov. PostgreSQL 14 Internals. Postgres Professional, April 2023. Archived at perma.cc/FRK2-D7WB
-
-[45 ] Hironobu Suzuki.“The Internals of PostgreSQL.” interdb.jp, 2017.
-
-[46 ] Rohan Reddy Alleti.“Internals of MVCC in Postgres: Hidden Costs of Updates vs Inserts.” medium.com, March 2025. Archived at perma.cc/3ACX-DFXT
-
-[47 ] Andy Pavlo and Bohan Zhang.“The Part of PostgreSQL We Hate the Most.” cs.cmu.edu, April 2023. Archived at perma.cc/XSP6-3JBN
-
-[48 ] Yingjun Wu, Joy Arulraj, Jiexi Lin, Ran Xian, and Andrew Pavlo.“An Empirical Evaluation of In-Memory Multi-Version Concurrency Control.” Proceedings of the VLDB Endowment, volume 10, issue 7, pages 781–792, March 2017. doi:10.14778/3067421.3067427
-
-[49 ] Nikita Prokopov.“Unofficial Guide to Datomic Internals.” tonsky.me, May 2014. Archived at perma.cc/ULM2-T2FW
-
-[50 ] Daniil Svetlov.“A Practical Guide to Taming Postgres Isolation Anomalies.” dansvetlov.me, March 2025. Archived at perma.cc/L7LE-TDLS
-
-[51 ] Nate Wiger.“An Atomic Rant.” nateware.com, February 2010. Archived at perma.cc/5ZYB-PE44
-
-[52 ] James Coglan.“Reading and Writing, Part 3: Web Applications.” blog.jcoglan.com, October 2020. Archived at perma.cc/A7EK-PJVS
-
-[53 ] Peter Bailis, Alan Fekete, Michael J. Franklin, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“Feral Concurrency Control: An Empirical Investigation of Modern Application Integrity.” At ACM International Conference on Management of Data (SIGMOD), June 2015. doi:10.1145/2723372.2737784
-
-[54 ] Jaana Dogan.“Things I Wished More Developers Knew About Databases.” rakyll.medium.com, April 2020. Archived at perma.cc/6EFK-P2TD
-
-[55 ] Michael J. Cahill, Uwe Röhm, and Alan Fekete.“Serializable Isolation for Snapshot Databases.” At ACM International Conference on Management of Data (SIGMOD), June 2008. doi:10.1145/1376616.1376690
-
-[56 ] Dan R. K. Ports and Kevin Grittner.“Serializable Snapshot Isolation in PostgreSQL.” Proceedings of the VLDB Endowment, volume 5, issue 12, pages 1850–1861, August 2012. doi:10.14778/2367502.2367523
-
-[57 ] Douglas B. Terry, Marvin M. Theimer, Karin Petersen, Alan J. Demers, Mike J. Spreitzer and Carl H. Hauser.“Managing Update Conflicts in Bayou, a Weakly Connected Replicated Storage System.” At 15th ACM Symposium on Operating Systems Principles (SOSP), December 1995. doi:10.1145/224056.224070
-
-[58 ] Hans-Jürgen Schönig.“Constraints over Multiple Rows in PostgreSQL.” cybertec-postgresql.com, June 2021. Archived at perma.cc/2TGH-XUPZ
-
-[59 ] Michael Stonebraker, Samuel Madden, Daniel J. Abadi, Stavros Harizopoulos, Nabil Hachem, and Pat Helland.“The End of an Architectural Era (It’s Time for a Complete Rewrite).” At 33rd International Conference on Very Large Data Bases (VLDB), September 2007.
-
-[60 ] John Hugg.“H-Store/VoltDB Architecture vs. CEP Systems and Newer Streaming Architectures.” At Data Scale Boston, November 2014.
-
-[61 ] Robert Kallman, Hideaki Kimura, Jonathan Natkins, Andrew Pavlo, Alexander Rasin, Stanley Zdonik, Evan P. C. Jones, Samuel Madden, Michael Stonebraker, Yang Zhang, John Hugg, and Daniel J. Abadi.“H-Store: A High-Performance, Distributed Main Memory Transaction Processing System.” Proceedings of the VLDB Endowment, volume 1, issue 2, pages 1496–1499, August 2008. doi:10.14778/1454159.1454211
-
-[62 ] Rich Hickey.“The Architecture of Datomic.” infoq.com, November 2012. Archived at perma.cc/5YWU-8XJK
-
-[63 ] John Hugg.“Debunking Myths About the VoltDB In-Memory Database.” dzone.com, May 2014. Archived at perma.cc/2Z9N-HPKF
-
-[64 ] Xinjing Zhou, Viktor Leis, Xiangyao Yu, and Michael Stonebraker.“OLTP Through the Looking Glass 16 Years Later: Communication Is the New Bottleneck.” At 15th Annual Conference on Innovative Data Systems Research (CIDR), January 2025. Archived at perma.cc/Q33D-K9YE
-
-[65 ] Xinjing Zhou, Xiangyao Yu, Goetz Graefe, and Michael Stonebraker.“Lotus: Scalable Multi-Partition Transactions On Single-Threaded Partitioned Databases.” Proceedings of the VLDB Endowment (PVLDB), volume 15, issue 11, pages 2939–2952, July 2022. doi:10.14778/3551793.3551843
-
-[66 ] Joseph M. Hellerstein, Michael Stonebraker, and James Hamilton.“Architecture of a Database System.” Foundations and Trends in Databases, volume 1, issue 2, pages 141–259, November 2007. doi:10.1561/1900000002
-
-[67 ] Michael J. Cahill.“Serializable Isolation for Snapshot Databases.” PhD thesis, University of Sydney, July 2009. Archived at perma.cc/727J-NTMP
-
-[68 ] Cristian Diaconu, Craig Freedman, Erik Ismert, Per-Åke Larson, Pravin Mittal, Ryan Stonecipher, Nitin Verma, and Mike Zwilling.“Hekaton: SQL Server’s Memory-Optimized OLTP Engine.” At ACM SIGMOD International Conference on Management of Data (SIGMOD), June 2013. doi:10.1145/2463676.2463710
-
-[69 ] Thomas Neumann, Tobias Mühlbauer, and Alfons Kemper.“Fast Serializable Multi-Version Concurrency Control for Main-Memory Database Systems.” At ACM SIGMOD International Conference on Management of Data (SIGMOD), May 2015. doi:10.1145/2723372.2749436
-
-[70 ] D. Z. Badal.“Correctness of Concurrency Control and Implications in Distributed Databases.” At 3rd International IEEE Computer Software and Applications Conference (COMPSAC), November 1979. doi:10.1109/CMPSAC.1979.762563
-
-[71 ] Rakesh Agrawal, Michael J. Carey, and Miron Livny.“Concurrency Control Performance Modeling: Alternatives and Implications.” ACM Transactions on Database Systems (TODS), volume 12, issue 4, pages 609–654, December 1987. doi:10.1145/32204.32220
-
-[72 ] Marc Brooker.“Snapshot Isolation vs. Serializability.” brooker.co.za, December 2024. Archived at perma.cc/5TRC-CR5G
-
-[73 ] B. G. Lindsay, P. G. Selinger, C. Galtieri, J. N. Gray, R. A. Lorie, T. G. Price, F. Putzolu, I. L. Traiger, and B. W. Wade.“Notes on Distributed Databases.” IBM Research, Research Report RJ2571(33471), July 1979. Archived at perma.cc/EPZ3-MHDD
-
-[74 ] C. Mohan, Bruce G. Lindsay, and Ron Obermarck.“Transaction Management in the R* Distributed Database Management System.” ACM Transactions on Database Systems, volume 11, issue 4, pages 378–396, December 1986. doi:10.1145/7239.7266
-
-[75 ] X/Open Company Ltd.“Distributed Transaction Processing: The XA Specification.” Technical Standard XO/CAE/91/300, December 1991. ISBN: 9781872630243, archived at perma.cc/Z96H-29JB
-
-[76 ] Ivan Silva Neto and Francisco Reverbel.“Lessons Learned from Implementing WS-Coordination and WS-AtomicTransaction.” At 7th IEEE/ACIS International Conference on Computer and Information Science (ICIS), May 2008. doi:10.1109/ICIS.2008.75
-
-[77 ] James E. Johnson, David E. Langworthy, Leslie Lamport, and Friedrich H. Vogt.“Formal Specification of a Web Services Protocol.” At 1st International Workshop on Web Services and Formal Methods (WS-FM), February 2004. doi:10.1016/j.entcs.2004.02.022
-
-[78 ] Jim Gray.“The Transaction Concept: Virtues and Limitations.” At 7th International Conference on Very Large Data Bases (VLDB), September 1981.
-
-[79 ] Dale Skeen.“Nonblocking Commit Protocols.” At ACM International Conference on Management of Data (SIGMOD), April 1981. doi:10.1145/582318.582339
-
-[80 ] Gregor Hohpe.“Your Coffee Shop Doesn’t Use Two-Phase Commit.” IEEE Software, volume 22, issue 2, pages 64–66, March 2005. doi:10.1109/MS.2005.52
-
-[81 ] Pat Helland.“Life Beyond Distributed Transactions: An Apostate’s Opinion.” At 3rd Biennial Conference on Innovative Data Systems Research (CIDR), January 2007. Archived at perma.cc/FC4F-AHGH
-
-[82 ] Jonathan Oliver.“My Beef with MSDTC and Two-Phase Commits.” blog.jonathanoliver.com, April 2011. Archived at perma.cc/K8HF-Z4EN
-
-[83 ] Oren Eini (Ahende Rahien).“The Fallacy of Distributed Transactions.” ayende.com, July 2014. Archived at perma.cc/VB87-2JEF
-
-[84 ] Clemens Vasters.“Transactions in Windows Azure (with Service Bus)—An Email Discussion.” learn.microsoft.com, July 2012. Archived at perma.cc/4EZ9-5SKW
-
-[85 ] Ajmer Dhariwal.“Orphaned MSDTC Transactions (-2 spids).” eraofdata.com, December 2008. Archived at perma.cc/YG6F-U34C
-
-[86 ] Paul Randal.“Real World Story of DBCC PAGE Saving the Day.” sqlskills.com, June 2013. Archived at perma.cc/2MJN-A5QH
-
-[87 ] Guozhang Wang, Lei Chen, Ayusman Dikshit, Jason Gustafson, Boyang Chen, Matthias J. Sax, John Roesler, Sophie Blee-Goldman, Bruno Cadonna, Apurva Mehta, Varun Madan, and Jun Rao.“Consistency and Completeness: Rethinking Distributed Stream Processing in Apache Kafka.” At ACM International Conference on Management of Data (SIGMOD), June 2021. doi:10.1145/3448016.3457556
-
 <!-- Source: ch09.html -->
 
 9장. 분산 시스템의 문제
@@ -6072,7 +4904,7 @@ XA의 가장 큰 문제는 다음을 통해 수정할 수 있습니다:
 
 이것은 컴퓨터 설계의 의도적인 선택입니다. 내부 결함이 발생하면 컴퓨터가 잘못된 결과를 반환하는 것보다 완전히 다운되는 것을 선호합니다. 잘못된 결과는 다루기 어렵고 혼란스럽기 때문입니다. 따라서 컴퓨터는 구현에 대한 모호한 물리적 현실을 숨기고 수학적 완전성으로 작동하는 이상화된 시스템 모델을 제시합니다. CPU 명령어는 항상 같은 일을 수행하고, 메모리나 디스크에 데이터를 쓰면 해당 데이터는 손상되지 않고 무작위로 손상되지 않습니다. "하드웨어 및 소프트웨어 결함"에서 논의된 바와 같이 이는 실제로 사실이 아닙니다. 현실에서는 데이터가 silenzously 손상되고 CPU가 때때로 잘못된 결과를 침묵으로 반환하지만, 충분히 드물게 발생하여 무시할 수 있습니다.
 
-여러 컴퓨터에 분산된 소프트웨어를 작성할 때, 즉 네트워크로 연결된 여러 컴퓨터에서 소프트웨어를 작성할 때 상황은 근본적으로 다릅니다. 분산 시스템에서는 결함이 훨씬 더 자주 발생하므로 더 이상 무시할 수 없으며, 물리적 세계의 복잡한 현실과 직면할 수밖에 없습니다. 물리적 세계에서는 놀랍도록 다양한 일이 잘못될 수 있습니다(다음 anecdote 참조):
+여러 컴퓨터에 분산된 소프트웨어를 작성할 때, 즉 네트워크로 연결된 여러 컴퓨터에서 소프트웨어를 작성할 때 상황은 근본적으로 다릅니다. 분산 시스템에서는 결함이 훨씬 더 자주 발생하므로 더 이상 무시할 수 없으며, 물리적 세계의 복잡한 현실과 직면할 수밖에 없습니다. 물리적 세계에서는 놀랍도록 다양한 일이 잘못될 수 있습니다:
 
 > 코다 헤일
 
@@ -6091,7 +4923,7 @@ XA의 가장 큰 문제는 다음을 통해 수정할 수 있습니다:
 - 요청이 손실되었을 수 있습니다(아마도 누군가 네트워크 케이블을 뽑았을 수 있음).
 - 요청이 큐에 대기 중이며 나중에 전달될 수 있습니다(아마도 네트워크 또는 수신자가 과부하 상태일 수 있음).
 - 원격 노드가 실패했을 수 있습니다(아마도 크래시되었거나 전원이 꺼졌을 수 있음).
-- 원격 노드가 일시적으로 응답을 중지했을 수 있습니다(아마도 긴 GC 일시 중지("프로세스 일시 중지" 참조)를 경험 중일 수 있음), 하지만 나중에 응답을 시작할 것입니다.
+- 원격 노드가 일시적으로 응답을 중지했을 수 있습니다(아마도 긴 GC 일시 중지를 경험 중일 수 있음), 하지만 나중에 응답을 시작할 것입니다.
 - 원격 노드가 요청을 처리했지만, 응답이 네트워크에서 손실되었을 수 있습니다(아마도 네트워크 스위치가 잘못 구성되었을 수 있음).
 - 원격 노드가 요청을 처리했지만, 응답이 지연되어 나중에 전달될 수 있습니다(아마도 네트워크 또는 사용자 자신의 머신이 과부하 상태일 수 있음).
 
@@ -6106,7 +4938,7 @@ XA의 가장 큰 문제는 다음을 통해 수정할 수 있습니다:
 네트워크 패킷은 최대 크기가 있습니다(일반적으로 수 킬로바이트). 그러나 많은 애플리케이션은 한 패킷에 담기에는 너무 큰 메시지(요청, 응답)를 보내야 합니다. 이러한 애플리케이션은 대부분 TCP(Transmission Control Protocol)를 사용하여 연결을 설정하고, 큰 데이터 스트림을 개별 패킷으로 분할한 다음 수신 측에서 다시 조립합니다.
 
 **[참고]**
-> 여기서 TCP에 대해 말하는 대부분의 내용은 그보다 더 최근의 대안인 QUIC, WebRTC에서 사용되는 스트림 제어 전송 프로토콜(SCTP), BitTorrent의 uTP 프로토콜 및 기타 전송 프로토콜에도 적용됩니다. UDP와의 비교는 "TCP 대 UDP"를 참조하십시오.
+> 여기서 TCP에 대해 말하는 대부분의 내용은 그보다 더 최근의 대안인 QUIC, WebRTC에서 사용되는 스트림 제어 전송 프로토콜(SCTP), BitTorrent의 uTP 프로토콜 및 기타 전송 프로토콜에도 적용됩니다.
 
 TCP는 종종 "신뢰성 있는" 전달을 제공한다고 설명됩니다. 즉, 손실된 패킷을 감지하고 재전송하며, 재정렬된 패킷을 감지하여 올바른 순서로 조립하고, 간단한 체크섬을 사용하여 패킷 손상을 감지한다는 의미입니다. 또한 TCP는 네트워크나 수신 노드에 과부하를 주지 않으면서 데이터를 가능한 한 빠르게 전송할 수 있는 속도를 파악합니다. 이를 혼잡 제어, 흐름 제어 또는 백프레셔라고 합니다.
 
@@ -6116,7 +4948,7 @@ TCP는 종종 "신뢰성 있는" 전달을 제공한다고 설명됩니다. 즉,
 
 TCP 연결이 오류와 함께 종료되는 경우(예: 원격 노드가 크래시되거나 네트워크가 중단된 경우), 원격 노드가 실제로 얼마나 많은 데이터를 처리했는지 알 수 있는 방법이 불행히도 없습니다. 패킷이 전달되었다는 확인 응답을 받더라도, 이는 원격 노드의 운영 체제 커널이 패킷을 수신했다는 뜻일 뿐, 애플리케이션이 해당 데이터를 처리하기 전에 크래시했을 수 있습니다. 요청이 성공했음을 확신하려면 애플리케이션 자체로부터의 긍정적인 응답이 필요합니다.
 
-그럼에도 불구하고 TCP는 하나의 패킷에 담기에는 너무 큰 메시지를 보내고 받는 편리한 방법을 제공하기 때문에 매우 유용합니다. 일단 TCP 연결이 설정되면, 여러 요청과 응답을 보낼 수 있습니다. 이는 일반적으로 뒤따르는 메시지의 바이트 길이를 나타내는 헤더를 먼저 보낸 다음 실제 메시지를 보내는 방식으로 수행됩니다. HTTP 및 많은 RPC 프로토콜("서비스 간의 데이터 흐름: REST 및 RPC" 참조)은 이와 같이 작동합니다.
+그럼에도 불구하고 TCP는 하나의 패킷에 담기에는 너무 큰 메시지를 보내고 받는 편리한 방법을 제공하기 때문에 매우 유용합니다. 일단 TCP 연결이 설정되면, 여러 요청과 응답을 보낼 수 있습니다. 이는 일반적으로 뒤따르는 메시지의 바이트 길이를 나타내는 헤더를 먼저 보낸 다음 실제 메시지를 보내는 방식으로 수행됩니다. HTTP 및 많은 RPC 프로토콜은 이와 같이 작동합니다.
 
 #### 네트워크 결함의 실태
 
@@ -6133,18 +4965,18 @@ TCP 연결이 오류와 함께 종료되는 경우(예: 원격 노드가 크래�
 
 ### 네트워크 파티션
 
-네트워크 파티션(network partition) 또는 넷스플릿(netsplit)이라는 용어는 네트워크 결함으로 인해 네트워크의 일부가 나머지로부터 분리될 때 사용됩니다. 그러나 이는 본질적으로 다른 종류의 네트워크 중단과 다르지 않습니다. 네트워크 파티션은 스토리지 시스템의 샤딩(때때로 파티셔닝이라고도 함, 7장 참조)과는 관련이 없습니다.
+네트워크 파티션(network partition) 또는 넷스플릿(netsplit)이라는 용어는 네트워크 결함으로 인해 네트워크의 일부가 나머지로부터 분리될 때 사용됩니다. 그러나 이는 본질적으로 다른 종류의 네트워크 중단과 다르지 않습니다. 네트워크 파티션은 스토리지 시스템의 샤딩(때때로 파티셔닝이라고도 함)과는 관련이 없습니다.
 
 네트워크 결함에 대한 오류 처리가 정의되고 테스트되지 않으면, 임의의 나쁜 일이 발생할 수 있습니다. 예를 들어, 네트워크가 복구된 후에도 클러스터가 데드락되어 영구적으로 요청을 처리하지 못할 수 있거나, 잠재적으로 모든 데이터를 삭제할 수도 있습니다. 소프트웨어가 예상치 못한 상황에 놓이면 임의의 예상치 못한 동작을 할 수 있습니다.
 
-네트워크 결함을 처리한다는 것은 반드시 그것을 견뎌야 한다는 의미는 아닙니다. 네트워크가 일반적으로 상당히 신뢰할 수 있다면, 네트워크에 문제가 있을 때 사용자에게 오류 메시지를 표시하는 것도 유효한 접근 방식일 수 있습니다. 그러나 소프트웨어가 네트워크 문제에 어떻게 반응하는지 알고 시스템이 복구될 수 있도록 하는 것은 필요합니다. 의도적으로 네트워크 문제를 유발하고 시스템의 반응을 테스트하는 것이 의미가 있을 수 있습니다("결함 주입" 참조).
+네트워크 결함을 처리한다는 것은 반드시 그것을 견뎌야 한다는 의미는 아닙니다. 네트워크가 일반적으로 상당히 신뢰할 수 있다면, 네트워크에 문제가 있을 때 사용자에게 오류 메시지를 표시하는 것도 유효한 접근 방식일 수 있습니다. 그러나 소프트웨어가 네트워크 문제에 어떻게 반응하는지 알고 시스템이 복구될 수 있도록 하는 것은 필요합니다. 의도적으로 네트워크 문제를 유발하고 시스템의 반응을 테스트하는 것이 의미가 있을 수 있습니다.
 
 장애 감지
 
 많은 시스템이 결함이 있는 노드를 자동으로 감지해야 합니다. 예를 들어:
 
 - 로드 밸런서는 죽은 노드(즉, 로테이션에서 제외)로 요청을 보내는 것을 중단해야 합니다.
-- 단일 리더 복제를 사용하는 분산 데이터베이스에서 리더가 실패하면 팔로워 중 하나가 새로운 리더로 승격되어야 합니다("노드 장애 처리" 참조).
+- 단일 리더 복제를 사용하는 분산 데이터베이스에서 리더가 실패하면 팔로워 중 하나가 새로운 리더로 승격되어야 합니다.
 
 불행히도, 네트워크에 대한 불확실성으로 인해 노드가 작동 중인지 여부를 판단하기가 어렵습니다. 특정 상황에서는 무언가 작동하지 않는다는 명시적인 피드백을 받을 수 있습니다:
 
@@ -6163,11 +4995,11 @@ TCP 연결이 오류와 함께 종료되는 경우(예: 원격 노드가 크래�
 
 노드를 너무 일찍 죽은 것으로 선언하는 것은 문제가 됩니다. 노드가 실제로 살아있어서 작업(예: 이메일 전송)을 수행 중인데, 다른 노드가 이를 인계받으면 해당 작업이 두 번 수행될 수 있습니다. 이 문제는 "지식, 진실, 그리고 거짓" 및 10장과 12장에서 더 자세히 논의할 것입니다.
 
-노드가 죽은 것으로 선언되면, 그 책임은 다른 노드로 이전되어야 하며, 이는 해당 노드와 네트워크에 추가 부하를 발생시킵니다. 시스템이 이미 높은 부하로 어려움을 겪고 있다면, 노드를 너무 일찍 죽은 것으로 선언하는 것은 문제를 악화시킬 수 있습니다. 특히, 노드가 실제로 죽은 것이 아니라 과부하로 인해 응답이 느린 것일 수 있는데, 그 부하를 다른 노드로 이전하면 연쇄적 실패(cascading failure)가 발생할 수 있습니다(극단적인 경우, 모든 노드가 서로를 죽은 것으로 선언하여 모든 것이 작동하지 않게 됩니다("과부하 상태에서 회복되지 않는 시스템" 참조)).
+노드가 죽은 것으로 선언되면, 그 책임은 다른 노드로 이전되어야 하며, 이는 해당 노드와 네트워크에 추가 부하를 발생시킵니다. 시스템이 이미 높은 부하로 어려움을 겪고 있다면, 노드를 너무 일찍 죽은 것으로 선언하는 것은 문제를 악화시킬 수 있습니다. 특히, 노드가 실제로 죽은 것이 아니라 과부하로 인해 응답이 느린 것일 수 있는데, 그 부하를 다른 노드로 이전하면 연쇄적 실패(cascading failure)가 발생할 수 있습니다(극단적인 경우, 모든 노드가 서로를 죽은 것으로 선언하여 모든 것이 작동하지 않게 됩니다).
 
 네트워크가 패킷에 대해 최대 지연을 보장하는 가상의 시스템을 상상해 보십시오. 모든 패킷은 시간 d 이내에 전달되거나 손실되며, 배달에 d보다 오래 걸리지 않습니다. 또한, 실패하지 않은 노드는 항상 시간 r 이내에 요청을 처리한다고 보장할 수 있다고 가정합니다. 이 경우, 모든 성공적인 요청이 시간 2d + r 이내에 응답을 받을 것이라고 보장할 수 있으며, 이 시간 내에 응답을 받지 못하면 네트워크 또는 원격 노드가 작동하지 않는 것으로 알 수 있습니다. 이것이 사실이라면 2d + r이 적절한 타임아웃이 될 것입니다.
 
-불행히도, 우리가 작업하는 대부분의 시스템은 이러한 보장을 두 가지 중 어느 것도 제공하지 않습니다. 비동기 네트워크는 무한 지연을 가지며(패킷을 가능한 한 빨리 전달하려고 하지만, 패킷이 도착하는 데 걸리는 시간에는 상한이 없음), 대부분의 서버 구현은 요청을 최대 시간 내에 처리할 것이라고 보장할 수 없습니다("응답 시간 보장 제공" 참조). 장애 감지를 위해 시스템이 대부분의 경우 빠른 것만으로는 충분하지 않습니다. 타임아웃이 낮으면 왕복 시간의 일시적인 급증만으로도 시스템이 균형을 잃을 수 있습니다.
+불행히도, 우리가 작업하는 대부분의 시스템은 이러한 보장을 두 가지 중 어느 것도 제공하지 않습니다. 비동기 네트워크는 무한 지연을 가지며(패킷을 가능한 한 빨리 전달하려고 하지만, 패킷이 도착하는 데 걸리는 시간에는 상한이 없음), 대부분의 서버 구현은 요청을 최대 시간 내에 처리할 것이라고 보장할 수 없습니다. 장애 감지를 위해 시스템이 대부분의 경우 빠른 것만으로는 충분하지 않습니다. 타임아웃이 낮으면 왕복 시간의 일시적인 급증만으로도 시스템이 균형을 잃을 수 있습니다.
 
 ##### 네트워크 혼잡과 큐잉
 
@@ -6226,7 +5058,7 @@ TCP 연결이 오류와 함께 종료되는 경우(예: 원격 노드가 크래�
 
 반면에 인터넷은 네트워크 대역폭을 동적으로 공유합니다. 송신자들은 패킷을 가능한 한 빨리 전송하기 위해 서로 밀치고 밀리며, 네트워크 스위치는 시시각각으로 어떤 패킷을 보낼지(즉, 대역폭 할당)를 결정합니다. 이 접근 방식은 큐잉이라는 단점이 있지만, 장점은 선의 활용도를 극대화한다는 것입니다. 선은 고정된 비용이 있으므로, 더 잘 활용할수록 전송하는 각 바이트당 비용이 더 저렴해집니다.
 
-CPU에서도 유사한 상황이 발생합니다. 여러 스레드 간에 각 CPU 코어를 동적으로 공유하는 경우, 한 스레드는 다른 스레드가 실행되는 동안 운영 체제의 실행 큐에서 기다려야 하므로, 스레드는 다양한 길이로 일시 중지될 수 있습니다. 그러나 이는 각 스레드에 고정된 수의 CPU 사이클을 할당하는 것보다 하드웨어를 더 잘 활용합니다("응답 시간 보장 제공" 참조). 더 나은 하드웨어 활용도 때문에 클라우드 플랫폼은 여러 고객의 서로 다른 VM을 동일한 물리적 머신에서 실행합니다.
+CPU에서도 유사한 상황이 발생합니다. 여러 스레드 간에 각 CPU 코어를 동적으로 공유하는 경우, 한 스레드는 다른 스레드가 실행되는 동안 운영 체제의 실행 큐에서 기다려야 하므로, 스레드는 다양한 길이로 일시 중지될 수 있습니다. 그러나 이는 각 스레드에 고정된 수의 CPU 사이클을 할당하는 것보다 하드웨어를 더 잘 활용합니다. 더 나은 하드웨어 활용도 때문에 클라우드 플랫폼은 여러 고객의 서로 다른 VM을 동일한 물리적 머신에서 실행합니다.
 
 정적 리소스 파티셔닝(예: 전용 하드웨어 및 대역폭 전용 할당)이 특정 환경에서는 지연 시간 보장을 달성할 수 있습니다. 그러나 이는 활용도 감소라는 대가를 치르며, 즉 더 비싸집니다. 반면, 동적 리소스 파티셔닝을 통한 다중 테넌시는 더 나은 활용도를 제공하므로 더 저렴하지만, 가변 지연 시간이라는 단점이 있습니다.
 
@@ -6269,7 +5101,7 @@ CPU에서도 유사한 상황이 발생합니다. 여러 스레드 간에 각 CP
 
 시각 시계는 직관적으로 시계가 기대하는 대로 작동합니다. 즉, 캘린더에 따른 현재 날짜와 시간(월클락 시간, wall-clock time)을 반환합니다. 예를 들어, Linux의 `clock_gettime(CLOCK_REALTIME)` 및 Java의 `System.currentTimeMillis`는 그리력에 따른 1970년 1월 1일 자정 UTC를 기준으로 하는 에포크 이후의 초(또는 밀리초) 수를 반환하며, 윤초는 계산하지 않습니다. 일부 시스템은 다른 기준 날짜를 사용합니다(Linux 시계는 real-time이라고 불리지만, 이는 실시간 운영 체제와는 아무 관련이 없으며, 이는 "응답 시간 보장 제공"에서 논의됨).
 
-시각 시계는 일반적으로 NTP와 동기화되므로, 한 머신의 타임스탬프는(이상적으로) 다른 머신의 타임스탬프와 동일하게 해석됩니다. 그러나 시각 시계에는 다양한 기이한 특성이 있습니다(다음 섹션 참조). 특히, 로컬 시계가 NTP 서버보다 너무 앞서 있는 경우, 시계가 강제로 재설정되어 이전 시점으로 점프하는 것처럼 보일 수 있습니다. 이러한 점프 및 윤초로 인한 유사한 점프는 시각 시계를 경과 시간 측정에는 적합하지 않게 만듭니다.
+시각 시계는 일반적으로 NTP와 동기화되므로, 한 머신의 타임스탬프는(이상적으로) 다른 머신의 타임스탬프와 동일하게 해석됩니다. 그러나 시각 시계에는 다양한 기이한 특성이 있습니다. 특히, 로컬 시계가 NTP 서버보다 너무 앞서 있는 경우, 시계가 강제로 재설정되어 이전 시점으로 점프하는 것처럼 보일 수 있습니다. 이러한 점프 및 윤초로 인한 유사한 점프는 시각 시계를 경과 시간 측정에는 적합하지 않게 만듭니다.
 
 시각 시계는 서머시간(DST)의 시작과 종료로 인해 점프가 발생할 수도 있지만, UTC를 항상 시간대로 사용하면 이를 피할 수 있습니다(UTC에는 서머시간이 없음). 역사적으로 이러한 시계는 상당히 거친 해상도(예: 이전 Windows 시스템에서 10ms 단계로 이동)를 가졌습니다. 최근 시스템에서는 이 문제가 덜합니다.
 
@@ -6327,7 +5159,7 @@ NTP는 로컬 석영이 NTP 서버보다 빠르게 또는 느리게 이동하는
 이 문제는 값을 덮어쓸 때, 새로운 값이 작성자의 로컬 시계보다 앞선 타임스탬프라도 항상 덮어쓴 값보다 더 큰 타임스탬프를 갖도록 함으로써 방지할 수 있습니다. 그러나 이를 위해서는 가장 큰 기존 타임스탬프를 찾기 위한 추가 읽기 비용이 발생합니다. Cassandra 및 ScyllaDB를 포함한 일부 시스템은 이 추가 왕복을 피하고 단순히 클라이언트 시계의 타임스탬프와 함께 LWW 정책을 사용합니다. 이 접근 방식에는 심각한 문제가 있습니다:
 
 - 데이터베이스 쓰기가 신비롭게 사라질 수 있습니다. 시계가 뒤처진 노드는 시계 skew가 경과할 때까지 더 빠른 시계를 가진 노드가 이전에 작성한 값을 덮어쓸 수 없습니다. 이 시나리오로 인해 애플리케이션에 오류가 보고되지 않은 채 임의의 양의 데이터가 조용히 삭제될 수 있습니다.
-- LWW는 빠르게 연속적으로 발생한 순차적 쓰기(그림 9-3에서 클라이언트 B의 증가는 확실히 클라이언트 A의 쓰기 이후에 발생함)와 실제 동시 쓰기(어느 작성자도 서로를 알지 못함)를 구분할 수 없습니다. 인과 위반을 방지하려면 버전 벡터와 같은 추가 인과 추적 메커니즘이 필요합니다("동시 쓰기 감지" 참조).
+- LWW는 빠르게 연속적으로 발생한 순차적 쓰기(그림 9-3에서 클라이언트 B의 증가는 확실히 클라이언트 A의 쓰기 이후에 발생함)와 실제 동시 쓰기(어느 작성자도 서로를 알지 못함)를 구분할 수 없습니다. 인과 위반을 방지하려면 버전 벡터와 같은 추가 인과 추적 메커니즘이 필요합니다.
 - 두 노드가 독립적으로 동일한 타임스탬프를 가진 쓰기를 생성할 수 있으며, 특히 시계의 해상도가 밀리초일 때 그렇습니다. 이러한 충돌을 해결하기 위해 추가적인 타이브레이커 값(단순히 큰 임의의 숫자일 수 있음)이 필요하지만, 이러한 접근 방식도 인과 위반을 초래할 수 있습니다.
 
 따라서 가장 "최근" 값을 유지하고 다른 값을 버림으로써 충돌을 해결하는 것은 유혹적이지만, "최근"의 정의는 지역 시각 시계에 의존하며, 이 시계는 틀릴 수 있다는 점을 인식하는 것이 중요합니다. 엄밀하게 NTP 동기화된 시계라도, 송신자 시계에 따르면 타임스탬프 100ms에 패킷을 전송하고 수신자 시계에 따르면 타임스탬프 99ms에 도착할 수 있으므로, 패킷이 전송되기 전에 도착한 것처럼 보이는 불가능한 상황이 발생할 수 있습니다.
@@ -6396,7 +5228,7 @@ while (true) {
 스레드가 그렇게 오래 일시 중지될 수 있다고 가정하는 것이 합리적일까요? 불행히도 예입니다. 여러 가지 이유로 발생할 수 있습니다:
 
 - 공유 자원(예: 잠금 또는 큐)에 접근하는 스레드 간의 경합은 스레드가 시간을 많이 대기하게 만들 수 있습니다. 이러한 문제는 CPU 코어가 더 많은 머신에서 더 악화될 수 있으며, 경합 문제는 진단하기 어려울 수 있습니다.
-- 많은 프로그래밍 언어 런타임(JVM 등)은 주기적으로 모든 실행 스레드를 중단해야 하는 가비지 컬렉터를 가지고 있습니다. 과거에는 이러한 "stop-the-world" 가비지 컬렉션 일시 중지가 때때로 수 분 동안 지속되었습니다! 현대 GC 알고리즘에서는 덜 문제가 되지만, GC 일시 중지는 여전히 눈에 띌 수 있습니다("가비지 컬렉션의 영향 제한" 참조).
+- 많은 프로그래밍 언어 런타임(JVM 등)은 주기적으로 모든 실행 스레드를 중단해야 하는 가비지 컬렉터를 가지고 있습니다. 과거에는 이러한 "stop-the-world" 가비지 컬렉션 일시 중지가 때때로 수 분 동안 지속되었습니다! 현대 GC 알고리즘에서는 덜 문제가 되지만, GC 일시 중지는 여전히 눈에 띌 수 있습니다.
 - 가상화 환경에서는 VM이 일시 중단(모든 프로세스 실행 일시 중지 및 메모리 내용 디스크 저장)되었다가 재개(메모리 내용 복원 및 실행 계속)될 수 있습니다. 이 일시 중지는 프로세스 실행 중 언제든지 발생할 수 있으며 임의의 길이로 지속될 수 있습니다. 이 기능은 재부팅 없이 한 호스트에서 다른 호스트로 VM을 실시간 마이그레이션하는 데 사용되는 경우가 있으며, 이 경우 일시 중지 길이는 프로세스가 메모리에 쓰는 속도에 따라 달라집니다.
 - 랩톱과 휴대폰과 같은 최종 사용자 장치에서는 실행이 임의로 일시 중지되었다가 재개될 수 있습니다(예: 사용자가 노트북 덮개를 닫을 때).
 - 운영 체제가 다른 스레드로 컨텍스트 전환하거나 하이퍼바이저가 다른 VM으로 전환할 때(VM 내에서 실행 중인 경우), 현재 실행 중인 스레드는 코드의 임의의 지점에서 일시 중지될 수 있습니다. VM의 경우 다른 VM에 사용된 CPU 시간을 도둑 시간(steal time)이라고 합니다. 머신이 과부하 상태인 경우(즉, 실행할 스레드의 긴 큐가 대기 중인 경우), 일시 중지된 스레드가 다시 실행될 때까지 시간이 걸릴 수 있습니다.
@@ -6417,13 +5249,13 @@ while (true) {
 일부 소프트웨어는 지정된 시간 내에 응답하지 못하면 심각한 피해를 초래할 수 있는 환경에서 실행됩니다. 항공기, 로켓, 로봇, 자동차 및 기타 물리적 객체의 움직임을 제어하는 컴퓨터와 같은 예가 있습니다. 이러한 소위 하드 리얼타임 시스템에서는 소프트웨어가 지정된 마감 시한까지 응답해야 하며, 마감 시한을 지키지 못하면 전체 시스템이 실패할 수 있습니다.
 
 **[참고]**
-> 임베디드 시스템에서 리얼타임은 시스템이 모든 상황에서 지정된 타이밍 보장을 충족하도록 주의 깊게 설계되고 테스트되었음을 의미합니다. 이는 웹에서 리얼타임이 서버가 클라이언트에 데이터를 푸시하거나 스트림 처리 등을 의미하는 모호한 사용과는 대조됩니다(12장 참조).
+> 임베디드 시스템에서 리얼타임은 시스템이 모든 상황에서 지정된 타이밍 보장을 충족하도록 주의 깊게 설계되고 테스트되었음을 의미합니다. 이는 웹에서 리얼타임이 서버가 클라이언트에 데이터를 푸시하거나 스트림 처리 등을 의미하는 모호한 사용과는 대조됩니다.
 
 예를 들어, 자동차의 온보드 센서가 현재 충돌 중임을 감지하면, 에어백 전개 시스템의 부적절한 GC 일시 중지로 인해 에어백 전개가 지연되기를 원하지 않을 것입니다.
 
 시스템에 리얼타임 보장을 제공하려면 소프트웨어 스택의 모든 수준의 지원이 필요합니다. 지정된 간격으로 CPU 시간을 보장된 할당으로 프로세스를 스케줄링할 수 있는 리얼타임 운영 체제(RTOS)가 필요하며, 라이브러리 함수는 최악의 실행 시간을 문서화해야 하고, 동적 메모리 할당은 제한되거나 완전히 금지될 수 있습니다(리얼타임 가비지 컬렉터는 존재하지만, 애플리케이션이 가비지 컬렉터에 너무 많은 작업을 주지 않도록 보장해야 함), 그리고 보장이 충족되는지 확인하기 위해 엄청난 양의 테스트와 측정이 수행되어야 합니다.
 
-이 모든 것은 막대한 양의 추가 작업을 필요로 하며 사용할 수 있는 프로그래밍 언어, 라이브러리 및 도구의 범위를 크게 제한합니다(대부분의 언어와 도구는 리얼타임 보장을 제공하지 않기 때문입니다). 이러한 이유로 리얼타임 시스템 개발은 매우 비싸며 주로 안전이 중요한 임베디드 장치에서 사용됩니다. 또한, "리얼타임"은 "고성능"과 같은 것이 아닙니다. 사실, 리얼타임 시스템은 시기적절한 응답을 최우선으로 해야 하기 때문에 처리량이 더 낮을 수 있습니다("지연 시간과 리소스 활용" 참조).
+이 모든 것은 막대한 양의 추가 작업을 필요로 하며 사용할 수 있는 프로그래밍 언어, 라이브러리 및 도구의 범위를 크게 제한합니다(대부분의 언어와 도구는 리얼타임 보장을 제공하지 않기 때문입니다). 이러한 이유로 리얼타임 시스템 개발은 매우 비싸며 주로 안전이 중요한 임베디드 장치에서 사용됩니다. 또한, "리얼타임"은 "고성능"과 같은 것이 아닙니다. 사실, 리얼타임 시스템은 시기적절한 응답을 최우선으로 해야 하기 때문에 처리량이 더 낮을 수 있습니다.
 
 대부분의 서버 측 데이터 처리 시스템에는 리얼타임 보장이 경제적이지도 적절하지도 않습니다. 따라서 이러한 시스템은 비 리얼타임 환경에서 작동함으로써 발생하는 일시 중지와 시계 불안정성을 감수해야 합니다.
 
@@ -6435,7 +5267,7 @@ GC 일시 중지를 완전히 피하려면 가비지 컬렉터가 없는 언어�
 
 가비지 컬렉션 언어의 영향을 완화하면서 사용할 수도 있습니다. 예를 들어, 객체를 폐기하는 대신 풀에 저장하고 재사용하거나 데이터를 힙 외부에 할당할 수 있습니다. 더 극단적인 접근 방식은 GC 일시 중지를 노드의 단기 계획된 중단으로 간주하고 한 노드가 가비지 수집 중일 때 다른 노드가 클라이언트 요청을 처리하도록 하는 것입니다. 런타임이 노드가 곧 GC 일시 중지가 필요하다는 경고를 제공할 수 있다면, 애플리케이션은 해당 노드로 새 요청 보내기를 중단하고 미결 요청 처리가 완료될 때까지 기다린 후 요청이 진행 중이지 않은 동안 GC를 수행할 수 있습니다. 이 트릭은 클라이언트에게서 GC 일시 중지를 숨기고 응답 시간의 높은 백분위수를 감소시킵니다.
 
-이 아이디어의 변형은 가비지 컬렉터를 단기 객체(빠르게 수집 가능)에만 사용하고 프로세스가 장기 객체의 전체 GC를 필요로 할 만큼 충분히 축적되기 전에 주기적으로 재시작하는 것입니다. 한 번에 하나의 노드를 재시작하고 트래픽이 계획된 재시작 전에 해당 노드에서 이동되도록 할 수 있으며, 이는 롤링 업그레이드(5장 참조)와 유사합니다.
+이 아이디어의 변형은 가비지 컬렉터를 단기 객체(빠르게 수집 가능)에만 사용하고 프로세스가 장기 객체의 전체 GC를 필요로 할 만큼 충분히 축적되기 전에 주기적으로 재시작하는 것입니다. 한 번에 하나의 노드를 재시작하고 트래픽이 계획된 재시작 전에 해당 노드에서 이동되도록 할 수 있으며, 이는 롤링 업그레이드와 유사합니다.
 
 이러한 조치로 GC 일시 중지를完全하게 방지할 수는 없지만, 애플리케이션에 미치는 영향을 유용하게 줄일 수 있습니다.
 
@@ -6459,7 +5291,7 @@ GC 일시 중지를 완전히 피하려면 가비지 컬렉터가 없는 언어�
 
 세 번째 시나리오로, 한 노드가 1분 동안 실행을 일시 중지한다고 상상해 보십시오. 그 동안 요청이 처리되지 않고 응답도 전송되지 않습니다. 다른 노드는 기다렸다가 재시도하고, 인내심이 바닥나 결국 노드를 죽은 것으로 선언하고 지게차에 실습니다. 마침내 일시 중지가 끝나고 노드의 스레드는 아무 일도 없었던 것처럼 계속 진행됩니다. 다른 노드는 supposedly dead 노드가 coffin에서 머리를 들고 건강한 상태로 passersby와 기쁘게 이야기하는 것에 놀랍니다. 처음에는 일시 중지된 노드가 1분이나 지났고 죽은 것으로 선언되었다는 사실조차 깨닫지 못합니다. 자신의 관점에서는 마지막 대화 이후로 hardly 시간이 지나지 않았기 때문입니다.
 
-이 이야기들의 교훈은 노드가 상황을 자신의 판단대로 신뢰할 수 없으며, 분산 시스템은 단일 노드에만 의존할 수 없으며, 노드는 언제든지 실패하여 시스템이 작동하지 못하게 될 수 있다는 것입니다. 대신 많은 분산 알고리즘이 쿼럼(다수결, "읽기 및 쓰기에 쿼럼 사용" 참조)에 의존합니다. 즉, 어떤 한 노드에 대한 의존도를 줄이기 위해 결정을 내리려면 여러 노드로부터 최소한의 투표를 얻어야 합니다.
+이 이야기들의 교훈은 노드가 상황을 자신의 판단대로 신뢰할 수 없으며, 분산 시스템은 단일 노드에만 의존할 수 없으며, 노드는 언제든지 실패하여 시스템이 작동하지 못하게 될 수 있다는 것입니다. 대신 많은 분산 알고리즘이 쿼럼(다수결)에 의존합니다. 즉, 어떤 한 노드에 대한 의존도를 줄이기 위해 결정을 내리려면 여러 노드로부터 최소한의 투표를 얻어야 합니다.
 
 이는 노드를 죽은 것으로 선언하는 결정도 포함됩니다. 노드의 다수결이 다른 노드를 죽은 것으로 선언하면, 그 노드는 여전히 살아 있다고 느끼더라도 죽은 것으로 간주되어야 합니다. 개별 노드는 쿼럼 결정에 복종하고 물러나야 합니다.
 
@@ -6471,13 +5303,13 @@ GC 일시 중지를 완전히 피하려면 가비지 컬렉터가 없는 언어�
 
 "프로세스 일시 중지"에서 보았듯이, 임대는 일정 시간이 지나면 만료되고 이전 소유자가 응답을 중지하면(크래시, 너무 오래 일시 중지, 네트워크 연결 끊김 등) 새로운 소유자에게 할당될 수 있는 일종의 잠금입니다. 시스템이 어떤 것에 대해 하나만 허용해야 할 때 임대를 사용할 수 있습니다. 예를 들어:
 
-- 단일 노드만 데이터베이스 샤드의 리더가 될 수 있도록 하여 스플릿 브레인(split brain)을 방지합니다("노드 장애 처리" 참조).
+- 단일 노드만 데이터베이스 샤드의 리더가 될 수 있도록 하여 스플릿 브레인(split brain)을 방지합니다.
 - 단일 트랜잭션 또는 클라이언트만 특정 리소스나 객체를 업데이트할 수 있도록 하여 동시 쓰기로 인한 손상을 방지합니다.
 - 단일 노드만 큰 처리 작업에 대한 입력 파일을 처리하도록 하여 여러 노드가 중복적으로 동일한 작업을 수행하는 낭비를 방지합니다.
 
 여러 노드가 동시에 임대를 보유하고 있다고 믿을 수 있는 경우(예: 프로세스 일시 중지 때문) 어떤 일이 일어나는지 신중하게 생각할 가치가 있습니다. 세 번째 예의 결과는 낭비된 계산 리소스뿐이며 큰 문제는 아닙니다. 그러나 처음 두 경우의 결과는 손실되거나 손상된 데이터라는 훨씬 더 심각한 결과일 수 있습니다.
 
-예를 들어, 그림 9-4는 잘못된 락 구현으로 인한 데이터 손상 버그를 보여줍니다. (이 버그는 이론적인 것이 아닙니다. HBase는 이전에 이 문제를 겪었습니다.) 저장소 서비스에 있는 파일에 한 번에 하나의 클라이언트만 접근할 수 있도록 보장하려고 한다고 가정해 보겠습니다. 다중 클라이언트가 동시에 쓰려고 하면 파일이 손상되기 때문입니다. 클라이언트가 파일에 접근하기 전에 락 서비스로부터 임대를 받아야 한다고 요구하여 이를 구현하려고 합니다. 이러한 락 서비스는 종종 합의 알고리즘(10장에서 더 자세히 다룰 것)을 사용하여 구현됩니다.
+예를 들어, 그림 9-4는 잘못된 락 구현으로 인한 데이터 손상 버그를 보여줍니다. (이 버그는 이론적인 것이 아닙니다. HBase는 이전에 이 문제를 겪었습니다.) 저장소 서비스에 있는 파일에 한 번에 하나의 클라이언트만 접근할 수 있도록 보장하려고 한다고 가정해 보겠습니다. 다중 클라이언트가 동시에 쓰려고 하면 파일이 손상되기 때문입니다. 클라이언트가 파일에 접근하기 전에 락 서비스로부터 임대를 받아야 한다고 요구하여 이를 구현하려고 합니다. 이러한 락 서비스는 종종 합의 알고리즘을 사용하여 구현됩니다.
 
 문제는 "프로세스 일시 중지"에서 논의한 예입니다. 임대를 보유한 클라이언트가 너무 오래 일시 중지되면 임대가 만료됩니다. 다른 클라이언트가 동일한 파일에 대한 임대를 획득하여 쓰기를 시작할 수 있습니다. 일시 중지된 클라이언트가 돌아올 때, 자신이 여전히 유효한 임대를 가지고 있다고 잘못 믿으며 파일에 쓰기를 계속합니다. 이제 스플릿 브레인 상황이 발생합니다. 클라이언트들의 쓰기가 충돌하여 파일이 손상됩니다.
 
@@ -6500,7 +5332,7 @@ GC 일시 중지를 완전히 피하려면 가비지 컬렉터가 없는 언어�
 락 서비스가 락이나 임대를 부여할 때마다 증가하는 숫자인 펜싱 토큰(fencing token)을 반환한다고 가정해 보겠습니다(예: 락 서비스에 의해 1씩 증가). 그런 다음 클라이언트가 저장소 서비스에 쓰기 요청을 보낼 때마다 현재 펜싱 토큰을 포함하도록 요구할 수 있습니다.
 
 **[참고]**
-> 펜싱 토큰에는 여러 대체 이름이 있습니다. Google의 락 서비스인 Chubby에서는 시퀀서(sequencers)라고 부르고, Kafka에서는 에포크 번호(epoch numbers)라고 부릅니다. 합의 알고리즘(10장에서 다룰 것)에서는 Paxos의 밸롯 번호(ballot number)나 Raft의 터름 번호(term number)가 유사한 역할을 합니다.
+> 펜싱 토큰에는 여러 대체 이름이 있습니다. Google의 락 서비스인 Chubby에서는 시퀀서(sequencers)라고 부르고, Kafka에서는 에포크 번호(epoch numbers)라고 부릅니다. 합의 알고리즘에서는 Paxos의 밸롯 번호(ballot number)나 Raft의 터름 번호(term number)가 유사한 역할을 합니다.
 
 그림 9-6에서 클라이언트 1은 토큰 33으로 임대를 획득하지만, 그 후 오랜 일시 중지에 들어가 임대가 만료됩니다. 클라이언트 2는 토큰 34(번호는 항상 증가함)로 임대를 획득하고 토큰을 포함하여 저장소 서비스에 쓰기 요청을 보냅니다. 이후 클라이언트 1이 깨어나 토큰 값 33을 포함하여 저장소 서비스에 쓰기를 보냅니다. 그러나 저장소 서비스는 이미 더 높은 토큰 번호(34)를 가진 쓰기를 처리했음을 기억하고 있으므로 토큰 33을 가진 요청을 거부합니다. 임대를 방금 획득한 클라이언트는 즉시 저장소 서비스에 쓰기를 수행해야 하며, 해당 쓰기가 완료되면 모든 좀비는 차단됩니다. 이러한 작업은 "비관적 대 낙관적 동시성 제어"에서 본 낙관적 동시성 제어(OCC) 기술과 유사하지만, 차단(fencing)은 영구적인 반면 동시성 제어 실패는 재시도할 수 있다는 점에서 다릅니다.
 
@@ -6512,7 +5344,7 @@ ZooKeeper를 락 서비스로 사용하는 경우, 트랜잭션 ID `zxid` 또는
 
 클라이언트가 조건부 쓰기를 지원하는 단일 저장소 서비스에만 쓰기를 해야 하는 경우, 락 서비스는 다소 불필요합니다. 임대 할당은 저장소 서비스를 기반으로 직접 구현될 수 있기 때문입니다. 그러나 일단 펜싱 토큰을 얻으면 여러 서비스 또는 복제본에 사용하여 이전 임대 보유자를 모든 서비스에서 차단할 수 있습니다.
 
-예를 들어, 저장소 서비스가 LWW 충돌 해결을 사용하는 리더 없는 복제 키-값 저장소("리더 없는 복제" 참조)라고 상상해 보십시오. 이러한 시스템에서 클라이언트는 각 복제본에 직접 쓰기를 보내며, 각 복제본은 클라이언트가 할당한 타임스탬프를 기반으로 쓰기를 수락할지 독립적으로 결정합니다.
+예를 들어, 저장소 서비스가 LWW 충돌 해결을 사용하는 리더 없는 복제 키-값 저장소라고 상상해 보십시오. 이러한 시스템에서 클라이언트는 각 복제본에 직접 쓰기를 보내며, 각 복제본은 클라이언트가 할당한 타임스탬프를 기반으로 쓰기를 수락할지 독립적으로 결정합니다.
 
 그림 9-7에 설명된 대로, 작성자의 펜싱 토큰을 타임스탬프의 가장 비트 또는 숫자에 배치할 수 있습니다. 그러면 새로운 임대 보유자가 생성하는 모든 타임스탬프가 이전 임대 보유자가 생성하는 모든 타임스탬프보다 항상 클 것이라고 확신할 수 있습니다. 이전 임대 보유자의 쓰기가 나중에 발생했더라도 마찬가지입니다.
 
@@ -6597,7 +5429,7 @@ ZooKeeper를 락 서비스로 사용하는 경우, 트랜잭션 ID `zxid` 또는
 
 비잔티움(임의) 결함
 
-노드는 어떤 행동이든 할 수 있습니다. 다른 노드를 속이고 기만하려는 시도도 포함됩니다(이전 섹션 참조).
+노드는 어떤 행동이든 할 수 있습니다. 다른 노드를 속이고 기만하려는 시도도 포함됩니다.
 
 실제 시스템을 모델링할 때 부분 동기식 모델과 크래시 복구 결함이 일반적으로 가장 유용합니다. 무한 네트워크 지연, 프로세스 일시 중지, 느린 노드를 허용합니다. 그러나 분산 알고리즘은 이 모델에서 어떻게 대처할까요?
 
@@ -6605,7 +5437,7 @@ ZooKeeper를 락 서비스로 사용하는 경우, 트랜잭션 ID `zxid` 또는
 
 알고리즘이 올바르다는 것을 정의하려면 그 속성을 설명할 수 있습니다. 예를 들어, 정렬 알고리즘의 출력은 출력 목록의 두 개의 서로 다른 원소에 대해 더 왼쪽에 있는 원소가 더 오른쪽에 있는 원소보다 작다는 속성을 가집니다. 이것은 단순히 정렬된 목록의 정의일 뿐이며, 정렬된 목록의 불변식입니다.
 
-마찬가지로, 분산 알고리즘이 올바르다는 것을 정의하려면 원하는 속성을 적어 두면 됩니다. 예를 들어, 펜싱 토큰("좀비 및 지연된 요청 차단" 참조)을 생성하는 알고리즘이 다음 속성을 가져야 한다고 요구할 수 있습니다.
+마찬가지로, 분산 알고리즘이 올바르다는 것을 정의하려면 원하는 속성을 적어 두면 됩니다. 예를 들어, 펜싱 토큰을 생성하는 알고리즘이 다음 속성을 가져야 한다고 요구할 수 있습니다.
 
 유일성
 
@@ -6642,7 +5474,7 @@ ZooKeeper를 락 서비스로 사용하는 경우, 트랜잭션 ID `zxid` 또는
 
 예를 들어, 크래시 복구 모델의 알고리즘은 일반적으로 스토리지에 있는 데이터가 크래시 후에도 살아남는다고 가정합니다. 그러나 디스크의 데이터가 하드웨어 오류나 잘못된 구성으로 인해 손상되거나 지워진 경우에는 어떻게 됩니까? 서버에 펌웨어 버그가 있어 드라이브가 올바르게 연결되어 있어도 재부팅 시 하드 드라이브를 인식하지 못하는 경우에는 어떻게 됩니까?
 
-쿼럼 알고리즘("읽기 및 쓰기에 쿼럼 사용" 참조)은 노드가 자신이 저장했다고 주장하는 데이터를 기억하는 데 의존합니다. 노드가 이전에 저장한 데이터를 잊어버리는 '치매'를 앓을 수 있다면, 이는 쿼럼 조건을 깨고 알고리즘의 정확성을 깨뜨립니다. 아마도 스토리지가 대부분 크래시를 견뎌내지만 때때로 손실될 수 있다고 가정하는 새로운 시스템 모델이 필요할 것입니다. 그러나 그런 모델은 추론하기 더 어려워집니다.
+쿼럼 알고리즘은 노드가 자신이 저장했다고 주장하는 데이터를 기억하는 데 의존합니다. 노드가 이전에 저장한 데이터를 잊어버리는 '치매'를 앓을 수 있다면, 이는 쿼럼 조건을 깨고 알고리즘의 정확성을 깨뜨립니다. 아마도 스토리지가 대부분 크래시를 견뎌내지만 때때로 손실될 수 있다고 가정하는 새로운 시스템 모델이 필요할 것입니다. 그러나 그런 모델은 추론하기 더 어려워집니다.
 
 이론적 알고리즘의 설명은 특정 일들이 단순히 발생하지 않는다고 선언할 수 있습니다—비잔티움 시스템이 아닌 경우, 우리는 발생할 수 있는 결함과 발생할 수 없는 결함에 대한 가정을 해야 합니다. 그러나 실제 구현은 발생하지 않는다고 가정된 일이 발생하는 경우를 처리하는 코드를 포함해야 할 수도 있습니다. 그 처리가 `printf("Sucks to be you")` 및 `exit(666)`—즉, 인간 운영자에게 정리할지라도 말입니다. (이는 컴퓨터 과학과 소프트웨어 엔지니어링의 차이점 중 하나입니다.)
 
@@ -6704,8 +5536,8 @@ DST는 재생 가능성 외에도 여러 이점을 제공합니다. 예를 들�
 
 실제로, 것을 결정적으로 만드는 것은 분산 시스템 설계에서 다시 나타나는 단순하지만 강력한 아이디어입니다. 결정적 시뮬레이션 테스트 외에도, 이전 장에서 본 여러 결정론 사용 방법을 살펴보았습니다:
 
-- 이벤트 소싱("이벤트 소싱과 CQRS" 참조)의 주요 이점은 이벤트 로그를 결정적으로 재생하여 파생된 물질화된 뷰를 재구성할 수 있다는 것입니다.
-- 워크플로 엔진("내구성 실행 및 워크플로" 참조)은 결정적 워크플로 정의를 기반으로 내구성 실행 의미론을 제공합니다.
+- 이벤트 소싱의 주요 이점은 이벤트 로그를 결정적으로 재생하여 파생된 물질화된 뷰를 재구성할 수 있다는 것입니다.
+- 워크플로 엔진은 결정적 워크플로 정의를 기반으로 내구성 실행 의미론을 제공합니다.
 - 상태 머신 복제(state machine replication)는 모든 복제본에서 동일한 결정적 트랜잭션 시퀀스를 독립적으로 실행하여 데이터를 복제하며, "공유 로그 사용"에서 다룰 것입니다. 우리는 이미 "복제 로그 구현"에서 설명된 문 기반 복제와 "저장 프로시저의 장단점"에서 설명된 저장 프로시저를 사용한 직렬 트랜잭션 실행의 두 가지 변형을 보았습니다.
 
 그러나 코드를 완전히 결정적으로 만들려면 주의가 필요합니다. 동시성과 I/O, 네트워크 통신, 시계, 난수 생성기를 모두 결정적 시뮬레이션으로 대체한 후에도, 일부 프로그래밍 언어에서 해시 테이블 요소를 반복하는 순서는 비결정적일 수 있습니다. 리소스 할당 실패 또는 스택 오버플로에 부딪히는 것도 비결정적입니다.
@@ -6724,287 +5556,13 @@ DST는 재생 가능성 외에도 여러 이점을 제공합니다. 예를 들�
 
 결함이 감지되면 시스템이 이를 내성으로 구축하는 것도 쉽지 않습니다. 기계 간의 전역 변수, 공유 메모리, 공유 지식, 또는 다른 종류의 공유 상태는 없으며, 노드들은 시간을 합의할 수조차 없습니다. 정보는 신뢰할 수 없는 네트워크를 통해 한 노드에서 다른 노드로 전송되는 방식만이 존재합니다. 주요 결정은 단일 노드가 안전하게 내릴 수 없으므로, 다른 노드의 도움을 받고 쿼럼에 합의하려는 프로토콜이 필요합니다.
 
-단일 컴퓨터에서 이상화된 수학적 완벽성에 익숙해져 있다면, 동일한 연산이 항상 결정적으로 동일한 결과를 반환하는 곳에서 분산 시스템의 복잡한 물리적 현실로 이동하는 것은 충격적일 수 있습니다. 반대로, 분산 시스템 엔지니어들은 단일 컴퓨터에서 해결할 수 있는 문제는 사소하다고 여기는 경우가 많습니다, 실제로 오늘날 단일 컴퓨터는 많은 작업을 수행할 수 있습니다. 예를 들어, 임베디드 스토리지 엔진("임베디드 스토리지 엔진" 참조)을 사용하여 모든 것을 단일 머신에 유지할 수 있다면 일반적으로 그렇게 하는 것이 좋습니다.
+단일 컴퓨터에서 이상화된 수학적 완벽성에 익숙해져 있다면, 동일한 연산이 항상 결정적으로 동일한 결과를 반환하는 곳에서 분산 시스템의 복잡한 물리적 현실로 이동하는 것은 충격적일 수 있습니다. 반대로, 분산 시스템 엔지니어들은 단일 컴퓨터에서 해결할 수 있는 문제는 사소하다고 여기는 경우가 많습니다, 실제로 오늘날 단일 컴퓨터는 많은 작업을 수행할 수 있습니다. 예를 들어, 임베디드 스토리지 엔진을 사용하여 모든 것을 단일 머신에 유지할 수 있다면 일반적으로 그렇게 하는 것이 좋습니다.
 
 그러나 "분산 대 단일 노드 시스템"에서 논의된 바와 같이, 확장성만이 분산 시스템을 원하는 유일한 이유는 아닙니다. 내결함성과 지연 시간 감소(사용자와 지리적으로 가까운 곳에 데이터 배치)도 equally 중요한 목표이며, 이는 단일 노드로는 달성할 수 없습니다. 분산 시스템의 힘은 원칙적으로 서비스 수준에서 중단 없이 영원히 실행될 수 있다는 점에 있습니다. 모든 결함과 유지보수는 노드 수준에서 처리될 수 있습니다(실제로, 잘못된 구성 변경이 모든 노드에 배포되면 분산 시스템을 멈추게 할 수 있습니다).
 
 이 장에서는 또한 네트워크, 시계 및 프로세스의 신뢰할 수 없는 특성이 필연적인 자연의 법칙인지에 대한 몇 가지 논의를 다루었습니다. 그렇지 않다는 것을 확인했습니다. 하드 리얼타임 응답 보장과 바운드된 네트워크 지연을 제공하는 것은 가능하지만, 그렇게 하는 것은 매우 비용이 많이 들고 하드웨어 리소스 활용도를 낮춥니다. 대부분의 안전이 중요하지 않은 시스템은 비용이 적고 신뢰할 수 없는 것을 비용이 많이 들고 신뢰할 수 있는 것보다 선택합니다.
 
 이 장은 모두 문제점에 대한 것이었고 암울한 전망을 제시했습니다. 우리는 이러한 문제를 관리하는 광범위하게 테스트된 프로덕션 등급 분산 시스템을 사용함으로써 많은 것을 얻습니다. 다음 장에서는 이러한 문제를 다루기 위해 그러한 시스템들이 사용하는 알고리즘, 예를 들어 합의 알고리즘과 같은 솔루션으로 넘어갈 것입니다.
-
-#### 참조
-
-[1 ] Mark Cavage.“There’s Just No Getting Around It: You’re Building a Distributed System.” ACM Queue, volume 11, issue 4, pages 80–89, April 2013. doi:10.1145/2466486.2482856
-
-[2 ] Jay Kreps.“Getting Real About Distributed System Reliability.” blog.empathybox.com, March 2012. Archived at perma.cc/9B5Q-AEBW
-
-[3 ] Coda Hale.“You Can’t Sacrifice Partition Tolerance.” codahale.com, October 2010. Archived at perma.cc/6GJU-X4G5
-
-[4 ] Jeff Hodges.“Notes on Distributed Systems for Young Bloods.” somethingsimilar.com, January 2013. Archived at perma.cc/B636-62CE
-
-[5 ] Van Jacobson.“Congestion Avoidance and Control.” At ACM SIGCOMM, August 1988. doi:10.1145/52324.52356
-
-[6 ] Bert Hubert.“The Ultimate SO_LINGER Page, or: Why Is My TCP Not Reliable.” blog.netherlabs.nl, January 2009. Archived at perma.cc/6HDX-L2RR
-
-[7 ] Jerome H. Saltzer, David P. Reed, and David D. Clark.“End-To-End Arguments in System Design.” ACM Transactions on Computer Systems, volume 2, issue 4, pages 277–288, November 1984. doi:10.1145/357401.357402
-
-[8 ] Peter Bailis and Kyle Kingsbury.“The Network Is Reliable.” ACM Queue, volume 12, issue 7, pages 48–55, July 2014. doi:10.1145/2639988.2639988
-
-[9 ] Joshua B. Leners, Trinabh Gupta, Marcos K. Aguilera, and Michael Walfish.“Taming Uncertainty in Distributed Systems with Help from the Network.” At EuroSys, April 2015. doi:10.1145/2741948.2741976
-
-[10 ] Phillipa Gill, Navendu Jain, and Nachiappan Nagappan.“Understanding Network Failures in Data Centers: Measurement, Analysis, and Implications.” At ACM SIGCOMM, August 2011. doi:10.1145/2018436.2018477
-
-[11 ] Urs Hölzle.“But recently a farmer had started grazing a herd of cows nearby. And whenever they stepped on the fiber link, they bent it enough to cause a blip.” x.com, May 2020. Archived at perma.cc/WX8X-ZZA5
-
-[12 ] CBC News.“Hundreds Lose Internet Service in Northern B.C. After Beaver Chews Through Cable.” cbc.ca, April 2021. Archived at perma.cc/UW8C-H2MY
-
-[13 ] Will Oremus.“The Global Internet Is Being Attacked by Sharks, Google Confirms.” slate.com, August 2014. Archived at perma.cc/P6F3-C6YG
-
-[14 ] Jess Auerbach Jahajeeah.“Down to the Wire: The Ship Fixing Our Internet.” continent.substack.com, November 2023. Archived at perma.cc/DP7B-EQ7S
-
-[15 ] Santosh Janardhan.“More Details About the October 4 Outage.” engineering.fb.com, October 2021. Archived at perma.cc/WW89-VSXH
-
-[16 ] Tom Parfitt.“Georgian Woman Cuts off Web Access to Whole of Armenia.” theguardian.com, April 2011. Archived at perma.cc/KMC3-N3NZ
-
-[17 ] Antonio Voce, Tural Ahmedzade and Ashley Kirk.“‘Shadow Fleets’ and Subaquatic Sabotage: Are Europe’s Undersea Internet Cables Under Attack?” theguardian.com, March 2025. Archived at perma.cc/HA7S-ZDBV
-
-[18 ] Shengyun Liu, Paolo Viotti, Christian Cachin, Vivien Quéma, and Marko Vukolić.“XFT: Practical Fault Tolerance Beyond Crashes.” At OSDI, November 2016.
-
-[19 ] Mark Imbriaco.“Downtime Last Saturday.” github.blog, December 2012. Archived at perma.cc/M7X5-E8SQ
-
-[20 ] Tom Lianza and Chris Snook.“A Byzantine Failure in the Real World.” blog.cloudflare.com, November 2020. Archived at perma.cc/83EZ-ALCY
-
-[21 ] Mohammed Alfatafta, Basil Alkhatib, Ahmed Alquraan, and Samer Al-Kiswany.“Toward a Generic Fault Tolerance Technique for Partial Network Partitioning.” At OSDI, November 2020.
-
-[22 ] Marc A. Donges.“Re: bnx2 Cards Intermittantly Going Offline.” Message to Linux netdev mailing list, spinics.net, September 2012. Archived at perma.cc/TXP6-H8R3
-
-[23 ] Troy Toman.“Inside a CODE RED: Network Edition.” signalvnoise.com, September 2020. Archived at perma.cc/BET6-FY25
-
-[24 ] Kyle Kingsbury.“Jepsen: Elasticsearch.” aphyr.com, June 2014. Archived at perma.cc/JK47-S89J
-
-[25 ] Salvatore Sanfilippo.“A Few Arguments About Redis Sentinel Properties and Fail Scenarios.” antirez.com, October 2014. Archived at perma.cc/8XEU-CLM8
-
-[26 ] Nicolas Liochon.“CAP: If All You Have Is a Timeout, Everything Looks Like a Partition.” blog.thislongrun.com, May 2015. Archived at perma.cc/FS57-V2PZ
-
-[27 ] Matthew P. Grosvenor, Malte Schwarzkopf, Ionel Gog, Robert N. M. Watson, Andrew W. Moore, Steven Hand, and Jon Crowcroft.“Queues Don’t Matter When You Can JUMP Them!” At NSDI, May 2015.
-
-[28 ] Theo Julienne.“Debugging Network Stalls on Kubernetes.” github.blog, November 2019. Archived at perma.cc/K9M8-XVGL
-
-[29 ] Guohui Wang and T. S. Eugene Ng.“The Impact of Virtualization on Network Performance of Amazon EC2 Data Center.” At INFOCOM, March 2010. doi:10.1109/INFCOM.2010.5461931
-
-[30 ] Brandon Philips.“etcd: Distributed Locking and Service Discovery.” At Strange Loop, September 2014.
-
-[31 ] Steve Newman.“A Systematic Look at EC2 I/O.” blog.scalyr.com, October 2012. Archived at perma.cc/FL4R-H2VE
-
-[32 ] Naohiro Hayashibara, Xavier Défago, Rami Yared, and Takuya Katayama.“The ϕ Accrual Failure Detector.” Japan Advanced Institute of Science and Technology, School of Information Science, Technical Report IS-RR-2004-010, May 2004. Archived at perma.cc/NSM2-TRYA
-
-[33 ] Jeffrey Wang.“Phi Accrual Failure Detector.” ternarysearch.blogspot.co.uk, August 2013. Archived at perma.cc/L452-AMLV
-
-[34 ] Srinivasan Keshav. An Engineering Approach to Computer Networking: ATM Networks, the Internet, and the Telephone Network. Addison-Wesley Professional, 1997. ISBN: 9780201634426
-
-[35 ] Othmar Kyas. ATM Networks. International Thomson Publishing, 1995. ISBN: 9781850321286
-
-[36 ] Jialin Li, Naveen Kr. Sharma, Dan R. K. Ports, and Steven D. Gribble.“Tales of the Tail: Hardware, OS, and Application-level Sources of Tail Latency.” At SOCC, November 2014. doi:10.1145/2670979.2670988
-
-[37 ] Mellanox Technologies.“InfiniBand FAQ, Rev 1.3.” network.nvidia.com, December 2014. Archived at perma.cc/LQJ4-QZVK
-
-[38 ] Jose Renato Santos, Yoshio Turner, and G. (John) Janakiraman.“End-to-End Congestion Control for InfiniBand.” At INFOCOM, April 2003. Also published by HP Laboratories Palo Alto, Tech Report HPL-2002-359. doi:10.1109/INFCOM.2003.1208949
-
-[39 ] Ulrich Windl, David Dalton, Marc Martinec, and Dale R. Worley.“The NTP FAQ and HOWTO.” ntp.org, November 2006. Archived at archive.org
-
-[40 ] John Graham-Cumming.“How and Why the Leap Second Affected Cloudflare DNS.” blog.cloudflare.com, January 2017. Archived at archive.org
-
-[41 ] David Holmes.“Inside the Hotspot VM: Clocks, Timers and Scheduling Events—Part I—Windows.” blogs.oracle.com, October 2006. Archived at archive.org
-
-[42 ] Joran Dirk Greef.“Three Clocks Are Better than One.” tigerbeetle.com, August 2021. Archived at perma.cc/5RXG-EU6B
-
-[43 ] Oliver Yang.“Pitfalls of TSC Usage.” oliveryang.net, September 2015. Archived at perma.cc/Z2QY-5FRA
-
-[44 ] Steve Loughran.“Time on Multi-Core, Multi-Socket Servers.” steveloughran.blogspot.co.uk, September 2015. Archived at perma.cc/7M4S-D4U6
-
-[45 ] James C. Corbett, Jeffrey Dean, Michael Epstein, Andrew Fikes, Christopher Frost, JJ Furman, Sanjay Ghemawat, Andrey Gubarev, Christopher Heiser, Peter Hochschild, Wilson Hsieh, Sebastian Kanthak, Eugene Kogan, Hongyi Li, Alexander Lloyd, Sergey Melnik, David Mwaura, David Nagle, Sean Quinlan, Rajesh Rao, Lindsay Rolig, Dale Woodford, Yasushi Saito, Christopher Taylor, Michal Szymaniak, and Ruth Wang.“Spanner: Google’s Globally-Distributed Database.” At OSDI, October 2012.
-
-[46 ] M. Caporaloni and R. Ambrosini.“How Closely Can a Personal Computer Clock Track the UTC Timescale Via the Internet?” European Journal of Physics, volume 23, issue 4, pages L17–L21, June 2012. doi:10.1088/0143-0807/23/4/103
-
-[47 ] Nelson Minar.“A Survey of the NTP Network.” alumni.media.mit.edu, December 1999. Archived at perma.cc/EV76-7ZV3
-
-[48 ] Viliam Holub.“Synchronizing Clocks in a Cassandra Cluster Pt. 1—The Problem.” blog.rapid7.com, March 2014. Archived at perma.cc/N3RV-5LNL
-
-[49 ] Poul-Henning Kamp.“The One-Second War (What Time Will You Die?)” ACM Queue, volume 9, issue 4, pages 44–48, April 2011. doi:10.1145/1966989.1967009
-
-[50 ] Nelson Minar.“Leap Second Crashes Half the Internet.” somebits.com, July 2012. Archived at perma.cc/2WB8-D6EU
-
-[51 ] Christopher Pascoe.“Time, Technology and Leaping Seconds.” googleblog.blogspot.co.uk, September 2011. Archived at perma.cc/U2JL-7E74
-
-[52 ] Mingxue Zhao and Jeff Barr.“Look Before You Leap—The Coming Leap Second and AWS.” aws.amazon.com, May 2015. Archived at perma.cc/KPE9-XMFM
-
-[53 ] Darryl Veitch and Kanthaiah Vijayalayan.“Network Timing and the 2015 Leap Second.” At PAM, April 2016. doi:10.1007/978-3-319-30505-9_29
-
-[54 ] VMware, Inc.“Timekeeping in VMware Virtual Machines.” vmware.com, October 2008. Archived at perma.cc/HM5R-T5NF
-
-[55 ] Victor Yodaiken.“Clock Synchronization in Finance and Beyond.” yodaiken.com, November 2017. Archived at perma.cc/9XZD-8ZZN
-
-[56 ] Mustafa Emre Acer, Emily Stark, Adrienne Porter Felt, Sascha Fahl, Radhika Bhargava, Bhanu Dev, Matt Braithwaite, Ryan Sleevi, and Parisa Tabriz.“Where the Wild Warnings Are: Root Causes of Chrome HTTPS Certificate Errors.” At CCS, October 2017. doi:10.1145/3133956.3134007
-
-[57 ] European Securities and Markets Authority.“MiFID II / MiFIR: Regulatory Technical and Implementing Standards—Annex I.” esma.europa.eu, Report ESMA/2015/1464, September 2015. Archived at perma.cc/ZLX9-FGQ3
-
-[58 ] Luke Bigum.“Solving MiFID II Clock Synchronisation with Minimum Spend (Part 1).” catach.blogspot.com, November 2015. Archived at perma.cc/4J5W-FNM4
-
-[59 ] Oleg Obleukhov and Ahmad Byagowi.“How Precision Time Protocol Is Being Deployed at Meta.” engineering.fb.com, November 2022. Archived at perma.cc/29G6-UJNW
-
-[60 ] John Wiseman.“GPSJAM: Daily Maps of GPS Interference.” gpsjam.org
-
-[61 ] Josh Levinson, Julien Ridoux, and Chris Munns.“It’s About Time: Microsecond-Accurate Clocks on Amazon EC2 Instances.” aws.amazon.com, November 2023. Archived at perma.cc/56M6-5VMZ
-
-[62 ] Kyle Kingsbury.“Jepsen: Cassandra.” aphyr.com, September 2013. Archived at perma.cc/4MBR-J96V
-
-[63 ] John Daily.“Clocks Are Bad, or, Welcome to the Wonderful World of Distributed Systems.” riak.com, November 2013. Archived at perma.cc/4XB5-UCXY
-
-[64 ] Marc Brooker.“It’s About Time!” brooker.co.za, November 2023. Archived at perma.cc/N6YK-DRPA
-
-[65 ] Kyle Kingsbury.“The Trouble with Timestamps.” aphyr.com, October 2013. Archived at perma.cc/W3AM-5VAV
-
-[66 ] Leslie Lamport.“Time, Clocks, and the Ordering of Events in a Distributed System.” Communications of the ACM, volume 21, issue 7, pages 558–565, July 1978. doi:10.1145/359545.359563
-
-[67 ] Justin Sheehy.“There Is No Now: Problems with Simultaneity in Distributed Systems.” ACM Queue, volume 13, issue 3, pages 36–41, March 2015. doi:10.1145/2733108
-
-[68 ] Murat Demirbas.“Spanner: Google’s Globally-Distributed Database.” muratbuffalo.blogspot.co.uk, July 2013. Archived at perma.cc/6VWR-C9WB
-
-[69 ] Dahlia Malkhi and Jean-Philippe Martin.“Spanner’s Concurrency Control.” ACM SIGACT News, volume 44, issue 3, pages 73–77, September 2013. doi:10.1145/2527748.2527767
-
-[70 ] Franck Pachot.“Achieving Precise Clock Synchronization on AWS.” yugabyte.com, December 2024. Archived at perma.cc/UYM6-RNBS
-
-[71 ] Spencer Kimball.“Living Without Atomic Clocks: Where CockroachDB and Spanner Diverge.” cockroachlabs.com, January 2022. Archived at perma.cc/AWZ7-RXFT
-
-[72 ] Murat Demirbas.“Use of Time in Distributed Databases (Part 4): Synchronized Clocks in Production Databases.” muratbuffalo.blogspot.com, January 2025. Archived at perma.cc/9WNX-Q9U3
-
-[73 ] Cary G. Gray and David R. Cheriton.“Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency.” At SOSP, December 1989. doi:10.1145/74850.74870
-
-[74 ] Daniel Sturman, Scott Delap, Max Ross, et al.“Roblox Return to Service.” corp.roblox.com, January 2022. Archived at perma.cc/8ALT-WAS4
-
-[75 ] Todd Lipcon.“Avoiding Full GCs with MemStore-Local Allocation Buffers.” slideshare.net, February 2011. Archived at perma.cc/CH62-2EWJ
-
-[76 ] Christopher Clark, Keir Fraser, Steven Hand, Jacob Gorm Hansen, Eric Jul, Christian Limpach, Ian Pratt, and Andrew Warfield.“Live Migration of Virtual Machines.” At NSDI, May 2005.
-
-[77 ] Mike Shaver.“fsyncers and Curveballs.” shaver.off.net, May 2008. Archived at archive.org
-
-[78 ] Zhenyun Zhuang and Cuong Tran.“Eliminating Large JVM GC Pauses Caused by Background IO Traffic.” engineering.linkedin.com, February 2016. Archived at perma.cc/ML2M-X9XT
-
-[79 ] Martin Thompson.“Java Garbage Collection Distilled.” mechanical-sympathy.blogspot.co.uk, July 2013. Archived at perma.cc/DJT3-NQLQ
-
-[80 ] David Terei and Amit Levy.“Blade: A Data Center Garbage Collector.” arXiv:1504.02578, April 2015.
-
-[81 ] Martin Maas, Tim Harris, Krste Asanović, and John Kubiatowicz.“Trash Day: Coordinating Garbage Collection in Distributed Systems.” At HotOS, May 2015.
-
-[82 ] Martin Fowler.“The LMAX Architecture.” martinfowler.com, July 2011. Archived at perma.cc/5AV4-N6RJ
-
-[83 ] Joseph Y. Halpern and Yoram Moses.“Knowledge and Common Knowledge in a Distributed Environment.” Journal of the ACM, volume 37, issue 3, pages 549–587, July 1990. doi:10.1145/79147.79161
-
-[84 ] Chuzhe Tang, Zhaoguo Wang, Xiaodong Zhang, Qianmian Yu, Binyu Zang, Haibing Guan, and Haibo Chen.“Ad Hoc Transactions in Web Applications: The Good, the Bad, and the Ugly.” At SIGMOD, June 2022. doi:10.1145/3514221.3526120
-
-[85 ] Flavio P. Junqueira and Benjamin Reed. ZooKeeper: Distributed Process Coordination. O’Reilly Media, 2013. ISBN: 9781449361303
-
-[86 ] Enis Söztutar.“HBase and HDFS: Understanding Filesystem Usage in HBase.” At HBaseCon, June 2013. Archived at perma.cc/4DXR-9P88
-
-[87 ] SUSE LLC.“SUSE Linux Enterprise High Availability 15 SP6 Administration Guide, Section 12: Fencing and STONITH.” documentation.suse.com, March 2025. Archived at perma.cc/8LAR-EL9D
-
-[88 ] Mike Burrows.“The Chubby Lock Service for Loosely-Coupled Distributed Systems.” At OSDI, November 2006.
-
-[89 ] Kyle Kingsbury.“etcd 3.4.3.” jepsen.io, January 2020. Archived at perma.cc/2P3Y-MPWU
-
-[90 ] Ensar Basri Kahveci.“Distributed Locks Are Dead; Long Live Distributed Locks!” hazelcast.com, April 2019. Archived at perma.cc/7FS5-LDXE
-
-[91 ] Martin Kleppmann.“How to Do Distributed Locking.” martin.kleppmann.com, February 2016. Archived at perma.cc/Y24W-YQ5L
-
-[92 ] Salvatore Sanfilippo.“Is Redlock Safe?” antirez.com, February 2016. Archived at perma.cc/B6GA-9Q6A
-
-[93 ] Gunnar Morling.“Leader Election with S3 Conditional Writes.” morling.dev, August 2024. Archived at perma.cc/7V2N-J78Y
-
-[94 ] Leslie Lamport, Robert Shostak, and Marshall Pease.“The Byzantine Generals Problem.” ACM Transactions on Programming Languages and Systems (TOPLAS), volume 4, issue 3, pages 382–401, July 1982. doi:10.1145/357172.357176
-
-[95 ] Jim N. Gray.“Notes on Data Base Operating Systems.” In Operating Systems: An Advanced Course, Lecture Notes in Computer Science, volume 60, edited by R. Bayer, R. M. Graham, and G. Seegmüller, pages 393–481, Springer-Verlag, 1978. ISBN: 9783540087557. Archived at perma.cc/7S9M-2LZU
-
-[96 ] Brian Palmer.“How Complicated Was the Byzantine Empire?” slate.com, October 2011. Archived at perma.cc/AN7X-FL3N
-
-[97 ] Leslie Lamport.“My Writings.” lamport.azurewebsites.net, December 2014. Archived at perma.cc/5NNM-SQGR
-
-[98 ] John Rushby.“Bus Architectures for Safety-Critical Embedded Systems.” At EMSOFT, October 2001. doi:10.1007/3-540-45449-7_22
-
-[99 ] Jake Edge.“ELC: SpaceX Lessons Learned.” lwn.net, March 2013. Archived at perma.cc/AYX8-QP5X
-
-[100 ] Shehar Bano, Alberto Sonnino, Mustafa Al-Bassam, Sarah Azouvi, Patrick McCorry, Sarah Meiklejohn, and George Danezis.“SoK: Consensus in the Age of Blockchains.” At AFT, October 2019. doi:10.1145/3318041.3355458
-
-[101 ] Ezra Feilden, Adi Oltean, and Philip Johnston.“Why We Should Train AI in Space.” White Paper, starcloud.com, September 2024. Archived at perma.cc/7Y3S-8UB6
-
-[102 ] James Mickens.“The Saddest Moment.” USENIX ;login, May 2013. Archived at perma.cc/T7BZ-XCFR
-
-[103 ] Martin Kleppmann and Heidi Howard.“Byzantine Eventual Consistency and the Fundamental Limits of Peer-to-Peer Databases.” arXiv:2012.00472, December 2020.
-
-[104 ] Martin Kleppmann.“Making CRDTs Byzantine Fault Tolerant.” At PaPoC, April 2022. doi:10.1145/3517209.3524042
-
-[105 ] Evan Gilman.“The Discovery of Apache ZooKeeper’s Poison Packet.” pagerduty.com, May 2015. Archived at perma.cc/RV6L-Y5CQ
-
-[106 ] Jonathan Stone and Craig Partridge.“When the CRC and TCP Checksum Disagree.” At SIGCOMM, August 2000. doi:10.1145/347059.347561
-
-[107 ] Evan Jones.“How Both TCP and Ethernet Checksums Fail.” evanjones.ca, October 2015. Archived at perma.cc/9T5V-B8X5
-
-[108 ] Cynthia Dwork, Nancy Lynch, and Larry Stockmeyer.“Consensus in the Presence of Partial Synchrony.” Journal of the ACM, volume 35, issue 2, pages 288–323, April 1988. doi:10.1145/42282.42283
-
-[109 ] Richard D. Schlichting and Fred B. Schneider.“Fail-Stop Processors: An Approach to Designing Fault-Tolerant Computing Systems.” ACM Transactions on Computer Systems (TOCS), volume 1, issue 3, pages 222–238, August 1983. doi:10.1145/357369.357371
-
-[110 ] Thanh Do, Mingzhe Hao, Tanakorn Leesatapornwongsa, Tiratat Patana-anake, and Haryadi S. Gunawi.“Limplock: Understanding the Impact of Limpware on Scale-out Cloud Systems.” At SOCC, October 2013. doi:10.1145/2523616.2523627
-
-[111 ] Josh Snyder and Joseph Lynch.“Garbage Collecting Unhealthy JVMs, a Proactive Approach.” netflixtechblog.medium.com, November 2019. Archived at perma.cc/8BTA-N3YB
-
-[112 ] Haryadi S. Gunawi, Riza O. Suminto, Russell Sears, Casey Golliher, Swaminathan Sundararaman, Xing Lin, Tim Emami, Weiguang Sheng, Nematollah Bidokhti, Caitie McCaffrey, Gary Grider, Parks M. Fields, Kevin Harms, Robert B. Ross, Andree Jacobson, Robert Ricci, Kirk Webb, Peter Alvaro, H. Birali Runesha, Mingzhe Hao, and Huaicheng Li.“Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems.” At FAST, February 2018.
-
-[113 ] Peng Huang, Chuanxiong Guo, Lidong Zhou, Jacob R. Lorch, Yingnong Dang, Murali Chintalapati, and Randolph Yao.“Gray Failure: The Achilles’ Heel of Cloud-Scale Systems.” At HotOS, May 2017. doi:10.1145/3102980.3103005
-
-[114 ] Chang Lou, Peng Huang, and Scott Smith.“Understanding, Detecting and Localizing Partial Failures in Large System Software.” At NSDI, February 2020.
-
-[115 ] Peter Bailis and Ali Ghodsi.“Eventual Consistency Today: Limitations, Extensions, and Beyond.” ACM Queue, volume 11, issue 3, pages 55–63, March 2013. doi:10.1145/2460276.2462076
-
-[116 ] Bowen Alpern and Fred B. Schneider.“Defining Liveness.” Information Processing Letters, volume 21, issue 4, pages 181–185, October 1985. doi:10.1016/0020-0190(85)90056-0
-
-[117 ] Flavio P. Junqueira.“Dude, Where’s My Metadata?” fpj.me, May 2015. Archived at perma.cc/D2EU-Y9S5
-
-[118 ] Scott Sanders.“January 28th Incident Report.” github.com, February 2016. Archived at perma.cc/5GZR-88TV
-
-[119 ] Jay Kreps.“A Few Notes on Kafka and Jepsen.” blog.empathybox.com, September 2013. Archived at perma.cc/XJ5C-F583
-
-[120 ] Marc Brooker and Ankush Desai.“Systems Correctness Practices at AWS.” ACM Queue, volume 22, issue 6, pages 79–96, November/December 2024. doi:10.1145/3712057
-
-[121 ] Andrey Satarin.“Testing Distributed Systems: Curated list of Resources on Testing Distributed Systems.” asatarin.github.io. Archived at perma.cc/U5V8-XP24
-
-[122 ] Phil Eaton and Joran Dirk Greef.“We Put a Distributed Database in the Browser—And Made a Game of It!” tigerbeetle.com, June 2023. Archived at perma.cc/L7M7-X4HD
-
-[123 ] Apple, Inc. and the FoundationDB project authors.“FoundationDB—Simulation and Testing.” apple.github.io. Archived at perma.cc/4C4L-AUH3
-
-[124 ] Jack Vanlightly.“Verifying Kafka Transactions—Diary Entry 2—Writing an Initial TLA+ Spec.” jack-vanlightly.com, December 2024. Archived at perma.cc/NSQ8-MQ5N
-
-[125 ] Siddon Tang.“From Chaos to Order—Tools and Techniques for Testing TiDB, A Distributed NewSQL Database.” pingcap.com, April 2018. Archived at perma.cc/5EJB-R29F
-
-[126 ] Nathan VanBenschoten.“Parallel Commits: An Atomic Commit Protocol for Globally Distributed Transactions.” cockroachlabs.com, November 2019. Archived at perma.cc/5FZ7-QK6J
-
-[127 ] Jack Vanlightly.“Paper: VR Revisited—State Transfer (Part 3).” jack-vanlightly.com, December 2022. Archived at perma.cc/KNK3-K6WS
-
-[128 ] Hillel Wayne.“What If the Spec Doesn’t Match the Code?” buttondown.com, March 2024. Archived at perma.cc/8HEZ-KHER
-
-[129 ] Lingzhi Ouyang, Xudong Sun, Ruize Tang, Yu Huang, Madhav Jivrajani, Xiaoxing Ma, Tianyin Xu.“Multi-Grained Specifications for Distributed System Model Checking and Verification.” At EuroSys, March 2025. doi:10.1145/3689031.3696069
-
-[130 ] Yury Izrailevsky and Ariel Tseitlin.“The Netflix Simian Army.” netflixtechblog.com, July, 2011. Archived at perma.cc/M3NY-FJW6
-
-[131 ] Kyle Kingsbury.“Jepsen: On the Perils of Network Partitions.” aphyr.com, May, 2013. Archived at perma.cc/W98G-6HQP
-
-[132 ] Kyle Kingsbury. Analyses. jepsen.io, 2024. Archived at perma.cc/8LDN-D2T8
-
-[133 ] Rupak Majumdar and Filip Niksic.“Why Is Random Testing Effective for Partition Tolerance Bugs?” Proceedings of the ACM on Programming Languages (PACMPL), volume 2, issue POPL, article no. 46, December 2017. doi:10.1145/3158134
-
-[134 ] FoundationDB project authors.“Simulation and Testing.” apple.github.io. Archived at perma.cc/NQ3L-PM4C
-
-[135 ] Alex Kladov.“Simulation Testing for Liveness.” tigerbeetle.com, July 2023. Archived at perma.cc/RKD4-HGCR
-
-[136 ] Alfonso Subiotto Marqués.“(Mostly) Deterministic Simulation Testing in Go.” polarsignals.com, May 2024. Archived at perma.cc/ULD6-TSA4
 
 <!-- Source: ch10.html -->
 
@@ -7013,13 +5571,13 @@ DST는 재생 가능성 외에도 여러 이점을 제공합니다. 예를 들�
 > "고대 속담에 '두 개의 만능시계로 항해하지 마라, 하나는 가져가든 세 개를 가져가든 하라'고 경고한다."
 > 프레더릭 P. 브룩스 주니어, 소프트웨어 공학 신화(1995)
 
-분산 시스템에서는 많은 일이 잘못될 수 있습니다(8장에서 논의됨). 서비스에도 그 일들이 발생하더라도 계속 올바르게 작동하게 하려면, 장애를 견뎌낼 수 있는 방법을 찾아야 합니다.
+분산 시스템에서는 많은 일이 잘못될 수 있습니다. 서비스에도 그 일들이 발생하더라도 계속 올바르게 작동하게 하려면, 장애를 견뎌낼 수 있는 방법을 찾아야 합니다.
 
 내결함성을 위한 최고의 도구 중 하나는 복제입니다. 그러나 6장에서 보았듯이, 여러 복제본에 데이터 사본을 보관하는 것은 불일치 위험을 증가시킵니다. 읽기가 최신 상태가 아닌 복제본에서 처리될 수 있으며, 그 결과 오래된 결과가 나올 수 있습니다. 여러 복제본이 쓰기를 수락할 수 있다면, 서로 다른 복제본에서 동시에 작성된 값 사이의 잠재적 충돌을 처리해야 합니다. 고차원에서 이러한 문제를 다루는 두 가지 경쟁 철학이 있습니다:
 
 궁극적 일관성(Eventual consistency)
 
-이 철학에서는 시스템이 복제된다는 사실이 애플리케이션에 가시화되며, 애플리케이션 개발자로서 발생할 수 있는 불일치와 충돌을 처리해야 합니다. 이 접근 방식은 종종 다중 리더("다중 리더 복제" 참조) 및 리더 없는 복제("리더 없는 복제" 참조)를 사용하는 시스템에서 사용됩니다.
+이 철학에서는 시스템이 복제된다는 사실이 애플리케이션에 가시화되며, 애플리케이션 개발자로서 발생할 수 있는 불일치와 충돌을 처리해야 합니다. 이 접근 방식은 종종 다중 리더 및 리더 없는 복제를 사용하는 시스템에서 사용됩니다.
 
 강한 일관성(Strong consistency)
 
@@ -7037,7 +5595,7 @@ DST는 재생 가능성 외에도 여러 이점을 제공합니다. 예를 들�
 
 이 장에서 논의한 주제는 올바르게 구현하기 악명이 높습니다. 설계자가 고려하지 않은 불행한 결함이나 메시지 순서 조합에 직면했을 때 아무런 문제가 없는 것처럼 보이지만 완전히 무너지는 시스템을 구축하는 것은 매우 쉽습니다. 이러한 엣지 케이스를 생각해 볼 수 있도록 많은 이론이 개발되었으며, 이를 통해 시스템이 장애를 강력하게 견딜 수 있도록 구축할 수 있습니다.
 
-이 장은 표면적인 내용만 다룰 것입니다. 우리는 비공식적인 직관에 의존하고 알고리즘적 세부 사항, 형식 모델, 증명을 피할 것입니다. 합의 시스템과 유사한 인프라에 대해 진지한 작업을 하려면 이론을 더 깊이 연구해야만 시스템을 강력하게 구축할 수 있습니다. 통상적으로, 이 장의 문헌 참조가 초기 안내를 제공할 것입니다.
+이 장은 표면적인 내용만 다룰 것입니다. 우리는 비공식적인 직관에 의존하고 알고리즘적 세부 사항, 형식 모델, 증명을 피할 것입니다. 합의 시스템과 유사한 인프라에 대해 진지한 작업을 하려면 이론을 더 깊이 연구해야만 시스템을 강력하게 구축할 수 있습니다.
 
 ### 선형화 가능성(Linearizability)
 
@@ -7077,9 +5635,9 @@ DST는 재생 가능성 외에도 여러 이점을 제공합니다. 예를 들�
 
 선형화 가능한 시스템에서는 쓰기 연산의 시작과 끝 사이의 어떤 시점에 x의 값이 0에서 1로 원자적으로 뒤집힌다고 가정합니다. 따라서 클라이언트의 읽기가 새로운 값 1을 반환하면, 모든 후속 읽기(동일한 클라이언트 또는 다른 클라이언트)는 쓰기 연산이 아직 완료되지 않았더라도 새로운 값을 반환해야 합니다.
 
-이 타이밍 의존성은 그림 10-3의 화살표로 설명됩니다. 클라이언트 A가 먼저 새로운 값 1을 읽습니다. A의 읽기가 반환된 직후에 클라이언트 B가 새로운 읽기를 시작합니다. B의 읽기는 A의 읽기보다 엄격하게 후속되므로 1을 반환해야 합니다(그것은 C의 쓰기가 아직 진행 중인 동안에도 마찬가지입니다). (이는 Aaliyah와 Bryce의 경우(그림 10-1)와 동일한 상황입니다: Aaliyah가 새로운 값을 읽은 후 Bryce도 새로운 값을 읽어야 합니다.)
+이 타이밍 의존성은 그림 10-3의 화살표로 설명됩니다. 클라이언트 A가 먼저 새로운 값 1을 읽습니다. A의 읽기가 반환된 직후에 클라이언트 B가 새로운 읽기를 시작합니다. B의 읽기는 A의 읽기보다 엄격하게 후속되므로 1을 반환해야 합니다(그것은 C의 쓰기가 아직 진행 중인 동안에도 마찬가지입니다). (이는 Aaliyah와 Bryce의 경우와 동일한 상황입니다: Aaliyah가 새로운 값을 읽은 후 Bryce도 새로운 값을 읽어야 합니다.)
 
-각 연산이 연산 마커 내의 수직선(각 연산 실행 시점)으로 표시되는 더 복잡한 예(그림 10-4)를 통해 이 타이밍 다이어그램을 더 세분화하여 시각화할 수 있습니다. 이 예에는 읽기 및 쓰기 외에 세 번째 유형의 연산이 추가되었습니다:
+각 연산이 연산 마커 내의 수직선(각 연산 실행 시점)으로 표시되는 더 복잡한 예를 통해 이 타이밍 다이어그램을 더 세분화하여 시각화할 수 있습니다. 이 예에는 읽기 및 쓰기 외에 세 번째 유형의 연산이 추가되었습니다:
 
 
 그림 10-4의 각 연산은 그 연산이 실행되었다고 생각하는 시점을 나타내는 수직선으로 표시되며, 그 선들은 순차적으로 연결되고 그 결과는 레지스터에 대한 유효한 읽기 및 쓰기 시퀀스(모든 읽기는 가장 최근 쓰기에 의해 설정된 값을 반환해야 함)가 되어야 합니다.
@@ -7091,15 +5649,15 @@ DST는 재생 가능성 외에도 여러 이점을 제공합니다. 예를 들�
 - 먼저 클라이언트 B가 x 읽기 요청을 보냈고, 그 다음 클라이언트 D가 x를 0으로 설정하는 요청을 보냈으며, 그 다음 클라이언트 A가 x를 1로 설정하는 요청을 보냈습니다. 그럼에도 불구하고 B의 읽기가 반환하는 값은 1(A가 쓴 값)입니다. 이는 괜찮습니다. 데이터베이스가 먼저 D의 쓰기를 처리하고, 그 다음 A의 쓰기를 처리하고, 마지막으로 B의 읽기를 처리했기 때문입니다. 이는 요청이 전송된 순서는 아니지만, 세 요청이 동시이므로 허용 가능한 순서입니다. 아마도 B의 읽기 요청이 네트워크에서 약간 지연되어 두 쓰기 후에 데이터베이스에 도달했을 것입니다.
 - 클라이언트 B의 읽기가 클라이언트 A가 데이터베이스로부터 값 1의 쓰기가 성공했다는 확인 응답을 받기 전에 1을 반환했습니다. 이는 또한 괜찮습니다. 데이터베이스로부터 A에 대한 확인 응답이 네트워크에서 약간 지연되었을 뿐이기 때문입니다.
 - 이 모델은 어떤 트랜잭션 격리를 가정하지 않습니다. 다른 클라이언트가 언제든지 값을 변경할 수 있습니다. 예를 들어, C가 먼저 1을 읽고 그 다음 2를 읽습니다. 그 사이에 B가 값을 변경했기 때문입니다. 원자적 CAS 연산을 사용하여 다른 클라이언트에 의해 값이 동시에 변경되었는지 확인할 수 있습니다. B와 C의 CAS 요청은 성공하지만 D의 CAS 요청은 실패합니다(데이터베이스가 처리할 때 x의 값이 더 이상 0이 아니기 때문입니다).
-- 마지막으로 클라이언트 B의 읽기(음영 처리된 바)는 선형화할 수 없습니다. 이 연산은 C의 CAS 쓰기(값을 2에서 4로 업데이트)와 동시에 발생합니다. 다른 요청이 없는 경우 B의 읽기가 2를 반환하는 것은 괜찮을 것입니다. 그러나 클라이언트 A가 B의 읽기보다 이전에 새로운 값 4를 이미 읽었으므로 B는 A보다 오래된 값을 읽을 수 없습니다. 다시 말해, 이는 Aaliyah와 Bryce의 경우(그림 10-1)와 동일한 상황입니다.
+- 마지막으로 클라이언트 B의 읽기(음영 처리된 바)는 선형화할 수 없습니다. 이 연산은 C의 CAS 쓰기(값을 2에서 4로 업데이트)와 동시에 발생합니다. 다른 요청이 없는 경우 B의 읽기가 2를 반환하는 것은 괜찮을 것입니다. 그러나 클라이언트 A가 B의 읽기보다 이전에 새로운 값 4를 이미 읽었으므로 B는 A보다 오래된 값을 읽을 수 없습니다. 다시 말해, 이는 Aaliyah와 Bryce의 경우와 동일한 상황입니다.
 
 선형화 가능성의 직관은 이것입니다. 형식적 정의는 이를 더 정확하게 설명합니다. 모든 요청과 응답의 타이밍을 기록하고 이를 유효한 순차적 순서로 배열할 수 있는지 확인하여 시스템의 동작이 선형화 가능한지 테스트하는 것이 가능하지만 계산 비용이 많이 듭니다.
 
-트랜잭션에 대한 직렬izable 직렬izability("약한 격리 수준" 참조) 외에도 직렬izability보다 약한 다양한 격리 수준이 있는 것처럼, 선형화 가능성 외에도 복제 시스템에 대한 다양한 약한 일관성 모델이 있습니다. 6장의 "복제 지연의 문제"에서 본 읽기-자신의-쓰기 일관성, 단조적 읽기, 일관된 접두사 읽기 보장이 그 예입니다. 선형화 가능성은 이러한 모든 보장과 더 많은 것을 포함하며, 일반적으로 사용되는 가장 강한 일관성 모델입니다.
+트랜잭션에 대한 직렬izable 직렬izability 외에도 직렬izability보다 약한 다양한 격리 수준이 있는 것처럼, 선형화 가능성 외에도 복제 시스템에 대한 다양한 약한 일관성 모델이 있습니다. 6장의 "복제 지연의 문제"에서 본 읽기-자신의-쓰기 일관성, 단조적 읽기, 일관된 접두사 읽기 보장이 그 예입니다. 선형화 가능성은 이러한 모든 보장과 더 많은 것을 포함하며, 일반적으로 사용되는 가장 강한 일관성 모델입니다.
 
 ### 선형화 가능성 대 직렬izability
 
-선형화 가능성은 직렬izability("직렬izability" 참조)와 쉽게 혼동될 수 있습니다. 두 용어 모두 "순차적 순서로 배열될 수 있는 것"과 같은 의미를 나타내는 것처럼 보이기 때문입니다. 그러나 이들은 매우 다른 보장이며 구별하는 것이 중요합니다:
+선형화 가능성은 직렬izability와 쉽게 혼동될 수 있습니다. 두 용어 모두 "순차적 순서로 배열될 수 있는 것"과 같은 의미를 나타내는 것처럼 보이기 때문입니다. 그러나 이들은 매우 다른 보장이며 구별하는 것이 중요합니다:
 
 직렬izability(직렬izable 격리)
 
@@ -7107,11 +5665,11 @@ DST는 재생 가능성 외에도 여러 이점을 제공합니다. 예를 들�
 
 선형화 가능성(Linearizability)
 
-선형화 가능성은 레지스터(개별 객체)에 대한 읽기 및 쓰기에 대한 보장입니다. 연산을 트랜잭션으로 그룹화하지 않으므로, 여러 객체에 관여하는 쓰기 편향("쓰기 편향 및 팬텀" 참조)과 같은 문제를 방지하지 않습니다. 그러나 선형화 가능성은 최신성 보장(recency guarantee)입니다. 즉, 한 연산이 다른 연산보다 일찍 완료되면, 후속 연산은 앞선 연산보다 적어도 새로운 상태를 관찰해야 합니다. 직렬izability는 그러한 요구 사항이 없습니다. 예를 들어, 직렬izability는 오래된 읽기(stale reads)를 허용합니다.
+선형화 가능성은 레지스터(개별 객체)에 대한 읽기 및 쓰기에 대한 보장입니다. 연산을 트랜잭션으로 그룹화하지 않으므로, 여러 객체에 관여하는 쓰기 편향과 같은 문제를 방지하지 않습니다. 그러나 선형화 가능성은 최신성 보장(recency guarantee)입니다. 즉, 한 연산이 다른 연산보다 일찍 완료되면, 후속 연산은 앞선 연산보다 적어도 새로운 상태를 관찰해야 합니다. 직렬izability는 그러한 요구 사항이 없습니다. 예를 들어, 직렬izability는 오래된 읽기(stale reads)를 허용합니다.
 
 Sequential consistency는 또 다른 것입니다, 그러나 여기서는 논의하지 않겠습니다.
 
-데이터베이스는 직렬izability와 선형화 가능성을 모두 제공할 수 있으며, 이 조합은 strict serializability 또는 strong one-copy serializability(strong-1SR)로 알려져 있습니다. 단일 노드 데이터베이스는 일반적으로 선형화 가능합니다. SSI("스냅샷 직렬izable 격리" 참조)와 같은 낙관적 방법을 사용하는 분산 데이터베이스의 상황은 더 복잡합니다. 예를 들어, CockroachDB는 직렬izability와 읽기에 대한 일부 최신성 보장을 제공하지만 strict serializability는 제공하지 않습니다. 왜냐하면 이는 트랜잭션 간에 비용이 많이 드는 조정이 필요하기 때문입니다. 반면, Spanner와 FoundationDB는 strict serializability를 제공합니다.
+데이터베이스는 직렬izability와 선형화 가능성을 모두 제공할 수 있으며, 이 조합은 strict serializability 또는 strong one-copy serializability(strong-1SR)로 알려져 있습니다. 단일 노드 데이터베이스는 일반적으로 선형화 가능합니다. SSI와 같은 낙관적 방법을 사용하는 분산 데이터베이스의 상황은 더 복잡합니다. 예를 들어, CockroachDB는 직렬izability와 읽기에 대한 일부 최신성 보장을 제공하지만 strict serializability는 제공하지 않습니다. 왜냐하면 이는 트랜잭션 간에 비용이 많이 드는 조정이 필요하기 때문입니다. 반면, Spanner와 FoundationDB는 strict serializability를 제공합니다.
 
 또한 약한 격리 수준과 선형화 가능성을 결합하거나, 약한 일관성 모델과 직렬izability를 결합하는 것이 가능하며, 실제로 일관성 모델과 격리 수준은 서로 크게 독립적으로 선택할 수 있습니다.
 
@@ -7150,7 +5708,7 @@ Apache ZooKeeper와 etcd와 같은 조정 서비스는 종종 분산 임대 및 
 
 그림 10-1에서 주의해야 할 중요한 세부 사항이 있습니다. 아일리야가 점수를 외치지 않았다면 브라이스는 자신의 쿼리 결과가 오래되었음을 알지 못했을 것입니다. 그는 단지 몇 초 후에 페이지를 다시 새로 고침하여 최종 점수를 보았을 것입니다. 선형화 가능성 위반은 시스템에 추가 통신 채널(아일리야의 입에서 브라이스의 귀로)이 있었기 때문에만 인지되었습니다.
 
-컴퓨터 시스템에서도 유사한 상황이 발생할 수 있습니다. 예를 들어, 웹사이트가 사용자에게 비디오를 업로드할 수 있도록 허용하고 백그라운드 프로세스가 느린 인터넷 연결에서 스트리밍할 수 있도록 더 낮은 품질의 비디오를 트랜스코딩한다고 가정해 보겠습니다. 이 시스템의 아키텍처와 데이터 흐름은 그림 10-5에 설명되어 있습니다. 비디오 트랜스코더는 트랜스코딩 작업을 수행하도록 명시적으로 지시받아야 하며, 이 지시는 메시지 큐(12장 참조)를 통해 웹 서버에서 트랜스코더로 전송됩니다. 웹 서버는 전체 비디오를 큐에 넣지 않습니다. 대부분의 메시지 브로커는 작은 메시지를 위해 설계되었으며 비디오는 수 메가바이트일 수 있기 때문입니다. 대신, 비디오는 먼저 파일 저장 서비스에 작성되고, 쓰기가 완료되면 트랜스코더에 대한 지시가 큐에 배치됩니다.
+컴퓨터 시스템에서도 유사한 상황이 발생할 수 있습니다. 예를 들어, 웹사이트가 사용자에게 비디오를 업로드할 수 있도록 허용하고 백그라운드 프로세스가 느린 인터넷 연결에서 스트리밍할 수 있도록 더 낮은 품질의 비디오를 트랜스코딩한다고 가정해 보겠습니다. 이 시스템의 아키텍처와 데이터 흐름은 그림 10-5에 설명되어 있습니다. 비디오 트랜스코더는 트랜스코딩 작업을 수행하도록 명시적으로 지시받아야 하며, 이 지시는 메시지 큐를 통해 웹 서버에서 트랜스코더로 전송됩니다. 웹 서버는 전체 비디오를 큐에 넣지 않습니다. 대부분의 메시지 브로커는 작은 메시지를 위해 설계되었으며 비디오는 수 메가바이트일 수 있기 때문입니다. 대신, 비디오는 먼저 파일 저장 서비스에 작성되고, 쓰기가 완료되면 트랜스코더에 대한 지시가 큐에 배치됩니다.
 
 ![10-5. 웹 서버와 비디오 트랜스코더가 파일 저장소와 메시지 큐를 통해 통신하며, 경쟁 조건의 가능성을 열어둠](images/ddia_1005.png)
 
@@ -7172,7 +5730,7 @@ Apache ZooKeeper와 etcd와 같은 조정 서비스는 종종 분산 임대 및 
 
 단일 리더 복제 시스템에서 리더는 쓰기에 사용되는 기본 데이터의 주 사본을 가지고 있으며, 팔로워는 다른 노드에 데이터의 백업 사본을 유지합니다. 모든 읽기와 쓰기를 리더에서 수행하면 선형화 가능할 가능성이 높습니다. 그러나 이는 리더가 누구인지 확실히 알고 있다고 가정합니다. "분산 잠금 및 임대"에서 논의했듯이, 노드가 자신이 리더라고 믿지만 실제로는 그렇지 않은 경우가十分 가능하며, 그러한 망상된 리더가 계속 요청을 처리하면 선형화 가능성을 위반할 가능성이 높습니다. 비동기식 복제의 경우 장애 조치로 인해 커밋된 쓰기조차 손실될 수 있으며, 이는 내구성과 선형화 가능성을 모두 위반합니다.
 
-샤딩된 단일 리더 데이터베이스(샤드당 별도의 리더)는 선형화 가능성에 영향을 미치지 않습니다. 이는 단일 객체에 대한 보장만이기 때문입니다. 다중 샤드 트랜잭션은 별개의 문제입니다("분산 트랜잭션" 참조).
+샤딩된 단일 리더 데이터베이스(샤드당 별도의 리더)는 선형화 가능성에 영향을 미치지 않습니다. 이는 단일 객체에 대한 보장만이기 때문입니다. 다중 샤드 트랜잭션은 별개의 문제입니다.
 
 합의 알고리즘(아마도 선형화 가능)
 
@@ -7180,17 +5738,17 @@ Apache ZooKeeper와 etcd와 같은 조정 서비스는 종종 분산 임대 및 
 
 다중 리더 복제(선형화 가능하지 않음)
 
-다중 리더 복제를 사용하는 시스템은 일반적으로 선형화 가능하지 않습니다. 여러 노드에서 쓰기를 동시에 처리하고 비동기적으로 다른 노드에 복제하기 때문입니다. 이러한 이유로 충돌하는 쓰기가 발생하여 해결이 필요할 수 있습니다("충돌하는 쓰기 처리" 참조).
+다중 리더 복제를 사용하는 시스템은 일반적으로 선형화 가능하지 않습니다. 여러 노드에서 쓰기를 동시에 처리하고 비동기적으로 다른 노드에 복제하기 때문입니다. 이러한 이유로 충돌하는 쓰기가 발생하여 해결이 필요할 수 있습니다.
 
 리더 없는 복제(아마도 선형화 가능하지 않음)
 
-리더 없는 복제(다이너모 스타일; "리더 없는 복제" 참조)를 사용하는 시스템에서는 쿼럼 읽기 및 쓰기(w + r > n)를 요구하여 "강한 일관성"을 얻을 수 있다고 주장하는 경우가 있습니다. 정확한 알고리즘과 강한 일관성을 정의하는 방식에 따라 이는 꼭 그렇지만은 않습니다.
+리더 없는 복제(다이너모 스타일)를 사용하는 시스템에서는 쿼럼 읽기 및 쓰기(w + r > n)를 요구하여 "강한 일관성"을 얻을 수 있다고 주장하는 경우가 있습니다. 정확한 알고리즘과 강한 일관성을 정의하는 방식에 따라 이는 꼭 그렇지만은 않습니다.
 
-실시간 시계에 기반한 LWW 충돌 해결 방식(예: Cassandra 및 ScyllaDB)은 시계 타임스탬프가 실제 이벤트 순서와 일관되지 않을 수 있기 때문에(시계 편차("동기화된 시계에 의존" 참조) 때문에) 거의 확실하게 선형화할 수 없습니다. 쿼럼을 사용해도 비선형화 가능한 동작이 가능하며, 이는 다음 섹션에서 설명하겠습니다.
+실시간 시계에 기반한 LWW 충돌 해결 방식(예: Cassandra 및 ScyllaDB)은 시계 타임스탬프가 실제 이벤트 순서와 일관되지 않을 수 있기 때문에(시계 편차 때문에) 거의 확실하게 선형화할 수 없습니다. 쿼럼을 사용해도 비선형화 가능한 동작이 가능하며, 이는 다음 섹션에서 설명하겠습니다.
 
 직관적으로 쿼럼 읽기 및 쓰기가 다이너모 스타일 모델에서 선형화 가능할 것처럼 보입니다. 그러나 가변 네트워크 지연이 있을 때 경쟁 조건이 발생할 수 있으며, 이는 다음 섹션에서 설명하겠습니다.
 
-다이너모 스타일 쿼럼을 선형화 가능하게 만들 수는 있지만 성능 저하를 대가로 치러야 합니다. 읽는 사람은 응용 프로그램에 결과를 반환하기 전에 동기식 읽기 복구("놓친 쓰기 따라잡기" 참조)를 수행해야 합니다. 또한 쓰는 사람은 쓰기 전에 쿼럼 노드의 최신 상태를 읽어 이전 쓰기의 최신 타임스탬프를 가져오고 새 쓰기가 더 큰 타임스탬프를 갖도록 해야 합니다. 그러나 Riak은 성능 저하 때문에 동기식 읽기 복구를 수행하지 않습니다. Cassandra는 쿼럼 읽기에서 읽기 복구 완료를 기다리지만, 타임스탬프에 실시간 시계를 사용하기 때문에 선형화 가능성을 잃습니다.
+다이너모 스타일 쿼럼을 선형화 가능하게 만들 수는 있지만 성능 저하를 대가로 치러야 합니다. 읽는 사람은 응용 프로그램에 결과를 반환하기 전에 동기식 읽기 복구를 수행해야 합니다. 또한 쓰는 사람은 쓰기 전에 쿼럼 노드의 최신 상태를 읽어 이전 쓰기의 최신 타임스탬프를 가져오고 새 쓰기가 더 큰 타임스탬프를 갖도록 해야 합니다. 그러나 Riak은 성능 저하 때문에 동기식 읽기 복구를 수행하지 않습니다. Cassandra는 쿼럼 읽기에서 읽기 복구 완료를 기다리지만, 타임스탬프에 실시간 시계를 사용하기 때문에 선형화 가능성을 잃습니다.
 
 더욱이, 이러한 방식으로 구현할 수 있는 것은 선형화 가능한 읽기 및 쓰기 연산뿐이며, 선형화 가능한 CAS 연산은 구현할 수 없습니다. 왜냐하면 이는 합의 알고리즘이 필요하기 때문입니다. 요약하자면, 다이너모 스타일 복제를 사용하는 리더 없는 시스템은 쿼럼 읽기 및 쓰기조차도 선형화 가능성을 제공하지 않는 것으로 가정하는 것이 가장 안전합니다.
 
@@ -7198,7 +5756,7 @@ Apache ZooKeeper와 etcd와 같은 조정 서비스는 종종 분산 임대 및 
 
 일부 복제 방법은 선형화 가능성을 제공할 수 있고 다른 방법은 제공할 수 없으므로, 선형화 가능성의 장단점을 더 깊이 탐구하는 것은 흥미롭습니다.
 
-이미 6장에서 다양한 복제 방법의 사용 사례에 대해 논의했습니다. 예를 들어, 다중 리더 복제는 종종 다중 지역 복제에 좋은 선택이며("지리적으로 분산된 운영" 참조), 그러한 배포의 예는 그림 10-7에 설명되어 있습니다.
+이미 6장에서 다양한 복제 방법의 사용 사례에 대해 논의했습니다. 예를 들어, 다중 리더 복제는 종종 다중 지역 복제에 좋은 선택이며, 그러한 배포의 예는 그림 10-7에 설명되어 있습니다.
 
 두 지역 간에 네트워크 중단이 발생하는 경우를 고려해 보겠습니다. 각 지역 내의 네트워크는 작동하고 클라이언트는 로컬 지역에 연결할 수 있지만, 두 지역은 서로 연결할 수 없다고 가정해 보겠습니다. 이를 네트워크 파티션이라고 합니다.
 
@@ -7247,7 +5805,7 @@ CP/AP 분류 체계에는 다른 여러 결함이 있습니다. 일관성은 선
 
 선형화 가능한 보장을 제공하지 않기로 선택한 많은 분산 데이터베이스도 마찬가지입니다. 이들은 주로 내결함성을 위해서가 아니라 성능을 높이기 위해 그렇게 합니다. 선형화 가능한 시스템은 더 높은 지연 시간을 가지는 경향이 있으며, 이는 네트워크 장애 시에만 해당되는 것이 아니라 항상 그렇습니다.
 
-보다 효율적인 선형화 가능 스토리지 구현을 찾을 수 없을까요? 그 답은 아니오인 것 같습니다. Attiya와 Welch는 선형화 가능성을 원한다면 읽기 및 쓰기 요청의 응답 시간이 네트워크 지연의 불확실성에 비례한다는 것을 증명했습니다. 지연 시간이 매우 가변적인 네트워크(대부분의 컴퓨터 네트워크("타임아웃과 무한 지연" 참조))에서는 선형화 가능한 읽기 및 쓰기의 응답 시간이 필연적으로 높을 것입니다. 선형화 가능성을 위한 더 빠른 알고리즘은 존재하지 않지만, 더 약한 일관성 모델은 훨씬 더 빠를 수 있으므로, 지연 시간에 민감한 시스템에 있어 이 트레이드오프는 중요합니다. 13장에서는 선형화 가능성을 희생하지 않고 정확성을 유지하는 몇 가지 접근 방식에 대해 논의할 것입니다.
+보다 효율적인 선형화 가능 스토리지 구현을 찾을 수 없을까요? 그 답은 아니오인 것 같습니다. Attiya와 Welch는 선형화 가능성을 원한다면 읽기 및 쓰기 요청의 응답 시간이 네트워크 지연의 불확실성에 비례한다는 것을 증명했습니다. 지연 시간이 매우 가변적인 네트워크(대부분의 컴퓨터 네트워크)에서는 선형화 가능한 읽기 및 쓰기의 응답 시간이 필연적으로 높을 것입니다. 선형화 가능성을 위한 더 빠른 알고리즘은 존재하지 않지만, 더 약한 일관성 모델은 훨씬 더 빠를 수 있으므로, 지연 시간에 민감한 시스템에 있어 이 트레이드오프는 중요합니다. 13장에서는 선형화 가능성을 희생하지 않고 정확성을 유지하는 몇 가지 접근 방식에 대해 논의할 것입니다.
 
 ### ID 생성기 및 논리적 클럭
 
@@ -7338,7 +5896,7 @@ CP/AP 분류 체계에는 다른 여러 결함이 있습니다. 일관성은 선
 
 동시에 생성된 여러 타임스탬프는 이 알고리즘들이 이를 임의로 정렬합니다. 즉, 두 타임스탬프를 볼 때 일반적으로它们이 동시에 생성되었는지 또는 하나가 다른 것보다 먼저 발생했는지 알 수 없습니다(그림 10-9에서 Aaliyah와 Caleb의 메시지가 동시였음을 알 수 있는 이유는 카운터 값이 같기 때문이지만, 카운터 값이 다르면 동시였는지 알 수 없습니다).
 
-레코드가 언제 동시에 생성되었는지 알 수 있으려면 다른 알고리즘(예: 벡터 클럭)이 필요합니다. 벡터 클럭은 각 노드에 대한 카운터를 유지하고 각 쓰기와 함께 모든 카운터 값을 저장합니다. 쓰기 A가 한 노드에서는 쓰기 B보다 높은 카운터 값을 가지고, 쓰기 B가 다른 노드에서는 쓰기 A보다 높은 카운터 값을 가지면 A와 B는 동시여야 합니다("동시 쓰기 감지" 참조). 단점은 벡터 클럭의 타임스탬프가 앞서 논의한 다른 타임스탬프보다 훨씬 더 많은 공간을 차지할 수 있다는 것입니다. 즉, 시스템의 모든 노드에 대해 하나의 정수를 저장할 수 있습니다.
+레코드가 언제 동시에 생성되었는지 알 수 있으려면 다른 알고리즘(예: 벡터 클럭)이 필요합니다. 벡터 클럭은 각 노드에 대한 카운터를 유지하고 각 쓰기와 함께 모든 카운터 값을 저장합니다. 쓰기 A가 한 노드에서는 쓰기 B보다 높은 카운터 값을 가지고, 쓰기 B가 다른 노드에서는 쓰기 A보다 높은 카운터 값을 가지면 A와 B는 동시여야 합니다. 단점은 벡터 클럭의 타임스탬프가 앞서 논의한 다른 타임스탬프보다 훨씬 더 많은 공간을 차지할 수 있다는 것입니다. 즉, 시스템의 모든 노드에 대해 하나의 정수를 저장할 수 있습니다.
 
 #### 선형화 가능 ID 생성기
 
@@ -7384,7 +5942,7 @@ ID 생성기를 쉽게 샤딩할 수는 없습니다. 여러 샤드가 독립적
 - 단일 노드 선형화 가능 ID 생성기는 원자적 패치-앤-애드(fetch-and-add) 명령어를 가진 카운터에 불과합니다. 그러나 해당 노드가 크래시하면 어떻게 될까요?
 - 원자적 CAS 연산은 여러 프로세스가 잠금 또는 임대를 획득하기 위해 경쟁할 때 누가 잠금 또는 임대를 가져갈지 결정하거나, 주어진 이름을 가진 파일 또는 사용자의 고유성을 보장하는 데 유용합니다. 단일 노드에서 CAS는 CPU 명령어 하나로 간단할 수 있지만, 어떻게 내결함성 있게 만들 수 있을까요?
 
-이 모든 것은 동일한 근본적인 분산 시스템 문제인 합의의 인스턴스임이 밝혀졌습니다. 합의의 표준 공식화는 여러 노드가 단일 값에 동의하게 하는 것입니다. 이는 분산 컴퓨팅에서 가장 중요하고 근본적인 문제 중 하나이며, 올바르게 구현하기가 악명 높게 어려우며, 많은 시스템이 과거에 이를 잘못 구현했습니다. 이제 복제(6장), 트랜잭션(8장), 시스템 모델(9장), 선형화 가능성(이 장)을 논의했으므로, 드디어 합의 문제를 다룰 준비가 되었습니다.
+이 모든 것은 동일한 근본적인 분산 시스템 문제인 합의의 인스턴스임이 밝혀졌습니다. 합의의 표준 공식화는 여러 노드가 단일 값에 동의하게 하는 것입니다. 이는 분산 컴퓨팅에서 가장 중요하고 근본적인 문제 중 하나이며, 올바르게 구현하기가 악명 높게 어려우며, 많은 시스템이 과거에 이를 잘못 구현했습니다. 이제 복제, 트랜잭션, 시스템 모델, 선형화 가능성(이 장)을 논의했으므로, 드디어 합의 문제를 다룰 준비가 되었습니다.
 
 가장 잘 알려진 합의 알고리즘으로는 뷰스탬프 복제(Viewstamped Replication), 팍소스(Paxos), 래프트(Raft), 자브(Zab)가 있습니다. 이러한 알고리즘에는 유사점이 많지만 동일하지는 않습니다. 이들은 모두 비-비잔티움 시스템 모델(네트워크 통신이 임의로 지연되거나 드롭될 수 있고, 노드는 크래시, 재시작, 연결 끊어질 수 있지만, 노드는 그렇지 않으면 프로토콜을 올바르게 따르고 악의적으로 행동하지 않는다고 가정)을 사용합니다.
 
@@ -7394,7 +5952,7 @@ ID 생성기를 쉽게 샤딩할 수는 없습니다. 여러 샤드가 독립적
 
 FLP 결과—피셔, 린치, 패터슨의 이름을 따서 명명됨—에 대해 들어보셨을 것입니다. 이는 노드가 크래시할 위험이 있는 경우 어떤 알고리즘도 항상 합의에 도달할 수 없음을 증명합니다. 분산 시스템에서는 노드가 크래시할 수 있다고 가정해야 하므로, 신뢰할 수 있는 합의는 불가능합니다. 그런데 지금 여기서 우리는 합의를 달성하기 위한 알고리즘을 논의하고 있습니다. 무슨 일일까요?
 
-첫째, FLP 결과는 합의에 절대 도달할 수 없다고 말하는 것이 아니라, 합의 알고리즘이 항상 종료되리라고 보장할 수 없다고 말하는 것입니다. 또한 FLP 결과는 알고리즘이 타임아웃을 사용할 수 없는 비동기식 시스템 모델("시스템 모델과 현실" 참조)에서 결정론적 알고리즘을 가정하여 증명되었습니다. 다른 노드가 크래시했을 수 있다는 의심을 할 수 있도록 알고리즘이 타임아웃을 사용할 수 있다면(의심이 때때로 틀릴지라도), 합의는 가능해집니다. 알고리즘이 난수를 사용할 수 있도록 하는 것만으로도 충분합니다.
+첫째, FLP 결과는 합의에 절대 도달할 수 없다고 말하는 것이 아니라, 합의 알고리즘이 항상 종료되리라고 보장할 수 없다고 말하는 것입니다. 또한 FLP 결과는 알고리즘이 타임아웃을 사용할 수 없는 비동기식 시스템 모델에서 결정론적 알고리즘을 가정하여 증명되었습니다. 다른 노드가 크래시했을 수 있다는 의심을 할 수 있도록 알고리즘이 타임아웃을 사용할 수 있다면(의심이 때때로 틀릴지라도), 합의는 가능해집니다. 알고리즘이 난수를 사용할 수 있도록 하는 것만으로도 충분합니다.
 
 따라서 합의 가능성에 대한 FLP 결과는 이론적으로 매우 중요하지만, 분산 시스템은 실제로는 일반적으로 합의를 달성할 수 있습니다.
 
@@ -7440,11 +5998,11 @@ FLP 결과—피셔, 린치, 패터슨의 이름을 따서 명명됨—에 대�
 
 장애 내성을 고려하지 않는다면, 처음 세 속성을 만족하는 것은 쉽습니다. 한 노드를 "독재자"로 하드코딩하고 해당 노드가 모든 결정을 내리도록 하면 됩니다. 그러나 그 노드가 실패하면 시스템은 더 이상 결정을 내릴 수 없습니다—이는 단일 리더 복제에서 장애 조치 없이 작동하는 것과 같습니다. 모든 어려움은 장애 내성의 필요성에서 비롯됩니다.
 
-종료 속성은 장애 내성의 아이디어를 형식화합니다. 본질적으로 알고리즘이 영원히 아무것도 하지 않고 가만히 있을 수 없다는 것을 말합니다. 즉, 진전을 이루어야 합니다. 일부 노드가 실패하더라도 다른 노드는 여전히 결정을 내려야 합니다. (종료는 활성 속성이며, 다른 세 가지는 안전 속성입니다—"안전과 활성 구별" 참조.)
+종료 속성은 장애 내성의 아이디어를 형식화합니다. 본질적으로 알고리즘이 영원히 아무것도 하지 않고 가만히 있을 수 없다는 것을 말합니다. 즉, 진전을 이루어야 합니다. 일부 노드가 실패하더라도 다른 노드는 여전히 결정을 내려야 합니다. (종료는 활성 속성이며, 다른 세 가지는 안전 속성입니다.)
 
 크래시한 노드가 복구될 수 있다면, 그냥 노드가 돌아올 때까지 기다릴 수 있습니다. 그러나 합의 알고리즘은 크래시한 노드가 갑자기 사라져서 결코 돌아오지 않더라도 결정을 내려야 합니다. (소프트웨어 크래시 대신, 산사태로 인해 데이터 센터가 파괴되어 노드가 30피트 진흙 아래에 묻혀 다시는 온라인에 돌아오지 않는다고 상상해 보십시오. 노드가 돌아오지 않을 것이라고 가정해야 합니다.)
 
-물론 모든 노드가 크래시하여 아무것도 실행되지 않는다면, 어떤 알고리즘도 결정을 내릴 수 없습니다. 알고리즘이 내결함성을 보장할 수 있는 실패 수에는 한계가 있습니다. 사실, 어떤 합의 알고리즘도 종료를 보장하려면 과반수 이상의 노드가 올바르게 작동해야 한다는 것이 증명되었습니다. 그 과반수는 안전하게 쿼럼을 형성할 수 있습니다("읽기 및 쓰기에 쿼럼 사용" 참조).
+물론 모든 노드가 크래시하여 아무것도 실행되지 않는다면, 어떤 알고리즘도 결정을 내릴 수 없습니다. 알고리즘이 내결함성을 보장할 수 있는 실패 수에는 한계가 있습니다. 사실, 어떤 합의 알고리즘도 종료를 보장하려면 과반수 이상의 노드가 올바르게 작동해야 한다는 것이 증명되었습니다. 그 과반수는 안전하게 쿼럼을 형성할 수 있습니다.
 
 따라서 종료 속성은 연결되지 않은 노드가 절반 미만일 것이라는 가정을 받습니다. 그러나 대부분의 합의 알고리즘은 다수의 노드가 실패하거나 심각한 네트워크 문제가 발생하더라도 안전 속성(합의, 무결성, 타당성)은 항상 충족되도록 보장합니다. 따라서 대규모 장애로 인해 시스템이 요청을 처리할 수 없게 될 수는 있지만, 합의 시스템이 일관되지 않은 결정을 내려 손상되지는 않습니다.
 
@@ -7565,7 +6123,7 @@ CAS 연산이 있다면 페치-앤-애드를 구현하기 쉽습니다. 먼저 �
 
 - 이전에 공유 로그를 사용하여 단일 값 합의와 CAS를 구현하는 방법을 보았습니다. 단순히 로그에 처음 나타나는 값을 결정하는 것입니다.
 - 여러 단일 값 합의 인스턴스가 필요한 경우(예: 여러 사람이 동시에 좌석을 예약하려고 하는 극장의 좌석 하나당 하나), 로그 항목에 좌석 번호를 포함하고 특정 좌석을 포함하는 첫 번째 로그 항목을 결정합니다.
-- 원자적 페치-앤-애드를 원하려면 로그 항목에 카운터에 더할 숫자를 넣고, 지금까지의 로그 항목 합계를 현재 카운터 값으로 합니다. 로그 항목에 대한 간단한 카운터를 펜싱 토큰("좀비 및 지연된 요청 차단" 참조)을 생성하는 데 사용할 수 있습니다. 예를 들어 ZooKeeper에서는 이 시퀀스 번호를 `zxid`라고 부릅니다.
+- 원자적 페치-앤-애드를 원하려면 로그 항목에 카운터에 더할 숫자를 넣고, 지금까지의 로그 항목 합계를 현재 카운터 값으로 합니다. 로그 항목에 대한 간단한 카운터를 펜싱 토큰을 생성하는 데 사용할 수 있습니다. 예를 들어 ZooKeeper에서는 이 시퀀스 번호를 `zxid`라고 부릅니다.
 
 단일 리더 복제에서 합의로
 
@@ -7583,7 +6141,7 @@ CAS 연산이 있다면 페치-앤-애드를 구현하기 쉽습니다. 먼저 �
 
 따라서 두 단계의 투표가 있습니다: 한 번은 리더를 선택하기 위해, 두 번째는 리더가 로그에 추가할 다음 항목에 대해 투표하기 위해. 그 두 투표의 쿼럼은 겹쳐야 합니다: 제안에 대한 투표가 성공하면, 그 제안에 대해 투표한 노드 중 적어도 하나는 가장 최근의 성공적인 리더 선거에 참여한 노드여야 합니다. 제안에 대한 투표가 통과되고 더 높은 번호의 에포크가 드러나지 않으면, 현재 리더는 더 높은 에포크 번호를 가진 리더가 선출되지 않았다고 결론 내리고, 제안된 항목을 안전하게 로그에 추가할 수 있습니다.
 
-이 두 단계의 투표는 2PC("두 단계 커밋" 참조)와 겉보기에는 비슷하지만, 매우 다른 프로토콜입니다. 합의 알고리즘에서는 모든 노드가 선거를 시작할 수 있으며, 쿼럼의 노드가 응답하면 충분합니다. 반면 2PC에서는 코디네이터만 투표를 요청할 수 있고, 모든 참가자의 예 승인을 받아야 커밋할 수 있습니다.
+이 두 단계의 투표는 2PC와 겉보기에는 비슷하지만, 매우 다른 프로토콜입니다. 합의 알고리즘에서는 모든 노드가 선거를 시작할 수 있으며, 쿼럼의 노드가 응답하면 충분합니다. 반면 2PC에서는 코디네이터만 투표를 요청할 수 있고, 모든 참가자의 예 승인을 받아야 커밋할 수 있습니다.
 
 ##### 합의의 미묘한 점
 
@@ -7599,7 +6157,7 @@ CAS 연산이 있다면 페치-앤-애드를 구현하기 쉽습니다. 먼저 �
 
 새로운 리더가 최신 상태여야 한다는 요구 사항을 없애면 성능과 가용성을 개선할 수 있지만, 합의 이론이 더 이상 적용되지 않으므로 얼어붙은 얇은 얼음 위를 걷는 것과 같습니다. 장애가 없는 한 모든 것이 잘 작동하지만, 9장에서 논의된 문제는 쉽게 데이터 손실이나 손상을 초래할 수 있습니다.
 
-또 다른 미묘한 점은 알고리즘이 이전 리더가 실패하기 전에 제안되었지만 로그에 추가할 투표가 완료되지 않은 로그 항목을 어떻게 처리하는지입니다. 이러한 세부 사항에 대한 논의는 이 장의 참조에서 확인할 수 있습니다.
+또 다른 미묘한 점은 알고리즘이 이전 리더가 실패하기 전에 제안되었지만 로그에 추가할 투표가 완료되지 않은 로그 항목을 어떻게 처리하는지입니다. 이러한 세부 사항은 이 장에서 다루지 않습니다.
 
 합의 알고리즘을 복제에 사용하는 데이터베이스는 쓰기를 로그 항목으로 변환하고 쿼럼에 복제하는 것 이상이 필요합니다. 선형화 가능한 읽기를 보장하려면 읽기도 마찬가지로 쓰기처럼 쿼럼 투표를 거쳐 자신이 리더라고 믿는 노드가 실제로 여전히 최신 상태인지 확인해야 합니다. 예를 들어 etcd의 선형화 가능한 읽기는 이와 같이 작동합니다.
 
@@ -7663,7 +6221,7 @@ CAS 연산이 있다면 페치-앤-애드를 구현하기 쉽습니다. 먼저 �
 
 ##### 서비스 검색
 
-ZooKeeper, etcd 및 Consul은 종종 서비스 검색에도 사용됩니다. 즉, 특정 서비스에 도달하기 위해 어떤 IP 주소에 연결해야 하는지 알아내는 것입니다("로드 밸런서, 서비스 검색 및 서비스 메쉬" 참조). 클라우드 환경에서는 VM이 계속해서 생성되고 소멸되므로, 서비스 IP 주소를 미리 알 수 없는 경우가 많습니다. 대신, 서비스가 시작될 때 자체 네트워크 엔드포인트를 서비스 레지스트리에 등록하도록 구성할 수 있으며, 그러면 다른 서비스가 해당 레지스트리에서 서비스를 찾을 수 있습니다.
+ZooKeeper, etcd 및 Consul은 종종 서비스 검색에도 사용됩니다. 즉, 특정 서비스에 도달하기 위해 어떤 IP 주소에 연결해야 하는지 알아내는 것입니다. 클라우드 환경에서는 VM이 계속해서 생성되고 소멸되므로, 서비스 IP 주소를 미리 알 수 없는 경우가 많습니다. 대신, 서비스가 시작될 때 자체 네트워크 엔드포인트를 서비스 레지스트리에 등록하도록 구성할 수 있으며, 그러면 다른 서비스가 해당 레지스트리에서 서비스를 찾을 수 있습니다.
 
 조정 서비스를 서비스 검색에 사용하면 편리할 수 있습니다. 장애 감지 및 변경 알림 기능 덕분에 클라이언트가 서비스 인스턴스의 생성 및 소멸을 쉽게 추적할 수 있기 때문입니다. 그리고 이미 임대, 잠금 또는 리더 선출을 위해 조정 서비스를 사용 중이라면, 이미 어떤 노드가 서비스에 대한 요청을 받아야 하는지 알고 있으므로 서비스 검색에도 이를 사용하는 것이 합리적입니다.
 
@@ -7719,196 +6277,6 @@ ZooKeeper 및 etcd와 같은 조정 서비스도 합의 알고리즘 위에 구�
 
 그러나 합의가 항상 적합한 도구는 아닙니다. 일부 시스템에는 제공하는 강한 일관성 속성이 필요하지 않으며, 약한 일관성과 더 높은 가용성 및 더 나은 성능을 갖는 것이 더 나은 경우가 있습니다. 이러한 경우에는 6장에서 논의한 리더 없는 복제 또는 다중 리더 복제를 사용하는 것이 일반적입니다. 이 장에서 논의한 논리적 클럭은 그러한 맥락에서 도움이 됩니다.
 
-#### 참조
-
-[1 ] Maurice P. Herlihy and Jeannette M. Wing.“Linearizability: A Correctness Condition for Concurrent Objects.” ACM Transactions on Programming Languages and Systems (TOPLAS), volume 12, issue 3, pages 463–492, July 1990. doi:10.1145/78969.78972
-
-[2 ] Leslie Lamport.“On Interprocess Communication.” Distributed Computing, volume 1, issue 2, pages 77–101, June 1986. doi:10.1007/BF01786228
-
-[3 ] David K. Gifford.“Information Storage in a Decentralized Computer System.” Xerox Palo Alto Research Centers, CSL-81-8, June 1981. Archived at perma.cc/2XXP-3JPB
-
-[4 ] Martin Kleppmann.“Please Stop Calling Databases CP or AP.” martin.kleppmann.com, May 2015. Archived at perma.cc/MJ5G-75GL
-
-[5 ] Kyle Kingsbury.“Jepsen: MongoDB Stale Reads.” aphyr.com, April 2015. Archived at perma.cc/DXB4-J4JC
-
-[6 ] Kyle Kingsbury.“Computational Techniques in Knossos.” aphyr.com, May 2014. Archived at perma.cc/2X5M-EHTU
-
-[7 ] Kyle Kingsbury and Peter Alvaro.“Elle: Inferring Isolation Anomalies from Experimental Observations.” Proceedings of the VLDB Endowment, volume 14, issue 3, pages 268–280, November 2020. doi:10.14778/3430915.3430918
-
-[8 ] Paolo Viotti and Marko Vukolić.“Consistency in Non-Transactional Distributed Storage Systems.” ACM Computing Surveys (CSUR), volume 49, issue 1, article no. 19, June 2016. doi:10.1145/2926965
-
-[9 ] Peter Bailis.“Linearizability Versus Serializability.” bailis.org, September 2014. Archived at perma.cc/386B-KAC3
-
-[10 ] Daniel Abadi.“Correctness Anomalies Under Serializable Isolation.” dbmsmusings.blogspot.com, June 2019. Archived at perma.cc/JGS7-BZFY
-
-[11 ] Peter Bailis, Aaron Davidson, Alan Fekete, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“Highly Available Transactions: Virtues and Limitations.” Proceedings of the VLDB Endowment, volume 7, issue 3, pages 181–192, November 2013. doi:10.14778/2732232.2732237, extended version published as arXiv:1302.0309
-
-[12 ] Philip A. Bernstein, Vassos Hadzilacos, and Nathan Goodman. Concurrency Control and Recovery in Database Systems. Addison-Wesley, 1987. ISBN: 9780201107159. Available online at microsoft.com.
-
-[13 ] Andrei Matei.“CockroachDB’s Consistency Model.” cockroachlabs.com, February 2021. Archived at perma.cc/MR38-883B
-
-[14 ] Murat Demirbas.“Strict-Serializability, but at What Cost, for What Purpose?” muratbuffalo.blogspot.com, August 2022. Archived at perma.cc/T8AY-N3U9
-
-[15 ] Doug Judd.“Spanner Under the Hood: Understanding Strict Serializability and External Consistency.” cloud.google.com, April 2023. Archived at perma.cc/KJ9F-BJ5T
-
-[16 ] FoundationDB project authors.“Developer Guide.” apple.github.io. Archived at perma.cc/F53L-TM9P
-
-[17 ] Ben Darnell.“How to Talk About Consistency and Isolation in Distributed DBs.” cockroachlabs.com, February 2022. Archived at perma.cc/53SV-JBGK
-
-[18 ] Daniel Abadi.“An Explanation of the Difference Between Isolation Levels vs. Consistency Levels.” dbmsmusings.blogspot.com, August 2019. Archived at perma.cc/QSF2-CD4P
-
-[19 ] Mike Burrows.“The Chubby Lock Service for Loosely-Coupled Distributed Systems.” At 7th USENIX Symposium on Operating System Design and Implementation (OSDI), November 2006.
-
-[20 ] Flavio P. Junqueira and Benjamin Reed. ZooKeeper: Distributed Process Coordination. O’Reilly Media, 2013. ISBN: 9781449361303
-
-[21 ] Murali Vallath. Oracle 10g RAC Grid, Services & Clustering. Elsevier Digital Press, 2006. ISBN: 9781555583217
-
-[22 ] Peter Bailis, Alan Fekete, Michael J. Franklin, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“Coordination Avoidance in Database Systems.” Proceedings of the VLDB Endowment, volume 8, issue 3, pages 185–196, November 2014. doi:10.14778/2735508.2735509, extended version published as arXiv:1402.2237
-
-[23 ] Kyle Kingsbury.“Jepsen: etcd and Consul.” aphyr.com, June 2014. Archived at perma.cc/XL7U-378K
-
-[24 ] Flavio P. Junqueira, Benjamin C. Reed, and Marco Serafini.“Zab: High-Performance Broadcast for Primary-Backup Systems.” At 41st IEEE International Conference on Dependable Systems and Networks (DSN), June 2011. doi:10.1109/DSN.2011.5958223
-
-[25 ] Diego Ongaro and John K. Ousterhout.“In Search of an Understandable Consensus Algorithm.” At USENIX Annual Technical Conference (ATC), June 2014.
-
-[26 ] Hagit Attiya, Amotz Bar-Noy, and Danny Dolev.“Sharing Memory Robustly in Message-Passing Systems.” Journal of the ACM, volume 42, issue 1, pages 124–142, January 1995. doi:10.1145/200836.200869
-
-[27 ] Nancy Lynch and Alex Shvartsman.“Robust Emulation of Shared Memory Using Dynamic Quorum-Acknowledged Broadcasts.” At 27th Annual International Symposium on Fault-Tolerant Computing (FTCS), June 1997. doi:10.1109/FTCS.1997.614100
-
-[28 ] Christian Cachin, Rachid Guerraoui, and Luís Rodrigues. Introduction to Reliable and Secure Distributed Programming, 2nd edition. Springer, 2011. ISBN: 9783642152597, doi:10.1007/978-3-642-15260-3
-
-[29 ] Niklas Ekström, Mikhail Panchenko, and Jonathan Ellis.“Possible Issue with Read Repair?” Email thread on cassandra-dev mailing list, October 2012. Archived at perma.cc/49GF-QMWA
-
-[30 ] Maurice P. Herlihy.“Wait-Free Synchronization.” ACM Transactions on Programming Languages and Systems (TOPLAS), volume 13, issue 1, pages 124–149, January 1991. doi:10.1145/114005.102808
-
-[31 ] Armando Fox and Eric A. Brewer.“Harvest, Yield, and Scalable Tolerant Systems.” At 7th Workshop on Hot Topics in Operating Systems (HotOS), March 1999. doi:10.1109/HOTOS.1999.798396
-
-[32 ] Seth Gilbert and Nancy Lynch.“Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.” ACM SIGACT News, volume 33, issue 2, pages 51–59, June 2002. doi:10.1145/564585.564601
-
-[33 ] Seth Gilbert and Nancy Lynch.“Perspectives on the CAP Theorem.” IEEE Computer Magazine, volume 45, issue 2, pages 30–36, February 2012. doi:10.1109/MC.2011.389
-
-[34 ] Eric A. Brewer.“CAP Twelve Years Later: How the ‘Rules’ Have Changed.” IEEE Computer Magazine, volume 45, issue 2, pages 23–29, February 2012. doi:10.1109/MC.2012.37
-
-[35 ] Susan B. Davidson, Hector Garcia-Molina, and Dale Skeen.“Consistency in Partitioned Networks.” ACM Computing Surveys, volume 17, issue 3, pages 341–370, September 1985. doi:10.1145/5505.5508
-
-[36 ] Paul R. Johnson and Robert H. Thomas.“RFC 677: The Maintenance of Duplicate Databases.” Network Working Group, January 1975.
-
-[37 ] Michael J. Fischer and Alan Michael.“Sacrificing Serializability to Attain High Availability of Data in an Unreliable Network.” At 1st ACM Symposium on Principles of Database Systems (PODS), March 1982. doi:10.1145/588111.588124
-
-[38 ] Eric A. Brewer.“NoSQL: Past, Present, Future.” At QCon San Francisco, November 2012.
-
-[39 ] Eric Brewer.“Spanner, TrueTime & The CAP Theorem.” research.google.com, February 2017. Archived at perma.cc/59UW-RH7N
-
-[40 ] Daniel J. Abadi.“Consistency Tradeoffs in Modern Distributed Database System Design.” IEEE Computer Magazine, volume 45, issue 2, pages 37–42, February 2012. doi:10.1109/MC.2012.33
-
-[41 ] Nancy A. Lynch.“A Hundred Impossibility Proofs for Distributed Computing.” At 8th ACM Symposium on Principles of Distributed Computing (PODC), August 1989. doi:10.1145/72981.72982
-
-[42 ] Prince Mahajan, Lorenzo Alvisi, and Mike Dahlin.“Consistency, Availability, and Convergence.” University of Texas at Austin, Department of Computer Science, Tech Report UTCS TR-11-22, May 2011. Archived at perma.cc/SAV8-9JAJ
-
-[43 ] Hagit Attiya, Faith Ellen, and Adam Morrison.“Limitations of Highly-Available Eventually-Consistent Data Stores.” At ACM Symposium on Principles of Distributed Computing (PODC), July 2015. doi:10.1145/2767386.2767419
-
-[44 ] Adrian Cockcroft.“Migrating to Microservices.” At QCon London, March 2014.
-
-[45 ] Martin Kleppmann.“A Critique of the CAP Theorem.” arXiv:1509.05393, September 2015.
-
-[46 ] Daniel Abadi.“Problems with CAP, and Yahoo’s Little Known NoSQL System.” dbmsmusings.blogspot.com, April 2010. Archived at perma.cc/4NTZ-CLM9
-
-[47 ] Daniel Abadi.“Hazelcast and the Mythical PA/EC System.” dbmsmusings.blogspot.com, October 2017. Archived at perma.cc/J5XM-U5C2
-
-[48 ] Peter Sewell, Susmit Sarkar, Scott Owens, Francesco Zappa Nardelli, and Magnus O. Myreen.“x86-TSO: A Rigorous and Usable Programmer’s Model for x86 Multiprocessors.” Communications of the ACM, volume 53, issue 7, pages 89–97, July 2010. doi:10.1145/1785414.1785443
-
-[49 ] Martin Thompson.“Memory Barriers/Fences.” mechanical-sympathy.blogspot.co.uk, July 2011. Archived at perma.cc/7NXM-GC5U
-
-[50 ] Ulrich Drepper.“What Every Programmer Should Know About Memory.” akkadia.org, November 2007. Archived at perma.cc/NU6Q-DRXZ
-
-[51 ] Hagit Attiya and Jennifer L. Welch.“Sequential Consistency Versus Linearizability.” ACM Transactions on Computer Systems (TOCS), volume 12, issue 2, pages 91–122, May 1994. doi:10.1145/176575.176576
-
-[52 ] Kyzer R. Davis, Brad G. Peabody, and Paul J. Leach.“Universally Unique IDentifiers (UUIDs).” RFC 9562, IETF, May 2024.
-
-[53 ] Ryan King.“Announcing Snowflake.” blog.x.com, June 2010. Archived at archive.org
-
-[54 ] Alizain Feerasta.“Universally Unique Lexicographically Sortable Identifier.” github.com, 2016. Archived at perma.cc/NV2Y-ZP8U
-
-[55 ] Rob Conery.“A Better ID Generator for PostgreSQL.” bigmachine.io, May 2014. Archived at perma.cc/K7QV-3KFC
-
-[56 ] Leslie Lamport.“Time, Clocks, and the Ordering of Events in a Distributed System.” Communications of the ACM, volume 21, issue 7, pages 558–565, July 1978. doi:10.1145/359545.359563
-
-[57 ] Sandeep S. Kulkarni, Murat Demirbas, Deepak Madeppa, Bharadwaj Avva, and Marcelo Leone.“Logical Physical Clocks.” 18th International Conference on Principles of Distributed Systems (OPODIS), December 2014. doi:10.1007/978-3-319-14472-6_2
-
-[58 ] Manuel Bravo, Nuno Diegues, Jingna Zeng, Paolo Romano, and Luís Rodrigues.“On the Use of Clocks to Enforce Consistency in the Cloud.” IEEE Data Engineering Bulletin, volume 38, issue 1, pages 18–31, March 2015. Archived at perma.cc/68ZU-45SH
-
-[59 ] Daniel Peng and Frank Dabek.“Large-Scale Incremental Processing Using Distributed Transactions and Notifications.” At 9th USENIX Conference on Operating Systems Design and Implementation (OSDI), October 2010.
-
-[60 ] Tushar Deepak Chandra, Robert Griesemer, and Joshua Redstone.“Paxos Made Live—An Engineering Perspective.” At 26th ACM Symposium on Principles of Distributed Computing (PODC), June 2007. doi:10.1145/1281100.1281103
-
-[61 ] Will Portnoy.“Lessons Learned from Implementing Paxos.” blog.willportnoy.com, June 2012. Archived at perma.cc/QHD9-FDD2
-
-[62 ] Brian M. Oki and Barbara H. Liskov.“Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems.” At 7th ACM Symposium on Principles of Distributed Computing (PODC), August 1988. doi:10.1145/62546.62549
-
-[63 ] Barbara H. Liskov and James Cowling.“Viewstamped Replication Revisited.” Massachusetts Institute of Technology, Tech Report MIT-CSAIL-TR-2012-021, July 2012. Archived at perma.cc/56SJ-WENQ
-
-[64 ] Leslie Lamport.“The Part-Time Parliament.” ACM Transactions on Computer Systems, volume 16, issue 2, pages 133–169, May 1998. doi:10.1145/279227.279229
-
-[65 ] Leslie Lamport.“Paxos Made Simple.” ACM SIGACT News, volume 32, issue 4, pages 51–58, December 2001. Archived at perma.cc/82HP-MNKE
-
-[66 ] Robbert van Renesse and Deniz Altinbuken.“Paxos Made Moderately Complex.” ACM Computing Surveys (CSUR), volume 47, issue 3, article no. 42, February 2015. doi:10.1145/2673577
-
-[67 ] Diego Ongaro.“Consensus: Bridging Theory and Practice.” PhD thesis, Stanford University, August 2014. Archived at perma.cc/5VTZ-2ADH
-
-[68 ] Heidi Howard, Malte Schwarzkopf, Anil Madhavapeddy, and Jon Crowcroft.“Raft Refloated: Do We Have Consensus?” ACM SIGOPS Operating Systems Review, volume 49, issue 1, pages 12–21, January 2015. doi:10.1145/2723872.2723876
-
-[69 ] André Medeiros.“ZooKeeper’s Atomic Broadcast Protocol: Theory and Practice.” Aalto University School of Science, March 2012. Archived at perma.cc/FVL4-JMVA
-
-[70 ] Robbert van Renesse, Nicolas Schiper, and Fred B. Schneider.“Vive la Différence: Paxos vs. Viewstamped Replication vs. Zab.” IEEE Transactions on Dependable and Secure Computing, volume 12, issue 4, pages 472–484, September 2014. doi:10.1109/TDSC.2014.2355848
-
-[71 ] Heidi Howard and Richard Mortier.“Paxos vs Raft: Have We Reached Consensus on Distributed Consensus?” At 7th Workshop on Principles and Practice of Consistency for Distributed Data (PaPoC), April 2020. doi:10.1145/3380787.3393681
-
-[72 ] Miguel Castro and Barbara H. Liskov.“Practical Byzantine Fault Tolerance and Proactive Recovery.” ACM Transactions on Computer Systems, volume 20, issue 4, pages 396–461, November 2002. doi:10.1145/571637.571640
-
-[73 ] Shehar Bano, Alberto Sonnino, Mustafa Al-Bassam, Sarah Azouvi, Patrick McCorry, Sarah Meiklejohn, and George Danezis.“SoK: Consensus in the Age of Blockchains.” At 1st ACM Conference on Advances in Financial Technologies (AFT), October 2019. doi:10.1145/3318041.3355458
-
-[74 ] Michael J. Fischer, Nancy Lynch, and Michael S. Paterson.“Impossibility of Distributed Consensus with One Faulty Process.” Journal of the ACM, volume 32, issue 2, pages 374–382, April 1985. doi:10.1145/3149.214121
-
-[75 ] Tushar Deepak Chandra and Sam Toueg.“Unreliable Failure Detectors for Reliable Distributed Systems.” Journal of the ACM, volume 43, issue 2, pages 225–267, March 1996. doi:10.1145/226643.226647
-
-[76 ] Michael Ben-Or.“Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols.” At 2nd ACM Symposium on Principles of Distributed Computing (PODC), August 1983. doi:10.1145/800221.806707
-
-[77 ] Cynthia Dwork, Nancy Lynch, and Larry Stockmeyer.“Consensus in the Presence of Partial Synchrony.” Journal of the ACM, volume 35, issue 2, pages 288–323, April 1988. doi:10.1145/42282.42283
-
-[78 ] Xavier Défago, André Schiper, and Péter Urbán.“Total Order Broadcast and Multicast Algorithms: Taxonomy and Survey.” ACM Computing Surveys, volume 36, issue 4, pages 372–421, December 2004. doi:10.1145/1041680.1041682
-
-[79 ] Hagit Attiya and Jennifer Welch. Distributed Computing: Fundamentals, Simulations and Advanced Topics, 2nd edition. John Wiley & Sons, 2004. ISBN: 9780471453246, doi:10.1002/0471478210
-
-[80 ] Rachid Guerraoui.“Revisiting the Relationship Between Non-Blocking Atomic Commitment and Consensus.” At 9th International Workshop on Distributed Algorithms (WDAG), September 1995. doi:10.1007/BFb0022140
-
-[81 ] Jim N. Gray and Leslie Lamport.“Consensus on Transaction Commit.” ACM Transactions on Database Systems (TODS), volume 31, issue 1, pages 133–160, March 2006. doi:10.1145/1132863.1132867
-
-[82 ] Fred B. Schneider.“Implementing Fault-Tolerant Services Using the State Machine Approach: A Tutorial.” ACM Computing Surveys, volume 22, issue 4, pages 299–319, December 1990. doi:10.1145/98163.98167
-
-[83 ] Alexander Thomson, Thaddeus Diamond, Shu-Chun Weng, Kun Ren, Philip Shao, and Daniel J. Abadi.“Calvin: Fast Distributed Transactions for Partitioned Database Systems.” At ACM International Conference on Management of Data (SIGMOD), May 2012. doi:10.1145/2213836.2213838
-
-[84 ] Mahesh Balakrishnan, Dahlia Malkhi, Ted Wobber, Ming Wu, Vijayan Prabhakaran, Michael Wei, John D. Davis, Sriram Rao, Tao Zou, and Aviad Zuck.“Tango: Distributed Data Structures over a Shared Log.” At 24th ACM Symposium on Operating Systems Principles (SOSP), November 2013. doi:10.1145/2517349.2522732
-
-[85 ] Mahesh Balakrishnan, Dahlia Malkhi, Vijayan Prabhakaran, Ted Wobber, Michael Wei, and John D. Davis.“CORFU: A Shared Log Design for Flash Clusters.” At 9th USENIX Symposium on Networked Systems Design and Implementation (NSDI), April 2012.
-
-[86 ] Iulian Moraru, David G. Andersen, and Michael Kaminsky.“There Is More Consensus in Egalitarian Parliaments.” At 24th ACM Symposium on Operating Systems Principles (SOSP), November 2013. doi:10.1145/2517349.2517350
-
-[87 ] Vasilis Gavrielatos, Antonios Katsarakis, and Vijay Nagarajan.“Odyssey: the Impact of Modern Hardware on Strongly-Consistent Replication Protocols.” At 16th European Conference on Computer Systems (EuroSys), April 2021. doi:10.1145/3447786.3456240
-
-[88 ] Heidi Howard, Dahlia Malkhi, and Alexander Spiegelman.“Flexible Paxos: Quorum Intersection Revisited.” At 20th International Conference on Principles of Distributed Systems (OPODIS), December 2016. doi:10.4230/LIPIcs.OPODIS.2016.25
-
-[89 ] Martin Kleppmann.“Distributed Systems.” Lecture Notes. University of Cambridge, October 2024. Archived at perma.cc/SS3Q-FNS5
-
-[90 ] Kyle Kingsbury.“Jepsen: Elasticsearch 1.5.0.” aphyr.com, April 2015. Archived at perma.cc/37MZ-JT7H
-
-[91 ] Heidi Howard and Jon Crowcroft.“Coracle: Evaluating Consensus at the Internet Edge.” At Annual Conference of the ACM Special Interest Group on Data Communication (SIGCOMM), August 2015. doi:10.1145/2829988.2790010
-
-[92 ] Tom Lianza and Chris Snook.“A Byzantine failure in the Real World.” blog.cloudflare.com, November 2020. Archived at perma.cc/83EZ-ALCY
-
-[93 ] Ivan Kelly.“BookKeeper Tutorial.” github.com, October 2014. Archived at perma.cc/37Y6-VZWU
-
-[94 ] Jack Vanlightly.“Apache BookKeeper Insights Part 1—External Consensus and Dynamic Membership.” medium.com, November 2021. Archived at perma.cc/3MDB-8GFB
-
 <!-- Source: ch11.html -->
 
 ## 11장. 배치 처리
@@ -7921,7 +6289,7 @@ ZooKeeper 및 etcd와 같은 조정 서비스도 합의 알고리즘 위에 구�
 
 그러나 때로는 상호 작용 요청에서 처리할 수 있는 것보다 더 큰 계산이나 더 많은 양의 데이터를 처리해야 할 때가 있습니다. 아마도 AI 모델을 훈련해야 하거나, 대량의 데이터를 한 형태에서 다른 형태로 변환해야 하거나, 매우 큰 데이터 세트에 대한 분석을 계산해야 할 수도 있습니다. 우리는 이런 작업을 배치 처리 작업이라고 부르며, 그런 작업을 처리하는 시스템을 때로는 오프라인 시스템이라고 부릅니다.
 
-배치 처리 작업은 입력 데이터(읽기 전용)를 받아 출력 데이터(작업이 실행될 때마다 새로 생성)를 생성하는 작업입니다. 보통 읽기/쓰기 트랜잭션처럼 데이터를 변경하지 않습니다. 따라서 출력은 입력에서 파생된 데이터입니다("진실 기록 시스템과 파생 데이터" 참조). 출력이 마음에 들지 않으면 코드를 수정하고 작업을 다시 실행하거나, 이전 출력을 다른 디렉토리에 보관하고 이전 출력으로 전환하면 됩니다. 대부분의 오브젝트 스토리지와 오픈 테이블 형식("클라우드 데이터 웨어하우스" 참조)은 이 기능을 지원하며, 이를 시계열 여행(time travel)이라고 부릅니다. 대부분의 읽기/쓰기 트랜잭션을 가진 데이터베이스는 이 속성을 가지고 있지 않습니다. 버그가 있는 코드를 배포하여 데이터베이스에 잘못된 데이터를 쓰면 코드를 되돌려도 그 데이터를 수정할 수 없습니다. 버그가 있는 코드에서 복구할 수 있다는 아이디어를 인간 내결함성(human fault tolerance)이라고 불렀습니다.
+배치 처리 작업은 입력 데이터(읽기 전용)를 받아 출력 데이터(작업이 실행될 때마다 새로 생성)를 생성하는 작업입니다. 보통 읽기/쓰기 트랜잭션처럼 데이터를 변경하지 않습니다. 따라서 출력은 입력에서 파생된 데이터입니다. 출력이 마음에 들지 않으면 코드를 수정하고 작업을 다시 실행하거나, 이전 출력을 다른 디렉토리에 보관하고 이전 출력으로 전환하면 됩니다. 대부분의 오브젝트 스토리지와 오픈 테이블 형식은 이 기능을 지원하며, 이를 시계열 여행(time travel)이라고 부릅니다. 대부분의 읽기/쓰기 트랜잭션을 가진 데이터베이스는 이 속성을 가지고 있지 않습니다. 버그가 있는 코드를 배포하여 데이터베이스에 잘못된 데이터를 쓰면 코드를 되돌려도 그 데이터를 수정할 수 없습니다. 버그가 있는 코드에서 복구할 수 있다는 아이디어를 인간 내결함성(human fault tolerance)이라고 불렀습니다.
 
 이렇게 되돌리기가 쉽기 때문에, 실수가 돌이킬 수 없는 손해를 초래할 수 있는 환경보다 기능 개발을 더 빠르게 진행할 수 있습니다. 불가역성을 최소화하는 이 원칙은 Agile 소프트웨어 개발에 유용합니다.
 
@@ -7940,7 +6308,7 @@ ZooKeeper 및 etcd와 같은 조정 서비스도 합의 알고리즘 위에 구�
 
 현대 배치 처리는 Google이 2004년에 발표한 MapReduce라는 배치 처리 알고리즘의 강력한 영향을 받았으며, 이후 Hadoop, CouchDB, MongoDB를 포함한 다양한 오픈 소스 데이터 시스템에 구현되었습니다. MapReduce는 비교적 저수준 프로그래밍 모델로, 예를 들어 데이터 웨어하우스에 있는 병렬 쿼리 실행 엔진만큼 정교하지 않습니다. 처음 등장했을 때 MapReduce는 상용 하드웨어에서 달성할 수 있는 처리 규모를 한 단계 끌어올리는 발전이었지만, 이제는 대부분 사용되지 않으며 Google에서도 더 이상 사용되지 않습니다.
 
-오늘날 배치 처리는 Spark, Flink 또는 데이터 웨어하우스 쿼리 엔진과 같은 프레임워크를 사용하여 수행되는 경우가 더 많습니다. MapReduce와 마찬가지로, 이들은 샤딩(7장 참조)과 병렬 실행에 크게 의존하지만, 훨씬 더 정교한 캐싱 및 실행 전략을 가지고 있습니다. 이러한 시스템이 성숙해짐에 따라 운영상의 문제는 대부분 해결되었고, 초점은 사용성으로 이동했습니다. 데이터플로우 API, 쿼리 언어, DataFrame API와 같은 새로운 처리 모델이 이제 널리 지원됩니다. 작업 및 워크플로 오케스트레이션도 성숙했습니다. Hadoop 중심의 워크플로 스케줄러인 Oozie 및 Azkaban은 Airflow, Dagster 및 Prefect와 같은 더 일반적인 솔루션으로 대체되었으며, 다양한 배치 처리 프레임워크 및 클라우드 데이터 웨어하우스를 지원합니다.
+오늘날 배치 처리는 Spark, Flink 또는 데이터 웨어하우스 쿼리 엔진과 같은 프레임워크를 사용하여 수행되는 경우가 더 많습니다. MapReduce와 마찬가지로, 이들은 샤딩과 병렬 실행에 크게 의존하지만, 훨씬 더 정교한 캐싱 및 실행 전략을 가지고 있습니다. 이러한 시스템이 성숙해짐에 따라 운영상의 문제는 대부분 해결되었고, 초점은 사용성으로 이동했습니다. 데이터플로우 API, 쿼리 언어, DataFrame API와 같은 새로운 처리 모델이 이제 널리 지원됩니다. 작업 및 워크플로 오케스트레이션도 성숙했습니다. Hadoop 중심의 워크플로 스케줄러인 Oozie 및 Azkaban은 Airflow, Dagster 및 Prefect와 같은 더 일반적인 솔루션으로 대체되었으며, 다양한 배치 처리 프레임워크 및 클라우드 데이터 웨어하우스를 지원합니다.
 
 클라우드 컴퓨팅은 보편화되었습니다. 배치 스토리지 계층은 HDFS(Hadoop Distributed File System), GlusterFS, CephFS와 같은 분산 파일 시스템(DFS)에서 S3와 같은 오브젝트 스토리지 시스템으로 이동하고 있습니다. BigQuery 및 Snowflake와 같은 확장 가능한 클라우드 데이터 웨어하우스는 데이터 웨어하우스와 배치 처리 사이의 경계를 모호하게 만들고 있습니다.
 
@@ -8060,7 +6428,7 @@ Python 스크립트는 URL을 키로, 나타난 횟수를 값으로 하는 인�
 
 어떤 접근 방식이 더 나을까요? URL의 수에 따라 다릅니다. 중소 규모 웹사이트의 경우 모든 고유 URL과 각 URL에 대한 카운터를 약 1GB의 메모리에 맞출 수 있을 것입니다. 이 예에서 작업의 작업 세트(작업이 임의 접근이 필요한 메모리 양)는 고유 URL의 수에만 의존합니다. 단일 URL에 대해 100만 개의 로그 항목이 있더라도 해시 테이블에 필요한 공간은 URL 하나와 카운터 크기뿐입니다. 이 작업 세트가 충분히 작으면 인메모리 해시 테이블이 노트북에서도 잘 작동합니다.
 
-반면에 작업의 작업 세트가 사용 가능한 메모리보다 큰 경우 정렬 방식의 장점은 디스크를 효율적으로 사용할 수 있다는 점입니다. 이는 "로그 구조 스토리지"에서 논의한 원리와 같습니다. 데이터 청크를 메모리에서 정렬한 후 세그먼트 파일로 디스크에 쓰고, 여러 정렬된 세그먼트를 병합하여 더 큰 정렬된 파일을 만듭니다. 병합 정렬은 디스크에서 잘 수행되는 순차 접근 패턴을 가집니다("순차적 대 임의 쓰기 SSD" 참조).
+반면에 작업의 작업 세트가 사용 가능한 메모리보다 큰 경우 정렬 방식의 장점은 디스크를 효율적으로 사용할 수 있다는 점입니다. 이는 "로그 구조 스토리지"에서 논의한 원리와 같습니다. 데이터 청크를 메모리에서 정렬한 후 세그먼트 파일로 디스크에 쓰고, 여러 정렬된 세그먼트를 병합하여 더 큰 정렬된 파일을 만듭니다. 병합 정렬은 디스크에서 잘 수행되는 순차 접근 패턴을 가집니다.
 
 GNU Coreutils(Linux)의 `sort` 유틸리티는 디스크에 오버플로우하여 메모리보다 큰 데이터 세트를 자동으로 처리하고 여러 CPU 코어에 걸쳐 정렬을 자동으로 병렬화합니다. 이는 앞에서 본 간단한 Unix 명령어 체인이 메모리 부족 없이 대규모 데이터 세트를 쉽게 확장할 수 있음을 의미합니다. 병목 현상은 입력 파일을 디스크에서 읽을 수 있는 속도일 가능성이 높습니다.
 
@@ -8105,7 +6473,7 @@ ext4 및 XFS와 같은 파일 시스템은 여유 공간, 파일 블록 위치, 
 
 많은 분산 파일 시스템은 상용 하드웨어보다 비용은 적지만 장애율이 더 높은 범용 하드웨어 위에 구축됩니다. 기계 및 디스크 장애를 견디기 위해 파일 블록이 여러 머신에 복제됩니다. 또한 스케줄러가 작업을 더 균일하게 분배할 수 있도록, 작업의 입력 데이터 복제본을 포함하는 모든 노드에서 작업을 실행할 수 있습니다.
 
-복제는 단순히 여러 머신에 동일한 데이터 사본을 여러 개 보관하는 것을 의미할 수 있으며(6장에서 설명한 바와 같이), Reed-Solomon 코드와 같은 이레이저 코딩 방식을 사용하여 완전 복제보다 스토리지 오버헤드가 적게 손실된 데이터를 복구할 수 있습니다. 이러한 기술은 RAID(동일한 머신에 연결된 여러 디스크에 걸쳐 중복성을 제공)와 유사하지만, 분산 파일 시스템에서는 파일 접근 및 복제가 특수 하드웨어 없이 기존 데이터 센터 네트워크를 통해 수행된다는 점에서 다릅니다.
+복제는 단순히 여러 머신에 동일한 데이터 사본을 여러 개 보관하는 것을 의미할 수 있으며, Reed-Solomon 코드와 같은 이레이저 코딩 방식을 사용하여 완전 복제보다 스토리지 오버헤드가 적게 손실된 데이터를 복구할 수 있습니다. 이러한 기술은 RAID(동일한 머신에 연결된 여러 디스크에 걸쳐 중복성을 제공)와 유사하지만, 분산 파일 시스템에서는 파일 접근 및 복제가 특수 하드웨어 없이 기존 데이터 센터 네트워크를 통해 수행된다는 점에서 다릅니다.
 
 오브젝트 스토리지
 
@@ -8150,7 +6518,7 @@ YARN의 NodeManager 또는 Kubernetes의 kubelet과 같은 실행기 데몬이 �
 
 리소스 관리자
 
-오케스트레이터의 리소스 관리자는 각 노드에 대한 메타데이터(사용 가능한 CPU, GPU, 메모리, 디스크 등의 하드웨어, 작업 상태, 네트워크 위치, 노드 상태 및 기타 관련 정보)를 저장합니다. 따라서 관리자는 클러스터의 현재 상태에 대한 전역 뷰를 제공합니다. 리소스 관리자의 중앙 집중화된 특성은 확장성 및 가용성 병목 현상을 초래할 수 있습니다. YARN은 ZooKeeper를, Kubernetes는 etcd를 사용하여 클러스터 상태를 저장합니다("조정 서비스" 참조).
+오케스트레이터의 리소스 관리자는 각 노드에 대한 메타데이터(사용 가능한 CPU, GPU, 메모리, 디스크 등의 하드웨어, 작업 상태, 네트워크 위치, 노드 상태 및 기타 관련 정보)를 저장합니다. 따라서 관리자는 클러스터의 현재 상태에 대한 전역 뷰를 제공합니다. 리소스 관리자의 중앙 집중화된 특성은 확장성 및 가용성 병목 현상을 초래할 수 있습니다. YARN은 ZooKeeper를, Kubernetes는 etcd를 사용하여 클러스터 상태를 저장합니다.
 
 스케줄러
 
@@ -8189,7 +6557,7 @@ YARN의 NodeManager 또는 Kubernetes의 kubelet과 같은 실행기 데몬이 �
 여러 이유로 여러 작업으로 구성된 워크플로가 필요할 수 있습니다:
 
 - 한 작업의 출력이 서로 다른 팀이 유지 관리하는 여러 다른 작업의 입력이 되어야 하는 경우, 첫 번째 작업은 다른 모든 작업이 읽을 수 있는 위치에 출력을 작성하는 것이 좋습니다. 그런 소비 작업은 데이터가 업데이트될 때마다 또는 다른 일정에 실행되도록 스케줄될 수 있습니다.
-- 하나의 처리 도구에서 다른 처리 도구로 데이터를 전송하려고 할 수 있습니다. 예를 들어, Spark 작업이 출력을 HDFS에 쓰고, Python 스크립트가 HDFS 파일에서 Trino SQL 쿼리("클라우드 데이터 웨어하우스" 참조)를 트리거하여 추가 처리를 수행하고 S3에 출력할 수 있습니다.
+- 하나의 처리 도구에서 다른 처리 도구로 데이터를 전송하려고 할 수 있습니다. 예를 들어, Spark 작업이 출력을 HDFS에 쓰고, Python 스크립트가 HDFS 파일에서 Trino SQL 쿼리를 트리거하여 추가 처리를 수행하고 S3에 출력할 수 있습니다.
 - 일부 데이터 파이프라인은 내부적으로 여러 처리 단계를 필요로 합니다. 예를 들어, 한 단계가 한 키로 데이터를 샤드하고 다음 단계가 다른 키로 데이터를 샤드해야 하는 경우, 첫 번째 단계는 두 번째 단계가 필요로 하는 방식으로 샤딩된 데이터를 출력할 수 있습니다.
 
 Unix 도구 예제에서 한 명령의 출력을 다른 명령의 입력에 연결하는 파이프는 작은 인메모리 버퍼만 사용하며 데이터를 파일에 기록하지 않습니다. 버퍼가 채워지면 생성 프로세스는 소비 프로세스가 버퍼에서 일부 데이터를 읽을 때까지 출력을 기다려야 합니다. 이는 일종의 백프레셔(backpressure)입니다. Spark, Flink 및 기타 배치 실행 엔진은 작업의 출력이 다른 작업에 직접 전달되는 유사한 모델을 지원합니다(작업이 다른 머신에서 실행되는 경우 네트워크를 통해).
@@ -8222,7 +6590,7 @@ MapReduce와 데이터플로우 엔진은 모두 저수준 프로그래밍 API, 
 
 MapReduce에서 데이터 처리 패턴은 "간단한 로그 분석"에서 본 웹 서버 로그 분석 예제와 매우 유사합니다:
 
-1. 입력 파일 세트를 읽고 레코드로 분할합니다. 웹 서버 로그 예에서 각 레코드는 로그의 한 줄(즉, `\\n`이 레코드 구분자)입니다. Hadoop의 MapReduce에서 입력 파일은 HDFS와 같은 분산 파일 시스템 또는 S3와 같은 오브젝트 스토어에 저장됩니다. 다양한 파일 형식이 사용되며, Apache Parquet(열 형식("열 지향 스토리지" 참조)) 또는 Apache Avro(행 형식("Avro" 참조))가 있습니다.
+1. 입력 파일 세트를 읽고 레코드로 분할합니다. 웹 서버 로그 예에서 각 레코드는 로그의 한 줄(즉, `\\n`이 레코드 구분자)입니다. Hadoop의 MapReduce에서 입력 파일은 HDFS와 같은 분산 파일 시스템 또는 S3와 같은 오브젝트 스토어에 저장됩니다. 다양한 파일 형식이 사용되며, Apache Parquet(열 형식) 또는 Apache Avro(행 형식)가 있습니다.
 2. 매퍼 함수를 호출하여 각 입력 레코드에서 키와 값을 추출합니다. Unix 도구 예에서 매퍼 함수는 `awk '{print $7}'`이며, URL(`$7`)을 키로 추출하고 값은 비워둡니다.
 3. 모든 키-값 쌍을 키로 정렬합니다. 로그 예에서는 첫 번째 `sort` 명령이 이 작업을 수행합니다.
 4. 리듀서 함수를 호출하여 정렬된 키-값 쌍을 반복합니다. 동일한 키가 여러 번 발생하면 정렬로 인해 목록에서 인접하게 되므로, 많은 메모리 상태를 유지하지 않고도 해당 값을 쉽게 결합할 수 있습니다. Unix 도구 예에서 리듀서는 `uniq -c` 명령으로 구현되며, 동일한 키를 가진 인접 레코드의 수를 셉니다.
@@ -8332,7 +6700,7 @@ SQL이 가장 인기 있는 범용 배치 처리 쿼리 언어이지만, 다른 
 
 과거에 데이터 웨어하우스는 전용 하드웨어 어플라이언스에서 실행되어 관계형 데이터에 대한 SQL 기반 분석 쿼리를 지원했습니다. MapReduce와 같은 배치 처리 프레임워크는 범용 프로그래밍 언어로 처리 로직을 작성하고 임의의 데이터 형식을 읽고 쓸 수 있도록 함으로써 더 큰 확장성과 유연성을 제공하기 시작했습니다.
 
-시간이 지남에 따라 둘은 훨씬 더 유사해졌습니다. 현대 배치 처리 프레임워크는 이제 배치 작업을 작성하는 언어로 SQL을 지원하며, 열 스토리지 형식(예: Parquet)과 최적화된 쿼리 실행 엔진("쿼리 실행: 컴파일 및 벡터화" 참조)을 사용하여 관계형 쿼리에서 좋은 성능을 달성합니다. 한편, 데이터 웨어하우스는 클라우드("클라우드 데이터 웨어하우스" 참조)로 이동하여 확장성을 높였고, 분산 배치 프레임워크가 사용하는 많은 스케줄링, 장애 내성 및 셔플링 기술을 구현했습니다. 많은 데이터 웨어하우스는 분산 파일 시스템도 사용합니다.
+시간이 지남에 따라 둘은 훨씬 더 유사해졌습니다. 현대 배치 처리 프레임워크는 이제 배치 작업을 작성하는 언어로 SQL을 지원하며, 열 스토리지 형식(예: Parquet)과 최적화된 쿼리 실행 엔진을 사용하여 관계형 쿼리에서 좋은 성능을 달성합니다. 한편, 데이터 웨어하우스는 클라우드로 이동하여 확장성을 높였고, 분산 배치 프레임워크가 사용하는 많은 스케줄링, 장애 내성 및 셔플링 기술을 구현했습니다. 많은 데이터 웨어하우스는 분산 파일 시스템도 사용합니다.
 
 배치 처리 시스템이 SQL을 처리 모델로 채택한 것처럼, 클라우드 웨어하우스도 대체 처리 모델을 채택했습니다. 예를 들어, BigQuery는 DataFrames 라이브러리를 제공하고, Snowflake의 Snowpark 라이브러리는 Pandas와 통합됩니다. Airflow, Prefect, Dagster와 같은 배치 처리 워크플로 오케스트레이터도 클라우드 웨어하우스와 통합됩니다.
 
@@ -8344,7 +6712,7 @@ SQL이 가장 인기 있는 범용 배치 처리 쿼리 언어이지만, 다른 
 
 #### DataFrames
 
-데이터 과학자와 통계학자는 일반적으로 R 및 Pandas에 있는 DataFrame 데이터 모델("데이터프레임, 행렬 및 배열" 참조)에 익숙해져 있습니다. DataFrame은 관계형 데이터베이스의 테이블과 유사합니다. 즉, 행의 모음이며 동일한 열의 모든 값은 동일한 타입을 가집니다. 사용자는 하나의 큰 SQL 쿼리를 작성하는 대신, 필터, 조인, 정렬, 집계 및 기타 연산을 수행하는 관계 연산자에 해당하는 함수를 호출합니다.
+데이터 과학자와 통계학자는 일반적으로 R 및 Pandas에 있는 DataFrame 데이터 모델에 익숙해져 있습니다. DataFrame은 관계형 데이터베이스의 테이블과 유사합니다. 즉, 행의 모음이며 동일한 열의 모든 값은 동일한 타입을 가집니다. 사용자는 하나의 큰 SQL 쿼리를 작성하는 대신, 필터, 조인, 정렬, 집계 및 기타 연산을 수행하는 관계 연산자에 해당하는 함수를 호출합니다.
 
 원래 DataFrame 조작은 일반적으로 메모리 내에서 로컬로 수행되었습니다. 결과적으로 DataFrame은 단일 머신에 맞는 데이터세트로 제한되었습니다. 데이터 과학자는 SQL과 MapReduce가 자신의 요구에 적합하지 않기 때문에 배치 처리 환경에 있는 대규모 데이터세트와 자신들이 익숙한 DataFrame API를 사용하여 상호 작용하기를 원했습니다. Spark, Flink 및 Daft와 같은 분산 데이터 처리 프레임워크는 이러한 요구를 충족하기 위해 DataFrame API를 채택했습니다. 그러나 구현 방식은 다소 다릅니다. 로컬 DataFrame은 일반적으로 인덱싱되고 정렬되어 있지만, 분산 DataFrame은 그렇지 않은 경향이 있습니다. 이는 배치 프레임워크로 마이그레이션할 때 성능에 예상치 못한 결과를 초래할 수 있습니다.
 
@@ -8379,13 +6747,13 @@ Daft와 같은 프레임워크는 클라이언트 측과 서버 측 계산을 �
 
 #### 분석
 
-"운영 시스템 대 분석 시스템"에서 본 바와 같이, 분석 쿼리(OLAP)는 종종 많은 수의 레코드를 스캔하고 그룹화 및 집계를 수행합니다. 이러한 워크로드는 다른 배치 처리 워크로드와 함께 배치 처리 시스템에서 실행할 수 있습니다. 분석가는 SQL 쿼리를 작성하며, 이 쿼리는 분산 파일 시스템 또는 오브젝트 스토리지를 읽고 쓰는 쿼리 엔진 위에서 실행됩니다. 테이블 메타데이터(테이블-파일 매핑, 이름, 타입 등)는 Apache Iceberg와 같은 테이블 형식과 Unity와 같은 카탈로그로 관리됩니다("클라우드 데이터 웨어하우스" 참조). 이러한 아키텍처를 데이터 레이크하우스(data lakehouse)라고 합니다.
+"운영 시스템 대 분석 시스템"에서 본 바와 같이, 분석 쿼리(OLAP)는 종종 많은 수의 레코드를 스캔하고 그룹화 및 집계를 수행합니다. 이러한 워크로드는 다른 배치 처리 워크로드와 함께 배치 처리 시스템에서 실행할 수 있습니다. 분석가는 SQL 쿼리를 작성하며, 이 쿼리는 분산 파일 시스템 또는 오브젝트 스토리지를 읽고 쓰는 쿼리 엔진 위에서 실행됩니다. 테이블 메타데이터(테이블-파일 매핑, 이름, 타입 등)는 Apache Iceberg와 같은 테이블 형식과 Unity와 같은 카탈로그로 관리됩니다. 이러한 아키텍처를 데이터 레이크하우스(data lakehouse)라고 합니다.
 
 ETL과 마찬가지로 SQL 쿼리 인터페이스의 개선으로 많은 조직이 Spark와 같은 배치 프레임워크를 분석에 사용하고 있습니다. 이러한 쿼리 패턴에는 두 가지 스타일이 있습니다:
 
 미리 집계된 쿼리(Pre-aggregation queries)
 
-데이터는 쿼리 속도를 높이기 위해 OLAP 큐브 또는 데이터 마트로 롤업됩니다("물질화된 뷰와 데이터 큐브" 참조). 미리 집계된 데이터는 웨어하우스에서 쿼리되거나 Apache Druid 또는 Apache Pinot와 같은 목적 기반 실시간 OLAP 시스템에 푸시됩니다. 미리 집계는 일반적으로 예약된 간격으로 수행됩니다. "워크플로 스케줄링"에서 논의한 워크플로 스케줄러가 이러한 작업을 관리하는 데 사용됩니다.
+데이터는 쿼리 속도를 높이기 위해 OLAP 큐브 또는 데이터 마트로 롤업됩니다. 미리 집계된 데이터는 웨어하우스에서 쿼리되거나 Apache Druid 또는 Apache Pinot와 같은 목적 기반 실시간 OLAP 시스템에 푸시됩니다. 미리 집계는 일반적으로 예약된 간격으로 수행됩니다. "워크플로 스케줄링"에서 논의한 워크플로 스케줄러가 이러한 작업을 관리하는 데 사용됩니다.
 
 애드혹 쿼리(Ad hoc queries)
 
@@ -8411,7 +6779,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 배치 처리 프레임워크는 이러한 사용 사례를 위해 명시적으로 도구를 제공합니다. 예를 들어, Apache Spark의 MLlib과 Apache Flink의 FlinkML에는 다양한 피처 엔지니어링 도구, 통계 함수 및 분류기가 포함됩니다.
 
-추천 엔진 및 랭킹 시스템과 같은 ML 애플리케이션은 그래프 처리("그래프 유사 데이터 모델" 참조)를 크게 사용합니다. 많은 그래프 알고리즘은 한 번에 한 에지를 순회하고, 한 정점을 인접 정점에 조인하여 일부 정보를 전파하고, 특정 조건이 충족될 때까지(예: 더 이상 따라갈 에지가 없거나 메트릭이 수렴될 때까지) 반복하는 방식으로 표현됩니다.
+추천 엔진 및 랭킹 시스템과 같은 ML 애플리케이션은 그래프 처리를 크게 사용합니다. 많은 그래프 알고리즘은 한 번에 한 에지를 순회하고, 한 정점을 인접 정점에 조인하여 일부 정보를 전파하고, 특정 조건이 충족될 때까지(예: 더 이상 따라갈 에지가 없거나 메트릭이 수렴될 때까지) 반복하는 방식으로 표현됩니다.
 
 대량 동기 병렬(Bulk Synchronous Parallel, BSP) 계산 모델은 그래프에 대한 배치 처리에 인기 있는 모델이 되었으며, 이는 Apache Giraph, Spark의 GraphX API 및 Flink의 Gelly API 등에 구현되어 있습니다. Pregel 모델이라고도 하며, Google의 Pregel 논문이 그래프 처리 방식에 대한 이 접근 방식을 대중화했습니다.
 
@@ -8442,7 +6810,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 - 단일 배치 작업의 출력은 여러 하류 시스템에서 소비할 수 있습니다.
 - 스트리밍 시스템은 배치 처리 환경과 프로덕션 네트워크 사이의 보안 경계 역할을 할 수 있습니다. 배치 처리 네트워크와 프로덕션 네트워크 사이에 위치한 비무장 지대(DMZ) 네트워크에 배포할 수 있습니다.
 
-스트리밍이 본질적으로 해결하지 못하는 한 가지 문제는 모든 것 또는 아무것도(all-or-nothing) 보장입니다. 이를 작동시키려면 배치 작업이 완료되면 하류 시스템에 작업이 완료되었고 데이터를 이제 제공할 수 있다는 알림을 보내야 합니다. 스트림의 소비자는 작업이 완료되었다는 알림을 받을 때까지 읽은 데이터를 쿼리에 보이지 않게 유지할 수 있어야 합니다(예: 읽기 커밋 격리("읽기 커밋" 참조)의 커밋되지 않은 트랜잭션과 같습니다).
+스트리밍이 본질적으로 해결하지 못하는 한 가지 문제는 모든 것 또는 아무것도(all-or-nothing) 보장입니다. 이를 작동시키려면 배치 작업이 완료되면 하류 시스템에 작업이 완료되었고 데이터를 이제 제공할 수 있다는 알림을 보내야 합니다. 스트림의 소비자는 작업이 완료되었다는 알림을 받을 때까지 읽은 데이터를 쿼리에 보이지 않게 유지할 수 있어야 합니다(예: 읽기 커밋 격리의 커밋되지 않은 트랜잭션과 같습니다).
 
 데이터베이스를 부트스트래핑할 때 더 일반적인 또 다른 패턴은 배치 작업 내에서 새로운 데이터베이스를 구축하고 파일을 분산 파일 시스템, 오브젝트 스토리지 또는 로컬 파일 시스템에서 데이터베이스에 대량 로드하는 것입니다. 많은 데이터 시스템은 TiDB의 Lightning 및 Apache Pinot의 Hadoop 가져오기 작업과 같은 대량 가져오기 도구를 제공합니다. RocksDB는 배치 작업에서 정렬된 문자열 테이블(Sorted String Table, SST) 파일을 대량 가져오기 위한 API를 제공합니다.
 
@@ -8469,98 +6837,6 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 다음 장에서는 스트림 처리에 대해 다룰 것입니다. 스트림 처리에서는 입력이 제한되지 않습니다. 즉, 작업의 입력은 끊임없이 계속되는 데이터 스트림입니다. 즉, 작업은 더 많은 작업이 언제든지 들어올 수 있으므로 결코 완료되지 않습니다. 스트림 처리와 배치 처리는 몇 가지 점에서 유사하지만, 제한되지 않은 스트림이라는 가정은 시스템 구축 방식에 상당한 영향을 미칩니다.
 
-#### 참조
-
-[1 ] Nathan Marz.“How to Beat the CAP Theorem.” nathanmarz.com, October 2011. Archived at perma.cc/4BS9-R9A4
-
-[2 ] Molly Bartlett Dishman and Martin Fowler.“Agile Architecture.” At O’Reilly Software Architecture Conference, March 2015.
-
-[3 ] Jeffrey Dean and Sanjay Ghemawat.“MapReduce: Simplified Data Processing on Large Clusters.” At 6th USENIX Symposium on Operating System Design and Implementation (OSDI), December 2004.
-
-[4 ] Shivnath Babu and Herodotos Herodotou.“Massively Parallel Databases and MapReduce Systems.” Foundations and Trends in Databases, volume 5, issue 1, pages 1–104, November 2013. doi:10.1561/1900000036
-
-[5 ] David J. DeWitt and Michael Stonebraker.“MapReduce: A Major Step Backwards.” Originally published at databasecolumn.vertica.com, January 2008. Archived at perma.cc/U8PA-K48V
-
-[6 ] Henry Robinson.“The Elephant Was a Trojan Horse: On the Death of Map-Reduce at Google.” the-paper-trail.org, June 2014. Archived at perma.cc/9FEM-X787
-
-[7 ] Urs Hölzle.“R.I.P. MapReduce. After having served us well since 2003, today we removed the remaining internal codebase for good.” x.com, September 2019. Archived at perma.cc/B34T-LLY7
-
-[8 ] Adam Drake.“Command-Line Tools Can Be 235x Faster than Your Hadoop Cluster.” aadrake.com, January 2014. Archived at perma.cc/87SP-ZMCY
-
-[9 ] " `sort`: Sort Text Files.” GNU Coreutils 9.7 Documentation, Free Software Foundation, Inc., 2025. Archived at perma.cc/68KN-E8TL
-
-[10 ] Michael Ovsiannikov, Silvius Rus, Damian Reeves, Paul Sutter, Sriram Rao, and Jim Kelly.“The Quantcast File System.” Proceedings of the VLDB Endowment, volume 6, issue 11, pages 1092–1101, August 2013. doi:10.14778/2536222.2536234
-
-[11 ] Andrew Wang, Zhe Zhang, Kai Zheng, Uma Maheswara G., and Vinayakumar B.“Introduction to HDFS Erasure Coding in Apache Hadoop.” blog.cloudera.com, September 2015. Archived at archive.org
-
-[12 ] Andy Warfield.“Building and Operating a Pretty Big Storage System Called S3.” allthingsdistributed.com, July 2023. Archived at perma.cc/7LPK-TP7V
-
-[13 ] Vinod Kumar Vavilapalli, Arun C. Murthy, Chris Douglas, Sharad Agarwal, Mahadev Konar, Robert Evans, Thomas Graves, Jason Lowe, Hitesh Shah, Siddharth Seth, Bikas Saha, Carlo Curino, Owen O’Malley, Sanjay Radia, Benjamin Reed, and Eric Baldeschwieler.“Apache Hadoop YARN: Yet Another Resource Negotiator.” At 4th Annual Symposium on Cloud Computing (SoCC), October 2013. doi:10.1145/2523616.2523633
-
-[14 ] Richard M. Karp.“Reducibility Among Combinatorial Problems.” Complexity of Computer Computations. The IBM Research Symposia Series. Springer, 1972. doi:10.1007/978-1-4684-2001-2_9
-
-[15 ] J. D. Ullman.“NP-Complete Scheduling Problems.” Journal of Computer and System Sciences, volume 10, issue 3, pages 384–393, June 1975. doi:10.1016/S0022-0000(75)80008-0
-
-[16 ] Gilad David Maayan.“The Complete Guide to Spot Instances on AWS, Azure and GCP.” datacenterdynamics.com, March 2021. Archived at archive.org
-
-[17 ] Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppenheimer, Eric Tune, and John Wilkes.“Large-Scale Cluster Management at Google with Borg.” At 10th European Conference on Computer Systems (EuroSys), April 2015. doi:10.1145/2741948.2741964
-
-[18 ] Matei Zaharia, Mosharaf Chowdhury, Tathagata Das, Ankur Dave, Justin Ma, Murphy McCauley, Michael J. Franklin, Scott Shenker, and Ion Stoica.“Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing.” At 9th USENIX Symposium on Networked Systems Design and Implementation (NSDI), April 2012.
-
-[19 ] Paris Carbone, Stephan Ewen, Seif Haridi, Asterios Katsifodimos, Volker Markl, and Kostas Tzoumas.“Apache Flink: Stream and Batch Processing in a Single Engine.” Bulletin of the IEEE Computer Society Technical Committee on Data Engineering, volume 38, issue 4, pages 28–38, December 2015. Archived at perma.cc/G3N3-BKX5
-
-[20 ] Mark Grover, Ted Malaska, Jonathan Seidman, and Gwen Shapira. Hadoop Application Architectures. O’Reilly Media, 2015. ISBN: 9781491900048
-
-[21 ] Jules S. Damji, Brooke Wenig, Tathagata Das, and Denny Lee. Learning Spark, 2nd edition. O’Reilly Media, 2020. ISBN: 9781492050049
-
-[22 ] Michael Isard, Mihai Budiu, Yuan Yu, Andrew Birrell, and Dennis Fetterly.“Dryad: Distributed Data-Parallel Programs from Sequential Building Blocks.” At 2nd European Conference on Computer Systems (EuroSys), March 2007. doi:10.1145/1272996.1273005
-
-[23 ] Daniel Warneke and Odej Kao.“Nephele: Efficient Parallel Data Processing in the Cloud.” At 2nd Workshop on Many-Task Computing on Grids and Supercomputers (MTAGS), November 2009. doi:10.1145/1646468.1646476
-
-[24 ] Hossein Ahmadi.“In-Memory Query Execution in Google BigQuery.” cloud.google.com, August 2016. Archived at perma.cc/DGG2-FL9W
-
-[25 ] Tom White. Hadoop: The Definitive Guide, 4th edition. O’Reilly Media, 2015. ISBN: 9781491901632
-
-[26 ] Fabian Hüske.“Peeking into Apache Flink’s Engine Room.” flink.apache.org, March 2015. Archived at perma.cc/44BW-ALJX
-
-[27 ] Mostafa Mokhtar.“Hive 0.14 Cost Based Optimizer (CBO) Technical Overview.” hortonworks.com, March 2015. Archived at archive.org
-
-[28 ] Michael Armbrust, Reynold S. Xin, Cheng Lian, Yin Huai, Davies Liu, Joseph K. Bradley, Xiangrui Meng, Tomer Kaftan, Michael J. Franklin, Ali Ghodsi, and Matei Zaharia.“Spark SQL: Relational Data Processing in Spark.” At ACM International Conference on Management of Data (SIGMOD), June 2015. doi:10.1145/2723372.2742797
-
-[29 ] Kaya Kupferschmidt.“Spark vs. Pandas, Part 2—Spark.” towardsdatascience.com, October 2020. Archived at perma.cc/5BRK-G4N5
-
-[30 ] Ammar Chalifah.“Tracking Payments at Scale.” bolt.eu.com, June 2025. Archived at perma.cc/Q4KX-8K3J
-
-[31 ] Nafi Ahmet Turgut, Hamza Akyıldız, Hasan Burak Yel, Mehmet İkbal Özmen, Mutlu Polatcan, Pinar Baki, and Esra Kayabali.“Demand Forecasting at Getir Built with Amazon Forecast.” aws.amazon.com, May 2023. Archived at perma.cc/H3H6-GNL7
-
-[32 ] Jason (Siyu) Zhu.“Enhancing Homepage Feed Relevance by Harnessing the Power of Large Corpus Sparse ID Embeddings.” linkedin.com, August 2023. Archived at archive.org
-
-[33 ] Avery Ching, Sital Kedia, and Shuojie Wang.“Apache Spark Scale: A 60 TB+ Production Use Case.” engineering.fb.com, August 2016. Archived at perma.cc/F7R5-YFAV
-
-[34 ] Edward Kim.“How ACH Works: A Developer Perspective—Part 1.” engineering.gusto.com, April 2014. Archived at perma.cc/F67P-VBLK
-
-[35 ] Zhamak Dehghani.“How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh.” martinfowler.com, May 2019. Archived at perma.cc/LN2L-L4VC
-
-[36 ] Chris Riccomini.“What the Heck Is a Data Mesh?!” cnr.sh, June 2021. Archived at perma.cc/NEJ2-BAX3
-
-[37 ] Chad Sanderson, Mark Freeman, and B. E. Schmidt. Data Contracts. O’Reilly Media, 2025. ISBN: 9781098157623
-
-[38 ] Daniel Abadi.“Data Fabric vs. Data Mesh: What’s the Difference?” starburst.io, November 2021. Archived at perma.cc/RSK3-HXDK
-
-[39 ] Michael Armbrust, Ali Ghodsi, Reynold Xin, and Matei Zaharia.“Lakehouse: A New Generation of Open Platforms That Unify Data Warehousing and Advanced Analytics.” At 11th Annual Conference on Innovative Data Systems Research (CIDR), January 2021. Archived at perma.cc/7C6D-T9NR
-
-[40 ] Leslie G. Valiant.“A Bridging Model for Parallel Computation.” Communications of the ACM, volume 33, issue 8, pages 103–111, August 1990. doi:10.1145/79173.79181
-
-[41 ] Stephan Ewen, Kostas Tzoumas, Moritz Kaufmann, and Volker Markl.“Spinning Fast Iterative Data Flows.” Proceedings of the VLDB Endowment, volume 5, issue 11, pages 1268–1279, July 2012. doi:10.14778/2350229.2350245
-
-[42 ] Grzegorz Malewicz, Matthew H. Austern, Aart J. C. Bik, James C. Dehnert, Ilan Horn, Naty Leiser, and Grzegorz Czajkowski.“Pregel: A System for Large-Scale Graph Processing.” At ACM International Conference on Management of Data (SIGMOD), June 2010. doi:10.1145/1807167.1807184
-
-[43 ] Richard MacManus.“OpenAI Chats About Scaling LLMs at Anyscale’s Ray Summit.” thenewstack.io, September 2023. Archived at perma.cc/YJD6-KUXU
-
-[44 ] Jay Kreps.“Why Local State Is a Fundamental Primitive in Stream Processing.” oreilly.com, July 2014. Archived at perma.cc/P8HU-R5LA
-
-[45 ] Félix GV.“Open Sourcing Venice—LinkedIn’s Derived Data Platform.” linkedin.com, September 2022. Archived at archive.org
-
 <!-- Source: ch12.html -->
 
 ## 12장. 스트림 처리
@@ -8583,7 +6859,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 배치 처리 세계에서 작업의 입력과 출력은 파일(아마도 분산 파일 시스템에 있음)입니다. 스트림 처리에 해당하는 것은 무엇일까요?
 
-입력이 파일(바이트 시퀀스)인 경우, 첫 번째 처리 단계는 보통 이를 레코드 시퀀스로 파싱하는 것입니다. 스트림 처리 컨텍스트에서 레코드는 이벤트(event)라고 더 일반적으로 불리지만, 본질적으로는 동일한 것입니다. 즉, 특정 시점에 발생한 사건의 세부 사항을 포함하는 작고 자체 불변 객체입니다. 이벤트는 일반적으로 시각 시계에 따른 발생 시간을 나타내는 타임스탬프를 포함합니다("단조 시계 대 시각 시계" 참조).
+입력이 파일(바이트 시퀀스)인 경우, 첫 번째 처리 단계는 보통 이를 레코드 시퀀스로 파싱하는 것입니다. 스트림 처리 컨텍스트에서 레코드는 이벤트(event)라고 더 일반적으로 불리지만, 본질적으로는 동일한 것입니다. 즉, 특정 시점에 발생한 사건의 세부 사항을 포함하는 작고 자체 불변 객체입니다. 이벤트는 일반적으로 시각 시계에 따른 발생 시간을 나타내는 타임스탬프를 포함합니다.
 
 예를 들어, 발생한 사건은 사용자가 수행한 작업(예: 페이지 조회 또는 구매)일 수도 있고, 기계에서 비롯된 것일 수도 있습니다(예: 온도 센서의 주기적 측정 또는 CPU 사용률 메트릭). "간단한 로그 분석"의 예에서 웹 서버 로그의 각 줄이 이벤트입니다.
 
@@ -8607,7 +6883,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 생산자가 소비자가 처리할 수 있는 속도보다 더 빠르게 메시지를 보낼 경우 어떻게 됩니까?
 
-광범위하게 시스템에는 세 가지 옵션이 있습니다: 메시지 버림, 큐에 메시지 버퍼링, 또는 백프레셔(흐름 제어라고도 함) 적용(즉, 생산자가 더 많은 메시지를 보내는 것을 차단). 예를 들어, 유닉스 파이프와 TCP는 백프레셔를 사용합니다. 작은 고정 크기 버퍼가 있으며, 버퍼가 차면 수신자가 데이터를 꺼낼 때까지 송신자가 차단됩니다("네트워크 혼잡과 큐잉" 참조).
+광범위하게 시스템에는 세 가지 옵션이 있습니다: 메시지 버림, 큐에 메시지 버퍼링, 또는 백프레셔(흐름 제어라고도 함) 적용(즉, 생산자가 더 많은 메시지를 보내는 것을 차단). 예를 들어, 유닉스 파이프와 TCP는 백프레셔를 사용합니다. 작은 고정 크기 버퍼가 있으며, 버퍼가 차면 수신자가 데이터를 꺼낼 때까지 송신자가 차단됩니다.
 
 메시지가 큐에 버퍼링되는 경우, 큐가 성장할 때 어떤 일이 일어나는지 이해하는 것이 중요합니다. 큐가 메모리에 더 이상 맞지 않을 때 시스템이 크래시합니까, 아니면 메시지를 디스크에 기록합니까? 후자의 경우, 디스크 접근이 메시징 시스템의 성능에 어떤 영향을 미치나요? 디스크가 가득 차면 어떻게 됩니까?
 
@@ -8621,8 +6897,8 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 - UDP 멀티캐스트는 금융 산업에서 주식 시세 피드와 같은 스트림에 널리 사용되며, 낮은 지연 시간이 중요합니다. UDP 자체는 신뢰할 수 없지만, 애플리케이션 수준 프로토콜을 사용하여 손실된 패킷을 복구할 수 있습니다(생산자는 요청 시 재전송할 수 있도록 전송한 패킷을 기억해야 함).
 - 제로 메시징 라이브러리(ZeroMQ 및 nanomsg 등)는 TCP 또는 IP 멀티캐스트를 통해 게시/구독 메시징을 구현하는 유사한 접근 방식을 취합니다.
-- 일부 메트릭 수집 에이전트(StatsD 등)는 네트워크의 모든 머신에서 메트릭을 수집하고 모니터링하기 위해 신뢰할 수 없는 UDP 메시징을 사용합니다(StatsD 프로토콜에서 카운터 메트릭은 모든 메시지가 수신된 경우에만 정확하며, UDP를 사용하면 메트릭은 최선의 경우 근사치에 불과합니다. "TCP 대 UDP"도 참조).
-- 소비자가 네트워크에서 서비스를 노출하는 경우, 생산자는 직접 HTTP 또는 RPC 요청을 하여 소비자에게 메시지를 푸시할 수 있습니다("데이터 흐름: REST 및 RPC를 통한 서비스" 참조). 이것이 웹훅(webhook)의 아이디어로, 한 서비스의 콜백 URL을 다른 서비스에 등록하고 이벤트가 발생할 때마다 해당 URL에 요청을 하는 패턴입니다.
+- 일부 메트릭 수집 에이전트(StatsD 등)는 네트워크의 모든 머신에서 메트릭을 수집하고 모니터링하기 위해 신뢰할 수 없는 UDP 메시징을 사용합니다(StatsD 프로토콜에서 카운터 메트릭은 모든 메시지가 수신된 경우에만 정확하며, UDP를 사용하면 메트릭은 최선의 경우 근사치에 불과합니다.).
+- 소비자가 네트워크에서 서비스를 노출하는 경우, 생산자는 직접 HTTP 또는 RPC 요청을 하여 소비자에게 메시지를 푸시할 수 있습니다. 이것이 웹훅(webhook)의 아이디어로, 한 서비스의 콜백 URL을 다른 서비스에 등록하고 이벤트가 발생할 때마다 해당 URL에 요청을 하는 패턴입니다.
 
 이러한 직접 메시징 시스템은 설계된 목적에 잘 작동하지만, 일반적으로 애플리케이션 코드가 메시지 손실 가능성을 인지해야 합니다. 이들이 견딜 수 있는 결함은 매우 제한적입니다. 네트워크에서 손실된 패킷을 프로토콜이 감지하고 재전송하더라도, 일반적으로 생산자와 소비자가 항상 온라인 상태라고 가정합니다.
 
@@ -8638,7 +6914,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 ##### 데이터베이스와의 메시지 브로커 비교
 
-일부 메시지 브로커는 XA 또는 JTA를 사용하여 두 단계 커밋 프로토콜에 참여할 수도 있습니다("이질적 시스템 간의 분산 트랜잭션" 참조). 이 기능은 데이터베이스와 유사하게 만들지만, 메시지 브로커와 데이터베이스는 여전히 중요한 실질적 차이점이 있습니다:
+일부 메시지 브로커는 XA 또는 JTA를 사용하여 두 단계 커밋 프로토콜에 참여할 수도 있습니다. 이 기능은 데이터베이스와 유사하게 만들지만, 메시지 브로커와 데이터베이스는 여전히 중요한 실질적 차이점이 있습니다:
 
 - 데이터베이스는 일반적으로 데이터가 명시적으로 삭제될 때까지 보관하는 반면, 일부 메시지 브로커는 메시지가 소비자에게 성공적으로 전달되면 자동으로 삭제합니다. 이러한 메시지 브로커는 장기 데이터 저장에 적합하지 않습니다.
 - 메시지를 빠르게 삭제하기 때문에, 대부분의 메시지 브로커는 작업 세트가 상당히 작다고 가정합니다(즉, 큐가 짧음). 소비자가 느려서 브로커가 많은 양의 메시지를 버퍼링해야 하는 경우(메모리에 더 이상 맞지 않으면 메시지를 디스크에 스플할 수 있음), 개별 메시지 처리에 더 오랜 시간이 걸리고 전체 처리량이 저하될 수 있습니다.
@@ -8667,7 +6943,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 소비자는 언제든지 크래시할 수 있습니다. 따라서 브로커가 소비자에게 메시지를 전달했지만 소비자가 절대 처리하지 않거나, 크래시하기 전에 일부만 처리할 수 있습니다. 메시지 손실을 방지하기 위해 메시지 브로커는 확인(acknowledgments)을 사용합니다. 즉, 클라이언트가 메시지 처리를 완료했음을 브로커에 명시적으로 알려야 브로커가 메시지를 큐에서 제거할 수 있습니다.
 
-클라이언트와의 연결이 확인 없이 종료되거나 타임아웃되면, 브로커는 메시지가 처리되지 않았다고 가정하고 다른 소비자에게 메시지를 다시 전달합니다(실제로 메시지가 완전히 처리되었지만 확인이 네트워크에서 손실되었을 수도 있음을 유의하십시오. 이 경우를 처리하려면 원자적 커밋 프로토콜("정확히 한 번 메시지 처리" 참조)가 필요하며, 연산이 멱등성이거나 정확히 한 번 의미론이 필요하지 않은 경우는 예외입니다).
+클라이언트와의 연결이 확인 없이 종료되거나 타임아웃되면, 브로커는 메시지가 처리되지 않았다고 가정하고 다른 소비자에게 메시지를 다시 전달합니다(실제로 메시지가 완전히 처리되었지만 확인이 네트워크에서 손실되었을 수도 있음을 유의하십시오. 이 경우를 처리하려면 원자적 커밋 프로토콜가 필요하며, 연산이 멱등성이거나 정확히 한 번 의미론이 필요하지 않은 경우는 예외입니다).
 
 로드 밸런싱과 결합될 때, 이 재전송 동작은 메시지 순서에 흥미로운 영향을 미칩니다. 그림 12-2에서 소비자는 일반적으로 생산자가 전송한 순서대로 메시지를 처리합니다. 그러나 소비자 2가 메시지 m3를 처리하는 도중에 크래시하고, 동시에 소비자 1이 메시지 m4를 처리합니다. 확인되지 않은 메시지 m3는 이후 소비자 1에게 다시 전달되어, 소비자 1이 메시지를 m4, m3, m5 순서로 처리하게 됩니다. 따라서 m3와 m4는 생산자 1이 전송한 순서대로 전달되지 않습니다.
 
@@ -8712,7 +6988,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 각 클라이언트는 할당된 샤드의 모든 메시지를 소비합니다. 일반적으로 소비자가 로그 샤드에 할당되면, 해당 샤드의 메시지를 순차적으로, 간단한 단일 스레드 방식으로 읽습니다. 이러한 조밀한 로드 밸런싱 방식에는 다음과 같은 단점이 있습니다:
 
 - 주제를 소비하는 데 작업을 공유하는 노드의 수는 해당 주제의 로그 샤드 수를 초과할 수 없습니다. 동일한 샤드 내의 메시지는 동일한 노드에 전달되기 때문입니다(두 소비자가 짝수/홀수 오프셋 메시지를 각각 처리하거나 스레드 풀을 사용하여 메시지 처리를 분산시키는 로드 밸런싱 방식을 만들 수는 있지만, 후자의 접근 방식은 소비자 오프셋 관리를 복잡하게 만듭니다. 일반적으로 샤드당 단일 스레드 처리가 선호되며, 병렬성은 더 많은 샤드를 사용하여 높일 수 있습니다).
-- 단일 메시지 처리가 느리면 해당 샤드의 후속 메시지 처리가 지연됩니다(헤드 오브 라인 블로킹, "성능 설명" 참조).
+- 단일 메시지 처리가 느리면 해당 샤드의 후속 메시지 처리가 지연됩니다(헤드 오브 라인 블로킹).
 
 따라서 메시지 처리가 비용이 많이 들고 메시지 단위로 병렬화를 원하며 메시지 순서가 중요하지 않은 경우, JMS/AMQP 스타일의 메시지 브로커가 더 적합합니다. 반면, 메시지 처리량이 높고 각 메시지 처리가 빠르며 메시지 순서가 중요한 상황에서는 로그 기반 방식이 매우 잘 작동합니다. 그러나 두 아키텍처의 구별은 카프카와 같은 로그 기반 메시징 시스템이 JMS/AMQP 스타일 컨슈머 그룹을 지원함에 따라 흐려지고 있습니다. 이를 통해 여러 소비자가 동일한 파티션에서 메시지를 받을 수 있습니다.
 
@@ -8758,11 +7034,11 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 우리는 메시지 브로커와 데이터베이스 간의 몇 가지 비교를 해 보았습니다. 전통적으로 별도의 도구 범주로 간주되어 왔지만, 로그 기반 메시지 브로커가 데이터베이스의 아이디어를 메시징에 적용하는 데 성공한 것을 보았습니다. 또한 그 반대의 경우, 메시징과 스트림의 아이디어를 데이터베이스에 적용할 수도 있습니다.
 
-한 가지 접근 방식은 이벤트 스트림을 데이터 저장을 위한 진실 기록 시스템으로 사용하는 것입니다("진실 기록 시스템과 파생 데이터" 참조). 이것이 이벤트 소싱(event sourcing)에서 일어나는 일입니다. 데이터 업데이트와 삭제로 변형되는 데이터 모델에 데이터를 저장하는 대신, 모든 상태 변경을 불변 이벤트로 모델링하고 추가 전용 로그에 기록할 수 있습니다. 읽기에 최적화된 물질화된 뷰는 이러한 이벤트에서 파생됩니다. 로그 기반 메시지 브로커(이전 이벤트를 삭제하지 않도록 구성됨)는 추가 전용 스토리지를 사용하고 소비자에게 낮은 지연 시간으로 새로운 이벤트를 알릴 수 있으므로 이벤트 소싱에 적합합니다.
+한 가지 접근 방식은 이벤트 스트림을 데이터 저장을 위한 진실 기록 시스템으로 사용하는 것입니다. 이것이 이벤트 소싱(event sourcing)에서 일어나는 일입니다. 데이터 업데이트와 삭제로 변형되는 데이터 모델에 데이터를 저장하는 대신, 모든 상태 변경을 불변 이벤트로 모델링하고 추가 전용 로그에 기록할 수 있습니다. 읽기에 최적화된 물질화된 뷰는 이러한 이벤트에서 파생됩니다. 로그 기반 메시지 브로커(이전 이벤트를 삭제하지 않도록 구성됨)는 추가 전용 스토리지를 사용하고 소비자에게 낮은 지연 시간으로 새로운 이벤트를 알릴 수 있으므로 이벤트 소싱에 적합합니다.
 
 이벤트 소싱을 완전히 채택할 필요는 없습니다. 가변 데이터 모델이라도 이벤트 스트림은 데이터베이스에 유용합니다. 사실, 데이터베이스에 대한 모든 쓰기는 캡처, 저장, 처리될 수 있는 이벤트입니다. 데이터베이스와 스트림 간의 연결은 디스크에 로그를 물리적으로 저장하는 것 이상으로 근본적입니다.
 
-예를 들어, 복제 레그("복제 로그 구현" 참조)는 리더가 트랜잭션을 처리할 때 생성되는 데이터베이스 쓰기 이벤트의 스트림입니다. 팔로워는 이 쓰기 스트림을 자체 데이터베이스 사본에 적용하여 동일한 데이터의 정확한 사본을 얻게 됩니다. 복제 레그의 이벤트는 발생한 데이터 변경을 설명합니다.
+예를 들어, 복제 레그는 리더가 트랜잭션을 처리할 때 생성되는 데이터베이스 쓰기 이벤트의 스트림입니다. 팔로워는 이 쓰기 스트림을 자체 데이터베이스 사본에 적용하여 동일한 데이터의 정확한 사본을 얻게 됩니다. 복제 레그의 이벤트는 발생한 데이터 변경을 설명합니다.
 
 또한 "공유 로그 사용"에서 상태 머신 복제(state machine replication) 원칙을 접했습니다. 모든 이벤트가 데이터베이스에 대한 쓰기를 나타내고 모든 복제본이 동일한 이벤트를 동일한 순서로 처리한다면 모든 복제본이 동일한 최종 상태에 도달한다는 원칙입니다(이벤트 처리는 결정적이라고 가정됩니다). 이것도 또 다른 이벤트 스트림의 사례입니다!
 
@@ -8772,7 +7048,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 이 책 전체에서 보았듯이, 단일 시스템이 모든 데이터 스토리지, 쿼리 및 처리 요구 사항을 충족시킬 수 없습니다. 실무에서 대부분의 사소하지 않은 애플리케이션은 요구 사항을 충족시키기 위해 여러 기술을 결합해야 합니다. 예를 들어, OLTP 데이터베이스로 사용자 요청을 처리하고, 캐시로 일반 요청을 가속화하며, 전체 텍스트 인덱스로 검색 쿼리를 처리하고, 데이터 웨어하우스로 분석을 수행하는 식입니다. 이들 각각은 자체 데이터 사본을 자체 목적에 최적화된 자체 표현 방식으로 저장합니다.
 
-동일한 데이터 또는 관련 데이터가 여러 장소에 나타나면 서로 동기화해야 합니다. 데이터베이스에서 항목이 업데이트되면 캐시, 검색 인덱스 및 데이터 웨어하우스에도 업데이트가 반영되어야 합니다. 데이터 웨어하우스의 경우, 이 동기화는 일반적으로 ETL 프로세스("데이터 웨어하우스" 참조)를 통해 수행되며, 종종 데이터베이스의 전체 사본을 가져와 변환한 후 데이터 웨어하우스에 대량 로드하는 방식, 즉 배치 프로세스로 수행됩니다. 마찬가지로, "배치 사용 사례"에서 검색 인덱스, 추천 시스템 및 기타 파생 데이터 시스템이 배치 프로세스로 생성될 수 있는 방법을 보았습니다.
+동일한 데이터 또는 관련 데이터가 여러 장소에 나타나면 서로 동기화해야 합니다. 데이터베이스에서 항목이 업데이트되면 캐시, 검색 인덱스 및 데이터 웨어하우스에도 업데이트가 반영되어야 합니다. 데이터 웨어하우스의 경우, 이 동기화는 일반적으로 ETL 프로세스를 통해 수행되며, 종종 데이터베이스의 전체 사본을 가져와 변환한 후 데이터 웨어하우스에 대량 로드하는 방식, 즉 배치 프로세스로 수행됩니다. 마찬가지로, "배치 사용 사례"에서 검색 인덱스, 추천 시스템 및 기타 파생 데이터 시스템이 배치 프로세스로 생성될 수 있는 방법을 보았습니다.
 
 주기적인 전체 데이터베이스 덤프가 너무 느린 경우, 때때로 사용되는 대안은 듀얼 라이트(dual writes)입니다. 즉, 애플리케이션 코드가 데이터 변경 시 각 시스템에 명시적으로 쓰기를 수행합니다. 예를 들어, 먼저 데이터베이스에 쓰고, 그런 다음 검색 인덱스를 업데이트하고, 캐시 항목을 무효화하거나(또는 이러한 쓰기를 동시에 수행)하는 식입니다.
 
@@ -8782,9 +7058,9 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 동시 쓰기 감지 메커니즘("동시 쓰기 감지"에서 논의한 버전 벡터 등)이 없으면 동시 쓰기가 발생했음을 알 수 없을 것입니다. 단순히 한 값이 다른 값을 조용히 덮어쓸 것입니다.
 
-듀얼 라이트의 또 다른 문제는 한 쪽 쓰기는 성공하고 다른 쪽 쓰기는 실패할 수 있다는 것입니다. 이는 내결함성 문제이지 동시성 문제는 아니지만, 두 시스템이 서로 일관성이 없게 되는 효과도 있습니다. 둘 다 성공하거나 둘 다 실패하도록 보장하는 것은 원자적 커밋 문제의 사례이며, 이는 해결하기 비용이 비쌉니다("두 단계 커밋" 참조).
+듀얼 라이트의 또 다른 문제는 한 쪽 쓰기는 성공하고 다른 쪽 쓰기는 실패할 수 있다는 것입니다. 이는 내결함성 문제이지 동시성 문제는 아니지만, 두 시스템이 서로 일관성이 없게 되는 효과도 있습니다. 둘 다 성공하거나 둘 다 실패하도록 보장하는 것은 원자적 커밋 문제의 사례이며, 이는 해결하기 비용이 비쌉니다.
 
-단일 리더만 있는 복제된 데이터베이스가 하나뿐인 경우, 해당 리더가 쓰기 순서를 결정하므로 복제본 간에 상태 머신 복제 방식이 작동합니다. 그러나 그림 12-4에는 단일 리더가 없습니다. 데이터베이스에는 리더가 있을 수 있고 검색 인덱스에는 리더가 있을 수 있지만, 어느 쪽도 서로를 따르지 않으므로 충돌이 발생할 수 있습니다("다중 리더 복제" 참조).
+단일 리더만 있는 복제된 데이터베이스가 하나뿐인 경우, 해당 리더가 쓰기 순서를 결정하므로 복제본 간에 상태 머신 복제 방식이 작동합니다. 그러나 그림 12-4에는 단일 리더가 없습니다. 데이터베이스에는 리더가 있을 수 있고 검색 인덱스에는 리더가 있을 수 있지만, 어느 쪽도 서로를 따르지 않으므로 충돌이 발생할 수 있습니다.
 
 상황이 더 나은 것은 정말로 단일 리더(예: 데이터베이스)가 있고 검색 인덱스를 데이터베이스의 팔로워로 만들 수 있다면 더 나을 것입니다. 그러나 이것이 실현 가능할까요?
 
@@ -8804,13 +7080,13 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 ##### CDC 구현
 
-로그 소비자를 파생 데이터 시스템("진실 기록 시스템과 파생 데이터" 참조)이라고 할 수 있습니다. 검색 인덱스와 데이터 웨어하우스에 저장된 데이터는 시스템의 진실 기록에 대한 또 다른 보기에 불과합니다. CDC는 진실 기록에 이루어진 모든 변경 사항이 파생 데이터 시스템에도 반영되도록 하여 파생 시스템이 정확한 데이터 사본을 갖도록 보장하는 메커니즘입니다.
+로그 소비자를 파생 데이터 시스템이라고 할 수 있습니다. 검색 인덱스와 데이터 웨어하우스에 저장된 데이터는 시스템의 진실 기록에 대한 또 다른 보기에 불과합니다. CDC는 진실 기록에 이루어진 모든 변경 사항이 파생 데이터 시스템에도 반영되도록 하여 파생 시스템이 정확한 데이터 사본을 갖도록 보장하는 메커니즘입니다.
 
 본질적으로 CDC는 변경 사항을 캡처하는 데이터베이스를 리더로 만들고, 다른 데이터베이스를 팔로워로 만듭니다. 로그 기반 메시지 브로커는 변경 이벤트를 소스 데이터베이스에서 파생 시스템으로 전송하는 데 적합합니다. 메시지 순서를 보존하여 그림 12-2의 재정렬 문제를 피하기 때문입니다.
 
-논리적 복제 로그를 사용하여 CDC를 구현할 수 있습니다("논리적(행 기반) 로그 복제" 참조). 하지만 스키마 변경 처리 및 업데이트 모델링과 같은 과제가 따릅니다. 데비지움(Debezium) 오픈 소스 프로젝트가 이러한 과제를 해결합니다. 이 프로젝트에는 MySQL, PostgreSQL, Oracle, SQL Server, Db2, Cassandra 및 기타 여러 데이터베이스용 소스 커넥터가 포함되어 있습니다. 이러한 커넥터는 데이터베이스 복제 로그에 연결하여 변경 사항을 표준 이벤트 스키마로 노출합니다. 그런 다음 메시지를 변환하여 하류 데이터베이스에 기록할 수 있습니다. 카프카 커넥트(Kafka Connect) 프레임워크도 다양한 데이터베이스용 CDC 커넥터를 제공합니다. 맥스웰(Maxwell)은 MySQL의 빈로그를 파싱하여 유사한 작업을 수행하고, 골든게이트(GoldenGate)는 오라클에 유사한 기능을 제공하며, pg캡처(pgcapture)는 PostgreSQL에 대해 동일한 작업을 수행합니다.
+논리적 복제 로그를 사용하여 CDC를 구현할 수 있습니다. 하지만 스키마 변경 처리 및 업데이트 모델링과 같은 과제가 따릅니다. 데비지움(Debezium) 오픈 소스 프로젝트가 이러한 과제를 해결합니다. 이 프로젝트에는 MySQL, PostgreSQL, Oracle, SQL Server, Db2, Cassandra 및 기타 여러 데이터베이스용 소스 커넥터가 포함되어 있습니다. 이러한 커넥터는 데이터베이스 복제 로그에 연결하여 변경 사항을 표준 이벤트 스키마로 노출합니다. 그런 다음 메시지를 변환하여 하류 데이터베이스에 기록할 수 있습니다. 카프카 커넥트(Kafka Connect) 프레임워크도 다양한 데이터베이스용 CDC 커넥터를 제공합니다. 맥스웰(Maxwell)은 MySQL의 빈로그를 파싱하여 유사한 작업을 수행하고, 골든게이트(GoldenGate)는 오라클에 유사한 기능을 제공하며, pg캡처(pgcapture)는 PostgreSQL에 대해 동일한 작업을 수행합니다.
 
-메시지 브로커와 마찬가지로 CDC는 일반적으로 비동기적입니다. 즉, 진실 기록 시스템 데이터베이스는 변경 사항이 소비자에 적용될 때까지 기다리지 않고 커밋합니다. 이 설계는 운영상의 장점이 있습니다. 즉, 느린 소비자를 추가해도 진실 기록 시스템에 거의 영향을 미치지 않습니다. 그러나 단점은 모든 복제 지연 문제가 적용된다는 것입니다("복제 지연의 문제" 참조).
+메시지 브로커와 마찬가지로 CDC는 일반적으로 비동기적입니다. 즉, 진실 기록 시스템 데이터베이스는 변경 사항이 소비자에 적용될 때까지 기다리지 않고 커밋합니다. 이 설계는 운영상의 장점이 있습니다. 즉, 느린 소비자를 추가해도 진실 기록 시스템에 거의 영향을 미치지 않습니다. 그러나 단점은 모든 복제 지연 문제가 적용된다는 것입니다.
 
 ##### 초기 스냅샷
 
@@ -8824,7 +7100,7 @@ SQL 지원 덕분에 배치 처리 프레임워크는 스프레드시트 및 Tab
 
 보관할 로그 기록 양이 제한되어 있는 경우, 새로운 파생 데이터 시스템을 추가할 때마다 스냅샷 프로세스를 거쳐야 합니다. 그러나 로그 컴팩션(log compaction)이 좋은 대안을 제공합니다.
 
-우리는 이전에 "로그 구조 스토리지"에서 로그 구조 스토리지 엔진의 컨텍스트에서 로그 컴팩션에 대해 논의했습니다(그림 4-3 참조). 원리는 간단합니다. 스토리지 엔진이 주기적으로 동일한 키를 가진 로그 레코드를 찾아 중복을 제거하고 각 키에 대한 가장 최근 업데이트만 유지합니다. 이렇게 하면 로그 세그먼트가 훨씬 작아지므로 세그먼트를 병합하는 작업도 컴팩션 프로세스의 일부로 수행될 수 있습니다(그림 12-6 참조). 이 프로세스는 백그라운드에서 실행됩니다.
+우리는 이전에 "로그 구조 스토리지"에서 로그 구조 스토리지 엔진의 컨텍스트에서 로그 컴팩션에 대해 논의했습니다. 원리는 간단합니다. 스토리지 엔진이 주기적으로 동일한 키를 가진 로그 레코드를 찾아 중복을 제거하고 각 키에 대한 가장 최근 업데이트만 유지합니다. 이렇게 하면 로그 세그먼트가 훨씬 작아지므로 세그먼트를 병합하는 작업도 컴팩션 프로세스의 일부로 수행될 수 있습니다. 이 프로세스는 백그라운드에서 실행됩니다.
 
 ![12-6. 키-값 쌍 로그에서 키는 고양이 비디오 ID(mew, purr, scratch 또는 yawn)이고 값은 재생 횟수입니다. 로그 컴팩션은 각 키에 대한 가장 최근 값만 유지합니다.](images/ddia_1206.png)
 
@@ -8880,7 +7156,7 @@ CDC와 마찬가지로 이벤트 로그를 재생하여 시스템의 현재 상�
 
 상태가 어떻게 변하든, 이러한 변화를 초래한 일련의 이벤트가 항상 있었습니다. 어떤 일이 행해지고 취소되어도, 해당 이벤트가 발생했다는 사실은 여전히 참입니다. 핵심 아이디어는 가변 상태와 추가 전용 불변 이벤트 로그가 모순되지 않는다는 것입니다. 이들은 동전의 양면과 같습니다. 모든 변경 사항의 로그(변경 로그)는 시간에 따른 상태의 진화를 나타냅니다.
 
-수학적으로 생각하는 분이라면, 애플리케이션 상태는 시간에 따른 이벤트 스트림의 적분(integral)을 수행하여 얻을 수 있는 값이고, 변경 스트림은 시간을 기준으로 상태를 미분(differentiate)하여 얻을 수 있는 값이라고 말할 수 있습니다(그림 12-7). 이 비유에는 한계(예: 상태의 두 번째 미분은 의미가 없어 보임)가 있지만, 데이터에 대해 생각하는 유용한 출발점입니다.
+수학적으로 생각하는 분이라면, 애플리케이션 상태는 시간에 따른 이벤트 스트림의 적분(integral)을 수행하여 얻을 수 있는 값이고, 변경 스트림은 시간을 기준으로 상태를 미분(differentiate)하여 얻을 수 있는 값이라고 말할 수 있습니다. 이 비유에는 한계(예: 상태의 두 번째 미분은 의미가 없어 보임)가 있지만, 데이터에 대해 생각하는 유용한 출발점입니다.
 
 ![12-7. 현재 애플리케이션 상태와 이벤트 스트림 간의 관계](images/ddia_1207.png)
 
@@ -8901,13 +7177,13 @@ CDC와 마찬가지로 이벤트 로그를 재생하여 시스템의 현재 상�
 
 ##### 동일한 이벤트 로그에서 여러 뷰 파생
 
-가변 상태와 불변 이벤트 로그를 분리하면 동일한 이벤트 로그에서 여러 읽기 중심 표현을 파생할 수 있습니다. 이는 여러 스트림 소비자(그림 12-5)와 동일하게 작동합니다. 예를 들어, 분석 데이터베이스인 Druid가 Kafka에서 직접 데이터를 수집하는 방식이며, Kafka Connect 싱크가 Kafka로부터 다양한 데이터베이스 및 인덱스로 데이터를 내보내는 방식입니다.
+가변 상태와 불변 이벤트 로그를 분리하면 동일한 이벤트 로그에서 여러 읽기 중심 표현을 파생할 수 있습니다. 이는 여러 스트림 소비자와 동일하게 작동합니다. 예를 들어, 분석 데이터베이스인 Druid가 Kafka에서 직접 데이터를 수집하는 방식이며, Kafka Connect 싱크가 Kafka로부터 다양한 데이터베이스 및 인덱스로 데이터를 내보내는 방식입니다.
 
 이벤트 로그에서 데이터베이스로 명시적인 변환 단계를 두면 시간이 지남에 따라 애플리케이션을 발전시키기가 더 쉬워집니다. 기존 데이터를 새로운 방식으로 제시하는 새로운 기능을 도입하려면, 이벤트 로그를 사용하여 새 기능에 대한 별도의 읽기 중심 뷰를 구축하고 기존 시스템과 함께 실행할 수 있습니다. 기존 시스템과 새 시스템을 병렬로 실행하는 것은 기존 시스템에서 복잡한 스키마 마이그레이션을 수행하는 것보다 종종 더 쉽습니다. 독자가 새 시스템으로 전환하고 기존 시스템이 더 이상 필요하지 않으면 기존 시스템을 종료하고 리소스를 회수할 수 있습니다.
 
 우리는 "이벤트 소싱과 CQRS"에서 작성에 최적화된 형식으로 데이터를 작성한 다음 필요에 따라 다른 읽기 중심 표현으로 변환하는 아이디어를 접했습니다. 이 프로세스는 이벤트 소싱을 필요로 하지 않습니다. CDC 이벤트 스트림에서 여러 물질화된 뷰를 구축할 수도 있습니다.
 
-전통적인 데이터베이스 및 스키마 설계 접근 방식은 데이터를 쿼리할 때의 형식과 동일한 형식으로 작성해야 한다는 오류에 기반합니다. 이벤트 로그에서 읽기 중심 애플리케이션 상태로 데이터를 변환할 수 있다면 정규화 및 비정규화("정규화, 비정규화 및 조인" 참조)에 대한 논의는 대부분 무의미해집니다. 변환 프로세스가 이벤트 로그와의 일관성을 유지하는 메커니즘을 제공하므로 읽기 중심 뷰에서 데이터를 비정규화하는 것이 전혀 합리적입니다.
+전통적인 데이터베이스 및 스키마 설계 접근 방식은 데이터를 쿼리할 때의 형식과 동일한 형식으로 작성해야 한다는 오류에 기반합니다. 이벤트 로그에서 읽기 중심 애플리케이션 상태로 데이터를 변환할 수 있다면 정규화 및 비정규화에 대한 논의는 대부분 무의미해집니다. 변환 프로세스가 이벤트 로그와의 일관성을 유지하는 메커니즘을 제공하므로 읽기 중심 뷰에서 데이터를 비정규화하는 것이 전혀 합리적입니다.
 
 "사례 연구: 소셜 네트워크 홈 타임라인"에서 소셜 네트워크의 홈 타임라인에 대해 논의했습니다. 이는 특정 사용자가 팔로우하는 사람들의 최근 게시물을 캐시한 것입니다(메일함과 유사). 이는 또 다른 읽기 중심 상태의 예입니다. 홈 타임라인은 고도로 비정규화되어 있습니다. 즉, 사용자의 게시물이 사용자를 팔로우하는 모든 사람의 타임라인에 중복됩니다. 그러나 팬아웃 서비스는 새 게시물 및 새로운 팔로잉 관계가 있을 때마다 이 중복 상태를 동기화하므로 중복이 관리 가능합니다.
 
@@ -8917,11 +7193,11 @@ CQRS의 가장 큰 단점은 이벤트 로그의 소비자가 일반적으로 �
 
 하나의 해결책은 이벤트를 로그에 추가할 때 읽기 뷰의 업데이트를 동기적으로 수행하는 것입니다. 이는 이벤트 로그와 파생된 뷰에 걸친 분산 트랜잭션 또는 이벤트가 뷰에 반영될 때까지 기다릴 수 있는 방법이 필요합니다. 두 가지 접근 방식 모두 일반적으로 비현실적이므로 뷰는 일반적으로 비동기적으로 업데이트됩니다.
 
-반면에 이벤트 로그에서 현재 상태를 파생하면 동시성 제어의 일부 측면이 단순화됩니다. 다중 객체 트랜잭션("단일 객체 및 다중 객체 연산" 참조)이 필요한 많은 필요성은 단일 사용자 작업이 여러 곳에 데이터를 변경해야 하는 데서 비롯됩니다. 이벤트 소싱에서는 사용자 작업을 설명하는 단일 자체 완결 이벤트를 설계할 수 있습니다. 사용자 작업은 이벤트를 로그에 추가하는 단일 쓰기만 필요하며, 이를 원자적으로 만들기 쉽습니다.
+반면에 이벤트 로그에서 현재 상태를 파생하면 동시성 제어의 일부 측면이 단순화됩니다. 다중 객체 트랜잭션이 필요한 많은 필요성은 단일 사용자 작업이 여러 곳에 데이터를 변경해야 하는 데서 비롯됩니다. 이벤트 소싱에서는 사용자 작업을 설명하는 단일 자체 완결 이벤트를 설계할 수 있습니다. 사용자 작업은 이벤트를 로그에 추가하는 단일 쓰기만 필요하며, 이를 원자적으로 만들기 쉽습니다.
 
-이벤트 로그와 애플리케이션 상태가 동일한 방식으로 샤딩되는 경우(예: 샤드 3의 고객에 대한 이벤트 처리는 상태의 샤드 3만 업데이트 필요), 단일 스레드 로그 소비자는 쓰기에 대한 동시성 제어가 필요하지 않습니다. 구성에 의해 한 번에 단일 이벤트만 처리하기 때문입니다("직렬 실행" 참조). 로그는 샤드 내의 이벤트에 직렬 순서를 정의함으로써 동시성의 비결정성을 제거합니다. 이벤트가 여러 상태 샤드에 영향을 미치는 경우 추가 작업이 필요하며, 이는 13장에서 다룰 것입니다.
+이벤트 로그와 애플리케이션 상태가 동일한 방식으로 샤딩되는 경우(예: 샤드 3의 고객에 대한 이벤트 처리는 상태의 샤드 3만 업데이트 필요), 단일 스레드 로그 소비자는 쓰기에 대한 동시성 제어가 필요하지 않습니다. 구성에 의해 한 번에 단일 이벤트만 처리하기 때문입니다. 로그는 샤드 내의 이벤트에 직렬 순서를 정의함으로써 동시성의 비결정성을 제거합니다. 이벤트가 여러 상태 샤드에 영향을 미치는 경우 추가 작업이 필요하며, 이는 13장에서 다룰 것입니다.
 
-이벤트 소싱 모델을 사용하지 않는 많은 시스템도 여전히 동시성 제어를 위해 불변성에 의존합니다. 다양한 데이터베이스는 포인트-인-타임 스냅샷("인덱스 및 스냅샷 격리" 참조)을 지원하기 위해 내부적으로 불변 데이터 구조 또는 멀티버전 데이터를 사용합니다. Git, Mercurial 및 Fossil과 같은 버전 관리 시스템도 파일 버전 기록을 보존하기 위해 불변 데이터에 의존합니다.
+이벤트 소싱 모델을 사용하지 않는 많은 시스템도 여전히 동시성 제어를 위해 불변성에 의존합니다. 다양한 데이터베이스는 포인트-인-타임 스냅샷을 지원하기 위해 내부적으로 불변 데이터 구조 또는 멀티버전 데이터를 사용합니다. Git, Mercurial 및 Fossil과 같은 버전 관리 시스템도 파일 버전 기록을 보존하기 위해 불변 데이터에 의존합니다.
 
 ##### 불변성의 한계
 
@@ -8953,7 +7229,7 @@ CQRS의 가장 큰 단점은 이벤트 로그의 소비자가 일반적으로 �
 
 스트림 프로세서의 샤딩 및 병렬화 패턴은 11장에서 본 MapReduce 및 데이터플로우 엔진의 패턴과 매우 유사하므로, 그 주제는 반복하지 않겠습니다. 변환 및 필터링과 같은 기본 매핑 연산도 동일하게 작동합니다.
 
-배치 작업과의 중요한 차이점은 스트림이 끝나지 않는다는 것입니다. 이러한 차이점은 많은 의미를 가지고 있습니다. 이 장의 시작 부분에서 논의한 바와 같이, 정렬은 무한 데이터세트에서는 의미가 없으므로 정렬-병합 조인("조인 및 그룹화" 참조)을 사용할 수 없습니다. 결함 내성 메커니즘도 변경되어야 합니다. 몇 분 동안 실행된 배치 작업의 경우 실패한 태스크를 처음부터 다시 시작할 수 있지만, 수년 동안 실행된 스트림 작업의 경우 크래시 후 처음부터 다시 시작하는 것은 실행 가능한 옵션이 아닐 수 있습니다.
+배치 작업과의 중요한 차이점은 스트림이 끝나지 않는다는 것입니다. 이러한 차이점은 많은 의미를 가지고 있습니다. 이 장의 시작 부분에서 논의한 바와 같이, 정렬은 무한 데이터세트에서는 의미가 없으므로 정렬-병합 조인을 사용할 수 없습니다. 결함 내성 메커니즘도 변경되어야 합니다. 몇 분 동안 실행된 배치 작업의 경우 실패한 태스크를 처음부터 다시 시작할 수 있지만, 수년 동안 실행된 스트림 작업의 경우 크래시 후 처음부터 다시 시작하는 것은 실행 가능한 옵션이 아닐 수 있습니다.
 
 #### 스트림 처리의 사용 사례
 
@@ -8986,7 +7262,7 @@ CEP 구현에는 Esper, Apama 및 TIBCO StreamBase가 포함됩니다. 분산 �
 
 이러한 통계는 일반적으로 고정된 시간 간격으로 계산됩니다. 예를 들어, 지난 5분 동안 서비스의 초당 쿼리 수 평균과 해당 기간 동안의 99번째 백분위수 응답 시간을 알고 싶을 수 있습니다. 몇 분 동안 평균을 내면 초 단위의 무관한 변동은 완화되면서도 트래픽 패턴의 변화를 적시에 파악할 수 있습니다. 집계에 사용하는 시간 간격을 창(window)이라고 하며, "시간 추론"에서 창에 대해 더 자세히 살펴볼 것입니다.
 
-스트림 분석 시스템은 때때로 확률적 알고리즘을 사용합니다. 예를 들어, 집합 구성원에 대한 블룸 필터("블룸 필터"에서 확인됨), 기수성 추정에 대한 HyperLogLog, 그리고 백분위수 추정에 대한 다양한 확률적 알고리즘("백분위수 계산" 참조) 등이 있습니다. 확률적 알고리즘은 근사 결과를 생성하지만 스트림 프로세서에서 정확한 알고리즘보다 훨씬 적은 메모리를 요구한다는 장점이 있습니다. 스트림 처리 시스템이 항상 손실되고 부정확하다는 믿음은 잘못된 것입니다. 스트림 처리에는 본질적으로 근사한 것은 없으며, 확률적 알고리즘을 사용하는 것은 단순히 최적화일 뿐입니다.
+스트림 분석 시스템은 때때로 확률적 알고리즘을 사용합니다. 예를 들어, 집합 구성원에 대한 블룸 필터("블룸 필터"에서 확인됨), 기수성 추정에 대한 HyperLogLog, 그리고 백분위수 추정에 대한 다양한 확률적 알고리즘 등이 있습니다. 확률적 알고리즘은 근사 결과를 생성하지만 스트림 프로세서에서 정확한 알고리즘보다 훨씬 적은 메모리를 요구한다는 장점이 있습니다. 스트림 처리 시스템이 항상 손실되고 부정확하다는 믿음은 잘못된 것입니다. 스트림 처리에는 본질적으로 근사한 것은 없으며, 확률적 알고리즘을 사용하는 것은 단순히 최적화일 뿐입니다.
 
 Apache Storm, Spark Streaming, Flink, Samza, Apache Beam 및 Kafka Streams와 같은 많은 오픈 소스 분산 스트림 처리 프레임워크는 분석을 염두에 두고 설계되었습니다. 호스팅 서비스로는 Google Cloud Dataflow 및 Azure Stream Analytics가 있습니다.
 
@@ -9054,7 +7330,7 @@ CEP 외에도 CEP는 여러 이벤트로 구성된 패턴을 검색할 수 있�
 
 비유를 들어 설명하자면, 스타워즈 영화를 생각해 보십시오. 에피소드 IV는 1977년에, 에피소드 V는 1980년에, 에피소드 VI는 1983년에 공개된 후, 에피소드 I, II, III이 각각 1999년, 2002년, 2005년에, 그리고 에피소드 VII, VIII, IX가 2015년, 2017년, 2019년에 공개되었습니다. 영화가 공개된 순서대로 보았다면, 처리 순서가 내러티브 순서와 일치하지 않습니다. (에피소드 번호는 이벤트 타임스탬프와 같고, 영화를 본 날짜는 처리 시간과 같습니다.) 인간은 이러한 불연속성을 처리할 수 있지만, 스트림 처리 알고리즘은 이러한 타이밍 및 순서 문제를 수용하도록 특별히 작성되어야 합니다.
 
-이벤트 시간과 처리 시간을 혼동하면 잘못된 데이터가 발생합니다. 예를 들어, 초당 요청 수를 측정하는 스트림 프로세서가 있다고 가정해 보겠습니다. 스트림 프로세서를 재배포하면 1분 동안 종료되었다가 다시 시작될 때 밀려든 이벤트를 처리하게 됩니다. 처리 시간을 기반으로 속도를 측정하면, 백로그를 처리하는 동안 요청 속도에 갑자기 비정상적인 급증이 생긴 것처럼 보일 것입니다. 실제 요청 속도는 일정했습니다(그림 12-8 참조).
+이벤트 시간과 처리 시간을 혼동하면 잘못된 데이터가 발생합니다. 예를 들어, 초당 요청 수를 측정하는 스트림 프로세서가 있다고 가정해 보겠습니다. 스트림 프로세서를 재배포하면 1분 동안 종료되었다가 다시 시작될 때 밀려든 이벤트를 처리하게 됩니다. 처리 시간을 기반으로 속도를 측정하면, 백로그를 처리하는 동안 요청 속도에 갑자기 비정상적인 급증이 생긴 것처럼 보일 것입니다. 실제 요청 속도는 일정했습니다.
 
 ![12-8. 처리 시간 기반 윈도우가 처리 속도 변동으로 인해 아티팩트를 유발함](images/ddia_1208.png)
 
@@ -9075,7 +7351,7 @@ CEP 외에도 CEP는 여러 이벤트로 구성된 패턴을 검색할 수 있�
 
 이벤트에 타임스탬프를 할당하는 것은 이벤트가 시스템의 여러 지점에서 버퍼링될 수 있는 경우 더욱 어렵습니다. 예를 들어, 모바일 앱이 사용 메트릭을 위한 이벤트를 서버에 보고하는 경우를 생각해 보십시오. 앱이 오프라인 상태에서 사용될 수 있으며, 이 경우 이벤트를 기기에 로컬로 버퍼링한 후 다음 인터넷 연결 가능 시점에 서버로 전송합니다(수 시간 또는 며칠 후일 수 있음). 스트림의 소비자는 이 이벤트를 극도로 지연된 지연 이벤트로 보게 됩니다.
 
-이 맥락에서 이벤트의 타임스탬프는 사용자 상호 작용이 발생한 시간, 즉 모바일 기기의 로컬 시계에 따른 시간이어야 합니다. 그러나 사용자가 제어하는 기기의 시계는 우연히 또는 고의로 잘못 설정될 수 있으므로 신뢰할 수 없습니다("클럭 동기화 및 정확도" 참조). 서버에 이벤트가 수신된 시간(서버 시계 기준)은 서버가 귀하의 관리 하에 있으므로 더 정확할 가능성이 높지만, 사용자 상호 작용을 설명하는 데는 덜 의미가 있습니다.
+이 맥락에서 이벤트의 타임스탬프는 사용자 상호 작용이 발생한 시간, 즉 모바일 기기의 로컬 시계에 따른 시간이어야 합니다. 그러나 사용자가 제어하는 기기의 시계는 우연히 또는 고의로 잘못 설정될 수 있으므로 신뢰할 수 없습니다. 서버에 이벤트가 수신된 시간(서버 시계 기준)은 서버가 귀하의 관리 하에 있으므로 더 정확할 가능성이 높지만, 사용자 상호 작용을 설명하는 데는 덜 의미가 있습니다.
 
 잘못된 기기 시계를 보정하기 위해 한 가지 접근 방식은 세 가지 타임스탬프를 기록하는 것입니다:
 
@@ -9127,7 +7403,7 @@ CEP 외에도 CEP는 여러 이벤트로 구성된 패턴을 검색할 수 있�
 
 ##### 스트림-테이블 조인(스트림 보강)
 
-"조인 및 그룹화"(그림 11-2 참조)에서 사용자 활동 이벤트와 사용자 프로필 데이터베이스라는 두 데이터세트를 조인하는 배치 작업을 보았습니다. 사용자 활동 이벤트를 스트림으로 생각하고, 스트림 프로세서에서 동일한 조인을 지속적으로 수행하는 것은 자연스러운 일입니다. 입력은 사용자 ID를 포함하는 활동 이벤트 스트림이고, 출력은 사용자 ID가 사용자 프로필 정보로 보강된 활동 이벤트 스트림입니다. 이 프로세스는 때때로 데이터베이스의 정보로 활동 이벤트를 보강(enriching)한다고 합니다.
+"조인 및 그룹화"에서 사용자 활동 이벤트와 사용자 프로필 데이터베이스라는 두 데이터세트를 조인하는 배치 작업을 보았습니다. 사용자 활동 이벤트를 스트림으로 생각하고, 스트림 프로세서에서 동일한 조인을 지속적으로 수행하는 것은 자연스러운 일입니다. 입력은 사용자 ID를 포함하는 활동 이벤트 스트림이고, 출력은 사용자 ID가 사용자 프로필 정보로 보강된 활동 이벤트 스트림입니다. 이 프로세스는 때때로 데이터베이스의 정보로 활동 이벤트를 보강(enriching)한다고 합니다.
 
 이 조인을 수행하려면 스트림 프로세서가 각 활동 이벤트를 하나씩 가져와 이벤트의 사용자 ID를 데이터베이스에서 조회한 다음, 활동 이벤트에 프로필 정보를 추가해야 합니다. 데이터베이스 조회는 원격 데이터베이스를 쿼리하여 구현할 수 있지만, "조인 및 그룹화"에서 논의된 바와 같이 이러한 원격 쿼리는 느릴 가능성이 높고 데이터베이스에 과부하를 초래할 위험이 있습니다.
 
@@ -9163,7 +7439,7 @@ GROUP BY follows.follower_id
 스트림의 조인은 이 쿼리에서 두 테이블의 조인과 직접적으로 대응됩니다. 타임라인은 기본 테이블이 변경될 때마다 업데이트되는 쿼리 결과의 캐시입니다.
 
 **[참고]**
-> 스트림을 테이블의 파생체로 간주하고(그림 12-7 참조), 조인을 두 테이블 u·v의 곱으로 간주하면 흥미로운 일이 발생합니다. 물질화된 조인에 대한 변경 스트림은 곱 규칙(u·v)' = u'v + uv'을 따릅니다. 즉, `posts`의 변경 사항은 현재 팔로워와 조인되고, `follows`의 변경 사항은 현재 게시물과 조인됩니다.
+> 스트림을 테이블의 파생체로 간주하고, 조인을 두 테이블 u·v의 곱으로 간주하면 흥미로운 일이 발생합니다. 물질화된 조인에 대한 변경 스트림은 곱 규칙(u·v)' = u'v + uv'을 따릅니다. 즉, `posts`의 변경 사항은 현재 팔로워와 조인되고, `follows`의 변경 사항은 현재 게시물과 조인됩니다.
 
 ##### 조인의 시간 의존성
 
@@ -9215,7 +7491,7 @@ GROUP BY follows.follower_id
 
 본래 멱등성이 없는 연산도 약간의 추가 메타데이터를 사용하여 멱등성 있게 만들 수 있는 경우가 많습니다. 예를 들어, 카프카에서 메시지를 소비할 때 모든 메시지는 지속적이고 단조적으로 증가하는 오프셋을 가집니다. 외부 데이터베이스에 값을 쓸 때, 마지막 쓰기를 트리거한 메시지의 오프셋을 값과 함께 포함하면 됩니다. 이렇게 하면 업데이트가 이미 적용되었는지 알 수 있어 동일한 업데이트를 다시 수행하지 않을 수 있습니다. 스톰(Storm)의 트리덴트(Trident) 상태 처리도 이와 유사한 아이디어를 기반으로 합니다.
 
-멱등성에 의존한다는 것은 몇 가지 가정을 수반합니다. 즉, 실패한 태스크를 재시작하면 동일한 메시지가 동일한 순서로 재생되어야 하며(로그 기반 메시지 브로커가 이를 제공함), 처리는 결정적(decisionary)이어야 하며, 다른 노드가 동일한 값을 동시에 업데이트하지 않아야 합니다. 하나의 처리 노드에서 다른 노드로 장애 조치할 때, 죽은 것으로 간주되지만 실제로는 살아있는 노드의 간섭을 방지하기 위해 펜싱(fencing)이 필요할 수 있습니다("분산 잠금 및 임대" 참조). 이러한 모든 단서에도 불구하고, 멱등 연산은 소규모 오버헤드만으로 정확히 한 번 의미론을 달성하는 효과적인 방법이 될 수 있습니다.
+멱등성에 의존한다는 것은 몇 가지 가정을 수반합니다. 즉, 실패한 태스크를 재시작하면 동일한 메시지가 동일한 순서로 재생되어야 하며(로그 기반 메시지 브로커가 이를 제공함), 처리는 결정적(decisionary)이어야 하며, 다른 노드가 동일한 값을 동시에 업데이트하지 않아야 합니다. 하나의 처리 노드에서 다른 노드로 장애 조치할 때, 죽은 것으로 간주되지만 실제로는 살아있는 노드의 간섭을 방지하기 위해 펜싱(fencing)이 필요할 수 있습니다. 이러한 모든 단서에도 불구하고, 멱등 연산은 소규모 오버헤드만으로 정확히 한 번 의미론을 달성하는 효과적인 방법이 될 수 있습니다.
 
 ##### 실패 후 상태 재구축
 
@@ -9223,7 +7499,7 @@ GROUP BY follows.follower_id
 
 한 가지 옵션은 상태를 원격 데이터 저장소에 보관하고 복제하는 것이지만, 개별 메시지마다 원격 데이터베이스를 쿼리하는 것은 느릴 수 있습니다. 대안은 상태를 스트림 프로세서 로컬에 보관하고 주기적으로 복제하는 것입니다. 그러면 스트림 프로세서가 실패 후 복구될 때 새 작업이 복제된 상태를 읽고 데이터 손실 없이 처리를 재개할 수 있습니다.
 
-예를 들어, Flink는 주기적으로 연산자 상태 스냅샷을 캡처하여 분산 파일 시스템과 같은 내구성 스토리지에 기록합니다, 그리고 Kafka Streams는 상태 변경을 로그 컴팩션이 적용된 전용 Kafka 주제로 전송하여 복제합니다(CDC와 유사함). VoltDB는 각 입력 메시지를 여러 노드에 중복 처리하여 상태를 복제합니다("직렬 실행" 참조).
+예를 들어, Flink는 주기적으로 연산자 상태 스냅샷을 캡처하여 분산 파일 시스템과 같은 내구성 스토리지에 기록합니다, 그리고 Kafka Streams는 상태 변경을 로그 컴팩션이 적용된 전용 Kafka 주제로 전송하여 복제합니다(CDC와 유사함). VoltDB는 각 입력 메시지를 여러 노드에 중복 처리하여 상태를 복제합니다.
 
 어떤 경우에는 상태를 복제할 필요조차 없을 수 있습니다. 입력 스트림에서 상태를 재구축할 수 있기 때문입니다. 예를 들어, 상태가 상당히 짧은 기간의 집계로 구성되어 있다면 해당 기간의 입력 이벤트를 단순히 재생하는 것으로도 충분히 빠를 수 있습니다. 상태가 CDC를 통해 유지되는 데이터베이스의 로컬 복제본인 경우, 데이터베이스를 로그 컴팩션된 변경 스트림에서 재구축할 수 있습니다.
 
@@ -9237,7 +7513,7 @@ GROUP BY follows.follower_id
 
 AMQP/JMS 스타일 메시지 브로커
 
-브로커가 개별 메시지를 소비자에 할당하고, 소비자는 성공적으로 처리한 메시지에 대해 개별 확인을 보냅니다. 메시지는 확인된 후 브로커에서 삭제됩니다. 이 접근 방식은 비동기 RPC("이벤트 기반 아키텍처" 참조) 형태에 적합합니다. 예를 들어, 메시지 처리 순서가 중요하지 않으며 처리된 후 이전 메시지를 다시 읽을 필요가 없는 작업 큐에서 적합합니다.
+브로커가 개별 메시지를 소비자에 할당하고, 소비자는 성공적으로 처리한 메시지에 대해 개별 확인을 보냅니다. 메시지는 확인된 후 브로커에서 삭제됩니다. 이 접근 방식은 비동기 RPC 형태에 적합합니다. 예를 들어, 메시지 처리 순서가 중요하지 않으며 처리된 후 이전 메시지를 다시 읽을 필요가 없는 작업 큐에서 적합합니다.
 
 로그 기반 메시지 브로커
 
@@ -9253,176 +7529,6 @@ AMQP/JMS 스타일 메시지 브로커
 
 마지막으로 스트림 프로세서에서 결함 내성과 정확히 한 번 의미론을 달성하는 기술에 대해 논의했습니다. 배치 처리와 마찬가지로, 실패한 태스크의 부분 출력을 버려야 합니다. 그러나 스트림 프로세서는 장기 실행이며 지속적으로 출력을 생성하므로 단순히 모든 출력을 버릴 수 없습니다. 대신, 마이크로배칭, 체크포인팅, 트랜잭션 또는 멱등성 쓰기를 기반으로 하는 더 세분화된 복구 메커니즘을 사용할 수 있습니다.
 
-#### 참조
-
-[1 ] Tyler Akidau, Robert Bradshaw, Craig Chambers, Slava Chernyak, Rafael J. Fernández-Moctezuma, Reuven Lax, Sam McVeety, Daniel Mills, Frances Perry, Eric Schmidt, and Sam Whittle.“The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing.” Proceedings of the VLDB Endowment, volume 8, issue 12, pages 1792–1803, August 2015. doi:10.14778/2824032.2824076
-
-[2 ] Harold Abelson, Gerald Jay Sussman, and Julie Sussman. Structure and Interpretation of Computer Programs, 2nd edition. MIT Press, 1996. ISBN: 9780262510875. Archived at archive.org
-
-[3 ] Patrick Th. Eugster, Pascal A. Felber, Rachid Guerraoui, and Anne-Marie Kermarrec.“The Many Faces of Publish/Subscribe.” ACM Computing Surveys, volume 35, issue 2, pages 114–131, June 2003. doi:10.1145/857076.857078
-
-[4 ] Don Carney, Uğur Çetintemel, Mitch Cherniack, Christian Convey, Sangdon Lee, Greg Seidman, Michael Stonebraker, Nesime Tatbul, and Stan Zdonik.“Monitoring Streams—A New Class of Data Management Applications.” At 28th International Conference on Very Large Data Bases (VLDB), August 2002. doi:10.1016/B978-155860869-6/50027-5
-
-[5 ] Matthew Sackman.“Pushing Back.” wellquite.org, May 2016. Archived at perma.cc/3KCZ-RUFY
-
-[6 ] Thomas Figg (tef).“How (Not) to Write a Pipeline.” cohost.org, June 2023. Archived at perma.cc/A3V8-NYCM
-
-[7 ] Vicent Martí.“Brubeck, a statsd-Compatible Metrics Aggregator.” github.blog, June 2015. Archived at perma.cc/TP3Q-DJYM
-
-[8 ] Seth Lowenberger.“MoldUDP64 Protocol Specification V 1.00.” nasdaqtrader.com, July 2009. Archived at perma.cc/7CRQ-QBD7
-
-[9 ] Ian Malpass.“Measure Anything, Measure Everything.” codeascraft.com, February 2011. Archived at archive.org
-
-[10 ] Dieter Plaetinck.“25 Graphite, Grafana and statsd Gotchas.” grafana.com, March 2016. Archived at perma.cc/3NP3-67U7
-
-[11 ] Jeff Lindsay.“Web Hooks to Revolutionize the Web.” progrium.com, May 2007. Archived at perma.cc/BF9U-XNX4
-
-[12 ] Jim N. Gray.“Queues Are Databases.” Microsoft Research Technical Report MSR-TR-95-56, December 1995. Archived at arxiv.org
-
-[13 ] Mark Hapner, Rich Burridge, Rahul Sharma, Joseph Fialli, Kate Stout, and Nigel Deakin.“JSR-343 Java Message Service (JMS) 2.0 Specification.” jms-spec.java.net, March 2013. Archived at perma.cc/E4YG-46TA
-
-[14 ] Sanjay Aiyagari, Matthew Arrott, Mark Atwell, Jason Brome, Alan Conway, Robert Godfrey, Robert Greig, Pieter Hintjens, John O’Hara, Matthias Radestock, Alexis Richardson, Martin Ritchie, Shahrokh Sadjadi, Rafael Schloming, Steven Shaw, Martin Sustirk, Carl Trieloff, Kim van der Riet, and Steve Vinoski.“AMQP: Advanced Message Queuing Protocol Specification.” Version 0-9-1, November 2008. Archived at perma.cc/6YJJ-GM9X
-
-[15 ]“Architectural Overview of Pub/Sub.” cloud.google.com, 2025. Archived at perma.cc/VWF5-ABP4
-
-[16 ] Aris Tzoumas.“Lessons from Scaling PostgreSQL Queues to 100k Events Per Second.” rudderstack.com, July 2025. Archived at perma.cc/QD8C-VA4Y
-
-[17 ] Robin Moffatt.“Kafka Connect Deep Dive—Error Handling and Dead Letter Queues.” confluent.io, March 2019. Archived at perma.cc/KQ5A-AB28
-
-[18 ] Dunith Danushka.“Message Reprocessing: How to Implement the Dead Letter Queue.” redpanda.com. Archived at perma.cc/R7UB-WEWF
-
-[19 ] Damien Gasparina, Loic Greffier, and Sebastien Viale.“KIP-1034: Dead Letter Queue in Kafka Streams.” cwiki.apache.org, April 2024. Archived at perma.cc/3VXV-QXAN
-
-[20 ] Jay Kreps, Neha Narkhede, and Jun Rao.“Kafka: A Distributed Messaging System for Log Processing.” At 6th International Workshop on Networking Meets Databases (NetDB), June 2011. Archived at perma.cc/CSW7-TCQ5
-
-[21 ] Jay Kreps.“Benchmarking Apache Kafka: 2 Million Writes Per Second (On Three Cheap Machines).” engineering.linkedin.com, April 2014. Archived at archive.org
-
-[22 ] Kartik Paramasivam.“How We’re Improving and Advancing Kafka at LinkedIn.” engineering.linkedin.com, September 2015. Archived at perma.cc/3S3V-JCYJ
-
-[23 ] Philippe Dobbelaere and Kyumars Sheykh Esmaili.“Kafka Versus RabbitMQ: A Comparative Study of Two Industry Reference Publish/Subscribe Implementations.” At DEBS, June 2017. doi:10.1145/3093742.3093908
-
-[24 ] Kate Holterhoff.“Why Message Queues Endure: A History.” redmonk.com, December 2024. Archived at perma.cc/6DX8-XK4W
-
-[25 ] Andrew Schofield.“KIP-932: Queues for Kafka.” cwiki.apache.org, May 2023. Archived at perma.cc/LBE4-BEMK
-
-[26 ] Jack Vanlightly.“The Advantages of Queues on Logs.” jack-vanlightly.com, October 2023. Archived at perma.cc/WJ7V-287K
-
-[27 ] Jay Kreps.“The Log: What Every Software Engineer Should Know About Real-Time Data’s Unifying Abstraction.” engineering.linkedin.com, December 2013. Archived at perma.cc/2JHR-FR64
-
-[28 ] Andy Hattemer.“Change Data Capture Is Having a Moment. Why?” materialize.com, September 2021. Archived at perma.cc/AL37-P53C
-
-[29 ] Prem Santosh Udaya Shankar.“Streaming MySQL Tables in Real-Time to Kafka.” engineeringblog.yelp.com, August 2016. Archived at perma.cc/5ZR3-2GVV
-
-[30 ] Andreas Andreakis, Ioannis Papapanagiotou.“DBLog: A Watermark Based Change-Data-Capture Framework.” Archived at arXiv:2010.12597, October 2020.
-
-[31 ] Jiri Pechanec.“Percolator.” debezium.io, October 2021. Archived at perma.cc/EQ8E-W6KQ
-
-[32 ] Debezium maintainers.“Debezium Connector for Cassandra.” debezium.io. Archived at perma.cc/WR6K-EKMD
-
-[33 ] Neha Narkhede.“Announcing Kafka Connect: Building Large-Scale Low-Latency Data Pipelines.” confluent.io, February 2016. Archived at perma.cc/8WXJ-L6GF
-
-[34 ] Chris Riccomini.“Kafka Change Data Capture Breaks Database Encapsulation.” cnr.sh, November 2018. Archived at perma.cc/P572-9MKF
-
-[35 ] Gunnar Morling.“‘Change Data Capture Breaks Encapsulation’. Does It, Though?” decodable.co, November 2023. Archived at perma.cc/YX2P-WNWR
-
-[36 ] Gunnar Morling.“Revisiting the Outbox Pattern.” decodable.co, October 2024. Archived at perma.cc/M5ZR-RPS9
-
-[37 ] Ashish Gupta and Inderpal Singh Mumick.“Maintenance of Materialized Views: Problems, Techniques, and Applications.” IEEE Data Engineering Bulletin, volume 18, issue 2, pages 3–18, June 1995. Archived at archive.org
-
-[38 ] Mihai Budiu, Tej Chajed, Frank McSherry, Leonid Ryzhyk, and Val Tannen.“DBSP: Incremental Computation on Streams and Its Applications to Databases.” SIGMOD Record, volume 53, issue 1, pages 87–95, March 2024. doi:10.1145/3665252.3665271
-
-[39 ] Jim Gray and Andreas Reuter. Transaction Processing: Concepts and Techniques. Morgan Kaufmann, 1992. ISBN: 9781558601901
-
-[40 ] Martin Kleppmann.“Accounting for Computer Scientists.” martin.kleppmann.com, March 2011. Archived at perma.cc/9EGX-P38N
-
-[41 ] Pat Helland.“Immutability Changes Everything.” At CIDR, January 2015. Archived at perma.cc/33WX-3669
-
-[42 ] Martin Kleppmann. Making Sense of Stream Processing. Report, O’Reilly Media, May 2016. Archived at perma.cc/RAY4-JDVX
-
-[43 ] Kartik Paramasivam.“Stream Processing Hard Problems—Part 1: Killing Lambda.” engineering.linkedin.com, June 2016. Archived at archive.org
-
-[44 ] Stéphane Derosiaux.“CQRS: What? Why? How?” sderosiaux.medium.com, September 2019. Archived at perma.cc/FZ3U-HVJ4
-
-[45 ] Baron Schwartz.“Immutability, MVCC, and Garbage Collection.” xaprb.com, December 2013. Archived at archive.org
-
-[46 ] Daniel Eloff, Slava Akhmechet, Jay Kreps, et al.“Re: Turning the Database Inside-out with Apache Samza.” Hacker News discussion, news.ycombinator.com, March 2015. Archived at perma.cc/ML9E-JC83
-
-[47 ] Cognitect, Inc.“Datomic Documentation: Excision.” docs.datomic.com. Archived at perma.cc/J5QQ-SH32
-
-[48 ]“Fossil Documentation: Deleting Content from Fossil.” fossil-scm.org, 2025. Archived at perma.cc/DS23-GTNG
-
-[49 ] Jay Kreps.“The irony of distributed systems is that data loss is really easy but deleting data is surprisingly hard.” x.com, March 2015. Archived at perma.cc/7RRZ-V7B7
-
-[50 ] Brent Robinson.“Crypto Shredding: How It Can Solve Modern Data Retention Challenges.” medium.com, January 2019. Archived at perma.cc/4LFK-S6XE
-
-[51 ] Matthew D. Green and Ian Miers.“Forward Secure Asynchronous Messaging from Puncturable Encryption.” At IEEE Symposium on Security and Privacy, May 2015. doi:10.1109/SP.2015.26
-
-[52 ] David C. Luckham.“What’s the Difference Between ESP and CEP?” complexevents.com, June 2019. Archived at perma.cc/E7PZ-FDEF
-
-[53 ] Arvind Arasu, Shivnath Babu, and Jennifer Widom.“The CQL Continuous Query Language: Semantic Foundations and Query Execution.” The VLDB Journal, volume 15, issue 2, pages 121–142, June 2006. doi:10.1007/s00778-004-0147-z
-
-[54 ] Julian Hyde.“Data in Flight: How Streaming SQL Technology Can Help Solve the Web 2.0 Data Crunch.” ACM Queue, volume 7, issue 11, December 2009. doi:10.1145/1661785.1667562
-
-[55 ] Philippe Flajolet, Éric Fusy, Olivier Gandouet, and Frédéric Meunier.“HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.” At AofA, June 2007. doi:10.46298/dmtcs.3545
-
-[56 ] Jay Kreps.“Questioning the Lambda Architecture.” oreilly.com, July 2014. Archived at perma.cc/2WY5-HC8Y
-
-[57 ] Ian Reppel.“An Overview of Apache Streaming Technologies.” ianreppel.org, March 2016. Archived at perma.cc/BB3E-QJLW
-
-[58 ] Jay Kreps.“Why Local State Is a Fundamental Primitive in Stream Processing.” oreilly.com, July 2014. Archived at perma.cc/P8HU-R5LA
-
-[59 ] RisingWave Labs.“Deep Dive into the RisingWave Stream Processing Engine—Part 2: Computational Model.” risingwave.com, November 2023. Archived at perma.cc/LM74-XDEL
-
-[60 ] Frank McSherry, Derek G. Murray, Rebecca Isaacs, and Michael Isard.“Differential Dataflow.” At 6th Biennial Conference on Innovative Data Systems Research (CIDR), January 2013. Archived at perma.cc/T83W-ZBR2
-
-[61 ] Andy Hattemer.“Incremental Computation in the Database.” materialize.com, March 2020. Archived at perma.cc/AL94-YVRN
-
-[62 ] Shay Banon.“Percolator.” elastic.co, February 2011. Archived at perma.cc/LS5R-4FQX
-
-[63 ] Alan Woodward and Martin Kleppmann.“Real-Time Full-Text Search with Luwak and Samza.” martin.kleppmann.com, April 2015. Archived at perma.cc/2U92-Q7R4
-
-[64 ] Tyler Akidau.“The World Beyond Batch: Streaming 102.” oreilly.com, January 2016. Archived at perma.cc/4XF9-8M2K
-
-[65 ] Stephan Ewen.“Streaming Analytics with Apache Flink.” At Kafka Summit, April 2016. Archived at perma.cc/QBQ4-F9MR
-
-[66 ] Tyler Akidau, Alex Balikov, Kaya Bekiroğlu, Slava Chernyak, Josh Haberman, Reuven Lax, Sam McVeety, Daniel Mills, Paul Nordstrom, and Sam Whittle.“MillWheel: Fault-Tolerant Stream Processing at Internet Scale.” Proceedings of the VLDB Endowment, volume 6, issue 11, pages 1033–1044, August 2013. doi:10.14778/2536222.2536229
-
-[67 ] Alex Dean.“Improving Snowplow’s Understanding of Time.” snowplow.io, September 2015. Archived at perma.cc/6CT9-Z3Q2
-
-[68 ]“Azure Stream Analytics: Windowing Functions.” Microsoft Azure Reference, learn.microsoft.com, July 2025. Archived at archive.org
-
-[69 ] Rajagopal Ananthanarayanan, Venkatesh Basker, Sumit Das, Ashish Gupta, Haifeng Jiang, Tianhao Qiu, Alexey Reznichenko, Deomid Ryabkov, Manpreet Singh, and Shivakumar Venkataraman.“Photon: Fault-Tolerant and Scalable Joining of Continuous Data Streams.” At SIGMOD, June 2013. doi:10.1145/2463676.2465272
-
-[70 ] Ben Kirwin.“Doing the Impossible: Exactly-Once Messaging Patterns in Kafka.” ben.kirw.in, November 2014. Archived at perma.cc/A5QL-QRX7
-
-[71 ] Pat Helland.“Data on the Outside Versus Data on the Inside.” At CIDR, January 2005. Archived at perma.cc/K9AH-LQPS
-
-[72 ] Ralph Kimball and Margy Ross. The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling, 3rd edition. John Wiley & Sons, 2013. ISBN: 9781118530801
-
-[73 ] Viktor Klang.“I’m coining the phrase ‘effectively-once’ for message processing with at-least-once + idempotent operations.” x.com, October 2016. Archived at perma.cc/7DT9-TDG2
-
-[74 ] Matei Zaharia, Tathagata Das, Haoyuan Li, Scott Shenker, and Ion Stoica.“Discretized Streams: An Efficient and Fault-Tolerant Model for Stream Processing on Large Clusters.” At HotCloud, June 2012.
-
-[75 ] Kostas Tzoumas, Stephan Ewen, and Robert Metzger.“High-Throughput, Low-Latency, and Exactly-Once Stream Processing with Apache Flink.” ververica.com, August 2015. Archived at archive.org
-
-[76 ] Paris Carbone, Gyula Fóra, Stephan Ewen, Seif Haridi, and Kostas Tzoumas.“Lightweight Asynchronous Snapshots for Distributed Dataflows.” arXiv:1506.08603, June 2015.
-
-[77 ] Ryan Betts and John Hugg. Fast Data: Smart and at Scale. Report, O’Reilly Media, October 2015. Archived at perma.cc/VQ6S-XQQY
-
-[78 ] Neha Narkhede and Guozhang Wang.“Exactly-Once Semantics Are Possible: Here’s How Kafka Does It.” confluent.io, June 2019. Archived at perma.cc/Q2AU-Q2ED
-
-[79 ] Jason Gustafson, Flavio Junqueira, Apurva Mehta, Sriram Subramanian, and Guozhang Wang.“KIP-98—Exactly Once Delivery and Transactional Messaging.” cwiki.apache.org, November 2016. Archived at perma.cc/95PT-RCTG
-
-[80 ] Pat Helland.“Idempotence Is Not a Medical Condition.” Communications of the ACM, volume 55, issue 5, pages 56–65, May 2012. doi:10.1145/2160718.2160734
-
-[81 ] Jay Kreps.“Re: Trying to Achieve Deterministic Behavior on Recovery/Rewind.” Email to samza-dev mailing list, September 2014. Archived at perma.cc/7DPD-GJNL
-
-[82 ] E. N. (Mootaz) Elnozahy, Lorenzo Alvisi, Yi-Min Wang, and David B. Johnson.“A Survey of Rollback-Recovery Protocols in Message-Passing Systems.” ACM Computing Surveys, volume 34, issue 3, pages 375–408, September 2002. doi:10.1145/568522.568525
-
-[83 ] Adam Warski.“Kafka Streams—How Does It Fit the Stream Processing Landscape?” softwaremill.com, June 2016. Archived at perma.cc/WQ5Q-H2J2
-
-[84 ] Stephan Ewen, Fabian Hueske, and Xiaowei Jiang.“Batch as a Special Case of Streaming and Alibaba’s Contribution of Blink.” flink.apache.org, February 2019. Archived at perma.cc/A529-SKA9
-
 ### 스트림 처리
 
 지금까지 이 장에서는 스트림이 어디서 오는지(사용자 활동 이벤트, 센서, 데이터베이스에 대한 쓰기)와 스트림이 어떻게 전송되는지(직접 메시징, 메시지 브로커를 통한, 이벤트 로그를 통한)에 대해 이야기했습니다.
@@ -9437,7 +7543,7 @@ AMQP/JMS 스타일 메시지 브로커
 
 스트림 프로세서의 샤딩 및 병렬화 패턴은 11장에서 본 MapReduce 및 데이터플로우 엔진의 패턴과 매우 유사하므로, 그 주제는 반복하지 않겠습니다. 변환 및 필터링과 같은 기본 매핑 연산도 동일하게 작동합니다.
 
-배치 작업과의 중요한 차이점은 스트림이 끝나지 않는다는 것입니다. 이러한 차이점은 많은 의미를 가지고 있습니다. 이 장의 시작 부분에서 논의한 바와 같이, 정렬은 무한 데이터세트에서는 의미가 없으므로 정렬-병합 조인("조인 및 그룹화" 참조)을 사용할 수 없습니다. 결함 내성 메커니즘도 변경되어야 합니다. 몇 분 동안 실행된 배치 작업의 경우 실패한 태스크를 처음부터 다시 시작할 수 있지만, 수년 동안 실행된 스트림 작업의 경우 크래시 후 처음부터 다시 시작하는 것은 실행 가능한 옵션이 아닐 수 있습니다.
+배치 작업과의 중요한 차이점은 스트림이 끝나지 않는다는 것입니다. 이러한 차이점은 많은 의미를 가지고 있습니다. 이 장의 시작 부분에서 논의한 바와 같이, 정렬은 무한 데이터세트에서는 의미가 없으므로 정렬-병합 조인을 사용할 수 없습니다. 결함 내성 메커니즘도 변경되어야 합니다. 몇 분 동안 실행된 배치 작업의 경우 실패한 태스크를 처음부터 다시 시작할 수 있지만, 수년 동안 실행된 스트림 작업의 경우 크래시 후 처음부터 다시 시작하는 것은 실행 가능한 옵션이 아닐 수 있습니다.
 
 #### 스트림 처리의 사용 사례
 
@@ -9470,7 +7576,7 @@ CEP 구현에는 Esper, Apama 및 TIBCO StreamBase가 포함됩니다. 분산 �
 
 이러한 통계는 일반적으로 고정된 시간 간격으로 계산됩니다. 예를 들어, 지난 5분 동안 서비스의 초당 쿼리 수 평균과 해당 기간 동안의 99번째 백분위수 응답 시간을 알고 싶을 수 있습니다. 몇 분 동안 평균을 내면 초 단위의 무관한 변동은 완화되면서도 트래픽 패턴의 변화를 적시에 파악할 수 있습니다. 집계에 사용하는 시간 간격을 창(window)이라고 하며, "시간 추론"에서 창에 대해 더 자세히 살펴볼 것입니다.
 
-스트림 분석 시스템은 때때로 확률적 알고리즘을 사용합니다. 예를 들어, 집합 구성원에 대한 블룸 필터("블룸 필터"에서 확인됨), 기수성 추정에 대한 HyperLogLog, 그리고 백분위수 추정에 대한 다양한 확률적 알고리즘("백분위수 계산" 참조) 등이 있습니다. 확률적 알고리즘은 근사 결과를 생성하지만 스트림 프로세서에서 정확한 알고리즘보다 훨씬 적은 메모리를 요구한다는 장점이 있습니다. 스트림 처리 시스템이 항상 손실되고 부정확하다는 믿음은 잘못된 것입니다. 스트림 처리에는 본질적으로 근사한 것은 없으며, 확률적 알고리즘을 사용하는 것은 단순히 최적화일 뿐입니다.
+스트림 분석 시스템은 때때로 확률적 알고리즘을 사용합니다. 예를 들어, 집합 구성원에 대한 블룸 필터("블룸 필터"에서 확인됨), 기수성 추정에 대한 HyperLogLog, 그리고 백분위수 추정에 대한 다양한 확률적 알고리즘 등이 있습니다. 확률적 알고리즘은 근사 결과를 생성하지만 스트림 프로세서에서 정확한 알고리즘보다 훨씬 적은 메모리를 요구한다는 장점이 있습니다. 스트림 처리 시스템이 항상 손실되고 부정확하다는 믿음은 잘못된 것입니다. 스트림 처리에는 본질적으로 근사한 것은 없으며, 확률적 알고리즘을 사용하는 것은 단순히 최적화일 뿐입니다.
 
 Apache Storm, Spark Streaming, Flink, Samza, Apache Beam 및 Kafka Streams와 같은 많은 오픈 소스 분산 스트림 처리 프레임워크는 분석을 염두에 두고 설계되었습니다. 호스팅 서비스로는 Google Cloud Dataflow 및 Azure Stream Analytics가 있습니다.
 
@@ -9538,7 +7644,7 @@ CEP 외에도 CEP는 여러 이벤트로 구성된 패턴을 검색할 수 있�
 
 비유를 들어 설명하자면, 스타워즈 영화를 생각해 보십시오. 에피소드 IV는 1977년에, 에피소드 V는 1980년에, 에피소드 VI는 1983년에 공개된 후, 에피소드 I, II, III이 각각 1999년, 2002년, 2005년에, 그리고 에피소드 VII, VIII, IX가 2015년, 2017년, 2019년에 공개되었습니다. 영화가 공개된 순서대로 보았다면, 처리 순서가 내러티브 순서와 일치하지 않습니다. (에피소드 번호는 이벤트 타임스탬프와 같고, 영화를 본 날짜는 처리 시간과 같습니다.) 인간은 이러한 불연속성을 처리할 수 있지만, 스트림 처리 알고리즘은 이러한 타이밍 및 순서 문제를 수용하도록 특별히 작성되어야 합니다.
 
-이벤트 시간과 처리 시간을 혼동하면 잘못된 데이터가 발생합니다. 예를 들어, 초당 요청 수를 측정하는 스트림 프로세서가 있다고 가정해 보겠습니다. 스트림 프로세서를 재배포하면 1분 동안 종료되었다가 다시 시작될 때 밀려든 이벤트를 처리하게 됩니다. 처리 시간을 기반으로 속도를 측정하면, 백로그를 처리하는 동안 요청 속도에 갑자기 비정상적인 급증이 생긴 것처럼 보일 것입니다. 실제 요청 속도는 일정했습니다(그림 12-8 참조).
+이벤트 시간과 처리 시간을 혼동하면 잘못된 데이터가 발생합니다. 예를 들어, 초당 요청 수를 측정하는 스트림 프로세서가 있다고 가정해 보겠습니다. 스트림 프로세서를 재배포하면 1분 동안 종료되었다가 다시 시작될 때 밀려든 이벤트를 처리하게 됩니다. 처리 시간을 기반으로 속도를 측정하면, 백로그를 처리하는 동안 요청 속도에 갑자기 비정상적인 급증이 생긴 것처럼 보일 것입니다. 실제 요청 속도는 일정했습니다.
 
 ![12-8. 처리 시간 기반 윈도우가 처리 속도 변동으로 인해 아티팩트를 유발함](images/ddia_1208.png)
 
@@ -9559,7 +7665,7 @@ CEP 외에도 CEP는 여러 이벤트로 구성된 패턴을 검색할 수 있�
 
 이벤트에 타임스탬프를 할당하는 것은 이벤트가 시스템의 여러 지점에서 버퍼링될 수 있는 경우 더욱 어렵습니다. 예를 들어, 모바일 앱이 사용 메트릭을 위한 이벤트를 서버에 보고하는 경우를 생각해 보십시오. 앱이 오프라인 상태에서 사용될 수 있으며, 이 경우 이벤트를 기기에 로컬로 버퍼링한 후 다음 인터넷 연결 가능 시점에 서버로 전송합니다(수 시간 또는 며칠 후일 수 있음). 스트림의 소비자는 이 이벤트를 극도로 지연된 지연 이벤트로 보게 됩니다.
 
-이 맥락에서 이벤트의 타임스탬프는 사용자 상호 작용이 발생한 시간, 즉 모바일 기기의 로컬 시계에 따른 시간이어야 합니다. 그러나 사용자가 제어하는 기기의 시계는 우연히 또는 고의로 잘못 설정될 수 있으므로 신뢰할 수 없습니다("클럭 동기화 및 정확도" 참조). 서버에 이벤트가 수신된 시간(서버 시계 기준)은 서버가 귀하의 관리 하에 있으므로 더 정확할 가능성이 높지만, 사용자 상호 작용을 설명하는 데는 덜 의미가 있습니다.
+이 맥락에서 이벤트의 타임스탬프는 사용자 상호 작용이 발생한 시간, 즉 모바일 기기의 로컬 시계에 따른 시간이어야 합니다. 그러나 사용자가 제어하는 기기의 시계는 우연히 또는 고의로 잘못 설정될 수 있으므로 신뢰할 수 없습니다. 서버에 이벤트가 수신된 시간(서버 시계 기준)은 서버가 귀하의 관리 하에 있으므로 더 정확할 가능성이 높지만, 사용자 상호 작용을 설명하는 데는 덜 의미가 있습니다.
 
 잘못된 기기 시계를 보정하기 위해 한 가지 접근 방식은 세 가지 타임스탬프를 기록하는 것입니다:
 
@@ -9611,7 +7717,7 @@ CEP 외에도 CEP는 여러 이벤트로 구성된 패턴을 검색할 수 있�
 
 ##### 스트림-테이블 조인(스트림 보강)
 
-"조인 및 그룹화"(그림 11-2 참조)에서 사용자 활동 이벤트와 사용자 프로필 데이터베이스라는 두 데이터세트를 조인하는 배치 작업을 보았습니다. 사용자 활동 이벤트를 스트림으로 생각하고, 스트림 프로세서에서 동일한 조인을 지속적으로 수행하는 것은 자연스러운 일입니다. 입력은 사용자 ID를 포함하는 활동 이벤트 스트림이고, 출력은 사용자 ID가 사용자 프로필 정보로 보강된 활동 이벤트 스트림입니다. 이 프로세스는 때때로 데이터베이스의 정보로 활동 이벤트를 보강(enriching)한다고 합니다.
+"조인 및 그룹화"에서 사용자 활동 이벤트와 사용자 프로필 데이터베이스라는 두 데이터세트를 조인하는 배치 작업을 보았습니다. 사용자 활동 이벤트를 스트림으로 생각하고, 스트림 프로세서에서 동일한 조인을 지속적으로 수행하는 것은 자연스러운 일입니다. 입력은 사용자 ID를 포함하는 활동 이벤트 스트림이고, 출력은 사용자 ID가 사용자 프로필 정보로 보강된 활동 이벤트 스트림입니다. 이 프로세스는 때때로 데이터베이스의 정보로 활동 이벤트를 보강(enriching)한다고 합니다.
 
 이 조인을 수행하려면 스트림 프로세서가 각 활동 이벤트를 하나씩 가져와 이벤트의 사용자 ID를 데이터베이스에서 조회한 다음, 활동 이벤트에 프로필 정보를 추가해야 합니다. 데이터베이스 조회는 원격 데이터베이스를 쿼리하여 구현할 수 있지만, "조인 및 그룹화"에서 논의된 바와 같이 이러한 원격 쿼리는 느릴 가능성이 높고 데이터베이스에 과부하를 초래할 위험이 있습니다.
 
@@ -9647,7 +7753,7 @@ GROUP BY follows.follower_id
 스트림의 조인은 이 쿼리에서 두 테이블의 조인과 직접적으로 대응됩니다. 타임라인은 기본 테이블이 변경될 때마다 업데이트되는 쿼리 결과의 캐시입니다.
 
 **[참고]**
-> 스트림을 테이블의 파생체로 간주하고(그림 12-7 참조), 조인을 두 테이블 u·v의 곱으로 간주하면 흥미로운 일이 발생합니다. 물질화된 조인에 대한 변경 스트림은 곱 규칙(u·v)' = u'v + uv'을 따릅니다. 즉, `posts`의 변경 사항은 현재 팔로워와 조인되고, `follows`의 변경 사항은 현재 게시물과 조인됩니다.
+> 스트림을 테이블의 파생체로 간주하고, 조인을 두 테이블 u·v의 곱으로 간주하면 흥미로운 일이 발생합니다. 물질화된 조인에 대한 변경 스트림은 곱 규칙(u·v)' = u'v + uv'을 따릅니다. 즉, `posts`의 변경 사항은 현재 팔로워와 조인되고, `follows`의 변경 사항은 현재 게시물과 조인됩니다.
 
 ##### 조인의 시간 의존성
 
@@ -9699,7 +7805,7 @@ GROUP BY follows.follower_id
 
 본래 멱등성이 없는 연산도 약간의 추가 메타데이터를 사용하여 멱등성 있게 만들 수 있는 경우가 많습니다. 예를 들어, 카프카에서 메시지를 소비할 때 모든 메시지는 지속적이고 단조적으로 증가하는 오프셋을 가집니다. 외부 데이터베이스에 값을 쓸 때, 마지막 쓰기를 트리거한 메시지의 오프셋을 값과 함께 포함하면 됩니다. 이렇게 하면 업데이트가 이미 적용되었는지 알 수 있어 동일한 업데이트를 다시 수행하지 않을 수 있습니다. 스톰(Storm)의 트리덴트(Trident) 상태 처리도 이와 유사한 아이디어를 기반으로 합니다.
 
-멱등성에 의존한다는 것은 몇 가지 가정을 수반합니다. 즉, 실패한 태스크를 재시작하면 동일한 메시지가 동일한 순서로 재생되어야 하며(로그 기반 메시지 브로커가 이를 제공함), 처리는 결정적(decisionary)이어야 하며, 다른 노드가 동일한 값을 동시에 업데이트하지 않아야 합니다. 하나의 처리 노드에서 다른 노드로 장애 조치할 때, 죽은 것으로 간주되지만 실제로는 살아있는 노드의 간섭을 방지하기 위해 펜싱(fencing)이 필요할 수 있습니다("분산 잠금 및 임대" 참조). 이러한 모든 단서에도 불구하고, 멱등 연산은 소규모 오버헤드만으로 정확히 한 번 의미론을 달성하는 효과적인 방법이 될 수 있습니다.
+멱등성에 의존한다는 것은 몇 가지 가정을 수반합니다. 즉, 실패한 태스크를 재시작하면 동일한 메시지가 동일한 순서로 재생되어야 하며(로그 기반 메시지 브로커가 이를 제공함), 처리는 결정적(decisionary)이어야 하며, 다른 노드가 동일한 값을 동시에 업데이트하지 않아야 합니다. 하나의 처리 노드에서 다른 노드로 장애 조치할 때, 죽은 것으로 간주되지만 실제로는 살아있는 노드의 간섭을 방지하기 위해 펜싱(fencing)이 필요할 수 있습니다. 이러한 모든 단서에도 불구하고, 멱등 연산은 소규모 오버헤드만으로 정확히 한 번 의미론을 달성하는 효과적인 방법이 될 수 있습니다.
 
 ##### 실패 후 상태 재구축
 
@@ -9707,7 +7813,7 @@ GROUP BY follows.follower_id
 
 한 가지 옵션은 상태를 원격 데이터 저장소에 보관하고 복제하는 것이지만, 개별 메시지마다 원격 데이터베이스를 쿼리하는 것은 느릴 수 있습니다. 대안은 상태를 스트림 프로세서 로컬에 보관하고 주기적으로 복제하는 것입니다. 그러면 스트림 프로세서가 실패 후 복구될 때 새 작업이 복제된 상태를 읽고 데이터 손실 없이 처리를 재개할 수 있습니다.
 
-예를 들어, Flink는 주기적으로 연산자 상태 스냅샷을 캡처하여 분산 파일 시스템과 같은 내구성 스토리지에 기록합니다, 그리고 Kafka Streams는 상태 변경을 로그 컴팩션이 적용된 전용 Kafka 주제로 전송하여 복제합니다(CDC와 유사함). VoltDB는 각 입력 메시지를 여러 노드에 중복 처리하여 상태를 복제합니다("직렬 실행" 참조).
+예를 들어, Flink는 주기적으로 연산자 상태 스냅샷을 캡처하여 분산 파일 시스템과 같은 내구성 스토리지에 기록합니다, 그리고 Kafka Streams는 상태 변경을 로그 컴팩션이 적용된 전용 Kafka 주제로 전송하여 복제합니다(CDC와 유사함). VoltDB는 각 입력 메시지를 여러 노드에 중복 처리하여 상태를 복제합니다.
 
 어떤 경우에는 상태를 복제할 필요조차 없을 수 있습니다. 입력 스트림에서 상태를 재구축할 수 있기 때문입니다. 예를 들어, 상태가 상당히 짧은 기간의 집계로 구성되어 있다면 해당 기간의 입력 이벤트를 단순히 재생하는 것으로도 충분히 빠를 수 있습니다. 상태가 CDC를 통해 유지되는 데이터베이스의 로컬 복제본인 경우, 데이터베이스를 로그 컴팩션된 변경 스트림에서 재구축할 수 있습니다.
 
@@ -9721,7 +7827,7 @@ GROUP BY follows.follower_id
 
 AMQP/JMS 스타일 메시지 브로커
 
-브로커가 개별 메시지를 소비자에 할당하고, 소비자는 성공적으로 처리한 메시지에 대해 개별 확인을 보냅니다. 메시지는 확인된 후 브로커에서 삭제됩니다. 이 접근 방식은 비동기 RPC("이벤트 기반 아키텍처" 참조) 형태에 적합합니다. 예를 들어, 메시지 처리 순서가 중요하지 않으며 처리된 후 이전 메시지를 다시 읽을 필요가 없는 작업 큐에서 적합합니다.
+브로커가 개별 메시지를 소비자에 할당하고, 소비자는 성공적으로 처리한 메시지에 대해 개별 확인을 보냅니다. 메시지는 확인된 후 브로커에서 삭제됩니다. 이 접근 방식은 비동기 RPC 형태에 적합합니다. 예를 들어, 메시지 처리 순서가 중요하지 않으며 처리된 후 이전 메시지를 다시 읽을 필요가 없는 작업 큐에서 적합합니다.
 
 로그 기반 메시지 브로커
 
@@ -9736,176 +7842,6 @@ AMQP/JMS 스타일 메시지 브로커
 상태를 스트림으로 유지하고 메시지를 재생할 수 있는 기능은 스트림 조인과 다양한 스트림 처리 프레임워크의 결함 내성을 가능하게 하는 기술의 기초입니다. 우리는 복잡한 이벤트 패턴 검색(복잡 이벤트 처리), 창 기반 집계 계산(스트림 분석), 파생 데이터 시스템을 최신 상태로 유지(물질화된 뷰) 등 스트림 처리의 여러 목적을 논의했습니다.
 
 마지막으로 스트림 프로세서에서 결함 내성과 정확히 한 번 의미론을 달성하는 기술에 대해 논의했습니다. 배치 처리와 마찬가지로, 실패한 태스크의 부분 출력을 버려야 합니다. 그러나 스트림 프로세서는 장기 실행이며 지속적으로 출력을 생성하므로 단순히 모든 출력을 버릴 수 없습니다. 대신, 마이크로배칭, 체크포인팅, 트랜잭션 또는 멱등성 쓰기를 기반으로 하는 더 세분화된 복구 메커니즘을 사용할 수 있습니다.
-
-#### 참조
-
-[1 ] Tyler Akidau, Robert Bradshaw, Craig Chambers, Slava Chernyak, Rafael J. Fernández-Moctezuma, Reuven Lax, Sam McVeety, Daniel Mills, Frances Perry, Eric Schmidt, and Sam Whittle.“The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing.” Proceedings of the VLDB Endowment, volume 8, issue 12, pages 1792–1803, August 2015. doi:10.14778/2824032.2824076
-
-[2 ] Harold Abelson, Gerald Jay Sussman, and Julie Sussman. Structure and Interpretation of Computer Programs, 2nd edition. MIT Press, 1996. ISBN: 9780262510875. Archived at archive.org
-
-[3 ] Patrick Th. Eugster, Pascal A. Felber, Rachid Guerraoui, and Anne-Marie Kermarrec.“The Many Faces of Publish/Subscribe.” ACM Computing Surveys, volume 35, issue 2, pages 114–131, June 2003. doi:10.1145/857076.857078
-
-[4 ] Don Carney, Uğur Çetintemel, Mitch Cherniack, Christian Convey, Sangdon Lee, Greg Seidman, Michael Stonebraker, Nesime Tatbul, and Stan Zdonik.“Monitoring Streams—A New Class of Data Management Applications.” At 28th International Conference on Very Large Data Bases (VLDB), August 2002. doi:10.1016/B978-155860869-6/50027-5
-
-[5 ] Matthew Sackman.“Pushing Back.” wellquite.org, May 2016. Archived at perma.cc/3KCZ-RUFY
-
-[6 ] Thomas Figg (tef).“How (Not) to Write a Pipeline.” cohost.org, June 2023. Archived at perma.cc/A3V8-NYCM
-
-[7 ] Vicent Martí.“Brubeck, a statsd-Compatible Metrics Aggregator.” github.blog, June 2015. Archived at perma.cc/TP3Q-DJYM
-
-[8 ] Seth Lowenberger.“MoldUDP64 Protocol Specification V 1.00.” nasdaqtrader.com, July 2009. Archived at perma.cc/7CRQ-QBD7
-
-[9 ] Ian Malpass.“Measure Anything, Measure Everything.” codeascraft.com, February 2011. Archived at archive.org
-
-[10 ] Dieter Plaetinck.“25 Graphite, Grafana and statsd Gotchas.” grafana.com, March 2016. Archived at perma.cc/3NP3-67U7
-
-[11 ] Jeff Lindsay.“Web Hooks to Revolutionize the Web.” progrium.com, May 2007. Archived at perma.cc/BF9U-XNX4
-
-[12 ] Jim N. Gray.“Queues Are Databases.” Microsoft Research Technical Report MSR-TR-95-56, December 1995. Archived at arxiv.org
-
-[13 ] Mark Hapner, Rich Burridge, Rahul Sharma, Joseph Fialli, Kate Stout, and Nigel Deakin.“JSR-343 Java Message Service (JMS) 2.0 Specification.” jms-spec.java.net, March 2013. Archived at perma.cc/E4YG-46TA
-
-[14 ] Sanjay Aiyagari, Matthew Arrott, Mark Atwell, Jason Brome, Alan Conway, Robert Godfrey, Robert Greig, Pieter Hintjens, John O’Hara, Matthias Radestock, Alexis Richardson, Martin Ritchie, Shahrokh Sadjadi, Rafael Schloming, Steven Shaw, Martin Sustirk, Carl Trieloff, Kim van der Riet, and Steve Vinoski.“AMQP: Advanced Message Queuing Protocol Specification.” Version 0-9-1, November 2008. Archived at perma.cc/6YJJ-GM9X
-
-[15 ]“Architectural Overview of Pub/Sub.” cloud.google.com, 2025. Archived at perma.cc/VWF5-ABP4
-
-[16 ] Aris Tzoumas.“Lessons from Scaling PostgreSQL Queues to 100k Events Per Second.” rudderstack.com, July 2025. Archived at perma.cc/QD8C-VA4Y
-
-[17 ] Robin Moffatt.“Kafka Connect Deep Dive—Error Handling and Dead Letter Queues.” confluent.io, March 2019. Archived at perma.cc/KQ5A-AB28
-
-[18 ] Dunith Danushka.“Message Reprocessing: How to Implement the Dead Letter Queue.” redpanda.com. Archived at perma.cc/R7UB-WEWF
-
-[19 ] Damien Gasparina, Loic Greffier, and Sebastien Viale.“KIP-1034: Dead Letter Queue in Kafka Streams.” cwiki.apache.org, April 2024. Archived at perma.cc/3VXV-QXAN
-
-[20 ] Jay Kreps, Neha Narkhede, and Jun Rao.“Kafka: A Distributed Messaging System for Log Processing.” At 6th International Workshop on Networking Meets Databases (NetDB), June 2011. Archived at perma.cc/CSW7-TCQ5
-
-[21 ] Jay Kreps.“Benchmarking Apache Kafka: 2 Million Writes Per Second (On Three Cheap Machines).” engineering.linkedin.com, April 2014. Archived at archive.org
-
-[22 ] Kartik Paramasivam.“How We’re Improving and Advancing Kafka at LinkedIn.” engineering.linkedin.com, September 2015. Archived at perma.cc/3S3V-JCYJ
-
-[23 ] Philippe Dobbelaere and Kyumars Sheykh Esmaili.“Kafka Versus RabbitMQ: A Comparative Study of Two Industry Reference Publish/Subscribe Implementations.” At DEBS, June 2017. doi:10.1145/3093742.3093908
-
-[24 ] Kate Holterhoff.“Why Message Queues Endure: A History.” redmonk.com, December 2024. Archived at perma.cc/6DX8-XK4W
-
-[25 ] Andrew Schofield.“KIP-932: Queues for Kafka.” cwiki.apache.org, May 2023. Archived at perma.cc/LBE4-BEMK
-
-[26 ] Jack Vanlightly.“The Advantages of Queues on Logs.” jack-vanlightly.com, October 2023. Archived at perma.cc/WJ7V-287K
-
-[27 ] Jay Kreps.“The Log: What Every Software Engineer Should Know About Real-Time Data’s Unifying Abstraction.” engineering.linkedin.com, December 2013. Archived at perma.cc/2JHR-FR64
-
-[28 ] Andy Hattemer.“Change Data Capture Is Having a Moment. Why?” materialize.com, September 2021. Archived at perma.cc/AL37-P53C
-
-[29 ] Prem Santosh Udaya Shankar.“Streaming MySQL Tables in Real-Time to Kafka.” engineeringblog.yelp.com, August 2016. Archived at perma.cc/5ZR3-2GVV
-
-[30 ] Andreas Andreakis, Ioannis Papapanagiotou.“DBLog: A Watermark Based Change-Data-Capture Framework.” Archived at arXiv:2010.12597, October 2020.
-
-[31 ] Jiri Pechanec.“Percolator.” debezium.io, October 2021. Archived at perma.cc/EQ8E-W6KQ
-
-[32 ] Debezium maintainers.“Debezium Connector for Cassandra.” debezium.io. Archived at perma.cc/WR6K-EKMD
-
-[33 ] Neha Narkhede.“Announcing Kafka Connect: Building Large-Scale Low-Latency Data Pipelines.” confluent.io, February 2016. Archived at perma.cc/8WXJ-L6GF
-
-[34 ] Chris Riccomini.“Kafka Change Data Capture Breaks Database Encapsulation.” cnr.sh, November 2018. Archived at perma.cc/P572-9MKF
-
-[35 ] Gunnar Morling.“‘Change Data Capture Breaks Encapsulation’. Does It, Though?” decodable.co, November 2023. Archived at perma.cc/YX2P-WNWR
-
-[36 ] Gunnar Morling.“Revisiting the Outbox Pattern.” decodable.co, October 2024. Archived at perma.cc/M5ZR-RPS9
-
-[37 ] Ashish Gupta and Inderpal Singh Mumick.“Maintenance of Materialized Views: Problems, Techniques, and Applications.” IEEE Data Engineering Bulletin, volume 18, issue 2, pages 3–18, June 1995. Archived at archive.org
-
-[38 ] Mihai Budiu, Tej Chajed, Frank McSherry, Leonid Ryzhyk, and Val Tannen.“DBSP: Incremental Computation on Streams and Its Applications to Databases.” SIGMOD Record, volume 53, issue 1, pages 87–95, March 2024. doi:10.1145/3665252.3665271
-
-[39 ] Jim Gray and Andreas Reuter. Transaction Processing: Concepts and Techniques. Morgan Kaufmann, 1992. ISBN: 9781558601901
-
-[40 ] Martin Kleppmann.“Accounting for Computer Scientists.” martin.kleppmann.com, March 2011. Archived at perma.cc/9EGX-P38N
-
-[41 ] Pat Helland.“Immutability Changes Everything.” At CIDR, January 2015. Archived at perma.cc/33WX-3669
-
-[42 ] Martin Kleppmann. Making Sense of Stream Processing. Report, O’Reilly Media, May 2016. Archived at perma.cc/RAY4-JDVX
-
-[43 ] Kartik Paramasivam.“Stream Processing Hard Problems—Part 1: Killing Lambda.” engineering.linkedin.com, June 2016. Archived at archive.org
-
-[44 ] Stéphane Derosiaux.“CQRS: What? Why? How?” sderosiaux.medium.com, September 2019. Archived at perma.cc/FZ3U-HVJ4
-
-[45 ] Baron Schwartz.“Immutability, MVCC, and Garbage Collection.” xaprb.com, December 2013. Archived at archive.org
-
-[46 ] Daniel Eloff, Slava Akhmechet, Jay Kreps, et al.“Re: Turning the Database Inside-out with Apache Samza.” Hacker News discussion, news.ycombinator.com, March 2015. Archived at perma.cc/ML9E-JC83
-
-[47 ] Cognitect, Inc.“Datomic Documentation: Excision.” docs.datomic.com. Archived at perma.cc/J5QQ-SH32
-
-[48 ]“Fossil Documentation: Deleting Content from Fossil.” fossil-scm.org, 2025. Archived at perma.cc/DS23-GTNG
-
-[49 ] Jay Kreps.“The irony of distributed systems is that data loss is really easy but deleting data is surprisingly hard.” x.com, March 2015. Archived at perma.cc/7RRZ-V7B7
-
-[50 ] Brent Robinson.“Crypto Shredding: How It Can Solve Modern Data Retention Challenges.” medium.com, January 2019. Archived at perma.cc/4LFK-S6XE
-
-[51 ] Matthew D. Green and Ian Miers.“Forward Secure Asynchronous Messaging from Puncturable Encryption.” At IEEE Symposium on Security and Privacy, May 2015. doi:10.1109/SP.2015.26
-
-[52 ] David C. Luckham.“What’s the Difference Between ESP and CEP?” complexevents.com, June 2019. Archived at perma.cc/E7PZ-FDEF
-
-[53 ] Arvind Arasu, Shivnath Babu, and Jennifer Widom.“The CQL Continuous Query Language: Semantic Foundations and Query Execution.” The VLDB Journal, volume 15, issue 2, pages 121–142, June 2006. doi:10.1007/s00778-004-0147-z
-
-[54 ] Julian Hyde.“Data in Flight: How Streaming SQL Technology Can Help Solve the Web 2.0 Data Crunch.” ACM Queue, volume 7, issue 11, December 2009. doi:10.1145/1661785.1667562
-
-[55 ] Philippe Flajolet, Éric Fusy, Olivier Gandouet, and Frédéric Meunier.“HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.” At AofA, June 2007. doi:10.46298/dmtcs.3545
-
-[56 ] Jay Kreps.“Questioning the Lambda Architecture.” oreilly.com, July 2014. Archived at perma.cc/2WY5-HC8Y
-
-[57 ] Ian Reppel.“An Overview of Apache Streaming Technologies.” ianreppel.org, March 2016. Archived at perma.cc/BB3E-QJLW
-
-[58 ] Jay Kreps.“Why Local State Is a Fundamental Primitive in Stream Processing.” oreilly.com, July 2014. Archived at perma.cc/P8HU-R5LA
-
-[59 ] RisingWave Labs.“Deep Dive into the RisingWave Stream Processing Engine—Part 2: Computational Model.” risingwave.com, November 2023. Archived at perma.cc/LM74-XDEL
-
-[60 ] Frank McSherry, Derek G. Murray, Rebecca Isaacs, and Michael Isard.“Differential Dataflow.” At 6th Biennial Conference on Innovative Data Systems Research (CIDR), January 2013. Archived at perma.cc/T83W-ZBR2
-
-[61 ] Andy Hattemer.“Incremental Computation in the Database.” materialize.com, March 2020. Archived at perma.cc/AL94-YVRN
-
-[62 ] Shay Banon.“Percolator.” elastic.co, February 2011. Archived at perma.cc/LS5R-4FQX
-
-[63 ] Alan Woodward and Martin Kleppmann.“Real-Time Full-Text Search with Luwak and Samza.” martin.kleppmann.com, April 2015. Archived at perma.cc/2U92-Q7R4
-
-[64 ] Tyler Akidau.“The World Beyond Batch: Streaming 102.” oreilly.com, January 2016. Archived at perma.cc/4XF9-8M2K
-
-[65 ] Stephan Ewen.“Streaming Analytics with Apache Flink.” At Kafka Summit, April 2016. Archived at perma.cc/QBQ4-F9MR
-
-[66 ] Tyler Akidau, Alex Balikov, Kaya Bekiroğlu, Slava Chernyak, Josh Haberman, Reuven Lax, Sam McVeety, Daniel Mills, Paul Nordstrom, and Sam Whittle.“MillWheel: Fault-Tolerant Stream Processing at Internet Scale.” Proceedings of the VLDB Endowment, volume 6, issue 11, pages 1033–1044, August 2013. doi:10.14778/2536222.2536229
-
-[67 ] Alex Dean.“Improving Snowplow’s Understanding of Time.” snowplow.io, September 2015. Archived at perma.cc/6CT9-Z3Q2
-
-[68 ]“Azure Stream Analytics: Windowing Functions.” Microsoft Azure Reference, learn.microsoft.com, July 2025. Archived at archive.org
-
-[69 ] Rajagopal Ananthanarayanan, Venkatesh Basker, Sumit Das, Ashish Gupta, Haifeng Jiang, Tianhao Qiu, Alexey Reznichenko, Deomid Ryabkov, Manpreet Singh, and Shivakumar Venkataraman.“Photon: Fault-Tolerant and Scalable Joining of Continuous Data Streams.” At SIGMOD, June 2013. doi:10.1145/2463676.2465272
-
-[70 ] Ben Kirwin.“Doing the Impossible: Exactly-Once Messaging Patterns in Kafka.” ben.kirw.in, November 2014. Archived at perma.cc/A5QL-QRX7
-
-[71 ] Pat Helland.“Data on the Outside Versus Data on the Inside.” At CIDR, January 2005. Archived at perma.cc/K9AH-LQPS
-
-[72 ] Ralph Kimball and Margy Ross. The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling, 3rd edition. John Wiley & Sons, 2013. ISBN: 9781118530801
-
-[73 ] Viktor Klang.“I’m coining the phrase ‘effectively-once’ for message processing with at-least-once + idempotent operations.” x.com, October 2016. Archived at perma.cc/7DT9-TDG2
-
-[74 ] Matei Zaharia, Tathagata Das, Haoyuan Li, Scott Shenker, and Ion Stoica.“Discretized Streams: An Efficient and Fault-Tolerant Model for Stream Processing on Large Clusters.” At HotCloud, June 2012.
-
-[75 ] Kostas Tzoumas, Stephan Ewen, and Robert Metzger.“High-Throughput, Low-Latency, and Exactly-Once Stream Processing with Apache Flink.” ververica.com, August 2015. Archived at archive.org
-
-[76 ] Paris Carbone, Gyula Fóra, Stephan Ewen, Seif Haridi, and Kostas Tzoumas.“Lightweight Asynchronous Snapshots for Distributed Dataflows.” arXiv:1506.08603, June 2015.
-
-[77 ] Ryan Betts and John Hugg. Fast Data: Smart and at Scale. Report, O’Reilly Media, October 2015. Archived at perma.cc/VQ6S-XQQY
-
-[78 ] Neha Narkhede and Guozhang Wang.“Exactly-Once Semantics Are Possible: Here’s How Kafka Does It.” confluent.io, June 2019. Archived at perma.cc/Q2AU-Q2ED
-
-[79 ] Jason Gustafson, Flavio Junqueira, Apurva Mehta, Sriram Subramanian, and Guozhang Wang.“KIP-98—Exactly Once Delivery and Transactional Messaging.” cwiki.apache.org, November 2016. Archived at perma.cc/95PT-RCTG
-
-[80 ] Pat Helland.“Idempotence Is Not a Medical Condition.” Communications of the ACM, volume 55, issue 5, pages 56–65, May 2012. doi:10.1145/2160718.2160734
-
-[81 ] Jay Kreps.“Re: Trying to Achieve Deterministic Behavior on Recovery/Rewind.” Email to samza-dev mailing list, September 2014. Archived at perma.cc/7DPD-GJNL
-
-[82 ] E. N. (Mootaz) Elnozahy, Lorenzo Alvisi, Yi-Min Wang, and David B. Johnson.“A Survey of Rollback-Recovery Protocols in Message-Passing Systems.” ACM Computing Surveys, volume 34, issue 3, pages 375–408, September 2002. doi:10.1145/568522.568525
-
-[83 ] Adam Warski.“Kafka Streams—How Does It Fit the Stream Processing Landscape?” softwaremill.com, June 2016. Archived at perma.cc/WQ5Q-H2J2
-
-[84 ] Stephan Ewen, Fabian Hueske, and Xiaowei Jiang.“Batch as a Special Case of Streaming and Alibaba’s Contribution of Blink.” flink.apache.org, February 2019. Archived at perma.cc/A529-SKA9
 
 <!-- Source: ch13.html -->
 
@@ -9939,13 +7875,13 @@ AMQP/JMS 스타일 메시지 브로커
 
 동일한 데이터의 사본이 여러 스토리지 시스템에 유지되어 여러 접근 패턴을 충족시키려면, 입력과 출력이 무엇인지 매우 명확해야 합니다. 데이터가 먼저 어디에 작성되며, 어떤 표현이 어떤 소스에서 파생됩니까? 데이터를 올바른 장소에, 올바른 형식으로 어떻게 가져옵니까?
 
-예를 들어, 데이터를 먼저 시스템 오브 레코드 데이터베이스에 작성한 후, 해당 데이터베이스에 이루어진 변경 사항을 캡처("변경 데이터 캡처" 참조)하여 동일한 순서로 검색 인덱스에 적용하는 방식으로 구성할 수 있습니다. CDC가 인덱스를 업데이트하는 유일한 방법인 경우, 인덱스가 전적으로 시스템 오브 레코드에서 파생되어 일관성이 있음을 확신할 수 있습니다(소프트웨어 버그가 없는 한). 데이터베이스에 쓰는 것이 이 시스템에 새로운 입력을 공급하는 유일한 방법입니다.
+예를 들어, 데이터를 먼저 시스템 오브 레코드 데이터베이스에 작성한 후, 해당 데이터베이스에 이루어진 변경 사항을 캡처하여 동일한 순서로 검색 인덱스에 적용하는 방식으로 구성할 수 있습니다. CDC가 인덱스를 업데이트하는 유일한 방법인 경우, 인덱스가 전적으로 시스템 오브 레코드에서 파생되어 일관성이 있음을 확신할 수 있습니다(소프트웨어 버그가 없는 한). 데이터베이스에 쓰는 것이 이 시스템에 새로운 입력을 공급하는 유일한 방법입니다.
 
 애플리케이션이 검색 인덱스와 데이터베이스에 직접 쓰도록 허용하면 그림 12-4에 표시된 문제가 발생합니다. 두 클라이언트가 동시에 충돌하는 쓰기를 보내고 두 스토리지 시스템이 다른 순서로 처리하는 것입니다. 이 경우, 데이터베이스나 검색 인덱스 중 어느 것도 쓰기 순서를 결정하는 책임을 지지 않으므로, 서로 모순된 결정을 내리고 영구적으로 일관성이 없게 될 수 있습니다.
 
 모든 사용자 입력을 모든 쓰기에 대한 순서를 결정하는 단일 시스템을 통해 강제할 수 있다면, 같은 순서로 쓰기를 처리하여 데이터의 다른 표현을 파생시키는 것이 훨씬 쉬워집니다. 이는 "합의 실무"에서 본 상태 머신 복제 방식의 적용입니다. CDC를 사용할지 이벤트 소싱 로그를 사용할지는 덜 중요하며, 총 순서를 결정하는 원칙이 중요합니다.
 
-이벤트 로그를 기반으로 파생 데이터 시스템을 업데이트하는 것은 종종 결정론적이고 멱등성("멱등성" 참조)을 가질 수 있어 오류 복구가 상당히 쉽습니다.
+이벤트 로그를 기반으로 파생 데이터 시스템을 업데이트하는 것은 종종 결정론적이고 멱등성을 가질 수 있어 오류 복구가 상당히 쉽습니다.
 
 ##### 파생 데이터 대 분산 트랜잭션
 
@@ -9953,9 +7889,9 @@ AMQP/JMS 스타일 메시지 브로커
 
 추상적인 수준에서 두 접근 방식은 서로 다른 수단으로 비슷한 목표를 달성합니다. 분산 트랜잭션은 변경 사항이 원자적으로 적용되도록 보장하기 위해 원자적 커밋 프로토콜을 사용하지만, 로그 기반 시스템은 결정론적 재시도와 멱등성을 통해 정확성을 달성합니다.
 
-가장 큰 차이는 트랜잭션 시스템은 보통 값이 작성된 후 즉시 최신 값을 읽을 수 있다는 것을 보장한다는 점("읽기-자신의-쓰기" 참조)입니다. 반면 파생 데이터 시스템은 종종 비동기적으로 업데이트되므로 기본적으로 읽기가 최신임을 보장하지 않습니다.
+가장 큰 차이는 트랜잭션 시스템은 보통 값이 작성된 후 즉시 최신 값을 읽을 수 있다는 것을 보장한다는 점입니다. 반면 파생 데이터 시스템은 종종 비동기적으로 업데이트되므로 기본적으로 읽기가 최신임을 보장하지 않습니다.
 
-분산 트랜잭션은 그 성능과 운영 비용을 감수하려는 환경에서 성공적으로 사용되어 왔습니다. 그러나 XA는 내결함성과 성능 특성이 좋지 않습니다("이질적 시스템 간의 분산 트랜잭션" 참조), 이는 그 유용성을 심각하게 제한합니다. 분산 트랜잭션을 위한 더 나은 프로토콜을 만들 수 있을지도 모르지만, 그러한 프로토콜이 널리 채택되고 기존 도구에 통합되도록 하는 것은 도전적이며 곧 이루어질 것 같지는 않습니다.
+분산 트랜잭션은 그 성능과 운영 비용을 감수하려는 환경에서 성공적으로 사용되어 왔습니다. 그러나 XA는 내결함성과 성능 특성이 좋지 않습니다, 이는 그 유용성을 심각하게 제한합니다. 분산 트랜잭션을 위한 더 나은 프로토콜을 만들 수 있을지도 모르지만, 그러한 프로토콜이 널리 채택되고 기존 도구에 통합되도록 하는 것은 도전적이며 곧 이루어질 것 같지는 않습니다.
 
 좋은 분산 트랜잭션 프로토콜에 대한 광범위한 지원이 없는 상황에서, 로그 기반 파생 데이터는 서로 다른 데이터 시스템을 통합하기 위한 가장 유망한 접근 방식입니다. 읽기-자신의-쓰기와 같은 보장은 유용하지만, "궁극적 일관성은 불가피하니 받아들이고 다루는 법을 배우라"고 모두에게 말하는 것은 생산적이지 않습니다(적절한 안내를 제공하지 않는 한).
 
@@ -9980,11 +7916,11 @@ AMQP/JMS 스타일 메시지 브로커
 
 그러나 친구 상태를 한 곳에 저장하고 메시지를 다른 곳에 저장하는 시스템에서는 친구 해제 이벤트와 메시지 전송 이벤트 사이의 순서 의존성이 손실될 수 있습니다. 인과적 의존성이 포착되지 않으면, 새 메시지 알림을 전송하는 서비스가 친구 해제 이벤트보다 먼저 메시지 전송 이벤트를 처리하여 전 애인에게 잘못된 알림을 보낼 수 있습니다.
 
-이 예에서 알림은 메시지와 친구 목록 간의 조인과 효과적으로 작동하므로, 이전에 논의한 조인의 타이밍 문제("조인의 시간 의존성" 참조)와 관련이 있습니다. 불행히도 이 문제에 대한 간단한 답은 없는 것 같습니다. 시작점에는 다음이 포함됩니다:
+이 예에서 알림은 메시지와 친구 목록 간의 조인과 효과적으로 작동하므로, 이전에 논의한 조인의 타이밍 문제와 관련이 있습니다. 불행히도 이 문제에 대한 간단한 답은 없는 것 같습니다. 시작점에는 다음이 포함됩니다:
 
-- 논리적 타임스탬프는 조정 없이 총 순서를 제공할 수 있습니다("ID 생성기 및 논리적 클럭" 참조), 따라서 총 순서 브로드캐스트가 실행 불가능할 때 도움이 될 수 있습니다. 그러나 여전히 수신자는 순서대로 전달되지 않는 이벤트를 처리해야 하며, 추가 메타데이터를 전달해야 합니다.
+- 논리적 타임스탬프는 조정 없이 총 순서를 제공할 수 있습니다, 따라서 총 순서 브로드캐스트가 실행 불가능할 때 도움이 될 수 있습니다. 그러나 여전히 수신자는 순서대로 전달되지 않는 이벤트를 처리해야 하며, 추가 메타데이터를 전달해야 합니다.
 - 사용자가 결정을 내리기 전에 시스템의 상태를 기록하는 이벤트를 로그에 기록하고 해당 이벤트에 고유 식별자를 부여할 수 있다면, 이후 이벤트가 해당 이벤트 식별자를 참조하여 인과적 의존성을 기록할 수 있습니다.
-- 충돌 해결 알고리즘("자동 충돌 해결" 참조)은 예상치 못한 순서로 전달된 이벤트를 처리하는 데 도움이 됩니다. 상태를 유지하는 데 유용하지만, 외부 부작용(예: 사용자에게 알림 전송)이 있는 경우에는 도움이 되지 않습니다.
+- 충돌 해결 알고리즘은 예상치 못한 순서로 전달된 이벤트를 처리하는 데 도움이 됩니다. 상태를 유지하는 데 유용하지만, 외부 부작용(예: 사용자에게 알림 전송)이 있는 경우에는 도움이 되지 않습니다.
 
 향후에는 인과적 의존성을 효율적으로 포착하고 파생 상태를 올바르게 유지하면서 모든 이벤트를 총 순서 브로드캐스트의 병목 현상을 통해 전달하지 않아도 되는 애플리케이션 개발 패턴이 나타날 수도 있습니다.
 
@@ -10002,7 +7938,7 @@ AMQP/JMS 스타일 메시지 브로커
 
 원칙적으로 파생 데이터 시스템은 관계형 데이터베이스가 테이블에 대한 쓰기와 동일한 트랜잭션 내에서 보조 인덱스를 동기적으로 업데이트하는 것처럼 동기적으로 유지될 수 있습니다. 그러나 비동기성이 이벤트 로그 기반 시스템을 견고하게 만드는 요소입니다. 시스템의 한 부분에서 발생한 오류를 국소적으로 포함할 수 있는 반면, 분산 트랜잭션은 참여자 중 하나라도 실패하면 중단되기 때문에 오류를 시스템의 다른 부분으로 확산시키는 경향이 있습니다.
 
-우리는 "샤딩과 보조 인덱스"에서 본 바와 같이 보조 인덱스가 종종 샤드 경계를 초과합니다. 보조 인덱스가 있는 샤드된 시스템은 용어 파티션 인덱스의 경우 쓰기를 여러 샤드로 보내야 하거나("글로벌 보조 인덱스" 참조), 문서 파티션 인덱스의 경우 모든 샤드에서 읽기를 보내야 합니다. 이러한 다중 샤드 통신은 비동기적으로 유지되는 인덱스가 가장 신뢰성 있고 확장 가능합니다.
+우리는 "샤딩과 보조 인덱스"에서 본 바와 같이 보조 인덱스가 종종 샤드 경계를 초과합니다. 보조 인덱스가 있는 샤드된 시스템은 용어 파티션 인덱스의 경우 쓰기를 여러 샤드로 보내야 하거나, 문서 파티션 인덱스의 경우 모든 샤드에서 읽기를 보내야 합니다. 이러한 다중 샤드 통신은 비동기적으로 유지되는 인덱스가 가장 신뢰성 있고 확장 가능합니다.
 
 #### 애플리케이션 진화를 위한 데이터 재처리
 
@@ -10063,7 +7999,7 @@ AMQP/JMS 스타일 메시지 브로커
 
 관계형 데이터베이스에서 `CREATE INDEX`를 실행하여 새로운 인덱스를 생성할 때 어떤 일이 일어나는지 생각해 보십시오. 데이터베이스는 일관된 스냅샷을 통해 테이블을 스캔하고, 인덱싱할 필드 값들을 선택하여 정렬한 후 인덱스를 기록해야 합니다. 그런 다음 일관된 스냅샷이 작성된 이후에 이루어진 쓰기 백로그를 처리해야 합니다(테이블이 잠기지 않아 쓰기가 계속될 수 있다고 가정). 그 후에는 테이블에 쓰기가 발생할 때마다 인덱스를 최신 상태로 유지해야 합니다.
 
-이 과정은 새로운 팔로워 복제본을 설정하는 것("새 팔로워 설정" 참조)과 놀랍도록 유사하며, 스트리밍 시스템에서 CDC를 부트스트래핑하는 것과도 매우 유사합니다("초기 스냅샷" 참조).
+이 과정은 새로운 팔로워 복제본을 설정하는 것과 놀랍도록 유사하며, 스트리밍 시스템에서 CDC를 부트스트래핑하는 것과도 매우 유사합니다.
 
 `CREATE INDEX`를 실행할 때마다 데이터베이스는 본질적으로 기존 데이터세트를 재처리하고 기존 데이터에 대한 새로운 뷰로서 인덱스를 파생시킵니다. 기존 데이터는 상태의 스냅샷일 수 있고 모든 변경 사항의 로그는 아닐 수 있지만, 두 가지는 밀접하게 관련되어 있습니다.
 
@@ -10108,7 +8044,7 @@ AMQP/JMS 스타일 메시지 브로커
 
 따라서 단일 기술이 필요한 모든 것을 수행한다면 해당 제품을 사용하는 것이 가장 좋으며, 저수준 구성 요소로부터 스스로 재구현하려고 시도하는 것은 좋지 않습니다. 언번들링과 구성의 이점은 단일 소프트웨어 제품이 모든 요구 사항을 충족하지 못할 때만 적용됩니다.
 
-데이터 시스템을 구성하는 도구는 점점 더 좋아지고 있습니다. Debezium은 여러 데이터베이스에서 변경 스트림을 추출할 수 있으며, Kafka의 프로토콜은 이벤트 스트림의 사실상 표준이 되고 있습니다. 증분 뷰 유지 관리 엔진("증분 뷰 유지" 참조)은 복잡한 쿼리의 캐시를 사전 계산하고 업데이트할 수 있게 합니다.
+데이터 시스템을 구성하는 도구는 점점 더 좋아지고 있습니다. Debezium은 여러 데이터베이스에서 변경 스트림을 추출할 수 있으며, Kafka의 프로토콜은 이벤트 스트림의 사실상 표준이 되고 있습니다. 증분 뷰 유지 관리 엔진은 복잡한 쿼리의 캐시를 사전 계산하고 업데이트할 수 있게 합니다.
 
 ### 데이터플로우를 중심으로 애플리케이션 설계
 
@@ -10178,7 +8114,7 @@ AMQP/JMS 스타일 메시지 브로커
 
 데이터플로우 접근 방식은 더 빠를 뿐만 아니라 다른 서비스 장애에 대해서도 더 견고합니다. 가장 빠르고 신뢰할 수 있는 네트워크 요청은 전혀 하지 않는 요청입니다! RPC 대신 이제 구매 이벤트와 환율 업데이트 이벤트 간의 스트림 조인이 있습니다.
 
-조인은 시간에 의존적입니다. 구매 이벤트를 나중에 다시 처리하면 환율이 변경될 것입니다. 원래 출력을 재구성하려면 구매 당시의 역사적 환율을 얻어야 합니다. 서비스를 쿼리하든 환율 업데이트 스트림을 구독하든 이 시간 의존성을 처리해야 합니다("조인의 시간 의존성" 참조).
+조인은 시간에 의존적입니다. 구매 이벤트를 나중에 다시 처리하면 환율이 변경될 것입니다. 원래 출력을 재구성하려면 구매 당시의 역사적 환율을 얻어야 합니다. 서비스를 쿼리하든 환율 업데이트 스트림을 구독하든 이 시간 의존성을 처리해야 합니다.
 
 필요할 때 현재 상태를 쿼리하는 대신 변경 스트림을 구독하는 것은 스프레드시트와 같은 계산 모델에 더 가까이 다가가는 것입니다. 데이터 조각이 변경되면 이에 의존하는 파생 데이터가 신속하게 업데이트될 수 있습니다. 여전히 해결해야 할 많은 오픈 질문이 있습니다(예: 시간 의존성 조인 문제). 그러나 데이터플로우 아이디어를 중심으로 애플리케이션을 구축하는 것은 탐구할 가치가 있는 유망한 방향입니다.
 
@@ -10192,7 +8128,7 @@ AMQP/JMS 스타일 메시지 브로커
 
 함께 고려하면 쓰기 경로와 읽기 경로는 데이터의 전체 여정을 포함합니다. 즉, 데이터가 수집된 시점부터 소비되는 시점(아마도 다른 인간에 의해서)까지의 여정입니다. 쓰기 경로는 여정의 사전 계산된 부분입니다. 즉, 데이터를 수집하자마자 즉시 선제적으로 수행되며, 누군가가 보기를 요청했는지 여부와는 무관합니다. 읽기 경로는 누군가가 요청했을 때만 발생하는 여정의 부분입니다. 함수형 프로그래밍 언어에 익숙하다면 쓰기 경로가 서둘러 평가(eager evaluation)와 유사하고 읽기 경로는 지연 평가(lazy evaluation)와 유사하다는 것을 알 수 있습니다.
 
-파생 데이터세트는 쓰기 경로와 읽기 경로가 만나는 지점입니다(그림 13-1 참조). 이는 쓰기 시간에 수행해야 하는 작업의 양과 읽기 시간에 수행해야 하는 작업의 양 사이의 트레이드오프를 나타냅니다.
+파생 데이터세트는 쓰기 경로와 읽기 경로가 만나는 지점입니다. 이는 쓰기 시간에 수행해야 하는 작업의 양과 읽기 시간에 수행해야 하는 작업의 양 사이의 트레이드오프를 나타냅니다.
 
 #### 물질화된 뷰와 캐싱
 
@@ -10270,7 +8206,7 @@ Storm의 분산 RPC 기능은 이 사용 패턴을 지원합니다. 예를 들�
 
 무상태 서비스의 경우 읽기만 하고 데이터 수정은 없기 때문에 문제가 발생해도 큰 문제가 아닙니다. 버그를 수정하고 서비스를 다시 시작하면 모든 것이 정상으로 돌아갑니다. 그러나 상태 있는 시스템(데이터베이스 등)은 그렇지 않습니다. 시스템은 거의 영원히 기억하도록 설계되었기 때문에, 문제가 발생하면 영향도 영원히 지속될 가능성이 있으며, 따라서 더 신중한 고려가 필요합니다.
 
-우리는 신뢰할 수 있고 정확한(즉, 다양한 결함 상황에서도 정의되고 이해된 의미론을 가진 프로그램) 애플리케이션을 구축하고자 합니다. 약 40년 동안 원자성, 격리성, 내구성이라는 트랜잭션 속성이 정확한 애플리케이션 구축을 위한 도구의 선택이었습니다. 그러나 이러한 기반은 보이는 것만큼 강하지 않습니다. 예를 들어, 약한 격리 수준에 대한 혼란을 보십시오("약한 격리 수준" 참조).
+우리는 신뢰할 수 있고 정확한(즉, 다양한 결함 상황에서도 정의되고 이해된 의미론을 가진 프로그램) 애플리케이션을 구축하고자 합니다. 약 40년 동안 원자성, 격리성, 내구성이라는 트랜잭션 속성이 정확한 애플리케이션 구축을 위한 도구의 선택이었습니다. 그러나 이러한 기반은 보이는 것만큼 강하지 않습니다. 예를 들어, 약한 격리 수준에 대한 혼란을 보십시오.
 
 일부 영역에서는 트랜잭션이 완전히 폐기되고 더 나은 성능과 확장성을 제공하지만 의미 체계가 더 복잡한 모델로 대체되었습니다. 일관성은 종종 언급되지만 정의는 불분명합니다. 어떤 사람들은 더 나은 가용성을 위해 "약한 일관성을 받아들여야 한다"고 주장하지만, 그것이 실무에서 무엇을 의미하는지 명확하지 않습니다.
 
@@ -10294,13 +8230,13 @@ Storm의 분산 RPC 기능은 이 사용 패턴을 지원합니다. 예를 들�
 
 두 번 처리는 데이터 손상의 한 형태입니다. 동일한 서비스에 대해 고객에게 두 번 요금을 부과하거나(과도 청구) 카운터를 두 번 증가시키는 것(메트릭 과장)은 바람직하지 않습니다. 이 맥락에서 정확히 한 번은 오류로 인해 작업이 재시도되었더라도 최종 효과가 오류가 없었던 것과 동일하도록 계산을 배열하는 것을 의미합니다. 이 목표를 달성하기 위해 몇 가지 접근 방식을 논의했습니다.
 
-가장 효과적인 접근 방식 중 하나는 연산을 멱등성 있게 만드는 것입니다. 즉, 한 번 실행하든 여러 번 실행하든 동일한 효과를 가지도록 하는 것입니다. 그러나 본래 멱등성이 없는 연산을 이렇게 만들려면 노력과 주의가 필요합니다. 업데이트된 값 세트(예: 값을 업데이트한 작업 ID 집합)와 같은 추가 메타데이터를 유지 관리하고 노드 장애 조치 시 펜싱을 보장해야 할 수도 있습니다("분산 잠금 및 임대" 참조).
+가장 효과적인 접근 방식 중 하나는 연산을 멱등성 있게 만드는 것입니다. 즉, 한 번 실행하든 여러 번 실행하든 동일한 효과를 가지도록 하는 것입니다. 그러나 본래 멱등성이 없는 연산을 이렇게 만들려면 노력과 주의가 필요합니다. 업데이트된 값 세트(예: 값을 업데이트한 작업 ID 집합)와 같은 추가 메타데이터를 유지 관리하고 노드 장애 조치 시 펜싱을 보장해야 할 수도 있습니다.
 
 ##### 중복 억제
 
 중복을 억제해야 하는 동일한 패턴은 스트림 처리 외에도 많은 곳에서 발생합니다. 예를 들어, TCP는 패킷을 올바른 순서로 배열하고 네트워크에서 손실되거나 중복된 패킷이 있는지 확인하기 위해 패킷에 시퀀스 번호를 사용합니다. 손실된 패킷은 재전송되고 중복된 패킷은 TCP 스택이 애플리케이션에 데이터를 전달하기 전에 제거됩니다.
 
-그러나 이 중복 억제는 단일 TCP 연결의 컨텍스트 내에서만 작동합니다. TCP 연결이 데이터베이스에 대한 클라이언트의 연결이며 현재 Example 13-1의 트랜잭션을 실행 중이라고 상상해 보십시오. 많은 데이터베이스에서 트랜잭션은 클라이언트 연결에 연결됩니다(클라이언트가 여러 쿼리를 보내면 데이터베이스는 동일한 TCP 연결로 전송되므로 해당 쿼리가 동일한 트랜잭션에 속한다는 것을 알 수 있음). 클라이언트가 `COMMIT`을 보낸 후 데이터베이스 서버로부터 응답을 받기 전에 네트워크 중단 및 연결 시간 초과를 경험한 경우, 트랜잭션이 커밋되었는지 중단되었는지 알 수 없습니다(그림 9-1에서 본 상황 참조).
+그러나 이 중복 억제는 단일 TCP 연결의 컨텍스트 내에서만 작동합니다. TCP 연결이 데이터베이스에 대한 클라이언트의 연결이며 현재 Example 13-1의 트랜잭션을 실행 중이라고 상상해 보십시오. 많은 데이터베이스에서 트랜잭션은 클라이언트 연결에 연결됩니다(클라이언트가 여러 쿼리를 보내면 데이터베이스는 동일한 TCP 연결로 전송되므로 해당 쿼리가 동일한 트랜잭션에 속한다는 것을 알 수 있음). 클라이언트가 `COMMIT`을 보낸 후 데이터베이스 서버로부터 응답을 받기 전에 네트워크 중단 및 연결 시간 초과를 경험한 경우, 트랜잭션이 커밋되었는지 중단되었는지 알 수 없습니다.
 
 ##### 예 13-1. 한 계정에서 다른 계정으로 11달러를 이체하는 멱등성이 없는 트랜잭션
 
@@ -10313,7 +8249,7 @@ COMMIT;
 
 클라이언트는 데이터베이스에 다시 연결하여 트랜잭션을 재시도할 수 있지만, 이제는 TCP 중복 억제 범위를 벗어나게 됩니다. 예 13-1의 트랜잭션은 멱등성이 없으므로 $22가 대신 의도한 $11보다 이체될 수 있습니다. 따라서 이와 같은 코드는 트랜잭션 원자성의 표준 예시이지만 정확하지 않으며 실제 은행은 이와 같이 작동하지 않습니다.
 
-2PC("두 단계 커밋" 참조) 프로토콜은 트랜잭션 코디네이터가 네트워크 장애 후 데이터베이스에 다시 연결하여 불확실한(tranaction)의 커밋 또는 중단 여부를 알려줄 수 있도록 TCP 연결과 트랜잭션 간의 일대일 매핑을 깨뜨립니다. 이것이 트랜잭션이 한 번만 실행되도록 보장하기에 충분할까요? 불행히도 그렇지 않습니다.
+2PC 프로토콜은 트랜잭션 코디네이터가 네트워크 장애 후 데이터베이스에 다시 연결하여 불확실한(tranaction)의 커밋 또는 중단 여부를 알려줄 수 있도록 TCP 연결과 트랜잭션 간의 일대일 매핑을 깨뜨립니다. 이것이 트랜잭션이 한 번만 실행되도록 보장하기에 충분할까요? 불행히도 그렇지 않습니다.
 
 데이터베이스 클라이언트와 서버 간의 중복 트랜잭션을 억제할 수 있더라도 최종 사용자 기기와 애플리케이션 서버 간의 네트워크에 대해 여전히 우려해야 합니다. 예를 들어, 최종 사용자 클라이언트가 웹 브라우저인 경우 사용자가 서버에 명령을 제출하기 위해 HTTP `POST` 요청을 사용할 가능성이 높습니다. 사용자가 약한 이동 통신 연결을 가지고 있을 수 있으며, `POST` 요청을 성공적으로 보냈지만 서버로부터 응답을 받기 전에 신호를 잃을 수 있습니다.
 
@@ -10323,7 +8259,7 @@ COMMIT;
 
 네트워크 통신의 여러 홉에 걸쳐 요청을 멱등성 있게 만들려면 데이터베이스가 제공하는 트랜잭션 메커니즘에 의존하는 것만으로는 충분하지 않습니다. 요청의 엔드 투 엔드 흐름을 고려해야 합니다.
 
-예를 들어, 각 요청에 대해 고유 식별자(예: UUID)를 생성하고 클라이언트 애플리케이션에서 숨겨진 폼 필드로 포함하거나 모든 관련 폼 필드의 해시를 계산하여 요청 ID를 유도할 수 있습니다. 웹 브라우저가 POST 요청을 두 번 제출하면 두 요청은 동일한 요청 ID를 가집니다. 그런 다음 요청 ID를 데이터베이스까지 전달하고 특정 ID에 대한 요청을 한 번만 실행하도록 확인할 수 있으며(예 13-2 참조).
+예를 들어, 각 요청에 대해 고유 식별자(예: UUID)를 생성하고 클라이언트 애플리케이션에서 숨겨진 폼 필드로 포함하거나 모든 관련 폼 필드의 해시를 계산하여 요청 ID를 유도할 수 있습니다. 웹 브라우저가 POST 요청을 두 번 제출하면 두 요청은 동일한 요청 ID를 가집니다. 그런 다음 요청 ID를 데이터베이스까지 전달하고 특정 ID에 대한 요청을 한 번만 실행하도록 확인할 수 있으며.
 
 ##### 예 13-2. 고유 ID를 사용하여 중복 요청 억제
 
@@ -10342,7 +8278,7 @@ UPDATE accounts SET balance = balance - 11.00 WHERE account_id = 4321;
 COMMIT;
 ```
 
-이 코드는 `request_id` 열에 대한 고유성 제약 조건에 의존합니다. 이미 존재하는 ID로 트랜잭션을 삽입하려고 하면 `INSERT`가 실패하고 트랜잭션이 중단되어 두 번 적용되는 것을 방지합니다. 관계형 데이터베이스는 일반적으로 약한 격리 수준에서도 고유성 제약 조건을 올바르게 유지할 수 있습니다(애플리케이션 수준의 확인-then-삽입은 비직렬izable 격리 수준에서 실패할 수 있음("쓰기 편향 및 팬텀" 참조)).
+이 코드는 `request_id` 열에 대한 고유성 제약 조건에 의존합니다. 이미 존재하는 ID로 트랜잭션을 삽입하려고 하면 `INSERT`가 실패하고 트랜잭션이 중단되어 두 번 적용되는 것을 방지합니다. 관계형 데이터베이스는 일반적으로 약한 격리 수준에서도 고유성 제약 조건을 올바르게 유지할 수 있습니다(애플리케이션 수준의 확인-then-삽입은 비직렬izable 격리 수준에서 실패할 수 있음).
 
 중복 요청을 억제하는 것 외에도 예 13-2의 `requests` 테이블은 일종의 이벤트 로그 역할을 하며, 이는 이벤트 소싱 또는 CDC에 유용할 수 있습니다. 계정 잔액에 대한 업데이트는 이벤트 삽입과 동일한 트랜잭션에서 발생할 필요는 없으며, 이벤트가 정확히 한 번 처리되는 한(이를 다시 요청 ID를 사용하여 강제할 수 있음) 하류 소비자에서 요청 이벤트로부터 파생될 수 있습니다.
 
@@ -10367,7 +8303,7 @@ COMMIT;
 
 트랜잭션은 오랫동안 유용한 추상화로 여겨져 왔습니다. 8장에서 논의된 바와 같이, 트랜잭션은 동시 쓰기, 제약 조건 위반, 크래시, 네트워크 중단, 디스크 장애와 같은 광범위한 가능한 문제를 커밋 또는 중단이라는 두 가지 가능한 결과로 축소합니다. 이는 프로그래밍 모델을 크게 단순화하지만 충분하지는 않습니다.
 
-트랜잭션은 비용이 많이 듭니다. 특히 이질적 스토리지 기술과 관련된 경우 그렇습니다("이질적 시스템 간의 분산 트랜잭션" 참조). 분산 트랜잭션을 비용이 너무 많이 든다는 이유로 사용하지 않기로 하면, 결국 애플리케이션 코드에 내결함성 메커니즘을 다시 구현해야 합니다. 이 책의 수많은 예시가 보여주었듯이, 동시성과 부분적 실패에 대한 추론은 어렵고 반직관적이며, 따라서 대부분의 애플리케이션 수준 메커니즘은 올바르게 작동하지 않습니다. 그 결과 데이터가 손실되거나 손상됩니다.
+트랜잭션은 비용이 많이 듭니다. 특히 이질적 스토리지 기술과 관련된 경우 그렇습니다. 분산 트랜잭션을 비용이 너무 많이 든다는 이유로 사용하지 않기로 하면, 결국 애플리케이션 코드에 내결함성 메커니즘을 다시 구현해야 합니다. 이 책의 수많은 예시가 보여주었듯이, 동시성과 부분적 실패에 대한 추론은 어렵고 반직관적이며, 따라서 대부분의 애플리케이션 수준 메커니즘은 올바르게 작동하지 않습니다. 그 결과 데이터가 손실되거나 손상됩니다.
 
 따라서 대규모 분산 환경에서 애플리케이션별 엔드 투 엔드 정확성 속성을 제공하기 쉽고 성능 및 운영 특성도 유지하는 내결함성 추상화를 탐구할 가치가 있습니다.
 
@@ -10437,7 +8373,7 @@ COMMIT;
 
 많은 트랜잭션 시스템의 편리한 속성 중 하나는 트랜잭션이 커밋하자마자 쓰기가 다른 트랜잭션에 즉시 가시화된다는 것입니다. 이 속성은 엄격한 직렬izability("선형화 가능성 대 직렬izability"에서 논의)로 형식화됩니다.
 
-그러나 운영을 여러 스트림 프로세서 단계로 언번들링하는 경우에는 그렇지 않습니다. 로그 소비자는 설계상 비동기적이므로 생산자는 소비자가 메시지를 처리할 때까지 기다리지 않습니다. 그러나 클라이언트는 메시지가 출력 스트림에 나타날 때까지 기다릴 수 있습니다. 예를 들어, 사용자가 송금 또는 거절 지불 이벤트를 기다리며(그림 13-2 참조) 이 작업은 송신 계정에 충분한 자금이 있었는지에 따라 달라집니다.
+그러나 운영을 여러 스트림 프로세서 단계로 언번들링하는 경우에는 그렇지 않습니다. 로그 소비자는 설계상 비동기적이므로 생산자는 소비자가 메시지를 처리할 때까지 기다리지 않습니다. 그러나 클라이언트는 메시지가 출력 스트림에 나타날 때까지 기다릴 수 있습니다. 예를 들어, 사용자가 송금 또는 거절 지불 이벤트를 기다리며 이 작업은 송신 계정에 충분한 자금이 있었는지에 따라 달라집니다.
 
 이 예에서 송신 계정 잔액 확인의 정확성은 사용자가 결과를 기다리는지 여부에 의존하지 않습니다. 대기하는 목적은 지불 성공 여부를 사용자에게 동기적으로 알리는 것이며, 이는 요청 처리 결과와 분리됩니다.
 
@@ -10445,7 +8381,7 @@ COMMIT;
 
 시기적절함(Timeliness)
 
-시기적절함은 사용자가 시스템을 최신 상태로 관찰하도록 보장하는 것을 의미합니다. 이전에 본 바와 같이, 사용자가 오래된 데이터 사본에서 읽으면 일관성 없는 상태를 관찰할 수 있습니다("복제 지연의 문제" 참조). 그러나 이러한 일관성은 일시적이며 기다렸다가 다시 시도함으로써 해결됩니다.
+시기적절함은 사용자가 시스템을 최신 상태로 관찰하도록 보장하는 것을 의미합니다. 이전에 본 바와 같이, 사용자가 오래된 데이터 사본에서 읽으면 일관성 없는 상태를 관찰할 수 있습니다. 그러나 이러한 일관성은 일시적이며 기다렸다가 다시 시도함으로써 해결됩니다.
 
 CAP 정리는 일관성을 선형화 가능성의 의미로 사용하며, 이는 시기적절함을 달성하는 강력한 방법입니다. 읽기-자신의-쓰기 일관성과 같은 약한 시기적절함 속성도 유용할 수 있습니다.
 
@@ -10510,11 +8446,11 @@ ACID 트랜잭션은 일반적으로 시기적절함(예: 선형화 가능성)�
 
 ### 신뢰, 하지만 검증
 
-우리가 정확성, 무결성, 내결함성에 대해 논의한 모든 내용은 특정 일은 잘못될 수 있지만 다른 일은 잘못되지 않을 것이라는 가정하에 이루어졌습니다. 이를 우리의 시스템 모델이라고 부릅니다("시스템 모델과 현실" 참조). 예를 들어, 프로세스가 크래시할 수 있고, 머신이 갑자기 전원이 꺼질 수 있으며, 네트워크가 임의로 메시지를 지연시키거나 삭제할 수 있다고 가정해야 합니다. 또한 `fsync` 후에 디스크에 작성된 데이터는 손실되지 않고, 메모리의 데이터는 손상되지 않으며, CPU의 곱셈 명령어는 항상 올바른 결과를 반환한다고 가정할 수도 있습니다.
+우리가 정확성, 무결성, 내결함성에 대해 논의한 모든 내용은 특정 일은 잘못될 수 있지만 다른 일은 잘못되지 않을 것이라는 가정하에 이루어졌습니다. 이를 우리의 시스템 모델이라고 부릅니다. 예를 들어, 프로세스가 크래시할 수 있고, 머신이 갑자기 전원이 꺼질 수 있으며, 네트워크가 임의로 메시지를 지연시키거나 삭제할 수 있다고 가정해야 합니다. 또한 `fsync` 후에 디스크에 작성된 데이터는 손실되지 않고, 메모리의 데이터는 손상되지 않으며, CPU의 곱셈 명령어는 항상 올바른 결과를 반환한다고 가정할 수도 있습니다.
 
 이러한 가정은 대부분 타당하며, 컴퓨터가 실수를 계속 한다고 끊임없이 걱정한다면 어떤 일도 하기 어려울 것이기 때문입니다. 전통적으로 시스템 모델은 결함에 대해 이진 접근 방식을 취합니다. 즉, 일부 일만 발생할 수 있고 다른 일은 결코 발생할 수 없다고 가정합니다. 그러나 실제로는 확률의 문제입니다. 어떤 일은 더 자주 발생하고 어떤 일은 덜 자주 발생합니다. 우리의 가정 위반이 실제로 발생할 정도로 빈번한지가 문제입니다.
 
-우리는 데이터가 메모리("하드웨어 및 소프트웨어 결함" 참조), 디스크("복제와 내구성" 참조), 네트워크("약한 형태의 거짓말" 참조)에서 손상될 수 있다는 것을 보았습니다. 아마도 이에 더 주의를 기울여야 할 것입니다. 충분히 큰 규모에서 운영한다면 매우 드문 일도 발생합니다.
+우리는 데이터가 메모리, 디스크, 네트워크에서 손상될 수 있다는 것을 보았습니다. 아마도 이에 더 주의를 기울여야 할 것입니다. 충분히 큰 규모에서 운영한다면 매우 드문 일도 발생합니다.
 
 소프트웨어 버그에 직면한 무결성 유지
 
@@ -10581,126 +8517,6 @@ HDFS 및 S3와 같은 시스템은 여전히 디스크가 대부분 정상적으
 다음으로, 모든 이 처리 작업이 결함 상황에서도 정확하게 유지되는 방법을 논의했습니다. 비동기 이벤트 처리, 엔드 투 엔드 요청 식별자를 사용한 멱등성 있는 작업, 비동기적으로 제약 조건 검사를 사용하여 확장 가능한 강력한 무결성 보장을 구현할 수 있다는 것을 보았습니다. 클라이언트는 검사가 통과될 때까지 기다리거나, 기다리지 않고 진행하여 제약 조건 위반 시 사과할 위험을 감수할 수 있습니다. 이 접근 방식은 분산 트랜잭션과 같은 전통적인 접근 방식보다 훨씬 더 확장 가능하고 견고하며 많은 비즈니스 프로세스 작동 방식에 부합합니다.
 
 애플리케이션을 데이터 플로우 주위로 구성하고 제약 조건을 비동기적으로 확인함으로써 대부분의 조정을 피하면서 무결성을 유지하면서도 결함 상황이나 지리적으로 분산된 시나리오에서도 잘 수행되는 시스템을 구축할 수 있습니다. 마지막으로, 데이터 무결성을 검증하고 손상을 감지하기 위해 감사를 사용하는 것에 대해 간략히 논의했으며, 블록체인에서 사용되는 기술도 이벤트 기반 시스템과 유사성을 가진다는 점을 언급했습니다.
-
-#### 참조
-
-[1 ] Rachid Belaid.“Postgres Full-Text Search Is Good Enough!” rachbelaid.com, July 2015. Archived at perma.cc/ZVP9-YDCB
-
-[2 ] Philippe Ajoux, Nathan Bronson, Sanjeev Kumar, Wyatt Lloyd, and Kaushik Veeraraghavan.“Challenges to Adopting Stronger Consistency at Scale.” At 15th USENIX Workshop on Hot Topics in Operating Systems (HotOS), May 2015.
-
-[3 ] Pat Helland and Dave Campbell.“Building on Quicksand.” At 3rd Biennial Conference on Innovative Data Systems Research (CIDR), January 2009. Archived at arxiv.org
-
-[4 ] Jessica Kerr.“Provenance and Causality in Distributed Systems.” jessitron.com, September 2016. Archived at perma.cc/DTD2-F8ZM
-
-[5 ] Jay Kreps.“The Log: What Every Software Engineer Should Know About Real-Time Data’s Unifying Abstraction.” engineering.linkedin.com, December 2013. Archived at perma.cc/2JHR-FR64
-
-[6 ] Pat Helland.“Life Beyond Distributed Transactions: An Apostate’s Opinion.” At 3rd Biennial Conference on Innovative Data Systems Research (CIDR), January 2007. Archived at perma.cc/2GZG-UZ65
-
-[7 ] Lionel A. Smith.“The Broad Gauge Story.” Journal of the Monmouthshire Railway Society, Summer 1985. Archived at perma.cc/DDK9-JA6X
-
-[8 ] Jacqueline Xu.“Online Migrations at Scale.” stripe.com, February 2017. Archived at perma.cc/ZQY2-EAU2
-
-[9 ] Flavio Santos and Robert Stephenson.“Changing the Wheels on a Moving Bus—Spotify’s Event Delivery Migration.” engineering.atspotify.com, October 2021. Archived at perma.cc/5C4V-G8EV
-
-[10 ] Molly Bartlett Dishman and Martin Fowler.“Agile Architecture.” At O’Reilly Software Architecture Conference, March 2015.
-
-[11 ] Nathan Marz and James Warren. Big Data: Principles and Best Practices of Scalable Real-Time Data Systems. Manning, 2015. ISBN: 9781617290343
-
-[12 ] Jay Kreps.“Questioning the Lambda Architecture.” oreilly.com, July 2014. Archived at perma.cc/PGH6-XUCH
-
-[13 ] Raul Castro Fernandez, Peter Pietzuch, Jay Kreps, Neha Narkhede, Jun Rao, Joel Koshy, Dong Lin, Chris Riccomini, and Guozhang Wang.“Liquid: Unifying Nearline and Offline Big Data Integration.” At 7th Biennial Conference on Innovative Data Systems Research (CIDR), January 2015. Archived at perma.cc/QMA9-8PKL
-
-[14 ] Dennis M. Ritchie and Ken Thompson.“The UNIX Time-Sharing System.” Communications of the ACM, volume 17, issue 7, pages 365–375, July 1974. doi:10.1145/361011.361061
-
-[15 ] Wes McKinney.“The Road to Composable Data Systems: Thoughts on the Last 15 Years and the Future.” wesmckinney.com, September 2023. Archived at perma.cc/J9SJ-886N
-
-[16 ] Eric A. Brewer and Joseph M. Hellerstein.“CS262a: Advanced Topics in Computer Systems.” Lecture notes, University of California, Berkeley, cs.berkeley.edu, August 2011. Archived at perma.cc/TE79-LGWU
-
-[17 ] Michael Stonebraker.“The Case for Polystores.” wp.sigmod.org, July 2015. Archived at perma.cc/G7J2-KR45
-
-[18 ] Jennie Duggan, Aaron J. Elmore, Michael Stonebraker, Magda Balazinska, Bill Howe, Jeremy Kepner, Sam Madden, David Maier, Tim Mattson, and Stan Zdonik.“The BigDAWG Polystore System.” ACM SIGMOD Record, volume 44, issue 2, pages 11–16, June 2015. doi:10.1145/2814710.2814713
-
-[19 ] David B. Lomet, Alan Fekete, Gerhard Weikum, and Mike Zwilling.“Unbundling Transaction Services in the Cloud.” At 3rd Biennial Conference on Innovative Data Systems Research (CIDR), January 2009. Archived at arxiv.org
-
-[20 ] Martin Kleppmann and Jay Kreps.“Kafka, Samza and the Unix Philosophy of Distributed Data.” IEEE Data Engineering Bulletin, volume 38, issue 4, pages 4–14, December 2015. Archived at perma.cc/BJM5-TJ4Z
-
-[21 ] John Hugg.“Winning Now and in the Future: Where Volt Active Data Shines.” voltactivedata.com, March 2016. Archived at perma.cc/44MP-3MWM
-
-[22 ] Felienne Hermans.“Spreadsheets Are Code.” At Code Mesh, November 2015.
-
-[23 ] Dan Bricklin and Bob Frankston.“VisiCalc: Information from Its Creators.” danbricklin.com. Archived at archive.org
-
-[24 ] D. Sculley, Gary Holt, Daniel Golovin, Eugene Davydov, Todd Phillips, Dietmar Ebner, Vinay Chaudhary, and Michael Young.“Machine Learning: The High-Interest Credit Card of Technical Debt.” At NIPS Workshop on Software Engineering for Machine Learning (SE4ML), December 2014. Archived at perma.cc/M3MD-U7WL
-
-[25 ] Peter Bailis, Alan Fekete, Michael J. Franklin, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“Feral Concurrency Control: An Empirical Investigation of Modern Application Integrity.” At ACM SIGMOD, June 2015. doi:10.1145/2723372.2737784
-
-[26 ] Guy Steele.“Re: Need for Macros (Was Re: Icon).” Email to ll1-discuss mailing list, people.csail.mit.edu, December 2001. Archived at perma.cc/K9X8-CJ65
-
-[27 ] Ben Stopford.“Microservices in a Streaming World.” At QCon London, March 2016.
-
-[28 ] Adam Bellemare. Building Event-Driven Microservices, 2nd edition. O’Reilly Media, 2025. ISBN: 9798341622180
-
-[29 ] Christian Posta.“Why Microservices Should Be Event Driven: Autonomy vs Authority.” blog.christianposta.com, May 2016. Archived at perma.cc/E6N9-3X92
-
-[30 ] Alex Feyerke.“Designing Offline-First Web Apps.” alistapart.com, December 2013. Archived at perma.cc/WH7R-S2DS
-
-[31 ] Martin Kleppmann.“Turning the Database Inside-out with Apache Samza.” At Strange Loop, September 2014. Archived at perma.cc/U6E8-A9MT
-
-[32 ] Sebastian Burckhardt, Daan Leijen, Jonathan Protzenko, and Manuel Fähndrich.“Global Sequence Protocol: A Robust Abstraction for Replicated Shared State.” At 29th European Conference on Object-Oriented Programming (ECOOP), July 2015. doi:10.4230/LIPIcs.ECOOP.2015.568
-
-[33 ] Evan Czaplicki and Stephen Chong.“Asynchronous Functional Reactive Programming for GUIs.” At 34th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI), June 2013. doi:10.1145/2491956.2462161
-
-[34 ] Eno Thereska, Damian Guy, Michael Noll, and Neha Narkhede.“Unifying Stream Processing and Interactive Queries in Apache Kafka.” confluent.io, October 2016. Archived at perma.cc/W8JG-EAZF
-
-[35 ] Frank McSherry.“Dataflow as Database.” github.com, July 2016. Archived at perma.cc/384D-DUFH
-
-[36 ] Peter Alvaro.“I See What You Mean.” At Strange Loop, September 2015.
-
-[37 ] Nathan Marz.“Trident: A High-Level Abstraction for Realtime Computation.” blog.x.com, August 2012. Archived at archive.org
-
-[38 ] Edi Bice.“Low Latency Web Scale Fraud Prevention with Apache Samza, Kafka and Friends.” At Merchant Risk Council MRC Vegas Conference, March 2016. Archived at perma.cc/T3H5-QN3R
-
-[39 ] Charity Majors.“The Accidental DBA.” charity.wtf, October 2016. Archived at perma.cc/6ANP-ARB6
-
-[40 ] Arthur J. Bernstein, Philip M. Lewis, and Shiyong Lu.“Semantic Conditions for Correctness at Different Isolation Levels.” At ICDE, February 2000. doi:10.1109/ICDE.2000.839387
-
-[41 ] Sudhir Jorwekar, Alan Fekete, Krithi Ramamritham, and S. Sudarshan.“Automating the Detection of Snapshot Isolation Anomalies.” At VLDB, September 2007.
-
-[42 ] Kyle Kingsbury.“Distributed Systems Safety Research.” jepsen.io.
-
-[43 ] Michael Jouravlev.“Redirect After Post.” theserverside.com, August 2004. Archived at archive.org
-
-[44 ] Jerome H. Saltzer, David P. Reed, and David D. Clark.“End-To-End Arguments in System Design.” ACM Transactions on Computer Systems, volume 2, issue 4, pages 277–288, November 1984. doi:10.1145/357401.357402
-
-[45 ] Peter Bailis, Alan Fekete, Michael J. Franklin, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica.“Coordination Avoidance in Database Systems.” Proceedings of the VLDB Endowment, volume 8, issue 3, pages 185–196, November 2014. doi:10.14778/2735508.2735509, extended version published as arXiv:1402.2237
-
-[46 ] Alex Yarmula.“Strong Consistency in Manhattan.” blog.x.com, March 2016. Archived at archive.org
-
-[47 ] Martin Kleppmann, Alastair R. Beresford, and Boerge Svingen.“Online Event Processing: Achieving Consistency Where Distributed Transactions Have Failed.” Communications of the ACM, volume 62, issue 5, pages 43–49, May 2019. doi:10.1145/3312527
-
-[48 ] Jim Gray.“The Transaction Concept: Virtues and Limitations.” At VLDB, September 1981. Archived at perma.cc/8VPT-N5H6
-
-[49 ] Hector Garcia-Molina and Kenneth Salem.“Sagas.” At SIGMOD, May 1987. doi:10.1145/38713.38742
-
-[50 ] Annamalai Gurusami and Daniel Price.“Bug #73170: Duplicates in Unique Secondary Index Because of Fix of Bug#68021.” bugs.mysql.com, July 2014. Archived at perma.cc/P6BV-W7JJ
-
-[51 ] Gary Fredericks.“Postgres Serializability Bug.” github.com, September 2015. Archived at perma.cc/N8UP-2822
-
-[52 ] Xiao Chen.“HDFS DataNode Scanners and Disk Checker Explained.” blog.cloudera.com, December 2016. Archived at perma.cc/6S36-X98L
-
-[53 ] Daniel Persson.“How Does Ceph Scrubbing Work?” youtube.com, March 2022.
-
-[54 ] Jay Kreps.“Getting Real About Distributed System Reliability.” blog.empathybox.com, March 2012. Archived at perma.cc/9B5Q-AEBW
-
-[55 ] Martin Fowler.“The LMAX Architecture.” martinfowler.com, July 2011. Archived at perma.cc/5AV4-N6RJ
-
-[56 ] Sam Stokes.“Move Fast with Confidence.” five-eights.com, July 2016. Archived at perma.cc/J8C6-DHXB
-
-[57 ] Ralph C. Merkle.“A Digital Signature Based on a Conventional Encryption Function.” At CRYPTO ’87, August 1987. doi:10.1007/3-540-48184-2_32
-
-[58 ] Ben Laurie.“Certificate Transparency.” ACM Queue, volume 12, issue 8, pages 10–19, August 2014. doi:10.1145/2668152.2668154
-
-[59 ] Mark D. Ryan.“Enhanced Certificate Transparency and End-to-End Encrypted Mail.” At NDSS, February 2014. doi:10.14722/ndss.2014.23379
 
 <!-- Source: ch14.html -->
 
@@ -10888,111 +8704,3 @@ HDFS 및 S3와 같은 시스템은 여전히 디스크가 대부분 정상적으
 마지막으로, 이 마지막 장에서 우리는 한 걸음 물러나 데이터 집약적 애플리케이션 구축의 윤리적 측면을 살펴보았습니다. 데이터가 선을 행하는 데 사용될 수 있지만, 사람들의 삶에 심각한 영향을 미치는 결정을 내리고 항소하기 어렵게 만들거나, 차별과 착취를 초래하고, 감시를 정상화하며, 친밀한 정보를 노출하는 등 상당한 해를 끼칠 수 있다는 것을 보았습니다. 또한 데이터 유출 위험이 있으며, 의도된 좋은 용도가 의도하지 않은 결과를 초래할 수 있다는 것을 확인했습니다.
 
 소프트웨어와 데이터가 세상에 미치는 영향이 크기 때문에, 우리는 엔지니어로서 우리가 살고 싶은 세상을 만들기 위해 노력해야 할 책임이 있습니다: 사람들을 인간성과 존중으로 대하는 세상을요. 그 목표를 향해 함께 노력합시다.
-
-#### 참조
-
-[1 ] David Schmudde.“What If Data Is a Bad Idea?” schmud.de, August 2024. Archived at perma.cc/ZXU5-XMCT
-
-[2 ] Association for Computing Machinery.“ACM Code of Ethics and Professional Conduct.” acm.org, 2018. Archived at perma.cc/SEA8-CMB8
-
-[3 ] Igor Perisic.“Making Hard Choices: The Quest for Ethics in Machine Learning.” linkedin.com, November 2016. Archived at perma.cc/DGF8-KNT7
-
-[4 ] John Naughton.“Algorithm Writers Need a Code of Conduct.” theguardian.com, December 2015. Archived at perma.cc/TBG2-3NG6
-
-[5 ] Deborah G. Johnson and Mario Verdicchio.“Ethical AI Is Not About AI.” Communications of the ACM, volume 66, issue 2, pages 32–34, January 2023. doi:10.1145/3576932
-
-[6 ] Ben Green.“‘Good’ Isn’t Good Enough.” At NeurIPS Joint Workshop on AI for Social Good, December 2019. Archived at perma.cc/H4LN-7VY3
-
-[7 ] Marc Steen.“Ethics as a Participatory and Iterative Process.” Communications of the ACM, volume 66, issue 5, pages 27–29, April 2023. doi:10.1145/3550069
-
-[8 ] Logan Kugler.“What Happens When Big Data Blunders?” Communications of the ACM, volume 59, issue 6, pages 15–16, June 2016. doi:10.1145/2911975
-
-[9 ] Miri Zilka.“Algorithms and the Criminal Justice System: Promises and Challenges in Deployment and Research.” At University of Cambridge Security Seminar Series, March 2023. Archived at archive.org
-
-[10 ] Bill Davidow.“Welcome to Algorithmic Prison.” theatlantic.com, February 2014. Archived at archive.org
-
-[11 ] Don Peck.“They’re Watching You at Work.” theatlantic.com, December 2013. Archived at perma.cc/YR9T-6M38
-
-[12 ] Leigh Alexander.“Is an Algorithm Any Less Racist Than a Human?” theguardian.com, August 2016. Archived at perma.cc/XP93-DSVX
-
-[13 ] Jesse Emspak.“How a Machine Learns Prejudice.” scientificamerican.com, December 2016. perma.cc/R3L5-55E6
-
-[14 ] Rohit Chopra, Kristen Clarke, Charlotte A. Burrows, and Lina M. Khan.“Joint Statement on Enforcement Efforts Against Discrimination and Bias in Automated Systems.” ftc.gov, April 2023. Archived at perma.cc/YY4Y-RCCA
-
-[15 ] Maciej Cegłowski.“The Moral Economy of Tech.” idlewords.com, June 2016. Archived at perma.cc/L8XV-BKTD
-
-[16 ] Greg Nichols.“Artificial Intelligence in Healthcare Is Racist.” zdnet.com, November 2020. Archived at perma.cc/3MKW-YKRS
-
-[17 ] Cathy O’Neil. Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy. Crown Publishing, 2016. ISBN: 9780553418811
-
-[18 ] Julia Angwin.“Make Algorithms Accountable.” nytimes.com, August 2016. Archived at archive.org
-
-[19 ] Bryce Goodman and Seth Flaxman.“European Union Regulations on Algorithmic Decision-Making and a ‘Right to Explanation.’” At ICML Workshop on Human Interpretability in Machine Learning, June 2016. Archived at arxiv.org
-
-[20 ] United States Senate Committee on Commerce, Science, and Transportation, Office of Oversight and Investigations, Majority Staff.“A Review of the Data Broker Industry: Collection, Use, and Sale of Consumer Data for Marketing Purposes.” Staff Report, commerce.senate.gov, December 2013. Archived at perma.cc/32NV-YWLQ
-
-[21 ] Stephanie Assad, Robert Clark, Daniel Ershov, and Lei Xu.“Algorithmic Pricing and Competition: Empirical Evidence from the German Retail Gasoline Market.” Journal of Political Economy, volume 132, issue 3, pages 723–771, March 2024. doi:10.1086/726906
-
-[22 ] Donella H. Meadows and Diana Wright. Thinking in Systems: A Primer. Chelsea Green Publishing, 2008. ISBN: 9781603580557
-
-[23 ] Daniel J. Bernstein.“Listening to a ‘big data’/‘data science’ talk. Mentally translating ‘data’ to '‘surveillance’: ‘…everything starts with surveillance…’” x.com, May 2015. Archived at perma.cc/EY3D-WBBJ
-
-[24 ] Marc Andreessen.“Why Software Is Eating the World.” a16z.com, August 2011. Archived at perma.cc/3DCC-W3G6
-
-[25 ] J. M. Porup.“‘Internet of Things’ Security Is Hilariously Broken and Getting Worse.” arstechnica.com, January 2016. Archived at archive.org
-
-[26 ] Bruce Schneier. Data and Goliath: The Hidden Battles to Collect Your Data and Control Your World. W. W. Norton, 2015. ISBN: 9780393352177
-
-[27 ] The Grugq.“Nothing to Hide.” grugq.tumblr.com, April 2016. Archived at perma.cc/BL95-8W5M
-
-[28 ] Federal Trade Commission.“FTC Takes Action Against General Motors for Sharing Drivers’ Precise Location and Driving Behavior Data Without Consent.” ftc.gov, January 2025. Archived at perma.cc/3XGV-3HRD
-
-[29 ] Tony Beltramelli.“Deep-Spying: Spying Using Smartwatch and Deep Learning.” Masters thesis, IT University of Copenhagen, December 2015. Archived at arxiv.org
-
-[30 ] Shoshana Zuboff.“Big Other: Surveillance Capitalism and the Prospects of an Information Civilization.” Journal of Information Technology, volume 30, issue 1, pages 75–89, April 2015. doi:10.1057/jit.2015.5
-
-[31 ] Michiel Rhoen.“Beyond Consent: Improving Data Protection Through Consumer Protection Law.” Internet Policy Review, volume 5, issue 1, March 2016. doi:10.14763/2016.1.404
-
-[32 ]“Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016.” Official Journal of the European Union, L 119/1, May 2016.
-
-[33 ] UK Information Commissioner’s Office.“What Is the ‘Legitimate Interests’ Basis?” ico.org.uk. Archived at perma.cc/W8XR-F7ML
-
-[34 ] Tristan Harris.“How a Handful of Tech Companies Control Billions of Minds Every Day.” At TED2017, April 2017. Archived at archive.org
-
-[35 ] Carina C. Zona.“Consequences of an Insightful Algorithm.” At GOTO Berlin, November 2016.
-
-[36 ] Imanol Arrieta Ibarra, Leonard Goff, Diego Jiménez Hernández, Jaron Lanier, and E. Glen Weyl.“Should We Treat Data as Labor? Moving Beyond ‘Free.’” American Economic Association Papers Proceedings, volume 108, pages 38–42, May 2018. doi:10.1257/pandp.20181003
-
-[37 ] Bruce Schneier.“Data Is a Toxic Asset, So Why Not Throw It Out?” schneier.com, March 2016. Archived at perma.cc/4GZH-WR3D
-
-[38 ] Cory Scott.“Data is not toxic—which implies no benefit—but rather hazardous material, where we must balance need vs. want.” x.com, March 2016. Archived at perma.cc/CLV7-JF2E
-
-[39 ] Mark Pesce.“Data Is The New Uranium—Incredibly Powerful And Amazingly Dangerous.” theregister.com, November 2024. Archived at perma.cc/NV8B-GYGV
-
-[40 ] Bruce Schneier.“Mission Creep: When Everything Is Terrorism.” schneier.com, July 2013. Archived at perma.cc/QB2C-5RCE
-
-[41 ] Lena Ulbricht and Maximilian von Grafenstein.“Big Data: Big Power Shifts?” Internet Policy Review, volume 5, issue 1, March 2016. doi:10.14763/2016.1.406
-
-[42 ] Ellen P. Goodman and Julia Powles.“Facebook and Google: Most Powerful and Secretive Empires We’ve Ever Known.” theguardian.com, September 2016. Archived at perma.cc/8UJA-43G6
-
-[43 ] Judy Estrin and Sam Gill.“The World Is Choking on Digital Pollution.” washingtonmonthly.com, January 2019. Archived at perma.cc/3VHF-C6UC
-
-[44 ] A. Michael Froomkin.“Regulating Mass Surveillance as Privacy Pollution: Learning from Environmental Impact Statements.” University of Illinois Law Review, volume 2015, issue 5, August 2015. Archived at perma.cc/24ZL-VK2T
-
-[45 ] Pengyuan Wang, Li Jiang, and Jian Yang.“The Early Impact of GDPR Compliance on Display Advertising: The Case of an Ad Publisher.” Journal of Marketing Research, volume 61, issue 1, April 2023. doi:10.1177/00222437231171848
-
-[46 ] Johnny Ryan.“Don’t Be Fooled by Meta’s Fine for Data Breaches.” The Economist, May 2023. Archived at perma.cc/VCR6-55HR
-
-[47 ] Jessica Leber.“Your Data Footprint Is Affecting Your Life in Ways You Can’t Even Imagine.” fastcompany.com, March 2016. Archived at archive.org
-
-[48 ] Maciej Cegłowski.“Haunted by Data.” idlewords.com, October 2015. Archived at archive.org
-
-[49 ] Sam Thielman.“You Are Not What You Read: Librarians Purge User Data to Protect Privacy.” theguardian.com, January 2016. Archived at archive.org
-
-[50 ] Jez Humble.“It’s a cliché that people get into tech to ‘change the world.’ So then, you have to actually consider what the impact of your work is on the world. The idea that you can or should exclude societal and political discussions in tech is idiotic. It means you’re not doing your job.” x.com, April 2021. Archived at perma.cc/3NYS-MHLC
-
-
-## 참고문헌 (자동 생성)
-
-- `Scale`
-- `Scale:`

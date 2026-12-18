@@ -1034,7 +1034,7 @@ plt.show()
 
 가장 흔하게 사용되는 활성화 함수들은 다음과 같으며 그 형태는 그림 1-3에 나와 있다.
 
-![](images/63d299464ad8501f7b704272bba1dae7b69c10cb449bef092da5815d0e196e.jpg)
+![](images/63d299464ad8501f7b704272bba1dae7b69c10cb449bef092da5815d0e196e20.jpg)
 
 이러한 일반적인 활성화 함수들에 대한 좀 더 자세한 내용:
 
@@ -1203,11 +1203,11 @@ DNA와 단백질이 어떻게 작동하는지는 곧 더 자세히 살펴본다.
 
 생화학 전공 학생들은 종종 20가지 아미노산의 이름, 구조, 1글자 약어를 모두 암기해야 하지만(우리가 어떻게 아는지 묻지 마라), 여기서는 기능적 역할에 집중하는 것이 더 실용적이다(그림 2-2에 요약됨).
 
-![](images/a08cc3a8b5c11e6c3133d7cd42c9eccff848080320d979e5a70fe6e429500e.jpg)
+![](images/a08cc3a8b5c11e6c3133d7cd42c9eccff848080320d979e5a70fe6e429500e02.jpg)
 
 예를 들어, D(아스파르트산)와 E(글루탐산)는 모두 음전하를 띠며 단백질의 기능을 크게 바꾸지 않고도 종종 서로 교체될 수 있다. 하지만 다른 아미노산들은 훨씬 더 구체적인 역할을 맡으며 단 하나의 치환만으로도 단백질이 접히거나 작동하는 방식이 극적으로 바뀔 수 있다. 때로는 심각한 결과를 초래하기도 한다. 실제로 많은 유전 질환이 이런 점 돌연변이(Point mutation)에서 비롯된다. 유명한 예로 낫 모양 적혈구 빈혈(Sickle cell anemia)이 있는데, 이는 헤모글로빈 유전자의 단 한 글자 변화로 친수성 아미노산(E)이 소수성 아미노산(V)으로 교체되어 결국 적혈구의 모양이 변하게 되는 질환이다.
 
-![](images/f653e3ea311c33f6be0134ebfdf59920b15c65df9e0646825968e270425b32e.jpg)
+![](images/f653e3ea311c33f6be0134ebfdf59920b15c65df9e0646825968e270425b32e7.jpg)
 
 단백질 구조에 대한 소개를 마쳤으니, 이제 단백질이 세포에서 실제로 어떤 일을 하는지, 즉 기능을 살펴본다.
 
@@ -1319,7 +1319,7 @@ pdbview.show()
 
 함께 제공되는 Colab 노트북에서 이 코드를 실행하면 선택한 단백질의 대화형 3D 렌더링이 표시된다. 콜라겐 시각화의 스크린샷은 그림 2-3에 나와 있다.
 
-![](images/91f62242c12a4d76f32dd65f0bdcec5a1ee2eeef2a3a174b7091744c4e99f.jpg)
+![](images/91f62242c12a4d76f32dd65f0bdcec5a1ee2eeef2a3a174b7091744c4e99f684.jpg)
 
 인슐린이나 프로테아좀과 같은 다른 예시들도 확인하며 단백질의 놀라운 구조적 다양성을 감상해 보라. 단백질의 모양은 종종 특화된 역할을 반영한다. 예를 들어, 콜라겐의 길고 탄력 있는 구조는 신체의 많은 조직에서 발견되는 유연하고 지지력 있는 골격으로서의 기능과 관련이 있다.
 
@@ -1388,7 +1388,7 @@ tiny_protein Indices
 
 정수 서열이 주어지면 이를 원-핫 인코딩으로 변환할 수 있다.
 
-![](images/4dc8266c5f9d9fc5daae6bcdef42c3ab478161721bbc5658d92fdab32c56b2c.jpg)
+![](images/4dc8266c5f9d9fc5daae6bcdef42c3ab478161721bbc5658d92fdab32c56b2c2.jpg)
 
 
 * 결과 행렬의 모양은 이며 여기서 5개의 각 행은 서열의 한 아미노산에 해당하고 각 열은 20가지 표준 아미노산 중 하나를 나타낸다.
@@ -1517,7 +1517,7 @@ fig.set_xlabel("First Dimension")
 fig.set_ylabel("Second Dimension");
 ```
 
-![](images/abf29780b7262303577fa1dc37294f01c8cb1cbf32ec054796663104ac01c9f.jpg)
+![](images/abf29780b7262303577fa1dc37294f01c8cb1cbf32ec054796663104ac01c9f8.jpg)
 
 유사한 유형의 토큰이 2D 임베딩 공간에서 클러스터를 형성하는지 확인하기 위해, 알려진 아미노산 특성(이 장의 앞부분에서 보여준 것과 같은)을 사용하여 각 토큰에 레이블을 붙이고 그림 2-7과 같이 t-SNE 투영을 다시 그려본다:
 
@@ -1540,7 +1540,7 @@ texts = [ fig.text(point["first_dim"], point["second_dim"], point["token']) for_
 adjust_text( texts, expand=(1.5, 1.5), arrowprops = dict(arrowstyle = "->" , color = "grey") );
 ```
 
-![](images/02eac39617ac59f17b76e562ef2e5486e1b95c5b8c2ef863b7f676aa94e.jpg)
+![](images/02eac39617ac59f17b76e562ef2e5486e1b95c5b8c2ef863b7f676aa94e18756.jpg)
 
 유사한 생화학적 특성을 가진 토큰들은 함께 클러스터를 형성하는 경향이 있다. 예를 들어, F, Y, W와 같은 소수성 아미노산은 우측 상단에 그룹화되는 반면, `<cls>` 및 ${ < } { \ominus } { 0 } { \mathsf { S } } { > }$와 같은 특수 목적 토큰들은 그림의 좌측에 함께 나타난다.
 
@@ -1620,7 +1620,7 @@ pltxticks(rotation=90)
 plt.title("Model Probabilities for the Masked Amino Acid");
 ```
 
-![](images/39abc629562c4d28d6e41191f2ddc01ed1379ee3dc6f57b6b0de436acf.jpg)
+![](images/39abc629562c4d28d6e41191f2ddc01ed1379ee3dc6f57b6b0de436acf408286.jpg)
 마스킹된 아미노산에 대한 모델의 확률.
 
 이 코드를 서열을 마스킹하고, 예측을 수행하고, 예측 결과를 그리는 메서드를 가진 더 일반적인 형태인 `MaskPredictor`로 다시 작성해 본다:
@@ -1669,7 +1669,7 @@ class MaskPredictor:
 MaskPredictor(tokenizer, model=masked_lm_model).plotpredictions( sequence=insulin_sequence, mask_index=26 );
 ```
 
-![](images/df35e33723163f52d93720a6d8945e8afbb707e564ddf757b884df94f3c5e1c.jpg)
+![](images/df35e33723163f52d93720a6d8945e8afbb707e564ddf757b884df94f3c5e1c9.jpg)
 
 이 사례에서 모델은 특정 아미노산을 강하게 선호하지 않는다. A, T, S를 포함한 여러 아미노산에 중간 정도의 확률을 할당한다(모델은 실제 아미노산인 N에 상당히 낮은 확률을 할당한다). 이러한 불확실성은 해당 위치의 생화학적 유연성을 반영할 수 있다. 단백질의 일부 영역은 중복성, 구조적 유연성 또는 엄격한 기능적 제약의 부재로 인해 서로 다른 잔기를 수용할 수 있다. 이런 위치는 종종 "허용적인(Permissive)" 위치라고 불리며 단백질의 무질서한(구조가 없는) 영역이나 표면 영역에서 흔히 볼 수 있다.
 
@@ -2043,7 +2043,7 @@ sequence_df.groupby("EntryID")["term"].nunique().plot.hist( bins=100,figsize=(5,
 ) plt.xlabel("Number of Molecular Function Annotations per Protein") pltylabel("Frequency (log scale)") plt.title("Distribution of Function Counts per Protein") plt.tight.layout()
 ```
 
-![](images/fdc3ac58074c4de95b756a38ded97a401a1d2b7f7bc88a003bb423d1ab5a85b.jpg)
+![](images/fdc3ac58074c4de95b756a38ded97a401a1d2b7f7bc88a003bb423d1ab5a85b4.jpg)
 단백질당 기능 수의 분포
 
 이러한 패턴은 복잡한 생물학적 현실을 반영한다. 많은 단백질이 하나의 잘 정의된 기능을 수행하지만 다른 단백질들은 광범위한 분자 역할에 관여한다. 예를 들어, 어떤 단백질은 효소로 작용하고 다른 분자와 결합하며 여러 경로에 참여하기도 한다. 머신러닝 관점에서 이는 우리 모델이 단일 단백질에 여러 기능 레이블을 할당할 수 있어야 하며 일부 레이블이 다른 레이블보다 훨씬 더 희귀하다는 사실에 대처해야 함을 의미한다.
@@ -2593,7 +2593,7 @@ pltlegend(loc = "center left",bbox_toanchor=(1,0.5))
 ax[1].set_title("Validation metrics over training steps.");
 ```
 
-![](images/2025a2f49962dd16ad48012f6cac27ce17c3d6b0f20b0801604904e65f894f.jpg)
+![](images/2025a2f49962dd16ad48012f6cac27ce17c3d6b0f20b0801604904e65f894f17.jpg)
 
 왼쪽 패널에서 훈련 손실과 검증 손실 모두 처음 약 ${ \sim } 3 0$단계 내에 급격히 떨어지고 안정화되는 것을 관찰할 수 있다. 이는 일반적인 학습 곡선으로, 상당한 불안정성(예: 큰 급증 또는 발산) 없이 빠른 수렴이 일어났음을 나타낸다. 동결된 사전 훈련 임베딩 위에서 작동하는 얕은 MLP 모델이 데이터 속 쉬운 신호를 빠르게 잡아냈다는 뜻이기도 한다.
 
@@ -2831,7 +2831,7 @@ sns.barplot( x="description",  y = "value",  hue = "variable",  data = best_perf
 ) ax.set_title("The model's 20 best performing protein functions") ax.set_ylabel("Validation auPRC") plt.ricks(rotation=90);
 ```
 
-![](images/e71e7205d09352ebf28192208d258088c0199b581c471db3d244f3fc6bd.jpg)
+![](images/e71e7205d09352ebf28192208d258088c0199b581c471db3d244f3fc6bd71890.jpg)
 
 그림에서 높은 성능을 보이는 많은 단백질 기능은 막 또는 신호 전달 역할(예: GPCR 활성, 키나아제 활성, 막관통 수용체 활성)과 관련이 있다. 한 가지 가능한 이유는 이 기능들이 종종 막관통 헬릭스(Transmembrane helix)나 촉매 도메인(Catalytic domain)과 같이 모델이 학습하기 더 쉬운 잘 보존된 서열 특징을 포함하기 때문일 수 있다. 추측이긴 하지만 이는 강한 구조적 또는 생화학적 모티프와 연결된 기능이 더 문맥 의존적인 역할보다 더 명확한 서열 수준의 신호를 생성할 수 있다는 아이디어와 일치한다.
 
@@ -2962,7 +2962,7 @@ DNA는 유전의 분자이며 생명의 근본적인 코드이다. 1953년 왓�
 
 이러한 미스터리들은 유전자 조절의 핵심이며 점점 더 많은 딥러닝 기술이 이를 탐구하는 데 도움을 주고 있다.
 
-![](images/7cb67527c70a1e04375a4154837c47f21e15508a08e3dce8687c5a018590a7a.jpg)
+![](images/7cb67527c70a1e04375a4154837c47f21e15508a08e3dce8687c5a018590a7a9.jpg)
 
 ### 코딩 및 비코딩 영역
 
@@ -2982,7 +2982,7 @@ TF는 발달 가이드부터 세포가 스트레스나 감염에 반응하는 �
 
 이러한 상호작용을 더 구체적으로 보여주기 위해, 그림 3-2는 DNA에 결합된 서로 다른 TF의 결정 구조를 보여준다.
 
-![](images/b3b8f62a7d41c295e07295ea48aa6d083dbd485dc2ce6ecb84123557bd3397e.jpg)
+![](images/b3b8f62a7d41c295e07295ea48aa6d083dbd485dc2ce6ecb84123557bd3397e9.jpg)
 
 하지만 살아있는 세포에서 일치하는 모든 모티프가 실제로 결합되는 것은 아니다. 사실, 게놈에는 실제 결합 이벤트보다 훨씬 더 많은 모티프 일치 사례가 존재한다. 결합은 다음과 같은 많은 추가 요인에 달려 있기 때문이다.
 
@@ -3094,7 +3094,7 @@ CNN이 국소 패턴 탐지에 뛰어나다면, 트랜스포머는 서열의 먼
 
 높은 수준에서 볼 때, 어텐션은 서열 내의 다른 모든 토큰으로부터 정보를 통합함으로써 각 토큰의 임베딩을 풍부하게 만드는 과정이다. 그림 3-3에서 볼 수 있듯이, 이는 각 토큰이 문맥을 더 잘 인식하도록 만든다.
 
-![](images/19ff60e7131bc98b3ff03b8a82e43ce00aad0933235f1080e4881726d13e.jpg)
+![](images/19ff60e7131bc98b3ff03b8a82e43ce00aad0933235f1080e4881726d13e0021.jpg)
 
 어텐션의 작동 방식을 간략히 설명하겠다. 모델은 먼저 학습된 선형 변환을 통해 입력 임베딩의 세 가지 버전인 쿼리(Queries, Q), 키(Keys, K), 값(Values, V)을 생성한다. 각 쿼리는 내적을 사용하여 모든 키와 비교되며 한 토큰이 다른 토큰과 얼마나 관련 있는지 반영하는 점수를 생성한다. 이 점수들은 소프트맥스(softmax) 함수를 통해 정규화되어 어텐션 가중치(attention weights)를 생성한다. 마지막으로, 각 토큰의 새로운 임베딩은 값 벡터들의 가중치 합으로 계산되며 어텐션 가중치가 각 값이 기여하는 정도를 결정한다.
 
@@ -3679,7 +3679,7 @@ sns.lineplot(
 )
 ```
 
-![](images/5f5ae7c679c2491e53af36c0d350601471f7815a72f5a433638ea77d1895d.jpg)
+![](images/5f5ae7c679c2491e53af36c0d350601471f7815a72f5a433638ea77d1895d238.jpg)
 
 작동하는 모델, 데이터셋, 그리고 손실이 감소하는 훈련 과정에 도달한 이 단계는 주요 이정표이다. 이 장의 나머지 부분은 이 토대를 개선하고 확장하는 데 중점을 둔다.
 
@@ -3959,7 +3959,7 @@ plot_binding_site(
 );
 ```
 
-![](images/e802b55145d9a5fc5d58fe9518d33aafcbc0f43b193f5738b4bf1a20d.jpg)
+![](images/e802b55145d9a5fc5d58fe9518d33aafcbc0f43b193f5738b4bf1a20d9664303.jpg)
 
 값의 순위를 매겨 가장 영향력 있는 돌연변이를 식별할 수 있다. 이 경우, 가장 큰 증가는 92번 위치의 염기를 $\mathrm { G } \rightarrow \mathrm { C }$ 로 돌연변이시켰을 때($3. \%$ 증가) 나타나고 가장 큰 감소는 102번 위치의 염기를 $\mathrm { G } \rightarrow \mathrm { T }$ 로 돌연변이시켰을 때($-20. \%$ 감소) 나타난다.
 
@@ -4081,7 +4081,7 @@ plot_binding_site(
 
 ISM과 마찬가지로 대부분의 위치는 예측에 거의 영향을 미치지 않는 반면, 중앙 영역(대략 90~110번 위치)은 강한 그래디언트를 나타낸다. 이는 모델이 예측할 때 가장 민감하게 반응하는 염기들을 반영한다. 그러나 입력 그래디언트는 ISM과 중요한 차이점이 있다. 값들이 이산적인 돌연변이를 나타내도록 제한되지 않으며 각 위치에 현재 존재하는 염기조차도 0이 아닌 그래디언트를 가질 수 있다. 이는 그래디언트가 실제 돌연변이가 아니라 해당 염기의 활성화가 미세하게 증가할 때 모델의 출력이 어떻게 변할지를 설명하기 때문이다. 이로 인해 그래디언트는 조금 더 추상적이지만 더 유연하고 계산 효율적이다.
 
-![](images/972dcaa9e96c36cfc11cc7c510b92c2333b59656c43f18e5d860455c39335e.jpg)
+![](images/972dcaa9e96c36cfc11cc7c510b92c2333b59656c43f18e5d860455c39335e59.jpg)
 
 이 영역을 더 자세히 살펴보기 위해, 그림 3-13에서 90:110 염기 영역을 확대하고 실제 염기 레이블을 붙여 본다.
 
@@ -4133,21 +4133,21 @@ plot_10_gradients(state, valid_ds, target_label=1)
 
 ![](images/d1ba5da5f82da088144b036cf1760f9b4e2ca133e91ce44efab5a9ee58c328eb.jpg)
 
-![](images/2c599c0c1cd8ce7126cf0699cf9b705043bad4c4ad47882d07dddf78dcb.jpg)
+![](images/2c599c0c1cd8ce7126cf0699cf9b705043bad4c4ad47882d07dddf78dcb67355.jpg)
 
 ![](images/bfeeb55a3976f26571bb2081ac5dd0c77d10779d1d2b219b4cd0873fb2353f8a.jpg)
 
-![](images/8b87ea7301ce89341a4e84f8f59b24a700bcab52af9237ce1c40444eedb174c.jpg)
+![](images/8b87ea7301ce89341a4e84f8f59b24a700bcab52af9237ce1c40444eedb174c6.jpg)
 
 ![](images/2fa0f243351882bca6d2aeb72d5ce0cab11335da992f53cfbec40152236b9cac.jpg)
 
-![](images/cbf4ae23635a383a4e9f1e1d7bc0cfd9c9a6c86f1e5977b1851402188cdb89e.jpg)
+![](images/cbf4ae23635a383a4e9f1e1d7bc0cfd9c9a6c86f1e5977b1851402188cdb89e9.jpg)
 
 ![](images/d6b87605cc6656669e93387642c53008f049b9da796577576d77ffd03ba01a8f.jpg)
 
 ![](images/7876291cb2d38265dca65cfdf2715b00f16c6a32488ca0c550f0b7f610defbac.jpg)
 
-![](images/39d787e3e37657d42d5b06d3a7b4fac5f99c8ed58c783ad5917c999474bb0d.jpg)
+![](images/39d787e3e37657d42d5b06d3a7b4fac5f99c8ed58c783ad5917c999474bb0d64.jpg)
 
 이 그래디언트들은 사례 전체에서 일관된 중앙 패턴을 보여주며 이는 모델이 서열 내 중앙에 위치한 모티프를 학습했음을 나타낸다. 중요한 영역의 너비는 약간씩 다르지만 신호는 강력하고 국소화되어 있다.
 
@@ -4157,21 +4157,21 @@ plot_10_gradients(state, valid_ds, target_label=1)
 plot_10_gradients(state, valid_ds, target_label=0)
 ```
 
-![](images/9119a46c401f9d4f7417f31a743b31b977598c9f78c61afc0d90e337e35818a.jpg)
+![](images/9119a46c401f9d4f7417f31a743b31b977598c9f78c61afc0d90e337e35818a4.jpg)
 
 ![](images/4249a3b6d719fc2e5e0b24763f31951f1b780a7ac325b1baf7d6f6637025a7bb.jpg)
 
-![](images/8d2bfc6f4a1177688ec71a25c8cfd35177d6b44e91cade1e438c8c39dded.jpg)
+![](images/8d2bfc6f4a1177688ec71a25c8cfd35177d6b44e91cade1e438c8c39dded8837.jpg)
 
-![](images/a9b718c669e49c008b20d4256b32fd2588248447ea6521ab7a2315a4fd74fd.jpg)
+![](images/a9b718c669e49c008b20d4256b32fd2588248447ea6521ab7a2315a4fd74fd11.jpg)
 
-![](images/09c407970d517792f4a04c29aca6166b33344770dc3a3bf8a26f0272e10f.jpg)
+![](images/09c407970d517792f4a04c29aca6166b33344770dc3a3bf8a26f0272e10f5757.jpg)
 
-![](images/51413ec25dd2416354117edc83f03599eb3a5ed734db500e409389f5fa.jpg)
+![](images/51413ec25dd2416354117edc83f03599eb3a5ed734db500e409389f5fa029837.jpg)
 
-![](images/9fa8203ea3e5b44570c518215fd01f6e4f57f665135048bded7ddcc3877a9db.jpg)
+![](images/9fa8203ea3e5b44570c518215fd01f6e4f57f665135048bded7ddcc3877a9db3.jpg)
 
-![](images/37cbc7d60ec7497b499dde08de6cf00abcc2a05616d7ecb5069486da4f.jpg)
+![](images/37cbc7d60ec7497b499dde08de6cf00abcc2a05616d7ecb5069486da4f944650.jpg)
 
 ![](images/dc2fd8a69fd38fdd887b855b8c0469d0b0a5bec63a2ec3ce8d9cd6a2efa2b76a.jpg)
 
@@ -4272,7 +4272,7 @@ plt.ylabel("Learning Rate")
 plt.xlabel("Step")
 ```
 
-![](images/6566bb34efc59000efa73dbe63a87bf50bd1056be3547f874623e51b1795ad.jpg)
+![](images/6566bb34efc59000efa73dbe63a87bf50bd1056be3547f874623e51b1795ad36.jpg)
 
 데이터셋과 아키텍처가 상당히 단순하더라도 이러한 추가 요소들은 확장된 전사 인자 작업 세트 전반에서 훈련 안정성과 모델 일반화를 개선하는 데 도움이 될 것이다.
 
@@ -4513,9 +4513,9 @@ tf = "CTCF"
 plot_learning(tf_metrics[tf], tf);
 ```
 
-![](images/b0eaf5acb9b218d74c215b1410777970e3c8513cac5b3762b9c4ca9c833eb.jpg)
+![](images/b0eaf5acb9b218d74c215b1410777970e3c8513cac5b3762b9c4ca9c833eb844.jpg)
 
-![](images/035cd0587fe0bf6fe5adb638304660392b4fb8b21f530847e2522af6627c74b.jpg)
+![](images/035cd0587fe0bf6fe5adb638304660392b4fb8b21f530847e2522af6627c74b8.jpg)
 
 우리 모델은 주어진 DNA 서열이 CTCF에 결합하는지 여부를 예측하는 데 좋은 성과를 보였으며 훈련 및 검증 손실은 감소하고 검증 auROC는 완벽한 점수인 1.0에 근접했다. 이는 CTCF가 다른 일부 TF에 비해 상대적으로 예측하기 쉽다는 사실과 일치한다.
 
@@ -4558,7 +4558,7 @@ g.set_axis_labels("Step", "Value")
 g.set(ylim=(0, 1));
 ```
 
-![](images/605011499517ddc3c1f672e6c2e1dc32751dabb03b409f7ebf15b7d0c9cccdf.jpg)
+![](images/605011499517ddc3c1f672e6c2e1dc32751dabb03b409f7ebf15b7d0c9cccdf8.jpg)
 
 서로 다른 TF 결합 모델들이 잘 작동하고 있는 것일까? 특히 레이블 노이즈와 데이터셋 복잡성이 크게 변할 수 있는 생물학적 환경에서는 무엇이 "충분히 좋은" auROC인지 알기 어려울 수 있다. 다행히 우리 데이터셋은 발표된 벤치마크에서 가져온 것이므로, 우리 모델의 결과를 원래 논문에 보고된 결과와 직접 비교할 수 있다.
 
@@ -4833,7 +4833,7 @@ g.set_axis_labels("Step", "Value")
 g.set(ylim=(0.4, 0.9));
 ```
 
-![](images/2b418b8640d93cbe7f0ae5402832ab28edb7502ddf835b773573f682059daf.jpg)
+![](images/2b418b8640d93cbe7f0ae5402832ab28edb7502ddf835b773573f682059daf62.jpg)
 
 모델 차이를 더 잘 분리하기 위해, 그림 3-20에서 시간에 따른 검증 auROC만 플롯할 수 있다.
 
@@ -4993,11 +4993,11 @@ DNABERT 또는 Nucleotide Transformer와 같은 사전 훈련된 DNA 모델을 �
 
 생물학 또한 네트워크 프레임워크에 자연스럽게 들어맞는 데이터로 가득 차 있다. 유전자는 세포 기능을 제어하기 위해 상호작용하고 단백질은 물리적으로 서로 결합하며 세포는 서로 신호를 보내는 등 이 모든 것이 그래프와 같은 시스템을 형성한다. 원자를 노드로, 화학 결합을 엣지로 표현하면 그림 4-1과 같이 분자조차도 그래프로 나타낼 수 있다. 더 큰 생물학적 규모에서는 생태계 먹이 그물이 포식자-피식자 및 기타 종간 상호작용을 포착하며 질병 전파 네트워크는 인구 집단 전체에 걸친 병원체의 확산을 매핑한다.
 
-![](images/95fbf3713ce092878d0dbf8ad3a0b4a56d5e65a5a84a1a65179a80c262bf80b.jpg)
+![](images/95fbf3713ce092878d0dbf8ad3a0b4a56d5e65a5a84a1a65179a80c262bf80b5.jpg)
 
-![](images/cde3a1a426c97f9a794c71f5513f04392456d77634649c5bc337b774b3512ee.jpg)
+![](images/cde3a1a426c97f9a794c71f5513f04392456d77634649c5bc337b774b3512ee6.jpg)
 
-![](images/a0e6d1409f3a5943d353f7f7de8f5341e588477b53d86ef4c64537bdc92827c.jpg)
+![](images/a0e6d1409f3a5943d353f7f7de8f5341e588477b53d86ef4c64537bdc92827c7.jpg)
 
 이런 유형의 네트워크 관계는 그래프 신경망(GNN)을 사용하여 모델링할 수 있다. 최근 그래프상의 딥러닝은 점점 더 인기를 얻고 있으며 효과적이다. 이 장에서 우리는 연결성에 대한 통찰을 얻기 위해 약물 상호작용(drugdrug interaction, DDI) 그래프를 탐구할 것이다. 구체적으로 우리는 두 노드가 연결되어야 하는지를 예측하는 것을 목표로 하며 이는 '링크 예측(link prediction)'으로 알려진 작업이다. 링크 예측은 여기서 매우 가치가 있는데, 기존 DDI 그래프가 있더라도 제한된 연구나 테스트되지 않은 조합으로 인해 약물 간의 실제 연결 중 일부가 누락되었을 수 있기 때문이다. 이 링크들을 정확히 예측하면 잠재적인 부정적 상호작용을 식별해 약물 안전성을 개선할 수 있고 어떤 약물들이 긍정적으로 상호작용할지 예측해 새로운 병용 요법을 발견할 수도 있다.
 
@@ -5032,7 +5032,7 @@ DDI는 한 약물의 효과가 다른 약물의 존재에 의해 변할 때 발�
 
 DrugBank는 약물 상호작용에 관한 가장 큰 데이터베이스 중 하나로 약물과 알려진 상호작용에 대한 상세한 정보를 담고 있다. 다양한 DDI 연구에서 널리 쓰여 왔다. 예를 들어 그림 4-2는 2016년의 한 초기 연구에서 DrugBank DDI들을 클러스터링하여(당시 데이터베이스에는 약 1,000개의 노드가 포함되어 있었고 이 장에서 우리는 4,000개 이상의 노드가 포함된 최신 버전을 다룬다) 앞서 논의한 시토크롬 P 상호작용과 관련된 주요 약물 클러스터 등을 보여준다.
 
-![](images/b8ecfa033e2070023c432657ff2ddbad5d269cb03dd824b020330b1905b175d.jpg)
+![](images/b8ecfa033e2070023c432657ff2ddbad5d269cb03dd824b020330b1905b175d4.jpg)
 
 이 장에서 우리는 스탠퍼드 대학교 연구원들이 제공하는 'Open Graph Benchmark' 자원의 공개적으로 접근 가능한 벤치마크 데이터셋인 DrugBank DDI 데이터의 가공된 버전을 사용할 것이다. 데이터셋과 그 응용에 뛰어들기 전에 그래프상의 머신러닝에 대한 짧은 입문부터 시작하겠다.
 
@@ -5054,9 +5054,9 @@ DrugBank는 약물 상호작용에 관한 가장 큰 데이터베이스 중 하�
 ### 그래프 구조 표현하기
 
 
-![](images/2efa8d31327344fd187ae633b52ce1b59c29a07096b7f4af7e535118c7a.jpg)
+![](images/2efa8d31327344fd187ae633b52ce1b59c29a07096b7f4af7e535118c7a98915.jpg)
 
-![](images/27c93587a8fae79e95641860d88e776dcb24c962c9a6ce3e44becbf1aa3865b.jpg)
+![](images/27c93587a8fae79e95641860d88e776dcb24c962c9a6ce3e44becbf1aa3865b5.jpg)
 
 우리는 그래프 구조를 두 가지 주요 방식으로 수치적으로 표현할 수 있다.
 
@@ -5132,11 +5132,11 @@ GraphSAGE의 주요 장점은 거대한 그래프로의 확장성이다. 대규�
 
 원래 논문의 그림 4-4에 묘사된 것처럼 GraphSAGE는 하위 그래프 샘플링과 각 노드에 대한 이웃 정보 집계라는 두 가지 주요 컴포넌트를 가진다. 결과로 나온 임베딩은 노드 분류나 링크 예측과 같은 하위 작업에 사용될 수 있다. GraphSAGE는 엣지나 노드 어노테이션을 통합할 수 있지만 그것들에 의존하지는 않으며 이 장의 대부분에서 우리는 오로지 그래프 구조에만 집중할 것이다.
 
-![](images/dcdfebcbd9e08210623ffe4237ea2c5fcaa008a8f088140fac10c19b719796b.jpg)
+![](images/dcdfebcbd9e08210623ffe4237ea2c5fcaa008a8f088140fac10c19b719796b8.jpg)
 
-![](images/c627f4e814f4100362b31c00d822c7a58661047435b40cc223d9089c1c.jpg)
+![](images/c627f4e814f4100362b31c00d822c7a58661047435b40cc223d9089c1c483616.jpg)
 
-![](images/f68dd9cff5a0d98a97e3bcfec20d24bbd5b598e8b0802dbad763894b59916f.jpg)
+![](images/f68dd9cff5a0d98a97e3bcfec20d24bbd5b598e8b0802dbad763894b59916f39.jpg)
 
 ## 데이터셋 선택하기
 
@@ -5199,7 +5199,7 @@ plt.ylabel("빈도 (Frequency)")
 plt.title("차수 분포 (Degree Distribution)");
 ```
 
-![](images/61539ddaf19f0166a2c23a885c4ca54f0db587505557906aaf72e9785522f0e.jpg)
+![](images/61539ddaf19f0166a2c23a885c4ca54f0db587505557906aaf72e9785522f0e3.jpg)
 
 소수의 약물은 허브(hubs) 역할을 하며 다른 많은 약물들과 높은 수준의 상호작용을 보이는 반면, 대부분의 약물은 차수가 낮아 단 몇 개의 약물과만 상호작용함을 관찰할 수 있다. 이 패턴은 생물학적 네트워크와 소셜 네트워크에서 흔히 보이는 멱함수 법칙 분포와 일치하며 소수의 요소가 매우 높은 연결성을 갖고 대다수는 낮은 연결성을 보인다. 다만 이 특성은 이 데이터셋에만 국한되어 모든 DDI 네트워크로 일반화되지는 않을 수 있음에 유의해야 한다.
 
@@ -5325,13 +5325,13 @@ Name: count, dtype: int64
 ```
 
 
-![](images/83a3825c90bd551c4887f7e256154bb23c38f36f0f8a72afcdd17fd23ff0fd.jpg)
+![](images/83a3825c90bd551c4887f7e256154bb23c38f36f0f8a72afcdd17fd23ff0fd96.jpg)
 
 1. Quinidine
 
 ...
 
-![](images/a6adc95b0d0b757e9f3d500d56eb95171571ffd477bba4f2160853db24a57d.jpg)
+![](images/a6adc95b0d0b757e9f3d500d56eb95171571ffd477bba4f2160853db24a57d30.jpg)
 
 9. Carbamazepine
 10. Imipramine
@@ -5434,7 +5434,7 @@ def plot_ddi_graph(graph: np.ndarray, drugs_lookup: pd.DataFrame) -> plt.Figure:
 plot_ddi_graph(subgraph, drugs_lookup);
 ```
 
-![](images/a3a3e1a9bf35e530df5bce4adbd7f105025b556fe0ac8a62f5f1132c88c3c.jpg)
+![](images/a3a3e1a9bf35e530df5bce4adbd7f105025b556fe0ac8a62f5f1132c88c3c669.jpg)
 
 
 이러한 초기 데이터 탐색을 마쳤으므로 이제 데이터셋 구축으로 넘어가겠다.
@@ -6359,7 +6359,7 @@ plot_learning(metrics);
 
 ![](images/bfbc1f5c490829cc36e7fb5773fe3af297b34dbd2e21072bd7232b00f463372c.jpg)
 
-![](images/53286822b30b5939129dec79c19d88ca9c509fa3b9debc9803ba4d8a51b28b.jpg)
+![](images/53286822b30b5939129dec79c19d88ca9c509fa3b9debc9803ba4d8a51b28b83.jpg)
 
 주의할 점이 있다: 이 플롯에서 동일한 모델과 훈련 설정임에도 놀랍게도 다른 지표 곡선으로 이어질 수 있는 두 가지 변동성 원인이 있다.
 
@@ -6655,7 +6655,7 @@ plot_learning(metrics);
 
 이전에 본 지표들은 최대값이었으므로 훈련 중 같은 시점에 발생하지 않았을 수 있고 나중에 발생할 과적합을 배제하지 않는다. 전체 학습 곡선을 플롯하는 것은 추가적인 통찰을 준다. 그림 4-13에서 훈련 세트에 대한 강력한 학습을 볼 수 있지만 조기 종료(early stopping)가 없다면 이 구성은 과적합에 취약해 보인다. 시간이 지남에 따라 훈련과 검증 지표 사이의 격차가 넓어지는 것으로부터 이를 확인할 수 있다.
 
-![](images/4367c8317e577b0a31a681dca38d618f7fd99e1385c2b9e73da494041baa.jpg)
+![](images/4367c8317e577b0a31a681dca38d618f7fd99e1385c2b9e73da494041baa5639.jpg)
 
 ![](images/2d6ce8506ca84bd6e0749e738dc1e640c01a54bfceefb38900044a9b8b7922fb.jpg)
 
@@ -6673,9 +6673,9 @@ metrics = from_df(
 plot_learning(metrics);
 ```
 
-![](images/27e547ac83612a5888186d17e6bce78c9270ef47ac74b751f60c05cadf.jpg)
+![](images/27e547ac83612a5888186d17e6bce78c9270ef47ac74b751f60c05cadf988882.jpg)
 
-![](images/1f99b35e2dd07dcfefc9e0cd19c9ea4b7ecfdaadb7c440ce42b7fc02c57ac8f.jpg)
+![](images/1f99b35e2dd07dcfefc9e0cd19c9ea4b7ecfdaadb7c440ce42b7fc02c57ac8f2.jpg)
 
 최고의 헤드라인 지표에만 집중하고 싶겠지만 훈련 역학을 조사하는 것이 모델 성능에 대한 더 깊은 통찰을 줄 수 있다. 최대 지표와 학습 곡선 동작 모두를 기반으로 할 때, 우리는 강력한 성능과 안정성을 보여주는 이 최신 모델을 추천할 것이다.
 
@@ -6724,7 +6724,7 @@ state, metrics = train(
 
 결과로 나온 그림 4-15의 학습 곡선은 작은 세트에서의 실행과는 꽤 달라 보인다. 검증 `Hits@20`은 ${ \sim } 0 . 9$ 까지 상승하여 이전의 최고 모델들과 어깨를 나란히 하지만 훈련 `Hits@20`은 예상외로 낮게(0. 근처) 유지된다. 이러한 큰 격차는 아마도 더 조밀한 그래프에서 훨씬 더 크고 다양한 음성 세트로부터 양성을 구별해 내는 난이도가 높아졌음을 반영하는 것일 수 있다. 또한 AUC와 같은 손실을 사용하더라도 `Hits@20`과 같은 상위 k 순위 지표를 맞추는 것이 대규모에서는 여전히 어렵다는 것을 나타낼 수도 있다. 어느 쪽이든 개선된 음성 샘플링이나 상위 k 특화 목표 함수 등 더 큰 데이터셋을 완전히 활용하기 위한 추가적인 작업이 필요할 수 있으며 독자가 더 탐구해 보기를 권장한다.
 
-![](images/8f70761eda118f031a1a76599b23923ee119b810b009bba9587228d801e3f.jpg)
+![](images/8f70761eda118f031a1a76599b23923ee119b810b009bba9587228d801e3f728.jpg)
 
 ![](images/db1f05ab0578fcf6ea342b76b4cc8db929720d0e219dd6970c04b03488ec37ab.jpg)
 
@@ -6845,7 +6845,7 @@ state, metrics = train(
 
 Many of these conditions can look quite similar. Figure 5-1 shows example images from this chapter’s training dataset, illustrating the different lesion types.
 
-![](images/fc7b7616181740cf4b3b2c32c7fd941e9e31e8f93263b6d4779bb767596326f.jpg)
+![](images/fc7b7616181740cf4b3b2c32c7fd941e9e31e8f93263b6d4779bb767596326f4.jpg)
 Actinic keratosis
 Melanoma
 
@@ -6867,18 +6867,18 @@ Vascular lesion
 
 ![](images/20bd8c59e3ce3263fe2a9d8dfb795e8a71901e2803a5687b063989f580f0b7ac.jpg)
 
-![](images/acd2d58a2f8873ce41da9121ecb105740614edffd71890ce93c5fbdc63882ae.jpg)
+![](images/acd2d58a2f8873ce41da9121ecb105740614edffd71890ce93c5fbdc63882ae8.jpg)
 
-![](images/825f461be616384f45829ed2b9b2f9ba49226500d0b19d92d6e393ca217d.jpg)
+![](images/825f461be616384f45829ed2b9b2f9ba49226500d0b19d92d6e393ca217d4411.jpg)
 
 예시 영상들을 보며 짐작할 수 있듯이, 오분류(misclassification)는 피부암 검출의 핵심 과제이다. 이러한 오류는 서로 다른 병변 유형이 색소 침착, 질감, 또는 불규칙한 경계와 같은 유사한 시각적 특징을 공유할 수 있기 때문에 발생한다. 가장 치명적인 오류는 흑색종을 양성 병변으로 오분류하는 경우(위음성 false negative)로, 생명을 구할 수 있는 치료를 늦출 수 있다. 반대로 양성 성장물을 흑색종으로 오인하는 경우(위양성 false positive)는 덜 심각하지만 불필요한 생검과 환자의 불안을 유발할 수 있다.
 
 동시에 단일 클래스 내에서도 상당한 시각적 차이가 있을 수 있다. 예를 들어 그림 5-2는 흑색종이 얼마나 다양하게 나타날 수 있는지를 보여주며 분류를 더욱 어렵게 만든다.
 
-![](images/30b0a378e2ab1798971505a85edc30b9519ace44df16b1a3fcca4295b1832c.jpg)
+![](images/30b0a378e2ab1798971505a85edc30b9519ace44df16b1a3fcca4295b1832c04.jpg)
 Melanoma
 
-![](images/03098993d9311482f462b9888e3055d63f95c57ec438298bbeb6a89ebb8f5b.jpg)
+![](images/03098993d9311482f462b9888e3055d63f95c57ec438298bbeb6a89ebb8f5b70.jpg)
 Melanoma
 
 ![](images/c809aef685c72a176d7e9bdd4b66ddde07017a74d13534fb954cfaf8f41bb32a.jpg)
@@ -6890,16 +6890,16 @@ Melanoma
 ![](images/d0614920773fd8bf0367d05d0cdc54ee95fa4975f95c77ed641c8ce511fcac5f.jpg)
 Melanoma
 
-![](images/92e37676b76e7c82c72fd773a96e1678c9c9f8e9b9ed8f5a3b343cd8a23e.jpg)
+![](images/92e37676b76e7c82c72fd773a96e1678c9c9f8e9b9ed8f5a3b343cd8a23e5167.jpg)
 Melanoma
 
-![](images/299c5ee0da45415c79527a1f9bd922872b71dd75eb31d248f15f1440ae2dc.jpg)
+![](images/299c5ee0da45415c79527a1f9bd922872b71dd75eb31d248f15f1440ae2dc033.jpg)
 Melanoma
 
-![](images/3f520e6bc4befe1e161499df63608c9416272994fc4044abf69a38846019a5d.jpg)
+![](images/3f520e6bc4befe1e161499df63608c9416272994fc4044abf69a38846019a5d8.jpg)
 Melanoma
 
-![](images/892b15f68177fb1a8d601520a914de51f44024cca14106b186fd46aed440f7f.jpg)
+![](images/892b15f68177fb1a8d601520a914de51f44024cca14106b186fd46aed440f7f9.jpg)
 Melanoma
 
 이러한 시각적 가변성은 관련된 세포의 유형, 병변이 얼마나 깊게 또는 공격적으로 자라는지, 그리고 얼마나 많은 색소가 생성되는지 등 근본적인 생물학적 차이에서 기인한다. 특히 흑색종의 경우 멜라닌 생성과 성장 패턴의 변화로 인해 동일한 클래스 내에서도 매우 다양한 외관을 가질 수 있다.
@@ -7311,7 +7311,7 @@ from PIL import Image
 Image.open(metadata["full_path"].iloc[0])
 ```
 
-![](images/9fc99f89096c11f62aeb6b0cefbb4494f80b448457dc49b1d50d8b4fd740f0b.jpg)
+![](images/9fc99f89096c11f62aeb6b0cefbb4494f80b448457dc49b1d50d8b4fd740f0b5.jpg)
 
 특정 병변 클래스의 영상들을 검사하고 싶을 것이다. 이 과정을 쉽게 만들기 위해 다음과 같은 함수를 생성하겠다.
 
@@ -7698,7 +7698,7 @@ batch["images"].shape
 plt.imshow(batch["images"][0]);
 ```
 
-![](images/2f0368292bbe0910f36011c2ed9878704972c5b976fec0b42933c81f405f6dc.jpg)
+![](images/2f0368292bbe0910f36011c2ed9878704972c5b976fec0b42933c81f405f6dc4.jpg)
 
 네, 여전히 피부 병변처럼 보인다! 완전히 기능하는 데이터셋 파이프라인이 준비되고 검증되었으므로 이제 다음 단계인 모델 훈련으로 넘어가겠다.
 
@@ -7752,7 +7752,7 @@ image = Image.open(requests.get(url, stream=True).raw)
 plt.imshow(image);
 ```
 
-![](images/67d73aecb4c77d2a02459505329eeb365d264e5535c3f3b0ee988da7b3a4e4e.jpg)
+![](images/67d73aecb4c77d2a02459505329eeb365d264e5535c3f3b0ee988da7b3a4e4e4.jpg)
 
 Hugging Face에서 사전 훈련된 ResNet 모델을 로드하는 것은 간단하다. ImageNet으로 훈련된 ResNet 모델을 사용하고 입력 영상이 올바르게 포맷되도록 이미지 전처리기와 짝을 맞추겠다.
 
@@ -7777,7 +7777,7 @@ print(inputs.keys())
 plt.imshow(jnp.transpose(inputs["pixel_values"], (0, 2, 3, 1))[0]);
 ```
 
-![](images/8e9a1df0ba203b80d5a14efc9e9c8a2ba6584f6b6e42341ad7e1613a7ba.jpg)
+![](images/8e9a1df0ba203b80d5a14efc9e9c8a2ba6584f6b6e42341ad7e1613a7ba85634.jpg)
 
 처리된 영상은 원본과 눈에 띄게 다르다. 색상이 바뀌었고 224x 픽셀로 크롭되었다. 사전 훈련된 가중치를 사용할 때 이러한 변환은 필수적이다. 모델은 자신이 훈련되었던 데이터셋의 평균과 표준 편차로 정규화된 입력을 기대하기 때문이다. 이러한 표준화는 입력 데이터(의료 영상 등)의 색상 분포가 다르더라도 일관된 성능을 보장한다.
 
@@ -7890,7 +7890,7 @@ ax.plot(np.squeeze(outputs.pooler_output), color="grey")
 plt.title(f"풀링 후 출력 모양: {outputs.pooler_output.shape}");
 ```
 
-![](images/4ba27e0bd242ca1cfaaf68bd6f44adfb7788f85afa1c6cdc31f69e2322af6d.jpg)
+![](images/4ba27e0bd242ca1cfaaf68bd6f44adfb7788f85afa1c6cdc31f69e2322af6d62.jpg)
 
 좋다. 이제 전체 분류기에서 분리된 독립적인 ResNet 모듈을 확보했다. 또한 글로벌 에버리지 풀링에 의해 생성된 최종 출력인 2, 차원 특징 벡터도 조사했다. 이 벡터는 입력 영상의 정수된 표현을 포착하며 우리 커스텀 분류 헤드의 입력이 될 것이다.
 
@@ -8468,7 +8468,7 @@ predictions = get_predictions(state, dataset_splits["valid"], resnet, 32)
 plot_classified_images(predictions, dataset_splits["valid"], crop, max_images=8);
 ```
 
-![](images/af6cfa01cdbb0f713e42dec35b9be255f648f1d5593688dc0202ac51ece34ee.jpg)
+![](images/af6cfa01cdbb0f713e42dec35b9be255f648f1d5593688dc0202ac51ece34ee7.jpg)
 
 이 플롯을 읽는 법은 다음과 같다.
 
@@ -8533,7 +8533,7 @@ predictions = get_predictions(state, dataset_splits["valid"], resnet, 32)
 plot_classified_images(predictions, dataset_splits["valid"], crop, max_images=8);
 ```
 
-![](images/ed53e8ff572e476c514b92f0442561dfc484f62cedcf31e60de5b8f97c2e33f.jpg)
+![](images/ed53e8ff572e476c514b92f0442561dfc484f62cedcf31e60de5b8f97c2e33f2.jpg)
 
 관찰 사항은 다음과 같다.
 
@@ -8586,7 +8586,7 @@ state, metrics = train(
 ```
 
 
-![](images/7aa2ae3c06b6c2505c587cc2a979f3fde493b6ead17e5efd63b6218961ab.jpg)
+![](images/7aa2ae3c06b6c2505c587cc2a979f3fde493b6ead17e5efd63b6218961ab4719.jpg)
 
 관찰 사항은 다음과 같다.
 
@@ -8625,9 +8625,9 @@ state, metrics = train(
 plot_learning(metrics);
 ```
 
-![](images/4abfba070024d62c3aa8b30dc374b06a46cef01c1639266913e8d5d6c663a.jpg)
+![](images/4abfba070024d62c3aa8b30dc374b06a46cef01c1639266913e8d5d6c663a977.jpg)
 
-![](images/51ee25940389af690cc6a674278c58325cfd9a20ca29c8194be8d0ee9f6cf.jpg)
+![](images/51ee25940389af690cc6a674278c58325cfd9a20ca29c8194be8d0ee9f6cf859.jpg)
 
 이 플롯들로부터 얻을 수 있는 몇 가지 요점은 다음과 같다.
 
@@ -8679,7 +8679,7 @@ plt.ylabel("학습률 (Learning Rate)")
 plt.xlabel("단계 (Step)");
 ```
 
-![](images/fe86258a64983994b5d1ddb6a5d084b54436f983f4bb410cead0ab3480ad.jpg)
+![](images/fe86258a64983994b5d1ddb6a5d084b54436f983f4bb410cead0ab3480ad6227.jpg)
 
 #### 데이터 증강
 앞서 우리의 가장 좋은 모델에서도 과적합을 관찰했다. 이를 완화하는 한 가지 방법은 레이블을 보존하는 작은 변환(예: 뒤집기, 밝기 요동, 크롭)을 도입하여 훈련 세트의 실질적인 다양성을 높이는 데이터 증강을 적용하는 것이다. 이 장의 앞부분에서 논의했듯이 증강은 모델이 훈련 영상들을 단순히 외우는 것을 방지하여 더 견고하게 일반화하도록 돕는다.
@@ -8851,7 +8851,7 @@ plot_classified_images(predictions, dataset_splits["valid"], crop, max_images=8)
 
 세균, 고균, 진핵생물의 세 가지 생명 영역 모두 이러한 공간적 복잡성의 징후를 보여준다. 진핵세포(인간, 식물, 균류 등에서 발견되는 세포 유형)에서 이러한 조직화는 특히 두드러진다. 이 세포들은 그림 6-1에서 보듯 각기 전문화된 일을 수행하는 **소기관(organelles)**이라 불리는 막으로 둘러싸인 구획들을 포함하고 있다.
 
-![](images/3f07eedb227b5c4d227c488e78439a90a4bb7e47d3adb909cb795024d2725c.jpg)
+![](images/3f07eedb227b5c4d227c488e78439a90a4bb7e47d3adb909cb795024d2725c31.jpg)
 
 여기서 소기관 카드 암기(고등학교 생물 시간의 트라우마를 되살릴 필요는 없다)를 하지는 않겠지만 이 장과 가장 관련이 깊은 구조들을 빠르게 요약해 본다.
 
@@ -8984,7 +8984,7 @@ Cytoself는 ResNet 스타일의 CNN을 인코더로 사용한다. CNN과 ResNet�
 
 우리는 VAE와 표준 오토인코더의 잠재 공간 구조 차이를 그림 6-3(Saul Dobilas의 그림 기반)과 같이 시각화할 수 있다.
 
-![](images/92291abee5469ea632dfbe353697d005e6f291fee62a92cedf1dc47dbc08b.jpg)
+![](images/92291abee5469ea632dfbe353697d005e6f291fee62a92cedf1dc47dbc08b586.jpg)
 
 이 다이어그램은 VAE가 어떻게 매끄럽고 연속적인 잠재 공간을 유도하여 보간과 생성을 가능하게 하는지를 강조하며 이는 일반 오토인코더와의 핵심적인 차이점이다.
 
@@ -9151,7 +9151,7 @@ dataset.plot_random_frames(n=n_frames, rng=rng_frames);
 
 흥미로운 점은 이러한 이질성이 단백질 간뿐만 아니라 동일한 단백질의 서로 다른 세포들 사이에서도 나타난다는 것이다. 단백질과 이미징 설정이 일정하게 유지되더라도 국소화 패턴은 세포마다 다를 수 있다.
 
-![](images/a3f09b067490ca62ae158427a66284241047edb1aa0d1cb9fe8deab16de411d.jpg)
+![](images/a3f09b067490ca62ae158427a66284241047edb1aa0d1cb9fe8deab16de411d5.jpg)
 
 이를 예시하기 위해 단일 단백질인 ACTB(베타 액틴)의 모든 이미지 프레임을 포함하는 데이터셋을 로드하고 무작위 샘플 몇 개를 플롯해 본다. 그림 6-7에서 보듯 이 단일 단백질에 대해도 신호 강도, 모양, 국소화 패턴에서 상당한 변동이 나타나는데, 이는 단순히 생물학적 가변성의 결과다. 모든 프레임이 동일한 실험 조건에서 촬영되었음을 기억하라.
 
@@ -9160,7 +9160,7 @@ selected_protein = "ACTB"
 dataset.plot_random_frames(n=n_frames, with_labels=False, rng=rng_frames, gene_symbols=[selected_protein]);
 ```
 
-![](images/cc6dbd3c4f81ae7ea513ce8d8f55d5e4a7b06dd0ecebec8af29761f69c0b61e.jpg)
+![](images/cc6dbd3c4f81ae7ea513ce8d8f55d5e4a7b06dd0ecebec8af29761f69c0b61e1.jpg)
 
 이제 그림 6-8에서 단일 프레임을 더 자세히 살펴본다. 이를 통해 모델이 훈련 중에 무엇을 처리하게 될지 더 잘 감 잡을 수 있을 것이다. 픽셀들을 명확히 볼 수 있도록 의도적으로 크게 확대했다. 이미지를 단순히 그림이 아니라 숫자의 행렬로 생각하라: 흰색 픽셀은 255에 가까운 값을, 검은색 픽셀은 0에 가까운 값을 가지며 모든 회색 음영은 그 사이의 값을 가진다.
 
@@ -9978,7 +9978,7 @@ show_reconstruction(dataset["valid"], state, n=8, rng=rng_frames);
 
 ...
 
-![](images/c24527ec16b5759fc1144f4c328e2107fc97d4f43a4e24f9b0c281796c579b.jpg)
+![](images/c24527ec16b5759fc1144f4c328e2107fc97d4f43a4e24f9b0c281796c579b85.jpg)
 
 ### 에포크별 평가 지표 분석
 이제 손실 곡선을 검사하여 훈련이 어떻게 진행되었는지 더 자세히 살펴본다. 왼쪽 패널은 훈련 중에 사용된 네 가지 개별 손실 성분을 보여주며 오른쪽 패널은 에포크 전체에 걸친 총 훈련 및 테스트 손실을 표시한다.
@@ -9991,7 +9991,7 @@ plot_losses(metrics);
 ![](images/79223755186fe5847c1bd7e804f6cc0baf29e97de0790553d1d43ac74ea8ff5d.jpg)
 훈련 세트의 4가지 손실 성분 변화
 
-![](images/ee6f6c60e9b272c4afe6a7a894ec450eff879c8f1be73d27e7687a1cb27657d.jpg)
+![](images/ee6f6c60e9b272c4afe6a7a894ec450eff879c8f1be73d27e7687a1cb27657d0.jpg)
 학습 곡선
 
 예상대로 모든 손실 성분이 시간이 지남에 따라 꾸준히 감소한다. 특히 분류 손실이 규모가 더 크기 때문에 전체 손실을 지배한다. 단백질 국소화 패턴만으로 50개의 단백질을 구별하는 것이 도전적인 작업임을 고려하면 당연한 결과다. 나중에 `classification_weight` 파라미터를 사용하여 분류 손실의 상대적 비중을 언제든 조정할 수 있음을 기억하라.
@@ -10005,7 +10005,7 @@ from dlfb.localization.inspect.metrics import plot_perplexity
 plot_perplexity(metrics);
 ```
 
-![](images/bf2612c749fcfe09f4fe5e33b61e84fcf8add7909b24d09838349765a.jpg)
+![](images/bf2612c749fcfe09f4fe5e33b61e84fcf8add7909b24d09838349765a5057095.jpg)
 
 
 ### 분류 작업이 없는 모델 훈련하기
@@ -10039,7 +10039,7 @@ state_alt, metrics_alt = train(
 plot_perplexity(metrics_alt);
 ```
 
-![](images/807b55d966141c1ecf122717314ca2b1d9ca095b24c4640f2642d8e1a5949c.jpg)
+![](images/807b55d966141c1ecf122717314ca2b1d9ca095b24c4640f2642d8e1a5949c29.jpg)
 
 역설적이게도 이 모델의 재구성된 현미경 영상은 그림 6-13에서 보듯 시각적으로는 조금 더 나아 보일 수 있다.
 
@@ -10059,7 +10059,7 @@ show_reconstruction(dataset["valid"], state_alt, n=8, rng=rng_frames);
 
 ...
 
-![](images/69638805b82481d9425d2c422233ff46c0d72596f3e58f94eae70d2a1520ca.jpg)
+![](images/69638805b82481d9425d2c422233ff46c0d72596f3e58f94eae70d2a1520ca73.jpg)
 
 보조 작업이 어떻게 도움을 주는가
 
@@ -10138,7 +10138,7 @@ plot_projection(
 );
 ```
 
-![](images/b4ea23ce127f14ed68efab08f7d69877ef9504f5e7a1ffc36147c70365e73e.jpg)
+![](images/b4ea23ce127f14ed68efab08f7d69877ef9504f5e7a1ffc36147c70365e73e77.jpg)
 
 임베딩에 정답 국소화 카테고리 레이블을 입혀 보면, 모델이 가공되지 않은 픽셀 패턴만으로 서로 다른 하위 세포 구획을 구별하는 법을 명확히 배웠음을 알 수 있다. 왼쪽의 UMAP 플롯(`ClassificationHead` 포함)에서는 염색질, 미토콘드리아, 인과 같은 구획들이 꽤 조밀하고 뚜렷한 클러스터를 형성하는데이는 모델이 이 구조들에 대해 일관된 시각 특징을 배웠음을 나타낸다. 소낭(Vesicles)은 때로 별개의 그룹을 형성하지만 소포체(ER)나 세포질 프레임과 겹치기도 하는데, 이는 아마도 가공되지 않은 이미지에서의 그들의 더 확산되고 가변적인 외관을 반영하는 것일 수 있다.
 
@@ -10199,9 +10199,9 @@ corr_idx_idx, tree, encoding_clusters = cluster_feature_spectrums(
 plot_encoding_corr_heatmap(corr_idx_idx, tree, encoding_clusters);
 ```
 
-![](images/e8251c89227fef54c3e9ce783af556806029d44518613f3118b107f06a24aae.jpg)
+![](images/e8251c89227fef54c3e9ce783af556806029d44518613f3118b107f06a24aae8.jpg)
 
-![](images/8fc57deff522431d6d9c17ba81d5c1209e7a0d2d5c5e11aefec639836e493b.jpg)
+![](images/8fc57deff522431d6d9c17ba81d5c1209e7a0d2d5c5e11aefec639836e493b18.jpg)
 
 이제 모델의 특징 스펙트럼이 실제로 무엇을 나타내는지 깊이 파고들어 본다. 상기하자면 각 단백질에 대해 우리는 모델이 학습한 국소화 패턴의 지문인 각 코드북 항목의 사용 빈도 히스토그램을 계산했다. 그런 다음 어떤 코드북 항목들이 함께 사용되는 경향이 있는지 보기 위해 단백질 전반에서 이 지문들 사이의 피어슨 상관관계를 계산했다.
 
@@ -10343,7 +10343,7 @@ plot_projection(
 );
 ```
 
-![](images/010352a8efb1906747078225e135034fb679f2a37dfb2a4acf018a070c.jpg)
+![](images/010352a8efb1906747078225e135034fb679f2a37dfb2a4acf018a070c530150.jpg)
 
 이 투영은 더 큰 모델이 하위 세포 구획을 얼마나 잘 구별하는 법을 배웠는지에 대한 설득력 있는 뷰를 제공한다. 각 점은 알려진 국소화에 따라 색칠된 개별 이미지 프레임을 나타낸다. 하지만 기억하라, 모델은 자기지도 방식으로 훈련되었으며 이러한 레이블에 접근한 적이 없다.
 

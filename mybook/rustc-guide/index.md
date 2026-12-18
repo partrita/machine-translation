@@ -31183,9 +31183,3 @@ Rust 관련 읽을거리 목록이다.
 
 
 [Crater]: #tests-crater
-
-
-## 참고문헌 (자동 생성)
-
-- `bors`
-- `compiler-errors`

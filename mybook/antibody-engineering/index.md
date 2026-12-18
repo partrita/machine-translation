@@ -15669,8 +15669,3 @@ Camille Martin과 Sreenivasachary Nampally는 AC Immune의 직원이며 스톡�
 7.	Juen L, Baltus CB, Gély C et al (2022) Therapeutic potential of MF-TTZ-MMAE, a site-specifically conjugated antibody-drug conjugate, for the treatment of HER2-overexpressing breast cancer. Bioconjug Chem 33:418–426. https://doi.org/10.1021/acs.bioconjchem.2c00015
 8.	Fekete S, Molnár I, Guillarme D (2017) Separation of antibody drug conjugate species by RPLC: a generic method development approach. J Pharm Biomed Anal 137:60–69. https://doi.org/10.1016/j.jpba.2017.01.013
 9.	Fekete S, Beck A, Veuthey J, Guillarme D (2014) Theory and practice of size exclusion chromatography for the analysis of protein aggregates. J Pharm Biomed Anal 101:161–73. https://doi.org/10.1016/j.jpba.2014.04.011
-
-
-## 참고문헌 (자동 생성)
-
-- `Position`
