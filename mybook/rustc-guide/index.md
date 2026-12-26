@@ -5,12 +5,12 @@ lang: ko
 ---
 ## 시작하기
 
-Rust 프로젝트에 기여하는 데 관심을 가져주셔서 감사한다!
+Rust 프로젝트에 기여하는 데 관심을 가져주셔서 감사하다!
 Rust 프로젝트에 기여할 수 있는 방법은 다양하며 여러분의 모든 참여를 진심으로 환영한다.
 
-처음 기여하시는 분이라면 [단계별 안내(walkthrough)] 장을 통해 일반적인 기여 과정이 어떻게 진행되는지 좋은 예시를 확인하실 수 있다.
+처음 기여하는 분이라면 [단계별 안내(walkthrough)] 장을 통해 일반적인 기여 과정이 어떻게 진행되는지 좋은 예시를 확인할 수 있다.
 
-본 문서는 모든 내용을 포괄하는 상세 명세서가 아니라, 가장 유용한 핵심 내용을 빠르게 파악할 수 있도록 작성된 요약 가이드이다. 자세한 정보는 [컴파일러 빌드 및 실행 방법](#building-how-to-build-and-run)을 참고하시기 바란다.
+본 문서는 모든 내용을 포괄하는 상세 명세서가 아니라, 가장 유용한 핵심 내용을 빠르게 파악할 수 있도록 작성된 요약 가이드이다. 자세한 정보는 [컴파일러 빌드 및 실행 방법](#building-how-to-build-and-run)을 참고하기 바란다.
 
 [internals]: https://internals.rust-lang.org
 [rust-zulip]: https://rust-lang.zulipchat.com
@@ -20,27 +20,27 @@ Rust 프로젝트에 기여할 수 있는 방법은 다양하며 여러분의 �
 
 ### 질문하기
 
-궁금한 점이 있다면 [Rust Zulip 서버][rust-zulip]나 [internals.rust-lang.org][internals]에 글을 남겨주라. 더 다양한 정보를 얻으려면 공식 웹사이트의 [팀 및 작업 그룹 목록][governance]과 [커뮤니티 페이지][community]를 살펴보시기 바란다.
+궁금한 점이 있다면 [Rust Zulip 서버][rust-zulip]나 [internals.rust-lang.org][internals]에 글을 남겨 달라. 더 다양한 정보를 얻으려면 공식 웹사이트의 [팀 및 작업 그룹 목록][governance]과 [커뮤니티 페이지][community]를 살펴보기 바란다.
 
 [governance]: https://www.rust-lang.org/governance
 [community]: https://www.rust-lang.org/community
 
 참고로 모든 기여자는 Rust의 [행동 강령(Code of Conduct)][coc]을 준수해야 한다.
 
-컴파일러 팀(`t-compiler`)은 주로 Zulip의 [#t-compiler 채널][z-t-compiler]에서 활동하며 컴파일러 작동 방식에 관한 질문은 [#t-compiler/help][z-help] 채널을 이용하시면 된다.
+컴파일러 팀(`t-compiler`)은 주로 Zulip의 [#t-compiler 채널][z-t-compiler]에서 활동하며 컴파일러 작동 방식에 관한 질문은 [#t-compiler/help][z-help] 채널을 이용하면 된다.
 
 [z-t-compiler]: https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler
 [z-help]: https://rust-lang.zulipchat.com/#narrow/channel/182449-t-compiler.2Fhelp
 
-**부담 없이 언제든 질문해 주라!** 많은 분들이 "전문가의 시간을 빼앗는 것은 아닐까" 걱정하시곤 하지만 `t-compiler` 팀원 중 어느 누구도 그렇게 생각하지 않는다. 기여자 여러분의 참여는 저희에게 매우 소중한다.
+**부담 없이 언제든 질문해 달라!** 많은 분들이 "전문가의 시간을 빼앗는 것은 아닐까" 걱정하곤 하지만 `t-compiler` 팀원 중 어느 누구도 그렇게 생각하지 않는다. 기여자 여러분의 참여는 저희에게 매우 소중하다.
 
-또한 괜찮으시다면 개인 메시지보다는 공개 채널(public topic)을 이용해 주시기를 권장한다. 다른 기여자들도 질문과 답변을 함께 확인하여 학습할 수 있고 나아가 그 내용이 이 가이드 문서에 다듬어져 반영될 수도 있기 때문이다. :)
+또한 괜찮다면 개인 메시지보다는 공개 채널(public topic)을 이용해 주기를 권장한다. 다른 기여자들도 질문과 답변을 함께 확인하여 학습할 수 있고 나아가 그 내용이 이 가이드 문서에 다듬어져 반영될 수도 있기 때문이다. :)
 
-**팁**: 영어가 익숙하지 않으시더라도 번역 도구를 활용해 편하게 작성해 보라. 다만 길고 복잡한 단어를 생성하는 LLM 도구는 가급적 피하는 것이 좋다. 일상적인 팀 협업에서는 **명확하고 쉬운 단어**를 사용하는 것이 의사소통에 가장 효과적이다. 사소한 오타나 문법적 실수가 있더라도 오히려 친근한 인간적인 인상을 주며 사람들은 사람 냄새 나는 커뮤니케이션에 훨씬 더 잘 공감한다.
+**팁**: 영어가 익숙하지 않더라도 번역 도구를 활용해 편하게 작성해 보라. 다만 길고 복잡한 단어를 생성하는 LLM 도구는 가급적 피하는 것이 좋다. 일상적인 팀 협업에서는 **명확하고 쉬운 단어**를 사용하는 것이 의사소통에 가장 효과적이다. 사소한 오타나 문법적 실수가 있더라도 오히려 친근한 인간적인 인상을 주며 사람들은 사람 냄새 나는 커뮤니케이션에 훨씬 더 잘 공감한다.
 
 ### 전문가 찾기
 
-`rustc`는 규모가 매우 큰 프로젝트이므로 `t-compiler` 팀원이라고 해서 컴파일러의 모든 부분을 전부 잘 아는 것은 아니다. 컴파일러의 특정 부문에 대한 전문가를 찾고 싶다면 [`triagebot` 할당 그룹 목록][map]을 확인해 보라. `triagebot.toml` 파일에서 `[assign*`으로 시작하는 섹션을 참고하시면 된다. 적절한 멘션을 찾기 어렵더라도 주저하지 말고 자유롭게 질문해 주시기 바란다.
+`rustc`는 규모가 매우 큰 프로젝트이므로 `t-compiler` 팀원이라고 해서 컴파일러의 모든 부분을 전부 잘 아는 것은 아니다. 컴파일러의 특정 부문에 대한 전문가를 찾고 싶다면 [`triagebot` 할당 그룹 목록][map]을 확인해 보라. `triagebot.toml` 파일에서 `[assign*`으로 시작하는 섹션을 참고하면 된다. 적절한 멘션을 찾기 어렵더라도 주저하지 말고 자유롭게 질문해 주시기 바란다.
 
 특정 영역의 담당자를 찾는 또 다른 방법은 최근 해당 코드에 커밋을 남긴 기여자를 확인하는 것이다. 예를 들어 1.. 버전 이후 이름 분석(name resolution) 파트를 다룬 기여자를 찾으려면 `git shortlog -n 1.... compiler/rustc_resolve/` 명령을 실행해 볼 수 있다. ("Rollup merge"로 시작하는 커밋이나 `bors`가 남긴 커밋은 제외하라.)
 
@@ -48,25 +48,24 @@ Rust 프로젝트에 기여할 수 있는 방법은 다양하며 여러분의 �
 
 ### 에티켓
 
-질문하실 때는 가능한 한 유용한 맥락 정보를 함께 포함해 주시기를 부탁드린다. 다만 Rust 기여가 처음이신 분들에게는 어떤 정보를 포함해야 할지 판단하기 어려울 수 있음을 잘 알고 있다.
+질문할 때는 가능한 한 유용한 맥락 정보를 함께 포함해 주기를 부탁한다. 다만 Rust 기여가 처음이신 분들에게는 어떤 정보를 포함해야 할지 판단하기 어려울 수 있음을 잘 알고 있다.
 
-아무런 맥락 설명 없이 특정인을 태그(ping)하는 행동은 상대방에게 번거로움을 주고 피로도를 높일 수 있다. `t-compiler` 팀원들은 하루에도 수많은 알림을 받는다는 점을 고려하여 배려해 주시면 감사하겠다.
+아무런 맥락 설명 없이 특정인을 태그(ping)하는 행동은 상대방에게 번거로움을 주고 피로도를 높일 수 있다. `t-compiler` 팀원들은 하루에도 수많은 알림을 받는다는 점을 고려하여 배려해 주면 감사하겠다.
 
-어떤 작업부터 시작해야 할까?
+### 어떤 작업부터 시작해야 할까?
 
 Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요한지, 초보자가 시작하기에 좋은 과제는 무엇인지 파악하기 어려울 수 있다. 아래에 추천하는 시작점들을 정리해 두었다.
 
-Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요한지, 초보
 ### 쉬운 문제 및 멘토링 이슈
 
-어디서부터 시작할지 고민된다면 [이슈 검색 목록][help-wanted-search]을 확인해 보라. 라벨에 대한 자세한 설명은 [이슈 트리아지(Triage)] 섹션을 참고하시기 바란다. 관심 있는 영역으로 검색 조건을 필터링할 수도 있다.
+어디서부터 시작할지 고민된다면 [이슈 검색 목록][help-wanted-search]을 확인해 보라. 라벨에 대한 자세한 설명은 [이슈 트리아지(Triage)] 섹션을 참고하기 바란다. 관심 있는 영역으로 검색 조건을 필터링할 수도 있다.
 예를 들면 다음과 같다.
 
 - `repo:rust-lang/rust-clippy`: Clippy 관련 이슈만 표시
 - `label:T-compiler`: 컴파일러 관련 이슈만 표시
 - `label:A-diagnostics`: 진단(diagnostics) 관련 이슈만 표시
 
-중요하거나 초보자에게 적합한 작업이라도 별도의 라벨이 붙어있지 않은 경우가 있다. 라벨이 없는 작업을 찾는 방법은 아래 항목을 참고해 주라.
+중요하거나 초보자에게 적합한 작업이라도 별도의 라벨이 붙어있지 않은 경우가 있다. 라벨이 없는 작업을 찾는 방법은 아래 항목을 참고해 달라.
 
 [help-wanted-search]: https://github.com/rust-lang/rust/issues?q=is%3Aopen%20is%3Aissue%20org%3Arust-lang%20no%3Aassignee%20label%3AE-easy%2CE-medium%2CE-help-wanted%2CE-mentor%20-label%3AS-blocked%20-linked%3Apr
 [Triage]: #issue-triage
@@ -75,13 +74,13 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 혼자서 진행하기에는 규모가 너무 큰 작업도 있다. 이런 경우에는 기여자 간의 작업을 조율하기 위해 "추적 이슈(Tracking issue)"를 활용하는 것이 일반적이다. 대대적인 시간 투입 없이도 비교적 쉽게 시작해 볼 수 있는 대표적인 연속 작업 예시는 다음과 같다.
 
-- *여기에 정기 작업 항목을 추가해 주라.*
+- *여기에 정기 작업 항목을 추가해 달라.*
 
-새로운 정기 작업을 발견하시면 이곳에 자유롭게 추가해 주라!
+새로운 정기 작업을 발견하면 이곳에 자유롭게 추가해 달라!
 
 ### Clippy 이슈
 
-[Clippy] 프로젝트는 신규 기여자가 프로젝트에 쉽게 적응할 수 있도록 기여 프로세스를 매우 친절하게 다듬어 왔다. 프로세스 및 컴파일러 내부 구조에 익숙해지기 위한 첫 단계로 Clippy 작업을 먼저 경험해 보시는 것을 추천한다.
+[Clippy] 프로젝트는 신규 기여자가 프로젝트에 쉽게 적응할 수 있도록 기여 프로세스를 매우 친절하게 다듬어 왔다. 프로세스 및 컴파일러 내부 구조에 익숙해지기 위한 첫 단계로 Clippy 작업을 먼저 경험해 보는 것을 추천한다.
 
 시작하는 지침은 [Clippy 기여 가이드][clippy-contributing]를 참고하라.
 
@@ -90,15 +89,15 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 ### 진단 이슈
 
-진단 메시지 개선 이슈는 대부분 독자적(self-contained)이며 컴파일러 내부에 대한 깊은 배경지식을 요구하지 않는 경우가 많다. 진단 관련 이슈 목록은 [여기][diagnostic-issues]에서 확인하실 수 있다.
+진단 메시지 개선 이슈는 대부분 독자적(self-contained)이며 컴파일러 내부에 대한 깊은 배경지식을 요구하지 않는 경우가 많다. 진단 관련 이슈 목록은 [여기][diagnostic-issues]에서 확인할 수 있다.
 
 [diagnostic-issues]: https://github.com/rust-lang/rust/issues?q=is%3Aissue+is%3Aopen+label%3AA-diagnostics+no%3Aassignee
 
 ### 중단된 Pull Request 이어받기
 
-간혹 기여자가 PR을 제출한 후 시간이 부족해지거나 더 이상 흥미를 느끼지 못해 작업이 중단되는 경우가 있다. 이러한 PR은 보통 닫히면서 `S-inactive` 라벨이 부여된다. 이러한 PR들을 검토하여 작업을 이어받아 보실 수 있다. 중단된 PR 목록은 [여기][abandoned-prs]에서 확인할 수 있다.
+간혹 기여자가 PR을 제출한 후 시간이 부족해지거나 더 이상 흥미를 느끼지 못해 작업이 중단되는 경우가 있다. 이러한 PR은 보통 닫히면서 `S-inactive` 라벨이 부여된다. 이러한 PR들을 검토하여 작업을 이어받아 볼 수 있다. 중단된 PR 목록은 [여기][abandoned-prs]에서 확인할 수 있다.
 
-그사이 해당 기능이 다른 방식으로 이미 구현되었다면 `S-inactive` 라벨을 제거해야 한다. 아직 구현되지 않았고 해당 변경 사항이 여전히 유효하다면, 최신 `main` 브랜치 기반으로 rebase를 진행한 뒤 새 PR을 올려 개발을 이어가실 수 있다.
+그사이 해당 기능이 다른 방식으로 이미 구현되었다면 `S-inactive` 라벨을 제거해야 한다. 아직 구현되지 않았고 해당 변경 사항이 여전히 유효하다면, 최신 `main` 브랜치 기반으로 rebase를 진행한 뒤 새 PR을 올려 개발을 이어갈 수 있다.
 
 [abandoned-prs]: https://github.com/rust-lang/rust/pulls?q=is%3Apr+label%3AS-inactive+is%3Aclosed
 
@@ -116,12 +115,11 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 `rust-lang/rust` 저장소 외에도 `cargo`, `miri`, `rustup` 등 기여할 수 있는 수많은 주변 프로젝트가 존재한다.
 
-해당 저장소들은 자체적인 기여 가이드라인과 절차를 가지고 있을 수 있다. 많은 프로젝트가 전담 작업 그룹(working group)에 의해 관리된다. 자세한 정보는 각 저장소의 README 문서를 참고하시기 바란다.
+해당 저장소들은 자체적인 기여 가이드라인과 절차를 가지고 있을 수 있다. 많은 프로젝트가 전담 작업 그룹(working group)에 의해 관리된다. 자세한 정보는 각 저장소의 README 문서를 참고하기 바란다.
 
-해당 저장소들은 자체적인 기여 가이드라인과 절차를 가지고 있을 수 있다.
-기타 기여 방법
+### 기타 기여 방법
 
-대규모 `rust-lang/rust` 코드베이스에 바로 뛰어드는 것이 부담스러우시다면, 다음과 같은 다양한 방법으로 프로젝트에 기여하실 수 있다.
+대규모 `rust-lang/rust` 코드베이스에 바로 뛰어드는 것이 부담스럽다면, 다음과 같은 다양한 방법으로 프로젝트에 기여할 수 있다.
 
 깊은 배경지식 없이도 시작할 수 있지만 프로젝트에는 엄청난 도움이 되는 작업들이다.
 
@@ -196,7 +194,7 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 [p8]: #part-5-intro
 [p9]: #appendix-background
 
-지속적인 변화
+### 지속적인 변화
 
 `rustc`는 수많은 기여자들이 지속적으로 발전시켜 나가는 실무 프로덕션 수준의 프로젝트이다.
 따라서 코드베이스의 변경 속도가 빠르고 기술 부채도 일정 부분 존재한다.
@@ -205,7 +203,7 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 이 가이드 문서 역시 오픈 소스로 운영되며
 소스 코드는 [GitHub 저장소]에서 관리된다.
-내용 중 오류를 발견하시면 이슈를 등록해 주라.
+내용 중 오류를 발견하면 이슈를 등록해 달라.
 직접 수정 PR을 올려주신다면 더욱 감사하겠다!
 
 가이드 작성에 기여하고자 하신다면
@@ -272,7 +270,7 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 이 경우 `./x test` 흐름만 영향받으며 `./x {check,build} library/std` 명령어는 정상 작동한다.
 
 당분간 `./x test library/std` 실행 시 `download-rustc` 옵션을 비활성화해야 할 수 있다.
-다음 두 가지 방법 중 하나로 설정해 주라.
+다음 두 가지 방법 중 하나로 설정해 달라.
 
 1. `./x test library/std --set rust.download-rustc=false`
 2. 혹은 `bootstrap.toml` 파일에 `rust.download-rustc = false`로 지정
@@ -311,7 +309,7 @@ cd rust
 > **참고**: 윈도우(Windows) 환경에서는 실시간 백신 스캔으로 인해 대용량 저장소의 Git 및 빌드 속도가 현저히 느려질 수 있다.
 > 성능 저하가 심할 경우 Rust 저장소 디렉터리만을
 > [Windows 보안 제외 목록][windows-security-exclusions]에 추가하는 것을 고려해 보라.
-> 필요 이상으로 넓은 범위에 제외 설정을 하지 않도록 주의해 주라.
+> 필요 이상으로 넓은 범위에 제외 설정을 하지 않도록 주의해 달라.
 
 #### 부분이력 클론
 
@@ -341,7 +339,6 @@ cd rust
 
 > **참고**: 얕은 클론을 사용할 경우 일부 Git 명령어 사용이 제한된다.
 
-> **참고**: 얕은 클론을 사용할 경우 일부 Git 명령어 사용이 제
 `x.py`란 무엇인가요?
 
 `x.py`는 `rust` 저장소의 통합 빌드 도구이다.
@@ -426,7 +423,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 또는 `bootstrap.toml`을 직접 수동으로 작성할 수도 있다.
 사용 가능한 모든 설정 항목과 기능은 `bootstrap.example.toml`을 참고하라.
-자주 변경되는 공통 설정은 `src/bootstrap/defaults`를 참고하시기 바란다.
+자주 변경되는 공통 설정은 `src/bootstrap/defaults`를 참고하기 바란다.
 
 이미 `rustc`를 빌드한 상태에서 LLVM 관련 설정을 변경했다면, 변경된 설정 내용을 적용하기 위해 `./x clean --all`을 실행해야 할 수 있다.
 `./x clean`만 실행하는 것은 LLVM 재빌드를 유발하지 않는다는 점에 유의하라.
@@ -533,7 +530,7 @@ LLVM version: 11.0
 
 연결된 rustup 툴체인은 `build` 디렉터리의 특정 빌드 경로를 그대로 가리키므로, 해당 툴체인/단계에 대해 `./x build`나 `./x test`를 실행할 때마다 툴체인도 자동으로 최신 상태로 업데이트된다.
 
-**참고:** 우리가 방금 빌드한 툴체인에는 `cargo`가 포함되어 있지 않는다. 이 경우 `rustup`은 시스템에 설치된 기존 툴체인(`nightly`, `beta`, `stable` 순)의 `cargo`를 자동으로 활용한다. 언스타블(unstable) `cargo` 플래그를 사용해야 한다면 사전에 `rustup install nightly`를 실행해 두었는지 확인하라. 자세한 내용은 [커스텀 툴체인 관련 rustup 문서](https://rust-lang.github.io/rustup/concepts/toolchains.html#custom-toolchains)를 참고하시기 바란다.
+**참고:** 우리가 방금 빌드한 툴체인에는 `cargo`가 포함되어 있지 않는다. 이 경우 `rustup`은 시스템에 설치된 기존 툴체인(`nightly`, `beta`, `stable` 순)의 `cargo`를 자동으로 활용한다. 언스타블(unstable) `cargo` 플래그를 사용해야 한다면 사전에 `rustup install nightly`를 실행해 두었는지 확인하라. 자세한 내용은 [커스텀 툴체인 관련 rustup 문서](https://rust-lang.github.io/rustup/concepts/toolchains.html#custom-toolchains)를 참고하기 바란다.
 
 **참고:** rust-analyzer 및 IntelliJ Rust 플러그인은 procedural macro 처리를 위해 `rust-analyzer-proc-macro-srv`라는 컴포넌트를 사용한다. 프로젝트에서 커스텀 툴체인을 적용할 계획이라면 (예: `rustup override set stage1`), 해당 컴포넌트도 함께 빌드해 두는 것이 좋다.
 
@@ -591,7 +588,6 @@ cargo +stage1 build --target wasm32-wasip1
 
 `rm -rf build` 명령도 작동하지만 이 경우 fast PC에서도 오랜 시간이 걸리는 LLVM 전체 재빌드가 다시 일어난다.
 
-`rm -rf build` 명령도 작동하지만 이 경우 fast PC에서도
 ### 디스크 공간 관련 참고 사항
 
 컴파일러 빌드(특히 stage 1을 넘어가는 빌드)에는 상당한 양의 여유 디스크 공간(최대 100GB 가량)이 요구될 수 있다.
@@ -657,7 +653,7 @@ rustc +stage1 testfile.rs
 
 출력 결과 변경 사항을 기존 `.stderr` 파일에 자동 반영(업데이트)하고 싶다면 `--bless` 플래그를 추가하라.
 
-축하한다! 이제 컴파일러를 직접 수정하고 검증할 준비가 되었다. 추가 질문이 있다면 [전체 가이드 장](#building-how-to-build-and-run)을 참고하시거나 [Zulip 채널](https://rust-lang.zulipchat.com/#narrow/stream/182449-t-compiler.2Fhelp)에 자유롭게 문의해 주라.
+축하한다! 이제 컴파일러를 직접 수정하고 검증할 준비가 되었다. 추가 질문이 있다면 [전체 가이드 장](#building-how-to-build-and-run)을 참고하시거나 [Zulip 채널](https://rust-lang.zulipchat.com/#narrow/stream/182449-t-compiler.2Fhelp)에 자유롭게 문의해 달라.
 
 VSCode, Vim, Emacs, Helix, Zed 에디터를 사용 중이라면 `./x setup` 실행 과정에서 에디터 자동 설정 여부를 묻는 안내가 나타난다. 자세한 정보는 [권장 워크플로](#building-suggested)를 참고하라.
 
@@ -862,7 +858,7 @@ vim.lsp.enable("rust_analyzer")
 ##### Emacs
 
 Emacs는 [Eglot](https://www.gnu.org/software/emacs/manual/html_node/eglot/)을 통해 프로젝트 로컬 설정으로 rust-analyzer를 지원한다.
-Eglot과 rust-analyzer 연동 설정 단계는 [여기](https://rust-analyzer.github.io/manual.html#eglot)에서 확인하실 수 있다.
+Eglot과 rust-analyzer 연동 설정 단계는 [여기](https://rust-analyzer.github.io/manual.html#eglot)에서 확인할 수 있다.
 Rust 개발을 위해 Emacs와 Eglot 설정을 마친 후, `./x setup editor`를 실행하고 `emacs`를 선택하면 Eglot용 권장 설정이 포함된 `.dir-locals.el` 파일 생성을 안내한다.
 권장 설정은 [`src/etc/rust_analyzer_eglot.el`]에 있다.
 프로젝트별 Eglot 설정에 대한 자세한 정보는 [매뉴얼](https://www.gnu.org/software/emacs/manual/html_node/eglot/Project_002dspecific-configuration.html)을 참고하라.
@@ -1610,7 +1606,7 @@ pr:
 좋은 관행은 try 작업을 실행하는 동안 PR 제목에 `[WIP]` 접두사를 붙이고 테스트 목적으로 CI 작업을 수정하는 커밋에 `[DO NOT MERGE]`를 기재해 두는 것이다.
 </div>
 
-CI 자원을 자유롭게 활용하는 것은 좋지만 이는 동시성이 제한된 공유 자원이라는 점을 유념해 주라.
+CI 자원을 자유롭게 활용하는 것은 좋지만 이는 동시성이 제한된 공유 자원이라는 점을 유념해 달라.
 한 번에 너무 많은 작업을 활성화하지 않도록 주의하라. 대부분의 경우 1개나 2개면 충분하다.
 
 ##### bors를 통한 순차적 PR 병합
@@ -1905,7 +1901,6 @@ For more information about this error, try `rustc --explain E0728`.
 이러한 설명 주석은 추후 테스트가 실패하거나 리팩터링이 필요할 때 작성자의 최초 의도를 정확히 파악할 수 있게 돕는 매우 유용한 자산이 된다.
 
 
-이러한 설명 주석은 추후 테스트가 실패하거나 리팩터링이 필요할 때 작성자
 ### 테스트 작성 모범 사례
 
 본 장에서는 테스트 작성 및 수정에 관한 모범 사례(Best practices)를 설명한다. 수년이 지난 후 원작자나 Git 이력을 복잡하게 찾아보지 않고도 누구나 쉽게 이해하고 수정할 수 있는 테스트를 작성하는 것을 목표로 한다.
@@ -2474,7 +2469,7 @@ build.profiler = true
 $ COMPILETEST_VERBOSE_CRASHES=1 ./x test tests/crashes/999999.rs --stage 1
 ```
 
-누구나 이슈 트래커에서 [추적되지 않은 크래시 케이스들]["untracked" crashes]을 추가할 수 있다. 단일 PR에 여러 이슈의 테스트 케이스를 묶어 제출하는 것을 적극 권장한다. 파일명에는 이슈 번호(예: `12345.rs`)를 명시하고 파일 내부에는 `//@ known-bug: #12345` 지시어를 추가하라. PR이 병합되면 관련 이슈에 `S-bug-has-test` [라벨][labeling]을 부여해 주라.
+누구나 이슈 트래커에서 [추적되지 않은 크래시 케이스들]["untracked" crashes]을 추가할 수 있다. 단일 PR에 여러 이슈의 테스트 케이스를 묶어 제출하는 것을 적극 권장한다. 파일명에는 이슈 번호(예: `12345.rs`)를 명시하고 파일 내부에는 `//@ known-bug: #12345` 지시어를 추가하라. PR이 병합되면 관련 이슈에 `S-bug-has-test` [라벨][labeling]을 부여해 달라.
 
 크래시 이슈를 해결한 경우, 해당 테스트 파일을 `tests/ui` 하위의 적절한 디렉터리로 이동하고 의미 있는 파일명으로 변경하라. 파일 상단에 이 테스트가 왜 존재하는지, 이전에 컴파일러가 어떻게 크래시되었고 이를 어떻게 해결했는지 주석으로 기재해 주는 것이 바람직한다.
 
@@ -3648,7 +3643,7 @@ CI에서 회귀 테스트로 사용되는 대규모 오픈소스 Rust 프로젝�
 
 Rust 팀은 PR에 의해 도입된 변경사항을 대상으로 Crater 테스트를 실행할 수 있는 전용 서버들을 운영하고 있다.
 PR에 Crater 구동이 필요한 경우 PR 스레드에 트라이아지(triage) 팀을 태그하여 댓글을 남기라.
-이때 "check-only" (체크 전용), "build only" (빌드 전용), "build-and-test" (빌드 및 테스트) 중 어떤 Crater 구동이 필요한지 명시해 주라.
+이때 "check-only" (체크 전용), "build only" (빌드 전용), "build-and-test" (빌드 및 테스트) 중 어떤 Crater 구동이 필요한지 명시해 달라.
 차이는 주로 실행 소요 시간에 있으며 불확실한 경우 build-and-test 구동을 선택하면 된다. 컴파일 시점에만 영향을 주는 변경(예: 새 트레이트 구현 등)이라면 check 구동만으로 충분하다.
 
 트라이아지 팀이 PR을 대기열에 등록하며 준비되면 결과가 댓글로 게재된다. Check 구동은 약 3~4일, 나머지 2개 구동은 평균 5~6일 정도 소요된다.
@@ -3839,14 +3834,14 @@ Rust for Linux 빌드는 PR 머지 전 실행되는 bors 테스트 파이프라�
 
 #### Cranelift codegen 백엔드 테스트
 
-TODO: 이 페이지에 더 많은 정보를 추가해 주라.
+TODO: 이 페이지에 더 많은 정보를 추가해 달라.
 
 
 #### GCC codegen 백엔드
 
 CI 파이프라인에서는 컴파일러와 GCC 백엔드 연동을 파괴할 수 있는 변경사항을 찾아내기 위해 컴파일러 테스트 수트의 일부를 GCC codegen 백엔드로 구동한다.
 
-GCC codegen 백엔드와 관련하여 버그나 문제가 발생하는 경우 언제든지 [`rustc_codegen_gcc` 저장소](https://github.com/rust-lang/rustc_codegen_gcc)에 이슈를 등록해 주라.
+GCC codegen 백엔드와 관련하여 버그나 문제가 발생하는 경우 언제든지 [`rustc_codegen_gcc` 저장소](https://github.com/rust-lang/rustc_codegen_gcc)에 이슈를 등록해 달라.
 
 참고로 현재 백엔드는 `x86_64-unknown-linux-gnu` 타겟만 지원한다.
 
@@ -4055,7 +4050,7 @@ CI 작업을 로컬에서 실행하는 법은 [Docker로 테스트하기](#tests
 
 #### 담당 팀 문의
 
-이 작업 실패와 관련하여 질문이나 조언이 필요한 경우 [t-compiler Zulip 채널](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler)에 새 토픽을 개설해 주라.
+이 작업 실패와 관련하여 질문이나 조언이 필요한 경우 [t-compiler Zulip 채널](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler)에 새 토픽을 개설해 달라.
 
 
 [`x86_64-gnu-next-trait-solver-polonius`]: https://github.com/rust-lang/rust/pull/157322
@@ -4124,7 +4119,6 @@ rust.new-symbol-mangling = false
 
 구성 옵션을 변경한 후에는 컴파일러를 재빌드해야 한다.
 
-구성 옵션을 변경한 후에는 컴파일러를 재빌드해야 한다.
 ### ICE 파일 생성 억제하기
 
 기본적으로 rustc에서 내부 컴파일러 오류(ICE, Internal Compiler Error)가 발생하면 현재 작업 디렉터리에 `rustc-ice-<timestamp>-<pid>.txt` 형태의 ICE 파일 내용을 덤프한다.
@@ -4306,7 +4300,6 @@ For more information about this error, try `rustc --explain E0277`.
 
 자세한 내용은 [tracing 관련 챕터](#tracing)를 참조하라.
 
-자세한 내용은 [tracing 관련 챕터](#tracing)를 참조하라.
 ### 회귀 버그 이분 탐색하기
 
 [cargo-bisect-rustc][bisect] 도구를 사용하면 `rustc` 동작 변화를 일으킨 정확한 PR 커밋을 신속하고 손쉽게 찾아낼 수 있다.
@@ -5100,7 +5093,6 @@ WPA가 rustc 심볼 로딩을 완료하면 rustc.exe 노드를 확장하고 가�
  - rustc가 메모리를 할당하는 지점을 보여주도록 사전 구성된 차트 포함.
 
 
-- rustc가 메모리를 할당하는 지점을 보여주도록 사전 구성된 차트
 ### rustc-perf를 이용한 프로파일링
 
 [Rust 벤치마크 수트][rustc-perf]는 Rust 컴파일러를 프로파일링하고 벤치마킹할 수 있는 포괄적인 수단을 제공한다.
@@ -5180,9 +5172,9 @@ Rust Forge에는 [새로운 의존성을 검증하기 위한 공식 정책]이 �
 ### 버그 리포트 작성
 
 버그는 아쉽지만 소프트웨어 개발에서 피할 수 없는 현실이다.
-제보되지 않은 오류는 수정할 수 없으므로 문제 발견 시 아낌없이 리포트를 작성해 주라. 버그인지 확실하지 않은 경우라도 부담 없이 이슈를 생성하셔도 된다.
+제보되지 않은 오류는 수정할 수 없으므로 문제 발견 시 아낌없이 리포트를 작성해 달라. 버그인지 확실하지 않은 경우라도 부담 없이 이슈를 생성하셔도 된다.
 
-**발견한 버그가 Rust 사용자에게 보안 위험을 야기할 수 있다고 판단되는 경우, [보안 취약점 제보 지침][vuln]을 따라 제출해 주라.**
+**발견한 버그가 Rust 사용자에게 보안 위험을 야기할 수 있다고 판단되는 경우, [보안 취약점 제보 지침][vuln]을 따라 제출해 달라.**
 
 [vuln]: https://www.rust-lang.org/policies/security
 
@@ -5191,7 +5183,7 @@ Rust Forge에는 [새로운 의존성을 검증하기 위한 공식 정책]이 �
 버그를 제보하기 전 여건이 된다면 [기존 이슈들을 탐색]해 보라. 이미 다른 사용자가 동일한 오류를 보고했을 가능성이 있다.
 검색 키워드를 잡기 어려울 수 있으므로 필수는 아닌 추가 권장사항이다. 실수로 중복 이슈를 작성하시더라도 괜찮다.
 
-마찬가지로 동일한 버그를 겪은 다른 사용자가 작성한 이슈를 쉽게 찾을 수 있도록 고유한 정보를 담은 명확한 제목으로 작성해 주라. 제목에는 사용된 언어/컴파일러 기능, 버그 발생 조건, 오류 메시지 일부 등이 포함될 수 있다.
+마찬가지로 동일한 버그를 겪은 다른 사용자가 작성한 이슈를 쉽게 찾을 수 있도록 고유한 정보를 담은 명확한 제목으로 작성해 달라. 제목에는 사용된 언어/컴파일러 기능, 버그 발생 조건, 오류 메시지 일부 등이 포함될 수 있다.
 예시: **"impossible case reached" on lifetime inference for impl Trait in return position**.
 
 [이슈 생성 링크][create an issue]를 클릭하고 구비된 템플릿 항목을 작성하면 쉽게 이슈를 등록할 수 있다.
@@ -5285,7 +5277,7 @@ rust-lang/rust의 CI 파이프라인은 기여자의 브랜치가 기반한 커�
 따라서 명시적인 머지 충돌이 없더라도 브랜치가 구형 상태라면 예기치 않은 CI 실패가 발생할 수 있다.
 
 충돌이 발생하거나, 상류 CI가 깨져 그린 PR이 차단되거나, 메인테이너의 요청이 있는 등 꼭 필요한 경우에만 브랜치를 갱신하라.
-이미 통과(green)된 PR에 대해 리뷰 도중 불필요한 브랜치 갱신을 자제해 주라.
+이미 통과(green)된 PR에 대해 리뷰 도중 불필요한 브랜치 갱신을 자제해 달라.
 리뷰 진행 중에는 피드백 반영을 위해 단편적인 증분 커밋을 추가하고 최종 승인 시점이나 리뷰어 요청 시에만 스쿼시/리베이스를 수행하는 것이 좋다.
 
 브랜치를 갱신할 때는 `git push --force-with-lease` 명령을 사용하고 변경 내용을 간략한 댓글로 남기라. 저장소 규칙에 따라 리베이스 대신 `upstream/main` 머지를 선호할 수 있으므로 프로젝트 관례를 따르라. 상세 안내는 [최신 상태 유지하기](#keeping-things-up-to-date)를 참조하라.
@@ -5325,7 +5317,7 @@ add the following to the end of the pull request description:
 > - `@rustbot review`:
 > 작성자가 리뷰 받을 준비를 마쳤으므로 이 PR이 리뷰어의 대기열에 다시 등록된다.
 
-리뷰어 역시 개인 여유 시간을 쪼개어 `rustc` 개발을 돕는 봉사자라는 점을 유념해 주라.
+리뷰어 역시 개인 여유 시간을 쪼개어 `rustc` 개발을 돕는 봉사자라는 점을 유념해 달라.
 따라서 PR 응답과 리뷰까지 어느 정도의 시간이 소요될 수 있다.
 또한 누락에 의해 할당된 PR의 검토가 지연될 수 있다.
 
@@ -5373,7 +5365,7 @@ CI를 활용한 테스트 방법은 [CI로 테스트하기] 챕터를 참조하�
 롤업된 변경사항은 프로세스 속도를 높이기 위해 다른 PR들과 함께 번들로 테스트 및 머지된다.
 보통 서로 충돌을 일으키지 않는 소규모 변경에 한해 "always roll up" 설정이 적용된다.
 
-머지 대기열이 길어지면 처리에 시간이 소요될 수 있으므로 여유 있게 기다려 주라.
+머지 대기열이 길어지면 처리에 시간이 소요될 수 있으므로 여유 있게 기다려 달라.
 참고로 PR 코드는 절대로 사람이 직접 수동 머지하지 않는다.
 
 [rustbot]: https://github.com/rustbot
@@ -5411,13 +5403,13 @@ GitHub은 [키워드를 통한 이슈 자동 닫기][closing-keywords] 기능을
 특히 리베이스 중에 커밋 메시지에 이슈 번호를 언급하면 해당 이슈에 과도한 알림("스팸")이 발생할 수 있다.
 
 하지만 제출한 PR이 stable-to-beta 또는 stable-to-stable 회귀 버그를 수정하는 건이고 베타 및/또는 안정판 백포트 승인을 받은 상태라면(`beta-accepted` 및/또는 `stable-accepted` 라벨 표시), `main`에 수정을 머지할 때 연관 이슈가 자동 닫히지 않도록 이슈 자동 닫기 키워드를 *사용하지 마라*.
-이슈 번호는 PR 설명란의 다른 위치에 언급해 주라.
+이슈 번호는 PR 설명란의 다른 위치에 언급해 달라.
 예를 들어 `Fixes (after beta backport) #NNN.` 형태로 기재할 수 있다.
 
-후속 조치로, 제목이 `[beta]` 또는 `[stable]`로 시작하고 해당 PR을 백포트하는 PR이 올라오는지 주의 깊게 살펴봐 주라.
+후속 조치로, 제목이 `[beta]` 또는 `[stable]`로 시작하고 해당 PR을 백포트하는 PR이 올라오는지 주의 깊게 살펴봐 달라.
 백포트 PR이 머지되면 관련 이슈를 닫아도 된다.
 종결 댓글에는 연관된 모든 PR을 명시해야 한다.
-이슈를 닫을 권한이 없는 경우, 원본 PR에 담당 리뷰어에게 이슈 종결을 요청하는 댓글을 남겨주라.
+이슈를 닫을 권한이 없는 경우, 원본 PR에 담당 리뷰어에게 이슈 종결을 요청하는 댓글을 남겨달라.
 
 [issue-relabeling]: #issue-relabeling
 [closing-keywords]: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue
@@ -5442,7 +5434,6 @@ MIR 최적화의 경우 [#132356][#132356] 예시처럼 `-Zunsound-mir-opt` 옵�
 
 이 섹션은 ["외부 저장소 활용하기"](#external-repos)로 이동되었다.
 
-이 섹션은 ["외부 저장소 활용하기"](#external-repos)로
 ### 문서 작성하기
 
 문서 개선 기여는 언제나 환영한다.
@@ -5480,7 +5471,7 @@ MIR 최적화의 경우 [#132356][#132356] 예시처럼 `-Zunsound-mir-opt` 옵�
   cargo run --manifest-path ci/sembr/Cargo.toml -- --help
   ```
 
-- 가이드 문서에 텍스트를 기여할 때는 독자가 정보의 신뢰 기간을 파악할 수 있도록 특정 시점/사유 맥락을 함께 작성해 주라. 적절한 맥락 정보를 제공하기 위해 다음 항목을 고려하라:
+- 가이드 문서에 텍스트를 기여할 때는 독자가 정보의 신뢰 기간을 파악할 수 있도록 특정 시점/사유 맥락을 함께 작성해 달라. 적절한 맥락 정보를 제공하기 위해 다음 항목을 고려하라:
 
  - 지속적인 프로젝트 변화 외에 해당 텍스트가 오래되어 변경될 수 있는 구체적 사유.
 
@@ -5520,7 +5511,6 @@ MIR 최적화의 경우 [#132356][#132356] 예시처럼 `-Zunsound-mir-opt` 옵�
 
 rustc-dev-guide 기여 위치 및 그 이점에 대한 자세한 내용은 [rustc-dev-guide 팀 문서][the rustc-dev-guide team documentation]를 참조하라.
 
-rustc-dev-guide 기여 위치 및 그 이점에 대한 자세한 내용은
 이슈 트라이아지
 
 <https://forge.rust-lang.org/release/issue-triaging.html> 문서를 참조하라.
@@ -5611,7 +5601,6 @@ Rust 컴파일러 팀 멤버는 rustc 발전 및 설계에 실질적이고 유�
 컴파일러의 구성 요소별 리뷰어 담당자 목록이 자세히 정리되어 있다.
 
 
-컴파일러의 구성 요소별 리뷰어 담당자 목록이 자세히 정리되어 있다.
 ### Rust 컴파일러 미팅
 
 컴파일러 팀은 신규 버그 및 회귀 현상을 조기에 파악하고 주요 사안을 논의하기 위해 주간 미팅을 갖는다.
@@ -5689,7 +5678,7 @@ Rust 프로젝트는 소스 코드 관리를 위해 [Git]을 사용한다.
 GitHub에서도 초보자를 위한 [기본 문서][documentation] 및 [가이드][guides]를 제공하고 있으며 더 자세한 내용은 [Git 공식 서적][book from Git]을 참조하라.
 
 이 가이드는 지속 개선 중이다.
-이 페이지에서 다루지 않는 Git 관련 문제가 발생하는 경우 문서를 보완할 수 있도록 [이슈를 등록][open an issue]해 주라.
+이 페이지에서 다루지 않는 Git 관련 문제가 발생하는 경우 문서를 보완할 수 있도록 [이슈를 등록][open an issue]해 달라.
 
 [open an issue]: https://github.com/rust-lang/rustc-dev-guide/issues/new
 [book from Git]: https://git-scm.com/book/en/v2/
@@ -6241,7 +6230,6 @@ fatal: not a git repository: src/gcc/../../.git/modules/src/gcc
 
 이후 `./x fmt`와 같은 명령을 구동하면 부트스트랩이 서브모듈 체크아웃을 자동으로 재정리해 준다.
 
-이후 `./x fmt`와 같은 명령을 구동하면 부트스트랩이 서브모듈 체크
 ### `git blame` 시 특정 커밋 무시하기
 
 일부 커밋은 실제 기능 변경 없이 코드 전체의 대규모 포맷팅만 수정한 내역을 가진다.
@@ -6250,7 +6238,7 @@ fatal: not a git repository: src/gcc/../../.git/modules/src/gcc
 1. `git blame` 구동 시 무시할 커밋 목록으로 `.git-blame-ignore-revs`를 사용하도록 Git을 설정한다: `git config blame.ignorerevsfile .git-blame-ignore-revs`
 2. `git blame`에서 제외하려는 커밋 해시를 해당 파일에 추가한다.
 
-`.git-blame-ignore-revs` 파일에 커밋을 추가할 때 다른 사람들이 커밋을 제외하는 *이유*를 쉽게 이해할 수 있도록 주석 설명을 반드시 첨부해 주라.
+`.git-blame-ignore-revs` 파일에 커밋을 추가할 때 다른 사람들이 커밋을 제외하는 *이유*를 쉽게 이해할 수 있도록 주석 설명을 반드시 첨부해 달라.
 
 [Git 서브모듈]: https://git-scm.com/book/en/v2/Git-Tools-Submodules
 [`rust-lang/llvm-project`]: https://github.com/rust-lang/llvm-project
@@ -6307,7 +6295,7 @@ you are comfortable with doing it yourself.
 `@rustbot`이 제공하는 전체 기능에 관심이 있다면 [공식 문서]를 참조하라. 봇 기능이 업데이트될 때마다 지속 관리되는 기술 레퍼런스 문서이다.
 
 `@rustbot`은 릴리스(Release) 팀에 의해 관리된다.
-기존 명령어에 대한 피드백이나 신규 기능 제안이 있는 경우 [Zulip에서 문의]하시거나 [triagebot 저장소]에 이슈를 올려 주라.
+기존 명령어에 대한 피드백이나 신규 기능 제안이 있는 경우 [Zulip에서 문의]하시거나 [triagebot 저장소]에 이슈를 올려 달라.
 
 [공식 문서]: https://forge.rust-lang.org/triagebot/index.html
 [triagebot 저장소]: https://github.com/rust-lang/triagebot/
@@ -6319,7 +6307,7 @@ you are comfortable with doing it yourself.
 이 챕터는 컴파일러 기여의 전체를 아우르기보다는 신규 기능의 설계부터 구현까지의 전 과정을 구체적 워크스루 형태로 설명한다.
 여기서 설명하는 모든 단계와 절차가 매 기여마다 꼭 요구되는 것은 아니며 상황에 맞춰 필요한 부분을 짚어드리겠다.
 
-일반적으로 기여에 관심은 있지만 어디서부터 시작해야 할지 확신이 서지 않는다면 언제든지 편하게 질문해 주라!
+일반적으로 기여에 관심은 있지만 어디서부터 시작해야 할지 확신이 서지 않는다면 언제든지 편하게 질문해 달라!
 
 개요
 
@@ -6486,7 +6474,7 @@ eRFC는 고수준의 필요성은 명확하지만 사전에 세부 명세를 확
 수정 작업을 마치면 `@rustbot ready` 코멘트를 남겨 PR을 다시 `S-waiting-on-review` 상태로 전환할 수 있다. 이 구문은 `S-waiting-on-author` 라벨을 제거하고 `S-waiting-on-review` 라벨을 부가한다.
 
 이해되지 않거나 동의하지 않는 부분에 대해서는 부담 없이 질문하거나 의견을 제시하라.
-다만 Rust 팀원이 승인하지 않는 한 PR이 머지되지 않는다는 점을 인지해 주라.
+다만 Rust 팀원이 승인하지 않는 한 PR이 머지되지 않는다는 점을 인지해 달라.
 리뷰어가 `r=me after fixing ...`과 같은 코멘트를 남겼다면, 이는 사소한 이슈 수정 후 PR 승인을 미리 의사 표명한 것이므로 사소한 수정 완료 후 `@bors r=reviewer-github-id` (예: `bors r=eddyb`) 코멘트를 통해 머지할 수 있음을 의미한다.
 단, `r=someone` 지정은 승인 권한을 요하므로 권한이 없으면 "🔑 Insufficient privileges..." 메시지가 나타날 수 있다.
 이 경우 리뷰어에게 PR을 재방문하여 승인해 줄 것을 요청해야 한다.
@@ -6746,7 +6734,6 @@ FCP가 제안되면 팀의 모든 멤버가 FCP에 서명(sign off)해야
 
 PR을 개설하기 전 `./x test tidy` 명령 및 신규 플래그를 실행하는 관련 테스트 수트를 구동하라.
 
-PR을 개설하기 전 `./x test tidy` 명령 및 신규 플래그를
 ### 테스트 참가 요청
 
 구현이 완성되면 해당 기능이 나이틀리 채널 사용자에게 공개되지만 아직 안정판 Rust의 일부는 아니다.
@@ -6800,7 +6787,6 @@ PR을 개설하기 전 `./x test tidy` 명령 및 신규 플래그를
 
 이 페이지는 우리의 안정성 보증에 대한 개요를 제공한다.
 
-이 페이지는 우리의 안정성 보증에 대한 개요를 제공한다.
 ### RFC 목록
 
 * [RFC 1105 API진화 (api evolution)](https://github.com/rust-lang/rfcs/blob/master/text/1105-api-evolution.md)
@@ -6811,7 +6797,6 @@ PR을 개설하기 전 `./x test tidy` 명령 및 신규 플래그를
 
 * [성과물로서의 안정성 (Stability as a Deliverable)](https://blog.rust-lang.org/2014/10/30/Stability/)
 
-* [성과물로서의 안정성 (Stability as a Deliverabl
 rustc-dev-guide 링크
 
 * [라이브러리 기능 안정화하기](#stability)
@@ -6943,7 +6928,6 @@ You can see an example of stabilizing a feature with
 
 `stable` 또는 `unstable` 속성을 사용하는 모든 크레이트는 크레이트 루트에 `#![feature(staged_api)]` 속성을 반드시 선언해야 한다.
 
-`stable` 또는 `unstable` 속성을 사용하는 모든 크레이트는
 ### deprecated
 
 표준 라이브러리의 기능 사용 중단(Deprecation) 선언은 일반 사용자 코드의 deprecation 처리 방식과 거의 동일하다.
@@ -7046,7 +7030,6 @@ unstable 기능은 이름이 변경되거나 제거될 수 있다.
 
 안정화 리포트는 일반적으로 안정화 PR의 메인 주석 댓글로 게시된다 (다음 섹션 참조).
 
-안정화 리포트는 일반적으로 안정화 PR의 메인 주석 댓글로 게시된다 (다
 ### 안정화 PR
 
 모든 기능은 고유한 구성을 가지므로 일부 기능은 이 가이드에서 논의하는 항목 이상의 단계를 요구할 수 있다.
@@ -7186,7 +7169,7 @@ lang 팀 및 기타 관련 팀들이 안정화 안건을 검토하고 제기된 
 
 #### 요약
 
-> 이 기능이 무엇이며 어떤 가치를 제공하는지 상기시켜 주라. 이 안정화에 도달하기까지의 경과를 설명하라.
+> 이 기능이 무엇이며 어떤 가치를 제공하는지 상기시켜 달라. 이 안정화에 도달하기까지의 경과를 설명하라.
 >
 > 참고 예시:
 >
@@ -8100,7 +8083,7 @@ Rust 프로젝트에 기여하는 시너지 효과를 극대화하기 위해 퍼
 
 #### 상세 논의
 
-발생한 ICE가 이미 보고된 버그의 중복인지 확실하지 않은 경우, 일단 리포트하고 연관이 있을 것으로 생각되는 이슈들에 링크를 걸어주라.
+발생한 ICE가 이미 보고된 버그의 중복인지 확실하지 않은 경우, 일단 리포트하고 연관이 있을 것으로 생각되는 이슈들에 링크를 걸어달라.
 일반적으로 동일한 라인에서 발생하더라도 서로 다른 *쿼리 스택(query stacks)*을 가진 ICE는 보통 별개의 버그이다.
 예를 들어 [#109020]과 [#109129]는 유사한 에러 메시지를 가졌다:
 
@@ -8156,7 +8139,7 @@ ICE 이슈를 등록한 후 Rust 프로젝트에 기여할 수 있는 몇 가지
 
 - 축소된 최소 테스트 케이스를 [크래시 테스트(crash test)]의 일환으로 rust-lang/rust 저장소에 추가하라.
  진행 시 PR에 다른 "추적되지 않은" 크래시 케이스들을 함께 포함시키는 것도 고려해보라.
- PR이 머지되면 관련 모든 이슈들에 `S-bug-has-test` 라벨을 잊지 말고 부여해 주라.
+ PR이 머지되면 관련 모든 이슈들에 `S-bug-has-test` 라벨을 잊지 말고 부여해 달라.
 
 [라벨 부가 및 제거 방법][labeling]을 함께 참조하라.
 
@@ -8298,7 +8281,7 @@ PR 예시:
 @rustbot ping ios
 ```
 
-이러한 별칭들은 기여자의 사용 편의를 위한 장치임을 유념해 주라. 추후 변경될 수도 있다.
+이러한 별칭들은 기여자의 사용 편의를 위한 장치임을 유념해 달라. 추후 변경될 수도 있다.
 명령어의 항구적인 동작을 보장해야 하는 경우 별칭 대신 원형 명령을 사용하라.
 
 **참고: 핑 태깅은 컴파일러 팀 멤버나 기존 기여자에 의해 수행되어야 하며 보통 컴파일러 팀 트라이아지 과정의 일부로 구동된다.**
@@ -8350,7 +8333,6 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 - 해당 헤더 항목에 가용성 속성(`__API_AVAILABLE`, `API_AVAILABLE` 등)이 명시되어 있어야 함.
 
 
-- 해당 헤더 항목에 가용성 속성(`__API_AVAILABLE`, `A
 ### ARM 알림 그룹
 
 **GitHub 라벨:** [O-ARM] <br>
@@ -8567,7 +8549,7 @@ rustc에 대한 기여(특히 플랫폼 및 컴파일러 인트린직 연관)는
  - 이는 직접적인 복사 & 붙여넣기에 적용됨
  - 이는 참조하여 포팅한 소스 코드에도 그대로 적용됨
 
-일반적으로 다른 코드베이스에서 영감을 얻는 것은 괜찮으나 코드를 포팅할 때는 주의를 기울여 주라.
+일반적으로 다른 코드베이스에서 영감을 얻는 것은 괜찮으나 코드를 포팅할 때는 주의를 기울여 달라.
 
 전체 라이브러리의 포팅(LLVM과 함께 배포되는 C 라이브러리 등)은 원본 라이브러리의 라이선스를 유지해야 한다.
 
@@ -8818,7 +8800,6 @@ declare_lint! {
 
 전반적으로 이 방식은 기대만큼 효과를 내지 못한 것으로 평가되며 향후 이디엄 그룹을 다시 채택할 가능성은 희박한다.
 
-전반적으로 이 방식은 기대만큼 효과를 내지 못한 것으로 평가되며 향후 이
 ### 표준 라이브러리 변경사항
 
 #### 프렐류드
@@ -9315,7 +9296,6 @@ pub trait Step: 'static + Clone + Debug + PartialEq + Eq + Hash {
 
 - `make_run`은 CLI를 통해 직접 요청된 항목들에 대해서만 호출되며 타 스텝의 의존성인 스텝에 대해서는 호출되지 않는다.
 
-- `make_run`은 CLI를 통해 직접 요청된 항목들에 대해서만 호
 ### 진입점
 
 핵심 부트스트랩 코드에 도달하기 전 몇 가지 사전 예비 단계가 진행된다:
@@ -10357,7 +10337,6 @@ query type_of(key: DefId) -> Ty<'tcx> { ... }
 
 : 상기 규칙들의 한 가지 예외는 MIR을 제자리에서 저렴하게 수정하는 데 채택되는 `ty::steal::Steal` 타입이다. 세부사항은 `Steal` 정의를 참조하라. `@rust-lang/compiler` 팀에 알리지 않고 `Steal`을 새로 채택해서는 **안 된다**.
 
-: 상기 규칙들의 한 가지 예외는 MIR을 제자리에서 저렴하게 수정하는
 ### 외부 링크
 
 연관 설계 아이디어 및 트래킹 이슈:
@@ -12453,7 +12432,7 @@ HtmlDocCk는 Python 표준 라이브러리의 XPath 구현을 사용한다.
 
 ### `rustdoc-gui` 테스트 스위트
 
-> **FIXME**: 이 섹션은 스텁이다. 구체화할 수 있도록 도와주라!
+> **FIXME**: 이 섹션은 스텁이다. 구체화할 수 있도록 도와달라!
 
 이 페이지는 브라우저에 렌더링된 HTML/JS/CSS 등 `rustdoc`의 "GUI"를 테스트하는 데 사용되는 `rustdoc-gui`라는 테스트 스위트에 관한 것이다.
 rustdoc 전용 다른 테스트 스위트는 [Rustdoc 테스트 스위트](#rustdoc-test-suites)를 참조하라.
@@ -12563,7 +12542,7 @@ rustdoc 테스트에 사용되는 다른 테스트 스위트는 [Rustdoc 테스�
 현재는 번거로운 `#cfg(target_os="")` 어노테이션이 필요하지만 향후 오프로드 내장(intrinsic)을 기반으로 이를 인식할 예정이다.
 이 첫 번째 컴파일은 현재 rustc의 내부 쿼리 시스템을 활용하지 않으므로 현재로서는 커널을 항상 재컴파일한다.
 이 문제는 쉽게 해결될 수 있으나, 현재는 기능 및 런타임 성능 향상에 우선순위를 두고 있다.
-구현하고 싶으시다면 언제든 연락해 주라!
+구현하고 싶으시다면 언제든 연락해 달라!
 
 그런 다음 오프로딩 로직의 대부분이 일어나는 호스트(예: x86-64)용 코드를 컴파일한다.
 호스트 측에서는 타입의 레이아웃(자동 미분 TypeTree의 단순화된 버전)에 대해 알리기 위해 openmp 오프로드 런타임에 대한 호출을 생성한다.
@@ -12636,7 +12615,6 @@ cargo run --manifest-path src/ci/citool/Cargo.toml run-local dist-x86_64-linux
 이 시점에서 서브모듈도 체크아웃되어 있어야 한다.
 
 
-이 시점에서 서브모듈도 체크아웃되어 있어야 한다.
 ### 사용법
 
 이 기능은 진행 중인 작업이며 아직 사용할 준비가 되지 않았다.
@@ -12842,7 +12820,7 @@ fn main() {
 - **Windows**: `x86_64-llvm-mingw` 또는 `aarch64-llvm-mingw`
 
 rustc/enzyme/autodiff 기여자이거나 다른 플랫폼이 필요한 경우 소스에서 autodiff를 포함하여 rustc를 빌드할 수 있다.
-선호하는 타겟에 대해 자동 빌드를 활성화하는 데 도움이 필요한 경우 이슈를 열어주라.
+선호하는 타겟에 대해 자동 빌드를 활성화하는 데 도움이 필요한 경우 이슈를 열어달라.
 
 #### 설치 가이드
 
@@ -13030,7 +13008,7 @@ LLVM 버전의 빌드 방법도 조정해야 할 수 있다.
 
 이전 단계가 성공했다면 cargo로 rust 코드를 컴파일했을 때 보았던 동일한 에러가 표시될 것이다.
 
-동일한 에러가 발생하지 않으면 rust 리포지토리에 이슈를 열어주라.
+동일한 에러가 발생하지 않으면 rust 리포지토리에 이슈를 열어달라.
 성공했다면 축하한다!
 파일이 여전히 거대하므로 자동으로 최소화해 봅시다.
 
@@ -13115,14 +13093,14 @@ grep에 전달할 에러 메시지를 약간 실험해 보라.
 - 언어로 `llvm ir`, 컴파일러로 `opt 20`을 선택한다.
 - 아직 설정되지 않은 경우 컴파일러 오른쪽 필드를 `-passes="enzyme"`으로 교체한다.
 - 이제 익숙해진 에러가 다시 한번 표시되기를 바란다.
-- 공유 버튼을 사용하여 해당 링크를 복사해 주라.
-- [https://github.com/enzymead/enzyme/issues](https://github.com/enzymead/enzyme/issues)에 이슈를 생성하고 `mwe.ll` 및 (있는 경우) `reduced.ll`과 함께 compiler explorer 링크를 공유해 주라.
+- 공유 버튼을 사용하여 해당 링크를 복사해 달라.
+- [https://github.com/enzymead/enzyme/issues](https://github.com/enzymead/enzyme/issues)에 이슈를 생성하고 `mwe.ll` 및 (있는 경우) `reduced.ll`과 함께 compiler explorer 링크를 공유해 달라.
  Rust 코드나 링크를 자유롭게 추가하셔도 좋다.
 
 ##### 조사 결과 문서화
 
 `"attempting to call an indirect active function whose runtime value is inactive"`와 같은 일부 enzyme 에러는 역사적으로 혼란을 일으켰다.
-완전한 해결책을 찾지 못하더라도 이러한 문제를 조사하는 경우 조사 결과를 문서화하는 것을 고려해 주라.
+완전한 해결책을 찾지 못하더라도 이러한 문제를 조사하는 경우 조사 결과를 문서화하는 것을 고려해 달라.
 통찰 내용이 enzyme 전반에 일반적이고 Rust 사용에 국한되지 않는 경우, 주 [enzyme 문서](https://github.com/enzymead/www)에 기여하는 것이 가장 좋은 첫 단계인 경우가 많다.
 관련 enzyme github 이슈에서 조사 결과를 언급하거나 적절한 경우 이 문서에 업데이트를 제안할 수도 있다.
 이는 다른 사람들이 처음부터 시작하는 것을 방지하는 데 도움이 된다.
@@ -13189,7 +13167,6 @@ RUSTFLAGS="-Z autodiff=Enable,LooseTypes,PrintPerf" cargo +enzyme build
 3. 전체 모듈에서 선택한 컴파일 파이프라인을 다시 실행한다. 이번에는 벡터화나 루프 언롤링을 비활성화하지 않는다.
 
 
-3. 전체 모듈에서 선택한 컴파일 파이프라인을 다시 실행한다. 이번에는
 ### Autodiff를 위한 TypeTree
 
 #### TypeTree란 무엇인가요? (What are TypeTrees?)
@@ -14184,7 +14161,6 @@ fn do_something<T: Default>(val: T) { // <- 타입과 값 모두에서 새로운
  매크로 구현은 속성 대상을 변경하지 않고 그대로 둘 수도 있고 대상을 수정하거나, 새로운 AST 노드를 생성하거나, 대상을 완전히 제거할 수도 있다.
 
 
-매크로 구현은 속성 대상을 변경하지 않고 그대로 둘 수도 있고 대상을
 ### `#[test]` 속성
 
 많은 Rust 프로그래머는 `#[test]`라는 내장 속성에 의존한다. 다음과 같이 함수에 표시하고 몇 가지 단언문(assert)을 포함하기만 하면 된다:
@@ -15970,7 +15946,6 @@ LLVM은 특정 제약 조건 코드에 대해 수용하는 타입에 대해 다�
 
 새로운 커맨드라인 인자를 추가하는 *절차*에 대한 세부사항은 [새 옵션을 위한 forge 가이드][forge guide for new options]를 참조하라.
 
-새로운 커맨드라인 인자를 추가하는 *절차*에 대한 세부사항은 [새 옵션을
 ### 지침
 
 - 플래그는 서로 직교적(orthogonal)이어야 한다. 예를 들어 여러 작업 `foo` 및 `bar`에 대해 JSON을 출력하는 배리언트가 필요한 경우, `--foo-json` 및 `--bar-json`을 추가하는 것보다 추가 `--json` 플래그를 두는 것이 좋다.
@@ -16405,7 +16380,6 @@ CLI 플래그와 관련된 경고 등 일부 경우에는 하드코딩된 경고
 
 일반적인 개발 모범 사례가 적용된다: 일어나는 일의 순서를 파악하기 위해 `debug!()` 문을 적절히 활용하고 디버거를 사용해 중단점(breakpoint)을 설정하라.
 
-일반적인 개발 모범 사례가 적용된다: 일어나는 일의 순서를 파악하기 위해
 ### `Span`
 
 [`Span`][span]은 컴파일 중인 코드의 위치를 나타내기 위해 `rustc`에서 사용하는 기본 데이터 구조이다.
@@ -18945,7 +18919,6 @@ use ty::{self, Ty, TyCtxt};
 이 내용들은 후속 장에서 더 자세히 다룬다.
 
 
-이 내용들은 후속 장에서 더 자세히 다룬다.
 ### ADT와 제네릭 인수
 
 `ADT`라는 용어는 "대수적 데이터 타입(Algebraic data type)"을 의미하며 Rust에서는 구조체(struct), 열거형(enum), 유니온(union)을 가리킨다.
@@ -19957,7 +19930,6 @@ H-M 타입 시스템의 단일화(unification) 개념이나 Prolog와 같은 논
 
 영역 변수는 조금 다르게 작동하며 아래 별도의 섹션에서 설명한다.
 
-영역 변수는 조금 다르게 작동하며 아래 별도의 섹션에서 설명한다.
 ### 동등성 / 서브타이핑 강제
 
 타입 추론기에서 수행할 수 있는 가장 기본적인 연산은 두 타입 `T`와 `U`가 동일하도록 강제하는 **동등성(equality)**인다. 동등성 제약을 추가하는 권장 방법은 다음과 같이 `at` 메서드를 사용하는 것이다:
@@ -20058,7 +20030,6 @@ NLL 솔버(실제로는 MIR 타입 검사기)는 작업을 약간 다르게 처�
 
 **참고:** 이 장(및 하위 장)은 트레이트 솔버가 **현재** 작동하는 방식을 설명한다. 그러나 우리는 새로운 트레이트 솔버를 설계하는 과정에 있다. *해당* 내용에 대해 읽고 싶다면 [이 하위 장](./chalk.html)을 참조하라.
 
-**참고:** 이 장(및 하위 장)은 트레이트 솔버가 **현재** 작동하
 ### 주요 개념
 
 트레이트 해동은 트레이트에 대한 각 참조를 impl과 짝짓는 과정이다. 따라서 예를 들어 다음과 같은 제네릭 함수가 있고:
@@ -20092,7 +20063,6 @@ fn clone_slice<T:Clone>(x: &[T]) -> Vec<T> {
 
 타입 검사 동안에는 트레이트 선택(trait selection) 결과를 저장하지 않는다. 단지 트레이트 선택이 성공할 것임을 검증하고 싶을 뿐이다. 그런 다음 나중에 코드 생성 시점에 구체적인 타입을 모두 사용할 수 있게 되면, 트레이트 선택을 반복하여 실제 구현을 선택하고 이를 출력 바이너리에 생성한다.
 
-타입 검사 동안에는 트레이트 선택(trait selection) 결과를
 개요
 
 트레이트 해동은 세 가지 주요 부분으로 구성된다:
@@ -20103,7 +20073,6 @@ fn clone_slice<T:Clone>(x: &[T]) -> Vec<T> {
 
 - **평가(Evaluation)**: 추론 변수를 제약하지 않고 의무가 성립하는지 검사한다. 선택(Selection) 과정에서 사용된다.
 
-- **평가(Evaluation)**: 추론 변수를 제약하지 않고 의무가
 ### 선택
 
 선택은 의무를 해동할 수 있는지 여부와, 그렇다면 어떻게 해동할지(impl, where 절 등을 통해)를 결정하는 과정이다. 주요 인터페이스는 의무를 받아 `SelectionResult`를 반환하는 `select()` 함수이다. 세 가지 가능한 결과가 있다:
@@ -20414,7 +20383,7 @@ impl을 인스턴스화할 때 `WellFormed` 서술자를 발출할 수 없는데
 ### Chalk 기반 트레이트 솔빙
 
 [Chalk][chalk]는 [Types 팀]에 의해 (<!-- date-check --> 2022년 5월 기준) 개발 중인 실험적인 Rust 트레이트 솔버이다.
-그 목표는 구현하기 어려운 많은 트레이트 시스템 기능 및 버그 수정(예: GAT 또는 특수화)을 가능하게 하는 것이다. 새로운 솔버 해킹에 도움을 주고 싶다면 rust-lang Zulip의 [`#t-types`] 채널에 들러 인사해 주라!
+그 목표는 구현하기 어려운 많은 트레이트 시스템 기능 및 버그 수정(예: GAT 또는 특수화)을 가능하게 하는 것이다. 새로운 솔버 해킹에 도움을 주고 싶다면 rust-lang Zulip의 [`#t-types`] 채널에 들러 인사해 달라!
 
 [Types team]: https://github.com/rust-lang/types-team
 [`#t-types`]: https://rust-lang.zulipchat.com/#narrow/stream/144729-t-types
@@ -21340,7 +21309,7 @@ const 아이템의 값은 타입 시스템으로 전달될 수 있으므로, con
 
 ##### 더 알아보기
 
-풀이기는 꽤 독립적이어야 한다. 위 정보가 코드 자체를 살펴볼 때 좋은 토대가 되기를 바란다. 작업 중 막히는 부분이 있거나 불명확하여 더 나은 주석이 필요하거나 여기에 언급되어야 할 기이한 동작 및 설계 결정이 있다면 Zulip을 통해 문의해 주라.
+풀이기는 꽤 독립적이어야 한다. 위 정보가 코드 자체를 살펴볼 때 좋은 토대가 되기를 바란다. 작업 중 막히는 부분이 있거나 불명확하여 더 나은 주석이 필요하거나 여기에 언급되어야 할 기이한 동작 및 설계 결정이 있다면 Zulip을 통해 문의해 달라.
 
 
 #### 후보 선호도
@@ -22566,7 +22535,6 @@ rust-analyzer는 안정적인 툴체인으로 빌드되므로, 나이틀리 전�
 
 이 트레이트는 (궁극적으로) 사용자가 작성한 스마트 포인터에 의해 구현되도록 의도되었으며 해당 트레이트의 문서에는 타입이 `CoerceUnsized`를 구현하도록 허용되는 시기에 대한 규칙이 설명되어 있다.
 
-이 트레이트는 (궁극적으로) 사용자가 작성한 스마트 포인터에 의해 구현되
 ### [`Unsize`]
 
 대조적으로 `Unsize` 트레이트는 크기 결정 해제가 허용되는 실제 타입에 관련된다.
@@ -22618,7 +22586,6 @@ rust-analyzer는 안정적인 툴체인으로 빌드되므로, 나이틀리 전�
 : 이전에는 "객체 안전(object safe)"으로 알려졌다.
 
 
-: 이전에는 "객체 안전(object safe)"으로 알려졌다.
 ### 분리된 `Trait` 및 `Projection` 바운드 가지기
 
 `T: Foo<AssocA = u, AssocB = i32>` where-바운드가 주어지면, 현재 우리는 이를 `Trait(Foo<T>)` 및 분리된 `Projection(<T as Foo>::AssocA, u32)`과 `Projection(<T as Foo>::AssocB, i32)` 바운드로 낮춘다(lower).
@@ -22839,7 +22806,6 @@ String: Copy // Trivial bound again, but this one is false!
 
 아이템이 잘 구성되었는지 검사할 때 자명하게 거짓인 전역 바운드가 없는지 검사한다.
 
-아이템이 잘 구성되었는지 검사할 때 자명하게 거짓인 전역 바운드가 없는지
 잘 구성됨 검사를 완전히 수행하지 않는 경우
 
 잘 구성됨 검사는 타입 검사의 일관된 "단계"가 아니다.
@@ -23374,7 +23340,6 @@ fn foo(x: Foo, y: self::Foo) { ... }
 **TODO**: 실제로 타입 검사에 대해 다루기... [#1161](https://github.com/rust-lang/rustc-dev-guide/issues/1161)
 
 
-**TODO**: 실제로 타입 검사에 대해 다루기... [#1161](h
 ### 타입 강제 변환
 <!-- date-check: Dec 2025 -->
  
@@ -24349,7 +24314,6 @@ MIR 빌림 검사기는 `nll_relate`를 통해 항목들을 연결하며 영역(
  따라서 클로저는 추론 변수만 볼 수 있지만 1번 지점을 수정하면 이것이 문제가 될 것이다.
 
 
-따라서 클로저는 추론 변수만 볼 수 있지만 1번 지점을 수정하면 이것이
 ### 트레이트 내 반환 위치 impl Trait
 
 트레이트 내 반환 위치 impl Trait(RPITIT)는 개념적으로(그리고 [#112988] 이후로는 문자 그대로) 사용자가 트레이트 쪽이나 impl 쪽에 GAT를 직접 정의할 필요 없이, 트레이트 메서드의 RPIT를 제네릭 연관 타입(GAT)으로 변환하는 슈가(sugar)인다.
@@ -25599,7 +25563,6 @@ enum의 `Open` 드롭을 처리하는 방식은 언급할 가치가 있다.
 
 TODO: 드롭 엘라보레이션과 언바인딩(unwinding)에 대해 논의하기.
 
-TODO: 드롭 엘라보레이션과 언바인딩(unwinding)에 대해 논의하
 여담: 드롭 엘라보레이션과 상수 평가
 
 Rust에서 컴파일 타임 평가 자격이 있는 함수는 `const` 키워드를 사용하여 명시적으로 표시되어야 한다.
@@ -26776,7 +26739,6 @@ TODO: 정확히 어떻게 작동하는지 설명하기 :3
 TODO: 이러한 분석 결과로부터 오류를 생성하는 방법에 대해 논의해야 한다.
 
 
-TODO: 이러한 분석 결과로부터 오류를 생성하는 방법에 대해 논의해야
 ### 2단계 대여
 
 2단계 대여는 `vec.push(vec.len())`과 같은 중첩된 메서드 호출을 허용하는 가변 대여의 보다 관대한 버전이다. 이러한 대여는 먼저 "예약(reservation)" 단계에서 공유 대여로 작동하며 나중에 완전한 가변 대여로 "활성화(activated)"될 수 있다.
@@ -27794,7 +27756,6 @@ Rust는 다른 접근 방식을 취한다: 모든 제네릭 타입을 _단일화
 
 단일화는 Rust 컴파일러 백엔드의 첫 번째 단계이다.
 
-단일화는 Rust 컴파일러 백엔드의 첫 번째 단계이다.
 ### 수집
 
 먼저 프로그램의 모든 제네릭 항목에 필요한 구체적 타입이 무엇인지 파악해야 한다. 이를 _수집(collection)_이라 부르며 이 작업을 수행하는 코드를 _단일화 수집기(monomorphization collector)_라 부른다.
@@ -28444,7 +28405,6 @@ LLVM에는 매우 특수한 처리 방식이 존재하기 때문에 이것이 �
 리팩토링된 `rustc` 백엔드 버전은 테스트 수트나 성능 벤치마크에서 아무런 회귀(regression)를 유발하지 않았으며 이는 컴파일 타임 매개변수화만 사용하고(트레이트 객체 미사용) 진행한 리팩토링의 성격과 일치한다.
 
 
-리팩토링된 `rustc` 백엔드 버전은 테스트 수트나 성능 벤치마크에서
 ### 암시적 호출자 위치
 
 [RFC 2091]에서 승인된 이 기능은 `Option::unwrap`, `Result::expect`, `Index::index`와 같은 함수에서 시작된 패닉 중에 호출자 위치를 정확하게 보고할 수 있도록 해준다. 이 기능은 함수용 [`#[track_caller]`][attr-reference] 속성, [`caller_location`][intrinsic] 내장(intrinsic), 그리고 안정화 친화적인 [`core::panic::Location::caller`][wrapper] 래퍼를 추가한다.
@@ -28737,7 +28697,6 @@ Rust는 현재 C++와 매우 유사한 디버그 정보를 출력하므로 Rust�
 
 > 중요: CDB는 Windows에서만 실행된다고 가정할 수 있다. GDB나 LLDB를 실행하는 OS에 대해서는 어떠한 가정도 할 수 없다.
 
-> 중요: CDB는 Windows에서만 실행된다고 가정할 수 있다. GD
 미지원 디버거
 
 아래는 향후 미칠 영향 때문에 특히 주목할 만한 미지원 디버거 몇 가지이다.
@@ -28750,7 +28709,6 @@ Rust는 현재 C++와 매우 유사한 디버그 정보를 출력하므로 Rust�
  이 프로젝트에는 링킹 단계 동안 새로운 디버그 정보 형식을 생성할 수 있는 링커도 포함되어 있다.
 
 
-이 프로젝트에는 링킹 단계 동안 새로운 디버그 정보 형식을 생성할 수
 ### Rust 코드 생성
 
 디버그 정보 생성의 첫 번째 단계는 Rust가 프로그램의 MIR을 검사하고 이를 LLVM에 전달하는 것이다.
@@ -30178,7 +30136,6 @@ LLDB는 Clang을 사용하여 코드를 JIT로 컴파일하고 GDB는 GCC로 동
 `rmeta` 파일은 컴파일된 오브젝트 파일을 포함하지 않으므로 링킹을 지원하지 않는다.
 
 
-`rmeta` 파일은 컴파일된 오브젝트 파일을 포함하지 않으므로 링킹을
 ### 메타데이터
 
 메타데이터는 광범위하게 다양한 요소들을 포함한다.
@@ -30822,7 +30779,7 @@ fn foo(_: dyn Debug)
 >
 > 기타 출처: https://gcc.gnu.org/wiki/ListOfCompilerBooks
 >
-> 다른 제안이 있다면 편하게 이슈나 PR을 열어주라.
+> 다른 제안이 있다면 편하게 이슈나 PR을 열어달라.
 
 >
 ## 도서
@@ -30842,7 +30799,6 @@ fn foo(_: dyn Debug)
 
 - [University of Oregon Programming Languages Summer School archive](https://www.cs.uoregon.edu/research/summerschool/archives.html)
 
-- [University of Oregon Programming Lang
 ## 위키
 
 - [Wikipedia](https://en.wikipedia.org/wiki/List_of_programming_languages_by_type)
@@ -31080,7 +31036,6 @@ rustc에는 많은 중요한 데이터 구조가 있다.
 
 - [March 2019: oli-obk on miri and constant evaluation](https://www.youtube.com/watch?v=5Pm2C1YXrvM)
 
-- [March 2019: oli-obk on miri and const
 ## 비동기
 
 - [February 2019: async-await implementation plans](https://www.youtube.com/watch?v=xe2_whJWBC0)

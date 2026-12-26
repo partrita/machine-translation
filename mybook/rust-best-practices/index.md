@@ -5,7 +5,7 @@ date: last-modified
 code-copy: true
 lang: ko
 ---
-이 문서는 원본 [repo](https://github.com/apollographql/rust-best-practices) 전체를 하나의 Quarto 문서로 합친 합본으로 Rust 공식 API 가이드라인의 보완 자료이다:
+이 문서는 원본 [저장소](https://github.com/apollographql/rust-best-practices) 전체를 하나로 묶은 합본이며, 다음 Rust 공식 가이드라인을 보완하는 자료다.
 
 - [Rust Official API Guidelines](https://rust-lang.github.io/api-guidelines/about.html)
 - [Rust Analyzer Style Guide](https://rust-analyzer.github.io/book/contributing/style.html)
@@ -32,15 +32,15 @@ fn get_config(&self) -> Config {
 
 * 기반 API가 소유 데이터(Owned Data)를 요구할 때.
 
-### 🚨 피해야 할 `Clone` 함정:
+### 🚨 피해야 할 `Clone` 함정
 
-* 루프 안에서 자동으로 복제하기 `.map(|x| x.clone)`, 이터레이터 끝에서 `.cloned()`나 `.copied()`를 호출하는 쪽을 선호하라.
-* `Vec<T>`나 `HashMap<K, V>` 같은 큰 자료구조를 복제하기.
-* 라이프타임을 조정하는 대신, 잘못 설계된 API 때문에 복제하기.
-* `Vec<T>`나 `&Vec<T>` 대신 `&[T]`를 선호하라.
-* `String` 대신 `&str`나 `&String`을 선호하라.
-* `T` 대신 `&T`를 선호하라.
-* 참조 인자를 복제하기, 소유권이 필요하다면 호출자가 알 수 있게 인자에서 명시하라. 예시:
+* 루프 안에서 `.map(|x| x.clone)`으로 직접 복제하기보다, 이터레이터 끝에서 `.cloned()`나 `.copied()`를 호출하라.
+* `Vec<T>`나 `HashMap<K, V>` 같은 큰 자료구조를 통째로 복제하기.
+* 라이프타임을 조정하는 대신, 잘못 설계된 API를 우회하려고 복제하기.
+* `Vec<T>`나 `&Vec<T>` 대신 `&[T]`를 써라.
+* `String` 대신 `&str`나 `&String`을 써라.
+* `T` 대신 `&T`를 써라.
+* 참조 인자를 함수 안에서 복제하기. 소유권이 필요하다면 호출자가 알 수 있도록 시그니처에 명시하라. 예시:
 
 ```rust
 fn take_a_borrow(thing: &Thing) {
@@ -90,15 +90,15 @@ let new_num = increment(num); // `num` still usable after this point
 
 ❓ 어떤 구조체에 `Copy`를 붙여야 할까?
 
-* 직접 만든 타입에 `Copy`를 붙일지 고민될 때의 기준:
-* 모든 필드가 그 자체로 `Copy`일 때.
-* 구조체가 `작을` 때, 메모리상 최대 2워드(많아야 3워드) 또는 24바이트까지 (1워드는 64비트/8바이트).
-* 구조체가 소유권을 끌어들이지 않는 “단순 데이터 객체”일 때 (힙 할당 없음. 예: `Vec`나 `String`이 없는 경우).
+직접 만든 타입에 `Copy`를 붙일지 고민될 때는 다음 기준을 따르라.
+* 모든 필드가 `Copy`를 구현할 때.
+* 구조체가 작을 때 — 메모리상 최대 2워드(많아야 3워드) 또는 24바이트까지 (1워드는 64비트/8바이트).
+* 소유권이 개입하지 않는 “단순 데이터 객체”일 때 (힙 할당 없음. 예: `Vec`나 `String`이 없는 경우).
 * ❗해당 타입이 `Iterator`를 함께 구현하지 않을 때. 모든 필드가 `Copy`라도 `Copy`와 `Iterator`를 같은 타입에 절대 함께 붙이지 마라 ([§1.5](#15-iterator-iter-vs-for) 참고).
 
-❗Rust 배열은 스택에 할당된다. 즉 내부 타입이 `Copy`라면 복사될 수 있지만, 프로그램 스택에 할당되므로 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 [Chapter 3 - Stack vs Heap](https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart)에서 다룬다.
+❗Rust 배열은 스택에 할당된다. 내부 타입이 `Copy`라면 복사될 수 있지만, 스택에 놓이는 만큼 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 [Chapter 3 - Stack vs Heap](https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart)에서 다룬다.
 
-참고로, 기본 타입별 바이트 크기는 다음과 같다:
+참고로, 기본 타입별 바이트 크기는 다음과 같다.
 
 #### 정수형:
 
@@ -375,14 +375,14 @@ for value in vec.iter().enumerate()
 * 나중에 버려질 컬렉션(예: 벡터)을 괜히 `collect`/할당하지 마라. 뒤따르는 더 큰 연산이나 또 다른 반복에서 버려질 거라면 특히 그렇다.
 * 컬렉션의 소유권이 필요하지 않다면 `into_iter`보다 `iter`를 선호하라.
 * 내부 타입이 `Copy`를 구현하는 컬렉션, 예컨대 `Vec<T: Copy>`에는 `into_iter`보다 `iter`를 선호하라.
-* 같은 타입에 `Copy`와 `Iterator`를 함께 구현(또는 derive)하지 마라. 이터레이터를 복사한 뒤 한쪽만 전진시키면 다른 쪽은 그대로 남아, 조용히 잘못된 결과가 나온다. 악명 높은 함정이다. 표준 라이브러리도 정확히 이 문제를 겪었다. 그래서 `Range`가 historically `Copy`가 될 수 없었고, Rust 1.96에서 안정화된 새 `core::range` 타입들은 `Iterator` 대신 `IntoIterator`를 구현해서 `Copy`가 가능해졌다. `Copy` 타입에 대한 이터레이터가 필요하다면 `IntoIterator`를 구현하고 별도의 이터레이터 구조체를 반환하라.
-* 숫자를 합할 때는 `.fold`보다 `.sum`을 선호하라. `.sum`은 합산에 특화되어 있어서 컴파일러가 최적화할 수 있음을 알지만, fold는 매 단계마다 불투명한 클로저를 적용해야 한다. 초깃값부터 합산해야 한다면 식에 그냥 더하라 `let my_sum = [1, 2, 3].sum() + 3`.
+* 같은 타입에 `Copy`와 `Iterator`를 함께 구현(또는 derive)하지 마라. 이터레이터를 복사한 뒤 한쪽만 전진시키면 다른 쪽은 그대로 남아, 조용히 잘못된 결과가 나온다. 악명 높은 함정이다. 표준 라이브러리도 정확히 이 문제를 겪었다. 그래서 `Range`가 역사적으로 `Copy`가 될 수 없었고, Rust 1.96에서 안정화된 새 `core::range` 타입들은 `Iterator` 대신 `IntoIterator`를 구현해서 `Copy`가 가능해졌다. `Copy` 타입에 대한 이터레이터가 필요하다면 `IntoIterator`를 구현하고 별도의 이터레이터 구조체를 반환하라.
+* 숫자를 합할 때는 `.fold`보다 `.sum`을 선호하라. `.sum`은 합산에 특화되어 있어서 컴파일러가 최적화할 수 있지만, `fold`는 매 단계마다 불투명한 클로저를 적용해야 한다. 초깃값부터 합산해야 한다면 식에 그냥 더하라. 예: `let my_sum = [1, 2, 3].sum() + 3`.
 
 ## 주석: 맥락을 담되, 잡동사니는 버리기
 
-> "주석은 왜(why)를 위한 것이지, 무엇(what)이나 어떻게(how)를 위한 게 아니다"
+> "주석은 왜(why)를 위한 것이지, 무엇(what)이나 어떻게(how)를 위한 게 아니다."
 
-표현력 있는 타입과 좋은 네이밍을 갖춘 잘 쓴 Rust 코드는 그 자체로 말을 한다. 수준 높은 코드베이스 중에는 주석이 거의 없거나 아예 없는 채로도 잘 굴러가는 곳이 많다. 그리고 그건 좋은 일이다.
+표현력 있는 타입과 명확한 이름을 갖춘 잘 쓴 Rust 코드는 스스로 설명이 된다. 수준 높은 코드베이스 중에는 주석이 거의 없거나 아예 없는 채로도 잘 굴러가는 곳이 많다. 그리고 그건 좋은 일이다.
 
 그래도 코드만으로는 부족한 순간이 있다. 성능상의 특이점이나 외부 제약, 자명하지 않은 트레이드오프처럼 독자에게 작은 힌트가 필요한 경우다. 이럴 때는 간결한 주석 하나로 몇 시간의 삽질이나 깃 히스토리 뒤지기를 막을 수 있다.
 
@@ -1132,7 +1132,7 @@ fn main() -> Result<Config> {
 * `anyhow::Result`는 호출자가 필요로 할 수 있는 문맥을 지워버리므로, 라이브러리에서는 사용하지 마세요.
 * 테스트 헬퍼 함수에서는 별 문제 없이 `anyhow`를 써도 됩니다.
 
-`?`로 에러를 전파하세요장황한 `match` 체인 대신 `?` 사용을 선호하세요.
+`?`로 에러를 전파하세요. 장황한 `match` 체인 대신 `?` 사용을 선호하세요.
 ```rust
 fn handle_request(req: &Request) -> Result<ValidatedRequest, RequestValidationError> {
     validate_headers(req)?;
@@ -1498,13 +1498,13 @@ assert_matches!(error, MyError::BadInput(_));
 * `#[should_panic]`은 신중하게 사용하세요. 패닉이 원하는 동작일 때만 사용해야 하며, 패닉보다는 result를 선호하세요.
 * 테스트 경험을 향상시켜 주는 다른 도구들도 있습니다. 예를 들면 다음과 같습니다.
     * [`rstest`](https://crates.io/crates/rstest): 절차적 매크로 기반의 픽스처형 테스트 프레임워크입니다.
-    * [`pretty_assertions`](https://crates.io/crates/pretty_assertions): `assert_eq`와 `assert_ne`를 오버라이드하여두 값 사이의 컬러 diff를 만들어 줍니다.
+    * [`pretty_assertions`](https://crates.io/crates/pretty_assertions): `assert_eq`와 `assert_ne`를 오버라이드하여 두 값 사이의 컬러 diff를 만들어 줍니다.
 
 ## `cargo insta`로 스냅샷 테스팅하기
 
 > 정확성이 시각적이거나 구조적일 때는 단언보다 스냅샷이 이야기를 더 잘 전달합니다.
 
-1. 디펜던시에 추가합니다.
+1. 의존성(dependencies)에 추가합니다.
 ```toml
 insta = { version = "1.42.2", features = ["yaml"] }
 ```
@@ -1694,7 +1694,7 @@ fn all_animals_greeting(animals: Vec<Box<dyn Animal>>) {
 * 추상화, 플러그인, 혼합 타입이 필요하다면 동적 디스패치를 사용하세요. 🚨 런타임 비용이 따릅니다.
 * 확신이 서지 않는다면 제네릭부터 시작해 트레이트 바운드를 걸고, 유연성이 속도보다 중요해질 때 `Box<dyn Trait>`를 사용하세요.
 
-> 트레이트을 포인터 뒤에 두어야 할 때가 오기 전까지는 정적 디스패치를 우선하세요.
+> 트레이트를 포인터 뒤에 두어야 할 때가 오기 전까지는 정적 디스패치를 우선하세요.
 
 ## 동적 디스패치 모범 사례
 
@@ -2091,7 +2091,7 @@ fn save_auth_user(&self) -> Result<PathBuf, MyError> {
 
 소유자도 없이 `// TODO:`를 코드베이스 곳곳에 남기지 마세요. 대신 다음과 같이 하세요:
 
-1. Github Issue나 Jira 티켓을 만드세요.(공개 저장소에서는 github 이슈 권장).
+1. Github 이슈나 Jira 티켓을 만드세요(공개 저장소에서는 GitHub 이슈 권장).
 2. 코드에서 해당 이슈를 참조하세요:
 
 ```rust
@@ -2256,8 +2256,8 @@ pub fn add(a: i32, b: i32) -> i32 {
 | Javascript 	| 원시 타입                                 	| 객체                                                       	| `async/await`, `Promise`, `setTimeout`. 단일 스레드 이벤트 루프         	| ❌ 허용 안 됨                  	|
 | Java       	| 원시 타입                                 	| 객체                                                       	| `Future<T>`, 스레드, Loom (그린 스레드)                                   	| ❌ 거의 없고 권장되지 않음 	|
 | Go         	| `&T` 사용 시를 제외하고 값은 복사됨         	| 포인터 (`*T`, `&T`), 이스케이프 분석                         	| 고루틴, `channels`, `sync.Mutex`, `context.Context`                          	| ⚠️ 제한적                      	|
-| C          	| 원시 타입과 구조체 지원                     	| 날것 포인터 `T*`와 `*void`                                  	| 스레드, 이벤트 루프 (`libuv`, `libevent`)                                 	| ✅ 완전 허용                        	|
-| C++        	| 원시 타입과 참조                           	| 날것 포인터 `T*`와 스마트 포인터 `shared_ptr`, `unique_ptr` 	| 스레드, `std::future`, `std::async`, (c++ 20부터 `co_await`/코루틴) 	| ✅ 대부분 허용                       	|
+| C          	| 원시 타입과 구조체 지원                     	| 원시 포인터 `T*`와 `*void`                                  	| 스레드, 이벤트 루프 (`libuv`, `libevent`)                                 	| ✅ 완전 허용                        	|
+| C++        	| 원시 타입과 참조                           	| 원시 포인터 `T*`와 스마트 포인터 `shared_ptr`, `unique_ptr` 	| 스레드, `std::future`, `std::async`, (c++ 20부터 `co_await`/코루틴) 	| ✅ 대부분 허용                       	|
 | Rust       	| 원시 타입, 배열, `impl Copy`               	| `&T`, `&mut T`, `Box<T>`, `Arc<T>`                         	| `async/await`, `tokio`, `Future`, `JoinHandle`, `Send + Sync`              	|    ✅🔒 안전하고 명시적                        	|
 
 ## 스레드 안전성
@@ -2284,7 +2284,7 @@ Rust는 `Send`와 `Sync` 트레이트를 사용해 포인터를 추적한다:
 | `LazyCell<T>`    	| 초기화용 함수 클로저를 호출하는 `OnceCell<T>`의 지연 버전 	                       	| 아니요, Sync 아님                         	| 복잡한 지연 값 초기화 
 | `OnceLock<T>`    	| `OnceCell<T>`의 스레드 안전 버전                                            	| 예                                  	| 멀티스레드 단일 초기화 |
 | `LazyLock<T>`    	| `LazyCell<T>`의 스레드 안전 버전                                             	| 예                                  	| 멀티스레드 복잡 초기화	|
-| `*const T/*mut T` 	| 날것 포인터                                                                 	| 아니요, 사용자가 직접 안전성을 보장해야 함 	| 날것 메모리 / FFI |
+| `*const T/*mut T` 	| 원시 포인터                                                                 	| 아니요, 사용자가 직접 안전성을 보장해야 함 	| 원시 메모리 / FFI |
 
 ## 포인터 사용 시점:
 
@@ -2346,7 +2346,7 @@ pub enum MySubBoxedEnum<T> {
 
 ### [`RefCell<T>`](https://doc.rust-lang.org/std/cell/struct.RefCell.html) - 런타임 검사 내부 가변성
 
-공유 접근과 데이터 변경이 모두 필요할 때 사용하며, 빌림 규칙을 런타임에 강제한다. 패닉이 발생할 수 있다!.
+공유 접근과 데이터 변경이 모두 필요할 때 사용하며, 빌림 규칙을 런타임에 강제한다. 패닉이 발생할 수 있다.
 
 ```rust
 use std::cell::RefCell;
@@ -2404,7 +2404,7 @@ assert_eq!(my_struct.special_field.get(), new_value);
 `Mutex`와 비슷하지만, 여러 스레드의 읽기 또는 단일 스레드의 쓰기를 허용한다. 보통 RwLock에 대한 공유 접근을 허용하기 위해 `Arc`로 감싼다.
 
 
-### [`*const T/*mut T`](https://doc.rust-lang.org/std/primitive.pointer.html) - 날것 포인터
+### [`*const T/*mut T`](https://doc.rust-lang.org/std/primitive.pointer.html) - 원시 포인터
 
 본질적으로 안전하지 않고(unsafe), FFI에 필요하다. Rust는 우발적인 오용과 원치 않는 수동 메모리 관리를 피하기 위해 이들의 사용을 명시적으로 드러낸다.
 

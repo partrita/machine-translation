@@ -188,7 +188,7 @@
 - [인생은 짧고 이 책도 짧다](life-is-short/index.md)
 - [시다르타](siddhartha/index.md)
 - [숫타니파타 (Sutta Nipāta)](suttanipata/index.md)
-- [나는 반응한다](i-am-a-strange-loop/index.md)
+- [나는 이상한 고리다](i-am-a-strange-loop/index.md)
 - [아나템 (Anathem)](anathem/index.md)
 - [시간의 아이들](children-of-time/index.md)
 - [1부: 에덴 동산 구성](permutation-city/index.md)

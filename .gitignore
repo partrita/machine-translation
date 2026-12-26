@@ -534,6 +534,7 @@ mybook/**/*_files/
 converted/
 .agents/
 .claude/
+.gemini/
 skills-lock.json
 .aider*
 .opencode/

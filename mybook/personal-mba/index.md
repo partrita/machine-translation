@@ -7,7 +7,7 @@ lang: ko
 
 ### 왜 이 책을 읽어야 하는가?
 
-당신이 이 책을 펼쳐 들었다면, 무언가 중요한 성취를 이루고 싶어서일 것이다. 새로운 사업을 시작하고 싶거나, 승진을 꿈꾸거나, 세상에 없던 가치를 창조하고 싶을지도 모른다. 하지만 동시에 다음과 같은 걱정들이 앞길을 가로막고 있을 가능성 역시 높다.
+이 책을 펼쳐 들었다면, 무언가 중요한 성취를 이루고 싶어서일 것이다. 새로운 사업을 시작하고 싶거나, 승진을 꿈꾸거나, 세상에 없던 가치를 창조하고 싶을지도 모른다. 하지만 동시에 다음과 같은 걱정들이 앞길을 가로막고 있을 가능성도 높다.
 
 * *비즈니스 불안감(Business angst)*: 비즈니스에 대해 아는 것이 거의 없다고 느껴, 창업하거나 더 큰 책임을 맡을 엄두를 내지 못하는 상태다. 미지의 세계가 주는 두려움에 맞서기보다 차라리 현재에 안주하는 편을 택한다.
 * *자격증에 대한 위축감(Certification intimidation)*: 비즈니스는 복잡하므로 정규 훈련을 받은 전문가만의 영역이라는 생각이다. MBA나 값비싼 자격증이 없다면 어떻게 제대로 일할 수 있겠냐고 지레 겁을 먹는다.
@@ -15,7 +15,7 @@ lang: ko
 
 반가운 소식이 있다. 누구나 이런 막연한 두려움을 느끼며 이는 지극히 자연스러운 감정이다. 결코 이러한 불안 때문에 정말로 중요한 목표를 포기해서는 안 된다. 비즈니스는 우리와 같은 평범한 사람들이 만들고, 운영하고, 개선해 나가는 일이다. 마법이나 비밀스러운 비기 같은 것은 존재하지 않는다. 비즈니스가 돌아가는 원리를 이해하고 유망한 기회를 포착하도록 돕는 몇 가지 단순한 개념만 익히면 충분하다.
 
-건전한 비즈니스 실무의 기본을 마스터하고 싶은 창업가, 학생, 엔지니어, 기업 임원, 전문직 종사자라면 이 책이 훌륭한 길잡이가 되어줄 것이다. 당신이 누구이든, 어떤 목표를 품고 있든, 막연한 두려움과 싸우는 시간은 줄이고 실질적인 변화를 만들어내는 데 집중할 수 있도록 새롭고 명쾌한 비즈니스 관점을 제시할 것이다.
+건전한 비즈니스 실무의 기본을 마스터하고 싶은 창업가, 학생, 엔지니어, 기업 임원, 전문직 종사자라면 이 책이 훌륭한 길잡이가 되어줄 것이다. 누가 읽든, 어떤 목표를 품고 있든, 막연한 두려움과 싸우는 시간은 줄이고 실질적인 변화를 만들어내는 데 집중할 수 있도록 새롭고 명쾌한 비즈니스 관점을 제시할 것이다.
 
 ### 모든 것을 다 알 필요는 없다
 
@@ -23,7 +23,7 @@ lang: ko
 
 새로운 분야를 배울 때 명심해야 할 핵심은 *모든 것을 다 알 필요는 없다*는 사실이다. 대부분의 가치를 창출하는 소수의 핵심 원리만 이해하면 된다. 견고한 기본 뼈대를 세우고 나면, 그 위에 지식을 쌓고 발전시켜 나가는 일은 훨씬 쉬워진다.
 
-『퍼스널 MBA』는 실질적인 성과를 내기 위해 반드시 알아야 할 기초 비즈니스 개념들의 정수다. 이 기본 원리들을 이해하면 훌륭한 의사결정을 내릴 수 있는 든든한 생각의 도구들을 갖추게 된다. 이 개념들을 익히는 데 시간과 에너지를 투자한다면, 당신은 다음 분야에서 상위 1%의 통찰력을 갖추게 될 것이다.
+『퍼스널 MBA』는 실질적인 성과를 내기 위해 반드시 알아야 할 기초 비즈니스 개념의 정수다. 이 기본 원리들을 이해하면 훌륭한 의사결정을 내릴 수 있는 든든한 생각의 도구를 갖추게 된다. 이 개념들을 익히는 데 시간과 에너지를 투자한다면, 다음 분야에서 상위 1%의 통찰력을 갖추게 될 것이다.
 
 * 비즈니스가 실제로 작동하는 원리
 * 새로운 비즈니스를 시작하는 방법
@@ -230,7 +230,7 @@ P&G에서의 경험은 매 순간이 배움의 연속이었다. 비즈니스의 
 
 > -스콧 버쿤(Scott Berkun), 『일이 되게 하라(Making Things Happen)』 저자
 
-매년 성공을 꿈꾸는 수많은 인재가 똑같은 고민에 빠진다. "성공한 사업가가 되고 싶은데, 어느 경영대학원에 가야 할까?" 당신 역시 이 책을 집어 들기 전 같은 질문을 던져보았을 것이다.
+매년 성공을 꿈꾸는 수많은 인재가 똑같은 고민에 빠진다. "성공한 사업가가 되고 싶은데, 어느 경영대학원에 가야 할까?" 이 책을 집어 들기 전 같은 질문을 던져보았을지도 모른다.
 
 수년간의 헛수고와 수억 원의 돈을 아껴줄 다섯 마디의 명쾌한 답을 제시한다.
 
@@ -503,7 +503,7 @@ MBA 프로그램이 유능한 인재를 키워내지 못하는 이유는 명확�
 
 세상에서 가장 훌륭한 비즈니스는 다른 사람들에게 가장 큰 가치를 안겨주는 비즈니스다. 어떤 비즈니스는 수많은 사람에게 작은 가치를 제공하며 번창하고 어떤 비즈니스는 소수의 사람에게 아주 큰 가치를 제공하는 데 집중한다. 어느 쪽이든 다른 사람을 위해 실질적인 가치를 더 많이 창출할수록 비즈니스는 더욱 탄탄해지고 더 큰 번영을 누리게 된다.
 
-참조 링크: [personalmba.com/value-creation/](http://personalmba.com/value-creation/)
+참고 링크: [personalmba.com/value-creation/](http://personalmba.com/value-creation/)
 
 ### 모든 비즈니스의 5가지 요소
 
@@ -533,7 +533,7 @@ MBA 프로그램이 유능한 인재를 키워내지 못하는 이유는 명확�
 
 *모든 비즈니스의 5가지 요소*는 모든 훌륭한 비즈니스 아이디어와 사업 계획의 뼈대다. 어떤 비즈니스든 이 다섯 가지 프로세스를 명확히 정의할 수 있다면 사업의 작동 원리를 온전히 꿰뚫어 보게 된다. 새로운 비즈니스를 시작하려 고민하고 있다면, 각 프로세스가 어떤 모습일지 규정하는 일부터 시작해야 한다. 핵심 프로세스 관점에서 비즈니스 아이디어를 설명하거나 그려낼 수 없다면, 사업을 성공시킬 만큼 충분히 이해하지 못한 셈이다.
 
-참조 링크: [personalmba.com/5-parts-of-every-business/](http://personalmba.com/5-parts-of-every-business/)
+참고 링크: [personalmba.com/5-parts-of-every-business/](http://personalmba.com/5-parts-of-every-business/)
 
 ### 경제적으로 가치 있는 기술
 
@@ -549,7 +549,7 @@ MBA 프로그램이 유능한 인재를 키워내지 못하는 이유는 명확�
 
 가치 창출, 마케팅, 영업, 가치 전달, 재무 관리에 보탬이 되는 기술이나 지식은 무엇이든 경제적으로 가치 있다. 이것이 바로 이 책에서 다루고자 하는 핵심 역량이다.
 
-참조 링크: [personalmba.com/economically-valuable-skills/](http://personalmba.com/economically-valuable-skills/)
+참고 링크: [personalmba.com/economically-valuable-skills/](http://personalmba.com/economically-valuable-skills/)
 
 ### 시장의 철칙
 
@@ -572,7 +572,7 @@ MBA 프로그램이 유능한 인재를 키워내지 못하는 이유는 명확�
 
 이어지는 절에서는 새로운 제품을 개발하는 데 소중한 시간과 자금을 쏟기 *전에*, 사람들이 무엇을 원하고 필요로 하는지 정확히 짚어내는 방법을 살펴본다.
 
-참조 링크: [personalmba.com/iron-law-of-the-market/](http://personalmba.com/iron-law-of-the-market/)
+참고 링크: [personalmba.com/iron-law-of-the-market/](http://personalmba.com/iron-law-of-the-market/)
 
 ### 핵심 인간 욕구
 
@@ -601,7 +601,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 결국 성공적인 비즈니스는 돈, 지위, 권력, 사랑, 지식, 보호, 즐거움, 전율의 조합을 약속하고 판매하는 일이다. 당신의 제품이나 서비스가 이러한 욕구를 어떻게 채워주는지 명확히 설명할수록 고객의 발길을 사로잡을 수 있다.
 
-참조 링크: [personalmba.com/core-human-drives/](http://personalmba.com/core-human-drives/)
+참고 링크: [personalmba.com/core-human-drives/](http://personalmba.com/core-human-drives/)
 
 ### 사회적 지위
 
@@ -622,7 +622,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 비즈니스 관점에서는 이러한 지위 고려가 핵심 인간 욕구의 모든 영역에 스며들어 있다는 점을 꿰뚫어 보아야 한다. 잠재 고객에게 제안을 건넬 때, 그들은 이 제안이 자신의 사회적 지위에 어떤 영향을 미칠지 무의식중에 저울질한다. 따라서 제안에 매력적인 *지위 신호(Status Signals)*를 담아내는 전략은 거의 언제나 시장의 반응을 끌어올리는 확실한 열쇠가 된다.
 
-참조 링크: [personalmba.com/social-status/](http://personalmba.com/social-status/)
+참고 링크: [personalmba.com/social-status/](http://personalmba.com/social-status/)
 
 ### 시장을 평가하는 10가지 방법
 
@@ -647,7 +647,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 평가를 마쳤다면 점수를 모두 더하라. 총점이 50점 이하라면 미련 없이 다른 아이디어로 눈을 돌려라. 당신의 에너지와 자본을 쏟을 더 나은 기회가 분명히 있다. 총점이 75점 이상이라면 대단히 유망한 사업을 찾은 셈이니 전력투구해도 좋다. 50점에서 75점 사이의 점수는 입에 풀칠할 정도의 생계는 꾸려줄지 몰라도, 막대한 노력과 자원을 쏟아붓지 않고서는 큰 성공을 거두기 어렵다.
 
-참조 링크: [personalmba.com/ten-ways-to-evaluate-a-market/](http://personalmba.com/ten-ways-to-evaluate-a-market/)
+참고 링크: [personalmba.com/ten-ways-to-evaluate-a-market/](http://personalmba.com/ten-ways-to-evaluate-a-market/)
 
 ### 경쟁의 숨은 이점
 
@@ -665,7 +665,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 직접 돈을 써보면 특정 전략에 올인하기 전에 시장에서 무엇이 먹히고 무엇이 실패하는지 생생하게 체득할 수 있다. 경쟁자에게서 배울 수 있는 모든 노하우를 흡수한 뒤, 그보다 훨씬 뛰어난 가치를 만들어내면 된다.
 
-참조 링크: [personalmba.com/hidden-benefit-of-competition/](http://personalmba.com/hidden-benefit-of-competition/)
+참고 링크: [personalmba.com/hidden-benefit-of-competition/](http://personalmba.com/hidden-benefit-of-competition/)
 
 ### 용병 규칙
 
@@ -683,7 +683,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 필수적이지만 따분해 보이는 시장을 흥미진진하게 혁신할 길을 찾는다면, 아직 아무도 손대지 않은 숨은 노다지를 캔 셈이 될 수 있다.
 
-참조 링크: [personalmba.com/mercenary-rule/](http://personalmba.com/mercenary-rule/)
+참고 링크: [personalmba.com/mercenary-rule/](http://personalmba.com/mercenary-rule/)
 
 ### 십자군 규칙
 
@@ -699,7 +699,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 비즈니스에 뛰어들기 전에 *시장을 평가하는 10가지 방법*을 활용해 냉정하게 점검하는 시간을 가져라. 스스로 객관성을 유지하기 어렵다면 신뢰할 수 있는 동료나 전문가의 조언을 구하고 전 재산을 걸기 전에 작게 시장 반응을 검증하라. 시장 검토에 투자한 몇 시간이 수개월, 어쩌면 수년간의 뼈아픈 헛수고와 좌절을 막아줄 것이다.
 
-참조 링크: [personalmba.com/crusader-rule/](http://personalmba.com/crusader-rule/)
+참고 링크: [personalmba.com/crusader-rule/](http://personalmba.com/crusader-rule/)
 
 ### 12가지 표준 가치 형태
 
@@ -724,7 +724,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 이 *12가지 표준 가치 형태*를 하나씩 구체적으로 살펴보자.
 
-참조 링크: [personalmba.com/12-standard-forms-of-value/](http://personalmba.com/12-standard-forms-of-value/)
+참고 링크: [personalmba.com/12-standard-forms-of-value/](http://personalmba.com/12-standard-forms-of-value/)
 
 ### 가치 형태 1: 제품
 
@@ -745,7 +745,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 제품 형태로 가치를 제공할 때 얻는 가장 큰 강점은 가치를 손쉽게 *복제(Duplicated)*할 수 있다는 점이다. 이 책의 원고는 단 한 번 쓰였을 뿐이지만 전 세계 독자들에게 수백만 권으로 복제되어 전달될 수 있다. 이처럼 제품은 복제와 *증식(Multiplied)*이 수월하므로 다른 가치 형태에 비해 사업을 *확장(Scale)*하기에 매우 유리하다.
 
-참조 링크: [personalmba.com/product/](http://personalmba.com/product/)
+참고 링크: [personalmba.com/product/](http://personalmba.com/product/)
 
 ### 가치 형태 2: 서비스
 
@@ -767,7 +767,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 서비스 사업을 준비하고 있다면, 고객에게 쏟는 시간과 노력을 충분히 보상받을 만큼 넉넉한 요금을 책정해야 한다. 그렇지 않으면 쥐꼬리만 한 대가를 위해 끝없이 격무에 시달리는 자신을 발견하게 될 것이다.
 
-참조 링크: [personalmba.com/service/](http://personalmba.com/service/)
+참고 링크: [personalmba.com/service/](http://personalmba.com/service/)
 
 ### 가치 형태 3: 공유 자원
 
@@ -789,7 +789,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 공유 자원 비즈니스를 운영할 때 가장 까다로운 대목은 적정 이용량을 정밀하게 조율하는 일이다. 회원이 너무 적으면 시설 구축비와 유지보수 비용을 감당하지 못해 적자가 난다. 반대로 회원이 너무 몰리면 과밀 현상으로 서비스 질이 곤두박질치고 불만을 품은 고객들이 이탈하며 주변에 악평을 퍼뜨려 기업의 *평판(Reputation)*을 갉아먹게 된다. 너무 적지도 넘치지도 않는 최적의 회원 수를 유지하는 것이 공유 자원 사업의 성패를 가르는 핵심이다.
 
-참조 링크: [personalmba.com/shared-resource/](http://personalmba.com/shared-resource/)
+참고 링크: [personalmba.com/shared-resource/](http://personalmba.com/shared-resource/)
 
 ### 가치 형태 4: 구독
 
@@ -812,7 +812,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 구독 사업의 핵심은 고객 이탈률(churn rate)을 극도로 낮게 방어하는 것이다. 고객을 꾸준히 만족시키는 한 이탈 고객은 극소수에 그치므로 훨씬 정교한 재무 계획을 세울 수 있다. 자연스럽게 발생하는 일부 이탈은 신규 회원을 꾸준히 유치해 상쇄하면 된다.
 
-참조 링크: [personalmba.com/subscription/](http://personalmba.com/subscription/)
+참고 링크: [personalmba.com/subscription/](http://personalmba.com/subscription/)
 
 ### 가치 형태 5: 재판매
 
@@ -835,7 +835,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 질 좋은 상품을 저렴하게 소싱하고 재고를 빈틈없이 관리하는 것이 재판매 사업의 핵심이다. 쏠쏠한 이익을 남길 수 있을 만큼 저렴한 가격에 양질의 상품을 안정적으로 공급받지 못한다면, 소매업체는 장기적으로 생존하기 어렵다. 성공적인 유통업체들이 저렴한 가격에 좋은 물건을 꾸준히 공급받고자 납품업체들과 끈끈한 협력 관계를 다지는 이유가 바로 여기에 있다.
 
-참조 링크: [personalmba.com/resale/](http://personalmba.com/resale/)
+참고 링크: [personalmba.com/resale/](http://personalmba.com/resale/)
 
 ### 가치 형태 6: 임대
 
@@ -855,7 +855,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 임대 사업으로 확실한 이익을 거두려면, 자산이 낡아 망가지거나 사라지기 전에 임대 수익이 자산 매입 원가를 충분히 회수하도록 설계해야 한다. 대부분의 자산은 수명이 정해져 있으므로, 감가상각이 끝나기 전에 원가 이상의 이익을 뽑아낼 수 있도록 요금을 책정해야 한다. 아울러 대여 도중 발생할 수 있는 고장이나 파손에 대비해 유지보수 및 교체 비용을 충당할 수 있도록 계약 조건을 꼼꼼히 안전장치로 묶어두어야 한다.
 
-참조 링크: [personalmba.com/lease/](http://personalmba.com/lease/)
+참고 링크: [personalmba.com/lease/](http://personalmba.com/lease/)
 
 ### 가치 형태 7: 에이전시
 
@@ -878,7 +878,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 에이전시 사업의 핵심은 쏟아부은 노력에 걸맞게 수수료를 충분히 확보하는 것이다. 대부분의 에이전시 수익은 거래 성사 여부에 전적으로 달려 있으므로, 실제로 계약으로 이어질 가능성이 높은 일에 시간을 집중해야 하며 수수료가 거래 성사를 위해 바친 시간과 공을 충분히 보상해 주는지 면밀히 따져야 한다.
 
-참조 링크: [personalmba.com/agency/](http://personalmba.com/agency/)
+참고 링크: [personalmba.com/agency/](http://personalmba.com/agency/)
 
 ### 가치 형태 8: 잠재고객 집결
 
@@ -899,7 +899,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 광고주 입장에서도 타깃 고객의 주의를 단숨에 사로잡아 매출로 연결할 수 있어 이득이다. 대규모 산업 박람회나 콘퍼런스를 떠올려보라. 자사 상품에 관심이 많은 잠재 고객으로 가득 찬 전시장 한복판에 부스를 차리는 것은 매우 효과적인 마케팅 투자다. 제대로 기획된 광고는 대중의 시선을 사로잡고, 이 시선은 가망 고객을 부르며, 가망 고객은 실제 매출로 이어진다. 광고로 거둔 매출이 광고비와 기업의 *간접비(Overhead)*를 상회하는 한 광고주는 계속해서 플랫폼에 광고비를 집행할 것이며 플랫폼 역시 안정적인 수익을 거두게 된다.
 
-참조 링크: [personalmba.com/audience-aggregation/](http://personalmba.com/audience-aggregation/)
+참고 링크: [personalmba.com/audience-aggregation/](http://personalmba.com/audience-aggregation/)
 
 ### 가치 형태 9: 대출
 
@@ -922,7 +922,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 대출이 일단 실행되고 나면, 차입자가 연체하지 않는 한 대출자가 추가로 들여야 할 노동은 원리금을 수납하는 것 외에 거의 없다. 따라서 대출 심사 과정(언더라이팅)을 통해 차입자의 상환 능력을 정밀하게 검증하는 역량이 대출 비즈니스의 핵심이다. 대출 기관은 부실 위험을 방어하고자 부동산이나 차량 같은 담보를 요구하기도 한다. 대출이 연체되면 담보권을 행사해 자산을 처분함으로써 원금 손실을 메운다.
 
-참조 링크: [personalmba.com/loan/](http://personalmba.com/loan/)
+참고 링크: [personalmba.com/loan/](http://personalmba.com/loan/)
 
 ### 가치 형태 10: 옵션
 
@@ -945,7 +945,7 @@ ERG 이론은 인간 욕망의 일반적인 *우선순위(priority)*를 잘 설�
 
 옵션은 많은 이들이 간과하기 쉬운 강력한 가치 형태다. 유연성은 *3가지 보편적 통화(Three Universal Currencies)* 중 하나다. 사람들에게 의사결정의 유연성을 넓혀줄 방법을 찾아낸다면, 그 자체로 대단히 매력적인 비즈니스 모델을 구축할 수 있다.
 
-참조 링크: [personalmba.com/option/](http://personalmba.com/option/)
+참고 링크: [personalmba.com/option/](http://personalmba.com/option/)
 
 ### 가치 형태 11: 보험
 
@@ -1940,7 +1940,7 @@ TV와 라디오 광고의 초기 시절에는 중간 광고(commercial interrupt
 
 영업 프로세스의 종착점은 기대와 설렘으로 가득 찬 신규 고객, 그리고 은행 계좌에 차곡차곡 쌓이는 현금이다.
 
-참조 링크: [personalmba.com/sales/](http://personalmba.com/sales/)
+참고 링크: [personalmba.com/sales/](http://personalmba.com/sales/)
 
 ### 거래
 
@@ -1956,7 +1956,7 @@ TV와 라디오 광고의 초기 시절에는 중간 광고(commercial interrupt
 
 새로운 비즈니스를 시작할 때의 1차 목표는 수익성 있는 첫 거래를 만드는 것이다. 그 순간 단순한 프로젝트가 비로소 진짜 비즈니스로 전환된다. 이 장에서 다루는 개념들은 양측 모두가 만족하는 수익성 높은 거래를 창출하는 데 훌륭한 길잡이가 되어줄 것이다.
 
-참조 링크: [personalmba.com/transaction/](http://personalmba.com/transaction/)
+참고 링크: [personalmba.com/transaction/](http://personalmba.com/transaction/)
 
 ### 신뢰
 
@@ -1978,7 +1978,7 @@ TV와 라디오 광고의 초기 시절에는 중간 광고(commercial interrupt
 
 자신의 신뢰성을 입증하기 쉬울수록, 그리고 상대방이 믿을 만한 사람인지 검증하기 쉬울수록 성공적인 거래가 성사될 확률은 비약적으로 높아진다.
 
-참조 링크: [personalmba.com/trust/](http://personalmba.com/trust/)
+참고 링크: [personalmba.com/trust/](http://personalmba.com/trust/)
 
 ### 공통분모
 
@@ -1998,7 +1998,7 @@ TV와 라디오 광고의 초기 시절에는 중간 광고(commercial interrupt
 
 성공적인 거래로 가는 길은 언제나 다양하게 열려 있으며 이것이 바로 협상의 본질이다. 협상이란 공통분모를 찾기 위해 다양한 선택지를 탐색하는 과정이다. 더 많은 잠재적 경로를 모색할수록 이해관계가 일치하는 최적의 경로를 발견할 가능성이 커진다. 여러 대안에 대해 열린 태도를 지닐수록 관련된 모든 당사자가 만족하는 공통분모를 찾아낼 확률도 높아진다.
 
-참조 링크: [personalmba.com/common-ground/](http://personalmba.com/common-ground/)
+참고 링크: [personalmba.com/common-ground/](http://personalmba.com/common-ground/)
 
 ### 가격 책정 불확실성의 원리
 
@@ -2017,7 +2017,7 @@ TV와 라디오 광고의 초기 시절에는 중간 광고(commercial interrupt
 
 경매는 낮은 시작가를 설정하고 잠재적 구매자들의 경쟁 입찰을 유도하므로, 복제가 불가능하고 시장에 유사한 비교 품목이 없는 대상에 대해 진정한 시장 가격을 형성하는 매우 효율적인 방법이다. 호프 다이아몬드 같은 초희귀 품목들이 경매를 통해 거래되는 이유가 바로 여기에 있다. 지금까지 판매된 가장 비싼 다이아몬드는 507.5캐럿짜리 원석인 '쿨리넌 헤리티지(Cullinan Heritage)' 다이아몬드로, 경매에서 3,530만 달러에 낙찰되었다. 돌멩이 하나치고는 결코 나쁘지 않은 가격이다.
 
-참조 링크: [personalmba.com/pricing-uncertainty-principle/](http://personalmba.com/pricing-uncertainty-principle/)
+참고 링크: [personalmba.com/pricing-uncertainty-principle/](http://personalmba.com/pricing-uncertainty-principle/)
 
 ### 4가지 가격 책정 방식
 
@@ -2025,7 +2025,7 @@ TV와 라디오 광고의 초기 시절에는 중간 광고(commercial interrupt
 >
 > -패트릭 캠벨(Patrick Campbell), 프로핏웰(ProfitWell) 공동 창립자 겸 CEO
 
-당신이 팔고자 하는 집 한 채를 가지고 있다고 가정해 보자. *가격 책정 불확실성의 원리*에 따르면 집값은 얼마든지 될 수 있다. 집에는 고정된 가격표가 붙어 있지 않으므로 스스로 가격을 정해야 한다. 또한 가능한 한 높은 가격에 집을 팔고 싶다고 해보자. 구매자가 기꺼이 수용할 수 있는 최고 가격을 어떻게 책정할 것인가?
+팔고자 하는 집 한 채를 가지고 있다고 가정해 보자. *가격 책정 불확실성의 원리*에 따르면 집값은 얼마든지 될 수 있다. 집에는 고정된 가격표가 붙어 있지 않으므로 스스로 가격을 정해야 한다. 가능한 한 높은 가격에 팔고 싶다고 해보자. 구매자가 기꺼이 수용할 수 있는 최고 가격을 어떻게 책정할 것인가?
 
 가치 있는 대상의 가격을 뒷받침하는 데는 4가지 방법이 있다. (1) 대체 원가법, (2) 시장 비교법, (3) 현금흐름할인법/순현재가치법, (4) 가치 비교법이다. 이 *4가지 가격 책정 방식(Four Pricing Methods)*은 대상이 고객에게 얼마나 큰 가치를 지니는지 추정하는 데 훌륭한 기준을 제공한다.
 
@@ -2037,7 +2037,7 @@ TV와 라디오 광고의 초기 시절에는 중간 광고(commercial interrupt
 
 *시장 비교법(The market comparison method)*은 "이와 유사한 다른 것들은 얼마에 팔리고 있는가?"라는 질문으로 가격을 뒷받침한다. 주택의 경우 "이 동네에서 이와 비슷한 주택들이 최근 얼마에 거래되었는가?"를 확인하는 것이다.
 
-인근 지역을 둘러보면 지난 1년 사이에 거래된 유사한 주택들이 몇 채 있을 것이다. 방이나 욕실 개수가 하나 더 많거나 면적이 약간 좁은 등 완전히 똑같지는 않겠지만 충분히 비교할 만하다. 세부 차이점을 조정한 뒤, 이 "비교 대상(Comparable)" 주택들의 실거래가를 활용해 당신의 집이 얼마의 가치가 있는지 뒷받침할 수 있다.
+인근 지역을 둘러보면 지난 1년 사이에 거래된 유사한 주택이 몇 채 있을 것이다. 방이나 욕실 개수가 하나 더 많거나 면적이 약간 좁은 등 완전히 똑같지는 않겠지만 충분히 비교할 만하다. 세부 차이점을 조정한 뒤, 이 "비교 대상(Comparable)" 주택들의 실거래가를 활용해 집의 적정 가치를 뒷받침할 수 있다.
 
 시장 비교법은 제안의 가격을 매길 때 가장 흔히 쓰이는 방식이다. 유사한 경쟁 상품을 찾아 그들이 요구하는 가격 수준에 맞춰 가격을 정하는 것이다.
 
@@ -2053,9 +2053,9 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 다른 예를 들어보자. 과거에 전설적인 록스타 엘비스 프레슬리(Elvis Presley)가 이 집에 살았다고 해보자. 엘비스의 열렬한 팬인 자산가들에게 이 집은 돈으로 환산할 수 없는 소장품이 된다. 엘비스가 머물렀던 부동산이라는 사실 하나만으로도 대체 원가법, 시장 비교법, DCF/NPV법으로 산출한 가격의 서너 배를 훌쩍 뛰어넘는 가격을 정당화할 수 있다. 제공하는 대상의 고유한 특성과 특정 고객군이 부여하는 가치를 파악하면 훨씬 더 높은 가격을 뒷받침할 수 있다.
 
-가치 비교법은 대개 자신의 제안에 최적의 프리미엄 가격을 매기는 가장 강력한 방법이다. 특정 타깃 집단에 대한 제안의 가치는 상상을 초월할 정도로 높을 수 있으며 이는 막대한 가격 프리미엄으로 이어지기 때문이다. 다른 방법들을 기준선(Baseline)으로 삼되, 목표 고객에게 당신의 제안이 얼마나 절실하고 소중한 가치를 지니는지 파악하는 데 집중하고 그에 맞춰 가격을 책정하라.
+가치 비교법은 대개 제안에 최적의 프리미엄 가격을 매기는 가장 강력한 방법이다. 특정 타깃 집단에 대한 제안의 가치는 상상을 초월할 정도로 높을 수 있으며 이는 막대한 가격 프리미엄으로 이어지기 때문이다. 다른 방법들을 기준선(Baseline)으로 삼되, 목표 고객에게 제안이 얼마나 절실하고 소중한 가치를 지니는지 파악하는 데 집중하고 그에 맞춰 가격을 책정하라.
 
-참조 링크: [personalmba.com/4-pricing-methods/](http://personalmba.com/4-pricing-methods/)
+참고 링크: [personalmba.com/4-pricing-methods/](http://personalmba.com/4-pricing-methods/)
 
 ### 가격 전환 충격
 
@@ -2063,7 +2063,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 >
 > -척 예거(Chuck Yeager), 인류 최초로 음속을 돌파한 조종사
 
-상품의 가격을 바꿀 때 그 파급 효과는 기존의 목표 시장 안에만 머무르지 않는다. 가격의 변화는 당신을 찾아오는 고객층 자체를 하룻밤 사이에 완전히 바꿔놓을 수 있다.
+상품의 가격을 바꿀 때 그 파급 효과는 기존의 목표 시장 안에만 머무르지 않는다. 가격의 변화는 찾아오는 고객층 자체를 하룻밤 사이에 완전히 바꿔놓을 수 있다.
 
 비즈니스를 처음 시작하는 대다수는 판매량을 늘리는 지름길이 무조건 가격을 낮추는 것이라고 지레짐작한다. 하지만 결코 그렇지 않다. 오히려 가격을 올리는 것이 *더 많은* 고객을 끌어모으는 결정적인 비결이 되는 경우가 많다.
 
@@ -2085,9 +2085,9 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 반면 내가 조언했던 한 전문 서비스 기업은 기본 서비스 가격을 4배로 인상한 뒤, 새로운 포지셔닝이 회사가 꿈꾸던 이상적인 고객들에게 완벽하게 적중한다는 사실을 확인했다. 회사의 독보적인 전문성을 인정하고 프로젝트에 진지하게 임하는 우량 고객들만 남은 것이다. 가격 인상에 불만을 품은 까다로운 고객들은 자연스럽게 떨어져 나갔다. 결과적으로 회사는 훌륭한 고객들로 명단을 가득 채웠고 순이익은 500% 이상 폭증했다. 직원들의 만족도 역시 최고조에 달했다. 최고의 고객을 위해 의미 있는 프로젝트를 수행하면서 자신의 전문성에 걸맞은 최고의 대우를 받게 되었기 때문이다.
 
-가격을 바꾸면 당신의 제안에 이끌리는 고객의 유형도 완전히 달라진다. *충족성(Sufficiency)*만 확보된다면 당신은 비즈니스를 함께하고 싶은 고객의 유형을 스스로 자유롭게 선택할 수 있다.
+가격을 바꾸면 제안에 이끌리는 고객의 유형도 완전히 달라진다. *충족성(Sufficiency)*만 확보된다면 비즈니스를 함께하고 싶은 고객의 유형을 스스로 자유롭게 선택할 수 있다.
 
-참조 링크: [personalmba.com/price-transition-shock/](http://personalmba.com/price-transition-shock/)
+참고 링크: [personalmba.com/price-transition-shock/](http://personalmba.com/price-transition-shock/)
 
 ### 가치 기반 판매
 
@@ -2095,9 +2095,9 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 >
 > -워런 버핏(Warren Buffett), 버크셔 해서웨이(Berkshire Hathaway) 회장 겸 CEO
 
-당신이 포춘 500대 기업에 연간 매출을 1억 달러 늘려주는 전문 서비스를 제공한다고 상상해 보라. 이 서비스에 연간 1,000만 달러의 가격을 매기는 것은 타당할까? 당연히 타당하다. 매년 9,000만 달러의 순수익 증가를 가져다주는 제안을 거절할 기업은 세상에 없다.
+포춘 500대 기업에 연간 매출을 1억 달러 늘려주는 전문 서비스를 제공한다고 상상해 보라. 이 서비스에 연간 1,000만 달러의 가격을 매기는 것은 타당할까? 당연히 타당하다. 매년 9,000만 달러의 순수익 증가를 가져다주는 제안을 거절할 기업은 세상에 없다.
 
-이 서비스를 제공하는 데 당신에게 거의 비용이 들지 않는다는 사실이 문제가 될까? 전혀 문제 되지 않는다. 설령 그 서비스를 제공하는 데 1년에 100달러밖에 들지 않더라도, 당신은 고객에게 막대한 가치를 안겨주고 있으므로 그에 걸맞은 높은 가격을 당당히 요구할 수 있다.
+이 서비스를 제공하는 데 비용이 거의 들지 않는다는 사실이 문제가 될까? 전혀 문제 되지 않는다. 설령 그 서비스를 제공하는 데 1년에 100달러밖에 들지 않더라도, 고객에게 막대한 가치를 안겨주고 있으므로 그에 걸맞은 높은 가격을 당당히 요구할 수 있다.
 
 대부분의 기업 간 거래(B2B) 컨설팅 비용이 1만 달러 수준이라는 사실이 중요할까? 아무 상관없다. 당신은 시장의 평범한 서비스들과는 차원이 다른 압도적인 가치를 창출하고 있으며 이는 높은 가격을 정당화하고도 남는다.
 
@@ -2111,7 +2111,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 당신의 제안이 고객에게 왜, 어떻게, 얼마나 큰 혜택을 안겨줄지 정확히 짚어낼 수 있다면, 고객이 완벽히 공감하는 직관적인 언어로 그 가치를 설명할 수 있다. 고객에게 선사할 가치를 명확히 꿰뚫는 것이야말로 가장 높은 이익을 남기는 판매의 지름길이다.
 
-참조 링크: [personalmba.com/value-based-selling/](http://personalmba.com/value-based-selling/)
+참고 링크: [personalmba.com/value-based-selling/](http://personalmba.com/value-based-selling/)
 
 ### 교육 기반 판매
 
@@ -2134,7 +2134,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 교육 기반 판매는 잠재고객에게 초기에 많은 정성을 쏟아야 하지만 그만한 보답을 확실히 안겨준다. 고객을 더 지혜롭게 만드는 데 에너지를 투자하면 당신의 전문성에 대한 깊은 신뢰가 쌓이고 그들은 자연스럽게 최고의 우량 고객으로 거듭난다. 다만 효과적인 교육을 펼치려면 당신의 제안이 경쟁사보다 어떤 측면에서든 객관적으로 우수해야 한다. 그렇지 않다면 애써 가르쳐 놓은 고객을 경쟁사로 떠나보내는 꼴이 된다. 팔 만한 진짜 가치가 있는 제안을 만들어야 하는 또 하나의 결정적인 이유다.
 
-참조 링크: [personalmba.com/education-based-selling/](http://personalmba.com/education-based-selling/)
+참고 링크: [personalmba.com/education-based-selling/](http://personalmba.com/education-based-selling/)
 
 ### 차선책
 
@@ -2153,7 +2153,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 모든 협상에서 진정한 힘은 불리한 거래를 마주했을 때 *미련 없이 자리를 털고 일어날 수 있는 사람*에게 있다. 수용 가능한 대안이 많을수록 당신의 협상력은 강력해진다. 쥐고 있는 대안이 매력적일수록 손해 보는 거래를 단호하게 거절할 수 있고 결과적으로 훨씬 더 만족스러운 계약을 맺게 된다.
 
-참조 링크: [personalmba.com/next-best-alternative/](http://personalmba.com/next-best-alternative/)
+참고 링크: [personalmba.com/next-best-alternative/](http://personalmba.com/next-best-alternative/)
 
 ### 독점성
 
@@ -2171,7 +2171,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 잠재고객이 열망하는 가치의 독점적인 공급자가 되는 순간, 비즈니스의 승리는 당신의 것이 된다.
 
-참조 링크: [personalmba.com/exclusivity/](http://personalmba.com/exclusivity/)
+참고 링크: [personalmba.com/exclusivity/](http://personalmba.com/exclusivity/)
 
 ### 3가지 보편적 화폐
 
@@ -2193,7 +2193,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 협상할 때 이 3가지 보편적 화폐의 교환 관계를 명확히 이해하고 있다면 제시할 수 있는 옵션의 폭이 극적으로 넓어지며 당사자 모두가 만족하는 최선의 합의점을 찾기가 훨씬 쉬워진다.
 
-참조 링크: [personalmba.com/3-universal-currencies/](http://personalmba.com/3-universal-currencies/)
+참고 링크: [personalmba.com/3-universal-currencies/](http://personalmba.com/3-universal-currencies/)
 
 ### 협상의 3가지 차원
 
@@ -2233,7 +2233,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 준비, 구조화, 논의라는 협상의 3가지 차원을 사전에 치밀하게 준비한다면, 상호 이익을 극대화하는 최상의 조건으로 계약을 성사시킬 확률이 비약적으로 높아질 것이다.
 
-참조 링크: [personalmba.com/3-dimensions-of-negotiation/](http://personalmba.com/3-dimensions-of-negotiation/)
+참고 링크: [personalmba.com/3-dimensions-of-negotiation/](http://personalmba.com/3-dimensions-of-negotiation/)
 
 ### 완충 대리인
 
@@ -2263,7 +2263,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 완충 대리인은 보상 구조와 책임 범위, 협력 방식이 투명하게 정립되어 있을 때 비로소 강력한 아군이 되어준다.
 
-참조 링크: [personalmba.com/buffer/](http://personalmba.com/buffer/)
+참고 링크: [personalmba.com/buffer/](http://personalmba.com/buffer/)
 
 ### 설득 저항
 
@@ -2291,7 +2291,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 우리의 원시적 뇌가 현대 환경을 처리하는 방식은 뒤의 *동굴인 증후군(Caveman Syndrome)*에서 더 깊이 살펴볼 것이다. 중요한 점은 이러한 사회적 신호들이 언뜻 유치해 보이거나 기교처럼 느껴질지라도, 인간 심리에 미치는 영향력은 대단히 강력하다는 사실이다. 고객의 심리적 평가 방식을 깊이 이해할 때, 설득 저항을 최소화하고 당신의 제안을 간절히 *열망(Desire)*하도록 유도하는 완벽한 피치를 완성할 수 있다.
 
-참조 링크: [personalmba.com/persuasion-resistance/](http://personalmba.com/persuasion-resistance/)
+참고 링크: [personalmba.com/persuasion-resistance/](http://personalmba.com/persuasion-resistance/)
 
 ### 상호성
 
@@ -2311,7 +2311,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 먼저 베푸는 너그러운 태도는 탁월한 세일즈맨으로 도약하는 최고의 비결이다. 순수한 가치를 먼저 나누고 진심으로 타인을 돕는 사람에게는 자연스럽게 존경과 신뢰가 따른다. 이는 당신의 단단한 *평판(Reputation)*을 다져줄 뿐만 아니라, 마침내 *행동 촉구(Call to Action)*를 던졌을 때 고객이 열렬한 지지로 화답하게 만든다.
 
-참조 링크: [personalmba.com/reciprocation/](http://personalmba.com/reciprocation/)
+참고 링크: [personalmba.com/reciprocation/](http://personalmba.com/reciprocation/)
 
 ### 불리한 사실의 선제적 인정
 
@@ -2336,7 +2336,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 고객이 의심을 품게 만들기 전에 당신이 먼저 당당하고 솔직하게 털어놓아라. 제품의 한계와 *절충점(Trade-offs)*을 솔직하게 밝히는 태도야말로 신뢰성을 높이고 궁극적으로 더 많은 계약을 따내는 가장 확실한 비결이다.
 
-참조 링크: [personalmba.com/damaging-admission/](http://personalmba.com/damaging-admission/)
+참고 링크: [personalmba.com/damaging-admission/](http://personalmba.com/damaging-admission/)
 
 ### 선택 피로
 
@@ -2354,7 +2354,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 처음부터 모든 선택지를 어지럽게 늘어놓지 마라. 명쾌하고 전략적인 몇 가지 추천안을 제시하는 것만으로도 고객의 집중력을 유지하고 훨씬 더 많은 판매를 이끌어낼 수 있다.
 
-참조 링크: [personalmba.com/option-fatigue/](http://personalmba.com/option-fatigue/)
+참고 링크: [personalmba.com/option-fatigue/](http://personalmba.com/option-fatigue/)
 
 ### 구매 장벽
 
@@ -2388,7 +2388,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 만약 모든 장벽을 제거했음에도 고객이 결정을 내리지 못한다면, 그것은 대개 *결정 권한(Power)*의 문제다. 마주 앉은 상대방에게 예산 집행이나 최종 계약을 승인할 실질적인 권한이 없을 가능성이 높다. 언제나 최종 의사결정권자와 직접 마주 앉아 협상하라. 그래야 거절을 당하더라도 그것이 단지 조건의 불일치 때문임을 명확히 파악하고 미련 없이 더 유망한 잠재고객을 찾아 다음 발걸음을 뗄 수 있다.
 
-참조 링크: [personalmba.com/objections-barriers-to-purchase/](http://personalmba.com/objections-barriers-to-purchase/)
+참고 링크: [personalmba.com/objections-barriers-to-purchase/](http://personalmba.com/objections-barriers-to-purchase/)
 
 ### 위험 반전
 
@@ -2420,7 +2420,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 판매 성과를 극대화하고 싶다면 파격적인 무조건 환불 보증을 내걸고 위험 부담 없는 무료 체험 기간을 최대한 길게 제공하라. 아직 위험 반전 정책을 도입하지 않았다면 지금 당장 실행에 옮겨보라. 매출 그래프가 가파르게 치솟는 놀라운 광경을 목도하게 될 것이다.
 
-참조 링크: [personalmba.com/risk-reversal/](http://personalmba.com/risk-reversal/)
+참고 링크: [personalmba.com/risk-reversal/](http://personalmba.com/risk-reversal/)
 
 ### 재활성화
 
@@ -2441,7 +2441,7 @@ DCF/NPV법은 지속적인 현금흐름을 창출하는 대상의 가치를 평�
 
 3개월에서 6개월 주기로 휴면 고객들에게 특별한 혜택을 담은 메시지를 띄워 다시 거래를 시작하도록 유도하라. 계좌에 찍히는 놀라운 매출 반등을 직접 확인하게 될 것이다.
 
-참조 링크: [personalmba.com/reactivation/](http://personalmba.com/reactivation/)
+참고 링크: [personalmba.com/reactivation/](http://personalmba.com/reactivation/)
 
 ### 제4장: 가치 전달 
 
@@ -3755,7 +3755,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 우리가 정보를 어떻게 받아들이고, 어떻게 결정을 내리며, 무엇을 하고 무엇을 하지 않을지 어떻게 판단하는지 이해하는 일은 성공적인 비즈니스를 구축하고 유지하는 데 결정적이다. 인간의 마음이 어떻게 작동하는지 명확히 파악하고 나면, 효율적이고 효과적으로 일을 완수하는 최선의 방법을 훨씬 쉽게 찾을 수 있다.
 
-참조 링크: [personalmba.com/human-mind/](http://personalmba.com/human-mind/)
+참고 링크: [personalmba.com/human-mind/](http://personalmba.com/human-mind/)
 
 ### 원시인 증후군
 
@@ -3785,7 +3785,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 스스로를 너무 자책하지 마라. 당신은 오늘날과 같은 방식으로 일하도록 설계되지 않았다. 다른 누구도 마찬가지다. 우리는 모두 태곳적 하드웨어 위에서 버거운 최신 소프트웨어를 구동하고 있을 뿐이다.
 
-참조 링크: [personalmba.com/caveman-syndrome/](http://personalmba.com/caveman-syndrome/)
+참고 링크: [personalmba.com/caveman-syndrome/](http://personalmba.com/caveman-syndrome/)
 
 ### 신체 성능 요구조건
 
@@ -3811,7 +3811,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 나는 에너지, 생산성, 기분을 끌어올리기 위한 새로운 방법을 꾸준히 실험하고 있으며 여러분에게도 이를 권한다. *유도 구조(Guiding Structure)*를 활용하면 이러한 생활 습관의 변화를 훨씬 쉽게 만들 수 있다. 환경의 구조를 바꾸면 큰 의지력을 들이지 않고도 많은 변화를 이뤄낼 수 있다. 상태가 개선되는지 확인하기 위해 새로운 시도를 두려워하지 마라. 다만 늘 안전에 유의하라.
 
-참조 링크: [personalmba.com/performance-requirements/](http://personalmba.com/performance-requirements/)
+참고 링크: [personalmba.com/performance-requirements/](http://personalmba.com/performance-requirements/)
 
 ### 양파 뇌
 
@@ -3847,7 +3847,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 매일 몇 분간의 고요한 명상은 두려움과 압도감에 휩쓸리는 상태와 자신의 운명을 스스로 통제하는 상태 사이의 결정적인 차이를 만들어낸다.
 
-참조 링크: [personalmba.com/onion-brain/](http://personalmba.com/onion-brain/)
+참고 링크: [personalmba.com/onion-brain/](http://personalmba.com/onion-brain/)
 
 ### 지각 제어
 
@@ -3881,7 +3881,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 지각 제어는 사람들이 왜 그렇게 행동하는지 이해하는 데 근본적인 패러다임 전환을 제시한다. 사람들이 자신의 *지각*을 제어하기 위해 행동한다는 사실을 이해하고 나면, 타인의 행동에 영향을 미치는 강력한 통찰을 얻게 된다.
 
-참조 링크: [personalmba.com/perceptual-control/](http://personalmba.com/perceptual-control/)
+참고 링크: [personalmba.com/perceptual-control/](http://personalmba.com/perceptual-control/)
 
 ### 기준치
 
@@ -3911,7 +3911,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 기준치를 바꾸어라. 그러면 행동은 저절로 따라 바뀐다.
 
-참조 링크: [personalmba.com/reference-level/](http://personalmba.com/reference-level/)
+참고 링크: [personalmba.com/reference-level/](http://personalmba.com/reference-level/)
 
 ### 에너지 보존
 
@@ -3937,7 +3937,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 좋은 책, 잡지, 다큐멘터리, 심지어 경쟁자조차도 무엇이 가능한지에 대한 기대치를 넓혀준다면 대단히 값진 자산이 된다. 한때 비현실적이거나 불가능하다고 여겼던 일을 다른 사람이 해내는 모습을 볼 때 우리의 기준치는 긍정적인 방향으로 재설정된다. 원하는 목표가 실현 가능하다는 사실을 깨닫기만 해도 우리는 그것을 달성할 방법을 기필코 찾아낸다.
 
-참조 링크: [personalmba.com/conservation-of-energy/](http://personalmba.com/conservation-of-energy/)
+참고 링크: [personalmba.com/conservation-of-energy/](http://personalmba.com/conservation-of-energy/)
 
 ### 유도 구조
 
@@ -3959,7 +3959,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 환경의 구조를 바꾸어라. 그에 따라 행동이 얼마나 놀랍게 달라지는지 직접 경험하게 될 것이다.
 
-참조 링크: [personalmba.com/guiding-structure/](http://personalmba.com/guiding-structure/)
+참고 링크: [personalmba.com/guiding-structure/](http://personalmba.com/guiding-structure/)
 
 ### 재조직화
 
@@ -3987,7 +3987,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 길을 잃은 기분이 들더라도 낙담하지 마라. 올바른 결정을 내리는 데 필요한 정보를 뇌가 열심히 모으고 있는 과정일 뿐이다. 새로운 시도를 흔쾌히 받아들이면 방황의 터널을 훨씬 빠르게 빠져나올 수 있다.
 
-참조 링크: [personalmba.com/reorganization/](http://personalmba.com/reorganization/)
+참고 링크: [personalmba.com/reorganization/](http://personalmba.com/reorganization/)
 
 ### 갈등
 
@@ -4025,7 +4025,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 각 당사자가 성공을 가늠하는 기준치를 형성하는 상황과 환경을 바꾸어라. 그러면 갈등은 자연히 해소된다.
 
-참조 링크: [personalmba.com/conflict/](http://personalmba.com/conflict/)
+참고 링크: [personalmba.com/conflict/](http://personalmba.com/conflict/)
 
 ### 패턴 매칭
 
@@ -4046,7 +4046,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 패턴 매칭은 인간 정신의 가장 기초적이면서도 강력한 능력이다. 기억 속에 유효한 패턴이 많이 쌓여 있을수록 세상이 던지는 온갖 난제를 훨씬 노련하게 헤쳐나갈 수 있다.
 
-참조 링크: [personalmba.com/pattern-matching/](http://personalmba.com/pattern-matching/)
+참고 링크: [personalmba.com/pattern-matching/](http://personalmba.com/pattern-matching/)
 
 ### 심리적 시뮬레이션
 
@@ -4056,13 +4056,13 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 빠르게 상상해 보자. 활화산 분화구 한가운데로 뛰어드는 것은 좋은 생각일까?
 
-이 질문에 답하는 데는 1초도 채 걸리지 않았을 것이다. 화산에 직접 뛰어들어 본 적도 없고 누군가 뛰어드는 모습을 본 적도 없는데 말이다. 당신이 방금 해낸 일은 실로 놀라운 인지 작용이다. 한 번도 겪어보지 않은 상황의 결과를 어떻게 단숨에 알아챘을까?
+이 질문에 답하는 데는 1초도 채 걸리지 않았을 것이다. 화산에 직접 뛰어들어 본 적도 없고 누군가 뛰어드는 모습을 본 적도 없는데 말이다. 방금 일어난 일은 실로 놀라운 인지 작용이다. 한 번도 겪어보지 않은 상황의 결과를 어떻게 단숨에 알아챘을까?
 
 *심리적 시뮬레이션(Mental Simulation)*이란 어떤 행동을 취하는 모습을 마음속으로 그려보고 실제로 실행하기 전에 그럴듯한 결과를 미리 예측해보는 능력이다. 우리의 마음은 눈앞의 상황과 고려 중인 선택지를 바탕으로 미래에 일어날 결과를 끊임없이 내다본다. 결과를 미리 내다보는 능력은 새로운 문제를 해결할 때 엄청난 이점으로 작용한다.
 
 심리적 시뮬레이션은 기억, 즉 경험을 통해 쌓아온 패턴 데이터베이스에 기반한다. 화산에 뛰어드는 상상을 할 때 직접적인 경험은 없었지만 뇌는 즉시 관련된 *연상(Associations)*을 엮어냈다. '용암은 뜨겁다' -> '뜨거운 것은 태운다' -> '화상은 고통스럽고 치명적이다' -> '치명적인 위험은 피해야 한다'. 이 연상 작용이 눈 깜짝할 사이에 시뮬레이션을 완료하고 '절대 해서는 안 될 위험한 짓'이라는 명확한 결론을 도출한다.
 
-심리적 시뮬레이션은 매우 강력하고 유연하여 위험 부담 없이 가장 엉뚱한 행동까지도 머릿속에서 시험해 볼 수 있게 해준다. 어떤 목표나 시나리오가 주어지든 심리적 시뮬레이션은 현재 위치인 A 지점과 상상하는 목표인 B 지점을 잇는 뇌의 내비게이션 역할을 한다. 시뮬레이션의 유일한 한계는 당신의 상상력뿐이다.
+심리적 시뮬레이션은 매우 강력하고 유연하여 위험 부담 없이 가장 엉뚱한 행동까지도 머릿속에서 시험해 볼 수 있게 해준다. 어떤 목표나 시나리오가 주어지든 심리적 시뮬레이션은 현재 위치인 A 지점과 상상하는 목표인 B 지점을 잇는 뇌의 내비게이션 역할을 한다. 시뮬레이션의 유일한 한계는 상상력뿐이다.
 
 예컨대 남극 대륙을 여행하려면 어떻게 해야 할까? 뜬금없는 질문이지만 머릿속에 *최종 결과(End Result)*를 잠시 올려두면, 뇌는 학습된 패턴을 바탕으로 경로를 짜 맞추기 시작한다. '여행사에 문의해 볼까? 남극 크루즈 상품이 있을 텐데. 아르헨티나로 비행기를 타고 가야겠지. 방한복부터 장만해야겠네.' 이 모든 생각이 억지 노력 없이도 술술 풀려나온다. 뇌가 바로 그 일을 하도록 설계되어 있기 때문이다.
 
@@ -4070,7 +4070,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 심리적 시뮬레이션은 필요할 때마다 의식적으로 활용하는 법을 익힐 때 진가를 발휘한다. 이에 대해서는 뒤에서 *사고 실험(Thought Experiments)*을 다룰 때 깊이 살펴볼 것이다.
 
-참조 링크: [personalmba.com/mental-simulation/](http://personalmba.com/mental-simulation/)
+참고 링크: [personalmba.com/mental-simulation/](http://personalmba.com/mental-simulation/)
 
 ### 해석과 재해석
 
@@ -4112,7 +4112,7 @@ REFERENCE LINK: [personalmba.com/internal-controls/](http://personalmba.com/inte
 
 과거를 재해석하라. 그러면 현재를 훌륭하게 일구어갈 내면의 힘을 얻게 될 것이다.
 
-참조 링크: [personalmba.com/interpretation/](http://personalmba.com/interpretation/)
+참고 링크: [personalmba.com/interpretation/](http://personalmba.com/interpretation/)
 
 ### 동기 부여
 
@@ -5999,7 +5999,7 @@ R&D가 존재하는 이유는 실제로 효과가 있기 때문이다. 연구 �
 
 책임이 무거워지고 함께 일하는 사람이 많아질수록, 자신의 생각과 바람을 명확하고 일관된 방식으로 표현하는 일이 더욱 중요해진다. 리더의 위치는 엄청난 양의 소통을 요구하며 특히 상황이 시간에 따라 변할 때는 더욱 그렇다. 팀이나 회사의 모든 구성원이 현재의 전략과 우선순위를 확실히 인지하도록 만드는 것이 중요하다면, 지속적인 소통은 절대적인 필수 요소다.
 
-이 원칙은 일상생활에서도 훌륭한 지침이 된다. 사랑하는 사람, 친구, 지인과의 관계를 향상시킬 수 있다. 자신의 생각과 감정을 표현하는 데 전적인 책임을 지고 타인이 당신이 필요로 하고 원하는 바를 완벽히 이해해 주기를 기대하지 않음으로써, 당신은 타인이 당신과 생산적이고 유익한 방식으로 상호작용하도록 도울 수 있다.
+이 원칙은 일상생활에서도 훌륭한 지침이 된다. 사랑하는 사람, 친구, 지인과의 관계를 한층 깊게 만들 수 있다. 자신의 생각과 감정을 표현하는 데 전적인 책임을 지고, 타인이 내가 필요로 하고 원하는 바를 완벽히 알아서 이해해 주기를 기대하지 않을 때, 상대방도 생산적이고 유익한 방식으로 상호작용할 수 있다.
 
 참고 링크: [personalmba.com/mindreading-fallacy/](http://personalmba.com/mindreading-fallacy/)
 
@@ -6011,11 +6011,11 @@ R&D가 존재하는 이유는 실제로 효과가 있기 때문이다. 연구 �
 
 **경계 설정(Boundary Setting)**이란 주어진 상황에서 무엇이 허용 가능한 행동이고 무엇이 허용 불가능한 행동인지 정의하고 타인에게 알린 다음, 다른 당사자가 그 선을 넘었을 때 단호하게 조치를 취하는 관행이다.
 
-경계가 실질적으로 존재하려면, 당신이 그 경계를 명확히 정의할 수 있어야 하고 기꺼이 집행할 의지가 있어야 한다. 기대 근무 시간은 흔한 긴장의 원인이다. 기업들은 대개 직원들에게 특정 시간에 출근하여 특정 시간까지 근무할 것을 요구한다. 직원이 지각하거나 조퇴한다면 그것은 문제가 된다.
+경계가 실질적으로 존재하려면, 그 경계를 명확히 정의할 수 있어야 하고 기꺼이 집행할 의지가 있어야 한다. 기대 근무 시간은 흔한 긴장의 원인이다. 기업들은 대개 직원들에게 특정 시간에 출근하여 특정 시간까지 근무할 것을 요구한다. 직원이 지각하거나 조퇴한다면 문제가 된다.
 
 경계 설정은 양방향으로 작동한다. 많은 고용주가 최소 근무 시간을 정해두면서도 직원들에게 무보수 초과 근무를 은근히 기대하고 장려한다. 당신은 평일 오전 9시부터 오후 5시까지 일할 용의가 있지만 직장에서는 주 6일 혹은 7일 동안 오전 7시부터 밤 10시까지 일하기를 기대한다면 근본적인 **갈등(Conflict)**이 발생한다. 경계를 관철하는 것은 당신의 몫이며 그렇지 않으면 경계는 존재하지 않는 것이나 다름없다.
 
-스스로를 위해 일하는 프리랜서나 1인 기업가라면 업무 시간에 인위적인 경계를 설정하는 것이 대단히 중요하다. 그렇지 않으면 **파킨슨의 법칙(Parkinson's Law)**의 희생양이 되어 비즈니스를 키운다는 명목하에 개인 생활에서 가혹한 **절충(Trade-offs)**을 치르게 된다. 마찬가지로 상사가 새벽 2시에 보낸 이메일에 즉시 답장을 보낸다면, 당신은 사무실 밖에서의 시간과 주의력에 대해 아무런 경계도 세우지 않았으며 언제든 일할 준비가 되어 있다는 명확한 신호를 보내는 셈이다.
+스스로를 위해 일하는 프리랜서나 1인 기업가라면 업무 시간에 인위적인 경계를 설정하는 것이 대단히 중요하다. 그렇지 않으면 **파킨슨의 법칙(Parkinson's Law)**의 희생양이 되어 비즈니스를 키운다는 명목하에 개인 생활에서 가혹한 **절충(Trade-offs)**을 치르게 된다. 마찬가지로 상사가 새벽 2시에 보낸 이메일에 즉시 답장을 보낸다면, 사무실 밖에서의 시간과 주의력에 아무런 경계도 세우지 않았으며 언제든 일할 준비가 되어 있다는 명확한 신호를 보내는 셈이다.
 
 윤리 기준, 행동 강령, 기타 공식적인 행동 규정 등은 조직적 또는 문화적 수준에서의 경계 설정의 예다. 무엇이 용인되고 무엇이 용인되지 않는 행동인지 미리 정의해 두면, 필요할 때 경계를 집행하기가 훨씬 수월해진다. 이렇게 하면 직장 내 괴롭힘 같은 민감한 대인 관계 문제이든, 웹사이트에 초당 수천 번 접속을 시도하는 해커를 차단하는 문제이든, 어려운 상황을 훨씬 쉽게 처리할 수 있다.
 
@@ -6092,7 +6092,7 @@ CEO가 대단히 인내심 강한 사람이 아니라면, 아마 "문제가 터�
 5. 확실성과 예측에 대해 비현실적인 기대를 품지 마라. 프로젝트 완수를 위한 공격적인 계획을 세우되, 불확실성과 **계획 오류(Planning Fallacy)**로 인해 초기 계획이 몇 가지 중요한 측면에서 불완전하거나 부정확할 수 있음을 미리 인지하라. 진행 과정에서 배우는 내용을 바탕으로 계획을 지속적으로 수정하고 업무에 요구되는 필수적인 **절충(Trade-offs)**을 감안하여 유효하면서도 가장 짧은 완공 경로를 찾기 위해 **파킨슨의 법칙(Parkinson's Law)**을 끊임없이 재적용하라.
 6. 진행 중인 방식이 효과가 있는지 **측정(Measure)**하라. 효과가 없다면 다른 접근법을 시도하라. 효과적인 경영 관리에 관한 대표적인 오해 중 하나는 관리가 제대로 되면 배움이 불필요해진다는 생각이다. 이러한 사고방식은 초기 계획이 100% 완벽해야 하며 글자 그대로 한 치의 오차 없이 실행되어야 한다고 가정한다. 진실은 정반대다. 효과적인 경영 관리란 '배움을 위한 계획'을 의미하며 이는 진행 과정에서의 끊임없는 조정을 요구한다. 소수의 **핵심 성과 지표(Key Performance Indicators)**를 통해 성과를 측정하라. 실행 중인 방식이 제대로 작동하지 않는 것 같다면 다른 접근법을 실험해 보라.
 
-이 원칙들을 충실히 따른다면 당신의 팀은 뛰어난 생산성을 발휘할 것이다. 원칙을 소홀히 한다면 유용한 결과물을 얻는 것 자체가 기적에 가까울 것이다.
+이 원칙들을 충실히 따른다면 팀은 뛰어난 생산성을 발휘할 것이다. 원칙을 소홀히 한다면 유용한 결과물을 얻는 것 자체가 기적에 가까울 것이다.
 
 이러한 스타일의 경영 관리는 대다수 사람이 '관리'라는 말을 들었을 때 떠올리는 상명하복 식(지휘 통제형) 경영 방식이 *아니다*. 텔레비전이나 대부분의 경영 서적에서 관리자는 다른 사람들에게 이래라저래라 지시하고 중요한 결정을 내리는 데 대부분의 시간을 보내는 고위 임원으로 묘사된다. 하지만 현실에서 그러한 행동은 부실한 경영 관리의 전형적인 징후다.
 
