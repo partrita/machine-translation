@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8159d81b.js";
+            window.path_to_searchindex_js = "searchindex-fd0633fc.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6186fd3f.js"></script>
@@ -176,7 +176,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="title-파이썬-개발자를-위한-rust"><a class="header" href="#title-파이썬-개발자를-위한-rust">title: “파이썬 개발자를 위한 Rust”</a></h2>
 <p>lang: ko</p>
@@ -261,13 +268,13 @@ edition = "2024"
 <ul>
 <li><strong>주요 개념</strong>: 애플리케이션의 <strong>진입점(Entry Point)</strong>, <code>println!</code> 매크로</li>
 </ul>
-<p>**<code>Cargo.toml</code>**는 Cargo 기반 프로젝트의 최소 설정 파일입니다. <code>package</code> 이름은 <code>hello_world</code>, 버전은 <code>0.1.0</code>, Rust 에디션은 <code>2024</code>으로 지정합니다. <code>[dependencies]</code>는 비어 있으며, 별도의 외부 크레이트가 필요하지 않은 가장 단순한 형태의 프로그램입니다.</p>
+<p>**<code>Cargo.toml</code>**은 Cargo 기반 프로젝트의 최소 설정 파일입니다. <code>package</code> 이름은 <code>hello_world</code>, 버전은 <code>0.1.0</code>, Rust 에디션은 <code>2024</code>로 지정합니다. <code>[dependencies]</code>는 비어 있으며, 별도의 외부 크레이트가 필요하지 않은 가장 단순한 형태의 프로그램입니다.</p>
 <p>**<code>src/main.rs</code>**는 Rust 프로그램의 <strong>진입점</strong>입니다. <code>main</code> 함수는 운영체제에 의해 프로그램 실행 시 가장 먼저 호출되는 필수 함수입니다. <code>println!</code> 매크로는 포맷팅된 텍스트를 표준 출력(콘솔)으로 출력합니다. <code>println!("Hello, Rust!")</code>는 “Hello, Rust!“와 개행 문자를, <code>println!()</code>는 개행 문자만 출력합니다.</p>
 <h4 id="chapter2rustcmainrs"><a class="header" href="#chapter2rustcmainrs"><code>chapter2/rustc/main.rs</code></a></h4>
 <ul>
 <li><strong>주요 개념</strong>: <code>cargo</code>를 거치지 않은 <strong>원시 컴파일</strong>, <code>rustc</code> 직접 사용</li>
 </ul>
-<p><code>rustc</code>는 Rust의 참조 컴파일러로, <code>cargo</code> 없이도 파일을 직접 컴파일할 수 있습니다. <code>Cargo.toml</code> 없이 <code>src/main.rs</code>만 있는 minimal 프로젝트 구조입니다.</p>
+<p><code>rustc</code>는 Rust의 참조 컴파일러로, <code>cargo</code> 없이도 파일을 직접 컴파일할 수 있습니다. <code>Cargo.toml</code> 없이 <code>src/main.rs</code>만 있는 최소 프로젝트 구조입니다.</p>
 <pre class="playground"><code class="language-rust">fn main() {
     println!("Hello, world!");
 }</code></pre>
@@ -589,7 +596,7 @@ edition = "2024"
 <ul>
 <li><strong>주요 개념</strong>: 표준 입력 기반 계산기, <code>match</code> 패턴 매칭, 불변 참조 관리</li>
 </ul>
-<p>키보드로 수식을 입력받아 실수형 연산을 수행하는 가장 기본적인 계산기입니다. <code>stdin().lines()</code>로 입력을 받아 라인 단위로 처리하며, 공백으로 분리된 토큰을 추출해 연산을 수행합니다. <code>match</code> 문으로 연산자에 따라 덧셈, 뺄셈, 곱셈, 나눗셈을 분기처리하고, 결과를 <code>print_output</code> 헬퍼 함수를 통해 형식화된 형태로 출력합니다.</p>
+<p>키보드로 수식을 입력받아 실수형 연산을 수행하는 가장 기본적인 계산기입니다. <code>stdin().lines()</code>로 입력을 받아 라인 단위로 처리하며, 공백으로 분리된 토큰을 추출해 연산을 수행합니다. <code>match</code> 문으로 연산자에 따라 덧셈, 뺄셈, 곱셈, 나눗셈을 분기 처리하고, 결과를 <code>print_output</code> 헬퍼 함수를 통해 형식화된 형태로 출력합니다.</p>
 <pre class="playground"><code class="language-rust">// 표준 입력을 처리하기 위한 stdin 함수를 std::io 모듈에서 가져옵니다.
 use std::io::stdin;
 
@@ -635,7 +642,7 @@ fn print_output(value: f64) {
     println!("  =&gt; {}", value);
 }</code></pre>
 <h4 id="chapter5calculator-5-3cargotoml"><a class="header" href="#chapter5calculator-5-3cargotoml"><code>chapter5/calculator-5-3/Cargo.toml</code></a></h4>
-<p><code>calculator-5-3</code>은 메모리를 저장하고 이전 결과를 Recall할 수 있는 메모리 기능이 있는 계산기입니다. <code>mem+</code> 및 <code>mem-</code> 명령을 통해 이전 계산 결과를 누적하거나 차감할 수 있으며, 가변 참조(<code>&amp;mut</code>)를 통해 메모리 상태를 안전하게 관리합니다.</p>
+<p><code>calculator-5-3</code>은 메모리를 저장하고 이전 결과를 다시 불러올 수 있는 메모리 기능이 있는 계산기입니다. <code>mem+</code> 및 <code>mem-</code> 명령을 통해 이전 계산 결과를 누적하거나 차감할 수 있으며, 가변 참조(<code>&amp;mut</code>)를 통해 메모리 상태를 안전하게 관리합니다.</p>
 <pre><code class="language-toml">[package]
 name = "calculator-5-3"
 version = "0.1.0"
@@ -749,7 +756,7 @@ edition = "2024"
 <ul>
 <li><strong>주요 개념</strong>: 해시맵 기반 메모리 계산기, <code>Entry</code> API, 가변 참조 관리</li>
 </ul>
-<p>여러 개의 메모리 슬롯을 관리하며, <code>HashMap</code>을 통해 메모리 이름(“A”, “B” 등)을 키로 사용합니다. <code>memA+</code>와 같은 명령어로 기존 메모리 값을 누적하거나, 새로운 메모리 슬롯에 값을 저장할 수 있습니다. <code>Entry::Occupied</code>와 <code>Entry::Vacant</code>을 통해 키의 존재 여부에 따라 동작을 분기하며, 가변 참조(<code>&amp;mut self</code>)를 통해 내부 <code>HashMap</code>의 무결성을 유지합니다.</p>
+<p>여러 개의 메모리 슬롯을 관리하며, <code>HashMap</code>을 통해 메모리 이름(“A”, “B” 등)을 키로 사용합니다. <code>memA+</code>와 같은 명령어로 기존 메모리 값을 누적하거나, 새로운 메모리 슬롯에 값을 저장할 수 있습니다. <code>Entry::Occupied</code>와 <code>Entry::Vacant</code>를 통해 키의 존재 여부에 따라 동작을 분기하며, 가변 참조(<code>&amp;mut self</code>)를 통해 내부 <code>HashMap</code>의 무결성을 유지합니다.</p>
 <pre class="playground"><code class="language-rust">// std 라이브러리에서 HashMap, Entry 진입점, 그리고 stdin 함수를 가져옵니다.
 use std::{
     collections::{HashMap, hash_map::Entry},
@@ -896,7 +903,7 @@ fn eval_expression(left: f64, operator: &amp;str, right: f64) -&gt; f64 {
     }
 }</code></pre>
 <h4 id="chapter5calculator-5-5cargotoml"><a class="header" href="#chapter5calculator-5-5cargotoml"><code>chapter5/calculator-5-5/Cargo.toml</code></a></h4>
-<p><code>calculator-5-5</code>는 토큰 기반 식 파서 계산기로, 열거형 <code>Token</code>을 정의해 산식의 구성 요소를 모델화합니다. 산식의 우선순위(덧셈/뺄셈 &gt; 곱셈/나눗셈 &gt; 단항)를 준수하며, 괄호 표현식까지 지원합니다. <code>Token::split</code> 메서드를 통해 입력된 문자열을 토큰화하고, <code>eval_expression</code> 등을 통해 전체 산식을 평가합니다.</p>
+<p><code>calculator-5-5</code>는 토큰 기반 수식 파서 계산기로, 열거형 <code>Token</code>을 정의해 수식의 구성 요소를 모델링합니다. 연산자 우선순위(덧셈/뺄셈 &gt; 곱셈/나눗셈 &gt; 단항)를 따르며, 괄호 표현식까지 지원합니다. <code>Token::split</code> 메서드를 통해 입력된 문자열을 토큰화하고, <code>eval_expression</code> 등을 통해 전체 수식을 평가합니다.</p>
 <pre><code class="language-toml">[package]
 name = "calculator-5-5"
 version = "0.1.0"
@@ -908,7 +915,7 @@ edition = "2024"
 <ul>
 <li><strong>주요 개념</strong>: 토큰 기반 식 파서 계산기, 우선순위 해석, 열거형 모델링</li>
 </ul>
-<p>입력된 문자열을 토큰으로 분해해 산식의 구조를 분석하고, 연산자 우선순위에 따라 계산을 수행하는 고급 계산기입니다. <code>Token</code> 열거형을 통해 숫자, 메모리 참조, 연산자, 괄호를 구분하며, <code>into_par_iter</code>를 이용한 파싱 흐름(primary → multiplicative → additive)을 통해 올바른 계산 순서를 보장합니다. <code>mem</code> 접두사를 사용한 메모리 명령어 지원으로 메모리 기능까지 겸비하고 있습니다.</p>
+<p>입력된 문자열을 토큰으로 분해해 수식의 구조를 분석하고, 연산자 우선순위에 따라 계산을 수행하는 고급 계산기입니다. <code>Token</code> 열거형을 통해 숫자, 메모리 참조, 연산자, 괄호를 구분하며, <code>into_par_iter</code>를 이용한 파싱 흐름(primary → multiplicative → additive)을 통해 올바른 계산 순서를 보장합니다. <code>mem</code> 접두사를 사용한 메모리 명령어까지 함께 지원합니다.</p>
 <pre class="playground"><code class="language-rust">// std 라이브러리에서 HashMap, Entry 진입점, 그리고 stdin 함수를 가져옵니다.
 use std::{
  collections::{HashMap, hash_map::Entry},
@@ -11512,7 +11519,6 @@ fn main() {
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

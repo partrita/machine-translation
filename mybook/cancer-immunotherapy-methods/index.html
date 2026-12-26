@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-fed87c76.js";
+            window.path_to_searchindex_js = "searchindex-71d48ec9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-9f464bfd.js"></script>
@@ -176,7 +176,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="title-암-면역치료-방법과-프로토콜"><a class="header" href="#title-암-면역치료-방법과-프로토콜">title: “암 면역치료 방법과 프로토콜”</a></h2>
 <p>subtitle: “Cancer Immunotherapy Methods and Protocols”
@@ -184,29 +191,29 @@ author: “Aikaterini Kafka”
 lang: ko</p>
 <h1 id="제1장-facs를-이용한-종양-미세환경에서-생존-면역-세포의-분리"><a class="header" href="#제1장-facs를-이용한-종양-미세환경에서-생존-면역-세포의-분리">제1장 FACS를 이용한 종양 미세환경에서 생존 면역 세포의 분리</a></h1>
 <p>Aikaterini Kafka, Christos Ermogenous, Luigi Ombrato, Aikaterini Kafka et al.</p>
-<p>3.. 기자사(Giemsa) 염색</p>
+<p>3.. 김자(Giemsa) 염색</p>
 <ol>
-<li>여과지 카드가 있는 TPX 챔버에 호중구 50,000개를 넣고 Cytospin 3 원심분리기로 접착 슬라이드 위에 800 rpm으로 3분간 원심분리하여 부착시킨다.</li>
-<li>슬라이드를 메탄올에서 5-7분간 고정한다.</li>
-<li>슬라이드를 화학 후드에 15분간 두어 자연 건조시킨다.</li>
-<li>기자사 염색액(1:20 희석)으로 45분간 염색한다.</li>
+<li>여과지 카드가 부착된 TPX 챔버에 호중구 50,000개를 넣고 Cytospin 3 원심분리기로 접착 슬라이드 위에 800 rpm에서 3분간 원심분리하여 부착시킨다.</li>
+<li>슬라이드를 메탄올에 5-7분간 고정한다.</li>
+<li>슬라이드를 화학 후드에서 15분간 자연 건조한다.</li>
+<li>김자 염색액(1:20 희석)으로 45분간 염색한다.</li>
 <li>탈이온수로 세척한다.</li>
 <li>자연 건조한 뒤 스캐너(예: NanoZoomer S 슬라이드 스캐너)로 슬라이드를 촬영한다.</li>
 </ol>
 <p>3.. 활성산소종(ROS) 생성 분석</p>
 <ol>
-<li>호중구를 회수하고 혈구계산판으로 세포 수를 센다.</li>
-<li>HBSS에 넣은 세포를 96웰 플레이트에 분주한다(발광 측정에는 백색 플레이트를 권장한다). 37 °C에서 30분간 안정시킨다.</li>
-<li>루미놀/HRP 혼합액 100 μl를 넣고 100 g으로 30초간 원심분리한다.</li>
-<li>PMA(100 nM)를 넣어 호중구를 자극한 직후부터 플레이트 리더로 30분 동안 일정한 간격을 두고 발광을 측정한다.</li>
+<li>호중구를 회수하여 혈구계산판으로 세포 수를 센다.</li>
+<li>HBSS에 현탁한 세포를 96웰 플레이트에 분주한다(발광 측정에는 백색 플레이트를 권장한다). 37 °C에서 30분간 안정화한다.</li>
+<li>루미놀/HRP 혼합액 100 μL를 넣고 100 g에서 30초간 원심분리한다.</li>
+<li>PMA(100 nM)를 첨가해 호중구를 자극한 직후부터 플레이트 리더로 30분 동안 일정 간격으로 발광을 측정한다.</li>
 </ol>
 <p>3.. 식세포 작용(Phagocytosis) 분석</p>
 <ol>
-<li>호중구 현탁액 100 μl(1 × 10-10 세포)를 96웰 플레이트나 FACS 튜브에 분주한다.</li>
-<li>라텍스 비드-토끼 IgG-FITC 복합체 용액을 최종 농도 1:250이 되도록 넣는다(4..9절 참고).</li>
-<li>시료를 37 °C에서 1.5시간 배양한다(식세포 활성은 면역세포 종류에 따라 다를 수 있으므로 배양 시간은 세포 유형마다 최적화가 필요하다).</li>
-<li>실온에서 300 g으로 5분간 원심분리한 뒤 FACS 완충액 400 μL에 재현탁한다. 추가로 세포표면 염색(예: Ly6G)이 필요하면 이 단계에서 항체를 넣고 15-30분간 배양한다(비드 결합에 영향을 주지 않도록 표면 마커를 넣을 때는 세포를 얼음 위에 둔다).</li>
-<li>생존/사멸 염색을 위해 DAPI를 넣고 곧바로 유세포 분석기(예: BD LSRFortessa™ Cell Analyzer)로 시료를 분석하여 FITC+ 생존 호중구, 즉 FITC 비드를 삼킨 세포를 게이팅한다.</li>
+<li>호중구 현탁액 100 μL(1 × 10-10 세포)를 96웰 플레이트 또는 FACS 튜브에 분주한다.</li>
+<li>라텍스 비드-토끼 IgG-FITC 복합체 용액을 최종 희석 배율이 1:250이 되도록 첨가한다(4..9절 참고).</li>
+<li>시료를 37 °C에서 1.5시간 배양한다(식세포 활성은 면역세포 종류에 따라 다를 수 있으므로 세포 유형별로 배양 시간을 최적화해야 한다).</li>
+<li>실온에서 300 g으로 5분간 원심분리한 뒤 FACS 완충액 400 μL에 재현탁한다. 추가로 세포표면 염색(예: Ly6G)이 필요하면 이 단계에서 항체를 넣고 15-30분간 배양한다(비드 결합에 영향을 주지 않도록 표면 마커 항체를 첨가할 때는 세포를 얼음 위에 둔다).</li>
+<li>생존/사멸 염색을 위해 DAPI를 첨가하고 즉시 유세포 분석기(예: BD LSRFortessa™ Cell Analyzer)로 시료를 분석하여 FITC+ 생존 호중구, 즉 FITC 비드를 포식한 세포를 게이팅한다.</li>
 </ol>
 <p>4 주의사항</p>
 <ol start="4">
@@ -214,47 +221,47 @@ lang: ko</p>
 <p>생체 내 마우스 모델을 이용한 폐 전이 정착</p>
 </li>
 <li>
-<p>꼬리정맥 주입 전에 4T 세포 현탁액을 반드시 여과해야 한다. 세포 덩어리가 혈관을 막아 마우스가 즉사할 수 있기 때문이다. 대부분의 상피세포 계열과 마찬가지로 4T 세포는 뭉치기 쉽다. 따라서 마우스에 주입하기 직전에 세포 현탁액을 한 번 더 여과할 것을 권장한다.</p>
+<p>꼬리정맥 주입 전에 4T 세포 현탁액을 반드시 여과해야 한다. 세포 덩어리가 혈관을 막아 마우스가 즉사할 수 있기 때문이다. 대부분의 상피세포주와 마찬가지로 4T 세포는 뭉치기 쉽다. 따라서 마우스에 주입하기 직전에 세포 현탁액을 한 번 더 여과하는 것이 좋다.</p>
 </li>
 <li>
-<p>이 프로토콜에서는 정맥 주입 7일째에 마우스를 안락사시키고 폐를 적출한다. 이 시점에서 폐에 미세전이(micrometastases)가 있는 것으로 본다. 다른 전이 단계를 연구하려면 다른 시점을 사용해야 한다. 전이 정착 단계의 종양 미세환경(TME)을 확인하려면 주입 3일째, 거시적 전이를 보려면 10일째에 폐를 적출하면 좋다. 정맥 주입 후 폐에서의 전이 정착과 성장 속도는 암세포 계열에 따라 달라지므로, 적출 시점은 조정이 필요할 수 있다.</p>
+<p>이 프로토콜에서는 정맥 주입 7일째에 마우스를 안락사시켜 폐를 적출한다. 이 시점에 폐에 미세전이(micrometastases)가 형성된 것으로 본다. 다른 전이 단계를 연구하려면 적출 시점을 달리해야 한다. 전이 정착 단계의 종양 미세환경(TME)을 확인하려면 주입 3일째, 거시적 전이를 보려면 10일째에 폐를 적출하면 적절하다. 정맥 주입 후 폐에서의 전이 정착과 성장 속도는 암세포주에 따라 달라지므로 적출 시점을 조정해야 할 수 있다.</p>
 </li>
 <li>
-<p>단일세포 현탁액을 얻기 위한 마우스 폐 조직 처리</p>
+<p>단일세포 현탁액 제작을 위한 마우스 폐 조직 처리</p>
 </li>
 <li>
-<p>소화 용액과 1X 적혈구 용혈 완충액은 사용할 때마다 새로 준비해야 한다.</p>
+<p>소화 용액과 1X 적혈구 용혈 완충액은 사용할 때마다 새로 제조해야 한다.</p>
 </li>
 <li>
-<p>1X 적혈구 용혈 완충액 처리 시간은 5분을 넘기지 않는다. 이 완충액에는 염화암모늄이 들어 있어 적혈구를 용해하지만 5분 이상 담아두면 림프구 같은 다른 세포의 생존율에도 영향을 줄 수 있다.</p>
+<p>1X 적혈구 용혈 완충액 처리 시간은 5분을 넘기지 않는다. 이 완충액의 염화암모늄이 적혈구를 용해하지만, 5분 이상 노출하면 림프구 등 다른 세포의 생존율에도 영향을 줄 수 있다.</p>
 </li>
 <li>
-<p>TME에서 호중구를 확인·분리하기 위한 염색 과정</p>
+<p>TME 내 호중구 확인 및 분리를 위한 염색</p>
 </li>
 <li>
-<p>Miltenyi Biotec의 REAfinity 항체를 사용한다면 FCRγ 차단 단계는 필요 없다. REAfinity 항체와 non-REAfinity 항체를 같은 조합으로 섞어 쓸 때만 차단 용액으로 이 단계를 진행할 것을 권장한다.</p>
+<p>Miltenyi Biotec의 REAfinity 항체를 사용할 때는 FcRγ 차단 단계가 필요 없다. REAfinity 항체와 비(non)-REAfinity 항체를 함께 사용할 때만 차단 용액으로 이 단계를 수행하는 것이 좋다.</p>
 </li>
 <li>
-<p>호중구는 매우 물러 정렬 과정에서 손상되기 쉽다. 높은 압력으로 회수 튜브에 들어가면서 세포가 죽거나 손실되기 때문이다. 따라서 세포가 회수 튜브에 들어가는 압력과 속도를 낮추려면 FACS에 100-μm 노즐을 쓰는 것이 좋다.</p>
+<p>호중구는 매우 연약하여 분류 과정에서 손상되기 쉽다. 높은 압력으로 회수 튜브에 들어가면서 세포가 죽거나 손실되기 때문이다. 따라서 세포가 회수 튜브로 들어가는 압력과 속도를 낮추려면 FACS에 100-μm 노즐을 사용하는 것이 좋다.</p>
 </li>
 <li>
-<p>분리된 호중구의 (ex vivo) 후속 응용</p>
+<p>분리된 호중구의 체외(ex vivo) 후속 응용</p>
 </li>
 <li>
-<p>호중구는 in vitro에서 수명이 짧아 24시간을 넘기지 못하는 것으로 알려져 있다. 가능하면 모든 기능성 ex vivo 분석은 처음 24시간 안에 끝내는 것이 좋다.</p>
+<p>호중구는 체외(in vitro) 수명이 짧아 24시간을 넘기지 못하는 것으로 알려져 있다. 가능한 한 모든 기능성 체외(ex vivo) 분석은 처음 24시간 안에 마치는 것이 좋다.</p>
 </li>
 <li>
-<p>유세포 분석과 하룻밤 배양이 필요한 호중구 특성 분석이나 기능 분석에서는, 24시간이 지나면 일부 세포에서 항체 염색이 사라질 수 있으므로 같은 항체로 다시 염색해야 한다.</p>
+<p>유세포 분석과 하룻밤 배양이 필요한 호중구 특성 분석이나 기능 분석에서는, 24시간이 지나면 일부 세포에서 항체 염색이 사라질 수 있으므로 동일한 항체로 재염색해야 한다.</p>
 </li>
 <li>
-<p>식세포 작용 분석에서는 라텍스 비드-토끼 IgG-FITC 복합체 용액의 최종 희석 배율로 1:100에서 1:500 범위가 권장된다. 다만 어떤 면역세포에 비드를 넣느냐에 따라 최적화가 필요할 수 있다.</p>
+<p>식세포 작용 분석에서는 라텍스 비드-토끼 IgG-FITC 복합체 용액을 최종 희석 배율 1:100~1:500 범위로 사용하는 것이 권장된다. 다만 사용하는 면역세포 유형에 따라 최적화가 필요할 수 있다.</p>
 </li>
 </ol>
 <h2 id="제2장"><a class="header" href="#제2장">제2장</a></h2>
-<p><strong>유세포 분석법에 의한 암세포 면역원성 및 항원특이적 T세포 세포독성 평가</strong></p>
+<p><strong>유세포 분석법을 이용한 암세포 면역원성 및 항원특이적 T세포 세포독성 평가</strong></p>
 <p>Martina Musella, Nicoletta Manduca, Ester Maccafeo, Eliana Ruggiero, Antonella Sistigu</p>
 <h2 id="초록"><a class="header" href="#초록">초록</a></h2>
-<p>종양면역학의 기본 원리 가운데 하나는 암세포를 종양 침윤 세포독성 CD T 림프구가 제거할 수 있다는 것이다. 지난 20년간 널리 입증되었고 최근에는 치료에도 활용되었다. 그러나 기존 치료나 표적(면역)치료에 처음엔 인상적인 반응을 보였던 종양조차 내성을 획득해 재발, 공격성 증가, 전이로 이어지는 경우가 많다는 증거가 쌓이고 있다. 실제로 종양은 악성 세포와 비악성 세포, 곧 종양 미세환경을 이루는 세포들이 공간과 시간 속에서 끊임없이 상호작용하며 진화하는 복잡한 생태계다. 환자 고유의 유전적 요인과 더불어 이런 환경적 상호작용은 항종양 면역 반응을 약화시켜 암의 면역 회피와 선천적·후천적(면역)치료 내성으로 이어진다. 이 맥락에서 암줄기세포(CSC)가 치료 실패의 뿌리로 여겨진다. 유세포 분석(flow cytometry)은 암생물학에서 폭넓게 쓰이는 강력한 기술이다. 단일세포 수준에서 세포 집단이나 기능을 빠르게, 정량적으로, 다중 변수로 분석할 수 있어 여러 독특한 장점을 지닌다. 이 장에서는 오발부민(OVA)을 발현하는 MCA 육종세포와 그 CSC 상대 세포에 노출된 OVA 특이적 CD OT-1 T세포의 증식 능력과 종살 능력을 분석함으로써 암세포 면역원성을 평가하는 2색 유세포 분석 프로토콜을 다룬다.</p>
+<p>종양면역학의 기본 원리 중 하나는 종양 침윤 세포독성 CD T 림프구가 암세포를 제거할 수 있다는 것이다. 이 원리는 지난 20년간 널리 입증되었으며 최근에는 실제 치료에도 활용되고 있다. 그러나 기존 치료나 표적(면역)치료에 처음에는 뛰어난 반응을 보였던 종양조차 내성을 획득하여 재발, 공격성 증가, 전이로 이어지는 경우가 많다는 증거가 쌓이고 있다. 실제로 종양은 악성 세포와 비악성 세포, 즉 종양 미세환경을 이루는 세포들이 시공간 속에서 끊임없이 상호작용하며 진화하는 복잡한 생태계다. 환자 고유의 유전적 요인과 더불어 이러한 환경적 상호작용은 항종양 면역 반응을 약화시켜 암의 면역 회피와 선천적·후천적(면역)치료 내성으로 이어진다. 이런 맥락에서 암줄기세포(CSC)가 치료 실패의 근본 원인으로 지목된다. 유세포 분석(flow cytometry)은 암생물학에서 널리 쓰이는 강력한 기술이다. 단일세포 수준에서 세포 집단과 기능을 신속하고 정량적으로, 다중 변수로 분석할 수 있어 고유한 장점을 지닌다. 이 장에서는 오발부민(OVA)을 발현하는 MCA 육종세포와 그 CSC 세포에 노출된 OVA 특이적 CD OT-1 T세포의 증식 능력과 세포살상 능력을 분석함으로써 암세포 면역원성을 평가하는 2색 유세포 분석 프로토콜을 다룬다.</p>
 <p><strong>핵심어</strong> 종양 미세환경, T세포, 암 면역원성, 면역 회피, 유세포 분석</p>
 <p><strong>약어</strong></p>
 <div class="table-wrapper">
@@ -275,11 +282,11 @@ lang: ko</p>
 </div>
 <p>EDTA ethylenediaminetetraacetic acid / FACS fluorescence-activated cell sorting / FBS fetal bovine serum / FSC-A forward scatter area / GM-CSF granulocyte-macrophage colony-stimulating factor / IL interleukin / MCA205-OVA ovalbumin-expressing MCA / MHC-I major histocompatibility complex I / MHC-II major histocompatibility complex class II / OVA ovalbumin / PB Pacific Blue / PBS phosphate-buffered saline / PI propidium iodide / RBC red blood cell / RPMI Roswell Park Memorial Institute / RT room temperature / SSC-A side scatter area / SSC-W side scatter width / TCR T cell receptor / TGFβ transforming growth factor beta / TME tumor microenvironment / TNFα tumor necrosis factor alpha</p>
 <h2 id="서론"><a class="header" href="#서론">서론</a></h2>
-<p>종양 미세환경(tumor microenvironment, TME)이 암의 발생, 진행, 치료 반응에 미치는 생물학적 함의는 최근 몇 년간 커다란 관심을 받아왔다. 면역세포는 TME의 중심 구성 요소이며 종양-숙주 공동진화에 결정적인 영향을 끼친다. 암세포는 “암 면역 주기(cancer immunity cycle)“로 불리는 과정에서 면역 감시와 끊임없이 맞서야 하는데, 이 주기를 이끄는 주역은 수지상세포(DC)와 세포독성 CD T 림프구다(이들만 있는 것은 아니다). 이 단계적 과정을 가장 단순하게 그리면 다음과 같다. DC가 말초 조직에서 종양연관항원과 종양특이항원(신생항원이라고도 한다)을 포획·처리하여 주요조직적합성복합체 클래스 I(MHC-I) 분자에 실으면 말초에서 일차 면역반응이 출발한다. 성숙한 DC는 이렇게 해서 림프기관으로 이동하고 CD80/CD 분자의 상향조절과 염증성 사이토카인(예: 인터루킨[IL]-1β, IL-12, 종양괴사인자 알파[TNFα]) 분비 같은 공자극 신호까지 곁들여 종양특이적 나일리브 CD T세포를 교차 프라이밍하고 활성화한다. 일단 활성화된 effector CD T 림프구는 T세포수용체(TCR) 레퍼토리를 통해 클론 확장을 거치고, 종양 간질로 이동·침윤하여 세포독성 활성을 발휘하며, 마지막으로 세포사멸과 연련된 수축기에 들어가면서 장기 생존하는 종양 항원특이적 기억세포 풀은 남겨둔다.</p>
-<p>암 면역요법의 목표는 이 자가유지적 주기를 (재)건립하고 강화하는 동시에, 종양의 발생과 증식을 부추기는 “타락한” 면역 요소들을 차단하는 것이다. 그러나 임상 데이터에 따르면 암 환자에게서는 “암 면역 주기“가 원활히 돌아가지 않아 일차적 또는 후천적(면역)치료 내성이 생긴다. 암세포는 (후성)유전적 조절 이상 패턴을 점차 획득하고 TME 구성 요소들과 역동적으로 얽히면서 자신들이 받는 진화적 압력에 맞서 증식과 생존의 영양적·영양학적·면역학적 장벽을 넘어선다. 항암 면역이 성공하려면 무엇보다 T세포가 종양 조직으로 효과적으로 들어가 그 자리에서 강력하고 지속적인 면역반응을 일으켜야 한다는 사실은 이미 잘 알려져 있다. 이와 관련해 면역 상황(immune contexture)에 따라 종양은 크게 세 가지 면역 프로파일로 나뉜다. (1) “염증성(inflamed)” 또는 “뜨거운(hot)” 종양 - 악성세포 집락에 T세포 침윤이 많아 면역요법에 반응하기 쉽다. (2) “면역배제형(immune-excluded)” 종양 - 면역세포를 종양 가장자리에 머물게 하여 대개 예후가 나쁘고 면역요법 내성과 연관된다. (3) 이른바 “면역사막형(immune-desert)” 또는 “차가운(cold)” 종양 - T세포 침윤이 드물고 여러 임상 상황에서 면역요법 감수성이 낮다.</p>
-<p>종양은 미세환경 변화에 맞서 진화할 뿐 아니라, 세포 자체의 술책으로 면역 공격을 피하는 데 그치지 않고 TME의 면역 구성 요소를 재편해 면역반응을 능동적으로 억제하며 이것이 다시 CSC의 (재)생성과 확장을 부추긴다. 이와 관련해 우리는 최근, 면역원성 화학요법에서 유발되는 I형 인터페론 신호가 암세포의 줄기성(stemness), 후천적 내성, 면역회피를 촉진하는, 그동안 알려지지 않았던 후성유전적 종양 진화 기전을 규명했다.</p>
-<p>유세포 분석은 TME 연구의 필수 도구다. 여러 물리적·형광 파라미터를 동시에 분석함으로써 이질적인, 나아가 서로 다른 종류의 세포가 섞인 현탁액에서도 단일세포 해상도로 다양한 세포 집단과 기능을 빠르게 확인하고 정량할 수 있다. 다른 단일세포 분석 기술과 비교할 때 유세포 분석은 필요 검체량이 상대적으로 적고 검체 준비와 장비 세팅 절차도 짧고 단순해서 실험실과 임상 양쪽에서 폭넓게 쓰인다. 또한 형광활성세포분류(FACS) 기능을 갖추면 특정 세포 아집단을 분리해 후속 in vitro·in vivo 분석으로 더 특성화할 수 있다.</p>
-<p>여기서는 CD H-2Kb/오발부민(OVA) 특이적 OT-1 T세포를 OVA 발현 MCA 육종세포(MCA205-OVA)와 그 CSC 상대 세포(CSC-OVA)에 노출시켜 증식률과 종살 능력을 분석함으로써, 암세포 면역원성과 항원별 T세포 세포독성을 평가하는 상세한 유세포 분석 프로토콜을 소개한다.</p>
+<p>종양 미세환경(tumor microenvironment, TME)이 암의 발생, 진행, 치료 반응에 미치는 생물학적 의미는 최근 몇 년간 큰 관심을 받아왔다. 면역세포는 TME의 핵심 구성 요소로서 종양과 숙주의 공동진화에 결정적인 영향을 미친다. 암세포는 “암 면역 주기(cancer immunity cycle)“라 불리는 과정에서 면역 감시와 끊임없이 맞서야 하며, 이 주기를 이끄는 주역은 수지상세포(DC)와 세포독성 CD T 림프구다(물론 이 두 세포만 관여하는 것은 아니다). 이 단계적 과정을 간략히 살펴보면 다음과 같다. DC가 말초 조직에서 종양연관항원과 종양특이항원(신생항원이라고도 한다)을 포획·처리하여 주요조직적합성복합체 클래스 I(MHC-I) 분자에 제시하면 일차 면역반응이 시작된다. 성숙한 DC는 림프기관으로 이동해 CD80/CD 분자의 상향조절과 염증성 사이토카인(예: 인터루킨[IL]-1β, IL-12, 종양괴사인자 알파[TNFα]) 분비 같은 공자극 신호와 함께 종양특이적 미감작(naive) CD T세포를 교차 프라이밍하여 활성화한다. 활성화된 효과(effector) CD T 림프구는 T세포수용체(TCR) 레퍼토리를 통해 클론 확장을 거친 뒤 종양 간질로 이동·침윤하여 세포독성 활성을 발휘하고, 마지막으로 세포사멸을 동반한 수축기에 들어가 장기 생존하는 종양 항원특이적 기억세포 풀을 남긴다.</p>
+<p>암 면역요법의 목표는 이 자가유지적 주기를 (재)건립하고 강화하는 동시에, 종양의 발생과 증식을 촉진하는 “변질된” 면역 요소를 차단하는 것이다. 그러나 임상 데이터를 보면 암 환자에게서는 “암 면역 주기“가 원활히 작동하지 않아 일차적 또는 후천적(면역)치료 내성이 발생한다. 암세포는 (후성)유전적 조절 이상 패턴을 점차 획득하고 TME 구성 요소들과 역동적으로 얽히면서 진화적 압력에 맞서 증식과 생존을 가로막는 영양적·면역학적 장벽을 넘어선다. 성공적인 항암 면역을 위해서는 무엇보다 T세포가 종양 조직으로 효과적으로 침투해 그 자리에서 강력하고 지속적인 면역반응을 일으켜야 한다는 사실은 이미 잘 알려져 있다. 이와 관련해 면역 맥락(immune contexture)에 따라 종양은 크게 세 가지 면역 프로파일로 분류된다. (1) “염증성(inflamed)” 또는 “뜨거운(hot)” 종양은 악성세포 집락 내에 T세포가 많이 침윤해 있어 면역요법에 반응하기 쉽다. (2) “면역배제형(immune-excluded)” 종양은 면역세포를 종양 가장자리에 머물게 하여 대개 예후가 나쁘고 면역요법 내성과 관련된다. (3) “면역사막형(immune-desert)” 또는 “차가운(cold)” 종양은 T세포 침윤이 드물고 여러 임상 상황에서 면역요법 감수성이 낮다.</p>
+<p>종양은 미세환경 변화에 적응해 진화할 뿐 아니라, 세포 자체의 기전으로 면역 공격을 회피하고 나아가 TME의 면역 구성 요소를 재편해 면역반응을 능동적으로 억제하며, 이는 다시 CSC의 (재)생성과 확장을 부추긴다. 이와 관련해 본 연구진은 최근 면역원성 화학요법에서 유도되는 I형 인터페론 신호가 암세포의 줄기성(stemness), 후천적 내성, 면역회피를 촉진하는 새로운 후성유전적 종양 진화 기전을 규명했다.</p>
+<p>유세포 분석은 TME 연구에 필수적인 도구다. 여러 물리적·형광 파라미터를 동시에 분석함으로써 이질적이거나 서로 다른 종류의 세포가 섞인 현탁액에서도 단일세포 해상도로 다양한 세포 집단과 기능을 빠르게 확인하고 정량할 수 있다. 다른 단일세포 분석 기술에 비해 필요 검체량이 상대적으로 적고 검체 준비와 장비 설정도 간단하여 실험실과 임상 모두에서 폭넓게 쓰인다. 또한 형광활성세포분류(FACS) 기능을 활용하면 특정 세포 아집단을 분리해 후속 체외(in vitro) 및 생체 내(in vivo) 분석으로 더 정밀하게 특성화할 수 있다.</p>
+<p>여기서는 CD H-2Kb/오발부민(OVA) 특이적 OT-1 T세포를 OVA 발현 MCA 육종세포(MCA205-OVA)와 그 CSC 세포(CSC-OVA)에 노출시켜 증식률과 세포살상 능력을 분석함으로써, 암세포 면역원성과 항원특이적 T세포 세포독성을 평가하는 상세한 유세포 분석 프로토콜을 소개한다.</p>
 <h2 id="재료"><a class="header" href="#재료">재료</a></h2>
 <h2 id="재료-1"><a class="header" href="#재료-1">재료</a></h2>
 <h3 id="2-일회용품"><a class="header" href="#2-일회용품">2. 일회용품</a></h3>
@@ -446,36 +453,36 @@ lang: ko</p>
 <li>Neon™ Transfection System 100 μL Kit(Thermo Fisher, catalog # MPK10096).</li>
 <li>Neon™ Transfection System 피펫(Thermo Fisher, catalog</li>
 </ol>
-<p>악성 종양 치료, 특히 고형 종양 의 치료 효능 개선을 위해 chimeric antigen receptor(CAR)가 도입되어 NK세포의 항종양 활성을 강화했다. CAR은 세포막에 발현되는 인공 단백질로 특정 항원을 인식하고 이를 갖춘 면역 세포 내 후속 항종양 신호 경로를 촉발한다. CAR은 처음 T세포에 구현되었으나 CAR-engineered NK cells 연구는 고형 종양 치료 시나리오에서 널리 수행되고 있다. Xiao 등(2019)이 보고한 바에 따르면 NKG2D CAR-NK 세포로 치료받은 세 환자가 만족스러운 안전성 프로파일을 달성해 CAR-NK 요법으로 전이성 대장직장암 치료에서 유의한 항종양 효과를 입증했다. 임상 현장에서 원발(primary) NK세포의 대규모 제조와 안정적 유전 변형은 여전히 CAR-NK 세포 요법의 핵심 장애물이다. 현재 대부분의 연구에서 CAR-NK 세포는 viral vector transduction 또는 nonviral mRNA electroporation 중 하나로 준비된다. 그러나 두 방법 모두 한계가 있다. 한편 비바이러스 mRNA electroporation 방법은 CAR의 장기적·안정적 발현을 보장할 수 없다. 따라서 임상 사용에서 지속적인 치료 효과를 위해 다중 주사가 보통 필요하며 이것이 mRNA CAR-NK 적용을 가로막는다. 다른 한편 viral vector transduction은 CAR-T 세포 제조에서 폭넓게 검증되었지만 유전 변형 측면에서 NK세포는 T세포만큼 악명 높다. 바이러스 관련 수용체의 제한된 표면 발현과 내재적 항바이러스 기능 때문에 NK세포는 대부분 viral vectors로 transduce하기 어렵고 이것이 CAR-NK 생산 효율을 크게 제약한다. 게다가 viral vector 준비도 시간·노동 소모가 크고 lot-to-lot 안정성 확보가 어려우며 good manufacturing practice(GMP) 준수 복잡성으로 대량 생산 시 막대한 비용이 든다</p>
-<p>따라서 CAR-NK 제조-특히 임상 치료에는-비바이러스 안정 transfection system이 필요하다. piggyBac(PB) transposon system은 비바이러스 유전 변형 방법으로 CAR-T 기반 면역요법에서 잘 확립되어 있다. 일반적으로 이 시스템은 두 요소로 이루어진다: terminal inverted repeats(TIRs) flanking된 CAR constructs를 포함하는 DNA 벡터, 벡터와 숙주 염색체 사이 gene transfer 매개하는 transposase. NK세포 변형 관점에서 PB transposon system은 viral vector transduction 대비 낮은 면역원성, 향상된 안전성 프로파일, 감소된 생산 비용으로 안정적으로 CAR을 발현하는 NK세포 생성 가능성이 있다. Tc Buster transposon system을 사용한 CAR 변형 원발 NK세포가 최근 bioRxiv에 보고되었으며, PB transposon system 매개 CAR engineering은 NK-92 cell line에서만 연구되어</p>
-<p>large-scale primary CAR-NK cell preparation barely optimized되었다. 본 장에서는 비바이러스 PB transposon system과 인공 항원제시세포(artificial antigen-presenting cells, aAPCs)를 사용해 인체 말초혈액 primary NK세포로부터 대규모 NKG2D CAR-NK 세포 생성·확장 프로토콜을 제시한다(Fig. 1 참조). 이론적으로 이 방법은 PB transposon plasmid와 aAPCs를 그에 맞게 설계하면 다른 어떤 antigen-specific CAR constructs 지닌 NK세포 생성·확장에도 적용 가능하다.</p>
+<p>악성 종양, 특히 고형암의 치료 효능을 높이기 위해 키메라 항원 수용체(chimeric antigen receptor, CAR)를 도입하여 NK세포의 항종양 활성을 강화해 왔다. CAR은 세포막에 발현되는 인공 단백질로 특정 항원을 인식하고 면역 세포 내 항종양 신호 경로를 활성화한다. CAR은 처음에 T세포에 적용되었지만, 최근에는 고형암 치료 분야에서 CAR-NK 세포 연구가 활발히 이루어지고 있다. Xiao 등(2019)의 보고에 따르면 NKG2D CAR-NK 세포로 치료받은 환자 3명은 만족스러운 안전성 프로파일을 보였으며, 전이성 대장직장암 치료에서도 유의한 항종양 효과가 입증되었다. 임상 현장에서 일차(primary) NK세포의 대규모 생산과 안정적인 유전적 변형은 여전히 CAR-NK 세포 치료의 핵심 장벽이다. 현재 대부분의 연구에서는 바이러스 벡터 형질도입(viral vector transduction)이나 비바이러스 mRNA 전기천공법(electroporation)으로 CAR-NK 세포를 제작하지만 두 방법 모두 한계가 있다. 비바이러스 mRNA 전기천공법은 CAR의 장기적이고 안정적인 발현을 보장하지 못한다. 따라서 임상에서 지속적인 치료 효과를 얻으려면 보통 여러 차례 반복 투여해야 하며, 이는 mRNA CAR-NK 세포의 적용을 제약한다. 한편 바이러스 벡터 형질도입은 CAR-T 세포 제조에서 폭넓게 검증되었으나, NK세포는 유전적 변형이 매우 까다로운 세포로 알려져 있다. 바이러스 관련 수용체의 표면 발현이 제한적이고 내재적 항바이러스 기능이 강하기 때문에 대부분의 NK세포는 바이러스 벡터로 형질도입하기 어려우며, 이로 인해 CAR-NK 생산 효율이 크게 떨어진다. 게다가 바이러스 벡터는 준비에 많은 시간과 노동이 들고 로트(lot) 간 일관성을 확보하기 어려우며, 우수의약품제조및품질관리기준(GMP)을 준수하기 복잡해 대량 생산 시 막대한 비용이 발생한다.</p>
+<p>따라서 CAR-NK 세포 제조, 특히 임상 치료용 제조에는 비바이러스 기반의 안정적인 형질주입 시스템이 필요하다. piggyBac(PB) 트랜스포존(transposon) 시스템은 CAR-T 기반 면역요법에서 잘 확립된 비바이러스 유전 변형 방법이다. 일반적으로 이 시스템은 말단 역위 반복 서열(terminal inverted repeats, TIR)로 둘러싸인 CAR 구조체를 포함하는 DNA 벡터와, 벡터와 숙주 염색체 사이의 유전자 전달을 매개하는 트랜스포사제(transposase)의 두 요소로 구성된다. NK세포 변형 측면에서 PB 트랜스포존 시스템은 바이러스 벡터 형질도입에 비해 면역원성이 낮고 안전성이 뛰어나며 생산 비용을 줄이면서도 CAR을 안정적으로 발현하는 NK세포를 생성할 수 있다. 최근 bioRxiv에는 Tc Buster 트랜스포존 시스템을 이용한 CAR 변형 일차 NK세포가 보고되었으나, PB 트랜스포존 시스템 기반 CAR 공학은 주로 NK-92 세포주에서만 연구되었고 대규모 일차 CAR-NK 세포 제작 공정은 거의 최적화되지 않았다.</p>
+<p>이 장에서는 비바이러스 PB 트랜스포존 시스템과 인공 항원제시세포(artificial antigen-presenting cells, aAPCs)를 이용해 인체 말초혈액 일차 NK세포로부터 대규모 NKG2D CAR-NK 세포를 생성하고 확장하는 프로토콜을 제시한다(Fig. 1 참조). 이론적으로 이 방법은 PB 트랜스포존 플라스미드와 aAPC를 목적에 맞게 설계하기만 하면 다른 어떤 항원특이적 CAR 구조체를 지닌 NK세포의 생성과 확장에도 적용할 수 있다.</p>
 <h2 id="재료-2"><a class="header" href="#재료-2">재료</a></h2>
 <h3 id="2-세포-배양"><a class="header" href="#2-세포-배양">2. 세포 배양</a></h3>
 <ol>
 <li>
-<p>건강한 기증자 leukocyte reduction system cones는 싱가포르 Health Sciences Authority에서 이용 가능하다.</p>
+<p>건강한 기증자의 백혈구 제거 시스템 콘(leukocyte reduction system cones)은 싱가포르 보건과학청(Health Sciences Authority)에서 구할 수 있다.</p>
 </li>
 <li>
-<p>Membrane-bound IL-15, IL-21, 41BBL을 가진 K aAPCs는 증식 정지 위해 100 Gy gamma-irradiated된다.</p>
+<p>막결합형 IL-15, IL-21, 41BBL을 발현하는 K aAPC는 증식을 정지시키기 위해 100 Gy 감마선 조사를 시행한다.</p>
 </li>
 <li>
-<p>NK cell culture: AIM-V(Invitrogen, Carlsbad, CA) + AB serum 5%(Valley Biomedical, Winchester, VA), IL-2 50 IU/mL(PeproTech, Rocky Hill, NJ), DNase 2. μg/mL, filter cap 있는 T Nunc EasYFlask 75 cm.</p>
+<p>NK세포 배양 배지: AIM-V(Invitrogen, Carlsbad, CA) + AB 혈청 5%(Valley Biomedical, Winchester, VA), IL-2 50 IU/mL(PeproTech, Rocky Hill, NJ), DNase 2. μg/mL, 필터 캡이 있는 T Nunc EasYFlask 75 cm.</p>
 </li>
 <li>
-<p>K aAPC culture: FBS 10% 보강 IMDM, filter cap 있는 Nunc EasYFlask 175 cm.</p>
+<p>K aAPC 배양 배지: FBS 10%를 첨가한 IMDM, 필터 캡이 있는 Nunc EasYFlask 175 cm.</p>
 </li>
 <li>
-<p>NK cell culture: AIM-V(Invitrogen, Ca</p>
+<p>NK세포 배양 배지: AIM-V(Invitrogen, Ca</p>
 </li>
 </ol>
 <h3 id="2-세포-분리"><a class="header" href="#2-세포-분리">2. 세포 분리</a></h3>
-<p>Ficoll-Paque™ Plus / 1× PBS / FBS / AB serum / Freezing media(AB serum + DMSO 10%) / NK cell isolation kit(Miltenyi Biotec, Bergisch Gladbach, Germany)</p>
+<p>Ficoll-Paque™ Plus / 1× PBS / FBS / AB 혈청 / 동결 배지(AB 혈청 + DMSO 10%) / NK세포 분리 키트(Miltenyi Biotec, Bergisch Gladbach, Germany)</p>
 <h2 id="2-세포-분리-1"><a class="header" href="#2-세포-분리-1">2. 세포 분리</a></h2>
 <h3 id="2-전기천공법"><a class="header" href="#2-전기천공법">2. 전기천공법</a></h3>
-<p>4D-Nucleofector™ system(Lonza, Basel, Switzerland) / Nucleocuvette™ Vessel(Lonza) / P Primary Cell Nucleofector™ Solution(Lonza) / Opti-MEM</p>
+<p>4D-Nucleofector™ 시스템(Lonza, Basel, Switzerland) / Nucleocuvette™ Vessel(Lonza) / P Primary Cell Nucleofector™ 용액(Lonza) / Opti-MEM</p>
 <h2 id="2-전기천공법-1"><a class="header" href="#2-전기천공법-1">2. 전기천공법</a></h2>
 <h3 id="2-표현형-분석"><a class="header" href="#2-표현형-분석">2. 표현형 분석</a></h3>
-<p>BD Accuri™ C Flow Cytometer(BD Biosciences, Franklin Lakes, NJ) / Table 1에 요약된 필수 antibodies 전부.</p>
+<p>BD Accuri™ C 유세포 분석기(BD Biosciences, Franklin Lakes, NJ) / Table 1에 요약된 모든 필수 항체.</p>
 <p>282 ZhichengDuetal.
 NKG2DCAR- Activated and Enriched NKG2D Allogenic PBMCs IsolatedNKcells transfectedNKcells expanded NKcells CAR-NKcells NKG2DCAR Plasmid +IL-2 +IL-2 NKcells Activated/expanded with K aAPCs Electroporation with piggyBac transposon system Co-culture withK isolation Other peripheral blood mononuclear NKG2DCAR NKcells cells Fig. 1 Schematic diagram for NKG2D CAR-NK cell generation</p>
 <p>Fig. 1 NKG2D CAR-NK 세포 생성 개념도</p>
@@ -483,70 +490,70 @@ NKG2DCAR- Activated and Enriched NKG2D Allogenic PBMCs IsolatedNKcells transfect
 THE™ NWSHPQFEK tag FITC Genescript 5A9F / CD PE Mitenyi Biotec BW264/56 / CD APC Mitenyi Biotec AF12-7H / CD APC Mitenyi Biotec REA / CD158a/h(KIR2DL1/DS1) APC Mitenyi Biotec REA / CD158b(KIR2DL2/DL3) PE Mitenyi Biotec REA / CD158i(KIR2DS4) APC Mitenyi Biotec REA / CD158e1/e2(KIR3DL1/S1) APC Mitenyi Biotec REA / CD158f(KIR2DL5) PE Mitenyi Biotec REA / CD158e/k(KIR3DL1/DL2) APC Mitenyi Biotec REA / NKG2A(CD159a) APC Mitenyi Biotec REA / CD APC Mitenyi Biotec REA / REA Control Antibody(S), human IgG, PE Mitenyi Biotec REA / REA Control Antibody(S), human IgG, APC Mitenyi Biotec REA / Isotype Control Antibody, mouse IgG2a, PE Mitenyi Biotec S. / Isotype Control Antibody, mouse IgG, APC Mitenyi Biotec IS11-12E.. / CD PE BD biosciences HP-3D / P44-8 NKP44(CD336) PE BD biosciences / NKP46(CD335) APC BD biosciences 9E2/NKp / FasL(CD178) APC BD biosciences NOK-1 / Mouse IgG κ isotype control APC BD biosciences MOPC</p>
 <p>Non-viralCAR-NKCellsGenerationProtocol 283</p>
 <h3 id="2-기능-분석"><a class="header" href="#2-기능-분석">2. 기능 분석</a></h3>
-<p>Victor plate reader(PerkinElmer, Waltham, MA) / DELFIA EuTDA Cytotoxicity Reagents kit(PerkinElmer) / APC-conjugated CD107a antibody(BD Biosciences) / GolgiStop™ containing monensin(BD Biosciences) / U-bottom 96-well plate / anti-CD PE antibody staining(Miltenyi Biotec)(Note 1 참조)</p>
+<p>Victor 플레이트 리더(PerkinElmer, Waltham, MA) / DELFIA EuTDA Cytotoxicity Reagents 키트(PerkinElmer) / APC 접합 CD107a 항체(BD Biosciences) / 모넨신 함유 GolgiStop™(BD Biosciences) / U-bottom 96웰 플레이트 / 항-CD PE 항체(Miltenyi Biotec)(Note 1 참조)</p>
 <p>방법</p>
 <p>방법
-3. 말초혈액 단핵세포와 primary natural killing 세포 분리</p>
+3. 말초혈액 단핵세포 및 일차 자연살해(NK) 세포 분리</p>
 <ol>
 <li>
-<p>Ficoll-Paque™ Plus density gradient centrifugation으로 건강한 기증자 leukocyte reduction system cones에서 fresh human PBMCs isolate한다.</p>
+<p>Ficoll-Paque™ Plus 밀도구배 원심분리를 이용해 건강한 기증자의 백혈구 제거 시스템 콘에서 신선한 인체 말초혈액 단핵세포(PBMC)를 분리한다.</p>
 </li>
 <li>
-<p>Isolated PBMCs로 directly next step proceed하거나 freezing media(AB serum + DMSO 10%)로 liquid nitrogen freeze down한다(Note 2 참조). Manufacturer’s instructions(Miltenyi Biotec)에 따라 NK cell isolation에 PBMCs 3~4 × 10개 apply한다. NK cells는 magnetic beads negative selection selected된다.</p>
+<p>분리된 PBMC로 곧바로 다음 단계를 진행하거나, 동결 배지(AB 혈청 + DMSO 10%)에 넣어 액체질소에 보관한다(Note 2 참조). 제조사 지침(Miltenyi Biotec)에 따라 PBMC 3~4 × 10개를 NK세포 분리에 사용한다. NK세포는 자기 비드를 이용한 음성 선별(negative selection) 방식으로 분리한다.</p>
 </li>
 <li>
-<p>Isolation 후 NK cell purity flow cytometry Determine한다.(Fig. 2a; Note 3 참조).</p>
+<p>분리 후 유세포 분석으로 NK세포의 순도를 확인한다(Fig. 2a; Note 3 참조).</p>
 </li>
 <li>
 <p>Isolated PBMCs로 directly next step pr</p>
 </li>
 </ol>
-<h3 id="3-nk-세포-activation과-확장"><a class="header" href="#3-nk-세포-activation과-확장">3. NK 세포 activation과 확장</a></h3>
+<h3 id="3-nk세포-활성화-및-확장"><a class="header" href="#3-nk세포-활성화-및-확장">3. NK세포 활성화 및 확장</a></h3>
 <ol>
 <li>
-<p>NK cells 5 × 10개와 100 Gy gamma-irradiated K aAPCs(membrane-bound IL-15, IL-21, 41BBL 함유)를 1:1 ratio로 AB serum 5% supplemented AIM-V 10 mL 속 T Nunc EasyFlask co-culture하고(37 °C, 5% CO₂ incubator upright place), DNase 2. μg/mL와 IL-2 50 IU/mL add하여 7일간 배양한다. Media half volume every 2~3 days Change하고 day 7까지 full volume concentration according IL-2 replenish한다. Culture end 때 Cell number five~tenfold increase해야 한다.</p>
+<p>NK세포 5 × 10개와 100 Gy 감마선 조사 K aAPC(막결합형 IL-15, IL-21, 41BBL 발현)를 1:1 비율로 AB 혈청 5%가 첨가된 AIM-V 배지 10 mL가 담긴 T Nunc EasyFlask에서 공동배양하고(37 °C, 5% CO₂ 배양기에 세워 배치), DNase 2. μg/mL와 IL-2 50 IU/mL를 넣어 7일간 배양한다. 배지는 2~3일마다 절반씩 교체하고 7일째까지 전체 배지 부피에 맞춰 IL-2를 보충한다. 배양이 끝날 때쯤 세포 수가 5~10배 증가해야 한다.</p>
 </li>
 <li>
 <p>NK cells 5 × 10개와 100 Gy gamma-irradi</p>
 </li>
 <li>
-<p>piggyBac Transposon™으로 CAR-NK 세포 생성</p>
+<p>piggyBac Transposon™을 이용한 CAR-NK 세포 생성</p>
 </li>
 <li>
-<p>NK cells harvest하고 Opti-MEM buffer 세 번 wash한다(Note 4 참조).</p>
+<p>NK세포를 회수하여 Opti-MEM 완충액으로 3회 세척한다(Note 4 참조).</p>
 </li>
 <li>
-<p>Cell pellet을 P Primary Cell Nucleofector System Solution 속 90 μL solution당 5 × 10 cells 밀도로 Resuspend한다.</p>
+<p>세포 펠릿을 P Primary Cell Nucleofector System 용액에 90 μL당 5 × 10개 밀도로 재현탁한다.</p>
 </li>
 <li>
-<p>Completed media(AIM-V with DNase 2. μg/mL와 IL-2 50 IU/mL) Prepare한다.</p>
+<p>완전 배지(DNase 2. μg/mL 및 IL-2 50 IU/mL 첨가 AIM-V)를 준비한다.</p>
 </li>
 <li>
-<p>PiggyBac transposon platform plasmid preparation은 previously described되었다. PiggyBac transposase plasmid 5 μg와 NKG2D CAR plasmid 10 μg(1:2 ratio)를 cell suspension Add한다.</p>
+<p>piggyBac 트랜스포존 플랫폼 플라스미드 제조 방법은 앞서 보고된 바 있다. piggyBac 트랜스포사제 플라스미드 5 μg과 NKG2D CAR 플라스미드 10 μg(1:2 비율)을 세포 현탁액에 첨가한다.</p>
 </li>
 </ol>
 <p>284 ZhichengDuetal.</p>
-<p>Fig. 2 제조 과정 NK cells와 CAR-NK cells flow cytometry analysis. (a) NK cells isolation 전후 NK cells purity 보여주는 대표 flow cytometry plots panel. (b) K aAPCs 7일 expansion 후 NK cells purity 대표 flow cytometry plot. (c) K aAPCs stimulated NKG2D CAR-NK cells antigen-specific enrichment 보여주는 대표 flow cytometry plots panel. CAR-NK cells CD56+ cells based gated되며 CAR expression은 Streptavidin II tag(STII) detected된다. (d) 최종 CAR NK cells purity 대표 flow cytometry plot.</p>
+<p>Fig. 2 제조 과정 중 NK세포와 CAR-NK 세포의 유세포 분석 결과. (a) NK세포 분리 전후의 순도를 보여주는 대표 유세포 분석 플롯. (b) K aAPC와 7일간 확장 배양한 후 NK세포 순도의 대표 유세포 분석 플롯. (c) K aAPC로 자극된 NKG2D CAR-NK 세포의 항원특이적 농축을 보여주는 대표 유세포 분석 플롯. CAR-NK 세포는 CD56+ 세포를 기준으로 게이팅하며, CAR 발현은 Streptavidin II 태그(STII)로 검출한다. (d) 최종 CAR-NK 세포 순도의 대표 유세포 분석 플롯.</p>
 <ol start="5">
-<li>Cells와 DNA mixture를 Nucleocuvette™ Vessel Transfer하고(Note 5 참조) 4D-Nucleofector™ system pre-set program EN-138 electroporate한다.</li>
-<li>Completed media(step 3 refer) 500 μL을 Nucleocuvette™ Vessel Slowly add하고 37 °C, 5% CO₂ incubator 5~10 min Place한다.</li>
-<li>Cell suspension을 manufacturer provided dropper 사용 새 T Nunc EasYFlask Resuspend·Transfer한다.</li>
-<li>Culturing flask completed media 9. mL Add한다.</li>
+<li>세포와 DNA 혼합액을 Nucleocuvette™ Vessel로 옮기고(Note 5 참조) 4D-Nucleofector™ 시스템의 사전 설정 프로그램 EN-138로 전기천공을 시행한다.</li>
+<li>완전 배지(3단계 참조) 500 μL를 Nucleocuvette™ Vessel에 천천히 첨가하고 37 °C, 5% CO₂ 배양기에 5~10분간 둔다.</li>
+<li>제조사에서 제공한 드롭퍼를 사용해 세포 현탁액을 새로운 T Nunc EasYFlask로 조심스럽게 옮겨 재현탁한다.</li>
+<li>배양 플라스크에 완전 배지 9. mL를 추가한다.</li>
 </ol>
 <p>Non-viralCAR-NKCellsGenerationProtocol 285</p>
-<h3 id="3-대규모-car-nk-세포-농축과-확장"><a class="header" href="#3-대규모-car-nk-세포-농축과-확장">3. 대규모 CAR-NK 세포 농축과 확장</a></h3>
+<h3 id="3-대규모-car-nk-세포-농축-및-확장"><a class="header" href="#3-대규모-car-nk-세포-농축-및-확장">3. 대규모 CAR-NK 세포 농축 및 확장</a></h3>
 <ol>
 <li>
-<p>CAR-NK cells를 100 Gy gamma-irradiated K aAPCs로 E:T ratio 1:1 four rounds enrich·expand한다(rond당 7일; Note 6 참조).</p>
+<p>CAR-NK 세포를 100 Gy 감마선 조사 K aAPC와 E:T 비율 1:1로 총 4라운드(라운드당 7일; Note 6 참조)에 걸쳐 농축 및 확장한다.</p>
 </li>
 <li>
-<p>Completed media(step 3 refer) 사용 K cells every 7일 1:1 ratio Replenish한다.</p>
+<p>완전 배지(3단계 참조)를 사용해 7일마다 K 세포를 1:1 비율로 보충한다.</p>
 </li>
 <li>
-<p>Media 절반 Change하고 full volume IL-2(50 IU/mL) every 2~3일 replenish한다.</p>
+<p>2~3일마다 배지 절반을 교체하고 전체 부피 기준으로 IL-2(50 IU/mL)를 보충한다.</p>
 </li>
 <li>
-<p>Fourth round end CAR-NK cells Harvest한다. NK cells number should reach around 8000 folds.</p>
+<p>4라운드가 끝나면 CAR-NK 세포를 회수한다. 이때 NK세포 수는 약 8,000배까지 증가해야 한다.</p>
 </li>
 <li>
 <p>Media 절반 Change하고 full volume IL-2(50</p>
@@ -555,44 +562,44 @@ THE™ NWSHPQFEK tag FITC Genescript 5A9F / CD PE Mitenyi Biotec BW264/56 / CD A
 <h3 id="3-car-nk-세포-표현형-분석"><a class="header" href="#3-car-nk-세포-표현형-분석">3. CAR-NK 세포 표현형 분석</a></h3>
 <ol>
 <li>
-<p>Streptavidin tag(STII tag) expression 설계된 plasmid construction 덕분에 THE™ NWSHPQFEK Tag antibody로 NK cells NKG2D CAR presence Examine한다(Note 7 참조). CAR expression은 final CAR-NK cell product 위해 generally reach 50% or higher해야 한다(Note 8 참조).</p>
+<p>Streptavidin 태그(STII 태그)가 함께 발현되도록 설계된 플라스미드 구조를 활용해 THE™ NWSHPQFEK 태그 항체로 NK세포의 NKG2D CAR 발현 여부를 확인한다(Note 7 참조). 최종 CAR-NK 세포 산물에서는 일반적으로 CAR 발현율이 50% 이상에 도달해야 한다(Note 8 참조).</p>
 </li>
 <li>
-<p>Previous steps similar하게 CD3과 CD expression으로 NK cells purity Determine한다(Fig. 2d 참조).</p>
+<p>이전 단계와 동일하게 CD3와 CD 발현으로 NK세포 순도를 확인한다(Fig. 2d 참조).</p>
 </li>
 <li>
-<p>Flow cytometry analysis로 NK cells other typical phenotypic markers Test한다: CD, Nkp, Nkp, CD, FasL, TRAIL, NKG2A, KIRs(CD158b, CD158e/k, CD158a/h, CD158e1/e, CD158i). 본 protocol 생성 CAR-NK cells phenotype은 nongenetically modified NK cells compared affected하지 않아야 한다.</p>
+<p>유세포 분석으로 NK세포의 다른 대표적 표현형 마커들(CD, NKp, NKp, CD, FasL, TRAIL, NKG2A, KIRs[CD158b, CD158e/k, CD158a/h, CD158e1/e, CD158i])을 검사한다. 본 프로토콜로 제작한 CAR-NK 세포의 표현형은 유전적으로 변형하지 않은 NK세포와 비교해 달라지지 않아야 한다.</p>
 </li>
 <li>
 <p>Previous steps similar하게 CD3과 CD expr</p>
 </li>
 <li>
 <p>시험관 내 세포독성 분석을 통한 CAR-NK 세포 기능 특성화
-Cytotoxicity assay는 generally manufacturer’s protocol(three-hour Europium-release assay with DELFIA EuTDA Cytotoxicity Reagents kit) follow해야 한다.</p>
+세포독성 분석은 일반적으로 제조사 프로토콜(DELFIA EuTDA Cytotoxicity Reagents 키트를 이용한 3시간 유로퓸 방출 분석)을 따른다.</p>
 </li>
 <li>
-<p>Target cells(1 × 10개)를 1 mL cell culture medium(AIM-V + 5% AB serum) resuspend하고 bis(acetoxymethyl)2,2′:6′,2″-terpyridine-6,6″-dicarboxylate(BATDA) 2 μL label하여 37 °C, 5% CO₂ incubator 20분 Incubate하고 subsequently PBS washing 두 번 한다(Note 10 참조).</p>
+<p>표적 세포(1 × 10개)를 세포 배양 배지(AIM-V + 5% AB 혈청) 1 mL에 재현탁하고, BATDA(bis(acetoxymethyl)2,2′:6′,2″-terpyridine-6,6″-dicarboxylate) 2 μL로 표지하여 37 °C, 5% CO₂ 배양기에서 20분간 배양한 뒤 PBS로 2회 세척한다(Note 10 참조).</p>
 </li>
 <li>
-<p>Target cells를 cell culture medium 완전 suspend하여 concentration 5 x 10 cells/mL.</p>
+<p>표적 세포를 배양 배지에 완전히 재현탁해 농도를 5 × 10 cells/mL로 맞춘다.</p>
 </li>
 <li>
-<p>CAR-NK cells와 target cells를 required different effector/target(E:T) ratios triplicates Mix하고 culture medium 200 μL로 U-bottom 96-well plates seed(target cells 웰당 5 × 10개).</p>
+<p>CAR-NK 세포와 표적 세포를 원하는 여러 효과/표적(E:T) 비율로 3중 반복(triplicate) 혼합하고, 배양 배지 200 μL와 함께 U-bottom 96웰 플레이트에 분주한다(웰당 표적 세포 5 × 10개).</p>
 </li>
 <li>
-<p>Spontaneous release of target cells 준비: target cells alone triplicates U-bottom 96-well plates seed한다.</p>
+<p>표적 세포의 자발 방출(spontaneous release) 대조군을 준비한다. 표적 세포만 3중 반복으로 U-bottom 96웰 플레이트에 분주한다.</p>
 </li>
 <li>
-<p>Labelled target cells maximal release 준비: target cells culture medium 190 μL에 DEILFA lysis buffer 10 μL Add하고 triplicates U-bottom 96-well plates seed한다.</p>
+<p>표지된 표적 세포의 최대 방출(maximal release) 대조군을 준비한다. 표적 세포 배양 배지 190 μL에 DELFIA 용해 완충액 10 μL를 넣고 3중 반복으로 U-bottom 96웰 플레이트에 분주한다.</p>
 </li>
 </ol>
 <p>286 ZhichengDuetal.</p>
 <ol start="6">
 <li>
-<p>37 °C, 5% CO₂ incubator 3 h incubation 후 culture plate 400 g, 5분 Centri-fuge하고 supernatant 20 μL을 DELFIA Europium solution 200 μL added flat-bottom reading plate Transfer한다.</p>
+<p>37 °C, 5% CO₂ 배양기에서 3시간 배양한 뒤 플레이트를 400 g에서 5분간 원심분리하고, 상등액 20 μL를 DELFIA 유로퓸 용액 200 μL가 들어 있는 평저(flat-bottom) 측정 플레이트로 옮긴다.</p>
 </li>
 <li>
-<p>Plate를 orbital shaker speed of 250 rpm 15분 Shake한 후 Victor plate reader values Read한다(Note 11 참조). 1×</p>
+<p>오비탈 셰이커에서 250 rpm으로 15분간 흔든 뒤 Victor 플레이트 리더로 값을 측정한다(Note 11 참조). 1×</p>
 </li>
 <li>
 <p>37 °C, 5% CO₂ incubator 3 h incubatio</p>
@@ -601,41 +608,41 @@ Cytotoxicity assay는 generally manufacturer’s protocol(three-hour Europium-re
 <p>GolgiStop CD107a 탈과립 분석을 통한 CAR-NK 세포 기능 특성화</p>
 </li>
 <li>
-<p>CAR-NK cells를 PBS 한 번 wash하고 AIM-V + 5% AB serum 1 mL Resuspend한다.</p>
+<p>CAR-NK 세포를 PBS로 1회 세척하고 AIM-V + 5% AB 혈청 1 mL에 재현탁한다.</p>
 </li>
 <li>
-<p>APC-conjugated CD107a antibody와 GolgiStop™ manufacturer’s protocol according CAR-NK cell suspension Add한다.</p>
+<p>제조사 프로토콜에 따라 APC 접합 CD107a 항체와 GolgiStop™을 CAR-NK 세포 현탁액에 첨가한다.</p>
 </li>
 <li>
-<p>Target cells 준비: PBS wash, AIM-V supplemented with 5% AB serum resuspend, U-bottom 96-well plate concentration 2 × 10 cells/100 μL/well Seed한다(Note 10 참조).</p>
+<p>표적 세포를 PBS로 세척한 뒤 5% AB 혈청이 첨가된 AIM-V에 재현탁하고, U-bottom 96웰 플레이트에 2 × 10 cells/100 μL/well 농도로 분주한다(Note 10 참조).</p>
 </li>
 <li>
-<p>CAR-NK cells를 target cells와 E:T ratio 1:1(experiment settings based amended될 수 있음) Seed하고 37 °C, 5% CO₂ incubator 5 h 배양한다.</p>
+<p>CAR-NK 세포를 표적 세포와 E:T 비율 1:1(실험 조건에 따라 조정 가능)로 함께 분주하고 37 °C, 5% CO₂ 배양기에서 5시간 배양한다.</p>
 </li>
 <li>
-<p>Incubation 후 manufacturer’s protocol according anti-CD PE antibody cells Stain한다.</p>
+<p>배양 후 제조사 프로토콜에 따라 항-CD PE 항체로 세포를 염색한다.</p>
 </li>
 <li>
-<p>CD56과 CD107a expression detecting flow cytometry analysis Proceed한다.</p>
+<p>CD56과 CD107a 발현을 검출하는 유세포 분석을 진행한다.</p>
 </li>
 </ol>
 <h2 id="참고사항"><a class="header" href="#참고사항">참고사항</a></h2>
 <ol>
-<li>In vivo assays는 laboratories between high inconsistency 때문에 본 protocol discussed되지 않는다. Researchers는 requested NSG mice with xenograft consider할 수 있다.</li>
-<li>Frozen cells vial당 5 × 10 amount keep recommended다. Warm culture medium(AIM-V with 5% AB serum)으로 PBMC stock one vial Thaw하고 37°C, 5% CO₂ incubator overnight Rest하며 DNase(2. μg/mL) fresh culture media supplemented 20-30 mL을 T Nunc EasYFlask 함께.</li>
-<li>NK cell isolation 후 NK cells purity(CD3-CD56+) 약 90% reach해야 한다. T cell percentage(CD3+)는 generally 1% 미만이어야 한다.</li>
-<li>NK cells purity(CD3-CD56+)와 T cell percentage(CD3+, &lt;1%)는 electroporation proceed 전 T cell contamination case 확인 위해 flow cytometry again confirmed되어야 한다(Fig. 2b 참조).</li>
+<li>생체 내(in vivo) 분석은 실험실 간 편차가 커서 본 프로토콜에서는 다루지 않는다. 필요시 NSG 마우스를 이용한 이종이식 모델을 고려할 수 있다.</li>
+<li>동결 세포는 바이알당 5 × 10개 단위로 보관하는 것이 좋다. 따뜻한 배양 배지(5% AB 혈청 첨가 AIM-V)로 PBMC 동결 바이알 1개를 해동하고, DNase(2. μg/mL)가 첨가된 신선한 배양 배지 20~30 mL와 함께 T Nunc EasYFlask에 넣어 37 °C, 5% CO₂ 배양기에서 하룻밤 안정화한다.</li>
+<li>NK세포 분리 후 NK세포 순도(CD3-CD56+)는 약 90%에 도달해야 한다. T세포 비율(CD3+)은 보통 1% 미만이어야 한다.</li>
+<li>전기천공을 진행하기 전에 T세포 오염 여부를 확인하기 위해 유세포 분석으로 NK세포 순도(CD3-CD56+)와 T세포 비율(CD3+, &lt;1%)을 다시 한 번 검증해야 한다(Fig. 2b 참조).</li>
 </ol>
 <p>Non-viralCAR-NKCellsGenerationProtocol 287</p>
 <ol start="5">
-<li>Carefully pipetting과 cuvette side gently tapping 2~3번으로 solution bubbling Avoid한다.</li>
-<li>Gamma-irradiated K aAPCs는 naturally NKG2D ligands(NKG2DLs) eight 중 two express해 NKG2D CAR-NK cell antigen-specific enrichment와 expansion achieve한다. Other CAR construct enrichment와 expansion 위해 specific aAPCs accordingly designed·prepared될 수 있다.</li>
-<li>CAR expression examination carefully designed되어야 한다. Some scFv regions는 detection available commercial antibodies 가질 수 있다. Otherwise unique markers(STII tag 등)는 CAR plasmid co-expression 위해 constructed되어야 한다.</li>
-<li>CAR expression은 K aAPCs co-culturing each round 후 also detected될 수 있어 CAR-NK cell enrichment와 expansion monitor한다(D7-D, Fig. 2c 참조).</li>
-<li>Functional assays recommendations용이다. ELISA, ELISPOTS, intracellular cytokine staining 같은 other assays도 considered될 수 있다.</li>
-<li>Target cells는 used CAR constructs depend vary할 수 있다.</li>
-<li>Killing efficacy는 following formula applying 계산해야 한다:
-Lysis Specific (%) = (Experimental release counts − Spontaneous release counts) ÷ (Maximal release counts − Spontaneous release counts) × 100%</li>
+<li>조심스럽게 피펫팅하고 큐벳 옆면을 2~3회 가볍게 두드려 용액에 기포가 생기지 않도록 한다.</li>
+<li>감마선 조사 K aAPC는 8종의 NKG2D 리간드(NKG2DLs) 중 2종을 자연적으로 발현하여 NKG2D CAR-NK 세포의 항원특이적 농축과 확장을 유도한다. 다른 CAR 구조체를 농축·확장하려면 그에 맞는 특이적 aAPC를 설계하여 준비할 수 있다.</li>
+<li>CAR 발현 분석은 신중히 설계해야 한다. 일부 scFv 부위는 검출용 상용 항체를 이용할 수 있지만, 그렇지 않다면 CAR 플라스미드에 고유 마커(STII 태그 등)를 함께 발현하도록 제작해야 한다.</li>
+<li>CAR 발현은 K aAPC와 공동배양하는 매 라운드 이후에도 확인하여 CAR-NK 세포의 농축과 확장 정도를 모니터링할 수 있다(D7-D, Fig. 2c 참조).</li>
+<li>기능 분석법은 권장 사항일 뿐이며, ELISA, ELISPOT, 세포 내 사이토카인 염색 등 다른 분석법도 고려할 수 있다.</li>
+<li>표적 세포는 사용하는 CAR 구조체에 따라 달라질 수 있다.</li>
+<li>살상 효율은 다음 공식을 적용해 계산한다:
+Lysis Specific (%) = (실험 방출값 − 자발 방출값) ÷ (최대 방출값 − 자발 방출값) × 100%</li>
 </ol>
 <p>Acknowledgement This work was supported by the Singapore Ministry of Health’s National Medical Research Council(NMRC/CIRG/1406/2014; NMRC/OFLCG/003/2018) and the establishment of a scalable capability for autologous clinical cell therapy manufacturing(IAF-PP, H18AHa0001) from the Agency for Science, Technology and Research(A*STAR).</p>
 <h2 id="재료-3"><a class="header" href="#재료-3">재료</a></h2>
@@ -648,15 +655,15 @@ Lysis Specific (%) = (Experimental release counts − Spontaneous release counts
 <h2 id="2-플라스미드-1"><a class="header" href="#2-플라스미드-1">2. 플라스미드</a></h2>
 <h3 id="2-균주"><a class="header" href="#2-균주">2. 균주</a></h3>
 <ol>
-<li>E. coli Nissle 1917 encoding a genomically integrated lux-CDABE cassette(EcN-lux)는 Dr. Sangeeta Bhatia obtained되었다. Full details for this bacteria reference found될 수 있다.</li>
-<li>SLIC strain encoding a genomically integrated synchronized lysis operon은 Methods described될 것이며 이 variant와 original lysis variants 대한 more details references, respectively found될 수 있다.</li>
-<li>SLIC:PD-L1nb: PD-L1nb expressing lysing EcN-lux strain.</li>
-<li>SLIC:CLTA-4nb: CTLA-4nb expressing lysing EcN-lux strain.</li>
-<li>Downstream protein purification용 NiCo21(DE3) E. coli(NEB, C2529).</li>
+<li>게놈에 lux-CDABE 카세트가 통합된 E. coli Nissle 1917(EcN-lux)은 Dr. Sangeeta Bhatia에게서 분양받았다. 이 균주의 자세한 내용은 관련 문헌에서 확인할 수 있다.</li>
+<li>게놈에 동기화 용해 오페론(synchronized lysis operon)이 통합된 SLIC 균주는 본 장의 ‘방법’ 절에서 설명하며, 이 변이체와 기존 용해 변이체에 대한 자세한 내용은 각각 관련 문헌에서 확인할 수 있다.</li>
+<li>SLIC:PD-L1nb: PD-L1nb를 발현하는 용해성 EcN-lux 균주.</li>
+<li>SLIC:CTLA-4nb: CTLA-4nb를 발현하는 용해성 EcN-lux 균주.</li>
+<li>후속 단백질 정제용 NiCo21(DE3) E. coli(NEB, C2529).</li>
 </ol>
 <p>EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 291</p>
 <h3 id="2-실험용-마우스"><a class="header" href="#2-실험용-마우스">2. 실험용 마우스</a></h3>
-<p>Female BALB/c mice(4~6주령)는 Taconic Biosciences purchased되었다.</p>
+<p>암컷 BALB/c 마우스(4~6주령)는 Taconic Biosciences에서 구입했다.</p>
 <h2 id="2-실험용-마우스-1"><a class="header" href="#2-실험용-마우스-1">2. 실험용 마우스</a></h2>
 <h3 id="2-일반-시약"><a class="header" href="#2-일반-시약">2. 일반 시약</a></h3>
 <p>RPMI 1640(Gibco, Thermo Fisher, 11,,030) / fetal bovine serum(FBS)(Gibco, Thermo Fisher, 10-437-028) / penicillin-streptomycin(CellGro, Thermo Fisher, 15-070-063) / LB broth(Lennox, Thermo Fisher, BP9722-500) / kanamycin(Sigma-Aldrich, 10,,,001) / ampicillin(Sigma-Aldrich, A9518) / trypan blue(Gibco, Thermo Fisher, 15,,061) / LB agar(Lennox, Thermo Fisher, 22,,025) / 1× DPBS(Thermo Fisher, 14,,144) / 190 proof ethanol(Thermo Fisher, 22-032-600) / N-(β-Ketocaproyl)-L-homoserine lactone(AHL)(Sigma, K3007) / 1-Thio-D-galactopyranoside(IPTG)(Thermo Fisher, 15,,019) / 2-Mercaptoethanol(Sigma, M6250) / Gibson Assembly Master Mix(NEB, NC0349689) / QIAgen Spin Miniprep Kit(Qiagen, 27,104)</p>
@@ -681,330 +688,359 @@ Pierce Coomassie Plus(Bradford) Assay Kit(Thermo Fisher, 23,236) / HisPur Ni-NTA
 <p>Living Image / FlowJo Version 10</p>
 <p>방법</p>
 <p>방법</p>
-<h3 id="3-플라스미드와-strain-engineering"><a class="header" href="#3-플라스미드와-strain-engineering">3. 플라스미드와 strain engineering</a></h3>
-<p>3.. Therapeutic plasmids
-Gibson assembly methods 사용: tac promoter와 E. coli codon optimized geneblock(IDT)-(a) PD-L nanobody(PD-L1nb, RCSB PDB: 5DXW) 또는 (b) C-terminus HA tag CTLA-4(CTLA-4nb, RCSB PDB: 5E03) encoding-to linearized p246-axe/txe stabilized plasmid assembled하는 plasmid construct한다(Materials: Plasmids 참조)(Note 7 참조).</p>
-<p>3.. SLIC strain
-Gibson assembly methods 사용: constitutively produced luxR과 luxI promoter driven luxI·ϕX174E single operon encoding geneblock(IDT)을 PAH CRIM plasmid clone한다. Established CRIM protocol follow하여 이 plasmid EcN-lux ϕ80 site integrate한다(Notes 8~11 참조).</p>
-<p>3.. Downstream purification용 E. coli expression strains
-Gibson assembly methods 사용: ampicillin resistance(100 ug/mL) 가진 IPTG-inducible pET vector multiple cloning site에 C-terminus 6xHis tag 포함 PD-L1nb 또는 CTLA-4nb E. coli-optimized sequence encoding geneblock(IDT) contain하는 plasmid construct한다.</p>
-<p>3.. Electrocompetent strains(Note 12 참조)
-EcN-lux Strains</p>
+<h3 id="3-플라스미드-및-균주-제작"><a class="header" href="#3-플라스미드-및-균주-제작">3. 플라스미드 및 균주 제작</a></h3>
+<p>3.. 치료용 플라스미드
+Gibson assembly 방식을 사용하여 tac 프로모터와 E. coli 코돈 최적화 유전자 블록(geneblock, IDT)—(a) PD-L 나노바디(PD-L1nb, RCSB PDB: 5DXW) 또는 (b) C말단 HA 태그가 붙은 CTLA-4 나노바디(CTLA-4nb, RCSB PDB: 5E03) 암호화 서열—를 선형화된 p246-axe/txe 안정화 플라스미드에 조립하여 플라스미드를 제작한다(재료: 플라스미드 참조)(Note 7 참조).</p>
+<p>3.. SLIC 균주
+Gibson assembly 방식을 사용하여 구성적으로 발현되는 luxR과 luxI 프로모터로 구동되는 luxI·ϕX174E 단일 오페론을 암호화하는 유전자 블록(IDT)을 PAH CRIM 플라스미드에 클로닝한다. 확립된 CRIM 프로토콜을 따라 이 플라스미드를 EcN-lux의 ϕ80 부위에 통합한다(Notes 8~11 참조).</p>
+<p>3.. 후속 정제용 E. coli 발현 균주
+Gibson assembly 방식을 사용하여 암피실린 내성(100 μg/mL)을 지닌 IPTG 유도성 pET 벡터의 다중 클로닝 부위(MCS)에 C말단 6×His 태그가 포함된 PD-L1nb 또는 CTLA-4nb의 E. coli 최적화 서열 유전자 블록(IDT)을 삽입한 플라스미드를 제작한다.</p>
+<p>3.. 전기천공 가능(electrocompetent) 균주 제조(Note 12 참조)
+EcN-lux 균주</p>
 <ol>
 <li>
-<p>LB media에서 EcN-lux overnight culture Make한다.</p>
+<p>LB 배지에서 EcN-lux 야간 배양액을 준비한다.</p>
 </li>
 <li>
-<p>다음 날 fresh LB media overnight 1:100 Subculture한다.</p>
+<p>다음 날 신선한 LB 배지에 야간 배양액을 1:100 비율로 계대배양한다.</p>
 </li>
 <li>
-<p>Shaking 30 °C incubator Incubate한다.</p>
+<p>30 °C 진탕 배양기에서 배양한다.</p>
 </li>
 <li>
-<p>OD every hour Check하고 culture OD ~0.4-0.5(log phase) reach 때 Remove한다.</p>
+<p>매시간 OD를 측정하여 배양액이 OD ~0.4-0.5(대수증식기)에 도달하면 꺼낸다.</p>
 </li>
 <li>
-<p>Bacteria cell growth stop 위해 culture ice 10분 Incubate한다.</p>
+<p>세균 생장을 멈추기 위해 배양액을 얼음 위에서 10분간 둔다.</p>
 </li>
 <li>
-<p>Refrigerated centrifuge 3000 r.c.f., 10분 Spin한다.</p>
+<p>냉각 원심분리기에서 3,000 r.c.f.로 10분간 원심분리한다.</p>
 </li>
 <li>
-<p>Supernatant Decant하고 DSPBS 50 mL Wash한다.</p>
+<p>상등액을 따라 버리고 DPBS 50 mL로 세척한다.</p>
 </li>
 <li>
-<p>Step 6 Repeat, three times.</p>
+<p>6단계를 3회 반복한다.</p>
 </li>
 <li>
-<p>Last wash 후 supernatant Decant하고 glycerol 15% 200 μl Resuspend한다.</p>
+<p>마지막 세척 후 상등액을 따라 버리고 15% 글리세롤 200 μL에 재현탁한다.</p>
 </li>
 <li>
-<p>Pre-chilled Eppendorf tubes에 50~100 μl Aliquot한다.</p>
+<p>미리 냉각한 에펜도르프 튜브에 50~100 μL씩 분주한다.</p>
 </li>
 <li>
-<p>Cells electroporation ready까지 -80 °C Store한다.</p>
+<p>전기천공에 사용할 때까지 -80 °C에 보관한다.</p>
 </li>
 <li>
 <p>Pre-chilled Eppendorf tubes에 50~100</p>
 </li>
 </ol>
-<h3 id="3-tissue-culture"><a class="header" href="#3-tissue-culture">3. Tissue culture</a></h3>
-<p>3.. Liquid nitrogen stock thawed frozen tumor cells</p>
+<h3 id="3-조직-배양"><a class="header" href="#3-조직-배양">3. 조직 배양</a></h3>
+<p>3.. 액체질소 보관 동결 종양세포 해동</p>
 <ol>
-<li>Tumor cell culture medium 준비: A cells RPMI-1640 + fetal bovine serum 10%, penicillin/streptomycin 1%, 2-mercaptoethanol 0.01% cultured된다.</li>
-<li>Tumor cell culture medium water bath 37 °C Warm up한다.</li>
-<li>Biosafety cabinet UV light Sterilize하고 working surfaces 모두 70% ethanol Wipe down한다. Sterile hood ensure하기 위해 ethanol을 biosafety cabinet entering bottles이나 materials 모두 Spray한다.</li>
-<li>Tumor cell culture media 8 mL을 15 mL conical tube Pipette한다.</li>
-<li>Cancer cells cryovial 37 °C water bath placing Thaw한다. Process는 45~60 s take해야 한다.</li>
-<li>Cryovial small iceberg remains all but 때 water bath Take out하고 biosafety cabinet Transfer한다.</li>
-<li>Cryovial에 tumor cell culture medium 1 mL Add하고 1 mL pipette 사용 tumor cells Gently resuspend한다.</li>
-<li>Warmed tissue culture media 1 mL을 cryovial dropwise Add하고 cryovial contents gently tissue culture media already inside conical Transfer하여 total volume 10 mL Bring한다.</li>
-<li>150 r.c.f., 5분 Centrifuge한다.</li>
-<li>Growth medium을 biosafety cabinet 안 vacuum suction 사용 Aspirate한다.</li>
-<li>Warm tumor cell culture medium 1 mL로 tumor cells Gently resuspend한다.</li>
-<li>Tumor cells 10 μl Take out하고 trypan blue staining 10 μl Mix(1:1 ratio). Mixture 10 μL을 cell counting chamber slides Transfer하여 concentration of cells 계산한다.</li>
-<li>Tumor cells 1 × 10개를 T flask tumor cell culture medium 5 mL Add한다.</li>
+<li>종양세포 배양 배지 준비: A 세포는 RPMI-1640에 태아우혈청(FBS) 10%, 페니실린/스트렙토마이신 1%, 2-메르캅토에탄올 0.01%를 첨가하여 배양한다.</li>
+<li>종양세포 배양 배지를 항온수조에서 37 °C로 데운다.</li>
+<li>생물안전작업대(BSC)를 자외선(UV)으로 멸균하고 모든 작업 표면을 70% 에탄올로 닦는다. 무균 상태를 유지하기 위해 작업대 안으로 들이는 모든 병과 물품에도 에탄올을 분무한다.</li>
+<li>15 mL 코니칼 튜브에 종양세포 배양 배지 8 mL를 분주한다.</li>
+<li>암세포 동결 바이알을 37 °C 항온수조에 넣어 해동한다. 이 과정은 약 45~60초 정도 걸린다.</li>
+<li>바이알에 작은 얼음 조각만 남을 정도로 녹으면 항온수조에서 꺼내 생물안전작업대로 옮긴다.</li>
+<li>바이알에 종양세포 배양 배지 1 mL를 넣고 1 mL 피펫으로 세포를 조심스럽게 재현탁한다.</li>
+<li>데운 배양 배지 1 mL를 바이알에 한 방울씩 천천히 떨어뜨린 뒤, 바이알 내용물을 배지가 담긴 15 mL 코니칼 튜브로 조심스럽게 옮겨 총 부피를 10 mL로 맞춘다.</li>
+<li>150 r.c.f.에서 5분간 원심분리한다.</li>
+<li>생물안전작업대 안에서 진공 흡인기를 사용해 상등액 배지를 제거한다.</li>
+<li>데운 종양세포 배양 배지 1 mL에 종양세포를 조심스럽게 재현탁한다.</li>
+<li>종양세포 현탁액 10 μL를 덜어 트립판 블루(trypan blue) 염색액 10 μL와 1:1 비율로 섞는다. 혼합액 10 μL를 세포 계수 챔버 슬라이드에 넣어 세포 농도를 계산한다.</li>
+<li>종양세포 1 × 10개를 종양세포 배양 배지 5 mL가 담긴 T 플라스크에 넣는다.</li>
 </ol>
 <p>EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 295</p>
 <ol start="14">
-<li>Tumor cells containing medium을 culture flask Transfer한다. Tumor cells flask evenly distribute 위해 Gently shake한다.</li>
-<li>Culture flask를 maintained at 5% CO₂ 37 °C tissue culture incubator Place한다.</li>
-<li>Culture 2~3일 후 brightfield microscope tumor cells Observe한다. Cells flask bottom surface ~80% cover 때 expanded ready다.</li>
+<li>종양세포가 담긴 배양 플라스크를 가볍게 흔들어 세포가 고르게 분포되도록 한다.</li>
+<li>배양 플라스크를 37 °C, 5% CO₂로 유지되는 조직배양 배양기에 넣는다.</li>
+<li>2~3일간 배양한 뒤 명시야 현미경으로 세포를 관찰한다. 세포가 플라스크 바닥 면적의 약 80%를 덮으면 확장 배양할 준비가 된 것이다.</li>
 </ol>
-<p>3.. Expanding tumor cell lines</p>
+<p>3.. 종양세포주 확장</p>
 <ol start="2">
 <li>
-<p>Tumor cell growth medium water bath 사용 RT Warm up한다.(37 °C)</p>
+<p>종양세포 증식 배지를 항온수조에서 37 °C로 데운다.</p>
 </li>
 <li>
-<p>Incubator tissue culture flask Remove하고 biosafety cabinet Transfer한다.</p>
+<p>배양기에서 조직배양 플라스크를 꺼내 생물안전작업대로 옮긴다.</p>
 </li>
 <li>
-<p>Flask media를 15 또는 50 mL conical tube Pipette한다. A cells non-adherent이므로 trypsinized 필요 없다.</p>
+<p>플라스크의 배지를 15 mL 또는 50 mL 코니칼 튜브로 옮긴다. A 세포는 부유세포(non-adherent)이므로 트립신 처리가 필요 없다.</p>
 </li>
 <li>
-<p>Tube room temperature 150 r.c.f., 5분 Centrifuge한다.</p>
+<p>실온에서 150 r.c.f.로 5분간 원심분리한다.</p>
 </li>
 <li>
-<p>위 step 12 사용 cells count하고 downstream experiment enough cells 있는지 determine하기 위해 larger tissue culture flasks Expanding한다.</p>
+<p>위 12단계와 동일한 방법으로 세포 수를 세고, 후속 실험에 필요한 충분한 세포를 확보하기 위해 더 큰 배양 플라스크로 확장한다.</p>
 </li>
 <li>
 <p>Tube room temperature 150 r.c.f., 5분</p>
 </li>
 </ol>
-<h3 id="3-nanobodies-특성화"><a class="header" href="#3-nanobodies-특성화">3. Nanobodies 특성화</a></h3>
-<p>3.. Nanobodies purification
-PD-L 또는 CTLA-4 nanobody encoding pET vectors를 chemically competent NiCo21(DE3) E. coli Transform한다. Transformants ampicillin resistance(100 μg/mL) Select하고 agar plates overnight 37 °C Incubate한다.</p>
+<h3 id="3-나노바디-특성화"><a class="header" href="#3-나노바디-특성화">3. 나노바디 특성화</a></h3>
+<p>3.. 나노바디 정제
+PD-L 또는 CTLA-4 나노바디를 암호화하는 pET 벡터를 화학적으로 유능한(chemically competent) NiCo21(DE3) E. coli에 형질전환한다. 형질전환체는 암피실린 내성(100 μg/mL)으로 선별하고 한천 플레이트에서 37 °C로 하룻밤 배양한다.</p>
 <ol start="2">
-<li>Single colony Choose하고 OD ~0. reach까지 37°C Grow한다.</li>
-<li>IPTG 1 mM induce하여 30°C 16 h.</li>
-<li>Cells 4000 r.c.f., 10분 Centrifuge한다.</li>
-<li>Lysis buffer(NaH₂PO₄ 50 mM, NaCl 300 mM, pH 8.0), culture L당 15 mL Resuspend한다.</li>
-<li>Protease inhibitor cocktail(Sigma P8849) 100 μl per L of culture Add한다.</li>
-<li>Sonication following cycle 사용 cells Lyse: amplitude 60%, 4 s on, 2 s off, cycle당 5~10 min, total 3 cycles complete(Note 13 참조).</li>
-<li>Cellular debris remove 위해 lysates refrigerated centrifuge(temperature controlled to 4°C) 10, r.c.f., 30분 Centrifuge한다.</li>
-<li>Soluble protein Ni-NTA(Qiagen) affinity chromatography manufacturer’s instructions per Purify하되 following modifications: wash buffer imidazole concentration 35 mM imidazole increase, elute 250 mM imidazole</li>
+<li>
+<p>단일 콜로니를 골라 OD가 약 0.에 도달할 때까지 37 °C에서 배양한다.</p>
+</li>
+<li>
+<p>1 mM IPTG로 발현을 유도한 뒤 30 °C에서 16시간 배양한다.</p>
+</li>
+<li>
+<p>4,000 r.c.f.에서 10분간 원심분리한다.</p>
+</li>
+<li>
+<p>배양액 1 L당 용해 완충액(50 mM NaH₂PO₄, 300 mM NaCl, pH 8.0) 15 mL에 재현탁한다.</p>
+</li>
+<li>
+<p>배양액 1 L당 단백질분해효소 억제제 칵테일(Sigma P8849) 100 μL를 첨가한다.</p>
+</li>
+<li>
+<p>다음 주기로 초음파 파쇄(sonication)를 수행해 세포를 용해한다: 진폭 60%, 4초 작동 / 2초 휴지, 주기당 5~10분, 총 3회 수행(Note 13 참조).</p>
+</li>
+<li>
+<p>세포 잔해물을 제거하기 위해 용해액을 4 °C 냉각 원심분리기에서 10, r.c.f.로 30분간 원심분리한다.</p>
+</li>
+<li>
+<p>제조사 지침에 따라 Ni-NTA(Qiagen) 친화 크로마토그래피로 수용성 단백질을 정제하되, 다음 사항을 변경한다: 세척 완충액의 이미다졸 농도를 35 mM로 높이고, CTLA-4nb 회수 시에는 250 mM 이미다졸로, PD-L1nb 회수 시에는 100 mM 이미다졸로 용출한다.</p>
+</li>
+<li>
+<p>통과액(flow-through), 세척액, 용출 분획을 SDS-PAGE로 분석하여 단백질 크기와 용출 분획을 확인한다.</p>
+</li>
+<li>
+<p>정제된 단백질은 3.5-kDa 분자량 컷오프(MWCO) 셀룰로오스 투석막을 사용해 DPBS에 투석한다.</p>
+</li>
+<li>
+<p>투석된 단백질을 0.22-μm 필터로 여과한다. 분주하여 필요할 때까지 4 °C에 보관한다.</p>
+</li>
+<li>
+<p>Bradford 비색 분석 프로토콜에 따라 정제된 단백질을 정량한다.</p>
+</li>
 </ol>
-<p>CTLA-4nb collection 또는 PD-L1nb collection 100 mM imidazole.</p>
-<ol start="10">
-<li>Flow-through, wash, elution fractions SDS-PAGE Analyze하여 protein size correct하고 elution fraction 확인한다.</li>
-<li>Purified proteins DPBS Dialyze: cellulose dialysis membrane 3.5-kDa molecular weight cutoff.</li>
-<li>Dialyzed protein 0.22-micron filter Filter한다. Aliquots needed까지 4 °C Stored될 수 있다.</li>
-<li>Purified protein quantify Bradford Colorimetric Assay associated protocol 사용.</li>
-</ol>
-<p>3.. Probiotically produced PD-L1과 CTLA-4 protein collect(Notes 14 참조)</p>
+<p>3.. 프로바이오틱스로 생산된 PD-L1 및 CTLA-4 단백질 회수(Note 14 참조)</p>
 <ol>
-<li>Electroporation methods 사용 각 PD-L1과 CTLA-4-expressing plasmid separate EcN-lux electrocompetent strains Transform한다.</li>
-<li>Transformants kanamycin supplementation 50 ug/mL LB agar plates Select한다. Single colony Pick하고 kanamycin supplemented 50 μg/mL LB media overnight 37°C Grow한다.</li>
-<li>Overnight culture kanamycin supplemented 50 μg/mL fresh LB media 50 mL 1:100 Subculture한다.</li>
-<li>Culture 3000 r.c.f., 5분 Centrifuge한다.</li>
-<li>Supernatant Decant하고 bacterial pellet RPMI 1640 media 5 mL Resuspend한다(Note 15 참조).</li>
-<li>Samples -80°C Freeze하고 30°C incubator Thaw한다.</li>
-<li>Step 6 Repeat, five times.</li>
-<li>Final thaw step 후 sample bacterial debris remove 위해 3000 r.c.f., 5분 Centrifuge한다.</li>
-<li>Resulting lysate 1 mL을 0.22-micron syringe filter Filter한다.</li>
-<li>Lysate interest protein western blot technique Confirm·visualize한다(Note 16 참조).</li>
+<li>전기천공법을 사용해 PD-L1 발현 플라스미드와 CTLA-4 발현 플라스미드를 각각 별도의 EcN-lux 전기천공 가능 균주에 형질전환한다.</li>
+<li>형질전환체는 카나마이신(50 μg/mL)이 첨가된 LB 한천 플레이트에서 선별한다. 단일 콜로니를 골라 카나마이신(50 μg/mL)이 첨가된 LB 배지에서 37 °C로 하룻밤 배양한다.</li>
+<li>야간 배양액을 카나마이신(50 μg/mL)이 첨가된 신선한 LB 배지 50 mL에 1:100 비율로 계대배양한다.</li>
+<li>배양액을 3,000 r.c.f.에서 5분간 원심분리한다.</li>
+<li>상등액을 따라 버리고 세균 펠릿을 RPMI 1640 배지 5 mL에 재현탁한다(Note 15 참조).</li>
+<li>시료를 -80 °C에서 동결한 뒤 30 °C 배양기에서 해동한다.</li>
+<li>6단계를 5회 반복한다.</li>
+<li>마지막 해동 후 세균 잔해물을 제거하기 위해 시료를 3,000 r.c.f.에서 5분간 원심분리한다.</li>
+<li>얻어진 용해액 1 mL를 0.22-μm 주사기 필터로 여과한다.</li>
+<li>웨스턴 블롯(western blot)으로 용해액 내 목적 단백질을 확인하고 시각화한다(Note 16 참조).</li>
 </ol>
-<p>3.. PD-L nanobody(PD-L1nb) binding(Note 17 참조, Note 18 참조)</p>
+<p>3.. PD-L 나노바디(PD-L1nb) 결합 분석(Note 17, Note 18 참조)</p>
 <ol>
-<li>Tissue culture hood에서 A cells 1 × 10/mL을 96-well V-bottom plate seeding하며 working volume 100 μl.</li>
-<li>Cells 450 r.c.f. Centrifuge하고 Fc Block(Tonbo, 1:1000) prepared in FACS buffer(1% BSA, 2. mM EDTA in DPBS) Resuspend한다.</li>
-<li>4°C 10분 Incubate한다.</li>
-<li>위 Incubation 동안 “Characterization of Nanobodies” collected lysate samples ten-fold dilutions Prepare한다(Note 19 참조).</li>
-<li>Well plate 4°C Remove하고 lysates 50μL을 cells add하거나 purified PD-L1nb(rPD-L1nb, 0~10 ug) wells add한다.</li>
-<li>Fluorophore conjugated anti-PD-L antibodies(MIH clone from Biolegend 또는 10F.9G clone from Biolegend) manufacturer’s recommended concentrations wells add한다(Note 20 참조).</li>
-<li>Room temperature 2 h Incubate한다.</li>
-<li>Ice-cold DPBS 세 번 Wash한다.</li>
-<li>BD LSRFortessa cell analyzer Analyze한다(Note 21 참조).</li>
+<li>조직배양 후드 안에서 A 세포(1 × 10/mL)를 96웰 V-bottom 플레이트에 웰당 작업 부피 100 μL로 분주한다.</li>
+<li>세포를 450 r.c.f.로 원심분리하고, FACS 완충액(DPBS 중 1% BSA, 2. mM EDTA)에 준비한 Fc Block(Tonbo, 1:1000)에 재현탁한다.</li>
+<li>4 °C에서 10분간 배양한다.</li>
+<li>배양하는 동안 “나노바디 특성화“에서 회수한 용해액 시료의 10배 단계 희석액을 준비한다(Note 19 참조).</li>
+<li>웰 플레이트를 4 °C에서 꺼내 세포에 용해액 50 μL 또는 정제된 PD-L1nb(rPD-L1nb, 0~10 μg)를 첨가한다.</li>
+<li>형광 표지 항-PD-L 항체(Biolegend MIH 클론 또는 10F.9G 클론)를 제조사 권장 농도로 웰에 첨가한다(Note 20 참조).</li>
+<li>실온에서 2시간 배양한다.</li>
+<li>얼음처럼 차가운 DPBS로 3회 세척한다.</li>
+<li>BD LSRFortessa 세포 분석기로 분석한다(Note 21 참조).</li>
 </ol>
 <p>EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 297</p>
-<p>3.. CTLA-4 nanobody binding</p>
+<p>3.. CTLA-4 나노바디 결합 분석</p>
 <ol>
 <li>
-<p>Mouse spleen Harvest한다(Note 22 참조).</p>
+<p>마우스 비장을 적출한다(Note 22 참조).</p>
 </li>
 <li>
-<p>Tissue culture hood에서 100-micron filter를 50 mL conical Place한다.</p>
+<p>조직배양 후드 안에서 50 mL 코니칼 튜브 위에 100-μm 필터를 올려놓는다.</p>
 </li>
 <li>
-<p>Spleen filter Place하고 1640 RPMI media 1 mL filter Pour한다(Note 23 참조).</p>
+<p>필터 위에 비장을 올리고 RPMI 1640 배지 1 mL를 부어준다(Note 23 참조).</p>
 </li>
 <li>
-<p>5 mL syringe taken plunger rough end 사용 spleen Mash하며 spleen smaller parts breaking 목표.</p>
+<p>5 mL 주사기의 플런저(거친 끝 부분)로 비장을 짓이겨 잘게 부순다.</p>
 </li>
 <li>
-<p>RPMI media 10 mL Add하고 squirt onto the filter, spleen further break apart.</p>
+<p>RPMI 배지 10 mL를 필터에 뿌려 비장이 더 잘게 부서지도록 한다.</p>
 </li>
 <li>
-<p>Media 10 mL Add한다.</p>
+<p>배지 10 mL를 추가로 넣는다.</p>
 </li>
 <li>
-<p>Conical room temperature 2500 r.c.f., 5분 Spin하고 supernatant Decant한다.</p>
+<p>코니칼 튜브를 실온에서 2,500 r.c.f.로 5분간 원심분리한 뒤 상등액을 따라 버린다.</p>
 </li>
 <li>
-<p>ACK lysis buffer 2 mL Add하고 reaction 2분 proceed allow한다.</p>
+<p>ACK 용혈 완충액 2 mL를 넣고 2분간 반응시킨다.</p>
 </li>
 <li>
-<p>Supernatant Decant한다.</p>
+<p>상등액을 따라 버린다.</p>
 </li>
 <li>
-<p>RPMI media 5 mL Resuspend하고 cell counter 사용 number of cells Count한다.</p>
+<p>RPMI 배지 5 mL에 재현탁한 뒤 세포 계수기로 세포 수를 센다.</p>
 </li>
 <li>
-<p>6-well tissue culture plate splenocytes 2 × 10 per ml Seed한다.</p>
+<p>6웰 조직배양 플레이트에 비장세포를 2 × 10 cells/mL 밀도로 분주한다.</p>
 </li>
 <li>
-<p>Splenocytes PMA(50 ng/mL; Sigma-Aldrich)와 ionomycin(1 nM; Calbiochem) Stimulate하고 48 h 37 °C Incubate한다. Negative control serve unstimulated well 하나 Keep sure한다.</p>
+<p>비장세포를 PMA(50 ng/mL; Sigma-Aldrich)와 이오노마이신(1 nM; Calbiochem)으로 자극하고 37 °C에서 48시간 배양한다. 음성 대조군으로 자극하지 않은 웰을 하나 남겨둔다.</p>
 </li>
 <li>
-<p>각 well에서 96-well V-bottom plate로 100 μl Transfer한다.</p>
+<p>각 웰에서 100 μL씩 96웰 V-bottom 플레이트로 옮긴다.</p>
 </li>
 <li>
-<p>Unstimulated와 stimulated splenocytes purified CTLA-4nb 2 h Incubate한다.</p>
+<p>비자극 및 자극 비장세포를 정제된 CTLA-4nb와 함께 2시간 배양한다.</p>
 </li>
 <li>
-<p>Ice-cold PBS 세 번 Wash한다.</p>
+<p>얼음처럼 차가운 PBS로 3회 세척한다.</p>
 </li>
 <li>
-<p>Extracellular binding detect anti-histidine(Penta-His Alexa Fluor 647 Conjugate, Qiagen) 사용(Note 24 참조).</p>
+<p>세포외 결합을 검출하기 위해 항-히스티딘 항체(Penta-His Alexa Fluor 647 Conjugate, Qiagen)를 사용한다(Note 24 참조).</p>
 </li>
 <li>
-<p>Samples BD LSRFortessa cell analyzer Analyze한다.</p>
+<p>시료를 BD LSRFortessa 세포 분석기로 분석한다.</p>
 </li>
 <li>
 <p>Extracellular binding detect anti-hi</p>
 </li>
 </ol>
-<h3 id="3-mouse-models-치료-평가"><a class="header" href="#3-mouse-models-치료-평가">3. Mouse models 치료 평가</a></h3>
+<h3 id="3-마우스-모델-치료-평가"><a class="header" href="#3-마우스-모델-치료-평가">3. 마우스 모델 치료 평가</a></h3>
 <ol>
-<li>BALB/c mice Obtain하고 facility acclimate tumor inoculations 전 일주일(Note 25 참조).</li>
-<li>Tissue Culture: Expanding tumor cell line subsection described tumor cells culture density 5 × 10/mL까지 하고 ice-cold DPBS Resuspend한다(Note 26 참조).</li>
+<li>BALB/c 마우스를 입수하여 종양 접종 1주일 전부터 동물 시설에 순화시킨다(Note 25 참조).</li>
+<li>‘조직 배양: 종양세포주 확장’ 절에 설명된 대로 종양세포를 5 × 10/mL 밀도로 배양한 뒤 얼음처럼 차가운 DPBS에 재현탁한다(Note 26 참조).</li>
 </ol>
-<p>3.. Establishment of subcutaneous model</p>
+<p>3.. 피하 종양 모델 구축</p>
 <ol start="3">
-<li>Appropriate IACUC protocol following animals Anesthetize한다.</li>
-<li>Mice asleep 되면 forceps 사용 mouse hind flank skin lifting “tent” Create한다. 29-gauge insulin syringe 사용 cells slowly Inject하며 “tent” other side pierce through careful하지 않는다.</li>
-<li>Needle slowly pulling 전 Forceps Release한다. Bubble transiently form해 injection subcutaneous space indeed indicate한다.</li>
-<li>Monitor mice, mice wake up cage start moving 후 appropriate place animal facility cage Place한다. Tumors visible·palpable over next 14~20 days 될 것이다.</li>
-<li>Tumors palpable 되면 calipers twice a week 사용 tumor-bearing BALB/c mice measure·record tumor volume. CT tumor volumes length, width, height measuring calculated된다(V = L × W × H). A tumors less solid이므로 tumor z dimension measurement highly variable하며 따라서 total volume length × width × 0. calculated해야 한다. Tumors grow to approximately 150~200 mM treatment ready다.</li>
+<li>해당 IACUC 프로토콜에 따라 동물을 마취한다.</li>
+<li>마우스가 마취되면 겸자로 뒷옆구리 피부를 집어 올려 ‘텐트(tent)’ 모양을 만든다. 29게이지 인슐린 주사기를 사용해 반대쪽 피부를 뚫지 않도록 주의하면서 세포를 천천히 주사한다.</li>
+<li>바늘을 천천히 빼기 전에 겸자를 놓는다. 피하 공간에 제대로 주사되면 일시적으로 기포(물집)가 형성된다.</li>
+<li>마우스를 관찰하다가 깨어나서 케이지 안을 움직이기 시작하면 동물 시설의 원래 위치에 돌려놓는다. 이후 14~20일에 걸쳐 종양이 눈에 보이고 만져질 정도로 자란다.</li>
+<li>종양이 만져지면 주 2회 캘리퍼스로 종양 보유 BALB/c 마우스의 종양 크기를 측정해 기록한다. CT 종양 부피는 길이, 너비, 높이를 측정해 계산한다($V = L \times W \times H$). A 종양은 덜 단단하여 z축(높이) 측정값의 편차가 크므로, 전체 부피는 길이 × 너비 × 0.으로 계산해야 한다. 종양이 약 150~200 mm³까지 자라면 치료를 시작할 준비가 된 것이다.y다.</li>
 <li>Control과 treatment groups comparable tumor volumes Randomize한다. Statistical purposes ~5 mice per group이며 all groups comparable sample sizes 가져야 한다.</li>
 </ol>
 <p>3.. Therapeutic bacteria preparation</p>
 <ol>
-<li>Electroporation methods 사용 각 PD-L1과 CTLA-4-expressing plasmid separate SLIC electrocompetent strains Transform한다.</li>
-<li>Transformants kanamycin 50 μg/mL과 glucose 0.2% supplemented LB agar plates Select한다. Single colony Pick하고 kanamycin 50 μg/mL과 glucose 0.2% supplemented LB media overnight 37 °C Grow한다.</li>
-<li>Future use glycerol stocks Make: overnight culture 50% glycerol 1:1 ratio mix cryovial. Cryovials -80 °C Stored될 수 있다.</li>
-<li>Treatment 시작 전 밤 SLIC:PD-L1nb과 SLIC:CTLA-4nb strains overnight LB media kanamycin 50 μg/mL과 glucose 0.2% supplemented Grow한다(Note 27 참조).</li>
-<li>Next morning overnight culture fresh LB media kanamycin 50 μg/mL과 glucose 0.2% supplemented 50 mL 1:100 Subculture한다.</li>
-</ol>
-<p>EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 299</p>
-<ol start="6">
-<li>Culture 37 °C incubator shaker Grow한다 until the reaches approximately 0.1~0.3(log growth phase). OD 600</li>
-<li>Bacterial culture growth halt 위해 ice 10분 Place한다.</li>
-<li>Bacteria culture 4 °C 3000 r.c.f 10분 Centri-fuge하고 supernatant Discard한다. 1×</li>
-<li>Pellet sterile DPBS 50 mL gently pipetting up and down Resuspend한다(Note 28 참조).</li>
-<li>Bacteria steps 5, 6 repeating 세 번 Wash한다.</li>
-<li>각 therapeutic strain OD 0.5(~5 × 10 CFU/mL) Adjust한다.</li>
-<li>Equal parts cocktail SLIC:PD-L1nb과 SLIC-CTLA-4nb Make하며 combined cocktail OD 0..</li>
-</ol>
-<p>3.. Therapeutic bacteria administration</p>
-<ol>
-<li>Insulin syringe 29-gauge needle bacteria Load한다.</li>
-<li>Needle tumor central area aiming 45-degree angle Insert한다. Pull out slightly하고 very slowly total volume 30~50 μl per tumor Inject한다(Notes 29, 30 참조).</li>
-<li>Tumor volume Establishment of subcutaneous model subsection step 7 as Measure하고 body weight benchtop scale every 2~3 days 사용 Measure한다.</li>
-</ol>
-<p>3.. In vivo bacteria dynamics monitoring</p>
-<ol>
 <li>
-<p>All bacterial strains used luminescent(integrated lux-CDABE cassette)였으며 in vivo imaging system(IVIS) visualized될 수 있었다. Lysing bacterial populations track 위해 IVIS images every 10~12 h Take한다. Living Image software luminescence quantified 사용 가능하다.</p>
+<p>Electroporation methods 사용 각 PD-L1과 CTLA-4-expressing plasmid separate SLIC electrocompetent strains Transform한다.</p>
 </li>
 <li>
-<p>All bacterial strains used luminescen</p>
+<p>Transformants kanamycin 50 μg/mL과 glucose 0.2% supplemented LB agar plates Select한다. Single colony Pick하고 kanamycin 50 μg/mL과 glucose 0.2% supplemented LB media overnight 37 °C Grow한다.</p>
+</li>
+<li>
+<p>Future use glycerol stocks Make: overnight culture 50% glycerol 1:1 ratio mix cryovial. Cryovials -80 °C Stored될 수 있다.</p>
+</li>
+<li>
+<p>Treatment 시작 전 밤 SLIC:PD-L1nb과 SLIC:CTLA-4nb strains overnight LB media kanamycin 50 μg/mL과 glucose 0.2% supplemented Grow한다(Note 27 참조).</p>
+</li>
+<li>
+<p>다음 날 아침, 밤새 배양한 배양액을 카나마이신(50 μg/mL)과 글루코스(0.2%)를 첨가한 신선한 LB 배지 50 mL에 1:100으로 계대배양한다.</p>
+</li>
+<li>
+<p>OD₆₀₀가 약 0.1~0.3(대수증식기)에 도달할 때까지 37 °C 진탕 배양기에서 배양한다.</p>
+</li>
+<li>
+<p>세균 배양액의 증식을 멈추기 위해 얼음 위에 10분간 둔다.</p>
+</li>
+<li>
+<p>세균 배양액을 4 °C, 3,000 r.c.f.에서 10분간 원심분리하고 상층액을 버린다.</p>
+</li>
+<li>
+<p>펠릿을 멸균 1× DPBS 50 mL에 넣고 피펫으로 부드럽게 위아래로 섞어 재현탁한다(참고사항 28 참조).</p>
+</li>
+<li>
+<p>8~9단계를 반복하여 세균을 총 3회 세척한다.</p>
+</li>
+<li>
+<p>각 치료용 균주의 농도를 OD₆₀₀ 0.5(~5 × 10⁸ CFU/mL)로 맞춘다.</p>
+</li>
+<li>
+<p>SLIC:PD-L1nb와 SLIC:CTLA-4nb를 동일한 비율로 혼합하여 칵테일을 만든다.</p>
 </li>
 </ol>
-<h3 id="3-safety-평가"><a class="header" href="#3-safety-평가">3. Safety 평가</a></h3>
-<p>3.. Biodistribution</p>
+<h3 id="3-치료용-세균-투여"><a class="header" href="#3-치료용-세균-투여">3. 치료용 세균 투여</a></h3>
 <ol>
-<li>Study endpoint 또는 tumor IACUC protocol delineated sacrifice limit reach 때 tumors, spleen, liver excise·weighing bacterial localization Assess한다.</li>
-<li>Tissues aseptically DPBS 5 mL gentleMACS cell dissociator C tubes Place(one tissue per tube)하고 program E Homogenize한다.</li>
-<li>Homogenates serially dilute 1:100 six times DPBS 하고 dilution each 5 μl spot onto an LB agar plate erythromycin selection 50 μg/mL. To another set of plates, addition of kanamycin 50 μg/mL therapeutic plasmid retained colonies calculating assist할 수 있다(Note 31 참조). Plates overnight 37 °C Incubate한다. 4.</li>
-<li>Colony-forming units(CFUs) each sample weight of tissue normalized Calculate해 CFU/g tissue Generate한다.</li>
+<li>29게이지 바늘이 장착된 인슐린 주사기에 세균을 채운다.</li>
+<li>종양 중심부를 향해 45도 각도로 바늘을 삽입한다. 바늘을 살짝 뺀 뒤, 종양당 총 30~50 μL를 매우 천천히 주사한다(참고사항 29, 30 참조).</li>
+<li>종양 부피는 피하 모델 확립 절의 7단계와 동일하게 측정하고, 체중은 탁상용 저울을 이용해 2~3일마다 측정한다.</li>
 </ol>
-<p>3.. Characterization of immune response</p>
+<h3 id="3-생체-내-세균-동태-모니터링"><a class="header" href="#3-생체-내-세균-동태-모니터링">3. 생체 내 세균 동태 모니터링</a></h3>
 <ol>
-<li>Treatment 후 6~8일 사이 aseptically excise tumor하고 weigh 200 mg of tumor tissue per tube(Note 32 참조).</li>
-<li>Tumor tissue isolation buffer(RPMI 1640 + FBS 5%, L-glutamine 1%, penicillin/streptomycin 1%, Hepes 10 mM) 3 mL 5 mL microcentrifuge tube Place한다.</li>
-<li>Mechanically homogenize scissors 사용 manually chop tumor very fine pieces.</li>
-<li>Collagenase A(1 mg/mL, Roche)와 DNAse I(0. ug/mL) tube digestion assist Add한다.</li>
-<li>Tube 37 °C, 150 rpm 1 h Incubate한다.</li>
-<li>Cells 100-micron cell strainer Filter하고 syringe plunger mash through하며 all tissue filter through까지 isolation buffer Wash한다.</li>
-<li>Isolation buffer volume 20 mL Bring하고 spin 450 r.c.f., 5 min at 4 °C.</li>
-<li>Ice-cold PBS 1 mL Resuspend한다.</li>
-<li>100μL per well transfer to a 96-well V-bottom plate, top up to 200μL with ice-cold PBS, and spin at 450 r.c.f. for 5 min at 4C.</li>
-<li>T cells cytokine production measure mixture 200 μL Resuspend: lymphocytes stimulating PMA(50 ng/ml; Sigma Aldrich)와 ionomycin(1 nM; Calbiochem) brefeldin A presence isolation buffer 속 3 h.</li>
-<li>450 r.c.f., 5분, 4 °C Spin down한다.</li>
-<li>Plate supernatant Decant, exclude dead cells viability dye 100μL resuspending cells(Ghost Dye Red 780, 1:1000 in PBS, Tonbo Biosciences)하고 15분 on ice Incubate한다.</li>
-<li>FACS buffer 100 μL each well Add, spin 5분 at 450 r.c.f. at 4 °C, supernatant Decant한다.</li>
-<li>2× Fc Block 50 μL(1:500 in FACS Buffer) Resuspend하고 4 °C 10분 Incubate한다.</li>
-<li>Extracellular antibody cocktail staining Prepare한다. Some possibilities anti-B220(BD), anti-CD4(Tonbo), anti-CD8(eBioscience), anti-NKp46(BD) 포함한다.</li>
-<li>2× extracellular antibody cocktail 50 μL each well Add하고 4C 30분 Incubate한다.</li>
-<li>FACS buffer 100μL each well Add, spin 5분 at 450 r.c.f., supernatant Decant한다.</li>
-<li>FACS buffer 200 μL Resuspend, spin 5분 at 450 r.c.f., supernatant Decant한다.</li>
+<li>사용한 모든 세균 균주는 발광성(통합된 lux-CDABE 카세트)이므로 생체 내 영상 시스템(IVIS)으로 시각화할 수 있다. 용해되는 세균 집단을 추적하기 위해 10~12시간마다 IVIS 영상을 촬영한다. 발광량은 Living Image 소프트웨어로 정량화할 수 있다.</li>
 </ol>
-<p>EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 301</p>
-<ol start="19">
-<li>Fix cells eBio fix/perm buffer Foxp Transcription Factor Staining Buffer Kit(Tonbo Biosciences) manufacturer’s protocol per 사용.</li>
-<li>Cells fix/perm buffer 60분 Incubating 후 1× perm buffer Rinse하고 700 r.c.f., 5분, 4 °C Spin한다.</li>
-<li>1× perm buffer 200 μL Resuspend하고 700 r.c.f., 5분, 4°C Spin한다.</li>
-<li>2× Fc Block perm buffer 속 50 μL Resuspend하고 4 °C 10분 Incubate한다.</li>
-<li>Intracellular antibodies choice staining Prepare한다. Useful markers anti-TCRβ(BD), anti-Ki67(Thermo), anti-TNF(eBioscience), anti-IFNγ(Tonbo), anti-FOXP3(eBioscience) 포함한다.</li>
-<li>2 × master mix with intracellular antibodies 1× perm buffer 속 50 μLof Add하고 4 °C 60분 Incubate한다.</li>
-<li>Perm buffer 100 μL Add, spin 5분 at 700 r.c.f., supernatant Decant한다.</li>
-<li>Perm buffer 200 μL Resuspend, spin 5분 at 700 r.c.f., supernatant Decant한다.</li>
-<li>FACS buffer 200 μL Resuspend, spin 5분 at 700 r.c.f., supernatant Decant한다.</li>
-<li>FACS buffer 200μL Resuspend하고 Nytex Filter한다.</li>
-<li>Samples BD LSRFortessa cell analyzer Analyze하고 FlowJo data analyses 사용한다.</li>
+<h3 id="3-안전성-평가"><a class="header" href="#3-안전성-평가">3. 안전성 평가</a></h3>
+<h4 id="생체-내-분포biodistribution"><a class="header" href="#생체-내-분포biodistribution">생체 내 분포(Biodistribution)</a></h4>
+<ol>
+<li>연구 종료 시점이나 IACUC 프로토콜에 명시된 종양 안락사 한계에 도달하면 종양, 비장, 간을 적출해 무게를 재고 세균 분포를 평가한다.</li>
+<li>조직을 무균적으로 DPBS 5 mL가 담긴 gentleMACS 세포 해리용 C 튜브에 튜브당 하나씩 넣고 program E로 균질화한다.</li>
+<li>균질액을 DPBS로 1:100씩 6회 연속 희석하고, 각 희석액 5 μL를 에리트로마이신(50 μg/mL)이 포함된 LB 한천 배지에 점적한다. 별도의 배지 세트에 카나마이신(50 μg/mL)을 추가하면 치료용 플라스미드를 유지한 콜로니 수를 산출하는 데 도움이 된다(참고사항 31 참조).</li>
+<li>배지를 37 °C에서 하룻밤 배양한다.</li>
+<li>각 시료의 콜로니 형성 단위(CFU)를 조직 무게로 정규화하여 CFU/g tissue를 계산한다.</li>
+</ol>
+<h4 id="면역-반응-특성-분석"><a class="header" href="#면역-반응-특성-분석">면역 반응 특성 분석</a></h4>
+<ol>
+<li>처치 후 6~8일 사이에 종양을 무균적으로 적출하여 튜브당 종양 조직 200 mg의 무게를 잰다(참고사항 32 참조).</li>
+<li>종양 조직을 분리 완충액(RPMI 1640 + 5% FBS, 1% L-glutamine, 1% penicillin/streptomycin, 10 mM HEPES) 3 mL가 담긴 5 mL 마이크로원심 튜브에 넣는다.</li>
+<li>가위를 사용해 종양을 매우 잘게 수동으로 다져 기계적으로 균질화한다.</li>
+<li>분해를 돕기 위해 Collagenase A(1 mg/mL, Roche)와 DNase I(0.1 mg/mL)을 튜브에 넣는다.</li>
+<li>튜브를 37 °C, 150 rpm에서 1시간 배양한다.</li>
+<li>세포를 100 μm 세포스트레이너로 거르고 주사기 플런저로 으깨어 내린 뒤, 모든 조직이 통과할 때까지 분리 완충액으로 씻어낸다.</li>
+<li>분리 완충액으로 부피를 20 mL까지 채우고 4 °C, 450 r.c.f.에서 5분간 원심분리한다.</li>
+<li>얼음처럼 차가운 PBS 1 mL에 재현탁한다.</li>
+<li>웰당 100 μL를 96웰 V-bottom 플레이트로 옮기고 얼음처럼 차가운 PBS로 200 μL까지 채운 뒤, 4 °C, 450 r.c.f.에서 5분간 원심분리한다.</li>
+<li>T세포의 사이토카인 생성을 측정하기 위해 림프구 자극 혼합액(brefeldin A가 포함된 분리 완충액에 PMA 50 ng/mL [Sigma-Aldrich] 및 ionomycin 1 nM [Calbiochem]) 200 μL에 재현탁하여 3시간 배양한다.</li>
+<li>4 °C, 450 r.c.f.에서 5분간 원심분리한다.</li>
+<li>플레이트 상층액을 따라 버리고, 죽은 세포를 제외하기 위해 생존/사멸 염색약(Ghost Dye Red 780, PBS에 1:1000 희석, Tonbo Biosciences) 100 μL에 세포를 재현탁하여 얼음 위에서 15분간 배양한다.</li>
+<li>각 웰에 FACS 완충액 100 μL를 넣고 4 °C, 450 r.c.f.에서 5분간 원심분리한 뒤 상층액을 버린다.</li>
+<li>2× Fc Block(FACS 완충액에 1:500 희석) 50 μL에 재현탁하고 4 °C에서 10분간 배양한다.</li>
+<li>세포외 항체 칵테일 염색액을 준비한다. anti-B220(BD), anti-CD4(Tonbo), anti-CD8(eBioscience), anti-NKp46(BD) 등을 포함할 수 있다.</li>
+<li>각 웰에 2× 세포외 항체 칵테일 50 μL를 넣고 4 °C에서 30분간 배양한다.</li>
+<li>각 웰에 FACS 완충액 100 μL를 넣고 450 r.c.f.에서 5분간 원심분리한 뒤 상층액을 버린다.</li>
+<li>FACS 완충액 200 μL에 재현탁하고 450 r.c.f.에서 5분간 원심분리한 뒤 상층액을 버린다.</li>
+<li>Foxp3 Transcription Factor Staining Buffer Kit(Tonbo Biosciences) 제조사 프로토콜에 따라 eBio fix/perm 완충액으로 세포를 고정한다.</li>
+<li>fix/perm 완충액에서 60분간 배양한 뒤 1× perm 완충액으로 씻어내고 4 °C, 700 r.c.f.에서 5분간 원심분리한다.</li>
+<li>1× perm 완충액 200 μL에 재현탁하고 4 °C, 700 r.c.f.에서 5분간 원심분리한다.</li>
+<li>perm 완충액에 희석한 2× Fc Block 50 μL에 재현탁하고 4 °C에서 10분간 배양한다.</li>
+<li>세포내 항체 염색액을 준비한다. anti-TCRβ(BD), anti-Ki67(Thermo), anti-TNF(eBioscience), anti-IFNγ(Tonbo), anti-FOXP3(eBioscience) 등이 유용한 마커다.</li>
+<li>1× perm 완충액으로 만든 2× 세포내 항체 마스터믹스 50 μL를 넣고 4 °C에서 60분간 배양한다.</li>
+<li>perm 완충액 100 μL를 넣고 700 r.c.f.에서 5분간 원심분리한 뒤 상층액을 버린다.</li>
+<li>perm 완충액 200 μL에 재현탁하고 700 r.c.f.에서 5분간 원심분리한 뒤 상층액을 버린다.</li>
+<li>FACS 완충액 200 μL에 재현탁하고 700 r.c.f.에서 5분간 원심분리한 뒤 상층액을 버린다.</li>
+<li>FACS 완충액 200 μL에 재현탁하고 Nytex 필터로 거른다.</li>
+<li>시료를 BD LSRFortessa 세포 분석기로 분석하고 FlowJo로 데이터를 해석한다.</li>
 </ol>
 <h2 id="참고사항-1"><a class="header" href="#참고사항-1">참고사항</a></h2>
 <ol>
-<li>Cell lines authenticity와 sterility microscopy 사용 cell morphology confirm 유지되어야 하며 animal cell lines mycoplasma contamination frequently tested되어야 한다.</li>
-<li>Streamlined protocol 목적상 A cell line example 사용한다. 그러나 우리는 immunologically colder murine colorectal cell line인 CT26(ATCC, CRL-268) delayed tumor growth also shown했으며 applicable throughout protocol additional notes include할 것이다.</li>
-<li>모든 동물 실험은 Institutional Animal Care and Use Committee 승인받았다(Columbia University, protocols AC-AAAN8002와 AC-AAAZ4470). 여기 described 모든 절차는 Institutional Animal Care and Use Committee(IACUC) approved되어야 한다. All personnel should be trained(including but not limited to health clearance, humane</li>
-</ol>
-<p>handling of laboratory animals, and barrier facilities)하고 approved protocols 항시 follow해야 한다.</p>
-<ol start="4">
-<li>Animal experiments performing 때 mouse sex difference note important하다. Result influence 가능성 있어 accordingly disclosed되어야 한다.</li>
-<li>모든 mice treatment prior randomized되어야 한다.</li>
-<li>Statistical analysis와 sample sizes previous studies determined되었다.</li>
-<li>CT tumors downstream treatment 위해 murine GM-CSF cytokine encoding plasmid Clone한다. tac promoter와 E. coli codonoptimized murine GM-CSF cytokine(UniPort P01587) encoding geneblock(IDT) linearized p246-axe/txe stabilized plasmid assembled된다.</li>
-<li>Integrations antibiotic selection absence stably maintained되지만 frequent monitoring of lysis behavior sequencing, plate reader, microscopy 사용 expected lysis circuit과 phenotype maintenance confirm suggested된다.</li>
-<li>AHL addition final concentration 10 nM needed되어 microscopy나 plate reader time course 같은 in vitro methods lysis visualize한다.</li>
-<li>Quorum과 따라서 lysis occurs optical density(OD) 증가 위해 glucose(final concentration of 0.2%) culture added될 수 있다.</li>
-<li>Integration of this lysis operon does not affect growth kinetics and the doubling time therefore remains similar to that of wildtype EcN(~30 min).</li>
-<li>Electrocompetent SLIC strains similarly prepared되며 added modification all LB media glucose 0.2% supplementing이다.</li>
-<li>Sonication 동안 tube ice Place해 samples overheating prevent한다.</li>
-<li>본 protocol은 negative control lysate samples generate downstream studies used 위해 also used되어야 한다. Therefore, lysate should be collected from the EcN-lux vector as well.</li>
-<li>PBS can be used in lieu of RPMI since incubation with mammalian cells is not excessively long.</li>
-<li>Western blot method와 corresponding reagents 대한 more information reference found될 수 있다. Briefly, proteins were probed for 1 h with primary anti-HA antibody(Roche) and 1 hour with a rat-HRP(GE Life Sciences) at room temperature. Protein was detected using chemiluminescent substrate.</li>
-<li>본 protocol은 CT cells 사용 아래 described repeated될 수 있다.</li>
-</ol>
-<p>EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 303</p>
-<ol start="18">
-<li>Seed enough wells to account for all negative assay and flow cytometry controls including unstained cells, media only, and compensation controls.</li>
-<li>This should include lysate from both the EcN-lux-expressing PD-L plasmid and EcN-lux without a plasmid.</li>
-<li>The PD-L nanobody competes for the same epitope as the 10F.9G antibody. More details can be found in reference.</li>
-<li>Be sure to include single-fluorophore-only compensation controls.</li>
-<li>Any mouse background can be used, but for our experiments, a 6-to 8-week-old female C57BL/6 mouse was used.</li>
-<li>This volume does not need to be exact. The purpose here is to just wet the filter.</li>
-<li>After extracellular staining to detect extracellularly bound nanobody, cells can be washed, fixed, and stained for CD and intracellular CTLA-4 to assist with analysis and controls.</li>
-<li>For statistical purposes, there should be ~5 mice per group and all groups should have comparable sample sizes.</li>
-<li>Each mouse will receive a 100 μl injection per flank(200 μl per mouse if grafting both hind flanks). Be mindful to have ~30% more volume than is needed for the injections because some volume will be lost in the needle.</li>
-<li>If treating CT tumors, add SLIC-GMCSF therapeutic as well and administer an equal parts cocktail of SLIC:PD-L1nb, -SLIC:CTLA-4nb, and SLIC-GMCSF.</li>
-<li>Resuspend the pellet in a 1-mL pipette to ensure adequate dislodging of the bacterial pellet and then pour 49 mL of DSPBS and invert conical multiple times to homogenize.</li>
-<li>While the needle is still inside the tumor, move around the needle in small circles before very slowly pulling the needle out. Rapid removal of the needle will result in bacteria therapy squirting out of the dense tumor.</li>
-<li>Due to the integration of the lysis circuit, we have previously shown that only a single intratumoral injection of SLIC therapeutic strains is needed to achieve tumor reduction in the A model.</li>
-<li>After spotting the dilutions, let the agar plate dry uncovered near an open flame until the spots dry. Turning the plate over too quickly before letting it dry and putting it in the incubator will smear the spots and make it more difficult to identify which colonies belong to each dilution.</li>
-<li>Day 6~8 chosen time point range reason adaptive immune response expected peak 때문이다.</li>
+<li>세포주의 진위성과 무균 상태는 현미경으로 세포 형태를 확인해 유지해야 하며, 동물 세포주는 마이코플라스마 오염 여부를 자주 검사해야 한다.</li>
+<li>프로토콜을 간소화하기 위해 한 가지 세포주를 예로 사용했다. 그러나 면역학적으로 덜 활성인 마우스 대장암 세포주 CT26(ATCC, CRL-2638)에서도 종양 성장 지연을 확인했으며, 해당 사항은 프로토콜 전반의 추가 참고사항으로 포함했다.</li>
+<li>모든 동물 실험은 기관 동물실험윤리위원회(IACUC)의 승인을 받았다(Columbia University, 프로토콜 AC-AAAN8002 및 AC-AAAZ4470). 여기에 기술된 모든 절차는 반드시 IACUC의 승인을 받아야 한다. 모든 연구 인력은 건강 검진, 실험동물의 인도적 취급, 청정 구역 관리 등을 포함한 교육을 이수하고 승인된 프로토콜을 항시 준수해야 한다.</li>
+<li>동물 실험을 수행할 때는 마우스 성별에 따른 차이를 유념해야 한다. 결과에 영향을 미칠 수 있으므로 이를 명확히 보고해야 한다.</li>
+<li>모든 마우스는 처치 전에 무작위 배정(randomization)해야 한다.</li>
+<li>통계 분석 방법과 표본 크기는 선행 연구에 따라 결정되었다.</li>
+<li>CT26 종양의 후속 처치를 위해 마우스 GM-CSF 사이토카인을 암호화하는 플라스미드를 클로닝한다. tac 프로모터와 <em>E. coli</em> 코돈 최적화된 마우스 GM-CSF(UniProt P01587)를 암호화하는 유전자 블록(IDT)을 선형화한 p246-axe/txe 안정화 플라스미드에 조립한다.</li>
+<li>유전체 통합은 항생제 선택이 없어도 안정적으로 유지되지만, 예상한 용해 회로와 표현형이 유지되는지 확인하기 위해 시퀀싱, 플레이트 리더, 현미경으로 용해 거동을 자주 모니터링할 것을 권장한다.</li>
+<li>현미경이나 플레이트 리더 시간 경과 측정 같은 시험관 내(in vitro) 방법으로 용해를 관찰하려면 최종 농도 10 nM의 AHL을 첨가해야 한다.</li>
+<li>쿼럼 및 용해가 일어나는 광학밀도(OD)를 높이기 위해 배양액에 글루코스(최종 농도 0.2%)를 첨가할 수 있다.</li>
+<li>이 용해 오페론을 통합해도 성장 속도에는 영향을 미치지 않으므로, 배가 시간(doubling time)은 야생형 EcN(~30분)과 비슷하게 유지된다.</li>
+<li>전기천공용(electrocompetent) SLIC 균주도 유사하게 준비하되, 모든 LB 배지에 글루코스 0.2%를 추가한다.</li>
+<li>초음파 파쇄(sonication) 중에는 시료가 과열되지 않도록 튜브를 얼음 위에 둔다.</li>
+<li>본 프로토콜은 후속 연구에 사용할 음성 대조군 용해물 시료를 만드는 데에도 사용해야 한다. 따라서 EcN-lux 벡터에서도 용해물을 회수해야 한다.</li>
+<li>포유류 세포와 함께 배양하는 시간이 과도하게 길지 않으므로 RPMI 대신 PBS를 사용할 수 있다.</li>
+<li>웨스턴 블롯 방법과 관련 시약에 대한 자세한 내용은 참고문헌에서 확인할 수 있다. 간단히 말해, 실온에서 1차 항체 anti-HA(Roche)로 1시간, rat-HRP(GE Life Sciences)로 1시간 반응시킨 뒤 화학발광 기질로 단백질을 검출했다.</li>
+<li>본 프로토콜은 CT26 세포를 사용하여 아래 설명한 대로 반복할 수 있다.</li>
+<li>미염색 세포, 배지 단독, 보상 대조군을 포함해 모든 음성 분석 및 유세포 분석 대조군을 확보할 수 있을 만큼 충분한 웰을 준비한다.</li>
+<li>여기에는 PD-L1 플라스미드를 발현하는 EcN-lux의 용해물과 플라스미드가 없는 EcN-lux의 용해물이 모두 포함되어야 한다.</li>
+<li>PD-L1 나노바디는 10F.9G2 항체와 동일한 에피토프를 놓고 경쟁한다. 자세한 내용은 참고문헌을 확인한다.</li>
+<li>단일 형광물질 보상 대조군을 반드시 포함한다.</li>
+<li>어떤 마우스 배경이든 사용할 수 있지만, 본 실험에서는 6~8주령 암컷 C57BL/6 마우스를 사용했다.</li>
+<li>이 부피는 정확할 필요가 없다. 목적은 필터를 적시는 것뿐이다.</li>
+<li>세포외로 결합된 나노바디를 검출하기 위해 세포외 염색을 마친 뒤, 분석 및 대조군 확인을 돕기 위해 세포를 세척·고정하고 CD 마커와 세포내 CTLA-4를 염색할 수 있다.</li>
+<li>통계적 분석을 위해 군당 약 5마리의 마우스를 배정하고 모든 군의 표본 크기를 비슷하게 유지해야 한다.</li>
+<li>각 마우스는 옆구리당 100 μL를 주사받는다(양쪽 뒷옆구리에 이식할 경우 마리당 200 μL). 주사 과정에서 바늘에 일부 손실이 생기므로 필요량보다 약 30% 더 넉넉하게 준비한다.</li>
+<li>CT26 종양을 처치하는 경우 SLIC-GMCSF 치료제도 추가하여 SLIC:PD-L1nb, SLIC:CTLA-4nb, SLIC-GMCSF를 동일 비율로 섞은 칵테일을 투여한다.</li>
+<li>세균 펠릿이 충분히 풀리도록 1 mL 피펫으로 재현탁한 뒤 DPBS 49 mL를 붓고 튜브를 여러 번 뒤집어 균질화한다.</li>
+<li>바늘이 아직 종양 안에 있을 때 작은 원을 그리듯 천천히 움직인 뒤 매우 느리게 빼낸다. 바늘을 급하게 빼면 치밀한 종양 밖으로 세균 치료제가 뿜어져 나올 수 있다.</li>
+<li>용해 회로를 통합했기 때문에 이전 연구에서 이 모델의 종양을 줄이는 데 SLIC 치료 균주의 단회 종양 내 주사만으로 충분함을 확인했다.</li>
+<li>희석액을 점적한 뒤에는 불꽃 근처에서 뚜껑을 연 채 점적 부위가 마를 때까지 한천 배지를 말린다. 완전히 마르기 전에 배지를 너무 빨리 뒤집어 배양기에 넣으면 점적이 번져서 어떤 콜로니가 어느 희석 단계에 해당하는지 식별하기 어려워진다.</li>
+<li>6~8일째를 시점 범위로 택한 이유는 이때 적응 면역 반응이 정점에 이를 것으로 예상되기 때문이다.</li>
 </ol>
 <h2 id="3-3일째-패키징-세포에-새-배지-넣기"><a class="header" href="#3-3일째-패키징-세포에-새-배지-넣기">3. 3일째: 패키징 세포에 새 배지 넣기</a></h2>
 <ol>
@@ -1173,9 +1209,6 @@ B, C: gp100TCR + T cells (Before sorting / After sorting, Mock / gp100)</p>
 <li>
 <p>세포는 이틀에 한 번씩 배양/분주해야 한다(월·수·금). 형질도입 후 최대 3주까지 배양할 수 있다. 중요한 실험에서는 형질도입 직후 최대한 빨리, 되도록 첫 주 안에 사용한다.</p>
 </li>
-<li>
-<p>필요하면 배양 시간을 6시간으로 줄이고 그다음 단계를 그 후에 진행</p>
-</li>
 </ol>
 <h3 id="xcelligence"><a class="header" href="#xcelligence">xCELLigence</a></h3>
 <ol start="9">
@@ -1215,24 +1248,11 @@ B, C: gp100TCR + T cells (Before sorting / After sorting, Mock / gp100)</p>
 <h2 id="재료-6"><a class="header" href="#재료-6">재료</a></h2>
 <h3 id="2-293t-세포-배양"><a class="header" href="#2-293t-세포-배양">2. 293T 세포 배양</a></h3>
 <ol>
-<li>
-<p>10% FBS(v/v)를 보충한 DMEM. 4 °C 보관.</p>
-</li>
-<li>
-<p>1× PBS: Ca/Mg 없음. 실온 보관.</p>
-</li>
-<li>
-<p>0.25% 트립신-EDTA. 4 °C 보관.</p>
-</li>
-<li>
-<p>폴리-D-라이신 코팅 플레이트(주의사항 1 참고). 실온 보관.</p>
-</li>
-<li>
-<p>50-mL 튜브.</p>
-</li>
-<li>
-<p>폴리-D-라이신 코팅 플레이트(주의사항 1 참고). 실온 보관.</p>
-</li>
+<li>10% FBS(v/v)를 보충한 DMEM. 4 °C 보관.</li>
+<li>1× PBS: Ca/Mg 없음. 실온 보관.</li>
+<li>0.25% 트립신-EDTA. 4 °C 보관.</li>
+<li>폴리-D-라이신 코팅 플레이트(주의사항 1 참고). 실온 보관.</li>
+<li>50-mL 튜브.</li>
 </ol>
 <h3 id="2-형질전환"><a class="header" href="#2-형질전환">2. 형질전환</a></h3>
 <ol>
@@ -1350,20 +1370,11 @@ B, C: gp100TCR + T cells (Before sorting / After sorting, Mock / gp100)</p>
 </ol>
 <p>C - G-Rex® 조직배양 6웰 사용:</p>
 <ol>
-<li>
-<p>Vectofusin®-1(1 mg/mL 원액). -80 °C 보관.</p>
-</li>
-<li>
-<p>G-Rex® 6 멀티웰 세포배양기(주의사항 5 참고).</p>
-</li>
-<li>
-<p>50-mL 튜브.</p>
-</li>
-<li>
-<p>G-Rex® 6 멀티웰 세포배양기(주의사항 5 참고).</p>
-</li>
+<li>Vectofusin®-1(1 mg/mL 원액). -80 °C 보관.</li>
+<li>G-Rex® 6 멀티웰 세포배양기(주의사항 5 참고).</li>
+<li>50-mL 튜브.</li>
 </ol>
-<h3 id="2-형질도입-검증"><a class="header" href="#2-형질도입-검증">2.. 형질도입 검증</a></h3>
+<h3 id="2-형질도입-검증"><a class="header" href="#2-형질도입-검증">2. 형질도입 검증</a></h3>
 <ol>
 <li>Thy., CD, CD, CD, CD62L에 대한 형광표지 anti-mouse 항체와 고정 가능한 생존/사멸 염색 염료(예시 패널은 표 2 참고).</li>
 <li>FACS 완충액(1% BSA [w/v], 2 mM EDTA, 0.05% NaN₃ [w/v]).</li>
@@ -1428,18 +1439,9 @@ B, C: gp100TCR + T cells (Before sorting / After sorting, Mock / gp100)</p>
 </ol>
 <h4 id="3-day-1-293t-세포-배지-교체"><a class="header" href="#3-day-1-293t-세포-배지-교체">3.. Day 1: 293T 세포 배지 교체</a></h4>
 <ol>
-<li>
-<p>형질전환된 플레이트에서 배지를 흡인한다(3..2절 단계 4 참고).</p>
-</li>
-<li>
-<p>293T 세포 플레이트에 용기 벽을 따라 RPMI 기반 CAR T세포 배지(방법 A) 또는 TexMACS™ 기반 CAR T세포 배지(방법 B, C) 9-12 mL를 넣는다(주의사항 7 참고). 세포를 건드려 떼어내지 않도록 주의한다. 나머지 플레이트 모두에 반복한다(주의사항 8 참고).</p>
-</li>
-<li>
-<p>플레이트를 37 °C에서 하룻밤 배양한다.</p>
-</li>
-<li>
-<p>293T 세포 플레이트에 용기 벽을 따라 RPMI 기반 CAR T세</p>
-</li>
+<li>형질전환된 플레이트에서 배지를 흡인한다(3..2절 단계 4 참고).</li>
+<li>293T 세포 플레이트에 용기 벽을 따라 RPMI 기반 CAR T세포 배지(방법 A) 또는 TexMACS™ 기반 CAR T세포 배지(방법 B, C) 9-12 mL를 넣는다(주의사항 7 참고). 세포를 건드려 떼어내지 않도록 주의한다. 나머지 플레이트 모두에 반복한다(주의사항 8 참고).</li>
+<li>플레이트를 37 °C에서 하룻밤 배양한다.</li>
 </ol>
 <h3 id="3-형질도입"><a class="header" href="#3-형질도입">3. 형질도입</a></h3>
 <h4 id="3-방법-a-형질도입-촉진제-retronectin을-이용한-스피뉴큘레이션"><a class="header" href="#3-방법-a-형질도입-촉진제-retronectin을-이용한-스피뉴큘레이션">3.. 방법 A: 형질도입 촉진제 RetroNectin®을 이용한 스피뉴큘레이션</a></h4>
@@ -1489,7 +1491,7 @@ B, C: gp100TCR + T cells (Before sorting / After sorting, Mock / gp100)</p>
 </ol>
 <p><strong>Day 2: T세포 형질도입</strong></p>
 <ol>
-<li>피펫팅으로 T세포를 회수해 50-mL 튜브에 모은다. 혈구계산판으로 세포 수를 센다. 무형질도입 대조군용 세포를 따로 덮어둔다. 형질도입할 목표 수의 세포를 실온에서 300×g으로 5분간 원심분리한다. 잔류 혈청을 제거하기 위해 PBS로 T세포를 재현탁하고 다시 실온에서 300×g으로 5분간 원심분리한다.</li>
+<li>피펫팅으로 T세포를 회수해 50-mL 튜브에 모은다. 혈구계산판으로 세포 수를 센다. 무형질도입 대조군용 세포를 따로 덜어둔다. 형질도입할 목표 수의 세포를 실온에서 300×g으로 5분간 원심분리한다. 잔류 혈청을 제거하기 위해 PBS로 T세포를 재현탁하고 다시 실온에서 300×g으로 5분간 원심분리한다.</li>
 <li>바이러스 상층액에 Vectofusin®-1을 10 μg/mL가 되도록 넣고 실온에서 최대 5분간 둔다. 세척한 T세포를 바이러스 상층액/Vectofusin®-1에서 1 × 10 cells/mL로 재현탁하고 마우스 재조합 사이토카인 IL-7(10 ng/mL), IL-15(5 ng/mL)를 넣는다.</li>
 <li>조직배양용 24웰 플레이트에 웰당 1 mL씩 옮겨 담는다.</li>
 <li>파라필름으로 플레이트를 밀봉한다. 32 °C에서 800×g, 가속 4·브레이크 0 조건으로 90분간 원심분리한다(바이오해저드 로터 커버 사용).</li>
@@ -1508,25 +1510,20 @@ B, C: gp100TCR + T cells (Before sorting / After sorting, Mock / gp100)</p>
 </ol>
 <p><strong>Day 2: T세포 형질도입</strong></p>
 <ol>
-<li>부드럽게 피펫팅해 T세포를 회수하고 50-mL 튜브에 모은다. 혈구계산판으로 세포 수를 센다. 형질도입할 목표 수의 세포를 실온에서 300×g으로 5분간 원심분리한다. 잔류 혈청을 제거하기 위해 PBS로 재현탁하고 다시 실온에서 300×g으로 5분간 원심분리한다. 아울러 무형질도입 대조군용 T세포를 따로 덮어둔다.</li>
+<li>부드럽게 피펫팅해 T세포를 회수하고 50-mL 튜브에 모은다. 혈구계산판으로 세포 수를 센다. 형질도입할 목표 수의 세포를 실온에서 300×g으로 5분간 원심분리한다. 잔류 혈청을 제거하기 위해 PBS로 재현탁하고 다시 실온에서 300×g으로 5분간 원심분리한다. 아울러 무형질도입 대조군용 T세포를 따로 덜어둔다.</li>
 <li>레트로바이러스 상층액에 Vectofusin®-1을 10 μg/mL 넣고 실온에서 5분간 둔다. 세척한 T세포를 레트로바이러스 상층액에서 1 × 10 cells/mL로 재현탁하고 마우스 재조합 사이토카인 IL-7(10 ng/mL), IL-15(5 ng/mL)를 넣는다.</li>
 <li>조직배양 24웰 플레이트(방법 C1)에는 웰당 1 mL(1 × 10 세포)씩, G-Rex® 6웰 배양 플레이트(방법 C2)에는 웰당 최소 5-10 mL 부피에 5×10~1×10 세포씩 분주한다(주의사항 5 참고).</li>
 <li>37 °C에서 4시간 배양한다. 24웰 플레이트(방법 C1)에는 사이토카인이 든 CAR 배지(FBS 포함)를 추가로 1 mL, G-Rex® 웰(방법 C2)에는 10-15 mL를 더한다.</li>
 </ol>
 <p><strong>Day 3: T세포 유지 활성화(방법 C1만 해당)</strong></p>
 <ol>
-<li>
-<p>각 웰 부피의 절반(세포 1 mL)을 부드럽게 재현탁해 새 24웰 조직배양 플레이트로 옮겨 분주한다. 모든 웰에 마우스 재조합 사이토카인 IL-7(10 ng/mL), IL-15(5 ng/mL)가 든 CAR 배지 1 mL를 넣는다.</p>
-</li>
-<li>
-<p>각 웰 부피의 절반(세포 1 mL)을 부드럽게 재현탁해 새 24웰</p>
-</li>
+<li>각 웰 부피의 절반(세포 1 mL)을 부드럽게 재현탁해 새 24웰 조직배양 플레이트로 옮겨 분주한다. 모든 웰에 마우스 재조합 사이토카인 IL-7(10 ng/mL), IL-15(5 ng/mL)가 든 CAR 배지 1 mL를 넣는다.</li>
 </ol>
 <h3 id="3-car-형질도입-평가"><a class="header" href="#3-car-형질도입-평가">3. CAR 형질도입 평가</a></h3>
 <h4 id="3-45일째-car-t세포-회수"><a class="header" href="#3-45일째-car-t세포-회수">3.. 4~5일째: CAR T세포 회수</a></h4>
 <ol>
 <li>피펫팅으로 세포를 부드럽게 재현탁한다. 모든 세포를 50-mL 튜브에 모아 혈구계산판으로 수를 센다. 유세포 염색용으로 1 × 10 세포씩 나눠 96웰 원형바닥 플레이트로 옮긴다.</li>
-<li>플레이트를 800×g으로 2분간 원심분리고 PBS에 희석한 고정 가능한 생존/사멸 염색액 100 μL에 세포를 재현탁한다. 실온에서 10-20분간 배양한다.</li>
+<li>플레이트를 800×g으로 2분간 원심분리하고 PBS에 희석한 고정 가능한 생존/사멸 염색액 100 μL에 세포를 재현탁한다. 실온에서 10-20분간 배양한다.</li>
 </ol>
 <p><strong>그림 1</strong> 1일째 형질전환 배지를 9 mL의 새 배지로 교체했다. T세포는 표기된 형질도입 촉진제가 있는 상태에서 형질도입되었고 표기된 배양 시스템에서 확장되었다. 시료는 BD FACSymphony™에서 측정하고 FlowJo 10 소프트웨어로 분석했다. (a) 생존 CD 또는 CD T세포에 게이팅한 대표 유세포 플롯으로, 4일째 CAR 마커 유전자 Thy. 발현을 보여준다. (b) 표기된 형질도입 조건에서 CD 및 CD T세포의 형질도입율. (c) RetroNectin® 존재 하 스피뉴큘레이션(방법 A) 형질도입 후 CD 및 CD T세포의 CD44와 CD62L 발현 대표 플롯. TE: 형질도입 촉진제(transduction enhancer); UTD: 무형질도입(untransduced)</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-063-016.jpg" alt="그림 CAR 마커 Thy. 형질도입율 유세포 플롯(CD4/CD 게이팅)"><span class="img-wrapper"><img src="images/img-063-016.jpg" alt="그림 CAR 마커 Thy. 형질도입율 유세포 플롯(CD4/CD 게이팅)"></span></label></p>
@@ -1586,7 +1583,7 @@ Day 3: 세포 절반씩 10 × 24웰 플레이트로 분주.
 Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 기대. 전체 기대 수율 ~4 × 10.</p>
 <h2 id="감사의-글"><a class="header" href="#감사의-글">감사의 글</a></h2>
 <p>저자들은 마우스 CD CAR이 클론된 MSGV 레트로바이러스 구조체를 제공해 준 국립암연구소 외과부서의 Steven A. Rosenberg, Richard A. Morgan, Steven Feldman에게 감사를 전한다. 이 연구는 BC Cancer Research, BC Cancer Foundation, CIHR, MSHRBC Scholar Award(LE), Fondation Léon Fredericq(PL grant) 및 Canadian Cancer Society Research Training Award(GS)의 지원을 받았다.</p>
-<p><strong>그림 1</strong> 기관의 in situ 탈세포화(decellularization)로 ECM 스캐폴드를 만든다. (a) 탈세포화된 액와 림프절. (b) 폐 전이를 지닌 하대정맥엽의 탈세포화 표본(흰색 화살표). 조직에서 모든 세포가 제거된 뒤에도 기관 구조가 보존되어 화학 조성이 그대로 유지됨에 주목한다. 이 스캔폴드는 면역염색으로 ECM 성분을 표지해 형광현미경으로 확인할 수 있다. 공초점현미경과 2광자현미경을 결합하면 2차 고조파 영상(즉 섬유상 콜라겐)과 엘라스틴 자가형광을 면역염색 성분과 함께 얻어 포괄적인 ECM 지도 작성의 길이 열린다. ISDoT는 전문 수술 장비(아래 2절 참고), 미세수술 훈련(아래 3절 참고), 2광자+공초점 영상화와 영상 처리에 대한 충분한 숙련도를 요구한다. 여기서 다루는 ISDoT 응용은 유방 지방패에 위치한 일차 종양을 탈세포화하는 것이다.</p>
+<p><strong>그림 1</strong> 기관의 in situ 탈세포화(decellularization)로 ECM 스캐폴드를 만든다. (a) 탈세포화된 액와 림프절. (b) 폐 전이를 지닌 하대정맥엽의 탈세포화 표본(흰색 화살표). 조직에서 모든 세포가 제거된 뒤에도 기관 구조가 보존되어 화학 조성이 그대로 유지됨에 주목한다. 이 스캐폴드는 면역염색으로 ECM 성분을 표지해 형광현미경으로 확인할 수 있다. 공초점현미경과 2광자현미경을 결합하면 2차 고조파 영상(즉 섬유상 콜라겐)과 엘라스틴 자가형광을 면역염색 성분과 함께 얻어 포괄적인 ECM 지도 작성의 길이 열린다. ISDoT는 전문 수술 장비(아래 2절 참고), 미세수술 훈련(아래 3절 참고), 2광자+공초점 영상화와 영상 처리에 대한 충분한 숙련도를 요구한다. 여기서 다루는 ISDoT 응용은 유방 지방패에 위치한 일차 종양을 탈세포화하는 것이다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-068-017.jpg" alt="그림 ISDoT 탈세포화 ECM 스캐폴드 제작 모식도"><span class="img-wrapper"><img src="images/img-068-017.jpg" alt="그림 ISDoT 탈세포화 ECM 스캐폴드 제작 모식도"></span></label></p>
 <h2 id="재료-7"><a class="header" href="#재료-7">재료</a></h2>
 <p>주의사항 1 참고.</p>
@@ -1650,7 +1647,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p>건 가위(Walton; Fine Science Tools, cat. no. 14077-09).</p>
 </li>
 <li>
-<p>이끼 낀 Adson 겸자(Fine Science Tools, cat. no. 11027-12).</p>
+<p>유구(톱니) Adson 겸자(Fine Science Tools, cat. no. 11027-12).</p>
 </li>
 <li>
 <p>Adson 겸자(Fine Science Tools, cat. no. 11006-12); 6-0 봉합사, 삼각단면 바늘(Vicryl; Ethicon, cat. no. 6301124); 9-0 미세봉합사(BBraun, cat. no. G1048611).</p>
@@ -1669,9 +1666,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </li>
 <li>
 <p>페이퍼타월(멸균) 또는 수술용 거즈.</p>
-</li>
-<li>
-<p>스파툴라(Freer-Yasargil; Aesculap, cat.</p>
 </li>
 </ol>
 <h3 id="2-조직-준비-및-면역염색용"><a class="header" href="#2-조직-준비-및-면역염색용">2. 조직 준비 및 면역염색용</a></h3>
@@ -1716,54 +1710,22 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p>ISDoT Applied to the Topographical Analysis of Tumor-Associated ECM 59</p>
 <h3 id="2-시약-1"><a class="header" href="#2-시약-1">2. 시약</a></h3>
 <ol>
-<li>
-<p>탈이온수(Milli-Q IQ 7000, Ultrapure lab water system; Merck, cat. no. ZIQ7000T0).</p>
-</li>
-<li>
-<p>70% 에탄올(무수알코올 99.9%; plum, cat. no. 1680766). 무수알코올은 탈이온수로 70%(vol/vol)로 맞춰야 한다.</p>
-</li>
-<li>
-<p>PBS(pH 7., 10×, Gibco; Thermo Fisher Scientific, cat. no. 70011044).</p>
-</li>
-<li>
-<p>데옥시콜산나트륨(DOC; Sigma-Aldrich, cat. no. D6750-100G). DOC는 삼키면 해롭다. 보호 고무장갑을 착용하고 환기후드 안에서 작업한다.</p>
-</li>
-<li>
-<p>도데실황산나트륨(Sigma-Aldrich, cat. no. L3771). SDS는 유해하다. 피부나 눈에 닿지 않게 하고 삼키지 않는다. 보호 고무장갑을 착용하고 환기후드에서 작업한다.</p>
-</li>
-<li>
-<p>페니실린-스트렙토마이신(Gibco; Thermo Fisher Scientific, cat. no. 15140122).</p>
-</li>
-<li>
-<p>아지화나트륨(Sigma-Aldrich, cat. no. 08591-1ML-F). 아지화나트륨은 특히 수생 생물에 환경 유해물질이다. 환기후드에서 작업하고 소속 기관 지침에 따라 폐기한다.</p>
-</li>
-<li>
-<p>페니실린-스트렙토마이신(Gibco; Thermo Fisher Sci</p>
-</li>
+<li>탈이온수(Milli-Q IQ 7000, Ultrapure lab water system; Merck, cat. no. ZIQ7000T0).</li>
+<li>70% 에탄올(무수알코올 99.9%; plum, cat. no. 1680766). 무수알코올은 탈이온수로 70%(vol/vol)로 맞춰야 한다.</li>
+<li>PBS(pH 7., 10×, Gibco; Thermo Fisher Scientific, cat. no. 70011044).</li>
+<li>데옥시콜산나트륨(DOC; Sigma-Aldrich, cat. no. D6750-100G). DOC는 삼키면 해롭다. 보호 고무장갑을 착용하고 환기후드 안에서 작업한다.</li>
+<li>도데실황산나트륨(Sigma-Aldrich, cat. no. L3771). SDS는 유해하다. 피부나 눈에 닿지 않게 하고 삼키지 않는다. 보호 고무장갑을 착용하고 환기후드에서 작업한다.</li>
+<li>페니실린-스트렙토마이신(Gibco; Thermo Fisher Scientific, cat. no. 15140122).</li>
+<li>아지화나트륨(Sigma-Aldrich, cat. no. 08591-1ML-F). 아지화나트륨은 특히 수생 생물에 환경 유해물질이다. 환기후드에서 작업하고 소속 기관 지침에 따라 폐기한다.</li>
 </ol>
 <h3 id="2-면역염색"><a class="header" href="#2-면역염색">2. 면역염색</a></h3>
 <ol>
-<li>
-<p>탈이온수(Milli-Q IQ 7000, Ultrapure lab water system; Merck, cat. no. ZIQ7000T0).</p>
-</li>
-<li>
-<p>혈청(정상 당나귀 혈청; Jackson ImmunoResearch, cat. no. 017-000-121).</p>
-</li>
-<li>
-<p>우혈청알부민(fraction V, standard grade, lyophilized; Serva, cat. no. 11930.03).</p>
-</li>
-<li>
-<p>Tween 20(Sigma-Aldrich, cat. no. P9416-50ML).</p>
-</li>
-<li>
-<p>PBS(pH 7., 10×, Gibco; Thermo Fisher Scientific, cat. no. 70011044).</p>
-</li>
-<li>
-<p>1차 항체(표 1).</p>
-</li>
-<li>
-<p>PBS(pH 7., 10×, Gibco; Thermo Fisher</p>
-</li>
+<li>탈이온수(Milli-Q IQ 7000, Ultrapure lab water system; Merck, cat. no. ZIQ7000T0).</li>
+<li>혈청(정상 당나귀 혈청; Jackson ImmunoResearch, cat. no. 017-000-121).</li>
+<li>우혈청알부민(fraction V, standard grade, lyophilized; Serva, cat. no. 11930.03).</li>
+<li>Tween 20(Sigma-Aldrich, cat. no. P9416-50ML).</li>
+<li>PBS(pH 7., 10×, Gibco; Thermo Fisher Scientific, cat. no. 70011044).</li>
+<li>1차 항체(표 1).</li>
 </ol>
 <h3 id="2-2차-항체"><a class="header" href="#2-2차-항체">2. 2차 항체</a></h3>
 <ol>
@@ -1874,11 +1836,10 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>음성 대조군 용액: 해동한 뒤 1× PBS에 혈청 3%(vol/vol)를 넣어 준비한다.</li>
 <li>세척 용액: 1× PBS에 Tween 20 0.05%(vol/vol)를 넣어 준비한다.</li>
 <li>2차 항체 용액: 해동한 뒤 1× PBS에 혈청 3%(vol/vol)를 넣어 준비한다. 2차 항체를 골라 1:1000(vol/vol) 농도로 넣는다. 어떤 1차·2차 항체를 조합할지 미리 계획한다. 1차 항체는 특정 숙주 동물에서 생산되며 선택한 2차 항체는 그 숙주 종에 반응해야 한다. 여러 1차 항체를 동시에 쓸 때는 서로 다른 숙주 종에서 생산된 것인지 확인한다.</li>
-<li>보관 용액: 탈이온수에 페니실린-스트렙토마이신(1% [vol/vol])과 최종 농도 0. μM의 아지화나트륨을 넣는다. 4 °C에서 최대 6개월 보관.</li>
+<li>보관 용액: 탈이온수에 페니실린-스트렙토마이신(1% [vol/vol])과 최종 농도 0. μM의 아지화나트륨을 넣는다. 4 °C에서 최대 6개월 보관한다.</li>
 </ol>
 <h4 id="3-2광자-현미경-설정"><a class="header" href="#3-2광자-현미경-설정">3.. 2광자 현미경 설정</a></h4>
-<p>면역염색된 탈세포화 조직은 파장 가변(690-1040 nm) Ti-sapphire 레이저와 super continuum WLL, HCX PL APO lambda blue 20× 0. NA IMM UV 대물렌즈를 장착한 역상현미경으로 촬영했다. 섬유상 콜라겐은 892 nm 2광자 여기의 SHG(second harmonic generation)로 검출했으며 426-446 nm 사이의 방출광을 하이브리드 검출기로 받았다. Alexa Fluor 488 면역염색은 같은 892-nm 2광자 여기로 동시에 들뜨게 하고 방출광은 PMT 검출기로 505-550 nm 사이에서 수집했다. Alexa Fluor 555, 594, 647로 염색한 탈세포화 조직은 모두 super continuum WLL로 순차적으로 여기했고 방출광은 하이브리드 검출기로 검출했다. 모든 이미지는 후방산란광(backscattered light)이며 최소 1024 × 1024 픽셀, 100-200 Hz 해상도로 촬영했다.</p>
-<p>ISDoT Applied to the Topographical Analysis of Tumor-Associated ECM 67</p>
+<p>면역염색된 탈세포화 조직은 파장 가변(690–1040 nm) Ti-sapphire 레이저, super continuum 백색광 레이저(WLL), HCX PL APO lambda blue 20× 0. NA IMM UV 대물렌즈를 장착한 역상현미경으로 촬영했다. 섬유상 콜라겐은 892 nm 2광자 여기의 2차 고조파 생성(SHG)으로 검출했으며, 426–446 nm 범위의 방출광을 하이브리드 검출기로 수집했다. Alexa Fluor 488 면역염색은 같은 892 nm 2광자 여기로 동시에 들뜨게 하고 방출광은 PMT 검출기로 505–550 nm 범위에서 수집했다. Alexa Fluor 555, 594, 647로 염색한 탈세포화 조직은 모두 super continuum WLL로 순차 여기하고 방출광은 하이브리드 검출기로 검출했다. 모든 이미지는 후방산란광(backscattered light)으로, 최소 1024 × 1024 픽셀, 100–200 Hz 해상도 조건에서 촬영했다.</p>
 <h3 id="3-절차"><a class="header" href="#3-절차">3. 절차</a></h3>
 <p>이 절은 유방 지방패 일차 유방암 종양, 림프 전이, 폐 전이를 탈세포화하기 위해 필요한 준비 및 수술 절차를 설명한다. 모든 실험은 정부 및 소속 기관 규정을 따라야 한다.</p>
 <h4 id="3-준비-1"><a class="header" href="#3-준비-1">3.. 준비</a></h4>
@@ -1892,42 +1853,24 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>Dumont 미세겸자와 미세 스프링 가위로 검상돌기 높이에서 흉근육을 절단해 늑골과 늑간근을 드러낸다. 톱니 가위로 좌우 여섯 번째 늑간 공간을 절개한다. 흉골을 수평으로 절단해 흉강 입구를 만든다. 늑간근 절개 시 폐를 자르지 않도록 주의한다. PBS로 조직을 수시로 적신다.</li>
 <li>톱니 가위로 흉골 정중선을 따라 절개한다(흉골절개술). 양쪽 흉벽을 들어 올려 고정하고 흉강 내용물을 드러낸다.</li>
 <li>양극 전극으로 흉골 내면을 따라 주행하는 혈관다발과, 복강 입구 위쪽 구간의 대정맥을 소작한다. 대정맥은 나중에 카테터 삽입을 위해 남겨둔다(또는 클램프 적용 겸자와 미세혈관 클램프로 잠그거나 미세봉합사로 결찰 후 절단할 수도 있다).</li>
-<li>Adson 겸자와 Mayo 가위로 요추와 피부 사이에 터널을 만든다. 가사가 지나갈 만큼 충분히 넓어야 한다. 대동맥을 가로지르는(열어주는) 축과 척추를 따라 마우스 몸통을 두 반으로 절단한다. 터널을 통과하며 피부부터 대동맥, 척추, 늑골 순으로 자르고 이어 일차 유방종양 아래쪽 피부를 절개한다.</li>
+<li>Adson 겸자와 Mayo 가위로 요추와 피부 사이에 터널을 만든다. 가위가 지나갈 만큼 충분히 넓어야 한다. 대동맥을 가로지르는(열어주는) 축과 척추를 따라 마우스 몸통을 두 반으로 절단한다. 터널을 통과하며 피부부터 대동맥, 척추, 늑골 순으로 자르고 이어 일차 유방종양 아래쪽 피부를 절개한다.</li>
 </ol>
 <h4 id="3-좌쇄골하동맥과-심폐-복합체즉-일차-종양-액와-전이-폐-전이-영역-조직-탈세포화-수술"><a class="header" href="#3-좌쇄골하동맥과-심폐-복합체즉-일차-종양-액와-전이-폐-전이-영역-조직-탈세포화-수술">3.. 좌쇄골하동맥과 심폐 복합체(즉 일차 종양, 액와 전이, 폐 전이) 영역 조직 탈세포화 수술</a></h4>
 <ol>
-<li>
-<p>링 끝 미세겸자와 Dumont 겸자로 흉선을 떼어내고 대동맥 분지부, 대동맥궁, 주요 혈관을 드러낸다. 아래 조직, 특히 흉선 아래 정맥을 다치지 않게 주의한다.</p>
-</li>
-<li>
-<p>링 끝 미세겸자와 Dumont 미세겸자로 좌두갑정맥을 조심스럽게 박리해 내고 대동맥궁이 아래 조직에서 나오는 부위를 떼어 좌쇄골하동맥을 노출시킨다.</p>
-</li>
-<li>
-<p>Dumont 미세겸자와 클램프 적용 겸자로 좌총경동맥 분지 뒤쪽 대동맥궁을 클램프로 잠근다. 또는 9-0 미세봉합사로 대동맥을 결찰해도 된다.</p>
-</li>
-<li>
-<p>앞서 대동맥에 낸 개구부(단계 7 참고)를 통해 24게이지 카테터를 대동맥에 삽입한다. 카테터가 좌쇄골하동맥 분지부에 닿으면 약 1 cm 뒤로 빼낸다. 매 삽입 시 카테터가 혈관에 들어가는 즉시 바늘을 빼내 시약이 새거나 불완전 탈세포화로 이어지는 천공·파열을 막는다.</p>
-</li>
-<li>
-<p>Dumont 미세겸자, Castroviejo 미세바늘집게, 9-0 봉합사로 카테터 끝에서 5 mm 아래에 한 땀, 그리고 그보다 1 cm 아래에 두 땀을 더 놓는다. 마지막으로 Halsey 바늘집게, Adson 겸자, 6-0 봉합사로 척추와 카테터를 감싸는 땀을 놓아 카테터가 빠지지 않게 한다(그림 3b). 시약 역류와 카테터 탈락을 막으려면 모든 땀이 단단해야 하며 미세봉합실이 끊어지지 않게 조심한다. 고정 봉합이 충분하다면 26게이지 카테터를 써도 된다.</p>
-</li>
-<li>
-<p>하행 흉부 대정맥에 26게이지 카테터를 삽입하고 우심방 입구에 닿을 때까지 밀어 넣는다. 9-0 봉합사 세 땀으로 고정한다. 정맥 카테터를 심장까지 밀어 넣지 않는다. 심방이 다친다.</p>
-</li>
-<li>
-<p>미세가위로 정중 윤상갑상연대와 근육을 절단해 기관 입구를 연다. 24-G 카테터를 기관에 삽입하고 기관분지부에 걸릴 때까지 진행한다. 6-0 봉합사 세 땀으로 고정한다. 기관을 찢거나 뚫지 않게 주의한다.</p>
-</li>
-<li>
-<p>하행 흉부 대정맥에 26게이지 카테터를 삽입하고 우심방 입구에 닿을</p>
-</li>
+<li>링 끝 미세겸자와 Dumont 겸자로 흉선을 떼어내고 대동맥 분지부, 대동맥궁, 주요 혈관을 드러낸다. 아래 조직, 특히 흉선 아래 정맥을 다치지 않게 주의한다.</li>
+<li>링 끝 미세겸자와 Dumont 미세겸자로 좌두갑정맥을 조심스럽게 박리해 내고 대동맥궁이 아래 조직에서 나오는 부위를 떼어 좌쇄골하동맥을 노출시킨다.</li>
+<li>Dumont 미세겸자와 클램프 적용 겸자로 좌총경동맥 분지 뒤쪽 대동맥궁을 클램프로 잠근다. 또는 9-0 미세봉합사로 대동맥을 결찰해도 된다.</li>
+<li>앞서 대동맥에 낸 개구부(단계 7 참고)를 통해 24게이지 카테터를 대동맥에 삽입한다. 카테터가 좌쇄골하동맥 분지부에 닿으면 약 1 cm 뒤로 빼낸다. 매 삽입 시 카테터가 혈관에 들어가는 즉시 바늘을 빼내 시약이 새거나 불완전 탈세포화로 이어지는 천공·파열을 막는다.</li>
+<li>Dumont 미세겸자, Castroviejo 미세바늘집게, 9-0 봉합사로 카테터 끝에서 5 mm 아래에 한 땀, 그리고 그보다 1 cm 아래에 두 땀을 더 놓는다. 마지막으로 Halsey 바늘집게, Adson 겸자, 6-0 봉합사로 척추와 카테터를 감싸는 땀을 놓아 카테터가 빠지지 않게 한다(그림 3b). 시약 역류와 카테터 탈락을 막으려면 모든 땀이 단단해야 하며 미세봉합실이 끊어지지 않게 조심한다. 고정 봉합이 충분하다면 26게이지 카테터를 써도 된다.</li>
+<li>하행 흉부 대정맥에 26게이지 카테터를 삽입하고 우심방 입구에 닿을 때까지 밀어 넣는다. 9-0 봉합사 세 땀으로 고정한다. 정맥 카테터를 심장까지 밀어 넣지 않는다. 심방이 다친다.</li>
+<li>미세가위로 정중 윤상갑상연대와 근육을 절단해 기관 입구를 연다. 24-G 카테터를 기관에 삽입하고 기관분지부에 걸릴 때까지 진행한다. 6-0 봉합사 세 땀으로 고정한다. 기관을 찢거나 뚫지 않게 주의한다.</li>
 </ol>
 <h3 id="3-탈세포화"><a class="header" href="#3-탈세포화">3. 탈세포화</a></h3>
 <ol>
 <li>카테터 삽입된 마우스를 스티로폼 트레이에 놓고 바늘로 카테터를 트레이에 고정한다. Luer 커넥터로 카테터를 실리콘 튜빙에 연결한다. 실리콘 튜빙은 페리스탈틱 펌프와 시약 저장조에 연결한다. 페리스탈틱 펌프 유량을 200 μL/min(24시간당 288 mL)으로 맞춘다.</li>
-<li>탈이온수 H₂O로 2시간 관류한다.</li>
+<li>탈이온수(H₂O)로 2시간 관류한다.</li>
 </ol>
-<p>ISDoT Applied to the Topographical Analysis of Tumor-Associated ECM 69</p>
-<p><strong>그림 3</strong> ECM 영상. (a) 일차 유방암 종양이 있는 마우스 유방 지방패의 타일식 z-stack 재구성. (b) 전이성 액와 림프절의 z-stack 재구성. (c) 마우스 폐 실질의 z-stack 재구성. (d) 마우스 유방 지방팔 말초신경줄기의 z-stack 재구성. 모든 스케일바는 마이크론 단위</p>
+<p><strong>그림 3</strong> ECM 영상. (a) 일차 유방암 종양이 있는 마우스 유방 지방패의 타일식 z-stack 재구성. (b) 전이성 액와 림프절의 z-stack 재구성. (c) 마우스 폐 실질의 z-stack 재구성. (d) 마우스 유방 지방패 말초신경줄기의 z-stack 재구성. 모든 스케일바는 마이크론(μm) 단위.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-081-019.jpg" alt="그림 ECM 영상 montage(collagen IV/SHG/nidogen 1/laminin)"><span class="img-wrapper"><img src="images/img-081-019.jpg" alt="그림 ECM 영상 montage(collagen IV/SHG/nidogen 1/laminin)"></span></label></p>
 <ol start="3">
 <li>DOC 용액으로 하룻밤(18시간) 관류한다.</li>
@@ -1941,22 +1884,12 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>1차 항체 용액과 음성 대조군 용액을 준비한다. 조직 용기에서 차단 용액을 버리고 시험 조직에는 1차 항체 용액을, 음성 대조군에는 대조군 용액을 넣는다. 샘플이 완전히 잠기도록 충분히 넣는다. 튜브에 라벨을 붙여 로킹 테이블에 하룻밤 둔다. 20-24시간 배양을 권장한다.</li>
 <li>세척 용액을 준비한다. 조직 용기의 1차 항체 용액을 버리고 샘플이 완전히 잠길 만큼 세척 용액을 넣는다. 로킹 테이블에서 1시간 둔 뒤 세척 용액을 버리고 새 용액을 넣는다. 다섯 번 세척 사이클을 돌릴 때까지 반복한다.</li>
 <li>2차 항체 용액을 준비한다. 조직의 세척 용액을 버리고 음성 대조군 샘플 포함 전체에 2차 항체 용액을 넣는다. 알루미늄 포일로 감싸 빛을 차단하고 로킹 테이블에 하룻밤 둔다.</li>
-<li>조직 용기의 용액을 버리고 세척 용액을 넣는다. 로킹 테이블에서 1시간 둔 뒤 용액을 빼내 새 용액으로 채운다. 세 번 세척 사이클을 반복한 뒤 보관 용액으로 용기를 채운다. 조직은 +4 °C에서 최대 6개월 보관 가능하지만 형광 감쇠를 피하려면 최대한 빨리 촬영 단계로 넘어가는 것이 좋다.</li>
+<li>조직 용기의 용액을 버리고 세척 용액을 넣는다. 로킹 테이블에서 1시간 둔 뒤 용액을 빼내고 새 용액으로 채운다. 세 번 세척 사이클을 반복한 뒤 보관 용액으로 용기를 채운다. 조직은 +4 °C에서 최대 6개월 보관 가능하지만, 형광 감쇠를 피하려면 최대한 빨리 촬영 단계로 넘어가는 것이 좋다.</li>
 </ol>
-<p>ISDoT Applied to the Topographical Analysis of Tumor-Associated ECM 71</p>
-<ol start="3">
-<li>
-<p>다광자/공초점 형광현미경 촬영용 탈세포화 조직 준비</p>
-</li>
-<li>
-<p>링 끝 미세겸자로 탈세포화 조직을 글래스바닥 접시에 조심스럽게 옮긴다. 촬영하고 싶은 면이 아래를 향하도록 글래스바닥에 놓는다. 피펫으로 여분의 보관 용액 한두 방울을 조직에 더해 말라붙지 않게 한다. 조직이 액체 속에서 떠다니지 않고 글래스바닥에 붙어 있는지 확인한다.</p>
-</li>
-<li>
-<p>깨끗이 닦은 대물렌즈 위에 침지액(여기서는 물) 한 방울을 올리고 글래스바닥 접시를 원형 프레임 마운트 홀더에 얹는다. 렌즈를 올려 물방울이 접시 바닥에 닿게 한다. 형광 광원(램프)을 켜고 샘플에 초점을 맞춘다. 촬영하고 싶은 영역으로 이동·배치한다. 레이저 영상 획득으로 넘어가기 전에 형광등은 끈다.</p>
-</li>
-<li>
-<p>링 끝 미세겸자로 탈세포화 조직을 글래스바닥 접시에 조심스럽게 옮긴</p>
-</li>
+<h4 id="3-다광자공초점-형광현미경-촬영용-탈세포화-조직-준비"><a class="header" href="#3-다광자공초점-형광현미경-촬영용-탈세포화-조직-준비">3.. 다광자/공초점 형광현미경 촬영용 탈세포화 조직 준비</a></h4>
+<ol>
+<li>링 끝 미세겸자로 탈세포화 조직을 글래스바닥 접시에 조심스럽게 옮긴다. 촬영하고 싶은 면이 아래를 향하도록 글래스바닥에 놓는다. 피펫으로 여분의 보관 용액 한두 방울을 조직에 더해 말라붙지 않게 한다. 조직이 액체 속에서 떠다니지 않고 글래스바닥에 붙어 있는지 확인한다.</li>
+<li>깨끗이 닦은 대물렌즈 위에 침지액(여기서는 물) 한 방울을 올리고 글래스바닥 접시를 원형 프레임 마운트 홀더에 얹는다. 렌즈를 올려 물방울이 접시 바닥에 닿게 한다. 형광 광원(램프)을 켜고 샘플에 초점을 맞춘다. 촬영하고 싶은 영역으로 이동·배치한다. 레이저 영상 획득으로 넘어가기 전에 형광등은 끈다.</li>
 </ol>
 <h3 id="3-영상-획득"><a class="header" href="#3-영상-획득">3. 영상 획득</a></h3>
 <p>컴퓨터 제어로 전환하고 사용하는 레이저에 따라 백색광 또는 2광자 레이저 live 모드로 들어간다. 둘 다 쓴다면 2광자 레이저부터 시작한다. 형광 소광을 피하기 위해 레이저 출력을 낮춘다. 선택한 형광물질에 맞춰 검출기(하이브리드 및 PMT)를 고르고 조절한다. 동시 획득 또는 순차 획득 중 하나를 고른다. 레이저 파장, 출력, 게인, 오프셋을 조절한다. 핀홀, 픽셀 크기, 픽셀 체류 시간, 평균화, 줌을 조절한다. 음성 대조군이 검출기에서 신호를 내지 않는지 확인하는 것을 잊지 않는다. z-제어를 스크롤해 z 범위를 정하고 시작점과 끝점을 지정한다. 부피(z-stack) 안 이미지 수는 목적에 맞게 그때그때 고른다. 이미지를 획득한다. 같은 샘플을 오래 촬영할 계획이라면 보관 용액이 항상 샘플을 적시고 있고 대물렌즈의 침지액이 마르지 않는지 확인한다(주의사항 4-6 참고).</p>
@@ -1971,21 +1904,11 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </ol>
 <h2 id="재료-8"><a class="header" href="#재료-8">재료</a></h2>
 <p>별도 명시가 없는 한 모든 용액은 실온에서 MilliQ 물로 준비했다.</p>
-<p>별도 명시가 없는 한 모든 용액은 실온에서 MilliQ 물로 준비했다.</p>
 <h3 id="2-입자-분산액-준비"><a class="header" href="#2-입자-분산액-준비">2. 입자 분산액 준비</a></h3>
 <ol>
-<li>
-<p>Nutlin-3a(Nut, Sigma-Aldrich, SML0580). -20 °C 보관.</p>
-</li>
-<li>
-<p>PNPs: apolipoprotein E 유래 펩타이드(GenScript, 서열 CWGLRKLRKRLLR)로 기능화된 P(VDF-TrFE)(45:65, Piezotech) 나노입자(주의사항 1 참고). 4 °C 보관.</p>
-</li>
-<li>
-<p>Nut-PNPs: nutlin-3a를 적재한 PNPs. 4 °C 보관.</p>
-</li>
-<li>
-<p>PNPs: apolipoprotein E 유래 펩타이드(GenScr</p>
-</li>
+<li>Nutlin-3a(Nut, Sigma-Aldrich, SML0580). -20 °C 보관.</li>
+<li>PNPs: apolipoprotein E 유래 펩타이드(GenScript, 서열 CWGLRKLRKRLLR)로 기능화된 P(VDF-TrFE)(45:65, Piezotech) 나노입자(주의사항 1 참고). 4 °C 보관.</li>
+<li>Nut-PNPs: nutlin-3a를 적재한 PNPs. 4 °C 보관.</li>
 </ol>
 <h3 id="2-세포-배양-1"><a class="header" href="#2-세포-배양-1">2. 세포 배양</a></h3>
 <ol>
@@ -1998,81 +1921,31 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>세포배양 플라스크(T75)와 플레이트(96웰, 12웰).</li>
 <li>5-, 10-, 25-mL 혈청학적 피펫.</li>
 <li>멸균 15-mL 원추튜브.</li>
-</ol>
-<p>76 Özlem Şen et al.</p>
-<ol start="10">
-<li>
-<p>혈구계산판.</p>
-</li>
-<li>
-<p>글래스 커버글라스.</p>
-</li>
-<li>
-<p>1.5-2-mL 플라스틱 튜브.</p>
-</li>
-<li>
-<p>10-, 200-, 1000-μL 피펫과 멸균 팁.</p>
-</li>
-<li>
-<p>폐기물 용기.</p>
-</li>
-<li>
-<p>10-, 200-, 1000-μL 피펫과 멸균 팁.</p>
-</li>
+<li>혈구계산판.</li>
+<li>글래스 커버글라스.</li>
+<li>1.5–2 mL 플라스틱 튜브.</li>
+<li>10-, 200-, 1000-μL 피펫과 멸균 팁.</li>
+<li>폐기물 용기.</li>
 </ol>
 <h3 id="2-스크래치이동-분석"><a class="header" href="#2-스크래치이동-분석">2. 스크래치/이동 분석</a></h3>
 <ol>
-<li>
-<p>배양 인서트 2웰 시스템(Ibidi, 80209).</p>
-</li>
-<li>
-<p>12웰 플레이트.</p>
-</li>
-<li>
-<p>멸균 트위저.</p>
-</li>
-<li>
-<p>Ca⁺과 Mg⁺이 있는 PBS(Sigma-Aldrich, D8662).</p>
-</li>
-<li>
-<p>Calcein(Invitrogen, C3099). -20 °C 보관.</p>
-</li>
-<li>
-<p>Ca⁺과 Mg⁺이 있는 PBS(Sigma-Aldrich, D8662</p>
-</li>
+<li>배양 인서트 2웰 시스템(Ibidi, 80209).</li>
+<li>12웰 플레이트.</li>
+<li>멸균 트위저.</li>
+<li>Ca⁺과 Mg⁺이 있는 PBS(Sigma-Aldrich, D8662).</li>
+<li>Calcein(Invitrogen, C3099). -20 °C 보관.</li>
 </ol>
 <h3 id="2-f-g-actin-비율"><a class="header" href="#2-f-g-actin-비율">2. f-/g-Actin 비율</a></h3>
 <ol>
-<li>
-<p>4% (w/v) 파라포름알데히드(PFA, Sigma-Aldrich, 158127) 용액: PBS 80 mL에 PFA 4 g을 넣고 환기후드 안 교반판에서 60 °C로 가열한다. 1 M 수산화나트륨(NaOH, Sigma-Aldrich, 567530) 1 mL를 넣고 PFA가 녹을 때까지 부드럽게 저어준다. 1 M 염산(HCl, Sigma Aldrich, 320331)으로 pH를 7.4로 맞춘 뒤 PBS로 최종 부피를 100 mL로 맞춘다(주의사항 3 참고).</p>
-</li>
-<li>
-<p>배양 인서트 2웰 시스템(Ibidi, 80209).</p>
-</li>
-<li>
-<p>12웰 플레이트.</p>
-</li>
-<li>
-<p>멸균 트위저.</p>
-</li>
-<li>
-<p>Ca⁺, Mg⁺이 있는 PBS.</p>
-</li>
-<li>
-<p>Triton X-100(Sigma-Aldrich, T8787).</p>
-</li>
-<li>
-<p>TRITC-phalloidin(Sigma-Aldrich, P1951). -20 °C 보관.</p>
-</li>
-<li>
-<p>Deoxyribonuclease I conjugate(Invitrogen, D12371). -20 °C 보관.</p>
-</li>
-<li>
-<p>Hoechst 33342(Invitrogen, H1399). -20 °C 보관.</p>
-</li>
-<li>
-<p>Deoxyribonuclease I conjugate(Invitro</p>
-</li>
+<li>4% (w/v) 파라포름알데히드(PFA, Sigma-Aldrich, 158127) 용액: PBS 80 mL에 PFA 4 g을 넣고 환기후드 안 교반판에서 60 °C로 가열한다. 1 M 수산화나트륨(NaOH, Sigma-Aldrich, 567530) 1 mL를 넣고 PFA가 녹을 때까지 부드럽게 저어준다. 1 M 염산(HCl, Sigma Aldrich, 320331)으로 pH를 7.4로 맞춘 뒤 PBS로 최종 부피를 100 mL로 맞춘다(주의사항 3 참고).</li>
+<li>배양 인서트 2웰 시스템(Ibidi, 80209).</li>
+<li>12웰 플레이트.</li>
+<li>멸균 트위저.</li>
+<li>Ca⁺, Mg⁺이 있는 PBS.</li>
+<li>Triton X-100(Sigma-Aldrich, T8787).</li>
+<li>TRITC-phalloidin(Sigma-Aldrich, P1951). -20 °C 보관.</li>
+<li>Deoxyribonuclease I conjugate(Invitrogen, D12371). -20 °C 보관.</li>
+<li>Hoechst 33342(Invitrogen, H1399). -20 °C 보관.</li>
 </ol>
 <h3 id="2-trans-well-침습-분석"><a class="header" href="#2-trans-well-침습-분석">2. Trans-Well 침습 분석</a></h3>
 <ol>
@@ -2086,7 +1959,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>면봉.</li>
 <li>96웰 투명바닥 백색 플레이트.</li>
 </ol>
-<p>Cell Cytoskeleton Modifications upon Piezo-Stimulation 77</p>
 <h3 id="2-장비-1"><a class="header" href="#2-장비-1">2. 장비</a></h3>
 <ol>
 <li>세포배양 후드(MSC-Advantage™ Class II Biological Safety Cabinets, Thermo Fisher Scientific).</li>
@@ -2104,22 +1976,12 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>NIS-Elements 소프트웨어(Nikon).</li>
 <li>R 소프트웨어(https://www.r-project.org/)를 사용한 ANOVA 모수검정 및 Tukey’s HSD 사후검정.</li>
 </ol>
-<p>방법</p>
-<p>방법</p>
+<h2 id="방법"><a class="header" href="#방법">방법</a></h2>
 <h3 id="3-입자-분산액-준비"><a class="header" href="#3-입자-분산액-준비">3. 입자 분산액 준비</a></h3>
 <ol>
-<li>
-<p>디메틸설폭사이드(DMSO)에 Nut 5 mM 원액을 만든다. 4 °C 보관.</p>
-</li>
-<li>
-<p>출력 8 W로 PNPs와 Nut-PNPs를 2분간 초음파 처리한다.</p>
-</li>
-<li>
-<p>완전 배지에서 PNPs와 Nut-PNPs를 500 μg/mL로 준비한다.</p>
-</li>
-<li>
-<p>출력 8 W로 PNPs와 Nut-PNPs를 2분간 초음파 처리한다.</p>
-</li>
+<li>디메틸설폭사이드(DMSO)에 Nut 5 mM 원액을 만든다. 4 °C 보관.</li>
+<li>출력 8 W로 PNPs와 Nut-PNPs를 2분간 초음파 처리한다.</li>
+<li>완전 배지에서 PNPs와 Nut-PNPs를 500 μg/mL로 준비한다.</li>
 </ol>
 <h3 id="3-세포-파종"><a class="header" href="#3-세포-파종">3. 세포 파종</a></h3>
 <p>모든 용액은 수욕조에서 37 °C로 데워야 한다. 시작 전 작업 영역과 모든 시약을 70% (v/v) 에탄올로 철저히 소독한다(주의사항 4 참고). 일상 청소 외에 작업 중에도, 특히 액체가 흘렀을 때 작업면을 70% (v/v) 에탄올로 닦는다.</p>
@@ -2129,39 +1991,15 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>배양 플라스크에서 배지를 버린다.</li>
 <li>Ca⁺, Mg⁺ 없는 PBS 5 mL로 세포를 씻는다(주의사항 5 참고).</li>
 <li>배양 플라스크에서 PBS를 제거한다.</li>
-</ol>
-<p>78 Özlem Şen et al.</p>
-<ol start="6">
-<li>
-<p>트립신/EDTA 3 mL를 플라스크에 넣어 세포층을 덮는다.</p>
-</li>
-<li>
-<p>37 °C에서 5분간 배양한다(주의사항 6 참고).</p>
-</li>
-<li>
-<p>위상차현미경으로 세포가 떨어졌는지 확인한다(주의사항 7 참고).</p>
-</li>
-<li>
-<p>트립신/EDTA 작용을 멈추려고 완전 배지 6 mL(떼어내는 데 쓴 트립신/EDTA의 두 배 부피)를 넣는다.</p>
-</li>
-<li>
-<p>세포를 15-mL 원추튜브로 옮기고 600 g으로 5분간 원심분리한다(주의사항 8 참고).</p>
-</li>
-<li>
-<p>상층액을 버린다.</p>
-</li>
-<li>
-<p>완전 배지 1 mL로 세포 펠릿을 재현탁한다.</p>
-</li>
-<li>
-<p>세포 계수기(혈구계산판)로 총 세포 수를 구한다.</p>
-</li>
-<li>
-<p>이후 각 프로토콜에 필요한 파종 밀도로 세포 현탁액을 희석한다.</p>
-</li>
-<li>
-<p>세포 계수기(혈구계산판)로 총 세포 수를 구한다.</p>
-</li>
+<li>트립신/EDTA 3 mL를 플라스크에 넣어 세포층을 덮는다.</li>
+<li>37 °C에서 5분간 배양한다(주의사항 6 참고).</li>
+<li>위상차현미경으로 세포가 떨어졌는지 확인한다(주의사항 7 참고).</li>
+<li>트립신/EDTA 작용을 멈추려고 완전 배지 6 mL(떼어내는 데 쓴 트립신/EDTA의 두 배 부피)를 넣는다.</li>
+<li>세포를 15-mL 원추튜브로 옮기고 600 g으로 5분간 원심분리한다(주의사항 8 참고).</li>
+<li>상층액을 버린다.</li>
+<li>완전 배지 1 mL로 세포 펠릿을 재현탁한다.</li>
+<li>세포 계수기(혈구계산판)로 총 세포 수를 구한다.</li>
+<li>이후 각 프로토콜에 필요한 파종 밀도로 세포 현탁액을 희석한다.</li>
 </ol>
 <h3 id="3-이동-분석"><a class="header" href="#3-이동-분석">3. 이동 분석</a></h3>
 <ol>
@@ -2179,8 +2017,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>ImageJ 소프트웨어의 “Wound Healing” 플러그인으로 이미지를 분석한다.</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-091-020.jpg" alt="그림 calcein 염색 T98G 이동분석 대표 형광 이미지"><span class="img-wrapper"><img src="images/img-091-020.jpg" alt="그림 calcein 염색 T98G 이동분석 대표 형광 이미지"></span></label></p>
-<p>Cell Cytoskeleton Modifications upon Piezo-Stimulation 79</p>
-<p><strong>그림 1</strong> 이동 분석 중 t = 0 h와 t = 24 h에서 calcein으로 염색한 T98G 세포의 대표 형광 이미지. (Elsevier 허락 하에 에서 재인용)</p>
+<p><strong>그림 1</strong> 이동 분석 중 t = 0 h와 t = 24 h에서 calcein으로 염색한 T98G 세포의 대표 형광 이미지. (Elsevier 허락 하에 재인용)</p>
 <h3 id="3-actin-골격-재배열"><a class="header" href="#3-actin-골격-재배열">3. Actin 골격 재배열</a></h3>
 <ol>
 <li>3.3절에서 설명한 대로 세포를 파종하고 배양물을 처리한다.</li>
@@ -2203,9 +2040,8 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>12시간 배양 후 하부 챔버 배지를 대조군 침습 유도 배지(1:10, v/v)로 교체한다.</li>
 <li>앞서 설명한 대로 US로 배양물을 자극한다.</li>
 </ol>
-<p>80 Özlem Şen et al.</p>
 <p>Control / Nut / PNPs / Nut-PNPs, ± US - f-actin/g-actin/핵; SU o/w, SU w; 3.0-0.; Control + US, Nut + US, PNPs + US, Nut-PNPs + US - f-/g-actin 비율; a) 10 μm, b)</p>
-<p><strong>그림 2</strong> (a) scratch 영역의 T98G 세포 대표 공초점 이미지(녹색: g-actin, 적색: f-actin, 청색: 핵). (b) 세포 이동 중 f-/g-actin 비율 정량화(*p &lt; 0.05). (Elsevier 허락 하에 에서 재인용)</p>
+<p><strong>그림 2</strong> (a) scratch 영역의 T98G 세포 대표 공초점 이미지(녹색: g-actin, 적색: f-actin, 청색: 핵). (b) 세포 이동 중 f-/g-actin 비율 정량화(*p &lt; 0.05). (Elsevier 허락 하에 재인용)</p>
 <ol start="8">
 <li>배양 시간이 끝나면 필터와 기저막 매트릭스를 건드리지 않고 상부 챔버의 배지를 버린다.</li>
 <li>면봉으로 닦아 침습하지 못한 세포를 상부 챔버에서 제거한다.</li>
@@ -2215,9 +2051,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>세포 염료 50 μL(Ca⁺, Mg⁺이 있는 PBS에 1:250 희석)를 준비하고 세포 분리 완충액 450 μL와 섞는다(웰 하나 분량).</li>
 <li>준비한 염료 용액 500 μL를 각 하부 웰에 넣는다.</li>
 <li>상부 챔버를 하부 챔버에 얹고 플레이트를 37 °C에서 30분간 배양한다(주의사항 13 참고).</li>
-</ol>
-<p>Cell Cytoskeleton Modifications upon Piezo-Stimulation 81</p>
-<ol start="16">
 <li>배양 후 상부 챔버를 제거하고 용액 100 μL를 96웰 플레이트로 옮긴다.</li>
 <li>형광 플레이트 리더(VICTOR X, PerkinElmer)로 형광을 읽는다(λ_ex 485 nm, λ_em 530 nm).</li>
 <li>표준곡선을 이용해 형광값을 세포 수로 환산한다.</li>
@@ -2244,7 +2077,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <h2 id="요약"><a class="header" href="#요약">요약</a></h2>
 <p>이 장에서는 압전 자극이 세포 골격과 이동·침습 능력에 미치는 영향을 분석할 때 수행할 수 있는 세 가지 단순한 방법론을 소개했다. 이 검사들은 종양세포에 맞춰 최적화되었지만 다른 세포 유형으로도 쉽게 전용할 수 있다. 예컨대 과학적으로 중요한 만큼, 압전 자극이 면역세포에 미치는 영향을 평가할 때 매우 유용할 것으로 기대한다.</p>
 <h2 id="재료-9"><a class="header" href="#재료-9">재료</a></h2>
-<h2 id="재료-10"><a class="header" href="#재료-10">재료</a></h2>
 <h3 id="2-공중합체와-접합체"><a class="header" href="#2-공중합체와-접합체">2. 공중합체와 접합체</a></h3>
 <p>이 작업에 쓰는 NP를 준비하려면 다음 시약이 필요하다:</p>
 <ol>
@@ -2260,27 +2092,15 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>NP에 대한 세포 반응을 시험하기 위해 사람 교종 세포주(U, ATCC)와 사람 진피섬유아세포(HDF, ECACC)를 각각 종양 조직과 정상 조직 모델로 사용한다(주의사항 3 참고)</li>
 <li>U87은 10% 태아우혈청(FBS)(Gibco), 페니실린 100 U/mL, 스트렙토마이신 100 mg/mL(Euroclone)를 보충한 완전 Eagle’s minimal essential medium(EMEM)(Sigma-Aldrich, USA)에서 배양한다</li>
 <li>HDF는 20% FBS, 페니실린 100 U/mL, 스트렙토마이신 100 mg/mL, 비필수 아미노산(Euroclone)을 보충한 EMEM에서 배양한다</li>
-<li>세포는 37 °C, 5% CO₂ 가습 조건에서 배양한다</li>
+<li>세포는 37 °C, 5% CO₂ 가습 조건에서 배양한다.</li>
 </ol>
-<p>88 Naym Blal and Daniela Guarnieri</p>
 <p><strong>그림 1</strong> 각 구성 요소(PLGA, PEG, MMP 감수성 펩타이드[peptide], doxorubicin[dox])와 이들을 조합해 나노입자 준비의 빌딩블록으로 쓰는 여러 공중합체를 합성하는 모식도 (a). MMP 감수성 PELGA-TAP NPs (b)와 PELGA-Dox NPs (c)</p>
 <h3 id="2-mmp-절단-분석"><a class="header" href="#2-mmp-절단-분석">2. MMP 절단 분석</a></h3>
 <ol>
-<li>
-<p>p-aminophenylmercuric acetate(APMA)(Sigma-Aldrich, USA) 3. mg을 0. M NaOH 1 mL에 녹여 100 μM APMA 용액을 만든다.</p>
-</li>
-<li>
-<p>이 용액을 50 mM Tris-HCl 완충액(pH 7.5)(Sigma-Aldrich, USA) 99 mL로 희석하고 pH를 7.2로 맞춘다.</p>
-</li>
-<li>
-<p>재조합 사람 matrix metalloproteinase 2(MMP2)(Peprotech Inc., USA)를 MMP 완충액(50 mM HEPES, 200 mM NaCl, 10 mM CaCl₂, 1 mM ZnCl₂, pH 7.4)(Sigma-Aldrich, USA)에 녹여 20 nM MMP 용액을 준비한다.</p>
-</li>
-<li>
-<p>투석 백(MWCO 6000-8000 Da)은 Spectrum Laboratories, Inc.(the Netherlands)에서 구입했다.</p>
-</li>
-<li>
-<p>재조합 사람 matrix metalloproteinase 2(MMP</p>
-</li>
+<li>p-aminophenylmercuric acetate(APMA)(Sigma-Aldrich, USA) 3. mg을 0. M NaOH 1 mL에 녹여 100 μM APMA 용액을 만든다.</li>
+<li>이 용액을 50 mM Tris-HCl 완충액(pH 7.5)(Sigma-Aldrich, USA) 99 mL로 희석하고 pH를 7.2로 맞춘다.</li>
+<li>재조합 사람 matrix metalloproteinase 2(MMP2)(Peprotech Inc., USA)를 MMP 완충액(50 mM HEPES, 200 mM NaCl, 10 mM CaCl₂, 1 mM ZnCl₂, pH 7.4)(Sigma-Aldrich, USA)에 녹여 20 nM MMP 용액을 준비한다.</li>
+<li>투석 백(MWCO 6000–8000 Da)은 Spectrum Laboratories, Inc.(the Netherlands)에서 구입했다.</li>
 </ol>
 <h3 id="2-나노입자-세포독성"><a class="header" href="#2-나노입자-세포독성">2. 나노입자 세포독성</a></h3>
 <p>PELGA NP의 생체적합성은 PELGA 공중합체와 로다민 접합 PLGA(Rhodamine B, Sigma-Aldrich, USA)를 조합해 만든 로다민 표지 PELGA NP로 여러 분석을 통해 평가한다.</p>
@@ -2288,9 +2108,8 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <ol>
 <li>U87과 HDF 세포배양이 70-80% confluent일 때 이 분석을 수행한다.</li>
 <li>Alamar Blue 시약(Invitrogen)을 phenol red 없는 DMEM에 최종 농도 10% (v/v)가 되게 희석한다.</li>
-<li>플레이트 리더(Wallac Victor 1420 Victor2™, Perkinelemer, USA)로 흡광도를 측정한다.</li>
+<li>플레이트 리더(Wallac Victor 1420 Victor2™, PerkinElmer, USA)로 흡광도를 측정한다.</li>
 </ol>
-<p>Nanoparticles for Tumor Targeting 89</p>
 <h4 id="2-공초점현미경-촬영"><a class="header" href="#2-공초점현미경-촬영">2.. 공초점현미경 촬영</a></h4>
 <ol>
 <li>파라포름알데히드 가루를 인산완충식염수(PBS)(Sigma-Aldrich, USA)에 약 100 °C에서 저으며 녹여 4% 파라포름알데히드 용액을 만든다. 용액이 투명해지는지 확인한 뒤 15-mL 원추튜브에 4-5 mL씩 소분해 -20 °C 보관한다(주의사항 4 참고).</li>
@@ -2303,8 +2122,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>Triton X-100 원액을 PBS에 희석해 1% Triton X-100 용해 완충액을 만든다.</li>
 <li>분광형광계(Wallac 1420 Victor2™, PerkinElmer, USA)로 형광을 정량한다.</li>
 </ol>
-<p>방법</p>
-<p>방법</p>
+<h2 id="방법-1"><a class="header" href="#방법-1">방법</a></h2>
 <h3 id="3-np-준비"><a class="header" href="#3-np-준비">3. NP 준비</a></h3>
 <ol>
 <li>PELGA-TAP NP를 만들려면 PELGA 1 mg과 PLGA-TAP 1 mg을 아세톤 500 μL에 녹이고 용액을 섞는다(주의사항 6 참고).</li>
@@ -2317,7 +2135,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>NP의 예비 생물학적 특성화를 위해 위 절차대로 로다민 표지 PELGA(PELGA-rhod) NP를 준비한다.</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-101-023.jpg" alt="그림 nanoprecipitation법 NP 준비 모식도"><span class="img-wrapper"><img src="images/img-101-023.jpg" alt="그림 nanoprecipitation법 NP 준비 모식도"></span></label></p>
-<p>90 Naym Blal and Daniela Guarnieri</p>
 <p><strong>그림 2</strong> nanoprecipitation 방법에 따른 NP 준비 모식도</p>
 <p><strong>표 1</strong> PELGA-TAP 및 PELGA-Dox NP의 크기와 ζ-전위(다분산지수[PDI] &lt; 0.2). Dox/NP 비는 PELGA-TAP이 20 μg/mg, PELGA-Dox가 21. μg/mg. 데이터는 mean ± SD로 표기. p &lt; 0.05를 통계적 유의로 간주</p>
 <h3 id="3-pelga-np의-물리화학적-특성화"><a class="header" href="#3-pelga-np의-물리화학적-특성화">3. PELGA NP의 물리화학적 특성화</a></h3>
@@ -2329,7 +2146,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>시간에 따른 NP 안정성을 평가하려면 NP 제조 후 1, 7, 14일째 DLS 측정을 반복한다.</li>
 <li>측정 사이에는 NP를 4 °C에 보관한다.</li>
 </ol>
-<p>Nanoparticles for Tumor Targeting 91</p>
 <p><strong>그림 3</strong> PELGA-TAP NP의 SEM 사진. 삽입 그림은 고배율 PELGA-Dox NP의 Cryo-TEM 사진</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-102-025.jpg" alt="그림 PELGA-TAP NP SEM 사진(삽입: PELGA-Dox Cryo-TEM)"><span class="img-wrapper"><img src="images/img-102-025.jpg" alt="그림 PELGA-TAP NP SEM 사진(삽입: PELGA-Dox Cryo-TEM)"></span></label></p>
 <h4 id="3-sem"><a class="header" href="#3-sem">3.. SEM</a></h4>
@@ -2340,24 +2156,11 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </ol>
 <h4 id="3-cryo-tem"><a class="header" href="#3-cryo-tem">3.. Cryo-TEM</a></h4>
 <ol>
-<li>
-<p>FEI Vitrobot Mk IV로 샘플을 유리화(vitrify)한다(주의사항 12 참고).</p>
-</li>
-<li>
-<p>샘플 3 μL를 200 mesh Quantifoil 그리드에 올린다.</p>
-</li>
-<li>
-<p>필터지로 여분의 샘플을 흡수한다(주의사항 13 참고).</p>
-</li>
-<li>
-<p>그리드를 액체 프로판에 담근다(주의사항 14 참고).</p>
-</li>
-<li>
-<p>TEM TECNAI G 장비로 200 kV, low-dose 모드, Eagle 2HS 카메라로 촬영한다(그림 3).</p>
-</li>
-<li>
-<p>그리드를 액체 프로판에 담근다(주의사항 14 참고).</p>
-</li>
+<li>FEI Vitrobot Mk IV로 샘플을 유리화(vitrify)한다(주의사항 12 참고).</li>
+<li>샘플 3 μL를 200 mesh Quantifoil 그리드에 올린다.</li>
+<li>필터지로 여분의 샘플을 흡수한다(주의사항 13 참고).</li>
+<li>그리드를 액체 프로판에 담근다(주의사항 14 참고).</li>
+<li>TEM TECNAI G 장비로 200 kV, low-dose 모드, Eagle 2HS 카메라로 촬영한다(그림 3).</li>
 </ol>
 <h3 id="3-pelga-np의-생체적합성"><a class="header" href="#3-pelga-np의-생체적합성">3. PELGA NP의 생체적합성</a></h3>
 <p>NP를 물리화학적으로 특성화한 뒤에는 NP 제조 중 쓴 용매나 다른 시약의 잔류물로 인한 독성을 배제하기 위해 생체적합성을 평가한다. 이를 위해 PLGA를 로다민에 접합해 얻은 형광 NP를 사용한다. PELGA-rhod를 U87과 HDF 세포에 대해 2차원(2D) 표준 세포배양에서 최종 농도 0. mg/mL로 지정 시점별로 시험한다. NP 세포독성은 Alamar Blue 분석으로, NP 세포내섭취는 공초점현미경과 분광형광 분석으로 평가한다.</p>
@@ -2366,7 +2169,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>96웰 마이크로플레이트에 웰당 1 × 10 세포를 최종 배양액 부피 100 μL로 파종한다.</li>
 <li>마이크로플레이트를 37 °C, 5% CO₂에서 24시간 배양한다.</li>
 </ol>
-<p>92 Naym Blal and Daniela Guarnieri</p>
 <p><strong>그림 4</strong> PELGA NPs와 24시간 배양한 U87(파랑)과 HDF(빨강) 세포주의 Alamar Blue 분석 세포 생존율 백분율 (a). 데이터는 무처치 세포 기준 정규화한 생존 세포 백분율의 mean ± standard deviation(SD)으로 표기. U 세포 내 PELGA-rhod NPs(적색)의 세포내 분포 대표 이미지. DAPI 염색은 세포핵(청색)을 나타냄 (b)</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-103-026.jpg" alt="그림 Alamar Blue 생존율 및 PELGA-rhod NP 분포 이미지"><span class="img-wrapper"><img src="images/img-103-026.jpg" alt="그림 Alamar Blue 생존율 및 PELGA-rhod NP 분포 이미지"></span></label></p>
 <ol start="3">
@@ -2387,7 +2189,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>실온에서 DAPI로 10분간 핵을 염색한다.</li>
 <li>PBS로 두 번, ddH₂O로 한 번 헹군다.</li>
 </ol>
-<p>Nanoparticles for Tumor Targeting 93</p>
 <p><strong>그림 5</strong> U (a) 및 HDF (b) 세포에서의 PELGA-rhod NPs 섭취 속도. 데이터는 mean ± SD</p>
 <ol start="8">
 <li>글래스 커버글라스를 슬라이드에 장착한다.</li>
@@ -2413,7 +2214,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>투석 튜브(MWCO 6000-8000 Da)에 PELGA-TAP 또는 PELGA-Dox 현탁액 500 μL를 넣되, 활성화된 20 nM MMP2가 있거나 없는 조건으로 나눈다.</li>
 <li>투석 튜브를 MMP 완충액이 든 원심튜브에 담그고 교반(100 rpm)하며 37 °C에서 배양한다.</li>
 </ol>
-<p>94 Naym Blal and Daniela Guarnieri</p>
 <p><strong>그림 6</strong> 37 °C에서 48시간 배양 후 MMP 효소 존재 유무에 따른 PELGA-TAP과 PELGA-Dox NP의 Dox 방출 백분율. 데이터는 mean ± SD</p>
 <ol start="5">
 <li>여러 시점마다 방출된 배지 120 μL를 회수하고 분광형광 측정(λ_ex = 485 nm; λ_em = 595 nm)으로 방출된 Dox를 정량한다(주의사항 15 참고).</li>
@@ -2435,7 +2235,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>스페로이드를 회수해 저부착(low-attachment) 6웰 플레이트에 웰당 약 6-10개가 되도록 파종한다.</li>
 <li>24시간 후 PELGA-Dox NPs 또는 PELGA-TAP NPs가 든 배양액 1 mL를 넣고 37 °C에서 배양한다.</li>
 </ol>
-<p>Nanoparticles for Tumor Targeting 95</p>
 <p><strong>그림 7</strong> PELGA-Dox와 PELGA-TAP NPs로 48시간 처리한 U 스페로이드의 대표 형광 및 투과광 이미지. 적색 형광은 스페로이드 내부의 Dox 축적을 나타냄</p>
 <ol start="3">
 <li>24시간과 48시간 후 배양액을 제거하고 PBS로 두 번 씻는다(주의사항 18 참고).</li>
@@ -2448,15 +2247,11 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-107-030.jpg" alt="그림 U87·HDF 스페로이드 내 Dox 형광강도 분포"><span class="img-wrapper"><img src="images/img-107-030.jpg" alt="그림 U87·HDF 스페로이드 내 Dox 형광강도 분포"></span></label>
 <label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-107-031.jpg" alt="그림 U87·HDF 스페로이드 직경"><span class="img-wrapper"><img src="images/img-107-031.jpg" alt="그림 U87·HDF 스페로이드 직경"></span></label></p>
-<p>96 Naym Blal and Daniela Guarnieri</p>
 <p><strong>그림 8</strong> 24시간 및 48시간 후 U87과 HDF 스페로이드 내부의 Dox 형광 강도 분포. y축은 스페로이드의 형광 강도(평균 회색값)를 나타냄. 데이터는 mean ± SD</p>
 <p><strong>그림 9</strong> PELGA-TAP 또는 PELGA-Dox 24시간·48시간 처리 후 U87과 HDF 스페로이드의 직경. 데이터는 mean ± SD</p>
 <h2 id="주의사항-5"><a class="header" href="#주의사항-5">주의사항</a></h2>
 <ol>
 <li>주의해서 다룬다. 유전적 변이와 암을 일으킬 수 있다. 환기후드 아래에서 작업하고 물질/혼합물을 흡입하지 않는다. 장갑, 보호복, 보호안경을 착용하고 얼굴도 보호한다. 사용 후 피부를 깨끗이 씻는다.</li>
-</ol>
-<p>Nanoparticles for Tumor Targeting 97</p>
-<ol start="2">
 <li>합성 대신 이런 고분자들은 맞춤 제작해 전문회사에서 구매할 수도 있다.</li>
 <li>세포주는 indirect immunofluorescence와 zymography로 평가한 MMP 효소 발현 수준 차이에 따라 골랐다. 우리 실험 조건에서 특히 U 세포는 HDF 세포보다 8배 많은 MMP 효소를 발현한다.</li>
 <li>사용 전 37 °C 항온수조에서 4% 파라포름알데히드를 해동하고 4 °C로 유지한다. 다시 얼리지 않는다.</li>
@@ -2472,16 +2267,12 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>액체 프로판은 프로판 용기를 감싼 액체 질소로 냉각해야 한다.</li>
 <li>이 분석에서는 Dox 자체 형광을 이용한다. Dox 농도가 1 mg/mL를 넘으면 self-quenching 현상이 일어나 실험 데이터를 잘못 해석할 수 있음에 유념한다. 이를 피하려면 샘플을 원래 농도와 희석한 농도에서 각각 측정해 형광 강도 감소 여부를 점검한다.</li>
 <li>Dox 최대 방출량을 정량하기 위해 투석 백(MWCO 10000 Da)에 free doxorubicin(40 μg/mL) 500 μL를 담아 MMP 완충액 12. mL 속에서 교반(100 rpm)하며 37 °C에 배양한다. 정해진 시간 간격마다 완충액 120 μL를 분광형광계로 분석해 plateau에 도달할 때까지 진행한다.</li>
-</ol>
-<p>98 Naym Blal and Daniela Guarnieri</p>
-<ol start="17">
 <li>스페로이드를 실험에 쓰기 전 다음 항목을 확인한다: 둥글고 대칭적인 모양; 규칙적이고 명확한 경계; 약 200 μm 크기.</li>
 <li>피펫으로 스페로이드를 실수로 빨아들이지 않도록 배양액을 완전히 제거하지 않는다. 웰에 배지 몇 μL를 남기고 필요하면 PBS 세척 단계를 늘리는 것이 낫다.</li>
 <li>스페로이드는 PBS 속에 둔다. 샘플을 말리지 않는다. 4 °C 보관 가능하다.</li>
 <li>형광 강도는 ImageJ 같은 다른 영상 분석 소프트웨어로도 측정할 수 있다.</li>
 </ol>
-<h2 id="재료-11"><a class="header" href="#재료-11">재료</a></h2>
-<h2 id="재료-12"><a class="header" href="#재료-12">재료</a></h2>
+<h2 id="재료-10"><a class="header" href="#재료-10">재료</a></h2>
 <h3 id="2-su-몰드-제작"><a class="header" href="#2-su-몰드-제작">2. SU 몰드 제작</a></h3>
 <ol>
 <li>4″ n-type &lt;100&gt; silicon wafer(MicroChemicals).</li>
@@ -2500,18 +2291,8 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>75 × 50 mm 유리슬라이드.</li>
 <li>진공 라인에 연결된 데시케이터.</li>
 <li>0.5-mm multipurpose sampling tool puncher.</li>
-</ol>
-<p>Microfluidic Device for Functional Assays 101</p>
-<ol start="5">
-<li>
-<p>산소·공기 플라즈마 클리너(Harrick Plasma - model PCD-002-CE).</p>
-</li>
-<li>
-<p>4-mm multipurpose sampling tool puncher.</p>
-</li>
-<li>
-<p>산소·공기 플라즈마 클리너(Harrick Plasma - model</p>
-</li>
+<li>산소·공기 플라즈마 클리너(Harrick Plasma - model PCD-002-CE).</li>
+<li>4-mm multipurpose sampling tool puncher.</li>
 </ol>
 <h3 id="2-마이크로유체-기반-동적-bh-프로파일링"><a class="header" href="#2-마이크로유체-기반-동적-bh-프로파일링">2. 마이크로유체 기반 동적 BH 프로파일링</a></h3>
 <ol>
@@ -2523,35 +2304,22 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>Phosphate-buffered saline(PBS).</li>
 <li>세포독성 유도 용액: 세포독성 약제를 넣은 완전 배지. 연구 종양 종류에 따라 doxorubicin 100 nM(SelleckChem)이나 trametinib 100 nM(SelleckChem) 같은 화학요법제나 표적제를 쓸 수 있다.</li>
 </ol>
-<p>방법</p>
-<p>방법</p>
+<h2 id="방법-2"><a class="header" href="#방법-2">방법</a></h2>
 <h3 id="3-pdms-마이크로유체-칩을-위한-su-몰드-제작"><a class="header" href="#3-pdms-마이크로유체-칩을-위한-su-몰드-제작">3. PDMS 마이크로유체 칩을 위한 SU 몰드 제작</a></h3>
 <ol>
 <li>CAD(computer-aided design) 소프트웨어로 photomask 패턴을 설계해 인쇄한다(주의사항 1 참고). 불투명 영역으로는 세포를 깔 챔버와 용액을 나누어 농도 기울기를 만드는 마이크로유체 채널이 들어간다(그림 1).</li>
 <li>silicon wafer를 저출력 모드 산소 플라즈마 클리너에 20분간 넣는다(주의사항 2 참고).</li>
 <li>silicon wafer를 hot plate로 옮겨 95 °C에서 5분 굽는다.</li>
-<li>silicon wafer를 스핀코터에 올리고 표면 전체가 던이게 SU-82100 photoresist를 붓는다. 스핀코터에서 500 rpm(가속 100 rpm/s) 5초, 이어 3000 rpm(가속 300 rpm/s) 30초로 돌려 균일한 100 μm 층을 만든다.</li>
+<li>silicon wafer를 스핀코터에 올리고 표면 전체가 덮이게 SU-8 2100 photoresist를 붓는다. 스핀코터에서 500 rpm(가속 100 rpm/s) 5초, 이어 3000 rpm(가속 300 rpm/s) 30초로 돌려 균일한 100 μm 층을 만든다.</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-113-032.jpg" alt="그림 암 기능분석용 마이크로유체 플랫폼 설계도"><span class="img-wrapper"><img src="images/img-113-032.jpg" alt="그림 암 기능분석용 마이크로유체 플랫폼 설계도"></span></label></p>
 <p><strong>그림 1</strong> 암 기능 분석용 마이크로유체 플랫폼 설계</p>
 <ol start="5">
 <li>65 °C 5분, 이어 95 °C 20분 굽며 용매를 모두 증발시킨다.</li>
 <li>silicon wafer를 mask aligner로 옮기고 photomask를 얹은 뒤 UV 에너지 240 mJ/cm로 SU-8 photoresist를 노출시킨다. hot plate에서 65 °C 5분, 95 °C 10분 구워 photoresist를 가교결합시킨다.</li>
-</ol>
-<p>Microfluidic Device for Functional Assays 103</p>
-<ol start="7">
-<li>
-<p>silicon wafer를 SU-8 developer에 10분 담갔다 꺼내 미고결 photoresist를 제거하고 2-propanol로 씻는다. 마이크로유체 패턴이 뚜렷해질 때까지 SU-8 developer 1분 침지와 2-propanol 세척을 반복한다. UV 필터를 낀 광학현미경으로 검사한다.</p>
-</li>
-<li>
-<p>SU 몰드를 150 °C hot plate에 60분 놓는다. 이후 hot plate를 끄고 실온까지 식힌다.</p>
-</li>
-<li>
-<p>PDMS가 몰드에 달라붙지 않도록 소수성 코팅을 위해 SU 몰드 표면을 실란화한다. TPS 3-4방울을 담은 저류조가 있는 플라스틱 데시케이터에 silicon wafer를 넣고 밀폐한 뒤 30분간 진공을 건다. 이 단계는 환기후드에서 수행해야 한다.</p>
-</li>
-<li>
-<p>SU 몰드를 150 °C hot plate에 60분 놓는다. 이후</p>
-</li>
+<li>silicon wafer를 SU-8 developer에 10분 담갔다 꺼내 미가교 photoresist를 제거하고 2-propanol로 씻는다. 마이크로유체 패턴이 뚜렷해질 때까지 SU-8 developer 1분 침지와 2-propanol 세척을 반복한다. UV 필터를 낀 광학현미경으로 검사한다.</li>
+<li>SU 몰드를 150 °C hot plate에 60분 놓는다. 이후 hot plate를 끄고 실온까지 식힌다.</li>
+<li>PDMS가 몰드에 달라붙지 않도록 소수성 코팅을 위해 SU 몰드 표면을 실란화한다. TPS 3–4방울을 담은 저류조가 있는 플라스틱 데시케이터에 silicon wafer를 넣고 밀폐한 뒤 30분간 진공을 건다. 이 단계는 환기후드에서 수행해야 한다.</li>
 </ol>
 <h3 id="3-pdms-마이크로유체-칩-생산"><a class="header" href="#3-pdms-마이크로유체-칩-생산">3. PDMS 마이크로유체 칩 생산</a></h3>
 <ol>
@@ -2578,7 +2346,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>세포 챔버마다 코팅 용액 10 μL를 넣고 37 °C에서 40분간 배양한다. 이후 멸균 MilliQ 물로 챔버를 씻는다(주의사항 9 참고).</li>
 <li>원하는 세포 30,000개를 완전 배지 200 μL에 재현탁해 파종용 세포 현탁액을 만든다(주의사항 10 참고).</li>
 </ol>
-<p>Microfluidic Device for Functional Assays 105</p>
 <p><strong>그림 3</strong> 완성된 마이크로유체 플랫폼 사진</p>
 <ol start="4">
 <li>마이크로유체 칩의 독립적인 행마다 실험 조건 하나가 배정되도록 웰마다 세포 현탁액 35 μL를 파종한다. 세포가 부착할 때까지 배양기 내 37 °C에서 충분히 배양한다(주의사항 11 참고).</li>
@@ -2590,7 +2357,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <ol>
 <li>고해상도 투명 필름 인쇄 서비스를 제공하는 회사가 여럿 있다(예: JD Photo Data, UK).</li>
 <li>SU 몰드 제작과 PDMS 복제는 입자 수·습도·온도가 통제되는 클린룸에서 해야 한다.</li>
-<li>특정 두께를 얻을 PMDS 혼합물 무게 계산에는 다음 식을 썼다: m = πrhρ. m은 폴리머 혼합물 질량(g), r은 페트리접시 반경(cm), h는 원하는 두께(cm), ρ는 PDMS 밀도(0. g/cm)다.</li>
+<li>특정 두께를 얻을 PDMS 혼합물 무게 계산에는 다음 식을 썼다: m = πrhρ. m은 폴리머 혼합물 질량(g), r은 페트리접시 반경(cm), h는 원하는 두께(cm), ρ는 PDMS 밀도(0. g/cm)다.</li>
 <li>미경화 PDMS에서 기포가 없어지지 않으면 dropper나 N₂ 건의 저압 공기로 남은 기포를 터뜨릴 수 있다.</li>
 <li>유리슬라이드 반대편에 PDMS가 묻는 것을 막으려면 누르기 전 윗면을 접착테이프로 덮었다가 경화 후 쉽게 제거할 수 있다.</li>
 <li>균일한 마이크로유체 칩을 얻으려면 PDMS를 평평한 면에서 경화하는 것이 중요하다. 수평계로 평평한 곳에서 하룻밤 배양하는지 확인한다. 또는 오븐을 수평으로 놓았다면 60 °C에서 하룻밤 구워 경화해도 된다.</li>
@@ -2600,9 +2367,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>이 단계에서 예컨대 두 약제의 시너지 조합을 찾으려고 순차적 세포독성 약제 추가를 할 수 있다.</li>
 <li>배양 배지 증발을 줄이려면 MilliQ 물이 가득한 작은 페트리접시를 마이크로유체 칩 옆에 놓을 수 있다.</li>
 <li>여기가 결정적 지점이다. 칩 밀봉 시 큰 기포가 있으면 마이크로유체 회로가 제대로 형성되지 않는다. 게다가 칩이 평평하지 않으면 밀봉이 실패하고 일부 챔버가 샐 수 있다. 예방하려면 마이크로유체 칩과 상부 밀봉 유리판 사이에 얇은 PDMS 층을 놓는다. 그 PDMS 층은 탄성이 있어 모든 챔버의 밀봉을 보장한다.</li>
-</ol>
-<p>Microfluidic Device for Functional Assays 107</p>
-<ol start="13">
 <li>챔버 안에 새 기포가 들어가지 않게 하려면 밀봉 전에 마이크로유체 펌프로 완전 배지를 채널에 흘려 공기를 빼낼 수 있다. 작은 기포가 채널에 끼었으면 해당 채널 위를 조심스럽게 눌러 제거할 수 있다. 또는 압력 펌프 대신 페리스탈틱 펌프나 주사기 펌프를 쓸 수도 있다.</li>
 <li>두 입구로 액체가 실제로 펌핑되는지 확인하는 것이 중요하다. 경우에 따라 한 입구가 막혀 잘못된 기울기가 만들어질 수 있다.</li>
 </ol>
@@ -2610,9 +2374,8 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p>JM은 동적 BH 프로파일링(Dana-Faber Cancer Institute 특허)의 공동 발명자로 로열티를 받았으며, Oncoheroes Biosciences와 Vivid Biosciences의 유료 컨설턴트였고, Society for Functional Precision Medicine의 무급 이사이며, 현재 AstraZeneca와 협력 중이다. JR-A와 MAO는 Vitala Technologies의 공동 창립자로 회사 주식을 보유하고 있다. JR-A는 과학이사회 멤버이며 MAO는 회사 상근 직원이다. 다른 저자들은 밝힌 관련 이해상충이 없다.</p>
 <h2 id="연구비"><a class="header" href="#연구비">연구비</a></h2>
 <p>Ramon y Cajal Programme, Ministerio de Economia y Competitividad grant RYC-2015-18357(JM). Ministerio de Ciencia, Innovación y Universidades grant RTI2018-094533-A-I00(JM). CELLEX foundation(JM, AM). Beca Trienal Fundación Mari Paz Jiménez Casado(JM). European Research Council, grant ERC-StG-DAMOC 714317(JR-A). European Research Council, H EU framework FET-open BLOC 863037(JR-A). Spanish Ministry of Economy and Competitiveness, “Severo Ochoa” Program for Centers of Excellence in R&amp;D SEV-2020-2023(JR-A). Generalitat de Catalunya, CERCA Programme 2017-SGR-1079(JR-A, JS). Fundación Bancaria “la Caixa” - Obra Social “la Caixa”(project IBEC-La Caixa Health Ageing)(JR-A). Networking Biomedical Research Center(CIBER). CIBER는 VI National R&amp;D&amp;i Plan 2008-2011, Iniciativa Ingenio 2010, Consolider Program, CIBER Actions, Instituto de Salud Carlos III(RD16/0006/0012)의 지원을 받으며 European Regional Development Fund(JS)의 후원도 받았다.</p>
-<h2 id="재료-13"><a class="header" href="#재료-13">재료</a></h2>
+<h2 id="재료-11"><a class="header" href="#재료-11">재료</a></h2>
 <p>세포 배양에 쓰는 모든 용액·시약·마이크로유체 장치는 멸균되거나 멸균 가능해야 한다. 콜라겐 믹스 재료는 얼음 위에서 준비하고 4 °C에 보관한다. 폐기물은 폐기 규정을 철저히 지켜 처리한다.</p>
-<p>세포 배양에 쓰는 모든 용액·시약·마이크로유체 장치는 멸균되거나 멸균 가</p>
 <h3 id="2-세포-배양-및-콜라겐-준비"><a class="header" href="#2-세포-배양-및-콜라겐-준비">2. 세포 배양 및 콜라겐 준비</a></h3>
 <ol>
 <li>
@@ -2660,9 +2423,6 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>
 <p>Cellvis 6-well glass-bottom plate(#P06-1.5H-N).</p>
 </li>
-<li>
-<p>Anti-mCD3(eBioscience, Invitrogen, #</p>
-</li>
 </ol>
 <h3 id="2-장비-2"><a class="header" href="#2-장비-2">2. 장비</a></h3>
 <ol>
@@ -2671,13 +2431,12 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>Reactive ion etching system.</li>
 <li>live cell imaging 호환(stage-top incubator) 공초점현미경으로, 405-nm과 488-nm 레이저 라인, 투과광 검출기 및 필터 큐브(DAPI, FITC) 또는 분광 선택을 갖춘 것(멀티웰 플레이트는 공초점 촬영에 호환됨; 주의사항 2 참고).</li>
 </ol>
-<p>방법</p>
-<p>이 프로토콜에 쓰는 마이크로칩은 이전에 3D 면역역량 종양 온칩 모델로 소개된 바 있다. 주의사항 3 참고.</p>
-<p>이 프로토콜에 쓰는 마이크로칩은 이전에 3D 면역역량 종양 온칩 모델로</p>
+<h2 id="방법-3"><a class="header" href="#방법-3">방법</a></h2>
+<p>이 프로토콜에 쓰는 마이크로칩은 이전에 3D 면역역량 종양 온칩 모델로 소개된 바 있다(주의사항 3 참고).</p>
 <h3 id="3-마이크로유체-칩-설계-및-제작"><a class="header" href="#3-마이크로유체-칩-설계-및-제작">3. 마이크로유체 칩 설계 및 제작</a></h3>
 <ol>
-<li>칩은 포토리소그래피로 만든 마스터(Si 웨이퍼 위 Su-8 photoresist)에서 PDMS 복제본으로 제작할 수 있다. 제작 단계의 상세한 설명은 선행 문헌 참고.</li>
-<li>산소 플라즈마 활성화로 6웰 광학바닥 플레이트에 PDMS 복제본을 봉합한다. 공정 변수: density power 0. W/cm, pressure 0. Torr, time 35 s, 산소 유량 60 sscm. 파라미터는 사용하는 기능화 기기(예: plasma cleaner)에 맞춰 최적화해야 한다(그림 1 참고).</li>
+<li>칩은 포토리소그래피로 만든 마스터(Si 웨이퍼 위 SU-8 photoresist)에서 PDMS 복제본으로 제작할 수 있다. 제작 단계의 상세한 설명은 선행 문헌 참고.</li>
+<li>산소 플라즈마 활성화로 6웰 광학바닥 플레이트에 PDMS 복제본을 봉합한다. 공정 변수: 출력 밀도 0. W/cm, 압력 0. Torr, 시간 35 s, 산소 유량 60 sccm. 파라미터는 사용하는 기능화 기기(예: plasma cleaner)에 맞춰 최적화해야 한다(그림 1 참고).</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-123-035.jpg" alt="그림 칩 구조와 겔·배지 저장조 표시 사진"><span class="img-wrapper"><img src="images/img-123-035.jpg" alt="그림 칩 구조와 겔·배지 저장조 표시 사진"></span></label></p>
 <h3 id="3-mc-38-세포-배양"><a class="header" href="#3-mc-38-세포-배양">3. MC-38 세포 배양</a></h3>
@@ -2688,36 +2447,16 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </ol>
 <p><strong>그림 1</strong> 칩 구조와 구획별 배지 저장조 표시. 칩은 광학바닥 멀티웰 플레이트에 결합되어 있다(주의사항 2 참고)</p>
 <ol start="4">
-<li>
-<p>TrypLE 세포 분리 시약 2 mL로 37 °C 배양기에서 2분간 세포 단일층을 떼어낸다.</p>
-</li>
-<li>
-<p>떨어진 세포를 완전 성장 배지에 재현탁한다.</p>
-</li>
-<li>
-<p>Trypan blue 염색(세포 현탁액 20 μl + Trypan blue 20 μl)으로 세포를 세고 생존율을 평가한다.</p>
-</li>
-<li>
-<p>필요한 세포 수에 해당하는 현탁액 부피를 취한다. 이 성장 속도에서 하이드로겔 현탁액 내 종양세포 최종 농도는 2000 cells/μl다. 이 구성에서 각 3D 챔버의 총 부피는 3. μl지만 세포 현탁액이 고르게 되도록 각 처치 샘플당 50 μl 이상 준비할 것을 권장한다.</p>
-</li>
-<li>
-<p>Trypan blue 염색(세포 현탁액 20 μl + Trypan</p>
-</li>
+<li>TrypLE 세포 분리 시약 2 mL로 37 °C 배양기에서 2분간 세포 단일층을 떼어낸다.</li>
+<li>떨어진 세포를 완전 성장 배지에 재현탁한다.</li>
+<li>Trypan blue 염색(세포 현탁액 20 μL + Trypan blue 20 μL)으로 세포를 세고 생존율을 평가한다.</li>
+<li>필요한 세포 수에 해당하는 현탁액 부피를 취한다. 이 성장 속도에서 하이드로겔 현탁액 내 종양세포 최종 농도는 2000 cells/μL다. 이 구성에서 각 3D 챔버의 총 부피는 3. μL지만 세포 현탁액이 고르게 되도록 각 처치 샘플당 50 μL 이상 준비할 것을 권장한다.</li>
 </ol>
 <h3 id="3-핵-염색"><a class="header" href="#3-핵-염색">3. 핵 염색</a></h3>
 <ol>
-<li>
-<p>세포 현탁액을 1.5-mL 바이얼로 옮긴다.</p>
-</li>
-<li>
-<p>1:1000 멸균 Hoechst 33342(최종 농도 10 μg/mL)를 세포 현탁액에 넣고 실온에서 어둠 속에 20분간 배양한다.</p>
-</li>
-<li>
-<p>완전 배지로 세포를 씻는다(4분, 1000 RPM, 실온).</p>
-</li>
-<li>
-<p>1:1000 멸균 Hoechst 33342(최종 농도 10 μg/m</p>
-</li>
+<li>세포 현탁액을 1.5-mL 바이얼로 옮긴다.</li>
+<li>1:1000 멸균 Hoechst 33342(최종 농도 10 μg/mL)를 세포 현탁액에 넣고 실온에서 어둠 속에 20분간 배양한다.</li>
+<li>완전 배지로 세포를 씻는다(4분, 1000 RPM, 실온).</li>
 </ol>
 <h3 id="3-콜라겐-준비"><a class="header" href="#3-콜라겐-준비">3. 콜라겐 준비</a></h3>
 <ol>
@@ -2752,42 +2491,21 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-124-036.jpg" alt="그림 MC-38 겔 로딩 Day1/Day 현미경 사진"><span class="img-wrapper"><img src="images/img-124-036.jpg" alt="그림 MC-38 겔 로딩 Day1/Day 현미경 사진"></span></label></p>
 <h3 id="3-caspase-37-분석"><a class="header" href="#3-caspase-37-분석">3. Caspase 3/7 분석</a></h3>
 <ol>
-<li>CellEvent™ caspase-3/7(Thermo Fisher Scientific cat no C10723)를 외부 저장조에 최종 농도 2 μM이 되게 넣는다. 세포 현탁액을 1.5-mL 바이얼로 옮긴다.</li>
+<li>CellEvent™ caspase-3/7(Thermo Fisher Scientific, #C10723)를 외부 저장조에 최종 농도 2 μM이 되게 넣는다.</li>
 <li>플레이트를 실온에서 어둠 속에 30분간 배양한다.</li>
 </ol>
 <p><strong>그림 2</strong> Day 1: 배지 추가 전 MC-38 세포와 겔 로딩 상태 (a). Day 2: 배지 추가 후 24시간 배양한 MC-38 세포 (b). 배율 10X</p>
 <h3 id="3-비장세포-배양-및-공동배양"><a class="header" href="#3-비장세포-배양-및-공동배양">3. 비장세포 배양 및 공동배양</a></h3>
 <ol>
-<li>
-<p>완전 RPMI 배지에서 세포를 배양하고 37 °C, 5% CO₂ 가습 조건에서 둔다. 비장세포 준비는 주의사항 1 참고.</p>
-</li>
-<li>
-<p>24웰 플레이트에서 완전 배지 400 μl로 anti mCD3(eBioscience, Invitrogen, #14-0031-82) 1:100 희석액과 함께 24시간 배양한다.</p>
-</li>
-<li>
-<p>24시간 배양 후 세포를 떼어내고 Trypan blue 분석으로 수를 센다.</p>
-</li>
-<li>
-<p>칩마다 splenocytes/MC-38 비율을 10:1로 잡고 필요한 세포 수가 나오는 적절한 현탁액 부피를 취한다. 이 실험 설정에서 칩당 비장세포는 140,000개였다.</p>
-</li>
-<li>
-<p>세포를 원심침전(1500 RPM, 5분)하고 칩 하나당 15 μl 부피로 재현탁한다.</p>
-</li>
-<li>
-<p>저장조에서 배양 배지를 흡인한다.</p>
-</li>
-<li>
-<p>중앙 챔버 양쪽에서 비장세포 현탁액 7. μl씩 넣고 10분간 둔다.</p>
-</li>
-<li>
-<p>현미경으로 면역세포 위치를 확인한다(주의사항 10 참고).</p>
-</li>
-<li>
-<p>저장조에 같은 부피의 배지를 다시 넣는다.</p>
-</li>
-<li>
-<p>현미경으로 면역세포 위치를 확인한다(주의사항 10 참고).</p>
-</li>
+<li>완전 RPMI 배지에서 세포를 배양하고 37 °C, 5% CO₂ 가습 조건에서 둔다. 비장세포 준비는 주의사항 1 참고.</li>
+<li>24웰 플레이트에서 완전 배지 400 μl로 anti mCD3(eBioscience, Invitrogen, #14-0031-82) 1:100 희석액과 함께 24시간 배양한다.</li>
+<li>24시간 배양 후 세포를 떼어내고 Trypan blue 분석으로 수를 센다.</li>
+<li>칩마다 splenocytes/MC-38 비율을 10:1로 잡고 필요한 세포 수가 나오는 적절한 현탁액 부피를 취한다. 이 실험 설정에서 칩당 비장세포는 140,000개였다.</li>
+<li>세포를 원심침전(1500 RPM, 5분)하고 칩 하나당 15 μl 부피로 재현탁한다.</li>
+<li>저장조에서 배양 배지를 흡인한다.</li>
+<li>중앙 챔버 양쪽에서 비장세포 현탁액 7. μl씩 넣고 10분간 둔다.</li>
+<li>현미경으로 면역세포 위치를 확인한다(주의사항 10 참고).</li>
+<li>저장조에 같은 부피의 배지를 다시 넣는다.</li>
 </ol>
 <h3 id="3-영상-획득-1"><a class="header" href="#3-영상-획득-1">3. 영상 획득</a></h3>
 <ol>
@@ -2800,12 +2518,10 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-126-038.jpg" alt="그림 6·9·12시간 3D Z-stack 투영 이미지"><span class="img-wrapper"><img src="images/img-126-038.jpg" alt="그림 6·9·12시간 3D Z-stack 투영 이미지"></span></label></p>
 <h3 id="3-영상-분석"><a class="header" href="#3-영상-분석">3. 영상 분석</a></h3>
 <ol>
-<li>현미경 데이터세트는 정해진 시점별 또는 과정의 역동적 변화에 따라 세포사멸 사건 수를 정량화해 분석할 수 있다. 사건 수는 녹색 채널에서 기록·정량한 사건 수를 Hoechst 염색 기반 핵 정량으로 나타낸 전체 세포 수로 나눈 비율이다. 세포 현탁액을 1.5-mL 바이얼로 옮긴다.</li>
-<li>1:1000 멸균 Hoechst 33342(최종 농도 10 μg/mL)를 세포 현탁액에 넣고 실온 어둠 속에 20분간 배양한다.</li>
-<li>완전 배지로 세포를 씻는다(4분, 1000 RPM, 실온).</li>
+<li>현미경 데이터세트는 정해진 시점별 또는 과정의 역동적 변화에 따라 세포사멸 사건 수를 정량화해 분석할 수 있다. 사건 수는 녹색 채널에서 기록·정량한 사건 수를 Hoechst 염색 기반 핵 정량으로 나타낸 전체 세포 수로 나눈 비율이다.</li>
 </ol>
-<p><strong>그림 3</strong> Day 2: time-lapse 실험 시작 시점의 2D 이미지. (a) 음성 대조군, (b) 비장세포 공동배양, (c) STS(staurosporine) 처리 세포. 배율 10X, 스케일바 100 mm. 이미지는 bright-field 채널, 청색 채널(Hoechst 핵 염색), 녹색 채널(caspase 3/7 활성 마커)을 합성해 얻었다</p>
-<p><strong>그림 4</strong> Days 2-3: 처리 후 6, 9, 12시간 시점의 3D 이미지(Z stack 투영). (a) 음성 대조군, (b) 비장세포 공동배양, (c) STS(staurosporine) 처리 세포. 배율 10X. 청색: Hoechst 핵 염색, 녹색: caspase 3/7 활성 마커. 각 스택은 서로 5 mm 간격의 29장 이미지로 구성되어 총 두께 135 mm, XY 촬영 범위 1000 × 1273 mm다</p>
+<p><strong>그림 3</strong> Day 2: time-lapse 실험 시작 시점의 2D 이미지. (a) 음성 대조군, (b) 비장세포 공동배양, (c) STS(staurosporine) 처리 세포. 배율 10X, 스케일바 100 μm. 이미지는 bright-field 채널, 청색 채널(Hoechst 핵 염색), 녹색 채널(caspase 3/7 활성 마커)을 합성해 얻었다.</p>
+<p><strong>그림 4</strong> Days 2–3: 처리 후 6, 9, 12시간 시점의 3D 이미지(Z stack 투영). (a) 음성 대조군, (b) 비장세포 공동배양, (c) STS(staurosporine) 처리 세포. 배율 10X. 청색: Hoechst 핵 염색, 녹색: caspase 3/7 활성 마커. 각 스택은 서로 5 μm 간격의 29장 이미지로 구성되어 총 두께 135 μm, XY 촬영 범위 1000 × 1273 μm다.</p>
 <h2 id="주의사항-7"><a class="header" href="#주의사항-7">주의사항</a></h2>
 <ol>
 <li>비장세포는 C57BL/6 마우스 오른쪽 옆구리 피하에 PBS 0. mL 속 MC-38 결장선암세포 3 × 105개를 미리 주입하고 그 후 프로토콜 에 따라 희생시켜 분리했다.</li>
@@ -2823,7 +2539,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p>본 연구는 Regione Lazio의 “Progetti Strategici 2019” - POR FESR Lazio 2014-2020 - Azione 1.. 공모로 지원받은 Ithaca Project(protocol number A0320-2019-28177), 이후 PNRR-NextGenerationEU n. ECS 00000024(Mission 4 Education and Research, Component 2 From Research to Enterprise, Investment 1. Creation and strengthening of “Innovation ecosystems for sustainability”) 프레임워크의 Rome Technopole project에서 개발되었다. F.D.M.은 Regione Lazio의 “Gruppi di Ricerca 2020” POR FESR Lazio 2014-2020 - Azione 1.. 공모로 지원받은 Perseo project(protocol number A0375-2020-36656)의 지원을 받았다.</p>
 <p><strong>그림 1</strong> 조립 전후 저산소 마이크로장치의 모식도. PDMS 챔버/채널은 깨끗한 유리슬라이드(제 산소 장벽)에 플라즈마 결합된다. 마이크로밀링한 폴리카보네이트(PC) 캡이 PDMS 챔버/채널 위에 단단히 조립되어 암세포가 박힌 3-D 하이드로겔 층 위의 제 산소 장벽 역할을 한다. 산소 기울기는 암세포 대사와 제한된 확산/보충으로 만들어진다</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-132-039.jpg" alt="그림 조립 전후 저산소 마이크로장치 모식도"><span class="img-wrapper"><img src="images/img-132-039.jpg" alt="그림 조립 전후 저산소 마이크로장치 모식도"></span></label></p>
-<h2 id="재료-14"><a class="header" href="#재료-14">재료</a></h2>
+<h2 id="재료-12"><a class="header" href="#재료-12">재료</a></h2>
 <p>세포 배양에 쓰기 전 모든 드랩 재료는 70% 에탄올 침지나 고압멸균으로 소독한다. 세포 배양용 용액·시약을 준비할 때 무균 실험실 기법을 지킨다. 모든 세포 배양 작업은 적절한 개인보호구(PPE)를 착용하고 멸균 생물안전캐비닛 안에서 한다. 세포는 37 °C, 5% CO₂ 가습 배양기에서 배양한다.</p>
 <p>세포 배양에 쓰기 전 모든 드랩 재료는 70% 에탄올 침지나 고압멸균으로</p>
 <h3 id="2-저산소-마이크로장치-설계-및-제작"><a class="header" href="#2-저산소-마이크로장치-설계-및-제작">2. 저산소 마이크로장치 설계 및 제작</a></h3>
@@ -2987,7 +2703,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p>압축 여과 공기로 마스터 몰드의 이물질을 부드럽게 제거한다. 굳지 않은 PDMS 혼합물(기제 경화제 = 10:1)을 마스터 몰드에 붓고(Note 9 참조) 65 °C에서 하룻밤 경화시킨다.</p>
 </li>
 <li>
-<p>경화된 PDMS를 마스터 몰드에서 꺼낸다. 1. mm 바이옵시 펀치로 미류체닉 채널의 입구와 출구를 뚫는다. 6 mm 바이옵시 펀치로 PDMS 챔버/채널 중심의 얇은 PDMS 층을 제거한다. 4 mm 바이옵시 펀치로 중앙의 6 mm 구멍 주위에 균등한 간격으로 세 개의 구멍을 만든다(Note 10 참조). 테이프로 PDMS 표면의 이물질을 제거한다.</p>
+<p>경화된 PDMS를 마스터 몰드에서 꺼낸다. 1. mm 바이옵시 펀치로 미세유체 채널의 입구와 출구를 뚫는다. 6 mm 바이옵시 펀치로 PDMS 챔버/채널 중심의 얇은 PDMS 층을 제거한다. 4 mm 바이옵시 펀치로 중앙의 6 mm 구멍 주위에 균등한 간격으로 세 개의 구멍을 만든다(Note 10 참조). 테이프로 PDMS 표면의 이물질을 제거한다.</p>
 </li>
 <li>
 <p>3차원 저산소 종양 모델 확립</p>
@@ -3050,7 +2766,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p>CAR-T 세포와 PD-1/PD-L 억제의 병용 요법</p>
 </li>
 <li>
-<p>미소기기는 치료액을 미류체닉 채널에 주입하기 전에 정상산소(PDMS 플러그; Note 15 참조) 또는 저산소(폴리카보네이트 캡) 조건에서 24시간 배양한다. 세포와 관련된 모든 과정은 멸균 생물안전케비닛에서 수행하며 세포 배양 시약과 배지는 37 °C로 예열한다.</p>
+<p>미소기기는 치료액을 미세유체 채널에 주입하기 전에 정상산소(PDMS 플러그; Note 15 참조) 또는 저산소(폴리카보네이트 캡) 조건에서 24시간 배양한다. 세포와 관련된 모든 과정은 멸균 생물안전케비닛에서 수행하며 세포 배양 시약과 배지는 37 °C로 예열한다.</p>
 </li>
 <li>
 <p>CAR-T 세포가 든 T 플라스크를 생물안전케비닛으로 옮긴다. 플라스크의 세포 현탁액을 50 mL 원심튜브에 옮겨 300 × g에서 5분간 원심분리한다.</p>
@@ -3081,7 +2797,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <ol start="2">
 <li>생사 염색액과 세포 배양 시약을 37 °C로 예열한다.</li>
 <li>미소기기가 든 습윤 챔버를 생물안전케비닛으로 옮긴다.</li>
-<li>병용 치료액을 제거하고 미류체닉 채널을 신선한 배지로 씻어낸다.</li>
+<li>병용 치료액을 제거하고 미세유체 채널을 신선한 배지로 씻어낸다.</li>
 <li>폴리카보네이트 캡/PDMS 플러그를 PDMS-유리슬라이드에서 분리해 미소기기를 해체한다. 한쪽날 면도칼로 유리슬라이드에서 PDMS 챔버/채널을 떼어낸다(Note 21 참조).</li>
 <li>마이크로패턴 종양 주변의 남은 배지를 흡인하고 마이크로패턴 종양 위에 생사 염색액 100 μL를 붓는다(Note 22 참조). 마이크로패턴 종양을 습윤 챔버에 다시 넣고 생물안전케비닛에서 실온으로 30분간 배양한다.</li>
 <li>생사 염색액을 흡인하고 유리슬라이드를 100 mm × 15 mm 페트리 접시에 놓는다.</li>
@@ -3090,7 +2806,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </ol>
 <p>3.. CAR-T 세포 침투</p>
 <ol>
-<li>세포독성 촬영 후, 마이크로패턴 종양 덩어리로의 CAR-T 세포 침투는 면역염색으로 평가할 수 있다. 면역염색은 화학 앞치마에서 수행한다. 추가하는 염색액이 마이크로패턴 종양 전체를 덮도록 한다.</li>
+<li>세포독성 촬영 후, 마이크로패턴 종양 덩어리로의 CAR-T 세포 침투는 면역염색으로 평가할 수 있다. 면역염색은 화학 흄 후드에서 수행한다. 추가하는 염색액이 마이크로패턴 종양 전체를 덮도록 한다.</li>
 <li>PBS가 채워진 페트리 접시에서 유리슬라이드를 꺼내 남은 PBS를 닦아낸다.</li>
 <li>마이크로패턴 종양 주변에 남은 PBS를 제거하고 마이크로패턴 종양 위에 4% PFA 100 μL를 붓는다.</li>
 <li>실온에서 30분간 배양한다.</li>
@@ -3102,10 +2818,10 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <li>실온에서 2시간 배양한다.</li>
 <li>4% BSA 용액을 제거하고 희석한 anti-CD 1차 항체 용액(1:200) 60 μL를 마이크로패턴 종양 위에 붓는다.</li>
 <li>4 °C에서 하룻밤 배양한다.</li>
-<li>1차 항체 용액을 제거하고 PBS로 회씻기를 5분씩 세 번 한다. 마지막 세척 후 마이크로패턴 종양에 4% BSA 용액 100 μL를 넣는다.</li>
+<li>1차 항체 용액을 제거하고 PBS로 세척을 5분씩 세 번 한다. 마지막 세척 후 마이크로패턴 종양에 4% BSA 용액 100 μL를 넣는다.</li>
 <li>4% BSA 용액을 제거하고 희석한 당나귀 anti-Mouse Alexa Fluor 647 2차 항체 용액(1:500) 60 μL를 마이크로패턴 종양 위에 붓는다.</li>
 <li>빛을 차단하고 실온에서 2시간 배양한다.</li>
-<li>2차 항체 용액을 제거하고 PBS로 회씻기를 5분씩 세 번 한다.</li>
+<li>2차 항체 용액을 제거하고 PBS로 세척을 5분씩 세 번 한다.</li>
 <li>PBS를 제거하고 마이크로패턴 종양을 DAPI 함유 FluoroGel II로 덮는다.</li>
 <li>빛을 차단하고 실온에서 30분간 배양한다.</li>
 <li>각 마이크로패턴 종양 위에 유리 커버글라스를 올린다.</li>
@@ -3130,27 +2846,58 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </ol>
 <p>Fig. 2 저산소 미소기기 제작에 필요한 부품들의 CAD 설계와 치수. 저산소 미소기기를 만들려면 PDMS 챔버/채널용 마스터 몰드와 캡을 밀링해야 한다. 두 부품 모두 폴리카보네이트로 제작한다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-141-040.jpg" alt="Fig. PDMS 챔버/채널 몰드·PC 캡 CAD 설계와 치수"><span class="img-wrapper"><img src="images/img-141-040.jpg" alt="Fig. PDMS 챔버/채널 몰드·PC 캡 CAD 설계와 치수"></span></label></p>
-<p>Fig. 3 제작 후 조립된 저산소 미소기기 사진플라즈마 처리 직후 처리된 표면에 접촉시킨다. PDMS 표면 전체가 유리슬라이드에 완전히 결합되는지 확인한다. 불완전한 결합은 미류체닉 채널의 구조적 무결성을 해치고 누수를 일으킬 수 있다. 미소기기 안에 이물질이 들어가지 않도록 깨끗한 작업 공간에서 플라즈마 결합을 수행한다.</p>
+<p>Fig. 3 제작 후 조립된 저산소 미소기기 사진.</p>
 <ol start="12">
-<li>페트리 접시 하나에 유리슬라이드 두 장까지가 취급하기 가장 좋다는 것을 경험적으로 알았다.</li>
-<li>작업용 GelMA 용액의 점성 때문에 세포가 고르게 섞인 GelMA 용액을 만들기가 쉽지 않다. PBS와 10× DMEM을 먼저 세포 펠릿에 넣어 피펫으로 수작업으로 재현탁한 뒤 작업용 GelMA 용액을 넣는 것이 가장 좋다. 볼텍스 믹서를 써서 용액 속 세포가 균질하게 분포되도록 하는 것이 좋다. 볼텍스 믹서로 재현탁할 때 살아있는 세포가 다칠 수 있으니 각별히 조심한다. 볼텍스 믹서를 “touch mode“로 설정하고 필요할 때마다 짧게(약 1초) 섞는 방식이 가장 좋다.</li>
-<li>GelMA 용액은 중심 기둥의 중심에 있어야 한다. 준비된 GelMA 용액 4 μL에는 약 40,000개의 세포가 들어 있다. 이 GelMA 용액으로 최대 24개의 미소기기를 만들 수 있다.</li>
-<li>이 단계는 저산소 종양 모델 확립에서 가장 결정적인 단계다. Note 9에서 말했듯이 세 개의 기준 기둥을 4 mm 구멍에, 중심 기둥은 PDMS 중앙의 6 mm 구멍에 넣어야 한다. 폴리카보네이트 캡을 아래로 눌러 세 기준 기둥 모두가 유리슬라이드에 닿도록 하고 캡이 PDMS에 단단히 조립되었는지 확인한다. 또한 GelMA 용액이 중심 기둥 위에 골고루 퍼져 중심 기둥과 유리슬라이드 사이 간격을 가득 채우는지 확인한다. 기포 없이 균일하게 분포된 GelMA 마이크로패턴이 만들어질 때까지 GelMA 용액을 흡인했다가 다시 피펫팅한다. 캡이 PDMS에 완전히 고정되지 않으면 배양액을 넣은 뒤 캡이 분리될 수 있고 그러면 종양 모델에서 저산소 기울기를 만들 수 없게 된다.</li>
-<li>명시된 멸균 페트리 접시 크기는 우리 자외선 플랫폼에 맞는 것이다. 다른 멸균 운반 방법을 사용해도 된다.</li>
-<li>가교결합 후 폴리카보네이트 캡은 저산소 배양을 위해 그대로 조립해 두거나, 분리하고 6 mm 바이옵시 펀치로 만든 PDMS 플러그로 교체해 정상산소 배양을 한다.</li>
-<li>습윤 챔버는 미소기기가 마르지 않도록 확실히 보장한다.</li>
-<li>CAR-T 세포는 각 미소기기에 효과세포/표적세포(E:T) 비율 20:1로 주입한다(각 3차원 마이크로패턴 종양에 약 40,000개의 표적세포가 있다고 가정). 따라서 각 미소기기에 CAR-T 세포 8 × 10개를 주입해야 한다.</li>
-<li>이 PD-1/PD-L 억제제와 CAR-T 세포의 혼합물이 병용 치료액이다. 각 미소기기는 병용 치료액 약 20 μL를 담을 수 있다.</li>
-<li>면도칼이 마이크로패턴 종양을 다칠 수 있으므로 PDMS 제거 시 극도로 조심한다. 경험상 절단할 때 칼날을 PDMS-유리슬라이드에서 약 20° 각도로 두는 것이 가장 좋다. 유리 접촉면의 50% 초과 부분을 잘랐으면 PDMS 챔버/채널을 손으로 벗겨낸다. 다만 플라즈마 결합 강도에 따라 더 깊은 절단이 필요할 수 있다. 완전히 해체한 뒤에는 마이크로패턴 종양(가교결합된 세포 함유 GelMA)만 유리슬라이드에 남아 있어야 한다.</li>
-<li>(1) 마르지 않도록 하고 (2) 마이크로패턴 전체가 염색되도록 생사 염색액이 마이크로패턴 종양을 완전히 덮어야 한다.</li>
-<li>마이크로패턴 종양은 촬영을 위해 1× PBS에 잠근다(즉 균질한 굴절률 환경을 제공한다). 페트리 접시를 PBS로 꽉 채울 필요는 없다. 흘러넘침 같은 실수를 막으려면 접시 반쯤 PBS를 채우는 것이 좋다고 생각한다.</li>
-<li>영상은 ImageJ, Python, MATLAB 소프트웨어로 분석할 수 있다. 세포독성은 마이크로패턴 종양에서 PI 양성 세포(죽은 세포)로 확인된 개수를 세어 정량화한다. 죽은 세포 위치는 각 마이크로패턴의 무게중심을 기준으로 잡아, 바깥쪽으로 커지는 100개의 동심원 구간에 나누고 마이크로패턴 반지름에 대해 도시한다. 결과에 관한 추가 정보는 우리 연구 에 있다.</li>
-<li>영상은 ImageJ, Python, MATLAB 소프트웨어로 분석할 수 있다. 침투는 CD45⁺ 세포 무게중심에서 가장 가까운 GelMA 내 매립 SKOV 암세포 또는 가장 가까운 GelMA 경계까지의 거리를 재어 정량화한다. 결과에 관한 추가 정보는 우리 연구 에 있다.</li>
+<li>
+<p>플라즈마 처리 직후 두 처리 표면을 서로 접촉시킨다. PDMS 표면 전체가 유리슬라이드에 완전히 결합되는지 확인한다. 불완전한 결합은 미세유체 채널의 구조적 무결성을 해치고 누수를 일으킬 수 있다. 미소기기 안에 이물질이 들어가지 않도록 깨끗한 작업 공간에서 플라즈마 결합을 수행한다.</p>
+</li>
+<li>
+<p>페트리 접시 하나에 유리슬라이드 두 장까지가 취급하기 가장 좋다는 것을 경험적으로 알았다.</p>
+</li>
+<li>
+<p>작업용 GelMA 용액의 점성 때문에 세포가 고르게 섞인 GelMA 용액을 만들기가 쉽지 않다. PBS와 10× DMEM을 먼저 세포 펠릿에 넣어 피펫으로 수작업으로 재현탁한 뒤 작업용 GelMA 용액을 넣는 것이 가장 좋다. 볼텍스 믹서를 써서 용액 속 세포가 균질하게 분포되도록 하는 것이 좋다. 볼텍스 믹서로 재현탁할 때 살아있는 세포가 다칠 수 있으니 각별히 조심한다. 볼텍스 믹서를 “touch mode“로 설정하고 필요할 때마다 짧게(약 1초) 섞는 방식이 가장 좋다.</p>
+</li>
+<li>
+<p>GelMA 용액은 중심 기둥의 중심에 있어야 한다. 준비된 GelMA 용액 4 μL에는 약 40,000개의 세포가 들어 있다. 이 GelMA 용액으로 최대 24개의 미소기기를 만들 수 있다.</p>
+</li>
+<li>
+<p>이 단계는 저산소 종양 모델 확립에서 가장 결정적인 단계다. Note 9에서 말했듯이 세 개의 기준 기둥을 4 mm 구멍에, 중심 기둥은 PDMS 중앙의 6 mm 구멍에 넣어야 한다. 폴리카보네이트 캡을 아래로 눌러 세 기준 기둥 모두가 유리슬라이드에 닿도록 하고 캡이 PDMS에 단단히 조립되었는지 확인한다. 또한 GelMA 용액이 중심 기둥 위에 골고루 퍼져 중심 기둥과 유리슬라이드 사이 간격을 가득 채우는지 확인한다. 기포 없이 균일하게 분포된 GelMA 마이크로패턴이 만들어질 때까지 GelMA 용액을 흡인했다가 다시 피펫팅한다. 캡이 PDMS에 완전히 고정되지 않으면 배양액을 넣은 뒤 캡이 분리될 수 있고 그러면 종양 모델에서 저산소 기울기를 만들 수 없게 된다.</p>
+</li>
+<li>
+<p>명시된 멸균 페트리 접시 크기는 우리 자외선 플랫폼에 맞는 것이다. 다른 멸균 운반 방법을 사용해도 된다.</p>
+</li>
+<li>
+<p>가교결합 후 폴리카보네이트 캡은 저산소 배양을 위해 그대로 조립해 두거나, 분리하고 6 mm 바이옵시 펀치로 만든 PDMS 플러그로 교체해 정상산소 배양을 한다.</p>
+</li>
+<li>
+<p>습윤 챔버는 미소기기가 마르지 않게 해 준다.</p>
+</li>
+<li>
+<p>CAR-T 세포는 각 미소기기에 효과세포/표적세포(E:T) 비율 20:1로 주입한다(각 3차원 마이크로패턴 종양에 약 40,000개의 표적세포가 있다고 가정). 따라서 각 미소기기에 CAR-T 세포 8 × 10개를 주입해야 한다.</p>
+</li>
+<li>
+<p>이 PD-1/PD-L 억제제와 CAR-T 세포의 혼합물이 병용 치료액이다. 각 미소기기는 병용 치료액 약 20 μL를 담을 수 있다.</p>
+</li>
+<li>
+<p>면도칼이 마이크로패턴 종양을 다칠 수 있으므로 PDMS 제거 시 극도로 조심한다. 경험상 절단할 때 칼날을 PDMS-유리슬라이드에서 약 20° 각도로 두는 것이 가장 좋다. 유리 접촉면의 50% 초과 부분을 잘랐으면 PDMS 챔버/채널을 손으로 벗겨낸다. 다만 플라즈마 결합 강도에 따라 더 깊은 절단이 필요할 수 있다. 완전히 해체한 뒤에는 마이크로패턴 종양(가교결합된 세포 함유 GelMA)만 유리슬라이드에 남아 있어야 한다.</p>
+</li>
+<li>
+<p>(1) 마르지 않도록 하고 (2) 마이크로패턴 전체가 염색되도록 생사 염색액이 마이크로패턴 종양을 완전히 덮어야 한다.</p>
+</li>
+<li>
+<p>마이크로패턴 종양은 촬영을 위해 1× PBS에 잠근다(즉 균질한 굴절률 환경을 제공한다). 페트리 접시를 PBS로 꽉 채울 필요는 없다. 흘러넘침 같은 실수를 막으려면 접시의 절반 정도만 PBS를 채우는 것을 권한다.</p>
+</li>
+<li>
+<p>영상은 ImageJ, Python, MATLAB 소프트웨어로 분석할 수 있다. 세포독성은 마이크로패턴 종양에서 PI 양성 세포(죽은 세포)로 확인된 개수를 세어 정량화한다. 죽은 세포 위치는 각 마이크로패턴의 무게중심을 기준으로 잡아, 바깥쪽으로 커지는 100개의 동심원 구간에 나누고 마이크로패턴 반지름에 대해 그래프로 나타낸다. 결과에 관한 추가 정보는 우리 연구에 있다.</p>
+</li>
+<li>
+<p>영상은 ImageJ, Python, MATLAB 소프트웨어로 분석할 수 있다. 침투는 CD45⁺ 세포 무게중심에서 가장 가까운 GelMA 내 매립 SKOV 암세포 또는 가장 가까운 GelMA 경계까지의 거리를 재어 정량화한다. 결과에 관한 추가 정보는 우리 연구에 있다.</p>
+</li>
 </ol>
 <p>감사의 글
 본 연구는 NIH National Cancer Institute 보조금(R01CA220012), STOP CANCER Marni Levine Memorial Research Career Development Award, USC Viterbi School of Engineering, USC Provost’s PhD Fellowship의 지원을 받았다. 또한 NIH National Cancer Institute Award(P30CA014089)의 공동 이용 자원 지원도 받았다.</p>
 <hr>
-<p>이식된 T세포의 대사 적응(metabolic fitness), 줄기성(stemness), 지속성은 ACT의 전체 효능을 결정하는 핵심 변수임이 입증되었다. 특히 줄기세포 같은 성질을 지닌 초기 기억 T세포 아집단은 전임상 마우스 종양 모델에서 놀라운 활성을 보였고, CAR-T, TCR-T, TIL 요법에서 객관적 반응과 상관관계를 보였다. 이런 줄기세포형 T세포는 왕성한 증식 능력, 극도의 수명, 다기능성(polyfunctionality, 즉 여러 사이토카인을 동시에 생산하는 능력)으로 특징지어진다. 현재 ACT 효능을 높이기 위해 T세포의 줄기성과 기능적 건강 상태를 키우는 새 방법 개발에 노력이 집중되고 있다. 전략으로는 T세포 대사 조절, 신호 전달 경로 조절, miRNA 조절, 전사 인자 조절, 후성유전자 조절 인자(epigenetic regulator) 등이 있다. 수많은 후보 물질이 연구기관과 바이오텍 기업의 파이프라인에 들어 있다. 이런 분자들을 마우스 모델에서 생체 내 평가하는 것은 임상 적용 가능성을 판단하는 최종 시험이지만 비용과 시간이 많이 든다. 한 번에 시험할 수 있는 전략 수가 제한적이므로 생체 내 효능을 대신할 생체 외 대용 평가법이 필요하다. 최근 다기능성이 CD 특이적 CAR-T 세포 치료 후 반응군과 진행성 질환 환자를 뚜렷이 구분한다는 사실이 밝혀졌다. 그러나 T세포 제품의 이질성 때문에 벌크 수준에서 측정하면 사이토카인 분비 차이가 가려지곤 한다. 이 장에서는 IsoLight 자동화 플랫폼 기반의 고다중화 단일세포 분비체(secretome) 분석법을 자세히 소개한다. 이 분석법은 단일 세포가 생산하는 서로 다른 사이토카인을 최대 32종까지 분석한다. 각 샘플은 단일 IsoCode 칩에 올려지며, 개별 세포들은 독립된 미세챔버에서 배양되고, 분비된</p>
+<p>이식된 T세포의 대사 적응(metabolic fitness), 줄기성(stemness), 지속성은 ACT의 전체 효능을 결정하는 핵심 변수임이 입증되었다. 특히 줄기세포 같은 성질을 지닌 초기 기억 T세포 아집단은 전임상 마우스 종양 모델에서 놀라운 활성을 보였고, CAR-T, TCR-T, TIL 요법에서 객관적 반응과 상관관계를 보였다. 이런 줄기세포형 T세포는 왕성한 증식 능력, 매우 긴 수명, 다기능성(polyfunctionality, 즉 여러 사이토카인을 동시에 생산하는 능력)으로 특징지어진다. 현재 ACT 효능을 높이기 위해 T세포의 줄기성과 기능적 건강 상태를 키우는 새 방법 개발에 노력이 집중되고 있다. 전략으로는 T세포 대사 조절, 신호 전달 경로 조절, miRNA 조절, 전사 인자 조절, 후성유전자 조절 인자(epigenetic regulator) 등이 있다. 수많은 후보 물질이 연구기관과 바이오텍 기업의 파이프라인에 들어 있다. 이런 분자들을 마우스 모델에서 생체 내 평가하는 것은 임상 적용 가능성을 판단하는 최종 시험이지만 비용과 시간이 많이 든다. 한 번에 시험할 수 있는 전략 수가 제한적이므로 생체 내 효능을 대신할 생체 외 대용 평가법이 필요하다. 최근 다기능성이 CD 특이적 CAR-T 세포 치료 후 반응군과 진행성 질환 환자를 뚜렷이 구분한다는 사실이 밝혀졌다. 그러나 T세포 제품의 이질성 때문에 벌크 수준에서 측정하면 사이토카인 분비 차이가 가려지곤 한다. 이 장에서는 IsoLight 자동화 플랫폼 기반의 고다중화 단일세포 분비체(secretome) 분석법을 자세히 소개한다. 이 분석법은 단일 세포가 생산하는 서로 다른 사이토카인을 최대 32종까지 분석한다. 각 샘플은 단일 IsoCode 칩에 올려지며, 개별 세포들은 독립된 미세챔버에서 배양되며, 분비된 사이토카인은 챔버 바닥의 항체 배열에 포획되어 검출된다(Fig. 1).</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-148-042.jpg" alt="Fig. IsoCode 칩 단일세포 분비체 분석 개념도"><span class="img-wrapper"><img src="images/img-148-042.jpg" alt="Fig. IsoCode 칩 단일세포 분비체 분석 개념도"></span></label></p>
 <p>Fig. 1 IsoCode 칩 기술을 이용한 고다중화 단일세포 분비체 분석의 개념도. CAR-T 세포를 IsoCode 칩에 올리고 이 칩을 IsoLight 기기에 넣는다. IsoLight 시스템이 올려진 IsoCode 칩을 자동으로 처리한다. 세포들은 IsoCode 칩 안의 개별 챔버로 분리되며 형광 영상으로 단일 세포가 있는 챔버를 식별한다. 패터닝된 단백질체 바코드(proteomic barcode)가 분비된 사이토카인을 포획하고 단백질체 바코드의 공간적 위치로 사이토카인 신호 강도를 검출한다.</p>
 <ol start="2">
@@ -3308,7 +3055,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p>동결보관 CAR-T 세포 해동</p>
 </li>
 <li>
-<p>이상적으로는 CAR-T 세포를 최소 5 × 10개 이상, 표적 T세포로 자극하기 하루 전에 해동한다.</p>
+<p>이상적으로는 CAR-T 세포를 최소 5 × 10개 이상, 표적세포로 자극하기 하루 전에 해동한다.</p>
 </li>
 <li>
 <p>참고로 CAR-T 세포의 다기능성을 최적으로 비교하려면 샘플들이 비슷한 CAR-T 세포 빈도를 가져야 한다. CAR 형질도입률이 고르지 않으면 마그네틱 비즈나 유동세포측정 정렬로 CAR 양성 T세포를 농축한다. CAR의 항원결합 부위를 방해하는 항체나 CAR 검출 시약은 쓰지 않는다.</p>
@@ -3544,7 +3291,7 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-155-044.jpg" alt="Fig. miR-155 과발현 CAR-T의 다기능 강도 지수(PSI)"><span class="img-wrapper"><img src="images/img-155-044.jpg" alt="Fig. miR-155 과발현 CAR-T의 다기능 강도 지수(PSI)"></span></label></p>
 <ol start="14">
 <li>각 그래프에는 서로 다른 필터(공여자, 공여자 그룹, 마커 등), 그래프 옵션, 실험 선택을 적용할 수 있다. 막 염색약과 CD8-AF647로 모두 염색한 세포라면 CD3⁺CD8⁺만 선택해야 한다.</li>
-<li>그래프와 원시 데이터는 전체 단백질 또는 유의하게 분비된 단백질만 보여줄 수 있다. Secreted 옵션은 배경 신호보다 3표준편차 낮은 신호 강도, 2% 미만 세포 또는 20세포 미만에서 분비된 사이토카인을 제외한다. miR-155 과발현 CD 특이적 CAR-T 세포로 얻은 데이터 해석은 Note 4를 참조하라.</li>
+<li>그래프와 원시 데이터는 전체 단백질 또는 유의하게 분비된 단백질만 보여줄 수 있다. Secreted 옵션은 신호 강도가 배경 신호보다 3표준편차 이상 높지 않거나, 분비 세포가 2% 미만이거나 20개 미만인 사이토카인을 제외한다. miR-155 과발현 CD 특이적 CAR-T 세포로 얻은 데이터 해석은 Note 4를 참조하라.</li>
 </ol>
 <p>Fig. 3 다기능 강도 지수(PSI)는 샘플의 모든 단일세포 다차원 사이토카인 분비를 단일 지수로 보여준다. miR-155 과발현(94.7% 형질도입) 또는 Ctrl miR(94% 형질도입) CD 특이적 CAR-T 세포에서 PSI 차이를 대표적으로 보여준다. PSI는 다기능 세포의 백분율에 다기능 세포가 분비하는 단백질의 평균 형광 강도(MFI)를 곱해 얻는다.</p>
 <p>Fig. 4 벌크가 아닌 고다중화 단일세포 분비체 분석이 miR-155 과발현 CAR-T 세포의 향상된 다기능성을 드러낸다. (a) miR-155 또는 Ctrl miR을 과발현하는 CD 특이적 CAR CD8⁺ T세포 개별 세포 아집단이 서로 다른 사이토카인 조합을 동시에 만들어 내는 것을 보여 주는 단일세포 분비체 다기능성 히트맵. 데이터는 CD19-K 세포와 16시간 공배양 후의 값이다. 점선 사각형은 대표적인 건강한 공여자 한 명에서 miR-155 과발현 CD 특이적 CAR CD8⁺ T세포의 독특한 다기능성 프로파일을 강조한다. 모든 실험은 CD 특이적 CAR 형질도입률 &gt;90%인 CD8⁺ T세포로 수행했다. (b) CD19-K 세포와 16시간 공배양 후 miR-155 또는 Ctrl miR 과발현 CD 특이적 CAR CD8⁺ T세포 상층액의 벌크 사이토카인 농도. 사이토카인 농도는 CodePlex 기술로 측정했다. 막대는 두 건강 공여자의 항원 자극 CD 특이적 CAR CD8⁺ T세포 평균 사이토카인 농도이며 오차 막대는 평균의 표준오차(SEM)이다.</p>
@@ -3556,10 +3303,10 @@ Day 4: T세포 회수 - 2일째 깐 세포의 약 3배를 회수할 것으로 �
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-158-046.jpg" alt="Fig. ICS를 통한 CAR-T/표적세포 공배양 시간 최적화"><span class="img-wrapper"><img src="images/img-158-046.jpg" alt="Fig. ICS를 통한 CAR-T/표적세포 공배양 시간 최적화"></span></label></p>
 <ol start="4">
-<li>우리 예에서 miR-155 과발현 CD 특이적 CAR-T 세포는 Ctrl miR로 만든 CAR-T 세포에 비해 독특한 다기능성 프로파일을 보이는 세포 아집단의 비율이 더 높았다(Fig. 4a 참조). 주목할 점은 벌크 분비체 기술로 사이토카인 분비를 평가하면 총 사이토카인 생산과 다기능성 모두 유의미한 차이가 관찰되지 않는다는 것이다(Fig. 4b 참조). 게다가 PSI는 여러 차원의</li>
+<li>우리 예에서 miR-155 과발현 CD 특이적 CAR-T 세포는 Ctrl miR로 만든 CAR-T 세포에 비해 독특한 다기능성 프로파일을 보이는 세포 아집단의 비율이 더 높았다(Fig. 4a 참조). 주목할 점은 벌크 분비체 기술로 사이토카인 분비를 평가하면 총 사이토카인 생산과 다기능성 모두 유의미한 차이가 관찰되지 않는다는 것이다(Fig. 4b 참조). 게다가 PSI는 여러 차원의 데이터를 전체 다기능 사이토카인 분비 강도를 반영하는 단일 지수로 환원하는 데 쓸 수 있다. PSI는 다기능 세포 백분율에 분비된 사이토카인의 평균 형광 강도(MFI)를 곱해 계산한다.</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-156-045.jpg" alt="Fig. 단일세포 다기능성 히트맵과 벌크 사이토카인 농도"><span class="img-wrapper"><img src="images/img-156-045.jpg" alt="Fig. 단일세포 다기능성 히트맵과 벌크 사이토카인 농도"></span></label></p>
-<p>Fig. 5 세포내 사이토카인 염색(ICS)을 통한 CAR-T/표적세포 공배양 시간 최적화. CD19-K 세포로 6시간, 12시간 또는 18시간 자극한 CD8⁺ CD 특이적 CAR-T 세포의 ICS. 대표적인 건강 공여자 데이터데이터를 전체 다기능 사이토카인 분비 강도를 반영하는 단일 지수로 환원하는 데 쓸 수 있다. PSI는 다기능 세포 백분율에 분비된 사이토카인의 평균 형광 강도(MFI)를 곱해 계산한다.</p>
+<p>Fig. 5 세포내 사이토카인 염색(ICS)을 통한 CAR-T/표적세포 공배양 시간 최적화. CD19-K 세포로 6시간, 12시간 또는 18시간 자극한 CD8⁺ CD 특이적 CAR-T 세포의 ICS. 대표적인 건강 공여자의 데이터이다.</p>
 <p>이해충돌
 L.G.는 Lyell Immunopharma, Instil Bio, Advaxis와 자문 계약이 있다. L.G.는 Poseida Therapeutics와 Kiromic의 과학자문위원회 위원이자 Poseida Therapeutics 주주이다. E.H.와 J.Z.는 IsoPlexis에 고용되어 있으며 지분을 보유하고 있다.</p>
 <hr>
@@ -3699,7 +3446,7 @@ L.G.는 Lyell Immunopharma, Instil Bio, Advaxis와 자문 계약이 있다. L.G.
 </li>
 </ol>
 <p>3 방법
-이 프로토콜에서는 CRISPR/Cas 기술로 CAR-T 세포를 유전적으로 편집한다. 이 방법론은 두 성분에 의존한다: 표적 DNA 서열에 결합할 단일가이드 RNA(sgRNA)와 그 지점에서 DNA 이중가닥 절단(DSB)을 일으킬 엔도뉴클레아제 Cas9이다. 이후 오류가 잦은 세포 내재 DNA 수복 기전이 삽입 또는 결실(indel)을 도입해 표적 유전자의 기능상실 변이로 이어질 수 있다. 일차 T세포는 형질천환이 어려운 세포이므로 필요한 성분을 세포에 전달하려면 대안적 방법이 필요하다. Cas9과/또는 sgRNA를 비통합형(아데노바이러스) 또는 통합형(렌티바이러스) 바이러스 벡터로 전달하는 방법이 보고된 바 있다. 그러나 낮은 형질도입률 때문에 편집 효율이 상대적으로 낮고 다중 편집은 벡터의 포장 용량에 제한받는다. 게다가 통합형 벡터의 경우 Cas9과 sgRNA의 장기 발현이 원치 않는 탈표적(off-target) 효과를 낳을 수 있다. 대안으로 CAR 렌티바이러스 벡터에 여러 sgRNA를 넣고 단백질이나 mRNA 전기천공으로 Cas9을 전달하는 방법, 또는 시험관 내 전사 sgRNA와 Cas RNA를 전기천공으로 전달하는 방법이 있다. DNA 누클레오펙션 역시 T세포 편집에 쓰인 CRISPR/Cas 전달 방법이지만 T세포에 독성이 큰 것으로 알려져 있다. 본 프로토콜에서는 Cas 단백질과 sgRNA의 복합체인 리보핵단백질(RNP)의 전기천공으로 T세포를 유전적으로 변형한다. 이 방법은 간단하고 빠르며 위 방법들에 비해 T세포에서 좋은 효율과 감소한 탈표적 효과·독성을 보였다. 게다가 다중 편집을 허용하는 유연한 플랫폼이며 까다로운 knock-in 접근의 효율을 높인다고 보고되었다.</p>
+이 프로토콜에서는 CRISPR/Cas 기술로 CAR-T 세포를 유전적으로 편집한다. 이 방법론은 두 성분에 의존한다: 표적 DNA 서열에 결합할 단일가이드 RNA(sgRNA)와 그 지점에서 DNA 이중가닥 절단(DSB)을 일으킬 엔도뉴클레아제 Cas9이다. 이후 오류가 잦은 세포 내재 DNA 수복 기전이 삽입 또는 결실(indel)을 도입해 표적 유전자의 기능상실 변이로 이어질 수 있다. 일차 T세포는 형질감염이 어려운 세포이므로 필요한 성분을 세포에 전달하려면 대안적 방법이 필요하다. Cas9과/또는 sgRNA를 비통합형(아데노바이러스) 또는 통합형(렌티바이러스) 바이러스 벡터로 전달하는 방법이 보고된 바 있다. 그러나 낮은 형질도입률 때문에 편집 효율이 상대적으로 낮고 다중 편집은 벡터의 포장 용량에 제한받는다. 게다가 통합형 벡터의 경우 Cas9과 sgRNA의 장기 발현이 원치 않는 탈표적(off-target) 효과를 낳을 수 있다. 대안으로 CAR 렌티바이러스 벡터에 여러 sgRNA를 넣고 단백질이나 mRNA 전기천공으로 Cas9을 전달하는 방법, 또는 시험관 내 전사 sgRNA와 Cas RNA를 전기천공으로 전달하는 방법이 있다. DNA 누클레오펙션 역시 T세포 편집에 쓰인 CRISPR/Cas 전달 방법이지만 T세포에 독성이 큰 것으로 알려져 있다. 본 프로토콜에서는 Cas 단백질과 sgRNA의 복합체인 리보핵단백질(RNP)의 전기천공으로 T세포를 유전적으로 변형한다. 이 방법은 간단하고 빠르며 위 방법들에 비해 T세포에서 좋은 효율과 감소한 탈표적 효과·독성을 보였다. 게다가 다중 편집을 허용하는 유연한 플랫폼이며 까다로운 knock-in 접근의 효율을 높인다고 보고되었다.</p>
 <ol start="3">
 <li>CAR-T 세포 제작
 시작 T세포 양은 확장한 세포의 의도된 용도에 따라 달라진다. 전기천공</li>
@@ -3744,7 +3491,7 @@ L.G.는 Lyell Immunopharma, Instil Bio, Advaxis와 자문 계약이 있다. L.G.
 </li>
 <li>
 <p>CRISPR/Cas 기술에 의한 유전자 편집
-대부분의 표적에 대해 유전자 편집은 자극 2~4일 후, 즉 T세포가 CD3/CD 비즈로부터 충분한 활성화 신호를 받고 활발히 증식할 때 구분 없이 할 수 있다. 그러나 특정 표적은 더 이른 시점에 게놈 편집이 필요할 수 있다. 예컨대 T세포에서 발현되는 항원을 표적하는 CAR-T 세포는 CAR와 표적 항원의 공동 발현을 피하고 자가공격(CD 등)을 막기 위해 그렇다. 이런 경우 녹아웃은 CAR이 T세포 막에 발현되기 전에 이루어져야 한다(프로토콜 변형은 Note 5 참조). 확장 프로토콜의 일부로 포함할 권장 CRISPR/Cas 실험 대조군 목록은 Table 3에 있다.</p>
+대부분의 표적에 대해 유전자 편집은 자극 2~4일 후, 즉 T세포가 CD3/CD 비즈로부터 충분한 활성화 신호를 받고 활발히 증식할 때 무리 없이 수행할 수 있다. 그러나 특정 표적은 더 이른 시점에 게놈 편집이 필요할 수 있다. 예컨대 T세포에서 발현되는 항원을 표적하는 CAR-T 세포는 CAR와 표적 항원의 공동 발현을 피하고 자가공격(CD 등)을 막기 위해 그렇다. 이런 경우 녹아웃은 CAR이 T세포 막에 발현되기 전에 이루어져야 한다(프로토콜 변형은 Note 5 참조). 확장 프로토콜의 일부로 포함할 권장 CRISPR/Cas 실험 대조군 목록은 Table 3에 있다.</p>
 </li>
 </ol>
 <p>Table 3 권장 실험용 CRISPR/Cas 대조군</p>
@@ -3768,19 +3515,19 @@ L.G.는 Lyell Immunopharma, Instil Bio, Advaxis와 자문 계약이 있다. L.G.
 <li>트리판 블루 배제법 또는 자동 세포계수기로 T세포를 계수한다(Note 6 참조).</li>
 <li>세포 농도를 1 × 10 cells/mL로 맞추는 데 필요한 R 배지 부피를 계산한다.</li>
 <li>샘플마다 뚜껑 없는 15 mL 튜브 두 개를 15 mL Dynal 마그네트에 올린다.</li>
-<li>세포를 자기 배지 속에서 충분히 섞어 비즈에서 세포를 떼어낸다.</li>
+<li>세포를 자신의 배양 배지에서 충분히 피펫팅해 비즈에서 떼어낸다.</li>
 <li>샘플을 첫 번째 팔콘 튜브로 옮긴다. 1분 후 비즈는 자장 쪽 벽에 모여야 한다.</li>
 <li>비즈를 흐트러뜨리지 않고 샘플을 두 번째 튜브로 옮겨 1분 더 둔 다음, 해당 웰/플라스크로 옮긴다(용기 선택은 소항목 3..4의 2번 단계 참조). 이 단계는 T세포 배양에서 비즈를 모두 없애는 데 필요하다.</li>
-<li>옮긴 순서대로 각 전송 후 2번 단계에서 계산해 둔 배지 부피로 비즈를 씻고 그 세척 배지로 세포에게 준다. 이 단계는 비즈에 붙어 남은 T세포를 회수하는 데 필요하다.</li>
+<li>각 튜브로 옮길 때마다 2번 단계에서 계산해 둔 부피의 배지로 비즈를 세척하고, 그 세척액을 세포에 되돌려 준다. 이 단계는 비즈에 붙어 남은 T세포를 회수하는 데 필요하다.</li>
 <li>전기천공 전에 세포를 37 °C, 5% CO₂ 습윤 배양기에서 2-4시간 쉬게 한다.</li>
 </ol>
 <p>3.. 단일가이드 RNA(sgRNA) 설계
-본 프로토콜에서는 Synthego의 CRISPR Design Tool(https://www.synthego.com/products/bioinformatics/crisprdesign-tool)로 sgRNA를 설계했다(Note 7 참조). 이 도구는 순차 알고리즘으로 관심 유전자를 녹아웃할 가능성이 높으면서 탈표적 효과를 최소화하는 가이드 RNA 서열 후보를 서열화한다. 후보가 되려면 가이드는 다음 조건을 충족해야 한다: (I) 1차 전사체의 공통 엑손을 표적할 것, (II) 유전자의 초기 영역을 표적할 것, (III) Azimuth 2. 모델 기준 on-target 점수 &gt;0.5일 것, (IV) 가이드 RNA 서열과 0, 1, 2개 불일치인 탈표적 부위가 같은 게놈에 없을 것. 화학 변형 sgRNA는 대부분의 세포 유형(T세포 포함)에서 우수한 편집 효율을 보여 이를 사용했다. 같은 표적 유전자에 대해 여러 sgRNA를 시험해 최적 후보를 골라내는 것이 좋다. sgRNA 스크리닝은 Jurkat 세포에서 대신 수행해 T세포 활성화·형질도입·확장 비용과 시간을 줄일 수도 있다.</p>
+본 프로토콜에서는 Synthego의 CRISPR Design Tool(https://www.synthego.com/products/bioinformatics/crisprdesign-tool)로 sgRNA를 설계했다(Note 7 참조). 이 도구는 순차 알고리즘으로 관심 유전자를 녹아웃할 가능성이 높으면서 탈표적 효과를 최소화하는 가이드 RNA 서열 후보를 순위를 매긴다. 후보가 되려면 가이드는 다음 조건을 충족해야 한다: (I) 1차 전사체의 공통 엑손을 표적할 것, (II) 유전자의 초기 영역을 표적할 것, (III) Azimuth 2. 모델 기준 on-target 점수 &gt;0.5일 것, (IV) 가이드 RNA 서열과 0, 1, 2개 불일치인 탈표적 부위가 같은 게놈에 없을 것. 화학 변형 sgRNA는 대부분의 세포 유형(T세포 포함)에서 우수한 편집 효율을 보여 이를 사용했다. 같은 표적 유전자에 대해 여러 sgRNA를 시험해 최적 후보를 골라내는 것이 좋다. sgRNA 스크리닝은 Jurkat 세포에서 대신 수행해 T세포 활성화·형질도입·확장 비용과 시간을 줄일 수도 있다.</p>
 <p>3.. T세포 준비</p>
 <ol>
 <li>T세포를 300 × g에서 7분간 원심분리하고 상층액을 버린다. 중요! 조건화 배지(상층액)는 전기천공 후 T세포 재현탁에 쓰므로 보관하라. T세포가 분비하는 사이토카인과 인자가 들어 있어 적절한 T세포 확장에 필수적이다.</li>
 <li>PBS(무칼슘, 무마그네슘) 10-20 mL를 넣고 300 × g에서 7분간 원심분리한다.</li>
-<li>T세포를 Resuspension Buffer R에 반응당 2-3 × 10 세포가 50 μL가 되도록 원하는 농도로 현탁하고 세포를 얼음 위에 20분을 넘지 않게 둔다. 그보다 오래 두면 세포 생존율과 형질천환 효율이 떨어진다(Note 8 참조). 중요! 반응당 세포 수는 8-10 × 10까지 늘릴 수 있으나 KO 효율이 떨어질 수 있다(표적 좌위에 따라 약 50%). 이렇게 낮은 효율이 오히려 원하는 경우도 있다(예: 관심 유전자 제거가 녹아웃 T세포 집단의 농축을 만드는지 평가할 때). 그러나 더 높은 편집 효율(&gt;80%)을 원하면 T세포를 2-5 × 10 세포 단위로 나누어 전기천공해야 한다.</li>
+<li>T세포를 Resuspension Buffer R에 반응당 2-3 × 10 세포가 50 μL가 되도록 원하는 농도로 현탁하고 세포를 얼음 위에 20분을 넘지 않게 둔다. 그보다 오래 두면 세포 생존율과 형질감염 효율이 떨어진다(Note 8 참조). 중요! 반응당 세포 수는 8-10 × 10까지 늘릴 수 있으나 KO 효율이 떨어질 수 있다(표적 좌위에 따라 약 50%). 이렇게 낮은 효율이 오히려 원하는 경우도 있다(예: 관심 유전자 제거가 녹아웃 T세포 집단의 농축을 만드는지 평가할 때). 그러나 더 높은 편집 효율(&gt;80%)을 원하면 T세포를 2-5 × 10 세포 단위로 나누어 전기천공해야 한다.</li>
 </ol>
 <p>3.. RNP 복합체 준비</p>
 <ol>
@@ -3790,12 +3537,12 @@ L.G.는 Lyell Immunopharma, Instil Bio, Advaxis와 자문 계약이 있다. L.G.
 </ol>
 <p>3.. RNP 복합체 전기천공</p>
 <ol>
-<li>Cas9/gRNA 복합체와 섞은 T세포 100 μL를 Neon™ 100-μL 팁으로 피펫팅한다. 중요! 전기천공 팁을 채울 때 기포를 만들지 않는다. 기포가 있으면 형질천환 효율이 낮아지거나 실패한다. 팁 안에 기포가 보이면 샘플을 튜브로 되돌리고 다시 조심스럽게 피펫팅해야 한다.</li>
+<li>Cas9/gRNA 복합체와 섞은 T세포 100 μL를 Neon™ 100-μL 팁으로 피펫팅한다. 중요! 전기천공 팁을 채울 때 기포를 만들지 않는다. 기포가 있으면 형질감염 효율이 낮아지거나 실패한다. 팁 안에 기포가 보이면 샘플을 튜브로 되돌리고 다시 조심스럽게 피펫팅해야 한다.</li>
 <li>전기천공에는 프로그램 #24(1600 V/10 ms/3회 펄스)를 사용한다.</li>
 <li>전기천공한 세포를 즉시 조건화 배지를 필요한 만큼 담아 CAR-T 세포 농도를 1. × 10 cells/ml로 맞춘 적절한 용기로 옮기고 플레이트를 37 °C, 5% CO₂ 습윤 배양기에 넣는다(Note 10 참조). 48시간 후 편집 후 CAR-T 세포 확장으로 진행한다.</li>
 </ol>
 <p>3.. 편집 후 CAR-T 세포 확장
-T세포 확장의 대수 증식기(day 6-9) 동안 T세포를 매일 계수하고 신선한 배지를 주어 T세포 농도가 2 × 10 cells/mL를 넘지 않게 해야 한다. 세포가 진정될 때(증식 속도 감소와 세포 크기 감소로 판단)까지 배양을 유지한다. 이 프로토콜을 따르면 보통 활성화 후 10-12일경이며 이때 T세포를 동결보관하거나 기능 분석에 쓸 수 있다.</p>
+T세포 확장의 대수 증식기(day 6-9) 동안 T세포를 매일 계수하고 신선한 배지를 주어 T세포 농도가 2 × 10 cells/mL를 넘지 않게 해야 한다. 세포가 휴지기에 들어설 때(증식 속도와 세포 크기의 감소로 판단)까지 배양을 유지한다. 이 프로토콜을 따르면 보통 활성화 후 10-12일경이며 이때 T세포를 동결보관하거나 기능 분석에 쓸 수 있다.</p>
 <ol>
 <li>
 <p>트리판 블루 배제법 또는 자동 세포계수기로 세포를 계수한다.</p>
@@ -3846,17 +3593,17 @@ T세포는 day 0부터 day 10까지 약 4-5회 배가해야 한다. day 10에 �
 </li>
 <li>
 <p>녹아웃 효율 분석
-편집 효율 평가는 매우 중요한 단계로, 녹아웃이 증식 이점을 주어 유전자 편집 집단이 농축되는지(또는 그 반대인지) 판단하기 위해 T세포 확장 도중 여러 시점(day 6, 8, 10 등)에 할 수 있다. 편집 효율은 DNA 또는 단백질 수준에서 측정할 수 있다. DNA 수준 평가를 위해서는 게놈 DNA를 추출하고 표적 유전자를 PCR로 증폭해야 한다. 그다음 여러 방법론으로 KO 효율을 평가할 수 있다. T7E1이나 Surveyor Mismatch Cleavage 같은 불일치 수복 분석은 편집이 일어나 불일치가 있을 때 DNA를 절단하는 T 뉴클레아제 활성에 의존한다. 이 방법들은 시간이 걸리고 정확도가 낮으며 편집 효율을 과소평가하는 경향이 있다. 더 정확한 방법은 서열분석 기반 방법이다. 이상적으로는 증폭산물(amplicon)의 차세대서열분석(NGS)을 쓸 수 있지만 비용이 커서 일상적으로는 어렵다. 더 경제적인 방법인 inference of CRISPR edits(ICE, Synthego)나 tracking of indels by decomposition(TIDE)은 Sanger 서열분석에 기반해, 편집되지 않은/모크 표본과 편집된 표본의 표적 영역 PCR 산물로 만든 Sanger 트레이스를 비교·분해하여 편집된 세포 집단에서 indel 크기 빈도를 구한다. 본 프로토콜에서는 편집 효율 평가에 ICE를 사용했다.</p>
+편집 효율 평가는 매우 중요한 단계로, 녹아웃이 증식 이점을 주어 유전자 편집 집단이 농축되는지(또는 그 반대인지) 판단하기 위해 T세포 확장 도중 여러 시점(day 6, 8, 10 등)에 할 수 있다. 편집 효율은 DNA 또는 단백질 수준에서 측정할 수 있다. DNA 수준 평가를 위해서는 게놈 DNA를 추출하고 표적 유전자를 PCR로 증폭해야 한다. 그다음 여러 방법론으로 KO 효율을 평가할 수 있다. T7E1이나 Surveyor Mismatch Cleavage 같은 불일치 수복 분석은 편집이 일어나 불일치가 있을 때 DNA를 절단하는 불일치를 인식해 절단하는 뉴클레아제(예: T7 엔도뉴클레아제 I)의 활성에 의존한다. 이 방법들은 시간이 걸리고 정확도가 낮으며 편집 효율을 과소평가하는 경향이 있다. 더 정확한 방법은 서열분석 기반 방법이다. 이상적으로는 증폭산물(amplicon)의 차세대서열분석(NGS)을 쓸 수 있지만 비용이 커서 일상적으로는 어렵다. 더 경제적인 방법인 inference of CRISPR edits(ICE, Synthego)나 tracking of indels by decomposition(TIDE)은 Sanger 서열분석에 기반해, 편집되지 않은/모크 표본과 편집된 표본의 표적 영역 PCR 산물로 만든 Sanger 트레이스를 비교·분해하여 편집된 세포 집단에서 indel 크기 빈도를 구한다. 본 프로토콜에서는 편집 효율 평가에 ICE를 사용했다.</p>
 </li>
 </ol>
 <p>단백질 수준 편집 효율 평가에는 표적 단백질의 세포 내 위치에 따라 유동세포측정(표면 또는 세포내 염색), ELISA, 웨스턴 블롯을 사용할 수 있다.</p>
 <p>3.. DNA 수준</p>
 <ol>
-<li>상용 DNA 추출 키트를 제조사 지침대로 쓰어 최소 1 × 10개 세포(편집군과 미편집/모크 집단 모두)에서 게놈 DNA를 추출한다(예: DNeasy Blood &amp; Tissue Kits, QIAGEN).</li>
+<li>상용 DNA 추출 키트를 제조사 지침대로 사용해 최소 1 × 10개 세포(편집군과 미편집/모크 집단 모두)에서 게놈 DNA를 추출한다(예: DNeasy Blood &amp; Tissue Kits, QIAGEN).</li>
 <li>게놈 DNA 150 ng으로 표적 영역을 표준 중합효소연쇄반응(PCR)(예: NEB의 Phusion® High-Fidelity DNA Polymerase)으로 증폭한다. 본 프로토콜에서는 잠재 절단 부위를 포함하는 영역을 둘러싸는 특이 프라이머 설계에 benchling 소프트웨어(https://benchling.com/)를 사용했다(Note 11 참조).</li>
 <li>PCR 정제 키트(예: PCR PureLink™, Thermo Fisher)로 PCR 산물을 정제한다. 정제산물 일부로 1% 아가로스 전기영동 겔을 돌려 증폭을 확인한다.</li>
 <li>모크 샘플과 편집 샘플의 정제된 증폭산물을 Sanger 서열분석한다. 증폭 단계에 쓴 프라이머는 indel이 있는 영역에서 좋은 서열 품질을 보장할 만큼 충분히 멀리 있으면 그대로 쓸 수 있다.</li>
-<li>ICE(https://ice.synthego.com/)로 총 indel 백분율(삽입 또는 결실을 포함하는 서열의 빈도)과 knockout score(frameshift를 유발하는 indel 또는 &gt;21 bp 결실)를 정량화한다. knockout score가 높을수록 indel이 표적 유전자의 기능적 KO로 이어질 가능성이 크다. R 값은 indel 분포가 편집 샘플의 Sanger 서열 데이터에 얼마나 잘 맞는지 나타낸다. 얻은 모든 매개변수는 도시화할 수 있다(Fig. 2 참조).</li>
+<li>ICE(https://ice.synthego.com/)로 총 indel 백분율(삽입 또는 결실을 포함하는 서열의 빈도)과 knockout score(frameshift를 유발하는 indel 또는 &gt;21 bp 결실)를 정량화한다. knockout score가 높을수록 indel이 표적 유전자의 기능적 KO로 이어질 가능성이 크다. R 값은 indel 분포가 편집 샘플의 Sanger 서열 데이터에 얼마나 잘 맞는지 나타낸다. 얻은 모든 매개변수는 그래프로 나타낼 수 있다(Fig. 2 참조).</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-173-047.jpg" alt="Fig. ICE 분석 PD-1 KO Sanger 트레이스 예시"><span class="img-wrapper"><img src="images/img-173-047.jpg" alt="Fig. ICE 분석 PD-1 KO Sanger 트레이스 예시"></span></label></p>
 <p>3.. 단백질 수준</p>
@@ -3885,7 +3632,7 @@ T세포는 day 0부터 day 10까지 약 4-5회 배가해야 한다. day 10에 �
 <li>최상의 결과를 위해서는: (I) Tm &gt;55 °C인 프라이머를 쓰고, (II) 길이 18-22 bp, GC 함량 45-60% 프라이머를 설계하고, (III) 프라이머는 400-500 bp 증폭산물을 만들어야 하며, (IV) 잠재 절단 부위는 증폭산물 중앙에 오지 않게 해 검출 반응이 쉽게 구별되는 두 개의 뚜렷한 산물 밴드를 낳도록 한다. 까다로운 표적의 증폭은 문제 해결과 PCR 최적화가 필요할 수 있다. 예컨대 온도 구배로 프라이머 쌍마다 결합 온도를 최적화할 수 있다. GC-rich 서열이나 이차구조를 가진 서열의 증폭은 DMSO 같은 첨가물이나 특정 완충액으로 개선될 수 있다.</li>
 </ol>
 <hr>
-<p>최근 우리는 TIL의 레트로바이러스 형질도입 효율을 크게 개선했다. 따라서 재현 가능하고 시간 효율적이며 고수율의 TIL 제작 프로토콜을 여기에 소개한다. 또한 mRNA 형질천환을 통한 TIL의 일시적 형질유전자 발현 방법과, 말초 T세포 및 세포주를 위한 바이러스 형질도입 및 mRNA 형질천환 프로토콜도 설명한다.</p>
+<p>최근 우리는 TIL의 레트로바이러스 형질도입 효율을 크게 개선했다. 따라서 재현 가능하고 시간 효율적이며 고수율의 TIL 제작 프로토콜을 여기에 소개한다. 또한 mRNA 형질감염을 통한 TIL의 일시적 형질유전자 발현 방법과, 말초 T세포 및 세포주를 위한 바이러스 형질도입 및 mRNA 형질감염 프로토콜도 설명한다.</p>
 <p>2 Materials
 모든 용액은 초순수(탈이온수 정제로 준비)와 분석급 시약으로 준비한다. 특별히 명시하지 않으면 모든 시약은 실온에서 준비·보관한다. 폐기물 처리 규정을 철저히 따른다. 시약에 아지화나트륨은 넣지 않는다. 모든 실험실 절차는 GMP 조건의 Class 10, 클린 실험실에서 GMP 승인 시약으로 수행한다.</p>
 <ol start="2">
@@ -3978,25 +3725,25 @@ STIM 배지: AIM-V 배지에 Pen-Strep, L-글루타민 2 mM, hrIL-2 300 IU/mL, �
 <li>형질도입 TIL 유지용 배지 - 급속 확장 프로토콜 day 7-11(TILmM1): AIM-V 배지에 Pen-Strep, L-글루타민 2 mM, hrIL-2 3000 IU/mL, 인체 혈청 5%.</li>
 <li>형질도입 TIL 유지용 배지 - 급속 확장 프로토콜 day 11-14(TILmM2): AIM-V 배지에 Pen-Strep, L-글루타민 2 mM, hrIL-2 3000 IU/mL. 이 배지는 인체 혈청이 없다는 점만 빼면 TILmM1과 같다.</li>
 </ol>
-<p>2.. T세포와 TILs의 mRNA 형질천환</p>
+<p>2.. T세포와 TILs의 mRNA 형질감염</p>
 <ol>
 <li>
 <p>T세포 배양 배지(소항목 2.. 참조).</p>
 </li>
 <li>
-<p>hrIL-2 2 ng/mL 첨가 T세포 배양 배지(mRNA 형질천환 후 PBMCs용).</p>
+<p>hrIL-2 2 ng/mL 첨가 T세포 배양 배지(mRNA 형질감염 후 PBMCs용).</p>
 </li>
 <li>
-<p>hrIL-2 250 ng/mL 첨가 TIL 배양 배지(형질천환 전 TIL 성장 배지).</p>
+<p>hrIL-2 250 ng/mL 첨가 TIL 배양 배지(형질감염 전 TIL 성장 배지).</p>
 </li>
 <li>
-<p>hrIL-2 40 ng/mL 첨가 TIL 배양 배지(mRNA 형질천환 후 24시간 동안만).</p>
+<p>hrIL-2 40 ng/mL 첨가 TIL 배양 배지(mRNA 형질감염 후 24시간 동안만).</p>
 </li>
 <li>
 <p>Opti-MEM 배지(Thermo Fisher). 이 제품에는 인슐린, 트랜스페린, 하이포잔틴, 티미딘과 미량 원소가 들어 있다. 이 추가 성분 덕에 혈청 보강을 최소 50%까지 줄일 수 있다.</p>
 </li>
 <li>
-<p>TIL의 형질도입/형질천환 효율 평가용 유동세포측정
+<p>TIL의 형질도입/형질감염 효율 평가용 유동세포측정
 FACS 완충액: CaCl₂·MgCl₂ 없는 PBS 500 mL에 아지화나트륨 0.05%, EDTA 0. μM, BSA 0. g/L(가급적 Quality Level 300, 예: Sigma Cat. No. 4503-100G).</p>
 </li>
 </ol>
@@ -4016,7 +3763,7 @@ TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절�
 <ol>
 <li>“절편 배양” 소항목에서 남은 종양 조직을 해부칼로 1-5 mm 절편으로 자른다.</li>
 <li>멸균 기구로 절편을 효소 함유 배지가 든 멸균 용기로 옮긴다(종양조직 1 cm당 약 50 mL).</li>
-<li>용기에 멸균 마그네틱 교반기를 넣고 증발과 오염을 막으려고 주석 포일로 용기를 감싼다.</li>
+<li>용기에 멸균 마그네틱 교반기를 넣고 증발과 오염을 막으려고 알루미늄 포일로 용기를 감싼다.</li>
 <li>세포 분산이 충분해질 때까지 37 °C에서 2-4시간 또는 실온에서 하룻밤 교반한다.</li>
 <li>세포 현탁액을 멸균 세포 스트레이너로 여과해 50 mL 코니컬 튜브에 받는다. 튜브당 최대 25 mL; Note 7 참조.</li>
 <li>PBS로 부피를 50 mL까지 채운다.</li>
@@ -4037,16 +3784,16 @@ TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절�
 <li>펠릿 크기에 따라 CM(IL-2 3000 IU/mL 포함) 10-50 mL에 세포 펠릿을 현탁해 총 생존 세포를 센다.</li>
 <li>트리판 블루 염색 배제법으로 총 생존 유핵세포 수를 결정한다.</li>
 <li>세포를 24웰 플레이트(TIL 성장용)나 플라스크(TCL 성장용)로 옮긴다(0.5-1 × 10 cells/mL).</li>
-<li>1-3일 후 TIL 세포가 들은 세포 현탁액을 배양 플레이트에서 웰당 2 mL씩 24웰 플레이트로 옮긴다.</li>
+<li>1-3일 후 TIL이 든 세포 현탁액을 배양 플레이트에서 웰당 2 mL씩 24웰 플레이트로 옮긴다.</li>
 <li>흑색종이 자라도록 플라스크의 배지를 흑색종 배양 배지로 바꾼다.</li>
 </ol>
 <p>Fig. 1 TIL 배양 확립. TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절제이며 절제물은 다음 순서로 세 가지 방법의 시작 재료로 쓰인다: (a) 무처리 종양 조직 절편 배양(1, 2단계), (b) 종양 조직 절편 효소 소화로 얻은 TILs와 종양세포 배양(3.1-3.3단계), 그리고 (c) 조직 잔류물 배양(TRC), 즉 (a), (b) 방법을 위해 종양 조직 절편을 회수한 뒤 절단판에 남은 세포 잔류물 배양(4.1-4.2단계). 5-11단계는 림프구와 흑색종세포의 배양 및 분리를 보여준다.</p>
-<p>Fig. 2 TIL 형질도입. TIL 형질도입은 전이 병변 수술 절제, 흑색종 같은 TILs와 종양 세포주(TCL)의 확립, IL-2(interleukin 2) 첨가 활성화를 통한 TIL 확장으로 시작한다. 이 시점에서 활성화된 세포는 저장할 수도 있고 즉시 급속 확장 프로토콜(REP)에 넣을 수도 있는데, REP에는 anti-CD 항체(OKT3), IL-2, 사료세포(feeder cell)로의 활성화, CAR 같은 GOI로의 바이러스 형질도입, 형질도입 TILs의 확장이 포함된다. 흑색종세포는 형질도입 TILs의 검사용 표적세포로 쓸 수 있다.</p>
-<p>위 세 가지 방법으로 얻은 세포 통합 및 TILs와 흑색종세포의 분리
+<p>Fig. 2 TIL 형질도입. TIL 형질도입은 전이 병변 수술 절제, 흑색종 같은 TILs와 종양 세포주(TCL)의 확립, IL-2(interleukin 2) 첨가 활성화를 통한 TIL 확장으로 시작한다. 이 시점에서 활성화된 세포는 저장할 수도 있고 즉시 급속 확장 프로토콜(REP)에 넣을 수도 있는데, REP에는 anti-CD 항체(OKT3), IL-2, 사료세포(feeder cell)를 이용한 활성화, CAR 같은 GOI로의 바이러스 형질도입, 형질도입 TILs의 확장이 포함된다. 흑색종세포는 형질도입 TILs의 검사용 표적세포로 쓸 수 있다.</p>
+<p>위 세 가지 방법으로 얻은 세포 취합 및 TILs와 흑색종세포의 분리
 절편 분쇄, 효소 소화 또는 TRC로 얻은 단일세포 현탁액에는 보통 림프구, 흑색종세포, 적혈구, 섬유아세포, 세포 찌꺼기가 뒤섞인 이질적인 세포 혼합물이 들어 있다. 림프구는 부유 상태를 유지하는 고유 성질이 있고 흑색종세포는 배양 용기 표면에 부착하는 경향이 있어 이 둘을 분리한다. 따라서 단일세포 현탁액에 흑색종세포가 많으면 조직배양 플라스크처럼 표면적이 넓은 배양 용기가 필요하다. 게다가 이 성장기에 TILs의 확장 속도는 조직배양 플라스크보다 24웰 플레이트에서 더 높아서 단일세포 현탁액을 아래와 같이 24웰 플레이트와 조직배양 플라스크로 나눈다:</p>
 <ol>
 <li>흑색종세포가 TIL보다 최소 세 배 이상 많은 단일세포 현탁액의 약 4분의 3은 조직배양 플라스크로(T 플라스크당 흑색종세포 5 × 10 이하), 약 4분의 1은 24웰 플레이트로 옮긴다(웰당 약 0. × 10 흑색종세포/mL). 단일세포 현탁액에서 흑색종세포가 TIL보다 세 배 미만이면 대부분을 24웰 플레이트에 접종한다. 하룻밤 배양하면 세포 현탁액(T 플라스크와 24웰 플레이트 모두)에 비부착 림프구가 다른 세포들과 함께 남는다.</li>
-<li>비부착 림프구와 다른 세포(T 플라스크와 24웰 플레이트에서)를 통합하고 70-mm 세포 스트레이너로 통과시켜 적혈구 큰 덩어리와 세포 찌꺼기를 제거한다. 흑색종세포는 웰에 붙아 남으며 선택적으로 추가 배양해 TIL의 검사용 표적세포로 쓸 수 있다.</li>
+<li>비부착 림프구와 다른 세포(T 플라스크와 24웰 플레이트에서)를 통합하고 70 μm 세포 스트레이너로 통과시켜 적혈구 큰 덩어리와 세포 찌꺼기를 제거한다. 흑색종세포는 웰에 붙어 남으며 선택적으로 추가 배양해 TIL의 검사용 표적세포로 쓸 수 있다.</li>
 <li>비부착 림프구 수를 센다. 림프구 총수가 약 4 × 10을 넘으면 4번 또는 5번 단계로 진행한다. 4 × 10 미만이면 비부착 세포가 한 겹의 빽빽한 층을 이루도록 24웰 플레이트에 세포를 접종한다. 5-7일 후 보통 림프구가 증식하기 시작한다. 림프구 밀도가 약 4 × 10에 도달하면 4번 또는 5번 단계로 간다.</li>
 <li>세포 현탁액에 적혈구가 림프구보다 최소 열 배 이상 많거나 세포 찌꺼기가 대량이면 Ficoll-Hypaque 밀도 구배로 현탁액을 분획하고 림프구가 농축된 세포 현탁액을 흑색종세포가 부착된 웰(2번 단계 참조) 또는 새 24웰 플레이트(림프구 1 × 10/2 mL/웰)에 넣는다.</li>
 <li>3번 또는 4번 단계에서 얻은 세포는 확립 과정 내내 CM(hrIL-2 3000 IU/mL 포함)에서 배양한다. 림프구가 증식하기 시작하면(대개 수술 후 약 1주일) 0.5-2 × 10 cells/mL(웰당 2 mL) 농도로 유지한다. TIL 배양은 24웰 플레이트에서 가장 잘 자란다. 모든 흑색종세포가 없어지고 TIL이 최소 5 × 10개에 도달하면 young-TIL 배양이 확립됐다고 볼 수 있다. 이 과정에는 약 10-22일이 걸린다. 단기 배양 TILs는 즉시 동결보관하거나 이후의 대규모 확장에 직접 사용할 수 있다.</li>
@@ -4065,7 +3812,7 @@ TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절�
 <p>바이러스 형질도입 당일(REP day 7) TIL을 회수하고 계수하여 hrIL-2 3000 IU/mL가 든 CM에서 0. × 10/mL로 농도를 맞춘다. 즉시 세포를 쓰거나 -80 °C에서 48시간 저장한 뒤 액체질소 저장으로 옮긴다.</p>
 </li>
 <li>
-<p>아래 설명대로 TILs를 유전적으로 변형한다(바이러스 형질도입은 “T세포와 TILs의 레트로바이러스 형질도입” 소항목, mRNA 형질천환은 소항목 3..2).</p>
+<p>아래 설명대로 TILs를 유전적으로 변형한다(바이러스 형질도입은 “T세포와 TILs의 레트로바이러스 형질도입” 소항목, mRNA 형질감염은 소항목 3..2).</p>
 </li>
 <li>
 <p>PBMCs, T세포 또는 세포주 준비</p>
@@ -4110,7 +3857,7 @@ TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절�
 </li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-189-052.jpg" alt="Fig. 레트로바이러스 형질도입 과정 개요 Day -4~Day 7"><span class="img-wrapper"><img src="images/img-189-052.jpg" alt="Fig. 레트로바이러스 형질도입 과정 개요 Day -4~Day 7"></span></label></p>
-<p>Day -4(세포 형질천환 4일 전): HEK293T 세포 해동.</p>
+<p>Day -4(세포 형질감염 4일 전): HEK293T 세포 해동.</p>
 <ol>
 <li>HEK293T 세포 배양 배지 10 mL에 HEK293T 세포를 해동한다.</li>
 </ol>
@@ -4125,10 +3872,10 @@ TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절�
 <li>5% CO₂, 37 °C 배양기에서 24시간 배양.</li>
 <li>위(day -4) 3번 단계의 활성화된 PBMCs를 6웰 플레이트에 접종하고 5% CO₂, 37 °C에서 48시간 배양.</li>
 </ol>
-<p>Day 0: 레트로바이러스 형질도입 시스템으로 HEK293T 세포 형질천환</p>
+<p>Day 0: 레트로바이러스 형질도입 시스템으로 HEK293T 세포 형질감염</p>
 <ol>
 <li>
-<p>각 형질천환마다 에펜도르프 튜브에 다음 순서로 넣는다:</p>
+<p>각 형질감염마다 에펜도르프 튜브에 다음 순서로 넣는다:</p>
 </li>
 <li>
 <p>JetPrime buffer 200 μL(6웰 플레이트 웰 1개 분량).</p>
@@ -4152,7 +3899,7 @@ TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절�
 <p>실온에서 10분간 배치.</p>
 </li>
 <li>
-<p>형질천환 혼합물 웰당 200 μL씩 HEK293T 세포(60-70% confluent) 위에 적가하여 골고루 분산.</p>
+<p>형질감염 혼합물 웰당 200 μL씩 HEK293T 세포(60-70% confluent) 위에 적가하여 골고루 분산.</p>
 </li>
 <li>
 <p>플레이트를 앞뒤·좌우로 부드럽게 기울여 섞는다.</p>
@@ -4161,7 +3908,7 @@ TIL과 종양 세포주(TCL) 배양의 시작은 전이 병변의 수술적 절�
 <p>5% CO₂, 37 °C에서 4시간 배양.</p>
 </li>
 </ol>
-<p>Fig. 4 형질도입 과정 개요. 유전 조작 대상 표적세포(TILs 또는 PBMCs)는 6웰 플레이트에서 활성화된다. HEK293T 세포는 평행하게 배양되며 최소 (1) GOI가 든 transfer plasmid, (2) 바이러스 Gag-Pol 유전자가 든 플라스미드, (3) Env 유전자가 든 플라스미드를 포함하는 레트로바이러스 형질도입 시스템 플라스미드로 형질천환된다. Day 1에 6웰 플레이트를 RetroNectin으로 코팅한다. Day 2에 레트로바이러스 입자가 들은 상층액을 HEK293T 세포 플레이트에서 회수해 RetroNectin 코팅 플레이트에 넣는다. 표적세포를 RetroNectin 결합 바이러스 입자에 넣고 day 3에 새 6웰 플레이트로 옮긴다. “+αCD3/αCD28”: anti-CD, anti-CD 항체 비즈 첨가</p>
+<p>Fig. 4 형질도입 과정 개요. 유전 조작 대상 표적세포(TILs 또는 PBMCs)는 6웰 플레이트에서 활성화된다. HEK293T 세포는 평행하게 배양되며 최소 (1) GOI가 든 transfer plasmid, (2) 바이러스 Gag-Pol 유전자가 든 플라스미드, (3) Env 유전자가 든 플라스미드를 포함하는 레트로바이러스 형질도입 시스템 플라스미드로 형질감염된다. Day 1에 6웰 플레이트를 RetroNectin으로 코팅한다. Day 2에 레트로바이러스 입자가 들은 상층액을 HEK293T 세포 플레이트에서 회수해 RetroNectin 코팅 플레이트에 넣는다. 표적세포를 RetroNectin 결합 바이러스 입자에 넣고 day 3에 새 6웰 플레이트로 옮긴다. “+αCD3/αCD28”: anti-CD, anti-CD 항체 비즈 첨가</p>
 <ol start="10">
 <li>배지를 신선한 배지로 교체.</li>
 <li>5% CO₂, 37 °C 배양기에서 48시간 배양.</li>
@@ -4229,8 +3976,8 @@ Day 6 이후: 형질도입 T세포의 형질도입 효율 또는 활성 분석(F
 <li>Day 10-11에 TILmM 배지를 TILmM 배지로 교체.</li>
 <li>Day 10 이후: 형질도입 TILs의 형질도입 효율 또는 활성 분석(FACS, ELISA, 살해 분석).</li>
 </ol>
-<p>3.. TILs와 T세포의 mRNA 형질천환
-T세포 mRNA 형질천환은 회수 직후(소항목 3.. “PBMCs로부터 T세포 준비” 12번 단계 후 T세포 분리 3일째) 또는 PBMCs 해동 1주일 후에 수행한다. TIL mRNA 형질천환은 회수 직후(소항목 3.. “TILs의 급속 확장 프로토콜(REP)”) 또는, 동결 상태였다면 hrIL-2 3000 IU/mL가 든 TILmM2에서 해동하고 6웰 플레이트에 접종해 37 °C, 5% CO₂에서 2-3일 배양한 후 2일(day 11-12 REP)에 수행한다.</p>
+<p>3.. TILs와 T세포의 mRNA 형질감염
+T세포 mRNA 형질감염은 회수 직후(소항목 3.. “PBMCs로부터 T세포 준비” 12번 단계 후 T세포 분리 3일째) 또는 PBMCs 해동 1주일 후에 수행한다. TIL mRNA 형질감염은 회수 직후(소항목 3.. “TILs의 급속 확장 프로토콜(REP)”) 또는, 동결 상태였다면 hrIL-2 3000 IU/mL가 든 TILmM2에서 해동하고 6웰 플레이트에 접종해 37 °C, 5% CO₂에서 2-3일 배양한 후 2일(day 11-12 REP)에 수행한다.</p>
 <ol>
 <li>
 <p>큐벳을 얼음 위에서 미리 차게 식힌다.</p>
@@ -4254,7 +4001,7 @@ T세포 mRNA 형질천환은 회수 직후(소항목 3.. “PBMCs로부터 T세�
 <p>후속 분석이나 응용을 위해 플레이트를 37 °C, 5% CO₂ 배양기에서 24시간 배양.</p>
 </li>
 <li>
-<p>TILs의 형질도입/형질천환 효율 평가용 유동세포측정
+<p>TILs의 형질도입/형질감염 효율 평가용 유동세포측정
 형질도입 효율은 형질도입 4일 후(REP day 11)와 7일 후(REP day 14) 유동세포측정으로 판단하며 성공적으로 형질도입된 세포가 발현하는 GOI 산물을 표적으로 하는 라벨 항체로 형질도입 세포를 염색한다. 예컨대 CAR 발현 TILs는 biotin-labeled goat anti-mouse IgG F(ab′)₂ 특이 항체(Jackson ImmunoResearch, West Grove, PA)와 streptavidin(APC 결합; BD Bioscience, San Jose, CA)으로 라벨링한다.</p>
 </li>
 <li>
@@ -4325,7 +4072,7 @@ hrIL-2 1000 IU/mL가 든 성장 배지에 PBMCs를 1. × 10 cells/ml로 넣고 3
 <p>감사의 글
 원고 작성과 편집에 결정적인 도움을 주신 Mikael Schwarz 박사님께 감사드린다. 최종 원고를 다듬어 주신 Gillian Kay 박사님께도 감사드린다. LN은 Israel Science Foundation(ISF), Israel Cancer Association(ICA), State of Israel Ministry of Innovation, Science and Technology Science Forefront 보조금의 지원을 받았다. LN은 암 면역치료 분야 바이오텍 기업에 직접적인 재정 이해관계가 있다. 모든 그림은 Biorender.com으로 제작했다.</p>
 <hr>
-<p>2017년 미국 식품의약국(FDA) 승인으로 이어졌다. T세포를 CAR-T 세포로 엔지니어링하는 방식은 여러 가지가 확립되어 있다. 감마레트로바이러스 또는 렌티바이러스 벡터로 변형된 T세포가 임상시험에서 놀라운 효능을 보였지만 바이러스 접근에는 여러 단점이 있다. 임상 제조 측면에서 특수 제조 공정이 필요해 임상 등급 렌티바이러스 제작은 매우 비싸고 시간이 오래 걸린다. 전임상 환경에서 렌티바이러스 제조의 복잡성은 다양한 구조물을 시험하는 데 필요한 유연성을 떨어뜨리고 바이러스 벡터의 높은 비용은 빠른 전임상 개발을 방해한다. 최근 여러 연구에서 CAR-T 세포 제작의 대안으로 트랜스포존을 쓰는 비바이러스 형질천환 기반 접근이 탐구되었다. 비바이러스 플라스미드 기반 트랜스포존 시스템은 치료 목적 인체 세포의 안정적 유전 변형에 효율적인 방법으로 자리 잡았다. 트랜스포존 기반 엔지니어링의 큰 장점은 유연성과 큰 형질유전자 운반 능력, 복수 형질유전자 동시 전달 능력이다. 게다가 트랜스포존을 암호화하는 플라스미드는 대부분의 기초 분자생물학 실험실에서 대량으로 쉽게 만들 수 있어 더 폭넓은 실험이 가능하다. 트랜스포존 시스템의 또 다른 장점은 CAR-T 세포의 현장(point-of-care) 제조에 쓸 수 있어 제조 시간을 크게 줄인다는 것이다. 이는 특히 렌티바이러스 방식의 기존 CAR-T 세포 제작에 필요한 4-6주 제조 기간을 버티기 어려운 중증 급성 환자에게 중요하다. 결과적으로 Sleeping Beauty와 PiggyBac 트랜스포존 시스템은 여러 적응증에 대해 인체 CAR-T 세포 임상시험 사용이 승인되었다. 본 장에서는 h (생성 절차를 자세히 설명한다)</p>
+<p>2017년 미국 식품의약국(FDA) 승인으로 이어졌다. T세포를 CAR-T 세포로 엔지니어링하는 방식은 여러 가지가 확립되어 있다. 감마레트로바이러스 또는 렌티바이러스 벡터로 변형된 T세포가 임상시험에서 놀라운 효능을 보였지만 바이러스 접근에는 여러 단점이 있다. 임상 제조 측면에서 특수 제조 공정이 필요해 임상 등급 렌티바이러스 제작은 매우 비싸고 시간이 오래 걸린다. 전임상 환경에서 렌티바이러스 제조의 복잡성은 다양한 구조물을 시험하는 데 필요한 유연성을 떨어뜨리고 바이러스 벡터의 높은 비용은 빠른 전임상 개발을 방해한다. 최근 여러 연구에서 CAR-T 세포 제작의 대안으로 트랜스포존을 쓰는 비바이러스 형질감염 기반 접근이 탐구되었다. 비바이러스 플라스미드 기반 트랜스포존 시스템은 치료 목적 인체 세포의 안정적 유전 변형에 효율적인 방법으로 자리 잡았다. 트랜스포존 기반 엔지니어링의 큰 장점은 유연성과 큰 형질유전자 운반 능력, 복수 형질유전자 동시 전달 능력이다. 게다가 트랜스포존을 암호화하는 플라스미드는 대부분의 기초 분자생물학 실험실에서 대량으로 쉽게 만들 수 있어 더 폭넓은 실험이 가능하다. 트랜스포존 시스템의 또 다른 장점은 CAR-T 세포의 현장(point-of-care) 제조에 쓸 수 있어 제조 시간을 크게 줄인다는 것이다. 이는 특히 렌티바이러스 방식의 기존 CAR-T 세포 제작에 필요한 4-6주 제조 기간을 버티기 어려운 중증 급성 환자에게 중요하다. 결과적으로 Sleeping Beauty와 PiggyBac 트랜스포존 시스템은 여러 적응증에 대해 인체 CAR-T 세포 임상시험 사용이 승인되었다. 본 장에서는 h (생성 절차를 자세히 설명한다)</p>
 <ol start="2">
 <li>pTpB-hCD19-41BB 벡터. 4-1BB 공동자극 도메인이 있는 anti-CD 키메라 항원 수용체(CAR)(Note 1 참조).</li>
 </ol>
@@ -4365,7 +4112,7 @@ hrIL-2 1000 IU/mL가 든 성장 배지에 PBMCs를 1. × 10 cells/ml로 넣고 3
 <p>24웰 세포 배양 플레이트(멸균, 평바닥).</p>
 </li>
 <li>
-<p>형질천환</p>
+<p>형질감염</p>
 </li>
 <li>
 <p>Amaxa Nucleofector(Lonza).</p>
@@ -4473,17 +4220,17 @@ hrIL-2 1000 IU/mL가 든 성장 배지에 PBMCs를 1. × 10 cells/ml로 넣고 3
 <p>플라스미드 구축 및 준비</p>
 </li>
 <li>
-<p>앞서 언급한 구조물의 형질천환 등급 플라스미드를 제조사 프로토콜대로 엔도톡신 프리 버퍼와 ZymoPURE II Plasmid Maxiprep Kit(ZYMO Research, USA)로 준비했다(Notes 4, 5 참조).</p>
+<p>앞서 언급한 구조물의 형질감염 등급 플라스미드를 제조사 프로토콜대로 엔도톡신 프리 버퍼와 ZymoPURE II Plasmid Maxiprep Kit(ZYMO Research, USA)로 준비했다(Notes 4, 5 참조).</p>
 </li>
 </ol>
-<p>Fig. 2 트랜스포존 기반 인체 CAR-T 세포 제작 과정 개념도. (신선한 인체 heparinized 혈액/buffy coat를 형질천환(day -1) 전에 확보한다. 1. 신선한 인체 혈액 채취 → 2. 원심분리로 PBMC 분리 → 3. PBMC를 약 24시간 쉬게 함 → 4. PBMC를 transposon/transposase(piggyBac+CD19-41BB 또는 CD19-CD28)로 형질천환 → 5. 방사선 조사된 CD K + rIL2로 PBMC 접종, 14일 확장)</p>
+<p>Fig. 2 트랜스포존 기반 인체 CAR-T 세포 제작 과정 개념도. (신선한 인체 heparinized 혈액/buffy coat를 형질감염(day -1) 전에 확보한다. 1. 신선한 인체 혈액 채취 → 2. 원심분리로 PBMC 분리 → 3. PBMC를 약 24시간 쉬게 함 → 4. PBMC를 transposon/transposase(piggyBac+CD19-41BB 또는 CD19-CD28)로 형질감염 → 5. 방사선 조사된 CD K + rIL2로 PBMC 접종, 14일 확장)</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-200-054.jpg" alt="Fig. 트랜스포존 CAR-T 제작 워크플로"><span class="img-wrapper"><img src="images/img-200-054.jpg" alt="Fig. 트랜스포존 CAR-T 제작 워크플로"></span></label></p>
 <ol start="3">
 <li>
 <p>말초혈액 검체에서 PBMC 분리</p>
 </li>
 <li>
-<p>형질천환 전날(heparinized 혈액을 확보한다)(Note 6 참조).</p>
+<p>형질감염 전날(heparinized 혈액을 확보한다)(Note 6 참조).</p>
 </li>
 <li>
 <p>혈액을 HBSS로 1:1 희석하고 혈액/HBSS 혼합물과 림프구 분리 배지를 같은 부피로 하여 50 mL 코니컬 튜브의 림프구 분리 배지 위에 겹겹이 얹는다(Note 7 참조).</p>
@@ -4507,8 +4254,8 @@ hrIL-2 1000 IU/mL가 든 성장 배지에 PBMCs를 1. × 10 cells/ml로 넣고 3
 <p>24웰 플레이트에 웰당 2 mL씩 세포를 접종하고 37 °C, 5% CO₂에서 밤새 배양한다.</p>
 </li>
 <li>
-<p>PBMCs의 안정적 형질천환
-AmaxaⓇ Human T Cell NucleofectorⓇ Kit 지침에 따라 형질천환을 수행한다(Fig. 2). 아래는 형질천환 방법의 간략한 개요이다.</p>
+<p>PBMCs의 안정적 형질감염
+AmaxaⓇ Human T Cell NucleofectorⓇ Kit 지침에 따라 형질감염을 수행한다(Fig. 2). 아래는 형질감염 방법의 간략한 개요이다.</p>
 </li>
 <li>
 <p>다음 날 아침(day 0), 세포 밀도와 생존율을 확인한다(Note 9 참조). Human T Cell NucleofectorⓇ Solution 최종 100 μL 속에 생존 세포 1 × 10개 + PiggyBac 트랜스포자아제 DNA 5 ug(pRP [Exp]-mCherry-CAG&gt; hyPBase) + CD19-41BB 5 ug 또는 PiggyBac 트랜스포자아제 DNA 5 ug + pTpB-CD19-CD 5 ug이 들어 있도록 세포를 현탁한다.</p>
@@ -4520,25 +4267,25 @@ AmaxaⓇ Human T Cell NucleofectorⓇ Kit 지침에 따라 형질천환을 수�
 <p>세포/DNA 혼합물이 든 큐벳을 NucleofectorⓇ Cuvette Holder에 삽입한다. NucleofectorⓇ Program U-014를 선택해 프로그램을 실행한다.</p>
 </li>
 <li>
-<p>프로그램이 끝나면 샘플을 T세포 배지 2 mL가 든 12웰 플레이트로 옮긴다. 형질천환된 세포를 37 °C, 5% CO₂에서 밤새 배양한다.</p>
+<p>프로그램이 끝나면 샘플을 T세포 배지 2 mL가 든 12웰 플레이트로 옮긴다. 형질감염된 세포를 37 °C, 5% CO₂에서 밤새 배양한다.</p>
 </li>
 <li>
 <p>CAR-T 세포 확장</p>
 </li>
 <li>
-<p>형질천환 첫날(day 1), 세포 밀도와 생존율을 평가한다. 세포를 T세포 배지에서 최종 2 × 10 cells/mL + rIL-2 100 IU/mL(2×)로 현탁한다.</p>
+<p>형질감염 첫날(day 1), 세포 밀도와 생존율을 평가한다. 세포를 T세포 배지에서 최종 2 × 10 cells/mL + rIL-2 100 IU/mL(2×)로 현탁한다.</p>
 </li>
 <li>
-<p>형질천환된 세포를 24웰 플레이트에 웰당 1 mL씩 접종한다.</p>
+<p>형질감염된 세포를 24웰 플레이트에 웰당 1 mL씩 접종한다.</p>
 </li>
 <li>
-<p>형질천환 세포 접종 후 미리 방사선 조사한(100 Gy) CD19⁺ K 세포를 계수하여 T세포 배지에서 최종 5 × 10로 현탁한다(Note 11 참조).</p>
+<p>형질감염 세포 접종 후 미리 방사선 조사한(100 Gy) CD19⁺ K 세포를 계수하여 T세포 배지에서 최종 5 × 10로 현탁한다(Note 11 참조).</p>
 </li>
 <li>
-<p>현탁된 K 세포 1 mL를 24웰 플레이트의 형질천환 세포 위에 넣어 최종 부피 웰당 2 mL, rIL-2 50 IU/mL, responder:stimulator = 40:1이 되게 한다.</p>
+<p>현탁된 K 세포 1 mL를 24웰 플레이트의 형질감염 세포 위에 넣어 최종 부피 웰당 2 mL, rIL-2 50 IU/mL, responder:stimulator = 40:1이 되게 한다.</p>
 </li>
 <li>
-<p>37 °C, 5% CO₂에서 14일간 세포를 확장하며 형질천환 세포 성장을 모니터링하고(Fig. 3) 세포 농도를 2 × 10 cells/mL 이하로 유지한다.</p>
+<p>37 °C, 5% CO₂에서 14일간 세포를 확장하며 형질감염 세포 성장을 모니터링하고(Fig. 3) 세포 농도를 2 × 10 cells/mL 이하로 유지한다.</p>
 </li>
 <li>
 <p>필요하면 세포를 나누어 신선한 T세포 배지 + rIL-2 50 IU/mL로 먹인다.</p>
@@ -4576,7 +4323,7 @@ AmaxaⓇ Human T Cell NucleofectorⓇ Kit 지침에 따라 형질천환을 수�
 <p>500 × g, 4 °C에서 3분간 원심분리한다.</p>
 </li>
 </ol>
-<p>Fig. 3 CAR-T 세포 확장 모니터링. (a, b) (a) 형질천환 전 day 0 PBMCs(왼쪽)와 CD19⁺ K 세포(오른쪽)의 대표 현미경 사진, (b) PiggyBac + pTpB-hCD19-41BB(왼쪽) 또는 pTpB-hCD19-CD28(오른쪽)으로 형질천환한 확장 PBMCs의 형질천환 후 day 4, 7, 14 사진. (c) 14일 확장 내내 CAR-T 세포 성장 곡선을 보여 주는 선 그래프</p>
+<p>Fig. 3 CAR-T 세포 확장 모니터링. (a, b) (a) 형질감염 전 day 0 PBMCs(왼쪽)와 CD19⁺ K 세포(오른쪽)의 대표 현미경 사진, (b) PiggyBac + pTpB-hCD19-41BB(왼쪽) 또는 pTpB-hCD19-CD28(오른쪽)으로 형질감염한 확장 PBMCs의 형질감염 후 day 4, 7, 14 사진. (c) 14일 확장 내내 CAR-T 세포 성장 곡선을 보여 주는 선 그래프</p>
 <ol start="5">
 <li>배지를 흡인하고 PBS로 500 × g, 4 °C에서 3분씩 두 번 씻는다.</li>
 <li>세포 밀도와 생존율을 확인하고 튜브당 5 × 10 세포가 되게 원형바닥 튜브에 현탁한다.</li>
@@ -4589,7 +4336,7 @@ AmaxaⓇ Human T Cell NucleofectorⓇ Kit 지침에 따라 형질천환을 수�
 <ol start="3">
 <li>
 <p>HEK293Tscan-CD19⁺ 세포 제작
-Neon Transfection System 지침에 따라 형질천환을 수행했다. 아래는 형질천환 방법의 간략한 개요이다.</p>
+Neon Transfection System 지침에 따라 형질감염을 수행했다. 아래는 형질감염 방법의 간략한 개요이다.</p>
 </li>
 <li>
 <p>HEK293HLA⁻(Note 15 참조) 세포의 밀도와 생존율을 평가했다.</p>
@@ -4613,7 +4360,7 @@ Neon Transfection System 지침에 따라 형질천환을 수행했다. 아래�
 <p>1100 volts(v), 펄스폭 20(ms), 펄스 2회를 선택하고 시작을 누른다.</p>
 </li>
 <li>
-<p>프로그램 완료 후 샘플을 HEK-293T 배지 3 mL가 든 6웰 플레이트로 옮긴다. 형질천환 세포를 37 °C, 5% CO₂에서 밤새 배양한다.</p>
+<p>프로그램 완료 후 샘플을 HEK-293T 배지 3 mL가 든 6웰 플레이트로 옮긴다. 형질감염 세포를 37 °C, 5% CO₂에서 밤새 배양한다.</p>
 </li>
 <li>
 <p>HEK293Tscan-CD19⁺(Granzyme Attack Assay) 사용 CAR-T 살해 능력 평가 - CAR-T 세포, HEK293Tscan-CD19⁺ 세포, HEK293Tscan-CD19⁺ 세포를 24시간 공배양해 CAR-T 세포 살해 기능 평가</p>
@@ -4649,7 +4396,7 @@ Neon Transfection System 지침에 따라 형질천환을 수행했다. 아래�
 <p>세포 현탁액 4 mL를 부착 HEK293Tscan-CD19⁺ 위에 넣어 CAR-T 세포 : CD19⁺ HEK293Tscan-CD19⁺ = 4:1 비율이 되게 한다(Note 14 참조).</p>
 </li>
 <li>
-<p>음성 대조군으로 “친(parental)” 무형질천환(CD19⁻) HEK293Tscan 세포만 CAR-T 세포 : HEK293Tscan = 4:1 비율로 든 웰을 준비한다.</p>
+<p>음성 대조군으로 “친(parental)” 무형질감염(CD19⁻) HEK293Tscan 세포만 CAR-T 세포 : HEK293Tscan = 4:1 비율로 든 웰을 준비한다.</p>
 </li>
 <li>
 <p>공배양 세포를 37 °C, 5% CO₂에서 24시간 배양한다.</p>
@@ -4682,10 +4429,10 @@ HEK293Tscan과 CAR-T 세포 공배양 후 HEK293Tscan-CD19⁺ 리포터 세포�
 <li>CMV 프로모터가 구동하는 막결합 인체 CD19를 암호화하는 pTpB-CMV-hmbCD PiggyBac 트랜스포존 구조물은 Vector Builder에서 합성했다.</li>
 <li>모든 플라스미드는 증류 탈이온수(Milli-Q Biocel, Millipore, USA)에 현탁했다.</li>
 <li>플라스미드 준비 시스템에 엔도톡신 제거 단계가 있는 것이 중요하다.</li>
-<li>가능하면 신선하게 분리한 PBMCs를 쓴다. 해동 PBMCs를 쓸 경우 형질천환 전 T세포 배지 + 재조합 IL-7 10 ng/mL(4. × 10 IU/ug)에서 24시간 회복이 필수적이다.</li>
+<li>가능하면 신선하게 분리한 PBMCs를 쓴다. 해동 PBMCs를 쓸 경우 형질감염 전 T세포 배지 + 재조합 IL-7 10 ng/mL(4. × 10 IU/ug)에서 24시간 회복이 필수적이다.</li>
 <li>Lympholyte® cell separation media는 6개월 이내 것이어야 하며 제조사 권장대로 보관한다.</li>
 <li>급격한 브레이크로 구배를 흐트러뜨리지 않으려면 브레이크를 끄고 로터가 스스로 멈출 때까지 원심분리기를 돌린다.</li>
-<li>트리판 블루 염색 배제법으로 세포 수와 생존율을 판정한다. 형질천환 진행 전에 세포 생존율 &gt;90%여야 한다.</li>
+<li>트리판 블루 염색 배제법으로 세포 수와 생존율을 판정한다. 형질감염 진행 전에 세포 생존율 &gt;90%여야 한다.</li>
 <li>기포를 막기 위해 반응 부피가 든 세포/DNA 혼합물을 여분으로 준비해 기포 없이 큐벳/neon 팁으로 옮길 수 있다.</li>
 <li>CAR⁺ T세포 확장 시 사료세포주(여기서는 CD19⁺ K 세포)가 HLA I 또는 II를 발현하지 않는 것이 중요하다. 그래야 비변형 T세포의 비특이적 동종이계 반응성(alloreactive) 확장을 피할 수 있다.</li>
 <li>-80 °C 초기 동결 시 세포를 freezing container(Nalgene® Mr. Frosty)에 넣어 성공적인 세포 동결보관에 필요한 결정적이고 재현 가능한 분당 1 °C 냉각 속도를 제공한다.</li>
@@ -4965,23 +4712,23 @@ HEK293Tscan과 CAR-T 세포 공배양 후 HEK293Tscan-CD19⁺ 리포터 세포�
 <label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-222-068.jpg" alt="Fig.3b 정제 T세포 활성화 고배율(20×)"><span class="img-wrapper"><img src="images/img-222-068.jpg" alt="Fig.3b 정제 T세포 활성화 고배율(20×)"></span></label></p>
 <ol start="3">
 <li>렌티바이러스 생산
-2세대 렌티바이러스 생산은 인체 배아 신장 293T(HEK293T) 세포에 렌티바이러스 포장 단백질, 렌티바이러스 외피 단백질, 관심 구조물(여기서는 CAR)을 암호화하는 DNA 플라스미드로 형질천환하는 방식이다. HEK293T 세포는 배양과 매우 높은 효율의 형질천환이 쉬워 렌티바이러스 생산에 이상적이다. 플라스미드 DNA가 세포에 들어가면 HEK293T 세포 기구가 CAR 유전자를 담은 렌티바이러스 입자를 만들어 배양 배지로 내보낸다(Fig. 4a). 렌티바이러스 입자가 든 배지는 Jurkat 세포에서 역가를 측정한 후 -80 °C에 앨리콧으로 나누어 저장하고 이후 일차 인체 T세포 형질도입에 쓴다.</li>
+2세대 렌티바이러스 생산은 인체 배아 신장 293T(HEK293T) 세포에 렌티바이러스 포장 단백질, 렌티바이러스 외피 단백질, 관심 구조물(여기서는 CAR)을 암호화하는 DNA 플라스미드로 형질감염하는 방식이다. HEK293T 세포는 배양과 매우 높은 효율의 형질감염이 쉬워 렌티바이러스 생산에 이상적이다. 플라스미드 DNA가 세포에 들어가면 HEK293T 세포 기구가 CAR 유전자를 담은 렌티바이러스 입자를 만들어 배양 배지로 내보낸다(Fig. 4a). 렌티바이러스 입자가 든 배지는 Jurkat 세포에서 역가를 측정한 후 -80 °C에 앨리콧으로 나누어 저장하고 이후 일차 인체 T세포 형질도입에 쓴다.</li>
 </ol>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-223-075.jpg" alt="Fig.4b 렌티바이러스 형질천환 확인(GFP 발현)"><span class="img-wrapper"><img src="images/img-223-075.jpg" alt="Fig.4b 렌티바이러스 형질천환 확인(GFP 발현)"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/img-223-075.jpg" alt="Fig.4b 렌티바이러스 형질감염 확인(GFP 발현)"><span class="img-wrapper"><img src="images/img-223-075.jpg" alt="Fig.4b 렌티바이러스 형질감염 확인(GFP 발현)"></span></label></p>
 <p>Day 0</p>
 <ol>
-<li>트리판 블루로 HEK293T 세포를 계수하고 DMEM 완전 배지에서 10-cm 접시당 3. × 10 세포 밀도로 접종한다. 세포는 미리 확장해 두었다가 원하는 수의 접시로 나눈다. 형질천환 시간표는 다음과 같다(Table 1):</li>
-<li>형질천환용 chloroquine diphosphate와 polyethylenimine(PEI) 스톡 용액을 준비한다.</li>
+<li>트리판 블루로 HEK293T 세포를 계수하고 DMEM 완전 배지에서 10-cm 접시당 3. × 10 세포 밀도로 접종한다. 세포는 미리 확장해 두었다가 원하는 수의 접시로 나눈다. 형질감염 시간표는 다음과 같다(Table 1):</li>
+<li>형질감염용 chloroquine diphosphate와 polyethylenimine(PEI) 스톡 용액을 준비한다.</li>
 <li>Chloroquine diphosphate salt 0. g을 무균 무핵산수 10 mL에 녹여 25 mM chloroquine 스톡 용액을 만든다.</li>
 <li>10-mL 주사기와 0.22-μm 필터로 25 mM chloroquine 스톡 용액을 멸균한다. 필요시 앨리콧으로 나누어 -20 °C 보관.</li>
 <li>PEI 0. g을 150 mL 오토클레이브 비커 속 초순수(Milli-Q Water Purification System 사용) 90 mL에 녹이고 마그네틱 교반바/교반판으로 저어 1 mg/mL PEI 스톡 용액을 만든다.</li>
 <li>pH 미터로 측정하면서 HCl(pH 낮출 때)이나 NaOH(pH 올릴 때)를 소량씩 서서히 넣어 pH 7.0으로 맞춘다.</li>
 <li>10-mL 주사기와 0.22-μm 필터로 1 mg/mL PEI pH 7. 스톡 용액을 멸균한다. 필요시 앨리콧으로 나누어 -80 °C 보관.</li>
-<li>앨리콧/동결 전에 chloroquine과 PEI 용액을 6웰의 HEK293T 세포 6 × 10개에 DNA 1 μg과 함께 시험해 충분한 형질천환 효율을 내는지 확인한다.</li>
+<li>앨리콧/동결 전에 chloroquine과 PEI 용액을 6웰의 HEK293T 세포 6 × 10개에 DNA 1 μg과 함께 시험해 충분한 형질감염 효율을 내는지 확인한다.</li>
 </ol>
 <p>Fig. 3 정제된 인체 T세포 아집단의 활성화. (a) anti-CD3/CD 비즈 매개 활성화(비즈:세포 = 1:1), 인체 CD4⁺ T세포, CD8⁺ T세포, Treg 세포, 48시간. 5× 배율 사진. (b) anti-CD3/CD 비즈 매개 활성화, 인체 CD4⁺ T세포, CD8⁺ T세포, Treg 세포, 48시간. 20× 배율 사진</p>
-<p>Fig. 4 렌티바이러스 생산과 역가 측정. (a) 렌티바이러스 생산 워크플로: chloroquine 처리한 HEK293T 세포에 transfer plasmid(CAR), envelope plasmid, packaging plasmid를 polyethylenimine(PEI)으로 형질천환. 하루 후 ViralBoost 함유 신선 배지로 교체. 셋째·넷째 날 렌티바이러스 함유 배지를 코니컬 튜브로 수거해 4 °C 보관. (b) envelope plasmid와 packaging plasmid를 동반한 CD19CAR-2A-GFP 형질천환 18시간 후 HEK293T 세포의 GFP 발현, 5×(왼쪽) 및 20×(오른쪽) 배율 사진. (c) Jurkat 세포에서의 CD19CAR-2A-GFP 렌티바이러스 입자 함유 배지 역가 측정</p>
-<p>Table 1 렌티바이러스 생산용 HEK293T 형질천환 시간표</p>
+<p>Fig. 4 렌티바이러스 생산과 역가 측정. (a) 렌티바이러스 생산 워크플로: chloroquine 처리한 HEK293T 세포에 transfer plasmid(CAR), envelope plasmid, packaging plasmid를 polyethylenimine(PEI)으로 형질감염. 하루 후 ViralBoost 함유 신선 배지로 교체. 셋째·넷째 날 렌티바이러스 함유 배지를 코니컬 튜브로 수거해 4 °C 보관. (b) envelope plasmid와 packaging plasmid를 동반한 CD19CAR-2A-GFP 형질감염 18시간 후 HEK293T 세포의 GFP 발현, 5×(왼쪽) 및 20×(오른쪽) 배율 사진. (c) Jurkat 세포에서의 CD19CAR-2A-GFP 렌티바이러스 입자 함유 배지 역가 측정</p>
+<p>Table 1 렌티바이러스 생산용 HEK293T 형질감염 시간표</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -4989,7 +4736,7 @@ HEK293Tscan과 CAR-T 세포 공배양 후 HEK293Tscan-CD19⁺ 리포터 세포�
 </thead>
 <tbody>
 <tr><td>10-cm 접시당 3. × 10 세포로 접종</td><td>chloroquine 넣고 5시간 배치</td><td>배지 교체</td><td>바이러스 배지 수거</td><td>바이러스 배지 수거; 역가 측정용 Jurkat 세포 형질도입</td></tr>
-<tr><td>-</td><td>DNA/PEI 복합체로 형질천환</td><td>ViralBoost 추가</td><td>신선 배지 + ViralBoost 추가</td><td>-</td></tr>
+<tr><td>-</td><td>DNA/PEI 복합체로 형질감염</td><td>ViralBoost 추가</td><td>신선 배지 + ViralBoost 추가</td><td>-</td></tr>
 </tbody>
 </table>
 </div>
@@ -5020,19 +4767,19 @@ HEK293Tscan과 CAR-T 세포 공배양 후 HEK293Tscan-CD19⁺ 리포터 세포�
 <li>희석한 PEI를 희석한 DNA 튜브에 적가한다.</li>
 <li>합친 튜브를 가볍게 트위틀해 섞는다. 플라스미드 DNA가 끊어지지 않도록 볼텍스하지 않는다.</li>
 <li>튜브를 실온에서 15분간 배치한다.</li>
-<li>형질천환할 HEK293T 세포 10-cm 플레이트를 배양기에서 꺼낸다.</li>
+<li>형질감염할 HEK293T 세포 10-cm 플레이트를 배양기에서 꺼낸다.</li>
 <li>PEI/DNA 복합체를 HEK293T 세포 위에 적가해 플레이트 전체를 덮는다.</li>
-<li>형질천환한 HEK293T 세포 플레이트를 조직배양 배양기로 되돌린다.</li>
+<li>형질감염한 HEK293T 세포 플레이트를 조직배양 배양기로 되돌린다.</li>
 </ol>
 <p>Day 2</p>
 <ol>
-<li>형질천환 24시간 후 배지 교체 전 ZOE fluorescence cell imager로 형질천환을 확인한다. 이 예에서 성공적으로 형질천환되면 HEK293T는 GFP⁺이다(Fig. 4b).</li>
+<li>형질감염 24시간 후 배지 교체 전 ZOE fluorescence cell imager로 형질감염을 확인한다. 이 예에서 성공적으로 형질감염되면 HEK293T는 GFP⁺이다(Fig. 4b).</li>
 <li>고갈된 배지를 흡인하고 DMEM 완전 배지 10 mL(Note 3 참조) + ViralBoost 20μL를 넣어 바이러스 생산을 극대화한다.</li>
 <li>플레이트를 조직배양 배양기로 되돌린다.</li>
 </ol>
 <p>Day 3</p>
 <ol>
-<li>플레이트의 렌티바이러스 함유 배지를 50-mL 코니컬 튜브로 수거한다. 형질천환 후 48시간이 렌티바이러스 생산의 정점이다.</li>
+<li>플레이트의 렌티바이러스 함유 배지를 50-mL 코니컬 튜브로 수거한다. 형질감염 후 48시간이 렌티바이러스 생산의 정점이다.</li>
 <li>바이러스 생산을 극대화하기 위해 DMEM 완전 배지 10 mL + ViralBoost 20μL를 넣는다.</li>
 <li>플레이트를 조직배양 배양기로 되돌린다.</li>
 <li>수거한 렌티바이러스 함유 배지를 4 °C에 보관한다.</li>
@@ -8184,7 +7931,6 @@ HEK293Tscan과 CAR-T 세포 공배양 후 HEK293Tscan-CD19⁺ 리포터 세포�
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

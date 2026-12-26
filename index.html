@@ -176,7 +176,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"searchIndexTarget":"searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"searchIndexTarget":"searchindex.js","bookToSiteRoot":""}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <h1 id="기계-번역-모음"><a class="header" href="#기계-번역-모음">기계 번역 모음</a></h1>
 <h2 id="컴퓨터-과학과-수학의-기초"><a class="header" href="#컴퓨터-과학과-수학의-기초">컴퓨터 과학과 수학의 기초</a></h2>
 <div class="bookshelf">
@@ -1492,7 +1499,6 @@
         <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

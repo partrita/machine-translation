@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-93c346d4.js";
+            window.path_to_searchindex_js = "searchindex-1e51d82f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a5047b93.js"></script>
@@ -176,7 +176,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="engine-markdown"><a class="header" href="#engine-markdown">engine: markdown</a></h2>
 <p>title: “파이썬 데이터 분석 및 시각화 실습”
@@ -189,7 +196,7 @@ lang: ko</p>
 <a href="https://mybinder.org/v2/gh/swcarpentry/python-novice-gapminder/binder?urlpath=lab"><img src="https://img.shields.io/badge/launch-JupyterLab-579ACA.svg?logo=data:image/png;base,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" alt="Binder"></a></p>
 <p>이 과정은 프로그래밍 비전공자를 위해 데이터 분석 및 시각화에 중점을 둔 파이썬 입문 실습이다.
 공식 웹페이지는 <a href="https://swcarpentry.github.io/python-novice-gapminder/">Software Carpentry Gapminder</a>에서 확인할 수 있으며,
-강의 자료 형식 및 빌드에 대한 지침은 <a href="https://carpentries.github.io/sandpaper-docs/">강의 템플릿 문서</a>를 참고하기 바란다.</p>
+강의 자료 형식 및 빌드에 대한 지침은 <a href="https://carpentries.github.io/sandpaper-docs/">강의 템플릿 문서</a>를 참고하면 된다.</p>
 <p><strong>유지보수 담당자</strong>:</p>
 <ul>
 <li><a href="https://software-carpentry.org/team/#lee-allen">Allen Lee</a></li>
@@ -218,7 +225,7 @@ lang: ko</p>
 <p>코드를 작성하고 실행하는 방법은 다양하다. 소프트웨어 개발자들은 주로 <a href="https://www.jetbrains.com/pycharm/">PyCharm</a>이나 <a href="https://code.visualstudio.com/">Visual Studio Code</a> 같은 통합 개발 환경(IDE), 또는 Vim이나 Emacs 같은 텍스트 편집기를 사용한다. 이 경우 코드를 파일로 저장한 뒤 터미널(명령줄)이나 IDE 내에서 실행한다. 반면 Jupyter 노트북은 웹 브라우저 안에서 코드 작성과 실행, 결과 확인을 한 번에 처리할 수 있다.</p>
 <p>JupyterLab의 주요 장점은 다음과 같다:</p>
 <ul>
-<li>코드 블록을 쉽게 작성, 편집, 복사, 붙여넣기 할 수 있다.</li>
+<li>코드 블록을 쉽게 작성·편집하고 복사·붙여넣기할 수 있다.</li>
 <li>탭 자동 완성(Tab completion)으로 변수, 함수, 객체 이름을 손쉽게 검색하고 조회할 수 있다.</li>
 <li>마크다운을 지원하여 제목, 서식 있는 텍스트, 링크, 글머리 기호 등을 코드와 함께 깔끔하게 문서화할 수 있다.</li>
 <li>그래프 생성 코드 바로 아래에 결과 이미지를 표시하므로 데이터 분석 흐름을 직관적으로 파악할 수 있다.</li>
@@ -236,7 +243,7 @@ lang: ko</p>
 <p><strong>[참고]</strong></p>
 <blockquote>
 <p>JupyterLab과 기존 Jupyter Notebook의 차이</p>
-<p>JupyterLab은 기존 <a href="https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html#overview">Jupyter Notebook의 차세대 진화 버전</a>이다.
+<p>JupyterLab은 기존 <a href="https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html#overview">Jupyter Notebook의 차세대 버전</a>이다.
 기존 노트북의 기능을 모두 포괄하면서, 여러 탭 분할 배치, 파일 탐색기, 터미널 통합 등 한층 확장된 작업 환경을 제공한다.
 자세한 인터페이스 비교는 <a href="https://jupyterlab.readthedocs.io/en/stable/user/interface.html">JupyterLab 인터페이스 문서</a>를 참고하자.</p>
 </blockquote>
@@ -489,9 +496,9 @@ Jupyter는 <a href="https://github.com/jupyter/jupyter/wiki/Jupyter-kernels">다
 <li>변수 명명 규칙:</li>
 <li>영문자, 숫자, 밑줄(<code>_</code>)만 포함할 수 있다.</li>
 <li>숫자로 시작할 수 없다.</li>
-<li>대소문자를 엄격히 구분한다 (<code>age</code>, <code>Age</code>, <code>AGE</code>는 서로 다른 변수이다).</li>
+<li><strong>대소문자:</strong> 대소문자를 구분한다 (<code>age</code>, <code>Age</code>, <code>AGE</code>는 서로 다른 변수이다).</li>
 <li>변수 이름은 데이터의 의미를 명확히 알 수 있도록 직관적으로 짓는다.</li>
-<li>파이썬에서 <code>=</code> 기호는 오른쪽 값을 왼쪽 변수에 대입(할당)함을 뜻한다.</li>
+<li>파이썬에서 <code>=</code> 기호는 오른쪽 값을 왼쪽 변수에 대입(할당)한다는 뜻이다.</li>
 </ul>
 <pre><code class="language-python">age = 42
 first_name = 'Ahmed'
@@ -647,7 +654,7 @@ print(type(fitness))     # &lt;class 'str'&gt;
 </code></pre>
 <h2 id="타입에-따른-연산-제한"><a class="header" href="#타입에-따른-연산-제한">타입에 따른 연산 제한</a></h2>
 <ul>
-<li>각 연산자는 데이터 타입에 따라 다르게 동작하며, 호환되지 않는 타입끼리 연산하면 오류가 발생한다.</li>
+<li>각 연산자는 데이터 타입에 따라 다르게 동작하며, 서로 호환되지 않는 타입끼리 연산하면 오류가 발생한다.</li>
 </ul>
 <pre><code class="language-python">print(5 - 3)
 ## print('hello' - 'h')  # TypeError: unsupported operand type(s) for -: 'str' and 'str'
@@ -670,7 +677,7 @@ print('=' * 10)
 </code></pre>
 <h2 id="명시적-타입-변환-type-casting"><a class="header" href="#명시적-타입-변환-type-casting">명시적 타입 변환 (Type Casting)</a></h2>
 <ul>
-<li>숫자와 문자열을 직접 더하면 <code>TypeError</code>가 발생하므로, <code>int()</code>, <code>float()</code>, <code>str()</code> 함수로 타입을 명시적으로 일치시켜야 한다.</li>
+<li>숫자와 문자열을 직접 더하면 <code>TypeError</code>가 발생하므로, <code>int()</code>, <code>float()</code>, <code>str()</code> 함수로 타입을 직접 맞춰 주어야 한다.</li>
 </ul>
 <pre><code class="language-python">print(1 + int('2'))   # 3 (정수 연산)
 print(str(1) + '2')   # '12' (문자열 연결)
@@ -764,8 +771,8 @@ print(num_surveys)  # 15
 <ul>
 <li><code>#</code> 기호 뒤에 오는 텍스트는 파이썬 인터프리터가 실행하지 않고 무시한다.</li>
 </ul>
-<pre><code class="language-python">이 줄은 실행되지 않는 주석입니다.
-adjustment = 0.5   # 코드 뒤에 설명을 덧붙일 때도 사용합니다.
+<pre><code class="language-python"># 이 줄은 실행되지 않는 주석이다.
+adjustment = 0.5   # 코드 뒤에 설명을 덧붙일 때도 사용한다.
 </code></pre>
 <h2 id="함수의-인수arguments와-반환값return-value"><a class="header" href="#함수의-인수arguments와-반환값return-value">함수의 인수(Arguments)와 반환값(Return Value)</a></h2>
 <ul>
@@ -1418,7 +1425,7 @@ for p in primes:
 </code></pre>
 <ul>
 <li>루프 변수(<code>p</code>)는 각 반복 단계마다 리스트의 현재 요소를 가리킨다.</li>
-<li>데이터의 성격을 잘 나타내는 명확한 변수명을 사용하는 것이 좋다.</li>
+<li>데이터의 의미를 잘 드러내는 명확한 변수명을 사용하는 것이 좋다.</li>
 </ul>
 <h2 id="range-함수로-숫자-시퀀스-생성하기"><a class="header" href="#range-함수로-숫자-시퀀스-생성하기"><code>range()</code> 함수로 숫자 시퀀스 생성하기</a></h2>
 <ul>
@@ -1505,7 +1512,7 @@ else:
     print(mass, 'is small')
 </code></pre>
 <ul>
-<li>조건식은 위에서 아래로 순서대로 평가되며, <strong>최초로 참(True)이 되는 하나의 블록만 실행</strong>되고 조건문을 빠져나온다.</li>
+<li>조건식은 위에서 아래로 순서대로 평가되며, <strong>처음으로 참(True)이 되는 블록 하나만 실행</strong>하고 조건문을 빠져나온다.</li>
 <li>어떤 조건도 만족하지 않을 경우 <code>else</code> 블록이 실행된다.</li>
 </ul>
 <h2 id="루프-내부의-조건문"><a class="header" href="#루프-내부의-조건문">루프 내부의 조건문</a></h2>
@@ -1838,7 +1845,7 @@ print(iterate(0.5, 10, 1.0))
 <ul>
 <li><code>def</code> 키워드로 함수를 정의하고 매개변수를 통해 입력을 전달받는다.</li>
 <li><code>return</code> 문으로 결과를 반환하며, 생략 시 <code>None</code>을 반환한다.</li>
-<li>캡슐화를 통해 복잡한 로직을 재사용 가능한 단위로 구조화한다.</li>
+<li>캡슐화를 통해 복잡한 로직을 재사용하기 좋은 단위로 묶어 구조화한다.</li>
 </ul>
 </blockquote>
 <h1 id="제17장-변수의-범위-scope"><a class="header" href="#제17장-변수의-범위-scope">제17장: 변수의 범위 (Scope)</a></h1>
@@ -1874,7 +1881,7 @@ print(adjust(20))
 <ol>
 <li><strong>마지막 줄 확인</strong>: 에러의 최종 유형과 원인 설명 (예: <code>NameError: name 'x' is not defined</code>)</li>
 <li><strong>발생 위치 추적</strong>: 파일명, 줄 번호, 에러가 발생한 구문 확인</li>
-<li><strong>호출 스택 파악</strong>: 함수가 중첩 호출된 경로를 역추적하여 최초 발화 지점 파악</li>
+<li><strong>호출 스택 파악</strong>: 함수가 중첩 호출된 경로를 역추적하여 오류의 최초 발생 지점 파악</li>
 </ol>
 <p><strong>[중요] 연습 문제</strong></p>
 <blockquote>
@@ -1998,7 +2005,7 @@ transform_string('et cetera', 10)
 <p><strong>[참고] 핵심 요약</strong></p>
 <blockquote>
 <ul>
-<li>PEP 8 스타일 가이드를 준수하여 코드 가독성과 협업 효율을 극대화한다.</li>
+<li>PEP 8 스타일 가이드를 준수하여 코드 가독성과 협업 효율을 높인다.</li>
 <li><code>assert</code>로 핵심 전제 조건을 방어적으로 검증한다.</li>
 <li>독스트링(<code>"""..."""</code>)으로 함수의 목적과 입출력을 문서화한다.</li>
 </ul>
@@ -2054,7 +2061,7 @@ transform_string('et cetera', 10)
 <p><strong>[참고] 핵심 요약</strong></p>
 <blockquote>
 <ul>
-<li>더 나은 교육 콘텐츠를 위해 여러분의 소중한 의견을 공유해 주시기 바랍니다.</li>
+<li>더 나은 교육 콘텐츠를 위해 여러분의 소중한 의견을 공유하자.</li>
 </ul>
 </blockquote>
 
@@ -2098,7 +2105,6 @@ transform_string('et cetera', 10)
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

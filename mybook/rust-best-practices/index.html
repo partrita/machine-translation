@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c02449e8.js";
+            window.path_to_searchindex_js = "searchindex-614b06a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-18414b1b.js"></script>
@@ -176,14 +176,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="title-rust-프로그래밍-베스트-프랙티스"><a class="header" href="#title-rust-프로그래밍-베스트-프랙티스">title: “Rust 프로그래밍 베스트 프랙티스”</a></h2>
 <p>author: “Apollo GraphQL Rust Community”
 date: last-modified
 code-copy: true
 lang: ko</p>
-<p>이 문서는 원본 <a href="https://github.com/apollographql/rust-best-practices">repo</a> 전체를 하나의 Quarto 문서로 합친 합본으로 Rust 공식 API 가이드라인의 보완 자료이다:</p>
+<p>이 문서는 원본 <a href="https://github.com/apollographql/rust-best-practices">저장소</a> 전체를 하나로 묶은 합본이며, 다음 Rust 공식 가이드라인을 보완하는 자료다.</p>
 <ul>
 <li><a href="https://rust-lang.github.io/api-guidelines/about.html">Rust Official API Guidelines</a></li>
 <li><a href="https://rust-analyzer.github.io/book/contributing/style.html">Rust Analyzer Style Guide</a></li>
@@ -208,15 +215,15 @@ lang: ko</p>
 <ul>
 <li>기반 API가 소유 데이터(Owned Data)를 요구할 때.</li>
 </ul>
-<h3 id="-피해야-할-clone-함정"><a class="header" href="#-피해야-할-clone-함정">🚨 피해야 할 <code>Clone</code> 함정:</a></h3>
+<h3 id="-피해야-할-clone-함정"><a class="header" href="#-피해야-할-clone-함정">🚨 피해야 할 <code>Clone</code> 함정</a></h3>
 <ul>
-<li>루프 안에서 자동으로 복제하기 <code>.map(|x| x.clone)</code>, 이터레이터 끝에서 <code>.cloned()</code>나 <code>.copied()</code>를 호출하는 쪽을 선호하라.</li>
-<li><code>Vec&lt;T&gt;</code>나 <code>HashMap&lt;K, V&gt;</code> 같은 큰 자료구조를 복제하기.</li>
-<li>라이프타임을 조정하는 대신, 잘못 설계된 API 때문에 복제하기.</li>
-<li><code>Vec&lt;T&gt;</code>나 <code>&amp;Vec&lt;T&gt;</code> 대신 <code>&amp;[T]</code>를 선호하라.</li>
-<li><code>String</code> 대신 <code>&amp;str</code>나 <code>&amp;String</code>을 선호하라.</li>
-<li><code>T</code> 대신 <code>&amp;T</code>를 선호하라.</li>
-<li>참조 인자를 복제하기, 소유권이 필요하다면 호출자가 알 수 있게 인자에서 명시하라. 예시:</li>
+<li>루프 안에서 <code>.map(|x| x.clone)</code>으로 직접 복제하기보다, 이터레이터 끝에서 <code>.cloned()</code>나 <code>.copied()</code>를 호출하라.</li>
+<li><code>Vec&lt;T&gt;</code>나 <code>HashMap&lt;K, V&gt;</code> 같은 큰 자료구조를 통째로 복제하기.</li>
+<li>라이프타임을 조정하는 대신, 잘못 설계된 API를 우회하려고 복제하기.</li>
+<li><code>Vec&lt;T&gt;</code>나 <code>&amp;Vec&lt;T&gt;</code> 대신 <code>&amp;[T]</code>를 써라.</li>
+<li><code>String</code> 대신 <code>&amp;str</code>나 <code>&amp;String</code>을 써라.</li>
+<li><code>T</code> 대신 <code>&amp;T</code>를 써라.</li>
+<li>참조 인자를 함수 안에서 복제하기. 소유권이 필요하다면 호출자가 알 수 있도록 시그니처에 명시하라. 예시:</li>
 </ul>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -261,15 +268,15 @@ let num = 1;
 let new_num = increment(num); // `num` still usable after this point
 <span class="boring">}</span></code></pre>
 <p>❓ 어떤 구조체에 <code>Copy</code>를 붙여야 할까?</p>
+<p>직접 만든 타입에 <code>Copy</code>를 붙일지 고민될 때는 다음 기준을 따르라.</p>
 <ul>
-<li>직접 만든 타입에 <code>Copy</code>를 붙일지 고민될 때의 기준:</li>
-<li>모든 필드가 그 자체로 <code>Copy</code>일 때.</li>
-<li>구조체가 <code>작을</code> 때, 메모리상 최대 2워드(많아야 3워드) 또는 24바이트까지 (1워드는 64비트/8바이트).</li>
-<li>구조체가 소유권을 끌어들이지 않는 “단순 데이터 객체”일 때 (힙 할당 없음. 예: <code>Vec</code>나 <code>String</code>이 없는 경우).</li>
+<li>모든 필드가 <code>Copy</code>를 구현할 때.</li>
+<li>구조체가 작을 때 — 메모리상 최대 2워드(많아야 3워드) 또는 24바이트까지 (1워드는 64비트/8바이트).</li>
+<li>소유권이 개입하지 않는 “단순 데이터 객체”일 때 (힙 할당 없음. 예: <code>Vec</code>나 <code>String</code>이 없는 경우).</li>
 <li>❗해당 타입이 <code>Iterator</code>를 함께 구현하지 않을 때. 모든 필드가 <code>Copy</code>라도 <code>Copy</code>와 <code>Iterator</code>를 같은 타입에 절대 함께 붙이지 마라 (<a href="#15-iterator-iter-vs-for">§1.5</a> 참고).</li>
 </ul>
-<p>❗Rust 배열은 스택에 할당된다. 즉 내부 타입이 <code>Copy</code>라면 복사될 수 있지만, 프로그램 스택에 할당되므로 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 <a href="https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart">Chapter 3 - Stack vs Heap</a>에서 다룬다.</p>
-<p>참고로, 기본 타입별 바이트 크기는 다음과 같다:</p>
+<p>❗Rust 배열은 스택에 할당된다. 내부 타입이 <code>Copy</code>라면 복사될 수 있지만, 스택에 놓이는 만큼 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 <a href="https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart">Chapter 3 - Stack vs Heap</a>에서 다룬다.</p>
+<p>참고로, 기본 타입별 바이트 크기는 다음과 같다.</p>
 <h4 id="정수형"><a class="header" href="#정수형">정수형:</a></h4>
 <p>| 타입        	| 크기     	|
 |———––	|–––––	|
@@ -554,14 +561,14 @@ for x in 0..=10 {
 <li>나중에 버려질 컬렉션(예: 벡터)을 괜히 <code>collect</code>/할당하지 마라. 뒤따르는 더 큰 연산이나 또 다른 반복에서 버려질 거라면 특히 그렇다.</li>
 <li>컬렉션의 소유권이 필요하지 않다면 <code>into_iter</code>보다 <code>iter</code>를 선호하라.</li>
 <li>내부 타입이 <code>Copy</code>를 구현하는 컬렉션, 예컨대 <code>Vec&lt;T: Copy&gt;</code>에는 <code>into_iter</code>보다 <code>iter</code>를 선호하라.</li>
-<li>같은 타입에 <code>Copy</code>와 <code>Iterator</code>를 함께 구현(또는 derive)하지 마라. 이터레이터를 복사한 뒤 한쪽만 전진시키면 다른 쪽은 그대로 남아, 조용히 잘못된 결과가 나온다. 악명 높은 함정이다. 표준 라이브러리도 정확히 이 문제를 겪었다. 그래서 <code>Range</code>가 historically <code>Copy</code>가 될 수 없었고, Rust 1.96에서 안정화된 새 <code>core::range</code> 타입들은 <code>Iterator</code> 대신 <code>IntoIterator</code>를 구현해서 <code>Copy</code>가 가능해졌다. <code>Copy</code> 타입에 대한 이터레이터가 필요하다면 <code>IntoIterator</code>를 구현하고 별도의 이터레이터 구조체를 반환하라.</li>
-<li>숫자를 합할 때는 <code>.fold</code>보다 <code>.sum</code>을 선호하라. <code>.sum</code>은 합산에 특화되어 있어서 컴파일러가 최적화할 수 있음을 알지만, fold는 매 단계마다 불투명한 클로저를 적용해야 한다. 초깃값부터 합산해야 한다면 식에 그냥 더하라 <code>let my_sum = [1, 2, 3].sum() + 3</code>.</li>
+<li>같은 타입에 <code>Copy</code>와 <code>Iterator</code>를 함께 구현(또는 derive)하지 마라. 이터레이터를 복사한 뒤 한쪽만 전진시키면 다른 쪽은 그대로 남아, 조용히 잘못된 결과가 나온다. 악명 높은 함정이다. 표준 라이브러리도 정확히 이 문제를 겪었다. 그래서 <code>Range</code>가 역사적으로 <code>Copy</code>가 될 수 없었고, Rust 1.96에서 안정화된 새 <code>core::range</code> 타입들은 <code>Iterator</code> 대신 <code>IntoIterator</code>를 구현해서 <code>Copy</code>가 가능해졌다. <code>Copy</code> 타입에 대한 이터레이터가 필요하다면 <code>IntoIterator</code>를 구현하고 별도의 이터레이터 구조체를 반환하라.</li>
+<li>숫자를 합할 때는 <code>.fold</code>보다 <code>.sum</code>을 선호하라. <code>.sum</code>은 합산에 특화되어 있어서 컴파일러가 최적화할 수 있지만, <code>fold</code>는 매 단계마다 불투명한 클로저를 적용해야 한다. 초깃값부터 합산해야 한다면 식에 그냥 더하라. 예: <code>let my_sum = [1, 2, 3].sum() + 3</code>.</li>
 </ul>
 <h2 id="주석-맥락을-담되-잡동사니는-버리기"><a class="header" href="#주석-맥락을-담되-잡동사니는-버리기">주석: 맥락을 담되, 잡동사니는 버리기</a></h2>
 <blockquote>
-<p>“주석은 왜(why)를 위한 것이지, 무엇(what)이나 어떻게(how)를 위한 게 아니다”</p>
+<p>“주석은 왜(why)를 위한 것이지, 무엇(what)이나 어떻게(how)를 위한 게 아니다.”</p>
 </blockquote>
-<p>표현력 있는 타입과 좋은 네이밍을 갖춘 잘 쓴 Rust 코드는 그 자체로 말을 한다. 수준 높은 코드베이스 중에는 주석이 거의 없거나 아예 없는 채로도 잘 굴러가는 곳이 많다. 그리고 그건 좋은 일이다.</p>
+<p>표현력 있는 타입과 명확한 이름을 갖춘 잘 쓴 Rust 코드는 스스로 설명이 된다. 수준 높은 코드베이스 중에는 주석이 거의 없거나 아예 없는 채로도 잘 굴러가는 곳이 많다. 그리고 그건 좋은 일이다.</p>
 <p>그래도 코드만으로는 부족한 순간이 있다. 성능상의 특이점이나 외부 제약, 자명하지 않은 트레이드오프처럼 독자에게 작은 힌트가 필요한 경우다. 이럴 때는 간결한 주석 하나로 몇 시간의 삽질이나 깃 히스토리 뒤지기를 막을 수 있다.</p>
 <h3 id="-좋은-주석"><a class="header" href="#-좋은-주석">✅ 좋은 주석</a></h3>
 <ul>
@@ -1287,7 +1294,7 @@ fn main() -&gt; Result&lt;Config&gt; {
 <li><code>anyhow::Result</code>는 호출자가 필요로 할 수 있는 문맥을 지워버리므로, 라이브러리에서는 사용하지 마세요.</li>
 <li>테스트 헬퍼 함수에서는 별 문제 없이 <code>anyhow</code>를 써도 됩니다.</li>
 </ul>
-<p><code>?</code>로 에러를 전파하세요장황한 <code>match</code> 체인 대신 <code>?</code> 사용을 선호하세요.</p>
+<p><code>?</code>로 에러를 전파하세요. 장황한 <code>match</code> 체인 대신 <code>?</code> 사용을 선호하세요.</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>fn handle_request(req: &amp;Request) -&gt; Result&lt;ValidatedRequest, RequestValidationError&gt; {
@@ -1635,7 +1642,7 @@ assert_matches!(error, MyError::BadInput(_));
 <li>테스트 경험을 향상시켜 주는 다른 도구들도 있습니다. 예를 들면 다음과 같습니다.
 <ul>
 <li><a href="https://crates.io/crates/rstest"><code>rstest</code></a>: 절차적 매크로 기반의 픽스처형 테스트 프레임워크입니다.</li>
-<li><a href="https://crates.io/crates/pretty_assertions"><code>pretty_assertions</code></a>: <code>assert_eq</code>와 <code>assert_ne</code>를 오버라이드하여두 값 사이의 컬러 diff를 만들어 줍니다.</li>
+<li><a href="https://crates.io/crates/pretty_assertions"><code>pretty_assertions</code></a>: <code>assert_eq</code>와 <code>assert_ne</code>를 오버라이드하여 두 값 사이의 컬러 diff를 만들어 줍니다.</li>
 </ul>
 </li>
 </ul>
@@ -1644,7 +1651,7 @@ assert_matches!(error, MyError::BadInput(_));
 <p>정확성이 시각적이거나 구조적일 때는 단언보다 스냅샷이 이야기를 더 잘 전달합니다.</p>
 </blockquote>
 <ol>
-<li>디펜던시에 추가합니다.</li>
+<li>의존성(dependencies)에 추가합니다.</li>
 </ol>
 <pre><code class="language-toml">insta = { version = "1.42.2", features = ["yaml"] }
 </code></pre>
@@ -1833,7 +1840,7 @@ fn all_animals_greeting(animals: Vec&lt;Box&lt;dyn Animal&gt;&gt;) {
 <li>확신이 서지 않는다면 제네릭부터 시작해 트레이트 바운드를 걸고, 유연성이 속도보다 중요해질 때 <code>Box&lt;dyn Trait&gt;</code>를 사용하세요.</li>
 </ul>
 <blockquote>
-<p>트레이트을 포인터 뒤에 두어야 할 때가 오기 전까지는 정적 디스패치를 우선하세요.</p>
+<p>트레이트를 포인터 뒤에 두어야 할 때가 오기 전까지는 정적 디스패치를 우선하세요.</p>
 </blockquote>
 <h2 id="동적-디스패치-모범-사례"><a class="header" href="#동적-디스패치-모범-사례">동적 디스패치 모범 사례</a></h2>
 <p>동적 디스패치 <code>Ptr&lt;dyn Trait&gt;</code>는 강력한 도구이지만 성능상 트레이드오프도 큽니다. 타입 소거(type erasure)나 런타임 다형성이 필수적일 때만 사용해야 합니다. 트레이트 객체가 언제 필요한지 아는 것이 중요합니다.</p>
@@ -2213,7 +2220,7 @@ unsafe { std::ptr::copy_nonoverlapping(src, dst, len); }
 <h2 id="todo는-이슈로-만들기"><a class="header" href="#todo는-이슈로-만들기"><code>TODO</code>는 이슈로 만들기</a></h2>
 <p>소유자도 없이 <code>// TODO:</code>를 코드베이스 곳곳에 남기지 마세요. 대신 다음과 같이 하세요:</p>
 <ol>
-<li>Github Issue나 Jira 티켓을 만드세요.(공개 저장소에서는 github 이슈 권장).</li>
+<li>Github 이슈나 Jira 티켓을 만드세요(공개 저장소에서는 GitHub 이슈 권장).</li>
 <li>코드에서 해당 이슈를 참조하세요:</li>
 </ol>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
@@ -2385,8 +2392,8 @@ pub fn add(a: i32, b: i32) -&gt; i32 {
 | Javascript 	| 원시 타입                                 	| 객체                                                       	| <code>async/await</code>, <code>Promise</code>, <code>setTimeout</code>. 단일 스레드 이벤트 루프         	| ❌ 허용 안 됨                  	|
 | Java       	| 원시 타입                                 	| 객체                                                       	| <code>Future&lt;T&gt;</code>, 스레드, Loom (그린 스레드)                                   	| ❌ 거의 없고 권장되지 않음 	|
 | Go         	| <code>&amp;T</code> 사용 시를 제외하고 값은 복사됨         	| 포인터 (<code>*T</code>, <code>&amp;T</code>), 이스케이프 분석                         	| 고루틴, <code>channels</code>, <code>sync.Mutex</code>, <code>context.Context</code>                          	| ⚠️ 제한적                      	|
-| C          	| 원시 타입과 구조체 지원                     	| 날것 포인터 <code>T*</code>와 <code>*void</code>                                  	| 스레드, 이벤트 루프 (<code>libuv</code>, <code>libevent</code>)                                 	| ✅ 완전 허용                        	|
-| C++        	| 원시 타입과 참조                           	| 날것 포인터 <code>T*</code>와 스마트 포인터 <code>shared_ptr</code>, <code>unique_ptr</code> 	| 스레드, <code>std::future</code>, <code>std::async</code>, (c++ 20부터 <code>co_await</code>/코루틴) 	| ✅ 대부분 허용                       	|
+| C          	| 원시 타입과 구조체 지원                     	| 원시 포인터 <code>T*</code>와 <code>*void</code>                                  	| 스레드, 이벤트 루프 (<code>libuv</code>, <code>libevent</code>)                                 	| ✅ 완전 허용                        	|
+| C++        	| 원시 타입과 참조                           	| 원시 포인터 <code>T*</code>와 스마트 포인터 <code>shared_ptr</code>, <code>unique_ptr</code> 	| 스레드, <code>std::future</code>, <code>std::async</code>, (c++ 20부터 <code>co_await</code>/코루틴) 	| ✅ 대부분 허용                       	|
 | Rust       	| 원시 타입, 배열, <code>impl Copy</code>               	| <code>&amp;T</code>, <code>&amp;mut T</code>, <code>Box&lt;T&gt;</code>, <code>Arc&lt;T&gt;</code>                         	| <code>async/await</code>, <code>tokio</code>, <code>Future</code>, <code>JoinHandle</code>, <code>Send + Sync</code>              	|    ✅🔒 안전하고 명시적                        	|</p>
 <h2 id="스레드-안전성"><a class="header" href="#스레드-안전성">스레드 안전성</a></h2>
 <p>Rust는 <code>Send</code>와 <code>Sync</code> 트레이트를 사용해 포인터를 추적한다:</p>
@@ -2412,7 +2419,7 @@ pub fn add(a: i32, b: i32) -&gt; i32 {
 | <code>LazyCell&lt;T&gt;</code>    	| 초기화용 함수 클로저를 호출하는 <code>OnceCell&lt;T&gt;</code>의 지연 버전 	                       	| 아니요, Sync 아님                         	| 복잡한 지연 값 초기화
 | <code>OnceLock&lt;T&gt;</code>    	| <code>OnceCell&lt;T&gt;</code>의 스레드 안전 버전                                            	| 예                                  	| 멀티스레드 단일 초기화 |
 | <code>LazyLock&lt;T&gt;</code>    	| <code>LazyCell&lt;T&gt;</code>의 스레드 안전 버전                                             	| 예                                  	| 멀티스레드 복잡 초기화	|
-| <code>*const T/*mut T</code> 	| 날것 포인터                                                                 	| 아니요, 사용자가 직접 안전성을 보장해야 함 	| 날것 메모리 / FFI |</p>
+| <code>*const T/*mut T</code> 	| 원시 포인터                                                                 	| 아니요, 사용자가 직접 안전성을 보장해야 함 	| 원시 메모리 / FFI |</p>
 <h2 id="포인터-사용-시점"><a class="header" href="#포인터-사용-시점">포인터 사용 시점:</a></h2>
 <h3 id="t---공유-빌림"><a class="header" href="#t---공유-빌림"><code>&amp;T</code> - 공유 빌림:</a></h3>
 <p>Rust 코드베이스에서 아마 가장 흔한 타입으로, 안전하고 변경이 불가능하며 여러 읽기를 허용한다.</p>
@@ -2462,7 +2469,7 @@ fn mark_update(s: &amp;mut String) {
 <h3 id="arct---아토믹-참조-카운터-멀티-스레드"><a class="header" href="#arct---아토믹-참조-카운터-멀티-스레드"><a href="https://doc.rust-lang.org/std/sync/struct.Arc.html"><code>Arc&lt;T&gt;</code></a> - 아토믹 참조 카운터 (멀티 스레드)</a></h3>
 <p>여러 스레드에서 데이터에 대한 여러 참조가 필요할 때 사용한다. 가장 흔한 사용 사례는 <code>Arc&lt;[T]&gt;</code>로 읽기 전용 Vec을 스레드 간에 공유하거나, <code>Mutex</code>를 감싼 <code>Arc&lt;Mutex&lt;T&gt;&gt;</code> 형태로 스레드 간에 쉽게 공유하는 것이다.</p>
 <h3 id="refcellt---런타임-검사-내부-가변성"><a class="header" href="#refcellt---런타임-검사-내부-가변성"><a href="https://doc.rust-lang.org/std/cell/struct.RefCell.html"><code>RefCell&lt;T&gt;</code></a> - 런타임 검사 내부 가변성</a></h3>
-<p>공유 접근과 데이터 변경이 모두 필요할 때 사용하며, 빌림 규칙을 런타임에 강제한다. 패닉이 발생할 수 있다!.</p>
+<p>공유 접근과 데이터 변경이 모두 필요할 때 사용하며, 빌림 규칙을 런타임에 강제한다. 패닉이 발생할 수 있다.</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>use std::cell::RefCell;
@@ -2511,7 +2518,7 @@ assert_eq!(my_struct.special_field.get(), new_value);
 <p>스레드가 내부에 담긴 데이터를 읽고 쓸 수 있게 해주는 독점 접근 포인터이다. 보통 Mutex에 대한 공유 접근을 허용하기 위해 <code>Arc</code>로 감싼다.</p>
 <h3 id="rwlockt---스레드-안전-가변성"><a class="header" href="#rwlockt---스레드-안전-가변성"><a href="https://doc.rust-lang.org/std/sync/struct.RwLock.html"><code>RwLock&lt;T&gt;</code></a> - 스레드 안전 가변성</a></h3>
 <p><code>Mutex</code>와 비슷하지만, 여러 스레드의 읽기 또는 단일 스레드의 쓰기를 허용한다. 보통 RwLock에 대한 공유 접근을 허용하기 위해 <code>Arc</code>로 감싼다.</p>
-<h3 id="const-tmut-t---날것-포인터"><a class="header" href="#const-tmut-t---날것-포인터"><a href="https://doc.rust-lang.org/std/primitive.pointer.html"><code>*const T/*mut T</code></a> - 날것 포인터</a></h3>
+<h3 id="const-tmut-t---원시-포인터"><a class="header" href="#const-tmut-t---원시-포인터"><a href="https://doc.rust-lang.org/std/primitive.pointer.html"><code>*const T/*mut T</code></a> - 원시 포인터</a></h3>
 <p>본질적으로 안전하지 않고(unsafe), FFI에 필요하다. Rust는 우발적인 오용과 원치 않는 수동 메모리 관리를 피하기 위해 이들의 사용을 명시적으로 드러낸다.</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -2856,7 +2863,6 @@ fn main() {
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

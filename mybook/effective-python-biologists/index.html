@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8af75411.js";
+            window.path_to_searchindex_js = "searchindex-556084f4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-fb0d83ce.js"></script>
@@ -176,13 +176,20 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="title-생물학자를-위한-효과적인-파이썬"><a class="header" href="#title-생물학자를-위한-효과적인-파이썬">title: “생물학자를 위한 효과적인 파이썬”</a></h2>
 <p>subtitle: “Effective Python for Biologists”
 lang: ko</p>
 <h1 id="1장-소개"><a class="header" href="#1장-소개">1장 소개</a></h1>
-<p>파이썬 기초를 막 끝낸 생물학자들에게 자주 듣는 질문이 있다. “다음엔 무엇을 배워야 할까요?” 한 가지 그럴듯한 답은 컴프리헨션(comprehension), 커스텀 클래스(custom class), 예외 처리처럼 조금 더 고급에 속하는 파이썬 언어 기능들을 파고드는 것이다.()</p>
+<p>파이썬 기초를 막 끝낸 생물학자들에게 자주 듣는 질문이 있다. “다음엔 무엇을 배워야 할까요?” 한 가지 그럴듯한 답은 컴프리헨션(comprehension), 커스텀 클래스(custom class), 예외 처리처럼 조금 더 고급 파이썬 언어 기능들을 파고드는 것이다.</p>
 <p>또 다른 답도 있다. 언뜻 눈에 덜 띌 수 있지만, 소프트웨어 개발을 한결 수월하게 해 주는 파이썬의 도구와 실무 기법을 배우는 것이다. 이는 핵심 언어 문법이라기보다는 과학용 소프트웨어를 개발할 때 마주치는 현실적인 문제들을 풀어주는 라이브러리, 도구, 방법론에 가깝다. 예를 들어 다음과 같은 질문들이다.</p>
 <ul>
 <li>코드를 더 짧은 시간에 효율적으로 작성하려면 어떻게 해야 할까?</li>
@@ -194,7 +201,7 @@ lang: ko</p>
 <p>이러한 질문들은 파이썬 언어의 문법적 기능만 짚어서는 답하기 어렵다. 파이썬 주변에 구축된 풍부한 라이브러리와 도구 생태계를 함께 활용해야 한다.</p>
 <p>바로 이 다섯 가지 질문이 이 책을 구성하는 다섯 개 장의 뼈대다. 코드를 효율적으로 작성하기 위해 개발 환경 선택지를 살펴보고, 코드 공유를 위해 파이썬의 패키징 및 배포 시스템을 알아본다. 코드를 빠르고 견고하게 만들기 위해 프로파일링(profiling)과 자동화 테스트를 배우며, 다른 연구자가 쉽게 쓸 수 있도록 사용자 인터페이스를 직접 구축해 본다.</p>
 <p>겉보기에는 제각각인 이 다섯 가지 주제에는 세 가지 공통점이 있다. 첫째, 파이썬에만 국한된 문제가 아니라는 점이다. 모든 프로그래밍 언어 사용자가 비슷한 어려움을 겪으며, 파이썬 진영의 해결책 역시 다른 소프트웨어 엔지니어링 커뮤니티에서 많은 영감을 얻었다.</p>
-<p>둘째, 각각이 매우 방대하고 깊이 있는 주제라는 점이다. 각 장의 주제만으로도 책 한 권을 쓸 수 있을 정도다. 하지만 핵심만 알아도 실무에서 매우 큰 도움이 된다. 소프트웨어 개발(그리고 다른 여러 분야)에는 흔히 알려진 경험칙이 있다. 어떤 도구든 핵심 기능의 20%만 익히면 필요한 작업의 80%를 해결할 수 있다는 점이다.() 이 책이 성능, 배포, 테스트 등 각 분야에서 실제로 가장 자주 쓰이는 20%를 전달하여 두꺼운 전문 서적 다섯 권보다 더 실용적인 지침이 되기를 바란다.</p>
+<p>둘째, 각각이 매우 방대하고 깊이 있는 주제라는 점이다. 각 장의 주제만으로도 책 한 권을 쓸 수 있을 정도다. 하지만 핵심만 알아도 실무에서 매우 큰 도움이 된다. 소프트웨어 개발(그리고 다른 여러 분야)에는 흔히 알려진 경험칙이 있다. 어떤 도구든 핵심 기능의 20%만 익히면 필요한 작업의 80%를 해결할 수 있다는 경험칙이다. 이 책이 성능, 배포, 테스트 등 각 분야에서 실제로 가장 자주 쓰이는 20%를 담아내어, 두꺼운 전문 서적 다섯 권보다 더 실용적인 지침이 되기를 바란다.</p>
 <p>마지막으로, 이 책의 모든 주제는 새로운 패키지와 함수 이름뿐 아니라 새로운 개념을 동반한다. 성능을 논하려면 에포크(epoch)와 빅오 표기법(Big O notation)을 알아야 하고, 테스트를 이해하려면 회귀(regression)와 픽스처(fixture)라는 개념이 필요하며, 코드 공유를 다루려면 의존성(dependency)과 네임스페이스(namespace)를 짚고 넘어가야 한다. 각 장마다 핵심 아이디어와 기본 개념에 충분한 지면을 할애했으므로, 나중에 이 책에서 직접 다루지 않는 도구나 기능을 접하더라도 수월하게 익힐 수 있을 것이다.</p>
 <h2 id="책-사용법"><a class="header" href="#책-사용법">책 사용법</a></h2>
 <p>프로그래밍 도서는 대체로 두 부류로 나뉜다. 필요한 정보를 찾아보는 참고서형 도서와 처음부터 순서대로 읽는 튜토리얼형 도서다. 이 책은 그 중간에 위치한다. 각 장은 순서대로 읽도록 구성되어 있지만, 장 사이의 의존성은 비교적 낮아 독립적으로 읽어도 좋다.</p>
@@ -221,7 +228,7 @@ lang: ko</p>
 <p>파이썬을 처음 배울 때 대부분은 이미 사용하던 일반 텍스트 편집기로 코드를 작성하거나, 통합 개발 환경(Integrated Development Environment, IDE)을 사용하기 시작했을 것이다.</p>
 <p>두 방식 모두 뚜렷한 장단점이 있으므로 차례대로 살펴보자.</p>
 <h3 id="텍스트-편집기"><a class="header" href="#텍스트-편집기">텍스트 편집기</a></h3>
-<p>텍스트 편집기는 텍스트 파일을 편집하는 범용 도구이다. 생물학이나 바이오인포매틱스 분야에서 계산 작업을 수행하고 있다면 이미 일상적으로 다루고 있을 것이다. 이 분야에서 다루는 파일의 상당수는 다음과 같이 일반 텍스트(plain text) 형식이다.()</p>
+<p>텍스트 편집기는 텍스트 파일을 편집하는 범용 도구이다. 생물학이나 바이오인포매틱스 분야에서 계산 작업을 수행하고 있다면 이미 일상적으로 다루고 있을 것이다. 이 분야에서 다루는 파일의 상당수는 다음과 같은 일반 텍스트(plain text) 형식이다.</p>
 <ul>
 <li>FASTA·FASTQ 파일 같은 서열 데이터 형식</li>
 <li>BED 파일 같은 유전체 구간 데이터</li>
@@ -239,16 +246,16 @@ lang: ko</p>
 <p>바이오인포매틱스 작업 전반에서 이미 텍스트 편집기를 활발히 쓰고 있다면, 파이썬 코드 작성에도 같은 편집기를 활용하는 것이 자연스럽고 효율적이다. 손에 익은 도구 하나를 자신의 작업 흐름에 맞게 최적화해 두면 생산성 면에서 큰 이점을 얻을 수 있다. 반대로 프로그램마다 단축키, 메뉴 구성, 설정 방식이 제각각이면 작업 흐름이 끊기기 쉽다. 일과 중 많은 시간을 텍스트 편집기에서 보낸다면 프로그래밍에도 같은 편집기를 적극적으로 활용해 보기를 권한다.</p>
 <p>특정 텍스트 편집기 하나만을 단정적으로 추천하기는 어렵다. 개인의 작업 환경과 선호에 따라 최선의 선택이 달라지기 때문이다. 다만 텍스트 편집기를 선택할 때 고려해야 할 핵심 기준은 다음과 같다.</p>
 <p>첫째, Microsoft Word나 LibreOffice Writer 같은 워드 프로세서나 Google Docs 같은 웹 기반 문서는 텍스트 편집기가 아니며 소스 코드 작성에 절대 적합하지 않다. 이러한 프로그램은 문서를 페이지 위에서 시각적으로 보기 좋게 꾸미는 데 최적화되어 있어, 눈에 보이지 않는 다양한 서식 제어 문자를 삽입하므로 파이썬 인터프리터가 구문 오류를 일으킨다. 워드 프로세서에서 일반 텍스트로 내보내는 방법을 쓴다 하더라도 코딩 전용 텍스트 편집기가 제공하는 편의 기능을 누릴 수 없다.</p>
-<p>둘째, 코딩용 텍스트 편집기라면 반드시 갖추어야 할 핵심 기능들이 있다. 구문 강조(syntax highlighting)는 키워드, 문자열, 주석 등을 색상별로 구분해 주어 문법 오류를 시각적으로 빠르게 발견하도록 돕는다. 탭 에뮬레이션(tab emulation)은 <code>Tab</code> 키를 눌렀을 때 탭 문자 대신 지정된 개수의 공백(보통 4칸)을 자동으로 입력해 주어 파이썬의 <code>IndentationError</code>를 예방한다. 정규 표현식을 지원하는 강력한 찾기/바꾸기 기능은 대용량 코드나 텍스트 데이터를 가공할 때 유용하다. 또한 코딩용 폰트를 자유롭게 지정할 수 있어야 한다.()</p>
+<p>둘째, 코딩용 텍스트 편집기라면 반드시 갖추어야 할 핵심 기능들이 있다. 구문 강조(syntax highlighting)는 키워드, 문자열, 주석 등을 색상별로 구분해 주어 문법 오류를 시각적으로 빠르게 발견하도록 돕는다. 탭 에뮬레이션(tab emulation)은 <code>Tab</code> 키를 눌렀을 때 탭 문자 대신 지정된 개수의 공백(보통 4칸)을 자동으로 입력해 주어 파이썬의 <code>IndentationError</code>를 예방한다. 정규 표현식을 지원하는 강력한 찾기/바꾸기 기능은 대용량 코드나 텍스트 데이터를 가공할 때 유용하다. 또한 코딩용 폰트를 자유롭게 지정할 수 있어야 한다.</p>
 <p>셋째, 명령줄(CLI) 환경에서 작동하는 텍스트 편집기가 필요한지 검토해야 한다. 바이오인포매틱스 분석은 고성능 원격 서버나 클라우드 환경에서 수행되는 경우가 많다. 명령줄 편집기는 그래픽 편집기에 비해 초기 적응이 필요하지만, SSH 등을 통한 원격 접속 환경에서도 지연 없이 쾌적하게 동작한다. 원격 서버 작업을 자주 수행한다면 가벼운 명령줄 편집기 하나쯤은 기본 사용법을 익혀 두는 것이 좋다.</p>
 <p>넷째, 플러그인 생태계를 갖춘 편집기인지 확인한다. 확장 플러그인을 지원하는 편집기는 자동완성, 린팅, 디버깅 등 IDE에 준하는 기능을 추가하여 가볍고도 강력한 개발 환경을 구축할 수 있다.</p>
 <p>대표적인 텍스트 편집기를 살펴보면 다음과 같다.</p>
 <ul>
 <li><strong>nano</strong>: 가장 단순한 명령줄 편집기로, 대부분의 Linux와 macOS에 기본 설치되어 있다. 가볍고 직관적이며 구문 강조와 검색 기능을 지원한다.</li>
-<li><strong>Notepad++</strong>(), <strong>TextWrangler</strong>(), <strong>Gedit</strong>(): 각각 Windows, macOS, Linux 환경에서 널리 쓰이는 가벼운 그래픽 텍스트 편집기이다.</li>
-<li><strong>Vim</strong>(), <strong>Emacs</strong>(): 강력한 기능과 무한한 확장성을 자랑하는 대표적인 명령줄 기반 텍스트 편집기이다. 학습 곡선은 가파르지만 손에 익으면 압도적인 생산성을 제공하며, 파이썬 개발을 위한 방대한 플러그인을 지원한다.</li>
-<li><strong>Sublime Text</strong>(): 속도가 매우 빠르고 세련된 인터페이스를 갖춘 고급 그래픽 텍스트 편집기이다. 크로스 플랫폼(macOS, Windows, Linux)을 지원하며 풍부한 패키지 생태계를 제공한다.</li>
-<li><strong>Atom</strong>(): 웹 기술을 기반으로 개발된 확장성 높은 텍스트 편집기로, 다양한 코딩 편의 기능을 제공한다.</li>
+<li><strong>Notepad++</strong>, <strong>TextWrangler</strong>, <strong>Gedit</strong>: 각각 Windows, macOS, Linux 환경에서 널리 쓰이는 가벼운 그래픽 텍스트 편집기다.</li>
+<li><strong>Vim</strong>, <strong>Emacs</strong>: 강력한 기능과 무한한 확장성을 자랑하는 대표적인 명령줄 기반 텍스트 편집기다. 학습 곡선은 가파르지만 손에 익으면 압도적인 생산성을 발휘하며, 파이썬 개발을 위한 방대한 플러그인을 지원한다.</li>
+<li><strong>Sublime Text</strong>: 속도가 매우 빠르고 세련된 인터페이스를 갖춘 고급 그래픽 텍스트 편집기다. 크로스 플랫폼(macOS, Windows, Linux)을 지원하며 풍부한 패키지 생태계를 제공한다.</li>
+<li><strong>Atom</strong>: 웹 기술을 기반으로 개발된 확장성 높은 텍스트 편집기로, 다양한 코딩 편의 기능을 제공한다.</li>
 </ul>
 <p>새로운 편집기로 전환할 때 초기에는 손에 익지 않아 일시적으로 작업 속도가 느려질 수 있다. 그러나 장기적인 관점에서 강력한 도구를 온전히 익히는 것은 개발 생산성을 크게 높여준다.</p>
 <h3 id="통합-개발-환경"><a class="header" href="#통합-개발-환경">통합 개발 환경</a></h3>
@@ -257,36 +264,36 @@ lang: ko</p>
 <ul>
 <li>코드 전체 또는 선택 영역 실행</li>
 <li>대화형 파이썬 셸에서 표현식 즉시 평가</li>
-<li>자동화된 단위 테스트 실행 및 결과 시각화()</li>
-<li>코드 성능 프로파일링 및 병목 구간 분석()</li>
+<li>자동화된 단위 테스트 실행 및 결과 시각화</li>
+<li>코드 성능 프로파일링 및 병목 구간 분석</li>
 <li>그래픽 인터페이스를 통한 단계별 디버깅</li>
 <li>리팩토링(refactoring): 변수·함수 이름 일괄 변경, 함수 추출 등을 안전하게 수행</li>
 <li>코드 서식 자동 정리(PEP 8 스타일 준수 등)</li>
 <li>코드 탐색: 함수 정의부로 바로 이동하거나 참조 위치 추적</li>
 </ul>
-<p>IDE의 핵심 가치는 이러한 도구들이 하나로 통합되어 있어 개발 주기를 대폭 단축해 준다는 데 있다. 파이썬은 상용구(boilerplate) 코드가 적고() 동적 타입 언어이므로 Java 등 다른 정적 언어에 비해 IDE 의존도가 상대적으로 낮지만,() 프로젝트 규모가 커질수록 IDE가 제공하는 탐색과 리팩토링, 디버깅 기능은 필수적인 역할을 한다.</p>
+<p>IDE의 핵심 가치는 이러한 도구들이 하나로 통합되어 있어 개발 주기를 대폭 단축해 준다는 데 있다. 파이썬은 상용구(boilerplate) 코드가 적고 동적 타입 언어라서 Java 같은 정적 타입 언어에 비해 IDE 의존도가 상대적으로 낮지만, 프로젝트 규모가 커질수록 IDE가 제공하는 탐색, 리팩토링, 디버깅 기능이 빛을 발한다.</p>
 <p>프로젝트가 작고 스크립트 위주라면 텍스트 편집기로도 충분하지만, 대규모 프로젝트를 진행할 때는 IDE를 사용하는 것이 유리하다. 처음에는 복잡한 기능을 모두 쓰려 하지 말고 일반 텍스트 편집기처럼 가볍게 사용하다가 필요한 기능부터 점진적으로 익혀 나가면 된다.</p>
 <h4 id="idle"><a class="header" href="#idle">IDLE</a></h4>
 <p>IDLE은 파이썬 공식 배포판에 기본 포함되어 있는 가장 기초적인 IDE이다. 파이썬이 설치되어 있다면 별도 설치 없이 바로 실행할 수 있다.</p>
 <p>초심자 교육용으로 설계되었기 때문에 텍스트 편집 창과 대화형 셸 창이라는 최소한의 구성을 제공한다. 대화형 디버거는 내장되어 있으나 테스트, 프로파일링, 자동 리팩토링 같은 고급 기능은 지원하지 않는다. 인터페이스가 다소 구식이지만 설치 및 설정 과정이 전혀 필요 없다는 장점이 있다.</p>
 <h4 id="pycharm"><a class="header" href="#pycharm">PyCharm</a></h4>
-<p>스펙트럼의 반대편에는 JetBrains 사의 전문 파이썬 IDE인 PyCharm()이 있다. 지능형 코드 완성, 강력한 리팩토링, 통합 디버거, 가상 환경 연동, 데이터베이스 도구 등 개발에 필요한 거의 모든 기능을 제공한다. 무료인 Community 버전과 유료인 Professional 버전이 있으며, 공식 웹사이트의 튜토리얼()을 통해 학습할 수 있다.</p>
+<p>스펙트럼의 반대편에는 JetBrains의 전문 파이썬 IDE인 PyCharm이 있다. 지능형 코드 완성, 강력한 리팩토링, 통합 디버거, 가상 환경 연동, 데이터베이스 도구 등 개발에 필요한 거의 모든 기능을 제공한다. 무료 Community 버전과 유료 Professional 버전이 있으며, 공식 웹사이트의 튜토리얼로 익힐 수 있다.</p>
 <p>기능이 풍부한 만큼 시스템 리소스(CPU, 메모리)를 많이 사용하므로, 사양이 낮은 환경에서는 다소 무겁게 느껴질 수 있다.</p>
 <h4 id="spyder"><a class="header" href="#spyder">Spyder</a></h4>
 <p>Spyder는 과학 연구 및 데이터 분석을 위해 특화된 오픈소스 IDE이다. NumPy, SciPy, Matplotlib, IPython 등 주요 과학 계산 라이브러리와 긴밀하게 통합되어 있다.</p>
 <p>변수 탐색기(Variable Explorer)를 통해 배열이나 딕셔너리, 데이터프레임의 내부 구조를 표 형태로 직접 확인하고 수정할 수 있으며, 생성된 차트를 출력 창 내부에서 바로 확인할 수 있어 데이터 탐색에 매우 편리하다.</p>
 <h4 id="ipython과-jupyter"><a class="header" href="#ipython과-jupyter">IPython과 Jupyter</a></h4>
-<p>IPython()과 Jupyter는 텍스트 문서, 실행 가능한 파이썬 코드, 시각화 출력이 하나로 통합된 혁신적인 대화형 컴퓨팅 환경이다. 탐색적 데이터 분석과 재현 가능한 연구(reproducible research) 분야의 사실상 표준으로 자리 잡았다.</p>
+<p>IPython과 Jupyter는 텍스트 문서, 실행 가능한 파이썬 코드, 시각화 출력이 하나로 통합된 대화형 컴퓨팅 환경이다. 탐색적 데이터 분석과 재현 가능한 연구(reproducible research) 분야의 사실상 표준으로 자리 잡았다.</p>
 <p>원래 IPython은 표준 파이썬 대화형 셸에 자동완성, 명령 히스토리, 매직 명령어 등을 더한 고급 셸로 시작되었다. 이후 웹 브라우저 기반에서 코드 셀과 마크다운 텍스트, 차트 출력을 블록 형태로 결합하는 노트북 인터페이스가 개발되었고, 이 인터페이스가 다양한 프로그래밍 언어를 지원하도록 확장되면서 독립적인 Jupyter 프로젝트로 발전했다.</p>
 <p>Jupyter Notebook은 바이오인포매틱스 분야에서 ‘디지털 실험 노트(electronic lab notebook)’ 역할을 완벽히 수행한다. 데이터 전처리 코드, 분석 과정에 대한 설명, Pandas 데이터프레임, Matplotlib 차트를 하나의 파일(<code>.ipynb</code>)에 기록하고 공유할 수 있다. 완성된 노트북은 다른 연구자가 직접 코드를 수정하고 재실행해 볼 수 있는 대화형 튜토리얼이자 연구 보고서로 활용된다.</p>
 <h2 id="파이썬과-패키지-관리"><a class="header" href="#파이썬과-패키지-관리">파이썬과 패키지 관리</a></h2>
-<p>파이썬에서 외부 라이브러리를 설치할 때는 대부분 <code>pip</code> 명령어를 사용한다.() 그러나 여러 프로젝트를 진행하다 보면, 프로젝트 A는 특정 라이브러리의 1. 버전을 필요로 하고 프로젝트 B는 2. 버전을 요구하는 버전 충돌 문제가 발생한다.</p>
+<p>파이썬에서 외부 라이브러리를 설치할 때는 대부분 <code>pip</code> 명령어를 사용한다. 하지만 여러 프로젝트를 진행하다 보면, 프로젝트 A는 특정 라이브러리의 1.x 버전을 필요로 하고 프로젝트 B는 2.x 버전을 요구하는 식으로 버전 충돌이 생긴다.</p>
 <p>단일 시스템 환경에서는 같은 패키지의 서로 다른 버전을 동시에 설치할 수 없으므로, 프로젝트마다 독립된 파이썬 실행 환경을 제공하는 가상 환경(virtual environment) 도구가 필요하다.</p>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
 </blockquote>
 <h3 id="virtualenv"><a class="header" href="#virtualenv">virtualenv</a></h3>
-<p><code>virtualenv</code>()는 시스템 파이썬과 격리된 독립적인 파이썬 환경을 생성해 주는 도구이다. 가상 환경 내부에는 독립된 파이썬 인터프리터와 <code>pip</code> 실행 파일이 복사되어 있어, 해당 환경에 패키지를 설치해도 시스템 전체나 다른 프로젝트에 영향을 주지 않는다.</p>
+<p><code>virtualenv</code>는 시스템 파이썬과 격리된 독립적인 파이썬 환경을 만들어 주는 도구다. 가상 환경 안에 독립된 파이썬 인터프리터와 <code>pip</code> 실행 파일이 들어가므로, 여기에 패키지를 설치해도 시스템 전체나 다른 프로젝트에는 영향을 주지 않는다.</p>
 <p><code>virtualenv</code>를 설치하려면 다음 명령을 실행한다.</p>
 <pre><code class="language-bash">sudo pip install virtualenv
 </code></pre>
@@ -301,7 +308,7 @@ lang: ko</p>
 </code></pre>
 <p>기본 <code>virtualenv</code> 방식은 프로젝트 디렉터리마다 가상 환경 폴더가 생성되므로 관리가 번거로울 수 있으며, Dropbox나 Google Drive 같은 클라우드 동기화 폴더 내에 수많은 가상 환경 파일이 생성되어 동기화 부하를 유발하기도 한다.</p>
 <h3 id="virtualenvwrapper"><a class="header" href="#virtualenvwrapper">virtualenvwrapper</a></h3>
-<p><code>virtualenvwrapper</code>()는 모든 가상 환경을 한곳(<code>~/.virtualenvs</code>)에 모아서 관리하고, 편리한 명령어를 제공하는 확장 도구이다.()</p>
+<p><code>virtualenvwrapper</code>는 모든 가상 환경을 한곳(<code>~/.virtualenvs</code>)에 모아 관리하고 편리한 명령어를 제공하는 확장 도구다.</p>
 <p>설치는 다음과 같이 진행한다.</p>
 <pre><code class="language-bash">pip install virtualenvwrapper
 </code></pre>
@@ -330,20 +337,20 @@ source /usr/local/bin/virtualenvwrapper.sh
 python --version
 </code></pre>
 <h3 id="컨테이너"><a class="header" href="#컨테이너">컨테이너</a></h3>
-<p>가상 환경이 파이썬 인터프리터와 패키지를 격리하는 도구라면, 컨테이너(container)는 소프트웨어 프로그램과 그 실행에 필요한 런타임, 시스템 라이브러리, 설정 파일, 데이터 일체를 통째로 묶어서 격리하는 기술이다. 대표적인 컨테이너 플랫폼으로는 Docker()가 있다.</p>
+<p>가상 환경이 파이썬 인터프리터와 패키지를 격리하는 도구라면, 컨테이너(container)는 소프트웨어 프로그램과 실행에 필요한 런타임, 시스템 라이브러리, 설정 파일, 데이터를 통째로 묶어 격리하는 기술이다. 대표적인 컨테이너 플랫폼으로 Docker가 있다.</p>
 <p>컨테이너는 가상 환경과 마찬가지로 동일한 호스트 머신 위에서 격리된 환경을 제공하지만 다음과 같은 차이점이 있다.</p>
 <ol>
 <li><strong>언어 독립성</strong>: 파이썬 패키지뿐만 아니라 C/C++, Java, R 등 다양한 언어로 작성된 도구와 시스템 유틸리티를 모두 포함할 수 있다.</li>
 <li><strong>배포 및 재현성</strong>: 컨테이너 이미지 형태로 저장되어 어떤 호스트 컴퓨터에서든 완전히 동일한 환경으로 즉시 실행할 수 있다.</li>
 </ol>
-<p>바이오인포매틱스 파이프라인에서 다양한 외부 분석 도구와 복잡한 시스템 의존성을 완벽하게 통제하고 재현 가능한 연구 환경을 구축하는 데 컨테이너 기술은 표준으로 자리 잡았다. 자세한 사용법은 Docker 공식 문서()를 참고하기 바란다.</p>
+<p>바이오인포매틱스 파이프라인에서 다양한 외부 분석 도구와 복잡한 시스템 의존성을 완벽하게 통제하고 재현 가능한 연구 환경을 구축하는 데 컨테이너 기술은 표준으로 자리 잡았다. 자세한 사용법은 Docker 공식 문서를 참고하면 된다.</p>
 <h3 id="가상-머신"><a class="header" href="#가상-머신">가상 머신</a></h3>
 <p>가상 머신(Virtual Machine, VM)은 단일 물리적 컴퓨터 위에서 소프트웨어적으로 하드웨어를 에뮬레이트하여 완전히 독립된 게스트 운영체제(Guest OS)를 실행하는 기술이다.</p>
 <p>가상 머신은 완전한 운영체제를 포함하므로 서로 다른 OS(예: Windows에서 Linux 실행, 또는 특정 Linux 배포판 실행) 환경에서의 소프트웨어 테스트나 레거시 시스템 운영에 매우 유용하다. 다만 완전한 운영체제를 구동하기 때문에 가상 환경이나 컨테이너에 비해 시스템 자원 소모가 크고 이미지 크기가 무겁다.</p>
-<p>가상 머신을 손쉽게 구성하고 테스트해 보고 싶다면 VirtualBox()를 사용하는 것이 좋은 출발점이 된다.</p>
+<p>가상 머신을 손쉽게 구성하고 테스트해 보고 싶다면 VirtualBox로 시작해 보는 것이 좋다.</p>
 <h2 id="디버거-사용하기"><a class="header" href="#디버거-사용하기">디버거 사용하기</a></h2>
 <p>소프트웨어 개발 과정에서 버그를 찾고 해결하는 디버깅(debugging)은 매우 중요한 작업이다. 디버거(debugger)는 실행 중인 프로그램의 내부 상태를 들여다보고, 코드 실행을 단계별로 제어할 수 있게 돕는 도구이다.</p>
-<p>디버거의 필요성을 확인하기 위해 간단한 예제부터 살펴보자. 주어진 DNA 서열에서 상보 서열(complement)을 계산하는 프로그램을 작성한다고 가정하자.()</p>
+<p>디버거의 필요성을 확인하기 위해 간단한 예제부터 살펴보자. 주어진 DNA 서열의 상보 서열(complement)을 구하는 프로그램을 작성한다고 가정해 보자.</p>
 <p>간단한 접근법으로 <code>replace()</code> 메서드를 이용해 <code>A -&gt; T</code>, <code>C -&gt; G</code>, <code>G -&gt; C</code>, <code>T -&gt; A</code>로 순차 치환하는 코드를 작성해 본다.</p>
 <pre><code class="language-python">## complement.py
 dna = "ATGCGTGATGC"
@@ -732,7 +739,7 @@ for line in open("seqs.txt"):
     protein = protein + aa
 TypeError: cannot concatenate 'str' and 'NoneType' objects
 </code></pre>
-<p>수천 개의 서열 중 어느 서열의 어느 코돈에서 문제가 발생했는지 파악하려면 사후 분석 디버거인 <code>pdb.post_mortem()</code>()을 <code>try/except</code> 블록과 결합해 사용한다.</p>
+<p>수천 개의 서열 중 어느 서열의 어느 코돈에서 문제가 발생했는지 파악하려면 사후 분석 디버거인 <code>pdb.post_mortem()</code>을 <code>try/except</code> 블록과 함께 사용하면 된다.</p>
 <pre><code class="language-python">## dna_translation_from_file_postmortem.py
 import pdb
 
@@ -834,8 +841,8 @@ def at_content(dna):
     at_content = (a + t) / float(len(dna))
     return at_content
 </code></pre>
-<p>pdb 활용 및 고급 기능</p>
-<p>지금까지 다룬 명령어(<code>l</code>, <code>p</code>, <code>n</code>, <code>c</code>, <code>b</code>, <code>s</code>)만으로도 대부분의 디버깅 작업을 수월하게 해결할 수 있다. 더 자세한 기능은 파이썬 공식 <code>pdb</code> 문서()를 참고할 수 있다.</p>
+<h3 id="pdb-활용과-고급-기능"><a class="header" href="#pdb-활용과-고급-기능">pdb 활용과 고급 기능</a></h3>
+<p>지금까지 다룬 명령어(<code>l</code>, <code>p</code>, <code>n</code>, <code>c</code>, <code>b</code>, <code>s</code>)만으로도 대부분의 디버깅 작업을 수월하게 처리할 수 있다. 더 자세한 기능은 파이썬 공식 <code>pdb</code> 문서에서 확인할 수 있다.</p>
 <p><code>pdb</code>는 호출 스택(call stack)의 상위 프레임으로 이동하는 <code>u</code>(up) 및 하위로 이동하는 <code>d</code>(down) 명령, 특정 조건에서만 동작하는 조건부 중단점(conditional breakpoint) 등 다양한 고급 제어 기능을 지원한다.</p>
 <h3 id="다양한-디버거-도구"><a class="header" href="#다양한-디버거-도구">다양한 디버거 도구</a></h3>
 <p><code>pdb</code> 외에도 작업 환경에 맞춰 사용할 수 있는 다양한 디버깅 도구가 존재한다.</p>
@@ -843,14 +850,14 @@ def at_content(dna):
 <p>PyCharm, VS Code, Spyder, IDLE 등 대부분의 현대적인 IDE는 그래픽 기반 디버거를 기본 제공한다. 코드 옆의 줄 번호를 클릭하여 중단점을 직관적으로 설정하고, 변수 상태를 GUI 패널에서 한눈에 확인하며 디버깅할 수 있어 매우 편리하다.</p>
 <p>향상된 명령줄 디버거</p>
 <ul>
-<li><strong>ipdb</strong>(): IPython의 강력한 탭 자동완성, 문법 강조, 가독성 높은 트레이스백 출력을 <code>pdb</code> 인터페이스에 결합한 도구이다.</li>
-<li><strong>pdb++</strong>(): <code>pdb</code>의 드롭인(drop-in) 대체재로 문법 강조 및 추가 명령어를 제공한다.</li>
-<li><strong>PuDB</strong>(): 콘솔 환경에서 전체 화면 TUI(Text User Interface)를 제공하여 변수 목록과 소스 코드를 그래픽 디버거처럼 한눈에 보며 조작할 수 있는 훌륭한 명령줄 도구이다.</li>
+<li><strong>ipdb</strong>: IPython의 강력한 탭 자동완성, 문법 강조, 가독성 높은 트레이스백 출력을 <code>pdb</code> 인터페이스에 결합한 도구다.</li>
+<li><strong>pdb++</strong>: <code>pdb</code>를 그대로 대체(drop-in)할 수 있는 도구로 문법 강조와 추가 명령어를 제공한다.</li>
+<li><strong>PuDB</strong>: 콘솔 환경에서 전체 화면 TUI(Text User Interface)를 제공하여 변수 목록과 소스 코드를 그래픽 디버거처럼 한눈에 보며 조작할 수 있다.</li>
 </ul>
 <p>독립형 GUI 디버거</p>
 <ul>
-<li><strong>Winpdb</strong>(): GUI 기반의 독립형 크로스 플랫폼 파이썬 디버거로 원격 디버깅을 지원한다.</li>
-<li><strong>bugjar</strong>(): <code>pip</code>로 간편하게 설치할 수 있는 가벼운 독립형 그래픽 디버거이다.</li>
+<li><strong>Winpdb</strong>: GUI 기반의 독립형 크로스 플랫폼 파이썬 디버거로 원격 디버깅을 지원한다.</li>
+<li><strong>bugjar</strong>: <code>pip</code>로 간편하게 설치할 수 있는 가벼운 독립형 그래픽 디버거다.</li>
 </ul>
 <h2 id="요약"><a class="header" href="#요약">요약</a></h2>
 <p>프로그래밍 도구와 환경의 선택은 개인의 작업 스타일과 프로젝트 특성에 따라 달라진다. 가벼운 텍스트 편집기 하나만으로도 훌륭한 결과물을 낼 수 있지만, 적절한 전문 도구를 갖추면 개발 과정에서의 피로를 크게 줄이고 생산성을 높일 수 있다.</p>
@@ -859,7 +866,7 @@ def at_content(dna):
 <li><strong>환경 격리 및 의존성 관리</strong>: 프로젝트 간 패키지 버전 충돌을 방지하기 위해 <code>virtualenv</code> 또는 <code>virtualenvwrapper</code> 같은 가상 환경을 적극 활용하며, 복잡한 시스템 의존성과 재현성이 요구될 때는 Docker 컨테이너를 도입한다.</li>
 <li><strong>디버깅 도구</strong>: <code>print()</code> 문에만 의존하지 말고 <code>pdb</code>나 IDE 내장 디버거를 활용하여 중단점 설정, 단계별 실행(<code>n</code>, <code>s</code>), 변수 상태 검사(<code>p</code>), 사후 분석(<code>post_mortem</code>) 기법을 익혀 두면 복잡한 버그도 빠르고 정확하게 해결할 수 있다.</li>
 </ul>
-<p>마지막으로 협업과 코드 이력 관리를 위해 Git() 같은 버전 관리 시스템(Version Control System, VCS)의 사용법()을 함께 익혀 두는 것을 강력히 권장한다.</p>
+<p>마지막으로 협업과 코드 이력 관리를 위해 Git 같은 버전 관리 시스템(Version Control System, VCS) 사용법도 함께 익혀 두기를 적극 권장한다.</p>
 <h2 id="3장-코드-구성과-공유"><a class="header" href="#3장-코드-구성과-공유">3장 코드 구성과 공유</a></h2>
 <h2 id="소개-1"><a class="header" href="#소개-1">소개</a></h2>
 <p>프로그래밍 문제를 해결하다 보면 우리의 코드는 대개 여러 단계를 거치며 발전한다. 대부분의 프로젝트는 파이썬 셸이나 IPython 노트북(이전 장에서 다룬 주피터 노트북 환경) 같은 대화형 환경에서 탐색적으로 프로그래밍하며 시작한다. 동작하는 코드를 찾아내면 이를 명령줄에서 실행할 수 있는 독립된 파이썬 스크립트로 만들어 보존한다. 프로그램이 커지고 복잡해지면 코드에 체계적인 구조를 부여해야 하는 순간이 온다. 코드 일부를 함수로 추출하거나 새로운 클래스를 정의하는 식이다().</p>
@@ -891,7 +898,7 @@ Python 2.7.6 (default, Jun 22 2015, 17:58:13)...
 &gt;&gt;&gt; random.__file__
 '/usr/lib/python2.7/random.pyc'
 </code></pre>
-<p>이 속성은 모듈이 로드된 파일 경로를 알려준다. 대부분 <code>.py</code> 파일이 아니라 바이트코드로 컴파일된 <code>.pyc</code> 파일 경로가 출력될 텐데, 같은 경로에서 확장자 끝의 <code>c</code>를 뺀 파일(<code>/usr/lib/python.7/random.py</code>)을 열면 <code>random</code> 모듈의 실제 파이썬 소스 코드를 확인할 수 있다(구체적인 경로는 운영체제와 파이썬 설치 환경에 따라 다르다).</p>
+<p>이 속성은 모듈이 로드된 파일 경로를 알려준다. 대부분 <code>.py</code> 파일이 아니라 바이트코드로 컴파일된 <code>.pyc</code> 파일 경로가 출력될 텐데, 같은 경로에서 확장자 끝의 <code>c</code>를 뺀 파일(<code>/usr/lib/python2.7/random.py</code>)을 열면 <code>random</code> 모듈의 실제 파이썬 소스 코드를 확인할 수 있다(구체적인 경로는 운영체제와 파이썬 설치 환경에 따라 다르다).</p>
 <p>그렇다면 파이썬은 <code>import</code> 문을 만났을 때 모듈을 어디서 찾아야 하는지 어떻게 알 수 있을까? 파이썬은 모듈을 검색할 디렉터리 목록을 내부적으로 관리한다. 이 목록은 <code>sys</code> 모듈의 <code>path</code> 변수에 리스트 형태로 저장되어 있어 쉽게 확인할 수 있다.</p>
 <pre><code class="language-python">import sys
 print sys.path
@@ -908,7 +915,7 @@ print sys.path
 <h3 id="서드파티-모듈"><a class="header" href="#서드파티-모듈">서드파티 모듈</a></h3>
 <p>앞서 언급했듯이 서드파티 모듈은 거대한 오픈소스 프로젝트부터 개인이 개발한 도구까지 매우 다양하다. 모든 서드파티 모듈의 공통점은 사용하기 전에 시스템이나 환경에 먼저 설치해야 한다는 점이다.</p>
 <p>외부 코드 라이브러리를 안전하고 깔끔하게 설치하는 방법은 모든 프로그래밍 커뮤니티가 지속적으로 고민해 온 과제이며, 파이썬 생태계 역시 오랜 시행착오를 거쳤다. 앞서 살펴본 파이썬 검색 경로를 고려하면, 모듈 소스 코드를 내려받아 <code>sys.path</code>에 포함된 디렉터리에 직접 복사해 넣기만 해도 동작할 것처럼 보인다. 단순한 스크립트에서는 통할 수 있지만, 실제 프로젝트에서는 이러한 방식으로는 관리가 불가능해진다. 서드파티 모듈의 새 버전이 출시되었을 때 이전 버전을 깔끔하게 제거하지 못하면 여러 버전이 뒤엉켜 충돌을 일으키기 쉽다. 또한 하나의 모듈이 다른 모듈에 의존하는 복잡한 의존성 관계가 얽혀 있다면 올바른 순서대로 수동 설치하기가 매우 까다롭다.</p>
-<p>파이썬 커뮤니티에서는 서드파티 모듈과 패키지 설치 관리를 위해 표준 도구로 <code>pip</code>를 사용한다. <code>pip</code> 도구는 Python 2.. 및 Python 3. 버전부터 표준 파이썬 설치본에 기본 포함되어 있으므로, 최신 파이썬 환경을 사용 중이라면 이미 설치되어 있을 것이다().</p>
+<p>파이썬 커뮤니티에서는 서드파티 모듈과 패키지 설치·관리를 위한 표준 도구로 <code>pip</code>를 사용한다. <code>pip</code> 도구는 Python 2.7.9 및 Python 3.4 버전부터 표준 파이썬 설치본에 기본 포함되어 있으므로, 최신 파이썬 환경을 쓰고 있다면 이미 설치되어 있을 것이다.</p>
 <p><code>pip</code>를 사용하면 서드파티 패키지를 손쉽게 설치할 수 있다(엄밀히 말해 <code>pip</code>로 설치하는 단위는 모듈이 아니라 패키지다). 날짜와 시간을 다루는 계산이 필요한 상황을 예로 들어보자. 파이썬 표준 라이브러리에도 <code>datetime</code>()이라는 내장 모듈이 있어 기본적인 연산에는 충분하지만, 복잡하고 유연한 시간 계산에는 더 강력한 서드파티 도구가 필요하다.</p>
 <p>필요한 모듈을 탐색할 때 유용한 출발점 중 하나는 파이썬 공식 위키의 유용한 모듈 목록 페이지(<a href="https://wiki.python.org/moin/UsefulModules">https://wiki.python.org/moin/UsefulModules</a>)다.</p>
 <p>이 목록을 탐색하다 보면 날짜 연산을 강력하게 지원하는 <code>dateutil</code> 모듈을 발견하게 된다. <code>dateutil</code> 모듈은 파이썬 공식 패키지 저장소인 PyPI(Python Package Index)()에 등록되어 있다.</p>
@@ -934,16 +941,16 @@ Python 2.7.6 (default, Jun 22 2015, 17:58:13)...
 <p>파일에서 DNA 서열을 읽어와 AT 함량(AT content)을 계산하고 출력하는 간단한 스크립트부터 시작해 보자().</p>
 <pre><code class="language-python">from __future__ import division
 
-입력 파일을 열고 내용을 읽은 뒤 개행 문자를 제거한다
+# 입력 파일을 열고 내용을 읽은 뒤 개행 문자를 제거한다
 dna = open('dna.txt').read().rstrip("\n")
 
-AT 함량을 계산한다
+# AT 함량을 계산한다
 length = len(dna)
 a_count = dna.count('A')
 t_count = dna.count('T')
 at_content = (a_count + t_count) / length
 
-결과를 출력한다
+# 결과를 출력한다
 print("AT content is " + str(at_content))
 </code></pre>
 <p>위 코드에서 독립된 함수로 분리하기에 가장 적절한 부분은 AT 함량을 계산하는 로직이다. 인수로 DNA 서열 문자열을 받아 계산된 AT 함량을 반환하는 함수 <code>calculate_at()</code>으로 리팩토링해 보자.</p>
@@ -957,10 +964,10 @@ def calculate_at(dna):
     at_content = (a_count + t_count) / length
     return at_content
 
-입력 파일을 열고 내용을 읽은 뒤 개행 문자를 제거한다
+# 입력 파일을 열고 내용을 읽은 뒤 개행 문자를 제거한다
 dna = open('dna.txt').read().rstrip("\n")
 
-결과를 출력한다
+# 결과를 출력한다
 print("AT content is " + str(calculate_at(dna)))
 </code></pre>
 <p>이렇게 정의한 <code>calculate_at()</code> 함수는 다른 프로그램에서도 유용하게 활용될 수 있다. 단순히 다른 스크립트에 함수 코드를 복사해서 붙여넣는 방법도 있겠지만, 이는 좋은 프로그래밍 습관이 아니다. 동일한 코드의 사본이 여러 파일에 흩어져 있으면 코드를 수정하거나 버그를 고칠 때마다 모든 파일을 일일이 찾아서 수정해야 하므로 유지보수가 매우 어려워진다.</p>
@@ -980,10 +987,10 @@ def calculate_at(dna):
 <pre><code class="language-python">## print_at.py
 import at_calculator
 
-입력 파일을 열고 내용을 읽은 뒤 개행 문자를 제거한다
+# 입력 파일을 열고 내용을 읽은 뒤 개행 문자를 제거한다
 dna = open('dna.txt').read().rstrip("\n")
 
-모듈의 함수를 호출하여 결과를 출력한다
+# 모듈의 함수를 호출하여 결과를 출력한다
 print("AT content is " + str(at_calculator.calculate_at(dna)))
 </code></pre>
 <p><code>import</code> 문에서 모듈을 지정할 때는 파일 확장자인 <code>.py</code>를 제외한 모듈 이름만 사용한다는 점에 주의하자.</p>
@@ -995,7 +1002,7 @@ import at_calculator
 dna = raw_input("Enter a DNA sequence:\n")
 output_filename = raw_input("Enter a filename:\n")
 
-계산된 AT 함량을 출력 파일에 기록한다
+# 계산된 AT 함량을 출력 파일에 기록한다
 with open(output_filename, "w") as out:
     out.write(str(at_calculator.calculate_at(dna)))
 </code></pre>
@@ -1036,7 +1043,7 @@ A collection of functions for calculating properties of DNA sequences. Note: all
 
 from __future__ import division
 
-AT 함량을 계산한다
+# AT 함량을 계산한다
 def calculate_at(dna):
     ...
 </code></pre>
@@ -1125,7 +1132,7 @@ def translate_dna(dna):
     last_codon_start = len(dna) - 2
     protein = ""
 
-DNA 코돈을 순회하며 아미노산 서열을 조립한다
+    # DNA 코돈을 순회하며 아미노산 서열을 조립한다
     for start in range(0, last_codon_start, 3):
         codon = dna[start:start+3]
         amino_acid = gencode.get(codon.upper(), 'X')
@@ -1254,7 +1261,7 @@ setup(
 </code></pre>
 <p>자신의 컴퓨터 환경에서 직접 설치 명령을 시험해 보자().</p>
 <h3 id="고려할-만한-고급-기능들"><a class="header" href="#고려할-만한-고급-기능들">고려할 만한 고급 기능들</a></h3>
-<p>위에서 다룬 배포 절차는 대부분의 일반적인 모듈 및 패키지 배포 요구사항을 완벽하게 만족시킨다. 그러나 프로젝트 규모가 커지면 다음과 같은 고급 패키징 기능이 필요할 수 있다.</p>
+<p>이 장에서 다룬 배포 절차는 일반적인 모듈·패키지 배포 요구사항 대부분을 깔끔하게 충족한다. 그러나 프로젝트 규모가 커지면 다음과 같은 고급 패키징 기능이 필요할 수 있다.</p>
 <ul>
 <li>PyPI 외부에 존재하는 비표준 의존성을 가진 패키지 배포</li>
 <li>패키지 내부에 테스트 스위트(test suite) 포함 및 자동 실행</li>
@@ -1264,7 +1271,7 @@ setup(
 <li>배포 아카이브 빌드 시 특정 파일이나 디렉터리를 선별적으로 포함/제외하도록 설정</li>
 <li>Windows용 독립 인스톨러나 Linux용 패키지(rpm, deb 등) 생성</li>
 </ul>
-<p>이러한 고급 요구사항에 대한 자세한 정보와 구현 방법은 파이썬 배포 공식 문서()를 참고하면 된다.</p>
+<p>이러한 고급 요구사항의 자세한 정보와 구현 방법은 파이썬 배포 공식 문서에서 확인할 수 있다.</p>
 <h2 id="요약-1"><a class="header" href="#요약-1">요약</a></h2>
 <p>이 장에서는 코드를 효율적으로 재사용하고 공유하기 위한 두 가지 핵심 개념을 살펴보았다. 코드를 모듈과 패키지로 구조화하는 방법과, 이를 PyPI를 통해 배포하여 누구나 쉽게 설치할 수 있도록 만드는 방법이다.</p>
 <p>어떤 배포 방식을 선택해야 할지 고민된다면 다음 시나리오를 참고하여 프로젝트 상황에 맞는 최선의 방식을 선택할 수 있다.</p>
@@ -1816,7 +1823,7 @@ AssertionError: 'B' not found in ['A', 'T', 'G', 'C']
 </code></pre>
 <h2 id="테스트와-수치-연산"><a class="header" href="#테스트와-수치-연산">테스트와 수치 연산</a></h2>
 <p>수치 계산을 다루는 함수를 테스트할 때는 부동소수점(floating point) 연산의 정밀도 한계로 인한 오차를 고려해야 한다.()</p>
-<p>예를 들어 파이썬 인터프리터에서 <code>0. + 0.2</code>를 계산해 보면 다음과 같은 결과가 나온다:</p>
+<p>예를 들어 파이썬 인터프리터에서 <code>0.1 + 0.2</code>를 계산해 보면 다음과 같은 결과가 나온다:</p>
 <pre><code class="language-python">&gt;&gt;&gt; 0.1 + 0.2
 0.30000000000000004
 </code></pre>
@@ -2010,9 +2017,6 @@ def test_quick_function():
 <li><strong>nose 프레임워크</strong>: 테스트 자동 탐색, 직관적인 실패 diff 보고, <code>@with_setup</code> 기반의 픽스처 관리 등 실용적인 기능을 제공한다.</li>
 </ul>
 <p>프로그램 곳곳에 간단한 <code>assert</code> 문을 작성하는 것부터 시작하여, 점진적으로 테스트 스위트를 구축해 나가면 코드의 안정성과 개발 생산성을 크게 높일 수 있다.</p>
-<hr>
-<h2 id="title-생물학자를-위한-효과적인-파이썬-1"><a class="header" href="#title-생물학자를-위한-효과적인-파이썬-1">title: “생물학자를 위한 효과적인 파이썬”</a></h2>
-<p>subtitle: “Effective Python for Biologists”</p>
 <h2 id="5장-성능-최적화와-프로파일링"><a class="header" href="#5장-성능-최적화와-프로파일링">5장 성능 최적화와 프로파일링</a></h2>
 <h2 id="소개-3"><a class="header" href="#소개-3">소개</a></h2>
 <p><em>Python for Biologists</em>나 <em>Advanced Python for Biologists</em>를 읽은 독자라면 눈치챘겠지만, 코드를 빠르게 실행하는 방법이라는 주제는 거의 등장하지 않았다. 이는 의도된 것이다. 프로그래밍 언어를 배우는 초기 단계에서는 빠른 코드보다 명확하고 읽기 쉬운 코드를 작성하는 것이 훨씬 중요하기 때문이다. 그러나 실전 프로그램을 작성하는 시점에서는 성능이 중요한 문제로 떠오른다. 생물학 데이터셋은 방대하며 앞으로 그 규모가 더 커질 것임은 자명하다.</p>
@@ -2081,9 +2085,9 @@ print(end - start)
 </code></pre>
 <p><code>timeit</code> 모듈은 내부적으로 여러 가지 유용한 작업을 자동으로 처리한다.</p>
 <ol>
-<li>측정 대상 코드가 매우 짧으면 측정 오버헤드와 노이즈가 측정값을 왜곡할 수 있으므로, 자동으로 반복 횟수를 천만(10,,000) 회로 늘려 실행한다.</li>
+<li>측정 대상 코드가 매우 짧으면 측정 오버헤드와 노이즈가 측정값을 왜곡할 수 있으므로, 자동으로 반복 횟수를 천만(10,000,000) 회로 늘려 실행한다.</li>
 <li>백그라운드 프로세스의 간섭을 고려하여 전체 테스트를 3회 반복한 뒤, 평균이 아닌 **최단 실행 시간(best of 3)**을 보고한다. 다른 프로세스의 영향은 실행 시간을 늘리기만 하므로 최단 시간이 가장 정확한 값이기 때문이다.</li>
-<li>결과를 마이크로초($\mu	ext{s}$) 등 사람이 읽기 쉬운 단위와 적절한 자릿수로 자동 변환하여 표시한다.</li>
+<li>결과를 마이크로초($\mu\text{s}$) 등 사람이 읽기 쉬운 단위와 적절한 자릿수로 자동 변환하여 표시한다.</li>
 </ol>
 <p>이번에는 100만 개 숫자 리스트에서 특정 숫자가 있는지 확인하는 조금 더 무거운 작업을 측정해 보자.()</p>
 <pre><code class="language-bash">$ python -m timeit "12345 in range(1000000)"
@@ -2091,7 +2095,7 @@ print(end - start)
 <p>출력 결과:</p>
 <pre><code class="language-text">10 loops, best of 3: 32.6 msec per loop
 </code></pre>
-<p>루프 1회의 소요 시간이 길어지자 <code>timeit</code>은 시행당 반복 횟수를 10회로 줄이고 밀리초($	ext{ms}$) 단위로 보고한다.</p>
+<p>루프 1회의 소요 시간이 길어지자 <code>timeit</code>은 시행당 반복 횟수를 10회로 줄이고 밀리초($\text{ms}$) 단위로 보고한다.</p>
 <p>이 코드에서는 두 가지 작업이 일어난다. 먼저 <code>range(1000000)</code>으로 100만 개 숫자의 리스트를 생성하고, 그다음 <code>12345 in ...</code>으로 포함 여부를 검사한다. 32밀리초라는 시간의 대부분이 검색이 아닌 리스트 생성에 소모된 것은 아닌지 확인하기 위해, 리스트만 생성하는 코드를 측정해 보자.</p>
 <pre><code class="language-bash">$ python -m timeit "range(1000000)"
 </code></pre>
@@ -2336,7 +2340,7 @@ def number_in_set():
 <pre><code class="language-python">def number_in_list():
     return -1 in l
 </code></pre>
-<p>리스트 전체를 끝까지 순회해야 하므로 소요 시간은 약 20밀리초(20, $\mu\text{s}$, 초기 실험보다 100배 느림)로 늘어난다. 반면 집합을 사용할 때는 어떤 숫자를 검색하든 약 0.28마이크로초로 동일한 성능을 유지한다.</p>
+<p>리스트 전체를 끝까지 순회해야 하므로 소요 시간은 약 20밀리초(20,000 $\mu\text{s}$, 초기 실험보다 100배 느림)로 늘어난다. 반면 집합을 사용할 때는 어떤 숫자를 검색하든 약 0.28마이크로초로 동일한 성능을 유지한다.</p>
 <p>데이터 크기($N$)를 변화시키며 시간과 메모리 변화를 관찰해 보자.</p>
 <pre><code class="language-python">## big_list_variable.py
 import os
@@ -2587,7 +2591,7 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 <ul>
 <li><strong>Line #</strong>: 파이썬 소스 코드의 줄 번호</li>
 <li><strong>Hits</strong>: 해당 줄이 실행된 총 횟수</li>
-<li><strong>Time</strong>: 해당 줄의 총 실행 시간 (단위: $10^\text{ s} = 1,\mu\text{s}$)</li>
+<li><strong>Time</strong>: 해당 줄의 총 실행 시간 (단위: $10^{-6}\text{ s} = 1,\mu\text{s}$)</li>
 <li><strong>Per Hit</strong>: 1회 실행당 평균 소요 시간</li>
 <li><strong>% Time</strong>: 함수 전체 실행 시간 중 해당 줄이 차지하는 비율(%)</li>
 <li><strong>Line Contents</strong>: 소스 코드 내용</li>
@@ -2867,7 +2871,7 @@ for id in my_ids:
 </code></pre>
 <p>10kb 서열과 $k=4$ 조건에서 첫 번째 함수는 약 450밀리초가 걸리지만, 두 번째 함수는 <strong>14밀리초</strong>로 30배 이상 빨라진다.</p>
 <p>동일한 서열 집합에서 A 염기 개수별(1~10개)로 서열을 분류할 때도 매번 <code>dna.count('A')</code>를 다시 계산하지 않고 딕셔너리에 미리 집계해 두면 중복 연산을 피할 수 있다.</p>
-<pre><code class="language-python">사전 계산(캐싱)을 통한 중복 연산 방지
+<pre><code class="language-python"># 사전 계산(캐싱)을 통한 중복 연산 방지
 seq_count = {}
 for dna in sequences:
     seq_count[dna] = dna.count('A')
@@ -2930,7 +2934,7 @@ seq = record[0]
 <h3 id="복잡한-조건의-순서에-주의하기"><a class="header" href="#복잡한-조건의-순서에-주의하기">복잡한 조건의 순서에 주의하기</a></h3>
 <p>파이썬은 <code>X and Y</code> 복합 조건을 평가할 때 <code>X</code>가 거짓이면 <code>Y</code>를 평가하지 않고 건너뛴다. 마찬가지로 <code>X or Y</code>에서는 <code>X</code>가 참이면 <code>Y</code>를 평가하지 않는다. 이를 **단락 평가(short-circuit evaluation)**라고 부른다.</p>
 <p>이 특성을 활용하여 계산 비용이 가벼운 조건이나 결과 결정 확률이 높은 조건을 앞쪽에 배치하면 큰 성능 향상을 얻을 수 있다.</p>
-<pre><code class="language-python">1. 계산 비용 차이: 빠른 문자열 검사를 무거운 AT 계산보다 앞에 배치
+<pre><code class="language-python"># 1. 계산 비용 차이: 빠른 문자열 검사를 무거운 AT 계산보다 앞에 배치
 for dna in dnas:
 # dna.startswith('A')가 거짓이면 뒷부분(count 계산)은 아예 실행되지 않음
     if dna.startswith('A') and (dna.count('A') + dna.count('T')) / len(dna) &gt; 0.5:
@@ -2942,7 +2946,7 @@ for dna in dnas:
 <li><code>or</code> 연산: <strong>참(True)일 확률이 높은 조건</strong>을 앞에 배치 (조기 완료 극대화)</li>
 </ul>
 <p>예를 들어 1kb 서열에서 <code>count('A') &gt; 210</code>(대부분 참)과 <code>count('C') &lt; 210</code>(대부분 거짓)을 검사할 때, 거짓일 확률이 높은 C 카운트 조건을 앞에 두는 것만으로도 전체 실행 시간을 절반으로 줄일 수 있다.</p>
-<pre><code class="language-python">거짓일 확률이 높은 조건을 앞에 두어 단락 평가 유도
+<pre><code class="language-python"># 거짓일 확률이 높은 조건을 앞에 두어 단락 평가 유도
 for dna in dnas:
     if dna.count('C') &lt; 210 and dna.count('A') &gt; 210:
         chosen.append(dna)
@@ -3141,9 +3145,9 @@ for start in tqdm(range(len(dna) - kmer_length + 1)):
 <p>이 표시줄이 사용자에게 알려주는 내용은 다음과 같다.</p>
 <ul>
 <li>프로그램이 45% 완료되었다.</li>
-<li>15,,751개 중 6,,751개의 k-mer를 처리했다.</li>
+<li>15,287,751개 중 6,287,751개의 k-mer를 처리했다.</li>
 <li>3초가 흘렀고 앞으로 약 5초가 남았다.</li>
-<li>초당 2,,251개의 k-mer를 처리 중이다.</li>
+<li>초당 2,880,251개의 k-mer를 처리 중이다.</li>
 </ul>
 <p>코드 몇 줄로 이만큼의 정보를 얻는 셈이다!</p>
 <p>더 큰 입력(혹은 사양이 낮은 컴퓨터)으로 실행하면 진행률 표시줄이 다소 낙관적이라는 사실을 알게 된다. 표시줄이 100%에 도달한 뒤 결과가 출력될 때까지 또 한 번 멈춤이 발생하기 때문이다. <code>Counter</code> 객체를 만드는 다음 단계에 시간이 제법 들지만, 이 부분이 진행률 표시줄 루프 바깥에 있기 때문이다.</p>
@@ -3176,7 +3180,7 @@ threshold = float(sys.argv[3])
 print("counting kmers, this may take a while...")
 ## ...
 </code></pre>
-<p>여기서 두 가지를 유념해야 한다. 첫째, <code>sys.argv</code>의 첫 번째 원소(<code>sys.argv</code>)는 파이썬 스크립트 파일 이름(여기서는 <code>find_kmers_argv.py</code>)이다. 사용자가 넘겨준 명령줄 인수는 두 번째 원소(<code>sys.argv</code>)부터 시작한다. 둘째, 대화형 입력과 마찬가지로 명령줄 옵션도 항상 문자열로 전달된다. k-mer 길이는 정수로, threshold는 실수로 명시적 형변환을 거쳐야 한다.</p>
+<p>여기서 두 가지를 유념해야 한다. 첫째, <code>sys.argv</code>의 첫 번째 원소(<code>sys.argv[0]</code>)는 파이썬 스크립트 파일 이름(여기서는 <code>find_kmers_argv.py</code>)이다. 사용자가 넘겨준 명령줄 인수는 두 번째 원소(<code>sys.argv[1]</code>)부터 시작한다. 둘째, 대화형 입력과 마찬가지로 명령줄 옵션도 항상 문자열로 전달된다. k-mer 길이는 정수로, threshold는 실수로 명시적 형변환을 거쳐야 한다.</p>
 <p>명령줄 방식은 대화형 방식보다 분명한 장점이 있다. 명령줄에 익숙하다면 이 프로그램을 셸 스크립트나 별칭(alias)에서 어떻게 조합해 쓸 수 있을지 쉽게 그려질 것이다. 명령줄은 프로그램을 실행하는 데 쓴 매개변수의 기록 역할도 한다. 실행 명령을 문서 파일에 복사해 두면 어떤 k-mer 길이와 threshold를 썼는지 나중에 정확히 확인할 수 있다. 분석 재현도 해당 명령줄을 터미널에 다시 붙여넣는 것만으로 가능하다.</p>
 <p>명령줄에 익숙하지 않더라도 이 버전이 대화형 버전보다 훨씬 유연하다는 점은 기억해 두자.</p>
 <p>다만 위의 간단한 명령줄 인터페이스에도 단점이 있다. 가장 큰 문제는 인수를 어떻게 넘겨야 하는지 사용자에게 아무런 힌트도 주지 않는다는 점이다. 대화형 버전은 프로그램을 실행하기만 해도 친절한 프롬프트가 나타났지만, 이 버전을 인수 없이 실행하면 불친절한 에러 메시지만 출력된다.</p>
@@ -3939,7 +3943,7 @@ for kmer, count in kmer_counts.items():
 </code></pre>
 <p>이제 코드와 실행 설정이 깔끔하게 분리되었다. 사용자는 <code>kmer_config.py</code> 파일만 열어서 값을 변경하면 된다. 설정 파일 안에 주석으로 설명을 추가해 두면 비프로그래머도 쉽게 이해할 수 있다.</p>
 <pre><code class="language-python">## kmer_config_advanced.py
-입력 DNA 서열 파일 경로
+# 입력 DNA 서열 파일 경로
 input_filename = "dna.txt"
 
 ## 분석할 k-mer 길이 목록 (쉼표로 구분된 정수 리스트)
@@ -3986,7 +3990,7 @@ for kmer_length in cfg.kmer_lengths:
 <p>표준 <code>ConfigParser</code>() 모듈을 쓰면 INI 스타일의 계층적 설정 파일을 다룰 수 있다.</p>
 <pre><code class="language-ini">## kmers.config
 [input]
-DNA 서열이 포함된 입력 파일 경로
+# DNA 서열이 포함된 입력 파일 경로
 input_filename = dna.txt
 
 [analysis]
@@ -4063,12 +4067,12 @@ def kmers_form():
 <pre><code class="language-python">## find_kmers_bottle.py (이어서)
 @post('/output')
 def count_kmers():
-# 폼 매개변수 추출 및 형변환
+    # 폼 매개변수 추출 및 형변환
     dna = request.forms.get('dna')
     kmer_length = int(request.forms.get('kmer_length'))
     threshold = float(request.forms.get('threshold'))
 
-# 결과 HTML 구성
+    # 결과 HTML 구성
     result = ""  # ❶
     all_kmers = []
 
@@ -4186,7 +4190,7 @@ analyse_button.pack()
 
 window.mainloop()
 </code></pre>
-<p>여기서 <code>output_text.delete(".0", Tkinter.END)</code>는 새 분석을 실행할 때 이전 텍스트를 깨끗이 지워주는 역할을 한다. <code>".0"</code>은 1번째 줄 0번째 열(텍스트 시작 위치)을 의미한다.</p>
+<p>여기서 <code>output_text.delete("1.0", Tkinter.END)</code>는 새 분석을 실행할 때 이전 텍스트를 깨끗이 지워주는 역할을 한다. <code>"1.0"</code>은 1번째 줄 0번째 열(텍스트 시작 위치)을 의미한다.</p>
 <p>인터페이스를 조금 더 다듬어 볼 수도 있다. 예컨대 threshold 입력에는 텍스트 박스 대신 슬라이더(<code>Scale</code>) 위젯을 쓰고, k-mer 길이에는 정수 단위로 증감할 수 있는 <code>Spinbox</code> 위젯을 사용할 수 있다.</p>
 <pre><code class="language-python">## find_kmers_tkinter_polished.py
 ## 슬라이더 위젯 (0부터 1까지 0.01 간격)
@@ -4444,9 +4448,9 @@ $ python find_kmers_log_options.py -vvv
 <li><strong>데스크톱 GUI</strong>: <code>Tkinter</code>를 활용해 마우스 조작과 시각적 위젯을 제공하는 방식</li>
 <li><strong>로깅 시스템</strong>: <code>logging</code> 모듈을 통해 실행 추적, 상태 보고, 디버깅 메시지를 체계적으로 분리하는 방식</li>
 </ul>
-<p>대부분의 생물정보학 작업에서는 다른 도구들과의 파이프라인 연계 및 재현성이 뛰어난 **명령줄 인터페이스(CLI)**가 최선의 선택이다. 하지만 방대한 레퍼런스 데이터베이스를 제공하거나 비전공 연구자에게 서비스를 배포해야 하는 경우라면 <strong>웹 인터페이스</strong>나 <strong>GUI</strong>가 강력한 대안이 된다.()</p>
-<p>중요한 점은 핵심 분석 로직을 독립된 모듈로 깔끔히 패키징해 두면,() 동일한 분석 엔진 위에 CLI, 웹, GUI 등 여러 인터페이스를 손쉽게 얹을 수 있다는 사실이다. 실제로 BLAST, Clustal, EMBOSS 등 유수의 생물정보학 도구들도 모두 이와 같은 모듈형 아키텍처로 웹과 CLI를 동시 지원하고 있다.</p>
-<p>체계적인 로깅과 견고한 인터페이스 설계를 통해 독자가 작성한 분석 도구가 본인은 물론 연구 커뮤니티 전체에 한층 더 신뢰받는 소프트웨어로 발전하기를 기대한다.()</p>
+<p>대부분의 생물정보학 작업에서는 다른 도구들과의 파이프라인 연계 및 재현성이 뛰어난 **명령줄 인터페이스(CLI)**가 최선의 선택이다. 하지만 방대한 레퍼런스 데이터베이스를 제공하거나 비전공 연구자에게 서비스를 배포해야 하는 경우라면 <strong>웹 인터페이스</strong>나 <strong>GUI</strong>가 강력한 대안이 된다.</p>
+<p>중요한 점은 핵심 분석 로직을 독립된 모듈로 깔끔히 패키징해 두면, 동일한 분석 엔진 위에 CLI, 웹, GUI 등 여러 인터페이스를 손쉽게 얹을 수 있다는 사실이다. 실제로 BLAST, Clustal, EMBOSS 등 유수의 생물정보학 도구들도 모두 이와 같은 모듈형 아키텍처로 웹과 CLI를 동시 지원하고 있다.</p>
+<p>체계적인 로깅과 견고한 인터페이스 설계를 통해 독자가 작성한 분석 도구가 본인은 물론 연구 커뮤니티 전체에 한층 더 신뢰받는 소프트웨어로 발전하기를 기대한다.</p>
 <h2 id="맺음말"><a class="header" href="#맺음말">맺음말</a></h2>
 <p>이로써 책의 주요 내용이 마무리되었다. 생물정보학 연구를 위한 실용적인 파이썬 개발 기법들이 독자의 연구와 데이터 분석 여정에 든든한 길잡이가 되기를 바란다.</p>
 
@@ -4490,7 +4494,6 @@ $ python find_kmers_log_options.py -vvv
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

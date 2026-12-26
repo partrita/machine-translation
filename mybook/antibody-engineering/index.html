@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5cd97de1.js";
+            window.path_to_searchindex_js = "searchindex-8b2da7fe.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b20b0ecc.js"></script>
@@ -176,7 +176,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="sourcetitle-antibody-engineering-methods-and-protocols"><a class="header" href="#sourcetitle-antibody-engineering-methods-and-protocols">sourceTitle: “Antibody Engineering: Methods and Protocols”</a></h2>
 <p>sourceSubtitle: “Methods in Molecular Biology, Volume 2998 (Fourth Edition)”
@@ -186,21 +193,21 @@ subtitle: “분자생물학 방법론, 제2998권 (4판)”
 author: “Damien Nevoltris, Romain Ollier (편.)”
 lang: ko</p>
 <h1 id="항체-엔지니어링-방법과-프로토콜"><a class="header" href="#항체-엔지니어링-방법과-프로토콜">항체 엔지니어링: 방법과 프로토콜</a></h1>
-<p>서문</p>
-<p>항체 기반 치료제 분야는 수십 년에 걸친 과학적 돌파구와 기술 발전을 토대로 빠르게 진화하고 있다. 한때 제약 산업을 지배했던 것은 저분자 약물이었지만, 이제 항체와 항체 유래 분자는 주요 치료제군을 이룬다. 그 임상적 영향력은 종양학, 자가면역 질환과 감염병, 그리고 점점 더 신경계 질환으로까지 뻗어 있다. 2026년 초 현재 전 세계적으로 200개가 넘는 치료용 항체가 규제 승인을 받았고, 수백 개가 임상 개발 단계를 통과하고 있다. 이러한 변화는 항체 공학이 끊임없이 정교해진 덕분이며, 그 결과 더 안전하고 더 강력하며 표적을 겨냥한 바이오의약품의 개발이 가능해졌다.</p>
-<p>1970년대 이래 항체 공학은 하이브리도마 기술의 초창기에서 출발해 생의학의 최전선에 있는 정교한 학문으로 놀랍게 변모했다. 1975년 단일클론항체 생산이라는 획기적 발견은 표적 면역치료의 토대를 놓았다. 이후 수십 년 동안 인간화 기법, 파지 디스플레이 기술, 완전 인간 항체의 개발 같은 돌파구가 치료 응용을 혁신했다. 21세기에는 이중특이성 항체, 항체–약물 접합체, 나노바디가 등장하며 혁신이 급증했고, 공학적으로 설계된 항체의 임상적 활용 범위가 극적으로 넓어졌다. 2026년에 이르러 계산 기반 설계, 합성생물학, AI 기반 플랫폼의 통합은 축적된 임상 데이터의 뒷받침 속에 발견의 속도를 한층 더 끌어올렸고, 항체 공학은 정밀의학과 차세대 바이오의약품의 초석이 되었다.</p>
-<p>치료와 진단에 대한 수요가 계속 커지면서, 새롭고 성능이 뛰어난 항체 형식에 대한 요구도 그 어느 때보다 커졌다. 항체 공학은 생물학, 화학, 의학이 교차하는 지점에서 중심 학문이 되었고, 연구자들이 더 높은 효능, 개선된 안정성, 맞춤형 이펙터 기능, 향상된 제조 가능성을 갖춘 분자를 설계할 수 있게 해 준다.</p>
-<p><em>Antibody Engineering: Methods and Protocols</em> 제4판은 기초 기법과 고급 기법을 모두 아우르는 포괄적 안내서로서 이전 판의 전통을 이어 간다. 나이브(naïve), 합성형, 면역형을 포함한 다양한 항체 라이브러리의 구축과, 파지·효모·포유류 디스플레이 시스템을 이용한 후보 선별을 다룬다. 이 판은 또한 항체 발견과 특성 규명을 개선하기 위한 계산 기반 설계, 에피토프 예측, 딥러닝 같은 인 실리코 접근법을 조명한다. 발현과 정제에서 특성 규명과 최적화에 이르기까지, 이 책은 연구자들에게 연구·진단·치료 응용을 위한 차세대 항체 기반 분자를 만들어 낼 방대한 도구 상자를 제공한다.</p>
+<h3 id="서문"><a class="header" href="#서문">서문</a></h3>
+<p>항체 기반 치료제 분야는 수십 년에 걸친 과학적 돌파구와 기술 발전을 토대로 빠르게 진화하고 있다. 한때 제약 산업을 주도한 것은 저분자 약물이었지만, 이제는 항체와 항체 유래 분자가 주요 치료제군으로 자리 잡았다. 그 임상적 영향력은 종양학, 자가면역 질환, 감염병을 넘어 이제는 신경계 질환으로까지 뻗어 있다. 2026년 초 현재 전 세계적으로 200개가 넘는 치료용 항체가 규제 승인을 받았고, 수백 개가 임상 개발 단계를 밟고 있다. 이러한 변화는 항체 공학이 끊임없이 정교해진 덕분이며, 그 결과 더 안전하고 강력하며 표적 지향적인 바이오의약품을 개발할 수 있게 되었다.</p>
+<p>1970년대 이래 항체 공학은 하이브리도마 기술이라는 출발점에서 생의학의 최전선에 선 정교한 학문으로 놀랍게 변모했다. 1975년 단일클론항체 생산이라는 획기적 발견이 표적 면역치료의 토대를 놓았다. 이후 수십 년 동안 인간화 기법, 파지 디스플레이 기술, 완전 인간 항체 개발 같은 돌파구가 치료 응용 분야를 혁신했다. 21세기에는 이중특이성 항체, 항체–약물 접합체, 나노바디가 등장하며 혁신이 가속화되었고, 공학적으로 설계된 항체의 임상 활용 범위도 극적으로 넓어졌다. 2026년에 이르러 계산 기반 설계, 합성생물학, AI 기반 플랫폼이 축적된 임상 데이터와 결합하면서 발견의 속도는 한층 더 빨라졌고, 항체 공학은 정밀의학과 차세대 바이오의약품의 초석이 되었다.</p>
+<p>치료와 진단에 대한 수요가 꾸준히 늘어나면서, 새롭고 성능이 뛰어난 항체 형식에 대한 요구도 그 어느 때보다 커졌다. 항체 공학은 생물학, 화학, 의학이 교차하는 지점의 중심 학문으로서, 연구자들이 더 높은 효능, 개선된 안정성, 맞춤형 이펙터 기능, 향상된 제조 가능성을 갖춘 분자를 설계할 수 있게 해 준다.</p>
+<p><em>Antibody Engineering: Methods and Protocols</em> 제4판은 기초 기법과 고급 기법을 모두 아우르는 포괄적 안내서로서 이전 판의 전통을 이어 간다. 나이브(naïve), 합성형, 면역형을 포함한 다양한 항체 라이브러리의 구축과, 파지·효모·포유류 디스플레이 시스템을 이용한 후보 선별을 다룬다. 또한 항체 발견과 특성 규명을 개선하기 위한 계산 기반 설계, 에피토프 예측, 딥러닝 같은 인 실리코 접근법도 조명한다. 발현과 정제에서 특성 규명과 최적화에 이르기까지, 이 책은 연구·진단·치료 응용을 위한 차세대 항체 기반 분자를 만들어 내는 데 필요한 방대한 도구 상자를 제공한다.</p>
 <h2 id="파트-i-인-실리코-방법"><a class="header" href="#파트-i-인-실리코-방법">파트 I 인 실리코 방법</a></h2>
 <h2 id="제1장-imgt-명명법과-imgt-고유-번호-체계-면역글로불린ig-또는-항체와-t-세포-수용체tr를-위한-35년-면역정보학의-두-기둥"><a class="header" href="#제1장-imgt-명명법과-imgt-고유-번호-체계-면역글로불린ig-또는-항체와-t-세포-수용체tr를-위한-35년-면역정보학의-두-기둥">제1장 IMGT 명명법과 IMGT 고유 번호 체계: 면역글로불린(IG) 또는 항체와 T 세포 수용체(TR)를 위한 35년 면역정보학의 두 기둥</a></h2>
 <p>Marie-Paule Lefranc, Gérard Lefranc</p>
 <h3 id="초록"><a class="header" href="#초록">초록</a></h3>
-<p>IMGT®, 즉 국제 면역유전학 정보 시스템(international ImMunoGeneTics information system®)은 1989년 Marie-Paule Lefranc(몽펠리에 대학교 및 CNRS)가 프랑스 몽펠리에에서 창설했으며, 어류에서 인간에 이르는 유악 척추동물의 적응 면역 반응에 관여하는 항원 수용체, 곧 면역글로불린(IG) 또는 항체와 T 세포 수용체(TR)의 방대한 다양성을 관리하기 위한 것이었다. IMGT의 창설은 면역유전학과 생물정보학의 경계에서 등장한 새로운 과학, 면역정보학의 출현을 알렸다. 면역정보학은 일곱 가지 공리 위에 세워졌는데, 이 공리들은 모든 객체, 모든 과정, 모든 관계가 식별되고 기술되고 분류되고 번호가 매겨지고 위치가 지정되고 방향이 정해져야 하며, 그것이 얻어지는 방식 또한 규정될 수 있다고 가정한다. IMGT-ONTOLOGY 공리(대문자로 표기)는 개념으로 이어졌고, 그 개념에서 IMGT Scientific chart 규칙이 생성되었다(예: CLASSIFICATION &gt; 분류 개념 &gt; 명명법, NUMEROTATION &gt; 번호 매김 개념 &gt; IMGT 고유 번호 …). 첫 번째 IMGT 면역정보학적 돌파구는 IG 또는 TR 사슬의 합성에 참여하는 가변(V), 다양성(D), 결합(J) DNA를 통상적인 유전자와 마찬가지로 공식적인 “유전자“로 인정받게 하고, 이를 게놈 데이터베이스에 등록한 것이었다. 이는 좌위, 군, 아군, 유전자, 대립유전자에 기반한 IG 및 TR의 표준화된 IMGT 명명법으로 이어졌으며, 기능성 유전자와 개방 해독틀(ORF), 위유전자를 모두 포함한 인간(<em>Homo sapiens</em>) IG 및 TR 유전자(orphon 포함)가 1999년 HGNC의 승인을 받았다. 두 번째 IMGT 면역정보학적 돌파구는 IG와 TR의 가변 도메인과 불변 도메인을, 서열상의 근본적 차이(V–(D)–J 영역 대 C 영역 엑손, CDR-IMGT 대 루프)와 가닥의 수 및 종류(“9개의 역평행 가닥” 대 “7개의 역평행 가닥과 하나의 가로지르는 CD 가닥”)에도 불구하고 진화적으로 관련된 구조 단위로 간주한 것이다. 이는 V 도메인과 C 도메인에 대한 표준화된 IMGT 고유 번호 체계(이황화 결합의 C23과 C104, W41, 소수성 89번이라는 네 개의 공통 아미노산 포함)와 그 그래픽 표현인 IMGT Collier de Perles로 이어졌다. 이러한 돌파구 덕분에 IMGT 정보 시스템(7개 데이터베이스, 17개 도구, 25,000개가 넘는 웹 페이지)은 35년 동안 면역유전학과 면역정보학의 세계적 기준이 되었다. IMGT 명명법은 공학적으로 설계되고 인간화된 치료용 항체 및 T 세포 수용체의 서열과 구조를 연결하며, 세계보건기구(WHO) 국제 일반명(INN)으로 공표된 치료용 단일클론항체의 대립유전자, 동종이형(allotype), 공학적 변이체에 대한 표준화된 특성 규정을 제공한다. 주요 조직적합성(MH) 복합체의 가변(V), 불변(C), 홈(G) 도메인에 IMGT 고유 번호 체계와 IMGT Colliers de Perles를 적용하면, 적응 면역계의 항원 수용체를 특징짓는 특이적 아미노산 상호작용(IG/항원 및 TR/펩타이드-MH(pMH1 또는 pMH2)의 파라토프/에피토프)을 기술할 수 있다. 이러한 표준화는 면역글로불린 슈퍼패밀리(IgSF)와 MH 슈퍼패밀리(MhSF)에 속하는 단백질의 V 유사, C 유사, G 유사 도메인으로까지 확장되었다.</p>
+<p>IMGT®(국제 면역유전학 정보 시스템, international ImMunoGeneTics information system®)는 어류에서 인간에 이르는 유악 척추동물의 적응 면역 반응에 관여하는 항원 수용체, 곧 면역글로불린(IG, 항체)과 T 세포 수용체(TR)의 방대한 다양성을 관리하고자 1989년 Marie-Paule Lefranc(몽펠리에 대학교 및 CNRS)가 프랑스 몽펠리에에서 창설했다. IMGT의 창설은 면역유전학과 생물정보학의 경계에서 등장한 새로운 학문인 면역정보학의 출현을 알렸다. 면역정보학은 모든 객체와 과정, 관계가 식별·기술·분류·번호 부여·위치 지정·방향 설정되어야 하며, 획득 방식 또한 규정될 수 있다고 가정하는 일곱 가지 공리 위에 세워졌다. IMGT-ONTOLOGY 공리(대문자로 표기)는 개념으로 이어졌고, 그 개념에서 IMGT Scientific chart 규칙이 생성되었다(예: CLASSIFICATION &gt; 분류 개념 &gt; 명명법, NUMEROTATION &gt; 번호 매김 개념 &gt; IMGT 고유 번호 …). 첫 번째 IMGT 면역정보학적 돌파구는 IG 또는 TR 사슬의 합성에 참여하는 가변(V), 다양성(D), 결합(J) DNA를 통상적인 유전자와 마찬가지로 공식적인 “유전자“로 인정받게 하고 게놈 데이터베이스에 등록한 것이다. 이를 토대로 유전자좌, 군, 아군, 유전자, 대립유전자에 기반한 표준화된 IG 및 TR 명명법(IMGT 명명법)이 확립되었으며, 기능성 유전자와 개방 해독틀(ORF), 슈도유전자를 모두 포함한 인간(<em>Homo sapiens</em>) IG 및 TR 유전자(orphon 포함)가 1999년 HGNC의 승인을 받았다. 두 번째 돌파구는 IG와 TR의 가변 도메인과 불변 도메인을, 서열상의 근본적 차이(V–(D)–J 영역 대 C 영역 엑손, CDR-IMGT 대 루프)와 가닥의 수 및 종류(“9개의 역평행 가닥” 대 “7개의 역평행 가닥과 하나의 가로지르는 CD 가닥”)에도 불구하고 진화적으로 관련된 구조 단위로 본 것이다. 이는 V 도메인과 C 도메인에 대한 표준화된 IMGT 고유 번호 체계(이황화 결합의 C23과 C104, W41, 소수성 89번이라는 네 개의 공통 아미노산 포함)와 그 그래픽 표현인 IMGT Collier de Perles로 이어졌다. 이러한 돌파구 덕분에 IMGT 정보 시스템(7개 데이터베이스, 17개 도구, 25,000개가 넘는 웹 페이지)은 35년 동안 면역유전학과 면역정보학의 세계적 기준이 되었다. IMGT 명명법은 공학적으로 설계되고 인간화된 치료용 항체 및 T 세포 수용체의 서열과 구조를 연결하며, 세계보건기구(WHO) 국제 일반명(INN)으로 공표된 치료용 단일클론항체의 대립유전자, 동종이형(allotype), 공학적 변이체에 대한 표준화된 특성 규정을 제공한다. 주요 조직적합성(MH) 복합체의 가변(V), 불변(C), 홈(G) 도메인에 IMGT 고유 번호 체계와 IMGT Colliers de Perles를 적용하면, 적응 면역계의 항원 수용체를 특징짓는 특이적 아미노산 상호작용(IG/항원 및 TR/펩타이드-MH(pMH1 또는 pMH2)의 파라토프/에피토프)을 기술할 수 있다. 이러한 표준화는 면역글로불린 슈퍼패밀리(IgSF)와 MH 슈퍼패밀리(MhSF)에 속하는 단백질의 V 유사, C 유사, G 유사 도메인으로까지 확장되었다.</p>
 <p>핵심어  IMGT 명명법, IMGT 고유 번호 체계, IMGT Collier de Perles, 면역유전학, 면역정보학, 면역글로불린(IG), T 세포 수용체(TR), IMGT-ONTOLOGY, 동종이형(allotype), 파라토프</p>
 <h3 id="1--서론"><a class="header" href="#1--서론">1  서론</a></h3>
 <p>1989년 6월 Marie-Paule Lefranc(몽펠리에 대학교 및 CNRS, 프랑스 몽펠리에)가 IMGT, 즉 국제 면역유전학 정보 시스템(international ImMunoGeneTics information system) [1]을 창설한 것은 면역유전학과 생물정보학의 경계에 자리한 새로운 과학, 면역정보학의 탄생을 알리는 사건이었다 [2] (참고 1 참조). 면역글로불린(IG) 또는 항체 [3]와 T 세포 수용체(TR) [4] 도메인에 대한 IMGT 명명법과 IMGT 고유 번호 체계는 적응 면역 반응의 지식과 공학을 위한 35년 면역정보학의 두 기둥이다. IMGT 명명법과, 그래픽 표현인 IMGT Collier de Perles를 동반한 IMGT 고유 번호 체계는 각각 IMGT-ONTOLOGY [2–4]에서 분류 개념(CLASSIFICATION 공리)과 번호 매김 개념(NUMEROTATION 공리)으로 정식화되었다. 이러한 IMGT-ONTOLOGY 개념과 공리에서 생성된 IMGT Scientific chart 규칙에 기반하여, IMGT®는 면역유전학과 면역정보학의 세계적 기준이 되었고, IG 및 TR 유전자와 대립유전자에 대한 IMGT 명명법과, 서열 및 구조에서의 가변(V) 및 불변(C) 도메인에 대한 IMGT 고유 번호 체계를 제공한다 [2]. 표준화된 데이터는 7개의 IMGT 데이터베이스(예: IMGT/LIGM-DB, IMGT/GENE-DB, IMGT/2Dstructure-DB, IMGT/3Dstructure-DB)와 17개의 대화형 도구(예: IMGT/V-QUEST, IMGT/HighV-QUEST, IMGT/DomainGapAlign), 25,000페이지가 넘는 웹 자원에서 관리된다 [2]. 더 넓게 보면, IMGT 명명법과 IMGT 고유 번호 체계는 턱이 있는 모든 척추동물(Gnathostomata, 유악류)에서 유전자와 좌위부터 서열, 단백질 구조와 기능에 이르기까지 IG와 TR의 다형성 있고 복잡하며 방대한 다양성을 해독하는 열쇠이며 [2], 적응 면역의 항원 수용체를 공학적으로 설계하고 인간화하는 데에도 열쇠가 된다.</p>
 <p>유악 척추동물(또는 유악류)이 4억 5천만 년 전에 획득한 적응 면역은 어류에서 인간에 이르는 모든 현존 유악 척추동물 종에서 발견되며, 놀라운 면역 특이성과 기억을 특징으로 한다. 이는 항원 수용체의 극단적 다양성 덕분에 B 세포와 T 세포가 지니는 성질이다 [2]. B 세포와 형질세포의 IG는 항원을 원래의(가공되지 않은) 형태로 인식하는 반면, T 세포의 TR은 가공된 항원을 인식하는데, 이들은 고도로 다형성인 주요 조직적합성(MH, 인간에서는 HLA, 즉 인간 백혈구 항원) 단백질에 의해 펩타이드로 제시된다. 개인마다 지닐 수 있는 항원 수용체 레퍼토리는 약 2 × 10¹²개의 서로 다른 IG와 TR로 추정되며, 제한 요인은 유기체가 유전적으로 생산하도록 프로그램된 B 세포와 T 세포의 수일 뿐이다 [2]. 이 방대한 다양성은 IG와 TR 사슬 [3, 4], 그중에서도 사슬의 N말단에서 항원을 인식하고 결합하는 가변 도메인(V-DOMAIN)의 복잡한 분자 합성에서 비롯된다 [2] (그림 1).</p>
-<p>IG와 TR 도메인의 합성에는 DNA 수준에서 일어나는 몇 가지 독특한 기전이 포함된다: (i) V-DOMAIN을 암호화하는 V, D, J 유전자의 조합적 재배열[전사체에서 V–(D)–J는 C-REGION을 암호화하는 C 유전자에 스플라이싱된다], (ii) V, D, J 유전자 코딩 영역 말단의 엑소뉴클레아제 트리밍과 말단 데옥시뉴클레오티딜전이효소 TdT에 의한 뉴클레오티드의 무작위 부가.</p>
+<p>IG와 TR 도메인의 합성에는 DNA 수준에서 일어나는 몇 가지 독특한 기전이 포함된다: (i) V-DOMAIN을 암호화하는 V, D, J 유전자의 조합적 재배열[전사체에서 V–(D)–J는 C-REGION을 암호화하는 C 유전자에 스플라이싱된다], (ii) V, D, J 유전자 코딩 영역 말단의 엑소뉴클레아제 트리밍과 말단 데옥시뉴클레오티딜전이효소 TdT에 의한 뉴클레오타이드의 무작위 부가.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p16_1_1243.png" alt=""><span class="img-wrapper"><img src="images/fig_p16_1_1243.png" alt=""></span></label></p>
 <p>그림 1 면역글로불린(IG) 또는 항체의 짝지어진 가변 VH 및 VL 도메인 [48]. VH와 VL 도메인은 각각 IGH V–D–J-REGION과 IGK(여기서는) 또는 IGL V–J-REGION에 의해 암호화되며, 이는 재배열된 V, D, J 유전자의 유형을 나타낸다 [2, 3]. 골격 영역은 회색으로 표시했다. 초가변 루프 또는 상보성 결정 영역 CDR1-IMGT, CDR2-IMGT, CDR3-IMGT는 VH의 경우 각각 빨강, 주황, 보라로, VL의 경우 각각 파랑, 초록, 청록으로 표시했다 [48]. VH와 VL의 여섯 루프가 항원 인식 및 결합 부위를 구성한다. 고도로 보존된 아미노산은 V-DOMAIN의 IMGT 고유 번호 체계 [52]에 따른 위치와 함께 빨간색으로 표시했다: VH의 C23(1st-CYS), W41(CONSERVED-TRP), L89(보존된 소수성 아미노산), C104(2nd-CYS 104), W118(J-TRP), 그리고 VL의 F118(J-PHE). 이때 104와 118은 CDR3-IMGT의 앵커 위치다. CDR1-IMGT의 앵커 위치는 26과 39이고, CDR2-IMGT는 55와 66이다(검은색으로 표기)(M.-P. Lefranc와 G. Lefranc, LIGM, IMGT® 창설자 겸 저자, https://www.imgt.org의 허가를 받아 사용).</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p17_1_1304.png" alt=""><span class="img-wrapper"><img src="images/fig_p17_1_1304.png" alt=""></span></label></p>
@@ -309,15 +316,15 @@ C 도메인의 가닥, 턴, 루프</p>
 <p>면역정보학의 두 가지 획기적 성과, 즉 IG와 TR의 IMGT 유전자 및 대립유전자
 명명법[2–8]과 IMGT Collier de Perles와 결합한 V, C, G 도메인의 IMGT 고유
 번호 체계[50–54]는 각각 분류 개념(concept of classification)과 번호 부여
-개념(concept of numerotation)이며, 둘 다 IMGT-ONTOLOGY[67, 103–116]의</p>
-<h2 id="일부이다-imgt-ontology는-일곱-가지-공리-곧-identification-description"><a class="header" href="#일부이다-imgt-ontology는-일곱-가지-공리-곧-identification-description">일부이다. IMGT-ONTOLOGY는 일곱 가지 공리, 곧 IDENTIFICATION, DESCRIPTION,</a></h2>
-<p>CLASSIFICATION, NUMEROTATION, LOCALIZATION, ORIENTATION, OBTENTION으로
+개념(concept of numerotation)이며, 둘 다 IMGT-ONTOLOGY[67, 103–116]의
+일부이다. IMGT-ONTOLOGY는 일곱 가지 공리, 곧 IDENTIFICATION, DESCRIPTION,
+CLASSIFICATION, NUMEROTATION, LOCALIZATION, ORIENTATION, OBTENTION으로
 이루어진다(그림 5). 이 공리들은 모든 객체, 모든 과정, 모든 관계가 식별되고
 기술되고 분류되고 번호가 부여되고 위치가 정해지고 방향이 정해져야 하며,
 그것이 얻어지는 방식 또한 규정될 수 있다고 전제한다[109, 110].</p>
 <p>IMGT-ONTOLOGY의 공리와 개념은 IMGT® 데이터베이스, 도구, 웹 자원에서 쓰이는
 IMGT Scientific chart 규칙 https://www.imgt.org/IMGTScientificChart/ 을
-만들어냈다. IMGT 전문가 검증 데이터 개념의 예는 Table 4에 정리되어 있다.</p>
+만들어냈다. IMGT 전문가 검증 데이터 개념의 예는 표 4에 정리되어 있다.</p>
 <p>식별(identification) 개념[111]은 325개가 넘는 IMGT® 표준화 키워드(서열용
 189개, 3D 구조용 137개)를 정의하는 토대가 되었다. 표준화 키워드는 주석
 과정에서 부여되는 통제 어휘(controlled vocabulary)를 뜻하며, IMGT
@@ -327,7 +334,7 @@ BioPortal에 등록되었다(https://bioportal.bioontology.org/ontologies/1491).
 키워드는 예컨대 분자 유형, 유전자 유형, 배열(configuration) 유형, 기능
 유형을 규정한다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p30_1_3798.png" alt=""><span class="img-wrapper"><img src="images/fig_p30_1_3798.png" alt=""></span></label></p>
-<p>Fig. 5 정식 IMGT-ONTOLOGY 공리[67, 110]. 일곱 가지 공리인 IDENTIFICATION,
+<p>그림 5 정식 IMGT-ONTOLOGY 공리[67, 110]. 일곱 가지 공리인 IDENTIFICATION,
 DESCRIPTION, CLASSIFICATION, NUMEROTATION, LOCALIZATION, ORIENTATION,
 OBTENTION은 식별, 기술, 분류, 번호 부여, 위치 설정, 방향 설정, 획득의
 개념을 낳았고, 이 개념들은 IMGT Scientific chart 규칙(예: IMGT 표준화
@@ -335,7 +342,7 @@ OBTENTION은 식별, 기술, 분류, 번호 부여, 위치 설정, 방향 설정
 도메인의 IMGT 고유 번호 체계)을 세우는 데 필수적이었다(M.-P. Lefranc과
 G. Lefranc, LIGM, IMGT®의 창립자 및 저자, 국제 ImMunoGeneTics 정보
 시스템®, https://www.imgt.org의 허가를 받아 사용).</p>
-<p>Table 4
+<p>표 4
 IMGT-ONTOLOGY 개념, IMGT Scientific chart 규칙, 그리고 IMGT 전문가 검증 데이터
 개념의 예</p>
 <p>IMGT 전문가 검증
@@ -461,7 +468,7 @@ DNA 가닥 방향</p>
 재배열, 도시하지 않음) 가운데 하나이다. “Molecule_EntityType“에는 열아홉
 개의 실체(온톨로지의 리프 개념)가 포함된다. 그중 “gene”, “nt-sequence”,</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p32_1_4229.png" alt=""><span class="img-wrapper"><img src="images/fig_p32_1_4229.png" alt=""></span></label></p>
-<p>Fig. 6 식별의 “Molecule_EntityType” 개념(IDENTIFICATION)[111].
+<p>그림 6 식별의 “Molecule_EntityType” 개념(IDENTIFICATION)[111].
 “Molecule_EntityType“은 열아홉 개의 실체(온톨로지의 리프 개념)를
 포함하며, 이들은 세 가지 일반 실체(gene, nt-sequence, AA-sequence)와
 IG 및 TR에 특이적인 열여섯 개의 실체(예: V-gene, D-gene, J-gene, C-gene,
@@ -485,13 +492,13 @@ sequence”, “V–J–C sequence”), 그리고 부분 재배열(“D–J-gene
 전사체(“L–V-sequence”, “D-sequence”, “J-sequence”, “J–C-sequence”,
 “C-sequence”)용이 여섯 개이다. 각 “Molecule_EntityType“에는 레이블(대문자
 표기)과 함께 실체 기술을 위한 “Molecule_EntityPrototype”(DESCRIPTION
-공리)이 대응한다(Fig. 7). Molecule_EntityType과 Molecule_EntityPrototype
+공리)이 대응한다(그림 7). Molecule_EntityType과 Molecule_EntityPrototype
 리프 개념의 전체 목록은 IMGT Scientific chart &gt; IMGT prototypes tables
 (https://www.imgt.org/IMGTScientificChart/SequenceDescription/prototypes.html)
 에서 볼 수 있으며(2025년 3월 6일 접속), 그래픽 표현이나 “IMGT prototypes“로
 가는 링크가 함께 제공된다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p33_1_4263.png" alt=""><span class="img-wrapper"><img src="images/fig_p33_1_4263.png" alt=""></span></label></p>
-<p>Fig. 7 기술의 “Molecule_EntityPrototype” 개념(DESCRIPTION)[110].
+<p>그림 7 기술의 “Molecule_EntityPrototype” 개념(DESCRIPTION)[110].
 “Molecule_EntityPrototype“은 각 Molecule_EntityType의 기술을 위해
 생성된다. 열아홉 개의 실체(온톨로지의 리프 개념)가 정의되어 있다(레이블은
 대문자). 이 가운데 “GENE”, “nt-SEQUENCE”, “AA-SEQUENCE” 세 개는 통상
@@ -515,7 +522,7 @@ G. Lefranc, LIGM, IMGT®의 창립자 및 저자, 국제 ImMunoGeneTics 정보
 J-gene)(그림 7의 주황색 배경)와 C 유전자(C-gene), 그리고 통상
 유전자(gene)(그림 7에서 배경색 없음)의 기능성은 기능성(F), 개방
 해독틀(ORF), 슈도유전자(P) 가운데 하나이다. 여기에 대응하는
-전사체(mRNA)나 in vitro cDNA(IG 및 TR의 경우 Fig. 7 왼쪽 열)도 같은 F,
+전사체(mRNA)나 in vitro cDNA(IG 및 TR의 경우 그림 7 왼쪽 열)도 같은 F,
 ORF, P 기능성을 지닌다. 재배열(또는 부분 재배열)된 V, D, J 유전자를 가진
 분자 실체의 기능성은 생산성 또는 비생산성이다(그림 7에서 파란색 배경인
 실체). 분자 실체에 기능성을 부여하는 규칙은 IMGT Scientific chart &gt; IMGT
@@ -525,7 +532,7 @@ functionality(https://www.imgt.org/IMGTScientificChart/SequenceDescription/IMGTf
 데이터베이스(서열, 유전자, 구조)에서 사슬과 도메인의 공통 특징과 고유한
 특성을 식별하고, 치료용 항체와 면역 응용용 융합 단백질(FPIA)의 경우 다양한
 엔지니어링 형식을 관리한다. 예를 들어 IG 또는 항체는
-“Molecule_ReceptorType“의 개념으로 식별된다(Fig. 8).</p>
+“Molecule_ReceptorType“의 개념으로 식별된다(그림 8).</p>
 <p>네 가지 표현은 서로 다르지만, 모두 IG를 네 개의 사슬, 즉 두 개의
 IG-Heavy_chains와 두 개의 IG-Light_chains로 이루어진 수용체로 식별하고,
 각 사슬이 도메인으로 조직되어 있음을 보여주며, 이를 뉴클레오타이드
@@ -537,13 +544,13 @@ IG-Heavy_chains와 두 개의 IG-Light_chains로 이루어진 수용체로 식�
 <p>IMGT/2Dstructure-DB와 IMGT/3Dstructure-DB에서 쓰는 레이블은 수용체 수준,
 사슬 수준, 도메인 수준에 있다. 고등 척추동물 V 도메인의 레이블은 VH(가변
 중쇄), VL(가변 경쇄), V-KAPPA, V-LAMBDA이다. C 도메인의 레이블은
-경쇄에서는 C-REGION(C-KAPPA, C-LAMBDA)에, 중쇄에서는 C-REGION의</p>
-<h2 id="일부예-ig-heavy-gamma-사슬의-ch1-ch2-ch3-도메인-ch1과-ch2-사이에"><a class="header" href="#일부예-ig-heavy-gamma-사슬의-ch1-ch2-ch3-도메인-ch1과-ch2-사이에">일부(예: IG-Heavy-Gamma 사슬의 CH1, CH2, CH3 도메인. CH1과 CH2 사이에</a></h2>
-<p>힌지 영역이 있고, 가용성 형태의 CH3 C-말단에 CHS가 있다)에 해당한다.</p>
+경쇄에서는 C-REGION(C-KAPPA, C-LAMBDA)에, 중쇄에서는 C-REGION의
+일부(예: IG-Heavy-Gamma 사슬의 CH1, CH2, CH3 도메인. CH1과 CH2 사이에
+힌지 영역이 있고, 가용성 형태의 CH3 C-말단에 CHS가 있다)에 해당한다.</p>
 <p>단백질 기술을 표준화하기 위해 20가지 일반 아미노산(AA)을 열한 개의 IMGT
-물리화학적 분류로 나누었다[83](https://www.imgt.org/IMGTeducation/Aide-memoire/ &gt; Amino acids)(Fig. 9).</p>
+물리화학적 분류로 나누었다[83](https://www.imgt.org/IMGTeducation/Aide-memoire/ &gt; Amino acids)(그림 9).</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p35_1_4361.png" alt=""><span class="img-wrapper"><img src="images/fig_p35_1_4361.png" alt=""></span></label></p>
-<p>Fig. 8 IG 또는 항체를 “Molecule_ReceptorType“의 실체(온톨로지의 리프
+<p>그림 8 IG 또는 항체를 “Molecule_ReceptorType“의 실체(온톨로지의 리프
 개념)로 식별한 모습. 이 실체는 네 개의 사슬, 즉 두 개의 IG-Heavy-Chain과
 두 개의 IG-Light-Chain(“ChainType” 개념)으로 이루어진다(IDENTIFICATION)[110]. 네 가지 표현은 서로 다르지만, 모두
 IG를 네 개의 사슬로 이루어진 수용체로 식별하고, 각 사슬이
@@ -567,7 +574,7 @@ CH2, CH3와 경쇄(L)의 VL, CL에 레이블을 붙인 IG 또는 항체 3D 분�
 LIGM, IMGT®의 창립자 및 저자, 국제 ImMunoGeneTics 정보 시스템®,
 https://www.imgt.org의 허가를 받아 사용).</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p36_1_4381.png" alt=""><span class="img-wrapper"><img src="images/fig_p36_1_4381.png" alt=""></span></label></p>
-<p>Fig. 9 “hydropathy”, “volume”, “chemical characteristics” 속성에 따른 20가지
+<p>그림 9 “hydropathy”, “volume”, “chemical characteristics” 속성에 따른 20가지
 일반 아미노산의 IMGT 분류(IDENTIFICATION). 세 가지 “hydropathy” 분류(소수성,
 중성, 친수성), 세제곱옹스트롬(Å3)으로 측정한 다섯 가지 “volume” 분류(매우
 작음 [60–90], 작음 [108–117], 중간 [138–154], 큼 [162–174], 매우 큼
@@ -597,7 +604,7 @@ IMGT-ONTOLOGY의 개념과 IMGT Scientific chart 규칙이 있다. IMGT®는 서
 각각 IgSF의 V유사 및 C유사 도메인과 MhSF의 G유사(및 C유사)
 도메인[50–54]에 사용된다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p37_1_4436.png" alt=""><span class="img-wrapper"><img src="images/fig_p37_1_4436.png" alt=""></span></label></p>
-<p>Fig. 10 국제 ImMunoGeneTics 정보 시스템® IMGT®(https://www.imgt.org)[67, 117]. IMGT는 일곱 개의
+<p>그림 10 국제 ImMunoGeneTics 정보 시스템® IMGT®(https://www.imgt.org)[67, 117]. IMGT는 일곱 개의
 데이터베이스(원기둥으로 표시), 열일곱 개의 도구(사각형으로 표시), 그리고 여기에
 나타내지 않은 IMGT 웹 자원(예: IMGT Repertoire, IMGT Scientific chart)(25,000쪽 이상)과
 IMGT의 다른 접속 경로(https://www.imgt.org/home.php)로 이루어진다. 데이터베이스에는
@@ -618,11 +625,11 @@ https://www.imgt.org/IMGTrepertoire/[118, 119]가 있다. 이는 특정 웹 페�
 갱신과 생성, IMGT 데이터베이스와 IMGT 도구 개발에 핵심적인 부분으로,
 서열(“Proteins and alleles”), 유전자(“Locus and genes”), 구조(“2D and 3D
 structures”)에 대한 LIGM 전문가 검증 데이터를 데이터베이스와 도구에
-최종 등록하기 전에 제공한다(Table 5).</p>
+최종 등록하기 전에 제공한다(표 5).</p>
 <p>IMGT 웹 자원(이전의 IMGT Marie-Paule 페이지)에는 IMGT Repertoire(IG 및 TR,
 MH 및 RPI) https://www.imgt.org/IMGTrepertoire/ 외에도 IMGT Scientific
 chart https://www.imgt.org/IMGTScientificChart/(서열 및 3D 구조 식별과</p>
-<p>Table 5
+<p>표 5
 IMGT 데이터베이스, IMGT 도구, IMGT Repertoire(IMGT 웹 자원의 일부)</p>
 <p>IMGT Repertoire(IG 및
 TR)</p>
@@ -692,7 +699,7 @@ IMGT/GeneFrequency</p>
 명명법 간</p>
 <p>대응 관계 [3, 4].</p>
 <p>(계속)</p>
-<p>Table 5
+<p>표 5
 (계속)</p>
 <p>IMGT Repertoire(IG 및
 TR)</p>
@@ -770,7 +777,7 @@ https://www.imgt.org/genedb/ 2025년 2월 27일 접속). IMGT/GENE-DB</p>
 <p>서열용: IMGT/
 LIGM-DB</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p40_1_4912.png" alt=""><span class="img-wrapper"><img src="images/fig_p40_1_4912.png" alt=""></span></label></p>
-<p>Fig. 11 “V-GENE“과 “V–D–J-GENE” “Molecule_ EntityPrototype“의 IMGT® 표준화
+<p>그림 11 “V-GENE“과 “V–D–J-GENE” “Molecule_ EntityPrototype“의 IMGT® 표준화
 레이블(DESCRIPTION). (a) “V-GENE” 프로토타입. V-GENE(생식계열 배열)의
 게놈(gDNA) 분자 조직은 5′ UTR, L-PART1, V-INTRON, V-EXON(L-PART2와
 V-REGION으로 구성), 3′ UTR(V-RS로 시작)을 보여준다. V-REGION에는
@@ -911,7 +918,7 @@ QUEST</p>
 <p>FR-IMGT와 CDR-IMGT에서 아미노산 차이의 개수(그림 17b)는 잠재적 면역원성을 평가하는 기준 가운데 하나이다 [94]. 완전한 VH 도메인의 골격 영역(FR)은 91개 위치로 이루어지며(FR1-, FR2-, FR3-, FR4-IMGT에 각각 25, 17, 38, 11개 위치), 완전한 VL 도메인의 골격은 89개 위치로 이루어진다(각각 26, 17, 36, 10개 위치) [46, 80]. 따라서 motavizumab VH의 골격은 가장 가까운 인간 생식계열(germline)인 IGHV2-70<em>01과 IGHJ3</em>01로 구성된 골격과 비교할 때 아미노산 차이가 10개이고(91개 중 81개 동일 AA)(그림 17b), 반면 trastuzumab VH의 골격 [94]은 가장 가까운 인간 생식계열 IGHV3-66<em>01과 IGHJ4</em>01로 구성된 골격과 8개의 아미노산 차이를 보인다(91개 중 83개 동일 AA) [46, 80]. AA 변화의 특성(참고 12 참조)은 V-DOMAIN의 경우 가닥과 루프, 그리고 FR-IMGT와 CDR-IMGT 단위로 표시되고(그림 17b), C-DOMAIN의 경우에는 가닥, 턴, 루프 단위로 표시된다(그림 18b).</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p51_1_5568.png" alt=""><span class="img-wrapper"><img src="images/fig_p51_1_5568.png" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p51_2_5570.png" alt=""><span class="img-wrapper"><img src="images/fig_p51_2_5570.png" alt=""></span></label></p>
-<p>Fig. 17 계속</p>
+<p>그림 17 계속</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p52_1_5581.png" alt=""><span class="img-wrapper"><img src="images/fig_p52_1_5581.png" alt=""></span></label></p>
 <p>그림 17 VH 도메인에 대한 IMGT/DomainGapAlign 결과. (a) 결과는 세 부분으로 구성된다. 1. IMGT “V” 도메인 디렉터리에서 Homo sapiens(인간)의 가장 가까운 참조 유전자와 대립유전자. motavizumab VH 도메인의 V-REGION과 J-REGION은 아미노산 수준에서 Homo sapiens IGHV2-70<em>01 및 IGHJ3</em>01과 각각 86.9% 및 92.9%의 동일성을 갖는 것으로 확인되었다. 아미노산 차이는 V 및 J 정렬 아래에 표시된다. 2. IMGT “V” 도메인 디렉터리에서 가장 가까운 유전자 및 대립유전자와의 정렬: Homo sapiens(인간). IMGT/DomainGapAlign은 사용자의 V 영역 아미노산 서열을, V 도메인에 대한 IMGT 고유 번호 체계 [52]에 따른 IMGT 갭 및 FR-IMGT와 CDR-IMGT의 경계와 함께, 그리고 차이가 나는 아미노산을 강조하여 보여준다. 3. VH 도메인 서열은 IMGT 색상 메뉴에 따라 V-REGION, (N–D)-REGION, J-REGION을 각각 녹색, 적색, 황색으로 강조하여 표시한다. FASTA 서열(갭 없음 및 갭 있음)로의 링크가 제공된다. (b) 결과 요약 및 아미노산 변화 결과. 결과 요약은 V-REGION 동일성 비율(86.9%), CDR-IMGT 길이 [10.7.12], CDR1- 및 CDR2-IMGT의 상이한 AA 개수(“4”), FR-IMGT 길이 [25.17.38.11] = 91 AA, FR-IMGT의 상이한 AA 개수(“9”), V-DOMAIN(CDR3-IMGT 또는 FG 루프는 제외)의 총 AA 변화 개수(“13”)를 제공한다. AA 변화는 두 부분으로 상세히 제시되는데, 첫 번째는 가닥과 루프(가닥 A부터 G, 루프 BC, C″C 및 FG), 두 번째는 FR-IMGT와 CDR-IMGT(FR1-부터 FR4-IMGT, CDR1-IMGT, CDR2-IMGT) 단위로 표시된다. 결과는 네 개의 개별 표로 제시된다. 각 아미노산 변화마다, 아미노산이 바뀌었음에도 보존된 IMGT 아미노산 분류 [83]가 괄호 안에 “+“와 함께 다음 순서로 표시된다: 친수성, 부피, 화학적 특성. 예를 들어 Y66 &gt; H (+ − − )는 두 아미노산 Y와 H가 동일한 친수성 분류에 속하지만 부피와 화학적 특성 분류는 다르다는 뜻이다 [83]. AA 변화는 다음과 같이 등급이 매겨진다. 매우 유사(Very similar): (+ + +), 유사(Similar): (+ + −) 또는 (+ −+), 비유사(Dissimilar): (+ −−) 또는 (−+ −) 또는 (−−+ ), 매우 비유사(Very dissimilar): (−−−). (c) IMGT Collier de Perles는 가장 가까운 생식계열 V-REGION 및 J-REGION과 다른 위치를 분홍색 원으로 강조한다(온라인 버전 기준) (M.-P. Lefranc 및 G. Lefranc, LIGM, IMGT®(국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org)의 창립자 겸 저자, 허가를 받아 사용)</p>
 <p>분석 대상 VH 또는 VL 도메인(V–D–J-REGION 또는 V–J-REGION)의 IMGT Collier de Perles 역시 가장 가까운 생식계열 서열과의 아미노산 차이를 강조한 형태로 제공된다(온라인에서는 분홍색 원)(그림 17c).</p>
@@ -927,13 +934,13 @@ QUEST</p>
 <p>흥미롭게도, 비교하는 두 복합체가 IG와 TR이라는 서로 다른 두 유형의 항원 수용체 V 도메인을 포함하는 특이한 상황에서도 표준화된 접촉 분석 비교가 가능하다. 동일한 pMH1을 표적으로 하는 TR 모방 항체와 진짜 TR의 복합체를 비교하는 경우가 바로 그렇다. peptide-HLA를 함께 표적으로 하는 TR 모방 항체와 TR의 접촉 분석 [144]이 실제로 그림 19에 제시되어 있으며, 여기에는 IG와 TR 모두에 유효한 IMGT 유전자 및 대립유전자 명명법 [3, 4]과 V-DOMAIN 고유 번호 체계 [52], 그리고 MH에 유효한 G-DOMAIN IMGT 고유 번호 체계 [54]가 사용되었다 [145–147]. IG Fab “Fab 3M4E5”(VH-CH1_L-람다 단편 항체)는 TR 알파-베타 “1G4_a58b61“과 마찬가지로 HLA-A<em>02:01이 제시하는 NY-ESO-1 펩타이드에 결합하기 때문에 TR 모방체라고 불린다 [148]. 접촉면에는 IG Fab의 VH와 V-LAMBDA, 그리고 TR의 V-BETA와 V-ALPHA가 리간드(1행), G-ALPHA1 도메인(2행), G-ALPHA2 도메인(3행)에 대해 형성하는 접촉이 포함된다. IG Fab의 VH [8.8.12]와 V-LAMBDA [9.3.9], 그리고 TR의 V-BETA [5.6.12]와 V-ALPHA [6.7.13]의 IMGT Collier de Perles가 한 층(4행)과, 실험적으로 확인된 수소 결합과 함께 두 층(5행)으로 제시된다. 6행에서 NY-ESO-1 펩타이드 SLLMWITQC와 MH1 HLA-A</em>02:01 홈 사이의 접촉은 예상대로 두 peptide-HLA 복합체에서 유사하다 [145–147].</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p55_1_5710.png" alt=""><span class="img-wrapper"><img src="images/fig_p55_1_5710.png" alt=""></span></label></p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p55_2_5712.png" alt=""><span class="img-wrapper"><img src="images/fig_p55_2_5712.png" alt=""></span></label></p>
-<p>Fig. 19 계속</p>
-<p>Fig. 19 peptide-HLA를 함께 표적으로 하는 TR 모방 항체와 고전적 TR의 접촉 분석 및 IMGT Collier de Perles [144]. “3M4E5” IG Fab(TR 모방 항체)(IMGT/3Dstructure-DB: 3gif)의 VH와 V-LAMBDA, 그리고 “1G4_a58b61” TR(고전적 TR)(IMGT/3Dstructure-DB: 2p5e)의 V-BETA와 V-ALPHA(왼쪽부터 오른쪽으로 열 1–4)는 MH1 HLA-A<em>02:01이 제시하는 NY-ESO-1 노나머 펩타이드 SLLMWITQC(“리간드”)를 표적으로 한다(마지막 행) [148]. 위에서 아래로 다음이 제시된다. 1. V 도메인(VH, V-LAMBDA, V-BETA, V-ALPHA)과 펩타이드 리간드 사이의 접촉. 2. V 도메인과 MH1 G-ALPHA1 도메인 사이의 접촉. 3. V 도메인과 MH1 G-ALPHA2 도메인 사이의 접촉. 4. CDR-IMGT 길이(대괄호 안)와 함께 한 층으로 표현한 V 도메인의 IMGT Collier de Perles: VH [8.8.12], V-LAMBDA [9.3.9], V-BETA [5.6.12], V-ALPHA [6.7.13], 그리고 생식계열 유전자와 비교한 동일성 비율과 함께 재배열된 V 및 J 유전자와 대립유전자. 5. V 도메인(VH, V-LAMBDA, V-BETA, V-ALPHA)의 수소 결합과 함께 두 층으로 표현한 IMGT Collier de Perles(IMGT/3Dstructure-DB: 3gif, 2p5e). 6. NY-ESO-1 펩타이드 SLLMWITQC와 MH1 HLA-A</em>02:01 홈(pMH 접촉 부위)의 접촉(마지막 행, IMGT/3Dstructure-DB: 3gif(1열) 및 2p5e(3열)), 그리고 MH1 HLA-A*02:01 G-ALPHA1 및 G-ALPHA2 도메인의 IMGT Collier de Perles(마지막 행, IMGT/3Dstructure-DB: 3gif(2열) 및 2p5e(4열)). CDR1-IMGT, CDR2-IMGT, CDR3-IMGT는 IMGT 색상 메뉴를 따른다(VH와 V-BETA는 각각 적색, 주황색, 자주색; VL, 여기서는 V-LAMBDA와 V-ALPHA는 각각 청색, 녹색, 청록색) (M.-P. Lefranc 및 G. Lefranc, LIGM, IMGT®(국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org)의 창립자 겸 저자, 허가를 받아 사용)</p>
+<p>그림 19 계속</p>
+<p>그림 19 peptide-HLA를 함께 표적으로 하는 TR 모방 항체와 고전적 TR의 접촉 분석 및 IMGT Collier de Perles [144]. “3M4E5” IG Fab(TR 모방 항체)(IMGT/3Dstructure-DB: 3gif)의 VH와 V-LAMBDA, 그리고 “1G4_a58b61” TR(고전적 TR)(IMGT/3Dstructure-DB: 2p5e)의 V-BETA와 V-ALPHA(왼쪽부터 오른쪽으로 열 1–4)는 MH1 HLA-A<em>02:01이 제시하는 NY-ESO-1 노나머 펩타이드 SLLMWITQC(“리간드”)를 표적으로 한다(마지막 행) [148]. 위에서 아래로 다음이 제시된다. 1. V 도메인(VH, V-LAMBDA, V-BETA, V-ALPHA)과 펩타이드 리간드 사이의 접촉. 2. V 도메인과 MH1 G-ALPHA1 도메인 사이의 접촉. 3. V 도메인과 MH1 G-ALPHA2 도메인 사이의 접촉. 4. CDR-IMGT 길이(대괄호 안)와 함께 한 층으로 표현한 V 도메인의 IMGT Collier de Perles: VH [8.8.12], V-LAMBDA [9.3.9], V-BETA [5.6.12], V-ALPHA [6.7.13], 그리고 생식계열 유전자와 비교한 동일성 비율과 함께 재배열된 V 및 J 유전자와 대립유전자. 5. V 도메인(VH, V-LAMBDA, V-BETA, V-ALPHA)의 수소 결합과 함께 두 층으로 표현한 IMGT Collier de Perles(IMGT/3Dstructure-DB: 3gif, 2p5e). 6. NY-ESO-1 펩타이드 SLLMWITQC와 MH1 HLA-A</em>02:01 홈(pMH 접촉 부위)의 접촉(마지막 행, IMGT/3Dstructure-DB: 3gif(1열) 및 2p5e(3열)), 그리고 MH1 HLA-A*02:01 G-ALPHA1 및 G-ALPHA2 도메인의 IMGT Collier de Perles(마지막 행, IMGT/3Dstructure-DB: 3gif(2열) 및 2p5e(4열)). CDR1-IMGT, CDR2-IMGT, CDR3-IMGT는 IMGT 색상 메뉴를 따른다(VH와 V-BETA는 각각 적색, 주황색, 자주색; VL, 여기서는 V-LAMBDA와 V-ALPHA는 각각 청색, 녹색, 청록색) (M.-P. Lefranc 및 G. Lefranc, LIGM, IMGT®(국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org)의 창립자 겸 저자, 허가를 받아 사용)</p>
 <h3 id="9-인간-ig-사슬의-동종이형"><a class="header" href="#9-인간-ig-사슬의-동종이형">9 인간 IG 사슬의 동종이형</a></h3>
-<p>인간 IG 동종이형(allotype)은 인간 IG 중쇄와 경쇄에서 혈청학적으로, 전통적으로는 혈구응집 억제법으로 판정되는 항원 결정기(또는 ‘표지’)이다. 동종이형은 gamma1, gamma2, gamma3, alpha2 중쇄(각각 G1m, G2m, G3m, A2m 동종이형으로 지정)와 카파 경쇄(Km 동종이형)에서 확인되었다 [99, 100]. Gm 및 Am 동종이형은 집단유전학에서 가장 강력한 도구 가운데 하나였고 [99, 100, 149–153], 인간 IGHC 유전자의 분자적 특성 규명(유전자 전환, 복제수 변이 또는 CNV, 유전자 순서)에 결정적으로 기여했다 [154–162](참고 13 참조). 동종이형은 키메라 항체나 인간화 항체의 특정 위치에서 잠재적으로 면역원성이 있는 아미노산을 규명하는 데 사용되어 왔다 [94–96]. 동종이형 및 대립유전자 다형성 아미노산은 질량분석법으로 단백질 서열에서 동정되었다 [97, 98]. 동종이형은 아미노산 및 형태 변화와 관련하여 다형성 IG 사슬의 면역원성을 이해하는 주요 체계를 이룬다 [99, 100]. C-DOMAIN에 대한 IMGT 고유 번호 체계는 Gm, Am, Km 동종이형에 대한 표준화된 기술을 제공하고, G1m, G2m, G3m, A2m, Km 동종이형과 IGHG1, IGHG2, IGHG3, IGHA2, IGKC 대립유전자 사이의 상관관계를 최초로 확립함으로써 항체 공학과 인간화에 기여했다 [99, 100](Table 6). 이 정보는 염기서열 분석으로 얻은 다형성 데이터 [155]와 항체 단백체 분석에서의 동종이형 특성 규명 [97, 98]을 해석하는 데 특히 유용하다.</p>
+<p>인간 IG 동종이형(allotype)은 인간 IG 중쇄와 경쇄에서 혈청학적으로, 전통적으로는 혈구응집 억제법으로 판정되는 항원 결정기(또는 ‘표지’)이다. 동종이형은 gamma1, gamma2, gamma3, alpha2 중쇄(각각 G1m, G2m, G3m, A2m 동종이형으로 지정)와 카파 경쇄(Km 동종이형)에서 확인되었다 [99, 100]. Gm 및 Am 동종이형은 집단유전학에서 가장 강력한 도구 가운데 하나였고 [99, 100, 149–153], 인간 IGHC 유전자의 분자적 특성 규명(유전자 전환, 복제수 변이 또는 CNV, 유전자 순서)에 결정적으로 기여했다 [154–162](참고 13 참조). 동종이형은 키메라 항체나 인간화 항체의 특정 위치에서 잠재적으로 면역원성이 있는 아미노산을 규명하는 데 사용되어 왔다 [94–96]. 동종이형 및 대립유전자 다형성 아미노산은 질량분석법으로 단백질 서열에서 동정되었다 [97, 98]. 동종이형은 아미노산 및 형태 변화와 관련하여 다형성 IG 사슬의 면역원성을 이해하는 주요 체계를 이룬다 [99, 100]. C-DOMAIN에 대한 IMGT 고유 번호 체계는 Gm, Am, Km 동종이형에 대한 표준화된 기술을 제공하고, G1m, G2m, G3m, A2m, Km 동종이형과 IGHG1, IGHG2, IGHG3, IGHA2, IGKC 대립유전자 사이의 상관관계를 최초로 확립함으로써 항체 공학과 인간화에 기여했다 [99, 100](표 6). 이 정보는 염기서열 분석으로 얻은 다형성 데이터 [155]와 항체 단백체 분석에서의 동종이형 특성 규명 [97, 98]을 해석하는 데 특히 유용하다.</p>
 <p>IgG1은 치료용 항체에서 가장 흔한 아형으로, H-gamma1 사슬의 불변 영역은 Homo sapiens IGHG1<em>01(100%), G1m17,1(CH1 K120 (214), CH3 D12 (356), L14 (358)), Homo sapiens IGHG1</em>03(100%), G1m3, nG1m1(CH1 R120 (214), CH3 E12 (356), M14 (358)), 또는 조작 변이체 IGHG1*03v, G1m3&gt;G1m17, nG1m1(CH1 R120&gt;K (214), CH3 E12 (356), M14 (358))에 의해 암호화된다(괄호 안의 숫자는 Eu-IMGT 위치이다 [102])(IMGT Scientific chart https://www.imgt.org/IMGTScientificChart/ &gt; 2. Numbering &gt; Correspondence between C numberings).</p>
 <p>H-gamma2 사슬의 불변 영역은 Homo sapiens IGHG2<em>01(100%), G2m..(CH2 V45.1 (282)) 또는 조작 변이체 IGHG2</em>02v, G2m23 &gt; G2m..(CH2 M45.1 &gt; V (282))에 의해 암호화된다(IMGT Repertoire https://www.imgt.org/IMGTrepertoire/ &gt; 4. Allotypes &gt; IGHC: human (Homo sapiens) &gt; G2m allotypes &gt; G2m23 allotype and G2m..). H-gamma3 사슬은 길고 다형성이 큰 힌지(4개 엑손 힌지의 경우 62개 아미노산) 때문에 치료용 항체에서는 거의 사용되지 않지만, Homo sapiens IGHG3<em>01, G3m5</em>(G3m5,10,11,13,14,26,27) CH3 S44 (384), M84 (397), Q98 (419), I101 (422), R115 (435), F116 (436)에 의해 암호화되는 불변 영역이 보고되어 있다(다른 아이소타입과 비교할 때 괄호 안의 숫자는 CH3의 Eu-IMGT 위치이다 [102]. IMGT G3m 대립유전자 나비 표현 [99, 100]은 IMGT Repertoire https://www.imgt.org/IMGTrepertoire/ &gt; 4. Allotypes &gt; IGHC: Human (Homo sapiens) &gt; G3m allotypes에서 확인할 수 있다.</p>
-<p>Table 6 IGHG1 대립유전자와 G1m 대립유전자의 대응 관계</p>
+<p>표 6 IGHG1 대립유전자와 G1m 대립유전자의 대응 관계</p>
 <p>G1m 동종이형 또는 G1m 대립유전자에 관여하는 아미노산을 지닌 IGHG1 대립유전자, 즉 항체 시약으로 면역원성이 실험적으로 입증된 대립유전자만을 제시하였다 [99, 100].</p>
 <div class="table-wrapper">
 <table>
@@ -972,9 +979,9 @@ QUEST</p>
 <p>10 이펙터 특성, 반감기 및 치료 항체의 구조를 위한 IGHG 조작 변이체</p>
 <p>IG 중쇄의 IGHG 불변 영역에 있는 아미노산은 치료용 단일클론항체(mAb)의 이펙터 특성, 기능 및 구조를 바꾸기 위해 흔히 조작된다 [101, 102]. 아미노산 변화는 항체 의존성 세포성 세포독성(ADCC), 항체 의존성 세포성 식세포작용(ADCP), 보체 의존성 세포독성(CDC), 반감기 증가 또는 감소, half-IG 교환, 그리고 동일 세포에서 항원과 FcγR의 동시 결합을 통한 B 세포 억제에 관여하는 위치에 도입된다 [101, 102](IMGT Biotechnology page https://www.imgt.org/IMGTbiotechnology/ &gt; Antibody glycosylation and effector properties &gt; Amino acid positions involved in ADCC, ADCP, CDC, half-life, and half-IG exchange).</p>
 <p>이러한 특성과 기능을 바탕으로 IMGT 조작 변이체는 네 범주에 대응하는 18가지 유형으로 분류되었다 [101, 102]. 첫 번째 범주인 “이펙터(Effector)”(유형 1–8)는 이펙터 특성에 영향을 주는 변이체를 가리킨다. 1. ADCC 감소, 2. ADCC 증강, 3. ADCC 및 ADCP 증강, 4. CDC 증강, 5. CDC 감소, 6. ADCC 및 CDC 감소, 7. FcγRIIB 결합 증가 및 B 세포 억제(동일 세포에서 항원과 FcγR의 동시 결합), 8. CH2 84.4 글리코실화 녹아웃. 두 번째 범주인 “반감기(Half-life)”(유형 9)는 반감기에 영향을 주는 변이체를 가리킨다(대부분 반감기를 늘리거나, 일부는 줄인다). 세 번째 범주인 “물리화학적 특성(Physicochemical properties)”(유형 10)에는 Protein A 결합의 소실, 열 안정성, pI, 산 유도 응집의 감소 같은 특성이 포함된다. 네 번째 범주인 “구조(Structure)”(유형 11–18)는 단일특이성, 이중특이성 또는 다중특이성 항체의 안정성이나 구조에 영향을 주는 변이체를 가리키며 다음을 포함한다. 11. scFv를 비롯한 도메인 안정화를 위한 추가 가교 형성, 12. IgG4 half-IG 교환 방지, 13. 헥사머화, 14. knobs-into-holes 및 이중특이성 항체 H–H 이종이량체화 증강, 15. H–L 간 및/또는 H–H 간 이황화 결합의 억제, 16. 부위특이적 약물 부착(예: 추가 시스테인), 17. 이중특이성 항체의 H–L 이종쌍 형성 증강, 18. 이중특이성 IgG의 half-IG 교환 제어 [101, 102].</p>
-<p>표준화된 IMGT 조작 변이체 명명법 [101, 102]은 이펙터 특성(ADCC, ADCP, CDC), 반감기, 치료용 단일클론항체의 구조와 관련된 조작 항체 변이체를 더 쉽게 비교할 수 있도록 마련되었다. IMGT 조작 변이체 이름은 종(예: Homo sapiens의 경우 Homsap), 변이체 유형(1부터 18까지의 숫자), 유전자 이름 약어(예: IGHG1의 경우 G1), 그리고 숫자가 붙은 문자 “v”(예: Homsap 1-G1v1)로 구성된다. 변이체 이름에 덧붙는 IMGT 조작 변이체 정의는 각 조작된 AA 변화마다 도메인, 한 글자 약어로 표기한 AA [83]와 C 도메인에 대한 IMGT 고유 번호 체계 [53]에 따른 위치, 그 뒤에 괄호로 묶인 Eu-IMGT 위치를 포함한다(예: Homsap 1-G1v1, CH2 P1.4 (233)) [101, 102](Table 7). 치료용 항체의 WHO INN 기술 [42–44]에서는 Eu-IMGT 위치 대신 항체 사슬 서열에서의 AA 변화 위치를 사용한다. Fc 조작 변이체의 표준화된 특성 기술(Table 7)에는 또한 (1) IGHG CH 도메인의 IMGT AA 변화(예: CH2 E1.4 &gt; P), (2) Eu-IMGT 위치에서의 AA 변화(예: E233P), (3) IMGT 고유 번호 체계 [53]에 따른 위치와 함께 유전자 및 도메인에서 확인할 수 있는 IMGT 위상학적 모티프 서열로서, 변화에 관여하는 AA를 각각 변화 전에는 적색, 변화 후에는 녹색으로 굵게 강조하여 표시한 것(예: IGHG1 CH2 1.6–3 APELLGGPS &gt; APPLLGGPS. 모티프에서 밑줄 친 아미노산은 C 도메인에 대한 IMGT 고유 번호 체계 [53]의 추가 위치에 해당하며, 예컨대 APELLG와 APPLLG는 1.6, 1.5, 1.4, 1.3, 1.2, 1.1에 해당한다), 그리고 (4) “특성 및 기능”(변이체당 최소 하나, 최대 세 개)과 가능한 경우 3D 구조가 포함된다(Table 7) [101, 102].</p>
+<p>표준화된 IMGT 조작 변이체 명명법 [101, 102]은 이펙터 특성(ADCC, ADCP, CDC), 반감기, 치료용 단일클론항체의 구조와 관련된 조작 항체 변이체를 더 쉽게 비교할 수 있도록 마련되었다. IMGT 조작 변이체 이름은 종(예: Homo sapiens의 경우 Homsap), 변이체 유형(1부터 18까지의 숫자), 유전자 이름 약어(예: IGHG1의 경우 G1), 그리고 숫자가 붙은 문자 “v”(예: Homsap 1-G1v1)로 구성된다. 변이체 이름에 덧붙는 IMGT 조작 변이체 정의는 각 조작된 AA 변화마다 도메인, 한 글자 약어로 표기한 AA [83]와 C 도메인에 대한 IMGT 고유 번호 체계 [53]에 따른 위치, 그 뒤에 괄호로 묶인 Eu-IMGT 위치를 포함한다(예: Homsap 1-G1v1, CH2 P1.4 (233)) [101, 102](표 7). 치료용 항체의 WHO INN 기술 [42–44]에서는 Eu-IMGT 위치 대신 항체 사슬 서열에서의 AA 변화 위치를 사용한다. Fc 조작 변이체의 표준화된 특성 기술(표 7)에는 또한 (1) IGHG CH 도메인의 IMGT AA 변화(예: CH2 E1.4 &gt; P), (2) Eu-IMGT 위치에서의 AA 변화(예: E233P), (3) IMGT 고유 번호 체계 [53]에 따른 위치와 함께 유전자 및 도메인에서 확인할 수 있는 IMGT 위상학적 모티프 서열로서, 변화에 관여하는 AA를 각각 변화 전에는 적색, 변화 후에는 녹색으로 굵게 강조하여 표시한 것(예: IGHG1 CH2 1.6–3 APELLGGPS &gt; APPLLGGPS. 모티프에서 밑줄 친 아미노산은 C 도메인에 대한 IMGT 고유 번호 체계 [53]의 추가 위치에 해당하며, 예컨대 APELLG와 APPLLG는 1.6, 1.5, 1.4, 1.3, 1.2, 1.1에 해당한다), 그리고 (4) “특성 및 기능”(변이체당 최소 하나, 최대 세 개)과 가능한 경우 3D 구조가 포함된다(표 7) [101, 102].</p>
 <p>IMGT 조작 변이체는 해당 유전자의 *01 대립유전자와 비교하여 분류하며, 그 효과가 대립유전자에 무관한 경우에는 다른 대립유전자의 아미노산(AA) 변화를 기술하기 위한 기준으로 삼는다. 이러한 경우 동일 종의 같은 유전자에 속한 모든 대립유전자에 동일한 변이체(v) 번호를 사용한다.</p>
-<p>Table 7에 제시된, 치료용 항체에서 발견되는 Fc 조작 변이체의 예 [101, 102]는 다음과 같다.</p>
+<p>표 7에 제시된, 치료용 항체에서 발견되는 Fc 조작 변이체의 예 [101, 102]는 다음과 같다.</p>
 <ol>
 <li>
 <p>ADCC 및 CDC 감소: Homsap 6-G1v4 CH2 A114(CH2 P114&gt;A (329)); Homsap 6-G2v3 CH2 A1.2, A1, S2, A30, L92, S115, S116(CH2 V1.2&gt;A (235), G1&gt;A (237), P2&gt;S (238), H30&gt;A (268), V92&gt;L (309), A115&gt;S (330), P116&gt;S (331)); Homsap 6-G4v4 CH2 A1.3, A1.2(CH2 F1.3&gt;A (234), L1.2&gt;A (235),</p>
@@ -989,7 +996,7 @@ QUEST</p>
 <p>N-글리코실화 부위 제거: Homsap 8-G4v36 CH2 Q84.4(CH2 N84.4&gt;Q (297)).</p>
 </li>
 </ol>
-<p>Table 7 치료용 항체에서 발견되는 IMGT 조작 Fc 변이체의 예 [101, 102]</p>
+<p>표 7 치료용 항체에서 발견되는 IMGT 조작 Fc 변이체의 예 [101, 102]</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2196,7 +2203,7 @@ nanobody.save(output_file)
 <p>파라토프(paratope)를 찾아 철저히 분석한 후, non-bond interaction 패널을 통해 상호작용에 관여하는 잔기를 선택한다. 항체 또는 나노바디의 CDR에 속하는 상호작용의 핵심 잔기를 선택한다. 그런 다음 Graphics 화면에서 이 잔기들을 선택한다. Macromolecules의 Design Protein 도구 패널에서 “Calculate Mutation Energy (Binding)” 프로토콜을 열어야 한다. Input Typed Molecule에서 복합체 이름을 참조하고, 항체 또는 나노바디의 체인을 Ligand chain으로 설정한다. 그런 다음 Mutation Sites로 첫 번째 실행에서 Single Mutations을 선택하며, 이는 그림 3에 나타낸 것과 같다. Mutations에서 돌연변이를 정의하면 선택된 잔기가 표시되고, 모든 아미노산, 산성, 염기성 또는 특정 아미노산 중에서 시뮬레이션할 돌연변이를 선택할 수 있다. 실험 중이라면 모든 아미노산을 선택한다. 다만 계산 시간이 늘어난다. pH Dependent Electrostatics을 True로 설정한다. 프로토콜을 실행한다. 돌연변이 계산 후 각 돌연변이에 대한 결합 에너지 값이 계산된다. 이 ΔΔG 값은 돌연변이 시 항체가 항원에 대해 예측되는 결합 친화도를 나타낸다. 양의 ΔΔG 값은 불안정화 효과를 나타내어 결합 친화도 감소를 예측하며, 음의 ΔΔG 값은 안정화 효과를 나타내어 결합 친화도 향상을 예측한다 [57]. 음의 ΔΔG 값을 주는 돌연변이를 선택한다. 그림 3에 나타난 것처럼 안정화 돌연변이를 고려하여 두 번째로 조합 돌연변이를 실행할 수 있다. 두 번째 실행에서는 “Calculate Mutation Energy (Binding)” 프로토콜을 선택한다. 항체 또는 나노바디의 체인을 Ligand chain으로 설정한다. 그런 다음 Mutation Sites에서 All Selected Residues을 선택한다. Mutations에서 첫 번째 실행 결과를 기반으로 돌연변이를 정의한다. pH Dependent Electrostatics을 True로 설정한 후 프로토콜을 실행한다.</p>
 <p>결합 친화도 향상(Enhancing Binding Affinity)</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p91_1_8135.png" alt=""><span class="img-wrapper"><img src="images/fig_p91_1_8135.png" alt=""></span></label></p>
-<p>Fig. 3 Workflow for affinity maturation from point to multiple mutations</p>
+<p>그림 3 Workflow for affinity maturation from point to multiple mutations</p>
 <p>추가 검증: 돌연변이 후 항체/나노바디의 안정성을 예측하려면, “Calculate Mutation Energy (Binding)”에 대해 설명한 것과 유사한 “Calculate Mutation Energy (Stability)” 프로토콜을 실행해야 한다. 항체/나노바디의 접힘이 불안정화되지 않으면서 결합 친화도를 향상시킬 것으로 기대되는 돌연변이를 교차 검증한다.</p>
 <p>Diffab [41]는 항원 특이적 항체와 나노바디 설계를 위한 확산 기반 생성 모델이다(참고 17 참조).</p>
 <p>3.3.2 확산 모델: Diffab [41]</p>
@@ -2274,8 +2281,8 @@ SpH(pH )
 <p>• 응집 경향 표면(Aggregation Propensity Surface): 이 표면은 원자별 응집 점수에 따라 색상이 지정된다. 응집에 더 취약할 것으로 예측되는 영역은 그림 4에 나타난 것처럼 빨간색이다. Predict Protein Formulation Properties 도구 패널의 View Aggregation Sites 시각화 도구를 사용하여 응집 부위에 대한 상세 분석을 수행할 수 있다.</p>
 <p>• 전하 지도 표면(Charge Map Surface): 이 표면은 잔기 표면 전하 지도 점수에 따라 색상이 지정된다. 항체 구조의 경우 Fv 영역의 음의 정전기적 패치가 더 높은 점도와 상관관계가 있으며, 이들은 빨간색이다. 또한 Hierarchy View에는 Active QMap Score Sites와 Negative Active QMap Score Sites 그룹이 포함되어 있다. 표준 Discovery Studio 기능을 사용하여 선택하고 집중할 수 있다. 표면은 투명하며 원자들도 QMap 속성을 사용하여 색상이 지정되어 부위 그룹 분석을 용이하게 한다. 이는 그림 5에 나타난 것과 같다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p95_1_8313.png" alt=""><span class="img-wrapper"><img src="images/fig_p95_1_8313.png" alt=""></span></label></p>
-<p>Fig. 4 Aggregation Propensity Surface</p>
-<p>Fig. 5 Charge Map Surface</p>
+<p>그림 4 Aggregation Propensity Surface</p>
+<p>그림 5 Charge Map Surface</p>
 <h4 id="35-항체-인간화"><a class="header" href="#35-항체-인간화">3.5 항체 인간화</a></h4>
 <p>with Discovery Studio</p>
 <p>“Predict Humanizing Mutations” 프로토콜은 쿼리 항체 시퀀스를 받아, 더 인간적인 형태로 만들기 위한 돌연변이를 제안한다.</p>
@@ -2288,9 +2295,9 @@ SpH(pH )
 <p>이 보고서에는 쿼리 시퀀스의 각 잔기와 가능한 치환에 대한 풍부한 데이터가 포함되어 있으며, 이는 그림 7에 나타난 것과 같다. 쿼리 셀의 링크를 사용하여 세부 사항을 검토한다. 특히, 인간 빈도 통계에서 생식계열 유전자와 일치하지 않으면서 발생률이 낮은(&lt;5%) 프레임워크 위치인 hotspots에 주의를 기울인다.</p>
 <p>3.5.1 Interactive Residue Analysis Reports</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p97_1_8351.png" alt=""><span class="img-wrapper"><img src="images/fig_p97_1_8351.png" alt=""></span></label></p>
-<p>Fig. 6 Predict Humanizing Mutations protocol</p>
+<p>그림 6 Predict Humanizing Mutations protocol</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p98_1_8381.png" alt=""><span class="img-wrapper"><img src="images/fig_p98_1_8381.png" alt=""></span></label></p>
-<p>Fig. 7 Results analysis of the ‘Predict Humanizing Mutations’ protocol</p>
+<p>그림 7 Results analysis of the ‘Predict Humanizing Mutations’ protocol</p>
 <p>쿼리 도메인의 각 잔기 위치에 대해 메인 테이블에는 다음이 표시된다:</p>
 <p>• Kabat 및 IMGT 잔기 번호와 CDR 영역</p>
 <p>• 쿼리에서 발견된 잔기 유형</p>
@@ -3561,15 +3568,15 @@ mutations with FEP in protein–protein interfaces. J Mol Biol 431(7):1481–149
 <p>Forward and reverse primers for first amplification of HC and</p>
 </li>
 </ol>
-<p>LC (see Table 1).</p>
+<p>LC (see 표 1).</p>
 <ol start="4">
 <li>Forward and reverse primers for second amplification of HC</li>
 </ol>
-<p>and LC with restriction endonuclease sites (see Table 2).</p>
+<p>and LC with restriction endonuclease sites (see 표 2).</p>
 <ol start="5">
 <li>10 mM dNTP 혼합액.</li>
 </ol>
-<p>Table 1
+<p>표 1
 Primers for first amplification of Fab HC and LC gene repertoire</p>
 <p>Primer name
 Primer sequence</p>
@@ -3623,7 +3630,7 @@ Primer sequence</p>
 5’- TGA ACA TTC CGT AGG GGC AAC TG -3’</p>
 <p>Fab Kappa CL Rv
 5’- ACA CTC TCC CCT GTT GAA GCT CTT -3’</p>
-<p>Table 2
+<p>표 2
 Primers with restriction endonucleases site for second amplification</p>
 <p>Primer name
 Primer sequence</p>
@@ -3686,7 +3693,7 @@ CAG TCT CC -3’</p>
 5’- TGT GAC AAA GTC GAC G GAT ATT GTG MTG ACB
 CAG WCT CC -3’</p>
 <p>(continued)</p>
-<p>Table 2
+<p>표 2
 continued</p>
 <p>Primer name
 Primer sequence</p>
@@ -4044,7 +4051,7 @@ Monoclonal Phage ELISA</p>
 <li>pLABEL-Fab 배지와 Fab HC(중쇄 하부 영역) repertoire를 NcoI와 MluI로 결합(double digest)하여 37 °C에서 하룻밤 동안 반응한 후 실온에서 인큐베이션 한다 (see Note 10). 반응을 65 °C에서 20분 동안 가열하여 효소를 비활성화한다 (see Note 11).</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p153_1_11523.png" alt=""><span class="img-wrapper"><img src="images/fig_p153_1_11523.png" alt=""></span></label></p>
-<p>Fig. 1 Fab 라이브러리 구축 과정의 개략도. peripheral 혈구 분리군(PBMC)을 RNA 추출용으로 분리한다. 총 RNA는 다음 reverse transcribe를 통해 cDNA로 변환된다. cDNA에서 설계한 primers를 사용해 Fab LC와 Fab HC repertoire가 각각 PCR amplificate 하여 확인된다. Fab HC는 phagemid에 cloning하여 중간 mini-라이브러리를 생성한 후, Fab LC가 intermediate phagemid에 cloning되어 최종 Fab 라이브러리를 구축한다.</p>
+<p>그림 1 Fab 라이브러리 구축 과정의 개략도. peripheral 혈구 분리군(PBMC)을 RNA 추출용으로 분리한다. 총 RNA는 다음 reverse transcribe를 통해 cDNA로 변환된다. cDNA에서 설계한 primers를 사용해 Fab LC와 Fab HC repertoire가 각각 PCR amplificate 하여 확인된다. Fab HC는 phagemid에 cloning하여 중간 mini-라이브러리를 생성한 후, Fab LC가 intermediate phagemid에 cloning되어 최종 Fab 라이브러리를 구축한다.</p>
 <ol start="2">
 <li>
 <p>double-digest 된 pLABEL-Fab 배지에 alkaline phosphatase를 5 U 가하여 37 °C에서 1 시간 동안 인큐베이션 한다. 반응을 80 °C에서 2 분 동안 가열 안정화 한다.</p>
@@ -4652,15 +4659,15 @@ kinetic analysis of high affinity antibodies. J Biol</p>
 <p>Forward and reverse primers for first amplification of VH and</p>
 </li>
 </ol>
-<p>VL (see Table 1).</p>
+<p>VL (see 표 1).</p>
 <ol start="4">
 <li>Forward and reverse primers for second amplification of VH</li>
 </ol>
-<p>and VL with restriction endonuclease sites (see Table 2).</p>
+<p>and VL with restriction endonuclease sites (see 표 2).</p>
 <ol start="5">
 <li>10 mM dNTP 혼합액.</li>
 </ol>
-<p>Table 1
+<p>표 1
 Primers for first amplification of VH and VL gene repertoire</p>
 <p>Primer name
 Primer sequence</p>
@@ -4714,7 +4721,7 @@ Primer sequence</p>
 5’- TGAACATTCCGTAGGGGCAACTG -3’</p>
 <p>scFv Fab Kappa CL Rv
 5’- ACACTCTCCCCTGTTGAAGCTCTT -3’</p>
-<p>Table 2
+<p>표 2
 Primers with restriction endonucleases site for second amplification</p>
 <p>Primer name
 Primer sequence</p>
@@ -5110,11 +5117,11 @@ acid)
 <ol start="3">
 <li>cDNA는 사용 시까지 −20 °C에 보관한다.</li>
 </ol>
-<p>파지 디스플레이(phage display)에 일반적으로 사용되는 여러 형식이 있다. 그러나 중쇄(VH)와 경쇄(VL) 가변 영역으로 구성되고 유연한 펩타이드 링커로 연결된 scFv 단편이 가장 흔히 사용되는 형식이다. 합성된 cDNA는 라이브러리 클로닝을 위해 VH와 VL 레퍼토리(repertoire)를 증폭하는 주형(template)으로 사용된다. VH와 VL 모두 여러 V 유전자 패밀리가 존재하므로, 레퍼토리 증폭을 위해 여러 프라이머의 완전한 세트가 필요하다. 이를 위해 7개의 VH 프라이머, 9개의 Vλ 프라이머, 4개의 Vκ 프라이머로 구성된 사전 설계된 프라이머 세트가 사용된다(Table 1 참고).</p>
+<p>파지 디스플레이(phage display)에 일반적으로 사용되는 여러 형식이 있다. 그러나 중쇄(VH)와 경쇄(VL) 가변 영역으로 구성되고 유연한 펩타이드 링커로 연결된 scFv 단편이 가장 흔히 사용되는 형식이다. 합성된 cDNA는 라이브러리 클로닝을 위해 VH와 VL 레퍼토리(repertoire)를 증폭하는 주형(template)으로 사용된다. VH와 VL 모두 여러 V 유전자 패밀리가 존재하므로, 레퍼토리 증폭을 위해 여러 프라이머의 완전한 세트가 필요하다. 이를 위해 7개의 VH 프라이머, 9개의 Vλ 프라이머, 4개의 Vκ 프라이머로 구성된 사전 설계된 프라이머 세트가 사용된다(표 1 참고).</p>
 <h4 id="33--중쇄와-경쇄-유전자-레퍼토리-증폭"><a class="header" href="#33--중쇄와-경쇄-유전자-레퍼토리-증폭">3.3  중쇄와 경쇄 유전자 레퍼토리 증폭</a></h4>
 <ol>
 <li>
-<p>각 PCR 반응은 cDNA 200 ng, dNTP 200 µM, Fw와 Rv 프라이머(Table 1) 각 0.2 µM, MgSO₄가 포함된 Pfu 완충액 2 µL, Pfu DNA Polymerase 0.5 U로 준비한다. 반응은 dH₂O로 최종 부피 20 µL까지 채운다.</p>
+<p>각 PCR 반응은 cDNA 200 ng, dNTP 200 µM, Fw와 Rv 프라이머(표 1) 각 0.2 µM, MgSO₄가 포함된 Pfu 완충액 2 µL, Pfu DNA Polymerase 0.5 U로 준비한다. 반응은 dH₂O로 최종 부피 20 µL까지 채운다.</p>
 </li>
 <li>
 <p>PCR 프로그램은 다음과 같이 설정한다: 초기 변성 95 °C (2분), 30회 증폭 사이클(변성 95 °C, 사이클당 30초), 어닐링 55 °C 또는 62 °C (30초), 신장 72 °C (45초), 최종 신장 72 °C (5분) (Note 6 참고).</p>
@@ -5126,7 +5133,7 @@ acid)
 <p>각 정제된 PCR 산물의 농도를 확인한 후 2차 증폭 단계로 진행한다. 2차 증폭 단계는 클로닝을 위한 제한 효소(restriction endonuclease) 부위를 도입하기 위해 수행된다. 또는 DNA를 사용 시까지 −20 °C에 보관한다.</p>
 </li>
 <li>
-<p>2차 증폭을 위해 각 PCR 반응은 정제된 VH 또는 LC 20 µg, dNTP 200 µM, Fw와 Rv 프라이머(Table 2) 각 0.2 µM, ThermoPol® 완충액 2 µL, Vent® DNA Polymerase 0.4 U로 준비한다. dH₂O로 반응을 20 µL까지 채운다. 이 단계에서 LC는 특정 LC(카파 또는 람다)에 해당하는 Rv 프라이머로 증폭되어 가변 도메인(VL domain)만 포함하도록 단편을 짧게 만든다(Note 7 참고).</p>
+<p>2차 증폭을 위해 각 PCR 반응은 정제된 VH 또는 LC 20 µg, dNTP 200 µM, Fw와 Rv 프라이머(표 2) 각 0.2 µM, ThermoPol® 완충액 2 µL, Vent® DNA Polymerase 0.4 U로 준비한다. dH₂O로 반응을 20 µL까지 채운다. 이 단계에서 LC는 특정 LC(카파 또는 람다)에 해당하는 Rv 프라이머로 증폭되어 가변 도메인(VL domain)만 포함하도록 단편을 짧게 만든다(Note 7 참고).</p>
 </li>
 <li>
 <p>PCR 프로그램은 다음과 같다: 초기 변성 95 °C (2분), 30회 증폭 사이클(변성 95 °C, 사이클당 30초), 어닐링 55 °C 또는 62 °C (30초), 신장 72 °C (45초), 최종 신장 72 °C (5분) (Note 6 참고).</p>
@@ -9312,7 +9319,7 @@ https://doi.org/10.1016/j.ab.2016.04.018</p>
 <p>3.2.1  첫 번째 PCR: 바코딩</p>
 <ol>
 <li>
-<p>각 웰을 서로 구분할 수 있도록 서로 다른 바코드를 도입하는 초기 PCR용 프라이머를 선택한다(Table 1; 참고 7).</p>
+<p>각 웰을 서로 구분할 수 있도록 서로 다른 바코드를 도입하는 초기 PCR용 프라이머를 선택한다(표 1; 참고 7).</p>
 </li>
 <li>
 <p>항체 결합 파지에서 방출된 DNA를 주형(template)으로 사용한다. 아래 설명과 같이 새 96-well 플레이트에서 각 웰의 PCR 반응을 준비한다(참고 8 참조).</p>
@@ -9369,7 +9376,7 @@ https://doi.org/10.1016/j.ab.2016.04.018</p>
 <p>3.2.2  두 번째 PCR: 인덱싱</p>
 <ol>
 <li>
-<p>서로 다른 플레이트에 해당하는 서로 다른 인덱스를 도입하는 두 번째 PCR용 프라이머를 선택한다(Table 2; 참고 7).</p>
+<p>서로 다른 플레이트에 해당하는 서로 다른 인덱스를 도입하는 두 번째 PCR용 프라이머를 선택한다(표 2; 참고 7).</p>
 </li>
 <li>
 <p>첫 번째 PCR에서 정제된 DNA를 주형으로 사용한다. 아래 설명과 같이 새 96-well 플레이트에서 각 웰의 두 번째 PCR을 준비한다(참고 9 참조).</p>
@@ -10274,7 +10281,7 @@ $$\text{선형 적합도의 } R^2 : R^2 &gt; 0.9$$</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p327_1_21995.png" alt=""><span class="img-wrapper"><img src="images/fig_p327_1_21995.png" alt=""></span></label></p>
 <p>그림 3 두 인간화 IgG1 mAb의 인간 FcRn 결합에서 얻은 다중 사이클 동력학 센서그램과 친화도 그래프의 대표적인 중첩 결과. 두 mAb는 37~3000 nM 범위의 3배 연속 희석으로 다섯 농도에서 주입했다. mAb A는 pH 6.0에서 KD가 611 nM이고 pH 7.4에서 결합이 검출되지 않는 인간 IgG1의 예상 결합 프로파일을 보여 준다. mAb B는 pH 6.0에서 더 높은 겉보기 친화도(KD 199 nM)와 pH 7.4에서 상당한 잔류 결합을 보이는, 거동이 불량한 인간 IgG1의 예이다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p327_1_21995.png" alt=""><span class="img-wrapper"><img src="images/fig_p327_1_21995.png" alt=""></span></label></p>
-<p>Fig. 3 Representative overlay of multi-cycle kinetics sensorgrams and affinity plots from binding of two humanized IgG1 mAbs to human FcRn. Both mAbs are injected at five concentrations from threefold serial dilutions ranging from 37 to 3000 nM. mAb A illustrates the expected binding profile of a human IgG1 with a KD value of 611 nM at pH 6.0 and no binding detected at pH 7.4. mAb B is an example of poorly behaving human IgG1 showing higher apparent affinity at pH 6.0 (KD value of 199 nM) and a substantial residual binding at pH 7.4</p>
+<p>그림 3 Representative overlay of multi-cycle kinetics sensorgrams and affinity plots from binding of two humanized IgG1 mAbs to human FcRn. Both mAbs are injected at five concentrations from threefold serial dilutions ranging from 37 to 3000 nM. mAb A illustrates the expected binding profile of a human IgG1 with a KD value of 611 nM at pH 6.0 and no binding detected at pH 7.4. mAb B is an example of poorly behaving human IgG1 showing higher apparent affinity at pH 6.0 (KD value of 199 nM) and a substantial residual binding at pH 7.4</p>
 <h3 id="4--참고-5"><a class="header" href="#4--참고-5">4  참고</a></h3>
 <ol>
 <li>
@@ -12786,7 +12793,7 @@ Rev: 5′GAGCCTCGAAGATGTCGTTCAGACCGCGGCCGCTCCCGATGAAAC3′.
 <p>유전자 증폭기(thermal cycler).</p>
 </li>
 <li>
-<p>중합효소 연쇄 반응(PCR)용 효소 및 PCR 프라이머로 사용되는 올리고뉴클레오티드 (참고 8 참조).</p>
+<p>중합효소 연쇄 반응(PCR)용 효소 및 PCR 프라이머로 사용되는 올리고뉴클레오타이드 (참고 8 참조).</p>
 </li>
 <li>
 <p>DpnI 제한효소.</p>
@@ -15308,7 +15315,7 @@ L × W
 <p>종양 세포주가 생물발광 마커 또는 효소(예: 반딧불이 루시퍼라아제, firefly luciferase)를 발현하는 경우, 생물발광 이미징을 통해 종양 성장을 모니터링할 수 있다. 이를 위해서는 생물발광 이미징 장치(예: IVIS)에 접근해야 한다. 생물발광 이미징에서는 많은 요인이 빛 방출에 영향을 미칠 수 있으므로, 먼저 선택한 모델에 대한 동역학 곡선을 생성하여 과학적 재현성과 정확성을 보장하는 것이 중요하다. 이 동역학 곡선은 이후 기질 주입과 이미징 사이의 최적 시간 간격을 결정하는 데 사용된다. 아래에 제시된 프로토콜은 반딧불이 루시퍼라아제의 생물발광 이미징을 위한 예시이다.</p>
 <p>종양 성장 모니터링</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p485_1_32514.png" alt=""><span class="img-wrapper"><img src="images/fig_p485_1_32514.png" alt=""></span></label></p>
-<p>Fig. 13 Tumor growth curves. Theoretical tumor growth curves generated by regular caliper measurements
+<p>그림 13 Tumor growth curves. Theoretical tumor growth curves generated by regular caliper measurements
 following subcutaneous injection into the mouse flank of 0.5 million (green), 1 million (red) or 2.5 million (blue)
 tumor cells</p>
 <p>A)	 동역학 곡선 생성</p>
@@ -15360,13 +15367,13 @@ tumor cells</p>
 <ol start="7">
 <li>종양 세포 주입 후 일수(X축, 그림 13과 동일)를 발광 측정값(총 플럭스[TOTAL FLUX, p/s], Y축)과 대비하여 종양 성장 곡선을 만들 수 있다.</li>
 </ol>
-<p>종양이 ACT(입양 세포 이식, adoptive cell transfer) 연구에 적합한 크기 범위에 도달하면, 마우스를 편향 없이 그룹화하고 각 그룹 간 평균 종양 부피가 유의하게 차이 나지 않도록 해야 한다(Table 2). 코호트 내 마우스의 체중이나 연령이 다양하다면 동물 그룹화 시에도 이를 고려해야 한다.</p>
+<p>종양이 ACT(입양 세포 이식, adoptive cell transfer) 연구에 적합한 크기 범위에 도달하면, 마우스를 편향 없이 그룹화하고 각 그룹 간 평균 종양 부피가 유의하게 차이 나지 않도록 해야 한다(표 2). 코호트 내 마우스의 체중이나 연령이 다양하다면 동물 그룹화 시에도 이를 고려해야 한다.</p>
 <p>3.4.2  생체 내 CAR-T 세포 연구를 위한 마우스 군 배정</p>
 <p>3.4.3  CAR-T 세포 이식 매개변수 결정</p>
 <p>CAR-T 세포 이식과 관찰된 반응 사이의 시간에는 종양 항원 밀도, 종양 구성, 사용된 CAR와 표적 항원, 그리고 CAR-T 세포 전달 방법(전신 대 지역 이식) 등 많은 요인이 영향을 미칠 수 있다[37].</p>
 <p>CAR-T 세포 이식 시점(일) 선택</p>
 <p>CAR-T 세포 이식의 최적 시점은 다음을 고려해야 한다:</p>
-<p>Table 2
+<p>표 2
 생체 내 종양 제어 연구를 위한 마우스 배정. 종양 부피에 따라 마우스를 세 집단으로 나누어 각 집단의 평균 및 중앙값 종양 부피를 비교할 수 있도록 한 예집단 1
 집단 2
 집단 3</p>
@@ -16189,7 +16196,7 @@ Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka</p>
 </ol>
 <h4 id="22--일시적-형질감염용-시약"><a class="header" href="#22--일시적-형질감염용-시약">2.2  일시적 형질감염용 시약</a></h4>
 <ol>
-<li>각각 AG 또는 GA 중쇄에 융합된 sdAb 서열을 포함하는 pTT5 발현 SEED 벡터 (Table 1).</li>
+<li>각각 AG 또는 GA 중쇄에 융합된 sdAb 서열을 포함하는 pTT5 발현 SEED 벡터 (표 1).</li>
 <li>필터 스크루 캡이 있는 50 ml 원뿔형 튜브(conical tube).</li>
 <li>50 ml 원뿔형 튜브.</li>
 <li>ExpiFectamine™ 293 Transfections Kit (Thermo Fisher Scientific).</li>
@@ -16202,7 +16209,7 @@ Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka</p>
 <li>DPBS.</li>
 <li>Protein A 친화성 레진.</li>
 </ol>
-<p>Table 1
+<p>표 1
 중쇄 이종이량체화를 위한 SEED CH3 도메인을 포함하는 면역 이펙터 침묵 Fc 단편의 아미노산 서열. 경쇄가 없으므로 시스테인이 하나 적은 변형 IgG1 힌지(hinge)의 N-말단에 VHH를 융합할 수 있다.</p>
 <div class="table-wrapper">
 <table>
@@ -16269,8 +16276,8 @@ Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka</p>
 </ol>
 <p>3  방법</p>
 <p>본 방법 단원에서는 포유류 HEK 세포에서의 소규모 일시적 발현과 IL18R 소단위체에 특이적인 VHH를 갖는 bsAb의 후속 정제 절차를 기술한다. VHH는 낙타과 동물 면역화와 효모 표면 디스플레이와 같은 확립된 플랫폼 기술을 통한 후속 히트 발굴 캠페인을 통해 획득되었다. 본 프로토콜에서는 선별된 파라토프를 이펙터 기능이 침묵된 Fc AG 또는 GA 사슬의 힌지 영역 N-말단에 융합하였다(참고 1 참조). 이를 통해 이중특이성 항체를 조합적으로 제작하여 각각의 소단위체 결합이 bsAb의 작용 전위(agonistic potential) 및 기능성에 미치는 영향을 평가할 수 있다. 이를 위해 간편하게 적용 가능하면서도 철저한 특성화를 보장할 수 있도록 안정 리포터 세포 및 일차 세포를 활용하는 세포 기반 스크리닝의 세부 사항을 제공한다.</p>
-<p>이 소단원에서는 천연 폴딩과 당화를 포함한 번역 후 변형뿐만 아니라 높은 형질감염 효율로 다수의 재조합 단백질을 발현시키기에 적합한 방법인 Expi293F 세포의 일시적 형질감염에 대한 세부 사항을 다룬다 [25–27]. 본 예시에서는 선호되는 이종이량체 표적 항체의 높은 수율과 순도를 보장하기 위해 SEED 벡터를 2:1의 AG 대 GA 비율로 사용한다 (Table 2).</p>
-<h4 id="31--expi293f-세포의-일시적-형질감염-table-2"><a class="header" href="#31--expi293f-세포의-일시적-형질감염-table-2">3.1  Expi293F 세포의 일시적 형질감염 Table 2</a></h4>
+<p>이 소단원에서는 천연 폴딩과 당화를 포함한 번역 후 변형뿐만 아니라 높은 형질감염 효율로 다수의 재조합 단백질을 발현시키기에 적합한 방법인 Expi293F 세포의 일시적 형질감염에 대한 세부 사항을 다룬다 [25–27]. 본 예시에서는 선호되는 이종이량체 표적 항체의 높은 수율과 순도를 보장하기 위해 SEED 벡터를 2:1의 AG 대 GA 비율로 사용한다 (표 2).</p>
+<h4 id="31--expi293f-세포의-일시적-형질감염-표-2"><a class="header" href="#31--expi293f-세포의-일시적-형질감염-표-2">3.1  Expi293F 세포의 일시적 형질감염 표 2</a></h4>
 <p>원래 연구에서 얻은 이중특이성 IL-18 작용제의 생물물리학적, 생화학적 및 기능적 파라미터 [10]</p>
 <div class="table-wrapper">
 <table>
@@ -16325,7 +16332,7 @@ Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka</p>
 <ol>
 <li>멸균 조건 하에서 각 용출액을 멸균 여과 장치(0.2 µm)가 장착된 15 ml 튜브로 옮기고 2000 rpm에서 20분간 원심분리하여 여과한다.</li>
 <li>멸균 필터 인서트를 제거하고 시료를 4 °C에 보관한다.</li>
-<li>280 nm에서의 흡광도를 광도계로 측정하고 해당 몰 흡광 계수로 나누어 항체 용액의 농도를 결정한다 (Table 2) (참고 8 참조).</li>
+<li>280 nm에서의 흡광도를 광도계로 측정하고 해당 몰 흡광 계수로 나누어 항체 용액의 농도를 결정한다 (표 2) (참고 8 참조).</li>
 <li>필요한 경우, 시료 부피가 충분히 줄어들 때까지 1800 × g에서 원심분리하여 15 ml Amicon Ultra-4 원심 여과 유닛으로 항체 시료를 농축한다. 남아 있는 단백질 용액을 완전히 섞은 뒤 최종 단백질 농도를 재측정한다.</li>
 </ol>
 <h4 id="34--리포터-세포-분석법"><a class="header" href="#34--리포터-세포-분석법">3.4  리포터 세포 분석법</a></h4>
@@ -16339,7 +16346,7 @@ Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka</p>
 <li>HEK-Blue™ IL-18 리포터 세포와 시료의 20–24시간 인큐베이션 후, QUANTI-Blue™ 용액에 세포 상층액 20 µl를 첨가한다.</li>
 <li>분석 플레이트를 알루미늄 포일로 밀봉하고 37 °C에서 3시간 동안 인큐베이션한다.</li>
 <li>SEAP 수준을 분석하기 위해 플레이트 리더기로 600 nm에서 흡광도를 측정한다.</li>
-<li>데이터 분석을 위해 시험 배지만 들어있는 웰(공시료, blank)의 값을 빼고, 양성 대조군인 100 nM rh IL-18의 최고 측정값에 대해 시료 값을 표준화한다. 적절한 소프트웨어(예: GraphPad Prism)를 사용하여 데이터를 플롯하고 4모수 가변 기울기 비선형 회귀(non-linear four parameter variable regression slope)로 용량-반응 곡선을 피팅하여 EC50 값을 결정한다 (Table 2; 그림 2).</li>
+<li>데이터 분석을 위해 시험 배지만 들어있는 웰(공시료, blank)의 값을 빼고, 양성 대조군인 100 nM rh IL-18의 최고 측정값에 대해 시료 값을 표준화한다. 적절한 소프트웨어(예: GraphPad Prism)를 사용하여 데이터를 플롯하고 4모수 가변 기울기 비선형 회귀(non-linear four parameter variable regression slope)로 용량-반응 곡선을 피팅하여 EC50 값을 결정한다 (표 2; 그림 2).</li>
 </ol>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/fig_p514_1_34055.png" alt=""><span class="img-wrapper"><img src="images/fig_p514_1_34055.png" alt=""></span></label></p>
 <p>그림 2 IL-18 모방 SEEDbody의 기능적 특성화. (a) 해당 신호전달 경로 및 (c) 후속 사이토카인 방출을 동반하는 IL-18R 결합 bsAb의 모식도. (b) HEKBlue™ IL-18 리포터 세포에서 (rh) IL-18 대비 약화된 능력으로 용량 의존적으로 NF-κB 리포터 활성을 유도하는 4개 bsAb의 대표적인 그래프. 분비형 배아 알칼리성 인산분해효소 활성은 OD640을 측정하여 비색법으로 모니터링하였다. 리포터 활성은 최대 IL-18 판독값에 대해 표준화되었다. (rh) TNF는 음성 대조군으로 사용되었다. 그래프는 대표적인 스크리닝 실험 결과를 보여준다. (d) 10 ng/ml (rh) IL-12 존재 하에 IL-18 모방 bsAb로 자극한 10명의 건강한 혈액 공여자 유래 분리 PBMC의 IFN-γ 생성. 그래프는 평균 ± SEM을 나타낸다. 그림은 BioRender(www.biorender.com)로 제작되었다.</p>
@@ -16396,7 +16403,7 @@ Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka</p>
 <p>적절한 소프트웨어 프로그램이나 수작업으로 IFN-γ 표준 희석액의 3반복 측정값을 사용하여 표준 곡선을 작성한다. 작성된 표준 곡선을 기반으로 각각의 pg/ml 값을 계산한다.</p>
 </li>
 <li>
-<p>PBMC를 AIM V 배지만으로 배양한 2단계 대조군 웰의 방출 사이토카인 농도를 뺀다. 2반복 측정값의 평균값을 계산하고 분석된 IFN-γ 농도를 플롯한다. GraphPad Prism과 같은 소프트웨어를 사용하여 4모수 가변 기울기 비선형 회귀로 용량 의존적 곡선을 피팅하여 EC50 값을 결정한다 (Table 2; 그림 2).</p>
+<p>PBMC를 AIM V 배지만으로 배양한 2단계 대조군 웰의 방출 사이토카인 농도를 뺀다. 2반복 측정값의 평균값을 계산하고 분석된 IFN-γ 농도를 플롯한다. GraphPad Prism과 같은 소프트웨어를 사용하여 4모수 가변 기울기 비선형 회귀로 용량 의존적 곡선을 피팅하여 EC50 값을 결정한다 (표 2; 그림 2).</p>
 </li>
 <li>
 <p>적절한 소프트웨어 프로그램이나 수작업으로 IFN-γ 표준 희석액</p>
@@ -16640,7 +16647,6 @@ $$</p>
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

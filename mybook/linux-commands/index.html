@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b892c13b.js";
+            window.path_to_searchindex_js = "searchindex-f85cb8c7.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-20f07fa2.js"></script>
@@ -176,7 +176,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="title-기초-리눅스-명령어"><a class="header" href="#title-기초-리눅스-명령어">title: “기초 리눅스 명령어”</a></h2>
 <p>author: “Bobby Iliev”
@@ -356,7 +363,7 @@ ls [A-Z]*
 ls .config*
 </code></pre>
 <h3 id="영구-옵션-설정하기"><a class="header" href="#영구-옵션-설정하기">영구 옵션 설정하기</a></h3>
-<p>Linux에서 <code>alias</code> 명령어를 사용하면 명령어 동작을 쉽게 커스터마이징할 수 있다. 변경 사항을 영구적으로 적용하려면 다음 단계를 따르라.</p>
+<p>Linux에서 <code>alias</code> 명령어를 사용하면 명령어 동작을 쉽게 맞춤 설정할 수 있다. 변경 사항을 영구적으로 적용하려면 다음 단계를 따른다.</p>
 <ol>
 <li>
 <p>별칭(Alias) 생성: 원하는 옵션으로 별칭을 정의한다. 예를 들어 <code>ls</code> 명령어를 확장하려면 다음과 같이 설정한다.</p>
@@ -365,7 +372,7 @@ ls .config*
 </li>
 </ol>
 <pre><code>
-2. 영구 적용: 이 별칭은 현재 세션에서만 유효하다. 영구적으로 유지하려면 셸의 설정 파일에 별칭을 추가하라.
+2. 영구 적용: 이 별칭은 현재 세션에서만 유효하다. 영구적으로 유지하려면 셸의 설정 파일에 별칭을 추가한다.
 
  - Bash: `~/.bashrc` 파일 끝에 별칭을 추가한다.
 
@@ -383,27 +390,27 @@ ls .config*
 </ol>
 <ul>
 <li>하위 디렉터리와 파일이 많은 디렉터리에서 <code>-R</code> 플래그는 속도가 느릴 수 있다.</li>
-<li>더 디테일한 제어를 위해 <code>find</code> 명령어를 사용하는 것을 고려하라: <code>find /path -type f</code></li>
+<li>더 세밀한 제어를 위해 <code>find</code> 명령어를 사용하는 것이 좋다: <code>find /path -type f</code></li>
 </ul>
 <ol start="2">
 <li>스크립트에서 색상 출력 비활성화:</li>
 </ol>
 <ul>
-<li>성능을 향상시키기 위해 출력을 파이프하거나 스크립트 내에서는 <code>--color=never</code>를 사용하라.</li>
+<li>성능을 향상시키기 위해 출력을 파이프하거나 스크립트 내에서는 <code>--color=never</code>를 사용한다.</li>
 <li>예시: <code>ls --color=never | grep pattern</code></li>
 </ul>
 <ol start="3">
 <li>대용량 디렉터리의 출력 제한:</li>
 </ol>
 <ul>
-<li><code>head</code>와 조합하여 처음 몇 개의 항목만 확인하라: <code>ls -1 | head -n 20</code></li>
-<li>또는 파일 목록을 출력하지 않고 개수만 세려면 <code>ls -1 | wc -l</code>을 사용하라.</li>
+<li><code>head</code>와 조합하여 처음 몇 개의 항목만 확인한다: <code>ls -1 | head -n 20</code></li>
+<li>또는 파일 목록을 출력하지 않고 개수만 세려면 <code>ls -1 | wc -l</code>을 사용한다.</li>
 </ul>
 <ol start="4">
 <li>가능한 경우 와일드카드 대신 구체적인 경로 사용:</li>
 </ol>
 <ul>
-<li>정확한 파일 이름을 알고 있는 경우 <code>ls /var/log/sys*</code>보다 <code>ls /var/log/syslog</code>가 더 빠른다.</li>
+<li>정확한 파일 이름을 알고 있는 경우 <code>ls /var/log/sys*</code>보다 <code>ls /var/log/syslog</code>가 더 빠르다.</li>
 </ul>
 </blockquote>
 <h3 id="주요-사용-사례"><a class="header" href="#주요-사용-사례">주요 사용 사례</a></h3>
@@ -530,22 +537,22 @@ pwd                 # 출력: /home/user/web
 <pre><code class="language-bash">cd /root
 ## bash: cd: /root: Permission denied
 </code></pre>
-<p>해결 방법: 디렉터리에 접근할 수 있는 적절한 권한이 필요하다. 필요한 경우 <code>sudo</code> 사용을 고려하라.</p>
+<p>해결 방법: 디렉터리에 접근할 수 있는 적절한 권한이 필요하다. 필요한 경우 <code>sudo</code> 사용을 고려한다.</p>
 <p>파일이나 디렉터리가 없음:</p>
 <pre><code class="language-bash">cd /invalid/path
 ## bash: cd: /invalid/path: No such file or directory
 </code></pre>
-<p>해결 방법: <code>ls</code>를 사용하여 경로가 존재하는지 확인하거나 오타가 있는지 확인하라. 경로는 대소문자를 구분한다는 점을 기억해야 한다.</p>
+<p>해결 방법: <code>ls</code>를 사용하여 경로가 존재하는지 확인하거나 오타가 있는지 확인한다. 경로는 대소문자를 구분한다는 점을 기억한다.</p>
 <p>디렉터리가 아님:</p>
 <pre><code class="language-bash">cd /etc/passwd
 ## bash: cd: /etc/passwd: Not a directory
 </code></pre>
-<p>해결 방법: 파일이 아닌 디렉터리로 이동하고 있는지 확인하라.</p>
+<p>해결 방법: 파일이 아닌 디렉터리로 이동하고 있는지 확인한다.</p>
 </blockquote>
 <p><strong>[참고] 중요 참고 사항</strong></p>
 <blockquote>
 <ul>
-<li>대소문자 구분: Linux 파일 시스템은 대소문자를 구분한다. <code>cd Documents</code>와 <code>cd documents</code>는 서로 다른다.</li>
+<li>대소문자 구분: Linux 파일 시스템은 대소문자를 구분한다. <code>cd Documents</code>와 <code>cd documents</code>는 서로 다르다.</li>
 <li>특수 문자: 공백이나 특수 문자가 포함된 디렉터리 이름은 따옴표로 묶거나 이스케이프해야 한다.</li>
 <li><code>cd</code> 명령어는 셸 내장 명령어: 외부 프로그램이 아니므로 셸의 현재 디렉터리를 변경할 수 있다.</li>
 <li>성공 시 출력 없음: 기본적으로 <code>cd</code>는 성공적으로 실행되어도 아무것도 출력하지 않는다. 단, <code>cd -</code>는 새 경로를 출력한다.</li>
@@ -591,7 +598,7 @@ cat -n file1_name file2_name &gt; new_numbered_file_name  # 일부 `cat` 구현�
 <tr><td style="text-align: left"><code>-T</code></td><td style="text-align: left">-</td><td style="text-align: left"><code>cat</code> 명령어로 연 파일에서 탭으로 구분된 줄을 표시한다.</td></tr>
 <tr><td style="text-align: left"><code>-E</code></td><td style="text-align: left">-</td><td style="text-align: left">각 줄 끝에 <code>$</code>를 표시한다.</td></tr>
 <tr><td style="text-align: left"><code>-n</code></td><td style="text-align: left"><code>--number</code></td><td style="text-align: left">모든 출력 줄에 번호를 매긴다.</td></tr>
-<tr><td style="text-align: left"><code>-s</code></td><td style="text-align: left"><code>--squeeze-blank</code></td><td style="text-align: left">반복되는 빈 출력 줄을 하나로 줄이다.</td></tr>
+<tr><td style="text-align: left"><code>-s</code></td><td style="text-align: left"><code>--squeeze-blank</code></td><td style="text-align: left">반복되는 빈 출력 줄을 하나로 줄인다.</td></tr>
 <tr><td style="text-align: left"><code>-u</code></td><td style="text-align: left">-</td><td style="text-align: left">무시된다.</td></tr>
 <tr><td style="text-align: left"><code>-v</code></td><td style="text-align: left"><code>--show-nonprinting</code></td><td style="text-align: left">줄바꿈 문자(LFD)와 탭을 제외한 비출력 문자를 <code>^</code> 및 <code>M-</code> 표기법으로 표시한다.</td></tr>
 <tr><td style="text-align: left">-</td><td style="text-align: left"><code>--help</code></td><td style="text-align: left">이 도움말을 표시하고 종료한다.</td></tr>
@@ -619,7 +626,7 @@ tac --version                                  # 버전 정보를 출력하고 �
 <tr><th style="text-align: left">단축 플래그</th><th style="text-align: left">긴 플래그</th><th style="text-align: left">설명</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>-b</code></td><td style="text-align: left"><code>--before</code></td><td style="text-align: left">구분자를 뒤가 아닌 앞에 붙이다.</td></tr>
+<tr><td style="text-align: left"><code>-b</code></td><td style="text-align: left"><code>--before</code></td><td style="text-align: left">구분자를 뒤가 아닌 앞에 붙인다.</td></tr>
 <tr><td style="text-align: left"><code>-r</code></td><td style="text-align: left"><code>--regex</code></td><td style="text-align: left">구분자를 정규 표현식으로 해석한다.</td></tr>
 <tr><td style="text-align: left"><code>-s</code></td><td style="text-align: left"><code>--separator=STRING</code></td><td style="text-align: left">줄바꿈 대신 <code>STRING</code>을 구분자로 사용한다.</td></tr>
 <tr><td style="text-align: left">-</td><td style="text-align: left"><code>--help</code></td><td style="text-align: left">이 도움말을 표시한 후 종료한다.</td></tr>
@@ -681,7 +688,7 @@ tac --version                                  # 버전 정보를 출력하고 �
 <p>예제:</p>
 <pre><code class="language-bash">tail -f foo.txt
 </code></pre>
-<p>실시간 추적을 중단하려면 <code>Ctrl+C</code>를 누르라.</p>
+<p>실시간 추적을 중단하려면 <code>Ctrl+C</code>를 누르면 된다.</p>
 <h3 id="로그-모니터링을-위한-옵션-조합"><a class="header" href="#로그-모니터링을-위한-옵션-조합">로그 모니터링을 위한 옵션 조합</a></h3>
 <pre><code class="language-bash">tail -n 100 -f app.log      # Show last 100 lines, then follow
 tail -f -s 2 slow.log       # Follow with 2-second refresh interval
@@ -717,7 +724,7 @@ tail -n +11 file.txt        # Start from line 11 onwards
 <tr><td style="text-align: left"><code>-f</code></td><td style="text-align: left"><code>--follow[={name|descriptor}]</code></td><td style="text-align: left">파일이 커질 때 추가된 데이터를 출력한다.<br>옵션 인수를 생략하면 <code>descriptor</code>가 사용된다.</td></tr>
 <tr><td style="text-align: left"><code>-F</code></td><td style="text-align: left">-</td><td style="text-align: left"><code>--follow=name --retry</code>와 동일하다.</td></tr>
 <tr><td style="text-align: left"><code>-n</code></td><td style="text-align: left"><code>--lines=[+]NUM</code></td><td style="text-align: left">마지막 10줄 대신 마지막 <code>NUM</code>줄을 출력한다.<br>또는 <code>-n +NUM</code>을 사용하여 <code>NUM</code>번째 줄부터 출력한다.</td></tr>
-<tr><td style="text-align: left">-</td><td style="text-align: left"><code>--max-unchanged-stats=N</code></td><td style="text-align: left"><code>--follow=name</code>과 함께 사용할 때, <code>N</code>번(기본값 5) 반복한 후에도 크기가 변경되지 않은 파일을 다시 연다. 파일이 삭제되었거나 이름이 변경되었는지 확인하기 위한 기능이며 로그 순환 파일에서 일반적으로 사용된다. <code>inotify</code>를 사용할 때는 거의 유용하지 않는다.</td></tr>
+<tr><td style="text-align: left">-</td><td style="text-align: left"><code>--max-unchanged-stats=N</code></td><td style="text-align: left"><code>--follow=name</code>과 함께 사용할 때, <code>N</code>번(기본값 5) 반복한 후에도 크기가 변경되지 않은 파일을 다시 연다. 파일이 삭제되었거나 이름이 변경되었는지 확인하기 위한 기능이며 로그 순환 파일에서 일반적으로 사용된다. <code>inotify</code>를 사용할 때는 거의 유용하지 않다.</td></tr>
 <tr><td style="text-align: left">-</td><td style="text-align: left"><code>--pid=PID</code></td><td style="text-align: left"><code>-f</code>와 함께 사용하며 프로세스 ID <code>PID</code>가 종료되면 <code>tail</code>도 종료한다.</td></tr>
 <tr><td style="text-align: left"><code>-q</code></td><td style="text-align: left"><code>--quiet</code>, <code>--silent</code></td><td style="text-align: left">파일 이름을 표시하는 헤더를 출력하지 않는다.</td></tr>
 <tr><td style="text-align: left">-</td><td style="text-align: left"><code>--retry</code></td><td style="text-align: left">파일에 접근할 수 없더라도 파일을 다시 열기 위해 계속 시도한다.</td></tr>
@@ -733,10 +740,10 @@ tail -n +11 file.txt        # Start from line 11 onwards
 <p><strong>[팁] 팁</strong></p>
 <blockquote>
 <ul>
-<li>운영 환경에서 로그를 모니터링할 때는 <code>-f</code> 대신 <code>-F</code>를 사용하라.</li>
-<li>필터링된 모니터링을 수행하려면 <code>grep</code>, <code>awk</code> 또는 <code>sed</code>와 함께 사용하라.</li>
-<li>대용량 파일을 확인할 때 <code>tail</code>은 편집기에서 파일을 여는 것보다 훨씬 빠른다.</li>
-<li>특정 줄부터 시작하려면 <code>-n +N</code>을 사용하라. 헤더를 건너뛸 때 유용하다.</li>
+<li>운영 환경에서 로그를 모니터링할 때는 <code>-f</code> 대신 <code>-F</code>를 사용한다.</li>
+<li>필터링된 모니터링을 수행하려면 <code>grep</code>, <code>awk</code> 또는 <code>sed</code>와 함께 사용한다.</li>
+<li>대용량 파일을 확인할 때 <code>tail</code>은 편집기에서 파일을 여는 것보다 훨씬 빠르다.</li>
+<li>특정 줄부터 시작하려면 <code>-n +N</code>을 사용한다. 헤더를 건너뛸 때 유용하다.</li>
 </ul>
 </blockquote>
 <h2 id="pwd-명령어"><a class="header" href="#pwd-명령어"><code>pwd</code> 명령어</a></h2>
@@ -797,7 +804,7 @@ tail -n +11 file.txt        # Start from line 11 onwards
 </table>
 </div>
 <h3 id="예시-3"><a class="header" href="#예시-3">예시</a></h3>
-<pre><code class="language-bash">touch file.txt                   # `file.txt`가 존재하면 모든 타임스탬프를 현재 시스템 시간으로 설정한다. `file.txt`가 ...
+<pre><code class="language-bash">touch file.txt                   # `file.txt`가 존재하면 모든 타임스탬프를 현재 시스템 시간으로 설정한다. `file.txt`가 없으면 새로 생성한다.
 touch -c file.txt                # `file.txt`가 존재하면 해당 파일의 시간을 현재 시스템 시간으로 설정한다. 파일이 존재하...
 touch -a file.txt                # `file.txt`의 접근 시간을 변경한다. 수정 시간은 변경하지 않는다. 상태 변경...
 touch -h symboliclink            # `symboliclink` 파일의 시간을 변경한다. 심볼릭 링크인 경우 참조된 파일의 시간이 아...
@@ -1499,15 +1506,15 @@ touch docker-project/docker-compose.yml
 <p><strong>[참고] 중요 참고 사항</strong></p>
 <blockquote>
 <ul>
-<li>디렉터리가 이미 존재할 때 오류가 발생하지 않도록 <code>-p</code> 플래그를 사용하라.</li>
+<li>디렉터리가 이미 존재할 때 오류가 발생하지 않도록 <code>-p</code> 플래그를 사용한다.</li>
 <li>시스템 디렉터리를 생성할 때는 권한에 주의해야 한다.</li>
 <li>공백이 포함된 디렉터리 이름은 항상 따옴표로 묶으라.</li>
-<li>생성한 디렉터리 구조를 시각화하려면 <code>tree</code> 명령어 사용을 고려하라.</li>
+<li>생성한 디렉터리 구조를 시각화하려면 <code>tree</code> 명령어 사용을 고려한다.</li>
 <li><code>mkdir</code> 명령어는 <code>umask</code>의 영향을 받은 기본 권한으로 디렉터리를 생성한다.</li>
-<li>현재 위치 밖에 디렉터리를 생성할 때는 절대 경로를 사용하라.</li>
+<li>현재 위치 밖에 디렉터리를 생성할 때는 절대 경로를 사용한다.</li>
 </ul>
 <p><code>mkdir</code> 명령어는 Linux 시스템에서 파일을 구성하고 디렉터리 구조를 생성하는 데 필수적이다.</p>
-<p>자세한 내용은 다음 매뉴얼을 확인하라.</p>
+<p>자세한 내용은 다음 매뉴얼을 확인한다.</p>
 <pre><code class="language-bash">man mkdir
 </code></pre>
 </blockquote>
@@ -2029,14 +2036,14 @@ log() {
 <blockquote>
 <ul>
 <li><code>echo</code>의 동작은 셸 종류에 따라 달라질 수 있다. (예: bash, dash, zsh)</li>
-<li>이식성과 정밀한 형식 지정이 필요하다면 <code>printf</code>를 사용하라.</li>
+<li>이식성과 정밀한 형식 지정이 필요하다면 <code>printf</code>를 사용한다.</li>
 <li>작은따옴표는 값을 그대로 유지하고 큰따옴표는 변수 확장을 허용한다.</li>
 <li>단어 분할을 방지하려면 항상 변수를 따옴표로 묶으라.</li>
-<li>이스케이프 시퀀스를 해석해야 하는 경우에만 <code>echo -e</code>를 사용하라.</li>
-<li><code>echo</code>는 기본적으로 줄바꿈을 추가하며 줄바꿈을 생략하려면 <code>-n</code>을 사용하라.</li>
+<li>이스케이프 시퀀스를 해석해야 하는 경우에만 <code>echo -e</code>를 사용한다.</li>
+<li><code>echo</code>는 기본적으로 줄바꿈을 추가하며 줄바꿈을 생략하려면 <code>-n</code>을 사용한다.</li>
 </ul>
 <p><code>echo</code> 명령어는 셸 스크립팅과 명령줄 작업의 기본적인 도구다. 다양한 사용 사례에서 유연하게 텍스트를 출력할 수 있다.</p>
-<p>자세한 내용은 다음 매뉴얼을 확인하라.</p>
+<p>자세한 내용은 다음 매뉴얼을 확인한다.</p>
 <pre><code class="language-bash">man echo
 </code></pre>
 </blockquote>
@@ -2112,7 +2119,7 @@ root         root           *tb    2  Tue 15:44
 <li>표적 공격: 사용자의 홈 디렉터리 위치를 파악하여 해당 위치를 집중적으로 공격할 수 있다.</li>
 </ul>
 <h3 id="개인정보-위험-완화"><a class="header" href="#개인정보-위험-완화">개인정보 위험 완화</a></h3>
-<p>사용자 개인정보 보호가 중요한 환경에서는 이러한 위험을 줄이기 위해 <code>finger</code> 명령어에 대한 접근을 제한하는 것을 고려하라.</p>
+<p>사용자 개인정보 보호가 중요한 환경에서는 이러한 위험을 줄이기 위해 <code>finger</code> 명령어에 대한 접근을 제한하는 것을 고려한다.</p>
 <ul>
 <li></li>
 </ul>
@@ -3120,7 +3127,7 @@ nano +line_number,character_number filename  # 특정 행과 문자 위치에 �
 <li><code>rm ./-foo</code></li>
 </ul>
 <ol start="3">
-<li>삭제한 파일이나 디렉터리를 실제로 복구할 수 없도록 하려면 <code>shred</code> 명령어 사용을 고려하라.</li>
+<li>삭제한 파일이나 디렉터리를 실제로 복구할 수 없도록 하려면 <code>shred</code> 명령어 사용을 고려한다.</li>
 </ol>
 <h2 id="ifconfig-명령어"><a class="header" href="#ifconfig-명령어"><code>ifconfig</code> 명령어</a></h2>
 <p><code>ifconfig</code>는 커널에 상주하는 네트워크 인터페이스를 설정할 때 사용한다. 부팅 시 필요한 인터페이스를 설정하는 데 사용되며 이후에는 일반적으로 디버깅이나 시스템 튜닝이 필요한 경우에만 사용한다.</p>
@@ -3530,9 +3537,9 @@ ip monitor all
 <ul>
 <li>대부분의 네트워크 설정 변경 작업에는 root 권한이 필요하다.</li>
 <li><code>ip</code> 명령어로 변경한 내용은 즉시 적용되지만 시스템을 재부팅하면 유지되지 않는다.</li>
-<li>영구적인 설정을 위해서는 네트워크 설정 파일이나 NetworkManager를 사용하라.</li>
+<li>영구적인 설정을 위해서는 네트워크 설정 파일이나 NetworkManager를 사용한다.</li>
 <li>네트워크 설정을 변경하기 전에 항상 설정을 백업하라.</li>
-<li>더 이상 사용이 권장되지 않는 <code>ifconfig</code>나 <code>route</code> 같은 도구 대신 <code>ip</code> 명령어를 사용하라.</li>
+<li>더 이상 사용이 권장되지 않는 <code>ifconfig</code>나 <code>route</code> 같은 도구 대신 <code>ip</code> 명령어를 사용한다.</li>
 </ul>
 </blockquote>
 <h2 id="networkmanager와의-통합"><a class="header" href="#networkmanager와의-통합">NetworkManager와의 통합</a></h2>
@@ -3548,7 +3555,7 @@ sudo nmcli device set eth0 managed no
 sudo nmcli device set eth0 managed yes
 </code></pre>
 <p><code>ip</code> 명령어는 최신 Linux 네트워크 관리에 필수적인 도구이며 네트워크 설정을 포괄적으로 제어할 수 있다.</p>
-<p>자세한 내용은 다음 매뉴얼을 확인하라.</p>
+<p>자세한 내용은 다음 매뉴얼을 확인한다.</p>
 <pre><code class="language-bash">man ip
 </code></pre>
 <h2 id="clear-명령어"><a class="header" href="#clear-명령어"><code>clear</code> 명령어</a></h2>
@@ -3921,7 +3928,7 @@ su - serviceuser -c '/opt/service/start.sh' &amp;
 <li>작업을 마치면 항상 <code>su</code> 세션을 종료하여 원래 사용자로 돌아가십시오.</li>
 </ul>
 <p><code>su</code> 명령어는 Linux 시스템에서 사용자 전환과 권한 관리에 필수적이지만 적절한 보안 고려 사항을 적용하여 신중하게 사용해야 한다.</p>
-<p>자세한 내용은 다음 매뉴얼을 확인하라.</p>
+<p>자세한 내용은 다음 매뉴얼을 확인한다.</p>
 <pre><code class="language-bash">man su
 </code></pre>
 </blockquote>
@@ -5105,14 +5112,14 @@ sudo iptables -A INPUT -p tcp --dport 80 -s 192.168.1.0/24 -j ACCEPT
 <ul>
 <li>규칙을 영구적으로 적용하기 전에 항상 테스트하라.</li>
 <li>규칙으로 인해 시스템에 접속할 수 없게 되는 경우를 대비하여 시스템에 접근할 수 있는 방법을 유지하라.</li>
-<li>포괄적인 규칙보다는 특정 프로토콜과 포트를 사용하라.</li>
+<li>포괄적인 규칙보다는 특정 프로토콜과 포트를 사용한다.</li>
 <li>트래픽 패턴을 파악하기 위해 로그를 모니터링하라.</li>
 <li>나중에 참고할 수 있도록 방화벽 규칙을 문서화하라.</li>
 <li>정상적으로 작동하는 설정을 정기적으로 백업하라.</li>
-<li>더 간단한 방화벽 관리를 위해 UFW 사용을 고려하라.</li>
+<li>더 간단한 방화벽 관리를 위해 UFW 사용을 고려한다.</li>
 </ul>
 <p><code>iptables</code> 명령어는 포괄적인 방화벽 기능을 제공하지만 보안 문제나 시스템 접속 차단을 방지하려면 신중한 계획과 테스트가 필요하다.</p>
-<p>자세한 내용은 다음 매뉴얼을 확인하라.</p>
+<p>자세한 내용은 다음 매뉴얼을 확인한다.</p>
 <pre><code class="language-bash">man iptables
 </code></pre>
 </blockquote>
@@ -5221,7 +5228,7 @@ lsof +d [PATH_TO_DIR]  # 지정한 디렉터리 아래에서 열린 파일을 �
 </table>
 </div>
 <blockquote>
-<h4 id="기본적으로-bzip2는-파일을-압축할-때-원본입력-파일을-삭제한다-원본-파일을-유지하려면-명령줄-옵션--k를-사용하라"><a class="header" href="#기본적으로-bzip2는-파일을-압축할-때-원본입력-파일을-삭제한다-원본-파일을-유지하려면-명령줄-옵션--k를-사용하라">기본적으로 <code>bzip2</code>는 파일을 압축할 때 원본(입력) 파일을 삭제한다. 원본 파일을 유지하려면 명령줄 옵션 <code>-k</code>를 사용하라.</a></h4>
+<h4 id="기본적으로-bzip2는-파일을-압축할-때-원본입력-파일을-삭제한다-원본-파일을-유지하려면-명령줄-옵션--k를-사용한다"><a class="header" href="#기본적으로-bzip2는-파일을-압축할-때-원본입력-파일을-삭제한다-원본-파일을-유지하려면-명령줄-옵션--k를-사용한다">기본적으로 <code>bzip2</code>는 파일을 압축할 때 원본(입력) 파일을 삭제한다. 원본 파일을 유지하려면 명령줄 옵션 <code>-k</code>를 사용한다.</a></h4>
 </blockquote>
 <h3 id="예시-48"><a class="header" href="#예시-48">예시</a></h3>
 <ol>
@@ -8373,7 +8380,7 @@ version : Print current version.
 4382 4368 811
 </code></pre>
 <p><code>pidof</code>는 요청한 이름과 일치하는 실행 중인 프로그램이 하나 이상 있으면 <code>0</code>을 반환한다. 그렇지 않으면 종료 코드로 <code>1</code>을 반환한다. 이는 셸 스크립트를 작성할 때 유용하게 사용할 수 있다.</p>
-<p>검색하려는 프로그램의 PID만 확실하게 표시하려면 프로그램의 전체 경로명을 인수로 사용하라. 예를 들어 서로 다른 디렉터리에 같은 이름의 실행 중인 프로그램이 두 개 있다면, <code>pidof</code>는 두 프로그램의 PID를 모두 표시한다.</p>
+<p>검색하려는 프로그램의 PID만 확실하게 표시하려면 프로그램의 전체 경로명을 인수로 사용한다. 예를 들어 서로 다른 디렉터리에 같은 이름의 실행 중인 프로그램이 두 개 있다면, <code>pidof</code>는 두 프로그램의 PID를 모두 표시한다.</p>
 <p>기본적으로 일치하는 실행 중인 프로그램의 모든 PID가 표시된다. <code>-s</code> 옵션을 사용하면 <code>pidof</code>가 하나의 PID만 표시하도록 할 수 있다.</p>
 <pre><code class="language-bash">pidof -s program_name
 </code></pre>
@@ -8780,7 +8787,7 @@ ln -sv /source/file /destination/link                # 자세한 출력을 표�
 <li>심볼릭 링크는 경로 정보만 저장하므로 디스크 공간을 거의 사용하지 않는다.</li>
 </ul>
 <p><code>ln</code> 명령어는 효율적인 파일 시스템 구성에 필수적이며 시스템 관리 및 개발 작업 흐름에서 널리 사용된다.</p>
-<p>자세한 내용은 다음 매뉴얼을 확인하라.</p>
+<p>자세한 내용은 다음 매뉴얼을 확인한다.</p>
 <pre><code class="language-bash">man ln
 </code></pre>
 </blockquote>
@@ -8854,11 +8861,11 @@ systemctl poweroff                         # 시스템 종료
 <li>대부분의 작업에는 root 권한이 필요하다(<code>sudo</code> 사용).</li>
 <li>systemd 용어에서 서비스는 “unit“이라고 한다.</li>
 <li>구성 파일은 <code>/etc/systemd/system/</code>에 있다.</li>
-<li>변경한 후에는 항상 서비스 상태를 확인하라.</li>
-<li>자세한 서비스 로그를 보려면 <code>journalctl</code>을 사용하라.</li>
+<li>변경한 후에는 항상 서비스 상태를 확인한다.</li>
+<li>자세한 서비스 로그를 보려면 <code>journalctl</code>을 사용한다.</li>
 </ul>
 <p><code>systemctl</code> 명령은 최신 Linux 시스템 관리에 필수적이다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man systemctl</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man systemctl</code></p>
 </blockquote>
 <h2 id="journalctl-명령"><a class="header" href="#journalctl-명령"><code>journalctl</code> 명령</a></h2>
 <p><code>journalctl</code> 명령은 구조화되고 색인된 형식으로 시스템 로그를 수집하고 저장하는 systemd 저널을 조회하고 검색하는 데 사용된다. 최신 Linux 배포판에서 시스템 로그를 확인할 때 사용하는 기본 도구다.</p>
@@ -8948,11 +8955,11 @@ cat        Very short format
 <li>저널 파일은 <code>/var/log/journal/</code> 또는 <code>/run/log/journal/</code>에 저장된다.</li>
 <li>시스템 로그를 보려면 적절한 권한이 필요하다.</li>
 <li>시간이 지나면 디스크 공간을 상당히 차지할 수 있다.</li>
-<li>로그 크기를 관리하려면 vacuum 옵션을 사용하라.</li>
+<li>로그 크기를 관리하려면 vacuum 옵션을 사용한다.</li>
 <li>영구 로깅을 사용하려면 적절한 구성이 필요하다.</li>
 </ul>
 <p><code>journalctl</code> 명령은 systemd 기반 Linux 배포판에서 시스템 관리와 문제 해결에 필수적이다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man journalctl</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man journalctl</code></p>
 </blockquote>
 <h2 id="watch-명령"><a class="header" href="#watch-명령"><code>watch</code> 명령</a></h2>
 <p><code>watch</code> 명령은 일정한 간격으로 명령을 반복 실행하고 그 출력을 표시하는 데 사용된다. 시스템 상태, 파일 내용 또는 시간에 따른 명령 출력의 변화를 모니터링할 때 특히 유용하다.</p>
@@ -9026,13 +9033,13 @@ watch -t 'date'                                  # 헤더 없이 확인
 <p><strong>[팁] 팁</strong></p>
 <blockquote>
 <ul>
-<li>변경 사항을 쉽게 확인하려면 <code>-d</code> 옵션을 사용하라.</li>
-<li>출력 결과를 필터링하려면 <code>grep</code>과 함께 사용하라.</li>
-<li>중요도가 낮은 모니터링에는 더 긴 간격을 사용하라.</li>
-<li>간격을 너무 짧게 설정할 때는 시스템 부하를 고려하라.</li>
+<li>변경 사항을 쉽게 확인하려면 <code>-d</code> 옵션을 사용한다.</li>
+<li>출력 결과를 필터링하려면 <code>grep</code>과 함께 사용한다.</li>
+<li>중요도가 낮은 모니터링에는 더 긴 간격을 사용한다.</li>
+<li>간격을 너무 짧게 설정할 때는 시스템 부하를 고려한다.</li>
 </ul>
 <p><code>watch</code> 명령어는 실시간으로 변화를 모니터링해야 하는 시스템 관리자와 개발자에게 필수적인 도구다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man watch</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man watch</code></p>
 </blockquote>
 <h2 id="jobs-명령어"><a class="header" href="#jobs-명령어"><code>jobs</code> 명령어</a></h2>
 <p><code>jobs</code> 명령어는 현재 셸 세션에서 활성화된 작업에 대한 정보를 표시한다. 작업이란 셸에서 시작되었으며 작업 제어 명령어를 사용해 관리할 수 있는 프로세스를 의미한다.</p>
@@ -9170,8 +9177,8 @@ fg
 <li>작업 번호는 순차적으로 할당된다.</li>
 <li>작업이 완료되거나 셸을 종료하면 작업 목록에서 사라진다.</li>
 <li>명령어 끝에 <code>&amp;</code>를 사용하면 백그라운드에서 실행된다.</li>
-<li>실행 중인 작업을 중지하려면 <code>Ctrl+Z</code>를 누르라.</li>
-<li>실행 중인 작업을 종료하려면 <code>Ctrl+C</code>를 누르라.</li>
+<li>실행 중인 작업을 중지하려면 <code>Ctrl+Z</code>를 누르면 된다.</li>
+<li>실행 중인 작업을 종료하려면 <code>Ctrl+C</code>를 누르면 된다.</li>
 </ul>
 </blockquote>
 <h2 id="고급-예제"><a class="header" href="#고급-예제">고급 예제</a></h2>
@@ -9735,7 +9742,7 @@ nice -n 0 time ./program
 <li>시스템 부하 때문에 실행할 때마다 결과가 달라질 수 있다.</li>
 <li>I/O 작업은 측정 시간에 큰 영향을 줄 수 있다.</li>
 <li>정확한 벤치마킹을 위해 여러 번 측정하라.</li>
-<li>파일 작업 시간을 측정할 때는 시스템 캐시를 고려하라.</li>
+<li>파일 작업 시간을 측정할 때는 시스템 캐시를 고려한다.</li>
 </ul>
 </blockquote>
 <h2 id="다른-도구와-함께-사용하기"><a class="header" href="#다른-도구와-함께-사용하기">다른 도구와 함께 사용하기</a></h2>
@@ -9744,7 +9751,7 @@ time timeout 30s ./potentially_slow_command  # `timeout`과 함께 최대 실행
 time strace -c ./program 2&gt; syscalls.log     # `strace`와 함께 시스템 호출을 분석한다.
 </code></pre>
 <p><code>time</code> 명령어는 Linux 시스템에서 성능을 분석하고 최적화하며 프로그램의 동작을 파악하는 데 필수적이다.</p>
-<p>자세한 내용은 다음 매뉴얼을 확인하라.</p>
+<p>자세한 내용은 다음 매뉴얼을 확인한다.</p>
 <pre><code class="language-bash">man time
 </code></pre>
 <h2 id="export-명령어"><a class="header" href="#export-명령어"><code>export</code> 명령어</a></h2>
@@ -9947,7 +9954,7 @@ validate_and_export "API_KEY" "your-secret-key"
 <ul>
 <li>export된 변수는 자식 프로세스에 상속된다.</li>
 <li>자식 프로세스에서 export된 변수를 변경해도 부모 프로세스에는 영향을 주지 않는다.</li>
-<li>공백이나 특수 문자가 포함된 값에는 따옴표를 사용하라.</li>
+<li>공백이나 특수 문자가 포함된 값에는 따옴표를 사용한다.</li>
 <li>환경 변수는 일반적으로 대문자로 작성한다.</li>
 <li>환경 변수에 민감한 데이터를 저장할 때 주의해야 한다.</li>
 <li><code>PATH</code>와 같은 일부 변수는 기존 값을 대체하지 말고 뒤에 추가하는 것이 좋다.</li>
@@ -9974,7 +9981,7 @@ my_command_that_needs_token
 unset TEMP_TOKEN  # 정리
 </code></pre>
 <p><code>export</code> 명령어는 셸 스크립팅과 시스템 관리의 기본 요소로, 애플리케이션과 프로세스가 올바른 환경 설정을 사용할 수 있도록 한다.</p>
-<p>자세한 내용은 다음을 확인하라.</p>
+<p>자세한 내용은 다음을 확인한다.</p>
 <pre><code class="language-bash">help export
 </code></pre>
 <p>또는</p>
@@ -10282,7 +10289,7 @@ sudo apt install fail2ban
 <li>특정 규칙과 일치하지 않을 때 기본 정책이 적용된다.</li>
 <li>기본적으로 UFW는 기존 iptables 규칙에 간섭하지 않는다.</li>
 <li>운영 환경에서 활성화하기 전에 항상 규칙을 테스트하라.</li>
-<li>원격에서 UFW를 활성화하기 전에 SSH 액세스 규칙을 먼저 추가하라.</li>
+<li>원격에서 UFW를 활성화하기 전에 SSH 액세스 규칙을 먼저 추가한다.</li>
 </ul>
 </blockquote>
 <h2 id="빠른-참조"><a class="header" href="#빠른-참조">빠른 참조</a></h2>
@@ -10654,7 +10661,7 @@ nmcli radio bluetooth off
 <tr><td style="text-align: left"><code>-h</code></td><td style="text-align: left"><code>--help</code></td><td style="text-align: left">도움말 정보를 출력한다</td></tr>
 <tr><td style="text-align: left"><code>-p</code></td><td style="text-align: left"><code>--pretty</code></td><td style="text-align: left">헤더를 포함해 더 이해하기 쉬운 출력을 생성하고 값을 정렬한다</td></tr>
 <tr><td style="text-align: left"><code>-v</code></td><td style="text-align: left"><code>--version</code></td><td style="text-align: left">nmcli 버전을 표시한다</td></tr>
-<tr><td style="text-align: left"><code>-f</code></td><td style="text-align: left"><code>--fields</code>{field,…}</td><td style="text-align: left">출력할 필드를 지정한다. 유효한 필드 이름은 명령에 따라 다른다.</td></tr>
+<tr><td style="text-align: left"><code>-f</code></td><td style="text-align: left"><code>--fields</code>{field,…}</td><td style="text-align: left">출력할 필드를 지정한다. 유효한 필드 이름은 명령에 따라 다르다.</td></tr>
 <tr><td style="text-align: left"><code>-g</code></td><td style="text-align: left"><code>--get-value</code>{field,.}</td><td style="text-align: left">특정 필드의 값을 출력한다. –mode tabular –terse –fields의 단축형이다</td></tr>
 </tbody>
 </table>
@@ -11371,7 +11378,7 @@ sudo ionice -c 3 fsck /dev/sdb1
 <li>검사하기 전에 항상 파일 시스템을 마운트 해제하라.</li>
 <li>복구 작업 전에 중요한 데이터를 백업하라.</li>
 <li>작업 중인 fsck를 절대 중단하지 마라.</li>
-<li>손상 상태를 평가하려면 먼저 읽기 전용 모드를 사용하라.</li>
+<li>손상 상태를 평가하려면 먼저 읽기 전용 모드를 사용한다.</li>
 <li>자동 복구 모드의 위험성을 이해하라.</li>
 <li>루트 파일 시스템을 검사할 때는 라이브 미디어로 부팅하라.</li>
 <li>복구를 시작하기 전에 복구 계획을 마련해 두라.</li>
@@ -11389,7 +11396,7 @@ sudo ionice -c 3 fsck /dev/sdb1
 ## 128: Shared-library error
 </code></pre>
 <p><code>fsck</code> 명령은 파일 시스템 무결성을 유지하고 손상 문제를 복구하는 데 핵심적이다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man fsck</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man fsck</code></p>
 <h2 id="mkfs-명령"><a class="header" href="#mkfs-명령"><code>mkfs</code> 명령</a></h2>
 <p><code>mkfs</code>(파일 시스템 생성) 명령은 저장 장치에 파일 시스템을 생성하는 데 사용된다. 이 명령은 파티션이나 전체 디스크를 ext, XFS, FAT 등의 특정 파일 시스템 유형으로 포맷한다. 이는 저장 장치를 Linux 시스템에서 사용할 수 있도록 준비하는 데 필수적이다.</p>
 <h2 id="구문-121"><a class="header" href="#구문-121">구문</a></h2>
@@ -11764,15 +11771,15 @@ echo "Label: DataDrive" &gt;&gt; /root/filesystem_log.txt
 <blockquote>
 <ul>
 <li>포맷하기 전에 항상 데이터를 백업하라.</li>
-<li>데이터 손실을 방지하려면 장치 이름을 주의 깊게 확인하라.</li>
+<li>데이터 손실을 방지하려면 장치 이름을 주의 깊게 확인한다.</li>
 <li>포맷하기 전에 파일 시스템을 마운트 해제하라.</li>
 <li>사용 목적에 맞는 적절한 파일 시스템을 선택하라.</li>
-<li>옵션을 선택할 때 성능 요구 사항을 고려하라.</li>
+<li>옵션을 선택할 때 성능 요구 사항을 고려한다.</li>
 <li>생성한 후 파일 시스템을 테스트하라.</li>
 <li>나중에 참고할 수 있도록 구성을 문서화하라.</li>
 </ul>
 <p><code>mkfs</code> 명령은 저장 장치를 준비하는 기본 도구이며 요구 사항과 안전 절차를 충분히 고려해 사용해야 한다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man mkfs</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man mkfs</code></p>
 </blockquote>
 <h2 id="cpio-명령"><a class="header" href="#cpio-명령"><code>cpio</code> 명령</a></h2>
 <p><code>cpio</code>(copy in, copy out) 명령은 아카이브를 생성하고 추출하며 파일을 복사하고 특수 파일 형식을 처리할 수 있는 다목적 아카이빙 유틸리티이다. 특히 시스템 백업, initramfs 이미지 생성, 테이프 아카이브 작업에 유용하다.</p>
@@ -12136,16 +12143,16 @@ echo "Source: /path/to/source" &gt;&gt; archive_info.txt
 <p><strong>[참고] 중요 참고 사항</strong></p>
 <blockquote>
 <ul>
-<li>적절한 형식 선택: 최신 시스템에는 <code>newc</code> 형식을 사용하라.</li>
+<li>적절한 형식 선택: 최신 시스템에는 <code>newc</code> 형식을 사용한다.</li>
 <li>권한 보존: <code>-m</code> 옵션을 사용하고 적절한 사용자 권한으로 실행하라.</li>
-<li>아카이브 테스트: 항상 아카이브의 무결성을 확인하라.</li>
-<li>압축 사용: 공간을 효율적으로 사용하려면 gzip, bzip 또는 xz와 함께 사용하라.</li>
+<li>아카이브 테스트: 항상 아카이브의 무결성을 확인한다.</li>
+<li>압축 사용: 공간을 효율적으로 사용하려면 gzip, bzip 또는 xz와 함께 사용한다.</li>
 <li>특수 파일 처리: 장치 파일과 심볼릭 링크를 주의해서 다루라.</li>
-<li>네트워크 보안: 원격 작업에는 안전한 통신 채널을 사용하라.</li>
-<li>백업 전략: 정기적으로 백업하고 백업 상태를 확인하라.
+<li>네트워크 보안: 원격 작업에는 안전한 통신 채널을 사용한다.</li>
+<li>백업 전략: 정기적으로 백업하고 백업 상태를 확인한다.
 <code>cpio</code> 명령은 유연한 아카이브와 시스템 백업을 만드는 강력한 도구이며 특히 find 및 압축 도구와 함께 사용할 때 유용하다.</li>
 </ul>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man cpio</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man cpio</code></p>
 </blockquote>
 <h2 id="lsb_release-명령"><a class="header" href="#lsb_release-명령"><code>lsb_release</code> 명령</a></h2>
 <p><code>lsb_release</code> 명령어는 Linux Standard Base(LSB) 정보와 배포판별 정보를 표시한다. Linux 배포판의 버전, 코드네임 및 기타 식별 정보를 제공한다. <a href="https://en.wikipedia.org/wiki/Linux_Standard_Base">en.wikipedia</a></p>
@@ -12609,11 +12616,11 @@ detect_os() {
 <li>LSB 표준: Linux Standard Base 사양을 따른다.</li>
 <li>배포판별 차이: 출력 형식은 Linux 배포판에 따라 다를 수 있다.</li>
 <li>스크립트 활용: 배포판을 구분해야 하는 스크립트에 매우 유용하다.</li>
-<li>최신 대안: 최신 시스템에서는 <code>/etc/os-release</code> 사용을 고려하라.</li>
+<li>최신 대안: 최신 시스템에서는 <code>/etc/os-release</code> 사용을 고려한다.</li>
 <li>대체 방법: 항상 다른 확인 방법도 마련해 두라.</li>
 </ul>
 <p><code>lsb_release</code> 명령은 배포판을 인식하는 스크립트와 시스템 식별에 필수적이다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man lsb_release</code># <code>dmidecode</code> 명령</p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man lsb_release</code># <code>dmidecode</code> 명령</p>
 <p><code>dmidecode</code> 명령은 DMI(Desktop Management Interface) 테이블(시스템 관리 BIOS, SMBIOS(System Management BIOS)라고도 함)에서 하드웨어 정보를 가져오는 데 사용된다. 메인보드, CPU, RAM, BIOS 및 기타 시스템 구성 요소를 비롯한 시스템 하드웨어에 대한 상세 정보를 제공한다.</p>
 </blockquote>
 <h2 id="구문-124"><a class="header" href="#구문-124">구문</a></h2>
@@ -13145,7 +13152,7 @@ sanitize_output() {
 </ul>
 <p><code>dmidecode</code> 명령어는 하드웨어 인벤토리 작성, 시스템 식별 및 하드웨어 관련 문제 해결에 필수적이다.</p>
 <dl>
-<dt id="자세한-내용은-매뉴얼을-확인하라-man-dmidecode"><a class="header" href="#자세한-내용은-매뉴얼을-확인하라-man-dmidecode">자세한 내용은 매뉴얼을 확인하라: <code>man dmidecode</code></a></dt>
+<dt id="자세한-내용은-매뉴얼을-확인한다-man-dmidecode"><a class="header" href="#자세한-내용은-매뉴얼을-확인한다-man-dmidecode">자세한 내용은 매뉴얼을 확인한다: <code>man dmidecode</code></a></dt>
 <dd>::</dd>
 </dl>
 <h2 id="apropos-명령어"><a class="header" href="#apropos-명령어"><code>apropos</code> 명령어</a></h2>
@@ -13656,13 +13663,13 @@ help-me() {
 <li>데이터베이스 의존성: 최신 매뉴얼 데이터베이스(<code>mandb</code>)가 필요하다.</li>
 <li>키워드 품질: 검색 결과는 검색어의 품질에 따라 달라진다.</li>
 <li>매뉴얼의 완전성: 문서화된 명령어만 검색할 수 있다.</li>
-<li>정규 표현식: 패턴 매칭을 사용하려면 <code>-r</code> 옵션을 사용하라.</li>
-<li>섹션 인식: 특정 섹션만 검색하려면 <code>-s</code> 옵션을 사용하라.</li>
+<li>정규 표현식: 패턴 매칭을 사용하려면 <code>-r</code> 옵션을 사용한다.</li>
+<li>섹션 인식: 특정 섹션만 검색하려면 <code>-s</code> 옵션을 사용한다.</li>
 <li>대소문자 구분: 일반적으로 기본 설정에서는 대소문자를 구분하지 않는다.</li>
 </ul>
 <p>수행하려는 작업은 알고 있지만 사용할 명령어를 모를 때, <code>apropos</code> 명령어는 명령어를 찾고 시스템 기능을 학습하는 데 매우 유용하다.</p>
 <dl>
-<dt id="자세한-내용은-매뉴얼을-확인하라-man-apropos"><a class="header" href="#자세한-내용은-매뉴얼을-확인하라-man-apropos">자세한 내용은 매뉴얼을 확인하라: <code>man apropos</code></a></dt>
+<dt id="자세한-내용은-매뉴얼을-확인한다-man-apropos"><a class="header" href="#자세한-내용은-매뉴얼을-확인한다-man-apropos">자세한 내용은 매뉴얼을 확인한다: <code>man apropos</code></a></dt>
 <dd>::</dd>
 </dl>
 <h2 id="dmesg-명령어"><a class="header" href="#dmesg-명령어"><code>dmesg</code> 명령어</a></h2>
@@ -14191,14 +14198,14 @@ document_system_event() {
 <ul>
 <li>루트 권한: 일부 배포판에서는 <code>dmesg</code> 사용을 루트 사용자로 제한한다.</li>
 <li>버퍼 크기: 링 버퍼의 크기는 제한되어 있으므로 오래된 메시지는 새 메시지로 덮어써진다.</li>
-<li>타임스탬프: 사람이 읽기 쉬운 타임스탬프를 표시하려면 <code>-T</code> 옵션을 사용하라.</li>
+<li>타임스탬프: 사람이 읽기 쉬운 타임스탬프를 표시하려면 <code>-T</code> 옵션을 사용한다.</li>
 <li>로그 레벨: 효과적으로 필터링하려면 메시지 레벨을 이해해야 한다.</li>
-<li>실시간 모니터링: 새 메시지를 모니터링하려면 <code>-w</code> 옵션을 사용하라.</li>
+<li>실시간 모니터링: 새 메시지를 모니터링하려면 <code>-w</code> 옵션을 사용한다.</li>
 <li>성능: 버퍼가 지나치게 크면 성능에 영향을 줄 수 있다.</li>
 <li>보안: 커널 메시지가 외부에 노출되지 않도록 주의해야 한다.</li>
 </ul>
 <p><code>dmesg</code> 명령은 시스템 문제 해결, 하드웨어 디버깅, 커널 동작 이해에 필수적이다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man dmesg</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man dmesg</code></p>
 </blockquote>
 <h2 id="-명령히스토리-확장"><a class="header" href="#-명령히스토리-확장"><code>!!</code> 명령(히스토리 확장)</a></h2>
 <p><code>!!</code> 명령은 마지막 명령을 반복 실행하는 Bash 히스토리 확장 기능이다. 이전 명령을 빠르게 다시 실행하거나 수정하거나 참조할 수 있는 다양한 히스토리 확장 기능 중 하나이다. 실수를 수정하거나 <code>sudo</code>를 추가하거나 복잡한 명령을 반복할 때 특히 유용하다.</p>
@@ -14627,12 +14634,12 @@ eval "$complex_cmd"
 <li>대화형 전용: 히스토리 확장은 주로 대화형 셸에서 작동한다.</li>
 <li>스크립트에서는 사용하지 않음: 안전을 위해 스크립트에서는 일반적으로 비활성화되어 있다.</li>
 <li>셸별 기능: 모든 셸에서 사용할 수 있는 기능이 아니라 Bash와 Zsh의 기능이다.</li>
-<li>확인: 파괴적인 명령어를 실행할 때는 안전을 위해 <code>histverify</code> 옵션을 사용하라.</li>
+<li>확인: 파괴적인 명령어를 실행할 때는 안전을 위해 <code>histverify</code> 옵션을 사용한다.</li>
 <li>대소문자 구분: 히스토리 확장은 대소문자를 구분한다.</li>
 <li>즉시 실행: <code>!!</code>는 명령어를 즉시 실행하므로, 파괴적인 명령어에 사용할 때 주의해야 한다.</li>
 </ul>
 <p><code>!!</code> 명령과 히스토리 확장 기능은 명령줄 작업을 효율적으로 해 주는 강력한 도구지만 실수를 피하려면 그 동작을 이해하고 신중하게 사용해야 한다.</p>
-<p>자세한 내용은 Bash 매뉴얼을 확인하라: <code>man bash</code>(“History Expansion” 검색)</p>
+<p>자세한 내용은 Bash 매뉴얼을 확인한다: <code>man bash</code>(“History Expansion” 검색)</p>
 </blockquote>
 <h2 id="tty-명령"><a class="header" href="#tty-명령"><code>tty</code> 명령</a></h2>
 <p><code>tty</code> 명령은 표준 입력에 연결된 터미널의 파일 이름을 출력한다. 현재 사용하는 터미널 장치를 보여 주며 입력이 터미널에서 오는지 파일이나 파이프로 리디렉션되었는지 확인할 수 있다.</p>
@@ -15137,7 +15144,7 @@ check_terminal_safe() {
 <li>세션 관리: 멀티플렉싱과 세션 추적에 유용하다</li>
 </ul>
 <p><code>tty</code> 명령은 터미널 환경을 감지하고 대화형·비대화형 상황에 맞게 동작해야 하는 스크립트에 필수적이다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man tty</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man tty</code></p>
 </blockquote>
 <h2 id="lspci-명령"><a class="header" href="#lspci-명령"><code>lspci</code> 명령</a></h2>
 <p><code>lspci</code> 명령은 시스템에 연결된 모든 PCI(Peripheral Component Interconnect) 장치를 나열한다. 그래픽 카드, 네트워크 어댑터, 사운드 카드, 스토리지 컨트롤러 등 PCI 기반 하드웨어 구성 요소의 상세 정보를 제공한다.</p>
@@ -15727,7 +15734,7 @@ document_hardware() {
 <li>트리 보기: 물리적 버스 토폴로지와 장치 간 관계를 보여 준다.</li>
 </ul>
 <p><code>lspci</code> 명령은 하드웨어 문제 해결, 드라이버 관리, 시스템 분석에 필수적이다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man lspci</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man lspci</code></p>
 </blockquote>
 <h2 id="cfdisk-명령"><a class="header" href="#cfdisk-명령"><code>cfdisk</code> 명령</a></h2>
 <p><code>cfdisk</code> 명령은 Linux용 curses 기반 디스크 파티션 도구다. 디스크 파티션을 생성·삭제·관리할 수 있는 사용자 친화적인 텍스트 인터페이스를 제공한다. <code>fdisk</code>와 달리 <code>cfdisk</code>는 메뉴 기반으로 더욱 직관적인 작업 방식을 제공한다.</p>
@@ -16007,10 +16014,10 @@ fdisk -l
 <li>파티션을 변경하기 전에 중요한 데이터를 백업하라.</li>
 <li>일부 작업은 적용을 위해 시스템 재부팅이 필요할 수 있다.</li>
 <li>시스템 디스크를 다룰 때는 각별히 주의해야 한다.</li>
-<li>더 유연한 파티션 관리를 위해 LVM 사용을 고려하라.</li>
+<li>더 유연한 파티션 관리를 위해 LVM 사용을 고려한다.</li>
 </ul>
 <p><code>cfdisk</code> 명령은 디스크 파티션 작업에서 편의성과 기능 사이의 균형이 뛰어난다.</p>
-<p>자세한 내용은 매뉴얼을 확인하라: <code>man cfdisk</code></p>
+<p>자세한 내용은 매뉴얼을 확인한다: <code>man cfdisk</code></p>
 </blockquote>
 <h2 id="ifplugstatus-명령"><a class="header" href="#ifplugstatus-명령"><code>ifplugstatus</code> 명령</a></h2>
 <p><code>ifplugstatus</code> 명령은 Linux 시스템에서 네트워크 인터페이스의 물리적 링크 상태를 확인하는 진단 유틸리티이다. 인터페이스(예: eth, enp0s, wlan0)에 네트워크 케이블이 연결되어 있는지 보고한다. 유선 네트워크 연결 문제를 해결하고 케이블이 빠졌는지 감지할 때 특히 유용하다.</p>
@@ -16136,7 +16143,7 @@ enp0s3: link beat not detected
 <p>잘못된 인터페이스 이름을 지정하면 다음과 같이 표시된다.</p>
 <pre><code class="language-bash">eth5: No such device
 </code></pre>
-<p>해결: <code>ip a</code> 또는 <code>ifconfig</code> 명령으로 올바른 인터페이스 목록을 확인하라.</p>
+<p>해결: <code>ip a</code> 또는 <code>ifconfig</code> 명령으로 올바른 인터페이스 목록을 확인한다.</p>
 <h3 id="권한-거부-1"><a class="header" href="#권한-거부-1">권한 거부</a></h3>
 <p>일부 시스템에서는 높은 권한이 필요할 수 있다.</p>
 <pre><code class="language-bash">sudo ifplugstatus eth0
@@ -16146,7 +16153,7 @@ enp0s3: link beat not detected
 <pre><code class="language-bash"> ifplugstatus: command not found
 </code></pre>
 <p>해결: 패키지 관리자를 사용해 <code>ifplugd</code> 패키지를 설치하라.</p>
-<p>팁: 항상 <code>ifplugd</code> 패키지가 설치되어 있고 사용자에게 네트워크 인터페이스에 접근할 권한이 있는지 확인하라.</p>
+<p>팁: 항상 <code>ifplugd</code> 패키지가 설치되어 있고 사용자에게 네트워크 인터페이스에 접근할 권한이 있는지 확인한다.</p>
 </blockquote>
 <h2 id="관련-명령"><a class="header" href="#관련-명령">관련 명령</a></h2>
 <div class="table-wrapper">
@@ -16172,7 +16179,7 @@ enp0s3: link beat not detected
 </ul>
 </blockquote>
 <h2 id="매뉴얼-참조"><a class="header" href="#매뉴얼-참조">매뉴얼 참조</a></h2>
-<p>자세한 정보와 고급 사용법은 다음을 확인하라.</p>
+<p>자세한 정보와 고급 사용법은 다음을 확인한다.</p>
 <pre><code class="language-bash">man ifplugstatus
 </code></pre>
 <h2 id="column-명령"><a class="header" href="#column-명령"><code>column</code> 명령</a></h2>
@@ -16457,7 +16464,7 @@ DNS: 8…
 <p>마지막으로</p>
 <p>Linux는 단순한 운영 체제 그 이상이다. 개방적인 협업, 지속적인 학습, 기술을 통한 역량 강화를 지향하는 철학이기도 한다. 이 eBook에서 배운 명령은 기술 분야의 경력 전반에 걸쳐 도움이 될 도구다.</p>
 <p>서버를 관리하는 시스템 관리자든, 애플리케이션을 만드는 개발자든, 배포를 자동화하는 DevOps 엔지니어든, 기술을 탐구하는 호기심 많은 학습자든, 이 Linux 명령은 여정에서 귀중한 동반자가 될 것이다.</p>
-<p>기억해야 한다. 터미널은 여러분의 친구이다. 실험하고, 실수하고, 그 과정에서 배우는 것을 두려워하지 마라. 모든 Linux 전문가는 지금 여러분이 있는 바로 그 지점에서 시작했다.</p>
+<p>기억한다. 터미널은 여러분의 친구이다. 실험하고, 실수하고, 그 과정에서 배우는 것을 두려워하지 마라. 모든 Linux 전문가는 지금 여러분이 있는 바로 그 지점에서 시작했다.</p>
 <h3 id="-계속-배우고-계속-성장하라"><a class="header" href="#-계속-배우고-계속-성장하라">🚀 계속 배우고 계속 성장하라</a></h3>
 <p>Linux의 세계는 광대하며 끊임없이 발전한다. 호기심을 유지하고 계속 연습하며 무엇보다 Linux가 제공하는 놀라운 힘과 유연성을 탐구하는 과정을 즐기라.</p>
 <h2 id="라이선스"><a class="header" href="#라이선스">라이선스</a></h2>
@@ -16513,7 +16520,6 @@ Copyright (c) 2020 Bobby Iliev
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 

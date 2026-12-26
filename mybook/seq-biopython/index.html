@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-00ed71a4.js";
+            window.path_to_searchindex_js = "searchindex-e0a2148e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-82fee729.js"></script>
@@ -176,17 +176,24 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"bookshelf-searchindex.js"}</script>
+                        <script type="application/json" id="mdbook-bookshelf-page-metadata">{"documentationIndexTarget":"../../index.html","searchIndexTarget":"../../searchindex.js","bookToSiteRoot":"../../"}</script>
+<script>
+(() => {
+const metadata = JSON.parse(document.getElementById("mdbook-bookshelf-page-metadata").textContent);
+window.path_to_searchindex_js = metadata.searchIndexTarget;
+window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
+})();
+</script>
 <hr>
 <h2 id="title-biopython을-이용한-심화-생명정보학-분석"><a class="header" href="#title-biopython을-이용한-심화-생명정보학-분석">title: “Biopython을 이용한 심화 생명정보학 분석”</a></h2>
 <p>lang: ko</p>
-<p>이 글은 발췌본이다. 원본 분량에 비해 줄었다.</p>
+<p>이 글은 원본에서 분량을 줄여 발췌한 본문이다.</p>
 <h2 id="1-서론-파이썬과-생명정보학의-결합"><a class="header" href="#1-서론-파이썬과-생명정보학의-결합">1. 서론: 파이썬과 생명정보학의 결합</a></h2>
-<p>생명정보학(Bioinformatics)은 현대 생물학 연구의 중심에 있다. 수조 개의 염기서열 데이터가 쏟아지는 유전체학 시대에 데이터를 수동으로 처리하기란 불가능에 가깝다. 파이썬은 간결한 문법과 강력한 과학 계산 생태계를 바탕으로 생명정보학자에게 가장 널리 쓰이는 도구가 되었다.</p>
-<p>그 중심에는 Biopython 프로젝트가 있다. Biopython은 단순히 파일을 읽고 쓰는 라이브러리를 넘어, 생물학적 서열을 수학적·컴퓨터공학적 객체로 다루고 외부 알고리즘(BLAST, ClustalW 등)과 연동할 수 있는 거대한 프레임워크이다.</p>
+<p>현대 생물학 연구의 중심에는 생명정보학(Bioinformatics)이 있다. 수조 개의 염기서열 데이터가 쏟아지는 유전체학 시대에 이를 손으로 일일이 처리하기란 불가능에 가깝다. 파이썬은 간결한 문법과 탄탄한 과학 계산 생태계 덕분에 생명정보학자들이 가장 널리 쓰는 도구가 되었다.</p>
+<p>그리고 그 중심에는 Biopython 프로젝트가 있다. Biopython은 단순히 파일을 읽고 쓰는 라이브러리에 그치지 않고, 생물학적 서열을 수학적·컴퓨터공학적 객체로 다루며 외부 알고리즘(BLAST, ClustalW 등)과 연동할 수 있는 방대한 프레임워크다.</p>
 <h2 id="2-서열-객체의-심화-이해"><a class="header" href="#2-서열-객체의-심화-이해">2. 서열 객체의 심화 이해</a></h2>
 <h3 id="2-seq-객체와-불변성"><a class="header" href="#2-seq-객체와-불변성">2. Seq 객체와 불변성</a></h3>
-<p>Biopython의 <code>Seq</code> 객체는 파이썬 문자열(string)과 마찬가지로 불변성(immutability)을 갖는다. 이는 데이터 무결성을 보장하기 위한 핵심 설계 원칙이다.</p>
+<p>Biopython의 <code>Seq</code> 객체는 파이썬 문자열(string)처럼 불변(immutable) 객체다. 데이터 무결성을 지키기 위한 핵심 설계 원칙이기 때문이다.</p>
 <pre><code class="language-python">from Bio.Seq import Seq
 
 dna = Seq("ATGGCCATT")
@@ -195,9 +202,9 @@ try:
 except TypeError as e:
     print(f"오류 발생: {e}")
 </code></pre>
-<p>서열을 직접 수정해야 하는 경우(예: 특정 잔기 치환 또는 돌연변이 삽입)에는 <code>MutableSeq</code> 객체를 이용하거나 리스트 형태로 변환한 뒤 다시 <code>Seq</code> 객체로 재구성해야 한다.</p>
+<p>특정 잔기를 치환하거나 돌연변이를 삽입하는 등 서열을 직접 수정해야 할 때는 <code>MutableSeq</code> 객체를 사용하거나 리스트로 변환해 수정한 뒤 다시 <code>Seq</code> 객체로 만들어야 한다.</p>
 <h3 id="2-전사와-번역의-세부-옵션"><a class="header" href="#2-전사와-번역의-세부-옵션">2. 전사와 번역의 세부 옵션</a></h3>
-<p>Biopython에서는 번역할 때 유전 암호표(Genetic Code)를 따로 지정할 수 있다. 미토콘드리아 유전체나 특정 세균은 표준 암호표와 다른 암호표를 사용하기 때문이다.</p>
+<p>미토콘드리아 유전체나 일부 세균은 표준 암호표와 다른 유전 암호표(Genetic Code)를 쓴다. Biopython에서는 번역을 수행할 때 이 유전 암호표를 따로 지정할 수 있다.</p>
 <pre><code class="language-python">messenger_rna = Seq("AUGGCCAUUGUAAUGGGCCGCUGAAAGGGUGCCCGAUAG")
 # 표준 번역
 standard_protein = messenger_rna.translate()
@@ -208,7 +215,7 @@ print(f"표준 번역 결과: {standard_protein}")
 print(f"미토콘드리아 번역: {mito_protein}")
 </code></pre>
 <h2 id="3-ncbi-entrez를-이용한-온라인-데이터-획득"><a class="header" href="#3-ncbi-entrez를-이용한-온라인-데이터-획득">3. NCBI Entrez를 이용한 온라인 데이터 획득</a></h2>
-<p>생명정보학 연구의 출발점은 신뢰할 수 있는 데이터의 확보이다. <code>Bio.Entrez</code> 모듈을 이용하면 웹 브라우저를 거치지 않고도 NCBI 데이터베이스(GenBank, PubMed 등)에 프로그래밍 방식으로 접근하여 서열 정보를 손쉽게 수집할 수 있다.</p>
+<p>생명정보학 연구는 신뢰할 수 있는 데이터를 확보하는 데서 출발한다. <code>Bio.Entrez</code> 모듈을 쓰면 웹 브라우저를 열지 않고도 코드로 NCBI 데이터베이스(GenBank, PubMed 등)에 접근해 서열 정보를 손쉽게 가져올 수 있다.</p>
 <h3 id="3-이메일-설정과-검색"><a class="header" href="#3-이메일-설정과-검색">3. 이메일 설정과 검색</a></h3>
 <p>NCBI는 자동화된 요청 시 반드시 이메일 주소를 명시하도록 요구한다.</p>
 <pre><code class="language-python">from Bio import Entrez, SeqIO
@@ -233,9 +240,9 @@ print(f"설명: {seq_record.description}")
 print(f"서열 길이: {len(seq_record.seq)}")
 </code></pre>
 <h2 id="4-서열-정렬-다루기"><a class="header" href="#4-서열-정렬-다루기">4. 서열 정렬 다루기</a></h2>
-<p>서열 정렬은 둘 이상의 서열 간 유사성을 비교하여 기능·구조·진화적 관계를 추론하는 과정이다.</p>
+<p>서열 정렬은 두 개 이상의 서열이 얼마나 비슷한지 비교하여 기능적·구조적·진화적 관계를 추론하는 과정이다.</p>
 <h3 id="4-alignio를-이용한-정렬-파일-파싱"><a class="header" href="#4-alignio를-이용한-정렬-파일-파싱">4. AlignIO를 이용한 정렬 파일 파싱</a></h3>
-<p>다중 서열 정렬(Multiple Sequence Alignment, MSA) 결과를 담은 ClustalW나 Phylip 파일을 읽을 때 사용한다.</p>
+<p>다중 서열 정렬(Multiple Sequence Alignment, MSA) 결과가 담긴 ClustalW나 Phylip 파일을 읽을 때 사용한다.</p>
 <pre><code class="language-python">from Bio import AlignIO
 
 ## 정렬 파일 읽기 (clustal 형식 가정)
@@ -260,7 +267,7 @@ for a in alignments:
     print(format_alignment(*a))
 </code></pre>
 <h2 id="5-단백질-구조-분석"><a class="header" href="#5-단백질-구조-분석">5. 단백질 구조 분석</a></h2>
-<p>단백질 3차원 구조 분석은 약물 설계(Drug Discovery)의 토대이다. PDB(Protein Data Bank) 파일을 파싱하여 원자 간 거리를 계산하거나 구조적 특징을 추출할 수 있다.</p>
+<p>단백질 3차원 구조 분석은 약물 설계(Drug Discovery)의 토대다. PDB(Protein Data Bank) 파일을 파싱하면 원자 간 거리를 계산하거나 구조적 특징을 추출할 수 있다.</p>
 <pre><code class="language-python">from Bio.PDB import PDBParser
 
 ## PDB 파일 파싱 (실제 파일 필요)
@@ -284,7 +291,7 @@ import matplotlib.pyplot as plt
 ## Phylo.draw(tree)
 </code></pre>
 <h2 id="7-유전체-데이터-시각화"><a class="header" href="#7-유전체-데이터-시각화">7. 유전체 데이터 시각화</a></h2>
-<p>생명정보학에서는 데이터 분포를 한눈에 파악하는 작업이 중요하다. 파이썬의 <code>matplotlib</code>과 <code>seaborn</code>을 연동하면 전문 학술지 수준의 그래프를 작성할 수 있다.</p>
+<p>생명정보학에서는 데이터의 분포를 한눈에 파악하는 일이 중요하다. 파이썬의 <code>matplotlib</code>과 <code>seaborn</code>을 함께 활용하면 전문 학술지에 실을 수 있는 수준의 그래프를 그릴 수 있다.</p>
 <h3 id="7-윈도우별-gc-함량-선-그래프-그리기"><a class="header" href="#7-윈도우별-gc-함량-선-그래프-그리기">7. 윈도우별 GC 함량 선 그래프 그리기</a></h3>
 <pre><code class="language-python">import pandas as pd
 import seaborn as sns
@@ -311,14 +318,14 @@ plt.ylabel("GC Fraction")
 plt.show()
 </code></pre>
 <h2 id="8-대용량-데이터-처리를-위한-팁"><a class="header" href="#8-대용량-데이터-처리를-위한-팁">8. 대용량 데이터 처리를 위한 팁</a></h2>
-<p>오늘날 차세대 염기서열 분석(NGS) 데이터의 크기는 수 기가바이트(GB)에 달한다. 파일을 메모리에 한꺼번에 적재하면 시스템 메모리 부족(OOM)으로 프로세스가 중단될 수 있다.</p>
+<p>오늘날 차세대 염기서열 분석(NGS) 데이터는 크기가 수 기가바이트(GB)에 이른다. 파일 전체를 메모리에 한꺼번에 올리면 메모리 부족(OOM)으로 프로세스가 중단될 수 있다.</p>
 <ul>
-<li>제너레이터(Generator) 활용: <code>SeqIO.parse()</code>는 데이터를 순차적으로 읽어오는 제너레이터이다. 메모리 절약을 위해 <code>list()</code>로 감싸지 않고 <code>for</code> 루프에서 직접 순회한다.</li>
-<li>인덱싱(Indexing): 대용량 FASTA 파일에서 특정 서열만 신속히 검색할 때는 <code>SeqIO.index()</code>를 사용하여 딕셔너리 형태의 인덱스를 구축한다.</li>
+<li>제너레이터(Generator) 활용: <code>SeqIO.parse()</code>는 데이터를 하나씩 순차적으로 읽어오는 제너레이터다. 메모리를 아끼려면 <code>list()</code>로 감싸지 말고 <code>for</code> 루프에서 바로 순회한다.</li>
+<li>인덱싱(Indexing): 대용량 FASTA 파일에서 특정 서열만 빠르게 찾을 때는 <code>SeqIO.index()</code>로 딕셔너리 형태의 인덱스를 구축한다.</li>
 </ul>
 <h2 id="9-결론-및-향후-과제"><a class="header" href="#9-결론-및-향후-과제">9. 결론 및 향후 과제</a></h2>
-<p>Biopython은 생명정보학 분석을 위한 핵심 도구이다. 다만 이 도구를 제대로 활용하려면 리스트 컴프리헨션, 데코레이터 등 파이썬 고급 문법과 NumPy, Pandas 같은 데이터 과학 라이브러리를 깊이 이해하고 있어야 한다.</p>
-<p>이 장에서는 서열 획득, 서열 정렬, 3차원 단백질 구조 탐색의 기본 기법을 다루었다. 나아가 PyTorch나 TensorFlow 등 딥러닝 라이브러리와 연계하면 분석 범위를 단백질 접힘(Protein Folding) 예측과 같은 첨단 생명정보학 연구 과제로 넓힐 수 있다.</p>
+<p>Biopython은 생명정보학 분석의 핵심 도구다. 다만 이를 제대로 다루려면 리스트 컴프리헨션, 데코레이터 같은 파이썬 고급 문법과 NumPy, Pandas 같은 데이터 과학 라이브러리에 대한 깊은 이해가 뒷받침되어야 한다.</p>
+<p>이 장에서는 서열 확보, 서열 정렬, 3차원 단백질 구조 탐색의 기본 기법을 살펴보았다. 더 나아가 PyTorch나 TensorFlow 같은 딥러닝 라이브러리와 결합하면 단백질 접힘(Protein Folding) 예측처럼 한층 고도화된 생명정보학 연구로 분석 범위를 넓힐 수 있다.</p>
 <h2 id="부록-생명정보학자를-위한-라이브러리-목록"><a class="header" href="#부록-생명정보학자를-위한-라이브러리-목록">부록: 생명정보학자를 위한 라이브러리 목록</a></h2>
 <ol>
 <li>Pandas: 대규모 테이블 데이터(CSV, TSV) 처리의 표준.</li>
@@ -380,7 +387,6 @@ plt.show()
 
         <!-- Custom JS scripts -->
         <script src=".mdbook/bookshelf/documentation-return.js"></script>
-        <script src=".mdbook/bookshelf/documentation-search.js"></script>
 
 
 
