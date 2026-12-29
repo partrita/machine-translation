@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-fd0633fc.js";
+            window.path_to_searchindex_js = "searchindex-afa54102.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6186fd3f.js"></script>
@@ -611,7 +611,7 @@ fn main() {
             break;
         }
 
-        // 공백문자를 기준으로 문자열을 쪼개어(split) 문자열 조각들의 벡토(Vec&lt;&amp;str&gt;)를 만듭니다.
+        // 공백문자를 기준으로 문자열을 쪼개어(split) 문자열 조각들의 벡터(Vec&lt;&amp;str&gt;)를 만듭니다.
         // 예: "3 + 5"는 ["3", "+", "5"]가 됩니다.
         let tokens: Vec&lt;&amp;str&gt; = line.split(char::is_whitespace).collect();
 
@@ -744,7 +744,7 @@ fn eval_expression(left: f64, operator: &amp;str, right: f64) -&gt; f64 {
 
 </code></pre>
 <h4 id="chapter5calculator-5-4cargotoml"><a class="header" href="#chapter5calculator-5-4cargotoml"><code>chapter5/calculator-5-4/Cargo.toml</code></a></h4>
-<p>가계부 CLI의 의존성 목록입니다. 날짜 처리(<code>chrono</code>), 인자 파싱(<code>clap</code>), CSV 입출력(<code>csv</code>), 직렬화(<code>serde</code>)를 한 번에 선언합니다.</p>
+<p><code>calculator-5-4</code>는 여러 개의 메모리 슬롯을 <code>HashMap</code>으로 관리하는 계산기입니다. 별도의 외부 크레이트 없이 표준 라이브러리만으로 구현되어 있습니다.</p>
 <pre><code class="language-toml">[package]
 name = "calculator-5-4"
 version = "0.1.0"
@@ -903,7 +903,7 @@ fn eval_expression(left: f64, operator: &amp;str, right: f64) -&gt; f64 {
     }
 }</code></pre>
 <h4 id="chapter5calculator-5-5cargotoml"><a class="header" href="#chapter5calculator-5-5cargotoml"><code>chapter5/calculator-5-5/Cargo.toml</code></a></h4>
-<p><code>calculator-5-5</code>는 토큰 기반 수식 파서 계산기로, 열거형 <code>Token</code>을 정의해 수식의 구성 요소를 모델링합니다. 연산자 우선순위(덧셈/뺄셈 &gt; 곱셈/나눗셈 &gt; 단항)를 따르며, 괄호 표현식까지 지원합니다. <code>Token::split</code> 메서드를 통해 입력된 문자열을 토큰화하고, <code>eval_expression</code> 등을 통해 전체 수식을 평가합니다.</p>
+<p><code>calculator-5-5</code>는 토큰 기반 수식 파서 계산기로, 열거형 <code>Token</code>을 정의해 수식의 구성 요소를 모델링합니다. 연산자 우선순위(덧셈/뺄셈 &lt; 곱셈/나눗셈 &lt; 단항)를 따르며, 괄호 표현식까지 지원합니다. <code>Token::split</code> 메서드를 통해 입력된 문자열을 토큰화하고, <code>eval_expression</code> 등을 통해 전체 수식을 평가합니다.</p>
 <pre><code class="language-toml">[package]
 name = "calculator-5-5"
 version = "0.1.0"
@@ -2026,7 +2026,7 @@ mod tests {
                 },
             ],
         };
-        // 시험삼아 ID = 0번 일정을 삭제합니다.
+        // 시험 삼아 ID = 0번 일정을 삭제합니다.
         delete_schedule(&amp;mut calendar, 0);
         // 삭제하면 ID 1번과 2번 일정만 남아야 합니다.
         let expected = Calendar {
@@ -2216,7 +2216,7 @@ fn main() {
             Ok(mut calendar) =&gt; {
                 // 해당 ID의 일정을 삭제해보고 결과에 따라 다르게 처리합니다.
                 if delete_schedule(&amp;mut calendar, id) {
-                    // 삭제에 성공했다면 변경 내용을 저장을 시도합니다.
+                    // 삭제에 성공했다면 변경 내용 저장을 시도합니다.
                     match save_calendar(&amp;calendar) {
                         Ok(()) =&gt; {
                             println!("일정을 삭제했습니다.");
@@ -2466,7 +2466,7 @@ mod tests {
                 },
             ],
         };
-        // 시험삼아 ID = 0번 일정을 삭제합니다.
+        // 시험 삼아 ID = 0번 일정을 삭제합니다.
         delete_schedule(&amp;mut calendar, 0);
         // 삭제하면 ID 1번과 2번 일정만 남아야 합니다.
         let expected = Calendar {
@@ -3481,7 +3481,7 @@ edition = "2024"
 </code></pre>
 <h4 id="chapter13merge-arraysrcmainrs"><a class="header" href="#chapter13merge-arraysrcmainrs"><code>chapter13/merge-array/src/main.rs</code></a></h4>
 <ul>
-<li><strong>주요 주석 및 개요</strong>: 학습용 테스트 코드이므로 사용하지 않는 코드나 클리피(Clippy) 경고가 발생하는 것을 무시하도록 속성(Attribute)을 부여한다. ![allow(clippy::all, unused)]</li>
+<li><strong>주요 주석 및 개요</strong>: 학습용 테스트 코드이므로 사용하지 않는 코드나 클리피(Clippy) 경고가 발생하는 것을 무시하도록 속성(Attribute)을 부여한다. <code>#![allow(clippy::all, unused)]</code></li>
 <li><strong>주요 함수</strong>: <code>solve, solve, test_solve, test_solve2</code></li>
 </ul>
 <pre class="playground"><code class="language-rust">// 학습용 테스트 코드이므로 사용하지 않는 코드나 클리피(Clippy) 경고가 발생하는 것을 무시하도록 속성(Attribute)을 부여합니다.
@@ -3609,7 +3609,7 @@ edition = "2024"
 </code></pre>
 <h4 id="chapter13parenthesissrcmainrs"><a class="header" href="#chapter13parenthesissrcmainrs"><code>chapter13/parenthesis/src/main.rs</code></a></h4>
 <ul>
-<li><strong>주요 주석 및 개요</strong>: 학습 목적의 파일이므로 미사용 코드 경고 등을 비활성화하는 속성을 선언한다. ![allow(clippy::all, unused)]</li>
+<li><strong>주요 주석 및 개요</strong>: 학습 목적의 파일이므로 미사용 코드 경고 등을 비활성화하는 속성을 선언한다. <code>#![allow(clippy::all, unused)]</code></li>
 <li><strong>주요 함수</strong>: <code>solve, test_solve</code></li>
 </ul>
 <pre class="playground"><code class="language-rust">// 학습 목적의 파일이므로 미사용 코드 경고 등을 비활성화하는 속성을 선언합니다.
@@ -4058,7 +4058,7 @@ for i in range(1, 101):
 </code></pre>
 <h4 id="ch1fizzbuzzrs"><a class="header" href="#ch1fizzbuzzrs"><code>ch1/fizzbuzz.rs</code></a></h4>
 <ul>
-<li><strong>주요 개요</strong>: 러스트로FizzBuzz 문제 풀기</li>
+<li><strong>주요 개요</strong>: 러스트로 FizzBuzz 문제 풀기</li>
 <li><strong>핵심 패턴</strong>: 불변 참조(<code>&amp;</code>) 대여</li>
 </ul>
 <pre class="playground"><code class="language-rust">// 러스트로FizzBuzz 문제 풀기
