@@ -166,7 +166,7 @@ termina = "0.3"
 | `macros`          | 스팬(span), 라인(line), 텍스트(text), 행(row), 레이아웃 생성을 위한 매크로(Macros) |
 | `underline-color` | 지원 백엔드 및 플랫폼에서 [`Style::underline_color`] 지원 |
 
-기본 기능을 추가하는 대신 완전히 대체하려면 `default-features = false`를 지정합니다. 기능 플래그는 덧셈 방식(additive)으로 동작하므로, 기본값을 비활성화하면 필요한 모든 기능을 명시적으로 활성화해야 합니다.
+기본 기능을 추가하는 대신 완전히 대체하려면 `default-features = false`를 지정합니다. 기능 플래그는 누적(additive) 방식으로 동작하므로, 기본값을 비활성화하면 필요한 모든 기능을 명시적으로 활성화해야 합니다.
 
 ## 백엔드 선택
 
@@ -361,11 +361,11 @@ cargo run
 
 코드에서 눈여겨볼 세 가지
 
-`ratatui::run`이 터미널을 책임진다. 이 함수가 진입 시 대체 화면(alternate screen)으로 전환하고, 원시 모드(raw mode)를 켜고, 클로저가 끝나면(에러로 끝나더라도) 원래 상태로 복원합니다. 그래서 `main`에는 초기화 코드가 한 줄도 없습니다. 예전 예제에서 보던 `enable_raw_mode`, `execute!(stdout, EnterAlternateScreen)` 조합은 이제 직접 쓸 일이 거의 없습니다.
+`ratatui::run`이 터미널을 책임집니다. 이 함수가 진입 시 대체 화면(alternate screen)으로 전환하고, 원시 모드(raw mode)를 켜고, 클로저가 끝나면(에러로 끝나더라도) 원래 상태로 복원합니다. 그래서 `main`에는 초기화 코드가 한 줄도 없습니다. 예전 예제에서 보던 `enable_raw_mode`, `execute!(stdout, EnterAlternateScreen)` 조합은 이제 직접 쓸 일이 거의 없습니다.
 
-`terminal.draw`는 한 프레임을 통째로 그린다. 클로저 안에서 위젯을 버퍼에 배치하면, 클로저가 끝나는 순간 Ratatui가 이전 프레임과의 차이만 계산해 터미널로 보냅니다. DOM을 유지하지 않고 매번 처음부터 그리는 방식이라 즉시 모드(immediate mode) 렌더링이라고 부릅니다. 자세한 내부 동작은 [부록 A의 렌더링 파이프라인](#appendix-concepts)에서 다룹니다.
+`terminal.draw`는 한 프레임을 통째로 그립니다. 클로저 안에서 위젯을 버퍼에 배치하면, 클로저가 끝나는 순간 Ratatui가 이전 프레임과의 차이만 계산해 터미널로 보냅니다. DOM을 유지하지 않고 매번 처음부터 그리는 방식이라 즉시 모드(immediate mode) 렌더링이라고 부릅니다. 자세한 내부 동작은 [부록 A의 렌더링 파이프라인](#appendix-concepts)에서 다룹니다.
 
-`frame.area()`가 캔버스다. 화면 전체를 나타내는 `Rect`이고, 여기에 위젯을 그립니다. 창 크기를 바꾸면 다음 `draw` 호출에서 `area`가 달라지므로, 좌표를 상수로 박아 두면 안 됩니다.
+`frame.area()`가 캔버스입니다. 화면 전체를 나타내는 `Rect`이고, 여기에 위젯을 그립니다. 창 크기를 바꾸면 다음 `draw` 호출에서 `area`가 달라지므로, 좌표를 상수로 박아 두면 안 됩니다.
 
 ### 조금씩 바꿔 보기
 
@@ -888,7 +888,7 @@ impl App {
 
 이번 카운터 애플리케이션은 사용자가 누른 키에 따라 `App` 구조체의 필드 상태를 업데이트합니다. 키보드 이벤트에는 이 앱에서 중요하게 다루는 두 가지 필드가 있습니다.
 
-- `kind`: 이벤트가 키를 누른 시점에 해당하는 `KeyEventKind::Press`인지 확인하는 것이 중요합니다. 그렇지 않으면 애플리케이션이 키 누름(Press), 반복(Repeat), 뗌(Release) 이벤트가 중복 처리될 수 있기 때문입니다.
+- `kind`: 이벤트가 키를 누른 시점에 해당하는 `KeyEventKind::Press`인지 확인하는 것이 중요합니다. 그렇지 않으면 키 누름(Press), 반복(Repeat), 뗌(Release) 이벤트가 중복 처리될 수 있기 때문입니다.
 - `code`: 구체적으로 어떤 키가 눌렸는지를 나타내는 `KeyCode`입니다.
 
 키 이벤트를 처리할 수 있도록 `App`에 `handle_key_event` 메서드를 추가합니다.
@@ -1383,7 +1383,6 @@ fn main() -> io::Result<()> {
 
 이를 복구하려면 macOS나 Linux 콘솔에서는 `reset` 명령을 실행해야 하며, Windows 콘솔에서는 콘솔 창을 다시 시작해야 할 수 있습니다.
 
-이를 복구하려면 macOS나 Linux 콘솔에서는 `reset` 명령을
 ### 훅 설정하기
 
 Rust 애플리케이션이 실패하는 방식에는 크게 두 가지가 있습니다. The Rust Programming Language(러스트 공식 가이드북)의 에러 처리(error handling) 챕터에서 이 내용을 자세히 다룹니다.
@@ -2314,7 +2313,7 @@ pub struct EventHandler {
 > 채널(Channel)은 여러 스레드 간에 데이터를 안전하게 전송할 수 있도록 돕는 스레드 안전(thread-safe) 통신 메커니즘입니다. 하나 이상의 스레드(생산자)가 데이터를 보내면 다른 스레드(소비자)가 이를 받아 처리할 수 있는 일종의 파이프라인 역할을 합니다.
 >
 
-Rust에서 채널을 활용하면 뮤텍스 등의 락(lock)이나 복잡한 동기화 원어를 명시적으로 다루지 않고도 스레드 간 안전하게 통신할 수 있습니다. `std::sync::mpsc`는 여러 생산자 스레드가 채널로 데이터를 전송하더라도 단 하나의 소비자 스레드만이 이를 수신할 수 있으므로, 이벤트 흐름을 단방향으로 명확하고 질서정연하게 유지할 수 있습니다.
+Rust에서 채널을 활용하면 뮤텍스 등의 락(lock)이나 복잡한 동기화 기본 요소(primitive)를 명시적으로 다루지 않고도 스레드 간 안전하게 통신할 수 있습니다. `std::sync::mpsc`는 여러 생산자 스레드가 채널로 데이터를 전송하더라도 단 하나의 소비자 스레드만이 이를 수신할 수 있으므로, 이벤트 흐름을 단방향으로 명확하고 질서정연하게 유지할 수 있습니다.
 
 **[참고]**
 >
@@ -3299,7 +3298,7 @@ async fn main() -> Result<()> {
 >
 > `crossterm::event::EventStream::new()`를 사용하여 비동기 이벤트 스트림을 생성하려면 `event-stream` 피처가 켜져 있어야 합니다. 또한 스트림 조작을 위한 `futures` 크레이트와 `tokio` 런타임도 필요합니다.
 >
-> 아직 설정하지 않았다면 `Cargo.toml` 파일에 다음 내용을 추가하십시오.
+> 아직 설정하지 않았다면 `Cargo.toml` 파일에 다음 내용을 추가하세요.
 >
 > ```toml
 > crossterm = { version = "0.28.0", features = ["event-stream"] }
@@ -4263,6 +4262,7 @@ serde_json = "1.0.140"
 ```
 
 또는 해당 라이브러리들의 최신 버전을 사용해도 무방합니다.
+
 ### 파일 구조
 
 이제 `src/` 디렉터리 안에 두 개의 파일을 새로 생성하여 다음과 같은 구조를 만듭니다.
@@ -4462,7 +4462,7 @@ where
 
 [^note]: 엄밀히 말하면 이는 `Terminal<Backend>`에 전달하는 명령이지만, 이 차이가 유의미한 경우는 `TestBackend`를 다룰 때뿐입니다.
 
-여기서 `ui` 함수에 애플리케이션 상태의 불변 참조를 전달한다는 점에 주목하십시오. 이는 나중에 중요한 의미를 갖습니다.
+여기서 `ui` 함수에 애플리케이션 상태의 불변 참조를 전달한다는 점에 주목하세요. 이는 나중에 중요한 의미를 갖습니다.
 
 ### 이벤트 핸들링
 
@@ -4921,6 +4921,7 @@ impl App {
 ```
 
 기본 개념을 파악했으니 이제 애플리케이션의 TUI를 만들어 보겠습니다.
+
 ### 함수 시그니처
 
 UI 요소들을 성공적으로 생성하기 위해 UI 함수에는 두 가지가 필요합니다. 렌더링 시점의 터미널 크기를 담고 있는 `Frame`(터미널 창 크기 조정을 지원하는 데 필수적임)과 애플리케이션 상태입니다.
@@ -4979,7 +4980,6 @@ fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
 
 `chunks` 변수에는 각 영역의 좌상단 모서리 좌표와 크기를 담고 있는 길이 3짜리 `Rect` 배열이 저장됩니다. 위젯을 준비한 뒤 이 청크들을 사용할 것입니다.
 
-`chunks` 변수에는 각 영역의 좌상단 모서리 좌표와 크기를 담고 있
 ### 타이틀
 
 타이틀은 모든 애플리케이션에서 중요한 요소입니다. 사용자가 무엇을 할 수 있고 현재 어디에 위치해 있는지 이해하는 데 도움을 줍니다. 타이틀을 만들기 위해 텍스트 전용 표시에 사용되는 `Paragraph` 위젯을 사용할 것이며, 테두리가 활성화된 `Block`을 전달하여 `Paragraph` 주위에 테두리를 두르도록 설정합니다. `Block`과 `Paragraph`에 대한 자세한 내용은 [Block 레시피](/recipes/widgets/block/) 및 [Paragraph 레시피](/recipes/widgets/paragraph/)를 참조하세요.
@@ -4998,7 +4998,7 @@ fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
     frame.render_widget(title, chunks[0]);
 ```
 
-이 코드에서 먼저 모든 테두리가 켜진 기본 스타일의 `Block`을 생성합니다. 다음으로 녹색 스타일이 적용된 "Create New Json" 텍스트를 가진 단락(Paragraph) 위젯을 생성합니다. 단락 위젯 생성에 대한 자세한 내용은 [Paragraph 레시피](/recipes/widgets/paragraph/)를, 텍스트 스타일링에 대한 내용은 [텍스트 스타일 레시피](/recipes/render/style-text/)를 참고하세요. 마지막으로 `Frame`의 `render_widget`을 호출하여 렌더링할 위젯과 배치될 위치 및 크기를 나타내는 `Rect`를 전달합니다. (모든 위젯은 이러한 방식으로 그려집니다)
+이 코드에서 먼저 모든 테두리가 켜진 기본 스타일의 `Block`을 생성합니다. 다음으로 녹색 스타일이 적용된 "Create New Json" 텍스트를 가진 단락(Paragraph) 위젯을 생성합니다. 단락 위젯 생성에 대한 자세한 내용은 [Paragraph 레시피](/recipes/widgets/paragraph/)를, 텍스트 스타일링에 대한 내용은 [텍스트 스타일 레시피](/recipes/render/style-text/)를 참고하세요. 마지막으로 `Frame`의 `render_widget`을 호출하여 렌더링할 위젯과 배치될 위치 및 크기를 나타내는 `Rect`를 전달합니다. (모든 위젯은 이러한 방식으로 그려집니다.)
 
 ### 기존 키-값 쌍 목록
 
@@ -5027,7 +5027,7 @@ Line, Span 및 Style에 대한 자세한 내용은 [텍스트 표시 레시피](
 
 어떤 키를 누를 수 있는지 힌트를 제공하면 애플리케이션을 처음 접하는 사용자에게 큰 도움이 됩니다. 이를 위해 두 개의 바와 또 다른 레이아웃을 구현하겠습니다. 이 두 바에는 1) 현재 화면(`Main`, `Editing`, `Exiting`)에 대한 정보와 2) 사용 가능한 키 바인딩 정보가 표시됩니다.
 
-여기서는 나중에 `Paragraph`가 한 줄로 변환할 `Span` 벡터를 생성합니다. (`Span`은 스타일이 적용된 `Text`의 일부분을 나타내며 개행 문자로 끝나지 않는다는 점에서 `Line`과 구별됩니다)
+여기서는 나중에 `Paragraph`가 한 줄로 변환할 `Span` 벡터를 생성합니다. (`Span`은 스타일이 적용된 `Text`의 일부분을 나타내며 개행 문자로 끝나지 않는다는 점에서 `Line`과 구별됩니다.)
 
 ```rust
     let current_navigation_text = vec![
@@ -5087,7 +5087,7 @@ Line, Span 및 Style에 대한 자세한 내용은 [텍스트 표시 레시피](
         Paragraph::new(Line::from(current_keys_hint)).block(Block::default().borders(Borders::ALL));
 ```
 
-마지막으로 첫 번째 중첩 레이아웃을 생성합니다. `Layout.split` 함수는 `Frame`이 아닌 `Rect`를 인수로 받으므로, 이전 레이아웃에서 얻은 청크 중 하나를 새 레이아웃의 공간으로 전달할 수 있습니다. 위 다이어그램의 맨 아래 섹션을 다시 떠올려보십시오:
+마지막으로 첫 번째 중첩 레이아웃을 생성합니다. `Layout.split` 함수는 `Frame`이 아닌 `Rect`를 인수로 받으므로, 이전 레이아웃에서 얻은 청크 중 하나를 새 레이아웃의 공간으로 전달할 수 있습니다. 위 다이어그램의 맨 아래 섹션을 다시 떠올려 보세요:
 
 ```svgbob
 +----------------------------------+ Constraint::Length  == 3
@@ -5223,7 +5223,7 @@ Line, Span 및 Style에 대한 자세한 내용은 [텍스트 표시 레시피](
 cargo run > test.json
 ```
 
-그리고 출력 결과를 다시 한 번 확인해 보세요.
+그리고 출력 결과를 다시 한번 확인해 보세요.
 
 #### Main.rs
 
@@ -5719,7 +5719,6 @@ fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
 - 커서 이동, 디렉터리 진입, 상위로 복귀
 - 선택한 파일의 앞부분을 미리보기
 
-- 커서 이동, 디렉터리 진입, 상위로 복귀
 ### 준비
 
 ```bash
@@ -5806,7 +5805,6 @@ fn move_by(&mut self, delta: isize) {
 
 `rem_euclid`를 쓰면 `-1`도 안전하게 마지막 인덱스가 됩니다. `%`는 음수에서 음수를 돌려주므로 여기서는 쓰면 안 됩니다.
 
-`rem_euclid`를 쓰면 `-1`도 안전하게 마지막 인덱스가 됩니다
 ### 3단계: 앱 상태
 
 이제 상태를 한 구조체에 모읍니다. 렌더링에 필요한 것은 전부 여기 있어야 합니다. `draw`가 외부 상태를 읽으면 테스트가 어려워집니다.
@@ -5923,7 +5921,6 @@ fn draw(&mut self, frame: &mut Frame) {
 
 `Constraint::Min(0)`은 "최소 0, 남는 공간 전부"라는 뜻입니다. `Length(1)` 두 개가 먼저 자리를 차지하고, 나머지를 본문이 가져갑니다. `Fill(1)`과 결과는 같지만 의도가 더 분명합니다.
 
-`Constraint::Min(0)`은 "최소 0, 남는 공간 전부"라는
 ### 6단계: 키 처리
 
 키 매핑은 별도 함수로 빼 둡니다. 나중에 설정 파일로 빼거나, 테스트에서 직접 호출하기 위해서입니다.
@@ -5966,7 +5963,6 @@ fn up(&mut self) -> io::Result<()> {
 
 `self.dir.join(name)`은 절대 경로로 들어온 파일명을 만나면 경로를 통째로 바꿔 버립니다. `read_dir`이 돌려주는 이름은 항상 단일 구성 요소이므로 문제가 없지만, 외부에서 받은 문자열을 조합할 때는 `Path::components`를 확인하는 편이 안전합니다.
 
-`self.dir.join(name)`은 절대 경로로 들어온 파일명을 만
 ### 동작 확인
 
 ```bash
@@ -5981,8 +5977,7 @@ cargo run
 4. `Backspace`로 상위로 나오면 원래 위치가 아니라 첫 항목이 선택되는가 (의도한 동작입니다)
 5. 텍스트 파일을 선택하면 오른쪽에 앞부분이 보이는가
 
-4. `Backspace`로 상위로 나오면 원래 위치가 아니라 첫 항목이
-설계 메모: 실패를 어떻게 다룰 것인가
+### 설계 메모: 실패를 어떻게 다룰 것인가
 
 지금 코드는 `reload()`에서 에러가 나면 앱이 종료됩니다. 권한이 없는 디렉터리에 들어가면 화면이 사라지고 에러 메시지가 출력되죠. 실제 도구라면 이렇게 고칩니다.
 
@@ -6278,8 +6273,7 @@ fn push(&mut self, line: String) {
 
 `pop_front`를 빠뜨리면 `VecDeque`가 무한히 자랍니다. `Vec`로 같은 일을 하면 매번 앞 원소를 지우느라 O(n)이 걸리므로, 앞뒤에서 꺼내는 자료구조는 `VecDeque`가 맞습니다.
 
-`pop_front`를 빠뜨리면 `VecDeque`가 무한히 자랍니다.
-2단계: 생산자와 소비자
+### 2단계: 생산자와 소비자
 
 로그를 만드는 쪽은 별도 태스크로 돌립니다. 실제 앱에서는 `tail -f`나 소켓이 이 자리에 오겠지만, 여기서는 80ms마다 한 줄씩 만드는 가짜 소스를 씁니다.
 
@@ -6454,7 +6448,6 @@ fn on_key(&mut self, code: KeyCode) {
 
 `G`를 누르면 다시 따라가기가 켜집니다. `j`/`k`는 즉시 끕니다. 사용자가 위로 올리는 순간 화면이 아래로 튀면 안 되니까요. 이런 사소한 규칙이 "쓸 만한 도구"와 "데모"를 가릅니다.
 
-`G`를 누르면 다시 따라가기가 켜집니다. `j`/`k`는 즉시 끕니다.
 ### 5단계: 실제 로그에 연결하기
 
 가짜 소스를 진짜로 바꾸는 것은 함수 하나를 교체하는 일입니다.
@@ -6484,7 +6477,6 @@ async fn tail_file(path: String, tx: mpsc::Sender<String>) -> io::Result<()> {
 
 `tail`의 `-F`는 파일이 회전(rotate)되어도 다시 따라갑니다. 로그 파일을 직접 열어 읽으면 회전 후에 멈추므로, 실무에서는 이런 외부 프로세스나 플랫폼별 파일 감시 API를 씁니다.
 
-`tail`의 `-F`는 파일이 회전(rotate)되어도 다시 따라갑니다
 ### 6단계: 조립
 
 이제 조각을 합칩니다. `Default`를 직접 구현해 `follow`를 처음부터 켜 두는 것이 포인트입니다.
@@ -6537,7 +6529,6 @@ async fn main() -> io::Result<()> {
 
 `source.abort()`는 정리 단계입니다. 태스크가 남아 있어도 프로세스가 종료되면 같이 사라지지만, 명시적으로 끊어 두면 종료가 깔끔합니다.
 
-`source.abort()`는 정리 단계입니다. 태스크가 남아 있어도
 ### 동작 확인
 
 ```bash
@@ -6577,7 +6568,6 @@ loop {
 
 이렇게 하면 입력이 없을 때는 아예 그리지 않습니다. 다만 틱 기반 애니메이션이 있다면 틱에서도 `dirty = true`를 해야 합니다. 어느 쪽이 나은지는 앱마다 다르며, 5장에서 실제로 측정해 봅니다.
 
-이렇게 하면 입력이 없을 때는 아예 그리지 않습니다. 다만 틱 기반 애니
 ### 스스로 해보기
 
 1. 로그 수신을 잠시 멈추는 일시정지 키(`p`)를 추가해 보세요. `select!`에서 로그 분기를 조건부로 비활성화하거나, 받은 줄을 별도 큐에 쌓아 두었다가 재개할 때 흘려보내면 됩니다.
@@ -6652,7 +6642,6 @@ pub fn data_file() -> PathBuf {
 
 `#[serde(default)]`는 나중에 필드를 추가할 때 유용합니다. 예전 파일에 `done`이 없어도 `false`로 채워 읽습니다. 스키마가 자라날 것을 미리 대비하는 습관입니다.
 
-`#[serde(default)]`는 나중에 필드를 추가할 때 유용합니다
 ### 2단계: 원자적 저장
 
 파일에 그냥 덮어쓰면, 쓰는 도중에 프로세스가 죽었을 때 파일이 반쯤 잘린 채로 남습니다. 임시 파일에 쓰고 이름을 바꾸는 방식이 표준입니다. 같은 파일 시스템 안에서의 `rename`은 원자적입니다.
@@ -6728,7 +6717,7 @@ impl App {
 }
 ```
 
-4단계: 상태 전이
+### 4단계: 상태 전이
 
 키 처리와 상태 변경을 한 함수에 모읍니다. 반환값은 `()`여도 되지만, 저장 실패를 화면에 알려야 하므로 `io::Result<()>`를 씁니다.
 
@@ -6922,7 +6911,6 @@ fn centered_rect(percent_x: u16, height: u16, area: Rect) -> Rect {
 
 `frame.set_cursor_position`은 터미널 커서를 옮깁니다. `app.input.chars().count()`를 쓰는 이유는 한글이 `char` 하나에 폭 2를 차지하기 때문입니다. 정확히 하려면 `unicode-width` 크레이트로 표시 폭을 계산해야 합니다. 지금 코드는 한글 입력에서 커서가 한 칸씩 어긋납니다. 다음 장의 테스트 대상으로 남겨 두겠습니다.
 
-`frame.set_cursor_position`은 터미널 커서를 옮깁니
 ### main.rs
 
 ```rust
@@ -6968,7 +6956,6 @@ fn run(terminal: &mut DefaultTerminal) -> io::Result<()> {
 
 5번에서 파일을 직접 지우고 앱을 다시 켜 보세요. 빈 목록으로 시작해야 정상입니다.
 
-5번에서 파일을 직접 지우고 앱을 다시 켜 보세요. 빈 목록으로 시작해야
 ### 설계 메모: 저장 시점
 
 지금은 변경이 있을 때마다 파일을 씁니다. 할 일 목록은 작아서 문제가 없지만, 항목이 1만 개라면 키 입력마다 JSON 직렬화와 `fsync`가 일어나 체감 지연이 생깁니다. 실제 앱이라면 다음 중 하나를 고릅니다.
@@ -6995,7 +6982,6 @@ TUI는 눈으로 확인하기 쉬워서 테스트를 건너뛰기 쉽습니다. 
 
 Ratatui는 이 문제를 위해 `TestBackend`를 제공합니다. 실제 터미널 대신 메모리 버퍼에 그리는 백엔드라서, 결과를 문자열로 뽑아 비교할 수 있습니다.
 
-Ratatui는 이 문제를 위해 `TestBackend`를 제공합니다.
 ### 준비
 
 ```bash
@@ -7141,7 +7127,6 @@ mod tests {
 
 `buffer_to_string`은 버퍼를 사람이 읽을 수 있는 문자열로 바꿉니다. `buffer.content`는 행 우선으로 평평하게 저장되어 있어서, 폭으로 잘라야 줄이 됩니다. `trim_end`를 하는 이유는 오른쪽 공백이 스냅샷마다 흔들리지 않게 하기 위해서입니다.
 
-`buffer_to_string`은 버퍼를 사람이 읽을 수 있는 문자열로
 ### 4단계: 스냅샷 테스트
 
 문자열 비교는 "무엇이 있어야 하는가"를 확인합니다. 스냅샷은 "화면 전체가 어떻게 생겼는가"를 저장합니다. 레이아웃이 바뀌면 의도치 않은 변화까지 잡아냅니다.
@@ -7162,7 +7147,6 @@ fn snapshot_idle() {
 - 시간과 난수를 넣지 마세요. 시계를 그린다면 시간을 주입할 수 있게 만들어야 합니다.
 - 의도한 변경일 때만 승인하세요. 실패를 습관적으로 `accept`하면 스냅샷은 있으나 마나 한 파일이 됩니다.
 
-- 시간과 난수를 넣지 마세요. 시계를 그린다면 시간을 주입할 수 있게
 ### 5단계: 엣지 케이스 테스트
 
 `TestBackend`의 진짜 값은 여기서 나옵니다. 사람이 매번 확인하지 않는 크기와 상태를 테스트합니다.
@@ -7183,11 +7167,10 @@ fn negative_count_is_visible() {
 }
 ```
 
-Run: `cargo test`.
+실행: `cargo test`.
 
 두 번째 테스트는 `i32`를 `u32`로 바꾸면 컴파일 단계에서 잡히는 종류의 버그입니다. 타입이 잡아 주지 못하는 것은 테스트가 잡아야 합니다.
 
-두 번째 테스트는 `i32`를 `u32`로 바꾸면 컴파일 단계에서 잡히는
 ### 6단계: 상태 저장 위젯 테스트
 
 `ListState`를 쓰는 화면은 조금 다릅니다. 선택 위치가 상태에 있으므로, 렌더링 후 상태를 확인하거나 특정 셀의 스타일을 검사합니다.
@@ -7384,7 +7367,6 @@ fn draw(&mut self, frame: &mut Frame) {
 
 기준선을 적어 두는 이유는, 최적화 후 "빨라진 것 같은데?"가 아니라 "1.2ms에서 0.3ms로 줄었다"고 말하기 위해서입니다.
 
-기준선을 적어 두는 이유는, 최적화 후 "빨라진 것 같은데?"가 아니라
 ### 3단계: 최적화 1 — 보이는 줄만 조판하기
 
 `Paragraph::scroll`은 편리하지만, 모든 줄을 조판한 뒤 잘라 냅니다. 5,000줄 중 18줄만 보이는데 5,000줄을 매번 처리하는 셈입니다.
@@ -7493,7 +7475,6 @@ loop {
 
 이 최적화는 측정 결과가 "draw가 병목"일 때만 의미가 있습니다. 이벤트 처리나 I/O가 병목이면 그리기를 줄여도 체감은 그대로입니다. 또 커서 깜빡임이나 애니메이션을 넣으면 틱마다 `dirty = true`가 필요하므로 이득이 사라집니다.
 
-이 최적화는 측정 결과가 "draw가 병목"일 때만 의미가 있습니다. 이
 ### 6단계: 그 밖에 자주 하는 실수
 
 draw 안에서 파일 읽기. 1장의 파일 탐색기에서 미리보기를 선택 변경 시에만 갱신한 이유입니다. `draw`는 순수해야 하고, 순수해야 캐시도 의미가 있습니다.
@@ -7559,7 +7540,6 @@ const ERROR_STYLE: Style = Style::new().fg(Color::Red);
 4. 실제 데이터로 돌려 봅니다. 가짜 데이터 10개로는 절대 드러나지 않는 문제가 10,000개에서 드러납니다.
 5. 릴리스 전에 체크리스트를 돌립니다. 패닉 시 터미널 복구, 작은 창, 잘못된 입력, 로그 파일 회전. 부록 C의 릴리스 체크리스트를 그대로 써도 됩니다.
 
-4. 실제 데이터로 돌려 봅니다. 가짜 데이터 10개로는 절대 드러나지
 ### 더 읽을거리
 
 - 컴포넌트 기반으로 규모를 키우고 싶다면 부록 D의 템플릿 구조를 그대로 참고하세요. `Component` 트레이트와 액션 디스패치가 어떻게 맞물리는지 전체 코드로 확인할 수 있습니다.
@@ -7682,7 +7662,7 @@ Ratatui에서 `Cell` 구조체는 화면에 렌더링되는 가장 작은 기본
 
 **[참고]**
 >
-> 셀의 문자열 콘텐츠 내에 포함된 색상 및 스타일 관련 ANSI 이스케이프 시퀀스는 렌더링되지 않습니다. 스타일 정보는 셀 내에 별도로 분리되어 저장되기 때문입니다. 텍스트에 ANSI 스타일 정보가 포함되어 있다면, 렌더링하기 전에 [`ansi-to-tui`](https://crates.io/crates/ansi-to-tui) 크레이트를 사용하여 `Text` 값으로 변환하는 것을 고려해 보세요. 텍스트 관련 Ratatui 기능과 텍스트 표시에 대한 자세한 내용은 [여기(/recipes/render/display-text/)](/recipes/render/display-text/)에서 확인할 수 있습니다.
+> 셀의 문자열 콘텐츠 내에 포함된 색상 및 스타일 관련 ANSI 이스케이프 시퀀스는 렌더링되지 않습니다. 스타일 정보는 셀 내에 별도로 분리되어 저장되기 때문입니다. 텍스트에 ANSI 스타일 정보가 포함되어 있다면, 렌더링하기 전에 [`ansi-to-tui`](https://crates.io/crates/ansi-to-tui) 크레이트를 사용하여 `Text` 값으로 변환하는 것을 고려해 보세요. 텍스트 관련 Ratatui 기능과 텍스트 표시에 대한 자세한 내용은 [여기](/recipes/render/display-text/)에서 확인할 수 있습니다.
 >
 
 ## 화면 출력 플러시 (`flush()`)
@@ -7736,7 +7716,7 @@ UI 개발의 세계는 크게 보존 모드(retained mode)와 즉시 모드(imme
 
 따라서 `ratatui`는 기존 GUI 프레임워크와 다르게 동작하며, 개발자가 명시적으로 지시할 때만 화면을 갱신합니다.
 
-즉시 모드 렌더링이란 무엇인가?
+### 즉시 모드 렌더링이란 무엇인가?
 
 즉시 모드 렌더링은 매 프레임마다 UI를 처음부터 다시 생성하는 UI 패러다임입니다. 고정된 UI 위젯 세트를 생성해 두고 그 상태를 수정하는 대신, 현재 애플리케이션 상태에 기반하여 매 프레임 화면을 백지 상태에서 새로 "그립니다".
 
@@ -7772,7 +7752,6 @@ loop {
 - 단순성 (Simplicity): 영구적인 위젯 상태가 존재하지 않으므로, UI 로직은 애플리케이션 상태를 그대로 반영하는 직관적인 결과물이 됩니다. 상태를 동기화할 필요도 없고 이전 위젯의 잔여 상태를 신경 쓸 필요도 없습니다.
 - 유연성 (Flexibility): 고정된 것이 없으므로 UI 레이아웃이나 로직을 언제든 쉽게 변경할 수 있습니다. 특정 조건에서 위젯을 숨기고 싶다면, 해당 조건에서 위젯을 렌더링하지 않으면 됩니다.
 
-- 단순성 (Simplicity): 영구적인 위젯 상태가 존재하지 않으므
 ### 즉시 모드 렌더링의 고려 사항 및 단점
 
 - 렌더링 루프 관리 (Render loop management): 즉시 모드 렌더링에서는 렌더링을 트리거할 책임이 전적으로 프로그래머에게 있습니다. 시각적 변경이 일어날 때마다 `Backend.draw()`를 호출해야 합니다. 따라서 렌더링 스레드가 부주의로 블로킹되면 스레드가 재개될 때까지 UI가 갱신되지 않습니다. 특히 `ratatui` 라이브러리는 위젯이 "백엔드"(예: `CrosstermBackend`)에 어떻게 렌더링되는지만을 처리합니다. 백엔드는 다시 외부 크레이트(예: `crossterm`)를 사용해 터미널에 실제로 출력합니다.
@@ -7974,7 +7953,6 @@ Ratatui는 사각 영역들의 적절한 크기를 결정하기 위해 [Cassowar
 
 [`Flex`] 시스템은 제약조건들의 합이 가용 영역을 완벽하게 채우지 못할 때 요소들이 배치되는 방식을 결정합니다.
 
-[`Flex`] 시스템은 제약조건들의 합이 가용 영역을 완벽하게 채우지
 ### 정렬 전략
 
 | Flex 변형 (Variant) | 동작 방식 |
@@ -7986,7 +7964,6 @@ Ratatui는 사각 영역들의 적절한 크기를 결정하기 위해 [Cassowar
 | `Flex::SpaceBetween` | 요소들 사이에 여유 공간을 균등하게 추가합니다. |
 | `Flex::SpaceAround`  | 각 요소의 양옆 둘레에 여유 공간을 균등하게 추가합니다. |
 
-| `Flex::SpaceBetween` | 요소들 사이에 여유 공간을
 ### 예제
 
 다음은 동일한 80셀 너비의 영역에서 서로 다른 `Flex` 전략을 적용했을 때 두 개의 `Length(20)` 요소가 배치되는 방식입니다:
@@ -8333,6 +8310,7 @@ for widget in widgets {
 이 방법은 아마도 가장 이해하기 쉬운 방식이며, 기억해야 할 상태의 양이 많지 않은 소규모 애플리케이션에 가장 적합합니다. 이 방식의 기본 아이디어는 단순합니다. "모든 상태를 담는 하나의 구조체"를 두고, 특정 컴포넌트가 애플리케이션 상태를 알아야 할 때마다 `app` 상태에 대한 참조를 요청하는 것입니다.
 
 이것이 바로 튜토리얼에서 사용된 방식입니다.
+
 ### 장점
 
 개념적으로 이해하기 매우 쉽습니다. 모든 상태가 한곳에 저장되므로 서브 컴포넌트로 전달하기가 간단합니다.
@@ -8598,7 +8576,6 @@ Ratatui 앱의 규모가 커짐에 따라 유지보수성을 극대화하기 위
 - [컴포넌트 아키텍처 (Component Architecture)](./component-architecture/)
 - [플럭스 아키텍처 (Flux Architecture)](./flux-architecture/)
 
-- [컴포넌트 아키텍처 (Component Architecture)](.
 ### 컴포넌트 아키텍처
 
 TUI를 구성하는 데 있어 보다 객체 지향적인 접근 방식에 관심이 있다면 `컴포넌트(Component)` 기반 아키텍처를 사용할 수 있습니다.
@@ -8701,7 +8678,7 @@ TEA 원칙을 따를 때는 일반적으로 다음 단계들을 구현하게 됩
 2. 업데이트 처리하기 (Handling Updates)
 3. 뷰 렌더링하기 (Rendering the View)
 
-2. 업데이트 처리하기 (Handling Updates)
+### 1. 모델 정의하기
 
 `ratatui`에서는 주로 `struct`를 사용하여 모델을 표현합니다:
 
@@ -9097,7 +9074,8 @@ mod tui {
 
 터미널 애플리케이션은 종종 복잡한 사용자 상호작용, 여러 개의 뷰, 동적 데이터 소스를 처리해야 합니다. 애플리케이션의 동작을 예측 가능하게 유지하고 로직 간의 결합도를 낮추는(decoupling) 것은 매우 중요합니다. 단방향 데이터 흐름을 갖는 `Flux`는 `ratatui` 개발자에게 사용자 입력 처리, 데이터 가공, 뷰 업데이트를 구조화된 방식으로 수행할 수 있는 기반을 제공합니다.
 
-`Flux` `ratatui` 구조 개요
+## `Flux` `ratatui` 구조 개요
+
 ### 디스패처
 
 디스패처는 애플리케이션의 모든 데이터 흐름을 관리하는 중앙 허브 역할을 합니다. 사용자 입력이든 서버로부터의 응답이든, 애플리케이션 내의 모든 액션(Action)은 디스패처를 거쳐 전달됩니다. 이를 통해 일원화된 방식으로 데이터를 다룰 수 있으며, 디스패처 자체는 별도의 로직을 갖지 않고 등록된 모든 콜백 함수에 액션 데이터가 올바르게 전달되도록 보장하기만 합니다.
@@ -10553,7 +10531,7 @@ fn render_current_month(frame: &mut Frame, area: Rect) {
     frame.render_widget(monthly, area);
 }
 
-/// 스타일을 다양하게 커스텀한 특정 월의 달력을 렌더링합니다.
+/// 스타일을 다양하게 커스터마이징한 특정 월의 달력을 렌더링합니다.
 fn render_styled_month(frame: &mut Frame, area: Rect) {
     // 영화 라따뚜이(Ratatouille)의 개봉일
     let date = Date::from_calendar_date(2007, Month::June, 29).unwrap();
@@ -10698,7 +10676,7 @@ fn render_blocks(selected_pane: Pane, frame: &mut Frame<'_>, area: Rect) {
 }
 ```
 
-Shadow 위젯을 활용한 그림자 효과
+### Shadow 위젯을 활용한 그림자 효과
 
 [`Shadow`](https://docs.rs/ratatui/0.30.2/ratatui/widgets/struct.Shadow.html) 위젯에서 지원하는 오버레이(overlay), 블록(block), 심볼(symbol) 및 사용자 정의(custom) 렌더링 모드의 동작 방식과 활용법을 살펴봅니다.
 소스 코드: [shadow.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/shadow.rs).
@@ -11735,7 +11713,8 @@ impl ConstraintName {
 }
 ```
 
-서로 다른 종류의 [`Constraint`](https://docs.rs/ratatui/0.30.2/ratatui/layout/enum.Constraint.html) 설정이 전체 화면 레이아웃에서 어떻게 상호작용하고 분할 영역에 영향을 미치는지 시각적으로 보여줍니다. 소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/constraints/src/main.rs).
+서로 다른 종류의 [`Constraint`](https://docs.rs/ratatui/0.30.2/ratatui/layout/enum.Constraint.html) 설정이 전체 화면 레이아웃에서 어떻게 상호작용하고 분할 영역에 영향을 미치는지 시각적으로 보여줍니다.
+소스 코드: [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/constraints/src/main.rs).
 
 ```bash
 git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
@@ -14217,7 +14196,7 @@ pub fn main() -> io::Result<()> {
 
 ## Crossterm
 
-`CrosstermBackend`를 사용하는 애플리케이션에서 터미널 상태를 복원하는 과정은 비교적 직관적입니다. `init_panic_hook` 함수는 현재 등록된 패닉 훅의 복사본을 보관한 다음, 원래 훅을 호출하기 전에 터미널을 원래 상태로 복원하는 새 훅을 설정합니다. 터미널 상태를 복원하는 과정 중에 또 다른 패닉이 발생하지 않도록 주의해야 합니다. 그렇지 않으면 원래 발생했던 패닉 원인이 유실될 수 있기 때문입니다. 실제 애플리케이션에서는 이 복원 과정에 파일 로깅 등의 작업을 추가할 수도 있습니다.
+`CrosstermBackend`를 사용하는 애플리케이션에서 터미널 상태를 복원하는 과정은 비교적 직관적입니다. `init_panic_hook` 함수는 현재 등록된 패닉 훅의 복사본을 보관한 다음, 원래 훅을 호출하기 전에 터미널을 원래 상태로 복원하는 새 훅을 설정합니다. 터미널 상태를 복원하는 과정에 또 다른 패닉이 발생하지 않도록 주의해야 합니다. 그렇지 않으면 원래 발생했던 패닉 원인이 유실될 수 있기 때문입니다. 실제 애플리케이션에서는 이 복원 과정에 파일 로깅 등의 작업을 추가할 수도 있습니다.
 
 ```rust
 use std::{
@@ -14331,7 +14310,7 @@ pub fn restore_tui() -> io::Result<()> {
 }
 ```
 
-이에 대한 자세한 논의는 다음 이슈를 참고하십시오:
+이에 대한 자세한 논의는 다음 이슈를 참고하세요:
 
 - <https://github.com/ratatui/ratatui/issues/1005>
 - <https://gitlab.redox-os.org/redox-os/termion/-/issues/176>
@@ -14346,7 +14325,7 @@ Termwiz는 로우 모드를 해제하고 대체 화면을 빠져나가는 메서
 
 ## 요약 및 결론
 
-일반적인 원칙으로, 원래의 기본 패닉 훅을 보관해 둔 뒤 터미널 복원 작업을 마친 후에 그 훅을 실행해야 합니다. 다음 섹션들에서는 에러와 패닉을 다룰 때 더욱 가독성 높은 출력을 제공해 주는 서드파티 라이브러리들을 살펴보겠습니다.
+일반적인 원칙으로, 원래의 기본 패닉 훅을 보관해 둔 뒤 터미널 복원 작업을 마치고 나서 그 훅을 실행해야 합니다. 다음 절에서는 에러와 패닉을 다룰 때 더욱 가독성 높은 출력을 제공해 주는 서드파티 라이브러리들을 살펴보겠습니다.
 
 애플리케이션은 여러 가지 이유로 패닉을 일으킬 수 있습니다(예: `None`에 `.unwrap()`을 호출하는 경우 등). 이러한 상황이 발생했을 때 지켜야 할 모범적인 개발 지침은 다음과 같습니다:
 
@@ -15170,7 +15149,6 @@ pub fn get_config_dir() -> eyre::Result<PathBuf> {
 
 예를 들어 <https://kdheepak.com> 도메인을 소유하고 있다면 `com.kdheepak.ratatui-app` 형태의 네임스페이스를 지정하여 다른 애플리케이션과의 디렉터리 충돌을 원천 방지할 수 있습니다.
 
-예를 들어 <https://kdheepak.com> 도메인을 소유하고 있
 ### 외부 에디터(Vim) 서브프로세스 호출 및 복귀
 
 이번 레시피에서는 실행 중인 TUI 애플리케이션 내부에서 외부 편집기(Vim 등)를 실행하는 기법을 알아봅니다. TUI 화면과 터미널 모드를 일시적으로 해제하고 외부 명령을 실행한 뒤, 작업이 끝나면 원래의 TUI 화면으로 매끄럽게 복귀하는 전체 워크플로를 다룹니다.
@@ -15413,7 +15391,6 @@ crossterm = { version = "0.28.0" }
 - [BREAKING-CHANGES.md](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)
 - [breaking changes](https://github.com/ratatui/ratatui/pulls?q=is%3Apr+label%3A%22breaking+change%22+is%3Aclosed) 라벨이 지정된 풀 리퀘스트(PR) 목록
 
-- [BREAKING-CHANGES.md](https://github.c
 ### 완성된 TUI 앱 패키징 및 배포
 
 애플리케이션을 완성하고 나면 널리 배포하여 사용자들에게 제공할 단계에 이릅니다. 다음은 Ratatui 커뮤니티(Discord 쇼케이스 채널 및 포럼)에서 널리 권장하는 릴리스 모범 사례 가이드라인입니다.
@@ -15574,7 +15551,6 @@ fn render_popup(frame: &mut Frame) {
 - [tui-popup](https://crates.io/crates/tui-popup)
 - [tui-confirm-dialog](https://crates.io/crates/tui-confirm-dialog)
 
-- [tui-popup](https://crates.io/crates/t
 ### 테두리 붕괴(Collapse Borders) 기법
 
 화면을 여러 패널로 나누고 각 패널에 테두리를 두르는 레이아웃은 TUI 애플리케이션에서 매우 일반적입니다. 하지만 인접한 두 테두리가 나란히 렌더링되면 경계선이 이중으로 생겨 투박해 보입니다:
@@ -16587,7 +16563,6 @@ Options:
   -V, --version             Print version
 ```
 
--V, --version             Print versio
 ### 버전 확인 (`version`)
 
 `direnv` 환경 변수 미적용 시:
@@ -16665,7 +16640,6 @@ Ratatui 프로젝트에는 기본적인 내용을 다루는 템플릿이 이미 
 - <https://github.com/ratatui/templates/tree/main/component>: 컴포넌트 기반의 비동기 tokio 및 crossterm 주관적 스타터 키트
 - <https://github.com/veeso/tui-realm/>: 프로퍼티와 상태를 가진 재사용 가능한 컴포넌트 방식으로 TUI를 보다 쉽게 구현할 수 있게 해주는 `tui-rs` 기반 프레임워크
 
-- <https://github.com/ratatui/templates/
 ### 디렉터리 구조 및 프로젝트 레이아웃
 
 `component` 프로젝트의 Rust 파일들은 다음과 같이 구성되어 있습니다:
@@ -17337,7 +17311,6 @@ fn main() -> Result<()> {
 - `Tui` 구조체 자체
 - `tokio`를 사용한 비동기 이벤트 처리
 
-- `Tui` 구조체 자체
 ### 터미널 설정 및 정리
 
 `Tui` 구조체에는 `ratatui::Terminal<Backend<Stdout>>` 타입의 `terminal` 필드가 포함되어 있습니다. 이 템플릿은 백엔드로 crossterm을 사용합니다. `Tui` 구조체의 생성자에서는 새로운 `ratatui::Terminal`을 생성하여 저장합니다. 터미널의 초기 설정과 종료 후 정리는 다음 메서드들로 관리됩니다:
@@ -17531,7 +17504,7 @@ fn main() -> Result {
 > ```
 >
 
-이벤트 루프 함수는 `event_tx`를 매개변수로 받습니다. 이 송신자를 사용하여 키 입력과 같은 이벤트를 애플리케이션의 다른 부분으로 전송합니다. 이 통신은 비경계 다중 생산자 단일 소비자(`mpsc`, Multi-Producer Single-Consumer) 채널을 통해 이루어집니다. 이 함수는 틱 레이트(`tick` 사이의 시간 간격), 프레임 레이트, 그리고 `event_stream`을 초기화합니다. 여기서 `tick`은 우리 애플리케이션의 기본 시간 단위입니다. 마이크로컨트롤러에 있는 것과 유사한, 애플리케이션을 위한 `클록(CLOCK)`이라고 생각하시면 됩니다. 매 틱마다 애플리케이션의 실행 상태가 한 단계 전진합니다. 기본 틱 레이트는 초당 4틱(TPS)입니다. 그런 다음 루프는 이벤트를 수신하여 애플리케이션에 전달합니다. 처리 가능한 이벤트 목록은 다음과 같습니다:
+이벤트 루프 함수는 `event_tx`를 매개변수로 받습니다. 이 송신자를 사용하여 키 입력과 같은 이벤트를 애플리케이션의 다른 부분으로 전송합니다. 이 통신은 비경계 다중 생산자 단일 소비자(`mpsc`, Multi-Producer Single-Consumer) 채널을 통해 이루어집니다. 이 함수는 틱 레이트(`tick` 사이의 시간 간격), 프레임 레이트, 그리고 `event_stream`을 초기화합니다. 여기서 `tick`은 우리 애플리케이션의 기본 시간 단위입니다. 마이크로컨트롤러에 있는 것과 유사한, 애플리케이션을 위한 `클록(CLOCK)`이라고 생각하시면 됩니다. 매 틱마다 애플리케이션의 실행 상태가 한 단계 전진합니다. 기본 틱 레이트는 초당 4틱(TPS)입니다. 그런 다음 루프는 이벤트를 수신하여 애플리케이션에 전달합니다. 처리 가능한 이벤트 목록은 다음과 같습니다.
 
 ```rust
 pub enum Event {
@@ -17981,7 +17954,7 @@ impl<'de> Deserialize<'de> for KeyBindings {
 ```
 
 이제 키 문자열을 파싱하는 `parse_key_event` 함수만 구현하면 됩니다.
-[구현 예제 전문은 템플릿 소스 코드](https://github.com/ratatui/templates/blob/main/component/template/src/config.rs#L150-L154)에서 확인하실 수 있습니다.
+구현 예제 전문은 [템플릿 소스 코드](https://github.com/ratatui/templates/blob/main/component/template/src/config.rs#L150-L154)에서 확인하실 수 있습니다.
 
 **[팁]**
 >
@@ -18624,7 +18597,6 @@ Data directory: {data_dir_path}"
 
 명령줄 인터페이스 파싱에는 `clap` 크레이트의 `derive` 매크로를 활용합니다.
 
-명령줄 인터페이스 파싱에는 `clap` 크레이트의 `derive` 매크로
 ### components 트레이트
 
 `components/mod.rs`에서는 UI 컴포넌트의 추상 인터페이스인 `Component` 트레이트를 정의합니다.
@@ -19954,7 +19926,7 @@ Ratcn은 Ratatui를 위해 테마 변경이 가능한 버튼, 목록, 탭, 대�
 
 **[참고]**
 >
-> 또 다른 출발점을 원하신다면, 비동기 이벤트 처리와 예제 컴포넌트들이 포함된 체계적인 Ratatui 애플리케이션 구조를 제공하는 [Component Template](#appendix-templates)을 확인해 보세요.
+> 또 다른 출발점을 원하신다면, 비동기 이벤트 처리와 예제 컴포넌트들이 포함된 체계적인 Ratatui 애플리케이션 구조를 제공하는 [Component Template](#appendix-templates)를 확인해 보세요.
 >
 
 ### Ratzilla
@@ -20021,7 +19993,7 @@ Ratatui 역대 최대 규모의 릴리스 중 하나인 Ratatui 0.30.0 소식을
 
 Ratatui 0.30.0부터 코드베이스가 단일 모놀리식 크레이트에서 여러 특화된 크레이트로 구성된 모듈형 워크스페이스로 재편되었습니다. 이러한 아키텍처 결정은 모듈성을 향상시키고 컴파일 시간을 단축하며, 종속성 관리를 더욱 유연하게 하고, 서드파티 위젯 라이브러리에 더 우수한 API 안정성을 제공하기 위해 이루어졌습니다.
 
-새로운 Ratatui 워크스페이스의 구조는 다음과 같습니다:
+새로운 Ratatui 워크스페이스의 구조는 다음과 같습니다.
 
 ```text
 ratatui
@@ -20403,7 +20375,6 @@ text += Text::from("line 2");
 
 - `width` 및 `width_cjk`를 통해 표시 폭을 계산할 수 있도록 `Text`/`Line`/`Span`에 `UnicodeWidthStr` 구현
 
-- `width` 및 `width_cjk`를 통해 표시 폭을 계산할 수
 ### Styling 🎨
 
 #### `anstyle` 변환 지원
@@ -20545,7 +20516,6 @@ src="https://github.com/user-attachments/assets/2c7cd797-27bd-4242-a824-4565d369
 
 - `Rect::from(size)`는 원점(0, 0)에서 지정된 `Size`를 갖는 새로운 `Rect`를 반환합니다.
 
-- `Rect::from(size)`는 원점(0, 0)에서 지정된 `Si
 ### Backend 🖥️
 
 #### 백엔드 변환 트레이트
@@ -20705,7 +20675,7 @@ _"생쥐는 그저 생존하는 것에 그치지 않고 발견하며, 창조합�
 
 Ratatui [0.29.0](https://github.com/ratatui/ratatui/releases/tag/v0.29.0) 릴리스 소식을 전하게 되어 기쁩니다! 이번 릴리스의 주요 변경 사항(Breaking Changes)은 [여기](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)에서 확인하실 수 있습니다.
 
-위의 멋진 애니메이션을 제작해 주신 (dekirsu)(https://github.com/dekirisu) 님께 깊은 감사를 드립니다! 곧 공식 웹사이트 개선 작업도 시작할 예정입니다!
+위의 멋진 애니메이션을 제작해 주신 [dekirisu](https://github.com/dekirisu) 님께 깊은 감사를 드립니다! 곧 공식 웹사이트 개선 작업도 시작할 예정입니다!
 
 ### Sparkline: 빈 막대 스타일 📊
 
@@ -21663,7 +21633,6 @@ let line = span.to_center_aligned_line();
 - `Padding::top(3);`: 위쪽 여백 정의
 - `Padding::bottom(3);`: 아래쪽 여백 정의
 
-- `Padding::top(3);`: 위쪽 여백 정의
 ### Block: `bordered` 🧱
 
 테두리 없는 블록을 생성한 뒤 `Borders::ALL`을 명시해야 하는 번거로움을 줄이기 위해, `Block`에 `bordered`라는 새로운 생성자 메서드를 추가했습니다.
@@ -21694,8 +21663,6 @@ let color: Color = Color::from_hsl(0.0, 0.0, 0.0);
 assert_eq!(color, Color::Rgb(0, 0, 0));
 ```
 
-
-> HSL은 색상(Hue, 0~360도), 채도(Saturation, 0
 ### 레이아웃: 캐시 크기 증가 📈
 
 레이아웃의 기본 캐시 크기를 16에서 500으로 늘렸습니다.
@@ -21932,8 +21899,6 @@ let current_count = frame.count();
 println!("Current frame count: {}", current_count);
 ```
 
-
-> 이 프레임 카운트는 화면 상태가 시간에 따라 변화하는 동적 콘텐츠나
 ### 터미널 버퍼 구조 (`Buffer`): SSO 🐜
 
 이제 `buffer::Cell`의 텍스트 버퍼에 SSO(Small String Optimization, 단문자열 최적화) 기법을 적용합니다. 즉, `Cell::symbol` 필드를 저장하는 데 `String` 대신 `CompactString`을 사용합니다. 이를 통해 런타임 메모리 할당 크기를 크게 절감할 수 있습니다.
@@ -22149,7 +22114,7 @@ let table = Table::new([])
 + Table::default().rows(rows).block(block).widths(widths)
 ```
 
-`Table::widths()`가 이제 `AsRef<[Constraint]>`를 수용합니다이제 제약 조건의 배열, 슬라이스 또는 Vec을 유연하게 전달할 수 있어 항상 슬라이스만 요구하던 방식보다 훨씬 인체공학적입니다.
+`Table::widths()`가 이제 `AsRef<[Constraint]>`를 수용합니다. 이제 제약 조건의 배열, 슬라이스 또는 Vec을 유연하게 전달할 수 있어 항상 슬라이스만 요구하던 방식보다 훨씬 인체공학적입니다.
 
 ```rust
 Table::default().widths([Constraint::Length(5), Constraint::Length(5)]);
@@ -22277,7 +22242,7 @@ let tabs = Tabs::new(vec!["Tab 1", "Tab 2"]).padding("", "");
 - [보안 정책](https://github.com/ratatui/ratatui/blob/main/SECURITY.md) 수립
 - MSRV(최소 지원 Rust 버전)를 `1.70.0`으로 상향
 
-마지막으로, 신규 메인테이너로 합류하신 (Valentin271)(https://github.com/Valentin271) 님을 환영합니다! 🥳
+마지막으로, 신규 메인테이너로 합류하신 [Valentin271](https://github.com/Valentin271) 님을 환영합니다! 🥳
 
 ### 새로운 공식 SNS 🌐
 
@@ -22442,7 +22407,7 @@ error[E0599]: no method named `is_key_press` found for enum `crossterm::event::E
 
 ### tui.rs의 역사와 배경
 
-이 프로젝트는 2023년 2월, 원작자인 Florian Dehau((fdehau)(https://github.com/fdehau))의 [공식적인 동의와 축복](https://github.com/fdehau/tui-rs/issues/654)을 받아 [`tui-rs`](https://github.com/fdehau/tui-rs/)에서 포크되었습니다.
+이 프로젝트는 2023년 2월, 원작자인 Florian Dehau([fdehau](https://github.com/fdehau))의 [공식적인 동의와 축복](https://github.com/fdehau/tui-rs/issues/654)을 받아 [`tui-rs`](https://github.com/fdehau/tui-rs/)에서 포크되었습니다.
 
 기존 저장소에는 당시에 제기되었던 모든 이슈, 풀 리퀘스트(PR), 토론 내용이 보존되어 있으며, Ratatui에 코드나 문서를 기여하거나 문제를 제기할 때 훌륭한 참고 자료가 됩니다.
 
@@ -22473,7 +22438,6 @@ error[E0599]: no method named `is_key_press` found for enum `crossterm::event::E
 
 반면 `tui-realm`은 애플리케이션 구조나 데이터 흐름에 더 많은 가이드라인과 규칙을 부여합니다. 이러한 자유를 내어주는 대가로, `tui-realm`을 사용하면 다양한 기능을 기본적으로(Out of the box) 즉시 활용할 수 있으며, `ratatui`에서 동일한 작업을 수행할 때보다 애플리케이션에 작성해야 하는 코드의 양이 줄어들 수 있습니다.
 
-반면 `tui-realm`은 애플리케이션 구조나 데이터 흐름에 더 많은
 `ratatui`와 `cursive` 라이브러리의 구조적 차이점은 무엇인가요?
 
 [Cursive](https://github.com/gyscos/cursive)와 Ratatui는 둘 다 TUI 작성을 훨씬 쉽게 만들어 주는 훌륭한 라이브러리입니다! 두 라이브러리 모두 Linux, macOS, Windows를 완벽하게 지원합니다.
@@ -22630,7 +22594,7 @@ Ratatui 코드를 통해 터미널의 글꼴(폰트) 크기를 임의로 변경�
 
 이를 해결하기 위해서는 가장 호환성이 뛰어난 nerd font를 사용하는 것을 적극 권장합니다. Kreative Square 역시 훌륭한 대안입니다. 다만 글꼴마다 일부 문자의 렌더링 형태가 조금씩 다를 수 있다는 점은 유의하세요.
 
-또한 Alacritty (see `builtin_box_drawing`)나 ITerm2와 같은 일부 터미널 에뮬레이터에서는 상자 그리기 문자를 정확하게 렌더링하기 위해 별도의 특수 글꼴을 내부적으로 지정해 사용할 수도 있습니다.
+또한 Alacritty(`builtin_box_drawing` 참고)나 iTerm2와 같은 일부 터미널 에뮬레이터에서는 상자 그리기 문자를 정확하게 렌더링하기 위해 별도의 특수 글꼴을 내부적으로 지정해 사용할 수도 있습니다.
 
 한 이벤트 루프 틱에서 `terminal.draw()`를 연속으로 여러 번 호출해도 되나요?
 
@@ -22701,7 +22665,7 @@ let mut terminal = Terminal::new(CrosstermBackend::new(BufWriter::new(std::io::s
 
 일반적으로 권장하는 방식은 `stdout`을 사용하는 것입니다. 만약 파이프라인 통신 등을 이유로 반드시 `stderr`가 필요하다면, 성능 손실(대부분의 애플리케이션에서는 체감되지 않을 정도)을 감수하거나 위와 같이 버퍼링을 적용하여 사용하십시오.
 
-더 자세한 내용이 궁금하다면 (orhun의 훌륭한 아티클, 의 훌륭한 아티클)(https://blog.orhun.dev/stdout-vs-stderr/)을 읽어보시는 것을 추천합니다.
+더 자세한 내용이 궁금하다면 [orhun의 훌륭한 아티클](https://blog.orhun.dev/stdout-vs-stderr/)을 읽어보시는 것을 추천합니다.
 
 버퍼(`Buffer`)의 유효 범위를 벗어난 셀 접근으로 인한 패닉을 어떻게 방지하나요?
 

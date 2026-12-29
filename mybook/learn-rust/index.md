@@ -491,7 +491,7 @@ fn main() {
             break;
         }
 
-        // 공백문자를 기준으로 문자열을 쪼개어(split) 문자열 조각들의 벡토(Vec<&str>)를 만듭니다.
+        // 공백문자를 기준으로 문자열을 쪼개어(split) 문자열 조각들의 벡터(Vec<&str>)를 만듭니다.
         // 예: "3 + 5"는 ["3", "+", "5"]가 됩니다.
         let tokens: Vec<&str> = line.split(char::is_whitespace).collect();
 
@@ -635,7 +635,7 @@ fn eval_expression(left: f64, operator: &str, right: f64) -> f64 {
 
 #### `chapter5/calculator-5-4/Cargo.toml`
 
-가계부 CLI의 의존성 목록입니다. 날짜 처리(`chrono`), 인자 파싱(`clap`), CSV 입출력(`csv`), 직렬화(`serde`)를 한 번에 선언합니다.
+`calculator-5-4`는 여러 개의 메모리 슬롯을 `HashMap`으로 관리하는 계산기입니다. 별도의 외부 크레이트 없이 표준 라이브러리만으로 구현되어 있습니다.
 
 ```toml
 [package]
@@ -802,7 +802,7 @@ fn eval_expression(left: f64, operator: &str, right: f64) -> f64 {
 
 #### `chapter5/calculator-5-5/Cargo.toml`
 
-`calculator-5-5`는 토큰 기반 수식 파서 계산기로, 열거형 `Token`을 정의해 수식의 구성 요소를 모델링합니다. 연산자 우선순위(덧셈/뺄셈 > 곱셈/나눗셈 > 단항)를 따르며, 괄호 표현식까지 지원합니다. `Token::split` 메서드를 통해 입력된 문자열을 토큰화하고, `eval_expression` 등을 통해 전체 수식을 평가합니다.
+`calculator-5-5`는 토큰 기반 수식 파서 계산기로, 열거형 `Token`을 정의해 수식의 구성 요소를 모델링합니다. 연산자 우선순위(덧셈/뺄셈 < 곱셈/나눗셈 < 단항)를 따르며, 괄호 표현식까지 지원합니다. `Token::split` 메서드를 통해 입력된 문자열을 토큰화하고, `eval_expression` 등을 통해 전체 수식을 평가합니다.
 
 ```toml
 [package]
@@ -1986,7 +1986,7 @@ mod tests {
                 },
             ],
         };
-        // 시험삼아 ID = 0번 일정을 삭제합니다.
+        // 시험 삼아 ID = 0번 일정을 삭제합니다.
         delete_schedule(&mut calendar, 0);
         // 삭제하면 ID 1번과 2번 일정만 남아야 합니다.
         let expected = Calendar {
@@ -2182,7 +2182,7 @@ fn main() {
             Ok(mut calendar) => {
                 // 해당 ID의 일정을 삭제해보고 결과에 따라 다르게 처리합니다.
                 if delete_schedule(&mut calendar, id) {
-                    // 삭제에 성공했다면 변경 내용을 저장을 시도합니다.
+                    // 삭제에 성공했다면 변경 내용 저장을 시도합니다.
                     match save_calendar(&calendar) {
                         Ok(()) => {
                             println!("일정을 삭제했습니다.");
@@ -2432,7 +2432,7 @@ mod tests {
                 },
             ],
         };
-        // 시험삼아 ID = 0번 일정을 삭제합니다.
+        // 시험 삼아 ID = 0번 일정을 삭제합니다.
         delete_schedule(&mut calendar, 0);
         // 삭제하면 ID 1번과 2번 일정만 남아야 합니다.
         let expected = Calendar {
@@ -3511,7 +3511,7 @@ edition = "2024"
 
 #### `chapter13/merge-array/src/main.rs`
 
-- **주요 주석 및 개요**: 학습용 테스트 코드이므로 사용하지 않는 코드나 클리피(Clippy) 경고가 발생하는 것을 무시하도록 속성(Attribute)을 부여한다. ![allow(clippy::all, unused)]
+- **주요 주석 및 개요**: 학습용 테스트 코드이므로 사용하지 않는 코드나 클리피(Clippy) 경고가 발생하는 것을 무시하도록 속성(Attribute)을 부여한다. `#![allow(clippy::all, unused)]`
 - **주요 함수**: `solve, solve, test_solve, test_solve2`
 
 ```rust
@@ -3645,7 +3645,7 @@ edition = "2024"
 
 #### `chapter13/parenthesis/src/main.rs`
 
-- **주요 주석 및 개요**: 학습 목적의 파일이므로 미사용 코드 경고 등을 비활성화하는 속성을 선언한다. ![allow(clippy::all, unused)]
+- **주요 주석 및 개요**: 학습 목적의 파일이므로 미사용 코드 경고 등을 비활성화하는 속성을 선언한다. `#![allow(clippy::all, unused)]`
 - **주요 함수**: `solve, test_solve`
 
 ```rust
@@ -4149,7 +4149,7 @@ for i in range(1, 101):
 
 #### `ch1/fizzbuzz.rs`
 
-- **주요 개요**: 러스트로FizzBuzz 문제 풀기
+- **주요 개요**: 러스트로 FizzBuzz 문제 풀기
 - **핵심 패턴**: 불변 참조(`&`) 대여
 
 ```rust

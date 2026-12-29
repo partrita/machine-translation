@@ -83,7 +83,7 @@ ls [-OPTION] [DIRECTORY_PATH]
 |`@`|심볼릭 링크|`link@`|
 |`\|`|FIFO (이름 있는 파이프)|`pipe\|`|
 |`=`|소켓|`socket=`|
-|No indicator|일반 파일|`file.txt`|
+|표시 기호 없음|일반 파일|`file.txt`|
 
 예시:
 
@@ -204,7 +204,7 @@ Linux에서 `alias` 명령어를 사용하면 명령어 동작을 쉽게 맞춤 
         source ~/.bashrc
 ```
 
-3. 확인: 새 터미널 세션을 열면 `ls` 명령어 설정대로 파일이 표시된다.
+3. 확인: 새 터미널 세션을 열면 설정한 대로 `ls` 명령어가 파일을 표시한다.
 
 **[팁] 성능 팁**
 >
@@ -435,8 +435,6 @@ pwd                 # 출력: /home/user/web
 
 ## `cat` 명령어
 
-*
-
 `cat` 명령어를 사용하면 하나 또는 여러 파일을 생성하거나, 파일의 내용을 확인하거나, 여러 파일을 연결하고 그 출력을 터미널이나 파일로 리디렉션할 수 있다.
 
 `cat`은 `concatenate`(연결하다)의 앞부분에서 유래한 이름이다. Linux 터미널에서 가장 자주 사용되는 명령어 중 하나이다.
@@ -626,7 +624,7 @@ tail -c 100 file.txt        # Last 100 bytes
 tail -c +50 file.txt        # From byte 50 to end
 ```
 
-로그 로테이션 후에도 파일 추적 유지
+### 로그 로테이션 후에도 파일 추적 유지
 
 ```bash
 tail -F /var/log/app.log
@@ -670,7 +668,7 @@ tail -q -n 5 *.log          # No filename headers
 >
 
 
-**[팁] 팁**
+**[팁]**
 >
 > - 운영 환경에서 로그를 모니터링할 때는 `-f` 대신 `-F`를 사용한다.
 > - 필터링된 모니터링을 수행하려면 `grep`, `awk` 또는 `sed`와 함께 사용한다.
@@ -929,7 +927,7 @@ df [OPTION]... [FILE]...
 > | 단축 플래그 | 긴 플래그 | 설명 |
 > |:--|:--|:--|
 > | `-a` | `--all` | 의사 파일 시스템, 중복 파일 시스템 및 접근할 수 없는 파일 시스템을 포함한다. |
-> | `-B` | `--block-size=SIZE` | 출력하기 전에 크기를 `SIZE` 단위로 조정한다. 예를 들어 `-BM`은 크기를 1,,576바이트 단위로 표시한다. `SIZE` 형식은 아래를 참조하라. |
+> | `-B` | `--block-size=SIZE` | 출력하기 전에 크기를 `SIZE` 단위로 조정한다. 예를 들어 `-BM`은 크기를 1,048,576바이트 단위로 표시한다. `SIZE` 형식은 아래를 참조하라. |
 > | `-h` | `--human-readable` | 1024의 거듭제곱 단위로 크기를 표시한다. (예: `1023M`) |
 > | `-H` | `--si` | 1000의 거듭제곱 단위로 크기를 표시한다. (예: `1.1G`) |
 > | `-i` | `--inodes` | 블록 사용량 대신 아이노드 정보를 나열한다. |
@@ -1350,7 +1348,7 @@ mkdir subdir  # Fails if current directory doesn't exist
 mkdir -p parentdir/subdir  # Creates both if needed
 ```
 
-### Safe 디렉터리 Creation
+### 안전한 디렉터리 생성
 
 ```bash
 ## Function to safely create directories
@@ -1363,13 +1361,13 @@ create_safe_dir() {
     fi
 }
 
-## Usage
+## 사용법
 create_safe_dir "/path/to/new/directory"
 ```
 
 ## 다른 명령어와의 조합 활용
 
-### 디렉터리 Creation and Navigation
+### 디렉터리 생성 및 이동
 
 ```bash
 ## Create directory and immediately change to it
@@ -1473,7 +1471,7 @@ sudo chmod 755 /home/newuser
 > mkdir "valid_name"  # Use quotes or escape special characters
 > ```
 >
-> ### Debugging 디렉터리 Creation
+> ### 디렉터리 생성 디버깅
 >
 > ```bash
 > ## Check available space before creating
@@ -1592,7 +1590,7 @@ touch docker-project/docker-compose.yml
 >
 > - 디렉터리가 이미 존재할 때 오류가 발생하지 않도록 `-p` 플래그를 사용한다.
 > - 시스템 디렉터리를 생성할 때는 권한에 주의해야 한다.
-> - 공백이 포함된 디렉터리 이름은 항상 따옴표로 묶으라.
+> - 공백이 포함된 디렉터리 이름은 항상 따옴표로 묶는다.
 > - 생성한 디렉터리 구조를 시각화하려면 `tree` 명령어 사용을 고려한다.
 > - `mkdir` 명령어는 `umask`의 영향을 받은 기본 권한으로 디렉터리를 생성한다.
 > - 현재 위치 밖에 디렉터리를 생성할 때는 절대 경로를 사용한다.
@@ -1782,7 +1780,7 @@ free -t  # 메모리 사용량을 출력하고 전체 합계를 요약한 행을
 
 ```bash
 top                    # 실행 중인 프로세스에 대한 동적 실시간 정보를 표시한다.
-top -o mem             # 메모리 사용량을 기준으로 프로세스를 정렬한다. (기본 정렬 기준은 프로세스 ID인다.)
+top -o mem             # 메모리 사용량을 기준으로 프로세스를 정렬한다. (기본 정렬 기준은 프로세스 ID이다.)
 top -o cpu -O time     # CPU 사용량을 기준으로 먼저 정렬한 다음 실행 시간을 기준으로 정렬한다.
 top -user {user_name}  # 지정한 사용자가 소유한 프로세스만 표시한다.
 ```
@@ -2037,7 +2035,7 @@ log_error() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR] $1" >> application.log
 }
 
-## Usage
+## 사용법
 log_info "Application started"
 log_error "Database connection failed"
 ```
@@ -2164,7 +2162,7 @@ done
 echo -e "\nDone!"
 ```
 
-## Other Commands와의 통합
+## 다른 명령어와의 통합
 
 ### 파이프 및 리디렉션 활용
 
@@ -2266,7 +2264,7 @@ echo -e "Name,Age,City\nJohn,25,NYC\nJane,30,LA" > data.csv
 > - `echo`의 동작은 셸 종류에 따라 달라질 수 있다. (예: bash, dash, zsh)
 > - 이식성과 정밀한 형식 지정이 필요하다면 `printf`를 사용한다.
 > - 작은따옴표는 값을 그대로 유지하고 큰따옴표는 변수 확장을 허용한다.
-> - 단어 분할을 방지하려면 항상 변수를 따옴표로 묶으라.
+> - 단어 분할을 방지하려면 항상 변수를 따옴표로 묶는다.
 > - 이스케이프 시퀀스를 해석해야 하는 경우에만 `echo -e`를 사용한다.
 > - `echo`는 기본적으로 줄바꿈을 추가하며 줄바꿈을 생략하려면 `-n`을 사용한다.
 >
@@ -2345,8 +2343,6 @@ finger [-l] [-m] [-p] [-s] [username]
 긴 형식: 
 긴 형식에서는 사용자의 홈 디렉터리, 로그인 셸, `.plan` 파일 및 `.project` 파일의 내용과 같은 정보가 추가로 표시된다.
 
-*
-
 ## 개인정보 보호 고려 사항
 
 `finger` 명령어는 시스템 사용자의 정보를 확인하는 데 유용하지만 공유 환경이나 다중 사용자 환경에서는 민감한 세부 정보가 노출될 수도 있다.
@@ -2367,8 +2363,6 @@ finger [-l] [-m] [-p] [-s] [username]
 ### 개인정보 위험 완화
 
 사용자 개인정보 보호가 중요한 환경에서는 이러한 위험을 줄이기 위해 `finger` 명령어에 대한 접근을 제한하는 것을 고려한다.
-
-*
 
 ## `in.fingerd` 서비스
 
@@ -2561,7 +2555,7 @@ finger [-l] [-m] [-p] [-s] [username]
 
 ### 추가 정보
 
-출력의 [헤더](https://www.computerhope.com/jargon/h/header.htm)는 다음 정보를 순서대로 표시한다. 현재 시간, 시스템이 실행된 시간, 현재 로그인한 사용자 수, 그리고 지난 1분·5분·15분 동안의 시스템 [로드 평균](https://www.computerhope.com/jargon/l/load.htm)인다.
+출력의 [헤더](https://www.computerhope.com/jargon/h/header.htm)는 다음 정보를 순서대로 표시한다. 현재 시간, 시스템이 실행된 시간, 현재 로그인한 사용자 수, 그리고 지난 1분·5분·15분 동안의 시스템 [로드 평균](https://www.computerhope.com/jargon/l/load.htm)이다.
 
 각 사용자에 대해 다음 항목이 표시된다.
 
@@ -2751,7 +2745,7 @@ history -d 456
 
 ### 역방향 검색(Ctrl+R)
 
-가장 강력한 기능 중 하나는 역방향 증분 검색(reverse incremental search)인다.
+가장 강력한 기능 중 하나는 역방향 증분 검색(reverse incremental search)이다.
 
 1. `Ctrl+R`을 누른다.
 2. 명령어의 일부를 입력하기 시작한다.
@@ -2825,7 +2819,7 @@ history -c && history -w
 - 문서화: 스크립트나 문서에 사용할 명령어 시퀀스를 복사한다.
 - 효율성 향상: 복잡한 명령어를 다시 입력하지 않고 빠르게 재실행한다.
 - 학습: 적절한 상황에서 공유 시스템을 사용하는 다른 사람이 실행한 명령어를 검토한다.
-- 감사 추적: 타임스탬프를 활성화하여 어떤 명령어가 언제 실행되었는지 추적하다.
+- 감사 추적: 타임스탬프를 활성화하여 어떤 명령어가 언제 실행되었는지 추적한다.
 
 ## `login` 명령어
 
@@ -2994,7 +2988,7 @@ $ ls -l b.txt
 -r-xr-xr-x+ 1 User User 3 Nov 24 08:45 b.txt
 ```
 
-사용자, 그룹 및 기타 사용자는 쓰기 권한을 갖고 있지 않는다.
+사용자, 그룹 및 기타 사용자는 쓰기 권한을 가지고 있지 않다.
 
 `-f` 옵션을 사용하지 않으면 명령어가 실행되지 않는다.
 
@@ -3558,7 +3552,7 @@ hostname [-a|--alias] [-d|--domain] [-f|--fqdn|--long] [-A|--all-fqdns] [-i|--ip
 
 ### 도움말 확인
 
-`hostname` 명령어에 대한 자세한 가이드를 보려면 다음 명령을 실행하라.
+`hostname` 명령어에 대한 자세한 가이드를 보려면 다음 명령어를 실행한다.
 
 ```bash
 man hostname
@@ -4132,7 +4126,7 @@ sudo ip link set eth0.20 up
 > - 대부분의 네트워크 설정 변경 작업에는 root 권한이 필요하다.
 > - `ip` 명령어로 변경한 내용은 즉시 적용되지만 시스템을 재부팅하면 유지되지 않는다.
 > - 영구적인 설정을 위해서는 네트워크 설정 파일이나 NetworkManager를 사용한다.
-> - 네트워크 설정을 변경하기 전에 항상 설정을 백업하라.
+> - 네트워크 설정을 변경하기 전에 항상 설정을 백업한다.
 > - 더 이상 사용이 권장되지 않는 `ifconfig`나 `route` 같은 도구 대신 `ip` 명령어를 사용한다.
 >
 
@@ -4615,7 +4609,7 @@ su - serviceuser -c '/opt/service/start.sh' &
 > - `su -`는 깨끗한 환경을 제공하므로 관리 작업에 권장된다.
 > - `su` 세션은 `/var/log/auth.log` 또는 이와 유사한 시스템 로그에 기록된다.
 > - 일부 시스템에서는 `wheel` 그룹 제한이 활성화되어 있을 수 있다.
-> - 작업을 마치면 항상 `su` 세션을 종료하여 원래 사용자로 돌아가십시오.
+> - 작업을 마치면 항상 `su` 세션을 종료하여 원래 사용자로 돌아간다.
 >
 > `su` 명령어는 Linux 시스템에서 사용자 전환과 권한 관리에 필수적이지만 적절한 보안 고려 사항을 적용하여 신중하게 사용해야 한다.
 >
@@ -4932,7 +4926,7 @@ iostat -p sda 2 6      # sda 및 sdb 장치에 대해 2초 간격으로 확장 �
 | :------------------------------ | :--------------------------------------------------------- |
 | `-x` | 더 자세한 통계 정보를 표시한다. |
 | `-c` | CPU 통계만 표시한다. |
-| `-d` | 장치 보고서만 표시한다 |
+| `-d` | 장치 보고서만 표시한다. |
 | `-xd | 장치에 대한 확장 I/O 통계만 표시한다. |
 | `-k` | 통계를 킬로바이트 또는 메가바이트 단위로 수집한다. |
 | `-k23` | 지연 간격을 두고 CPU 및 장치 통계를 표시한다. |
@@ -5018,7 +5012,7 @@ sudo apt install g++
 
 이 명령어는 시스템에 `g++`를 설치한다.
 
-패키지 제거
+### 패키지 제거
 
 `apt`에서 `remove` 뒤에 `package_name`을 지정하면 특정 패키지를 제거할 수 있다.
 
@@ -5046,7 +5040,7 @@ sudo apt remove g++
 apt search package_name
 ```
 
-참고: `sudo`는 필요하지 않는다.
+참고: `sudo`는 필요하지 않다.
 
 #### 예제
 
@@ -5054,7 +5048,7 @@ apt search package_name
 apt search g++
 ```
 
-사용하지 않는 패키지 제거
+### 사용하지 않는 패키지 제거
 
 시스템에 다른 패키지에 의존하는 새 패키지를 설치하면 해당 패키지의 의존성도 함께 설치된다. 패키지를 제거해도 의존성 패키지는 시스템에 남는다. 이러한 남은 패키지가 다른 패키지에서 더 이상 사용되지 않는다면 제거할 수 있다.
 
@@ -5756,9 +5750,9 @@ iptables [options] [chain] [rule-specification] [target]
 - `DROP`: 패킷을 조용히 폐기한다.
 - `REJECT`: 패킷을 폐기하고 오류 메시지를 전송한다.
 - `LOG`: 패킷을 로그에 기록한 후 계속 처리한다.
-- `DNAT`: 목적지 NAT(Network Address Translation)인다.
-- `SNAT`: 출발지 NAT인다.
-- `MASQUERADE`: 동적 출발지 NAT인다.
+- `DNAT`: 목적지 NAT(Network Address Translation)이다.
+- `SNAT`: 출발지 NAT이다.
+- `MASQUERADE`: 동적 출발지 NAT이다.
 
 ## 기본 명령
 
@@ -5801,7 +5795,7 @@ sudo iptables -D INPUT 3
 sudo iptables -R INPUT 1 -p tcp --dport 443 -j ACCEPT
 ```
 
-## Common Rule 예제
+## 일반적인 규칙 예제
 
 ### 특정 포트 허용 및 차단
 
@@ -5942,7 +5936,7 @@ sudo iptables -F INPUT
 sudo iptables -F
 ```
 
-## Logging
+## 로깅
 
 ```bash
 ## Log dropped packets
@@ -6030,7 +6024,7 @@ sudo iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
 sudo iptables -A FORWARD -s 192.168.1.0/24 -j ACCEPT
 ```
 
-## Persistence
+## 영구 저장
 
 ### 규칙 저장/복원
 
@@ -6258,8 +6252,8 @@ lsof +d [PATH_TO_DIR]  # 지정한 디렉터리 아래에서 열린 파일을 �
 | 옵션 | 추가 옵션 | 설명 |
 |:---|:---|:---|
 | `-i` | `tcp` / `udp` / `:port` | 실행 중인 모든 네트워크 연결을 나열한다. 추가로 UDP, TCP 또는 지정한 포트의 연결만 나열할 수 있다. |
-| `-i4` | - | IPv 연결을 사용하는 모든 프로세스를 나열한다. |
-| `-i6` | - | IPv 연결을 사용하는 모든 프로세스를 나열한다. |
+| `-i4` | - | IPv4 연결을 사용하는 모든 프로세스를 나열한다. |
+| `-i6` | - | IPv6 연결을 사용하는 모든 프로세스를 나열한다. |
 | `-c` | `[PROCESS_NAME]` | 지정한 이름의 특정 프로세스가 연 모든 파일을 나열한다. |
 | `-p` | `[PROCESS_ID]` | 지정한 프로세스 ID가 연 모든 파일을 나열한다. |
 | `-p` | `^[PROCESS_ID]` | 지정한 프로세스 ID가 열지 않은 모든 파일을 나열한다. |
@@ -6424,7 +6418,7 @@ mpstat 1 5     # 지정한 시간 간격으로 CPU 사용률 출력
 
 ## 예시
 
-1. 저소음 모드(Quiet Mode)
+1. 조용한 모드(Quiet Mode)
 
 ```bash
 ncdu -q
@@ -6526,7 +6520,7 @@ uniq [OPTION] [INPUT[OUTPUT]]
 
 `rpm` RPM Package Manager(RPM 패키지 관리자)
 
-`rpm`은 개별 소프트웨어 패키지를 빌드, 설치, 조회, 검증, 업데이트 및 삭제할 수 있는 강력한 패키지 관리자인다. 패키지는 아카이브 파일을 설치하고 삭제하는 데 사용되는 파일과 메타데이터의 묶음이다. 메타데이터에는 도우미 스크립트, 파일 속성 및 패키지에 대한 설명 정보가 포함된다.
+`rpm`은 개별 소프트웨어 패키지를 빌드, 설치, 조회, 검증, 업데이트 및 삭제할 수 있는 강력한 패키지 관리자이다. 패키지는 아카이브 파일을 설치하고 삭제하는 데 사용되는 파일과 메타데이터의 묶음이다. 메타데이터에는 도우미 스크립트, 파일 속성 및 패키지에 대한 설명 정보가 포함된다.
 
 패키지는 두 가지 종류로 제공된다.
 
@@ -6581,7 +6575,7 @@ rpm {-F|--freshen} [install-options] PACKAGE_FILE ...
 rpm {-e|--erase} [--allmatches] [--nodeps] [--noscripts] [--notriggers] [--test] PACKAGE_NAME ...
 ```
 
-## Miscellaneous
+## 기타
 
 ```bash
 rpm {--initdb|--rebuilddb}
@@ -6697,7 +6691,7 @@ scp [OPTION] [user@]SRC_HOST:]file1 [user@]DEST_HOST:]file2
 참고: `sleep` 명령어에 둘 이상의 `NUMBER`를 지정하면 각 값의 합만큼 실행이 지연된다.
 
 
-### Examples
+### 예시
 
 1. 10초 동안 대기:
 
@@ -6770,7 +6764,7 @@ split [options] filename [prefix]
 > | 단축 플래그 | 긴 플래그 | 설명 |
 > |:---|:---|:---|
 > | `-a` | `--suffix-length=N` | 길이가 `N`인 접미사를 생성한다. (기본값: 2) |
-> | - | `--additional-suffix=SUFFIX` | 파일 이름에 추가 `SUFFIX`를 덧붙이다. |
+> | - | `--additional-suffix=SUFFIX` | 파일 이름에 추가 `SUFFIX`를 덧붙인다. |
 > | `-b` | `--bytes=SIZE` | 각 출력 파일에 `SIZE`바이트를 저장한다. |
 > | `-C` | `--line-bytes=SIZE` | 각 출력 파일에 레코드를 최대 `SIZE`바이트까지 저장한다. |
 > | `-d` | - | 알파벳 접미사 대신 0부터 시작하는 숫자 접미사를 사용한다. |
@@ -7003,7 +6997,7 @@ sudo usermod -u 1234 test_user                 # 사용자의 사용자 ID(UID) 
 
 인수를 지정하지 않으면 `ionice`는 해당 프로세스의 현재 I/O 스케줄링 클래스와 우선순위를 조회한다.
 
-## Usage
+## 사용법
 
 ```bash
 ionice [options] -p <pid>
@@ -7033,7 +7027,7 @@ ionice [options] <command>
 
 ### 최선 노력(Best Effort)
 
-- 특정 I/O 우선순위를 요청하지 않은 모든 프로세스에 적용되는 기본 스케줄링 클래스인다.
+- 특정 I/O 우선순위를 요청하지 않은 모든 프로세스에 적용되는 기본 스케줄링 클래스이다.
 - 우선순위 값은 `0`부터 `7`까지이며 숫자가 낮을수록 우선순위가 높다.
 - 동일한 최선 노력 우선순위로 실행되는 프로그램은 라운드 로빈 방식으로 처리된다.
 - 커널 2.. 이전에는 I/O 우선순위를 요청하지 않은 프로세스가 형식상 `None` 스케줄링 클래스를 사용했다. 그러나 I/O 스케줄러는 이러한 프로세스를 최선 노력 클래스에 속한 것처럼 처리한다.
@@ -7058,7 +7052,7 @@ io_priority = (cpu_nice + 20) / 5
 | 옵션 | 설명 |
 |---|---|
 | `-c`, `--class <class>` | 스케줄링 클래스의 이름 또는 번호이다. `0`: none, `1`: realtime, `2`: best-effort, `3`: idle |
-| `-n`, `--classdata <num>` | 지정한 스케줄링 클래스의 우선순위(`0`~`7`)인다. realtime 및 best-effort 클래스에서만 사용할 수 있다. |
+| `-n`, `--classdata <num>` | 지정한 스케줄링 클래스의 우선순위(`0`~`7`)이다. realtime 및 best-effort 클래스에서만 사용할 수 있다. |
 | `-p`, `--pid <pid>...` | 이미 실행 중인 지정된 프로세스에 작업을 적용한다. |
 | `-P`, `--pgid <pgrp>...` | 지정된 프로세스 그룹에 속한 실행 중인 프로세스에 작업을 적용한다. |
 | `-t`, `--ignore` | 오류를 무시한다. |
@@ -7087,7 +7081,7 @@ io_priority = (cpu_nice + 20) / 5
 
 ## 결론
 
- 이제 `ionice` 명령어를 살펴보았다.
+이제 `ionice` 명령어를 살펴보았다.
 
 ## `du` 명령어
 
@@ -7507,7 +7501,7 @@ ssh sample.ssh.com  ls /tmp/doc
 > |:---|:---|
 > | `-1` | SSH가 SSH-1 프로토콜만 사용하도록 강제한다. |
 > | `-2` | SSH가 SSH-2 프로토콜만 사용하도록 강제한다. |
-> | `-4` | IPv 주소만 사용한다. |
+> | `-4` | IPv4 주소만 사용한다. |
 > | `-A` | 인증 에이전트 연결 전달을 활성화한다. |
 > | `-a` | 인증 에이전트 연결 전달을 비활성화한다. |
 > | `-B bind_interface` | 대상 호스트에 연결하기 전에 `bind_interface`의 주소에 바인딩한다. 둘 이상의 주소를 가진 시스템에서만 유용하다. |
@@ -7580,7 +7574,7 @@ Awk는 고급 텍스트 처리를 위해 설계된 범용 스크립팅 언어이
 awk options 'selection _criteria {action }' input-file > output-file
 ```
 
-#### Example
+#### 예시
 
 다음 텍스트 파일을 실습 예제의 입력 파일로 사용한다.
 
@@ -7976,7 +7970,7 @@ Github is where over 65 million developers shape "the future of sofware."
 | `p` | 메모리 주소 포인터 |
 | `%` | 변환하지 않음 |
 
-다음은 `printf`에서 `ARGUMENT`를 출력하는 몇 가지 예다. 여기서는 어떤 단어든 사용할 수 있지만 공백과 관련된 위치를 쉽게 확인할 수 있도록 `linuxcommand`라는 단어를 사용하고 큰따옴표로 감쌌다.
+다음은 `printf`에서 `ARGUMENT`를 출력하는 몇 가지 예이다. 여기서는 어떤 단어든 사용할 수 있지만 공백과 관련된 위치를 쉽게 확인할 수 있도록 `linuxcommand`라는 단어를 사용하고 큰따옴표로 감쌌다.
 
 | 형식 문자열 | 인수 문자열 | 출력 문자열 |
 |---|---|---|
@@ -8191,7 +8185,7 @@ GNU `sed` 홈페이지: [http://www.gnu.org/software/sed/](http://www.gnu.org/so
 | `-f script-file` | --file=script-file | `script-file`의 내용을 실행할 명령어에 추가한다. |
 | `-l N` | --line-length=N | `l` 명령어에 사용할 원하는 줄바꿈 길이를 지정한다. |
 | `-r` | --regexp-extended | 스크립트에서 확장 정규 표현식을 사용한다. |
-| `-s` | --separate | 파일을 하나의 연속된 긴 스트림이 아니라 서로 পৃথ개의 파일로 처리한다. |
+| `-s` | --separate | 파일을 하나의 연속된 긴 스트림이 아니라 서로 별개의 파일로 처리한다. |
 | `-u` | --unbuffered | 입력 파일에서 최소한의 데이터만 읽고 출력 버퍼를 더 자주 비운다. |
 | `-z` | --null-data | 행을 NUL 문자로 구분한다. |
 
@@ -8368,7 +8362,7 @@ Vim에서 복사하기는 “yanking”이라고 한다.
 
 ### Vim에 대해 더 알아보기
 
-Vim은 하루 만에 배울 수 없다. 일상적인 작업에서 사용하며 Vim 편집기를 직접 익혀 보십시오.
+Vim은 하루 만에 배울 수 없다. 일상적인 작업에서 사용하며 Vim 편집기를 직접 익혀 보라.
 
 ```vim
 vim
@@ -8745,7 +8739,7 @@ lsblk /dev/sda
 
 ## `cmatrix` 명령어
 
-이 명령어는 Linux에 기본으로 설치되어 있지 않는다. 설치해야 하며 052장의 `apt` 명령어에서 설명한 것처럼 다음 명령어를 실행한다.
+이 명령어는 Linux에 기본으로 설치되어 있지 않다. 설치해야 하며 052장의 `apt` 명령어에서 설명한 것처럼 다음 명령어를 실행한다.
 
 ```bash
 sudo apt-get install cmatrix
@@ -8760,7 +8754,7 @@ cmatrix
 그러면 다음과 같은 화면이 표시된다.
 
 
-이제 매트릭스에 접근할 수 있는 것처럼 보이다. 물론 실제로 그런 것은 아니다.
+이제 매트릭스에 접근할 수 있는 것처럼 보인다. 물론 실제로 그런 것은 아니다.
 
 실제로는 재미로 가지고 놀 수 있는 간단한 명령어이다. 사용할 수 있는 옵션도 몇 가지 있다. 예를 들어 텍스트 색상을 변경할 수 있다. 초록색, 빨간색, 파란색, 흰색, 노란색, 청록색, 자홍색 및 검은색 중에서 선택할 수 있다.
 
@@ -9067,8 +9061,8 @@ $ nc -zv host.ip 20-2000 # 확인할 포트 범위
 >
 > | 단축 플래그 | 설명 |
 > |:---|:---|
-> | `-4` | `nc`가 IPv 주소를 사용하도록 강제한다. |
-> | `-6` | `nc`가 IPv 주소를 사용하도록 강제한다. |
+> | `-4` | `nc`가 IPv4 주소를 사용하도록 강제한다. |
+> | `-6` | `nc`가 IPv6 주소를 사용하도록 강제한다. |
 > | `-b` | 브로드캐스트를 허용한다. |
 > | `-D` | 소켓 디버깅을 활성화한다. |
 > | `-i` | 송수신하는 행 사이의 시간 간격을 지정한다. |
@@ -9586,7 +9580,7 @@ nice [  -Increment|  -n Increment ] Command [ Argument ... ]
 
 |짧은 플래그 |긴 플래그 |설명 |
 |:---|:---|:---|
-|`-Increment`|-|할당할 우선순위 값인 Increment인다.|
+|`-Increment`|-|할당할 우선순위 값인 Increment이다.|
 |`-n Increment`|-|`-Increment`와 같다.|
 
 ## `wc` 명령
@@ -9745,7 +9739,7 @@ wait 명령어는 특정 백그라운드 프로세스 또는 실행 중인 모�
 $ wait [PID]
 ```
 
-[PID] - 기다릴 프로세스 ID(선택 사항)인다. PID를 지정하지 않으면 wait는 활성 자식 프로세스가 모두 완료될 때까지 기다린다.
+[PID] - 기다릴 프로세스 ID(선택 사항)이다. PID를 지정하지 않으면 wait는 활성 자식 프로세스가 모두 완료될 때까지 기다린다.
 
 ## 예시
 
@@ -9788,7 +9782,7 @@ The script exited with status: 0
 
 ### 모든 백그라운드 프로세스 기다리기
 
-가장 일반적인 사용 사례다. 여러 백그라운드 작업을 시작한 다음 wait 명령어 하나로 모든 작업이 끝날 때까지 일시 중지한다.
+가장 일반적인 사용 사례이다. 여러 백그라운드 작업을 시작한 다음 wait 명령어 하나로 모든 작업이 끝날 때까지 일시 중지한다.
 
 ### 스크립트
 
@@ -9986,7 +9980,7 @@ aplay --help
 
 `spd-say`는 텍스트 음성 변환 출력을 요청하는 메시지를 `speech-dispatcher` 프로세스로 전송한다. `speech-dispatcher` 프로세스가 이 요청을 처리하며 정상적으로 작동하는 경우 결과를 오디오 시스템으로 출력한다.
 
-## Syntax
+## 구문
 
 ```bash
 $ spd-say [options] "some text"
@@ -10149,7 +10143,7 @@ sudo parted disk mkpart part-time fs-type 1 size
   (parted) quit  # exit the interactive session
 ```
 
-### Syntax Forms
+### 구문 형식
 
 ```bash
 parted [options] [device [command [options...]...]]
@@ -10175,7 +10169,7 @@ parted [options] [device [command [options...]...]]
 nl [ -b Type ] [ -f Type ] [ -h Type ] [ -l Number ] [ -d Delimiter ] [ -i Number ] [ -n Format ] [ -v Number ] [ -w Number ] [ -p ] [ -s Separator ] [ File ]
 ```
 
-## Examples
+## 예시
 
 1. 모든 줄에 번호 붙이기:
 
@@ -10485,7 +10479,7 @@ less [options] file_path
     less --help
 ```
 
-## Few Examples
+## 몇 가지 예시
 
 
 ```bash
@@ -10554,19 +10548,19 @@ $ cmp [OPTION]... FILE1 [FILE2]
 
 다음 예제에서는 세 개의 파일이 있다고 가정한다.
 
-`file.txt` 내용:
+`file1.txt` 내용:
 
 ```text
 hello world
 ```
 
-`file.txt` 내용:
+`file2.txt` 내용:
 
 ```text
 hello world
 ```
 
-`file.txt` 내용:
+`file3.txt` 내용:
 
 ```text
 hello World
@@ -10602,7 +10596,7 @@ $ cmp -l file1.txt file3.txt
 
 #### 설명
 
-이 출력은 7번째 바이트에서 `file.txt`가 8진수 값 `167`(문자 `w`)을 가지고 있는 반면, `file.txt`는 8진수 값 `127`(문자 `W`)을 가진다는 의미다.
+이 출력은 7번째 바이트에서 `file1.txt`가 8진수 값 `167`(문자 `w`)을 가지고 있는 반면, `file3.txt`는 8진수 값 `127`(문자 `W`)을 가진다는 의미다.
 
 ### 처음 `n`바이트만 비교(`--bytes` 또는 `-n`)
 
@@ -10858,9 +10852,9 @@ ln -sv /source/file /destination/link                # 자세한 출력을 표�
 systemctl [options] command [service-name]
 ```
 
-## Common Commands
+## 자주 사용하는 명령어
 
-### Service Management
+### 서비스 관리
 
 ```bash
 start [service]         Start a service
@@ -10872,7 +10866,7 @@ enable [service]        Enable service to start at boot
 disable [service]       Disable service from starting at boot
 ```
 
-### System Commands
+### 시스템 명령어
 
 ```bash
 reboot                  Restart the system
@@ -11024,9 +11018,9 @@ journalctl -r                                         # 로그를 역순으로 �
 - `"2024-01-01 12:00:00"`
 - `"yesterday"`
 - `"today"`
-- `" hour ago"`
-- `" minutes ago"`
-- `" days ago"`
+- `"1 hour ago"`
+- `"30 minutes ago"`
+- `"2 days ago"`
 
 ## 출력 형식
 
@@ -11144,7 +11138,7 @@ watch -t 'date'                                  # 헤더 없이 확인
 >
 
 
-**[팁] 팁**
+**[팁]**
 >
 > - 변경 사항을 쉽게 확인하려면 `-d` 옵션을 사용한다.
 > - 출력 결과를 필터링하려면 `grep`과 함께 사용한다.
@@ -11201,7 +11195,7 @@ jobs -s  # 중지된 작업만 나열
 jobs %1  # 특정 작업의 상태 확인
 ```
 
-## Job Control Examples
+## 작업 제어 예시
 
 1. 백그라운드 작업 시작
 
@@ -11304,7 +11298,7 @@ fg
 - 멀티태스킹: 여러 명령어를 동시에 실행한다.
 - 장시간 실행 프로세스: 완료하는 데 시간이 오래 걸리는 작업을 관리한다.
 - 백그라운드 처리: 다른 작업을 수행하는 동안 작업을 실행한다.
-- 작업 모니터링: 실행 중인 프로세스를 추적하다.
+- 작업 모니터링: 실행 중인 프로세스를 추적한다.
 - 프로세스 관리: 셸 프로세스를 제어하고 정리한다.
 
 ## 관련 명령어
@@ -11400,7 +11394,7 @@ find / -name "*.log" > /tmp/findlogs.txt 2>/dev/null
 [1]+  Stopped    find / -name "*.log" > /tmp/findlogs.txt 2>/dev/null
 ```
 
-3. Check jobs
+3. 작업 목록 확인:
 
 ```bash
 jobs
@@ -11490,7 +11484,7 @@ find /usr -name "*.conf" > /tmp/configs.txt
 bg
 ```
 
-## Related Commands
+## 관련 명령어
 
 - `fg` - 작업을 포그라운드로 가져온다
 - `jobs` - 활성 작업 목록을 표시한다
@@ -11498,7 +11492,7 @@ bg
 - `nohup` - 접속 끊김(hangup)에 영향을 받지 않고 명령을 실행한다
 - `disown` - 작업 테이블에서 작업을 제거한다
 
-## Use Cases
+## 사용 사례
 
 - 멀티태스킹: 여러 작업을 동시에 실행
 - 장시간 실행 프로세스: 시간이 오래 걸리는 작업을 실행해 두고 다른 작업을 진행
@@ -11517,7 +11511,7 @@ bg
 >
 
 
-## Error Handling
+## 오류 처리
 
 `bg` 실행 실패 시 주요 원인:
 
@@ -11525,7 +11519,7 @@ bg
 - 작업이 이미 실행 중임
 - 작업을 백그라운드로 보낼 수 없음(일부 대화형 프로그램)
 
-## Tips
+## 팁
 
 - `bg`를 사용하기 전후로 항상 `jobs`로 작업 상태를 확인하라
 - 터미널이 어수선해지지 않도록 백그라운드 작업의 출력을 리다이렉트하라
@@ -11548,7 +11542,7 @@ fg [job_spec]
 
 작업 번호를 지정하지 않으면 `fg`는 가장 최근에 중지된 현재 작업에 동작한다.
 
-## Job Specifications
+## 작업 지정
 
 작업(Job)을 지정할 때 다음과 같은 형식을 사용할 수 있다.
 
@@ -11568,7 +11562,7 @@ fg %vim      # 부분 명령어 이름으로 작업 가져오기
 fg %?backup  # 특정 문자열을 포함하는 작업을 포그라운드로 전환
 ```
 
-## Complete Job Control Workflow
+## 전체 작업 제어 과정
 
 `fg` 명령어를 활용하는 전형적인 작업 흐름:
 
@@ -11712,7 +11706,7 @@ fg %tail
 kill $MONITOR_PID
 ```
 
-## Related Commands
+## 관련 명령어
 
 - `bg` - 작업을 백그라운드로 보낸다
 - `jobs` - 활성 작업 목록을 표시한다
@@ -11720,7 +11714,7 @@ kill $MONITOR_PID
 - `Ctrl+Z` - 현재 작업을 중지(일시 중단)한다
 - `Ctrl+C` - 현재 작업을 종료한다
 
-## Use Cases
+## 사용 사례
 
 - 코드 편집: 열어 둔 여러 편집기 사이를 전환
 - 개발: 컴파일과 편집을 번갈아 수행
@@ -11740,7 +11734,7 @@ kill $MONITOR_PID
 >
 
 
-## Error Handling
+## 오류 처리
 
 `fg` 사용 시 자주 발생하는 문제:
 
@@ -11748,7 +11742,7 @@ kill $MONITOR_PID
 - 사용 가능한 작업 없음: `fg: no current job`
 - 작업이 이미 포그라운드에 있음
 
-## Tips for Effective 사용법
+## 효과적인 사용 팁
 
 1. 작업 번호 사용: 부분 이름보다 더 안정적이다
 2. 먼저 jobs 확인: 현재 상태를 보려면 항상 `jobs`를 실행하라
@@ -11765,9 +11759,9 @@ fg %tail  # Review logs
 fg %vim   # Continue editing
 ```
 
-## Other Tools와의 통합
+## 다른 도구와의 통합
 
-`fg` 명령어는 다음과 함께 유용하게 쓰이다.
+`fg` 명령어는 다음과 함께 유용하게 쓰인다.
 
 - 터미널 멀티플렉서: `screen`, `tmux`
 - 개발 환경: IDE, 편집기
@@ -11788,24 +11782,24 @@ fg %vim   # Continue editing
 time [options] command [arguments]
 ```
 
-## Types of Time Measurement
+## 시간 측정 유형
 
-### Real Time (Wall-clock time)
+### 실제 시간(Wall-clock time)
 
 - 시작부터 끝까지의 총 경과 시간
 - I/O나 다른 프로세스 대기 등에 소요된 시간 포함
 
-### User Time
+### 사용자 시간(User time)
 
 - 사용자 수준 코드를 실행하는 데 소요된 시간
 - 프로세스 자체가 사용한 CPU 시간
 
-### System Time
+### 시스템 시간(System time)
 
 - 커널 모드에서 소요된 시간
 - 시스템 콜에 사용된 CPU 시간
 
-## Output Format
+## 출력 형식
 
 표준 출력으로 다음 세 가지 측정값이 표시된다.
 
@@ -11858,7 +11852,7 @@ echo "Method 2:"
 time method2_script.sh
 ```
 
-## Using GNU time (Advanced)
+## GNU time 사용하기(고급)
 
 GNU 버전의 `time`(`/usr/bin/time`)은 더욱 상세한 실행 통계를 제공한다.
 
@@ -11873,7 +11867,7 @@ GNU 버전의 `time`(`/usr/bin/time`)은 더욱 상세한 실행 통계를 제�
 - 컨텍스트 스위치(context switch)
 - 파일 시스템 입출력
 
-## Format Specifiers for GNU time
+## GNU time 형식 지정자
 
 ```bash
 %E    Elapsed real time (wall clock time)
@@ -12281,7 +12275,7 @@ validate_and_export "API_KEY" "your-secret-key"
 1. export에 민감한 데이터를 직접 포함하지 않기
 
 ```bash
-잘못된 방법
+## 잘못된 방법
 export PASSWORD="secret123"
 
 
@@ -12742,7 +12736,7 @@ UFW는 단순성과 기능성의 균형이 뛰어나 iptables의 복잡성 없�
 
 ## `traceroute` 명령
 
-`traceroute` 명령은 네트워크를 통해 컴퓨터에서 대상 호스트까지 패킷이 이동하는 경로를 추적하다. 경로상의 각 홉(라우터)을 표시하고 각 홉에 도달하는 데 걸리는 시간을 측정한다.
+`traceroute` 명령은 네트워크를 통해 컴퓨터에서 대상 호스트까지 패킷이 이동하는 경로를 추적한다. 경로상의 각 홉(라우터)을 표시하고 각 홉에 도달하는 데 걸리는 시간을 측정한다.
 
 ## 구문
 
@@ -12817,7 +12811,7 @@ traceroute -I google.com       # UDP 대신 ICMP 사용
 traceroute -T google.com       # TCP traceroute 사용
 traceroute -m 15 google.com    # 최대 홉 수 설정
 traceroute -q 1 google.com     # 홉당 프로브 수 설정
-traceroute -6 ipv6.google.com  # IPv 강제 사용
+traceroute -6 ipv6.google.com  # IPv6 강제 사용
 traceroute -p 80 google.com    # 사용자 지정 포트 설정
 traceroute -f 5 google.com     # 특정 TTL부터 시작
 ```
@@ -12844,8 +12838,6 @@ traceroute to google.com (172.217.164.174), 30 hops max, 60 byte packets
 
 ## 일반적인 사용 사례
 
-:::"}
-
 ```bash
 ## 패킷이 손실되는 위치 확인
 traceroute -n problematic-server.com
@@ -12854,8 +12846,6 @@ traceroute -n problematic-server.com
 traceroute server1.com
 traceroute server2.com
 ```
-
-:::
 
 
 ### 성능 분석
@@ -12924,7 +12914,7 @@ paris-traceroute google.com
 
 ## traceroute 변형
 
-### IPv Traceroute
+### IPv6 Traceroute
 
 ```bash
 IPv6 경로 추적
@@ -13117,7 +13107,7 @@ traceroute -w 15 google.com
 > - 일부 라우터는 traceroute 프로브에 응답하지 않는다.
 > - 경로 변경으로 인해 실행할 때마다 결과가 달라질 수 있다.
 > - ICMP traceroute가 UDP보다 잘 작동하는 경우가 많다.
-> - Modern networks may use ECMP (Equal Cost Multi-Path) routing
+> - 현대 네트워크에서는 ECMP(Equal Cost Multi-Path) 라우팅을 사용할 수 있다.
 > - VPN과 프록시는 겉으로 보이는 경로를 변경한다.
 >
 > `traceroute` 명령은 네트워크 진단에 필수적이며 라우팅 문제와 네트워크 성능 문제를 파악하고 네트워크 토폴로지를 이해하는 데 도움이 된다.
@@ -13154,7 +13144,7 @@ sudo apt install network manager
 sudo systemctl start NetworkManager
 ```
 
-Red Hat 기반 시스템(Fedora, CentOS, REHL 등):
+Red Hat 기반 시스템(Fedora, CentOS, RHEL 등):
 
 ```bash
 sudo dnf install NetworkManager
@@ -13196,8 +13186,6 @@ nmcli connection down "CONNECTION_NAME"                         # Wi-Fi 네트�
 nmcli radio wifi on
 nmcli radio wifi off
 ```
-
-각각.
 
 6. Bluetooth 켜기/끄기
 
@@ -13300,8 +13288,6 @@ nmcli [OPTIONS...] { help | general | networking | radio | connection | device |
 sudo badblocks -sv /dev/sdb
 ```
 
-:::"}
-
 ```bash
 ## 쓰기 테스트 (모든 데이터가 삭제되므로 사전 백업 필수!)
 ## Make sure to backup first!
@@ -13310,9 +13296,6 @@ sudo badblocks -wsv /dev/sdb
 ## 다회차 파괴적 테스트
 sudo badblocks -wsv -p 3 /dev/sdb
 ```
-
-:::
-
 
 ### 특정 범위 테스트
 
@@ -13458,7 +13441,7 @@ sudo badblocks -wsv /dev/mmcblk0
 
 ## 파일 시스템 통합
 
-### ext2/ext3/ext
+### ext2/ext3/ext4
 
 ```bash
 ## Create filesystem with bad block check
@@ -13663,13 +13646,13 @@ sudo smartctl -a /dev/sdb
 
 **[참고] 중요 참고 사항**
 >
-> - 읽기 테스트는 안전하며 데이터를 손상시키지 않는다
-> - 쓰기 테스트는 장치의 모든 데이터를 파괴한다
-> - 테스트 전에 반드시 장치를 언마운트하라
-> - 테스트 결과는 다른 상태 지표와 함께 해석해야 한다
-> - 정기적인 테스트는 데이터 손실 예방에 도움이 된다
-> - 불량 블록이 많이 발견되면 드라이브 교체를 고려하라
-> - 최신 드라이브는 불량 블록 관리를 위한 예비 섹터를 갖추고 있다
+> - 읽기 테스트는 안전하며 데이터를 손상시키지 않는다.
+> - 쓰기 테스트는 장치의 모든 데이터를 파괴한다.
+> - 테스트 전에 반드시 장치를 언마운트하라.
+> - 테스트 결과는 다른 상태 지표와 함께 해석해야 한다.
+> - 정기적인 테스트는 데이터 손실 예방에 도움이 된다.
+> - 불량 블록이 많이 발견되면 드라이브 교체를 고려하라.
+> - 최신 드라이브는 불량 블록 관리를 위한 예비 섹터를 갖추고 있다.
 >
 > `badblocks` 명령은 저장 장치의 건강 상태를 유지하고 데이터 손실을 방지하는 데 필수적인 도구다.
 >
@@ -13689,7 +13672,7 @@ fsck [options] [filesystem...]
 
 주요 기능
 
-- 여러 파일 시스템 지원: ext, ext, ext, XFS 등과 함께 작동
+- 여러 파일 시스템 지원: ext2, ext3, ext4, XFS 등과 함께 작동
 - 자동 감지: 파일 시스템 유형을 자동으로 감지할 수 있음
 - 대화형 복구: 수정 전에 확인을 요청
 - 배치 모드: 사용자 상호작용 없이 자동 실행 가능
@@ -13697,7 +13680,7 @@ fsck [options] [filesystem...]
 
 ## 기본 사용법
 
-### Simple File System Check
+### 단순 파일 시스템 검사
 
 ```bash
 ## Check specific partition
@@ -13710,7 +13693,7 @@ sudo fsck /home
 sudo fsck -v /dev/sdb1
 ```
 
-### Check All File Systems
+### 모든 파일 시스템 검사
 
 ```bash
 ## Check all file systems in /etc/fstab
@@ -13759,7 +13742,7 @@ sudo fsck -C /dev/sdb1
 
 ## 파일 시스템별 명령
 
-### ext2/ext3/ext (e2fsck)
+### ext2/ext3/ext4 (e2fsck)
 
 ```bash
 ## Check ext4 file system
@@ -14176,7 +14159,7 @@ sudo ionice -c 3 fsck /dev/sdb1
 
 ## `mkfs` 명령
 
-`mkfs`(파일 시스템 생성) 명령은 저장 장치에 파일 시스템을 생성하는 데 사용된다. 이 명령은 파티션이나 전체 디스크를 ext, XFS, FAT 등의 특정 파일 시스템 유형으로 포맷한다. 이는 저장 장치를 Linux 시스템에서 사용할 수 있도록 준비하는 데 필수적이다.
+`mkfs`(파일 시스템 생성) 명령은 저장 장치에 파일 시스템을 생성하는 데 사용된다. 이 명령은 파티션이나 전체 디스크를 ext4, XFS, FAT 등의 특정 파일 시스템 유형으로 포맷한다. 이는 저장 장치를 Linux 시스템에서 사용할 수 있도록 준비하는 데 필수적이다.
 
 ## 구문
 
@@ -14194,7 +14177,7 @@ mkfs.type [options] device
 
 ## 기본 사용법
 
-### Create File Systems
+### 파일 시스템 생성
 
 ```bash
 ## Auto-detect and create default filesystem
@@ -14209,7 +14192,7 @@ sudo mkfs.xfs /dev/sdb2
 sudo mkfs.fat /dev/sdb3
 ```
 
-### Common File System Types
+### 일반 파일 시스템 유형
 
 ```bash
 ## ext4 (recommended for Linux)
@@ -14227,7 +14210,7 @@ sudo mkfs.ntfs /dev/sdb1
 
 ## 파일 시스템별 옵션
 
-### ext File System
+### ext 파일 시스템
 
 ```bash
 ## Basic ext4 creation
@@ -14246,7 +14229,7 @@ sudo mkfs.ext4 -i 4096 /dev/sdb1
 sudo mkfs.ext4 -J size=128 /dev/sdb1
 ```
 
-### Advanced ext Options
+### 고급 ext 옵션
 
 ```bash
 ## Disable journaling (ext2-like)
@@ -14262,7 +14245,7 @@ sudo mkfs.ext4 -m 1 /dev/sdb1
 sudo mkfs.ext4 -U 12345678-1234-1234-1234-123456789012 /dev/sdb1
 ```
 
-### XFS File System
+### XFS 파일 시스템
 
 ```bash
 ## Basic XFS creation
@@ -14281,7 +14264,7 @@ sudo mkfs.xfs -b size=4096 /dev/sdb1
 sudo mkfs.xfs -s size=4096 /dev/sdb1
 ```
 
-### Advanced XFS Options
+### 고급 XFS 옵션
 
 ```bash
 ## Separate log device
@@ -14297,7 +14280,7 @@ sudo mkfs.xfs -i size=512 /dev/sdb1
 sudo mkfs.xfs -d agcount=8 /dev/sdb1
 ```
 
-### FAT File System
+### FAT 파일 시스템
 
 ```bash
 ## Basic FAT32 creation
@@ -14313,7 +14296,7 @@ sudo mkfs.fat -F32 -s 8 /dev/sdb1
 sudo mkfs.fat -F32 -i 12345678 /dev/sdb1
 ```
 
-### NTFS File System
+### NTFS 파일 시스템
 
 ```bash
 ## Basic NTFS creation
@@ -15001,7 +14984,7 @@ pigz -dc archive.cpio.gz | cpio -id
 
 ## 다른 도구와 통합
 
-### `find`와 같이 쓰기
+### `find`와 함께 사용
 
 ```bash
 ## Complex find expressions
@@ -15011,7 +14994,7 @@ find /var/log -name "*.log" -size +10M -mtime +30 | cpio -oH newc > old_large_lo
 find . -name "*.txt" -exec grep -l "important" {} \; | cpio -oH newc > important_texts.cpio
 ```
 
-### `rsync`와 같이 쓰기
+### `rsync`와 함께 사용
 
 ```bash
 ## Create incremental backups
@@ -15150,10 +15133,10 @@ fi
 **[참고] 중요 참고 사항**
 >
 > - 적절한 형식 선택: 최신 시스템에는 `newc` 형식을 사용한다.
-> - 권한 보존: `-m` 옵션을 사용하고 적절한 사용자 권한으로 실행하라.
+> - 권한 보존: `-m` 옵션을 사용하고 적절한 사용자 권한으로 실행한다.
 > - 아카이브 테스트: 항상 아카이브의 무결성을 확인한다.
 > - 압축 사용: 공간을 효율적으로 사용하려면 gzip, bzip 또는 xz와 함께 사용한다.
-> - 특수 파일 처리: 장치 파일과 심볼릭 링크를 주의해서 다루라.
+> - 특수 파일 처리: 장치 파일과 심볼릭 링크를 주의해서 다룬다.
 > - 네트워크 보안: 원격 작업에는 안전한 통신 채널을 사용한다.
 > - 백업 전략: 정기적으로 백업하고 백업 상태를 확인한다.
 > `cpio` 명령은 유연한 아카이브와 시스템 백업을 만드는 강력한 도구이며 특히 find 및 압축 도구와 함께 사용할 때 유용하다.
@@ -15714,11 +15697,13 @@ grep '^VERSION_ID=' /etc/os-release | cut -d= -f2 | tr -d '"'
 > - 배포판별 차이: 출력 형식은 Linux 배포판에 따라 다를 수 있다.
 > - 스크립트 활용: 배포판을 구분해야 하는 스크립트에 매우 유용하다.
 > - 최신 대안: 최신 시스템에서는 `/etc/os-release` 사용을 고려한다.
-> - 대체 방법: 항상 다른 확인 방법도 마련해 두라.
+> - 대체 방법: 항상 다른 확인 방법도 마련해 둔다.
 >
 > `lsb_release` 명령은 배포판을 인식하는 스크립트와 시스템 식별에 필수적이다.
 >
-> 자세한 내용은 매뉴얼을 확인한다: `man lsb_release`# `dmidecode` 명령
+> 자세한 내용은 매뉴얼을 확인한다: `man lsb_release`
+
+# `dmidecode` 명령
 >
 > `dmidecode` 명령은 DMI(Desktop Management Interface) 테이블(시스템 관리 BIOS, SMBIOS(System Management BIOS)라고도 함)에서 하드웨어 정보를 가져오는 데 사용된다. 메인보드, CPU, RAM, BIOS 및 기타 시스템 구성 요소를 비롯한 시스템 하드웨어에 대한 상세 정보를 제공한다.
 >
@@ -16252,8 +16237,6 @@ create_asset_report() {
 >  echo "Model: $(get_safe_value system-product-name)"
 > ```
 >
-> :::
->
 >
 > ## 다른 도구와의 통합
 >
@@ -16340,20 +16323,19 @@ create_asset_report() {
 > > :::
 > >
 > >
-> > ::: {.callout-note title="중요 참고 사항"}
+> > **[참고] 중요 참고 사항**
 > >
 > > - 루트 권한: 모든 기능을 사용하려면 루트 권한이 필요하다.
 > > - 하드웨어 종속성: 출력은 BIOS/UEFI 구현에 따라 달라진다.
 > > - 가상 머신: 정보가 가상화되거나 제한될 수 있다.
 > > - 제조업체별 차이: 일부 필드는 제조업체에 따라 다를 수 있다.
 > > - 버전 차이: `dmidecode` 버전에 따라 출력 형식이 달라질 수 있다.
-> > - 보안: 로그에 기록되는 민감한 하드웨어 정보를 주의해서 다루라.
+> > - 보안: 로그에 기록되는 민감한 하드웨어 정보를 주의해서 다룬다.
 > >
 > >  `dmidecode` 명령어는 하드웨어 인벤토리 작성, 시스템 식별 및 하드웨어 관련 문제 해결에 필수적이다.
 > >
 > > 자세한 내용은 매뉴얼을 확인한다: `man dmidecode`
 > >
-> > :::
 > >
 > >
 > > ## `apropos` 명령어
@@ -16636,7 +16618,7 @@ create_asset_report() {
 > >  daily_discovery
 > > ```
 > >
-> > ::: {.callout-caution title="문제 해결 및 트러블슈팅 Common Issues"}
+> > **[주의] 문제 해결 및 트러블슈팅**
 > >
 > > ### 1. No Results Found
 > >
@@ -16738,7 +16720,7 @@ create_asset_report() {
 >  apropos -a package update
 > ```
 >
-> ## Learning와의 통합
+> ## 학습과의 통합
 >
 > ### 1. Command Discovery Script
 >
@@ -16926,7 +16908,7 @@ create_asset_report() {
 >  fi
 > ```
 >
-> **[팁] 모범 사례 (Best Practices)**
+> **[팁] 모범 사례**
 > >
 > > ### 1. Effective Searching
 > >
@@ -16971,7 +16953,7 @@ create_asset_report() {
 > >
 > > :::
 > >
-> > ::: {.callout-note title="중요 참고 사항"}
+> > **[참고] 중요 참고 사항**
 > >
 > > - 데이터베이스 의존성: 최신 매뉴얼 데이터베이스(`mandb`)가 필요하다.
 > > - 키워드 품질: 검색 결과는 검색어의 품질에 따라 달라진다.
@@ -16984,12 +16966,11 @@ create_asset_report() {
 > >
 > > 자세한 내용은 매뉴얼을 확인한다: `man apropos`
 > >
-> > :::
 > >
 > >
 > > ## `dmesg` 명령어
 > >
-> > `dmesg` 명령어는 커널 링 버퍼의 메시지를 표시한다. 부팅 메시지, 하드웨어 감지 정보, 드라이버 로딩 정보 및 시스템 이벤트를 보여준다. 하드웨어 문제와 드라이버 문제를 해결하고 시스템 시작 과정을 파악하는 데 필수적인 명령어입니
+> > `dmesg` 명령어는 커널 링 버퍼의 메시지를 표시한다. 부팅 메시지, 하드웨어 감지 정보, 드라이버 로딩 정보 및 시스템 이벤트를 보여준다. 하드웨어 문제와 드라이버 문제를 해결하고 시스템 시작 과정을 파악하는 데 필수적인 명령어다.
 > >
 > > ## 구문
 > >
@@ -17463,7 +17444,7 @@ create_asset_report() {
 > >  }
 > > ```
 > >
-> > ## Other Tools와의 통합
+> > ## 다른 도구와의 통합
 > >
 > > ### 1. Combining with journalctl
 > >
@@ -17510,7 +17491,7 @@ create_asset_report() {
 > >  }
 > > ```
 > >
-> > ::: {.callout-caution title="문제 해결 및 트러블슈팅"}
+> > **[주의] 문제 해결 및 트러블슈팅**
 > >
 > > ### 1. Buffer Size Issues
 > >
@@ -17525,7 +17506,7 @@ create_asset_report() {
 > > # Add to GRUB: log_buf_len=1048576
 > > ```
 > >
-> > ### 2. Permission Issues
+> > ### 2. 권한 문제
 > >
 > >  ```bash
 > > # Check if non-root can read dmesg
@@ -17541,7 +17522,7 @@ create_asset_report() {
 > >  echo "kernel.dmesg_restrict = 0" | sudo tee -a /etc/sysctl.conf
 > > ```
 > >
-> > ### 3. Message Filtering Issues
+> > ### 3. 메시지 필터링 문제
 > >
 > >  ```bash
 > > # Check available facilities and levels
@@ -18190,7 +18171,7 @@ create_asset_report() {
 > 주요 기능
 >
 > - 터미널 식별: 현재 터미널 장치를 표시한다
-> - 리디렉션 감지: 입력이 터미널이나 파일에서 오는지 확인한다
+> - 리디렉션 감지: 입력이 터미널에서 오는지 파일에서 오는지 확인한다
 > - 세션 정보: 터미널 세션을 식별하는 데 도움을 준다
 > - 스크립팅 지원: 종료 코드로 터미널 여부를 확인할 수 있다
 >
@@ -18279,7 +18260,7 @@ create_asset_report() {
 >
 > ## 실용적인 예
 >
-> ### Session Identification
+> ### 세션 식별
 >
 > ```bash
 > ## Identify current session
@@ -18295,7 +18276,7 @@ create_asset_report() {
 > who | grep $(whoami)
 > ```
 >
-> ### Multi-Terminal Scripts
+> ### 다중 터미널 스크립트
 >
 > ```bash
 > #!/bin/bash
@@ -18380,7 +18361,7 @@ create_asset_report() {
 >     fi
 > }
 >
-> ## Usage
+> ## 사용법
 > if ask_confirmation "Delete old files?"; then
 >     echo "Deleting files..."
 > else
@@ -18410,7 +18391,7 @@ create_asset_report() {
 > show_progress
 > ```
 >
-> ### Logging Behavior
+> ### 로깅 동작
 >
 > ```bash
 > #!/bin/bash
@@ -18434,7 +18415,7 @@ create_asset_report() {
 >     fi
 > }
 >
-> ## Usage
+> ## 사용법
 > log_message "INFO" "Script started"
 > log_message "WARN" "Low disk space"
 > log_message "ERROR" "Connection failed"
@@ -18494,7 +18475,7 @@ create_asset_report() {
 >     fi
 > }
 >
-> ## Usage (if permissions allow)
+> ## 사용법 (if permissions allow)
 > ## send_to_terminal "/dev/pts/1" "Hello from another terminal!"
 > ```
 >
@@ -19179,8 +19160,6 @@ create_asset_report() {
 >
 > ## 문제 해결
 >
-> :::"}
->
 > ```bash
 > ## Check if device is detected
 > check_device_detection() {
@@ -19208,14 +19187,12 @@ create_asset_report() {
 >     fi
 > }
 >
-> ## Usage examples
+> ## 사용법 examples
 > check_device_detection "graphics"
 > check_device_detection "network"
 > ```
 >
 
-
-:::"}
 
 ```bash
 ## Find devices without drivers
@@ -19240,8 +19217,6 @@ find_missing_drivers() {
 
 find_missing_drivers
 ```
-
-:::
 
 
 ### 하드웨어 호환성 확인
@@ -19296,7 +19271,7 @@ analyze_device_config() {
     lspci -s "$device_id" -vv | grep -A 20 "Capabilities:"
 }
 
-## Usage: analyze_device_config "00:02.0"
+## 사용법: analyze_device_config "00:02.0"
 ```
 
 ### 링크 대역폭 및 속도 분석
@@ -19855,7 +19830,7 @@ sudo sfdisk /dev/sdb < sdb_partition_backup.txt
 
 ## `ifplugstatus` 명령
 
-`ifplugstatus` 명령은 Linux 시스템에서 네트워크 인터페이스의 물리적 링크 상태를 확인하는 진단 유틸리티이다. 인터페이스(예: eth, enp0s, wlan0)에 네트워크 케이블이 연결되어 있는지 보고한다. 유선 네트워크 연결 문제를 해결하고 케이블이 빠졌는지 감지할 때 특히 유용하다.
+`ifplugstatus` 명령은 Linux 시스템에서 네트워크 인터페이스의 물리적 링크 상태를 확인하는 진단 유틸리티이다. 인터페이스(예: eth0, enp0s3, wlan0)에 네트워크 케이블이 연결되어 있는지 보고한다. 유선 네트워크 연결 문제를 해결하고 케이블이 빠졌는지 감지할 때 특히 유용하다.
 
 ## 문법
 
@@ -20173,7 +20148,7 @@ column -t -s, data.txt
 
 ## `nmtui` 명령
 
-`nmtui`(Network Manager Text User Interface) 명령은 Linux에서 네트워크 연결을 구성하는 메뉴 기반 도구인다. 복잡한 명령줄 옵션을 사용하지 않고 Wi-Fi, 이더넷, 호스트 이름 등의 네트워크 설정을 관리할 수 있는 간단한 텍스트 인터페이스를 제공한다.
+`nmtui`(Network Manager Text User Interface) 명령은 Linux에서 네트워크 연결을 구성하는 메뉴 기반 도구이다. 복잡한 명령줄 옵션을 사용하지 않고 Wi-Fi, 이더넷, 호스트 이름 등의 네트워크 설정을 관리할 수 있는 간단한 텍스트 인터페이스를 제공한다.
 
 🔹 기능
 
@@ -20183,7 +20158,7 @@ column -t -s, data.txt
 - 인터페이스 활성화 또는 비활성화
 - 시스템 호스트 이름 설정 또는 변경
 - Wi-Fi 네트워크 연결
-- IPv / IPv 설정 관리
+- `IPv4` / `IPv6` 설정 관리
 
 특히 그래픽 데스크톱 환경이 없는 서버나 시스템에서 유용하다.
 
@@ -20248,7 +20223,7 @@ column -t -s, data.txt
 
 `nmtui edit ` 
 → 이더넷 연결 선택 
-→ “IPv CONFIGURATION”을 *Manual*로 설정 
+→ “IPv4 CONFIGURATION”을 *Manual*로 설정 
 → IP, 게이트웨이, DNS 입력 
 → 저장 → 연결 활성화
 
@@ -20389,7 +20364,7 @@ Linux는 단순한 운영 체제 그 이상이다. 개방적인 협업, 지속�
 
 ### 🚀 계속 배우고 계속 성장하라
 
-Linux의 세계는 광대하며 끊임없이 발전한다. 호기심을 유지하고 계속 연습하며 무엇보다 Linux가 제공하는 놀라운 힘과 유연성을 탐구하는 과정을 즐기라.
+Linux의 세계는 광대하며 끊임없이 발전한다. 호기심을 유지하고 계속 연습하며, 무엇보다 Linux가 제공하는 놀라운 힘과 유연성을 탐구하는 과정을 즐겨라.
 
 ## 라이선스
 
