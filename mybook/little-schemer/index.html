@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-272b3209.js";
+            window.path_to_searchindex_js = "searchindex-5d1a8176.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-9230b14b.js"></script>
@@ -201,8 +201,8 @@ draft: true</p>
 <h3 id="셋째-계명"><a class="header" href="#셋째-계명">셋째 계명</a></h3>
 <p>리스트를 만들 때는 첫 번째 전형적인 원소를 기술한 다음, 그것을 자연 재귀 결과에 <code>cons</code>한다.</p>
 <h3 id="넷째-계명"><a class="header" href="#넷째-계명">넷째 계명</a></h3>
-<p>재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 <code>lat</code>에 대해 재귀할 때는 <code>(cdr lat)</code>을 쓴다. 수 <code>n</code>에 대해 재귀할 때는 <code>(subl n)</code>을 쓴다. 그리고 S-표현식들의 리스트 <code>l</code>에 대해 재귀할 때는, <code>(null? l)</code>도 <code>(atom? (car l))</code>도 참이 아니라면 <code>(car l)</code>과 <code>(cdr l)</code>을 쓴다.</p>
-<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고, <code>subl</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
+<p>재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 <code>lat</code>에 대해 재귀할 때는 <code>(cdr lat)</code>을 쓴다. 수 <code>n</code>에 대해 재귀할 때는 <code>(sub1 n)</code>을 쓴다. 그리고 S-표현식들의 리스트 <code>l</code>에 대해 재귀할 때는, <code>(null? l)</code>도 <code>(atom? (car l))</code>도 참이 아니라면 <code>(car l)</code>과 <code>(cdr l)</code>을 쓴다.</p>
+<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고, <code>sub1</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
 <h3 id="다섯째-계명"><a class="header" href="#다섯째-계명">다섯째 계명</a></h3>
 <p><code>+</code>로 값을 만들 때는 종료 줄의 값으로 언제나 <code>0</code>을 쓴다. <code>0</code>을 더해도 덧셈의 값은 바뀌지 않기 때문이다.</p>
 <p><code>×</code>로 값을 만들 때는 종료 줄의 값으로 언제나 <code>1</code>을 쓴다. <code>1</code>을 곱해도 곱셈의 값은 바뀌지 않기 때문이다.</p>
@@ -1475,7 +1475,7 @@ draft: true</p>
 <tr><th style="text-align: left">질문</th><th style="text-align: left">답변</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">이것은 tup인가?<br><code>0</code></td><td style="text-align: left">네, 수가 하나도 없는 리스트입니다. 이 특별한 경우를 빈 tup이라고 합니다.</td></tr>
+<tr><td style="text-align: left">이것은 tup인가?<br><code>()</code></td><td style="text-align: left">네, 수가 하나도 없는 리스트입니다. 이 특별한 경우를 빈 tup이라고 합니다.</td></tr>
 <tr><td style="text-align: left"><code>(addtup tup)</code>은 무엇인가?<br><code>tup</code>은 <code>(3 5 2 8)</code></td><td style="text-align: left"><code>18</code>입니다.</td></tr>
 <tr><td style="text-align: left"><code>(addtup tup)</code>은 무엇인가?<br><code>tup</code>은 <code>(15 6 7 12 3)</code></td><td style="text-align: left"><code>43</code>입니다.</td></tr>
 <tr><td style="text-align: left"><code>addtup</code>은 무엇을 하는가?</td><td style="text-align: left">인자에 들어 있는 모든 수를 더해서 하나의 수를 만듭니다.</td></tr>
@@ -1854,8 +1854,8 @@ draft: true</p>
 </table>
 </div>
 <h3 id="넷째-계명-최종판"><a class="header" href="#넷째-계명-최종판">넷째 계명 (최종판)</a></h3>
-<p>재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 <code>lat</code>에 대해 재귀할 때는 <code>(cdr lat)</code>을 쓴다. 수 <code>n</code>에 대해 재귀할 때는 <code>(subl n)</code>을 쓴다. 그리고 S-표현식들의 리스트 <code>l</code>에 대해 재귀할 때는, <code>(null? l)</code>도 <code>(atom? (car l))</code>도 참이 아니라면 <code>(car l)</code>과 <code>(cdr l)</code>을 쓴다.</p>
-<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고, <code>subl</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
+<p>재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 <code>lat</code>에 대해 재귀할 때는 <code>(cdr lat)</code>을 쓴다. 수 <code>n</code>에 대해 재귀할 때는 <code>(sub1 n)</code>을 쓴다. 그리고 S-표현식들의 리스트 <code>l</code>에 대해 재귀할 때는, <code>(null? l)</code>도 <code>(atom? (car l))</code>도 참이 아니라면 <code>(car l)</code>과 <code>(cdr l)</code>을 쓴다.</p>
+<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고, <code>sub1</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2200,9 +2200,9 @@ draft: true</p>
 <tr><td style="text-align: left"><code>(cdr (cdr nexp))</code>는 산술식인가?<br><code>nexp</code>는 <code>(+ 1 3)</code></td><td style="text-align: left">아니요, <code>cdr</code>의 <code>cdr</code>은 <code>(3)</code>이고 <code>(3)</code>은 산술식이 아닙니다.</td></tr>
 <tr><td style="text-align: left">또다시 우리는 산술식의 표현이 아니라 리스트 <code>(+ 1 3)</code>을 생각하고 있었습니다.</td><td style="text-align: left"><code>cdr</code>의 <code>cdr</code>의 <code>car</code>를 취하면 다시 올바른 길로 돌아옵니다.</td></tr>
 <tr><td style="text-align: left"><code>nexp</code>의 <code>cdr</code>의 <code>car</code>라고 하면 무엇을 뜻하는가?</td><td style="text-align: left">산술식의 표현에서 첫 번째 하위 표현식입니다.</td></tr>
-<tr><td style="text-align: left">산술식용 함수 <code>lst-sub-exp</code>를 작성해 봅시다.</td><td style="text-align: left"><code>(define lst-sub-exp</code><br><code>  (lambda (aexp)</code><br><code>    (cond</code><br><code>      (else (car (cdr aexp))))))</code></td></tr>
+<tr><td style="text-align: left">산술식용 함수 <code>1st-sub-exp</code>를 작성해 봅시다.</td><td style="text-align: left"><code>(define 1st-sub-exp</code><br><code>  (lambda (aexp)</code><br><code>    (cond</code><br><code>      (else (car (cdr aexp))))))</code></td></tr>
 <tr><td style="text-align: left">왜 <code>else</code>를 묻는가?</td><td style="text-align: left">첫 번째 질문이 마지막 질문이기도 하기 때문입니다.</td></tr>
-<tr><td style="text-align: left">질문할 필요가 없다면 <code>(cond ...)</code> 없이도 해낼 수 있는가?</td><td style="text-align: left">네, 4장의 한 줄짜리 함수들을 기억하세요.<br><code>(define lst-sub-exp</code><br><code>  (lambda (aexp)</code><br><code>    (car (cdr aexp))))</code></td></tr>
+<tr><td style="text-align: left">질문할 필요가 없다면 <code>(cond ...)</code> 없이도 해낼 수 있는가?</td><td style="text-align: left">네, 4장의 한 줄짜리 함수들을 기억하세요.<br><code>(define 1st-sub-exp</code><br><code>  (lambda (aexp)</code><br><code>    (car (cdr aexp))))</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -2214,9 +2214,9 @@ draft: true</p>
 <tbody>
 <tr><td style="text-align: left">산술식용 <code>2nd-sub-exp</code>를 작성하세요.</td><td style="text-align: left"><code>(define 2nd-sub-exp</code><br><code>  (lambda (aexp)</code><br><code>    (car (cdr (cdr aexp)))))</code></td></tr>
 <tr><td style="text-align: left">마지막으로 <code>(car nexp)</code>를 <code>(operator nexp)</code>로 바꿉시다.</td><td style="text-align: left"><code>(define operator</code><br><code>  (lambda (aexp)</code><br><code>    (car aexp)))</code></td></tr>
-<tr><td style="text-align: left">이제 <code>value</code>를 다시 작성하세요.</td><td style="text-align: left"><code>(define value</code><br><code>  (lambda (nexp)</code><br><code>    (cond</code><br><code>      ((atom? nexp) nexp)</code><br><code>      ((eq? (operator nexp) (quote +))</code><br><code>       (+ (value (lst-sub-exp nexp))</code><br><code>          (value (2nd-sub-exp nexp))))</code><br><code>      ((eq? (operator nexp) (quote *))</code><br><code>       (* (value (lst-sub-exp nexp))</code><br><code>          (value (2nd-sub-exp nexp))))</code><br><code>      (else</code><br><code>       (expt (value (lst-sub-exp nexp))</code><br><code>             (value (2nd-sub-exp nexp)))))))</code></td></tr>
-<tr><td style="text-align: left">이 <code>value</code> 함수를 이 장의 첫 번째 산술식 표현에 쓸 수 있는가?</td><td style="text-align: left">네, <code>lst-sub-exp</code>와 <code>operator</code>를 바꾸면 됩니다.</td></tr>
-<tr><td style="text-align: left">해 보세요!</td><td style="text-align: left"><code>(define lst-sub-exp</code><br><code>  (lambda (aexp)</code><br><code>    (car aexp)))</code><br><br><code>(define operator</code><br><code>  (lambda (aexp)</code><br><code>    (car (cdr aexp))))</code></td></tr>
+<tr><td style="text-align: left">이제 <code>value</code>를 다시 작성하세요.</td><td style="text-align: left"><code>(define value</code><br><code>  (lambda (nexp)</code><br><code>    (cond</code><br><code>      ((atom? nexp) nexp)</code><br><code>      ((eq? (operator nexp) (quote +))</code><br><code>       (+ (value (1st-sub-exp nexp))</code><br><code>          (value (2nd-sub-exp nexp))))</code><br><code>      ((eq? (operator nexp) (quote *))</code><br><code>       (* (value (1st-sub-exp nexp))</code><br><code>          (value (2nd-sub-exp nexp))))</code><br><code>      (else</code><br><code>       (expt (value (1st-sub-exp nexp))</code><br><code>             (value (2nd-sub-exp nexp)))))))</code></td></tr>
+<tr><td style="text-align: left">이 <code>value</code> 함수를 이 장의 첫 번째 산술식 표현에 쓸 수 있는가?</td><td style="text-align: left">네, <code>1st-sub-exp</code>와 <code>operator</code>를 바꾸면 됩니다.</td></tr>
+<tr><td style="text-align: left">해 보세요!</td><td style="text-align: left"><code>(define 1st-sub-exp</code><br><code>  (lambda (aexp)</code><br><code>    (car aexp)))</code><br><br><code>(define operator</code><br><code>  (lambda (aexp)</code><br><code>    (car (cdr aexp))))</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -2259,11 +2259,11 @@ draft: true</p>
 <tbody>
 <tr><td style="text-align: left">알겠는가? 3은?</td><td style="text-align: left">3은 <code>(() () ())</code>입니다.</td></tr>
 <tr><td style="text-align: left">0을 검사하는 함수를 작성하세요.</td><td style="text-align: left"><code>(define sero?</code><br><code>  (lambda (n)</code><br><code>    (null? n)))</code></td></tr>
-<tr><td style="text-align: left"><code>add1</code> 같은 함수를 작성할 수 있겠는가?</td><td style="text-align: left"><code>(define eddl</code><br><code>  (lambda (n)</code><br><code>    (cons (quote ()) n)))</code></td></tr>
-<tr><td style="text-align: left"><code>sub1</code>은?</td><td style="text-align: left"><code>(define zubl</code><br><code>  (lambda (n)</code><br><code>    (cdr n)))</code></td></tr>
+<tr><td style="text-align: left"><code>add1</code> 같은 함수를 작성할 수 있겠는가?</td><td style="text-align: left"><code>(define edd1</code><br><code>  (lambda (n)</code><br><code>    (cons (quote ()) n)))</code></td></tr>
+<tr><td style="text-align: left"><code>sub1</code>은?</td><td style="text-align: left"><code>(define zub1</code><br><code>  (lambda (n)</code><br><code>    (cdr n)))</code></td></tr>
 <tr><td style="text-align: left">이게 맞는가?</td><td style="text-align: left">어디 봅시다.</td></tr>
-<tr><td style="text-align: left"><code>(zubl n)</code>은 무엇인가?<br><code>n</code>은 <code>()</code></td><td style="text-align: left">답이 없습니다. 그래도 괜찮습니다. <code>cdr</code>의 법칙을 떠올리세요.</td></tr>
-<tr><td style="text-align: left">이 표현으로 <code>+</code>를 다시 쓰세요.</td><td style="text-align: left"><code>(define +</code><br><code>  (lambda (n m)</code><br><code>    (cond</code><br><code>      ((sero? m) n)</code><br><code>      (else (eddl (+ n (zubl m)))))))</code></td></tr>
+<tr><td style="text-align: left"><code>(zub1 n)</code>은 무엇인가?<br><code>n</code>은 <code>()</code></td><td style="text-align: left">답이 없습니다. 그래도 괜찮습니다. <code>cdr</code>의 법칙을 떠올리세요.</td></tr>
+<tr><td style="text-align: left">이 표현으로 <code>+</code>를 다시 쓰세요.</td><td style="text-align: left"><code>(define +</code><br><code>  (lambda (n m)</code><br><code>    (cond</code><br><code>      ((sero? m) n)</code><br><code>      (else (edd1 (+ n (zub1 m)))))))</code></td></tr>
 <tr><td style="text-align: left"><code>+</code>의 정의가 바뀌었나?</td><td style="text-align: left">네, 그리고 아니오. 바뀌었지만 아주 조금입니다.</td></tr>
 </tbody>
 </table>
@@ -2323,9 +2323,9 @@ draft: true</p>
 <tbody>
 <tr><td style="text-align: left">두 번째 <code>makeset</code> 정의가 어떻게 동작하는지 자기 말로 설명해 보세요.</td><td style="text-align: left">우리말로는 이렇습니다. “<code>makeset</code>은 <code>lat</code>의 나머지에서 첫 번째 원자가 나타난 곳을 모두 제거한 다음, 그 첫 번째 원자를 자연 재귀 결과에 <code>cons</code>하는 것을 기억합니다.”</td></tr>
 <tr><td style="text-align: left">두 번째 <code>makeset</code>이 이 예에서 동작하나요?<br><code>(apple 3 pear 4 9 apple 3 4)</code></td><td style="text-align: left">네, <code>multirember</code>가 이제 <code>eq?</code> 대신 <code>equal?</code>로 작성되었기 때문입니다.</td></tr>
-<tr><td style="text-align: left"><code>(subset? setl set2)</code>는 무엇인가?<br><code>setl</code>은 <code>(5 chicken wings)</code><br><code>set2</code>는 <code>(5 hamburgers 2 pieces fried chicken and light duckling wings)</code></td><td style="text-align: left">참입니다. <code>setl</code>의 모든 원자가 <code>set2</code>에도 있기 때문입니다.</td></tr>
-<tr><td style="text-align: left"><code>(subset? setl set2)</code>는 무엇인가?<br><code>setl</code>은 <code>(4 pounds of horseradish)</code><br><code>set2</code>는 <code>(four pounds chicken and 5 ounces horseradish)</code></td><td style="text-align: left">거짓입니다.</td></tr>
-<tr><td style="text-align: left"><code>subset?</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define subset?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) #t)</code><br><code>      (else (cond</code><br><code>              ((member? (car setl) set2)</code><br><code>                (subset? (cdr setl) set2))</code><br><code>              (else #f))))))</code></td></tr>
+<tr><td style="text-align: left"><code>(subset? set1 set2)</code>는 무엇인가?<br><code>set1</code>은 <code>(5 chicken wings)</code><br><code>set2</code>는 <code>(5 hamburgers 2 pieces fried chicken and light duckling wings)</code></td><td style="text-align: left">참입니다. <code>set1</code>의 모든 원자가 <code>set2</code>에도 있기 때문입니다.</td></tr>
+<tr><td style="text-align: left"><code>(subset? set1 set2)</code>는 무엇인가?<br><code>set1</code>은 <code>(4 pounds of horseradish)</code><br><code>set2</code>는 <code>(four pounds chicken and 5 ounces horseradish)</code></td><td style="text-align: left">거짓입니다.</td></tr>
+<tr><td style="text-align: left"><code>subset?</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define subset?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) #t)</code><br><code>      (else (cond</code><br><code>              ((member? (car set1) set2)</code><br><code>                (subset? (cdr set1) set2))</code><br><code>              (else #f))))))</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -2335,11 +2335,11 @@ draft: true</p>
 <tr><th style="text-align: left">질문</th><th style="text-align: left">답변</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>subset?</code>을 더 짧은 버전으로 쓸 수 있나요?</td><td style="text-align: left"><code>(define subset?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) #t)</code><br><code>      ((member? (car setl) set2)</code><br><code>        (subset? (cdr setl) set2))</code><br><code>      (else #f))))</code></td></tr>
-<tr><td style="text-align: left"><code>(and ...)</code>를 사용해 <code>subset?</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define subset?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) #t)</code><br><code>      (else</code><br><code>        (and (member? (car setl) set2)</code><br><code>             (subset? (cdr setl) set2))))))</code></td></tr>
-<tr><td style="text-align: left"><code>(eqset? setl set2)</code>는 무엇인가?<br><code>setl</code>은 <code>(6 large chickens with wings)</code><br><code>set2</code>는 <code>(6 chickens with large wings)</code></td><td style="text-align: left">참입니다.</td></tr>
-<tr><td style="text-align: left"><code>eqset?</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define eqset?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((subset? setl set2)</code><br><code>        (subset? set2 setl))</code><br><code>      (else #f))))</code></td></tr>
-<tr><td style="text-align: left"><code>cond</code> 줄을 하나만 사용해 <code>eqset?</code>을 쓸 수 있나요?</td><td style="text-align: left"><code>(define eqset?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      (else (and (subset? setl set2)</code><br><code>                 (subset? set2 setl))))))</code></td></tr>
+<tr><td style="text-align: left"><code>subset?</code>을 더 짧은 버전으로 쓸 수 있나요?</td><td style="text-align: left"><code>(define subset?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) #t)</code><br><code>      ((member? (car set1) set2)</code><br><code>        (subset? (cdr set1) set2))</code><br><code>      (else #f))))</code></td></tr>
+<tr><td style="text-align: left"><code>(and ...)</code>를 사용해 <code>subset?</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define subset?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) #t)</code><br><code>      (else</code><br><code>        (and (member? (car set1) set2)</code><br><code>             (subset? (cdr set1) set2))))))</code></td></tr>
+<tr><td style="text-align: left"><code>(eqset? set1 set2)</code>는 무엇인가?<br><code>set1</code>은 <code>(6 large chickens with wings)</code><br><code>set2</code>는 <code>(6 chickens with large wings)</code></td><td style="text-align: left">참입니다.</td></tr>
+<tr><td style="text-align: left"><code>eqset?</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define eqset?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((subset? set1 set2)</code><br><code>        (subset? set2 set1))</code><br><code>      (else #f))))</code></td></tr>
+<tr><td style="text-align: left"><code>cond</code> 줄을 하나만 사용해 <code>eqset?</code>을 쓸 수 있나요?</td><td style="text-align: left"><code>(define eqset?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      (else (and (subset? set1 set2)</code><br><code>                 (subset? set2 set1))))))</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -2349,11 +2349,11 @@ draft: true</p>
 <tr><th style="text-align: left">질문</th><th style="text-align: left">답변</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">한 줄짜리로 작성해 보세요.</td><td style="text-align: left"><code>(define eqset?</code><br><code>  (lambda (setl set2)</code><br><code>    (and (subset? setl set2)</code><br><code>         (subset? set2 setl))))</code></td></tr>
-<tr><td style="text-align: left"><code>(intersect? setl set2)</code>는 무엇인가?<br><code>setl</code>은 <code>(stewed tomatoes and macaroni)</code><br><code>set2</code>는 <code>(macaroni and cheese)</code></td><td style="text-align: left">참입니다. <code>setl</code>의 적어도 하나의 원자가 <code>set2</code>에 있기 때문입니다.</td></tr>
-<tr><td style="text-align: left"><code>intersect?</code> 함수를 정의해 보세요.</td><td style="text-align: left"><code>(define intersect?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) #f)</code><br><code>      (else</code><br><code>        (cond</code><br><code>          ((member? (car setl) set2) #t)</code><br><code>          (else (intersect? (cdr setl) set2)))))))</code></td></tr>
-<tr><td style="text-align: left">더 짧은 버전을 작성해 보세요.</td><td style="text-align: left"><code>(define intersect?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) #f)</code><br><code>      ((member? (car setl) set2) #t)</code><br><code>      (else (intersect? (cdr setl) set2)))))</code></td></tr>
-<tr><td style="text-align: left"><code>(or ...)</code>로 <code>intersect?</code>를 작성해 보세요.</td><td style="text-align: left"><code>(define intersect?</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) #f)</code><br><code>      (else (or (member? (car setl) set2)</code><br><code>                (intersect? (cdr setl) set2))))))</code></td></tr>
+<tr><td style="text-align: left">한 줄짜리로 작성해 보세요.</td><td style="text-align: left"><code>(define eqset?</code><br><code>  (lambda (set1 set2)</code><br><code>    (and (subset? set1 set2)</code><br><code>         (subset? set2 set1))))</code></td></tr>
+<tr><td style="text-align: left"><code>(intersect? set1 set2)</code>는 무엇인가?<br><code>set1</code>은 <code>(stewed tomatoes and macaroni)</code><br><code>set2</code>는 <code>(macaroni and cheese)</code></td><td style="text-align: left">참입니다. <code>set1</code>의 적어도 하나의 원자가 <code>set2</code>에 있기 때문입니다.</td></tr>
+<tr><td style="text-align: left"><code>intersect?</code> 함수를 정의해 보세요.</td><td style="text-align: left"><code>(define intersect?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) #f)</code><br><code>      (else</code><br><code>        (cond</code><br><code>          ((member? (car set1) set2) #t)</code><br><code>          (else (intersect? (cdr set1) set2)))))))</code></td></tr>
+<tr><td style="text-align: left">더 짧은 버전을 작성해 보세요.</td><td style="text-align: left"><code>(define intersect?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) #f)</code><br><code>      ((member? (car set1) set2) #t)</code><br><code>      (else (intersect? (cdr set1) set2)))))</code></td></tr>
+<tr><td style="text-align: left"><code>(or ...)</code>로 <code>intersect?</code>를 작성해 보세요.</td><td style="text-align: left"><code>(define intersect?</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) #f)</code><br><code>      (else (or (member? (car set1) set2)</code><br><code>                (intersect? (cdr set1) set2))))))</code></td></tr>
 <tr><td style="text-align: left"><code>subset?</code>와 <code>intersect?</code>를 비교해 보세요.</td><td style="text-align: left">—</td></tr>
 </tbody>
 </table>
@@ -2364,10 +2364,10 @@ draft: true</p>
 <tr><th style="text-align: left">질문</th><th style="text-align: left">답변</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>(intersect setl set2)</code>는 무엇인가?<br><code>setl</code>은 <code>(stewed tomatoes and macaroni)</code><br><code>set2</code>는 <code>(macaroni and cheese)</code></td><td style="text-align: left"><code>(and macaroni)</code>입니다.</td></tr>
-<tr><td style="text-align: left">이제 <code>intersect</code>의 짧은 버전을 작성할 수 있습니다.</td><td style="text-align: left"><code>(define intersect</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) (quote ()))</code><br><code>      ((member? (car setl) set2)</code><br><code>        (cons (car setl)</code><br><code>              (intersect (cdr setl) set2)))</code><br><code>      (else (intersect (cdr setl) set2)))))</code></td></tr>
-<tr><td style="text-align: left"><code>(union setl set2)</code>는 무엇인가?<br><code>setl</code>은 <code>(stewed tomatoes and macaroni casserole)</code><br><code>set2</code>는 <code>(macaroni and cheese)</code></td><td style="text-align: left"><code>(stewed tomatoes casserole macaroni and cheese)</code>입니다.</td></tr>
-<tr><td style="text-align: left"><code>union</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define union</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) set2)</code><br><code>      ((member? (car setl) set2)</code><br><code>        (union (cdr setl) set2))</code><br><code>      (else (cons (car setl)</code><br><code>                  (union (cdr setl) set2))))))</code></td></tr>
+<tr><td style="text-align: left"><code>(intersect set1 set2)</code>는 무엇인가?<br><code>set1</code>은 <code>(stewed tomatoes and macaroni)</code><br><code>set2</code>는 <code>(macaroni and cheese)</code></td><td style="text-align: left"><code>(and macaroni)</code>입니다.</td></tr>
+<tr><td style="text-align: left">이제 <code>intersect</code>의 짧은 버전을 작성할 수 있습니다.</td><td style="text-align: left"><code>(define intersect</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) (quote ()))</code><br><code>      ((member? (car set1) set2)</code><br><code>        (cons (car set1)</code><br><code>              (intersect (cdr set1) set2)))</code><br><code>      (else (intersect (cdr set1) set2)))))</code></td></tr>
+<tr><td style="text-align: left"><code>(union set1 set2)</code>는 무엇인가?<br><code>set1</code>은 <code>(stewed tomatoes and macaroni casserole)</code><br><code>set2</code>는 <code>(macaroni and cheese)</code></td><td style="text-align: left"><code>(stewed tomatoes casserole macaroni and cheese)</code>입니다.</td></tr>
+<tr><td style="text-align: left"><code>union</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define union</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) set2)</code><br><code>      ((member? (car set1) set2)</code><br><code>        (union (cdr set1) set2))</code><br><code>      (else (cons (car set1)</code><br><code>                  (union (cdr set1) set2))))))</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -2377,7 +2377,7 @@ draft: true</p>
 <tr><th style="text-align: left">질문</th><th style="text-align: left">답변</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">이 함수는 무엇인가?<br><code>(define xxx</code><br><code>  (lambda (setl set2)</code><br><code>    (cond</code><br><code>      ((null? setl) (quote ()))</code><br><code>      ((member? (car setl) set2)</code><br><code>        (xxx (cdr setl) set2))</code><br><code>      (else (cons (car setl)</code><br><code>                  (xxx (cdr setl) set2))))))</code></td><td style="text-align: left">우리말로 하면 이렇습니다. “<code>setl</code>에는 있지만 <code>set2</code>에는 없는 모든 원자를 반환하는 함수입니다.” 즉 <code>xxx</code>는 (집합의) 차집합 함수입니다.</td></tr>
+<tr><td style="text-align: left">이 함수는 무엇인가?<br><code>(define xxx</code><br><code>  (lambda (set1 set2)</code><br><code>    (cond</code><br><code>      ((null? set1) (quote ()))</code><br><code>      ((member? (car set1) set2)</code><br><code>        (xxx (cdr set1) set2))</code><br><code>      (else (cons (car set1)</code><br><code>                  (xxx (cdr set1) set2))))))</code></td><td style="text-align: left">우리말로 하면 이렇습니다. “<code>set1</code>에는 있지만 <code>set2</code>에는 없는 모든 원자를 반환하는 함수입니다.” 즉 <code>xxx</code>는 (집합의) 차집합 함수입니다.</td></tr>
 <tr><td style="text-align: left"><code>(intersectall l-set)</code>은 무엇인가?<br><code>l-set</code>은 <code>((a b c) (c a d e) (e f g h a b))</code></td><td style="text-align: left"><code>(a)</code>입니다.</td></tr>
 <tr><td style="text-align: left"><code>(intersectall l-set)</code>은 무엇인가?<br><code>l-set</code>은 <code>((6 pears and) (3 peaches and 6 peppers) (8 pears and 6 plums) (and 6 prunes with some apples))</code></td><td style="text-align: left"><code>(6 and)</code>입니다.</td></tr>
 <tr><td style="text-align: left">이제 어떤 보조 함수가 필요하든 사용해서, 집합들의 리스트가 비어 있지 않다고 가정하고 <code>intersectall</code>을 작성해 보세요.</td><td style="text-align: left"><code>(define intersectall</code><br><code>  (lambda (l-set)</code><br><code>    (cond</code><br><code>      ((null? (cdr l-set)) (car l-set))</code><br><code>      (else (intersect (car l-set)</code><br><code>                       (intersectall (cdr l-set)))))))</code></td></tr>
@@ -4611,7 +4611,7 @@ draft: true</p>
 <tr><th style="text-align: left">질문</th><th style="text-align: left">답변</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>(value e)</code>는 무엇인가요?<br><code>e</code>는 <code>(addl 6)</code></td><td style="text-align: left"><code>7</code>입니다.</td></tr>
+<tr><td style="text-align: left"><code>(value e)</code>는 무엇인가요?<br><code>e</code>는 <code>(add1 6)</code></td><td style="text-align: left"><code>7</code>입니다.</td></tr>
 <tr><td style="text-align: left"><code>(value e)</code>는 무엇인가요?<br><code>e</code>는 <code>6</code></td><td style="text-align: left"><code>6</code>입니다. 숫자는 상수이기 때문입니다.</td></tr>
 <tr><td style="text-align: left"><code>(value e)</code>는 무엇인가요?<br><code>e</code>는 <code>(quote nothing)</code></td><td style="text-align: left"><code>nothing</code>입니다.</td></tr>
 <tr><td style="text-align: left"><code>(value e)</code>는 무엇인가요?<br><code>e</code>는 <code>nothing</code></td><td style="text-align: left"><code>nothing</code>에는 값이 없습니다.</td></tr>
@@ -4674,8 +4674,8 @@ draft: true</p>
       ((eq? e (quote eq?)) *const)
       ((eq? e (quote atom?)) *const)
       ((eq? e (quote zero?)) *const)
-      ((eq? e (quote addl)) *const)
-      ((eq? e (quote subl)) *const)
+      ((eq? e (quote add1)) *const)
+      ((eq? e (quote sub1)) *const)
       ((eq? e (quote number?)) *const)
       (else *identifier))))
 </code></pre>
@@ -4925,10 +4925,10 @@ draft: true</p>
        (:atom? (first vals)))
       ((eq? name (quote zero?))
        (zero? (first vals)))
-      ((eq? name (quote addl))
-       (addl (first vals)))
-      ((eq? name (quote subl))
-       (subl (first vals)))
+      ((eq? name (quote add1))
+       (add1 (first vals)))
+      ((eq? name (quote sub1))
+       (sub1 (first vals)))
       ((eq? name (quote number?))
        (number? (first vals))))))
 </code></pre>
@@ -4989,9 +4989,9 @@ draft: true</p>
 <tr><td style="text-align: left">이제 다음을 할 준비가 되었습니다.<br><code>(apply fun vals)</code><br><code>fun</code>은 <code>(primitive cons)</code>이고<br><code>vals</code>는 <code>(6 (a b c))</code><br>어느 경로를 가야 하나요?</td><td style="text-align: left"><code>apply-primitive</code> 경로입니다.</td></tr>
 <tr><td style="text-align: left"><code>(apply-primitive name vals)</code>에서 어느 <code>cond</code> 줄이 선택되나요?<br><code>name</code>은 <code>cons</code>이고<br><code>vals</code>는 <code>(6 (a b c))</code></td><td style="text-align: left">세 번째 줄입니다.<br><code>((eq? name (quote cons)) (cons (first vals) (second vals)))</code></td></tr>
 <tr><td style="text-align: left">이제 다 끝났나요?</td><td style="text-align: left">네, 우리는 지쳤습니다.</td></tr>
-<tr><td style="text-align: left">하지만 <code>(define ...)</code>은 어떻게 하나요?</td><td style="text-align: left">재귀는 Y 콤비네이터로 얻을 수 있으므로 필요하지 않습니다.</td></tr>
+<tr><td style="text-align: left">하지만 <code>(define ...)</code>은 어떻게 하나요?</td><td style="text-align: left">재귀는 Y 결합자로 얻을 수 있으므로 필요하지 않습니다.</td></tr>
 <tr><td style="text-align: left"><code>(define ...)</code>이 정말로 필요 없나요?</td><td style="text-align: left">네, 하지만 《The Seasoned Schemer》를 보세요.</td></tr>
-<tr><td style="text-align: left">그렇다면 Y 콤비네이터로 변환을 하면 인터프리터 위에서 인터프리터를 돌릴 수 있나요?</td><td style="text-align: left">네, 하지만 그럴 필요는 없습니다.</td></tr>
+<tr><td style="text-align: left">그렇다면 Y 결합자로 변환을 하면 인터프리터 위에서 인터프리터를 돌릴 수 있나요?</td><td style="text-align: left">네, 하지만 그럴 필요는 없습니다.</td></tr>
 <tr><td style="text-align: left"><code>value</code>를 특별하게 만드는 것은 무엇인가요?</td><td style="text-align: left">표현식의 표현을 본다는 점입니다.</td></tr>
 <tr><td style="text-align: left"><code>will-stop?</code>은 표현식의 표현을 보아야 하나요?</td><td style="text-align: left">그러면 많은 도움이 될 것입니다.</td></tr>
 <tr><td style="text-align: left">도움이 되나요?</td><td style="text-align: left">아니요, 그럴 필요 없습니다. 같은 게임을 다시 할 수 있기 때문입니다. <code>last-try?</code> 같은 함수를 정의해서, 새로 개선한 <code>will-stop?</code>도 정의할 수 없음을 보일 수 있습니다.</td></tr>

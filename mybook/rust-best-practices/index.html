@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-614b06a3.js";
+            window.path_to_searchindex_js = "searchindex-29c79801.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-18414b1b.js"></script>
@@ -684,7 +684,7 @@ mod tests {
     fn authorize_payload_xyz() { ... }
 }
 <span class="boring">}</span></code></pre>
-<p>구조와 네이밍으로 주석을 대체하고,  살아 있는 문서로서의 테스트로 문서화를 보강하라.</p>
+<p>구조와 네이밍으로 주석을 대체하고, 살아 있는 문서로서의 테스트로 문서화를 보강하라.</p>
 <p>📝 TODO는 주석이 아니다 - 제대로 추적하라</p>
 <p>코드에 <code>// TODO: Lorem Ipsum</code> 같은 주석을 남겨 두지 마라. 대신:</p>
 <ul>
@@ -811,10 +811,10 @@ fn is_retryable(status: StatusCode) -&gt; bool {
 <h3 id="-잘못된-추상화-풀어내기"><a class="header" href="#-잘못된-추상화-풀어내기">🔧 잘못된 추상화 풀어내기</a></h3>
 <p><code>write_entry</code> 같은 추상화를 물려받았다면, <a href="https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction">Sandi Metz의 조언</a>대로 땜질하지 말고 풀어내라:</p>
 <ol>
-<li>다시 인라인화하라 헬퍼 본문을 모든 호출 위치에 집어넣고, 각 호출 위치의 구체적인 인자를 대입하라.</li>
-<li>줄여라 인자가 이제 리터럴이 되었으니, 죽은 분기와 불필요한 일반성이 떨어져 나간다.</li>
-<li>재평가하라 이제 호출 위치가 모두 명시적이니, 호출자들이 <em>실제로</em> 공유하는 게 무엇인지 다시 보라.</li>
-<li>재구성하라 남은 것에서 하나 또는 여러 개의 추상화를 다시 만들라. 공유가 우연이었음이 드러나면 만들지 않아도 된다.</li>
+<li><strong>다시 인라인화하라.</strong> 헬퍼 본문을 모든 호출 위치에 집어넣고, 각 호출 위치의 구체적인 인자를 대입하라.</li>
+<li><strong>줄여라.</strong> 인자가 이제 리터럴이 되었으니, 죽은 분기와 불필요한 일반성이 떨어져 나간다.</li>
+<li><strong>재평가하라.</strong> 이제 호출 위치가 모두 명시적이니, 호출자들이 <em>실제로</em> 공유하는 게 무엇인지 다시 보라.</li>
+<li><strong>재구성하라.</strong> 남은 것에서 하나 또는 여러 개의 추상화를 다시 만들라. 공유가 우연이었음이 드러나면 만들지 않아도 된다.</li>
 </ol>
 <h3 id="-함수를-분리해야-할-때"><a class="header" href="#-함수를-분리해야-할-때">✅ 함수를 분리해야 할 때:</a></h3>
 <ul>
@@ -828,7 +828,7 @@ fn is_retryable(status: StatusCode) -&gt; bool {
 <li>1~2줄짜리가 3군데 미만에서 쓰일 때 — 헬퍼는 순수한 간접 계층일 뿐이다.</li>
 <li>호출 위치들이 <em>거의</em> 비슷해서 합치려면 플래그 인자나 추가 분기가 필요할 때.</li>
 <li>유일한 동기가 줄 수일 때. 단일 호출자 헬퍼는 코드를 옮기는 것만으로는 의미가 없다. <em>이름</em>이 의도를 밝혀 줄 때 (<a href="#-breaking-up-long-functions-over-commenting-them">§1.6</a>, <a href="#sec-ch08">§8.5</a>) 비로소 값어치가 있다.</li>
-<li>미래의 추상화를 짐작으로 만들 때. 세 번째 사용 사례가 실제 형태를 드러낼 때까지 기다려라.</li>
+<li>미래의 추상화를 미리 짐작해서 만들 때. 세 번째 사용 사례가 실제 형태를 드러낼 때까지 기다려라.</li>
 </ul>
 <h3 id="-테스트-코드-dry보다-가독성"><a class="header" href="#-테스트-코드-dry보다-가독성">🧫 테스트 코드: DRY보다 가독성</a></h3>
 <p>테스트에서는 중복을 더 너그럽게 봐줘라. Google Testing Blog가 말한 <a href="https://testing.googleblog.com/2019/12/testing-on-toilet-tests-too-dry-make.html">DAMP — “Descriptive And Meaningful Phrases”</a> (<a href="https://abseil.io/resources/swe-book/html/ch12.html"><em>Software Engineering at Google</em>, ch. 12</a>)가 바로 이거다. 각 테스트는 스스로 완결된 이야기로 읽혀야 한다. 준비-실행-단언을 독자가 헬퍼를 뒤져 가며 재구성하지 않게 하라.</p>
@@ -1681,7 +1681,7 @@ fn test_split_words() {
 </ol>
 <p><code>cargo insta</code>에 대해 더 알아보려면 매우 완성도 높고 잘 정리된 <a href="https://insta.rs/docs/quickstart/">문서</a>를 참고하세요.</p>
 <h3 id="스냅샷-테스팅이란"><a class="header" href="#스냅샷-테스팅이란">스냅샷 테스팅이란?</a></h3>
-<p>스냅샷 테스팅은 출력(텍스트, Json, HTML, YAML 등)을 저장된 “정답” 버전과 비교합니다. 이후 실행에서 출력이 달라지면 사람이 승인하기 전까지 테스트가 실패합니다. 다음과 같은 경우에 적합합니다.</p>
+<p>스냅샷 테스팅은 출력(텍스트, JSON, HTML, YAML 등)을 저장된 “정답” 버전과 비교합니다. 이후 실행에서 출력이 달라지면 사람이 승인하기 전까지 테스트가 실패합니다. 다음과 같은 경우에 적합합니다.</p>
 <ul>
 <li>코드 생성.</li>
 <li>복잡한 데이터 직렬화.</li>
@@ -1693,7 +1693,7 @@ fn test_split_words() {
 <li>매우 안정적이고 숫자만 있거나 작고 구조화된 데이터 관련 로직(<code>assert_eq!</code> 권장).</li>
 <li>핵심 경로 로직(정밀한 단위 테스트 권장).</li>
 <li>마스킹 처리하지 않은, 무작위 생성 출력 등 불안정한 테스트.</li>
-<li>외부 리소스의 스냅샷. 목과 스텁을 사용하세요.</li>
+<li>외부 리소스의 스냅샷. 목(mock)과 스텁(stub)을 사용하세요.</li>
 </ul>
 <h2 id="-스냅샷-모범-사례"><a class="header" href="#-스냅샷-모범-사례">✅ 스냅샷 모범 사례</a></h2>
 <ul>
@@ -2610,7 +2610,7 @@ let _ = &amp;*CONFIG;
 <li>Rust는 실수를 막아주지 않지만, 실수를 일찍 발견하기 쉽게 만들어준다.</li>
 <li>컴파일러는 적이 아니라 강력한 도구이다. 가장 친한 친구라고 생각하라.</li>
 <li>계속 학습하라. 새로운 Rust 버전마다 주목할 만한 흥미로운 기능이 있고, 에디션이 바뀔 때마다 큰 개선이 이루어진다.</li>
-<li>새 버전 소식은 <a href="https://blog.rust-lang.org/">Rust 블로그</a>에서 확인하라</li>
+<li>새 버전 소식은 <a href="https://blog.rust-lang.org/">Rust 블로그</a>에서 확인하라.</li>
 <li><a href="https://rust-lang.github.io/api-guidelines/about.html">Rust 공식 API 가이드라인</a></li>
 <li><a href="https://rust-analyzer.github.io/book/contributing/style.html">Rust Analyzer 스타일 가이드</a></li>
 </ul>

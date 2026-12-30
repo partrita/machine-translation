@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cab2e82c.js";
+            window.path_to_searchindex_js = "searchindex-7907b8f9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d289a011.js"></script>
@@ -1620,7 +1620,8 @@ EMA 가이던스에서는 종종 바이오시밀러 평가 시 ’Comparability�
 </table>
 </div>
 <hr>
-<p>4.4 분석적 유사성의 개발 단계바이오시밀러 개발의 전주기는 초기 분자 분석에서 출발하여 규제 승인 및 시판 후 관리까지 총 5단계의 로드맵으로 진행된다.</p>
+<h2 id="44-분석적-유사성의-개발-단계"><a class="header" href="#44-분석적-유사성의-개발-단계">4.4 분석적 유사성의 개발 단계</a></h2>
+<p>바이오시밀러 개발의 전주기는 초기 분자 분석에서 출발하여 규제 승인 및 시판 후 관리까지 총 5단계의 로드맵으로 진행된다.</p>
 <pre><code>[ 1단계: 분석적·기능적 유사성 ] ──▶ [ 2단계: 비임상 안전성 평가 ] ──▶ [ 3단계: 임상약리학(PK/PD/ADA) ]
                                                                              │
 [ 5단계: 시판 후 감시(REMS) ] ◀── [ 4단계: 비교 임상시험 (필요 시) ] ◀──────┘
@@ -1885,647 +1886,603 @@ $$\text{Margin} = \pm \min\left( \Delta_1, \Delta_2 \right)$$
 <li>두 제품 간의 QC 회수율 평균 백분율 차이가 $\pm20%$를 초과하지 않아야 한다.</li>
 </ul>
 <hr>
-<h3 id="4133-항약물항체ada의-3단계-티어드tiered-평가-체계-"><a class="header" href="#4133-항약물항체ada의-3단계-티어드tiered-평가-체계-">4.13.3 항약물항체(ADA)의 3단계 티어드(Tiered) 평가 체계 ```</a></h3>
-<p>[ 1단계: 선별 분석 (Screening Assay) ]
-• 낮은 위음성률 보장을 위해 5% 위양성률(Cut-point) 설정
-▼ (양성 판정 검체)
+<h3 id="4133-항약물항체ada의-3단계-티어드tiered-평가-체계"><a class="header" href="#4133-항약물항체ada의-3단계-티어드tiered-평가-체계">4.13.3 항약물항체(ADA)의 3단계 티어드(Tiered) 평가 체계</a></h3>
+<pre><code>[ 1단계: 선별 분석 (Screening Assay) ]
+  • 낮은 위음성률 보장을 위해 5% 위양성률(Cut-point) 설정
+  ▼ (양성 판정 검체)
 [ 2단계: 확정 분석 (Confirmatory Assay) ]
-• 과잉의 약물을 첨가하여 경쟁적 결합 억제 확인 (1% 위양성률)
-▼ (진양성 검체)
+  • 과잉의 약물을 첨가하여 경쟁적 결합 억제 확인 (1% 위양성률)
+  ▼ (진양성 검체)
 [ 3단계: 특성분석 및 중화항체 평가 (Characterization &amp; NAb) ]
-• 항체 역가(Titer), 동종형(Isotype), 중화 활성(NAb Assays) 측정</p>
-<pre><code>
-### 4.13.4 면역원성 분석 플랫폼 기술 비교
-
-| 분석 플랫폼 | 장점 | 한계점 및 단점 |
-| :--- | :--- | :--- |
-| **Bridging ELISA** | 표준적 기법, 고감도, 저비용, 고처리량 | 낮은 친화도 ADA 해리 위험, 세척 과정에 따른 손실 |
-| **SPR (Biacore)** | 무표지(Label-free), 실시간 결합/해리 속도 측정, 저친화도 ADA 검출 | 약물 내성(Drug Tolerance) 취약, 장비 비용 높음 |
-| **BLI (Octet Dip &amp; Read)** | 세척 없는 고속 분석, 유체역학적 막힘 없음 | 저농도 검체 감도 제한 |
-| **ECL (MSD)** | 극도로 높은 감도, 넓은 동적 범위, 우수한 약물 내성 | 전용 소모품 및 고가의 판독기 필요 |
-| **NIDS® 신속 스트립** | 전처리/세척 불필요, 현장(Near-patient) 신속 모니터링 가능 | 정밀 정량 한계 |
-
-::: {.callout-note}
-## 순환 면역 복합체 해리를 위한 산 해리법 (Acid Dissociation)
-환자 혈액 내에 과잉의 약물이 존재할 경우 ADA가 약물과 결합하여 위음성이 발생할 수 있다. 이를 극복하기 위해 검체를 산(Acid)으로 처리하여 면역 복합체를 해리시킨 후, 중화 즉시 LBA를 수행하는 **산 해리 전처리 기법**이 필수적으로 적용된다.
-:::
-
----
-
-## 4.14 상호교체가능성 (Interchangeability)
-
-상호교체가능성(Interchangeability)은 단순 바이오시밀러티보다 한 단계 더 높은 규제적 지위이다. 
-
+  • 항체 역가(Titer), 동종형(Isotype), 중화 활성(NAb Assays) 측정
 </code></pre>
-<p>[ 바이오시밀러티 (Biosimilarity) ]
-• 고도로 유사함 + 임상적 무차이 입증
-• 의사의 명시적 처방 필요</p>
-<pre><code>     ▲ (추가적인 스위칭/교차 임상 데이터 충족)
-     │
+<h3 id="4134-면역원성-분석-플랫폼-기술-비교"><a class="header" href="#4134-면역원성-분석-플랫폼-기술-비교">4.13.4 면역원성 분석 플랫폼 기술 비교</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">분석 플랫폼</th><th style="text-align: left">장점</th><th style="text-align: left">한계점 및 단점</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Bridging ELISA</strong></td><td style="text-align: left">표준적 기법, 고감도, 저비용, 고처리량</td><td style="text-align: left">낮은 친화도 ADA 해리 위험, 세척 과정에 따른 손실</td></tr>
+<tr><td style="text-align: left"><strong>SPR (Biacore)</strong></td><td style="text-align: left">무표지(Label-free), 실시간 결합/해리 속도 측정, 저친화도 ADA 검출</td><td style="text-align: left">약물 내성(Drug Tolerance) 취약, 장비 비용 높음</td></tr>
+<tr><td style="text-align: left"><strong>BLI (Octet Dip &amp; Read)</strong></td><td style="text-align: left">세척 없는 고속 분석, 유체역학적 막힘 없음</td><td style="text-align: left">저농도 검체 감도 제한</td></tr>
+<tr><td style="text-align: left"><strong>ECL (MSD)</strong></td><td style="text-align: left">극도로 높은 감도, 넓은 동적 범위, 우수한 약물 내성</td><td style="text-align: left">전용 소모품 및 고가의 판독기 필요</td></tr>
+<tr><td style="text-align: left"><strong>NIDS® 신속 스트립</strong></td><td style="text-align: left">전처리/세척 불필요, 현장(Near-patient) 신속 모니터링 가능</td><td style="text-align: left">정밀 정량 한계</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>[참고]</strong></p>
+<blockquote>
+<h2 id="순환-면역-복합체-해리를-위한-산-해리법-acid-dissociation"><a class="header" href="#순환-면역-복합체-해리를-위한-산-해리법-acid-dissociation">순환 면역 복합체 해리를 위한 산 해리법 (Acid Dissociation)</a></h2>
+<p>환자 혈액 내에 과잉의 약물이 존재할 경우 ADA가 약물과 결합하여 위음성이 발생할 수 있다. 이를 극복하기 위해 검체를 산(Acid)으로 처리하여 면역 복합체를 해리시킨 후, 중화 즉시 LBA를 수행하는 <strong>산 해리 전처리 기법</strong>이 필수적으로 적용된다.</p>
+</blockquote>
+<hr>
+<h2 id="414-상호교체가능성-interchangeability"><a class="header" href="#414-상호교체가능성-interchangeability">4.14 상호교체가능성 (Interchangeability)</a></h2>
+<p>상호교체가능성(Interchangeability)은 단순 바이오시밀러티보다 한 단계 더 높은 규제적 지위이다.</p>
+<pre><code>[ 바이오시밀러티 (Biosimilarity) ]
+  • 고도로 유사함 + 임상적 무차이 입증
+  • 의사의 명시적 처방 필요
+
+         ▲ (추가적인 스위칭/교차 임상 데이터 충족)
+         │
+[ 상호교체가능성 (Interchangeability) ]
+  • 모든 환자에서 동일한 임상 결과 기대
+  • 교차/전환 시 안전성 및 유효성 저하 위험 없음
+  • 약국 단계에서 의사 개입 없는 자동 대체조제 가능
+  • 미국 법령(42 U.S.C. 262(k)(6))에 따른 최초 품목 1년 독점권 부여
 </code></pre>
-<p>[ 상호교체가능성 (Interchangeability) ]
-• 모든 환자에서 동일한 임상 결과 기대
-• 교차/전환 시 안전성 및 유효성 저하 위험 없음
-• 약국 단계에서 의사 개입 없는 자동 대체조제 가능
-• 미국 법령(42 U.S.C. 262(k)(6))에 따른 최초 품목 1년 독점권 부여</p>
-<pre><code>
-### 4.14.1 전환(Switching) 및 교차(Alternating) 연구 설계
+<h3 id="4141-전환switching-및-교차alternating-연구-설계"><a class="header" href="#4141-전환switching-및-교차alternating-연구-설계">4.14.1 전환(Switching) 및 교차(Alternating) 연구 설계</a></h3>
+<p>상호교체가능성을 입증하기 위해서는 기준 제품(R)과 바이오시밀러(T) 간의 다회 전환 및 교차 연구가 설계되어야 한다:</p>
+<pre><code>[ 2순서 3기간 교차 설계 (TRT / RTR) ]
+  • 군 1: [ T (바이오시밀러) ] ──▶ [ R (기준 제품) ] ──▶ [ T (바이오시밀러) ]
+  • 군 2: [ R (기준 제품) ] ──▶ [ T (바이오시밀러) ] ──▶ [ R (기준 제품) ]
 
-상호교체가능성을 입증하기 위해서는 기준 제품(R)과 바이오시밀러(T) 간의 다회 전환 및 교차 연구가 설계되어야 한다:
-
+[ 4군 2기간 스위칭 설계 (TT, RR, TR, RT) ]
 </code></pre>
-<p>[ 2순서 3기간 교차 설계 (TRT / RTR) ]
-• 군 1: [ T (바이오시밀러) ] ──▶ [ R (기준 제품) ] ──▶ [ T (바이오시밀러) ]
-• 군 2: [ R (기준 제품) ] ──▶ [ T (바이오시밀러) ] ──▶ [ R (기준 제품) ]</p>
-<p>[ 4군 2기간 스위칭 설계 (TT, RR, TR, RT) ]</p>
-<pre><code>
-반복적인 전환 투여군과 단일 대조약 연속 투여군 간에 PK 프로파일, 면역원성 발생률, 임상적 이상반응 및 유효성 저하가 없음을 증명해야 한다.
-
----
-
-## 4.15 결론
-
-바이오시밀러 개발의 핵심은 오리지널 개발사가 과거에 밟았던 대규모 경험적 임상 경로를 답습하는 것이 아니다. **동일성(Identity) $\to$ 효능/역가(Potency) $\to$ 순도(Purity) $\to$ 안전성(Safety)**으로 이어지는 **'바이오시밀러티 사면체'**의 과학적 프레임워크를 기반으로, 첨단 직교 분석을 통해 기준 제품과의 분자적 지문 일치성을 증명하는 데 있다.
-
-$$\text{고도의 분석적·기능적 유사성} + \text{정밀 임상약리학(PK/PD)} \Longrightarrow \text{임상적 불확실성의 완전한 해소}$$
-
-향후 바이오의약품 시장에서 최종 승자가 될 기업은 단순한 자본력으로 대규모 임상을 밀어붙이는 기업이 아니라, 심층적인 단백질 분석 과학과 FDA의 규제 철학을 정확히 꿰뚫고 **'증거의 총체성(Totality of the Evidence)'**을 가장 우아하고 과학적으로 완성해내는 기업이 될 것이다.
-
-## 제5장 생물의약품 분석 도구
-
-&gt; — **스티브 잡스(Steve Jobs)**
-
----
-
-## 5.1 배경
-
-1984년 제네릭 의약품 허가를 위한 해치-왁스먼 법(Hatch-Waxman Act)이 제정되었을 당시, 생물의약품(Biological products)은 그 적용 대상에서 완전히 배제되었습니다. 당시의 과학 기술 수준으로는 생물의약품 간의 '동등성(Equivalence)'이나 '유사성(Similarity)'을 규명하고 확립하는 방법론 자체를 상상하기 어려웠기 때문입니다. 대부분의 생물의약품은 분자 구조와 성분 조성이 명확히 규명되지 않았으며, 유전자 재조합 기술을 통한 대규모 제조공정 및 초정밀 분석 과학의 시대가 본격적으로 열리기 전이었습니다. 그 결과, 생물의약품은 간소화된 제네릭 승인 경로를 이용할 수 없었습니다.
-
-오늘날의 최첨단 분석 기기들은 불과 20년 전의 기술에 비해 수백만 배 이상 높은 감도(Sensitivity)와 분해능(Resolution)을 자랑합니다. 신약 생물의약품(Stand-alone biologics, 공중보건법 제351(a)조 신약 승인 신청[BLA])의 특성분석에 사용되는 분석 도구와, 바이오시밀러의 분석적·기능적 동등성을 입증하기 위한 도구(제351(k)조 바이오시밀러 신청)는 규제적 목적과 요구 수준이 다릅니다. 바이오시밀러의 동일성(Identity), 순도(Purity), 안전성(Safety), 유효성/역가(Potency)를 완벽히 입증하기 위해서는 반드시 **상호보완적 직교 분석 접근법(Orthogonal approaches)**을 적용해야 합니다. 단백질 의약품의 임상적 작용 기전(Mechanism of Action, MoA)을 담당하는 구조적 결정 요인이 단일하지 않고 매우 복잡할 수 있기 때문입니다. 따라서 미국 FDA 및 글로벌 규제기관의 바이오시밀러 평가 입장을 정확히 이해하기 위해서는 활용 가능한 분석 도구들의 원리와 적절한 배치 전략을 체계적으로 검토해야 합니다.
-
-최근 분석 도구의 비약적인 발전으로 기존 생물학적 제제의 미세한 구조적 차이까지 분별해 낼 수 있는 혁신적인 분석 기법들이 지속적으로 도입되고 있습니다. 본 장은 단순한 기기분석학 개론을 넘어, 바이오시밀러의 **동등성 입증(Demonstration of Biosimilarity)**을 위한 핵심 분석 방법론과 전략적 활용 방안을 집중적으로 다룹니다.
-
----
-
-5.1.1 분석 도구 개요
-
-바이오시밀러의 안전성·순도·유효성 프로파일을 다각도로 평가할 수 있는 수많은 분석 방법론이 존재합니다:
-
-* **고차 구조(HOS) 분석**: 원이색성 분광법(Circular Dichroism, CD), 핵자기공명 분광법(NMR), 푸리에 변환 적외선 분광법(FTIR), 시차주사열량측정법(DSC)
-* **면역화학적 및 결합 활성 분석**: 효소결합면역흡착측정법(ELISA), 표면 플라즈몬 공명(SPR), 면역침강법(Immunoprecipitation)
-* **생물학적 활성(Bioassay)**: *in vitro* 세포 기반 역가 시험(Cell-based potency assay), *in vivo* 동물 모델 시험
-* **크로마토그래피 분리 기법**: 역상 크로마토그래피(RP-HPLC), 이온교환 크로마토그래피(IEX-HPLC), 크기배제 크로마토그래피(SEC-HPLC), 펩타이드 매핑(Peptide Mapping)
-* **전기영동 기법**: SDS-PAGE, 등전점 전기영동(IEF), 모세관 전기영동(CE; CZE, cIEF, CE-SDS)
-* **광산란 및 입자 분석**: 정적/동적 광산란(SLS/DLS), 나노입자 추적 분석(NTA), 광차단법(Light Obscuration)
-* **질량분석 및 구조 분석**: ESI-MS, MALDI-TOF MS, LC-MS/MS, X선 결정학(X-ray crystallography)
-
----
-
-### 5.1.2 직교 접근법 (Orthogonal Approach)
-
-서로 다른 물리화학적 원리를 갖는 시험 방법들이 동일한 품질 속성에 대해 상호보완적인 데이터를 제공할 수 있으므로, 규제기관(FDA, EMA 등)은 주요 구조 및 기능 속성의 검증을 위해 반드시 **직교 분석법(Orthogonal method)**의 병용을 요구합니다.
-
-대표적인 사례가 **단백질 함량(Protein Content)** 분석입니다. FDA의 최초 바이오시밀러(필그라스팀, Filgrastim) 승인 전 개최된 자문위원회 회의에서는 신청 제품의 단백질 함량 변동성에 대한 지적이 있었으며, 이를 제조공정 관리로 엄격히 통제할 것이 권고되었습니다. 단백질 정량 시 단일 방법에 의존하기보다, 역상 고성능 액체 크로마토그래피(RP-HPLC)와 280 nm 자외선 흡광도(UV $A_{280}$) 측정법을 직교적으로 병용함으로써 함량 측정의 정확성과 수용 범위를 확고히 입증하는 것이 표준적 접근법입니다.
-
-::: {.callout-note}
-## ICH Q6B 가이드라인의 요구사항
-다양한 직교 분석 접근법의 과학적 근거는 **ICH Q6B(생명공학응용의약품 및 생물학적제제의 규격 설정: 시험 절차 및 판정 기준)**에 명시되어 있습니다. 제조사는 의도된 제품의 이질성(Heterogeneity) 패턴을 명확히 정의하고, 비임상 및 임상 연구에 사용된 대표 배치(Lot)들과의 물리화학적·기능적 일관성을 입증해야 합니다.
-:::
-
-단클론항체(mAb)와 같은 고분자 복합 단백질은 분자 구조가 매우 복잡하지만, 최신 직교 분석 전략을 총동원함으로써 규제기관이 가장 경계하는 **잔여 불확실성(Residual Uncertainty)**을 완전히 해소할 수 있습니다.
-
----
-
-## 5.2 핵심 분석 방법론
-
-### 5.2.1 질량분석법 (Mass Spectrometry, MS)
-
-질량분석법(MS)은 단백질의 정확한 분자량(몰 질량), 1차 아미노산 서열, 번역 후 변형(PTM), 불순물 및 검체 순도를 정밀하게 측정하는 생물의약품 분석의 핵심 중추입니다. 질량-전하 비($m/z$)를 기반으로 이온을 분리·검출하는 원리 덕분에 다음과 같은 독보적인 분석적 장점을 제공합니다:
-
-* **초고감도 분석**: 배경 간섭(Background interference)을 최소화하여 극미량 검체 검출
-* **높은 특이성**: 특이적인 단편화 패턴(Fragmentation pattern)을 통해 미지의 불순물 및 분해 산물 규명
-* **구조 확인**: 대상 화합물의 분자량, 원소 조성 및 동위원소 분포 패턴(Isotope abundance) 확인
-* **시간 분해 데이터 제공**: 크로마토그래피(LC)와 실시간 연계(LC-MS)를 통한 다차원 동시 분석
-
-반면, 질량분석법은 광학 이성질체(Enantiomers)나 기하 이성질체, 방향족 고리의 위치 이성질체(ortho-, meta-, para-)를 단독으로 구별하기 어려운 한계가 있으므로 크로마토그래피 등 직교 분리 기술과의 결합이 필수적입니다.
-
-#### 단클론항체(mAb)의 주요 구조적 이질성 및 PTM 분석
-
-단클론항체는 복잡한 거대 분자이지만, 최첨단 질량분석 및 직교 분석법을 통해 미세 구조까지 완벽히 특성분석이 가능합니다.
-
-| 분류 영역 | 주요 품질 속성 및 변이체 (Heterogeneity &amp; PTMs) | 분석 기법 및 임상적 영향 |
-| :--- | :--- | :--- |
-| **N-말단 이질성** | • N-말단 서열 변이&lt;br&gt;• 피로글루타메이트(Pyroglutamate) 형성 | LC-MS/MS, cIEF (전하 변이체 영향 확인) |
-| **아미노산 변형** | • 탈아미드화(Deamidation, Asn/Gln)&lt;br&gt;• 산화(Oxidation, Met/Trp)&lt;br&gt;• 당화(Glycation, 비효소적 결합)&lt;br&gt;• 이성화(Isomerization, Asp $\rightarrow$ isoAsp) | 펩타이드 매핑(LC-MS/MS), CEX-HPLC, RP-HPLC |
-| **절편화 및 결합 절단** | • 힌지 영역 절단(Hinge region cleavage)&lt;br&gt;• Asp-Pro 결합 절단 | CE-SDS, SEC-HPLC, RP-HPLC-MS |
-| **올리고당류 (N-글리칸)** | • 코어 푸코실화(Core fucosylation)&lt;br&gt;• 말단 시알릴화(Sialylation, Neu5Ac/Neu5Gc)&lt;br&gt;• 갈락토실화(Galactosylation, G0F, G1F, G2F)&lt;br&gt;• 고만노스형(High-mannose, Man5~Man9) | HPAEC-PAD, 2-AB/2-AA 표지 NP/HILIC-HPLC, LC-ESI-MS |
-| **이황화 결합** | • 올바른 이황화 브릿지 연결&lt;br&gt;• 유리 티올(Free thiol) 잔기&lt;br&gt;• 이황화 결합 재배열(Shuffling)&lt;br&gt;• 티오에테르(Thioether) 결합 | 비환원/환원 펩타이드 매핑 (LC-MS/MS), Ellman 분석 |
-| **C-말단 이질성** | • C-말단 라이신 절단(Lysine clipping)&lt;br&gt;• 프롤린 아미드화(Proline amidation) | CEX-HPLC, intact LC-MS, MALDI-ISD |
-| **Fc 이펙터 기능** | • Fc 수용체($\text{Fc}\gamma\text{RIIIa}$, $\text{FcRn}$) 결합&lt;br&gt;• 보체 단백질($\text{C1q}$) 결합 $\rightarrow$ ADCC 및 CDC 활성 | SPR/Biacore, 세포 기반 Bioassay (NK 세포 살상능, CDC) |
-
-#### 질량분석기의 기본 구성 및 작동 원리
-
-질량분석기는 크게 **이온원(Ion Source)**, **질량분석관(Mass Analyzer)**, **검출기(Detector)**의 세 가지 핵심 구성요소로 이루어집니다:
-
-1. **이온원(Ion Source)**: 시료 분자를 기체 상태의 하전된 이온으로 변환합니다. 생물의약품 분석에는 비공유 결합이나 펩타이드 골격을 깨뜨리지 않고 온전하게 이온화시키는 **연질 이온화(Soft Ionization)** 기술인 **전기분무 이온화(Electrospray Ionization, ESI)**와 **말디(Matrix-Assisted Laser Desorption/Ionization, MALDI)**가 주로 활용됩니다.
-2. **질량분석관(Mass Analyzer)**: 전기장 또는 자기장을 인가하여 생성된 이온들을 질량-전하 비($m/z$)에 따라 정밀하게 분리합니다. 
-   * **질량 분해능(Mass Resolution)**: 근접한 두 $m/z$ 피크를 분리해 내는 능력
-   * **질량 정확도(Mass Accuracy)**: 측정된 $m/z$와 이론적 참값 간의 오차(보통 ppm 또는 mDa 단위)
-   * **주요 분석관 유형**: 비행시간형(TOF), 사중극자(Quadrupole), 궤도포획형(Orbitrap), 푸리에 변환 이온 사이클로트론 공명(FT-ICR)
-3. **검출기(Detector)**: 분리된 이온의 양을 전자 증배관(Electron Multiplier) 또는 마이크로채널 플레이트(MCP) 등으로 증폭·측정하여 상대적 풍부도(Abundance) 스펙트럼을 생성합니다.
-
----
-
-### 5.2.2 분광법 (Spectroscopy)
-
-분광학적 기법은 전자기 복사선(Electromagnetic radiation)과 물질 간의 상호작용을 연구하여 분자의 구조적 전이 및 고차 구조를 규명합니다. 양자역학적으로 빛의 광자 에너지 $E$와 주파수 $\nu$는 플랑크 관계식 $E = h\nu$를 따르며, 전자기파의 에너지가 분자의 두 양자역학적 에너지 준위 차이와 정확히 일치할 때 **공명 흡수(Resonance absorption)**가 일어납니다.
-
-* **자외선-가시광선 분광법(UV-Vis)**: 발색단(방향족 잔기 Trp, Tyr, Phe 및 이황화 결합)의 전자 전이(Electronic excitation)를 측정하여 단백질 농도 및 국소 환경 변화를 분석합니다.
-* **형광 분광법(Fluorescence Spectroscopy)**: 트립토판(Trp)의 고유 형광(Intrinsic fluorescence) 방출 파장 및 강도 변화를 측정하여 3차 구조의 접힘(Folding) 및 국소 소수성 환경 변화를 감지합니다.
-* **원이색성(CD) 분광법**: 좌·우 원편광에 대한 흡광도 차이를 측정합니다.
-  * **원자외선 CD (Far-UV, 190–250 nm)**: 펩타이드 결합 골격의 2차 구조($\alpha$-나선, $\beta$-시트, 랜덤 코일) 분석
-  * **근자외선 CD (Near-UV, 250–320 nm)**: 방향족 아미노산 및 이황화 결합 주변의 3차 구조 비대칭 환경 분석
-* **핵자기공명(NMR) 분광법**: 강한 자기장 하에서 원자핵($^1\text{H}$, $^{13}\text{C}$, $^{15}\text{N}$)의 핵스핀 공명 주파수를 측정합니다. 2차원 이핵 단일 양자 응집($^1\text{H}\text{-}^{15}\text{N}$ HSQC) 스펙트럼은 원자 수준의 정밀도로 단백질 고차 구조의 완벽한 **구조적 지문(Structural Fingerprint)**을 제공합니다.
-* **푸리에 변환 적외선 분광법(FTIR)**: 단백질 아미드 I 밴드($\text{1600–1700 cm}^{-1}$)의 C=O 신축 진동을 분석하여 2차 구조를 정량화합니다.
-
----
-
-### 5.2.3 크로마토그래피 (Chromatography)
-
-#### 5.2.3.1 이온교환 크로마토그래피 (IEXC)
-이온교환 크로마토그래피는 고정상 표면의 하전된 이온성 작용기($\text{R-X}$)와 분석물 분자 간의 정전기적(쿨롱) 인력을 기반으로 전하 변이체를 분리합니다.
-
-* **양이온 교환 크로마토그래피(CEX)**: 음전하 고정상(황산기 등)을 사용하여 양전하 단백질을 흡착·분리합니다. 완충액의 pH를 단백질의 등전점(pI)보다 낮게 설정하여 단백질이 순양전하를 띠도록 유도하며, 주로 히스티딘($\text{p}K_a \approx 6.5$), 라이신($\text{p}K_a \approx 10$), 아르지닌($\text{p}K_a \approx 12$) 잔기의 하전 상태에 의해 머무름이 결정됩니다.
-* **음이온 교환 크로마토그래피(AEX)**: 양전하 고정상(4급 아민 등)을 사용하여 음전하 단백질(아스파르트산, 글루탐산 등)을 분리합니다.
-
-#### 5.2.3.2 역상 크로마토그래피 (RPC)
-비극성 소수성 고정상($\text{C}_4, \text{C}_8, \text{C}_{18}$)과 극성 수용성 이동상을 사용합니다. 극성 이동상에서 단백질의 소수성 패치가 고정상에 흡착되며, 아세토나이트릴(ACN) 등 유기 용매의 농도를 점진적으로 증가시키는 구배 용출(Gradient elution)을 통해 소수성 상호작용을 약화시켜 용출합니다. 산화 변이체, 탈아미드화 변이체 및 단편화 산물의 정밀 분리에 탁월합니다.
-
-#### 5.2.3.3 고성능 이온교환 크로마토그래피 (HP-IEXC)
-지름 5–10 $\mu\text{m}$의 단분산 비다공성/미세다공성 수지를 기반으로 초고분해능 분리를 실현합니다. 산성 변이체(탈아미드화, 시알릴화 등)와 염기성 변이체(C-말단 Lys 잔존, 프롤린 아미드화 등)를 정밀 정량하며, 공정 개발 및 완제품의 주요 출하(Release) 시험법으로 사용됩니다.
-
-#### 5.2.3.4 고성능 역상 크로마토그래피 (HP-RPC)
-고압 미세 컬럼 시스템을 통해 분자량 3,000–100,000 Da 단백질의 소수성 미세 차이를 판별합니다. 단백질-관련 불순물(산화체, 절단체 등)을 $0.1\%$ 이하의 극미량 수준까지 검출하여 규격화할 수 있습니다.
-
-#### 5.2.3.5 고성능 크기배제 크로마토그래피 (HP-SEC)
-표적 단백질의 수력학적 부피(Hydrodynamic volume) 및 분자량 차이에 따라 분리합니다. 컬럼 충진제와 단백질 간에 비특이적 화학 상호작용이 없는 온화한(Non-denaturing) 이동상 조건을 사용하여 천연 상태의 단량체(Monomer), 고분자량 다량체(High Molecular Weight Species, HMWS / 응집체), 저분자량 단편(Low Molecular Weight Species, LMWS)을 정밀 정량합니다. 휘발성 완충액(예: 50 mM 포름산암모늄)을 이동상으로 채택할 경우 ESI-MS와 직접 인라인(In-line) 결합하여 응집체의 질량을 직접 규명할 수 있습니다.
-
----
-
-### 5.2.4 전기영동 기법 (Electrophoresis)
-
-#### 5.2.4.1 SDS-PAGE
-음이온성 계면활성제인 SDS(Sodium Dodecyl Sulfate)를 처리하여 단백질의 고차 구조를 풀고 단위 질량당 균일한 음전하를 부여한 후, 폴리아크릴아마이드 겔 상에서 분자량 크기에 따라 체질(Sieving) 분리합니다. 막 단백질이나 고소수성 단백질은 SDS 결합 비율이 불균일할 수 있으므로 주의가 필요합니다.
-
-#### 5.2.4.2 2차원 겔 전기영동 (2D-PAGE)
-단백질 혼합물을 1차원에서는 등전점(pI)에 따라 분리(IEF)하고, 직교 방향인 2차원에서는 분자량(SDS-PAGE)에 따라 분리하는 최고 해상도의 전기영동법입니다. 인산화, 시알릴화 등 미세한 PTM 차이로 인해 달라지는 단백질 스팟들을 개별적으로 분리·식별할 수 있습니다.
-
-#### 5.2.4.3 네이티브 전기영동 및 모세관 전기영동 (Native PAGE &amp; CE)
-* **Native PAGE**: 계면활성제나 변성제 없이 생리적 완충 조건에서 단백질의 본래 형태(3차 구조), 순전하, 분자량에 따라 분리합니다.
-* **등전점 전기영동(IEF / cIEF)**: 양쪽성 전해질(Ampholyte)로 형성된 pH 구배 하에서 단백질이 자신의 등전점($\text{pH} = \text{pI}$) 위치로 이동하여 알짜 전하가 0이 될 때 멈추는 원리를 이용한 고분해능 전하 변이체 분석법입니다.
-* **모세관 전기영동(CE; CE-SDS, cIEF, CZE)**: 겔 전기영동의 원리를 미세 모세관 튜브 내에서 자동화하여 초고속·고정밀 정량 분리를 달성하며, 바이오시밀러 순도 및 동일성 판정의 표준 시험법으로 널리 활용됩니다.
-
-#### 5.2.4.4 웨스턴 블롯 (Western Blotting, WB)
-전기영동으로 분리된 단백질 밴드를 PVDF 또는 니트로셀룰로스 막(Membrane)으로 전사(Transfer)한 후, 표적 단백질 특이적 1차 항체 및 효소 표지 2차 항체를 반응시켜 화학발광(ECL) 등으로 특이적 동일성을 검출하는 면역학적 기법입니다.
-
----
-
-## 5.3 분석 도구의 전략적 선택
-
-생물의약품 분석 도구의 선택은 표적 단백질의 구조적 복잡성과 직결됩니다. 궁극적인 목표는 **1차 및 고차 구조, 생물학적 활성, 순도 및 불순물 프로파일의 동등성**을 빈틈없이 규명하는 것입니다.
-
-### 5.3.1 동일성 (Identity)
-
-바이오시밀러 개발의 제1원칙은 후보 물질이 오리지널 참조의약품(Reference Product)과 **동일한 주성분 실체(Same entity)**임을 입증하는 것입니다. 규제당국은 1차 아미노산 서열의 불일치를 결코 허용하지 않으며, 서열 차이가 발생할 경우 바이오시밀러 경로(351(k))를 적용받을 수 없습니다.
-
-#### 5.3.1.1 일차 구조 (Primary Structure)
-Intact mass 질량분석, 환원/비환원 펩타이드 매핑(LC-MS/MS), HIC, 글리칸 프로파일링, 등전점(pI), 몰소광계수 등을 통해 아미노산 서열과 모든 PTM을 정밀 분석합니다. 특히 단클론항체의 ADCC 활성을 좌우하는 핵심 PTM인 **코어 탈푸코실화(Afucosylation)**와 **고만노스(High-mannose)** 함량은 반드시 철저히 비교·일치시켜야 합니다.
-
-#### 5.3.1.2 서열 분석 (Sequence Analysis)
-LC-MS/MS 탠덤 질량분석과 에드만 분해법(Edman degradation)을 병용하여 N-말단부터 C-말단까지 아미노산 서열을 $100\%$ 완벽히 검증합니다.
-
-#### 5.3.1.3 몰소광계수 ($\varepsilon_{280}$)
-단백질의 280 nm UV 흡광도는 주로 트립토판(Trp), 티로신(Tyr), 그리고 시스틴(Cystine, 이황화 결합) 잔기에 의해 결정됩니다. ICH Q6B에 따라 아미노산 분석(AAA)과 280 nm UV 흡광도 측정의 조합으로 결정하며, Pace의 경험식 등을 함께 활용합니다:
-
-$$\varepsilon_{280} = n_{\text{Trp}}(5,500) + n_{\text{Tyr}}(1,490) + n_{\text{Cystine}}(125) \quad [\text{M}^{-1}\text{cm}^{-1}]$$
-
-FDA는 분석용 초원심분리(AUC) 및 다각도 광산란(MALS)-UV-굴절률(RI) 검출기가 장착된 SEC(SEC-MALS) 등 직교 분석을 통한 몰소광계수 검증을 강력히 권고합니다.
-
-#### 5.3.1.4 아미노산 분석 (AAA)
-단백질을 완전 산 가수분해(6 N HCl)한 후 유리 아미노산 조성을 정량하여 표준물질 없이도 단백질의 절대 몰농도와 조성을 결정합니다. 노르류신(Norleucine)과 같은 비천연 아미노산 오삽입 여부도 확인할 수 있습니다.
-
-#### 5.3.1.5 펩타이드 매핑 (Peptide Mapping)
-트립신(Trypsin), Lys-C, Glu-C 등의 단백질 분해효소로 단백질을 특이적 펩타이드 조각으로 절단한 후, RP-HPLC-MS/MS를 통해 각 펩타이드의 용출 시간과 탠덤 질량 스펙트럼을 오리지널 의약품과 1:1로 정밀 비교합니다. 미세한 탈아미드화, 산화, 이황화 결합 위치 및 N-글리칸 결합 부위($\text{Asn297}$)를 부위별(Site-specific)로 정량 분석할 수 있는 가장 강력한 기법입니다.
-
-#### 5.3.1.6 말단 서열 (Terminal Sequencing)
-MALDI-ISD(In-Source Decay) 및 LC-MS/MS를 활용하여 N-말단 피로글루타메이트 차폐, 신호 펩타이드의 정확한 절단, C-말단 라이신 클리핑(Lysine clipping) 수준을 정밀 모니터링합니다.
-
-#### 5.3.1.7 이황화 결합 연결 구조 (Disulfide Bridging)
-단백질 3차 구조를 유지하는 분자 내(Intra-chain) 및 소단위체를 연결하는 분자 간(Inter-chain) 이황화 결합의 올바른 연결을 확인하기 위해 비환원/환원 펩타이드 매핑 질량분석을 수행합니다. 유리 티올 잔기는 Ellman 시약 또는 알킬화제(NEM, IAM) 표지 질량분석으로 정량합니다.
-
-#### 5.3.1.8 당화 프로파일 (Glycosylation)
-IgG1 단클론항체의 Fc 영역($\text{Asn297}$)에 결합된 N-글리칸은 항체의 입체구조 유지 및 $\text{Fc}\gamma\text{RIIIa}$ 결합을 통한 ADCC, C1q 결합을 통한 CDC 활성에 결정적인 역할을 합니다.
-
-* **단당류 및 시알산 분석**: 강산 가수분해 후 HPAEC-PAD 분석을 통해 갈락토스, 만노스, 푸코스, GlcNAc 및 시알산(Neu5Ac 및 면역원성 유발 가능성이 있는 Neu5Gc)의 몰비를 정량합니다.
-* **유리 글리칸 분석**: PNGase F 효소로 N-글리칸을 방출시킨 후 2-AB, 2-AA 또는 Procainamide로 형광 표지하여 HILIC-UPLC-FLR-MS로 정밀 프로파일링(G0F, G1F, G2F, G0, Man5 등)을 수행합니다.
-
----
-
-### 5.3.2 고차 구조 (Higher-Order Structure, HOS)
-
-단백질의 2차, 3차, 4차 구조적 무결성은 바이오시밀러의 작용 기전과 면역원성 안전성을 좌우하는 핵심 속성입니다.
-
-* **2차 구조**: Far-UV CD(190–250 nm) 및 FTIR 아미드 I 분석으로 $\alpha$-helix, $\beta$-sheet 함량을 정량 비교합니다.
-* **3차 구조**: Near-UV CD(250–320 nm), 고유 형광 분광법, 그리고 1D $^1\text{H}$ 및 2D $^{1}\text{H}\text{-}^{15}\text{N}$ HSQC NMR 스펙트럼의 피크 위치, 개수, 신호 강도를 완벽히 대조하여 고차 구조 지문의 동등성을 입증합니다.
-* **열역학적 안정성**: 시차주사열량측정법(DSC)을 통해 단백질 도메인별 전이 온도($T_m1, T_m2, T_{\text{onset}}$)와 엔탈피 변화($\Delta H$)를 측정하여 입체구조적 안정성을 평가합니다.
-
----
-
-### 5.3.3 효능 및 역가 (Potency &amp; Content)
-
-#### 5.3.3.1 생물학적 활성 (Biological Activity)
-원료의약품이 표적 질환에 대해 정의된 치료 효능을 발휘하는 역가를 측정합니다:
-* **표적 항원 결합력**: SPR(Biacore), BLI(Octet), ELISA
-* **Fc 수용체 결합 친화도**: $\text{Fc}\gamma\text{RIa, Fc}\gamma\text{RIIa, Fc}\gamma\text{RIIIa(V158/F158), FcRn}$ 결합 분석
-* ***in vitro* 세포 기반 역가 시험(Cell-based Bioassay)**: 표적 세포 살상능(ADCC, CDC), 신호전달 억제, 세포 증식/세포자멸사(Apoptosis) 유도 활성 정량
-
-#### 5.3.3.2 단백질 함량 (Protein Content)
-탈아미드화, 산화체 등 비활성 유도체를 분별하고 정확한 활성 단백질 농도를 결정하기 위해 RP-HPLC 피크 면적 분석, 280 nm UV 흡광도법, 아미노산 분석(AAA)을 직교적으로 적용합니다.
-
----
-
-### 5.3.4 순도 및 불순물 관리 (Purity &amp; Impurities)
-
-생물의약품의 순도는 **제품 관련 물질/불순물(Product-related substances/impurities)**과 **공정 관련 불순물(Process-related impurities)**로 구분되어 엄격히 관리됩니다.
-
-#### 5.3.4.1 내독소 (Endotoxins / LPS)
-그람 음성균($E.\;coli$ 등) 유래 외막 지질다당류로 발열 및 패혈성 쇼크를 유발합니다. LAL(Limulus Amebocyte Lysate) 시험법 또는 재조합 Factor C(rFC) 형광 분석법으로 정량하며, AEX 크로마토그래피 및 0.1–1.0 M NaOH 정치세척(CIP)을 통해 제거합니다.
-
-##### 5.3.4.1.1 숙주 유래 핵산 (Host Cell DNA)
-숙주세포 유래 잔류 DNA/RNA는 발암성 및 면역원성 위험이 있습니다. Benzonase 등 엔도뉴클레아제 처리, AEX, 하이드록시아파타이트(HA) 크로마토그래피로 제거하며, 정량적 PCR(qPCR)로 측정합니다. FDA/WHO 허용 기준은 1회 투여량당 **10 pg 이하**(최대 100 pg 이하)입니다.
-
-#### 5.3.4.2 숙주세포 유래 단백질 (Host Cell Proteins, HCP)
-숙주세포(CHO, $E.\;coli$ 등)에서 유래한 이종 단백질로 강력한 면역반응을 유발할 수 있습니다.
-* **분석법**: 광범위 다클론 항체를 이용한 ELISA(Generic 및 Process-specific), 2D-Western Blot, 2D-DIGE, LC-MS/MS
-* **관리 기준**: 통상 최종 원료의약품 기준 **100 ppm (100 ng/mg) 이하**로 철저히 통제합니다.
-
-#### 5.3.4.3 바이러스 안전성 (Viral Clearance)
-포유류 세포주 배양 시 내인성 레트로바이러스(Retrovirus-like particles) 및 외래 바이러스 오염 위험이 존재합니다. 저pH 처리, 용매-세제(Solvent-Detergent) 처리, 나노여과(20 nm 바이러스 필터), 크로마토그래피 공정의 단계별 바이러스 제거 지수(LRV, Log Reduction Value)를 검증하여 총 제거능 $\ge 12\text{--}15 \log_{10}$을 확보해야 합니다.
-
-#### 5.3.4.4 프리온 (Prions / TSE / BSE)
-전염성 해면상뇌증을 유발하는 변형 프리온($\text{PrP}^{\text{Sc}}$) 오염을 방지하기 위해 동물 유래 원자재 사용을 원천 배제(Animal-free 배지)하는 것이 최우선입니다.
-
-#### 5.3.4.5 단백질 분해효소 (Proteases)
-세포 사멸 및 파쇄 과정에서 방출되는 숙주 유래 프로테아제는 표적 단백질의 힌지 절단 및 품질 저하를 유발하므로 저온 운전, 신속한 1차 포획(Capture) 크로마토그래피로 조기에 제거합니다.
-
-#### 5.3.4.6 기타 공정 및 분해 불순물 관리
-
-| 불순물 종류 | 생성 원인 및 메커니즘 | 주요 분석 및 제거 기법 |
-| :--- | :--- | :--- |
-| **탈아미드화 형태&lt;br&gt;(Deamidated forms)** | • Asn/Gln 잔기가 아스파르트산/이소아스파르트산으로 가수분해 전환&lt;br&gt;• 음전하 증가 | CEX-HPLC, cIEF, 펩타이드 매핑 LC-MS/MS |
-| **산화 형태&lt;br&gt;(Oxidized forms)** | • Met, Trp, Cys 잔기의 활성산소종(ROS) 산화&lt;br&gt;• 소수성 및 국소 구조 변화 | RP-HPLC, HIC-HPLC, 펩타이드 매핑 LC-MS |
-| **카바밀화 형태&lt;br&gt;(Carbamylated forms)** | • 우레아 용액 분해로 생성된 시안산염(Cyanate)이 1차 아민과 반응&lt;br&gt;• 전하 변이 유발 | 탈이온화 혼합수지 처리 우레아 사용, CEX, IEF |
-| **응집체&lt;br&gt;(Aggregates / HMWS)** | • 소수성 상호작용 또는 비고유 이황화 결합에 의한 다량체 형성&lt;br&gt;• **강력한 면역원성 유발 요인** | SEC-HPLC, SEC-MALS, AUC, 광차단법(LO), MFI |
-| **불일치 이황화 변이체&lt;br&gt;(Misfolded / Scrambled)** | • 리폴딩 오류 또는 염기성 조건 하 이황화 결합 셔플링 | 비환원 펩타이드 매핑 LC-MS, CEX, RP-HPLC |
-| **절단 형태&lt;br&gt;(Fragmented forms / LMWS)** | • 펩타이드 결합 가수분해 또는 라디칼 공격에 의한 단편화 | 환원/비환원 CE-SDS, RP-HPLC-MS |
-
----
-
-## 5.4 신규 및 첨단 기법 (Emerging Methods)
-
-최근에는 물리화학적 스트레스(온도, 계면활성제 농도, 유전율 변화 등)를 가한 상태에서 표적 단백질의 구조적 변형 궤적을 실시간으로 추적하는 **동적 스트레스 섭동 분석법(Perturbation &amp; Stress-response Spectroscopy)**이 바이오시밀러 동등성 평가의 새로운 지평을 열고 있습니다.
-
-예를 들어, 비이온성 계면활성제 농도 구배에 따른 트립토판 고유 형광의 최대 방출 파장 이동($\lambda_{\max}$) 및 형광 강도($I_{\max}$) 변화의 95% 신뢰구간(CI)을 대조함으로써, 정적 상태에서는 포착하기 어려운 미세한 입체구조적 유연성 및 동역학적 안정성 차이까지 직교적으로 입증할 수 있습니다.
-
-## 제6장 중요 품질특성 (CQAs)
-
-&gt; "신의 속성들은 그분이 무엇이며 누구인지를 우리에게 계시해 준다."  
-&gt; — **윌리엄 에임스(William Ames)**
-
----
-
-## 6.1 배경
-
-바이오시밀러의 동등성(Biosimilarity) 입증은 **중요 품질특성(Critical Quality Attributes, CQAs)**의 체계적 식별과 선별에서 출발합니다. CQAs는 바이오시밀러티 사면체(제4장 참조)의 네 가지 핵심 기둥인 **동일성(Identity), 순도(Purity), 역가/효능(Potency), 안전성(Safety)**에 직접적인 영향을 미치는 물리화학적·생물학적 속성들입니다. 
-
-바이오시밀러 개발에서는 면역원성, 임상적 안전성 및 유효성에 미치는 영향이 가장 중점적으로 비교·평가되지만, 모든 품질 속성에 대해 동일한 수준의 임상적 증거를 사전에 확보하는 것은 불가능합니다. 바로 이러한 이유로 규제기관(FDA, EMA 등)은 바이오시밀러 개발사에게 과학적 위험도에 기반한 **CQA 위험 평가 매트릭스(CQA Risk Assessment Matrix)**를 구축할 것을 의무화하고 있습니다.
-
-::: {.callout-note}
-## ICH 가이드라인에서의 CQA 정의
-* **ICH Q8(R2) 의약품 개발**: "원하는 제품 품질을 보장하기 위해 적절한 한계, 범위 또는 분포 내에 있어야 하는 물리적, 화학적, 생물학적 또는 미생물학적 성질이나 특성(A physical, chemical, biological or microbiological property or characteristic that should be within an appropriate limit, range, or distribution to ensure the desired product quality)."
-* **ICH Q11 원료의약품 개발**: "제조공정 개발은 원료의약품과 관련된 잠재적 CQAs를 식별하고 관리 전략을 수립하는 것을 포함해야 한다."
-* **ICH Q7 원료의약품 GMP**: "원료의약품의 품질에 결정적인 영향을 미치는 중요 제품 속성들을 명확히 정의해야 한다."
-:::
-
-</code></pre>
-<p>[ 품질목표제품프로파일 (QTPP) ]
-│
-▼
+<p>반복적인 전환 투여군과 단일 대조약 연속 투여군 간에 PK 프로파일, 면역원성 발생률, 임상적 이상반응 및 유효성 저하가 없음을 증명해야 한다.</p>
+<hr>
+<h2 id="415-결론"><a class="header" href="#415-결론">4.15 결론</a></h2>
+<p>바이오시밀러 개발의 핵심은 오리지널 개발사가 과거에 밟았던 대규모 경험적 임상 경로를 답습하는 것이 아니다. **동일성(Identity) $\to$ 효능/역가(Potency) $\to$ 순도(Purity) $\to$ 안전성(Safety)**으로 이어지는 **‘바이오시밀러티 사면체’**의 과학적 프레임워크를 기반으로, 첨단 직교 분석을 통해 기준 제품과의 분자적 지문 일치성을 증명하는 데 있다.</p>
+<p>$$\text{고도의 분석적·기능적 유사성} + \text{정밀 임상약리학(PK/PD)} \Longrightarrow \text{임상적 불확실성의 완전한 해소}$$</p>
+<p>향후 바이오의약품 시장에서 최종 승자가 될 기업은 단순한 자본력으로 대규모 임상을 밀어붙이는 기업이 아니라, 심층적인 단백질 분석 과학과 FDA의 규제 철학을 정확히 꿰뚫고 **‘증거의 총체성(Totality of the Evidence)’**을 가장 우아하고 과학적으로 완성해내는 기업이 될 것이다.</p>
+<h2 id="제5장-생물의약품-분석-도구"><a class="header" href="#제5장-생물의약품-분석-도구">제5장 생물의약품 분석 도구</a></h2>
+<blockquote>
+<p>— <strong>스티브 잡스(Steve Jobs)</strong></p>
+</blockquote>
+<hr>
+<h2 id="51-배경"><a class="header" href="#51-배경">5.1 배경</a></h2>
+<p>1984년 제네릭 의약품 허가를 위한 해치-왁스먼 법(Hatch-Waxman Act)이 제정되었을 당시, 생물의약품(Biological products)은 그 적용 대상에서 완전히 배제되었습니다. 당시의 과학 기술 수준으로는 생물의약품 간의 ’동등성(Equivalence)’이나 ’유사성(Similarity)’을 규명하고 확립하는 방법론 자체를 상상하기 어려웠기 때문입니다. 대부분의 생물의약품은 분자 구조와 성분 조성이 명확히 규명되지 않았으며, 유전자 재조합 기술을 통한 대규모 제조공정 및 초정밀 분석 과학의 시대가 본격적으로 열리기 전이었습니다. 그 결과, 생물의약품은 간소화된 제네릭 승인 경로를 이용할 수 없었습니다.</p>
+<p>오늘날의 최첨단 분석 기기들은 불과 20년 전의 기술에 비해 수백만 배 이상 높은 감도(Sensitivity)와 분해능(Resolution)을 자랑합니다. 신약 생물의약품(Stand-alone biologics, 공중보건법 제351(a)조 신약 승인 신청[BLA])의 특성분석에 사용되는 분석 도구와, 바이오시밀러의 분석적·기능적 동등성을 입증하기 위한 도구(제351(k)조 바이오시밀러 신청)는 규제적 목적과 요구 수준이 다릅니다. 바이오시밀러의 동일성(Identity), 순도(Purity), 안전성(Safety), 유효성/역가(Potency)를 완벽히 입증하기 위해서는 반드시 **상호보완적 직교 분석 접근법(Orthogonal approaches)**을 적용해야 합니다. 단백질 의약품의 임상적 작용 기전(Mechanism of Action, MoA)을 담당하는 구조적 결정 요인이 단일하지 않고 매우 복잡할 수 있기 때문입니다. 따라서 미국 FDA 및 글로벌 규제기관의 바이오시밀러 평가 입장을 정확히 이해하기 위해서는 활용 가능한 분석 도구들의 원리와 적절한 배치 전략을 체계적으로 검토해야 합니다.</p>
+<p>최근 분석 도구의 비약적인 발전으로 기존 생물학적 제제의 미세한 구조적 차이까지 분별해 낼 수 있는 혁신적인 분석 기법들이 지속적으로 도입되고 있습니다. 본 장은 단순한 기기분석학 개론을 넘어, 바이오시밀러의 **동등성 입증(Demonstration of Biosimilarity)**을 위한 핵심 분석 방법론과 전략적 활용 방안을 집중적으로 다룹니다.</p>
+<hr>
+<h3 id="511-분석-도구-개요"><a class="header" href="#511-분석-도구-개요">5.1.1 분석 도구 개요</a></h3>
+<p>바이오시밀러의 안전성·순도·유효성 프로파일을 다각도로 평가할 수 있는 수많은 분석 방법론이 존재합니다:</p>
+<ul>
+<li><strong>고차 구조(HOS) 분석</strong>: 원이색성 분광법(Circular Dichroism, CD), 핵자기공명 분광법(NMR), 푸리에 변환 적외선 분광법(FTIR), 시차주사열량측정법(DSC)</li>
+<li><strong>면역화학적 및 결합 활성 분석</strong>: 효소결합면역흡착측정법(ELISA), 표면 플라즈몬 공명(SPR), 면역침강법(Immunoprecipitation)</li>
+<li><strong>생물학적 활성(Bioassay)</strong>: <em>in vitro</em> 세포 기반 역가 시험(Cell-based potency assay), <em>in vivo</em> 동물 모델 시험</li>
+<li><strong>크로마토그래피 분리 기법</strong>: 역상 크로마토그래피(RP-HPLC), 이온교환 크로마토그래피(IEX-HPLC), 크기배제 크로마토그래피(SEC-HPLC), 펩타이드 매핑(Peptide Mapping)</li>
+<li><strong>전기영동 기법</strong>: SDS-PAGE, 등전점 전기영동(IEF), 모세관 전기영동(CE; CZE, cIEF, CE-SDS)</li>
+<li><strong>광산란 및 입자 분석</strong>: 정적/동적 광산란(SLS/DLS), 나노입자 추적 분석(NTA), 광차단법(Light Obscuration)</li>
+<li><strong>질량분석 및 구조 분석</strong>: ESI-MS, MALDI-TOF MS, LC-MS/MS, X선 결정학(X-ray crystallography)</li>
+</ul>
+<hr>
+<h3 id="512-직교-접근법-orthogonal-approach"><a class="header" href="#512-직교-접근법-orthogonal-approach">5.1.2 직교 접근법 (Orthogonal Approach)</a></h3>
+<p>서로 다른 물리화학적 원리를 갖는 시험 방법들이 동일한 품질 속성에 대해 상호보완적인 데이터를 제공할 수 있으므로, 규제기관(FDA, EMA 등)은 주요 구조 및 기능 속성의 검증을 위해 반드시 **직교 분석법(Orthogonal method)**의 병용을 요구합니다.</p>
+<p>대표적인 사례가 <strong>단백질 함량(Protein Content)</strong> 분석입니다. FDA의 최초 바이오시밀러(필그라스팀, Filgrastim) 승인 전 개최된 자문위원회 회의에서는 신청 제품의 단백질 함량 변동성에 대한 지적이 있었으며, 이를 제조공정 관리로 엄격히 통제할 것이 권고되었습니다. 단백질 정량 시 단일 방법에 의존하기보다, 역상 고성능 액체 크로마토그래피(RP-HPLC)와 280 nm 자외선 흡광도(UV $A_{280}$) 측정법을 직교적으로 병용함으로써 함량 측정의 정확성과 수용 범위를 확고히 입증하는 것이 표준적 접근법입니다.</p>
+<p><strong>[참고]</strong></p>
+<blockquote>
+<h2 id="ich-q6b-가이드라인의-요구사항"><a class="header" href="#ich-q6b-가이드라인의-요구사항">ICH Q6B 가이드라인의 요구사항</a></h2>
+<p>다양한 직교 분석 접근법의 과학적 근거는 **ICH Q6B(생명공학응용의약품 및 생물학적제제의 규격 설정: 시험 절차 및 판정 기준)**에 명시되어 있습니다. 제조사는 의도된 제품의 이질성(Heterogeneity) 패턴을 명확히 정의하고, 비임상 및 임상 연구에 사용된 대표 배치(Lot)들과의 물리화학적·기능적 일관성을 입증해야 합니다.</p>
+</blockquote>
+<p>단클론항체(mAb)와 같은 고분자 복합 단백질은 분자 구조가 매우 복잡하지만, 최신 직교 분석 전략을 총동원함으로써 규제기관이 가장 경계하는 **잔여 불확실성(Residual Uncertainty)**을 완전히 해소할 수 있습니다.</p>
+<hr>
+<h2 id="52-핵심-분석-방법론"><a class="header" href="#52-핵심-분석-방법론">5.2 핵심 분석 방법론</a></h2>
+<h3 id="521-질량분석법-mass-spectrometry-ms"><a class="header" href="#521-질량분석법-mass-spectrometry-ms">5.2.1 질량분석법 (Mass Spectrometry, MS)</a></h3>
+<p>질량분석법(MS)은 단백질의 정확한 분자량(몰 질량), 1차 아미노산 서열, 번역 후 변형(PTM), 불순물 및 검체 순도를 정밀하게 측정하는 생물의약품 분석의 핵심 중추입니다. 질량-전하 비($m/z$)를 기반으로 이온을 분리·검출하는 원리 덕분에 다음과 같은 독보적인 분석적 장점을 제공합니다:</p>
+<ul>
+<li><strong>초고감도 분석</strong>: 배경 간섭(Background interference)을 최소화하여 극미량 검체 검출</li>
+<li><strong>높은 특이성</strong>: 특이적인 단편화 패턴(Fragmentation pattern)을 통해 미지의 불순물 및 분해 산물 규명</li>
+<li><strong>구조 확인</strong>: 대상 화합물의 분자량, 원소 조성 및 동위원소 분포 패턴(Isotope abundance) 확인</li>
+<li><strong>시간 분해 데이터 제공</strong>: 크로마토그래피(LC)와 실시간 연계(LC-MS)를 통한 다차원 동시 분석</li>
+</ul>
+<p>반면, 질량분석법은 광학 이성질체(Enantiomers)나 기하 이성질체, 방향족 고리의 위치 이성질체(ortho-, meta-, para-)를 단독으로 구별하기 어려운 한계가 있으므로 크로마토그래피 등 직교 분리 기술과의 결합이 필수적입니다.</p>
+<h4 id="단클론항체mab의-주요-구조적-이질성-및-ptm-분석"><a class="header" href="#단클론항체mab의-주요-구조적-이질성-및-ptm-분석">단클론항체(mAb)의 주요 구조적 이질성 및 PTM 분석</a></h4>
+<p>단클론항체는 복잡한 거대 분자이지만, 최첨단 질량분석 및 직교 분석법을 통해 미세 구조까지 완벽히 특성분석이 가능합니다.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">분류 영역</th><th style="text-align: left">주요 품질 속성 및 변이체 (Heterogeneity &amp; PTMs)</th><th style="text-align: left">분석 기법 및 임상적 영향</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>N-말단 이질성</strong></td><td style="text-align: left">• N-말단 서열 변이<br>• 피로글루타메이트(Pyroglutamate) 형성</td><td style="text-align: left">LC-MS/MS, cIEF (전하 변이체 영향 확인)</td></tr>
+<tr><td style="text-align: left"><strong>아미노산 변형</strong></td><td style="text-align: left">• 탈아미드화(Deamidation, Asn/Gln)<br>• 산화(Oxidation, Met/Trp)<br>• 당화(Glycation, 비효소적 결합)<br>• 이성화(Isomerization, Asp $\rightarrow$ isoAsp)</td><td style="text-align: left">펩타이드 매핑(LC-MS/MS), CEX-HPLC, RP-HPLC</td></tr>
+<tr><td style="text-align: left"><strong>절편화 및 결합 절단</strong></td><td style="text-align: left">• 힌지 영역 절단(Hinge region cleavage)<br>• Asp-Pro 결합 절단</td><td style="text-align: left">CE-SDS, SEC-HPLC, RP-HPLC-MS</td></tr>
+<tr><td style="text-align: left"><strong>올리고당류 (N-글리칸)</strong></td><td style="text-align: left">• 코어 푸코실화(Core fucosylation)<br>• 말단 시알릴화(Sialylation, Neu5Ac/Neu5Gc)<br>• 갈락토실화(Galactosylation, G0F, G1F, G2F)<br>• 고만노스형(High-mannose, Man5~Man9)</td><td style="text-align: left">HPAEC-PAD, 2-AB/2-AA 표지 NP/HILIC-HPLC, LC-ESI-MS</td></tr>
+<tr><td style="text-align: left"><strong>이황화 결합</strong></td><td style="text-align: left">• 올바른 이황화 브릿지 연결<br>• 유리 티올(Free thiol) 잔기<br>• 이황화 결합 재배열(Shuffling)<br>• 티오에테르(Thioether) 결합</td><td style="text-align: left">비환원/환원 펩타이드 매핑 (LC-MS/MS), Ellman 분석</td></tr>
+<tr><td style="text-align: left"><strong>C-말단 이질성</strong></td><td style="text-align: left">• C-말단 라이신 절단(Lysine clipping)<br>• 프롤린 아미드화(Proline amidation)</td><td style="text-align: left">CEX-HPLC, intact LC-MS, MALDI-ISD</td></tr>
+<tr><td style="text-align: left"><strong>Fc 이펙터 기능</strong></td><td style="text-align: left">• Fc 수용체($\text{Fc}\gamma\text{RIIIa}$, $\text{FcRn}$) 결합<br>• 보체 단백질($\text{C1q}$) 결합 $\rightarrow$ ADCC 및 CDC 활성</td><td style="text-align: left">SPR/Biacore, 세포 기반 Bioassay (NK 세포 살상능, CDC)</td></tr>
+</tbody>
+</table>
+</div>
+<h4 id="질량분석기의-기본-구성-및-작동-원리"><a class="header" href="#질량분석기의-기본-구성-및-작동-원리">질량분석기의 기본 구성 및 작동 원리</a></h4>
+<p>질량분석기는 크게 <strong>이온원(Ion Source)</strong>, <strong>질량분석관(Mass Analyzer)</strong>, **검출기(Detector)**의 세 가지 핵심 구성요소로 이루어집니다:</p>
+<ol>
+<li><strong>이온원(Ion Source)</strong>: 시료 분자를 기체 상태의 하전된 이온으로 변환합니다. 생물의약품 분석에는 비공유 결합이나 펩타이드 골격을 깨뜨리지 않고 온전하게 이온화시키는 <strong>연질 이온화(Soft Ionization)</strong> 기술인 **전기분무 이온화(Electrospray Ionization, ESI)**와 **말디(Matrix-Assisted Laser Desorption/Ionization, MALDI)**가 주로 활용됩니다.</li>
+<li><strong>질량분석관(Mass Analyzer)</strong>: 전기장 또는 자기장을 인가하여 생성된 이온들을 질량-전하 비($m/z$)에 따라 정밀하게 분리합니다.
+<ul>
+<li><strong>질량 분해능(Mass Resolution)</strong>: 근접한 두 $m/z$ 피크를 분리해 내는 능력</li>
+<li><strong>질량 정확도(Mass Accuracy)</strong>: 측정된 $m/z$와 이론적 참값 간의 오차(보통 ppm 또는 mDa 단위)</li>
+<li><strong>주요 분석관 유형</strong>: 비행시간형(TOF), 사중극자(Quadrupole), 궤도포획형(Orbitrap), 푸리에 변환 이온 사이클로트론 공명(FT-ICR)</li>
+</ul>
+</li>
+<li><strong>검출기(Detector)</strong>: 분리된 이온의 양을 전자 증배관(Electron Multiplier) 또는 마이크로채널 플레이트(MCP) 등으로 증폭·측정하여 상대적 풍부도(Abundance) 스펙트럼을 생성합니다.</li>
+</ol>
+<hr>
+<h3 id="522-분광법-spectroscopy"><a class="header" href="#522-분광법-spectroscopy">5.2.2 분광법 (Spectroscopy)</a></h3>
+<p>분광학적 기법은 전자기 복사선(Electromagnetic radiation)과 물질 간의 상호작용을 연구하여 분자의 구조적 전이 및 고차 구조를 규명합니다. 양자역학적으로 빛의 광자 에너지 $E$와 주파수 $\nu$는 플랑크 관계식 $E = h\nu$를 따르며, 전자기파의 에너지가 분자의 두 양자역학적 에너지 준위 차이와 정확히 일치할 때 **공명 흡수(Resonance absorption)**가 일어납니다.</p>
+<ul>
+<li><strong>자외선-가시광선 분광법(UV-Vis)</strong>: 발색단(방향족 잔기 Trp, Tyr, Phe 및 이황화 결합)의 전자 전이(Electronic excitation)를 측정하여 단백질 농도 및 국소 환경 변화를 분석합니다.</li>
+<li><strong>형광 분광법(Fluorescence Spectroscopy)</strong>: 트립토판(Trp)의 고유 형광(Intrinsic fluorescence) 방출 파장 및 강도 변화를 측정하여 3차 구조의 접힘(Folding) 및 국소 소수성 환경 변화를 감지합니다.</li>
+<li><strong>원이색성(CD) 분광법</strong>: 좌·우 원편광에 대한 흡광도 차이를 측정합니다.
+<ul>
+<li><strong>원자외선 CD (Far-UV, 190–250 nm)</strong>: 펩타이드 결합 골격의 2차 구조($\alpha$-나선, $\beta$-시트, 랜덤 코일) 분석</li>
+<li><strong>근자외선 CD (Near-UV, 250–320 nm)</strong>: 방향족 아미노산 및 이황화 결합 주변의 3차 구조 비대칭 환경 분석</li>
+</ul>
+</li>
+<li><strong>핵자기공명(NMR) 분광법</strong>: 강한 자기장 하에서 원자핵($^1\text{H}$, $^{13}\text{C}$, $^{15}\text{N}$)의 핵스핀 공명 주파수를 측정합니다. 2차원 이핵 단일 양자 응집($^1\text{H}\text{-}^{15}\text{N}$ HSQC) 스펙트럼은 원자 수준의 정밀도로 단백질 고차 구조의 완벽한 **구조적 지문(Structural Fingerprint)**을 제공합니다.</li>
+<li><strong>푸리에 변환 적외선 분광법(FTIR)</strong>: 단백질 아미드 I 밴드($\text{1600–1700 cm}^{-1}$)의 C=O 신축 진동을 분석하여 2차 구조를 정량화합니다.</li>
+</ul>
+<hr>
+<h3 id="523-크로마토그래피-chromatography"><a class="header" href="#523-크로마토그래피-chromatography">5.2.3 크로마토그래피 (Chromatography)</a></h3>
+<h4 id="5231-이온교환-크로마토그래피-iexc"><a class="header" href="#5231-이온교환-크로마토그래피-iexc">5.2.3.1 이온교환 크로마토그래피 (IEXC)</a></h4>
+<p>이온교환 크로마토그래피는 고정상 표면의 하전된 이온성 작용기($\text{R-X}$)와 분석물 분자 간의 정전기적(쿨롱) 인력을 기반으로 전하 변이체를 분리합니다.</p>
+<ul>
+<li><strong>양이온 교환 크로마토그래피(CEX)</strong>: 음전하 고정상(황산기 등)을 사용하여 양전하 단백질을 흡착·분리합니다. 완충액의 pH를 단백질의 등전점(pI)보다 낮게 설정하여 단백질이 순양전하를 띠도록 유도하며, 주로 히스티딘($\text{p}K_a \approx 6.5$), 라이신($\text{p}K_a \approx 10$), 아르지닌($\text{p}K_a \approx 12$) 잔기의 하전 상태에 의해 머무름이 결정됩니다.</li>
+<li><strong>음이온 교환 크로마토그래피(AEX)</strong>: 양전하 고정상(4급 아민 등)을 사용하여 음전하 단백질(아스파르트산, 글루탐산 등)을 분리합니다.</li>
+</ul>
+<h4 id="5232-역상-크로마토그래피-rpc"><a class="header" href="#5232-역상-크로마토그래피-rpc">5.2.3.2 역상 크로마토그래피 (RPC)</a></h4>
+<p>비극성 소수성 고정상($\text{C}_4, \text{C}<em>8, \text{C}</em>{18}$)과 극성 수용성 이동상을 사용합니다. 극성 이동상에서 단백질의 소수성 패치가 고정상에 흡착되며, 아세토나이트릴(ACN) 등 유기 용매의 농도를 점진적으로 증가시키는 구배 용출(Gradient elution)을 통해 소수성 상호작용을 약화시켜 용출합니다. 산화 변이체, 탈아미드화 변이체 및 단편화 산물의 정밀 분리에 탁월합니다.</p>
+<h4 id="5233-고성능-이온교환-크로마토그래피-hp-iexc"><a class="header" href="#5233-고성능-이온교환-크로마토그래피-hp-iexc">5.2.3.3 고성능 이온교환 크로마토그래피 (HP-IEXC)</a></h4>
+<p>지름 5–10 $\mu\text{m}$의 단분산 비다공성/미세다공성 수지를 기반으로 초고분해능 분리를 실현합니다. 산성 변이체(탈아미드화, 시알릴화 등)와 염기성 변이체(C-말단 Lys 잔존, 프롤린 아미드화 등)를 정밀 정량하며, 공정 개발 및 완제품의 주요 출하(Release) 시험법으로 사용됩니다.</p>
+<h4 id="5234-고성능-역상-크로마토그래피-hp-rpc"><a class="header" href="#5234-고성능-역상-크로마토그래피-hp-rpc">5.2.3.4 고성능 역상 크로마토그래피 (HP-RPC)</a></h4>
+<p>고압 미세 컬럼 시스템을 통해 분자량 3,000–100,000 Da 단백질의 소수성 미세 차이를 판별합니다. 단백질-관련 불순물(산화체, 절단체 등)을 $0.1%$ 이하의 극미량 수준까지 검출하여 규격화할 수 있습니다.</p>
+<h4 id="5235-고성능-크기배제-크로마토그래피-hp-sec"><a class="header" href="#5235-고성능-크기배제-크로마토그래피-hp-sec">5.2.3.5 고성능 크기배제 크로마토그래피 (HP-SEC)</a></h4>
+<p>표적 단백질의 수력학적 부피(Hydrodynamic volume) 및 분자량 차이에 따라 분리합니다. 컬럼 충진제와 단백질 간에 비특이적 화학 상호작용이 없는 온화한(Non-denaturing) 이동상 조건을 사용하여 천연 상태의 단량체(Monomer), 고분자량 다량체(High Molecular Weight Species, HMWS / 응집체), 저분자량 단편(Low Molecular Weight Species, LMWS)을 정밀 정량합니다. 휘발성 완충액(예: 50 mM 포름산암모늄)을 이동상으로 채택할 경우 ESI-MS와 직접 인라인(In-line) 결합하여 응집체의 질량을 직접 규명할 수 있습니다.</p>
+<hr>
+<h3 id="524-전기영동-기법-electrophoresis"><a class="header" href="#524-전기영동-기법-electrophoresis">5.2.4 전기영동 기법 (Electrophoresis)</a></h3>
+<h4 id="5241-sds-page"><a class="header" href="#5241-sds-page">5.2.4.1 SDS-PAGE</a></h4>
+<p>음이온성 계면활성제인 SDS(Sodium Dodecyl Sulfate)를 처리하여 단백질의 고차 구조를 풀고 단위 질량당 균일한 음전하를 부여한 후, 폴리아크릴아마이드 겔 상에서 분자량 크기에 따라 체질(Sieving) 분리합니다. 막 단백질이나 고소수성 단백질은 SDS 결합 비율이 불균일할 수 있으므로 주의가 필요합니다.</p>
+<h4 id="5242-2차원-겔-전기영동-2d-page"><a class="header" href="#5242-2차원-겔-전기영동-2d-page">5.2.4.2 2차원 겔 전기영동 (2D-PAGE)</a></h4>
+<p>단백질 혼합물을 1차원에서는 등전점(pI)에 따라 분리(IEF)하고, 직교 방향인 2차원에서는 분자량(SDS-PAGE)에 따라 분리하는 최고 해상도의 전기영동법입니다. 인산화, 시알릴화 등 미세한 PTM 차이로 인해 달라지는 단백질 스팟들을 개별적으로 분리·식별할 수 있습니다.</p>
+<h4 id="5243-네이티브-전기영동-및-모세관-전기영동-native-page--ce"><a class="header" href="#5243-네이티브-전기영동-및-모세관-전기영동-native-page--ce">5.2.4.3 네이티브 전기영동 및 모세관 전기영동 (Native PAGE &amp; CE)</a></h4>
+<ul>
+<li><strong>Native PAGE</strong>: 계면활성제나 변성제 없이 생리적 완충 조건에서 단백질의 본래 형태(3차 구조), 순전하, 분자량에 따라 분리합니다.</li>
+<li><strong>등전점 전기영동(IEF / cIEF)</strong>: 양쪽성 전해질(Ampholyte)로 형성된 pH 구배 하에서 단백질이 자신의 등전점($\text{pH} = \text{pI}$) 위치로 이동하여 알짜 전하가 0이 될 때 멈추는 원리를 이용한 고분해능 전하 변이체 분석법입니다.</li>
+<li><strong>모세관 전기영동(CE; CE-SDS, cIEF, CZE)</strong>: 겔 전기영동의 원리를 미세 모세관 튜브 내에서 자동화하여 초고속·고정밀 정량 분리를 달성하며, 바이오시밀러 순도 및 동일성 판정의 표준 시험법으로 널리 활용됩니다.</li>
+</ul>
+<h4 id="5244-웨스턴-블롯-western-blotting-wb"><a class="header" href="#5244-웨스턴-블롯-western-blotting-wb">5.2.4.4 웨스턴 블롯 (Western Blotting, WB)</a></h4>
+<p>전기영동으로 분리된 단백질 밴드를 PVDF 또는 니트로셀룰로스 막(Membrane)으로 전사(Transfer)한 후, 표적 단백질 특이적 1차 항체 및 효소 표지 2차 항체를 반응시켜 화학발광(ECL) 등으로 특이적 동일성을 검출하는 면역학적 기법입니다.</p>
+<hr>
+<h2 id="53-분석-도구의-전략적-선택"><a class="header" href="#53-분석-도구의-전략적-선택">5.3 분석 도구의 전략적 선택</a></h2>
+<p>생물의약품 분석 도구의 선택은 표적 단백질의 구조적 복잡성과 직결됩니다. 궁극적인 목표는 <strong>1차 및 고차 구조, 생물학적 활성, 순도 및 불순물 프로파일의 동등성</strong>을 빈틈없이 규명하는 것입니다.</p>
+<h3 id="531-동일성-identity"><a class="header" href="#531-동일성-identity">5.3.1 동일성 (Identity)</a></h3>
+<p>바이오시밀러 개발의 제1원칙은 후보 물질이 오리지널 참조의약품(Reference Product)과 **동일한 주성분 실체(Same entity)**임을 입증하는 것입니다. 규제당국은 1차 아미노산 서열의 불일치를 결코 허용하지 않으며, 서열 차이가 발생할 경우 바이오시밀러 경로(351(k))를 적용받을 수 없습니다.</p>
+<h4 id="5311-일차-구조-primary-structure"><a class="header" href="#5311-일차-구조-primary-structure">5.3.1.1 일차 구조 (Primary Structure)</a></h4>
+<p>Intact mass 질량분석, 환원/비환원 펩타이드 매핑(LC-MS/MS), HIC, 글리칸 프로파일링, 등전점(pI), 몰소광계수 등을 통해 아미노산 서열과 모든 PTM을 정밀 분석합니다. 특히 단클론항체의 ADCC 활성을 좌우하는 핵심 PTM인 **코어 탈푸코실화(Afucosylation)**와 <strong>고만노스(High-mannose)</strong> 함량은 반드시 철저히 비교·일치시켜야 합니다.</p>
+<h4 id="5312-서열-분석-sequence-analysis"><a class="header" href="#5312-서열-분석-sequence-analysis">5.3.1.2 서열 분석 (Sequence Analysis)</a></h4>
+<p>LC-MS/MS 탠덤 질량분석과 에드만 분해법(Edman degradation)을 병용하여 N-말단부터 C-말단까지 아미노산 서열을 $100%$ 완벽히 검증합니다.</p>
+<h4 id="5313-몰소광계수-varepsilon_280"><a class="header" href="#5313-몰소광계수-varepsilon_280">5.3.1.3 몰소광계수 ($\varepsilon_{280}$)</a></h4>
+<p>단백질의 280 nm UV 흡광도는 주로 트립토판(Trp), 티로신(Tyr), 그리고 시스틴(Cystine, 이황화 결합) 잔기에 의해 결정됩니다. ICH Q6B에 따라 아미노산 분석(AAA)과 280 nm UV 흡광도 측정의 조합으로 결정하며, Pace의 경험식 등을 함께 활용합니다:</p>
+<p>$$\varepsilon_{280} = n_{\text{Trp}}(5,500) + n_{\text{Tyr}}(1,490) + n_{\text{Cystine}}(125) \quad [\text{M}^{-1}\text{cm}^{-1}]$$</p>
+<p>FDA는 분석용 초원심분리(AUC) 및 다각도 광산란(MALS)-UV-굴절률(RI) 검출기가 장착된 SEC(SEC-MALS) 등 직교 분석을 통한 몰소광계수 검증을 강력히 권고합니다.</p>
+<h4 id="5314-아미노산-분석-aaa"><a class="header" href="#5314-아미노산-분석-aaa">5.3.1.4 아미노산 분석 (AAA)</a></h4>
+<p>단백질을 완전 산 가수분해(6 N HCl)한 후 유리 아미노산 조성을 정량하여 표준물질 없이도 단백질의 절대 몰농도와 조성을 결정합니다. 노르류신(Norleucine)과 같은 비천연 아미노산 오삽입 여부도 확인할 수 있습니다.</p>
+<h4 id="5315-펩타이드-매핑-peptide-mapping"><a class="header" href="#5315-펩타이드-매핑-peptide-mapping">5.3.1.5 펩타이드 매핑 (Peptide Mapping)</a></h4>
+<p>트립신(Trypsin), Lys-C, Glu-C 등의 단백질 분해효소로 단백질을 특이적 펩타이드 조각으로 절단한 후, RP-HPLC-MS/MS를 통해 각 펩타이드의 용출 시간과 탠덤 질량 스펙트럼을 오리지널 의약품과 1:1로 정밀 비교합니다. 미세한 탈아미드화, 산화, 이황화 결합 위치 및 N-글리칸 결합 부위($\text{Asn297}$)를 부위별(Site-specific)로 정량 분석할 수 있는 가장 강력한 기법입니다.</p>
+<h4 id="5316-말단-서열-terminal-sequencing"><a class="header" href="#5316-말단-서열-terminal-sequencing">5.3.1.6 말단 서열 (Terminal Sequencing)</a></h4>
+<p>MALDI-ISD(In-Source Decay) 및 LC-MS/MS를 활용하여 N-말단 피로글루타메이트 차폐, 신호 펩타이드의 정확한 절단, C-말단 라이신 클리핑(Lysine clipping) 수준을 정밀 모니터링합니다.</p>
+<h4 id="5317-이황화-결합-연결-구조-disulfide-bridging"><a class="header" href="#5317-이황화-결합-연결-구조-disulfide-bridging">5.3.1.7 이황화 결합 연결 구조 (Disulfide Bridging)</a></h4>
+<p>단백질 3차 구조를 유지하는 분자 내(Intra-chain) 및 소단위체를 연결하는 분자 간(Inter-chain) 이황화 결합의 올바른 연결을 확인하기 위해 비환원/환원 펩타이드 매핑 질량분석을 수행합니다. 유리 티올 잔기는 Ellman 시약 또는 알킬화제(NEM, IAM) 표지 질량분석으로 정량합니다.</p>
+<h4 id="5318-당화-프로파일-glycosylation"><a class="header" href="#5318-당화-프로파일-glycosylation">5.3.1.8 당화 프로파일 (Glycosylation)</a></h4>
+<p>IgG1 단클론항체의 Fc 영역($\text{Asn297}$)에 결합된 N-글리칸은 항체의 입체구조 유지 및 $\text{Fc}\gamma\text{RIIIa}$ 결합을 통한 ADCC, C1q 결합을 통한 CDC 활성에 결정적인 역할을 합니다.</p>
+<ul>
+<li><strong>단당류 및 시알산 분석</strong>: 강산 가수분해 후 HPAEC-PAD 분석을 통해 갈락토스, 만노스, 푸코스, GlcNAc 및 시알산(Neu5Ac 및 면역원성 유발 가능성이 있는 Neu5Gc)의 몰비를 정량합니다.</li>
+<li><strong>유리 글리칸 분석</strong>: PNGase F 효소로 N-글리칸을 방출시킨 후 2-AB, 2-AA 또는 Procainamide로 형광 표지하여 HILIC-UPLC-FLR-MS로 정밀 프로파일링(G0F, G1F, G2F, G0, Man5 등)을 수행합니다.</li>
+</ul>
+<hr>
+<h3 id="532-고차-구조-higher-order-structure-hos"><a class="header" href="#532-고차-구조-higher-order-structure-hos">5.3.2 고차 구조 (Higher-Order Structure, HOS)</a></h3>
+<p>단백질의 2차, 3차, 4차 구조적 무결성은 바이오시밀러의 작용 기전과 면역원성 안전성을 좌우하는 핵심 속성입니다.</p>
+<ul>
+<li><strong>2차 구조</strong>: Far-UV CD(190–250 nm) 및 FTIR 아미드 I 분석으로 $\alpha$-helix, $\beta$-sheet 함량을 정량 비교합니다.</li>
+<li><strong>3차 구조</strong>: Near-UV CD(250–320 nm), 고유 형광 분광법, 그리고 1D $^1\text{H}$ 및 2D $^{1}\text{H}\text{-}^{15}\text{N}$ HSQC NMR 스펙트럼의 피크 위치, 개수, 신호 강도를 완벽히 대조하여 고차 구조 지문의 동등성을 입증합니다.</li>
+<li><strong>열역학적 안정성</strong>: 시차주사열량측정법(DSC)을 통해 단백질 도메인별 전이 온도($T_m1, T_m2, T_{\text{onset}}$)와 엔탈피 변화($\Delta H$)를 측정하여 입체구조적 안정성을 평가합니다.</li>
+</ul>
+<hr>
+<h3 id="533-효능-및-역가-potency--content"><a class="header" href="#533-효능-및-역가-potency--content">5.3.3 효능 및 역가 (Potency &amp; Content)</a></h3>
+<h4 id="5331-생물학적-활성-biological-activity"><a class="header" href="#5331-생물학적-활성-biological-activity">5.3.3.1 생물학적 활성 (Biological Activity)</a></h4>
+<p>원료의약품이 표적 질환에 대해 정의된 치료 효능을 발휘하는 역가를 측정합니다:</p>
+<ul>
+<li><strong>표적 항원 결합력</strong>: SPR(Biacore), BLI(Octet), ELISA</li>
+<li><strong>Fc 수용체 결합 친화도</strong>: $\text{Fc}\gamma\text{RIa, Fc}\gamma\text{RIIa, Fc}\gamma\text{RIIIa(V158/F158), FcRn}$ 결합 분석</li>
+<li><strong><em>in vitro</em> 세포 기반 역가 시험(Cell-based Bioassay)</strong>: 표적 세포 살상능(ADCC, CDC), 신호전달 억제, 세포 증식/세포자멸사(Apoptosis) 유도 활성 정량</li>
+</ul>
+<h4 id="5332-단백질-함량-protein-content"><a class="header" href="#5332-단백질-함량-protein-content">5.3.3.2 단백질 함량 (Protein Content)</a></h4>
+<p>탈아미드화, 산화체 등 비활성 유도체를 분별하고 정확한 활성 단백질 농도를 결정하기 위해 RP-HPLC 피크 면적 분석, 280 nm UV 흡광도법, 아미노산 분석(AAA)을 직교적으로 적용합니다.</p>
+<hr>
+<h3 id="534-순도-및-불순물-관리-purity--impurities"><a class="header" href="#534-순도-및-불순물-관리-purity--impurities">5.3.4 순도 및 불순물 관리 (Purity &amp; Impurities)</a></h3>
+<p>생물의약품의 순도는 **제품 관련 물질/불순물(Product-related substances/impurities)**과 **공정 관련 불순물(Process-related impurities)**로 구분되어 엄격히 관리됩니다.</p>
+<h4 id="5341-내독소-endotoxins--lps"><a class="header" href="#5341-내독소-endotoxins--lps">5.3.4.1 내독소 (Endotoxins / LPS)</a></h4>
+<p>그람 음성균($E.;coli$ 등) 유래 외막 지질다당류로 발열 및 패혈성 쇼크를 유발합니다. LAL(Limulus Amebocyte Lysate) 시험법 또는 재조합 Factor C(rFC) 형광 분석법으로 정량하며, AEX 크로마토그래피 및 0.1–1.0 M NaOH 정치세척(CIP)을 통해 제거합니다.</p>
+<h5 id="53411-숙주-유래-핵산-host-cell-dna"><a class="header" href="#53411-숙주-유래-핵산-host-cell-dna">5.3.4.1.1 숙주 유래 핵산 (Host Cell DNA)</a></h5>
+<p>숙주세포 유래 잔류 DNA/RNA는 발암성 및 면역원성 위험이 있습니다. Benzonase 등 엔도뉴클레아제 처리, AEX, 하이드록시아파타이트(HA) 크로마토그래피로 제거하며, 정량적 PCR(qPCR)로 측정합니다. FDA/WHO 허용 기준은 1회 투여량당 <strong>10 pg 이하</strong>(최대 100 pg 이하)입니다.</p>
+<h4 id="5342-숙주세포-유래-단백질-host-cell-proteins-hcp"><a class="header" href="#5342-숙주세포-유래-단백질-host-cell-proteins-hcp">5.3.4.2 숙주세포 유래 단백질 (Host Cell Proteins, HCP)</a></h4>
+<p>숙주세포(CHO, $E.;coli$ 등)에서 유래한 이종 단백질로 강력한 면역반응을 유발할 수 있습니다.</p>
+<ul>
+<li><strong>분석법</strong>: 광범위 다클론 항체를 이용한 ELISA(Generic 및 Process-specific), 2D-Western Blot, 2D-DIGE, LC-MS/MS</li>
+<li><strong>관리 기준</strong>: 통상 최종 원료의약품 기준 <strong>100 ppm (100 ng/mg) 이하</strong>로 철저히 통제합니다.</li>
+</ul>
+<h4 id="5343-바이러스-안전성-viral-clearance"><a class="header" href="#5343-바이러스-안전성-viral-clearance">5.3.4.3 바이러스 안전성 (Viral Clearance)</a></h4>
+<p>포유류 세포주 배양 시 내인성 레트로바이러스(Retrovirus-like particles) 및 외래 바이러스 오염 위험이 존재합니다. 저pH 처리, 용매-세제(Solvent-Detergent) 처리, 나노여과(20 nm 바이러스 필터), 크로마토그래피 공정의 단계별 바이러스 제거 지수(LRV, Log Reduction Value)를 검증하여 총 제거능 $\ge 12\text{–}15 \log_{10}$을 확보해야 합니다.</p>
+<h4 id="5344-프리온-prions--tse--bse"><a class="header" href="#5344-프리온-prions--tse--bse">5.3.4.4 프리온 (Prions / TSE / BSE)</a></h4>
+<p>전염성 해면상뇌증을 유발하는 변형 프리온($\text{PrP}^{\text{Sc}}$) 오염을 방지하기 위해 동물 유래 원자재 사용을 원천 배제(Animal-free 배지)하는 것이 최우선입니다.</p>
+<h4 id="5345-단백질-분해효소-proteases"><a class="header" href="#5345-단백질-분해효소-proteases">5.3.4.5 단백질 분해효소 (Proteases)</a></h4>
+<p>세포 사멸 및 파쇄 과정에서 방출되는 숙주 유래 프로테아제는 표적 단백질의 힌지 절단 및 품질 저하를 유발하므로 저온 운전, 신속한 1차 포획(Capture) 크로마토그래피로 조기에 제거합니다.</p>
+<h4 id="5346-기타-공정-및-분해-불순물-관리"><a class="header" href="#5346-기타-공정-및-분해-불순물-관리">5.3.4.6 기타 공정 및 분해 불순물 관리</a></h4>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">불순물 종류</th><th style="text-align: left">생성 원인 및 메커니즘</th><th style="text-align: left">주요 분석 및 제거 기법</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>탈아미드화 형태<br>(Deamidated forms)</strong></td><td style="text-align: left">• Asn/Gln 잔기가 아스파르트산/이소아스파르트산으로 가수분해 전환<br>• 음전하 증가</td><td style="text-align: left">CEX-HPLC, cIEF, 펩타이드 매핑 LC-MS/MS</td></tr>
+<tr><td style="text-align: left"><strong>산화 형태<br>(Oxidized forms)</strong></td><td style="text-align: left">• Met, Trp, Cys 잔기의 활성산소종(ROS) 산화<br>• 소수성 및 국소 구조 변화</td><td style="text-align: left">RP-HPLC, HIC-HPLC, 펩타이드 매핑 LC-MS</td></tr>
+<tr><td style="text-align: left"><strong>카바밀화 형태<br>(Carbamylated forms)</strong></td><td style="text-align: left">• 우레아 용액 분해로 생성된 시안산염(Cyanate)이 1차 아민과 반응<br>• 전하 변이 유발</td><td style="text-align: left">탈이온화 혼합수지 처리 우레아 사용, CEX, IEF</td></tr>
+<tr><td style="text-align: left"><strong>응집체<br>(Aggregates / HMWS)</strong></td><td style="text-align: left">• 소수성 상호작용 또는 비고유 이황화 결합에 의한 다량체 형성<br>• <strong>강력한 면역원성 유발 요인</strong></td><td style="text-align: left">SEC-HPLC, SEC-MALS, AUC, 광차단법(LO), MFI</td></tr>
+<tr><td style="text-align: left"><strong>불일치 이황화 변이체<br>(Misfolded / Scrambled)</strong></td><td style="text-align: left">• 리폴딩 오류 또는 염기성 조건 하 이황화 결합 셔플링</td><td style="text-align: left">비환원 펩타이드 매핑 LC-MS, CEX, RP-HPLC</td></tr>
+<tr><td style="text-align: left"><strong>절단 형태<br>(Fragmented forms / LMWS)</strong></td><td style="text-align: left">• 펩타이드 결합 가수분해 또는 라디칼 공격에 의한 단편화</td><td style="text-align: left">환원/비환원 CE-SDS, RP-HPLC-MS</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="54-신규-및-첨단-기법-emerging-methods"><a class="header" href="#54-신규-및-첨단-기법-emerging-methods">5.4 신규 및 첨단 기법 (Emerging Methods)</a></h2>
+<p>최근에는 물리화학적 스트레스(온도, 계면활성제 농도, 유전율 변화 등)를 가한 상태에서 표적 단백질의 구조적 변형 궤적을 실시간으로 추적하는 **동적 스트레스 섭동 분석법(Perturbation &amp; Stress-response Spectroscopy)**이 바이오시밀러 동등성 평가의 새로운 지평을 열고 있습니다.</p>
+<p>예를 들어, 비이온성 계면활성제 농도 구배에 따른 트립토판 고유 형광의 최대 방출 파장 이동($\lambda_{\max}$) 및 형광 강도($I_{\max}$) 변화의 95% 신뢰구간(CI)을 대조함으로써, 정적 상태에서는 포착하기 어려운 미세한 입체구조적 유연성 및 동역학적 안정성 차이까지 직교적으로 입증할 수 있습니다.</p>
+<h2 id="제6장-중요-품질특성-cqas"><a class="header" href="#제6장-중요-품질특성-cqas">제6장 중요 품질특성 (CQAs)</a></h2>
+<blockquote>
+<p>“신의 속성들은 그분이 무엇이며 누구인지를 우리에게 계시해 준다.”<br>— <strong>윌리엄 에임스(William Ames)</strong></p>
+</blockquote>
+<hr>
+<h2 id="61-배경"><a class="header" href="#61-배경">6.1 배경</a></h2>
+<p>바이오시밀러의 동등성(Biosimilarity) 입증은 **중요 품질특성(Critical Quality Attributes, CQAs)**의 체계적 식별과 선별에서 출발합니다. CQAs는 바이오시밀러티 사면체(제4장 참조)의 네 가지 핵심 기둥인 **동일성(Identity), 순도(Purity), 역가/효능(Potency), 안전성(Safety)**에 직접적인 영향을 미치는 물리화학적·생물학적 속성들입니다.</p>
+<p>바이오시밀러 개발에서는 면역원성, 임상적 안전성 및 유효성에 미치는 영향이 가장 중점적으로 비교·평가되지만, 모든 품질 속성에 대해 동일한 수준의 임상적 증거를 사전에 확보하는 것은 불가능합니다. 바로 이러한 이유로 규제기관(FDA, EMA 등)은 바이오시밀러 개발사에게 과학적 위험도에 기반한 **CQA 위험 평가 매트릭스(CQA Risk Assessment Matrix)**를 구축할 것을 의무화하고 있습니다.</p>
+<p><strong>[참고]</strong></p>
+<blockquote>
+<h2 id="ich-가이드라인에서의-cqa-정의"><a class="header" href="#ich-가이드라인에서의-cqa-정의">ICH 가이드라인에서의 CQA 정의</a></h2>
+<ul>
+<li><strong>ICH Q8(R2) 의약품 개발</strong>: “원하는 제품 품질을 보장하기 위해 적절한 한계, 범위 또는 분포 내에 있어야 하는 물리적, 화학적, 생물학적 또는 미생물학적 성질이나 특성(A physical, chemical, biological or microbiological property or characteristic that should be within an appropriate limit, range, or distribution to ensure the desired product quality).”</li>
+<li><strong>ICH Q11 원료의약품 개발</strong>: “제조공정 개발은 원료의약품과 관련된 잠재적 CQAs를 식별하고 관리 전략을 수립하는 것을 포함해야 한다.”</li>
+<li><strong>ICH Q7 원료의약품 GMP</strong>: “원료의약품의 품질에 결정적인 영향을 미치는 중요 제품 속성들을 명확히 정의해야 한다.”</li>
+</ul>
+</blockquote>
+<pre><code>[ 품질목표제품프로파일 (QTPP) ]
+         │
+         ▼
 [ 중요 품질특성 (CQAs) 식별 및 순위화 ]
-│
-▼
+         │
+         ▼
 [ 공정 위험 평가 (CPP 및 CMA 도출) ]
-│
-▼
+         │
+         ▼
 [ 설계 공간 (Design Space) 구축 (선택적) ]
-│
-▼
+         │
+         ▼
 [ 위험기반 관리 전략 (Control Strategy) 수립 ]
-│
-▼
-[ 지속적 공정 검증 (CPV) 및 전주기 관리 ]</p>
-<pre><code>
-### QbD 패러다임과 바이오시밀러
-
-미국 FDA의 관점에서 바이오시밀러 후보 물질과 오리지널 참조의약품 간에 **잔여 불확실성(Residual Uncertainty)**이 완전히 해소되고, 임상적으로 의미 있는 차이가 없음이 입증될 때 비로소 바이오시밀러로서의 최종 승인이 이루어집니다. 이 목표를 달성하는 핵심 경로는 **설계 기반 품질(Quality by Design, QbD)** 패러다임에 입각한 위험 기반 접근법(Risk-based approach)입니다.
-
-신약(Stand-alone new drug) 개발 시 CQAs는 비임상 및 임상 연구를 통해 점진적으로 확립되지만, **바이오시밀러의 CQAs**는 오리지널 참조의약품에 대한 철저한 **역설계(Reverse engineering)**, 광범위한 문헌 고찰, 그리고 축적된 임상 안전성·유효성 데이터에 기반하여 초기부터 고도로 정밀하게 정의됩니다.
-
----
-
-## 6.2 QbD 워크플로우
-
-QbD 작업흐름은 먼저 **품질목표제품프로파일(QTPP)** 문서에 환자 중심의 표적 임상 성능을 정의하는 것에서 시작합니다. 구조적·기능적 특성분석을 통해 오리지널 의약품의 품질 범위를 완벽히 규명하고, 이를 QTPP와 CQAs에 논리적으로 연결합니다.
-
-::: {.callout-tip}
-## 바이오시밀러 CQA 평가 시 유념할 점
-신약 개발에서는 단일 분자의 특성을 확인하기 위해 임상시험을 반복하지만, 바이오시밀러는 오리지널 제품의 변동성(Lot-to-lot variability) 범위를 정밀 분석하여 동등성 기준을 설정합니다. 모든 품질 속성이 오리지널과 $100\%$ 완벽히 일치할 수는 없으므로, 어떤 차이가 임상적으로 무시 가능한 **수용 가능한 차이(Acceptable differences)**인지, 혹은 효능·안전성에 직결되는 **결정적 차이(Critical differences)**인지를 과학적으로 명확히 판별해야 합니다.
-:::
-
----
-
-## 6.3 위험 평가 프로세스 (Risk Assessment Process)
-
-ICH Q9(품질위험관리)에 따른 CQA 위험 평가는 다음과 같은 3단계 모델로 진행됩니다:
-
-1. **위험 식별 (Risk Identification)**: 이시카와(Ishikawa/어골도) 다이어그램 등을 활용하여 제품 품질 및 공정 변수 간의 논리적 연결을 가시화하고, 구체적인 **위험 질문(Risk Question)**을 공식화합니다.
-2. **위험 분석 (Risk Analysis)**: 정량적 위험 평가 도구를 적용하여 속성별 위험 점수(Risk Priority Number, RPN)를 산출합니다.
-3. **위험 평가 (Risk Evaluation)**: 사전에 정의된 임계값($T$)을 적용하여 최종 CQAs를 확정하고 우선순위를 부여합니다.
-
-### 6.3.1 위험 질문 정의 및 목표 연계
-
-초기 공정 개발에서 위험 평가는 주로 **연역적 접근(Top-down: 무엇이 제품의 임상적 성능 실패를 초래하는가?)**을 따르며, 이시카와 다이어그램을 통해 가능한 원인을 역추적합니다. 반면 공정 개발 단계의 위험 평가는 **귀납적 접근(Bottom-up: 제조공정에서 무엇이 잘못될 수 있는가?)**을 취합니다.
-
-배양 및 정제 공정에서 수많은 공정 변수는 크게 **운전/처리 매개변수(Processing parameters)**와 **세포 생리학적 매개변수(Cell physiology parameters; 비증식속도, 비생산속도 등)**로 분류되며, 이들이 제품 품질(CQAs)에 미치는 작용 기전을 구조화하여 평가합니다.
-
----
-
-### 6.3.2 맞춤형 위험 평가 도구의 개발
-
-전통적인 위험 평가(FMEA)는 심각도(Severity)와 발생빈도(Occurrence), 검출력(Detection)을 곱하여 평가하지만, 바이오시밀러 초기 개발 단계에서는 발생빈도나 검출력 대신 **불확실성(Uncertainty)**과 **편차 허용도(Deviation)** 또는 **복잡성(Complexity)**을 도입한 맞춤형 위험 지수 산출 모델이 훨씬 효과적입니다.
-
-$$\text{RPN}_{\text{CQA}} = \text{Severity (I)} \times \text{Uncertainty (U)} \times \text{Deviation (D)}$$
-
-* **심각도 (Impact/Severity, 1–5점 또는 2–20점)**: 해당 속성이 안전성, 효능, 면역원성, PK/PD에 미치는 임상적 악영향의 정도
-* **불확실성 (Uncertainty, 1–5점 또는 1–7점)**: 해당 속성에 대한 과학적 지식 및 문헌/실험 데이터의 신뢰도 수준
-* **편차 허용도 (Deviation, 1–5점)**: 오리지널 참조의약품 품질 프로파일 대비 수용 가능한 변동의 여유도 및 하류 정제공정에서의 제거 용량(Clearance capacity)
-
-| 모델 구분 | CQA 평가 시 결정적 속성 비율 | CPP 평가 시 결정적 속성 비율 |
-| :--- | :---: | :---: |
-| **2인자 모델 ($\text{Severity} \times \text{Uncertainty}$)** | $67\%$ | $53\%$ |
-| **3인자 모델 ($\text{Severity} \times \text{Uncertainty} \times \text{Deviation/Complexity}$)** | **$50\%$** | **$39\%$** |
-
-&gt; *주: 3인자 모델 도입 시 불필요한 과대평가를 배제하고 핵심 결정적 속성에 실험적 역량을 집중할 수 있습니다.*
-
----
-
-### 6.3.3 위험 평가를 위한 임계값(Threshold) 정의
-
-결정성 판정을 위한 임계값($T$)은 위험 평가 도구에 포함된 인자의 수($n$)에 따라 유동적으로 설정되어야 일관된 판별력을 유지합니다:
-
-$$T = \frac{1}{n} \times \text{RPN}_{\max}$$
-
-| 임계값 계산 공식 | CQA 위험 평가 (2인자 / 3인자) | CPP 위험 평가 (2인자 / 3인자) |
-| :--- | :---: | :---: |
-| $T = \frac{1}{5} \text{RPN}_{\max}$ | $89\% \;/\; 78\%$ | $99\% \;/\; 72\%$ |
-| **$T = \frac{1}{n} \text{RPN}_{\max}$ (권장)** | **$89\% \;/\; 50\%$** | **$81\% \;/\; 39\%$** |
-| $T = \frac{1}{2} \text{RPN}_{\max}$ | $67\% \;/\; 11\%$ | $53\% \;/\; 6\%$ |
-
----
-
-## 6.4 위험 평가의 반복 및 전주기 관리
-
-위험 평가는 일회성 문서 작업이 아니라 의약품 전주기(Life-cycle)에 걸쳐 지식이 축적됨에 따라 지속적으로 갱신되는 **반복적 프로세스(Iterative process)**입니다. 초기 평가에서 비결정적(Non-critical)으로 분류된 속성이라 하더라도, 공정 변경이나 새로운 임상 데이터가 확보되면 언제든지 CQA로 재평가될 수 있으므로 지속적인 모니터링이 요구됩니다.
-
----
-
-## 6.5 개발 실무 사례
-
-### 6.5.1 CQA 평가 실무 매트릭스
-
-바이오시밀러 후보 물질의 품질 속성별 CQA 판정을 위한 정량적 채점 기준은 다음과 같이 확립됩니다:
-
-#### 1. 불확실성 척도 (Uncertainty Scale)
-
-| 등급 | 불확실성 수준 | 설명 (변이체 및 숙주 유래 불순물) | 설명 (공정 원자재 및 침출물) |
-| :---: | :---: | :--- | :--- |
-| **7** | 매우 높음 (Very High) | 정보 없음 (신규 변이체/미지의 불순물) | 정보 없음 (신규 물질) |
-| **5** | 높음 (High) | 유사/동일 계열 분자의 발표된 외부 문헌만 존재 | 타 제품에서 보고된 성분 (외부 데이터) |
-| **3** | 중간 (Moderate) | 해당 분자의 비임상 또는 *in vitro* 시험관 데이터 확보 | 유사 제품에서 입증된 성분 (예: 침출물) |
-| **2** | 낮음 (Low) | 임상시험용 배치(Lot)에서 안전성/PK가 확인됨 | 임상시험 원자재로 사용 이력 있음 |
-| **1** | 매우 낮음 (Very Low) | 해당 변이체의 임상적 영향이 완전히 규명됨 | GRAS(안전원료인정) 또는 임상적 안전성 입증 |
-
-2. 임상적 영향도 척도 (Impact / Severity Scale)
-
-| 영향 등급 (점수) | 생물학적 활성 (Bioactivity) | 약동학 / 약력학 (PK/PD) | 면역원성 (Immunogenicity) | 임상적 안전성 (Safety) |
-| :---: | :--- | :--- | :--- | :--- |
-| **매우 높음 (20)** | 활성 변화 $&gt; 100\%$ | PK 변화 $&gt; 40\%$ | 항약물항체(ADA) 대량 유발 및 효능 상실 | **비가역적 이상반응(Irreversible AEs)** |
-| **높음 (16)** | 활성 변화 $40\%\text{--}100\%$ | PD에 영향 주는 PK 변화 $20\%\text{--}40\%$ | ADA 검출 및 중화 항체 반응 관찰 | 가역적 중증 이상반응 (Reversible AEs) |
-| **중간 (12)** | 활성 변화 $20\%\text{--}40\%$ | PD 영향 없는 PK 변화 $20\%\text{--}40\%$ | ADA 검출되나 임상적 관리 가능 | 경증~중등도 관리 가능 이상반응 |
-| **낮음 (4)** | 활성 변화 $&lt; 20\%$ | PK 변화 $&lt; 20\%$ (PD 무영향) | 미미한 ADA 반응 (임상적 영향 미미) | 경미하고 일시적인 이상반응 |
-| **없음 (2)** | 변화 없음 | PK/PD 변화 없음 | ADA 미검출 | 이상반응 없음 |
-
-3. 심각도-불확실성 위험 매트릭스 및 CQA 판정 (RPN)
-
-| 불확실성 \ 영향도 | 없음 (2) | 낮음 (4) | 중간 (12) | 높음 (16) | 매우 높음 (20) |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **매우 낮음 (1)** | 2 | 4 | 12 | **16** | **20** |
-| **낮음 (2)** | 4 | 8 | **24** | **32** | **40** |
-| **중간 (3)** | 6 | 12 | **36** | **48** | **60** |
-| **높음 (5)** | 10 | **20** | **60** | **80** | **100** |
-| **매우 높음 (7)** | **14** | **28** | **84** | **112** | **140** |
-
-&gt; *판정 기준: $\text{RPN} \ge 13$ 인 경우 **CQA(중요 품질특성)**로 지정(굵은 글씨).*
-
----
-
-### 6.5.2 통계적 분석 유사성 평가 계층 (FDA Tier System)
-
-FDA는 분석적 동등성 평가 시 품질 속성의 중요도에 따라 3단계 통계 계층(Statistical Tiers)을 적용할 것을 권고합니다:
-
-| 계층 구분 (Tier) | 통계적 분석 방법론 | 대상 품질 속성 (CQAs) |
-| :---: | :--- | :--- |
-| **Tier 1 (등가성 시험)**&lt;br&gt;Equivalence Test | • 동등성 검정 마진($\pm 1.5 \sigma_R$) 기반 90% 신뢰구간 평가 | • 임상 효능/MoA에 직결되는 핵심 속성 (예: 역가 시험, 수용체 결합 친화도, 주성분 단백질 함량) |
-| **Tier 2 (품질 범위 분석)**&lt;br&gt;Quality Range | • 참조의약품의 품질 범위($\mu_R \pm 3\sigma_R$) 내 포함 비율($\ge 90\%$) 평가 | • 순도, 전하 변이체(CEX), 고/저분자량 변이체(SEC), N-글리칸(푸코실화, 갈락토실화) 등 |
-| **Tier 3 (정성적/시각적 비교)**&lt;br&gt;Qualitative Comparison | • 크로마토그램/스펙트럼의 시각적 오버레이 및 정성적 비교 | • 1차 서열, 고차 구조(CD, NMR, FTIR), 펩타이드 매핑 지문, 제형 속성 |
-
----
-
-### 6.5.3 필그라스팀(Filgrastim) 바이오시밀러 CQA 매트릭스
-
-| 품질 속성 (Quality Attribute) | 임상적 연관성 | 결정성 순위 | 정밀 분석 및 시험 방법 |
-| :--- | :---: | :---: | :--- |
-| **일차 구조 (Primary Structure)** | 유효성, 안전성, 면역원성 | **매우 높음** | LC-ESI-MS 분자량 측정 |
-| **면역학적 동일성** | 유효성, 안전성 | **매우 높음** | 웨스턴 블롯 (Western Blotting) |
-| **이황화 결합 및 아미노산 서열** | 유효성, 면역원성 | **매우 높음** | 환원/비환원 펩타이드 매핑 (LC-MS/MS) |
-| **N-/C-말단 서열 무결성** | 유효성, 면역원성 | **매우 높음** | MALDI-ISD 및 MS/MS 시퀀싱 |
-| **아미노산 조성 (AAA)** | 동일성, 함량 | **매우 높음** | 아미노산 자동 분석기 |
-| **등전점 (pI)** | 동일성, 순도 | **매우 높음** | 모세관 등전점 전기영동 (cIEF) |
-| **G-CSF 수용체 결합 친화도** | 효능, 유효성 | **매우 높음** | 수용체 결합 ELISA / SPR |
-| *in vitro* 생물학적 활성 (Potency) | 임상 유효성 | **매우 높음** | M-NFS-60 세포 증식 Bioassay |
-| **단백질 농도 및 함량** | 임상 유효성 | **매우 높음** | RP-HPLC 및 UV $A_{280}$ |
-| **미립자/불용성 미립자 (Sub-visible)** | 면역원성, 안전성 | **높음** | 광차단법 (USP &lt;787&gt;/&lt;788&gt;), MFI |
-| **고차 구조 (3D/2D HOS)** | 유효성, 면역원성 | **높음** | 2D $^{1}\text{H}\text{-}^{15}\text{N}$ HSQC NMR, 1D $^1\text{H}$ NMR |
-| **3차 구조 및 열안정성** | 유효성, 구조안정성 | **높음** | 고유 형광 분광법, DSC |
-| **2차 구조 무결성** | 구조 동일성 | **높음** | Far-UV 및 Near-UV CD 분광법 |
-| **산화 변이체 (Met-O)** | 유효성, 순도 | **높음** | RP-HPLC, HIC-HPLC |
-| **숙주세포 유래 단백질 (HCP)** | 면역원성 | **높음** | HCP ELISA, 2D-Western Blot |
-| **숙주세포 잔류 DNA** | 발암성, 안전성 | **높음** | 정량적 PCR (qPCR) |
-| **가용성 응집체 (HMWS)** | 면역원성 | **높음** | SEC-HPLC, AUC, SEC-MALS |
-| **공정 침출물 및 텅스텐** | 안전성, 면역원성 | **높음** | ICP-MS (미량 금속 원소 분석) |
-| **숙시닐/fMet1 변이체** | 제품 변이체 | 낮음 | LC-MS |
-| **아세틸화/탈아미드화 변이체** | 전하 변이체 | 낮음 | CEX-HPLC, cIEF, RP-HPLC |
-| **제형 속성 (pH, 삼투압, 소르비톨)** | 제형 안정성 | 비결정적 | 삼투압계, pH 미터, HPLC |
-
----
-
-### 6.5.4 단클론항체(mAbs) 품질 속성 및 특성분석 종합 매트릭스
-
-| 대분류 | 세부 품질 속성 (Quality Attributes) | 대표적 분석 및 시험 방법 |
-| :--- | :--- | :--- |
-| **물리화학적 특성분석** | | |
-| • 1차 구조 및 서열 | 아미노산 서열 전장 검증, Intact mAb 및 HC/LC 질량 | 환원/비환원 RP-HPLC-ESI-MS 펩타이드 매핑, intact LC-MS |
-| • 이황화 결합 및 유리 티올 | 분자 내/간 이황화 브릿지 연결, 유리 티올 함량 | 비환원 펩타이드 매핑 LC-MS, Ellman 분석 |
-| • 고차 구조 (HOS) | 2차 및 3차 입체구조, 수소-중수소 교환 | CD, FTIR, HDX-MS, 2D NMR, X선 결정학 |
-| • 열역학적 입체안정성 | 도메인별 전이 온도($T_m1, T_m2, T_m3$), 변성 엔탈피 | 시차주사열량측정법 (DSC) |
-| • 전하 이질성 (Charge variants) | 산성 변이체(탈아미드화), 염기성 변이체(C-말단 Lys), 프롤린 아미드화 | CEX-HPLC, cIEF, 붕산 친화 크로마토그래피 |
-| • 아미노산 변형체 | Trp/Met 산화, Asn 탈아미드화, 당화(Glycation) | RP-HPLC-UV/MS 펩타이드 매핑 |
-| • N-글리칸 당화 프로파일 | 코어 푸코실화, 고만노스(Man5), 갈락토실화(G0F/G1F/G2F), 시알릴화(Neu5Ac/Neu5Gc) | HILIC-UPLC-FLR/MS, HPAEC-PAD (단당류/시알산) |
-| • 크기 이질성 및 응집체 | 단량체, 고분자량 응집체(HMWS), 저분자량 절단체(LMWS) | SEC-HPLC, AF4 (비대칭 흐름 장-흐름 분획법) |
-| • 사슬 단편화 및 순도 | Heavy chain, Light chain, 비당화 HC, 힌지 절단편 | 환원/비환원 CE-SDS, SDS-PAGE |
-| • 미립자 및 외관 | 육안 불가 미립자($\ge 10\,\mu\text{m}, \ge 25\,\mu\text{m}$), 가시 입자, 성상 | 광차단법 (LO), MFI, 육안 검사 |
-| **기능적 특성분석** | | |
-| • 표적 항원 결합 | 표적 항원(예: CD20, TNF-$\alpha$, HER2) 결합 친화도($K_D$) | 표면 플라즈몬 공명 (SPR), ELISA |
-| • Fc 수용체 결합 친화도 | $\text{Fc}\gamma\text{RIa, Fc}\gamma\text{RIIa, Fc}\gamma\text{RIIIa(V158/F158), FcRn}$ 결합력 | SPR (Biacore), BLI (Octet) |
-| • 이펙터 기능 (Effector MoA) | 항체 의존성 세포독성(ADCC), 보체 의존성 세포독성(CDC) | 세포 기반 ADCC Bioassay, CDC Bioassay |
-| • 세포자멸사 유도 활성 | 표적 세포 증식 억제 및 Apoptosis 유도 활성 | 세포 기반 Apoptosis 측정법 (Annexin V/PI) |
-
-::: {.callout-important}
-## 단클론항체 CQA 결정성 분류 가이드라인
-* **결정적 (Critical CQA)**: **고만노스형 글리칸** 및 **코어 탈푸코실화**는 $\text{Fc}\gamma\text{RIIIa}$ 결합 친화도와 ADCC 활성 및 생체 내 청산율(Clearance)을 극적으로 변화시키므로 반드시 엄격하게 오리지널과 일치시켜야 하는 핵심 CQA입니다.
-* **결정성 불명확 (Criticality Unclear)**: 일부 갈락토실화 및 시알릴화 수준은 표적 질환 및 MoA에 따라 CDC 활성에 영향을 줄 수 있으나, 단독 작용 시 임상적 차이를 유발하지 않을 수 있으므로 기능 분석과 결합하여 위험도를 개별 평가합니다.
-* **비결정적 (Not Critical)**: **C-말단 라이신 불균일성(Lysine clipping)**은 체내 투여 후 순환 혈액 내의 내인성 카복시펩티다아제에 의해 수 분 내에 즉각적으로 제거되므로 항체의 체내 동태 및 유효성에 영향을 미치지 않는 대표적인 비결정적 속성입니다.
-:::
-
-## 제7장 안전성 유사성 (Safety Similarity)
-
-&gt; *"이 쐐기풀 같은 위험 속에서 우리는 안전이라는 꽃을 꺾는다."*  
-&gt; — 윌리엄 셰익스피어 (William Shakespeare)
-
-## 7.1 배경
-
-바이오시밀러 의약품의 안전성은 오랫동안 규제 당국과 학계, 산업계 전반에서 가장 뜨거운 논쟁거리 중 하나였다. 오리지널 제약사들은 안전성 차이 가능성을 지속적으로 제기하며 임상의, 환자, 보건의료 전문가들에게 바이오시밀러 처방에 대한 주의를 환기해 왔다. 그러나 바이오시밀러는 유럽 시장에 성공적으로 안착한 이래 미국 및 글로벌 시장에서도 탄탄한 규제적·임상적 입지를 굳혀가고 있다.
-
-단백질 치료제에서 가장 핵심적인 안전성 우려 요인은 바로 **면역원성(Immunogenicity, 약물 투여에 의해 유발되는 면역반응)**이다. 치료용 단백질은 재조합 기술 적용 여부와 관계없이, 인체 면역계가 이를 '비자기(Non-self, 외래 이물질)'로 인식할 경우 면역반응을 촉발할 수 있다. 
-
-환자에게 투여된 치료용 단백질은 항원제시세포(Antigen-Presenting Cells, APC)에 의해 섭취(Endocytosis)된 후 펩타이드 조각으로 가공 및 분해된다. 흉선(Thymus)에서 성숙한 T 세포(T-cell)는 APC 표면의 주조직적합성복합체(Major Histocompatibility Complex, MHC) 분자 홈에 제시된 외래 펩타이드를 인식하여 결합한다. T 세포가 이 펩타이드를 비자기로 인식하여 활성화되면, B 세포(B-cell) 증식과 분화를 촉진하는 사이토카인을 분비한다. 
-
-B 세포와 T 세포는 모두 후천성(적응) 면역계를 구성하지만, B 세포는 세포 표면에 발현된 면역글로불린 수용체(BCR)를 통해 단백질의 3차원 입체구조(Conformational epitope)와 직접 상호작용한다. 활성화된 B 세포는 형질세포로 분화하여 단백질 항원에 특이적으로 결합하는 항체를 분비하며, 이 항체는 보체계(Complement system) 활성화 및 대식세포(Macrophage) 등 선천 면역 세포를 동원하여 표적 항원을 포획·제거한다.
-
-외래 단백질에 대한 이러한 전형적인 면역반응은 **고전적 체액성 면역반응(Classical Humoral Immune Response)**이라 불린다. 이 과정은 다양한 동종형(Isotype)의 고친화성 항체 생성과 항원 재노출 시 신속하고 강력한 면역반응을 유도하는 기억 세포(Memory cell) 형성으로 이어진다(예방접종의 기본 원리와 동일). 
-
-약물에 의해 유도된 항체는 임상적으로 경미한 영향(단순한 항체 형성 반응)부터 치료 효과를 완전히 무력화하는 중화 반응(Neutralization)에 이르기까지 매우 다양한 결과를 초래할 수 있다.
-
-치료용 단백질 중 에리스로포이에틴(EPO), 과립구-대식세포 콜로니 자극인자(GM-CSF), 혈소판형성촉진인자/거핵세포 성장·발달인자(TPO/MGDF) 등에 대해 생성된 항체는 치명적인 임상 결과를 초래할 수 있다. 약물로 투여된 외래 단백질뿐만 아니라 체내에 존재하는 필수적인 내인성 단백질(Endogenous protein)까지 교차 결합하여 차단함으로써 심각한 결핍 질환을 유발하기 때문이다. 
-
-반면 인슐린(Insulin), 제VIII인자(Factor VIII) 및 제IX인자(Factor IX), 인터페론(Interferon) 등 일부 유전공학 단백질에 대한 항체 형성은 치명적인 독성을 유발하지 않는 경우가 많으며, 항체가 존재하는 상태에서도 투여 용량을 조절하면서 치료를 지속하기도 한다. 
-
-단클론항체(Monoclonal Antibodies, mAbs)에 대한 항체 형성은 최초 임상 적용 이래 지속적으로 관찰되어 왔다. 특히 쥣과(Murine) 또는 키메라(Chimeric) 유래 서열을 포함할 때 발생률이 높았다. 관찰되는 유해반응은 주입 중 발생하는 전신 반응, 주사 부위 국소 반응, 또는 급성 과민반응(일반적으로 약물 특이적 항체 비의존성) 등이 있다. 완전한 아나필락시스성(Anaphylactic) 면역반응이나 중증 알레르기 반응은 재조합 DNA 기술의 발달로 단백질 정제도가 획기적으로 개선되고 항체 골격이 완전 인간화(Humanized/Fully human)됨에 따라 점차 드물어지고 있다.
-
-생성된 항체 중 **중화항체(Neutralizing Antibodies, NAbs)**는 다양한 메커니즘으로 작용한다:
-1. 약물의 생물학적 활성 부위(리간드-수용체 결합 부위 등)에 직접 결합하여 차단
-2. 활성 부위와 떨어져 있으나 입체구조적 장애(Steric hindrance) 또는 알로스테릭(Allosteric) 변화를 일으켜 상호작용을 방해
-
-반면 **비중화 항체(Non-neutralizing Antibodies, 결합 항체)**는 생물학적 활성 부위에 직접적인 영향을 주지 않는 에피토프에 결합한다. 그러나 표적 결합을 직접 저해하지 않더라도, 면역 복합체(Immune complex) 형성을 촉진하여 약물의 체내 청소율(Clearance)을 증가시키고 약동학(PK) 및 생체이용률을 감소시킴으로써 궁극적으로 중화항체와 동일한 치료 실패를 유발할 수 있다.
-
-바이오의약품이 면역원성을 나타낼 때 환자에게 장기간 반복 투여하면 항-약물 항체(Anti-Drug Antibodies, ADAs) 생성 위험이 급격히 증가한다. ADAs는 IgE 매개 즉각형 과민반응(아나필락시스)을 유발하거나, 약물의 PK 프로파일을 변형시키며, 표적 수용체 결합을 차단하여 약효를 완전히 상실시킬 수 있다. 높은 역가(High titer)의 중화 IgG 항체는 치료 효과를 급격히 저하시키며, 환자 고유의 내인성 단백질과 교차 반응할 경우 생명을 위협하는 심각한 자가면역 질환을 초래한다.
-
-생성된 항체의 유형과 무관하게, 치료용 단백질이 유도하는 면역반응은 규제 당국의 안전성 및 유효성 심사에서 가장 핵심적인 평가 항목이다. 바이오시밀러와 오리지널(참조의약품) 간의 면역원성 동등성을 비교·평가하기 위한 가이드라인들은 다요인적 접근법(Multifactorial approach)에 기반하고 있다. 관여하는 면역학적 기전, 면역반응에 영향을 주는 다양한 내재적·외재적 요인, 항체 발현 수준 및 역가, 이상반응의 발생 빈도 등을 종합적으로 평가해야 한다. 
-
-특정 단일 시험법만을 일률적으로 규정할 수는 없으나, 임상시험 개시 전 면역원성 위험 관리 전략이 정립되어야 하며, 중추적(Pivotal) 임상시험 및 시판 후 위험관리계획(Risk Management Plan, RMP) 틀 내에서 면역원성 평가가 체계적으로 수행되어야 한다.
-
-::: {.callout-note}
-### 임상적으로 유의미한 면역원성 (Clinically Relevant Immunogenicity)
-면역원성은 치료용 단백질의 안전성 또는 유효성에 실질적인 변화를 초래할 때 임상적으로 유의미한 문제로 간주된다:
-- 항체가 약물의 생체 내 분포 및 대사(PK/PD)를 유의미하게 변화시키는 경우
-- 항체가 약물의 치료 효과를 감소시키거나 소멸시키는 경우
-- 항체가 체내 필수 내인성 단백질과 교차반응하여 결핍을 유발하는 경우
-- 항체가 중증 알레르기 또는 아나필락시스 반응을 촉발하는 경우
-:::
-
-## 7.2 면역원성 (Immunogenicity)
-
-인체 유래 서열과 동일한 단백질이라 하더라도 반복 투여 시 일부 환자에서 자가 항원에 대한 면역 관용(Immune tolerance)이 파괴되어 체액성 면역반응이 유도될 수 있다는 사실은 널리 알려져 있다. 특히 단백질이 응집(Aggregation)되거나 부분적으로 변성(Denaturation)될 때 면역 반응 유발 위험이 크게 높아진다.
-
-대다수 바이오의약품에서 유도된 면역반응은 무증상이거나 임상적 영향이 미미하지만, ADAs(특히 중화항체)는 환자에게 다음과 같은 중대한 위험을 초래할 수 있다:
-
-1. **약동학(PK) 및 생체이용률 저하**: 약물 청소율 증가로 인해 치료 효능이 저하되어 투여량을 증량해야 하거나 대체 치료법으로 전환해야 한다.
-2. **면역 매개성 부작용**: 면역 복합체 질환(Serum sickness 등), 주입 관련 알레르기 반응, 중증 자가면역 반응을 유발한다.
-3. **내인성 단백질 교차반응**: EPO나 TPO처럼 체내 대체 불가능한 필수 조혈 인자와 교차반응할 경우 생명을 위협하는 이상사례가 발생한다. 
-   - 재조합 인체 에리스로포이에틴(rHuEPO) 제형 변경 후 발생한 **순수 적혈구 무형성증(Pure Red Cell Aplasia, PRCA)** 집단 발병 사례가 대표적이다.
-   - PEG화 거핵세포 성장·발달인자(PEG-rHuMGDF) 투여 후 생성된 항체가 내인성 TPO/MGDF와 교차반응하여 심각한 난치성 혈소판감소증(Thrombocytopenia)을 초래한 바 있다.
-
-미국 FDA 및 유럽 EMA의 가이드라인에 따르면 면역원성 평가는 결합 항체(Binding antibodies, BABs)와 중화항체(Neutralizing antibodies, NABs)를 구분하여 측정해야 한다. BABs는 약물에 결합하지만 중화 활성이 없을 수 있는 반면, NABs는 약물의 생물학적 기능을 직접 저해하므로 임상적 위해성이 훨씬 크다. 
-
-과거 오리지널 제품 개발 당시에 수행된 면역원성 시험법은 분석 민감도와 약물 내성(Drug tolerance)이 낮아 실제보다 면역원성이 과소평가되었을 가능성이 있다. 따라서 바이오시밀러의 면역원성을 오리지널 제품 설명서(Package Insert)에 기재된 과거 수치와 단순 비교해서는 안 되며, 바이오시밀러와 오리지널 참조의약품을 동일한 조건에서 **직접 비교(Head-to-head parallel study)**하는 임상시험을 통해 평가해야 한다. 그렇지 않으면 최신 고감도 분석법을 적용한 바이오시밀러에서 항체 양성률이 인위적으로 더 높게 측정되는 분석적 오류(Artifact)가 발생할 수 있다.
-
-동물 모델(비임상 영장류 포함)은 인간 면역원성을 정확히 예측하지 못한다. 인간 치료용 단백질은 동물 면역계에 외래 이물질로 작용하여 거의 예외 없이 강력한 항체 반응을 유도하기 때문이다. 따라서 동물 면역원성 시험은 약물의 체내 기능 평가, 면역 복합체 형성에 따른 독성학적 변화 관찰, 또는 두 제품 간의 비교 독성학적 반응 동등성을 확인하는 제한적 목적으로만 유용하다.
-
-단백질 응집(Aggregation)은 면역원성 증가를 유발하는 가장 대표적인 요인이다. 따라서 정밀한 응집체 특성분석이 제형 및 품질 평가의 핵심이 되어야 한다.
-
-시판 전 및 시판 후 요구되는 면역원성 데이터의 규모는 바이오시밀러와 참조의약품 간의 분석적 유사성 평가 결과와 오리지널 제품에서 관찰된 면역원성 임상 위험도에 따라 결정된다:
-- **시판 전(Pre-marketing) 연구**: 바이오시밀러와 참조의약품 간의 주요한 면역반응 차이를 검출할 수 있는 통계적 검정력을 갖춘 비교 임상시험.
-- **시판 후(Post-marketing) 연구**: 발생 빈도가 낮은 미세한 차이나 희귀 이상사례를 장기 추적·검출하기 위한 약물감시(Pharmacovigilance) 및 시판 후 조사.
-
-FDA는 면역원성 비교 평가 시 면역학적 반응 차이를 가장 민감하게 감지할 수 있는 면역적격(Immunocompetent) 환자군에서 임상시험을 수행할 것을 권고한다.
-
-| 의약품 | 관찰된 면역 반응 및 임상적 영향 |
-|:---|:---|
-| **rh-GH** (성장호르몬) | 대부분 임상적 영향 없음 (무증상 결합항체) |
-| **rh-인슐린** | 약동학(PK) 프로파일 변경 (체내 분포 및 흡수 속도 지연) |
-| **GM-CSF, IFN-α, IFN-β** | 임상 효능 감소 (환자의 상당수가 치료 6~18개월 내 중화항체 양성(NAbs+)으로 전환되며, 효능 감소는 24개월 시점까지 지연되어 나타날 수 있음) |
-| **나탈리주맙 (Natalizumab)** | 지속적인 항체 형성 시 약물 활성 완전 소멸 |
-| **rh-EPO, PEG-rHuMGDF** | 내인성 인자와 교차반응하여 순수 적혈구 무형성증(PRCA) 또는 중증 혈소판감소증 유발 |
-
-: 여러 재조합 의약품에서 관찰된 면역반응의 임상적 영향 {#tbl-7-1}
-
-| 원료의약품 (INN) | 대표 품목명 | 보고된 면역원성 발생률 (ADA 양성률) |
-|:---|:---|:---:|
-| **Sargramostim** | Leukine | ~95% |
-| **Aldesleukin** | Proleukin | ~74% |
-| **Interferon-β-1b** | Betaferon | 25% ~ 45% |
-| **Interferon-β-1a** | Rebif | 12% ~ 28% |
-| **Infliximab** | Remicade (및 바이오시밀러) | 14% ~ 24% |
-| **Adalimumab** | Humira | ~12% |
-| **Rituximab** | Rituxan | 0% ~ 26% |
-| **Cetuximab** | Erbitux | 3.5% ~ 5% |
-| **Interferon-β-1a** | Avonex | 2% ~ 6% |
-| **Filgrastim, EPO, Trastuzumab 등** | Neupogen, Procrit, Neorecormon, Aranesp, Avastin, Neulasta, Genotropin, Herceptin | 0% ~ 2% |
-
-: 주요 재조합 단백질 및 항체의약품의 면역원성 발생률 {#tbl-7-2}
-
-*(출처: Wadhwa, M., Immunogenicity: What Do We Know and What Can We Measure? EPAR 1, NIBSC-HPA, 2011)*
-
-### 7.2.1 규제 가이드라인
-
-면역원성 평가는 비임상, 임상, 시판 후 단계 전반에 걸친 의약품 안전성 평가의 핵심 축이다. 미국 FDA는 업계용 가이드라인 초안인 『치료용 단백질의 면역원성 평가를 위한 분석법 개발(Assay Development and Validation for Immunogenicity Testing of Therapeutic Protein Products)』을 발간하였으며, 유럽 EMA의 인체용의약품위원회(CHMP) 역시 생명공학 유래 치료용 단백질의 면역원성 평가 가이드라인을 제정하여 운영하고 있다.
-
-면역원성 평가는 **위험 기반 접근법(Risk-based approach)**을 따른다. 체내에 내인성 대응물이 없는 외래 단백질(예: 세균 유래 효소, 식물 유래 단백질)은 면역원성 발생 시 약효 저하가 주요 우려이므로 상대적으로 위험도가 관리 가능한 수준으로 간주된다. 반면 체내 대체 불가능한 필수 고유 단백질과 동일한 서열을 지닌 단백질(예: EPO, TPO, 인슐린)은 항체 교차반응 시 치명적인 자가면역 질환을 초래할 수 있어 최고 수준의 고위험군으로 분류된다.
-
-면역원성 검체 분석에는 **다단계 계층 접근법(Multi-tiered approach)**이 표준적으로 권장된다:
-
-```mermaid
-flowchart TD
+         │
+         ▼
+[ 지속적 공정 검증 (CPV) 및 전주기 관리 ]
+</code></pre>
+<h3 id="qbd-패러다임과-바이오시밀러"><a class="header" href="#qbd-패러다임과-바이오시밀러">QbD 패러다임과 바이오시밀러</a></h3>
+<p>미국 FDA의 관점에서 바이오시밀러 후보 물질과 오리지널 참조의약품 간에 **잔여 불확실성(Residual Uncertainty)**이 완전히 해소되고, 임상적으로 의미 있는 차이가 없음이 입증될 때 비로소 바이오시밀러로서의 최종 승인이 이루어집니다. 이 목표를 달성하는 핵심 경로는 <strong>설계 기반 품질(Quality by Design, QbD)</strong> 패러다임에 입각한 위험 기반 접근법(Risk-based approach)입니다.</p>
+<p>신약(Stand-alone new drug) 개발 시 CQAs는 비임상 및 임상 연구를 통해 점진적으로 확립되지만, <strong>바이오시밀러의 CQAs</strong>는 오리지널 참조의약품에 대한 철저한 <strong>역설계(Reverse engineering)</strong>, 광범위한 문헌 고찰, 그리고 축적된 임상 안전성·유효성 데이터에 기반하여 초기부터 고도로 정밀하게 정의됩니다.</p>
+<hr>
+<h2 id="62-qbd-워크플로우"><a class="header" href="#62-qbd-워크플로우">6.2 QbD 워크플로우</a></h2>
+<p>QbD 작업흐름은 먼저 <strong>품질목표제품프로파일(QTPP)</strong> 문서에 환자 중심의 표적 임상 성능을 정의하는 것에서 시작합니다. 구조적·기능적 특성분석을 통해 오리지널 의약품의 품질 범위를 완벽히 규명하고, 이를 QTPP와 CQAs에 논리적으로 연결합니다.</p>
+<p><strong>[참고]</strong></p>
+<blockquote>
+<h2 id="바이오시밀러-cqa-평가-시-유념할-점"><a class="header" href="#바이오시밀러-cqa-평가-시-유념할-점">바이오시밀러 CQA 평가 시 유념할 점</a></h2>
+<p>신약 개발에서는 단일 분자의 특성을 확인하기 위해 임상시험을 반복하지만, 바이오시밀러는 오리지널 제품의 변동성(Lot-to-lot variability) 범위를 정밀 분석하여 동등성 기준을 설정합니다. 모든 품질 속성이 오리지널과 $100%$ 완벽히 일치할 수는 없으므로, 어떤 차이가 임상적으로 무시 가능한 **수용 가능한 차이(Acceptable differences)**인지, 혹은 효능·안전성에 직결되는 **결정적 차이(Critical differences)**인지를 과학적으로 명확히 판별해야 합니다.</p>
+</blockquote>
+<hr>
+<h2 id="63-위험-평가-프로세스-risk-assessment-process"><a class="header" href="#63-위험-평가-프로세스-risk-assessment-process">6.3 위험 평가 프로세스 (Risk Assessment Process)</a></h2>
+<p>ICH Q9(품질위험관리)에 따른 CQA 위험 평가는 다음과 같은 3단계 모델로 진행됩니다:</p>
+<ol>
+<li><strong>위험 식별 (Risk Identification)</strong>: 이시카와(Ishikawa/어골도) 다이어그램 등을 활용하여 제품 품질 및 공정 변수 간의 논리적 연결을 가시화하고, 구체적인 **위험 질문(Risk Question)**을 공식화합니다.</li>
+<li><strong>위험 분석 (Risk Analysis)</strong>: 정량적 위험 평가 도구를 적용하여 속성별 위험 점수(Risk Priority Number, RPN)를 산출합니다.</li>
+<li><strong>위험 평가 (Risk Evaluation)</strong>: 사전에 정의된 임계값($T$)을 적용하여 최종 CQAs를 확정하고 우선순위를 부여합니다.</li>
+</ol>
+<h3 id="631-위험-질문-정의-및-목표-연계"><a class="header" href="#631-위험-질문-정의-및-목표-연계">6.3.1 위험 질문 정의 및 목표 연계</a></h3>
+<p>초기 공정 개발에서 위험 평가는 주로 **연역적 접근(Top-down: 무엇이 제품의 임상적 성능 실패를 초래하는가?)**을 따르며, 이시카와 다이어그램을 통해 가능한 원인을 역추적합니다. 반면 공정 개발 단계의 위험 평가는 **귀납적 접근(Bottom-up: 제조공정에서 무엇이 잘못될 수 있는가?)**을 취합니다.</p>
+<p>배양 및 정제 공정에서 수많은 공정 변수는 크게 **운전/처리 매개변수(Processing parameters)**와 **세포 생리학적 매개변수(Cell physiology parameters; 비증식속도, 비생산속도 등)**로 분류되며, 이들이 제품 품질(CQAs)에 미치는 작용 기전을 구조화하여 평가합니다.</p>
+<hr>
+<h3 id="632-맞춤형-위험-평가-도구의-개발"><a class="header" href="#632-맞춤형-위험-평가-도구의-개발">6.3.2 맞춤형 위험 평가 도구의 개발</a></h3>
+<p>전통적인 위험 평가(FMEA)는 심각도(Severity)와 발생빈도(Occurrence), 검출력(Detection)을 곱하여 평가하지만, 바이오시밀러 초기 개발 단계에서는 발생빈도나 검출력 대신 **불확실성(Uncertainty)**과 <strong>편차 허용도(Deviation)</strong> 또는 **복잡성(Complexity)**을 도입한 맞춤형 위험 지수 산출 모델이 훨씬 효과적입니다.</p>
+<p>$$\text{RPN}_{\text{CQA}} = \text{Severity (I)} \times \text{Uncertainty (U)} \times \text{Deviation (D)}$$</p>
+<ul>
+<li><strong>심각도 (Impact/Severity, 1–5점 또는 2–20점)</strong>: 해당 속성이 안전성, 효능, 면역원성, PK/PD에 미치는 임상적 악영향의 정도</li>
+<li><strong>불확실성 (Uncertainty, 1–5점 또는 1–7점)</strong>: 해당 속성에 대한 과학적 지식 및 문헌/실험 데이터의 신뢰도 수준</li>
+<li><strong>편차 허용도 (Deviation, 1–5점)</strong>: 오리지널 참조의약품 품질 프로파일 대비 수용 가능한 변동의 여유도 및 하류 정제공정에서의 제거 용량(Clearance capacity)</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">모델 구분</th><th style="text-align: center">CQA 평가 시 결정적 속성 비율</th><th style="text-align: center">CPP 평가 시 결정적 속성 비율</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>2인자 모델 ($\text{Severity} \times \text{Uncertainty}$)</strong></td><td style="text-align: center">$67%$</td><td style="text-align: center">$53%$</td></tr>
+<tr><td style="text-align: left"><strong>3인자 모델 ($\text{Severity} \times \text{Uncertainty} \times \text{Deviation/Complexity}$)</strong></td><td style="text-align: center"><strong>$50%$</strong></td><td style="text-align: center"><strong>$39%$</strong></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><em>주: 3인자 모델 도입 시 불필요한 과대평가를 배제하고 핵심 결정적 속성에 실험적 역량을 집중할 수 있습니다.</em></p>
+</blockquote>
+<hr>
+<h3 id="633-위험-평가를-위한-임계값threshold-정의"><a class="header" href="#633-위험-평가를-위한-임계값threshold-정의">6.3.3 위험 평가를 위한 임계값(Threshold) 정의</a></h3>
+<p>결정성 판정을 위한 임계값($T$)은 위험 평가 도구에 포함된 인자의 수($n$)에 따라 유동적으로 설정되어야 일관된 판별력을 유지합니다:</p>
+<p>$$T = \frac{1}{n} \times \text{RPN}_{\max}$$</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">임계값 계산 공식</th><th style="text-align: center">CQA 위험 평가 (2인자 / 3인자)</th><th style="text-align: center">CPP 위험 평가 (2인자 / 3인자)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">$T = \frac{1}{5} \text{RPN}_{\max}$</td><td style="text-align: center">$89% ;/; 78%$</td><td style="text-align: center">$99% ;/; 72%$</td></tr>
+<tr><td style="text-align: left"><strong>$T = \frac{1}{n} \text{RPN}_{\max}$ (권장)</strong></td><td style="text-align: center"><strong>$89% ;/; 50%$</strong></td><td style="text-align: center"><strong>$81% ;/; 39%$</strong></td></tr>
+<tr><td style="text-align: left">$T = \frac{1}{2} \text{RPN}_{\max}$</td><td style="text-align: center">$67% ;/; 11%$</td><td style="text-align: center">$53% ;/; 6%$</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="64-위험-평가의-반복-및-전주기-관리"><a class="header" href="#64-위험-평가의-반복-및-전주기-관리">6.4 위험 평가의 반복 및 전주기 관리</a></h2>
+<p>위험 평가는 일회성 문서 작업이 아니라 의약품 전주기(Life-cycle)에 걸쳐 지식이 축적됨에 따라 지속적으로 갱신되는 **반복적 프로세스(Iterative process)**입니다. 초기 평가에서 비결정적(Non-critical)으로 분류된 속성이라 하더라도, 공정 변경이나 새로운 임상 데이터가 확보되면 언제든지 CQA로 재평가될 수 있으므로 지속적인 모니터링이 요구됩니다.</p>
+<hr>
+<h2 id="65-개발-실무-사례"><a class="header" href="#65-개발-실무-사례">6.5 개발 실무 사례</a></h2>
+<h3 id="651-cqa-평가-실무-매트릭스"><a class="header" href="#651-cqa-평가-실무-매트릭스">6.5.1 CQA 평가 실무 매트릭스</a></h3>
+<p>바이오시밀러 후보 물질의 품질 속성별 CQA 판정을 위한 정량적 채점 기준은 다음과 같이 확립됩니다:</p>
+<h4 id="1-불확실성-척도-uncertainty-scale"><a class="header" href="#1-불확실성-척도-uncertainty-scale">1. 불확실성 척도 (Uncertainty Scale)</a></h4>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: center">등급</th><th style="text-align: center">불확실성 수준</th><th style="text-align: left">설명 (변이체 및 숙주 유래 불순물)</th><th style="text-align: left">설명 (공정 원자재 및 침출물)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: center"><strong>7</strong></td><td style="text-align: center">매우 높음 (Very High)</td><td style="text-align: left">정보 없음 (신규 변이체/미지의 불순물)</td><td style="text-align: left">정보 없음 (신규 물질)</td></tr>
+<tr><td style="text-align: center"><strong>5</strong></td><td style="text-align: center">높음 (High)</td><td style="text-align: left">유사/동일 계열 분자의 발표된 외부 문헌만 존재</td><td style="text-align: left">타 제품에서 보고된 성분 (외부 데이터)</td></tr>
+<tr><td style="text-align: center"><strong>3</strong></td><td style="text-align: center">중간 (Moderate)</td><td style="text-align: left">해당 분자의 비임상 또는 <em>in vitro</em> 시험관 데이터 확보</td><td style="text-align: left">유사 제품에서 입증된 성분 (예: 침출물)</td></tr>
+<tr><td style="text-align: center"><strong>2</strong></td><td style="text-align: center">낮음 (Low)</td><td style="text-align: left">임상시험용 배치(Lot)에서 안전성/PK가 확인됨</td><td style="text-align: left">임상시험 원자재로 사용 이력 있음</td></tr>
+<tr><td style="text-align: center"><strong>1</strong></td><td style="text-align: center">매우 낮음 (Very Low)</td><td style="text-align: left">해당 변이체의 임상적 영향이 완전히 규명됨</td><td style="text-align: left">GRAS(안전원료인정) 또는 임상적 안전성 입증</td></tr>
+</tbody>
+</table>
+</div>
+<ol start="2">
+<li>임상적 영향도 척도 (Impact / Severity Scale)</li>
+</ol>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: center">영향 등급 (점수)</th><th style="text-align: left">생물학적 활성 (Bioactivity)</th><th style="text-align: left">약동학 / 약력학 (PK/PD)</th><th style="text-align: left">면역원성 (Immunogenicity)</th><th style="text-align: left">임상적 안전성 (Safety)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: center"><strong>매우 높음 (20)</strong></td><td style="text-align: left">활성 변화 $&gt; 100%$</td><td style="text-align: left">PK 변화 $&gt; 40%$</td><td style="text-align: left">항약물항체(ADA) 대량 유발 및 효능 상실</td><td style="text-align: left"><strong>비가역적 이상반응(Irreversible AEs)</strong></td></tr>
+<tr><td style="text-align: center"><strong>높음 (16)</strong></td><td style="text-align: left">활성 변화 $40%\text{–}100%$</td><td style="text-align: left">PD에 영향 주는 PK 변화 $20%\text{–}40%$</td><td style="text-align: left">ADA 검출 및 중화 항체 반응 관찰</td><td style="text-align: left">가역적 중증 이상반응 (Reversible AEs)</td></tr>
+<tr><td style="text-align: center"><strong>중간 (12)</strong></td><td style="text-align: left">활성 변화 $20%\text{–}40%$</td><td style="text-align: left">PD 영향 없는 PK 변화 $20%\text{–}40%$</td><td style="text-align: left">ADA 검출되나 임상적 관리 가능</td><td style="text-align: left">경증~중등도 관리 가능 이상반응</td></tr>
+<tr><td style="text-align: center"><strong>낮음 (4)</strong></td><td style="text-align: left">활성 변화 $&lt; 20%$</td><td style="text-align: left">PK 변화 $&lt; 20%$ (PD 무영향)</td><td style="text-align: left">미미한 ADA 반응 (임상적 영향 미미)</td><td style="text-align: left">경미하고 일시적인 이상반응</td></tr>
+<tr><td style="text-align: center"><strong>없음 (2)</strong></td><td style="text-align: left">변화 없음</td><td style="text-align: left">PK/PD 변화 없음</td><td style="text-align: left">ADA 미검출</td><td style="text-align: left">이상반응 없음</td></tr>
+</tbody>
+</table>
+</div>
+<ol start="3">
+<li>심각도-불확실성 위험 매트릭스 및 CQA 판정 (RPN)</li>
+</ol>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: center">불확실성 \ 영향도</th><th style="text-align: center">없음 (2)</th><th style="text-align: center">낮음 (4)</th><th style="text-align: center">중간 (12)</th><th style="text-align: center">높음 (16)</th><th style="text-align: center">매우 높음 (20)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: center"><strong>매우 낮음 (1)</strong></td><td style="text-align: center">2</td><td style="text-align: center">4</td><td style="text-align: center">12</td><td style="text-align: center"><strong>16</strong></td><td style="text-align: center"><strong>20</strong></td></tr>
+<tr><td style="text-align: center"><strong>낮음 (2)</strong></td><td style="text-align: center">4</td><td style="text-align: center">8</td><td style="text-align: center"><strong>24</strong></td><td style="text-align: center"><strong>32</strong></td><td style="text-align: center"><strong>40</strong></td></tr>
+<tr><td style="text-align: center"><strong>중간 (3)</strong></td><td style="text-align: center">6</td><td style="text-align: center">12</td><td style="text-align: center"><strong>36</strong></td><td style="text-align: center"><strong>48</strong></td><td style="text-align: center"><strong>60</strong></td></tr>
+<tr><td style="text-align: center"><strong>높음 (5)</strong></td><td style="text-align: center">10</td><td style="text-align: center"><strong>20</strong></td><td style="text-align: center"><strong>60</strong></td><td style="text-align: center"><strong>80</strong></td><td style="text-align: center"><strong>100</strong></td></tr>
+<tr><td style="text-align: center"><strong>매우 높음 (7)</strong></td><td style="text-align: center"><strong>14</strong></td><td style="text-align: center"><strong>28</strong></td><td style="text-align: center"><strong>84</strong></td><td style="text-align: center"><strong>112</strong></td><td style="text-align: center"><strong>140</strong></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p>*판정 기준: $\text{RPN} \ge 13$ 인 경우 **CQA(중요 품질특성)*<em>로 지정(굵은 글씨).</em></p>
+</blockquote>
+<hr>
+<h3 id="652-통계적-분석-유사성-평가-계층-fda-tier-system"><a class="header" href="#652-통계적-분석-유사성-평가-계층-fda-tier-system">6.5.2 통계적 분석 유사성 평가 계층 (FDA Tier System)</a></h3>
+<p>FDA는 분석적 동등성 평가 시 품질 속성의 중요도에 따라 3단계 통계 계층(Statistical Tiers)을 적용할 것을 권고합니다:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: center">계층 구분 (Tier)</th><th style="text-align: left">통계적 분석 방법론</th><th style="text-align: left">대상 품질 속성 (CQAs)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: center"><strong>Tier 1 (등가성 시험)</strong><br>Equivalence Test</td><td style="text-align: left">• 동등성 검정 마진($\pm 1.5 \sigma_R$) 기반 90% 신뢰구간 평가</td><td style="text-align: left">• 임상 효능/MoA에 직결되는 핵심 속성 (예: 역가 시험, 수용체 결합 친화도, 주성분 단백질 함량)</td></tr>
+<tr><td style="text-align: center"><strong>Tier 2 (품질 범위 분석)</strong><br>Quality Range</td><td style="text-align: left">• 참조의약품의 품질 범위($\mu_R \pm 3\sigma_R$) 내 포함 비율($\ge 90%$) 평가</td><td style="text-align: left">• 순도, 전하 변이체(CEX), 고/저분자량 변이체(SEC), N-글리칸(푸코실화, 갈락토실화) 등</td></tr>
+<tr><td style="text-align: center"><strong>Tier 3 (정성적/시각적 비교)</strong><br>Qualitative Comparison</td><td style="text-align: left">• 크로마토그램/스펙트럼의 시각적 오버레이 및 정성적 비교</td><td style="text-align: left">• 1차 서열, 고차 구조(CD, NMR, FTIR), 펩타이드 매핑 지문, 제형 속성</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="653-필그라스팀filgrastim-바이오시밀러-cqa-매트릭스"><a class="header" href="#653-필그라스팀filgrastim-바이오시밀러-cqa-매트릭스">6.5.3 필그라스팀(Filgrastim) 바이오시밀러 CQA 매트릭스</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">품질 속성 (Quality Attribute)</th><th style="text-align: center">임상적 연관성</th><th style="text-align: center">결정성 순위</th><th style="text-align: left">정밀 분석 및 시험 방법</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>일차 구조 (Primary Structure)</strong></td><td style="text-align: center">유효성, 안전성, 면역원성</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">LC-ESI-MS 분자량 측정</td></tr>
+<tr><td style="text-align: left"><strong>면역학적 동일성</strong></td><td style="text-align: center">유효성, 안전성</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">웨스턴 블롯 (Western Blotting)</td></tr>
+<tr><td style="text-align: left"><strong>이황화 결합 및 아미노산 서열</strong></td><td style="text-align: center">유효성, 면역원성</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">환원/비환원 펩타이드 매핑 (LC-MS/MS)</td></tr>
+<tr><td style="text-align: left"><strong>N-/C-말단 서열 무결성</strong></td><td style="text-align: center">유효성, 면역원성</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">MALDI-ISD 및 MS/MS 시퀀싱</td></tr>
+<tr><td style="text-align: left"><strong>아미노산 조성 (AAA)</strong></td><td style="text-align: center">동일성, 함량</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">아미노산 자동 분석기</td></tr>
+<tr><td style="text-align: left"><strong>등전점 (pI)</strong></td><td style="text-align: center">동일성, 순도</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">모세관 등전점 전기영동 (cIEF)</td></tr>
+<tr><td style="text-align: left"><strong>G-CSF 수용체 결합 친화도</strong></td><td style="text-align: center">효능, 유효성</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">수용체 결합 ELISA / SPR</td></tr>
+<tr><td style="text-align: left"><em>in vitro</em> 생물학적 활성 (Potency)</td><td style="text-align: center">임상 유효성</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">M-NFS-60 세포 증식 Bioassay</td></tr>
+<tr><td style="text-align: left"><strong>단백질 농도 및 함량</strong></td><td style="text-align: center">임상 유효성</td><td style="text-align: center"><strong>매우 높음</strong></td><td style="text-align: left">RP-HPLC 및 UV $A_{280}$</td></tr>
+<tr><td style="text-align: left"><strong>미립자/불용성 미립자 (Sub-visible)</strong></td><td style="text-align: center">면역원성, 안전성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">광차단법 (USP &lt;787&gt;/&lt;788&gt;), MFI</td></tr>
+<tr><td style="text-align: left"><strong>고차 구조 (3D/2D HOS)</strong></td><td style="text-align: center">유효성, 면역원성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">2D $^{1}\text{H}\text{-}^{15}\text{N}$ HSQC NMR, 1D $^1\text{H}$ NMR</td></tr>
+<tr><td style="text-align: left"><strong>3차 구조 및 열안정성</strong></td><td style="text-align: center">유효성, 구조안정성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">고유 형광 분광법, DSC</td></tr>
+<tr><td style="text-align: left"><strong>2차 구조 무결성</strong></td><td style="text-align: center">구조 동일성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">Far-UV 및 Near-UV CD 분광법</td></tr>
+<tr><td style="text-align: left"><strong>산화 변이체 (Met-O)</strong></td><td style="text-align: center">유효성, 순도</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">RP-HPLC, HIC-HPLC</td></tr>
+<tr><td style="text-align: left"><strong>숙주세포 유래 단백질 (HCP)</strong></td><td style="text-align: center">면역원성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">HCP ELISA, 2D-Western Blot</td></tr>
+<tr><td style="text-align: left"><strong>숙주세포 잔류 DNA</strong></td><td style="text-align: center">발암성, 안전성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">정량적 PCR (qPCR)</td></tr>
+<tr><td style="text-align: left"><strong>가용성 응집체 (HMWS)</strong></td><td style="text-align: center">면역원성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">SEC-HPLC, AUC, SEC-MALS</td></tr>
+<tr><td style="text-align: left"><strong>공정 침출물 및 텅스텐</strong></td><td style="text-align: center">안전성, 면역원성</td><td style="text-align: center"><strong>높음</strong></td><td style="text-align: left">ICP-MS (미량 금속 원소 분석)</td></tr>
+<tr><td style="text-align: left"><strong>숙시닐/fMet1 변이체</strong></td><td style="text-align: center">제품 변이체</td><td style="text-align: center">낮음</td><td style="text-align: left">LC-MS</td></tr>
+<tr><td style="text-align: left"><strong>아세틸화/탈아미드화 변이체</strong></td><td style="text-align: center">전하 변이체</td><td style="text-align: center">낮음</td><td style="text-align: left">CEX-HPLC, cIEF, RP-HPLC</td></tr>
+<tr><td style="text-align: left"><strong>제형 속성 (pH, 삼투압, 소르비톨)</strong></td><td style="text-align: center">제형 안정성</td><td style="text-align: center">비결정적</td><td style="text-align: left">삼투압계, pH 미터, HPLC</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="654-단클론항체mabs-품질-속성-및-특성분석-종합-매트릭스"><a class="header" href="#654-단클론항체mabs-품질-속성-및-특성분석-종합-매트릭스">6.5.4 단클론항체(mAbs) 품질 속성 및 특성분석 종합 매트릭스</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">대분류</th><th style="text-align: left">세부 품질 속성 (Quality Attributes)</th><th style="text-align: left">대표적 분석 및 시험 방법</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>물리화학적 특성분석</strong></td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">• 1차 구조 및 서열</td><td style="text-align: left">아미노산 서열 전장 검증, Intact mAb 및 HC/LC 질량</td><td style="text-align: left">환원/비환원 RP-HPLC-ESI-MS 펩타이드 매핑, intact LC-MS</td></tr>
+<tr><td style="text-align: left">• 이황화 결합 및 유리 티올</td><td style="text-align: left">분자 내/간 이황화 브릿지 연결, 유리 티올 함량</td><td style="text-align: left">비환원 펩타이드 매핑 LC-MS, Ellman 분석</td></tr>
+<tr><td style="text-align: left">• 고차 구조 (HOS)</td><td style="text-align: left">2차 및 3차 입체구조, 수소-중수소 교환</td><td style="text-align: left">CD, FTIR, HDX-MS, 2D NMR, X선 결정학</td></tr>
+<tr><td style="text-align: left">• 열역학적 입체안정성</td><td style="text-align: left">도메인별 전이 온도($T_m1, T_m2, T_m3$), 변성 엔탈피</td><td style="text-align: left">시차주사열량측정법 (DSC)</td></tr>
+<tr><td style="text-align: left">• 전하 이질성 (Charge variants)</td><td style="text-align: left">산성 변이체(탈아미드화), 염기성 변이체(C-말단 Lys), 프롤린 아미드화</td><td style="text-align: left">CEX-HPLC, cIEF, 붕산 친화 크로마토그래피</td></tr>
+<tr><td style="text-align: left">• 아미노산 변형체</td><td style="text-align: left">Trp/Met 산화, Asn 탈아미드화, 당화(Glycation)</td><td style="text-align: left">RP-HPLC-UV/MS 펩타이드 매핑</td></tr>
+<tr><td style="text-align: left">• N-글리칸 당화 프로파일</td><td style="text-align: left">코어 푸코실화, 고만노스(Man5), 갈락토실화(G0F/G1F/G2F), 시알릴화(Neu5Ac/Neu5Gc)</td><td style="text-align: left">HILIC-UPLC-FLR/MS, HPAEC-PAD (단당류/시알산)</td></tr>
+<tr><td style="text-align: left">• 크기 이질성 및 응집체</td><td style="text-align: left">단량체, 고분자량 응집체(HMWS), 저분자량 절단체(LMWS)</td><td style="text-align: left">SEC-HPLC, AF4 (비대칭 흐름 장-흐름 분획법)</td></tr>
+<tr><td style="text-align: left">• 사슬 단편화 및 순도</td><td style="text-align: left">Heavy chain, Light chain, 비당화 HC, 힌지 절단편</td><td style="text-align: left">환원/비환원 CE-SDS, SDS-PAGE</td></tr>
+<tr><td style="text-align: left">• 미립자 및 외관</td><td style="text-align: left">육안 불가 미립자($\ge 10,\mu\text{m}, \ge 25,\mu\text{m}$), 가시 입자, 성상</td><td style="text-align: left">광차단법 (LO), MFI, 육안 검사</td></tr>
+<tr><td style="text-align: left"><strong>기능적 특성분석</strong></td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">• 표적 항원 결합</td><td style="text-align: left">표적 항원(예: CD20, TNF-$\alpha$, HER2) 결합 친화도($K_D$)</td><td style="text-align: left">표면 플라즈몬 공명 (SPR), ELISA</td></tr>
+<tr><td style="text-align: left">• Fc 수용체 결합 친화도</td><td style="text-align: left">$\text{Fc}\gamma\text{RIa, Fc}\gamma\text{RIIa, Fc}\gamma\text{RIIIa(V158/F158), FcRn}$ 결합력</td><td style="text-align: left">SPR (Biacore), BLI (Octet)</td></tr>
+<tr><td style="text-align: left">• 이펙터 기능 (Effector MoA)</td><td style="text-align: left">항체 의존성 세포독성(ADCC), 보체 의존성 세포독성(CDC)</td><td style="text-align: left">세포 기반 ADCC Bioassay, CDC Bioassay</td></tr>
+<tr><td style="text-align: left">• 세포자멸사 유도 활성</td><td style="text-align: left">표적 세포 증식 억제 및 Apoptosis 유도 활성</td><td style="text-align: left">세포 기반 Apoptosis 측정법 (Annexin V/PI)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>[중요]</strong></p>
+<blockquote>
+<h2 id="단클론항체-cqa-결정성-분류-가이드라인"><a class="header" href="#단클론항체-cqa-결정성-분류-가이드라인">단클론항체 CQA 결정성 분류 가이드라인</a></h2>
+<ul>
+<li><strong>결정적 (Critical CQA)</strong>: <strong>고만노스형 글리칸</strong> 및 <strong>코어 탈푸코실화</strong>는 $\text{Fc}\gamma\text{RIIIa}$ 결합 친화도와 ADCC 활성 및 생체 내 청산율(Clearance)을 극적으로 변화시키므로 반드시 엄격하게 오리지널과 일치시켜야 하는 핵심 CQA입니다.</li>
+<li><strong>결정성 불명확 (Criticality Unclear)</strong>: 일부 갈락토실화 및 시알릴화 수준은 표적 질환 및 MoA에 따라 CDC 활성에 영향을 줄 수 있으나, 단독 작용 시 임상적 차이를 유발하지 않을 수 있으므로 기능 분석과 결합하여 위험도를 개별 평가합니다.</li>
+<li><strong>비결정적 (Not Critical)</strong>: **C-말단 라이신 불균일성(Lysine clipping)**은 체내 투여 후 순환 혈액 내의 내인성 카복시펩티다아제에 의해 수 분 내에 즉각적으로 제거되므로 항체의 체내 동태 및 유효성에 영향을 미치지 않는 대표적인 비결정적 속성입니다.</li>
+</ul>
+</blockquote>
+<h2 id="제7장-안전성-유사성-safety-similarity"><a class="header" href="#제7장-안전성-유사성-safety-similarity">제7장 안전성 유사성 (Safety Similarity)</a></h2>
+<blockquote>
+<p><em>“이 쐐기풀 같은 위험 속에서 우리는 안전이라는 꽃을 꺾는다.”</em><br>— 윌리엄 셰익스피어 (William Shakespeare)</p>
+</blockquote>
+<h2 id="71-배경"><a class="header" href="#71-배경">7.1 배경</a></h2>
+<p>바이오시밀러 의약품의 안전성은 오랫동안 규제 당국과 학계, 산업계 전반에서 가장 뜨거운 논쟁거리 중 하나였다. 오리지널 제약사들은 안전성 차이 가능성을 지속적으로 제기하며 임상의, 환자, 보건의료 전문가들에게 바이오시밀러 처방에 대한 주의를 환기해 왔다. 그러나 바이오시밀러는 유럽 시장에 성공적으로 안착한 이래 미국 및 글로벌 시장에서도 탄탄한 규제적·임상적 입지를 굳혀가고 있다.</p>
+<p>단백질 치료제에서 가장 핵심적인 안전성 우려 요인은 바로 **면역원성(Immunogenicity, 약물 투여에 의해 유발되는 면역반응)**이다. 치료용 단백질은 재조합 기술 적용 여부와 관계없이, 인체 면역계가 이를 ’비자기(Non-self, 외래 이물질)’로 인식할 경우 면역반응을 촉발할 수 있다.</p>
+<p>환자에게 투여된 치료용 단백질은 항원제시세포(Antigen-Presenting Cells, APC)에 의해 섭취(Endocytosis)된 후 펩타이드 조각으로 가공 및 분해된다. 흉선(Thymus)에서 성숙한 T 세포(T-cell)는 APC 표면의 주조직적합성복합체(Major Histocompatibility Complex, MHC) 분자 홈에 제시된 외래 펩타이드를 인식하여 결합한다. T 세포가 이 펩타이드를 비자기로 인식하여 활성화되면, B 세포(B-cell) 증식과 분화를 촉진하는 사이토카인을 분비한다.</p>
+<p>B 세포와 T 세포는 모두 후천성(적응) 면역계를 구성하지만, B 세포는 세포 표면에 발현된 면역글로불린 수용체(BCR)를 통해 단백질의 3차원 입체구조(Conformational epitope)와 직접 상호작용한다. 활성화된 B 세포는 형질세포로 분화하여 단백질 항원에 특이적으로 결합하는 항체를 분비하며, 이 항체는 보체계(Complement system) 활성화 및 대식세포(Macrophage) 등 선천 면역 세포를 동원하여 표적 항원을 포획·제거한다.</p>
+<p>외래 단백질에 대한 이러한 전형적인 면역반응은 **고전적 체액성 면역반응(Classical Humoral Immune Response)**이라 불린다. 이 과정은 다양한 동종형(Isotype)의 고친화성 항체 생성과 항원 재노출 시 신속하고 강력한 면역반응을 유도하는 기억 세포(Memory cell) 형성으로 이어진다(예방접종의 기본 원리와 동일).</p>
+<p>약물에 의해 유도된 항체는 임상적으로 경미한 영향(단순한 항체 형성 반응)부터 치료 효과를 완전히 무력화하는 중화 반응(Neutralization)에 이르기까지 매우 다양한 결과를 초래할 수 있다.</p>
+<p>치료용 단백질 중 에리스로포이에틴(EPO), 과립구-대식세포 콜로니 자극인자(GM-CSF), 혈소판형성촉진인자/거핵세포 성장·발달인자(TPO/MGDF) 등에 대해 생성된 항체는 치명적인 임상 결과를 초래할 수 있다. 약물로 투여된 외래 단백질뿐만 아니라 체내에 존재하는 필수적인 내인성 단백질(Endogenous protein)까지 교차 결합하여 차단함으로써 심각한 결핍 질환을 유발하기 때문이다.</p>
+<p>반면 인슐린(Insulin), 제VIII인자(Factor VIII) 및 제IX인자(Factor IX), 인터페론(Interferon) 등 일부 유전공학 단백질에 대한 항체 형성은 치명적인 독성을 유발하지 않는 경우가 많으며, 항체가 존재하는 상태에서도 투여 용량을 조절하면서 치료를 지속하기도 한다.</p>
+<p>단클론항체(Monoclonal Antibodies, mAbs)에 대한 항체 형성은 최초 임상 적용 이래 지속적으로 관찰되어 왔다. 특히 쥣과(Murine) 또는 키메라(Chimeric) 유래 서열을 포함할 때 발생률이 높았다. 관찰되는 유해반응은 주입 중 발생하는 전신 반응, 주사 부위 국소 반응, 또는 급성 과민반응(일반적으로 약물 특이적 항체 비의존성) 등이 있다. 완전한 아나필락시스성(Anaphylactic) 면역반응이나 중증 알레르기 반응은 재조합 DNA 기술의 발달로 단백질 정제도가 획기적으로 개선되고 항체 골격이 완전 인간화(Humanized/Fully human)됨에 따라 점차 드물어지고 있다.</p>
+<p>생성된 항체 중 **중화항체(Neutralizing Antibodies, NAbs)**는 다양한 메커니즘으로 작용한다:</p>
+<ol>
+<li>약물의 생물학적 활성 부위(리간드-수용체 결합 부위 등)에 직접 결합하여 차단</li>
+<li>활성 부위와 떨어져 있으나 입체구조적 장애(Steric hindrance) 또는 알로스테릭(Allosteric) 변화를 일으켜 상호작용을 방해</li>
+</ol>
+<p>반면 **비중화 항체(Non-neutralizing Antibodies, 결합 항체)**는 생물학적 활성 부위에 직접적인 영향을 주지 않는 에피토프에 결합한다. 그러나 표적 결합을 직접 저해하지 않더라도, 면역 복합체(Immune complex) 형성을 촉진하여 약물의 체내 청소율(Clearance)을 증가시키고 약동학(PK) 및 생체이용률을 감소시킴으로써 궁극적으로 중화항체와 동일한 치료 실패를 유발할 수 있다.</p>
+<p>바이오의약품이 면역원성을 나타낼 때 환자에게 장기간 반복 투여하면 항-약물 항체(Anti-Drug Antibodies, ADAs) 생성 위험이 급격히 증가한다. ADAs는 IgE 매개 즉각형 과민반응(아나필락시스)을 유발하거나, 약물의 PK 프로파일을 변형시키며, 표적 수용체 결합을 차단하여 약효를 완전히 상실시킬 수 있다. 높은 역가(High titer)의 중화 IgG 항체는 치료 효과를 급격히 저하시키며, 환자 고유의 내인성 단백질과 교차 반응할 경우 생명을 위협하는 심각한 자가면역 질환을 초래한다.</p>
+<p>생성된 항체의 유형과 무관하게, 치료용 단백질이 유도하는 면역반응은 규제 당국의 안전성 및 유효성 심사에서 가장 핵심적인 평가 항목이다. 바이오시밀러와 오리지널(참조의약품) 간의 면역원성 동등성을 비교·평가하기 위한 가이드라인들은 다요인적 접근법(Multifactorial approach)에 기반하고 있다. 관여하는 면역학적 기전, 면역반응에 영향을 주는 다양한 내재적·외재적 요인, 항체 발현 수준 및 역가, 이상반응의 발생 빈도 등을 종합적으로 평가해야 한다.</p>
+<p>특정 단일 시험법만을 일률적으로 규정할 수는 없으나, 임상시험 개시 전 면역원성 위험 관리 전략이 정립되어야 하며, 중추적(Pivotal) 임상시험 및 시판 후 위험관리계획(Risk Management Plan, RMP) 틀 내에서 면역원성 평가가 체계적으로 수행되어야 한다.</p>
+<p><strong>[참고]</strong></p>
+<blockquote>
+<h3 id="임상적으로-유의미한-면역원성-clinically-relevant-immunogenicity"><a class="header" href="#임상적으로-유의미한-면역원성-clinically-relevant-immunogenicity">임상적으로 유의미한 면역원성 (Clinically Relevant Immunogenicity)</a></h3>
+<p>면역원성은 치료용 단백질의 안전성 또는 유효성에 실질적인 변화를 초래할 때 임상적으로 유의미한 문제로 간주된다:</p>
+<ul>
+<li>항체가 약물의 생체 내 분포 및 대사(PK/PD)를 유의미하게 변화시키는 경우</li>
+<li>항체가 약물의 치료 효과를 감소시키거나 소멸시키는 경우</li>
+<li>항체가 체내 필수 내인성 단백질과 교차반응하여 결핍을 유발하는 경우</li>
+<li>항체가 중증 알레르기 또는 아나필락시스 반응을 촉발하는 경우</li>
+</ul>
+</blockquote>
+<h2 id="72-면역원성-immunogenicity"><a class="header" href="#72-면역원성-immunogenicity">7.2 면역원성 (Immunogenicity)</a></h2>
+<p>인체 유래 서열과 동일한 단백질이라 하더라도 반복 투여 시 일부 환자에서 자가 항원에 대한 면역 관용(Immune tolerance)이 파괴되어 체액성 면역반응이 유도될 수 있다는 사실은 널리 알려져 있다. 특히 단백질이 응집(Aggregation)되거나 부분적으로 변성(Denaturation)될 때 면역 반응 유발 위험이 크게 높아진다.</p>
+<p>대다수 바이오의약품에서 유도된 면역반응은 무증상이거나 임상적 영향이 미미하지만, ADAs(특히 중화항체)는 환자에게 다음과 같은 중대한 위험을 초래할 수 있다:</p>
+<ol>
+<li><strong>약동학(PK) 및 생체이용률 저하</strong>: 약물 청소율 증가로 인해 치료 효능이 저하되어 투여량을 증량해야 하거나 대체 치료법으로 전환해야 한다.</li>
+<li><strong>면역 매개성 부작용</strong>: 면역 복합체 질환(Serum sickness 등), 주입 관련 알레르기 반응, 중증 자가면역 반응을 유발한다.</li>
+<li><strong>내인성 단백질 교차반응</strong>: EPO나 TPO처럼 체내 대체 불가능한 필수 조혈 인자와 교차반응할 경우 생명을 위협하는 이상사례가 발생한다.
+<ul>
+<li>재조합 인체 에리스로포이에틴(rHuEPO) 제형 변경 후 발생한 <strong>순수 적혈구 무형성증(Pure Red Cell Aplasia, PRCA)</strong> 집단 발병 사례가 대표적이다.</li>
+<li>PEG화 거핵세포 성장·발달인자(PEG-rHuMGDF) 투여 후 생성된 항체가 내인성 TPO/MGDF와 교차반응하여 심각한 난치성 혈소판감소증(Thrombocytopenia)을 초래한 바 있다.</li>
+</ul>
+</li>
+</ol>
+<p>미국 FDA 및 유럽 EMA의 가이드라인에 따르면 면역원성 평가는 결합 항체(Binding antibodies, BABs)와 중화항체(Neutralizing antibodies, NABs)를 구분하여 측정해야 한다. BABs는 약물에 결합하지만 중화 활성이 없을 수 있는 반면, NABs는 약물의 생물학적 기능을 직접 저해하므로 임상적 위해성이 훨씬 크다.</p>
+<p>과거 오리지널 제품 개발 당시에 수행된 면역원성 시험법은 분석 민감도와 약물 내성(Drug tolerance)이 낮아 실제보다 면역원성이 과소평가되었을 가능성이 있다. 따라서 바이오시밀러의 면역원성을 오리지널 제품 설명서(Package Insert)에 기재된 과거 수치와 단순 비교해서는 안 되며, 바이오시밀러와 오리지널 참조의약품을 동일한 조건에서 **직접 비교(Head-to-head parallel study)**하는 임상시험을 통해 평가해야 한다. 그렇지 않으면 최신 고감도 분석법을 적용한 바이오시밀러에서 항체 양성률이 인위적으로 더 높게 측정되는 분석적 오류(Artifact)가 발생할 수 있다.</p>
+<p>동물 모델(비임상 영장류 포함)은 인간 면역원성을 정확히 예측하지 못한다. 인간 치료용 단백질은 동물 면역계에 외래 이물질로 작용하여 거의 예외 없이 강력한 항체 반응을 유도하기 때문이다. 따라서 동물 면역원성 시험은 약물의 체내 기능 평가, 면역 복합체 형성에 따른 독성학적 변화 관찰, 또는 두 제품 간의 비교 독성학적 반응 동등성을 확인하는 제한적 목적으로만 유용하다.</p>
+<p>단백질 응집(Aggregation)은 면역원성 증가를 유발하는 가장 대표적인 요인이다. 따라서 정밀한 응집체 특성분석이 제형 및 품질 평가의 핵심이 되어야 한다.</p>
+<p>시판 전 및 시판 후 요구되는 면역원성 데이터의 규모는 바이오시밀러와 참조의약품 간의 분석적 유사성 평가 결과와 오리지널 제품에서 관찰된 면역원성 임상 위험도에 따라 결정된다:</p>
+<ul>
+<li><strong>시판 전(Pre-marketing) 연구</strong>: 바이오시밀러와 참조의약품 간의 주요한 면역반응 차이를 검출할 수 있는 통계적 검정력을 갖춘 비교 임상시험.</li>
+<li><strong>시판 후(Post-marketing) 연구</strong>: 발생 빈도가 낮은 미세한 차이나 희귀 이상사례를 장기 추적·검출하기 위한 약물감시(Pharmacovigilance) 및 시판 후 조사.</li>
+</ul>
+<p>FDA는 면역원성 비교 평가 시 면역학적 반응 차이를 가장 민감하게 감지할 수 있는 면역적격(Immunocompetent) 환자군에서 임상시험을 수행할 것을 권고한다.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">의약품</th><th style="text-align: left">관찰된 면역 반응 및 임상적 영향</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>rh-GH</strong> (성장호르몬)</td><td style="text-align: left">대부분 임상적 영향 없음 (무증상 결합항체)</td></tr>
+<tr><td style="text-align: left"><strong>rh-인슐린</strong></td><td style="text-align: left">약동학(PK) 프로파일 변경 (체내 분포 및 흡수 속도 지연)</td></tr>
+<tr><td style="text-align: left"><strong>GM-CSF, IFN-α, IFN-β</strong></td><td style="text-align: left">임상 효능 감소 (환자의 상당수가 치료 6~18개월 내 중화항체 양성(NAbs+)으로 전환되며, 효능 감소는 24개월 시점까지 지연되어 나타날 수 있음)</td></tr>
+<tr><td style="text-align: left"><strong>나탈리주맙 (Natalizumab)</strong></td><td style="text-align: left">지속적인 항체 형성 시 약물 활성 완전 소멸</td></tr>
+<tr><td style="text-align: left"><strong>rh-EPO, PEG-rHuMGDF</strong></td><td style="text-align: left">내인성 인자와 교차반응하여 순수 적혈구 무형성증(PRCA) 또는 중증 혈소판감소증 유발</td></tr>
+</tbody>
+</table>
+</div>
+<p>: 표 7-1: 여러 재조합 의약품에서 관찰된 면역반응의 임상적 영향</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">원료의약품 (INN)</th><th style="text-align: left">대표 품목명</th><th style="text-align: center">보고된 면역원성 발생률 (ADA 양성률)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Sargramostim</strong></td><td style="text-align: left">Leukine</td><td style="text-align: center">~95%</td></tr>
+<tr><td style="text-align: left"><strong>Aldesleukin</strong></td><td style="text-align: left">Proleukin</td><td style="text-align: center">~74%</td></tr>
+<tr><td style="text-align: left"><strong>Interferon-β-1b</strong></td><td style="text-align: left">Betaferon</td><td style="text-align: center">25% ~ 45%</td></tr>
+<tr><td style="text-align: left"><strong>Interferon-β-1a</strong></td><td style="text-align: left">Rebif</td><td style="text-align: center">12% ~ 28%</td></tr>
+<tr><td style="text-align: left"><strong>Infliximab</strong></td><td style="text-align: left">Remicade (및 바이오시밀러)</td><td style="text-align: center">14% ~ 24%</td></tr>
+<tr><td style="text-align: left"><strong>Adalimumab</strong></td><td style="text-align: left">Humira</td><td style="text-align: center">~12%</td></tr>
+<tr><td style="text-align: left"><strong>Rituximab</strong></td><td style="text-align: left">Rituxan</td><td style="text-align: center">0% ~ 26%</td></tr>
+<tr><td style="text-align: left"><strong>Cetuximab</strong></td><td style="text-align: left">Erbitux</td><td style="text-align: center">3.5% ~ 5%</td></tr>
+<tr><td style="text-align: left"><strong>Interferon-β-1a</strong></td><td style="text-align: left">Avonex</td><td style="text-align: center">2% ~ 6%</td></tr>
+<tr><td style="text-align: left"><strong>Filgrastim, EPO, Trastuzumab 등</strong></td><td style="text-align: left">Neupogen, Procrit, Neorecormon, Aranesp, Avastin, Neulasta, Genotropin, Herceptin</td><td style="text-align: center">0% ~ 2%</td></tr>
+</tbody>
+</table>
+</div>
+<p>: 표 7-2: 주요 재조합 단백질 및 항체의약품의 면역원성 발생률</p>
+<p><em>(출처: Wadhwa, M., Immunogenicity: What Do We Know and What Can We Measure? EPAR 1, NIBSC-HPA, 2011)</em></p>
+<h3 id="721-규제-가이드라인"><a class="header" href="#721-규제-가이드라인">7.2.1 규제 가이드라인</a></h3>
+<p>면역원성 평가는 비임상, 임상, 시판 후 단계 전반에 걸친 의약품 안전성 평가의 핵심 축이다. 미국 FDA는 업계용 가이드라인 초안인 『치료용 단백질의 면역원성 평가를 위한 분석법 개발(Assay Development and Validation for Immunogenicity Testing of Therapeutic Protein Products)』을 발간하였으며, 유럽 EMA의 인체용의약품위원회(CHMP) 역시 생명공학 유래 치료용 단백질의 면역원성 평가 가이드라인을 제정하여 운영하고 있다.</p>
+<p>면역원성 평가는 **위험 기반 접근법(Risk-based approach)**을 따른다. 체내에 내인성 대응물이 없는 외래 단백질(예: 세균 유래 효소, 식물 유래 단백질)은 면역원성 발생 시 약효 저하가 주요 우려이므로 상대적으로 위험도가 관리 가능한 수준으로 간주된다. 반면 체내 대체 불가능한 필수 고유 단백질과 동일한 서열을 지닌 단백질(예: EPO, TPO, 인슐린)은 항체 교차반응 시 치명적인 자가면역 질환을 초래할 수 있어 최고 수준의 고위험군으로 분류된다.</p>
+<p>면역원성 검체 분석에는 **다단계 계층 접근법(Multi-tiered approach)**이 표준적으로 권장된다:</p>
+<pre><code class="language-mermaid">flowchart TD
     A["환자 혈청/혈장 검체"] --&gt; B["1단계: 선별 분석 (Screening Assay)&lt;br/&gt;- 5% 위양성률을 목표로 설계된 고감도 결합 분석법&lt;br/&gt;- IgM 및 모든 IgG 동종형 검출"]
     B --&gt;|음성| C["최종 음성 판정 (ADA Negative)"]
     B --&gt;|잠재적 양성| D["2단계: 확정 분석 (Confirmatory Assay)&lt;br/&gt;- 과량의 미표지 약물(Unlabeled Drug)과의 경쟁 억제 시험&lt;br/&gt;- 약물 특이적 결합 여부 확인"]
@@ -2767,7 +2724,7 @@ $$\text{피하 투여(SC)} &gt; \text{근육 투여(IM)} &gt; \text{정맥 투�
 <li><strong>아미노산 첨가</strong>: L-아르기닌(L-Arg) 및 L-히스티딘(L-His) 염산염은 단백질 표면의 전하 패치를 차폐하고 소수성 상호작용을 방해하여 점도를 극적으로 낮춘다.</li>
 <li><strong>이온 강도 최적화</strong>: 적절한 농도의 염화나트륨(NaCl) 첨가로 정전기적 자기인력을 완화한다.</li>
 </ul>
-<p>8.6 제형 최적화 부형제 및 기능</p>
+<h2 id="86-제형-최적화-부형제-및-기능"><a class="header" href="#86-제형-최적화-부형제-및-기능">8.6 제형 최적화 부형제 및 기능</a></h2>
 <p>단백질 제형 개발의 핵심은 부형제의 시너지 조합을 통해 열역학적 및 동역학적 분해를 억제하는 데 있다.</p>
 <div class="table-wrapper">
 <table>
@@ -3161,7 +3118,7 @@ $$H_0: \mu_T - \mu_R \ge c\sigma_R \quad 	ext{vs} \quad H_a: \mu_T - \mu_R &lt; 
 <p>분석적 평가 대상이 되는 모든 CQA는 제품의 알려진 모든 임상 작용기전(표적 결합, 중화 작용, ADCC, CDC 등)과 명확히 매핑되어야 합니다.</p>
 <h3 id="9830-규제기관과의-사전-협의-early-engagement"><a class="header" href="#9830-규제기관과의-사전-협의-early-engagement">9.8.30 규제기관과의 사전 협의 (Early Engagement)</a></h3>
 <p>통계 분석 계획(SAP) 및 계층 분류 기준은 실제 데이터 산출 전에 규제기관(FDA BPD 회의 등)과 사전 검토 및 합의를 거치는 것이 허가 지연 위험을 줄이는 가장 핵심적인 전략입니다.</p>
-<p>제10장 바이오시밀러티: 최후의 개척지</p>
+<h2 id="제10장-바이오시밀러티-최후의-개척지"><a class="header" href="#제10장-바이오시밀러티-최후의-개척지">제10장 바이오시밀러티: 최후의 개척지</a></h2>
 <blockquote>
 <p>“상대의 관점에서 사물을 바라보기 전까지는 그 사람을 진정으로 이해할 수 없다.”</p>
 <p>— 하퍼 리(Harper Lee), 『앵무새 죽이기』</p>
@@ -3251,7 +3208,7 @@ $$H_0: \mu_T - \mu_R \ge c\sigma_R \quad 	ext{vs} \quad H_a: \mu_T - \mu_R &lt; 
 </table>
 </div>
 <p>FDA는 개발사들의 적극적인 참여와 신청 현황 데이터를 투명하게 공개하고 있습니다(표 10.2 및 표 10.3).</p>
-<p>표 10.2: FY13 ~ FY15 바이오시밀러 프로그램 제출 및 회의 건수 추이</p>
+<h4 id="표-102-fy13--fy15-바이오시밀러-프로그램-제출-및-회의-건수-추이"><a class="header" href="#표-102-fy13--fy15-바이오시밀러-프로그램-제출-및-회의-건수-추이">표 10.2: FY13 ~ FY15 바이오시밀러 프로그램 제출 및 회의 건수 추이</a></h4>
 <div class="table-wrapper">
 <table>
 <thead>

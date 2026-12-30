@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1e51d82f.js";
+            window.path_to_searchindex_js = "searchindex-1be6928e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a5047b93.js"></script>
@@ -733,12 +733,12 @@ print(num_surveys)  # 15
 <p><strong>[중요] 연습 문제</strong></p>
 <blockquote>
 <h2 id="문자열-실수-변환-오류"><a class="header" href="#문자열-실수-변환-오류">문자열 실수 변환 오류</a></h2>
-<p><code>int(".4")</code>를 실행하면 왜 오류가 발생할까? 어떻게 해결할 수 있을까?</p>
+<p><code>int("3.4")</code>를 실행하면 왜 오류가 발생할까? 어떻게 해결할 수 있을까?</p>
 <p><strong>[주의] 해답</strong></p>
 <blockquote>
 <p><code>int()</code>는 소수점이 포함된 문자열을 직접 정수로 변환하지 못한다(<code>ValueError</code>).
 따라서 먼저 <code>float()</code>로 실수 변환한 뒤 <code>int()</code>를 취해야 한다:
-<code>int(float(".4"))</code> $\rightarrow$ <code>3</code></p>
+<code>int(float("3.4"))</code> $\rightarrow$ <code>3</code></p>
 </blockquote>
 </blockquote>
 <p><strong>[참고] 핵심 요약</strong></p>
@@ -839,11 +839,11 @@ radiance = max(2.1, 2.0 + min(radiance, 1.1 * radiance - 0.5))
 <p><strong>[주의] 해답</strong></p>
 <blockquote>
 <ol>
-<li><code>1. * 1.0</code> $\rightarrow$ <code>1.1</code></li>
-<li><code>1. - 0.5</code> $\rightarrow$ <code>0.6</code></li>
-<li><code>min(1., 0.6)</code> $\rightarrow$ <code>0.6</code></li>
-<li><code>2. + 0.6</code> $\rightarrow$ <code>2.6</code></li>
-<li><code>max(2., 2.6)</code> $\rightarrow$ <code>2.6</code>
+<li><code>1.1 * 1.0</code> $\rightarrow$ <code>1.1</code></li>
+<li><code>1.1 - 0.5</code> $\rightarrow$ <code>0.6</code></li>
+<li><code>min(1.0, 0.6)</code> $\rightarrow$ <code>0.6</code></li>
+<li><code>2.0 + 0.6</code> $\rightarrow$ <code>2.6</code></li>
+<li><code>max(2.1, 2.6)</code> $\rightarrow$ <code>2.6</code>
 최종값: <code>2.6</code></li>
 </ol>
 </blockquote>
@@ -1473,7 +1473,7 @@ print(message)
 <blockquote>
 <ol>
 <li>대소문자 오류: <code>Number</code>가 아니라 루프 변수인 <code>number</code>여야 한다.</li>
-<li>미정의 변수: 루프 시작 전에 <code>message = ""</code>로 빈 문자열 초기화가 필요하다.</li>
+<li>미정의 변수: 루프 시작 전에 <code>message = ""</code>로 빈 문자열을 초기화해야 한다.</li>
 </ol>
 </blockquote>
 </blockquote>
@@ -1538,11 +1538,11 @@ for i in range(5):
 <tr><th style="text-align: center">반복 단계 ($i$)</th><th style="text-align: center">시작 속도</th><th style="text-align: center">조건 평가</th><th style="text-align: center">종료 속도</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: center">0</td><td style="text-align: center">10.</td><td style="text-align: center">$\le 20.0$ (<code>else</code>)</td><td style="text-align: center">20.</td></tr>
-<tr><td style="text-align: center">1</td><td style="text-align: center">20.</td><td style="text-align: center">$\le 20.0$ (<code>else</code>)</td><td style="text-align: center">30.</td></tr>
-<tr><td style="text-align: center">2</td><td style="text-align: center">30.</td><td style="text-align: center">$&gt; 20.0$ (<code>if</code>)</td><td style="text-align: center">25.</td></tr>
-<tr><td style="text-align: center">3</td><td style="text-align: center">25.</td><td style="text-align: center">$&gt; 20.0$ (<code>if</code>)</td><td style="text-align: center">20.</td></tr>
-<tr><td style="text-align: center">4</td><td style="text-align: center">20.</td><td style="text-align: center">$\le 20.0$ (<code>else</code>)</td><td style="text-align: center">30.</td></tr>
+<tr><td style="text-align: center">0</td><td style="text-align: center">10.0</td><td style="text-align: center">$\le 20.0$ (<code>else</code>)</td><td style="text-align: center">20.0</td></tr>
+<tr><td style="text-align: center">1</td><td style="text-align: center">20.0</td><td style="text-align: center">$\le 20.0$ (<code>else</code>)</td><td style="text-align: center">30.0</td></tr>
+<tr><td style="text-align: center">2</td><td style="text-align: center">30.0</td><td style="text-align: center">$&gt; 20.0$ (<code>if</code>)</td><td style="text-align: center">25.0</td></tr>
+<tr><td style="text-align: center">3</td><td style="text-align: center">25.0</td><td style="text-align: center">$&gt; 20.0$ (<code>if</code>)</td><td style="text-align: center">20.0</td></tr>
+<tr><td style="text-align: center">4</td><td style="text-align: center">20.0</td><td style="text-align: center">$\le 20.0$ (<code>else</code>)</td><td style="text-align: center">30.0</td></tr>
 </tbody>
 </table>
 </div>
@@ -1660,7 +1660,7 @@ print('가장 작은 파일의 행 수:', fewest)
 <p><strong>[주의] 해답</strong></p>
 <blockquote>
 <ul>
-<li><code>dataframe.shape</code>은 데이터프레임의 행(row) 수를 반환한다.</li>
+<li><code>dataframe.shape[0]</code>은 데이터프레임의 행(row) 수를 반환한다.</li>
 <li><code>float('inf')</code>는 어떤 수와 비교해도 항상 큰 양의 무한대이므로 최솟값 탐색 초기화에 안전하다.</li>
 </ul>
 </blockquote>

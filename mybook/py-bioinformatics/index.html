@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e3bd866.js";
+            window.path_to_searchindex_js = "searchindex-282942fc.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-9b16d833.js"></script>
@@ -5664,8 +5664,8 @@ fasta/P20840_SAG1_YEAST.fasta
 </code></pre>
 <h2 id="모티프를-찾기-위한-정규-표현식-작성하기"><a class="header" href="#모티프를-찾기-위한-정규-표현식-작성하기">모티프를 찾기 위한 정규 표현식 작성하기</a></h2>
 <p>Rosalind 페이지의 설명이다.</p>
-<p>다양한 형태의 존재를 허용하기 위해, 단백질 모티프는 다음과 같은 약어로 표현된다. [XY]는 X 또는 Y를 의미하고 {X}는 X를 제외한 모든 아미노산을 의미한다. 예를 들어, N-글리코실화 모티프는 N{P}[ST]{P}로 쓰여진다.</p>
-<p>Prosite 웹사이트는 단백질 도메인, 패밀리 및 기능적 부위에 대한 데이터베이스이다. N-글리코실화 모티프에 대한 상세 정보는 N-{P}-[ST]-{P}라는 합의 패턴에 대해 유사한 관례를 보여준다. 두 패턴 모두 그림 11-1에 표시된 정규 표현식과 매우 유사하다.</p>
+<p>다양한 형태의 존재를 허용하기 위해, 단백질 모티프는 다음과 같은 약어로 표현된다. [XY]는 X 또는 Y를 의미하고 {X}는 X를 제외한 모든 아미노산을 의미한다. 예를 들어, N-글리코실화 모티프는 N{P}[ST]{P}로 표기된다.</p>
+<p>Prosite 웹사이트는 단백질 도메인, 패밀리 및 기능적 부위에 대한 데이터베이스다. N-글리코실화 모티프에 대한 상세 정보는 N-{P}-[ST]-{P}라는 합의 패턴에 대해 유사한 관례를 보여준다. 두 패턴 모두 그림 11-1에 표시된 정규 표현식과 매우 유사하다.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/55cafeec46b51e062f645d2d9d23bf62f12f19e42666566fecfd25b25009554e.jpg" alt=""><span class="img-wrapper"><img src="images/55cafeec46b51e062f645d2d9d23bf62f12f19e42666566fecfd25b25009554e.jpg" alt=""></span></label>
 그림 11-1. N-글리코실화 단백질 모티프를 위한 정규 표현식</p>
 <p>이 정규 표현식에서 <code>N</code>은 리터럴 문자 N을 나타낸다. <code>[ST]</code>는 문자 S 또는 T를 나타내는 문자 클래스이다. 이는 5장에서 G 또는 C를 찾기 위해 작성했던 정규 표현식 <code>[GC]</code>와 같다. <code>[^P]</code>는 부정형 문자 클래스로, P가 아닌 모든 문자와 매칭됨을 의미한다.</p>
@@ -5676,7 +5676,7 @@ fasta/P20840_SAG1_YEAST.fasta
 <pre><code class="language-python">&gt;&gt;&gt; import re
 &gt;&gt;&gt; regex = re.compile('N[^P][ST][^P]')
 </code></pre>
-<p>나는 여기서 정규 표현식 엔진이 패턴을 파싱하고 매칭을 수행하는 데 필요한 내부 코드를 생성하도록 강제하기 위해 <code>re.compile()</code> 함수를 사용하고 있다. 이는 C와 같은 컴파일 언어가 인간이 편집하고 읽을 수 있는 소스 코드를 컴퓨터가 직접 실행할 수 있는 기계어로 사용하는 방식과 유사하다. 이러한 변환은 <code>re.compile()</code>을 사용할 때 한 번만 일어나는 반면, <code>re.search()</code>와 같은 함수는 매 호출 시마다 정규 표현식을 다시 컴파일해야 한다.</p>
+<p>나는 여기서 정규 표현식 엔진이 패턴을 파싱하고 매칭을 수행하는 데 필요한 내부 코드를 생성하도록 강제하기 위해 <code>re.compile()</code> 함수를 사용하고 있다. 이는 C와 같은 컴파일 언어가 인간이 편집하고 읽을 수 있는 소스 코드를 컴퓨터가 직접 실행할 수 있는 기계어로 변환하는 방식과 유사하다. 이러한 변환은 <code>re.compile()</code>을 사용할 때 한 번만 일어나는 반면, <code>re.search()</code>와 같은 함수는 매 호출 시마다 정규 표현식을 다시 컴파일해야 한다.</p>
 <p>다음은 첫 번째와 두 번째 위치 모두에서 패턴이 시작되는 <code>P07204_TRBM_HUMAN</code> 단백질 시퀀스의 관련 부분이다(그림 11-3 참조). <code>re.findall()</code> 함수는 첫 번째 위치에서 시작하는 패턴만 발견된다는 것을 보여준다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; seq = 'NNTSYS'
 &gt;&gt;&gt; regex.findall(seq)
@@ -6051,7 +6051,7 @@ $ ./mrna.py tests/inputs/1.txt | wc -c
 <pre><code class="language-python">&gt;&gt;&gt; 5 % 2
 1
 </code></pre>
-<p>998개 잔기 단백질에 대한 정답은 448,832이며 이는 $8. \times 10^{29}$를 1,,000으로 나눈 나머지이다.</p>
+<p>998개 잔기 단백질에 대한 정답은 448,832이며 이는 $8. \times 10^{29}$를 1,000,000으로 나눈 나머지다.</p>
 <pre><code class="language-python">$ ./mrna.py tests/inputs/1.txt
 448832
 </code></pre>
@@ -6124,7 +6124,7 @@ A ['GCA', 'GCC', 'GCG', 'GCU']
     reduce(function, sequence[, initial]) -&gt; value
     시퀀스의 항목들에 대해 두 개의 인자를 받는 함수를 왼쪽에서 오른쪽으로 누적하여 적용함으로써 시퀀스를 단일 값으로 축소합니다. 예를 들어, reduce(lambda x, y: x+y, [1, 2, 3, 4, 5])는 ((((1+2)+3)+4)+5)를 계산합니다. 만약 initial이 제공되면 계산 시 시퀀스 항목들 앞에 놓이며 시퀀스가 비어있을 때 기본값 역할을 합니다.
 </code></pre>
-<p>제 방식대로 <code>sum()</code> 버전을 작성하는 방법은 다음과 같다.</p>
+<p>내 방식대로 <code>sum()</code> 버전을 작성하는 방법은 다음과 같다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; from functools import reduce
 &gt;&gt;&gt; reduce(lambda x, y: x + y, possible)
 8
@@ -6212,7 +6212,7 @@ A ['GCA', 'GCC', 'GCG', 'GCU']
 &gt;&gt;&gt; sys.maxsize
 9223372036854775807
 </code></pre>
-<p>이는 <code>math.prod()</code>로부터 얻을 수 있는 답과 동일하지만 제 버전은 파이썬의 동적 정수 크기 조절에 의존하지 않으며 제 기기의 가용 메모리에 (그만큼은) 얽매이지 않는다.</p>
+<p>이는 <code>math.prod()</code>로부터 얻을 수 있는 답과 동일하지만 내 버전은 파이썬의 동적 정수 크기 조절에 의존하지 않으며 내 기기의 가용 메모리에 (그만큼은) 얽매이지 않는다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; import math
 &gt;&gt;&gt; math.prod([9223372036854775807, 9223372036854775807]) % 1000000
 501249
@@ -6358,7 +6358,7 @@ defaultdict(&lt;class 'list'&gt;,
 ... 'T': 4, 'V': 4, 'W': 1, 'Y': 2, '*': 3,
 ... }
 </code></pre>
-<p>리스트 컴프리헨션이 곱에 필요한 숫자들을 반환할 것이다. 제 딕셔너리에 존재하지 않는 잔기를 발견할 경우를 대비해 <code>dict.get()</code>의 기본 인자로 1을 사용한다.</p>
+<p>리스트 컴프리헨션이 곱에 필요한 숫자들을 반환할 것이다. 내 딕셔너리에 존재하지 않는 잔기를 발견할 경우를 대비해 <code>dict.get()</code>의 기본 인자로 1을 사용한다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; [codons.get(aa, 1) for aa in 'MA*']
 [1, 4, 3]
 </code></pre>
@@ -6544,7 +6544,7 @@ StopIteration
 ['CGCATGCATTGA', 'CCGCATGCATTG', 'CCCGCATGCATT', 'ACCCGCATGCAT', 'GACCCGCATGCA', 'AGACCCGCATGC', 'TAGACCCGCATG', 'ATAGACCCGCAT', 'TATAGACCCGCA', 'ATATAGACCCGC', 'CATATAGACCCG', 'GCATATAGACCC', 'TGCATATAGACC', 'ATGCATATAGAC']
 </code></pre>
 <h2 id="하나로-합치기"><a class="header" href="#하나로-합치기">하나로 합치기</a></h2>
-<p>이제 이 과제를 완수하기 위해 필요한 거의 모든 것을 갖추었다. 먼저 모든 k-mer를 그들의 역상보 서열과 짝을 짓고 동일한 것들을 찾아 그 위치를 출력하라. <code>for</code> 루프로 순회할 수도 있고 6장에서 처음 살펴보았던 <code>zip()</code> 함수를 사용하여 쌍을 만들 수도 있다. 이것은 흥미로운 과제이며 제 버전을 읽기 전에 여러분이 스스로 작동하는 솔루션을 찾아낼 수 있을 것이라고 확신한다.</p>
+<p>이제 이 과제를 완수하기 위해 필요한 거의 모든 것을 갖추었다. 먼저 모든 k-mer를 그들의 역상보 서열과 짝을 짓고 동일한 것들을 찾아 그 위치를 출력하라. <code>for</code> 루프로 순회할 수도 있고 6장에서 처음 살펴보았던 <code>zip()</code> 함수를 사용하여 쌍을 만들 수도 있다. 이것은 흥미로운 과제이며 내 버전을 읽기 전에 여러분이 스스로 작동하는 솔루션을 찾아낼 수 있을 것이라고 확신한다.</p>
 <h2 id="솔루션-9"><a class="header" href="#솔루션-9">솔루션</a></h2>
 <p>제한 효소 부위를 찾기 위한 세 가지 변형을 보여드릴 텐데, 이들은 프로그램의 복잡성을 숨기기 위해 점진적으로 함수에 더 많이 의존하게 된다.</p>
 <h2 id="솔루션-1-zip-및-enumerate-함수-사용하기"><a class="header" href="#솔루션-1-zip-및-enumerate-함수-사용하기">솔루션 1: zip() 및 enumerate() 함수 사용하기</a></h2>
@@ -6804,7 +6804,7 @@ def get_args() -&gt; Args:
 <li>번역 시 종결 코돈이 나타나지 않은 시퀀스는 Rosalind의 정의에 따른 ORF가 아니므로 제외해야 할 수도 있다. 하지만 Rosalind 과제는 “종결 코돈으로 끝나는” 시퀀스에서 파생된 단백질을 요구하므로, 번역 함수에서 종결 코돈을 만났을 때 멈추도록 설정하는 것이 중요하다.</li>
 </ol>
 <h2 id="솔루션-10"><a class="header" href="#솔루션-10">솔루션</a></h2>
-<p>제 최종 솔루션은 Biopython을 사용하여 6가지 리딩 프레임을 생성하고 각 프레임을 단백질로 번역한 뒤, <code>M</code>으로 시작하는 모든 단백질 시퀀스를 추출한다.</p>
+<p>내 최종 솔루션은 Biopython을 사용하여 6가지 리딩 프레임을 생성하고 각 프레임을 단백질로 번역한 뒤, <code>M</code>으로 시작하는 모든 단백질 시퀀스를 추출한다.</p>
 <pre><code class="language-python">import re
 from Bio import SeqIO
 from Bio.Seq import Seq
@@ -6867,7 +6867,7 @@ def main() -&gt; None:
 <li>tabulate 및 rich 모듈을 사용하여 출력 표 서식을 지정하는 방법</li>
 </ul>
 <h2 id="seqmagick을-사용한-시퀀스-파일-분석"><a class="header" href="#seqmagick을-사용한-시퀀스-파일-분석">Seqmagick을 사용한 시퀀스 파일 분석</a></h2>
-<p>seqmagick은 시퀀스 파일을 처리하는 데 유용한 명령줄 유틸리티이다. 서문의 설정 지침을 따랐다면 다른 파이썬 모듈과 함께 설치되었을 것이다. 설치되지 않았다면 pip로 설치할 수 있다.</p>
+<p>seqmagick은 시퀀스 파일을 처리하는 데 유용한 명령줄 유틸리티다. 서문의 설정 지침을 따랐다면 다른 파이썬 모듈과 함께 설치되었을 것이다. 설치되지 않았다면 pip로 설치할 수 있다.</p>
 <pre><code class="language-bash">$ python3 -m pip install seqmagick
 </code></pre>
 <p><code>seqmagick --help</code>를 실행하면 이 도구가 제공하는 많은 옵션을 볼 수 있다. 여기서는 <code>info</code> 서브커맨드에만 집중한다. <code>15_seqmagique</code> 디렉터리에 있는 테스트 입력 FASTA 파일들에 대해 다음과 같이 실행해 볼 수 있다.</p>
@@ -7065,7 +7065,7 @@ tests/Input/2.fa       49         79      64.00           5
 <h2 id="솔루션-11"><a class="header" href="#솔루션-11">솔루션</a></h2>
 <p>파일 통계를 보여주지만 출력 서식 지정 방식이 서로 다른 두 가지 솔루션을 제시한다. 첫 번째 솔루션은 <code>tabulate()</code> 함수를 사용하여 ASCII 텍스트 표를 만들고 두 번째 솔루션은 <code>rich</code> 모듈을 사용하여 실험실 동료와 책임 연구원(PI)에게 깊은 인상을 줄 수 있는 더 화려한 표를 만든다.</p>
 <h2 id="솔루션-1-tabulate를-사용한-서식-지정"><a class="header" href="#솔루션-1-tabulate를-사용한-서식-지정">솔루션 1: tabulate()를 사용한 서식 지정</a></h2>
-<p>제 솔루션에서는 먼저 각 입력 파일을 처리할 <code>process()</code> 함수를 작성하기로 했다. 항목 리스트를 처리해야 하는 문제에 접근할 때마다 나는 항목 중 하나만 처리하는 방법에 먼저 집중하는 것을 선호한다. 즉, 모든 파일에 대한 모든 통계를 한꺼번에 구하려 하기보다는 먼저 파일 하나에 대한 정보를 구하는 방법을 찾아내고 싶다.</p>
+<p>내 솔루션에서는 먼저 각 입력 파일을 처리할 <code>process()</code> 함수를 작성하기로 했다. 항목 리스트를 처리해야 하는 문제에 접근할 때마다 나는 항목 중 하나만 처리하는 방법에 먼저 집중하는 것을 선호한다. 즉, 모든 파일에 대한 모든 통계를 한꺼번에 구하려 하기보다는 먼저 파일 하나에 대한 정보를 구하는 방법을 찾아내고 싶다.</p>
 <p>함수는 파일 이름과 네 가지 지표(최소/최대/평균 시퀀스 길이 및 시퀀스 수)를 반환해야 한다. <code>Args</code> 클래스와 마찬가지로, 이를 위해 <code>NamedTuple</code>을 기반으로 유형을 만들어 mypy가 검증할 수 있는 정적 유형 데이터 구조를 갖는 것이 좋다.</p>
 <pre><code class="language-python">class FastaInfo(NamedTuple):
     """ FASTA 파일 정보 """
@@ -7309,7 +7309,7 @@ echo "Done."
 <li>플래그 옵션, 스타일, 파일을 사용하여 프로그램을 실행한다.</li>
 <li>프로그램이 오류 없이 실행되고 정확한 출력을 생성하는지 확인한다.</li>
 </ol>
-<p>프로그램을 변경하여 이전과 같은 출력을 생성하지 못하게 되면 이 테스트들이 이를 잡아낼 것이다. 이것은 프로그램이 현재 어떻게 작동하는지를 이전 작동 방식과 비교하는 회귀 테스트(regression test)이다. 즉, 동일한 출력을 생성하지 못하는 것은 회귀(regression)로 간주된다. 제 테스트 스위트가 완전히 완벽하지는 않지만 프로그램이 올바르다고 확신할 수 있을 만큼 충분한 조합을 다루고 있다.</p>
+<p>프로그램을 변경하여 이전과 같은 출력을 생성하지 못하게 되면 이 테스트들이 이를 잡아낼 것이다. 이것은 프로그램이 현재 어떻게 작동하는지를 이전 작동 방식과 비교하는 회귀 테스트(regression test)이다. 즉, 동일한 출력을 생성하지 못하는 것은 회귀(regression)로 간주된다. 내 테스트 스위트가 완전히 완벽하지는 않지만 프로그램이 올바르다고 확신할 수 있을 만큼 충분한 조합을 다루고 있다.</p>
 <h2 id="솔루션-2-rich를-사용한-서식-지정"><a class="header" href="#솔루션-2-rich를-사용한-서식-지정">솔루션 2: rich를 사용한 서식 지정</a></h2>
 <p>이 두 번째 솔루션에서는 <code>rich</code> 모듈을 사용하여 입력 파일의 처리 과정을 추적하고 더 화려한 출력 표를 만드는, 출력 표를 생성하는 다른 방법을 보여드리고 싶다. 그림 15-1은 출력이 어떻게 보이는지 보여준다.</p>
 <pre><code class="language-bash">$ ./seqmagique_rich.py tests/inputs/*.fa
@@ -7359,7 +7359,7 @@ from rich.table import Table, Column
 <li><code>track()</code> 함수를 사용하여 각 파일 핸들을 순회하며 사용자에게 진행 표시줄을 보여준다.</li>
 <li>파일을 처리하여 통계를 가져온다.</li>
 <li>파일 통계를 표에 추가한다. 모든 값은 문자열이어야 함에 유의해야 한다.</li>
-<li><code>Console</code> 객체를 생성하고 이를 사용하여 출력을 출력한다.</li>
+<li><code>Console</code> 객체를 생성하고 이를 사용하여 표를 출력한다.</li>
 </ol>
 <h2 id="더-나아가기-11"><a class="header" href="#더-나아가기-11">더 나아가기</a></h2>
 <p><code>seqmagick</code> 도구에는 다른 유용한 옵션이 많이 있다. 가능한 한 많이 여러분만의 버전으로 구현해 보라.</p>
@@ -7393,7 +7393,7 @@ from rich.table import Table, Column
 <pre><code class="language-bash">$ grep LSU tests/inputs/lsu.fq | wc -l
 2
 </code></pre>
-<p>하지만 제 목표는 헤더에 ‘LSU’ 부분 문자열이 포함된 시퀀스 레코드를 추출하는 것이므로 조금 더 작업이 필요하다. 입력 파일이 FASTQ 형식이면 여전히 <code>grep</code>을 사용할 수 있지만 이를 위해서는 형식에 대한 더 깊은 이해가 필요하다.</p>
+<p>하지만 내 목표는 헤더에 ‘LSU’ 부분 문자열이 포함된 시퀀스 레코드를 추출하는 것이므로 조금 더 작업이 필요하다. 입력 파일이 FASTQ 형식이면 여전히 <code>grep</code>을 사용할 수 있지만 이를 위해서는 형식에 대한 더 깊은 이해가 필요하다.</p>
 <h2 id="fastq-레코드의-구조"><a class="header" href="#fastq-레코드의-구조">FASTQ 레코드의 구조</a></h2>
 <p>FASTQ 시퀀스 형식은 각 염기에 대한 염기 호출(base calls)과 품질 점수(quality scores)를 모두 포함하므로 시퀀서에서 시퀀스 데이터를 받는 일반적인 방식이다. 즉, 시퀀서는 일반적으로 염기와 그 염기가 정확하다는 확신의 척도를 모두 보고한다. 예를 들어 일부 시퀀싱 기술은 많은 A가 반복되는 폴리(A) 구간과 같은 호모폴리머(homopolymer) 구간에서 정확한 개수를 세는 데 어려움을 겪을 수 있다. 또한 많은 시퀀서는 리드(read)가 길어짐에 따라 염기 호출에 대한 신뢰도를 잃는다. 품질 점수는 품질이 낮은 리드를 거부하거나 자르는 중요한 수단이다.</p>
 <p>시퀀서에 따라 일부 염기는 구별하기 어려울 수 있으며 이러한 모호성은 1장에서 설명한 IUPAC 코드(예: A 또는 G를 나타내는 R, 모든 염기를 나타내는 N)를 사용하여 보고될 수 있다.</p>
@@ -7422,7 +7422,7 @@ EFGGGGGGGGCGGGGGFCFFFGGGGFGGGGGGGGGGFGGGGGGGFFFFFCFGGFFGGGGGGGGFGGGGFGGGDG&lt;FD
 </code></pre>
 <p>이 방식은 관심 있는 부분 문자열이 레코드의 첫 번째 줄인 헤더에만 나타나는 한 작동한다. 만약 <code>grep</code>이 레코드의 다른 줄에서 매칭을 찾게 되면, 그 줄과 뒤따르는 세 줄을 출력하게 되어 사용할 수 없는 쓰레기 데이터가 생성될 것이다. 레코드의 어느 부분을 검색할지 정확히 제어하고 싶다는 점과 입력 파일이 FASTQ, FASTA 또는 수많은 다른 형식일 수 있다는 사실을 고려하면, <code>grep</code>만으로는 한계가 있다는 것이 금세 분명해진다.</p>
 <h2 id="시작하기-15"><a class="header" href="#시작하기-15">시작하기</a></h2>
-<p>먼저 제 솔루션이 어떻게 작동하는지 보여드린 다음, 여러분만의 버전을 구현해 보도록 제안한다. 이 연습의 모든 코드와 테스트는 저장소의 <code>16_fastx_grep</code> 디렉터리에 있다. 이 디렉터리로 이동하여 솔루션을 <code>fastx_grep.py</code>로 복사하는 것부터 시작하라.</p>
+<p>먼저 내 솔루션이 어떻게 작동하는지 보여드린 다음, 여러분만의 버전을 구현해 보도록 제안한다. 이 연습의 모든 코드와 테스트는 저장소의 <code>16_fastx_grep</code> 디렉터리에 있다. 이 디렉터리로 이동하여 솔루션을 <code>fastx_grep.py</code>로 복사하는 것부터 시작하라.</p>
 <pre><code class="language-bash">$ cd 16_fastx_grep
 $ cp solution.py fastx_grep.py
 </code></pre>
@@ -7672,7 +7672,8 @@ out.fa        281        301     291.00           4
 &lt;re.Match object; span=(0, 3), match='fna'&gt;
 </code></pre>
 <p>그림 16-2는 정규 표현식의 각 부분을 설명한다.</p>
-<p>그림 16-2. 네 가지 FASTA 패턴을 매칭하기 위한 정규 표현식그림 16-3에 표시된 유한 상태 기계(finite state machine) 다이어그램으로 그려진 것을 보면 도움이 될 수 있다.</p>
+<p>그림 16-2. 네 가지 FASTA 패턴을 매칭하기 위한 정규 표현식</p>
+<p>그림 16-3에 표시된 유한 상태 기계(finite state machine) 다이어그램으로 그려진 것을 보면 도움이 될 수 있다.</p>
 <p>그림 16-3. 네 가지 FASTA 패턴을 매칭하기 위한 유한 상태 기계 다이어그램</p>
 <p>FASTQ 파일에 대한 패턴은 두 가지뿐이므로 다소 간단하다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; re.search('^f(ast)?q$', 'fq')
@@ -7681,7 +7682,8 @@ out.fa        281        301     291.00           4
 &lt;re.Match object; span=(0, 5), match='fastq'&gt;
 </code></pre>
 <p>그림 16-4는 이 정규 표현식을 설명한다.</p>
-<p>그림 16-4. 두 가지 FASTQ 패턴을 매칭하기 위한 정규 표현식그림 16-5는 동일한 개념을 유한 상태 기계로 표현한 것이다.</p>
+<p>그림 16-4. 두 가지 FASTQ 패턴을 매칭하기 위한 정규 표현식</p>
+<p>그림 16-5는 동일한 개념을 유한 상태 기계로 표현한 것이다.</p>
 <p>그림 16-5. 두 가지 FASTQ 패턴을 매칭하기 위한 유한 상태 기계 다이어그램</p>
 <h2 id="계획이-맞아떨어질-때의-즐거움"><a class="header" href="#계획이-맞아떨어질-때의-즐거움">계획이 맞아떨어질 때의 즐거움</a></h2>
 <p>다음은 장의 첫 부분에서 소개한 구조를 사용하여 <code>main()</code>을 작성한 방법이다.</p>
@@ -7859,7 +7861,7 @@ else:
 <pre><code class="language-python">&gt;&gt;&gt; (re.A | re.I | re.L | re.M | re.S | re.X | re.U) + 0
 382
 </code></pre>
-<p>이러한 플래그들은 고유한 비트를 사용하기 때문에, <code>&amp;</code> 연산자를 사용하여 특정 비트가 켜져 있는지 확인 함으로써 특정 값을 생성하는 데 어떤 플래그들이 사용되었는지 정확히 알아낼 수 있다. 예를 들어, 앞서 <code>|</code>를 사용하여 <code>re.IGNORECASE</code>와 <code>re.LOCALE</code> 플래그를 결합하는 방법을 보여드렸다.</p>
+<p>이러한 플래그들은 고유한 비트를 사용하기 때문에, <code>&amp;</code> 연산자를 사용하여 특정 비트가 켜져 있는지 확인함으로써 특정 값을 생성하는 데 어떤 플래그들이 사용되었는지 정확히 알아낼 수 있다. 예를 들어, 앞서 <code>|</code>를 사용하여 <code>re.IGNORECASE</code>와 <code>re.LOCALE</code> 플래그를 결합하는 방법을 보여드렸다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; flags = re.IGNORECASE | re.LOCALE
 </code></pre>
 <p><code>flags</code> 변수에 특정 플래그가 있는지 확인하려면 <code>&amp;</code>를 사용한다. 두 값 모두에 존재하는 1인 비트만 반환되기 때문이다.</p>
@@ -7870,7 +7872,7 @@ else:
 <pre><code class="language-python">&gt;&gt;&gt; (flags &amp; re.VERBOSE) + 0
 0
 </code></pre>
-<p>비트 결합에 대해 정말 많은 정보를 다뤘네요. 이제 여러분도 잘 아시게 되었을 건다.</p>
+<p>비트 결합에 대해 상당히 많은 내용을 다뤘다. 이제 여러분도 잘 이해했을 것이다.</p>
 <h2 id="불리언-값-축약하기"><a class="header" href="#불리언-값-축약하기">불리언 값 축약하기</a></h2>
 <p>이 프로그램에서 사용한 <code>any()</code> 함수로 다시 돌아가 본다. 정수 값의 비트 단위 결합과 마찬가지로, 여러 불리언 값도 축약할 수 있다. 즉, 다음은 표 16-2와 동일한 정보로 <code>or</code> 연산자를 사용하여 불리언을 결합한 것이다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; True or True
@@ -7950,7 +7952,8 @@ st 21433
 qu 3553
 </code></pre>
 <p>한 글자에서 다른 글자로의 가능한 전이를 더 정확하게 모델링하기 위해, 섀넌은 “각 글자가 자연어에서 갖는 것과 동일한 확률을 가지면서 연속적인 글자들을 독립적으로 선택하여 얻은… 1차 근사(first-order approximation)“를 도입한다. 이 모델을 위해서는 영어를 대표하는 텍스트로 선택 프로세스를 훈련시켜야 한다. 섀넌은 그림 17-1에 표시된 것처럼 글자 <code>e</code>가 영어 단어에서 사용되는 빈도를 반영하여 0.12의 확률을 갖는 반면, 훨씬 덜 사용되는 <code>w</code>는 0.02의 확률을 갖는다는 점에 주목한다.</p>
-<p>그림 17-1. 영어의 모든 문자에서 ‘e’ 또는 ’w’로 이동할 확률을 포함하는 유한 상태 다이어그램섀넌은 이어서 후속 글자들이 “첫 번째 글자 뒤에 오는 다양한 글자들의 빈도에 따라 선택되는” “2차 근사(second-order approximation)“를 설명한다. 이는 내가 1부에서 여러 번 사용한 k-mer와 관련이 있다. 언어학에서는 이를 N-gram이라고 부른다. 예를 들어 2-mer인 <code>th</code>가 주어졌을 때 어떤 3-mer가 만들어질 수 있을까? <code>e</code>나 <code>r</code>과 같은 글자가 올 가능성이 상당히 높은 반면, <code>z</code>는 영어 단어에 <code>thz</code>라는 시퀀스가 포함되지 않으므로 불가능할 것이다.</p>
+<p>그림 17-1. 영어의 모든 문자에서 ‘e’ 또는 ’w’로 이동할 확률을 포함하는 유한 상태 다이어그램</p>
+<p>섀넌은 이어서 후속 글자들이 “첫 번째 글자 뒤에 오는 다양한 글자들의 빈도에 따라 선택되는” “2차 근사(second-order approximation)“를 설명한다. 이는 내가 1부에서 여러 번 사용한 k-mer와 관련이 있다. 언어학에서는 이를 N-gram이라고 부른다. 예를 들어 2-mer인 <code>th</code>가 주어졌을 때 어떤 3-mer가 만들어질 수 있을까? <code>e</code>나 <code>r</code>과 같은 글자가 올 가능성이 상당히 높은 반면, <code>z</code>는 영어 단어에 <code>thz</code>라는 시퀀스가 포함되지 않으므로 불가능할 것이다.</p>
 <p>이러한 패턴을 얼마나 자주 찾을 수 있는지 대략적으로 추정해 볼 수 있다. 시스템 사전을 사용하여 라인 수를 세어보면 약 23만 6천 개의 영어 단어를 찾을 수 있다.</p>
 <pre><code class="language-bash">$ wc -l /usr/share/dict/words
 235886 /usr/share/dict/words
@@ -7968,7 +7971,8 @@ $ grep -io the /usr/share/dict/words | wc -l
 3593
 </code></pre>
 <p>이 숫자들을 전체 단어 수로 나누면 그림 17-2에 표시된 것처럼 <code>thr</code>은 0., <code>the</code>는 0.015의 빈도가 나온다.</p>
-<p>그림 17-2. ’th’에서 ‘r’ 또는 ’e’로 이동할 확률을 보여주는 유한 상태 다이어그램이러한 아이디어를 적용하여 샘플 시퀀스를 읽고 10개 염기쌍(bp)과 같은 특정 k-mer 수준에서 염기의 순서를 기록함으로써 새로운 DNA 시퀀스를 생성할 수 있다. 훈련 텍스트에 따라 모델이 달라진다는 점에 유의해야 한다. 예를 들어, 영어 단어와 철자는 시간이 지남에 따라 변했으므로 《베오울프》(Beowulf)나 《캔터베리 이야기》(Canterbury Tales)와 같은 오래된 영어 텍스트로 훈련시키면 현대 신문 기사와는 다른 결과가 나온다. 이것이 머신러닝의 ‘학습’ 부분이다. 많은 ML 알고리즘은 일부 데이터 세트에서 패턴을 찾아 다른 세트에 적용하도록 설계되었다. 이 프로그램의 경우, 생성된 시퀀스는 구성 면에서 입력 시퀀스와 어느 정도 유사성을 갖게 될 것이다. 인간 게놈을 훈련 데이터로 사용하여 프로그램을 실행하면 해양 열수구의 바이러스 메타게놈을 사용했을 때와 다른 결과가 나온다.</p>
+<p>그림 17-2. ’th’에서 ‘r’ 또는 ’e’로 이동할 확률을 보여주는 유한 상태 다이어그램</p>
+<p>이러한 아이디어를 적용하여 샘플 시퀀스를 읽고 10개 염기쌍(bp)과 같은 특정 k-mer 수준에서 염기의 순서를 기록함으로써 새로운 DNA 시퀀스를 생성할 수 있다. 훈련 텍스트에 따라 모델이 달라진다는 점에 유의해야 한다. 예를 들어, 영어 단어와 철자는 시간이 지남에 따라 변했으므로 《베오울프》(Beowulf)나 《캔터베리 이야기》(Canterbury Tales)와 같은 오래된 영어 텍스트로 훈련시키면 현대 신문 기사와는 다른 결과가 나온다. 이것이 머신러닝의 ‘학습’ 부분이다. 많은 ML 알고리즘은 일부 데이터 세트에서 패턴을 찾아 다른 세트에 적용하도록 설계되었다. 이 프로그램의 경우, 생성된 시퀀스는 구성 면에서 입력 시퀀스와 어느 정도 유사성을 갖게 될 것이다. 인간 게놈을 훈련 데이터로 사용하여 프로그램을 실행하면 해양 열수구의 바이러스 메타게놈을 사용했을 때와 다른 결과가 나온다.</p>
 <h2 id="시작하기-16"><a class="header" href="#시작하기-16">시작하기</a></h2>
 <p>이 프로그램에 대한 입력값과 테스트가 포함된 <code>17_synth</code> 디렉터리에서 작업해야 한다. 솔루션을 <code>synth.py</code> 프로그램으로 복사하는 것부터 시작하라.</p>
 <pre><code class="language-bash">$ cd 17_synth
@@ -8131,7 +8135,7 @@ optional arguments:
 <pre><code class="language-python">&gt;&gt;&gt; [random.choice(bases) for _ in range(random.randint(10, 20))]
 ['G', 'T', 'C', 'A', 'C', 'C', 'A', 'G', 'C', 'A', 'G']
 </code></pre>
-<p>위의 코드를 여러분의 컴퓨터에서 실행한다면 여기에 표시된 것과 동일한 출력을 볼 가능성은 매우 희박한다. 다행히 이러한 선택은 난수 생성기(RNG)에 의해 결정론적으로 생성되므로 ’의사 무작위(pseudorandom)’이다. 진정으로 무작위이고 재현 불가능한 선택이라면 이 프로그램을 테스트하는 것이 불가능할 것이다.</p>
+<p>위의 코드를 여러분의 컴퓨터에서 실행한다면 여기에 표시된 것과 동일한 출력을 볼 가능성은 매우 희박하다. 다행히 이러한 선택은 난수 생성기(RNG)에 의해 결정론적으로 생성되므로 ’의사 무작위(pseudorandom)’이다. 진정으로 무작위이고 재현 불가능한 선택이라면 이 프로그램을 테스트하는 것이 불가능할 것이다.</p>
 <p>시드(seed) 또는 초기값을 사용하여 의사 무작위 선택을 예측 가능하게 만들 수 있다. <code>help(random.seed)</code>를 읽어보면 “지원되는 시드 타입은 None, int, float, str, bytes, bytearray입니다“라는 내용을 볼 수 있다. 예를 들어 정수를 사용하여 시드를 설정할 수 있다.</p>
 <pre><code class="language-python">&gt;&gt;&gt; random.seed(1)
 &gt;&gt;&gt; [random.choice(bases) for _ in range(random.randint(10, 20))]
@@ -8481,7 +8485,7 @@ name      min_len    max_len    avg_len    num_seqs
 ------  ---------  ---------  ---------  ----------
 out.fa         50         75      63.56         100
 </code></pre>
-<p>아주 멋지네요.</p>
+<p>아주 멋지다.</p>
 <h2 id="더-나아가기-13"><a class="header" href="#더-나아가기-13">더 나아가기</a></h2>
 <p>DNA 또는 RNA 중 하나를 생성할 수 있도록 시퀀스 <code>--type</code> 옵션을 추가해 보라.</p>
 <p>정방향 및 역방향 리드가 두 개의 별도 파일에 있는 페어드 엔드(paired-end) 시퀀스를 처리하도록 프로그램을 확장해 보라.</p>
@@ -8527,7 +8531,7 @@ usage: grep [-abcDEFGHhIiJLlmnOoqRSsUVvwxZ] [-A num] [-B num] [-C [num]]
             [--context [=num]] [--directories=action] [--label]
             [--line-buffered] [--null] [pattern] [file ...]
 </code></pre>
-<p>잠시만요, 무슨 일이 일어난 걸까요? <code>&gt;</code>는 한 프로그램의 STDOUT을 파일로 리다이렉션하는 bash 연산자라는 점을 기억해야 한다. 앞의 명령에서 나는 인자를 충분히 주지 않은 채 <code>grep</code>을 실행했고 출력을 <code>out/n1k.fa</code>로 리다이렉션했다. 여러분이 보고 있는 출력은 STDERR로 출력된 사용법(usage)이다. STDOUT에는 아무것도 출력되지 않았으므로 이 빈 출력이 <code>out/n1k.fa</code> 파일을 덮어썼고 이제 파일은 비어 있다.</p>
+<p>잠시만, 무슨 일이 일어난 걸까? <code>&gt;</code>는 한 프로그램의 STDOUT을 파일로 리다이렉션하는 bash 연산자라는 점을 기억해야 한다. 앞의 명령에서 나는 인자를 충분히 주지 않은 채 <code>grep</code>을 실행했고 출력을 <code>out/n1k.fa</code>로 리다이렉션했다. 여러분이 보고 있는 출력은 STDERR로 출력된 사용법(usage)이다. STDOUT에는 아무것도 출력되지 않았으므로 이 빈 출력이 <code>out/n1k.fa</code> 파일을 덮어썼고 이제 파일은 비어 있다.</p>
 <pre><code class="language-bash">$ wc out/n1k.fa
 0 0 0 out/n1k.fa
 </code></pre>
@@ -8852,7 +8856,7 @@ return Args(files=files, ...)
 <li><code>random</code> 모듈에는 균등 분포 및 정규 분포와 같은 다양한 분포에서 숫자를 선택하는 함수가 있다.</li>
 </ul>
 <h2 id="blastomatic-구분된-텍스트-파일-파싱"><a class="header" href="#blastomatic-구분된-텍스트-파일-파싱">Blastomatic: 구분된 텍스트 파일 파싱</a></h2>
-<p>구분된 텍스트 파일(Delimited text files)은 열(columnar) 데이터를 인코딩하는 표준적인 방법이다. 마이크로소프트 엑셀이나 구글 스프레드시트와 같은 스프레드시트 프로그램에 익숙하실 텐데, 각 워크시트 상단에는 열이 있고 아래로 레코드가 이어지는 데이터 세트가 담겨 있다. 이 데이터를 데이터 열이 문자(구분자)로 구분된 텍스트 파일로 내보낼 수 있다. 구분자는 쉼표인 경우가 많으며 파일 확장자는 <code>.csv</code>가 된다. 이 형식을 CSV(Comma-Separated Values)라고 부른다. 구분자가 탭(tab)인 경우 확장자는 <code>.tab</code>, <code>.txt</code> 또는 TSV(Tab-Separated Values)를 의미하는 <code>.tsv</code>가 될 수 있다. 파일의 첫 번째 줄에는 대개 열 이름이 포함된다. 특히 생명정보학에서 시퀀스를 비교하는 데 가장 널리 사용되는 도구 중 하나인 BLAST(Basic Local Alignment Search Tool)의 표 형식 출력물은 이와 경우가 다른다. 이 장에서는 <code>csv</code>와 <code>pandas</code> 모듈을 사용하여 이 출력물을 파싱하고 BLAST 결과를 다른 구분된 텍스트 파일의 메타데이터와 병합하는 방법을 보여 주겠다.</p>
+<p>구분된 텍스트 파일(Delimited text files)은 열(columnar) 데이터를 인코딩하는 표준적인 방법이다. 마이크로소프트 엑셀이나 구글 스프레드시트와 같은 스프레드시트 프로그램에 익숙하실 텐데, 각 워크시트 상단에는 열이 있고 아래로 레코드가 이어지는 데이터 세트가 담겨 있다. 이 데이터를 데이터 열이 문자(구분자)로 구분된 텍스트 파일로 내보낼 수 있다. 구분자는 쉼표인 경우가 많으며 파일 확장자는 <code>.csv</code>가 된다. 이 형식을 CSV(Comma-Separated Values)라고 부른다. 구분자가 탭(tab)인 경우 확장자는 <code>.tab</code>, <code>.txt</code> 또는 TSV(Tab-Separated Values)를 의미하는 <code>.tsv</code>가 될 수 있다. 파일의 첫 번째 줄에는 대개 열 이름이 포함된다. 특히 생명정보학에서 시퀀스를 비교하는 데 가장 널리 사용되는 도구 중 하나인 BLAST(Basic Local Alignment Search Tool)의 표 형식 출력물은 이와 경우가 다르다. 이 장에서는 <code>csv</code>와 <code>pandas</code> 모듈을 사용하여 이 출력물을 파싱하고 BLAST 결과를 다른 구분된 텍스트 파일의 메타데이터와 병합하는 방법을 보여 주겠다.</p>
 <p>이 연습에서 배울 내용:</p>
 <ul>
 <li><code>csvkit</code> 및 <code>csvchk</code>를 사용하여 구분된 텍스트 파일을 보는 방법</li>
@@ -8870,7 +8874,8 @@ tests/inputs/gos.fa       216       1212    1051.48         100
 <p>나는 이 시퀀스들을 nr/nt(비중복 핵산) 데이터베이스와 비교하기 위해 NCBI BLAST 도구를 사용했으며 핵산을 비교하기 위해 <code>blastn</code> 프로그램을 사용했다. 결과 페이지에서는 100개 시퀀스 각각에 대한 상세 결과를 선택할 수 있다. 그림 19-1에 표시된 것처럼 첫 번째 시퀀스는 알려진 시퀀스와 4개의 히트(hits, 일치 항목)가 있다. 가장 좋은 첫 번째 히트는 SAR 계통의 해양 세균인 <em>Candidatus Pelagibacter</em> 게놈의 일부와 전체 길이의 99%에 걸쳐 약 93%가 일치한다. GOS 쿼리 시퀀스가 바다에서 왔다는 점을 고려하면 이는 가능성이 높은 일치이다.</p>
 <p>그림 19-1. 첫 번째 GOS 시퀀스는 nr/nt에서 4개의 가능한 일치 항목을 가진다.</p>
 <p>그림 19-2는 쿼리 시퀀스가 <em>Candidatus Pelagibacter</em> 게놈 영역과 얼마나 유사한지 보여준다. 정렬 과정에서 시퀀스 사이의 결실이나 삽입으로 인해 발생하는 갭(gaps)과 단일 염기 변이(SNV)가 어떻게 허용되는지 확인해 보라. 자신에게 도전해보고 싶다면 시퀀스 정렬기(aligner)를 직접 작성해 보라. 그림 19-2에서 예시를 볼 수 있다.</p>
-<p>그림 19-2. 최상위 BLAST 히트의 정렬 결과개별 히트를 탐색하는 것도 흥미롭지만 모든 히트가 담긴 표를 다운로드하고 싶다. 11가지 다운로드 형식이 있는 ‘Download All’ 메뉴가 있다. 나는 “Hit table(csv)” 형식을 선택했고 이 데이터를 <code>tests/inputs</code> 디렉터리에 <code>hits.csv</code>와 <code>hits.csv</code>로 나누어 저장했다.</p>
+<p>그림 19-2. 최상위 BLAST 히트의 정렬 결과</p>
+<p>개별 히트를 탐색하는 것도 흥미롭지만 모든 히트가 담긴 표를 다운로드하고 싶다. 11가지 다운로드 형식이 있는 ‘Download All’ 메뉴가 있다. 나는 “Hit table(csv)” 형식을 선택했고 이 데이터를 <code>tests/inputs</code> 디렉터리에 <code>hits1.csv</code>와 <code>hits2.csv</code>로 나누어 저장했다.</p>
 <pre><code class="language-bash">$ wc -l tests/inputs/hits*.csv
      500 tests/inputs/hits1.csv
      255 tests/inputs/hits2.csv
@@ -9015,7 +9020,7 @@ Field17 : 26.6
 Field18 : -8.50525,80.375583
 </code></pre>
 <ol>
-<li><code>join</code>에 대한 두 위치 입력은 쉘 리다이렉션 <code>&lt;</code>를 사용하여 두 입력 파일을 정렬한 결과를 읽어들이다. <code>join</code>의 출력은 <code>csvchk</code>로 파이프된다.</li>
+<li><code>join</code>에 대한 두 위치 입력은 쉘 리다이렉션 <code>&lt;</code>를 사용하여 두 입력 파일을 정렬한 결과를 읽어들인다. <code>join</code>의 출력은 <code>csvchk</code>로 파이프된다.</li>
 </ol>
 <p><code>join</code> 사용법을 아는 것은 좋지만 이 출력은 열 헤더가 없기 때문에 특별히 유용하지는 않는다. (또한 요점은 파이썬에서 이를 수행하는 방법을 배우는 것이다.) 이 정보에 헤더를 어떻게 추가할 수 있을까? bash 스크립트나 <code>Makefile</code> 타겟에서 몇 가지 쉘 명령을 짜깁기하시겠는가, 아니면 파이썬 프로그램을 작성하시겠는가? 계속 진행해 볼까? 다음으로 프로그램이 어떻게 작동해야 하는지, 그리고 어떤 출력을 생성하는지 보여 주겠다.</p>
 <h2 id="시작하기-18"><a class="header" href="#시작하기-18">시작하기</a></h2>
@@ -9272,7 +9277,7 @@ meta: tests/inputs/meta.csv
  'seq_id': 'JCVI_READ_1092301105055',
  'temp': '25.4'}
 </code></pre>
-<p>훨씬 쉽네요. 다음은 시퀀스 ID를 키로 하여 모든 어노테이션의 딕셔너리를 만드는 방법이다. 이를 위해 <code>from pprint import pprint</code>를 추가해야 한다.</p>
+<p>훨씬 쉽다. 다음은 시퀀스 ID를 키로 하여 모든 어노테이션의 딕셔너리를 만드는 방법이다. 이를 위해 <code>from pprint import pprint</code>를 추가해야 한다.</p>
 <pre><code class="language-python">def main():
     args = get_args()
     annots_reader = csv.DictReader(args.annotations, delimiter=',')
@@ -9305,7 +9310,7 @@ $ head out
 </code></pre>
 <ol>
 <li>출력 파일의 열 이름들이다.</li>
-<li><code>args.outfile</code>은 텍스트 쓰기용으로 열린 파일 핸들이다. <code>args.delimiter</code> 문자열로 연결된 헤더를 쓴다. 줄바꿈 문자를 잊지 마십시오.</li>
+<li><code>args.outfile</code>은 텍스트 쓰기용으로 열린 파일 핸들이다. <code>args.delimiter</code> 문자열로 연결된 헤더를 쓴다. 줄바꿈 문자를 잊지 말아야 한다.</li>
 </ol>
 <p>또는 <code>file</code> 인자와 함께 <code>print()</code>를 사용할 수도 있다.</p>
 <pre><code class="language-python">print(args.delimiter.join(headers), file=args.outfile)
@@ -9593,7 +9598,7 @@ lat_lon    : -1.2283334,-90.42917
     print(f'Exported {num_written:,} to "{args.outfile.name}".')
 </code></pre>
 <h2 id="솔루션-2-csvdictwriter를-사용하여-출력-파일-쓰기"><a class="header" href="#솔루션-2-csvdictwriter를-사용하여-출력-파일-쓰기">솔루션 2: csv.DictWriter()를 사용하여 출력 파일 쓰기</a></h2>
-<p>다음 솔루션은 <code>csv.DictWriter()</code>를 사용하여 출력 파일을 쓴다는 점만 첫 번째 솔루션과 다른다. 나는 보통 이 방법을 선호하는데, 필드 구분자가 포함된 필드를 적절히 인용 처리해 주는 등의 작업을 알아서 해주기 때문이다.</p>
+<p>다음 솔루션은 <code>csv.DictWriter()</code>를 사용하여 출력 파일을 쓴다는 점만 첫 번째 솔루션과 다르다. 나는 보통 이 방법을 선호하는데, 필드 구분자가 포함된 필드를 적절히 인용 처리해 주는 등의 작업을 알아서 해주기 때문이다.</p>
 <pre><code class="language-python">def main():
     args = get_args()
     annots_reader = csv.DictReader(args.annotations, delimiter=',')
@@ -9635,7 +9640,7 @@ lat_lon    : -1.2283334,-90.42917
     print(f'Exported {num_written:,} to "{args.outfile.name}".')
 </code></pre>
 <h2 id="솔루션-3-pandas를-사용하여-파일-읽고-쓰기"><a class="header" href="#솔루션-3-pandas를-사용하여-파일-읽고-쓰기">솔루션 3: pandas를 사용하여 파일 읽고 쓰기</a></h2>
-<p>pandas 버전은 어떤 면에서는 조금 더 간단하고 어떤 면에서는 조금 더 복잡한다. 나는 모든 출력 레코드를 파이썬 리스트에 저장하고 그것으로부터 새로운 데이터프레임을 생성하여 출력 파일을 쓰는 방식을 선택했다.</p>
+<p>pandas 버전은 어떤 면에서는 조금 더 간단하고 어떤 면에서는 조금 더 복잡하다. 나는 모든 출력 레코드를 파이썬 리스트에 저장하고 그것으로부터 새로운 데이터프레임을 생성하여 출력 파일을 쓰는 방식을 선택했다.</p>
 <pre><code class="language-python">def main():
     args = get_args()
 # 메타데이터 파일을 데이터프레임으로 읽음
@@ -9771,7 +9776,8 @@ JCVI_READ_1091120852400    CP012541.1 100.000  ...  25.0       24.488333,-83.07
 <p><code>make</code> 프로그램은 1976년에 소스 코드 파일로부터 실행 가능한 프로그램을 빌드하는 것을 돕기 위해 만들어졌다. 원래는 C 언어 프로그래밍을 돕기 위해 개발되었지만 특정 언어에 국한되지 않으며 코드 컴파일 작업에만 한정되지도 않는다. 매뉴얼에 따르면 “다른 파일이 변경될 때마다 일부 파일이 자동으로 업데이트되어야 하는 모든 작업에 사용할 수 있다“고 한다. <code>make</code> 프로그램은 빌드 도구로서의 역할을 훨씬 넘어서 워크플로 시스템으로 진화했다.</p>
 <p>Makefile은 레시피이다</p>
 <p><code>make</code> 명령을 실행하면 현재 작업 디렉터리에서 <code>Makefile</code>(또는 <code>makefile</code>)이라는 파일을 찾는다. 이 파일에는 어떤 출력을 만들기 위해 결합되는 개별 동작들을 설명하는 레시피(recipes)가 포함되어 있다. 레몬 머랭 파이 레시피가 특정 순서와 조합으로 완료되어야 하는 단계들로 구성되어 있는 것을 생각해 보라. 예를 들어 파이 껍질(crust), 속(filling), 머랭을 따로 만든 다음, 이들을 합쳐서 구워야 맛있는 파이를 즐길 수 있다. 이를 그림 A-1에 표시된 것과 같은 스트링 다이어그램(string diagram)으로 시각화할 수 있다.</p>
-<p>그림 A-1. 파이를 만드는 방법을 설명하는 스트링 다이어그램파이 껍질을 전날 미리 만들어 차갑게 보관하는지는 중요하지 않을 수 있고 속도 마찬가지일 수 있지만 반드시 껍질이 먼저 그릇에 담기고 그 위에 속을 채운 뒤 마지막에 머랭을 얹어야 한다는 것은 분명한 사실이다. 실제 레시피는 껍질과 머랭을 만드는 일반적인 레시피를 참조하고 레몬 속을 만드는 단계와 굽는 방법만 나열할 수도 있다.</p>
+<p>그림 A-1. 파이를 만드는 방법을 설명하는 스트링 다이어그램</p>
+<p>파이 껍질을 전날 미리 만들어 차갑게 보관하는지는 중요하지 않을 수 있고 속도 마찬가지일 수 있지만 반드시 껍질이 먼저 그릇에 담기고 그 위에 속을 채운 뒤 마지막에 머랭을 얹어야 한다는 것은 분명한 사실이다. 실제 레시피는 껍질과 머랭을 만드는 일반적인 레시피를 참조하고 레몬 속을 만드는 단계와 굽는 방법만 나열할 수도 있다.</p>
 <p>이러한 아이디어들을 모사한 <code>Makefile</code>을 작성해 볼 수 있다. 껍질이나 속과 같은 출력 파일들(<code>crust.txt</code>, <code>filling.txt</code>)에 다양한 재료를 모으는 척하기 위해 쉘 스크립트를 사용한다. <code>app01_makefiles/pie</code> 디렉터리에 파일 이름과 파일에 넣을 “재료” 리스트를 인자로 받는 <code>combine.sh</code> 스크립트를 작성해 두었다.</p>
 <pre><code class="language-bash">$ cd app01_makefiles/pie/
 $ ./combine.sh
@@ -9846,7 +9852,7 @@ Will cook "pie.txt" at 375 degrees for 45 minutes.
 <li>다음으로 <code>filling.txt</code> 타겟이 실행된다.</li>
 <li>이어서 <code>meringue.txt</code>가 실행된다.</li>
 <li>그다음 <code>pie.txt</code>를 조립한다.</li>
-<li>그리고 파이를 375도에서 45분간 “굽습니다.”</li>
+<li>그리고 파이를 375도에서 45분간 “굽는다.”</li>
 </ol>
 <p><code>make</code>를 다시 실행하면 <code>crust.txt</code>, <code>filling.txt</code>, <code>meringue.txt</code> 파일을 생성하는 중간 단계들이 이미 파일이 존재하므로 건너뛰는 것을 볼 수 있다.</p>
 <pre><code class="language-bash">$ make
@@ -10047,7 +10053,7 @@ terminated-genes:
 test:
 	pytest -xv ./test.py
 </code></pre>
-<p>명령어 하나하나에 대해 설명하지는 않겠다. 주로 <code>Makefile</code>을 사용하여 워크플로를 만드는 데 얼마나 광범위하게 활용할 수 있는지 보여드리고 싶었다. 모든 단계를 문서화했을 뿐만 아니라 <code>make</code> 명령 하나만으로 실행할 수 있다. <code>make</code>를 사용하지 않았다면 이를 수행하기 위해 쉘 스크립트를 작성하거나, 파이썬과 같은 더 강력한 언어로 옮겨가야 했을 것이다. 어느 언어로 작성하든 그 결과물인 프로그램은 아마도 더 길고 버그가 더 많으며 이해하기 더 어려웠을 것이다. 때로는 <code>Makefile</code>과 몇 가지 쉘 명령만 있으면 충분한다.</p>
+<p>명령어 하나하나에 대해 설명하지는 않겠다. 주로 <code>Makefile</code>을 사용하여 워크플로를 만드는 데 얼마나 광범위하게 활용할 수 있는지 보여드리고 싶었다. 모든 단계를 문서화했을 뿐만 아니라 <code>make</code> 명령 하나만으로 실행할 수 있다. <code>make</code>를 사용하지 않았다면 이를 수행하기 위해 쉘 스크립트를 작성하거나, 파이썬과 같은 더 강력한 언어로 옮겨가야 했을 것이다. 어느 언어로 작성하든 그 결과물인 프로그램은 아마도 더 길고 버그가 더 많으며 이해하기 더 어려웠을 것이다. 때로는 <code>Makefile</code>과 몇 가지 쉘 명령만 있으면 충분하다.</p>
 <h2 id="다른-워크플로-관리-도구들"><a class="header" href="#다른-워크플로-관리-도구들">다른 워크플로 관리 도구들</a></h2>
 <p><code>make</code>의 한계에 부딪히게 되면 다른 워크플로 관리 도구로 옮겨가는 것을 선택할 수 있다. 선택지는 많다. 예를 들면 다음과 같다.</p>
 <ul>
@@ -10122,7 +10128,7 @@ $ cp 01_dna/dna.py ~/.local/bin
 usage: dna.py [-h] DNA
 dna.py: error: the following arguments are required: DNA
 </code></pre>
-<p><code>cmd.exe</code>나 <code>bash 같은 윈도우 쉘은 유닉스 쉘처럼 쉬뱅(shebang)을 읽고 실행하지 않으므로, 프로그램 이름 앞에 </code>python.exe<code>나 </code>python.exe` 명령을 포함해야 한다.</p>
+<p><code>cmd.exe</code>나 <code>bash</code> 같은 윈도우 쉘은 유닉스 쉘처럼 쉬뱅(shebang)을 읽고 실행하지 않으므로, 프로그램 이름 앞에 <code>python.exe</code>나 <code>python.exe</code> 명령을 포함해야 한다.</p>
 <pre><code class="language-bash">&gt; python.exe C:\Users\kyclark\.local\bin\dna.py
 usage: dna.py [-h] DNA
 dna.py: error: the following arguments are required: DNA

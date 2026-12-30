@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-344ef65b.js";
+            window.path_to_searchindex_js = "searchindex-ebb1a9e8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-934b3867.js"></script>
@@ -9038,7 +9038,7 @@ cat("속성 수:", n_attr, " 총 가능한 제품 설계 수:", 2^n_attr, "\n")
 </ul>
 <!-- ====== Section from: 30-measurement-scales.qmd ====== -->
 <h2 id="측정-척도"><a class="header" href="#측정-척도">측정 척도</a></h2>
-<p>태도, 만족도, 브랜드 애착, 지각된 위험 등 마케팅의 핵심 구성개념들은 직접 관찰할 수 없는 잠재변수(latent variables)인다. 이러한 잠재변수를 과학적으로 신뢰할 수 있고 타당하게 수치화하는 도구가 바로 측정 척도(measurement scales)인다.</p>
+<p>태도, 만족도, 브랜드 애착, 지각된 위험 등 마케팅의 핵심 구성개념들은 직접 관찰할 수 없는 잠재변수(latent variables)이다. 이러한 잠재변수를 과학적으로 신뢰할 수 있고 타당하게 수치화하는 도구가 바로 측정 척도(measurement scales)이다.</p>
 <p>본 장에서는 고전진점수이론(CTT), 반영적 측정과 형성적 측정의 비교, 척도 개발 파이프라인(Churchill 1979), 신뢰도 및 타당도 진단 지표(크론바흐 알파, AVE, Fornell-Larcker, HTMT), 그리고 동일방법편향(CMB)의 통제 기법을 다룬다.</p>
 <h2 id="고전진점수이론과-신뢰성의-정의"><a class="header" href="#고전진점수이론과-신뢰성의-정의">고전진점수이론과 신뢰성의 정의</a></h2>
 <p>고전진점수이론(Classical Test Theory, CTT)에 따르면 관찰 점수 $X$는 진점수 $T$와 무작위 오차 $E$의 합으로 정의된다 (lord1968):</p>
@@ -9128,7 +9128,7 @@ alpha_val &lt;- (k / (k - 1)) * (1 - var_item / var_tot)
 cat("4문항 반영적 척도의 크론바흐 알파 (Alpha):", round(alpha_val, 3), "\n")
 </code></pre>
 <h2 id="동일방법편향과-마커-변수-통제"><a class="header" href="#동일방법편향과-마커-변수-통제">동일방법편향과 마커 변수 통제</a></h2>
-<p>동일방법편향(Common Method Bias, CMB)은 동일한 응답자가 동일한 설문 도구로 독립변수와 종속변수를 동시에 응답할 때 발생하는 가짜 상관관계(spurious correlation)인다 (podsakoff2003).</p>
+<p>동일방법편향(Common Method Bias, CMB)은 동일한 응답자가 동일한 설문 도구로 독립변수와 종속변수를 동시에 응답할 때 발생하는 가짜 상관관계(spurious correlation)이다 (podsakoff2003).</p>
 <p>lindell 의 마커 변수 기법(Marker Variable Technique)은 이론적으로 연구 모형의 구성개념들과 전혀 상관이 없는 마커 변수($M$)를 포함하고 관찰된 최소 상관계수 $r_M$을 차감하여 편향을 보정한다:</p>
 <p>$$
 r_{XY.M} = \frac{r_{XY} - r_M}{1 - r_M}
@@ -9162,7 +9162,7 @@ cat("마커 변수 보정 후 상관계수 (Corrected):", round(r_corrected, 3),
 <!-- ====== Section from: 31-surveys.qmd ====== -->
 <h2 id="설문조사와-실험"><a class="header" href="#설문조사와-실험">설문조사와 실험</a></h2>
 <p>설문조사와 실험은 소비자의 심리적 상태, 태도, 선호 및 인과적 반응을 직접 측정하는 핵심 연구 방법론이다.</p>
-<p>본 장에서는 총 설문 오차(TSE) 프레임워크, 자체 생성 타당성(Self-Generated Validity), 부등확률 표집에서의 호비츠-톰슨(HorvitzThompson) 추정량, 불성실 응답 탐지, 척도 기준점 보정을 위한 앵커링 비네트(Anchoring Vignettes), 실험 설계 및 검정력 분석(Power Analysis), 그리고 오픈 사이언스(동등성 검정 TOST)를 다룬다.</p>
+<p>본 장에서는 총 설문 오차(TSE) 프레임워크, 자체 생성 타당성(Self-Generated Validity), 부등확률 표집에서의 호비츠-톰슨(Horvitz-Thompson) 추정량, 불성실 응답 탐지, 척도 기준점 보정을 위한 앵커링 비네트(Anchoring Vignettes), 실험 설계 및 검정력 분석(Power Analysis), 그리고 오픈 사이언스(동등성 검정 TOST)를 다룬다.</p>
 <h2 id="측정-도구로서의-설문조사와-자체-생성-타당성"><a class="header" href="#측정-도구로서의-설문조사와-자체-생성-타당성">측정 도구로서의 설문조사와 자체 생성 타당성</a></h2>
 <ul>
 <li>자체 생성 타당성 (Self-Generated Validity): 설문 질문을 받는 행위 자체가 소비자의 태도를 활성화하거나 형성시켜 후속 실제 행동을 변화시키는 측정 유발 왜곡이다 (feldman1988).</li>
@@ -9194,7 +9194,7 @@ cat("마커 변수 보정 후 상관계수 (Corrected):", round(r_corrected, 3),
 </code></pre>
 <p><em>그림 115: 총 설문 오차(TSE) 프레임워크: 측정 분파와 표현 분파 (Groves &amp; Lyberg 2010).</em></p>
 <h2 id="부등확률-표집과-호비츠-톰슨-추정량"><a class="header" href="#부등확률-표집과-호비츠-톰슨-추정량">부등확률 표집과 호비츠-톰슨 추정량</a></h2>
-<p>각 단위 $i$가 표본에 포함될 확률이 $\pi_i$로 상이할 때, 모집단 총합과 평균은 호비츠-톰슨(HorvitzThompson) 역확률 가중 추정량을 통해 비편향적으로 복원된다:</p>
+<p>각 단위 $i$가 표본에 포함될 확률이 $\pi_i$로 상이할 때, 모집단 총합과 평균은 호비츠-톰슨(Horvitz-Thompson) 역확률 가중 추정량을 통해 비편향적으로 복원된다:</p>
 <p>$$
 \hat{Y}<em>{\text{HT}} = \sum</em>{i \in S} \frac{y_i}{\pi_i}, \qquad \hat{\bar{Y}}<em>{\text{HT}} = \frac{1}{N}\sum</em>{i \in S} \frac{y_i}{\pi_i}
 $$</p>
@@ -9306,7 +9306,7 @@ cat("TOST 동등성 검정 p-value:", round(tost_p, 4), " (두 집단이 통계�
 </ul>
 <!-- ====== Section from: 32-preference-measurement.qmd ====== -->
 <h2 id="선호-측정"><a class="header" href="#선호-측정">선호 측정</a></h2>
-<p>신제품 개발, 가격 책정, 제품 라인업 설계의 핵심은 소비자가 각 제품 속성(기능, 디자인, 브랜드, 가격)에 부여하는 가치를 정량화하는 선호 측정(preference measurement)인다.</p>
+<p>신제품 개발, 가격 책정, 제품 라인업 설계의 핵심은 소비자가 각 제품 속성(기능, 디자인, 브랜드, 가격)에 부여하는 가치를 정량화하는 선호 측정(preference measurement)이다.</p>
 <p>소비자에게 “이 기능에 얼마를 지불하시겠습니까?“라고 직접 묻는 직접 질문법은 가식적 응답과 하향 편향을 초래한다. 대안 간의 현실적 절충(trade-off)을 관찰하여 잠재적 부분가치(part-worth utility)를 통계적으로 역추정하는 컨조인트 분석(conjoint analysis)이 표준적인 간접 측정 도구로 활용된다 ([그림 116]).</p>
 <pre><code class="language-mermaid">flowchart TD
   Q["목표: 유보가격&lt;br/&gt;(최대 지불의향액, WTP)"] --&gt; DR["직접 경로:&lt;br/&gt;소비자에게 직접 질문"]
@@ -9926,11 +9926,11 @@ P_xy &lt;- matrix(outer(P_x, P_y), nrow = 10)
 cat("독립적인 두 변수의 상호정보량 I(X; Y):", round(MI(P_xy), 4), " (0 비트)\n")
 </code></pre>
 <h2 id="상대-엔트로피-kl-발산과-젠센-섀넌-발산"><a class="header" href="#상대-엔트로피-kl-발산과-젠센-섀넌-발산">상대 엔트로피 (KL 발산과 젠센-섀넌 발산)</a></h2>
-<p>참 분포 $P$와 모형 분포 $Q$ 간의 정보 손실을 측정하는 쿨백-라이블러 발산(KullbackLeibler Divergence):</p>
+<p>참 분포 $P$와 모형 분포 $Q$ 간의 정보 손실을 측정하는 쿨백-라이블러 발산(Kullback-Leibler Divergence):</p>
 <p>$$
 D_{\text{KL}}(P \parallel Q) = \sum_{x} p(x) \log_2 \frac{p(x)}{q(x)}
 $$</p>
-<p>KL 발산의 비대칭성을 해결하고 $$ 비트로 정규화한 젠센-섀넌 발산(JensenShannon Divergence, JSD):</p>
+<p>KL 발산의 비대칭성을 해결하고 $$ 비트로 정규화한 젠센-섀넌 발산(Jensen-Shannon Divergence, JSD):</p>
 <p>$$
 \text{JSD}(P \parallel Q) = \frac{1}{2} D_{\text{KL}}(P \parallel M) + \frac{1}{2} D_{\text{KL}}(Q \parallel M), \quad M = \frac{1}{2}(P + Q)
 $$</p>
@@ -9971,7 +9971,7 @@ cat("표본 크기 증가 시 상호정보량 편향 감소 확인\n")
 <li>텍스트 (Text): 소비자의 명시적 평가, 불만, 미충족 욕구, 반어적 표현을 포착한다.</li>
 <li>시각 (Vision - 이미지 &amp; 비디오): 브랜드 로고 노출, 제품의 시각적 복잡성, 인플루언서의 미적 매력도를 정량화한다.</li>
 <li>음성 (Audio): 발화 속도, 음조(Pitch), 에너지 변동을 통해 고객과 상담원의 정서적 각성(Arousal)을 측정한다.</li>
-<li>행동 및 공간 (Clickstream &amp; Spatial): 웹상의 탐색 궤적과 오프라인 물리적 이동 경로를 통해 구매 의도와 상권 중첩을 추적하다.</li>
+<li>행동 및 공간 (Clickstream &amp; Spatial): 웹상의 탐색 궤적과 오프라인 물리적 이동 경로를 통해 구매 의도와 상권 중첩을 추적한다.</li>
 <li>생체 및 신경 (Biometrics &amp; Neuro): 동공 확장, 피부전도도(EDA), fMRI를 통해 인지적 처리 부하와 무의식적 선호 반응을 측정한다.</li>
 <li>멀티모달 결합 (Multimodal Fusion): 다중 양식의 상호작용과 불일치(Cross-modal alignment &amp; divergence)를 통합 분석한다.</li>
 </ol>
@@ -10172,16 +10172,16 @@ cat("인간 평가자 간 반어 코딩 일치도 (Cohen's Kappa):", round(cohen
 <h2 id="핵심-요약-43"><a class="header" href="#핵심-요약-43">핵심 요약</a></h2>
 <ul>
 <li>반어와 비유적 언어는 부정적 고객 피드백을 긍정으로 오분류시켜 감성 측정의 타당성을 심각하게 왜곡한다.</li>
-<li>단순 단어 빈도 기반 감성 분석은 반어가 집중된 부정 리뷰에서 체계적 상향 편향을 보이다.</li>
+<li>단순 단어 빈도 기반 감성 분석은 반어가 집중된 부정 리뷰에서 체계적 상향 편향을 보인다.</li>
 <li>반어 탐지 사다리([그림 140])에 따라 평점 부조화 규칙, RoBERTa 문맥 모형, LLM 화용론 추론을 복합 적용해야 한다.</li>
 <li>연구 설계 시 반어로 인한 측정 오차를 감안한 민감도 분석(Sensitivity Analysis)을 수행해야 한다.</li>
 </ul>
 <!-- ====== Section from: 34-image-processing.qmd ====== -->
 <h2 id="이미지-데이터-분석"><a class="header" href="#이미지-데이터-분석">이미지 데이터 분석</a></h2>
-<p>인스타그램, 틱톡, 핀터레스트, 이커머스 상세페이지 등 현대 마케팅 커뮤니케이션의 중심은 시각적 이미지이다. 소비자는 텍스트보다 이미지를 훨씬 빠르게 인지하며 브랜드 로고 제품 디자인, 인물 표정, 색채 구성 등은 구매 의도와 브랜드 태도 형성에 직접적인 영향을 미친다.</p>
+<p>인스타그램, 틱톡, 핀터레스트, 이커머스 상세페이지 등 현대 마케팅 커뮤니케이션의 중심은 시각적 이미지이다. 소비자는 텍스트보다 이미지를 훨씬 빠르게 인지하며 브랜드 로고, 제품 디자인, 인물 표정, 색채 구성 등은 구매 의도와 브랜드 태도 형성에 직접적인 영향을 미친다.</p>
 <p>본 장에서는 이미지의 수학적 텐서 표현, 고전적 수작업 특징 공학(색상, 복잡성), 합성곱 신경망(CNN) 및 전이 학습 파이프라인, 마케팅 이미지 특성의 3대 범주(브랜드, 미학, 콘텐츠), 그리고 딥러닝 특성이 계량 회귀 모형에 투입될 때 발생하는 생성된 회귀변수(Generated Regressor) 감쇠 편향 문제를 다룬다.</p>
 <h2 id="이미지의-수학적-정의와-수작업-특징-공학"><a class="header" href="#이미지의-수학적-정의와-수작업-특징-공학">이미지의 수학적 정의와 수작업 특징 공학</a></h2>
-<p>디지털 이미지는 높이 $H$, 너비 $W$, 색상 채널 $C$(RGB 3개)로 구성된 3차원 텐서 $\mathbf{X} \in ^{H \times W \times C}$인다.</p>
+<p>디지털 이미지는 높이 $H$, 너비 $W$, 색상 채널 $C$(RGB 3개)로 구성된 3차원 텐서 $\mathbf{X} \in ^{H \times W \times C}$이다.</p>
 <p>고전적 컴퓨터 비전은 색상 채도(Saturation), Hasler &amp; Süsstrunk(2003)의 선명도(Colorfulness), Sobel 필터 기반 가장자리 밀도(Edge Density, 시각적 복잡성)를 수작업으로 계산했다 ([<code>image-handcrafted-features</code>]).</p>
 <pre><code class="language-r">set.seed(34)
 
@@ -10265,11 +10265,11 @@ cat("CNN 측정치 회귀 추정치 (Attenuated)   :", round(coef(fit_naive)["f_
 </ul>
 <!-- ====== Section from: 52-audio-voice.qmd ====== -->
 <h2 id="오디오-음성-및-발화"><a class="header" href="#오디오-음성-및-발화">오디오, 음성 및 발화</a></h2>
-<p>콜센터 상담 통화, 영업 미팅 녹음, 팟캐스트 및 라디오 광고 인플루언서 라이브커머스 오디오는 소비자와 상담원의 심리적·정서적 상태를 실시간으로 드러내는 풍부한 비정형 데이터이다.</p>
+<p>콜센터 상담 통화, 영업 미팅 녹음, 팟캐스트 및 라디오 광고, 인플루언서 라이브커머스 오디오는 소비자와 상담원의 심리적·정서적 상태를 실시간으로 드러내는 풍부한 비정형 데이터이다.</p>
 <p>음성 분석(Voice Analytics)은 단순한 텍스트 전사(ASR)를 넘어 어조(Tone), 음조(Pitch $F_0$), 발화 속도(Speech Rate), 에너지 강도(Intensity), 음색(Timbre) 등 비언어적 음향 신호를 정량화하여 설득력, 고객 만족도, 기부 의향, 전환율을 예측한다.</p>
 <p>본 장에서는 음향의 물리적 정의(STFT, Mel-Spectrogram, MFCC), eGeMAPS 표준 음향 특징 세트, 음조 및 정서 각성(Arousal) 추출 실습, 오디오 딥러닝 표현(Wav2Vec 2., Whisper), 그리고 마케팅 인과 분석 응용을 다룬다.</p>
 <h2 id="음향의-물리적-정의와-음성-특징-체계"><a class="header" href="#음향의-물리적-정의와-음성-특징-체계">음향의 물리적 정의와 음성 특징 체계</a></h2>
-<p>음성 신호는 시간에 따른 공기 압력의 변화를 나타내는 1차원 연속 파형 $x(t)$인다.</p>
+<p>음성 신호는 시간에 따른 공기 압력의 변화를 나타내는 1차원 연속 파형 $x(t)$이다.</p>
 <pre><code class="language-mermaid">flowchart LR
   A["원시 오디오 파형 x(t)&lt;br/&gt;(16kHz 샘플링)"] --&gt; B["단시간 푸리에 변환 (STFT)&lt;br/&gt;(25ms 프레임 윈도우)"]
   B --&gt; C["스펙트로그램 및 멜 필터뱅크"]
@@ -10436,7 +10436,7 @@ df_nodes |&gt; arrange(desc(degree)) |&gt; head(5)
 <!-- ====== Section from: 55-clickstream.qmd ====== -->
 <h2 id="클릭스트림과-행동-데이터"><a class="header" href="#클릭스트림과-행동-데이터">클릭스트림과 행동 데이터</a></h2>
 <p>웹사이트와 모바일 앱에서 소비자가 남기는 타임스탬프 기반의 클릭, 페이지 이동, 스크롤, 장바구니 담기 이벤트 로그를 클릭스트림(Clickstream) 데이터라 한다.</p>
-<p>클릭스트림은 정적인 설문조사나 단순 구매 결과 데이터와 달리, 구매 이전의 탐색 경로, 주저함(Hesitation), 전환 퍼널의 이탈 지점을 밀리초 단위로 포착하는 가장 상세한 디지털 행동 흔적(Behavioral Footprint)인다.</p>
+<p>클릭스트림은 정적인 설문조사나 단순 구매 결과 데이터와 달리, 구매 이전의 탐색 경로, 주저함(Hesitation), 전환 퍼널의 이탈 지점을 밀리초 단위로 포착하는 가장 상세한 디지털 행동 흔적(Behavioral Footprint)이다.</p>
 <p>본 장에서는 이벤트 로그의 세션화(Sessionization: 30분 비활동 임계값), 전환 퍼널(Conversion Funnel) 분석, 마르코프 체인(Markov Chain) 기반 경로 및 제거 효과(Removal Effect) 기여도 분석, <code>TraMineR</code>를 활용한 시퀀스 분석 및 최적 매칭(Optimal Matching) 군집화, 그리고 프로덕션 파이프라인 설계를 다룬다.</p>
 <h2 id="클릭스트림의-3대-모델링-전통"><a class="header" href="#클릭스트림의-3대-모델링-전통">클릭스트림의 3대 모델링 전통</a></h2>
 <pre><code class="language-mermaid">flowchart TB
@@ -10634,7 +10634,7 @@ print(round(probs, 3))
   P["생리적 측정 신호"]
   P --&gt; AT["시각적 주의 (Visual Attention)"]
   P --&gt; AR["정서적 각성 (Arousal)"]
-  P --&gt; VA["정서 가 (Valence: 긍정/부정)"]
+  P --&gt; VA["정서가 (Valence: 긍정/부정)"]
   P --&gt; BN["뇌 가치 평가 및 인지 부하"]
   AT --&gt; ET["시선 추적 (Eye-tracking)&lt;br/&gt;(고정 횟수, 체류 시간, TTFF)"]
   AR --&gt; EDA["전기피부활동 (EDA / GSR)&lt;br/&gt;(위상성 피부전도반응 SCR)"]
@@ -10705,7 +10705,7 @@ p300 &lt;- 8.0 * exp(-((ep_t - 0.35) / 0.08)^2) - 3.0 * exp(-((ep_t - 0.12) / 0.
   ETH --&gt; RN["실제 시장 구매 데이터와의&lt;br/&gt;삼각 검증 실행"]
 </code></pre>
 <p><em>그림 155: 생체신호 연구의 3대 평가 관문: 역추론 방지 $\to$ 표본 타당성 $\to$ 연구 윤리 및 실제 행동 삼각 검증.</em></p>
-<p>특정 뇌 영역(예: 뇌섬엽)이 활성화되었다고 해서 소비자가 반드시 ’혐오감’을 느꼈다고 단정하는 것은 논리적 오류인 역추론(Reverse Inference)인다 (poldrack2006). 생체 지표는 반드시 엄격한 대조군과 실제 구매 행동 데이터와의 삼각 검증(Triangulation)을 거쳐야 한다 ([그림 155]).</p>
+<p>특정 뇌 영역(예: 뇌섬엽)이 활성화되었다고 해서 소비자가 반드시 ’혐오감’을 느꼈다고 단정하는 것은 논리적 오류인 역추론(Reverse Inference)이다 (poldrack2006). 생체 지표는 반드시 엄격한 대조군과 실제 구매 행동 데이터와의 삼각 검증(Triangulation)을 거쳐야 한다 ([그림 155]).</p>
 <h2 id="핵심-요약-50"><a class="header" href="#핵심-요약-50">핵심 요약</a></h2>
 <ul>
 <li>생체인식 및 신경 데이터는 자가보고 설문이 포착하지 못하는 무의식적 주의와 즉각적 정서 반응을 측정한다.</li>
@@ -10716,7 +10716,7 @@ p300 &lt;- 8.0 * exp(-((ep_t - 0.35) / 0.08)^2) - 3.0 * exp(-((ep_t - 0.12) / 0.
 </ul>
 <!-- ====== Section from: 58-multimodal-fusion.qmd ====== -->
 <h2 id="멀티모달-결합-및-파운데이션-모형"><a class="header" href="#멀티모달-결합-및-파운데이션-모형">멀티모달 결합 및 파운데이션 모형</a></h2>
-<p>현대 마케팅 환경에서 소비자가 접하는 광고 소셜 게시물, 제품 상세페이지는 텍스트, 이미지, 음성, 비디오, 사용자 상호작용 로그가 결합된 복합 멀티모달(Multimodal) 형태로 존재한다.</p>
+<p>현대 마케팅 환경에서 소비자가 접하는 광고, 소셜 게시물, 제품 상세페이지는 텍스트, 이미지, 음성, 비디오, 사용자 상호작용 로그가 결합된 복합 멀티모달(Multimodal) 형태로 존재한다.</p>
 <p>단일 모달리티만을 개별적으로 분석하면 모달리티 간의 시너지(예: 카피와 시각 이미지의 조화)나 모순(예: 밝은 이미지와 부정적 텍스트의 부조화)을 놓치게 된다. 멀티모달 결합(Multimodal Fusion)은 이질적인 양식들을 하나의 통일된 수치 표현으로 통합하는 방법론이다.</p>
 <p>본 장에서는 3대 결합 전략(전기, 후기, 결합 융합), CLIP 대조학습 기반 공유 임베딩 공간, 멀티모달 LLM(MLLM), 그리고 결합 모형의 실증 평가를 다룬다.</p>
 <h2 id="결합-전략-fusion-strategies"><a class="header" href="#결합-전략-fusion-strategies">결합 전략 (Fusion Strategies)</a></h2>
@@ -11366,7 +11366,7 @@ cat("인과 포레스트 CATE 추정치와 참 효과 간 상관계수:", round(
 </ul>
 <!-- ====== Section from: 51-platforms.qmd ====== -->
 <h2 id="플랫폼과-양면-시장"><a class="header" href="#플랫폼과-양면-시장">플랫폼과 양면 시장</a></h2>
-<p>우버, 에어비앤비, 아마존 마켓플레이스, 유튜브, 앱스토어 등 현대 디지털 경제를 주도하는 비즈니스 모델은 양면 플랫폼(Two-Sided Platforms)인다.</p>
+<p>우버, 에어비앤비, 아마존 마켓플레이스, 유튜브, 앱스토어 등 현대 디지털 경제를 주도하는 비즈니스 모델은 양면 플랫폼(Two-Sided Platforms)이다.</p>
 <p>플랫폼 기업은 직접 상품을 생산하는 대신, 서로 다른 두 그룹(구매자와 판매자, 시청자와 광고주, 승객과 운전기사)의 상호작용을 중개하고 교차 간접 네트워크 효과(Indirect Cross-Side Network Effects)를 활성화하여 가치를 창출한다.</p>
 <p>본 장에서는 네트워크 효과의 구조, 로셰-티롤(Rochet-Tirole) 가격 구조 균형, 보조금 지급 측(Subsidy Side)과 수익 창출 측(Money Side)의 설계, 그리고 멀티호밍(Multi-homing)과 자기선호(Self-preferencing) 반독점 이슈를 다룬다.</p>
 <h2 id="네트워크-효과와-플랫폼-가격-구조"><a class="header" href="#네트워크-효과와-플랫폼-가격-구조">네트워크 효과와 플랫폼 가격 구조</a></h2>
@@ -11403,7 +11403,7 @@ cat("판매자 측 최적 가격 p2* : $", round(p2_opt, 2), " (수익 창출 �
 </ul>
 <!-- ====== Section from: 41-scientific-writing.qmd ====== -->
 <h2 id="학술-논문-작성법"><a class="header" href="#학술-논문-작성법">학술 논문 작성법</a></h2>
-<p>학술 논문 작성(Scientific Writing)은 단순히 분석 결과를 기록하는 작업이 아니라, 독자와 심사위원을 설득하는 논리적 건축(Logical Architecture)인다.</p>
+<p>학술 논문 작성(Scientific Writing)은 단순히 분석 결과를 기록하는 작업이 아니라, 독자와 심사위원을 설득하는 논리적 건축(Logical Architecture)이다.</p>
 <p>명확하고 설득력 있는 논문은 복잡한 연구 결과를 독자가 지적 마찰 없이 이해할 수 있도록 정밀하게 설계된 표준 구조와 시제 규칙을 따른다.</p>
 <p>본 장에서는 서론(Introduction)의 5단계 깔때기 구조, 연구 방법 및 결과 보고의 시제와 문체, 가설 연역 체계, 그리고 논증의 일관성을 유지하는 핵심 원칙을 다룬다.</p>
 <h2 id="논문의-표준-구조와-시제-규칙"><a class="header" href="#논문의-표준-구조와-시제-규칙">논문의 표준 구조와 시제 규칙</a></h2>
@@ -11517,7 +11517,7 @@ kable(reg_tbl)
 </ul>
 <!-- ====== Section from: 45-case-branding-instructor.qmd ====== -->
 <h2 id="브랜딩-사례-연구-교수자-안내서"><a class="header" href="#브랜딩-사례-연구-교수자-안내서">브랜딩 사례 연구: 교수자 안내서</a></h2>
-<p>본 장은 MBA 및 학부 브랜딩 과목에서 사례 연구법(Case Method)을 효과적으로 진행하기 위한 교수자 안내서(Teaching Note / Instructor’s Guide)인다.</p>
+<p>본 장은 MBA 및 학부 브랜딩 과목에서 사례 연구법(Case Method)을 효과적으로 진행하기 위한 교수자 안내서(Teaching Note / Instructor’s Guide)이다.</p>
 <p>학생들이 단순한 이야기 서술에 매몰되지 않고 본서에서 다룬 CBBE 피라미드, 브랜드 확장 적합성, 감성 분석 지표, 시장 기반 자산 이론을 실무 의사결정에 적용할 수 있도록 토론 질문, 보드 플랜(Board Plan), 그리고 채점 루브릭을 제공한다.</p>
 <h2 id="교수학적-목표와-보드-플랜-board-plan"><a class="header" href="#교수학적-목표와-보드-플랜-board-plan">교수학적 목표와 보드 플랜 (Board Plan)</a></h2>
 <pre><code class="language-mermaid">flowchart TD
@@ -11537,7 +11537,7 @@ kable(reg_tbl)
 </ul>
 <!-- ====== Section from: 46-case-advertising.qmd ====== -->
 <h2 id="광고-사례-연구"><a class="header" href="#광고-사례-연구">광고 사례 연구</a></h2>
-<p>광고 캠페인의 성과를 평가할 때 가장 흔히 범하는 오류는 광고 집행 기간의 매출 상승을 전부 광고의 기여로 착각하는 계절성 및 추세 교란(Confounding by Seasonality)인다.</p>
+<p>광고 캠페인의 성과를 평가할 때 가장 흔히 범하는 오류는 광고 집행 기간의 매출 상승을 전부 광고의 기여로 착각하는 계절성 및 추세 교란(Confounding by Seasonality)이다.</p>
 <p>본 장에서는 대규모 스플릿 케이블(Split-Cable) TV 광고 현장 실험 데이터, 검색 광고의 증분성(Incrementality) 평가, 그리고 내생적 광고 배정의 보정 기법을 다룬다.</p>
 <h2 id="스플릿-케이블-실험과-광고-효과의-증분성"><a class="header" href="#스플릿-케이블-실험과-광고-효과의-증분성">스플릿 케이블 실험과 광고 효과의 증분성</a></h2>
 <pre><code class="language-mermaid">flowchart LR
