@@ -23,9 +23,9 @@ draft: true
 
 ### 넷째 계명
 
-재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 `lat`에 대해 재귀할 때는 `(cdr lat)`을 쓴다. 수 `n`에 대해 재귀할 때는 `(subl n)`을 쓴다. 그리고 S-표현식들의 리스트 `l`에 대해 재귀할 때는, `(null? l)`도 `(atom? (car l))`도 참이 아니라면 `(car l)`과 `(cdr l)`을 쓴다.
+재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 `lat`에 대해 재귀할 때는 `(cdr lat)`을 쓴다. 수 `n`에 대해 재귀할 때는 `(sub1 n)`을 쓴다. 그리고 S-표현식들의 리스트 `l`에 대해 재귀할 때는, `(null? l)`도 `(atom? (car l))`도 참이 아니라면 `(car l)`과 `(cdr l)`을 쓴다.
 
-그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. `cdr`을 쓸 때는 `null?`로 종료를 검사하고, `subl`을 쓸 때는 `zero?`로 종료를 검사한다.
+그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. `cdr`을 쓸 때는 `null?`로 종료를 검사하고, `sub1`을 쓸 때는 `zero?`로 종료를 검사한다.
 
 ### 다섯째 계명
 
@@ -976,7 +976,7 @@ draft: true
 
 | 질문 | 답변 |
 |:-----|:-----|
-| 이것은 tup인가?<br>`0` | 네, 수가 하나도 없는 리스트입니다. 이 특별한 경우를 빈 tup이라고 합니다. |
+| 이것은 tup인가?<br>`()` | 네, 수가 하나도 없는 리스트입니다. 이 특별한 경우를 빈 tup이라고 합니다. |
 | `(addtup tup)`은 무엇인가?<br>`tup`은 `(3 5 2 8)` | `18`입니다. |
 | `(addtup tup)`은 무엇인가?<br>`tup`은 `(15 6 7 12 3)` | `43`입니다. |
 | `addtup`은 무엇을 하는가? | 인자에 들어 있는 모든 수를 더해서 하나의 수를 만듭니다. |
@@ -1227,9 +1227,9 @@ draft: true
 
 ### 넷째 계명 (최종판)
 
-재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 `lat`에 대해 재귀할 때는 `(cdr lat)`을 쓴다. 수 `n`에 대해 재귀할 때는 `(subl n)`을 쓴다. 그리고 S-표현식들의 리스트 `l`에 대해 재귀할 때는, `(null? l)`도 `(atom? (car l))`도 참이 아니라면 `(car l)`과 `(cdr l)`을 쓴다.
+재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 `lat`에 대해 재귀할 때는 `(cdr lat)`을 쓴다. 수 `n`에 대해 재귀할 때는 `(sub1 n)`을 쓴다. 그리고 S-표현식들의 리스트 `l`에 대해 재귀할 때는, `(null? l)`도 `(atom? (car l))`도 참이 아니라면 `(car l)`과 `(cdr l)`을 쓴다.
 
-그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. `cdr`을 쓸 때는 `null?`로 종료를 검사하고, `subl`을 쓸 때는 `zero?`로 종료를 검사한다.
+그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. `cdr`을 쓸 때는 `null?`로 종료를 검사하고, `sub1`을 쓸 때는 `zero?`로 종료를 검사한다.
 
 | 질문 | 답변 |
 |:-----|:-----|
@@ -1445,17 +1445,17 @@ draft: true
 | `(cdr (cdr nexp))`는 산술식인가?<br>`nexp`는 `(+ 1 3)` | 아니요, `cdr`의 `cdr`은 `(3)`이고 `(3)`은 산술식이 아닙니다. |
 | 또다시 우리는 산술식의 표현이 아니라 리스트 `(+ 1 3)`을 생각하고 있었습니다. | `cdr`의 `cdr`의 `car`를 취하면 다시 올바른 길로 돌아옵니다. |
 | `nexp`의 `cdr`의 `car`라고 하면 무엇을 뜻하는가? | 산술식의 표현에서 첫 번째 하위 표현식입니다. |
-| 산술식용 함수 `lst-sub-exp`를 작성해 봅시다. | `(define lst-sub-exp`<br>`  (lambda (aexp)`<br>`    (cond`<br>`      (else (car (cdr aexp))))))` |
+| 산술식용 함수 `1st-sub-exp`를 작성해 봅시다. | `(define 1st-sub-exp`<br>`  (lambda (aexp)`<br>`    (cond`<br>`      (else (car (cdr aexp))))))` |
 | 왜 `else`를 묻는가? | 첫 번째 질문이 마지막 질문이기도 하기 때문입니다. |
-| 질문할 필요가 없다면 `(cond ...)` 없이도 해낼 수 있는가? | 네, 4장의 한 줄짜리 함수들을 기억하세요.<br>`(define lst-sub-exp`<br>`  (lambda (aexp)`<br>`    (car (cdr aexp))))` |
+| 질문할 필요가 없다면 `(cond ...)` 없이도 해낼 수 있는가? | 네, 4장의 한 줄짜리 함수들을 기억하세요.<br>`(define 1st-sub-exp`<br>`  (lambda (aexp)`<br>`    (car (cdr aexp))))` |
 
 | 질문 | 답변 |
 |:-----|:-----|
 | 산술식용 `2nd-sub-exp`를 작성하세요. | `(define 2nd-sub-exp`<br>`  (lambda (aexp)`<br>`    (car (cdr (cdr aexp)))))` |
 | 마지막으로 `(car nexp)`를 `(operator nexp)`로 바꿉시다. | `(define operator`<br>`  (lambda (aexp)`<br>`    (car aexp)))` |
-| 이제 `value`를 다시 작성하세요. | `(define value`<br>`  (lambda (nexp)`<br>`    (cond`<br>`      ((atom? nexp) nexp)`<br>`      ((eq? (operator nexp) (quote +))`<br>`       (+ (value (lst-sub-exp nexp))`<br>`          (value (2nd-sub-exp nexp))))`<br>`      ((eq? (operator nexp) (quote *))`<br>`       (* (value (lst-sub-exp nexp))`<br>`          (value (2nd-sub-exp nexp))))`<br>`      (else`<br>`       (expt (value (lst-sub-exp nexp))`<br>`             (value (2nd-sub-exp nexp)))))))` |
-| 이 `value` 함수를 이 장의 첫 번째 산술식 표현에 쓸 수 있는가? | 네, `lst-sub-exp`와 `operator`를 바꾸면 됩니다. |
-| 해 보세요! | `(define lst-sub-exp`<br>`  (lambda (aexp)`<br>`    (car aexp)))`<br><br>`(define operator`<br>`  (lambda (aexp)`<br>`    (car (cdr aexp))))` |
+| 이제 `value`를 다시 작성하세요. | `(define value`<br>`  (lambda (nexp)`<br>`    (cond`<br>`      ((atom? nexp) nexp)`<br>`      ((eq? (operator nexp) (quote +))`<br>`       (+ (value (1st-sub-exp nexp))`<br>`          (value (2nd-sub-exp nexp))))`<br>`      ((eq? (operator nexp) (quote *))`<br>`       (* (value (1st-sub-exp nexp))`<br>`          (value (2nd-sub-exp nexp))))`<br>`      (else`<br>`       (expt (value (1st-sub-exp nexp))`<br>`             (value (2nd-sub-exp nexp)))))))` |
+| 이 `value` 함수를 이 장의 첫 번째 산술식 표현에 쓸 수 있는가? | 네, `1st-sub-exp`와 `operator`를 바꾸면 됩니다. |
+| 해 보세요! | `(define 1st-sub-exp`<br>`  (lambda (aexp)`<br>`    (car aexp)))`<br><br>`(define operator`<br>`  (lambda (aexp)`<br>`    (car (cdr aexp))))` |
 
 | 질문 | 답변 |
 |:-----|:-----|
@@ -1480,11 +1480,11 @@ draft: true
 |:-----|:-----|
 | 알겠는가? 3은? | 3은 `(() () ())`입니다. |
 | 0을 검사하는 함수를 작성하세요. | `(define sero?`<br>`  (lambda (n)`<br>`    (null? n)))` |
-| `add1` 같은 함수를 작성할 수 있겠는가? | `(define eddl`<br>`  (lambda (n)`<br>`    (cons (quote ()) n)))` |
-| `sub1`은? | `(define zubl`<br>`  (lambda (n)`<br>`    (cdr n)))` |
+| `add1` 같은 함수를 작성할 수 있겠는가? | `(define edd1`<br>`  (lambda (n)`<br>`    (cons (quote ()) n)))` |
+| `sub1`은? | `(define zub1`<br>`  (lambda (n)`<br>`    (cdr n)))` |
 | 이게 맞는가? | 어디 봅시다. |
-| `(zubl n)`은 무엇인가?<br>`n`은 `()` | 답이 없습니다. 그래도 괜찮습니다. `cdr`의 법칙을 떠올리세요. |
-| 이 표현으로 `+`를 다시 쓰세요. | `(define +`<br>`  (lambda (n m)`<br>`    (cond`<br>`      ((sero? m) n)`<br>`      (else (eddl (+ n (zubl m)))))))` |
+| `(zub1 n)`은 무엇인가?<br>`n`은 `()` | 답이 없습니다. 그래도 괜찮습니다. `cdr`의 법칙을 떠올리세요. |
+| 이 표현으로 `+`를 다시 쓰세요. | `(define +`<br>`  (lambda (n m)`<br>`    (cond`<br>`      ((sero? m) n)`<br>`      (else (edd1 (+ n (zub1 m)))))))` |
 | `+`의 정의가 바뀌었나? | 네, 그리고 아니오. 바뀌었지만 아주 조금입니다. |
 
 | 질문 | 답변 |
@@ -1523,37 +1523,37 @@ draft: true
 |:-----|:-----|
 | 두 번째 `makeset` 정의가 어떻게 동작하는지 자기 말로 설명해 보세요. | 우리말로는 이렇습니다. "`makeset`은 `lat`의 나머지에서 첫 번째 원자가 나타난 곳을 모두 제거한 다음, 그 첫 번째 원자를 자연 재귀 결과에 `cons`하는 것을 기억합니다." |
 | 두 번째 `makeset`이 이 예에서 동작하나요?<br>`(apple 3 pear 4 9 apple 3 4)` | 네, `multirember`가 이제 `eq?` 대신 `equal?`로 작성되었기 때문입니다. |
-| `(subset? setl set2)`는 무엇인가?<br>`setl`은 `(5 chicken wings)`<br>`set2`는 `(5 hamburgers 2 pieces fried chicken and light duckling wings)` | 참입니다. `setl`의 모든 원자가 `set2`에도 있기 때문입니다. |
-| `(subset? setl set2)`는 무엇인가?<br>`setl`은 `(4 pounds of horseradish)`<br>`set2`는 `(four pounds chicken and 5 ounces horseradish)` | 거짓입니다. |
-| `subset?`을 작성해 보세요. | `(define subset?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) #t)`<br>`      (else (cond`<br>`              ((member? (car setl) set2)`<br>`                (subset? (cdr setl) set2))`<br>`              (else #f))))))` |
+| `(subset? set1 set2)`는 무엇인가?<br>`set1`은 `(5 chicken wings)`<br>`set2`는 `(5 hamburgers 2 pieces fried chicken and light duckling wings)` | 참입니다. `set1`의 모든 원자가 `set2`에도 있기 때문입니다. |
+| `(subset? set1 set2)`는 무엇인가?<br>`set1`은 `(4 pounds of horseradish)`<br>`set2`는 `(four pounds chicken and 5 ounces horseradish)` | 거짓입니다. |
+| `subset?`을 작성해 보세요. | `(define subset?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) #t)`<br>`      (else (cond`<br>`              ((member? (car set1) set2)`<br>`                (subset? (cdr set1) set2))`<br>`              (else #f))))))` |
 
 | 질문 | 답변 |
 |:-----|:-----|
-| `subset?`을 더 짧은 버전으로 쓸 수 있나요? | `(define subset?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) #t)`<br>`      ((member? (car setl) set2)`<br>`        (subset? (cdr setl) set2))`<br>`      (else #f))))` |
-| `(and ...)`를 사용해 `subset?`을 작성해 보세요. | `(define subset?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) #t)`<br>`      (else`<br>`        (and (member? (car setl) set2)`<br>`             (subset? (cdr setl) set2))))))` |
-| `(eqset? setl set2)`는 무엇인가?<br>`setl`은 `(6 large chickens with wings)`<br>`set2`는 `(6 chickens with large wings)` | 참입니다. |
-| `eqset?`을 작성해 보세요. | `(define eqset?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((subset? setl set2)`<br>`        (subset? set2 setl))`<br>`      (else #f))))` |
-| `cond` 줄을 하나만 사용해 `eqset?`을 쓸 수 있나요? | `(define eqset?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      (else (and (subset? setl set2)`<br>`                 (subset? set2 setl))))))` |
+| `subset?`을 더 짧은 버전으로 쓸 수 있나요? | `(define subset?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) #t)`<br>`      ((member? (car set1) set2)`<br>`        (subset? (cdr set1) set2))`<br>`      (else #f))))` |
+| `(and ...)`를 사용해 `subset?`을 작성해 보세요. | `(define subset?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) #t)`<br>`      (else`<br>`        (and (member? (car set1) set2)`<br>`             (subset? (cdr set1) set2))))))` |
+| `(eqset? set1 set2)`는 무엇인가?<br>`set1`은 `(6 large chickens with wings)`<br>`set2`는 `(6 chickens with large wings)` | 참입니다. |
+| `eqset?`을 작성해 보세요. | `(define eqset?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((subset? set1 set2)`<br>`        (subset? set2 set1))`<br>`      (else #f))))` |
+| `cond` 줄을 하나만 사용해 `eqset?`을 쓸 수 있나요? | `(define eqset?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      (else (and (subset? set1 set2)`<br>`                 (subset? set2 set1))))))` |
 
 | 질문 | 답변 |
 |:-----|:-----|
-| 한 줄짜리로 작성해 보세요. | `(define eqset?`<br>`  (lambda (setl set2)`<br>`    (and (subset? setl set2)`<br>`         (subset? set2 setl))))` |
-| `(intersect? setl set2)`는 무엇인가?<br>`setl`은 `(stewed tomatoes and macaroni)`<br>`set2`는 `(macaroni and cheese)` | 참입니다. `setl`의 적어도 하나의 원자가 `set2`에 있기 때문입니다. |
-| `intersect?` 함수를 정의해 보세요. | `(define intersect?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) #f)`<br>`      (else`<br>`        (cond`<br>`          ((member? (car setl) set2) #t)`<br>`          (else (intersect? (cdr setl) set2)))))))` |
-| 더 짧은 버전을 작성해 보세요. | `(define intersect?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) #f)`<br>`      ((member? (car setl) set2) #t)`<br>`      (else (intersect? (cdr setl) set2)))))` |
-| `(or ...)`로 `intersect?`를 작성해 보세요. | `(define intersect?`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) #f)`<br>`      (else (or (member? (car setl) set2)`<br>`                (intersect? (cdr setl) set2))))))` |
+| 한 줄짜리로 작성해 보세요. | `(define eqset?`<br>`  (lambda (set1 set2)`<br>`    (and (subset? set1 set2)`<br>`         (subset? set2 set1))))` |
+| `(intersect? set1 set2)`는 무엇인가?<br>`set1`은 `(stewed tomatoes and macaroni)`<br>`set2`는 `(macaroni and cheese)` | 참입니다. `set1`의 적어도 하나의 원자가 `set2`에 있기 때문입니다. |
+| `intersect?` 함수를 정의해 보세요. | `(define intersect?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) #f)`<br>`      (else`<br>`        (cond`<br>`          ((member? (car set1) set2) #t)`<br>`          (else (intersect? (cdr set1) set2)))))))` |
+| 더 짧은 버전을 작성해 보세요. | `(define intersect?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) #f)`<br>`      ((member? (car set1) set2) #t)`<br>`      (else (intersect? (cdr set1) set2)))))` |
+| `(or ...)`로 `intersect?`를 작성해 보세요. | `(define intersect?`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) #f)`<br>`      (else (or (member? (car set1) set2)`<br>`                (intersect? (cdr set1) set2))))))` |
 | `subset?`와 `intersect?`를 비교해 보세요. | — |
 
 | 질문 | 답변 |
 |:-----|:-----|
-| `(intersect setl set2)`는 무엇인가?<br>`setl`은 `(stewed tomatoes and macaroni)`<br>`set2`는 `(macaroni and cheese)` | `(and macaroni)`입니다. |
-| 이제 `intersect`의 짧은 버전을 작성할 수 있습니다. | `(define intersect`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) (quote ()))`<br>`      ((member? (car setl) set2)`<br>`        (cons (car setl)`<br>`              (intersect (cdr setl) set2)))`<br>`      (else (intersect (cdr setl) set2)))))` |
-| `(union setl set2)`는 무엇인가?<br>`setl`은 `(stewed tomatoes and macaroni casserole)`<br>`set2`는 `(macaroni and cheese)` | `(stewed tomatoes casserole macaroni and cheese)`입니다. |
-| `union`을 작성해 보세요. | `(define union`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) set2)`<br>`      ((member? (car setl) set2)`<br>`        (union (cdr setl) set2))`<br>`      (else (cons (car setl)`<br>`                  (union (cdr setl) set2))))))` |
+| `(intersect set1 set2)`는 무엇인가?<br>`set1`은 `(stewed tomatoes and macaroni)`<br>`set2`는 `(macaroni and cheese)` | `(and macaroni)`입니다. |
+| 이제 `intersect`의 짧은 버전을 작성할 수 있습니다. | `(define intersect`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) (quote ()))`<br>`      ((member? (car set1) set2)`<br>`        (cons (car set1)`<br>`              (intersect (cdr set1) set2)))`<br>`      (else (intersect (cdr set1) set2)))))` |
+| `(union set1 set2)`는 무엇인가?<br>`set1`은 `(stewed tomatoes and macaroni casserole)`<br>`set2`는 `(macaroni and cheese)` | `(stewed tomatoes casserole macaroni and cheese)`입니다. |
+| `union`을 작성해 보세요. | `(define union`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) set2)`<br>`      ((member? (car set1) set2)`<br>`        (union (cdr set1) set2))`<br>`      (else (cons (car set1)`<br>`                  (union (cdr set1) set2))))))` |
 
 | 질문 | 답변 |
 |:-----|:-----|
-| 이 함수는 무엇인가?<br>`(define xxx`<br>`  (lambda (setl set2)`<br>`    (cond`<br>`      ((null? setl) (quote ()))`<br>`      ((member? (car setl) set2)`<br>`        (xxx (cdr setl) set2))`<br>`      (else (cons (car setl)`<br>`                  (xxx (cdr setl) set2))))))` | 우리말로 하면 이렇습니다. "`setl`에는 있지만 `set2`에는 없는 모든 원자를 반환하는 함수입니다." 즉 `xxx`는 (집합의) 차집합 함수입니다. |
+| 이 함수는 무엇인가?<br>`(define xxx`<br>`  (lambda (set1 set2)`<br>`    (cond`<br>`      ((null? set1) (quote ()))`<br>`      ((member? (car set1) set2)`<br>`        (xxx (cdr set1) set2))`<br>`      (else (cons (car set1)`<br>`                  (xxx (cdr set1) set2))))))` | 우리말로 하면 이렇습니다. "`set1`에는 있지만 `set2`에는 없는 모든 원자를 반환하는 함수입니다." 즉 `xxx`는 (집합의) 차집합 함수입니다. |
 | `(intersectall l-set)`은 무엇인가?<br>`l-set`은 `((a b c) (c a d e) (e f g h a b))` | `(a)`입니다. |
 | `(intersectall l-set)`은 무엇인가?<br>`l-set`은 `((6 pears and) (3 peaches and 6 peppers) (8 pears and 6 plums) (and 6 prunes with some apples))` | `(6 and)`입니다. |
 | 이제 어떤 보조 함수가 필요하든 사용해서, 집합들의 리스트가 비어 있지 않다고 가정하고 `intersectall`을 작성해 보세요. | `(define intersectall`<br>`  (lambda (l-set)`<br>`    (cond`<br>`      ((null? (cdr l-set)) (car l-set))`<br>`      (else (intersect (car l-set)`<br>`                       (intersectall (cdr l-set)))))))` |
@@ -3263,7 +3263,7 @@ draft: true
 
 | 질문 | 답변 |
 |:-----|:-----|
-| `(value e)`는 무엇인가요?<br>`e`는 `(addl 6)` | `7`입니다. |
+| `(value e)`는 무엇인가요?<br>`e`는 `(add1 6)` | `7`입니다. |
 | `(value e)`는 무엇인가요?<br>`e`는 `6` | `6`입니다. 숫자는 상수이기 때문입니다. |
 | `(value e)`는 무엇인가요?<br>`e`는 `(quote nothing)` | `nothing`입니다. |
 | `(value e)`는 무엇인가요?<br>`e`는 `nothing` | `nothing`에는 값이 없습니다. |
@@ -3317,8 +3317,8 @@ draft: true
       ((eq? e (quote eq?)) *const)
       ((eq? e (quote atom?)) *const)
       ((eq? e (quote zero?)) *const)
-      ((eq? e (quote addl)) *const)
-      ((eq? e (quote subl)) *const)
+      ((eq? e (quote add1)) *const)
+      ((eq? e (quote sub1)) *const)
       ((eq? e (quote number?)) *const)
       (else *identifier))))
 ```
@@ -3574,10 +3574,10 @@ draft: true
        (:atom? (first vals)))
       ((eq? name (quote zero?))
        (zero? (first vals)))
-      ((eq? name (quote addl))
-       (addl (first vals)))
-      ((eq? name (quote subl))
-       (subl (first vals)))
+      ((eq? name (quote add1))
+       (add1 (first vals)))
+      ((eq? name (quote sub1))
+       (sub1 (first vals)))
       ((eq? name (quote number?))
        (number? (first vals))))))
 ```
@@ -3630,9 +3630,9 @@ draft: true
 | 이제 다음을 할 준비가 되었습니다.<br>`(apply fun vals)`<br>`fun`은 `(primitive cons)`이고<br>`vals`는 `(6 (a b c))`<br>어느 경로를 가야 하나요? | `apply-primitive` 경로입니다. |
 | `(apply-primitive name vals)`에서 어느 `cond` 줄이 선택되나요?<br>`name`은 `cons`이고<br>`vals`는 `(6 (a b c))` | 세 번째 줄입니다.<br>`((eq? name (quote cons)) (cons (first vals) (second vals)))` |
 | 이제 다 끝났나요? | 네, 우리는 지쳤습니다. |
-| 하지만 `(define ...)`은 어떻게 하나요? | 재귀는 Y 콤비네이터로 얻을 수 있으므로 필요하지 않습니다. |
+| 하지만 `(define ...)`은 어떻게 하나요? | 재귀는 Y 결합자로 얻을 수 있으므로 필요하지 않습니다. |
 | `(define ...)`이 정말로 필요 없나요? | 네, 하지만 《The Seasoned Schemer》를 보세요. |
-| 그렇다면 Y 콤비네이터로 변환을 하면 인터프리터 위에서 인터프리터를 돌릴 수 있나요? | 네, 하지만 그럴 필요는 없습니다. |
+| 그렇다면 Y 결합자로 변환을 하면 인터프리터 위에서 인터프리터를 돌릴 수 있나요? | 네, 하지만 그럴 필요는 없습니다. |
 | `value`를 특별하게 만드는 것은 무엇인가요? | 표현식의 표현을 본다는 점입니다. |
 | `will-stop?`은 표현식의 표현을 보아야 하나요? | 그러면 많은 도움이 될 것입니다. |
 | 도움이 되나요? | 아니요, 그럴 필요 없습니다. 같은 게임을 다시 할 수 있기 때문입니다. `last-try?` 같은 함수를 정의해서, 새로 개선한 `will-stop?`도 정의할 수 없음을 보일 수 있습니다. |

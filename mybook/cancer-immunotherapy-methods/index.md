@@ -95,7 +95,6 @@ EDTA ethylenediaminetetraacetic acid / FACS fluorescence-activated cell sorting 
 
 ## 재료
 
-## 재료
 ### 2. 일회용품
 
 - 75-cm 세포배양 플라스크(Corning®, New York, NY)
@@ -125,7 +124,6 @@ EDTA ethylenediaminetetraacetic acid / FACS fluorescence-activated cell sorting 
 - 멸균 메스, 수술 겸자, 가위, 플라이어
 - 흡수성 와이프
 
-- 멸균 메스, 수술 겸자, 가위, 플라이어
 ### 2. 장비
 
 - II급 안전캐비닛을 갖춘 미생물학적으로 통제되는 동물 시설
@@ -141,24 +139,22 @@ EDTA ethylenediaminetetraacetic acid / FACS fluorescence-activated cell sorting 
 - 유세포 분석 소프트웨어(예: FlowJo [FlowJo, LLC, Becton, Dickinson and Company, Franklin Lakes, NJ USA])
 - 통계 분석 소프트웨어(예: Prism GraphPad)
 
-- 유세포 분석 소프트웨어(예: FlowJo [FlowJo, LLC, B
 ### 2. 시약
 
 - MCA205-OVA 마우스 섬유육종 세포
 - 10% (v/v) 태아우혈청(FBS), 2 mM L-글루타민, 페니실린 G 나트륨염 100 IU/mL, 스트렙토마이신 황산염 100 μg/mL를 보충한 Roswell Park Memorial Institute(RPMI) 1640 배지(모두 Gibco, Thermo
 
 - RosetteSep Human T세포 농축 키트(StemCell Technologies, catalog # 15062 및 15063).
-6. R medium: RPMI 1640(Merck, Catalog # R6504-10X1L)에 열불활성화 FBS 10%(v/v), 1X GlutaMax(Thermo Fisher, catalog # 35050-061), 페니실린 100 μg/mL, 스트렙토마이신 100 U/mL(Thermo Fisher, catalog # 15140122), HEPES 10 mM(Sigma, catalog # H0887-100ML), 인체 재조합 IL-7 10 ng/mL, 인체 재조합 IL-15 10 ng/mL(Miltenyi, catalog # 130-095-362 및 130-095-764)를 보강한다.
+6. R medium: RPMI 1640(Merck, Catalog # R6504-10X1L)에 열불활성화 FBS 10%(v/v), 1X GlutaMax(Thermo Fisher, catalog # 35050-061), 페니실린 100 μg/mL, 스트렙토마이신 100 U/mL(Thermo Fisher, catalog # 15140122), HEPES 10 mM(Sigma, catalog # H0887-100ML), 인체 재조합 IL-7 10 ng/mL, 인체 재조합 IL-15 10 ng/mL(Miltenyi, catalog # 130-095-362 및 130-095-764)를 첨가한다.
 7. Anti-CD3/CD magnetic beads(Invitrogen, catalog # 11132D).
 8. DynaMag-2와 Dynal 15 mL 자석(Invitrogen, catalog # 12321D 및 12301D).
 9. 헤모사이토미터([BRAND™] VWR, catalog # BE718605).
 10. Trypan blue solution(Sigma, catalog # T8154).
 
-9. 헤모사이토미터([BRAND™] VWR, catalog # BE718
 ### 2. CRISPR/Cas 편집 CAR-T 세포 제작
 
 11. CAR 발현 렌티바이러스 벡터 원액(stock).
-12. 다중 매개변수 유동 세포 계측기(예: BD FACSCanto II).
+12. 다중 매개변수 유세포 분석기(예: BD FACSCanto II).
 13. FlowJo software.
 14. 화학적으로 변형된 sgRNA(CRISP Revolution sgRNA EZ Kit, Synthego).
 15. Neon™ Transfection System 100 μL Kit(Thermo Fisher, catalog # MPK10096).
@@ -178,7 +174,6 @@ EDTA ethylenediaminetetraacetic acid / FACS fluorescence-activated cell sorting 
 3. NK세포 배양 배지: AIM-V(Invitrogen, Carlsbad, CA) + AB 혈청 5%(Valley Biomedical, Winchester, VA), IL-2 50 IU/mL(PeproTech, Rocky Hill, NJ), DNase 2. μg/mL, 필터 캡이 있는 T Nunc EasYFlask 75 cm.
 4. K aAPC 배양 배지: FBS 10%를 첨가한 IMDM, 필터 캡이 있는 Nunc EasYFlask 175 cm.
 
-3. NK세포 배양 배지: AIM-V(Invitrogen, Ca
 ### 2. 세포 분리
 Ficoll-Paque™ Plus / 1× PBS / FBS / AB 혈청 / 동결 배지(AB 혈청 + DMSO 10%) / NK세포 분리 키트(Miltenyi Biotec, Bergisch Gladbach, Germany)
 
@@ -212,12 +207,10 @@ Victor 플레이트 리더(PerkinElmer, Waltham, MA) / DELFIA EuTDA Cytotoxicity
 2. 분리된 PBMC로 곧바로 다음 단계를 진행하거나, 동결 배지(AB 혈청 + DMSO 10%)에 넣어 액체질소에 보관한다(Note 2 참조). 제조사 지침(Miltenyi Biotec)에 따라 PBMC 3~4 × 10개를 NK세포 분리에 사용한다. NK세포는 자기 비드를 이용한 음성 선별(negative selection) 방식으로 분리한다.
 3. 분리 후 유세포 분석으로 NK세포의 순도를 확인한다(Fig. 2a; Note 3 참조).
 
-2. Isolated PBMCs로 directly next step pr
 ### 3. NK세포 활성화 및 확장
 
 1. NK세포 5 × 10개와 100 Gy 감마선 조사 K aAPC(막결합형 IL-15, IL-21, 41BBL 발현)를 1:1 비율로 AB 혈청 5%가 첨가된 AIM-V 배지 10 mL가 담긴 T Nunc EasyFlask에서 공동배양하고(37 °C, 5% CO₂ 배양기에 세워 배치), DNase 2. μg/mL와 IL-2 50 IU/mL를 넣어 7일간 배양한다. 배지는 2~3일마다 절반씩 교체하고 7일째까지 전체 배지 부피에 맞춰 IL-2를 보충한다. 배양이 끝날 때쯤 세포 수가 5~10배 증가해야 한다.
 
-1. NK cells 5 × 10개와 100 Gy gamma-irradi
 3. piggyBac Transposon™을 이용한 CAR-NK 세포 생성
 
 1. NK세포를 회수하여 Opti-MEM 완충액으로 3회 세척한다(Note 4 참조).
@@ -243,14 +236,12 @@ Non-viralCAR-NKCellsGenerationProtocol 285
 3. 2~3일마다 배지 절반을 교체하고 전체 부피 기준으로 IL-2(50 IU/mL)를 보충한다.
 4. 4라운드가 끝나면 CAR-NK 세포를 회수한다. 이때 NK세포 수는 약 8,000배까지 증가해야 한다.
 
-3. Media 절반 Change하고 full volume IL-2(50
 ### 3. CAR-NK 세포 표현형 분석
 
 1. Streptavidin 태그(STII 태그)가 함께 발현되도록 설계된 플라스미드 구조를 활용해 THE™ NWSHPQFEK 태그 항체로 NK세포의 NKG2D CAR 발현 여부를 확인한다(Note 7 참조). 최종 CAR-NK 세포 산물에서는 일반적으로 CAR 발현율이 50% 이상에 도달해야 한다(Note 8 참조).
 2. 이전 단계와 동일하게 CD3와 CD 발현으로 NK세포 순도를 확인한다(Fig. 2d 참조).
 3. 유세포 분석으로 NK세포의 다른 대표적 표현형 마커들(CD, NKp, NKp, CD, FasL, TRAIL, NKG2A, KIRs[CD158b, CD158e/k, CD158a/h, CD158e1/e, CD158i])을 검사한다. 본 프로토콜로 제작한 CAR-NK 세포의 표현형은 유전적으로 변형하지 않은 NK세포와 비교해 달라지지 않아야 한다.
 
-2. Previous steps similar하게 CD3과 CD expr
 3. 시험관 내 세포독성 분석을 통한 CAR-NK 세포 기능 특성화
 세포독성 분석은 일반적으로 제조사 프로토콜(DELFIA EuTDA Cytotoxicity Reagents 키트를 이용한 3시간 유로퓸 방출 분석)을 따른다.
 
@@ -265,7 +256,6 @@ Non-viralCAR-NKCellsGenerationProtocol 285
 6. 37 °C, 5% CO₂ 배양기에서 3시간 배양한 뒤 플레이트를 400 g에서 5분간 원심분리하고, 상등액 20 μL를 DELFIA 유로퓸 용액 200 μL가 들어 있는 평저(flat-bottom) 측정 플레이트로 옮긴다.
 7. 오비탈 셰이커에서 250 rpm으로 15분간 흔든 뒤 Victor 플레이트 리더로 값을 측정한다(Note 11 참조). 1×
 
-6. 37 °C, 5% CO₂ incubator 3 h incubatio
 3. GolgiStop CD107a 탈과립 분석을 통한 CAR-NK 세포 기능 특성화
 
 1. CAR-NK 세포를 PBS로 1회 세척하고 AIM-V + 5% AB 혈청 1 mL에 재현탁한다.
@@ -303,7 +293,7 @@ A20(ATCC, TIB-208).
 
 ## 2. 세포주
 ### 2. 플라스미드
-p246-axe/txe stabilized plasmid는 luxCDABE cassette 제거 위해 modified되었다(reference 유래).
+p246-axe/txe 안정화 플라스미드는 luxCDABE 카세트를 제거하기 위해 변형되었다(참고문헌 유래).
 
 ## 2. 플라스미드
 ### 2. 균주
@@ -377,7 +367,6 @@ EcN-lux 균주
 10. 미리 냉각한 에펜도르프 튜브에 50~100 μL씩 분주한다.
 11. 전기천공에 사용할 때까지 -80 °C에 보관한다.
 
-10. Pre-chilled Eppendorf tubes에 50~100
 ### 3. 조직 배양
 
 3.. 액체질소 보관 동결 종양세포 해동
@@ -410,7 +399,6 @@ EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 295
 5. 실온에서 150 r.c.f.로 5분간 원심분리한다.
 6. 위 12단계와 동일한 방법으로 세포 수를 세고, 후속 실험에 필요한 충분한 세포를 확보하기 위해 더 큰 배양 플라스크로 확장한다.
 
-5. Tube room temperature 150 r.c.f., 5분
 ### 3. 나노바디 특성화
 
 3.. 나노바디 정제
@@ -477,7 +465,6 @@ EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 297
 16. 세포외 결합을 검출하기 위해 항-히스티딘 항체(Penta-His Alexa Fluor 647 Conjugate, Qiagen)를 사용한다(Note 24 참조).
 17. 시료를 BD LSRFortessa 세포 분석기로 분석한다.
 
-16. Extracellular binding detect anti-hi
 ### 3. 마우스 모델 치료 평가
 
 1. BALB/c 마우스를 입수하여 종양 접종 1주일 전부터 동물 시설에 순화시킨다(Note 25 참조).
@@ -489,15 +476,15 @@ EngineeringProbioticE.coliNissle1917forReleaseofTherapeuticNanobodies 297
 4. 마우스가 마취되면 겸자로 뒷옆구리 피부를 집어 올려 '텐트(tent)' 모양을 만든다. 29게이지 인슐린 주사기를 사용해 반대쪽 피부를 뚫지 않도록 주의하면서 세포를 천천히 주사한다.
 5. 바늘을 천천히 빼기 전에 겸자를 놓는다. 피하 공간에 제대로 주사되면 일시적으로 기포(물집)가 형성된다.
 6. 마우스를 관찰하다가 깨어나서 케이지 안을 움직이기 시작하면 동물 시설의 원래 위치에 돌려놓는다. 이후 14~20일에 걸쳐 종양이 눈에 보이고 만져질 정도로 자란다.
-7. 종양이 만져지면 주 2회 캘리퍼스로 종양 보유 BALB/c 마우스의 종양 크기를 측정해 기록한다. CT 종양 부피는 길이, 너비, 높이를 측정해 계산한다($V = L \times W \times H$). A 종양은 덜 단단하여 z축(높이) 측정값의 편차가 크므로, 전체 부피는 길이 × 너비 × 0.으로 계산해야 한다. 종양이 약 150~200 mm³까지 자라면 치료를 시작할 준비가 된 것이다.y다.
-8. Control과 treatment groups comparable tumor volumes Randomize한다. Statistical purposes ~5 mice per group이며 all groups comparable sample sizes 가져야 한다.
+7. 종양이 만져지면 주 2회 캘리퍼스로 종양 보유 BALB/c 마우스의 종양 크기를 측정해 기록한다. CT 종양 부피는 길이, 너비, 높이를 측정해 계산한다($V = L \times W \times H$). A 종양은 덜 단단하여 z축(높이) 측정값의 편차가 크므로, 전체 부피는 길이 × 너비 × 0.으로 계산해야 한다. 종양이 약 150~200 mm³까지 자라면 치료를 시작할 준비가 된 것이다.
+8. 대조군과 치료군의 종양 부피가 비슷하도록 무작위 배정(randomize)한다. 통계 분석을 위해 군당 약 5마리를 배정하며 모든 군의 표본 크기를 비슷하게 유지한다.
 
-3.. Therapeutic bacteria preparation
+### 3. 치료용 세균 준비
 
-1. Electroporation methods 사용 각 PD-L1과 CTLA-4-expressing plasmid separate SLIC electrocompetent strains Transform한다.
-2. Transformants kanamycin 50 μg/mL과 glucose 0.2% supplemented LB agar plates Select한다. Single colony Pick하고 kanamycin 50 μg/mL과 glucose 0.2% supplemented LB media overnight 37 °C Grow한다.
-3. Future use glycerol stocks Make: overnight culture 50% glycerol 1:1 ratio mix cryovial. Cryovials -80 °C Stored될 수 있다.
-4. Treatment 시작 전 밤 SLIC:PD-L1nb과 SLIC:CTLA-4nb strains overnight LB media kanamycin 50 μg/mL과 glucose 0.2% supplemented Grow한다(Note 27 참조).
+1. 전기천공법을 사용하여 PD-L1 발현 플라스미드와 CTLA-4 발현 플라스미드를 각각 별도의 SLIC 전기천공 가능 균주에 형질전환한다.
+2. 형질전환체는 카나마이신(50 μg/mL)과 글루코스(0.2%)가 첨가된 LB 한천 배지에서 선별한다. 단일 콜로니를 골라 카나마이신(50 μg/mL)과 글루코스(0.2%)가 첨가된 LB 배지에서 37 °C로 하룻밤 배양한다.
+3. 추후 사용을 위해 글리세롤 스톡을 만든다: 야간 배양액과 50% 글리세롤을 1:1 비율로 크라이오바이알에 섞는다. 크라이오바이알은 -80 °C에 보관할 수 있다.
+4. 치료 시작 전날 밤, SLIC:PD-L1nb와 SLIC:CTLA-4nb 균주를 카나마이신(50 μg/mL)과 글루코스(0.2%)가 첨가된 LB 배지에서 하룻밤 배양한다(참고사항 27 참조).
 5. 다음 날 아침, 밤새 배양한 배양액을 카나마이신(50 μg/mL)과 글루코스(0.2%)를 첨가한 신선한 LB 배지 50 mL에 1:100으로 계대배양한다.
 
 6. OD₆₀₀가 약 0.1~0.3(대수증식기)에 도달할 때까지 37 °C 진탕 배양기에서 배양한다.
@@ -987,7 +974,7 @@ Mouse CAR T-Cell Production 49
 
 3. 플레이트를 800×g으로 원심분리하고 FACS 완충액에 희석한 항체 마스터믹스 100 μL에 세포를 재현탁한다. 항체 패널 예시는 표 2 참고. 4 °C에서 20분간 배양한다.
 4. 플레이트를 800×g으로 원심분리하고 세척을 위해 FACS 완충액 150 μL에 재현탁한다.
-5. 플레이트를 800×g으로 원심분리고 세포를 5-mL 원형바닥 튜브로 옮긴다. 부피를 약 400 μL로 맞추고 적절한 유세포 분석기에서 측정을 진행한다. 기대 결과는 그림 1과 주의사항 9-11 참고.
+5. 플레이트를 800×g으로 원심분리하고 세포를 5-mL 원형바닥 튜브로 옮긴다. 부피를 약 400 μL로 맞추고 적절한 유세포 분석기에서 측정을 진행한다. 기대 결과는 그림 1과 주의사항 9-11 참고.
 
 Mouse CAR T-Cell Production 51
 
@@ -1081,7 +1068,6 @@ ISDoT Applied to the Topographical Analysis of Tumor-Associated ECM 57
 6. 로킹 테이블(Duomax 1030; Heidolph, cat. no. 543-32210-00).
 7. 알루미늄 포일.
 
-6. 로킹 테이블(Duomax 1030; Heidolph, cat. no
 ### 2. 영상 촬영용
 
 1. 글래스바닥 배양접시(14-mm 마이크로웰과 no. 1. 커버글라스(0.13-0. mm)가 있는 35-mm 페트리접시; MatTek, cat. no. P35G-1.0-14-C).
@@ -1187,7 +1173,6 @@ ISDoT Applied to the Topographical Analysis of Tumor-Associated ECM 65
 
 방법
 
-방법
 ### 3. 준비
 
 모든 용액은 사용할 때마다 신선하게 만들어야 한다.
@@ -1437,7 +1422,7 @@ Control / Nut / PNPs / Nut-PNPs, ± US - f-actin/g-actin/핵; SU o/w, SU w; 3.0-
 
 ## 주의사항
 
-1. 입자는 우리 그룹의 선행 연구 에서 설명한 방법으로 합성하고 표면 기능화했다.
+1. 입자는 우리 그룹의 선행 연구에서 설명한 방법으로 합성하고 표면 기능화했다.
 2. 준비한 배지는 사용 전 여과해도 된다.
 3. 입자를 제거하기 위해 용액을 0.45-μm 막 필터로 여과했다. PFA 용액은 사용 직전 신선하게 준비하거나 소분해 -20 °C에 수개월 보관할 수 있다. 반복 동결·해동은 피한다.
 4. 세포배양 후드 안 표면은 자외선으로 멸균할 수 있다.
@@ -1606,7 +1591,7 @@ NP를 물리화학적으로 특성화한 뒤에는 NP 제조 중 쓴 용매나 �
 
 ### 3. MMP 매개 약물 방출 분석
 
-Dox 방출은 선행 문헌 처럼 MMP 완충액에서 수행하는 MMP 절단 분석으로 in vitro 평가한다.
+Dox 방출은 선행 문헌처럼 MMP 완충액에서 수행하는 MMP 절단 분석으로 in vitro 평가한다.
 
 1. MMP 효소 활성화를 위해 2 mL의 20 nM MMP2에 100 μM APMA 용액 1. μL를 넣고 37 °C에서 3시간 배양한다.
 2. MMP 활성화 후 50-mL 원심튜브에 2.3절 항목 3에서 만든 MMP 완충액 12. mL를 넣는다.
@@ -1922,9 +1907,8 @@ Ramon y Cajal Programme, Ministerio de Economia y Competitividad grant RYC-2015-
 
 ## 재료
 
-세포 배양에 쓰기 전 모든 드랩 재료는 70% 에탄올 침지나 고압멸균으로 소독한다. 세포 배양용 용액·시약을 준비할 때 무균 실험실 기법을 지킨다. 모든 세포 배양 작업은 적절한 개인보호구(PPE)를 착용하고 멸균 생물안전캐비닛 안에서 한다. 세포는 37 °C, 5% CO₂ 가습 배양기에서 배양한다.
+세포 배양에 쓰기 전 모든 실험 재료는 70% 에탄올 침지나 고압멸균으로 소독한다. 세포 배양용 용액·시약을 준비할 때 무균 실험실 기법을 지킨다. 모든 세포 배양 작업은 적절한 개인보호구(PPE)를 착용하고 멸균 생물안전캐비닛 안에서 한다. 세포는 37 °C, 5% CO₂ 가습 배양기에서 배양한다.
 
-세포 배양에 쓰기 전 모든 드랩 재료는 70% 에탄올 침지나 고압멸균으로
 ### 2. 저산소 마이크로장치 설계 및 제작
 
 1. CAD(computer-aided design) 소프트웨어: Autodesk Fusion360(Autodesk Inc.).
@@ -1939,7 +1923,6 @@ Ramon y Cajal Programme, Ministerio de Economia y Competitividad grant RYC-2015-
 7. 세포 배양용 클린 유리슬라이드: 일반 1″× 3″ microscope slide(Globe Scientific)를 glass slide rack(Electron Microscopy Sciences)에 놓는다. 10,000-mL 유리비커에 ES-7X cleaning solution(MP Bio) 250 mL와 Milli-Q water(Millipore Sigma) 750 mL를 붓는다. 유리슬라이드 랙을 용액에 담그고 자석 교반바를 비커에 넣는다. 알루미늄 포일로 비커 위를 덮고 magnetic stirrer와 temperature probe가 달린 hot plate 위에 올린다. 목표 온도를 80 °C로 맞추고 용액 속 열탐침으로 확인하며 200 RPM으로 교반해 용액이 투명해질 때까지 둔다(목표 온도 도달 후 보통 30분). 유리슬라이드 랙을 꺼내 탈이온수로 완전히 갈아붓기를 10번 반복해 헹군 뒤 마지막으로 1× Milli-Q water로 마무리한다. 물을 버리고 공기로 유리슬라이드를 말린 뒤 400 °C 전기로에서 6시간 구워 남은 유기물을 모두 제거한다. 사용 전 유리를 실온까지 식힌다.
 8. 플라즈마 결합용 high-power expanded plasma cleaner: model PDC-001-HP(Harrick Plasma).
 
-7. 세포 배양용 클린 유리슬라이드: 일반 1″× 3″ microscop
 ### 2. 3D 저산소 종양 모델 확립
 
 1. 암세포: SKOV 사람 상피 난소암 세포(ATCC). Dulbecco's Modified Eagle's Medium(DMEM; Thermo Fisher)에 10% v/v 태아우혈청(Sigma-Aldrich), 페니실린 100 U mL⁻·스트렙토마이신 100 μg mL⁻(P/S, Thermo Fisher), 4 × 10⁻ M sodium pyruvate(Fisher Scientific), 2 × 10⁻ M GlutaMAX(Thermo Fisher)를 보충해 T 플라스크에서 배양. DMEM은 4 °C 보관.
@@ -1978,7 +1961,7 @@ Ramon y Cajal Programme, Ministerio de Economia y Competitividad grant RYC-2015-
 
 2. 현미경 관찰
 
-1. Nikon Eclipse Ti-E 역광형 형광현미경(Nikon).
+1. Nikon Eclipse Ti-E 도립 형광현미경(Nikon).
 2. Nikon C 점주사형 공초점현미경(Nikon).
 
 3 방법
@@ -1995,9 +1978,9 @@ Ramon y Cajal Programme, Ministerio de Economia y Competitividad grant RYC-2015-
 8. 첫 밀링이 끝나면 진공청소기로 폴리카보네이트 찌꺼기를 제거하며 밀링 플랫폼을 정리한다(Note 5 참조). 두 번째 툴패스를 위해 1/16″ 2날 플랫 엔드밀을 1/32″ 2날 플랫 엔드밀로 교체한다. 필요하면 기계를 다시 초기화하고 재보정한다.
 9. 최종 밀링을 시작한다.
 10. 최종 밀링이 끝나면 진공으로 폴리카보네이트 찌꺼기를 제거한다. 밀링된 폴리카보네이트를 조심스럽게 플랫폼에서 들어낸다. 각 미소기기 부품(캡과 마스터 몰드)마다 밀링 과정을 반복한다. 증기 연마 전에 밀링 부품에서 모든 찌꺼기를 제거한다(Note 6 참조).
-11. 증기 연마는 모두 화학 앞치마(fume hood) 안에서 진행한다. 뷰흐너 플라스크에 디클로로메탄 10 mL를 붓고 플라스크 상단을 알루미늄 포일로 덮는다(Note 7 참조). 플라스크를 가열판 위에 올리고 80 °C로 맞춘다. 호스 노즐에서 안정적인 증기류가 관찰될 때까지 기다린다.
+11. 증기 연마는 모두 화학 흄 후드(fume hood) 안에서 진행한다. 뷰흐너 플라스크에 디클로로메탄 10 mL를 붓고 플라스크 상단을 알루미늄 포일로 덮는다(Note 7 참조). 플라스크를 가열판 위에 올리고 80 °C로 맞춘다. 호스 노즐에서 안정적인 증기류가 관찰될 때까지 기다린다.
 12. 안정적인 증기류가 보이면 트위저로 밀링 부품을 집어 증기류 사이를 몇 번 통과시켜 부품 표면 전체가 광학적으로 투명해질 때까지 처리한다(Note 8 참조). 두 부품 모두에 대해 반복한다.
-13. 증기가 완전히 증발하도록 연마한 부품을 하룻밤 앞치마 안에 두었다가 물로 헹구고 건조한 뒤 취급한다. 세포 배양에 사용하기 전에 폴리카보네이트 캡을 멸균한다.
+13. 증기가 완전히 증발하도록 연마한 부품을 하룻밤 흄 후드 안에 두었다가 물로 헹구고 건조한 뒤 취급한다. 세포 배양에 사용하기 전에 폴리카보네이트 캡을 멸균한다.
 14. 압축 여과 공기로 마스터 몰드의 이물질을 부드럽게 제거한다. 굳지 않은 PDMS 혼합물(기제 경화제 = 10:1)을 마스터 몰드에 붓고(Note 9 참조) 65 °C에서 하룻밤 경화시킨다.
 15. 경화된 PDMS를 마스터 몰드에서 꺼낸다. 1. mm 바이옵시 펀치로 미세유체 채널의 입구와 출구를 뚫는다. 6 mm 바이옵시 펀치로 PDMS 챔버/채널 중심의 얇은 PDMS 층을 제거한다. 4 mm 바이옵시 펀치로 중앙의 6 mm 구멍 주위에 균등한 간격으로 세 개의 구멍을 만든다(Note 10 참조). 테이프로 PDMS 표면의 이물질을 제거한다.
 
@@ -2166,7 +2149,7 @@ Fig. 1 IsoCode 칩 기술을 이용한 고다중화 단일세포 분비체 분�
 12. 유동세포계(flow cytometer).
 
 3 방법
-프로토콜 개요는 Fig. 2에 나와 있다. 공배양 분석 7일 전에 표적 종양 세포주를 회복시켜야 한다. CD 특이적 CAR-T 세포의 항원특이적 자극에는 CD 항원 발현 세포주가 필요하고 음성 대조구로는 CD 음성 세포주면 무엇이든 쓸 수 있다. 여기서는 CD 항원을 발현하도록 유전적으로 변형된 K 세포(ATCC의 만성골수성백혈병 세포주)를 이용하는 분석법을 설명한다. 또한 음성 대조구로는 truncated 저친화성 신경성장인자 수용체(NGFR-K562)를 발현하도록 변형된 K 세포를 사용한다.
+프로토콜 개요는 Fig. 2에 나와 있다. 공배양 분석 7일 전에 표적 종양 세포주를 회복시켜야 한다. CD 특이적 CAR-T 세포의 항원특이적 자극에는 CD 항원 발현 세포주가 필요하고 음성 대조군으로는 CD 음성 세포주면 무엇이든 쓸 수 있다. 여기서는 CD 항원을 발현하도록 유전적으로 변형된 K 세포(ATCC의 만성골수성백혈병 세포주)를 이용하는 분석법을 설명한다. 또한 음성 대조군으로는 truncated 저친화성 신경성장인자 수용체(NGFR-K562)를 발현하도록 변형된 K 세포를 사용한다.
 
 ![Fig. 고다중화 단일세포 분비체 분석 프로토콜 개요](images/img-150-043.jpg)
 
@@ -2195,7 +2178,7 @@ Fig. 2 고다중화 단일세포 분비체 분석 프로토콜 개요. 동결보
 6. 실온에서 300 × g, 10분간 원심분리한다.
 7. 상층액을 제거하고 AIM-V 완전 배지에 세포를 현탁한다.
 8. 소량을 트리판 블루로 희석해 세포를 계수한다.
-9. 200 IU/mL IL-2를 보강한 AIM-V 완전 배지에서 3 × 10 cells/mL 농도로 24웰 플레이트(웰당 2 mL)에 세포를 접종한다.
+9. 200 IU/mL IL-2를 첨가한 AIM-V 완전 배지에서 3 × 10 cells/mL 농도로 24웰 플레이트(웰당 2 mL)에 세포를 접종한다.
 
 3. CD 특이적 CAR CD8⁺ T세포의 항원특이적 자극
 
@@ -2435,7 +2418,7 @@ Table 3 권장 실험용 CRISPR/Cas 대조군
 3.. RNP 복합체 준비
 
 1. T세포 원심분리 동안 RNP 복합체를 준비한다. 반응당 Cas 단백질 10 μg(TrueCut™ Cas Protein v 2 μL)과 sgRNA 2. μg(100 μM - 100 pmol/μL sgRNA 약 2 μL)을 Resuspension Buffer R로 최종 50 μL가 되게 섞는다. Cas9/gRNA 몰비는 1:3.3이다. 부드럽게 잘 섞는다(Note 9 참조).
-2. Cas9/gRNA 복합체를 실온(RT, 15~25 °C)에서 5-20분간 배치한다.
+2. Cas9/gRNA 복합체를 실온(RT, 15~25 °C)에서 5-20분간 반응시킨다.
 3. Cas9/gRNA 복합체(5번 단계 산물)를 T세포(6번 단계 산물)에 넣고 잘 섞는다.
 
 3.. RNP 복합체 전기천공
@@ -2455,7 +2438,7 @@ T세포 확장의 대수 증식기(day 6-9) 동안 T세포를 매일 계수하�
 4. 일차 확장 말기(day 8-10)에 CD4⁺와 CD8⁺ T세포의 CAR 발현을 평가하는 데 1 × 10~2 × 10 세포를 쓴다. CAR은 결합형 표적 재조합 단백질 또는 anti-mouse/human IgG(CAR의 ScFv 기원에 따라)로 염색할 수 있다. Anti-CD, anti-CD 항체도 함께 쓸 수 있으며 녹아웃하는 단백질이 세포 표면에 발현된다면 KO 효율 평가용 특이 항체도 포함할 수 있다(아래 소항목 참조). 유동세포측정으로 분석한다.
 5. (선택) 게놈 편집이 표면 분자(CD, T세포 수용체 구성 성분, β2m 같은 MHC-I 복합체 성분 등)라면 동결보관이나 기능 실험 전에 음성선택(예: 마그네틱 마이크로비즈 사용)으로 편집된 CAR-T 세포를 농축할 수 있다.
 6. 편집 효율 정량화를 위해 그룹당 최소 1 × 10 세포를 남겨 둔다(아래 소항목 참조).
-7. T세포를 day 10까지에 동결보관하거나 day 10-12까지 신선하게 사용한다. CD4⁺와 CD8⁺ T세포는 각각 따로 동결보관/시험하거나 1:1로 섞어 동결보관 및 추가 특성 평가를 할 수 있다.
+7. T세포를 day 10까지 동결보관하거나 day 10-12까지 신선하게 사용한다. CD4⁺와 CD8⁺ T세포는 각각 따로 동결보관/시험하거나 1:1로 섞어 동결보관 및 추가 특성 평가를 할 수 있다.
 
 Table 4 T세포 확장에 권장되는 플레이트와 플라스크 크기
 
@@ -2713,7 +2696,7 @@ Day -4(세포 형질감염 4일 전): HEK293T 세포 해동.
 
 Day -1: HEK293T 세포 접종
 
-1. HEK293T 세포 배양 배지 2 mL와 함께 6웰 플레이트에 HEK293T 세포를 접종한다. 목표는 day 0에 세포가 약 60-70% confluent가 되도록 하는 것이다. 이를 위해 별도 플레이트에 서로 다른 세포 밀도로 접종한다. 예: 웰당 150,, 200,, 250, cells. Day 0에 적절한 밀도에 도달한 플레이트를 고른다.
+1. 6웰 플레이트의 HEK293T 세포 배양 배지 2 mL에 HEK293T 세포를 접종한다. 목표는 day 0에 세포가 약 60-70% confluent가 되도록 하는 것이다. 이를 위해 별도 플레이트에 서로 다른 세포 밀도로 접종한다. 예: 웰당 150,, 200,, 250, cells. Day 0에 적절한 밀도에 도달한 플레이트를 고른다.
 2. 5% CO₂, 37 °C 배양기에서 24시간 배양.
 3. 위(day -4) 3번 단계의 활성화된 PBMCs를 6웰 플레이트에 접종하고 5% CO₂, 37 °C에서 48시간 배양.
 
@@ -2732,7 +2715,7 @@ Day 0: 레트로바이러스 형질도입 시스템으로 HEK293T 세포 형질�
 8. 플레이트를 앞뒤·좌우로 부드럽게 기울여 섞는다.
 9. 5% CO₂, 37 °C에서 4시간 배양.
 
-Fig. 4 형질도입 과정 개요. 유전 조작 대상 표적세포(TILs 또는 PBMCs)는 6웰 플레이트에서 활성화된다. HEK293T 세포는 평행하게 배양되며 최소 (1) GOI가 든 transfer plasmid, (2) 바이러스 Gag-Pol 유전자가 든 플라스미드, (3) Env 유전자가 든 플라스미드를 포함하는 레트로바이러스 형질도입 시스템 플라스미드로 형질감염된다. Day 1에 6웰 플레이트를 RetroNectin으로 코팅한다. Day 2에 레트로바이러스 입자가 들은 상층액을 HEK293T 세포 플레이트에서 회수해 RetroNectin 코팅 플레이트에 넣는다. 표적세포를 RetroNectin 결합 바이러스 입자에 넣고 day 3에 새 6웰 플레이트로 옮긴다. "+αCD3/αCD28": anti-CD, anti-CD 항체 비즈 첨가
+Fig. 4 형질도입 과정 개요. 유전 조작 대상 표적세포(TILs 또는 PBMCs)는 6웰 플레이트에서 활성화된다. HEK293T 세포는 평행하게 배양되며 최소 (1) GOI가 든 transfer plasmid, (2) 바이러스 Gag-Pol 유전자가 든 플라스미드, (3) Env 유전자가 든 플라스미드를 포함하는 레트로바이러스 형질도입 시스템 플라스미드로 형질감염된다. Day 1에 6웰 플레이트를 RetroNectin으로 코팅한다. Day 2에 레트로바이러스 입자가 든 상층액을 HEK293T 세포 플레이트에서 회수해 RetroNectin 코팅 플레이트에 넣는다. 표적세포를 RetroNectin 결합 바이러스 입자에 넣고 day 3에 새 6웰 플레이트로 옮긴다. "+αCD3/αCD28": anti-CD, anti-CD 항체 비즈 첨가
 
 10. 배지를 신선한 배지로 교체.
 11. 5% CO₂, 37 °C 배양기에서 48시간 배양.
@@ -2769,7 +2752,7 @@ T세포와 TILs의 레트로바이러스 형질도입
 
 1. 표적세포를 RetroNectin 코팅 플레이트에 즉시 넣는다:
 (a) T세포를 0. × 10 cells/mL 밀도로 넣는다(T세포 배양 배지 6 mL에 3 × 10 cells). T세포는 "Cloudz CD3/CD28 미소구 용해에 의한 세포 방출 및 세포 회수" 소항목 4번 단계 직후 또는 소항목 3.. "PBMCs로부터 T세포 준비" 12번 단계 직후에 사용한다.
-(b) hrIL-2 300 IU/mL가 든 TIL 레트로바이러스 형질도입용 배지(STIM 배지)에서 TILs를 2 × 10 밀도로 각 RetroNectin 코팅 웰에 넣는다. TILs는 회수 직후(소항목 3.. "TILs의 급속 확장 프로토콜(REP)") 또는 동결 상태였다면 사용 2일 전에 해동한다.
+(b) hrIL-2 300 IU/mL가 든 TIL 레트로바이러스 형질도입용 배지(STIM 배지)에서 TILs를 2 × 10 밀도로 각 RetroNectin 코팅 웰에 넣는다. TILs는 회수 직후(소항목 3.. "TILs의 급속 확장 프로토콜(REP)")에 사용하거나, 동결 상태였다면 사용 2일 전에 해동한다.
 
 2. 표적세포와 바이러스 입자의 접촉을 돕기 위해 세포 추가 후 플레이트를 원심분리할 수 있다: 플레이트를 싸고 가속/브레이크를 1로 두고 1500 rpm에서 10분간 원심분리한다. 균형을 확실히 맞춘다!
 3. 플레이트를 원심분리기에서 조심히 꺼낸다.
@@ -2829,7 +2812,7 @@ hrIL-2 1000 IU/mL가 든 성장 배지에 PBMCs를 1. × 10 cells/ml로 넣고 3
 
 6. 검체는 수술 후 몇 시간 안에 멸균 용기의 멸균 생리식염수에 잠긴 상태로 실험실에 도착하는 것이 중요하다. TIL 준비를 즉시 시작하면 조직을 실온에 두고 지연되면 4 °C에 둔다.
 7. 대안으로 세포 현탁액 부피가 클 경우 멸균 금속 메쉬 필터로 여과해 하나 이상의 더 큰 225 mL 튜브에 받을 수 있다.
-8. 다른 플레이트를 쓸 경우 플레이트 면적당 4-20 μg/cm에 해당하는 부피로 20-100 μg/mL RetroNectin을 코팅한다.(6웰 플레이트 최적 밀도는 5 μg/cm.)
+8. 다른 플레이트를 쓸 경우 플레이트 면적당 4-20 μg/cm에 해당하는 부피로 20-100 μg/mL RetroNectin을 코팅한다(6웰 플레이트 최적 밀도는 5 μg/cm).
 9. RetroNectin 단편 손실을 피하려면 PBS로 희석한 RetroNectin 용액을 여과멸균하지 않는다.
 10. RetroNectin 코팅 플레이트는 파라필름으로 밀봉해 4 °C에서 최대 1주일 보관할 수 있다.
 11. 6웰 플레이트에서 흡인한 RetroNectin 용액은 버려도 되고 재사용을 위해 저장해도 된다.
@@ -2920,7 +2903,7 @@ Fig. 2 트랜스포존 기반 인체 CAR-T 세포 제작 과정 개념도. (신�
 
 3. 말초혈액 검체에서 PBMC 분리
 
-1. 형질감염 전날(heparinized 혈액을 확보한다)(Note 6 참조).
+1. 형질감염 전날 heparinized 혈액을 확보한다(Note 6 참조).
 2. 혈액을 HBSS로 1:1 희석하고 혈액/HBSS 혼합물과 림프구 분리 배지를 같은 부피로 하여 50 mL 코니컬 튜브의 림프구 분리 배지 위에 겹겹이 얹는다(Note 7 참조).
 3. 22 °C에서 800 × g로 20분간 원심분리한다(Note 8 참조).
 4. 림프구가 든 buffy coat 층을 수거한다.
@@ -4414,7 +4397,7 @@ This work was funded by Human Islet Research Network (HIRN) Emerging Leader in T
 10. PBS로 두 번 세척해 세포 잔해를 제거하고 FACS buffer로 재현탁한다.
 11. LSRII 유세포 분석기로 hLiCAR 형광 단백질 검출을 통해 입양 전달(adoptively transferred)된 hLiCAR T-cells 수를 구한다.
 12. FACSDiva 8.0과 FlowJo 소프트웨어로 GFP+/mCh+ 집단 게이팅 기준 데이터를 분석한다.
-13. 비장이나 혈액에 남은 hLiCAR T-cells 분석을 위해, 앞서 설명한 것처럼 strainer 위에서 비장을 으깨 비장세포를 분리하고 마취된 생쥐의 안와후 정말동(retroorbital sinus)에서 유리 모세관으로 혈구를 채취한다.
+13. 비장이나 혈액에 남은 hLiCAR T-cells 분석을 위해, 앞서 설명한 것처럼 strainer 위에서 비장을 으깨 비장세포를 분리하고 마취된 생쥐의 안와후 정맥동(retroorbital sinus)에서 유리 모세관으로 혈구를 채취한다.
 14. 적혈구 제거를 위해 비장과 혈액 세포를 ACK lysis buffer로 처리한다.
 15. 유세포 분석 전에 비장과 혈액 세포를 두 번 세척한다.
 16. 다음처럼 림프종 생쥐 모델을 만든다: 단계 17-21 참조.
@@ -4508,7 +4491,7 @@ Table 1 NK cells 및 CAR-NK cells의 유세포 분석용 항체
 1. 건강한 기증자의 백혈구 감소 시스템 콘에서 Ficoll-Paque™ Plus를 이용해 밀도구배 원심분리로 신선한 사람 PBMC를 분리한다.
 2. 분리된 PBMC를 곧바로 다음 단계로 진행하거나 freezing media(AB serum + 10% DMSO)로 액체질소 동결한다(Note 2 참조).
 3. 제조사 지침(Miltenyi Biotec)대로 NK 세포 분리에 PBMC 3-4 × 10개를 사용한다. NK 세포는 자기비드(magnetic beads)로 음성 선택(negative selection)된다.
-4. 분리 후 NK 세포 순도를 유세포 분석으로 확인한다.(그림 2a; Note 3 참조).
+4. 분리 후 NK 세포 순도를 유세포 분석으로 확인한다(그림 2a; Note 3 참조).
 
 ![그림 NK 분리·CAR-NK 농축 유세포 패널](images/img-290-252.jpg)
 
@@ -4622,7 +4605,7 @@ Fig. 1 프로토콜 개요: (a) PD-L1과 CTLA-4 표적 차단 나노바디를 �
 1. 유전체에 luxCDABE cassette가 통합된 E. coli Nissle 1917(EcN-lux)은 Dr. Sangeeta Bhatia로부터 받았다. 이 박테리아의 세부 정보는 관련 문헌에 기술되어 있다.
 2. 유전체에 동기화 용균(synchronized lysis) operon이 통합된 SLIC 균주는 Methods 절에서 기술한다. 이 변종과 최초 용균 변종들에 대한 자세한 내용은 각각 관련 문헌에 기술되어 있다.
 3. SLIC:PD-L1nb: PD-L1nb를 발현하며 용균하는 EcN-lux 균주.
-4. SLIC:CLTA-4nb: CTLA-4nb를 발현하며 용균하는 EcN-lux 균주.
+4. SLIC:CTLA-4nb: CTLA-4nb를 발현하며 용균하는 EcN-lux 균주.
 5. 이후 단백질 정제용 NiCo21(DE3) E. coli (NEB, C2529).
 
 2. Mice (See Notes 3-6)
@@ -4740,7 +4723,7 @@ Fig. 1 프로토콜 개요: (a) PD-L1과 CTLA-4 표적 차단 나노바디를 �
 
 5. 세포 성장을 멈추기 위해 배양액을 얼음 위에서 10분간 둔다.
 6. 냉장 원심분리기에서 3000 r.c.f.로 10분간 돌린다.
-7. 상징액을 버리고 DSPBS 50 mL로 세척한다.
+7. 상징액을 버리고 DPBS 50 mL로 세척한다.
 8. 단계 6을 세 번 반복한다.
 9. 마지막 세척 후 상징액을 버리고 15% glycerol 200 μl로 재현탁한다.
 10. 미리 식혀둔 Eppendorf 튜브에 50-100 μl씩 나눠 담는다.
@@ -4834,11 +4817,11 @@ PD-L1nb 수확 시에는 100 mM imidazole로 한다.
 6. Media 10 mL를 더한다.
 7. 실온에서 conical 튜브를 2500 r.c.f., 5분간 원심분리하고 상징액을 버린다.
 8. ACK lysis buffer 2 mL를 넣어 반응이 2분간 진행되게 한다.
-9. 상징액을 버린다(the supernatant).
+9. 상층액을 버린다.
 10. RPMI media 5 mL에 재현탁하고 cell counter로 세포 수를 센다.
 11. 6-well tissue culture plate에 splenocyte를 mL당 2 × 10씩 접종한다.
 12. PMA (50 ng/mL; Sigma-Aldrich)와 ionomycin (1 nM; Calbiochem)으로 splenocytes를 자극하고 37 °C에서 48 h 배양한다. 음성 대조군용으로 자극하지 않은 well 하나를 남겨둔다.
-13. 각 well에서 96-well V-bottom plate로 96-well V-bottom plate에 100 μl를 옮긴다.
+13. 각 well에서 96-well V-bottom plate로 100 μl를 옮긴다.
 
 14. 미자극 및 자극 splenocytes를 정제 CTLA-4nb와 2 h 배양한다.
 15. 얼음처럼 차가운 PBS로 세 번 세척한다.
@@ -4896,7 +4879,7 @@ OD가 약 0.1-0.3(log growth phase)에 도달할 때까지 배양액을 키운�
 3.. Biodistribution
 
 1. 연구 종료 시점 또는 IACUC 프로토콜에 명시된 희생 한계에 종양이 도달했을 때, 종양, 비장, 간을 적출해 무게를 달아 세균 국소화(localization)를 평가한다.
-2. 조직을 무균적으로 gentleMACS cell dissociator C tubes 속 DPBS 5 mL에 담는다(튜브 하나에 조직 하나)하고 program E로 균질화(homogenize)한다.
+2. 조직을 무균적으로 gentleMACS cell dissociator C tubes 속 DPBS 5 mL에 담고(튜브 하나에 조직 하나) program E로 균질화(homogenize)한다.
 3. Homogenate를 DPBS로 1:100 연속희석 여섯 번 하고 erythromycin 선택(50 μg/mL) LB agar plate에 희석액마다 5 μl씩 spot한다. 다른 plate 세트에 kanamycin 50 μg/mL를 추가하면 치료 plasmid를 유지한 콜로니 계산에 도움이 된다(Note 31 참조). Plates를 37 °C에서 밤새 배양한다. 4.
 5. 샘플마다 colony-forming units(CFUs)를 조직 무게 기준으로 정규화해 CFU/g tissue를 구한다.
 
@@ -4944,7 +4927,7 @@ OD가 약 0.1-0.3(log growth phase)에 도달할 때까지 배양액을 키운�
 4. 동물 실험에서 생쥐의 성별 차이를 기록하는 것이 중요하다. 결과에 영향을 줄 수 있으므로 그에 맞게 공개되어야 한다.
 5. 모든 생쥐는 치료 전 무작위 배정(randomized)되어야 한다.
 6. 통계 분석과 표본 크기는 이전 연구에서 결정되었다.
-7. CT 종양의 후속 치료를 위해서는 murine GM-CSF cytokine을 암호화하는 plasmid를 클로닝한다. tac promoter와 E. coli codon 최적화 murine GM-CSF cytokine(UniPort P01587)을 암호화하는 geneblock(IDT)을 linearized p246-axe/txe stabilized plasmid에 조립한다.
+7. CT 종양의 후속 치료를 위해서는 murine GM-CSF cytokine을 암호화하는 plasmid를 클로닝한다. tac promoter와 E. coli codon 최적화 murine GM-CSF cytokine(UniProt P01587)을 암호화하는 geneblock(IDT)을 linearized p246-axe/txe stabilized plasmid에 조립한다.
 8. 통합체(integration)는 항생제 선택이 없어도 안정적으로 유지되지만 예상되는 용균 회로와 표현형이 유지되는지 확인하기 위해 sequencing, plate reader, 또는 현미경으로 용균 행동을 자주 관찰하는 것이 좋다.
 9. 현미경이나 plate reader time course 같은 시험관 내 방법으로 용균을 시각화하려면 AHL을 최종 농도 10 nM으로 넣어야 한다.
 10. Quorum, 즉 용균이 일어나는 optical density(OD)를 높이려면 culture에 glucose(최종 농도 0.2%)를 추가할 수 있다.
@@ -4967,7 +4950,7 @@ OD가 약 0.1-0.3(log growth phase)에 도달할 때까지 배양액을 키운�
 25. 통계적 목적상 그룹당 생쥐 ~5마리가 있어야 하며 모든 그룹의 표본 크기가 비슷해야 한다.
 26. 각 생쥐는 옆구리 하나당 100 μl 주사를 받는다(양쪽 뒷옆구리 모두 이식 시 마우스당 200 μl). 바늘 속에서 일부 부피가 손실되므로, 주입에 필요한 양보다 약 30% 많은 부피를 준비하라.
 27. CT 종양을 치료한다면 SLIC-GMCSF therapeutic도 더하고 SLIC:PD-L1nb, -SLIC:CTLA-4nb, SLIC-GMCSF의 동비율 cocktail을 투여하라.
-28. 세균 펠릿이 충분히 풀리도록 1-mL pipette로 펠릿을 재현탁한 뒤 DSPBS 49 mL를 붓고 conical을 여러 번 뒤집어 균질화하라.
+28. 세균 펠릿이 충분히 풀리도록 1-mL pipette로 펠릿을 재현탁한 뒤 DPBS 49 mL를 붓고 conical을 여러 번 뒤집어 균질화하라.
 29. 바늘이 아직 종양 안에 있는 동안 바늘을 작은 원을 그리며 움직인 후 매우 천천히 빼라. 바늘을 급히 빼면 치료 세균이 조밀한 종양 밖으로 분사되어 나온다.
 30. 용균 회로의 통합 덕에, A 모델에서 종양 축소를 이루려면 SLIC therapeutic 균주의 종양 내 주사가 단 한 번만 필요하다는 것을 이전에 입증했다.
 31. 희석액을 spot한 뒤 열린 화염 근처에서 agar plate를 덮지 않은 채 말리게 하라. 건조되기 전에 너무 빨리 뒤집고 incubator에 넣으면 spot이 번져 어느 콜로니가 어느 희석액에 속하는지 구별하기 어려워진다.

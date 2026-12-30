@@ -12908,91 +12908,91 @@ Beyond observational structure, there are multiple other dimensions used to clas
 - 이분산성: 개체마다 오차의 분산이 다를 수 있으므로 강건 표준오차가 필요하다.
 
 
-A typical cross-sectional regression model:
+전형적인 횡단면 회귀 모형은 다음과 같다.
 
 $$
 y_i = \beta_0 + x_{i1}\beta_1 + x_{i2}\beta_2 + \dots + x_{i(k-1)}\beta_{k-1} + \epsilon_i
 $$
 
-where:
+여기서:
 
-- $y_i$ is the outcome variable for entity $i$,
-- $x_{ij}$ are explanatory variables,
-- $\epsilon_i$ is an error term capturing unobserved factors.
+- $y_i$는 개체 $i$의 결과 변수이다.
+- $x_{ij}$는 설명 변수이다.
+- $\epsilon_i$는 관측되지 않은 요인을 포착하는 오차항이다.
 
 
 ### 시계열 데이터 
 
-Time series data consists of observations on the *same variable(s)* recorded over multiple time periods for a single entity (or aggregated entity). These data points are typically collected at consistent intervals (hourly, daily, monthly, quarterly, or annually), allowing for the analysis of trends, patterns, and forecasting.
+시계열 데이터는 단일 개체(또는 집계된 개체)에 대해 여러 시점에 걸쳐 기록된 *동일한 변수(들)*의 관측치로 구성된다. 이러한 데이터는 보통 일정한 간격(시간별, 일별, 월별, 분기별, 연별)으로 수집되며, 추세, 패턴, 예측 분석을 가능하게 한다.
 
-Examples
+예시
 
-- Stock Market: Daily closing prices of a company's stock over five years.
-- Economics: Monthly unemployment rates in a country over a decade.
-- Macroeconomics: Annual GDP of a country from 1960 to 2020.
+- 주식 시장: 5년간 한 기업 주식의 일일 종가
+- 경제학: 10년간 한 국가의 월별 실업률
+- 거시경제학: 1960년부터 2020년까지 한 국가의 연간 GDP
 
-Key Characteristics
+주요 특징
 
-- The primary goal is to analyze trends, seasonality, cyclic patterns, and forecast future values.
-- Time series data requires specialized statistical methods, such as:
- - Autoregressive Integrated Moving Average (ARIMA)
- - Seasonal ARIMA (SARIMA)
- - Exponential Smoothing
- - Vector Autoregression (VAR)
+- 주된 목표는 추세, 계절성, 순환 패턴을 분석하고 미래 값을 예측하는 것이다.
+- 시계열 데이터는 다음과 같은 특화된 통계 기법을 필요로 한다.
+ - 자기회귀 누적 이동평균(ARIMA)
+ - 계절성 ARIMA(SARIMA)
+ - 지수 평활법(Exponential Smoothing)
+ - 벡터 자기회귀(VAR)
 
-Advantages
+장점
 
-- Captures temporal patterns such as trends, seasonal fluctuations, and economic cycles.
-- Essential for forecasting and policy-making, such as setting interest rates based on economic indicators.
+- 추세, 계절적 변동, 경제 순환과 같은 시간적 패턴을 포착한다.
+- 경제 지표에 기반한 금리 설정 등 예측과 정책 결정에 필수적이다.
 
-Challenges
+과제
 
-- Autocorrelation: Observations close in time are often correlated.
-- Structural Breaks: Sudden changes due to policy shifts or economic crises can distort analysis.
-- Seasonality: Must be accounted for to avoid misleading conclusions.
-
-
-A time series typically consists of four key components:
-
-1. Trend: Long-term directional movement in the data over time.
-2. Seasonality: Regular, periodic fluctuations (e.g., increased retail sales in December).
-3. Cyclical Patterns: Long-term economic cycles that are irregular but recurrent.
-4. Irregular (Random) Component: Unpredictable variations not explained by trend, seasonality, or cycles.
+- 자기상관: 시간적으로 가까운 관측치들이 서로 상관되어 있는 경우가 많다.
+- 구조적 단절: 정책 변화나 경제 위기로 인한 갑작스러운 변화가 분석을 왜곡할 수 있다.
+- 계절성: 잘못된 결론을 피하기 위해 반드시 고려해야 한다.
 
 
-A general linear time series model can be expressed as:
+시계열은 일반적으로 네 가지 핵심 구성 요소로 이루어진다.
+
+1. 추세(Trend): 시간에 따른 데이터의 장기적인 방향성 움직임
+2. 계절성(Seasonality): 규칙적이고 주기적인 변동(예: 12월 소매 판매 증가)
+3. 순환 패턴(Cyclical Patterns): 불규칙하지만 반복적으로 나타나는 장기적인 경제 순환
+4. 불규칙(임의) 성분(Irregular / Random Component): 추세, 계절성, 순환으로 설명되지 않는 예측 불가능한 변동
+
+
+일반적인 선형 시계열 모형은 다음과 같이 표현할 수 있다.
 
 $$
 y_t = \beta_0 + x_{t1}\beta_1 + x_{t2}\beta_2 + \dots + x_{t(k-1)}\beta_{k-1} + \epsilon_t
 $$
 
-Some Common Model Types
+주요 모형 유형
 
-1. Static Model
+1. 정적 모형(Static Model)
 
-A simple time series regression:
+단순한 시계열 회귀 모형이다.
 
 $$
 y_t = \beta_0 + x_1\beta_1 + x_2\beta_2 + x_3\beta_3 + \epsilon_t
 $$
 
-2. Finite Distributed Lag Model
+2. 유한 분포 시차 모형(Finite Distributed Lag Model)
 
-Captures the effect of past values of an explanatory variable:
+설명 변수의 과거 값이 미치는 효과를 포착한다.
 
 $$
 y_t = \beta_0 + pe_t\delta_0 + pe_{t-1}\delta_1 + pe_{t-2}\delta_2 + \epsilon_t
 $$
 
-- Long-Run Propensity: Measures the cumulative effect of explanatory variables over time:
+- 장기 성향(Long-Run Propensity): 시간에 따른 설명 변수의 누적 효과를 측정한다.
 
  $$
  LRP = \delta_0 + \delta_1 + \delta_2
  $$
 
-3. Dynamic Model
+3. 동적 모형(Dynamic Model)
 
-A model incorporating lagged dependent variables:
+시차 종속 변수를 포함하는 모형이다.
 
 $$
 GDP_t = \beta_0 + \beta_1 GDP_{t-1} + \epsilon_t
@@ -13001,42 +13001,42 @@ $$
 
 #### 시계열 모델의 통계적 특성
 
-For time series regression, standard OLS assumptions must be carefully examined. The following conditions affect estimation:
+시계열 회귀에서는 표준 OLS 가정을 신중하게 검토해야 한다. 다음 조건들이 추정에 영향을 미친다.
 
-Finite Sample Properties
+유한 표본 성질
 
-- A1-A3: OLS remains unbiased.
-- A1-A4: Standard errors are consistent, and the [Gauss-Markov Theorem] holds (OLS is BLUE).
-- A1-A6: Finite sample Wald tests (e.g., t-tests and F-tests) remain valid.
+- A1-A3: OLS는 여전히 불편추정량이다.
+- A1-A4: 표준오차가 일치성을 가지며, [가우스-마르코프 정리(Gauss-Markov Theorem)]가 성립한다(OLS는 BLUE이다).
+- A1-A6: 유한 표본 Wald 검정(예: t-검정, F-검정)이 여전히 유효하다.
 
-However, in time series settings, A often fails due to:
+그러나 시계열 환경에서는 다음 요인으로 인해 A가 자주 성립하지 않는다.
 
-- Spurious Time Trends (fixable by including a time trend)
-- Strict vs. Contemporaneous Exogeneity (sometimes unavoidable)
+- 가짜 시간 추세(Spurious Time Trends, 시간 추세를 포함시켜 해결 가능)
+- 엄격한 외생성 대 동시적 외생성(Strict vs. Contemporaneous Exogeneity, 때때로 피할 수 없음)
 
 
 일반적인 시계열 과정
 
-Several key models describe different time series behaviors:
+여러 핵심 모형이 서로 다른 시계열 행태를 설명한다.
 
-- Autoregressive Model (AR(p)): A process where current values depend on past values.
+- 자기회귀 모형(AR(p)): 현재 값이 과거 값에 의존하는 과정이다.
 
-- Moving Average Model (MA(q)): A process where past error terms influence current values.
+- 이동평균 모형(MA(q)): 과거 오차항이 현재 값에 영향을 미치는 과정이다.
 
-- Autoregressive Moving Average (ARMA(p, q)): A combination of AR and MA processes.
+- 자기회귀 이동평균 모형(ARMA(p, q)): AR 과정과 MA 과정을 결합한 모형이다.
 
-- Autoregressive Conditional Heteroskedasticity (ARCH(p)): Models time-varying volatility.
+- 자기회귀 조건부 이분산성(ARCH(p)): 시간에 따라 변하는 변동성을 모형화한다.
 
-- Generalized ARCH (GARCH(p, q)): Extends ARCH by including past conditional variances.
+- 일반화 ARCH(GARCH(p, q)): 과거의 조건부 분산을 포함시켜 ARCH를 확장한 모형이다.
 
 
 #### 결정론적 시간 추세
 
-When both the dependent and independent variables exhibit trending behavior, a regression may produce spurious results.
+종속 변수와 독립 변수가 모두 추세를 보일 때, 회귀 분석은 가짜(허구적) 결과를 낳을 수 있다.
 
-Spurious Regression Example
+가짜 회귀(Spurious Regression) 예시
 
-A simple regression with trending variables:
+추세가 있는 변수를 사용한 단순 회귀:
 
 $$
 y_t = \alpha_0 + t\alpha_1 + v_t
@@ -13046,25 +13046,25 @@ $$
 x_t = \lambda_0 + t\lambda_1 + u_t
 $$
 
-where
+여기서:
 
-- $\alpha_1 \neq 0$ and $\lambda_1 \neq 1$
+- $\alpha_1 \neq 0$이고 $\lambda_1 \neq 1$이다.
 
-- $v_t$ and $u_t$ are independent.
+- $v_t$와 $u_t$는 독립이다.
 
-Despite no true relationship between $x_t$ and $y_t$, estimating:
+$x_t$와 $y_t$ 사이에 실제 관계가 없음에도 불구하고 다음 식을 추정하면:
 
 $$
 y_t = \beta_0 + x_t\beta_1 + \epsilon_t
 $$
 
-results in:
+다음과 같은 결과가 발생한다.
 
-- Inconsistency: $plim(\hat{\beta}_1) = \frac{\alpha_1}{\lambda_1}$
-- Invalid Inference: $|t| \to^d \infty$ for $H_0: \beta_1=0$, leading to rejection of the null hypothesis as $n \to \infty$.
-- Misleading $R^2$: $plim(R^2) = 1$, falsely implying perfect predictive power.
+- 비일치성: $plim(\hat{\beta}_1) = \frac{\alpha_1}{\lambda_1}$
+- 잘못된 추론: $H_0: \beta_1=0$에 대해 $|t| \to^d \infty$가 되어 $n \to \infty$일 때 귀무가설을 기각하게 된다.
+- 오도하는 $R^2$: $plim(R^2) = 1$이 되어 완벽한 예측력을 가진 것처럼 잘못 암시한다.
 
-We can also rewrite the equation as:
+이 식은 다음과 같이 다시 쓸 수도 있다.
 
 $$
 \begin{aligned}
@@ -13073,230 +13073,228 @@ y_t &=\beta_0 + \beta_1 x_t + \epsilon_t \\
 \end{aligned}
 $$
 
-where $\beta_0 = \alpha_0$ and $\beta_1 = 0$. Since $x_t$ is a deterministic function of time, $\epsilon_t$ is correlated with $x_t$, leading to the usual omitted variable bias.
+여기서 $\beta_0 = \alpha_0$, $\beta_1 = 0$이다. $x_t$는 시간의 결정론적 함수이므로 $\epsilon_t$는 $x_t$와 상관되어 일반적인 누락 변수 편의(omitted variable bias)를 유발한다.
 
-Solutions to Spurious Trends
+가짜 추세의 해결책
 
-1. Include a Time Trend ($t$) as a Control Variable
- - Provides consistent parameter estimates and valid inference.
-2. Detrend Variables
- - Regress both $y_t$ and $x_t$ on time, then use residuals in a second regression.
- - Equivalent to applying the Frisch-Waugh-Lovell Theorem.
+1. 시간 추세($t$)를 통제 변수로 포함한다.
+ - 일치하는 모수 추정치와 유효한 추론을 제공한다.
+2. 변수의 추세를 제거한다(Detrending).
+ - $y_t$와 $x_t$를 모두 시간에 대해 회귀한 뒤, 잔차를 두 번째 회귀에 사용한다.
+ - 이는 프리쉬-워-로벨 정리(Frisch-Waugh-Lovell Theorem)를 적용하는 것과 동등하다.
 
 #### 시계열 모델에서 외생성의 위반
 
-The exogeneity assumption (A3) plays a crucial role in ensuring unbiased and consistent estimation in time series models. However, in many cases, the assumption is violated due to the inherent nature of time-dependent processes.
+외생성 가정(A3)은 시계열 모형에서 불편하고 일치하는 추정을 보장하는 데 핵심적인 역할을 한다. 그러나 많은 경우 시간 의존적 과정의 본질적인 특성으로 인해 이 가정이 위반된다.
 
-In a standard regression framework, we assume:
+표준 회귀 틀에서는 다음을 가정한다.
 
 $$
 E(\epsilon_t | x_1, x_2, ..., x_T) = 0
 $$
 
-which requires that the error term is uncorrelated with all past, present, and future values of the independent variables.
+이는 오차항이 독립 변수의 모든 과거, 현재, 미래 값과 상관되지 않아야 함을 의미한다.
 
-Common Violations of Exogeneity
+외생성의 주요 위반 사례
 
-1. [Feedback Effect](#sec-feedback-effect)
+1. [피드백 효과](#sec-feedback-effect)
 
-- The error term $\epsilon_t$ influences future values of the independent variables.
-- A classic example occurs in economic models where past shocks affect future decisions.
+- 오차항 $\epsilon_t$가 독립 변수의 미래 값에 영향을 미친다.
+- 과거 충격이 미래 의사결정에 영향을 미치는 경제 모형에서 전형적으로 나타난다.
 
-2. [Dynamic Specification](#sec-dynamic-specification)
+2. [동적 설정](#sec-dynamic-specification)
 
-- The dependent variable includes a lagged version of itself as an explanatory variable, introducing correlation between $\epsilon_t$ and past $y_{t-1}$.
+- 종속 변수의 시차 값을 설명 변수로 포함하여, $\epsilon_t$와 과거 $y_{t-1}$ 사이에 상관이 발생한다.
 
-3. [Dynamic Completeness](#sec-dynamic-completeness-and-omitted-lags)
+3. [동적 완전성과 누락된 시차](#sec-dynamic-completeness-and-omitted-lags)
 
-- In finite distributed lag (FDL) models, failing to include the correct number of lags leads to omitted variable bias and correlation between regressors and errors.
+- 유한 분포 시차(FDL) 모형에서 적절한 개수의 시차를 포함하지 않으면 누락 변수 편의와 회귀 변수-오차항 간 상관이 발생한다.
 
 
 ##### 피드백 효과 
 
-In a simple regression model:
+단순 회귀 모형:
 
 $$
 y_t = \beta_0 + x_t \beta_1 + \epsilon_t
 $$
 
-the standard exogeneity assumption (A3) requires:
+에서 표준 외생성 가정(A3)은 다음을 요구한다.
 
 $$
 E(\epsilon_t | x_1, x_2, ..., x_t, x_{t+1}, ..., x_T) = 0
 $$
 
-However, in the presence of feedback, past errors affect future values of $x_t$, leading to:
+그러나 피드백이 존재하면 과거 오차가 미래 $x_t$ 값에 영향을 미쳐 다음이 성립한다.
 
 $$
 E(\epsilon_t | x_{t+1}, ..., x_T) \neq 0
 $$
 
-- This occurs when current shocks (e.g., economic downturns) influence future decisions (e.g., government spending, firm investments).
-- Strict exogeneity is violated, as we now have dependence across time.
+- 이는 현재의 충격(예: 경기 침체)이 미래의 결정(예: 정부 지출, 기업 투자)에 영향을 미칠 때 발생한다.
+- 시간에 걸친 의존성이 존재하므로 엄격한 외생성이 위반된다.
 
-Implication:
+함의:
 
-- Standard OLS estimators become biased and inconsistent.
-- One common solution is using [Instrumental Variables] to isolate exogenous variation in $x_t$.
+- 표준 OLS 추정량은 편향되고 비일치하게 된다.
+- 일반적인 해결책 중 하나는 [도구 변수(Instrumental Variables)]를 사용하여 $x_t$의 외생적 변동을 분리하는 것이다.
 
 
 ##### 동적 설정 
 
-A dynamically specified model includes lagged dependent variables:
+동적으로 설정된 모형은 시차 종속 변수를 포함한다.
 
 $$
 y_t = \beta_0 + y_{t-1} \beta_1 + \epsilon_t
 $$
 
-Exogeneity (A3) would require:
+외생성(A3)은 다음을 요구한다.
 
 $$
 E(\epsilon_t | y_1, y_2, ..., y_t, y_{t+1}, ..., y_T) = 0
 $$
 
-However, since $y_{t-1}$ depends on $\epsilon_{t-1}$ from the previous period, we obtain:
+그러나 $y_{t-1}$은 이전 시점의 $\epsilon_{t-1}$에 의존하므로 다음을 얻는다.
 
 $$
 Cov(y_{t-1}, \epsilon_t) \neq 0
 $$
 
-Implication:
+함의:
 
-- Strict exogeneity (A3) fails, as $y_{t-1}$ and $\epsilon_t$ are correlated.
-- OLS estimates are biased and inconsistent.
-- Standard autoregressive models (AR) require alternative estimation techniques like Generalized Method of Moments or [Maximum Likelihood] Estimation.
+- $y_{t-1}$과 $\epsilon_t$가 상관되므로 엄격한 외생성(A3)이 성립하지 않는다.
+- OLS 추정치는 편향되고 비일치하다.
+- 표준 자기회귀 모형(AR)은 일반화 적률법(GMM)이나 [최대우도법(Maximum Likelihood)]과 같은 대안적 추정 기법을 필요로 한다.
 
 
 ##### 동적 완전성과 누락된 시차 
 
-A finite distributed lag (FDL) model:
+유한 분포 시차(FDL) 모형:
 
 $$
 y_t = \beta_0 + x_t \delta_0 + x_{t-1} \delta_1 + \epsilon_t
 $$
 
-assumes that the included lags fully capture the relationship between $y_t$ and past values of $x_t$. However, if we omit relevant lags, the exogeneity assumption (A3):
+은 포함된 시차들이 $y_t$와 과거 $x_t$ 값 사이의 관계를 완전히 포착한다고 가정한다. 그러나 관련 시차를 누락하면 모형화되지 않은 시차 효과가 $x_{t-2}$와 $\epsilon_t$ 사이의 상관을 만들어 외생성 가정(A3):
 
 $$
 E(\epsilon_t | x_1, x_2, ..., x_t, x_{t+1}, ..., x_T) = 0
 $$
 
-fails, as unmodeled lag effects create correlation between $x_{t-2}$ and $\epsilon_t$.
+이 성립하지 않게 된다.
 
-Implication:
+함의:
 
-- The regression suffers from omitted variable bias, making OLS estimates unreliable.
-- Solution: 
- - Include additional lags of $x_t$.
- - Use lag selection criteria (e.g., AIC, BIC) to determine the appropriate lag structure.
+- 회귀 모형이 누락 변수 편의를 겪게 되어 OLS 추정치를 신뢰할 수 없다.
+- 해결책: 
+ - $x_t$의 추가 시차를 포함한다.
+ - 시차 선택 기준(예: AIC, BIC)을 사용하여 적절한 시차 구조를 결정한다.
 
 
 외생성 위반의 결과
 
-If strict exogeneity (A3) fails, standard OLS assumptions no longer hold:
+엄격한 외생성(A3)이 성립하지 않으면 표준 OLS 가정이 더 이상 유지되지 않는다.
 
-- OLS is biased.
-- [Gauss-Markov Theorem] no longer applies.
-- [Finite Sample Properties] (such as unbiasedness) are invalid.
+- OLS는 편향된다.
+- [가우스-마르코프 정리(Gauss-Markov Theorem)]가 더 이상 적용되지 않는다.
+- 불편성과 같은 [유한 표본 성질(Finite Sample Properties)]이 유효하지 않다.
 
-To address these issues, we can:
+이 문제를 해결하기 위해 다음 방법을 사용할 수 있다.
 
-1. Rely on [Large Sample Properties]: Under certain conditions, consistency may still hold.
-2. Use Weaker Forms of Exogeneity: Shift from strict exogeneity (A3) to contemporaneous exogeneity (A3a).
+1. [대표본 성질(Large Sample Properties)]에 의존한다: 특정 조건하에서 일치성은 여전히 성립할 수 있다.
+2. 더 약한 형태의 외생성을 사용한다: 엄격한 외생성(A3)에서 동시적 외생성(A3a)으로 전환한다.
 
 
-If strict exogeneity does not hold, we can instead assume A3a (Contemporaneous Exogeneity):
+엄격한 외생성이 성립하지 않으면 대신 A3a(동시적 외생성)를 가정할 수 있다.
 
 $$
 E(\mathbf{x}_t' \epsilon_t) = 0
 $$
 
-This weaker assumption only requires that $x_t$ is uncorrelated with the error in the same time period.
+이 더 약한 가정은 $x_t$가 같은 시점의 오차와만 상관되지 않음을 요구한다.
 
-| Exogeneity Type | Requirement | Allows Dynamic Models? |
+| 외생성 유형 | 요구 조건 | 동적 모형 허용 여부 |
 |----------------------|-------------------------------|-------------------|
-| Strict Exogeneity | $E(\epsilon_t \mid x_1, x_2, \ldots, x_T) = 0$ | No |
-| Contemporaneous Exogeneity | $E(\mathbf{x}_t' \epsilon_t) = 0$ | Yes |
+| 엄격한 외생성 | $E(\epsilon_t \mid x_1, x_2, \ldots, x_T) = 0$ | 아니오 |
+| 동시적 외생성 | $E(\mathbf{x}_t' \epsilon_t) = 0$ | 예 |
 
-: Key Differences from Strict Exogeneity
+: 엄격한 외생성과의 주요 차이점
 
-- With contemporaneous exogeneity, $\epsilon_t$ can be correlated with past and future values of $x_t$.
+- 동시적 외생성하에서는 $\epsilon_t$가 $x_t$의 과거 및 미래 값과 상관될 수 있다.
 
-- This allows for dynamic specifications such as:
+- 이를 통해 특정 가정하에서 일치성을 유지하면서도 다음과 같은 동적 설정을 허용할 수 있다.
 
  $$
  y_t = \beta_0 + y_{t-1} \beta_1 + \epsilon_t
  $$
 
- while still maintaining consistency under certain assumptions.
 
+[시계열](#sec-time-series-data)의 [대표본 성질(Large Sample Properties)] 도출
 
-Deriving [Large Sample Properties] for [Time Series](#sec-time-series-data)
+일치성과 점근적 정규성을 확립하기 위해 다음 가정에 의존한다.
 
-To establish consistency and asymptotic normality, we rely on the following assumptions:
+- A1: 선형성
+- A2: 완전 계수(완전 다중공선성 없음)
+- A3a: 동시적 외생성
 
-- A1: Linearity
-- A2: Full Rank (No Perfect Multicollinearity)
-- A3a: Contemporaneous Exogeneity
+그러나 OLS의 표준 [약대수의 법칙(Weak Law of Large Numbers)]과 [중심극한정리(Central Limit Theorem)]는 A(무작위 표본 추출)에 의존하며, 이는 시계열 환경에서는 성립하지 않는다.
 
-However, the standard [Weak Law of Large Numbers] and [Central Limit Theorem] in OLS depend on A (Random Sampling), which does not hold in time series settings.
+시계열 데이터는 시간에 따른 의존성을 보이므로, A(무작위 표본 추출)를 더 약한 가정으로 대체한다.
 
-Since time series data exhibits dependence over time, we replace A (Random Sampling) with a weaker assumption:
+- A5a: 약한 의존성(정상성)
 
-- A5a: Weak Dependence (Stationarity)
+점근적 분산과 계열 상관
 
-Asymptotic Variance and Serial Correlation
+- 점근적 분산의 도출은 A(등분산성)에 의존한다.
 
-- The derivation of asymptotic variance depends on A (Homoskedasticity).
-
-- However, in time series settings, we often encounter serial correlation:
+- 그러나 시계열 환경에서는 계열 상관이 자주 발생한다.
 
  $$
  Cov(\epsilon_t, \epsilon_s) \neq 0 \quad \text{for} \quad |t - s| > 0
  $$
 
-- To ensure valid inference, standard errors must be corrected using methods such as [Newey-West HAC](#sec-newey-west-standard-errors) estimators.
+- 유효한 추론을 보장하기 위해 [Newey-West HAC](#sec-newey-west-standard-errors) 추정량과 같은 방법으로 표준오차를 보정해야 한다.
 
 
 #### 높은 지속성을 가진 데이터
 
-In time series analysis, a key assumption for OLS consistency is that the data-generating process exhibits A5a weak dependence (i.e., observations are not too strongly correlated over time). However, when $y_t$ and $x_t$ are highly persistent, standard OLS assumptions break down.
+시계열 분석에서 OLS 일치성의 핵심 가정은 데이터 생성 과정이 A5a 약한 의존성(즉, 관측치가 시간에 따라 너무 강하게 상관되지 않음)을 보인다는 것이다. 그러나 $y_t$와 $x_t$가 높은 지속성을 가지면 표준 OLS 가정이 붕괴된다.
 
-If a time series is not weakly dependent, it means:
+시계열이 약한 의존성을 갖지 않는다는 것은 다음을 의미한다.
 
-- $y_t$ and $y_{t-h}$ remain strongly correlated even for large lags ($h \to \infty$).
-- A5a (Weak Dependence Assumption) fails, leading to:
- - OLS inconsistency. 
- - No valid limiting distribution (asymptotic normality does not hold).
+- 시차가 커지더라도($h \to \infty$) $y_t$와 $y_{t-h}$가 여전히 강하게 상관되어 있다.
+- A5a(약한 의존성 가정)가 성립하지 않아 다음 문제가 발생한다.
+ - OLS 비일치성
+ - 유효한 극한 분포의 부재(점근적 정규성이 성립하지 않음)
 
-Example: A classic example of a highly persistent process is a random walk:
+예시: 높은 지속성을 가진 과정의 전형적인 예는 랜덤 워크(random walk)이다.
 
 $$
 y_t = y_{t-1} + u_t
 $$
 
-or with drift:
+또는 표류(drift)가 있는 랜덤 워크:
 
 $$
 y_t = \alpha + y_{t-1} + u_t
 $$
 
-where $u_t$ is a white noise error term.
+여기서 $u_t$는 백색잡음 오차항이다.
 
-- $y_t$ does not revert to a mean: it has an infinite variance as $t \to \infty$.
-- Shocks accumulate, making standard regression analysis unreliable.
+- $y_t$는 평균으로 회귀하지 않으며, $t \to \infty$일 때 무한한 분산을 갖는다.
+- 충격이 누적되어 표준 회귀 분석을 신뢰할 수 없게 된다.
 
 
 ##### 해결책: 1차 차분
 
-A common way to transform non-stationary series into stationary ones is through first differencing:
+비정상 시계열을 정상 시계열로 변환하는 일반적인 방법은 1차 차분(first differencing)이다.
 
 $$
 \Delta y_t = y_t - y_{t-1} = u_t
 $$
 
-- If $u_t$ is a weakly dependent process (i.e., $I(0)$, stationary), then $y_t$ is said to be difference-stationary or integrated of order 1, $I(1)$.
-- If both $y_t$ and $x_t$ follow a random walk ($I(1)$), we estimate:
+- $u_t$가 약한 의존성 과정(즉, $I(0)$, 정상 과정)이면 $y_t$는 차분 정상(difference-stationary) 또는 1차 적분 과정 $I(1)$이라 한다.
+- $y_t$와 $x_t$가 모두 랜덤 워크($I(1)$)를 따른다면 다음 식을 추정한다.
 
 $$
 \begin{aligned}
@@ -13305,148 +13303,148 @@ $$
 \end{aligned}
 $$
 
-This ensures OLS estimation remains valid.
+이를 통해 OLS 추정이 여전히 유효하게 유지된다.
 
 
 #### 단위근 검정 
 
-To formally determine whether a time series contains a unit root (i.e., is non-stationary), we test:
+시계열이 단위근을 포함하는지(즉, 비정상인지) 공식적으로 판단하기 위해 다음 식을 검정한다.
 
 $$
 y_t = \alpha + \rho y_{t-1} + u_t
 $$
 
-Hypothesis Testing
+가설 검정
 
-- $H_0: \rho = 1$ (unit root, non-stationary)
- - OLS is not consistent or asymptotically normal.
-- $H_a: \rho < 1$ (stationary process)
- - OLS is consistent and asymptotically normal.
+- $H_0: \rho = 1$ (단위근, 비정상)
+ - OLS는 일치하거나 점근적으로 정규분포를 따르지 않는다.
+- $H_a: \rho < 1$ (정상 과정)
+ - OLS는 일치하며 점근적으로 정규분포를 따른다.
 
-Key Issues
+주요 문제
 
-- The usual t-test is not valid because OLS under $H_0$ does not have a standard distribution.
-- Instead, specialized tests such as [Dickey-Fuller](#sec-dickey-fuller-test-for-unit-roots) and [Augmented Dickey-Fuller](#sec-augmented-dickey-fuller-test) tests are required.
+- $H_0$하에서 OLS가 표준 분포를 따르지 않으므로 일반적인 t-검정은 유효하지 않다.
+- 대신 [Dickey-Fuller](#sec-dickey-fuller-test-for-unit-roots) 검정 및 [Augmented Dickey-Fuller](#sec-augmented-dickey-fuller-test) 검정과 같은 특화된 검정이 필요하다.
 
 
 ##### 단위근에 대한 Dickey-Fuller 검정 
 
-The Dickey-Fuller test transforms the original equation by subtracting $y_{t-1}$ from both sides:
+Dickey-Fuller 검정은 양변에서 $y_{t-1}$을 빼서 원래 식을 변환한다.
 
 $$
 \Delta y_t = \alpha + \theta y_{t-1} + v_t
 $$
 
-where:
+여기서:
 
 $$
 \theta = \rho - 1
 $$
 
-- Null Hypothesis ($H_0: \theta = 0$) → Implies $\rho = 1$ (unit root, non-stationary).
-- Alternative ($H_a: \theta < 0$) → Implies $\rho < 1$ (stationary).
+- 귀무가설($H_0: \theta = 0$) → $\rho = 1$(단위근, 비정상)을 의미한다.
+- 대립가설($H_a: \theta < 0$) → $\rho < 1$(정상)을 의미한다.
 
-Since $y_t$ follows a non-standard asymptotic distribution under $H_0$, Dickey and Fuller derived specialized critical values.
+$H_0$하에서 $y_t$는 비표준 점근 분포를 따르므로, Dickey와 Fuller는 특화된 임계값을 도출하였다.
 
-Decision Rule
+판정 규칙
 
-- If the test statistic is more negative than the critical value, reject $H_0$ → $y_t$ is stationary.
-- Otherwise, fail to reject $H_0$ → $y_t$ has a unit root (non-stationary).
+- 검정 통계량이 임계값보다 더 작으면(더 음수이면) $H_0$을 기각한다 → $y_t$는 정상이다.
+- 그렇지 않으면 $H_0$을 기각하지 못한다 → $y_t$는 단위근을 갖는다(비정상이다).
 
 
-The standard [DF](#sec-dickey-fuller-test-for-unit-roots) test may fail due to two key limitations:
+표준 [DF](#sec-dickey-fuller-test-for-unit-roots) 검정은 두 가지 주요 한계로 인해 실패할 수 있다.
 
-1. Simplistic Dynamic Relationship
+1. 단순한 동적 관계
 
-- The DF test assumes only one lag in the autoregressive structure.
-- However, in reality, higher-order lags of $\Delta y_t$ may be needed.
+- DF 검정은 자기회귀 구조에서 시차를 하나만 가정한다.
+- 그러나 실제로는 $\Delta y_t$의 고차 시차가 필요할 수 있다.
 
-Solution:\
-Use the [Augmented Dickey-Fuller](#sec-augmented-dickey-fuller-test) test, which includes extra lags:
+해결책:\
+추가 시차를 포함하는 [Augmented Dickey-Fuller](#sec-augmented-dickey-fuller-test) 검정을 사용한다.
 
 $$
 \Delta y_t = \alpha + \theta y_{t-1} + \gamma_1 \Delta y_{t-1} + \dots + \gamma_p \Delta y_{t-p} + v_t
 $$
 
-- Under $H_0$, $\Delta y_t$ follows an AR(1) process.
-- Under $H_a$, $y_t$ follows an AR(2) or higher process.
+- $H_0$하에서 $\Delta y_t$는 AR(1) 과정을 따른다.
+- $H_a$하에서 $y_t$는 AR(2) 이상의 과정을 따른다.
 
-Including lags of $\Delta y_t$ ensures a better-specified model.
+$\Delta y_t$의 시차를 포함하면 모형이 더 잘 설정된다.
 
-2. Ignoring Deterministic Time Trends
+2. 결정론적 시간 추세의 무시
 
-If a series exhibits a deterministic trend, failing to include it biases the unit root test.
+시계열이 결정론적 추세를 보일 때 이를 포함하지 않으면 단위근 검정에 편의가 생긴다.
 
-Example: If $y_t$ grows over time, a test without a trend component will falsely detect a unit root.
+예시: $y_t$가 시간에 따라 성장하는 경우 추세 성분이 없는 검정은 단위근이 있다고 잘못 판단한다.
 
-Solution: Include a deterministic time trend ($t$) in the regression:
+해결책: 회귀식에 결정론적 시간 추세($t$)를 포함한다.
 
 $$
 \Delta y_t = \alpha + \theta y_{t-1} + \delta t + v_t
 $$
 
-- Allows for quadratic relationships with time.
-- Changes the critical values, requiring an adjusted statistical test.
+- 시간에 대한 2차 관계를 허용한다.
+- 임계값이 달라지므로 조정된 통계 검정이 필요하다.
 
 
 ##### Augmented Dickey-Fuller 검정 
 
-The ADF test generalizes the DF test by allowing for:
+ADF 검정은 다음 두 가지를 허용하여 DF 검정을 일반화한다.
 
-1. Lags of $\Delta y_t$ (to correct for serial correlation).
-2. Time trends (to handle deterministic trends).
+1. $\Delta y_t$의 시차(계열 상관을 보정하기 위해)
+2. 시간 추세(결정론적 추세를 처리하기 위해)
 
-Regression Equation
+회귀식
 
 $$
 \Delta y_t = \alpha + \theta y_{t-1} + \delta t + \gamma_1 \Delta y_{t-1} + \dots + \gamma_p \Delta y_{t-p} + v_t
 $$
 
-where $\theta = 1 - \rho$.
+여기서 $\theta = 1 - \rho$이다.
 
-Hypotheses
+가설
 
-- $H_0: \theta = 0$ (Unit root: non-stationary)
-- $H_a: \theta < 0$ (Stationary)
+- $H_0: \theta = 0$ (단위근: 비정상)
+- $H_a: \theta < 0$ (정상)
 
 
 #### Newey-West 표준오차 
 
-Newey-West standard errors, also known as Heteroskedasticity and Autocorrelation Consistent (HAC) estimators, provide valid inference when errors exhibit both heteroskedasticity (i.e., A Homoskedasticity assumption is violated) and serial correlation. These standard errors adjust for dependence in the error structure, ensuring that hypothesis tests remain valid.
+이분산성 및 자기상관 일치(HAC: Heteroskedasticity and Autocorrelation Consistent) 추정량으로도 알려진 Newey-West 표준오차는 오차가 이분산성(즉, 등분산성 가정 A가 위반됨)과 계열 상관을 모두 보일 때 유효한 추론을 제공한다. 이 표준오차는 오차 구조의 의존성을 조정하여 가설 검정이 유효하게 유지되도록 한다.
 
-Key Features
+주요 특징
 
-- Accounts for autocorrelation: Handles time dependence in error terms.
-- Accounts for heteroskedasticity: Allows for non-constant variance across observations.
-- Ensures positive semi-definiteness: Downweights longer-lagged covariances to maintain mathematical validity.
+- 자기상관 고려: 오차항의 시간 의존성을 처리한다.
+- 이분산성 고려: 관측치 간 분산이 일정하지 않은 경우를 허용한다.
+- 양의 준정부호성 보장: 더 긴 시차의 공분산에 낮은 가중치를 부여하여 수학적 타당성을 유지한다.
 
-The estimator is computed as:
+이 추정량은 다음과 같이 계산한다.
 
 $$
 \hat{B} = T^ \sum_{t=1}^{T} e_t^2 \mathbf{x'_t x_t} + \sum_{h=1}^{g} \left(1 - \frac{h}{g+1} \right) T^ \sum_{t=h+1}^{T} e_t e_{t-h} (\mathbf{x_t' x_{t-h}} + \mathbf{x_{t-h}' x_t})
 $$
 
-where:
+여기서:
 
-- $T$ is the sample size,
-- $g$ is the chosen lag truncation parameter (bandwidth),
-- $e_t$ are the residuals from the OLS regression,
-- $\mathbf{x}_t$ are the explanatory variables.
+- $T$는 표본 크기이다.
+- $g$는 선택된 시차 절단 모수(대역폭)이다.
+- $e_t$는 OLS 회귀의 잔차이다.
+- $\mathbf{x}_t$는 설명 변수이다.
 
 
-Choosing the Lag Length ($g$)
+시차 길이($g$) 선택
 
-Selecting an appropriate lag truncation parameter ($g$) is crucial for balancing efficiency and bias. Common guidelines include:
+적절한 시차 절단 모수($g$)를 선택하는 것은 효율성과 편의 사이의 균형을 맞추는 데 중요하다. 일반적인 기준은 다음과 같다.
 
-- Yearly data: $g = 1$ or $2$ usually suffices.
-- Quarterly data: $g = 4$ or $8$ accounts for seasonal dependencies.
-- Monthly data: $g = 12$ or $14$ captures typical cyclical effects.
+- 연간 데이터: 보통 $g = 1$ 또는 $2$면 충분하다.
+- 분기별 데이터: $g = 4$ 또는 $8$로 계절적 의존성을 고려한다.
+- 월별 데이터: $g = 12$ 또는 $14$로 전형적인 순환 효과를 포착한다.
 
-Alternatively, data-driven methods can be used:
+또는 데이터 기반 방법을 사용할 수도 있다.
 
-- Newey-West Rule: $g = \lfloor 4(T/100)^{2/9} \rfloor$
+- Newey-West 규칙: $g = \lfloor 4(T/100)^{2/9} \rfloor$
 
-- Alternative Heuristic: $g = \lfloor T^{1/4} \rfloor$
+- 대안적 경험칙: $g = \lfloor T^{1/4} \rfloor$
 
 ```r
 ## Load necessary libraries
@@ -13475,37 +13473,37 @@ coeftest(model, vcov = nw_se)
 
 ##### 계열 상관 검정
 
-Serial correlation (also known as autocorrelation) occurs when error terms are correlated across time:
+계열 상관(자기상관이라고도 함)은 오차항이 시간에 걸쳐 서로 상관되어 있을 때 발생한다.
 
 $$
 E(\epsilon_t \epsilon_{t-h}) \neq 0 \quad \text{for some } h \neq 0
 $$
 
-Steps for Detecting Serial Correlation
+계열 상관 탐지 단계
 
-1. Estimate an OLS regression: 
- - Run the regression of $y_t$ on $\mathbf{x}_t$ and obtain residuals $e_t$.
-2. Test for autocorrelation in residuals: 
- - Regress $e_t$ on $\mathbf{x}_t$ and its lagged residual $e_{t-1}$:
+1. OLS 회귀 추정: 
+ - $y_t$를 $\mathbf{x}_t$에 대해 회귀하여 잔차 $e_t$를 얻는다.
+2. 잔차의 자기상관 검정: 
+ - $e_t$를 $\mathbf{x}_t$와 시차 잔차 $e_{t-1}$에 대해 회귀한다.
 
  $$
  e_t = \gamma_0 + \mathbf{x}_t' \gamma + \rho e_{t-1} + v_t
  $$
 
- - Test whether $\rho$ is significantly different from zero.
-3. Decision Rule: 
- - If $\rho$ is statistically significant at the 5% level, reject the null hypothesis of no serial correlation.
+ - $\rho$가 0과 통계적으로 유의하게 다른지 검정한다.
+3. 판정 규칙: 
+ - $\rho$가 5% 유의수준에서 통계적으로 유의하면 계열 상관이 없다는 귀무가설을 기각한다.
 
-Higher-Order Serial Correlation
+고차 계열 상관
 
-To test for higher-order autocorrelation, extend the previous regression:
+고차 자기상관을 검정하려면 이전 회귀식을 다음과 같이 확장한다.
 
 $$
 e_t = \gamma_0 + \mathbf{x}_t' \gamma + \rho_1 e_{t-1} + \rho_2 e_{t-2} + \dots + \rho_p e_{t-p} + v_t
 $$
 
-- Jointly test $\rho_1 = \rho_2 = \dots = \rho_p = 0$ using an F-test.
-- If the null is rejected, autocorrelation of order $p$ is present.
+- F-검정을 사용하여 $\rho_1 = \rho_2 = \dots = \rho_p = 0$을 결합 검정한다.
+- 귀무가설이 기각되면 $p$차 자기상관이 존재한다.
 
 ###### 1단계: OLS 회귀를 추정하고 잔차 얻기
 
@@ -13583,482 +13581,482 @@ if (f_test$`Pr(>F)`[2] < 0.05) {
 ```
 
 
-Corrections for Serial Correlation
+계열 상관에 대한 보정
 
-If serial correlation is detected, the following adjustments should be made:
+계열 상관이 탐지되면 다음과 같은 조정을 수행해야 한다:
 
-| Problem | Solution |
+| 문제 | 해결책 |
 |----------------------|--------------------------------------------------|
-| Mild serial correlation | Use [Newey-West standard errors](#sec-newey-west-standard-errors) |
-| Severe serial correlation | Use [Generalized Least Squares] or Prais-Winsten transformation |
-| Autoregressive structure in errors | Model as an ARMA process |
-| Higher-order serial correlation | Include lags of dependent variable or use [HAC](#sec-newey-west-standard-errors) estimators with higher lag orders |
+| 경미한 계열 상관 | [Newey-West 표준 오차](#sec-newey-west-standard-errors) 사용 |
+| 심각한 계열 상관 | [일반화 최소제곱법] 또는 Prais-Winsten 변환 사용 |
+| 오차의 자기회귀 구조 | ARMA 과정으로 모형화 |
+| 고차 계열 상관 | 종속 변수의 시차를 포함하거나 더 높은 시차 차수의 [HAC](#sec-newey-west-standard-errors) 추정량 사용 |
 
-: Strategies for Addressing Serial Correlation in Regression Models
+: 회귀 모형에서 계열 상관을 해결하기 위한 전략
 
 
 ### 반복 횡단면 데이터 
 
-Repeated cross-sectional data consists of multiple independent cross-sections collected at different points in time. Unlike panel data, where the same individuals are tracked over time, repeated cross-sections draw a fresh sample in each wave.
+반복 횡단면 데이터(repeated cross-sectional data)는 서로 다른 시점에 수집된 여러 개의 독립적인 횡단면으로 구성된다. 동일한 개체를 시간에 따라 추적하는 패널 데이터와 달리, 반복 횡단면은 각 조사 회차마다 새로운 표본을 추출한다.
 
-This approach allows researchers to analyze aggregate trends over time, but it does not track individual-level changes.
+이 접근법은 연구자가 시간에 따른 집계 추세를 분석할 수 있게 하지만, 개체 수준의 변화는 추적하지 못한다.
 
-Examples
+예시
 
-- General Social Survey (GSS) (U.S.): Conducted every two years with a new sample of respondents.
-- Political Opinion Polls: Monthly voter surveys to track shifts in public sentiment.
-- National Health Surveys: Annual studies with fresh samples to monitor population-wide health trends.
-- Educational Surveys: Sampling different groups of students each year to assess learning outcomes.
+- 종합사회조사(GSS, 미국): 2년마다 새로운 응답자 표본으로 실시한다.
+- 정치 여론조사: 대중 심리의 변화를 추적하기 위해 매월 유권자 조사를 수행한다.
+- 국가 건강 조사: 인구 전체의 건강 추세를 모니터링하기 위해 매년 새로운 표본으로 연구한다.
+- 교육 조사: 학습 성과를 평가하기 위해 매년 서로 다른 학생 집단을 표집한다.
 
 
 #### 주요 특성
 
-1. Fresh Sample in Each Wave
- - Each survey represents an independent cross-section.
- - No respondent is tracked across waves.
-2. Population-Level Trends Over Time
- - Researchers can study how the distribution of characteristics (e.g., income, attitudes, behaviors) changes over time.
- - However, individual trajectories cannot be observed.
-3. Sample Design Consistency
- - To ensure comparability across waves, researchers must maintain consistent:
- - Sampling methods
- - Questionnaire design
- - Definitions of key variables
+1. 각 회차마다 새로운 표본
+ - 각 조사는 독립적인 횡단면을 나타낸다.
+ - 어떤 응답자도 회차를 넘어 추적되지 않는다.
+2. 시간에 따른 모집단 수준의 추세
+ - 연구자는 특성(예: 소득, 태도, 행동)의 분포가 시간에 따라 어떻게 변하는지 연구할 수 있다.
+ - 그러나 개별 궤적은 관측할 수 없다.
+3. 표본 설계의 일관성
+ - 회차 간 비교 가능성을 확보하기 위해 연구자는 다음을 일관되게 유지해야 한다:
+ - 표집 방법
+ - 설문지 설계
+ - 주요 변수의 정의
 
 
 #### 반복 횡단면의 통계적 모델링
 
-Since repeated cross-sections do not track the same individuals, specific regression methods are used to analyze changes over time.
+반복 횡단면은 동일한 개체를 추적하지 않으므로, 시간에 따른 변화를 분석하기 위해 특정 회귀 방법이 사용된다.
 
-1. Pooled Cross-Sectional Regression (Time Fixed Effects)
+1. 합동 횡단면 회귀(시간 고정 효과)
 
-Combines multiple survey waves into a single dataset while controlling for time effects:
+시간 효과를 통제하면서 여러 조사 회차를 하나의 데이터셋으로 결합한다:
 
 $$
 y_i = \mathbf{x}_i \beta + \delta_1 y_1 + ... + \delta_T y_T + \epsilon_i
 $$
 
-where:
+여기서:
 
-- $y_i$ is the outcome for individual $i$,
+- $y_i$는 개체 $i$의 결과 변수다.
 
-- $\mathbf{x}_i$ are explanatory variables,
+- $\mathbf{x}_i$는 설명 변수다.
 
-- $y_t$ are time period dummies,
+- $y_t$는 기간 더미 변수다.
 
-- $\delta_t$ captures the average change in outcomes across time periods.
+- $\delta_t$는 기간에 따른 결과의 평균 변화를 포착한다.
 
-Key Features:
+주요 특징:
 
-- Allows for different intercepts across time periods, capturing shifts in baseline outcomes.
+- 기간마다 서로 다른 절편을 허용하여 기준 결과의 변화를 포착한다.
 
-- Tracks overall population trends without assuming a constant effect of $\mathbf{x}_i$ over time.
+- 시간에 따른 $\mathbf{x}_i$의 일정한 효과를 가정하지 않고 전체 모집단 추세를 추적한다.
 
 
-2. Allowing for Structural Change in Pooled Cross-Sections (Time-Dependent Effects)
+2. 합동 횡단면에서의 구조 변화 허용(시간 의존적 효과)
 
-To test whether relationships between variables change over time (structural breaks), interactions between time dummies and explanatory variables can be introduced:
+변수 간 관계가 시간에 따라 변하는지(구조적 단절) 검정하기 위해 시간 더미와 설명 변수 간의 상호작용을 도입할 수 있다:
 
 $$
 y_i = \mathbf{x}_i \beta + \mathbf{x}_i y_1 \gamma_1 + ... + \mathbf{x}_i y_T \gamma_T + \delta_1 y_1 + ...+ \delta_T y_T + \epsilon_i
 $$
 
-- Interacting $x_i$ with time period dummies allows for:
- - Different slopes for each time period.
- - Time-dependent effects of explanatory variables.
+- $x_i$와 기간 더미의 상호작용은 다음을 허용한다:
+ - 각 기간마다 다른 기울기.
+ - 설명 변수의 시간 의존적 효과.
 
-Practical Application:
+실제 응용:
 
-- If $\mathbf{x}_i$ represents education level and $y_t$ represents survey year, an interaction term can test whether the effect of education on income has changed over time.
+- $\mathbf{x}_i$가 교육 수준을 나타내고 $y_t$가 조사 연도를 나타낸다면, 상호작용 항을 통해 교육이 소득에 미치는 효과가 시간에 따라 변했는지 검정할 수 있다.
 
-- Structural break tests help determine whether such time-varying effects are statistically significant.
+- 구조적 단절 검정은 이러한 시간 가변적 효과가 통계적으로 유의한지 판단하는 데 도움이 된다.
 
-- Useful for policy analysis, where a policy might impact certain subgroups differently across time.
+- 정책이 시간에 따라 특정 하위 집단에 다르게 영향을 미칠 수 있는 정책 분석에 유용하다.
 
 
-3. Difference-in-Means Over Time
+3. 시간에 따른 평균 차이
 
-A simple approach to comparing aggregate trends:
+집계 추세를 비교하는 간단한 접근법:
 
 $$ \bar{y}_t - \bar{y}_{t-1} $$
 
-- Measures whether the average outcome has changed over time.
-- Common in policy evaluations (e.g., assessing the effect of minimum wage increases on average income).
+- 평균 결과가 시간에 따라 변했는지 측정한다.
+- 정책 평가에서 흔히 사용된다(예: 최저임금 인상이 평균 소득에 미치는 효과 평가).
 
 
-4. Synthetic Cohort Analysis
+4. 합성 코호트 분석
 
-Since repeated cross-sections do not track individuals, a synthetic cohort can be created by grouping observations based on shared characteristics:
+반복 횡단면은 개체를 추적하지 않으므로, 공통 특성을 기준으로 관측치를 그룹화하여 합성 코호트(synthetic cohort)를 생성할 수 있다:
 
-- Example: If education levels are collected over multiple waves, we can track average income changes within education groups to approximate trends.
+- 예시: 여러 회차에 걸쳐 교육 수준이 수집된다면, 교육 집단 내 평균 소득 변화를 추적하여 추세를 근사할 수 있다.
 
 
 #### 반복 횡단면 데이터의 장점
 
-| Advantage | Explanation |
+| 장점 | 설명 |
 |---------------------|---------------------------------------------------|
-| Tracks population trends | Useful for studying shifts in demographics, attitudes, and economic conditions over time. |
-| Lower cost than panel data | Tracking individuals across multiple waves (as in panel studies) is expensive and prone to attrition. |
-| No attrition bias | Unlike panel surveys, where respondents drop out over time, each wave draws a new representative sample. |
-| Easier implementation | Organizations can design a single survey protocol and repeat it at set intervals without managing panel retention. |
+| 모집단 추세 추적 | 시간에 따른 인구통계, 태도, 경제 여건의 변화를 연구하는 데 유용하다. |
+| 패널 데이터보다 낮은 비용 | 여러 회차에 걸쳐 개체를 추적하는 것은(패널 연구처럼) 비용이 많이 들고 탈락이 발생하기 쉽다. |
+| 탈락 편향 없음 | 응답자가 시간에 따라 탈락하는 패널 조사와 달리, 각 회차마다 새로운 대표 표본을 추출한다. |
+| 구현이 용이함 | 기관은 단일 조사 프로토콜을 설계하여 패널 유지 관리 없이 일정 간격으로 반복할 수 있다. |
 
-: Advantages of Repeated Cross-Sectional Data
+: 반복 횡단면 데이터의 장점
 
 
 #### 반복 횡단면 데이터의 단점
 
-| Disadvantage | Explanation |
+| 단점 | 설명 |
 |---------------------|---------------------------------------------------|
-| No individual-level transitions | Cannot track how specific individuals change over time (e.g., income mobility, changes in attitudes). |
-| Limited causal inference | Since we observe different people in each wave, we cannot directly infer individual cause-and-effect relationships. |
-| Comparability issues | Small differences in survey design (e.g., question wording or sampling frame) can make it difficult to compare across waves. |
+| 개체 수준 전이 없음 | 특정 개체가 시간에 따라 어떻게 변하는지(예: 소득 이동성, 태도 변화) 추적할 수 없다. |
+| 제한적인 인과 추론 | 각 회차마다 다른 사람을 관측하므로 개별 인과관계를 직접 추론할 수 없다. |
+| 비교 가능성 문제 | 조사 설계의 작은 차이(예: 문항 표현이나 표집 틀)가 회차 간 비교를 어렵게 만들 수 있다. |
 
-: Disadvantages of Repeated Cross-Sectional Data
+: 반복 횡단면 데이터의 단점
 
 
-To ensure valid comparisons across time:
+시간에 따른 타당한 비교를 보장하려면:
 
-- Consistent Sampling: Each wave should use the same sampling frame and methodology.
-- Standardized Questions: Small variations in question wording can introduce inconsistencies.
-- Weighting Adjustments: If sampling strategies change, apply survey weights to maintain representativeness.
-- Accounting for Structural Changes: Economic, demographic, or social changes may impact comparability.
+- 일관된 표집: 각 회차는 동일한 표집 틀과 방법론을 사용해야 한다.
+- 표준화된 문항: 문항 표현의 작은 차이도 불일치를 초래할 수 있다.
+- 가중치 조정: 표집 전략이 변경되면 대표성을 유지하기 위해 조사 가중치를 적용한다.
+- 구조적 변화 고려: 경제적, 인구통계학적, 사회적 변화가 비교 가능성에 영향을 줄 수 있다.
 
 
 ### 패널 데이터 
 
-Panel data (also called longitudinal data) consists of observations of the same entities over multiple time periods. Unlike repeated cross-sections, where new samples are drawn in each wave, panel data tracks the same individuals, households, firms, or regions over time, enabling richer statistical analysis.
+패널 데이터(종단 데이터라고도 함)는 여러 기간에 걸쳐 동일한 개체를 관측한 데이터로 구성된다. 각 회차마다 새로운 표본을 추출하는 반복 횡단면과 달리, 패널 데이터는 동일한 개인, 가구, 기업 또는 지역을 시간에 따라 추적하여 더 풍부한 통계 분석을 가능하게 한다.
 
-Panel data combines cross-sectional variation (differences across entities) and time-series variation (changes within entities over time).
+패널 데이터는 횡단면 변동(개체 간 차이)과 시계열 변동(시간에 따른 개체 내 변화)을 결합한다.
 
-Examples
+예시
 
-- Panel Study of Income Dynamics: Follows households annually, collecting data on income, employment, and expenditures.
-- Medical Longitudinal Studies: Tracks the same patients over months or years to study disease progression.
-- Firm-Level Financial Data: Follows a set of companies over multiple years through financial statements.
-- Student Achievement Studies: Follows the same students across different grade levels to assess academic progress.
+- 소득역학 패널 조사(Panel Study of Income Dynamics): 매년 가구를 추적하여 소득, 고용, 지출에 관한 데이터를 수집한다.
+- 의학 종단 연구: 질병의 진행을 연구하기 위해 수개월 또는 수년에 걸쳐 동일한 환자를 추적한다.
+- 기업 수준 재무 데이터: 재무제표를 통해 여러 해에 걸쳐 일련의 기업을 추적한다.
+- 학생 성취도 연구: 학업 발전을 평가하기 위해 서로 다른 학년에 걸쳐 동일한 학생을 추적한다.
 
 
-Structure
+구조
 
-- $N$ entities (individuals, firms, etc.) observed over $T$ time periods.
-- The dataset can be:
- - Balanced Panel: All entities are observed in every time period.
- - Unbalanced Panel: Some entities have missing observations for certain periods.
+- $T$ 기간에 걸쳐 관측된 $N$개의 개체(개인, 기업 등).
+- 데이터셋은 다음 중 하나일 수 있다:
+ - 균형 패널(Balanced Panel): 모든 개체가 모든 기간에 관측된다.
+ - 불균형 패널(Unbalanced Panel): 일부 개체는 특정 기간의 관측치가 결측되어 있다.
 
-Types of Panels
+패널의 유형
 
-- Short Panel: Many individuals ($N$) but few time periods ($T$).
-- Long Panel: Many time periods ($T$) but few individuals ($N$).
-- Both Large: Large $N$ and $T$ (e.g., firm-level data over decades).
+- 단기 패널(Short Panel): 개체 수($N$)는 많지만 기간($T$)은 적다.
+- 장기 패널(Long Panel): 기간($T$)은 많지만 개체 수($N$)는 적다.
+- 둘 다 큰 패널: $N$과 $T$ 모두 크다(예: 수십 년간의 기업 수준 데이터).
 
 
 #### 패널 데이터의 장점
 
-| Advantage | Explanation |
+| 장점 | 설명 |
 |---------------------------|---------------------------------------------|
-| Captures individual trajectories | Allows for studying how individuals or firms evolve over time. |
-| Controls for unobserved heterogeneity | Fixed effects models remove time-invariant individual characteristics. |
-| Stronger causal inference | Difference-in-differences and FE models improve causal interpretation. |
-| More efficient estimates | Exploits both cross-sectional and time-series variation. |
+| 개체 궤적 포착 | 개인이나 기업이 시간에 따라 어떻게 변하는지 연구할 수 있다. |
+| 관측되지 않은 이질성 통제 | 고정 효과 모형은 시간 불변의 개체 특성을 제거한다. |
+| 더 강한 인과 추론 | 이중차분법과 FE 모형은 인과적 해석을 향상시킨다. |
+| 더 효율적인 추정 | 횡단면 변동과 시계열 변동을 모두 활용한다. |
 
-: Advantages of Panel Data
+: 패널 데이터의 장점
 
 
 #### 패널 데이터의 단점
 
-| Disadvantage | Explanation |
+| 단점 | 설명 |
 |-------------------------|-----------------------------------------------|
-| Higher cost and complexity | Tracking individuals over time is resource-intensive. |
-| Attrition bias | If certain individuals drop out systematically, results may be biased. |
-| Measurement errors | Errors accumulate over time, leading to potential biases. |
+| 더 높은 비용과 복잡성 | 시간에 따라 개체를 추적하는 데 많은 자원이 소모된다. |
+| 탈락 편향 | 특정 개체가 체계적으로 탈락하면 결과가 편향될 수 있다. |
+| 측정 오차 | 오차가 시간에 따라 누적되어 잠재적 편향으로 이어질 수 있다. |
 
-: Disadvantages of Panel Data
+: 패널 데이터의 단점
 
 
 #### 패널 데이터의 변동 원천
 
-Since we observe both individuals and time periods, we distinguish three types of variation:
+개체와 기간을 모두 관측하므로 세 가지 유형의 변동을 구분한다:
 
-- Overall variation: Differences across both time and individuals.
-- Between variation: Differences between individuals (cross-sectional variation).
-- Within variation: Differences within individuals (time variation).
+- 전체 변동(Overall variation): 시간과 개체 모두에 걸친 차이.
+- 개체 간 변동(Between variation): 개체 간의 차이(횡단면 변동).
+- 개체 내 변동(Within variation): 개체 내부의 차이(시간 변동).
 
-| Estimate | Formula |
+| 추정량 | 공식 |
 |---------------------|---------------------------------------------------|
-| Individual mean | $\bar{x}_i = \frac{1}{T} \sum_t x_{it}$ |
-| Overall mean | $\bar{x} = \frac{1}{NT} \sum_i \sum_t x_{it}$ |
-| Overall variance | $s_O^2 = \frac{1}{NT-1} \sum_i \sum_t (x_{it} - \bar{x})^2$ |
-| Between variance | $s_B^2 = \frac{1}{N-1} \sum_i (\bar{x}_i - \bar{x})^2$ |
-| Within variance | $s_W^2 = \frac{1}{NT-1} \sum_i \sum_t (x_{it} - \bar{x}_i)^2$ |
+| 개체 평균 | $\bar{x}_i = \frac{1}{T} \sum_t x_{it}$ |
+| 전체 평균 | $\bar{x} = \frac{1}{NT} \sum_i \sum_t x_{it}$ |
+| 전체 분산 | $s_O^2 = \frac{1}{NT-1} \sum_i \sum_t (x_{it} - \bar{x})^2$ |
+| 개체 간 분산 | $s_B^2 = \frac{1}{N-1} \sum_i (\bar{x}_i - \bar{x})^2$ |
+| 개체 내 분산 | $s_W^2 = \frac{1}{NT-1} \sum_i \sum_t (x_{it} - \bar{x}_i)^2$ |
 
-: Decomposition of Variance in Panel Data
+: 패널 데이터의 분산 분해
 
-Note: $s_O^2 \approx s_B^2 + s_W^2$
+참고: $s_O^2 \approx s_B^2 + s_W^2$
 
 
 #### 합동 OLS 추정량 
 
-The Pooled Ordinary Least Squares estimator is the simplest way to estimate relationships in [panel data](#sec-panel-data). It treats panel data as a large cross-sectional dataset, ignoring individual-specific effects and time dependence.
+합동 보통최소제곱(Pooled OLS) 추정량은 [패널 데이터](#sec-panel-data)에서 관계를 추정하는 가장 간단한 방법이다. 이는 개체별 효과와 시간 의존성을 무시하고 패널 데이터를 하나의 큰 횡단면 데이터셋으로 취급한다.
 
-The pooled OLS model is specified as:
+합동 OLS 모형은 다음과 같이 정의된다:
 
 $$
 y_{it} = \mathbf{x}_{it} \beta + \epsilon_{it}
 $$
 
-where:
+여기서:
 
-- $y_{it}$ is the dependent variable for individual $i$ at time $t$,
+- $y_{it}$는 시점 $t$에서 개체 $i$의 종속 변수다.
 
-- $\mathbf{x}_{it}$ is a vector of explanatory variables,
+- $\mathbf{x}_{it}$는 설명 변수 벡터다.
 
-- $\beta$ is the vector of coefficients to be estimated,
+- $\beta$는 추정할 계수 벡터다.
 
-- $\epsilon_{it} = c_i + u_{it}$ is the composite error term.
+- $\epsilon_{it} = c_i + u_{it}$는 복합 오차항이다.
 
- - $c_i$ is the unobserved individual heterogeneity.
+ - $c_i$는 관측되지 않은 개체 이질성이다.
 
- - $u_{it}$ is the idiosyncratic shock.
+ - $u_{it}$는 특이 충격(idiosyncratic shock)이다.
 
-By treating all observations as independent, pooled OLS assumes no systematic differences across individuals beyond what is captured by $\mathbf{x}_{it}$.
+모든 관측치를 독립으로 취급함으로써 합동 OLS는 $\mathbf{x}_{it}$로 포착되는 것 외에 개체 간 체계적 차이가 없다고 가정한다.
 
 
-For pooled OLS to be consistent and unbiased, the following conditions must hold:
+합동 OLS가 일치적이고 불편적이려면 다음 조건이 성립해야 한다:
 
-1. Linearity in Parameters (A1)
- - The relationship between $y_{it}$ and $\mathbf{x}_{it}$ is correctly specified as linear.
-2. Full Rank Condition (A2)
- - The regressors are not perfectly collinear across individuals and time.
-3. Strict Exogeneity (A3)
- - No correlation between regressors and error terms:
+1. 모수의 선형성 (A1)
+ - $y_{it}$와 $\mathbf{x}_{it}$의 관계가 선형으로 올바르게 설정되었다.
+2. 완전 계수 조건 (A2)
+ - 설명 변수들이 개체와 시간에 걸쳐 완전 공선성을 갖지 않는다.
+3. 엄격한 외생성 (A3)
+ - 설명 변수와 오차항 간 상관이 없다:
 $$
  E(\epsilon_{it} | \mathbf{x}_{it}) = 0
  $$
 
- - This ensures that OLS remains unbiased.
-4. Homoskedasticity (A4)
- - Constant variance of errors:
+ - 이는 OLS가 불편성을 유지하도록 보장한다.
+4. 동분산성 (A4)
+ - 오차의 분산이 일정하다:
 $$
  Var(\epsilon_{it} | \mathbf{x}_{it}) = \sigma^2
  $$
 
- - If violated (heteroskedasticity exists), standard errors must be adjusted using clustered robust approach, but OLS is still consistent.
-5. No Autocorrelation Across Time (A5)
- - The error term should not be correlated over time for a given individual:
+ - 위반 시(이분산성 존재), 군집 강건 접근법을 사용하여 표준 오차를 조정해야 하지만 OLS는 여전히 일치적이다.
+5. 시간에 따른 자기상관 없음 (A5)
+ - 주어진 개체에 대해 오차항이 시간에 따라 상관되어서는 안 된다:
 $$
  E(\epsilon_{it}, \epsilon_{is}) = 0, \quad \forall t \neq s
  $$
 
- - If this assumption fails, clustered standard errors are needed.
-6. Random Sampling (A6)
- - Observations are independent across individuals:
+ - 이 가정이 실패하면 군집 표준 오차가 필요하다.
+6. 무작위 표집 (A6)
+ - 관측치는 개체 간에 독립이다:
 $$
  (y_{i1},..., y_{iT}, x_{i1},..., x_{iT}) \perp (y_{j1},..., y_{jT}, x_{j1},..., x_{jT}) \quad \forall i \neq j
  $$
 
- - This assumption is often reasonable but not always valid (e.g., in firm-level or country-level panel data).
+ - 이 가정은 흔히 합리적이지만 항상 타당하지는 않다(예: 기업 수준 또는 국가 수준 패널 데이터).
 
 
-For pooled OLS to be consistent, we require A3a:
+합동 OLS가 일치적이려면 A3a가 필요하다:
 
 $$
 E(\mathbf{x}_{it}'(c_i + u_{it})) = 0
 $$
 
-which holds if and only if:
+이는 다음 두 조건이 모두 성립할 때만 성립한다:
 
-1. Exogeneity of $u_{it}$ (Time-varying error):\
+1. $u_{it}$의 외생성(시간 가변 오차):\
  $$
  E(\mathbf{x}_{it}' u_{it}) = 0
  $$
 
- - Ensures that regressors are not correlated with the random error component.
-2. Random Effects Assumption (Time-invariant error):\
+ - 설명 변수가 무작위 오차 성분과 상관되지 않도록 보장한다.
+2. 확률효과 가정(시간 불변 오차):\
  $$
  E(\mathbf{x}_{it}' c_i) = 0
  $$
 
- - Ensures that unobserved heterogeneity ($c_i$) is uncorrelated with regressors. If this assumption fails, pooled OLS suffers from omitted variable bias.
+ - 관측되지 않은 이질성($c_i$)이 설명 변수와 상관되지 않도록 보장한다. 이 가정이 실패하면 합동 OLS는 누락변수 편향을 겪는다.
 
-Implication:
+함의:
 
-- If $c_i$ is correlated with $\mathbf{x}_{it}$, pooled OLS is biased and inconsistent.
+- $c_i$가 $\mathbf{x}_{it}$와 상관되면 합동 OLS는 편향되고 불일치적이다.
 
-- If $c_i$ is uncorrelated with $\mathbf{x}_{it}$, pooled OLS is consistent but inefficient.
+- $c_i$가 $\mathbf{x}_{it}$와 상관되지 않으면 합동 OLS는 일치적이지만 비효율적이다.
 
 
-Variance Decomposition in Panel Data
+패널 데이터의 분산 분해
 
-Since panel data contains both between-entity and within-entity variation, the total variance can be decomposed into:
+패널 데이터는 개체 간 변동과 개체 내 변동을 모두 포함하므로 총 분산은 다음과 같이 분해할 수 있다:
 
 $$
 s_O^2 = s_B^2 + s_W^2
 $$
 
-where:
+여기서:
 
-- $s_O^2$ = Overall variance (variation over time and across individuals),
+- $s_O^2$ = 전체 분산(시간 및 개체에 걸친 변동)
 
-- $s_B^2$ = Between variance (variation between individuals),
+- $s_B^2$ = 개체 간 분산(개체 간 변동)
 
-- $s_W^2$ = Within variance (variation within individuals over time).
+- $s_W^2$ = 개체 내 분산(시간에 따른 개체 내부 변동)
 
-Key Insight:
+핵심 통찰:
 
-- [Pooled OLS](#sec-pooled-ols-estimator) does not separate within-individual and between-individual variation.
+- [합동 OLS](#sec-pooled-ols-estimator)는 개체 내 변동과 개체 간 변동을 분리하지 않는다.
 
-- Fixed Effects models eliminate $c_i$ and use only within-individual variation.
+- 고정효과 모형은 $c_i$를 제거하고 개체 내 변동만 사용한다.
 
-- Random Effects models use both within and between variation.
-
-
-Robust Inference in Pooled OLS
-
-If the standard assumptions fail, adjustments are necessary:
-
-1. Heteroskedasticity: If A (Homoskedasticity) is violated, standard errors must be adjusted using:
- 1. White's Robust Standard Errors (for cross-sectional heteroskedasticity).
- 2. Cluster-Robust Standard Errors (for panel-specific heteroskedasticity).
-2. Serial Correlation (Autocorrelation): If errors are correlated across time:
- 1. Use [Newey-West Standard Errors](#sec-newey-west-standard-errors) for time dependence.
- 2. Use Clustered Standard Errors at the Individual Level.
-3. Multicollinearity: If regressors are highly correlated:
- 1. Remove redundant variables.
- 2. Use [Variance Inflation Factor] diagnostics.
+- 확률효과 모형은 개체 내 변동과 개체 간 변동을 모두 사용한다.
 
 
-Comparing Pooled OLS with Alternative Panel Models
+합동 OLS에서의 강건 추론
 
-| Model | Assumption about $c_i$ | Uses Within Variation? | Uses Between Variation? | Best When |
+표준 가정이 실패하면 조정이 필요하다:
+
+1. 이분산성: A(동분산성)가 위반되면 다음을 사용하여 표준 오차를 조정해야 한다:
+ 1. 화이트(White)의 강건 표준 오차(횡단면 이분산성용).
+ 2. 군집 강건 표준 오차(패널 특유 이분산성용).
+2. 계열 상관(자기상관): 오차가 시간에 따라 상관되면:
+ 1. 시간 의존성을 위해 [Newey-West 표준 오차](#sec-newey-west-standard-errors)를 사용한다.
+ 2. 개체 수준의 군집 표준 오차를 사용한다.
+3. 다중공선성: 설명 변수가 높게 상관되면:
+ 1. 중복 변수를 제거한다.
+ 2. [분산 팽창 인자] 진단을 사용한다.
+
+
+합동 OLS와 대안 패널 모형 비교
+
+| 모형 | $c_i$에 대한 가정 | 개체 내 변동 사용? | 개체 간 변동 사용? | 적합한 경우 |
 |---------------|---------------|---------------|---------------|---------------|
-| Pooled OLS | Assumes $c_i$ is uncorrelated with $x_{it}$ | Yes | Yes | No individual heterogeneity |
-| Fixed Effects | Removes $c_i$ via demeaning | Yes | No | $c_i$ is correlated with $x_{it}$ |
-| Random Effects | Assumes $c_i$ is uncorrelated with $x_{it}$ | Yes | Yes | $c_i$ is uncorrelated with $x_{it}$ |
+| 합동 OLS | $c_i$가 $x_{it}$와 비상관 가정 | 예 | 예 | 개체 이질성이 없는 경우 |
+| 고정효과 | 평균 제거를 통해 $c_i$ 제거 | 예 | 아니오 | $c_i$가 $x_{it}$와 상관된 경우 |
+| 확률효과 | $c_i$가 $x_{it}$와 비상관 가정 | 예 | 예 | $c_i$가 $x_{it}$와 비상관인 경우 |
 
-: Comparing Pooled OLS with Alternative Panel Models
+: 합동 OLS와 대안 패널 모형 비교
 
 
-When to Use Pooled OLS?
+합동 OLS를 언제 사용하는가?
 
-- If individual heterogeneity is negligible
+- 개체 이질성이 무시할 수 있을 정도인 경우
 
-- If panel is short ($T$ is small) and cross-section is large ($N$ is big)
+- 패널이 짧고($T$가 작음) 횡단면이 큰($N$이 큼) 경우
 
-- If random effects assumption holds ($E(\mathbf{x}_{it}' c_i) = 0$)
+- 확률효과 가정이 성립하는 경우($E(\mathbf{x}_{it}' c_i) = 0$)
 
-If these conditions fail, [Fixed Effects](#sec-fixed-effects-estimator) or [Random Effects](#sec-random-effects-estimator) models should be used instead.
+이러한 조건이 실패하면 대신 [고정효과](#sec-fixed-effects-estimator) 또는 [확률효과](#sec-random-effects-estimator) 모형을 사용해야 한다.
 
 
 #### 개체별 효과 모형
 
-In panel data, unobserved heterogeneity can arise when individual-specific factors ($c_i$) influence the dependent variable. These effects can be:
+패널 데이터에서 개체 특유 요인($c_i$)이 종속 변수에 영향을 미칠 때 관측되지 않은 이질성이 발생할 수 있다. 이러한 효과는 다음과 같을 수 있다:
 
-- Correlated with regressors ($E(\mathbf{x}_{it}' c_i) \neq 0$): Use the [Fixed Effects](#sec-fixed-effects-estimator) estimator.
-- Uncorrelated with regressors ($E(\mathbf{x}_{it}' c_i) = 0$): Use the [Random Effects](#sec-random-effects-estimator) estimator.
+- 설명 변수와 상관됨($E(\mathbf{x}_{it}' c_i) \neq 0$): [고정효과](#sec-fixed-effects-estimator) 추정량을 사용한다.
+- 설명 변수와 비상관($E(\mathbf{x}_{it}' c_i) = 0$): [확률효과](#sec-random-effects-estimator) 추정량을 사용한다.
 
-The general model is:
+일반 모형은 다음과 같다:
 
 $$
 y_{it} = \mathbf{x}_{it} \beta + c_i + u_{it}
 $$
 
-where:
+여기서:
 
-- $c_i$ is the individual-specific effect (time-invariant),
+- $c_i$는 개체별 효과(시간 불변)다.
 
-- $u_{it}$ is the idiosyncratic error (time-variant).
+- $u_{it}$는 특이 오차(시간 가변)다.
 
-| Model | Assumption on $c_i$ | Uses Within Variation? | Uses Between Variation? | Best When |
+| 모형 | $c_i$에 대한 가정 | 개체 내 변동 사용? | 개체 간 변동 사용? | 적합한 경우 |
 |---------------|---------------|---------------|---------------|---------------|
-| Fixed Effects | $c_i$ is correlated with $x_{it}$ | Yes | No | Unobserved heterogeneity bias present |
-| Random Effects | $c_i$ is uncorrelated with $x_{it}$ | Yes | Yes | No correlation with regressors |
+| 고정효과 | $c_i$가 $x_{it}$와 상관됨 | 예 | 아니오 | 관측되지 않은 이질성 편향 존재 |
+| 확률효과 | $c_i$가 $x_{it}$와 비상관 | 예 | 예 | 설명 변수와 상관없음 |
 
 
 #### 확률효과 추정량 
 
-The Random Effects (RE) estimator is a [Feasible Generalized Least Squares] method used in panel data analysis. It assumes that individual-specific effects ($c_i$) are uncorrelated with the explanatory variables ($\mathbf{x}_{it}$), allowing for estimation using both within-group (time variation) and between-group (cross-sectional variation).
+확률효과(RE) 추정량은 패널 데이터 분석에 사용되는 [실행 가능 일반화 최소제곱법] 방법이다. 이는 개체별 효과($c_i$)가 설명 변수($\mathbf{x}_{it}$)와 상관되지 않는다고 가정하여 집단 내(시간 변동) 변동과 집단 간(횡단면 변동) 변동을 모두 사용해 추정할 수 있게 한다.
 
-The standard Random Effects model is:
+표준 확률효과 모형은 다음과 같다:
 
 $$
 y_{it} = \mathbf{x}_{it} \beta + c_i + u_{it}
 $$
 
-where:
+여기서:
 
-- $y_{it}$ is the dependent variable for entity $i$ at time $t$,
+- $y_{it}$는 시점 $t$에서 개체 $i$의 종속 변수다.
 
-- $\mathbf{x}_{it}$ is a vector of explanatory variables,
+- $\mathbf{x}_{it}$는 설명 변수 벡터다.
 
-- $\beta$ represents the coefficients of interest,
+- $\beta$는 관심 계수를 나타낸다.
 
-- $c_i$ is the unobserved individual-specific effect (time-invariant),
+- $c_i$는 관측되지 않은 개체별 효과(시간 불변)다.
 
-- $u_{it}$ is the idiosyncratic error (time-varying).
+- $u_{it}$는 특이 오차(시간 가변)다.
 
-In contrast to the [Fixed Effects](#sec-fixed-effects-estimator) model, which eliminates $c_i$ by demeaning the data, the Random Effects model treats $c_i$ as a random variable and incorporates it into the error structure.
+데이터를 평균 제거하여 $c_i$를 소거하는 [고정효과](#sec-fixed-effects-estimator) 모형과 달리, 확률효과 모형은 $c_i$를 확률변수로 취급하여 오차 구조에 통합한다.
 
 
 ##### 확률효과의 주요 가정
 
-For the Random Effects estimator to be consistent, the following assumptions must hold:
+확률효과 추정량이 일치적이려면 다음 가정이 성립해야 한다:
 
-1. Exogeneity of the Time-Varying Error ($u_{it}$) (A3a)
+1. 시간 가변 오차($u_{it}$)의 외생성 (A3a)
 
-The idiosyncratic error term ($u_{it}$) must be uncorrelated with regressors:
+특이 오차항($u_{it}$)은 설명 변수와 상관되지 않아야 한다:
 
 $$
 E(\mathbf{x}_{it}' u_{it}) = 0
 $$
 
-This assumption ensures that within-period variation in the regressors does not systematically affect the error term.
+이 가정은 설명 변수의 기간 내 변동이 오차항에 체계적으로 영향을 미치지 않도록 보장한다.
 
-2. Exogeneity of Individual-Specific Effects ($c_i$) (A3a)
+2. 개체별 효과($c_i$)의 외생성 (A3a)
 
-A crucial assumption of the RE model is that the individual effect ($c_i$) is uncorrelated with the explanatory variables:
+RE 모형의 핵심 가정은 개체 효과($c_i$)가 설명 변수와 상관되지 않는다는 것이다:
 
 $$
 E(\mathbf{x}_{it}' c_i) = 0
 $$
 
-This means that the individual-specific unobserved characteristics do not systematically affect the choice of explanatory variables.
+이는 관측되지 않은 개체 특유 특성이 설명 변수의 선택에 체계적으로 영향을 미치지 않음을 의미한다.
 
-- If this assumption fails, the RE model produces biased and inconsistent estimates due to omitted variable bias.
-- If this assumption holds, RE is more efficient than FE because it retains both within-group and between-group variation.
+- 이 가정이 실패하면 RE 모형은 누락변수 편향으로 인해 편향되고 불일치적인 추정치를 산출한다.
+- 이 가정이 성립하면 RE는 집단 내 변동과 집단 간 변동을 모두 유지하므로 FE보다 효율적이다.
 
-3. No Serial Correlation in $u_{it}$
+3. $u_{it}$에 계열 상관 없음
 
-The error term ($u_{it}$) must be uncorrelated across time:
+오차항($u_{it}$)은 시간에 따라 상관되지 않아야 한다:
 
 $$
 E(u_{it} u_{is}) = 0, \quad \forall t \neq s
 $$
 
-If this assumption fails:
+이 가정이 실패하면:
 
-- Standard errors will be incorrect.
+- 표준 오차가 부정확해진다.
 
-- [Generalized Least Squares] adjustments or cluster-robust standard errors are required.
+- [일반화 최소제곱법] 조정 또는 군집 강건 표준 오차가 필요하다.
 
 
 ##### 확률효과의 효율성
 
-The RE estimator is a GLS estimator, meaning it is BLUE (Best Linear Unbiased Estimator) under homoskedasticity.
+RE 추정량은 GLS 추정량이므로 동분산성 하에서 BLUE(최선 선형 불편 추정량)다.
 
-| Scenario | Efficiency of RE |
+| 시나리오 | RE의 효율성 |
 |--------------------------------------|----------------------------------|
-| A (Homoskedasticity) holds | RE is the most efficient estimator. |
-| A fails (Heteroskedasticity or Serial Correlation) | RE remains more efficient than Pooled OLS but is no longer optimal. |
+| A(동분산성) 성립 | RE가 가장 효율적인 추정량이다. |
+| A 실패(이분산성 또는 계열 상관) | RE는 합동 OLS보다 여전히 효율적이지만 더 이상 최적은 아니다. |
 
-: Efficiency of Random Effects Estimator Under Assumption A
+: 가정 A 하에서의 확률효과 추정량의 효율성
 
-- When the variance of errors differs across individuals, RE can still be used but must be adjusted with robust standard errors.
-- If errors are correlated over time, standard [Newey-West](#sec-newey-west-standard-errors) or cluster-robust standard errors should be applied.
+- 오차의 분산이 개체마다 다르더라도 RE는 여전히 사용할 수 있지만 강건 표준 오차로 조정해야 한다.
+- 오차가 시간에 따라 상관되면 표준 [Newey-West](#sec-newey-west-standard-errors) 또는 군집 강건 표준 오차를 적용해야 한다.
 
 
-To efficiently estimate $\beta$, we transform the RE model using [Generalized Least Squares].
+$\beta$를 효율적으로 추정하기 위해 [일반화 최소제곱법]을 사용하여 RE 모형을 변환한다.
 
-Define the quasi-demeaned transformation:
+준평균 제거(quasi-demeaned) 변환을 다음과 같이 정의한다:
 
 $$
 \tilde{y}_{it} = y_{it} - \theta \bar{y}_i
@@ -14068,701 +14066,701 @@ $$
 \tilde{\mathbf{x}}_{it} = \mathbf{x}_{it} - \theta \bar{\mathbf{x}}_i
 $$
 
-where:
+여기서:
 
 $$
 \theta = 1 - \sqrt{\frac{\sigma^2_u}{T\sigma^2_c + \sigma^2_u}}
 $$
 
-- If $\theta = 1$, RE becomes the [FE estimator](#sec-fixed-effects-estimator).
-- If $\theta = 0$, RE becomes [Pooled OLS](#sec-pooled-ols-estimator).
+- $\theta = 1$이면 RE는 [FE 추정량](#sec-fixed-effects-estimator)이 된다.
+- $\theta = 0$이면 RE는 [합동 OLS](#sec-pooled-ols-estimator)가 된다.
 
-The final RE regression equation is:
+최종 RE 회귀 방정식은 다음과 같다:
 
 $$
 \tilde{y}_{it} = \tilde{\mathbf{x}}_{it} \beta + \tilde{u}_{it}
 $$
 
-which is estimated using GLS.
+이는 GLS로 추정한다.
 
 
 #### 고정효과 추정량 
 
-Also known as the Within Estimator, the FE model controls for individual-specific effects by removing them through transformation.
+집단 내 추정량(Within Estimator)으로도 알려진 FE 모형은 변환을 통해 개체별 효과를 제거하여 통제한다.
 
-Key Assumption
+핵심 가정
 
-If the [RE](#sec-random-effects-estimator) assumption fails ($E(\mathbf{x}_{it}' c_i) \neq 0$), then:
+[RE](#sec-random-effects-estimator) 가정이 실패하면($E(\mathbf{x}_{it}' c_i) \neq 0$):
 
-- Pooled OLS and RE become biased and inconsistent (due to omitted variable bias).
-- FE is still consistent because it eliminates $c_i$.
+- 합동 OLS와 RE는 편향되고 불일치적이 된다(누락변수 편향 때문).
+- FE는 $c_i$를 제거하므로 여전히 일치적이다.
 
-However, FE only corrects bias from time-invariant factors and does not handle time-variant omitted variables.
+그러나 FE는 시간 불변 요인에 의한 편향만 교정하며 시간 가변 누락변수는 처리하지 못한다.
 
-Challenges with FE
+FE의 과제
 
-- Bias with Lagged Dependent Variables: FE is biased in dynamic models (nickell1981biases; narayanan2013estimating).
-- Exacerbates Measurement Error: FE can worsen errors-in-variables bias.
+- 시차 종속 변수에서의 편향: FE는 동적 모형에서 편향된다(nickell1981biases; narayanan2013estimating).
+- 측정 오차 악화: FE는 변수 내 오차(errors-in-variables) 편향을 악화시킬 수 있다.
 
 
 ##### 평균 제거 변환 
 
-To remove $c_i$, we take the individual mean of the regression equation:
+$c_i$를 제거하기 위해 회귀 방정식의 개체 평균을 취한다:
 
 $$
 y_{it} = \mathbf{x}_{it} \beta + c_i + u_{it}
 $$
 
-Averaging over time ($T$):
+시간($T$)에 대해 평균을 취하면:
 
 $$
 \bar{y}_i = \bar{\mathbf{x}}_i \beta + c_i + \bar{u}_i
 $$
 
-Subtracting the second equation from the first (i.e., within transformation):
+첫 번째 식에서 두 번째 식을 빼면(즉, 집단 내 변환):
 
 $$
 (y_{it} - \bar{y}_i) = (\mathbf{x}_{it} - \bar{\mathbf{x}}_i) \beta + (u_{it} - \bar{u}_i)
 $$
 
-This transformation:
+이 변환은:
 
-- Eliminates $c_i$, solving omitted variable bias.
+- $c_i$를 제거하여 누락변수 편향을 해결한다.
 
-- Only uses within-individual variation.
+- 개체 내 변동만 사용한다.
 
-The transformed regression is estimated via OLS:
+변환된 회귀는 OLS로 추정한다:
 
 $$
 y_{it} - \bar{y}_i = (\mathbf{x}_{it} - \bar{\mathbf{x}}_i) \beta + d_1 \delta_1 + \dots + d_{T-2} \delta_{T-2} + (u_{it} - \bar{u}_i)
 $$
 
-where
+여기서
 
-- $d_t$ is a time dummy variable, which equals 1 if the observation in the time periods $t$, and 0 otherwise. This variable is for period $t = 1, \dots, T - 1$ (one period omitted to avoid perfect multicollinearity).
+- $d_t$는 기간 더미 변수로, 관측치가 기간 $t$에 있으면 1이고 그렇지 않으면 0이다. 이 변수는 기간 $t = 1, \dots, T - 1$에 대한 것이다(완전 다중공선성을 피하기 위해 한 기간 제외).
 
-- $\delta_t$ is the coefficient on the time dummy, capturing aggregate shocks that affect all individuals in period $t$.
+- $\delta_t$는 시간 더미의 계수로, 기간 $t$의 모든 개체에 영향을 미치는 집계 충격을 포착한다.
 
-Key Conditions for Consistency:
+일치성을 위한 핵심 조건:
 
-- Strict Exogeneity (A3):\
+- 엄격한 외생성 (A3):\
  $$
  E[(\mathbf{x}_{it} - \bar{\mathbf{x}}_i)' (u_{it} - \bar{u}_i)] = 0
  $$
 
-- Time-invariant variables are dropped (e.g., gender, ethnicity). If you're interested in the effect of these time-invariant variables, consider using either OLS or the between estimator.
+- 시간 불변 변수는 제거된다(예: 성별, 민족). 이러한 시간 불변 변수의 효과에 관심이 있다면 OLS 또는 개체 간 추정량(between estimator) 사용을 고려한다.
 
-- Cluster-Robust Standard Errors should be used.
+- 군집 강건 표준 오차를 사용해야 한다.
 
 
 ##### 더미변수 접근법 
 
-The Dummy Variable Approach is an alternative way to estimate [Fixed Effects](#sec-fixed-effects-estimator) in panel data. Instead of transforming the data by demeaning ([Within Transformation](#sec-demean-within-transformation)), this method explicitly includes individual dummy variables to control for entity-specific heterogeneity.
+더미변수 접근법은 패널 데이터에서 [고정효과](#sec-fixed-effects-estimator)를 추정하는 대안적 방법이다. 데이터를 평균 제거하여 변환([집단 내 변환](#sec-demean-within-transformation))하는 대신, 이 방법은 개체별 이질성을 통제하기 위해 개체 더미 변수를 명시적으로 포함한다.
 
-The general FE model is:
+일반 FE 모형은 다음과 같다:
 
 $$
 y_{it} = \mathbf{x}_{it} \beta + c_i + u_{it}
 $$
 
-where:
+여기서:
 
-- $c_i$ is the unobserved, time-invariant individual effect (e.g., ability, cultural preferences, managerial style).
+- $c_i$는 관측되지 않은 시간 불변 개체 효과(예: 능력, 문화적 선호, 경영 스타일)다.
 
-- $u_{it}$ is the idiosyncratic error term (fluctuates over time and across individuals).
+- $u_{it}$는 특이 오차항(시간과 개체에 따라 변동)이다.
 
-To estimate this model using the Dummy Variable Approach, we include a separate dummy variable for each individual:
+더미변수 접근법을 사용하여 이 모형을 추정하기 위해 각 개체에 대해 별도의 더미 변수를 포함한다:
 
 $$
 y_{it} = \mathbf{x}_{it} \beta + d_1 \delta_1 + ... + d_{T-2} \delta_{T-2} + c_1 \gamma_1 + ... + c_{n-1} \gamma_{n-1} + u_{it}
 $$
 
-where:
+여기서:
 
-- $c_i$ is now modeled explicitly as a dummy variable ($c_i \gamma_i$) for each individual.
+- $c_i$는 이제 각 개체에 대한 더미 변수($c_i \gamma_i$)로 명시적으로 모형화된다.
 
-- $d_t$ are time dummies, capturing time-specific shocks.
+- $d_t$는 시간 더미로, 시간 특유 충격을 포착한다.
 
-- $\delta_t$ are coefficients on time dummies, controlling for common time effects.
+- $\delta_t$는 시간 더미의 계수로, 공통 시간 효과를 통제한다.
 
-Interpretation of the Dummy Variables
+더미 변수의 해석
 
-- The dummy variable $c_i$ takes a value of 1 for individual $i$ and 0 otherwise:
+- 더미 변수 $c_i$는 개체 $i$에 대해 1을 취하고 그렇지 않으면 0을 취한다:
 
  $$
  c_i =
  \begin{cases}
- 1 &\text{if observation is for individual } i \\
- 0 &\text{otherwise}
+ 1 &\text{관측치가 개체 } i\text{인 경우} \\
+ 0 &\text{그렇지 않은 경우}
  \end{cases}
  $$
 
-- These $N$ dummy variables absorb all individual-specific variation, ensuring that only within-individual (over-time) variation remains.
+- 이 $N$개의 더미 변수는 모든 개체별 변동을 흡수하여 개체 내(시간에 따른) 변동만 남게 한다.
 
 
-Advantages of the Dummy Variable Approach
+더미변수 접근법의 장점
 
-1. Easy to Interpret: Explicitly includes entity-specific effects, making it easier to understand how individual heterogeneity is modeled.
-2. Equivalent to the [Within (Demean) Transformation](#sec-demean-within-transformation): Mathematically, this approach produces the same coefficient estimates as the Within Transformation.
-3. Allows for Inclusion of Time Dummies: The model can easily incorporate time dummies ($d_t$) to control for period-specific shocks.
+1. 해석이 용이함: 개체별 효과를 명시적으로 포함하므로 개체 이질성이 어떻게 모형화되는지 이해하기 쉽다.
+2. [집단 내(평균 제거) 변환](#sec-demean-within-transformation)과 동치: 수학적으로 이 접근법은 집단 내 변환과 동일한 계수 추정치를 산출한다.
+3. 시간 더미 포함 가능: 기간 특유 충격을 통제하기 위해 시간 더미($d_t$)를 쉽게 포함할 수 있다.
 
 
-Limitations of the Dummy Variable Approach
+더미변수 접근법의 한계
 
-1. Computational Complexity with Large $N$
- - Adding $N$ dummy variables significantly increases the number of parameters estimated.
- - If $N$ is very large (e.g., 10, individuals), this approach can be computationally expensive.
-2. Standard Errors Are Incorrectly Estimated
- - The standard errors for $c_i$ dummy variables are often incorrectly calculated, as they absorb all within-individual variation.
- - This is why the Within Transformation (Demeaning Approach) is generally preferred.
-3. Consumes Degrees of Freedom
- - Introducing $N$ additional parameters reduces degrees of freedom, which can lead to overfitting.
+1. 큰 $N$에서의 계산 복잡성
+ - $N$개의 더미 변수를 추가하면 추정되는 모수의 수가 크게 증가한다.
+ - $N$이 매우 크면(예: 10,000개 개체) 이 접근법은 계산 비용이 매우 클 수 있다.
+2. 표준 오차가 부정확하게 추정됨
+ - $c_i$ 더미 변수의 표준 오차는 개체 내 변동을 모두 흡수하므로 종종 잘못 계산된다.
+ - 이 때문에 일반적으로 집단 내 변환(평균 제거 접근법)이 선호된다.
+3. 자유도 소모
+ - $N$개의 추가 모수를 도입하면 자유도가 감소하여 과적합으로 이어질 수 있다.
 
 
 ##### 1차 차분 접근법 
 
-An alternative way to eliminate individual-specific effects ($c_i$) is to take first differences across time, rather than subtracting the individual mean.
+개체별 효과($c_i$)를 제거하는 대안적 방법은 개체 평균을 빼는 대신 시간에 따른 1차 차분을 취하는 것이다.
 
-The FE model:
+FE 모형:
 
 $$
 y_{it} = \mathbf{x}_{it} \beta + c_i + u_{it}
 $$
 
-Since $c_i$ is constant over time, taking the first difference:
+$c_i$는 시간에 따라 일정하므로 1차 차분을 취하면:
 
 $$
 y_{it} - y_{i(t-1)} = (\mathbf{x}_{it} - \mathbf{x}_{i(t-1)}) \beta + (u_{it} - u_{i(t-1)})
 $$
 
-This transformation removes $c_i$ completely, leaving a model that can be estimated using [Pooled OLS](#sec-pooled-ols-estimator).
+이 변환은 $c_i$를 완전히 제거하여 [합동 OLS](#sec-pooled-ols-estimator)로 추정할 수 있는 모형을 남긴다.
 
 
-Advantages of the First-Difference Approach
+1차 차분 접근법의 장점
 
-1. Eliminates Individual Effects ($c_i$)
- - Since $c_i$ is time-invariant, differencing removes it from the equation.
-2. Works Well with Few Time Periods ($T$ is Small)
- - If $T$ is small, first-differencing is often preferred over the [Within Transformation](#sec-demean-within-transformation), as it does not require averaging over many periods.
-3. Less Computationally Intensive
- - Unlike the [Dummy Variable Approach](#sec-dummy-variable-approach), which requires estimating $N$ additional parameters, the First-Difference Approach reduces the dimensionality of the problem.
+1. 개체 효과($c_i$) 제거
+ - $c_i$는 시간 불변이므로 차분하면 방정식에서 제거된다.
+2. 적은 기간($T$가 작음)에서 잘 작동함
+ - $T$가 작으면 여러 기간에 걸쳐 평균을 구할 필요가 없는 1차 차분이 [집단 내 변환](#sec-demean-within-transformation)보다 선호되는 경우가 많다.
+3. 계산 부담이 적음
+ - $N$개의 추가 모수를 추정해야 하는 [더미변수 접근법](#sec-dummy-variable-approach)과 달리 1차 차분 접근법은 문제의 차원을 줄인다.
 
 
-Limitations of the First-Difference Approach
+1차 차분 접근법의 한계
 
-1. Cannot Handle Missing Observations Well
- - If data is missing in period $t-1$ for an individual, then the corresponding first-difference observation is lost.
- - This can significantly reduce sample size in unbalanced panels.
-2. Reduces Number of Observations by One
- - Since first differences require $y_{i(t-1)}$ to exist, the model loses one time period ($T-1$ observations per individual instead of $T$).
-3. Can Introduce Serial Correlation
- - Since we are differencing $u_{it} - u_{i(t-1)}$, the error term now exhibits autocorrelation.
- - This means standard OLS assumptions (independent errors) no longer hold, requiring the use of robust standard errors.
+1. 결측 관측치를 잘 처리하지 못함
+ - 개체에 대해 기간 $t-1$의 데이터가 결측되면 해당 1차 차분 관측치는 손실된다.
+ - 이는 불균형 패널에서 표본 크기를 크게 줄일 수 있다.
+2. 관측치 수를 1만큼 감소시킴
+ - 1차 차분은 $y_{i(t-1)}$의 존재를 요구하므로 모형은 한 기간을 잃는다(개체당 $T$개 대신 $T-1$개 관측치).
+3. 계열 상관을 유발할 수 있음
+ - $u_{it} - u_{i(t-1)}$을 차분하므로 이제 오차항은 자기상관을 나타낸다.
+ - 이는 표준 OLS 가정(독립 오차)이 더 이상 성립하지 않음을 의미하며 강건 표준 오차의 사용을 요구한다.
 
 
 ##### FE 접근법 비교
 
-| Approach | How it Works | Pros | Cons |
+| 접근법 | 작동 방식 | 장점 | 단점 |
 |------------------|------------------|------------------|-------------------|
-| [Dummy Variable](#sec-dummy-variable-approach) | Includes individual dummies ($c_i$) in regression | Intuitive, easy to interpret | Computationally expensive for large $N$, standard errors may be incorrect |
-| [Within Transformation (Demeaning)](#sec-demean-within-transformation) | Subtracts individual mean from each variable | Computationally efficient, correct standard errors | Cannot estimate time-invariant variables |
-| [First-Difference Approach](#sec-first-difference-approach) | Takes time differences to remove $c_i$ | Simple, works well for small $T$ | Reduces sample size, introduces autocorrelation |
+| [더미변수](#sec-dummy-variable-approach) | 회귀에 개체 더미($c_i$) 포함 | 직관적이고 해석하기 쉬움 | 큰 $N$에서 계산 비용이 크고 표준 오차가 부정확할 수 있음 |
+| [집단 내 변환(평균 제거)](#sec-demean-within-transformation) | 각 변수에서 개체 평균 차감 | 계산 효율적이고 올바른 표준 오차 산출 | 시간 불변 변수를 추정할 수 없음 |
+| [1차 차분 접근법](#sec-first-difference-approach) | $c_i$를 제거하기 위해 시간 차분 수행 | 간단하고 작은 $T$에서 잘 작동함 | 표본 크기 감소, 자기상관 유발 |
 
-: Comparison of FE Approaches
+: FE 접근법 비교
 
 
-Key Insights
+핵심 통찰
 
-1. The Dummy Variable Approach explicitly models $c_i$ but is computationally expensive for large $N$.
-2. The Within (Demean) Transformation is the most commonly used FE method because it is computationally efficient and produces correct standard errors.
-3. The First-Difference Approach is useful when $T$ is small, but it reduces sample size and introduces autocorrelation.
-4. If data has many missing values, First-Difference is not recommended due to its sensitivity to gaps in observations.
-5. Time dummies ($d_t$) can be included in any FE model to control for time shocks that affect all individuals.
-6. FE only exploits within variation, meaning only status changes contribute to $\beta$ estimates.
-7. With limited status changes, standard errors explode (small number of switchers leads to high variance).
-8. Treatment effect is non-directional but can be parameterized.
-9. Switchers vs. Non-Switchers:
- - If switchers differ fundamentally, the FE estimator may still be biased.
- - Descriptive statistics on switchers/non-switchers help verify robustness.
+1. 더미변수 접근법은 $c_i$를 명시적으로 모형화하지만 큰 $N$에서는 계산 비용이 많이 든다.
+2. 집단 내(평균 제거) 변환은 계산 효율적이고 올바른 표준 오차를 산출하므로 가장 널리 사용되는 FE 방법이다.
+3. 1차 차분 접근법은 $T$가 작을 때 유용하지만 표본 크기를 줄이고 자기상관을 유발한다.
+4. 데이터에 결측값이 많으면 1차 차분은 관측치의 공백에 민감하므로 권장되지 않는다.
+5. 모든 개체에 영향을 미치는 시간 충격을 통제하기 위해 어떤 FE 모형에도 시간 더미($d_t$)를 포함할 수 있다.
+6. FE는 개체 내 변동만 활용하므로 상태 변화만이 $\beta$ 추정치에 기여한다.
+7. 상태 변화가 제한적이면 표준 오차가 폭발한다(전환자 수가 적으면 분산이 커진다).
+8. 처치 효과는 비방향적이지만 모수화할 수 있다.
+9. 전환자 vs. 비전환자:
+ - 전환자가 근본적으로 다르다면 FE 추정량은 여전히 편향될 수 있다.
+ - 전환자/비전환자에 대한 기술통계는 강건성을 확인하는 데 도움이 된다.
 
 
 ##### FE에서 오차의 분산
 
-FE reduces variation by removing $c_i$, which affects error variance:
+FE는 $c_i$를 제거하여 변동을 줄이며, 이는 오차 분산에 영향을 미친다:
 
 $$ \hat{\sigma}^2_{\epsilon} = \frac{SSR_{OLS}}{NT - K} $$
 
 $$ \hat{\sigma}^2_u = \frac{SSR_{FE}}{NT - (N+K)} = \frac{SSR_{FE}}{N(T-1)-K} $$
 
-Implication:
+함의:
 
-- The variance of the error may increase or decrease because:
+- 다음 이유로 오차의 분산이 증가하거나 감소할 수 있다:
 
- - $SSR$ can increase (since FE eliminates between variation).
+ - $SSR$이 증가할 수 있다(FE가 개체 간 변동을 제거하기 때문).
 
- - Degrees of freedom decrease (as more parameters are estimated).
+ - 자유도가 감소한다(더 많은 모수를 추정하기 때문).
 
 ##### 고정효과 예시
 
 ###### 세대 간 이동성 (blau1999)
 
-Research Questions
+연구 질문
 
-- Does transferring resources to low-income families improve upward mobility for children?
-- What are the mechanisms of intergenerational mobility?
+- 저소득 가정에 자원을 이전하는 것이 자녀의 상향 이동성을 개선하는가?
+- 세대 간 이동성의 메커니즘은 무엇인가?
 
-Mechanisms for Intergenerational Mobility
+세대 간 이동성의 메커니즘
 
-There are multiple pathways through which parental income influences child outcomes:
+부모 소득이 자녀 결과에 영향을 미치는 경로는 여러 가지가 있다:
 
-1. Genetics (Ability Endowment)
- - If mobility is purely genetic, policy cannot affect outcomes.
-2. Environmental Indirect Effects
- - Family background, peer influences, school quality.
-3. Environmental Direct Effects
- - Parental investments in education, health, social capital.
-4. Financial Transfers
- - Direct monetary support, inheritance, wealth accumulation.
+1. 유전(능력 부존)
+ - 이동성이 순전히 유전적이라면 정책은 결과에 영향을 미칠 수 없다.
+2. 환경적 간접 효과
+ - 가정 배경, 또래 영향, 학교의 질.
+3. 환경적 직접 효과
+ - 교육, 건강, 사회적 자본에 대한 부모의 투자.
+4. 재정적 이전
+ - 직접적인 금전적 지원, 상속, 부의 축적.
 
-One way to measure the impact of income on human capital accumulation is:
+소득이 인적자본 축적에 미치는 영향을 측정하는 한 가지 방법은 다음과 같다:
 
 $$
-\frac{\% \Delta \text{Human Capital}}{\% \Delta \text{Parental Income}}
+\frac{\% \Delta \text{인적자본}}{\% \Delta \text{부모 소득}}
 $$
 
-where human capital includes education, skills, and job market outcomes.
+여기서 인적자본에는 교육, 기술, 노동시장 성과가 포함된다.
 
-Income is measured in different ways to capture its long-term effects:
+소득은 장기적 효과를 포착하기 위해 다양한 방식으로 측정된다:
 
-1. Total household income
-2. Wage income
-3. Non-wage income
-4. Annual vs. Permanent Income (important distinction for long-term analysis)
+1. 총 가구 소득
+2. 임금 소득
+3. 비임금 소득
+4. 연간 소득 vs. 항상 소득(장기 분석에 중요한 구분)
 
-Key control variables must be exogenous to avoid bias. [Bad Controls] are those that are jointly determined with the dependent variable (e.g., mother's labor force participation).
+핵심 통제 변수는 편향을 피하기 위해 외생적이어야 한다. [나쁜 통제 변수]는 종속 변수와 공동으로 결정되는 변수다(예: 어머니의 노동시장 참여).
 
-Exogenous controls:
+외생적 통제 변수:
 
-- Mother's race
+- 어머니의 인종
 
-- Birth location
+- 출생지
 
-- Parental education
+- 부모의 교육 수준
 
-- Household structure at age 14
+- 14세 시점의 가구 구조
 
-The estimated model is:
+추정 모형은 다음과 같다:
 
 $$
 Y_{ijt} = X_{jt} \beta_i + I_{jt} \alpha_i + \epsilon_{ijt}
 $$
 
-where:
+여기서:
 
-- $i$ = test (e.g., academic test score).
+- $i$ = 검정(예: 학업 성취도 점수).
 
-- $j$ = individual (child).
+- $j$ = 개체(자녀).
 
-- $t$ = time.
+- $t$ = 시간.
 
-- $X_{jt}$ = observable child characteristics.
+- $X_{jt}$ = 관측 가능한 자녀 특성.
 
-- $I_{jt}$ = parental income.
+- $I_{jt}$ = 부모 소득.
 
-- $\epsilon_{ijt}$ = error term.
+- $\epsilon_{ijt}$ = 오차항.
 
 
-Grandmother's Fixed-Effects Model
+할머니 고정효과 모형
 
-Since a child ($j$) is nested within a mother ($m$), and a mother is nested within a grandmother ($g$), we estimate:
+자녀($j$)는 어머니($m$) 안에 내포되고, 어머니는 할머니($g$) 안에 내포되므로 다음을 추정한다:
 
 $$
 Y_{ijgmt} = X_{it} \beta_{i} + I_{jt} \alpha_i + \gamma_g + u_{ijgmt}
 $$
 
-where:
+여기서:
 
-- $g$ = Grandmother, $m$ = Mother, $j$ = Child, $t$ = Time.
+- $g$ = 할머니, $m$ = 어머니, $j$ = 자녀, $t$ = 시간.
 
-- $\gamma_g$ captures both grandmother and mother fixed effects.
+- $\gamma_g$는 할머니와 어머니의 고정효과를 모두 포착한다.
 
-- The nested structure controls for genetic and fixed family environment effects.
+- 내포된 구조는 유전적 요인과 고정된 가족 환경 효과를 통제한다.
 
-- Cluster standard errors at the family level to account for correlation in errors across generations.
+- 세대 간 오차의 상관을 고려하기 위해 가족 수준에서 표준 오차를 군집화한다.
 
-Pros of Grandmother FE Model
+할머니 FE 모형의 장점
 
-- Controls for genetics + fixed family background
+- 유전 + 고정된 가족 배경을 통제함
 
-- Allows estimation of income effects independent of family background
+- 가족 배경과 독립적인 소득 효과 추정을 가능하게 함
 
-Cons
+단점
 
-- Might not fully control for unobserved heterogeneity
+- 관측되지 않은 이질성을 완전히 통제하지 못할 수 있음
 
-- Measurement errors in income can exaggerate attenuation bias
+- 소득의 측정 오차가 감쇠 편향을 과장할 수 있음
 
 
 ###### 교사 질 연구의 고정효과 (babcock2010)
 
-The study investigates:
+이 연구는 다음을 조사한다:
 
-- How teacher quality influences student performance.
+- 교사의 질이 학생 성취도에 미치는 영향.
 
-- Whether students adjust course selection behavior based on past grading experiences.
+- 학생이 과거 성적 평가 경험에 따라 수강 신청 행동을 조정하는지 여부.
 
-- How to properly estimate teacher fixed effects while addressing selection bias and measurement error.
+- 선택 편향과 측정 오차를 해결하면서 교사 고정효과를 적절히 추정하는 방법.
 
 
-The initial model estimates student performance ($T_{ijct}$) based on class expectations and student characteristics:
+초기 모형은 수업 기대치와 학생 특성을 바탕으로 학생 성취도($T_{ijct}$)를 추정한다:
 
 $$
 T_{ijct} = \alpha_0 + S_{jct} \alpha_1 + X_{ijct} \alpha_2 + u_{ijct}
 $$
 
-where:
+여기서:
 
-- $T_{ijct}$ = Student test score.
+- $T_{ijct}$ = 학생 시험 점수.
 
-- $S_{jct}$ = Class-level grading expectation (e.g., expected GPA in the course).
+- $S_{jct}$ = 수업 수준의 성적 기대치(예: 해당 과목의 예상 평점).
 
-- $X_{ijct}$ = Individual student characteristics.
+- $X_{ijct}$ = 개별 학생 특성.
 
-- $i$ = Student, $j$ = Instructor, $c$ = Course, $t$ = Time.
+- $i$ = 학생, $j$ = 강사, $c$ = 과목, $t$ = 시간.
 
-- $u_{ijct}$ = Idiosyncratic error term.
+- $u_{ijct}$ = 특이 오차항.
 
-A key issue in this model is that grading expectations may not be randomly assigned. If students select into courses based on grading expectations, simultaneity bias can arise.
+이 모형의 핵심 문제는 성적 기대치가 무작위로 배정되지 않을 수 있다는 점이다. 학생이 성적 기대치에 따라 과목을 선택하면 동시성 편향이 발생할 수 있다.
 
 
-To control for instructor and course heterogeneity, the model introduces teacher-course fixed effects ($\mu_{jc}$):
+강사와 과목의 이질성을 통제하기 위해 모형은 교사-과목 고정효과($\mu_{jc}$)를 도입한다:
 
 $$
 T_{ijct} = \beta_0+ S_{jct} \beta_1+ X_{ijct} \beta_2 +\mu_{jc} + \epsilon_{ijct}
 $$
 
-where:
+여기서:
 
-- $\mu_{jc}$ is a unique fixed effect for each instructor-course combination.
+- $\mu_{jc}$는 각 강사-과목 조합에 대한 고유 고정효과다.
 
-- This controls for instructor-specific grading policies and course difficulty.
+- 이는 강사별 채점 정책과 과목 난이도를 통제한다.
 
-- It differs from a simple instructor effect ($\theta_j$) and course effect ($\delta_c$) because it captures interaction effects.
+- 상호작용 효과를 포착하므로 단순한 강사 효과($\theta_j$) 및 과목 효과($\delta_c$)와 다르다.
 
-Implications of Instructor-Course Fixed Effects
+강사-과목 고정효과의 함의
 
-1. Reduces Bias from Course Shopping
- - Students may select courses based on grading expectations.
- - Including $\mu_{jc}$ controls for the fact that some instructors systematically assign easier grades.
-2. Shifts in Student Expectations
- - Even if course content remains constant, students adjust their expectations based on past grading experiences.
- - This influences their future course selection behavior.
+1. 과목 쇼핑(Course Shopping)에 의한 편향 감소
+ - 학생들은 성적 기대치에 따라 과목을 선택할 수 있다.
+ - $\mu_{jc}$를 포함하면 일부 강사가 체계적으로 쉬운 성적을 부여한다는 사실을 통제할 수 있다.
+2. 학생 기대치의 변화
+ - 과목 내용이 일정하더라도 학생들은 과거 성적 경험에 따라 기대치를 조정한다.
+ - 이는 향후 수강 선택 행동에 영향을 미친다.
 
 
-Identification Strategy
+식별 전략
 
-A key challenge in estimating teacher effects is endogeneity from:
+교사 효과 추정의 핵심 과제는 다음에서 비롯되는 내생성이다:
 
-1. Simultaneity Bias
- 1. Grading expectations ($S_{jct}$) and student performance may be jointly determined.
- 2. If grading expectations are based on past student performance, OLS will be biased.
+1. 동시성 편향
+ 1. 성적 기대치($S_{jct}$)와 학생 성취도가 공동으로 결정될 수 있다.
+ 2. 성적 기대치가 과거 학생 성취도에 기반한다면 OLS는 편향된다.
 
 <!-- -->
 
-2. Unobserved Teacher Characteristics
- - Some teachers may have innate ability to motivate students, leading to higher student performance independent of observable teacher traits.
+2. 관측되지 않은 교사 특성
+ - 일부 교사는 관측 가능한 교사 특성과 무관하게 학생을 동기부여하는 타고난 능력을 갖추어 더 높은 학생 성취도로 이어질 수 있다.
 
-To address these concerns, the model first controls for observable teacher characteristics:
+이러한 우려를 해결하기 위해 모형은 먼저 관측 가능한 교사 특성을 통제한다:
 
 $$
 \begin{aligned}
-Y_{ijt} &= X_{it} \beta_1 + \text{Teacher Experience}_{jt} \beta_2 + \text{Teacher Education}_{jt} \beta_3 \\
-&+ \text{Teacher Score}_{it}\beta_4 + \dots + \epsilon_{ijt}
+Y_{ijt} &= X_{it} \beta_1 + \text{교사 경력}_{jt} \beta_2 + \text{교사 학력}_{jt} \beta_3 \\
+&+ \text{교사 점수}_{it}\beta_4 + \dots + \epsilon_{ijt}
 \end{aligned}
 $$
 
-However, if teacher characteristics are correlated with unobserved ability, we replace them with teacher fixed effects:
+그러나 교사 특성이 관측되지 않은 능력과 상관된다면 이를 교사 고정효과로 대체한다:
 
 $$
 Y_{ijt} = X_{it} \alpha + \Gamma_{it} \theta_j + u_{ijt}
 $$
 
-where:
+여기서:
 
-- $\theta_j$ = Teacher Fixed Effect, capturing all time-invariant teacher characteristics.
+- $\theta_j$ = 모든 시간 불변 교사 특성을 포착하는 교사 고정효과.
 
-- $\Gamma_{it}$ represents within-teacher variation.
+- $\Gamma_{it}$는 교사 내 변동을 나타낸다.
 
 
-To further analyze teacher impact, we express student test scores as:
+교사 영향을 추가로 분석하기 위해 학생 시험 점수를 다음과 같이 표현한다:
 
 $$
 Y_{ijt} = X_{it} \gamma + \epsilon_{ijt}
 $$
 
-where:
+여기서:
 
-- $\gamma$ represents the between and within variation.
+- $\gamma$는 개체 간 변동과 개체 내 변동을 나타낸다.
 
-- $e_{ijt}$ is the prediction error.
+- $e_{ijt}$는 예측 오차다.
 
-Decomposing the error term:
+오차항을 분해하면:
 
 $$
 e_{ijt} = T_{it} \delta_j + \tilde{e}_{ijt}
 $$
 
-where:
+여기서:
 
-- $\delta_j$ = Group-level teacher effect.
+- $\delta_j$ = 집단 수준의 교사 효과.
 
-- $\tilde{e}_{ijt}$ = Residual error.
+- $\tilde{e}_{ijt}$ = 잔차 오차.
 
 
-To control for prior student performance, we introduce lagged test scores:
+이전 학생 성취도를 통제하기 위해 시차 시험 점수를 도입한다:
 
 $$
 Y_{ijkt} = Y_{ijkt-1} + X_{it} \beta + T_{it} \tau_j + (W_i + P_k + \epsilon_{ijkt})
 $$
 
-where:
+여기서:
 
-- $Y_{ijkt-1}$ = Lagged student test score.
+- $Y_{ijkt-1}$ = 시차 학생 시험 점수.
 
-- $\tau_j$ = Teacher Fixed Effect.
+- $\tau_j$ = 교사 고정효과.
 
-- $W_i$ = Student Fixed Effect.
+- $W_i$ = 학생 고정효과.
 
-- $P_k$ = School Fixed Effect.
+- $P_k$ = 학교 고정효과.
 
 - $u_{ijkt} = W_i + P_k + \epsilon_{ijkt}$.
 
-A major issue is selection bias:
+주요 문제는 선택 편향이다:
 
-- If students sort into better teachers, the teacher effect ($\tau$) may be overestimated.
+- 학생이 더 나은 교사에게 몰리면 교사 효과($\tau$)가 과대추정될 수 있다.
 
-- Bias in $\tau$ for teacher $j$ is:
+- 교사 $j$에 대한 $\tau$의 편향은 다음과 같다:
 
 $$
 \frac{1}{N_j} \sum_{i = 1}^{N_j} (W_i + P_k + \epsilon_{ijkt})
 $$
 
-- where $N_j$ is the number of students in class with teacher $j$.
-- Smaller class sizes → Higher bias in teacher effect estimates because $\frac{1}{N_j} \sum_{i = 1}^{N_j} \epsilon_{ijkt} \neq 0$ will inflate the teacher fixed effect. If we use the random teacher effects instead, $\tau$ will still contain bias and we do not know the direction of the bias.
+- 여기서 $N_j$는 교사 $j$의 학급 학생 수다.
+- 학급 규모가 작을수록 $\frac{1}{N_j} \sum_{i = 1}^{N_j} \epsilon_{ijkt} \neq 0$이 교사 고정효과를 부풀리므로 교사 효과 추정치의 편향이 커진다. 대신 확률 교사 효과를 사용하더라도 $\tau$는 여전히 편향을 포함하며 편향의 방향을 알 수 없다.
 
 
-If teachers switch schools, we can separately estimate:
+교사가 학교를 옮긴다면 다음을 분리하여 추정할 수 있다:
 
-- Teacher Fixed Effects ($\tau_j$)
+- 교사 고정효과($\tau_j$)
 
-- School Fixed Effects ($P_k$)
+- 학교 고정효과($P_k$)
 
-The mobility web refers to the network of teacher transitions across schools, which helps in identifying both teacher and school fixed effects.
+이동성 망(mobility web)은 학교 간 교사 이동 네트워크를 의미하며 교사 고정효과와 학교 고정효과를 모두 식별하는 데 도움이 된다.
 
-- Thin mobility web: Few teachers switch schools, making it harder to separate teacher effects from school effects.
+- 얇은 이동성 망: 학교를 옮기는 교사가 적어 교사 효과와 학교 효과를 분리하기 어렵다.
 
-- Thick mobility web: Many teachers switch schools, improving identification of teacher quality independent of school characteristics.
+- 두꺼운 이동성 망: 많은 교사가 학교를 옮겨 학교 특성과 독립적인 교사 질의 식별이 향상된다.
 
-The panel data model capturing student performance over time is:
+시간에 따른 학생 성취도를 포착하는 패널 데이터 모형은 다음과 같다:
 
 $$
 Y_{ijkt} = Y_{ijk(t-1)} \alpha + X_{it} \beta + T_{it} \tau + P_k + \epsilon_{ijkt}
 $$
 
-where:
+여기서:
 
-- $Y_{ijkt}$ = Student performance at time $t$.
+- $Y_{ijkt}$ = 시점 $t$에서의 학생 성취도.
 
-- $Y_{ijk(t-1)}$ = Lagged student test score.
+- $Y_{ijk(t-1)}$ = 시차 학생 시험 점수.
 
-- $X_{it}$ = Student characteristics.
+- $X_{it}$ = 학생 특성.
 
-- $T_{it}$ = Teacher effect ($\tau$).
+- $T_{it}$ = 교사 효과($\tau$).
 
-- $P_k$ = School fixed effect.
+- $P_k$ = 학교 고정효과.
 
-- $\epsilon_{ijkt}$ = Idiosyncratic error term.
+- $\epsilon_{ijkt}$ = 특이 오차항.
 
-If we apply fixed effects ([demeaning transformation](#sec-demean-within-transformation)):
+고정효과([평균 제거 변환](#sec-demean-within-transformation))를 적용하면:
 
 $$
 Y_{ijkt} - \bar{Y}_{ijk} = (X_{it} - \bar{X}_i) \beta + (T_{it} - \bar{T}_i) \tau + (P_k - \bar{P}) + (\epsilon_{ijkt} - \bar{\epsilon}_{ijk})
 $$
 
-- This transformation removes teacher fixed effects ($\tau$).
-- If we want to explicitly estimate $\tau$, we must include teacher fixed effects before demeaning.
+- 이 변환은 교사 고정효과($\tau$)를 제거한다.
+- $\tau$를 명시적으로 추정하려면 평균 제거 전에 교사 고정효과를 포함해야 한다.
 
-The paper argues that controlling for school fixed effects ($P_k$) ensures no selection bias, meaning students are randomly assigned within schools.
+이 논문은 학교 고정효과($P_k$)를 통제하면 선택 편향이 없어지며, 즉 학생이 학교 내에서 무작위로 배정된다고 주장한다.
 
 
-A key claim in the paper is that teacher quality ($\tau$) does not depend on the number of students per teacher ($N_j$).
+이 논문의 핵심 주장은 교사의 질($\tau$)이 교사당 학생 수($N_j$)에 의존하지 않는다는 것이다.
 
-To test this, we examine the variance of estimated teacher effects:
+이를 검정하기 위해 추정된 교사 효과의 분산을 조사한다:
 
 $$
 var(\tau)
 $$
 
-If:
+만약:
 
 $$
 var(\tau) = 0
 $$
 
-this implies teacher quality does not impact student performance.
+이면 교사의 질이 학생 성취도에 영향을 미치지 않음을 의미한다.
 
-To empirically test this, the study analyzes:
+이를 실증적으로 검정하기 위해 연구는 다음을 분석한다:
 
 $$
 \frac{1}{N_j} \sum_{i = 1}^{N_j} \epsilon_{ijkt}
 $$
 
-which represents teacher-level average residuals.
+이는 교사 수준의 평균 잔차를 나타낸다.
 
-Key Finding:
+핵심 발견:
 
-- The variance of teacher effects remains stable across different class sizes ($N_j$).
+- 교사 효과의 분산은 서로 다른 학급 규모($N_j$)에 걸쳐 안정적으로 유지된다.
 
-- This suggests that random assignment of students across teachers is not biasing $\tau$.
+- 이는 교사 간 학생의 무작위 배정이 $\tau$를 편향시키지 않음을 시사한다.
 
 
-Since teacher effects ($\tau_j$) are estimated with error (Spin-off of [Measurement Error]), we decompose them as:
+교사 효과($\tau_j$)는 오차와 함께 추정되므로([측정 오차]의 파생), 다음과 같이 분해한다:
 
 $$
 \hat{\tau}_j = \tau_j + \lambda_j
 $$
 
-where:
+여기서:
 
-- $\tau_j$ = True teacher effect.
+- $\tau_j$ = 참 교사 효과.
 
-- $\lambda_j$ = Measurement error (e.g., sampling error, estimation noise).
+- $\lambda_j$ = 측정 오차(예: 표집 오차, 추정 잡음).
 
-Assuming $\tau_j$ and $\lambda_j$ are uncorrelated:
+$\tau_j$와 $\lambda_j$가 비상관이라고 가정하면:
 
 $$
 cov(\tau_j, \lambda_j) = 0
 $$
 
-this means that the randomness in student assignments does not systematically bias teacher quality estimates.
+이는 학생 배정의 무작위성이 교사 질 추정치를 체계적으로 편향시키지 않음을 의미한다.
 
-The total observed variance in estimated teacher effects is:
+추정된 교사 효과의 총 관측 분산은 다음과 같다:
 
 $$
 var(\hat{\tau}) = var(\tau) + var(\lambda)
 $$
 
-Rearranging:
+재배열하면:
 
 $$
 var(\tau) = var(\hat{\tau}) - var(\lambda)
 $$
 
-Since we observe $var(\hat{\tau})$, we need to estimate $var(\lambda)$.
+$var(\hat{\tau})$는 관측하므로 $var(\lambda)$를 추정해야 한다.
 
-Measurement error variance ($var(\lambda)$) can be approximated using the average squared standard error of teacher effects:
+측정 오차 분산($var(\lambda)$)은 교사 효과의 평균 제곱 표준 오차를 사용하여 근사할 수 있다:
 
 $$
 var(\lambda) = \frac{1}{J} \sum_{j=1}^J \hat{\sigma}^2_j
 $$
 
-where $\hat{\sigma}^2_j$ is the squared standard error of teacher $j$ (which depends on sample size $N_j$).
+여기서 $\hat{\sigma}^2_j$는 교사 $j$의 제곱 표준 오차다(표본 크기 $N_j$에 의존함).
 
 
-The signal-to-noise ratio (or reliability) of teacher effect estimates is:
-
-$$
-\frac{var(\tau)}{var(\hat{\tau})} = \text{Reliability}
-$$
-
-where:
-
-- Higher reliability indicates that most of the variation comes from true teacher effects ($\tau$) rather than noise.
-
-- Lower reliability suggests that a large portion of variation is due to measurement error.
-
-The proportion of error variance in estimated teacher effects is:
+교사 효과 추정치의 신호 대 잡음비(또는 신뢰도)는 다음과 같다:
 
 $$
-1 - \frac{var(\tau)}{var(\hat{\tau})} = \text{Noise}
+\frac{var(\tau)}{var(\hat{\tau})} = \text{신뢰도}
 $$
 
-Even if true teacher quality depends on class size ($N_j$), our method for estimating $\lambda$ remains unaffected.
+여기서:
+
+- 높은 신뢰도는 대부분의 변동이 잡음이 아니라 참 교사 효과($\tau$)에서 비롯됨을 나타낸다.
+
+- 낮은 신뢰도는 변동의 큰 부분이 측정 오차 때문임을 시사한다.
+
+추정된 교사 효과에서 오차 분산의 비율은 다음과 같다:
+
+$$
+1 - \frac{var(\tau)}{var(\hat{\tau})} = \text{잡음}
+$$
+
+참 교사 질이 학급 규모($N_j$)에 의존하더라도 $\lambda$를 추정하는 방법은 영향을 받지 않는다.
 
 
-To check whether teacher effects are biased by sampling error, we regress estimated teacher effects ($\hat{\tau}_j$) on teacher characteristics ($X_j$):
+교사 효과가 표집 오차에 의해 편향되는지 확인하기 위해 추정된 교사 효과($\hat{\tau}_j$)를 교사 특성($X_j$)에 회귀한다:
 
 $$
 \hat{\tau}_j = \beta_0 + X_j \beta_1 + \epsilon_j
 $$
 
-If teacher characteristics do not predict sampling error, then:
+교사 특성이 표집 오차를 예측하지 못한다면:
 
 $$
 R^2 \approx 0
 $$
 
-This would confirm that teacher characteristics are uncorrelated with measurement error, validating the identification strategy.
+이는 교사 특성이 측정 오차와 상관되지 않음을 확인하여 식별 전략을 검증해 준다.
 
 
-#### Bridging Fixed and Random Effects: Mundlak's Device and the Hausman Test 
+#### 고정효과와 확률효과의 연결: 먼들락 장치와 하우스만 검정 
 
-The [pooled OLS](#sec-pooled-ols-estimator), [random effects](#sec-random-effects-estimator), and [fixed effects](#sec-fixed-effects-estimator) estimators developed above can all be written as generalized least squares applied to the same underlying model. What truly separates them is not the arithmetic of demeaning or quasi-demeaning but a modeling decision about the unit-specific effect $c_i$. Historically, the fixed effects estimator entered economics with mundlak1961empirical, while the random effects estimator was introduced by balestra1966pooling in their study of the demand for natural gas. For decades the applied question was simply which of the two to adopt.
+위에서 전개한 [합동 OLS](#sec-pooled-ols-estimator), [확률효과](#sec-random-effects-estimator), [고정효과](#sec-fixed-effects-estimator) 추정량은 모두 동일한 기저 모형에 일반화 최소제곱법을 적용한 형태로 쓸 수 있다. 이들을 진정으로 가르는 것은 평균 제거 또는 준평균 제거의 산술이 아니라 개체별 효과 $c_i$에 대한 모형화 결정이다. 역사적으로 고정효과 추정량은 mundlak1961empirical과 함께 경제학에 도입되었고, 확률효과 추정량은 balestra1966pooling의 천연가스 수요 연구에서 도입되었다. 수십 년 동안 응용 연구의 질문은 단순히 둘 중 어느 것을 채택할 것인가였다.
 
-##### Fixed or Random: A Modeling Choice, Not a Computational One
+##### 고정인가 확률인가: 계산이 아닌 모형화의 선택
 
-The distinction turns on how we regard $c_i$. In the fixed effects view, $c_i$ is an unknown parameter attached to each unit, a fixed quantity we either estimate directly through individual dummies or sweep away through the within transformation. In the random effects view, $c_i$ is a random draw from a population distribution, an unobserved component of the error that we model rather than estimate unit by unit.
+이 구분은 $c_i$를 어떻게 바라보느냐에 달려 있다. 고정효과 관점에서 $c_i$는 각 단위에 부여된 미지의 모수로, 개체 더미를 통해 직접 추정하거나 집단 내 변환을 통해 제거하는 고정된 양이다. 확률효과 관점에서 $c_i$는 모집단 분포에서 추출된 무작위 표본으로, 단위별로 추정하는 것이 아니라 모형화하는 오차의 관측되지 않은 성분이다.
 
-This difference matters because of one assumption. Random effects requires that $c_i$ be uncorrelated with the regressors, $E(\mathbf{x}_{it}' c_i) = 0$. When that holds, random effects uses both within-individual and between-individual variation and is therefore more efficient. Fixed effects makes no such requirement. By differencing out $c_i$, it stays consistent even when the unit effect is correlated with the covariates, at the cost of discarding between-individual variation and any time-invariant regressor. The estimators are thus not competing computational recipes but two ends of a single specification, distinguished by what we are willing to assume about the correlation between $c_i$ and $\mathbf{x}_{it}$.
+이 차이는 단 하나의 가정 때문에 중요하다. 확률효과는 $c_i$가 설명 변수와 비상관($E(\mathbf{x}_{it}' c_i) = 0$)이어야 한다. 이 가정이 성립할 때 확률효과는 개체 내 변동과 개체 간 변동을 모두 사용하므로 더 효율적이다. 고정효과는 그러한 요구가 없다. $c_i$를 차분해 없앰으로써 개체 효과가 공변량과 상관될 때도 일치성을 유지하지만, 그 대가로 개체 간 변동과 모든 시간 불변 설명 변수를 버린다. 따라서 두 추정량은 경쟁하는 계산 절차라기보다 $c_i$와 $\mathbf{x}_{it}$의 상관에 대해 무엇을 가정할 것인가로 구분되는 단일 모형 설정의 양 끝단이다.
 
-##### Mundlak's Device
+##### 먼들락 장치
 
-mundlak1978pooling dissolved the dichotomy by making that correlation an object of estimation rather than an untestable assumption. Rather than assuming $c_i$ is orthogonal to the regressors, he modeled the unit effect as a linear projection on the within-unit means of the covariates:
+mundlak1978pooling은 그 상관을 검정 불가능한 가정이 아니라 추정의 대상으로 만듦으로써 이 이분법을 해소했다. 그는 $c_i$가 설명 변수와 직교한다고 가정하는 대신, 개체 효과를 공변량의 개체 내 평균에 대한 선형 사영으로 모형화했다:
 
 $$
 c_i = \bar{\mathbf{x}}_i' \gamma + \nu_i
 $$
 
-where $\bar{\mathbf{x}}_i = \frac{1}{T} \sum_{t} \mathbf{x}_{it}$ collects the time averages for unit $i$ and $\nu_i$ is orthogonal to those means by construction. Substituting this into the individual-effects model gives the Mundlak regression:
+여기서 $\bar{\mathbf{x}}_i = \frac{1}{T} \sum_{t} \mathbf{x}_{it}$는 개체 $i$의 시간 평균을 모은 것이고, $\nu_i$는 구성상 이러한 평균과 직교한다. 이를 개체 효과 모형에 대입하면 먼들락 회귀식이 된다:
 
 $$
 y_{it} = \alpha + \mathbf{x}_{it}' \beta + \bar{\mathbf{x}}_i' \gamma + \nu_i + u_{it}
 $$
 
-which is estimated by random effects with the group means $\bar{\mathbf{x}}_i$ added as regressors. The augmented specification has two instructive limiting cases.
+이는 집단 평균 $\bar{\mathbf{x}}_i$를 설명 변수로 추가한 확률효과 모형으로 추정한다. 이 확장된 모형에는 두 가지 시사적인 극한 경우가 있다.
 
-- If $\gamma = 0$, the unit effect is uncorrelated with the regressors and we recover the standard random effects model.
-- If $\gamma \neq 0$, the group means absorb exactly the part of $c_i$ that is correlated with $\mathbf{x}_{it}$, and the coefficient $\beta$ on the time-varying regressors equals the fixed effects (within) estimate.
+- $\gamma = 0$이면 개체 효과는 설명 변수와 비상관이며 표준 확률효과 모형을 회복한다.
+- $\gamma \neq 0$이면 집단 평균은 $c_i$ 중 $\mathbf{x}_{it}$와 상관된 부분을 정확히 흡수하고, 시간 가변 설명 변수의 계수 $\beta$는 고정효과(집단 내) 추정치와 같아진다.
 
-The second case is the key result. Random effects augmented with the group means reproduces the fixed effects estimator, so the two are endpoints of one specification rather than rival procedures. The coefficient $\gamma$ on the group means measures the discrepancy between the within and between sources of variation, which is precisely the quantity that a correlation between $c_i$ and the regressors would induce.
+두 번째 경우가 핵심 결과다. 집단 평균을 추가한 확률효과는 고정효과 추정량을 재현하므로, 둘은 경쟁하는 절차가 아니라 하나의 모형 설정의 양 끝단이다. 집단 평균의 계수 $\gamma$는 개체 내 변동과 개체 간 변동 사이의 괴리를 측정하며, 이는 바로 $c_i$와 설명 변수 간의 상관이 유발하는 양이다.
 
-##### The Hausman Test
+##### 하우스만 검정
 
-hausman1978specification turned Mundlak's insight into a formal specification test by comparing the two estimators directly. Under the null that random effects is consistent and efficient (that is, $c_i$ is uncorrelated with the regressors), the random effects and fixed effects estimates of $\beta$ should differ only by sampling noise. Under the alternative, random effects is inconsistent while fixed effects remains consistent, so the two diverge systematically. The test statistic is
+hausman1978specification은 두 추정량을 직접 비교함으로써 먼들락의 통찰을 공식적인 모형 설정 검정으로 전환했다. 확률효과가 일치적이고 효율적이라는 귀무가설(즉, $c_i$가 설명 변수와 비상관임) 하에서 $\beta$의 확률효과 추정치와 고정효과 추정치는 표집 잡음만큼만 달라야 한다. 대립가설 하에서는 확률효과가 불일치적이고 고정효과는 여전히 일치적이므로 둘은 체계적으로 괴리된다. 검정 통계량은 다음과 같다:
 
 $$
 H = (\hat{\beta}_{RE} - \hat{\beta}_{FE})' \left[ \operatorname{Var}(\hat{\beta}_{RE}) - \operatorname{Var}(\hat{\beta}_{FE}) \right]^ (\hat{\beta}_{RE} - \hat{\beta}_{FE}) \sim \chi^2_k
 $$
 
-where $k$ is the number of time-varying regressors being compared. A large statistic, and correspondingly small p-value, leads us to reject random effects in favor of fixed effects. Because the null requires random effects to be efficient, the variance of the difference simplifies to the difference of the variances, which is what appears inside the inverse. Testing $\gamma = 0$ in the Mundlak regression is an algebraically equivalent route to the same conclusion, and it has the practical advantage of remaining well defined when the variance difference is not positive definite.
+여기서 $k$는 비교되는 시간 가변 설명 변수의 수다. 통계량이 크고 이에 상응해 p-값이 작으면 확률효과를 기각하고 고정효과를 채택한다. 귀무가설이 확률효과의 효율성을 요구하므로 차이의 분산은 분산의 차이로 단순화되며, 바로 그것이 역행렬 안에 나타난다. 먼들락 회귀에서 $\gamma = 0$을 검정하는 것은 동일한 결론에 이르는 대수적으로 동치인 경로이며, 분산 차이가 양의 정부호가 아닐 때도 잘 정의된다는 실용적 장점이 있다.
 
-A modern caveat is in order. The strict exogeneity that makes random effects efficient is hard to defend in most observational settings, since unit-specific traits such as ability, managerial quality, or institutional context are routinely correlated with the regressors. For that reason many applied researchers no longer treat the Hausman test as a gatekeeper. They default to fixed effects paired with [cluster-robust standard errors](#sec-demean-within-transformation), accepting the loss of efficiency in exchange for robustness, and reserve random effects for cases where between-individual variation is genuinely informative or where the effect of a time-invariant regressor is of interest. The enduring lesson of Mundlak's device is that the substantive issue is whether unobserved heterogeneity is correlated with the covariates, not the choice of label.
+현대적 주의사항을 짚고 넘어가야 한다. 능력, 경영의 질, 제도적 맥락 같은 개체 특유 특성이 일상적으로 설명 변수와 상관되므로, 확률효과를 효율적으로 만드는 엄격한 외생성은 대부분의 관측 연구 환경에서 방어하기 어렵다. 이 때문에 많은 응용 연구자는 더 이상 하우스만 검정을 문지기로 취급하지 않는다. 그들은 강건성을 대가로 효율성 손실을 감수하며 기본적으로 [군집 강건 표준 오차](#sec-demean-within-transformation)를 결합한 고정효과를 사용하고, 개체 간 변동이 진정으로 유익하거나 시간 불변 설명 변수의 효과에 관심이 있는 경우에 한해 확률효과를 남겨 둔다. 먼들락 장치가 남긴 지속적인 교훈은 실질적 쟁점이 명칭의 선택이 아니라 관측되지 않은 이질성이 공변량과 상관되는지 여부라는 것이다.
 
-The following table summarizes the contrast.
+다음 표는 이 대조를 요약한다.
 
-| Feature | Fixed Effects | Random Effects |
+| 특징 | 고정효과 | 확률효과 |
 |------------------------|---------------------------|---------------------|
-| Treatment of $c_i$ | Fixed parameter per unit | Random draw from a distribution |
-| Allows $c_i$ correlated with $\mathbf{x}_{it}$ | Yes | No, unless augmented via Mundlak |
-| Efficient under exogeneity | No | Yes |
-| Estimation | Within (demeaning) | GLS |
-| Time-invariant regressors | Dropped | Identified |
+| $c_i$의 취급 | 단위당 고정 모수 | 분포에서 추출된 확률변수 |
+| $c_i$가 $\mathbf{x}_{it}$와 상관됨 허용 | 예 | 아니오(먼들락으로 확장하지 않는 한) |
+| 외생성 하에서 효율적 | 아니오 | 예 |
+| 추정 방법 | 집단 내(평균 제거) | GLS |
+| 시간 불변 설명 변수 | 제거됨 | 식별됨 |
 
-: Fixed effects and random effects as two ends of one specification
+: 단일 모형 설정의 양 끝단으로서의 고정효과와 확률효과
 
-##### A Short Demonstration
+##### 간단한 시연
 
-The simulation below builds a small panel in which the unit effect $c_i$ is deliberately correlated with the regressor, so that random effects is inconsistent and fixed effects is not. We fit both estimators with `plm`, run the Hausman test with `plm::phtest`, and then fit the Mundlak regression by adding the group mean of the regressor to a random effects model. The Mundlak coefficient on the time-varying regressor recovers the within estimate, and the coefficient on the group mean is the discrepancy the Hausman test detects.
+아래 시뮬레이션은 개체 효과 $c_i$를 의도적으로 설명 변수와 상관시켜 확률효과는 불일치적이고 고정효과는 일치적인 작은 패널을 구성한다. `plm`으로 두 추정량을 적합하고 `plm::phtest`로 하우스만 검정을 실행한 뒤, 확률효과 모형에 설명 변수의 집단 평균을 추가하여 먼들락 회귀를 적합한다. 시간 가변 설명 변수에 대한 먼들락 계수는 집단 내 추정치를 회복하며, 집단 평균에 대한 계수는 하우스만 검정이 탐지하는 괴리다.
 
 ```r
 library(plm)
@@ -14806,12 +14804,12 @@ coef(mundlak)["x"]       # matches the fixed effects slope above
 coef(mundlak)["x_bar"]   # the FE-RE discrepancy Hausman detects
 ```
 
-The slope on `x` in the Mundlak regression coincides with the fixed effects estimate, confirming that random effects augmented with the group means reproduces the within estimator. The slope on `x_bar` is nonzero precisely because $c_i$ was constructed to be correlated with the regressor, which is the same misspecification the Hausman test flags.
+문들랙(Mundlak) 회귀에서 `x`의 기울기는 고정효과 추정치와 일치하며, 이는 그룹 평균을 추가한 확률효과 모형이 집단 내(within) 추정량을 재현함을 확인해 준다. `x_bar`의 기울기가 0이 아닌 것은 정확히 $c_i$가 설명변수와 상관되도록 구성되었기 때문이며, 이는 하우스만(Hausman) 검정이 포착하는 동일한 모형 오지정(misspecification)이다.
 
 
-#### Tests for Assumptions in Panel Data Analysis
+#### 패널 데이터 분석에서의 가정 검정
 
-We typically don't test heteroskedasticity explicitly because robust covariance matrix estimation is used. However, other key assumptions should be tested before choosing the appropriate panel model.
+일반적으로 강건한 공분산 행렬 추정을 사용하므로 이분산성(heteroskedasticity)을 명시적으로 검정하지는 않는다. 그러나 적절한 패널 모형을 선택하기 전에 다른 핵심 가정들은 반드시 검정해야 한다.
 
 ```r
 library("plm")
@@ -14821,19 +14819,19 @@ data("Grunfeld", package="plm")
 data("Wages", package="plm")
 ```
 
-##### Poolability Test
+##### 합동 가능성 검정(Poolability Test)
 
-Tests whether coefficients are the same across individuals (also known as an $F$-test of stability or Chow test).
+개체 간에 계수가 동일한지 검정한다(안정성에 대한 $F$-검정 또는 차우(Chow) 검정으로도 알려져 있다).
 
-- $H_0$: All individuals have the same coefficients (i.e., equal coefficients for all individuals).
+- $H_0$: 모든 개체가 동일한 계수를 가진다(즉, 모든 개체에 대해 계수가 같다).
 
-- $H_a$: Different individuals have different coefficients.
+- $H_a$: 서로 다른 개체가 서로 다른 계수를 가진다.
 
-Notes:
+참고:
 
-- A fixed effects model assumes different intercepts per individual.
+- 고정효과 모형은 개체마다 서로 다른 절편을 가정한다.
 
-- A random effects model assumes a common intercept.
+- 확률효과 모형은 공통 절편을 가정한다.
 
 ```r
 library(plm)
@@ -14842,21 +14840,21 @@ plm::pooltest(inv ~ value + capital,
               model = "within")
 ```
 
-If the null is rejected, we should not use a pooled OLS model.
+귀무가설이 기각되면 합동 OLS 모형을 사용해서는 안 된다.
 
-##### Testing for Individual and Time Effects
+##### 개체 효과 및 시간 효과 검정
 
-Checks for the presence of individual or time effects, or both.
+개체 효과나 시간 효과, 또는 두 가지 모두의 존재 여부를 확인한다.
 
-- Types of tests:
+- 검정 유형:
 
- - `honda`: Default test for individual effects (honda1985testing)
+ - `honda`: 개체 효과에 대한 기본 검정 (honda1985testing)
 
- - `bp`: Breusch-Pagan test for unbalanced panels (Breusch_1980)
+ - `bp`: 불균형 패널에 대한 브로이쉬-페이건(Breusch-Pagan) 검정 (Breusch_1980)
 
- - `kw`: King-Wu test for unbalanced panels with two-way effects (King_1997)
+ - `kw`: 이원 효과가 있는 불균형 패널에 대한 킹-우(King-Wu) 검정 (King_1997)
 
- - `ghm`: Gourieroux, Holly, and Monfort test for two-way effects (gourieroux1982likelihood)
+ - `ghm`: 이원 효과에 대한 구리에루, 홀리, 몽포르(Gourieroux, Holly, and Monfort) 검정 (gourieroux1982likelihood)
 
 ```r
 pFtest(inv ~ value + capital, 
@@ -14870,22 +14868,22 @@ pFtest(inv ~ value + capital,
        effect = "time")
 ```
 
-If the null hypothesis is rejected, a fixed effects model is more appropriate.
+귀무가설이 기각되면 고정효과 모형이 더 적합하다.
 
-##### Cross-Sectional Dependence
+##### 횡단면 의존성(Cross-Sectional Dependence)
 
-Tests whether residuals across entities are correlated.
+개체 간 잔차가 서로 상관되어 있는지 검정한다.
 
-###### Global Cross-Sectional Dependence
+###### 전역적 횡단면 의존성(Global Cross-Sectional Dependence)
 
 ```r
 pcdtest(inv ~ value + capital, 
         data = Grunfeld, model = "within")
 ```
 
-###### Local Cross-Sectional Dependence
+###### 국소적 횡단면 의존성(Local Cross-Sectional Dependence)
 
-Uses a spatial weight matrix w.
+공간 가중치 행렬 $w$를 사용한다.
 
 ```r
 pcdtest(inv ~ value + capital, 
@@ -14894,29 +14892,29 @@ pcdtest(inv ~ value + capital,
         w = weight_matrix)
 ```
 
-If the null is rejected, cross-sectional correlation exists and should be addressed.
+귀무가설이 기각되면 횡단면 상관이 존재하므로 이를 해결해야 한다.
 
-##### Serial Correlation in Panel Data
+##### 패널 데이터에서의 계열상관(Serial Correlation)
 
-- Null hypothesis: There is no serial correlation.
-- Serial correlation is typically observed in macro panels with long time series (large $N$ and $T$). It is less relevant in micro panels with short time series (small $T$ and large $N$).
-- Sources of Serial Correlation:
- - Unobserved individual effects: Time-invariant error components.
- - Idiosyncratic error terms: Often modeled as an autoregressive process (e.g., AR(1)).
- - Typically, "serial correlation" refers to the second type (idiosyncratic errors).
+- 귀무가설: 계열상관이 존재하지 않는다.
+- 계열상관은 일반적으로 시계열이 긴 거시 패널(큰 $N$과 큰 $T$)에서 관찰된다. 시계열이 짧은 미시 패널(작은 $T$와 큰 $N$)에서는 관련성이 적다.
+- 계열상관의 원인:
+ - 관측되지 않은 개체 효과: 시간에 따라 변하지 않는 오차 성분.
+ - 고유 오차항(idiosyncratic error terms): 종종 자기회귀 과정(예: AR(1))으로 모형화된다.
+ - 일반적으로 "계열상관"은 두 번째 유형(고유 오차)을 의미한다.
 
-Types of Serial Correlation Tests
+계열상관 검정의 유형
 
-- Marginal tests: Test for one type of dependence at a time but may be biased towards rejection.
-- Joint tests: Detect both sources of dependence but do not distinguish the source of the problem.
-- Conditional tests: Assume one dependence structure is correctly specified and test for additional departures.
+- 주변 검정(Marginal tests): 한 번에 한 가지 유형의 의존성만 검정하지만 기각 쪽으로 편향될 수 있다.
+- 결합 검정(Joint tests): 두 가지 의존성 원인을 모두 탐지하지만 문제의 원인을 구분하지는 못한다.
+- 조건부 검정(Conditional tests): 하나의 의존성 구조가 올바르게 지정되었다고 가정하고 추가적인 이탈 여부를 검정한다.
 
-###### Unobserved Effects Test
+###### 관측되지 않은 효과 검정(Unobserved Effects Test)
 
-- A semi-parametric test for unobserved effects, with the test statistic $W \sim N$ regardless of the error distribution.
-- Null hypothesis ($H_0$): No unobserved effects ($\sigma^2_\mu = 0$), which supports using pooled OLS.
-- Under $H_0$: The covariance matrix of residuals is diagonal (no off-diagonal correlations).
-- Robustness: The test is robust to both unobserved individual effects and serial correlation.
+- 오차 분포와 무관하게 검정통계량 $W \sim N$을 따르는 관측되지 않은 효과에 대한 준모수적(semi-parametric) 검정이다.
+- 귀무가설($H_0$): 관측되지 않은 효과가 없다($\sigma^2_\mu = 0$). 이는 합동 OLS 사용을 지지한다.
+- $H_0$ 하에서: 잔차의 공분산 행렬은 대각행렬이다(비대각 상관이 없음).
+- 강건성: 이 검정은 관측되지 않은 개체 효과와 계열상관 모두에 강건하다.
 
 ```r
 library(plm)
@@ -14927,20 +14925,20 @@ pwtest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
        data = Produc)
 ```
 
-Interpretation: If we reject $H_0$, pooled OLS is inappropriate due to the presence of unobserved effects.
+해석: $H_0$를 기각하면 관측되지 않은 효과의 존재로 인해 합동 OLS가 부적절하다.
 
-###### Locally Robust Tests for Serial Correlation and Random Effects
+###### 계열상관 및 확률효과에 대한 국소적 강건 검정(Locally Robust Tests)
 
-- Joint LM Test for Random Effects and Serial Correlation
+- 확률효과 및 계열상관에 대한 결합 LM 검정
 
-- A Lagrange Multiplier test to jointly detect:
+- 다음을 동시에 탐지하기 위한 라그랑주 승수(Lagrange Multiplier) 검정이다:
 
- - Random effects (panel-level variance components).
- - Serial correlation (time-series dependence).
+ - 확률효과(패널 수준의 분산 성분).
+ - 계열상관(시계열 의존성).
 
-- Null Hypothesis: Normality and homoskedasticity of idiosyncratic errors (baltagi1991joint; baltagi1995testing).
+- 귀무가설: 고유 오차의 정규성과 등분산성 (baltagi1991joint; baltagi1995testing).
 
- - This is equivalent to assuming there is no presence of serial correlation, and random effects.
+ - 이는 계열상관과 확률효과가 모두 존재하지 않는다고 가정하는 것과 동치이다.
 
 ```r
 ## Baltagi and Li's joint test for serial correlation and random effects
@@ -14949,11 +14947,11 @@ pbsytest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
          test = "j")
 ```
 
-Interpretation: If we reject $H_0$, either serial correlation, random effects, or both are present. But we don't know the source of dependence.
+해석: $H_0$를 기각하면 계열상관, 확률효과, 또는 둘 다가 존재한다. 그러나 의존성의 원인이 무엇인지는 알 수 없다.
 
-To distinguish the source of dependence, we use either (both tests assume normality and homoskedasticity) (bera2001tests):
+의존성의 원인을 구분하기 위해 다음 두 검정 중 하나를 사용한다(두 검정 모두 정규성과 등분산성을 가정한다) (bera2001tests):
 
-BSY Test for Serial Correlation
+계열상관에 대한 BSY 검정
 
 ```r
 pbsytest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
@@ -14961,7 +14959,7 @@ pbsytest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 
 ```
 
-BSY Test for Random Effects
+확률효과에 대한 BSY 검정
 
 ```r
 pbsytest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
@@ -14969,7 +14967,7 @@ pbsytest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
          test = "re")
 ```
 
-If serial correlation is "known" to be absent (based on the BSY test), the LM test for random effects is superior.
+(BSY 검정에 근거하여) 계열상관이 없는 것으로 "알려져" 있다면, 확률효과에 대한 LM 검정이 더 우수하다.
 
 ```r
 plmtest(inv ~ value + capital, 
@@ -14978,23 +14976,23 @@ plmtest(inv ~ value + capital,
 
 ```
 
-If random effects are absent (based on the BSY test), we use Breusch-Godfrey's serial correlation test (breusch1978testing; godfrey1978testing).
+(BSY 검정에 근거하여) 확률효과가 없다면, 브로이쉬-고드프리(Breusch-Godfrey) 계열상관 검정을 사용한다 (breusch1978testing; godfrey1978testing).
 
 ```r
 lmtest::bgtest()
 ```
 
-If Random Effects are Present: Use Baltagi and Li's Test
+확률효과가 존재하는 경우: 발타기-리(Baltagi and Li) 검정 사용
 
-Baltagi and Li's test detects serial correlation in AR(1) and MA(1) processes under random effects.
+발타기-리 검정은 확률효과 하에서 AR(1) 및 MA(1) 과정의 계열상관을 탐지한다.
 
-- Null hypothesis ($H_0$): Uncorrelated errors.
+- 귀무가설($H_0$): 오차 간 상관이 없다.
 
-- Note:
+- 참고:
 
- - The test has power only against positive serial correlation (one-sided).
+ - 이 검정은 양의 계열상관에 대해서만 검정력을 가진다(단측 검정).
 
- - It is applicable only to balanced panels
+ - 균형 패널에만 적용할 수 있다.
 
 ```r
 pbltest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
@@ -15003,11 +15001,11 @@ pbltest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 
 ```
 
-###### General Serial Correlation Tests
+###### 일반 계열상관 검정
 
-- Applicable to random effects, pooled OLS, and fixed effects models.
+- 확률효과, 합동 OLS, 고정효과 모형에 모두 적용할 수 있다.
 
-- Can test for higher-order serial correlation.
+- 고차 계열상관을 검정할 수 있다.
 
 ```r
 ## Baltagi-Griffin test for higher-order serial correlation
@@ -15017,7 +15015,7 @@ plm::pbgtest(plm::plm(inv ~ value + capital,
              order = 2)
 ```
 
-For short panels (Small $T$, Large $N$), use Wooldridge's test:
+짧은 패널(작은 $T$, 큰 $N$)의 경우 울드리지(Wooldridge) 검정을 사용한다:
 
 ```r
 pwartest(log(emp) ~ log(wage) + log(capital), 
@@ -15025,16 +15023,16 @@ pwartest(log(emp) ~ log(wage) + log(capital),
 
 ```
 
-##### Unit Roots and Stationarity in Panel Data
+##### 패널 데이터의 단위근과 정상성
 
-###### Dickey-Fuller Test for Stochastic Trends
+###### 확률적 추세에 대한 디키-풀러(Dickey-Fuller) 검정
 
-- Purpose: Tests for the presence of a unit root (non-stationarity) in a time series.
-- Null hypothesis ($H_0$): The series is non-stationary (i.e., it has a unit root).
-- Alternative hypothesis ($H_A$): The series is stationary (no unit root).
-- Decision Rule:
- - If the test statistic is less than the critical value (or $p < 0.05$), reject $H_0$, indicating stationarity.
- - If the test statistic is greater than the critical value (or $p \geq 0.05$), fail to reject $H_0$, suggesting the presence of a unit root.
+- 목적: 시계열에서 단위근(비정상성)의 존재 여부를 검정한다.
+- 귀무가설($H_0$): 계열이 비정상적이다(즉, 단위근을 가진다).
+- 대립가설($H_A$): 계열이 정상적이다(단위근이 없다).
+- 판정 규칙:
+ - 검정통계량이 임계값보다 작으면(또는 $p < 0.05$) $H_0$를 기각하며 정상성을 나타낸다.
+ - 검정통계량이 임계값보다 크면(또는 $p \geq 0.05$) $H_0$를 기각하지 못하며 단위근의 존재를 시사한다.
 
 ```r
 library(tseries)
@@ -15043,15 +15041,15 @@ library(tseries)
 adf.test(Produc$gsp, alternative = "stationary")
 ```
 
-If we reject $H_0$, the series is stationary and does not exhibit a stochastic trend.
+$H_0$를 기각하면 해당 계열은 정상적이며 확률적 추세를 보이지 않는다.
 
-###### Levin-Lin-Chu Unit Root Test
+###### 레빈-린-추(Levin-Lin-Chu) 단위근 검정
 
-- Purpose: Tests for the presence of a unit root in a panel dataset.
-- Null hypothesis ($H_0$): The series has a unit root (non-stationary).
-- Alternative hypothesis ($H_A$): The series is stationary.
-- Assumptions: Requires large $N$ (cross-sections) and moderate $T$ (time periods).
-- Decision Rule: If the test statistic is less than the critical value or $p < 0.05$, reject $H_0$ (evidence of stationarity).
+- 목적: 패널 데이터셋에서 단위근의 존재 여부를 검정한다.
+- 귀무가설($H_0$): 계열이 단위근을 가진다(비정상적이다).
+- 대립가설($H_A$): 계열이 정상적이다.
+- 가정: 큰 $N$(횡단면 단위)과 적당한 $T$(시간 기간)가 필요하다.
+- 판정 규칙: 검정통계량이 임계값보다 작거나 $p < 0.05$이면 $H_0$를 기각한다(정상성의 증거).
 
 ```r
 library(tseries)
@@ -15061,23 +15059,23 @@ library(plm)
 purtest(Grunfeld, test = "levinlin")
 ```
 
-If we reject $H_0$, the series is stationary.
+$H_0$를 기각하면 해당 계열은 정상적이다.
 
-##### Heteroskedasticity in Panel Data
+##### 패널 데이터의 이분산성
 
-###### Breusch-Pagan Test
+###### 브로이쉬-페이건(Breusch-Pagan) 검정
 
-- Purpose: Detects heteroskedasticity in regression residuals.
+- 목적: 회귀 잔차의 이분산성을 탐지한다.
 
-- Null hypothesis ($H_0$): The data is homoskedastic (constant variance).
+- 귀무가설($H_0$): 데이터가 등분산적이다(분산이 일정하다).
 
-- Alternative hypothesis ($H_A$): The data exhibits heteroskedasticity (non-constant variance).
+- 대립가설($H_A$): 데이터가 이분산성을 보인다(분산이 일정하지 않다).
 
-- Decision Rule:
+- 판정 규칙:
 
- - If the p-value is small (e.g., $p < 0.05$), reject $H_0$, suggesting heteroskedasticity.
+ - p-값이 작으면(예: $p < 0.05$) $H_0$를 기각하며 이분산성을 시사한다.
 
- - If the p-value is large ($p \geq 0.05$), fail to reject $H_0$, implying homoskedasticity.
+ - p-값이 크면($p \geq 0.05$) $H_0$를 기각하지 못하며 등분산성을 의미한다.
 
 ```r
 library(lmtest)
@@ -15091,19 +15089,19 @@ bptest(model)
 
 ```
 
-If heteroskedasticity is detected, we need to adjust for it using robust standard errors.
+이분산성이 탐지되면 강건한 표준오차(robust standard errors)를 사용하여 이를 보정해야 한다.
 
-###### Robust Covariance Matrix Estimation
+###### 강건한 공분산 행렬 추정
 
-If heteroskedasticity is present, robust covariance matrix estimation is recommended. Different estimators apply depending on whether serial correlation is also an issue.
+이분산성이 존재하면 강건한 공분산 행렬 추정이 권장된다. 계열상관도 문제가 되는지 여부에 따라 서로 다른 추정량이 적용된다.
 
-| Estimator | Corrects for Heteroskedasticity? | Corrects for Serial Correlation? | Recommended For |
+| 추정량 | 이분산성 보정? | 계열상관 보정? | 권장 대상 |
 |------------------|-------------------|------------------|------------------|
-| `"white1"` | Yes | No | Random Effects |
-| `"white2"` | Yes (common variance within groups) | No | Random Effects |
-| `"arellano"` | Yes | Yes | Fixed Effects |
+| `"white1"` | 예 | 아니오 | 확률효과(Random Effects) |
+| `"white2"` | 예 (집단 내 공통 분산) | 아니오 | 확률효과(Random Effects) |
+| `"arellano"` | 예 | 예 | 고정효과(Fixed Effects) |
 
-: Choosing the Correct Robust Covariance Matrix Estimator
+: 올바른 강건한 공분산 행렬 추정량 선택
 
 ```r
 library(plm)
@@ -15118,24 +15116,24 @@ coeftest(fe_model, vcov = vcovHC(fe_model, method = "arellano"))
 
 ```
 
-Using a robust covariance matrix corrects for heteroskedasticity and/or serial correlation, ensuring valid inference.
+강건한 공분산 행렬을 사용하면 이분산성 및/또는 계열상관을 보정하여 타당한 추론을 보장할 수 있다.
 
 
-#### Model Selection in Panel Data
+#### 패널 데이터에서의 모형 선택
 
-Panel data models must be chosen based on the structure of the data and underlying assumptions. This section provides guidance on selecting between [Pooled OLS](#sec-pooled-ols-estimator), [Random Effects](#sec-random-effects-estimator), and [Fixed Effects](#sec-fixed-effects-estimator) models.
+패널 데이터 모형은 데이터의 구조와 기저 가정에 근거하여 선택해야 한다. 이 절에서는 [합동 OLS](#sec-pooled-ols-estimator), [확률효과](#sec-random-effects-estimator), [고정효과](#sec-fixed-effects-estimator) 모형 중에서 선택하는 지침을 제공한다.
 
 
-##### Pooled OLS vs. Random Effects
+##### 합동 OLS 대 확률효과
 
-The choice between POLS and RE depends on whether there are unobserved individual effects.
+POLS와 RE 사이의 선택은 관측되지 않은 개체 효과가 존재하는지 여부에 달려 있다.
 
-Breusch-Pagan Lagrange Multiplier Test
+브로이쉬-페이건 라그랑주 승수 검정
 
-- Purpose: Tests whether a random effects model is preferable to a pooled OLS model.
-- Null hypothesis ($H_0$): Variance across entities is zero (i.e., no panel effect → POLS is preferred).
-- Alternative hypothesis ($H_A$): There is significant panel-level variation → RE is preferable to POLS.
-- Decision Rule: If $p < 0.05$, reject $H_0$, indicating that RE is preferred.
+- 목적: 확률효과 모형이 합동 OLS 모형보다 바람직한지 검정한다.
+- 귀무가설($H_0$): 개체 간 분산이 0이다(즉, 패널 효과가 없음 → POLS가 선호된다).
+- 대립가설($H_A$): 유의미한 패널 수준의 변동이 있다 → POLS보다 RE가 선호된다.
+- 판정 규칙: $p < 0.05$이면 $H_0$를 기각하며 RE가 선호됨을 나타낸다.
 
 ```r
 library(plm)
@@ -15145,39 +15143,39 @@ plmtest(plm(inv ~ value + capital, data = Grunfeld,
             model = "pooling"), type = "bp")
 ```
 
-If the test is significant, RE is more appropriate than POLS.
+검정이 유의하면 POLS보다 RE가 더 적합하다.
 
-##### Fixed Effects vs. Random Effects
+##### 고정효과 대 확률효과
 
-The choice between FE and RE depends on whether the individual-specific effects are correlated with the regressors.
+FE와 RE 사이의 선택은 개체 고유 효과가 설명변수와 상관되어 있는지 여부에 달려 있다.
 
-Key Assumptions and Properties
+핵심 가정과 성질
 
-| Hypothesis | If True |
+| 가설 | 참일 경우 |
 |--------------------------|----------------------------------------------|
-| $H_0: \text{Cov}(c_i, \mathbf{x_{it}}) = 0$ | $\hat{\beta}_{RE}$ *is consistent and efficient, while* $\hat{\beta}_{FE}$ is consistent |
-| $H_0: \text{Cov}(c_i, \mathbf{x_{it}}) \neq 0$ | $\hat{\beta}_{RE}$ *is inconsistent, while* $\hat{\beta}_{FE}$ remains consistent |
+| $H_0: \text{Cov}(c_i, \mathbf{x_{it}}) = 0$ | $\hat{\beta}_{RE}$는 *일치적이고 효율적이며*, $\hat{\beta}_{FE}$는 일치적이다 |
+| $H_0: \text{Cov}(c_i, \mathbf{x_{it}}) \neq 0$ | $\hat{\beta}_{RE}$는 *비일치적이며*, $\hat{\beta}_{FE}$는 여전히 일치적이다 |
 
-: Implications of the Exogeneity Assumption for [Fixed](#sec-fixed-effects-estimator) and [Random Effects](#sec-random-effects-estimator) Estimators
+: [고정효과](#sec-fixed-effects-estimator) 및 [확률효과](#sec-random-effects-estimator) 추정량에 대한 외생성 가정의 함의
 
-Hausman Test
+하우스만(Hausman) 검정
 
-- Purpose: Determines whether FE or RE is appropriate.
+- 목적: FE 또는 RE 중 어느 것이 적합한지 판별한다.
 
-For the Hausman test to work, you need to assume that
+하우스만 검정이 작동하려면 다음을 가정해야 한다:
 
-- Strict exogeneity to hold
-- A to hold for $u_{it}$
+- 엄격한 외생성(strict exogeneity)이 성립한다.
+- $u_{it}$에 대해 가정 A가 성립한다.
 
-Then,
+그러면,
 
-- Hausman test statistic: $H=(\hat{\beta}_{RE}-\hat{\beta}_{FE})'(V(\hat{\beta}_{RE})- V(\hat{\beta}_{FE}))(\hat{\beta}_{RE}-\hat{\beta}_{FE}) \sim \chi_{n(X)}^2$ where $n(X)$ is the number of parameters for the time-varying regressors.
-- Null hypothesis ($H_0$): RE estimator is consistent and efficient.
-- Alternative hypothesis ($H_A$): RE estimator is inconsistent, meaning FE should be used.
-- Decision Rule:
- - If $p < 0.05$: Reject $H_0$, meaning FE is preferred.
+- 하우스만 검정통계량: $H=(\hat{\beta}_{RE}-\hat{\beta}_{FE})'(V(\hat{\beta}_{RE})- V(\hat{\beta}_{FE}))(\hat{\beta}_{RE}-\hat{\beta}_{FE}) \sim \chi_{n(X)}^2$ 여기서 $n(X)$는 시간에 따라 변하는 설명변수의 모수 개수이다.
+- 귀무가설($H_0$): RE 추정량이 일치적이고 효율적이다.
+- 대립가설($H_A$): RE 추정량이 비일치적이므로 FE를 사용해야 한다.
+- 판정 규칙:
+ - $p < 0.05$: $H_0$를 기각하며 FE가 선호된다.
 
- - If $p \geq 0.05$: Fail to reject $H_0$, meaning RE can be used.
+ - $p \geq 0.05$: $H_0$를 기각하지 못하며 RE를 사용할 수 있다.
 
 ```r
 library(plm)
@@ -15190,93 +15188,93 @@ re_model <- plm(inv ~ value + capital, data = Grunfeld, model = "random")
 phtest(fe_model, re_model)
 ```
 
-If the null hypothesis is rejected, use FE. If not, RE is appropriate.
+귀무가설이 기각되면 FE를 사용한다. 그렇지 않으면 RE가 적합하다.
 
-##### Summary of Model Assumptions and Consistency
+##### 모형 가정 및 일치성 요약
 
-All three estimators (POLS, RE, FE) require:
+세 추정량(POLS, RE, FE) 모두 다음을 요구한다:
 
-- A Linearity
+- A 선형성(Linearity)
 
-- A Full rank
+- A 완전 계수(Full rank)
 
-- A Data generation (random sampling) for individuals
+- A 개체에 대한 데이터 생성(무작위 표집)
 
-However, additional assumptions determine whether the estimator is consistent and efficient.
+그러나 추가적인 가정들이 추정량의 일치성과 효율성을 결정한다.
 
 POLS
 
-- Consistent if:
+- 다음 조건에서 일치적이다:
 
- - A3a Exogeneity holds: $E(\mathbf{x}_{it}' u_{it}) = 0$
+ - A3a 외생성 성립: $E(\mathbf{x}_{it}' u_{it}) = 0$
 
- - RE assumption holds: $E(\mathbf{x}_{it}' c_{i}) = 0$
+ - RE 가정 성립: $E(\mathbf{x}_{it}' c_{i}) = 0$
 
-- If A Homoskedasticity does not hold: Use cluster-robust standard errors, but POLS is not efficient.
+- A 등분산성이 성립하지 않는 경우: 군집-강건(cluster-robust) 표준오차를 사용하되, POLS는 효율적이지 않다.
 
 RE
 
-- Consistent if:
+- 다음 조건에서 일치적이다:
 
- - A3a Exogeneity holds: $E(\mathbf{x}_{it}' u_{it}) = 0$
+ - A3a 외생성 성립: $E(\mathbf{x}_{it}' u_{it}) = 0$
 
- - RE assumption holds: $E(\mathbf{x}_{it}' c_{i}) = 0$
+ - RE 가정 성립: $E(\mathbf{x}_{it}' c_{i}) = 0$
 
-- If A Homoskedasticity holds: RE is most efficient.
+- A 등분산성이 성립하는 경우: RE가 가장 효율적이다.
 
-- If A Homoskedasticity does not hold: Use cluster-robust standard errors. RE remains more efficient than POLS but is not the most efficient.
+- A 등분산성이 성립하지 않는 경우: 군집-강건 표준오차를 사용한다. RE는 여전히 POLS보다 효율적이지만 가장 효율적이지는 않다.
 
 FE
 
-- Consistent if:
+- 다음 조건에서 일치적이다:
 
- - A3a Exogeneity holds: $E((\mathbf{x}_{it} - \bar{\mathbf{x}}_{it})'(u_{it} - \bar{u}_{it})) = 0$
+ - A3a 외생성 성립: $E((\mathbf{x}_{it} - \bar{\mathbf{x}}_{it})'(u_{it} - \bar{u}_{it})) = 0$
 
-- Limitations:
+- 한계:
 
- - Cannot estimate the effects of time-constant variables.
+ - 시간에 따라 변하지 않는 변수의 효과를 추정할 수 없다.
 
- - A Homoskedasticity generally does not hold, so cluster-robust SEs are required.
+ - A 등분산성은 일반적으로 성립하지 않으므로 군집-강건 표준오차가 필요하다.
 
-| Estimator / True Model | POLS | RE | FE |
+| 추정량 / 실제 모형 | POLS | RE | FE |
 |------------------------|------------|------------|--------------|
-| POLS | Consistent | Consistent | Inconsistent |
-| FE | Consistent | Consistent | Consistent |
-| RE | Consistent | Consistent | Inconsistent |
+| POLS | 일치적 | 일치적 | 비일치적 |
+| FE | 일치적 | 일치적 | 일치적 |
+| RE | 일치적 | 일치적 | 비일치적 |
 
-: Estimator Selection Guide
+: 추정량 선택 가이드
 
-#### Alternative Estimators
+#### 대안적 추정량
 
-Other estimators are available depending on model violations and additional considerations:
+모형 가정의 위반과 추가적인 고려 사항에 따라 다른 추정량을 사용할 수 있다:
 
-- Basic Estimators: Standard POLS, RE, FE.
+- 기본 추정량: 표준 POLS, RE, FE.
 
-- Instrumental Variable Estimator: Used for endogeneity.
+- 도구변수(Instrumental Variable) 추정량: 내생성(endogeneity)이 있을 때 사용한다.
 
-- Variable Coefficient Estimator: Allows varying coefficients.
+- 가변 계수(Variable Coefficient) 추정량: 계수가 달라지는 것을 허용한다.
 
-- Generalized Method of Moments Estimator: For dynamic panel models.
+- 일반화 적률법(Generalized Method of Moments) 추정량: 동태 패널 모형에 사용한다.
 
-- General Feasible GLS Estimator: Accounts for heteroskedasticity and serial correlation.
+- 일반 실행가능 GLS(General Feasible GLS) 추정량: 이분산성과 계열상관을 고려한다.
 
-- Means Groups Estimator: Averages individual-specific estimates.
+- 집단 평균(Means Groups) 추정량: 개체별 추정치를 평균낸다.
 
-- Common Correlated Effects Mean Group Estimator: Accounts for cross-sectional dependence.
+- 공통 상관 효과 집단 평균(Common Correlated Effects Mean Group) 추정량: 횡단면 의존성을 고려한다.
 
-- Limited Dependent Variable Estimators: Used for binary or censored data.
+- 제한 종속변수(Limited Dependent Variable) 추정량: 이진 또는 중도절단 데이터에 사용한다.
 
-#### Application
+#### 응용
 
-##### `plm` Package
+##### `plm` 패키지
 
-The `plm` package in R is designed for panel data analysis, allowing users to estimate various models, including pooled OLS, fixed effects, random effects, and other specifications commonly used in econometrics.
+R의 `plm` 패키지는 패널 데이터 분석을 위해 설계되었으며, 합동 OLS, 고정효과, 확률효과를 비롯한 계량경제학에서 흔히 쓰이는 다양한 모형을 추정할 수 있게 해 준다.
 
-For a detailed guide, refer to:
+자세한 가이드는 다음을 참고한다:
 
-- The [official vignette](https://cran.r-project.org/web/packages/plm/vignettes/B_plmFunction.html) on `plm` functions.
+- `plm` 함수에 관한 [공식 비네트(vignette)](https://cran.r-project.org/web/packages/plm/vignettes/B_plmFunction.html).
 
-- The [model components reference](https://cran.r-project.org/web/packages/plm/vignettes/C_plmModelComponents.html).
+- [모형 성분 참고 문서](https://cran.r-project.org/web/packages/plm/vignettes/C_plmModelComponents.html).
 
 ```r
 ## Load the package
@@ -15288,7 +15286,7 @@ data("Produc", package = "plm")
 head(Produc)
 ```
 
-To specify panel data, we define the individual (cross-sectional) and time identifiers:
+패널 데이터를 지정하려면 개체(횡단면) 식별자와 시간 식별자를 정의한다:
 
 ```r
 ## Convert data to panel format
@@ -15298,11 +15296,11 @@ pdata <- pdata.frame(Produc, index = c("state", "year"))
 summary(pdata)
 ```
 
-The `plm` package allows for the estimation of several different panel data models.
+`plm` 패키지를 사용하면 여러 가지 패널 데이터 모형을 추정할 수 있다.
 
-1. Pooled OLS Estimator
+1. 합동 OLS 추정량(Pooled OLS Estimator)
 
-A simple pooled OLS model assumes a common intercept and ignores individual-specific effects.
+단순 합동 OLS 모형은 공통 절편을 가정하고 개체 고유 효과를 무시한다.
 
 ```r
 pooling <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp, 
@@ -15311,9 +15309,9 @@ pooling <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp,
 summary(pooling)
 ```
 
-2. Between Estimator
+2. 집단 간 추정량(Between Estimator)
 
-This estimator takes the average over time for each entity, reducing within-group variation.
+이 추정량은 각 개체에 대해 시간에 걸친 평균을 취하여 집단 내 변동을 제거한다.
 
 ```r
 between <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp, 
@@ -15321,9 +15319,9 @@ between <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp,
 summary(between)
 ```
 
-3. First-Differences Estimator
+3. 1차 차분 추정량(First-Differences Estimator)
 
-The first-differences model eliminates time-invariant effects by differencing adjacent periods.
+1차 차분 모형은 인접한 시점 간 차분을 통해 시간에 따라 변하지 않는 효과를 제거한다.
 
 ```r
 firstdiff <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp, 
@@ -15332,9 +15330,9 @@ summary(firstdiff)
 
 ```
 
-4. Fixed Effects (Within) Estimator
+4. 고정효과(집단 내) 추정량(Fixed Effects / Within Estimator)
 
-Controls for time-invariant heterogeneity by demeaning data within individuals.
+개체 내부에서 평균을 차감(demeaning)함으로써 시간에 따라 변하지 않는 이질성을 통제한다.
 
 ```r
 fixed <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp, 
@@ -15343,9 +15341,9 @@ summary(fixed)
 
 ```
 
-5. Random Effects Estimator
+5. 확률효과 추정량(Random Effects Estimator)
 
-Accounts for unobserved heterogeneity by modeling it as a random component.
+관측되지 않은 이질성을 확률 성분으로 모형화하여 고려한다.
 
 ```r
 random <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp, 
@@ -15353,90 +15351,90 @@ random <- plm(log(gsp) ~ log(pcap) + log(emp) + unemp,
 summary(random)
 ```
 
-Model Selection and Diagnostic Tests
+모형 선택 및 진단 검정
 
-1. Lagrange Multiplier Test for Random Effects
+1. 확률효과에 대한 라그랑주 승수 검정
 
-The Breusch-Pagan LM test compares random effects with pooled OLS.
+브로이쉬-페이건 LM 검정은 확률효과 모형과 합동 OLS를 비교한다.
 
-- Null Hypothesis: OLS is preferred.
+- 귀무가설: OLS가 선호된다.
 
-- Alternative Hypothesis: Random effects model is appropriate.
+- 대립가설: 확률효과 모형이 적합하다.
 
 ```r
 plmtest(pooling, effect = "individual", type = "bp") 
 
 ```
 
-Other test types: `"honda"`, `"kw"`, `"ghm"`. Other effects: `"time"`, `"twoways"`.
+다른 검정 유형: `"honda"`, `"kw"`, `"ghm"`. 다른 효과: `"time"`, `"twoways"`.
 
-2. Cross-Sectional Dependence Tests
+2. 횡단면 의존성 검정
 
-Breusch-Pagan LM test for cross-sectional dependence
+횡단면 의존성에 대한 브로이쉬-페이건 LM 검정
 
 ```r
 pcdtest(fixed, test = "lm")
 ```
 
-Pesaran's CD statistic
+페사란(Pesaran)의 CD 통계량
 
 ```r
 pcdtest(fixed, test = "cd")
 ```
 
-3. Serial Correlation Test (Panel Version of the Breusch-Godfrey Test)
+3. 계열상관 검정(브로이쉬-고드프리 검정의 패널 버전)
 
-Used to check for autocorrelation in panel data.
+패널 데이터의 자기상관을 점검하는 데 사용한다.
 
 ```r
 pbgtest(fixed)
 ```
 
-4. Stationarity Test (Augmented Dickey-Fuller Test)
+4. 정상성 검정(확장 디키-풀러 검정)
 
-Checks whether a time series variable is stationary.
+시계열 변수가 정상적인지 확인한다.
 
 ```r
 library(tseries)
 adf.test(pdata$gsp, k = 2)
 ```
 
-5. F-Test for Fixed Effects vs. Pooled OLS
+5. 고정효과 대 합동 OLS에 대한 F-검정
 
-- Null Hypothesis: Pooled OLS is appropriate.
+- 귀무가설: 합동 OLS가 적합하다.
 
-- Alternative Hypothesis: Fixed effects model is preferred.
+- 대립가설: 고정효과 모형이 선호된다.
 
 ```r
 pFtest(fixed, pooling)
 ```
 
-6. Hausman Test for Fixed vs. Random Effects
+6. 고정효과 대 확률효과에 대한 하우스만 검정
 
-- Null Hypothesis: Random effects are appropriate.
+- 귀무가설: 확률효과가 적합하다.
 
-- Alternative Hypothesis: Fixed effects are preferred (RE assumptions are violated).
+- 대립가설: 고정효과가 선호된다(RE 가정이 위반됨).
 
 ```r
 phtest(random, fixed)
 ```
 
-Heteroskedasticity and Robust Standard Errors
+이분산성 및 강건한 표준오차
 
-1. Breusch-Pagan Test for Heteroskedasticity
+1. 이분산성에 대한 브로이쉬-페이건 검정
 
-Tests whether heteroskedasticity is present in the panel dataset.
+패널 데이터셋에 이분산성이 존재하는지 검정한다.
 
 ```r
 library(lmtest)
 bptest(log(gsp) ~ log(pcap) + log(emp) + unemp,  data = pdata)
 ```
 
-2. Correcting for Heteroskedasticity
+2. 이분산성 보정
 
-If heteroskedasticity is detected, use robust standard errors:
+이분산성이 탐지되면 강건한 표준오차를 사용한다:
 
-For Random Effects Model
+확률효과 모형의 경우
 
 ```r
 ## Original coefficients
@@ -15452,13 +15450,13 @@ t(sapply(c("HC0", "HC1", "HC2", "HC3", "HC4"), function(x)
 
 ```
 
-- HC0: Default heteroskedasticity-consistent (White's estimator).
+- HC0: 기본 이분산성 일치 추정량(화이트 추정량).
 
-- HC, HC, HC3: Recommended for small samples.
+- HC, HC, HC3: 소표본에 권장된다.
 
-- HC4: Useful for small samples with influential observations.
+- HC4: 영향력 있는 관측치가 있는 소표본에 유용하다.
 
-For Fixed Effects Model
+고정효과 모형의 경우
 
 ```r
 ## Original coefficients
@@ -15477,39 +15475,39 @@ t(sapply(c("HC0", "HC1", "HC2", "HC3", "HC4"), function(x)
 
 ```
 
-| Test | Null Hypothesis | Decision Rule |
+| 검정 | 귀무가설 | 판정 규칙 |
 |-------------------|--------------------------|---------------------------|
-| LM Test | OLS is appropriate | Reject $H_0 \to$ Use RE |
-| Hausman Test | Random effects preferred | Reject $H_0 \to$ Use FE |
-| pFtest | OLS is appropriate | Reject $H_0 \to$ Use FE |
-| Breusch-Pagan | No heteroskedasticity | Reject $H_0 \to$ Use robust SE |
+| LM 검정 | OLS가 적합하다 | $H_0$ 기각 $\to$ RE 사용 |
+| 하우스만 검정 | 확률효과가 선호된다 | $H_0$ 기각 $\to$ FE 사용 |
+| pFtest | OLS가 적합하다 | $H_0$ 기각 $\to$ FE 사용 |
+| 브로이쉬-페이건 | 이분산성이 없다 | $H_0$ 기각 $\to$ 강건한 SE 사용 |
 
-: Summary of Model Selection
+: 모형 선택 요약
 
 
-Variance Components Structure
+분산 성분 구조(Variance Components Structure)
 
-Beyond the standard random effects model, the `plm` package provides additional methods for estimating variance components models and instrumental variable techniques for dealing with endogeneity in panel data.
+표준 확률효과 모형 외에도 `plm` 패키지는 분산 성분 모형을 추정하기 위한 추가 방법과 패널 데이터의 내생성을 다루기 위한 도구변수 기법을 제공한다.
 
-Different estimators for the variance components structure exist in the literature, and `plm` allows users to specify them through the `random.method` argument.
+문헌에는 분산 성분 구조에 대한 다양한 추정량이 존재하며, `plm`에서는 `random.method` 인자를 통해 이를 지정할 수 있다.
 
-Random Effects Estimators:
+확률효과 추정량:
 
-- `"swar"` (*default*): Swamy and Arora estimator (swamy1972exact).
+- `"swar"` (*기본값*): 스와미-아로라(Swamy and Arora) 추정량 (swamy1972exact).
 
-- `"walhus"`: Wallace and Hussain estimator (wallace1969use).
+- `"walhus"`: 월리스-후세인(Wallace and Hussain) 추정량 (wallace1969use).
 
-- `"amemiya"`: Amemiya estimator (amemiya1971estimation).
+- `"amemiya"`: 아메미야(Amemiya) 추정량 (amemiya1971estimation).
 
-- `"nerlove"`: Nerlove estimator (nerlove1971further) (Note: Not available for two-way random effects).
+- `"nerlove"`: 너러브(Nerlove) 추정량 (nerlove1971further) (참고: 이원 확률효과에는 사용할 수 없다).
 
-Effects in Panel Models:
+패널 모형의 효과:
 
-- Individual effects (*default*).
+- 개체 효과 (*기본값*).
 
-- Time effects (`effect = "time"`).
+- 시간 효과 (`effect = "time"`).
 
-- Two-way effects (`effect = "twoways"`).
+- 이원 효과 (`effect = "twoways"`).
 
 ```r
 amemiya <- plm(
@@ -15523,7 +15521,7 @@ amemiya <- plm(
 summary(amemiya)
 ```
 
-The `ercomp()` function retrieves estimates of the variance components in a random effects model. Below, we extract the variance decomposition using Amemiya's method:
+`ercomp()` 함수는 확률효과 모형에서 분산 성분의 추정치를 추출한다. 아래에서는 아메미야의 방법을 사용하여 분산 분해를 추출한다:
 
 ```r
 ercomp(log(gsp) ~ log(pcap) + log(emp) + unemp, 
@@ -15533,52 +15531,52 @@ ercomp(log(gsp) ~ log(pcap) + log(emp) + unemp,
 
 ```
 
-This output includes:
+이 출력에는 다음이 포함된다:
 
-- Variance of the individual effect.
+- 개체 효과의 분산.
 
-- Variance of the time effect (if applicable).
+- 시간 효과의 분산(해당하는 경우).
 
-- Variance of the idiosyncratic error.
+- 고유 오차의 분산.
 
 
-Checking Panel Data Balance
+패널 데이터 균형 확인
 
-Panel datasets may be balanced (each individual has observations for all time periods) or unbalanced (some individuals are missing observations). The `punbalancedness()` function measures the degree of balance in the data, with values closer to 1 indicating a balanced panel (ahrens1981two).
+패널 데이터셋은 균형(각 개체가 모든 시점의 관측치를 가짐)이거나 불균형(일부 개체의 관측치가 결측됨)일 수 있다. `punbalancedness()` 함수는 데이터의 균형 정도를 측정하며, 값이 1에 가까울수록 균형 패널임을 나타낸다 (ahrens1981two).
 
 ```r
 punbalancedness(random)
 ```
 
 
-Instrumental Variables in Panel Data
+패널 데이터의 도구변수(Instrumental Variables)
 
-Instrumental variables (IV) are used to address endogeneity, which arises when regressors are correlated with the error term. `plm` provides various IV estimation methods through the `inst.method` argument.
+도구변수(IV)는 설명변수가 오차항과 상관될 때 발생하는 내생성을 해결하기 위해 사용된다. `plm`은 `inst.method` 인자를 통해 다양한 IV 추정 방법을 제공한다.
 
-Instrumental Variable Estimators
+도구변수 추정량
 
-- `"bvk"`: Balestra-Varadharajan-Krishnakumar estimator (*default*) (balestra1987full).
+- `"bvk"`: 발레스트라-바라다라잔-크리슈나쿠마르(Balestra-Varadharajan-Krishnakumar) 추정량 (*기본값*) (balestra1987full).
 
-- `"baltagi"`: Baltagi estimator (baltagi1981simultaneous).
+- `"baltagi"`: 발타기(Baltagi) 추정량 (baltagi1981simultaneous).
 
-- `"am"`: Amemiya-MaCurdy estimator (amemiya1986instrumental).
+- `"am"`: 아메미야-마커디(Amemiya-MaCurdy) 추정량 (amemiya1986instrumental).
 
-- `"bms"`: Breusch-Mizon-Schmidt estimator (breusch1989efficient).
+- `"bms"`: 브로이쉬-미존-슈미트(Breusch-Mizon-Schmidt) 추정량 (breusch1989efficient).
 
 
-Other Estimators in Panel Data Models
+패널 데이터 모형의 기타 추정량
 
-Beyond standard fixed effects and random effects models, the `plm` package provides additional estimation techniques tailored for heterogeneous coefficients, dynamic panel models, and feasible generalized least squares (FGLS) methods.
+표준 고정효과 및 확률효과 모형 외에도 `plm` 패키지는 이질적 계수, 동태 패널 모형, 실행가능 일반화 최소제곱(FGLS) 방법에 맞춘 추가 추정 기법을 제공한다.
 
-Variable Coefficients Model (`pvcm`)
+가변 계수 모형(`pvcm`)
 
-The variable coefficients model (VCM) allows coefficients to vary across cross-sectional units, accounting for unobserved heterogeneity more flexibly.
+가변 계수 모형(VCM)은 계수가 횡단면 단위에 따라 달라지도록 허용하여 관측되지 않은 이질성을 더 유연하게 반영한다.
 
-Two Estimation Approaches:
+두 가지 추정 접근법:
 
-- Fixed effects (`within`): Assumes coefficients are constant over time but vary across individuals.
+- 고정효과 (`within`): 계수가 시간에 따라 일정하지만 개체마다 다르다고 가정한다.
 
-- Random effects (`random`): Assumes coefficients are drawn from a random distribution.
+- 확률효과 (`random`): 계수가 확률분포에서 추출된다고 가정한다.
 
 ```r
 fixed_pvcm  <-
@@ -15595,13 +15593,13 @@ summary(random_pvcm)
 
 ```
 
-Generalized Method of Moments Estimator (`pgmm`)
+일반화 적률법 추정량(`pgmm`)
 
-The Generalized Method of Moments estimator is commonly used for dynamic panel models, especially when:
+일반화 적률법(GMM) 추정량은 동태 패널 모형에서 흔히 사용되며, 특히 다음과 같은 경우에 쓰인다:
 
-- There is concern over endogeneity in lagged dependent variables.
+- 시차 종속변수의 내생성에 대한 우려가 있을 때.
 
-- Instrumental variables are used for estimation.
+- 추정에 도구변수가 사용될 때.
 
 ```r
 library(plm)
@@ -15622,34 +15620,34 @@ z2 <- pgmm(
 summary(z2, robust = TRUE)
 ```
 
-Explanation of Arguments:
+인자 설명:
 
 - `log(emp) ~ lag(log(emp), 1) + lag(log(wage), 0:1) + lag(log(capital), 0:1)`\
- → Specifies the dynamic model, where `log(emp)` depends on its first lag and contemporaneous plus lagged values of `log(wage)` and `log(capital)`.
+ → 동태 모형을 지정하며, `log(emp)`가 자신의 1기 시차값 및 `log(wage)`와 `log(capital)`의 당기와 시차값에 의존한다.
 
 - `| lag(log(emp), 2:99) + lag(log(wage), 2:99) + lag(log(capital), 2:99)`\
- → Instruments for endogenous regressors, using further lags.
+ → 추가 시차값을 사용하여 내생 설명변수에 대한 도구변수를 지정한다.
 
 - `effect = "twoways"`\
- → Includes both individual and time effects.
+ → 개체 효과와 시간 효과를 모두 포함한다.
 
 - `model = "onestep"`\
- → Uses one-step GMM (alternative: `"twostep"` for efficiency gain).
+ → 1단계 GMM을 사용한다(효율성 향상을 위한 대안: `"twostep"`).
 
 - `transformation = "ld"`\
- → Uses lagged differences as transformation.
+ → 변환 방법으로 시차 차분(lagged differences)을 사용한다.
 
-Generalized Feasible Generalized Least Squares Models (`pggls`)
+일반화 실행가능 일반화 최소제곱 모형(`pggls`)
 
-The FGLS estimator (`pggls`) is robust against:
+FGLS 추정량(`pggls`)은 다음에 대해 강건하다:
 
-- Intragroup heteroskedasticity. 
+- 집단 내 이분산성. 
 
-- Serial correlation (within groups).
+- 계열상관(집단 내).
 
-However, it assumes no cross-sectional correlation and is most suitable when NNN (cross-sectional units) is much larger than TTT (time periods), i.e., long panels.
+그러나 횡단면 상관이 없다고 가정하며, N(횡단면 단위)이 T(시간 기간)보다 훨씬 큰 경우, 즉 긴 패널보다는 넓은 패널에 가장 적합하다.
 
-Random Effects FGLS Model:
+확률효과 FGLS 모형:
 
 ```r
 zz <- pggls(
@@ -15661,7 +15659,7 @@ zz <- pggls(
 summary(zz)
 ```
 
-Fixed Effects FGLS Model:
+고정효과 FGLS 모형:
 
 ```r
 zz <- pggls(
@@ -15673,41 +15671,41 @@ zz <- pggls(
 summary(zz)
 ```
 
-Key Considerations:
+주요 고려 사항:
 
-- Efficient under the assumption of homoskedasticity.
+- 등분산성 가정 하에서 효율적이다.
 
-- Inefficient if there is group-wise heteroskedasticity.
+- 집단별 이분산성이 존재하면 비효율적이다.
 
-- Ideal for large-N, small-T panels.
+- 큰 $N$, 작은 $T$ 패널에 이상적이다.
 
-| Estimator | Method | Application |
+| 추정량 | 방법 | 적용 |
 |------------------|------------------|-----------------------------------|
-| Variable Coefficients (`pvcm`) | Fixed (`within`), Random (`random`) | Allows coefficients to vary across individuals. |
-| GMM (`pgmm`) | One-step, Two-step | Used in dynamic models with endogeneity. |
-| Feasible GLS (`pggls`) | Fixed (`within`), Random (`pooling`) | Handles heteroskedasticity and serial correlation but assumes no cross-sectional correlation. |
+| 가변 계수 (`pvcm`) | 고정 (`within`), 확률 (`random`) | 개체마다 계수가 달라지는 것을 허용한다. |
+| GMM (`pgmm`) | 1단계, 2단계 | 내생성이 있는 동태 모형에 사용한다. |
+| 실행가능 GLS (`pggls`) | 고정 (`within`), 확률 (`pooling`) | 이분산성과 계열상관을 다루지만 횡단면 상관이 없다고 가정한다. |
 
-: Summary of Alternative Panel Data Estimators
+: 대안적 패널 데이터 추정량 요약
 
 
-##### `fixest` Package
+##### `fixest` 패키지
 
-The `fixest` package provides efficient and flexible methods for estimating fixed effects and [generalized linear models](#generalized-linear-models) in panel data. It is optimized for handling large datasets with high-dimensional fixed effects and allows for multiple model estimation, robust standard errors, and split-sample estimation.
+`fixest` 패키지는 패널 데이터에서 고정효과 및 [일반화 선형 모형](#generalized-linear-models)을 추정하기 위한 효율적이고 유연한 방법을 제공한다. 고차원 고정효과가 포함된 대규모 데이터셋을 처리하는 데 최적화되어 있으며, 다중 모형 추정, 강건한 표준오차, 분할 표본 추정 등을 지원한다.
 
-For further details, refer to the official [fixest vignette](https://cran.r-project.org/web/packages/fixest/vignettes/exporting_tables.html).
+자세한 내용은 공식 [fixest 비네트(vignette)](https://cran.r-project.org/web/packages/fixest/vignettes/exporting_tables.html)를 참고한다.
 
-| Function | Model Type |
+| 함수 | 모형 유형 |
 |------------|--------------------------------------------------|
-| `feols` | Fixed effects OLS (linear regression) |
-| `feglm` | Generalized linear models (GLMs) |
-| `femlm` | Maximum likelihood estimation (MLE) |
-| `feNmlm` | Non-linear models (non-linear in RHS parameters) |
-| `fepois` | Poisson fixed-effects regression |
-| `fenegbin` | Negative binomial fixed-effects regression |
+| `feols` | 고정효과 OLS (선형 회귀) |
+| `feglm` | 일반화 선형 모형 (GLM) |
+| `femlm` | 최대우도추정 (MLE) |
+| `feNmlm` | 비선형 모형 (우변 모수에 대해 비선형) |
+| `fepois` | 포아송 고정효과 회귀 |
+| `fenegbin` | 음이항 고정효과 회귀 |
 
-: Available Estimation Functions in `fixest`
+: `fixest`에서 사용 가능한 추정 함수
 
-> Note: These functions work only for `fixest` objects.
+> 참고: 이 함수들은 `fixest` 객체에만 작동한다.
 
 ```r
 library(fixest)
@@ -15744,29 +15742,29 @@ summary(fixedEffects)
 fixedEffects$Month
 ```
 
-Figure visualises the centred fixed-effect estimates extracted from the fitted model.
+그림은 적합된 모형에서 추출한 중심화된 고정효과 추정치를 시각화한다.
 
 ```r
 ## Plot fixed effects
 plot(fixedEffects)
 ```
 
-This example demonstrates:
+이 예제는 다음을 보여 준다:
 
-- Fixed effects estimation (`| csw(Month, Day)`).
+- 고정효과 추정 (`| csw(Month, Day)`).
 
-- Stepwise selection (`sw0(Wind + Temp)`).
+- 단계적 선택 (`sw0(Wind + Temp)`).
 
-- Clustering of standard errors (`cluster = ~ Day`).
+- 표준오차의 군집화 (`cluster = ~ Day`).
 
-- Extracting and plotting fixed effects.
+- 고정효과 추출 및 시각화.
 
 
-Multiple Model Estimation
+다중 모형 추정(Multiple Model Estimation)
 
-1. Estimating Multiple Dependent Variables (LHS)
+1. 다중 종속변수 추정 (LHS)
 
-Use `feols()` to estimate models with multiple dependent variables simultaneously:
+`feols()`를 사용하여 여러 종속변수를 가진 모형을 동시에 추정한다:
 
 ```r
 etable(feols(c(Sepal.Length, Sepal.Width) ~
@@ -15774,7 +15772,7 @@ etable(feols(c(Sepal.Length, Sepal.Width) ~
              data = iris))
 ```
 
-Alternatively, define a list of dependent variables and loop over them:
+또는 종속변수 목록을 정의하고 이를 순회할 수 있다:
 
 ```r
 depvars <- c("Sepal.Length", "Sepal.Width")
@@ -15786,41 +15784,41 @@ res <- lapply(depvars, function(var) {
 etable(res)
 ```
 
-2. Estimating Multiple Specifications (RHS)
+2. 다중 모형 명세 추정 (RHS)
 
-Use stepwise functions to estimate different model specifications efficiently.
+단계적 함수를 사용하여 서로 다른 모형 명세를 효율적으로 추정한다.
 
-Options to write the functions
+함수 작성 옵션
 
-- `sw` (stepwise): sequentially analyze each element
+- `sw` (stepwise): 각 원소를 순차적으로 분석한다
 
- - `y ~ sw(x, x2)` will be estimated as `y ~ x1` and `y ~ x2`
+ - `y ~ sw(x, x2)`는 `y ~ x1`과 `y ~ x2`로 추정된다
 
-- `sw0` (stepwise 0): similar to `sw` but also estimate a model without the elements in the set first
+- `sw0` (stepwise 0): `sw`와 유사하지만 집합의 원소가 없는 모형도 먼저 추정한다
 
- - `y ~ sw(x, x2)` will be estimated as `y ~ 1` and `y ~ x1` and `y ~ x2`
+ - `y ~ sw(x, x2)`는 `y ~ 1`, `y ~ x1`, `y ~ x2`로 추정된다
 
-- `csw` (cumulative stepwise): sequentially add each element of the set to the formula
+- `csw` (cumulative stepwise): 집합의 각 원소를 수식에 순차적으로 추가한다
 
- - `y ~ csw(x, x2)` will be estimated as `y ~ x1` and `y ~ x + x2`
+ - `y ~ csw(x, x2)`는 `y ~ x1`과 `y ~ x + x2`로 추정된다
 
-- `csw0` (cumulative stepwise 0): similar to `csw` but also estimate a model without the elements in the set first
+- `csw0` (cumulative stepwise 0): `csw`와 유사하지만 집합의 원소가 없는 모형도 먼저 추정한다
 
- - `y ~ csw(x, x2)` will be estimated as `y~ 1` `y ~ x1` and `y ~ x + x2`
+ - `y ~ csw(x, x2)`는 `y ~ 1`, `y ~ x1`, `y ~ x + x2`로 추정된다
 
-- `mvsw` (multiverse stepwise): all possible combination of the elements in the set (it will get large very quick).
+- `mvsw` (multiverse stepwise): 집합 내 원소들의 가능한 모든 조합(매우 빠르게 커진다).
 
- - `mvsw(x, x, x3)` will be `sw0(x, x, x, x + x, x + x, x + x, x + x + x3)`
+ - `mvsw(x, x, x3)`는 `sw0(x, x, x, x + x, x + x, x + x, x + x + x3)`가 된다
 
-| Stepwise Function | Description |
+| 단계적 함수 | 설명 |
 |--------------------|----------------------------------------------------|
-| `sw(x, x2)` | Sequentially estimates models with each element separately. |
-| `sw0(x, x2)` | Same as `sw()`, but also estimates a baseline model without the elements. |
-| `csw(x, x2)` | Sequentially adds each element to the formula. |
-| `csw0(x, x2)` | Same as `csw()`, but also includes a baseline model. |
-| `mvsw(x, x, x3)` | Estimates all possible combinations of the variables. |
+| `sw(x, x2)` | 각 원소를 개별적으로 포함한 모형을 순차적으로 추정한다. |
+| `sw0(x, x2)` | `sw()`와 같으나 원소가 없는 기준 모형도 함께 추정한다. |
+| `csw(x, x2)` | 각 원소를 수식에 순차적으로 추가한다. |
+| `csw0(x, x2)` | `csw()`와 같으나 기준 모형도 포함한다. |
+| `mvsw(x, x, x3)` | 변수들의 가능한 모든 조합을 추정한다. |
 
-: Overview of Stepwise Model Selection Functions and Their Behaviors
+: 단계적 모형 선택 함수 및 동작 개요
 
 ```r
 ## Example: Cumulative Stepwise Estimation
@@ -15828,9 +15826,9 @@ etable(feols(Ozone ~ csw(Solar.R, Wind, Temp), data = airquality))
 ```
 
 
-Split-Sample Estimation
+분할 표본 추정(Split-Sample Estimation)
 
-Estimate separate regressions for different subgroups in the dataset using `fsplit`.
+`fsplit`을 사용하여 데이터셋의 서로 다른 하위 집단에 대해 별도의 회귀분석을 추정한다.
 
 ```r
 etable(feols(Ozone ~ Solar.R + Wind, 
@@ -15838,42 +15836,42 @@ etable(feols(Ozone ~ Solar.R + Wind,
              data = airquality))
 ```
 
-This estimates models separately for each Month in the dataset.
+이는 데이터셋의 각 월(Month)별로 별도의 모형을 추정한다.
 
 
-Robust Standard Errors in `fixest`
+`fixest`에서의 강건한 표준오차
 
-`fixest` supports a variety of robust standard error estimators, including:
+`fixest`는 다음을 포함한 다양한 강건한 표준오차 추정량을 지원한다:
 
-- `iid`: errors are homoskedastic and independent and identically distributed
+- `iid`: 오차가 등분산이며 독립항등분포(i.i.d.)를 따른다
 
-- `hetero`: errors are heteroskedastic using White correction
+- `hetero`: 화이트(White) 보정을 사용하는 이분산 오차
 
-- `cluster`: errors are correlated within the cluster groups
+- `cluster`: 군집 집단 내에서 오차가 상관된다
 
-- `newey_west`: (newey1986simple) use for time series or panel data. Errors are heteroskedastic and serially correlated.
+- `newey_west`: (newey1986simple) 시계열 또는 패널 데이터에 사용한다. 오차가 이분산이고 계열상관된다.
 
- - `vcov = newey_west ~ id + period` where `id` is the subject id and `period` is time period of the panel.
+ - `vcov = newey_west ~ id + period` 여기서 `id`는 개체 id이고 `period`는 패널의 시점이다.
 
- - to specify lag period to consider `vcov = newey_west(2) ~ id + period` where we're considering 2 lag periods.
+ - 고려할 시차 기간을 지정하려면 `vcov = newey_west(2) ~ id + period`와 같이 쓴다(2기 시차 고려).
 
-- `driscoll_kraay` (driscoll1998consistent) use for panel data. Errors are cross-sectionally and serially correlated.
+- `driscoll_kraay` (driscoll1998consistent) 패널 데이터에 사용한다. 오차가 횡단면 및 계열상관된다.
 
  - `vcov = discoll_kraay ~ period`
 
-- `conley`: (conley1999gmm) for cross-section data. Errors are spatially correlated
+- `conley`: (conley1999gmm) 횡단면 데이터용. 오차가 공간적으로 상관된다
 
  - `vcov = conley ~ latitude + longitude`
 
- - to specify the distance cutoff, `vcov = vcov_conley(lat = "lat", lon = "long", cutoff = 100, distance = "spherical")`, which will use the `conley()` helper function.
+ - 거리 임계값(cutoff)을 지정하려면 `vcov = vcov_conley(lat = "lat", lon = "long", cutoff = 100, distance = "spherical")`와 같이 쓰며, 이는 `conley()` 도우미 함수를 사용한다.
 
-- `hc`: from the `sandwich` package
+- `hc`: `sandwich` 패키지에서 제공한다
 
  - `vcov = function(x) sandwich::vcovHC(x, type = "HC1"))`
 
-To let R know which SE estimation you want to use, insert `vcov = vcov_type ~ variables`
+사용할 SE 추정 방법을 R에 알리려면 `vcov = vcov_type ~ variables`를 삽입한다.
 
-Example: Newey-West Standard Errors
+예제: Newey-West 표준오차
 
 ```r
 etable(feols(
@@ -15884,7 +15882,7 @@ etable(feols(
 
 ```
 
-Specify the number of lag periods to consider:
+고려할 시차 기간 수를 지정한다:
 
 ```r
 etable(feols(
@@ -15895,11 +15893,11 @@ etable(feols(
 
 ```
 
-Conley Spatial Correlation: `vcov = conley ~ latitude + longitude`
+Conley 공간 상관: `vcov = conley ~ latitude + longitude`
 
-To specify a distance cutoff: `vcov = vcov_conley(lat = "lat", lon = "long", cutoff = 100, distance = "spherical")`
+거리 임계값을 지정하려면: `vcov = vcov_conley(lat = "lat", lon = "long", cutoff = 100, distance = "spherical")`
 
-Using Standard Errors from the `sandwich` Package
+`sandwich` 패키지의 표준오차 사용
 
 ```r
 etable(feols(
@@ -15911,9 +15909,9 @@ etable(feols(
 
 ```
 
-Small Sample Correction
+소표본 보정(Small Sample Correction)
 
-Apply small sample adjustments using `ssc()`:
+`ssc()`를 사용하여 소표본 보정을 적용한다:
 
 ```r
 etable(feols(
@@ -15924,45 +15922,45 @@ etable(feols(
 
 ```
 
-This corrects for bias when working with small samples.
+이는 소표본으로 작업할 때 발생하는 편향을 보정한다.
 
 
-### Choosing the Right Type of Data
+### 올바른 데이터 유형 선택
 
-Selecting the appropriate data type depends on:
+적절한 데이터 유형의 선택은 다음에 달려 있다:
 
-1. Research Questions: Do you need to understand changes over time at the individual level (panel) or just a snapshot comparison at one point (cross-sectional)?
+1. 연구 질문: 개체 수준에서의 시간에 따른 변화(패널)를 이해해야 하는가, 아니면 한 시점의 단면 비교(횡단면)만 필요한가?
 
-2. Resources: Longitudinal or panel studies can be resource-intensive.
+2. 자원: 종단 또는 패널 연구는 많은 자원이 소요될 수 있다.
 
-3. Time Constraints: If you need fast results, cross-sectional or repeated cross-sectional might be more practical.
+3. 시간 제약: 빠른 결과가 필요하다면 횡단면 또는 반복 횡단면 데이터가 더 실용적일 수 있다.
 
-4. Analytical Goals: Time-series forecasting, causal inference, or descriptive comparison each has different data requirements.
+4. 분석 목표: 시계열 예측, 인과추론, 기술적 비교는 각각 서로 다른 데이터 요건을 가진다.
 
-5. Availability: Sometimes only secondary or repeated cross-sectional data is available, which constrains the design.
+5. 가용성: 때로는 2차 데이터나 반복 횡단면 데이터만 구할 수 있으며, 이것이 연구 설계를 제약한다.
 
 
-### Data Quality and Ethical Considerations
+### 데이터 품질과 윤리적 고려 사항
 
-Regardless of data type, data quality is crucial. Poor data, whether incomplete, biased, or improperly measured, can lead to incorrect conclusions. Researchers should:
+데이터 유형과 무관하게 데이터 품질은 매우 중요하다. 불완전하거나 편향되거나 잘못 측정된 불량 데이터는 잘못된 결론으로 이어질 수 있다. 연구자는 다음을 수행해야 한다:
 
-- Ensure Validity and Reliability: Use well-designed instruments and consistent measurement techniques.
+- 타당도와 신뢰도 확보: 잘 설계된 측정 도구와 일관된 측정 기법을 사용한다.
 
-- Address Missing Data: Apply appropriate imputation methods if feasible.
+- 결측 데이터 처리: 가능한 경우 적절한 대체(imputation) 방법을 적용한다.
 
-- Manage Attrition (in Panel Data): Consider weighting or sensitivity analyses to deal with dropouts.
+- (패널 데이터의) 탈락 관리: 표본 탈락을 다루기 위해 가중치 부여나 민감도 분석을 고려한다.
 
-- Check Representativeness: Especially in cross-sectional and repeated cross-sectional surveys, ensure sampling frames match the target population.
+- 대표성 확인: 특히 횡단면 및 반복 횡단면 조사에서 표집틀이 목표 모집단과 일치하는지 확인한다.
 
-- Protect Confidentiality and Privacy: Particularly in panel studies with repeated contact, store data securely and follow ethical guidelines.
+- 기밀성과 개인정보 보호: 특히 반복 접촉이 있는 패널 연구에서는 데이터를 안전하게 저장하고 윤리 지침을 준수한다.
 
-- Obtain Proper Consent: Inform participants about study details, usage of data, and rights to withdraw.
+- 적절한 동의 획득: 참여자에게 연구 세부 사항, 데이터 사용 방식, 철회 권리를 알린다.
 
-### Documenting Sample Construction 
+### 표본 구성 문서화
 
-Every empirical paper contains a sentence of the form "starting from 1. million records, we drop observations with missing prices, merge in firm characteristics, and arrive at an analysis sample of 214,." That sentence compresses a long chain of joins and filters, and each link in the chain is a place where the sample can silently change in ways that matter. A many-to-many merge can duplicate rows and inflate the sample; an inner join can drop the very units whose absence biases the estimate; a filter written for one wave of the data can behave differently on the next. Reviewers, replicators, and, in litigation support work, opposing experts will ask exactly how the analysis sample was built, and "rerun the script and see" is not an acceptable answer.
+모든 실증 논문에는 "100만 건의 레코드에서 시작하여 가격이 결측된 관측치를 제외하고 기업 특성을 병합한 뒤 214,000건의 분석 표본에 도달했다"와 같은 문장이 포함된다. 이 문장은 긴 조인(join)과 필터(filter)의 연쇄를 압축한 것이며, 각 연결 고리는 표본이 중요한 방식으로 소리 없이 바뀔 수 있는 지점이다. 다대다 병합은 행을 중복시켜 표본을 부풀릴 수 있고, 내부 조인(inner join)은 빠졌을 때 추정치에 편향을 일으키는 개체들을 제거할 수 있으며, 특정 웨이브의 데이터에 맞게 작성된 필터는 다음 웨이브에서 다르게 작동할 수 있다. 심사자, 재현 연구자, 그리고 소송 지원 업무에서는 상대측 전문가가 분석 표본이 정확히 어떻게 구축되었는지 물을 것이며, "스크립트를 다시 실행해서 확인해 보라"는 받아들여질 수 없는 답변이다.
 
-The discipline that solves this is an audit trail: a table that records, for every join and filter, how many rows entered, how many left, and why. Producing it by hand invites transcription errors, but a small wrapper around the usual `dplyr` verbs can generate it automatically. The utility below wraps a data frame in a `TrackedData` object whose join and filter methods log every step.
+이 문제를 해결하는 원칙이 바로 감사 추적(audit trail)이다. 즉, 모든 조인과 필터에 대해 몇 개의 행이 들어오고 몇 개가 나갔으며 그 이유가 무엇인지를 기록한 표이다. 이를 수작업으로 작성하면 전사 오류가 생기기 쉽지만, 일반적인 `dplyr` 동사를 감싸는 작은 래퍼(wrapper)로 이를 자동 생성할 수 있다. 아래 유틸리티는 데이터 프레임을 `TrackedData` 객체로 감싸며, 이 객체의 조인 및 필터 메서드는 모든 단계를 기록한다.
 
 ```r
 library(dplyr)
@@ -16018,7 +16016,7 @@ get_data <- function(tracked) tracked$data
 get_log  <- function(tracked) tracked$log
 ```
 
-Because `dplyr`'s verbs are S generics, the wrapped object slots into an ordinary pipeline. The example below merges a survey with purchase records and demographics, then applies the analysis filters.
+`dplyr`의 동사는 S 제네릭(generic)이므로, 감싸진 객체는 일반적인 파이프라인에 그대로 들어맞는다. 아래 예제는 설문조사를 구매 기록 및 인구통계와 병합한 뒤 분석 필터를 적용한다.
 
 ```r
 set.seed(1)
@@ -16034,7 +16032,7 @@ sample_log <- track_data(survey, label = "survey responses") |>
 get_log(sample_log)
 ```
 
-The log is already a publishable supplementary table. A waterfall chart makes the same information legible at a glance, which is useful in presentations and in reports for non-technical audiences.
+이 로그만으로도 이미 출판 가능한 부록 표가 된다. 폭포수 차트(waterfall chart)를 사용하면 동일한 정보를 한눈에 파악할 수 있으며, 이는 발표 자료나 비기술적 독자를 위한 보고서에서 유용하다.
 
 ```r
 plot_waterfall <- function(log_df) {
@@ -16066,7 +16064,7 @@ plot_waterfall <- function(log_df) {
 plot_waterfall(get_log(sample_log))
 ```
 
-Three habits make the audit trail most useful. First, log the reason for each filter in words at the moment the code is written, not after the fact; the description column is the difference between an audit trail and a row count. Second, treat any step with an unexpected sign as a bug until proven otherwise: a left join should never change the row count, so a positive change there is the signature of a duplicated key on the right-hand table. Third, archive the log alongside the analysis output, so that when the raw data are refreshed the two logs can be diffed line by line. The same table doubles as the attrition documentation that journals increasingly require and that expert reports in litigation must provide as a matter of course.
+세 가지 습관이 감사 추적을 가장 유용하게 만든다. 첫째, 사후가 아니라 코드를 작성하는 순간에 각 필터의 이유를 말로 기록한다. 설명(description) 열이 바로 단순한 행 개수 집계와 감사 추적의 차이이다. 둘째, 예상치 못한 부호를 가진 단계는 그렇지 않음이 입증될 때까지 버그로 취급한다. 왼쪽 조인(left join)은 절대로 행 개수를 바꾸지 않아야 하므로, 거기서 양의 변화가 나타나면 오른쪽 테이블에 중복된 키가 있다는 신호이다. 셋째, 원시 데이터가 갱신될 때 두 로그를 줄 단위로 비교(diff)할 수 있도록 분석 결과물과 함께 로그를 보관한다. 동일한 표는 학술지들이 점점 더 많이 요구하는 탈락(attrition) 문서화 역할과 소송 전문가 보고서에서 당연히 제공해야 하는 문서화 역할을 겸한다.
 
 <!-- ========================================= -->
 <!-- Chapter: 11.5-time-series.Rmd -->
@@ -25934,82 +25932,82 @@ GPT-4, Claude와 같은 거대언어모델(LLM)을 활용하여 설문 응답을
 
 ## 분산 분석 
 
-Analysis of Variance (ANOVA) forms a critical link between experimental design and statistical inference, and this chapter offers an in-depth look at its theoretical foundations and practical applications. Beginning with the [Completely Randomized Design](#sec-completely-randomized-design), the chapter introduces the partitioning of variance and the F-test, using intuitive visualizations and algebraic expressions. Advanced designs such as [randomized blocks](#sec-randomized-block-designs) and [nested designs](#sec-nested-designs) are then developed, followed by nonparametric approaches that relax assumptions about normality and homogeneity. The mathematics behind ANOVA is derived in detail, including the expected mean squares and orthogonal decomposition of variance. Emphasis is placed on correct interpretation of $p$-values and effect sizes. The chapter concludes with guidance on sample size planning and the introduction of covariance models.
+분산분석(Analysis of Variance, ANOVA)은 실험설계와 통계적 추론을 잇는 핵심 연결고리이며, 이 장에서는 ANOVA의 이론적 토대와 실용적 응용을 심도 있게 다룬다. [완전무작위설계(Completely Randomized Design)](#sec-completely-randomized-design)에서 출발하여 직관적인 시각화와 대수적 표현을 통해 분산의 분할과 F-검정을 소개한다. 이어서 [무작위블록설계(randomized blocks)](#sec-randomized-block-designs)와 [내포설계(nested designs)](#sec-nested-designs) 같은 고급 설계를 전개하고, 정규성 및 등분산성 가정을 완화하는 비모수적 접근법을 다룬다. 기댓값 평균제곱(expected mean squares)과 분산의 직교 분해를 포함해 ANOVA의 수학적 배경을 상세히 유도한다. 특히 $p$-값과 효과크기(effect size)의 올바른 해석을 강조한다. 마지막으로 표본 크기 계획에 대한 지침과 공분산 모형의 소개로 장을 마무리한다.
 
-ANOVA shares its underlying mechanism with linear regression. However, ANOVA approaches the analysis from a different perspective, making it particularly useful for studying qualitative variables and designed experiments.
+ANOVA는 선형회귀와 기본 메커니즘을 공유한다. 그러나 ANOVA는 다른 관점에서 분석에 접근하기 때문에 질적 변수와 설계된 실험을 연구할 때 특히 유용하다.
 
-Key Terminology
+주요 용어
 
-- Factor: An explanatory or predictor variable studied in an experiment.
-- Treatment (Factor Level): A specific value or category of a factor applied to an experimental unit.
-- Experimental Unit: The entity (e.g., person, animal, material) subjected to treatments and providing a response.
-- Single-Factor Experiment: An experiment with only one explanatory variable.
-- Multifactor Experiment: An experiment involving multiple explanatory variables.
-- Classification Factor: A factor that is not controlled by the experimenter (common in observational studies).
-- Experimental Factor: A factor that is directly assigned by the experimenter.
+- 요인(Factor): 실험에서 연구하는 설명변수 또는 예측변수다.
+- 처치(Treatment, 요인 수준): 실험단위에 적용되는 요인의 특정 값 또는 범주다.
+- 실험단위(Experimental Unit): 처치를 적용받고 반응값을 제공하는 개체(예: 사람, 동물, 물질)다.
+- 단일요인 실험(Single-Factor Experiment): 설명변수가 하나뿐인 실험이다.
+- 다요인 실험(Multifactor Experiment): 여러 개의 설명변수가 포함된 실험이다.
+- 분류요인(Classification Factor): 실험자가 통제하지 않는 요인이다(관찰연구에서 흔하다).
+- 실험요인(Experimental Factor): 실험자가 직접 배정하는 요인이다.
 
-A well-designed experiment requires careful planning in the following areas:
+잘 설계된 실험을 위해서는 다음 영역에서 신중한 계획이 필요하다:
 
-- Choice of treatments: Selecting factor levels to be tested.
-- Selection of experimental units: Ensuring an appropriate sample.
-- Treatment assignment: Avoiding selection bias through proper randomization.
-- Measurement: Minimizing measurement bias and considering blinding when necessary.
+- 처치의 선택: 검정할 요인 수준을 선정한다.
+- 실험단위의 선정: 적절한 표본을 확보한다.
+- 처치 배정: 적절한 무작위화(randomization)를 통해 선택 편향을 방지한다.
+- 측정: 측정 편향을 최소화하고 필요할 때 눈가림(blinding)을 고려한다.
 
-Advancements in Experimental Design
+실험설계의 발전
 
-1. Factorial Experiments: 
- - Investigate multiple factors simultaneously.
- - Allow for the study of interactions between factors.
-2. Replication: 
- - Repeating experiments increases statistical power.
- - Helps estimate mean squared error.
-3. Randomization: 
- - Introduced formally by R.A. Fisher in the early 1900s.
- - Ensures that treatment assignment is not systematically biased.
- - Helps eliminate confounding effects due to time, space, or other lurking variables.
-4. Local Control (Blocking/Stratification): 
- - Reduces experimental error by controlling for known sources of variability.
- - Increases power by grouping similar experimental units together before randomizing treatments.
+1. 요인실험(Factorial Experiments): 
+ - 여러 요인을 동시에 조사한다.
+ - 요인 간 상호작용을 연구할 수 있게 한다.
+2. 반복(Replication): 
+ - 실험을 반복하면 통계적 검정력이 높아진다.
+ - 평균제곱오차(MSE)를 추정하는 데 도움이 된다.
+3. 무작위화(Randomization): 
+ - 1900년대 초 R.A. 피셔(Fisher)에 의해 공식적으로 도입되었다.
+ - 처치 배정이 체계적으로 편향되지 않도록 보장한다.
+ - 시간, 공간 또는 기타 잠재변수로 인한 교란효과를 제거하는 데 도움이 된다.
+4. 국소통제(Local Control, 블록화/층화): 
+ - 알려진 변동 원인을 통제하여 실험오차를 줄인다.
+ - 처치를 무작위화하기 전에 유사한 실험단위를 함께 묶어 검정력을 높인다.
 
-Randomization also helps eliminate correlations due to time and space.
+무작위화는 시간과 공간에 따른 상관관계를 제거하는 데도 도움이 된다.
 
 
-### Completely Randomized Design 
+### 완전무작위설계 (Completely Randomized Design) 
 
-A Completely Randomized Design (CRD) is the simplest type of experimental design, where experimental units are randomly assigned to treatments.
+완전무작위설계(CRD)는 실험단위를 처치에 무작위로 배정하는 가장 단순한 형태의 실험설계다.
 
-Consider a treatment factor $A$ with $a \geq 2$ treatment levels. Each experimental unit is randomly assigned to one of these levels. The number of units in each group can be:
+처치 수준이 $a \geq 2$개인 처치 요인 $A$를 고려하자. 각 실험단위는 이 수준 중 하나에 무작위로 배정된다. 각 집단의 개체 수는 다음과 같을 수 있다:
 
-- Balanced: All groups have equal sample sizes $n$.
-- Unbalanced: Groups have different sample sizes $n_i$ (for $i = 1, ..., a$).
+- 균형(Balanced): 모든 집단의 표본 크기가 $n$으로 같다.
+- 불균형(Unbalanced): 집단마다 표본 크기 $n_i$($i = 1, ..., a$)가 다르다.
 
-The total sample size is given by:
+총 표본 크기는 다음과 같이 주어진다:
 $$
 N = \sum_{i=1}^{a} n_i
 $$
 
-The number of possible assignments of units to treatments is:
+실험단위를 처치에 배정할 수 있는 가능한 경우의 수는 다음과 같다:
 
 $$
 k = \frac{N!}{n_1! n_2! \dots n_a!}
 $$
 
-Each assignment has an equal probability of being selected: $1/k$. The response of each experimental unit is denoted as $Y_{ij}$, where:
+각 배정이 선택될 확률은 $1/k$로 동일하다. 각 실험단위의 반응값은 $Y_{ij}$로 표기하며, 여기서:
 
-- $i$ indexes the treatment group.
-- $j$ indexes the individual unit within treatment $i$.
+- $i$는 처치 집단의 색인이다.
+- $j$는 처치 $i$ 내 개별 단위의 색인이다.
 
-| Treatment | 1 | 2 | ... | a |
+| 처치 | 1 | 2 | ... | a |
 |-------------|----------------|----------------|-----|----------------|
 | | $Y_{11}$ | $Y_{21}$ | ... | $Y_{a1}$ |
 | | $Y_{12}$ | ... | ... | ... |
 | | ... | ... | ... | ... |
-| Sample Mean | $\bar{Y_{1.}}$ | $\bar{Y_{2.}}$ | ... | $\bar{Y_{a.}}$ |
-| Sample SD | $s_1$ | $s_2$ | ... | $s_a$ |
+| 표본평균 | $\bar{Y_{1.}}$ | $\bar{Y_{2.}}$ | ... | $\bar{Y_{a.}}$ |
+| 표본표준편차 | $s_1$ | $s_2$ | ... | $s_a$ |
 
-: Treatment Response Table
+: 처치 반응값 표
 
-Where:
+여기서:
 
 $$
 \bar{Y_{i.}} = \frac{1}{n_i} \sum_{j=1}^{n_i} Y_{ij}
@@ -26019,18 +26017,18 @@ $$
 s_i^2 = \frac{1}{n_i - 1} \sum_{j=1}^{n_i} (Y_{ij} - \bar{Y_{i.}})^2
 $$
 
-The grand mean is:
+전체 평균(grand mean)은 다음과 같다:
 
 $$
 \bar{Y_} = \frac{1}{N} \sum_{i} \sum_{j} Y_{ij}
 $$
 
 
-#### Single-Factor Fixed Effects ANOVA 
+#### 단일요인 고정효과 분산분석 (Single-Factor Fixed Effects ANOVA) 
 
-Also known as One-Way ANOVA or ANOVA Type I Model.
+일원배치 분산분석(One-Way ANOVA) 또는 ANOVA 제1형(Type I) 모형이라고도 한다.
 
-The total variability in the response variable $Y_{ij}$ can be decomposed as follows:
+반응변수 $Y_{ij}$의 총변동성은 다음과 같이 분해할 수 있다:
 
 $$
 \begin{aligned}
@@ -26039,78 +26037,78 @@ Y_{ij} - \bar{Y_} &= Y_{ij} - \bar{Y}_ + \bar{Y}_{i.} - \bar{Y}_{i.} \\
 \end{aligned}
 $$
 
-where:
+여기서:
 
-- The first term represents between-treatment variability (deviation of treatment means from the grand mean).
-- The second term represents within-treatment variability (deviation of observations from their treatment mean).
+- 첫 번째 항은 처치 간 변동성(전체 평균으로부터 처치 평균의 편차)을 나타낸다.
+- 두 번째 항은 처치 내 변동성(해당 처치 평균으로부터 관측값의 편차)을 나타낸다.
 
-Thus, we partition the total sum of squares (SSTO) as:
+따라서 총제곱합(SSTO)을 다음과 같이 분할한다:
 
 $$
 \sum_{i} \sum_{j} (Y_{ij} - \bar{Y_})^2 = \sum_{i} n_i (\bar{Y_{i.}} - \bar{Y_})^2 + \sum_{i} \sum_{j} (Y_{ij} - \bar{Y_{i.}})^2
 $$
 
-Or equivalently:
+또는 동등하게:
 
 $$
 SSTO = SSTR + SSE
 $$
 
-Where:
+여기서:
 
-- SSTO (Total SS): Total variability in the data.
-- SSTR (Treatment SS): Variability due to differences between treatment means.
-- SSE (Error SS): Variability within treatments (unexplained variance).
+- SSTO (총제곱합, Total SS): 데이터의 총변동성이다.
+- SSTR (처치제곱합, Treatment SS): 처치 평균 간 차이로 인한 변동성이다.
+- SSE (오차제곱합, Error SS): 처치 내 변동성(설명되지 않은 분산)이다.
 
-Degrees of freedom (d.f.):
+자유도(d.f.):
 
 $$
 (N-1) = (a-1) + (N-a)
 $$
 
-where we lose a degree of freedom for the total corrected SSTO because of the estimation of the mean ($\sum_i \sum_j (Y_{ij} - \bar{Y}_ )= 0$) and for the SSTR ($\sum_i n_i (\bar{Y}_{i.} - \bar{Y}_) = 0$)
+총 보정 제곱합 SSTO에서는 평균 추정으로 인해 자유도 1을 잃고($\sum_i \sum_j (Y_{ij} - \bar{Y}_ )= 0$), SSTR에서도 자유도 1을 잃는다($\sum_i n_i (\bar{Y}_{i.} - \bar{Y}_) = 0$).
 
-Mean squares:
+평균제곱(Mean squares):
 
 $$
 MSTR = \frac{SSTR}{a-1}, \quad MSR = \frac{SSE}{N-a}
 $$
 
-| Source of Variation | SS | df | MS |
+| 변동 원인 | SS | df | MS |
 |---------------------------|---------------------------------------------|-------|--------------|
-| Between Treatments | $\sum_{i}n_i (\bar{Y_{i.}}-\bar{Y_})^2$ | $a-1$ | $SSTR/(a-1)$ |
-| Error (within treatments) | $\sum_{i}\sum_{j}(Y_{ij}-\bar{Y_{i.}})^2$ | $N-a$ | $SSE/(N-a)$ |
-| Total (corrected) | $\sum_{i}n_i (\bar{Y_{i.}}-\bar{Y_})^2$ | $N-1$ | |
+| 처치 간(Between Treatments) | $\sum_{i}n_i (\bar{Y_{i.}}-\bar{Y_})^2$ | $a-1$ | $SSTR/(a-1)$ |
+| 오차(처치 내, Error) | $\sum_{i}\sum_{j}(Y_{ij}-\bar{Y_{i.}})^2$ | $N-a$ | $SSE/(N-a)$ |
+| 총계(보정, Total) | $\sum_{i}n_i (\bar{Y_{i.}}-\bar{Y_})^2$ | $N-1$ | |
 
-: ANOVA Table
+: 분산분석표(ANOVA Table)
 
-For a linear model interpretation of ANOVA, we have either
+ANOVA의 선형모형 해석에는 다음 두 가지가 있다:
 
-1. Cell Means Model
-2. Treatment Effect (Factor Effects Model)
+1. 셀 평균 모형(Cell Means Model)
+2. 처치효과 모형(Treatment Effect / Factor Effects Model)
 
 
-##### Cell Means Model 
+##### 셀 평균 모형 (Cell Means Model) 
 
-The cell means model describes the response as:
+셀 평균 모형은 반응값을 다음과 같이 기술한다:
 
 $$
 Y_{ij} = \mu_i + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $Y_{ij}$: Response for unit $j$ in treatment $i$.
-- $\mu_i$: Fixed population mean for treatment $i$.
-- $\epsilon_{ij} \sim N(0, \sigma^2)$: Independent errors.
+- $Y_{ij}$: 처치 $i$에서 단위 $j$의 반응값이다.
+- $\mu_i$: 처치 $i$의 고정된 모평균이다.
+- $\epsilon_{ij} \sim N(0, \sigma^2)$: 독립 오차다.
 - $E(Y_{ij}) = \mu_i$, $\text{Var}(Y_{ij}) = \sigma^2$.
 
-All observations are assumed to have equal variance across treatments.
+모든 관측값은 처치 전반에 걸쳐 동일한 분산을 가진다고 가정한다.
 
 
-Example: ANOVA with $a = 3$ Treatments
+예제: 처치가 $a = 3$개인 ANOVA
 
-Consider a case with three treatments ($a = 3$), where each treatment has two replicates ($n_1 = n_2 = n_3 = 2$). The response vector can be expressed in matrix form as:
+세 개의 처치($a = 3$)가 있고 각 처치에 두 번의 반복($n_1 = n_2 = n_3 = 2$)이 있는 경우를 고려하자. 반응 벡터는 행렬 형태로 다음과 같이 표현할 수 있다:
 
 $$
 \begin{aligned}
@@ -26146,14 +26144,14 @@ Y_{32}\\
 \end{aligned}
 $$
 
-where:
+여기서:
 
-- $X_{k,ij} = 1$ if the $k$-th treatment is applied to unit $(i,j)$.
-- $X_{k,ij} = 0$ otherwise.
+- 단위 $(i,j)$에 $k$번째 처치가 적용되면 $X_{k,ij} = 1$이다.
+- 그렇지 않으면 $X_{k,ij} = 0$이다.
 
-Note: There is no intercept term in this model.
+참고: 이 모형에는 절편 항이 없다.
 
-The least squares estimator for $\beta$ is given by:
+$\beta$의 최소제곱 추정량은 다음과 같이 주어진다:
 
 $$
 \begin{aligned}
@@ -26182,15 +26180,15 @@ Y_3\\
 \end{array}\right] 
 \end{aligned} 
 $$
-Thus, the estimated treatment means are:
+따라서 추정된 처치 평균은 다음과 같다:
 
 $$
 \hat{\mu}_i = \bar{Y_i}, \quad i = 1,,
 $$
 
-This estimator $\mathbf{b} = [\bar{Y_1}, \bar{Y_2}, \bar{Y_3}]'$ is the best linear unbiased estimator (BLUE) for $\beta$ (i.e., $E(\mathbf{b}) = \beta$)
+이 추정량 $\mathbf{b} = [\bar{Y_1}, \bar{Y_2}, \bar{Y_3}]'$는 $\beta$에 대한 최량선형비편향추정량(BLUE)이다(즉, $E(\mathbf{b}) = \beta$).
 
-Since $\mathbf{b} \sim N(\beta, \sigma^2 (\mathbf{X'X})^)$, the variance of the estimated treatment means is:
+$\mathbf{b} \sim N(\beta, \sigma^2 (\mathbf{X'X})^)$이므로 추정된 처치 평균의 분산은 다음과 같다:
 
 $$
 var(\mathbf{b}) = \sigma^2(\mathbf{X'X})^ = \sigma^2
@@ -26201,13 +26199,13 @@ var(\mathbf{b}) = \sigma^2(\mathbf{X'X})^ = \sigma^2
 \end{array}\right]
 $$
 
-Thus, the variance of each estimated treatment mean is:
+따라서 각 추정된 처치 평균의 분산은 다음과 같다:
 
 $$
 var(b_i) = var(\hat{\mu}_i) = \frac{\sigma^2}{n_i}, \quad i = 1,,
 $$
 
-The mean squared error (MSE) is given by:
+평균제곱오차(MSE)는 다음과 같이 주어진다:
 
 $$
 \begin{aligned}
@@ -26217,7 +26215,7 @@ MSE
 \end{aligned}
 $$
 
-where $s_i^2 = \dfrac{1}{n_i - 1} \sum_{j=1}^{n_i} (Y_{ij} - \overline{Y}_{i\cdot})^2$ is the sample variance within treatment $i$.
+여기서 $s_i^2 = \dfrac{1}{n_i - 1} \sum_{j=1}^{n_i} (Y_{ij} - \overline{Y}_{i\cdot})^2$는 처치 $i$ 내 표본분산이다.
 
 <!-- $$
 -->
@@ -26241,98 +26239,98 @@ where $s_i^2 = \dfrac{1}{n_i - 1} \sum_{j=1}^{n_i} (Y_{ij} - \overline{Y}_{i\cdo
 <!-- $$
 -->
 
-where $s_i^2$ is the sample variance within the $i$-th treatment group.
+여기서 $s_i^2$는 $i$번째 처치 집단 내 표본분산이다.
 
-Since $E(s_i^2) = \sigma^2$, we get:
+$E(s_i^2) = \sigma^2$이므로 다음을 얻는다:
 
 $$
 E(MSE) = \frac{1}{N-a} \sum_{i} (n_i-1) \sigma^2 = \sigma^2
 $$
 
-Thus, MSE is an unbiased estimator of $\sigma^2$, regardless of whether the treatment means are equal.
+따라서 MSE는 처치 평균이 같은지 여부와 관계없이 $\sigma^2$의 비편향추정량이다.
 
 
-The expected mean square for treatments (MSTR) is:
+처치의 기댓값 평균제곱(MSTR)은 다음과 같다:
 
 $$
 E(MSTR) = \sigma^2 + \frac{\sum_{i} n_i (\mu_i - \mu_.)^2}{a-1}
 $$
 
-where:
+여기서:
 
 $$
 \mu_. = \frac{\sum_{i=1}^{a} n_i \mu_i}{\sum_{i=1}^{a} n_i}
 $$
 
-If all treatment means are equal ($\mu_1 = \mu_2 = \dots = \mu_a = \mu_.$), then:
+모든 처치 평균이 같으면($\mu_1 = \mu_2 = \dots = \mu_a = \mu_.$), 다음과 같다:
 
 $$
 E(MSTR) = \sigma^2
 $$
 
 
-$F$-Test for Equality of Treatment Means
+처치 평균의 동일성에 대한 $F$-검정
 
-We test the null hypothesis:
+다음 귀무가설을 검정한다:
 
 $$
 H_0: \mu_1 = \mu_2 = \dots = \mu_a
 $$
 
-against the alternative:
+대립가설은 다음과 같다:
 
 $$
-H_a: \text{at least one } \mu_i \text{ differs}
+H_a: \text{적어도 하나의 } \mu_i \text{가 다르다}
 $$
 
-The test statistic is:
+검정통계량은 다음과 같다:
 
 $$
 F = \frac{MSTR}{MSE}
 $$
 
-- Large values of $F$ suggest rejecting $H_0$ (since MSTR will be larger than MSE when $H_a$ is true).
-- Values of $F$ near 1 suggest that we fail to reject $H_0$.
+- $F$값이 크면 $H_0$을 기각하는 근거가 된다($H_a$가 참일 때 MSTR이 MSE보다 크기 때문이다).
+- $F$값이 1에 가까우면 $H_0$을 기각하지 못함을 시사한다.
 
-Since $MSTR$ and $MSE$ are independent chi-square random variables scaled by their degrees of freedom, under $H_0$:
+$MSTR$과 $MSE$는 자유도로 나눈 독립 카이제곱 확률변수이므로 $H_0$ 하에서:
 
 $$
 F \sim F_{(a-1, N-a)}
 $$
 
-Decision Rule:
+기각역(결정 규칙):
 
-- If $F \leq F_{(a-1, N-a;1-\alpha)}$, fail to reject $H_0$.
-- If $F \geq F_{(a-1, N-a;1-\alpha)}$, reject $H_0$.
+- $F \leq F_{(a-1, N-a;1-\alpha)}$이면 $H_0$을 기각하지 않는다.
+- $F \geq F_{(a-1, N-a;1-\alpha)}$이면 $H_0$을 기각한다.
 
 
-If there are only two treatments ($a = 2$), the ANOVA $F$-test reduces to the two-sample $t$-test:
+처치가 두 개뿐이면($a = 2$), ANOVA $F$-검정은 이표본 $t$-검정으로 축약된다:
 
 $$
 F = t^2
 $$
 
-where:
+여기서:
 
 $$
 t = \frac{\bar{Y_1} - \bar{Y_2}}{\sqrt{MSE \left(\frac{1}{n_1} + \frac{1}{n_2} \right)}}
 $$
 
 
-##### Treatment Effects
+##### 처치효과 모형 (Treatment Effects)
 
-Besides [cell means model](#sec-cell-means-model), we have another way to formalize one-way ANOVA:
+[셀 평균 모형](#sec-cell-means-model) 외에도 일원배치 ANOVA를 공식화하는 또 다른 방법이 있다:
 
 $$Y_{ij} = \mu + \tau_i + \epsilon_{ij}$$
 
-where:
+여기서:
 
-- $Y_{ij}$ is the $j$-th response for the $i$-th treatment.
-- $\tau_i$ is the $i$-th treatment effect.
-- $\mu$ is the constant component common to all observations.
-- $\epsilon_{ij}$ are independent random errors, assumed to be normally distributed: $\epsilon_{ij} \sim N(0, \sigma^2)$.
+- $Y_{ij}$는 $i$번째 처치의 $j$번째 반응값이다.
+- $\tau_i$는 $i$번째 처치효과다.
+- $\mu$는 모든 관측값에 공통인 상수 성분이다.
+- $\epsilon_{ij}$는 정규분포 $\epsilon_{ij} \sim N(0, \sigma^2)$를 따른다고 가정하는 독립 확률오차다.
 
-For example, if we have $a = 3$ treatments and $n_1 = n_2 = n_3 = 2$ observations per treatment, the model representation is:
+예를 들어 처치가 $a = 3$개이고 처치당 관측값이 $n_1 = n_2 = n_3 = 2$개인 경우, 모형 표현은 다음과 같다:
 
 $$
 \begin{aligned}
@@ -26368,7 +26366,7 @@ Y_{32}\\
 \mathbf{y} &= \mathbf{X\beta} +\mathbf{\epsilon} 
 \end{aligned} 
 $$
-However, the matrix:
+그러나 다음 행렬은:
 
 $$
 \mathbf{X'X} = 
@@ -26382,59 +26380,59 @@ n_3 & 0 & 0 & n_3 \\
 \right)
 $$
 
-is singular, meaning $\mathbf{X'X}$ is not invertible. This results in an infinite number of possible solutions for $\mathbf{b}$.
+특이행렬(singular)이므로 $\mathbf{X'X}$는 역행렬이 존재하지 않는다. 이로 인해 $\mathbf{b}$에 대한 가능한 해가 무한히 많다.
 
-To resolve this, we impose restrictions on the parameters to ensure that $\mathbf{X}$ has full rank. Regardless of the restriction used, the expected value remains:
+이를 해결하기 위해 $\mathbf{X}$가 최대 계수(full rank)를 갖도록 모수에 제약조건을 부과한다. 어떤 제약조건을 사용하든 기댓값은 다음과 같다:
 
 $$
-E(Y_{ij}) = \mu + \tau_i = \mu_i = \text{mean response for the $i$-th treatment}
+E(Y_{ij}) = \mu + \tau_i = \mu_i = \text{$i$번째 처치의 평균 반응값}
 $$
 
 
-###### Restriction on Sum of Treatment Effects
+###### 처치효과의 합에 대한 제약조건
 
-One common restriction is:
+흔히 쓰이는 제약조건 중 하나는 다음과 같다:
 
 $$
 \sum_{i=1}^{a} \tau_i = 0
 $$
 
-which implies that:
+이는 다음을 의미한다:
 
 $$
 \mu = \frac{1}{a} \sum_{i=1}^{a} (\mu + \tau_i)
 $$
 
-meaning that $\mu$ represents the grand mean (the overall mean response across treatments).
+즉 $\mu$는 전체 평균(처치 전반의 평균 반응값)을 나타낸다.
 
-Each treatment effect can then be expressed as:
+그러면 각 처치효과는 다음과 같이 표현할 수 있다:
 
 $$
 \begin{aligned}
 \tau_i &= \mu_i - \mu \\
-&= \text{treatment mean} - \text{grand mean}
+&= \text{처치 평균} - \text{전체 평균}
 \end{aligned}
 $$
 
-Since $\sum_{i} \tau_i = 0$, we can solve for $\tau_a$ as:
+$\sum_{i} \tau_i = 0$이므로 $\tau_a$를 다음과 같이 풀 수 있다:
 
 $$
 \tau_a = -(\tau_1 + \tau_2 + \dots + \tau_{a-1})
 $$
 
-Thus, the mean for the $a$-th treatment is:
+따라서 $a$번째 처치의 평균은 다음과 같다:
 
 $$
 \mu_a = \mu + \tau_a = \mu - (\tau_1 + \tau_2 + \dots + \tau_{a-1})
 $$
 
-This reduces the number of parameters from $a + 1$ to just $a$, meaning we estimate:
+이로써 모수의 수가 $a + 1$개에서 $a$개로 줄어들며, 다음을 추정한다:
 
 $$
 \mu, \tau_1, \tau_2, ..., \tau_{a-1}
 $$
 
-Rewriting Equation eq-unsolvable:
+식 eq-unsolvable을 다시 쓰면 다음과 같다:
 
 \begin{equation}
 \begin{aligned}
@@ -26469,14 +26467,14 @@ Y_{32}\\
 \mathbf{y} &= \mathbf{X\beta} +\mathbf{\epsilon}
 \end{aligned}
 \end{equation}
-where $\beta = [\mu, \tau_1, \tau_2]'$.
+여기서 $\beta = [\mu, \tau_1, \tau_2]'$이다.
 
 
-###### Restriction on the First $\tau$
+###### 첫 번째 $\tau$에 대한 제약조건
 
-In R, the default parameterization in `lm()` for a one-way ANOVA model sets $\tau_1 = 0$. This effectively chooses the first treatment (or group) as a baseline or reference, making its treatment effect $\tau_1$ equal to zero.
+R에서 일원배치 ANOVA 모형에 `lm()`을 사용할 때의 기본 모수화(parameterization)는 $\tau_1 = 0$으로 설정한다. 이는 사실상 첫 번째 처치(또는 집단)를 기준선(baseline) 또는 참조집단(reference)으로 선택하여 처치효과 $\tau_1$을 0으로 만든다.
 
-Consider the last example with three treatments, each having two observations, $n_1 = n_2 = n_3 = 2$. Under the restriction $\tau_1 = 0$, the treatment means can be expressed as:
+세 개의 처치가 있고 각 처치에 두 개의 관측값($n_1 = n_2 = n_3 = 2$)이 있는 이전 예제를 고려하자. $\tau_1 = 0$ 제약조건 하에서 처치 평균은 다음과 같이 표현된다:
 
 $$
 \begin{aligned}
@@ -26486,9 +26484,9 @@ $$
 \end{aligned}
 $$
 
-Hence, $\mu$ becomes the mean response for the first treatment.
+따라서 $\mu$는 첫 번째 처치의 평균 반응값이 된다.
 
-We write the observations in vector form:
+관측값을 벡터 형태로 쓰면:
 
 $$
 \begin{aligned}
@@ -26530,7 +26528,7 @@ Y_{32}\\
 \end{aligned}
 $$
 
-where
+여기서
 
 $$
 \beta = 
@@ -26541,7 +26539,7 @@ $$
 \end{pmatrix}.
 $$
 
-The OLS estimator is:
+OLS 추정량은 다음과 같다:
 
 $$
 \mathbf{b}
@@ -26554,7 +26552,7 @@ $$
 = (\mathbf{X}'\mathbf{X})^\mathbf{X}'\mathbf{y}.
 $$
 
-In our specific case with equal sample sizes ($n_1=n_2=n_3=2$), the $(\mathbf{X}'\mathbf{X})^\mathbf{X}'\mathbf{y}$ calculation yields:
+표본 크기가 같은 이 특정 경우($n_1=n_2=n_3=2$)에 $(\mathbf{X}'\mathbf{X})^\mathbf{X}'\mathbf{y}$를 계산하면 다음과 같다:
 
 $$
 \begin{aligned}
@@ -26568,9 +26566,9 @@ $$
 \end{pmatrix}
 \end{aligned}
 $$
-where $\bar{Y}_{1\cdot}$, $\bar{Y}_{2\cdot}$, and $\bar{Y}_{3\cdot}$ are the sample means for treatments 1, 2, and 3, respectively.
+여기서 $\bar{Y}_{1\cdot}$, $\bar{Y}_{2\cdot}$, $\bar{Y}_{3\cdot}$는 각각 처치 1, 2, 3의 표본평균이다.
 
-Taking the expectation of $\mathbf{b}$ confirms:
+$\mathbf{b}$의 기댓값을 취하면 다음이 확인된다:
 
 $$
 E(\mathbf{b}) 
@@ -26590,7 +26588,7 @@ E(\mathbf{b})
 \end{pmatrix}.
 $$
 
-Recall that:
+다음을 상기하자:
 
 $$
 \text{Var}(\mathbf{b}) 
@@ -26598,7 +26596,7 @@ $$
 \sigma^2(\mathbf{X}'\mathbf{X})^.
 $$
 
-Hence,
+따라서:
 
 $$
 \begin{aligned}
@@ -26615,15 +26613,15 @@ $$
 $$
 
 
-##### Equivalence of Parameterizations
+##### 모수화의 동등성 (Equivalence of Parameterizations)
 
-Despite having different ways of writing the model, all three parameterizations yield the same ANOVA table:
+모형을 쓰는 방식은 다르지만, 세 가지 모수화는 모두 동일한 ANOVA 표를 산출한다:
 
-1. [Model 1](#sec-cell-means-model): $Y_{ij} = \mu_i + \epsilon_{ij}$.
-2. [Model 2](#restriction-on-sum-of-tau): $Y_{ij} = \mu + \tau_i + \epsilon_{ij}$ where $\sum_i \tau_i = 0$.
-3. [Model 3](#restriction-on-first-tau): $Y_{ij} = \mu + \tau_i + \epsilon_{ij}$ where $\tau_1 = 0$.
+1. [모형 1](#sec-cell-means-model): $Y_{ij} = \mu_i + \epsilon_{ij}$.
+2. [모형 2](#restriction-on-sum-of-tau): $Y_{ij} = \mu + \tau_i + \epsilon_{ij}$, 단 $\sum_i \tau_i = 0$.
+3. [모형 3](#restriction-on-first-tau): $Y_{ij} = \mu + \tau_i + \epsilon_{ij}$, 단 $\tau_1 = 0$.
 
-All three lead to the same fitted values, because
+세 모형 모두 동일한 적합값을 산출한다. 그 이유는 다음과 같다:
 
 $$
 \mathbf{\hat{Y}} = \mathbf{X}\bigl(\mathbf{X}'\mathbf{X}\bigr)^\mathbf{X}'\mathbf{Y}
@@ -26632,27 +26630,27 @@ $$
 $$
 
 
-##### ANOVA Table
+##### 분산분석표 (ANOVA Table)
 
-In Table표 2, the generic form of the ANOVA table is:
+표 2에서 ANOVA 표의 일반적인 형태는 다음과 같다:
 
 +-------------------------+-------------------------------------------------------------------------------------------------------------------------+-------+--------------------+--------------------+
-| Source of Variation | SS | df | MS | F |
+| 변동 원인 | SS | df | MS | F |
 +=========================+=========================================================================================================================+=======+====================+====================+
-| Between Treatments | $\sum_{i} n_i (\overline{Y}_{i\cdot} - \overline{Y}_{\cdot\cdot})^2 = \mathbf{Y}'(\mathbf{P} - \mathbf{P}_1)\mathbf{Y}$ | $a-1$ | $\frac{SSTR}{a-1}$ | $\frac{MSTR}{MSE}$ |
+| 처치 간 | $\sum_{i} n_i (\overline{Y}_{i\cdot} - \overline{Y}_{\cdot\cdot})^2 = \mathbf{Y}'(\mathbf{P} - \mathbf{P}_1)\mathbf{Y}$ | $a-1$ | $\frac{SSTR}{a-1}$ | $\frac{MSTR}{MSE}$ |
 +-------------------------+-------------------------------------------------------------------------------------------------------------------------+-------+--------------------+--------------------+
 
-| Error | $\sum_{i}\sum_{j}\bigl(Y_{ij} - \overline{Y}_{i\cdot}\bigr)^2 = \mathbf{e}'\mathbf{e}$ | $N-a$ | $\frac{SSE}{N-a}$ | |
+| 오차 | $\sum_{i}\sum_{j}\bigl(Y_{ij} - \overline{Y}_{i\cdot}\bigr)^2 = \mathbf{e}'\mathbf{e}$ | $N-a$ | $\frac{SSE}{N-a}$ | |
 | | | | | |
-| (within treatments) | | | | |
+| (처치 내) | | | | |
 +-------------------------+-------------------------------------------------------------------------------------------------------------------------+-------+--------------------+--------------------+
-| Total (corrected) | $\sum_{i}\sum_{j}(Y_{ij} - \overline{Y}_{\cdot\cdot})^2 = \mathbf{Y}'\mathbf{Y} - \mathbf{Y}'\mathbf{P}_1\mathbf{Y}$ | $N-1$ | | |
+| 총계(보정) | $\sum_{i}\sum_{j}(Y_{ij} - \overline{Y}_{\cdot\cdot})^2 = \mathbf{Y}'\mathbf{Y} - \mathbf{Y}'\mathbf{P}_1\mathbf{Y}$ | $N-1$ | | |
 +-------------------------+-------------------------------------------------------------------------------------------------------------------------+-------+--------------------+--------------------+
-: One-way ANOVA summary. 
+: 일원배치 ANOVA 요약. 
 
-where $\mathbf{P}_1 = \frac{1}{n}\mathbf{J}$, $n = \sum_i n_i$, and $\mathbf{J}$ is the all-ones matrix.
+여기서 $\mathbf{P}_1 = \frac{1}{n}\mathbf{J}$, $n = \sum_i n_i$이며, $\mathbf{J}$는 모든 원소가 1인 행렬이다.
 
-The $F$-statistic has $(a-1, N-a)$ degrees of freedom and the numeric value is unchanged under any of the three parameterizations. The slight difference lies in how we state the null hypothesis:
+$F$-통계량은 $(a-1, N-a)$ 자유도를 가지며, 그 수치는 세 모수화 중 어느 것을 사용해도 변하지 않는다. 약간의 차이는 귀무가설을 진술하는 방식에 있다:
 
 $$
 \begin{aligned}
@@ -26662,41 +26660,41 @@ H_0 &: \tau_1 = \tau_2 = \dots = \tau_a.
 \end{aligned}
 $$
 
-The $F$-test here serves as a preliminary analysis, to see if there is any difference at different factors. For more in-depth analysis, we consider different testing of treatment effects.
+여기서 $F$-검정은 서로 다른 요인 수준 간에 차이가 있는지 확인하는 예비 분석 역할을 한다. 더 심층적인 분석을 위해 처치효과에 대한 다양한 검정을 고려한다.
 
-##### Testing of Treatment Effects
+##### 처치효과의 검정 (Testing of Treatment Effects)
 
-- [Single Treatment Mean](#sec-single-treatment-mean-anova) $\mu_i$
-- [Differences Between Treatment Means](#sec-differences-between-treatment-means-anova)
-- [Contrast Among Treatment Means](#sec-contrast-among-treatment-means-anova)
-- [Linear Combination of Treatment Means](#sec-linear-combination-of-treatment-means-anova)
+- [단일 처치 평균](#sec-single-treatment-mean-anova) $\mu_i$
+- [처치 평균 간 차이](#sec-differences-between-treatment-means-anova)
+- [처치 평균 간 대비](#sec-contrast-among-treatment-means-anova)
+- [처치 평균의 선형결합](#sec-linear-combination-of-treatment-means-anova)
 
-###### Single Treatment Mean 
+###### 단일 처치 평균 (Single Treatment Mean) 
 
-For a single treatment group, the sample mean serves as an estimate of the population mean:
+단일 처치 집단의 경우 표본평균이 모평균의 추정량 역할을 한다:
 
 $$
 \hat{\mu_i} = \bar{Y}_{i.} 
 $$
 
-where:
+여기서:
 
-- $E(\bar{Y}_{i.}) = \mu_i$, indicating unbiasedness.
-- $var(\bar{Y}_{i.}) = \frac{\sigma^2}{n_i}$, estimated by $s^2(\bar{Y}_{i.}) = \frac{MSE}{n_i}$.
+- $E(\bar{Y}_{i.}) = \mu_i$이므로 비편향성을 나타낸다.
+- $var(\bar{Y}_{i.}) = \frac{\sigma^2}{n_i}$이며, 이는 $s^2(\bar{Y}_{i.}) = \frac{MSE}{n_i}$로 추정된다.
 
-Since the standardized test statistic
+표준화된 검정통계량
 
 $$
 T = \frac{\bar{Y}_{i.} - \mu_i}{s(\bar{Y}_{i.})}
 $$
 
-follows a $t$-distribution with $N-a$ degrees of freedom ($t_{N-a}$), a $(1-\alpha)100\%$ confidence interval for $\mu_i$ is:
+은 자유도가 $N-a$인 $t$-분포($t_{N-a}$)를 따르므로, $\mu_i$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음과 같다:
 
 $$
 \bar{Y}_{i.} \pm t_{1-\alpha/2;N-a} s(\bar{Y}_{i.})
 $$
 
-To test whether $\mu_i$ is equal to some constant $c$, we set up the hypothesis:
+$\mu_i$가 어떤 상수 $c$와 같은지 검정하려면 다음과 같이 가설을 설정한다:
 
 $$
 \begin{aligned}
@@ -26705,64 +26703,64 @@ $$
 \end{aligned}
 $$
 
-The test statistic:
+검정통계량:
 
 $$
 T = \frac{\bar{Y}_{i.} - c}{s(\bar{Y}_{i.})} \sim t_{N-a}
 $$
 
-Under $H_0$, we reject $H_0$ at the $\alpha$ level if:
+$H_0$ 하에서 다음이면 유의수준 $\alpha$에서 $H_0$을 기각한다:
 
 $$
 
 |T| > t_{1-\alpha/2;N-a}
 $$
 
-###### Differences Between Treatment Means 
+###### 처치 평균 간 차이 (Differences Between Treatment Means) 
 
-The difference between two treatment means, also called a pairwise comparison, is given by:
+쌍체 비교(pairwise comparison)라고도 하는 두 처치 평균 간의 차이는 다음과 같다:
 
 $$
 D = \mu_i - \mu_{i'}
 $$
 
-which is estimated by:
+이는 다음과 같이 추정된다:
 
 $$
 \hat{D} = \bar{Y}_{i.} - \bar{Y}_{i'.}
 $$
 
-This estimate is unbiased since:
+이 추정량은 다음이므로 비편향이다:
 
 $$
 E(\hat{D}) = \mu_i - \mu_{i'}
 $$
 
-Since $\bar{Y}_{i.}$ and $\bar{Y}_{i'.}$ are independent, the variance of $\hat{D}$ is:
+$\bar{Y}_{i.}$와 $\bar{Y}_{i'.}$는 독립이므로 $\hat{D}$의 분산은 다음과 같다:
 
 $$
 var(\hat{D}) = var(\bar{Y}_{i.}) + var(\bar{Y}_{i'.}) = \sigma^2 \left(\frac{1}{n_i} + \frac{1}{n_{i'}}\right)
 $$
 
-which is estimated by:
+이는 다음과 같이 추정된다:
 
 $$
 s^2(\hat{D}) = MSE \left(\frac{1}{n_i} + \frac{1}{n_{i'}}\right)
 $$
 
-Using the same inference structure as the [single treatment mean](#sec-single-treatment-mean-anova):
+[단일 처치 평균](#sec-single-treatment-mean-anova)과 동일한 추론 구조를 사용하면:
 
 $$
 \frac{\hat{D} - D}{s(\hat{D})} \sim t_{N-a}
 $$
 
-A $(1-\alpha)100\%$ confidence interval for $D$ is:
+$D$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음과 같다:
 
 $$
 \hat{D} \pm t_{1-\alpha/2;N-a} s(\hat{D})
 $$
 
-For hypothesis testing:
+가설검정을 위해:
 
 $$
 \begin{aligned}
@@ -26771,52 +26769,52 @@ $$
 \end{aligned}
 $$
 
-we use the test statistic:
+다음 검정통계량을 사용한다:
 
 $$
 T = \frac{\hat{D}}{s(\hat{D})} \sim t_{N-a}
 $$
 
-We reject $H_0$ at the $\alpha$ level if:
+다음이면 유의수준 $\alpha$에서 $H_0$을 기각한다:
 
 $$
 
 |T| > t_{1-\alpha/2;N-a}
 $$
 
-###### Contrast Among Treatment Means 
+###### 처치 평균 간 대비 (Contrast Among Treatment Means) 
 
-To generalize the comparison of two means, we introduce contrasts.
+두 평균의 비교를 일반화하기 위해 대비(contrast)를 도입한다.
 
-A contrast is a linear combination of treatment means:
+대비는 처치 평균들의 선형결합이다:
 
 $$
 L = \sum_{i=1}^{a} c_i \mu_i
 $$
 
-where the coefficients $c_i$ are non-random constants that satisfy the constraint:
+여기서 계수 $c_i$는 다음 제약조건을 만족하는 비확률적 상수다:
 
 $$
 \sum_{i=1}^{a} c_i = 0
 $$
 
-This ensures that contrasts focus on relative comparisons rather than absolute magnitudes.
+이를 통해 대비는 절대적 크기가 아니라 상대적 비교에 초점을 맞추게 된다.
 
-An unbiased estimator of $L$ is given by:
+$L$의 비편향추정량은 다음과 같이 주어진다:
 
 $$
 \hat{L} = \sum_{i=1}^{a} c_i \bar{Y}_{i.}
 $$
 
-Since expectation is a linear operator:
+기댓값은 선형 연산자이므로:
 
 $$
 E(\hat{L}) = \sum_{i=1}^{a} c_i E(\bar{Y}_{i.}) = \sum_{i=1}^{a} c_i \mu_i = L
 $$
 
-Thus, $\hat{L}$ is an unbiased estimator of $L$.
+따라서 $\hat{L}$은 $L$의 비편향추정량이다.
 
-Since the sample means $\bar{Y}_{i.}$ are independent, the variance of $\hat{L}$ is:
+표본평균 $\bar{Y}_{i.}$들은 독립이므로 $\hat{L}$의 분산은 다음과 같다:
 
 $$
 \begin{aligned}
@@ -26827,63 +26825,63 @@ var(\hat{L}) &= var\left(\sum_{i=1}^a c_i \bar{Y}_{i.} \right) \\
 \end{aligned}
 $$
 
-Since $\sigma^2$ is unknown, we estimate it using the mean squared error:
+$\sigma^2$는 미지이므로 평균제곱오차를 사용하여 추정한다:
 
 $$
 s^2(\hat{L}) = MSE \sum_{i=1}^{a} \frac{c_i^2}{n_i}
 $$
 
-Since $\hat{L}$ is a linear combination of independent normal random variables, it follows a normal distribution:
+$\hat{L}$은 독립 정규 확률변수들의 선형결합이므로 정규분포를 따른다:
 
 $$
 \hat{L} \sim N\left(L, \sigma^2 \sum_{i=1}^{a} \frac{c_i^2}{n_i} \right)
 $$
 
-Since $SSE/\sigma^2 \sim \chi^2_{N-a}$ and $MSE = SSE/(N-a)$, we use the $t$-distribution:
+$SSE/\sigma^2 \sim \chi^2_{N-a}$이고 $MSE = SSE/(N-a)$이므로 $t$-분포를 사용한다:
 
 $$
 \frac{\hat{L} - L}{s(\hat{L})} \sim t_{N-a}
 $$
 
-Thus, a $(1-\alpha)100\%$ confidence interval for $L$ is:
+따라서 $L$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음과 같다:
 
 $$
 \hat{L} \pm t_{1-\alpha/2; N-a} s(\hat{L})
 $$
 
-To test whether a specific contrast equals zero:
+특정 대비가 0인지 검정하려면:
 
 $$
 \begin{aligned}
-&H_0: L = 0 \quad \text{(no difference in the contrast)} \\
-&H_a: L \neq 0 \quad \text{(significant contrast)}
+&H_0: L = 0 \quad \text{(대비에 차이가 없음)} \\
+&H_a: L \neq 0 \quad \text{(유의한 대비)}
 \end{aligned}
 $$
 
-We use the test statistic:
+다음 검정통계량을 사용한다:
 
 $$
 T = \frac{\hat{L}}{s(\hat{L})} \sim t_{N-a}
 $$
 
-We reject $H_0$ at the $\alpha$ level if:
+다음이면 유의수준 $\alpha$에서 $H_0$을 기각한다:
 
 $$
 
 |T| > t_{1-\alpha/2;N-a}
 $$
 
-###### Linear Combination of Treatment Means 
+###### 처치 평균의 선형결합 (Linear Combination of Treatment Means) 
 
-A linear combination of treatment means extends the idea of a contrast:
+처치 평균의 선형결합은 대비의 개념을 확장한 것이다:
 
 $$
 L = \sum_{i=1}^{a} c_i \mu_i
 $$
 
-Unlike contrasts, there are no restrictions on the coefficients $c_i$ (i.e., they do not need to sum to zero).
+대비와 달리 계수 $c_i$에 대한 제약조건이 없다(즉, 합이 0일 필요가 없다).
 
-Since tests on a [single treatment mean](#sec-single-treatment-mean-anova), [pairwise differences](#sec-differences-between-treatment-means-anova), and [contrasts](#sec-contrast-among-treatment-means-anova) are all special cases of this general form, we can express the hypothesis test as:
+[단일 처치 평균](#sec-single-treatment-mean-anova), [쌍체 차이](#sec-differences-between-treatment-means-anova), [대비](#sec-contrast-among-treatment-means-anova) 검정은 모두 이 일반 형태의 특수한 경우이므로, 가설검정을 다음과 같이 표현할 수 있다:
 
 $$
 \begin{aligned}
@@ -26892,60 +26890,60 @@ $$
 \end{aligned}
 $$
 
-The test statistic follows a $t$-distribution:
+검정통계량은 $t$-분포를 따른다:
 
 $$
 T = \frac{\hat{L} - c}{s(\hat{L})} \sim t_{N-a}
 $$
 
-Since squaring a $t$-distributed variable results in an $F$-distributed variable,
+$t$-분포를 따르는 변수를 제곱하면 $F$-분포를 따르는 변수가 되므로,
 
 $$
 F = T^2 \sim F_{1,N-a}
 $$
 
-This means that all such tests can be viewed as single-degree-of-freedom $F$-tests, since the numerator degrees of freedom is always 1.
+이는 분자 자유도가 항상 1이므로 이러한 모든 검정을 단일 자유도 $F$-검정으로 볼 수 있음을 의미한다.
 
 
-Multiple Contrasts
+다중 대비 (Multiple Contrasts)
 
-When testing $k \geq 2$ contrasts simultaneously, the test statistics $T_1, T_2, ..., T_k$ follow a multivariate $t$-distribution, since they are dependent (as they are based on the same data).
+$k \geq 2$개의 대비를 동시에 검정할 때, 검정통계량 $T_1, T_2, ..., T_k$는 같은 데이터에 기반하여 서로 종속이므로 다변량 $t$-분포를 따른다.
 
-Limitations of Multiple Comparisons
+다중비교의 한계
 
-1. Inflation of Type I Error:\
- The confidence coefficient $(1-\alpha)$ applies to a single estimate, not a series of estimates. Similarly, the Type I error rate $\alpha$ applies to an individual test, not a collection of tests.
+1. 제1종 오류율의 팽창:\
+ 신뢰계수 $(1-\alpha)$는 단일 추정에 적용되는 것이지 일련의 추정에 적용되지 않는다. 마찬가지로 제1종 오류율 $\alpha$는 개별 검정에 적용되며 검정 모음에는 적용되지 않는다.
 
- Example: If three $t$-tests are performed at $\alpha = 0.05$, and if they were independent (which they are not), then:
+ 예: $\alpha = 0.05$에서 세 번의 $t$-검정을 수행하고 이들이 서로 독립이라고 가정하면(실제로는 그렇지 않지만):
 
  $$
  (1 - 0.05)^3 = 0.
  $$
 
- meaning the overall Type I error rate would be approximately $0.143$, not $0.05$.
+ 즉 전체 제1종 오류율은 $0.05$가 아니라 약 $0.143$이 된다.
 
-2. Data Snooping Concern:\
- The significance level $\alpha$ is valid only if the test was planned before examining the data.
+2. 데이터 스누핑(Data Snooping) 우려:\
+ 유의수준 $\alpha$는 데이터를 보기 전에 미리 계획된 검정일 때만 유효하다.
 
- - Often, an experiment suggests relationships to investigate.
- - Exploring effects based on observed data is known as data snooping.
+ - 종종 실험 결과가 조사할 만한 관계를 시사한다.
+ - 관측된 데이터에 근거해 효과를 탐색하는 것을 데이터 스누핑이라 한다.
 
-To address these issues, we use Multiple Comparison Procedures, such as:
+이 문제를 해결하기 위해 다음과 같은 다중비교 절차를 사용한다:
 
-- Tukey, for all pairwise comparisons of treatment means.
-- Scheffé, for all possible contrasts.
-- Bonferroni, for a fixed number of planned comparisons.
+- 투키(Tukey): 처치 평균의 모든 쌍체 비교에 사용한다.
+- 셰페(Scheffé): 모든 가능한 대비에 사용한다.
+- 본페로니(Bonferroni): 고정된 개수의 계획된 비교에 사용한다.
 
 
-###### Tukey 
+###### 투키 (Tukey) 
 
-Used for all pairwise comparisons of treatment means:
+처치 평균의 모든 쌍체 비교에 사용한다:
 
 $$
 D = \mu_i - \mu_{i'}
 $$
 
-Hypothesis test:
+가설검정:
 
 $$
 \begin{aligned}
@@ -26954,41 +26952,41 @@ $$
 \end{aligned}
 $$
 
-Properties:
+성질:
 
-- When sample sizes are equal ($n_1 = n_2 = ... = n_a$), the family confidence coefficient is exactly $(1-\alpha)$.
-- When sample sizes are unequal, the method is conservative (i.e., the actual significance level is less than $\alpha$).
+- 표본 크기가 같을 때($n_1 = n_2 = ... = n_a$) 집단별 신뢰계수(family confidence coefficient)는 정확히 $(1-\alpha)$다.
+- 표본 크기가 다를 때 이 방법은 보수적이다(즉, 실제 유의수준이 $\alpha$보다 작다).
 
-The Tukey test is based on the studentized range:
+투키 검정은 스튜던트화 범위(studentized range)에 기반한다:
 
 $$
 w = \max(Y_i) - \min(Y_i)
 $$
 
-If $Y_1, ..., Y_r$ are observations from a normal distribution with mean $\mu$ and variance $\sigma^2$, then the statistic:
+$Y_1, ..., Y_r$이 평균 $\mu$, 분산 $\sigma^2$인 정규분포로부터의 관측값이면, 통계량
 
 $$
 q(r, v) = \frac{w}{s}
 $$
 
-follows the studentized range distribution, which requires a special table.
+은 별도의 분포표가 필요한 스튜던트화 범위 분포를 따른다.
 
-Notes:
+참고:
 
-- When testing only a subset of pairwise comparisons, the confidence coefficient exceeds $(1-\alpha)$, making the test more conservative.
+- 쌍체 비교의 부분집합만 검정할 때는 신뢰계수가 $(1-\alpha)$를 초과하여 검정이 더 보수적이 된다.
 
-- Tukey's method can be used for data snooping, as long as the investigated effects are pairwise comparisons.
+- 투키 방법은 조사하는 효과가 쌍체 비교인 한 데이터 스누핑에도 사용할 수 있다.
 
 
-###### Scheffé 
+###### 셰페 (Scheffé) 
 
-Scheffé's method is used for testing all possible contrasts:
+셰페 방법은 모든 가능한 대비를 검정하는 데 사용한다:
 
 $$
-L = \sum_{i=1}^{a} c_i \mu_i, \quad \text{where} \quad \sum_{i=1}^{a} c_i = 0
+L = \sum_{i=1}^{a} c_i \mu_i, \quad \text{단} \quad \sum_{i=1}^{a} c_i = 0
 $$
 
-Hypothesis test:
+가설검정:
 
 $$
 \begin{aligned}
@@ -26997,61 +26995,61 @@ $$
 \end{aligned}
 $$
 
-Properties:
+성질:
 
-- Valid for any set of contrasts, making it the most general multiple comparison procedure.
-- The family confidence level is exactly $(1-\alpha)$, regardless of sample sizes.
+- 어떤 대비 집합에도 유효하여 가장 일반적인 다중비교 절차다.
+- 표본 크기와 관계없이 집단별 신뢰수준이 정확히 $(1-\alpha)$다.
 
-Simultaneous Confidence Intervals:
+동시 신뢰구간:
 
 $$
 \hat{L} \pm S s(\hat{L})
 $$
 
-where:
+여기서:
 
 - $\hat{L} = \sum c_i \bar{Y}_{i.}$
 - $s^2(\hat{L}) = MSE \sum \frac{c_i^2}{n_i}$
 - $S^2 = (a-1) f_{1-\alpha; a-1, N-a}$
 
-Test Statistic:
+검정통계량:
 
 $$
 F = \frac{\hat{L}^2}{(a-1) s^2(\hat{L})}
 $$
 
-We reject $H_0$ if:
+다음이면 $H_0$을 기각한다:
 
 $$
 F > f_{1-\alpha; a-1, N-a}
 $$
 
-Notes:
+참고:
 
-- Finite Family Correction: Since we never test all possible contrasts in practice, the actual confidence coefficient is greater than $(1-\alpha)$. Thus, some researchers use a higher $\alpha$ (e.g., a 90% confidence level instead of 95%).
-- Scheffé is useful for data snooping, since it applies to any contrast.
-- If only pairwise comparisons are needed, Tukey's method gives narrower confidence intervals than Scheffé.
+- 유한 가족 보정(Finite Family Correction): 실제로는 가능한 모든 대비를 검정하지 않으므로 실제 신뢰계수는 $(1-\alpha)$보다 크다. 따라서 일부 연구자는 더 높은 $\alpha$(예: 95% 대신 90% 신뢰수준)를 사용한다.
+- 셰페 방법은 모든 대비에 적용되므로 데이터 스누핑에 유용하다.
+- 쌍체 비교만 필요한 경우에는 투키 방법이 셰페보다 좁은 신뢰구간을 제공한다.
 
 
-###### Bonferroni 
+###### 본페로니 (Bonferroni) 
 
-The Bonferroni correction is applicable regardless of whether sample sizes are equal or unequal. It is particularly useful when a small number of planned comparisons are of interest.
+본페로니 보정은 표본 크기가 같든 다르든 상관없이 적용할 수 있다. 특히 소수의 계획된 비교에 관심이 있을 때 유용하다.
 
-A $(1-\alpha)100\%$ simultaneous confidence interval for a set of $g$ comparisons is:
+$g$개 비교 집합에 대한 $(1-\alpha)100\%$ 동시 신뢰구간은 다음과 같다:
 
 $$
 \hat{L} \pm B s(\hat{L})
 $$
 
-where:
+여기서:
 
 $$
 B = t_{1-\alpha/(2g), N-a}
 $$
 
-and $g$ is the number of comparisons in the family.
+이며 $g$는 가족 내 비교 횟수다.
 
-To test:
+다음을 검정하기 위해:
 
 $$
 \begin{aligned}
@@ -27060,124 +27058,124 @@ $$
 \end{aligned}
 $$
 
-we use the test statistic:
+다음 검정통계량을 사용한다:
 
 $$
 T = \frac{\hat{L}}{s(\hat{L})}
 $$
 
-Reject $H_0$ if:
+다음이면 $H_0$을 기각한다:
 
 $$
 
 |T| > t_{1-\alpha/(2g),N-a}
 $$
 
-Notes:
+참고:
 
-- If all pairwise comparisons are needed, Tukey's method is superior, as it provides narrower confidence intervals.
-- Bonferroni is better than Scheffé when the number of contrasts is similar to or smaller than the number of treatment levels.
-- Practical recommendation: Compute Tukey, Scheffé, and Bonferroni and use the method with the smallest confidence intervals.
-- Bonferroni cannot be used for data snooping, as it assumes the comparisons were planned before examining the data.
+- 모든 쌍체 비교가 필요하다면 더 좁은 신뢰구간을 제공하는 투키 방법이 우수하다.
+- 대비의 개수가 처치 수준 개수와 비슷하거나 적을 때는 본페로니가 셰페보다 낫다.
+- 실용적 권고: 투키, 셰페, 본페로니를 모두 계산한 뒤 신뢰구간이 가장 좁은 방법을 사용한다.
+- 본페로니는 데이터를 보기 전에 비교를 계획했다고 가정하므로 데이터 스누핑에 사용할 수 없다.
 
 
-###### Fisher's Least Significant Difference
+###### 피셔의 최소유의차 (Fisher's Least Significant Difference)
 
-The Fisher LSD method does not control the family-wise error rate, meaning it does not correct for multiple comparisons. However, it can be useful for exploratory analysis when a preliminary ANOVA is significant.
+피셔 LSD 방법은 집단별 오류율(family-wise error rate)을 통제하지 않으므로 다중비교를 보정하지 않는다. 그러나 예비 ANOVA가 유의할 때 탐색적 분석에는 유용할 수 있다.
 
-The hypothesis test for comparing two treatment means:
+두 처치 평균을 비교하는 가설검정:
 
 $$
 H_0: \mu_i = \mu_j
 $$
 
-uses the $t$-statistic:
+은 다음 $t$-통계량을 사용한다:
 
 $$
 t = \frac{\bar{Y}_i - \bar{Y}_j}{\sqrt{MSE \left(\frac{1}{n_i} + \frac{1}{n_j}\right)}}
 $$
 
-where:
+여기서:
 
-- $\bar{Y}_i$ and $\bar{Y}_j$ are the sample means for treatments $i$ and $j$.
+- $\bar{Y}_i$와 $\bar{Y}_j$는 처치 $i$와 $j$의 표본평균이다.
 
-- $MSE$ is the mean squared error from ANOVA.
+- $MSE$는 ANOVA의 평균제곱오차다.
 
-- $n_i, n_j$ are the sample sizes for groups $i$ and $j$.
+- $n_i, n_j$는 집단 $i$와 $j$의 표본 크기다.
 
-Notes:
+참고:
 
-- The LSD method does not adjust for multiple comparisons, which increases the Type I error rate.
-- It is only valid if the overall ANOVA is significant (i.e., the global null hypothesis of no treatment effect is rejected).
-- Tukey and Bonferroni methods are preferred when many comparisons are made.
+- LSD 방법은 다중비교를 보정하지 않아 제1종 오류율이 증가한다.
+- 전체 ANOVA가 유의할 때(즉, 처치효과가 없다는 전역 귀무가설이 기각될 때)만 유효하다.
+- 많은 비교를 수행할 때는 투키와 본페로니 방법이 선호된다.
 
 
-###### Newman-Keuls
+###### 뉴먼-쿨스 (Newman-Keuls)
 
-The Newman-Keuls procedure is a stepwise multiple comparison test similar to Tukey's method but less rigorous.
+뉴먼-쿨스 절차는 투키 방법과 유사하지만 덜 엄격한 단계적 다중비교 검정이다.
 
-Key Issues:
+주요 문제점:
 
-- Unlike Tukey, Newman-Keuls does not control the family-wise error rate.
-- It has less power than ANOVA.
-- It is rarely recommended in modern statistical practice.
-- Do not recommend using the Newman-Keuls test.
+- 투키와 달리 뉴먼-쿨스는 집단별 오류율을 통제하지 않는다.
+- ANOVA보다 검정력이 낮다.
+- 현대 통계 실무에서는 거의 권장되지 않는다.
+- 뉴먼-쿨스 검정 사용을 권장하지 않는다.
 
-###### Summary of Multiple Comparison Procedures
+###### 다중비교 절차 요약
 
-| Method | Type of Comparisons | Controls Family-Wise Error Rate? | Best Used For | Strengths | Weaknesses |
+| 방법 | 비교 유형 | 집단별 오류율 통제 여부 | 최적 용도 | 장점 | 단점 |
 |--------------|-------------------------------------|----------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| Tukey | All pairwise comparisons | Yes | Comparing all treatment means | Exact confidence level when sample sizes are equal; more powerful than Scheffé for pairwise tests | Conservative if sample sizes are unequal |
-| Scheffé | All possible contrasts | Yes | Exploratory analysis, especially when interested in any contrast | Valid for any contrast; can be used for data snooping | Confidence intervals wider than Tukey for pairwise comparisons |
-| Bonferroni | Fixed number of planned comparisons | Yes | A small number of pre-specified tests | Simple and flexible; better than Scheffé for few comparisons | Less powerful than Tukey for many pairwise tests; cannot be used for data snooping |
-| Fisher's LSD | Pairwise comparisons | No | Exploratory comparisons after significant ANOVA | Most powerful for pairwise comparisons when ANOVA is significant | Inflates Type I error rate; not valid without a significant ANOVA |
-| Newman-Keuls | Pairwise comparisons | No | \- | \- | Less power than ANOVA; generally not recommended |
+| 투키(Tukey) | 모든 쌍체 비교 | 예 | 모든 처치 평균 비교 | 표본 크기가 같을 때 정확한 신뢰수준; 쌍체 검정에서 셰페보다 검정력이 높음 | 표본 크기가 다르면 보수적임 |
+| 셰페(Scheffé) | 모든 가능한 대비 | 예 | 탐색적 분석, 특히 임의의 대비에 관심이 있을 때 | 모든 대비에 유효함; 데이터 스누핑에 사용 가능 | 쌍체 비교에서 투키보다 신뢰구간이 넓음 |
+| 본페로니(Bonferroni) | 고정된 개수의 계획된 비교 | 예 | 소수의 사전 지정된 검정 | 단순하고 유연함; 소수 비교 시 셰페보다 나음 | 많은 쌍체 검정에서 투키보다 검정력이 낮음; 데이터 스누핑에 사용 불가 |
+| 피셔 LSD | 쌍체 비교 | 아니오 | 유의한 ANOVA 후 탐색적 비교 | ANOVA가 유의할 때 쌍체 비교에서 검정력이 가장 높음 | 제1종 오류율 팽창; 유의한 ANOVA 없이는 유효하지 않음 |
+| 뉴먼-쿨스 | 쌍체 비교 | 아니오 | \- | \- | ANOVA보다 검정력이 낮음; 일반적으로 권장되지 않음 |
 
-###### Dunnett's Test
+###### 더넷 검정 (Dunnett's Test)
 
-In some experiments, instead of comparing all treatment groups against each other, we are specifically interested in comparing each treatment to a control. This is common in clinical trials or A/B testing, where one group serves as a baseline.
+어떤 실험에서는 모든 처치 집단을 서로 비교하는 대신 각 처치를 대조군(control)과 비교하는 데 특별히 관심이 있다. 이는 한 집단이 기준선 역할을 하는 임상시험이나 A/B 테스트에서 흔하다.
 
-Dunnett's test is designed for experiments with $a$ groups, where:
+더넷 검정은 $a$개 집단이 있는 실험을 위해 설계되었으며, 여기서:
 
-- One group is the control (e.g., placebo or standard treatment).
+- 한 집단은 대조군(예: 위약 또는 표준 처치)이다.
 
-- The remaining $a-1$ groups are treatment groups.
+- 나머지 $a-1$개 집단은 처치군이다.
 
-Thus, we perform $a-1$ pairwise comparisons:
+따라서 $a-1$개의 쌍체 비교를 수행한다:
 
 $$
 D_i = \mu_i - \mu_c, \quad i = 1, \dots, a-1
 $$
 
-where $\mu_c$ is the mean of the control group.
+여기서 $\mu_c$는 대조군의 평균이다.
 
-Dunnett's Test vs. Other Methods
+더넷 검정 vs. 다른 방법
 
-- Unlike Tukey's method (which compares all pairs), Dunnett's method only compares treatments to the control.
-- Dunnett's test controls the family-wise error rate, making it more powerful than Bonferroni for this scenario.
-- If the goal is to compare treatments against each other as well, Tukey's method is preferable.
-
-
-#### Single Factor Random Effects ANOVA 
-
-Also known as an ANOVA Type II model, the single factor random effects model assumes that treatments are randomly selected from a larger population. Thus, inference extends beyond the observed treatments to the entire population of treatments.
+- 투키 방법(모든 쌍을 비교)과 달리 더넷 방법은 처치군을 대조군하고만 비교한다.
+- 더넷 검정은 집단별 오류율을 통제하며, 이 시나리오에서는 본페로니보다 검정력이 높다.
+- 처치군 간 상호 비교도 목적이라면 투키 방법이 더 바람직하다.
 
 
-##### Random Cell Means Model
+#### 단일요인 무선효과 분산분석 (Single Factor Random Effects ANOVA) 
 
-The model is given by:
+ANOVA 제2형(Type II) 모형이라고도 하는 단일요인 무선효과 모형은 처치가 더 큰 모집단에서 무작위로 선택된다고 가정한다. 따라서 추론은 관측된 처치를 넘어 전체 처치 모집단으로 확장된다.
+
+
+##### 무선 셀 평균 모형 (Random Cell Means Model)
+
+모형은 다음과 같이 주어진다:
 
 $$
 Y_{ij} = \mu_i + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $\mu_i \sim N(\mu, \sigma^2_{\mu})$, independent across treatments.
-- $\epsilon_{ij} \sim N(0, \sigma^2)$, independent across observations.
-- $\mu_i$ and $\epsilon_{ij}$ are mutually independent for $i = 1, \dots, a$ and $j = 1, \dots, n$.
+- $\mu_i \sim N(\mu, \sigma^2_{\mu})$이며 처치 간 독립이다.
+- $\epsilon_{ij} \sim N(0, \sigma^2)$이며 관측값 간 독립이다.
+- $\mu_i$와 $\epsilon_{ij}$는 $i = 1, \dots, a$ 및 $j = 1, \dots, n$에 대해 상호 독립이다.
 
-When all treatment sample sizes are equal:
+모든 처치의 표본 크기가 같을 때:
 
 $$
 \begin{aligned}
@@ -27187,11 +27185,11 @@ var(Y_{ij}) &= var(\mu_i) + var(\epsilon_{ij}) = \sigma^2_{\mu} + \sigma^2
 $$
 
 
-###### Covariance Structure
+###### 공분산 구조 (Covariance Structure)
 
-Since $Y_{ij}$ are not independent, we calculate their covariances:
+$Y_{ij}$들이 독립이 아니므로 공분산을 계산한다:
 
-1. Same treatment group ($i$ fixed, $j \neq j'$):
+1. 같은 처치 집단($i$ 고정, $j \neq j'$):
 
 $$
 \begin{aligned}
@@ -27202,7 +27200,7 @@ cov(Y_{ij}, Y_{ij'}) &= E(Y_{ij} Y_{ij'}) - E(Y_{ij}) E(Y_{ij'}) \\
 \end{aligned}
 $$
 
-2. Different treatment groups ($i \neq i'$):
+2. 서로 다른 처치 집단($i \neq i'$):
 
 $$
 \begin{aligned}
@@ -27211,92 +27209,92 @@ cov(Y_{ij}, Y_{i'j'}) &= E(\mu_i \mu_{i'} + \mu_i \epsilon_{i'j'} + \mu_{i'} \ep
 \end{aligned}
 $$
 
-Thus:
+따라서:
 
-- All observations have the same variance: $var(Y_{ij}) = \sigma^2_{\mu} + \sigma^2$.
-- Observations from the same treatment have covariance: $\sigma^2_{\mu}$.
-- Observations from different treatments are uncorrelated.
+- 모든 관측치는 동일한 분산을 가진다: $var(Y_{ij}) = \sigma^2_{\mu} + \sigma^2$.
+- 동일한 처치에서 나온 관측치의 공분산은 $\sigma^2_{\mu}$이다.
+- 서로 다른 처치에서 나온 관측치는 무상관이다.
 
-The intraclass correlation between two responses from the same treatment:
+동일한 처치에서 나온 두 반응변수 간의 급내상관계수(intraclass correlation)는 다음과 같다:
 
 $$
 \rho(Y_{ij}, Y_{ij'}) = \frac{\sigma^2_{\mu}}{\sigma^2_{\mu} + \sigma^2}, \quad j \neq j'
 $$
 
 
-###### Inference for Random Effects Model
+###### 변량효과 모형에 대한 추론
 
-The Intraclass Correlation Coefficient:
+급내상관계수(Intraclass Correlation Coefficient):
 
 $$
 \frac{\sigma^2_{\mu}}{\sigma^2 + \sigma^2_{\mu}}
 $$
 
-measures the proportion of total variability in $Y_{ij}$ that is accounted for by treatment differences.
+는 $Y_{ij}$의 전체 변동성 중 처치 차이에 의해 설명되는 비율을 측정한다.
 
-To test whether treatments contribute significantly to variance:
+처치가 분산에 유의하게 기여하는지 검정하려면:
 
 $$
 \begin{aligned}
-&H_0: \sigma_{\mu}^2 = 0 \quad \text{(No treatment effect, all $\mu_i = \mu$)} \\
+&H_0: \sigma_{\mu}^2 = 0 \quad \text{(처치 효과 없음, 모든 $\mu_i = \mu$)} \\
 &H_a: \sigma_{\mu}^2 \neq 0
 \end{aligned}
 $$
 
-Under $H_0$, an ANOVA F-test is used:
+$H_0$ 하에서 ANOVA F-검정을 사용한다:
 
 $$
 F = \frac{MSTR}{MSE}
 $$
 
-where:
+여기서:
 
-- $MSTR$ (Mean Square for Treatments) captures variation between treatments.
-- $MSE$ (Mean Square Error) captures variation within treatments.
+- $MSTR$(처치 평균제곱, Mean Square for Treatments)은 처치 간 변동을 포착한다.
+- $MSE$(오차 평균제곱, Mean Square Error)는 처치 내 변동을 포착한다.
 
-If $H_0$ is true, then:
+$H_0$가 참이면:
 
 $$
 F \sim F_{(a-1, a(n-1))}
 $$
 
-Reject $H_0$ if:
+다음일 때 $H_0$를 기각한다:
 
 $$
 F > f_{(1-\alpha; a-1, a(n-1))}
 $$
 
 
-###### Comparison: Fixed Effects vs. Random Effects Models
+###### 비교: 고정효과 모형 대 변량효과 모형
 
-Although ANOVA calculations are the same for [fixed](#sec-single-factor-fixed-effects-model) and [random effects](#sec-single-factor-random-effects-model) models, the interpretation of results differs.
+ANOVA 계산은 [고정효과](#sec-single-factor-fixed-effects-model) 모형과 [변량효과](#sec-single-factor-random-effects-model) 모형에서 동일하지만, 결과의 해석은 다르다.
 
-| Random Effects Model | Fixed Effects Model |
+| 변량효과 모형 | 고정효과 모형 |
 |-----------------------------------------|----------------------------------------------------------------|
 | $E(MSE) = \sigma^2$ | $E(MSE) = \sigma^2$ |
 | $E(MSTR) = \sigma^2 + n \sigma^2_{\mu}$ | $E(MSTR) = \sigma^2 + \frac{ \sum_i n_i (\mu_i - \mu)^2}{a-1}$ |
 
-: Expected Mean Squares under Fixed and Random Effects Models
+: 고정효과 모형과 변량효과 모형에서의 기대 평균제곱
 
-- If $\sigma^2_{\mu} = 0$, then $E(MSTR) = E(MSE)$, implying no treatment effect.
-- Otherwise, $E(MSTR) > E(MSE)$, suggesting significant treatment variation.
+- $\sigma^2_{\mu} = 0$이면 $E(MSTR) = E(MSE)$이며, 이는 처치 효과가 없음을 의미한다.
+- 그렇지 않으면 $E(MSTR) > E(MSE)$이며, 유의한 처치 변동이 있음을 시사한다.
 
-When sample sizes are not equal, the $F$-test remains valid, but the degrees of freedom change to:
+표본 크기가 같지 않은 경우에도 $F$-검정은 유효하지만 자유도는 다음과 같이 바뀐다:
 
 $$
 F \sim F_{(a-1, N-a)}
 $$
 
 
-###### Estimation of $\mu$
+###### $\mu$의 추정
 
-An unbiased estimator of $E(Y_{ij}) = \mu$ is the grand mean:
+$E(Y_{ij}) = \mu$의 불편추정량은 총평균(grand mean)이다:
 
 $$
 \hat{\mu} = \bar{Y}_ = \frac{1}{a n} \sum_{i=1}^{a} \sum_{j=1}^{n} Y_{ij}
 $$
 
-The variance of this estimator is:
+이 추정량의 분산은 다음과 같다:
 
 $$
 \begin{aligned}
@@ -27307,42 +27305,42 @@ var(\bar{Y}_) &= var\left(\frac{1}{a} \sum_{i=1}^{a} \bar{Y}_{i.} \right) \\
 \end{aligned}
 $$
 
-An unbiased estimator of this variance is:
+이 분산의 불편추정량은 다음과 같다:
 
 $$
 s^2(\bar{Y}_) = \frac{MSTR}{a n}
 $$
 
-Since:
+다음이 성립하므로:
 
 $$
 \frac{\bar{Y}_ - \mu}{s(\bar{Y}_)} \sim t_{a-1}
 $$
 
-A $(1-\alpha)100\%$ confidence interval for $\mu$ is:
+$\mu$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음과 같다:
 
 $$
 \bar{Y}_ \pm t_{1-\alpha/2; a-1} s(\bar{Y}_)
 $$
 
 
-###### Estimation of Intraclass Correlation Coefficient $\frac{\sigma^2_\mu}{\sigma^2_{\mu}+\sigma^2}$
+###### 급내상관계수 $\frac{\sigma^2_\mu}{\sigma^2_{\mu}+\sigma^2}$의 추정
 
-In both [random](#sec-single-factor-random-effects-model) and [fixed](#sec-single-factor-fixed-effects-model) effects models, $MSTR$ and $MSE$ are independent.
+[변량효과](#sec-single-factor-random-effects-model) 모형과 [고정효과](#sec-single-factor-fixed-effects-model) 모형 모두에서 $MSTR$과 $MSE$는 독립이다.
 
-When sample sizes are equal ($n_i = n$ for all $i$), the test statistic:
+표본 크기가 동일할 때(모든 $i$에 대해 $n_i = n$), 검정통계량은 다음과 같다:
 
 $$
 \frac{\frac{MSTR}{n\sigma^2_\mu + \sigma^2}}{\frac{MSE}{\sigma^2}} \sim F_{a-1, a(n-1)}
 $$
 
-A $(1-\alpha)100\%$ confidence interval for $\frac{\sigma^2_\mu}{\sigma^2_\mu + \sigma^2}$ follows from:
+$\frac{\sigma^2_\mu}{\sigma^2_\mu + \sigma^2}$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음에서 도출된다:
 
 $$
 P\left(f_{\alpha/2; a-1, a(n-1)} \leq \frac{\frac{MSTR}{n\sigma^2_\mu + \sigma^2}}{\frac{MSE}{\sigma^2}} \leq f_{1-\alpha/2; a-1, a(n-1)} \right) = 1 - \alpha
 $$
 
-Defining:
+다음과 같이 정의하면:
 
 $$
 \begin{aligned}
@@ -27351,7 +27349,7 @@ U &= \frac{1}{n} \left( \frac{MSTR}{MSE} \times \frac{1}{f_{\alpha/2; a-1, a(n-1
 \end{aligned}
 $$
 
-The lower and upper confidence limits for $\frac{\sigma^2_\mu}{\sigma^2_\mu + \sigma^2}$ are:
+$\frac{\sigma^2_\mu}{\sigma^2_\mu + \sigma^2}$의 하한 및 상한 신뢰한계는 다음과 같다:
 
 $$
 \begin{aligned}
@@ -27360,220 +27358,220 @@ U^* &= \frac{U}{1+U}
 \end{aligned}
 $$
 
-If $L^*$ is negative, we customarily set it to 0.
+$L^*$가 음수이면 관례상 0으로 설정한다.
 
 
-###### Estimation of $\sigma^2$
+###### $\sigma^2$의 추정
 
-Since:
+다음이 성립하므로:
 
 $$
 \frac{a(n-1) MSE}{\sigma^2} \sim \chi^2_{a(n-1)}
 $$
 
-A $(1-\alpha)100\%$ confidence interval for $\sigma^2$ is:
+$\sigma^2$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음과 같다:
 
 $$
 \frac{a(n-1) MSE}{\chi^2_{1-\alpha/2; a(n-1)}} \leq \sigma^2 \leq \frac{a(n-1) MSE}{\chi^2_{\alpha/2; a(n-1)}}
 $$
 
-If sample sizes are unequal, the same formula applies, but the degrees of freedom change to:
+표본 크기가 같지 않은 경우에도 동일한 공식이 적용되지만 자유도는 다음과 같이 바뀐다:
 
 $$
 df = N - a
 $$
 
 
-###### Estimation of $\sigma^2_\mu$
+###### $\sigma^2_\mu$의 추정
 
-From the expectations:
+다음 기대값으로부터:
 
 $$
 E(MSE) = \sigma^2, \quad E(MSTR) = \sigma^2 + n\sigma^2_\mu
 $$
 
-we solve for $\sigma^2_{\mu}$:
+$\sigma^2_{\mu}$에 대해 풀면:
 
 $$
 \sigma^2_{\mu} = \frac{E(MSTR) - E(MSE)}{n}
 $$
 
-An unbiased estimator of $\sigma^2_\mu$ is:
+$\sigma^2_\mu$의 불편추정량은 다음과 같다:
 
 $$
 s^2_\mu = \frac{MSTR - MSE}{n}
 $$
 
-If $s^2_\mu < 0$, we set $s^2_\mu = 0$ (since variances cannot be negative).
+$s^2_\mu < 0$이면(분산은 음수일 수 없으므로) $s^2_\mu = 0$으로 설정한다.
 
-If sample sizes are unequal, we replace $n$ with an effective sample size $n'$:
+표본 크기가 같지 않은 경우 $n$을 유효 표본 크기 $n'$으로 대체한다:
 
 $$
 s^2_\mu = \frac{MSTR - MSE}{n'}
 $$
 
-where:
+여기서:
 
 $$
 n' = \frac{1}{a-1} \left(\sum_i n_i - \frac{\sum_i n_i^2}{\sum_i n_i} \right)
 $$
 
 
-There are no exact confidence intervals for $\sigma^2_\mu$, but we can approximate them using the Satterthwaite procedure.
+$\sigma^2_\mu$에 대한 정확한 신뢰구간은 존재하지 않지만, 새터스웨이트(Satterthwaite) 절차를 사용하여 근사할 수 있다.
 
-###### Satterthwaite Approximation 
+###### 새터스웨이트 근사
 
-A linear combination of expected mean squares:
+기대 평균제곱의 선형결합:
 
 $$
 \sigma^2_\mu = \frac{1}{n} E(MSTR) + \left(-\frac{1}{n}\right) E(MSE)
 $$
 
-For a general linear combination:
+일반적인 선형결합:
 
 $$
 S = d_1 E(MS_1) + \dots + d_h E(MS_h)
 $$
 
-where $d_i$ are coefficients, an unbiased estimator of $S$ is:
+에서 $d_i$가 계수일 때, $S$의 불편추정량은 다음과 같다:
 
 $$
 \hat{S} = d_1 MS_1 + \dots + d_h MS_h
 $$
 
-Let $df_i$ be the degrees of freedom associated with each mean square $MS_i$. The Satterthwaite approximation states:
+$df_i$를 각 평균제곱 $MS_i$에 해당하는 자유도라 하자. 새터스웨이트 근사는 다음과 같다:
 
 $$
 \frac{(df) \hat{S}}{S} \sim \chi^2_{df}
 $$
 
-where the degrees of freedom are approximated as:
+여기서 자유도는 다음과 같이 근사한다:
 
 $$
 df = \frac{(d_1 MS_1 + \dots + d_h MS_h)^2}{\sum_{i=1}^{h} \frac{(d_i MS_i)^2}{df_i}}
 $$
 
 
-Applying the Satterthwaite method to the [single factor random effects model](#sec-single-factor-random-effects-model):
+새터스웨이트 방법을 [단일요인 변량효과 모형](#sec-single-factor-random-effects-model)에 적용하면:
 
 $$
 \frac{(df) s^2_\mu}{\chi^2_{1-\alpha/2; df}} \leq \sigma^2_\mu \leq \frac{(df) s^2_\mu}{\chi^2_{\alpha/2; df}}
 $$
 
-where the approximate degrees of freedom are:
+여기서 근사 자유도는 다음과 같다:
 
 $$
 df = \frac{(s^2_\mu)^2}{\frac{(MSTR)^2}{a-1} + \frac{(MSE)^2}{a(n-1)}}
 $$
 
 
-##### Random Treatment Effects Model
+##### 변량 처치효과 모형
 
-In a random effects model, treatment levels are considered random samples from a larger population of possible treatments. The model accounts for variability across all potential treatments, not just those observed in the study.
+변량효과 모형에서 처치 수준은 가능한 처치들의 더 큰 모집단에서 무작위로 추출한 표본으로 간주한다. 이 모형은 연구에서 관측된 처치뿐만 아니라 모든 잠재적 처치에 걸친 변동성을 설명한다.
 
-We define the random treatment effect as:
+변량 처치효과를 다음과 같이 정의한다:
 
 $$
 \tau_i = \mu_i - E(\mu_i) = \mu_i - \mu
 $$
 
-where $\tau_i$ represents the deviation of treatment mean $\mu_i$ from the overall mean $\mu$.
+여기서 $\tau_i$는 전체 평균 $\mu$로부터 처치 평균 $\mu_i$의 편차를 나타낸다.
 
-Thus, we rewrite treatment means as:
+따라서 처치 평균을 다음과 같이 다시 쓸 수 있다:
 
 $$
 \mu_i = \mu + \tau_i
 $$
 
-Substituting this into the response model:
+이를 반응변수 모형에 대입하면:
 
 $$
 Y_{ij} = \mu + \tau_i + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $\mu$ = common mean across all observations.
-- $\tau_i \sim N(0, \sigma^2_\tau)$, random treatment effects, assumed independent.
-- $\epsilon_{ij} \sim N(0, \sigma^2)$, random error terms, also independent.
-- $\tau_{i}$ and $\epsilon_{ij}$ are mutually independent for $i = 1, \dots, a$ and $j = 1, \dots, n$.
-- We consider only balanced single-factor ANOVA (equal sample sizes across treatments).
+- $\mu$ = 모든 관측치에 대한 공통 평균.
+- $\tau_i \sim N(0, \sigma^2_\tau)$, 독립으로 가정된 변량 처치효과.
+- $\epsilon_{ij} \sim N(0, \sigma^2)$, 독립인 확률 오차항.
+- $\tau_{i}$와 $\epsilon_{ij}$는 $i = 1, \dots, a$ 및 $j = 1, \dots, n$에 대해 상호 독립이다.
+- 균형 단일요인 ANOVA(처치 간 표본 크기가 동일함)만 고려한다.
 
 
-##### Diagnostic Measures for Model Assumptions
+##### 모형 가정에 대한 진단 측도
 
-Checking assumptions is crucial for valid inference. Common issues include:
+가정을 확인하는 것은 유효한 추론을 위해 필수적이다. 흔한 문제는 다음과 같다:
 
-| Issue | Diagnostic Tools |
+| 문제 | 진단 도구 |
 |------------------------------------------------------|---------------------------------------------------------------------------------|
-| Non-constant error variance (heteroscedasticity) | Residual plots, Levene's test, Hartley's test |
-| Non-independence of errors | Residual plots, Durbin-Watson test (for autocorrelation) |
-| Outliers | Boxplots, residual plots, regression influence measures (e.g., Cook's distance) |
-| Non-normality of errors | Histogram, Q-Q plot, Shapiro-Wilk test, Anderson-Darling test |
-| Omitted variable bias | Residual plots, checking for unaccounted sources of variation |
+| 오차 분산의 비일정성(이분산성) | 잔차 도표, Levene 검정, Hartley 검정 |
+| 오차의 비독립성 | 잔차 도표, Durbin-Watson 검정(자기상관용) |
+| 이상치 | 상자 그림, 잔차 도표, 회귀 영향력 측도(예: Cook의 거리) |
+| 오차의 비정규성 | 히스토그램, Q-Q 도표, Shapiro-Wilk 검정, Anderson-Darling 검정 |
+| 누락 변수 편향 | 잔차 도표, 설명되지 않은 변동 요인 확인 |
 
-: Common Regression Issues and Diagnostic Tools
-
-
-##### Remedial Measures
-
-If diagnostic checks indicate violations of assumptions, possible solutions include:
-
-- [Weighted Least Squares], which adjusts for heteroscedasticity.
-- [Variable Transformation]: log or Box-Cox transformations may improve normality or stabilize variance.
-- [Non-Parametric Procedures](#sec-nonparametric-anova): the Kruskal-Wallis test or bootstrapping, when normality assumptions fail.
+: 흔한 회귀 문제와 진단 도구
 
 
-##### Key Notes on Robustness
+##### 대처 방안
 
-- Fixed effects ANOVA is relatively robust to:
- - Non-normality, particularly when sample sizes are moderate to large.
- - Unequal variances when sample sizes are roughly equal.
- - F-test and multiple comparisons remain valid under mild violations.
-- Random effects ANOVA is sensitive to:
- - Lack of independence, which severely affects both fixed and random effects models.
- - Unequal variances, particularly when estimating variance components.
+진단 검사에서 가정 위반이 나타나면 가능한 해결책은 다음과 같다:
+
+- [가중 최소제곱법]: 이분산성을 조정한다.
+- [변수 변환]: 로그 변환이나 Box-Cox 변환은 정규성을 개선하거나 분산을 안정화할 수 있다.
+- [비모수 절차](#sec-nonparametric-anova): 정규성 가정이 위배될 때 Kruskal-Wallis 검정이나 부트스트래핑을 사용한다.
 
 
-#### Two-Factor Fixed Effects ANOVA 
+##### 강건성에 대한 주요 참고 사항
 
-A multi-factor experiment offers several advantages:
+- 고정효과 ANOVA는 다음에 대해 비교적 강건하다:
+ - 비정규성(특히 표본 크기가 중간에서 큰 경우).
+ - 표본 크기가 대체로 같을 때의 등분산성 위배.
+ - 경미한 가정 위반 하에서도 F-검정과 다중비교는 유효하다.
+- 변량효과 ANOVA는 다음에 민감하다:
+ - 독립성 결여(고정효과 모형과 변량효과 모형 모두에 심각한 영향을 미침).
+ - 이분산성(특히 분산 성분을 추정할 때).
 
-- Higher efficiency: more precise estimates with fewer observations.
-- Increased information: the ability to test interactions between factors.
-- Greater validity: reduced confounding by controlling additional sources of variation.
 
-Balanced Two-Factor ANOVA: Assumptions
+#### 이요인 고정효과 분산분석
 
-- Equal sample sizes for all treatment combinations.
-- All treatment means are of equal importance (no weighting).
-- Factors are categorical and chosen purposefully.
+다요인 실험은 여러 가지 장점을 제공한다:
 
-We assume:
+- 높은 효율성: 더 적은 관측치로 더 정밀한 추정치를 얻는다.
+- 증가된 정보량: 요인 간 상호작용을 검정할 수 있다.
+- 높은 타당성: 추가적인 변동 요인을 통제하여 교란을 줄인다.
 
-- Factor A has $a$ levels and Factor B has $b$ levels.
-- All $a \times b$ factor level combinations are included.
-- Each treatment combination has $n$ replications.
-- The total number of observations:\
+균형 이요인 분산분석의 가정:
+
+- 모든 처치 조합의 표본 크기가 동일하다.
+- 모든 처치 평균의 중요도가 동일하다(가중치 없음).
+- 요인은 범주형이며 의도적으로 선택된다.
+
+다음과 같이 가정한다:
+
+- 요인 A는 $a$개의 수준, 요인 B는 $b$개의 수준을 가진다.
+- 모든 $a \times b$ 요인 수준 조합이 포함된다.
+- 각 처치 조합은 $n$개의 반복을 가진다.
+- 전체 관측치 수:\
  $$ N = abn $$
 
 
-##### Cell Means Model 
+##### 셀 평균 모형
 
-The response is modeled as:
+반응변수는 다음과 같이 모형화한다:
 
 $$
 Y_{ijk} = \mu_{ij} + \epsilon_{ijk}
 $$
 
-where:
+여기서:
 
-- $\mu_{ij}$ are fixed parameters (cell means).
-- $i = 1, \dots, a$ represents levels of Factor A.
-- $j = 1, \dots, b$ represents levels of Factor B.
-- $\epsilon_{ijk} \sim \text{independent } N(0, \sigma^2)$ for all $i, j, k$.
+- $\mu_{ij}$는 고정 모수(셀 평균)이다.
+- $i = 1, \dots, a$는 요인 A의 수준을 나타낸다.
+- $j = 1, \dots, b$는 요인 B의 수준을 나타낸다.
+- $\epsilon_{ijk} \sim \text{독립 } N(0, \sigma^2)$ (모든 $i, j, k$에 대해).
 
-Expected values and variance:
+기대값과 분산:
 
 $$
 \begin{aligned}
@@ -27582,19 +27580,19 @@ var(Y_{ijk}) &= var(\epsilon_{ijk}) = \sigma^2
 \end{aligned}
 $$
 
-Thus:
+따라서:
 
 $$
-Y_{ijk} \sim \text{independent } N(\mu_{ij}, \sigma^2)
+Y_{ijk} \sim \text{독립 } N(\mu_{ij}, \sigma^2)
 $$
 
-This can be expressed in matrix notation:
+이는 행렬 표기법으로 다음과 같이 나타낼 수 있다:
 
 $$
 \mathbf{Y} = \mathbf{X} \beta + \epsilon
 $$
 
-where:
+여기서:
 
 $$
 \begin{aligned}
@@ -27604,50 +27602,50 @@ var(\mathbf{Y}) &= \sigma^2 \mathbf{I}
 $$
 
 
-###### Interaction Effects
+###### 상호작용 효과
 
-Interaction measures whether the effect of one factor depends on the level of the other factor. It is defined as:
+상호작용은 한 요인의 효과가 다른 요인의 수준에 의존하는지 여부를 측정한다. 다음과 같이 정의한다:
 
 $$
 (\alpha \beta)_{ij} = \mu_{ij} - (\mu_ + \alpha_i + \beta_j)
 $$
 
-where:
+여기서:
 
-- Grand mean:\
+- 총평균:\
  $$ \mu_ = \frac{1}{ab} \sum_i \sum_j \mu_{ij} $$
 
-- Main effect for Factor A (average effect of level $i$):\
+- 요인 A의 주효과(수준 $i$의 평균 효과):\
  $$ \alpha_i = \mu_{i.} - \mu_ $$
 
-- Main effect for Factor B (average effect of level $j$):\
+- 요인 B의 주효과(수준 $j$의 평균 효과):\
  $$ \beta_j = \mu_ - \mu_ $$
 
-- Interaction effect:\
+- 상호작용 효과:\
  $$ (\alpha \beta)_{ij} = \mu_{ij} - \mu_{i.} - \mu_ + \mu_ $$
 
 
-To determine whether interactions exist:
+상호작용이 존재하는지 확인하려면:
 
-1. Check if all $\mu_{ij}$ can be written as sums $\mu_ + \alpha_i + \beta_j$\
- (i.e., check if interaction terms are zero).
+1. 모든 $\mu_{ij}$를 $\mu_ + \alpha_i + \beta_j$의 합으로 쓸 수 있는지 확인한다\
+ (즉, 상호작용 항이 0인지 확인한다).
 
-2. Compare mean differences across levels of Factor B at each level of Factor A.
-3. Compare mean differences across levels of Factor A at each level of Factor B.
-4. Graphical method:
- - Plot treatment means for each level of Factor B.
- - If lines are not parallel, an interaction exists.
+2. 요인 A의 각 수준에서 요인 B의 수준 간 평균 차이를 비교한다.
+3. 요인 B의 각 수준에서 요인 A의 수준 간 평균 차이를 비교한다.
+4. 그래프적 방법:
+ - 요인 B의 각 수준에 대한 처치 평균을 그린다.
+ - 선들이 평행하지 않으면 상호작용이 존재한다.
 
 
-The interaction terms satisfy:
+상호작용 항은 다음을 만족한다:
 
-For each level of Factor B:
+요인 B의 각 수준에 대해:
 
 $$
 \sum_i (\alpha \beta)_{ij} = \sum_i \left(\mu_{ij} - \mu_ - \alpha_i - \beta_j \right)
 $$
 
-Expanding:
+전개하면:
 
 $$
 \begin{aligned}
@@ -27658,22 +27656,22 @@ $$
 \end{aligned}
 $$
 
-Similarly:
+마찬가지로:
 
 $$
 \sum_j (\alpha \beta)_{ij} = 0, \quad i = 1, \dots, a
 $$
 
-and:
+그리고:
 
 $$
 \sum_i \sum_j (\alpha \beta)_{ij} = 0, \quad \sum_i \alpha_i = 0, \quad \sum_j \beta_j = 0
 $$
 
 
-##### Factor Effects Model 
+##### 요인 효과 모형
 
-In the Factor Effects Model, we express the response as:
+요인 효과 모형에서는 반응변수를 다음과 같이 나타낸다:
 
 $$
 \begin{aligned}
@@ -27682,23 +27680,23 @@ Y_{ijk} &= \mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij} + \epsilon_{ijk}
 \end{aligned}
 $$
 
-where:
+여기서:
 
-- $\mu_$ is the grand mean.
-- $\alpha_i$ are main effects for Factor A, subject to:\
+- $\mu_$는 총평균이다.
+- $\alpha_i$는 요인 A의 주효과이며 다음 제약조건을 따른다:\
  $$ \sum_i \alpha_i = 0 $$
 
-- $\beta_j$ are main effects for Factor B, subject to:\
+- $\beta_j$는 요인 B의 주효과이며 다음 제약조건을 따른다:\
  $$ \sum_j \beta_j = 0 $$
 
-- $(\alpha \beta)_{ij}$ are interaction effects, subject to:\
+- $(\alpha \beta)_{ij}$는 상호작용 효과이며 다음 제약조건을 따른다:\
  $$
 \sum_i (\alpha \beta)_{ij} = 0, \quad j = 1, \dots, b $$\
  $$ \sum_j (\alpha \beta)_{ij} = 0, \quad i = 1, \dots, a $$
 
-- $\epsilon_{ijk} \sim \text{independent } N(0, \sigma^2)$ for $k = 1, \dots, n$.
+- $\epsilon_{ijk} \sim \text{독립 } N(0, \sigma^2)$ ($k = 1, \dots, n$).
 
-Thus, we have:
+따라서 다음이 성립한다:
 
 $$
 \begin{aligned}
@@ -27709,30 +27707,30 @@ Y_{ijk} &\sim N (\mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij}, \sigma^2)
 $$
 
 
-##### Parameter Counting and Restrictions
+##### 모수 개수 세기와 제약조건
 
-The [Cell Means Model](#sec-cell-means-model-two-factor-anova) has $ab$ parameters corresponding to each combination of factor levels.\
-In the [Factor Effects Model](#sec-factor-effects-model-two-factor-anova), the imposed constraints reduce the number of estimable parameters:
+[셀 평균 모형](#sec-cell-means-model-two-factor-anova)은 각 요인 수준 조합에 해당하는 $ab$개의 모수를 가진다.\
+[요인 효과 모형](#sec-factor-effects-model-two-factor-anova)에서는 부과된 제약조건으로 인해 추정 가능한 모수의 수가 줄어든다:
 
-| Parameter | Count |
+| 모수 | 개수 |
 |---------------------------------------------|-------------------------------------------------|
 | $\mu_$ | $1$ |
-| $\alpha_i$ (Main effects for A) | $a-1$ (due to constraint $\sum_i \alpha_i = 0$) |
-| $\beta_j$ (Main effects for B) | $b-1$ (due to constraint $\sum_j \beta_j = 0$) |
-| $(\alpha \beta)_{ij}$ (Interaction effects) | $(a-1)(b-1)$ (due to two constraints) |
+| $\alpha_i$ (요인 A의 주효과) | $a-1$ (제약조건 $\sum_i \alpha_i = 0$으로 인해) |
+| $\beta_j$ (요인 B의 주효과) | $b-1$ (제약조건 $\sum_j \beta_j = 0$으로 인해) |
+| $(\alpha \beta)_{ij}$ (상호작용 효과) | $(a-1)(b-1)$ (두 제약조건으로 인해) |
 
-: Parameter Count in Two-Way ANOVA with Interaction
+: 상호작용이 있는 이원 분산분석의 모수 개수
 
-Thus, the total number of parameters:
+따라서 전체 모수 개수는 다음과 같다:
 
 $$
 1 + (a-1) + (b-1) + (a-1)(b-1) = ab
 $$
 
-which matches the number of parameters in the [Cell Means Model](#sec-cell-means-model-two-factor-anova).
+이는 [셀 평균 모형](#sec-cell-means-model-two-factor-anova)의 모수 개수와 일치한다.
 
 
-To uniquely estimate parameters, we apply constraints:
+모수를 유일하게 추정하기 위해 다음 제약조건을 적용한다:
 
 $$
 \begin{aligned}
@@ -27743,18 +27741,18 @@ $$
 \end{aligned}
 $$
 
-The model can be fitted using least squares or maximum likelihood estimation.
+이 모형은 최소제곱법 또는 최대우도추정법을 사용하여 적합할 수 있다.
 
 
-###### Cell Means Model Estimation
+###### 셀 평균 모형 추정
 
-Minimizing:
+다음을 최소화하면:
 
 $$
 Q = \sum_i \sum_j \sum_k (Y_{ijk} - \mu_{ij})^2
 $$
 
-yields estimators:
+다음 추정량을 얻는다:
 
 $$
 \begin{aligned}
@@ -27764,18 +27762,12 @@ e_{ijk} &= Y_{ijk} - \hat{Y}_{ijk} = Y_{ijk} - \bar{Y}_{ij}
 \end{aligned}
 $$
 
-where $e_{ijk} \sim \text{independent } N(0, \sigma^2)$.
+여기서 $e_{ijk} \sim \text{독립 } N(0, \sigma^2)$이다.
 
 
-###### Factor Effects Model Estimation
+###### 요인 효과 모형 추정
 
-Minimizing:
-
-$$
-Q = \sum_i \sum_j \sum_k (Y_{ijk} - \mu_ - \alpha_i - \beta_j - (\alpha \beta)_{ij})^2
-$$
-
-subject to the constraints:
+다음 제약조건 하에서:
 
 $$
 \begin{aligned}
@@ -27786,7 +27778,13 @@ $$
 \end{aligned}
 $$
 
-yields estimators:
+다음을 최소화하면:
+
+$$
+Q = \sum_i \sum_j \sum_k (Y_{ijk} - \mu_ - \alpha_i - \beta_j - (\alpha \beta)_{ij})^2
+$$
+
+다음 추정량을 얻는다:
 
 $$
 \begin{aligned}
@@ -27798,32 +27796,32 @@ $$
 $$
 
 
-The fitted values are:
+적합값은 다음과 같다:
 
 $$
 \hat{Y}_{ijk} = \bar{Y}_ + (\bar{Y}_{i..} - \bar{Y}_) + (\bar{Y}_ - \bar{Y}_) + (\bar{Y}_{ij.} - \bar{Y}_{i..} - \bar{Y}_ + \bar{Y}_)
 $$
 
-which simplifies to:
+이를 단순화하면:
 
 $$
 \hat{Y}_{ijk} = \bar{Y}_{ij.}
 $$
 
-The residuals are:
+잔차는 다음과 같다:
 
 $$
 e_{ijk} = Y_{ijk} - \bar{Y}_{ij.}
 $$
 
-and follow:
+그리고 다음 분포를 따른다:
 
 $$
-e_{ijk} \sim \text{independent } N(0, \sigma^2)
+e_{ijk} \sim \text{독립 } N(0, \sigma^2)
 $$
 
 
-The variances of the estimated effects are:
+추정된 효과의 분산은 다음과 같다:
 
 $$
 \begin{aligned}
@@ -27835,47 +27833,47 @@ s^2_{(\hat{\alpha\beta})_{ij}} &= MSE \left(\frac{1}{n} - \frac{1}{na} - \frac{1
 $$
 
 
-###### Partitioning the Total Sum of Squares
+###### 총 제곱합의 분할
 
-The total deviation of an observation from the overall mean can be decomposed as:
+관측치의 전체 평균으로부터의 편차는 다음과 같이 분해할 수 있다:
 
 $$
 Y_{ijk} - \bar{Y}_ = (\bar{Y}_{ij.} - \bar{Y}_) + (Y_{ijk} - \bar{Y}_{ij.})
 $$
 
-where:
+여기서:
 
-- $Y_{ijk} - \bar{Y}_$: Total deviation of an observation.
-- $\bar{Y}_{ij.} - \bar{Y}_$: Deviation of treatment mean from the overall mean.
-- $Y_{ijk} - \bar{Y}_{ij.}$: Residual deviation of an observation from the treatment mean.
+- $Y_{ijk} - \bar{Y}_$: 관측치의 총편차.
+- $\bar{Y}_{ij.} - \bar{Y}_$: 전체 평균으로부터의 처치 평균의 편차.
+- $Y_{ijk} - \bar{Y}_{ij.}$: 처치 평균으로부터의 관측치의 잔차 편차.
 
-Summing over all observations:
+모든 관측치에 대해 합하면:
 
 $$
 \sum_i \sum_j \sum_k (Y_{ijk} - \bar{Y}_)^2 = n \sum_i \sum_j (\bar{Y}_{ij.} - \bar{Y}_)^2 + \sum_i \sum_j \sum_k (Y_{ijk} - \bar{Y}_{ij.})^2
 $$
 
-Thus:
+따라서:
 
 $$
 SSTO = SSTR + SSE
 $$
 
-where:
+여기서:
 
-- $SSTO$ = Total Sum of Squares (Total variation).
-- $SSTR$ = Treatment Sum of Squares (Variation due to factor effects).
-- $SSE$ = Error Sum of Squares (Residual variation).
+- $SSTO$ = 총 제곱합(전체 변동).
+- $SSTR$ = 처치 제곱합(요인 효과에 의한 변동).
+- $SSE$ = 오차 제곱합(잔차 변동).
 
-Since the cross-product terms are 0, the model naturally partitions the variance.
+교차곱 항이 0이므로 모형은 자연스럽게 분산을 분할한다.
 
-From the [factor effects model](#sec-factor-effects-model-two-factor-anova):
+[요인 효과 모형](#sec-factor-effects-model-two-factor-anova)에서:
 
 $$
 \bar{Y}_{ij.} - \bar{Y}_ = (\bar{Y}_{i..} - \bar{Y}_) + (\bar{Y}_ - \bar{Y}_) + (\bar{Y}_{ij.} - \bar{Y}_{i..} - \bar{Y}_ + \bar{Y}_)
 $$
 
-Squaring and summing:
+제곱하여 합하면:
 
 $$
 \begin{aligned}
@@ -27884,73 +27882,73 @@ n\sum_i \sum_j (\bar{Y}_{ij.} - \bar{Y}_)^2 &= nb\sum_i (\bar{Y}_{i..} - \bar{Y}
 \end{aligned}
 $$
 
-Thus, treatment sum of squares can be further partitioned as:
+따라서 처치 제곱합은 다음과 같이 더 분할할 수 있다:
 
 $$
 SSTR = SSA + SSB + SSAB
 $$
 
-where:
+여기서:
 
-- $SSA$: Sum of Squares for Factor A.
-- $SSB$: Sum of Squares for Factor B.
-- $SSAB$: Sum of Squares for Interaction.
+- $SSA$: 요인 A의 제곱합.
+- $SSB$: 요인 B의 제곱합.
+- $SSAB$: 상호작용의 제곱합.
 
-The interaction term can also be expressed as:
+상호작용 항은 다음과 같이 나타낼 수도 있다:
 
 $$
 SSAB = SSTO - SSE - SSA - SSB
 $$
 
-or equivalently:
+또는 동등하게:
 
 $$
 SSAB = SSTR - SSA - SSB
 $$
 
-where:
+여기서:
 
-- $SSA$ measures the variability of the estimated factor A level means ($\bar{Y}_{i..}$). The more variable these means, the larger $SSA$.
-- $SSB$ measures the variability of the estimated factor B level means ($\bar{Y}_$).
-- $SSAB$ measures the variability in interaction effects.
+- $SSA$는 추정된 요인 A 수준 평균($\bar{Y}_{i..}$)의 변동성을 측정한다. 이 평균들이 더 많이 변할수록 $SSA$가 커진다.
+- $SSB$는 추정된 요인 B 수준 평균($\bar{Y}_$)의 변동성을 측정한다.
+- $SSAB$는 상호작용 효과의 변동성을 측정한다.
 
 
-For [Two-Factor ANOVA](#sec-two-factor-fixed-effects-anova), the degrees of freedom partitioning follows:
+[이요인 분산분석](#sec-two-factor-fixed-effects-anova)에서 자유도 분할은 다음과 같다:
 
-| Sum of Squares | Degrees of Freedom (df) |
+| 제곱합 | 자유도 (df) |
 |----------------------|-----------------------------|
-| $SSTO$ (Total) | $N - 1 = abn - 1$ |
-| $SSTR$ (Treatments) | $ab - 1$ |
-| $SSE$ (Error) | $N - ab = ab(n - 1)$ |
-| $SSA$ (Factor A) | $a - 1$ |
-| $SSB$ (Factor B) | $b - 1$ |
-| $SSAB$ (Interaction) | $(a-1)(b-1)$ |
+| $SSTO$ (총계) | $N - 1 = abn - 1$ |
+| $SSTR$ (처치) | $ab - 1$ |
+| $SSE$ (오차) | $N - ab = ab(n - 1)$ |
+| $SSA$ (요인 A) | $a - 1$ |
+| $SSB$ (요인 B) | $b - 1$ |
+| $SSAB$ (상호작용) | $(a-1)(b-1)$ |
 
-: Sum of Squares and Associated Degrees of Freedom
+: 제곱합과 관련 자유도
 
-Since:
+다음이 성립하므로:
 
 $$
 SSTR = SSA + SSB + SSAB
 $$
 
-the treatment degrees of freedom also partition as:
+처치 자유도 역시 다음과 같이 분할된다:
 
 $$
 ab - 1 = (a - 1) + (b - 1) + (a - 1)(b - 1)
 $$
 
 - $df_{SSA} = a - 1$\
- (One degree of freedom lost due to the constraint $\sum (\bar{Y}_{i..} - \bar{Y}_) = 0$).
+ (제약조건 $\sum (\bar{Y}_{i..} - \bar{Y}_) = 0$으로 인해 자유도 1 손실).
 
 - $df_{SSB} = b - 1$\
- (One degree of freedom lost due to the constraint $\sum (\bar{Y}_ - \bar{Y}_) = 0$).
+ (제약조건 $\sum (\bar{Y}_ - \bar{Y}_) = 0$으로 인해 자유도 1 손실).
 
 - $df_{SSAB} = (a - 1)(b - 1)$\
- (Due to interaction constraints).
+ (상호작용 제약조건으로 인해).
 
 
-The Mean Squares are obtained by dividing Sum of Squares by the corresponding degrees of freedom:
+평균제곱은 제곱합을 해당 자유도로 나누어 얻는다:
 
 $$
 \begin{aligned}
@@ -27960,7 +27958,7 @@ MSAB &= \frac{SSAB}{(a - 1)(b - 1)}
 \end{aligned}
 $$
 
-The expectations of the mean squares are:
+평균제곱의 기대값은 다음과 같다:
 
 $$
 \begin{aligned}
@@ -27971,110 +27969,110 @@ E(MSAB) &= \sigma^2 + n \frac{\sum \sum (\alpha \beta)^2_{ij}}{(a-1)(b-1)} = \si
 \end{aligned}
 $$
 
-If Factor A has no effect ($\mu_{i..} = \mu_$), then $MSA$ and $MSE$ have the same expectation.\
-Similarly, if Factor B has no effect, then $MSB = MSE$.
+요인 A의 효과가 없으면($\mu_{i..} = \mu_$) $MSA$와 $MSE$의 기대값은 같다.\
+마찬가지로 요인 B의 효과가 없으면 $MSB = MSE$이다.
 
-Thus, MSA \> MSE and MSB \> MSE suggest the presence of factor effects.
+따라서 MSA \> MSE이고 MSB \> MSE이면 요인 효과가 존재함을 시사한다.
 
 
-##### Testing for Interaction
+##### 상호작용 검정
 
-Hypotheses:
-
-$$
-\begin{aligned}
-H_0: \mu_{ij} - \mu_{i..} - \mu_ + \mu_ = 0 &\quad \text{(No interaction)} \\
-H_a: \mu_{ij} - \mu_{i..} - \mu_ + \mu_ \neq 0 &\quad \text{(Interaction present)}
-\end{aligned}
-$$
-
-or equivalently:
+가설:
 
 $$
 \begin{aligned}
-&H_0: \text{All } (\alpha \beta)_{ij} = 0 \\
-&H_a: \text{Not all } (\alpha \beta)_{ij} = 0
+H_0: \mu_{ij} - \mu_{i..} - \mu_ + \mu_ = 0 &\quad \text{(상호작용 없음)} \\
+H_a: \mu_{ij} - \mu_{i..} - \mu_ + \mu_ \neq 0 &\quad \text{(상호작용 존재)}
 \end{aligned}
 $$
 
-The F-statistic is:
+또는 동등하게:
+
+$$
+\begin{aligned}
+&H_0: \text{모든 } (\alpha \beta)_{ij} = 0 \\
+&H_a: \text{모든 } (\alpha \beta)_{ij}\text{가 } 0\text{은 아님}
+\end{aligned}
+$$
+
+F-통계량은 다음과 같다:
 
 $$
 F = \frac{MSAB}{MSE}
 $$
 
-Under $H_0$, $F \sim F_{(a-1)(b-1), ab(n-1)}$. Reject $H_0$ if:
+$H_0$ 하에서 $F \sim F_{(a-1)(b-1), ab(n-1)}$이다. 다음일 때 $H_0$를 기각한다:
 
 $$
 F > F_{1-\alpha; (a-1)(b-1), ab(n-1)}
 $$
 
 
-##### Two-Way ANOVA Summary Table
+##### 이원 분산분석 요약표
 
-The Two-Way ANOVA table partitions the total variation into its components:
+이원 분산분석표는 총 변동을 그 구성 요소로 분할한다:
 
-| Source of Variation | Sum of Squares (SS) | Degrees of Freedom (df) | Mean Square (MS) | F-Statistic |
+| 변동 요인 | 제곱합 (SS) | 자유도 (df) | 평균제곱 (MS) | F-통계량 |
 |-------------------------|-------------------------|-----------------------------|----------------------------------|-----------------------------|
-| Factor A | $SSA$ | $a-1$ | $MSA = \frac{SSA}{a-1}$ | $F_A = \frac{MSA}{MSE}$ |
-| Factor B | $SSB$ | $b-1$ | $MSB = \frac{SSB}{b-1}$ | $F_B = \frac{MSB}{MSE}$ |
-| Interaction (A × B) | $SSAB$ | $(a-1)(b-1)$ | $MSAB = \frac{SSAB}{(a-1)(b-1)}$ | $F_{AB} = \frac{MSAB}{MSE}$ |
-| Error | $SSE$ | $ab(n-1)$ | $MSE = \frac{SSE}{ab(n-1)}$ | \- |
-| Total (corrected) | $SSTO$ | $abn - 1$ | \- | \- |
+| 요인 A | $SSA$ | $a-1$ | $MSA = \frac{SSA}{a-1}$ | $F_A = \frac{MSA}{MSE}$ |
+| 요인 B | $SSB$ | $b-1$ | $MSB = \frac{SSB}{b-1}$ | $F_B = \frac{MSB}{MSE}$ |
+| 상호작용 (A × B) | $SSAB$ | $(a-1)(b-1)$ | $MSAB = \frac{SSAB}{(a-1)(b-1)}$ | $F_{AB} = \frac{MSAB}{MSE}$ |
+| 오차 | $SSE$ | $ab(n-1)$ | $MSE = \frac{SSE}{ab(n-1)}$ | \- |
+| 총계 (수정됨) | $SSTO$ | $abn - 1$ | \- | \- |
 
-: Source of Variation, Sums of Squares, and F-Statistics
+: 변동 요인, 제곱합 및 F-통계량
 
 
-Interpreting Two-Way ANOVA Results
+이원 분산분석 결과 해석
 
-When conducting a Two-Way ANOVA, always check interaction effects first:
+이원 분산분석을 수행할 때는 항상 상호작용 효과를 먼저 확인한다:
 
-1. If the interaction ($A \times B$) is significant:
- - The effect of one factor depends on the level of the other factor.
- - Main effects are not interpretable alone because their impact varies across levels of the second factor.
-2. If the interaction is NOT significant:
- - The factors have independent (additive) effects.
- - Main effects can be tested individually.
+1. 상호작용($A \times B$)이 유의한 경우:
+ - 한 요인의 효과가 다른 요인의 수준에 따라 달라진다.
+ - 두 번째 요인의 수준에 따라 영향이 변하므로 주효과를 단독으로 해석할 수 없다.
+2. 상호작용이 유의하지 않은 경우:
+ - 요인들이 독립적인(가법적인) 효과를 가진다.
+ - 주효과를 개별적으로 검정할 수 있다.
 
-Post-Hoc Comparisons
+사후 비교
 
-- If interaction is not significant, proceed with main effect comparisons using:
+- 상호작용이 유의하지 않으면 다음을 사용하여 주효과 비교를 진행한다:
  - [Tukey](#sec-tukeys-anova)
  - [Scheffé](#sec-scheffe-anova)
  - [Bonferroni](#sec-bonferroni-anova)
-- If interaction is significant, post-hoc tests should examine simple effects (comparisons within each level of a factor).
+- 상호작용이 유의하면 사후 검정에서 단순효과(한 요인의 각 수준 내에서의 비교)를 조사해야 한다.
 
 
-###### Contrasts in Two-Way ANOVA
+###### 이원 분산분석에서의 대비
 
-In Two-Way ANOVA, we can define contrasts to test specific hypotheses:
+이원 분산분석에서는 특정 가설을 검정하기 위해 대비(contrast)를 정의할 수 있다:
 
 $$
-L = \sum c_i \mu_i, \quad \text{where } \sum c_i = 0
+L = \sum c_i \mu_i, \quad \text{여기서 } \sum c_i = 0
 $$
 
-An unbiased estimator of $L$:
+$L$의 불편추정량:
 
 $$
 \hat{L} = \sum c_i \bar{Y}_{i..}
 $$
 
-with variance:
+분산:
 
 $$
 \sigma^2(\hat{L}) = \frac{\sigma^2}{bn} \sum c_i^2
 $$
 
-and variance estimate:
+분산 추정치:
 
 $$
 \frac{MSE}{bn} \sum c_i^2
 $$
 
 
-###### Orthogonal Contrasts in Two-Way ANOVA
+###### 이원 분산분석에서의 직교 대비
 
-For two contrasts:
+두 대비에 대해:
 
 $$
 \begin{aligned}
@@ -28083,19 +28081,19 @@ L_2 &= \sum d_i \mu_i, \quad \sum d_i = 0
 \end{aligned}
 $$
 
-They are orthogonal if:
+다음을 만족하면 두 대비는 직교한다:
 
 $$
 \sum \frac{c_i d_i}{n_i} = 0
 $$
 
-For balanced designs ($n_i = n$):
+균형 설계($n_i = n$)의 경우:
 
 $$
 \sum c_i d_i = 0
 $$
 
-This ensures that orthogonal contrasts are uncorrelated:
+이는 직교 대비가 무상관임을 보장한다:
 
 $$
 \begin{aligned}
@@ -28105,214 +28103,214 @@ cov(\hat{L}_1, \hat{L}_2) &= cov\left(\sum_i c_i \bar{Y}_{i..}, \sum_l d_l \bar{
 \end{aligned}
 $$
 
-Thus, orthogonal contrasts allow us to partition the sum of squares further.
+따라서 직교 대비를 통해 제곱합을 더 세분화할 수 있다.
 
 
-###### Orthogonal Polynomial Contrasts
+###### 직교 다항 대비
 
-- Used when factor levels are equally spaced (e.g., dose levels: 0, 15, 30, 45, 60).
-- Requires equal sample sizes across factor levels.
+- 요인 수준이 등간격일 때 사용한다(예: 투여량 수준 0, 15, 30, 45, 60).
+- 요인 수준 간 표본 크기가 동일해야 한다.
 
-The Sum of Squares (SS) for a given contrast:
+주어진 대비에 대한 제곱합(SS):
 
 $$
 SS_L = \frac{\hat{L}^2}{\sum_{i=1}^a \frac{c^2_i}{bn_i}}
 $$
 
-The $t$-statistic for testing contrasts:
+대비를 검정하기 위한 $t$-통계량:
 
 $$
 T = \frac{\hat{L}}{\sqrt{MSE \sum_{i=1}^a \frac{c_i^2}{bn_i}}} \sim t
 $$
 
-Since:
+다음이 성립하므로:
 
 $$
 t^2_{(1-\alpha/2; df)} = F_{(1-\alpha; 1, df)}
 $$
 
-we can equivalently test:
+동등하게 다음을 검정할 수 있다:
 
 $$
 \frac{SS_L}{MSE} \sim F_{(1-\alpha;1,df_{MSE})}
 $$
 
-All contrasts have $df = 1$.
+모든 대비의 자유도는 $df = 1$이다.
 
 
-##### Unbalanced Two-Way ANOVA
+##### 불균형 이원 분산분석
 
-In many practical situations, sample sizes may be unequal across factor combinations, such as in:
+많은 실제 상황에서는 다음과 같이 요인 조합 간 표본 크기가 다를 수 있다:
 
-- Observational studies (e.g., real-world data with missing values).
-- Dropouts in designed studies (e.g., clinical trials with subject attrition).
-- Larger sample sizes for inexpensive treatments.
-- Sample sizes chosen to match population proportions.
+- 관찰 연구(예: 결측값이 있는 실제 데이터).
+- 설계된 연구에서의 중도 탈락(예: 대상자가 이탈한 임상 시험).
+- 비용이 저렴한 처치에 더 큰 표본 크기를 배정하는 경우.
+- 모집단 비율에 맞추어 표본 크기를 선택한 경우.
 
-We assume the standard Two-Way ANOVA model:
+표준 이원 분산분석 모형을 가정한다:
 
 $$
 Y_{ijk} = \mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij} + \epsilon_{ijk}
 $$
 
-where sample sizes vary:
+여기서 표본 크기는 다양하다:
 
 $$
 \begin{aligned}
-n_{i.} &= \sum_j n_{ij} \quad \text{(Total for factor level } i) \\
-n_ &= \sum_i n_{ij} \quad \text{(Total for factor level } j) \\
-n_T &= \sum_i \sum_j n_{ij} \quad \text{(Total sample size)}
+n_{i.} &= \sum_j n_{ij} \quad \text{(요인 수준 } i\text{의 총합)} \\
+n_ &= \sum_i n_{ij} \quad \text{(요인 수준 } j\text{의 총합)} \\
+n_T &= \sum_i \sum_j n_{ij} \quad \text{(전체 표본 크기)}
 \end{aligned}
 $$
 
-However, for unbalanced designs, a major issue arises:
+그러나 불균형 설계에서는 큰 문제가 발생한다:
 
 $$
 SSTO \neq SSA + SSB + SSAB + SSE
 $$
 
-Unlike the balanced case, the design is non-orthogonal, meaning sum-of-squares partitions do not add up cleanly.
+균형 설계와 달리 비직교 설계이므로 제곱합 분할이 깔끔하게 더해지지 않는다.
 
 
-###### Indicator Variables for Factor Levels
+###### 요인 수준을 위한 지시 변수
 
-To handle unbalanced data, we use indicator (dummy) variables as predictors.
+불균형 데이터를 다루기 위해 지시(더미) 변수를 예측변수로 사용한다.
 
-For Factor A ($i = 1, \dots, a-1$):
+요인 A($i = 1, \dots, a-1$)의 경우:
 
 $$
 u_i =
 \begin{cases} 
-+1 & \text{if observation is from level } i \text{ of Factor A} \\ 
--1 & \text{if observation is from the reference level (level } a \text{)} \\ 
-0 & \text{otherwise} 
++1 & \text{관측치가 요인 A의 수준 } i\text{인 경우} \\ 
+-1 & \text{관측치가 기준 수준(수준 } a\text{)인 경우} \\ 
+0 & \text{그 외의 경우} 
 \end{cases}
 $$
 
-For Factor B ($j = 1, \dots, b-1$):
+요인 B($j = 1, \dots, b-1$)의 경우:
 
 $$
 v_j =
 \begin{cases} 
-+1 & \text{if observation is from level } j \text{ of Factor B} \\ 
--1 & \text{if observation is from the reference level (level } b \text{)} \\ 
-0 & \text{otherwise} 
++1 & \text{관측치가 요인 B의 수준 } j\text{인 경우} \\ 
+-1 & \text{관측치가 기준 수준(수준 } b\text{)인 경우} \\ 
+0 & \text{그 외의 경우} 
 \end{cases}
 $$
 
-Rewriting the ANOVA model using indicator variables:
+지시 변수를 사용하여 ANOVA 모형을 다시 쓰면:
 
 $$
 Y = \mu_ + \sum_{i=1}^{a-1} \alpha_i u_i + \sum_{j=1}^{b-1} \beta_j v_j + \sum_{i=1}^{a-1} \sum_{j=1}^{b-1}(\alpha \beta)_{ij} u_i v_j + \epsilon
 $$
 
-Here, the unknown parameters are:
+여기서 미지 모수는 다음과 같다:
 
-- $\mu_$ (grand mean),
+- $\mu_$ (총평균),
 
-- $\alpha_i$ (main effects for Factor A),
+- $\alpha_i$ (요인 A의 주효과),
 
-- $\beta_j$ (main effects for Factor B),
+- $\beta_j$ (요인 B의 주효과),
 
-- $(\alpha \beta)_{ij}$ (interaction effects).
+- $(\alpha \beta)_{ij}$ (상호작용 효과).
 
 
-###### Hypothesis Testing Using Extra Sum of Squares
+###### 추가 제곱합을 이용한 가설 검정
 
-For unbalanced designs, we use sequential (type I) or adjusted (type III) sum of squares to test hypotheses.
+불균형 설계에서는 가설을 검정하기 위해 순차(제1형) 또는 수정(제3형) 제곱합을 사용한다.
 
-To test for interaction effects, we test:
+상호작용 효과를 검정하려면 다음을 검정한다:
 
 $$
 \begin{aligned}
-&H_0: \text{All } (\alpha \beta)_{ij} = 0 \quad \text{(No interaction)} \\
-&H_a: \text{Not all } (\alpha \beta)_{ij} = 0 \quad \text{(Interaction present)}
+&H_0: \text{모든 } (\alpha \beta)_{ij} = 0 \quad \text{(상호작용 없음)} \\
+&H_a: \text{모든 } (\alpha \beta)_{ij}\text{가 } 0\text{은 아님} \quad \text{(상호작용 존재)}
 \end{aligned}
 $$
 
-To test whether Factor B has an effect:
+요인 B의 효과가 있는지 검정하려면:
 
 $$
 \begin{aligned}
 &H_0: \beta_1 = \beta_2 = \dots = \beta_b = 0 \\
-&H_a: \text{At least one } \beta_j \neq 0
+&H_a: \text{적어도 하나의 } \beta_j \neq 0
 \end{aligned}
 $$
 
 
-###### Factor Mean Analysis and Contrasts
+###### 요인 평균 분석과 대비
 
-Factor means and contrasts (e.g., pairwise comparisons) work similarly to the balanced case but require adjustments due to unequal sample sizes.
+요인 평균과 대비(예: 쌍별 비교)는 균형 설계와 유사하게 작동하지만, 서로 다른 표본 크기로 인해 조정이 필요하다.
 
-The variance estimate for a contrast:
+대비의 분산 추정치:
 
 $$
 \sigma^2(\hat{L}) = \frac{\sigma^2}{\sum n_{ij}} \sum c_i^2
 $$
 
-is modified to:
+는 다음과 같이 수정된다:
 
 $$
 \frac{MSE}{\sum n_{ij}} \sum c_i^2
 $$
 
-Orthogonal contrasts are harder to define because unequal sample sizes break orthogonality.
+불균형 표본 크기가 직교성을 깨뜨리기 때문에 직교 대비를 정의하기가 더 어렵다.
 
 
-###### Regression Approach to Unbalanced ANOVA
+###### 불균형 분산분석에 대한 회귀 접근법
 
-An alternative is to fit the cell means model as a regression model:
+대안으로 셀 평균 모형을 회귀 모형으로 적합할 수 있다:
 
 $$
 Y_{ij} = \mu_{ij} + \epsilon_{ij}
 $$
 
-which allows us to analyze each treatment mean separately.
+이를 통해 각 처치 평균을 개별적으로 분석할 수 있다.
 
-However, if there are empty cells (some factor combinations have no observations), the regression approach fails, and only partial analyses can be conducted.
+그러나 빈 셀(일부 요인 조합에 관측치가 없는 경우)이 있으면 회귀 접근법은 실패하며 부분적인 분석만 수행할 수 있다.
 
 
-#### Two-Way Random Effects ANOVA 
+#### 이원 변량효과 분산분석
 
-The Two-Way Random Effects ANOVA assumes that both Factor A and Factor B levels are randomly sampled from larger populations.
+이원 변량효과 분산분석은 요인 A와 요인 B의 수준이 모두 더 큰 모집단에서 무작위로 추출되었다고 가정한다.
 
-The model is:
+모형은 다음과 같다:
 
 $$
 Y_{ijk} = \mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij} + \epsilon_{ijk}
 $$
 
-where:
+여기서:
 
-- $\mu_$: Overall mean (constant).
-- $\alpha_i \sim N(0, \sigma^2_{\alpha})$ for $i = 1, \dots, a$ (random effects for Factor A, independently distributed).
-- $\beta_j \sim N(0, \sigma^2_{\beta})$ for $j = 1, \dots, b$ (random effects for Factor B, independently distributed).
-- $(\alpha \beta)_{ij} \sim N(0, \sigma^2_{\alpha \beta})$ for $i = 1, \dots, a$, $j = 1, \dots, b$ (random interaction effects, independently distributed).
-- $\epsilon_{ijk} \sim N(0, \sigma^2)$ (random error, independently distributed).
+- $\mu_$: 전체 평균(상수).
+- $\alpha_i \sim N(0, \sigma^2_{\alpha})$, $i = 1, \dots, a$ (요인 A의 변량효과, 독립 분포).
+- $\beta_j \sim N(0, \sigma^2_{\beta})$, $j = 1, \dots, b$ (요인 B의 변량효과, 독립 분포).
+- $(\alpha \beta)_{ij} \sim N(0, \sigma^2_{\alpha \beta})$, $i = 1, \dots, a$, $j = 1, \dots, b$ (변량 상호작용 효과, 독립 분포).
+- $\epsilon_{ijk} \sim N(0, \sigma^2)$ (확률 오차, 독립 분포).
 
-Additionally, all random effects ($\alpha_i, \beta_j, (\alpha \beta)_{ij}$) and error terms ($\epsilon_{ijk}$) are mutually independent.
+또한 모든 변량효과($\alpha_i, \beta_j, (\alpha \beta)_{ij}$)와 오차항($\epsilon_{ijk}$)은 상호 독립이다.
 
 
-##### Expectation
+##### 기대값
 
-Taking expectations on both sides:
+양변에 기대값을 취하면:
 
 $$
 E(Y_{ijk}) = E(\mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij} + \epsilon_{ijk})
 $$
 
-Since all random effects have mean zero:
+모든 변량효과의 평균이 0이므로:
 
 $$
 E(Y_{ijk}) = \mu_
 $$
 
-Thus, the mean response across all factor levels is $\mu_$.
+따라서 모든 요인 수준에 걸친 평균 반응값은 $\mu_$이다.
 
 
-##### Variance
+##### 분산
 
-The total variance of observations is the sum of all variance components:
+관측치의 총 분산은 모든 분산 성분의 합이다:
 
 $$
 \begin{aligned}
@@ -28321,94 +28319,94 @@ var(Y_{ijk}) &= var(\alpha_i) + var(\beta_j) + var((\alpha \beta)_{ij}) + var(\e
 \end{aligned}
 $$
 
-Thus:
+따라서:
 
 $$
 Y_{ijk} \sim N(\mu_, \sigma^2_{\alpha} + \sigma^2_{\beta} + \sigma^2_{\alpha \beta} + \sigma^2)
 $$
 
 
-##### Covariance Structure
+##### 공분산 구조
 
-In random effects models, observations are correlated if they share the same factor levels.
+변량효과 모형에서는 관측치가 동일한 요인 수준을 공유할 때 상관관계를 가진다.
 
-Case 1: Same factor A, different factor B
+경우 1: 같은 요인 A, 다른 요인 B
 
-If $i$ is the same but $j \neq j'$, then:
+$i$가 같고 $j \neq j'$이면:
 
 $$
 cov(Y_{ijk}, Y_{ij'k'}) = var(\alpha_i) = \sigma^2_{\alpha}
 $$
 
-Case 2: Same factor B, different factor A
+경우 2: 같은 요인 B, 다른 요인 A
 
-If $j$ is the same but $i \neq i'$, then:
+$j$가 같고 $i \neq i'$이면:
 
 $$
 cov(Y_{ijk}, Y_{i'jk'}) = var(\beta_j) = \sigma^2_{\beta}
 $$
 
-Case 3: Same factor A and B, different replication
+경우 3: 같은 요인 A와 B, 다른 반복
 
-If both factor levels are the same ($i, j$ fixed), but different replication ($k \neq k'$):
+두 요인 수준이 모두 같고($i, j$ 고정) 반복만 다른 경우($k \neq k'$):
 
 $$
 cov(Y_{ijk}, Y_{ijk'}) = var(\alpha_i) + var(\beta_j) + var((\alpha \beta)_{ij}) = \sigma^2_{\alpha} + \sigma^2_{\beta} + \sigma^2_{\alpha \beta}
 $$
 
-Case 4: Completely different factor levels
+경우 4: 완전히 다른 요인 수준
 
-If neither factor A nor B is the same ($i \neq i'$, $j \neq j'$), then:
+요인 A와 B가 모두 다르면($i \neq i'$, $j \neq j'$):
 
 $$
 cov(Y_{ijk}, Y_{i'j'k'}) = 0
 $$
 
-since all random effects are independent across different factor levels.
+모든 변량효과가 서로 다른 요인 수준 간에 독립이기 때문이다.
 
 
-Summary of Variance-Covariance Structure
+분산-공분산 구조 요약
 
-| Case | Condition | Covariance |
+| 경우 | 조건 | 공분산 |
 |------------------------------------------------|---------------------------------|------------------------------------------------------------------|
-| Same factor A, different factor B | $i$ same, $j \neq j'$ | $\sigma^2_{\alpha}$ |
-| Same factor B, different factor A | $j$ same, $i \neq i'$ | $\sigma^2_{\beta}$ |
-| Same factor levels, different replications | $i$ same, $j$ same, $k \neq k'$ | $\sigma^2_{\alpha} + \sigma^2_{\beta} + \sigma^2_{\alpha \beta}$ |
-| Different factor levels | $i \neq i'$, $j \neq j'$ | $0$ |
+| 같은 요인 A, 다른 요인 B | $i$ 같음, $j \neq j'$ | $\sigma^2_{\alpha}$ |
+| 같은 요인 B, 다른 요인 A | $j$ 같음, $i \neq i'$ | $\sigma^2_{\beta}$ |
+| 같은 요인 수준, 다른 반복 | $i$ 같음, $j$ 같음, $k \neq k'$ | $\sigma^2_{\alpha} + \sigma^2_{\beta} + \sigma^2_{\alpha \beta}$ |
+| 다른 요인 수준 | $i \neq i'$, $j \neq j'$ | $0$ |
 
-: Summary of Variance-Covariance Structure
+: 분산-공분산 구조 요약
 
 
-#### Two-Way Mixed Effects ANOVA 
+#### 이원 혼합효과 분산분석
 
-In a Two-Way Mixed Effects Model, one factor is fixed, while the other is random.\
-This is often referred to as a mixed effects model or simply a mixed model.
+이원 혼합효과 모형에서는 한 요인은 고정되고 다른 요인은 변량이다.\
+이를 흔히 혼합효과 모형 또는 간단히 혼합 모형이라 부른다.
 
-##### Balanced
+##### 균형 설계
 
-For a balanced design, the restricted mixed model is:
+균형 설계에서 제약 혼합 모형은 다음과 같다:
 
 $$
 Y_{ijk} = \mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij} + \epsilon_{ijk}
 $$
 
-where:
+여기서:
 
-- $\mu_$: Overall mean (constant).
-- $\alpha_i$: Fixed effects for Factor A, subject to the constraint $\sum \alpha_i = 0$.
-- $\beta_j \sim N(0, \sigma^2_\beta)$ (random effects for Factor B).
+- $\mu_$: 전체 평균(상수).
+- $\alpha_i$: 요인 A의 고정효과, 제약조건 $\sum \alpha_i = 0$을 만족한다.
+- $\beta_j \sim N(0, \sigma^2_\beta)$ (요인 B의 변량효과).
 - $(\alpha \beta)_{ij} \sim N(0, \frac{a-1}{a} \sigma^2_{\alpha \beta})$\
- (interaction effects, constrained so that $\sum_i (\alpha \beta)_{ij} = 0$ for all $j$). The variance is written as the proportion for convenience, it makes the expected mean squares simpler.
+ (상호작용 효과, 모든 $j$에 대해 $\sum_i (\alpha \beta)_{ij} = 0$이 되도록 제약된다). 분산을 비율 형태로 쓰는 것은 기대 평균제곱을 단순하게 만들기 위한 편의 때문이다.
 
-- $\epsilon_{ijk} \sim N(0, \sigma^2)$ (random error).
-- $\beta_j, (\alpha \beta)_{ij}, \epsilon_{ijk}$ are pairwise independent.
+- $\epsilon_{ijk} \sim N(0, \sigma^2)$ (확률 오차).
+- $\beta_j, (\alpha \beta)_{ij}, \epsilon_{ijk}$는 쌍별 독립이다.
 
-The restriction on interaction variance ($\frac{a-1}{a} \sigma^2_{\alpha \beta}$) simplifies the expected mean squares, though some sources assume $var((\alpha \beta)_{ij}) = \sigma^2_{\alpha \beta}$.
+상호작용 분산에 대한 제약($\frac{a-1}{a} \sigma^2_{\alpha \beta}$)은 기대 평균제곱을 단순화하지만, 일부 문헌에서는 $var((\alpha \beta)_{ij}) = \sigma^2_{\alpha \beta}$를 가정하기도 한다.
 
 
-An unrestricted version of the model removes constraints on interaction terms.
+비제약 모형은 상호작용 항에 대한 제약조건을 제거한다.
 
-Define:
+다음과 같이 정의한다:
 
 $$
 \begin{aligned}
@@ -28417,111 +28415,111 @@ $$
 \end{aligned}
 $$
 
-where $\beta^*$ and $(\alpha \beta)^*_{ij}$ are unrestricted random effects.
+여기서 $\beta^*$와 $(\alpha \beta)^*_{ij}$는 비제약 변량효과이다.
 
-Some consider the restricted model more general, but we use the restricted form for simplicity.
+일부는 제약 모형을 더 일반적이라고 보지만, 여기서는 단순성을 위해 제약 형태를 사용한다.
 
 
-Taking expectations:
+기대값을 취하면:
 
 $$
 E(Y_{ijk}) = \mu_ + \alpha_i
 $$
 
-The total variance of responses:
+반응변수의 총 분산:
 
 $$
 var(Y_{ijk}) = \sigma^2_\beta + \frac{a-1}{a} \sigma^2_{\alpha \beta} + \sigma^2
 $$
 
 
-Covariance Structure
+공분산 구조
 
-Observations sharing the same random factor (B) level are correlated.
+동일한 변량 요인(B) 수준을 공유하는 관측치들은 상관관계를 가진다.
 
-| Condition | Covariance |
+| 조건 | 공분산 |
 |---------------------------------------------------|------------------------------------------------------------------------------------|
-| Same $i, j$, different replications ($k \neq k'$) | $cov (Y_{ijk}, Y_{ijk'}) = \sigma^2_\beta + \frac{a-1}{a} \sigma^2_{\alpha \beta}$ |
-| Same $j$, different $i$ ($i \neq i'$) | $cov(Y_{ijk}, Y_{i'jk'}) = \sigma^2_\beta - \frac{1}{a} \sigma^2_{\alpha \beta}$ |
-| Different $i$ and $j$ ($i \neq i'$, $j \neq j'$) | $cov(Y_{ijk}, Y_{i'j'k'}) = 0$ |
+| 같은 $i, j$, 다른 반복 ($k \neq k'$) | $cov (Y_{ijk}, Y_{ijk'}) = \sigma^2_\beta + \frac{a-1}{a} \sigma^2_{\alpha \beta}$ |
+| 같은 $j$, 다른 $i$ ($i \neq i'$) | $cov(Y_{ijk}, Y_{i'jk'}) = \sigma^2_\beta - \frac{1}{a} \sigma^2_{\alpha \beta}$ |
+| 다른 $i$와 $j$ ($i \neq i'$, $j \neq j'$) | $cov(Y_{ijk}, Y_{i'j'k'}) = 0$ |
 
-: Covariances for Different Cases
+: 경우별 공분산
 
-Thus, observations only become independent when they do not share the same random effect.
+따라서 관측치는 동일한 변량효과를 공유하지 않을 때에만 독립이 된다.
 
-An advantage of the restricted mixed model is that 2 observations from the same random factor (B) level can be positively or negatively correlated. In the unrestricted model, they can only be positively correlated.
+제약 혼합 모형의 장점은 동일한 변량 요인(B) 수준에서 나온 두 관측치가 양의 상관 또는 음의 상관을 가질 수 있다는 점이다. 비제약 모형에서는 양의 상관만 가질 수 있다.
 
 
-| Mean Square | Fixed ANOVA (A, B fixed) | Random ANOVA (A, B random) | Mixed ANOVA (A fixed, B random) |
+| 평균제곱 | 고정 ANOVA (A, B 고정) | 변량 ANOVA (A, B 변량) | 혼합 ANOVA (A 고정, B 변량) |
 |-----------------|--------------------------------------------------------------|----------------------------------------|------------------------------------------------------------------------------------|
 | MSA | $\sigma^2 + n b \frac{\sum \alpha_i^2}{a-1}$ | $\sigma^2 + n b \sigma^2_{\alpha}$ | $\sigma^2 + n b \frac{\sum_{i = 1}^a \alpha_i^2}{a-1} + n \sigma^2_{\alpha \beta}$ |
 | MSB | $\sigma^2 + n a \frac{\sum \beta_j^2}{b-1}$ | $\sigma^2 + n a \sigma^2_{\beta}$ | $\sigma^2 + n a \sigma^2_{\beta} + n \sigma^2_{\alpha \beta}$ |
 | MSAB | $\sigma^2 + n \frac{\sum (\alpha \beta)_{ij}^2}{(a-1)(b-1)}$ | $\sigma^2 + n \sigma^2_{\alpha \beta}$ | $\sigma^2 + n \sigma^2_{\alpha \beta}$ |
 | MSE | $\sigma^2$ | $\sigma^2$ | $\sigma^2$ |
 
-: Comparison of Fixed, Random, and Mixed Effects Models
+: 고정효과, 변량효과, 혼합효과 모형 비교
 
-While SS and df are identical across models, the expected mean squares differ, affecting test statistics.
+SS와 df는 모형 간에 동일하지만 기대 평균제곱은 다르며, 이는 검정통계량에 영향을 미친다.
 
 
-###### Hypothesis Testing in Mixed ANOVA
+###### 혼합 ANOVA에서의 가설 검정
 
-In [random ANOVA](#sec-two-way-random-effects-anova), we test:
+[변량 ANOVA](#sec-two-way-random-effects-anova)에서는 다음을 검정한다:
 
 $$
 \begin{aligned}
-H_0: \sigma^2 = 0 \quad vs. \quad H_a: \sigma^2 > 0
+H_0: \sigma^2 = 0 \quad \text{대} \quad H_a: \sigma^2 > 0
 \end{aligned}
 $$
 
-using:
+사용하는 통계량:
 
 $$
 F = \frac{MSA}{MSAB} \sim F_{a-1, (a-1)(b-1)}
 $$
 
-For [mixed models](#sec-two-way-mixed-effects-anova), the same test statistic is used for:
+[혼합 모형](#sec-two-way-mixed-effects-anova)에서도 동일한 검정통계량을 사용하여 다음을 검정한다:
 
 $$
 H_0: \alpha_i = 0, \quad \forall i
 $$
 
-However, for [fixed effects models](#sec-two-factor-fixed-effects-anova), the test statistic differs.
+그러나 [고정효과 모형](#sec-two-factor-fixed-effects-anova)에서는 검정통계량이 다르다.
 
-| Test for Effect of | Fixed ANOVA (A, B fixed) | Random ANOVA (A, B random) | Mixed ANOVA (A fixed, B random) |
+| 효과 검정 대상 | 고정 ANOVA (A, B 고정) | 변량 ANOVA (A, B 변량) | 혼합 ANOVA (A 고정, B 변량) |
 |-------------------------|------------------------------|--------------------------------|-------------------------------------|
-| Factor A | $\frac{MSA}{MSE}$ | $\frac{MSA}{MSAB}$ | $\frac{MSA}{MSAB}$ |
-| Factor B | $\frac{MSB}{MSE}$ | $\frac{MSB}{MSAB}$ | $\frac{MSB}{MSE}$ |
-| Interaction (A × B) | $\frac{MSAB}{MSE}$ | $\frac{MSAB}{MSE}$ | $\frac{MSAB}{MSE}$ |
+| 요인 A | $\frac{MSA}{MSE}$ | $\frac{MSA}{MSAB}$ | $\frac{MSA}{MSAB}$ |
+| 요인 B | $\frac{MSB}{MSE}$ | $\frac{MSB}{MSAB}$ | $\frac{MSB}{MSE}$ |
+| 상호작용 (A × B) | $\frac{MSAB}{MSE}$ | $\frac{MSAB}{MSE}$ | $\frac{MSAB}{MSE}$ |
 
-: F-Test Denominators for Factorial ANOVA Under Different Model Assumptions
+: 모형 가정별 요인 ANOVA의 F-검정 분모
 
 
-###### Variance Component Estimation
+###### 분산 성분 추정
 
-In random and mixed effects models, we are interested in estimating variance components.
+변량효과 모형과 혼합효과 모형에서는 분산 성분을 추정하는 데 관심이 있다.
 
-To estimate $\sigma^2_\beta$:
+$\sigma^2_\beta$를 추정하기 위해:
 
 $$
 E(\sigma^2_\beta) = \frac{E(MSB) - E(MSE)}{na} = \frac{\sigma^2 + na \sigma^2_\beta - \sigma^2}{na} = \sigma^2_\beta
 $$
 
-which is estimated by:
+이는 다음과 같이 추정한다:
 
 $$
 \hat{\sigma}^2_\beta = \frac{MSB - MSE}{na}
 $$
 
-Confidence intervals for variance components can be approximated using:
+분산 성분에 대한 신뢰구간은 다음을 사용하여 근사할 수 있다:
 
-- [Satterthwaite procedure](#sec-satterthwaite-approximation).
-- Modified large-sample (MLS) method
+- [새터스웨이트 절차](#sec-satterthwaite-approximation).
+- 수정 대표본(MLS) 방법
 
 
-###### Estimating Fixed Effects in Mixed Models
+###### 혼합 모형에서의 고정효과 추정
 
-Fixed effects $\alpha_i$ are estimated by:
+고정효과 $\alpha_i$는 다음과 같이 추정한다:
 
 $$
 \begin{aligned}
@@ -28530,7 +28528,7 @@ $$
 \end{aligned}
 $$
 
-Their variances:
+그 분산은 다음과 같다:
 
 $$
 \begin{aligned}
@@ -28540,46 +28538,46 @@ s^2(\hat{\alpha}_i) &= \frac{MSAB}{bn}
 $$
 
 
-###### Contrasts on Fixed Effects
+###### 고정효과에 대한 대비
 
-For a contrast:
+대비에 대해:
 
 $$
-L = \sum c_i \alpha_i, \quad \text{where } \sum c_i = 0
+L = \sum c_i \alpha_i, \quad \text{여기서 } \sum c_i = 0
 $$
 
-Estimate:
+추정치:
 
 $$
 \hat{L} = \sum c_i \hat{\alpha}_i
 $$
 
-Variance:
+분산:
 
 $$
 \sigma^2(\hat{L}) = \sum c^2_i \sigma^2(\hat{\alpha}_i), \quad s^2(\hat{L}) = \frac{MSAB}{bn} \sum c^2_i
 $$
 
 
-##### Unbalanced Two-Way Mixed Effects ANOVA
+##### 불균형 이원 혼합효과 분산분석
 
-In an unbalanced two-way mixed model (e.g., $a = 2, b = 4$), the model remains:
+불균형 이원 혼합 모형(예: $a = 2, b = 4$)에서도 모형은 동일하다:
 
 $$
 Y_{ijk} = \mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij} + \epsilon_{ijk}
 $$
 
-where:
+여기서:
 
-- $\alpha_i$: Fixed effects for Factor A.
-- $\beta_j \sim N(0, \sigma^2_\beta)$: Random effects for Factor B.
-- $(\alpha \beta)_{ij} \sim N(0, \frac{\sigma^2_{\alpha \beta}}{2})$: Interaction effects.
-- $\epsilon_{ijk} \sim N(0, \sigma^2)$: Residual error.
+- $\alpha_i$: 요인 A의 고정효과.
+- $\beta_j \sim N(0, \sigma^2_\beta)$: 요인 B의 변량효과.
+- $(\alpha \beta)_{ij} \sim N(0, \frac{\sigma^2_{\alpha \beta}}{2})$: 상호작용 효과.
+- $\epsilon_{ijk} \sim N(0, \sigma^2)$: 잔차 오차.
 
 
-###### Variance Components
+###### 분산 성분
 
-The variance components are:
+분산 성분은 다음과 같다:
 
 $$
 \begin{aligned}
@@ -28589,187 +28587,187 @@ var(\epsilon_{ijk}) &= \sigma^2
 \end{aligned}
 $$
 
-###### Expectation and Variance
+###### 기대값과 분산
 
-Taking expectations:
+기대값을 취하면:
 
 $$
 E(Y_{ijk}) = \mu_ + \alpha_i
 $$
 
-Total variance:
+총 분산:
 
 $$
 var(Y_{ijk}) = \sigma^2_{\beta} + \frac{\sigma^2_{\alpha \beta}}{2} + \sigma^2
 $$
 
 
-###### Covariance Structure
+###### 공분산 구조
 
-Observations sharing Factor B (random effect) are correlated.
+요인 B(확률 효과)를 공유하는 관측값들은 서로 상관되어 있다.
 
-| Condition | Covariance |
+| 조건 | 공분산 |
 |-------------------------------------------------------|-----------------------------------------------------------------------------------|
-| Same $i, j$, different replications ($k \neq k'$) | $cov(Y_{ijk}, Y_{ijk'}) = \sigma^2 + \frac{\sigma^2_{\alpha \beta}}{2}$ |
-| Same $j$, different $i$ ($i \neq i'$) | $cov (Y_{ijk}, Y_{i'jk'}) = \sigma^2_{\beta} - \frac{\sigma^2_{\alpha \beta}}{2}$ |
-| Different $i$ and $j$ ($i \neq i'$, $j \neq j'$) | $cov(Y_{ijk}, Y_{i'j'k'}) = 0$ |
+| 동일한 $i, j$, 다른 반복 ($k \neq k'$) | $cov(Y_{ijk}, Y_{ijk'}) = \sigma^2 + \frac{\sigma^2_{\alpha \beta}}{2}$ |
+| 동일한 $j$, 다른 $i$ ($i \neq i'$) | $cov (Y_{ijk}, Y_{i'jk'}) = \sigma^2_{\beta} - \frac{\sigma^2_{\alpha \beta}}{2}$ |
+| 다른 $i$와 $j$ ($i \neq i'$, $j \neq j'$) | $cov(Y_{ijk}, Y_{i'j'k'}) = 0$ |
 
-: Covariances for Different Cases
+: 경우별 공분산
 
-Thus, only observations within the same random factor level share dependence.
+따라서 동일한 확률 요인 수준 내의 관측값들만 종속성을 공유한다.
 
 
-###### Matrix Representation
+###### 행렬 표현
 
-Assume:
+다음과 같이 가정한다.
 
 $$
 \mathbf{Y} \sim N(\mathbf{X} \beta, M)
 $$
 
-where:
+여기서:
 
-- $\mathbf{X}$: Fixed effects design matrix.
-- $\beta$: Fixed effect coefficients.
-- $M$: Block diagonal covariance matrix containing variance components.
+- $\mathbf{X}$: 고정 효과 설계 행렬.
+- $\beta$: 고정 효과 계수.
+- $M$: 분산 성분을 포함하는 블록 대각 공분산 행렬.
 
-The density function of $\mathbf{Y}$ is:
+$\mathbf{Y}$의 밀도 함수는 다음과 같다.
 
 $$
 f(\mathbf{Y}) = \frac{1}{(2\pi)^{N/2} |M|^{1/2}} \exp \left( -\frac{1}{2} (\mathbf{Y} - \mathbf{X} \beta)' M^ (\mathbf{Y} - \mathbf{X} \beta) \right)
 $$
 
-If variance components were known, we could use Generalized Least Squares:
+분산 성분을 알고 있다면 일반화 최소제곱법(Generalized Least Squares)을 사용할 수 있다.
 
 $$
 \hat{\beta}_{GLS} = (\mathbf{X}' M^ \mathbf{X})^ \mathbf{X}' M^ \mathbf{Y}
 $$
 
-However, since variance components ($\sigma^2, \sigma^2_\beta, \sigma^2_{\alpha \beta}$) are unknown, we estimate them using:
+그러나 분산 성분($\sigma^2, \sigma^2_\beta, \sigma^2_{\alpha \beta}$)은 알려져 있지 않으므로 다음 방법을 사용하여 추정한다.
 
-- [Maximum Likelihood]
-- [Restricted Maximum Likelihood]
+- [최대우도법(Maximum Likelihood)]
+- [제한 최대우도법(Restricted Maximum Likelihood)]
 
-Maximizing the likelihood:
+우도를 최대화하면 다음과 같다.
 
 $$
 \ln L = - \frac{N}{2} \ln (2\pi) - \frac{1}{2} \ln |M| - \frac{1}{2} (\mathbf{Y} - \mathbf{X} \beta)' M^ (\mathbf{Y} - \mathbf{X} \beta)
 $$
 
-where:
+여기서:
 
-- $|M|$: Determinant of the variance-covariance matrix.
-- $(\mathbf{Y} - \mathbf{X} \beta)' M^ (\mathbf{Y} - \mathbf{X} \beta)$: Quadratic form in the likelihood.
-
-
-### Nonparametric ANOVA 
-
-When assumptions of normality and equal variance are not satisfied, we use nonparametric ANOVA tests, which rank the data instead of using raw values.
+- $|M|$: 분산-공분산 행렬의 행렬식.
+- $(\mathbf{Y} - \mathbf{X} \beta)' M^ (\mathbf{Y} - \mathbf{X} \beta)$: 우도 함수 내의 이차 형식.
 
 
-#### Kruskal-Wallis Test
+### 비모수 분산분석 
 
-The Kruskal-Wallis test is a generalization of the Wilcoxon rank-sum test to more than two independent samples. It is an alternative to one-way ANOVA when normality is not assumed.
+정규성과 등분산성 가정이 충족되지 않을 때는 원시 값 대신 데이터에 순위를 매기는 비모수 분산분석(Nonparametric ANOVA) 검정을 사용한다.
 
-Setup
 
-- $a \geq 2$ independent treatments.
-- $n_i$ is the sample size for the $i$-th treatment.
-- $Y_{ij}$ is the $j$-th observation from the $i$-th treatment.
-- No assumption of normality.
-- Assume observations are independent random samples from continuous CDFs $F_1, F_2, \dots, F_a$.
+#### 크루스칼-월리스 검정
 
-Hypotheses
+크루스칼-월리스 검정(Kruskal-Wallis test)은 윌콕슨 순위합 검정을 두 개 이상의 독립 표본으로 일반화한 것이다. 정규성을 가정하지 않을 때 일원 분산분석의 대안으로 사용된다.
+
+설정
+
+- $a \geq 2$개의 독립 처리.
+- $n_i$는 $i$번째 처리의 표본 크기.
+- $Y_{ij}$는 $i$번째 처리의 $j$번째 관측값.
+- 정규성 가정이 없음.
+- 관측값은 연속 누적분포함수(CDF) $F_1, F_2, \dots, F_a$에서 추출된 독립 확률 표본이라고 가정.
+
+가설
 
 $$
 \begin{aligned}
-&H_0: F_1 = F_2 = \dots = F_a \quad \text{(All distributions are identical)} \\
+&H_0: F_1 = F_2 = \dots = F_a \quad \text{(모든 분포가 동일함)} \\
 &H_a: F_i < F_j \text{ for some } i \neq j
 \end{aligned}
 $$
-If the data come from a location-scale family, the hypothesis simplifies to:
+데이터가 위치-척도족(location-scale family)에서 나온 경우 가설은 다음과 같이 단순화된다.
 
 $$
 H_0: \theta_1 = \theta_2 = \dots = \theta_a
 $$
 
 
-Procedure
+절차
 
-1. Rank all $N = \sum_{i=1}^a n_i$ observations in ascending order.\
- Let $r_{ij} = rank(Y_{ij})$\
- The sum of ranks must satisfy:
+1. 전체 $N = \sum_{i=1}^a n_i$개의 관측값에 오름차순으로 순위를 매긴다.\
+ $r_{ij} = rank(Y_{ij})$라 하자.\
+ 순위의 합은 다음을 만족해야 한다.
 
  $$
  \sum_i \sum_j r_{ij} = \frac{N(N+1)}{2}
  $$
 
-2. Compute rank sums and averages:
+2. 순위합과 평균 순위를 계산한다.
 $$
  r_{i.} = \sum_{j=1}^{n_i} r_{ij}, \quad \bar{r}_{i.} = \frac{r_{i.}}{n_i}
  $$
 
-3. Calculate the test statistic:
+3. 검정 통계량을 계산한다.
 
  $$
  \chi_{KW}^2 = \frac{SSTR}{\frac{SSTO}{N-1}}
  $$
 
- where:
+ 여기서:
 
- - Treatment Sum of Squares:
+ - 처리 제곱합:
 $$
  SSTR = \sum n_i (\bar{r}_{i.} - \bar{r}_)^2
  $$
 
- - Total Sum of Squares:
+ - 총 제곱합:
 $$
  SSTO = \sum_i \sum_j (r_{ij} - \bar{r}_)^2
  $$
 
- - Overall Mean Rank:
+ - 전체 평균 순위:
 $$
  \bar{r}_ = \frac{N+1}{2}
  $$
 
-4. Compare to a chi-square distribution:
+4. 카이제곱 분포와 비교한다.
 
- - For large $n_i$ ($\geq 5$), $\chi^2_{KW} \sim \chi^2_{a-1}$.
- - Reject $H_0$ if:
+ - $n_i$가 클 때($\geq 5$), $\chi^2_{KW} \sim \chi^2_{a-1}$.
+ - 다음의 경우 $H_0$를 기각한다.
 $$
  \chi^2_{KW} > \chi^2_{(1-\alpha; a-1)}
  $$
 
-5. Exact Test for Small Samples:
+5. 소표본에 대한 정확 검정:
 
- - Compute all possible rank assignments:\
+ - 가능한 모든 순위 할당의 수를 계산한다.\
  $$
  \frac{N!}{n_1! n_2! \dots n_a!}
  $$
 
- - Evaluate each Kruskal-Wallis statistic and determine the empirical p-value.
+ - 각 크루스칼-월리스 통계량을 평가하고 경험적 p-값을 결정한다.
 
 
-#### Friedman Test
+#### 프리드먼 검정
 
-The Friedman test is a distribution-free alternative to two-way ANOVA when data are measured in a randomized complete block design and normality cannot be assumed.
+프리드먼 검정(Friedman test)은 무작위 완전 블록 설계로 데이터를 측정하고 정규성을 가정할 수 없을 때 이원 분산분석의 분포 무관(distribution-free) 대안이다.
 
-Setup
+설정
 
-- $Y_{ij}$ represents responses from $n$ blocks and $r$ treatments.
-- Assume no normality or homogeneity of variance.
-- Let $F_{ij}$ be the CDF of $Y_{ij}$, corresponding to observed values.
+- $Y_{ij}$는 $n$개 블록과 $r$개 처리에서의 반응을 나타낸다.
+- 정규성이나 분산의 동질성을 가정하지 않는다.
+- $F_{ij}$를 관측값에 대응하는 $Y_{ij}$의 누적분포함수(CDF)라 하자.
 
-Hypotheses
+가설
 
 $$
 \begin{aligned}
-&H_0: F_{i1} = F_{i2} = \dots = F_{ir} \quad \forall i \quad \text{(Identical distributions within each block)} \\
+&H_0: F_{i1} = F_{i2} = \dots = F_{ir} \quad \forall i \quad \text{(각 블록 내에서 분포가 동일함)} \\
 &H_a: F_{ij} < F_{ij'} \text{ for some } j \neq j' \quad \forall i
 \end{aligned}
 $$
 
-For location-scale families, the hypothesis simplifies to:
+위치-척도족의 경우 가설은 다음과 같이 단순화된다.
 
 $$
 \begin{aligned}
@@ -28779,285 +28777,285 @@ $$
 $$
 
 
-Procedure
+절차
 
-1. Rank observations within each block separately (ascending order).
+1. 각 블록 내에서 관측값에 별도로 오름차순 순위를 매긴다.
 
- - If there are ties, assign average ranks.
+ - 동점이 있으면 평균 순위를 할당한다.
 
-2. Compute test statistic:
+2. 검정 통계량을 계산한다.
 
  $$
  \chi^2_F = \frac{SSTR}{\frac{SSTR + SSE}{n(r-1)}}
  $$
 
- where:
+ 여기서:
 
- - Treatment Sum of Squares:
+ - 처리 제곱합:
 $$
  SSTR = n \sum (\bar{r}_ - \bar{r}_)^2
  $$
 
- - Error Sum of Squares:
+ - 오차 제곱합:
 $$
  SSE = \sum_i \sum_j (r_{ij} - \bar{r}_)^2
  $$
 
- - Mean Ranks:
+ - 평균 순위:
 $$
  \bar{r}_ = \frac{\sum_i r_{ij}}{n}, \quad \bar{r}_ = \frac{r+1}{2}
  $$
 
-3. Alternative Formula for Large Samples (No Ties):
+3. 대표본(동점 없음)을 위한 대안 공식:
 
- If no ties, Friedman's statistic simplifies to:
+ 동점이 없으면 프리드먼 통계량은 다음과 같이 단순화된다.
 
  $$
  \chi^2_F = \left[\frac{12}{nr(n+1)} \sum_j r_^2\right] - 3n(r+1)
  $$
 
-4. Compare to a chi-square distribution:
+4. 카이제곱 분포와 비교한다.
 
- - For large $n$, $\chi^2_F \sim \chi^2_{r-1}$.
- - Reject $H_0$ if:
+ - $n$이 클 때, $\chi^2_F \sim \chi^2_{r-1}$.
+ - 다음의 경우 $H_0$를 기각한다.
 $$
  \chi^2_F > \chi^2_{(1-\alpha; r-1)}
  $$
 
-5. Exact Test for Small Samples:
+5. 소표본에 대한 정확 검정:
 
- - Compute all possible ranking permutations:
+ - 가능한 모든 순위 순열을 계산한다.
 $$
  (r!)^n
  $$
 
- - Evaluate each Friedman statistic and determine the empirical p-value.
+ - 각 프리드먼 통계량을 평가하고 경험적 p-값을 결정한다.
 
 
 ### 무작위 블록 설계 
 
-To improve the precision of treatment comparisons, we can reduce variability among experimental units by grouping them into blocks.\
-Each block contains homogeneous units, reducing the impact of nuisance variation.
+처리 간 비교의 정밀도를 높이기 위해 실험 단위를 블록으로 그룹화하여 실험 단위 간의 변동성을 줄일 수 있다.\
+각 블록은 동질적인 단위를 포함하므로 잡음 변동의 영향을 줄인다.
 
 #### 블록화의 주요 원리
 
-- Within each block, treatments are randomly assigned to units.
-- The number of units per block is a multiple of the number of factor combinations.
-- Commonly, each treatment appears once per block.
+- 각 블록 내에서 처리를 실험 단위에 무작위로 할당한다.
+- 블록당 단위의 수는 요인 조합 수의 배수이다.
+- 일반적으로 각 처리는 블록당 한 번씩 나타난다.
 
 
 #### 블록화의 이점
 
-- Reduction in variability of treatment effect estimates
+- 처리 효과 추정치의 변동성 감소
 
- - Improved power for t-tests and F-tests.
+ - t-검정과 F-검정의 검정력 향상.
 
- - Narrower confidence intervals.
+ - 더 좁은 신뢰구간.
 
- - Smaller mean square error (MSE).
+ - 더 작은 평균제곱오차(MSE).
 
-- Allows comparison of treatments across different conditions (captured by blocks).
+- 다양한 조건(블록으로 포착됨)에 걸쳐 처리를 비교할 수 있음.
 
 #### 블록화의 잠재적 한계
 
-- If blocks are not chosen well, degrees of freedom are wasted on negligible block effects.
+- 블록을 잘 선택하지 못하면 미미한 블록 효과에 자유도가 낭비된다.
 
-- This reduces df for t-tests and F-tests without reducing MSE, causing a small loss of power.
+- 이는 MSE를 줄이지 못하면서 t-검정과 F-검정의 자유도를 감소시켜 약간의 검정력 손실을 초래한다.
 
 
 #### 가법성을 갖는 확률 블록 효과 
 
-The statistical model for a randomized block design:
+무작위 블록 설계의 통계 모형은 다음과 같다.
 
 $$
 Y_{ij} = \mu_ + \rho_i + \tau_j + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $i = 1, 2, \dots, n$ (Blocks)
+- $i = 1, 2, \dots, n$ (블록)
 
-- $j = 1, 2, \dots, r$ (Treatments)
+- $j = 1, 2, \dots, r$ (처리)
 
-- $\mu_$: Overall mean response (averaged across all blocks and treatments).
+- $\mu_$: 전체 평균 반응(모든 블록과 처리에 걸친 평균).
 
-- $\rho_i$: Block effect (average difference for the $i$-th block), constrained such that:
+- $\rho_i$: 블록 효과($i$번째 블록의 평균 차이)이며, 다음 제약을 만족한다.
 
  $$
  \sum_i \rho_i = 0
  $$
 
-- $\tau_j$: Treatment effect (average across blocks), constrained such that:
+- $\tau_j$: 처리 효과(블록에 걸친 평균)이며, 다음 제약을 만족한다.
 
  $$
  \sum_j \tau_j = 0
  $$
 
-- $\epsilon_{ij} \sim iid N(0, \sigma^2)$: Random experimental error.
+- $\epsilon_{ij} \sim iid N(0, \sigma^2)$: 무작위 실험 오차.
 
-Interpretation of the Model
+모형의 해석
 
-- Block and treatment effects are additive.
+- 블록 효과와 처리 효과는 가법적이다.
 
-- The difference in average response between any two treatments is the same within each block:
+- 임의의 두 처리 간 평균 반응의 차이는 각 블록 내에서 동일하다.
 
  $$
  (\mu_ + \rho_i + \tau_j) - (\mu_ + \rho_i + \tau_j') = \tau_j - \tau_j'
  $$
 
-- This ensures that blocking only affects variability, not treatment comparisons.
+- 이는 블록화가 처리 비교가 아니라 변동성에만 영향을 미치도록 보장한다.
 
 
-Estimators of Model Parameters
+모형 모수의 추정량
 
-- Overall Mean: 
+- 전체 평균: 
 
  $$
  \hat{\mu} = \bar{Y}_
  $$
 
-- Block Effects: 
+- 블록 효과: 
 
  $$
  \hat{\rho}_i = \bar{Y}_{i.} - \bar{Y}_
  $$
 
-- Treatment Effects: 
+- 처리 효과: 
 
  $$
  \hat{\tau}_j = \bar{Y}_ - \bar{Y}_
  $$
 
 
-- Fitted Response:
+- 적합 반응값:
 $$
  \hat{Y}_{ij} = \bar{Y}_ + (\bar{Y}_{i.} - \bar{Y}_) + (\bar{Y}_ - \bar{Y}_)
  $$
 
- Simplifies to:
+ 다음과 같이 단순화된다.
 
  $$
  \hat{Y}_{ij} = \bar{Y}_{i.} + \bar{Y}_ - \bar{Y}_
  $$
 
-- Residuals:
+- 잔차:
 
  $$
  e_{ij} = Y_{ij} - \hat{Y}_{ij} = Y_{ij} - \bar{Y}_{i.} - \bar{Y}_ + \bar{Y}_
  $$
 
 
-The ANOVA decomposition partitions total variability into contributions from blocks, treatments, and residual error.
+분산분석(ANOVA) 분해는 총 변동성을 블록, 처리 및 잔차 오차의 기여분으로 분할한다.
 
-| Source of Variation | Sum of Squares (SS) | Degrees of Freedom (df) | Fixed Treatments (E(MS)) | Random Treatments (E(MS)) |
+| 변동 요인 | 제곱합 (SS) | 자유도 (df) | 고정 처리 (E(MS)) | 확률 처리 (E(MS)) |
 |-------------------------|-------------------------------------------------------------------------|-----------------------------|------------------------------------------|------------------------------------------|
-| Blocks | $r \sum_i (\bar{Y}_{i.} - \bar{Y}_)^2$ | $n-1$ | $\sigma^2 + r \frac{\sum \rho_i^2}{n-1}$ | $\sigma^2 + r \frac{\sum \rho_i^2}{n-1}$ |
-| Treatments | $n \sum_j (\bar{Y}_ - \bar{Y}_)^2$ | $r-1$ | $\sigma^2 + n \frac{\sum \tau_j^2}{r-1}$ | $\sigma^2 + n \sigma^2_{\tau}$ |
-| Error | $\sum_i \sum_j (Y_{ij} - \bar{Y}_{i.} - \bar{Y}_ + \bar{Y}_)^2$ | $(n-1)(r-1)$ | $\sigma^2$ | $\sigma^2$ |
-| Total | $SSTO$ | $nr-1$ | \- | \- |
+| 블록 | $r \sum_i (\bar{Y}_{i.} - \bar{Y}_)^2$ | $n-1$ | $\sigma^2 + r \frac{\sum \rho_i^2}{n-1}$ | $\sigma^2 + r \frac{\sum \rho_i^2}{n-1}$ |
+| 처리 | $n \sum_j (\bar{Y}_ - \bar{Y}_)^2$ | $r-1$ | $\sigma^2 + n \frac{\sum \tau_j^2}{r-1}$ | $\sigma^2 + n \sigma^2_{\tau}$ |
+| 오차 | $\sum_i \sum_j (Y_{ij} - \bar{Y}_{i.} - \bar{Y}_ + \bar{Y}_)^2$ | $(n-1)(r-1)$ | $\sigma^2$ | $\sigma^2$ |
+| 합계 | $SSTO$ | $nr-1$ | \- | \- |
 
-: ANOVA Table for Randomized Block Design
+: 무작위 블록 설계의 분산분석표
 
-##### F-tests in Randomized Block Designs
+##### 무작위 블록 설계에서의 F-검정
 
-To test for treatment effects, we use an F-test:
+처리 효과를 검정하기 위해 F-검정을 사용한다.
 
-For fixed treatment effects:
+고정 처리 효과의 경우:
 
 $$
 \begin{aligned}
-H_0: \tau_1 = \tau_2 = \dots = \tau_r = 0 \quad \text{(No treatment effect)} \\
-H_a: \text{Not all } \tau_j = 0
+H_0: \tau_1 = \tau_2 = \dots = \tau_r = 0 \quad \text{(처리 효과 없음)} \\
+H_a: \text{모든 } \tau_j = 0\text{은 아님}
 \end{aligned}
 $$
 
-For random treatment effects:
+확률 처리 효과의 경우:
 
 $$
 \begin{aligned}
-H_0: \sigma^2_{\tau} = 0 \quad \text{(No variance in treatment effects)} \\
+H_0: \sigma^2_{\tau} = 0 \quad \text{(처리 효과의 분산이 없음)} \\
 H_a: \sigma^2_{\tau} \neq 0
 \end{aligned}
 $$
 
-In both cases, the test statistic is:
+두 경우 모두 검정 통계량은 다음과 같다.
 
 $$
 F = \frac{MSTR}{MSE}
 $$
 
-Reject $H_0$ if:
+다음의 경우 $H_0$를 기각한다.
 
 $$
 F > f_{(1-\alpha; r-1, (n-1)(r-1))}
 $$
 
 
-Why Not Use an F-Test for Blocks?
+블록에 대해 F-검정을 사용하지 않는 이유
 
-We do not test for block effects because:
+다음과 같은 이유로 블록 효과에 대해서는 검정하지 않는다.
 
-1. Blocks are assumed to be different a priori.
-2. Randomization occurs within each block, ensuring treatments are comparable.
+1. 블록은 사전적으로 서로 다르다고 가정한다.
+2. 각 블록 내에서 무작위화가 수행되어 처리들이 비교 가능하도록 보장한다.
 
 
-Efficiency Gain from Blocking
+블록화를 통한 효율성 향상
 
-To measure the improvement in precision, compare the mean square error (MSE) in a [completely randomized design](#sec-completely-randomized-design) vs. a [randomized block design](#sec-randomized-block-designs).
+정밀도 향상을 측정하기 위해 [완전 무작위 설계](#sec-completely-randomized-design)와 [무작위 블록 설계](#sec-randomized-block-designs)의 평균제곱오차(MSE)를 비교한다.
 
-Estimated variance in a [CRD](#sec-completely-randomized-design):
+[CRD](#sec-completely-randomized-design)에서의 추정 분산:
 
 $$
 \hat{\sigma}^2_{CR} = \frac{(n-1)MSBL + n(r-1)MSE}{nr-1}
 $$
 
-Estimated variance in an [RBD](#sec-randomized-block-designs):
+[RBD](#sec-randomized-block-designs)에서의 추정 분산:
 
 $$
 \hat{\sigma}^2_{RB} = MSE
 $$
 
-Relative efficiency:
+상대 효율성:
 
 $$
 \frac{\hat{\sigma}^2_{CR}}{\hat{\sigma}^2_{RB}}
 $$
 
-- If greater than 1, blocking reduces experimental error.
+- 1보다 크면 블록화가 실험 오차를 줄인다.
 
-- The percentage reduction in required sample size for an RBD:
+- RBD에서 필요한 표본 크기의 백분율 감소량:
 
 $$
 \left( \frac{\hat{\sigma}^2_{CR}}{\hat{\sigma}^2_{RB}} - 1 \right) \times 100\%
 $$
 
 
-Random Blocks and Mixed Models
+확률 블록과 혼합 모형
 
-If blocks are randomly selected, they are treated as random effects.\
-That is, if the experiment were repeated, a new set of blocks would be selected, with:
+블록이 무작위로 선택되는 경우 확률 효과로 취급한다.\
+즉, 실험을 반복하면 다음과 같은 새로운 블록 집합이 선택된다.
 
 $$
 \rho_1, \rho_2, \dots, \rho_i \sim N(0, \sigma^2_\rho)
 $$
 
-The model remains:
+모형은 다음과 같이 유지된다.
 
 $$
 Y_{ij} = \mu_ + \rho_i + \tau_j + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $\mu_$ is fixed.
-- $\rho_i \sim iid N(0, \sigma^2_\rho)$ (random block effects).
-- $\tau_j$ is fixed (or random, with $\sum \tau_j = 0$).
+- $\mu_$는 고정 효과이다.
+- $\rho_i \sim iid N(0, \sigma^2_\rho)$ (확률 블록 효과).
+- $\tau_j$는 고정 효과이다(또는 $\sum \tau_j = 0$인 확률 효과).
 - $\epsilon_{ij} \sim iid N(0, \sigma^2)$.
 
 
-##### Variance and Covariance Structure
+##### 분산 및 공분산 구조
 
-For fixed treatment effects:
+고정 처리 효과의 경우:
 
 $$
 \begin{aligned}
@@ -29066,55 +29064,55 @@ var(Y_{ij}) &= \sigma^2_{\rho} + \sigma^2
 \end{aligned}
 $$
 
-Observations within the same block are correlated:
+동일한 블록 내의 관측값들은 서로 상관되어 있다.
 
 $$
 cov(Y_{ij}, Y_{ij'}) = \sigma^2_{\rho}, \quad j \neq j'
 $$
 
-Observations from different blocks are independent:
+서로 다른 블록의 관측값들은 독립이다.
 
 $$
 cov(Y_{ij}, Y_{i'j'}) = 0, \quad i \neq i', j \neq j'
 $$
 
-The intra-block correlation:
+블록 내 상관계수:
 
 $$
 \frac{\sigma^2_{\rho}}{\sigma^2 + \sigma^2_{\rho}}
 $$
 
 
-| Source | SS | E(MS) |
+| 변동 요인 | SS | E(MS) |
 |----------------|------|------------------------------------------|
-| Blocks | SSBL | $\sigma^2 + r \sigma^2_\rho$ |
-| Treatments | SSTR | $\sigma^2 + n \frac{\sum \tau^2_j}{r-1}$ |
-| Error | SSE | $\sigma^2$ |
+| 블록 | SSBL | $\sigma^2 + r \sigma^2_\rho$ |
+| 처리 | SSTR | $\sigma^2 + n \frac{\sum \tau^2_j}{r-1}$ |
+| 오차 | SSE | $\sigma^2$ |
 
-: Expected Mean Squares for Fixed Treatments
+: 고정 처리에 대한 기대평균제곱
 
 
-##### Random Block Effects with Interaction 
+##### 상호작용이 있는 확률 블록 효과 
 
-When block-treatment interaction exists, we modify the model:
+블록-처리 상호작용이 존재하는 경우 모형을 다음과 같이 수정한다.
 
 $$
 Y_{ij} = \mu_ + \rho_i + \tau_j + (\rho \tau)_{ij} + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $\rho_i \sim iid N(0, \sigma^2_{\rho})$ (random).
+- $\rho_i \sim iid N(0, \sigma^2_{\rho})$ (확률).
 
-- $\tau_j$ is fixed ($\sum \tau_j = 0$).
+- $\tau_j$는 고정 ($\sum \tau_j = 0$).
 
-- $(\rho \tau)_{ij} \sim N(0, \frac{r-1}{r} \sigma^2_{\rho \tau})$, constrained such that:
+- $(\rho \tau)_{ij} \sim N(0, \frac{r-1}{r} \sigma^2_{\rho \tau})$이며 다음 제약을 만족한다.
 
  $$
  \sum_j (\rho \tau)_{ij} = 0, \quad \forall i
  $$
 
-- Covariance between interaction terms:
+- 상호작용 항 간의 공분산:
 
  $$
  cov((\rho \tau)_{ij}, (\rho \tau)_{ij'}) = -\frac{1}{r} \sigma^2_{\rho \tau}, \quad j \neq j'
@@ -29123,219 +29121,219 @@ where:
 - $\epsilon_{ij} \sim iid N(0, \sigma^2)$.
 
 
-Variance and Covariance with Interaction
+상호작용이 있는 경우의 분산 및 공분산
 
-- Expectation:
+- 기댓값:
 
  $$
  E(Y_{ij}) = \mu_ + \tau_j
  $$
 
-- Total variance:
+- 총 분산:
 
  $$
  var(Y_{ij}) = \sigma^2_\rho + \frac{r-1}{r} \sigma^2_{\rho \tau} + \sigma^2
  $$
 
-- Within-block covariance:
+- 블록 내 공분산:
 
  $$
  cov(Y_{ij}, Y_{ij'}) = \sigma^2_\rho - \frac{1}{r} \sigma^2_{\rho \tau}, \quad j \neq j'
  $$
 
-- Between-block covariance:
+- 블록 간 공분산:
 
  $$
  cov(Y_{ij}, Y_{i'j'}) = 0, \quad i \neq i', j \neq j'
  $$
 
-The sum of squares and degrees of freedom for [interaction model](#sec-random-block-effects-with-interaction) are the same as those for the [additive model](#sec-random-block-effects-with-additive-effects). The difference exists only in the expected mean squares.
+[상호작용 모형](#sec-random-block-effects-with-interaction)의 제곱합과 자유도는 [가법 모형](#sec-random-block-effects-with-additive-effects)과 동일하다. 차이는 기대평균제곱에만 존재한다.
 
 
-| Source | SS | df | E(MS) |
+| 변동 요인 | SS | df | E(MS) |
 |----------------|--------|--------------|-----------------------------------------------------------------|
-| Blocks | $SSBL$ | $n-1$ | $\sigma^2 + r \sigma^2_\rho$ |
-| Treatments | $SSTR$ | $r-1$ | $\sigma^2 + \sigma^2_{\rho \tau} + n \frac{\sum \tau_j^2}{r-1}$ |
-| Error | $SSE$ | $(n-1)(r-1)$ | $\sigma^2 + \sigma^2_{\rho \tau}$ |
+| 블록 | $SSBL$ | $n-1$ | $\sigma^2 + r \sigma^2_\rho$ |
+| 처리 | $SSTR$ | $r-1$ | $\sigma^2 + \sigma^2_{\rho \tau} + n \frac{\sum \tau_j^2}{r-1}$ |
+| 오차 | $SSE$ | $(n-1)(r-1)$ | $\sigma^2 + \sigma^2_{\rho \tau}$ |
 
-: ANOVA Table with Interaction Effects
-
-
-- No exact test is possible for block effects when interaction is present (Not important if blocks are used primarily to reduce experimental error variability)
-- $E(MSE) = \sigma^2 + \sigma^2_{\rho \tau}$ the error term variance and interaction variance $\sigma^2_{\rho \tau}$. We can't estimate these components separately with this model. The two are confounded.
-- If more than one observation per treatment block combination, one can consider interaction with fixed block effects, which is called generalized randomized block designs (multifactor analysis).
+: 상호작용 효과를 포함한 분산분석표
 
 
-##### Tukey Test of Additivity
-
-Tukey's 1-degree-of-freedom test for additivity provides a formal test for interaction effects between blocks and treatments in a randomized block design.
-
-This test can also be used in two-way ANOVA when there is only one observation per cell.
+- 상호작용이 존재하는 경우 블록 효과에 대한 정확한 검정은 불가능하다(블록이 주로 실험 오차 변동성을 줄이는 데 사용되는 경우에는 중요하지 않다).
+- $E(MSE) = \sigma^2 + \sigma^2_{\rho \tau}$는 오차 항 분산과 상호작용 분산 $\sigma^2_{\rho \tau}$의 합이다. 이 모형으로는 두 성분을 별도로 추정할 수 없으며, 둘은 교락되어(confounded) 있다.
+- 처리-블록 조합당 관측값이 두 개 이상인 경우 고정 블록 효과와 상호작용을 고려할 수 있으며, 이를 일반화 무작위 블록 설계(다요인 분석)라고 한다.
 
 
-In a [randomized block design](#sec-randomized-block-designs), an additive model assumes:
+##### 투키 가법성 검정
+
+투키의 1자유도 가법성 검정(Tukey's 1-degree-of-freedom test for additivity)은 무작위 블록 설계에서 블록과 처리 간의 상호작용 효과에 대한 공식적인 검정을 제공한다.
+
+이 검정은 셀당 관측값이 하나뿐인 이원 분산분석에서도 사용할 수 있다.
+
+
+[무작위 블록 설계](#sec-randomized-block-designs)에서 가법 모형은 다음을 가정한다.
 
 $$
 Y_{ij} = \mu_ + \rho_i + \tau_j + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $\mu_$ = overall mean
+- $\mu_$ = 전체 평균
 
-- $\rho_i$ = block effect
+- $\rho_i$ = 블록 효과
 
-- $\tau_j$ = treatment effect
+- $\tau_j$ = 처리 효과
 
-- $\epsilon_{ij}$ = random error, $iid N(0, \sigma^2)$
+- $\epsilon_{ij}$ = 무작위 오차, $iid N(0, \sigma^2)$
 
-To test for interaction, we introduce a less restricted interaction term:
+상호작용을 검정하기 위해 덜 제한적인 상호작용 항을 도입한다.
 
 $$
 (\rho \tau)_{ij} = D \rho_i \tau_j
 $$
 
-where $D$ is a constant measuring interaction strength.
+여기서 $D$는 상호작용 강도를 측정하는 상수이다.
 
-Thus, the interaction model becomes:
+따라서 상호작용 모형은 다음과 같이 된다.
 
 $$
 Y_{ij} = \mu_ + \rho_i + \tau_j + D\rho_i \tau_j + \epsilon_{ij}
 $$
 
-The least squares estimate (or MLE) of $D$ is:
+$D$의 최소제곱 추정량(또는 MLE)은 다음과 같다.
 
 $$
 \hat{D} = \frac{\sum_i \sum_j \rho_i \tau_j Y_{ij}}{\sum_i \rho_i^2 \sum_j \tau_j^2}
 $$
 
-Replacing $\rho_i$ and $\tau_j$ with their estimates:
+$\rho_i$와 $\tau_j$를 각각의 추정량으로 대체하면:
 
 $$
 \hat{D} = \frac{\sum_i \sum_j (\bar{Y}_{i.} - \bar{Y}_)(\bar{Y}_ - \bar{Y}_) Y_{ij}}{\sum_i (\bar{Y}_{i.} - \bar{Y}_)^2 \sum_j (\bar{Y}_ - \bar{Y}_)^2}
 $$
 
-The sum of squares for interaction is:
+상호작용의 제곱합은 다음과 같다.
 
 $$
 SS_{int} = \sum_i \sum_j \hat{D}^2 (\bar{Y}_{i.} - \bar{Y}_)^2 (\bar{Y}_ - \bar{Y}_)^2
 $$
 
 
-ANOVA Decomposition
+분산분석 분해
 
-The total sum of squares (SSTO) is decomposed as:
+총 제곱합(SSTO)은 다음과 같이 분해된다.
 
 $$
 SSTO = SSBL + SSTR + SS_{int} + SS_{Rem}
 $$
 
-where:
+여기서:
 
-- $SSBL$ = Sum of squares due to blocks
+- $SSBL$ = 블록으로 인한 제곱합
 
-- $SSTR$ = Sum of squares due to treatments
+- $SSTR$ = 처리로 인한 제곱합
 
-- $SS_{int}$ = Interaction sum of squares
+- $SS_{int}$ = 상호작용 제곱합
 
-- $SS_{Rem}$ = Remainder sum of squares, computed as:
+- $SS_{Rem}$ = 나머지 제곱합, 다음과 같이 계산됨:
 
 $$
 SS_{Rem} = SSTO - SSBL - SSTR - SS_{int}
 $$
 
 
-We test:
+다음 가설을 검정한다.
 
 $$
 \begin{aligned}
-&H_0: D = 0 \quad \text{(No interaction present)} \\
-&H_a: D \neq 0 \quad \text{(Interaction of form $D \rho_i \tau_j$ present)}
+&H_0: D = 0 \quad \text{(상호작용 없음)} \\
+&H_a: D \neq 0 \quad \text{($D \rho_i \tau_j$ 형태의 상호작용 존재)}
 \end{aligned}
 $$
 
-If $D = 0$, then $SS_{int}$ and $SS_{Rem}$ are independent and follow:
+$D = 0$이면 $SS_{int}$와 $SS_{Rem}$은 독립이며 다음을 따른다.
 
 $$
 SS_{int} \sim \chi^2_1, \quad SS_{Rem} \sim \chi^2_{(rn-r-n)}
 $$
 
-Thus, the F-statistic for testing interaction is:
+따라서 상호작용을 검정하기 위한 F-통계량은 다음과 같다.
 
 $$
 F = \frac{SS_{int} / 1}{SS_{Rem} / (rn - r - n)}
 $$
 
-which follows an $F$-distribution:
+이는 다음 $F$-분포를 따른다.
 
 $$
 F \sim F_{(1, nr - r - n)}
 $$
 
-We reject $H_0$ if:
+다음의 경우 $H_0$를 기각한다.
 
 $$
 F > f_{(1-\alpha; 1, nr - r - n)}
 $$
 
 
-### Nested Designs 
+### 지분 설계 
 
-A nested design occurs when one factor is entirely contained within another. This differs from a crossed design, where all levels of one factor are present across all levels of another factor.
+지분 설계(Nested design)는 한 요인이 다른 요인 내부에 완전히 포함될 때 발생한다. 이는 한 요인의 모든 수준이 다른 요인의 모든 수준에 걸쳐 나타나는 교차 설계(Crossed design)와 다르다.
 
-- Crossed Design: If Factor B is crossed with Factor A, then each level of Factor B appears at every level of Factor A.
-- Nested Design: If Factor B is nested within Factor A, then each level of Factor B is unique to a particular level of Factor A.
+- 교차 설계: 요인 B가 요인 A와 교차되어 있다면, 요인 B의 각 수준은 요인 A의 모든 수준에 나타난다.
+- 지분 설계: 요인 B가 요인 A에 지분되어 있다면, 요인 B의 각 수준은 요인 A의 특정 수준에만 고유하다.
 
-Thus, if Factor B is nested within Factor A:
+따라서 요인 B가 요인 A에 지분되어 있다면:
 
-- Level 1 of B within A = 1 has nothing in common with
+- A = 1 내의 B 수준 1은
 
-- Level 1 of B within A = 2.
+- A = 2 내의 B 수준 1과 아무런 공통점이 없다.
 
-Types of Factors
+요인의 유형
 
-- Classification Factors: Factors that cannot be manipulated (e.g., geographical regions, subjects).
-- Experimental Factors: Factors that are randomly assigned in an experiment.
-
-
-#### Two-Factor Nested Design
-
-We consider a nested two-factor model where:
-
-- Factor A has $a$ levels.
-
-- Factor B is nested within Factor A, with $b$ levels per level of A.
-
-- Both factors are fixed.
-
-- All treatment means are equally important.
+- 분류 요인(Classification Factors): 조작할 수 없는 요인(예: 지리적 지역, 피험자).
+- 실험 요인(Experimental Factors): 실험에서 무작위로 할당되는 요인.
 
 
-The mean response at level $i$ of Factor A:
+#### 이요인 지분 설계
+
+다음과 같은 이요인 지분 모형을 고려한다.
+
+- 요인 A는 $a$개의 수준을 가진다.
+
+- 요인 B는 요인 A에 지분되어 있으며, A의 각 수준당 $b$개의 수준을 가진다.
+
+- 두 요인 모두 고정 요인이다.
+
+- 모든 처리 평균은 동일하게 중요하다.
+
+
+요인 A의 수준 $i$에서의 평균 반응:
 
 $$
 \mu_{i.} = \frac{1}{b} \sum_j \mu_{ij}
 $$
 
-The main effect of Factor A:
+요인 A의 주효과:
 
 $$
 \alpha_i = \mu_{i.} - \mu_
 $$
 
-where:
+여기서:
 
 $$
 \mu_ = \frac{1}{ab} \sum_i \sum_j \mu_{ij} = \frac{1}{a} \sum_i \mu_{i.}
 $$
 
-with the constraint:
+이며 다음 제약을 만족한다.
 
 $$
 \sum_i \alpha_i = 0
 $$
 
-The nested effect of Factor B within A is denoted as $\beta_{j(i)}$, where:
+A 내 요인 B의 지분 효과는 $\beta_{j(i)}$로 표기하며, 다음과 같다.
 
 $$
 \begin{aligned}
@@ -29344,48 +29342,48 @@ $$
 \end{aligned}
 $$
 
-with the restriction:
+그리고 다음 제한을 만족한다.
 
 $$
 \sum_j \beta_{j(i)} = 0, \quad \forall i = 1, \dots, a
 $$
 
-Since $\beta_{j(i)}$ is the specific effect of the $j$-th level of factor $B$ nested within the $i$-th level of factor $A$, the full model can be written as:
+$\beta_{j(i)}$는 요인 $A$의 $i$번째 수준 내에 지분된 요인 $B$의 $j$번째 수준의 고유 효과이므로 전체 모형은 다음과 같이 쓸 수 있다.
 
 $$
 \mu_{ij} = \mu_ + \alpha_i + \beta_{j(i)}
 $$
 
-or equivalently:
+또는 동등하게:
 
 $$
 \mu_{ij} = \mu_ + (\mu_{i.} - \mu_) + (\mu_{ij} - \mu_{i.})
 $$
 
 
-The statistical model for a two-factor nested design is:
+이요인 지분 설계의 통계 모형은 다음과 같다.
 
 $$
 Y_{ijk} = \mu_ + \alpha_i + \beta_{j(i)} + \epsilon_{ijk}
 $$
 
-where:
+여기서:
 
-- $Y_{ijk}$ = response for the $k$-th observation when:
+- $Y_{ijk}$ = 다음과 같을 때 $k$번째 관측값의 반응:
 
- - Factor A is at level $i$.
+ - 요인 A가 수준 $i$일 때.
 
- - Factor B (nested within A) is at level $j$.
+ - (A에 지분된) 요인 B가 수준 $j$일 때.
 
-- $\mu_$ = overall mean.
+- $\mu_$ = 전체 평균.
 
-- $\alpha_i$ = main effect of Factor A (subject to: $\sum_i \alpha_i = 0$).
+- $\alpha_i$ = 요인 A의 주효과 (제약: $\sum_i \alpha_i = 0$).
 
-- $\beta_{j(i)}$ = nested effect of Factor B within A (subject to: $\sum_j \beta_{j(i)} = 0$ for all $i$).
+- $\beta_{j(i)}$ = A 내 요인 B의 지분 효과 (모든 $i$에 대해 제약: $\sum_j \beta_{j(i)} = 0$).
 
-- $\epsilon_{ijk} \sim iid N(0, \sigma^2)$ = random error.
+- $\epsilon_{ijk} \sim iid N(0, \sigma^2)$ = 무작위 오차.
 
-Thus, the expected value and variance are:
+따라서 기댓값과 분산은 다음과 같다.
 
 $$
 \begin{aligned}
@@ -29394,34 +29392,34 @@ var(Y_{ijk}) &= \sigma^2
 \end{aligned}
 $$
 
-Note: There is no interaction term in a nested model, because Factor B levels are unique within each level of A.
+참고: 요인 B의 수준은 A의 각 수준 내에서 고유하므로 지분 모형에는 상호작용 항이 없다.
 
 
-The least squares and maximum likelihood estimates:
+최소제곱 및 최대우도 추정량은 다음과 같다.
 
-| Parameter | Estimator |
+| 모수 | 추정량 |
 |-----------------|---------------------------------|
 | $\mu_$ | $\bar{Y}_$ |
 | $\alpha_i$ | $\bar{Y}_{i..} - \bar{Y}_$ |
 | $\beta_{j(i)}$ | $\bar{Y}_{ij.} - \bar{Y}_{i..}$ |
 | $\hat{Y}_{ijk}$ | $\bar{Y}_{ij.}$ |
 
-: Estimators for Parameters in Nested Designs
+: 지분 설계의 모수 추정량
 
-The residual error:
+잔차 오차:
 
 $$
 e_{ijk} = Y_{ijk} - \bar{Y}_{ij.}
 $$
 
 
-The total sum of squares (SSTO) is partitioned as:
+총 제곱합(SSTO)은 다음과 같이 분할된다.
 
 $$
 SSTO = SSA + SSB(A) + SSE
 $$
 
-where:
+여기서:
 
 $$
 \begin{aligned}
@@ -29434,86 +29432,86 @@ $$
 $$
 
 
-| Source of Variation | SS | df | MS | E(MS) |
+| 변동 요인 | SS | df | MS | E(MS) |
 |-------------------------|----------|-----------|----------|---------------------------------------------------|
-| Factor A | $SSA$ | $a-1$ | $MSA$ | $\sigma^2 + bn \frac{\sum \alpha_i^2}{a-1}$ |
-| Factor B (A) | $SSB(A)$ | $a(b-1)$ | $MSB(A)$ | $\sigma^2 + n \frac{\sum \beta_{j(i)}^2}{a(b-1)}$ |
-| Error | $SSE$ | $ab(n-1)$ | $MSE$ | $\sigma^2$ |
-| Total | $SSTO$ | $abn -1$ | | |
+| 요인 A | $SSA$ | $a-1$ | $MSA$ | $\sigma^2 + bn \frac{\sum \alpha_i^2}{a-1}$ |
+| 요인 B (A) | $SSB(A)$ | $a(b-1)$ | $MSB(A)$ | $\sigma^2 + n \frac{\sum \beta_{j(i)}^2}{a(b-1)}$ |
+| 오차 | $SSE$ | $ab(n-1)$ | $MSE$ | $\sigma^2$ |
+| 합계 | $SSTO$ | $abn -1$ | | |
 
-: ANOVA Table for Nested Designs
+: 지분 설계의 분산분석표
 
 
-##### Tests For Factor Effects
+##### 요인 효과에 대한 검정
 
-- Factor A:
+- 요인 A:
 
  $$
  F = \frac{MSA}{MSB(A)} \sim F_{(a-1, a(b-1))}
  $$
 
- Reject $H_0$ if $F > f_{(1-\alpha; a-1, a(b-1))}$.
+ $F > f_{(1-\alpha; a-1, a(b-1))}$이면 $H_0$를 기각한다.
 
-- Factor B within A:
+- A 내 요인 B:
 
  $$
  F = \frac{MSB(A)}{MSE} \sim F_{(a(b-1), ab(n-1))}
  $$
 
- Reject $H_0$ if $F > f_{(1-\alpha; a(b-1), ab(n-1))}$.
+ $F > f_{(1-\alpha; a(b-1), ab(n-1))}$이면 $H_0$를 기각한다.
 
 
-##### Testing Factor Effect Contrasts
+##### 요인 효과 대비 검정
 
-A contrast is a linear combination of factor level means:
+대비(contrast)는 요인 수준 평균의 선형 결합이다.
 
 $$
-L = \sum c_i \mu_i, \quad \text{where} \quad \sum c_i = 0
+L = \sum c_i \mu_i, \quad \text{여기서} \quad \sum c_i = 0
 $$
 
-The estimated contrast:
+추정된 대비:
 
 $$
 \hat{L} = \sum c_i \bar{Y}_{i..}
 $$
 
-The confidence interval for $L$:
+$L$에 대한 신뢰구간:
 
 $$
 \hat{L} \pm t_{(1-\alpha/2; df)} s(\hat{L})
 $$
 
-where:
+여기서:
 
 $$
-s^2(\hat{L}) = \sum c_i^2 s^2(\bar{Y}_{i..}), \quad \text{where} \quad s^2(\bar{Y}_{i..}) = \frac{MSE}{bn}, \quad df = ab(n-1)
+s^2(\hat{L}) = \sum c_i^2 s^2(\bar{Y}_{i..}), \quad \text{여기서} \quad s^2(\bar{Y}_{i..}) = \frac{MSE}{bn}, \quad df = ab(n-1)
 $$
 
 
-##### Testing Treatment Means
+##### 처리 평균 검정
 
-For treatment means, a similar approach applies:
+처리 평균의 경우에도 유사한 접근 방식이 적용된다.
 
 $$
 L = \sum c_i \mu_, \quad \hat{L} = \sum c_i \bar{Y}_{ij}
 $$
 
-The confidence limits for $L$:
+$L$에 대한 신뢰한계:
 
 $$
 \hat{L} \pm t_{(1-\alpha/2; (n-1)ab)} s(\hat{L})
 $$
 
-where:
+여기서:
 
 $$
 s^2(\hat{L}) = \frac{MSE}{n} \sum c_i^2
 $$
 
 
-#### Unbalanced Nested Two-Factor Designs
+#### 불균형 이요인 지분 설계
 
-When Factor B has different levels for different levels of Factor A, the design is unbalanced.
+요인 B가 요인 A의 서로 다른 수준에 대해 서로 다른 수의 수준을 가질 때 설계는 불균형(unbalanced)이다.
 
 $$
 \begin{aligned}
@@ -29524,23 +29522,23 @@ Y_{ijk} &= \mu_ + \alpha_i + \beta_{j(i)} + \epsilon_{ijk} \\
 \end{aligned}
 $$
 
-where:
+여기서:
 
-- Factor A: $i = 1, 2$.
+- 요인 A: $i = 1, 2$.
 
-- Factor B (nested in A): $j = 1, \dots, b_i$.
+- 요인 B (A에 지분됨): $j = 1, \dots, b_i$.
 
-- Observations: $k = 1, \dots, n_{ij}$.
+- 관측값: $k = 1, \dots, n_{ij}$.
 
-Example case:
+예시:
 
-- $b_1 = 3, b_2 = 2$ (Factor B has different levels for A).
+- $b_1 = 3, b_2 = 2$ (요인 B가 A에 대해 서로 다른 수준 수를 가짐).
 
 - $n_{11} = n_{13} = 2, n_{12} = 1, n_{21} = n_{22} = 2$.
 
-- Parameters: $\alpha_1, \beta_{1(1)}, \beta_{2(1)}, \beta_{1(2)}$.
+- 모수: $\alpha_1, \beta_{1(1)}, \beta_{2(1)}, \beta_{1(2)}$.
 
-Constraints:
+제약 조건:
 
 $$
 \alpha_2 = -\alpha_1, \quad
@@ -29549,59 +29547,59 @@ $$
 $$
 
 
-The unbalanced design can be modeled using indicator variables:
+불균형 설계는 지시 변수를 사용하여 모형화할 수 있다.
 
-1. Factor A (School Level):
+1. 요인 A (학교 수준):
 $$
  X_1 =
  \begin{cases}
- 1 & \text{if observation from school 1} \\
- -1 & \text{if observation from school 2}
+ 1 & \text{관측값이 학교 1에 속하는 경우} \\
+ -1 & \text{관측값이 학교 2에 속하는 경우}
  \end{cases}
  $$
 
-2. Factor B (Instructor within School 1):
+2. 요인 B (학교 1 내 강사):
 $$
  X_2 =
  \begin{cases}
- 1 & \text{if observation from instructor 1 in school 1} \\
- -1 & \text{if observation from instructor 3 in school 1} \\
- 0 & \text{otherwise}
+ 1 & \text{관측값이 학교 1의 강사 1에 속하는 경우} \\
+ -1 & \text{관측값이 학교 1의 강사 3에 속하는 경우} \\
+ 0 & \text{그 외의 경우}
  \end{cases}
  $$
 
-3. Factor B (Instructor within School 1):
+3. 요인 B (학교 1 내 강사):
 $$
  X_3 =
  \begin{cases}
- 1 & \text{if observation from instructor 2 in school 1} \\
- -1 & \text{if observation from instructor 3 in school 1} \\
- 0 & \text{otherwise}
+ 1 & \text{관측값이 학교 1의 강사 2에 속하는 경우} \\
+ -1 & \text{관측값이 학교 1의 강사 3에 속하는 경우} \\
+ 0 & \text{그 외의 경우}
  \end{cases}
  $$
 
-4. Factor B (Instructor within School 1):
+4. 요인 B (학교 1 내 강사):
 $$
  X_4 =
  \begin{cases}
- 1 & \text{if observation from instructor 1 in school 1} \\
- -1 & \text{if observation from instructor 2 in school 1} \\
- 0 & \text{otherwise}
+ 1 & \text{관측값이 학교 1의 강사 1에 속하는 경우} \\
+ -1 & \text{관측값이 학교 1의 강사 2에 속하는 경우} \\
+ 0 & \text{그 외의 경우}
  \end{cases}
  $$
 
-Using these indicator variables, the full regression model is:
+이 지시 변수들을 사용하면 전체 회귀 모형은 다음과 같다.
 
 $$
 Y_{ijk} = \mu_ + \alpha_1 X_{ijk1} + \beta_{1(1)} X_{ijk2} + \beta_{2(1)} X_{ijk3} + \beta_{1(2)} X_{ijk4} + \epsilon_{ijk}
 $$
 
-where $X_1, X_2, X_3, X_4$ represent different factor effects.
+여기서 $X_1, X_2, X_3, X_4$는 서로 다른 요인 효과를 나타낸다.
 
 
-#### Random Factor Effects
+#### 확률 요인 효과
 
-If factors are random:
+요인이 확률 요인인 경우:
 
 $$
 \begin{aligned}
@@ -29611,116 +29609,116 @@ $$
 $$
 
 
-| Mean Square | Expected Mean Squares (A Fixed, B Random) | Expected Mean Squares (A Random, B Random) |
+| 평균제곱 | 기대평균제곱 (A 고정, B 확률) | 기대평균제곱 (A 확률, B 확률) |
 |-----------------|----------------------------------------------------------------|------------------------------------------------------|
 | MSA | $\sigma^2 + n \sigma^2_\beta + bn \frac{\sum \alpha_i^2}{a-1}$ | $\sigma^2 + bn \sigma^2_{\alpha} + n \sigma^2_\beta$ |
 | MSB(A) | $\sigma^2 + n \sigma^2_\beta$ | $\sigma^2 + n \sigma^2_\beta$ |
 | MSE | $\sigma^2$ | $\sigma^2$ |
 
-: Expected Mean Squares for Random Effects
+: 확률 효과에 대한 기대평균제곱
 
 
-| Factor | F-Test (A Fixed, B Random) | F-Test (A Random, B Random) |
+| 요인 | F-검정 (A 고정, B 확률) | F-검정 (A 확률, B 확률) |
 |-----------------|--------------------------------|---------------------------------|
-| Factor A | $\frac{MSA}{MSB(A)}$ | $\frac{MSA}{MSB(A)}$ |
-| Factor B(A) | $\frac{MSB(A)}{MSE}$ | $\frac{MSB(A)}{MSE}$ |
+| 요인 A | $\frac{MSA}{MSB(A)}$ | $\frac{MSA}{MSB(A)}$ |
+| 요인 B(A) | $\frac{MSB(A)}{MSE}$ | $\frac{MSB(A)}{MSE}$ |
 
-: F-Tests for Factor Effects
-
-
-Another way to increase precision in treatment comparisons is by adjusting for covariates using regression models. This is called Analysis of Covariance (ANCOVA).
-
-Why use ANCOVA?
-
-- Reduces variability by accounting for covariate effects.
-
-- Increases statistical power by removing nuisance variation.
-
-- Combines ANOVA and regression for more precise comparisons.
+: 요인 효과에 대한 F-검정
 
 
-### Sample Size Planning for ANOVA 
+처리 비교의 정밀도를 높이는 또 다른 방법은 회귀 모형을 사용하여 공변량을 보정하는 것이다. 이를 공분산분석(Analysis of Covariance, ANCOVA)이라고 한다.
 
-#### Balanced Designs
+왜 ANCOVA를 사용하는가?
 
-Choosing an appropriate sample size for an ANOVA study requires ensuring sufficient power while balancing practical constraints.
+- 공변량 효과를 설명하여 변동성을 줄인다.
 
-#### Single Factor Studies
+- 잡음 변동을 제거하여 통계적 검정력을 높인다.
 
-##### Fixed Cell Means Model
+- 분산분석과 회귀분석을 결합하여 더 정밀한 비교를 제공한다.
 
-The probability of rejecting $H_0$ when it is false (power) is given by:
+
+### 분산분석을 위한 표본 크기 계획 
+
+#### 균형 설계
+
+분산분석(ANOVA) 연구에 적합한 표본 크기를 선택하려면 실용적 제약과 균형을 맞추면서 충분한 검정력을 확보해야 한다.
+
+#### 일요인 연구
+
+##### 고정 셀 평균 모형
+
+$H_0$가 거짓일 때 이를 기각할 확률(검정력)은 다음과 같다.
 
 $$
 P(F > f_{(1-\alpha; a-1, N-a)} | \phi) = 1 - \beta
 $$
 
-where:
+여기서:
 
-- $\phi$ is the non-centrality parameter (measuring the inequality among treatment means $\mu_i$):
+- $\phi$는 비중심성 모수(non-centrality parameter)로 처리 평균 $\mu_i$ 간의 불균등을 측정한다.
 
  $$
  \phi = \frac{1}{\sigma} \sqrt{\frac{n}{a} \sum_{i} (\mu_i - \mu_.)^2}, \quad (n_i \equiv n)
  $$
 
-- $\mu_.$ is the overall mean:
+- $\mu_.$는 전체 평균이다.
 
  $$
  \mu_. = \frac{\sum \mu_i}{a}
  $$
 
-To determine power, we use the non-central F distribution.
+검정력을 결정하기 위해 비중심 F 분포(non-central F distribution)를 사용한다.
 
 
-Using Power Tables
+검정력 표 사용
 
-Power tables can be used directly when:
+다음 조건이 충족될 때 검정력 표를 직접 사용할 수 있다.
 
-1. The effects are fixed.
+1. 효과가 고정되어 있다.
 
-2. The design is balanced.
+2. 설계가 균형적이다.
 
-3. The minimum range of factor level means $\Delta$ is known:
+3. 요인 수준 평균의 최소 범위 $\Delta$를 알고 있다.
 
  $$
  \Delta = \max(\mu_i) - \min(\mu_i)
  $$
 
-Thus, the required inputs are:
+따라서 필요한 입력값은 다음과 같다.
 
-- Significance level ($\alpha$)
-- Minimum range of means ($\Delta$)
-- Error standard deviation ($\sigma$)
-- Power ($1 - \beta$)
+- 유의수준 ($\alpha$)
+- 평균의 최소 범위 ($\Delta$)
+- 오차 표준편차 ($\sigma$)
+- 검정력 ($1 - \beta$)
 
-###### Notes on Sample Size Sensitivity
+###### 표본 크기 민감도에 대한 참고사항
 
-- When $\Delta/\sigma$ is small, sample size requirements increase dramatically.
-- Lowering $\alpha$ or $\beta$ increases required sample sizes.
-- Errors in estimating $\sigma$ can significantly impact sample size calculations.
+- $\Delta/\sigma$가 작을 때 필요한 표본 크기가 급격히 증가한다.
+- $\alpha$ 또는 $\beta$를 낮추면 필요한 표본 크기가 증가한다.
+- $\sigma$ 추정의 오차는 표본 크기 계산에 큰 영향을 미칠 수 있다.
 
 
-#### Multi-Factor Studies
+#### 다요인 연구
 
-The same noncentral $F$ tables apply for multi-factor models.
+다요인 모형에도 동일한 비중심 $F$ 표가 적용된다.
 
-##### Two-Factor Fixed Effects Model
+##### 이요인 고정 효과 모형
 
-###### Test for Interaction Effects
+###### 상호작용 효과에 대한 검정
 
-The non-centrality parameter:
+비중심성 모수:
 
 $$
 \phi = \frac{1}{\sigma} \sqrt{\frac{n \sum_i \sum_j (\alpha \beta)_{ij}^2}{(a-1)(b-1)+1}}
 $$
 
-or equivalently:
+또는 동등하게:
 
 $$
 \phi = \frac{1}{\sigma} \sqrt{\frac{n \sum_i \sum_j (\mu_{ij} - \mu_{i.} - \mu_ + \mu_)^2}{(a-1)(b-1)+1}}
 $$
 
-where degrees of freedom are:
+여기서 자유도는 다음과 같다.
 
 $$
 \begin{aligned}
@@ -29730,21 +29728,21 @@ $$
 $$
 
 
-###### Test for Factor $A$ Main Effects
+###### 요인 $A$ 주효과에 대한 검정
 
-The non-centrality parameter:
+비중심성 모수:
 
 $$
 \phi = \frac{1}{\sigma} \sqrt{\frac{nb \sum \alpha_i^2}{a}}
 $$
 
-or equivalently:
+또는 동등하게:
 
 $$
 \phi = \frac{1}{\sigma} \sqrt{\frac{nb \sum (\mu_{i.} - \mu_)^2}{a}}
 $$
 
-where degrees of freedom are:
+여기서 자유도는 다음과 같다.
 
 $$
 \begin{aligned}
@@ -29754,21 +29752,21 @@ $$
 $$
 
 
-###### Test for Factor $B$ Main Effects
+###### 요인 $B$ 주효과에 대한 검정
 
-The non-centrality parameter:
+비중심성 모수:
 
 $$
 \phi = \frac{1}{\sigma} \sqrt{\frac{na \sum \beta_j^2}{b}}
 $$
 
-or equivalently:
+또는 동등하게:
 
 $$
 \phi = \frac{1}{\sigma} \sqrt{\frac{na \sum (\mu_ - \mu_)^2}{b}}
 $$
 
-where degrees of freedom are:
+여기서 자유도는 다음과 같다.
 
 $$
 \begin{aligned}
@@ -29778,48 +29776,48 @@ $$
 $$
 
 
-#### Procedure for Sample Size Selection
+#### 표본 크기 선택 절차
 
-1. Specify the minimum range of Factor $A$ means.
-2. Obtain sample size from power tables using $r = a$.
- - The resulting sample size is $bn$, from which $n$ can be derived.
-3. Repeat steps 1-2 for Factor $B$.
-4. Choose the larger sample size from the calculations for Factors $A$ and $B$.
+1. 요인 $A$ 평균의 최소 범위를 지정한다.
+2. $r = a$를 사용하여 검정력 표에서 표본 크기를 구한다.
+ - 얻어진 표본 크기는 $bn$이며, 이로부터 $n$을 도출할 수 있다.
+3. 요인 $B$에 대해 1-2단계를 반복한다.
+4. 요인 $A$와 $B$의 계산 결과 중 더 큰 표본 크기를 선택한다.
 
 
-#### Randomized Block Experiments
+#### 무작위 블록 실험
 
-Analogous to completely randomized designs. The power of the F-test for treatment effects for randomized block design uses the same non-centrality parameter as completely randomized design:
+완전 무작위 설계와 유사하다. 무작위 블록 설계에서 처리 효과에 대한 F-검정의 검정력은 완전 무작위 설계와 동일한 비중심성 모수를 사용한다.
 
 $$
 \phi = \frac{1}{\sigma} \sqrt{\frac{n}{r} \sum (\mu_i - \mu_.)^2}
 $$
 
-However, the power level is different from the randomized block design because
+그러나 다음 이유로 검정력 수준은 완전 무작위 설계와 다르다.
 
-- error variance $\sigma^2$ is different
-- df(MSE) is different.
+- 오차 분산 $\sigma^2$가 다르다.
+- df(MSE)가 다르다.
 
 
-### Single Factor Covariance Model 
+### 단일 요인 공분산 모형 
 
-The single-factor covariance model (Analysis of Covariance, ANCOVA) accounts for both treatment effects and a continuous covariate:
+단일 요인 공분산 모형(공분산분석, ANCOVA)은 처리 효과와 연속형 공변량을 모두 고려한다.
 
 $$
 Y_{ij} = \mu_{.} + \tau_i + \gamma(X_{ij} - \bar{X}_) + \epsilon_{ij} 
 $$
 
-for $i = 1, \dots, r$ (treatments) and $j = 1, \dots, n_i$ (observations per treatment).
+여기서 $i = 1, \dots, r$ (처리)이고 $j = 1, \dots, n_i$ (처리당 관측값)이다.
 
-- $\mu_{.}$: Overall mean response.
-- $\tau_i$: Fixed treatment effects ($\sum \tau_i = 0$).
-- $\gamma$: Fixed regression coefficient (relationship between covariate $X$ and response $Y$).
-- $X_{ij}$: Observed covariate (fixed, not random).
-- $\epsilon_{ij} \sim iid N(0, \sigma^2)$: Independent random errors.
+- $\mu_{.}$: 전체 평균 반응.
+- $\tau_i$: 고정 처리 효과 ($\sum \tau_i = 0$).
+- $\gamma$: 고정 회귀 계수 (공변량 $X$와 반응 $Y$ 간의 관계).
+- $X_{ij}$: 관측된 공변량 (확률이 아닌 고정 값).
+- $\epsilon_{ij} \sim iid N(0, \sigma^2)$: 독립 무작위 오차.
 
-If we use $\gamma X_{ij}$ directly (without centering), then $\mu_{.}$ is no longer the overall mean. Thus, centering the covariate is necessary to maintain interpretability.
+중심화(centering) 없이 $\gamma X_{ij}$를 직접 사용하면 $\mu_{.}$는 더 이상 전체 평균이 아니다. 따라서 해석 가능성을 유지하기 위해 공변량의 중심화가 필요하다.
 
-Expectation and Variance
+기댓값과 분산
 
 $$
 \begin{aligned}
@@ -29828,170 +29826,170 @@ var(Y_{ij}) &= \sigma^2
 \end{aligned}
 $$
 
-Since $Y_{ij} \sim N(\mu_{ij},\sigma^2)$, we express:
+$Y_{ij} \sim N(\mu_{ij},\sigma^2)$이므로 다음과 같이 표현할 수 있다.
 
 $$
 \mu_{ij} = \mu_. + \tau_i + \gamma(X_{ij} - \bar{X}_)
 $$
 
-where $\sum \tau_i = 0$. The mean response $\mu_{ij}$ is a regression line with intercept $\mu_. + \tau_i$ and slope $\gamma$ for each treatment $i$.
+여기서 $\sum \tau_i = 0$이다. 평균 반응 $\mu_{ij}$는 각 처리 $i$에 대해 절편이 $\mu_. + \tau_i$이고 기울기가 $\gamma$인 회귀선이다.
 
 
-Key Assumptions
+주요 가정
 
-1. All treatments share the same slope ($\gamma$).
-2. No interaction between treatment and covariate (parallel regression lines).
-3. If slopes differ, ANCOVA is not appropriate → use separate regressions per treatment.
+1. 모든 처리는 동일한 기울기($\gamma$)를 공유한다.
+2. 처리와 공변량 간에 상호작용이 없다(평행한 회귀선).
+3. 기울기가 다르면 ANCOVA는 적절하지 않으며 처리별로 별도의 회귀분석을 사용해야 한다.
 
-A more general model allows multiple covariates:
+더 일반적인 모형은 여러 공변량을 허용한다.
 
 $$
 Y_{ij} = \mu_. + \tau_i + \gamma_1(X_{ij1}-\bar{X}_) + \gamma_2(X_{ij2}-\bar{X}_) + \epsilon_{ij}
 $$
 
 
-Using indicator variables for treatments:
+처리에 대해 지시 변수를 사용하는 경우:
 
-For treatment $i = 1$:
+처리 $i = 1$의 경우:
 $$
 l_1 =
 \begin{cases}
-1 & \text{if case belongs to treatment 1} \\
--1 & \text{if case belongs to treatment $r$} \\
-0 & \text{otherwise}
+1 & \text{사례가 처리 1에 속하는 경우} \\
+-1 & \text{사례가 처리 $r$에 속하는 경우} \\
+0 & \text{그 외의 경우}
 \end{cases}
 $$
 
-For treatment $i = r-1$:
+처리 $i = r-1$의 경우:
 $$
 l_{r-1} =
 \begin{cases}
-1 & \text{if case belongs to treatment $r-1$} \\
--1 & \text{if case belongs to treatment $r$} \\
-0 & \text{otherwise}
+1 & \text{사례가 처리 $r-1$에 속하는 경우} \\
+-1 & \text{사례가 처리 $r$에 속하는 경우} \\
+0 & \text{그 외의 경우}
 \end{cases}
 $$
 
-Defining $x_{ij} = X_{ij}- \bar{X}_$, the regression model is:
+$x_{ij} = X_{ij}- \bar{X}_$로 정의하면 회귀 모형은 다음과 같다.
 
 $$
 Y_{ij} = \mu_. + \tau_1 l_{ij,1} + \dots + \tau_{r-1} l_{ij,r-1} + \gamma x_{ij} + \epsilon_{ij}
 $$
 
-where $I_{ij,1}$ is the indicator variable $l_1$ for the $j$-th case in treatment $i$.
+여기서 $I_{ij,1}$은 처리 $i$의 $j$번째 사례에 대한 지시 변수 $l_1$이다.
 
-The treatment effects ($\tau_i$) are simply regression coefficients for the indicator variables.
+처리 효과($\tau_i$)는 단순히 지시 변수의 회귀 계수이다.
 
 
-#### Statistical Inference for Treatment Effects
+#### 처리 효과에 대한 통계적 추론
 
-To test treatment effects:
+처리 효과를 검정하기 위해:
 
 $$
 \begin{aligned}
 &H_0: \tau_1 = \tau_2 = \dots = 0 \\
-&H_a: \text{Not all } \tau_i = 0
+&H_a: \text{모든 } \tau_i = 0\text{은 아님}
 \end{aligned}
 $$
 
-1. Full Model (with treatment effects):
+1. 완전 모형(처리 효과 포함):
 $$
  Y_{ij} = \mu_. + \tau_i + \gamma X_{ij} + \epsilon_{ij}
  $$
 
-2. Reduced Model (without treatment effects):
+2. 축소 모형(처리 효과 제외):
 $$
  Y_{ij} = \mu_. + \gamma X_{ij} + \epsilon_{ij}
  $$
 
-F-Test for Treatment Effects
+처리 효과에 대한 F-검정
 
-The test statistic is:
+검정 통계량은 다음과 같다.
 
 $$
 F = \frac{SSE(R) - SSE(F)}{(N-2)-(N-(r+1))} \Big/ \frac{SSE(F)}{N-(r+1)}
 $$
 
-where:
+여기서:
 
-- $SSE(R)$: Sum of squared errors for the reduced model.
+- $SSE(R)$: 축소 모형의 오차 제곱합.
 
-- $SSE(F)$: Sum of squared errors for the full model.
+- $SSE(F)$: 완전 모형의 오차 제곱합.
 
-- $N$: Total number of observations.
+- $N$: 총 관측값 수.
 
-- $r$: Number of treatment groups.
+- $r$: 처리 집단 수.
 
-Under $H_0$, the statistic follows an $F$-distribution:
+$H_0$ 하에서 통계량은 다음 $F$-분포를 따른다.
 
 $$
 F \sim F_{(r-1, N-(r+1))}
 $$
 
 
-Comparisons of Treatment Effects
+처리 효과의 비교
 
-For $r = 3$, we estimate:
+$r = 3$일 때 다음을 추정한다.
 
-| Comparison | Estimate | Variance of Estimator |
+| 비교 | 추정치 | 추정량의 분산 |
 |-------------------|---------------------------------|-----------------------------------------------------------------------------|
 | $\tau_1 - \tau_2$ | $\hat{\tau}_1 - \hat{\tau}_2$ | $var(\hat{\tau}_1) + var(\hat{\tau}_2) - 2cov(\hat{\tau}_1, \hat{\tau}_2)$ |
 | $\tau_1 - \tau_3$ | $2 \hat{\tau}_1 + \hat{\tau}_2$ | $4var(\hat{\tau}_1) + var(\hat{\tau}_2) - 4cov(\hat{\tau}_1, \hat{\tau}_2)$ |
 | $\tau_2 - \tau_3$ | $\hat{\tau}_1 + 2 \hat{\tau}_2$ | $var(\hat{\tau}_1) + 4var(\hat{\tau}_2) - 4cov(\hat{\tau}_1, \hat{\tau}_2)$ |
 
-: Estimates and Variances for Treatment Comparisons
+: 처리 비교를 위한 추정치 및 분산
 
 
-#### Testing for Parallel Slopes
+#### 평행 기울기 검정
 
-To check if slopes differ across treatments, we use the model:
+기울기가 처리마다 다른지 확인하기 위해 다음 모형을 사용한다.
 
 $$
 Y_{ij} = \mu_{.} + \tau_1 I_{ij,1} + \tau_2 I_{ij,2} + \gamma X_{ij} + \beta_1 I_{ij,1}X_{ij} + \beta_2 I_{ij,2}X_{ij} + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $\beta_1, \beta_2$: Interaction coefficients (slope differences across treatments).
+- $\beta_1, \beta_2$: 상호작용 계수 (처리 간 기울기 차이).
 
-Hypothesis Test
+가설 검정
 
 $$
 \begin{aligned}
-&H_0: \beta_1 = \beta_2 = 0 \quad (\text{Slopes are equal}) \\
-&H_a: \text{At least one } \beta \neq 0 \quad (\text{Slopes differ})
+&H_0: \beta_1 = \beta_2 = 0 \quad (\text{기울기가 동일함}) \\
+&H_a: \text{적어도 하나의 } \beta \neq 0 \quad (\text{기울기가 다름})
 \end{aligned}
 $$
 
-If the $F$-test fails to reject $H_0$, then we assume parallel slopes.
+$F$-검정이 $H_0$를 기각하지 못하면 평행 기울기를 가정한다.
 
 
-#### Adjusted Means
+#### 보정 평균
 
-The adjusted treatment means account for covariate effects:
+보정된 처리 평균은 공변량 효과를 반영한다.
 
 $$
 Y_{i.}(\text{adj}) = \bar{Y}_{i.} - \hat{\gamma}(\bar{X}_{i.} - \bar{X}_)
 $$
 
-where:
+여기서:
 
-- $\bar{Y}_{i.}$: Observed mean response for treatment $i$.
+- $\bar{Y}_{i.}$: 처리 $i$의 관측 평균 반응.
 
-- $\hat{\gamma}$: Estimated regression coefficient.
+- $\hat{\gamma}$: 추정된 회귀 계수.
 
-- $\bar{X}_{i.}$: Mean covariate value for treatment $i$.
+- $\bar{X}_{i.}$: 처리 $i$의 평균 공변량 값.
 
-- $\bar{X}_$: Overall mean covariate value.
+- $\bar{X}_$: 전체 평균 공변량 값.
 
-This provides estimated treatment means after controlling for covariate effects.
+이는 공변량 효과를 통제한 후의 추정 처리 평균을 제공한다.
 
 
-This chapter has provided an exploration of ANOVA, a foundational technique for comparing group means across multiple experimental conditions. Beginning with the [Completely Randomized Design](#sec-completely-randomized-design), we established the basic framework for understanding how ANOVA partitions variability. We then extended the discussion to [Nonparametric ANOVA](#sec-nonparametric-anova), accommodating situations where the assumptions of traditional ANOVA are violated.
+이 장에서는 여러 실험 조건에서 집단 평균을 비교하는 기본 기법인 분산분석(ANOVA)을 살펴보았다. [완전 무작위 설계](#sec-completely-randomized-design)에서 시작하여 분산분석이 변동성을 어떻게 분할하는지 이해하기 위한 기본 틀을 확립했다. 그런 다음 전통적인 분산분석 가정이 위배되는 상황에 대응하여 [비모수 분산분석](#sec-nonparametric-anova)으로 논의를 확장했다.
 
-Subsequent sections introduced advanced designs such as [Randomized Block](#sec-randomized-block-designs) and [Nested Designs](#sec-nested-designs), which offer increased precision and control over variability by accounting for structured sources of heterogeneity. We also addressed [Sample Size Planning](#sec-sample-size-planning-for-anova), emphasizing the importance of statistical power and design efficiency. Finally, we examined the [Single Factor Covariance Model](#sec-single-factor-covariance-model), integrating covariates into the ANOVA framework to adjust for confounding variables and improve estimation accuracy.
+이후 절에서는 구조화된 이질성 요인을 고려하여 정밀도와 변동성 통제를 강화하는 [무작위 블록 설계](#sec-randomized-block-designs) 및 [지분 설계](#sec-nested-designs)와 같은 고급 설계를 소개했다. 또한 통계적 검정력과 설계 효율성의 중요성을 강조하며 [표본 크기 계획](#sec-sample-size-planning-for-anova)을 다루었다. 마지막으로 교란 변수를 보정하고 추정 정확도를 높이기 위해 공변량을 분산분석 프레임워크에 통합하는 [단일 요인 공분산 모형](#sec-single-factor-covariance-model)을 살펴보았다.
 
-Together, these topics equip the reader with the methodological rigor needed to design, implement, and interpret experiments involving multiple group comparisons in complex real-world settings.
+이 주제들은 독자가 복잡한 실제 환경에서 다중 집단 비교를 수반하는 실험을 설계, 구현 및 해석하는 데 필요한 방법론적 엄밀성을 갖추도록 해 준다.
 
 
 
@@ -34733,116 +34731,116 @@ $$
 
 #### 기댓값을 이용한 동등한 표현
 
-We can also define [LATE](#sec-local-average-treatment-effects) in terms of conditional expectations of treatment and outcome:
+[LATE](#sec-local-average-treatment-effects)는 처치와 결과의 조건부 기댓값으로도 정의할 수 있다.
 
 $$
 \lim_{\epsilon \to 0} \frac{E[Y |Z = 1] - E[Y |Z=0]}{E[D|Z = 1] - E[D|Z = 0]}
 $$
 
-where $Z$ is the instrument (indicator for being above the cutoff). This approach highlights the IV nature of fuzzy RD.
+여기서 $Z$는 도구변수(임계값 이상인지 나타내는 지시변수)다. 이 접근법은 퍼지 RD의 도구변수(IV) 성격을 강조한다.
 
 #### 추정 전략
 
-There are two equivalent ways to estimate the [LATE](#sec-local-average-treatment-effects) in practice:
+실무에서 [LATE](#sec-local-average-treatment-effects)를 추정하는 데는 두 가지 동등한 방법이 있다.
 
 ##### 접근법 1: 2단계 추정
 
-1. Estimate Sharp RD for the Outcome $Y$:
- - Regress $Y$ on $X$ using a local linear regression on either side of $c$.
- - Estimate the discontinuity in $E[Y|X]$ at $c$.
-2. Estimate Sharp RD for the Treatment $D$:
- - Regress $D$ on $X$ using a local linear regression on either side of $c$.
- - Estimate the discontinuity in $E[D|X]$ at $c$.
-3. Compute the Ratio:
- - Divide the estimated discontinuity in $E[Y|X]$ by the estimated discontinuity in $E[D|X]$.
+1. 결과 $Y$에 대해 Sharp RD 추정:
+   - 임계값 $c$ 양쪽에서 국소 선형 회귀를 사용하여 $Y$를 $X$에 회귀한다.
+   - $c$에서 $E[Y|X]$의 불연속성을 추정한다.
+2. 처치 $D$에 대해 Sharp RD 추정:
+   - 임계값 $c$ 양쪽에서 국소 선형 회귀를 사용하여 $D$를 $X$에 회귀한다.
+   - $c$에서 $E[D|X]$의 불연속성을 추정한다.
+3. 비율 계산:
+   - $E[Y|X]$의 추정된 불연속성을 $E[D|X]$의 추정된 불연속성으로 나눈다.
 
-Mathematically:
+수학적으로 표현하면 다음과 같다.
 
 $$
 \widehat{\text{LATE}} = \frac{\widehat{E[Y \mid X = c^+]} - \widehat{E[Y \mid X = c^-]}}{\widehat{E[D \mid X = c^+]} - \widehat{E[D \mid X = c^-]}}
 $$
 ##### 접근법 2: 도구변수 회귀
 
-- Subset the data to observations close to $c$.
+- 임계값 $c$ 근처의 관측치로 데이터를 제한한다.
 
-- Use $Z_i$ (above/below cutoff indicator) as an instrument for $D_i$ in a two-stage least squares regression:
+- 2단계 최소제곱 회귀에서 $Z_i$(임계값 이상/이하 지시변수)를 $D_i$의 도구변수로 사용한다.
 
- 1. First-stage regression (predicting treatment using the cutoff indicator):
+  1. 1단계 회귀(임계값 지시변수를 사용하여 처치를 예측):
 
- $$
- D_i = \alpha + \beta Z_i + \gamma X_i + \epsilon_i
- $$
+  $$
+  D_i = \alpha + \beta Z_i + \gamma X_i + \epsilon_i
+  $$
 
- - This captures the effect of the cutoff on treatment assignment.
+  - 이는 임계값이 처치 배정에 미치는 효과를 포착한다.
 
- 2. Second-stage regression (estimating treatment effect using predicted $D_i$):
+  2. 2단계 회귀(예측된 $D_i$를 사용하여 처치효과 추정):
 
- $$
- Y_i = \delta + \tau \widehat{D}_i + \lambda X_i + \nu_i
- $$
+  $$
+  Y_i = \delta + \tau \widehat{D}_i + \lambda X_i + \nu_i
+  $$
 
- - The coefficient $\tau$ gives the [LATE estimate](#sec-local-average-treatment-effects).
+  - 계수 $\tau$가 [LATE 추정치](#sec-local-average-treatment-effects)를 제공한다.
 
 #### 실무적 고려사항
 
-- Bandwidth Selection: Only observations near the cutoff should be used. Methods like cross-validation or calonico2020optimal optimal bandwidth selection can help.
-- Polynomial Order: A local linear model is typically preferred, but higher-order polynomials may be used cautiously.
-- Robust Inference: Standard errors should be computed using heteroskedasticity-robust and clustered standard errors if necessary.
-- Strong first-stage (e.g., $F$-stat $\ge$ 16); no exclusion restriction violations; same model for both outcome and treatment take-up.
+- 대역폭 선택: 임계값 근처의 관측치만 사용해야 한다. 교차검증이나 calonico2020optimal 최적 대역폭 선택 같은 방법이 도움이 된다.
+- 다항식 차수: 일반적으로 국소 선형 모형을 선호하지만, 고차 다항식을 신중하게 사용할 수도 있다.
+- 강건한 추론: 필요에 따라 이분산 강건 표준오차와 군집 표준오차를 사용하여 표준오차를 계산해야 한다.
+- 강한 1단계(예: $F$-통계량 $\ge$ 16), 배제 제약 위반 없음, 결과와 처치 수용 모형에 동일한 모형 적용.
 
 #### Fuzzy RD 절차
 
-A complete fuzzy RD analysis proceeds through three connected stages: visual diagnosis, two-stage estimation, and a battery of robustness checks. Treating these as a sequence rather than a checklist matters, because each stage informs the next. The visual stage builds intuition about whether a discontinuity exists in the outcome and whether the cutoff actually shifts the probability of treatment, the estimation stage formalizes that intuition through two-stage least squares, and the robustness stage stress-tests the resulting estimate against the most common threats to RD validity. Skipping the visualization stage in particular tends to mask cases where the first stage is too weak for IV inference to be credible.
+완전한 퍼지 RD 분석은 시각화 진단, 2단계 추정, 일련의 강건성 검토라는 세 가지 연결된 단계를 거친다. 각 단계가 다음 단계에 정보를 제공하므로 이를 단순한 체크리스트가 아니라 순서대로 진행하는 것이 중요하다. 시각화 단계는 결과에 불연속성이 존재하는지, 임계값이 실제로 처치 확률을 변화시키는지에 대한 직관을 형성한다. 추정 단계는 2단계 최소제곱법을 통해 그 직관을 공식화하며, 강건성 단계는 RD 타당성에 대한 가장 흔한 위협에 맞서 추정치를 검증한다. 특히 시각화 단계를 건너뛰면 1단계가 너무 약해 IV 추론을 신뢰할 수 없는 경우를 놓치기 쉽다.
 
 ##### 시각화
 
-1. Graph the Outcome Variable:
- - Compute the average outcome within bins of the running variable $X_i$.
- - Choose bins large enough to display smooth trends but small enough to reveal discontinuities at the cutoff.
- - Overlay a smoothed regression line on either side of the cutoff to visualize any jumps.
-2. Graph the Probability of Treatment:
- - Compute the average treatment probability within the same bins.
- - Plot $E[D|X]$ to check for a discontinuity at $X = c$, confirming the first-stage relevance of the instrument.
+1. 결과 변수 그래프:
+   - 실행 변수 $X_i$의 구간(bin)별 평균 결과를 계산한다.
+   - 부드러운 추세를 보여주기에 충분히 크면서도 임계값에서의 불연속성을 드러내기에 충분히 작은 구간 크기를 선택한다.
+   - 점프를 시각화하기 위해 임계값 양쪽에 평활화된 회귀선을 겹쳐 그린다.
+2. 처치 확률 그래프:
+   - 동일한 구간 내에서 평균 처치 확률을 계산한다.
+   - $X = c$에서 불연속성을 확인하기 위해 $E[D|X]$를 그려 도구변수의 1단계 관련성을 확인한다.
 
 ##### 처치효과 추정
 
-Use Two-Stage Least Squares to estimate the [Local Average Treatment Effect](#sec-local-average-treatment-effects):
+[국소 평균 처치효과](#sec-local-average-treatment-effects)를 추정하기 위해 2단계 최소제곱법을 사용한다.
 
-1. First Stage (Predict Treatment Using Cutoff Indicator $Z_i$):
+1. 1단계(임계값 지시변수 $Z_i$를 사용한 처치 예측):
 $$
  D_i = \alpha + \beta Z_i + \gamma X_i + \epsilon_i
  $$
 
- - This regression captures how treatment probability changes at the cutoff.
- - The coefficient $\beta$ measures the jump in treatment probability at $X = c$.
-2. Second Stage (Estimate Outcome Using Predicted Treatment):
+   - 이 회귀는 임계값에서 처치 확률이 어떻게 변하는지 포착한다.
+   - 계수 $\beta$는 $X = c$에서 처치 확률의 점프를 측정한다.
+2. 2단계(예측된 처치를 사용한 결과 추정):
 $$
  Y_i = \delta + \tau \widehat{D}_i + \lambda X_i + \nu_i
  $$
 
- - The coefficient $\tau$ gives the [LATE](#sec-local-average-treatment-effects), which estimates the treatment effect for compliers.
+   - 계수 $\tau$는 순응자(compliers)에 대한 처치효과인 [LATE](#sec-local-average-treatment-effects)를 제공한다.
 
 ##### 강건성 검토
 
-The robustness battery serves a different purpose from the point estimation above: it probes whether the assumptions underlying that estimate are credible in the data at hand. Each check below targets a specific failure mode. Covariate jumps speak to the no-confounding-discontinuity assumption, the McCrary density test addresses manipulation of the running variable (see McCrary 정렬 검정), placebo cutoffs guard against spurious patterns that look like discontinuities, and bandwidth sensitivity exposes overreliance on a particular window. A fuzzy RD estimate that survives all of these checks is far more defensible than one that simply emerges from a single specification.
+강건성 검토는 위의 점추정과는 다른 목적을 가진다. 즉, 해당 추정의 기저에 있는 가정이 주어진 데이터에서 신뢰할 수 있는지 점검한다. 아래의 각 검정은 특정한 실패 유형을 겨냥한다. 공변량 점프는 교란 불연속성 부재 가정을, McCrary 밀도 검정은 실행 변수의 조작 여부(McCrary 정렬 검정 참조)를, 위약 임계값은 불연속성처럼 보이는 가짜 패턴을, 대역폭 민감도는 특정 구간에 대한 과도한 의존을 점검한다. 이 모든 검정을 통과한 퍼지 RD 추정치는 단일 명세에서만 도출된 추정치보다 훨씬 더 설득력이 있다.
 
-1. Assess Possible Jumps in Other Covariates:
- - Check whether other pre-determined covariates (e.g., age, income) exhibit discontinuities at the cutoff.
- - If covariates jump, this may indicate endogenous sorting or omitted variable bias.
-2. Hypothesis Testing for Bunching (McCrary Test):
- - Test for manipulation of the running variable by examining whether the density of $X_i$ changes discontinuously at $c$.
- - A significant density jump suggests sorting behavior, which could invalidate RD assumptions.
-3. Placebo Tests:
- - Repeat the analysis at fake cutoffs (values of $X$ where no intervention occurs).
- - If a treatment effect appears at a placebo cutoff, this suggests a spurious RD effect.
-4. Varying Bandwidth Sensitivity:
- - Re-run the analysis using different bandwidths around the cutoff.
- - Check whether estimates remain stable as the window narrows or expands.
+1. 다른 공변량의 가능한 점프 평가:
+   - 다른 사전 결정 공변량(예: 나이, 소득)이 임계값에서 불연속성을 보이는지 확인한다.
+   - 공변량이 점프한다면 내생적 정렬이나 누락 변수 편향을 시사할 수 있다.
+2. 뭉침에 대한 가설 검정(McCrary 검정):
+   - $c$에서 $X_i$의 밀도가 불연속적으로 변하는지 살펴 실행 변수 조작 여부를 검정한다.
+   - 유의한 밀도 점프는 정렬 행동을 시사하며, 이는 RD 가정을 무효화할 수 있다.
+3. 위약 검정:
+   - 가짜 임계값(개입이 발생하지 않는 $X$ 값)에서 분석을 반복한다.
+   - 위약 임계값에서 처치효과가 나타난다면 가짜 RD 효과를 시사한다.
+4. 대역폭 민감도 변화:
+   - 임계값 주변의 다양한 대역폭을 사용하여 분석을 다시 실행한다.
+   - 구간이 좁아지거나 넓어져도 추정치가 안정적으로 유지되는지 확인한다.
 
 
 ### Sharp 회귀 불연속 설계 
 
-A Sharp Regression Discontinuity Design occurs when treatment assignment follows a strict rule at a known cutoff. That is, units receive treatment if and only if their running variable $X_i$ crosses a threshold $c$:
+Sharp 회귀 불연속 설계(Sharp RD)는 처치 배정이 알려진 임계값에서 엄격한 규칙을 따를 때 발생한다. 즉, 개체는 실행 변수 $X_i$가 임계값 $c$를 넘을 때만 처치를 받는다.
 
 $$
 D_i =
@@ -34852,502 +34850,502 @@ D_i =
 \end{cases}
 $$
 
-Unlike [Fuzzy RD](#sec-fuzzy-regression-discontinuity-design), where treatment probability changes discontinuously but is not deterministic, [Sharp RD](#sec-sharp-regression-discontinuity-design) ensures perfect compliance with the cutoff rule.
+처치 확률이 불연속적으로 변하지만 결정적이지는 않은 [Fuzzy RD](#sec-fuzzy-regression-discontinuity-design)와 달리, [Sharp RD](#sec-sharp-regression-discontinuity-design)는 임계값 규칙에 대한 완벽한 순응을 보장한다.
 
-The key idea is that units just below and just above the cutoff are nearly identical in expectation, except for their treatment status. This mimics [randomized experiments](#sec-the-gold-standard-randomized-controlled-trials) in a local neighborhood around $X = c$.
+핵심 아이디어는 임계값 바로 아래의 개체와 바로 위의 개체가 처치 상태를 제외하면 기댓값에서 거의 동일하다는 것이다. 이는 $X = c$ 주변의 국소적 근방에서 [무작위 실험](#sec-the-gold-standard-randomized-controlled-trials)을 모방한다.
 
 #### 식별 가정
 
-For a valid Sharp RD design, we assume:
+타당한 Sharp RD 설계를 위해 다음을 가정한다.
 
-1. Continuity of the Conditional Expectation of Potential Outcomes
- - The expected outcome given $X$ is smooth at $c$ in the absence of treatment:
+1. 잠재적 결과의 조건부 기댓값의 연속성
+   - 처치가 없을 때 $X$가 주어진 결과의 기댓값은 $c$에서 매끄럽다.
 $$
  \lim_{x \uparrow c} E[Y(0) | X = x] = \lim_{x \downarrow c} E[Y(0) | X = x].
  $$
 
- - This ensures that any observed discontinuity in $E[Y | X]$ at $X = c$ is due to treatment, not pre-existing differences.
-2. No Manipulation of the Running Variable
- - Agents cannot perfectly sort themselves around the cutoff (e.g., students manipulating test scores to qualify for a scholarship).
- - This is typically checked using the McCrary density test to detect discontinuities in the density of $X$ at $c$.
-3. Local Randomization
- - Near the cutoff, individuals are as good as randomly assigned to treatment or control.
+   - 이는 $X = c$에서 관찰되는 $E[Y | X]$의 불연속성이 기존 차이가 아니라 처치 때문임을 보장한다.
+2. 실행 변수의 조작 없음
+   - 행위자가 임계값 주변에서 자신을 완벽하게 정렬할 수 없어야 한다(예: 학생이 장학금을 받기 위해 시험 점수를 조작하는 경우).
+   - 이는 일반적으로 $c$에서 $X$ 밀도의 불연속성을 탐지하는 McCrary 밀도 검정으로 확인한다.
+3. 국소적 무작위화
+   - 임계값 근처에서 개인은 처치군 또는 대조군에 무작위로 배정된 것과 다름없다.
 
-If these conditions hold, the Sharp RD estimator provides an unbiased estimate of the causal effect of treatment.
+이러한 조건이 충족되면 Sharp RD 추정량은 처치의 인과효과에 대한 불편 추정치를 제공한다.
 
-#### Estimating the Local Average Treatment Effect
+#### 국소 평균 처치효과 추정
 
-The treatment effect at the cutoff is given by:
+임계값에서의 처치효과는 다음과 같이 주어진다.
 
 $$
 \tau = \lim_{x \downarrow c}E[Y | X = x] - \lim_{x \uparrow c} E[Y | X = x].
 $$
 
-This represents the jump in the expected outcome at the cutoff.
+이는 임계값에서 기댓값 결과의 점프를 나타낸다.
 
 추정 방법
 
-1. Local Linear Regression
+1. 국소 선형 회귀
 
-A common approach is to estimate separate linear regressions on each side of the cutoff:
+일반적인 접근법은 임계값 양쪽에서 별도의 선형 회귀를 추정하는 것이다.
 
-For observations below the cutoff $(X < c)$:
+임계값 아래의 관측치 $(X < c)$에 대해:
 
 $$
 Y_i = \alpha + \beta (X_i - c) + \epsilon_i.
 $$
 
-For observations above the cutoff $(X \geq c)$:
+임계값 위의 관측치 $(X \geq c)$에 대해:
 
 $$
 Y_i = \gamma + \delta (X_i - c) + \tau D_i + \nu_i.
 $$
 
-Here, the coefficient $\tau$ captures the treatment effect at $X = c$.
+여기서 계수 $\tau$는 $X = c$에서의 처치효과를 포착한다.
 
-In practice, we estimate:
+실무에서는 다음을 추정한다.
 
 $$
 \hat{\tau} = \hat{E}[Y | X = c^+] - \hat{E}[Y | X = c^-].
 $$
 
-This can be implemented using [Weighted Least Squares] with observations near the cutoff receiving higher weights.
+이는 임계값 근처의 관측치에 더 높은 가중치를 부여하는 [가중 최소제곱법]으로 구현할 수 있다.
 
-2. Global Polynomial Regression
+2. 전역 다항식 회귀
 
-An alternative approach is to use a polynomial regression:
+대안적인 접근법은 다항식 회귀를 사용하는 것이다.
 
 $$
 Y_i = \alpha + \sum_{k=1}^{K} \beta_k (X_i - c)^k + \tau D_i + \epsilon_i.
 $$
 
-where:
+여기서:
 
-- Higher-order terms $(X_i - c)^k$ capture nonlinear relationships.
+- 고차항 $(X_i - c)^k$은 비선형 관계를 포착한다.
 
-- Typical choices for $K$ are 2 or 3, but higher orders may lead to overfitting.
+- 일반적으로 $K$는 2 또는 3을 선택하지만, 더 높은 차수는 과적합을 유발할 수 있다.
 
-3. Nonparametric Local Regression
+3. 비모수 국소 회귀
 
-Instead of assuming a linear or polynomial relationship, a local regression (kernel-based) method estimates:
+선형이나 다항식 관계를 가정하는 대신, 국소 회귀(커널 기반) 방법은 다음을 추정한다.
 
 $$
 E[Y | X = x] = \sum_{i=1}^{n} K_h (X_i - x) Y_i.
 $$
 
-where $K_h$ is a kernel function (e.g., Epanechnikov), and $h$ is the bandwidth.
+여기서 $K_h$는 커널 함수(예: Epanechnikov)이고, $h$는 대역폭이다.
 
-- A smaller $h$ captures local variation but increases variance.
-- A larger $h$ smooths noise but risks bias.
+- 더 작은 $h$는 국소적 변동을 포착하지만 분산을 증가시킨다.
+- 더 큰 $h$는 잡음을 평활화하지만 편향 위험이 있다.
 
 #### Sharp RD 절차
 
-##### Visualization
+##### 시각화
 
-- Graph the outcome variable: 
- - Compute binned averages of $Y_i$ over intervals of $X$.
- - Choose bin sizes that balance smoothness and clarity.
- - Overlay a smoothed regression line on each side of $c$.
-- Graph the running variable's density: 
- - Use histograms to check for manipulation.
- - Conduct a McCrary density test to detect discontinuities.
+- 결과 변수 그래프:
+  - $X$ 구간에 걸쳐 $Y_i$의 구간별 평균을 계산한다.
+  - 매끄러움과 명확성의 균형을 맞추는 구간 크기를 선택한다.
+  - $c$ 양쪽에 평활화된 회귀선을 겹쳐 그린다.
+- 실행 변수의 밀도 그래프:
+  - 조작 여부를 확인하기 위해 히스토그램을 사용한다.
+  - 불연속성을 탐지하기 위해 McCrary 밀도 검정을 수행한다.
 
 ##### 처치효과 추정
 
-- Run local linear regression separately on both sides of the cutoff.
-- Use [nonparametric methods](#sec-nonparametric-regression) (e.g., kernel regression) for robustness.
-- Estimate treatment effect using:
+- 임계값 양쪽에서 개별적으로 국소 선형 회귀를 실행한다.
+- 강건성을 위해 [비모수 방법](#sec-nonparametric-regression)(예: 커널 회귀)을 사용한다.
+- 다음을 사용하여 처치효과를 추정한다.
 $$
  \hat{\tau} = \hat{E}[Y | X = c^+] - \hat{E}[Y | X = c^-].
  $$
 
-##### Robustness Checks
+##### 강건성 검토
 
-1. Check for Jumps in Other Covariates
+1. 다른 공변량의 점프 확인
 
-- If any pre-determined covariate jumps at the cutoff, it suggests sorting or omitted variable bias.
+- 사전 결정 공변량이 임계값에서 점프한다면 정렬 또는 누락 변수 편향을 시사한다.
 
-- Run RD regressions for each covariate:
+- 각 공변량에 대해 RD 회귀를 실행한다.
 
  $$
  W_i = \alpha + \beta (X_i - c) + \gamma D_i + \epsilon_i.
  $$
 
-- A significant $\gamma$ suggests a violation of continuity assumptions.
+- 유의한 $\gamma$는 연속성 가정의 위반을 시사한다.
 
-2. McCrary Density Test (Checking for Manipulation)
+2. McCrary 밀도 검정(조작 확인)
 
-- Run the McCrary test to examine whether the density of $X_i$ exhibits a discontinuity at $c$.
-- A significant jump indicates sorting behavior, which can invalidate the RD design.
+- $c$에서 $X_i$의 밀도가 불연속성을 보이는지 살펴보기 위해 McCrary 검정을 실행한다.
+- 유의한 점프는 정렬 행동을 나타내며, 이는 RD 설계를 무효화할 수 있다.
 
-3. Placebo Tests
+3. 위약 검정
 
-- Perform fake cutoff tests by estimating RD effects at arbitrary points $c^*$.
-- If significant effects appear at non-cutoff points, the RD design may be picking up spurious trends.
+- 임의의 지점 $c^*$에서 RD 효과를 추정하여 가짜 임계값 검정을 수행한다.
+- 임계값이 아닌 지점에서 유의한 효과가 나타난다면, RD 설계가 가짜 추세를 포착하고 있을 수 있다.
 
-4. Varying Bandwidth
+4. 대역폭 변경
 
-- Re-run RD analysis using different bandwidths $h$.
-- If results change dramatically, treatment effects may be highly sensitive to bandwidth choice.
-- Use data-driven bandwidth selection methods (e.g., imbens2012optimal).
+- 서로 다른 대역폭 $h$를 사용하여 RD 분석을 다시 실행한다.
+- 결과가 급격하게 변한다면 처치효과가 대역폭 선택에 매우 민감할 수 있다.
+- 데이터 기반 대역폭 선택 방법(예: imbens2012optimal)을 사용한다.
 
 
 ### 회귀 킨크 설계 
 
-The Regression Kink Design (RKD) extends the logic of RD by exploiting changes in the slope of the treatment intensity function at a known threshold rather than a discontinuous jump in treatment assignment.
+회귀 킨크 설계(RKD, Regression Kink Design)는 처치 배정의 불연속적 점프가 아니라 알려진 임계값에서 처치 강도 함수의 기울기 변화를 활용하여 RD의 논리를 확장한다.
 
-Instead of an RD jump in treatment probability at $X = c$, the treatment function $b(X)$ exhibits a kink at the cutoff:
+$X = c$에서 처치 확률이 RD 점프를 보이는 대신, 처치 함수 $b(X)$가 임계값에서 꺾임(kink)을 보인다.
 
-- In [Sharp RKD](#sec-identification-in-sharp-regression-kink-design), the kink is deterministic, meaning the treatment function $b(X)$ changes its slope exactly at $X = c$.
-- In [Fuzzy RKD](#sec-identification-in-fuzzy-regression-kink-design), treatment assignment remains probabilistic, requiring an instrumental variable approach similar to Fuzzy RD.
+- [Sharp RKD](#sec-identification-in-sharp-regression-kink-design)에서 꺾임은 결정적이며, 이는 처치 함수 $b(X)$가 정확히 $X = c$에서 기울기를 바꾼다는 뜻이다.
+- [Fuzzy RKD](#sec-identification-in-fuzzy-regression-kink-design)에서 처치 배정은 확률적으로 남아 있으며, Fuzzy RD와 유사한 도구변수 접근법이 필요하다.
 
-Example: Unemployment Benefits
+예시: 실업급여
 
-Consider an unemployment insurance program where benefits increase at a diminishing rate as prior earnings increase. The function governing benefits, $b(X)$, exhibits a kink at a threshold $X = c$. The RKD framework allows us to estimate the marginal causal effect of additional benefits on employment duration.
+이전 소득이 증가함에 따라 급여가 체감하는 속도로 증가하는 실업보험 프로그램을 생각해보자. 급여를 결정하는 함수 $b(X)$는 임계값 $X = c$에서 꺾임을 보인다. RKD 프레임워크를 사용하면 추가 급여가 고용 기간에 미치는 한계 인과효과를 추정할 수 있다.
 
-#### Identification in Sharp Regression Kink Design 
+#### Sharp 회귀 킨크 설계에서의 식별 
 
-In a Sharp RKD, the treatment intensity function $b(X)$ exhibits a known change in slope at $X = c$, formally:
+Sharp RKD에서 처치 강도 함수 $b(X)$는 $X = c$에서 알려진 기울기 변화를 보인다. 공식적으로는 다음과 같다.
 
 $$
 D_i = b(X_i), \quad \text{where } b(X) \text{ has a kink at } X = c.
 $$
 
-The key identification assumption is that the potential outcome function $E[Y(d) | X]$ is smooth in $X$. Thus, any observed change in the slope of $E[Y | X]$ at $X = c$ can be attributed to the change in $b(X)$.
+핵심 식별 가정은 잠재적 결과 함수 $E[Y(d) | X]$가 $X$에 대해 매끄럽다는 것이다. 따라서 $X = c$에서 관찰되는 $E[Y | X]$의 기울기 변화는 $b(X)$의 변화에 기인한다고 볼 수 있다.
 
-The causal effect of interest is:
+관심 있는 인과효과는 다음과 같다.
 
 $$
 \alpha_{KRD} = \frac{\lim\limits_{x \downarrow c} \frac{d}{dx}E[Y |X = x]- \lim\limits_{x \uparrow c} \frac{d}{dx}E[Y |X = x]}{\lim\limits_{x \downarrow c} \frac{d}{dx}b(x) - \lim\limits_{x \uparrow c} \frac{d}{dx}b(x)}.
 $$
 
-where:
+여기서:
 
-- $b(X)$ is a known function determining treatment intensity.
+- $b(X)$는 처치 강도를 결정하는 알려진 함수다.
 
-- The numerator captures the discontinuous change in the slope of the expected outcome at $X = c$.
+- 분자는 $X = c$에서 기댓값 결과 기울기의 불연속적 변화를 포착한다.
 
-- The denominator captures the change in the slope of the treatment function at $X = c$.
+- 분모는 $X = c$에서 처치 함수 기울기의 변화를 포착한다.
 
-If $b(X)$ is known and deterministic, the denominator is non-random, allowing for precise estimation of $\alpha_{KRD}$.
+$b(X)$가 알려져 있고 결정적이면 분모가 비확률적이므로 $\alpha_{KRD}$를 정밀하게 추정할 수 있다.
 
-##### Assumptions for Identification
+##### 식별 가정
 
-1. Continuity of Potential Outcomes
- - The expected potential outcomes $E[Y(d)|X]$ are smooth in $X$ (no jumps).
-2. No Manipulation of the Running Variable
- - The density of $X$ is continuous at $X = c$, implying that agents cannot sort themselves based on the kink.
-3. First-Stage Validity
- - The slope of $b(X)$ must change at $X = c$ (i.e., the kink must exist).
+1. 잠재적 결과의 연속성
+   - 기댓값 잠재적 결과 $E[Y(d)|X]$는 $X$에서 매끄럽다(점프 없음).
+2. 실행 변수의 조작 없음
+   - $X$의 밀도는 $X = c$에서 연속이며, 이는 행위자가 꺾임을 기준으로 자신을 정렬할 수 없음을 의미한다.
+3. 1단계 타당성
+   - $X = c$에서 $b(X)$의 기울기가 반드시 변해야 한다(즉, 꺾임이 존재해야 한다).
 
-If these assumptions hold, $\alpha_{KRD}$ represents the marginal causal effect of treatment intensity on the outcome.
+이러한 가정이 충족되면 $\alpha_{KRD}$는 처치 강도가 결과에 미치는 한계 인과효과를 나타낸다.
 
-#### Identification in Fuzzy Regression Kink Design 
+#### Fuzzy 회귀 킨크 설계에서의 식별 
 
-In Fuzzy RKD, the treatment function $D_i$ does not directly follow a deterministic function $b(X)$ but instead exhibits a kink in its probability distribution:
+Fuzzy RKD에서 처치 함수 $D_i$는 결정적 함수 $b(X)$를 직접 따르지 않고 확률 분포에서 꺾임을 보인다.
 
 $$
 E[D | X] \text{ has a kink at } X = c.
 $$
 
-The treatment intensity function is unknown, requiring an instrumental variable (IV) strategy, analogous to Fuzzy RD.
+처치 강도 함수가 알려져 있지 않으므로 Fuzzy RD와 유사한 도구변수(IV) 전략이 필요하다.
 
-The causal effect is given by:
+인과효과는 다음과 같이 주어진다.
 
 $$
 \alpha_{KRD} = \frac{\lim\limits_{x \downarrow c} \frac{d}{dx}E[Y |X = x]- \lim\limits_{x \uparrow c} \frac{d}{dx}E[Y |X = x]}{\lim\limits_{x \downarrow c} \frac{d}{dx}E[D |X = x]- \lim\limits_{x \uparrow c} \frac{d}{dx}E[D |X = x]}.
 $$
 
-where:
+여기서:
 
-- The numerator measures the kink in the expected outcome.
+- 분자는 기댓값 결과의 꺾임을 측정한다.
 
-- The denominator measures the kink in the probability of treatment.
+- 분모는 처치 확률의 꺾임을 측정한다.
 
-- The ratio provides a local instrumental variable estimate of the causal effect for compliers.
+- 비율은 순응자에 대한 인과효과의 국소 도구변수 추정치를 제공한다.
 
-##### Identification Assumptions
+##### 식별 가정
 
-In addition to the Sharp RKD assumptions, Fuzzy RKD requires:
+Sharp RKD 가정 외에도 Fuzzy RKD는 다음을 요구한다.
 
-1. Monotonicity
- - No individuals decrease their treatment intensity while others increase at the kink (analogous to Fuzzy RD monotonicity).
-2. Relevance of the Kink
- - There must be a statistically significant slope change in $E[D | X]$ at $X = c$.
+1. 단조성
+   - 꺾임에서 어떤 개인은 처치 강도를 늘리는 반면 다른 개인은 줄이는 경우가 없어야 한다(Fuzzy RD 단조성과 유사).
+2. 꺾임의 관련성
+   - $X = c$에서 $E[D | X]$에 통계적으로 유의한 기울기 변화가 있어야 한다.
 
-If these assumptions hold, the Fuzzy RKD estimator identifies a local treatment effect.
+이러한 가정이 충족되면 Fuzzy RKD 추정량은 국소 처치효과를 식별한다.
 
-#### Estimation of RKD Effects
+#### RKD 효과 추정
 
-RKD estimation involves three main steps:
+RKD 추정은 세 가지 주요 단계로 이루어진다.
 
-##### Step 1: Estimating the Kink in the Outcome Function
+##### 1단계: 결과 함수의 꺾임 추정
 
-Estimate the left- and right-hand derivatives of $E[Y | X]$:
+$E[Y | X]$의 좌미분과 우미분을 추정한다.
 
 $$
 \frac{d}{dx}E[Y | X] = \lim_{h \to 0} \frac{E[Y | X = c + h] - E[Y | X = c - h]}{h}.
 $$
 
-This can be done using:
+이는 다음을 사용하여 수행할 수 있다.
 
-- Local linear regression on either side of the kink.
+- 꺾임 양쪽에서의 국소 선형 회귀.
 
-- Higher-order polynomial regression for improved flexibility.
+- 유연성 향상을 위한 고차 다항식 회귀.
 
-##### Step 2: Estimating the Kink in the Treatment Function
+##### 2단계: 처치 함수의 꺾임 추정
 
-For [Sharp RKD](#sec-identification-in-sharp-regression-kink-design), the kink in $b(X)$ is known.
+[Sharp RKD](#sec-identification-in-sharp-regression-kink-design)의 경우 $b(X)$의 꺾임이 알려져 있다.
 
-For [Fuzzy RKD](#sec-identification-in-fuzzy-regression-kink-design), estimate the kink in $E[D | X]$:
+[Fuzzy RKD](#sec-identification-in-fuzzy-regression-kink-design)의 경우 $E[D | X]$의 꺾임을 추정한다.
 
 $$
 \frac{d}{dx}E[D | X] = \lim_{h \to 0} \frac{E[D | X = c + h] - E[D | X = c - h]}{h}.
 $$
 
-Use local regression or piecewise polynomials to estimate this slope.
+이 기울기를 추정하기 위해 국소 회귀나 구간별 다항식을 사용한다.
 
-##### Step 3: Compute RKD Estimator
+##### 3단계: RKD 추정량 계산
 
-For [Sharp RKD](#sec-identification-in-sharp-regression-kink-design):
+[Sharp RKD](#sec-identification-in-sharp-regression-kink-design)의 경우:
 
 $$
 \hat{\alpha}_{KRD} = \frac{\hat{\tau}_Y}{\tau_b},
 $$
 
-where:
+여기서:
 
-- $\hat{\tau}_Y$ is the estimated kink in $E[Y | X]$.
+- $\hat{\tau}_Y$는 $E[Y | X]$의 추정된 꺾임이다.
 
-- $\tau_b$ is the known slope change in $b(X)$.
+- $\tau_b$는 $b(X)$의 알려진 기울기 변화다.
 
-For [Fuzzy RKD](#sec-identification-in-fuzzy-regression-kink-design):
+[Fuzzy RKD](#sec-identification-in-fuzzy-regression-kink-design)의 경우:
 
 $$
 \hat{\alpha}_{KRD} = \frac{\hat{\tau}_Y}{\hat{\tau}_D}.
 $$
 
-where:
+여기서:
 
-- $\hat{\tau}_D$ is the estimated kink in $E[D | X]$.
+- $\hat{\tau}_D$는 $E[D | X]$의 추정된 꺾임이다.
 
-#### Robustness Checks
+#### 강건성 검토
 
-1. Assess Covariate Smoothness
- - Verify that pre-determined covariates (e.g., age, education) do not exhibit kinks at $X = c$.
-2. Check for Manipulation of the Running Variable
- - Perform a McCrary test to ensure the density of $X$ is continuous at $X = c$.
-3. Placebo Kinks
- - Test for spurious kinks at other arbitrary values of $X$.
-4. Bandwidth Sensitivity
- - Estimate RKD effects with varying bandwidths to check for consistency.
+1. 공변량 매끄러움 평가
+   - 사전 결정 공변량(예: 나이, 교육)이 $X = c$에서 꺾임을 보이지 않는지 확인한다.
+2. 실행 변수 조작 확인
+   - $X$의 밀도가 $X = c$에서 연속인지 확인하기 위해 McCrary 검정을 수행한다.
+3. 위약 꺾임
+   - $X$의 다른 임의의 값에서 가짜 꺾임이 있는지 검정한다.
+4. 대역폭 민감도
+   - 일관성을 확인하기 위해 다양한 대역폭으로 RKD 효과를 추정한다.
 
 
-### Multi-Cutoff Regression Discontinuity Design 
+### 다중 임계값 회귀 불연속 설계 
 
-The Multi-Cutoff Regression Discontinuity Design extends the standard RD framework by allowing for multiple cutoff points across different groups or geographic regions. Instead of a single threshold $c$, different subgroups are assigned different cutoffs $C_i$. This framework allows for a heterogeneous treatment effect function:
+다중 임계값 회귀 불연속 설계(Multi-Cutoff RD)는 서로 다른 집단이나 지리적 지역에 걸쳐 여러 임계값을 허용함으로써 표준 RD 프레임워크를 확장한다. 단일 임계값 $c$ 대신, 서로 다른 하위 집단에 서로 다른 임계값 $C_i$가 배정된다. 이 프레임워크는 다음과 같은 이질적 처치효과 함수를 허용한다.
 
 $$
 \tau (x,c)= E[Y_{1i} - Y_{0i}|X_i = x, C_i = c].
 $$
 
-#### Motivation for Multi-Cutoff RD
+#### 다중 임계값 RD의 동기
 
-- Policy Variation: Policies often implement different cutoffs across regions or institutions (e.g., different states setting different minimum test scores for scholarship eligibility).
-- Generalizability: Allows estimation of treatment effects across multiple populations instead of relying on a single threshold.
-- Improved Precision: Leveraging multiple thresholds can enhance statistical power compared to a single-cutoff RD.
+- 정책적 변동성: 정책은 종종 지역이나 기관에 따라 서로 다른 임계값을 시행한다(예: 주마다 장학금 자격의 최소 시험 점수를 다르게 설정하는 경우).
+- 일반화 가능성: 단일 임계값에 의존하는 대신 여러 모집단에 걸쳐 처치효과를 추정할 수 있다.
+- 정밀도 향상: 여러 임계값을 활용하면 단일 임계값 RD에 비해 통계적 검정력을 높일 수 있다.
 
-The multi-cutoff RD framework provides several advantages:
+다중 임계값 RD 프레임워크는 다음과 같은 몇 가지 장점을 제공한다.
 
-1. Estimation of Local Heterogeneous Effects
- - Unlike standard RD, which estimates a single treatment effect, multi-cutoff RD allows heterogeneity in effects across groups.
-2. Improved Precision
- - More observations across different thresholds can increase statistical power.
-3. Policy Implications
- - Useful in settings where policy thresholds vary (e.g., different states setting different income eligibility limits for welfare programs).
+1. 국소 이질적 효과 추정
+   - 단일 처치효과를 추정하는 표준 RD와 달리, 다중 임계값 RD는 집단 간 효과의 이질성을 허용한다.
+2. 정밀도 향상
+   - 서로 다른 임계값에 걸친 더 많은 관측치가 통계적 검정력을 높일 수 있다.
+3. 정책적 함의
+   - 정책 임계값이 다양하게 적용되는 환경(예: 주마다 복지 프로그램의 소득 자격 기준을 다르게 설정하는 경우)에서 유용하다.
 
-#### Identification
+#### 식별
 
-Under the potential outcomes framework, each unit $i$ has:
+잠재적 결과 프레임워크에서 각 개체 $i$는 다음을 가진다.
 
-- A running variable $X_i$.
+- 실행 변수 $X_i$.
 
-- A cutoff specific to their group $C_i$.
+- 해당 집단에 고유한 임계값 $C_i$.
 
-- A binary treatment indicator:
+- 이진 처치 지시변수:
 
 $$
 D_i = I(X_i \geq C_i).
 $$
 
-The observed outcome is:
+관찰된 결과는 다음과 같다.
 
 $$
 Y_i = D_i Y_{1i} + (1 - D_i) Y_{0i}.
 $$
 
-The treatment effect is the expected difference in potential outcomes:
+처치효과는 잠재적 결과의 기댓값 차이다.
 
 $$
 \tau(x, c) = E[Y_{1i} - Y_{0i} | X_i = x, C_i = c].
 $$
 
-#### Key Assumptions
+#### 핵심 가정
 
-To ensure causal identification, we extend the standard RD assumptions:
+인과적 식별을 보장하기 위해 표준 RD 가정을 다음과 같이 확장한다.
 
-1. Continuity of Potential Outcomes
- - The expected potential outcomes $E[Y(0)|X]$ and $E[Y(1)|X]$ are smooth functions of $X$ at each cutoff $C_i$.
- - Formally:
+1. 잠재적 결과의 연속성
+   - 기댓값 잠재적 결과 $E[Y(0)|X]$와 $E[Y(1)|X]$는 각 임계값 $C_i$에서 $X$의 매끄러운 함수다.
+   - 공식적으로:
 $$
  \lim_{x \uparrow C_i} E[Y(0)|X=x, C_i=c] = \lim_{x \downarrow C_i} E[Y(0)|X=x, C_i=c].
  $$
 
-2. No Manipulation of the Running Variable
- - The density of $X_i$ must be continuous at each $C_i$, ensuring that individuals cannot selectively sort above or below their assigned cutoff.
-3. Local Randomization
- - Near each cutoff, units are as-good-as-randomly assigned to treatment or control.
-4. Independence Across Cutoffs
- - The cutoff assignment rule should be exogenous and not correlated with unobserved determinants of $Y$.
+2. 실행 변수의 조작 없음
+   - 개인이 배정된 임계값 위나 아래로 선택적으로 정렬할 수 없도록 $X_i$의 밀도는 각 $C_i$에서 연속이어야 한다.
+3. 국소적 무작위화
+   - 각 임계값 근처에서 개체는 처치군 또는 대조군에 무작위로 배정된 것과 다름없다.
+4. 임계값 간 독립성
+   - 임계값 배정 규칙은 외생적이어야 하며 $Y$의 관찰되지 않은 결정요인과 상관관계가 없어야 한다.
 
-If these assumptions hold, each cutoff provides a valid local treatment effect estimate.
+이러한 가정이 충족되면 각 임계값은 타당한 국소 처치효과 추정치를 제공한다.
 
-#### Estimation Approaches
+#### 추정 접근법
 
-##### Pooling Cutoffs with Fixed Effects
+##### 고정효과를 이용한 임계값 통합
 
-A straightforward way to estimate multi-cutoff RD is to include cutoff fixed effects:
+다중 임계값 RD를 추정하는 간단한 방법은 임계값 고정효과를 포함하는 것이다.
 
 $$
 Y_i = \alpha + \beta (X_i - C_i) + \tau D_i + \gamma C_i + \epsilon_i.
 $$
 
-where:
+여기서:
 
-- $\tau$ captures the average treatment effect across all cutoffs.
+- $\tau$는 모든 임계값에 걸친 평균 처치효과를 포착한다.
 
-- $C_i$ is included as a fixed effect to account for different intercepts across groups.
+- $C_i$는 집단 간 서로 다른 절편을 설명하기 위한 고정효과로 포함된다.
 
-##### Separate RD Estimation for Each Cutoff
+##### 각 임계값별 개별 RD 추정
 
-Instead of pooling, we can estimate separate RD effects for each $C_i$:
+통합하는 대신 각 $C_i$에 대해 별도의 RD 효과를 추정할 수 있다.
 
 $$
 \tau_c = \lim_{x \downarrow C_i}E[Y|X = x, C_i = c] - \lim_{x \uparrow C_i} E[Y|X = x, C_i = c].
 $$
 
-This approach allows for heterogeneous treatment effects.
+이 접근법은 이질적 처치효과를 허용한다.
 
-##### Interaction Model for Heterogeneous Effects
+##### 이질적 효과를 위한 상호작용 모형
 
-To estimate how treatment effects vary with $C_i$, we interact $D_i$ with $C_i$:
+처치효과가 $C_i$에 따라 어떻게 달라지는지 추정하기 위해 $D_i$와 $C_i$를 상호작용시킨다.
 
 $$
 Y_i = \alpha + \beta (X_i - C_i) + \tau D_i + \lambda D_i C_i + \epsilon_i.
 $$
 
-where:
+여기서:
 
-- $\lambda$ captures how the treatment effect varies with the cutoff.
+- $\lambda$는 처치효과가 임계값에 따라 어떻게 변하는지 포착한다.
 
-- A significant $\lambda$ implies that $\tau(x, c)$ is not constant across cutoffs.
+- 유의한 $\lambda$는 $\tau(x, c)$가 임계값 간에 일정하지 않음을 의미한다.
 
-##### Nonparametric Local Estimation
+##### 비모수 국소 추정
 
-A fully flexible approach estimates $\tau(x, c)$ separately at each cutoff using kernel-based methods:
+완전히 유연한 접근법은 커널 기반 방법을 사용하여 각 임계값에서 $\tau(x, c)$를 개별적으로 추정한다.
 
 $$
 \hat{\tau}(c) = \frac{\sum_{i=1}^{n} K_h (X_i - C_i) D_i Y_i}{\sum_{i=1}^{n} K_h (X_i - C_i) D_i} - \frac{\sum_{i=1}^{n} K_h (X_i - C_i) (1 - D_i) Y_i}{\sum_{i=1}^{n} K_h (X_i - C_i) (1 - D_i)}.
 $$
 
-where:
+여기서:
 
-- $K_h(\cdot)$ is a kernel function (e.g., Epanechnikov).
+- $K_h(\cdot)$는 커널 함수(예: Epanechnikov)다.
 
-- $h$ is the bandwidth, chosen via cross-validation.
+- $h$는 교차검증을 통해 선택된 대역폭이다.
 
-#### Robustness Checks
+#### 강건성 검토
 
-1. Covariate Balance at Each Cutoff
+1. 각 임계값에서의 공변량 균형
 
-- Test whether pre-treatment covariates show jumps at each $C_i$.
+- 사전 처치 공변량이 각 $C_i$에서 점프를 보이는지 검정한다.
 
-- Run placebo RD regressions on covariates:
+- 공변량에 대해 위약 RD 회귀를 실행한다.
 
  $$
  W_i = \alpha + \beta (X_i - C_i) + \gamma D_i + \epsilon_i.
  $$
 
-- A significant $\gamma$ suggests that RD assumptions are violated.
+- 유의한 $\gamma$는 RD 가정이 위반되었음을 시사한다.
 
-2. McCrary Density Test
+2. McCrary 밀도 검정
 
-- Perform a McCrary test separately at each cutoff to check for manipulation:
+- 조작 여부를 확인하기 위해 각 임계값에서 개별적으로 McCrary 검정을 수행한다.
 
  $$
  f(X) \text{ should be continuous at } X = C_i.
  $$
 
-- If discontinuities exist, individuals may be sorting around cutoffs.
+- 불연속성이 존재한다면 개인이 임계값 주변에서 정렬하고 있을 수 있다.
 
-3. Placebo Cutoffs
+3. 위약 임계값
 
-- Implement fake cutoffs and re-estimate $\tau(x, c)$.
-- If significant effects appear, the RD estimates may be biased.
+- 가짜 임계값을 설정하고 $\tau(x, c)$를 다시 추정한다.
+- 유의한 효과가 나타난다면 RD 추정치가 편향되었을 수 있다.
 
-4. Varying Bandwidths
+4. 대역폭 변경
 
-- Re-estimate treatment effects using different bandwidths.
-- If $\hat{\tau}(x,c)$ changes drastically, it suggests sensitivity to bandwidth choice.
+- 서로 다른 대역폭을 사용하여 처치효과를 다시 추정한다.
+- $\hat{\tau}(x,c)$가 급격하게 변한다면 대역폭 선택에 민감함을 시사한다.
 
 
-### Multi-Score Regression Discontinuity Design 
+### 다중 점수 회귀 불연속 설계 
 
-The Multi-Score Regression Discontinuity Design extends the standard single-score RD and [the multi-cutoff RD](#sec-multi-cutoff-regression-discontinuity-design) by introducing multiple running variables that simultaneously determine treatment eligibility. Instead of relying on a single threshold for assignment, treatment now depends on a combination of multiple continuous scores crossing predetermined cutoffs.
+다중 점수 회귀 불연속 설계(Multi-Score RD)는 처치 자격을 동시에 결정하는 여러 실행 변수를 도입하여 표준 단일 점수 RD와 [다중 임계값 RD](#sec-multi-cutoff-regression-discontinuity-design)를 확장한다. 배정을 위해 단일 임계값에 의존하는 대신, 이제 처치는 여러 연속 점수가 사전 결정된 임계값을 넘는 조합에 따라 달라진다.
 
-Multi-score RD is relevant when policy eligibility is based on multiple criteria, such as:
+다중 점수 RD는 정책 자격이 다음과 같이 여러 기준에 기반할 때 관련이 있다.
 
-- Education: Honors program admission based on both math and English scores.
+- 교육: 수학 및 영어 점수를 모두 기반으로 하는 우등 프로그램 입학.
 
-- Healthcare: Medical trial eligibility based on both BMI and blood pressure levels.
+- 의료: BMI와 혈압 수준을 모두 기반으로 하는 임상시험 자격.
 
-- Taxation: Tax incentives based on income level and household size.
+- 조세: 소득 수준과 가구 규모를 기반으로 하는 세제 혜택.
 
-#### General Framework
+#### 일반 프레임워크
 
-Each individual $i$ has:
+각 개인 $i$는 다음을 가진다.
 
-- Two running variables, $X_{1i}$ and $X_{2i}$.
+- 두 개의 실행 변수 $X_{1i}$와 $X_{2i}$.
 
-- Two predetermined cutoffs, $C_1$ and $C_2$.
+- 두 개의 사전 결정된 임계값 $C_1$과 $C_2$.
 
-- A binary treatment indicator $D_i$, assigned based on whether the individual's scores exceed both thresholds.
+- 개인의 점수가 두 임계값을 모두 초과하는지에 따라 배정되는 이진 처치 지시변수 $D_i$.
 
-The treatment effect is defined as:
+처치효과는 다음과 같이 정의된다.
 
 $$
 \tau (x_1, x_2) = E[Y_{1i} - Y_{0i} | X_{1i} = x_1, X_{2i} = x_2].
 $$
 
-This represents the [local average treatment effect](#sec-local-average-treatment-effects) in a two-dimensional RD setting.
+이는 2차원 RD 환경에서의 [국소 평균 처치효과](#sec-local-average-treatment-effects)를 나타낸다.
 
-#### Identification
+#### 식별
 
-Under the potential outcomes framework, for each individual $i$, we define:
+잠재적 결과 프레임워크에서 각 개인 $i$에 대해 다음을 정의한다.
 
-- $Y_{1i}$: Potential outcome under treatment.
+- $Y_{1i}$: 처치 시 잠재적 결과.
 
-- $Y_{0i}$: Potential outcome under control.
+- $Y_{0i}$: 통제 시 잠재적 결과.
 
-- $D_i$: Treatment assignment rule.
+- $D_i$: 처치 배정 규칙.
 
-The observed outcome is:
+관찰된 결과는 다음과 같다.
 
 $$
 Y_i = D_i Y_{1i} + (1 - D_i) Y_{0i}.
 $$
 
-The treatment assignment mechanism follows:
+처치 배정 메커니즘은 다음을 따른다.
 
 $$
 D_i =
@@ -35357,13 +35355,13 @@ D_i =
 \end{cases}
 $$
 
-#### Key Assumptions
+#### 핵심 가정
 
-To ensure valid causal inference, the multi-score RD framework extends the standard RD assumptions:
+타당한 인과 추론을 보장하기 위해 다중 점수 RD 프레임워크는 표준 RD 가정을 확장한다.
 
-1. Continuity of Potential Outcomes in Both Running Variables
- - The expected potential outcomes $E[Y(0) | X_1, X_2]$ and $E[Y(1) | X_1, X_2]$ are smooth in both $X_1$ and $X_2$.
- - Formally:
+1. 두 실행 변수 모두에서의 잠재적 결과 연속성
+   - 기댓값 잠재적 결과 $E[Y(0) | X_1, X_2]$와 $E[Y(1) | X_1, X_2]$는 $X_1$과 $X_2$ 모두에서 매끄럽다.
+   - 공식적으로:
 $$
  \begin{aligned}
 \lim_{(x_1, x_2) \to (C_1, C_2)^-} E[Y(0) | X_1 = x_1, X_2 = x_2] = \\
@@ -35371,51 +35369,51 @@ $$
 \end{aligned}
  $$
 
- - Ensures that any observed discontinuity in $E[Y | X_1, X_2]$ is attributable to treatment.
-2. No Manipulation of Running Variables
- - The density of $(X_1, X_2)$ must be continuous at $(C_1, C_2)$.
- - No agents should be able to precisely manipulate both scores to cross the threshold.
-3. Local Randomization
- - Near $(C_1, C_2)$, units are as good as randomly assigned to treatment or control.
-4. No Interaction Effects in Running Variables (optional)
- - In some models, we assume that the effect of crossing $C_1$ does not depend on $C_2$ and vice versa.
+   - $E[Y | X_1, X_2]$에서 관찰되는 불연속성이 처치에 기인함을 보장한다.
+2. 실행 변수의 조작 없음
+   - $(X_1, X_2)$의 밀도는 $(C_1, C_2)$에서 연속이어야 한다.
+   - 어떤 행위자도 임계값을 넘기 위해 두 점수를 모두 정밀하게 조작할 수 없어야 한다.
+3. 국소적 무작위화
+   - $(C_1, C_2)$ 근처에서 개체는 처치군 또는 대조군에 무작위로 배정된 것과 다름없다.
+4. 실행 변수 간 상호작용 효과 부재(선택적)
+   - 일부 모형에서는 $C_1$을 넘는 효과가 $C_2$에 의존하지 않으며 그 반대도 마찬가지라고 가정한다.
 
-If these assumptions hold, the treatment effect is identified as the discontinuity in $E[Y | X_1, X_2]$ at $(C_1, C_2)$.
+이러한 가정이 충족되면 처치효과는 $(C_1, C_2)$에서 $E[Y | X_1, X_2]$의 불연속성으로 식별된다.
 
 
-#### Estimation Approaches
+#### 추정 접근법
 
-##### Local Linear Regression in Two Dimensions
+##### 2차원 국소 선형 회귀
 
-The simplest approach is to estimate separate regressions on each side of the cutoff in both dimensions:
+가장 간단한 접근법은 두 차원 모두에서 임계값 양쪽에 대해 개별 회귀를 추정하는 것이다.
 
-For observations below the threshold $(C_1, C_2)$:
+임계값 $(C_1, C_2)$ 아래의 관측치에 대해:
 
 $$
 Y_i = \alpha + \beta_1 (X_{1i} - C_1) + \beta_2 (X_{2i} - C_2) + \epsilon_i.
 $$
 
-For observations above the threshold $(C_1, C_2)$:
+임계값 $(C_1, C_2)$ 위의 관측치에 대해:
 
 $$
 Y_i = \gamma + \delta_1 (X_{1i} - C_1) + \delta_2 (X_{2i} - C_2) + \tau D_i + \nu_i.
 $$
 
-The treatment effect $\tau$ is estimated as:
+처치효과 $\tau$는 다음과 같이 추정한다.
 
 $$
 \hat{\tau} = \hat{E}[Y | X_1 = C_1^+, X_2 = C_2^+] - \hat{E}[Y | X_1 = C_1^-, X_2 = C_2^-].
 $$
 
-This approach assumes local linearity, but higher-order polynomials can be used:
+이 접근법은 국소 선형성을 가정하지만, 고차 다항식을 사용할 수도 있다.
 
 $$
 Y_i = \alpha + \sum_{k=1}^{K} \beta_k (X_{1i} - C_1)^k + \sum_{k=1}^{K} \gamma_k (X_{2i} - C_2)^k + \tau D_i + \epsilon_i.
 $$
 
-##### Kernel-Weighted Estimation
+##### 커널 가중 추정
 
-A more flexible approach estimates $\tau(x_1, x_2)$ using nonparametric local regression:
+더 유연한 접근법은 비모수 국소 회귀를 사용하여 $\tau(x_1, x_2)$를 추정한다.
 
 $$
 \hat{\tau}(x_1, x_2) = \frac{\sum_{i=1}^{n} K_h (X_{1i} - x_1) K_h (X_{2i} - x_2) D_i Y_i}{\sum_{i=1}^{n} K_h (X_{1i} - x_1) K_h (X_{2i} - x_2) D_i}
@@ -35423,79 +35421,79 @@ $$
 - \frac{\sum_{i=1}^{n} K_h (X_{1i} - x_1) K_h (X_{2i} - x_2) (1 - D_i) Y_i}{\sum_{i=1}^{n} K_h (X_{1i} - x_1) K_h (X_{2i} - x_2) (1 - D_i)}.
 $$
 
-where:
+여기서:
 
-- $K_h(\cdot)$ is a kernel function (e.g., Epanechnikov).
+- $K_h(\cdot)$는 커널 함수(예: Epanechnikov)다.
 
-- $h$ is the bandwidth, selected via cross-validation.
+- $h$는 교차검증을 통해 선택된 대역폭이다.
 
-##### Interaction Model for Heterogeneous Effects
+##### 이질적 효과를 위한 상호작용 모형
 
-To assess interaction effects between running variables, estimate:
+실행 변수 간의 상호작용 효과를 평가하기 위해 다음을 추정한다.
 
 $$
 Y_i = \alpha + \beta_1 (X_{1i} - C_1) + \beta_2 (X_{2i} - C_2) + \tau D_i + \lambda D_i (X_{1i} - C_1)(X_{2i} - C_2) + \epsilon_i.
 $$
 
-- $\lambda$ captures whether the treatment effect depends on both $X_1$ and $X_2$.
+- $\lambda$는 처치효과가 $X_1$과 $X_2$ 모두에 의존하는지 포착한다.
 
-#### Robustness Checks
+#### 강건성 검토
 
-1. Covariate Balance in Both Dimensions
- - Test whether pre-treatment covariates jump at $(C_1, C_2)$.
-2. McCrary Density Test in Two Dimensions
- - Verify that density of $(X_1, X_2)$ is smooth at $(C_1, C_2)$.
-3. Placebo Cutoffs
- - Implement fake cutoffs and re-estimate $\tau(x_1, x_2)$.
-4. Varying Bandwidths
- - Re-estimate using different bandwidths for robustness.
+1. 두 차원 모두에서의 공변량 균형
+   - 사전 처치 공변량이 $(C_1, C_2)$에서 점프하는지 검정한다.
+2. 2차원 McCrary 밀도 검정
+   - $(X_1, X_2)$의 밀도가 $(C_1, C_2)$에서 매끄러운지 확인한다.
+3. 위약 임계값
+   - 가짜 임계값을 설정하고 $\tau(x_1, x_2)$를 다시 추정한다.
+4. 대역폭 변경
+   - 강건성을 위해 서로 다른 대역폭을 사용하여 다시 추정한다.
 
-### Free Discontinuity Regression 
+### 자유 불연속 회귀 
 
-Classical regression discontinuity, including [Multi-Cutoff RD](#sec-multi-cutoff-regression-discontinuity-design) and [Multi-Score RD](#sec-multi-score-regression-discontinuity-design), requires the analyst to specify the discontinuity locations in advance. The cutoff $c$ in [Sharp RD](#sec-sharp-regression-discontinuity-design), the cutoff vector $\{C_1, C_2, \ldots\}$ in Multi-Cutoff RD, and the boundary $\{x : X_1 = C_1 \text{ or } X_2 = C_2\}$ in Multi-Score RD are all treated as known. The identification step exploits a discontinuity at a predetermined location.
+[다중 임계값 RD](#sec-multi-cutoff-regression-discontinuity-design)와 [다중 점수 RD](#sec-multi-score-regression-discontinuity-design)를 포함한 고전적 회귀 불연속은 분석가가 불연속 위치를 사전에 지정해야 한다. [Sharp RD](#sec-sharp-regression-discontinuity-design)의 임계값 $c$, 다중 임계값 RD의 임계값 벡터 $\{C_1, C_2, \ldots\}$, 다중 점수 RD의 경계 $\{x : X_1 = C_1 \text{ or } X_2 = C_2\}$는 모두 알려진 것으로 취급된다. 식별 단계는 사전 결정된 위치에서의 불연속성을 활용한다.
 
-In some applications the analyst does not know where the jumps in the conditional expectation surface occur, or how many there are. The treatment may be triggered by a rule that is not transparent, the policy region may have an irregular boundary in covariate space, or the data may be a spatial map on which abrupt changes are visible but not pre-specified. For these settings, gunsilius2023free develop Free Discontinuity Regression (FDR), a nonparametric estimator that simultaneously smooths the regression surface, segments it into disjoint pieces, and recovers the locations and sizes of jumps without prior knowledge of the discontinuity set.
+일부 응용 분야에서는 분석가가 조건부 기댓값 곡면의 점프가 어디에서 발생하는지, 혹은 몇 개나 존재하는지 모른다. 처치가 투명하지 않은 규칙에 의해 발동되거나, 정책 영역이 공변량 공간에서 불규칙한 경계를 가지거나, 데이터가 급격한 변화는 보이지만 사전 지정되지 않은 공간 지도일 수 있다. 이러한 환경을 위해 gunsilius2023free는 불연속 집합에 대한 사전 지식 없이 회귀 곡면을 평활화하고, 서로소인 조각으로 분할하며, 점프의 위치와 크기를 동시에 복원하는 비모수 추정량인 자유 불연속 회귀(FDR, Free Discontinuity Regression)를 개발한다.
 
-#### Setup and Estimand
+#### 설정 및 추정 대상
 
-Let $Y_i$ be a scalar outcome observed at a vector of covariates $X_i \in \mathbb{R}^d$ for $i = 1, \ldots, n$. The conditional expectation $m(x) = \mathbb{E}[Y_i \mid X_i = x]$ is assumed to be piecewise smooth: $m$ is smooth on each of an unknown number of disjoint regions $\Omega_1, \ldots, \Omega_K \subset \mathbb{R}^d$ and jumps across the unknown $(d-1)$-dimensional boundaries that separate them, collected into a jump set $S = \bigcup_k \partial \Omega_k$. The estimand consists of three objects, all unknown: the regions $\{\Omega_k\}$ with their boundaries, the smooth pieces $\{m_k\}$ that describe the regression surface inside each region, and the jump sizes $\jmath(x) = m(x^+) - m(x^-)$ across each point of the boundary, where $x^+$ and $x^-$ denote limits from the two sides.
+$i = 1, \ldots, n$에 대해 공변량 벡터 $X_i \in \mathbb{R}^d$에서 관찰된 스칼라 결과를 $Y_i$라 하자. 조건부 기댓값 $m(x) = \mathbb{E}[Y_i \mid X_i = x]$는 구간별 매끄러움(piecewise smooth)을 가정한다. 즉, $m$은 알 수 없는 개수의 서로소 영역 $\Omega_1, \ldots, \Omega_K \subset \mathbb{R}^d$ 각각에서 매끄럽고, 이를 구분하는 알 수 없는 $(d-1)$차원 경계를 가로질러 점프하며, 이 경계들의 합집합을 점프 집합 $S = \bigcup_k \partial \Omega_k$로 모은다. 추정 대상은 모두 미지인 세 가지 객체로 구성된다: 경계를 포함한 영역 $\{\Omega_k\}$, 각 영역 내부의 회귀 곡면을 기술하는 매끄러운 조각 $\{m_k\}$, 그리고 경계의 각 지점을 가로지르는 점프 크기 $\jmath(x) = m(x^+) - m(x^-)$(여기서 $x^+$와 $x^-$는 양쪽 극한을 의미한다).
 
-FDR estimates these jointly by minimizing a Mumford-Shah-type functional adapted to regression:
+FDR은 회귀에 맞게 조정된 Mumford-Shah 유형의 범함수를 최소화하여 이들을 함께 추정한다.
 
 $$
 (\hat m, \hat S) \;=\; \arg\min_{m, S} \;\; \sum_{i=1}^n (Y_i - m(X_i))^2 \;+\; \alpha \int_{\mathbb{R}^d \setminus S} \|\nabla m(x)\|^2 \, dx \;+\; \beta \, \mathcal{H}^{d-1}(S),
 $$
 
-where $\mathcal{H}^{d-1}(S)$ is the $(d-1)$-dimensional Hausdorff measure of $S$ (arc length when $d=2$, surface area when $d=3$), $\alpha > 0$ penalizes wiggliness within each region, and $\beta > 0$ penalizes the total size of the jump set. The three terms balance data fidelity, within-region smoothness, and parsimony of the segmentation.
+여기서 $\mathcal{H}^{d-1}(S)$는 $S$의 $(d-1)$차원 하우스도르프 측도($d=2$일 때 호의 길이, $d=3$일 때 표면적)이고, $\alpha > 0$은 각 영역 내부의 출렁거림에 벌칙을 부과하며, $\beta > 0$은 점프 집합의 전체 크기에 벌칙을 부과한다. 세 항은 데이터 적합도, 영역 내 매끄러움, 분할의 간결성 사이의 균형을 맞춘다.
 
-#### Identification Assumptions
+#### 식별 가정
 
-Consistent recovery of $(m, S)$ under (eq-fdr-mumford-shah) requires the data-generating process and the penalty schedule to satisfy a set of regularity conditions (gunsilius2023free).
+(eq-fdr-mumford-shah) 하에서 $(m, S)$를 일관되게 복원하려면 데이터 생성 과정과 벌칙 스케줄이 일련의 정칙성 조건을 만족해야 한다(gunsilius2023free).
 
-1. *Compactness*. The support of $X_i$ is compact, $X_i \in \mathcal{X} \subset \mathbb{R}^d$.
-2. *Piecewise smoothness*. There exists a finite partition $\{\Omega_1, \ldots, \Omega_K\}$ of $\mathcal{X}$ such that the restriction of $m$ to each $\Omega_k$ extends to a function in a Sobolev space $W^{1,2}$. The number of regions $K$ is finite but unknown.
-3. *Rectifiable boundary*. The jump set $S$ is closed and $(d-1)$-rectifiable: it is locally the image of a Lipschitz map from $\mathbb{R}^{d-1}$, with finite $\mathcal{H}^{d-1}$-measure. This rules out fractal boundaries.
-4. *Jump separation*. $\inf_{x \in S} |\jmath(x)| \ge \jmath_{\min} > 0$. Boundaries are detectable only above a noise-dependent threshold; arbitrarily small jumps cannot be separated from regression error in finite samples.
-5. *Bounded noise*. The conditional noise $\varepsilon_i = Y_i - m(X_i)$ has $\mathbb{E}[\varepsilon_i \mid X_i] = 0$ and $\mathbb{E}[\varepsilon_i^2 \mid X_i] \le \sigma^2 < \infty$, with sub-Gaussian tails sufficing for the rate results.
-6. *Penalty schedule*. The penalties scale as $\alpha_n = c_\alpha n^$ and $\beta_n = c_\beta n^$ as $n \to \infty$. These rates trade variance and bias optimally for $W^{1,2}$ regression with $(d-1)$-rectifiable jump sets; in finite samples both are chosen by cross-validation.
+1. *콤팩트성*. $X_i$의 지지집합은 콤팩트하다($X_i \in \mathcal{X} \subset \mathbb{R}^d$).
+2. *구간별 매끄러움*. 각 $\Omega_k$에 대한 $m$의 제한이 소볼레프 공간 $W^{1,2}$의 함수로 확장되는 $\mathcal{X}$의 유한 분할 $\{\Omega_1, \ldots, \Omega_K\}$가 존재한다. 영역의 수 $K$는 유한하지만 알려져 있지 않다.
+3. *정류 가능 경계*. 점프 집합 $S$는 닫혀 있고 $(d-1)$-정류 가능하다. 즉, 국소적으로 $\mathbb{R}^{d-1}$에서 정의된 립시츠 사상의 상(image)이며 유한한 $\mathcal{H}^{d-1}$-측도를 가진다. 이는 프랙탈 경계를 배제한다.
+4. *점프 분리*. $\inf_{x \in S} |\jmath(x)| \ge \jmath_{\min} > 0$. 경계는 잡음에 의존하는 임계값 이상에서만 탐지 가능하며, 유한 표본에서는 임의로 작은 점프를 회귀 오차와 분리할 수 없다.
+5. *유계 잡음*. 조건부 잡음 $\varepsilon_i = Y_i - m(X_i)$는 $\mathbb{E}[\varepsilon_i \mid X_i] = 0$ 및 $\mathbb{E}[\varepsilon_i^2 \mid X_i] \le \sigma^2 < \infty$를 만족하며, 수렴 속도 결과에는 준가우시안(sub-Gaussian) 꼬리로 충분하다.
+6. *벌칙 스케줄*. $n \to \infty$일 때 벌칙은 $\alpha_n = c_\alpha n^$ 및 $\beta_n = c_\beta n^$로 스케일링된다. 이 속도는 $(d-1)$-정류 가능 점프 집합을 갖는 $W^{1,2}$ 회귀에서 분산과 편향을 최적으로 조정하며, 유한 표본에서는 둘 다 교차검증으로 선택한다.
 
-Under conditions 1 through 6, gunsilius2023free establish that $\hat S \to S$ in the Hausdorff distance and $\hat m \to m$ uniformly on compact subsets of $\mathcal{X} \setminus S$. The pointwise jump estimator $\hat\jmath(x_0) = \hat m(x_0^+) - \hat m(x_0^-)$ at an interior point $x_0 \in S$ is consistent and asymptotically normal after centering and scaling by an estimator-specific rate.
+조건 1~6 하에서 gunsilius2023free는 하우스도르프 거리에서 $\hat S \to S$이고 $\mathcal{X} \setminus S$의 콤팩트 부분집합에서 $\hat m \to m$이 균등 수렴함을 증명한다. 내부 지점 $x_0 \in S$에서의 점별 점프 추정량 $\hat\jmath(x_0) = \hat m(x_0^+) - \hat m(x_0^-)$는 추정량별 속도로 중심화 및 스케일링한 후 일치성을 가지며 점근 정규분포를 따른다.
 
 #### 실무 추정
 
-Direct minimization of (eq-fdr-mumford-shah) is intractable because $S$ is a free geometric object. Two standard relaxations make the problem solvable.
+$S$가 자유로운 기하학적 객체이기 때문에 (eq-fdr-mumford-shah)의 직접적인 최소화는 다루기 어렵다. 두 가지 표준 완화를 통해 문제를 풀 수 있다.
 
-*Ambrosio-Tortorelli relaxation*. Replace the jump set $S$ with a continuous edge field $v : \mathcal{X} \to $ that approaches $0$ near jumps and $1$ in smooth regions. The relaxed functional is
+*Ambrosio-Tortorelli 완화*. 점프 집합 $S$를 점프 근처에서 $0$에 접근하고 매끄러운 영역에서 $1$에 접근하는 연속 경계장(edge field) $v : \mathcal{X} \to $로 대체한다. 완화된 범함수는 다음과 같다.
 
 $$
 \sum_{i=1}^n (Y_i - m(X_i))^2 \;+\; \alpha \int_{\mathcal{X}} v(x)^2 \, \|\nabla m(x)\|^2 \, dx \;+\; \beta \int_{\mathcal{X}} \left( \epsilon \|\nabla v(x)\|^2 + \tfrac{1}{4\epsilon} (1 - v(x))^2 \right) dx.
 $$
 
-ambrosio1992approximation prove $\Gamma$-convergence to (eq-fdr-mumford-shah) as $\epsilon \to 0$. In code one fixes a small $\epsilon$ and alternates two convex sub-problems: solve for $m$ with $v$ fixed (a weighted ridge regression), then solve for $v$ with $m$ fixed (a quadratic problem in $v$).
+ambrosio1992approximation은 $\epsilon \to 0$일 때 (eq-fdr-mumford-shah)로의 $\Gamma$-수렴을 증명한다. 코드에서는 작은 $\epsilon$을 고정하고 두 볼록 하위 문제를 번갈아 푼다. 즉, $v$를 고정하고 $m$에 대해 푼 뒤(가중 릿지 회귀), $m$을 고정하고 $v$에 대해 푼다($v$에 대한 이차 문제).
 
-*Graph-cut discretization*. Discretize $\mathcal{X}$ on a regular grid of nodes connected by edges. Replace $\int \|\nabla m\|^2$ with $\sum_{(i,j) \in E} w_{ij} (m_i - m_j)^2$ and $\mathcal{H}^{d-1}(S)$ with the total weight of cut edges where $m$ jumps. The resulting problem is a graph-cut problem that admits convex relaxation and is solved with ADMM or alternating-direction proximal splitting. Computational cost scales as $O(n \cdot |\text{grid}| \cdot \text{iterations})$; in $d = 2$ on a $200 \times 200$ grid this is a matter of minutes.
+*그래프 컷 이산화*. $\mathcal{X}$를 간선으로 연결된 노드들의 정칙 격자 위에 이산화한다. $\int \|\nabla m\|^2$를 $\sum_{(i,j) \in E} w_{ij} (m_i - m_j)^2$로, $\mathcal{H}^{d-1}(S)$를 $m$이 점프하는 절단 간선의 총 가중치로 대체한다. 그 결과 문제는 볼록 완화를 허용하는 그래프 컷 문제가 되며 ADMM 또는 교대 방향 근접 분할법으로 푼다. 계산 비용은 $O(n \cdot |\text{grid}| \cdot \text{iterations})$로 스케일링되며, $d = 2$에서 $200 \times 200$ 격자의 경우 수 분 내에 끝난다.
 
-A 1D analog of the FDR objective is the *fused lasso* (also called 1D total-variation denoising), which replaces $\mathcal{H}^{d-1}(S)$ with the $\ell_1$ norm of consecutive differences. The fused lasso is fully convex, has well-developed solvers in the `genlasso` package, and produces the same qualitative output that FDR produces in higher dimensions: a piecewise-constant fit whose jump locations are recovered from the data. The following demonstration uses the 1D problem to make the FDR pipeline concrete.
+FDR 목적함수의 1차원 유사체는 *fused lasso*(1차원 총변동 노이즈 제거라고도 함)로, $\mathcal{H}^{d-1}(S)$를 연속 차분의 $\ell_1$ 노름으로 대체한다. fused lasso는 완전히 볼록하고 `genlasso` 패키지에 잘 개발된 해법기가 있으며, 고차원에서 FDR이 산출하는 것과 동일한 정성적 결과(데이터에서 점프 위치가 복원되는 구간별 상수 적합)를 제공한다. 다음 시연은 FDR 파이프라인을 구체화하기 위해 1차원 문제를 사용한다.
 
 ```r
 suppressPackageStartupMessages({
@@ -35554,7 +35552,7 @@ data.frame(jump_location = round(jump_locs, 3),
            jump_size     = round(jump_sizes, 2))
 ```
 
-The recovered jump locations cluster near the three true locations ($-1., 0., 1.4$), and the recovered jump sizes approximate the true sizes ($+2, -3, +1.5$). A graphical check confirms the segmentation:
+복원된 점프 위치는 세 개의 참 위치($-1., 0., 1.4$) 근처에 모이고, 복원된 점프 크기는 참 크기($+2, -3, +1.5$)에 근사한다. 그래프 점검을 통해 분할 결과를 확인할 수 있다.
 
 ```r
 plot_df <- data.frame(x = x, y = y, m_true = m_x, m_hat = m_hat)
@@ -35570,304 +35568,304 @@ ggplot(plot_df, aes(x = x)) +
   theme_minimal()
 ```
 
-In two dimensions the same pipeline applies with a 2D grid and a graph-cut solver. The estimated jump set $\hat S$ is then a curve (in $d=2$) or a surface (in $d=3$) rather than a finite list of points. The 2D pipeline is the one used by gunsilius2023free to recover the geographic boundary of internet shutdowns in Africa from nighttime-light data, where the running covariates are latitude and longitude, the outcome is light intensity, and the estimated boundary $\hat S$ traces the spatial extent of the shutdown without being given as an input.
+2차원에서도 동일한 파이프라인을 2차원 격자와 그래프 컷 해법기에 적용한다. 추정된 점프 집합 $\hat S$는 유한한 점 목록이 아니라 곡선($d=2$) 또는 곡면($d=3$)이 된다. 2차원 파이프라인은 gunsilius2023free가 야간 조명 데이터에서 아프리카 인터넷 차단 지역의 지리적 경계를 복원할 때 사용한 방법이다. 여기서 실행 공변량은 위도와 경도, 결과는 빛의 세기이며, 추정된 경계 $\hat S$는 입력으로 주어지지 않아도 차단 범위의 공간을 추적한다.
 
-#### Inference
+#### 추론
 
-Two inferential objects are typically reported. The first is a confidence set for the jump set $\hat S$, expressed as a tube of radius $r$ in the Hausdorff distance such that $\mathbb{P}(d_H(\hat S, S) \le r) \ge 1 - \alpha_\text{level}$. The second is a confidence interval for the jump size $\jmath(x_0)$ at a fixed point $x_0$ on the recovered boundary.
+일반적으로 두 가지 추론 대상이 보고된다. 첫째는 점프 집합 $\hat S$에 대한 신뢰집합으로, $\mathbb{P}(d_H(\hat S, S) \le r) \ge 1 - \alpha_\text{level}$을 만족하는 하우스도르프 거리의 반경 $r$인 튜브로 표현된다. 둘째는 복원된 경계의 고정점 $x_0$에서의 점프 크기 $\jmath(x_0)$에 대한 신뢰구간이다.
 
-gunsilius2023free develop randomization-based inference for both. The procedure resamples residuals around the recovered surface, refits FDR on each resample to obtain $\hat S^{(b)}, \hat m^{(b)}$, and constructs percentile-type intervals from the bootstrap distribution of $\hat\jmath^{(b)}(x_0)$. The randomization step accounts for the data-driven choice of $S$, so the intervals are valid after selection. A practical caution: the randomization-based CIs are computationally expensive (each bootstrap replicate requires a full FDR refit) and conservative when the jump-separation condition is close to binding.
+gunsilius2023free는 두 대상 모두에 대해 무작위화 기반 추론을 개발한다. 이 절차는 복원된 곡면 주변의 잔차를 재표본화하고, 각 재표본에서 FDR을 다시 적합하여 $\hat S^{(b)}, \hat m^{(b)}$를 구한 뒤, $\hat\jmath^{(b)}(x_0)$의 부트스트랩 분포로부터 백분위수 유형의 구간을 구성한다. 무작위화 단계는 데이터 기반의 $S$ 선택을 반영하므로 선택 이후에도 구간이 타당하다. 실무적 주의점으로, 무작위화 기반 신뢰구간은 계산 비용이 높고(각 부트스트랩 반복마다 전체 FDR 재적합이 필요함) 점프 분리 조건이 경계에 가까울 때 보수적이다.
 
-For the 1D fused-lasso analog used above, post-selection inference can be done with the methods in tibshirani2016exact (R: `selectiveInference`), which give exact conditional CIs for the jump sizes after the lasso path selects the breakpoints.
+위에서 사용한 1차원 fused-lasso 유사체의 경우, 선택 이후 추론은 tibshirani2016exact(R: `selectiveInference`)의 방법으로 수행할 수 있으며, 이는 lasso 경로가 중단점을 선택한 뒤 점프 크기에 대한 정확한 조건부 신뢰구간을 제공한다.
 
-#### Robustness Checks 
+#### 강건성 검토 
 
-A credible FDR analysis reports four diagnostics.
+신뢰할 수 있는 FDR 분석은 네 가지 진단을 보고한다.
 
-1. *Sensitivity to $\alpha$ and $\beta$*. Refit on a grid of penalties and tabulate $\hat S$, the number of recovered regions, and the jump sizes at a few salient locations. Stable conclusions across a one-decade window in each penalty indicate that the segmentation is data-driven rather than penalty-driven.
-2. *Subsample stability*. Refit on bootstrap subsamples of size $0.8n$ and overlay the recovered jump sets. Boundary segments that appear in most subsamples are reliable; segments that appear in only a few are spurious low-amplitude features.
-3. *Comparison with known boundaries*. If institutional knowledge suggests candidate boundaries (administrative borders, eligibility thresholds, policy regions), overlay $\hat S$ on those. Partial alignment is a credibility marker; complete misalignment is a warning that FDR is fitting noise.
-4. *Classical RD where applicable*. On any boundary segment that aligns with a known cutoff, also run a [sharp](#sec-sharp-regression-discontinuity-design) or [fuzzy RD](#sec-fuzzy-regression-discontinuity-design) and compare the local jump estimate. Order-of-magnitude agreement supports both analyses; large divergence flags that the FDR surface is over- or under-smoothed locally.
+1. *$\alpha$와 $\beta$에 대한 민감도*. 벌칙 격자에서 재적합하여 $\hat S$, 복원된 영역 수, 몇몇 두드러진 위치에서의 점프 크기를 표로 정리한다. 각 벌칙의 10배 구간에서 결론이 안정적이면 분할이 벌칙이 아니라 데이터에 의해 주도됨을 나타낸다.
+2. *부분표본 안정성*. 크기 $0.8n$의 부트스트랩 부분표본에서 재적합하고 복원된 점프 집합을 겹쳐 그린다. 대부분의 부분표본에 나타나는 경계 구간은 신뢰할 수 있고, 소수에만 나타나는 구간은 가짜 저진폭 특징이다.
+3. *알려진 경계와의 비교*. 제도적 지식이 후보 경계(행정 경계, 자격 임계값, 정책 영역)를 시사한다면 그 위에 $\hat S$를 겹쳐 그린다. 부분적 일치는 신뢰성의 지표이며, 완전한 불일치는 FDR이 잡음에 적합되고 있다는 경고다.
+4. *적용 가능한 곳에서의 고전적 RD*. 알려진 임계값과 일치하는 모든 경계 구간에서 [Sharp](#sec-sharp-regression-discontinuity-design) 또는 [Fuzzy RD](#sec-fuzzy-regression-discontinuity-design)도 함께 실행하고 국소 점프 추정치를 비교한다. 자릿수 수준의 일치는 두 분석 모두를 뒷받침하며, 큰 괴리는 FDR 곡면이 국소적으로 과도하게 또는 부족하게 평활화되었음을 알린다.
 
-#### When FDR Is the Right Tool
+#### FDR이 적합한 도구인 경우
 
-FDR is most useful when the location of the discontinuity is itself the object of interest, or when the assignment mechanism is opaque enough that no specific cutoff can be defended a priori. Typical applications include:
+FDR은 불연속성의 위치 자체가 관심 대상이거나, 배정 메커니즘이 불투명해 특정 임계값을 사전에 정당화할 수 없을 때 가장 유용하다. 대표적인 응용 분야는 다음과 같다.
 
-- Spatial regression where abrupt changes in an outcome (nighttime light, prices, internet penetration) trace the boundary of an administrative region, policy zone, or shock that the analyst cannot fully observe.
-- Multidimensional eligibility rules where the analyst sees the running covariates but not the underlying rule.
-- Image-segmentation-style problems applied to economic data, including remote-sensing outcomes and digital trace data.
+- 결과(야간 조명, 가격, 인터넷 보급률)의 급격한 변화가 분석가가 완전히 관찰할 수 없는 행정 구역, 정책 구역 또는 충격의 경계를 추적하는 공간 회귀.
+- 분석가가 실행 공변량은 보지만 기저 규칙은 보지 못하는 다차원 자격 규칙.
+- 원격 탐사 결과 및 디지털 흔적 데이터를 포함한 경제 데이터에 적용되는 이미지 분할 유형의 문제.
 
-When a credible cutoff is known, classical [Sharp](#sec-sharp-regression-discontinuity-design) or [Fuzzy RD](#sec-fuzzy-regression-discontinuity-design) is preferred: it imposes fewer assumptions on the global shape of $m$ and yields sharper inference at the known boundary. When the cutoff is ambiguous or has to be discovered, FDR offers a principled alternative that respects the discontinuity structure while letting the data locate it. In practice the two are complements: the recovered $\hat S$ from FDR can suggest candidate boundaries that are then re-examined with classical RD on the appropriate subsample.
+신뢰할 수 있는 임계값이 알려져 있을 때는 고전적 [Sharp](#sec-sharp-regression-discontinuity-design) 또는 [Fuzzy RD](#sec-fuzzy-regression-discontinuity-design)가 선호된다. 이는 $m$의 전역 형태에 더 적은 가정을 부과하고 알려진 경계에서 더 날카로운 추론을 제공하기 때문이다. 임계값이 모호하거나 발견해야 할 때는 FDR이 데이터로 위치를 찾으면서 불연속 구조를 존중하는 원칙적인 대안을 제공한다. 실무에서 둘은 상호보완적이다. FDR에서 복원된 $\hat S$는 후보 경계를 제시하고, 이를 적절한 부분표본에서 고전적 RD로 재검토할 수 있다.
 
-#### Implementation Notes
+#### 구현 참고사항
 
-A reference implementation of FDR accompanies gunsilius2023free as a research codebase rather than a CRAN or PyPI package. For routine 1D work, the fused-lasso analog via `genlasso` is fully convex, fast, and well-supported. For 2D applications, the image-processing literature provides Mumford-Shah solvers (e.g. the Chambolle-Pock primal-dual algorithm) that translate directly to FDR with minor modifications.
+FDR의 참조 구현은 CRAN이나 PyPI 패키지가 아니라 gunsilius2023free의 연구 코드베이스로 제공된다. 일상적인 1차원 작업의 경우 `genlasso`를 통한 fused-lasso 유사체가 완전히 볼록하고 빠르며 잘 지원된다. 2차원 응용의 경우 이미지 처리 문헌이 약간의 수정만으로 FDR에 직접 변환되는 Mumford-Shah 해법기(예: Chambolle-Pock 원초-쌍대 알고리즘)를 제공한다.
 
-Practical pointers for a credible FDR analysis:
+신뢰할 수 있는 FDR 분석을 위한 실무 팁은 다음과 같다.
 
-1. Center and scale all coordinates of $X$ before fitting. The penalty $\beta \mathcal{H}^{d-1}(S)$ is scale-dependent and unscaled coordinates produce unstable boundaries.
-2. Choose $\alpha$ and $\beta$ by cross-validation. Use separate folds within each recovered region rather than uniform-random folds, which mix regions and degrade the smoothness penalty.
-3. Report both the segmentation and the jump-size estimates. The segmentation alone is descriptive; the jump-size estimates with valid confidence intervals are the inferentially interpretable output.
-4. Visualize $\hat S$ alongside institutional knowledge. A credible FDR analysis usually shows partial alignment with known boundaries plus additional features that the data identify but the analyst did not pre-specify.
-5. Pair FDR with [Robustness Checks](#sec-fdr-robustness-checks) above before any substantive claim about jump locations.
+1. 적합 전에 $X$의 모든 좌표를 중심화하고 스케일링한다. 벌칙 $\beta \mathcal{H}^{d-1}(S)$는 스케일에 의존하므로 스케일링되지 않은 좌표는 불안정한 경계를 만든다.
+2. $\alpha$와 $\beta$는 교차검증으로 선택한다. 영역을 섞어 매끄러움 벌칙을 저하시키는 균등 무작위 폴드 대신, 각 복원된 영역 내에서 별도의 폴드를 사용한다.
+3. 분할 결과와 점프 크기 추정치를 모두 보고한다. 분할만으로는 기술적이며, 타당한 신뢰구간이 있는 점프 크기 추정치가 추론적으로 해석 가능한 출력이다.
+4. $\hat S$를 제도적 지식과 함께 시각화한다. 신뢰할 수 있는 FDR 분석은 대개 알려진 경계와의 부분적 일치와 더불어 분석가가 사전 지정하지 않았지만 데이터가 식별한 추가 특징을 보여준다.
+5. 점프 위치에 대한 실질적인 주장을 하기 전에 위의 [강건성 검토](#sec-fdr-robustness-checks)와 FDR을 함께 수행한다.
 
-### Evaluation of a Regression Discontinuity Design
+### 회귀 불연속 설계의 평가
 
-After estimating an RD model, it is crucial to evaluate whether the assumptions hold and whether the results are robust to different specifications. The key aspects of RD evaluation include:
+RD 모형을 추정한 후에는 가정이 성립하는지, 그리고 결과가 서로 다른 명세에 대해 강건한지 평가하는 것이 중요하다. RD 평가의 핵심 측면은 다음과 같다.
 
-1. Graphical and formal evidence for a discontinuity in treatment and outcome variables.
-2. Validation of RD assumptions, including:
- - The absence of discontinuities in pre-treatment covariates.
- - No manipulation of the assignment variable.
-3. Robustness checks for functional form and bandwidth choice.
-4. External validity: assessing whether results generalize beyond the cutoff.
+1. 처치 변수와 결과 변수의 불연속성에 대한 그래프적 및 공식적 증거.
+2. 다음을 포함한 RD 가정의 타당성 검증:
+   - 사전 처치 공변량에서 불연속성이 없는지.
+   - 배정 변수의 조작이 없는지.
+3. 함수 형태와 대역폭 선택에 대한 강건성 검토.
+4. 외적 타당성: 결과가 임계값 너머로 일반화되는지 평가.
 
-A well-implemented RD should demonstrate a clear treatment effect at the cutoff while ensuring that no other discontinuous changes confound the effect.
+잘 구현된 RD는 다른 불연속적 변화가 효과를 교란하지 않음을 보장하면서 임계값에서 명확한 처치효과를 보여야 한다.
 
-#### Graphical and Formal Evidence
+#### 그래프적 및 공식적 증거
 
-##### Visual Inspection of the RD Effect
+##### RD 효과의 시각적 점검
 
-A fundamental step in RD analysis is to plot the outcome variable against the running variable:
+RD 분석의 기본 단계는 실행 변수에 대한 결과 변수를 그리는 것이다.
 
-- Compute binned averages of $Y_i$ for small intervals of $X_i$.
-- Overlay a smoothed polynomial regression separately for $X < c$ and $X \geq c$.
-- A visible jump at $X = c$ provides initial evidence of a treatment effect.
+- $X_i$의 작은 구간에 대해 $Y_i$의 구간별 평균을 계산한다.
+- $X < c$와 $X \geq c$에 대해 개별적으로 평활화된 다항식 회귀를 겹쳐 그린다.
+- $X = c$에서 눈에 띄는 점프가 나타나면 처치효과에 대한 초기 증거가 된다.
 
-Additionally, plotting treatment probability $P(D = 1 | X)$ ensures that assignment follows the expected RD rule.
+추가적으로 처치 확률 $P(D = 1 | X)$를 그리면 배정이 예상된 RD 규칙을 따르는지 확인할 수 있다.
 
-##### No Discontinuity in Pre-Treatment Covariates
+##### 사전 처치 공변량의 불연속성 부재
 
-To rule out omitted variable bias, we check whether other covariates (age, education, prior test scores, etc.) exhibit jumps at the cutoff.
+누락 변수 편향을 배제하기 위해 다른 공변량(나이, 교육, 이전 시험 점수 등)이 임계값에서 점프를 보이는지 확인한다.
 
-For each covariate $W_i$, estimate:
+각 공변량 $W_i$에 대해 다음을 추정한다.
 
 $$
 W_i = \alpha + f(X_i) \beta + \tau D_i + \epsilon_i.
 $$
 
-- If $\tau$ is statistically significant, it suggests a violation of RD assumptions.
-- Covariate jumps imply that factors other than treatment may be driving the observed outcome change.
+- $\tau$가 통계적으로 유의하다면 RD 가정 위반을 시사한다.
+- 공변량 점프는 처치 이외의 요인이 관찰된 결과 변화를 이끌고 있을 수 있음을 의미한다.
 
-##### Manipulation Test
+##### 조작 검정
 
-A critical assumption in RD is that units cannot precisely manipulate their values of $X_i$. If individuals can selectively sort around $c$ (e.g., students altering test scores to qualify for a scholarship), RD estimates become invalid.
+RD에서 중요한 가정은 개체가 $X_i$ 값을 정밀하게 조작할 수 없다는 것이다. 개인이 $c$ 주변에서 선택적으로 정렬할 수 있다면(예: 학생이 장학금을 받기 위해 시험 점수를 조작) RD 추정치는 무효가 된다.
 
-To test for manipulation, we estimate the density function of $X$ and test for a discontinuity at $c$:
+조작 여부를 검정하기 위해 $X$의 밀도 함수를 추정하고 $c$에서의 불연속성을 검정한다.
 
 $$
 \hat{f}(X) = \lim_{x \uparrow c} f(X) - \lim_{x \downarrow c} f(X).
 $$
 
-A significant difference suggests sorting behavior, which violates RD assumptions.
+유의한 차이는 정렬 행동을 시사하며, 이는 RD 가정을 위반한다.
 
-#### Functional Form of the Running Variable
+#### 실행 변수의 함수 형태
 
-##### General RD Model
+##### 일반 RD 모형
 
-The most flexible RD specification includes:
+가장 유연한 RD 명세는 다음을 포함한다.
 
-- A functional form $f(X_i)$ to account for trends.
+- 추세를 설명하기 위한 함수 형태 $f(X_i)$.
 
-- An indicator for treatment $D_i$. - An interaction term $D_i f(X_i)$ allowing for different slopes on each side.
+- 처치 지시변수 $D_i$. - 양쪽에서 서로 다른 기울기를 허용하는 상호작용항 $D_i f(X_i)$.
 
 $$
 Y_i = \alpha_0 + f(X_i) \alpha_1 + I(X_i \geq c) \alpha_2 + f(X_i) I(X_i \geq c) \alpha_3 + u_i.
 $$
 
-where:
+여기서:
 
-- $\alpha_2$ captures the treatment effect at $X = c$.
+- $\alpha_2$는 $X = c$에서의 처치효과를 포착한다.
 
-- $\alpha_3$ tests for differences in slopes across the threshold.
+- $\alpha_3$는 임계값 양쪽의 기울기 차이를 검정한다.
 
-##### Simple Case: Linear RD
+##### 단순 사례: 선형 RD
 
-If $f(X_i)$ is a linear function, we estimate:
+$f(X_i)$가 선형 함수라면 다음을 추정한다.
 
 $$
 Y_i = \beta_0 + \beta_1 X_i + I(X_i \geq c) \beta_2 + \epsilon_i.
 $$
 
-The figure below shows how to visualize the coefficients.
+아래 그림은 계수를 시각화하는 방법을 보여준다.
 
 **[참고] 그림을 불러올 수 없습니다: rd1**
 
-RD gives you $\beta_2$ (causal effect) of $X$ on $Y$ at the cutoff point
+RD는 임계점에서 $X$가 $Y$에 미치는 $\beta_2$(인과효과)를 제공한다.
 
-In practice, everyone does
+실무에서는 보통 다음 모형을 사용한다.
 
 $$ Y_i = \alpha_0 + f(x) \alpha _1 + [I(x_i \ge c)]\alpha_2 + [f(x_i)\times [I(x_i \ge c)]\alpha_3 + u_i $$
 
-The figure below shows how to visualize the coefficients when one uses dynamic slope.
+아래 그림은 동적 기울기를 사용할 때 계수를 시각화하는 방법을 보여준다.
 
 **[참고] 그림을 불러올 수 없습니다: rd2**
 
-where we estimate different slope on different sides of the line. And if you estimate $\alpha_3$ to be no different from 0 then we return to the simple case.
+여기서는 선의 양쪽에서 서로 다른 기울기를 추정한다. 그리고 $\alpha_3$가 0과 다르지 않다고 추정되면 단순 사례로 돌아간다.
 
-##### Higher-Order Polynomials
+##### 고차 다항식
 
-A more flexible specification allows for nonlinear relationships:
+더 유연한 명세는 비선형 관계를 허용한다.
 
 $$
 Y_i = \beta_0 + \beta_1 X_i + \beta_2 X_i^2 + \beta_3 X_i^3 + \tau D_i + \epsilon_i.
 $$
 
-- Higher-order polynomials reduce bias but increase variance.
-- Overfitting is a risk, especially with limited data near $c$.
+- 고차 다항식은 편향을 줄이지만 분산을 증가시킨다.
+- 특히 $c$ 근처의 데이터가 제한적일 때 과적합 위험이 있다.
 
-##### Nonparametric Estimation
+##### 비모수 추정
 
-When polynomial models are too restrictive, we use nonparametric local linear regression:
+다항식 모형이 너무 제한적일 때는 비모수 국소 선형 회귀를 사용한다.
 
 $$
 \hat{E}[Y | X] = \sum_{i=1}^{n} K_h(X_i - c) Y_i.
 $$
 
-where:
+여기서:
 
-- $K_h(X)$ is a kernel function (e.g., Epanechnikov).
+- $K_h(X)$는 커널 함수(예: Epanechnikov)다.
 
-- $h$ is the bandwidth, chosen to optimize bias-variance tradeoff.
+- $h$는 편향-분산 트레이드오프를 최적화하도록 선택된 대역폭이다.
 
-#### Bandwidth Selection
+#### 대역폭 선택
 
-##### Tradeoff Between Bias and Efficiency
+##### 편향과 효율성 간의 트레이드오프
 
-Choosing an appropriate bandwidth $h$ is crucial:
+적절한 대역폭 $h$를 선택하는 것은 매우 중요하다.
 
-- Narrow $h$ (close to $c$): Lower bias, but high variance.
+- 좁은 $h$($c$에 가까움): 편향은 낮지만 분산이 높다.
 
-- Wider $h$: More efficient estimates but potential bias.
+- 넓은 $h$: 더 효율적인 추정치를 제공하지만 편향 가능성이 있다.
 
-##### Optimal Bandwidth Selection
+##### 최적 대역폭 선택
 
-Several methods exist for selecting $h$:
+$h$를 선택하는 방법에는 여러 가지가 있다.
 
-1. Cross-validation: Minimizing mean squared error (MSE).
-2. imbens2012optimal bandwidth selection:
- - Balances bias-variance tradeoff.
- - Often reported in RD studies.
-3. cattaneo2019practical robust bandwidth selection:
- - Focuses on valid inference, not just point estimation.
+1. 교차검증: 평균제곱오차(MSE)를 최소화.
+2. imbens2012optimal 대역폭 선택:
+   - 편향-분산 트레이드오프의 균형을 맞춘다.
+   - RD 연구에서 자주 보고된다.
+3. cattaneo2019practical 강건 대역폭 선택:
+   - 점추정뿐만 아니라 타당한 추론에 초점을 맞춘다.
 
-##### Bandwidth Sensitivity Analysis
+##### 대역폭 민감도 분석
 
-A standard robustness check is estimating $\tau$ for different $h$ values:
+표준적인 강건성 검토는 서로 다른 $h$ 값에 대해 $\tau$를 추정하는 것이다.
 
-- If results change drastically, estimates may be sensitive to bandwidth choice.
-- If estimates remain stable, findings are more credible.
+- 결과가 급격하게 변한다면 추정치가 대역폭 선택에 민감할 수 있다.
+- 추정치가 안정적으로 유지된다면 연구 결과의 신뢰도가 높다.
 
-#### Addressing Potential Confounders
+#### 잠재적 교란 요인 해결
 
-##### Multiple Running Variables
+##### 다중 실행 변수
 
-If multiple forcing variables influence treatment (e.g., both math and English scores for honors eligibility), failing to account for them may introduce confounding.
+여러 강제 변수가 처치에 영향을 미친다면(예: 우등 자격에 수학과 영어 점수 모두 반영), 이를 고려하지 않을 경우 교란이 발생할 수 있다.
 
-A solution is to extend RD to a [multi-score framework](#sec-multi-score-regression-discontinuity-design):
+해결책은 RD를 [다중 점수 프레임워크](#sec-multi-score-regression-discontinuity-design)로 확장하는 것이다.
 
 $$
 Y_i = \alpha_0 + f(X_{1i}, X_{2i}) \alpha_1 + I(X_{1i} \geq c_1, X_{2i} \geq c_2) \alpha_2 + \epsilon_i.
 $$
 
-- Controls for both scores simultaneously.
-- Allows for interactions between assignment variables.
+- 두 점수를 동시에 통제한다.
+- 배정 변수 간의 상호작용을 허용한다.
 
-##### Bundling of Institutions
+##### 제도의 묶임 현상
 
-In cases where policies change at institutional levels (e.g., different states implementing varying minimum wages), treatment effects may reflect institutional bundling rather than individual cutoff effects.
+제도적 수준에서 정책이 변하는 경우(예: 주마다 서로 다른 최저임금을 시행하는 경우), 처치효과는 개별 임계값 효과가 아니라 제도의 묶임 현상을 반영할 수 있다.
 
-One solution is to include institution fixed effects:
+한 가지 해결책은 제도 고정효과를 포함하는 것이다.
 
 $$
 Y_i = \alpha + f(X_i) \beta + \tau D_i + \gamma C_j + \epsilon_i.
 $$
 
-where $C_j$ is a categorical variable for institution $j$.
+여기서 $C_j$는 제도 $j$에 대한 범주형 변수다.
 
-#### External Validity in RD
+#### RD의 외적 타당성
 
-While RD provides strong internal validity, its generalizability is often limited:
+RD는 강한 내적 타당성을 제공하지만, 일반화 가능성은 종종 제한적이다.
 
-1. Local Nature of RD Estimates
- - RD estimates apply only at the cutoff.
- - Effects may not extrapolate to other values of $X$.
-2. Heterogeneous Treatment Effects
- - If $\tau$ varies across subgroups, RD estimates may not generalize.
-3. Spillover Effects
- - If treatment effects extend beyond the threshold (e.g., peer effects), RD assumptions may be violated.
+1. RD 추정치의 국소적 성격
+   - RD 추정치는 임계값에서만 적용된다.
+   - 효과는 $X$의 다른 값으로 외삽되지 않을 수 있다.
+2. 이질적 처치효과
+   - $\tau$가 하위 집단에 따라 달라진다면 RD 추정치는 일반화되지 않을 수 있다.
+3. 파급 효과
+   - 처치효과가 임계값 너머로 확장된다면(예: 또래 효과), RD 가정이 위반될 수 있다.
 
 
-### Applications of RD Designs
+### RD 설계의 응용
 
-Regression Discontinuity (RD) designs have widespread applications in empirical research across economics, political science, marketing, and public policy. These applications leverage threshold-based decision rules to identify causal effects in real-world settings where randomized experiments are infeasible.
+회귀 불연속(RD) 설계는 경제학, 정치학, 마케팅, 공공정책 전반의 실증 연구에서 널리 응용된다. 이러한 응용은 무작위 실험이 불가능한 실제 환경에서 인과효과를 식별하기 위해 임계값 기반 의사결정 규칙을 활용한다.
 
-Key applications include:
+주요 응용 분야는 다음과 같다.
 
-- Marketing: Estimating the causal effects of promotions and advertising intensity.
+- 마케팅: 프로모션 및 광고 강도의 인과효과 추정.
 
-- Education: Evaluating the impact of financial aid or merit scholarships.
+- 교육: 재정 지원 또는 성적 우수 장학금의 영향 평가.
 
-- Healthcare: Assessing the effect of medical interventions assigned based on eligibility thresholds.
+- 의료: 자격 임계값에 따라 배정되는 의료 개입의 효과 평가.
 
-- Labor Economics: Studying unemployment benefits and wage policies.
+- 노동경제학: 실업급여 및 임금 정책 연구.
 
-#### Applications in Marketing
+#### 마케팅 분야 응용
 
-RD has been widely applied in marketing research to estimate causal effects of pricing, advertising, and product positioning.
+RD는 가격 책정, 광고, 제품 포지셔닝의 인과효과를 추정하기 위해 마케팅 연구에서 널리 적용되었다.
 
-1. Position Effects in Advertising
+1. 광고의 위치 효과
 
-(narayanan2015position) uses an RD approach to estimate the causal impact of advertisement placement in search engines. Since ad placement follows an auction-based system, a discontinuity occurs where the top-ranked ad receives disproportionately more clicks than lower-ranked ads.
+(narayanan2015position)은 검색 엔진 광고 배치의 인과적 영향을 추정하기 위해 RD 접근법을 사용한다. 광고 배치는 경매 기반 시스템을 따르므로, 최상위 광고가 하위 광고보다 불균형적으로 더 많은 클릭을 받는 불연속성이 발생한다.
 
-Key insights:
+주요 통찰:
 
-- Higher-ranked ads generate more click-throughs, but this does not always translate into higher conversion rates.
+- 상위 광고는 더 많은 클릭률을 생성하지만, 이것이 항상 더 높은 전환율로 이어지지는 않는다.
 
-- The RD framework helps distinguish correlation from causation by leveraging the rank cutoff.
+- RD 프레임워크는 순위 임계값을 활용하여 상관관계와 인과관계를 구분하는 데 도움을 준다.
 
-2. Identifying Causal Marketing Mix Effects
+2. 인과적 마케팅 믹스 효과 식별
 
-(hartmann2011identifying) presents a nonparametric RD estimation approach to identify causal effects of marketing mix variables, such as:
+(hartmann2011identifying)은 다음과 같은 마케팅 믹스 변수의 인과효과를 식별하기 위한 비모수 RD 추정 접근법을 제시한다.
 
-- Advertising budgets
+- 광고 예산
 
-- Price changes
+- 가격 변화
 
-- Promotional campaigns
+- 판촉 캠페인
 
-By comparing firms just above and below an expenditure threshold, the RD framework isolates the true causal impact of marketing spending on consumer behavior.
+지출 임계값 바로 위와 아래의 기업을 비교함으로써 RD 프레임워크는 마케팅 지출이 소비자 행동에 미치는 순수한 인과적 영향을 분리한다.
 
 <!--# Application in Finance: "Balancing External vs. Internal Validity: An Application of Causal Forest in Finance" -->
 
-#### R Packages for RD Estimation
+#### RD 추정을 위한 R 패키지
 
-Table표 18 shows key RD [Packages](https://rdpackages.github.io/) in R
+표 18은 R의 주요 RD [패키지](https://rdpackages.github.io/)를 보여준다.
 
-| Feature | rdd | rdrobust | rddtools |
+| 기능 | rdd | rdrobust | rddtools |
 |---------------|---------------|-------------------------|------------------|
-| Estimator | Local linear regression | Local polynomial regression | Local polynomial regression |
-| Bandwidth Selection | (imbens2012optimal) | (calonico2014robust; imbens2012optimal; calonico2020optimal) | (imbens2012optimal) |
-| Kernel Functions | Epanechnikov, Gaussian | Epanechnikov | Gaussian |
-| Bias Correction | No | Yes | No |
-| Covariate Inclusion | Yes | Yes | Yes |
-| Assumption Testing | McCrary Sorting Test | No | McCrary Sorting, Covariate Distribution Tests |
-: Packages in R for RD estimation. 
+| 추정량 | 국소 선형 회귀 | 국소 다항식 회귀 | 국소 다항식 회귀 |
+| 대역폭 선택 | (imbens2012optimal) | (calonico2014robust; imbens2012optimal; calonico2020optimal) | (imbens2012optimal) |
+| 커널 함수 | Epanechnikov, Gaussian | Epanechnikov | Gaussian |
+| 편향 보정 | 아니오 | 예 | 아니오 |
+| 공변량 포함 | 예 | 예 | 예 |
+| 가정 검정 | McCrary 정렬 검정 | 아니오 | McCrary 정렬, 공변량 분포 검정 |
+: RD 추정을 위한 R 패키지.
 
-For a detailed comparison, see thoemmes2017analysis (Table 1, p. 347).
+자세한 비교는 thoemmes2017analysis(표 1, p. 347)를 참조하라.
 
-##### Specialized RD Packages
+##### 특화된 RD 패키지
 
-- `rddensity`: Tests for discontinuities in the density of the running variable (useful for manipulation/bunching detection).
-- `rdlocrand`: Implements randomization-based inference for RD.
-- `rdmulti`: Extends RD to multiple cutoffs and multiple scores.
-- `rdpower`: Conducts power calculations and sample selection for RD designs.
+- `rddensity`: 실행 변수 밀도의 불연속성을 검정한다(조작/뭉침 탐지에 유용).
+- `rdlocrand`: RD에 대한 무작위화 기반 추론을 구현한다.
+- `rdmulti`: RD를 다중 임계값 및 다중 점수로 확장한다.
+- `rdpower`: RD 설계를 위한 검정력 계산 및 표본 선택을 수행한다.
 
-##### Strengths of `rdrobust`
+##### `rdrobust`의 강점
 
-- Implements local polynomial regression, providing bias correction and robust standard errors.
-- Uses state-of-the-art bandwidth selection methods.
-- Produces automatic RD plots for visualization.
+- 국소 다항식 회귀를 구현하며 편향 보정과 강건 표준오차를 제공한다.
+- 최신 대역폭 선택 방법을 사용한다.
+- 시각화를 위한 자동 RD 플롯을 생성한다.
 
 #### Example of Regression Discontinuity in Education
 
@@ -36127,43 +36125,43 @@ where:
 <!-- - Robustness checks are performed across bandwidth selection and polynomial orders. -->
 
 
-### Dose-Response and Multivalued-Treatment RD 
+### 용량-반응 및 다중값 처치 RD 
 
-The canonical [sharp RD design](#sec-sharp-regression-discontinuity-design) compares treated and untreated units at the cutoff. In many policy settings the cutoff does not switch treatment from off to on but rather changes the *intensity* of an ongoing treatment. A means-tested transfer whose amount scales with how far below the eligibility threshold a household lies, a graduated tax credit whose rate steps up at successive income brackets, a graduate-fellowship offer whose stipend depends on a continuous score above a qualifying mark: all are settings in which the substantive question is the shape of a dose-response, not the average effect of treated vs. untreated. This section develops the RD machinery for those settings.
+전형적인 [Sharp RD 설계](#sec-sharp-regression-discontinuity-design)는 임계값에서 처치군과 비처치군을 비교한다. 그러나 많은 정책 환경에서 임계값은 처치를 끄고 켜는 것이 아니라 진행 중인 처치의 *강도*를 변화시킨다. 가구가 자격 임계값보다 얼마나 아래에 있는지에 따라 금액이 달라지는 자산조사 이전지출, 연속적인 소득 구간마다 공제율이 단계적으로 올라가는 누진 세액공제, 자격 기준을 넘는 연속 점수에 따라 장학금이 달라지는 대학원 펠로우십 제안 등은 모두 실질적인 질문이 처치 대 비처치의 평균 효과가 아니라 용량-반응의 형태인 환경이다. 이 절에서는 이러한 환경에 적용되는 RD 방법론을 다룬다.
 
-The framework subsumes two related but distinct designs. In the dose-response RD, the treatment intensity $D$ is a deterministic continuous function of the running variable $X$ on one or both sides of the cutoff, and the estimand of interest is the marginal effect of intensity at the cutoff. In the multivalued-treatment RD, the running variable determines which of several discrete treatment levels a unit receives, and the estimand is the set of dose-specific level effects. Both are instances of the same broader idea: when the cutoff is not a binary switch, the RD estimand becomes a function rather than a scalar, and the analyst's job is to recover that function rather than collapse it.
+이 프레임워크는 서로 관련되지만 구별되는 두 설계를 포괄한다. 용량-반응 RD에서 처치 강도 $D$는 임계값의 한쪽 또는 양쪽에서 실행 변수 $X$의 결정적 연속 함수이며, 관심 추정 대상은 임계값에서의 강도의 한계 효과다. 다중값 처치 RD에서 실행 변수는 개체가 여러 이산 처치 수준 중 어느 수준을 받는지 결정하며, 추정 대상은 용량별 수준 효과 집합이다. 두 경우 모두 더 넓은 아이디어의 사례다. 즉, 임계값이 이진 스위치가 아닐 때 RD 추정 대상은 스칼라가 아닌 함수가 되며, 분석가의 임무는 이를 축약하는 것이 아니라 그 함수를 복원하는 것이다.
 
 #### 식별 전략
 
-The two leading identification frameworks in this space come from dong2015identifying and caetano2023regression, and they make different but complementary assumptions.
+이 영역의 두 가지 주요 식별 프레임워크는 dong2015identifying과 caetano2023regression에서 나오며, 서로 다르지만 상호보완적인 가정을 한다.
 
-dong2015identifying study the case in which the policy threshold itself changes (for instance, an eligibility cutoff moves from one income level to another) and the parameter of interest is the marginal effect of moving the threshold. The identifying argument is that, even though the new cutoff is not a discontinuity in any single dataset, the *change* in the cutoff acts like a continuous-treatment intervention whose effect can be recovered by comparing the level effects estimated at the old and new thresholds. The estimand is informative for policy questions in which the analyst wants to know "how much would the program effect change if we relaxed the eligibility rule," a counterfactual that the classical sharp-RD estimand cannot answer.
+dong2015identifying은 정책 임계값 자체가 변하는 경우(예: 자격 임계값이 한 소득 수준에서 다른 수준으로 이동)를 연구하며, 관심 모수는 임계값 이동의 한계 효과다. 식별 논리는 새로운 임계값이 단일 데이터셋에서는 불연속성이 아니더라도, 임계값의 *변화*가 이전 및 새 임계값에서 추정된 수준 효과를 비교하여 그 효과를 복원할 수 있는 연속 처치 개입처럼 작용한다는 것이다. 이 추정 대상은 분석가가 "자격 규칙을 완화하면 프로그램 효과가 얼마나 변하는가?"와 같이 고전적 Sharp RD 추정 대상이 답할 수 없는 반사실적 정책 질문에 유용한 정보를 제공한다.
 
-caetano2023regression develop a more general framework that handles multivalued treatments determined by the running variable, including the dose-response special case. The identifying assumption replaces continuity of the conditional expectation of the potential outcomes at the cutoff with continuity of an entire family of conditional expectations indexed by the treatment level. Under this assumption the estimand is a dose-specific local average treatment effect, and the estimator is a local-polynomial regression that interacts the running variable with the treatment level. The framework recovers the classical sharp-RD estimand as a special case (when the treatment is binary) and the fuzzy-RD estimand as another (when the treatment is binary and partially compliant), while also accommodating the multivalued case directly.
+caetano2023regression은 용량-반응 특수 사례를 포함하여 실행 변수에 의해 결정되는 다중값 처치를 처리하는 더 일반적인 프레임워크를 개발한다. 식별 가정은 임계값에서의 잠재적 결과 조건부 기댓값의 연속성을 처치 수준으로 색인된 조건부 기댓값 전체 가족의 연속성으로 대체한다. 이 가정 하에서 추정 대상은 용량별 국소 평균 처치효과이며, 추정량은 실행 변수와 처치 수준을 상호작용시키는 국소 다항식 회귀다. 이 프레임워크는 고전적 Sharp RD 추정 대상(처치가 이진인 경우)과 Fuzzy RD 추정 대상(처치가 이진이고 부분 순응인 경우)을 특수 사례로 복원하면서 다중값 사례도 직접 수용한다.
 
-The cattaneo2016interpreting and cattaneo2021extrapolating multi-cutoff machinery, developed in Section Multi-Cutoff Regression Discontinuity Design, is the third leg of the design space. When the dose is discrete and the policy rule is implemented through several cutoffs (one per dose level), the multi-cutoff estimator pools across cutoffs to recover the dose-response curve. The pooling assumption is non-trivial: it requires that the local treatment effect at each cutoff identifies the same underlying causal parameter, which fails if the marginal compliers at different cutoffs are systematically different units.
+다중 임계값 회귀 불연속 설계 절에서 개발한 cattaneo2016interpreting 및 cattaneo2021extrapolating의 다중 임계값 기법은 이 설계 공간의 세 번째 축이다. 용량이 이산적이고 정책 규칙이 여러 임계값(용량 수준당 하나)을 통해 시행될 때, 다중 임계값 추정량은 임계값들을 통합하여 용량-반응 곡선을 복원한다. 통합 가정은 가볍지 않다. 각 임계값의 국소 처치효과가 동일한 기저 인과 모수를 식별해야 하며, 서로 다른 임계값의 한계 순응자들이 체계적으로 다른 개체라면 이 가정은 실패한다.
 
 #### 추정 대상
 
-In the dose-response setting with continuous treatment intensity, the natural estimand is the marginal dose-response at the cutoff:
+연속 처치 강도를 갖는 용량-반응 환경에서 자연스러운 추정 대상은 임계값에서의 한계 용량-반응이다.
 
 $$
 \theta(c) = \lim_{x \downarrow c} \frac{\partial}{\partial d} \mathbb{E}[Y \mid X = x, D = d(x)],
 $$
 
-where $d(x)$ is the deterministic dose function of the running variable. The estimand captures how the average outcome would change if every unit at the cutoff received a marginally higher dose. The classical sharp-RD estimand is the special case where $d(x)$ jumps from zero to one at the cutoff.
+여기서 $d(x)$는 실행 변수의 결정적 용량 함수다. 이 추정 대상은 임계값의 모든 개체가 한계적으로 더 높은 용량을 받았을 때 평균 결과가 어떻게 변하는지 포착한다. 고전적 Sharp RD 추정 대상은 임계값에서 $d(x)$가 0에서 1로 점프하는 특수 사례다.
 
-In the multivalued-treatment setting, the natural estimand is the set of dose-specific level effects:
+다중값 처치 환경에서 자연스러운 추정 대상은 용량별 수준 효과 집합이다.
 
 $$
 \tau(d) = \mathbb{E}[Y(d) - Y(0) \mid X = c, D = d],
 $$
 
-evaluated for each dose level $d$ in the support of the treatment. Reported together, these form a dose-response curve analogous to the one delivered by the [continuous-treatment matching analysis](#sec-gps-continuous) or the [continuous-treatment DiD](#sec-continuous-did), with the substantive difference that the RD version conditions on the running variable being at the cutoff and therefore has a strictly local interpretation.
+이는 처치의 지지집합에 속하는 각 용량 수준 $d$에 대해 평가된다. 이를 함께 보고하면 [연속 처치 매칭 분석](#sec-gps-continuous)이나 [연속 처치 DiD](#sec-continuous-did)에서 제공하는 것과 유사한 용량-반응 곡선이 형성된다. 실질적인 차이는 RD 버전이 실행 변수가 임계값에 있다는 조건을 부여하므로 엄격하게 국소적 해석을 가진다는 점이다.
 
 #### 실무 추정
 
-We work through the estimation in two passes. The first pass implements the multi-cutoff dose-response by hand using only base R, so that the per-cutoff local-linear logic is visible. The second pass calls the published `rdmulti` and `rdrobust` packages on the same data.
+추정은 두 단계로 진행한다. 첫 번째 단계에서는 임계값별 국소 선형 논리를 명확히 볼 수 있도록 기본 R만 사용하여 다중 임계값 용량-반응을 직접 구현한다. 두 번째 단계에서는 동일한 데이터에 대해 공개된 `rdmulti` 및 `rdrobust` 패키지를 호출한다.
 
 ##### 실습: 용량별 국소 선형 회귀 불연속 구현
 
@@ -36217,9 +36215,9 @@ rd_table <- data.frame(
 rd_table
 ```
 
-The table reports the estimated jump at each cutoff. The jump at $X = 0$ identifies the marginal effect of moving from dose 0 to dose 1; the jump at $X = 10$ identifies the marginal effect of moving from dose 1 to dose 2. Comparing the `est` column to `true_jump` checks the estimator against the simulated truth; the recovered dose-response is concave (the marginal effect at the higher cutoff is smaller), which mirrors the diminishing-returns pattern built into the simulation.
+이 표는 각 임계값에서 추정된 점프를 보고한다. $X = 0$에서의 점프는 용량 0에서 용량 1로 이동하는 한계 효과를 식별하고, $X = 10$에서의 점프는 용량 1에서 용량 2로 이동하는 한계 효과를 식별한다. `est` 열을 `true_jump`와 비교하면 시뮬레이션된 참값에 대해 추정량을 검증할 수 있다. 복원된 용량-반응은 오목하며(더 높은 임계값에서의 한계 효과가 더 작음), 이는 시뮬레이션에 내장된 수확체감 패턴을 반영한다.
 
-The dose-specific level effects can be plotted directly:
+용량별 수준 효과는 직접 그래프로 그릴 수 있다.
 
 ```r
 ggplot(rd_table, aes(x = factor(cutoff), y = est)) +
@@ -36232,11 +36230,11 @@ ggplot(rd_table, aes(x = factor(cutoff), y = est)) +
   theme_minimal()
 ```
 
-The figure below shows two point estimates with their 95% confidence intervals. A reviewer reads off (a) whether each per-cutoff effect is statistically distinguishable from zero, (b) whether the dose-response is monotone, and (c) whether the spacing of the estimates is consistent with linearity (it is not, in this simulation, because the effects are concave). The same plot scaled up to many cutoffs is the discrete-dose analogue of the continuous-DiD dose-response figure in Section sec-continuous-did.
+아래 그림은 두 개의 점추정치와 95% 신뢰구간을 보여준다. 검토자는 (a) 각 임계값별 효과가 통계적으로 0과 구별되는지, (b) 용량-반응이 단조적인지, (c) 추정치 간격이 선형성과 일치하는지(이 시뮬레이션에서는 효과가 오목하므로 일치하지 않음)를 읽어낸다. 동일한 그래프를 여러 임계값으로 확장하면 `sec-continuous-did` 절의 연속 DiD 용량-반응 그림의 이산 용량 유사체가 된다.
 
-###### Production: `rdmulti` and `rdrobust`
+###### 실무 적용: `rdmulti` 및 `rdrobust`
 
-For production work the published `rdmulti` package by Cattaneo, Titiunik, and Vazquez-Bare implements both cutoff-specific and pooled estimators, with proper bias-corrected robust standard errors via the underlying `rdrobust` engine (calonico2014robust). The user passes the data, the running variable, the cutoffs, and the cutoff assignment, and the package handles bandwidth selection (using the cattaneo2016interpreting multi-cutoff conventions), kernel weighting, and inference.
+실무 작업을 위해 Cattaneo, Titiunik, Vazquez-Bare가 공개한 `rdmulti` 패키지는 기반 `rdrobust` 엔진(calonico2014robust)을 통해 적절한 편향 보정 강건 표준오차와 함께 임계값별 추정량과 통합 추정량을 모두 구현한다. 사용자가 데이터, 실행 변수, 임계값, 임계값 배정을 전달하면 패키지가 대역폭 선택(cattaneo2016interpreting 다중 임계값 관례 사용), 커널 가중치 부여, 추론을 처리한다.
 
 ```r
 ## install.packages(c("rdmulti", "rdrobust"))
@@ -36264,21 +36262,21 @@ res_pool <- rdms(
 summary(res_pool)
 ```
 
-The `summary(res_each)` output is a table with one row per cutoff, reporting the cutoff-specific RD coefficient, robust standard error, bias-corrected 95% confidence interval, and the optimal bandwidth chosen by the calonico2014robust MSE-minimizing rule. The right way to read it is the same as for the from-scratch table above: scan for cutoffs where the effect is statistically distinguishable from zero, look for the dose-response shape, and compare the bandwidth used at each cutoff (large differences in bandwidth signal that the running-variable density is uneven across the dose range).
+`summary(res_each)` 출력은 임계값당 한 행으로 구성된 표이며, 임계값별 RD 계수, 강건 표준오차, 편향 보정 95% 신뢰구간, calonico2014robust MSE 최소화 규칙으로 선택된 최적 대역폭을 보고한다. 이를 해석하는 올바른 방법은 위의 직접 구현 표와 동일하다. 효과가 통계적으로 0과 구별되는 임계값을 찾고, 용량-반응 형태를 살피며, 각 임계값에서 사용된 대역폭을 비교한다(대역폭의 큰 차이는 용량 범위 전반에서 실행 변수 밀도가 불균일함을 알린다).
 
-The `summary(res_pool)` output is a single pooled estimate that aggregates the cutoff-specific effects under a uniform-pooling assumption (each cutoff carries the same weight). The pooled object is the right summary when the analyst believes the per-cutoff local effects identify the same underlying parameter; the disaggregated `res_each` object is the right summary when they do not. The placebo diagnostic recommended by cattaneo2021extrapolating is to drop one cutoff at a time and re-pool: instability in the pooled estimate is evidence that the per-cutoff effects are heterogeneous and should be reported separately.
+`summary(res_pool)` 출력은 균등 통합 가정(각 임계값이 동일한 가중치를 가짐) 하에 임계값별 효과를 집계하는 단일 통합 추정치다. 분석가가 임계값별 국소 효과가 동일한 기저 모수를 식별한다고 믿을 때는 통합 객체가 올바른 요약이며, 그렇지 않을 때는 세분화된 `res_each` 객체가 올바른 요약이다. cattaneo2021extrapolating이 권장하는 위약 진단은 임계값을 하나씩 제외하고 다시 통합하는 것이다. 통합 추정치가 불안정하다면 임계값별 효과가 이질적이므로 개별적으로 보고해야 한다는 증거다.
 
-For the continuous-dose case in which the policy threshold itself shifts, the dong2015identifying estimator can be implemented directly by running two `rdrobust` estimations (one at the old cutoff, one at the new cutoff in a separate dataset or sub-period) and reporting their difference as the marginal-threshold effect.
+정책 임계값 자체가 이동하는 연속 용량 사례의 경우, dong2015identifying 추정량은 두 번의 `rdrobust` 추정(별도의 데이터셋 또는 하위 기간에서 이전 임계값과 새 임계값에 대해 각각 실행)을 수행하고 그 차이를 한계 임계값 효과로 보고함으로써 직접 구현할 수 있다.
 
-For the multivalued-treatment case under the caetano2023regression framework, no canonical CRAN package implements the estimator at the time of writing; the authors' replication code and supplementary materials provide reference implementations.
+caetano2023regression 프레임워크 하의 다중값 처치 사례의 경우, 작성 시점에 해당 추정량을 구현한 표준 CRAN 패키지는 없으며 저자의 복제 코드와 보충 자료가 참조 구현을 제공한다.
 
 진단
 
-The diagnostics from the [Assumptions for RD Validity](#sec-assumptions-for-rd-validity) section all carry over and gain an additional requirement: continuity must hold for the conditional expectation of the potential outcome at *each dose level*, not only on average across doses. The natural diagnostic is to plot the running variable against the outcome separately for each dose level and inspect the smoothness of each curve at the cutoff. A jump in one dose-specific curve but not in another is a red flag that the multivalued-treatment identifying assumption is being violated.
+[RD 타당성을 위한 가정](#sec-assumptions-for-rd-validity) 절의 진단은 모두 그대로 적용되며, 추가 요구사항이 더해진다. 연속성은 용량 전반의 평균뿐만 아니라 *각 용량 수준*에서의 잠재적 결과 조건부 기댓값에 대해서도 성립해야 한다. 자연스러운 진단은 각 용량 수준별로 결과에 대한 실행 변수를 개별적으로 그려 임계값에서 각 곡선의 매끄러움을 점검하는 것이다. 한 용량별 곡선에서는 점프가 나타나는데 다른 곡선에서는 나타나지 않는다면 다중값 처치 식별 가정이 위반되고 있다는 위험 신호다.
 
-The mccrary2008manipulation density test should be re-run with attention to the dose distribution: a continuous-dose function $d(x)$ in which units near the cutoff systematically misreport their running variable to qualify for a more generous dose breaks the design in the same way that manipulation breaks classical sharp RD, only the symptom is asymmetric piling at specific dose-eligibility thresholds rather than at a single binary cutoff.
+mccrary2008manipulation 밀도 검정은 용량 분포에 주의를 기울여 다시 실행해야 한다. 임계값 근처의 개체가 더 후한 용량을 받기 위해 실행 변수를 체계적으로 허위 보고하는 연속 용량 함수 $d(x)$는 조작이 고전적 Sharp RD를 무너뜨리는 것과 같은 방식으로 설계를 훼손한다. 다만 증상이 단일 이진 임계값이 아니라 특정 용량 자격 임계값에서의 비대칭적 쏠림으로 나타난다.
 
-A pooling-validity placebo, recommended by cattaneo2021extrapolating, is to estimate the dose-response curve on the full sample and again on subsamples that exclude one cutoff at a time. A pooled estimate that is unstable to dropping individual cutoffs is evidence that the local treatment effects at different cutoffs are not identifying the same underlying parameter, in which case the dose-specific estimates should be reported instead of the pooled curve.
+cattaneo2021extrapolating이 권장하는 통합 타당성 위약 검정은 전체 표본에서 용량-반응 곡선을 추정한 뒤, 임계값을 하나씩 제외한 부분표본에서 다시 추정하는 것이다. 개별 임계값을 제외할 때 통합 추정치가 불안정하다면 서로 다른 임계값의 국소 처치효과가 동일한 기저 모수를 식별하지 않는다는 증거이며, 이 경우 통합 곡선 대신 용량별 추정치를 보고해야 한다.
 
 
 RD가 작동하는 경우와 실패하는 경우
@@ -38125,38 +38123,38 @@ arkhangelsky2021synthetic 논문은 사용 가능한 통제 집단 풀에 비해
 
 [Difference-in-Differences](#sec-difference-in-differences) (DID) is a widely used causal inference method for estimating the effect of policy interventions or exogenous shocks when randomized experiments are not feasible. The key idea behind DID is to compare changes in outcomes over time between treated and control groups, under the assumption that, absent treatment, both groups would have followed parallel trends.
 
-The method is well suited to business analytics because transaction logs, panel dashboards, and quarterly filings already furnish the required data. Its identifying assumptions are easy to communicate, and it controls for economy-wide shocks without heavy modeling.
+이 방법은 거래 로그, 패널 대시보드, 분기별 공시 자료가 이미 필요한 데이터를 제공하기 때문에 비즈니스 애널리틱스에 잘 맞는다. 식별 가정을 전달하기 쉽고, 복잡한 모형화 없이도 경제 전반의 충격을 통제한다.
 
-Practical Advantages of DID
+DID의 실무적 장점
 
-- Intuitive visuals: A two-line plot can immediately signal whether pre-treatment trends look parallel.
-- Light data demands: Only two time points and a clear treatment onset are needed.
-- Extendable: Regression frameworks accommodate staggered treatments, multiple periods, or continuous exposures.
-- Transparent: Assumptions and identifying variation are easy to communicate to executives, regulators, or reviewers.
+- 직관적인 시각화: 두 개의 선 그래프로 처치 전 추세가 평행하게 보이는지 즉시 확인할 수 있다.
+- 가벼운 데이터 요구 사항: 두 시점과 명확한 처치 시작 시점만 있으면 된다.
+- 확장 가능성: 회귀 체계는 시차 처치, 다기간, 또는 연속적 노출을 수용할 수 있다.
+- 투명성: 가정과 식별 변이를 경영진, 규제 당국 또는 심사자에게 쉽게 전달할 수 있다.
 
 <!-- [List of packages](https://github.com/lnsongxf/DiD-1) -->
 
-DID analysis can go beyond simple treatment effects by exploring causal mechanisms using mediation and moderation analyses:
+DID 분석은 매개 분석과 조절 분석을 사용해 인과적 메커니즘을 탐색함으로써 단순한 처치 효과를 넘어설 수 있다:
 
-- [Mediation Under DiD]: Examines how intermediate variables (e.g., consumer sentiment, brand perception) mediate the treatment effect (habel2021variable).
-- [Moderation] Analysis: Studies how treatment effects vary across different groups (e.g., high vs. low brand loyalty) (goldfarb2011online).
+- [Mediation Under DiD]: 중간 변수(예: 소비자 심리, 브랜드 인식)가 처치 효과를 어떻게 매개하는지 살펴본다 (habel2021variable).
+- [Moderation] 분석: 처치 효과가 서로 다른 집단(예: 브랜드 충성도가 높은 집단 대 낮은 집단) 간에 어떻게 달라지는지 연구한다 (goldfarb2011online).
 
-The remainder of this chapter develops DID estimation, diagnoses its assumptions, and shows how to defend findings against the standard concerns raised by reviewers and other audiences. The exposition leads with intuition and applied cases before introducing the corresponding formalism.
+이 장의 나머지 부분에서는 DID 추정을 전개하고, 그 가정을 진단하며, 심사자나 다른 청중이 제기하는 전형적인 우려에 맞서 결과를 방어하는 방법을 보여 준다. 설명은 직관과 응용 사례를 먼저 제시한 뒤 그에 해당하는 형식적 표현을 도입한다.
 
 ### 이중차분법의 실무 적용
 
-The published record of DID studies is enormous, but it is worth pausing on a handful of representative applications because the *kinds* of questions DID has answered tell you a great deal about the kinds of question it can answer well, namely, questions in which a sharp policy or competitive event hits one group while leaving a comparable group untouched, with the outcomes of both observable before and after.
+출판된 DID 연구의 수는 방대하지만, 몇 가지 대표적인 응용 사례를 잠시 살펴볼 가치가 있다. DID가 답해 온 질문의 *유형*이 이 방법이 잘 답할 수 있는 질문의 유형을 잘 보여 주기 때문이다. 즉, 명확한 정책이나 경쟁 사건이 한 집단에 영향을 미치는 동안 비교 가능한 다른 집단은 영향을 받지 않으며, 두 집단의 결과를 사건 전후로 모두 관찰할 수 있는 질문들이다.
 
-In marketing and business, the canonical questions concern how consumers and firms respond to interventions that arrive as discrete events. Several studies trace the impact of advertising and content on consumer behaviour: liaukonyte2015television show how TV ads ripple into online shopping, wang2018border use geographic discontinuities at state borders to disentangle the effect of political ad source and tone on turnout, and datta2018changing track how adopting a music-streaming service reshapes total consumption. A second cluster studies how firms react to digital and regulatory shocks. janakiraman2018effect trace how customer spending shifts after a publicly announced data breach; israeli2018online ask whether digital monitoring tightens enforcement of minimum-advertised-price policies; ramani2019effects examine how Indian firms responded to the 1991 FDI liberalization; pattabhiramaiah2019paywalls quantify the readership cost of newspaper paywalls; akca2020value study how online aggregators reshape airline-ticket sales; lim2020competitive ask whether nutritional labels nudge competing brands toward healthier formulations; guo2020let examine how payment-disclosure laws reach into physician prescribing; he2022market exploit an Amazon policy change to measure the effect of fake reviews on sales and ratings; and peukert2022regulatory assess how GDPR rewired website usage and online business models. The common ingredient across all of these is a clean event date and a credible comparison group, without both, the design loses its bite.
+마케팅과 경영학에서 전형적인 질문은 이산적인 사건으로 찾아오는 개입에 소비자와 기업이 어떻게 반응하는지에 관한 것이다. 여러 연구가 광고와 콘텐츠가 소비자 행동에 미치는 영향을 추적한다. liaukonyte2015television은 TV 광고가 온라인 쇼핑으로 어떻게 파급되는지 보여 주고, wang2018border는 주 경계에서의 지리적 불연속성을 활용해 정치 광고의 출처와 어조가 투표율에 미치는 영향을 분리하며, datta2018changing은 음악 스트리밍 서비스 채택이 전체 소비를 어떻게 재편하는지 추적한다. 두 번째 묶음은 기업이 디지털 및 규제 충격에 어떻게 반응하는지 연구한다. janakiraman2018effect는 데이터 유출이 공개적으로 발표된 후 고객 지출이 어떻게 변하는지 추적하고, israeli2018online은 디지털 모니터링이 최저 광고 가격 정책의 집행을 강화하는지 묻는다. ramani2019effects는 인도 기업들이 1991년 외국인직접투자(FDI) 자유화에 어떻게 반응했는지 살펴보고, pattabhiramaiah2019paywalls는 신문 유료화 장벽의 독자 수 비용을 정량화하며, akca2020value는 온라인 집계 플랫폼이 항공권 판매를 어떻게 재편하는지 연구한다. lim2020competitive는 영양 성분표가 경쟁 브랜드로 하여금 더 건강한 조성을 택하도록 유도하는지 묻고, guo2020let은 지불 공개법이 의사의 처방에 어떻게 영향을 미치는지 살펴보며, he2022market은 아마존의 정책 변화를 활용해 가짜 리뷰가 판매량과 평점에 미치는 영향을 측정한다. peukert2022regulatory는 GDPR이 웹사이트 이용과 온라인 비즈니스 모델을 어떻게 재편했는지 평가한다. 이 모든 연구의 공통 요소는 명확한 사건 날짜와 신뢰할 수 있는 비교 집단이다. 둘 중 하나라도 없으면 이 설계는 설득력을 잃는다.
 
-DID has been at least as central in economics, where it underpins much of modern policy evaluation. rosenzweig2000natural's review of natural experiments in development economics maps the design's reach in that subfield; angrist2001instrumental connect DID to instrumental-variable thinking by showing how natural experiments can serve both purposes; and fuchs2016natural extend the logic to macroeconomic policy analysis, where unit heterogeneity is severe and the parallel-trends assumption demands particular care.
+DID는 경제학에서도 못지않게 중심적이며, 현대 정책 평가의 상당 부분을 뒷받침한다. rosenzweig2000natural의 개발경제학 자연실험 개관은 이 하위 분야에서 DID 설계의 영향력을 보여 주고, angrist2001instrumental은 자연실험이 두 목적을 모두 수행할 수 있음을 보여 줌으로써 DID를 도구변수 사고와 연결한다. fuchs2016natural은 단위 이질성이 크고 평행 추세 가정을 특히 신중하게 다뤄야 하는 거시경제 정책 분석으로 이 논리를 확장한다.
 
 
-### Visualization 
+### 시각화
 
-Before diving into estimation, it is always wise to (i) confirm the treatment pattern and (ii) eyeball the outcomes.
+추정에 들어가기 전에 (i) 처치 패턴을 확인하고 (ii) 결과를 눈으로 살펴보는 것이 항상 현명하다.
 
-The `panelView` package offers quick heatmaps and outcome traces that make these checks straightforward.
+`panelView` 패키지는 이러한 점검을 간단하게 해 주는 빠른 히트맵과 결과 궤적을 제공한다.
 
 #### 데이터 확인
 
@@ -38174,7 +38172,7 @@ head(base_stagg)
 
 #### 처치 배정 히트맵
 
-The figure below shows the heatmap of treatment status for each unit over 10 years.
+아래 그림은 10년 동안 각 단위의 처치 상태를 나타낸 히트맵이다.
 
 ```r
 panelView::panelview(
@@ -38189,9 +38187,9 @@ panelView::panelview(
 )
 ```
 
-The diagonal "step" confirms that not all units adopt at once. This would be perfect for a staggered-DiD design. Horizontal segments without a color change indicate units that never adopt.
+대각선 형태의 "계단"은 모든 단위가 한꺼번에 채택하지 않는다는 점을 확인해 준다. 이는 시차 DiD(staggered-DiD) 설계에 이상적이다. 색 변화가 없는 수평 구간은 한 번도 채택하지 않은 단위를 나타낸다.
 
-Alternatively, specifying the outcome and treatment status will also return the exact figure (Figure)
+또는 결과와 처치 상태를 직접 지정해도 동일한 그림을 얻을 수 있다.
 
 ```r
 ## alternatively specification
@@ -38210,7 +38208,7 @@ panelView::panelview(
 
 #### 원시 결과 궤적
 
-The figure below shows the trajectories of different cohorts over time.
+아래 그림은 시간에 따른 서로 다른 코호트의 궤적을 보여 준다.
 
 ```r
 ## Average outcomes for each cohort
@@ -38226,11 +38224,11 @@ panelView::panelview(
 )
 ```
 
-If the red segments diverge immediately after treatment while the orange segments blend with gray beforehand, the visual evidence is supportive of a treatment effect and parallel pre-trends.
+주황색 구간이 처치 전에는 회색과 섞여 있다가 처치 직후 빨간색 구간이 갈라져 나간다면, 이 시각적 증거는 처치 효과와 평행 사전 추세를 지지한다.
 
 #### 사건 시점별 평균
 
-A more focused diagnostic is to plot the average outcome in event time (years relative to first treatment) (Figure).
+더 집중적인 진단 방법은 사건 시간(첫 처치 시점 대비 연수)에 따른 평균 결과를 그리는 것이다.
 
 ```r
 base_stagg |>
@@ -38250,44 +38248,44 @@ base_stagg |>
 
 ```
 
-A flat pre-trend (negative event times) and a noticeable jump at event-time 0 support the identifying assumptions for staggered DiD.
+평탄한 사전 추세(음의 사건 시간)와 사건 시점 0에서의 뚜렷한 도약은 시차 DiD의 식별 가정을 지지한다.
 
-### Simple Difference-in-Differences 
+### 단순 이중차분법
 
-DID first emerged as a tool for [natural experiments](#sec-natural-experiments), settings where policy shocks or geographic quirks mimic random assignment. Its scope has since broadened: marketing A/B roll-outs, corporate ESG mandates, and the staggered release of a mobile-app feature now routinely call on DID for credible impact estimates.
+DID는 처음에 정책 충격이나 지리적 우연이 무작위 배정을 모방하는 [자연실험](#sec-natural-experiments)을 위한 도구로 등장했다. 그 이후 적용 범위가 넓어져, 마케팅 A/B 출시, 기업 ESG 의무화, 모바일 앱 기능의 시차 배포 등이 이제는 신뢰할 수 있는 효과 추정치를 얻기 위해 일상적으로 DID를 활용한다.
 
-At its computational heart lies the [Fixed Effects Estimator], which sweeps out any time-invariant heterogeneity across units and any shocks common to all periods, leaving the residual variation that identifies the treatment effect.
+그 계산적 핵심에는 [고정효과 추정량(Fixed Effects Estimator)]이 있으며, 이는 단위 간 시간에 따라 변하지 않는 이질성과 모든 기간에 공통인 충격을 제거해 처치 효과를 식별하는 잔차 변이를 남긴다.
 
-DID exploits *inter-temporal variation* between groups in two complementary ways to address omitted variable bias:
+DID는 누락변수 편향을 해결하기 위해 두 가지 상호 보완적인 방식으로 집단 간 *시점 간 변이(inter-temporal variation)*를 활용한다:
 
-- Cross-sectional comparison: Compares treated and control units *at the same point in time*, canceling bias from shocks that hit both groups equally (e.g., nationwide inflation). This helps avoid omitted variable bias due to common trends.
-- Time-series comparison: Tracks the same unit over time, purging bias from any fixed, unit-specific traits (e.g., a chain's brand equity, a region's climate). This helps mitigate omitted variable bias due to cross-sectional heterogeneity.
+- 횡단면 비교: *동일한 시점*에서 처치 집단과 통제 집단을 비교해 두 집단에 똑같이 영향을 미치는 충격(예: 전국적 인플레이션)으로 인한 편향을 상쇄한다. 이는 공통 추세로 인한 누락변수 편향을 피하는 데 도움이 된다.
+- 시계열 비교: 동일한 단위를 시간에 따라 추적해 시간에 따라 변하지 않는 단위 고유 특성(예: 체인의 브랜드 자산, 지역의 기후)으로 인한 편향을 제거한다. 이는 횡단면 이질성으로 인한 누락변수 편향을 완화하는 데 도움이 된다.
 
-By taking the *difference of differences*, we simultaneously:
+*차분의 차분(difference of differences)*을 취함으로써 우리는 동시에 다음을 수행한다:
 
-1. Remove common trends that could confound a simple cross-sectional comparison.
-2. Eliminate unit-specific constants that would spoil a pure time-series analysis.
+1. 단순한 횡단면 비교를 교란할 수 있는 공통 추세를 제거한다.
+2. 순수 시계열 분석을 망칠 수 있는 단위 고유 상수를 제거한다.
 
 
 #### 이중차분법의 기본 설정
 
-Consider a simple setting in Table표 27 with:
+표 27과 같이 다음으로 구성된 단순한 설정을 생각해 보자:
 
-- Treatment Group ($D_i = 1$)
-- Control Group ($D_i = 0$)
-- Pre-Treatment Period ($T = 0$)
-- Post-Treatment Period ($T = 1$)
+- 처치 집단 ($D_i = 1$)
+- 통제 집단 ($D_i = 0$)
+- 처치 전 기간 ($T = 0$)
+- 처치 후 기간 ($T = 1$)
 
-| | After Treatment ($T = 1$) | Before Treatment ($T = 0$) |
+| | 처치 후 ($T = 1$) | 처치 전 ($T = 0$) |
 |---------------------|-----------------------------------|------------------------------------|
-| Treated ($D_i = 1$) | $E[Y_{1i}(1) \mid D_i = 1]$ | $E[Y_{0i}(0) \mid D_i = 1]$ |
-| Control ($D_i = 0$) | $E[Y_{0i}(1) \mid D_i = 0]$ | $E[Y_{0i}(0) \mid D_i = 0]$ |
-: Potential outcomes by treatment status and time. 
+| 처치 집단 ($D_i = 1$) | $E[Y_{1i}(1) \mid D_i = 1]$ | $E[Y_{0i}(0) \mid D_i = 1]$ |
+| 통제 집단 ($D_i = 0$) | $E[Y_{0i}(1) \mid D_i = 0]$ | $E[Y_{0i}(0) \mid D_i = 0]$ |
+: 처치 상태와 시점에 따른 잠재적 결과.
 
-The fundamental challenge: We cannot observe $E[Y_{0i}(1)|D_i = 1]$ (i.e., the counterfactual outcome for the treated group had they not received treatment).
+근본적인 과제: 우리는 $E[Y_{0i}(1)|D_i = 1]$(즉, 처치 집단이 처치를 받지 않았더라면 나타났을 반사실적 결과)을 관찰할 수 없다.
 
 
-DID estimates the [Average Treatment Effect on the Treated] using the following formula:
+DID는 다음 공식을 사용해 [처치집단에 대한 평균 처치효과(Average Treatment Effect on the Treated)]를 추정한다:
 
 $$
 \begin{aligned}
@@ -38297,22 +38295,22 @@ E[Y_1(1) - Y_0(1) | D = 1] &= \{E[Y(1)|D = 1] - E[Y(1)|D = 0] \} \\
 $$
 
 **[참고]**
-> What parallel trends really says. The identifying assumption is a statement about the *untreated potential outcome* of the treated group, an object we never observe post-treatment:
+> 평행 추세가 실제로 의미하는 바. 식별 가정은 처치 집단의 *미처치 잠재적 결과*에 대한 진술이며, 이는 처치 후에는 결코 관찰할 수 없는 대상이다:
 >
 > $$
 > E[Y(0)_{t=1} - Y(0)_{t=0} \mid D = 1] = E[Y(0)_{t=1} - Y(0)_{t=0} \mid D = 0].
 > $$
 >
-> That is, had the treated group not been treated, its average outcome would have evolved in parallel with the control group's. This is intrinsically counterfactual and therefore untestable in the post-treatment period.
+> 즉, 처치 집단이 처치를 받지 않았더라면 그 평균 결과는 통제 집단과 평행하게 전개되었을 것이다. 이는 본질적으로 반사실적이므로 처치 후 기간에는 검정할 수 없다.
 >
-> What pre-trend plots and placebo tests check is whether the *observed* pre-treatment trends were parallel. A clean pre-trend is supportive evidence for, but not proof of, the identifying assumption. roth2022pretest shows that conventional pre-trend tests often have low power, so "failing to reject" is weak evidence at best. Modern practice couples pre-trend diagnostics with formal sensitivity analysis (e.g., rambachan2023more; see Section DiD에서의 현대적 주요 쟁점).
+> 사전 추세 그래프와 위약 검정이 확인하는 것은 *관찰된* 처치 전 추세가 평행했는지 여부이다. 깔끔한 사전 추세는 식별 가정을 뒷받침하는 증거이지 증명은 아니다. roth2022pretest는 기존의 사전 추세 검정이 검정력이 낮은 경우가 많다는 점을 보여 주므로, "기각 실패"는 기껏해야 약한 증거일 뿐이다. 현대적 실무에서는 사전 추세 진단을 공식적인 민감도 분석(예: rambachan2023more; DiD에서의 현대적 주요 쟁점 절 참조)과 결합한다.
 >
 
-This formulation differences out time-invariant unobserved factors, assuming the [parallel trends assumption](#prior-parallel-trends-test) holds.
+이 공식은 [평행 추세 가정](#prior-parallel-trends-test)이 성립한다고 가정할 때 시간에 따라 변하지 않는 미관찰 요인을 차분하여 제거한다.
 
-- For the treated group, we isolate the difference between being treated and not being treated.
-- If the control group would have experienced a different trajectory, the DID estimate may be biased.
-- Since we cannot observe treatment variation in the control group, we cannot infer the treatment effect for this group.
+- 처치 집단에 대해서는 처치를 받은 상태와 받지 않은 상태 간의 차이를 분리한다.
+- 통제 집단이 서로 다른 궤적을 겪었을 것이라면 DID 추정치는 편향될 수 있다.
+- 통제 집단에서는 처치 변이를 관찰할 수 없으므로 이 집단에 대한 처치 효과는 추론할 수 없다.
 
 ```r
 ## Load required libraries
@@ -38379,7 +38377,7 @@ print("Comparison of DID Estimates:")
 print(results)
 ```
 
-The figure below shows a simple visualization of the DID in practice.
+아래 그림은 실제 적용에서의 DID를 간단히 시각화한 것이다.
 
 ```r
 ## Visualization
@@ -38405,95 +38403,95 @@ ggplot(data,
     causalverse::ama_theme()
 ```
 
-| | Control (0) | Treated (1) |
+| | 통제 집단 (0) | 처치 집단 (1) |
 |--------------|--------------------|---------------------|
-| Pre (0) | $\bar{Y}_{00} = 5$ | $\bar{Y}_{10} = 8$ |
-| Post (1) | $\bar{Y}_{01} = 7$ | $\bar{Y}_{11} = 14$ |
-: DiD table of group-time average outcomes. 
+| 처치 전 (0) | $\bar{Y}_{00} = 5$ | $\bar{Y}_{10} = 8$ |
+| 처치 후 (1) | $\bar{Y}_{01} = 7$ | $\bar{Y}_{11} = 14$ |
+: 집단-시점별 평균 결과의 DiD 표.
 
-Table표 28 organizes the mean outcomes into four cells:
+표 28은 평균 결과를 네 개의 셀로 정리한 것이다:
 
-1. Control Group, Pre-period ($\bar{Y}_{00}$): Mean outcome for the control group before the intervention.
+1. 통제 집단, 처치 전 기간 ($\bar{Y}_{00}$): 개입 이전 통제 집단의 평균 결과.
 
-2. Control Group, Post-period ($\bar{Y}_{01}$): Mean outcome for the control group after the intervention.
+2. 통제 집단, 처치 후 기간 ($\bar{Y}_{01}$): 개입 이후 통제 집단의 평균 결과.
 
-3. Treated Group, Pre-period ($\bar{Y}_{10}$): Mean outcome for the treated group before the intervention.
+3. 처치 집단, 처치 전 기간 ($\bar{Y}_{10}$): 개입 이전 처치 집단의 평균 결과.
 
-4. Treated Group, Post-period ($\bar{Y}_{11}$): Mean outcome for the treated group after the intervention.
+4. 처치 집단, 처치 후 기간 ($\bar{Y}_{11}$): 개입 이후 처치 집단의 평균 결과.
 
-The DID treatment effect calculated from the simple formula of averages is identical to the estimate from an OLS regression with an interaction term.
+단순 평균 공식으로 계산한 DID 처치 효과는 상호작용 항을 포함한 OLS 회귀 추정치와 동일하다.
 
-The treatment effect is calculated as:
+처치 효과는 다음과 같이 계산한다:
 
 $\text{DID} = (\bar{Y}_{11} - \bar{Y}_{10}) - (\bar{Y}_{01} - \bar{Y}_{00})$
 
-Compute manually:
+직접 계산:
 
 $(\bar{Y}_{11} - \bar{Y}_{10}) - (\bar{Y}_{01} - \bar{Y}_{00})$
 
-Use OLS regression:
+OLS 회귀 사용:
 
 $Y_{it} = \beta_0 + \beta_1 \text{treated}_i + \beta_2 \text{time}_t + \beta_3 (\text{treated}_i \cdot \text{time}_t) + \epsilon_{it}$
 
-Using the simulated table:
+시뮬레이션 표를 사용하면:
 
 $\text{DID} = (14 - 8) - (7 - 5) = 6 - 2 = 4$
 
-This matches the interaction term coefficient ($\beta_3 = 4$) from the OLS regression.
+이는 OLS 회귀의 상호작용 항 계수($\beta_3 = 4$)와 일치한다.
 
-Both methods give the same result!
+두 방법 모두 동일한 결과를 준다!
 
 
 #### 이중차분법의 확장
 
 ##### 다집단 또는 다시점 이중차분법
 
-DID can be extended to multiple treatments, multiple controls, and more than two periods:
+DID는 다수의 처치 집단, 다수의 통제 집단, 그리고 두 개 이상의 기간으로 확장할 수 있다:
 
 $$
 Y_{igt} = \alpha_g + \gamma_t + \beta I_{gt} + \delta X_{igt} + \epsilon_{igt}
 $$
 
-where:
+여기서:
 
-- $\alpha_g$ = Group-Specific Fixed Effects (e.g., firm, region).
+- $\alpha_g$ = 집단별 고정 효과 (예: 기업, 지역).
 
-- $\gamma_t$ = Time-Specific Fixed Effects (e.g., year, quarter).
+- $\gamma_t$ = 시점별 고정 효과 (예: 연도, 분기).
 
-- $\beta$ = DID Effect.
+- $\beta$ = DID 효과.
 
-- $I_{gt}$ = Interaction Terms (Treatment × Post-Treatment).
+- $I_{gt}$ = 상호작용 항 (처치 × 처치 후).
 
-- $\delta X_{igt}$ = Additional Covariates.
+- $\delta X_{igt}$ = 추가 공변량.
 
-This is known as the [Two-Way Fixed Effects DID](#sec-two-way-fixed-effects) model. However, TWFE performs poorly under staggered treatment adoption, where different groups receive treatment at different times.
+이는 [이원 고정효과 DID(Two-Way Fixed Effects DID)](#sec-two-way-fixed-effects) 모형으로 알려져 있다. 그러나 서로 다른 집단이 서로 다른 시점에 처치를 받는 시차 처치 채택(staggered treatment adoption) 상황에서는 TWFE의 성능이 좋지 않다.
 
 
 ##### 장기 효과 분석
 
-To examine the dynamic treatment effects (that are not under rollout/staggered design), we can create a centered time variable (Table표 29).
+(시차 도입 설계가 아닌) 동태적 처치 효과를 살펴보기 위해 중심화된 시간 변수를 만들 수 있다(표 29).
 
 +------------------------+---------------------------------------------------------+
-| Centered Time Variable | Interpretation |
+| 중심화된 시간 변수 | 해석 |
 +========================+=========================================================+
-| $t = -2$ | Two periods before treatment |
+| $t = -2$ | 처치 2기간 전 |
 +------------------------+---------------------------------------------------------+
-| $t = -1$ | One period before treatment |
+| $t = -1$ | 처치 1기간 전 |
 +------------------------+---------------------------------------------------------+
 
-| $t = 0$ | Last pre-treatment period right before treatment period |
+| $t = 0$ | 처치 직전의 마지막 처치 전 기간 |
 | | |
-| | (Baseline/Reference Group) |
+| | (기준/준거 집단) |
 +------------------------+---------------------------------------------------------+
-| $t = 1$ | Treatment period |
+| $t = 1$ | 처치 기간 |
 +------------------------+---------------------------------------------------------+
-| $t = 2$ | One period after treatment |
+| $t = 2$ | 처치 1기간 후 |
 +------------------------+---------------------------------------------------------+
-: Event-time coding around treatment. 
+: 처치 전후 사건 시간 코딩.
 
 ###### 동태적 처치 모형 명세
 
-By interacting this factor variable, we can examine the dynamic effect of treatment (i.e., whether it's fading or intensifying). We index event time by $k = t - g_i$, where $g_i$ is the period when unit $i$ is first treated, so $k = 0$ is the treatment period and $k = -1$ is the period immediately before. Following the modern convention (sun2021estimating; callaway2021difference) we drop $k = -1$ as the reference period:
+이 요인 변수를 상호작용시킴으로써 처치의 동태적 효과(즉, 효과가 사라지는지 아니면 커지는지)를 살펴볼 수 있다. 단위 $i$가 처음 처치를 받은 시점을 $g_i$라 할 때 사건 시간을 $k = t - g_i$로 색인하며, 따라서 $k = 0$은 처치 기간이고 $k = -1$은 직전 기간이다. 현대적 관례(sun2021estimating; callaway2021difference)를 따라 $k = -1$을 준거 기간으로 제외한다:
 
 $$
 \begin{aligned}
@@ -38503,186 +38501,186 @@ Y &= \alpha_0 + \alpha_1 Group + \alpha_2 Time \\
 \end{aligned}
 $$
 
-where:
+여기서:
 
-- $\beta_$ (the last pre-treatment period) is the reference group and is dropped from the model.
+- $\beta_$ (마지막 처치 전 기간)는 준거 집단이며 모형에서 제외된다.
 
-- $T_1$ = number of pre-treatment periods retained (so leads run from $-T_1$ to $-2$).
+- $T_1$ = 유지하는 처치 전 기간 수 (따라서 선행 항은 $-T_1$에서 $-2$까지).
 
-- $T_2$ = number of post-treatment periods retained (so lags run from $0$ to $T_2$).
+- $T_2$ = 유지하는 처치 후 기간 수 (따라서 시차 항은 $0$에서 $T_2$까지).
 
-- Treatment coefficients ($\beta_k$) measure the effect at event time $k$ relative to $k = -1$.
+- 처치 계수($\beta_k$)는 $k = -1$ 대비 사건 시점 $k$에서의 효과를 측정한다.
 
 ###### 주요 관찰 사항
 
-- Pre-treatment coefficients should be close to zero ($\beta_, \dots, \beta_ \approx 0$), ensuring no pre-trend bias.
+- 처치 전 계수는 0에 가까워야 하며($\beta_, \dots, \beta_ \approx 0$), 이는 사전 추세 편향이 없음을 보장한다.
 
-- Post-treatment coefficients should be significantly different from zero ($\beta_1, \dots, \beta_{T_2} \neq 0$), measuring the treatment effect over time.
+- 처치 후 계수는 0과 유의하게 달라야 하며($\beta_1, \dots, \beta_{T_2} \neq 0$), 시간에 따른 처치 효과를 측정한다.
 
-- Higher standard errors with more interactions: Including too many lags can reduce precision.
+- 상호작용 항이 많아질수록 표준오차가 커진다: 시차 항을 너무 많이 포함하면 정밀도가 떨어질 수 있다.
 
 
-##### DID on Relationships, Not Just Levels
+##### 수준이 아닌 관계에 대한 DID
 
-While DID is most commonly applied to examine treatment effects on outcome levels, it can also be used to estimate how treatment affects the relationship between variables. This approach treats estimated coefficients from first-stage regressions as outcomes in a second-stage DID analysis.
+DID는 주로 결과의 수준에 대한 처치 효과를 살펴보는 데 쓰이지만, 처치가 변수 간의 *관계*에 어떤 영향을 미치는지 추정하는 데에도 사용할 수 있다. 이 접근법은 1단계 회귀에서 추정된 계수를 2단계 DID 분석의 결과 변수로 다룬다.
 
-Standard DID examines whether treatment changes the level of an outcome $Y_{it}$. However, researchers may be interested in whether treatment changes how $Y$ responds to some predictor $X$, that is, whether treatment affects the coefficient $\beta$ in the relationship:
+표준 DID는 처치가 결과 $Y_{it}$의 수준을 바꾸는지 살펴본다. 그러나 연구자는 처치가 어떤 예측 변수 $X$에 대한 $Y$의 반응 방식을 바꾸는지, 즉 다음 관계에서 계수 $\beta$에 처치가 영향을 미치는지에 관심이 있을 수 있다:
 
 $$ Y_{it} = \alpha + \beta X_{it} + \epsilon_{it} $$
 
-This requires a two-stage approach where regression coefficients themselves become the unit of analysis.
+이를 위해서는 회귀 계수 자체가 분석 단위가 되는 2단계 접근법이 필요하다.
 
 ###### 2단계 추정 절차
 
-Stage 1: Estimate Group-Period-Specific Relationships
+1단계: 집단-기간별 관계 추정
 
-For each combination of group $g$ and time period $t$, estimate:
+각 집단 $g$와 시점 $t$의 조합에 대해 다음을 추정한다:
 
 $$ Y_{igt} = \alpha_{gt} + \beta_{gt} X_{igt} + \epsilon_{igt} $$
 
-This yields a set of estimated coefficients $\{\hat{\beta}_{gt}\}$, where each $\hat{\beta}_{gt}$ captures the relationship between $X$ and $Y$ for group $g$ in period $t$.
+이를 통해 추정된 계수 집합 $\{\hat{\beta}_{gt}\}$를 얻으며, 각 $\hat{\beta}_{gt}$는 시점 $t$에서 집단 $g$의 $X$와 $Y$ 사이의 관계를 포착한다.
 
-Stage 2: Apply DID to the Estimated Coefficients
+2단계: 추정된 계수에 DID 적용
 
-Treat the estimated coefficients $\hat{\beta}_{gt}$ as the outcome variable in a standard DID framework:
+추정된 계수 $\hat{\beta}_{gt}$를 표준 DID 체계의 결과 변수로 다룬다:
 
 $$ \hat{\beta}_{gt} = \alpha_0 + \alpha_1 Treated_g + \alpha_2 Post_t + \delta (Treated_g \times Post_t) + u_{gt} $$
 
-where:
+여기서:
 
-- $\hat{\beta}_{gt}$ = Estimated coefficient from Stage 1 (the "outcome").
-- $Treated_g$ = Indicator for treatment group.
-- $Post_t$ = Indicator for post-treatment period.
-- $\delta$ = DID estimate of treatment effect on the relationship.
+- $\hat{\beta}_{gt}$ = 1단계에서 추정된 계수 ("결과").
+- $Treated_g$ = 처치 집단 지시 변수.
+- $Post_t$ = 처치 후 기간 지시 변수.
+- $\delta$ = 관계에 대한 처치 효과의 DID 추정치.
 
-The coefficient $\delta$ measures whether the relationship between $X$ and $Y$ changed differentially for the treated group after treatment.
+계수 $\delta$는 처치 이후 처치 집단에서 $X$와 $Y$ 사이의 관계가 차별적으로 변화했는지 측정한다.
 
-The DID estimator can be expressed as:
+DID 추정량은 다음과 같이 표현할 수 있다:
 
 $$
 \begin{aligned}
 \hat{\delta} &= (\hat{\beta}_{Treated}^{Post} - \hat{\beta}_{Treated}^{Pre}) - (\hat{\beta}_{Control}^{Post} - \hat{\beta}_{Control}^{Pre}) \\
-&= \text{Change in relationship for treated} - \text{Change in relationship for control}
+&= \text{처치 집단의 관계 변화} - \text{통제 집단의 관계 변화}
 \end{aligned}
 $$
 
-This captures the causal effect of treatment on the structural parameter $\beta$, controlling for secular trends that affect both groups.
+이는 두 집단 모두에 영향을 미치는 장기 추세를 통제한 상태에서 구조적 모수 $\beta$에 대한 처치의 인과 효과를 포착한다.
 
 예제: 정책 변화 전후의 가격 민감도
 
-Suppose we want to test whether a consumer protection law changes how price affects demand.
+소비자 보호법이 가격이 수요에 미치는 방식을 바꾸는지 검정하고 싶다고 가정해 보자.
 
-Stage 1: For each state $s$ and year $t$, estimate:
+1단계: 각 주 $s$와 연도 $t$에 대해 다음을 추정한다:
 
 $$ \log(Quantity_{ist}) = \alpha_{st} + \beta_{st} \log(Price_{ist}) + \epsilon_{ist} $$
 
-where $i$ indexes individual transactions. This gives us state-year specific price elasticities $\{\hat{\beta}_{st}\}$.
+여기서 $i$는 개별 거래를 색인한다. 이를 통해 주-연도별 가격 탄력성 $\{\hat{\beta}_{st}\}$를 얻는다.
 
-Stage 2: Use these elasticities as outcomes in a DID model:
+2단계: 이 탄력성을 DID 모형의 결과 변수로 사용한다:
 
 $$ \hat{\beta}_{st} = \alpha_0 + \alpha_1 Treated_s + \alpha_2 Post_t + \delta (Treated_s \times Post_t) + u_{st} $$
 
-If $\delta < 0$, the policy made consumers more price-sensitive (more elastic demand) in treated states. If $\delta > 0$, consumers became less price-sensitive.
+$\delta < 0$이면 해당 정책이 처치 주에서 소비자를 더 가격에 민감하게(수요를 더 탄력적으로) 만든 것이다. $\delta > 0$이면 소비자가 가격에 덜 민감해진 것이다.
 
 ###### 표준오차 보정
 
-A critical issue is that Stage 2 uses estimated coefficients $\hat{\beta}_{gt}$ as the dependent variable, which introduces generated regressor problems. The standard errors from Stage 2 are incorrect because they don't account for estimation uncertainty in $\hat{\beta}_{gt}$.
+중요한 문제는 2단계에서 추정된 계수 $\hat{\beta}_{gt}$를 종속 변수로 사용하기 때문에 생성된 회귀변수(generated regressor) 문제가 발생한다는 점이다. 2단계의 표준오차는 $\hat{\beta}_{gt}$의 추정 불확실성을 반영하지 않으므로 부정확하다.
 
-Solutions:
+해결책:
 
-1. Bootstrapping: Resample at the individual level, re-estimate both stages, and calculate standard errors from the bootstrap distribution.
+1. 부트스트래핑: 개인 수준에서 재표본추출하고 두 단계를 모두 다시 추정한 뒤 부트스트랩 분포에서 표준오차를 계산한다.
 
-2. Weighted Least Squares: Weight Stage 2 observations by the inverse of the variance of $\hat{\beta}_{gt}$:
+2. 가중최소제곱법(WLS): 2단계 관측치에 $\hat{\beta}_{gt}$의 분산의 역수로 가중치를 부여한다:
 
 $$ w_{gt} = \frac{1}{\text{Var}(\hat{\beta}_{gt})} = \frac{1}{SE(\hat{\beta}_{gt})^2} $$
 
-This gives more weight to precisely estimated relationships.
+이는 정밀하게 추정된 관계에 더 큰 가중치를 부여한다.
 
-3. Stacked Regression: Pool all individual observations and include group-period fixed effects interacted with $X$:
+3. 적층 회귀(Stacked Regression): 모든 개별 관측치를 통합하고 $X$와 상호작용된 집단-기간 고정 효과를 포함한다:
 
 $$ Y_{igt} = \sum_{g,t} \beta_{gt} (I_{gt} \times X_{igt}) + \text{controls} + \epsilon_{igt} $$
 
-Then test whether $\{\beta_{gt}\}$ follow a DID pattern using an F-test or linear combinations.
+그런 다음 F-검정이나 선형 결합을 사용해 $\{\beta_{gt}\}$가 DID 패턴을 따르는지 검정한다.
 
 관계에 대한 동태적 효과
 
-The two-stage approach can be extended to examine how relationships evolve over time:
+이 2단계 접근법은 시간에 따라 관계가 어떻게 전개되는지 살펴보도록 확장할 수 있다:
 
-Stage 1: Estimate period-specific coefficients:
+1단계: 기간별 계수를 추정한다:
 
 $$ Y_{igt} = \alpha_{gt} + \beta_{gt} X_{igt} + \epsilon_{igt} $$
 
-Stage 2: Event study specification:
+2단계: 사건 연구 모형 명세:
 
 $$ \hat{\beta}_{gt} = \alpha_g + \gamma_t + \sum_{k \neq -1} \delta_k (Treated_g \times Period_{t=k}) + u_{gt} $$
 
-where $Period_{t=k}$ are indicators for time relative to treatment (with $k=-1$ as the reference period).
+여기서 $Period_{t=k}$는 처치 대비 시간 지시 변수이다($k=-1$을 준거 기간으로 설정).
 
-Key Observations:
+주요 관찰 사항:
 
-- Pre-treatment coefficients ($\delta_k$ for $k < -1$) should be near zero, indicating parallel trends in the relationship.
-- Post-treatment coefficients ($\delta_k$ for $k \geq 0$) show how the relationship evolves after treatment.
-- This reveals whether effects on relationships are immediate, delayed, or fade over time.
+- 처치 전 계수($k < -1$에 대한 $\delta_k$)는 0에 가까워야 하며, 이는 관계에서 평행 추세가 성립함을 나타낸다.
+- 처치 후 계수($k \geq 0$에 대한 $\delta_k$)는 처치 이후 관계가 어떻게 전개되는지 보여 준다.
+- 이는 관계에 대한 효과가 즉각적인지, 지연되는지, 아니면 시간이 지나면서 사라지는지 드러낸다.
 
 ###### 적용 분야
 
-1. Advertising Effectiveness:
+1. 광고 효과:
 
-Does a competitor's market entry change advertising elasticity?
+경쟁사의 시장 진입이 광고 탄력성을 바꾸는가?
 
-- Stage 1: Estimate $\frac{\partial \log(Sales)}{\partial \log(Advertising)}$ for each market-period.
-- Stage 2: DID on these elasticities comparing markets with/without competitor entry.
+- 1단계: 각 시장-기간에 대해 $\frac{\partial \log(Sales)}{\partial \log(Advertising)}$를 추정한다.
+- 2단계: 경쟁사 진입 여부가 다른 시장을 비교해 이 탄력성에 DID를 적용한다.
 
-2. Labor Supply Elasticity:
+2. 노동 공급 탄력성:
 
-Does a tax reform change labor supply responsiveness to wages?
+조세 개혁이 임금에 대한 노동 공급의 반응성을 바꾸는가?
 
-- Stage 1: Estimate $\frac{\partial Hours}{\partial Wage}$ for each region-year.
-- Stage 2: DID comparing regions with different tax policy changes.
+- 1단계: 각 지역-연도에 대해 $\frac{\partial Hours}{\partial Wage}$를 추정한다.
+- 2단계: 조세 정책 변화가 다른 지역을 비교해 DID를 적용한다.
 
-3. Educational Returns:
+3. 교육 수익률:
 
-Does a curriculum reform change the returns to study time?
+교육과정 개편이 학습 시간에 대한 수익률을 바꾸는가?
 
-- Stage 1: Estimate $\frac{\partial GPA}{\partial StudyHours}$ for each school-year.
-- Stage 2: DID comparing schools that adopted vs. didn't adopt the reform.
+- 1단계: 각 학교-연도에 대해 $\frac{\partial GPA}{\partial StudyHours}$를 추정한다.
+- 2단계: 개편을 채택한 학교와 채택하지 않은 학교를 비교해 DID를 적용한다.
 
-4. Platform Network Effects:
+4. 플랫폼 네트워크 효과:
 
-Does a platform algorithm change affect network externalities?
+플랫폼 알고리즘 변경이 네트워크 외부성에 영향을 미치는가?
 
-- Stage 1: Estimate $\frac{\partial UserValue}{\partial NetworkSize}$ for each market-quarter.
-- Stage 2: DID around the algorithm change.
+- 1단계: 각 시장-분기에 대해 $\frac{\partial UserValue}{\partial NetworkSize}$를 추정한다.
+- 2단계: 알고리즘 변경 전후로 DID를 적용한다.
 
 ###### 장점 및 한계
 
-Advantages:
+장점:
 
-1. Causal inference on mechanisms: Identifies how treatment changes behavioral responses, not just outcomes.
-2. Flexibility: Can be applied to any estimable relationship (elasticities, marginal effects, coefficients).
-3. Policy-relevant: Directly tests whether policies alter structural parameters of interest.
+1. 메커니즘에 대한 인과 추론: 단순한 결과가 아니라 처치가 행동 반응을 어떻게 바꾸는지 식별한다.
+2. 유연성: 추정 가능한 모든 관계(탄력성, 한계 효과, 계수)에 적용할 수 있다.
+3. 정책적 관련성: 정책이 관심 있는 구조적 모수를 바꾸는지 직접 검정한다.
 
-Limitations:
+한계:
 
-1. Two-stage uncertainty: Standard errors require careful correction for generated regressors.
-2. Data requirements: Needs sufficient observations within each group-period to estimate first-stage relationships precisely.
-3. Parallel trends in relationships: Requires that relationships (not just levels) would have trended similarly absent treatment, a stronger assumption.
-4. Aggregation: Loses individual-level variation when collapsing to group-period coefficients.
+1. 2단계 불확실성: 표준오차는 생성된 회귀변수에 대한 신중한 보정이 필요하다.
+2. 데이터 요구 사항: 1단계 관계를 정밀하게 추정하려면 각 집단-기간 내에 충분한 관측치가 있어야 한다.
+3. 관계에서의 평행 추세: 처치가 없었다면 (수준뿐만 아니라) 관계 자체가 유사한 추세를 보였을 것이라는 더 강한 가정이 필요하다.
+4. 집계: 집단-기간 계수로 축약할 때 개인 수준의 변이가 손실된다.
 
 ###### 이질적 처치 효과와의 관계
 
-DID on relationships is conceptually related to, but distinct from, heterogeneous treatment effects. A three-way interaction $(X \times Treated \times Post)$ estimates whether treatment effects vary across levels of $X$. In contrast, DID on relationships estimates whether the effect of $X$ on $Y$ changes due to treatment, a fundamentally different question about structural parameters rather than treatment heterogeneity.
+관계에 대한 DID는 이질적 처치 효과와 개념적으로 관련이 있지만 구별된다. 3원 상호작용 $(X \times Treated \times Post)$은 처치 효과가 $X$의 수준에 따라 달라지는지 추정한다. 반면 관계에 대한 DID는 처치로 인해 $X$가 $Y$에 미치는 효과가 달라지는지 추정하며, 이는 처치 이질성이 아니라 구조적 모수에 관한 근본적으로 다른 질문이다.
 
-This two-stage approach transforms DID into a tool for testing structural change hypotheses, enabling researchers to make causal claims about how treatments alter the fundamental relationships governing economic, social, or behavioral systems.
+이 2단계 접근법은 DID를 구조적 변화 가설을 검정하는 도구로 탈바꿈시켜, 연구자가 처치가 경제·사회·행동 시스템을 지배하는 근본적인 관계를 어떻게 바꾸는지에 대해 인과적 주장을 펼칠 수 있게 한다.
 
 
 #### 이중차분법의 목표
 
-1. Pre-Treatment Coefficients Should Be Insignificant
- - Ensure that $\beta_, \dots, \beta_ = 0$ (similar to a [Placebo Test](#sec-placebo-test-did)).
-2. Post-Treatment Coefficients Should Be Significant
- - Verify that $\beta_1, \dots, \beta_{T_2} \neq 0$.
- - Examine whether the trend in post-treatment coefficients is increasing or decreasing over time.
+1. 처치 전 계수는 유의하지 않아야 한다
+ - $\beta_, \dots, \beta_ = 0$인지 확인한다([위약 검정](#sec-placebo-test-did)과 유사).
+2. 처치 후 계수는 유의해야 한다
+ - $\beta_1, \dots, \beta_{T_2} \neq 0$인지 검증한다.
+ - 처치 후 계수의 추세가 시간에 따라 증가하는지 감소하는지 살펴본다.
 
 
 ```r
@@ -38707,13 +38705,13 @@ cali <- feols(Rate ~ i(center_time, California, ref = 0) |
 etable(cali)
 ```
 
-The figure below shows the fixed effects estimates over time.
+아래 그림은 시간에 따른 고정 효과 추정치를 보여 준다.
 
 ```r
 iplot(cali, pt.join = T)
 ```
 
-The figure below shows the same plot with a different plotting function.
+아래 그림은 다른 그래프 함수로 그린 동일한 그래프이다.
 
 ```r
 coefplot(cali)
@@ -38721,40 +38719,40 @@ coefplot(cali)
 
 ### 실증 연구 단계별 안내
 
-#### Example: The Unintended Consequences of "Ban the Box" Policies
+#### 예제: "Ban the Box" 정책의 의도치 않은 결과
 
-doleac2020unintended examine the unintended effects of "Ban the Box" (BTB) policies, which prevent employers from asking about criminal records during the hiring process. The intended goal of BTB was to increase job access for individuals with criminal records. However, the study found that employers, unable to observe criminal history, resorted to statistical discrimination based on race, leading to unintended negative consequences.
+doleac2020unintended는 채용 과정에서 고용주가 범죄 기록을 묻지 못하게 하는 "Ban the Box"(BTB) 정책의 의도치 않은 효과를 살펴본다. BTB의 원래 목표는 범죄 기록이 있는 사람들의 취업 접근성을 높이는 것이었다. 그러나 이 연구는 범죄 이력을 관찰할 수 없게 된 고용주들이 인종에 기반한 통계적 차별에 의존하게 되어 의도치 않은 부정적 결과를 낳았음을 발견했다.
 
-Three Types of "Ban the Box" Policies:
+"Ban the Box" 정책의 세 가지 유형:
 
-1. Public employers only
-2. Private employers with government contracts
-3. All employers
+1. 공공 고용주만 해당
+2. 정부 계약을 맺은 민간 고용주
+3. 모든 고용주
 
-Identification Strategy
+식별 전략
 
-- If any county within a Metropolitan Statistical Area (MSA) adopts BTB, the entire MSA is considered treated.
-- If a state passes a law banning BTB, then all counties in that state are treated.
+- 대도시 통계 구역(MSA) 내의 어느 한 카운티라도 BTB를 채택하면 MSA 전체가 처치된 것으로 간주한다.
+- 주가 BTB를 의무화하는 법을 통과시키면 해당 주의 모든 카운티가 처치된 것으로 간주한다.
 
 
-The [basic DiD model](#sec-simple-difference-in-differences) is:
+[기본 DiD 모형](#sec-simple-difference-in-differences)은 다음과 같다:
 
 $$
 Y_{it} = \beta_0 + \beta_1 \text{Post}_t + \beta_2 \text{Treat}_i + \beta_3 (\text{Post}_t \times \text{Treat}_i) + \epsilon_{it}
 $$
 
-where:
+여기서:
 
-- $Y_{it}$ = employment outcome for individual $i$ at time $t$
-- $\text{Post}_t$ = indicator for post-treatment period
-- $\text{Treat}_i$ = indicator for treated MSAs
-- $\beta_3$ = the DiD coefficient, capturing the effect of BTB on employment
-- $\epsilon_{it}$ = error term
+- $Y_{it}$ = 시점 $t$에서 개인 $i$의 고용 결과
+- $\text{Post}_t$ = 처치 후 기간 지시 변수
+- $\text{Treat}_i$ = 처치 MSA 지시 변수
+- $\beta_3$ = BTB가 고용에 미치는 효과를 포착하는 DiD 계수
+- $\epsilon_{it}$ = 오차항
 
-Limitations: If different locations adopt BTB at different times, this model is not valid due to staggered treatment timing.
+한계: 서로 다른 지역이 서로 다른 시점에 BTB를 채택하는 경우 시차 처치 시점으로 인해 이 모형은 타당하지 않다.
 
 
-For settings where different MSAs adopt BTB at different times, we use a staggered DiD approach:
+서로 다른 MSA가 서로 다른 시점에 BTB를 채택하는 환경에서는 시차 DiD 접근법을 사용한다:
 
 $$
 \begin{aligned} 
@@ -38763,31 +38761,31 @@ E_{imrt} &= \alpha + \beta_1 BTB_{imt} W_{imt} + \beta_2 BTB_{mt} + \beta_3 BTB_
 \end{aligned}
 $$
 
-where:
+여기서:
 
-- $i$ = individual, $m$ = MSA, $r$ = region (e.g., Midwest, South), $t$ = year
-- $W$ = White; $B$ = Black; $H$ = Hispanic
-- $BTB_{imt}$ = Ban the Box policy indicator
-- $\delta_m$ = MSA fixed effect
-- $D_{imt}$ = individual-level controls
-- $\lambda_{rt}$ = region-by-time fixed effect
-- $\delta_m \times f(t)$ = linear time trend within MSA
+- $i$ = 개인, $m$ = MSA, $r$ = 지역(예: 중서부, 남부), $t$ = 연도
+- $W$ = 백인; $B$ = 흑인; $H$ = 히스패닉
+- $BTB_{imt}$ = Ban the Box 정책 지시 변수
+- $\delta_m$ = MSA 고정 효과
+- $D_{imt}$ = 개인 수준 통제 변수
+- $\lambda_{rt}$ = 지역-시점 고정 효과
+- $\delta_m \times f(t)$ = MSA 내 선형 시간 추세
 
 ##### 고정 효과 고려사항
 
-- Including $\lambda_r$ and $\lambda_t$ separately gives broader fixed effects.
+- $\lambda_r$과 $\lambda_t$를 따로 포함하면 더 넓은 범위의 고정 효과를 제공한다.
 
-- Using $\lambda_{rt}$ provides more granular controls for regional time trends.
+- $\lambda_{rt}$를 사용하면 지역별 시간 추세에 대해 더 세밀한 통제를 제공한다.
 
 
-To estimate the effects for Black men specifically, the model simplifies to:
+특히 흑인 남성에 대한 효과를 추정할 때 모형은 다음과 같이 단순화된다:
 
 $$
 E_{imrt} = \alpha + BTB_{mt} \beta_1 + \delta_m + D_{imt} \beta_5 + \lambda_{rt} + (\delta_m \times f(t)) \beta_7 + e_{imrt}
 $$
 
 
-To check for pre-trends and dynamic effects, we estimate:
+사전 추세와 동태적 효과를 확인하기 위해 다음을 추정한다:
 
 $$
 \begin{aligned} 
@@ -38797,374 +38795,374 @@ E_{imrt} &= \alpha + BTB_{m (t - 3)} \theta_1 + BTB_{m (t - 2)} \theta_2 + BTB_{
 \end{aligned}
 $$
 
-Key points:
+핵심 사항:
 
-- Leave out $BTB_{m (t - 1)} \theta_3$ as the reference category (to avoid perfect collinearity).
-- If $\theta_2$ is significantly different from $\theta_3$, it suggests pre-trend issues, which could indicate anticipatory effects before BTB implementation.
+- (완전 공선성을 피하기 위해) $BTB_{m (t - 1)} \theta_3$을 준거 범주로 제외한다.
+- $\theta_2$가 $\theta_3$과 유의하게 다르다면 사전 추세 문제가 있음을 시사하며, 이는 BTB 시행 이전의 기대 효과를 나타낼 수 있다.
 
 
 
 #### 예제: 최저임금과 고용
 
-card1993minimum famously studied the effect of an increase in the minimum wage on employment, challenging the traditional economic view that higher wages reduce employment.
+card1993minimum은 최저임금 인상이 고용에 미치는 영향을 연구해, 높은 임금이 고용을 줄인다는 전통적 경제학 견해에 도전한 유명한 연구이다.
 
-- [Philipp Leppert](https://rpubs.com/phle/r_tutorial_difference_in_differences) provides an R-based replication.
-- Original datasets are available at [David Card's website](https://davidcard.berkeley.edu/data_sets.html).
+- [Philipp Leppert](https://rpubs.com/phle/r_tutorial_difference_in_differences)는 R 기반 재현 자료를 제공한다.
+- 원본 데이터셋은 [David Card 웹사이트](https://davidcard.berkeley.edu/data_sets.html)에서 이용할 수 있다.
 
-Setting
+설정
 
-- Treatment group: New Jersey (NJ), which increased its minimum wage.
-- Control group: Pennsylvania (PA), which did not change its minimum wage.
-- Outcome variable: Employment levels in fast-food restaurants.
+- 처치 집단: 최저임금을 인상한 뉴저지주(NJ).
+- 통제 집단: 최저임금을 변경하지 않은 펜실베이니아주(PA).
+- 결과 변수: 패스트푸드 레스토랑의 고용 수준.
 
-The study used a Difference-in-Differences approach to estimate the impact (Table표 30).
+이 연구는 영향을 추정하기 위해 이중차분법 접근법을 사용했다(표 30).
 
-| | State | After (Post) | Before (Pre) | Difference |
+| | 주 | 이후 (Post) | 이전 (Pre) | 차이 |
 |-----------|-------|--------------|--------------|-------------------|
-| Treatment | NJ | A | B | A - B |
-| Control | PA | C | D | C - D |
+| 처치 | NJ | A | B | A - B |
+| 통제 | PA | C | D | C - D |
 | | | A - C | B - D | (A - B) - (C - D) |
-: DiD estimator illustration using a state-level example. 
+: 주 수준 예제를 사용한 DiD 추정량 설명.
 
-where:
+여기서:
 
-- $A - B$ captures the treatment effect plus general time trends.
-- $C - D$ captures only the general time trends.
-- $(A - B) - (C - D)$ isolates the causal effect of the minimum wage increase.
+- $A - B$는 처치 효과와 일반적인 시간 추세를 함께 포착한다.
+- $C - D$는 일반적인 시간 추세만 포착한다.
+- $(A - B) - (C - D)$는 최저임금 인상의 인과 효과를 분리한다.
 
-For the DiD estimator to be valid, the following conditions must hold:
+DiD 추정량이 타당하려면 다음 조건이 성립해야 한다:
 
-1. [Parallel Trends Assumption](#prior-parallel-trends-test)
- - The employment trends in NJ and PA would have been the same in the absence of the policy change.
- - Pre-treatment employment trends should be similar between the two states.
-2. No "Switchers"
- - The policy must not induce restaurants to switch locations between NJ and PA (e.g., a restaurant relocating across the border).
-3. PA as a Valid Counterfactual
- - PA represents what NJ would have looked like had it not changed the minimum wage.
- - The study focuses on bordering counties to increase comparability.
+1. [평행 추세 가정](#prior-parallel-trends-test)
+ - 정책 변화가 없었더라면 NJ와 PA의 고용 추세는 동일했을 것이다.
+ - 처치 전 고용 추세가 두 주 간에 유사해야 한다.
+2. "전환자(Switchers)" 없음
+ - 정책이 레스토랑으로 하여금 NJ와 PA 사이에서 위치를 옮기도록(예: 주 경계를 넘어 이전) 유도해서는 안 된다.
+3. 타당한 반사실로서의 PA
+ - PA는 NJ가 최저임금을 바꾸지 않았더라면 어떤 모습이었을지를 나타낸다.
+ - 이 연구는 비교 가능성을 높이기 위해 경계에 접한 카운티에 초점을 맞춘다.
 
 
-The main regression specification is:
+주요 회귀 모형 명세는 다음과 같다:
 
 $$
 Y_{jt} = \beta_0 + NJ_j \beta_1 + POST_t \beta_2 + (NJ_j \times POST_t)\beta_3+ X_{jt}\beta_4 + \epsilon_{jt}
 $$
 
-where:
+여기서:
 
-- $Y_{jt}$ = Employment in restaurant $j$ at time $t$
-- $NJ_j$ = 1 if restaurant is in NJ, 0 if in PA
-- $POST_t$ = 1 if post-policy period, 0 if pre-policy
-- $(NJ_j \times POST_t)$ = DiD interaction term, capturing the causal effect of NJ's minimum wage increase
-- $X_{jt}$ = Additional controls (optional)
-- $\epsilon_{jt}$ = Error term
+- $Y_{jt}$ = 시점 $t$에서 레스토랑 $j$의 고용
+- $NJ_j$ = 레스토랑이 NJ에 있으면 1, PA에 있으면 0
+- $POST_t$ = 정책 이후 기간이면 1, 정책 이전이면 0
+- $(NJ_j \times POST_t)$ = NJ 최저임금 인상의 인과 효과를 포착하는 DiD 상호작용 항
+- $X_{jt}$ = 추가 통제 변수 (선택 사항)
+- $\epsilon_{jt}$ = 오차항
 
-Notes on Model Specification
+모형 명세에 대한 참고 사항
 
-- $\beta_3$ (DiD coefficient) is the key parameter of interest, representing the causal impact of the policy.
+- $\beta_3$(DiD 계수)은 정책의 인과적 영향을 나타내는 핵심 관심 모수이다.
 
-- $\beta_4$ (controls $X_{jt}$) is not necessary for unbiasedness but improves efficiency.
+- $\beta_4$(통제 변수 $X_{jt}$)는 불편성을 위해 필수적이지는 않지만 효율성을 높인다.
 
-- If we difference out the pre-period ($\Delta Y_{jt} = Y_{j,Post} - Y_{j,Pre}$), we can simplify the model:
+- 처치 전 기간을 차분하면($\Delta Y_{jt} = Y_{j,Post} - Y_{j,Pre}$), 모형을 다음과 같이 단순화할 수 있다:
 
  $$
  \Delta Y_{jt} = \alpha + NJ_j \beta_1 + \epsilon_{jt}
  $$
 
- Here, we no longer need $\beta_2$ for the post-treatment period.
+ 여기서는 처치 후 기간에 대한 $\beta_2$가 더 이상 필요하지 않다.
 
 
-An alternative specification uses high-wage NJ restaurants as a control group, arguing that they were not affected by the minimum wage increase. However:
+대안적 모형 명세는 고임금 NJ 레스토랑을 통제 집단으로 사용하며, 이들이 최저임금 인상의 영향을 받지 않았다고 주장한다. 그러나:
 
-- This approach eliminates cross-state differences, but
-- It may be harder to interpret causality, as the control group is not entirely untreated.
+- 이 접근법은 주 간 차이를 제거하지만,
+- 통제 집단이 완전히 미처치 상태가 아니므로 인과 관계를 해석하기가 더 어려울 수 있다.
 
 
-A common misconception in DiD is that treatment and control groups must have the same baseline levels of the dependent variable (e.g., employment levels). However:
+DiD에 대한 흔한 오해는 처치 집단과 통제 집단이 종속 변수(예: 고용 수준)의 기준 수준이 같아야 한다는 것이다. 그러나:
 
-- DiD only requires parallel trends, meaning the slopes of employment changes should be the same pre-treatment.
-- If pre-treatment trends diverge, this threatens validity.
-- If post-treatment trends converge, it may suggest policy effects rather than pre-trend violations.
+- DiD는 평행 추세만 요구하며, 이는 처치 전 고용 변화의 기울기가 같아야 함을 의미한다.
+- 처치 전 추세가 갈라지면 이는 타당성을 위협한다.
+- 처치 후 추세가 수렴하면 이는 사전 추세 위반이 아니라 정책 효과를 시사할 수 있다.
 
-Is Parallel Trends a Necessary or Sufficient Condition?
+평행 추세는 필요조건인가 충분조건인가?
 
-- Not sufficient: Even if pre-trends are parallel, other confounders could affect results.
-- Not necessary: Parallel trends may emerge only after treatment, depending on behavioral responses.
+- 충분조건이 아니다: 사전 추세가 평행하더라도 다른 교란 요인이 결과에 영향을 미칠 수 있다.
+- 필요조건이 아니다: 행동 반응에 따라 평행 추세가 처치 이후에만 나타날 수도 있다.
 
-Thus, we cannot prove DiD is valid. We can only present evidence that supports the assumptions.
+따라서 우리는 DiD가 타당하다는 것을 증명할 수 없다. 그저 가정을 지지하는 증거를 제시할 수 있을 뿐이다.
 
 
 예제: 성적 정책이 전공 선택에 미치는 영향
 
-butcher2014effects investigate how grading policies influence students' major choices. The central theory is that grading standards vary by discipline, which affects students' decisions.
+butcher2014effects는 성적 정책이 학생들의 전공 선택에 어떻게 영향을 미치는지 조사한다. 핵심 이론은 학문 분야에 따라 채점 기준이 다르며, 이것이 학생들의 결정에 영향을 미친다는 것이다.
 
-The pattern that the highest-achieving students often concentrate in the hard sciences can be rationalized by two mechanisms.
+성취도가 가장 높은 학생들이 이공계(hard sciences)에 집중되는 경향은 두 가지 메커니즘으로 설명할 수 있다.
 
-1. Grading Practices Differ Across Majors
- - In STEM fields, grading is often stricter, meaning professors are less likely to give students the benefit of the doubt.
- - In contrast, softer disciplines (e.g., humanities) may have more lenient grading, raising perceived utility from the major.
-2. Labor Market Incentives
- - Degrees with lower market value (e.g., humanities) may compensate by offering a less demanding academic experience.
- - STEM degrees tend to be more rigorous but provide higher job market returns.
+1. 전공별로 다른 채점 관행
+ - STEM 분야에서는 채점이 더 엄격한 경우가 많아, 교수들이 학생에게 유리한 쪽으로 해석해 줄 가능성이 낮다.
+ - 반면 인문학 같은 분야는 채점이 더 관대할 수 있어 전공으로부터 느끼는 효용을 높인다.
+2. 노동 시장 유인
+ - 시장 가치가 상대적으로 낮은 학위(예: 인문학)는 덜 까다로운 학업 경험을 제공함으로써 이를 보완할 수 있다.
+ - STEM 학위는 더 엄격한 경향이 있지만 더 높은 노동 시장 수익률을 제공한다.
 
 
-To examine how grades influence major selection, the study first estimates an OLS model:
+성적이 전공 선택에 미치는 영향을 살펴보기 위해 이 연구는 먼저 OLS 모형을 추정한다:
 
 $$
 E_{ij} = \beta_0 + X_i \beta_1 + G_j \beta_2 + \epsilon_{ij}
 $$
 
-where:
+여기서:
 
-- $E_{ij}$ = Indicator for whether student $i$ chooses major $j$.
-- $X_i$ = Student-level attributes (e.g., SAT scores, demographics).
-- $G_j$ = Average grade in major $j$.
-- $\beta_2$ = Key coefficient, capturing how grading standards influence major choice.
+- $E_{ij}$ = 학생 $i$가 전공 $j$를 선택했는지 여부 지시 변수.
+- $X_i$ = 학생 수준 속성 (예: SAT 점수, 인구통계 변수).
+- $G_j$ = 전공 $j$의 평균 성적.
+- $\beta_2$ = 채점 기준이 전공 선택에 미치는 영향을 포착하는 핵심 계수.
 
-Potential Biases in $\hat{\beta}_2$:
+$\hat{\beta}_2$의 잠재적 편향:
 
-- Negative Bias: 
- - Departments with lower enrollment rates may offer higher grades to attract students.
- - This endogenous response leads to a downward bias in the OLS estimate.
-- Positive Bias: 
- - STEM majors attract the best students, so their grades would naturally be higher if ability were controlled.
- - If ability is not fully accounted for, $\hat{\beta}_2$ may be upward biased.
+- 음의 편향: 
+ - 등록률이 낮은 학과는 학생을 유치하기 위해 더 높은 성적을 부여할 수 있다.
+ - 이러한 내생적 반응은 OLS 추정치에 하향 편향을 유발한다.
+- 양의 편향: 
+ - STEM 전공은 가장 우수한 학생을 유치하므로 능력을 통제하면 성적이 자연스럽게 높을 것이다.
+ - 능력을 완전히 고려하지 않으면 $\hat{\beta}_2$가 상향 편향될 수 있다.
 
 
-To address potential endogeneity in OLS, the study uses a difference-in-differences approach:
+OLS의 잠재적 내생성을 해결하기 위해 이 연구는 이중차분법 접근법을 사용한다:
 
 $$
 Y_{idt} = \beta_0 + POST_t \beta_1 + Treat_d \beta_2 + (POST_t \times Treat_d)\beta_3 + X_{idt} + \epsilon_{idt}
 $$
 
-where:
+여기서:
 
-- $Y_{idt}$ = Average grade in department $d$ at time $t$ for student $i$.
-- $POST_t$ = 1 if post-policy period, 0 otherwise.
-- $Treat_d$ = 1 if department is treated (i.e., grade policy change), 0 otherwise.
-- $(POST_t \times Treat_d)$ = DiD interaction term, capturing the causal effect of grade policy changes on major choice.
-- $X_{idt}$ = Additional student controls.
+- $Y_{idt}$ = 시점 $t$에서 학과 $d$에 속한 학생 $i$의 평균 성적.
+- $POST_t$ = 정책 이후 기간이면 1, 그렇지 않으면 0.
+- $Treat_d$ = 학과가 처치되었으면(즉, 성적 정책 변화) 1, 그렇지 않으면 0.
+- $(POST_t \times Treat_d)$ = 성적 정책 변화가 전공 선택에 미치는 인과 효과를 포착하는 DiD 상호작용 항.
+- $X_{idt}$ = 추가 학생 통제 변수.
 
 
-| Group | Intercept ($\beta_0$) | Treatment ($\beta_2$) | Post ($\beta_1$) | Interaction ($\beta_3$) |
+| 집단 | 절편 ($\beta_0$) | 처치 ($\beta_2$) | 처치 후 ($\beta_1$) | 상호작용 ($\beta_3$) |
 |-------------------|-----------------------|-----------------------|------------------|-------------------------|
-| Treated, Pre | 1 | 1 | 0 | 0 |
-| Treated, Post | 1 | 1 | 1 | 1 |
-| Control, Pre | 1 | 0 | 0 | 0 |
-| Control, Post | 1 | 0 | 1 | 0 |
-: Group-level design matrix for difference-in-differences. 
+| 처치, 전 | 1 | 1 | 0 | 0 |
+| 처치, 후 | 1 | 1 | 1 | 1 |
+| 통제, 전 | 1 | 0 | 0 | 0 |
+| 통제, 후 | 1 | 0 | 1 | 0 |
+: 이중차분법의 집단 수준 설계 행렬.
 
-Table표 31 shows how we can think about the design matrix for DID.
+표 31은 DID의 설계 행렬을 어떻게 생각할 수 있는지 보여 준다.
 
-- The average pre-period outcome for the control group is given by $\beta_0$.
-- The key coefficient of interest is $\beta_3$, which captures the difference in the post-treatment effect between treated and control groups.
+- 통제 집단의 처치 전 기간 평균 결과는 $\beta_0$로 주어진다.
+- 핵심 관심 계수는 $\beta_3$으로, 처치 집단과 통제 집단 사이의 처치 후 효과 차이를 포착한다.
 
 
-A more flexible specification includes fixed effects:
+더 유연한 모형 명세는 고정 효과를 포함한다:
 
 $$
 Y_{idt} = \alpha_0 + (POST_t \times Treat_d) \alpha_1 + \theta_d + \delta_t + X_{idt} + u_{idt}
 $$
 
-where:
+여기서:
 
-- $\theta_d$ = Department fixed effects (absorbing $Treat_d$).
-- $\delta_t$ = Time fixed effects (absorbing $POST_t$).
-- $\alpha_1$ = Effect of policy change (equivalent to $\beta_3$ in the simpler model).
+- $\theta_d$ = 학과 고정 효과 ($Treat_d$ 흡수).
+- $\delta_t$ = 시간 고정 효과 ($POST_t$ 흡수).
+- $\alpha_1$ = 정책 변화의 효과 (더 단순한 모형의 $\beta_3$과 동등).
 
-Why Use Fixed Effects?
+고정 효과를 사용하는 이유?
 
-- More flexible specification: 
- - Instead of assuming a uniform treatment effect across groups, this model allows for department-specific differences ($\theta_d$) and time-specific shocks ($\delta_t$).
-- Higher degrees of freedom: 
- - Fixed effects absorb variation that would otherwise be attributed to $POST_t$ and $Treat_d$, making the estimation more efficient.
+- 더 유연한 모형 명세: 
+ - 집단 간 동일한 처치 효과를 가정하는 대신, 이 모형은 학과별 차이($\theta_d$)와 시점별 충격($\delta_t$)을 허용한다.
+- 더 높은 자유도: 
+ - 고정 효과는 그렇지 않으면 $POST_t$와 $Treat_d$에 귀속되었을 변이를 흡수해 추정을 더 효율적으로 만든다.
 
-Interpretation of Results
+결과 해석
 
-- If $\alpha_1 > 0$, then the policy increased grades in treated departments.
-- If $\alpha_1 < 0$, then the policy decreased grades in treated departments.
+- $\alpha_1 > 0$이면 정책이 처치 학과의 성적을 높인 것이다.
+- $\alpha_1 < 0$이면 정책이 처치 학과의 성적을 낮춘 것이다.
 
 
 ### 단일 차분
 
-The regression formula is as follows liaukonyte2023frontiers:
+회귀 공식은 다음과 같다 (liaukonyte2023frontiers):
 
 $$
 y_{ut} = \beta \text{Post}_t + \gamma_u + \gamma_w(t) + \gamma_l + \gamma_g(u)p(t) + \epsilon_{ut}
 $$
 
-where
+여기서
 
-- $y_{ut}$: Outcome of interest for unit u in time t.
-- $\text{Post}_t$: Dummy variable representing a specific post-event period.
-- $\beta$: Coefficient measuring the average change in the outcome after the event relative to the pre-period.
-- $\gamma_u$: Fixed effects for each unit.
-- $\gamma_w(t)$: Time-specific fixed effects to account for periodic variations.
-- $\gamma_l$: Dummy variable for a specific significant period (e.g., a major event change).
-- $\gamma_g(u)p(t)$: Group x period fixed effects for flexible trends that may vary across different categories (e.g., geographical regions) and periods.
-- $\epsilon_{ut}$: Error term.
+- $y_{ut}$: 시점 $t$에서 단위 $u$의 관심 결과.
+- $\text{Post}_t$: 특정 사건 이후 기간을 나타내는 더미 변수.
+- $\beta$: 처치 전 기간 대비 사건 이후 결과의 평균 변화를 측정하는 계수.
+- $\gamma_u$: 각 단위에 대한 고정 효과.
+- $\gamma_w(t)$: 주기적 변동을 설명하기 위한 시점별 고정 효과.
+- $\gamma_l$: 특정 중요 기간(예: 주요 사건 변화)에 대한 더미 변수.
+- $\gamma_g(u)p(t)$: 서로 다른 범주(예: 지리적 지역)와 기간에 걸쳐 달라질 수 있는 유연한 추세를 위한 집단 × 기간 고정 효과.
+- $\epsilon_{ut}$: 오차항.
 
-This model can be used to analyze the impact of an event on the outcome of interest while controlling for various fixed effects and time-specific variations, but using units themselves pre-treatment as controls.
+이 모형은 다양한 고정 효과와 시점별 변동을 통제하면서 단위 자체의 처치 전 상태를 통제 집단으로 삼아 사건이 관심 결과에 미치는 영향을 분석하는 데 사용할 수 있다.
 
 
-### Two-Way Fixed Effects 
+### 이원 고정효과 모형
 
-A generalization of the [Difference-in-Differences](#sec-difference-in-differences) model is the two-way fixed effects (TWFE) model, which accounts for multiple groups and multiple time periods by including both unit and time fixed effects. In practice, TWFE is frequently used to estimate causal effects in panel data settings. However, it is not a design-based, non-parametric causal estimator (imai2021use), and it can suffer from severe biases if the treatment effect is heterogeneous across units or time.
+[이중차분법](#sec-difference-in-differences) 모형의 일반화인 이원 고정효과(TWFE) 모형은 단위 고정 효과와 시간 고정 효과를 모두 포함하여 다수의 집단과 다수의 시점을 고려한다. 실제로 TWFE는 패널 데이터 환경에서 인과 효과를 추정하는 데 자주 사용된다. 그러나 이는 설계 기반의 비모수적 인과 추정량이 아니며(imai2021use), 처치 효과가 단위나 시간에 따라 이질적일 경우 심각한 편향을 겪을 수 있다.
 
-When applying TWFE to datasets with multiple treatment groups and staggered treatment timing, the estimated causal coefficient is a weighted average of all possible two-group, two-period DiD comparisons. Crucially, some of these weights can be negative (goodman2021difference), which leads to potential biases. The weighting scheme depends on:
+다수의 처치 집단과 시차 처치 시점이 있는 데이터셋에 TWFE를 적용하면, 추정된 인과 계수는 가능한 모든 2집단·2기간 DiD 비교의 가중 평균이 된다. 결정적으로 이러한 가중치 중 일부는 음수일 수 있으며(goodman2021difference), 이는 잠재적 편향으로 이어진다. 가중치 체계는 다음에 따라 달라진다:
 
-- Group sizes
-- Variation in treatment timing
-- Placement in the middle of the panel (units in the middle tend to get the highest weight)
+- 집단 크기
+- 처치 시점의 변이
+- 패널 중앙에의 위치 (중앙에 있는 단위가 가장 큰 가중치를 받는 경향이 있음)
 
 
 #### 표준 이원 고정효과 모형
 
-The canonical TWFE model is typically written as:
+전형적인 TWFE 모형은 보통 다음과 같이 쓴다:
 
 $$
 Y_{it} = \alpha_i + \lambda_t + \tau W_{it} + \beta X_{it} + \epsilon_{it},
 $$
 
-where:
+여기서:
 
-- $Y_{it}$ = Outcome for unit $i$ at time $t$
+- $Y_{it}$ = 시점 $t$에서 단위 $i$의 결과
 
-- $\alpha_i$ = Unit fixed effect
+- $\alpha_i$ = 단위 고정 효과
 
-- $\lambda_t$ = Time fixed effect
+- $\lambda_t$ = 시간 고정 효과
 
-- $\tau$ = Causal effect of treatment
+- $\tau$ = 처치의 인과 효과
 
-- $W_{it}$ = Treatment indicator ($1$ if treated, $0$ otherwise)
+- $W_{it}$ = 처치 지시 변수 (처치 시 $1$, 그렇지 않으면 $0$)
 
-- $X_{it}$ = Covariates
+- $X_{it}$ = 공변량
 
-- $\epsilon_{it}$ = Error term
+- $\epsilon_{it}$ = 오차항
 
-An illustrative TWFE event-study model (stevenson2006bargaining):
+예시용 TWFE 사건 연구 모형(stevenson2006bargaining):
 
 $$ \begin{aligned} Y_{it} &= \sum_{k} \beta_{k} \cdot Treatment_{it}^{k} + \eta_{i} + \lambda_{t} + Controls_{it} + \epsilon_{it}, \end{aligned} $$
 
-where:
+여기서:
 
-- $Treatment_{it}^k$: Indicator for whether unit $i$ is in its $k$-th year relative to treatment at time $t$.
+- $Treatment_{it}^k$: 시점 $t$에서 단위 $i$가 처치 대비 $k$번째 연도에 있는지 나타내는 지시 변수.
 
-- $\eta_i$: Unit fixed effects, controlling for time-invariant unobserved heterogeneity.
+- $\eta_i$: 단위 고정 효과 (시간에 따라 변하지 않는 미관찰 이질성 통제).
 
-- $\lambda_t$: Time fixed effects, capturing overall macro shocks.
+- $\lambda_t$: 시간 고정 효과 (전반적인 거시 충격 포착).
 
-- Standard Errors: Typically clustered at the group or cohort level.
+- 표준오차: 보통 집단 또는 코호트 수준에서 군집화한다.
 
-Usually, researchers drop the period immediately before treatment ($k=-1$) to avoid collinearity. However, dropping this or another period inappropriately can shift or bias the estimates.
+보통 연구자는 공선성을 피하기 위해 처치 직전 기간($k=-1$)을 제외한다. 그러나 이 기간이나 다른 기간을 부적절하게 제외하면 추정치가 이동하거나 편향될 수 있다.
 
-When there are only two time periods $(T=2)$, TWFE simplifies to the [traditional DiD model](#sec-simple-difference-in-differences). Under homogeneous treatment effects and if the [parallel trends assumption](#prior-parallel-trends-test) holds, $\hat{\tau}_{OLS}$ is unbiased. Specifically, the model assumes (imai2021use):
+시점이 두 개뿐일 때$(T=2)$, TWFE는 [전통적 DiD 모형](#sec-simple-difference-in-differences)으로 단순화된다. 동질적 처치 효과 하에서 [평행 추세 가정](#prior-parallel-trends-test)이 성립하면 $\hat{\tau}_{OLS}$는 불편이다. 구체적으로 이 모형은 다음을 가정한다(imai2021use):
 
-1. Homogeneous treatment effects across units and time periods, meaning:
- - No dynamic treatment effects (i.e., treatment effects do not evolve over time).
- - The treatment effect is constant across units (goodman2021difference; de2020two; sun2021estimating; borusyak2024revisiting).
-2. [Parallel trends assumption](#prior-parallel-trends-test)
-3. Linear additive effects are valid (imai2021use).
+1. 단위와 시점에 걸쳐 동질적인 처치 효과, 즉:
+ - 동태적 처치 효과 없음 (처치 효과가 시간에 따라 변하지 않음).
+ - 처치 효과가 단위에 걸쳐 일정함 (goodman2021difference; de2020two; sun2021estimating; borusyak2024revisiting).
+2. [평행 추세 가정](#prior-parallel-trends-test)
+3. 선형 가법 효과가 타당함 (imai2021use).
 
-However, in practice, treatment effects are often heterogeneous. If effects vary by cohort or over time, then standard TWFE estimates can be biased, particularly when there is staggered adoption or dynamic treatment effects (goodman2021difference; de2020two; sun2021estimating; borusyak2024revisiting). Hence, to use the TWFE, we actually have to argue why the effects are homogeneous to justify TWFE use:
+그러나 실제로 처치 효과는 이질적인 경우가 많다. 효과가 코호트나 시간에 따라 달라진다면, 특히 시차 채택이나 동태적 처치 효과가 있을 때 표준 TWFE 추정치는 편향될 수 있다(goodman2021difference; de2020two; sun2021estimating; borusyak2024revisiting). 따라서 TWFE를 사용하려면 그 사용을 정당화하기 위해 왜 효과가 동질적인지 논증해야 한다:
 
-- Assess treatment heterogeneity: If heterogeneity exists, TWFE may produce biased estimates. Researchers should:
- - Plot treatment timing across units.
- - Decompose the treatment effect using the [Goodman-Bacon decomposition](#sec-goodman-bacon-decomposition) to identify negative weights.
- - Check the proportion of never-treated observations: When 80% or more of the sample is never treated, TWFE bias is negligible.
- - Beware of bias worsening with long-run effects.
-- Dropping relative time periods: 
- - If all units eventually receive treatment, two relative time periods must be dropped to avoid multicollinearity.
- - Some software packages drop periods randomly; if a post-treatment period is dropped, bias may result.
- - The standard approach is to drop periods -1 and -2.
-- Sources of treatment heterogeneity: 
- - Delayed treatment effects: The impact of treatment may take time to manifest.
- - Evolving effects: Treatment effects can increase or change over time (e.g., phase-in effects).
+- 처치 이질성 평가: 이질성이 존재하면 TWFE가 편향된 추정치를 낳을 수 있다. 연구자는 다음을 수행해야 한다:
+ - 단위별 처치 시점을 시각화한다.
+ - [Goodman-Bacon 분해](#sec-goodman-bacon-decomposition)를 사용해 처치 효과를 분해하고 음의 가중치를 식별한다.
+ - 미처치(never-treated) 관측치 비율 확인: 표본의 80% 이상이 한 번도 처치받지 않은 경우 TWFE 편향은 무시할 만하다.
+ - 장기 효과에서 편향이 악화되는 점을 주의한다.
+- 상대 시간 기간 제외: 
+ - 모든 단위가 결국 처치를 받게 되는 경우 다중공선성을 피하기 위해 두 개의 상대 시간 기간을 제외해야 한다.
+ - 일부 소프트웨어 패키지는 기간을 무작위로 제외하며, 처치 후 기간이 제외되면 편향이 발생할 수 있다.
+ - 표준 접근법은 기간 -1과 -2를 제외하는 것이다.
+- 처치 이질성의 원천: 
+ - 지연된 처치 효과: 처치의 영향이 나타나기까지 시간이 걸릴 수 있다.
+ - 변화하는 효과: 처치 효과가 시간에 따라 증가하거나 달라질 수 있다 (예: 단계적 도입 효과).
 
 
-TWFE compares different types of treatment/control groups:
+TWFE는 서로 다른 유형의 처치/통제 집단을 비교한다:
 
-- Valid comparisons: 
- - Newly treated units vs. control units
- - Newly treated units vs. not-yet treated units
-- Problematic comparisons: 
- - Newly treated units vs. already treated units (since already treated units do not represent the correct counterfactual).
- - Strict exogeneity violations: 
- - Presence of time-varying confounders
- - Feedback from past outcomes to treatment (imai2019should)
- - Functional form restrictions: 
- - Assumes treatment effect homogeneity.
- - No carryover effects or anticipation effects (imai2019should).
+- 타당한 비교: 
+ - 새로 처치된 단위 대 통제 단위
+ - 새로 처치된 단위 대 아직 처치되지 않은 단위
+- 문제가 되는 비교: 
+ - 새로 처치된 단위 대 이미 처치된 단위 (이미 처치된 단위는 올바른 반사실을 나타내지 않기 때문).
+ - 강외생성 위반: 
+ - 시간에 따라 변하는 교란 변수의 존재
+ - 과거 결과에서 처치로의 피드백 (imai2019should)
+ - 함수 형태 제약: 
+ - 처치 효과 동질성을 가정한다.
+ - 이월 효과나 기대 효과가 없다고 가정한다 (imai2019should).
 
 
 #### TWFE의 한계
 
-TWFE inherits its appeal from a deceptively simple promise: absorb unit and time effects, and the residual variation that survives identifies the causal coefficient. That promise holds when treatment effects are constant. Once effects vary across units or evolve over time, the residual variation no longer maps cleanly onto a single causal quantity. The price of using a one-coefficient model on a many-coefficient world shows up as bias, not as obvious model failure, which is why these limitations were under-appreciated for years.
+TWFE의 매력은 겉보기에 단순한 약속에서 나온다: 단위와 시간 효과를 흡수하면 살아남은 잔차 변이가 인과 계수를 식별한다는 것이다. 이 약속은 처치 효과가 일정할 때 성립한다. 하지만 효과가 단위에 따라 달라지거나 시간에 따라 전개되기 시작하면, 잔차 변이는 더 이상 단일한 인과적 양으로 깔끔하게 대응되지 않는다. 여러 계수가 존재하는 세계에 단일 계수 모형을 사용한 대가는 명백한 모형 실패가 아니라 편향으로 나타나며, 바로 이 때문에 이러한 한계가 수년 동안 과소평가되어 왔다.
 
-The strong assumptions that TWFE rides on can be enumerated as follows:
+TWFE가 의존하는 강한 가정들은 다음과 같이 열거할 수 있다:
 
-- No dynamic treatment effects: The model requires that the treatment effect not evolve over time.
-- No unit-level differences: The treatment effect must be constant across all units.
-- Linear additive effects: TWFE assumes that the underlying data-generating process is captured by additive fixed effects plus a constant treatment effect (imai2021use).
+- 동태적 처치 효과 없음: 모형은 처치 효과가 시간에 따라 전개되지 않을 것을 요구한다.
+- 단위 수준 차이 없음: 처치 효과가 모든 단위에서 일정해야 한다.
+- 선형 가법 효과: TWFE는 기저 데이터 생성 과정이 가법적 고정 효과와 일정한 처치 효과로 포착된다고 가정한다(imai2021use).
 
-If any of these assumptions are violated, TWFE can produce biased estimates. The mechanics of the bias are worth pausing on, because they motivate every modern remedy discussed below. When treatment is staggered, the regression coefficient is an implicit average of many smaller two-by-two comparisons, and the weights attached to those comparisons are determined by panel structure rather than by what the researcher cares about. Symptoms include:
+이러한 가정 중 하나라도 위반되면 TWFE는 편향된 추정치를 낳을 수 있다. 편향의 작동 방식은 아래에서 다룰 모든 현대적 해결책의 동기가 되므로 잠시 짚어볼 가치가 있다. 처치가 시차적으로 이루어지면 회귀 계수는 더 작은 수많은 2×2 비교의 암묵적 평균이 되며, 그 비교들에 부여되는 가중치는 연구자가 관심 있는 대상이 아니라 패널 구조에 의해 결정된다. 그 증상은 다음과 같다:
 
-- Negative weights and biased estimates: With multiple groups and staggered timing, the TWFE estimate becomes a complicated average of "two-group, two-period" DiD comparisons, some of which can receive negative weights (goodman2021difference).
-- Bias from dropped relative-time periods: If all units eventually get treated, software often drops a reference period (or periods) to avoid multicollinearity. If the dropped period is post-treatment, the bias can worsen. Researchers often drop relative time $-1$ or $-2$.
-- Delayed or evolving treatment effects: If the effect of treatment takes time to manifest or changes over time, TWFE's single coefficient $\tau$ can be misleading.
+- 음의 가중치와 편향된 추정치: 다수의 집단과 시차 시점이 있으면 TWFE 추정치는 "2집단, 2기간" DiD 비교의 복잡한 평균이 되며, 그중 일부는 음의 가중치를 받을 수 있다(goodman2021difference).
+- 제외된 상대 시간 기간으로 인한 편향: 모든 단위가 결국 처치를 받으면 소프트웨어는 다중공선성을 피하기 위해 준거 기간(들)을 제외하는 경우가 많다. 제외된 기간이 처치 후 기간이면 편향이 악화될 수 있다. 연구자들은 흔히 상대 시간 $-1$ 또는 $-2$를 제외한다.
+- 지연되거나 변화하는 처치 효과: 처치 효과가 나타나기까지 시간이 걸리거나 시간에 따라 변하면 TWFE의 단일 계수 $\tau$는 오해를 불러일으킬 수 있다.
 
-When two time periods only exist, TWFE collapses back to the [traditional DiD model](#sec-simple-difference-in-differences), making these problems far less severe. But as soon as one moves beyond a single treatment period or has variation in treatment timing, these issues become critical. The same logic surfaces in [Multiple Periods and Variation in Treatment Timing](#sec-multiple-periods-and-variation-in-treatment-timing), where staggered adoption is the rule rather than the exception, and these failure modes have spawned a whole generation of estimators (see [Modern Estimators for Staggered Adoption](#sec-modern-estimators-for-staggered-adoption) and [Modern Concerns in DiD](#sec-modern-concerns-in-did)).
+시점이 두 개뿐일 때 TWFE는 [전통적 DiD 모형](#sec-simple-difference-in-differences)으로 되돌아가며 이러한 문제는 훨씬 덜 심각해진다. 그러나 단일 처치 기간을 넘어서거나 처치 시점에 변이가 생기면 이러한 문제는 결정적으로 중요해진다. 이와 동일한 논리가 시차 채택이 예외가 아니라 규칙인 [다기간 및 처치 시점의 변이](#sec-multiple-periods-and-variation-in-treatment-timing)에서 나타나며, 이러한 실패 양식은 새로운 세대의 추정량들을 낳았다([시차 채택을 위한 현대적 추정량](#sec-modern-estimators-for-staggered-adoption) 및 [DiD에서의 현대적 주요 쟁점](#sec-modern-concerns-in-did) 참조).
 
-Several authors (sun2021estimating; callaway2021difference; goodman2021difference) have catalogued concrete pathologies of TWFE DiD regressions under staggered adoption:
+여러 저자(sun2021estimating; callaway2021difference; goodman2021difference)는 시차 채택 하에서 TWFE DiD 회귀의 구체적인 병리 현상을 정리했다:
 
-- Cohort mixing: The regression unintentionally compares newly treated units to already treated units, conflating post-treatment behavior of early adopters with the pre-treatment trends of later adopters.
-- Negative weights: Some group comparisons receive negative weights, which can reverse the sign of the overall estimate.
-- Spurious pre-treatment leads: Leads may appear non-zero if earlier-treated groups remain in the sample as implicit "controls" while later adopters are still untreated.
-- Compounding long-run bias: Heterogeneity in lagged (long-run) effects accumulates as the panel lengthens, so longer windows do not necessarily produce cleaner estimates.
+- 코호트 혼합: 회귀가 의도치 않게 새로 처치된 단위를 이미 처치된 단위와 비교해, 조기 채택자의 처치 후 행동을 후기 채택자의 처치 전 추세와 뒤섞는다.
+- 음의 가중치: 일부 집단 비교가 음의 가중치를 받아 전체 추정치의 부호를 뒤집을 수 있다.
+- 허위 처치 전 선행 항: 먼저 처치된 집단이 후기 채택자가 아직 미처치 상태인 동안 암묵적 "통제 집단"으로 표본에 남아 있으면 선행 항이 0이 아닌 것처럼 나타날 수 있다.
+- 장기 편향의 누적: 패널이 길어질수록 시차(장기) 효과의 이질성이 누적되므로, 더 긴 기간이 반드시 더 깔끔한 추정치를 만들어 내지는 않는다.
 
-The empirical stakes are substantial. In fields such as finance and accounting, [newer estimators](#sec-modern-estimators-for-staggered-adoption) often reveal null or much smaller effects than standard TWFE once bias is properly accounted for (baker2022much). Substantial portions of these literatures have had to revisit headline results, which underscores the importance of the diagnostics in the next subsection.
+실증적 파급력은 상당하다. 재무와 회계 같은 분야에서는 편향을 적절히 고려하면 [새로운 추정량](#sec-modern-estimators-for-staggered-adoption)이 표준 TWFE보다 효과가 없거나 훨씬 작은 효과를 드러내는 경우가 많다(baker2022much). 이 분야 문헌의 상당 부분이 핵심 결과를 다시 검토해야 했으며, 이는 다음 소절의 진단이 얼마나 중요한지 강조한다.
 
 
 #### TWFE 편향 진단 및 해결
 
-Before reaching for a sophisticated alternative estimator, it pays to ask how badly TWFE is actually misbehaving in the design at hand. The diagnostics below answer that question with progressively heavier machinery, beginning with a picture of the data and ending with a formal decomposition of the regression coefficient itself. Researchers should treat these as a sequence: a quick visual check tells you whether to worry, the share of never-treated units tells you how much room there is for negative weights, and the [Goodman-Bacon Decomposition](#sec-goodman-bacon-decomposition) tells you which two-by-two comparisons are doing the damage.
+정교한 대안 추정량에 손을 뻗기 전에, 현재 설계에서 TWFE가 실제로 얼마나 심하게 잘못 작동하고 있는지 먼저 물어보는 것이 이롭다. 아래 진단들은 데이터 그림에서 시작해 회귀 계수 자체의 공식적인 분해로 끝나는 점진적으로 더 정교한 도구를 사용해 그 질문에 답한다. 연구자는 이를 순서대로 다루어야 한다: 빠른 시각적 점검은 걱정해야 할지 알려 주고, 미처치 단위 비율은 음의 가중치가 생길 여지가 얼마나 되는지 알려 주며, [Goodman-Bacon 분해](#sec-goodman-bacon-decomposition)는 어떤 2×2 비교가 문제를 일으키고 있는지 알려 준다.
 
-1. [Goodman-Bacon Decomposition](#sec-goodman-bacon-decomposition)
+1. [Goodman-Bacon 분해](#sec-goodman-bacon-decomposition)
 
-- Purpose: Decomposes the TWFE DiD estimate into the sum of all two-group, two-period comparisons.
-- Insight: Reveals which comparisons have negative weights and how much each comparison contributes to the overall estimate (goodman2021difference).
-- Implementation: Identify subgroups by treatment timing, then examine each group-time pair to see how it contributes to the aggregate TWFE coefficient.
-- When it is decisive: If the decomposition shows that "already-treated as control" comparisons receive substantial weight, TWFE is structurally compromised and a remedy from the next subsection is warranted.
+- 목적: TWFE DiD 추정치를 모든 2집단, 2기간 비교의 합으로 분해한다.
+- 통찰: 어떤 비교가 음의 가중치를 갖는지, 각 비교가 전체 추정치에 얼마나 기여하는지 드러낸다(goodman2021difference).
+- 구현: 처치 시점별로 하위 집단을 식별한 뒤 각 집단-시점 쌍이 전체 TWFE 계수에 어떻게 기여하는지 살펴본다.
+- 결정적인 경우: 분해 결과 "이미 처치된 단위를 통제 집단으로 삼는" 비교가 상당한 가중치를 받는다면 TWFE는 구조적으로 훼손된 것이며 다음 소절의 해결책이 필요하다.
 
-2. [Plotting Treatment Timing](#sec-visualization-did)
+2. [처치 시점 시각화](#sec-visualization-did)
 
-- Visual inspection: Always plot the distribution of treatment timing across units.
-- High risk of bias: If treatment is staggered and many units differ in their adoption times, standard TWFE will often be biased.
-- Cheap and informative: This step takes minutes, costs nothing, and frequently changes which estimator a careful researcher reaches for next.
+- 시각적 점검: 항상 단위별 처치 시점 분포를 그려 본다.
+- 높은 편향 위험: 처치가 시차적으로 이루어지고 많은 단위의 채택 시점이 다르다면 표준 TWFE는 편향되는 경우가 많다.
+- 저렴하고 유익함: 이 단계는 몇 분밖에 걸리지 않고 비용이 들지 않으며, 신중한 연구자가 다음에 어떤 추정량을 선택할지를 자주 바꿔 놓는다.
 
-3. Assessing Treatment Heterogeneity Directly
+3. 처치 이질성을 직접 평가
 
-- Check for variation in effects: If there is a theoretical or empirical reason to believe that treatment effects differ by subgroup or over time, TWFE might not be appropriate.
-- Size of never-treated sample: When 80% or more of the sample is never treated, the potential for bias in TWFE is smaller because the regression leans heavily on clean treated-versus-never-treated comparisons. Large shares of treated units with varied adoption times raise red flags.
-- Long-run effects: Bias can worsen if the treatment effect accumulates or changes over time, since the coefficient on the treatment indicator averages early and late dynamics with weights chosen by the panel rather than by the researcher.
+- 효과 변이 확인: 처치 효과가 하위 집단이나 시간에 따라 다를 것이라는 이론적 또는 실증적 이유가 있다면 TWFE는 적절하지 않을 수 있다.
+- 미처치 표본의 크기: 표본의 80% 이상이 한 번도 처치받지 않은 경우 회귀가 깔끔한 처치-대-미처치 비교에 크게 의존하므로 TWFE 편향 가능성이 더 작다. 채택 시점이 다양한 처치 단위의 비율이 크면 경고 신호가 켜진다.
+- 장기 효과: 처치 효과가 시간에 따라 누적되거나 변하면 처치 지시 변수 계수가 연구자가 아니라 패널이 정한 가중치로 초기와 후기 동태를 평균 내기 때문에 편향이 악화될 수 있다.
 
-If the diagnostics suggest that TWFE is mildly biased, an event-study specification with carefully chosen reference periods may suffice. If they suggest a structural problem, the remedies in the next subsection become necessary rather than optional.
+진단 결과 TWFE가 경미하게 편향된 것으로 나타나면 준거 기간을 신중하게 선택한 사건 연구 모형 명세로 충분할 수 있다. 구조적 문제를 시사한다면 다음 소절의 해결책은 선택이 아니라 필수가 된다.
 
 
-##### Goodman-Bacon Decomposition 
+##### Goodman-Bacon 분해
 
-The Goodman-Bacon decomposition (goodman2021difference) is a powerful diagnostic tool for understanding the [TWFE](#sec-two-way-fixed-effects) estimator in settings with [staggered treatment adoption](#sec-staggered-difference-in-differences). This approach clarifies how the TWFE DiD estimate is a weighted average of many 2×2 difference-in-differences comparisons between groups treated at different times (or never treated).
+Goodman-Bacon 분해(goodman2021difference)는 [시차 처치 채택](#sec-staggered-difference-in-differences) 환경에서 [TWFE](#sec-two-way-fixed-effects) 추정량을 이해하기 위한 강력한 진단 도구이다. 이 접근법은 TWFE DiD 추정치가 서로 다른 시점에 처치된 집단(또는 한 번도 처치되지 않은 집단) 간의 수많은 2×2 이중차분 비교의 가중 평균임을 명확히 해 준다.
 
 <!-- For an excellent set of explanatory slides by the author, [see here](https://www.stata.com/meeting/chicago19/slides/chicago19_Goodman-Bacon.pdf). -->
 
-Key Takeaways
+핵심 요점
 
-- A pairwise DiD estimate ($\tau$) receives more weight when:
- - The treatment happens closer to the midpoint of the observation window.
- - The comparison involves more observations (e.g., more units or more years).
-- Comparisons between early-treated and later-treated groups can produce negative weights, potentially biasing the aggregate TWFE estimate.
+- 쌍별 DiD 추정치($\tau$)는 다음일 때 더 큰 가중치를 받는다:
+ - 처치가 관찰 기간의 중간 시점에 더 가까울 때.
+ - 비교에 더 많은 관측치(예: 더 많은 단위 또는 더 많은 연도)가 포함될 때.
+- 조기 처치 집단과 후기 처치 집단 간의 비교는 음의 가중치를 만들어 전체 TWFE 추정치를 편향시킬 수 있다.
 
-We illustrate the decomposition using the `castle` dataset from the `bacondecomp` package:
+`bacondecomp` 패키지의 `castle` 데이터셋을 사용해 분해를 예시해 보자:
 
 ```r
 library(bacondecomp)
@@ -39176,7 +39174,7 @@ castle <- bacondecomp::castle %>%
 head(castle)
 ```
 
-Running the Goodman-Bacon Decomposition
+Goodman-Bacon 분해 실행
 
 ```r
 ## Apply Goodman-Bacon decomposition
@@ -39192,7 +39190,7 @@ weighted_avg <- sum(df_bacon$estimate * df_bacon$weight)
 weighted_avg
 ```
 
-Comparing with the TWFE Estimate
+TWFE 추정치와 비교
 
 ```r
 library(broom)
@@ -39226,167 +39224,167 @@ ggplot(df_bacon) +
 
 
 
-Interpretation and Practical Implications
+해석 및 실무적 함의
 
-- Purpose: Decomposes the TWFE DiD estimate into the sum of all two-group, two-period comparisons.
-- Insight: Reveals how much each comparison contributes to the overall estimate and whether any have negative or misleading effects.
-- Implementation: 
- - Identify subgroups by treatment timing.
- - Compute DiD for each 2×2 comparison (early vs. late, late vs. never, etc.).
- - Evaluate how these contribute to the final TWFE estimate.
+- 목적: TWFE DiD 추정치를 모든 2집단, 2기간 비교의 합으로 분해한다.
+- 통찰: 각 비교가 전체 추정치에 얼마나 기여하는지, 음수이거나 오해를 불러일으키는 효과가 있는지 드러낸다.
+- 구현: 
+ - 처치 시점별로 하위 집단을 식별한다.
+ - 각 2×2 비교(조기 대 후기, 후기 대 미처치 등)에 대해 DiD를 계산한다.
+ - 이들이 최종 TWFE 추정치에 어떻게 기여하는지 평가한다.
 
-When time-varying covariates are included that allow for identification within treatment timing groups, certain problematic comparisons (like "early vs. late") may no longer influence the TWFE estimator directly. These scenarios may collapse into simpler within-group estimates, improving identification (Table표 32).
+처치 시점 집단 내에서의 식별을 가능하게 하는 시변 공변량이 포함되면 특정 문제가 되는 비교("조기 대 후기" 등)가 더 이상 TWFE 추정량에 직접 영향을 미치지 않을 수 있다. 이러한 상황은 더 단순한 집단 내 추정치로 축약되어 식별을 개선할 수 있다(표 32).
 
-| Comparison Type | Description | Common Issue |
+| 비교 유형 | 설명 | 흔한 문제 |
 |---------------------|------------------------------------------------|-----------------------|
-| Treated vs. Never | Clean comparisons if never-treated units exist | Often reliable |
-| Early vs. Late | Later group is control in earlier period | May introduce bias |
-| Late vs. Early | Early group is control in later period | May reverse causality |
-| Treated vs. Treated | Within-treatment variation by timing | Sensitive to dynamics |
-: Goodman-Bacon comparison types. 
+| 처치 대 미처치 | 미처치 단위가 존재할 때의 깔끔한 비교 | 대체로 신뢰할 수 있음 |
+| 조기 대 후기 | 초기 기간에는 후기 집단이 통제 집단 | 편향을 유발할 수 있음 |
+| 후기 대 조기 | 후기 기간에는 조기 집단이 통제 집단 | 인과 방향을 뒤집을 수 있음 |
+| 처치 대 처치 | 시점에 따른 처치 집단 내 변이 | 동태에 민감함 |
+: Goodman-Bacon 비교 유형.
 
 
-#### Remedies for TWFE's Shortcomings
+#### TWFE의 단점에 대한 해결책
 
-The estimators surveyed here all share a single ambition: recover an interpretable average treatment effect when treatment is staggered, treatment effects are heterogeneous, and dynamics matter. They differ in what data they need, what they assume, and what they deliver. Rather than treat the list as a menu of independent tools, it helps to keep three questions in mind while reading. First, does the design have a meaningful pool of never-treated (or not-yet-treated) units? Second, do treatment effects evolve with exposure length, and is that dynamic itself the object of interest? Third, can units toggle treatment on and off, or is treatment an absorbing state? The answers narrow the field quickly and motivate the cross-references at the end of the subsection (see also [Modern Estimators for Staggered Adoption](#sec-modern-estimators-for-staggered-adoption) and [Modern Concerns in DiD](#sec-modern-concerns-in-did)).
+여기서 살펴보는 추정량들은 모두 하나의 목표를 공유한다: 처치가 시차적으로 이루어지고 처치 효과가 이질적이며 동태가 중요할 때 해석 가능한 평균 처치 효과를 복원하는 것이다. 이들은 필요한 데이터, 가정, 그리고 산출하는 결과에서 차이가 난다. 이 목록을 독립적인 도구들의 메뉴처럼 여기기보다는 읽는 동안 세 가지 질문을 염두에 두는 것이 도움이 된다. 첫째, 설계에 의미 있는 규모의 미처치(never-treated 또는 not-yet-treated) 단위가 있는가? 둘째, 처치 효과가 노출 기간에 따라 전개되며 그 동태 자체가 관심 대상인가? 셋째, 단위가 처치를 켰다 껐다 할 수 있는가, 아니면 처치가 흡수 상태(absorbing state)인가? 이 질문에 답하면 선택지가 빠르게 좁혀지며 소절 끝부분의 상호 참조로 이어진다([시차 채택을 위한 현대적 추정량](#sec-modern-estimators-for-staggered-adoption) 및 [DiD에서의 현대적 주요 쟁점](#sec-modern-concerns-in-did) 참조).
 
-The core idea uniting the estimators below is to disaggregate the single TWFE coefficient into well-defined building blocks (typically group-time or cohort-time effects), estimate each block from comparisons that are guaranteed to be clean, and only then aggregate using transparent weights. Stated this way, modern DiD looks less like a zoo of competing methods and more like one strategy with several flavors.
+아래 추정량들을 하나로 묶는 핵심 아이디어는 단일 TWFE 계수를 잘 정의된 구성 요소(보통 집단-시점 또는 코호트-시점 효과)로 분해하고, 깔끔함이 보장되는 비교로부터 각 요소를 추정한 뒤에야 투명한 가중치를 사용해 집계하는 것이다. 이렇게 보면 현대적 DiD는 서로 경쟁하는 방법들의 동물원이라기보다 여러 변형을 가진 하나의 전략에 가깝다.
 
-1. [Group-Time Average Treatment Effects](#sec-group-time-average-treatment-effects-callaway2021difference)
+1. [집단-시점 평균 처치 효과](#sec-group-time-average-treatment-effects-callaway2021difference)
 
-callaway2021difference propose a two-step approach:
+callaway2021difference는 2단계 접근법을 제안한다:
 
-1. Group-time treatment effects: In each time period, estimate the effect for the cohort that first received treatment in that period (compared to a never-treated group).
-2. Aggregate: Use a bootstrap procedure to account for autocorrelation and clustering, then aggregate across groups.
+1. 집단-시점 처치 효과: 각 시점에서 (미처치 집단과 비교하여) 그 시점에 처음 처치를 받은 코호트의 효과를 추정한다.
+2. 집계: 자기상관과 군집화를 고려하기 위해 부트스트랩 절차를 사용한 뒤 집단 간에 집계한다.
 
-- Advantages: Allows for heterogeneous treatment effects across groups and over time; compares treated groups only with never-treated units (or well-chosen controls).
-- When it dominates: This is often the default first move when the panel contains a credible never-treated (or not-yet-treated) comparison group and the researcher wants to summarize effects flexibly across cohorts and exposure lengths.
-- What its assumptions cost: It needs parallel trends to hold conditional on the chosen comparison group and is most informative when each cohort has enough mass to estimate cohort-specific effects with reasonable precision.
-- Implementation: `did` package in R.
+- 장점: 집단 간 및 시간에 따른 이질적 처치 효과를 허용하며, 처치 집단을 미처치 단위(또는 잘 선택된 통제 집단)와만 비교한다.
+- 우위를 점하는 경우: 패널에 신뢰할 수 있는 미처치(또는 아직 처치되지 않은) 비교 집단이 있고 연구자가 코호트와 노출 기간에 걸쳐 효과를 유연하게 요약하고자 할 때 기본 첫 단계가 되는 경우가 많다.
+- 가정의 비용: 선택된 비교 집단에 조건부로 평행 추세가 성립해야 하며, 각 코호트가 코호트별 효과를 합리적인 정밀도로 추정할 만큼 충분한 크기를 가질 때 가장 유익하다.
+- 구현: R의 `did` 패키지.
 
-2. [Event-Study Design with Cohort-Specific Estimates](#sec-cohort-average-treatment-effects-sun2021estimating)
+2. [코호트별 추정치를 활용한 사건 연구 설계](#sec-cohort-average-treatment-effects-sun2021estimating)
 
-sun2021estimating build on callaway2021difference to handle event-study settings:
+sun2021estimating은 사건 연구 환경을 다루기 위해 callaway2021difference를 확장한다:
 
-- Lags and leads: Capture dynamic treatment effects by including time lags and leads relative to the event (treatment).
-- Cohort-specific estimates: Estimate separate paths of outcomes for each cohort, controlling for other cohorts carefully.
-- Interaction-weighted estimator: Adjusts for differences in when treatment began.
-- When it dominates: Choose this when the dynamic path of the effect (the shape of the [event study](#sec-event-studies)) is the substantive question and standard event-study coefficients in TWFE are contaminated by other cohorts' treatment effects bleeding into the leads and lags.
-- Implementation: `fixest` package in R.
+- 시차 항과 선행 항: 사건(처치) 대비 시간 시차 항과 선행 항을 포함해 동태적 처치 효과를 포착한다.
+- 코호트별 추정치: 다른 코호트를 신중하게 통제하면서 각 코호트의 결과 경로를 별도로 추정한다.
+- 상호작용 가중 추정량: 처치 시작 시점의 차이를 조정한다.
+- 우위를 점하는 경우: 효과의 동태적 경로([사건 연구](#sec-event-studies)의 모양)가 실질적 질문이고, TWFE의 표준 사건 연구 계수가 다른 코호트의 처치 효과가 선행·시차 항으로 스며들어 오염될 때 이 방법을 선택한다.
+- 구현: R의 `fixest` 패키지.
 
-3. [Panel Match DiD Estimator with In-and-Out Treatment Conditions](#sec-panel-match-did-estimator-with-in-and-out-treatment-conditions)
+3. [처치 진입·이탈 조건이 있는 Panel Match DiD 추정량](#sec-panel-match-did-estimator-with-in-and-out-treatment-conditions)
 
-imai2021use develop methods allowing units to switch in and out of treatment:
+imai2021use는 단위가 처치에 들어가고 나올 수 있는 방법을 개발했다:
 
-- Matching to create a weighted version of TWFE, addressing some of the bias from heterogeneous effects.
-- When it dominates: This is the natural choice when treatment is reversible (units enter and exit) so absorbing-state estimators do not apply, and when the researcher is comfortable arguing for [conditional ignorability](#sec-conditional-ignorability-assumption) given an observed history. It connects DiD to the broader logic of [matching](#sec-matching-methods) on pre-treatment trajectories.
-- Implementation: `wfe` and `PanelMatch` R packages.
+- 이질적 효과로 인한 편향의 일부를 해결하기 위해 매칭을 사용해 가중 버전의 TWFE를 만든다.
+- 우위를 점하는 경우: 처치가 가역적(단위가 진입하고 이탈함)이어서 흡수 상태 추정량을 적용할 수 없고, 연구자가 관찰된 이력이 주어졌을 때 [조건부 무시가능성](#sec-conditional-ignorability-assumption)을 주장하는 데 무리가 없을 때 자연스러운 선택이다. 이는 DiD를 처치 전 궤적에 대한 [매칭](#sec-matching-methods)의 더 넓은 논리와 연결한다.
+- 구현: R의 `wfe` 및 `PanelMatch` 패키지.
 
-4. Two-Stage Difference-in-Differences (DiD2S)
+4. 2단계 이중차분법 (DiD2S)
 
-gardner2022two propose two-stage DiD:
+gardner2022two는 2단계 DiD를 제안한다:
 
-- Idea: Partial out fixed effects first, then perform a second-stage regression that focuses on within-group/time variation.
-- Strength: Handles heterogeneous treatment effects well, especially when never-treated units are present.
-- When it dominates: It offers a computationally light path to consistent staggered-DiD estimates with familiar regression output, useful when researchers want to incorporate covariates flexibly without committing to the full machinery of cohort-time aggregation.
-- Implementation: `did2s` R package.
+- 아이디어: 먼저 고정 효과를 제거(partial out)한 다음, 집단/시점 내 변이에 초점을 맞춘 2단계 회귀를 수행한다.
+- 강점: 특히 미처치 단위가 있을 때 이질적 처치 효과를 잘 다룬다.
+- 우위를 점하는 경우: 익숙한 회귀 출력과 함께 일치하는 시차 DiD 추정치로 가는 계산적으로 가벼운 경로를 제공하며, 코호트-시점 집계의 전체 장치를 쓰지 않고도 공변량을 유연하게 포함하고 싶을 때 유용하다.
+- 구현: R의 `did2s` 패키지.
 
-5. [Switching DiD Estimator](#sec-switching-difference-in-differences-estimator-de2020two)
+5. [전환 DiD 추정량](#sec-switching-difference-in-differences-estimator-de2020two)
 
-- If a study has never-treated units, de2020two suggest an [switching DiD estimator](#sec-switching-difference-in-differences-estimator-de2020two) to recover the [average treatment effect](#sec-average-treatment-effect).
-- When it dominates: Particularly useful when researchers care about a single, period-specific average effect among switchers rather than a full event-time profile.
-- Caveat: This approach still fails to detect heterogeneity if treatment effects vary with exposure length (sun2022linear), so pair it with a dynamic specification when long-run effects are plausible.
+- 연구에 미처치 단위가 있는 경우 de2020two는 [평균 처치 효과](#sec-average-treatment-effect)를 복원하기 위해 [전환 DiD 추정량](#sec-switching-difference-in-differences-estimator-de2020two)을 제안한다.
+- 우위를 점하는 경우: 전체 사건 시간 프로파일보다 전환자(switcher) 간의 단일 기간별 평균 효과에 관심이 있을 때 특히 유용하다.
+- 주의: 이 접근법은 처치 효과가 노출 기간에 따라 달라질 경우에도 이질성을 탐지하지 못하므로(sun2022linear), 장기 효과가 그럴듯할 때는 동태적 모형 명세와 함께 사용한다.
 
-6. [Matrix Completion Estimator](#sec-matrix-completion-estimator)
+6. [행렬 완성 추정량](#sec-matrix-completion-estimator)
 
-This estimator imputes missing potential outcomes for treated cells by fitting a low-rank structure to the panel, much like the [synthetic control](#sec-synthetic-control) and [synthetic difference-in-differences](#sec-synthetic-difference-in-differences) approaches it is conceptually related to. It comes into its own when the panel is wide (many units, many periods), parallel trends across simple cohort groupings looks implausible, and a flexible counterfactual model is preferable to a strict comparison-group design (see also [counterfactual estimators](#sec-counterfactual-estimators)).
+이 추정량은 개념적으로 관련된 [합성 통제법](#sec-synthetic-control) 및 [합성 이중차분법](#sec-synthetic-difference-in-differences) 접근법과 매우 유사하게, 패널에 저랭크 구조를 적합시켜 처치 셀의 결측 잠재적 결과를 대체한다. 패널이 넓고(많은 단위, 많은 기간) 단순 코호트 묶음에 걸친 평행 추세가 그럴듯하지 않으며 엄격한 비교 집단 설계보다 유연한 반사실 모형이 바람직할 때 진가를 발휘한다([반사실 추정량](#sec-counterfactual-estimators) 참조).
 
-7. [Reshaped Inverse Probability Weighting-TWFE Estimator](#sec-reshaped-inverse-probability-weighting-twfe-estimator)
+7. [재형성된 역확률 가중치-TWFE 추정량](#sec-reshaped-inverse-probability-weighting-twfe-estimator)
 
-- Design-based approaches: arkhangelsky2024design offer further refinements that incorporate inverse probability weighting.
-- Goal: Improve balance and reduce bias from non-random treatment timing.
-- When it dominates: Useful when researchers want to keep the convenience of a TWFE-style regression but fear that the weights TWFE implicitly applies are misaligned with the target estimand. The reweighting recasts the estimand as a [design-based](#sec-design-based) object, trading some efficiency for a more credible interpretation.
+- 설계 기반 접근법: arkhangelsky2024design은 역확률 가중치를 통합한 추가 개선안을 제시한다.
+- 목표: 균형을 개선하고 비무작위 처치 시점으로 인한 편향을 줄인다.
+- 우위를 점하는 경우: TWFE 스타일 회귀의 편의성은 유지하고 싶지만 TWFE가 암묵적으로 적용하는 가중치가 목표 추정 대상과 어긋난다고 우려할 때 유용하다. 재가중치는 추정 대상을 [설계 기반](#sec-design-based) 대상으로 재구성하여, 약간의 효율성을 내주고 더 신뢰할 수 있는 해석을 얻는다.
 
-8. [Stacked DiD](#sec-stacked-difference-in-differences) (simpler but biased)
+8. [적층 DiD](#sec-stacked-difference-in-differences) (더 단순하지만 편향됨)
 
-- Build stacked datasets for each treatment cohort, running separate regressions for each "event window."
-- This approach is simpler but can still carry biases if the underlying assumptions are violated (gormley2011growing; cengiz2019effect; deshpande2019screened).
-- When it dominates: It is often the right pragmatic first pass in industry settings or when communicating to audiences uncomfortable with cohort-time aggregation, since each stacked panel reduces to a familiar two-by-two comparison. Treat it as a cousin of the formal staggered-DiD estimators above rather than a substitute, and always cross-check against one of them.
+- 각 처치 코호트에 대해 적층 데이터셋을 만들고 각 "사건 창"에 대해 별도의 회귀를 실행한다.
+- 이 접근법은 더 단순하지만 기저 가정이 위반되면 여전히 편향을 수반할 수 있다(gormley2011growing; cengiz2019effect; deshpande2019screened).
+- 우위를 점하는 경우: 각 적층 패널이 익숙한 2×2 비교로 축약되므로, 산업 현장에서나 코호트-시점 집계에 익숙하지 않은 청중에게 전달할 때 실용적인 첫 단계로 적합한 경우가 많다. 이를 위의 공식적 시차 DiD 추정량의 대체재가 아니라 사촌 격으로 다루고, 항상 그중 하나와 교차 확인한다.
 
-9. [Doubly Robust Difference-in-Differences Estimators](#sec-counterfactual-estimators) (DR-DID) (sant2020doubly)
+9. [이중 강건 이중차분 추정량](#sec-counterfactual-estimators) (DR-DID) (sant2020doubly)
 
-- DR-DID estimators combine outcome regression and propensity score weighting to identify treatment effects, remaining consistent if either model is correctly specified.
-- They achieve local efficiency under joint correctness and can be applied to both panel and repeated cross-section data.
-- When it dominates: Ideal when covariate adjustment is essential (the [conditional ignorability](#sec-conditional-ignorability-assumption) and [overlap](#sec-overlap-positivity-assumption) assumptions are doing real work) and the researcher wants insurance against misspecification of either the outcome or the treatment model.
+- DR-DID 추정량은 결과 회귀와 성향 점수 가중치를 결합해 처치 효과를 식별하며, 두 모형 중 어느 하나만 올바르게 지정되어도 일치 추정량을 유지한다.
+- 두 모형이 모두 올바를 때 국소 효율성을 달성하며 패널 데이터와 반복 횡단면 데이터 모두에 적용할 수 있다.
+- 우위를 점하는 경우: 공변량 조정이 필수적이고([조건부 무시가능성](#sec-conditional-ignorability-assumption)과 [중첩](#sec-overlap-positivity-assumption) 가정이 실질적인 역할을 함) 결과 모형이나 처치 모형 중 하나의 오지정에 대한 보험을 원할 때 이상적이다.
 
-10. [Nonlinear Difference-in-Differences](#sec-nonlinear-did)
+10. [비선형 이중차분법](#sec-nonlinear-did)
 
-- When the outcome is binary, count, or otherwise bounded, additive parallel trends can be implausible because shifts at one part of the distribution mechanically constrain shifts elsewhere. Nonlinear DiD addresses this by working on a transformed scale or by directly modeling the distribution. See also [Changes-in-Changes](#sec-changes-in-changes) and the comparison in [CIC vs Quantile DiD](#sec-cic-vs-qdid).
+- 결과가 이진형, 계수형 또는 그 밖에 유계일 때는 분포의 한 부분에서의 변화가 다른 부분에서의 변화를 기계적으로 제약하므로 가법적 평행 추세가 그럴듯하지 않을 수 있다. 비선형 DiD는 변환된 척도에서 작업하거나 분포를 직접 모형화함으로써 이를 해결한다. [변화-대-변화(Changes-in-Changes)](#sec-changes-in-changes) 및 [CIC 대 분위수 DiD 비교](#sec-cic-vs-qdid)도 참조한다.
 
-A practical decision logic ties these threads together. If the panel has a reliable never-treated group and the question is "what is the average effect across cohorts and exposure lengths," start with callaway2021difference and use sun2021estimating when the dynamic path is the focus. If treatment toggles on and off, switch to the panel-matching family of imai2021use. If covariates carry most of the identifying weight, prefer a doubly robust estimator. If the panel is wide and parallel trends is hard to defend on raw data, lean on counterfactual estimators such as matrix completion or [synthetic difference-in-differences](#sec-synthetic-difference-in-differences). Stacked DiD and TWFE remain useful as exposition tools and pragmatic baselines, but should not stand alone as the headline estimator under staggered adoption.
+실용적인 의사결정 논리가 이 흐름들을 하나로 묶어 준다. 패널에 신뢰할 수 있는 미처치 집단이 있고 질문이 "코호트와 노출 기간에 걸친 평균 효과는 무엇인가"라면 callaway2021difference로 시작하고 동태적 경로가 초점이면 sun2021estimating을 사용한다. 처치가 켜졌다 꺼졌다 하면 imai2021use의 패널 매칭 계열로 전환한다. 공변량이 식별 가중치의 대부분을 짊어지면 이중 강건 추정량을 선호한다. 패널이 넓고 원시 데이터에서 평행 추세를 방어하기 어렵다면 행렬 완성이나 [합성 이중차분법](#sec-synthetic-difference-in-differences) 같은 반사실 추정량에 의존한다. 적층 DiD와 TWFE는 설명 도구와 실용적 기준선으로는 여전히 유용하지만, 시차 채택 하에서 대표 추정량으로 단독 사용해서는 안 된다.
 
 
 #### 실무 권장 사항
 
-The recommendations below collapse the preceding diagnostic and remedy discussions into a workflow. The order matters: confirm whether TWFE is even defensible for the design, diagnose bias before reaching for alternatives, tune the event-study specification to avoid self-inflicted artifacts, and only then graduate to a modern estimator if the diagnostics warrant it. The same logic underlies the more detailed treatment in [Modern Estimators for Staggered Adoption](#sec-modern-estimators-for-staggered-adoption).
+아래 권장 사항은 앞선 진단 및 해결책 논의를 하나의 작업 흐름으로 압축한 것이다. 순서가 중요하다: 설계에 TWFE가 방어 가능한지 먼저 확인하고, 대안에 손을 뻗기 전에 편향을 진단하며, 스스로 만들어 낸 인위적 결과를 피하도록 사건 연구 모형 명세를 조정한 뒤에야 진단 결과가 요구할 경우 현대적 추정량으로 넘어간다. 같은 논리가 [시차 채택을 위한 현대적 추정량](#sec-modern-estimators-for-staggered-adoption)의 더 상세한 설명에도 깔려 있다.
 
-1. When is TWFE Appropriate?
- - Single treatment period: TWFE DiD works well if there is only one treatment period for all treated units (no variation in timing). In that special case it reduces to the [simple DiD](#sec-simple-difference-in-differences) and the staggered-adoption pathologies vanish.
- - Homogeneous effects: If strong theoretical or empirical reasons suggest constant treatment effects across cohorts and over time, TWFE remains a reasonable choice. The argument for homogeneity should be made explicitly and defended, not assumed by default.
-2. Diagnosing and Addressing Bias with Staggered Adoption
- - Plot treatment timing: Examine the distribution of treatment timing across units (see [Visualization](#sec-visualization-did)). If treatment adoption is highly staggered, TWFE is likely to produce biased estimates.
- - Decomposition methods: Use the [Goodman-Bacon Decomposition](#sec-goodman-bacon-decomposition) (goodman2021difference) to see how TWFE pools comparisons (and whether negative weights emerge). If decomposition is infeasible (e.g., unbalanced panels), the share of never-treated units can indicate potential bias severity.
- - Decomposes the TWFE DiD estimate into two-group, two-period comparisons.
- - Identifies which comparisons receive negative weights, which can lead to biased estimates.
- - Helps determine the influence of specific groups on the overall estimate.
- - Discuss heterogeneity: Explicitly state the likelihood of treatment effect heterogeneity and incorporate it into the research design rather than treating it as a footnote.
-3. Event-Study Specifications within TWFE
- - Avoid arbitrary binning: Do not collapse multiple time periods into a single bin unless you can justify homogeneous effects within that bin.
- - Full relative-time indicators: Include flexible event-time indicators, carefully choosing a reference period (commonly $-1$, the year before treatment). Specifically, include fully flexible relative time indicators and justify the reference period (usually $l = -1$ or the period just prior to treatment).
- - Beware of multicollinearity: Including leads and lags can cause multicollinearity and artificially produce significant "pre-trends."
- - Drop the right periods: If all units eventually get treated, dropping post-treatment periods accidentally can bias results.
-4. [Consider Alternative Estimators](#sec-modern-estimators-for-staggered-adoption): If the diagnostics flag staggered adoption with non-trivial heterogeneity, move to one of the modern estimators discussed above. Robustness checks across several modern estimators (see also [Robustness Checks](#sec-robustness-checks-quasi-exp) and [Modern Concerns in DiD](#sec-modern-concerns-in-did)) are now the norm in careful applied work, since agreement across methods that lean on different assumptions is the strongest evidence the result is not an artifact of any one specification.
+1. TWFE가 적절한 경우는 언제인가?
+ - 단일 처치 기간: 모든 처치 단위에 대해 처치 기간이 하나뿐이라면(시점 변이가 없으면) TWFE DiD가 잘 작동한다. 이 특수한 경우 [단순 DiD](#sec-simple-difference-in-differences)로 축약되며 시차 채택의 병리 현상이 사라진다.
+ - 동질적 효과: 강한 이론적·실증적 이유로 코호트와 시간에 걸쳐 일정한 처치 효과가 시사된다면 TWFE는 여전히 합리적인 선택이다. 동질성에 대한 논거는 기본값으로 가정하지 말고 명시적으로 제시하고 방어해야 한다.
+2. 시차 채택에서의 편향 진단 및 해결
+ - 처치 시점 시각화: 단위별 처치 시점 분포를 살펴본다([시각화](#sec-visualization-did) 참조). 처치 채택이 크게 시차적이면 TWFE는 편향된 추정치를 낳을 가능성이 높다.
+ - 분해 방법: [Goodman-Bacon 분해](#sec-goodman-bacon-decomposition)(goodman2021difference)를 사용해 TWFE가 비교를 어떻게 통합하는지(그리고 음의 가중치가 나타나는지) 확인한다. 분해가 불가능하면(예: 불균형 패널) 미처치 단위의 비율로 잠재적 편향의 심각성을 가늠할 수 있다.
+ - TWFE DiD 추정치를 2집단, 2기간 비교로 분해한다.
+ - 편향된 추정치로 이어질 수 있는 음의 가중치를 받는 비교를 식별한다.
+ - 특정 집단이 전체 추정치에 미치는 영향력을 파악하는 데 도움이 된다.
+ - 이질성 논의: 처치 효과 이질성의 가능성을 명시적으로 언급하고 각주로 처리하지 말고 연구 설계에 반영한다.
+3. TWFE 내의 사건 연구 모형 명세
+ - 임의의 구간화 피하기: 구간 내 동질적 효과를 정당화할 수 없다면 여러 시점을 하나의 구간으로 묶지 않는다.
+ - 전체 상대 시간 지시 변수: 준거 기간(흔히 처치 전 해인 $-1$)을 신중하게 선택하여 유연한 사건 시간 지시 변수를 포함한다. 구체적으로 완전히 유연한 상대 시간 지시 변수를 포함하고 준거 기간(보통 $l = -1$ 또는 처치 직전 기간)을 정당화한다.
+ - 다중공선성 주의: 선행 항과 시차 항을 포함하면 다중공선성이 발생해 인위적으로 유의한 "사전 추세"를 만들 수 있다.
+ - 올바른 기간 제외: 모든 단위가 결국 처치를 받는 경우 처치 후 기간을 실수로 제외하면 결과가 편향될 수 있다.
+4. [대안 추정량 고려](#sec-modern-estimators-for-staggered-adoption): 진단 결과 무시할 수 없는 이질성을 동반한 시차 채택이 확인되면 위에서 논의한 현대적 추정량 중 하나로 이동한다. 서로 다른 가정에 의존하는 방법들 간의 일치는 결과가 어떤 특정 모형 명세의 산물이 아니라는 가장 강력한 증거이므로, 여러 현대적 추정량에 걸친 강건성 검정([강건성 검정](#sec-robustness-checks-quasi-exp) 및 [DiD에서의 현대적 주요 쟁점](#sec-modern-concerns-in-did) 참조)은 이제 신중한 실증 연구의 표준이 되었다.
 
 
-### Multiple Periods and Variation in Treatment Timing 
+### 다기간 및 처치 시점의 변이
 
-TWFE has been extended beyond the simple DiD setup to multiple periods and staggered adoption (where treatment occurs at different times for different units). Such designs are common in applied economics, public policy, and longitudinal research. However, standard TWFE regressions can be biased in these contexts when treatment effects are heterogeneous across groups or over time.
+TWFE는 단순 DiD 설정을 넘어 다기간과 시차 채택(단위마다 서로 다른 시점에 처치가 발생하는 경우)으로 확장되었다. 이러한 설계는 응용 경제학, 공공 정책, 종단 연구에서 흔하다. 그러나 처치 효과가 집단이나 시간에 따라 이질적일 때 이러한 맥락에서 표준 TWFE 회귀는 편향될 수 있다.
 
-#### Staggered Difference-in-Differences 
+#### 시차 이중차분법
 
-In staggered treatment adoption (also called event-study DiD or dynamic DiD):
+시차 처치 채택(사건 연구 DiD 또는 동태적 DiD라고도 함)에서는:
 
-- Different units adopt the treatment at different time periods.
-- Standard TWFE often produces biased estimates because it "pools" all treated units (regardless of when they started treatment) together, implicitly comparing newly treated units to already treated ones.
-- Treatments that occurred earlier may contaminate the counterfactual for later adopters if the model does not properly handle dynamic or heterogeneous effects (wing2024designing; baker2022much).
-- For applied guidance, see (wing2024designing) and recommendations in (baker2022much).
+- 서로 다른 단위가 서로 다른 시점에 처치를 채택한다.
+- 표준 TWFE는 (처치 시작 시점과 무관하게) 모든 처치 단위를 한데 "묶어" 암묵적으로 새로 처치된 단위를 이미 처치된 단위와 비교하므로 편향된 추정치를 낳는 경우가 많다.
+- 모형이 동태적 또는 이질적 효과를 적절히 다루지 못하면 먼저 발생한 처치가 후기 채택자의 반사실을 오염시킬 수 있다(wing2024designing; baker2022much).
+- 응용 지침은 wing2024designing과 baker2022much의 권장 사항을 참조한다.
 
-Researchers should be aware that standard TWFE can mix treatment effects of early adopters (long-exposed) with later adopters (newly exposed), potentially assigning negative weights to particular group comparisons (goodman2021difference).
+연구자는 표준 TWFE가 조기 채택자(장기 노출)와 후기 채택자(신규 노출)의 처치 효과를 뒤섞어 특정 집단 비교에 음의 가중치를 부여할 수 있음을 인지해야 한다(goodman2021difference).
 
-When using staggered adoption, the following assumptions are critical:
+시차 채택을 사용할 때는 다음 가정이 중요하다:
 
-1. Rollout Exogeneity\
- Treatment assignment and timing should be uncorrelated with potential outcomes.
+1. 도입 외생성(Rollout Exogeneity)\
+ 처치 배정과 시점은 잠재적 결과와 상관관계가 없어야 한다.
 
- - Evidence: Regress adoption on pre-treatment variables. And if you find evidence of correlation, include linear trends interacted with pre-treatment variables (hoynes2009consumption)
- - Evidence (deshpande2019screened, p. 223, p. 223):
- - Treatment is random: Regress treatment status at the unit level to all pre-treatment observables. If you have some that are predictive of treatment status, you might have to argue why it's not a worry. At best, you want this.
- - Treatment timing is random: Conditional on treatment, regress timing of the treatment on pre-treatment observables. At least, you want this.
+ - 증거: 채택을 처치 전 변수에 회귀한다. 상관관계의 증거가 발견되면 처치 전 변수와 상호작용된 선형 추세를 포함한다(hoynes2009consumption).
+ - 증거(deshpande2019screened, p. 223):
+ - 처치가 무작위임: 단위 수준에서 처치 상태를 모든 처치 전 관찰 가능 변수에 회귀한다. 처치 상태를 예측하는 변수가 있다면 왜 그것이 우려 사항이 아닌지 논증해야 할 수 있다. 최선의 경우 이를 만족하는 것이 바람직하다.
+ - 처치 시점이 무작위임: 처치 여부에 조건부로 처치 시점을 처치 전 관찰 가능 변수에 회귀한다. 최소한 이는 만족하는 것이 바람직하다.
 
-2. No Confounding Events\
- Ensure no other policies or shocks coincide with the staggered treatment rollout.
+2. 교란 사건 없음\
+ 시차 처치 도입과 겹치는 다른 정책이나 충격이 없는지 확인한다.
 
-3. Exclusion Restrictions
+3. 배제 제약
 
- - No Anticipation: Treatment timing should not affect outcomes prior to treatment.
- - Invariance to History: Treatment duration shouldn't matter; only the treated status matters (often violated).
+ - 기대 효과 없음: 처치 시점이 처치 이전의 결과에 영향을 미쳐서는 안 된다.
+ - 이력에 대한 불변성: 처치 기간의 길이는 중요하지 않고 처치 여부만 중요해야 한다(흔히 위반됨).
 
-4. Standard DID Assumptions
+4. 표준 DID 가정
 
- - Parallel Trends (Conditional or Unconditional)
- - Random Sampling
- - Overlap (Common Support)
- - Effect Additivity
+ - 평행 추세 (조건부 또는 무조건부)
+ - 무작위 표본추출
+ - 중첩 (공통 지지)
+ - 효과 가법성
 
 
 

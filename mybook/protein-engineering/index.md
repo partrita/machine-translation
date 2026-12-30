@@ -1255,7 +1255,7 @@ gDNA 증폭(5.1절)에 비해 유전자 합성은 '손이 덜 가는' 방법이�
 - 호환 버퍼 체계(http://nebcloner.neb.com/)와 반응 온도를 늘 확인한다
 - 가능하면 star activity를 줄이는 고정확도(HF) 제한효소를 쓴다. star activity란 비표준 반응 조건에서 일부 제한효소가 인식 서열과 비슷하지만 다른 서열까지 절단하는 현상이다
 
-insert와 플라스미드 골격의 몰비는 보통 3:1로 맞는다. 계산이 번거로우면 NEB의 연결 계산기(Ligation Calculator, http://nebiocalculator.neb.com/ligation)를 이용하라. 연결도 보통 16 °C에서 하룻밤 진행하며 연결 산물 5 μL는 다음 날 DH5α 같은 클로닝 균주 형질전환에 바로 쓸 수 있다.
+insert와 플라스미드 골격의 몰비는 보통 3:1로 맞춘다. 계산이 번거로우면 NEB의 연결 계산기(Ligation Calculator, http://nebiocalculator.neb.com/ligation)를 이용하라. 연결도 보통 16 °C에서 하룻밤 진행하며 연결 산물 5 μL는 다음 날 DH5α 같은 클로닝 균주 형질전환에 바로 쓸 수 있다.
 
 **표 5.12** NEB T4 DNA ligase를 이용한 DNA 연결
 
@@ -1300,7 +1300,7 @@ NEBuilder® HiFi DNA Assembly는 여러 DNA 단편을 무봉합으로 조립하�
 - 다시 '+ NEW FRAGMENT' 버튼을 클릭하고 같은 소스 서열로 'Backbone' 이름의 단편을 추가하되, 'Start base'(6682)와 'End base'(5388)를 입력한다
 - '✓ Add' 버튼을 클릭한다 → pET-19b 골격 증폭용 올리고뉴클레오타이드가 만들어진다(표 5.13)
 
-NEBuilder® HiFi DNA Assembly는 두 단편 사이의 중첩 영역(overlap)에 의존한다. 그래서 Tfu_0901(37-466) 증폭 프라이머는 pET-19b 증폭 프라이머와 서로 겹치도록 설계된다(표 5.13). 여기서는 실수 가능성을 최소화하는 사용법을 소개했지만 도구에 익숙해지면 선형 단편을 만드는 방법이 여러 가지(PCRs 외에 제한효소 절단, 유전자 합성)임을 알게 될 것이다. 예컨대 제한효소 절단으로 만든 골격 단편을 쓰면 프라이머는 Tfu_0901(37-466) 증폭용 두 개만 있으면 된다.
+NEBuilder® HiFi DNA Assembly는 두 단편 사이의 중첩 영역(overlap)에 의존한다. 그래서 Tfu_0901(37-466) 증폭 프라이머는 pET-19b 증폭 프라이머와 서로 겹치도록 설계된다(표 5.13). 여기서는 실수 가능성을 최소화하는 사용법을 소개했지만 도구에 익숙해지면 선형 단편을 만드는 방법이 여러 가지(PCR 외에 제한효소 절단, 유전자 합성)임을 알게 될 것이다. 예컨대 제한효소 절단으로 만든 골격 단편을 쓰면 프라이머는 Tfu_0901(37-466) 증폭용 두 개만 있으면 된다.
 
 올리고뉴클레오타이드(최소 스케일 0.01 μmol, 탈염)를 받으면 두 DNA 단편을 만들고(표 5.14와 5.15) 조립한다(표 5.16). HiFi DNA Assembly 혼합물은 50 °C에서 15분 반응한 뒤, 그중 2 μL로 E. coli DH5α를 형질전환한다.
 
@@ -1646,7 +1646,7 @@ $$A = \varepsilon \cdot C \cdot l$$
 | 2,6-Dichlorobenzoquinone-4-chloroimine (Gibbs reagent) | Indophenol | 630 | 해당 없음 |
 | 2,6-Dimethoxyphenol (2,6-DMP) | Coerulignone | 469 | 53200 |
 | 2,4-Dinitrophenylhydrazine (DNPH) | Dinitrophenyl hydrazone | 375 | 22000 |
-| 3,5-Dinitrosalicyclic acid (DNS) | 3-Amino-5-nitrosalicylic acid (ANSA) | 540 | 해당 없음 |
+| 3,5-Dinitrosalicylic acid (DNS) | 3-Amino-5-nitrosalicylic acid (ANSA) | 540 | 해당 없음 |
 | p-Hydroxybenzoic acid hydrazide (PAHBAH) | Osazone complex | 410 | 해당 없음 |
 | Nicotinamide adenine dinucleotide (NAD) | Reduced | 340 | 6220 |
 | Nicotinamide adenine dinucleotide phosphate (NADP) | Reduced | 340 | 6300 |
@@ -2086,7 +2086,7 @@ DNA와 단백질은 문자열이다. 뉴클레오타이드 치환과 아미노�
 
 유전 암호를 32코돈 형식으로 압축하면 다음을 발견한다:
 
-- 유전 암호는 절반과 절반(half and half)로 조직된다. cp3 민감(전환 민감) 절반은 더 많은 아미노산(15종)을 암호화하며 이들은 다양한 물리화학적 성질을 지녔다. 그래서 이 절반을 pro-diversity 절반이라 부른다. 나머지 절반은 pro-diversity 절반보다 적은 아미노산(8종)을 암호화하고 cp3 뉴클레오타이드도 조성 변화에 둔감하다
+- 유전 암호는 절반과 절반(half and half)으로 조직된다. cp3 민감(전환 민감) 절반은 더 많은 아미노산(15종)을 암호화하며 이들은 다양한 물리화학적 성질을 지녔다. 그래서 이 절반을 pro-diversity 절반이라 부른다. 나머지 절반은 pro-diversity 절반보다 적은 아미노산(8종)을 암호화하고 cp3 뉴클레오타이드도 조성 변화에 둔감하다
 - 유전 암호는 네 분기(four quarters)로 나뉜다: AT-rich(7종), GC-rich(4종), A/Tp1(6종), G/Cp1(6종). AT-rich 분기만이 개시 코돈(M)과 종결 코돈(*)을 모두 암호화한다. 그래서 AT-rich 분기는 유전 암호 진화의 기원으로 여겨진다
 
 **표 8.4** 유전 암호(코돈 표). (IV)는 4중 축퇴 그룹(Group IV), (II)는 2중 축퇴 그룹(Group II), \*는 종결 코돈이다
@@ -2666,7 +2666,7 @@ $$E + S \underset{k_}{\overset{k_1}{\rightleftharpoons}} ES \xrightarrow{k_2} E 
 
 $$\frac{dP}{dt} = \frac{k_2[E]_0\,(K_m + S_0 - P)}{K_m + S_0}, \qquad t = \frac{K_m + S_0}{k_2[E]_0}\,\ln\!\left(\frac{S_0}{S_0 - P}\right)$$
 
-여기서 E는 효소 농도, S₀는 초기 기질 농도, Km는 Michaelis 상수이다.
+여기서 E는 효소 농도, S₀는 초기 기질 농도, Km은 Michaelis 상수이다.
 
 이 예에서 기질 전환을 ~10%(붉은 점선) 미만으로 유지하려면 반응을 20 s(E = 10 nM), 5 min(E = 0.5 nM), 9 min(E = 0.3 nM) 후에 멈추어야 한다. HTS에서는 매우 짧은 반응 시간(예: 2분 미만)을 피하기를 권한다. 반응을 멈추거나 측정하는 데 약간의 지연만 있어도 활성 계산에 유의미한 변동이 생기기 때문이다. 냉장고·냉동고에 저장된 시약이 사용 전에 분석 온도에 평형에 도달했는지 확인하는 것도 중요하다. 온도 변화는 효소 활성에 영향을 주며 분석 시간이 짧을 때 특히 크다.
 
@@ -3044,7 +3044,7 @@ $$v_0 = \frac{\Delta P}{\Delta t} = \text{선형 영역의 기울기}$$
 
 - Microsoft Excel을 열고 새 통합 문서를 만든다
 - 동역학 데이터를 가져온다. 열 A에 기질 농도(S), 열 B에 초기 속도를 둔다
-- Vmax($G$2)와 Km($G$3)의 초기 추측값을 넣는다. 어떻게 추측하느냐고? '초기 속도'(y축) 대 '기질 농도'(x축)를 도표화하면, Vmax는 기질 농도가 무한대(S → ∞)로 갈 때의 점근선으로 대략 0.04 μM/s다. Km는 v = Vmax/2일 때의 기질 농도로 대략 85 μM이다
+- Vmax($G$2)와 Km($G$3)의 초기 추측값을 넣는다. 어떻게 추측하느냐고? '초기 속도'(y축) 대 '기질 농도'(x축)를 도표화하면, Vmax는 기질 농도가 무한대(S → ∞)로 갈 때의 점근선으로 대략 0.04 μM/s다. Km은 v = Vmax/2일 때의 기질 농도로 대략 85 μM이다
 - 열 C에서 열 A 데이터와 아래 식으로 계산 초기 속도를 구한다:
 
 $$v = \frac{V_{max} S}{K_m + S}$$
