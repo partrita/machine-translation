@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8f4ac554.js";
+            window.path_to_searchindex_js = "searchindex-a5c1dffb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-554e510d.js"></script>
@@ -184,12 +184,6 @@ window.path_to_searchindex_js = metadata.searchIndexTarget;
 window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 })();
 </script>
-<hr>
-<h2 id="title-ai의-실제-적용"><a class="header" href="#title-ai의-실제-적용">title: “AI의 실제 적용”</a></h2>
-<p>author: “Mike Nguyen”
-date: “2026-08-15”
-bibliography: references.bib
-lang: ko</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/intro/logo.jpg" alt=""><span class="img-wrapper"><img src="images/intro/logo.jpg" alt=""></span></label>{width=50%}</p>
 <blockquote>
 <p>“진정한 발견의 항해는 새로운 풍경을 찾는 데 있지 않고 새로운 눈을 가지는 데 있다.” 마르셀 프루스트</p>
@@ -7192,7 +7186,7 @@ L(\theta) = \mathbb{E}<em>{(x, y) \sim \mathcal{D}} \left[ \ell(f</em>\theta(x),
 $$</p>
 <p>이를 <strong>일반화 오차</strong>(population risk) 또는 <strong>실제 위험</strong>(true risk)이라고 부른다. 우리는 $L(\theta)$에 직접 접근할 수 없으므로, 대신 유한한 데이터셋으로부터 이를 근사한다.</p>
 <h3 id="기댓값의-해석적-계산"><a class="header" href="#기댓값의-해석적-계산">기댓값의 해석적 계산</a></h3>
-<p><a href="#sec-monte-carlo-general-framework">몬테카를로 방법</a>으로 넘어가기 전에, 직접적인 합이나 적분을 통해 기댓값을 해석적으로(analytically) 계산할 수 있는 몇 가지 예시를 살펴본다. 이러한 예시는 두 가지 목적으로 제공된다. 몬테카를로 추정값을 검증하는 데 사용할 수 있는 정확한 해답을 제공하며 언제 해석적 계산이 가능한지 그리고 언제 시뮬레이션이 필요한지 이해하는 데 도움을 준다.</p>
+<p><a href="#몬테카를로-추정-일반적인-프레임워크">몬테카를로 방법</a>으로 넘어가기 전에, 직접적인 합이나 적분을 통해 기댓값을 해석적으로(analytically) 계산할 수 있는 몇 가지 예시를 살펴본다. 이러한 예시는 두 가지 목적으로 제공된다. 몬테카를로 추정값을 검증하는 데 사용할 수 있는 정확한 해답을 제공하며 언제 해석적 계산이 가능한지 그리고 언제 시뮬레이션이 필요한지 이해하는 데 도움을 준다.</p>
 <h4 id="예시-1-기하분포에-대한-이산-합산"><a class="header" href="#예시-1-기하분포에-대한-이산-합산">예시 1: 기하분포에 대한 이산 합산</a></h4>
 <p>각 던지기마다 성공 확률이 $p$인 동전을 처음으로 앞면이 나올 때까지 던져야 하는 횟수를 나타내는 기하 확률변수 $X$를 생각해 보겠다. 확률질량함수는 다음과 같다.</p>
 <p>$$

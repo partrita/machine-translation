@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-55597ae1.js";
+            window.path_to_searchindex_js = "searchindex-aa68272d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3919b394.js"></script>
@@ -184,12 +184,6 @@ window.path_to_searchindex_js = metadata.searchIndexTarget;
 window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 })();
 </script>
-<hr>
-<h2 id="title-파이썬-개발자를-위한-swift"><a class="header" href="#title-파이썬-개발자를-위한-swift">title: “파이썬 개발자를 위한 Swift”</a></h2>
-<p>subtitle: “Swift 문법, 고급 기능 및 연습 문제”
-author: “Taeyoon Kim”
-date: “2026-02-21”
-lang: ko</p>
 <p>이 가이드는 Swift의 기초를 안내하며 파이썬과의 비교를 곁들여 설명하므로 기존 파이썬 지식을 그대로 활용할 수 있다.</p>
 <h1 id="목차"><a class="header" href="#목차">목차</a></h1>
 <ol>
@@ -197,7 +191,7 @@ lang: ko</p>
 </ol>
 <ul>
 <li><a href="#swift란">Swift란?</a></li>
-<li><a href="#왜-swift인가">왜 Swift인가?</a></li>
+<li>왜 Swift인가?</li>
 <li><a href="#swift-대-파이썬-주요-차이점">Swift 대 파이썬: 주요 차이점</a></li>
 </ul>
 <ol start="2">
@@ -230,7 +224,7 @@ lang: ko</p>
 </ol>
 <ul>
 <li><a href="#산술-비교-논리-연산자">산술, 비교, 논리 연산자</a></li>
-<li><a href="#nil-병합-연산자">Nil-병합 연산자</a></li>
+<li>Nil-병합 연산자</li>
 <li><a href="#범위-연산자">범위 연산자</a></li>
 </ul>
 <ol start="6">
@@ -252,12 +246,12 @@ lang: ko</p>
 <li><a href="#클로저">클로저</a></li>
 </ul>
 <ol start="8">
-<li><a href="#객체-지향-프로그래밍-oop">객체 지향 프로그래밍 (OOP)</a></li>
+<li>객체 지향 프로그래밍 (OOP)</li>
 </ol>
 <ul>
 <li><a href="#클래스와-구조체-structs">클래스와 구조체 (structs)</a></li>
-<li><a href="#프로퍼티-저장-프로퍼티와-계산-프로퍼티">프로퍼티 (저장 프로퍼티와 계산 프로퍼티)</a></li>
-<li><a href="#메서드-인스턴스-메서드와-타입-메서드">메서드 (인스턴스 메서드와 타입 메서드)</a></li>
+<li>프로퍼티 (저장 프로퍼티와 계산 프로퍼티)</li>
+<li>메서드 (인스턴스 메서드와 타입 메서드)</li>
 <li><a href="#초기화-생성자">초기화 (생성자)</a></li>
 <li><a href="#소멸화-소멸자">소멸화 (소멸자)</a></li>
 <li><a href="#상속">상속</a></li>
@@ -269,31 +263,31 @@ lang: ko</p>
 </ol>
 <ul>
 <li><a href="#오류-표현-및-발생">오류 표현 및 발생</a></li>
-<li><a href="#오류-처리-do-catch-try-try">오류 처리 (do-catch, try?, try!)</a></li>
+<li>오류 처리 (do-catch, try?, try!)</li>
 </ul>
 <ol start="10">
-<li><a href="#메모리-관리-arc">메모리 관리 (ARC)</a></li>
+<li>메모리 관리 (ARC)</li>
 </ol>
 <ul>
-<li><a href="#자동-참조-계산">자동 참조 계산</a></li>
+<li>자동 참조 계산</li>
 </ul>
 <ol start="11">
 <li><a href="#고급-주제로-나아가기">고급 주제로 나아가기</a></li>
-<li><a href="#제네릭-generics">제네릭 (Generics)</a></li>
-<li><a href="#동시성-concurrency">동시성 (Concurrency)</a></li>
+<li>제네릭 (Generics)</li>
+<li>동시성 (Concurrency)</li>
 <li><a href="#json-파싱과-네트워킹">JSON 파싱과 네트워킹</a></li>
-<li><a href="#프로퍼티-래퍼-property-wrappers">프로퍼티 래퍼 (Property Wrappers)</a></li>
-<li><a href="#불투명-타입-opaque-types과-any">불투명 타입과 Any</a></li>
-<li><a href="#결과-빌더-result-builders">결과 빌더 (Result Builders)</a></li>
-<li><a href="#swift-패키지-매니저-swiftpm">Swift 패키지 매니저 (SwiftPM)</a></li>
-<li><a href="#명령줄-도구-만들기-cli-tools">명령줄 도구 만들기 (CLI Tools)</a></li>
-<li><a href="#테스트-주도-개발-test-driven-development">테스트 주도 개발 (Test-Driven Development)</a></li>
-<li><a href="#python과-swift-연결하기-pythonkit">Python과 Swift 연결하기 (PythonKit)</a></li>
+<li>프로퍼티 래퍼 (Property Wrappers)</li>
+<li>불투명 타입과 Any</li>
+<li>결과 빌더 (Result Builders)</li>
+<li>Swift 패키지 매니저 (SwiftPM)</li>
+<li>명령줄 도구 만들기 (CLI Tools)</li>
+<li>테스트 주도 개발 (Test-Driven Development)</li>
+<li>Python과 Swift 연결하기 (PythonKit)</li>
 </ol>
 <ul>
-<li><a href="#부록-1-swift-코드-예제-모음-examples">부록 1: Swift 코드 예제 모음 (Examples)</a></li>
-<li><a href="#부록-2-swift-연습-문제-exercises">부록 2: Swift 연습 문제 (Exercises)</a></li>
-<li><a href="#부록-3-swift-연습-문제-풀이-및-정답-solutions">부록 3: Swift 연습 문제 풀이 및 정답 (Solutions)</a></li>
+<li>부록 1: Swift 코드 예제 모음 (Examples)</li>
+<li>부록 2: Swift 연습 문제 (Exercises)</li>
+<li>부록 3: Swift 연습 문제 풀이 및 정답 (Solutions)</li>
 </ul>
 <hr>
 <h1 id="소개"><a class="header" href="#소개">소개</a></h1>

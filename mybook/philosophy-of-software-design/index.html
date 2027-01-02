@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a43e685c.js";
+            window.path_to_searchindex_js = "searchindex-70fa6765.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-351bf054.js"></script>
@@ -184,9 +184,6 @@ window.path_to_searchindex_js = metadata.searchIndexTarget;
 window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 })();
 </script>
-<hr>
-<h2 id="title-소프트웨어-설계-철학"><a class="header" href="#title-소프트웨어-설계-철학">title: “소프트웨어 설계 철학”</a></h2>
-<p>author: “John Ousterhout”</p>
 <h1 id="머리말"><a class="header" href="#머리말">머리말</a></h1>
 <p>전자 컴퓨터로 프로그램을 작성하기 시작한 지 80년이 넘었지만, 프로그램을 어떻게 설계해야 하고 좋은 프로그램이 어떤 모습이어야 하는지에 대한 논의는 놀라울 정도로 드물었습니다. 애자일 개발 같은 소프트웨어 개발 프로세스나 디버거, 버전 관리 시스템, 테스트 커버리지 도구 같은 개발 도구에는 상당한 관심이 쏟아졌습니다. 객체 지향 프로그래밍이나 함수형 프로그래밍 같은 기법, 디자인 패턴, 알고리즘에 대한 분석도 폭넓게 이루어졌죠. 물론 이 모든 논의는 가치 있었지만, 정작 소프트웨어 설계의 핵심 문제는 여전히 제대로 다뤄지지 않고 있습니다. 데이비드 파나스(David Parnas)가 고전 논문 「시스템을 모듈로 분해하는 데 사용되는 기준에 관하여(On the Criteria to be used in Decomposing Systems into Modules)」를 발표한 1971년 이후 45년이 훌쩍 지났지만, 소프트웨어 설계 분야는 그 논문에서 크게 나아가지 못했습니다.</p>
 <p>컴퓨터 과학에서 가장 근본적인 문제는 <em>문제 분해(problem decomposition)</em>, 즉 복잡한 문제를 독립적으로 해결할 수 있는 조각으로 나누는 방법입니다. 문제 분해는 프로그래머가 매일 마주하는 가장 중요한 설계 과제입니다. 그런데도 제가 여기서 소개하는 수업을 빼면, 문제 분해를 핵심 주제로 삼는 대학 강의는 단 하나도 찾지 못했습니다. 우리는 <code>for</code> 루프와 객체 지향 프로그래밍은 가르치면서도 소프트웨어 설계는 가르치지 않습니다.</p>

@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-29c79801.js";
+            window.path_to_searchindex_js = "searchindex-605b4ea1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-18414b1b.js"></script>
@@ -184,12 +184,6 @@ window.path_to_searchindex_js = metadata.searchIndexTarget;
 window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 })();
 </script>
-<hr>
-<h2 id="title-rust-프로그래밍-베스트-프랙티스"><a class="header" href="#title-rust-프로그래밍-베스트-프랙티스">title: “Rust 프로그래밍 베스트 프랙티스”</a></h2>
-<p>author: “Apollo GraphQL Rust Community”
-date: last-modified
-code-copy: true
-lang: ko</p>
 <p>이 문서는 원본 <a href="https://github.com/apollographql/rust-best-practices">저장소</a> 전체를 하나로 묶은 합본이며, 다음 Rust 공식 가이드라인을 보완하는 자료다.</p>
 <ul>
 <li><a href="https://rust-lang.github.io/api-guidelines/about.html">Rust Official API Guidelines</a></li>
@@ -273,7 +267,7 @@ let new_num = increment(num); // `num` still usable after this point
 <li>모든 필드가 <code>Copy</code>를 구현할 때.</li>
 <li>구조체가 작을 때 — 메모리상 최대 2워드(많아야 3워드) 또는 24바이트까지 (1워드는 64비트/8바이트).</li>
 <li>소유권이 개입하지 않는 “단순 데이터 객체”일 때 (힙 할당 없음. 예: <code>Vec</code>나 <code>String</code>이 없는 경우).</li>
-<li>❗해당 타입이 <code>Iterator</code>를 함께 구현하지 않을 때. 모든 필드가 <code>Copy</code>라도 <code>Copy</code>와 <code>Iterator</code>를 같은 타입에 절대 함께 붙이지 마라 (<a href="#15-iterator-iter-vs-for">§1.5</a> 참고).</li>
+<li>❗해당 타입이 <code>Iterator</code>를 함께 구현하지 않을 때. 모든 필드가 <code>Copy</code>라도 <code>Copy</code>와 <code>Iterator</code>를 같은 타입에 절대 함께 붙이지 마라 (§1.5 참고).</li>
 </ul>
 <p>❗Rust 배열은 스택에 할당된다. 내부 타입이 <code>Copy</code>라면 복사될 수 있지만, 스택에 놓이는 만큼 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 <a href="https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart">Chapter 3 - Stack vs Heap</a>에서 다룬다.</p>
 <p>참고로, 기본 타입별 바이트 크기는 다음과 같다.</p>
@@ -769,7 +763,7 @@ imports_granularity = "Crate"
 group_imports = "StdExternalCrate"
 </code></pre>
 <h2 id="함수를-분리해야-할-때-그리고-하지-말아야-할-때"><a class="header" href="#함수를-분리해야-할-때-그리고-하지-말아야-할-때">함수를 분리해야 할 때 (그리고 하지 말아야 할 때)</a></h2>
-<p>이 장(<a href="#-breaking-up-long-functions-over-commenting-them">§1.6</a>)과 <a href="#sec-ch08">Chapter 8</a>에서는 긴 함수를 나누고 서술형 주석을 네이밍된 헬퍼로 교체하라고 권한다. 이 조언은 네이밍과 명확성에 관한 것이지, 반복되는 줄을 모조리 찾아내라는 허락이 아니다. 분리에도 비용이 든다. 헬퍼가 하나 늘 때마다 간접 계층이 하나 늘고, 잘못 만든 추상화는 약간의 중복보다 제거하기 훨씬 어렵다.</p>
+<p>이 장(§1.6)과 <a href="#chapter-8---주석과-문서화">Chapter 8</a>에서는 긴 함수를 나누고 서술형 주석을 네이밍된 헬퍼로 교체하라고 권한다. 이 조언은 네이밍과 명확성에 관한 것이지, 반복되는 줄을 모조리 찾아내라는 허락이 아니다. 분리에도 비용이 든다. 헬퍼가 하나 늘 때마다 간접 계층이 하나 늘고, 잘못 만든 추상화는 약간의 중복보다 제거하기 훨씬 어렵다.</p>
 <h3 id="-세-번의-법칙"><a class="header" href="#-세-번의-법칙">📏 세 번의 법칙</a></h3>
 <p><a href="https://martinfowler.com/books/refactoring.html">Martin Fowler의 <em>Refactoring</em></a>에서 Don Roberts의 말을 인용한 것이다:</p>
 <p>두어 줄이 두 군데서 겹치는 정도는 보통 괜찮다. 헬퍼를 꺼내 들기 전에 세 번째 등장을 기다려라. 그때쯤이면 추측이 아니라 추상화가 실제로 <em>무엇</em>인지 알게 된다.</p>
@@ -820,14 +814,14 @@ fn is_retryable(status: StatusCode) -&gt; bool {
 <ul>
 <li>로직이 3군데 이상에 나타나고 <em>같은 결정</em>을 나타낼 때 (세 번의 법칙).</li>
 <li>이름이 코드만으로는 드러나지 않는 의미를 더해 줄 때 (<code>is_retryable</code>, <code>authorize</code>) — 코드를 그대로 읊는 게 아니라 (<code>add_one_to_counter</code>).</li>
-<li>따로 떼어내 테스트할 만한 단위가 될 때 (<a href="#-breaking-up-long-functions-over-commenting-them">§1.6</a> 참고).</li>
+<li>따로 떼어내 테스트할 만한 단위가 될 때 (§1.6 참고).</li>
 <li>작고 정직한 시그니처 뒤에 진짜 복잡함을 숨길 때 — 인자는 적고, 플래그는 없이.</li>
 </ul>
 <h3 id="-분리하지-말아야-할-때"><a class="header" href="#-분리하지-말아야-할-때">❌ 분리하지 말아야 할 때:</a></h3>
 <ul>
 <li>1~2줄짜리가 3군데 미만에서 쓰일 때 — 헬퍼는 순수한 간접 계층일 뿐이다.</li>
 <li>호출 위치들이 <em>거의</em> 비슷해서 합치려면 플래그 인자나 추가 분기가 필요할 때.</li>
-<li>유일한 동기가 줄 수일 때. 단일 호출자 헬퍼는 코드를 옮기는 것만으로는 의미가 없다. <em>이름</em>이 의도를 밝혀 줄 때 (<a href="#-breaking-up-long-functions-over-commenting-them">§1.6</a>, <a href="#sec-ch08">§8.5</a>) 비로소 값어치가 있다.</li>
+<li>유일한 동기가 줄 수일 때. 단일 호출자 헬퍼는 코드를 옮기는 것만으로는 의미가 없다. <em>이름</em>이 의도를 밝혀 줄 때 (§1.6, <a href="#chapter-8---주석과-문서화">§8.5</a>) 비로소 값어치가 있다.</li>
 <li>미래의 추상화를 미리 짐작해서 만들 때. 세 번째 사용 사례가 실제 형태를 드러낼 때까지 기다려라.</li>
 </ul>
 <h3 id="-테스트-코드-dry보다-가독성"><a class="header" href="#-테스트-코드-dry보다-가독성">🧫 테스트 코드: DRY보다 가독성</a></h3>
@@ -839,7 +833,7 @@ fn is_retryable(status: StatusCode) -&gt; bool {
 </ul>
 <p>어디까지 나눌지의 기준:</p>
 <ul>
-<li>✅ 셋업과 픽스처는 공유하라 — <a href="#sec-ch05">Chapter 5</a>에서 권하듯 공유 셋업 함수나 <code>rstest</code> 케이스처럼. 테스트 서버를 두 번 만드는 건 지식이 아니라 상용구다.</li>
+<li>✅ 셋업과 픽스처는 공유하라 — <a href="#chapter-5---자동화-테스팅">Chapter 5</a>에서 권하듯 공유 셋업 함수나 <code>rstest</code> 케이스처럼. 테스트 서버를 두 번 만드는 건 지식이 아니라 상용구다.</li>
 <li>❌ 각 테스트의 실행과 단언은 인라인으로 둬라, 여러 테스트에서 반복돼 보여도 그대로 둬라.</li>
 </ul>
 <h1 id="chapter-2---clippy와-린트-규율"><a class="header" href="#chapter-2---clippy와-린트-규율">Chapter 2 - Clippy와 린트 규율</a></h1>
@@ -1019,7 +1013,7 @@ cargo flamegraph --example some_example --features some_features
 <blockquote>
 <p>클론은 쌉니다… 문제가 생기기 전까지는요</p>
 </blockquote>
-<p><a href="#sec-ch01">빌림 우선, 클론은 나중에</a>와 <a href="#sec-ch02">꼭 지켜야 할 주요 Clippy 린트</a>에서 클론의 영향과 관련 Clippy 린트 <a href="https://rust-lang.github.io/rust-clippy/master/#redundant_clone"><code>redundant_clone</code></a>을 언급했으니, 이번 절에서는 “언제 소유권을 넘길 것인가“를 조금 더 살펴보겠습니다.</p>
+<p><a href="#chapter-1---코딩-스타일과-관용구">빌림 우선, 클론은 나중에</a>와 <a href="#꼭-지켜야-할-주요-clippy-린트">꼭 지켜야 할 주요 Clippy 린트</a>에서 클론의 영향과 관련 Clippy 린트 <a href="https://rust-lang.github.io/rust-clippy/master/#redundant_clone"><code>redundant_clone</code></a>을 언급했으니, 이번 절에서는 “언제 소유권을 넘길 것인가“를 조금 더 살펴보겠습니다.</p>
 <ul>
 <li>🚨 정말 클론이 필요하다면, 최대한 마지막 순간까지 미루세요.</li>
 </ul>
@@ -1605,7 +1599,7 @@ mod unit_of_work_tests {
     └── integration_test.rs
 </code></pre>
 <h3 id="문서-테스트"><a class="header" href="#문서-테스트">문서 테스트</a></h3>
-<p><a href="#52-add-test-examples-to-your-docs">5.2</a>절에서 언급했듯이, 문서 테스트에는 해피 패스, 일반적인 공개 API 사용법, 그리고 문서화를 개선하는 더 강력한 어트리뷰트(코드 블록용 커스텀 CSS 등)를 담는 것이 좋습니다.</p>
+<p>5.2절에서 언급했듯이, 문서 테스트에는 해피 패스, 일반적인 공개 API 사용법, 그리고 문서화를 개선하는 더 강력한 어트리뷰트(코드 블록용 커스텀 CSS 등)를 담는 것이 좋습니다.</p>
 <h3 id="어트리뷰트"><a class="header" href="#어트리뷰트">어트리뷰트:</a></h3>
 <ul>
 <li><code>ignore</code>: 해당 코드를 무시하라고 Rust에 지시합니다. 보통은 권장하지 않으며, 단순히 코드 형식의 텍스트로 보여주고 싶다면 <code>text</code>를 사용하세요.</li>
@@ -1763,7 +1757,7 @@ fn endpoint_get_user_data() {
 <p>두 방식의 트레이드오프를 이해하면 더 빠르고, 더 작고, 더 유연한 코드를 작성할 수 있습니다.</p>
 <h2 id="제네릭"><a class="header" href="#제네릭"><a href="https://doc.rust-lang.org/book/ch10-00-generics.html">제네릭</a></a></h2>
 <p>모든 프로그래밍 언어에는 개념의 중복을 효과적으로 다루기 위한 도구가 있습니다. Rust에서 그런 도구 중 하나가 제네릭입니다. 제네릭은 구체적인 타입이나 다른 속성을 대신하는 추상적인 대리자입니다. 컴파일하고 실행할 때 그 자리에 무엇이 들어갈지 모르더라도, 제네릭의 동작이나 다른 제네릭과의 관계를 표현할 수 있습니다.</p>
-<p>제네릭을 사용하면 함수 시그니처나 구조체 같은 항목에 대한 정의를 만들고, 이를 다양한 구체 타입에 재사용할 수 있습니다. 먼저 제네릭을 이용해 함수, 구조체, enum, 메서드를 정의하는 방법을 살펴보겠습니다. 제네릭은 타입 상태 패턴을 구현하거나 구조체의 기능을 특정 기대 타입으로 제한하는 데도 사용할 수 있습니다. 타입 상태에 대한 자세한 내용은 <a href="#sec-ch07">chapter 7</a>에서 다룹니다.</p>
+<p>제네릭을 사용하면 함수 시그니처나 구조체 같은 항목에 대한 정의를 만들고, 이를 다양한 구체 타입에 재사용할 수 있습니다. 먼저 제네릭을 이용해 함수, 구조체, enum, 메서드를 정의하는 방법을 살펴보겠습니다. 제네릭은 타입 상태 패턴을 구현하거나 구조체의 기능을 특정 기대 타입으로 제한하는 데도 사용할 수 있습니다. 타입 상태에 대한 자세한 내용은 <a href="#chapter-7---타입-상태-패턴type-state-pattern">chapter 7</a>에서 다룹니다.</p>
 <p><a href="https://doc.rust-lang.org/rust-by-example/generics.html">Generics by Examples</a>.</p>
 <h3 id="제네릭-성능"><a class="header" href="#제네릭-성능">제네릭 성능</a></h3>
 <p>제네릭 타입 매개변수를 사용할 때 런타임 비용이 드는지 궁금할 수 있습니다. 좋은 소식은 제네릭 타입을 사용해도 구체 타입을 사용할 때보다 프로그램이 느려지지 않는다는 점입니다. Rust는 컴파일 타임에 제네릭을 사용한 코드를 단형화(monomorphization)함으로써 이를 달성합니다. 단형화란 컴파일 시점에 사용된 구체 타입을 채워 넣어 제네릭 코드를 특정 코드로 변환하는 과정입니다. 컴파일러는 제네릭 매개변수의 모든 사용처를 확인하고, 제네릭 코드가 호출된 구체 타입별로 코드를 생성합니다.</p>
