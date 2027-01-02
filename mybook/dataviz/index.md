@@ -9,9 +9,7 @@
 
 *Hands-On Data Visualization*은 튜토리얼과 실제 사례, 온라인 리소스로 독자를 차근차근 이끈다. 학생, 교육자, 지역사회 활동가, 비영리 단체, 소상공인, 지방 정부, 언론인, 연구자 등 스프레드시트 속 데이터를 생동감 넘치는 대화형 이야기로 바꾸고 싶은 모든 사람에게 알맞은 책이다. 코딩 경험이 없어도 괜찮다.
 
-
 [Amazon](https://www.amazon.com/Hands-Data-Visualization-Storytelling-Spreadsheets/dp/1492086002/) - [Barnes & Noble](https://www.barnesandnoble.com/w/hands-on-data-visualization-jack-dougherty/1137725933) - [Bookshop](https://bookshop.org/books/hands-on-data-visualization-interactive-storytelling-from-spreadsheets-to-code/9781492086000) - [Powell's](https://www.powells.com/book/hands-on-data-visualization-9781492086000) - 또는 가까운 서점에서 **종이책을 구매하라**.
-
 
 <!-- <div style="text-align:center">
 <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
@@ -31,19 +29,19 @@ You may freely share this content for non-commercial purposes, with a source cre
 이 책의 정보는 어떠한 보증도 없이 제공된다. 저자와 출판사는 이 책에 포함된 정보로 인해 발생하는 손실이나 손해에 관해 어떠한 사람이나 단체에 대해서도 책임이나 의무를 지지 않는다.
 
 ## 독자 및 개요
-교육자로서 우리는 초보자도 쉽게 다가갈 수 있도록 이 책을 구성했다. 데이터 시각화의 핵심 개념을 소개하고, 실습 예제로 그 개념을 직접 다지게 하는 방식이다. 컴퓨터를 다룰 줄 아는 기본적인 감각과 중학교 수준의 수학에 대한 희미한 기억 외에는 사전 지식이 없어도 된다고 가정했다. 이전 초안을 읽은 독자들의 피드백을 보면 전 세계의 많은 독자가 이 책으로 독학했고, 일부 교육자는 이미 수업 교재로 활용하고 있다.
+교육자로서 우리는 초보자도 쉽게 다가갈 수 있도록 이 책을 구성했다. 데이터 시각화의 핵심 개념을 소개하고 실습 예제로 그 개념을 직접 다지게 하는 방식이다. 컴퓨터를 다룰 줄 아는 기본적인 감각과 중학교 수준의 수학에 대한 희미한 기억 외에는 사전 지식이 없어도 된다고 가정했다. 이전 초안을 읽은 독자들의 피드백을 보면 전 세계의 많은 독자가 이 책으로 독학했고 일부 교육자는 이미 수업 교재로 활용하고 있다.
 
-"Interactive Storytelling from Spreadsheets to Code"라는 부제는 기본기를 다지는 일에서 오픈소스 코드 템플릿을 편집하는 일까지 아우르는 이 책의 범위를 보여주는 동시에, 진실하고 의미 있는 데이터 이야기를 전달하는 데 계속 초점을 맞추고 있음을 드러낸다. 우리는 시각화의 *이유(why)*와 *방법(how)*을 함께 설명하며, 데이터가 사회적으로 어떻게 구성되고 누구의 이익이 대변되거나 가려지는지 비판적으로 생각하도록 이끈다.
+"Interactive Storytelling from Spreadsheets to Code"라는 부제는 기본기를 다지는 일에서 오픈소스 코드 템플릿을 편집하는 일까지 아우르는 이 책의 범위를 보여주는 동시에, 진실하고 의미 있는 데이터 이야기를 전달하는 데 계속 초점을 맞추고 있음을 드러낸다. 우리는 시각화의 *이유(why)*와 *방법(how)*을 함께 설명하며 데이터가 사회적으로 어떻게 구성되고 누구의 이익이 대변되거나 가려지는지 비판적으로 생각하도록 이끈다.
 
-특정 소프트웨어 판매에 무게를 두는 여느 컴퓨터 서적과 달리, 이 책은 무료로 쓸 수 있고 배우기 쉬운 20여 가지 시각화 도구를 소개한다. 아울러 디지털 도구가 앞으로도 계속 바뀌는 가운데 현명한 선택을 내리는 기준도 함께 제시한다. 샘플 데이터세트와 튜토리얼을 따라가다 보면 10가지가 넘는 대화형 차트와 지도, 표를 직접 만들고, 퍼블릭 웹에서 다른 독자들과 데이터 이야기를 나누게 된다.
+특정 소프트웨어 판매에 무게를 두는 여느 컴퓨터 서적과 달리, 이 책은 무료로 쓸 수 있고 배우기 쉬운 20여 가지 시각화 도구를 소개한다. 아울러 디지털 도구가 앞으로도 계속 바뀌는 가운데 현명한 선택을 내리는 기준도 함께 제시한다. 샘플 데이터세트와 튜토리얼을 따라가다 보면 10가지가 넘는 대화형 차트와 지도, 표를 직접 만들고 퍼블릭 웹에서 다른 독자들과 데이터 이야기를 나누게 된다.
 
-폭넓게 다루는 입문서이긴 하지만 일부 고급 주제는 의도적으로 뺐다. 예를 들어 데이터를 의미 있게 비교하는 방법은 다루되 통계적 데이터 분석까지 깊이 들어가지는 않는다. 또한 강력한 [R 통계 패키지](https://www.r-project.org)처럼 명령어를 외워 입력해야 하는 도구보다는, 직관적인 그래픽 사용자 인터페이스(GUI)를 갖춘 소프트웨어에 주로 집중한다. 마지막으로 Leaflet, Chart.js, Highcharts 라이브러리를 활용해 HTML-CSS-JavaScript 코드 템플릿을 수정하는 법은 알려주지만, [D3](https://d3js.org) 같은 더 고급 시각화 코드 라이브러리까지는 탐구하지 않는다. 그럼에도 이 책을 읽는 거의 모든 독자가 새롭고 쓸모 있는 내용을 얻어 가리라 믿는다.
+폭넓게 다루는 입문서이긴 하지만 일부 고급 주제는 의도적으로 뺐다. 예를 들어 데이터를 의미 있게 비교하는 방법은 다루되 통계적 데이터 분석까지 깊이 들어가지는 않는다. 또한 강력한 [R 통계 패키지](https://www.r-project.org)처럼 명령어를 외워 입력해야 하는 도구보다는, 직관적인 그래픽 사용자 인터페이스(GUI)를 갖춘 소프트웨어에 주로 집중한다. 마지막으로 Leaflet, Chart.js, Highcharts 라이브러리를 활용해 HTML-CSS-JavaScript 코드 템플릿을 수정하는 법은 알려주지만 [D3](https://d3js.org) 같은 더 고급 시각화 코드 라이브러리까지는 탐구하지 않는다. 그럼에도 이 책을 읽는 거의 모든 독자가 새롭고 쓸모 있는 내용을 얻어 가리라 믿는다.
 
 ### 실습 학습을 위한 조언
 
-인터넷이 연결된 노트북이나 데스크톱 컴퓨터로 단계별 튜토리얼을 직접 따라 하며 배워 보라. 이 책에서 소개하는 도구는 대부분 웹 기반이므로 최신 버전의 Firefox, Chrome, Safari 또는 Edge 브라우저를 쓰는 것이 좋다. Internet Explorer는 많은 웹 서비스에서 더 이상 제대로 지원하지 않는 구형 브라우저이므로 피하는 편이 낫다. Mac이나 Windows 컴퓨터라면 모든 튜토리얼을 마칠 수 있고, Chromebook이나 Linux 컴퓨터로도 대부분을 따라 할 수 있다. 특정 섹션에 제약이 있다면 따로 짚어 줄 것이다. 태블릿이나 스마트폰에서도 일부 튜토리얼은 진행할 수 있지만, 작은 화면 탓에 몇몇 핵심 단계가 막힐 수 있어 권장하지 않는다.
+인터넷이 연결된 노트북이나 데스크톱 컴퓨터로 단계별 튜토리얼을 직접 따라 하며 배워 보라. 이 책에서 소개하는 도구는 대부분 웹 기반이므로 최신 버전의 Firefox, Chrome, Safari 또는 Edge 브라우저를 쓰는 것이 좋다. Internet Explorer는 많은 웹 서비스에서 더 이상 제대로 지원하지 않는 구형 브라우저이므로 피하는 편이 낫다. Mac이나 Windows 컴퓨터라면 모든 튜토리얼을 마칠 수 있고 Chromebook이나 Linux 컴퓨터로도 대부분을 따라 할 수 있다. 특정 섹션에 제약이 있다면 따로 짚어 줄 것이다. 태블릿이나 스마트폰에서도 일부 튜토리얼은 진행할 수 있지만 작은 화면 탓에 몇몇 핵심 단계가 막힐 수 있어 권장하지 않는다.
 
-노트북으로 작업한다면 외부 마우스를 사거나 빌려 연결해 보는 것도 좋다. 내장 트랙패드보다 외부 마우스로 클릭하고, 커서를 올리고, 스크롤하는 편이 훨씬 수월하다는 학습자를 여럿 만났다. 컴퓨터 작업이 처음이거나 이 책으로 초보자를 가르친다면 [Goodwill Community Foundation의 기본 컴퓨터 및 마우스 튜토리얼 기술](https://edu.gcfglobal.org/en/subjects/basic-skills/)로 먼저 워밍업을 해 보라. 또 노트북에서 이 책의 전자책을 읽고 있다면 두 번째 모니터를 연결하거나 옆에 태블릿·보조 컴퓨터를 두면 한결 편하다. 한 화면에는 책을 띄우고 다른 화면에서는 데이터 시각화를 만들 수 있기 때문이다.
+노트북으로 작업한다면 외부 마우스를 사거나 빌려 연결해 보는 것도 좋다. 내장 트랙패드보다 외부 마우스로 클릭하고 커서를 올리고 스크롤하는 편이 훨씬 수월하다는 학습자를 여럿 만났다. 컴퓨터 작업이 처음이거나 이 책으로 초보자를 가르친다면 [Goodwill Community Foundation의 기본 컴퓨터 및 마우스 튜토리얼 기술](https://edu.gcfglobal.org/en/subjects/basic-skills/)로 먼저 워밍업을 해 보라. 또 노트북에서 이 책의 전자책을 읽고 있다면 두 번째 모니터를 연결하거나 옆에 태블릿·보조 컴퓨터를 두면 한결 편하다. 한 화면에는 책을 띄우고 다른 화면에서는 데이터 시각화를 만들 수 있기 때문이다.
 
 ### 장별 요약
 
@@ -85,11 +83,10 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 - 부록 B: Bookdown으로 출판하기에서는 Bookdown, GitHub, Zotero를 사용하여 이 책을 만드는 워크플로를 설명한다.
 
-
 | 저자      | 저자 소개     |
 | ------------ | ------------ |
 | ![](images/0-preface/dougherty-jack-200.png) | Jack Dougherty는 코네티컷주 하트퍼드에 있는 트리니티 칼리지의 교육학 교수이다. 학생들과 지역사회 단체가 대화형 차트와 지도를 통해 온라인에서 자신들의 이야기를 전달할 수 있도록 돕는 데이터 시각화 과정을 가르치고 있다. 역사학자로서 훈련받은 Jack은 시간이 지남에 따른 도시, 교외 및 학교에 대한 증거를 그의 *[On The Line](https://ontheline.trincoll.edu)* 책에 널리 공유하기 위해 데이터 시각화를 배웠다. 이메일을 보내거나 소셜 미디어에서 팔로우하려면 [그의 웹사이트](https://jackdougherty.org)를 방문하라. |
-| ![](images/0-preface/ilyankou-ilya-200.png) | Ilya Ilyankou는 컴퓨터 과학자이자 예술가이다. 현재 유니버시티 칼리지 런던(UCL)에서 대화형 시스템(대규모 언어 모델) 박사 과정을 밟고 있다. UCL에 합류하기 전 Ilya는 업계에서 풀스택 개발자이자 데이터 엔지니어로 5년을 보냈다. 트리니티 칼리지에서 컴퓨터 과학 및 스튜디오 예술 학사 학위를, 리즈 대학교에서 지리 공간 정보 과학 석사 학위를 취득했다. [Twitter](https://twitter.com/ilyankou)에서 Ilya를 팔로우하거나 [웹사이트](https://ilyankou.com/)를 방문하라. |   
+| ![](images/0-preface/ilyankou-ilya-200.png) | Ilya Ilyankou는 컴퓨터 과학자이자 예술가이다. 현재 유니버시티 칼리지 런던(UCL)에서 대화형 시스템(대규모 언어 모델) 박사 과정을 밟고 있다. UCL에 합류하기 전 Ilya는 업계에서 풀스택 개발자이자 데이터 엔지니어로 5년을 보냈다. 트리니티 칼리지에서 컴퓨터 과학 및 스튜디오 예술 학사 학위를, 리즈 대학교에서 지리 공간 정보 과학 석사 학위를 취득했다. [Twitter](https://twitter.com/ilyankou)에서 Ilya를 팔로우하거나 [웹사이트](https://ilyankou.com/)를 방문하라. |
 
 ### 감사의 글
 2016년에 우리는 다른 제목인 *Data Visualization for All*로 이 책의 초기 초안을 출간했다. 이는 트리니티 칼리지 학생과 코네티컷 하트퍼드의 지역 사회 파트너들이 대화형 차트와 지도를 통해 조직의 데이터 이야기를 전달하도록 돕는 입문 과정의 일부였다. Veronica X. Armendariz(트리니티 2016년 졸업생)가 뛰어난 조교 역할을 하며 초기 튜토리얼을 제공했다. 2017년에 동일한 이름으로 [무료 온라인 트리니티 edX 과정](https://www.edx.org/course/data-visualization-for-all)을 시작하면서 초안이 확장되었으며 훌륭한 공동 강사인 Stacy Lam(트리니티 2019년 졸업생)과 David Tatem(교육 기술자)이 풍부한 아이디어와 수많은 시간을 기여했다. 현재까지 23,000명 이상의 학생이 edX 과정을 시작했지만 [단지 소수만이 실제로 6주 과정을 완료했다](https://jackdougherty.org/2017/11/21/tough-questions-to-ask-about-trinity-edx/). edX 과정 비디오를 제작한 트리니티 정보 기술 직원과 친구들인 Angie Wolf, Sean Donnelly, Ron Perkins, Samuel Oyebefun, Phil Duffy, Christopher Brown에게도 감사드린다. 초기 초안에서 작업한 학생들을 위한 자금은 트리니티 칼리지의 지역사회 학습 및 정보 기술 서비스 부서에서 관대하게 제공했다.
@@ -98,7 +95,6 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 독자, 교육자, 편집자의 피드백을 바탕으로 우리는 구조를 재편성하고 개념을 심화하며 튜토리얼을 향상시키기 위해 2020년에 초안 전체를 다시 작성했다. 이 완성된 결과물을 독자에게 제공하기 위해 함께 노력해 준 O'Reilly Media의 모든 분들, 특히 우리의 뛰어난 개발 편집자 Amelia Blevins, 꼼꼼한 교열 편집자 Stephanie English, 체계적인 제작 편집자 Katie Tozer, 그리고 그 팀의 다른 멤버들인 Nick Adams, Jonathan Hassel, Andy Kwan에게 감사드린다. 또한 원고 개선에 도움을 준 훌륭한 논평을 제공한 O'Reilly의 3명의 기술 검토자인 Carl Allchin, Derek Eder, Erica Hayes에 대한 O'Reilly의 지원에 감사드린다. 초안 텍스트나 코드 템플릿에 대한 피드백을 기꺼이 공유해 주신 독자 분들께도 감사드린다: Jen Andrella, Gared Bard, Alberto Cairo, Fionnuala Darby-Hudgens, Lino Galiana, Nick Klagge, Dorraj Machai, Federico Marini, Oleksandr Oksymets, Elizabeth Rose, Lisa Charlotte Rost, Xavier Ruiz, Laura Tateosian, Elizabeth von Briesen, Colleen Wheeler.
 
-
 <!-- BEGIN FILE: 0.0-introduction.Rmd -->
 
 ## 소개: 왜 데이터 시각화인가?
@@ -106,7 +102,7 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 우리 책은 *데이터 시각화*를 만들기 위한, 무료이고 배우기 쉬운 점점 늘어나는 디지털 도구를 소개한다. 이 용어는 기본적으로 데이터를 이미지로 인코딩하는 *차트*와 공간적 차원을 추가하는 *지도*로 광범위하게 정의한다. *표*는 같은 방식으로 데이터를 시각화하지는 않지만 새 학습자가 이 세 가지 결과물 중 하나에 도달하기까지 거치는 의사결정 과정을 짚어 주는 실용적인 필요 때문에 이 책에 넣었다. 나아가 이 디지털 시대에 우리는 데이터 시각화를 주로 데이터 파일에 저장된 정보를 수정하여 쉽게 재사용할 수 있는 이미지로 정의하며 단일 사용 아트워크로 디자인되는 *인포그래픽*과 대조를 이룬다.(Cairo (2019), p. 23 에서는 모든 시각화를 "차트"로 정의한다)
 
-교육자로서 우리는 *Hands-On Data Visualization*을 통해 핵심 개념을 소개하고 초보자에게 단계별 튜토리얼을 제공하고자 설계했다. 이 책으로 독학을 하거나 다른 사람을 가르칠 수 있다. 또한 하나의 도구에만 초점을 맞춘 많은 기술 서적과 달리, 이 책은 우리가 추천하는 20개가 넘는 무료이고 사용하기 쉬운 시각화 도구 중에서 선택하는 방법을 안내한다. 마지막으로 종이나 PDF 문서로만 배포할 수 있는 *정적* 시각화에만 초점을 맞춘 일부 다른 책과 달리, 우리는 *대화형* 표, 차트, 지도를 디자인하고 웹에 삽입하는 방법을 보여준다. 대화형 시각화는 시청자가 데이터와 상호작용하고, 관심 있는 패턴을 탐색하고, 원한다면 파일을 다운로드하고, 소셜 미디어에서 작업을 쉽게 공유하도록 초대하여 인터넷상에서 더 넓은 잠재고객을 참여시킨다.
+교육자로서 우리는 *Hands-On Data Visualization*을 통해 핵심 개념을 소개하고 초보자에게 단계별 튜토리얼을 제공하고자 설계했다. 이 책으로 독학을 하거나 다른 사람을 가르칠 수 있다. 또한 하나의 도구에만 초점을 맞춘 많은 기술 서적과 달리, 이 책은 우리가 추천하는 20개가 넘는 무료이고 사용하기 쉬운 시각화 도구 중에서 선택하는 방법을 안내한다. 마지막으로 종이나 PDF 문서로만 배포할 수 있는 *정적* 시각화에만 초점을 맞춘 일부 다른 책과 달리, 우리는 *대화형* 표, 차트, 지도를 디자인하고 웹에 삽입하는 방법을 보여준다. 대화형 시각화는 시청자가 데이터와 상호작용하고 관심 있는 패턴을 탐색하고 원한다면 파일을 다운로드하고 소셜 미디어에서 작업을 쉽게 공유하도록 초대하여 인터넷상에서 더 넓은 잠재고객을 참여시킨다.
 
 데이터 시각화는 지난 10년 동안 인터넷 전반에 널리 퍼졌다. 오늘날 우리는 인쇄물로만 보던 과거보다 웹 브라우저에서 디지털 차트와 지도를 더 많이 접한다. 그러나 급격한 성장은 심각한 문제를 제기하기도 한다. "정보화 시대"는 이제 "허위 정보 시대"와 겹쳐 있다. 누구나 온라인에 게시할 수 있는 지금, 누구를 신뢰할 것인지 어떻게 현명한 결정을 내릴 수 있을까? 사회적 불평등이나 기후 변화와 같이 분열을 일으키는 정책 문제에 대해 상충되는 데이터 이야기를 접했을 때 어느 쪽을 믿을 것인가? 다음 섹션에서는 어떤 유형의 증거가 당신을 설득하는지, 그리고 그 이유는 무엇인지 탐구하면서 이 까다로운 주제를 파헤쳐 볼 것이다. 그리고 우리는 데이터 시각화에 대한 다음과 같은 불쾌한 비밀을 공유할 것이다. 시각화는 진실을 향한 우리의 길을 밝혀주지만 속이고 거짓말을 할 힘도 준다.
 
@@ -131,8 +127,7 @@ You may freely share this content for non-commercial purposes, with a source cre
 | 중간 40퍼센트 | $44,353 | $76,462 |
 | 하위 50퍼센트 | $16,515 | $19,177 |
 
-: 미국 성인 평균 소득, 1970-2019 
-
+: 미국 성인 평균 소득, 1970-2019
 
 참고: 2019년 기준 불변 달러로 표시되었다. 20세 이상 개인의 국가 소득으로 세금 및 이전을 제하기 전의 금액이지만 연금 기여금 및 분배금을 포함한다.
 출처: [World Inequality Database, accessed 2020](https://wid.world/share/#0/countrytimeseries/aptinc_p50p90_z;aptinc_p90p100_z;aptinc_p0p50_z/US/2015/kk/k/x/yearly/a/false/0/400000/curve/false)
@@ -142,21 +137,17 @@ You may freely share this content for non-commercial purposes, with a source cre
 ## 일부 사진은 더 설득력이 있다
 이제 표를 데이터 시각화---구체적으로 그림 1의 선 차트---로 대체하여 어느 것이 더 설득력 있는지 비교해 본다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/LtRbj/" width="100%" height="400px" style="border:none;"></iframe>
 
 시간 경과에 따른 미국 성인 소득 불평등의 [대화형 선 차트](https://datawrapper.dwcdn.net/LtRbj/)를 탐색해 보라.
-
 
 그림 1이 표 1보다 더 설득력이 있는가? 선 차트에는 표와 동일한 과거 시작 및 중지 지점이 포함되어 있기 때문에 차이가 없어야 한다. 하지만 선 차트는 표보다 시선을 사로잡는 시각화된 소득 격차에 대한 강력한 데이터 이야기를 효과적으로 전달한다. 눈이 페이지를 가로질러 가로선 색상을 따라갈 때, 상위 계층과 중간/하위 계층 간의 벌어지는 불평등이 놀랍다. 또한 이 차트는 아주 상세한 많은 정보를 한 이미지에 꾹꾹 담아낸다. 자세히 보면 상위 계층의 소득 수준은 1970년대에 상대적으로 안정적이다가 1980년대부터 현재까지 위로 솟구쳐 오르면서 다른 선들과 멀어졌다. 반면 중간 계층의 소득은 시간에 따라 약간씩 오르는 동안 하위 계층은 비교적 평평하게 유지되다가 2007년에 정점을 찍고 그 후 10년 대부분을 아래로 떨어졌다. 옛말처럼 부자는 더 부자가 되고 가난한 자는 더 가난해졌다. 하지만 이 차트는 그 부가 얼마나 빠르게 증가했는지, 최근 몇 년 동안 빈곤이 얼마나 고착화되었는지를 잘 보여준다.
 
 이제 그림 1과 동일한 데이터가 들어 있지만 다른 형식으로 제시된 그림 2를 소개하겠다. 어느 차트를 믿어야 할까? 기억하라. 우리는 데이터 시각화로도 거짓말이 가능하다고 경고한 바 있다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/JsxEp/" width="100%" height="400px" style="border:none;"></iframe>
 
 첫 번째 버전과 동일한 데이터를 사용하는 시간 경과에 따른 미국 성인 소득 불평등의 [대화형 선 차트 대안 버전](https://datawrapper.dwcdn.net/JsxEp/)을 탐색해 보라.
-
 
 무슨 일일까? 그림 2에 그림 1과 같은 데이터가 포함되어 있다면 왜 그렇게 다르게 보일까? 눈에 띄게 증가하던 불평등 격차가 왜 이제 매끄럽게 지워진 것처럼 보일까? 위기가 갑자기 사라졌을까? 날조된 걸까?
 
@@ -169,21 +160,17 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 위의 사고 과정을 따라가며 이 주장의 설득력을 가늠해 볼 시각화를 하나 더해 보자. 표나 차트를 만들 수도 있지만 우리 데이터세트에 있는 120개 이상 국가의 정보를 신속하게 표시하는 데 가장 효과적인 방법은 아니다. 이는 공간 데이터이므로 그림 3에 표시된 것처럼, 대화형 지도로 변환하여 지리적 패턴을 식별하고 독자가 전 세계 소득 수준을 탐색하도록 장려해 본다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/NLMLg/" width="100%" height="405px" style="border:none;"></iframe>
 
 가장 최근 사용 가능한 데이터를 기준으로 상위 1% 인구가 보유한 국민 소득 비중으로 측정된 전 세계 소득 불평등의 [대화형 지도](https://datawrapper.dwcdn.net/NLMLg/)를 탐색해 보라. 출처: [World Inequality Database 2020](https://wid.world/world/#sptinc_p99p100_z/US;FR;DE;CN;ZA;GB;WO/last/eu/k/p/yearly/s/false/5.070499999999999/30/curve/false/country).
-
 
 그림 3이 주장 3보다 더 설득력이 있는가? 지도와 텍스트는 미국 대 유럽의 소득 불평등에 대한 같은 데이터를 보여주므로 차이가 없어야 한다. 하지만 지도는 위의 차트 예시와 유사하게 부자와 빈자 사이의 격차를 생생하게 보여주는 강력한 이야기 속으로 당신을 끌어들인다. 지도의 색상은 위기를 알린다. 미국(러시아 및 브라질과 함께)의 소득 불평등은 상위 1%가 국민 소득의 19% 이상을 보유하는 범례의 가장 높은 수준에 해당하는 어두운 빨간색으로 눈에 띈다. 이와 대조적으로, 시선이 대서양을 건너면 거의 모든 유럽 국가가 더 밝은 베이지색과 주황색으로 칠해져 있다. 이들 국가에서는 상위 계층이 차지하는 비중이 작아 위기가 그리 시급하지 않음을 보여준다.
 
 이제 위 지도와 동일한 데이터가 들어 있지만 다른 형식으로 표시되는 대안 지도 그림 4를 도입하겠다. 어느 지도를 믿어야 할까?
 
-
 <iframe src="https://datawrapper.dwcdn.net/o5f9Q/" width="100%" height="405px" style="border:none;"></iframe>
 
 위 지도와 동일한 데이터를 사용하는 전 세계 소득 불평등의 [대화형 지도 대안 버전](https://datawrapper.dwcdn.net/o5f9Q/)을 탐색해 보라.
-
 
 두 번째 지도인 그림 4는 왜 첫 번째 지도인 그림 3과 다르게 보일까? 진한 빨간색 대신 미국이 이제 스펙트럼상 캐나다와 대부분의 유럽 국가에 더 가까운 중간 파란색으로 나타난다. 불평등 위기가 단순히 미국에서 사라지고 진한 파란색 브라질로 이동한 것일까? 어느 지도가 진실을 말하고 있는가?
 
@@ -203,8 +190,7 @@ You may freely share this content for non-commercial purposes, with a source cre
 네 번째 부분에서는 이 서론의 핵심 주제인 진실되고 의미 있는 데이터 이야기 전달로 돌아가서 독자가 개발한 모든 시각화 기술을 종합한다. 제14장: 거짓말 감지 및 편향 줄이기에서는 차트와 지도를 통해 거짓말을 하여 진실을 제대로 전달하는 방법을 배운다. 마지막으로 제15장: 데이터 이야기 전달하고 보여주기는 데이터 시각화의 목표가 단순히 숫자에 관한 그림을 만드는 것이 아니라, 독자의 해석이 왜, 어떻게 중요한지 독자를 설득하는 진실한 서사를 만드는 것임을 강조한다.
 
 ### 요약
-이제 이 책이 지향하는 큰 그림이 어느 정도 잡혔을 것이다. 사람들을 오도할 수 있는 함정을 경계하면서도, 대화형 데이터 시각화로 진실하고 의미 있는 이야기를 전하는 법을 익히는 데 도움이 되길 바란다. 다음 장에서는 전하려는 데이터 이야기를 분명히 다듬고, 그 일을 맡길 도구를 고를 때 따져 볼 요소들을 살펴본다. 시작해 보자!
-
+이제 이 책이 지향하는 큰 그림이 어느 정도 잡혔을 것이다. 사람들을 오도할 수 있는 함정을 경계하면서도, 대화형 데이터 시각화로 진실하고 의미 있는 이야기를 전하는 법을 익히는 데 도움이 되길 바란다. 다음 장에서는 전하려는 데이터 이야기를 분명히 다듬고 그 일을 맡길 도구를 고를 때 따져 볼 요소들을 살펴본다. 시작해 보자!
 
 <!-- BEGIN FILE: 01-choose.Rmd -->
 
@@ -234,11 +220,9 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 4. 네 번째 종이에 *위에서 데이터를 확보한 후 만들 계획인 한 가지 시각화 유형 이상을 스케치해 본다*. 막대, 선 또는 분산 차트 같은 차트를 상상하는가? 아니면 포인트나 다각형이 있는 지도를 상상하는가? 시각화가 대화형이 될 경우 버튼과 한 장 이상의 종이를 사용하여 개념을 보여주라. 그림 fig-data-story-panel에 표시된 것처럼 이 단계에서는 예비 스케치일 뿐이므로 *상상의 데이터*를 추가할 수 있다. 재미있게 즐겨보라!
 
-
 ![네 페이지에 걸쳐 이야기 아이디어를 스케치하라: 문제, 질문, 데이터 찾기, 시각화.](images/01-choose/data-story-panel.jpg)
 
-이 연습은 혼자 하든, 그림 fig-data-story-photo-combined에 나온 것처럼 동료 팀과 함께 하는 편이 훨씬 좋든, 여러 면에서 도움이 된다. 첫째, 아이디어를 마음속에서 종이로 옮기면 자신의 생각을 더 명확하게 할 수 있을 뿐만 아니라 다른 사람들도 더 눈에 띄게 볼 수 있다. 아이디어를 스케치하면 숙고하고, 피드백을 듣고, 좋지 않은 아이디어는 지우고 새 종이에 더 나은 아이디어로 교체할 수 있다. 초기 스케치가 너무 복잡하거나 혼란스럽다면 그 아이디어를 별도의 페이지로 나누어 더 일관되게 만들라.
-
+이 연습은 혼자 하든, 그림 fig-data-story-photo-combined에 나온 것처럼 동료 팀과 함께 하는 편이 훨씬 좋든, 여러 면에서 도움이 된다. 첫째, 아이디어를 마음속에서 종이로 옮기면 자신의 생각을 더 명확하게 할 수 있을 뿐만 아니라 다른 사람들도 더 눈에 띄게 볼 수 있다. 아이디어를 스케치하면 숙고하고 피드백을 듣고 좋지 않은 아이디어는 지우고 새 종이에 더 나은 아이디어로 교체할 수 있다. 초기 스케치가 너무 복잡하거나 혼란스럽다면 그 아이디어를 별도의 페이지로 나누어 더 일관되게 만들라.
 
 ![데이터 이야기 스케치 연습은 혼자서 할 수도 있지만 팀과 함께 할 때 더 큰 효과를 발휘한다. 우리 데이터 시각화 과정에서 대학생과 지역사회 파트너는 프로젝트의 데이터 이야기를 구성하기 위해 협력한다.](images/01-choose/data-story-photo-combined.jpg)
 
@@ -291,12 +275,11 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 해당 도구는 시각 장애가 있는 독자들도 접근할 수 있는 형태의 시각화를 생성하는가? 관련 장애 옹호 법안이 통과된 지 수십 년이 지났지만 특히 데이터 시각화 분야의 디지털 기술은 여전히 뒤처져 있으며 그 격차를 서서히 줄여나가고 있다. 그러나 일부 도구에는 [색맹 내장 검사](https://blog.datawrapper.de/colorblind-check/)가 포함되어 있으며 그림 fig-colorblind-accessible-combined에 표시된 것처럼 스크린 리더를 사용하는 [저시력자를 위해 설계된 차트 유형](https://www.highcharts.com/demo/accessible-line)을 제공하기도 한다.
 
-
 ![왼쪽에는 색맹을 위한 Datawrapper 내장 검사 화면. 오른쪽에는 저시력 접근성을 위해 디자인된 Highcharts 선형 차트 화면.](images/01-choose/colorblind-accessible-combined.png)
 
 이러한 내용들은 디지털 도구함에 또 다른 아이템을 추가할지 여부를 결정할 때 우리가 고려하는 열 가지 요소이다. 흔히 다음 섹션에서 읽을 수 있듯 타협이 필요하다. 물론 독자만의 목록은 다를 수 있으며 소프트웨어 개발자의 윤리적 비즈니스 관행이나 공익에 대한 기여처럼 판단하기 어려울지라도 중요하게 여겨야 할 여타 가치가 포함될 수 있다. 어떤 기준을 중시하든 결정을 내리는 과정에서 그 기준을 분명히 하고 독자의 선택에 영향을 미치는 요소가 무엇인지 다른 사람들에게 알리라.
 
-또한 다른 사람들의 도구 결정에 대한 관점도 고려해 보라. 시각화 디자이너인 리사 샬럿 로스트(Lisa Charlotte Rost)는 자신의 [24개의 각기 다른 도구로 한 개의 차트를 재현한 흥미로운 실험](https://source.opennews.org/articles/what-i-learned-recreating-one-chart-using-24-tools/)에 관해 기고하며 "완벽한 도구는 없으며 오직 특정한 목표를 가진 사람들에게 좋은 도구만이 있을 뿐"이라고 결론 내렸다. 이와 비슷한 관점에서 디지털 역사가 링컨 뮬런(Lincoln Mullen)은 [디지털 도구를 선택하는 신중한 방법](https://lincolnmullen.com/blog/how-to-make-prudent-choices-about-your-tools/)에 대한 조언을 제공하면서 첫 번째로 제안한 것은 "가장 훌륭한 도구는 당신이 일을 처리하기 위해 이미 사용하고 있는 바로 그 도구다" 였다. 또 다른 새 도구를 사용하기만 하면 생산성이 올라갈 것이라는 뻔한 함정에 빠지지 마라. 뮬런의 두 번째 조언은 다음과 같았다. "여러분의 현지 동료들이 쓰는 도구를 더 우선하라." 어떤 도구가 객관적으로 더 뛰어나다 할지라도 각자 일하는 현장에서 그보다 덜 멋진 애플리케이션을 사용하는 사람들과의 상호 지원과 협업에서 오는 혜택이 도구의 객관적 차이를 넘어설 수 있다.(Rost (2016); mullenHowMakePrudent2013. 교육용 도구의 기준은 Watters (2012)도 참조)
+다른 사람들의 도구 결정에 대한 관점도 고려해 보라. 시각화 디자이너인 리사 샬럿 로스트(Lisa Charlotte Rost)는 자신의 [24개의 각기 다른 도구로 한 개의 차트를 재현한 흥미로운 실험](https://source.opennews.org/articles/what-i-learned-recreating-one-chart-using-24-tools/)에 관해 기고하며 "완벽한 도구는 없으며 오직 특정한 목표를 가진 사람들에게 좋은 도구만이 있을 뿐"이라고 결론 내렸다. 이와 비슷한 관점에서 디지털 역사가 링컨 뮬런(Lincoln Mullen)은 [디지털 도구를 선택하는 신중한 방법](https://lincolnmullen.com/blog/how-to-make-prudent-choices-about-your-tools/)에 대한 조언을 제공하면서 첫 번째로 제안한 것은 "가장 훌륭한 도구는 당신이 일을 처리하기 위해 이미 사용하고 있는 바로 그 도구다" 였다. 또 다른 새 도구를 사용하기만 하면 생산성이 올라갈 것이라는 뻔한 함정에 빠지지 마라. 뮬런의 두 번째 조언은 다음과 같았다. "여러분의 현지 동료들이 쓰는 도구를 더 우선하라." 어떤 도구가 객관적으로 더 뛰어나다 할지라도 각자 일하는 현장에서 그보다 덜 멋진 애플리케이션을 사용하는 사람들과의 상호 지원과 협업에서 오는 혜택이 도구의 객관적 차이를 넘어설 수 있다.(Rost (2016); mullenHowMakePrudent2013. 교육용 도구의 기준은 Watters (2012)도 참조)
 
 이제 도구를 결정하는 여러 요소를 다각도로 고려해 보았다. 다음 섹션에서는 이 책의 독자를 위한 우리의 도구 추천 내용을 간략한 설명, 그리고 각 도구가 소개되는 장으로 향하는 링크와 함께 확인할 수 있다.
 
@@ -322,8 +305,7 @@ You may freely share this content for non-commercial purposes, with a source cre
 | Mapshaper  지리 데이터 편집 및 조인 |  |  |  |  |  |  |  | 제13장 |
 | Map Warper  이미지 지오레퍼런싱 |  |  |  |  |  |  |  | 제13장 |
 
-: 추천 도구 및 용도, 그리고 참조 장(Chapter) 
-
+: 추천 도구 및 용도, 그리고 참조 장(Chapter)
 
 이 목록이 처음에는 너무 방대해 보일지라도 걱정하지 마라! 처음 접하는 사용자도 배우기 쉬운 도구 단 두 가지만 활용해 이 책의 12개 입문 수준 챕터의 대부분을 마무리할 수 있다. Google Sheets에서 스프레드시트와 기본 차트로 시작하고 그 다음 Datawrapper로 한층 더 발전된 차트와 지도로 넘어가라. 이 두 도구만으로도 놀라운 데이터 시각화를 빚어낼 수 있다. 또한, 이 둘은 서로 완벽하게 호환되어 Datawrapper에서 Google Sheets의 데이터를 직접 가져와 바로바로 최신 상태로 유지할 수 있게 해준다.
 
@@ -337,20 +319,18 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 마지막으로 우리는 비밀번호 관리자(Password manager)의 사용을 강력히 권장한다. 모든 도구를 지배하는 단 하나의 도구로 생각하라! 이 도구는 위에서 추천한 다수의 온라인 도구에 회원가입 시 생성되는 계정 정보를 쉽게 추적하고 관리하도록 돕는다. 우리는 윈도우, 맥, 리눅스 시스템과 모든 주요 웹 브라우저, iOS 및 안드로이드 휴대 기기 등에서 핵심 기능을 무료로 제공하는 오픈소스 비밀번호 관리자인 [Bitwarden](https://bitwarden.com) 설치를 권한다. Bitwarden을 설치할 때 하나의 마스터 비밀번호를 생성하게 되며(절대 잊어버리지 않도록 주의하라), 이 단일 비밀번호를 통해 저장해 둔 모든 계정 아이디와 비밀번호에 접근하게 된다. 또한 즐겨 쓰는 웹 브라우저에 Bitwarden 확장 프로그램을 설치할 수 있다. 웹 브라우저에서 새로운 서비스 계정을 등록하면, 비밀번호 관리자는 보통 종단 간 암호화(end-to-end encryption)된 개인 금고에 해당 정보를 저장할 것인지 묻는다. 덧붙여 그림 fig-bitwarden-annotated에서 확인할 수 있듯, 향후 해당 사이트를 다시 방문할 경우 비밀번호 관리자가 보통 이를 인식하고 원클릭만으로 로그인 정보를 입력해 준다.
 
-
 ![Bitwarden 브라우저 확장 프로그램은 이전에 저장된 사이트를 인식하여 한 번의 클릭으로 로그인 자격 증명을 입력한다.](images/01-choose/bitwarden-annotated.jpg)
 
-우리는 (Chrome이나 Firefox 같은) 특정 웹 브라우저에 바로 비밀번호를 저장하기보다는 Bitwarden과 같은 전용 도구 내에 보관하기를 두 가지 이유로 권장한다. 첫째, Bitwarden을 설정하면 노트북과 휴대폰을 아우르는 *다양한* 브라우저와 *다중* 기기 간에 비밀번호를 원활하게 동기화하고 이용할 수 있다. 둘째, 주 브라우저나 컴퓨터가 고장 나더라도 안전한 온라인 Bitwarden 금고에는 계속 접속할 수 있으므로, 다른 컴퓨터에서 작업을 이어 나가는 데 지장이 없다.
+우리는 (Chrome이나 Firefox 같은) 특정 웹 브라우저에 바로 비밀번호를 저장하기보다는 Bitwarden과 같은 전용 도구 내에 보관하기를 두 가지 이유로 권장한다. 첫째, Bitwarden을 설정하면 노트북과 휴대폰을 아우르는 *다양한* 브라우저와 *다중* 기기 간에 비밀번호를 원활하게 동기화하고 이용할 수 있다. 둘째, 주 브라우저나 컴퓨터가 고장 나더라도 안전한 온라인 Bitwarden 금고에는 계속 접속할 수 있으므로 다른 컴퓨터에서 작업을 이어 나가는 데 지장이 없다.
 
 ### 요약
 이제 이 책에서 추천하는 광범위한 데이터 시각화 도구를 파악하였고 전반적인 도구를 선택할 때의 현명한 의사결정 방식에 관해 한결 선명하게 이해하셨을 것이다. 언제나 전달하려는 데이터 이야기를 마음속 전면에 간직하라. 도구란 결국 그 목적을 달성하게 돕는 수단에 불과하기 때문이다. 다음 장은 우리의 데이터 시각화 작업함 중 가장 핵심 도구인 스프레드시트에 대한 기량을 향상하기 위해 마련되었다.
 <!-- BEGIN FILE: 02-spreadsheet.Rmd -->
 
 ## 스프레드시트 기술 강화하기
-데이터 시각화 디자인을 시작하기 전에 스프레드시트 기술을 충분히 갖추는 것이 중요하다. 이 주제를 가르치면서 많은 사람들이 정규 교육이나 직장 교육에서 스프레드시트 도구 사용법을 "제대로 배운 적이 없다"고 말하는 것을 들었다. 하지만 스프레드시트 기술은 지루한 작업 시간을 엄청나게 줄여줄 뿐만 아니라, 더 중요하게는 데이터 속에 숨겨진 이야기를 발견하는 데 도움을 주기 때문에 필수적으로 배워야 한다.
+데이터 시각화 디자인을 시작하기 전에 스프레드시트 기술을 충분히 갖추는 것이 중요하다. 이 주제를 가르치면서 많은 사람이 정규 교육이나 직장 교육에서 스프레드시트 도구 사용법을 "제대로 배운 적이 없다"고 말하는 것을 들었다. 하지만 스프레드시트 기술은 지루한 작업 시간을 엄청나게 줄여줄 뿐만 아니라, 더 중요하게는 데이터 속에 숨겨진 이야기를 발견하는 데 도움을 주기 때문에 필수적으로 배워야 한다.
 
 이 책 후반부에서 만들 대화형 차트와 지도는 데이터 테이블을 기반으로 하며 일반적으로 Google Sheets, LibreOffice, 또는 Microsoft Excel과 같은 스프레드시트 도구로 연다. 스프레드시트에는 주로 숫자나 텍스트 데이터의 열(column)과 행(row)이 포함되어 있다(fig-spreadsheet-terms 그림 참조). 첫 번째 행에는 대개 각 열의 데이터를 설명하는 레이블인 헤더(header)가 포함된다. 또한 열은 문자로, 행은 숫자로 자동 지정되므로 `C2`와 같이 그리드의 모든 셀(cell)이나 상자를 참조할 수 있다. 셀을 클릭하면 다른 셀을 참조하여 자동으로 계산을 실행하는 수식(formula)이 표시될 수 있다. 수식은 항상 등호(=)로 시작하며 단순히 다른 셀을 더하거나(`=C2+C3+C4` 등) 특정 연산을 수행하는 함수(function)를 포함할 수 있다(예: 특정 셀 범위의 평균 계산: `=average(C2:C7)`). 일부 스프레드시트 파일에는 여러 시트(때로는 워크북이라고도 함)가 포함되어 있으며 하단의 탭을 클릭하여 특정 시트를 연다.
-
 
 ![헤더, 탭, 그리고 수식을 표시하는 활성 셀이 있는 일반적인 스프레드시트의 스크린샷.](images/02-spreadsheet/spreadsheet-terms-annotated.png)
 
@@ -367,7 +347,7 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 - [Google Sheets](https://www.google.com/sheets/about/)는 모든 최신 웹 브라우저에서 작동하며 데이터를 클라우드에 자동으로 저장하는 무료 온라인 스프레드시트 도구이다. 업로드한 데이터는 기본적으로 비공개이지만 특정 개인 또는 인터넷의 모든 사람과 공유하도록 선택할 수 있으며 Google Documents와 유사하게 실시간 공동 작업을 위해 보기 또는 편집을 허용할 수 있다. Google Sheets는 CSV, ODS, Excel 및 기타 형식으로 데이터를 가져오고 내보낸다. Google Mail 계정과 동일한 사용자 이름으로 무료 개인용 [Google Drive](https://drive.google.com) 계정에 가입하거나, Google의 사생활 침해를 줄이기 위해 새 사용자 이름으로 별도의 계정을 만들 수 있다. 또 다른 옵션은 대규모 조직이나 교육 기관을 위해 설계된 공유 설정을 갖춘 거의 동일한 도구를 제공하는 [Google Workspace](https://workspace.google.com/) 비즈니스 계정(이전의 G Suite) 구독 비용을 지불하는 것이다.
 - [LibreOffice](https://www.libreoffice.org/)는 Calc 스프레드시트를 포함하여 Mac, Windows, Linux 컴퓨터에서 사용할 수 있는 무료 다운로드 도구 모음이며 Microsoft Office의 점점 더 인기 있는 대안이다. LibreOffice를 다운로드할 때 후원 조직인 Document Foundation은 오픈소스 소프트웨어 개발을 계속하기 위해 기부를 요청한다. Calc 스프레드시트 도구는 데이터를 고유한 ODS 형식은 물론 CSV, Excel 등 다양한 형식으로 가져오고 내보낸다. 온라인 협업 플랫폼은 개발 중이지만 아직 광범위하게 사용할 수는 없다.
-- [Microsoft Excel](https://support.microsoft.com/en-us/excel)은 Microsoft Office 제품군의 스프레드시트 도구이다. 시간이 지남에 따라 회사에서 제품 이름을 변경하여 종종 혼동되긴 하지만 여러 버전으로 사용할 수 있다. [Microsoft 365](https://www.microsoft.com/en-us/microsoft-365) 유료 구독은 두 가지 버전을 제공한다. Windows나 Mac 컴퓨터 및 기타 장치용 기능을 모두 갖춘 다운로드 가능한 버전의 Excel(대부분의 사람들이 단순히 "Excel"이라고 할 때 의미하는 것)과, Microsoft의 온라인 호스팅 서비스를 통해 공동 작업자와 파일 공유를 포함하여 브라우저를 통한 더 단순한 온라인 Excel 액세스이다. 구독료를 지불하고 싶지 않은 경우 누구나 Microsoft의 [Office on the Web](https://office.com)에서 무료 버전의 온라인 Excel에 가입할 수 있지만 여기에는 기능을 모두 갖춘 다운로드 가능한 버전은 포함되어 *있지 않다*. 온라인 Excel 도구에는 한계가 있다. 예를 들어, 온라인 Excel의 유료 또는 무료 버전 모두 단일 시트 범용 CSV(.csv) 형식으로 파일을 저장할 수 없으며 이는 이 책의 뒷부분에서 일부 데이터 시각화 도구에 필요한 중요한 기능이다. 현재 유료 Microsoft 365 구독에서만 사용할 수 있는 다운로드 가능한 Excel 도구를 사용하여 CSV 형식으로만 내보낼 수 있다.
+- [Microsoft Excel](https://support.microsoft.com/en-us/excel)은 Microsoft Office 제품군의 스프레드시트 도구이다. 시간이 지남에 따라 회사에서 제품 이름을 변경하여 종종 혼동되긴 하지만 여러 버전으로 사용할 수 있다. [Microsoft 365](https://www.microsoft.com/en-us/microsoft-365) 유료 구독은 두 가지 버전을 제공한다. Windows나 Mac 컴퓨터 및 기타 장치용 기능을 모두 갖춘 다운로드 가능한 버전의 Excel(대부분의 사람이 단순히 "Excel"이라고 할 때 의미하는 것)과, Microsoft의 온라인 호스팅 서비스를 통해 공동 작업자와 파일 공유를 포함하여 브라우저를 통한 더 단순한 온라인 Excel 액세스이다. 구독료를 지불하고 싶지 않은 경우 누구나 Microsoft의 [Office on the Web](https://office.com)에서 무료 버전의 온라인 Excel에 가입할 수 있지만 여기에는 기능을 모두 갖춘 다운로드 가능한 버전은 포함되어 *있지 않다*. 온라인 Excel 도구에는 한계가 있다. 예를 들어, 온라인 Excel의 유료 또는 무료 버전 모두 단일 시트 범용 CSV(.csv) 형식으로 파일을 저장할 수 없으며 이는 이 책의 뒷부분에서 일부 데이터 시각화 도구에 필요한 중요한 기능이다. 현재 유료 Microsoft 365 구독에서만 사용할 수 있는 다운로드 가능한 Excel 도구를 사용하여 CSV 형식으로만 내보낼 수 있다.
 
 사용할 스프레드시트 도구를 결정하는 것은 간단한 선택이 아니다. 비용, 데이터 형식, 개인정보 보호 문제, 공동 작업자의 개인적 선호도에 따라 프로젝트마다 결정이 달라지는 경우가 많다. 때로는 동료나 클라이언트가 협업을 위해 설계된 스프레드시트 도구 플랫폼을 통해 공유하는 대신, 민감하지 않은 스프레드시트 데이터를 이메일에 첨부하여 보내달라고 구체적으로 요청하는 경우도 있다. 따라서 위의 세 가지 일반적으로 사용되는 스프레드시트 도구에 모두 익숙해지고 각각의 장단점을 이해하는 것이 가장 좋다.
 
@@ -381,21 +361,18 @@ You may freely share this content for non-commercial purposes, with a source cre
 - `.xlsx` 또는 이전의 `.xls`는 Excel을 의미하며 다중 탭 시트, 수식, 스타일 등을 지원하는 Microsoft 형식이다.
 - `.gsheet`는 다중 탭 시트, 수식, 스타일 등도 지원하는 Google Sheets 형식이지만 주로 온라인에 존재하도록 설계되었기 때문에 일반적으로 컴퓨터에서는 볼 수 없다.
 
-
 ![Mac Finder에서 제대로 표시될 때 컴퓨터에서 흔히 볼 수 있는 세 가지 데이터 형식(csv, ods, xlsx).](images/02-spreadsheet/data-formats.png)
 
 팁: Mac 컴퓨터는 기본적으로 파일 이름 확장자를 숨기므로 `data.csv` 또는 `map.geojson`과 같이 마침표 뒤의 약어 파일 형식을 볼 수 없을 수도 있다. fig-mac-file-extensions 그림에 표시된 대로 Finder > 설정(Settings) > 고급(Advanced)으로 이동하여 *모든 파일 이름 확장자 표시(Show all filename extensions)* 상자를 선택하여 이 설정을 변경하는 것이 좋다. 구형 Mac 운영 체제에서는 단계가 Finder > 환경설정(Preferences) > 고급이었다.
 
-
 ![Mac의 경우 *Finder-설정-고급*으로 이동하여 *모든 파일 이름 확장자 표시* 상자를 선택한다.](images/02-spreadsheet/mac-file-extensions.png)
 
 ## CSV 또는 ODS 형식으로 다운로드하기
-1장: 스토리를 전달할 도구 선택하기에서 데이터 이동성을 지원하는 소프트웨어를 권장하는 이유를 배웠으므로, 기술이 발전함에 따라 데이터를 다른 플랫폼으로 마이그레이션할 수 있다. 데이터를 쉽게 다시 꺼낼 수 없는 도구에 중요한 데이터를 절대 업로드하지 마라. 이상적으로 스프레드시트 도구는 다른 플랫폼으로 마이그레이션할 수 있는 옵션을 극대화하기 위해 CSV(Comma Separated Values) 및 ODS(OpenDocument Spreadsheet)와 같은 범용 또는 개방형 데이터 파일 형식으로 작업을 내보낼 수 있도록 허용해야 한다.
+1장: 스토리를 전달할 도구 선택하기에서 데이터 이동성을 지원하는 소프트웨어를 권장하는 이유를 배웠으므로 기술이 발전함에 따라 데이터를 다른 플랫폼으로 마이그레이션할 수 있다. 데이터를 쉽게 다시 꺼낼 수 없는 도구에 중요한 데이터를 절대 업로드하지 마라. 이상적으로 스프레드시트 도구는 다른 플랫폼으로 마이그레이션할 수 있는 옵션을 극대화하기 위해 CSV(Comma Separated Values) 및 ODS(OpenDocument Spreadsheet)와 같은 범용 또는 개방형 데이터 파일 형식으로 작업을 내보낼 수 있도록 허용해야 한다.
 
-경고: 여러 탭과 수식이 있는 스프레드시트에서 작업하는 경우, CSV 내보내기는 *활성화된* 시트(즉, 현재 보고 있는 시트)와 해당 시트의 *데이터*만 저장한다(계산을 실행하기 위해 수식을 삽입한 경우 수식이 아닌 결과만 나타남). 이 책의 뒷부분에서 데이터 시각화 도구로 가져오기 위해 CSV 파일을 만들어야 할 수 있으므로, 원본이 수식이 있는 다중 탭 스프레드시트인 경우 원본을 계속 추적하라.
+경고: 여러 탭과 수식이 있는 스프레드시트에서 작업하는 경우, CSV 내보내기는 *활성화된* 시트(즉, 현재 보고 있는 시트)와 해당 시트의 *데이터*만 저장한다(계산을 실행하기 위해 수식을 삽입한 경우 수식이 아닌 결과만 나타남). 이 책의 뒷부분에서 데이터 시각화 도구로 가져오기 위해 CSV 파일을 만들어야 할 수 있으므로 원본이 수식이 있는 다중 탭 스프레드시트인 경우 원본을 계속 추적하라.
 
 이 책에서 Google Sheets를 다루는 한 가지 이유는 몇 가지 일반적인 형식으로 데이터를 내보낼 수 있기 때문이다. 이를 시도해 보려면 이 [Google Sheets 샘플 데이터 파일](https://docs.google.com/spreadsheets/d/1eXWG6sSb6ZL4pKvCsCjcqeJ8l4vqbckuYEBj8T-uefo/)을 새 탭에서 열고 *파일(File) > 다운로드(Download)*로 이동하여 fig-sheets-download 그림과 같이 CSV 형식(활성 시트의 데이터에 대해만) 또는 ODS 형식(데이터 및 다중 탭 스프레드시트의 대부분의 수식 유지), 또는 Excel 등 기타 형식으로 내보낸다. 마찬가지로 다운로드 가능한 LibreOffice와 그 Calc 스프레드시트 도구에서 *파일 > 다른 이름으로 저장(Save As)*을 선택하여 기본 ODS 형식으로 데이터를 저장하거나 CSV, Excel 또는 기타 형식으로 내보낸다.
-
 
 ![Google Sheets에서 *파일 - 다운로드*로 이동하여 몇 가지 일반적인 형식으로 데이터를 내보낸다.](images/02-spreadsheet/sheets-download.jpg)
 
@@ -412,11 +389,9 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 3. fig-file-make-copy 그림과 같이 *파일 > 사본 만들기(Make a Copy)*로 이동하여 Google Drive에 이 Google Sheet의 복제본을 만든다. "사본..."을 제거하도록 파일 이름을 바꿀 수 있다.
 
-
 ![*파일 - 사본 만들기*로 이동하여 본인만의 이 Google Sheet 버전을 만든다.](images/02-spreadsheet/file-make-copy.png)
 
 4. Google Drive 파일을 깔끔하게 관리하려면 찾기 쉽도록 관련 이름이 있는 폴더에 저장하라. 예를 들어 fig-my-drive-new-folder 그림에 표시된 대로 *내 드라이브(My Drive)* 버튼과 *새 폴더(New folder)* 버튼을 클릭하여 데이터용 폴더를 만든 후 *확인*을 클릭할 수 있다.
-
 
 ![*내 드라이브* 및 *새 폴더* 버튼을 클릭하여 작업을 폴더에 저장한다.](images/02-spreadsheet/my-drive-new-folder.png)
 
@@ -433,7 +408,6 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 4. 화면 아래쪽 절반에서 설정을 *제한됨(Restricted)*에서 *링크가 있는 모든 사용자(Anyone with the link)*로 변경하여 일반적인 액세스 권한을 더 폭넓게 공유할 수 있으며 다른 사람이 파일을 *보기*, *댓글 작성* 또는 *편집*할 수 있는 권한을 부여할 수 있다. 또한 *링크 복사(Copy link)*를 클릭하여 이메일이나 공개 웹사이트에 데이터의 웹 주소를 붙여넣을 수 있다.
 
-
 ![*공유* 버튼을 클릭하여 특정 개인에게 액세스 권한을 부여하거나(위쪽 절반), *링크가 있는 모든 사용자*가 *보기*, *댓글 작성*, 또는 *편집*할 수 있도록 일반적인 액세스 권한을 제공한다(아래쪽 절반).](images/02-spreadsheet/share-screen-annotated.png)
 
 팁: 사람들에게 다음과 같이 매우 길고 보기 흉한 Google Sheet 웹 주소를 보내고 싶지 않다면,
@@ -441,7 +415,6 @@ You may freely share this content for non-commercial purposes, with a source cre
 `https://docs.google.com/spreadsheets/d/1egX_akJccnCSzdk1aaDdtrEGe5HcaTrlOW-Yf6mJ3Uo`
 
 [TinyURL](https://tinyurl.com)과 같은 무료 링크 단축 서비스를 이용하라. 예를 들어, (이전에는 무료였던) [Bitly.com](https://bitly.com) 계정을 사용하여 긴 URL을 붙여넣고 후반부를 fig-link-shortening 그림과 같이 [bit.ly/reader-responses](https://bit.ly/reader-responses)처럼 더 짧은 이름으로 사용자 지정했다. 누군가 이미 원하는 사용자 지정 이름을 차지했다면 다른 이름을 생각해야 한다. 단축된 링크는 대소문자를 구분할 수 있으므로 앞부분과 일치하도록 뒷부분을 모두 소문자로 사용자 지정하는 것이 좋다.
-
 
 ![링크 단축 서비스를 사용하여 백엔드를 사용자 지정한다.](images/02-spreadsheet/link-shortening.png)
 
@@ -454,21 +427,17 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 2. [Google Drive](https://drive.google.com) 계정에 로그인하고 오른쪽 상단의 *톱니바퀴 기호*를 클릭하여 fig-drive-settings 그림과 같이 설정 화면을 연다. 이 글로벌 *톱니바퀴 기호 > 설정(Settings)*은 각 Google Sheet 내부가 *아니라* Google Drive 수준에서 나타난다.
 
-
 ![오른쪽 상단에 있는 Google Drive *톱니바퀴 기호 - 설정*을 클릭한다.](images/02-spreadsheet/drive-settings.png)
 
 3. 설정 화면에서 fig-convert-uploads 그림과 같이 *업로드된 파일을 Google Docs 편집기 형식으로 변환(Convert uploaded files to Google Docs editor format)* 상자를 선택하고 *완료(Done)*를 클릭한다. 이렇게 하면 전역적으로 변환 설정이 켜지며 해제하지 않는 한 앞으로 업로드하는 Microsoft Excel, Word, PowerPoint 등을 포함하여 가능한 모든 파일을 변환한다.
-
 
 ![Google Drive 설정 내에서 모든 업로드를 자동으로 변환하는 상자를 선택한다.](images/02-spreadsheet/convert-uploads.png)
 
 4. 컴퓨터에서 Google Drive로 샘플 Excel 파일을 업로드한다. fig-upload-file 그림과 같이 원하는 폴더로 드래그 앤 드롭하거나 *새로 만들기* 버튼을 사용하여 *파일 업로드(File upload)*를 선택한다.
 
-
 ![샘플 Excel 파일을 Google Drive로 드래그 앤 드롭하여 업로드한다.](images/02-spreadsheet/upload-file.png)
 
 *업로드된 파일 변환* 상자를 선택하는 것을 잊은 경우 Google Drive는 업로드된 파일을 원래 형식으로 유지하고 fig-drive-file-icons 그림과 같이 `.xlsx` 또는 `.csv`와 같은 아이콘과 파일 이름 확장자를 표시한다.
-
 
 ![업로드 변환을 잊은 경우 Google Drive는 이러한 아이콘과 함께 원래 형식으로 파일을 유지한다.](images/02-spreadsheet/drive-file-icons.png)
 
@@ -481,11 +450,9 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 지오코딩이란 그림 5 그림과 같이 주소나 위치 이름을 지도에 그릴 수 있는 지리 좌표(또는 x, y 좌표)로 변환하는 것을 의미한다. 예를 들어, 뉴욕시 인근의 자유의 여신상은 *40.69, -74.04*에 위치해 있다. 첫 번째 숫자는 위도이고 두 번째 숫자는 경도이다. 적도는 위도 0도이므로 양의 위도는 북반구이고 음의 위도는 남반구이다. 마찬가지로 본초 자오선은 영국 그리니치를 지나는 경도 0도이다. 따라서 양의 경도는 자오선의 동쪽이고 음의 경도는 서쪽이며 태평양의 국제 날짜 변경선 부근 대략 반대편에 도달할 때까지 계속된다.
 
-
 ![주소를 지도에 표시하려면 먼저 지오코딩해야 한다.](images/02-spreadsheet/geocode-data.png)
 
 주소가 한두 개뿐이라면 [Google Maps](https://www.google.com/maps)를 사용하여 빠르게 지오코딩할 수 있다. 주소를 검색하고 해당 지점을 마우스 오른쪽 버튼으로 클릭한 다음 첫 번째 항목을 선택하여 fig-gmaps-coordinates 그림과 같이 위도와 경도를 복사한다.
-
 
 ![하나의 주소를 지오코딩하려면 Google Maps에서 검색한 후 마우스 오른쪽 버튼을 클릭하여 좌표를 복사한다.](images/02-spreadsheet/gmaps-coordinates.png)
 
@@ -494,7 +461,6 @@ You may freely share this content for non-commercial purposes, with a source cre
 1. Google Drive 계정에 로그인하고 [Geocoding by SmartMonkey 애드온 페이지](https://gsuite.google.com/marketplace/app/geocoding_by_smartmonkey/1033231575312)로 이동하여 파란색 버튼을 클릭하여 Google Sheets에 설치한다. 애드온을 설치하기 전에 권한을 요청하며 동의하면 *계속(Continue)*을 누른다. 다음 창에서 Google Drive 계정을 선택하고 조건에 동의하면 *허용(Allow)*을 클릭하여 설치를 완료한다. Google은 계정에 접근할 수 있는 이 타사 앱을 설치했음을 확인하는 이메일을 보낸다. 원할 경우 언제든지 향후에 [권한을 검토하고 액세스 권한을 취소](https://myaccount.google.com/permissions)할 수 있다.
 
 2. [Google Drive](https://drive.google.com)로 이동하여 새 Google Sheet를 만든다. *확장 프로그램(Extensions)* 메뉴를 선택하여 새로운 *Geocoding by SmartMonkey* 옵션을 보고 *Geocode Details* 메뉴를 선택한다. 지오코딩 도구는 샘플 데이터가 있는 새 시트를 만들고 그림 6 그림과 같이 세 개의 새 열(*Latitude*, *Longitude*, *Address found*)에 대한 결과를 표시한다. 항상 원본 *Address* 입력값과 *Address found* 열을 비교하여 지오코딩된 결과의 품질을 검토하라.
-
 
 ![*확장 프로그램--Geocoding by SmartMonkey--Geocode Details*를 선택하여 *Latitude*, *Longitude*, *Address found* 세 개의 새 열 결과와 함께 샘플 데이터를 표시한다.](images/02-spreadsheet/geocode-details.png)
 
@@ -517,31 +483,25 @@ You may freely share this content for non-commercial purposes, with a source cre
 
 Google Drive 계정 내부에서 *새로 만들기* 버튼을 클릭하고 fig-forms-new 그림과 같이 *Google Forms*를 선택한다.
 
-
 ![*새로 만들기* 버튼을 클릭하여 *Google Forms*를 선택한다.](images/02-spreadsheet/forms-new.png)
 
 Google Forms *질문(Questions)* 탭을 사용하면 단답형 및 단락형 답변, 객관식, 체크박스, 파일 업로드 등 다양한 유형의 응답으로 질문을 설계할 수 있다(fig-forms-questions 그림 참조). 또한 Google Forms는 입력하는 질문을 해석하여 질문 유형을 예측하여 할당하려고 시도한다.
-
 
 ![Google Forms *질문* 탭을 사용하여 다양한 유형의 응답을 지정할 수 있다.](images/02-spreadsheet/forms-questions.jpg)
 
 아래에 만들 연결된 스프레드시트에 열 헤더로 나타날 것이므로 각 질문에 매우 짧은 제목을 지정하라. 질문에 더 많은 설명이나 예가 필요한 경우, 오른쪽 하단 모서리의 점 3개 메뉴(케밥 메뉴)를 클릭하여 *표시(Show) > 설명(Description)*으로 이동하면 fig-forms-description 그림과 같이 세부 정보를 더 입력할 수 있는 텍스트 상자가 열린다. 또한 사용자가 이메일 주소나 전화번호 같은 특정 형식을 따르도록 요구하는 *표시 > 응답 유효성 검사(Response validation)*를 설정할 수도 있다. 나아가 *필수(Required)* 필드를 선택하면 진행하기 전에 사용자가 특정 질문에 반드시 답하도록 요구할 수 있다. 추가 옵션은 [Google Forms 고객센터 페이지](https://support.google.com/a/users/answer/9991170)를 참조하라.
 
-
 ![점 3개 케밥 메뉴를 클릭하여 *표시 - 설명*으로 이동해 질문의 세부 정보를 추가한다.](images/02-spreadsheet/forms-description.png)
 
 참고: 점 3개 메뉴 기호는 중동 음식인 꼬치구이를 닮아 "케밥 메뉴(kebab menu)"라고도 불린다. 이는 그림 7 그림과 같이 많은 모바일 기기에서 볼 수 있는 세 줄짜리 "햄버거 메뉴(hamburger menu)"와 대조된다. 소프트웨어 개발자들이 배가 고팠나 본다.
-
 
 ![햄버거 메뉴 아이콘과 케밥 메뉴 아이콘 구분.](images/02-spreadsheet/menu-hamburger-kebab.png)
 
 수신자에게 온라인 양식이 어떻게 보일지 미리 보려면 fig-forms-preview 그림과 같이 페이지 상단 근처에 있는 *눈 모양 기호(Eyeball symbol)*를 클릭한다. 폼을 완성한 후 *보내기(Send)* 버튼을 클릭하여 이메일, 링크로 배포하거나 웹 페이지에 iframe으로 라이브 양식을 삽입할 수 있다. 후자 옵션에 대한 자세한 내용은 9장: 웹에 삽입하기를 참조하라.
 
-
 ![*눈 모양 기호*를 클릭하여 양식을 미리 본다.](images/02-spreadsheet/forms-preview.png)
 
 Google Forms *응답(Responses)* 탭은 수신한 개별 결과를 보여주며 fig-forms-responses 그림과 같이 연결된 Google Sheet에서 데이터를 여는 강력한 버튼도 포함되어 있다.
-
 
 ![Google Forms *응답* 탭에는 연결된 Google Sheet에서 결과를 여는 버튼이 포함되어 있다.](images/02-spreadsheet/forms-responses.png)
 
@@ -556,13 +516,11 @@ Google Forms *응답(Responses)* 탭은 수신한 개별 결과를 보여주며 
 
 3. 정렬하기 전에 시트의 왼쪽 상단 모서리를 클릭하여 fig-sheets-select-all 그림과 같이 모든 셀을 선택한다. 전체 시트가 연한 파란색이 되고 모든 알파벳 열과 숫자 행 헤더가 진한 회색이 되면 모든 셀이 선택되었음을 나타낸다.
 
-
 ![정렬하기 전에 왼쪽 상단 모서리를 클릭하여 모든 셀을 선택한다.](images/02-spreadsheet/sheets-select-all.png)
 
 경고: 모든 셀을 선택하는 것을 잊어버리면 실수로 다른 열과 관계없이 한 열만 정렬하게 되어 데이터셋이 뒤섞이고 무의미해질 수 있다. 정렬하기 전에는 항상 모든 셀을 선택하라!
 
 4. 상단 메뉴에서 *데이터(Data) > 범위 정렬(Sort Range) > 고급 범위 정렬 옵션(Advanced Range Sorting Options)*으로 이동하여 모든 정렬 옵션을 검토한다. 다음 화면에서 *데이터에 헤더 행이 있음(Data has header row)* 상자를 선택하여 데이터의 열 헤더를 본다. fig-sheets-sort-range 그림과 같이 *Experience with data visualization(데이터 시각화 경험)* 열을 오름차순(A-Z)으로 정렬하여 상단에 최소값, 하단에 최대값, 그 사이 범위를 표시해 보자.
-
 
 ![*데이터 - 범위 정렬 - 고급 범위 정렬 옵션*으로 이동하여 헤더 행 상자를 선택하고 *Experience with dataviz*를 기준으로 오름차순으로 정렬한다.](images/02-spreadsheet/sheets-sort-range.png)
 
@@ -570,11 +528,9 @@ Google Forms *응답(Responses)* 탭은 수신한 개별 결과를 보여주며 
 
 팁: 큰 스프레드시트 작업 시 아래로 스크롤해도 열 헤더가 계속 표시되도록 첫 번째 행을 "고정(freeze)"할 수 있다. Google Sheets에서는 *보기(View) > 고정(Freeze)*으로 이동하여 fig-sheets-view-freeze 그림과 같이 1행을 선택한다. 옆으로 스크롤할 때 계속 표시할 열을 한 개 이상 고정할 수도 있다. LibreOffice에는 *보기 > 행과 열 고정(Freeze Rows and Columns)*이라는 동일한 옵션이 있지만 Excel에는 *창(Window) > 틀 고정(Split)*이라는 다른 이름의 옵션이 있다.
 
-
 ![Google Sheets에서 *보기 - 고정*으로 이동하여 아래로 스크롤할 때 계속 표시할 행 수를 선택한다.](images/02-spreadsheet/sheets-view-freeze.png)
 
 5. 이제 시트를 필터링해 본다. *데이터 > 필터 만들기(Create a Filter)*로 이동하면 각 열 헤더에 아래쪽 화살표가 삽입된다. *Occupation(직업)* 열의 아래쪽 화살표 모양 토글을 클릭하면 데이터 행 표시 또는 숨기기 옵션을 볼 수 있다. 예를 들어, *값별 필터링(Filter by values)* 아래에서 "지우기(Clear)" 버튼을 클릭하여 모든 옵션을 취소한 다음 *educator(교육자)*만 클릭하여 해당 응답이 있는 행만 표시한다(fig-sheets-filter 그림 참조). "확인"을 클릭한다.
-
 
 ![*데이터 - 필터 만들기*로 이동하여 *Occupation* 열의 아래쪽 화살표를 클릭하고 *educator*만 선택한다.](images/02-spreadsheet/sheets-filter.png)
 
@@ -590,7 +546,7 @@ Google Forms *응답(Responses)* 탭은 수신한 개별 결과를 보여주며 
 - 곱셈은 별표 기호(`*`): `= B2 * B3`
 - 나눗셈은 슬래시 기호(`/`): `= B2 / B3`
 
-또한 스프레드시트 도구에는 긴 수식을 작성할 필요가 없어 시간을 절약해 주는 기본 제공 함수가 있다. 두 가지 간단한 함수는 `=SUM()`과 `=AVERAGE()`로, 괄호 안의 셀에 대해 계산을 실행한다. 콜론 기호(`:`)는 연속된 셀 범위를 나타낸다. 예를 들어 B2, B3, B4, B5, B6 셀은 `(B2:B6)`과 같이 나타낼 수 있다.
+스프레드시트 도구에는 긴 수식을 작성할 필요가 없어 시간을 절약해 주는 기본 제공 함수가 있다. 두 가지 간단한 함수는 `=SUM()`과 `=AVERAGE()`로, 괄호 안의 셀에 대해 계산을 실행한다. 콜론 기호(`:`)는 연속된 셀 범위를 나타낸다. 예를 들어 B2, B3, B4, B5, B6 셀은 `(B2:B6)`과 같이 나타낼 수 있다.
 
 - 5개 셀을 더하려면 다음과 같이 입력할 수 있다. `= B2 + B3 + B4 + B5 + B6`
 - 하지만 이 함수가 더 빠르다. `=SUM(B2:B6)`
@@ -608,28 +564,23 @@ Google Forms *응답(Responses)* 탭은 수신한 개별 결과를 보여주며 
 
 3. 계산할 공간을 만들기 위해 헤더 바로 아래에 빈 행을 추가한다. 1행을 마우스 오른쪽 버튼으로 클릭하고 *아래에 1행 삽입(Insert 1 below)*을 선택하여 fig-sheets-insert-row 그림과 같이 새 행을 추가한다.
 
-
 ![1번 행을 우클릭하고 *아래에 1행 삽입*을 선택한다.](images/02-spreadsheet/sheets-insert-row.png)
 
 4. 데이터 시각화에 대한 독자 경험의 평균 수준을 계산해 보자. 방금 만든 새 빈 행의 E2 셀을 클릭하고 등호 기호(`=`)를 입력하여 수식을 시작한다. Google Sheets는 문맥을 기반으로 가능한 수식을 자동으로 제안하며 여기서 열의 현재 값에 대한 평균을 표시하는 수식(예: `=AVERAGE(E3:E2894)`)을 선택한 다음 키보드에서 *Return* 또는 *Enter*를 누른다(fig-sheets-average 그림 참조).
 
-
 ![`=`을 입력하여 수식을 시작하고 제안된 평균을 선택하거나, 올바른 범위로 직접 입력한다.](images/02-spreadsheet/sheets-average.png)
 
-라이브 스프레드시트에서는 설문 응답 수가 점점 늘어나므로, 버전에 모든 항목을 포함하려면 마지막 셀 참조에 더 큰 숫자가 있어야 한다. 현재 독자의 데이터 시각화 경험 평균 수준은 1(초보자)에서 5(전문가) 척도에서 약 2이지만 더 많은 독자가 설문 조사에 참여하면 이 값은 달라질 수 있다. 독자가 이 질문을 비워 두면 스프레드시트 도구는 계산할 때 빈 셀을 무시한다.
+라이브 스프레드시트에서는 설문 응답 수가 점점 늘어나므로 버전에 모든 항목을 포함하려면 마지막 셀 참조에 더 큰 숫자가 있어야 한다. 현재 독자의 데이터 시각화 경험 평균 수준은 1(초보자)에서 5(전문가) 척도에서 약 2이지만 더 많은 독자가 설문 조사에 참여하면 이 값은 달라질 수 있다. 독자가 이 질문을 비워 두면 스프레드시트 도구는 계산할 때 빈 셀을 무시한다.
 
 팁: Google Sheets에서 위 수식을 작성하는 또 다른 방법은 `=AVERAGE(E3:E)`인데, 이는 마지막 셀 참조를 지정하지 않고 E3 셀로 시작하여 E 열의 *모든* 값을 평균화한다. 이 구문을 사용하면 행이 추가되어도 계산이 최신 상태로 유지되지만 LibreOffice나 Excel에서는 작동하지 *않는다*.
 
 5. 스프레드시트의 장점 중 하나는 내장된 길게 누르고 드래그(hold-and-drag) 기능을 사용하여 수식을 다른 열이나 행에 복사해서 붙여넣을 수 있으며 셀 참조가 자동으로 업데이트된다는 점이다. E2 셀을 클릭한 다음 해당 셀의 오른쪽 하단에 있는 파란색 점을 길게 누르면 커서가 십자선 기호로 바뀐다. 그림 8 그림과 같이 커서를 F2 셀로 드래그하고 놓는다. 위에서 수식을 입력한 방식에 따라 새 열에 맞게 수식이 `=AVERAGE(F3:F2894)` 또는 `AVERAGE(F3:F)`로 자동으로 붙여넣어지고 업데이트된다. 다시 한 번 말하지만 이는 응답 수가 점점 늘어나는 라이브 스프레드시트이므로 마지막 셀 참조에 더 큰 숫자가 시트에 표시될 것이다.
 
-
 <video src="images/02-spreadsheet/sheets-drag-calc.mp4" width="100%" height="185px" style="border:none;" autoplay loop muted playsinline></video>
 
 E2 셀의 오른쪽 하단 파란색 점을 클릭하고 F2 셀에서 십자선 커서를 길게 누르고 드래그한 다음 놓으면 수식이 자동으로 붙여넣어지고 업데이트된다.
 
-
 6. *Occupation* 열에는 정의된 텍스트 응답 세트가 포함되어 있으므로 다른 함수를 사용하여 *if 문*을 적용하여 계산해 보자. 예를 들어 독자가 "educator"라고 적은 응답 수를 구한다. G2 셀을 클릭하고 등호 기호(`=`)를 입력하여 새 수식을 시작한다. Google Sheets는 상황에 따라 가능한 수식을 자동으로 제안하며 전체 열의 현재 값에 대해 응답이 *educator*인 경우 개수를 표시하는 수식을 선택할 수 있다. 직접 `=COUNTIF(G3:G2894,"=educator")` 수식을 입력할 수 있으며 이 경우 독자의 버전에 있는 모든 행을 반영하기 위해 마지막 셀 참조가 더 큰 숫자가 된다. 또는 fig-sheets-countif 그림과 같이 특정 끝점을 지정하지 않고 전체 열을 대상으로 계산하는 Google Sheets 구문 `=COUNTIF(G3:G,"=educator")`를 입력할 수 있다.
-
 
 ![항목이 *educator*인 경우 응답을 계산하는 수식을 선택하거나 입력한다.](images/02-spreadsheet/sheets-countif.png)
 
@@ -648,23 +599,19 @@ E2 셀의 오른쪽 하단 파란색 점을 클릭하고 F2 셀에서 십자선 
 
 3. *삽입(Insert) > 피벗 테이블(Pivot Table)*로 이동하고 다음 화면에서 fig-sheets-pivot-create 그림과 같이 새 시트에서 *만들기(Create)*를 선택한다. 새 시트의 하단에는 피벗 테이블 탭이 포함된다.
 
-
 ![*삽입 - 피벗 테이블*로 이동하여 새 시트에서 만든다.](images/02-spreadsheet/sheets-pivot-create.png)
 
 4. *피벗 테이블 편집기(Pivot table editor)* 화면에서 행, 열 및 값을 추가하여 첫 번째 시트의 데이터를 다시 그룹화할 수 있다. 먼저 행 *추가(Add)* 버튼을 클릭하고 *Occupation*을 선택하면 fig-sheets-pivot-rows 그림과 같이 해당 열의 고유 항목이 표시된다.
 
-
 ![*피벗 테이블 편집기*에서 행 *추가* 버튼을 클릭하고 *Occupation*을 선택한다.](images/02-spreadsheet/sheets-pivot-rows.jpg)
 
 5. 다음으로 각 항목에 대한 응답 수를 계산하려면 값 *추가* 버튼을 클릭하고 다시 *Occupation*을 선택한다. Google Sheets는 값을 *COUNTA* 기준으로 자동 요약한다. 즉, fig-sheets-pivot-values 그림과 같이 각 텍스트 응답의 빈도를 표시한다.
-
 
 ![*피벗 테이블 편집기*에서 값 *추가* 버튼을 클릭하고 *Occupation*을 선택한다.](images/02-spreadsheet/sheets-pivot-values.jpg)
 
 현재 독자가 나열한 상위 세 가지 직업은 정보 기술(IT), 영리 비즈니스, 학생이다. 이는 라이브 스프레드시트이므로 더 많은 독자가 설문에 응답함에 따라 순위가 바뀔 수 있다.
 
 6. 나아가 독자 응답 중 직업과 경험을 교차 집계하는 고급 피벗을 만들 수 있다. *열(Columns)* 버튼을 클릭하여 그림 9 그림과 같이 *Experience with data visualization*을 추가한다.
-
 
 ![*피벗 테이블 편집기*에서 열 *추가* 버튼을 클릭하고 *Experience with data visualization*을 선택한다.](images/02-spreadsheet/sheets-pivot-columns.png)
 
@@ -678,13 +625,11 @@ E2 셀의 오른쪽 하단 파란색 점을 클릭하고 F2 셀에서 십자선 
 
 Google Sheets 피벗 테이블은 기본적으로 원시 숫자를 표시하지만 *다음으로 표시(Show as)* 드롭다운 메뉴에서 숫자들을 행, 열 또는 총계의 백분율로 표시하도록 선택할 수 있다.
 
-
 ![*피벗 테이블 편집기*에서 *값*을 요약하는 여러 옵션을 확인한다.](images/02-spreadsheet/sheets-pivot-summarize.png)
 
 피벗 테이블을 디자인하는 방식은 다른 스프레드시트 도구에서는 다르게 보일 수 있지만 개념은 동일하다. 피벗 테이블 작동 방식에 대한 자세한 내용은 [Google Sheets 지원 페이지](https://support.google.com/docs/topic/9054603)나 [LibreOffice](https://help.libreoffice.org/Calc/Creating_Pivot_Tables) 또는 [Microsoft Excel](https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576)을 참조하라. Google Sheets 데이터를 다운로드하고 ODS 또는 Excel 형식으로 내보내 다른 도구에서 피벗 테이블을 실험해 볼 수 있다는 점을 기억하라.
 
-피벗 테이블을 사용하여 데이터를 재그룹화하고 요약하는 방법을 배웠으므로, 다음 섹션에서는 XLOOKUP을 사용하여 다른 스프레드시트에서 일치하는 데이터 열을 연결하는 관련된 방법을 배울 것이다.
-
+피벗 테이블을 사용하여 데이터를 재그룹화하고 요약하는 방법을 배웠으므로 다음 섹션에서는 XLOOKUP을 사용하여 다른 스프레드시트에서 일치하는 데이터 열을 연결하는 관련된 방법을 배울 것이다.
 
 ## XLOOKUP으로 열 일치시키기
 스프레드시트 도구를 사용하면 한 시트의 데이터를 "조회(look up)"하고 다른 시트에서 일치하는 데이터를 자동으로 찾아 붙여넣을 수도 있다. 이 섹션에서는 XLOOKUP 함수를 소개한다. 여기서 "X"는 교차(cross)를 의미하며 열을 가로지르는 일치를 뜻하는데, 이는 데이터를 조회하는 가장 일반적인 방법이다. 한 시트에서 두 번째 시트의 선택된 열에서 일치하는 셀을 찾고 관련 데이터를 첫 번째 시트의 새 열에 붙여넣는 함수를 작성하는 방법을 배운다. 서로 다른 두 스프레드시트 간에 데이터를 수동으로 찾아서 일치시키는 지루한 작업을 경험한 적이 있다면, 이 자동화된 방법이 많은 시간을 절약해 줄 것이다.
@@ -693,7 +638,6 @@ Google Sheets 피벗 테이블은 기본적으로 원시 숫자를 표시하지�
 
 XLOOKUP 함수를 사용하는 이유와 방법을 보여주는 시나리오이다. fig-xlookup-setup 그림은 미국의 여러 지역에서 굶주린 사람들에게 음식을 제공하는 푸드 뱅크에 대한 샘플 데이터가 있는 두 개의 서로 다른 시트를 보여주며 이는 [Feeding America: Find Your Local Food Bank](https://www.feedingamerica.org/find-your-local-foodbank)에서 가져온 것이다. 첫 번째 시트에는 각 푸드 뱅크의 개인이 나열되어 있고 두 번째 시트에는 각 푸드 뱅크의 주소가 나열되어 있으며 두 시트는 *organization(기관)*이라는 공통 열을 공유한다. 목표는 각 행에 개인의 이름, 조직 및 전체 우편 주소가 포함된 메일링 리스트 역할을 하는 시트를 만드는 것이다. 이 튜토리얼을 단순화하기 위해 작은 데이터 샘플을 사용하고 있으므로 데이터를 수동으로 복사하여 붙여넣고 싶을 수 있다. 그러나 200개 이상의 미국 푸드 뱅크와 더 많은 개인 정보가 포함된 실제 사례를 상상해 보라. 이런 경우 일치시키고 데이터를 붙여넣는 자동화된 방법을 사용하는 것은 필수적이다.
 
-
 ![목표는 왼쪽 시트의 개인 이름과 조직을 오른쪽 시트의 주소와 일치시키는 하나의 메일링 리스트를 만드는 것이다.](images/02-spreadsheet/xlookup-setup.png)
 
 1. 브라우저의 새 탭에서 이 [Food Bank 샘플 이름 및 주소 Google Sheet](https://docs.google.com/spreadsheets/d/1bcvOJayycijIbf8e-u_cMq0kPbEp29MFQr_FXK6igs4)를 연다. Google Drive에 로그인하고 *파일 > 사본 만들기*로 이동하여 편집 가능한 본인의 버전을 만든다.
@@ -701,7 +645,6 @@ XLOOKUP 함수를 사용하는 이유와 방법을 보여주는 시나리오이�
 우리는 두 테이블을 동일한 Google Sheet에 배치하여 이 두 시트 문제를 단순화했다. *names*라는 첫 번째 탭과 *addresses*라는 두 번째 탭을 클릭한다. 향후 별개의 두 Google Sheets를 동일한 파일로 이동해야 하는 경우, 한 시트의 탭으로 이동하여 탭을 마우스 오른쪽 버튼으로 클릭하고 *복사(Copy to) > 기존 스프레드시트(Existing spreadsheet)*로 이동한 다음 다른 시트의 이름을 선택한다.
 
 2. 편집 가능한 Google Sheet 사본에서 *names* 탭은 우리가 만들 메일링 리스트의 대상이 된다. *addresses* 시트로 이동하여 *street - city - state - zip*의 열 헤더를 복사하여 fig-xlookup-headers 그림과 같이 *names* 시트의 C1~F1 셀에 붙여넣는다. 이렇게 하면 조회 결과가 자동으로 붙여넣어질 새 열 헤더가 생성된다.
-
 
 ![*addresses* 시트의 마지막 4개 열 헤더를 *names* 시트에 붙여넣는다.](images/02-spreadsheet/xlookup-headers.png)
 
@@ -727,7 +670,6 @@ XLOOKUP(search_key, lookup_range, result_range,...)
 
 더 나은 방법은 Google Sheets가 제안하는 *XLOOKUP 교차 조회(cross lookup)* 녹색 상자를 클릭하고 관련된 셀, 열, 시트를 클릭하여 수식이 자동으로 입력되도록 하는 것이다(fig-xlookup-solution 그림 참조). 여기서 새로운 점은 *names* 시트의 이 수식이 *addresses* 시트의 A 및 B 열에 있는 모든 행의 *범위(range)*를 참조한다는 것이다. 키보드의 *Return* 또는 *Enter* 키를 누른다.
 
-
 ![*names* 시트의 C2 셀에 있는 XLOOKUP 수식(위)은 *addresses* 시트의 A 열에서 일치하는 항목을 검색하고 B 열에서 결과를 표시한다(아래).](images/02-spreadsheet/xlookup-solution.jpg)
 
 *names* 시트의 C2 셀에 입력한 수식의 각 부분을 분석해 본다.
@@ -738,18 +680,15 @@ XLOOKUP(search_key, lookup_range, result_range,...)
 
 5. 전체 XLOOKUP 수식을 입력하면 첫 번째 조직인 Central Texas Food Bank의 정확한 일치 항목(주소 6500 Metropolis Dr.)이 표시된다. C2 셀의 오른쪽 하단에 있는 파란색 점을 클릭한 채 D~F 열에 걸쳐 십자선 커서를 드래그하고 놓으면 fig-xlookup-drag 그림과 같이 city, state 및 zip 열에 수식이 자동으로 붙여넣어지고 업데이트된다.
 
-
 ![C2 셀을 클릭한 다음 오른쪽 하단의 파란색 점을 잡고 D에서 F 열까지 드래그하면 수식이 자동으로 붙여넣어지고 업데이트된다.](images/02-spreadsheet/xlookup-drag.png)
 
 6. 마지막으로, fig-xlookup-final 그림과 같이 동일한 길게 누르고 드래그(hold-and-drag) 방법을 사용하여 수식을 아래로 붙여넣고 업데이트하여 모든 행을 채운다.
-
 
 ![F2 셀을 클릭한 다음 오른쪽 하단 파란색 점을 잡고 11행까지 아래로 드래그하면 수식이 자동으로 붙여넣어지고 업데이트된다.](images/02-spreadsheet/xlookup-final.jpg)
 
 경고: 이 스프레드시트를 CSV 형식으로 저장하면 계산 결과는 CSV 시트에 표시되지만 해당 결과를 생성하기 위해 만든 모든 수식은 사라진다. 항상 원래 스프레드시트를 추적하여 수식을 어떻게 구성했는지 기억해 두라.
 
 XLOOKUP 함수를 사용하여 두 시트에서 일치시키고 데이터를 붙여넣음으로써 각 개인의 이름, 조직, 전체 우편 주소를 포함하는 메일링 리스트를 성공적으로 만들었다. 수식을 사용하여 서로 다른 스프레드시트를 연결하는 방법을 이해했으므로 다음 섹션에서는 관계형 데이터베이스의 도움으로 스프레드시트 간의 다중 관계를 관리하는 방법을 배운다.
-
 
 ## 스프레드시트 대 관계형 데이터베이스
 이전 섹션에서는 XLOOKUP 함수가 스프레드시트 간의 열에서 일치하는 데이터를 검색하고 자동으로 결과를 붙여넣는 방법을 배웠다. 그 개념을 바탕으로 스프레드시트와 관계형 데이터베이스를 구분하고 어떤 상황에서 후자를 사용하는 것이 더 현명한지 알아보자.
@@ -764,21 +703,18 @@ Google Sheets는 훌륭한 스프레드시트이지만 관계형 데이터베이
 
 이를 증명하기 위해 위의 두 Google Sheets를 [Food Banks 샘플이라는 이 라이브 Airtable 데이터베이스](https://airtable.com/shrOlb4XT11Xy2LP2)로 가져왔다. 링크가 있는 사람은 누구나 이 데이터베이스를 볼 수 있지만 편집은 당사자만 가능하다. 맨 위에는 *people*과 *food banks*라는 이름의 각 시트를 보기 위한 탭이 있다. 이를 관계형 데이터베이스로 변환하기 위해 우리는 Airtable 설정을 사용하여 fig-airtable-link 그림과 같이 *people* 시트의 *organization* 열을 주소가 저장된 *food banks* 시트에 연결했다. 편집 가능한 버전에서는 열 이름을 두 번 클릭한 다음 드롭다운 메뉴에서 *다른 레코드에 연결(Link to another record)*을 선택하여 다른 탭에 연결했다.
 
-
 ![이 Airtable 샘플에서는 *people* 시트의 *organization* 열을 *food banks* 시트에 연결했다.](images/02-spreadsheet/airtable-link.png)
 
 Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이터를 본다. 예를 들어 *people* 시트의 첫 번째 행을 클릭하고 확장하면 그림 10 그림과 같이 *food banks* 시트에서 해당 조직의 전체 주소가 나타난다. 편집 가능한 버전에서 *food banks* 시트의 한 조직 주소를 업데이트하면 *people* 시트의 해당 조직에 연결된 모든 직원에 대해 자동으로 변경된다. 또한 Airtable을 사용하면 데이터를 정렬, 필터링하여 만들고 다른 사람과 공유할 수 있는 데이터의 여러 뷰를 생성할 수 있는데, 이 주제는 9장: 웹에 삽입하기에서 다룬다. 기능에 대한 자세한 내용은 [Airtable 지원 페이지](https://support.airtable.com)를 참조하라.
-
 
 <iframe src="https://airtable.com/embed/shrOlb4XT11Xy2LP2?backgroundColor=yellow" width="100%" height="533px" style="border:none;"></iframe>
 
 이 [Airtable 데모](https://airtable.com/shrOlb4XT11Xy2LP2)에서 한 시트의 행을 클릭하여 확장하고 다른 시트에 연결된 데이터를 확인하라.
 
-
 한 도구를 다른 도구 대신 언제 사용해야 하는지 판단하는 데 도움을 얻으려면 "플랫 파일" 스프레드시트와 관계형 데이터베이스의 개념적 차이를 이해하는 것이 중요하다. 위 섹션에서 배웠듯 스프레드시트는 정렬, 필터링, 피벗, 조회 같은 방법으로 데이터를 정돈하고 분석을 시작하는 최선의 선택이며 시각화하려는 기본 스토리를 드러내는 데 도움이 된다. 반면에 관계형 데이터베이스는 직원이 여러 명인 조직과 같이 일대다 관계와 같은 내부 링크가 있는 방대한 양의 데이터를 유지 관리할 때 최선의 선택이다.
 
 ### 요약
-학교나 직장에서 스프레드시트에 대해 "제대로 배운 적이 없는" 많은 사람들 중 한 명이거나 그동안 조금씩 혼자서 배워온 분이라면, 이 장을 통해 독자의 기술이 성공적으로 강화되었기를 바란다. 이 책의 이후의 모든 장, 특히 6장의 대화형 차트 및 7장의 대화형 지도 디자인에 대한 장에서는 기본적인 수준의 스프레드시트 친숙도가 필요하다. 지루한 데이터 작업에서 엄청난 시간을 아껴 줄 뿐 아니라, 위에서 다룬 스프레드시트 도구와 방법은 데이터 스토리를 시각화한다는 더 넓은 목표 아래 데이터를 공유, 정렬, 계산, 피벗, 조회하는 데 도움을 주도록 설계되었다.
+학교나 직장에서 스프레드시트에 대해 "제대로 배운 적이 없는" 많은 사람 중 한 명이거나 그동안 조금씩 혼자서 배워온 분이라면, 이 장을 통해 독자의 기술이 성공적으로 강화되었기를 바란다. 이 책의 이후의 모든 장, 특히 6장의 대화형 차트 및 7장의 대화형 지도 디자인에 대한 장에서는 기본적인 수준의 스프레드시트 친숙도가 필요하다. 지루한 데이터 작업에서 엄청난 시간을 아껴 줄 뿐 아니라, 위에서 다룬 스프레드시트 도구와 방법은 데이터 스토리를 시각화한다는 더 넓은 목표 아래 데이터를 공유, 정렬, 계산, 피벗, 조회하는 데 도움을 주도록 설계되었다.
 
 다음 장에서는 데이터, 특히 정부 및 비영리 기관이 운영하는 공개 데이터 사이트에서 공공 정보를 찾고 질문하는 전략을 설명한다. 이 사이트에서 공공 정보를 다운로드하고 구성하려면 스프레드시트 기술이 필요하다.
 <!-- BEGIN FILE: 03-find.Rmd -->
@@ -801,12 +737,11 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 
 *독자가 찾는 데이터를 수집하거나 게시했을 만한 조직은 어떤 곳이 있는가?*
 
-만약 정부 기관이 관여했다면, 어느 수준인가: 지방, 지역, 주/지방, 국가, 아니면 국제? 행정부, 입법부, 사법부 중 어느 부처인가? 또는 이 정보를 수집하고 배포할 책임이 있는 특정 정부 부서는 어디인가? 이토록 다양한 구조가 혼란스러울 수 있으므로, [주 정부 도서관](https://libguides.ala.org/mailing-lists)이나 [미국 연방 예탁 도서관 프로그램](https://www.doi.gov/library/collections/federal-documents)에 참여하는 지역 기관에서 정부 문서 및 데이터베이스를 다루는 훈련을 받은 사서들에게 연락을 취하라. 아니면 독자가 찾는 데이터를 학술 기관, 언론인, 비영리 단체, 영리 기업 같은 비정부 조직이 수집했을 수도 있을까? 데이터를 수집하고 게시했을 가능성이 있는 *조직이 어디인지* 알아내면, 해당 기관이 흔히 발행하는 디지털 또는 인쇄 자료와 특정 분야의 검색 범위를 좁힐 수 있는 가장 적합한 도구를 찾는 데 도움이 된다.
+만약 정부 기관이 관여했다면, 어느 수준인가: 지방, 지역, 주/지방, 국가, 아니면 국제? 행정부, 입법부, 사법부 중 어느 부처인가? 또는 이 정보를 수집하고 배포할 책임이 있는 특정 정부 부서는 어디인가? 이토록 다양한 구조가 혼란스러울 수 있으므로 [주 정부 도서관](https://libguides.ala.org/mailing-lists)이나 [미국 연방 예탁 도서관 프로그램](https://www.doi.gov/library/collections/federal-documents)에 참여하는 지역 기관에서 정부 문서 및 데이터베이스를 다루는 훈련을 받은 사서들에게 연락을 취하라. 아니면 독자가 찾는 데이터를 학술 기관, 언론인, 비영리 단체, 영리 기업 같은 비정부 조직이 수집했을 수도 있을까? 데이터를 수집하고 게시했을 가능성이 있는 *조직이 어디인지* 알아내면, 해당 기관이 흔히 발행하는 디지털 또는 인쇄 자료와 특정 분야의 검색 범위를 좁힐 수 있는 가장 적합한 도구를 찾는 데 도움이 된다.
 
 *어느 수준의 데이터를 이용할 수 있는가?*
 
 정보가 개별 사례로 세분화되어 있는가, 아니면 더 큰 그룹으로 집계되어 있는가? 작은 데이터 단위를 통해 보다 세분화된 해석이 가능한 반면, 큰 단위를 사용하면 더 넓은 패턴을 식별하는 데 도움이 될 수 있다. 사서들은 조직이 어떻게 그리고 왜 데이터를 다른 수준에서 게시하는지 해독하는 데 도움을 줄 수 있다. 예를 들어, 미국 인구조사국(US Census)은 매 10년마다 미국에 거주하는 각 개인에 대한 데이터를 수집한다. 법에 따라 각 개인에 대한 개인 수준 데이터는 72년 동안 기밀로 유지된 후 일반에 공개된다. 현재는 그림 fig-census-1940-excerpt에서 보여지듯, [미국 국립문서기록관리청(US National Archives)](https://www.archives.gov/research/genealogy/census/about) 및 다른 웹사이트에서 1940년 인구조사 및 그 이전 수십 년간의 특정 개인을 검색할 수 있다.
-
 
 ![Jack 아버지 가족의 1940년 미국 인구조사 개인 수준 데이터 발췌본.](images/03-find/census-1940-excerpt.jpg)
 
@@ -819,11 +754,9 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 - 블록 그룹 (트랙트의 하위 단위, 약 600~3,000명)
 - 인구조사 블록 (블록 그룹의 하위 단위이나, 반드시 도시 블록과 일치하지는 않음)(Rossiter (2011))
 
-
 <iframe src="https://handsondataviz.github.io/census-divisions-hartford/" width="100%" height="700px" style="border:none;"></iframe>
 
 2019년 코네티컷 주 하트퍼드 주변의 일반적인 미국 인구조사 지리. 카운티 및 주 경계를 보려면 [대화형 버전](https://handsondataviz.github.io/census-divisions-hartford/)에서 축소하라.
-
 
 *이전 출판물에서 유사한 데이터를 인용한 적이 있으며 있다면 그 출처를 어떻게 추적할 수 있는가?*
 
@@ -831,7 +764,7 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 
 *독자가 찾는 데이터를 아무도 수집하지 않았다면 어떻게 해야 할까?*
 
-때로는 이것이 단순한 감독 부실 이상의 이유로 발생한다. *[Data Feminism](https://data-feminism.mitpress.mit.edu/)*에서 Catherine D'Ignazio와 Lauren Klein은 테니스 스타 세레나 윌리엄스의 이야기를 통해 데이터 수집 문제가 "어떻게 권력 및 특권의 더 큰 문제와 직접적으로 연결되어 있는지"를 강조한다. 윌리엄스는 2017년 딸을 출산하는 과정에서 생명을 위협받는 합병증을 겪었을 때, 흑인 여성으로서 병원에서 자신을 대변해야 했던 방식에 대한 사회적 주의를 환기시켰다. 그런 경험 이후, 그녀는 소셜 미디어에 미국 질병통제예방센터(CDC)의 자료를 인용하여 "흑인 여성은 백인 여성에 비해 임신이나 출산과 관련된 원인으로 사망할 확률이 3배 이상 높다"고 썼다. 언론인들이 후속 취재에 나섰을 때, 그들은 모성 사망률에 대한 상세한 데이터가 부재하며 2014년 UN 보고서가 미국 의료 시스템의 데이터 수집에서 "특히 취약한" 측면이라고 설명한 부분을 발견했다. 기자들은 심장 발작이나 인공 고관절 치환술과 같은 다른 건강 문제에 대한 비교 가능한 시스템에도 불구하고 "임신 및 출산 과정에서 발생하는 합병증을 추적하는 국가적 시스템은 여전히 존재하지 않는다"고 보도했다. 권력 구조는 생명의 가치를 높이 평가받거나, 고도의 감시 하에 있는 사람들의 숫자를 세도록 설계된다. D'Ignazio와 Klein은 이러한 권력 시스템을 비판적으로 검토하고, 그 영향을 상쇄하기 위해 데이터를 수집하며 이 과정에서 모든 사람들의 노력을 더 가시적으로 만들 것을 우리에게 촉구한다.(D'Ignazio 등 (2020), chapter 1) 만약 아무도 독자가 찾는 데이터를 수집하지 않았다면, 아마도 독자가 이 문제를 공개적으로 인지시키는 가치 있는 단계를 밟을 수 있고, 어쩌면 스스로 데이터를 수집할 수도 있을 것이다.
+때로는 이것이 단순한 감독 부실 이상의 이유로 발생한다. *[Data Feminism](https://data-feminism.mitpress.mit.edu/)*에서 Catherine D'Ignazio와 Lauren Klein은 테니스 스타 세레나 윌리엄스의 이야기를 통해 데이터 수집 문제가 "어떻게 권력 및 특권의 더 큰 문제와 직접적으로 연결되어 있는지"를 강조한다. 윌리엄스는 2017년 딸을 출산하는 과정에서 생명을 위협받는 합병증을 겪었을 때, 흑인 여성으로서 병원에서 자신을 대변해야 했던 방식에 대한 사회적 주의를 환기시켰다. 그런 경험 이후, 그녀는 소셜 미디어에 미국 질병통제예방센터(CDC)의 자료를 인용하여 "흑인 여성은 백인 여성에 비해 임신이나 출산과 관련된 원인으로 사망할 확률이 3배 이상 높다"고 썼다. 언론인들이 후속 취재에 나섰을 때, 그들은 모성 사망률에 대한 상세한 데이터가 부재하며 2014년 UN 보고서가 미국 의료 시스템의 데이터 수집에서 "특히 취약한" 측면이라고 설명한 부분을 발견했다. 기자들은 심장 발작이나 인공 고관절 치환술과 같은 다른 건강 문제에 대한 비교 가능한 시스템에도 불구하고 "임신 및 출산 과정에서 발생하는 합병증을 추적하는 국가적 시스템은 여전히 존재하지 않는다"고 보도했다. 권력 구조는 생명의 가치를 높이 평가받거나, 고도의 감시 하에 있는 사람들의 숫자를 세도록 설계된다. D'Ignazio와 Klein은 이러한 권력 시스템을 비판적으로 검토하고 그 영향을 상쇄하기 위해 데이터를 수집하며 이 과정에서 모든 사람의 노력을 더 가시적으로 만들 것을 우리에게 촉구한다.(D'Ignazio 등 (2020), chapter 1) 만약 아무도 독자가 찾는 데이터를 수집하지 않았다면, 아마도 독자가 이 문제를 공개적으로 인지시키는 가치 있는 단계를 밟을 수 있고 어쩌면 스스로 데이터를 수집할 수도 있을 것이다.
 
 데이터 사냥에는 단순히 키워드를 구글링하는 것 이상의 과정이 포함된다. 사서, 언론인 및 다른 연구자들이 가르쳐 준 이런 유형의 질문을 반추하며 검색의 깊이를 더해 보라: 어떤 종류의 기관들이 이 데이터를 수집했을까, 아니면 하지 않았을까? 어떤 수준에서? 이전의 어떤 시점에서? 그리고 어떤 사회적, 정치적 맥락에서 수집되었을까? 다음 섹션에서는 공공 및 민간 데이터와 관련된 문제에 대해 더 자세히 알아볼 것이다.
 
@@ -927,7 +860,7 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 
 더 많은 선택 사항을 보려면, [로체스터 대학교(University of Rochester)](https://libguides.lib.rochester.edu/c.php?g=384429), [SUNY 제네세오(SUNY Geneseo)](https://libguides.geneseo.edu/data), [브라운 대학교(Brown University)](https://libguides.brown.edu/opendata) 등 여러 도서관의 직원들이 구성하고 유지 관리하는 *Open Data* 목록을 참조하라.
 
-또한 재정 상황이 좋은 대학 도서관 및 기타 조직은 학생과 직원이 "폐쇄된" 데이터 저장소에 접근할 수 있도록 구독료를 지불할 수 있다. 예를 들어, [Social Explorer](https://www.socialexplorer.com/)는 주로 미국, 캐나다, 유럽의 지역 및 국가별 지리에 대한 인구, 경제, 건강, 교육, 종교 및 범죄 데이터를 수십 년간 제공한다. 예전에는 대중이 많은 파일을 열람할 수 있었지만 이제는 유료 구독 또는 14일 무료 평가판을 요구한다. 또 [Policy Map](https://www.policymap.com/)은 미국 내 지역에 대한 인구 통계, 경제, 주택 및 삶의 질 데이터를 제공하고 있으며 그 중 일부를 [오픈 맵 뷰(Open Map view)](https://www.policymap.com/maps)에 공개하고 있지만 이를 다운로드하려면 구독이 필요하다.
+재정 상황이 좋은 대학 도서관 및 기타 조직은 학생과 직원이 "폐쇄된" 데이터 저장소에 접근할 수 있도록 구독료를 지불할 수 있다. 예를 들어, [Social Explorer](https://www.socialexplorer.com/)는 주로 미국, 캐나다, 유럽의 지역 및 국가별 지리에 대한 인구, 경제, 건강, 교육, 종교 및 범죄 데이터를 수십 년간 제공한다. 예전에는 대중이 많은 파일을 열람할 수 있었지만 이제는 유료 구독 또는 14일 무료 평가판을 요구한다. 또 [Policy Map](https://www.policymap.com/)은 미국 내 지역에 대한 인구 통계, 경제, 주택 및 삶의 질 데이터를 제공하고 있으며 그 중 일부를 [오픈 맵 뷰(Open Map view)](https://www.policymap.com/maps)에 공개하고 있지만 이를 다운로드하려면 구독이 필요하다.
 
 이 책에서 지도를 만드는 데 사용하는 개방형 데이터 표준인 GeoJSON 형식의 지리적 경계 파일 찾기에 대해도 13장: 지도 데이터 변환하기를 참조하라.
 
@@ -950,7 +883,6 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 
 두 번째 단계는 데이터의 출처에 대한 더 상세한 메모를 스프레드시트 안의 별도 탭에 저장하는 것인데, 이는 Google Sheets, LibreOffice, Excel 등 여러 개의 탭이 지원되는 스프레드시트 도구에서 유용하다. Google Sheets의 경우, 하단 탭의 플러스 기호를 클릭하여 새 탭을 만든 다음, 그림 fig-sheets-with-tabs에 표시된 것처럼 이름을 *notes*로 변경하라. 데이터의 출처를 설명하고 축약된 라벨이 있다면 긴 설명을 추가하며 파일이 마지막으로 수정된 날짜와 본인의 이름을 남기고 함께 작업한 동료들을 언급하라. 이 데이터를 바탕으로 CSV 파일을 만들어야 한다면, 다중 탭이 있는 스프레드시트 파일과 비슷한 파일명으로 만들어 나중에 원본 데이터 노트를 쉽게 다시 찾을 수 있도록 하라.
 
-
 ![Google Sheet에 데이터, 메모, 백업용 탭을 분리하여 생성한다.](images/03-find/sheets-with-tabs-annotated.png)
 
 세 번째 단계는 데이터를 정리하거나 수정하기 전에 원본 데이터를 백업해 두는 것이다. 다중 탭 스프레드시트 도구 내의 간단한 단일 시트 파일의 경우, 데이터가 들어 있는 탭을 마우스 오른쪽 버튼으로 클릭해 다른 탭으로 복제본을 만들라. 그림 fig-sheets-with-tabs에 나온 것처럼 말이다. 새로운 탭의 이름을 백업으로 명확하게 지정하고 그대로 내버려 두라! CSV 파일이나 더 복잡한 스프레드시트는 별도의 백업 파일을 만들라. 확실히 이 간단한 백업 전략은 원본 데이터를 수정 불가능한 상태로 편집하는 것을 방지하는 데만 도움이 된다. 독자의 컴퓨터나 클라우드 계정이 삭제되거나 충돌하는 상황에 대비하여 데이터를 백업할 더 광범위한 전략이 마련되어 있는지 확인하라.
@@ -971,17 +903,16 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 
 위치가 신뢰할 수 없는 위도와 경도 좌표로 번역되는 부실한 지오코딩(geocoding)으로 인한 나쁜 데이터 역시 조심하라. 예를 들어 시각화 전문가인 Alberto Cairo는 데이터가 캔자스 주 거주자가 미국 다른 주보다 더 많은 온라인 포르노를 시청한 것처럼 *보이는* 상황을 설명했다. 하지만 자세히 분석한 결과, 많은 시청자의 인터넷 프로토콜(IP) 주소가 정확하게 지오코딩되지 않은 이유가 있었다. 아마도 가상 사설망(VPN)을 사용하여 위치를 위장함으로써 프라이버시를 보호하고자 했기 때문일 것이다. 그 결과 지오코딩 도구는 방대한 수의 사용자들을 미국 본토 중심부인 캔자스주 한가운데로 자동 배치하게 된 것이다.(Cairo (2019), pp. 99-102) 유사하게 글로벌 데이터가 부실하게 지오코딩될 때, 대서양 본초자오선과 적도가 교차하는 지점(위도 및 경도 좌표가 0, 0인 곳)에 위치한 기상 관측용 부표인 상상의 공간 "[Null Island](https://en.wikipedia.org/wiki/Null_Island)"에 인구가 폭발하게 된다. 이러한 이유 때문에 결과를 미국 본토 지리적 중심부 등에 자동으로 잘못 배치하는 도구들로 인해 발생한 지오코딩 오류를 유심히 관찰하라(그림 fig-bad-geocoding).
 
-
 ![미국 본토의 지리적 중심(캔자스 주 북부)이나 대서양 상의 상상의 공간인 Null Island(좌표 0,0 위치)에 자동으로 배치되는 나쁜 지오코딩을 주의하라.](images/03-find/bad-geocoding.jpg)
 
 독자의 프로젝트에서 나쁜 데이터를 발견했을 때 어떻게 해야 할까? 때로는 사소한 문제는 비교적 단순하며 전체 데이터세트의 무결성을 훼손하지 않는다. 4장: 지저분한 데이터 정리하기에서 설명한 방법을 사용하여 때때로 이를 해결할 수 있다. 그러나 규모가 큰 문제일 경우 더 심각할 수 있다. 데이터의 출처 경로를 거슬러 올라가 문제가 어디서 비롯되었는지 파악하라. 자체적으로 문제를 찾아 고칠 수 없다면 데이터 제공 업체에 문의하여 조언을 구하라. 그들에게 데이터 질을 향상시키고자 하는 강력한 관심이 있어야 하기 때문이다. 만일 그들이 중요한 데이터 문제를 해결하지 못한다면, 독자는 멈추어 서서 주의 깊게 고민해야 한다. 이 경우, 문제가 있는 데이터로 계속 작업하면서 독자들에게 경고문을 덧붙이는 것이 현명할까? 아니면 데이터 사용을 완전히 중단하고 근본적인 문제를 알리는 것이 더 현명할까? 이는 쉬운 결정이 아니며 동료들의 의견을 구해야 한다. 어떠한 경우에도 나쁜 데이터에 대한 경고 신호를 무시하지 마라.
 
 마지막으로, 앞서 개략적으로 설명한 주요 단계를 따르면 애초에 나쁜 데이터가 발생하는 것을 막는 데 도움을 받을 수 있다. 데이터 파일에 의미 있는 이름을 부여하고 파일 내 별도의 탭을 통해 언제 어디서 얻었는지, 데이터 정의 또는 측정하려는 대상 및 기록 방법 등에 관한 세부 사항 등 관련 출처 노트를 추가하라. 공백이나 null 값이 무엇을 의미하는지 설명하고 0이나 다른 기호로 대체하지 마라. 데이터를 입력하거나 스프레드시트 수식을 실행할 때 발생할 수 있는 포맷 문제에 항상 주의하라.
 
-다음 섹션에서는 데이터를 더 깊은 수준으로 이해하는 데 도움이 되는 더 많은 질문들에 대해 배울 것이다.
+다음 섹션에서는 데이터를 더 깊은 수준으로 이해하는 데 도움이 되는 더 많은 질문에 대해 배울 것이다.
 
 ## 데이터에 의문 품기
-이제 파일들을 찾고, 출처를 파악하고, 검토했으므로 다음 단계는 표면적으로 드러나는 것 이상으로 깊이 살펴 *데이터에 의문을 제기*하는 것이다. 메타데이터(metadata)를 읽어보라. 메타데이터는 데이터와 그 출처를 설명하는 참고 사항이다. 데이터를 면밀히 살펴 기원, 맥락, 한계를 더 잘 이해하기 위해 무엇이 명시적으로 언급되어 있고 혹은 언급되지 않았는지 반영해보라. 모니터상의 글자와 숫자를 넘어 생각하는 비판적 사고 능력이 필요하기 때문에 컴퓨터가 대신해 주도록 프로그래밍할 수는 없다.
+이제 파일들을 찾고 출처를 파악하고 검토했으므로 다음 단계는 표면적으로 드러나는 것 이상으로 깊이 살펴 *데이터에 의문을 제기*하는 것이다. 메타데이터(metadata)를 읽어보라. 메타데이터는 데이터와 그 출처를 설명하는 참고 사항이다. 데이터를 면밀히 살펴 기원, 맥락, 한계를 더 잘 이해하기 위해 무엇이 명시적으로 언급되어 있고 혹은 언급되지 않았는지 반영해보라. 모니터상의 글자와 숫자를 넘어 생각하는 비판적 사고 능력이 필요하기 때문에 컴퓨터가 대신해 주도록 프로그래밍할 수는 없다.
 
 한 가지 시작점은 *이 데이터 라벨들은 정말로 무엇을 뜻하는가?*라고 질문하며 잠재적 문제점을 고려해 보는 것이다:
 
@@ -1003,9 +934,7 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 
 ### 요약
 
-
 이 장에서는 시각화 프로젝트 초기 단계에서 누구나 물어보아야 할 두 가지 광범위한 질문을 검토했다: *데이터를 어디서 찾을 수 있는가?*와 *나는 그 데이터에 대해 진정으로 무엇을 알고 있는가?* 우리는 데이터 검색의 가이드 질문, 공공 및 민간 데이터 논쟁에 참여하기, 민감한 데이터의 마스킹 및 집계, 오픈 데이터 저장소 탐색, 데이터 출처 찾기, 나쁜 데이터 인식, 겉으로 보이는 수준 이상으로 데이터에 대한 깊이 있는 질문 제기 등 독자의 지식과 기술을 향상시키기 위해 이 두 질문을 여러 개의 구체적인 부분으로 나누어 설명했다. 이어지는 데이터를 정리하고 대화형 차트 및 지도를 생성하는 장으로 넘어갈 때 이 교훈들을 기억하라. 14장: 거짓말 탐지와 편향 줄이기에서 이와 관련된 이슈들을 다시 다룰 예정이다.
-
 
 <!-- BEGIN FILE: 04-clean.Rmd -->
 
@@ -1013,7 +942,6 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 
 데이터세트는 대부분 지저분하고 즉시 시각화하기 어렵다.
 결측값이 있거나, 서로 다른 형식의 날짜, 숫자 전용 열에 포함된 텍스트, 동일한 열 안의 여러 항목, 같은 이름의 다양한 맞춤법 및 예상치 못한 여러 문제가 나타난다. 영감을 얻기 위해 그림 fig-clean-up-messy-data를 참조하라. 데이터를 분석하고 시각화하는 시간보다 이를 정리하는 데 더 많은 시간을 쓴다 하더라도 놀라지 마라.
-
 
 ![원시 데이터(raw data)는 지저분한 경우가 많다.](images/04-clean/clean-up-messy-data.png)
 
@@ -1028,7 +956,6 @@ Airtable 샘플에서 연결된 행을 클릭하여 확장하고 관련 데이�
 1. [Google Sheets의 스마트 정리 예제 데이터 파일](https://docs.google.com/spreadsheets/d/1N06Xv87K9A-veKyQ2FPlT68fzbsN9q6lWv8hAb36K_E/edit#gid=0)을 열고 자신의 계정으로 로그인한 다음, *파일 > 사본 만들기(File > Make a Copy)*로 이동하여 내 Google Drive에 편집할 수 있는 사본을 저장하라.
 
 2. *데이터 > 데이터 정리 > 정리 제안(Data > Data Cleanup > Cleanup suggestions)*으로 이동하여 그림 fig-sheets-cleanup-suggestions처럼 사이드바에 나타나는 항목을 확인하라.
-
 
 !['데이터 정리(Data Cleanup)'로 이동하여 잠재적 오류들을 살펴보라.](images/04-clean/sheets-cleanup-suggestions.jpg)
 
@@ -1082,7 +1009,6 @@ Stamford
 
 9. 결과를 확인해 보라. *Newtown*과 같이 지명 자체에 *town*이 들어간 단어가 아무런 문제 없이 잘 남았는지 파악하라.
 
-
 ![Google Sheets의 찾기 및 바꾸기 창.](images/04-clean/sheets-find-replace-annotated.jpg)
 
 ## 행과 열 전치
@@ -1112,7 +1038,6 @@ Stamford
 2. 전치하려는 모든 행과 열을 선택하고 *수정 > 복사(Edit > Copy)*로 이동하라.
 
 3. 스프레드시트의 아래쪽으로 더 스크롤하여 셀 하나를 클릭하거나 새 탭을 열고 *수정 > 선택하여 붙여넣기 > 행/열 바꿈(Edit > Paste Special > Paste Transposed)*으로 이동하라(그림 fig-sheets-transpose 참조).
-
 
 ![행과 열을 바꾸려면 *수정 - 선택하여 붙여넣기 - 행/열 바꿈(Edit - Paste Special - Paste Transposed)*으로 이동하라.](images/04-clean/sheets-transpose.png)
 
@@ -1145,7 +1070,6 @@ Stamford
 
 6. 새롭게 생성된 열의 이름을 *Longitude*(첫 번째 숫자)와 *Latitude*(두 번째 숫자)로 정할 수 있다.
 
-
 ![*데이터 - 텍스트를 열로 분할(Data - Split text to columns)*을 선택해 데이터가 자동으로 나눠지도록 한다.](images/04-clean/sheets-split.png)
 
 ### 예시 2: 복합 분할
@@ -1169,7 +1093,6 @@ Stamford
 
 4. 마지막으로, 세 번째 열을 선택하고 한 번 더 *텍스트를 열로 분할*을 실행하라. Google Sheets는 두 줄 대시를 구분자로 자동 인식하지 않기 때문에, 사용자가 수동으로 *맞춤(Custom)*을 선택하고 *맞춤 구분자(Custom separator)* 입력 창에 그림 fig-sheets-split-complex처럼 대시 2개(`--`)를 타이핑한 후 엔터키를 눌러야 한다. 이제 4가지의 분리된 열 안에 전체 주소를 성공적으로 나누었다.
 
-
 ![마지막 열을 쪼개려면, *맞춤(Custom)* 구분자를 선택하고 2줄 대시를 타이핑하라.](images/04-clean/sheets-split-complex.png)
 
 팁: Google Sheets는 우편번호를 숫자로 취급하고 선행하는 숫자 0을 전부 지울 것이다(따라서 06106이 6106으로 잡히게 됨). 이를 방지하기 위해서 열을 누른 후 *서식 > 숫자 > 일반 텍스트(Format > Number > Plain text)* 순서로 이동하라. 이렇게 되면 숫자 0이 다시 생겨날 수 있다. 데이터의 규모가 매우 방대하다면 이후 설명되는 섹션에 나타난 공식을 활용해 숫자 0을 다시 나타낼 수 있다.
@@ -1191,7 +1114,7 @@ Stamford
 | 300 Summit St, Hartford, CT 06106 |
 ```
 
-모든 스프레드시트에서, 앰퍼샌드(`&`) 기호를 사용해 
+모든 스프레드시트에서, 앰퍼샌드(`&`) 기호를 사용해
 항목을 통합하거나 이어 붙이는(concatenate) 단순한 공식을 쓸 수 있다. 또한, 인용 부호가 포함된 공백(`" "`), 공백 및 콤마(`", "`) 등의 구분자를 수식 안에 결합해 활용 가능하다. 몇 가지 예시를 함께 보자.
 
 1. [Google Sheets의 개별 열 결합(Combine Separate Columns) 샘플 데이터](https://docs.google.com/spreadsheets/d/1DGKYquQ0nKiBCE_KbQk24Zvjrxb0zKk8gC-FpObY7LM/edit#gid=0)를 열고 본인의 계정 로그인 후, 개인의 구글 드라이브 안에서 편집할 수 있도록 *파일 > 사본 만들기(File > Make a Copy)*로 가라. 시트에는 street(길), city(시), state(주), zip(우편번호) 4가지 열로 나눠진 주소가 포함되어 있다.
@@ -1201,7 +1124,6 @@ Stamford
 3. E2 셀에서, `=A2 & ", " & B2 & ", " & C2 & " " & D2`를 치라. 그림 12처럼 이 수식은 4개의 항목을 앰퍼샌드 기호를 통해 합치며 각 내용을 인용 부호 속 콤마와 띄어쓰기로 분리해 준다. 그러고 나서 *Enter*키를 누르라.
 
 4. E2 셀을 선택한 뒤 셀 오른쪽 하단 구석의 십자가 아이콘을 드래그해 열 아래로 모두 드래그하라.
-
 
 ![항목들을 합칠 때 앰퍼샌드를 쓰고 분할 요소에는 인용부호와 함께 띄어쓰기나 콤마 등을 사용하라.](images/04-clean/sheets-combine.png)
 
@@ -1217,7 +1139,6 @@ Stamford
 
 미국 인구조사 트랙트 데이터 관련 지도를 준비하려면 대개 스프레드시트 상의 기나긴 FIPS 코드를 활용할 매핑 도구 속 상응하는 코드에 일치시킬 필요가 있다. 가끔씩 열의 데이터 라인과 매핑이 맞지 않는 순간이 있다면 약간의 정리가 필요하다. 한 가지 예로 아래 그림 13의 좌측에 나온 미국 인구조사 트랙트 스프레드시트와 Datawrapper 맵 도구가 제공하는 우측의 트랙트 코드를 비교해 본다. 왼쪽의 가장 처음 항목 `9001010101`이 오른쪽의 첫 번째 항목 `001010101`과 제대로 일치하지 않는다. 데이터 열을 매치시켜 매핑을 시작하려면 먼저 약간의 데이터를 정리해야 한다.
 
-
 ![왼편 스프레드시트의 인구조사 트랙트 코드와 오른편 매핑 툴 안 코드들이 일치하지 않는다.](images/04-clean/census-code-mismatch-annotated.jpg)
 
 이 상황에서 우리는 형식(format)과 길이(length), 데이터 정리가 필요한 두 가지 문제와 마주친다. 첫 번째 애로사항은 왼쪽의 FIPS 코드들이 *숫자(numbers)* 형태(대개 스프레드시트에서 우측 정렬로 됨)인 반면, 오른쪽 코드들은 *텍스트(text)* 또는 *문자열 데이터(string data)* (주로 좌측으로 정렬됨) 형태로 설정되었다는 점이다. 오로지 이 문제뿐이라면 해당 열을 묶어서 Format > Number > Plain Text(서식 > 숫자 > 일반 텍스트)로 손쉽게 바꿀 수 있다.
@@ -1225,7 +1146,6 @@ Stamford
 허나 2번째 오류로 인해 우측 데이터는 10자리 숫자인데 좌측은 9자리 텍스트 문자로 구성되어 있다. 자세히 들여다본다면 왼쪽의 스프레드시트 데이터 첫 머리글자에 나오는 숫자 `9`가 매핑 도구의 리스트에는 존재하지 않는 것을 깨닫게 된다. 초기 설정에 따르면 좌측 데이터 전부가 코네티컷주의 FIPS 코드를 나타내는 `09`로 시작했지만 스프레드시트가 이를 수치로 치환해 버리면서 앞의 0을 지워버렸고 이는 왜 11자리 FIPS 코드가 10자리로 변환되어 나타나게 되었는지 설명해 준다.
 
 다행히도 수식 하나로 두 문제를 한꺼번에 해결할 수 있다. Google Sheets의 `=RIGHT` 공식은 숫자 형태의 값을 문자열(문자) 값으로 치환함과 동시에 지정된 문자의 자릿수만큼 우측으로부터 세어 남겨지도록 만든다. 이번 예시에서 우리는 10자리 숫자인 `9001010100`을 앞의 문자 `9`를 뺀 9자리의 숫자로 이루어진 `001010100` 문자로 변환하려 한다. `=RIGHT(A2,9)` 공식을 B2 셀에 넣게 되면, `9`라는 수식이 오른쪽에서부터 9자리의 숫자를 남기겠다는 의미가 되어 그림 14과 같이 열 전체에 적용된다.
-
 
 ![`=RIGHT` 공식은 숫자를 문자로 변경하며 오른쪽에서부터 지정한 글자수만큼의 숫자를 유지시킨다.](images/04-clean/census-code-cleaned.jpg)
 
@@ -1244,11 +1164,9 @@ Tabula는 브라우저 안에서 자바로 실행되는 무료 툴이며 맥, �
 
 맥 이용자의 경우 Tabula 첫 실행 시 "Tabula는 인터넷에서 다운로드된 앱입니다. 열기를 진행하시겠습니까?"라는 문구가 뜰 수 있다. 만약 그렇다면 그림 fig-tabula-mac-alert과 같이 *열기(Open)*를 클릭하라.
 
-
 ![맥 유저들은 Tabula 첫 실행 시 확인 절차를 거치게 된다.](images/04-clean/tabula-mac-alert.png)
 
 Tabula가 구동되면 기본설정된 웹 브라우저 안에서 `http://127.0.0.1/` 와 같이 별도의 URL 링크로 접속할 수 있으며 또는 `:8080` 포트의 접속도 그림 15같이 가능하다. Tabula는 로컬 컴퓨터에서 돌아가며 인터넷 연결과는 무관하게 작동한다. Safari나 Edge 같은 웹 브라우저를 쓰고 있다면 이를 지원하는 타 웹 사이트(예: Firefox, Chrome)로 옮겨 해당 URL 주소를 붙여 넣으라.
-
 
 ![Tabula 웰컴 페이지.](images/04-clean/tabula-welcome.jpg)
 
@@ -1263,7 +1181,6 @@ Tabula가 구동되면 기본설정된 웹 브라우저 안에서 `http://127.0.
 3. Tabula가 PDF 문서 열람을 끝마치고 나면 각 페이지의 개별 PDF 내역을 보여준다. 인터페이스는 아주 간결하며 메인창 위에 4개의 항목만 보인다.
 
 4. *표 자동 감지(Autodetect Tables)*를 누르게 되면 Tabula는 각 데이터 내역들을 살펴보게 된다. 그림 16에서 보듯 해당 툴은 각각의 발견된 데이터 테이블을 붉은 선으로 그려낸다.
-
 
 ![*표 자동 감지(Autodetect Tables)*를 누르면 붉은색으로 지정된다.](images/04-clean/tabula-autodetect.jpg)
 
@@ -1291,7 +1208,6 @@ Tabula가 구동되면 기본설정된 웹 브라우저 안에서 `http://127.0.
 그림 fig-openrefine-dataset을 참고하여 [Google Sheets 포맷으로 된 미국 해외 원조(US Foreign Aid) 예제 데이터세트](https://docs.google.com/spreadsheets/d/19BilYJxd0fgi7MTAa2y9NUF65Xqf2_y_dVr1jPbmWeg/edit#gid=1983762503)를 연다. 어떠한 문제들이 관측되는가? 이 데이터는 [미국의 해외 자금 및 군사 원조 제공 내역서(US Overseas Loans and Grants (Greenbook) dataset)](https://catalog.data.gov/dataset/u-s-overseas-loans-and-grants-greenbook)에서 발췌한 것으로 여러 국가에 걸친 경제 및 군사 원조 내용을 보여준다.
 우리는 이 중에서 2000년에서 2018년 사이 남한과 북한에 주어졌던 자금 내용만을 살펴보기로 한다. 시연용으로 철자 및 포맷 양식의 오류를 내었으나 기재된 가치를 허위로 부풀리진 않았다.
 
-
 ![이 샘플 데이터에 존재하는 어떠한 오류가 보이는가?](images/04-clean/openrefine-dataset.jpg)
 
 *Country(국가)* 란의 열에서 남한 및 북한의 철자 오타들에 대해 주의를 기울이라. 더 나아가 자금 원조액인 *FundingAmount* 항목 또한 표기 기준이 없다는 것을 짚고 넘어가야 한다. 어떤 항목은 수치 간 콤마를 씌웠지만 어떤 항목은 공백 처리되었다. 일부는 미국 달러($) 표시가 있지만 다른 것들은 없는 식이다. 이런 식의 기재 방식은 데이터 분석을 혼란에 빠뜨린다. 다행히도 OpenRefine을 사용한다면 데이터를 다시 정비하고 표준화하는 것은 어렵지 않다.
@@ -1305,11 +1221,9 @@ OpenRefine으로 엉망인 데이터 정리 정돈을 진행해 보자. 윈도�
 
 맥을 통한 실행 시 *.dmg* 다운로드 항목을 두 번 눌러주라. 그러면 오픈 소스로 구동된 파일의 작동이라 애플 컴퓨터 측에서 자동적 실행 방지 보안 문구가 뜬다. 이 경우 *시스템 환경설정 > 보안 및 개인 정보 보호 > 일반(System Preferences > Security and Privacy > General tab)*을 따라간 뒤 그림 17과 같이 화면의 밑에 놓인 *무조건 열기(Open Anyway)* 버튼을 눌러준다. 그 이후 열기를 묻는 문구들이 나오게 되면 동일하게 열기를 누르면 된다.
 
-
 ![맥 화면에 좌측 같은 알림이 뜬다면 우측 사진과 같이 *시스템 환경설정 - 보안 및 개인 정보 보호 - 일반(System Preferences - Security and Privacy - General tab)* 안의 *무조건 열기(Open Anyways)*를 누르라.](images/04-clean/openrefine-mac-alert-combined.png)
 
 이 툴이 구동되면 인터넷 브라우저 창 내 그림 fig-openrefine-welcome과 같은 `127.0.0.1`의 로컬 주소창이 뜰 텐데요, `:3333`의 추가 포트 넘버가 나올 수도 안 나올 수도 있다. Safari와 같은 브라우저에서는 호환이 이루어지지 않을 가능성도 있으니 그럴 땐 Firefox, Chrome 같이 다른 형태의 브라우저를 차용하는 것을 추천한다.
-
 
 ![OpenRefine 웰컴 페이지.](images/04-clean/openrefine-welcome.png)
 
@@ -1323,7 +1237,6 @@ OpenRefine으로 엉망인 데이터 정리 정돈을 진행해 보자. 윈도�
 
 3. 세부 정리에 들어가기 전에 OpenRefine은 데이터가 제대로 *분석(parsed)*되었는지 물어본다.
 이 예시에서 분석이란 데이터를 여러 열로 나누는 방식을 의미한다. OpenRefine 툴 안의 데이터들이 옳게 나누어졌는지 살펴본 후 그림 18을 좇아 결과물이 만족스러울 때까지 *데이터 분석 방법(Parse data as)* 항목들을 수정해 보고 화면 위 우측 구석에 있는 *프로젝트 생성(Create Project)* 버튼을 눌러주라.
-
 
 ![OpenRefine 파싱 옵션.](images/04-clean/openrefine-parse.jpg)
 
@@ -1341,14 +1254,12 @@ OpenRefine으로 엉망인 데이터 정리 정돈을 진행해 보자. 윈도�
 
 1. 글자를 숫자로 치환하기 위하여 화살표 된 *FundingAmount* 항목을 누르고 다음 그림 fig-openrefine-edit-common과 같이 *셀 편집 > 공통 변환 > 숫자(Edit cells > Common transforms > To number)*로 지정하라.
 
-
 ![*FundingAmount* 열의 드롭다운 항목에서 *셀 편집 - 공통 변환 - 숫자(Edit cells - Common transforms - To number)*를 눌러본다.](images/04-clean/openrefine-edit-common.png)
 
-*일부* 숫자는 녹색으로 바뀌고 우측으로 재배치될 텐데요. 반면 바뀌지 않은 다수의 번호들도 존재한다. 이유는 달러($) 기호 및 콤마(,) 표시 때문에 OpenRefine이 숫자 구별을 어려워한 것이다.
+*일부* 숫자는 녹색으로 바뀌고 우측으로 재배치될 텐데요. 반면 바뀌지 않은 다수의 번호도 존재한다. 이유는 달러($) 기호 및 콤마(,) 표시 때문에 OpenRefine이 숫자 구별을 어려워한 것이다.
 
 2. 그럼 이제 남은 콤마(,)와 달러($) 기호들을 지워본다. 수동형 기입을 위해 해당 열의 메뉴들 안의 *셀 편집 > 변환(Edit cells > Transform)* 항목을 누르라. 뜬 수식 창에서 `value.replace(',', '')`라고 치면 콤마들이
 그림 19과 같이 사라진 프리뷰 창이 뜰 것이다. 구문에 오류가 없는지 살핀 후 *OK* 버튼을 기입하라.
-
 
 ![화면에 나온 공식을 쳐보고 변경 사항들을 확인하며 수식들에 문제가 없나 본다.](images/04-clean/openrefine-edit-expression.png)
 
@@ -1360,7 +1271,6 @@ OpenRefine으로 엉망인 데이터 정리 정돈을 진행해 보자. 윈도�
 
 5. 이 문제를 해소하기 위하여 문자열 사이사이에 끼인 빈 공간이나 숫자의 뒷면에 붙은 `a` 문자 등과 같은 불필요한 단어를 지워주어야 한다. 각 항목에 커서를 얹고 그림 fig-openrefine-manual-edit과 같이 *편집(Edit)* 기능 안에서 *데이터 유형(Data type)*을 누른 뒤 이를 *숫자(number)* 항목으로 변환하고 *적용(Apply)*을 클릭하면 된다.
 
-
 ![불필요한 글자와 빈 공간을 제하는 수동적 치환을 시행하고 데이터 속성 역시 넘버로 바꿔본다.](images/04-clean/openrefine-manual-edit-combined.jpg)
 
 이러면 모든 원조금의 데이터가 올곧은 숫자 기호로 탈바꿈되어 모두 녹색의 기호와 함께 오른편으로 정렬된 것을 볼 수 있다.
@@ -1369,7 +1279,7 @@ OpenRefine으로 엉망인 데이터 정리 정돈을 진행해 보자. 윈도�
 ### 유사한 철자 묶기
 
 우리가 다른 데이터의 종류를 받아들이거나 조사 자료를 종합할 시 때때로는
-여러 참여자들이 제시된 질문란에 기입 방식 및 명칭 기입 등을 다르게 하여 하나의 항목을 다른 여러 항목으로 쪼개 놓는 일이 빈번히 발생한다.
+여러 참여자가 제시된 질문란에 기입 방식 및 명칭 기입 등을 다르게 하여 하나의 항목을 다른 여러 항목으로 쪼개 놓는 일이 빈번히 발생한다.
 이럴 때 OpenRefine은 비슷한 형태의 응답 항목들을 모두 종합해 하나의 큰 범주로 치환해 주는 클러스터링(clustering)이란 막강한 힘을 발휘한다.
 
 우리가 초기에 기입한 텍스트 기재란을 들여다보면 *Country* 속 수없이 많은 철자 오류의 남북한
@@ -1378,7 +1288,6 @@ OpenRefine으로 엉망인 데이터 정리 정돈을 진행해 보자. 윈도�
 
 1. 철자를 표준화하기 위하여 화살표 된 *Country* 메뉴를 한 번 누른 뒤
 *셀 편집 > 클러스터링 및 편집(Edit cells > Cluster and edit)*을 기재하라. 그러면 그림 20과 같은 창을 마주하게 된다.
-
 
 ![비슷한 문구들을 다 함께 모은다.](images/04-clean/openrefine-cluster-annotated.jpg)
 
@@ -1395,7 +1304,7 @@ OpenRefine이 클러스터링을 통해 리스트화해 줄 것이다. *클러�
 *Keying function(키잉 기능)* 요소 등을 갖고 노는 데 시간을 소비해 보고
 각 함수들이 어떠한 방식으로 그들만의 다른 크기와 정확성을 잡아내는지 비교해 보라.
 
-4. 묶고 편집하는 방식을 모두 종료하셨다면 
+4. 묶고 편집하는 방식을 모두 종료하셨다면
 OpenRefine 윈도우 창의 우측 상단 *내보내기(Export)* 버튼을 눌러 데이터를 깔끔하게 내보내라.
 자유로운 파일 폼 형식을 취할 수 있지만 콤마 방식인 CSV 폼이 선호된다.
 이제 우리는 완벽하게 분석 및 시각화 준비를 끝마친 셈이다.
@@ -1403,10 +1312,10 @@ OpenRefine 윈도우 창의 우측 상단 *내보내기(Export)* 버튼을 눌�
 ### 요약
 
 이번 장을 마무리하며 우리는 Google Sheets 표 다듬기를 넘어
-PDF 속 텍스트화된 데이터들을 Tabula를 거쳐 가져오며 아주 막강한 데이터 정비 툴인 
+PDF 속 텍스트화된 데이터들을 Tabula를 거쳐 가져오며 아주 막강한 데이터 정비 툴인
 OpenRefine의 활용 가치를 알아보았다.
 이제 독자는 이 분석 도구들이 손끝에서 발휘하는 가치를 직접 느끼며 유용하게
-사용해 볼 수 있다. 우리는 본 저술 내용들을 통해 
+사용해 볼 수 있다. 우리는 본 저술 내용들을 통해
 OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강력하고도 유용한 수식을
 시간 날 때 배울 것을 당부한다. 정리 도구를 깊이 익힐수록 복잡한 오류와 문제를 만났을 때
 독자만의 지혜로 해결해 볼 수 있을 것이다.
@@ -1425,8 +1334,7 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 일련의 숫자 1, 2, 3, 4, 5를 상상해 보라. 손으로 계산하든 2장에서 설명한 내장 스프레드시트 수식으로 계산하든 *평균(average)*을 계산할 때는 합계를 구한 다음 숫자의 개수로 나눈다. 더 정확한 용어는 *산술평균(mean)*이며 이 경우 3이 된다. 다른 용어로는 정렬된 숫자들의 가운데에 있는 숫자를 가리키는 *중앙값(median)*이 있다. 이는 *50백분위수(50th percentile)*로도 알려져 있으며 이 경우 역시 3이다.
 
-데이터를 다룰 때 비교를 위해 *중앙값*과 *백분위수*가 더 유용한 용어이다. 극단에 있는 *이상치(outliers)*의 영향을 받지 않기 때문이다. 예를 들어, 위와 같은 숫자가 있다고 상상해 보되 5를 100으로 바꿔 이상치로 만들어 보라. 산술평균은 갑자기 22로 뛰어오르지만 중앙값은 3으로 동일하게 유지된다(fig-mean-vs-median 참조). 억만장자가 방에 들어오면 방에 있던 사람들은 모두 평균적으로 백만장자가 되지만 중앙값은 거의 변하지 않는다는 오래된 농담이 있다. 우리 같은 평범한 사람들은 억만장자 이상치가 우리 사이에 있다고 해서 실제로 더 부유해지는 것은 아니므로, 데이터의 전체적인 분포에 대해 유의미한 비교를 하기에는 중앙값이 더 나은 용어이다.
-
+데이터를 다룰 때 비교를 위해 *중앙값*과 *백분위수*가 더 유용한 용어이다. 극단에 있는 *이상치(outliers)*의 영향을 받지 않기 때문이다. 예를 들어, 위와 같은 숫자가 있다고 상상해 보되 5를 100으로 바꿔 이상치로 만들어 보라. 산술평균은 갑자기 22로 뛰어오르지만 중앙값은 3으로 동일하게 유지된다(fig-mean-vs-median 참조). 억만장자가 방에 들어오면 방에 있던 사람들은 모두 평균적으로 백만장자가 되지만 중앙값은 거의 변하지 않는다는 오래된 농담이 있다. 우리 같은 평범한 사람들은 억만장자 이상치가 우리 사이에 있다고 해서 실제로 더 부유해지는 것은 아니므로 데이터의 전체적인 분포에 대해 유의미한 비교를 하기에는 중앙값이 더 나은 용어이다.
 
 ![*중앙값(median)*은 이상치의 영향을 받지 않기 때문에 *평균(average)*이나 *산술평균(mean)*보다 유용한 비교 용어이다.](images/05-comparisons/mean-vs-median.png)
 
@@ -1444,7 +1352,7 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 8장: 데이터 표 만들기에서 데이터 상관관계 및 가능한 인과관계를 보여주기 위한 표 디자인 권장 사항도 참조하라.
 
-이제 데이터 관계를 더 정확하게 설명하기 위해 핵심 단어를 사용하는 방법에 대해 더 명확히 이해했으므로, 다음 섹션에서는 이 지식을 바탕으로 더 의미 있는 비교를 만들기 위해 데이터를 조정해 본다.
+이제 데이터 관계를 더 정확하게 설명하기 위해 핵심 단어를 사용하는 방법에 대해 더 명확히 이해했으므로 다음 섹션에서는 이 지식을 바탕으로 더 의미 있는 비교를 만들기 위해 데이터를 조정해 본다.
 
 ## 데이터 정규화하기
 2018년 플로리다주의 자동차 충돌 사고 사망자 3,133명과 같이 *개수(counts)*로 표시된 데이터를 다룰 때는 데이터를 *정규화(normalize)*하기 전까지는 이 수치들을 비교하는 것이 대체로 무의미하다. 이는 서로 다른 척도를 사용해 수집된 데이터를 공통 참조 척도로 조정하는 것을 의미한다. 즉, *원본 데이터(raw data)*를 *비율(rates)*로 변환하여 더 유의미한 비교를 하는 것이다. 이 용어를 들어본 적이 없더라도, 아마 자신도 모르게 이미 데이터를 정규화하고 있었을 수도 있다.
@@ -1463,12 +1371,11 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 | Alaska               | 80  |
 | North Dakota         | 105 |
 
-: 2018년 자동차 충돌 사고 사망자 수가 가장 적은 미국 주 
-
+: 2018년 자동차 충돌 사고 사망자 수가 가장 적은 미국 주
 
 하지만 잠깐. 이건 공정한 비교가 아니다. 위 5개 주를 다시 보면 모두 전체 데이터 세트의 맨 아래에 표시되는 캘리포니아나 텍사스 같은 대형 주보다 인구가 적다는 것을 알 수 있다. 더 정확한 상황을 파악하기 위해 인구 차이를 조정하여 질문을 다시 만들어 본다.
 
-2. *인구를 조정했을 때 자동차 충돌 사고 사망자 수가 가장 적은 미국 주는 어디일까?* 이제 각 주의 총 인구를 고려하여 사망자 데이터를 *정규화*해 보자. 스프레드시트에서는 이를 `사망자 수 / 인구수 * 100,000`으로 계산한다. 사망자를 인구로 나누어 *1인당(per capita)* 비율을 구하는 것도 정확하지만 소수점이 매우 작으면 대부분의 사람들이 비교하기 어렵기 때문에 100,000을 곱하여 결과를 더 명확하게 제시한다. 데이터를 정렬하면, 표 4 표에 나타난 것처럼 인구 10만 명당 자동차 충돌 사고 사망자가 4.4명에 불과해 워싱턴 DC가 다시 한 번 가장 안전한 것으로 *보인다*.
+2. *인구를 조정했을 때 자동차 충돌 사고 사망자 수가 가장 적은 미국 주는 어디일까?* 이제 각 주의 총 인구를 고려하여 사망자 데이터를 *정규화*해 보자. 스프레드시트에서는 이를 `사망자 수 / 인구수 * 100,000`으로 계산한다. 사망자를 인구로 나누어 *1인당(per capita)* 비율을 구하는 것도 정확하지만 소수점이 매우 작으면 대부분의 사람이 비교하기 어렵기 때문에 100,000을 곱하여 결과를 더 명확하게 제시한다. 데이터를 정렬하면, 표 4 표에 나타난 것처럼 인구 10만 명당 자동차 충돌 사고 사망자가 4.4명에 불과해 워싱턴 DC가 다시 한 번 가장 안전한 것으로 *보인다*.
 
 | 주 (State) | 사망자 수 | Population | Deaths per 100,000 population |
 |:---|---:|---:|---:|
@@ -1478,8 +1385,7 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 | Rhode Island         | 59  | 1,057,315  | 5.6 |
 | New Jersey           | 564 | 8,908,520  | 6.3 |
 
-: 2018년 인구당 자동차 충돌 사고 사망자 수가 가장 적은 미국 주 
-
+: 2018년 인구당 자동차 충돌 사고 사망자 수가 가장 적은 미국 주
 
 하지만 잠깐. 이것 역시 공정한 비교가 아니다. 목록에 있는 5개 주를 살펴보면 모두 기차와 지하철 같은 대중교통이 집중되어 있는 미국 북동부 회랑(Northeastern US corridor)을 따라 위치해 있음을 알 수 있다. 만약 뉴욕이나 보스턴 같은 도시 지역 사람들이 자동차를 덜 운전하거나, 집들이 멀리 떨어져 있는 농촌 지역 사람들보다 더 짧은 거리를 이동한다면 이것이 우리 데이터에 영향을 미칠 수 있다. 더 나은 비교를 위해 이번에는 인구가 아닌 주행 거리의 차이를 조정하여 질문을 다시 한 번 바꿔본다.
 
@@ -1493,8 +1399,7 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 | Rhode Island  | 59  | 8,009   | 0.74 |
 | New York      | 943 | 123,510 | 0.76 |
 
-: 2018년 주행 거리당 자동차 충돌 사고 사망자 수가 가장 적은 미국 주 
-
+: 2018년 주행 거리당 자동차 충돌 사고 사망자 수가 가장 적은 미국 주
 
 마침내 우리는 자동차 충돌 사고 사망자로 판단할 때 가장 *안전한* 주를 찾았을까? 반드시 그렇지는 않는다. 인구와 운전량을 기준으로 원본 데이터를 정규화하긴 했지만 IIHS는 차량 유형, 평균 속도, 교통 법규, 날씨 등과 같은 여러 다른 요인들이 이 수치에 영향을 미칠 수 있다고 상기시킨다. 하지만 알베르토 카이로가 상기시키듯 더 유의미한 비교를 하기 위해 계산을 정교하게 할수록 우리의 해석은 진실에 더 가까운 표현이 된다. "우리가 *완벽한* 모델을 만들 수 있다고 가정하는 것은 비현실적입니다."라고 카이로는 상기시킨다. "하지만 우리는 분명히 *충분히 좋은* 모델을 생각해 낼 수 있습니다."(Cairo (2016), p. 95)
 
@@ -1509,7 +1414,6 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 첫째, *선택 편향(selection bias)*을 주의하라. 이는 독자의 연구를 위해 선택된 샘플이 더 큰 모집단과 체계적으로 다름을 의미한다. 잊을 수 없는 제목을 가진 책, *Calling Bullshit*의 저자인 칼 버그스트롬(Carl Bergstrom)과 제빈 웨스트(Jevin West) 교수는 "무엇을 볼 수 있는지는 어디를 보느냐에 달려 있다"고 경고한다.(Bergstrom 등 (2020), pp. 79, 104-133) 만약 농구 연습을 마치고 체육관을 떠나는 사람들의 키를 무작위로 측정한다면, 인위적으로 더 크게 나온 결과는 fig-selection-bias 에 나타난 것처럼 선택 편향 때문일 것이다.
 
-
 ![만약 농구 연습을 마치고 체육관을 떠나는 사람들의 키를 무작위로 측정한다면, 인위적으로 더 크게 나온 결과는 선택 편향 때문일 것이다.](images/05-comparisons/selection-bias.png)
 
 둘째, *무응답 편향(non-response bias)*에 주의하라. 넓은 모집단에 설문조사를 보내지만 모든 사람이 응답하지는 않는다면, 참여를 선택한 사람들이 전체 모집단을 대표하지 못하게 만드는 어떤 특성을 가질 수 있다는 점을 인지해야 한다. 예를 들어, 미국 인구 조사 연구원들은 2020년 현재 인구 조사(Current Population Survey) 보충 자료에서 저소득층의 무응답률이 평소보다 훨씬 높다는 것을 발견했는데, 이는 개별 설문 조사 결과를 이전 연도와 비교하여 알아낸 것이었다. 부유한 사람들이 응답할 가능성이 더 높았기 때문에 보고된 중위 소득 수준이 인위적으로 높아졌고 연구원들은 이를 수정해야 했다.(Rothbaum 등 (2020)) 주별, 카운티별, 조사 구역별 자가 응답률을 시각화한 [US Census Bureau Hard to Count 2020 map](https://www.censushardtocountmaps2020.us)도 확인해 보라. 무응답 편향을 수정하지 않은 설문 조사를 실시하면 편향된 결과를 얻을 수 있다.
@@ -1518,7 +1422,6 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 프로그램 평가 데이터에서 자기 선택 편향을 어떻게 줄일 수 있을까? 3장에서 배운 것처럼 데이터에 의문을 제기하는 것이 중요하다. 즉 표면 아래를 살펴봄으로써 용어가 어떻게 정의되었고 데이터가 어떻게 수집되고 기록되었는지 완전히 이해하는 것이다. 반대로 잘 설계된 프로그램 평가는 자원한 모든 참가자(그룹 B)를 두 하위 그룹으로 *무작위 분할(randomly dividing)*하여 자기 선택 편향을 줄인다. 절반은 한 체중 감량 프로그램(그룹 C)에 참여하도록 배정하고 다른 절반은 다른 체중 감량 프로그램(그룹 D)에 참여하도록 배정한다(fig-self-selection-bias 참조). 하위 그룹 C와 D는 동일한 큰 자원자 그룹에서 우연히 선택되었으므로 동기나 기타 눈에 띄지 않는 요인에서 차이가 날 이유가 없기 때문에 비교할 때 더 큰 확신을 가질 수 있다. 물론 표본 크기가 충분히 큰지 확인하고 체중 감량 활동 전, 도중, 후에 참여자를 비교하는 등 이 책의 범위를 벗어나는 연구 설계 세부 사항들이 많이 있다. 하지만 선택 편향을 피하는 논리는 간단하다. 지원하거나 자원하는 사람들을 무작위로 하위 그룹으로 나누어, 동기나 발견하기 어려운 특징이 유사한 사람들 사이에서 프로그램 효과를 더 잘 비교하는 것이다.
 
-
 ![프로그램 효과를 평가할 때, 프로그램 비참여자(A)와 지원자나 자원자(B)를 비교하지 마라. 대신 모든 참여자를 두 개의 하위 그룹(C와 D)으로 무작위 분할하라. 출처: [Wee People](https://github.com/propublica/weepeople) 글꼴의 실루엣 이미지.](images/05-comparisons/self-selection-bias.png)
 
 편향에 대한 경고는 이 책의 여러 장에 나타난다. 데이터 시각화 과정의 여러 단계에서 작업에 부정적인 영향을 미치는 다양한 유형의 편향을 지속적으로 인지해야 하기 때문이다. 뒷부분의 14장에서는 인지 편향, 알고리즘 편향, 집단 간 편향, 매핑 편향 등 데이터를 다룰 때 발생할 수 있는 다른 유형의 편향을 인식하고 줄이는 방법을 배울 것이다.
@@ -1526,7 +1429,6 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 ### 요약
 
 이 책에서 통계적 데이터 분석을 가르친다고 주장하지는 않지만 이번 장에서는 데이터를 분석하면서 유의미한 비교를 하기 위한 몇 가지 상식적인 전략을 논의했다. 데이터를 비교하기 위해 단어를 더 정확하게 사용하는 방법, 데이터를 정규화하는 이유와 방법, 그리고 편향된 비교를 주의하는 방법에 대한 조언을 배웠다. 이전 장들에서는 데이터 스토리 다듬기, 스프레드시트 작업, 데이터 찾고 질문하기, 지저분한 데이터 정리하기에 대한 기술을 구축했다. 이제 이 모든 지식을 종합하여 다음 몇 장에서는 대화형 차트와 지도를 만들기 시작할 수 있다.
-
 
 <!-- BEGIN FILE: 06-chart.Rmd -->
 
@@ -1556,14 +1458,13 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 | 거품형 차트(Bubble chart) <br> ![](images/06-chart/tablechart-bubble.png) | 세 개 또는 네 개의 데이터 세트 사이의 관계를 나타내는 데 적합하며 XY 좌표, 거품 크기 및 색상으로 나타낸다.<br>쉬운 도구: Datawrapper의 분산형 및 거품형 차트 튜토리얼<br>파워 도구: 12장: Chart.js 및 Highcharts 템플릿 |
 | 스파크라인(Sparklines)<br> ![](images/06-chart/tablechart-sparklines.png) | 테이블 열에 정렬된 아주 작은 꺾은선이나 막대 차트로 데이터 추세를 비교할 때 가장 적합하다.<br>쉬운 도구: 9장: Datawrapper의 스파크라인이 있는 대화형 표 튜토리얼 |
 
-: 기본 차트 유형, 최적의 용도 및 이 책의 튜토리얼 
-
+: 기본 차트 유형, 최적의 용도 및 이 책의 튜토리얼
 
 참고: 더 광범위한 차트 유형 컬렉션과 사용 사례를 보려면 [Financial Times Visual Vocabulary](https://ft.com/vocabulary)를 참조하라.
 
 ## 차트 디자인 원칙
 
-차트 종류는 *정말* 다양하다. 하지만 데이터를 차트로 만들 *수* 있다고 해서 반드시 차트로 만들어야 *하는* 것은 아니다. 차트를 만들기 전에 잠시 멈춰서 생각해 보라: *시각화된 데이터 패턴이 내 스토리에 정말로 중요한가요?* 때로는 단순한 표나 텍스트만으로도 독자에게 아이디어를 더 효과적으로 전달할 수 있다. 잘 디자인된 차트를 만드는 데는 시간과 노력이 필요하므로, 차트가 진정 데이터 스토리를 향상시키는지 확인하라.
+차트 종류는 *정말* 다양하다. 하지만 데이터를 차트로 만들 *수* 있다고 해서 반드시 차트로 만들어야 *하는* 것은 아니다. 차트를 만들기 전에 잠시 멈춰서 생각해 보라: *시각화된 데이터 패턴이 내 스토리에 정말로 중요한가요?* 때로는 단순한 표나 텍스트만으로도 독자에게 아이디어를 더 효과적으로 전달할 수 있다. 잘 디자인된 차트를 만드는 데는 시간과 노력이 필요하므로 차트가 진정 데이터 스토리를 향상시키는지 확인하라.
 
 과학은 아니지만 데이터 시각화에는 진실되고 설득력 있는 차트를 만들기 위한 기초 역할을 하는 일련의 원칙과 모범 사례가 있다. 이 섹션에서는 차트 디자인에 대한 몇 가지 중요한 규칙을 파악할 것이다. 하지만 독자는 데이터를 정직하게 해석하기만 한다면, 어떤 규칙들은 덜 엄격하고 점을 강조하기 위해 필요할 때 "깰 수 있다"는 사실에 놀랄 수도 있다.
 
@@ -1575,7 +1476,6 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 그림 21 그림을 살펴보자.
 여기에는 대부분의 차트 유형에서 공유하는 기본 차트 구성 요소가 나와 있다.
-
 
 ![공통적인 차트 구성 요소.](images/06-chart/design-principles-chart-components.png)
 
@@ -1596,7 +1496,7 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 1900년에서 2020년 사이의 미국 실업률을 보여주는 꺾은선형 차트는
 1930년대 부근에 "대공황(Great Depression)" 주석을 달고 2020년에 "코로나19 여파(Covid-19 Impact)" 주석을 달아
 각각 실업률이 급등한 시점을 나타낼 수 있다.
-또한 축에 의존하는 대신 항목에 직접 레이블을 지정할 수도 있는데, 이는
+축에 의존하는 대신 항목에 직접 레이블을 지정할 수도 있는데, 이는
 막대 차트에서 흔히 쓰인다. 이 경우 관련 축을 숨겨 차트를 덜 산만하게 보이도록 할 수 있다.
 
 *범례(legend)*는 차트에서 사용되는 색상 및 모양과 같은 기호와 그 의미(보통 나타내는 값)를 보여준다.
@@ -1623,18 +1523,15 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 #### 막대 및 세로 막대형 차트는 반드시 0에서 시작해야 한다
 
-막대 및 세로 막대형 차트는 값을 표현하기 위해 *길이(length)*와 *높이(height)*를 사용하므로, 값 축은 *반드시 0 기준선에서 시작해야 한다*. 그래야 다른 막대 길이의 두 배인 막대가 값의 두 배를 나타낸다는 것을 보장할 수 있다. 그림 22 그림은 좋은 예와 나쁜 예를 대조하여 보여준다. 선 아래 채워진 영역으로 값을 나타내는 영역 차트에도 동일한 규칙이 적용된다. 기준선을 0이 아닌 숫자에서 시작하는 것은 14장: 거짓말 찾아내기 및 편향 줄이기(Detect Lies and Reduce Bias)에서 설명하듯 여론 조사나 선거 결과의 차이를 과장하기 위해 흔히 쓰이는 속임수이다.
-
+막대 및 세로 막대형 차트는 값을 표현하기 위해 *길이(length)*와 *높이(height)*를 사용하므로 값 축은 *반드시 0 기준선에서 시작해야 한다*. 그래야 다른 막대 길이의 두 배인 막대가 값의 두 배를 나타낸다는 것을 보장할 수 있다. 그림 22 그림은 좋은 예와 나쁜 예를 대조하여 보여준다. 선 아래 채워진 영역으로 값을 나타내는 영역 차트에도 동일한 규칙이 적용된다. 기준선을 0이 아닌 숫자에서 시작하는 것은 14장: 거짓말 찾아내기 및 편향 줄이기(Detect Lies and Reduce Bias)에서 설명하듯 여론 조사나 선거 결과의 차이를 과장하기 위해 흔히 쓰이는 속임수이다.
 
 ![막대 차트는 0에서 시작하라.](images/06-chart/design-principles-start-at-zero.png)
 
 하지만 0 기준선 규칙은 꺾은선형 차트에는 적용되지 *않는다*. 시각화 전문가인 알베르토 카이로(Alberto Cairo)에 따르면, 꺾은선형 차트는 선의 높이나 길이보다는 선의 *위치(position)*와 *각도(angle)*를 통해 값을 나타낸다. 꺾은선형 차트의 시작을 0이 아닌 숫자로 한다고 해서 반드시 인코딩된 정보가 왜곡되는 것은 *아니다*. 우리의 눈은 그 의미를 파악할 때 기준선에 얼마나 가까운지보다는 그 모양에 의존하기 때문이다.(Cairo (2019), p. 61) 예를 들어 두 쪽 다 올바르게 표현된 그림 23 그림의 오른쪽과 왼쪽을 비교해 보라.
 
-
 ![꺾은선형 차트는 0 기준선을 요구하지 *않으므로* 양쪽 모두 맞다.](images/06-chart/design-principles-baseline-comparison.png)
 
 또한, 꺾은선형 차트를 강제로 0 기준선에서 시작하는 것은 허용되지만 데이터 스토리를 위한 최적의 시각화를 만들지 못할 수도 있다. 그림 24 그림에서 왼쪽은 수직 축이 0에서 시작하는 꺾은선형 차트를 보여주지만 그 결과 차트 상단이 매우 평평하게 나타나 값의 변화를 숨긴다. 오른쪽은 수직 축을 값의 범위에 맞게 줄인 꺾은선형 차트로, 변화가 더 명확하게 묘사된다. 기술적으로 둘 다 맞지만 이 경우에는 오른쪽이 데이터 스토리에 더 적합하다. 그럼에도 불구하고 조심해야 한다. 14장의 차트로 거짓말하는 방법 섹션에서 배우게 되겠지만 사람들은 수직 축을 수정하여 우리를 속일 수 있으며 꺾은선형 차트에서 수직 축의 위치에 대한 통일된 규칙은 없기 때문이다.
-
 
 ![0 기준선이 있는 꺾은선형 차트도 허용되지만 기준선이 수정된 꺾은선형 차트가 변화에 대한 데이터 스토리를 더 명확하게 알려준다.](images/06-chart/design-principles-baseline-modified.png)
 
@@ -1665,8 +1562,7 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 차트 정크에는 3D 효과, 그림자 및 불필요한 요소들이 포함된다.
 초기 Microsoft Office 버전에서는 멋있어 보였을지 몰라도 오늘날에는 피하는 것이 좋다.
 차트 정크는 시청자를 산만하게 하고 차트의 가독성과 이해도를 떨어뜨린다.
-또한 비전문적으로 보이고 스토리텔러로서의 신뢰성도 더해주지 못한다.
-
+비전문적으로 보이고 스토리텔러로서의 신뢰성도 더해주지 못한다.
 
 ![차트 정크는 시각을 분산시키므로 그림자, 3D 원근법, 불필요한 색상 및 기타 화려한 요소는 멀리하라.](images/06-chart/design-principles-junk.png)
 
@@ -1684,23 +1580,19 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 조각을 가장 큰 것부터 가장 작은 것 순으로 시계 방향으로 정렬하고 가장 큰 조각을 12시 방향에 놓으라.
 그림 26 그림이 이를 보여준다.
 
-
 ![원형 차트의 조각을 가장 큰 것부터 가장 작은 것 순으로 정렬하고 12시 방향에서 시작하라.](images/06-chart/design-principles-pie.png)
 
 원형 차트의 조각이 5개 이상인 경우, 그림 27 그림에 표시된 것처럼 데이터를 누적되거나 분할된 막대 차트로 표시하는 것을 고려하라.
-
 
 ![원형 차트 대신 막대 차트 사용을 고려하라.](images/06-chart/design-principles-pie-to-bar.png)
 
 #### 사람들이 레이블을 읽기 위해 고개를 돌리게 만들지 마라
 세로 막대형 차트에 맞추기 위해 90도 회전해야 하는 긴 x축 레이블이 있는 경우 차트를 90도 돌려 가로 막대 차트로 만드는 것을 고려하라. 가로 방향 레이블을 읽는 것이 얼마나 더 쉬운지 보려면 그림 28 그림을 보라.
 
-
 ![긴 레이블의 경우 가로 막대 차트를 사용하라.](images/06-chart/design-principles-turn-bar.png)
 
 #### 요소를 논리적으로 정렬하라
 막대 차트에 다른 범주가 표시되는 경우 그림 29 그림과 같이 범주를 순서대로 정렬하는 것을 고려해 보라. 알파벳 순으로 정렬할 수 있는데, 이는 독자가 거주하는 도시와 같은 항목을 빨리 찾아볼 수 있게 하려는 경우에 유용할 수 있다. 범주를 값 순으로 정렬하는 것도 비교를 가능하게 하는 일반적인 기술이다. 물론 막대가 특정 시점의 무언가의 값을 나타내는 경우 순차적으로 정렬되어야 한다.
-
 
 ![알파벳순이나 값과 같은 논리적 순서로 막대를 정렬하라.](images/06-chart/design-principles-order-categories.png)
 
@@ -1724,49 +1616,42 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 3. 흑백에서도 색상을 구별할 수 있는가? 독자들이 차트를 인쇄하지 않을 것이라 생각하더라도 인쇄할 수도 있다. Color Oracle이나 다른 시뮬레이터를 사용하여 색상의 명도 수준이 다르고 회색조에서도 구별할 수 있는지 확인해 보라. 그림 30 그림은 색상 사용의 좋은 예와 나쁜 예를 보여준다.
 
-
 ![단순히 멋을 위해 색상을 사용하지 마라.](images/06-chart/design-principles-color.jpg)
 
 색상 사용은 복잡한 주제이며 이에 관한 책과 연구가 무수히 많다. 훌륭한 개요를 보려면 Datawrapper 블로그에 있는 리사 샬럿 로스트의 "[데이터 시각화에서의 색상에 대한 친절한 가이드(Your Friendly Guide to Colors in Data Visualization)](https://blog.datawrapper.de/colorguide/)"와 "[데이터 시각화를 위해 더 아름다운 색상을 고르는 방법(How to Pick More Beautiful Colors for Your Data Visualizations)](https://blog.datawrapper.de/beautifulcolors/index.html)"을 참조하라.(Rost (2018); Rost (2020))
 
 우리의 조언을 따른다면 그림 31 그림에 표시된 것처럼 깔끔한 차트를 얻게 될 것이다. 독자의 시선이 밝은 색상이나 축 선과 같은 부차적인 구성 요소가 아니라 막대와 해당 값으로 어떻게 이끌리는지 확인해 보라.
 
-
 ![중요한 것이 먼저 눈에 띄도록 하라.](images/06-chart/design-principles-decluttered.png)
 
 요약하자면 좋은 차트 디자인은 데이터 스토리를 전달할 때 무엇이 효과적이고 무엇이 실패하는지 이해하도록 독자의 눈과 뇌를 훈련시키는 것을 요구한다. 나쁜 차트와 좋은 차트를 포함해 다양한 차트를 많이 보면서 데이터 시각화 근육을 키우라. 예를 들어 Reddit의 [Data Is Beautiful](https://www.reddit.com/r/dataisbeautiful/)과 [Data is Ugly](https://www.reddit.com/r/dataisugly/) 페이지를 탐색해 보라. 다른 독자의 의견을 읽되 자신만의 의견을 개발해 보라. 반드시 다른 사람의 의견과 일치할 필요는 없다. 또한, 이것은 재미있게 배울 수 있는 방법이기도 하다!
 
 ## Google Sheets 차트
-이 섹션에서는 2장에서 소개한 강력한 스프레드시트 도구인 [Google Sheets](https://sheets.google.com)로 대화형 차트를 만드는 것의 장단점을 배울 것이다. Google Sheets는 데이터 시각화 초보자에게 많은 이점을 제공한다. 첫째, Google Sheets를 사용하면 동일한 플랫폼에서 데이터를 정리하고, 분석하고, 공유하고, 차트를 게시할 수 있다. 하나의 도구로 모든 작업을 수행하므로 모든 것을 한 곳에 모아두어 작업을 구성하기 더 쉽다. 둘째, Google Sheets는 많은 사용자에게 친숙하고 배우기 쉬워 유려한 대화형 차트를 *빠르게* 만드는 데 도움이 될 것이다. [Google Sheets로 만들 수 있는 차트 유형](https://support.google.com/docs/answer/190718)을 모두 확인해 보라. 일부 사람들은 차트를 *JPG*나 *PNG* 정적 이미지로 내보내긴 하지만 이 장에서는 브라우저에서 차트 위로 마우스를 올릴 때 데이터에 대한 더 많은 정보를 표시하는 대화형 차트를 만드는 데 초점을 맞춘다. 나중에 9장에서는 웹사이트에 대화형 차트를 임베드하는 방법을 배울 것이다.
+이 섹션에서는 2장에서 소개한 강력한 스프레드시트 도구인 [Google Sheets](https://sheets.google.com)로 대화형 차트를 만드는 것의 장단점을 배울 것이다. Google Sheets는 데이터 시각화 초보자에게 많은 이점을 제공한다. 첫째, Google Sheets를 사용하면 동일한 플랫폼에서 데이터를 정리하고 분석하고 공유하고 차트를 게시할 수 있다. 하나의 도구로 모든 작업을 수행하므로 모든 것을 한 곳에 모아두어 작업을 구성하기 더 쉽다. 둘째, Google Sheets는 많은 사용자에게 친숙하고 배우기 쉬워 유려한 대화형 차트를 *빠르게* 만드는 데 도움이 될 것이다. [Google Sheets로 만들 수 있는 차트 유형](https://support.google.com/docs/answer/190718)을 모두 확인해 보라. 일부 사람들은 차트를 *JPG*나 *PNG* 정적 이미지로 내보내긴 하지만 이 장에서는 브라우저에서 차트 위로 마우스를 올릴 때 데이터에 대한 더 많은 정보를 표시하는 대화형 차트를 만드는 데 초점을 맞춘다. 나중에 9장에서는 웹사이트에 대화형 차트를 임베드하는 방법을 배울 것이다.
 
-하지만 Google Sheets에도 한계는 있다. 첫째, 차트 부제목에 텍스트로 된 출처 메모를 입력할 수는 있지만 Google Sheets 차트 내에 원본 데이터에 대한 클릭 가능한 링크를 넣는 쉬운 방법이 없으므로, 임베드된 대화형 차트가 포함된 웹 페이지에 출처 세부 정보나 링크를 추가해야 한다. 둘째, 차트 내에 텍스트 주석을 추가하거나 특정 항목을 강조 표시할 수 없다. 마지막으로 차트 디자인, 특히 데이터 시각화 위로 마우스를 올릴 때 나타나는 도구 설명을 사용자 지정하는 데 제한이 있다. Google Sheets가 독자의 요구를 충족하지 못한다면 표 6 표를 참조하여 Datawrapper, Tableau Public, Chart.js 및 Highcharts 코드 템플릿과 같은 다른 도구 및 튜토리얼을 확인하라.
+하지만 Google Sheets에도 한계는 있다. 첫째, 차트 부제목에 텍스트로 된 출처 메모를 입력할 수는 있지만 Google Sheets 차트 내에 원본 데이터에 대한 클릭 가능한 링크를 넣는 쉬운 방법이 없으므로 임베드된 대화형 차트가 포함된 웹 페이지에 출처 세부 정보나 링크를 추가해야 한다. 둘째, 차트 내에 텍스트 주석을 추가하거나 특정 항목을 강조 표시할 수 없다. 마지막으로 차트 디자인, 특히 데이터 시각화 위로 마우스를 올릴 때 나타나는 도구 설명을 사용자 지정하는 데 제한이 있다. Google Sheets가 독자의 요구를 충족하지 못한다면 표 6 표를 참조하여 Datawrapper, Tableau Public, Chart.js 및 Highcharts 코드 템플릿과 같은 다른 도구 및 튜토리얼을 확인하라.
 
 다음 두 섹션에서는 막대 및 세로 막대형 차트를 사용하는 데 가장 적합한 경우와, 이어지는 원형, 꺾은선형 및 영역 차트에 대해 검토할 것이다. 각 섹션에는 독자의 학습을 돕기 위해 샘플 데이터 세트와 함께 실습 예제 및 단계별 지침이 포함되어 있다.
 
 - 막대 및 세로 막대형 차트
-시작하기 전에 이전 섹션에서 설명한 Google Sheets로 차트를 디자인하는 것의 장단점을 반드시 검토하라. 이 섹션에서는 여러 범주에 걸쳐 값을 비교하는 가장 일반적인 시각화 방법인 막대 및 세로 막대형 차트를 만드는 방법을 배운다. 그룹형(grouped), 분할형(split), 누적형(stacked)이라는 세 가지 다른 유형을 만드는 이유와 방법에 초점을 맞출 것이다. 막대형과 세로 막대형 차트는 방향만 다를 뿐 본질적으로 같으므로, 두 유형의 지침을 함께 설명한다. 데이터에 긴 레이블이 포함된 경우 가독성을 위해 더 많은 공간을 제공하도록 세로 막대형 차트 대신 가로 막대 차트를 만들라.
+시작하기 전에 이전 섹션에서 설명한 Google Sheets로 차트를 디자인하는 것의 장단점을 반드시 검토하라. 이 섹션에서는 여러 범주에 걸쳐 값을 비교하는 가장 일반적인 시각화 방법인 막대 및 세로 막대형 차트를 만드는 방법을 배운다. 그룹형(grouped), 분할형(split), 누적형(stacked)이라는 세 가지 다른 유형을 만드는 이유와 방법에 초점을 맞출 것이다. 막대형과 세로 막대형 차트는 방향만 다를 뿐 본질적으로 같으므로 두 유형의 지침을 함께 설명한다. 데이터에 긴 레이블이 포함된 경우 가독성을 위해 더 많은 공간을 제공하도록 세로 막대형 차트 대신 가로 막대 차트를 만들라.
 
 ### 그룹 막대 및 세로 막대형 차트
 그룹 막대나 세로 막대형 차트는 범주를 나란히 비교할 때 가장 적합하다. 예를 들어 연령대별 비만율의 성별 차이를 강조하고 싶다면 fig-column-grouped-data 그림에 표시된 것처럼 Google Sheet에서 남성과 여성 데이터 계열을 수직 열로 함께 서식을 지정하라. 그러면 그림 32 그림과 같이 이러한 데이터 계열을 나란히 표시하는 그룹 세로 막대형 차트를 쉽게 만들 수 있다.
 
-
 ![그룹 막대 또는 세로 막대형 차트를 만들려면 Google Sheets에서 각 데이터 계열의 서식을 세로로 지정하라.](images/06-chart/column-grouped-data.png)
-
 
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSkvNNrgYCpNtsaCRxn7g5o4UR8OJXSxBWvUK531t5vYubt39gecV9yLIfic89DCeJnGNvpRttFfKzn/pubchart?oid=787918829&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 그룹 세로 막대형 차트: [대화형 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vSkvNNrgYCpNtsaCRxn7g5o4UR8OJXSxBWvUK531t5vYubt39gecV9yLIfic89DCeJnGNvpRttFfKzn/pubchart?oid=787918829&format=interactive)을 탐색해 보라. 데이터 출처: [NHANES / State of Childhood Obesity, 2017-18](https://stateofchildhoodobesity.org/monitor/).
 
-
 대화형 그룹 세로 막대형(또는 가로 막대형) 차트를 직접 만들려면 우리의 템플릿을 사용하고 다음 단계를 따르라.
 
 1. 성별 및 연령별 미국 비만 데이터가 있는 [Google Sheets의 그룹 세로 막대형 차트 템플릿](https://docs.google.com/spreadsheets/d/1ltA9siijVSDkTE3fzB3UaWHO7dotBIrGH4R9wI_Qyqw/)을 연다. 계정에 로그인한 후 *파일(File) > 사본 만들기(Make a Copy)*로 이동하여 fig-file-make-copy2 그림에 표시된 대로 편집할 수 있는 버전을 자신의 Google 드라이브에 저장한다.
 
-
 ![Google Sheet 템플릿의 사본을 만들라.](images/06-chart/file-make-copy2.png)
 
 2. 복사한 스프레드시트에서 현재 차트를 제거하려면 커서를 차트의 오른쪽 상단 모서리에 올려 세 점 케밥 메뉴가 나타나게 한 다음 fig-delete-chart 그림과 같이 *차트 삭제(Delete)*를 선택한다.
-
 
 ![차트의 오른쪽 상단 모서리에 커서를 올려 세 점 케밥 메뉴가 나타나게 한 다음 삭제를 선택하라.](images/06-chart/delete-chart.png)
 
@@ -1774,66 +1659,53 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 4. 커서를 사용하여 차트로 만들 데이터만 선택한 다음 *삽입(Insert)* 메뉴로 이동하여 fig-column-grouped-insert 그림에 표시된 것처럼 *차트(Chart)*를 선택한다.
 
-
 ![데이터를 선택하고 차트를 삽입하라.](images/06-chart/column-grouped-insert.png)
 
 5. 차트 편집기(Chart Editor)에서 기본 선택 항목을 *세로 막대형 차트(Column chart)*로 변경하고 *누적 안함(Stacking none)*으로 설정하여 fig-column-grouped-editor 그림과 같이 그룹 막대를 표시한다. 또는 레이블이 긴 경우 *가로 막대형 차트(Horizontal bar chart)*를 선택한다.
-
 
 ![기본값을 누적 안함 상태의 세로 막대형 차트로 변경하라.](images/06-chart/column-grouped-editor.png)
 
 6. 제목, 레이블 등을 맞춤 설정하려면 차트 편집기에서 fig-chart-editor-customize 그림과 같이 *맞춤설정(Customize)*을 선택한다. 또한 차트와 축 제목을 직접 선택하여 편집할 수도 있다.
 
-
 ![맞춤설정을 선택하여 제목, 레이블 등을 편집하라.](images/06-chart/chart-editor-customize.png)
 
 7. 데이터를 공개하려면 시트 오른쪽 상단 모서리로 이동하여 '공유' 버튼을 클릭하고 다음 화면에서 fig-share-button-sheet 그림과 같이 "링크가 있는 모든 사용자로 변경(Change to anyone with the link)"이라는 단어를 클릭한다. 이렇게 하면 시트가 더 이상 사용자 본인에게만 제한되지 않으며 링크가 있는 모든 사람이 볼 수 있다. 추가 옵션을 확인해 보라.
 
-
 ![공유 버튼을 클릭한 다음 *링크가 있는 모든 사용자로 변경*을 클릭하여 데이터를 공개하라.](images/06-chart/share-button-sheet-annotated.png)
 
 8. 대화형 버전의 차트를 다른 웹 페이지에 임베드하려면 차트의 오른쪽 상단 모서리에 있는 케밥 메뉴를 클릭하고 fig-chart-publish 그림과 같이 '차트 게시(Publish chart)'를 선택한다. 다음 화면에서 '삽입(Embed)'을 선택하고 게시 버튼을 누른다. iframe 코드로 무엇을 해야 하는지 알아보려면 9장: 웹에 임베드하기를 참조하라.
-
 
 ![대화형 차트를 다른 웹 페이지에 임베드하려면 차트 게시를 선택하라.](images/06-chart/chart-publish.png)
 
 안타깝게도 오차 막대나 불확실성을 표시할 때 Google Sheets의 기능은 매우 제한적이다.
 특정 데이터 포인트가 아닌 개별 계열에만 일정한 숫자나 퍼센트 값을 오차 막대 값으로 할당할 수 있다. Google Sheets에서 오차 막대를 표시하려면 *차트 편집기*에서 *맞춤설정* 탭을 선택하고 *계열(Series)*로 스크롤한 다음 드롭다운 메뉴에서 계열을 선택한다. *오차 막대(Error bars)*를 선택하고 fig-chart-error-bar 그림과 같이 값을 퍼센트 또는 상수 값으로 맞춤 설정한다. 이 설정은 해당 계열의 모든 데이터 포인트에 적용된다.
 
-
 ![Google Sheets에는 오차 막대를 만드는 설정이 제한적이다.](images/06-chart/chart-error-bar.png)
 
-마지막으로, 데이터 출처를 제공하면 작업에 신뢰성이 더해진다는 점을 기억하라. Google Sheets의 차트 부제목에 출처를 간략하게 설명할 수 있다. 하지만 차트 내에 클릭 가능한 링크를 삽입하는 쉬운 방법이 없으므로, 임베드된 대화형 차트가 포함된 별도의 웹 페이지에 더 많은 세부 정보나 링크를 추가해야 한다.
+마지막으로, 데이터 출처를 제공하면 작업에 신뢰성이 더해진다는 점을 기억하라. Google Sheets의 차트 부제목에 출처를 간략하게 설명할 수 있다. 하지만 차트 내에 클릭 가능한 링크를 삽입하는 쉬운 방법이 없으므로 임베드된 대화형 차트가 포함된 별도의 웹 페이지에 더 많은 세부 정보나 링크를 추가해야 한다.
 ### 분할 막대 및 세로 막대형 차트
 분할 세로 막대형(또는 가로 막대형) 차트는 분리된 클러스터에서 범주를 비교할 때 가장 적합하다. 예를 들어 두 개의 다른 레스토랑인 스타벅스와 맥도날드에서 제공하는 특정 음식의 칼로리 수를 강조하고 싶다고 가정해 보자. fig-bar-split-data 그림에 표시된 것처럼 Google Sheet에서 식당 데이터를 수직 열 형식으로 지정한다. 음식 항목은 각 식당에 고유하므로 해당 열에만 칼로리 데이터를 입력하고 다른 셀은 비워둔다. 이제 그림 33 그림과 같이 식당 데이터를 다른 클러스터에 표시하는 분할 막대(또는 세로 막대형) 차트를 쉽게 만들 수 있다. 앞서 그림 32 그림에서 보여준 그룹 세로 막대형 차트와 달리, 여기서는 각 식당에 고유한 음식 항목 간에 직접 비교를 끌어내고 싶지 않기 때문에 막대들이 서로 분리되어 있다. 또한 데이터 레이블 중 일부가 길기 때문에 차트는 세로 막대가 아닌 가로 막대를 표시한다.
 
-
 ![분할 막대(또는 세로 막대형) 차트를 만들려면 각 데이터 계열의 서식을 세로로 지정하고 적절한 곳은 셀을 비워둔다.](images/06-chart/bar-split-data.png)
-
 
 <iframe src="https://docs.google.com/spreadsheets/d/1LGUYaVLoRcOiB8KcXb3Rn7LRj0exnUQYOy58LrkGPAk/pubchart?oid=1270431574&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 분할 막대 차트: [전체 화면 대화형 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vSkvNNrgYCpNtsaCRxn7g5o4UR8OJXSxBWvUK531t5vYubt39gecV9yLIfic89DCeJnGNvpRttFfKzn/pubchart?oid=787918829&format=interactive)을 탐색해 보라. 데이터 출처: [Starbucks and McDonalds](https://docs.google.com/spreadsheets/d/1LGUYaVLoRcOiB8KcXb3Rn7LRj0exnUQYOy58LrkGPAk/edit#gid=956322126).
-
 
 스타벅스와 맥도날드 데이터가 있는 [Google Sheets의 분할 막대 차트 템플릿](https://docs.google.com/spreadsheets/d/1LGUYaVLoRcOiB8KcXb3Rn7LRj0exnUQYOy58LrkGPAk/)을 사용하여 자신만의 버전을 만들어 보라. 차트에서 고유한 색상이 되도록 각 데이터 계열을 세로로 정리한다. 직접적인 비교가 적절하지 않은 경우 셀을 비워둔다. 나머지 단계는 위의 그룹 세로 막대형 차트 튜토리얼과 유사하다.
 
 ### 누적 막대 및 세로 막대형 차트
 누적 세로 막대형(또는 가로 막대형) 차트는 하위 범주나 전체의 일부를 비교할 때 가장 적합하다. 예를 들어 여러 국가 간 과체중 인구 비율을 비교하려는 경우, fig-column-stacked-data 그림과 같이 Google Sheet에서 각 체중 수준 데이터 계열의 서식을 수직 열로 지정한다. 이제 그림 34 그림과 같이 여러 국가에 걸친 체중 수준 하위 범주의 비교를 표시하는 누적 세로 막대형(또는 가로 막대형) 차트를 쉽게 만들 수 있다. 종종 여러 개의 원형 차트 대신 누적 차트를 사용하는 것이 더 좋은데, 사람들은 둥근 파이 조각에서보다 직사각형 누적 막대에서 차이를 더 정확하게 볼 수 있기 때문이다.
 
-
 ![누적 세로 막대형(또는 가로 막대형) 차트를 만들려면 Google Sheets에서 각 데이터 계열의 서식을 세로로 지정하라.](images/06-chart/column-stacked-data.png)
-
 
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSZrCP99EDqmpYc3VxFF5-Fpryh7KOU3GZ39Gl33OmDw4ecWKXxjrfzHDeQKfandKiUwvDkyF6kwK6L/pubchart?oid=307057605&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 누적 세로 막대형 차트: [대화형 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vSZrCP99EDqmpYc3VxFF5-Fpryh7KOU3GZ39Gl33OmDw4ecWKXxjrfzHDeQKfandKiUwvDkyF6kwK6L/pubchart?oid=307057605&format=interactive)을 탐색해 보라. 데이터 출처: [WHO and CDC](https://docs.google.com/spreadsheets/d/1WS11EK33JCmvCRzSDh9UpP6R7Z2sHglF7ve5iJL6eZk/edit#gid=735710691).
 
-
 국제 체중 수준 데이터가 있는 [Google Sheets의 누적 세로 막대형 차트 템플릿](https://docs.google.com/spreadsheets/d/1WS11EK33JCmvCRzSDh9UpP6R7Z2sHglF7ve5iJL6eZk/)을 사용하여 자신만의 버전을 만들어 보라. 각 데이터 계열을 세로로 구성하여 차트에서 자체 색상이 되도록 한다. 차트 편집기 창에서 *차트 유형(Chart Type) > 누적 세로 막대형 차트(Stacked column chart)*를 선택한다(또는 데이터 레이블이 긴 경우 *누적 가로 막대형 차트(Stacked bar chart)* 선택). 나머지 단계는 위와 유사하다.
 
 데이터 계열의 색상을 변경하려면(예: 과체중 카테고리를 빨간색으로 표시), 차트의 오른쪽 상단 모서리에 있는 케밥 메뉴를 클릭하고 *차트 편집(Edit Chart) > 맞춤설정(Customize) > 계열(Series)*로 이동한다. 그런 다음 드롭다운 메뉴에서 적절한 계열을 선택하고 fig-column-stacked-edit-series 그림과 같이 드롭다운 메뉴에서 해당 색상을 설정한다.
-
 
 ![막대 색상을 편집하려면 *차트 편집 - 맞춤설정 - 계열*을 선택하라.](images/06-chart/column-stacked-edit-series.png)
 
@@ -1849,30 +1721,25 @@ OpenRefine이 아직 보여 주지 못한 가능성과 Google Sheets의 더 강�
 
 2. Google Sheets에서 빠른 히스토그램을 만들려면 아무 열이나 선택한 다음 *데이터(Data) > 열 통계(Column stats)*로 이동하고 그림 fig-histogram-quick과 같이 사이드바에서 *분포(Distribution)* 버튼을 클릭하여 해당 열에 대한 히스토그램을 본다. 장점은 이 방법이 매우 빠르며 사이드바 상단 근처의 화살표(`< >`)를 사용하여 같은 시트의 다른 열에 대한 히스토그램을 빠르게 만들 수 있다는 것이다. 하지만 버킷 범위를 수동으로 조정하거나 이 빠른 히스토그램에 다른 편집을 할 수 없으며 Google Sheets의 일반 차트처럼 웹에 삽입(embed)할 수 없다.
 
-
 ![Google Sheet에서 빠른 히스토그램을 만들려면 열을 선택한 다음 *데이터 - 열 통계 - 분포*로 이동하라.](images/06-chart/histogram-quick.jpg)
 
 히스토그램은 개별 값이 아닌 데이터 분포의 전반적인 패턴을 보여주기 위해 고안되었다. fig-histogram-quick 그림의 히스토그램은 대부분의 국가가 1인당 일일 평균 약 2,800칼로리의 공급량을 가지는 반면 8개국은 2,000칼로리 미만, 11개국은 3,500칼로리 이상임을 보여준다. 주석이 없다면 히스토그램은 그런 이상치 국가들의 이름을 알려주지 않는다. 그러나 데이터 분포의 형태에 대해서는 더 나은 감각을 제공한다.
 
 ### Google Sheets 차트로 일반 히스토그램 만들기
 
-fig-histogram-quick 그림의 *열 통계*로 만든 빠른 히스토그램과 그림 35 그림의 *차트*로 만든 일반 히스토그램을 비교해 보라. 일반 히스토그램에서는 독자에게 더 많은 문맥을 제공하기 위해 버킷 범위를 정의하고, 구분선을 표시하고, 제목과 레이블을 추가할 수 있음을 알 수 있다. 또한 일반 히스토그램의 대화형 버전에서는 사용자가 커서를 올려 각 열의 개수에 대한 기본 데이터를 볼 수 있다.
-
+fig-histogram-quick 그림의 *열 통계*로 만든 빠른 히스토그램과 그림 35 그림의 *차트*로 만든 일반 히스토그램을 비교해 보라. 일반 히스토그램에서는 독자에게 더 많은 문맥을 제공하기 위해 버킷 범위를 정의하고 구분선을 표시하고 제목과 레이블을 추가할 수 있음을 알 수 있다. 또한 일반 히스토그램의 대화형 버전에서는 사용자가 커서를 올려 각 열의 개수에 대한 기본 데이터를 볼 수 있다.
 
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRyg09UZgGWVHPk3oOKAZ-zlqtDF_RpvOLdAsM-k-ZW5NavcxAyHbErgr-7dt7U_AFSVZONSTZ9sVII/pubchart?oid=480820223&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 일반 히스토그램 차트: 전체 화면 [대화형 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vRyg09UZgGWVHPk3oOKAZ-zlqtDF_RpvOLdAsM-k-ZW5NavcxAyHbErgr-7dt7U_AFSVZONSTZ9sVII/pubchart?oid=480820223&amp;format=interactive)을 탐색해 보라.
 
-
 1. Google Sheets에서 일반 히스토그램을 만들려면 [Google Sheets의 2017년 국가별 1인당 1일 평균 칼로리 공급량(Average Daily Calorie Supply per capita by country 2017)](https://docs.google.com/spreadsheets/d/1V-r1bOWpvyCRhmJa0gRZ1TEchXvrr7UTZ97rKOU1WRo/edit#gid=1132930452) 샘플 데이터를 열고 계정으로 로그인한 다음 *파일(File) > 사본 만들기(Make a Copy)*로 이동하여 Google 드라이브에 편집 가능한 버전을 만들라.
 
 2. fig-histogram-select-column 그림에 나타난 것처럼 숫자 값이 있는 열을 *단 하나만* 선택한다.
 
-
 ![히스토그램을 만들려면 값이 있는 열을 *단 하나만* 선택하라.](images/06-chart/histogram-select-column.png)
 
 3. *삽입(Insert) > 차트(Chart)*로 이동한다. Google Sheets가 차트 편집기의 *차트 유형(Chart type)*으로 *히스토그램 차트(Histogram chart)*를 자동으로 선택하지 않으면 fig-histogram-chart-type 그림과 같이 드롭다운을 사용하여 *기타(Other)* 범주의 맨 아래 근처에서 수동으로 선택한다.
-
 
 ![자동으로 표시되지 않으면 차트 편집기 사이드바에서 *설정 - 차트 유형 - 기타 - 히스토그램*을 선택하라.](images/06-chart/histogram-chart-type.png)
 
@@ -1894,14 +1761,11 @@ fig-histogram-quick 그림의 *열 통계*로 만든 빠른 히스토그램과 �
 ### 원형 차트
 일부 사람들은 전체에 대한 부분을 보여주기 위해 원형 차트를 사용하지만 아래에 설명된 이유들 때문에 우리는 이 유형의 차트를 사용할 때 주의를 촉구한다. 예를 들어 상점에서 하루 동안 판매된 여러 과일의 수를 전체 판매 과일의 비율로 표시하려는 경우 fig-pie-data 그림에 나타난 것처럼 Google Sheet의 수직 열에 레이블과 값의 서식을 지정한다. 값은 원시 숫자 또는 퍼센트로 표현될 수 있다. 이제 그림 36 그림과 같이 이러한 값을 원의 색상이 칠해진 조각으로 표시하는 원형 차트를 쉽게 만들 수 있다. 시청자는 판매된 과일의 절반을 조금 넘는 비율을 바나나가 차지하고 있으며 그 뒤를 사과와 오렌지가 잇고 있다는 것을 알 수 있다.
 
-
 ![원형 차트를 만들려면 Google Sheets에서 데이터 값의 서식을 세로로 지정하라.](images/06-chart/pie-data.png)
-
 
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQai8YWkqMOHsiwWXpe1jyhBKy5wW6zcMaEIklkF-598h1QaVBrRR0F9JVrsX2Zo5ihXWP-HlnY-KlE/pubchart?oid=760990456&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 원형 차트: [대화형 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vQai8YWkqMOHsiwWXpe1jyhBKy5wW6zcMaEIklkF-598h1QaVBrRR0F9JVrsX2Zo5ihXWP-HlnY-KlE/pubchart?oid=760990456&format=interactive)을 탐색해 보라. 데이터는 가상의 것이다.
-
 
 하지만 이 장의 차트 디자인 섹션에서 설명했듯이 원형 차트를 사용할 때는 주의해야 한다. 첫째, 데이터의 합이 100퍼센트가 되도록 하라. 만약 판매된 과일 중 *전부*가 아닌 *일부*만 표시하는 원형 차트를 만들었다면 이치에 맞지 않을 것이다. 둘째, 사람들이 작은 조각을 쉽게 구별할 수 없으므로 너무 많은 조각을 만들지 마라. 이상적으로는 원형 차트에서 5개 이하의 조각을 사용하라. 마지막으로 원의 맨 위(12시 방향)에서 파이를 시작하여 가장 큰 조각에서 가장 작은 조각 순으로 시계 방향으로 배치하라.
 
@@ -1912,14 +1776,11 @@ fig-histogram-quick 그림의 *열 통계*로 만든 빠른 히스토그램과 �
 ### 꺾은선형 차트
 꺾은선형 차트는 시간에 따른 변화와 같은 연속적인 데이터를 표현하는 가장 좋은 방법이다. 예를 들어 지난 1세기 동안 미국의 1인당 다양한 육류 가용성을 비교하고 싶다고 상상해 보라. Google Sheet에서 시간 단위(예: 연도)가 수평 X축에 표시되므로 첫 번째 열로 구성한다. 또한 각 데이터 계열(소고기, 돼지고기, 닭고기 등)을 수직 시간 단위 열 옆에 배치하면 fig-line-data 그림과 같이 각 계열이 자체적인 선이 된다. 이제 그림 37 그림에 표시된 것처럼 시간이 지남에 따라 각 데이터 계열이 어떻게 변했는지를 강조하는 꺾은선형 차트를 쉽게 만들 수 있다. 미국에서는 1인당 닭고기 양이 꾸준히 증가하여 2000년경 돼지고기와 소고기를 앞질렀다.
 
-
 ![꺾은선형 차트를 만들려면 시간 단위와 각 데이터 계열을 세로 열 형식으로 지정하라.](images/06-chart/line-data.png)
-
 
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vS38EC_34L8gKK9NStS8S322BzvBRbnRNpu9KXQ4oHHpaDmVMBAhEu4SXtCC6CD2yv_V6brX8s386Nf/pubchart?oid=2073830845&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 꺾은선형 차트: [대화형 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vS38EC_34L8gKK9NStS8S322BzvBRbnRNpu9KXQ4oHHpaDmVMBAhEu4SXtCC6CD2yv_V6brX8s386Nf/pubchart?oid=2073830845&format=interactive)을 탐색해 보라. 데이터 출처: [US Department of Agriculture](https://docs.google.com/spreadsheets/d/1wkWxxZ2-N5hqkcp7in8bxwdEcT1-XMnt1A8qUXxUSjw/edit?usp=sharing).
-
 
 [Google Sheets의 꺾은선형 차트 템플릿](https://docs.google.com/spreadsheets/d/1wkWxxZ2-N5hqkcp7in8bxwdEcT1-XMnt1A8qUXxUSjw/)을 사용하여 자신만의 버전을 만들어 보라. 단계는 이 장의 이전 Google Sheets 차트 튜토리얼과 유사하다. *파일 > 사본 만들기*로 이동하여 Google 드라이브에서 편집할 수 있는 버전을 만들라. 데이터를 선택하고 *삽입 > 차트*를 선택한다. 만약 Google Sheets가 꺾은선형 차트를 만들려고 한다는 것을 올바르게 추측하지 못했다면 차트 편집기의 설정 탭에서 차트 유형 드롭다운 목록에 있는 *꺾은선형 차트*를 선택하라.
 
@@ -1945,21 +1806,19 @@ fig-histogram-quick 그림의 *열 통계*로 만든 빠른 히스토그램과 �
 
 누적 영역 차트를 만들려면 fig-line-data 그림의 꺾은선형 차트와 같은 방식으로 데이터를 정리하라. 이제 그림 38 그림과 같이 시간이 지남에 따라 각 육류의 가용성 그리고 그 합계를 표시하는 누적 영역 차트를 쉽게 만들 수 있다. 전반적으로 우리는 1930년대 대공황 이후 1인당 이용 가능한 전체 육류가 증가했으며 닭고기가 1970년 이후 전체에서 더 큰 부분을 꾸준히 차지하게 되었음을 알 수 있다.
 
-
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSotrM_zZDo0MT--JgXwA3nBQudzIwmt8TGwmZxvUxNUzPrfBgqso5glLn05ObJxdTTmKoT_fQWQMx-/pubchart?oid=1976471326&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 누적 영역 차트: [대화형 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vSotrM_zZDo0MT--JgXwA3nBQudzIwmt8TGwmZxvUxNUzPrfBgqso5glLn05ObJxdTTmKoT_fQWQMx-/pubchart?oid=1976471326&format=interactive)을 탐색해 보라. 데이터 출처: [US Department of Agriculture](https://docs.google.com/spreadsheets/d/16QR4prVUoztW6bFVyj_q0n8GjNWqkcW6sgAkIyHQIJc/edit?usp=sharing).
 
-
 [Google Sheets의 누적 영역 차트 템플릿](https://docs.google.com/spreadsheets/d/16QR4prVUoztW6bFVyj_q0n8GjNWqkcW6sgAkIyHQIJc/)을 사용하여 자신만의 버전을 만들어 보라. 단계는 이 장의 이전 Google Sheets 차트 튜토리얼과 유사하다. *파일 > 사본 만들기*로 이동하여 Google 드라이브에서 편집할 수 있는 버전을 만들라. 데이터를 꺾은선형 차트와 동일하게 첫 번째 열은 X축의 시간 단위로, 각 데이터 계열은 고유한 열에 배치하여 설정한다. 데이터를 선택하고 *삽입 > 차트*를 선택한다. 차트 편집기의 설정 탭에 있는 차트 유형 드롭다운 목록에서 *누적 영역 차트(Stacked area chart)*를 선택하라.
 
-이제 Google Sheets에서 몇 가지 기본 차트를 구축했으므로, 다음 섹션에서는 Datawrapper라는 다른 도구를 통해 조금 더 발전된 차트를 만들어 볼 것이다.
+이제 Google Sheets에서 몇 가지 기본 차트를 구축했으므로 다음 섹션에서는 Datawrapper라는 다른 도구를 통해 조금 더 발전된 차트를 만들어 볼 것이다.
 
 ## Datawrapper 차트
 
 대화형 차트를 만들기 위한 또 다른 무료이자 협업 도구로는 [Datawrapper](https://www.datawrapper.de/)가 있으며 이는 Google Sheets에 비해 여러 장점이 있다. 첫째, 계정을 만들지 않고도 브라우저에서 바로 Datawrapper 창작을 시작할 수 있으며 4단계 프로세스는 많은 신규 사용자에게 직관적이다. 둘째, 온라인에 게시하는 Datawrapper 시각화 내부에 크레딧 바이라인(bylines), 데이터 출처 링크를 추가할 수 있고 방문자가 버튼을 눌러 데이터를 다운로드하도록 허용할 수도 있어 작업의 신뢰성과 접근성이 향상된다. 셋째, Datawrapper는 Google Sheets보다 더 광범위한 대화형 차트 유형을 지원하며 7장에서 논의할 지도(maps)와 8장의 표(tables)도 지원한다. Datawrapper를 사용하면 이 장에서 지금까지 작성한 모든 기본 차트를 구축할 수 있을 뿐만 아니라 아래에서 다룰 세 가지 새로운 유형인 주석이 달린 차트, 범위 차트, 그리고 분산형 및 거품형 차트도 만들 수 있다. 나중에 9장에서는 웹사이트에 대화형 Datawrapper 차트를 임베드하는 방법을 배울 것이다.
 
-모든 것을 다 해주는 단일 도구는 없지만 Google Sheets와 Datawrapper를 함께 써서 이 만만한 도구 쌍을 든든한 시각화 조합으로 만들어 보길 권한다. 첫째, Google Sheets를 스프레드시트로 사용하여 2장에서 설명한 대로 데이터를 정리하고 분석하며, 3장에서 설명한 대로 자세한 소스 메모를 기록하고 원시 데이터 파일을 저장하며, 4장에서 설명한 대로 데이터를 정리하라. Datawrapper가 데이터의 조옮김(행과 열 스왑)은 할 수 있지만 스프레드시트처럼 피벗 테이블을 만들거나 데이터를 검색하고 병합할 수는 없다. 둘째, Google Sheets에서 Datawrapper로 데이터를 가져와 시각화를 만들라. 후자의 도구가 시각화의 모양, 주석 및 아래 설명된 추가 기능에 대해 더 많은 제어권을 제공하기 때문이다. Datawrapper는 Google Sheets에 저장된 데이터에 대한 직접 링크를 수용하여 원활하게 상호작용한다는 것을 알게 될 것이다. Google Sheets와 Datawrapper는 매우 강력한 조합이다.
+모든 것을 다 해주는 단일 도구는 없지만 Google Sheets와 Datawrapper를 함께 써서 이 만만한 도구 쌍을 든든한 시각화 조합으로 만들어 보길 권한다. 첫째, Google Sheets를 스프레드시트로 사용하여 2장에서 설명한 대로 데이터를 정리하고 분석하며 3장에서 설명한 대로 자세한 소스 메모를 기록하고 원시 데이터 파일을 저장하며 4장에서 설명한 대로 데이터를 정리하라. Datawrapper가 데이터의 조옮김(행과 열 스왑)은 할 수 있지만 스프레드시트처럼 피벗 테이블을 만들거나 데이터를 검색하고 병합할 수는 없다. 둘째, Google Sheets에서 Datawrapper로 데이터를 가져와 시각화를 만들라. 후자의 도구가 시각화의 모양, 주석 및 아래 설명된 추가 기능에 대해 더 많은 제어권을 제공하기 때문이다. Datawrapper는 Google Sheets에 저장된 데이터에 대한 직접 링크를 수용하여 원활하게 상호작용한다는 것을 알게 될 것이다. Google Sheets와 Datawrapper는 매우 강력한 조합이다.
 
 또한, 고품질의 [Datawrapper Academy 지원 페이지](https://academy.datawrapper.de/), 광범위한 [예제 갤러리](https://www.datawrapper.de/charts/), 잘 설계된 [교육 자료](https://www.datawrapper.de/training-materials/)를 적극 권장한다. 이를 읽으면 어떤 버튼을 누를지 배울 뿐만 아니라, 더 중요하게는 데이터에 대한 진실하고 의미 있는 이야기를 전달하는 더 나은 시각화를 디자인하는 방법을 배우게 될 것이다. 이 책을 쓰는 동안 우리는 Datawrapper Academy로부터 많은 것을 배웠으며 아래 섹션들에 출처와 특정 링크를 제공한다. 마지막으로 또 다른 장점은 차트와 지도를 만드는 대부분의 플랫폼 플러그인에는 적용되지 않더라도 [Datawrapper Core는 오픈 소스 코드](https://github.com/datawrapper/datawrapper)라는 점이다.
 
@@ -1970,11 +1829,9 @@ fig-histogram-quick 그림의 *열 통계*로 만든 빠른 히스토그램과 �
 
 Datawrapper로 만든 모든 차트에 주석을 추가할 수 있으며 2000-2020년 미국 실업 데이터를 보여주는 꺾은선형 차트를 통해 그 방법을 설명할 것이다. 역사적 맥락을 조금 더하면 종종 독자가 시간에 따른 변화에 관한 데이터 스토리를 더 잘 이해하는 데 도움이 되기 때문이다. Datawrapper에서 꺾은선형 차트를 만들려면 위의 Google Sheets 꺾은선형 차트 튜토리얼에서 했던 것과 같은 방식으로 데이터를 정리하라. 첫 번째 열에 시간 단위(예: 월-연도)를 배치하고 두 번째 열에 숫자 데이터 값(예: 실업률)을 배치한다. 이제 그림 39 그림에 표시된 것처럼 주석이 달린 대화형 꺾은선형 차트를 만들 준비가 되었다. 2000년 이후 실업률은 세 번 정점을 찍었지만 가장 높은 정점은 코로나 팬데믹으로 촉발된 2020년 경제 위기 때 발생했다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/vHuob/" width="100%" height="400px" style="border:none;"></iframe>
 
 주석이 달린 꺾은선형 차트: [대화형 버전](https://datawrapper.dwcdn.net/vHuob/)을 탐색해 보라. 데이터 출처: [US Federal Reserve Open Data](https://docs.google.com/spreadsheets/d/1mjUu4OfMjWfFP-miPiObi6vXzJUIMi1TSuoaT61FU6U/edit#gid=821851972).
-
 
 이 튜토리얼에 따라 Datawrapper에서 주석이 달린 꺾은선형 차트를 직접 만들어보라:
 
@@ -1983,7 +1840,6 @@ Datawrapper로 만든 모든 차트에 주석을 추가할 수 있으며 2000-20
 2. 브라우저에서 [Datawrapper](https://www.datawrapper.de)를 열고 *시작하기(Start Creating)*를 클릭한다. 시각화를 더 잘 관리하려면 무료 계정을 만드는 것을 권장하지만 필수 사항은 아니다.
 
 3. *데이터 업로드(Upload Data)* 화면에서 *Google Spreadsheet 가져오기(Import Google Spreadsheet)*를 클릭하고 위의 공유된 Google Sheet에 있는 데이터 링크를 그림 fig-datawrapper-annotated-upload 와 같이 붙여넣은 다음 *진행(Proceed)*을 클릭한다. Google Sheet를 업로드하려면 공유 설정이 기본 설정인 *제한됨(Private)*에서 최소한 *링크가 있는 모든 사용자 보기 가능*으로 변경되어야 한다. 또한 Google Sheet의 셀을 업데이트하면 연결된 Datawrapper 차트에서 자동으로 업데이트되지만 차트가 온라인에 게시된 후에는 자동으로 반영되지 않는다. 다른 방법으로는 데이터를 데이터 테이블 창에 복사하여 붙여넣거나 Excel 또는 CSV 파일을 업로드할 수도 있다.
-
 
 ![공유된 Google Sheet에서 데이터를 업로드하려면 버튼을 클릭하고 링크를 붙여넣으라.](images/06-chart/datawrapper-annotated-upload.png)
 
@@ -1997,11 +1853,9 @@ Datawrapper로 만든 모든 차트에 주석을 추가할 수 있으며 2000-20
 
 7. *주석 달기* 탭에서 조금 더 아래로 스크롤하여 *텍스트 주석(Text annotations)* 섹션으로 이동하고 버튼을 클릭하여 하나를 추가한다. 차트에 분홍색 사각형을 그려 2008년부터 2010년까지 실업률이 급등한 곳에 주석을 배치하고 그림 40 그림과 같이 텍스트 필드에 "대침체(Great Recession)"를 입력하라. 이는 독자가 [대침체](https://en.wikipedia.org/wiki/Great_Recession_in_the_United_States)를 역사적 맥락에 배치하는 데 도움이 된다. 버튼을 두 번째로 클릭하여 다른 텍스트 주석을 추가하고 이를 2020년 두 번째 실업 정점 근처에 배치한 다음 텍스트 필드에 "코로나 팬데믹(Covid Pandemic)"을 입력하여 독자에게 비교를 제공하라. 화면 아래쪽의 추가 옵션을 사용하여 주석의 스타일과 위치를 미세하게 조정할 수 있다.
 
-
 ![분홍색 사각형을 그리고 텍스트를 입력하여 텍스트 주석을 추가하라.](images/06-chart/datawrapper-annotated-text.png)
 
 8. *주석 달기* 탭에서 조금 더 아래로 스크롤하여 *강조 범위(Highlight range)* 섹션으로 이동하고 버튼을 클릭하여 차트에 하나를 추가한다. 차트 내부를 클릭하여 2007년 12월부터 2009년 6월까지 분홍색 선을 그리면, fig-datawrapper-annotated-range 그림과 같이 차트의 해당 부분이 회색으로 강조 표시된다. 일반 대중의 실업률은 계속해서 증가했지만 이 기간은 경제학자들의 눈에 미국의 대침체가 공식적으로 시작되고 끝난 기간을 나타낸다. 다른 공식적인 침체기를 강조하려면 2001년 3월~11월, 2020년 2월~10월(이 글을 쓰는 시점에서 가장 최신 데이터) 등 범위를 두 개 더 그리라. 역시 화면 아래의 추가 옵션을 사용하여 강조 표시된 범위의 스타일과 위치를 미세 조정할 수 있다.
-
 
 ![차트에 직사각형 막대를 "그려" 범위 강조 표시를 추가하라.](images/06-chart/datawrapper-annotated-range.png)
 
@@ -2015,14 +1869,11 @@ Datawrapper로 만든 모든 차트에 주석을 추가할 수 있으며 2000-20
 
 점 차트(dot chart)의 특정 유형으로 분류될 수 있는 범위 차트는 데이터 포인트 간의 간격을 강조하며 종종 불평등을 부각시킬 때 사용된다. 이 튜토리얼에서는 Datawrapper를 사용하여 미국의 성별 임금 격차에 관한 범위 차트를 구축할 것이다. 차트는 그림 41 그림과 같이 2019년 American Community Survey에 따른 미국 남성과 여성의 교육 수준별 중위 소득을 비교한다. 우리는 [Datawrapper Academy 범위 플롯 튜토리얼](https://academy.datawrapper.de/article/111-how-to-create-a-range-plot)에서 영감을 얻었으며 더 최신 데이터를 사용하여 우리의 버전을 만들었다. 전반적으로 범위 차트는 남성이 평균적으로 모든 교육 수준에서 여성보다 더 많이 번다는 것을 보여준다. 사실 학사 학위를 가진 미국 남성 평균이 대학원 학위를 가진 미국 여성 평균보다 더 많이 번다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/lVGnz/" width="100%" height="260px" style="border:none;"></iframe>
 
 범위 차트: [대화형 버전](https://datawrapper.dwcdn.net/lVGnz/)을 탐색해 보라. 데이터 출처: [US Census 2019 American Community Survey](https://docs.google.com/spreadsheets/d/1qAfMHBegOz1-ZlN9UurZ_wsesmLGYlu_ch7M3Anwdsg/edit#gid=0).
 
-
 이 범위 차트를 구축하기 위해 fig-datawrapper-range-data 그림과 같이 데이터를 구성했다. 첫 번째 열에는 가장 낮은 수준(*고등학교 졸업 미만*)부터 가장 높은 수준(*대학원 또는 전문 학위*)까지 5개의 학력 수준이 포함된다. 두 번째와 세 번째 열에는 각각 *남성(Men)*과 *여성(Women)*의 중위 소득 숫자 값이 포함된다.
-
 
 ![범위 차트 데이터를 레이블과 두 하위 그룹의 값이라는 세 개의 열로 구성하라.](images/06-chart/datawrapper-range-data.png)
 
@@ -2042,11 +1893,9 @@ Datawrapper로 만든 모든 차트에 주석을 추가할 수 있으며 2000-20
 
 7. 범위 차트의 외양을 수정하려면 *시각화* 화면의 *다듬기(Refine)* 탭을 클릭한다. 여러 가지 옵션이 있지만 이 경우 가장 중요한 옵션은 다음과 같다. 첫째, *레이블(Labels)* 섹션에서 값의 표시 설정을 *시작(start)*에서 *양쪽(both)*으로 변경하여 각 범위의 양쪽 끝에 숫자를 배치한다. 둘째, 슬라이더를 *첫 번째 범위 레이블 달기(Label first range)*로 밀어 *남성(Men)*과 *여성(Women)*이라는 단어를 첫 번째 범위 위에 배치한다. 셋째, *숫자 형식(Number format)*을 *123k*로 변경하여 달러 금액을 가장 가까운 천 단위로 반올림하고 fig-datawrapper-range-labels 그림에 표시된 것처럼 천 단위를 *k*로 바꾼다.
 
-
 ![각 범위의 양쪽 끝에 값을 표시하고 첫 번째 범위 위에 데이터 레이블을 배치하도록 레이블 설정을 수정하라.](images/06-chart/datawrapper-range-labels.png)
 
 8. *다듬기* 탭에서 조금 더 아래로 스크롤하여 *모양(Appearance)* 섹션으로 이동해 색상을 개선한다. *범위 끝(Range end)* 드롭다운 메뉴를 선택하여 빨간색과 같은 더 나은 색상을 고른다. *범위 색상(Range color)* 설정을 *그래디언트(gradient)*로 변경하여 fig-datawrapper-range-appearance 그림과 같이 범위를 강조한다.
-
 
 ![색상을 개선하고 그래디언트를 추가하도록 모양 설정을 수정하라.](images/06-chart/datawrapper-range-appearance.png)
 
@@ -2056,11 +1905,9 @@ Datawrapper로 만든 모든 차트에 주석을 추가할 수 있으며 2000-20
 
 팁: 공유 폴더를 통해 팀원에게 Datawrapper 시각화에 대한 접근 권한을 부여할 수도 있다. 먼저 *메뉴 > 내 팀(My Teams) > 팀 만들기(Create a Team)*로 이동하여 멤버를 초대한다. 둘째, *아카이브 > 최근 편집 항목(Recently Edited)*으로 이동하여 왼쪽 여백에 있는 공유 폴더를 확인한 다음, 시각화를 폴더로 끌어다 놓으면 fig-datawrapper-shared-folders 그림과 같이 해당 팀원과 공유할 수 있다.
 
-
 ![팀을 만들거나 팀 초대를 수락한 후, 시각화를 공유 폴더로 드래그하여 다른 사람에게 액세스 권한을 부여하라.](images/06-chart/datawrapper-shared-folders-annotated.jpg)
 
 범위 차트를 완성했으니, 이제 Datawrapper를 사용하여 둘 이상의 변수 간의 관계를 보여주는 분산형 차트와 거품형 차트를 작성하는 방법을 살펴본다.
-
 
 - 분산형 차트 및 거품형 차트
 분산형 차트(산점도라고도 함)는 두 데이터 세트 간의 관계를 파악하는 데 가장 좋으며 XY 좌표를 점으로 표시하여 상관관계의 가능성을 드러낸다. 아래의 분산형 차트 예제에서 각 점은 국가를 나타내며 가로 X축에는 기대 수명, 세로 Y축에는 출산율(여성 1인당 출생아 수)이 표시되어 있다. 전반적인 점의 패턴은 이 두 데이터 세트 사이의 상관관계를 보여준다: 출산율이 낮아질수록 기대 수명이 증가하는 경향이 있다.
@@ -2074,14 +1921,11 @@ Datawrapper로 만든 모든 차트에 주석을 추가할 수 있으며 2000-20
 ### 분산형 차트
 분산형 차트는 그리드상의 XY 좌표로 두 데이터 세트 간의 관계를 보여주는 데 가장 적합하다. 다양한 국가의 기대 수명과 출산율 데이터를 비교하고 싶다고 상상해 보라. fig-scatter-data 그림과 같이 데이터를 3개의 열로 구성하라. 첫 번째 열은 *국가(Country)* 레이블을 포함하고 두 번째 열인 *기대 수명(Life Expectancy)*은 가로 x축에 표시되며 세 번째 열인 *출산율(Fertility)*은 세로 y축에 나타난다. 이제 그림 42 그림에 나타난 것처럼 이들 데이터 세트 간의 관계를 보여주는 분산형 차트를 쉽게 만들 수 있다. 이 차트를 요약하면 출산율이 낮은(여성 1인당 출산 횟수가 적은) 국가일수록 기대 수명이 높은 경향이 있다는 것이다. 하지만 이를 다르게 표현하자면 태어날 때 기대 수명이 더 높은 국가는 출산율이 낮다는 것이다. 상관관계가 인과관계를 의미하지 않는다는 점을 기억하라. 이 차트를 통해 적게 태어나면 수명이 늘어난다거나 더 오래 사는 여성이 자녀를 더 적게 낳는다고 주장할 수는 없다.
 
-
 ![Datawrapper에서 분산형 차트를 만들려면 데이터를 레이블, x-값, y-값이라는 3개의 열 서식으로 지정하라.](images/06-chart/scatter-data.png)
-
 
 <iframe src="https://datawrapper.dwcdn.net/8OQz7/" width="100%" height="400px" style="border:none;"></iframe>
 
 분산형 차트: [대화형 버전](https://datawrapper.dwcdn.net/8OQz7/)을 탐색해 보라. 데이터 출처: [World Bank](https://docs.google.com/spreadsheets/d/1LJCj3RaVgaQsAZriV_JDQhBrIBSvnH_N1LBCkZK1bqs/).
-
 
 Datawrapper에서 대화형 분산형 차트를 직접 만들고 도구 설명을 편집하여 데이터를 올바르게 표시해 보라:
 
@@ -2097,11 +1941,9 @@ Datawrapper에서 대화형 분산형 차트를 직접 만들고 도구 설명�
 
 6. *시각화* 화면의 *주석 달기(Annotate)* 탭 아래에서 *도구 설명 맞춤 설정(Customize tooltip)* 섹션으로 스크롤을 내리고 *도구 설명 표시(Show tooltips)*를 선택한 다음 *도구 설명 맞춤 설정(Customize tooltips)* 버튼을 클릭하여 창을 연다. 도구 설명 *제목(Title)*을 나타내는 첫 번째 필드 안쪽을 클릭하고 그 아래의 파란색 *Country* 버튼을 클릭하여 그곳에 `{{ Country }}`가 들어가게 하라. 이렇게 하면 각 점 위로 커서를 올릴 때 도구 설명 제목에 올바른 국가 이름이 표시된다. 또한 도구 설명 *본문(Body)*을 나타내는 두 번째 필드 안쪽을 클릭하고 `Life expectancy: `라고 입력한 다음 이름이 같은 파란색 버튼을 클릭하여 그 뒤에 `{{ Life_expectancy }}`가 나타나게 하라. 키보드에서 *엔터(return)* 키를 두 번 누르고 `Fertility: `를 입력한 다음 같은 이름의 파란색 버튼을 클릭하여 fig-scatter-tooltip-editor 그림과 같이 바로 뒤에 `{{ Fertility }}`가 나타나게 하라. *저장(Save)*을 눌러 도구 설명 편집기 창을 닫는다.
 
-
 ![도구 설명 편집기 창에서 디스플레이를 맞춤 설정하기 위해 열 머리글을 입력하고 클릭하라.](images/06-chart/scatter-tooltip-editor.png)
 
 7. *시각화* 화면으로 돌아가서 점 위에 커서를 올리면 위의 편집기 설정에 따라 도구 설명이 fig-scatter-tooltip 그림과 같이 데이터를 올바르게 표시할 것이다.
-
 
 ![점 위로 마우스를 올려 편집된 도구 설명 디스플레이를 검사하라.](images/06-chart/scatter-tooltip.png)
 
@@ -2109,20 +1951,16 @@ Datawrapper에서 대화형 분산형 차트를 직접 만들고 도구 설명�
 
 팁: Google Sheet에서 두 데이터 열(또는 범위)의 셀 쌍 사이 연관성의 강도를 수치로 표시하는 `=CORREL()` 함수를 사용하여 상관계수를 계산할 수 있다. fig-sheets-correlation 그림을 참조하라. 상관계수는 -1에서 0, 그리고 1까지의 척도로 나타나며 극한값은 (음이든 양이든) 매우 강력한 관계를 보여주고 0에 가까운 값은 관계가 없음을 보여준다. 이 개념에 대해서는 어떤 통계 책에서든 더 자세히 배울 수 있다. 5장: 유의미한 비교하기에서 논의한 바와 같이 상관관계는 인과관계와 같지 않다는 점을 명심하라.
 
-
 ![편집된 도구 설명 디스플레이를 검사하려면 데이터 포인트 위로 마우스를 가져가라. (원문 주석 오류로 보이나 원문을 유지한다.)](images/06-chart/sheets-correlation.png)
 
 ### 거품형 차트
 위의 분산형 차트에서 기대 수명(X축 좌표)과 출산율(Y축 좌표)이라는 두 데이터 세트 간의 관계를 시각화하는 방법을 배웠다. 이제 두 가지 데이터 세트를 추가하여 거품형 차트(bubble chart)를 만들어 이 개념을 확장해 보자. 인구(각 점 또는 거품의 크기로 표시)와 세계의 지역(각 거품의 색상으로 표시)을 추가한다. 앞서와 비슷한 World Bank 데이터를 사용하되 fig-bubble-data 그림처럼 두 개의 추가 열이 있다. 거품 크기에는 숫자 데이터(인구)를 사용하지만 색상에는 범주형 데이터(지역)를 사용한다는 점에 유의하라. 이제 그림 43 그림에 나타난 것처럼 이 네 가지 데이터 세트 간의 관계를 표시하는 거품형 차트를 쉽게 만들 수 있다.
 
-
 ![Datawrapper에서 거품형 차트를 만들려면 데이터를 레이블, x축, y축, 거품 크기, 거품 색상이라는 다섯 개의 열로 구성하라.](images/06-chart/bubble-data.png)
-
 
 <iframe src="https://datawrapper.dwcdn.net/ZX9QR/" width="100%" height="400px" style="border:none;"></iframe>
 
 거품형 차트: [대화형 버전](https://datawrapper.dwcdn.net/ZX9QR/)을 탐색해 보라. 데이터 출처: [World Bank](https://docs.google.com/spreadsheets/d/1yiZ975_uXOTOd0OCAdrR_s-bQFs7za3dar69IXPo6Xg).
-
 
 Datawrapper에서 대화형 거품형 차트를 직접 만들고 도구 설명, 거품 크기 및 색상을 편집하여 데이터를 표시해 보라:
 
@@ -2134,11 +1972,9 @@ Datawrapper에서 대화형 거품형 차트를 직접 만들고 도구 설명, 
 
 4. *시각화* 화면의 *주석 달기* 탭 아래에서 *도구 설명 맞춤 설정(Customize tooltip)*으로 내려가 *도구 설명 템플릿 편집(edit tooltip template)*을 클릭하라. *사용자 지정 도구 설명 HTML(Customize tooltip HTML)* 창에서 필드에 텍스트를 입력하고 파란색 열 이름을 클릭하여 도구 설명이 국가, 기대 수명, 출산율 및 인구를 표시하도록 그림 44 그림과 같이 맞춤 설정한다. *저장(Save)*을 눌러 도구 설명 편집기 창을 닫는다.
 
-
 ![도구 설명 편집기 창에서 디스플레이를 맞춤 설정하기 위해 열 머리글을 입력하고 클릭하라.](images/06-chart/bubble-tooltip-editor.png)
 
 5. *시각화* 화면으로 다시 돌아와 *다듬기(Refine)* 탭 아래에서 *색상(Color)*으로 스크롤하고 *Region* 열을 선택한 다음 *색상 맞춤 설정(customize colors)* 버튼을 클릭하여 각 지역에 고유한 색상을 지정하라. 그런 다음 *크기(Size)*로 내려가 크기를 *변수(variable)*로 변경하는 상자에 체크 표시를 하고 *Population* 열을 선택한 다음 fig-bubble-color-size 그림과 같이 최대 크기 슬라이더를 높이라. *진행(Proceed)*을 클릭한다.
-
 
 ![*시각화* 화면에서 거품 색상을 수정하고 크기를 변수로 설정하라.](images/06-chart/bubble-color-size.png)
 
@@ -2146,12 +1982,12 @@ Datawrapper에서 대화형 거품형 차트를 직접 만들고 도구 설명, 
 
 분산형 차트와 거품형 차트를 만드는 데 대한 자세한 내용은 [Datawrapper Academy 지원 사이트](https://academy.datawrapper.de/)를 참조하라.
 
-이제 Datawrapper에서 분산형 차트를 만드는 방법을 배웠으므로, 다음 섹션에서는 완전히 다른 도구인 Tableau Public으로 동일한 차트 유형을 만드는 방법을 배우고 기술을 향상시켜 이 강력한 도구로 더 복잡한 차트를 만들 수 있게 될 것이다.
+이제 Datawrapper에서 분산형 차트를 만드는 방법을 배웠으므로 다음 섹션에서는 완전히 다른 도구인 Tableau Public으로 동일한 차트 유형을 만드는 방법을 배우고 기술을 향상시켜 이 강력한 도구로 더 복잡한 차트를 만들 수 있게 될 것이다.
 
 ## Tableau Public 차트
-Tableau는 데이터 분석과 표시에 있어 많은 전문가 및 조직이 사용하는 강력한 데이터 시각화 도구이다. 이 책에서는 이메일 주소를 제공하면 무료로 다운로드할 수 있는 Mac 또는 Windows 컴퓨터용 데스크톱 애플리케이션인 무료 버전 [Tableau Public](https://public.tableau.com)에 중점을 둔다. 무료 Tableau Public 도구는 회사에서 판매하는 고가의 Tableau 버전과 한 가지 중요한 차이점을 제외하면 매우 유사하다. 제품 이름에서 알 수 있듯이 게시하는 모든 데이터 시각화는 공개되므로, 다른 사람과 공유하고 싶지 않은 민감하거나 기밀인 데이터에는 Tableau Public을 사용하지 마라.
+Tableau는 데이터 분석과 표시에 있어 많은 전문가 및 조직이 사용하는 강력한 데이터 시각화 도구이다. 이 책에서는 이메일 주소를 제공하면 무료로 다운로드할 수 있는 Mac 또는 Windows 컴퓨터용 데스크톱 애플리케이션인 무료 버전 [Tableau Public](https://public.tableau.com)에 중점을 둔다. 무료 Tableau Public 도구는 회사에서 판매하는 고가의 Tableau 버전과 한 가지 중요한 차이점을 제외하면 매우 유사하다. 제품 이름에서 알 수 있듯이 게시하는 모든 데이터 시각화는 공개되므로 다른 사람과 공유하고 싶지 않은 민감하거나 기밀인 데이터에는 Tableau Public을 사용하지 마라.
 
-Tableau Public에는 이 책의 다른 드래그 앤 드롭 도구들 중에서 돋보이게 하는 여러 기능이 있다. 첫째, 2장의 스프레드시트 기술, 4장의 데이터 정리 방법, 그리고 13장에서 다룰 지도 데이터 변환 도구와 유사하게 Tableau Public 내부에서 데이터를 준비하고, 피벗하고, 조인할 수 있다. 둘째, Tableau Public은 다른 무료 도구보다 더 다양한 차트 유형을 제공한다. 마지막으로 Tableau Public을 사용하면 여러 시각화(표, 차트, 지도 포함)를 대화형 대시보드 또는 스토리에 결합하여 웹사이트에 게시하고 임베드할 수 있다. [Tableau Public 리소스 페이지](https://public.tableau.com/en-us/s/resources)에서 이 모든 기능에 대해 자세히 알아보라.
+Tableau Public에는 이 책의 다른 드래그 앤 드롭 도구들 중에서 돋보이게 하는 여러 기능이 있다. 첫째, 2장의 스프레드시트 기술, 4장의 데이터 정리 방법, 그리고 13장에서 다룰 지도 데이터 변환 도구와 유사하게 Tableau Public 내부에서 데이터를 준비하고 피벗하고 조인할 수 있다. 둘째, Tableau Public은 다른 무료 도구보다 더 다양한 차트 유형을 제공한다. 마지막으로 Tableau Public을 사용하면 여러 시각화(표, 차트, 지도 포함)를 대화형 대시보드 또는 스토리에 결합하여 웹사이트에 게시하고 임베드할 수 있다. [Tableau Public 리소스 페이지](https://public.tableau.com/en-us/s/resources)에서 이 모든 기능에 대해 자세히 알아보라.
 
 하지만 Tableau Public에도 단점은 있다. 첫째, 처음 애플리케이션을 설치하고 시작하는 데 몇 분이 걸릴 수 있다. 둘째, 디자인 인터페이스에 압도당하는 느낌이 든다면 독자만 그런 것이 아니다. 차트와 지도를 만들기 위한 드래그 앤 드롭 레이아웃은 처음 봤을 때 헷갈릴 수 있으며 내부 데이터 용어 어휘가 익숙하지 않을 수 있다. Tableau Public이 강력한 도구인 만큼 옵션이 지나치게 많은 탓일 수도 있다.
 
@@ -2160,11 +1996,9 @@ Tableau Public에는 이 책의 다른 드래그 앤 드롭 도구들 중에서 
 - 분산형 차트
 분산형 차트(Scatter charts)는 x축과 y축에 배치된 두 데이터 세트 간의 관계를 표시하여 상관관계 가능성을 밝히는 데 가장 적합하다. Tableau Public을 사용하면 커서를 점 위로 올려 데이터에 대한 세부 정보를 볼 수 있는 대화형 분산형 차트를 만들 수 있다. Datawrapper 분산형 차트 튜토리얼과 동일한 방식, 즉 세 개의 열로 데이터를 구성하라: 데이터 레이블을 위한 첫 번째 열, x축을 위한 두 번째 열, y축을 위한 세 번째 열이다. 그런 다음 그림 45 그림에 표시된 것과 같은 대화형 분산형 차트를 만들 수 있다. 이 차트는 코네티컷주 공립 학군의 가구 소득과 시험 점수(6학년 수학 및 영어의 전국 평균 상회 또는 하회) 간의 강력한 관계를 보여준다. 데이터 및 관련 시각화에 대해 자세히 알아보려면 스탠포드 교육 데이터 아카이브(Stanford Education Data Archive)의 [Sean Reardon et al.](https://purl.stanford.edu/db586ns4974), 뉴욕 타임스의 [Motoko Rich et al.](https://www.nytimes.com/interactive/2016/04/29/upshot/money-race-and-success-how-your-school-district-compares.html), CT Mirror/TrendCT의 [Andrew Ba Tran](https://web.archive.org/web/20190129101923/http://trendct.org/2016/05/06/wealth-and-grades-compare-connecticuts-school-districts/) 및 이 [TrendCT GitHub 저장소(repo)](https://github.com/trendct-data/stanford-cepa)를 참조하라.
 
-
 <iframe src="https://public.tableau.com/views/CTSchoolDistrictsbyIncomeandGradeLevels2009-13/Sheet1?:showVizHome=no&:embed=true" width="100%" height="500px" style="border:none;"></iframe>
 
 Tableau Public 분산형 차트: [대화형 버전](https://public.tableau.com/profile/jackdougherty#!/vizhome/CTSchoolDistrictsbyIncomeandGradeLevels2009-13/Sheet1)을 탐색해 보라. 데이터 출처: [CT Mirror/TrendCT and Stanford CEPA](https://github.com/trendct-data/stanford-cepa).
-
 
 이 샘플 데이터를 사용하여 Tableau Public에서 고유한 분산형 차트를 만들려면 이 튜토리얼을 따르라.
 
@@ -2177,7 +2011,6 @@ Tableau Public 분산형 차트: [대화형 버전](https://public.tableau.com/p
 3. *연결(Connect)*에서 Microsoft Excel 파일을 업로드하거나, *텍스트 파일(Text file)*을 선택해 CSV 파일을 업로드하는 등 여러 옵션을 선택할 수 있다. 또는 Google Sheets와 같은 서버에 연결하려면 *자세히...(More...)*를 클릭하여 계정에 연결한다. 데이터 소스 연결에 성공하면 *데이터 원본(Data Source)* 탭의 *연결(Connections)* 아래에 나타난다. *시트(Sheets)* 아래에 *data*와 *notes*라는 두 개의 테이블이 표시된다.
 
 4. 그림 46 그림과 같이 *data* 시트를 *테이블을 여기로 끌어오라(Drag tables here)* 영역으로 드래그한다. 드래그 앤 드롭 영역 아래에 테이블 미리 보기가 표시될 것이다. Tableau Public에 데이터 소스를 하나 성공적으로 연결했으며 첫 번째 차트를 만들 준비가 되었다.
-
 
 ![*data* 시트를 *테이블을 여기로 끌어오라* 영역으로 드래그한다.](images/06-chart/tableau-connect-annotated.png)
 
@@ -2193,12 +2026,10 @@ Tableau Public 분산형 차트: [대화형 버전](https://public.tableau.com/p
 
 6. 이제 Tableau에 가구 소득 및 등급 수준 변수를 분리(disaggregate)하라고 지시하고 싶다. 다시 말해 시각화에 추가적인 세분성 수준, 즉 *세부 정보(detail)*를 도입하고 싶다. 그렇게 하려면 *District* 차원을 *마크(Marks)* 카드의 *세부 정보(Detail)* 선반으로 드래그한다. 이제 차트 작성 영역에 실제 분산형 차트가 나타날 것이다. 점 위에 커서를 올리면 점들과 연결된 세 가지 값이 모두 표시된다.
 
-
 ![데이터 필드를 Tableau Public의 올바른 위치로 드래그한다.](images/06-chart/tableau-scatter-dragging-annotated.jpg)
 
 #### 제목 및 캡션 추가, 그리고 게시하기
 차트 작성 영역 위의 기본 제목인 *시트 1(Sheet 1)*을 두 번 클릭하여 분산형 차트에 의미 있는 제목을 지정하라. 데이터 출처와 시각화를 구축한 사람, 시간 등 차트에 대한 추가 정보를 캡션에 덧붙여 작업의 신뢰성을 높이라. Tableau 차트와 함께 제공되는 텍스트 블록인 *캡션(Caption)* 안에서 이 작업을 할 수 있다. 메뉴에서 *워크시트(Worksheet) > 캡션 표시(Show Caption)*로 이동한다. 나타나는 캡션 블록을 두 번 클릭하고 텍스트를 편집한다. 결과적으로 최종 워크시트는 그림 48 그림처럼 보일 것이다.
-
 
 ![이 분산형 차트는 게시할 준비가 되었다.](images/06-chart/tableau-scatter-final-annotated.jpg)
 
@@ -2209,7 +2040,6 @@ Tableau Public 분산형 차트: [대화형 버전](https://public.tableau.com/p
 2. 로그인하면 통합 문서 제목을 설정하는 창이 나타난다. 기본 제목인 *Book1*을 의미 있는 이름으로 변경하라. 이 이름은 게시된 작업의 공개 웹 주소에 나타나기 때문이다. *저장(Save)*을 클릭한다.
 
 3. 통합 문서를 공개 웹에 저장한 후 Tableau Public은 시각화가 포함된 창을 기본 브라우저에서 연다. 차트 위 녹색 배너에서 *세부 정보 편집(Edit Details)*을 클릭하여 제목이나 설명을 편집하라. *도구 모음 설정(Toolbar Settings)* 아래에서 *다른 사람이 이 통합 문서 및 해당 데이터를 다운로드하거나 살펴보고 복사하도록 허용(Allow others to download or explore and copy this workbook and its data)* 확인란을 확인하고 그림 49 그림과 같이 원하는 설정을 선택하라. 시각화를 웹에 게시하는 경우 다른 사람이 데이터를 다운로드하고 구축 방식을 확인하여 모두의 데이터 접근성을 향상시킬 수 있도록 이 확인란을 선택 상태로 유지하는 것을 권장한다.
-
 
 ![이 분산형 차트는 게시할 준비가 되었다.](images/06-chart/tableau-toolbar-settings-annotated.png)
 
@@ -2222,16 +2052,13 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 이 튜토리얼에서는 시간이 지남에 따라 여러 국가의 인터넷 접근성이 어떻게 변했는지 시각화하기 위해 Tableau Public으로 대화형 필터링 꺾은선형 차트를 구축해 볼 것이다. fig-tableau-filtered-data 그림과 같이 데이터를 세 열로 구성한다. 첫 번째 열인 *Country Name*은 색깔이 지정된 선이 되는 데이터 레이블이다. 두 번째 열인 *Year*는 가로 x축에 표시된다. 세 번째 열인 *Percent Internet Users*는 세로 y축에 표시되는 숫자 값이다. 이제 체크박스가 있는 필터링된 꺾은선형 차트를 만들어, 시작 시 사용자를 압도하지 않도록 선택한 선만 표시하면서 사용자가 다른 선을 켜고 끄거나 각 선 위로 커서를 올려 더 자세한 내용을 확인할 수 있게 설정할 수 있다. 그림 50 그림을 참고하라.
 
-
 ![필터링된 꺾은선형 차트에서는 데이터를 데이터 레이블, 연도, 숫자 값이라는 세 개의 열로 구성한다.](images/06-chart/tableau-filtered-data.png)
-
 
 <iframe src="https://public.tableau.com/views/InternetAccessbyCountry/Sheet1?:showVizHome=no&:embed=true" width="100%" height="500px" style="border:none;"></iframe>
 
 필터링된 꺾은선형 차트: [대화형 버전](https://public.tableau.com/profile/ilya7257#!/vizhome/InternetAccessbyCountry/Sheet1)을 탐색해 보라. 데이터 출처: [World Bank](https://docs.google.com/spreadsheets/d/1nrfd8Cr-wpm5N9WGA2YO6d1XLuwk-VK8kCvDwoTdeWM/edit#gid=600173793).
 
-
-이 샘플 데이터를 사용하여 Tableau Public에서 직접 필터링된 꺾은선형 차트를 만들려면 다음 튜토리얼을 따르라. 아래 단계는 요약되어 있으므로, 독자가 이미 Mac이나 Windows용 무료 [Tableau Public](https://public.tableau.com) 데스크톱 애플리케이션을 설치했으며 이전의 Tableau Public 분산형 차트 튜토리얼을 완료하여 도구에 익숙해졌다고 가정한다.
+이 샘플 데이터를 사용하여 Tableau Public에서 직접 필터링된 꺾은선형 차트를 만들려면 다음 튜토리얼을 따르라. 아래 단계는 요약되어 있으므로 독자가 이미 Mac이나 Windows용 무료 [Tableau Public](https://public.tableau.com) 데스크톱 애플리케이션을 설치했으며 이전의 Tableau Public 분산형 차트 튜토리얼을 완료하여 도구에 익숙해졌다고 가정한다.
 
 ### Tableau Public에 데이터 연결하기
 
@@ -2251,7 +2078,6 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 3. 이러한 집계를 "깨기" 위해 fig-tableau-filtered-filters 그림과 같이 *Country Name*을 *마크(Marks)* 카드의 *색상(Color)* 선반으로 드래그 앤 드롭한다. Tableau가 권장 색상 수가 20개를 초과해서는 안 된다는 경고를 표시할 것이다. 필터링 체크박스를 추가할 예정이므로 이 경고를 무시하고 그냥 *모든 멤버 추가(Add all members)* 버튼을 누르라.
 
-
 ![집계된 데이터를 나누기 위해 *Country Name*을 *마크* 카드의 *색상* 선반으로 드래그한다.](images/06-chart/tableau-filtered-filters.png)
 
 4. 처음에는 모든 것이 선과 색상이 뒤엉킨 스파게티 접시처럼 보일 것이다! 필터링을 추가하려면 *Country Name*을 *필터(Filters)* 카드로 드래그하라. 필터 창에서 모든 국가가 선택되어 있는지 확인하고 *확인(OK)*을 클릭한다.
@@ -2262,7 +2088,6 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 *(전체)* 즉 *(All)*를 클릭하여 모든 옵션을 추가/제거하고 대화형 필터링이 어떻게 작동하는지 확인하기 위해 국가 몇 개를 선택해 보라. 이 단계에서 선택한 체크박스들은 게시된 지도에 "켜짐(on)" 상태로 표시된다.
 미리 선택한 국가 중 일부에 같은 색상이 지정된 것을 알 수 있다. 다행히 Tableau에서는 개별 데이터 포인트(여기서는 국가)의 색상을 변경할 수 있다. *마크* 카드에서 *색상* 선반을 클릭한 다음 *색상 편집...(Edit Colors...)*을 클릭한다. *데이터 항목 선택(Select Data Item:)* 목록에서 국가를 더블 클릭하여 색상 선택기 창을 열고 좋아하는 색상을 선택한 후 확인을 클릭한다. 미리 선택한 국가들이 고유한 색상으로 칠해지도록 확실히 할 수는 있지만 팔레트가 20개 색상으로 제한되어 있기 때문에 다른 국가들 사이에서는 중복이 발생할 것이다. 안타깝게도 이 문제를 피하기 위해 독자가 할 수 있는 일은 거의 없다.
 
-
 ![*Country Name*을 *필터* 카드로 드래그한 후 필터가 표시되는지 확인하라.](images/06-chart/tableau-filtered-show-filter.png)
 
 7. 차트 위의 *시트 1* 제목을 두 번 클릭하고 "국가별 인터넷 접속, 19952018(Internet Access by Country, 19952018)"과 같이 좀 더 의미 있는 제목으로 바꾼다. 메뉴에서 *워크시트(Worksheet) > 캡션 표시(Show Caption)*로 이동해 차트 아래에 캡션 블록을 추가하라. 이 공간을 이용해 데이터 출처(World Bank)를 추가하고 이 시각화의 저자로 독자를 명시하라.
@@ -2272,7 +2097,6 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 9. 우리 데이터는 19952018년에 해당하지만 x축(Year)이 1994년으로 시작하여 2020년으로 끝나는 것을 알 수 있다. x축을 두 번 클릭하고 *범위(Range)*를 *자동(Automatic)*에서 *고정(Fixed)*으로 변경한 후, 고정 시작을 *1995*로, 고정 끝을 *2018*로 설정한다. 창을 닫으면 양 끝의 빈 공간이 사라진 것을 볼 수 있다.
 
 10. 필터링된 꺾은선형 차트가 그림 51 와 같은 모양이 되면, 게시할 준비가 된 것이다. *파일 > Tableau Public에 저장*으로 이동하여 계정에 로그인하거나, 아직 계정이 없다면 하나를 만들라. 프롬프트에 따라 차트를 공개 웹에 게시하거나, 자세한 내용은 앞서 언급한 Tableau Public 분산형 차트 튜토리얼을 확인하라.
-
 
 ![이 통합 문서는 게시할 준비가 되었다.](images/06-chart/tableau-filtered-ready-annotated.jpg)
 
@@ -2307,24 +2131,21 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 | 검색 가능한 점 지도(Searchable point map)<br> ![](images/07-map/tablemap-searchable.jpg) | 사용자가 이름이나 근접성을 기준으로 검색하거나 카테고리별로 필터링할 수 있는 특정 위치를 (선택적인 목록 뷰와 함께) 보여줄 때 가장 적합하다.<br> 파워 도구: 13장: Leaflet 검색 가능한 점 지도 코드 템플릿 |
 | 오픈 데이터 리포지토리의 최신 지도<br> ![](images/07-map/tablemap-open-data.jpg) | Socrata 등의 오픈 데이터 리포지토리에서 직접 가져온 최신 정보를 보여줄 때 가장 적합하다. <br>쉬운 도구: Socrata 오픈 데이터를 활용한 최신 지도 튜토리얼<br>파워 도구: 13장: 오픈 데이터 API를 사용한 Leaflet 지도 코드 템플릿 |
 
-: 기본 지도 유형, 최적의 용도 및 이 책의 튜토리얼 
-
+: 기본 지도 유형, 최적의 용도 및 이 책의 튜토리얼
 
 ## 지도 디자인 원칙
 오늘날 수집되는 많은 데이터에는 지도에 표시할 수 있는 공간적 요소가 포함되어 있다. 도시 주소를 검색하든 숲속의 나무 사진을 찍든, 둘 다 지도의 점으로 지오코딩(geocode)될 수 있다. 또한 동네나 국가의 지리적 경계를 나타내기 위해 선과 도형을 그릴 수 있으며 인구나 소득과 같은 다양한 값을 나타내기 위해 색을 칠할 수 있다.
 
-그러나 데이터를 지도화할 수 *있다*고 해서 항상 지도화*해야 하는* 것은 아니다. 지도를 만들기 전에 멈춰서 스스로에게 물어보라: *위치가 독자의 이야기에 정말로 중요한가?* 데이터에 지리적 정보가 포함되어 있더라도, 때로는 지도보다 차트가 이야기를 더 잘 전달한다. 예를 들어, 막대 차트로 지리적 영역 간의 차이를 명확하게 보여줄 수 있고 꺾은선 차트로 시간에 따른 다양한 비율의 오르내림을 추적할 수 있으며 분산형 차트(scatter chart)로 각 지역의 두 변수를 비교할 수 있다. 때로는 단순한 표나 텍스트 자체만으로도 요점을 대상 청중에게 더 효과적으로 전달할 수 있다. 잘 디자인된 지도를 만드는 데는 시간과 에너지가 필요하므로, 지도가 실제로 독자의 데이터 스토리를 향상시키는지 확인하라.
+그러나 데이터를 지도화할 수 *있다*고 해서 항상 지도화*해야 하는* 것은 아니다. 지도를 만들기 전에 멈춰서 스스로에게 물어보라: *위치가 독자의 이야기에 정말로 중요한가?* 데이터에 지리적 정보가 포함되어 있더라도, 때로는 지도보다 차트가 이야기를 더 잘 전달한다. 예를 들어, 막대 차트로 지리적 영역 간의 차이를 명확하게 보여줄 수 있고 꺾은선 차트로 시간에 따른 다양한 비율의 오르내림을 추적할 수 있으며 분산형 차트(scatter chart)로 각 지역의 두 변수를 비교할 수 있다. 때로는 단순한 표나 텍스트 자체만으로도 요점을 대상 청중에게 더 효과적으로 전달할 수 있다. 잘 디자인된 지도를 만드는 데는 시간과 에너지가 필요하므로 지도가 실제로 독자의 데이터 스토리를 향상시키는지 확인하라.
 
 이전 장인 차트에서 배웠듯이, 데이터 시각화는 과학이 아니라 진실되고 의미 있는 지도를 만들기 위한 기초 역할을 하는 일련의 원칙과 모범 사례를 수반한다. 이 섹션에서는 지도 디자인에 관한 몇 가지 규칙을 알아볼 것이다. 하지만 데이터를 정직하게 해석하고 있다면, 어떤 규칙은 다른 규칙보다 덜 엄격하며 요점을 강조하기 위해 필요할 때 "깰" 수 있다는 사실을 알게 되면 놀랄 수도 있다. 차이점을 이해하기 위해, 지도를 요소별로 분석하여 지도에 관한 공통된 어휘를 확립하는 것부터 시작해 본다.
 
 ### 지도의 구성 요소
 이 책에서는 사용자가 기저 지도(basemap) 타일의 이음새 없는 집합 위에서 지도 데이터 레이어를 확대하고 이동하며 탐색할 수 있는 *대화형(interactive)* 웹 지도(또는 *타일 지도(tiled maps)*나 *슬리피 지도(slippy maps)*라고도 함)를 만드는 방법을 다룬다. 항공 사진 이미지를 표시하는 기저 지도를 *래스터(raster)* 타일이라고 하며 도로와 건물의 그림 이미지를 표시하는 타일은 *벡터(vector)* 데이터로 만들어진다. 래스터 지도 데이터는 원본 이미지 해상도의 한계 때문에 가까이 갈수록 흐릿해진다. 반면에 그림 fig-raster-vs-vector-zoom에서 보듯이 시각적 품질 저하 없이 벡터 지도 데이터는 아주 가까이 확대할 수 있다. 13장의 [GeoJSON 및 지리 공간 데이터(GeoJSON and Geospatial Data)](#geojson) 섹션에서 이러한 개념에 대해 더 자세히 배울 것이다.
 
-
 ![벨라루스 모길료프에 있는 일리야의 어린 시절 동네를 보여주는 Esri World Imagery의 래스터 지도 데이터(왼쪽)와 OpenStreetMap의 벡터 지도 데이터(오른쪽). 래스터 지도 데이터를 확대하면 흐릿해지지만 벡터 지도 데이터는 선명함을 유지한다.](images/07-map/raster-vs-vector-zoom.jpg)
 
 이 장에서 만들 대화형 지도의 기본 요소에 대해 알아보려면 그림 52을 보라. 최상위 레이어는 일반적으로 *점(points)*, *폴리라인(polylines)*, *다각형(polygons)*의 어떤 조합을 표시한다. 점은 집이나 회사의 거리 주소와 같은 특정 장소를 보여주며 때로는 위치 마커를 사용하기도 하고 각 점은 위도와 경도 좌표의 쌍으로 표현된다. 예를 들어, `40.69, -74.04`는 뉴욕시 자유의 여신상 위치를 나타낸다. 폴리라인은 도로나 교통망과 같이 연결된 점들의 선이며 여러 가지 분기를 가질 수 있음을 상기시키기 위해 "선(lines)" 앞에 "폴리(poly-)" 접두사를 붙인다. 다각형은 선들이 모여 만든 닫힌 형태이며 건물 발자국(footprints), 인구 조사구, 주 또는 국가 경계 등이 있다. 점, 폴리라인, 다각형은 기본적으로 위도와 경도 좌표로 구성되므로 모두 벡터 데이터이다.
-
 
 ![대화형 지도의 주요 요소.](images/07-map/map-principles-map.png)
 
@@ -2356,16 +2177,14 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 흔한 실수 중 하나는 코로플레스 지도 레이어 위에 심볼 점 레이어를 겹쳐 놓는 것이다. 이는 그림 fig-map-two-variables(c)에 나와 있다. 이렇게 하면 지도가 정보로 과부하된다. 같은 지도에 서로 다른 기호법(symbologies)으로 두 변수를 표시하는 것은 권장하지 않는다. 이렇게 하면 시각화가 복잡해지고 대부분의 독자가 독자의 데이터 스토리를 이해하는 데 도움이 되는 패턴을 인식하기 매우 어려워지기 때문이다.
 
-
 ![소득과 교육 같은 두 변수를 비교할 때, 코로플레스 지도 위에 심볼 점 지도를 겹쳐 놓는 것을 피하라. 대신 분산형 차트를 만들고 하나의 변수에 대한 코로플레스 지도와 짝을 이루는 것을 고려해 보라.](images/07-map/map-two-variables.jpg)
 
 대신 두 변수 사이의 관계가 독자의 데이터 스토리에서 가장 중요한 측면이라면 그림 fig-map-two-variables(d)에 표시된 것처럼 분산형 차트를 만들라. 또는 변수 중 하나에 대해 지리적 패턴이 중요하다면 그림 fig-map-two-variables(a 및 d)를 결합하여 해당 변수의 코로플레스 지도를 두 변수의 분산형 차트 옆에 짝을 지을 수 있다. 전반적으로, 데이터를 지도화할 수 *있다*고 해서 항상 지도화*해야 하는* 것은 아니라는 점을 기억하라. 위치가 중요한지 곰곰이 생각해보라. 때로는 지도를 사용하는 것보다 차트가 독자의 데이터 스토리를 더 잘 말해줄 수도 있다.
 
 ### 코로플레스 지도를 위해 더 작은 지리 단위 선택하기
-코로플레스 지도는 데이터 값을 나타내기 위해 다각형에 색을 칠하여 지역 전반의 지리적 패턴을 보여주는 데 가장 적합하다. 따라서 일반적으로 우리는 더 *작은* 지리적 단위를 선택하여 더 *세분화된(granular)* 패턴을 표시할 것을 권장한다. 큰 지리적 단위는 하위 수준에서 일어나는 일을 숨길 수 있는 집계 데이터를 표시하기 때문이다. 지리학자들은 이 개념을 [수정 가능한 면적 단위 문제(modifiable aerial unit problem)](https://en.wikipedia.org/wiki/Modifiable_areal_unit_problem)라고 부르며 이는 데이터를 분할하는 방식이 지도에서 보여지는 그 분석 형태에 영향을 미친다는 것을 의미한다. 작게 분할된 여러 조각들을 모아두면 하나의 큰 조각보다 훨씬 더 상세한 정보를 드러낼 수 있다.
+코로플레스 지도는 데이터 값을 나타내기 위해 다각형에 색을 칠하여 지역 전반의 지리적 패턴을 보여주는 데 가장 적합하다. 따라서 일반적으로 우리는 더 *작은* 지리적 단위를 선택하여 더 *세분화된(granular)* 패턴을 표시할 것을 권장한다. 큰 지리적 단위는 하위 수준에서 일어나는 일을 숨길 수 있는 집계 데이터를 표시하기 때문이다. 지리학자들은 이 개념을 [수정 가능한 면적 단위 문제(modifiable aerial unit problem)](https://en.wikipedia.org/wiki/Modifiable_areal_unit_problem)라고 부르며 이는 데이터를 분할하는 방식이 지도에서 보여지는 그 분석 형태에 영향을 미친다는 것을 의미한다. 작게 분할된 여러 조각을 모아두면 하나의 큰 조각보다 훨씬 더 상세한 정보를 드러낼 수 있다.
 
 예를 들어, 2020년 9월 미국 북동부 지역의 전형적인 주택 가치에 대한 두 개의 코로플레스 지도를 비교해 보라. 이 지도는 [Zillow 리서치 데이터](https://www.zillow.com/research/data/)를 기반으로 한다. Zillow는 전형적인 가치를 모든 단독 주택, 콘도, 코옵 아파트 중 35~65 백분위수(percentile) 범위 내에 해당하는 매끄럽고(smoothed) 계절 조정된 주택 가격으로 정의하며 50 백분위수의 중간 가치와 유사하게 일부 더 낮고 높은 가치의 주택을 포함한다. 두 코로플레스 지도는 같은 척도를 사용한다. 핵심적인 차이점은 지리적 단위의 크기이다. 그림 fig-zillow-northeast에서 왼쪽 지도는 주(state) 단위의 큰 지역에 대한 주택 가치를 보여주고 오른쪽 지도는 카운티(county) 단위의 작은 지역별 주택 가치를 보여준다.
-
 
 ![2020년 9월의 Zillow 전형적인 주택 가치를 더 큰 주 단위(왼쪽)와 더 작은 카운티 단위(오른쪽)로 표시했다.](images/07-map/zillow-northeast.jpg)
 
@@ -2373,10 +2192,9 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 ## 코로플레스 색상 및 구간 디자인하기
 
-이 섹션에서는 코로플레스 지도의 지도 디자인 원칙을 더 깊이 살펴본다. 색상을 사용해 데이터를 어떻게 표현할지에 대한 독자의 선택은 지도의 모양을 크게 결정하므로, 진실되고 의미 있는 이야기를 전달하는 지도를 만들기 위해서는 핵심 개념을 배우는 것이 매우 중요하다. 훌륭한 코로플레스 지도는 종이에 흑백으로 인쇄되든 컴퓨터 화면에 컬러로 표시되든 간에, 진실되고 통찰력 있는 지리적 패턴을 독자들에게 명확하게 보여준다. 나아가 가장 훌륭한 코로플레스 지도는 색맹인 사람도 지도를 제대로 이해할 수 있게 디자인된다. 시각화 색상 전반에 대한 훌륭한 개요는 Datawrapper 블로그의 리사 샬롯 로스트(Lisa Charlotte Rost)가 쓴 "[Your Friendly Guide to Colors in Data Visualization](https://blog.datawrapper.de/colorguide/)"와 "[How to Pick More Beautiful Colors for Your Data Visualizations](https://blog.datawrapper.de/beautifulcolors/index.html)"를 참조하라.(Rost (2018); Rost (2020))
+이 섹션에서는 코로플레스 지도의 지도 디자인 원칙을 더 깊이 살펴본다. 색상을 사용해 데이터를 어떻게 표현할지에 대한 독자의 선택은 지도의 모양을 크게 결정하므로 진실되고 의미 있는 이야기를 전달하는 지도를 만들기 위해서는 핵심 개념을 배우는 것이 매우 중요하다. 훌륭한 코로플레스 지도는 종이에 흑백으로 인쇄되든 컴퓨터 화면에 컬러로 표시되든 간에, 진실되고 통찰력 있는 지리적 패턴을 독자들에게 명확하게 보여준다. 나아가 가장 훌륭한 코로플레스 지도는 색맹인 사람도 지도를 제대로 이해할 수 있게 디자인된다. 시각화 색상 전반에 대한 훌륭한 개요는 Datawrapper 블로그의 리사 샬롯 로스트(Lisa Charlotte Rost)가 쓴 "[Your Friendly Guide to Colors in Data Visualization](https://blog.datawrapper.de/colorguide/)"와 "[How to Pick More Beautiful Colors for Your Data Visualizations](https://blog.datawrapper.de/beautifulcolors/index.html)"를 참조하라.(Rost (2018); Rost (2020))
 
 색상 선택이 코로플레스 지도 디자인에 어떤 영향을 미치는지 설명하는 가장 좋은 방법은 신시아 브루어(Cynthia Brewer)와 마크 해로워(Mark Harrower)가 만든 [ColorBrewer](https://colorbrewer2.org/)라는 멋진 온라인 디자인 어시스턴트를 활용하는 것이다.(Brewer (2016)) 이 책의 다른 도구들과 달리, ColorBrewer는 시각화를 생성하기 위해 데이터를 직접 업로드하는 방식이 아니다. 대신 코로플레스 지도에 표시하고자 하는 데이터 유형을 선택하면 ColorBrewer가 독자의 데이터 스토리와 가장 잘 맞는 색상 팔레트를 추천하여 도와준다. 그런 다음 아래의 Datawrapper 및 Tableau Public 튜토리얼에서 보여준 것처럼 이 색상 코드를 원하는 코로플레스 지도 도구로 내보낼 수 있다. 그림 53에서 ColorBrewer 인터페이스를 확인하라.
-
 
 ![ColorBrewer 디자인 어시스턴트 인터페이스: 데이터 클래스, 색 구성표 유형, 추천 색상 코드.](images/07-map/map-colorbrewer-annotated.jpg)
 
@@ -2389,7 +2207,6 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 그림 54에서 볼 수 있듯이 ColorBrewer는 팔레트를 순차적(sequential), 발산적(diverging), 질적(qualitative)의 세 가지 유형으로 그룹화한다.
 
-
 ![[ColorBrewer](https://colorbrewer2.org/)의 순차적(Sequential), 발산적(diverging), 질적(qualitative) 색상 팔레트.](images/07-map/map-principles-color-schemes.png)
 
 *순차적 팔레트(Sequential palettes)*는 낮은 숫자 값에서 높은 숫자 값을 나타내는 데 가장 적합하다. 중간 소득, 강수량 또는 이전 선거 투표 인구 비율 등 척도(scale)에 따라 순차적으로 배치할 수 있는 모든 것이 그 예이다. 순차적 팔레트는 단일 색조(파란색의 다양한 음영 등)이거나 다중 색조(노랑-주황-빨강 등)일 수 있다. 어두운 색상은 *일반적으로* 높은 값을 나타내지만 항상 그런 것은 아니다.
@@ -2400,20 +2217,17 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 *순차적* 수치와 *발산적* 수치의 차이를 보여주기 위해 2018년 미국 인접 주(contiguous states)의 1인당 소득(income per capita)에 대한 동일한 데이터를 표시하는 두 지도를 비교해 본다(그림 fig-map-principles-classification). 순차적 색상 팔레트는 낮음에서 높음까지 소득 수준 범위를 다섯 가지 푸른색 음영으로 나타낸다. 메릴랜드부터 매사추세츠까지 북동부 연안을 따라 더 짙은 푸른색으로 나타나는 것처럼, 이 지도는 가장 높은 소득 수준을 강조하는 데이터 스토리에 가장 적합하다. 반면, 발산적 색상 팔레트는 평균 이하 주에 짙은 주황색을, 평균 이상 주에 짙은 보라색을 사용하고 중간에 중립적인 색상을 표시한다. 이 지도는 상대적으로 소득이 낮은 남부 주들과 소득이 높은 동부 및 서부 연안 주들 간의 경제적 분할을 강조하는 데이터 스토리에 가장 잘 맞다.
 
-
 ![아메리칸 커뮤니티 서베이(American Community Survey)의 2018년 미국 인접 주(contiguous states)의 1인당 소득(US 달러)을 시각화하기 위해 사용된 순차적 대 발산적 색상 팔레트.](images/07-map/map-principles-classification.png)
 
 데이터 클래스와 색상 팔레트를 선택하면 ColorBrewer는 웹 브라우저가 색상으로 해석할 수 있는 영숫자 코드를 표시한다. 16진수 코드(`#ffffff`는 흰색), RGB 코드(`255,255,255`는 흰색) 또는 CMYK 코드(`0,0,0,0`은 흰색)를 선택할 수 있으며 선호하는 지도 도구가 색상 팔레트 가져오기를 허용하는 경우 그림 fig-colorbrewer-export에 나타난 것처럼 다른 형식으로 내보낼 수 있다.
-
 
 ![*Export(내보내기)* 탭을 클릭하여 여러 형식의 색상 팔레트 코드를 표시하라.](images/07-map/colorbrewer-export.png)
 
 ### 코로플레스 지도 데이터를 묶기 위한 색상 구간 선택하기
 
-또 하나의 중요한 디자인 선택은 색상 구간(intervals)이다. 색상 구간은 코로플레스 지도에서 데이터를 어떻게 그룹화하고 표시할지 결정한다. 이러한 강력한 결정은 독자의 지도가 독자들의 눈에 어떻게 보일지, 데이터 스토리가 어떤 메시지를 전달할지에 극적인 영향을 미친다. 이 다단계 의사결정 과정에서 여러 옵션을 고려해야 하며 통일된 디자인 규칙은 거의 없지만 우리가 가이드라인과 권장 사항을 제시할 것이다. 서로 다른 매핑 도구마다 구간을 선택하는 옵션이 다양하므로, 이 섹션에서는 Datawrapper 및 Tableau Public의 스크린샷과 함께 폭넓은 개념을 설명하고 구체적인 세부 사항은 나중에 해당 튜토리얼에서 다룰 것이다.
+또 하나의 중요한 디자인 선택은 색상 구간(intervals)이다. 색상 구간은 코로플레스 지도에서 데이터를 어떻게 그룹화하고 표시할지 결정한다. 이러한 강력한 결정은 독자의 지도가 독자들의 눈에 어떻게 보일지, 데이터 스토리가 어떤 메시지를 전달할지에 극적인 영향을 미친다. 이 다단계 의사결정 과정에서 여러 옵션을 고려해야 하며 통일된 디자인 규칙은 거의 없지만 우리가 가이드라인과 권장 사항을 제시할 것이다. 서로 다른 매핑 도구마다 구간을 선택하는 옵션이 다양하므로 이 섹션에서는 Datawrapper 및 Tableau Public의 스크린샷과 함께 폭넓은 개념을 설명하고 구체적인 세부 사항은 나중에 해당 튜토리얼에서 다룰 것이다.
 
 어떤 매핑 도구를 사용하면 데이터 척도에서의 상승 또는 하강을 표현하기 위해 두 가지 다른 *유형의 색상 구간* 중에서 선택할 수 있다(그림 fig-intervals-type-combined). *단계형(Steps)*은 계단과 같이 색상 구분이 명확하게 드러나며 *연속형(continuous)*은 경사로처럼 점진적인 색상 변화를 보여준다. 둘 다 위쪽으로 올라가지만 그곳에 이르는 방식은 다르다.
-
 
 ![Datawrapper(왼쪽)와 Tableau Public(오른쪽)의 단계형(Steps) 대 연속형(continuous) 색상 구간.](images/07-map/intervals-type-combined.png)
 
@@ -2421,16 +2235,13 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 *단계형(steps)*을 선택한다면, 데이터를 몇 조각으로 나누는 것이 좋을까? 다시 한번 말하지만 일관된 규칙은 없지만 다음의 옵션과 결과를 생각해 보라. 단계 수를 줄이면 넓은 차이를 강조하는 *거친(coarse)* 지도가 만들어지고 단계 수를 늘리면 지역 간 지리적 다양성을 강조하는 *세분화된(granular)* 지도가 만들어진다. 그러나 단순히 단계를 더 많이 추가한다고 해서 지도가 더 나아지는 것은 아니다. 인간의 눈이 단계 간의 차이를 인식하기가 점점 힘들어지기 때문이다. [ColorBrewer](https://colorbrewer2.org) 디자인 어시스턴트는 특별히 단계 전용으로 만들어졌으므로(연속형 옵션은 제공하지 않음), 그림 fig-colorbrewer-steps에 표시된 것처럼 다양한 디자인 선택의 외형을 시각화하기 위해 *데이터 클래스 수(Number of data classes)*를 올리거나 내려보는 실험을 해 볼 것을 권장한다. 데이터를 정직하고 통찰력 있는 방식으로 표현하기 위해 독자의 최선의 이익을 염두에 두고 결정을 내리라.
 
-
 ![단계형을 선택하는 경우, ColorBrewer 데이터 클래스와 색상 팔레트를 시험해 보라.](images/07-map/colorbrewer-steps.png)
 
 일부 코로플레스 매핑 도구에서는 데이터를 어떻게 *보간(interpolate)*할지, 즉 지도상에서 비슷한 색상을 나타내기 위해 숫자를 어떻게 묶을지에 대한 방법도 선택할 수 있다. 예를 들어, 그림 fig-interpolation-datawrapper-combined에서 볼 수 있듯이 Datawrapper는 단계형 또는 연속형을 선택했는지에 따라 두 가지 다른 드롭다운 보간(interpolation) 메뉴 세트를 제공한다.
 
-
 ![Datawrapper에서 단계형(왼쪽) 및 연속형(오른쪽)에 대한 보간(Interpolation) 옵션.](images/07-map/interpolation-datawrapper-combined.jpg)
 
 보간 방식을 선택하기 전에, 데이터가 어떻게 분포되어 있는지 더 깊이 이해하기 위해 6장에서 설명한 Google Sheets로 히스토그램 차트 만들기(histogram-google.html)를 시도해 보라. 독자의 히스토그램은 평균(mean)을 중심으로 대칭적인 형태를 띠며 고르게 분포되어 있는가? 아니면 데이터가 한쪽으로 치우쳐 있고 한쪽 꼬리에 아웃라이어(이상치)가 길게 늘어져 있는가? 그림 fig-interpolation-histograms에 있는 단순화된 히스토그램들을 비교해 보라. 이 분포 상태가 아래에서 설명할 보간 방법에 대한 결정에 영향을 미칠 수 있다.
-
 
 ![고르게 분포된 데이터의 히스토그램(오른쪽) 대 한쪽으로 긴 꼬리가 뻗은 치우친 데이터(왼쪽).](images/07-map/interpolation-histograms.png)
 
@@ -2448,7 +2259,6 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 팁: 이 주제를 더 깊이 다루려면 Datawrapper Blog, 2022년의 리사 샬롯 무스(Lisa Charlotte Muth) 저 "[How to choose an interpolation for your color scale](https://blog.datawrapper.de/interpolation-for-color-scales-and-maps/)"를 읽어보라.
 
-
 ![색상 범위를 최대한 활용하여 데이터의 모든 차이를 보여주라. 이미지는 [Datawrapper Academy](https://academy.datawrapper.de/article/134-what-to-consider-when-creating-choropleth-maps) 출처이며 허가하에 재인쇄되었다.](images/07-map/intervals-datawrapper-montage.jpg)
 
 진실하고 의미 있는 코로플레스 지도를 디자인하는 것은 어려운 작업이다. 우리가 그랬던 것처럼 널리 읽고 다양한 지도를 살펴보고 데이터를 시각화하는 여러 방법을 테스트하면서 독자의 기술도 향상될 것이다. 색상 구간에 관한 결정이 데이터가 독자에게 보여지는 방식을 어떻게 극적으로 바꿀 수 있는지 점점 더 인식하게 될 것이다. 무엇보다 이야기에 초점을 맞추고 데이터를 진실하게 표현하는 지도를 만들어야 한다.
@@ -2458,7 +2268,6 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 우리는 5장: 의미 있는 비교 만들기(Make Meaningful Comparisons)에서 데이터를 정규화(normalizing)하는 개념을 도입했다. 정규화란 서로 다른 척도로 수집된 데이터를 공통된 척도로 조정해 더 적절하게 비교하는 것을 말한다. 예를 들어 2020년 11월 6일 기준으로 총 코로나 환자 수를 비교할 때, 미국(961만 건, 인구 3억 2,820만 추산)과 벨기에(49만 건, 인구 1,150만 추산)처럼 인구 차이가 큰 국가 간의 총 감염 건수를 단순 비교하는 것은 큰 의미가 없다. 인구 수의 차이를 보정하기 위해, 1인당 감염 건수(예: 미국 10만 명당 2,928건 대 벨기에 10만 명당 4,260건)를 비교하여 데이터를 정규화하는 편이 훨씬 더 나은 전략이다.
 
 코로플레스 지도에서 데이터를 정규화하는 것을 깜빡하고 상대값(예: 비율이나 1인당 발생률)이 아닌 단순 건수(raw counts)를 표시하게 되면, 결국 독자가 측정하려는 현상이 아니라 인구 중심지를 나타내는 무의미한 지도를 다시 그리게 되는 경우가 많다. 예를 들어, 그림 55에 나온 두 지도를 비교해 보라. 두 지도 모두 2020년 6월 26일 현재 미국 본토의 코로나19 감염 사례에 대한 지도이다. 그림 55는 각 주별 총 감염 건수를 보여주고 그림 55는 주 인구에 맞춰 조정된 코로나19 감염 사례를 보여준다. 더 어두운 색상은 더 높은 값을 나타낸다. 공간 패턴에서 차이가 느껴지는가?
-
 
 ![코로플레스 지도는 정규화된(normalized) 값과 함께 사용할 때 가장 효과적이다.](images/07-map/normalize-map-data-annotated.png)
 
@@ -2477,34 +2286,27 @@ Tableau Public에서 분산형 차트를 만드는 방법을 배웠으니, 이�
 
 이 섹션에서는 도시 경계(다각형) 내부의 주요 랜드마크(점)를 강조하는 Datawrapper 로케이터 지도를 만들고 완성된 대화형 지도를 발행 및 공유하는 방법을 배우게 될 것이다. 이는 그림 56에 나와 있다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/KwU8I" width="100%" height="600px" style="border:none;"></iframe>
 
 Datawrapper 로케이터 지도: 캘리포니아주 샌프란시스코의 인기 있는 장소. [대화형 버전(interactive version)](https://datawrapper.dwcdn.net/KwU8I)을 탐색해 보라.
 
-
 1. [Datawrapper](https://www.datawrapper.de)를 열고 *Start Creating*을 클릭한 다음, *New Map* 버튼을 누르고 *Locator map*을 선택한다. 그림 fig-datawrapper-locatormap-create를 참조하라.
-
 
 ![*New Map*을 클릭하여 만들기를 시작하고 *Locator map*을 선택한다.](images/07-map/datawrapper-locatormap-create.jpg)
 
 2. 장소 이름이나 주소를 입력하거나 그림 fig-datawrapper-locatormap-add-markers와 같이 Google Maps 링크를 붙여넣어 지도에 점 마커를 추가한다.
 
-
 ![장소 이름, 주소 입력 또는 Google Maps 링크를 붙여넣어 점 마커를 추가한다.](images/07-map/datawrapper-locatormap-add-markers.jpg)
 
 3. 텍스트를 편집할 점 마커를 선택하여 사전 설정된 번호, 기호 또는 색상을 선택하거나, 대화형 툴팁을 추가한다. 그림 fig-datawrapper-locatormap-edit-markers를 참조하라.
-
 
 ![사전 설정된 숫자, 기호, 색상을 선택하거나 대화형 툴팁을 추가하여 점 마커를 편집한다.](images/07-map/datawrapper-locatormap-edit-markers.png)
 
 4. 기본 다각형(사전 설정된 도시 또는 지역 경계 등)을 추가하려면, 아래로 스크롤하여 *Add region as area marker*를 켜고 나열된 영역을 선택한 후 채우기 또는 외곽선 색상을 수정한다. 그림 fig-datawrapper-locatormap-area-markers를 참조하라.
 
-
 ![여기에 캡션...](images/07-map/datawrapper-locatormap-area-markers.png)
 
 5. 지도의 축소/확대 수준과 중심을 조정하고 더 작은 스마트폰이나 큰 데스크톱 같은 크기가 다른 장치에서 어떻게 보일지 미리보기 한다. 그림 fig-datawrapper-locatormap-preview를 참조하라.
-
 
 ![지도의 확대/축소 수준을 조정하고 중앙에 맞추며 작거나 큰 화면에서 어떻게 표시될지 미리 본다.](images/07-map/datawrapper-locatormap-preview.png)
 
@@ -2514,7 +2316,6 @@ Datawrapper 로케이터 지도: 캘리포니아주 샌프란시스코의 인기
 
 8. *Publish & Embed* 탭으로 진행하여 지도 링크를 공유하거나 웹 페이지에 임베드한다. 또한 그림 fig-datawrapper-locatormap-export와 같이 탭의 아래쪽으로 스크롤하여 정적 PNG 이미지로 시각화를 *Export(내보내기)*하거나 다른 시각화 도구에서 사용할 수 있도록 GeoJSON 형식의 공간 지리 정보를 내보낼 수 있다.
 
-
 ![라이브 대화형 지도를 퍼블리시한 후 정적 PNG 이미지나 GeoJSON 공간 데이터 파일을 내보낼 수도 있다.](images/07-map/datawrapper-locatormap-export.png)
 
 Datawrapper의 로케이터 지도는 지도상의 몇 가지 핵심 지점을 강조하고 그 지점들과 윤곽선으로 그려진 지역과의 관계를 보여주는 쉬운 입문 단계를 제공한다. 이 기본 튜토리얼 이상의 추가 단계를 배우려면 Datawrapper Academy의 [How to Create a Locator Map](https://academy.datawrapper.de/article/161-how-to-create-a-locator-map)에 설명된 세부 지침을 참조하라.
@@ -2523,15 +2324,13 @@ Datawrapper의 로케이터 지도는 지도상의 몇 가지 핵심 지점을 �
 
 ## Google 내 지도로 점 지도 만들기
 
-대부분의 사람들은 전 세계 위치와 길 찾기를 검색할 수 있는 웹 매핑 서비스인 [Google Maps](https://www.google.com/maps/)에 이미 익숙하다. 이 섹션에서는 사용자가 클릭하여 사진, 웹사이트 또는 길 찾기를 포함한 더 많은 데이터를 볼 수 있도록 Google Maps 플랫폼 위에 점 그룹을 표시할 수 있는 관련 도구인 [Google My Maps](https://www.google.com/maps/about/mymaps/)에 대해 배울 것이다. 점 마커의 색상과 아이콘을 사용자 정의할 수 있으며 사용자가 생성한 모든 지도 레이어 콘텐츠는 [Google Drive](https://drive.google.com)에 저장되어 편집하고 다른 사람과 공동 작업할 수 있다. Google My Maps의 기능은 제한적이지만 기본 대화형 점 지도는 물론 원한다면 간단한 폴리라인 및 다각형을 구축하는 방법도 쉽게 배울 수 있는 도구이다. 마지막으로, 지도에 대한 공개 링크를 공유하거나 독자의 웹사이트에 포함시킬 수 있다. 이는 9장: 웹에 포함하기(Embed on the Web)에서 자세히 다룰 내용이다.
+대부분의 사람은 전 세계 위치와 길 찾기를 검색할 수 있는 웹 매핑 서비스인 [Google Maps](https://www.google.com/maps/)에 이미 익숙하다. 이 섹션에서는 사용자가 클릭하여 사진, 웹사이트 또는 길 찾기를 포함한 더 많은 데이터를 볼 수 있도록 Google Maps 플랫폼 위에 점 그룹을 표시할 수 있는 관련 도구인 [Google My Maps](https://www.google.com/maps/about/mymaps/)에 대해 배울 것이다. 점 마커의 색상과 아이콘을 사용자 정의할 수 있으며 사용자가 생성한 모든 지도 레이어 콘텐츠는 [Google Drive](https://drive.google.com)에 저장되어 편집하고 다른 사람과 공동 작업할 수 있다. Google My Maps의 기능은 제한적이지만 기본 대화형 점 지도는 물론 원한다면 간단한 폴리라인 및 다각형을 구축하는 방법도 쉽게 배울 수 있는 도구이다. 마지막으로, 지도에 대한 공개 링크를 공유하거나 독자의 웹사이트에 포함시킬 수 있다. 이는 9장: 웹에 포함하기(Embed on the Web)에서 자세히 다룰 내용이다.
 
 이 섹션에서는 두 가지 각기 다른 마커 그룹과 사용자 정의 사진 아이콘이 포함된 북미 박물관 및 공원의 점 지도를 구성할 것이다. 사용자가 마커를 클릭하면 팝업 창에 추가 텍스트, 링크 및 이미지가 나타난다. 그림 57을 참조하라.
-
 
 <iframe src="https://www.google.com/maps/d/u/3/embed?mid=1W6VujVZzB1Y1D1tktLVhO99ZabyOZABr" width="100%" height="500px" style="border:none;"></iframe>
 
 Google My Maps로 만든 공원과 박물관의 점 지도. [대화형 버전(interactive version)](https://www.google.com/maps/d/u/1/edit?mid=1W6VujVZzB1Y1D1tktLVhO99ZabyOZABr&usp=sharing)을 탐색해 보라.
-
 
 맞춤형 아이콘으로 대화형 점 지도를 만들려면 다음 튜토리얼을 따르라:
 
@@ -2539,26 +2338,21 @@ Google My Maps로 만든 공원과 박물관의 점 지도. [대화형 버전(in
 
 2. [Google My Maps](https://www.google.com/mymaps/)로 이동한다. 왼쪽 위 모서리에서 그림 fig-mymaps-create-new에 표시된 것처럼 *+ 새 지도 만들기(+ Create a New Map)* 버튼을 클릭한다. 그러면 친숙한 Google Maps 스타일로 빈 지도가 생성된다.
 
-
 ![https://www.google.com/mymaps/ 로 이동하여 새 지도를 만든다.](images/07-map/mymaps-create-new.png)
 
 3. 현재 제목인 *제목 없는 지도(Untitled map)*를 클릭하고 그림 fig-mymaps-edit-title에 표시된 것처럼 새 정보를 입력하여 관련된 제목과 설명을 추가한다.
-
 
 ![지도에 제목과 설명을 추가한다.](images/07-map/mymaps-edit-title.png)
 
 4. 데이터를 독자의 지도에 추가하려면 그림 fig-mymaps-import에 표시된 대로 *제목 없는 레이어(Untitled layer)* 항목 아래에 있는 *가져오기(Import)* 버튼을 클릭한다.
 
-
 ![지도에 데이터 레이어를 추가하려면 *가져오기(Import)* 버튼을 클릭하라.](images/07-map/mymaps-import.png)
 
 5. *가져올 파일 선택(Choose a file to import)* 화면에는 데이터를 업로드하는 여러 가지 방법이 있다. 샘플 데이터가 이미 해당 형식으로 되어 있으므로 *Google Drive*를 선택하고 그림 fig-mymaps-import-gdrive와 같이 *최근 항목(Recent)* 버튼을 선택하여 Google Drive에 저장한 *Museums and Parks* 파일을 찾는다. *선택(Select)*을 누른다.
 
-
 ![*Google Drive*를 통해 데이터를 가져오기로 선택한 후 *최근 항목(Recent)* 버튼을 선택하여 파일을 찾는다.](images/07-map/mymaps-import-gdrive.png)
 
 6. *위치를 표시할 열 선택(Choose columns to position your placemarks)* 화면에서 그림 fig-mymaps-placemarks와 같이 *주소(Address)* 열을 선택하여 지도에 점 데이터를 배치한다. *계속(Continue)*을 누른다.
-
 
 ![지도에 데이터를 배치하려면 *주소(Address)*를 선택하라.](images/07-map/mymaps-placemarks.png)
 
@@ -2566,68 +2360,55 @@ Google My Maps로 만든 공원과 박물관의 점 지도. [대화형 버전(in
 
 7. *마커의 제목으로 사용할 열 선택(Choose a column to title your markers)* 창에서 그림 fig-mymaps-marker-titles와 같이 *이름(Name)* 열을 선택하여 점 마커의 제목을 지정한다. 그런 다음 *완료(Finish)*를 클릭한다.
 
-
 ![점 마커의 제목으로 사용할 *이름(Name)* 열을 선택하라.](images/07-map/mymaps-marker-titles.png)
 
 Google My Maps는 3장(chapter 3)에서 논의한 대로 주소 데이터를 자동으로 지오코딩(geocode)하고 기본 파란색 마커를 사용하여 표시하며 모든 점이 맞도록 지도의 중심을 맞춘다.
 
 8. 기본적으로 파일의 전체 이름이 가져와지므로 *Museums and Parks...* 레이어 옆에 있는 3점 케밥 메뉴(kebab menu)를 클릭하여 그림 fig-mymaps-rename-layer와 같이 이름을 줄이도록 *이름 바꾸기(Rename)*를 선택한다.
 
-
 ![레이어 옆에 있는 3점 케밥 메뉴를 클릭하여 이름을 줄인다.](images/07-map/mymaps-rename-layer.png)
 
 9. 지도에는 박물관과 공원이라는 두 개의 그룹이 포함되어 있으므로 기본 파란색 마커를 대체할 각 그룹별 사용자 지정 색상 마커를 만들어 본다. *개별 스타일(Individual styles)*을 클릭하고 *장소 그룹화 기준(Group places by)* 드롭다운에서 값을 그림 fig-mymaps-group-places와 같이 *데이터 스타일 지정 기준 열: 그룹(Style data by column: Group)*으로 변경한다. 이 옵션은 샘플 데이터를 설정할 때 의도적으로 박물관과 공원에 대한 *그룹(Group)* 열을 만들었기 때문에 사용할 수 있다. 오른쪽 위 *X* 기호를 클릭하여 이 창을 닫는다.
-
 
 ![*개별 스타일(Individual styles)*을 *장소 그룹화 기준: 그룹(Group places by: Group)*으로 변경하라.](images/07-map/mymaps-group-places.png)
 
 10. *그룹별 스타일 지정(Styled by group)* 아래에서 그림 fig-mymaps-customize-marker와 같이 커서를 *Museum* 라벨 위로 가져가 페인트통 스타일링 기호를 표시하고 이를 클릭한다.
 
-
 ![라벨 위로 커서를 가져가 페인트통 스타일링 기호를 표시하라.](images/07-map/mymaps-customize-marker.png)
 
 11. *Museums*에 대한 새 색상을 할당하고 그림 fig-mymaps-colors-icons와 같이 더 적절한 점 마커 기호를 찾으려면 *아이콘 더보기(More icons)*를 클릭한다.
-
 
 ![점 마커 색상과 아이콘을 선택하라.](images/07-map/mymaps-colors-icons.png)
 
 12. *아이콘 선택(Choose an icon)* 화면에서 오른쪽 위 *필터(Filter)*를 사용하여 그림 fig-mymaps-choose-icon과 같이 이름(예: "Museum")으로 아이콘 유형을 검색한다. *Parks*에 대해도 이 과정을 반복한다.
 
-
 ![*아이콘 선택(Choose an icon)* 화면에서 필터로 검색하라.](images/07-map/mymaps-choose-icon.png)
 
 13. *아이콘 선택(Choose an icon)* 화면에서 왼쪽 아래 *맞춤 아이콘(Custom icon)* 버튼을 클릭하여 이미지를 업로드할 수 있으며 이 이미지는 그림 fig-mymaps-custom-icon과 같이 썸네일 이미지 아이콘으로 변환된다. 이 맞춤 아이콘은 [Washington Monument의 위키미디어 이미지(Wikimedia image of the Washington Monument)](https://commons.wikimedia.org/wiki/File:Washington_Monument_Panorama.jpg)에서 만들어졌다.
-
 
 ![사진을 업로드하여 맞춤형 썸네일 아이콘 이미지를 만들라.](images/07-map/mymaps-custom-icon.png)
 
 14. 그림 fig-mymaps-edit-point와 같이 아무 지도 마커나 클릭하여 해당 데이터를 편집하거나, 팝업 창에 표시될 사진을 삽입하거나, Google 지도의 길 찾기를 추가한다. 이 사진은 [메트로폴리탄 미술관의 위키미디어 이미지(Wikimedia image of the Metropolitan Museum of Art)](https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_entrance_NYC.JPG)에서 가져왔다. 그러나 이러한 링크는 데이터 스프레드시트에 미리 로드할 수 없으므로 사진이나 길 찾기는 수동으로 추가해야 한다.
 
-
 ![아무 지도 마커나 클릭하여 데이터를 편집하거나 사진 또는 길 찾기를 추가하라.](images/07-map/mymaps-edit-point.jpg)
 
 15. 그림 fig-mymaps-style-basemap의 드롭다운 메뉴에 표시된 대로 기저 지도의 스타일을 Google에서 제공하는 9가지 버전 중 하나로 변경할 수 있다. 마커 아이콘 및 기저 지도 배경에 대비가 높은 색상을 선택하라.
-
 
 ![Google 기저 지도의 스타일을 변경하라.](images/07-map/mymaps-style-basemap.jpg)
 
 16. 그림 fig-mymaps-draw-line에 표시된 대로 지도의 위쪽에서 더 많은 점 마커를 수동으로 추가하거나 선을 그리거나 길 찾기를 추가하거나 거리를 측정하는 버튼을 볼 수 있다. 그러나 Google My Maps는 폴리라인과 다각형에 대한 지원이 제한적이며 데이터 값을 나타내는 색상이 칠해진 경계로 코로플레스 지도를 쉽게 만들 수 없다.
 
-
 ![점 마커, 선, 길 찾기를 수동으로 추가하거나 거리를 측정하라.](images/07-map/mymaps-draw-line.png)
 
 17. 다른 사람들에게 지도가 어떻게 보일지 확인하려면 *미리보기(Preview)*를 클릭한다. 지도 편집을 마치면 지도 제목과 설명 아래에 있는 *공유(Share)* 버튼을 클릭하고 다음 화면에서 그림 fig-mymaps-share와 같이 *링크 공유 사용(Enable link sharing)*이 활성화되어 있는지 확인한 후 생성된 링크를 복사한다. 이 링크를 가진 사람은 누구나 Google 계정 유무에 관계없이 공유할 수 있다. 원하는 경우 웹 검색 결과에 지도가 공개적으로 표시되도록 설정할 수도 있다.
-
 
 ![지도를 공유하기 전에 링크가 있는 누구나 볼 수 있도록 설정되어 있는지 확인하라.](images/07-map/mymaps-share.png)
 
 18. 지도를 웹 페이지에 iframe으로 임베드하려는 경우 그림 fig-mymaps-embed와 같이 지도 제목 오른쪽에 있는 3점 케밥 메뉴를 클릭하고 *내 사이트에 임베드(Embed on my site)*를 선택한다. 이렇게 하면 HTML 임베드 코드가 생성되며 이는 9장: 웹에 포함하기(Embed on the Web)에서 설명할 것이다.
 
-
 ![*내 사이트에 임베드(Embed on my site)*를 선택하여 HTML iframe 코드를 복사하라.](images/07-map/mymaps-embed.png)
 
 19. 향후에 지도를 편집하려는 경우 Google 계정에 로그인했을 때 지도에 액세스하는 두 가지 방법이 있다. 한 가지 방법은 [Google My Maps 플랫폼을 열어(open the Google My Maps platform)](https://www.google.com/mymaps/) 모든 지도를 보는 것이다. 두 번째 방법은 [Google Drive](https://drive.google.com)로 이동하여 키워드로 Google My Maps를 검색하는 것이다. Google Sheet의 데이터로 Google My Map을 만들 때는 그림 fig-mymaps-gdrive와 같이 향후 편집을 더 쉽게 할 수 있도록 Google Drive의 동일한 폴더에 My Map 및 Sheet 파일을 함께 보관하는 것을 권장한다.
-
 
 ![Google My Maps와 Sheets 파일을 Google Drive 폴더에 함께 보관하라.](images/07-map/mymaps-gdrive.png)
 
@@ -2640,11 +2421,9 @@ Google My Maps는 맞춤형 아이콘 및 그룹화된 범주로 점 지도를 �
 
 이 섹션에서는 심볼 점 지도를 만드는 방법을 배우게 될 것이다. Google MyMaps 튜토리얼의 기본 점 지도(basic point map)와 달리 심볼 점 지도는 다양한 크기나 색상의 도형을 통해 특정 위치의 데이터를 보여준다. 그림 58에서 샘플 심볼 지도는 원 크기(2019년 인구 규모)와 원 색상(2010년 이후 백분율 변화)이라는 두 가지 변수를 사용하여 주요 미국 도시 300곳의 인구 변화를 점 위치로 표시한다. 심볼 지도를 만들 때는 *점(point)* 데이터를 사용하지만 코로플레스 지도를 만들 때는 *다각형(polygon)* 데이터를 사용한다는 점을 기억하라. 코로플레스 지도를 만드는 방법은 다음 섹션에서 배우게 될 것이다. 나중에 9장에서 인터랙티브 Datawrapper 지도를 웹에 임베드하는 방법(how to embed your interactive Datawrapper maps on the web in Chapter 9)을 설명할 것이다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/V0V9Y" width="100%" height="550px" style="border:none;"></iframe>
 
 Datawrapper를 활용한 미국 도시 인구 증가의 심볼 점 지도. [대화형 버전(interactive version)](https://datawrapper.dwcdn.net/V0V9Y)을 탐색해 보라.
-
 
 Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 추가, 시각화, 발행 및 임베드)로 나눈다. 자신만의 심볼 점 지도를 만들려면 다음 튜토리얼을 따르라.
 
@@ -2656,28 +2435,23 @@ Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 �
 
 2. [Datawrapper](https://www.datawrapper.de)를 열고 *만들기 시작(Start Creating)*을 클릭한 다음 *새 지도(New Map)* 버튼을 누르고 그림 fig-datawrapper-symbolmap-start와 같이 *심볼 지도(Symbol map)*를 선택한다.
 
-
 ![Datawrapper에서 심볼 지도 만들기를 시작하라.](images/07-map/datawrapper-symbolmap-start.jpg)
 
 3. *지도 선택(Select your map)* 화면에서 푸에르토리코를 포함하기 위해 목록 상단에 더 가깝게 나타나는 *USA > States* 옵션이 아닌 *USA > States and Territories*를 검색하고 선택한다. 다음 화면으로 진행한다.
 
 4. *데이터 추가(Add your data)* 화면에는 데이터를 업로드하는 여러 옵션이 있다. 샘플 데이터가 Google Sheet에 있으므로 *원격 데이터 세트에 연결(Connect to a remote data set)*로 스크롤하고 *Google Sheet 연결(Connect Google Sheet)*을 선택한다. 이 튜토리얼의 첫 번째 단계에 있는 Google Sheet 링크를 그림 fig-datawrapper-symbolmap-connect와 같이 복사하여 붙여넣는다. Google Sheet가 공개되어 있고 읽을 수 있음을 확인하는 녹색 체크 표시가 나타나면 파란색 *연결(Connect)* 버튼을 클릭한 후 *진행(Proceed)*을 눌러 다음 단계로 넘어간다.
 
-
 ![*원격 데이터 세트에 연결(Connect to a remote data set)* 섹션에서 Google Sheet 링크를 붙여넣으라.](images/07-map/datawrapper-symbolmap-connect-annotated.png)
 
 5. *시각화(Visualize)* 버튼을 클릭하여 지도를 *세밀하게 조정(Refine)*한다. 우리의 목표는 두 가지 변수(원 크기는 2019년 인구, 원 색상은 백분율 변화)를 표시하는 것이다. *기호 모양 및 크기(Symbol shape and size)* 아래에서 *Pop Estimate 2019*를 기준으로 크기가 지정되고 최대 기호 크기가 25픽셀인 *원(circle)* 기호를 선택한다. *기호 색상(Symbol colors)* 아래에서 그림 59와 같이 *Percent Change 2010-2019* 열을 선택한다.
-
 
 ![기호의 모양, 크기, 색상을 표시할 데이터를 선택하여 지도를 다듬으라.](images/07-map/datawrapper-symbolmap-refine.jpg)
 
 6. 선택적으로 예시와 일치하도록 색상 팔레트와 구간을 사용자 지정하려면 팔레트 옆의 *렌치 기호(wrench symbol)*를 클릭한다. *색상 가져오기(Import colors)* 버튼을 클릭하면 코로플레스 디자인 섹션(Choropleth Design section)에 설명된 대로 ColorBrewer의 5가지 16진수 코드를 붙여넣을 수 있다. 첫 번째 코드는 짙은 분홍색이고 그 다음은 4클래스 순차적 녹색이다: `#d01c8b,#bae4b3,#74c476,#31a354,#006d2c`. 그림 fig-datawrapper-symbolmap-colors를 참조하라.
 
-
 ![ColorBrewer에서 5가지 16진수 색상 코드를 가져와 새 색상 팔레트를 만들라.](images/07-map/datawrapper-symbolmap-colors.png)
 
 7. 예시와 일치하도록 구간을 계속 맞춤 설정하려면 단계를 *5*와 *사용자 정의(Custom)*로 설정한다. 0% 미만(밝은 분홍색), 0~5%(밝은 녹색) 등 눈금을 따라 사용자 정의 구간을 직접 입력한다. *옵션 더보기(More options)* 버튼을 클릭하고 *범례(Legend)* 아래에서 *라벨(Labels)*을 *사용자 정의(custom)*로 변경한 후 각 라벨을 클릭하여 그림 fig-datawrapper-symbolmap-intervals와 같이 지도 메뉴에 나타나는 텍스트를 편집한다. 이러한 옵션에 대한 자세한 내용은 [심볼 지도 맞춤 설정에 대한 Datawrapper Academy 게시물(Datawrapper Academy post on customizing your symbol map)](https://academy.datawrapper.de/article/120-customizing-your-symbol-map)을 참조하라.
-
 
 ![구간 범위를 맞춤 설정하고 범례를 편집하라.](images/07-map/datawrapper-symbolmap-intervals.jpg)
 
@@ -2695,11 +2469,9 @@ Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 �
 
 이 섹션에서는 그림 60에 나타난 것처럼 [Zillow 주택 가치 지수(Zillow Home Value Index)](https://www.zillow.com/research/data/)에 따른 2020년 8월 미국 주의 전형적인 주택 가치를 보여주는 코로플레스 지도를 만들게 된다. 이 지수는 단독 주택, 콘도, 코옵 아파트의 전형적인 주택 가치(중앙값 주변의 35~65 백분위수 범위)를 반영하며 매끄럽게 조정(smoothed)되고 계절별로 조정되었다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/kSYrw/" width="100%" height="530px" style="border:none;"></iframe>
 
 Datawrapper를 사용한 미국 주의 2020년 주택 가치 코로플레스 지도. [대화형 버전(interactive version)](https://datawrapper.dwcdn.net/kSYrw/)을 탐색해 보라.
-
 
 Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 추가, 시각화, 발행 및 임베드)로 나눈다. 자신만의 코로플레스 지도를 만들려면 다음 튜토리얼을 따르라.
 
@@ -2711,11 +2483,9 @@ Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 �
 
 3. [Datawrapper](https://www.datawrapper.de)를 열고 *만들기 시작(Start Creating)*을 클릭한 다음 *새로 만들기... - 새 지도(Create new...- New Map)* 드롭다운 메뉴를 클릭하고 그림 fig-datawrapper-map-choose와 같이 *코로플레스 지도(Choropleth map)*를 선택한다. 지도를 만드는 데 로그인이 필요하지는 않지만 작업을 저장하고 지도를 온라인에 퍼블리시하려면 무료 계정에 가입해야 한다.
 
-
 ![Datawrapper에서 *새로 만들기...- 새 지도(Create new...- New Map)*를 클릭하고 *코로플레스(Choropleth)*를 선택하라.](images/07-map/datawrapper-map-choose-annotated.jpg)
 
 4. *지도 선택(Select your map)* 화면에서 지리적 경계를 선택한다. 이 경우에는 그림 fig-datawrapper-map-us-states와 같이 *USA > States*를 검색하고 선택한 다음 *진행(Proceed)*을 클릭한다.
-
 
 ![지도 윤곽선으로 *USA - States*를 선택하라.](images/07-map/datawrapper-map-us-states.png)
 
@@ -2723,20 +2493,17 @@ Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 �
 
 팁: Datawrapper에 선호하는 지도 윤곽선이 나열되어 있지 않은 경우 GeoJSON 또는 TopoJSON 형식의 사용자 정의 지리 데이터를 업로드할 수 있다. 이에 대한 자세한 내용은 [13장의 GeoJSON 데이터 섹션(GeoJSON data section of Chapter 13)](#geojson)에서 배울 수 있다.
 
-5. *데이터 추가(Add your data)* 화면에서는 각 지역의 데이터를 수동으로 입력할 수 있다. 몇 개 정도라면 괜찮겠지만 50개 주 전체를 직접 입력하기엔 무리가 있다. 대신 *업로드(Upload)* 탭으로 스크롤하여 데이터를 가져오는 다른 옵션을 살펴보라. 이 연습을 위한 샘플 데이터가 Google Sheet에 있으므로, 더 아래로 스크롤하여 *Google Sheet 연결(Connect Google Sheet)* 버튼을 클릭하고 *공유된* Google Sheet의 링크를 붙여넣은 다음 그림 fig-datawrapper-upload-google-sheet와 같이 *연결(Connect)*을 누른다.
+5. *데이터 추가(Add your data)* 화면에서는 각 지역의 데이터를 수동으로 입력할 수 있다. 몇 개 정도라면 괜찮겠지만 50개 주 전체를 직접 입력하기엔 무리가 있다. 대신 *업로드(Upload)* 탭으로 스크롤하여 데이터를 가져오는 다른 옵션을 살펴보라. 이 연습을 위한 샘플 데이터가 Google Sheet에 있으므로 더 아래로 스크롤하여 *Google Sheet 연결(Connect Google Sheet)* 버튼을 클릭하고 *공유된* Google Sheet의 링크를 붙여넣은 다음 그림 fig-datawrapper-upload-google-sheet와 같이 *연결(Connect)*을 누른다.
 
 힌트: Datawrapper 지도를 선택할 때, 지명, 주나 작은 인구조사 단위를 나타내는 FIPS(Federal Information Processing Standards) 코드, ANSI(American National Standards Institute) 알파벳이나 숫자 코드 등 독자의 데이터와 일치하는 라벨을 찾아보라. [미국 인구조사국의 ANSI 및 FIPS 코드(US Census Bureau about ANSI and FIPS codes)](https://www.census.gov/library/reference/code-lists/ansi.html)에 대해 자세히 알아보라. 코드는 지도 유형에 따라 다르다. 예를 들어 세계 지도는 국가 이름(철자가 다를 수 있음)이나 [ISO 세 글자 코드(ISO three-letter codes)](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)를 인식할 수 있다. 필요한 경우 스프레드시트에 이름과 해당 코드를 복사하여 붙여넣어 데이터를 준비할 수 있다. Datawrapper Academy의 [장소 이름 지오코딩(place name geocoding at the Datawrapper Academy)](https://academy.datawrapper.de/article/193-symbol-location-accuracy-using-addresses-place-names)에 대해 자세히 알아보라.
-
 
 ![*업로드(Upload)* 탭에서 아래로 스크롤하여 *Google Sheet 연결(Connect Google Sheet)*을 클릭하고 링크를 붙여넣어 데이터를 가져온다.](images/07-map/datawrapper-upload-google-sheet.jpg)
 
 6. 데이터 업로드 결과를 신중하게 검토하라. Datawrapper는 각 행을 지리적 영역에 매칭한 결과를 시각적으로 보여주는 샘플 지도와 표를 표시한다. 표에서 Datawrapper는 *숫자(numbers)*를 파란색으로, *날짜(dates)*를 초록색으로, *텍스트(text)* 데이터를 검정색으로 표시하며 *빨간색(red)*은 오류 또는 누락된 데이터를 나타낸다. 필요한 경우 *매치(Match)* 또는 *확인(Check)* 탭을 클릭하여 데이터를 검토하거나 오류를 해결하라. 데이터 업로드가 승인되면 그림 fig-datawrapper-upload-review와 같이 *진행(Proceed)*을 클릭하거나 *시각화(Visualize)* 탭으로 이동하라.
 
-
 ![다음 단계로 넘어가기 전에 데이터 업로드 상태를 검사하라.](images/07-map/datawrapper-upload-review.jpg)
 
 7. *시각화(Visualize)* 화면의 *세밀하게 조정(Refine)* 탭에서 *Aug2020 Home Values*라는 열을 선택하여 그림 fig-datawrapper-select-column과 같이 초기 지도를 만든다.
-
 
 ![*세밀하게 조정(Refine)* 탭 아래에서 *Aug2020 Home Values* 열을 클릭한다.](images/07-map/datawrapper-select-column.png)
 
@@ -2744,16 +2511,13 @@ Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 �
 
 9. *세밀하게 조정(Refine)* 탭에서 설정 변경이 지도의 외형과 데이터를 강조하는 스토리에 어떤 영향을 미치는지 실험해 보라. 예를 들어 *유형(Type)*을 (경사로 같은) *연속형(continuous)* 색상 그라데이션에서 그림 fig-datawrapper-default-steps처럼 (계단 같은) *단계형(steps)*으로 변경하면 데이터의 구간(또는 범위)이 더 선명하고 뚜렷해진다. 이 지도는 높고 낮은 양극단이나 특정 임계값 위아래의 그룹을 강조하는 데이터 스토리에 더 잘 맞다.
 
-
 ![*세밀하게 조정(Refine)* 탭에서 *유형(Type)*을 *단계형(steps)*으로 변경해보라.](images/07-map/datawrapper-default-steps.png)
 
 10. 이제 *유형(Type)*을 다시 *단계형(steps)*에서 *연속형(continuous)* 색상 그라데이션으로 전환하고 다양한 *보간(Interpolation)* 유형을 실험해 보자. 이 맥락에서 보간은 값을 색상에 할당하는 함수이며 Datawrapper의 기본값은 선형으로 설정되어 있다. 이를 그림 fig-datawrapper-map-quartiles처럼 값을 동일한 크기의 4개 그룹으로 묶는 *사분위수(quartiles)*로 전환해 본다. 이 지도는 극단값만 강조하기보다는 중간 범위의 주 간 대비를 더 많이 보여주기 때문에 지리적 다양성을 강조하는 데이터 스토리에 더 잘 맞다.
 
-
 ![*세밀하게 조정(Refine)* 탭에서 보간을 *선형(linear)*에서 *사분위수(quartiles)*로 변경하고 지도가 어떻게 변하는지 확인하라.](images/07-map/datawrapper-map-quartiles.jpg)
 
 11. 다른 색상, 구간 및 데이터 열로 실험해 보라. 팔레트를 *순차적(sequential)*에서 중간 범위에 중립적인 색상을 표시하고 양극단에 두 가지 짙은 색상을 표시하는 *발산적(diverging)* 색상으로 변경하라. 발산적 팔레트는 종종 값의 변화를 나타내는 데 사용되며 *Pct Change 2019-20* 열이 좋은 후보가 될 것이다. 그림 fig-datawrapper-map-percentchange는 2019년부터 2020년까지 주택 가치의 백분율 변화를 발산적인 빨강-파랑 5단계 팔레트로 보여주는 지도이다. 값의 감소를 나타내기 위해 두 가지 빨간색 음영이 할당되었지만 사실 주택 가치 변화가 음수인 유일한 주는 알래스카(-6.66%)이다. 알래스카는 -5% 미만의 모든 값에 할당된 가장 어두운 빨간색으로 칠해져 있고 밝은 빨간색은 전혀 사용되지 않은 것을 알 수 있다. 이는 각 버킷 크기를 5퍼센트 포인트로 동일하게 유지하기 위해서이다.
-
 
 ![다양한 색상, 구간, 데이터 열을 시험하여 진실되고 의미 있는 이야기를 찾아보라.](images/07-map/datawrapper-map-percentchange.jpg)
 
@@ -2763,11 +2527,9 @@ Datawrapper는 지도 생성 프로세스를 4단계(지도 선택, 데이터 �
 
 12. *세밀하게 조정(Refine)* 탭 아래에서 범례 형식을 사용자 지정한다. 예를 들어, 긴 숫자(예: 107762)를 약어인 달러 기호 형태($ 108 k)로 변환하려면 그림 fig-datawrapper-map-legend-custom과 같이 *사용자 지정 형식(custom format)*을 선택하고 코드 `($ 0 a)`를 입력한다. Datawrapper 맞춤 형식에 대한 자세한 내용은 [numeral.js 설명서(numeral.js documentation)](http://numeraljs.com/#format) 링크에서 알아보라.
 
-
 ![맞춤 형식을 입력하여 범례에 숫자가 나타나는 방식을 변경하라.](images/07-map/datawrapper-map-legend-custom.png)
 
 13. *주석(Annotate)* 탭 아래에서 제목과 설명을 추가하고 출처를 인용하여 작업의 신뢰성을 높이라. 독자가 다른 주 위로 마우스를 올릴 때 표시될 지도 라벨을 추가하고 툴팁을 사용자 지정할 수도 있다. 툴팁을 편집하는 가장 쉬운 방법은 파란색 열 이름을 클릭하거나 드롭다운 메뉴를 사용하여 서식을 지정하여 그림 fig-datawrapper-map-tooltip과 같이 적절한 코드가 이중 중괄호 안에 표시되게 하는 것이다. [Datawrapper Academy에서 툴팁 사용자 지정(customizing tooltips from Datawrapper Academy)](https://academy.datawrapper.de/article/116-how-to-create-useful-tooltips-for-your-maps)에 대해 자세히 알아보라.
-
 
 ![툴팁을 편집하려면 파란색 열 이름을 클릭하거나 드롭다운 메뉴를 사용하여 코드 형식을 지정하라.](images/07-map/datawrapper-map-tooltip.jpg)
 
@@ -2785,22 +2547,19 @@ Tableau Public은 국가, 주, 카운티, 공항 등 시스템이 이미 인식�
 
 이 섹션에서는 그림 61과 같이 국내총생산(GDP) 대비 국가별 의료비 지출 비율에 대한 코로플레스 지도를 만들어 볼 것이다. 코로플레스 지도는 절대 수치보다는 상대 수치를 보여주기 위해 데이터를 정규화(normalize the data)할 때 가장 효과적이라는 점을 기억하라. 더 큰 국가는 더 큰 경제 규모를 갖는 경향이 있으므로 국가별 총 의료 지출 지도를 만드는 것은 별로 의미가 없을 것이다. 따라서 이 지도는 경제 규모 대비 의료비 지출 비율을 기반으로 한다.
 
-
 <iframe src="https://public.tableau.com/views/2017HealthcareSpendingbyCountryasofGDP/Dashboard1?:showVizHome=no&:embed=true" width="100%" height="500px" style="border:none;"></iframe>
 
 Tableau Public을 사용한 의료 지출의 코로플레스 지도. [대화형 버전(interactive version)](https://public.tableau.com/profile/ilya7257#!/vizhome/2017HealthcareSpendingbyCountryasofGDP/Dashboard1)을 탐색해 보라. 데이터 출처는 World Bank이다.
-
 
 그림 61의 코로플레스 지도를 만들기 위한 단계를 자세히 살펴본다.
 
 1. [World Bank](https://databank.worldbank.org/source/world-development-indicators)에서 다운로드한 [Google Sheets의 GDP 대비 국가별 의료비 지출 데이터(Healthcare Spending by Nation as Percent of GDP data in Google Sheets)](https://docs.google.com/spreadsheets/d/1tr9VrqKnO5tf55_YUCk441bFsZSI4zgMzW5ow3-wioo/edit#gid=490588019)를 연다. 데이터와 메모를 확인하라.
 
-좋은 지도는 종종 4장에서 설명한 지저분한 데이터 정리(cleaning up messy data as described in Chapter 4)가 필요하다. 이 스프레드시트에서는 데이터를 보고하지 않은 국가의 행을 제거했다. Tableau Public은 여러 다양한 지명(예: 도시 및 국가)을 인식하므로, 철자 문제를 도구가 자체적으로 처리하고 지도에 올바르게 배치할 것이라고 믿고 맡기겠다.
+좋은 지도는 종종 4장에서 설명한 지저분한 데이터 정리(cleaning up messy data as described in Chapter 4)가 필요하다. 이 스프레드시트에서는 데이터를 보고하지 않은 국가의 행을 제거했다. Tableau Public은 여러 다양한 지명(예: 도시 및 국가)을 인식하므로 철자 문제를 도구가 자체적으로 처리하고 지도에 올바르게 배치할 것이라고 믿고 맡기겠다.
 
 2. Google Sheet에서 *파일 > 다운로드(File > Download)*로 이동하고 CSV(쉼표로 구분된 값) 형식을 선택하여 로컬 컴퓨터에 데이터를 저장한다.
 
 3. 아직 수행하지 않은 경우 [무료 Tableau Public 프로필 페이지(free Tableau Public profile page)를 생성](https://public.tableau.com/s/#modal-signup)하거나 [*로그인(Sign In)* 버튼을 클릭하여 기존 프로필에 접속](https://public.tableau.com)한 후, 그림 fig-tableau-create-viz와 같이 브라우저에서 *시각화 생성(Create a Viz)* 버튼을 클릭한다.
-
 
 ![Tableau Public 프로필 페이지에 로그인한 후 *시각화 생성(Create a Viz)* 버튼을 클릭하라.](images/07-map/tableau-create-viz.png)
 
@@ -2810,21 +2569,17 @@ Tableau Public을 사용한 의료 지출의 코로플레스 지도. [대화형 
 
 팁: Tableau Public은 *Connectors* 메뉴를 사용하여 외부 서버에서 직접 데이터에 액세스할 수도 있다. 따라서 2단계에서 CSV 파일을 다운로드하는 대신 Google Drive의 Google Sheet에 직접 연결할 수도 있었지만 이렇게 하려면 권한을 부여하는 몇 가지 추가 단계가 필요하다.
 
-
 ![*데이터 연결(Connect to Data)* 창에서 CSV 파일을 업로드하라.](images/07-map/tableau-connect-data.png)
 
 5. 데이터를 가져온 후 Tableau Public은 자동으로 다음으로 진행하여 브라우저의 *새 통합 문서(New Workbook)*의 *Sheet 1*을 표시하며 왼쪽 메뉴에는 개별 테이블이 그림 62와 같이 표시된다.
-
 
 ![Tableau Public이 데이터를 *Sheet 1*의 왼쪽 메뉴인 *테이블(Tables)* 메뉴로 업로드했다.](images/07-map/tableau-sheet.png)
 
 팁: Country Name과 Country Code 옆에 작은 지구본 아이콘이 표시되는지 확인하라. 이는 Tableau Public이 이를 문자열이나 텍스트 데이터가 아닌 지리적 데이터로 성공적으로 인식했음을 보여준다. Tableau가 지리적 데이터를 자동으로 인식하지 못하는 경우 데이터 유형을 수동으로 변경해야 한다. 변경하려면 데이터 유형 아이콘(예: 지구본 또는 숫자 값의 경우 녹색 `#`)을 클릭한 후 그림 fig-tableau-data-geographic과 같이 *지리적 역할 > 국가/지역(Geographic Role > Country/Region)*을 선택한다. 또한 *데이터 원본(Data Source)* 탭에서 데이터 업로드 상태를 검사할 수 있다.
 
-
 ![Tableau Public이 Country Name 열에 지리 데이터가 포함되어 있음을 알 수 있게 하라.](images/07-map/tableau-data-geographic.png)
 
 6. 그림 63과 같이 *Sheet 1*에서 2단계 프로세스를 사용하여 코로플레스 지도를 만든다. 첫째, *Country Name* 필드를 워크시트 중앙(또는 마크(Marks) 카드의 세부정보 박스)으로 끌어다 놓아 지도를 만든다. 기본 보기는 기호 지도이므로 이를 다각형 지도로 교체해야 한다. 색칠된 다각형을 추가하려면 *Health Spending As % of GDP* 필드를 *마크(Marks)* 카드의 *색상(Color)* 상자로 끌어다 놓아 코로플레스 지도로 변환한다.
-
 
 ![*Country Name*을 시트의 중앙으로 끌어다 놓은 다음 *Health Spending As % of GDP*를 *마크(Marks)* 카드의 *색상(Color)* 상자로 끌어다 놓는다.](images/07-map/tableau-drag-annotated.jpg)
 
@@ -2832,11 +2587,9 @@ Tableau Public을 사용한 의료 지출의 코로플레스 지도. [대화형 
 
 7. 마크(Marks) 카드의 색상 상자를 클릭한 다음 *색상 편집(Edit colors)*을 선택하여 색상 팔레트를 변경할 수 있다. 그림 fig-tableau-polygon-color와 같이 팔레트를 *녹색(Green)*으로 변경하고 연속형에서 단계형으로 변경한다.
 
-
 ![색 구성표를 5단계의 녹색으로 변경하라.](images/07-map/tableau-polygon-color.png)
 
 8. 국가 위로 마우스를 가져가면 해당 국가의 이름을 알려주고 백분율 값을 보여주는 툴팁이 표시된다. 초기 데이터 표에 적절한 열 머리글이 있었으므로 일반적으로 형식이 잘 지정되어 있다. 하지만 이 툴팁을 더 낫게 만들 수 있다. 마크 카드의 툴팁 상자를 클릭하고 첫 번째 `Country Name` 인스턴스를 단지 `Country`로 변경한 후 (이들은 변수 이름이므로 `<`와 `>` 안의 텍스트는 변경하지 마라) 그림 fig-tableau-polygon-tooltip과 같이 두 번째 줄 끝에 `%` 기호를 추가한다.
-
 
 ![툴팁 텍스트를 변경하여 사용자가 보기 편하게 만들라.](images/07-map/tableau-polygon-tooltip.png)
 
@@ -2844,16 +2597,13 @@ Tableau Public을 사용한 의료 지출의 코로플레스 지도. [대화형 
 
 10. 이 단계에서 데이터가 로드되었고 올바르게 표시되어야 하므로 지도의 제목과 크레딧, 범례를 포함하고 공유하기에 적합한 최종 레이아웃을 생성할 것이다. 프로그램 왼쪽 하단에서 그림 fig-tableau-dashboard-create와 같이 *새 대시보드(New Dashboard)*를 생성한다. Tableau의 대시보드는 여러 시트의 시각화뿐만 아니라 텍스트 상자, 이미지 및 기타 요소를 포함할 수 있는 레이아웃으로, 풍부한 탐색적 인터페이스를 만든다. 이 튜토리얼에서는 코로플레스 지도를 포함하는 단일 시트만 사용하겠다.
 
-
 ![지도를 게시하기 전에 새 대시보드를 생성하여 레이아웃을 마무리하라.](images/07-map/tableau-dashboard-create-annotated.png)
 
 11. 대시보드 1 탭에서 지도가 반응형이 되도록 대시보드 크기를 자동(Automatic)으로 변경하고 모든 기기에서 너비의 100%를 차지하도록 한다. 그림 fig-tableau-dashboard와 같이 Sheet 1을 *여기에 시트 추가(Add sheets here)* 영역으로 드래그 앤 드롭한다. 이렇게 하면 Sheet 1의 지도, 제목, 범례가 복사된다.
 
-
 ![반응형 대시보드를 만들려면 크기(Size)를 자동(Automatic)으로 변경하라.](images/07-map/tableau-dashboard-annotated.png)
 
 12. 지도 범례의 위쪽 부분을 마우스 오른쪽 버튼으로 클릭하고 그림 fig-tableau-dashboard-legend와 같이 *부동(Floating)*을 선택한다. 이제 공간을 절약하기 위해 지도의 맨 위에 범례를 직접 배치할 수 있다. 지도 모서리 중 한 곳으로 끌어다 놓으라.
-
 
 ![범례를 지도 위에 배치하려면 부동(floating) 상태인지 확인하라.](images/07-map/tableau-dashboard-legend.png)
 
@@ -2875,11 +2625,9 @@ Tableau Public을 사용한 의료 지출의 코로플레스 지도. [대화형 
 
 이 섹션에서는 그림 64에 표시된 것처럼 지난 365일 동안의 포인트를 지속적으로 업데이트하여 표시하는 뉴욕시 자동차 관련 사망 사고의 대화형 점 지도를 구축해 본다. 이 대화형 지도는 Socrata 플랫폼을 기반으로 뉴욕시 오픈데이터 포털의 [자동차 충돌 - 충돌 사고(Motor Vehicle Collisions - Crashes)](https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95/data) 공용 리포지토리에서 데이터를 가져온다. 정부 관리자가 이 플랫폼에서 이 데이터 세트를 계속 업데이트하는 한 지도는 항상 지난 12개월 동안의 최신 데이터를 표시해야 한다.
 
-
 <iframe src="https://data.cityofnewyork.us/dataset/Fatal-NYC-Crashes/nx4u-jy9t/embed?width=100%25&height=500" width="100%" height="500px" style="border:none;"></iframe>
 
 지속적으로 업데이트되는 Socrata 오픈 데이터 리포지토리를 기반으로 지난 1년 동안 뉴욕시에서 발생한 치명적인 교통사고 지도. [대화형 버전(interactive version)](https://data.cityofnewyork.us/dataset/Fatal-NYC-Crashes/nx4u-jy9t/embed?width=100%25&height=500)을 확인하라.
-
 
 이 Socrata 오픈 데이터 리포지토리를 사용하여 지속적으로 업데이트되는 사용자 고유의 점 지도를 구축하려면 이 튜토리얼을 따르라. 누구나 Socrata가 호스팅하는 공개 데이터를 사용하여 지도를 만들 수 있지만 지도를 저장하고 공유하려면 등록된 Socrata 사용자여야 한다. 특별한 위치 열(location column)이 있는 데이터 세트만 매핑할 수 있으며 이는 데이터 세트에서 볼 수 있는 기존의 위치 열(주소나 도시 등)과 다르다. 매핑하려는 데이터 세트에 지오코딩된 위치가 누락된 경우 데이터 세트 관리자에게 문의해 보기 바란다.
 
@@ -2887,11 +2635,9 @@ Tableau Public을 사용한 의료 지출의 코로플레스 지도. [대화형 
 
 2. [자동차 충돌 - 충돌 사고(Motor Vehicle Collisions - Crashes)](https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95/data) 데이터 세트로 이동한다. 오른쪽 메뉴에서 그림 fig-socrata-launch-new-viz와 같이 *시각화 > 새 시각화 시작(Visualize > Launch New Visualization)*을 선택한다. 지도를 만들 수 있는 *시각화 구성(Configure Visualization)* 스튜디오가 열린다.
 
-
 ![시각화 > 새 시각화 시작(Visualize > Launch New Visualization)으로 이동하라.](images/07-map/socrata-launch-new-viz-annotated.png)
 
 3. 상단 메뉴에서 시각화 유형으로 *지도(Map)* (분산형 차트 아이콘과 달력 사이의 지구본 아이콘)를 선택한다. 몇 초 후 기저 지도가 표시되며 왼쪽 측면 메뉴에 *지도 레이어(Map Layers)* 및 *지도 설정(Map Settings)* 항목이 나타난다(그림 fig-socrata-configure 참조).
-
 
 ![시각화 유형으로 지도를 선택하면 스튜디오가 이와 비슷하게 보일 것이다.](images/07-map/socrata-configure-annotated.jpg)
 
@@ -2903,18 +2649,15 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 
 6. 2012년 이후 기록된 모든 충돌을 표시하는 대신, 지난 1년 동안 발생한 충돌을 지속적으로 업데이트하여 표시해 본다. *CRASH DATE* 열에 대한 세 번째 필터를 추가하고 이를 *상대적 날짜 > 사용자 지정 > 최근 365일(Relative Date > Custom > Last 365 day(s))*로 설정한다. 선택한 날짜 범위에 속하지 않아 지도에서 수많은 점이 사라지는 것을 볼 수 있다. 이제 *필터(Filters)* 창을 닫아 화면 공간을 확보할 수 있다.
 
-
 ![사망자 수(>0), 위치(위도 > 0) 및 날짜(최근 365일)에 대한 필터를 추가하라.](images/07-map/socrata-filter-annotated.png)
 
 7. 충돌 위치가 개별 점으로 나타나고 클러스터되지 않도록 보장해 본다. 그림 fig-socrata-uncluster와 같이 *지도 설정 > 클러스터(Map Settings > Clusters)*로 이동하여 *확대/축소 수준에서 클러스터 중지(Stop Clustering at Zoom Level)* 슬라이더를 1로 가져온다. 이제 모든 확대/축소 수준에서 개별 충돌 위치를 볼 수 있어야 한다.
-
 
 ![항상 클러스터 대신 개별 점을 표시하려면 *확대/축소 수준에서 클러스터 중지(Stop Clustering at Zoom Level)*를 1로 설정하라.](images/07-map/socrata-uncluster-annotated.png)
 
 8. 동일한 아코디언 메뉴에서 기저 지도의 *유형(Type)*을 기본 *기본(Basic)*에서 *어둡게(Dark)*로 변경하여 점 가시성을 최대화하고 지도에 더 세련된 모양을 부여한다. *일반(General)*에서 제목을 *뉴욕시의 최근 365일간 치명적인 충돌 사고(Fatal Crashes in New York City, Last 365 Days)*로 설정하고 *시각화 아래에 데이터 테이블 표시(Show data table below visualization)* 상자를 선택 해제하여 지도 아래의 데이터 테이블을 숨긴다. *지도 컨트롤(Map Controls)*에서 *위치 지정 버튼 표시(Show Locate Button)*는 뉴욕시에서 지도에 액세스하는 사람들에게만 관련이 있으므로 선택 해제한다. *범례 옵션(Legend Options)*에서 *범례 표시(Show Legend)*를 선택 해제한다. 다른 설정을 자유롭게 실험해 보라.
 
 9. 마지막으로 점에 대한 의미 있는 툴팁을 만들어 본다. 다시 *지도 레이어(Map Layers)* 메뉴로 돌아가 *자동차 충돌 - 충돌 사고(Motor Vehicle Collisions - Crashes)* 점 레이어를 선택한다. 마우스를 올리거나 점을 클릭할 때 표시되는 항목을 변경하려면 그림 fig-socrata-flyout과 같이 *플라이아웃 세부 정보(Flyout Details)*로 이동하여 *플라이아웃 제목(Flyout Title)*을 *ON STREET NAME*으로 설정하고 추가 플라이아웃 값으로 *CRASH DATE*, *CRASH TIME*, *NUMBER OF PERSONS INJURED* 및 *NUMBER OF PERSONS KILLED*를 추가한다.
-
 
 ![툴팁 정보를 편집하려면 *플라이아웃 세부 정보(Flyout Details)* 메뉴 항목을 사용하라.](images/07-map/socrata-flyout.png)
 
@@ -2926,9 +2669,7 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 
 이제 웹사이트에 지도를 iframe으로 임베드할 수 있다. 그렇게 하려면 지도의 오른쪽 상단에 있는 *공유(Share)* 버튼(그림 fig-socrata-share 참조)을 클릭하고 *임베드 코드(Embed Code)* 텍스트 영역에서 생성된 코드를 복사한다(그림 fig-socrata-share-embed). 9장: 웹에 포함하기(Embed on the Web)에서 시각화 임베드에 대해 자세히 살펴본다.
 
-
 ![*공유(Share)* 버튼을 클릭하여 *공유 및 임베드(Share and Embed)* 창을 불러오라.](images/07-map/socrata-share-annotated.jpg)
-
 
 ![이 지도를 다른 웹사이트에 임베드하려면 iframe 코드를 복사하라.](images/07-map/socrata-share-embed.png)
 
@@ -2939,7 +2680,6 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 이 장에서는 지도 디자인 원칙을 검토하고 다양한 유형의 데이터 스토리를 설명하는 데 권장되는 도구와 튜토리얼을 살펴보았다. 지도를 만들 때는 가장 일반적인 두 가지 옵션인 점 데이터로 작업할지 아니면 다각형 데이터로 작업할지 신중하게 생각하라. 후자인 경우, 잘 설계된 코로플레스 지도에는 정규화된 데이터와 색상 간격에 대한 신중한 고려가 필요하다는 점을 기억하라.
 
 우리는 아주 겉부분만 다뤘으며 샘플 지도를 신속하게 만드는 데 도움이 되는 간단한 예를 보여주었다. 12장의 Leaflet 지도 코드 템플릿(Leaflet map code templates in Chapter 12)을 사용하여 더 고급 디자인을 확인하고 13장에서 지리 공간 데이터 찾기 및 변환하기(find and transform geospatial data in Chapter 13)를 알아보라.
-
 
 <!-- BEGIN FILE: 08-table.Rmd -->
 
@@ -2963,10 +2703,9 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 
 5. 의미 있는 패턴을 강조하기 위해 데이터를 그룹화하고 정렬하라.
 
-
 ![몇 가지 디자인 원칙을 보여주는 샘플 표.](images/08-table/table-design.png)
 
-또한 슈와비시를 비롯한 전문가들은 색상을 사용해 핵심 항목이나 데이터의 아웃라이어(이상치)를 강조하는 것을 권장하는데, 이 주제는 15장: 데이터 이야기 말하고 보여주기(Tell and Show Your Data Story)에서 다루겠다.
+슈와비시를 비롯한 전문가들은 색상을 사용해 핵심 항목이나 데이터의 아웃라이어(이상치)를 강조하는 것을 권장하는데, 이 주제는 15장: 데이터 이야기 말하고 보여주기(Tell and Show Your Data Story)에서 다루겠다.
 
 데이터 상관관계와 잠재적인 인과 관계를 보여주기 위해 교차표(cross-tabulations)를 만들 때, 통계학자 조엘 베스트(Joel Best)는 두 가지 디자인 권장 사항을 추가로 제시한다.(Best (2004), pp. 31-35)
 
@@ -2974,7 +2713,7 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 
 7. 각각의 독립 변수(의심되는 원인) 값이 총 100%가 되도록, 원래 숫자(raw numbers)에서 백분율을 아래 방향인 수직으로 계산하라.
 
-이후의 디자인 원칙을 적용하여 화이자 코로나바이러스 백신 임상시험 결과를 바탕으로 비율을 잘못 계산한 방법과 더 나은 방법이라는 두 가지 서로 다른 표를 만들어 본다. 이 블라인드 테스트에서 43,661명의 자원자는 약 21,830명씩 두 그룹으로 무작위로 나뉘었다. 한 그룹은 백신을 맞고 다른 그룹은 위약을 맞았으므로, 이들이 독립 변수(의심되는 원인 요소)였다. 연구자들은 주의 깊게 관찰하여 다음의 종속 변수(발생 가능한 결과)를 확인했다. 위약군에서는 162명이 바이러스에 감염된 반면, 백신 그룹에서는 8명이 감염되었다.(Zimmer (2020), Young-Saver (2020)).
+이후의 디자인 원칙을 적용하여 화이자 코로나바이러스 백신 임상시험 결과를 바탕으로 비율을 잘못 계산한 방법과 더 나은 방법이라는 두 가지 서로 다른 표를 만들어 본다. 이 블라인드 테스트에서 43,661명의 자원자는 약 21,830명씩 두 그룹으로 무작위로 나뉘었다. 한 그룹은 백신을 맞고 다른 그룹은 위약을 맞았으므로 이들이 독립 변수(의심되는 원인 요소)였다. 연구자들은 주의 깊게 관찰하여 다음의 종속 변수(발생 가능한 결과)를 확인했다. 위약군에서는 162명이 바이러스에 감염된 반면, 백신 그룹에서는 8명이 감염되었다.(Zimmer (2020), Young-Saver (2020)).
 
 표 8은 이 시험의 백분율을 *잘못된* 방향인 가로로 계산하여 원인과 결과의 관계, 특히 마지막 행에 대해 독자를 혼란스럽게 한다.
 
@@ -2983,8 +2722,7 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 | 감염(Infected) | 4.7% (8) | 95.3% (162) | 100% (170) |
 | 비감염(Not infected) | 50.2% (21,822) | 49.8% (21,668) | 100% (43,490) |
 
-: 비율을 가로로 계산하므로 **나쁨(Bad)** 
-
+: 비율을 가로로 계산하므로 **나쁨(Bad)**
 
 하지만 표 9는 *올바른* 방향인 세로로 백분율을 계산하여 백신이 어떻게 낮은 감염률과 연관되는지를 더 명확하게 보여준다. 연구자들은 이것이 강력한 인과 관계임을 확인하고 백신 배포 승인을 받았다.
 
@@ -2994,8 +2732,7 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 | 비감염(Not infected) | 99.96% (21,822) | 99.26% (21,668) |
 | Total | 100% (21,830) | 100% (21,830) |
 
-: 비율을 세로로 계산하므로 **더 좋음(Better)** 
-
+: 비율을 세로로 계산하므로 **더 좋음(Better)**
 
 전반적으로 표 디자인의 핵심 원칙은 앞서 차트와 지도 디자인에서 논의했던 개념과 유사하다. 독자의 시선을 염두에 두고 데이터 프레젠테이션을 구성하여 독자가 해석한 가장 중요한 요소에 집중하도록 하고 핵심 요점을 파악하도록 도우라. 독자가 자기 머릿속에서 직접 똑같은 정신적 연관성을 이끌어내도록 의지하지 말고 독자 대신 시각화 작업을 해두라. 이러한 목표를 가로막는 혼란스러운 요소나 불필요한 반복을 제거하라. 무엇보다 데이터에 대한 진실되고 의미 있는 이야기를 전해야 한다.
 
@@ -3005,13 +2742,11 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 
 이 섹션에서는 우리가 6장의 차트 생성(to create charts in Chapter 6) 및 7장의 지도 생성(maps in Chapter 7)에서 처음 소개했던 무료 온라인 드래그 앤 드롭 시각화 도구인 [Datawrapper](https://www.datawrapper.de)를 사용하여 스파크라인이 있는 대화형 표를 만드는 방법을 배울 것이다. 계정이 없어도 브라우저에서 바로 Datawrapper 창작을 시작할 수 있지만 무료 계정을 등록하면 시각화를 정리하는 데 도움이 된다. 방대한 표를 위해 데이터를 컴파일하고 정리하려면 여전히 Google Sheets와 같은 스프레드시트 도구가 필요할 수 있지만 Datawrapper는 온라인에서 대화형 표를 만들고 퍼블리시하는 데 최고의 도구라는 점을 기억하라.
 
-또한 데이터 추세를 시각적으로 빠르게 요약하는 작은 꺾은선 차트인 스파크라인(sparkline)을 만드는 방법도 배울 것이다. 예일 대학교 교수이자 데이터 시각화의 선구자인 에드워드 터프티(Edward Tufte)는 이 차트 형식을 고안해 내며 스파크라인을 "단어 크기의 강렬하고 단순한 데이터 단어(datawords... intense, simple, word-sized graphics)"라고 묘사했다.(Tufte (2006), pp. 46-63) 터프티는 정적인 종이나 PDF 문서에 스파크라인을 사용할 것을 구상했지만 그림 65에 표시된 것처럼 독자는 이를 대화형 표 안에 만들게 된다. 독자는 키워드로 검색하거나 오름차순 또는 내림차순으로 열을 정렬하고 스파크라인의 페이지를 스크롤하여 기존의 숫자만 있는 표에서는 찾아내기 어려운 데이터 추세를 신속하게 식별할 수 있다.
-
+데이터 추세를 시각적으로 빠르게 요약하는 작은 꺾은선 차트인 스파크라인(sparkline)을 만드는 방법도 배울 것이다. 예일 대학교 교수이자 데이터 시각화의 선구자인 에드워드 터프티(Edward Tufte)는 이 차트 형식을 고안해 내며 스파크라인을 "단어 크기의 강렬하고 단순한 데이터 단어(datawords... intense, simple, word-sized graphics)"라고 묘사했다.(Tufte (2006), pp. 46-63) 터프티는 정적인 종이나 PDF 문서에 스파크라인을 사용할 것을 구상했지만 그림 65에 표시된 것처럼 독자는 이를 대화형 표 안에 만들게 된다. 독자는 키워드로 검색하거나 오름차순 또는 내림차순으로 열을 정렬하고 스파크라인의 페이지를 스크롤하여 기존의 숫자만 있는 표에서는 찾아내기 어려운 데이터 추세를 신속하게 식별할 수 있다.
 
 <iframe src="https://datawrapper.dwcdn.net/0HK4f/" width="100%" height="1007px" style="border:none;"></iframe>
 
 스파크라인이 있는 표. [대화형 버전(interactive version)](https://datawrapper.dwcdn.net/0HK4f/)을 탐색해 보라.
-
 
 이 튜토리얼에서는 전 세계 195개국 이상의 1960년부터 2018년까지 출생 시 기대 수명의 차이를 시각화하기 위해 스파크라인이 있는 대화형 표를 만들게 된다. 전반적으로 기대 수명은 대부분 국가에서 점진적으로 증가하지만 일부 국가는 작은 선형 차트에서 두드러지는 "하락(dips)"을 보여준다. 예를 들어, 캄보디아와 베트남 모두 기대 수명이 크게 감소했으며 이는 1960년대 후반부터 1970년대 중반까지 두 나라에서 발생한 치명적인 전쟁 및 난민 위기와 맞물려 있다. 스파크라인은 이러한 패턴을 시각적으로 감지하는 데 도움이 되며 누구든 대화형 표 하단의 링크를 통해 원시 데이터를 다운로드하여 더 조사해 볼 수 있다.
 
@@ -3037,13 +2772,11 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 
 7. *시각화(Visualize)* 화면의 *열 맞춤 설정(Customize columns)* 아래에서 *Nation*이라는 이름의 세 번째 줄을 선택한다. 그런 다음 아래로 스크롤하여 그림 66과 같이 슬라이더를 *국가 코드를 국기로 바꾸기(Replace country codes with flags)*로 이동한다.
 
-
 ![*Nation* 열을 맞춤 설정하고 슬라이더를 이동하여 코드를 국기로 바꾸라.](images/08-table/datawrapper-flag.jpg)
 
 8. 첫 두 열은 표시할 필요가 없으므로 숨겨본다. *시각화(Visualize)* 화면의 *열 맞춤 설정(Customize columns)* 아래에서 *Name* 열을 선택한 다음 아래로 스크롤하여 *데스크톱 및 모바일에 표시(Show on desktop and mobile)* 상자의 선택을 취소한다. *Code* 열에 대해도 이 단계를 반복한다. 맞춤 설정된 각 열 옆에 우리가 해당 열을 숨겼음을 알려주기 위해 "표시되지 않음(not visible)" 기호(눈을 관통하는 빗금)가 나타난다.
 
 9. 이제 *Continent* 열을 색상으로 구분하여 독자가 대화형 표에서 카테고리별로 정렬하기 쉽도록 만들어 보자. *열 맞춤 설정(Customize columns)* 아래의 *시각화(Visualize)* 화면에서 *Continent* 열을 선택한 다음 아래로 스크롤하여 슬라이더를 *카테고리를 기준으로 셀 색상 지정(Color cells based on categories)*으로 민다. 드롭다운 메뉴에서 *Continent* 열을 선택하고 *배경: 색상 사용자 지정(Background: customize colors)* 버튼을 클릭한다. 그림 fig-datawrapper-colors와 같이 각 대륙을 선택하고 다른 색상을 할당한다.
-
 
 ![*Continent* 열을 사용자 정의하고 슬라이더를 밀어 카테고리를 기준으로 셀 색상을 지정하라.](images/08-table/datawrapper-colors.jpg)
 
@@ -3051,18 +2784,15 @@ Socrata는 지리 공간적 가치가 있는 열이 어느 것인지 확인하�
 
 10. 이제 이 단계를 위해 의도적으로 비워 두었던 *Life expectancy 1960* 열의 변화를 시각적으로 나타내는 스파크라인(작은 꺾은선형 차트)을 추가하도록 데이터를 준비해 본다. 시작하기 전에 이 열을 텍스트 데이터(*열 맞춤 설정* 창의 기호 A로 표시됨)에서 숫자 데이터(기호 #로 표시됨)로 변경해야 한다. 화면 상단에서 *2. 확인 및 설명(2. Check and Describe)* 화살표를 클릭하여 한 단계 뒤로 이동한다. (Datawrapper는 작업을 저장한다.) 이제 표 머리글을 클릭하여 *열 E: Life Expectancy 1960(column E: Life Expectancy 1960)*의 속성을 편집한다. 왼쪽에서 그림 67과 같이 드롭다운 메뉴를 사용하여 속성을 *auto (text)*에서 *Number*로 변경한다. 그런 다음 *진행(Proceed)*을 클릭하여 *시각화(Visualize)* 창으로 돌아간다.
 
-
 ![E 열의 속성을 텍스트 데이터에서 숫자 데이터로 변경하려면 *확인 및 설명(Check & Describe)*으로 돌아가라.](images/08-table/datawrapper-edit-column.png)
 
 11. 스파크라인을 만들려면 *열 맞춤 설정(Customize columns)* 아래의 *시각화(Visualize)* 화면에서 *Life expectancy 1960*부터 *2018* 아래까지의 *모든* 열을 선택한다. 모든 항목을 한 번에 선택하려면 한 열을 클릭한 다음 아래로 스크롤하여 끝에서 두 번째 열을 Shift-클릭한다. 그런 다음 페이지 아래로 스크롤하고 그림 fig-datawrapper-tiny-chart와 같이 *선택한 열을 작은 차트로 표시(Show selected columns as tiny chart)* 버튼을 클릭한다. 이 단계는 열에 스파크라인을 만들고 그림 68과 같이 열의 이름을 자동으로 *Life expectancy 1960--2018*로 바꾼다.
 
 팁: 의도적으로 처음 이 열의 이름을 *Life expectancy 1960*으로 지정했다. 스파크라인을 만들기 위해 여러 열을 선택했을 때 이 도구가 새 열 이름 끝에 *--2018*을 추가했기 때문이다.
 
-
 ![Shift 키를 누른 상태에서 클릭하여 *Life expectancy 1960--2018*부터 *2018*까지의 모든 열을 선택한 다음 *선택한 열을 작은 차트로 표시(Show selected columns as tiny chart)*를 클릭하라.](images/08-table/datawrapper-tiny-chart.png)
 
 12. 한 가지 더 시각적 요소를 추가해 본다: 표의 *Difference* 열을 시각적으로 나타내는 막대 차트이다. *열 맞춤 설정(Customize columns)* 아래의 *시각화(Visualize)* 화면에서 *Difference*를 선택한다. 그런 다음 그림 68과 같이 아래로 스크롤하여 슬라이더를 눌러 *막대 차트로 표시(Show as bar chart)*를 선택한다. 또한 검은색과 같은 다른 막대 색상을 선택하여 대륙 색상과 구분한다.
-
 
 ![*Difference* 열을 선택하고 *막대 차트로 표시(Show as bar chart)*를 누른다.](images/08-table/datawrapper-bar-chart.jpg)
 
@@ -3095,7 +2825,6 @@ Google Sheets에서는 어떤 표든 온라인에 게시할 수 있으며 9장�
 ## 웹에 임베드하기
 지금까지 독자는 6장에서 차트, 7장에서 지도, 8장에서 표를 만드는 방법을 배웠다. 이 책은 사용자가 직접 데이터와 상호작용하고 새로운 패턴을 조사하며 필요에 따라 파일을 다운로드하거나 소셜 미디어에 쉽게 공유할 수 있도록 유도함으로써 광범위한 독자를 끌어들이는 *인터랙티브* 시각화 설계의 장점을 강조한다. 이번 장에서는 독자가 다른 페이지에서 데이터를 능동적으로 탐색할 수 있게 해주는 *iframe*이라는 컴퓨터 코드 태그에 대해 알아본다. 액자처럼 iframe은 독자가 관리하는 두 번째 웹 페이지(개인 또는 조직의 웹사이트 등) 안에 첫 번째 웹 페이지(인터랙티브 데이터 시각화 등)를 실시간으로 표시해 준다(fig-iframe-illustration 참조). 올바르게 적용하면 iframe은 데이터 시각화를 독자의 웹 페이지에 자연스럽게 표시하여 독자가 다른 호스트에서 제공되는 것임을 알 필요 없이 콘텐츠를 탐색할 수 있게 한다. Google Sheets, Datawrapper, Tableau Public 등 지금까지 배운 여러 시각화 도구는 해당 플랫폼에서 만든 온라인 차트나 지도에 대한 iframe을 포함한 *임베드 코드(embed code)*를 생성한다. 시각화 도구 사이트에서 임베드 코드나 링크를 가져오는 방법과 인터랙티브 콘텐츠를 자연스럽게 표시하기 위해 두 번째 웹사이트에 코드를 붙여넣는 방법을 시연해 본다. 이 입문서에서는 코딩 기술이 필요하지 않지만 코딩에 대한 호기심을 갖는 것은 분명 큰 도움이 된다.
 
-
 ![iframe을 사용하여 독자의 웹 페이지에 다른 웹 페이지를 임베드할 수 있다](images/09-embed/iframe-illustration.png)
 
 ## 정적 이미지 vs 인터랙티브 iframe
@@ -3117,21 +2846,18 @@ Google Sheets에서는 어떤 표든 온라인에 게시할 수 있으며 9장�
 
 `<iframe src='https://datawrapper.dwcdn.net/LtRbj/'></iframe>`
 
-
 <iframe src="https://datawrapper.dwcdn.net/LtRbj/" width="100%" height="400px" style="border:none;"></iframe>
 
 책의 형식에 따라 위에 정적 차트가 표시된다면, [인터랙티브 버전 보기](https://datawrapper.dwcdn.net/LtRbj/)도 가능하다.
 
-
 이 책에서 다루는 일부 시각화 도구에서 임베드 코드를 복사할 때, iframe 태그가 위의 간단한 예제보다 *훨씬 더 길 수* 있다. 예를 들어, iframe 태그에는 `width`나 `height`와 같은 다른 속성이 포함될 수 있으며 이는 픽셀(`px`)이나 보조 사이트의 크기에 대한 백분율로 측정된다. 또한 iframe 콘텐츠와 주변 환경을 자연스럽게 이어주는 `frameborder="0"` 또는 `scrolling="no"`와 같은 다른 iframe 태그 속성도 볼 수 있다. 마지막으로, 우리조차도 완전히 이해하지 못하는 십여 줄의 코드가 포함된 *매우 긴* 임베드 코드를 볼 수도 있다. 하지만 괜찮다. 이것들은 모두 보조 사이트에서 iframe의 모양을 개선하기 위한 선택적인 추가 요소일 뿐이다. 임베드 코드의 가장 필수적인 구성 요소는 iframe과 그 3가지 핵심 부분, 즉 iframe 시작 태그, 출처 웹 주소, 그리고 끝 태그이다. 확신이 서지 않을 때는 이 핵심 구성 요소를 찾아보라.
 
-이제 인터랙티브 시각화, 임베드 코드, iframe 태그에 대해 더 명확히 알게 되었으므로, 다음 섹션에서는 여러 시각화 플랫폼에서 임베드 코드를 복사하는 방법을 알아본다.
+이제 인터랙티브 시각화, 임베드 코드, iframe 태그에 대해 더 명확히 알게 되었으므로 다음 섹션에서는 여러 시각화 플랫폼에서 임베드 코드를 복사하는 방법을 알아본다.
 
 ## 임베드 코드나 iframe 태그 가져오기
 이 섹션에서는 이 책에서 다루는 다양한 시각화 플랫폼에서 차트나 지도를 게시할 때 자동으로 생성되는 임베드 코드나 iframe 태그를 복사하는 방법을 배운다. 임베드 코드는 필수적인 iframe 태그와 함께, 주요 사이트의 차트나 지도를 가져와 보조 사이트에 자연스럽게 표시하는 여러 코드 조각들을 포함하고 있다는 점을 기억하라.
 
 각 시각화 플랫폼에 대해 이 과정을 세 단계로 나누어 설명하겠다. 첫째, Google Sheets, Datawrapper, Tableau Public 및 아래 나열된 기타 플랫폼에서 임베드 코드나 iframe 태그를 복사하는 방법을 보여준다. 둘째, 훌륭한 도우미인 [W3Schools TryIt iframe 페이지](https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_iframe)에서 임베드 코드나 iframe 태그를 테스트하는 방법을 보여준다(fig-w3schools-tryit-iframe 참조). 웹 페이지에 넣기 전에 임베드 코드의 일부를 잘라내야 할 경우 어떻게 되는지 확인하고 제대로 작동하는지 테스트하기에 좋은 방법이다. 셋째, WordPress, SquareSpace, Wix, Weebly와 같은 일반적인 플랫폼을 포함하여 원하는 웹사이트에 임베드 코드를 올바르게 붙여넣는 방법을 배우기 위해 다음 섹션으로 안내한다.
-
 
 ![아래의 각 임베드 코드를 W3Schools TryIt iframe 페이지의 선택된 텍스트 위치에 붙여넣어 어떻게 작동하는지 테스트해 보라.](images/09-embed/w3schools-tryit-iframe.png)
 
@@ -3139,16 +2865,13 @@ Google Sheets에서는 어떤 표든 온라인에 게시할 수 있으며 9장�
 
 1. 6장에서 했던 것처럼 Google Sheets 차트를 만든 후, fig-google-sheets-publish에서 보듯 차트 우측 상단의 점 3개 케밥 메뉴를 클릭하여 게시(publish)한다.
 
-
 ![차트에서 점 3개 케밥 메뉴를 클릭하여 게시한다.](images/09-embed/google-sheets-publish.png)
 
 2. 다음 화면에서 *임베드(Embed)* 탭과 *대화형(Interactive)* 차트를 선택하고 *게시(Publish)* 버튼을 클릭하여 온라인에 공유한다. fig-google-sheets-embed-code에서 보듯 임베드 코드를 선택하고 복사한다.
 
-
 ![*임베드(Embed)*와 *대화형(Interactive)*, *게시(Publish)*를 클릭한 다음 임베드 코드를 선택하고 복사한다.](images/09-embed/google-sheets-embed-code.png)
 
 3. 임베드 코드가 어떻게 작동하는지 더 잘 이해하기 위해 [W3Schools TryIt iframe 페이지](https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_iframe)를 연다. 현재 iframe 태그를 선택하고 복사한 임베드 코드를 붙여넣어 바꾼 뒤, 초록색 *Run* 버튼을 누른다. 결과는 fig-google-sheets-tryit과 비슷하겠지만 대신 독자의 임베드 코드와 인터랙티브 시각화가 표시될 것이다.
-
 
 ![TryIt 페이지에서 현재 iframe 태그 위치에 Google Sheets 임베드 코드를 붙여넣고 *Run*을 클릭한다.](images/09-embed/google-sheets-tryit.png)
 
@@ -3160,16 +2883,13 @@ Google Sheets에서는 어떤 표든 온라인에 게시할 수 있으며 9장�
 
 1. 6장의 Datawrapper 차트나 7장의 지도, 또는 8장의 인터랙티브 표를 만든 후, 마지막 화면으로 이동하여 fig-datawrapper-publish에서 보듯 *게시(Publish)* 버튼을 클릭한다. 이렇게 하면 차트나 지도의 인터랙티브 버전이 온라인에 게시된다. 원하는 경우 동일한 화면의 더 아래에서 정적 이미지를 내보낼 수도 있다.
 
-
 ![마지막 화면으로 이동하여 *게시(Publish)* 버튼을 클릭한다.](images/09-embed/datawrapper-publish.png)
 
 2. 다음 화면에서 *복사(copy)*를 클릭하여 Datawrapper 임베드 코드를 가져온다(fig-datawrapper-embed-code 참조). 기본 *반응형(responsive) iframe* 버전의 임베드 코드에는 작고 큰 기기 화면 모두에서 모양을 개선하기 위한 추가 지침이 포함되어 있다.
 
-
 ![Datawrapper 임베드 코드의 반응형 iframe 버전을 복사한다.](images/09-embed/datawrapper-embed-code.png)
 
 3. 임베드 코드가 어떻게 작동하는지 더 잘 이해하기 위해 [W3Schools TryIt iframe 페이지](https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_iframe)를 연다. 현재 iframe 태그를 선택하고 복사한 임베드 코드를 붙여넣어 바꾼 뒤, 초록색 *Run* 버튼을 누른다. 결과는 fig-datawrapper-tryit과 비슷하겠지만 대신 독자의 고유한 임베드 코드와 인터랙티브 시각화가 표시될 것이다.
-
 
 ![TryIt 페이지에서 현재 iframe 태그 위치에 Datawrapper 임베드 코드를 붙여넣고 *Run*을 클릭한다.](images/09-embed/datawrapper-tryit.jpg)
 
@@ -3179,7 +2899,6 @@ Datawrapper 임베드 코드는 *길지만*, 자세히 보면 전반부에는 `s
 
 팁: 하지만 작동하지 않는다면 3단계로 돌아가서 실험해 보라. 임베드 코드를 *단순한 iframe*으로 줄여보고 어떻게 보이는지 다시 실행해 보라(fig-datawrapper-tryit-simple 참조). 때로는 복잡한 임베드 코드보다 단순한 iframe이 독자의 웹사이트에서 더 잘 작동하기도 한다.
 
-
 ![복잡한 임베드 코드가 웹사이트에서 작동하지 않으면 뒤로 돌아가서 단순한 iframe으로 편집해 보라.](images/09-embed/datawrapper-tryit-simple.png)
 
 팁: Datawrapper iframe 태그 출처는 일반적인 형식 `https://datawrapper.dwcdn.net/abcdef/1/`을 따르며 여기서 `1`은 게시한 차트나 지도의 첫 번째 버전을 의미한다. 시각화를 편집하고 다시 게시하면, Datawrapper는 마지막 숫자(예: `2` 등)를 증가시키고 이전 링크를 *현재 버전*으로 *자동 리디렉션*하여 독자가 항상 최신 버전을 볼 수 있게 한다.
@@ -3188,11 +2907,9 @@ Datawrapper 임베드 코드는 *길지만*, 자세히 보면 전반부에는 `s
 
 1. 6장에서 Tableau Public 차트나 7장에서 지도를 생성한 후, fig-tableau-public-publish에 표시된 것처럼 데스크톱 애플리케이션 메뉴에서 *파일 > Tableau Public에 저장(File > Save to Tableau Public)*을 선택하여 온라인에 워크시트, 대시보드 또는 스토리를 게시한다.
 
-
 ![Tableau Public 데스크톱 애플리케이션에서 *파일--Tableau Public에 저장(File--Save to Tableau Public)*을 선택하여 온라인 서버에 게시한다.](images/09-embed/tableau-public-publish.jpg)
 
 2. 온라인 Tableau Public 계정 프로필 페이지에서 fig-tableau-public-view와 같이 게시된 시각화의 세부 정보를 *보기(View)* 위해 클릭한다.
-
 
 ![Tableau Public 온라인 프로필 페이지에서 게시된 시각화의 세부 정보를 *보기(View)* 위해 클릭한다.](images/09-embed/tableau-public-view.png)
 
@@ -3200,16 +2917,13 @@ Datawrapper 임베드 코드는 *길지만*, 자세히 보면 전반부에는 `s
 
 3. Tableau Public 온라인 계정에서 게시된 시각화의 세부 정보를 볼 때 아래로 스크롤하여 우측 하단의 *공유(Share)* 기호를 클릭한다. fig-tableau-public-embed-code와 같이 해당 임베드 코드를 선택하고 복사한다.
 
-
 ![온라인에 게시된 시각화 세부 정보에서 아래로 스크롤하여 *공유(Share)* 버튼을 클릭하고 임베드 코드를 복사한다.](images/09-embed/tableau-public-embed-code-annotated.png)
 
 4. 임베드 코드가 어떻게 작동하는지 더 잘 이해하기 위해 [W3Schools TryIt iframe 페이지](https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_iframe)를 연다. 현재 iframe 태그를 선택하고 복사한 임베드 코드를 붙여넣어 바꾼 뒤 초록색 *Run* 버튼을 누른다. 결과는 fig-tableau-public-tryit과 비슷하겠지만 대신 독자의 임베드 코드와 인터랙티브 시각화가 표시될 것이다. Tableau Public 임베드 코드는 너무 길어서 이 이미지에 다 들어가지 않는 점에 유의하라.
 
-
 ![TryIt 페이지에서 현재 iframe 태그 위치에 Tableau Public 임베드 코드를 붙여넣고 *Run*을 클릭한다.](images/09-embed/tableau-public-tryit.jpg)
 
 5. 웹 플랫폼에는 항상 *전체 임베드 코드*를 붙여넣으려고 시도해 보라. 여러 일반적인 웹사이트에 올바르게 삽입하는 방법을 배우려면 이 장의 웹사이트에 코드 붙여넣기 섹션으로 넘어가라.
-
 
 하지만 독자의 웹 플랫폼이 Tableau Public의 *전체 임베드 코드*를 허용하지 않는다면, 다음 전략은 시각화에 대한 Tableau Public 링크를 복사하여 *더 단순한 iframe 태그*로 변환한 다음 웹사이트에서 어떻게 작동하는지 확인해 보는 것이다. 복사 및 변환 방법은 다음과 같다.
 
@@ -3241,11 +2955,9 @@ Datawrapper 임베드 코드는 *길지만*, 자세히 보면 전반부에는 `s
 
 7. *Run*을 눌러 W3Schools TryIt iframe 페이지에서 어떻게 보이는지 확인하라(fig-tableau-public-tryit-simple 참조). 때로는 복잡한 임베드 코드보다 단순한 iframe이 웹사이트에서 더 잘 작동한다.
 
-
 ![복잡한 임베드 코드가 웹사이트에서 작동하지 않으면 돌아가서 시각화 링크를 복사한 다음, 단순한 iframe으로 변환해 보라.](images/09-embed/tableau-public-tryit-simple.png)
 
 [Tableau Public 지원 페이지에서 iframe 임베드 방법](https://kb.tableau.com/articles/howto/embedding-tableau-public-views-in-iframes)에 대해 더 자세히 알아보라.
-
 
 이제 임베드 코드를 복사하고 필요한 경우 더 단순한 iframe으로 축소 편집하는 방법을 알게 되었을 것이다. 다음 섹션에서는 더 넓은 독자와 인터랙티브 시각화를 공유하기 위해 일반적인 웹사이트에 코드를 붙여넣는 방법을 배우겠다.
 
@@ -3263,8 +2975,7 @@ Datawrapper 임베드 코드는 *길지만*, 자세히 보면 전반부에는 `s
 #### 방법 A: 간단하지만 항상 신뢰할 수는 없음
 신형 블록 에디터가 탑재된 자체 호스팅 WordPress 5.0 이상의 버전을 사용 중이며 사이트에 대한 편집자 또는 관리자 권한이 있다고 가정한다. (이 방법은 저자 권한 이하에서는 안정적으로 작동하지 않는다.)
 
-1. 블록 에디터에서 *사용자 정의 HTML(custom HTML)* 블록을 선택하고 fig-wordpress-custom-html과 같이 임베드 코드나 iframe을 직접 삽입한다.  
-
+1. 블록 에디터에서 *사용자 정의 HTML(custom HTML)* 블록을 선택하고 fig-wordpress-custom-html과 같이 임베드 코드나 iframe을 직접 삽입한다.
 
 ![사용자 정의 HTML 블록에 임베드 코드나 iframe을 붙여넣는다.](images/09-embed/wordpress-custom-html.png)
 
@@ -3275,13 +2986,11 @@ Datawrapper 임베드 코드는 *길지만*, 자세히 보면 전반부에는 `s
 
 1. 먼저, 사이트 관리자가 fig-wordpress-iframe-plugin과 같이 [iframe 플러그인](https://wordpress.org/plugins/iframe/)을 설치하고 활성화해야 한다. 이 플러그인을 사용하면 저자가 `[iframe...]`과 같은 일반적인 형식의 대괄호로 둘러싸인 수정된 "숏코드(shortcode)" 형식으로 iframe 코드를 임베드할 수 있다.
 
-
 ![자체 호스팅 WordPress 사이트에서 *iframe* 플러그인을 설치하고 활성화한다.](images/09-embed/wordpress-iframe-plugin.png)
 
 2. WordPress 블록 에디터에서 *사용자 정의 HTML* 블록을 클릭하여 추가한다(또는 클래식 에디터에서는 *텍스트* 탭을 클릭하여 HTML 코드를 본다). 이전의 fig-wordpress-custom-html과 비슷한 형태여야 하는 임베드 코드나 iframe을 붙여넣는다.
 
 3. 처음 붙여넣은 코드에는 HTML iframe 태그의 시작 부분(`<iframe...`)과 끝 부분(`...></iframe>`)이 포함되어 있었을 것이다. 시작 태그의 꺾쇠괄호 기호(`<`)를 여는 대괄호(`[`)로 바꾸어 수정한다. 뒷부분은 닫는 꺾쇠괄호 기호와 끝 태그 전체(`> </iframe>`)를 지우고 이 두 가지를 하나의 닫는 대괄호(`]`)로 바꾸어 fig-wordpress-insert-brackets와 같이 만든다. 두 그림을 자세히 비교하여 이 작은 코드 편집이 어떻게 보이는지 확인해 보라.
-
 
 ![대괄호를 사용하여 앞부분과 뒷부분을 수정한다.](images/09-embed/wordpress-insert-brackets.jpg)
 
@@ -3304,17 +3013,16 @@ Weebly의 [외부 콘텐츠와 위젯을 임베드 코드로 추가](https://www
 
 이번 장에서는 iframe과 임베드 코드, 그리고 이를 활용해 기본 사이트에 있는 인터랙티브 데이터 시각화를 독자가 직접 관리하는 두 번째 웹사이트에 자연스럽게 표시하는 방법에 대해 배웠다. 이러한 개념은 다음 장에서 매우 유용하게 쓰일 텐데, 오픈소스 코드 템플릿을 GitHub 플랫폼에서 편집하고 호스팅하는 방법을 배우면서 해당 차트와 지도를 독자의 웹사이트에 매끄럽게 표시하기 위해 iframe을 만드는 법도 익히게 될 것이기 때문이다.
 
-
 <!-- BEGIN FILE: 10-github.Rmd -->
 
 ## GitHub로 코드 편집 및 호스팅하기
 이 책의 전반부에서는 Google이나 Tableau 같은 회사에서 제공하는 무료 드래그 앤 드롭 도구 플랫폼을 통해 인터랙티브 차트와 지도를 만들었다. 이러한 플랫폼은 초보자에게 아주 훌륭하지만 미리 설정된 도구로 인해 시각화를 디자인하고 맞춤 설정하는 옵션이 제한되며 데이터와 작업물을 호스팅하기 위해 해당 서버와 서비스 약관에 의존해야 한다. 만약 이들 회사가 도구나 약관을 변경하면 독자는 계정을 삭제하고 서비스를 바꾸는 것 외에는 다른 선택지가 거의 없으며 결과적으로 독자의 온라인 차트와 지도는 독자에게 깨진 링크로 표시될 것이다.
 
-이 책의 후반부에서는 큰 도약을 할 준비를 하라(우리가 모든 단계를 도와주겠다). 코드 템플릿을 복사하고, 편집하고, 호스팅하는 방법을 배우게 될 것이다. 이러한 템플릿은 독자가 데이터를 업로드하고 디자인을 수정하며 인터랙티브 차트와 지도를 직접 관리하는 웹사이트에 표시할 수 있게 해주는 미리 작성된 소프트웨어 명령어 모음이다. 사전 코딩 경험은 필요하지 않지만 코딩에 대한 *호기심*을 가지고 컴퓨터로 여러 가지 실험을 시도해 보려는 마음가짐이 있다면 큰 도움이 된다.
+이 책의 후반부에서는 큰 도약을 할 준비를 하라(우리가 모든 단계를 도와주겠다). 코드 템플릿을 복사하고 편집하고 호스팅하는 방법을 배우게 될 것이다. 이러한 템플릿은 독자가 데이터를 업로드하고 디자인을 수정하며 인터랙티브 차트와 지도를 직접 관리하는 웹사이트에 표시할 수 있게 해주는 미리 작성된 소프트웨어 명령어 모음이다. 사전 코딩 경험은 필요하지 않지만 코딩에 대한 *호기심*을 가지고 컴퓨터로 여러 가지 실험을 시도해 보려는 마음가짐이 있다면 큰 도움이 된다.
 
 코드 템플릿은 요리책의 레시피와 비슷하다. 독자가 주방에 서서 브라우니를 만들기 위해 우리가 공개적으로 공유한 즐겨 찾는 레시피를 보고 있다고 상상해 보라(맛있겠지!). 이 레시피는 `버터를 녹이고, 설탕을 추가하고, 코코아를 섞는다`는 3단계로 시작한다. 레시피가 곧 템플릿이라는 말은, 독자가 레시피를 그대로 따르거나 취향에 맞게 수정할 수 있다는 뜻이다. 예를 들어 우리의 레시피를 복사(또는 코더들의 용어로 "포크(fork)")해서 `호두 추가`라는 새로운 단계를 넣었다고 해보자. 만약 독자도 그 레시피를 공개적으로 공유한다면, 이제 브라우니에 견과류가 들어간 것을 강력히 선호하거나 싫어하는 사람 모두를 만족시킬 수 있는 두 가지 버전의 지침이 생기게 된다. (우리는 이 깊이 양극화된 논쟁에서 어느 편도 들지 않는다.)
 
-현재 코더들 사이에서 가장 인기 있는 요리책은 4,000만 명 이상의 사용자와 1억 개 이상의 레시피(또는 "코드 저장소(code repository)", 줄여서 "repo")를 보유한 [GitHub](https://github.com)이다. 무료 계정에 가입한 후 저장소를 비공개(마치 할머니의 비밀 레시피처럼)로 설정할지, 아니면 공개(우리가 아래에서 공유하는 것들처럼)로 설정할지 선택할 수 있다. GitHub는 기본적으로 공개를 목적으로 설계되었으므로, 다른 사람과 공유해서는 안 되는 기밀 사항이나 민감한 정보를 업로드하기 전에 한 번 더 신중히 생각하라. GitHub는 *오픈소스 코드(open-source code)* 공유를 장려한다. 이는 창작자가 자신이 선택한 라이선스 조건에 따라 다른 사람들이 이를 자유롭게 배포하고 수정할 수 있도록 허락한다는 의미다.
+현재 코더들 사이에서 가장 인기 있는 요리책은 4,000만 명 이상의 사용자와 1억 개 이상의 레시피(또는 "코드 저장소(code repository)", 줄여서 "repo")를 보유한 [GitHub](https://github.com)이다. 무료 계정에 가입한 후 저장소를 비공개(마치 할머니의 비밀 레시피처럼)로 설정할지, 아니면 공개(우리가 아래에서 공유하는 것들처럼)로 설정할지 선택할 수 있다. GitHub는 기본적으로 공개를 목적으로 설계되었으므로 다른 사람과 공유해서는 안 되는 기밀 사항이나 민감한 정보를 업로드하기 전에 한 번 더 신중히 생각하라. GitHub는 *오픈소스 코드(open-source code)* 공유를 장려한다. 이는 창작자가 자신이 선택한 라이선스 조건에 따라 다른 사람들이 이를 자유롭게 배포하고 수정할 수 있도록 허락한다는 의미다.
 
 새로운 저장소를 만들 때 GitHub는 [라이선스 선택(Choose a License)](https://choosealicense.com/)을 권유한다. 가장 인기 있는 오픈소스 소프트웨어 라이선스 두 가지는 매우 허용적인 [MIT 라이선스(MIT License)](https://choosealicense.com/licenses/mit/)와 수정 사항을 동일한 라이선스 하에 공유하도록 강제하는 [GNU 일반 공중 사용 허가서 버전 3(GNU General Public License version 3)](https://choosealicense.com/licenses/gpl-3.0/)이다. 후자의 버전은 종종 원본 코드의 모든 파생물이 대중에게 지속적으로 공개되도록 요구하는 *카피레프트(copyleft)* 라이선스로 설명되며 사적 소유를 지지하는 전통적인 *카피라이트(copyright)*와 대조된다. GitHub에서 다른 사람의 오픈소스 코드를 포크할 때는 그들이 선택한 라이선스 유형(있는 경우)을 확인하고 자신의 버전에도 이를 유지하며 해당 조건을 존중하라.
 
@@ -3337,11 +3045,9 @@ Weebly의 [외부 콘텐츠와 위젯을 임베드 코드로 추가](https://www
 
 독자의 목표는 이 간단한 인터랙티브 지도에 수정을 가해 독자만의 버전을 만드는 것이다(그림 70 참조).
 
-
 <iframe src="https://handsondataviz.github.io/leaflet-map-simple/" width="100%" height="400px" style="border:none;"></iframe>
 
 이 [간단한 인터랙티브 Leaflet 지도](https://handsondataviz.github.io/leaflet-map-simple/)의 독자만의 버전을 만들어 보라.
-
 
 1. [GitHub](https://github.com)에서 무료 계정을 만들라. 독자가 로봇이 아님을 증명하기 위한 간단한 퀴즈를 풀어야 할 수도 있다! 이메일에서 확인 메시지가 보이지 않으면 스팸 폴더를 확인해 보라.
 
@@ -3351,11 +3057,9 @@ Weebly의 [외부 콘텐츠와 위젯을 임베드 코드로 추가](https://www
 
 3. 초록색 *이 템플릿 사용하기(Use this template)* 버튼을 클릭하여 저장소의 독자만의 복사본을 만들라(그림 71 참조).
 
-
 ![*이 템플릿 사용하기(Use this template)*를 클릭하여 독자만의 복사본을 만들라.](images/10-github/leaflet-simple-template.png)
 
 4. 다음 화면에서 소유자로 독자의 계정이 표시될 것이다. 저장소 복사본 이름을 우리와 동일하게 `leaflet-map-simple`로 지정하라(fig-leaflet-simple-name 참조). 하단의 초록색 *템플릿에서 저장소 만들기(Create repository from template)* 버튼을 클릭하라.
-
 
 ![복사한 저장소 이름을 `leaflet-map-simple`로 지정하라.](images/10-github/leaflet-simple-name.jpg)
 
@@ -3369,13 +3073,11 @@ Weebly의 [외부 콘텐츠와 위젯을 임베드 코드로 추가](https://www
 
 5. `index.html` 파일을 클릭하여 코드를 본다(fig-leaflet-simple-index 참조).
 
-
 ![index.html 파일을 클릭하여 코드를 확인하라.](images/10-github/leaflet-simple-index.png)
 
 처음 컴퓨터 코드를 본다면 압도당하는 느낌이 들 수 있지만 안심하라! 어떤 작업이 이루어지는지 설명하기 위해 여러 개의 "코드 주석(code comments)"을 삽입해 두었다. 첫 번째 코드 블록은 웹 브라우저에 페이지 나머지 부분의 형식을 어떻게 적용할지 알려준다. 두 번째 블록은 대화형 지도를 구성하는 오픈소스 소프트웨어인 [Leaflet](https://leafletjs.com) 코드 라이브러리를 로드하도록 브라우저에 지시한다. 세 번째 블록은 화면에서 지도와 제목이 표시될 위치를 설명한다. 좋은 소식은 이 코드 블록들을 전혀 건드릴 필요가 없다는 것이다. 그냥 그대로 두면 된다. 하지만 그 아래에 있는 코드 몇 줄은 수정하고 싶을 것이다.
 
 6. 코드를 편집하려면 우측 상단의 연필 기호를 클릭한다(그림 72 참조).
-
 
 ![코드를 편집하려면 연필 기호를 클릭하라.](images/10-github/leaflet-simple-edit.png)
 
@@ -3384,7 +3086,6 @@ Weebly의 [외부 콘텐츠와 위젯을 임베드 코드로 추가](https://www
 7. `<div id="map-title">EDIT your map title</div>` 줄에서 `EDIT your map title`이라는 단어 대신 독자의 새로운 지도 제목을 입력하라. 양쪽 `< >` 기호 안의 HTML 태그를 지우지 않도록 조심하라.
 
 8. 편집 내용을 저장하려면 페이지 맨 아래로 스크롤하여 초록색 *변경 사항 커밋(Commit Changes)* 버튼을 클릭한다(fig-leaflet-simple-commit 참조).
-
 
 ![초록색 *변경 사항 커밋(Commit Changes)* 버튼을 클릭하여 수정한 내용을 저장하라.](images/10-github/leaflet-simple-commit.png)
 
@@ -3396,18 +3097,15 @@ Weebly의 [외부 콘텐츠와 위젯을 임베드 코드로 추가](https://www
 
 9. GitHub Pages에 접속하려면 저장소 페이지 맨 위로 스크롤하고 그림 73과 같이 *설정(Settings)* 버튼을 클릭한다.
 
-
 ![*설정(Settings)* 버튼을 클릭하여 GitHub Pages에 접근하고 결과물을 웹에 게시하라.](images/10-github/leaflet-simple-settings.png)
 
 10. 설정 화면 좌측 메뉴에서 Pages 탭으로 이동한다. Pages 탭에서 출처(*Source*)를 *None*에서 *main*으로 변경하고 가운데의 기본 옵션인 */(root)*를 유지한 다음 fig-leaflet-github-pages-main과 같이 *저장(Save)*을 누른다. 이 단계는 웹 주소만 알면 누구나 브라우저에서 접근할 수 있는 공개 웹에 실시간 지도를 게시하도록 GitHub에 지시하는 것이다.
-
 
 ![*설정(Settings)*에서 *GitHub Pages*로 이동하여 출처를 *None*에서 *Main*으로 변경하라.](images/10-github/leaflet-github-pages-main.png)
 
 팁: 2020년 흑인의 생명도 소중하다(Black Lives Matter) 운동에 대응하여 [GitHub는 기본 브랜치의 이름을 변경](https://github.com/github/renaming)하여 컴퓨터 과학에서 흔히 쓰이던 [주인-노예 메타포(master-slave metaphor)](https://en.wikipedia.org/wiki/Master/slave_%28technology%29)인 *master*를 *main*으로 바꿨다.
 
 11. 페이지가 자동으로 새로고침되며 온라인에 게시된 실시간 지도의 웹 주소가 표시될 것이다. 해당 링크를 마우스 오른쪽 버튼으로 클릭하고 새 브라우저 탭에서 연다(fig-leaflet-github-pages-link 참조).
-
 
 ![*GitHub Pages*의 *설정(Settings)*에서 게시된 지도 링크를 우클릭하여 새 탭에서 여라.](images/10-github/leaflet-github-pages-link.png)
 
@@ -3438,11 +3136,9 @@ Weebly의 [외부 콘텐츠와 위젯을 임베드 코드로 추가](https://www
 
 13. GitHub 저장소가 열려 있는 첫 번째 브라우저 탭으로 돌아가, 상단의 저장소 제목을 클릭해 저장소 홈 페이지로 돌아간다(fig-leaflet-click-title 참조).
 
-
 ![첫 번째 브라우저 탭에서 저장소 제목을 클릭하라.](images/10-github/leaflet-click-title.png)
 
 14. 저장소 페이지에서 `README.md` 파일을 클릭해 열고 다시 연필 버튼을 눌러 편집한다(fig-leaflet-paste-link 참조). *(replace with link to your site)*라는 레이블 아래에 독자의 실시간 웹 링크를 붙여넣고 아래로 스크롤하여 변경 사항을 커밋한다.
-
 
 ![`README` 파일을 열고 편집하여 실시간 지도에 대한 링크를 붙여넣으라.](images/10-github/leaflet-paste-link.png)
 
@@ -3519,13 +3215,11 @@ L.marker([41.77, -72.69]).addTo(map) // EDIT marker coordinates
 
 1. fig-repo-code-download와 같이 저장소에서 *Code > Download Zip* 드롭다운 메뉴 버튼을 클릭한다. 브라우저가 저장소 내용물이 포함된 압축 폴더(zip 폴더)를 로컬 컴퓨터로 다운로드할 것이며 저장할 위치를 물어볼 수 있다. 위치를 결정하고 확인(OK)을 클릭한다.
 
-
 ![*Code*를 클릭하고 *Download Zip*을 선택하여 컴퓨터에 저장소의 압축 폴더를 생성한다.](images/10-github/repo-code-download.png)
 
 2. 컴퓨터에 폴더를 저장한 위치로 이동한다. 파일 이름은 `.zip`으로 끝나야 하며 이 폴더를 두 번 클릭하여 "압축 해제(unzip)" 해야 한다. 압축을 해제하면 저장소 파일이 포함된 새로운 폴더가 나타나는데, 그 이름은 `REPOSITORY-BRANCH` 형식으로 되어 있다(예: `leaflet-map-simple`과 같은 저장소 이름 및 `main`과 같은 브랜치 이름). 이 중 하나가 `index.html` 파일로, 몇 단계 뒤에 사용할 것이다.
 
 3. 웹 브라우저에서 GitHub 계정으로 다시 돌아와 계정의 우측 상단 모서리에 있는 더하기(+) 기호를 클릭하고 fig-repo-create-new와 같이 *새 저장소(New repository)*를 선택한다.
-
 
 ![우측 상단 모서리의 더하기(+) 기호를 클릭하여 새 저장소를 만든다.](images/10-github/repo-create-new.png)
 
@@ -3533,8 +3227,7 @@ L.marker([41.77, -72.69]).addTo(map) // EDIT marker coordinates
 
 다음 단계를 간소화하기 위해 *README로 이 저장소 초기화하기(Initialize this repository with a README)* 상자를 선택한다.
 
-또한 업로드할 코드에 맞는 라이선스를 선택해야 하는데, 이 경우 *MIT 라이선스(MIT License)*가 해당한다. 다른 필드는 선택 사항이다. 설정이 끝나면 하단의 초록색 *저장소 만들기(Create Repository)* 버튼을 클릭한다(fig-repo-create-options 참조).
-
+업로드할 코드에 맞는 라이선스를 선택해야 하는데, 이 경우 *MIT 라이선스(MIT License)*가 해당한다. 다른 필드는 선택 사항이다. 설정이 끝나면 하단의 초록색 *저장소 만들기(Create Repository)* 버튼을 클릭한다(fig-repo-create-options 참조).
 
 ![새 저장소 이름을 *practice*로 지정하고 *README로 이 저장소 초기화하기* 상자를 체크한 다음, 업로드할 코드에 맞게 *라이선스 추가(Add a license)* (MIT 선택)를 선택한다.](images/10-github/repo-create-options.png)
 
@@ -3542,11 +3235,9 @@ L.marker([41.77, -72.69]).addTo(map) // EDIT marker coordinates
 
 5. 새로운 저장소 홈 페이지의 화면 가운데쯤에 있는 *파일 추가 > 파일 업로드(Add File > Upload Files)* 드롭다운 메뉴 버튼을 클릭한다(fig-repo-upload-files 참조).
 
-
 ![*파일 업로드(Upload Files)* 버튼을 클릭한다.](images/10-github/repo-upload-files.png)
 
 6. 로컬 컴퓨터에서 이전에 다운로드하고 압축을 풀었던 저장소 폴더 내부의 `index.html` 파일을 브라우저의 GitHub 저장소 업로드 화면으로 드래그 앤 드롭한다(그림 74 참조). 새 저장소에는 이미 `LICENSE`와 `README.md`가 포함되어 있으므로 이 두 파일은 업로드하지 마라. 아래로 스크롤하여 초록색 *변경 사항 커밋(Commit Changes)* 버튼을 클릭한다.
-
 
 ![`index.html` 파일을 업로드 화면으로 드래그 앤 드롭한다.](images/10-github/repo-drag-index-annotated.png)
 
@@ -3555,7 +3246,6 @@ L.marker([41.77, -72.69]).addTo(map) // EDIT marker coordinates
 이 장의 간단한 Leaflet 지도 템플릿 복사, 편집, 호스팅하기 섹션에서 설명한 대로 선택적으로 GitHub Pages를 사용하여 코드의 실시간 버전을 온라인에 게시할 수 있으며 이 실시간 버전 링크를 저장소 상단과 README.md 파일에 붙여넣을 수 있다.
 
 7. 이것은 단지 `practice` 저장소일 뿐이므로 GitHub에서 삭제해 보자. 브라우저의 저장소 화면에서 우측 상단의 *설정(Settings)* 버튼을 클릭하고 맨 아래의 *위험 구역(Danger Zone)*까지 스크롤하여 *이 저장소 삭제(Delete this repository)*를 클릭한다(fig-repo-delete 참조). GitHub는 저장소를 정말로 삭제하고자 하는지, 독자가 술 취한 브라우니 요리사가 아님을 증명하기 위해 사용자 이름과 저장소 이름을 입력하도록 요구할 것이다.
-
 
 ![저장소 삭제 버튼을 클릭하면, GitHub는 확인을 위해 사용자 이름과 저장소 이름을 입력하라고 요구한다.](images/10-github/repo-delete.jpg)
 
@@ -3572,56 +3262,45 @@ GitHub Desktop을 활용하여 `leaflet-map-simple` 템플릿의 복사본을 �
 
 1. 로컬 컴퓨터에 복사할 GitHub 웹 저장소로 이동한다. 간단한 Leaflet 지도 템플릿 복사, 편집, 호스팅하기 섹션에서 앞서 생성한 저장소에 접근하기 위해 브라우저에 `https://github.com/USERNAME/leaflet-map-simple` 주소(독자의 GitHub 사용자 이름으로 대체)를 입력하라. 그리고 fig-desktop-open에서 보는 바와 같이 화면 가운데쯤의 *Code > Open with GitHub Desktop* 드롭다운 메뉴 버튼을 클릭한다. 다음 화면에서 GitHub Desktop 웹 페이지 링크가 표시되며 해당 앱을 다운로드하고 설치해야 한다.
 
-
 ![웹의 GitHub 저장소에서 *Code*를 클릭하고 *Open with GitHub Desktop*을 선택해 GitHub Desktop을 다운로드하고 설치한다.](images/10-github/desktop-open.png)
 
 2. 처음으로 GitHub Desktop을 열면, 앞서 본 장에서 생성했던 독자의 GitHub 웹 계정을 연동시켜야 한다. 시작(Welcome) 화면에서 fig-desktop-signin과 같이 파란색의 *Sign in to GitHub.com* 버튼을 누른 다음 GitHub 사용자 이름과 비밀번호로 로그인한다. 그다음 화면에서 GitHub는 초록색의 *Authorize desktop* 버튼을 눌러 계정 연결을 허가할지 물어볼 것이다.
-
 
 ![파란색 *Sign in to GitHub.com* 버튼을 눌러 GitHub Desktop과 독자의 GitHub 계정을 연결하라.](images/10-github/desktop-signin.png)
 
 3. 이어지는 설정 화면에서 GitHub Desktop은 GitHub의 기반 소프트웨어인 Git을 환경설정하라고 요구할 것이다. 사용자 이름이 제대로 표시되는지 확인하고 *Continue* 버튼을 클릭하라(fig-desktop-configure 참조).
 
-
 ![*Continue* 버튼을 클릭해 GitHub Desktop이 귀하의 GitHub 계정으로 커밋을 전송할 수 있도록 허용한다.](images/10-github/desktop-configure.png)
 
 4. GitHub Desktop의 "Let's Get Started" 화면에서 오른쪽의 *Your Repositories*를 눌러 독자의 `leaflet-map-sample`을 선택한 다음, 더 아래쪽에 있는 파란색 버튼을 눌러 저장소를 로컬 컴퓨터로 *복제(Clone)*한다(그림 75 참조).
-
 
 ![독자의 *leaflet-map-simple* 저장소를 선택한 다음 파란색 *Clone* 버튼을 클릭해 이를 로컬 컴퓨터에 복제하라.](images/10-github/desktop-start-annotated.png)
 
 5. 저장소를 클론(clone)할 때, GitHub Desktop은 로컬 경로(Local Path), 즉 로컬 컴퓨터 어디에 GitHub 저장소 복사본을 보관할지 물어본다(fig-desktop-clone-path 참조). 나중에 찾아야 하므로 *Clone* 버튼을 클릭하기 전에 이 경로를 꼭 기억해두라.
 
-
 ![컴퓨터에 저장소를 보관할 로컬 경로(Local Path)를 선택하고 *Clone*을 클릭한다.](images/10-github/desktop-clone-path.png)
 
 6. 다음 화면에서 GitHub Desktop이 "이 포크를 어떻게 활용할 계획이신가요(How are you planning to use this fork)?"라고 물을 수도 있다. 여기서 기본 항목인 "상위 프로젝트에 기여(To contribute to the parent project)"를 선택하고 *Continue*를 누르라. 이는 편집 내용을 다시 귀하의 GitHub 웹 계정으로 보내겠다는 뜻이다(fig-desktop-fork 참조).
-
 
 ![이 포크를 어떻게 활용할 것인지 묻는다면 기본값인 *To contribute to the parent project*를 선택하고 *Continue*를 누른다.](images/10-github/desktop-fork.png)
 
 7. 이제 GitHub 저장소 복사본이 GitHub 웹 계정과 로컬 컴퓨터 이렇게 두 군데에 존재하게 된다(fig-desktop-finder 참조). 화면 구성은 사용 중인 운영체제(Windows 혹은 Mac)와 파일을 저장하도록 지정한 로컬 경로에 따라 다르게 보일 수 있다.
 
-
 ![이제 귀하의 저장소 복사본 두 개가 준비되었다. 하나는 GitHub 온라인 계정(왼쪽)에, 다른 하나는 로컬 컴퓨터(오른쪽, Mac의 Finder 기준)에 있다. Windows 환경의 화면은 이와 다르다.](images/10-github/desktop-finder.jpg)
 
 8. 로컬 컴퓨터의 코드를 수정하기 앞서 [Pulsar](https://pulsar-edit.dev) 같은 자신이 선호하는 코드 에디터를 다운로드 및 설치하라. 그런 뒤 GitHub Desktop 화면으로 돌아가서 'Current Repository(현재 저장소)'가 `leaflet-map-simple`인지 확인한 후, 그림 76과 같이 *Open in Editor* 버튼을 클릭하라(그림은 이전에 많이 쓰던 Atom 에디터를 보여준다).
-
 
 ![GitHub Desktop에서 'Current Repository'를 확인한 후 *Open in Editor* 버튼을 클릭하여 코드를 수정하라.](images/10-github/desktop-atom-annotated.png)
 
 9. 잘 디자인된 코드 에디터는 프로젝트 형태로 전체 저장소를 열어준다. 좌측 창에서 파일을 클릭하여 새 탭으로 열어 코드를 확인하고 고칠 수 있다(그림 77 참조). `index.html` 파일을 열고 22번째 줄 근처의 지도 제목을 수정한 뒤 작업을 저장하라.
 
-
 ![잘 디자인된 코드 에디터는 프로젝트 형식으로 저장소를 열고 파일들을 클릭하여 코드를 확인할 수 있게 한다. 지도의 제목을 수정하라.](images/10-github/atom-project-annotated.png)
 
 10. 코드 수정을 저장한 뒤에는 코드 에디터의 작업 공간(workspace)을 정리하는 버릇을 들이는 것이 좋다. 열려 있는 현재 프로젝트에서 우클릭한 후 메뉴의 *Remove Project Folder*를 선택하라(그림 78 참조). 나중에 에디터를 다시 열 때는 우클릭하여 *Add Project Folder*를 누른 뒤 독자의 로컬 컴퓨터에 복사해 둔 GitHub 저장소 중 어느 것이든 선택할 수 있다.
 
-
 ![코드 에디터 작업 공간을 정리하기 위해 마우스 오른쪽 버튼을 누르고 *Remove Project Folder*를 클릭하라.](images/10-github/atom-remove-project-annotated.png)
 
-11. 로컬 컴퓨터 상에서 지도 코드를 고쳤으니, GitHub로 코드를 올리기 전에 결과물을 미리 테스트해 보자. 컴퓨터에 저장소를 저장했던 경로로 찾아가서 `index.html` 파일 위에 마우스 오른쪽 버튼을 클릭하고 '다음으로 열기(Open With)'를 누른 뒤 자신이 평소 쓰는 웹 브라우저를 선택하라(그림 79 참조).  
-
+11. 로컬 컴퓨터 상에서 지도 코드를 고쳤으니, GitHub로 코드를 올리기 전에 결과물을 미리 테스트해 보자. 컴퓨터에 저장소를 저장했던 경로로 찾아가서 `index.html` 파일 위에 마우스 오른쪽 버튼을 클릭하고 '다음으로 열기(Open With)'를 누른 뒤 자신이 평소 쓰는 웹 브라우저를 선택하라(그림 79 참조).
 
 ![로컬 컴퓨터의 index.html 파일 위에서 마우스 우클릭을 한 다음 브라우저로 열어서 수정 사항을 확인하라.](images/10-github/finder-open-with.png)
 
@@ -3630,18 +3309,15 @@ GitHub Desktop을 활용하여 `leaflet-map-simple` 템플릿의 복사본을 �
 사이드바: 복잡한 웹 코드를 화면에 구현하기 위해 로컬 웹 서버 실행하기
 독자의 로컬 브라우저에서 특정 11장의 Chart.js 혹은 Highcharts 템플릿, 12장의 Leaflet 템플릿을 비롯해 여러 복잡한 코드가 포함된 템플릿들을 제대로 표시하려면 로컬 컴퓨터에 작은 웹 서버를 구축해야 오류 없이 제대로 볼 수 있다. Mac 및 Windows 사용자는 이 [Python 다운로드 사이트](https://www.python.org/downloads/)에서 받을 수 있는 무료 Python 코드 라이브러리(버전 3 이상)에 내장된 웹 서버를 손쉽게 실행할 수 있다. 첫 번째로, [Mac 터미널 애플리케이션](https://support.apple.com/guide/terminal/welcome/mac)이나 [Windows 터미널 애플리케이션](https://apps.microsoft.com/detail/9n0dx20hk701)을 열고 다음의 명령어를 입력하라: `python -m http.server`. 두 번째로, 선호하는 웹 브라우저를 열어 검색창에 로컬 컴퓨터 주소인 `localhost:8000`을 입력하라. 이어서 로컬 컴퓨터의 폴더 색인이 보일 텐데, 그림 80에서 볼 수 있듯 미리 보기 하려던 웹 코드가 있는 폴더로 이동한다. 잘 안된다면 [Real Python 도움말 페이지](https://realpython.com/python-http-server/)를 살펴보라. 작업이 다 끝나면 CTRL+C를 입력하여 터미널을 종료한 다음 웹 브라우저를 종료하면 된다.
 
-
 ![테스트 중에 좀 더 복잡한 웹 코드를 표시하기 위한 로컬 웹 서버를 구축하려면, 터미널(왼쪽)에 *python -m http.server*를 입력하고 브라우저(오른쪽)에 *localhost:8000*을 입력하라.](images/10-github/terminal-server-annotated.png)
 
 이제 앞서 GitHub Desktop 설정 당시에 연동했던 귀하의 GitHub 웹 계정으로 수정 사항들을 전송해 본다.
 
 12. GitHub Desktop으로 들어가서 현재 저장소(Current Repo)가 `leaflet-map-simple`인지 확인하면 화면에 독자의 코드 수정 요약이 표시될 것이다. 다음과 같은 두 가지 단계를 거친다. 먼저 하단의 파란색 *Commit* 버튼을 클릭하여 수정된 사항을 로컬 저장소에 저장한다. (여러 파일을 수정했다면, 작업 내역 추적을 돕기 위해 GitHub Desktop이 수정 사항에 대한 요약을 적도록 요구할 것이다.) 그 후 파란색 *Push origin* 버튼을 눌러 GitHub 웹 계정에 있는 상위 저장소로 해당 수정 사항을 복사해 전송한다. 이 2단계 과정은 그림 81에 잘 나와 있다.
 
-
 <video src="images/10-github/desktop-commit-push.mp4" width="100%" height="500px" style="border:none;" autoplay loop muted playsinline></video>
 
 이 [애니메이션 GIF](https://handsondataviz.org/images/10-github/desktop-commit-push.gif)에 묘사된 2단계 과정을 통해 *Commit*을 누른 다음 *Push origin*을 클릭해 독자의 로컬 컴퓨터에서 GitHub 웹 계정으로 수정 내역을 저장하고 복사하라.
-
 
 축하한다! 독자는 GitHub 계정에서 출발하여 로컬 컴퓨터로 왔다가 다시 GitHub로 되돌아가는 코드의 둥근 여정을 훌륭하게 완주했다. 아까 GitHub Pages 설정을 활용하여 코드의 온라인 버전을 만들었으니 공개 웹 사이트에 바뀐 지도 제목이 나타났는지 확인해 보라. 설정했던 주소 형식은 `https://USERNAME.github.io/REPOSITORY`이며 독자의 GitHub 사용자 이름과 저장소 이름으로 대체해야 한다.
 
@@ -3650,7 +3326,6 @@ GitHub Desktop을 활용하여 `leaflet-map-simple` 템플릿의 복사본을 �
 팁: Pulsar에는 코드를 편집하는 데 도움이 되는 많은 내장 명령어가 있다. 첫 번째로 긴 코드 문자열들을 모니터 화면 크기에 맞게 자동으로 우측 여백을 조절해 주는 기능이 있다. *View > Toggle Soft Wrap* 기능을 켜면 된다. 두 번째는 코딩 언어를 자동으로 감지해 블록 지정한 텍스트를 실행 코드 상태 혹은 실행을 막는 주석 상태로 재빨리 전환하는 *Edit > Toggle Comments* 기능이다. 세 번째 명령어는 들여쓰기를 정돈하여 가독성을 높이는 *Edit > Lines > Auto Indent* 기능이다. 그리고 마지막으로 환경설정(Preferences) 메뉴를 통해 [Pulsar의 여타 패키지](https://web.pulsar-edit.dev)들을 많이 다운받아 사용할 수 있다.
 
 GitHub는 여러 사람이 함께 진행하는 협업 프로젝트를 다룰 때에도 매우 강력한 플랫폼이다. 여러 사람이 공유하는 저장소로 작업할 때, 한 작업자는 GitHub Desktop을 사용하여 로컬 컴퓨터로 최신 코드 버전을 "가져오기(pull)"한 다음 수정한 뒤(커밋) GitHub 온라인 저장소로 다시 "내보내기(push)" 할 수 있다. 물론 협업하는 동료 역시 동일한 저장소에 동시다발적으로 "풀(pull)"이나 "푸시(push)"를 할 수는 있겠지만 웬만하면 각자 다른 파일이나 별개의 영역 코드를 다루는 편이 복잡함을 피할 수 있다. 각자 어떤 부분을 수정했는지는 GitHub의 저장소 화면에서 *Code* 탭에 있는 특정 커밋을 눌러볼 때 녹색(추가)이나 붉은색(삭제)으로 한 줄씩 세밀히 살펴볼 수 있다(fig-compare-commits 참조).
-
 
 ![공유된 GitHub 저장소에서 다른 팀원이 남긴 커밋 내역을 확인해 보라.](images/10-github/compare-commits.png)
 
@@ -3661,7 +3336,6 @@ GitHub는 여러 사람이 함께 진행하는 협업 프로젝트를 다룰 때
 ### 요약
 독자가 코드를 포크하고 편집하고 라이브 코드로 공개 웹에 호스팅해 본 것이 이번이 처음이라면 프로그래머의 세계에 들어오신 것을 진심으로 환영한다! 아울러 GitHub가 이 모든 과정을 관리하고 타인과 무언가를 공유하기 위해 얼마나 강력하고 유용한 플랫폼인지 실감하셨길 바란다. 확실히 초심자들에게는 GitHub 웹 인터페이스의 환경이 더 만족스럽게 다가오겠지만 이후 11장의 Chart.js 및 Highcharts 코드 템플릿과 12장의 Leaflet 지도 템플릿에서는 GitHub Desktop이나 Atom 에디터와 같은 툴을 활용해야 코드 작성이 훨씬 수월하다는 점을 느끼실 것이다. 자 이제 이 새로 얻게 된 코딩 스킬을 통해 향후 다음 2개 챕터에서 좀 더 본격적이고 사용자 입맛에 맞는 맞춤형 차트와 지도를 제작해 보자.
 
-
 <!-- BEGIN FILE: 11-chartcode.Rmd -->
 
 ## Chart.js 및 Highcharts 템플릿
@@ -3669,7 +3343,7 @@ GitHub는 여러 사람이 함께 진행하는 협업 프로젝트를 다룰 때
 6장: 데이터 차트 만들기(Chart Your Data)에서는 Google Sheets, Datawrapper, Tableau Public과 같은 인터랙티브 차트를 구축하기 위한 강력한 드래그 앤 드롭 툴들을 둘러보았다.
 
 본 장에서는 대중적으로 널리 쓰이는 두 종류의 자바스크립트 라이브러리인 [Chart.js](https://www.chartjs.org/)와 [Highcharts](https://www.highcharts.com/)를 사용하여 어떻게 인터랙티브 차트를 그릴 수 있는지 알아본다.
-다만 우리는 독자가 자바스크립트나 타 프로그래밍 언어에 대한 전문적인 지식을 지니고 있을 거라 전제하진 않으므로, 독자 본인의 GitHub 계정으로 복사해서 데이터 파일만 교체하면 코드 한 줄 손대지 않고도 웹상에 떡 하니 결과물을 만들어 낼 수 있는 템플릿들을 준비해 놓았다. 그러나 한편으로 코딩 세계에 호기심 가득한 분들을 위해 템플릿 안의 자바스크립트 코드를 좀 더 커스터마이징 하는 방법도 함께 알려드릴 생각이다.
+다만 우리는 독자가 자바스크립트나 타 프로그래밍 언어에 대한 전문적인 지식을 지니고 있을 거라 전제하진 않으므로 독자 본인의 GitHub 계정으로 복사해서 데이터 파일만 교체하면 코드 한 줄 손대지 않고도 웹상에 떡 하니 결과물을 만들어 낼 수 있는 템플릿들을 준비해 놓았다. 그러나 한편으로 코딩 세계에 호기심 가득한 분들을 위해 템플릿 안의 자바스크립트 코드를 좀 더 커스터마이징 하는 방법도 함께 알려드릴 생각이다.
 
 그런데 'Datawrapper나 Tableau같이 쓰기 쉽고 편리한 툴 대신 왜 굳이 자바스크립트 방식을 고집해야 하느냐'라고 의문을 가질 분들도 있을 것이다. 여기엔 몇 가지 이유가 있다. 일단 자바스크립트 코드는 처음 맞닥뜨렸을 때 엄청난 두려움과 압도당할 것 같은 위압감을 줄 수 있긴 하지만 막상 적응하고 나면 제3의 업체가 제공하는 그 어떠한 툴과 비교해도 색상, 여백 지정(padding), 인터랙티브 효과, 다방면의 데이터 처리 등에서 극강의 자율성과 커스터마이징을 자랑한다. 더욱이 그 어떤 앱이나 서비스도 언제까지고 무료 혜택과 프리 티어를 평생 보장할 것이라 확신할 수 없지만 이들 오픈 소스 툴들은 코드의 업데이트를 관리하는 이들이 존재하는 한 계속해서 공짜로, 언제나 우리의 곁을 지킬 것이기 때문이다.
 
@@ -3686,25 +3360,20 @@ GitHub는 여러 사람이 함께 진행하는 협업 프로젝트를 다룰 때
 | 산점도 차트(Scatter Chart)<br> ![](images/11-chartcode/tablechartjs-scatter.png) | 각 데이터의 상관관계 유무를 확인하고자 두 묶음의 데이터 세트가 지니는 관계성을 X축, Y축 좌표 내에 표시할 때 쓰임.<br>파워 툴: Chart.js 템플릿과 코드를 이용해 CSV 데이터로 산점도를 그리는 튜토리얼 |
 | 버블 차트(Bubble Chart)<br> ![](images/11-chartcode/tablechartjs-bubble.png) | 통상 X, Y 좌표 및 그곳에 맺힌 원(버블)의 색상이나 반경의 크기에 따라 세 개에서 네 개에 달하는 데이터 세트가 지니는 연관관계를 보여줄 때 사용함. <br>파워 툴: Chart.js 템플릿 및 코드로 CSV 데이터 기반 버블 차트 그리기 튜토리얼 |
 
-: 차트 코드 템플릿, 활용 방안, 및 튜토리얼 안내 
-
-
+: 차트 코드 템플릿, 활용 방안, 및 튜토리얼 안내
 
 ## Chart.js로 그리는 막대 혹은 컬럼형 차트
 이번 섹션에서는 독자가 Chart.js를 이용해 어떻게 막대 및 컬럼 형태의 차트를 그려낼 수 있는지 보여드리고자 한다. 구체적인 방법을 살펴보기 위해, 우리는 CSV 파일로부터 데이터를 끄집어내는 방식으로 Chart.js 코드 템플릿을 활용해 볼 예정이다. 완성본의 예시는 그림 82에 제시된 차트를 참조해 주라. 해당 컬럼 차트는 2018-2019학년도 코네티컷주의 5개 학군에서 영어를 배우는 비영어권 학생 수를 보여준다.
 
-
 <iframe src="https://handsondataviz.github.io/chartjs-bar/index.html" width="100%" height="500px" style="border:none;"></iframe>
 
 Chart.js 기반 막대 차트: [인터랙티브 버전 보기](https://handsondataviz.github.io/chartjs-bar/index.html).
-
 
 우리가 배포한 Chart.js 템플릿과 CSV 데이터를 토대로 나만의 멋진 막대 혹은 컬럼 형태 차트를 만들고자 한다면 다음 순서를 따르라.
 
 1. 그림 82의 차트 생성 코드를 담고 있는 [우리의 GitHub 저장소](https://github.com/HandsOnDataViz/chartjs-bar)로 가셔서 귀하의 계정으로 로그인한 뒤, *이 템플릿 사용하기(Use this template)* 버튼을 꾹 눌러 마음껏 코드를 수정할 수 있는 복사본을 생성하라.
 
 참고: 만약 GitHub 사용법이 가물가물하시다면 10장: GitHub로 코드 편집 및 호스팅하기 챕터로 잠시 다녀오길 권장한다.
-
 
 해당 저장소 안에는 차트 제작과 관련된 세 가지 핵심 파일들이 수록되어 있다.
 
@@ -3777,11 +3446,9 @@ var SHOW_LEGEND = true;
 ## Chart.js 기반 오차 막대형 차트
 만약 귀하의 데이터에 뭔가 불확실성(오차 한계, margin of error 등)이 녹아져 있다면 오차 막대 디자인 요소(error bars)를 이용해 그 시각화의 불명확함마저 솔직하게 노출하는 편을 권장한다. 아래 그림 83에 제시된 막대형 템플릿의 경우 콜로라도주 전체, 볼더 카운티, 볼더시, 그리고 해당 도시 내의 특정 통계청(census tract) 구역 등 각기 다른 규모의 여러 인구 지리통계 구획마다 측정된 중앙 소득(median)과 평균(mean) 수치를 함께 표시하고 있다.
 
-
 <iframe src="https://handsondataviz.github.io/chartjs-templates/bar-chart-with-error-bars/index.html" width="100%" height="500px" style="border:none;"></iframe>
 
 오차 막대가 추가된 인터랙티브 Chart.js 막대 차트: [인터랙티브 버전 보기](https://handsondataviz.github.io/chartjs-error-bars/index.html).
-
 
 우리만의 고유한 Chart.js 템플릿을 활용해 오차 범위가 반영된 막대 및 컬럼 차트를 구축하고자 할 때, CSV 파일에서 어떻게 수치들을 뽑아내는지 다음 절차를 살펴보자.
 
@@ -3842,7 +3509,6 @@ var SHOW_LEGEND = true;
 
 더욱 고차원적인 설정이 필요하다면 이 [Chart.js 관련 공식 문서 모음집](https://www.chartjs.org/docs/latest/)을 참조하시기 바란다.
 
-
 ## Chart.js 기반 꺾은선 차트
 
 시간과 시간 사이에 벌어진 수치의 추이와 그 변화폭을 나타내야 할 때는 흔히 꺾은선형 차트를 사용하곤 한다.
@@ -3851,11 +3517,9 @@ var SHOW_LEGEND = true;
 그림 84에서 엿볼 수 있는 꺾은선 차트는 2012-2013학년도부터 시작하여 2018-19 학년도 사이에 벌어진 코네티컷주의 특정 학군별 재학생 수의 증가와 감소 추이를 나타내 준다.
 각각의 꺾은선별로 구분된 색상이 매겨져 있어, 범례를 훑어보는 것만으로 각 학군 간의 차이와 경향성들을 대번에 포착해 낼 수 있다.
 
-
 <iframe src="https://handsondataviz.github.io/chartjs-line/" width="100%" height="500px" style="border:none;"></iframe>
 
 Chart.js 기반 인터랙티브 꺾은선 차트: [인터랙티브 버전 보기](https://handsondataviz.github.io/chartjs-line/).
-
 
 Chart.js와 준비해 둔 CSV 데이터 원본을 사용해 이 꺾은선 형태의 차트를 구현해 보고자 한다면 아래 지시 사항을 따르라.
 
@@ -3904,11 +3568,9 @@ var SHOW_LEGEND = true;
 
 비록 어느 형태의 차트이든지 간에 부가 설명을 곁들이는 주석 달기(annotations) 기법이 유용할 때가 많긴 하지만 특별히 꺾은선형 차트에서는 그 진가가 유감없이 발휘된다. 주석은 선과 선들이 지니는 역사적 배경 맥락을 짚어주고 급격히 솟구치거나 바닥으로 꺼지는 이상 지점에서의 숱한 질문들에 속 시원한 해답을 내려주는 역할을 담당한다. 그림 85에 있는 차트는 세계은행 자료를 근거로 1970년부터 2018년 사이의 캐나다와 호주의 항공 여객 교통량의 변화 추이를 그린 것이다. 자세히 뜯어보면 두 국가 공통으로 2009년 부근에 갑작스러운 수치 급감이 발생한 현상을 볼 수 있는데, 이는 주석을 통해 그것이 2008년에 촉발된 글로벌 금융 위기와 밀접한 연관이 있음을 넌지시 알려준다.
 
-
 <iframe src="https://handsondataviz.github.io/highcharts-line-annotated/index.html" width="100%" height="400px" style="border:none;"></iframe>
 
 Highcharts 기반의 주석 처리된 인터랙티브 차트: [인터랙티브 버전 보기](https://handsondataviz.github.io/highcharts-line-annotated/).
-
 
 다만 Chart.js는 이러한 주석(annotations) 기능을 구현하기가 다소 까다롭다. 따라서 이 실습에서는 Highcharts 라이브러리를 활용해 주석 달린 꺾은선 차트를 만든다. Highcharts 역시 앞서 살펴본 Chart.js 템플릿과 유사한 방식으로 동작하므로 쉽게 따라 할 수 있다.
 
@@ -3948,16 +3610,13 @@ var SHOW_LEGEND = true;
 
 만일 독자가 이 차트를 한 꺼풀 더 매만지며 개조해보고 싶다면 모든 종류의 설정과 속성값 기능들을 총망라한 [Highcharts API 관련 공식 매뉴얼 모음집](https://api.highcharts.com/highcharts/)을 파헤쳐 보기를 강력히 추천한다.
 
-
 ## Chart.js 기반 산점도 차트
 
 자, 지금까지 Highcharts의 유려한 퍼포먼스를 잠깐 구경하셨으니 이제 다시 Chart.js 고향으로 돌아와 매력적인 산점도(scatter chart) 인터랙티브 차트를 구축해 내는 과정을 훑어볼까 한다. 다들 잊지 않으셨겠지만 산점도(또는 *분산형 차트, scatterplots*)는 대개 2차원 이상의 데이터를 나열할 때 진가를 보인다. 그림 86에 표기된 산점도 표는 코네티컷 내 각 구역별 학군의 성적과 가구 소득 수준을 매칭시킨 것이다. x, y축으로 이어지는 두 가지 변수의 관계를 이용하면, 가계의 수입이 증가할수록 학생의 학업성취도가 어떻게 비례해서 올라가는지 손쉽게 파악할 수 있다.
 
-
 <iframe src="https://handsondataviz.github.io/chartjs-scatter/" width="100%" height="450px" style="border:none;"></iframe>
 
 Chart.js 기반 산점도 차트: [인터랙티브 버전 보기](https://handsondataviz.github.io/chartjs-scatter/).
-
 
 자신의 데이터 묶음을 토대로 CSV 연계형 Chart.js 산점도 템플릿을 요리하고자 한다면 아래 순서를 따르라.
 
@@ -4006,11 +3665,9 @@ var SHOW_GRID = true; // `true` to show the grid, `false` to hide
 
 아래 그림 87에 등장한 버블 차트를 뜯어보면 X축은 가구 중앙 소득액을 가리키고 Y축은 시험 점수 등급을 가리키는데 코네티컷 안의 6개 학군이 어떻게 포지셔닝 되는지를 단번에 조망하게 해 준다. 또한 원 크기(점 굵기)의 부피에 해당 구역 학생 인구라는 새로운 차원의 데이터 값도 할당했다. 다시 말해 원형 크기가 거대할수록 더 많은 재학생을 보유한 학교 구역이라는 뜻이다.
 
-
 <iframe src="https://handsondataviz.github.io/chartjs-bubble/" width="100%" height="500px" style="border:none;"></iframe>
 
 Chart.js 기반 인터랙티브 버블 차트: [인터랙티브 버전 보기](https://handsondataviz.github.io/chartjs-bubble/).
-
 
 독자의 데이터로 CSV 기반의 Chart.js 버블 차트를 생성하고 싶다면 아래 과정을 따라 해 보라.
 
@@ -4067,7 +3724,6 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 
 다음 장에서는 이번 장에서 다룬 차트 템플릿과 유사한 구조로 이루어진 Leaflet.js 기반 지도 템플릿을 살펴본다. 널리 쓰이는 오픈소스 지도 라이브러리인 Leaflet으로 GitHub를 통해 웹에 손쉽게 공유할 수 있는 완성도 높은 인터랙티브 지도를 만들 수 있다.
 
-
 <!-- BEGIN FILE: 12-leaflet.Rmd -->
 ## Leaflet 지도 템플릿
 7장: 데이터 지도 작성에서는 Google My Maps 및 Datawrapper와 같이 배우기 쉬운 드래그 앤 드롭 도구를 사용하여 몇 가지 기본적인 상호작용형 지도를 만드는 방법을 설명했다. 하지만 이러한 도구 플랫폼의 범위를 넘어 더 맞춤화되거나 고급화된 지도를 만들고 싶다면, 이 장에서 데스크톱이나 모바일 장치에서 상호작용형 지도를 표시하기 위한 강력한 오픈소스 라이브러리인 [Leaflet](https://leafletjs.com) 기반의 몇 가지 코드 템플릿을 제공한다. Leaflet은 10장의 GitHub에서 코드 편집 및 호스팅하기에서 처음 소개했다.
@@ -4089,25 +3745,21 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 | CSV 데이터가 포함된 Leaflet 검색 가능한 포인트 지도<br> ![](images/12-leaflet/tableleaflet-searchable-map.jpg) | 사용자가 이름이나 근접성으로 검색하거나 카테고리별로 필터링할 수 있는 여러 위치를 선택적 목록 보기와 함께 표시하는 데 가장 적합하다. DataMade의 [Derek Eder](https://derekeder.com/)가 개발했다.<br>튜토리얼이 포함된 템플릿: CSV가 포함된 Leaflet 검색 가능한 지도 |
 | 오픈 데이터 API가 포함된 Leaflet 지도<br> ![](images/12-leaflet/tableleaflet-open-data.jpg) | Socrata 및 기타 플랫폼과 같은 오픈 데이터 리포지토리에서 가장 최신 정보를 지속적으로 직접 가져오는 애플리케이션 프로그래밍 인터페이스(API)를 사용하여 자신만의 Leaflet 지도를 코딩하는 방법을 알아본다.<br>튜토리얼이 포함된 템플릿: 오픈 데이터 API가 포함된 Leaflet 지도 템플릿 |
 
-: 지도 코드 템플릿, 최적의 용도 및 튜토리얼 
-
+: 지도 코드 템플릿, 최적의 용도 및 튜토리얼
 
 ## Google Sheets를 활용한 Leaflet 지도
-모양을 맞춤 설정하거나 포인트, 폴리곤 또는 폴리라인 데이터의 조합을 표시해야 해서 드래그 앤 드롭 도구로는 쉽게 만들 수 없는 지도가 필요할 때가 있다. 한 가지 해결책은 Google Sheets를 활용한 Leaflet 지도 코드 템플릿을 기반으로 지도를 작성하는 것이다. 이 템플릿을 사용하면 사용자 지정 포인트 아이콘을 표시하고, 코로플레스(choropleth) 색상 팔레트를 선택하고, 그림 88 에 표시된 것처럼 다양한 지도 데이터 레이어의 조합을 쌓을 수 있다. 이 책의 이전 장들을 탐색해 보았다면, 이 템플릿은 초보 사용자에게 적합하다. 왜냐하면 그림 89에 표시된 것처럼 연결된 Google Sheet에 지도 데이터와 설정을 입력하고 GitHub 리포지토리의 폴더에 이미지나 지리적 파일을 업로드하기 때문이다. 입력한 모든 데이터는 1장의 도구 선택 방법 섹션에서 논의한 것처럼 향후 시각화 기술이 계속 진화함에 따라 쉽게 내보내고 다른 플랫폼으로 마이그레이션할 수 있다. 또한 지도 디자인은 반응형이므로 작은 화면이나 큰 화면에서도 보기 좋게 자동으로 크기가 조정된다. 마지막으로 Leaflet Maps 템플릿은 웹에서 매우 일반적인 코딩 언어인 JavaScript로 주로 작성된 유연한 오픈소스 소프트웨어를 기반으로 구축되었으므로, 개발자의 기술이나 지원이 있다면 더욱 맞춤 설정할 수 있다.
-
+모양을 맞춤 설정하거나 포인트, 폴리곤 또는 폴리라인 데이터의 조합을 표시해야 해서 드래그 앤 드롭 도구로는 쉽게 만들 수 없는 지도가 필요할 때가 있다. 한 가지 해결책은 Google Sheets를 활용한 Leaflet 지도 코드 템플릿을 기반으로 지도를 작성하는 것이다. 이 템플릿을 사용하면 사용자 지정 포인트 아이콘을 표시하고 코로플레스(choropleth) 색상 팔레트를 선택하고 그림 88 에 표시된 것처럼 다양한 지도 데이터 레이어의 조합을 쌓을 수 있다. 이 책의 이전 장들을 탐색해 보았다면, 이 템플릿은 초보 사용자에게 적합하다. 왜냐하면 그림 89에 표시된 것처럼 연결된 Google Sheet에 지도 데이터와 설정을 입력하고 GitHub 리포지토리의 폴더에 이미지나 지리적 파일을 업로드하기 때문이다. 입력한 모든 데이터는 1장의 도구 선택 방법 섹션에서 논의한 것처럼 향후 시각화 기술이 계속 진화함에 따라 쉽게 내보내고 다른 플랫폼으로 마이그레이션할 수 있다. 또한 지도 디자인은 반응형이므로 작은 화면이나 큰 화면에서도 보기 좋게 자동으로 크기가 조정된다. 마지막으로 Leaflet Maps 템플릿은 웹에서 매우 일반적인 코딩 언어인 JavaScript로 주로 작성된 유연한 오픈소스 소프트웨어를 기반으로 구축되었으므로 개발자의 기술이나 지원이 있다면 더욱 맞춤 설정할 수 있다.
 
 <iframe src="https://handsondataviz.github.io/leaflet-maps-with-google-sheets/" width="100%" height="500px" style="border:none;"></iframe>
 
 [Google Sheets를 활용한 대화형 Leaflet 지도](https://handsondataviz.github.io/leaflet-maps-with-google-sheets/)를 살펴보라. 이 데모 버전은 메인주와 플로리다주 간의 도시를 연결하는 걷기 및 자전거 경로인 East Coast Greenway를 보여준다. 2021년 기준으로 3,000마일 경로의 3분의 1 이상이 차량이 없는 트레일이다. 자세한 내용은 [공식 Greenway 지도](https://www.greenway.org/route-map)를 참조하라.
 
-
 <iframe src="https://docs.google.com/spreadsheets/d/1ZxvU8eGyuN9M8GxTU9acKVJv70iC3px_m3EVFsOHN9g/pubhtml?widget=true&amp;headers=false" width="100%" height="500px" style="border:none;"></iframe>
 
 위의 Leaflet Maps 데모에 데이터를 제공하는 [온라인 Google Sheet 템플릿](https://docs.google.com/spreadsheets/d/1ZxvU8eGyuN9M8GxTU9acKVJv70iC3px_m3EVFsOHN9g)을 본다.
 
-
 ### 튜토리얼 요구 사항 및 개요
-시작하기 전에 [Google 드라이브 계정](https://drive.google.com)이 있어야 하며 2장에 설명된 대로 Google Sheets에서 사본 만들기를 아는 것이 좋다. 또한 [GitHub 계정](https://github.com)이 있어야 하며 10장에 설명된 대로 GitHub로 코드 편집 및 호스팅하기를 아는 것이 좋다. 이전에 다루었던 단계를 설명하는 일부 스크린샷은 아래에서 생략되었으므로, 길을 잃었다면 해당 장으로 돌아가라.
+시작하기 전에 [Google 드라이브 계정](https://drive.google.com)이 있어야 하며 2장에 설명된 대로 Google Sheets에서 사본 만들기를 아는 것이 좋다. 또한 [GitHub 계정](https://github.com)이 있어야 하며 10장에 설명된 대로 GitHub로 코드 편집 및 호스팅하기를 아는 것이 좋다. 이전에 다루었던 단계를 설명하는 일부 스크린샷은 아래에서 생략되었으므로 길을 잃었다면 해당 장으로 돌아가라.
 
 이 튜토리얼에는 여러 단계가 포함되어 있으므로 전체적인 개요를 제공하기 위해 이 윤곽선을 만들었다. 첫 번째 부분에서는 GitHub용 템플릿과 연결된 Google Sheet용 템플릿의 사본 두 개를 만들고 게시한다.
 
@@ -4143,7 +3795,6 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 
 4. 새 코드 리포지토리 사본에서 오른쪽 상단의 *Settings* 버튼을 클릭하고 GitHub Pages 영역으로 쭉 아래로 스크롤한다. 그림 fig-leaflet-github-pages-main2 에 표시된 대로 드롭다운 메뉴에서 *Source*를 *None*에서 *Main*으로 변경하고 기본 `/(root)` 설정을 유지한 후 *Save*를 누른다. 이 단계는 누구나 웹 주소가 있으면 브라우저에서 액세스할 수 있는 공개 웹에 지도의 라이브 버전을 게시하도록 GitHub에 지시한다.
 
-
 ![*Settings*에서 *GitHub Pages*로 이동하여 소스를 *None*에서 *Main*으로 전환하고 *Save*한다.](images/12-leaflet/leaflet-github-pages-main.png)
 
 5. 다시 GitHub Pages 섹션으로 아래로 스크롤하여 게시된 웹 사이트에 대한 링크를 복사한다. 링크는 다음과 같은 형식으로 표시된다.
@@ -4155,7 +3806,6 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 7. 리포지토리 기본 페이지의 최상위 수준에서 README.md를 클릭하고 연필 아이콘을 클릭하여 이 파일을 편집한다.
 
 8. 그림 90 에 표시된 것처럼 *우리* 라이브 사이트에 대한 링크를 삭제하고 *사용자*의 게시된 사이트에 대한 링크를 붙여넣는다. 아래로 스크롤하여 변경 사항을 *Commit*한다.
-
 
 ![README 파일을 편집하여 *우리* 사이트에 대한 링크를 *사용자* 사이트에 대한 링크로 바꾼다.](images/12-leaflet/leaflet-readme-link-top.png)
 
@@ -4173,7 +3823,6 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 
 5. 그림 fig-sheets-publish 에 표시된 것처럼 브라우저 맨 위에서 Google Sheet 주소 또는 URL(일반적으로 `...XYZ/edit#gid=0`으로 끝남)을 복사한다. 이 템플릿에서는 약간 다른 주소인 *웹에 게시된* 주소(일반적으로 `...XYZ/pubhtml`로 끝남)는 복사하지 마라.
 
-
 ![*웹에 게시* 주소가 아니라 브라우저 상단의 Google Sheet 주소를 복사한다.](images/12-leaflet/sheets-publish-annotated.jpg)
 
 #### C) GitHub 리포지토리의 두 곳에 Google Sheet 브라우저 주소를 붙여넣는다
@@ -4183,11 +3832,9 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 
 2. 그림 91 에 표시된 것처럼 *사용자*의 Google Sheet 주소 또는 URL(일반적으로 `...XYZ/edit#gid=0`으로 끝남)을 붙여넣어 *우리* 기존 URL을 바꾼다. 작은따옴표나 끝의 세미콜론이 지워지지 않도록 *주의*하라. 아래로 스크롤하여 변경 사항을 *Commit*한다. Google API 키에 대한 자세한 지침은 아래에서 확인하라.
 
-
 ![\*우리\* URL을 대체할 \*사용자\*의 Google Sheet URL을 붙여넣는다.](images/12-leaflet/google-doc-url.png)
 
-3. 또한 참조하기 쉽도록 Google Sheet URL을 두 번째 장소에 붙여넣어 본다. GitHub 리포지토리에서 README.md 파일을 클릭하여 열고, 연필 기호를 클릭하여 편집하고, 그림 92 에 표시된 것처럼 *사용자*의 Google Sheet URL을 붙여넣어 *우리* 기존 URL을 바꾼다. 아래로 스크롤하여 변경 사항을 *Commit*한다.
-
+3. 또한 참조하기 쉽도록 Google Sheet URL을 두 번째 장소에 붙여넣어 본다. GitHub 리포지토리에서 README.md 파일을 클릭하여 열고 연필 기호를 클릭하여 편집하고 그림 92 에 표시된 것처럼 *사용자*의 Google Sheet URL을 붙여넣어 *우리* 기존 URL을 바꾼다. 아래로 스크롤하여 변경 사항을 *Commit*한다.
 
 ![README 파일을 편집하여 *우리* 사이트에 대한 링크를 *사용자* 사이트에 대한 링크로 바꾼다.](images/12-leaflet/leaflet-readme-link-bottom.png)
 
@@ -4208,7 +3855,6 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 
 팁: Google Sheet Options > Map Settings > Basemap Tiles의 기본 옵션은 CartoDB.Positron 베이스맵이다. [다른 Leaflet 베이스맵 제공업체](https://leaflet-extras.github.io/leaflet-providers/preview/)의 옵션을 선택하는 경우 해당 서비스를 사용하기 위해 [가입하고 API 키를 삽입](https://github.com/leaflet-extras/leaflet-providers#providers-requiring-registration)해야 할 수 있다. Stadia 베이스맵을 선택한 경우 그림 fig-stadia-domain 에 표시된 것처럼 [도메인 기반 인증을 사용하기 위해 계정에 가입](https://docs.stadiamaps.com/authentication)하라.
 
-
 ![Stadia 베이스맵 옵션을 선택하는 경우 도메인 기반 인증을 사용하도록 등록하라. 예를 들어 *handsondataviz.github.io*는 GitHub Pages의 데모 지도 도메인이다.](images/12-leaflet/stadia-domain.png)
 
 #### E) *Points* 탭에서 위치를 지오코딩하고 새 마커를 맞춤 설정한다
@@ -4220,7 +3866,6 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 - Icon Color: 마커 안의 아이콘 색상을 설정한다. 기본값은 `white`이며 어두운 색상의 마커 안에서 잘 어울린다.
 - Custom Size: 아래에서 자신만의 맞춤형 아이콘을 만들지 않는 한 공백으로 둔다.
 
-
 ![*Marker Icon*의 경우 `fa-ambulance`(오른쪽)와 같은 Font Awesome 무료 및 솔리드 아이콘 이름이나 `accessible`(왼쪽)과 같은 Material Icon 이름을 삽입한다.](images/12-leaflet/icon-combined-annotated.png)
 
 다음 열 세트에는 사용자가 포인트 마커를 클릭할 때 나타나는 항목이 포함되어 있다.
@@ -4229,25 +3874,21 @@ Chart.js는 자유롭게 맞춤 설정할 수 있는 폭이 매우 넓지만 차
 - Description: 마커 팝업 창에 나타날 텍스트를 추가한다. HTML 태그를 삽입하여 줄바꿈(`<br>` 등)을 추가하거나 외부 링크를 `<a href='https://www.w3schools.com/' target='_blank'>Visit W3Schools</a>`와 같이 새 탭에서 열 수 있다. [W3Schools](https://www.w3schools.com/html/html_links.asp)에서 HTML 구문에 대해 알아보라.
 - Image: 이미지를 표시하는 두 가지 옵션이 있다. `https`(보안)로 시작하고 `.jpg` 또는 `.png`로 끝나는 한 온라인 서비스(예: Flickr)에서 호스팅하는 이미지에 대한 외부 링크를 삽입할 수 있다. 또는 그림 fig-leaflet-media-upload 에 표시된 것처럼 GitHub 리포지토리의 `media` 하위 폴더에 이미지를 업로드하고 Google Sheet에 `media/image.jpg` 또는 `...png`와 같은 형식으로 경로 이름을 입력할 수 있다.
 
-
 ![GitHub에서 `media` 폴더를 클릭하여 열고 *Add file - Upload files*를 클릭한다.](images/12-leaflet/leaflet-media-upload.png)
 
-경고: 미디어 파일 경로 이름은 대소문자를 구분하며 접미사 끝을 포함하여 *모두 소문자*를 사용하는 것이 좋다. 또한 코드 템플릿은 자동으로 이미지를 맞게 크기 조정하므로, 지도가 원활하게 작동하도록 업로드하기 전에 모든 이미지의 크기를 600x400 픽셀 이하로 *줄이는* 것이 좋다.
+경고: 미디어 파일 경로 이름은 대소문자를 구분하며 접미사 끝을 포함하여 *모두 소문자*를 사용하는 것이 좋다. 또한 코드 템플릿은 자동으로 이미지를 맞게 크기 조정하므로 지도가 원활하게 작동하도록 업로드하기 전에 모든 이미지의 크기를 600x400 픽셀 이하로 *줄이는* 것이 좋다.
 
 팁: 일부 사람들은 `media` 폴더 전체를 실수로 지우기도 한다. 예를 들어, GitHub 리포지토리 폴더의 모든 내용을 삭제하면 GitHub는 빈 폴더를 추적하지 않으므로 폴더도 삭제된다. GitHub 리포지토리에 새 폴더를 만들려면 *Add file - Create new file*로 이동한 다음 슬래시가 붙은 폴더 이름(예: `media/`)을 입력하고 새 폴더가 비어 있지 않도록 임시 파일 이름(예: `temp.md`)을 자리 표시자로 입력한다. 이제 새 GitHub 리포지토리 폴더에 파일을 업로드할 수 있다.
 
 - Location, Latitude, Longitude: 지도 위의 점에 마커를 배치한다. 코드 템플릿에는 Latitude 및 Longitude만 필요하지만 숫자 좌표와 대응시키기 위한 알림으로 위치 이름이나 주소를 Location 열에 붙여넣는 것이 현명하다. 2장의 Geocoding by SmartMonkey 부가기능을 사용하여 *Add-ons > Geocoding by SmartMonkey > Geocode Details*를 선택하면 그림 93 에 표시된 것처럼 샘플 데이터가 포함된 새 시트를 만들고 *Latitude*, *Longitude* 및 *Address found*라는 세 개의 새 열에 대한 결과를 표시한다. 자신의 주소 데이터를 붙여넣고 위의 단계를 반복하여 지오코딩한 다음, 결과를 복사하여 *Points* 시트에 붙여넣는다.
 
-
 ![*Add-ons--Geocoding by SmartMonkey--Geocode Details*를 선택하여 샘플 데이터와 함께 *Latitude*, *Longitude* 및 *Address found*라는 세 개의 새 열에 대한 결과를 표시한다.](images/12-leaflet/geocode-details.png)
 
 볼 수 있는 마커의 선택적 표: 그림 fig-leaflet-map-with-table 에 표시된 것처럼 지도의 맨 아래에 대화형 표를 표시한다. *Options* 탭에서 *Display Table*(셀 B30)을 *On*으로 설정한다. 또한 *Table Height*를 조정하고 열 머리글을 쉼표로 구분하여 입력하여 *Table Columns* 표시를 수정할 수 있다.
 
-
 ![선택 사항: 지도의 하단에 볼 수 있는 마커의 대화형 표를 표시한다.](images/12-leaflet/leaflet-map-with-table.jpg)
 
 선택적 맞춤형 마커: 그림 fig-leaflet-map-custom-marker 에 표시된 썸네일 사진 아이콘과 같이 자신만의 맞춤형 마커를 만들려면 이미지 편집 도구를 사용하여 사진을 64 x 64 픽셀의 정사각형으로 줄인다. PNG 형식으로 저장하고 공백이 없는 모두 소문자를 사용하여 파일 이름을 선택한다. 위에서 설명한 대로 GitHub 리포지토리의 *media* 폴더에 이미지를 업로드한다. *Marker Icon* 열에서 파일 경로 이름을 `media/imagename-small.png` 형식으로 입력한다. *Custom Size* 열에서 치수를 `64x64` 또는 원하는 경우 `40x40` 등 유사하게 설정한다.
-
 
 ![선택 사항: 맞춤형 썸네일 지도 마커를 만들고 업로드한다.](images/12-leaflet/leaflet-map-custom-marker.png)
 
@@ -4300,7 +3941,6 @@ GeoJSON 데이터를 준비한 후 파일 이름을 모두 소문자로 공백 �
 
 1. Google Sheets에서 각 탭으로 이동하여 그림 fig-sheets-download-csv 에 표시된 대로 CSV 형식으로 *파일 > 다운로드*를 선택하여 각 탭에 대한 별도의 파일을 만든다.
 
-
 ![각 Google Sheets 탭을 별도의 CSV 파일로 다운로드한다.](images/12-leaflet/sheets-download-csv.png)
 
 2. 표시된 대로 각 파일 이름을 줄인다. 아래 첫 번째 파일(Options.csv)만 필수이며 데이터에 따라 다른 파일은 선택 사항이다. 파일 이름은 *Options.csv*의 첫 글자 대문자 등 표시된 것과 *정확히* 같아야 한다.
@@ -4313,7 +3953,6 @@ GeoJSON 데이터를 준비한 후 파일 이름을 모두 소문자로 공백 �
 
 3. GitHub 리포지토리에서 `csv` 하위 폴더를 클릭하여 열고 *Add file > Upload files*를 선택한 다음 그림 fig-leaflet-upload-csv 에 표시된 대로 위의 모든 CSV 파일을 이 하위 폴더에 업로드한다. Leaflet 템플릿 코드는 먼저 여기서 데이터를 확인하고 위 이름의 CSV 파일을 찾으면 Google Sheets 대신 파일에서 직접 지도 데이터를 가져온다. 이 시점부터 Google Sheet의 모든 수정 사항은 지도에 *더 이상 자동으로 나타나지 않는다는 점을 기억*하라.
 
-
 ![지도 데이터 파일을 GitHub의 *csv* 하위 폴더에 업로드한다.](images/12-leaflet/leaflet-upload-csv.png)
 
 4. Google Sheet에서 GitHub의 *csv* 하위 폴더로 데이터를 마이그레이션한 후 `google-doc-url.js` 파일로 이동하여 아래와 같이 따옴표 없이 googleDocURL 값을 `null`로 변경한다. 이렇게 하면 지도의 맨 아래에 있는 "data by" 귀속 링크가 이전 데이터 소스(게시된 Google Sheet)에서 새 소스(GitHub의 *csv* 파일)로 변경된다. 아래와 같이 알림으로 코드 주석을 업데이트한다.
@@ -4325,28 +3964,23 @@ var googleDocURL = null;
 
 5. CSV 파일을 업로드한 후 지도를 편집하려면 두 가지 옵션이 있다. GitHub 웹 인터페이스에서 CSV 파일을 열어 직접 작게 편집할 수 있다. 또는 Google Sheet에서 크게 편집하고 위의 단계를 반복하여 CSV 형식으로 다운로드한 다음 업로드하여 GitHub의 기존 파일을 바꿀 수 있다.
 
-
 #### H) 코드에 삽입할 자체 Google Sheets API 키를 가져온다
 G 단계의 대안으로 온라인에 게시된 Google Sheets에 지도 데이터를 계속 저장하려면 이 장의 고유한 Google Sheets API 키 가져오기 섹션으로 이동하여 설명된 대로 Leaflet 지도 코드에 삽입하여 당사의 키를 과도하게 사용하지 않도록 하라. Google Sheets는 해당 서비스에서 합리적인 [사용 한도](https://developers.google.com/sheets/api/limits)를 유지하기 위해 API 키가 필요하다. 학교나 직장에서 제공하는 Google Workspace 계정이 *아닌* 개인 Google 계정이 있는 경우 무료 Google Sheets API 키를 받을 수 있다.
 
 문제가 발생하면 부록의 일반적인 문제 해결 섹션을 참조하라.
 
 ## Google Sheets를 활용한 Leaflet 스토리맵
-Leaflet Storymaps 코드 템플릿은 그림 94 에 표시된 것처럼 텍스트, 이미지, 오디오, 비디오 및 스캔된 지도 배경을 표시하기 위한 스크롤 내러티브와 함께 포인트별 가이드 투어를 보여주도록 설계되었다. 그림 95 에 표시된 것처럼 연결된 Google Sheet(또는 CSV 파일)에 모든 지도 데이터를 입력하거나 GitHub 리포지토리에 업로드한다. 또한 Leaflet Storymaps 템플릿을 사용하면 데이터 모양을 맞춤 설정하고 13장: 지도 데이터 변환에서 준비하는 방법을 배울 과거 지도 및 지리적 경계와 같은 레이어를 더 추가할 수 있다. 뿐만 아니라 스토리맵 디자인은 반응형이므로 작은 화면(너비가 768픽셀 미만)에서는 위아래로 나타나고 큰 화면에서는 자동으로 나란히 전환된다. 마지막으로 Leaflet 템플릿은 웹에서 매우 일반적인 코딩 언어인 JavaScript로 주로 작성된 유연한 오픈소스 소프트웨어를 기반으로 구축되었으므로, 개발자의 기술이나 지원이 있다면 더욱 맞춤 설정할 수 있다.
-
+Leaflet Storymaps 코드 템플릿은 그림 94 에 표시된 것처럼 텍스트, 이미지, 오디오, 비디오 및 스캔된 지도 배경을 표시하기 위한 스크롤 내러티브와 함께 포인트별 가이드 투어를 보여주도록 설계되었다. 그림 95 에 표시된 것처럼 연결된 Google Sheet(또는 CSV 파일)에 모든 지도 데이터를 입력하거나 GitHub 리포지토리에 업로드한다. 또한 Leaflet Storymaps 템플릿을 사용하면 데이터 모양을 맞춤 설정하고 13장: 지도 데이터 변환에서 준비하는 방법을 배울 과거 지도 및 지리적 경계와 같은 레이어를 더 추가할 수 있다. 뿐만 아니라 스토리맵 디자인은 반응형이므로 작은 화면(너비가 768픽셀 미만)에서는 위아래로 나타나고 큰 화면에서는 자동으로 나란히 전환된다. 마지막으로 Leaflet 템플릿은 웹에서 매우 일반적인 코딩 언어인 JavaScript로 주로 작성된 유연한 오픈소스 소프트웨어를 기반으로 구축되었으므로 개발자의 기술이나 지원이 있다면 더욱 맞춤 설정할 수 있다.
 
 <video src="images/12-leaflet/storymap-demo.mp4" width="100%" height="400px" style="border:none;" autoplay loop muted playsinline></video>
 
 [Google Sheets를 활용한 대화형 Leaflet 스토리맵](https://handsondataviz.github.io/leaflet-storymaps-with-google-sheets/)을 살펴보라. 이 데모 버전은 워싱턴 DC의 미국 내셔널 몰에 대한 짧은 이야기를 들려주면서 코드 템플릿의 기능을 보여준다.
 
-
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSqxGs67j80rAPDZdQaS5jI0avn1qs2y5N8fOaeHUGvyrnIwBmWomlfAuujtvPrxtF-5FBZxi_KdTUm/pubhtml?widget=true&amp;headers=false" width="100%" height="500px" style="border:none;"></iframe>
 
 위의 Leaflet Storymaps 데모에 데이터를 제공하는 [온라인 Google Sheet 템플릿](https://docs.google.com/spreadsheets/d/1AO6XHL_0JafWZF4KEejkdDNqfuZWUk3SlNlQ6MjlRFM/)을 본다.
 
-
 Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 다루지 않은 공백을 메우기 위해 마련되었다. 명확히 하자면, 일부 스토리맵 플랫폼은 초보자가 바로 시작하기에 더 쉬울 수 있다. 예를 들어, 무료 오픈소스 [Knight Lab StoryMap 플랫폼](https://storymap.knightlab.com/)에는 고급 기능이 없지만 초보자를 위한 기본적인 소개를 제공한다. 또한 Knight Lab StoryMap 플랫폼에서는 그림 fig-knightlab-export 에 표시된 것처럼 스토리맵 콘텐츠를 HTML 및 소스 파일 패키지로 *Share > Export*(공유 > 내보내기)하여 고유한 서버(GitHub Pages 리포지토리 등)에서 호스팅할 수 있다.
-
 
 ![Knight Lab StoryMap 플랫폼은 기본 기능만 지원하지만 사용자는 지도 콘텐츠를 패키지화된 파일로 *Share > Export*(공유 > 내보내기)하여 다른 곳에 호스팅할 수 있다.](images/12-leaflet/knightlab-export.png)
 
@@ -4359,11 +3993,10 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 | ![](images/12-leaflet/storymaps-gallery-1.jpg)<br>Elizabeth Rose가 제작한 [Synagogue Map, Past and Present](https://jhsgh.org/synagogue-map/), Jewish Historical Society of Greater Hartford | ![](images/12-leaflet/storymaps-gallery-2.jpg)<br>Jen Andrella가 제작한 [Mapping the Upper Missouri](https://www.mappingtheuppermissouri.com/) |
 | ![](images/12-leaflet/storymaps-gallery-3.jpg)<br>Gordon Coonfield, Erica Hayes, James Parente, David Uspal, Cheyenne Zaremba가 제작한 [Kensington Remembers](https://kensingtonremembers.org) | ![](images/12-leaflet/storymaps-gallery-4.jpg)<br>Elisabeth Blanchet 및 Laurent Gontier가 제작한 [We Need to Talk about the Border](https://www.weneedtotalkabouttheborder.eu) |
 
-: Google Sheets를 활용한 Leaflet 스토리맵 갤러리 
-
+: Google Sheets를 활용한 Leaflet 스토리맵 갤러리
 
 ### 튜토리얼 요구 사항 및 개요
-시작하기 전에 [Google 드라이브 계정](https://drive.google.com)이 있어야 하며 2장에 설명된 대로 Google Sheets에서 사본 만들기를 아는 것이 좋다. 또한 [GitHub 계정](https://github.com)이 있어야 하며 10장에 설명된 대로 GitHub로 코드 편집 및 호스팅하기를 아는 것이 좋다. 이전에 다루었던 단계를 설명하는 일부 스크린샷은 아래에서 생략되었으므로, 길을 잃었다면 해당 장으로 돌아가라.
+시작하기 전에 [Google 드라이브 계정](https://drive.google.com)이 있어야 하며 2장에 설명된 대로 Google Sheets에서 사본 만들기를 아는 것이 좋다. 또한 [GitHub 계정](https://github.com)이 있어야 하며 10장에 설명된 대로 GitHub로 코드 편집 및 호스팅하기를 아는 것이 좋다. 이전에 다루었던 단계를 설명하는 일부 스크린샷은 아래에서 생략되었으므로 길을 잃었다면 해당 장으로 돌아가라.
 
 팁: 이 튜토리얼 윤곽선은 이전 섹션과 매우 비슷해 보이지만 첫 번째 부분의 링크가 다르고 두 번째 부분의 몇 가지 단계가 새롭다.
 
@@ -4374,7 +4007,7 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 - C) GitHub 리포지토리의 두 곳에 Google Sheet 브라우저 주소를 붙여넣는다.
 - D) Google Sheet *Options* 탭 정보를 업데이트하고 라이브 지도를 새로 고친다.
 
-두 번째 부분에서는 연결된 Google Sheet의 포인트 데이터를 지오코딩 및 사용자 정의하고, 이미지 및 다른 지도 데이터를 GitHub 리포지토리에 업로드하고, 필요한 경우 스캔된 배경 지도 레이어를 추가하는 방법을 배운다.
+두 번째 부분에서는 연결된 Google Sheet의 포인트 데이터를 지오코딩 및 사용자 정의하고 이미지 및 다른 지도 데이터를 GitHub 리포지토리에 업로드하고 필요한 경우 스캔된 배경 지도 레이어를 추가하는 방법을 배운다.
 
 - E) Google Sheet *Chapters* 탭에서 텍스트, 미디어, 마커를 추가하고 위치를 지오코딩한다.
 - F) 선택 사항: 지오레퍼런싱된 역사적 지도 이미지 또는 GeoJSON 오버레이를 추가한다.
@@ -4401,7 +4034,6 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 
 4. 새 코드 리포지토리 사본에서 오른쪽 상단의 *Settings* 버튼을 클릭하고 GitHub Pages 영역으로 쭉 아래로 스크롤한다. 그림 fig-leaflet-github-pages-main3 에 표시된 대로 드롭다운 메뉴에서 *Source*를 *None*에서 *Main*으로 변경하고 기본 `/(root)` 설정을 유지한 후 *Save*를 누른다. 이 단계는 누구나 웹 주소가 있으면 브라우저에서 액세스할 수 있는 공개 웹에 지도의 라이브 버전을 게시하도록 GitHub에 지시한다.
 
-
 ![*Settings*에서 *GitHub Pages*로 이동하여 소스를 *None*에서 *Main*으로 전환하고 *Save*한다.](images/12-leaflet/leaflet-github-pages-main.png)
 
 5. 다시 GitHub Pages 섹션으로 아래로 스크롤하여 게시된 웹 사이트에 대한 링크를 복사한다. 링크는 다음과 같은 형식으로 표시된다.
@@ -4413,7 +4045,6 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 7. 리포지토리 기본 페이지의 최상위 수준에서 README.md를 클릭하고 연필 아이콘을 클릭하여 이 파일을 편집한다.
 
 8. 그림 96 에 표시된 것처럼 *우리* 라이브 사이트에 대한 링크를 삭제하고 *사용자*의 게시된 사이트에 대한 링크를 붙여넣는다. 아래로 스크롤하여 변경 사항을 *Commit*한다.
-
 
 ![README 파일을 편집하여 *우리* 사이트에 대한 링크를 *사용자* 사이트에 대한 링크로 바꾼다.](images/12-leaflet/storymap-readme-link-top.png)
 
@@ -4431,7 +4062,6 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 
 5. 그림 fig-sheets-publish2 에 표시된 것처럼 브라우저 맨 위에서 Google Sheet 주소 또는 URL(일반적으로 `...XYZ/edit#gid=0`으로 끝남)을 복사한다. 이 템플릿에서는 약간 다른 주소인 *웹에 게시된* 주소(일반적으로 `...XYZ/pubhtml`로 끝남)는 복사하지 마라.
 
-
 ![*웹에 게시* 주소가 아니라 브라우저 상단의 Google Sheet 주소를 복사한다.](images/12-leaflet/sheets-publish-annotated.jpg)
 
 #### C) GitHub 리포지토리의 두 곳에 Google Sheet 브라우저 주소를 붙여넣는다
@@ -4441,11 +4071,9 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 
 2. 그림 97 에 표시된 것처럼 *사용자*의 Google Sheet 주소 또는 URL(일반적으로 `...XYZ/edit#gid=0`으로 끝남)을 붙여넣어 *우리* 기존 URL을 바꾼다. 작은따옴표나 끝의 세미콜론이 지워지지 않도록 *주의*하라. 아래로 스크롤하여 변경 사항을 *Commit*한다. Google API 키에 대한 자세한 지침은 아래에서 확인하라.
 
-
 ![\*우리\* URL을 대체할 \*사용자\*의 Google Sheet URL을 붙여넣는다.](images/12-leaflet/google-doc-url.png)
 
-3. 또한 참조하기 쉽도록 Google Sheet URL을 두 번째 장소에 붙여넣어 본다. GitHub 리포지토리에서 README.md 파일을 클릭하여 열고, 연필 기호를 클릭하여 편집하고, 그림 98 에 표시된 것처럼 *사용자*의 Google Sheet URL을 붙여넣어 *우리* 기존 URL을 바꾼다. 아래로 스크롤하여 변경 사항을 *Commit*한다.
-
+3. 또한 참조하기 쉽도록 Google Sheet URL을 두 번째 장소에 붙여넣어 본다. GitHub 리포지토리에서 README.md 파일을 클릭하여 열고 연필 기호를 클릭하여 편집하고 그림 98 에 표시된 것처럼 *사용자*의 Google Sheet URL을 붙여넣어 *우리* 기존 URL을 바꾼다. 아래로 스크롤하여 변경 사항을 *Commit*한다.
 
 ![README 파일을 편집하여 *우리* 사이트에 대한 링크를 *사용자* 사이트에 대한 링크로 바꾼다.](images/12-leaflet/storymap-readme-link-bottom.png)
 
@@ -4466,7 +4094,6 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 
 팁: Google Sheet Options > Map Settings > Basemap Tiles의 기본 옵션은 CartoDB.Positron 베이스맵이다. [다른 Leaflet 베이스맵 제공업체](https://leaflet-extras.github.io/leaflet-providers/preview/)의 옵션을 선택하는 경우 해당 서비스를 사용하기 위해 [가입하고 API 키를 삽입](https://github.com/leaflet-extras/leaflet-providers#providers-requiring-registration)해야 할 수 있다. Stadia 베이스맵을 선택한 경우 그림 fig-stadia-domain2 에 표시된 것처럼 [도메인 기반 인증을 사용하기 위해 계정에 가입](https://docs.stadiamaps.com/authentication)하라.
 
-
 ![Stadia 베이스맵 옵션을 선택하는 경우 도메인 기반 인증을 사용하도록 등록하라. 예를 들어 *handsondataviz.github.io*는 GitHub Pages의 데모 지도 도메인이다.](images/12-leaflet/stadia-domain.png)
 
 #### E) *Chapters* 탭에서 텍스트, 미디어, 마커를 추가하고 위치를 지오코딩한다.
@@ -4476,13 +4103,11 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 
 - Media Link: 각 챕터에 이미지, 오디오 또는 비디오를 표시하는 여러 가지 옵션이 있다. 이미지의 경우 `https`(보안)로 시작하고 `.jpg` 또는 `.png`로 끝나는 한 온라인 서비스(예: Flickr)에 대한 외부 링크를 삽입할 수 있다. 템플릿의 [YouTube 섹션](https://handsondataviz.github.io/leaflet-storymaps-with-google-sheets/#9)에 표시된 지침에 따라 YouTube 비디오 포함 링크를 삽입할 수도 있다. 또는 그림 fig-storymap-media-upload 에 표시된 것처럼 GitHub 리포지토리의 `media` 하위 폴더에 이미지 파일을 업로드하고 Google Sheet에 `media/your-file-name.jpg` 또는 `...png`와 같은 형식으로 경로 이름을 입력할 수 있다. 마찬가지로 `.mp3`(권장), `.ogg` 또는 `.wav` 형식의 오디오 파일을 업로드할 수 있다.
 
-
 ![GitHub에서 `media` 폴더를 클릭하여 열고 *Add file - Upload files*를 클릭한다.](images/12-leaflet/storymap-media-upload.png)
 
-경고: 미디어 파일 경로 이름은 대소문자를 구분하며 접미사 끝을 포함하여 *모두 소문자*를 사용하는 것이 좋다. 또한 코드 템플릿은 자동으로 이미지를 맞게 크기 조정하므로, 스토리맵이 빠르게 스크롤되도록 업로드하기 전에 모든 이미지의 크기를 600x400 픽셀 이하로 *줄이는* 것이 좋다.
+경고: 미디어 파일 경로 이름은 대소문자를 구분하며 접미사 끝을 포함하여 *모두 소문자*를 사용하는 것이 좋다. 또한 코드 템플릿은 자동으로 이미지를 맞게 크기 조정하므로 스토리맵이 빠르게 스크롤되도록 업로드하기 전에 모든 이미지의 크기를 600x400 픽셀 이하로 *줄이는* 것이 좋다.
 
 팁: 일부 사람들은 `media` 폴더 전체를 실수로 지우기도 한다. 예를 들어, GitHub 리포지토리 폴더의 모든 내용을 삭제하면 GitHub는 빈 폴더를 추적하지 않으므로 폴더도 삭제된다. GitHub 리포지토리에 새 폴더를 만들려면 *Add file - Create new file*로 이동한 다음 슬래시가 붙은 폴더 이름(예: `media/`)을 입력하고 새 폴더가 비어 있지 않도록 임시 파일 이름(예: `temp.md`)을 자리 표시자로 입력한다. 이제 새 GitHub 리포지토리 폴더에 파일을 업로드할 수 있다.
-
 
 팁: 챕터 및 위치 정보를 시리즈의 첫 번째 행에만 나열하고 나머지는 비워 두어 일련의 행을 만들면 한 위치에 대해 여러 이미지를 표시할 수 있다.
 
@@ -4500,7 +4125,6 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 
 - Location, Latitude, Longitude: 지도 위의 점에 마커를 배치한다. 코드 템플릿에는 Latitude 및 Longitude만 필요하지만 숫자 좌표와 대응시키기 위한 알림으로 위치 이름이나 주소를 Location 열에 붙여넣는 것이 현명하다. 2장의 Geocoding by SmartMonkey 부가기능을 사용하여 *Add-ons > Geocoding by SmartMonkey > Geocode Details*를 선택하면 그림 99 에 표시된 것처럼 샘플 데이터가 포함된 새 시트를 만들고 *Latitude*, *Longitude* 및 *Address found*라는 세 개의 새 열에 대한 결과를 표시한다. 자신의 주소 데이터를 붙여넣고 위의 단계를 반복하여 지오코딩한 다음, 결과를 복사하여 *Points* 시트에 붙여넣는다.
 
-
 ![*Add-ons--Geocoding by SmartMonkey--Geocode Details*를 선택하여 샘플 데이터와 함께 *Latitude*, *Longitude* 및 *Address found*라는 세 개의 새 열에 대한 결과를 표시한다.](images/12-leaflet/geocode-details.png)
 
 라이브 지도를 표시하는 브라우저 탭을 열고 페이지를 새로 고쳐서 변경 사항을 확인한다. 몇 초 내에 변경 사항이 나타나지 않으면 부록의 일반적인 문제 해결 섹션을 참조하라.
@@ -4513,11 +4137,9 @@ Google Sheets를 활용한 Leaflet 스토리맵 템플릿은 다른 도구가 �
 - Overlay: 위의 샘플과 유사한 Google/OpenStreetMap 형식의 지도 타일 링크를 입력한다.
 - Overlay Transparency: 0(투명)에서 1(불투명) 사이의 숫자를 입력한다. 기본값은 0.7이다.
 
-
 ![Google Sheet 템플릿(왼쪽)에 지도 타일 링크와 투명도 수준을 입력하여 하나 이상의 스토리맵 챕터(오른쪽)에 표시한다.](images/12-leaflet/storymap-overlay.jpg)
 
 스토리에 보이는 경로, 지리적 경계 또는 채워진 코로플레스 지도를 추가하려면 하나 이상의 챕터에 GeoJSON 데이터 레이어를 추가하는 것을 고려해 보라. 13장에서 [GeoJSON 및 공간 데이터 형식](#geojson)에 대해 읽어보라. 여기에서 기존 GeoJSON 경계 파일을 찾는 방법을 배우거나 GeoJson.io 도구 또는 Mapshaper 도구를 사용하여 직접 지리 데이터를 그리거나 편집할 수 있다. GeoJSON 파일의 이름은 소문자로 공백 없이 지정하는 것이 좋다. `geojson` 폴더를 열고 *Add file - Upload files*를 선택하여 파일을 GitHub 리포지토리에 업로드한다. Google Sheet 템플릿에서 그림 fig-storymap-geojson 에 표시된 것처럼 *GeoJSON Overlay* 열에 `geojson/your-file-name.geojson`과 같은 형식으로 경로 이름을 입력한다.
-
 
 ![*GeoJSON Overlay* 열(왼쪽)에 경로 이름을 입력하여 하나 이상의 스토리맵 챕터(오른쪽)에 표시한다.](images/12-leaflet/storymap-geojson.jpg)
 
@@ -4550,7 +4172,6 @@ GeoJson.io와 같은 도구를 사용하여 GeoJSON 데이터를 생성하거나
 
 1. Google Sheets에서 각 탭으로 이동하여 그림 fig-storymap-download-csv 에 표시된 대로 CSV 형식으로 *파일 > 다운로드*를 선택하여 각 탭에 대한 별도의 파일을 만든다.
 
-
 ![각 Google Sheets 탭을 별도의 CSV 파일로 다운로드한다.](images/12-leaflet/storymap-download-csv.png)
 
 2. 표시된 대로 각 파일 이름을 줄인다. 아래의 처음 두 파일은 필수이며 다른 파일은 선택 사항이다. 파일 이름은 *Chapters.csv*의 첫 글자 대문자 등 표시된 것과 *정확히* 같아야 한다.
@@ -4560,7 +4181,6 @@ GeoJson.io와 같은 도구를 사용하여 GeoJSON 데이터를 생성하거나
 - Notes.csv (또는 .txt) 데이터와 함께 메모를 보관하는 것이 좋지만 필수는 아니다.
 
 3. GitHub 리포지토리에서 `csv` 하위 폴더를 클릭하여 열고 *Add file > Upload files*를 선택한 다음 그림 fig-storymap-upload-csv 에 표시된 대로 위의 모든 CSV 파일을 이 하위 폴더에 업로드한다. Leaflet 템플릿 코드는 먼저 여기서 데이터를 확인하고 위 이름의 CSV 파일을 찾으면 Google Sheets 대신 파일에서 직접 지도 데이터를 가져온다. 이 시점부터 Google Sheet의 모든 수정 사항은 지도에 *더 이상 자동으로 나타나지 않는다는 점을 기억*하라.
-
 
 ![지도 데이터 파일을 GitHub의 *csv* 하위 폴더에 업로드한다.](images/12-leaflet/storymap-upload-csv.png)
 
@@ -4583,7 +4203,7 @@ Google Sheets를 활용한 Leaflet 지도 또는 Google Sheets를 활용한 Leaf
 
 2021년 1월부터 Google Sheets 버전 4는 서비스 이용에 대한 [합리적인 한도를 유지](https://developers.google.com/sheets/api/limits)하기 위해 코드가 데이터를 읽을 수 있도록 허용하는 API(애플리케이션 프로그래밍 인터페이스) 키를 요구한다. Google Sheets의 경우 한도는 프로젝트당 100초당 500회 요청, 사용자당 100초당 100회 요청이다. 일일 사용 한도는 없다.
 
-아래 단계에 따라 자체 무료 Google Sheets API 키를 얻을 수 있다. 전반적으로 Google Cloud 프로젝트를 만들고 이름을 지정하고, Google Sheets API를 활성화하여 컴퓨터가 Google Sheet에서 데이터를 읽을 수 있도록 허용하고, 새 API 키를 복사하여 당사의 키 대신 Leaflet 코드에 붙여넣는다.
+아래 단계에 따라 자체 무료 Google Sheets API 키를 얻을 수 있다. 전반적으로 Google Cloud 프로젝트를 만들고 이름을 지정하고 Google Sheets API를 활성화하여 컴퓨터가 Google Sheet에서 데이터를 읽을 수 있도록 허용하고 새 API 키를 복사하여 당사의 키 대신 Leaflet 코드에 붙여넣는다.
 
 시작하기 전에:
 
@@ -4597,53 +4217,43 @@ Google Sheets를 활용한 Leaflet 지도 또는 Google Sheets를 활용한 Leaf
 
 2. 그림 fig-google-api-create 에 표시된 것처럼 시작 화면에서 *Create a Project*를 클릭한다. 또는 왼쪽 상단의 드롭다운 메뉴로 이동하여 *Select a project > New project*를 선택한다.
 
-
 ![*Create a Project*를 선택하거나 메뉴를 사용하여 새 프로젝트를 선택한다.](images/12-leaflet/google-api-create.png)
 
 3. 다음 화면에서 새 프로젝트에 `handsondataviz`와 같이 목적을 상기시킬 수 있는 의미 있는 짧은 이름을 지정한다. 조직이나 상위 폴더를 만들 필요는 없다. 그런 다음 그림 fig-google-api-name 에 표시된 것처럼 *Create*를 클릭한다.
-
 
 ![프로젝트에 의미 있는 짧은 이름을 지정한다.](images/12-leaflet/google-api-name.png)
 
 4. 다음 화면에서 그림 fig-google-api-enable 에 표시된 것처럼 메뉴 상단의 *+ Enable APIs and Services*를 누른다. 새 프로젝트 이름이 맨 위에 나타나는지 확인한다.
 
-
 ![*+ Enable APIs and Services* 버튼을 누른다.](images/12-leaflet/google-api-enable.png)
 
 5. 다음 화면에서 검색 창에 *Google Sheets*를 입력하고 그림 fig-google-api-search 에 표시된 대로 이 결과를 선택한다.
-
 
 ![*Google Sheets*를 검색하고 이 결과를 선택한다.](images/12-leaflet/google-api-search.png)
 
 6. 다음 화면에서 그림 fig-google-api-select 에 표시된 것처럼 *Enable* 버튼을 선택하여 프로젝트의 Google Sheets API를 켠다.
 
-
 ![Google Sheets API에 대해 *Enable* 버튼을 선택한다.](images/12-leaflet/google-api-select.png)
 
 7. 왼쪽 사이드바 메뉴에서 *Credentials*를 클릭한 다음 *+ Create Credentials*를 클릭하고 그림 100 에 표시된 것처럼 *API key*를 선택한다.
-
 
 ![*Credentials - Create Credentials - API key*를 선택한다.](images/12-leaflet/google-api-credentials.png)
 
 8. 다음 화면의 콘솔에서 API 키가 생성된다. 이를 복사한 다음 그림 fig-google-api-key 에 표시된 것처럼 *Restrict key*를 누른다.
 
-
 ![API 키를 복사하고 *Restrict key*를 누른다.](images/12-leaflet/google-api-key-annotated.png)
 
 9. 새 창의 *API restrictions* 아래에서 *Restrict key* 라디오 버튼을 선택한다. 나타나는 드롭다운에서 *Google Sheets API*를 선택한 다음 그림 fig-google-api-restrict 에 표시된 것처럼 *Save*를 클릭한다.
-
 
 ![*API restrictions - Restrict key - Google Sheets API* 선택](images/12-leaflet/google-api-restrict.jpg)
 
 10. GitHub 리포지토리의 Leaflet 지도 코드에서 `google-doc-url.js` 파일을 열고 연필 기호를 클릭하여 편집한 후 그림 101 에 표시된 것처럼 *사용자*의 Google Sheets API 키를 붙여넣어 *당사*의 키를 바꾼다. 작은따옴표나 세미콜론을 지우지 않도록 주의하라. 아래로 스크롤하여 변경 사항을 *Commit*한다.
 
-
 ![\*당사\* 키를 대체할 \*사용자\*의 Google Sheets API 키를 붙여넣는다.](images/12-leaflet/google-api-paste-annotated.png)
 
 노출된 API 키가 있다는 알림을 GitHub에서 받을 수 있지만 걱정하지 마라. 이 키는 Google Sheets에서만 사용할 수 있고 무료로 받았으며 청구 정보를 첨부하지 않았으므로 Google에서 사용 요금을 청구할 수 없다.
 
-Google Sheets를 활용한 Leaflet 지도 또는 Google Sheets를 활용한 Leaflet 스토리맵과 함께 사용할 Google Sheets API 키를 만드는 방법을 배웠으므로, 다음 섹션에서는 다른 유형의 Leaflet 지도 템플릿에 대해 자세히 알아본다.
-
+Google Sheets를 활용한 Leaflet 지도 또는 Google Sheets를 활용한 Leaflet 스토리맵과 함께 사용할 Google Sheets API 키를 만드는 방법을 배웠으므로 다음 섹션에서는 다른 유형의 Leaflet 지도 템플릿에 대해 자세히 알아본다.
 
 ## CSV 데이터가 포함된 Leaflet 지도
 이 오픈소스 템플릿은 GitHub 리포지토리에 있는 CSV 파일에서 데이터를 가져오는 Leaflet 포인트 지도를 만드는 방법을 시연하여 코딩 기술을 향상하도록 설계되었다. 7장에 설명된 Google My Maps와 같은 다른 플랫폼에서 동일한 유형의 지도를 만들 수 있지만 직접 해보면서 Leaflet 코드 라이브러리가 작동하는 방식을 더 잘 알게 될 것이다.
@@ -4653,11 +4263,9 @@ Google Sheets를 활용한 Leaflet 지도 또는 Google Sheets를 활용한 Leaf
 브라우저에서 지도가 로드될 때마다
 CSV 파일의 포인트 데이터를 읽고 "즉석에서" 마커가 생성된다.
 
-
 <iframe src="https://handsondataviz.github.io/leaflet-map-csv/" width="100%" height="500px" style="border:none;"></iframe>
 
 [CSV 데이터가 포함된 대화형 Leaflet 포인트 지도](https://handsondataviz.github.io/leaflet-map-csv/)를 살펴보라.
-
 
 다음 지침에 따라 이 템플릿을 조정하여 고유한 포인트 지도를 만들 수 있다.
 
@@ -4709,11 +4317,9 @@ var marker = L.marker([row.Latitude, row.Longitude], {
 데이터는 신고된 각 자전거 도난의 좌표이며
 [`Leaflet.heat`](https://github.com/Leaflet/Leaflet.heat) 플러그인이 이를 밀도 높낮이에 따른 영역으로 바꿔준다. 빨간색은 범죄 밀도가 가장 높은 곳, 즉 자전거 도난이 가장 자주 일어난 영역을 나타낸다. 지도를 확대하면 영역이 재계산되어 더 뚜렷한 클러스터가 만들어진다.
 
-
 <iframe src="https://handsondataviz.github.io/leaflet-heatmap/" width="100%" height="500px" style="border:none;"></iframe>
 
 [대화형 Leaflet 히트맵](https://handsondataviz.github.io/leaflet-heatmap/)을 살펴보라.
-
 
 이 런던 히트맵에 사용한 코드를 조정하여 고유한 히트맵을 만들 수 있다.
 
@@ -4747,7 +4353,6 @@ var map = L.map('map', {
 ## Leaflet 검색 가능한 포인트 지도
 
 검색 가능한 포인트 지도는 사용자가 이름이나 위치 근접성으로 검색하거나 카테고리별로 필터링할 수 있는 여러 위치를 선택적 목록 보기와 함께 표시하는 데 가장 적합하다. 그림 104는 시카고에 있는 DataMade의 [Derek Eder](https://derekeder.com/)가 개발한 CSV 데이터 파일에서 가져오는 강력한 검색 및 필터링 가능한 포인트 지도 Leaflet 템플릿을 보여준다. 이 지도를 사용하면 관심 지점을 표시하고 *이름으로 검색* 기능을 사용하여 필터링하고 지도의 점 대신 목록으로 표시할 수 있다. 또한 *About*(정보) 페이지에는 지도의 목적과 내용을 설명할 충분한 공간이 제공된다.
-
 
 ![[대화형 검색 가능한 지도 템플릿](https://searchable-map-template-csv.netlify.app/)을 살펴보라.](images/12-leaflet/searchable-map.jpg)
 
@@ -4788,11 +4393,9 @@ var map = L.map('map', {
 - 지진 위험 레이어는 [Homeland Infrastructure Foundation-Level Data](https://hifld-geoplatform.hub.arcgis.com/maps/geoplatform::seismic-hazard-model-pga-with-2-5-or-10-probability-in-50-years/about)의 일부로 미국 국토안보부(DHS)에서 운영하는 Esri/ArcGIS FeatureServer에서 가져온다.
 - 객실이 100개 이상인 호텔은 [Hawaii Geospatial Data Portal](https://geoportal.hawaii.gov/)에서 호스팅하는 Esri MapServer에서 가져온다.
 
-
 <iframe src="https://handsondataviz.github.io/leaflet-maps-open-data-apis/index.html" width="100%" height="500px" style="border:none;"></iframe>
 
 [오픈 데이터가 포함된 대화형 Leaflet 지도](https://handsondataviz.github.io/leaflet-maps-open-data-apis/index.html)를 살펴보라.
-
 
 *참고: 원본 2021년 지도는 Medicare.gov 웹사이트에서 제공하는 노스다코타주의 병원 위치를 보여주었다. 2022년 3월에 Medicare.gov가 Socrata를 다른 데이터베이스 시스템으로 교체했을 때 지도를 업데이트하고 대신 노스다코타주의 AmeriCorps NCCC 프로젝트를 표시했다. 2024년 8월에 노스다코타 데이터베이스가 이동했을 때 지도를 한 번 더 업데이트했으며 이제 하와이의 대형 호텔, 화산, 지진 위험을 표시한다. 전반적으로 이러한 시간 경과에 따른 지도 수정은 타사 데이터 제공업체 및 웹 시스템의 동적 특성을 보여준다.*
 
@@ -4883,12 +4486,11 @@ var getHazardColor = function(d) {
 
 ### 요약
 
-이 장에서는 스크롤 가능한 인터페이스를 사용하여 장소에 대한 스토리를 알리고, ArcGIS/Esri MapServer 및 JSON API 엔드포인트와 같은 소스의 포인트 및 폴리곤 데이터를 표시하고, 이벤트 밀도가 높은 지역을 시각화하기 위한 히트맵을 생성하는 것과 같은 일반적인 지도 문제에 대한 Leaflet 지도 템플릿을 소개했다.
+이 장에서는 스크롤 가능한 인터페이스를 사용하여 장소에 대한 스토리를 알리고 ArcGIS/Esri MapServer 및 JSON API 엔드포인트와 같은 소스의 포인트 및 폴리곤 데이터를 표시하고 이벤트 밀도가 높은 지역을 시각화하기 위한 히트맵을 생성하는 것과 같은 일반적인 지도 문제에 대한 Leaflet 지도 템플릿을 소개했다.
 
 이러한 템플릿을 기반으로 사용하여 고유한 매핑 프로젝트를 시작할 수 있다. Leaflet.js는 [문서화가 잘 되어 있으며](https://leafletjs.com/reference), 더 많은 영감을 얻으려면 [튜토리얼](https://leafletjs.com/examples.html)을 살펴보는 것이 좋다.
 
 다음 장에서는 공간 데이터에 대해 이야기하고 공간 파일을 변환, 생성 및 편집할 수 있는 몇 가지 도구를 소개한다.
-
 
 <!-- BEGIN FILE: 13-transform.Rmd -->
 
@@ -4898,7 +4500,7 @@ var getHazardColor = function(d) {
 
 이 장에서는 이 책에서 가장 널리 사용되는 오픈 표준 포맷인 GeoJSON과 같은 [공간 데이터 및 다양한 포맷](#geojson)에 대한 주제를 더 깊이 다룬다. 크라우드소싱 기반의 OpenStreetMap 플랫폼에서 이러한 포맷의 지리적 경계 파일을 찾고 추출하는 방법을 배우게 된다. 또한, GeoJson.io 도구를 사용하여 최상위 지도 레이어 데이터를 변환하거나 직접 만드는 방법과, Mapshaper 도구를 사용하여 스프레드시트 데이터와 함께 이 레이어들을 편집하는 방법을 살펴본다. 나아가 Map Warper 도구를 사용하여 고품질 정적 지도 이미지를 지리 참조하고 이를 인터랙티브 지도 타일로 변환하는 방법도 배운다. 이 모든 무료 웹 기반 지리 데이터 도구는 배우기 쉽고 많은 경우에 상용 ArcGIS 및 오픈소스 QGIS 데스크톱 애플리케이션과 같이 비용이 많이 들거나 복잡한 지리 정보 시스템(GIS)을 대체할 수 있다. 마지막으로, 대규모 주소 데이터를 일괄 지오코딩하고 포인트를 다각형 데이터로 피벗하여 이 정보를 코로플레스 지도(choropleth maps)에 표시할 수 있도록 하는 전략으로 마무리한다. 이 장이 끝날 때쯤이면 조금 압도적으로 느껴질 수 있는 공간 데이터의 세계를 탐색하는 데 훨씬 더 자신감을 가지게 될 것이다.
 
-공간 데이터의 일반적인 개요부터 시작하여 독자가 지도 데이터를 만들고, 사용하고, 공유할 준비가 되었는지 확인하기 위해 다양한 파일 포맷을 소개하겠다.
+공간 데이터의 일반적인 개요부터 시작하여 독자가 지도 데이터를 만들고 사용하고 공유할 준비가 되었는지 확인하기 위해 다양한 파일 포맷을 소개하겠다.
 
 ## 공간 데이터와 GeoJSON
 
@@ -4909,10 +4511,9 @@ var getHazardColor = function(d) {
 
 대조적으로, 벡터 데이터는 종종 디지털 지도에서 건물, 강 및 지역을 나타내는 그림 이미지로 나타난다. 벡터 지도는 사람이나 알고리즘이 래스터 위성 또는 항공 이미지에서 포인트, 폴리라인, 다각형을 그리거나, 달리기 또는 하이킹을 기록하는 GPS 추적기 등의 다른 출처에서 만들어질 수 있다. 예를 들어, [OpenStreetMap](https://www.openstreetmap.org)의 대부분은 위성 이미지에서 객체의 윤곽을 추적하는 자원 봉사자들이 구축했으며 누구나 이 크라우드소싱 기반 세계 지도를 확장하는 데 도움을 주기 위해 가입할 수 있다. 래스터 지도와 달리 벡터 지도는 모든 포인트와 선이 정밀한 소수점으로 표현될 수 있는 위도 및 경도 좌표로 나타나기 때문에 어떠한 줌 레벨에서도 선명한 초점을 유지한다. 게다가 래스터 데이터는 일반적으로 셀당 하나의 값(전통적인 위성 이미지의 색상이나 디지털 고도 모델의 해발 고도 등)으로 제한되지만 벡터 데이터는 각 객체에 대한 여러 속성(이름, 주소, 댓글 등)을 포함할 수 있다. 또한 벡터 지도 파일은 래스터 파일보다 파일 크기가 더 작은 경향이 있는데, 이는 온라인에서 지도를 공유하고 표시하기 위해 생성 및 업로드할 때 중요하다.
 
-
 ![공간 데이터는 래스터 셀 격자(왼쪽) 또는 포인트, 폴리라인, 다각형의 벡터 컬렉션(오른쪽)이 될 수 있다.](images/13-transform/geospatial-raster-vector.png)
 
-이 장의 여러 섹션에서 벡터 데이터에 초점을 맞추므로, 이 책에서 권장하는 도구와 가장 잘 작동하는 포맷인 GeoJSON을 시작으로 가장 일반적인 몇 가지 파일 포맷을 살펴본다.
+이 장의 여러 섹션에서 벡터 데이터에 초점을 맞추므로 이 책에서 권장하는 도구와 가장 잘 작동하는 포맷인 GeoJSON을 시작으로 가장 일반적인 몇 가지 파일 포맷을 살펴본다.
 
 ### GeoJSON
 [GeoJSON](https://geojson.org)은 2016년에 생성된 오픈 표준에 기반을 둔 인기 있는 지도 데이터 포맷으로, 파일 확장자는 `.geojson` 또는 `.json`으로 끝난다. 아래의 코드 스니펫은 위도 41.76, 경도 -72.67을 가지며 값이 *Hartford*인 *name* 속성(프로퍼티라고도 함)을 갖는 단일 포인트를 GeoJSON 포맷으로 나타낸다.
@@ -4933,7 +4534,6 @@ var getHazardColor = function(d) {
 위에 표시된 `Point` 피처 유형 외에도 다른 GeoJSON 유형으로는 포인트들의 배열로 표현되는 `LineString`(선 또는 폴리라인)이나 `Polygon`이 될 수 있다. GeoJSON의 단순성과 가독성 덕분에 10장에서 설명한 Pulsar 편집기 도구와 같은 가장 단순한 텍스트 편집기에서도 편집할 수 있다.
 
 이 책에서 권장하는 지도 도구(예: Datawrapper 및 Leaflet)와 수십 개의 다른 도구에서 지원하는 GeoJSON 포맷으로 지도 데이터를 생성하고 편집할 것을 강력히 권장한다. 공간 데이터를 GeoJSON으로 저장하고 공유하면 파일 크기가 크거나 비싼 GIS 데스크톱 애플리케이션을 설치하지 않고도 다른 사람들이 파일을 사용할 수 있다. 또 다른 장점은 그림 fig-geojson-github에서 볼 수 있듯이 GitHub 리포지토리가 모든 GeoJSON 파일의 지도 미리보기를 자동으로 표시한다는 것이다.
-
 
 ![GitHub 리포지토리는 GeoJSON 파일에 대한 지도 미리보기를 자동으로 보여준다.](images/13-transform/geojson-github.jpg)
 
@@ -4970,7 +4570,6 @@ KML 포맷은 무료이면서 2차원 및 3차원 지리적 데이터를 보고 
 
 GeoJSON 파일을 찾고 다운로드하는 또 다른 방법은 Hans Hack이 개발한 영리한 [Gimme Geodata 도구](https://hanshack.com/geotools/)로, [OpenStreetMap](https://openstreetmap.org) 경계 파일의 여러 레이어에 빠르게 접근할 수 있도록 해준다. 도구를 열면 위치를 검색하고 지도에서 특정 지점을 클릭한다. 이 도구는 해당 지점 주변으로 OpenStreetMap에 업로드된 다양한 지리적 경계의 이름과 윤곽을 표시하며 이를 선택하여 GeoJSON 포맷으로 다운로드할 수 있다. 예를 들어, 토론토 센터(Toronto Centre)를 검색하고 클릭하면 그림 106과 같이 이 도구는 여러 동네 수준의 경계, 올드 토론토 시 경계, 현재의 토론토 시 경계, 지역 및 주 경계를 표시한다. 각 레이어에 대한 자세한 내용을 읽어 정확성을 평가한 다음, 다운로드할 레이어를 선택하여 GeoJSON 포맷으로 저장하라. 이 도구에는 물 영역을 경계 파일에서 제거할 수 있는 편집기(가위 기호)도 포함되어 있다(예: 토론토에서 온타리오 호수 삭제). OpenStreetMap에서 다운로드한 모든 유형의 데이터를 사용할 때는 항상 최종 결과물에 `© OpenStreetMap contributors`와 같이 출처를 표기해야 한다. [OpenStreetMap 저작권 및 라이선스 정책](https://www.openstreetmap.org/copyright)에 대해 더 알아보라.
 
-
 ![Gimme Geodata 도구를 사용하여 지점을 선택하고 주변 지리적 경계를 Open Street Map에서 다운로드하라.](images/13-transform/gimme-geodata.jpg)
 
 팁: 이름에 공백이 포함된 GeoJSON 파일(예: `Old Toronto.geojson`)을 다운로드할 때 공백을 하이픈이나 밑줄(예: `Old-Toronto.geojson`)로 교체하라. 이렇게 하면 파일 이름에 공백이 포함되어 있을 때 이를 인식하지 못하는 이 책의 시각화 도구에서 발생하는 문제를 방지할 수 있다.
@@ -4981,7 +4580,7 @@ GeoJSON 파일을 찾고 다운로드하는 또 다른 방법은 Hans Hack이 �
 
 [GeoJson.io](https://geojson.io)는 GeoJSON 파일을 변환, 편집, 생성할 수 있는 인기 있는 오픈소스 웹 도구이다. 이 도구는 2013년 [Tom MacWright](https://macwright.org/about/)가 처음 개발했으며 공간 데이터 실무자들 사이에서 필수 도구로 빠르게 자리 잡았다.
 
-이 튜토리얼에서는 기존 KML, GPX, TopoJSON은 물론 위도/경도 데이터가 포함된 CSV 파일도 GeoJSON 파일로 변환하는 방법을 보여준다. 또한 속성 데이터를 편집하고, GeoJSON 파일에 새 피처를 추가하고, 위성 이미지를 따라 그려 완전히 새로운 지리 데이터를 만드는 방법도 알아본다.
+이 튜토리얼에서는 기존 KML, GPX, TopoJSON은 물론 위도/경도 데이터가 포함된 CSV 파일도 GeoJSON 파일로 변환하는 방법을 보여준다. 또한 속성 데이터를 편집하고 GeoJSON 파일에 새 피처를 추가하고 위성 이미지를 따라 그려 완전히 새로운 지리 데이터를 만드는 방법도 알아본다.
 
 ### KML, GPX 및 기타 포맷을 GeoJSON으로 변환하기
 
@@ -4995,7 +4594,6 @@ GeoJson.io가 지리 데이터 파일을 인식하고 가져올 수 있다면, �
 
 참고: GeoJson.io가 파일을 가져올 수 없는 경우 파일 유형을 감지할 수 없다는("Could not detect file type") 빨간색 팝업이 나타난다. 이 경우, 아래에 설명된 Mapshaper 도구를 사용하여 파일을 GeoJSON 포맷으로 변환해 보라.
 
-
 ![GeoJson.io가 토론토 동네 샘플 KML 파일을 성공적으로 가져왔다.](images/13-transform/geojson-io-import.jpg)
 
 변환된 GeoJSON 파일을 컴퓨터에 다운로드하려면 *Save > GeoJSON*으로 이동하라.
@@ -5005,7 +4603,6 @@ GeoJson.io가 지리 데이터 파일을 인식하고 가져올 수 있다면, �
 #### CSV 파일에서 GeoJSON 만들기
 
 GeoJson.io는 *위도*(또는 *lat*) 및 *경도*(또는 *lon*) 열이 있는 CSV 스프레드시트를 포인트 피처로 구성된 GeoJSON 파일로 변환할 수 있다. 스프레드시트의 각 행은 개별 포인트가 되며 *lat* 및 *lon* 이외의 모든 열은 포인트 피처의 *속성*(또는 *properties*)이 된다. 이 연습을 위해 컴퓨터에 [토론토 위치 샘플 CSV 파일](data/toronto-locations-sample.csv)을 다운로드할 수 있다. 이 파일에는 그림 107에 표시된 것처럼 세 행의 데이터가 포함되어 있다.
-
 
 ![위도/경도 열이 있는 CSV 스프레드시트를 포인트 피처가 있는 GeoJSON으로 변환할 수 있다.](images/13-transform/geojson-io-csv-data.png)
 
@@ -5019,7 +4616,6 @@ GeoJson.io는 *위도*(또는 *lat*) 및 *경도*(또는 *lon*) 열이 있는 CS
 
 4. 지도 데이터를 편집했다면 *Save > GeoJSON*으로 이동하여 파일을 컴퓨터에 다운로드하라. 파일 이름은 자동으로 `map.geojson`으로 지정되므로 혼동을 피하기 위해 이름을 변경하라. 선택 사항으로, GitHub 계정으로 GeoJson.io에 로그인하여 리포지토리에 직접 저장할 수도 있다.
 
-
 ![GeoJson.io에 CSV 데이터를 업로드하여 Map 또는 Table 뷰에서 쉽게 편집하라.](images/13-transform/geojson-io-points.jpg)
 
 #### 그리기 도구로 새로운 GeoJSON 데이터 만들기
@@ -5031,7 +4627,6 @@ GeoJson.io를 사용하면 지도에 포인트, 폴리라인 또는 다각형을
 2. 왼쪽 하단에서 Mapbox(벡터 타일)를 Satellite(래스터 데이터)로 전환하라.
 
 3. 지도 오른쪽 상단의 검색(Search) 도구를 사용하여 관심 영역을 찾는다. 이 연습에서는 그림 fig-geojson-io-draw에 표시된 것처럼 토론토의 운동장 주변 지형을 따라 그린다.
-
 
 ![GeoJson.io에서 그리기 도구를 사용하여 포인트, 선 및 다각형을 만든다.](images/13-transform/geojson-io-draw.jpg)
 
@@ -5053,7 +4648,7 @@ GeoJson.io를 사용하면 지도에 포인트, 폴리라인 또는 다각형을
 
 ## Mapshaper로 편집하고 결합하기
 
-GeoJson.io와 마찬가지로 [Mapshaper](https://mapshaper.org)는 공간 파일을 변환하고, 속성 데이터를 편집하고, 피처를 필터링 및 용해(dissolve)하고, 파일 크기를 줄이기 위해 경계를 단순화하는 등의 작업을 할 수 있는 무료 오픈소스 편집기이다. Mapshaper의 편집 및 결합 명령어는 GeoJson.io 도구보다 훨씬 더 강력하다. 그러나 GeoJson.io와 달리 Mapshaper에는 그리기 도구가 없으므로 처음부터 공간 파일을 만들 수는 없다.
+GeoJson.io와 마찬가지로 [Mapshaper](https://mapshaper.org)는 공간 파일을 변환하고 속성 데이터를 편집하고 피처를 필터링 및 용해(dissolve)하고 파일 크기를 줄이기 위해 경계를 단순화하는 등의 작업을 할 수 있는 무료 오픈소스 편집기이다. Mapshaper의 편집 및 결합 명령어는 GeoJson.io 도구보다 훨씬 더 강력하다. 그러나 GeoJson.io와 달리 Mapshaper에는 그리기 도구가 없으므로 처음부터 공간 파일을 만들 수는 없다.
 
 Mapshaper는 [GitHub의 Matthew Bloch](https://github.com/mbloch/mapshaper)가 개발하고 유지 관리한다. 이 배우기 쉬운 웹 도구는 이전에는 비싸고 배우기 어려웠던 ArcGIS 소프트웨어나 무료지만 여전히 배우기 어려운 사촌 QGIS가 필요했던 많은 지도 준비 작업들을 대체했다. 숙련된 GIS 사용자라도 Mapshaper가 일상적이지만 시간이 많이 걸리는 몇 가지 작업에 빠르고 효과적인 대안이 될 수 있음을 깨닫게 될 것이다.
 
@@ -5073,14 +4668,11 @@ Mapshaper를 사용하여 공간 파일 포맷을 변환할 수 있다. GeoJson.
 
 4. 내보내려면 오른쪽 상단의 *Export*로 이동하여 원하는 파일 포맷을 선택한다. 선택 가능한 내보내기 포맷은 그림 109에 표시되어 있다. 현재 사용 가능한 포맷은 Shapefile, GeoJSON, TopoJSON(GeoJSON과 유사하지만 위상 데이터 포함), JSON 레코드, CSV, SVG(웹 및 인쇄용 확장 가능한 벡터 그래픽)이다. 한 번에 여러 레이어를 내보내면 Mapshaper가 먼저 이를 아카이브화하여 내보낸 모든 레이어가 포함된 `output.zip`을 다운로드하게 된다.
 
-
 ![Mapshaper를 사용하여 공간 파일 포맷 간에 빠르게 변환할 수 있다.](images/13-transform/mapshaper-export.jpg)
 
 팁: Mapshaper에서 GeoJSON 포맷으로 파일을 내보낼 때 다운로드된 파일은 기본적으로 `.json` 포맷으로 나타나지만 이 책의 일부 도구와 템플릿은 올바르게 명명된 `.geojson` 파일만 인식한다. 이 문제를 해결하는 두 가지 방법이 있다. 첫 번째 방법은 Mapshaper에서 파일을 *Export*할 때 그림 fig-mapshaper-export-options와 같이 *GeoJSON*을 선택하고 내보내기 메뉴 하단의 *command line options* 필드에 `extension='.geojson'`을 추가로 입력하는 것이다. 두 번째 방법은 그림 fig-mapshaper-json-geojson과 같이 내보낸 후 확장자를 `.json`에서 `.geojson` 포맷으로 변경하여 파일 이름을 단순히 바꾸는 것이다.
 
-
 ![첫 번째 방법: *Export* 명령줄 옵션에 `extension='.geojson'` 입력](images/13-transform/mapshaper-export-options-annotated.png)
-
 
 ![두 번째 방법: Mapshaper 내보내기 파일 이름을 `.json`에서 `.geojson`으로 변경](images/13-transform/mapshaper-json-geojson-annotated.png)
 
@@ -5098,7 +4690,6 @@ Mapshaper를 사용하여 공간 파일 포맷을 변환할 수 있다. GeoJson.
 
 5. 완료되면 *Export*를 클릭하고 원하는 파일 형식을 선택하여 공간 파일을 내보낸다.
 
-
 ![*edit attributes* 도구(Cursor 도구 아래)를 사용하여 다각형, 선 및 포인트의 속성을 편집한다.](images/13-transform/mapshaper-edit-annotated.jpg)
 
 #### 데이터 필드 이름 바꾸기
@@ -5111,7 +4702,6 @@ Mapshaper의 가장 강력한 도구는 상단의 *Console* 버튼을 통해 사
 먼저 Mapshaper에서 *inspect features* 화살표 기호를 선택하고 지도 피처 위로 커서를 이동하여 필드 이름을 확인한 다음, 그림 111과 같이 *Console* 창을 클릭하여 연다. 이 예에서 긴 필드 이름(`STATE_TITLE`)을 더 짧은 이름(`name`)으로 변경하려면 콘솔에 다음 명령어를 입력하라:
 
 `-rename-fields name=STATE_TITLE`
-
 
 ![*inspect features* 화살표를 선택하여 필드 이름을 보고 콘솔에서 `-rename-fields` 명령어를 사용하여 이름을 바꾼다.](images/13-transform/mapshaper-rename-annotated.png)
 
@@ -5136,7 +4726,6 @@ Mapshaper의 가장 강력한 도구는 상단의 *Console* 버튼을 통해 사
 지도 경계를 단순화하는 방법을 이해하기 위해 그림 112에 표시된 인접한 미국 주 지도를 고려해 보라. (알래스카를 제외한 하위 48개 주, 공동 저자 Ilya가 2018년 알래스카를 여행하며 배운 용어).
 그림 112의 지도는 더 정밀하고 약 230킬로바이트지만 그림 112의 지도는 37킬로바이트에 불과하여 6배나 작다! 그러나 중요한 피처를 제거할 만큼 경계를 너무 단순화하지 않도록 주의하라.
 
-
 ![웹 지도를 더 빠르게 만들려면 Mapshaper로 지오메트리 단순화를 고려해 보라.](images/13-transform/mapshaper-simplify-demo-annotated.png)
 
 Mapshaper에서 지도 경계를 단순화하려면 다음 단계를 따르라.
@@ -5151,7 +4740,6 @@ Mapshaper에서 지도 경계를 단순화하려면 다음 단계를 따르라.
 
 5. 이제 *Export* 기능을 사용하여 파일을 내보낼 수 있다. 내보낸 GeoJSON 파일의 포맷을 `.json`에서 `.geojson`으로 이름을 바꾸는 것을 잊지 마라.
 
-
 ![Mapshaper에서 Simplify & Repair 도구를 사용하라.](images/13-transform/mapshaper-simplify.png)
 
 팁: Mapshaper에 지리 파일을 업로드할 때 시각화 도구나 관련 지리 데이터에 맞추기 위해 투영법(projection)을 변경해야 할 수도 있다. *Console*을 열고 `-proj wgs84` (또는 `-proj EPSG:4326`)를 입력하여 전 세계의 지리 좌표를 표시하기 위해 지구 위치 파악 시스템(GPS)에서 사용하는 포맷인 World Geodetic System 84(wgs84)로 투영법을 변경하라.
@@ -5163,7 +4751,6 @@ Mapshaper에서 지도 경계를 단순화하려면 다음 단계를 따르라.
 
 2. 그림 fig-mapshaper-two-layers와 같이 별도의 두 레이어가 생성되도록 두 번째 지도 파일을 가져온다(예: [코네티컷주 톨랜드 카운티 GeoJSON 파일 샘플](data/tolland-county.geojson)).
 
-
 ![두 개의 개별 지도 레이어를 Mapshaper로 가져왔다.](images/13-transform/mapshaper-two-layers.png)
 
 3. 명령어를 입력할 수 있는 창을 열려면 *Console*을 클릭하라. 아래와 같이 *merge* 명령어를 입력하고 병합하려는 *대상(target)* 레이어를 쉼표로 구분하여 *공백 없이* 지정한 다음, *Return* 또는 *Enter* 키를 누른다.
@@ -5174,7 +4761,6 @@ Mapshaper에서 지도 경계를 단순화하려면 다음 단계를 따르라.
 
 `-rename-layers hartford-tolland`
 
-
 ![Mapshaper를 사용하면 지도 레이어를 병합하고 이름을 바꿀 수 있다.](images/13-transform/mapshaper-merge-rename.png)
 
 새로 병합된 다각형 지도 레이어 간의 내부 선을 용해(dissolve)해야 하는 경우 다음 섹션의 *dissolve* 명령어를 참조하라.
@@ -5182,7 +4768,6 @@ Mapshaper에서 지도 경계를 단순화하려면 다음 단계를 따르라.
 #### 내부 다각형을 용해하여 윤곽선 지도 만들기
 
 또 다른 일반적인 지도 편집 작업은 내부 경계를 제거하여 윤곽선 지도를 만드는 것이다. 예를 들어 그림 115와 같이 이전 연습에서 미국 지도의 주 경계를 용해하여 국가의 윤곽을 얻을 수 있다.
-
 
 ![Mapshaper를 사용하면 경계를 용해하여 윤곽 모양을 만들 수 있다.](images/13-transform/mapshaper-dissolve.png)
 
@@ -5216,7 +4801,6 @@ Mapshaper는 하나의 간단한 `-clip` 명령어를 사용하여 그 작업을
 
 5. 독자의 Mapshaper 상태는 그림 116에 표시된 것과 같아야 한다. 이제 *Export* 버튼을 사용하여 파일을 컴퓨터에 저장할 수 있다. 내보낸 GeoJSON 파일의 포맷을 `.json`에서 `.geojson`으로 변경하는 것을 잊지 마라.
 
-
 ![자르기를 할 때 활성 레이어가 잘리는 레이어(많은 피처를 가짐)인지, 자르기 피처 자체가 아닌지 확인하라.](images/13-transform/mapshaper-clip-annotated.jpg)
 
 #### 다각형 지도에 포인트 결합하기
@@ -5224,10 +4808,9 @@ Mapshaper는 하나의 간단한 `-clip` 명령어를 사용하여 그 작업을
 
 시작하기 전에 [CSV 형식으로 된 각 위치의 위도 및 경도 좌표를 포함한 코네티컷 전기차 충전소 데이터](data/ct-stations.csv) 테이블을 다운로드하라. 참고: Safari 브라우저 사용자는 CSV 포맷으로 다운로드하기 위해 *File > Save As > Format: Page Source*를 선택해야 할 수 있다.
 
-또한 [GeoJSON 포맷의 코네티컷 인구조사구 2018 경계](data/ct-census-tracts-2018.geojson)를 다운로드하라. 참고: Safari 브라우저 사용자는 GeoJSON 포맷으로 다운로드하기 위해 *File > Save As > Format: Page Source*를 선택해야 할 수 있다.
+[GeoJSON 포맷의 코네티컷 인구조사구 2018 경계](data/ct-census-tracts-2018.geojson)를 다운로드하라. 참고: Safari 브라우저 사용자는 GeoJSON 포맷으로 다운로드하기 위해 *File > Save As > Format: Page Source*를 선택해야 할 수 있다.
 
 1. 위에서 다운로드한 CSV 포인트 데이터 파일을 *Quick import* 상자를 사용하여 Mapshaper로 가져온다. *inspect features* 화살표 도구를 클릭하고 셀 위로 마우스를 가져가 그림 fig-mapshaper-inspect-csv와 같이 *Latitude* 및 *Longitude* 데이터 열이 포함되어 있는지 확인하라.
-
 
 ![*inspect features* 화살표 도구를 사용하여 각 CSV 셀에 *Latitude* 및 *Longitude* 열이 포함되어 있는지 확인하라.](images/13-transform/mapshaper-inspect-csv.png)
 
@@ -5235,18 +4818,15 @@ Mapshaper는 하나의 간단한 `-clip` 명령어를 사용하여 그 작업을
 
 `-points x=Longitude y=Latitude`
 
-
 ![Mapshaper `-points` 명령어를 사용하여 CSV 데이터를 지도의 XY 좌표로 표시하라.](images/13-transform/mapshaper-points-xy.png)
 
 3. 위에서 다운로드한 코네티컷 인구조사구 2018 GeoJSON 데이터를 Mapshaper로 드래그하여 가져온다. *inspect features* 화살표 도구를 클릭하여 다각형 위로 마우스를 이동해 그림 fig-mapshaper-inspect-tracts에 표시된 것처럼 인구조사구 이름의 다양한 포맷을 나타내는 *GEOID*와 *NAME*이라는 데이터 열이 포함되어 있는지 확인한다.
-
 
 ![*inspect features* 화살표 도구를 사용하여 각 인구조사구에 *GEOID*와 *NAME*이라는 데이터 열이 포함되어 있는지 확인하라.](images/13-transform/mapshaper-inspect-tracts-annotated.jpg)
 
 4. Mapshaper 상단의 드롭다운 메뉴를 클릭하여 활성 레이어를 포인트, 즉 이 경우 *ct-stations*로 다시 변경한다. *Console*을 열고 다각형 레이어(*ct-census-tracts-2018*)를 각 포인트에 일치시키고 두 개의 새로운 데이터 열(*GEOID*와 *NAME*)을 CSV에 추가하는 `join` 명령어를 아래 포맷으로 입력한다(그림 118 참조).
 
 `-join ct-census-tracts-2018 fields='GEOID,NAME'`
-
 
 ![*inspect features* 화살표 도구를 사용하여 각 인구조사구에 *GEOID*와 *NAME*이라는 데이터 열이 포함되어 있는지 확인하라.](images/13-transform/mapshaper-spatial-join-annotated.png)
 
@@ -5280,12 +4860,10 @@ Mapshaper는 이 두 파일을 연결할 수 있는 강력한 `-join` 명령어�
 
 7. 이제 *Export* 버튼을 클릭하여 파일을 컴퓨터에 저장할 수 있다. 내보낸 GeoJSON 파일의 포맷을 `.json`에서 `.geojson`으로 이름을 변경하는 것을 잊지 마라.
 
-
 ![Mapshaper에서 마을 이름과 같은 공통 키를 사용하여 공간 파일과 CSV 파일을 조인하라.](images/13-transform/mapshaper-join-annotated.jpg)
 
 팁: 혼동을 피하기 위해 지도의 키 속성 이름과 일치하도록 키 값을 포함하는 CSV 데이터에 `-rename-fields` 명령어를 사용하는 것을 고려해 보라.
 이 예제에서는 먼저 CSV 파일에 `-rename-fields name=town`을 적용하게 된다. 이 CSV 필드를 `name`으로 바꾸면 조인 명령어가 `keys=name,name`으로 끝나기 때문에 두 번째 단계에서의 혼동을 피할 수 있다.
-
 
 #### Mapshaper로 다각형 안의 포인트 개수 세기
 
@@ -5305,7 +4883,6 @@ Mapshaper를 사용하면 다각형 안의 포인트 개수를 세고 그 숫자
 4. 그림 120과 같이 포인트 수가 기록된 새 필드가 다각형에 추가되었는지 확인하려면 *Cursor > inspect features* 도구를 사용하라.
 
 5. *Export* 버튼을 사용하여 새 파일을 저장하고 원하는 출력 형식을 선택하라. 아래 섹션에서는 결합(join)되지 않은 객체에 무슨 일이 일어나는지 이야기할 것이다.
-
 
 ![Mapshaper의 *-join* 명령어는 다각형 안의 포인트 개수를 셀 수 있다.](images/13-transform/mapshaper-count-points.jpg)
 
@@ -5332,7 +4909,6 @@ Mapshaper는 제대로 조인되거나 일치하지 않은 데이터를 추적�
 
 `unjoined` 플래그는 소스 테이블의 각 조인되지 않은 레코드의 복사본을 *unjoined*라는 다른 레이어에 저장한다. `unmatched` 플래그는 대상 테이블의 일치하지 않는 각 레코드의 사본을 *unmatched*라는 새 레이어에 저장한다. 마지막으로 `-info` 플래그는 결합 절차에 대한 몇 가지 추가 정보를 콘솔에 출력한다.
 
-
 #### join과 dissolve 명령어로 선택한 다각형 병합하기
 
 Mapshaper에서는 `-join`과 `-dissolve` 명령어를 사용하여 선택한 다각형을 더 큰 군집(cluster)으로 병합할 수 있다. 독자가 코네티컷주 공중보건부에 고용되어 169개의 타운을 20개의 [공중 보건 지구(public health districts)](https://portal.ct.gov/DPH/Local-Health-Admin/LHA/Local-Health-Administration---Site-Map)로 나누고 새로운 지리 파일을 생성하는 임무를 맡았다고 상상해 보라.
@@ -5348,7 +4924,6 @@ Mapshaper에서는 `-join`과 `-dissolve` 명령어를 사용하여 선택한 �
 4. 스프레드시트에서 *merged*라는 두 번째 열을 만들고 첫 번째 *name* 열의 값을 복사하여 붙여넣는다. 이 시점에서 스프레드시트는 동일한 값을 가진 두 개의 열을 포함한다.
 
 5. *West Hartford* 및 *Bloomfield*와 같은 몇 개의 마을을 선택하고 그림 fig-mapshaper-merge-csv와 같이 그들의 *merged* 열에 "Bloomfield-West Hartford"를 할당한다. 여기서 멈추고 다음 단계로 넘어가거나 몇 개의 다른 이웃 마을에 지구 이름을 계속 할당할 수 있다.
-
 
 ![타운 이름과 병합된 보건 지구의 두 열 크로스워크를 만든다.](images/13-transform/mapshaper-merge-csv.png)
 
@@ -5370,7 +4945,6 @@ CSV 파일의 *merged* 열에 따라 타운 다각형들을 용해(dissolve)한�
 
 우리의 예제에서는 블룸필드(Bloomfield)와 웨스트 하트퍼드(West Hartford)만이 하나의 "Bloomfield-West Hartford" 지역 보건 지구로 통합되어 이 두 타운 사이의 공유 경계선이 회색으로 변하고 다른 모든 다각형은 동일하게 유지된다. 그림 121은 최종 결과를 보여준다.
 
-
 ![미리 정의된 크로스워크를 기반으로 다각형을 병합한다.](images/13-transform/mapshaper-merge.jpg)
 
 *Cursor > inspect features* 도구를 사용하여 다각형의 속성 데이터를 검사하고 *Export* 버튼을 사용하여 생성된 파일을 저장할 수 있다. 내보낸 GeoJSON 파일의 포맷을 `.json`에서 `.geojson`으로 변경하는 것을 잊지 마라.
@@ -5388,16 +4962,13 @@ CSV 파일의 *merged* 열에 따라 타운 다각형들을 용해(dissolve)한�
 
 3. *Places* 메뉴 아래의 KMZ 레이어를 마우스 오른쪽 버튼으로 클릭(또는 Control-클릭)하고 그림 fig-kmz-earth와 같이 *Save Place As...*를 선택한다.
 
-
 ![Google Earth Pro에서 KMZ 레이어를 마우스 오른쪽 버튼으로 클릭하고 *Save Place As*를 선택한다.](images/13-transform/kmz-earth-annotated.jpg)
 
 4. *Save file...* 창의 드롭다운 메뉴에서 그림 fig-kmz-save-as와 같이 *KML* 포맷을 선택한다.
 
-
 ![KMZ가 아닌 KML로 저장한다.](images/13-transform/kmz-save-as.png)
 
 대안으로 KMZ는 단순히 KML 파일의 *압축(zipped)* 버전이기 때문에 압축 유틸리티를 사용하여 KMZ에서 KML 파일을 추출할 수도 있다!
-
 
 ## Map Warper로 지리 참조하기
 
@@ -5414,7 +4985,6 @@ Tim Waters가 만들고 호스팅하는 오픈 소스 도구인 [Map Warper](htt
 3. 이미지를 업로드한 후 Map Warper 인터페이스의 *Rectify* 탭을 클릭하고 지도를 이동하는 연습을 하라.
 
 4. 과거 지도 창을 클릭하여 기준점(control point)을 추가한 다음 현대 지도 창에서 그에 일치하는 기준점을 클릭하여 두 이미지를 정렬한다(그림 fig-mapwarper 참조). 좋은 기준점은 두 지도 사이의 기간 동안 변하지 않은 안정적인 장소나 랜드마크이다. 예를 들어 주요 도시, 철로 또는 도로 교차로는 지도 축척과 역사적 상황에 따라 1900년대 초의 지도와 현재 지도를 정렬하는 좋은 방법이 될 수 있다.
-
 
 ![두 지도(오른쪽은 과거 지도, 왼쪽은 현대 지도) 사이의 안정적인 장소나 랜드마크를 정렬하기 위해 기준점을 추가한다.](images/13-transform/mapwarper.jpg)
 
@@ -5474,30 +5044,25 @@ Tim Waters가 만들고 호스팅하는 오픈 소스 도구인 [Map Warper](htt
 미국 주별 전체 병원 수의 코로플레스 지도를 만들라는 요청을 받았다고 상상해 보라.
 개별 병원을 점으로 표시하는 대신, 그림 122와 같이 더 짙은 파란색 음영이 병원이 더 많은 주를 나타내도록 하고 싶을 것이다.
 
-
 ![주소를 주(또는 기타 지역)별로 세어 포인트 지도 대신 다각형, 즉 코로플레스 지도를 생성할 수 있다.](images/13-transform/pivot-address-annotated.jpg)
 
 먼저, 그림 fig-pivot-address-export에 표시된 대로 테이블 오른쪽의 "Download this dataset" 버튼을 클릭하여 데이터베이스를 로컬 머신에 저장한다.
-
 
 ![전체 데이터 세트를 CSV로 내보낸다.](images/13-transform/pivot-address-export-annotated.jpg)
 
 다음으로, 선호하는 스프레드시트 도구에서 파일을 연다. 구글 스프레드시트를 사용하는 경우
 *File > Import > Upload*를 사용하여 CSV 데이터를 가져오라. 주소 열이 있는지 확인하고 피벗 테이블을 만드는 작업으로 넘어간다(구글 스프레드시트에서는 *Data > Pivot table*로 이동하여 전체 데이터 범위가 선택되었는지 확인하고 *Create*를 클릭한다). 주별로 개수를 계산할 것이므로 피벗 테이블에서 *Rows*를 *State*로 설정하라. 그런 다음 피벗 테이블의 *Values*를 누락된 값이 없는 *State* 열(또는 어떤 열이든 상관없음)로 설정하고 *Summarize by: COUNTA*를 선택하라. 짜잔!
 
-
 ![어떤 스프레드시트 소프트웨어에서든 피벗 테이블을 사용하여 영역별(예: 주, 카운티 또는 우편번호) 주소 개수를 계산할 수 있다.](images/13-transform/pivot-address-sheet-annotated.png)
 
 집계된 데이터 세트가 준비되었으니 CSV로 저장하라. 구글 스프레드시트를 사용하는 경우 *File > Download > Comma-separated values (.csv, current sheet)*로 이동하라.
 이제 GeoJson.io의 편집 기능을 사용해 수동으로 이 데이터 세트를 다각형과 병합하거나 강력한 Mapshaper를 사용하여 한 번에 결합할 수 있다.
-
 
 ### 요약
 
 이 장에서는 공간 데이터와 GeoJSON 포맷에 대해 깊이 다루었다. 또한 다양한 오픈 소스 도구를 사용하여 지리 데이터를 찾고 벡터 데이터를 변환하고 생성하며 이 레이어들을 스프레드시트 데이터와 편집하고 결합하는 방법을 배웠다. 더불어 과거 래스터 지도 이미지를 지리 참조하여 현대 지도에 맞게 "왜곡(warp)"하기도 했다. 마지막으로 미국 주소의 대규모 일괄 처리를 위한 지오코딩 기법과 포인트 수준 데이터를 코로플레스 지도에 사용할 다각형으로 피벗하는 추가 전략을 얻었다.
 
 다음 장에서는 차트와 지도에서 거짓말을 찾아내고 편향을 줄이는 방법을 논의하여 독자가 시각화의 더 비판적인 소비자이자 더 훌륭한 데이터 스토리텔러가 될 수 있도록 돕겠다.
-
 
 <!-- BEGIN FILE: 14-detect.Rmd -->
 
@@ -5518,7 +5083,7 @@ Tim Waters가 만들고 호스팅하는 오픈 소스 도구인 [Map Warper](htt
 이 섹션에서는 오해를 불러일으키는 차트에 속지 않는 방법과, 동일한 데이터를 의도적으로 조작해 반대 이야기를 함으로써 자신의 차트를 더 정직하게 만드는 방법을 배운다. 첫째, 세로 막대 차트에서 작은 차이를 *과장하여(exaggerate)* 더 크게 보이도록 할 것이다. 둘째, 꺾은선형 차트에서 성장률을 *축소하여(diminish)* 더 완만하게 보이도록 할 것이다. 이 튜토리얼은 함께 독자가 다른 사람의 차트를 읽을 때 수직 축과 가로세로 비율 같은 핵심 세부 사항을 주의해서 보도록 가르칠 것이다. 역설적이게도 *거짓말하는 방법*을 보여줌으로써 우리의 목표는 독자에게 *진실을 말하는 법*을 가르치고 데이터 스토리 디자인의 윤리에 대해 더 신중하게 생각하게 하는 것이다.
 
 ### 차트에서 변화 과장하기
-먼저 경제에 대한 데이터를 살펴볼 텐데, 이는 정치인들이 종종 자신들의 관점에 더 유리하게 묘사하기 위해 왜곡하는 주제이다. 국내 총생산(GDP)은 한 국가에서 생산된 최종 재화와 서비스의 시장 가치를 측정하며 많은 경제학자들이 이를 경제 건강의 기본 지표로 여긴다. (흥미롭게도 GDP는 자녀 돌보기와 같은 무급 가사 노동을 계산하지 않고 국가 인구 전반에 걸친 부의 분배도 고려하지 않기 때문에 모두가 동의하는 것은 아니다.) 우리는 분기별로 수집되고 수십억 달러 단위로 측정된 미국 GDP 데이터를 [미국 연방준비제도 공개 데이터 저장소](https://fred.stlouisfed.org/series/GDP)에서 다운로드했다. 이 데이터에는 여름철 농업과 관광, 겨울철 휴가철 쇼핑과 같이 연중 계절 변화에 따라 변동하는 산업 간 비교를 위해 계절 조정이 포함되어 있다. 독자의 과제는 작은 차이를 *과장하여* 독자의 눈에 더 커 보이게 만드는 기만적인 세로 막대 차트를 만드는 것이다.
+먼저 경제에 대한 데이터를 살펴볼 텐데, 이는 정치인들이 종종 자신들의 관점에 더 유리하게 묘사하기 위해 왜곡하는 주제이다. 국내 총생산(GDP)은 한 국가에서 생산된 최종 재화와 서비스의 시장 가치를 측정하며 많은 경제학자가 이를 경제 건강의 기본 지표로 여긴다. (흥미롭게도 GDP는 자녀 돌보기와 같은 무급 가사 노동을 계산하지 않고 국가 인구 전반에 걸친 부의 분배도 고려하지 않기 때문에 모두가 동의하는 것은 아니다.) 우리는 분기별로 수집되고 수십억 달러 단위로 측정된 미국 GDP 데이터를 [미국 연방준비제도 공개 데이터 저장소](https://fred.stlouisfed.org/series/GDP)에서 다운로드했다. 이 데이터에는 여름철 농업과 관광, 겨울철 휴가철 쇼핑과 같이 연중 계절 변화에 따라 변동하는 산업 간 비교를 위해 계절 조정이 포함되어 있다. 독자의 과제는 작은 차이를 *과장하여* 독자의 눈에 더 커 보이게 만드는 기만적인 세로 막대 차트를 만드는 것이다.
 
 1. [Google 스프레드시트의 2019년 중반 미국 GDP 데이터](https://docs.google.com/spreadsheets/d/1teB2Pw2lNpFjE_GCNmeqVNURSid36IMrWUROpPZMScA/edit#gid=0)를 열고 *File > Make a Copy*로 이동하여 자신의 Google Drive에서 편집할 수 있는 사본을 만든다. 차트는 구글 스프레드시트에서 만들지만 원하는 다른 차트 도구가 있다면 데이터를 다운로드해 사용할 수도 있다.
 
@@ -5528,10 +5093,9 @@ Tim Waters가 만들고 호스팅하는 오픈 소스 도구인 [Map Warper](htt
 
 4. *수직 축을 잘라서 차이를 과장한다.* 영점 기준선 대신 척도를 조작하여 GDP의 1% 변화가 훨씬 더 크게 보이도록 하자. 케밥 메뉴(점 세 개)를 클릭하여 *Chart editor*를 열고 *Customize* 탭을 선택한다. 수직 축 설정(vertical axis settings)으로 아래로 스크롤하여 최소값을 0(영점 기준선)에서 21500으로, 최대값도 21800으로 변경하여 척도를 줄인다(그림 fig-gdp-baseline-merged의 오른쪽 참조). 비록 데이터는 그대로 유지되지만 두 기둥 간의 작은 차이는 이제 우리 눈에 훨씬 크게 다가온다. 오직 차트를 자세히 읽는 사람만이 이 속임수를 눈치챌 것이다. 경제 성장을 공약으로 내건 정치인이 독자에게 감사할 것이다!
 
-
 ![영점 기준선을 적용한 GDP 막대 차트(왼쪽)와 기준선이 잘린(Truncated) 막대 차트 및 Chart editor(오른쪽).](images/14-detect/gdp-baseline-merged-annotated.png)
 
-여기서 볼 수 있듯이, 기준선이 잘린 막대 차트는 *틀렸다(wrong)*. 왜냐하면 독자는 6장에서 다룬 차트 디자인의 핵심 규칙 중 하나를 위반했기 때문이다. 세로 및 가로 막대 차트는 반드시 0의 기준선에서 시작해야 한다. 이들은 *높이(height)*와 *길이(length)*로 가치를 나타내므로, 기준선이 잘려 있다면 독자들은 어떤 기둥이 다른 기둥보다 두 배 더 높은지 판단할 수 없기 때문이다. 대조적으로 0의 기준선을 갖는 기본 차트는 진실하다. 그러나 규칙이 그렇게 명확하지 않은 다른 예제로 넘어가 보자.
+여기서 볼 수 있듯이, 기준선이 잘린 막대 차트는 *틀렸다(wrong)*. 왜냐하면 독자는 6장에서 다룬 차트 디자인의 핵심 규칙 중 하나를 위반했기 때문이다. 세로 및 가로 막대 차트는 반드시 0의 기준선에서 시작해야 한다. 이들은 *높이(height)*와 *길이(length)*로 가치를 나타내므로 기준선이 잘려 있다면 독자들은 어떤 기둥이 다른 기둥보다 두 배 더 높은지 판단할 수 없기 때문이다. 대조적으로 0의 기준선을 갖는 기본 차트는 진실하다. 그러나 규칙이 그렇게 명확하지 않은 다른 예제로 넘어가 보자.
 
 ### 차트에서 변화 축소하기
 다음으로 우리는 지구상에서 우리가 직면한 가장 시급한 문제 중 하나인 기후 변화에 대한 데이터를 살펴볼 것이다. 하지만 부인자들은 계속해서 새로운 현실에 저항하고 있고 그들 중 일부는 사실을 왜곡한다. 이 튜토리얼에서는 1880년부터 현재까지 [미국 항공우주국(NASA)에서 다운로드한](https://climate.nasa.gov/vital-signs/global-temperature/) 지구 온도 데이터를 분석한다. 이는 지구 평균 온도가 지난 50년 동안 섭씨 약 1도(또는 화씨 약 2도) 상승했으며 이러한 온난화가 이미 빙하 융해와 해수면 상승을 유발하기 시작했음을 보여준다. 독자의 임무는 독자의 눈에 띄는 지구 온도 변화 상승의 모습을 *축소(diminish)*하는 *오해를 불러일으키는(misleading)* 꺾은선형 차트를 만드는 것이다.(JPL (2017); Cairo (2019), pp. 65-67, 135-141)
@@ -5542,17 +5106,14 @@ Tim Waters가 만들고 호스팅하는 오픈 소스 도구인 [Map Warper](htt
 
 3. *data* 시트에서 두 열을 선택한 다음 *Insert > Chart*를 눌러 Google 스프레드시트 꺾은선형 차트를 만들라. 도구가 시계열 데이터를 인식하고 *기본(default)* 꺾은선형 차트를 생성하겠지만 진실을 가장 잘 표현하는 방식이라고 무턱대고 신뢰해서는 안 된다. 케밥 메뉴(점 세 개)를 클릭하여 *Chart editor*를 열고 *Customize* 탭을 선택하라. 그림 124와 같이 노트를 활용하여 온도 변화의 측정 출처 및 방식을 명확히 할 수 있도록 더 나은 제목과 수직 축 라벨을 추가하라.
 
-
 <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRBJy0vWBN1z49hE8c7vxF_ZiTNKF5RjQ2vpJ-aVfsdNpNYgcMu1cH2zAh90v713vcMmrs6kVlSgQkV/pubchart?oid=557710802&amp;format=interactive" width="100%" height="400px" style="border:none;"></iframe>
 
 지구 온도 변화의 기본 꺾은선형 차트. [인터랙티브 버전](https://docs.google.com/spreadsheets/d/e/2PACX-1vRBJy0vWBN1z49hE8c7vxF_ZiTNKF5RjQ2vpJ-aVfsdNpNYgcMu1cH2zAh90v713vcMmrs6kVlSgQkV/pubchart?oid=557710802&format=interactive) 탐색하기.
-
 
 이제 같은 데이터를 사용하여 다른 방법으로 3개의 차트를 더 만들어보고 기술적인 측면에서 왜 이들이 *틀린(wrong)* 것은 아니지만 덜 *오해를 불러일으키는(misleading)* 것도 아닌지에 대해 논의해 보자.
 
 #### 수직 축을 늘려 선을 평평하게 만들기
 위의 차트에서 변화 과장하기 섹션에서 보여준 것과 동일한 방법을 사용하되, 이번엔 반대 방향으로 만든다. Google 스프레드시트 차트 편집기에서 그림 125와 같이 최소값을 -5로, 최대값을 양수 5로 변경하여 수직 축을 사용자 정의한다. 수직 축척 길이를 늘림으로써 우리는 상승하는 선에 대한 인식을 평평하게 만들고 기후 위기를 취소했다... 그러나 실제로는 그렇지 않는다.
-
 
 ![수직 축이 늘어난 오해를 부르는 차트.](images/14-detect/temperature-axis-annotated.png)
 
@@ -5561,18 +5122,15 @@ Tim Waters가 만들고 호스팅하는 오픈 소스 도구인 [Map Warper](htt
 #### 차트를 넓혀서 가로세로 비율 왜곡하기
 Google 스프레드시트에서 그림 126와 같이 차트를 클릭하고 옆면을 끌어 짧고 넓게 만들라. 이미지 측정 단위는 너비×높이(width by height)이며 가로세로 비율(aspect ratio)은 너비를 높이로 나눈 값이다. 기본 차트는 600 x 370 픽셀이므로 가로세로 비율이 약 1.6:1이다. 그러나 늘려진 차트는 1090 x 191 픽셀이며 그 비율은 약 5.7:1이다. 가로세로 비율을 높임으로써 우리는 상승하는 선에 대한 인식을 다시금 평평하게 하고 기후 위기를 취소했다... 그러나 이번에도 실제로는 그렇지 않는다.
 
-
 ![가로세로 비율이 늘어난 오해를 부르는 차트.](images/14-detect/temperature-aspect-annotated.png)
 
 무엇이 이 뒤틀린 선형 차트를 *틀린* 것이 아닌 *오해를 불러일으키는* 것으로 만들까? 거듭 말씀드리지만 꺾은선형 차트의 가로세로 비율을 변경하는 것은 명확하게 정의된 데이터 시각화의 규칙을 위반하는 것은 아니므로 정확하게 라벨이 지정되어 있다면 기술적으로 틀린 것은 아니다. 그러나 분명히 오해의 소지가 있다. Cairo는 차트를 "변화를 과장하지도, 축소하지도 않는" 가로세로 비율로 디자인해야 한다고 주장한다. 구체적으로 무엇을 제안하는 걸까? Cairo는 "차트 디자인의 보편적 규칙은 아니다"라고 명확히 밝히면서도, 차트에 나타나는 변화율(퍼센트)이 대략 그 가로세로 비율과 일치해야 한다고 권장한다. 예를 들어 어떤 차트가 33% 증가, 즉 33/100이나 1/3을 나타낸다면 3:1의 가로세로 비율(높이보다 너비가 먼저 오도록 분수가 반전되므로)을 사용할 것을 추천한다. 다시 말해 높이보다 너비가 세 배인 선형 차트를 권하는 것이다.(Cairo (2019), p. 69)
 
 그러나 매우 작거나 매우 큰 값에서는 그 방식이 실패함을 인지하기 때문에 Cairo는 자신의 가로세로 비율 권장 사항을 *보편적 규칙*으로 제안하지는 않는다. 예를 들어 만약 우리가 이 권장 사항을 지구 온도 변화 차트에 적용한다면 가장 낮은 값과 가장 높은 값(-0.5°에서 1°C)의 차이는 300% 증가를 나타낸다. 이 경우 우리는 초기값인 0°C 대신에 가장 낮은 값인 -0.5°C를 이용해 퍼센트 변화를 계산한다. 0으로 나누는 것은 정의되지 않기 때문에 `(1°C- (-0.5°C)) / |-0.5°C| = 3 = 300%`가 된다. Cairo의 일반적인 권장 사항을 따르면 300% 증가는 1:3의 가로세로 비율을 시사하며 이는 그림 127와 같이 너비보다 3배 더 높은 꺾은선형 차트가 된다. 비록 이 아주 높은 차트가 기술적으로는 옳지만 *변화를 과장(exaggerates change)*하기 때문에 *오해를 불러일으킨다(misleading)*. Cairo의 주된 메시지와는 상반되는 것이다. 0에 아주 가까운 숫자로 나눌 때 가로세로 비율 권장 사항은 터무니없어진다.
 
-
 ![경험 법칙(Rules of thumb)이 항상 적용되는 것은 아니다. 300%의 변화를 나타내기 위해 1:3의 가로세로 비율을 사용하라는 Cairo의 권장 사항은 이 특정 사례에서 오해를 부르는 차트를 생성한다.](images/14-detect/temperature-aspect-cairo-annotated.png)
 
-Cairo는 그의 가로세로 비율 권장 사항이 반대로 *변화를 축소*함으로써 *오해를 불러일으키는* 차트를 만들 수도 있음을 인정한다. 예를 들어, 0°C에서 1°C로 상승한 *지구 온도 변화(global temperature change)* 대신 시간이 지남에 따라 13°C에서 14°C(또는 55°F에서 57°F)로 상승한 *지구 온도(global temperature)*를 나타내는 차트를 상상해 보라. 비록 평균 지구 온도의 1°C 차이가 우리 신체에는 크게 느껴지지 않을지 모르지만 지구에는 막대한 결과를 초래한다. 우리는 변화율을 다음과 같이 계산할 수 있다: `(14°C - 13°C) / 13°C = 0.08 = 8% 증가`, 즉 약 1/12이다. 이것은 12:1의 가로세로 비율로 해석될 수 있으며 이는 그림 128와 같이 높이보다 너비가 12배인 꺾은선형 차트를 의미한다. Cairo는 이러한 심각한 지구 온도 상승이 "기만적일 정도로 작게" 보인다고 경고하므로, 모든 경우에 그의 가로세로 비율 권장 사항을 적용하지 않도록 주의한다.(Cairo (2019), p. 70)
-
+Cairo는 그의 가로세로 비율 권장 사항이 반대로 *변화를 축소*함으로써 *오해를 불러일으키는* 차트를 만들 수도 있음을 인정한다. 예를 들어, 0°C에서 1°C로 상승한 *지구 온도 변화(global temperature change)* 대신 시간이 지남에 따라 13°C에서 14°C(또는 55°F에서 57°F)로 상승한 *지구 온도(global temperature)*를 나타내는 차트를 상상해 보라. 비록 평균 지구 온도의 1°C 차이가 우리 신체에는 크게 느껴지지 않을지 모르지만 지구에는 막대한 결과를 초래한다. 우리는 변화율을 다음과 같이 계산할 수 있다: `(14°C - 13°C) / 13°C = 0.08 = 8% 증가`, 즉 약 1/12이다. 이것은 12:1의 가로세로 비율로 해석될 수 있으며 이는 그림 128와 같이 높이보다 너비가 12배인 꺾은선형 차트를 의미한다. Cairo는 이러한 심각한 지구 온도 상승이 "기만적일 정도로 작게" 보인다고 경고하므로 모든 경우에 그의 가로세로 비율 권장 사항을 적용하지 않도록 주의한다.(Cairo (2019), p. 70)
 
 ![다시 말하지만 경험 법칙이 항상 통하는 것은 아니다. 8% 증가에 대해 Cairo의 권장 사항을 따른 12:1의 비율은 이 특정 사례에서 오해를 부르는 차트를 만든다.](images/14-detect/temperature2-aspect-cairo-annotated.png)
 
@@ -5587,16 +5145,13 @@ Cairo는 그의 가로세로 비율 권장 사항이 반대로 *변화를 축소
 
 2. *Chart editor*에서 *Customize*를 선택하고 *Series*로 스크롤을 내린다. 드롭다운 메뉴를 *Apply to all series*에서 *US GDP*로 바꾼다. 그림 129과 같이 그 아래의 *Format* 영역에서 *Axis* 메뉴를 *Left axis*에서 *Right Axis*로 변경하면 미국 GDP 데이터에만 연결된 새로운 수직 축이 차트 오른쪽에 생성된다.
 
-
 ![차트 오른쪽에 또 다른 수직 축을 추가한다.](images/14-detect/temperature-gdp-axis-setup.png)
 
 3. 그림 fig-temperature-right-axis와 같이 *Chart editor > Customize* 탭에서 아래로 스크롤하면, 온도 변화 전용인 *Vertical Axis*(왼쪽)와 오로지 미국 GDP만을 위한 새로운 *Right Axis* 메뉴가 분리되어 나타난다.
 
-
 ![오른쪽 축을 위한 새로운 메뉴.](images/14-detect/temperature-right-axis.png)
 
 4. 이전 섹션 "수직 축을 늘려 선을 평평하게 만들기"에서 했던 것보다 훨씬 더 심하게 온도 변화에 대한 *Vertical Axis*를 조정하여 차트를 완성한다. 이번에는 최소값을 0(미국 GDP를 나타내는 오른쪽 축의 기준선과 맞추기 위해)으로 변경하고 최대값을 10으로 하여 온도 선을 더 평평하게 한다. 그림 130과 같이 권위 있게 보이도록 제목, 출처 및 라벨을 추가한다.
-
 
 ![미국 GDP와 지구 온도 변화의 오해를 부르는 이중 축 차트.](images/14-detect/temperature-gdp-final-annotated.png)
 
@@ -5604,11 +5159,9 @@ Cairo는 그의 가로세로 비율 권장 사항이 반대로 *변화를 축소
 
 이중 축 꺾은선형 차트에 대한 더 나은 대안은 무엇일까? 독자의 목표가 지구 온도와 미국 GDP라는 두 변수 간의 관계를 시각화하는 것이라면 6장에서 소개했던 것처럼 산점도(scatter chart)에 표시하는 것이 좋다. [미국 실질 GDP(US real GDP)](https://fred.stlouisfed.org/series/GDPCA)를 기준 연도인 2012년 달러 가치로 조정하여 2019년 지구 온도 변화와 함께 [이 구글 스프레드시트](https://docs.google.com/spreadsheets/d/1Npc7ozRjlsgRLLEV_B5zBvqyRqL6akE2qrEIGegHfGU/edit#gid=374640985)에 입력해 더 의미 있는 비교를 할 수 있다. 우리는 [Datawrapper Academy 튜토리얼](https://academy.datawrapper.de/article/260-how-to-connect-scatterplot-dots-with-lines)을 따라 모든 점들을 관통하는 선을 그려 그림 131과 같이 시간에 따른 *연결된 산점도(connected scatter chart)*를 만들었다. 전반적으로 미국 경제의 성장은 1929년부터 현재까지 지구 온도 변화 상승과 강력히 연관되어 있다. 게다가 산점도 축은 데이터의 전체 범위를 표시하도록 설계되어 있으며 가로세로 비율에 얽매이지 않고 우리가 관계의 강도를 해석할 수 있기 때문에 산점도로 독자를 호도하는 것은 더 어렵다.
 
-
 <iframe src="https://datawrapper.dwcdn.net/Zleaq/" width="100%" height="400px" style="border:none;"></iframe>
 
 1929년부터 2019년까지의 미국 실질 GDP와 지구 온도 변화 간의 관계를 나타낸 연결된 산점도. [인터랙티브 버전](https://datawrapper.dwcdn.net/Zleaq/) 탐색하기.
-
 
 요약하자면 이 튜토리얼에서 우리는 지구 온도 변화에 대한 여러 차트를 만들었다. 그중 기술적으로 틀린 것은 없었으며 어떤 것은 진실했지만 데이터에서 중요한 패턴을 숨기거나 위장하여 독자들을 속이기 위해 과도하게 조작된 경우가 대부분이었다. 우리는 차트가 어떻게 독자를 기만할 수 있는지 여러 가지 방법을 증명했지만 모든 선택지를 소진하지는 않았다. 예를 들어 독자가 막대 또는 꺾은선형 차트의 상대적 높이를 잘못 판단하게 만드는 3차원 차트를 만들고 독자의 시선을 기준선 아래로 기울이는 추가 자료를 참조하라.(Cairo (2019), p. 58)
 
@@ -5619,7 +5172,7 @@ Cairo는 그의 가로세로 비율 권장 사항이 반대로 *변화를 축소
 ## 지도로 거짓말하는 방법
 거짓말을 간파하는 방법을 배우는 가장 좋은 방법 중 하나는 의도적으로 지도를 조작하여 동일한 데이터를 기반으로 두 가지(또는 그 이상의) 정반대되는 이야기를 만들어보는 것이다. 다른 사람들의 지도를 볼 때 무엇을 주의해야 할지 배우게 되며 자신의 지도를 디자인할 때 윤리적인 문제에 대해 더 신중하게 생각하게 될 것이다. 엄청난 장난의 주범이 될 수 있는 지리적 영역의 값을 표현하기 위해 음영이나 색상을 사용하는 코로플레스(choropleth) 지도에 주의를 집중하겠다. 이 연습은 원래 1991년에 출판되어 지금 3판이 발간된 지리학자 Mark Monmonier의 고전적인 동명 도서 *How to Lie with Maps*에서 영감을 받았다.(Monmonier (2018))
 
-시작하기 전에, 코로플레스 지도를 디자인할 때 일반적인 실수를 피하기 위해 7장의 지도 디자인 원칙을 검토하라. 예를 들어, (질병에 걸린 사람의 총수와 같은) 원시 수치 개수를 매핑하는 것을 피하고 대신 (질병에 걸린 사람의 비율과 같은) 상대적 비율을 보여주어야 한다. 왜냐하면 원시 데이터 개수 지도는 대개 농촌보다 도시 지역에 대부분의 사람들이 살고 있음을 보여주는 것으로 끝날 것이기 때문이다. 또한 이 섹션은 독자가 이미 7장에서 Datawrapper로 코로플레스 지도를 만드는 단계에 익숙하다고 가정한다.
+시작하기 전에, 코로플레스 지도를 디자인할 때 일반적인 실수를 피하기 위해 7장의 지도 디자인 원칙을 검토하라. 예를 들어, (질병에 걸린 사람의 총수와 같은) 원시 수치 개수를 매핑하는 것을 피하고 대신 (질병에 걸린 사람의 비율과 같은) 상대적 비율을 보여주어야 한다. 왜냐하면 원시 데이터 개수 지도는 대개 농촌보다 도시 지역에 대부분의 사람이 살고 있음을 보여주는 것으로 끝날 것이기 때문이다. 또한 이 섹션은 독자가 이미 7장에서 Datawrapper로 코로플레스 지도를 만드는 단계에 익숙하다고 가정한다.
 
 이 책의 도입부에 있는 두 개의 지도로 돌아가 보자. 그곳에서 우리는 세계 소득 불평등에 대한 두 가지 다른 해석을 제시했다. 특히 그림 3은 미국의 불평등 수준이 다른 국가와 유사함을 시사하는 중간 톤의 파란색으로 매핑한 반면, 그림 4는 가장 심각한 불평등 층에 속해 눈에 띄게 진한 파란색으로 미국을 돋보이게 했다. 우리는 둘 다 *진실한* 해석이라고 주장했다. 이 튜토리얼을 통해 두 개의 지도를 다시 만들고 추가로 하나를 더 만들면 개념을 더 분명하게 이해하게 될 것이다. 먼저 코로플레스 지도 작성을 시작하기 위해 데이터를 검토하고 Datawrapper에 업로드해 보자.
 
@@ -5635,30 +5188,24 @@ Cairo는 그의 가로세로 비율 권장 사항이 반대로 *변화를 축소
 
 5. *Visualize* 화면의 *Refine* 탭 *Select palette* 안에 있는 *Colors* 섹션에서 그림 fig-map-color-settings와 같이 렌치 기호(wrench symbol)를 클릭하여 색상 설정을 연다. 나중에 수정할 수 있는 밝은 녹색에서 파란색으로 이어지는 색상 팔레트(color palette)는 건너뛰고 색상 범위(color ranges) 설정에 집중하겠다.
 
-
 ![*렌치 기호*를 클릭하여 색상 설정을 연다.](images/14-detect/map-color-settings.png)
 
 ### 지도 색상 범위 수정하기
 비록 기본 시각화 결과물을 맹목적으로 받아들이지는 않지만 이는 시작하기에 좋은 출발점이다. 기본 지도는 *선형(linear)* 데이터 값 보간법(interpolation)을 사용하여 *연속형(continuous)* 범위를 표시한다. 이는 그림 132와 같이 지도가 최소 5%에서 최대 31%까지의 모든 값을 직선상에 배치하고 그레디언트를 따라 각 값을 색상에 할당한다는 의미다. 미국(20.5%)은 이 범위의 중간 바로 위인 중간 톤의 파란색에 섞여 있다는 점에 유의하라.
 
-
 <iframe src="https://datawrapper.dwcdn.net/aetEM/" width="100%" height="450px" style="border:none;"></iframe>
 
 연속형 범위와 선형 보간법을 적용한 소득 불평등 지도. [인터랙티브 버전](https://datawrapper.dwcdn.net/aetEM/) 탐색하기.
 
-
 같은 데이터지만 설정이 다른 두 번째 지도를 만들라. 그림 133과 같이 *Type* 설정을 *steps*로 변경하고 *Natural breaks (Jenks)* 보간법을 사용하여 *3*개의 스텝(단계)으로 조정하라. 이는 지도가 이제 모든 값을 3개의 오름차순 그룹으로 배치한다는 뜻이다. Natural breaks(자연적 단절) 방식은 극단값을 눈에 띄게 할 것인지 범위 내의 다양성을 강조할 것인지 사이에서 절충안을 제공한다. 미국(여전히 20.5%)이 이제 상위 3분의 1에 속해 짙은 파란색 색상(19% 이상)으로 돋보이는 것을 확인하라.
-
 
 <iframe src="https://datawrapper.dwcdn.net/VSfdZ/" width="100%" height="450px" style="border:none;"></iframe>
 
 3단계 및 자연적 단절 보간법을 적용한 소득 불평등 지도. [인터랙티브 버전](https://datawrapper.dwcdn.net/VSfdZ/) 탐색하기.
 
-
 첫 번째 지도는 미국의 소득 불평등이 대부분의 국가와 비슷하다는 인상을 주는 반면, 두 번째 지도는 미국을 색상 척도의 더 높은 곳에 위치시킨다. 어떤 지도가 오해를 부르고 어떤 것이 진실일까? 지도 디자인에 대한 명확하고 확고한 규칙을 선호한다면 이 질문의 대답은 실망스러울지도 모른다. 비록 두 지도가 우리 눈에는 매우 다른 인상을 만들더라도 합리적이고 진실한 데이터 해석에 기반하여 명확하게 라벨이 지정된 정확한 데이터를 보여주기 때문이다.
 
 시각화 전문가 Alberto Cairo는 코로플레스 지도 이면에서 어떤 일이 벌어지고 있는지 이해하기 위해 데이터의 분포를 더 잘 이해할 수 있는 히스토그램 작성을 권장한다. [Google 스프레드시트의 데이터](https://docs.google.com/spreadsheets/d/1IomO4pyGziTZnQrlSnlO11zqgdohwwTm2olR2-tGPfI/edit#gid=1463939565)로 돌아가 7장에서 설명한 히스토그램을 생성해 보라. 점유율 기준으로 정렬된 국가들이 "버킷(buckets)"에 나뉘어 그림 134와 같이 빈도로 나타난다. 대부분의 국가가 중앙값 주변에 몰려 있지만 이는 소수의 국가들이 30퍼센트 표기선 근처에 이상치로 존재하는 정규 분포 곡선이 아니다. 연속형(continuous) 유형과 선형(linear) 보간법을 사용한 첫 번째 지도에서는 미국이 중앙값에 가까워 중간 톤의 파란색과 어우러졌다. 반면 두 번째 지도는 3개의 스텝(steps)과 자연적 단절(natural breaks) 방식을 사용하여 미국이 최고 범위에 포함돼 어두운 파란색으로 돋보이게 했다.
-
 
 ![소득 불평등 지도 데이터의 히스토그램.](images/14-detect/map-data-histogram-annotated.png)
 
@@ -5675,17 +5222,15 @@ Cairo는 그의 가로세로 비율 권장 사항이 반대로 *변화를 축소
 
 *알고리즘 편향(Algorithmic biases)*은 컴퓨터 시스템이 특정 사회 집단의 성과를 우선시하면서 생겨나며 때로는 주류 집단이 누리던 특권을 고착화하는 형태로 나타난다. 최근 사회적 이목이 쏠린 사례가 몇 가지 있다. 예컨대 미국 법원 체제에서의 여러 알고리즘은 인종 편향이 초래되는 데 꽤나 공헌했다. Equivant로 사명을 바꾼 Northpointe 소프트웨어 회사는 판사들의 감옥 수감 처분 판결이나 집행유예 기각 등에 조력하고자 재소자의 재범 가능성 위험을 측정하는 분석 알고리즘 시스템을 구축했다. 하지만 탐사 보도 전문 비영리 매체 프로퍼블리카(ProPublica) 기자들은 알고리즘상 과거 그들이 저지른 범죄 유형을 통제하는 와중에도 백인들보다는 흑인들을 거의 두 배 높은 재범 우려 집단으로 오판했다는 것을 확인했다.(Angwin 등 (2016)) 금융 산업의 젠더 편향에도 여러 알고리즘이 크게 기여해 왔다. 애플과 골드만삭스가 제휴하여 신규 신용카드 대출 모델을 설계했을 때 여러 소비자는 지원자를 심사하는 공식 프로세스가 부부 사이이자 자산 수준과 과거 신용 평가 점수마저 흡사할지라도 툭하면 여성보다 남성에게 10배 내지는 20배 높은 채무 대출액을 제시한다는 걸 발견했다.(Vigdor (2019)) 양쪽 사건 모두에서 사측은 알고리즘적 편향이라는 책임을 불허하면서도 소프트웨어 수식 배후에 감춰진 평가 과정을 세상에 밝히는 것도 독점 자산이라는 사유를 들어 공히 거부했다. 우리 모두가 여러 데이터 남용 사례를 경계해야 하는 건 이 때문이다.
 
-*그룹 간 편향(Intergroup biases)*이란 계급이나 젠더, 인종, 억압적 성 윤리와 같은 사회적 카테고리에 얽혀 많은 이에게 특권을 수여하거나 멸시를 강제하는 여러 양태를 아우른다. 이러한 그룹 사이의 다툼 속 편향은 명백하게도 디지털 시대를 거슬러 오르는 오랜 연원을 가졌다. 하지만 최근 흑인의 목숨도 소중하다(Black Lives Matter)는 대중의 봉기 이후 일부 저자들은 데이터 시각화의 세계 속에 그룹 간의 갈등과 편향이 만연함을 꼬집으면서 그 영향을 희석시키기 위해 우리가 대응할 방식을 주창하기도 했다. Jonathan Schwabish와 Alice Feng 두 저자는 인종 간 평등 의식 렌즈를 투영한 [어번 인스티튜트 부설 데이터 시각화 스타일 가이드(Urban Institute's Data Visualization Style Guide)](https://urbaninstitute.github.io/graphics-styleguide/)를 편찬할 때 겪었던 과정들을 잘 풀어 설명한다.(schwabishApplyingRacialEquity2020. 또한 이 글의 웹 포스트 요약을 원하면 Schwabish 등 (2020) 및 Institute (2020)을 살펴보라) 두 필자는 예컨대 무심코 차트의 서열화 기준 상위값에 "백인(White)"과 "남성(Men)"을 놓기보단 차트나 그룹의 레이블화된 질서가 데이터 스토리텔링에 융화되게끔 배치할 것을 가이드라인에서 권장한다. 그들은 더 나아가 미국 연방 데이터에서 수시로 제외당하곤 하는 무성애자 및 트랜스젠더 사람들과 같은 부재에 침묵으로 순응하기보다 그러한 다종다양한 이들의 불참을 능동적으로 직시하여 여러 인지되지 못했던 구성 집단을 우리에게 일깨우고 있다. 이에 더하여 차트 속 여러 사람들을 기호화할 수 있는 색상을 선정할 땐 사회적 전형으로 굳어진 스테레오타입 기호 색들을 피하고 흑인, 라틴계, 아시아인 등 유색인종들을 백인의 대립되는 정반대의 기호색 층위에 편입시키지도 않도록 당부하고 있다.
+*그룹 간 편향(Intergroup biases)*이란 계급이나 젠더, 인종, 억압적 성 윤리와 같은 사회적 카테고리에 얽혀 많은 이에게 특권을 수여하거나 멸시를 강제하는 여러 양태를 아우른다. 이러한 그룹 사이의 다툼 속 편향은 명백하게도 디지털 시대를 거슬러 오르는 오랜 연원을 가졌다. 하지만 최근 흑인의 목숨도 소중하다(Black Lives Matter)는 대중의 봉기 이후 일부 저자들은 데이터 시각화의 세계 속에 그룹 간의 갈등과 편향이 만연함을 꼬집으면서 그 영향을 희석시키기 위해 우리가 대응할 방식을 주창하기도 했다. Jonathan Schwabish와 Alice Feng 두 저자는 인종 간 평등 의식 렌즈를 투영한 [어번 인스티튜트 부설 데이터 시각화 스타일 가이드(Urban Institute's Data Visualization Style Guide)](https://urbaninstitute.github.io/graphics-styleguide/)를 편찬할 때 겪었던 과정들을 잘 풀어 설명한다.(schwabishApplyingRacialEquity2020. 또한 이 글의 웹 포스트 요약을 원하면 Schwabish 등 (2020) 및 Institute (2020)을 살펴보라) 두 필자는 예컨대 무심코 차트의 서열화 기준 상위값에 "백인(White)"과 "남성(Men)"을 놓기보단 차트나 그룹의 레이블화된 질서가 데이터 스토리텔링에 융화되게끔 배치할 것을 가이드라인에서 권장한다. 그들은 더 나아가 미국 연방 데이터에서 수시로 제외당하곤 하는 무성애자 및 트랜스젠더 사람들과 같은 부재에 침묵으로 순응하기보다 그러한 다종다양한 이들의 불참을 능동적으로 직시하여 여러 인지되지 못했던 구성 집단을 우리에게 일깨우고 있다. 이에 더하여 차트 속 여러 사람을 기호화할 수 있는 색상을 선정할 땐 사회적 전형으로 굳어진 스테레오타입 기호 색들을 피하고 흑인, 라틴계, 아시아인 등 유색인종들을 백인의 대립되는 정반대의 기호색 층위에 편입시키지도 않도록 당부하고 있다.
 
 Schwabish와 Feng의 평등한 데이터 시각화를 위한 제언은 인종 평등 문제를 다루는 데 매우 훌륭하지만 어쩌면 아주 논쟁적일 수 있는 그들의 제안은 도리어 더 치열한 논란과 토론을 불러일으킬 소지가 있다. 그들은 가령 [코로나19(Covid-19) 대유행 속 데이터를 각기 다르게 조명하는 방식](https://medium.com/urban_institute/applying-racial-equity-awareness-in-data-visualization-bd359bf7a7ff)을 상술하면서 민족적이거나 인종적으로 구분된 데이터 수치들을 차트의 단일 화면 속에 합산하려 드는 것을 중단하자고 주창한다. 그 방식이 차트상 성취 수치가 가장 높은 그룹만의 잣대로 모든 집단을 계량하여 평가하는, 그림 fig-schwabish-feng1과 같은 이른바 "결핍에 기조를 둔 관점(deficit-based perspective)"을 조성하기 때문이다. 이러한 방식 대신 Schwabish와 Feng은 우리가 인종 그룹 및 민족 배경 그룹으로 분류된 데이터를 각각 독립적이나 차트상의 인접 구역에 배치하길 권장한다. 그림 fig-schwabish-feng2가 보이듯이 그 각각의 차트들 또한 미국 내 주 및 국가 기준의 신뢰 구간이나 평균치가 독립되어 있는 형식 말이다.
 
-
 ![결핍에 기조를 둔 관점을 경계하고자 Schwabish와 Feng은 동일 차트 내에서 인종 또는 종족 그룹의 수치를 함께 취합해 결합하는 걸 반대한다. [Urban Institute](https://medium.com/urban_institute/applying-racial-equity-awareness-in-data-visualization-bd359bf7a7ff)의 이미지 사용 허가 아래 게재됨.](images/14-detect/schwabish-feng1.png)
-
 
 ![대신 Schwabish와 Feng은 주 내지는 미국 내 평균의 대조 기준으로 개별화된 인종 그룹 또는 종족 배경 정보를 지닌 분리 차트로 분산할 것을 적극 권고한다. [Urban Institute](https://medium.com/urban_institute/applying-racial-equity-awareness-in-data-visualization-bd359bf7a7ff)의 이미지 사용 허가 아래 게재됨.](images/14-detect/schwabish-feng2.png)
 
-차트 구성의 양쪽 방식 모두를 곰곰이 비교해 보면 도대체 데이터 시각화의 궁극적 승자는 누구의 이익이 되는 건지에 관해 폭넓은 질문이 떠오르게 된다. 첫째로 특권을 쥔 지배 세력이 사회 인종 그룹 차이를 이용해 *피해자 탓*에 몰두하는 경우, 유구한 집단 그룹 행동의 고착화된 인종 차별적 스테레오타입을 깨뜨려 동일 화면 속에 상이한 집단끼리의 차트를 덧그리는 시각화 방식부터 탈피하는 것이 일견 합당하다. 또 다른 한편 만일 양질의 주거 환경이 부재하며 적절한 일자리나 건강의 수급에서 소외된 계층이 처한 인종 및 계층 집단적 불균형을 야기하는 원흉이 사회의 *구조적 모순에 기반*한 탓이라면 독립적으로 나열된 여섯 패널 체제의 시각화 방식은 구조적 부조리를 배태하는 인종 그룹 차별적 부당함 등을 독자들이 꿰뚫어보기에 방해물이 되지 않겠는가? Schwabish와 Feng이 역설하는 여러 관점에는 그 의의가 상당하나 그것이 정녕 소수자나 유색 그룹에 대한 분리된 데이터를 독점하는 것만이 형평성과 공정성의 발현을 보증해 준다는 그들의 고견을 우리가 다 수긍할 수 있을지는 미지수이다. 그럼에도 필자인 우리들도 데이터 시각화상에서 불거진 불합리한 모순과 편향을 배제하여 우리의 결과물을 향상시켜 나가는 기조엔 십분 동감한다. 또한 여전히 부당한 세상 속에 방치된 많은 사람들이 우리의 차트나 지도로 하여금 더 명쾌하게 세계의 맥락들을 음미할 수 있을지에 깊이 숙고하여 그들로 하여금 참되고 의미가 깊은 여러 진실 어린 이야기의 증언들을 발굴하는 데 노력해야 할 것이다.
+차트 구성의 양쪽 방식 모두를 곰곰이 비교해 보면 도대체 데이터 시각화의 궁극적 승자는 누구의 이익이 되는 건지에 관해 폭넓은 질문이 떠오르게 된다. 첫째로 특권을 쥔 지배 세력이 사회 인종 그룹 차이를 이용해 *피해자 탓*에 몰두하는 경우, 유구한 집단 그룹 행동의 고착화된 인종 차별적 스테레오타입을 깨뜨려 동일 화면 속에 상이한 집단끼리의 차트를 덧그리는 시각화 방식부터 탈피하는 것이 일견 합당하다. 또 다른 한편 만일 양질의 주거 환경이 부재하며 적절한 일자리나 건강의 수급에서 소외된 계층이 처한 인종 및 계층 집단적 불균형을 야기하는 원흉이 사회의 *구조적 모순에 기반*한 탓이라면 독립적으로 나열된 여섯 패널 체제의 시각화 방식은 구조적 부조리를 배태하는 인종 그룹 차별적 부당함 등을 독자들이 꿰뚫어보기에 방해물이 되지 않겠는가? Schwabish와 Feng이 역설하는 여러 관점에는 그 의의가 상당하나 그것이 정녕 소수자나 유색 그룹에 대한 분리된 데이터를 독점하는 것만이 형평성과 공정성의 발현을 보증해 준다는 그들의 고견을 우리가 다 수긍할 수 있을지는 미지수이다. 그럼에도 필자인 우리들도 데이터 시각화상에서 불거진 불합리한 모순과 편향을 배제하여 우리의 결과물을 향상시켜 나가는 기조엔 십분 동감한다. 또한 여전히 부당한 세상 속에 방치된 많은 사람이 우리의 차트나 지도로 하여금 더 명쾌하게 세계의 맥락들을 음미할 수 있을지에 깊이 숙고하여 그들로 하여금 참되고 의미가 깊은 여러 진실 어린 이야기의 증언들을 발굴하는 데 노력해야 할 것이다.
 
 데이터 시각화를 그려내는 우리 모두는 앞서 살핀 다양한 편견, 즉 표본 추출 편향과 인지적 편향, 그리고 알고리즘에 기초한 편향이나 그로 인한 그룹 간 분란과 편향이라는 포괄적 문제의 폐해 등을 축소하려 노력해야만 할 것이다. 이어지는 논의에서는 오로지 지리적 지도 정보를 편집하고 디자인하는 업무에 특화된 공간상의 편향(spatial biases)이란 또 다른 갈래의 여러 모순에 주의를 집중할까 한다.
 
@@ -5698,7 +5243,6 @@ Schwabish와 Feng의 평등한 데이터 시각화를 위한 제언은 인종 �
 
 국가 또는 세계 지도에서 지도 면적과 투영 편향을 모두 해결하는 한 가지 방법은 전통적인 지도 윤곽선을 *카토그램(cartograms)*으로 대체하는 것이다. 카토그램은 일부 플랫폼에서 육각형 지도나 인구 사각형 지도로 불리기도 한다. 카토그램은 지리적 지역의 크기를 상대적 중요성에 따라 표시한다. 이 경우 인구가 기준이 되지만 데이터 스토리에 따라 경제 규모나 다른 요소가 될 수도 있다. 한 가지 이점은 그림 fig-conventional-cartogram-combined에 표시된 것처럼 카토그램이 선거인단 수 등 데이터 스토리의 가장 연관성 깊은 측면에 독자의 주의를 고르게 집중시킬 수 있다는 것이다. 그러나 카토그램은 인구 기준으로 그리기 때문에 익숙한 메르카토르식 지리 지도와 모습이 완전히 같지 않아, 독자에게 친숙한 경계 대신 추상적인 형태를 읽어 내도록 요구한다는 단점이 있다. [2020년 미국 선거 결과를 시각화하는 방법](https://blog.datawrapper.de/how-to-visualize-the-us-election-2020-with-datawrapper/)에 대한 Lisa Charlotte Rost의 Datawrapper Academy 포스트도 참조하라.
 
-
 ![Datawrapper로 생성된 기존 미국 지도(왼쪽)와 카토그램(오른쪽)에 표시된 2020년 미국 대통령 선거인단 투표 결과.](images/14-detect/conventional-cartogram-combined.jpg)
 
 참고: Datawrapper에서 그림 fig-conventional-cartogram-combined의 카토그램 지도를 재현하려면 사용자가 메인주와 네브래스카주의 선거구를 분할할 수 있게 해주는 *USA > Electoral College (hexagon)*라는 파일을 선택하라.
@@ -5709,20 +5253,17 @@ Schwabish와 Feng의 평등한 데이터 시각화를 위한 제언은 인종 �
 
 2. *Select your map* 화면으로 이동하여 "squares"를 입력하면 사용 가능한 모든 유형(World population squares 포함)을 볼 수 있다. 마찬가지로 "hexagons"를 입력하면 이용 가능한 카토그램(미국 주 포함)이 전부 표시된다. 원하는 지도를 선택하고 그림 135와 같이 다른 Datawrapper 코로플레스 지도와 같은 방식으로 데이터를 시각화하는 과정을 진행하라.
 
-
 <iframe src="https://datawrapper.dwcdn.net/YfNDe/" width="100%" height="600px" style="border:none;"></iframe>
 
 소득 불평등 데이터가 있는 세계 인구 사각형 지도. [인터랙티브 버전](https://datawrapper.dwcdn.net/YfNDe/) 탐색하기.
-
 
 *분쟁 영토 편향(Disputed territory bias)*은 웹 지도 제공업체들이 때로는 사용자가 접속하는 위치에 따라 서로 다른 세계 뷰를 표시하는 방식을 의미한다. 예를 들어 2014년 러시아가 무력으로 우크라이나로부터 크림 반도를 빼앗았을 때 지정학적 분쟁이 촉발되었다. Google은 러시아에서 수익 창출을 지속하기를 원했기 때문에 Google Maps 플랫폼상 우크라이나와의 국경선을 두 가지 버전으로 만들었다. 러시아 IP 주소에서 접속하면 영토가 러시아의 통제 아래 있음을 나타내는 실선(solid-line) 국경이 표시된다. 세계 다른 어느 곳에서나 접속할 때는 분쟁 영토임을 뜻하는 점선 국경이 보인다. Google은 "지정학적 분쟁에서 중립을 지킨다"고 주장하지만 Washington Post에 따르면 러시아 접속자에게 실선 국경을 표시함으로써 기업이 명백히 한쪽 편을 든 셈이다.(Bensinger (2020)) Google과 여러 다른 웹 지도 제공업체들은 인도-파키스탄 국경 분쟁, 이란과 사우디아라비아 수로, 일본과 한국 사이의 바다 등에서도 이와 유사한 조치를 취해 왔다.
 
 일반 사람들도 Google Maps 및 기타 독점 서비스에서 분쟁 지역 편향을 알아차릴 수 있지만 이런 플랫폼의 결정을 곧이곧대로 탓하거나 기본 지도를 고치도록 압력을 넣기는 어렵다. 하지만 이러한 편향을 완화하기 위해 우리는 다른 전략을 사용할 수 있다. 예를 들어 크라우드 소싱 기반 세계 지도인 OpenStreetMap의 기여자들은 [그들의 플랫폼에서 분쟁 지역을 인지하는 것](https://wiki.openstreetmap.org/wiki/Disputed_territories)에 대한 [다양한 접근 방식](https://wiki.openstreetmap.org/wiki/Proposed_features/Mapping_disputed_boundaries)을 논의해 왔다. 나아가 독점적 지도 레이어 위에 우리만의 서로 다른 경계를 그리기 위해 데이터 시각화 도구를 활용할 수도 있다. 캐나다 비영리 단체가 만든 [Native Land map](https://native-land.ca)을 한 예로 들면 현대 지도상에 식민주의 정책이나 원주민 강제 이주 정책과 맞물린 과거 원주민들의 영토 경계와 언어를 드러냄으로써 제국주의 식민 정책의 폐해를 사람들에게 널리 경각시키고 있다. 구글 지도라는 거대 플랫폼에 맞서는 한 가지 방법은 우리 스스로 대안적 지도 자료를 공개하고 다듬어 가는 일이다.
 
-*지도 배제 편향(Map exclusion bias)*은 데이터를 빠뜨리는 생략을 통해 여러 사람이나 토지를 시각화 작업에서 배제시키는 양태를 뜻한다. 이는 때론 Google Maps 등 독점 플랫폼 제공자들이 취하는 일일 수도 있고 우리들이 데이터를 구축하는 일상에서 벌이는 작고 사소한 여러 결정들 속에서 행하는 일일 수도 있다. 최근 독자가 만든 지도들을 면밀히 검토해 보고 그들이 주장하는 바들을 과연 스스로가 정말 정확하게 대변하는지 의구심을 표하라. 예컨대 당신이 주(state) 수준의 데이터가 담긴 미국 지도를 제작했을 때 과연 컬럼비아 특별구(District of Columbia, D.C.)는 어디에 포함했는가? 미합중국의 수도인 그곳은 주로 헤아려지지 않으며 미 의회에서 투표권마저 부여받지 못하는 곳이다. 하지만 워싱턴 D.C.에는 와이오밍주나 버몬트주 인구 총량보다 더 많은 70만 명 이상의 시민들이 기거하고 있으며 미국 수정헌법 제23조는 그 지역 시민들에게 비록 최소 규모 인구 수준일지언정 여타 일반 주와 매한가지의 선거인단 권한을 수여한다. 그뿐일까? 미국 영토인 푸에르토리코 주민 약 300만 명은 엄연한 미국 시민권자임에도 불구하고 미연방 의회 상하원 어디나 미국 대통령 선출 등에 그 어떠한 의결 및 참정권조차 소유하지 못했는데, 과연 독자의 미국 지도는 그곳을 어떻게 반영하고 있는가? 아메리칸 사모아, 괌, 북마리아나 제도, 미국령 버진 아일랜드처럼 자국민이 기거하고 있는 미국의 다른 자치령들 사정은 또 어떠한가? 미국령 기거민에 대한 자료나 수치들이 분명하게 존재할 터인데 그곳이 독자의 차트에서는 나타나는가, 아니면 사라지고 마는가? 혹시 차트에서 이들의 존재가 완벽히 소외되었다면 유색 흑인과 라틴계 및 태평양 제도 출신이 워싱턴 D.C.나 그런 자치령 영토 기거민의 다수를 차지하는 사실과 연결 지어 볼 때 독자의 이러한 생략이 결국 어떠한 집단적 기저자의 편향성을 노출하는 셈인지도 면밀히 고찰해 보아야 할 사안이다.
+*지도 배제 편향(Map exclusion bias)*은 데이터를 빠뜨리는 생략을 통해 여러 사람이나 토지를 시각화 작업에서 배제시키는 양태를 뜻한다. 이는 때론 Google Maps 등 독점 플랫폼 제공자들이 취하는 일일 수도 있고 우리들이 데이터를 구축하는 일상에서 벌이는 작고 사소한 여러 결정 속에서 행하는 일일 수도 있다. 최근 독자가 만든 지도들을 면밀히 검토해 보고 그들이 주장하는 바들을 과연 스스로가 정말 정확하게 대변하는지 의구심을 표하라. 예컨대 당신이 주(state) 수준의 데이터가 담긴 미국 지도를 제작했을 때 과연 컬럼비아 특별구(District of Columbia, D.C.)는 어디에 포함했는가? 미합중국의 수도인 그곳은 주로 헤아려지지 않으며 미 의회에서 투표권마저 부여받지 못하는 곳이다. 하지만 워싱턴 D.C.에는 와이오밍주나 버몬트주 인구 총량보다 더 많은 70만 명 이상의 시민들이 기거하고 있으며 미국 수정헌법 제23조는 그 지역 시민들에게 비록 최소 규모 인구 수준일지언정 여타 일반 주와 매한가지의 선거인단 권한을 수여한다. 그뿐일까? 미국 영토인 푸에르토리코 주민 약 300만 명은 엄연한 미국 시민권자임에도 불구하고 미연방 의회 상하원 어디나 미국 대통령 선출 등에 그 어떠한 의결 및 참정권조차 소유하지 못했는데, 과연 독자의 미국 지도는 그곳을 어떻게 반영하고 있는가? 아메리칸 사모아, 괌, 북마리아나 제도, 미국령 버진 아일랜드처럼 자국민이 기거하고 있는 미국의 다른 자치령들 사정은 또 어떠한가? 미국령 기거민에 대한 자료나 수치들이 분명하게 존재할 터인데 그곳이 독자의 차트에서는 나타나는가, 아니면 사라지고 마는가? 혹시 차트에서 이들의 존재가 완벽히 소외되었다면 유색 흑인과 라틴계 및 태평양 제도 출신이 워싱턴 D.C.나 그런 자치령 영토 기거민의 다수를 차지하는 사실과 연결 지어 볼 때 독자의 이러한 생략이 결국 어떠한 집단적 기저자의 편향성을 노출하는 셈인지도 면밀히 고찰해 보아야 할 사안이다.
 
 물론 분명한 건 오늘날 일부 데이터 시각화 도구들은 오랫동안 우리의 옛 지도 작업 속에서 배제당했던 여러 무리의 사람들이나 토지를 아우르게끔 작업하는 절차를 오히려 번거롭게 만들곤 한다는 것이다. 때로 문제는 작업 과정 이면에서 설정된 플랫폼들의 디폴트 값(기본 옵션)에서 비롯된 것이라거나 이러한 옵션 변경을 등한시한 우리들의 책임으로 판명 나기도 한다. 가장 선호하는 툴을 켜 두고 "미국"을 시각화 대상으로 세팅할 시 툴이 기본 설정으로 구획한 주 경계를 다시 한번 살펴 보라. D.C. 및 미 자치령 등을 아우르는 여러 다채로운 지표들이 담긴 통계 자료를 이용해 지도를 그리려 해도 도구가 미국 땅 위 단 50개의 공식 주만을 화면에 출력한다면 이 생략은 미국 영토상 거주하는 어림잡아 400만 명이나 되는 시민들의 실존을 지도 위에서 삭제하고 말 것이다. 보다 포용적인 지도를 지향하기 위하여 이러한 세팅 도구 내면에 또 어떠한 방식이 더 허용될 수 있는지 샅샅이 파고드라. 다행히 그림 fig-usa-states-territories와 같이 Datawrapper는 그간 지적되어온 바를 감안하여 상징 심벌과 코로플레스 형식 시각화 두 갈래 모두에서 워싱턴 D.C. 및 대륙과 분리된 장소들을 더 매끄럽게 처리하도록 자사의 *USA > States and Territories* 맵 디스플레이 기능을 최근 정비했다. 아직은 Datawrapper가 포함하지 않는 구역 데이터를 원한다면 [13장에서 서술하였듯](#geojson) 그 지역 경계 파일 자료를 GeoJSON 포맷으로 직접 작성하여 독자만의 데이터를 업로드할 수 있다. 피치 못할 시스템 장애나 툴 한계에 묶여 특정 사연이나 사실의 일부가 거세된 상태로 독자의 통계를 가시화해야 한다면, 시각화에 따르는 텍스트 기록이나 각주 등에서 차트 구성 속 이처럼 어쩔 도리 없이 사라진 기저자를 노출시켜 애초의 데이터적 차별 요소를 덮어두는 행위를 경계해야만 한다. 데이터 시각화라는 매체가 마땅히 실현해야 하는 우리의 의무이자 소명은 다름 아니라 참되고 의미를 북돋는 이야기를 그려내는 것이므로 그들의 존재를 그저 소멸하게 방치하기보단 부당한 세계의 지평선 안에 당연한 몫으로 남을 수 있도록 모든 소외된 계층과 억압받는 영토를 지도 속에 품으라.
-
 
 ![Datawrapper는 최근 심벌 지도 및 코로플레스 지도 양쪽의 *USA - States and Territories* 옵션에서 워싱턴 D.C. 및 미국 본토 이외의 지역을 표시하는 방식을 개선했다.](images/14-detect/usa-states-territories-combined.png)
 
@@ -5751,19 +5292,17 @@ Schwabish와 Feng의 평등한 데이터 시각화를 위한 제언은 인종 �
 
 그림 fig-data-story-panel2에 나타난 것처럼, 내러티브의 순서를 정의하기 위해 이 종이들을 *스토리보드(storyboard)*처럼 펼쳐보라. 청중에게 프로세스를 어떻게 설명할 것인지 보여주는 프레젠테이션의 예비 슬라이드, 또는 서면 보고서나 웹페이지의 단락 및 그림으로 상상해 보라. 스토리보드를 디지털 방식으로 구성하는 것을 선호한다면, 종이에 적힌 텍스트 블록과 이미지를 [Google Slides 프레젠테이션](https://www.google.com/slides/about/)이나 [초안 Google Document](https://www.google.com/docs/about/), 또는 데이터 스토리를 전달하기 위해 선호하는 도구로 변환하는 것도 한 가지 옵션이다. 물론, 프로젝트 초기에 만든 시트를 최신 생각의 변화를 반영하여 업데이트하는 것은 지극히 정상이다. 예를 들어, 연구 질문을 구체화했거나, 검색 중에 새로운 출처를 찾았거나, 상상했던 시각화를 실제 데이터를 활용한 실제 표, 차트 또는 지도로 바꾸었을 수 있다.
 
-
 ![문제, 질문, 데이터 찾기, 시각화라는 4페이지에 스토리 아이디어를 스케치해 보라.](images/01-choose/data-story-panel.jpg)
 
-데이터를 검색하고, 정리하고, 분석하고, 시각화하는 과정에서 발견한 내용에 대한 콘텐츠를 추가하여 스토리보드를 풍성하게 만들어 본다. 가장 의미 있는 표, 차트 또는 지도를 선택하라. 별도의 종이에 인쇄하거나 정적 이미지 또는 스크린샷 캡처를 다운로드하여 초안 슬라이드나 문서에 배치하라. 데이터 스토리를 전달하기 위해 각 표, 차트 또는 지도의 상단과 하단에 글을 쓸 수 있는 공간을 남겨두라.
+데이터를 검색하고 정리하고 분석하고 시각화하는 과정에서 발견한 내용에 대한 콘텐츠를 추가하여 스토리보드를 풍성하게 만들어 본다. 가장 의미 있는 표, 차트 또는 지도를 선택하라. 별도의 종이에 인쇄하거나 정적 이미지 또는 스크린샷 캡처를 다운로드하여 초안 슬라이드나 문서에 배치하라. 데이터 스토리를 전달하기 위해 각 표, 차트 또는 지도의 상단과 하단에 글을 쓸 수 있는 공간을 남겨두라.
 
 다음 단계는 데이터가 드러내는 가장 중요한 메시지를 *요약*하고 표, 차트, 지도가 포함된 각 페이지 상단에 한 문장의 요약으로 작성하는 것이다. 가장 중요한 시각화에서 독자의 눈에 가장 통찰력 있는 발견으로 보이는 것을 언어로 표현하라. 우리의 안내자가 되어 개별 나무가 아닌 데이터 숲에 집중하게 해주라. 두 문장도 괜찮지만 간결한 한 문장이 더 좋다. 글이 너무 길어지면, 첫 문장은 "헤드라인" 스타일로 쓰고 두 번째 문장은 더 설명적인 후속 문장으로 써보라. 백문이 불여일견이라는 옛말이 무색하게도, 데이터 시각화는 *스스로* 말하지 않는다. 청중을 위해 그 의미를 해석하는 것이 독자의 역할이다. 차트나 지도를 말로 번역하는 가장 좋은 방법 중 하나는 디자이너로서 자신의 눈을 사로잡은 것이 무엇인지 정확히 설명하고 처음 그것을 보며 독자의 안내에 의존하는 독자에게 이를 전달하는 것이다. 모든 경우에 단어와 이미지의 이상적인 조합을 결정해야 한다.
 
-각 시각화의 하단에는 *왜 그것이 중요한지*를 말해주고 청중이 어떻게 다시 생각하거나 반응해야 하는지를 이끌어내라. 데이터 스토리의 의미를 논의하는 좋은 방법은 이 새로운 정보가 *우리를 어떻게 변화시키는지*에 집중하는 것이다. 데이터 시각화에서 흥미로운 패턴을 발견했을 때, 독자(또는 독자의 조직)이 해결하려고 했던 문제에 대해 어떤 느낌이 들었는가? 연구 질문에 대한 답변이 문제에 대해 새롭거나 다른 방식으로 생각하게 만들었는가? 전반적으로, 데이터 스토리가 독자가나 다른 사람들이 어떤 방식으로 행동을 취하도록 영감을 주는가? 다시 한번 청중의 입장에서 이 질문들을 생각해 보고, 데이터 스토리가 어떻게 우리의 사고방식을 바꾸고, 습관을 변경하거나, 다음 단계에 영향을 미쳐야 하는지 포착하는 단어를 찾으라.
+각 시각화의 하단에는 *왜 그것이 중요한지*를 말해주고 청중이 어떻게 다시 생각하거나 반응해야 하는지를 이끌어내라. 데이터 스토리의 의미를 논의하는 좋은 방법은 이 새로운 정보가 *우리를 어떻게 변화시키는지*에 집중하는 것이다. 데이터 시각화에서 흥미로운 패턴을 발견했을 때, 독자(또는 독자의 조직)이 해결하려고 했던 문제에 대해 어떤 느낌이 들었는가? 연구 질문에 대한 답변이 문제에 대해 새롭거나 다른 방식으로 생각하게 만들었는가? 전반적으로, 데이터 스토리가 독자가나 다른 사람들이 어떤 방식으로 행동을 취하도록 영감을 주는가? 다시 한번 청중의 입장에서 이 질문들을 생각해 보고 데이터 스토리가 어떻게 우리의 사고방식을 바꾸고 습관을 변경하거나, 다음 단계에 영향을 미쳐야 하는지 포착하는 단어를 찾으라.
 
 예를 들어, 우리는 문제 선언문을 정의하기 위해 2장에서 자체 데이터 스토리보드 스케치하기를 시작했다: *독자의 요구를 충족하는 더 나은 입문서를 작성하기 위해 데이터 시각화에 대한 독자들의 배경과 관심사를 알아내야 한다.* 이 책의 초기 초안을 읽은 3,000명 이상의 독자로부터 데이터를 수집했다. 이들은 [온라인 설문조사](https://forms.gle/yn5QwTzfQkYcppQn9)에 응답했고 2장에서 논의한 바와 같이 [설문조사 결과를 공개적으로 공유](https://docs.google.com/spreadsheets/d/1egX_akJccnCSzdk1aaDdtrEGe5HcaTrlOW-Yf6mJ3Uo)하는 데 동의했다. 일부 응답이 부분적으로 비어 있거나 정확하게 지오코딩할 수 없는 위치가 포함되어 있었기 때문에 4장에서 설명한 대로 데이터를 정리했다. 그런 다음 5장에서 설명한 대로 의미 있는 비교를 찾고 두 가지 방식으로 가장 흥미로운 결과를 시각화했다. 6장에서 설명한 대로 분산형 차트를 만들고 7장에서 설명한 대로 점 지도를 만들었다. 이 장에서는 각 시각화의 상단에 짧은 요약을 작성하고 하단에 그 의미를 설명함으로써 위에서 언급한 우리 자신의 조언을 따랐다.
 
 이 책의 초기 초안에 대한 독자 설문조사에서 우리는 무엇을 발견했을까? 그리고 주요 데이터 결과에 어떻게 대응했을까? 첫째, 설문조사에 응답한 독자의 70% 이상이 북미 외 지역에 거주한다. 가장 눈에 띄는 점은 그림 fig-survey-combined-annotated의 왼쪽에 나타난 것처럼 아시아에 35%, 유럽에 20%, 아프리카와 남미에 각각 6%, 오세아니아에 3%가 거주한다는 것이다. 책의 첫 번째 초안에는 주로 우리 두 사람이 일했던 코네티컷주 하트퍼드의 예시가 포함되어 있었다. 책의 독자가 전 세계적이라는 것은 알고 있었지만 설문조사에 응답한 사람 중 얼마나 많은 독자가 미국 외 지역에 거주하는지 보고 놀랐다. 더 포용적이고 해외 독자를 확대하기 위해 책을 수정하여 전 세계 다른 지역의 샘플 차트와 지도를 더 추가했다. 둘째, 설문에 응답한 독자들은 교육 수준은 비교적 높지만 데이터 시각화 경험은 제한적이라는 것을 알게 되었다. 구체적으로, 그림 fig-survey-combined-annotated의 오른쪽에 나타난 것처럼 89%가 대학 학위 취득(16년 이상의 정규 교육)을 보고했으며 이 중 64%는 자신을 데이터 시각화 초보자(5점 만점의 경험 척도에서 1점 또는 2점)로 평가했다. 책의 초기 초안에서 우리의 주요 독자는 대학 학부생이었으며 다른 독자들의 독서 수준과 배경에 대해는 불확실했다. 설문조사 응답을 바탕으로 데이터 시각화에 대한 더 깊은 개념을 추가하도록 원고를 수정했다. 대부분의 독자가 이를 이해할 수 있다고 믿으면서도, 고등학교나 대학 저학년 이상의 사전 지식이 없다고 가정하는 입문 수준으로 계속해서 작성하고 있다. 이제 이 새로운 시트를 스토리보드에 추가할 수 있다.
-
 
 ![각 시각화의 상단에 의미 있는 통찰력을 말로 표현하고 하단에 그것이 왜 중요한지 설명한 다음 스토리보드에 삽입하라.](images/15-story/survey-combined-annotated.jpg)
 
@@ -5780,7 +5319,7 @@ Schwabish와 Feng의 평등한 데이터 시각화를 위한 제언은 인종 �
 
 - 답을 제시하기 *전에* 문제와 질문을 먼저 말해주라. 우리의 뇌는 그 순서대로 듣기를 기대하기 때문이다.
 - 뒷받침하는 증거를 보여주기 *전에* 각 통찰력을 요약하라. 다시 말하지만 정상적인 순서를 뒤집으면 주장을 따라가기가 더 어려워지기 때문이다.
-- 청중은 독자가 한 가지 질문을 하고 다른 질문에 답하면 혼란스러워할 것이므로, 연구 질문과 핵심 통찰력이 서로 *일치*하는지 확인하라. 데이터를 깊이 파고든 후에 연구 질문의 문구를 수정하거나 완전히 다시 작성하는 것은 지극히 정상이다. 때로는 발견하기 전까지 무엇을 찾고 있는지 정말로 모를 때가 있기 때문이다.
+- 청중은 독자가 한 가지 질문을 하고 다른 질문에 답하면 혼란스러워할 것이므로 연구 질문과 핵심 통찰력이 서로 *일치*하는지 확인하라. 데이터를 깊이 파고든 후에 연구 질문의 문구를 수정하거나 완전히 다시 작성하는 것은 지극히 정상이다. 때로는 발견하기 전까지 무엇을 찾고 있는지 정말로 모를 때가 있기 때문이다.
 
 이제 스토리보드가 내러티브와 데이터를 결합하는 데 어떻게 도움이 되는지 더 분명하게 이해하셨을 것이다. 다음 섹션에서는 텍스트와 색상을 사용하여 가장 중요한 것에 주의를 끌어 시각화를 세분화하는 방법을 배운다.
 
@@ -5798,11 +5337,9 @@ Schwabish와 Feng의 평등한 데이터 시각화를 위한 제언은 인종 �
 ...
 ```
 
-
 <iframe src="https://datawrapper.dwcdn.net/5y13d/" width="100%" height="475px" style="border:none;"></iframe>
 
 Datawrapper의 과거 플라스틱 생산량 기본 꺾은선형 차트.
-
 
 하지만 그림 136는 아직 더 큰 이야기, 즉 세계 역사상 제조된 플라스틱의 총량에 초점을 맞추지 못하고 있다. 우리의 데이터 분석에 따르면 세계에서 제조된 모든 플라스틱의 60% 이상이 2000년 이후, 즉 이 차트의 지난 15년 동안 만들어졌다. 차트를 수정하고 이전 장에서 배운 기술을 바탕으로 이 더 넓은 요점을 강조해 본다. 첫째, 데이터를 *before 2000*과 *since 2000*이라는 두 개의 열로 나누어 각 데이터 계열에 다른 색상을 적용할 수 있게 하라. 새 차트가 연속적으로 보이도록 2000년의 동일한 데이터를 두 열 모두에 삽입하라. 둘째, 시간이 지남에 따라 제조된 플라스틱의 총량에 주의를 끌기 위해 차트 유형을 기본 *line chart*에서 곡선 아래의 공간을 채우는 *area chart*로 변경하라. 셋째, *Refine* 탭에서 누적 영역형 차트를 원하지 *않으므로* *stack areas* 상자의 선택을 취소하라. 2000년 이후 데이터 계열에 더 많은 주의를 끌기 위해 진한 파란색을 지정하고 2000년 이전 데이터 계열의 모양을 축소하기 위해 회색을 지정하라. 이는 그림 137에 나와 있다.
 
@@ -5814,21 +5351,18 @@ Datawrapper의 과거 플라스틱 생산량 기본 꺾은선형 차트.
 ...
 ```
 
-
 ![데이터를 두 개의 열로 나누고 영역형 차트로 전환한 후, *Refine* 탭에서 *stacked areas* 상자를 선택 취소한다.](images/15-story/plastic-refine.png)
 
 마지막으로 이전 제목을 숨기고 6장의 Datawrapper로 주석이 달린 차트 섹션에서 배운 대로 주석을 추가하여 바꾼다. 그림 138와 같이 영역형 차트 안에 색상 있는 텍스트를 사용하여 새로운 해석을 강조하고 독자가 볼 만한 위치에 배치한다. 전반적으로 차트를 다시 디자인하면 글로벌 플라스틱 생산량이 증가하고 있으며 *그리고* 우리 세계가 지난 15년 동안 역사적 총량의 절반 이상을 제조했다는 더 의미 있는 데이터 스토리를 전달하는 데 도움이 된다.
-
 
 <iframe src="https://datawrapper.dwcdn.net/1TyyZ/" width="100%" height="475px" style="border:none;"></iframe>
 
 색상과 주석을 사용하여 2000년 이후의 전 세계 플라스틱 생산량에 주의를 끄는 [새 영역형 차트의 대화형 버전](https://datawrapper.dwcdn.net/1TyyZ/)을 탐색해 보라.
 
-
-이제 데이터 스토리의 가장 의미 있는 측면에 독자의 주의를 끌어야 하는 이유와 방법에 대해 더 분명한 아이디어를 얻었으므로, 다음 섹션에서는 출처와 모호한 데이터를 인정하는 방법에 대해 그 기술을 바탕으로 설명하겠다.
+이제 데이터 스토리의 가장 의미 있는 측면에 독자의 주의를 끌어야 하는 이유와 방법에 대해 더 분명한 아이디어를 얻었으므로 다음 섹션에서는 출처와 모호한 데이터를 인정하는 방법에 대해 그 기술을 바탕으로 설명하겠다.
 
 ## 출처 및 불확실성 인정하기
-우리의 목표는 의미 있고 진실된 데이터 스토리를 전달하는 것이므로, 다음과 같은 여러 가지 방법으로 독자의 작업에 신뢰성을 구축하라:
+우리의 목표는 의미 있고 진실된 데이터 스토리를 전달하는 것이므로 다음과 같은 여러 가지 방법으로 독자의 작업에 신뢰성을 구축하라:
 
 첫째, 항상 데이터를 진실되게 표현하라. 관련 증거를 숨기거나 모호하게 만들지 말고 편향을 줄이고 거짓을 탐지하는 14장에서 논의한 것처럼 청중을 오도할 수 있는 시각화 방법을 피하라. 우리는 데이터의 의미를 공정하게 해석하는 독자를 신뢰한다. 데이터에서 너무 많은 것을 읽거나, 실제로 존재하지 않는 것을 보아 잘못 해석할 위험이 있다면 우리에게 경고해 주라.
 
@@ -5838,13 +5372,12 @@ Datawrapper의 과거 플라스틱 생산량 기본 꺾은선형 차트.
 
 마지막으로, 데이터의 한계를 인정하고 불확실성을 공개하라. 독자가 알지 *못하는* 것을 인정하거나 대안적인 해석을 고려할 때 작업의 신뢰성이 높아진다. 우리가 추천하는 6장의 차트 도구와 11장의 차트 코드 템플릿 중 일부는 오차 막대를 삽입하여 데이터의 신뢰 수준을 보여줄 수 있으므로 적절할 때 이를 사용하라. 게다가 이전 섹션에서 보여준 2열 방식은 그림 139의 Google Sheets 차트 편집기에 나타난 것처럼 관측 데이터와 예상 데이터를 각각 실선과 점선으로 시각적으로 구분하는 데에도 효과적이다.
 
-
 ![하나의 데이터 열을 두 열로 분할하여 관측 데이터(실선)와 예상 데이터(점선)를 대조한다.](images/15-story/observed-vs-projected.png)
 
-작업의 신뢰성을 구축하는 방법을 검토했으므로, 이제 다양한 형식으로 데이터 스토리를 전달하는 데 필요한 결정으로 넘어가겠다.
+작업의 신뢰성을 구축하는 방법을 검토했으므로 이제 다양한 형식으로 데이터 스토리를 전달하는 데 필요한 결정으로 넘어가겠다.
 
 ## 데이터 스토리 형식 결정하기
-대부분의 데이터 시각화 책과 워크숍은 독자가 이사회실 주변에 앉아 있는 사람들에게 종이 문서로 최종 제품을 전달하거나, 어쩌면 이메일로 보내거나 온라인에 게시된 PDF 문서로 전달할 것이라고 가정한다. 이러한 *정적인* 형식도 괜찮지만 디지털 시대의 더 넓은 청중과 스토리를 공유하는 다양한 방법을 완전히 반영하지는 못한다. 더욱이, 실내 테이블에 둘러앉는 것이 선택지가 아닌 코로나19 팬데믹 기간 동안 이 글을 쓰고 있으므로, 우리는 데이터 스토리를 소통할 더 창의적인 형식을 찾아야 한다.
+대부분의 데이터 시각화 책과 워크숍은 독자가 이사회실 주변에 앉아 있는 사람들에게 종이 문서로 최종 제품을 전달하거나, 어쩌면 이메일로 보내거나 온라인에 게시된 PDF 문서로 전달할 것이라고 가정한다. 이러한 *정적인* 형식도 괜찮지만 디지털 시대의 더 넓은 청중과 스토리를 공유하는 다양한 방법을 완전히 반영하지는 못한다. 더욱이, 실내 테이블에 둘러앉는 것이 선택지가 아닌 코로나19 팬데믹 기간 동안 이 글을 쓰고 있으므로 우리는 데이터 스토리를 소통할 더 창의적인 형식을 찾아야 한다.
 
 커서를 차트와 지도 위로 올림으로써 독자가 데이터와 상호 작용하도록 초대하는 대화형 시각화를 만드는 이점을 강조해 온 우리 책을 고려할 때, 스토리에 대해 다음과 같은 더 대화형 형식도 고려해 보시기 바란다:
 
@@ -5861,7 +5394,6 @@ Datawrapper의 과거 플라스틱 생산량 기본 꺾은선형 차트.
 
 이 책이 독자가 데이터를 다루는 방법과 진실되고 의미 있는 스토리를 전달하는 더 나은 시각화를 만드는 방법을 더 잘 이해하는 데 도움이 되었기를 바란다. 우리의 목표 중 하나는 지식을 넓히고 데이터 프로젝트를 완료하는 데 도움이 되는 다양하고 강력한 무료 도구를 독자들에게 소개하는 것이다. 이 책이 도움이 되었다면, 소셜 미디어에서 저자들과 공유하고 싶은 데이터 프로젝트를 보게 되어 매우 기쁠 것이다. 마지막으로 이 책에서 언급하지 않은 다른 입문 수준의 도구나 방법도 자유롭게 공유해 주시기 바란다.
 
-
 <!-- BEGIN FILE: 16-fix.Rmd -->
 
 ## 부록
@@ -5875,11 +5407,9 @@ Datawrapper의 과거 플라스틱 생산량 기본 꺾은선형 차트.
 - 매킨토시: *Shift + Command + 4*, 그런 다음 십자형 커서를 클릭하여 드래그하여 스크린샷을 캡처한다.
 - Windows: *Windows 로고 키 + Shift + S*를 눌러 *캡처 및 스케치* 도구를 불러온다.
 
-
 <video src="images/16-fix/screenshot-mac.mp4" width="100%" height="360px" style="border:none;" autoplay loop muted playsinline></video>
 
 Mac에서 스크린샷을 만드는 방법.
-
 
 아래 섹션을 검토하여 직면한 문제 유형을 진단하는 데 도움을 얻고 우리가 관찰한 가장 일반적인 문제에 대한 권장 해결책을 확인하라. 가장 골치 아픈 문제 중 일부는 두 개 이상의 별개 문제로 인해 발생할 수 있다는 점을 기억하라.
 
@@ -5917,7 +5447,7 @@ Mac에서 스크린샷을 만드는 방법.
 - [Downdetector.com](https://downdetector.com)
 - [Down for Everyone or Just Me?](https://downforeveryoneorjustme.com)
 
-또한 일부 온라인 서비스는 자체 상태 페이지를 운영한다:
+일부 온라인 서비스는 자체 상태 페이지를 운영한다:
 
 - [GitHub Status](https://www.githubstatus.com)
 - [Google Workspace Status](https://www.google.com/appsstatus)
@@ -5926,7 +5456,7 @@ Mac에서 스크린샷을 만드는 방법.
 
 ## 다른 브라우저 시도하기
 
-온라인 도구와 코드 템플릿에서 만나는 많은 문제는 도구나 템플릿 자체가 아니라 브라우저 탓으로 드러난다. 이 장에서 제공하는 *가장 중요한 조언*은 문제를 진단하기 위해 *항상 다른 브라우저를 시도하라*는 것이다. [Chrome](https://www.google.com/chrome/), [Firefox](https://www.mozilla.org/en-US/firefox/), [Microsoft Edge](https://www.microsoft.com/en-us/edge) 또는 [Safari(Mac 전용)](https://www.apple.com/safari/)와 같은 선호하는 브라우저에서 모든 작업을 정상적으로 수행하는 경우, 테스트 목적으로 두 번째 브라우저를 다운로드하라. 단, [Microsoft가 2020년에 발표한 바와 같이](https://docs.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge) 앞으로 두 브라우저 모두 지원되지 않으므로, 단종된 Internet Explorer 또는 Edge Legacy 브라우저 사용은 중단하시기 바란다.
+온라인 도구와 코드 템플릿에서 만나는 많은 문제는 도구나 템플릿 자체가 아니라 브라우저 탓으로 드러난다. 이 장에서 제공하는 *가장 중요한 조언*은 문제를 진단하기 위해 *항상 다른 브라우저를 시도하라*는 것이다. [Chrome](https://www.google.com/chrome/), [Firefox](https://www.mozilla.org/en-US/firefox/), [Microsoft Edge](https://www.microsoft.com/en-us/edge) 또는 [Safari(Mac 전용)](https://www.apple.com/safari/)와 같은 선호하는 브라우저에서 모든 작업을 정상적으로 수행하는 경우, 테스트 목적으로 두 번째 브라우저를 다운로드하라. 단, [Microsoft가 2020년에 발표한 바와 같이](https://docs.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge) 앞으로 두 브라우저 모두 지원되지 않으므로 단종된 Internet Explorer 또는 Edge Legacy 브라우저 사용은 중단하시기 바란다.
 
 사실 일반 사용자의 눈에 어떻게 보이는지 확인하려면, 시각화를 생성한 도구나 서비스의 온라인 계정에 로그인되어 있지 *않은* 두 번째 브라우저에서 데이터 시각화 결과물을 *항상* 테스트해야 한다. 우리 컴퓨터에는 특히 테스트를 위해 두 번째 브라우저를 설치했으며 브라우저를 열 때마다 처음 사용하는 것처럼 작동하도록 *방문 기록 절대 기억하지 않음*으로 설정을 변경했다.
 
@@ -5948,13 +5478,11 @@ Mac에서 스크린샷을 만드는 방법.
 
 브라우저자의 개발자 도구를 열면, 특히 코드 템플릿 관련 문제를 진단하는 데 도움이 되는 오류 메시지를 보여주는 *콘솔(console)* 창이 표시된다. 예를 들어 10장에서 GitHub에서 간단한 Leaflet 지도 템플릿 편집하는 방법을 배웠다. 지도 중심의 위도와 경도 좌표 사이에 쉼표를 삭제하는 등 실수로 오류를 범하면, 코드가 "깨져서" 화면에 빈 회색 상자가 나타난다. 브라우저 개발자 도구를 켜면 그림 fig-firefox-dev-tools에 표시된 것처럼, 콘솔에 `index.html` 파일의 29번째 줄에서 시작하는 문제를 알려주는 오류를 포함하여 여러 오류가 표시된다. 오류 메시지에 명확하게 30번째 줄에 쉼표가 누락되었다고 나오지는 않지만 코드의 해당 영역 주변에 문저자가 있다는 것을 알려주는 최고의 단서이다. 개발자 도구는 이것 말고도 쓰임이 많으니, 브라우저마다 어떻게 다른지 여러 기능을 직접 탐색해 보라.
 
-
 ![브라우저자의 개발자 도구를 열면 콘솔 창에 해당 웹 페이지의 코드에서 발견된 모든 오류가 표시된다. 이 예에서 "깨진" 지도는 회색 상자로 나타나며(위), 콘솔에는 29번째 줄의 `index.html` 파일에 오류가 있음을 보여주고(가운데), 이는 30번째 줄의 위도와 경도 좌표 사이에 쉼표가 빠져 있다는 단서를 제공한다(아래).](images/16-fix/firefox-dev-tools-annotated.jpg)
 
 ## Mac 또는 크롬북 문제
 
 Mac 컴퓨터를 사용하는 경우 파일명 확장자(예: `data.csv` 또는 `map.geojson`과 같이 마침표 뒤에 나타나는 축약된 파일 형식)가 보이도록 설정해야 한다. Mac 운영 체제는 기본적으로 이러한 확장자를 숨기며 확장자가 보이지 않으면 이 책의 여러 도구가 제대로 작동하지 않는다. Mac에서 이를 보이게 하려면 그림 fig-mac-file-extensions2와 같이 *Finder > 환경설정 > 고급*으로 이동하여 *모든 파일 확장자 보기* 상자를 선택한다.
-
 
 ![Mac의 경우 *Finder - 환경설정 - 고급*으로 이동하여 *모든 파일 확장자 보기* 상자를 선택한다.](images/16-fix/mac-file-extensions.png)
 
@@ -5966,11 +5494,9 @@ Mac 컴퓨터를 사용하는 경우 파일명 확장자(예: `data.csv` 또는 
 
 첫째, 그림 fig-header-blank에 나타난 것처럼 스프레드시트 항목(특히 열 헤더)에 빈 공백을 입력하지 마라. 빈 공백은 사람의 눈에는 무해해 보일 수 있지만 추가 공백 없이 약속된 대로 정확하게 철자가 지정된 열 헤더를 찾을 것으로 예상하는 디지털 도구와 코드 템플릿을 혼란스럽게 할 수 있다.
 
-
 ![스프레드시트, 특히 열 헤더에 빈 공백을 입력하지 마라.](images/16-fix/header-blank.png)
 
 둘째, 데이터 파일에 빈 행을 남기지 마라. 예를 들어, Google Sheets가 포함된 Leaflet Maps나 Google Sheets가 포함된 Leaflet Storymaps와 같은 코드 템플릿을 사용할 때, 그림 fig-blank-row에 표시된 것처럼 Google Sheets에 빈 행을 남겨두면 온라인 지도가 깨진다.
-
 
 ![Leaflet 코드 템플릿용 Google Sheets 데이터 파일에 빈 행을 남기지 마라.](images/16-fix/blank-row.png)
 
@@ -5981,7 +5507,6 @@ Mac 컴퓨터를 사용하는 경우 파일명 확장자(예: `data.csv` 또는 
 `Uncaught Error: Invalid LatLng object: (NaN, NaN)`
 
 브라우저 콘솔에서 `NaN` 오류를 해결하려면 13장의 GeoJson.io 도구를 사용하여 지리 데이터에 null 필드가 있는지 면밀히 조사하라.
-
 
 ## 일반적인 iframe 오류
 
@@ -5995,9 +5520,7 @@ Mac 컴퓨터를 사용하는 경우 파일명 확장자(예: `data.csv` 또는 
 
 iframe 퍼가기 코드를 테스트하려면(특히 코드를 편집해야 할 때) 잘못된 문장 부호를 확인하는 데 유용한 방법이므로 [W3Schools TryIt iframe 페이지](https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_iframe)를 사용하라. 그림 141는 단순한 iframe의 세 가지 일반적인 문제인 둥근 큰따옴표(`src=` 뒤), `https` 대신 `http` 사용, 큰따옴표와 작은따옴표의 혼합을 보여준다. 이 세 가지 문제는 모두 그림 142에서 수정되었으며 이는 iframe이 예상대로 나타나게 한다.
 
-
 ![이 잘못된 iframe 코드에서 세 가지 일반적인 문제를 발견할 수 있는가?](images/16-fix/iframe-incorrect.png)
-
 
 ![여기에 세 가지 문저자가 모두 수정되어 iframe이 예상대로 나타난다.](images/16-fix/iframe-correct.png)
 
@@ -6020,7 +5543,6 @@ iframe 퍼가기 코드를 테스트하려면(특히 코드를 편집해야 할 
 
 11장의 Chart.js 및 Highcharts 코드 템플릿과 12장의 Leaflet 지도 코드 템플릿으로 작업할 때, 특히 데이터 파일 구조를 편집하는 것에 주의하라. 예를 들어, 그림 fig-header-name에 표시된 것처럼 Google Sheets가 포함된 Leaflet Maps 코드 템플릿의 경우, 데이터를 처리하기 위해 이 정확한 이름을 코드 템플릿이 찾으므로 자신이 무엇을 하고 있는지 알지 못하는 한 각 열 상단의 이름을 변경하지 마라.
 
-
 ![자신이 무엇을 하고 있는지 알지 못하는 한 코드 템플릿의 헤더 이름을 변경하지 마라.](images/16-fix/header-name-annotated.png)
 
 GitHub 리포지토리 폴더의 모든 콘텐츠를 삭제하면 GitHub는 빈 폴더를 추적하지 않으므로 폴더 자체도 삭제된다. GitHub 리포지토리에 새 폴더를 만들려면 *Add file - Create new file*로 이동하여 폴더 이름 뒤에 슬래시(예: `media/`)를 입력하고 새 폴더가 비어 있지 않게 하는 자리 표시자 역할의 임시 파일 이름(예: `temp.md`)을 입력한다. 이제 새 GitHub 리포지토리 폴더에 파일을 업로드할 수 있다.
@@ -6034,7 +5556,6 @@ GitHub 리포지토리 폴더의 모든 콘텐츠를 삭제하면 GitHub는 빈 
 코드 템플릿을 복사한 원본 GitHub 리포지토리의 온라인 데모 버전이 작동하지 않으면 오픈소스 소프트웨어 개발자에게 문의하라. 이를 위한 가장 좋은 방법은 해당 GitHub 리포지토리에 *이슈(Issue)*를 만드는 것이다. 오픈소스 소프트웨어 개발자가 향후에도 코드를 계속 유지 관리할 것이라는 보장은 없다. 하지만 오픈소스 코드의 한 가지 이점은 누구나 새로운 포크 복사본을 만들어 오픈소스 코딩 커뮤니티의 다른 공동 작업자와 함께 독자적으로 유지 관리할 수 있다는 것이다.
 
 마지막으로, 위에서 문제에 대한 답변을 찾지 못한 경우 질문을 올릴 다른 곳을 고려하라. 우리가 권장하는 도구 지원 페이지 중 일부에는 커뮤니티 도움말 포럼 링크가 포함되어 있으며 여기서 사용자가 질문을 게시하고 다른 사용자로부터 도움이 되는 답변을 받을 수 있다. 또한 [StackExchange 네트워크](https://stackexchange.com)는 특정 주제에 대한 전문가의 답변을 제공하는 170개 이상의 온라인 커뮤니티를 모아놓은 곳으로, Google Sheets와 같은 온라인 도구에 대해는 [Web Applications Stack Exchange](https://webapps.stackexchange.com)가, 소프트웨어 코딩에 대해는 [Stack Overflow](https://stackoverflow.com)가 있다. 이러한 공개 포럼에 질문을 올릴 때는 가이드라인을 따르고 문제를 명확하게 설명하며 사용하는 컴퓨터 운영 체제 및/또는 브라우저 버전을 언급하라.
-
 
 <!-- BEGIN FILE: 20-bookdown.Rmd -->
 
@@ -6050,19 +5571,16 @@ GitHub 리포지토리 폴더의 모든 콘텐츠를 삭제하면 GitHub는 빈 
 
 기존의 워드 프로세서는 이러한 모든 형태를 지속적으로 생성할 수 없었으며 이는 아마도 다른 에디션에 대해 완전히 별개의 파일과 코드를 생성하는 결과를 초래했을 것이다. 그러나 우리의 통합된 Bookdown 워크플로를 사용하면 모든 집필이 하나의 원고에서 이루어진다. 편집을 할 때마다 몇 개의 버튼을 눌러 HTML, PDF, MS Word, Markdown 형식으로 업데이트된 책 산출물을 출판할 수 있다.
 
-
 ![Bookdown을 사용하여 여러 형식으로 작성, 컴파일, 출판하는 간소화된 워크플로. [Daniel Hendricks](https://fileicons.org), [RStudio](https://github.com/rstudio/hex-stickers/), [Zotero](https://www.zotero.org/support/brand)의 이미지.](images/20-bookdown/workflow.png)
 
 다음은 이 과정을 보여주는 3분짜리 영상이다:
-
 
 <iframe src="https://www.youtube.com/embed/8uFABzUG6Lw" width="100%" height="400px" style="border:none;"></iframe>
 
 Bookdown 워크플로의 짧은 영상. [YouTube](https://youtu.be/8uFABzUG6Lw)에서 시청.
 
-
 ## Bookdown 개요: 왜 그리고 어떻게?
-우리는 RStudio의 Yihui Xie가 만든 [R 코드 프로젝트](https://www.r-project.org/)를 위한 오픈소스 패키지인 [Bookdown](https://bookdown.org)을 중심으로 솔루션을 구축했다. 많은 사람들이 통계 분석을 위해 R을 사용하지만 무료인 [RStudio 데스크톱 애플리케이션](https://rstudio.com/)은 여러 가지 혁신적인 출판 솔루션도 지원한다. 워크플로에 대한 개요는 다음과 같다:
+우리는 RStudio의 Yihui Xie가 만든 [R 코드 프로젝트](https://www.r-project.org/)를 위한 오픈소스 패키지인 [Bookdown](https://bookdown.org)을 중심으로 솔루션을 구축했다. 많은 사람이 통계 분석을 위해 R을 사용하지만 무료인 [RStudio 데스크톱 애플리케이션](https://rstudio.com/)은 여러 가지 혁신적인 출판 솔루션도 지원한다. 워크플로에 대한 개요는 다음과 같다:
 
 - Bookdown 파일을 설정하고 쓰기 쉬운 [Markdown 구문](https://en.wikipedia.org/wiki/Markdown)의 R 버전인 [R Markdown](https://rmarkdown.rstudio.com)으로 원고를 작성했다. 각 장은 정적 이미지 및 대화형 시각화에 대한 링크가 있는 하나의 .Rmd 파일로 구성되었다.
 - 파일을 무료 [GitHub](https://github.com) 리포지토리에 업로드하여 여러 작성자가 동시에 책의 *다른* 장을 작업하고 공유 온라인 리포지토리로 수정 사항("커밋"이라고 함)을 푸시할 수 있도록 했으며 여기서 작성자는 서로의 편집 내용을 볼 수 있다. 또는 Google Documents에서 *동일한* 장을 동시에 작성하고 의견을 남길 수 있으며 R Markdown과 유사한 [Docs to Markdown 애드온](https://github.com/evbacher/gd2md-html/wiki)을 사용하여 Markdown 형식으로 한 번에 변환할 수도 있다.
@@ -6075,9 +5593,7 @@ Bookdown 워크플로의 짧은 영상. [YouTube](https://youtu.be/8uFABzUG6Lw)�
 
 기본 워크플로의 두 가지 변형 스크린샷이 그림 145 및 그림 146에 나타나 있다. 첫 번째는 R Studio 내장 편집기를 사용하여 책을 구성하는 방법을 보여주고 두 번째는 우리가 선호하는 [Atom 텍스트 편집기](https://atom.io)를 사용하는 매우 유사한 과정을 보여준다. 10장의 GitHub Desktop 및 Atom 텍스트 편집기에 대해 더 자세히 알아보라.
 
-
 ![Mac 데스크톱의 워크플로: RStudio에서 텍스트를 작성하고 Bookdown(왼쪽 상단)으로 책을 빌드하며 Zotero + BetterBibTex(왼쪽 하단)를 사용하여 소스를 관리하고 인용 키를 삽입하고 책 제품을 GitHub 리포지토리로 푸시하여 온라인으로 호스팅한다(오른쪽).](images/20-bookdown/workflow-desktop.jpg)
-
 
 ![위 워크플로의 변형: 선호하는 편집기(예: Atom)에서 텍스트를 작성하고 책 제품을 빌드할 때만 RStudio를 사용한다.](images/20-bookdown/workflow-atom.jpg)
 
@@ -6097,7 +5613,6 @@ Bookdown에 대한 기술적 세부 정보와 이 도구로 구축된 다른 출
 - Xie, Yihui. *Bookdown: Authoring Books and Technical Documents with R Markdown*. Chapman & Hall/CRC, 2018. https://bookdown.org/yihui/bookdown/.
 - Xie, Yihui, J. J. Allaire, and Garrett Grolemund. *R Markdown: The Definitive Guide*. Chapman & Hall/CRC, 2020. https://bookdown.org/yihui/rmarkdown/.
 - Xie, Yihui, Christophe Dervieux, and Emily Riederer. *R Markdown Cookbook*. Chapman & Hall/CRC, 2020. https://bookdown.org/yihui/rmarkdown-cookbook/.
-
 
 <!-- BEGIN FILE: 20.1-install.Rmd -->
 
@@ -6159,7 +5674,6 @@ Bookdown에서 꼭 GitHub를 사용할 필요는 없지만 다음 단계들은 �
 
 팁: 온라인 GitHub 리포지토리에 대한 수정 사항이 해당 GitHub Pages 웹 주소에 활성화되어 나타나기까지 최대 1분 정도 기다려야 할 수도 있다. 또한 GitHub Pages가 변경 작업을 한 후, 브라우저자의 내부 캐시가 아니라 GitHub Pages 서버에서 직접 업데이트할 수 있도록 웹 브라우저자의 "강제 새로고침(force reload)" 또는 "강제 새로고침(hard refresh)"을 실행해야 한다.
 
-
 <!-- BEGIN FILE: 20.2-structure.Rmd -->
 
 ## 파일 구조 및 헤더
@@ -6183,28 +5697,28 @@ Bookdown은 각 헤더에 기본 ID를 할당하며 이를 상호 참조에 사�
 대신 다음과 같은 방식으로 1단계 및 2단계 헤더에 *고유한 ID를 수동으로 할당한다*. 자체적으로 사용되거나 공백을 *포함하여* 고유한 ID와 결합되어 사용되는 `{-}` 기호는 2단계부터 4단계까지의 헤더에서 자동 번호 매기기를 방지한다:
 
 ```
-## Top-level chapter title {#unique-name}
-## Second-level section title {- #unique-name}
+# Top-level chapter title {#unique-name}
+# Second-level section title {- #unique-name}
 ### Third-level subhead {-}
 #### Fourth-level subhead {-}
 ```
 
-또한 우리의 작업을 구조화된 상태로 유지하기 위해 이런 방식으로 1단계 장의 고유한 ID 키워드를 파일 이름에 일치시킨다: `01-keyword.Rmd`. 고유한 이름은 영숫자 문자(a-z, A-Z, 0-9) 또는 대시(-)만 포함해야 한다.
+우리의 작업을 구조화된 상태로 유지하기 위해 이런 방식으로 1단계 장의 고유한 ID 키워드를 파일 이름에 일치시킨다: `01-keyword.Rmd`. 고유한 이름은 영숫자 문자(a-z, A-Z, 0-9) 또는 대시(-)만 포함해야 한다.
 
 중복된 참조와 관련된 Bookdown 오류를 피하기 위해 하위 헤더에는 반드시 고유한 이름이나 ID가 있어야 한다. 반복되는 하위 헤더(예: "Summary")에서 이 문제가 발생하는 것을 피하려면 각 장의 마지막 부분에 3단계 요약 하위 헤더를 삽입하되, 각 장 번호와 일치하는 고유한 ID를 다음과 같이 사용하라: `### Summary {- #summary17}`
 
 이 책의 특수 헤더는 `(APPENDIX)`로 시작하는 번호가 매겨지지 않은 헤더로, 그 이후에 나타나는 모든 장이 부록임을 나타낸다. [Bookdown](https://bookdown.org/yihui/bookdown/markdown-extensions-by-bookdown.html)에 따르면 넘버링 스타일은 HTML과 LaTeX/PDF 출력 파일에는 정확하게 표시되지만 Word나 전자책에는 표시되지 않는다.
 
 ```
-## Chapter One
+# Chapter One
 
-## Chapter Two
+# Chapter Two
 
-## (APPENDIX) Appendix {-}
+# (APPENDIX) Appendix {-}
 
-## Appendix A
+# Appendix A
 
-## Appendix B
+# Appendix B
 ```
 
 HTML 책 출력 파일과 PDF 출력 파일을 생성하기 위한 Bookdown `index.Rmd` 안에서 `toc_depth: 2` 설정은 책의 목차에 장과 섹션 헤더를 2단계 아래까지 표시한다.
@@ -6258,7 +5772,6 @@ output:
   includes:
     in_header: google-analytics.html
 ```
-
 
 <!-- BEGIN FILE: 20.3-style-guide.Rmd -->
 
@@ -6327,10 +5840,7 @@ O'Reilly는 팁, 주의사항, 경고문의 사용을 장려하며 책에 기재
 
 데모:
 
-
-
 이 줄은 HTML, Word, Markdown 버전에서 표시되고 PDF 버전에서 주석 처리된다.
-
 
 3. HTML 책에 관한 `style.css` 코드를 커스터마이즈하는 옵션이다.
 
@@ -6340,27 +5850,27 @@ O'Reilly는 팁, 주의사항, 경고문의 사용을 장려하며 책에 기재
 
 ```
 HTML 책용으로 전체 장을 빌드할 때 아래 항목을 주석 처리하고 ORM용 PDF 및 원문 마크다운 파일에 대해 아래 나열되지 않은 챕터를 건너뛰려면 주석 처리를 취소합니다.
-## rmd_files: [
-## "index.Rmd",
-## "0.0-introduction.Rmd",
-## "01-choose.Rmd",
-## "02-spreadsheet.Rmd",
-## "03-find.Rmd",
-## "04-clean.Rmd",
-## "05-comparisons.Rmd",
-## "06-chart.Rmd",
-## "07-map.Rmd",
-## "08-table.Rmd",
-## "09-embed.Rmd",
-## "10-github.Rmd",
-## "11-chartcode.Rmd",
-## "12-leaflet.Rmd",
-## "13-transform.Rmd",
-## "14-detect.Rmd",
-## "15-story.Rmd",
-## "16-fix.Rmd",
-## "21-references.Rmd"
-## ]
+# rmd_files: [
+# "index.Rmd",
+# "0.0-introduction.Rmd",
+# "01-choose.Rmd",
+# "02-spreadsheet.Rmd",
+# "03-find.Rmd",
+# "04-clean.Rmd",
+# "05-comparisons.Rmd",
+# "06-chart.Rmd",
+# "07-map.Rmd",
+# "08-table.Rmd",
+# "09-embed.Rmd",
+# "10-github.Rmd",
+# "11-chartcode.Rmd",
+# "12-leaflet.Rmd",
+# "13-transform.Rmd",
+# "14-detect.Rmd",
+# "15-story.Rmd",
+# "16-fix.Rmd",
+# "21-references.Rmd"
+# ]
 ```
 
 ### 상호 참조
@@ -6386,7 +5896,6 @@ Bookdown에서 상호 참조하기 위해서는 각 챕터, 섹션, 그림 및 �
 
 텍스트 안에서 상호 참조 내용을 기술할 때 [O'Reilly Style Guide](https://oreillymedia.github.io/production-resources/styleguide/#considering_electronic_formats)는 실시간 상호 참조를 권장하지만(예. "그림 2-1 참조"), 만약 그것이 실현 불가능할 시에는 "이전"이나 "다음"이라는 표현을 사용하라. 왜냐하면 인쇄 형태나 디지털 형태에 따라 요소의 물리적인 위치가 달라질 수 있기 때문이다. "위" 혹은 "아래" 등의 표현은 *사용하지 마라*.
 
-
 <!-- BEGIN FILE: 20.4-images.Rmd -->
 
 ## 이미지 및 R 코드 청크 포매팅
@@ -6406,7 +5915,7 @@ Bookdown에서 상호 참조하기 위해서는 각 챕터, 섹션, 그림 및 �
 - Preview에서 이미지 섬네일을 전부 고른 다음 옵션을 통해 파일 형식을 PDF로 변경하지만 파일 이름은 기존의 PNG 파일과 같이 유지하면서 File > Export한다.
 - 축소된 PDF 파일을 전부 기존 이미지의 폴더로 되돌린다.
 
-이러한 결과로 단순한 이미지들은 images 폴더 안에 파일 한 개만을 가질 수도 있지만 크고 복잡한 이미지들은 여러 파일들로 구성될 수도 있다:
+이러한 결과로 단순한 이미지들은 images 폴더 안에 파일 한 개만을 가질 수도 있지만 크고 복잡한 이미지들은 여러 파일로 구성될 수도 있다:
 
 ```
 images/chapter/image.png
@@ -6449,21 +5958,19 @@ images/07-chart/keywords-with-hyphens.png
 
 R 코드 청크 ref 캡션 안에서 Markdown의 출력 이미지 속에 HTML 에러를 불러일으키는 못된 글자(예. `<` 나 `>` 또는 `"`)는 사용하지 마라. 대신 컴퓨터 지침 표기(예: *File - Make a Copy*)를 위해 안전한 글자 기호(`*` 와 `-` 같은 형태)들을 사용하라.
 
-Bookdown의 `index.Rmd` 파일은 첫 번째 헤더 뒤에 오는 전역 R 코드 청크 설정을 포함하고 있다. 한 설정에 따르면 각각의 코드 청크 이미지는 코드 에코 없이 표기된다. 즉 시각적 이미지만 나타나며 해당 이미지를 불러오는 코드는 표시되지 않는다. 또 다른 설정 덕분에 PDF 출력일 때는 같은 그림의 PDF 버전이 있으면 PNG나 JPG 대신 그쪽을 보여주므로, PDF 안의 용량 큰 이미지 파일을 손으로 줄여 넣을 수 있다. 해당 Bookdown 챕터에 관한 옵션을 더 알아보시려면 이 링크에서 살펴보라: https://bookdown.org/yihui/bookdown/figures.html.
+Bookdown의 `index.Rmd` 파일은 첫 번째 헤더 뒤에 오는 전역 R 코드 청크 설정을 포함하고 있다. 한 설정에 따르면 각각의 코드 청크 이미지는 코드 에코 없이 표기된다. 즉 시각적 이미지만 나타나며 해당 이미지를 불러오는 코드는 표시되지 않는다. 또 다른 설정 덕분에 PDF 출력일 때는 같은 그림의 PDF 버전이 있으면 PNG나 JPG 대신 그쪽을 보여주므로 PDF 안의 용량 큰 이미지 파일을 손으로 줄여 넣을 수 있다. 해당 Bookdown 챕터에 관한 옵션을 더 알아보시려면 이 링크에서 살펴보라: https://bookdown.org/yihui/bookdown/figures.html.
 
 ### 데모: 모든 에디션용 정적 이미지를 위한 R 코드 청크: HTML, PDF, DOCX, MD
 ...그림 147에 표시된 것과 같다.
-
 
 ![옵션 Markdown 링크가 포함되었으나 미주는 없는 캡션. 출처: [Stig Nygaard](https://www.flickr.com/photos/10259776@N00)의 "Hippo and crocodile", CC-BY.](images/20-bookdown/sample-image.jpg)
 
 ### 데모: 모든 에디션의 정적 이미지 크기를 줄이기 위한 R 코드 청크
 첫 번째, 기존 PNG 파일의 복사본을 만든다. Preview 혹은 이미지 에디터를 이용하여 크기를 기존에서 50% 정도 혹은 더 줄이고 필요하다면 해상도를 올려서(72부터 144 dpi 혹은 그 이상) 저장한다. 두 개의 파일 keyword.png(기존본) 그리고 keyword.pdf(더 작은 크기)로 만들기 위해 PNG 파일과 동일한 이름으로 PDF 이미지를 추출하라. 이 전역 설정 덕분에 작은 PDF 이미지가 원래 PNG 이미지 자리에 자동으로 들어간다.
 
-두 번째, HTML 에디션에서 필요시 사용되는 PNG의 사이즈를 줄이기 위해 두 번째 줄에서 `out.width=...` 코드를 삽입하라. 이 방식은 PNG 원본의 해상도와 품질을 그대로 유지해 주므로, 원본 이미지 크기가 알맞을 때 간편하다. 3MB가 넘어가는 이미지의 경우에는 HTML 웹 환경 안에서 이미지를 출력할 때 인터넷 연결이 느린 사용자가 열기에 지연이 생길 수 있다.
+두 번째, HTML 에디션에서 필요시 사용되는 PNG의 사이즈를 줄이기 위해 두 번째 줄에서 `out.width=...` 코드를 삽입하라. 이 방식은 PNG 원본의 해상도와 품질을 그대로 유지해 주므로 원본 이미지 크기가 알맞을 때 간편하다. 3MB가 넘어가는 이미지의 경우에는 HTML 웹 환경 안에서 이미지를 출력할 때 인터넷 연결이 느린 사용자가 열기에 지연이 생길 수 있다.
 
 ...그림 fig-sample-image2에 표시된 것과 같다.
-
 
 ![이 버전은 `out.width=300`을 사용하여 HTML 표시 크기를 줄이고 더 작은 크기의 PDF 이미지로 자동으로 대체한다. 출처: [Stig Nygaard](https://www.flickr.com/photos/10259776@N00)의 "Hippo and crocodile", CC-BY.](images/20-bookdown/sample-image2.jpg)
 
@@ -6472,42 +5979,34 @@ R 코드 청크는 조금 더 복잡한 조건부 포맷 서식을 가능하게 
 ### 데모: HTML에서의 iframe, PDF/DOCX/MD에서의 정적 이미지를 위한 R 코드 청크
 ...그림 148에 표시된 것과 같다.
 
-
 <iframe src="https://handsondataviz.github.io/leaflet-map-simple/" width="100%" height="375px" style="border:none;"></iframe>
 
 비 HTML 에디션 독자도 볼 수 있도록 제공되는 [대화형 지도](https://handsondataviz.github.io/leaflet-map-simple/)를 탐색해 보라.
-
 
 ### 데모: HTML에서의 애니메이션 GIF, PDF/DOCX/MD에서의 정적 이미지를 위한 R 코드 청크
 적절한 경우 루프 버전의 끝점을 표시하기 위해 페이드 투 블랙 효과 추가 옵션이 포함된 무료 [Giphy Capture](https://giphy.com/apps/giphycapture) 또는 유료 [Camtasia](https://www.techsmith.com/video-editor.html) 애플리케이션을 사용하여 애니메이션 GIF 파일을 만들라.
 
 ...그림 149에 표시된 것과 같다.
 
-
 <video src="images/20-bookdown/sample-gif.mp4" width="100%" height="250px" style="border:none;" autoplay loop muted playsinline></video>
 
 비 HTML 에디션 독자도 볼 수 있도록 제공되는 [애니메이션 GIF](https://handsondataviz.org/images/20-bookdown/sample.gif)를 본다.
-
 
 ### 데모: HTML에서의 스트리밍 비디오, PDF/DOCX/MD에서의 정적 이미지를 위한 R 코드 청크
 YouTube 또는 Vimeo의 *공유* 버튼을 통해 제공되는 *퍼가기* 링크를 사용해야 한다.
 
 ...비디오 그림 150에 표시된 것과 같다.
 
-
 <iframe src="https://www.youtube.com/embed/M3_TWyva5yc" width="100%" height="400px" style="border:none;"></iframe>
 
 비 HTML 에디션 독자도 볼 수 있도록 제공되는 [YouTube 비디오](https://youtu.be/M3_TWyva5yc)를 시청한다.
 
-
 ### 데모: HTML에서만 스트리밍되는 비디오를 위한 R 코드 청크
 이 옵션은 다른 에디션에는 스크린샷이 없고 HTML 에디션에만 비디오를 표시하려는 경우 유용하다. 이렇게 하면 HTML 에디션과 다른 에디션 간의 그림 자동 번호 매기기가 달라질 수 있다는 점에 유의하라. 자동 번호 매기기 문제를 피하려면 R 코드 청크를 사용하지 않고 기존의 일반적인 iframe 포매팅을 사용하라.
-
 
 <iframe src="https://www.youtube.com/embed/_hmhEr1s7F0" width="100%" height="400px" style="border:none;"></iframe>
 
 캡션은 HTML 버전에만 나타난다. [YouTube 비디오](https://youtu.be/_hmhEr1s7F0) 링크 보기.
-
 
 ### 데모: 모든 에디션을 위해 자동 번호가 없는 마크다운 이미지 포매팅
 우리는 대개 R 코드 청크 이미지 포매팅을 사용하지만 몇 가지 예외의 경우도 존재한다. 예를 들면 상대적으로 그 크기가 작고 자동 넘버링이 되지 않아 캡션도 쓰일 필요 없는 표 형태나 격자무늬 형식의 이미지는 마크다운 포매팅을 적용한다.
@@ -6519,8 +6018,7 @@ YouTube 또는 Vimeo의 *공유* 버튼을 통해 제공되는 *퍼가기* 링�
 | 공동 저자      | About Us      |
 | --------------- | ------------- |
 | ![](images/20-bookdown/dougherty-jack-200.png) | About [Jack Dougherty](https://jackdougherty.org) |
-| ![](images/20-bookdown/ilyankou-ilya-200.png) | About [Ilya Ilyankou](https://github.com/ilyankou) |   
-
+| ![](images/20-bookdown/ilyankou-ilya-200.png) | About [Ilya Ilyankou](https://github.com/ilyankou) |
 
 <!-- BEGIN FILE: 20.5-tables.Rmd -->
 
@@ -6538,8 +6036,7 @@ HTML, PDF, Word에서 자동으로 번호를 매기려면(표 x) 아래 표시�
 | 텍스트 콘텐츠를 왼쪽 콜론으로 좌측 정렬 | 덜  | 여기 |
 | 특정 열에 공간을 넓게 부여하려면 하이픈을 더 쓴다 | 덜 | 여기 |
 
-: 텍스트를 왼쪽으로 정렬하고 빈 줄 남기는 것을 잊지 마라 
-
+: 텍스트를 왼쪽으로 정렬하고 빈 줄 남기는 것을 잊지 마라
 
 | 헤더1 | 헤더2 | 헤더3 |
 |-----:|-----:|-----:|
@@ -6547,11 +6044,9 @@ HTML, PDF, Word에서 자동으로 번호를 매기려면(표 x) 아래 표시�
 | 숫자 텍스트를 | 오른쪽 콜론으로 | 오른쪽으로 정렬한다 |
 | 모든 열에 동일한 | 공백을 지정하려면 | 하이픈을 동일하게 적용한다 |
 
-: 오른쪽 정렬을 위한 텍스트를 기입하고 빈 줄 남기는 것을 잊지 마라 
-
+: 오른쪽 정렬을 위한 텍스트를 기입하고 빈 줄 남기는 것을 잊지 마라
 
 Bookdown은 Markdown 형식이 아닌 HTML 형식으로 표가 포함된 Markdown 파일을 만든다는 점에 유의하라. 필요하다면 해결 방법 중 하나는 .Rmd에서 직접 Markdown 형식으로 된 개별 표를 복사하여 수정된 책 전체의 .md 파일 안에 붙여넣는 것이다.
-
 
 <!-- BEGIN FILE: 20.6-notes.Rmd -->
 
@@ -6565,7 +6060,6 @@ Bookdown은 Markdown 형식이 아닌 HTML 형식으로 표가 포함된 Markdow
 - 선호하는 인용 서식을 `.csl` 형식으로 선택하고 업로드한다.
 - 각 소스에 대해 Better BibTeX는 `tyackOneBestSystem1974`와 같이 고유한 인용 키를 생성하며 이를 책의 원고에 서식을 맞춰 붙여넣어 메모를 작성할 수 있다.
 - Bookdown 내부에서 책을 빌드하기 전마다 Zotero 라이브러리나 컬렉션을 `.bib` 형식으로 Bookdown 리포지토리에 내보내면 본문의 인용 키와 일치하는 참조 데이터가 제공된다.
-
 
 이하 Bookdown 작업 환경에서 Zotero 및 Better BibTeX를 설치, 설정, 사용하는 방법에 관한 상세 지침이다. 이 과정은 컴퓨터에 능숙하지 않은 사용자에게는 쉽지만은 않을 수 있다는 점에 유의하라. 그러나 텍스트 편집기, GitHub 또는 R Studio에 어느 정도 익숙하다면 설치 단계와 불가피하게 발생하는 문제가 더 쉬워지며 다수의 인용 정보가 필요한 환경이라면 장기적으로 시간 절감 효과를 기대할 수 있을 것이다.
 
@@ -6623,10 +6117,9 @@ Bookdown은 Markdown 형식이 아닌 HTML 형식으로 표가 포함된 Markdow
 
 인용으로만 구성된 주석을 작성하려면 Zotero/BibTeX 인용 키를 세미콜론으로 구분한다: (Huff (1954); Monmonier (1996))
 
-주석에는 마크다운 구문의 텍스트와 구두점도 포함될 수 있으므로, 항상 대괄호 앞에 캐럿(caret) 기호를 삽입하여 주석을 구분하라:(Huff (1954), pp. 10-11과 Monmonier (1996), pp. 11-12에서 비교해 보라)
+주석에는 마크다운 구문의 텍스트와 구두점도 포함될 수 있으므로 항상 대괄호 앞에 캐럿(caret) 기호를 삽입하여 주석을 구분하라:(Huff (1954), pp. 10-11과 Monmonier (1996), pp. 11-12에서 비교해 보라)
 
 `chicago-fullnote-bibliography.csl` 형식은 첫 번째 참조 이후 자동으로 주석을 짧게 줄이도록 설계되었음을 기억하라.
-
 
 <!-- BEGIN FILE: 20.7-alternative.Rmd -->
 
@@ -6662,8 +6155,6 @@ Bookdown은 Markdown 형식이 아닌 HTML 형식으로 표가 포함된 Markdow
 
 다시 한번 말하지만 독자의 경험은 우리의 것과 다를 수 있고 도구들은 계속해서 진화하고 있으므로 저자들에게의 피드백을 환영한다.
 
-
 \backmatter
-
 
 ## 참고문헌

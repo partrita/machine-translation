@@ -29,7 +29,7 @@ Rust 프로젝트에 기여할 수 있는 방법은 다양하며 모든 참여�
 
 **부담 없이 언제든 질문하라!** 많은 사람이 "전문가의 시간을 빼앗는 것은 아닐까" 걱정하곤 하지만 `t-compiler` 팀원 중 어느 누구도 그렇게 생각하지 않는다. 기여자들의 참여는 매우 소중하다.
 
-또한 괜찮다면 개인 메시지보다는 공개 채널(public topic)을 이용해 주기를 권장한다. 다른 기여자들도 질문과 답변을 함께 확인하여 학습할 수 있고 나아가 그 내용이 이 가이드 문서에 다듬어져 반영될 수도 있기 때문이다. :)
+괜찮다면 개인 메시지보다는 공개 채널(public topic)을 이용해 주기를 권장한다. 다른 기여자들도 질문과 답변을 함께 확인하여 학습할 수 있고 나아가 그 내용이 이 가이드 문서에 다듬어져 반영될 수도 있기 때문이다. :)
 
 **팁**: 영어가 익숙하지 않더라도 번역 도구를 활용해 편하게 작성해 보라. 다만 길고 복잡한 단어를 생성하는 LLM 도구는 가급적 피하는 것이 좋다. 일상적인 팀 협업에서는 **명확하고 쉬운 단어**를 사용하는 것이 의사소통에 가장 효과적이다. 사소한 오타나 문법적 실수가 있더라도 오히려 친근한 인간적인 인상을 주며 사람들은 사람 냄새 나는 커뮤니케이션에 훨씬 더 잘 공감한다.
 
@@ -146,7 +146,6 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 [more-links]: #other-places-to-find-information
 
-
 ## 이 가이드에 대하여
 
 <!-- date-check: Jul 2026 -->
@@ -191,9 +190,9 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 ### 지속적인 변화
 
-`rustc`는 수많은 기여자들이 지속적으로 발전시켜 나가는 실무 프로덕션 수준의 프로젝트이다.
+`rustc`는 수많은 기여자가 지속적으로 발전시켜 나가는 실무 프로덕션 수준의 프로젝트이다.
 따라서 코드베이스의 변경 속도가 빠르고 기술 부채도 일정 부분 존재한다.
-또한 본 가이드에서 다루는 구상 중 일부는 아직 완전히 구현되지 않은 이상적인 설계안일 수 있다.
+본 가이드에서 다루는 구상 중 일부는 아직 완전히 구현되지 않은 이상적인 설계안일 수 있다.
 이로 인해 가이드의 모든 내용을 항상 완벽하게 최신 상태로 유지하는 것은 현실적으로 큰 도전 과제이다.
 
 이 가이드 문서 역시 오픈 소스로 운영되며
@@ -206,7 +205,7 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 [본 가이드의 문서 작성 관련 소섹션]: #contributing-to-rustc-dev-guide
 
-> "‘모든 형성된 것(諸行)은 무상하다’ 
+> "‘모든 형성된 것(諸行)은 무상하다’
 > 지혜로 이를 통찰할 때 괴로움에서 벗어나게 되리라."
 > _법구경(Dhammapada), 277구_
 
@@ -231,7 +230,6 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 - 구글 검색: [모든 Rust 공식 문서 통합 검색][gsearchdocs] (표준 라이브러리, 컴파일러, 가이드북 등)
 - Rustdoc 자체 검색: 타입 구조체나 함수 이름을 직접 검색할 수 있으며 타입 시그니처 검색(예: `* -> vec`)도 지원한다. (Rustdoc 페이지에서 `?`를 누르면 팁을 볼 수 있다!)
 
-
 [rustc dev guide]: #about-this-guide
 [gsearchdocs]: https://www.google.com/search?q=site:doc.rust-lang.org+your+query+here
 [stddocs]: https://doc.rust-lang.org/std
@@ -251,7 +249,6 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 [std-dev-guide]: https://std-dev-guide.rust-lang.org/
 [rust-analyzer book]: https://rust-analyzer.github.io/book/
 [z]: https://rust-lang.zulipchat.com/#narrow/stream/131828-t-compiler
-
 
 # `rustc` 빌드 및 디버깅
 
@@ -275,14 +272,12 @@ Rust 프로젝트는 규모가 매우 커서 어느 부분에 손길이 필요�
 
 </div>
 
-
 Rust 컴파일러는 `x.py`라는 자체 빌드 도구를 통해 빌드된다.
 실행하려면 시스템에 파이썬(Python)이 설치되어 있어야 한다.
 
 ### 빠른 시작
 
 컴파일러 실행에 대한 간략한 개요는 빠른 시작 섹션을 참고하라.
-
 
 ### 소스 코드 가져오기
 
@@ -344,7 +339,7 @@ cd rust
 [bootstrap]: #building-bootstrapping-intro
 [windows-security-exclusions]: https://support.microsoft.com/windows/add-an-exclusion-to-windows-security-811816c0-4dfd-af4a-47e4-c301afe13b
 
-또한 `x.py`를 직접 호출하기보다는 `./x` 형태의 스크립트 실행을 권장한다.
+`x.py`를 직접 호출하기보다는 `./x` 형태의 스크립트 실행을 권장한다.
 
 본 가이드 전반에서는 `x.py` 대신 `./x` 형태의 명령 표기를 사용한다.
 
@@ -373,14 +368,14 @@ cd rust
 필요한 `python3` 명령이 없는 Unix 셸인 경우
 ./x <subcommand> [flags]
 
-## Windows PowerShell 환경인 경우 (PowerShell에서 스크립트 실행이 허용된 경우)
+# Windows PowerShell 환경인 경우 (PowerShell에서 스크립트 실행이 허용된 경우)
 ./x <subcommand> [flags]
 ./x.ps1 <subcommand> [flags]
 
-## Windows 명령 프롬프트 환경인 경우 (.py 파일이 Python 실행으로 연결되어 있는 경우)
+# Windows 명령 프롬프트 환경인 경우 (.py 파일이 Python 실행으로 연결되어 있는 경우)
 x.py <subcommand> [flags]
 
-## 다음과 같이 Python을 직접 실행할 수도 있다:
+# 다음과 같이 Python을 직접 실행할 수도 있다:
 python x.py <subcommand> [flags]
 ```
 
@@ -405,7 +400,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 `src/tools/x`에는 `x.py`를 감싸는 `x`라는 바이너리가 있다.
 이 바이너리가 하는 일은 단순히 `x.py`를 실행하는 것이지만 시스템 전역에 설치하여 클론한 저장소의 모든 하위 디렉터리에서 실행할 수 있다.
-또한 사용에 적절한 `python` 버전을 자동으로 탐색해 준다.
+사용에 적절한 `python` 버전을 자동으로 탐색해 준다.
 
 `cargo install --path src/tools/x` 명령으로 설치할 수 있다.
 
@@ -439,7 +434,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 하지만 실제 깊이 있는 개발 작업을 위해서는 각 명령어의 다양한 추가 옵션과 인자를 익히는 것이 큰 도움이 된다.
 특히 `./x build`와 `./x test`는 코드의 일부만을 선택적으로 컴파일하거나 테스트하는 다양한 방식을 제공하여 개발 시간을 대폭 단축해 준다.
 
-또한 `x` 도구는 `compiler`, `library`, `src/tools` 디렉터리에 대한 다양한 경로 접미사(suffix) 단축 입력을 지원한다.
+`x` 도구는 `compiler`, `library`, `src/tools` 디렉터리에 대한 다양한 경로 접미사(suffix) 단축 입력을 지원한다.
 따라서 `x test src/tools/tidy` 대신 단순히 `x test tidy`로 실행할 수 있으며 `x build library/std` 대신 `x build std` 형태로 간결하게 실행할 수 있다.
 
 [rust-analyzer]: suggested.html#configuring-rust-analyzer-for-rustc
@@ -524,7 +519,7 @@ release: 1.48.0-dev
 LLVM version: 11.0
 ```
 
-연결된 rustup 툴체인은 `build` 디렉터리의 특정 빌드 경로를 그대로 가리키므로, 해당 툴체인/단계에 대해 `./x build`나 `./x test`를 실행할 때마다 툴체인도 자동으로 최신 상태로 업데이트된다.
+연결된 rustup 툴체인은 `build` 디렉터리의 특정 빌드 경로를 그대로 가리키므로 해당 툴체인/단계에 대해 `./x build`나 `./x test`를 실행할 때마다 툴체인도 자동으로 최신 상태로 업데이트된다.
 
 **참고:** 우리가 방금 빌드한 툴체인에는 `cargo`가 포함되어 있지 않는다. 이 경우 `rustup`은 시스템에 설치된 기존 툴체인(`nightly`, `beta`, `stable` 순)의 `cargo`를 자동으로 활용한다. 언스타블(unstable) `cargo` 플래그를 사용해야 한다면 사전에 `rustup install nightly`를 실행해 두었는지 확인하라. 자세한 내용은 [커스텀 툴체인 관련 rustup 문서](https://rust-lang.github.io/rustup/concepts/toolchains.html#custom-toolchains)를 참고하기 바란다.
 
@@ -595,7 +590,6 @@ rust-analyzer 전용 별도 빌드 디렉터리(예: `build-rust-analyzer`)를 �
 
 : issue[#1707](https://github.com/rust-lang/rustc-dev-guide/issues/1707)
 
-
 ### 빠른 시작
 
 컴파일러 구동을 빠르게 시작해 볼 수 있는 요약 가이드이다. 각 단계별 상세 정보는 본 장의 다른 세부 페이지들을 참고하라.
@@ -620,7 +614,6 @@ cd rust
 ```sh
 ./x build
 ```
-
 
 컴파일러와 표준 라이브러리 빌드가 완료되면 사용할 수 있는 컴파일러 툴체인이 준비된 것이다. `rustup`에 연결하여 사용해 보라.
 
@@ -653,7 +646,6 @@ rustc +stage1 testfile.rs
 
 VSCode, Vim, Emacs, Helix, Zed 에디터를 사용 중이라면 `./x setup` 실행 과정에서 에디터 자동 설정 여부를 묻는 안내가 나타난다. 자세한 정보는 권장 워크플로를 참고하라.
 
-
 ### 사전 요구 사항
 
 의존성 패키지
@@ -679,7 +671,6 @@ VSCode, Vim, Emacs, Helix, Zed 에디터를 사용 중이라면 `./x setup` 실�
 디스크 공간이 부족하다면 증분 컴파일(incremental compilation) 옵션을 끄는 것이 좋다 ([설정 안내 참고][config]). 재빌드 시간은 다소 늘어나지만 대용량 증분 캐시 파일 생성을 방지할 수 있다.
 
 [config]: #create-a-bootstraptoml
-
 
 ### 권장 워크플로
 
@@ -786,7 +777,6 @@ include = ["cross.toml"]
 
 [Build Task]: https://code.visualstudio.com/docs/editor/tasks
 
-
 ##### Neovim
 
 Neovim 사용자의 경우 다음 옵션들을 선택할 수 있다.
@@ -794,7 +784,6 @@ Neovim 사용자의 경우 다음 옵션들을 선택할 수 있다.
 1. 가장 간편한 방식은 [neoconf.nvim][neoconf.nvim]을 이용하는 것이지만 neovim 0.11+ 버전에서는 경고가 출력될 수 있다.
 2. `coc.nvim`을 활용하는 방법도 있으나 Node.js 설치가 필요하다.
 3. 커스텀 스크립트를 작성하여 rust-analyzer 설정을 로드하는 방식이 있다.
-
 
 [neoconf.nvim][neoconf.nvim]을 사용하면 네이티브 LSP 환경에서 프로젝트 로컬 설정 파일을 운용할 수 있다.
 미리 Neovim에 rust-analyzer가 설정되어 있어야 한다 ([안내 링크 참고][r-a nvim lsp]).
@@ -974,7 +963,7 @@ opt-level = 0
 
 여러 브랜치에서 동시에 작업을 진행할 때, 한 브랜치에서 컴파일러를 빌드하면 이전 빌드 아티팩트와 증분 캐시가 덮어씌워져 유쾌하지 않을 수 있다. 한 가지 해결책은 저장소를 여러 개 클론하는 것이지만 이는 Git 메타데이터를 불필요하게 중복 저장하고 각 클론을 개별 업데이트해야 하는 번거로움이 있다.
 
-다행히 Git에는 [worktree]라는 훨씬 뛰어난 기능이 존재한다. 하나의 Git 데이터베이스를 공유하면서 여러 개의 "작업 트리(working tree)"를 생성할 수 있게 해 준다. 또한 모든 worktree가 동일한 객체 데이터베이스를 공유하므로, 특정 브랜치(예: `main`)를 업데이트하면 다른 모든 worktree에서도 새 커밋을 즉시 활용할 수 있다. 단, 서브모듈은 공유되지 않고 개별 클론된다는 점에 유의하라.
+다행히 Git에는 [worktree]라는 훨씬 뛰어난 기능이 존재한다. 하나의 Git 데이터베이스를 공유하면서 여러 개의 "작업 트리(working tree)"를 생성할 수 있게 해 준다. 또한 모든 worktree가 동일한 객체 데이터베이스를 공유하므로 특정 브랜치(예: `main`)를 업데이트하면 다른 모든 worktree에서도 새 커밋을 즉시 활용할 수 있다. 단, 서브모듈은 공유되지 않고 개별 클론된다는 점에 유의하라.
 
 [worktrees]: https://git-scm.com/docs/git-worktree
 
@@ -1062,7 +1051,6 @@ Rust는 회귀(regression) 버그를 방지하고 언어 발전에 대한 합리
 - brson의 명작 포스팅: ["How Rust is tested"][howtest]
 
 [howtest]: https://brson.github.io/2017/07/10/how-rust-is-tested
-
 
 ### 테스트 실행하기
 
@@ -1192,7 +1180,7 @@ Bors 메인 테스트는 stage 2 전체 빌드를 기반으로 수행되므로 s
 ./x test tests/ui --test-args issue-1234
 ```
 
-내부적으로 테스트 러너는 Rust 표준 테스트 러너(`#[test]` 기본 러너)를 구동하므로, 이름에 "issue-1234"가 포함된 테스트들만 필터링하여 실행하게 된다. 따라서 `--test-args`는 관련된 테스트 묶음을 선택 구동할 때 매우 유용하다.
+내부적으로 테스트 러너는 Rust 표준 테스트 러너(`#[test]` 기본 러너)를 구동하므로 이름에 "issue-1234"가 포함된 테스트들만 필터링하여 실행하게 된다. 따라서 `--test-args`는 관련된 테스트 묶음을 선택 구동할 때 매우 유용하다.
 
 #### 테스트 구동 시 `rustc`에 인자 전달하기
 
@@ -1247,7 +1235,7 @@ Polonius 모드로 UI 테스트 수트를 구동하려면 다음과 같이 실�
 
 #### 테스트 수동 직접 구동하기
 
-때로는 테스트 파일을 직접 핸들링하여 수동 구동하는 것이 훨씬 간편하고 빠르다. 대부분의 테스트는 단순한 `.rs` 파일이므로, rustup 툴체인 연결 후 다음과 같이 커맨드라인에서 직접 구동해 볼 수 있다.
+때로는 테스트 파일을 직접 핸들링하여 수동 구동하는 것이 훨씬 간편하고 빠르다. 대부분의 테스트는 단순한 `.rs` 파일이므로 rustup 툴체인 연결 후 다음과 같이 커맨드라인에서 직접 구동해 볼 수 있다.
 
 ```text
 rustc +stage1 tests/ui/issue-1234.rs
@@ -1279,7 +1267,7 @@ starting test server
 listening on 0.0.0.0:12345!
 ```
 
-`0.0.0.0` 바인딩 시 네트워크 접속이 가능한 모든 호스트가 해당 기기에서 임의의 코드를 실행할 수 있게 되므로, 방화벽 설정으로 12345 포트를 차단하거나 특정 IP 주소로만 바인딩하는 것을 강력히 권장한다.
+`0.0.0.0` 바인딩 시 네트워크 접속이 가능한 모든 호스트가 해당 기기에서 임의의 코드를 실행할 수 있게 되므로 방화벽 설정으로 12345 포트를 차단하거나 특정 IP 주소로만 바인딩하는 것을 강력히 권장한다.
 
 서버 접속 후 `ping\n`을 전송해 정상 동작 여부를 테스트할 수 있다 (`pong` 응답 확인).
 
@@ -1304,24 +1292,24 @@ export TEST_DEVICE_ADDR="1.2.3.4:12345"
 
 직접적인 하드웨어 조달이 어려운 아키텍처의 경우 에뮬레이터를 이용해 테스트한다. 표준 라이브러리 지원이 안정적이고 TCP/IP 네트워크를 지원하는 OS 기반 아키텍처라면 위의 원격 기기 테스트 절차(에뮬레이트된 원격 기기)를 동일하게 적용할 수 있다.
 
-또한 에뮬레이터 내 테스트 구동을 자동 조율하는 전용 도구 세트도 제공된다. `arm-android`, `arm-unknown-linux-gnueabihf` 등의 타겟은 GitHub Actions 상에서 에뮬레이션 방식으로 자동 테스트 구동되도록 설정되어 있다.
+에뮬레이터 내 테스트 구동을 자동 조율하는 전용 도구 세트도 제공된다. `arm-android`, `arm-unknown-linux-gnueabihf` 등의 타겟은 GitHub Actions 상에서 에뮬레이션 방식으로 자동 테스트 구동되도록 설정되어 있다.
 
 [armhf-gnu]의 Docker 이미지에는 ARM CPU 아키텍처를 에뮬레이트하기 위한 [QEMU]가 기본 탑재되어 있다. Rust 소스 트리 내에는 테스트 프로그램과 라이브러리를 에뮬레이터로 전송하고 실행 및 결과를 수신하는 [remote-test-client] 및 [remote-test-server] 도구가 들어있다.
 
 iOS/tvOS/watchOS/visionOS 시뮬레이터 구동 시에도 동일하게 "원격" 기기로 간주해 처리할 수 있다. 이 경우 시뮬레이터와 호스트 macOS 간 네트워크가 공유되므로 루프백 주소(`127.0.0.1`)를 바로 활용할 수 있다.
 
 ```sh
-## iOS 시뮬레이터용 테스트 서버 빌드:
+# iOS 시뮬레이터용 테스트 서버 빌드:
 ./x build src/tools/remote-test-server --target aarch64-apple-ios-sim
 
-## 실행 중인 시뮬레이터 UUID 확인:
+# 실행 중인 시뮬레이터 UUID 확인:
 xcrun simctl list devices booted
 UDID=01234567-89AB-CDEF-0123-456789ABCDEF
 
-## 시뮬레이터 12345 포트로 서버 러너 실행:
+# 시뮬레이터 12345 포트로 서버 러너 실행:
 xcrun simctl spawn $UDID ./build/host/stage2-tools/aarch64-apple-ios-sim/release/remote-test-server -v --bind 127.0.0.1:12345
 
-## 별도 터미널에서 러너를 지정하여 테스트 구동:
+# 별도 터미널에서 러너를 지정하여 테스트 구동:
 export TEST_DEVICE_ADDR="127.0.0.1:12345"
 ./x test --host='' --target aarch64-apple-ios-sim --skip tests/debuginfo
 ```
@@ -1349,7 +1337,6 @@ wasi-root = "<wasi-sdk 위치>/build/sysroot/install/share/wasi-sysroot"
 [wasm32-wasip target support page]: https://github.com/rust-lang/rust/blob/HEAD/src/doc/rustc/src/platform-support/wasm32-wasip.md#building-the-target.
 [`tests/ui`]: https://github.com/rust-lang/rust/tree/HEAD/tests/ui
 
-
 #### Docker를 이용한 테스트 환경
 
 [`src/ci/docker`] 디렉터리에는 GitHub Actions에서 구동되는 Linux 기반 도커 이미지 정의가 들어있다. 로컬 개발 머신에서 이를 직접 실행해 보면 다양한 OS/환경에서의 컴파일 동작을 미리 검증할 수 있다.
@@ -1358,7 +1345,7 @@ CI 작업을 로컬에서 가장 간편하게 재현하려면 보조 도구인 `
 
 ```bash
 cargo run --manifest-path src/ci/citool/Cargo.toml run-local <job-name>
-## 예시:
+# 예시:
 cargo run --manifest-path src/ci/citool/Cargo.toml run-local dist-x86_64-linux-alt
 ```
 
@@ -1378,7 +1365,6 @@ src/ci/docker/run.sh --dev <image-name>
 
 컨테이너 내부에 들어가면 `../x test tests/ui`와 같은 개별 테스트 명령을 원하는 대로 자유롭게 실행해 볼 수 있다.
 
-
 #### Tidy 코드 스타일 검사
 
 Tidy는 소스코드 스타일, 긴 라인 제한 등 코드 작성 규칙을 검증하기 위한 커스텀 도구이다. 상세 정보는 [코딩 스타일 가이드](#formatting) 또는 [Tidy 문서]를 참조하라.
@@ -1386,7 +1372,6 @@ Tidy는 소스코드 스타일, 긴 라인 제한 등 코드 작성 규칙을 �
 > 예시: `./x test tidy`
 
 [Tidy 문서]: https://github.com/rust-lang/rust/blob/HEAD/src/tools/tidy/Readme.md
-
 
 #### 포맷팅
 
@@ -1444,7 +1429,6 @@ CI에서 실행되는 항목을 수정하고 싶다면 CI 작업 수정하기 �
 우리 CI는 주로 [GitHub Actions] 기반으로 실행되며 [`.github/workflows/ci.yml`] 파일에 모든 CI 작업에 통용되는 일련의 단계들이 단일 워크플로로 정의되어 있다.
 해당 브랜치나 PR에 커밋이 푸시되면 워크플로가 [`src/ci/citool`] 크레이트를 실행하여 실행해야 할 특정 CI 작업들을 동적으로 생성한다.
 이 스크립트는 모든 CI 작업의 선언적 설정이 담긴 [`jobs.yml`] 파일을 입력값으로 활용한다.
-
 
 본질적으로 모든 CI 작업은 다양한 운영체제, 타겟, 플랫폼 전반에 걸쳐 서로 다른 설정으로 `./x test`, `./x dist` 또는 기타 명령어를 구동한다.
 실행되는 작업은 크게 `dist` 작업과 non-`dist` 작업의 두 가지 카테고리로 나뉜다.
@@ -1617,7 +1601,7 @@ CI 자원을 자유롭게 활용하는 것은 좋지만 이는 동시성이 제�
 
 Bors는 CI 서비스와 직접 상호작용하지 않고 테스트하려는 머지 커밋을 CI 검사가 실행되도록 설정된 특정 브랜치(예: `automation/bors/auto` 또는 `automation/bors/try`)로 푸시하는 방식으로 동작한다.
 그런 다음 Bors는 커밋 상태(Commit Statuses) 또는 체크 실행(Check Runs) 알림을 감지하여 빌드 결과를 파악한다.
-머지 커밋은 최신 `main` 기반이며 동시 시점에는 하나만 테스트될 수 있으므로, 결과가 성공이면 `main` 브랜치가 해당 머지 커밋으로 패스트 포워드(fast-forward) 병합된다.
+머지 커밋은 최신 `main` 기반이며 동시 시점에는 하나만 테스트될 수 있으므로 결과가 성공이면 `main` 브랜치가 해당 머지 커밋으로 패스트 포워드(fast-forward) 병합된다.
 
 안타깝게도 한 번에 하나의 PR만 테스트하는 방식과 긴 CI 구동 시간(전체 실행 시 ~2시간)이 결합되어 하루에 많은 수의 PR을 병합하기 어렵고 단 한 번의 실패도 병합 처리량에 큰 영향을 미친다.
 하루에 병합할 수 있는 최대 PR 수는 약 10개 안팎이다.
@@ -1652,7 +1636,7 @@ macOS 및 Windows를 제외한 모든 CI 작업은 해당 플랫폼의 커스텀
 
 `dist-` 접두사가 붙은 도커 이미지는 아티팩트 빌드에 사용되며 해당 접두사가 없는 이미지는 테스트 및 검사를 실행한다.
 
-또한 CI 상에서 자주 쓰이지 않는 아키텍처(주로 Tier 2 및 Tier 3 플랫폼)에 대한 테스트도 구동한다.
+CI 상에서 자주 쓰이지 않는 아키텍처(주로 Tier 2 및 Tier 3 플랫폼)에 대한 테스트도 구동한다.
 해당 플랫폼들은 x 아키텍처가 아니므로 모든 작업을 QEMU 내부에서 구동하거나, 테스트 구동을 원치 않을 경우 단순 크로스 컴파일만 수행한다.
 
 이 빌더들은 GitHub이 우리를 위해 구축하고 유지 관리하는 전용 빌더 풀 상에서 구동된다.
@@ -1667,12 +1651,12 @@ macOS 및 Windows를 제외한 모든 CI 작업은 해당 플랫폼의 커스텀
 
 대부분의 Linux 기반 빌더를 구동하는 데 사용되는 도커 이미지는 전체 빌드에 *매우 긴* 시간이 걸린다.
 빌드 속도를 높이기 위해 [도커 레지스트리 캐싱][Docker registry caching]을 사용하여 캐시하며 중간 아티팩트는 [ghcr.io]에 저장된다.
-또한 빌드된 도커 이미지를 ghcr에 푸시하여 다른 도구(rustup)나 로컬에서 도커 빌드를 수행하는 개발자가 재사용할 수 있도록 한다 (빌드 시간 단축).
+빌드된 도커 이미지를 ghcr에 푸시하여 다른 도구(rustup)나 로컬에서 도커 빌드를 수행하는 개발자가 재사용할 수 있도록 한다 (빌드 시간 단축).
 
 서로 다른 여러 브랜치(`main`, `beta`, `stable`)를 테스트하므로 단일 이미지 캐시에만 의존할 수 없다. 그렇지 않으면 한 브랜치의 빌드가 다른 브랜치의 캐시를 덮어쓰게 된다.
 대신 모든 Dockerfile 및 관련 스크립트의 내용으로 생성한 커스텀 해시를 통해 구분하여 이미지들을 서로 다른 태그로 저장한다.
 
-CI는 해시 키를 계산하므로, 다음 중 하나라도 변경되면 도커 이미지 캐시가 무효화된다:
+CI는 해시 키를 계산하므로 다음 중 하나라도 변경되면 도커 이미지 캐시가 무효화된다:
 
 - Dockerfile
 - Dockerfile 내부로 복사되는 파일들
@@ -1719,7 +1703,7 @@ Sccache는 소스 코드, 컴파일러 버전, 주요 환경 변수 등 관련 �
 서브모듈이 파손되면 봇이 유지관리자에게 자동으로 핑(ping)을 보내 파손 사실을 알리고 toolstate 저장소에 실패 상태를 기록한다.
 릴리스 절차에서는 나이틀리 빌드에서 파손된 도구를 무시하고 해당 나이틀리 배포본에서 해당 도구를 제거한다.
 
-도구 실패는 평소에는 대부분 허용되지만 릴리스 일주일 전부터는 자동으로 금지된다. 나이틀리에서 도구가 파손되는 것은 괜찮지만 beta 및 stable에서는 반드시 작동해야 하므로, 나이틀리를 beta로 승격하기 며칠 전부터는 나이틀리에서도 정상 작동해야 하기 때문이다.
+도구 실패는 평소에는 대부분 허용되지만 릴리스 일주일 전부터는 자동으로 금지된다. 나이틀리에서 도구가 파손되는 것은 괜찮지만 beta 및 stable에서는 반드시 작동해야 하므로 나이틀리를 beta로 승격하기 며칠 전부터는 나이틀리에서도 정상 작동해야 하기 때문이다.
 
 자세한 정보는 [toolstate 문서]에서 확인할 수 있다.
 
@@ -1761,7 +1745,6 @@ CI 설정 확인하는 방법
 [dist-x86_64-linux]: https://github.com/rust-lang/rust/blob/HEAD/src/ci/docker/host-x86_64/dist-x86_64-linux/Dockerfile
 [the GitHub Actions workflows page]: https://github.com/rust-lang/rust/actions
 [workflow runs]: https://github.com/rust-lang/rust/actions?query=branch%3Aautomation%2Fbors%2Fauto+is%3Asuccess
-
 
 ### 신규 테스트 추가하기
 
@@ -1896,7 +1879,6 @@ For more information about this error, try `rustc --explain E0728`.
 
 이러한 설명 주석은 추후 테스트가 실패하거나 리팩터링이 필요할 때 작성자의 최초 의도를 정확히 파악할 수 있게 돕는 매우 유용한 자산이 된다.
 
-
 ### 테스트 작성 모범 사례
 
 본 장에서는 테스트 작성 및 수정에 관한 모범 사례(Best practices)를 설명한다. 수년이 지난 후 원작자나 Git 이력을 복잡하게 찾아보지 않고도 누구나 쉽게 이해하고 수정할 수 있는 테스트를 작성하는 것을 목표로 한다.
@@ -1935,7 +1917,7 @@ For more information about this error, try `rustc --explain E0728`.
 > ```
 >
 > ```rs
-> //! 외부 크레이트에서 발생한 중첩 매크로를 포함하는 `asm!` 매크로 구동 시 
+> //! 외부 크레이트에서 발생한 중첩 매크로를 포함하는 `asm!` 매크로 구동 시
 > //! 코드포인트 경계 어설션 ICE가 발생하지 않는지 검증한다.
 > //!
 > //! 회귀 테스트 이슈: <https://github.com/rust-lang/rust/issues/123456>.
@@ -2029,7 +2011,6 @@ fn main() {
 [FileCheck]: https://llvm.org/docs/CommandGuide/FileCheck.html
 [crash tests]: #crash-tests
 
-
 ### Compiletest 프레임워크
 
 #### 소개
@@ -2053,7 +2034,7 @@ fn main() {
 - `x test --test-args --force-rerun`
 - `x test -- --force-rerun`
 
-또한 부트스트랩은 `x test --no-capture --force-rerun --run --pass`와 같이 자주 쓰이는 CLI 플래그들을 직접 지원한다.
+부트스트랩은 `x test --no-capture --force-rerun --run --pass`와 같이 자주 쓰이는 CLI 플래그들을 직접 지원한다.
 
 `compiletest`는 관련 아티팩트(주로 컴파일러)에 변경이 없을 때 불필요한 테스트 재실행을 자동으로 방지한다.
 입력 파일에 아무런 변경 사항이 없더라도 테스트를 강제로 재실행하려면 `x test --test-args --force-rerun` 명령을 사용할 수 있다.
@@ -2175,7 +2156,7 @@ fn main() { foo(); }
 
 증분 테스트는 컴파일러 출력에 특정 문자열이 포함되어서는 안 됨을 지정하는 `forbid-output` 지시어를 지원한다.
 
-또한 증분 테스트는 `#[rustc_clean(...)]` 속성을 사용할 수 있다. 이 속성은 현재 컴파일 세션의 핑거프린트(fingerprint)를 이전 세션과 비교한다. (첫 번째 리비전은 항상 dirty 상태이므로 `rustc_clean` 속성을 활성화하지 않아야 한다.)
+증분 테스트는 `#[rustc_clean(...)]` 속성을 사용할 수 있다. 이 속성은 현재 컴파일 세션의 핑거프린트(fingerprint)를 이전 세션과 비교한다. (첫 번째 리비전은 항상 dirty 상태이므로 `rustc_clean` 속성을 활성화하지 않아야 한다.)
 
 속성이 받는 인자 목록:
 
@@ -2316,7 +2297,6 @@ Compiletest는 MIR 덤프 출력 및 최적화 기준을 위해 아래 플래그
 
 [`tests/mir-opt`]: https://github.com/rust-lang/rust/tree/HEAD/tests/mir-opt
 
-
 ##### `run-make` 테스트 (`run-make` tests)
 
 [`tests/run-make`] 및 [`tests/run-make-cargo`] 디렉터리의 테스트들은 Rust *레시피(recipe)*(`rmake.rs`)를 기반으로 구동되는 범용 테스트 수트이다. 임의의 Rust 코드를 실행할 수 있으며 [`run_make_support`] 라이브러리의 조력을 받는다. 최상의 유연성을 제공한다.
@@ -2370,7 +2350,7 @@ Be careful not to add this `Cargo.toml` or its `Cargo.lock` to your actual PR!
 </div>
 
 ```toml
-## Convince cargo that this isn't part of an enclosing workspace.
+# Convince cargo that this isn't part of an enclosing workspace.
 [workspace]
 
 [package]
@@ -2435,7 +2415,7 @@ Then add a corresponding entry to `"rust-analyzer.linkedProjects"`
 `coverage-run` 모드에서는 커버리지 리포팅 동작을 엔드투엔드(E2E)로 검증한다.
 커버리지 계측이 포함된 테스트 프로그램을 컴파일한 후 이를 실행해 원시 커버리지 데이터를 생성하고 LLVM 도구를 활용해 사람이 읽을 수 있는 코드 커버리지 보고서로 가공한다.
 
-계측된 바이너리는 LLVM 프로파일러 런타임과 링크되어야 하므로, `bootstrap.toml` 파일에 프로파일러 설정이 활성화되어 있지 않으면 `coverage-run` 테스트는 **자동으로 건너뛴다**:
+계측된 바이너리는 LLVM 프로파일러 런타임과 링크되어야 하므로 `bootstrap.toml` 파일에 프로파일러 설정이 활성화되어 있지 않으면 `coverage-run` 테스트는 **자동으로 건너뛴다**:
 
 ```toml
 build.profiler = true
@@ -2508,7 +2488,7 @@ extern crate my_helper;
 1. 보조 테스트 파일은 `--crate-type=proc-macro` 옵션으로 빌드된다.
 2. 보조 테스트 파일은 `-C prefer-dynamic` 없이 빌드된다. 즉, 보조 크레이트용 dylib 동적 라이브러리 생성을 시도하지 않는다.
 3. 보조 크레이트는 `--extern <보조_크레이트_명>`을 통해 외부 프렐류드(extern prelude)로 메인 테스트 파일에서 사용할 수 있게 된다.
- UI 테스트는 기본적으로 2015 에디션을 사용하므로, `use` 임포트에서 보조 크레이트 이름을 사용하려면 메인 테스트 파일이 2018 이상 에디션을 사용하지 않는 한 여전히 `extern <보조_크레이트_명>`을 명시해야 한다.
+ UI 테스트는 기본적으로 2015 에디션을 사용하므로 `use` 임포트에서 보조 크레이트 이름을 사용하려면 메인 테스트 파일이 2018 이상 에디션을 사용하지 않는 한 여전히 `extern <보조_크레이트_명>`을 명시해야 한다.
 
 4. `proc_macro` 크레이트가 외부 프렐류드 모듈로 사용 가능해진다. `extern proc_macro;` 선언에 대한 2015 에디션 대 최신 에디션 구분 규칙도 동일하게 적용된다.
 
@@ -2544,7 +2524,6 @@ pub fn identity(ts: TokenStream) -> TokenStream {
 }
 ```
 
-
 #### 리비전
 
 리비전(revisions)을 사용하면 단일 테스트 파일 하나로 여러 조건의 테스트를 수행할 수 있다.
@@ -2556,7 +2535,7 @@ pub fn identity(ts: TokenStream) -> TokenStream {
 
 이 지시어는 테스트를 각각 `--cfg foo`, `--cfg bar`, `--cfg baz` 옵션과 함께 총 3번 컴파일 및 실행한다. 따라서 테스트 코드 내부에서 `#[cfg(foo)]` 등을 활용해 리비전별 동작을 제어할 수 있다.
 
-또한 지시어와 예상 에러 메시지(expected error messages)를 특정 리비전에만 한정 지정할 수도 있다. 지시어의 `//@` 뒤나 UI 에러 주석의 `//` 뒤에 `[revision-name]`을 덧붙인다:
+지시어와 예상 에러 메시지(expected error messages)를 특정 리비전에만 한정 지정할 수도 있다. 지시어의 `//@` 뒤나 UI 에러 주석의 `//` 뒤에 `[revision-name]`을 덧붙인다:
 
 ```rust
 // cfg `foo` 리비전에만 전달할 플래그:
@@ -2640,10 +2619,9 @@ Compiletest는 컴파일러를 병렬 모드로 실행하기 위한 `--parallel-
 
 여기서 `N`은 병렬 프론트엔드 스레드 수이고 `M`은 각 테스트의 병렬 반복 실행 횟수이다 (비결정적 버그 포착 확률 증가).
 
-또한 `--parallel-frontend-threads` 지정 시, 병렬 프론트엔드 출력의 라인 순서가 미세하게 달라질 수 있으므로 모든 테스트에 `compare-output-by-lines` 지시어가 암묵적으로 적용된다.
+`--parallel-frontend-threads` 지정 시, 병렬 프론트엔드 출력의 라인 순서가 미세하게 달라질 수 있으므로 모든 테스트에 `compare-output-by-lines` 지시어가 암묵적으로 적용된다.
 
 현재 병렬 프론트엔드 모드는 UI 테스트에서만 지원되며 다른 테스트 수트에서는 사용할 수 없다.
-
 
 #### UI 테스트
 
@@ -2659,14 +2637,13 @@ UI 테스트는 compiletest의 대표적인 테스트 수트이다.
 
 `#![no_std]` 크로스 컴파일 테스트 작업이 필요한 경우 `minicore` 테스트 보조 도구 장을 참조하라.
 
-
 ##### 테스트의 기본 구조
 
 테스트는 `tests/ui` 디렉터리에 위치한 Rust 소스 파일로 구성된다. **테스트는 목적과 카테고리에 맞는 적절한 하위 디렉터리에 배치해야 하며**, `tests/ui` 루트 디렉터리에 직접 배치하는 것은 허용되지 않는다.
 
 Compiletest는 `rustc`를 사용해 테스트를 컴파일하고 결과를 소스 옆에 저장된 `.stdout` 또는 `.stderr` 파일의 기댓값과 비교한다. 자세한 내용은 출력 비교를 참조하라.
 
-또한 컴파일 에러 및 경고는 소스 파일 내 주석으로 주석 처리(annotate)해야 한다. 자세한 내용은 에러 주석을 참조하라.
+컴파일 에러 및 경고는 소스 파일 내 주석으로 주석 처리(annotate)해야 한다. 자세한 내용은 에러 주석을 참조하라.
 
 `//@` 접두사가 붙은 특수 주석 형태의 compiletest 지시어(directives)는 테스트 컴파일 방식과 기댓값을 제어한다.
 
@@ -2738,7 +2715,7 @@ Compiletest는 컴파일러 출력에 대해 다음과 같은 치환 작업을 �
 - `//~ ERROR some message` 형태의 에러 라인 주석은 제거된다.
 - 다양한 v 및 레거시 심볼 해시는 `[HASH]` 또는 `<SYMBOL_HASH>` 형태의 자리표시자로 대체된다.
 
-또한 컴파일러는 `-Z ui-testing` 플래그로 구동되어 진단 출력이 UI 테스트에 적합하도록 컴파일러 자체적으로 일부 출력을 변경한다.
+컴파일러는 `-Z ui-testing` 플래그로 구동되어 진단 출력이 UI 테스트에 적합하도록 컴파일러 자체적으로 일부 출력을 변경한다.
 
 예를 들어 소스 코드 라인 번호 접두사를 `LL`로 익명화(anonymize)한다. 극히 드문 환경에서는 `//@ compile-flags: -Z ui-testing=no` 지시어로 이를 비활성화할 수 있다.
 
@@ -2783,7 +2760,7 @@ fn main() {
 ```
 
 UI 테스트에는 전체 컴파일러 출력을 담은 `.stderr` 파일이 별도 존재하지만 소스 코드 내부에도 에러 주석을 기재해야 한다. `.stderr` 파일이 주로 자동 생성(`--bless`)되기 때문에 이중 검증을 통해 실수를 방지하기 위함이다.
-또한 `.stderr` 파일과 소스를 비교할 필요 없이 소스 코드 한 곳만으로 에러 영역의 포인팅 위치를 직접 확인할 수 있고 예상치 못한 추가 에러 발생을 확실히 감지할 수 있다.
+`.stderr` 파일과 소스를 비교할 필요 없이 소스 코드 한 곳만으로 에러 영역의 포인팅 위치를 직접 확인할 수 있고 예상치 못한 추가 에러 발생을 확실히 감지할 수 있다.
 
 에러 주석은 여러 형태가 존재하지만 기본적으로 진단 등급(예: `ERROR`)과 예상 에러 메시지의 부분 문자열로 구성된다. 메시지 전체를 적을 필요는 없지만 가독성과 문서화 효과를 고려해 주요 핵심 구문은 포함시키는 것이 좋다.
 
@@ -2873,7 +2850,7 @@ fn main((ؼ
 ###### 라인 정보가 없는 에러
 
 라인 정보가 포함되지 않은 에러를 매칭할 때 `//~?` 구문을 사용한다.
-`//~?`는 엄격하게 라인 정보가 없는 에러만을 대조하므로, 라인 정보가 있는 에러에는 매칭되지 않는다. `//@ error-pattern`은 모호하고 비완전한 검사를 수행하므로, 컴파일러 진단 메시지를 정확히 검증하려는 경우 `//~?` 지시어를 사용하는 것이 좋다.
+`//~?`는 엄격하게 라인 정보가 없는 에러만을 대조하므로 라인 정보가 있는 에러에는 매칭되지 않는다. `//@ error-pattern`은 모호하고 비완전한 검사를 수행하므로 컴파일러 진단 메시지를 정확히 검증하려는 경우 `//~?` 지시어를 사용하는 것이 좋다.
 
 ```rust
 //@ compile-flags: --print yyyy
@@ -3003,7 +2980,6 @@ fn main() {
 
 오버라이드 적용 시 테스트가 제대로 작동하지 않는 경우 `no-pass-override` 지시어를 사용해 CLI `--pass` 플래그를 무시하도록 설정할 수 있다.
 
-
 ##### 알려진 버그
 
 `known-bug` 지시어는 아직 수정되지 않은 알려진 버그(known bug)를 재현하는 테스트에 사용된다.
@@ -3019,7 +2995,6 @@ fn main() {
 - `//@ known-bug: unknown` (등록된 이슈가 없는 경우. 가급적 새 이슈를 먼저 생성하는 것을 권장)
 
 `known-bug`가 설정된 테스트에는 에러 주석을 포함하지 마라. 다만 다른 일반 지시어나 stdout/stderr 스냅샷 파일은 포함해야 한다.
-
 
 ##### 테스트 구성
 
@@ -3039,7 +3014,6 @@ fn main() {
 예를 들어 클로저 관련 테스트라면 `tests/ui/closures`에 배치해야 한다. 한도 조정이 필요한 경우 [ui test tidy] 코드를 수정하여 증가시킬 수 있다.
 
 [ui test tidy]: https://github.com/rust-lang/rust/blob/HEAD/src/tools/tidy/src/ui_tests.rs
-
 
 ##### Rustfix 테스트
 
@@ -3066,10 +3040,9 @@ Rustfix 테스트를 작성할 때는 보통 `x test --bless` 옵션을 사용�
 
 `run-rustfix` 지시어는 `MachineApplicable` 등급이 아닌 제안까지 포함하여 *모든* 제안사항을 강제로 적용한다. 이것이 문제가 된다면 `run-rustfix`와 함께 `rustfix-only-machine-applicable` 지시어를 추가하라. 다양한 등급의 제안이 섞여 있고 기계적 적용 불가능한 제안이 깔끔하게 적용되지 않을 때 유용하다.
 
-
 ##### 비교 모드
 
-비교 모드를 사용하면 기본 설정과 다른 컴파일러 플래그를 적용하여 모든 테스트를 구동할 수 있다. 특정 플래그 조합에 따라 컴파일러 출력이 달라질 수 있으므로, 비교 모드 전용 출력 스냅샷 파일을 별도로 저장할 수 있다.
+비교 모드를 사용하면 기본 설정과 다른 컴파일러 플래그를 적용하여 모든 테스트를 구동할 수 있다. 특정 플래그 조합에 따라 컴파일러 출력이 달라질 수 있으므로 비교 모드 전용 출력 스냅샷 파일을 별도로 저장할 수 있다.
 
 예를 들어 Polonius 모드로 구동할 때 `foo.rs` 테스트는 먼저 `foo.polonius.stderr` 스냅샷 파일의 기댓값을 탐색하고 파일이 없을 경우 기본 `foo.stderr` 파일로 대체(fallback) 대조한다. 모드 간 진단 메시지와 동작 차이를 추적하고 시각적으로 검증하는 데 도움을 준다.
 
@@ -3080,7 +3053,6 @@ Rustfix 테스트를 작성할 때는 보통 `x test --bless` 옵션을 사용�
 ```
 
 현재 CI 환경의 UI 테스트에서는 어떤 비교 모드도 자동 검사되지 않는다.
-
 
 ##### `rustc_*` 테스트 속성 (rustc_* TEST attributes)
 
@@ -3115,8 +3087,7 @@ Rustfix 테스트를 작성할 때는 보통 `x test --bless` 옵션을 사용�
 
 필요 시 `compile-flags` 린트 수준 플래그나 소스 내 린트 속성을 통해 이 설정을 오버라이드할 수 있다.
 
-참고로 `rustfix` 구동 시에는 `-A unused` 플래그가 전달되지 않으므로, rustfix 적용 대상 파일에서 `unused` 린트를 억제하기 위해 `#[allow(unused)]`를 직접 추가해야 할 수 있다 (rustfix 자체를 `unused` 린트에 대해 테스트하는 경우 때문).
-
+참고로 `rustfix` 구동 시에는 `-A unused` 플래그가 전달되지 않으므로 rustfix 적용 대상 파일에서 `unused` 린트를 억제하기 위해 `#[allow(unused)]`를 직접 추가해야 할 수 있다 (rustfix 자체를 `unused` 린트에 대해 테스트하는 경우 때문).
 
 #### Compiletest 지시어
 
@@ -3422,7 +3393,6 @@ Asked in
 
 [출력 정규화]: #normalization
 
-
 ##### 지시어 추가하기
 
 개별 테스트 단위로 특정 테스트 속성이나 동작을 정의해야 할 경우 새 지시어를 추가한다.
@@ -3441,7 +3411,7 @@ Asked in
 파서는 테스트 파일에 지시어가 기재되거나 해당 인자값이 지정되어 있는 경우 `TestProps` 속성의 기본값을 지시어 전달값으로 오버라이드한다.
 
 `impl Config`에 정의되는 파서의 이름은 보통 `parse_<directive-name>` 형식으로 명명된다 (케밥 케이스 `<directive-command>`가 스네이크 케이스 `<directive_command>`로 변환됨).
-또한 `impl Config`에는 단순 존재 여부 검사(`parse_name_directive()`), `지시어:파라미터` 형식 파싱(`parse_name_value_directive()`), 특정 `cfg` 속성이 설정된 경우에만 선택 파싱(`has_cfg_prefix()`) 등 공통 패턴을 쉽게 처리할 수 있는 저수준(low-level) 파서도 다양하게 마련되어 있다. 저수준 파서들은 `impl Config` 블록 하단부에 위치하므로, 불필요하게 파싱 코드를 중복 작성하지 않도록 기존 파서들을 미리 확인해 보라.
+`impl Config`에는 단순 존재 여부 검사(`parse_name_directive()`), `지시어:파라미터` 형식 파싱(`parse_name_value_directive()`), 특정 `cfg` 속성이 설정된 경우에만 선택 파싱(`has_cfg_prefix()`) 등 공통 패턴을 쉽게 처리할 수 있는 저수준(low-level) 파서도 다양하게 마련되어 있다. 저수준 파서들은 `impl Config` 블록 하단부에 위치하므로 불필요하게 파싱 코드를 중복 작성하지 않도록 기존 파서들을 미리 확인해 보라.
 
 구체적인 예시로서, [`src/tools/compiletest/src/directives.rs`]에 작성된 `parse_failure_status()` 파서 구현 내역은 다음과 같다:
 
@@ -3535,7 +3505,6 @@ Asked in
 [`src/tools/compiletest/src/directives.rs`]: https://github.com/rust-lang/rust/tree/HEAD/src/tools/compiletest/src/directives.rs
 [`src/tools/compiletest/src/runtest.rs`]: https://github.com/rust-lang/rust/tree/HEAD/src/tools/compiletest/src/runtest.rs
 
-
 #### `minicore` 테스트 보조: `core` 스텁 활용하기
 
 [`tests/auxiliary/minicore.rs`][`minicore`]는 ui/codegen/assembly/mir-opt 테스트 수트용 보조 파일이다.
@@ -3554,7 +3523,7 @@ Asked in
 이러한 테스트는 `no_std` + `no_core` 성격을 띠기 때문에 `//@ add-minicore` 지정 시 테스트가 `-C panic=abort` 플래그로 빌드될 것을 요구한다.
 **스택 언와인딩(unwinding) 패닉은 지원되지 않는다.**
 
-또한 어셈블리 테스트에서 CFI 지시어를 유지하기 위해 `-C force-unwind-tables=yes` 플래그도 함께 적용되어 빌드된다.
+어셈블리 테스트에서 CFI 지시어를 유지하기 위해 `-C force-unwind-tables=yes` 플래그도 함께 적용되어 빌드된다.
 
 요약하자면 `//@ add-minicore` 지시어는 다음 2가지 컴파일러 플래그를 암묵적으로 포함한다:
 
@@ -3597,7 +3566,6 @@ fn meow() {}
 
 [`minicore`]: https://github.com/rust-lang/rust/tree/HEAD/tests/auxiliary/minicore.rs
 
-
 ### 생태계 테스트
 
 Rust는 언어의 발전 방향에 대해 정보에 입각한 의사 결정을 내리고 회귀(regression) 버그를 조기에 포착하기 위해 생태계의 실제 오픈소스 코드와의 연동 테스트를 수행한다.
@@ -3622,7 +3590,6 @@ CI에서 회귀 테스트로 사용되는 대규모 오픈소스 Rust 프로젝�
 
 - Fuchsia
 - Rust for Linux
-
 
 #### Crater
 
@@ -3655,7 +3622,6 @@ Crater는 매우 유용하지만 다음 몇 가지 유의사항을 인지해야 
 
 - Crater를 구동하려면 미리 `@bors try` 빌드 아티팩트 생성이 성공해야 한다.
  즉, 소스 코드가 컴파일되지 않는 상태라면 Crater를 구동할 수 없다.
-
 
 #### Fuchsia 통합 테스트
 
@@ -3777,7 +3743,6 @@ Fuchsia 타겟 지원에 대한 자세한 내용은 [rustc 북의 Fuchsia 챕터
 
 : 2024년 6월 기준, tokei 측정 결과 Fuchsia는 주석과 공백을 제외하고 약 200만 줄의 서드파티 및 퍼스트파티 Rust 코드를 포함하고 있다.
 
-
 #### Rust for Linux 통합 테스트
 
 [Rust for Linux](https://rust-for-linux.com/) (RfL)는 Linux 커널에 Rust 프로그래밍 언어 지원을 추가하는 프로젝트이다.
@@ -3803,13 +3768,12 @@ RfL 개발자에게 연락이 필요한 경우 [Rust for Linux][rfl-ping] 핑 �
 
 Rust for Linux 빌드는 PR 머지 전 실행되는 bors 테스트 파이프라인의 일부로 구동된다.
 
-이 워크플로는 Rust 컴파일러의 stage sysroot를 빌드하고 Linux 커널을 다운로드한 후, 이 sysroot를 사용해 여러 Rust for Linux 드라이버와 예제들을 컴파일해 본다. RfL은 여러 미확정(unstable) 컴파일러/언어 기능을 사용하므로, 이 워크플로는 특정 컴파일러 변경으로 인해 해당 기능이 파괴될 때 이를 우리에게 알려준다.
+이 워크플로는 Rust 컴파일러의 stage sysroot를 빌드하고 Linux 커널을 다운로드한 후, 이 sysroot를 사용해 여러 Rust for Linux 드라이버와 예제들을 컴파일해 본다. RfL은 여러 미확정(unstable) 컴파일러/언어 기능을 사용하므로 이 워크플로는 특정 컴파일러 변경으로 인해 해당 기능이 파괴될 때 이를 우리에게 알려준다.
 
 풀 리퀘스트가 Rust for Linux 빌더를 파괴할까 봐 우려되어 bors 큐에 제출하기 전에 미리 테스트해 보고 싶다면, bors에 Rust for Linux 통합 빌드 try 작업을 실행하도록 요청하기만 하면 된다:
 `@bors try jobs=x86_64-rust-for-linux`.
 
 [rfl-ping]: #notification-groups-rust-for-linux
-
 
 ### Codegen 백엔드 테스트
 
@@ -3825,11 +3789,9 @@ Rust for Linux 빌드는 PR 머지 전 실행되는 bors 테스트 파이프라�
 [cg_clif]: https://github.com/rust-lang/rustc_codegen_cranelift
 [cg_gcc]: https://github.com/rust-lang/rustc_codegen_gcc
 
-
 #### Cranelift codegen 백엔드 테스트
 
 TODO: 이 페이지에 더 많은 정보를 추가해야 한다.
-
 
 #### GCC codegen 백엔드
 
@@ -3923,7 +3885,6 @@ GCC codegen 백엔드를 사용하여 컴파일러 테스트 수트를 구동하
 
 이 명령어가 작동하려면 백엔드가 빌드 대상으로 활성화되어 있어야 한다.
 
-
 ### 성능 테스트
 
 #### rustc-perf
@@ -3936,7 +3897,7 @@ GCC codegen 백엔드를 사용하여 컴파일러 테스트 수트를 구동하
 
 perf run의 최종 결과는 두 가지 컴파일러 버전(커밋 해시 기준) 사이의 성능 대조 리포트로 제공된다.
 
-또한 `rustc-perf`를 사용하여 로컬 환경에서 컴파일러를 직접 벤치마크하고 프로파일링할 수 있다.
+`rustc-perf`를 사용하여 로컬 환경에서 컴파일러를 직접 벤치마크하고 프로파일링할 수 있다.
 
 ##### 자동 perf run
 
@@ -3949,7 +3910,6 @@ perf run의 최종 결과는 두 가지 컴파일러 버전(커밋 해시 기준
 PR의 성능 영향을 평가하려면 PR에 다음 댓글을 남기라:
 
 `@bors try @rust-timer queue`
-
 
 [perf run]: https://rust-lang.zulipchat.com/#narrow/channel/182449-t-compiler.2Fhelp/topic/perf.20run
 
@@ -3964,7 +3924,6 @@ PR의 성능 영향을 평가하려면 PR에 다음 댓글을 남기라:
 사용 가능한 perf 봇 명령어에 대한 자세한 내용은 [여기](https://perf.rust-lang.org/help.html)에서 확인할 수 있다.
 
 벤치마크 프로세스 자체에 대한 상세한 내용은 [perf collector 문서](https://github.com/rust-lang/rustc-perf/blob/master/collector/README.md)를 참조하라.
-
 
 ### Autodiff CI 작업
 
@@ -4004,7 +3963,6 @@ CI 작업을 로컬에서 실행하는 법은 Docker로 테스트하기 섹션�
 [autodiff 디버깅 가이드]: #autodiff-debugging
 [autodiff 트래킹 이슈]: https://github.com/rust-lang/rust/issues/124509
 [`optional-x86_64-gnu-autodiff`]: https://github.com/rust-lang/rust/blob/HEAD/src/ci/github-actions/jobs.yml
-
 
 ### CI에서의 차세대 트레이트 솔버 및 Polonius 알파 사전 안정화 테스트
 
@@ -4046,9 +4004,7 @@ CI 작업을 로컬에서 실행하는 법은 Docker로 테스트하기 섹션�
 
 이 작업 실패와 관련하여 질문이나 조언이 필요한 경우 [t-compiler Zulip 채널](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler)에 새 토픽을 개설하라.
 
-
 [`x86_64-gnu-next-trait-solver-polonius`]: https://github.com/rust-lang/rust/pull/157322
-
 
 ### 기타 테스트 관련 정보
 
@@ -4082,7 +4038,6 @@ fn main() {
         .run();
 }
 ```
-
 
 ## 컴파일러 디버깅하기
 
@@ -4415,7 +4370,6 @@ error: aborting due to previous error
 
 [`Layout`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_public/abi/struct.Layout.html
 
-
 ### `rustc` 디버깅을 위한 CodeLLDB 설정하기
 
 VSCode를 사용 중이고 관심 대상 코드 영역을 위해 `bootstrap.toml`에서 디버깅 레벨 1 또는 2를 지정했다면 VSCode의 [CodeLLDB] 확장 프로그램을 활용해 디버깅할 수 있다.
@@ -4446,7 +4400,6 @@ VSCode를 사용 중이고 관심 대상 코드 영역을 위해 `bootstrap.toml
 
 [CodeLLDB]: https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb
 
-
 ### 컴파일러 디버깅에 tracing 활용하기
 
 컴파일러 코드 곳곳에는 로깅 정보를 출력하는 다수의 [`debug!`](또는 `trace!`) 매크로 호출이 작성되어 있다.
@@ -4472,9 +4425,6 @@ tracing 출력을 커스터마이징하기 위해 rustc가 지원하는 환경 �
 | `RUSTC_LOG_LINES` | `1` 설정 시 깊이(depth)에 따라 로그 라인을 들여쓰기 처리 |
 | `RUSTC_LOG_FORMAT_JSON` | `1` 설정 시 로그를 JSON 형식으로 출력. 상세 파라미터는 `rustc_log/src/lib.rs`에 있으나 형식은 *미확정(UNSTABLE)* 상태 |
 | `RUSTC_LOG_OUTPUT_TARGET` | 지정 시 stderr 대신 지정한 파일 이름으로 로그 기록 |
-
-
-
 
 #### 함수 레벨 필터
 
@@ -4553,38 +4503,38 @@ Miri를 개발 중이라면 `MIRI_LOG`를 사용하라.
 사용 가능한 전체 구문 문법은 [`tracing`] 크레이트 문서, 특히 [`debug!`] 문서를 참조하라.
 (참고: 컴파일러와 달리 [`tracing`] 크레이트 및 그 예제에서는 `RUSTC_LOG` 환경 변수를 기본 사용한다. rustc, rustdoc 및 기타 도구들은 전용 환경 변수를 설정한다.)
 
-**매우 엄격한 필터를 사용하지 않는 한 로거가 매우 많은 출력을 내보내므로, 가급적 명확하고 구체적인 모듈 경로를 지정하라 (여러 개일 경우 쉼표로 구분)**. 보통 표준 에러를 파일로 파이프 연결하여 텍스트 에디터로 로그 출력을 대조하는 것이 권장된다.
+**매우 엄격한 필터를 사용하지 않는 한 로거가 매우 많은 출력을 내보내므로 가급적 명확하고 구체적인 모듈 경로를 지정하라 (여러 개일 경우 쉼표로 구분)**. 보통 표준 에러를 파일로 파이프 연결하여 텍스트 에디터로 로그 출력을 대조하는 것이 권장된다.
 
 이를 종합하면 다음과 같다:
 
 ```bash
-## This puts the output of all debug calls in `rustc_middle/src/traits` into
-## standard error, which might fill your console backscroll.
+# This puts the output of all debug calls in `rustc_middle/src/traits` into
+# standard error, which might fill your console backscroll.
 $ RUSTC_LOG=rustc_middle::traits=debug rustc +stage1 my-file.rs
 
-## This puts the output of all debug calls in `rustc_middle/src/traits` in
-## `traits-log` 파일로 저장하여 텍스트 에디터로 확인하는 예시.
+# This puts the output of all debug calls in `rustc_middle/src/traits` in
+# `traits-log` 파일로 저장하여 텍스트 에디터로 확인하는 예시.
 $ RUSTC_LOG=rustc_middle::traits=debug rustc +stage1 my-file.rs 2>traits-log
 
-## 비권장! Rust 컴파일러의 모든 `debug!` 출력을 표시하므로
+# 비권장! Rust 컴파일러의 모든 `debug!` 출력을 표시하므로
 양이 엄청나게 많아 원하는 내용을 찾기 매우 어렵습니다.
 $ RUSTC_LOG=debug rustc +stage1 my-file.rs 2>all-log
 
-## `rustc_codegen_ssa` 모듈의 모든 `info!` 호출 출력.
+# `rustc_codegen_ssa` 모듈의 모든 `info!` 호출 출력.
 #
 `codegen_instance` 함수 내부에는 codegen 대상이 되는 모든 함수를
 출력하는 `info!` 구문이 있습니다. 어떤 함수가 LLVM 어서션을 발생시키는지
-## 파악할 때 유용하며 `debug!`가 아닌 `info!` 로그이므로 공식 배포판
+# 파악할 때 유용하며 `debug!`가 아닌 `info!` 로그이므로 공식 배포판
 컴파일러에서도 정상 작동합니다.
 $ RUSTC_LOG=rustc_codegen_ssa=info rustc +stage1 my-file.rs
 
-## `rustc_codegen_ssa` 및 `rustc_resolve` 내의 모든 로그 출력.
+# `rustc_codegen_ssa` 및 `rustc_resolve` 내의 모든 로그 출력.
 $ RUSTC_LOG=rustc_codegen_ssa,rustc_resolve rustc +stage1 my-file.rs
 
-## rustdoc 및 rustdoc이 호출하는 모든 rustc 라이브러리의 `info!` 로그 출력.
+# rustdoc 및 rustdoc이 호출하는 모든 rustc 라이브러리의 `info!` 로그 출력.
 $ RUSTDOC_LOG=info rustdoc +stage1 my-file.rs
 
-## `rustc*` 크레이트를 제외하고 rustdoc이 직접 발출하는 `debug!` 로그만 출력.
+# `rustc*` 크레이트를 제외하고 rustdoc이 직접 발출하는 `debug!` 로그만 출력.
 $ RUSTDOC_LOG=rustdoc=debug rustdoc +stage1 my-file.rs
 ```
 
@@ -4612,7 +4562,7 @@ $ RUSTC_LOG=debug RUSTC_LOG_COLOR=always rustc +stage1 ... | less -R
 
 #### 로깅 예절 및 규칙
 
-`debug!` 호출은 기본 빌드에서 자동으로 제거되므로, 필요에 따라 "불필요한" `debug!` 호출을 추가하고 커밋 코드에 남겨두더라도 배포 바이너리의 성능이 저하되지 않는다.
+`debug!` 호출은 기본 빌드에서 자동으로 제거되므로 필요에 따라 "불필요한" `debug!` 호출을 추가하고 커밋 코드에 남겨두더라도 배포 바이너리의 성능이 저하되지 않는다.
 
 다만 근처의 다른 로그 호출이나 내부 호출 함수와 내용이 중복되는 과도한 tracing 호출은 피하는 것이 좋다. 명확한 정답 기준은 없으므로 커밋 전 `debug!` 구문을 유지할지 제거할지는 리뷰어의 재량 판단에 맡겨진다.
 
@@ -4632,8 +4582,6 @@ debug!(x = ?random_operation(tcx));
 디버그 버전 `rustc`를 `RUSTC_LOG=rustc::foo` 환경 변수와 함께 구동할 때 `random_operation()` 함수가 매번 실행된다. 이 debug 구문을 활성화하지 않는 `RUSTC_LOG` 필터에서는 `random_operation`이 실행되지 않는다.
 
 따라서 로그 내부 표기 구문에 무겁거나 크래시를 야기할 수 있는 작업을 포함시키지 않아야 한다. 이 규칙을 어기면 해당 모듈 로깅을 이용하려는 다른 동료에게 방해가 될 수 있다.
-
-
 
 ## 컴파일러 프로파일링하기
 
@@ -4660,7 +4608,7 @@ debug!(x = ?random_operation(tcx));
 ### `cargo-llvm-lines`를 이용한 rustc 부트스트랩 시간 최적화
 
 [cargo-llvm-lines](https://github.com/dtolnay/cargo-llvm-lines)를 사용하면 제네릭 함수의 모든 인스턴스화 전체에 걸친 LLVM IR 코드 라인 수를 측정할 수 있다.
-rustc 컴파일 시간의 대부분이 LLVM 내부에서 소비되므로, LLVM으로 전달되는 코드 양을 줄임으로써 rustc 컴파일 속도를 향상시키는 원리이다.
+rustc 컴파일 시간의 대부분이 LLVM 내부에서 소비되므로 LLVM으로 전달되는 코드 양을 줄임으로써 rustc 컴파일 속도를 향상시키는 원리이다.
 
 다소 특수한 rustc 빌드 프로세스와 함께 `cargo-llvm-lines`를 사용하려면 `-C save-temps` 옵션으로 필요한 LLVM IR을 얻을 수 있다.
 이 옵션은 컴파일 중 생성되는 임시 작업 결과물을 보존한다.
@@ -4675,14 +4623,14 @@ cargo install cargo-llvm-lines
 ./x clean
 env RUSTFLAGS=-Csave-temps ./x build --stage 0 compiler/rustc
 
-## 단일 크레이트(예: rustc_middle) 분석 (쉘의 글로브 지원 기능 활용)
+# 단일 크레이트(예: rustc_middle) 분석 (쉘의 글로브 지원 기능 활용)
 미최적화 LLVM 비트코드를 cargo-llvm-lines가 수용할 수 있는 사람이 읽기 쉬운 LLVM 어셈블리로 변환합니다.
 for f in build/x86_64-unknown-linux-gnu/stage0-rustc/x86_64-unknown-linux-gnu/release/deps/rustc_middle-*.no-opt.bc; do
   ./build/x86_64-unknown-linux-gnu/llvm/bin/llvm-dis "$f"
 done
 cargo llvm-lines --files ./build/x86_64-unknown-linux-gnu/stage0-rustc/x86_64-unknown-linux-gnu/release/deps/rustc_middle-*.ll > llvm-lines-middle.txt
 
-## 컴파일러의 모든 크레이트 지정 분석.
+# 컴파일러의 모든 크레이트 지정 분석.
 for f in build/x86_64-unknown-linux-gnu/stage0-rustc/x86_64-unknown-linux-gnu/release/deps/*.no-opt.bc; do
   ./build/x86_64-unknown-linux-gnu/llvm/bin/llvm-dis "$f"
 done
@@ -4732,7 +4680,6 @@ rust.codegen-units = 0  # num_cpus
 llvm-lines의 출력 용량은 여러 옵션에 영향을 받는다. `rust.optimize = false` 설정 시 2.1GB에서 3.5GB로, `codegen-units = 0` 설정 시 4.1GB로 증가한다.
 
 MIR 최적화의 영향은 미비하다. 기본값 `RUSTFLAGS="-Z mir-opt-level=1"` 대비 레벨 0은 0.3GB를 추가하고 레벨 2는 0.2GB를 줄여준다. 2022년 7월 기준 인라이닝은 LLVM 및 GCC codegen 백엔드에서 수행되며 Cranelift 백엔드에서만 아직 지원되지 않는다.
-
 
 ### perf를 이용한 프로파일링
 
@@ -4817,7 +4764,7 @@ cd collector/compile-benchmarks/clap-3.1.6
 의존성 빌드를 위해 기초 구동 명령을 먼저 실행한다:
 
 ```bash
-## 준비: 기존 결과를 깨끗이 지우고 의존성을 미리 빌드합니다:
+# 준비: 기존 결과를 깨끗이 지우고 의존성을 미리 빌드합니다:
 cargo +<toolchain> clean
 CARGO_INCREMENTAL=0 cargo +<toolchain> check
 ```
@@ -4989,7 +4936,6 @@ Tree
 여기서 `compute_regions`가 "47% total"로 노출된 것을 볼 수 있다. 이는 `do_mir_borrowck` 소비 시간 중 47%가 해당 함수에서 소비됨을 의미한다.
 아까 전에는 20%로 표시되었는데, 이는 `do_mir_borrowck` 자체가 전체 프로그램 실행 시간의 43%에 해당하기 때문이다 (`0. * 0. = 0.20`).
 
-
 ### Profiling on Windows
 
 #### WPR 및 WPA 소개
@@ -5025,7 +4971,7 @@ rustc 부트스트랩 프로세스의 메모리 사용량을 조사하려면 다
 이제 기록할 환경을 준비해야 한다.
 메모리 사용량 분석을 위해 디버그 심볼이 포함된 스테이지 1 컴파일러 빌드로 스테이지 2 컴파일러 빌드를 수행하며 기록하는 것이 가장 좋다.
 rustc 빌드에 사용되는 컴파일러에 심볼이 존재하면 WPA가 Rust 스택 트레이스를 올바르게 해석(demangle)할 수 있어 분석 정확도가 향상된다.
-안타깝게도 스테이지 0 컴파일러는 심볼이 켜져 있지 않으므로, 먼저 스테이지 1 컴파일러를 직접 빌드한 다음 스테이지 2 컴파일러 빌드를 수행하여 기록해야 한다.
+안타깝게도 스테이지 0 컴파일러는 심볼이 켜져 있지 않으므로 먼저 스테이지 1 컴파일러를 직접 빌드한 다음 스테이지 2 컴파일러 빌드를 수행하여 기록해야 한다.
 
 이를 위해 `bootstrap.toml` 파일에 `rust.debuginfo-level = 1`이 설정되어 있는지 확인하라.
 이 설정은 부트스트랩 시 스택 프레임을 포함한 디버그 정보를 생성하도록 rustc에 지시한다.
@@ -5059,7 +5005,6 @@ WPA가 rustc 심볼 로딩을 완료하면 rustc.exe 노드를 확장하고 가�
 
 이를 위해 "Commit Stack" 컬럼의 `[Root]` 노드를 확장하고 유의미한 스택 프레임을 찾을 때까지 하위 항목을 계속 확장하라.
 
-
 ![스택 노드가 확장된 WPA 화면](images/wpa-stack.png)
 
 이 샘플에서는 프로파일 전반에 걸쳐 codegen을 통한 호출이 총 약 30GB의 메모리를 할당하고 있음을 확인할 수 있다.
@@ -5082,7 +5027,6 @@ WPA가 rustc 심볼 로딩을 완료하면 rustc.exe 노드를 확장하고 가�
 - rustc Memory Analysis
  - rustc가 메모리를 할당하는 지점을 보여주도록 사전 구성된 차트 포함.
 
-
 ### rustc-perf를 이용한 프로파일링
 
 [Rust 벤치마크 수트][rustc-perf]는 Rust 컴파일러를 프로파일링하고 벤치마킹할 수 있는 포괄적인 수단을 제공한다.
@@ -5100,7 +5044,7 @@ WPA가 rustc 심볼 로딩을 완료하면 rustc.exe 노드를 확장하고 가�
 - `benchmark <id>`: 컴파일러를 벤치마킹하고 전달된 `id`로 결과를 저장한다.
 - `compare <baseline> <modified>`: 전달된 두 `id`에 해당하는 컴파일러 벤치마크 결과를 비교한다.
 - `eprintln`: 컴파일러를 실행하고 `stderr` 출력을 캡처한다.
-  컴파일러는 일반적으로 `stderr`에 아무것도 출력하지 않으므로, 출력을 얻으려면 `eprintln!` 호출을 추가해야 할 수 있다.
+  컴파일러는 일반적으로 `stderr`에 아무것도 출력하지 않으므로 출력을 얻으려면 `eprintln!` 호출을 추가해야 할 수 있다.
 
 - `samply`: [samply][samply] 샘플링 프로파일러를 사용해 컴파일러를 프로파일링한다.
 - `cachegrind`: [Cachegrind][cachegrind]를 사용해 컴파일러 실행에 대한 상세한 시뮬레이션 트레이스를 생성한다.
@@ -5132,12 +5076,10 @@ cargo build --release -p collector
 cargo run --release --bin collector profile_local cachegrind +<SHA1> --rustc2 +<SHA2> --exact-match serde_derive-1.0.136 --profiles Check --scenarios IncrUnchanged
 ```
 
-
 [samply]: https://github.com/mstange/samply
 [cachegrind]: https://www.cs.cmu.edu/afs/cs.cmu.edu/project/cmt-40/Nice/RuleRefinement/bin/valgrind-3..0/docs/html/cg-manual.html
 [rustc-perf-readme]: https://github.com/rust-lang/rustc-perf/blob/master/collector/README.md
 [rustc-perf-readme-profilers]: https://github.com/rust-lang/rustc-perf/blob/master/collector/README.md#profiling-local-builds
-
 
 ## crates.io 의존성
 
@@ -5153,9 +5095,7 @@ Rust Forge에는 [새로운 의존성을 검증하기 위한 공식 정책]이 �
 [허용된 크레이트 목록]: https://github.com/rust-lang/rust/blob/9d1b2106e23b1abd32fce1f17267604a5102f57a/src/tools/tidy/src/deps.rs#L
 [새로운 의존성을 검증하기 위한 공식 정책]: https://forge.rust-lang.org/compiler/third-party-out-of-tree#third-party-crates
 
-
 # Rust 프로젝트에 기여하기
-
 
 ## 기여 절차
 ### 버그 리포트 작성
@@ -5183,7 +5123,7 @@ Rust Forge에는 [새로운 의존성을 검증하기 위한 공식 정책]이 �
 [PR을 작성]하면 리뷰, 승인 및 머지 프로세스가 바로 진행된다. 이 절차에는 대다수의 버그 수정, 리팩터링 및 사용자에게 노출되지 않는 변경사항이 포함된다.
 이후 섹션에서는 이 규칙의 예외 사항을 설명한다.
 
-또한 진행 중인 WIP PR이나 GitHub [Draft PR]을 작성하는 것도 완전히 허용된다.
+진행 중인 WIP PR이나 GitHub [Draft PR]을 작성하는 것도 완전히 허용된다.
 개발 과정에서 조기에 피드백을 얻거나 협력자와 코드를 공유하기 위해 이를 선호하는 기여자들이 있다.
 (느린 개발 머신 환경 등에서) CI를 이용해 PR을 빌드하고 테스트하기 위해 Draft PR을 활용하는 경우도 있다.
 
@@ -5307,14 +5247,14 @@ rust-lang/rust의 CI 파이프라인은 기여자의 브랜치가 기반한 커�
 
 리뷰어 역시 개인 여유 시간을 쪼개어 `rustc` 개발을 돕는 봉사자라는 점을 유념해 달라.
 따라서 PR 응답과 리뷰까지 어느 정도의 시간이 소요될 수 있다.
-또한 누락에 의해 할당된 PR의 검토가 지연될 수 있다.
+누락에 의해 할당된 PR의 검토가 지연될 수 있다.
 
 PR이 원활히 진행되도록 하기 위해 트라이아지 작업 그룹(Triage WG)은 2주 이상 논의가 진행되지 않은 리뷰 대기 PR을 정기적으로 점검한다.
 2주 이내에 리뷰가 이루어지지 않으면 Zulip의 트라이아지 WG([#t-release/triage]) 채널에 편하게 안내를 요청해 보라.
 담당자 핑 시점이나 휴가 상태 등을 파악하고 조치해 줄 것이다.
 
 리뷰어는 GitHub 코드 리뷰 인터페이스를 통해 변경을 요청할 수 있다.
-또한 일부 PR에 대해 특수 검증 절차를 요구할 수도 있다.
+일부 PR에 대해 특수 검증 절차를 요구할 수도 있다.
 이러한 절차의 예시는 [Crater] 및 [Breaking Changes] 챕터를 참조하라.
 
 [r?]: https://github.com/rust-lang/rust/pull/78133#issuecomment-712692371
@@ -5408,7 +5348,7 @@ PR로 인해 오컴파일(miscompile), 심각한 성능 저하 또는 기타 치
 Forge 문서의 [리버트 정책][revert policy]을 참조할 수도 있다 (주로 리뷰어용이지만 PR 작성자에게도 유용한 정보를 포함함).
 
 PR에 포함된 변경이 너무 광범위한 경우 되돌리기(revert)가 어려워져 후속 패치 리뷰가 까다로워질 수 있다.
-또한 해당 PR의 코드를 후속 PR들이 강력히 의존하는 경우 되돌리기가 거의 불가능해진다.
+해당 PR의 코드를 후속 PR들이 강력히 의존하는 경우 되돌리기가 거의 불가능해진다.
 
 이러한 케이스의 경우 [#128271][#128271] 예시처럼 문제가 되는 코드만 식별하여 특정 입력 조건에서 비활성화시키는 방식을 선택할 수 있다.
 
@@ -5562,7 +5502,6 @@ rustc-dev-guide 기여 위치 및 그 이점에 대한 자세한 내용은 [rust
 [rdgrepo]: https://github.com/rust-lang/rustc-dev-guide
 [이슈 생성 링크]: https://github.com/rust-lang/rust/issues/new/choose
 
-
 ## 컴파일러 팀 소개
 
 > **참고**:
@@ -5586,7 +5525,6 @@ Rust 컴파일러 팀 멤버는 rustc 발전 및 설계에 실질적이고 유�
 
 컴파일러의 특정 영역에 대해 질문에 답해줄 수 있는 담당자를 찾거나 누가 어떤 영역을 다루는지 확인하고 싶다면 [triagebot.toml의 assign 섹션][map]을 확인하라.
 컴파일러의 구성 요소별 리뷰어 담당자 목록이 자세히 정리되어 있다.
-
 
 ### Rust 컴파일러 미팅
 
@@ -5617,7 +5555,7 @@ Rust 팀 멤버십은 컴파일러 개발에 얼마간 유의미한 기여를 �
 컴파일러 팀 멤버가 되는 데 관심이 있다면, 가장 먼저 할 일은 버그 수정을 시작하거나 워킹 그룹(working group)에 참여하는 것이다.
 버그를 찾는 좋은 방법은 [E-easy 라벨이 지정된 미결 이슈](https://github.com/rust-lang/rust/issues?q=is%3Aopen+is%3Aissue+label%3AE-easy)나 [E-mentor 라벨 이슈](https://github.com/rust-lang/rust/issues?q=is%3Aopen+is%3Aissue+label%3AE-mentor)를 확인하는 것이다.
 
-또한 [비활동 사유로 닫힌 PR 목록](https://github.com/rust-lang/rust/pulls?q=is%3Apr+label%3AS-inactive)을 탐색해 볼 수 있다.
+[비활동 사유로 닫힌 PR 목록](https://github.com/rust-lang/rust/pulls?q=is%3Apr+label%3AS-inactive)을 탐색해 볼 수 있다.
 연관 이슈를 참조하면 이들 중 다수는 유용한 기여 작업을 포함하고 있으며 기존 작성자의 시간 부족으로 마무리 작업만 남겨둔 상태인 경우가 많다.
 
 #### r+ 권한 (승인 권한)
@@ -5651,7 +5589,6 @@ r+ 권한을 획득하면 [리뷰어 로테이션]에 추가될 수 있다.
 
 리뷰어 로테이션 참가는 전체 멤버의 리뷰 부담을 낮춰주므로 크게 환영받는다!
 다만 타인의 PR에 대해 적시에 피드백을 제공할 시간적 여유가 부족하다면 명단 등록을 유예하는 것이 좋다.
-
 
 ## Git 활용하기
 
@@ -5696,7 +5633,6 @@ git remote add upstream git@github.com:rust-lang/rust.git
 (SSH 사용 시).
 
 **참고:** 이 페이지는 `rust-lang/rust` 워크플로에 맞춰져 있으나 Rust 프로젝트의 다른 저장소에 기여할 때도 동일하게 유용하다.
-
 
 ### 표준 기여 절차
 
@@ -5831,7 +5767,7 @@ rm -r src/stdarch
 변경사항을 유지할 필요가 없고 저장소의 깨끗한 사본으로 되돌리고 싶다면 `git reset`을 사용할 수 있다:
 
 ```console
-## 경고: 로컬에서 만든 모든 변경사항이 삭제된다! 대신 충돌을 해결하는 것을 고려하라.
+# 경고: 로컬에서 만든 모든 변경사항이 삭제된다! 대신 충돌을 해결하는 것을 고려하라.
 git reset --hard main
 ```
 
@@ -5961,7 +5897,7 @@ Your code
 다음은 로컬 저장소를 상류(upstream) 변경사항에 맞춰 최신 상태로 유지하기 위한 일반 조언이다:
 
 로컬 `main` 브랜치에서 `git pull upstream main`을 정기적으로 구동하여 최신 상태로 유지하라.
-또한 기여 중인 기능 브랜치들도 최신 상태로 유지하는 것이 좋다. 상류 코드를 pull한 후 기능 브랜치를 체크아웃하여 리베이스를 수행하라:
+기여 중인 기능 브랜치들도 최신 상태로 유지하는 것이 좋다. 상류 코드를 pull한 후 기능 브랜치를 체크아웃하여 리베이스를 수행하라:
 
 ```console
 git checkout main
@@ -5972,7 +5908,7 @@ git push --force-with-lease # (로컬 상태와 원격 origin을 동기화)
 
 No-Merge 정책에 따라 병합 커밋 생성을 방지하려면 매번 `--ff-only`나 `--rebase` 플래그를 전달할 필요 없이 `git pull` 구동 시 머지 커밋 작성을 차단하는 `git config pull.ff only` 설정(로컬 저장소 전용 적용)을 권장한다.
 
-또한 `main` 브랜치에서 `git push --force-with-lease`를 구동하여 기능 브랜치가 GitHub 상의 상태와 올바르게 동기화되어 있는지 이중 확인해 보라.
+`main` 브랜치에서 `git push --force-with-lease`를 구동하여 기능 브랜치가 GitHub 상의 상태와 올바르게 동기화되어 있는지 이중 확인해 보라.
 
 ### 고급 리베이스
 
@@ -5999,16 +5935,15 @@ No-Merge 정책에 따라 병합 커밋 생성을 방지하려면 매번 `--ff-o
 또는 다음과 같이 커밋 이력을 정돈하는 방식을 취할 수도 있다:
 
 ```console
-## 모든 변경을 단일 커밋으로 스쿼시하여 충돌을 한 번만 처리함
+# 모든 변경을 단일 커밋으로 스쿼시하여 충돌을 한 번만 처리함
 git rebase --interactive --keep-base main  # 과정 중 모든 변경사항을 스쿼시
 git rebase main
-## 모든 머지 충돌을 해결
+# 모든 머지 충돌을 해결
 git rebase --continue
 ```
 
 실제 기능 변경이 아닌 단순 "수정본(fixup)"에 불과한 직전 몇 개의 커밋만 하나로 스쿼시하려는 경우도 있다.
 예를 들어 `git rebase --interactive HEAD~2`는 직전 2개의 커밋에 대해서만 인터랙티브 스쿼시 수정을 진행한다.
-
 
 #### `git range-diff` 활용법
 
@@ -6228,10 +6163,9 @@ fatal: not a git repository: src/gcc/../../.git/modules/src/gcc
 [`rust-lang/llvm-project`]: https://github.com/rust-lang/llvm-project
 [llvm-update]: https://github.com/rust-lang/rust/pull/99464/files
 
-
 ## `@rustbot` 정복하기
 
-`@rustbot`(`triagebot`으로도 불림)은 본래 `rust-lang` GitHub 조직 멤버십 권한이 요구되는 여러 작업들을 일반 기여자들이 직접 수행할 수 있도록 돕는 도우미 로봇이다.
+`@rustbot`(`triagebot`으로도 불림)은 본래 `rust-lang` GitHub 조직 멤버십 권한이 요구되는 여러 작업을 일반 기여자들이 직접 수행할 수 있도록 돕는 도우미 로봇이다.
 `rustc` 기여자들에게 가장 유용한 기능은 이슈 담당자 지정(claiming)과 라벨 관리(relabeling)인다.
 
 ### 이슈 담당자 지정
@@ -6254,8 +6188,8 @@ GitHub 시스템 제약으로 인해 `@rustbot`이 일시적으로 보조 플레
 하지만 `@rustbot`을 사용하면 몇 가지 제한사항 내에서 직접 이슈 라벨을 변경할 수 있다.
 이는 주로 다음 두 가지 경우에 유용하다:
 
-**이슈 트라이아지 돕기**: 이 글을 작성하는 시점에 Rust 이슈 트래커에는 5,000개 이상의 미결 이슈가 있으므로, 라벨은 트래커를 최대한 깔끔하게 유지하는 데 가장 강력한 도구이다.
-이슈 트라이아지를 위해 몇 시간을 쏟을 필요는 없지만, 이슈를 직접 개설한 경우 편하게 라벨을 붙여도 된다.
+**이슈 트라이아지 돕기**: 이 글을 작성하는 시점에 Rust 이슈 트래커에는 5,000개 이상의 미결 이슈가 있으므로 라벨은 트래커를 최대한 깔끔하게 유지하는 데 가장 강력한 도구이다.
+이슈 트라이아지를 위해 몇 시간을 쏟을 필요는 없지만 이슈를 직접 개설한 경우 편하게 라벨을 붙여도 된다.
 
 **PR 상태 갱신**: PR 상태를 반영하기 위해 "상태 라벨"을 사용한다.
 예를 들어 제출한 PR에 병합 충돌이 있는 경우 자동으로 `S-waiting-on-author` 라벨이 부여되며 PR을 리베이스하기 전까지 리뷰어가 검토하지 않을 수 있다.
@@ -6279,7 +6213,6 @@ GitHub 시스템 제약으로 인해 `@rustbot`이 일시적으로 보조 플레
 
 [공식 문서]: https://forge.rust-lang.org/triagebot/index.html
 [triagebot 저장소]: https://github.com/rust-lang/triagebot/
-
 
 ## 워크스루: 대표적인 기여 과정 따라보기
 
@@ -6377,7 +6310,7 @@ Pre-RFC를 논의하기에 가장 좋은 공간은 [internals.rust-lang.org](htt
 미리 검색해 보는 것으로 기여자와 커뮤니티 모두의 시간을 아낄 수 있다.)
 
 우리의 예시 케이스에서도 Pre-RFC 스레드의 한 참여자가 문법적 모호성과 그 해결 방안을 짚어주었다.
-또한 전반적인 커뮤니티 피드백도 매우 긍정적이었다.
+전반적인 커뮤니티 피드백도 매우 긍정적이었다.
 이 예시의 경우 논의가 꽤 신속히 수렴되었지만 일부 아이디어는 훨씬 더 많은 논의 과정을 거치기도 한다 (예: 684개의 엄청난 댓글이 달린 [해당 RFC][nonascii] 참조!).
 논의가 길어지더라도 좌절하지 마라. 이는 커뮤니티가 해당 제안에 큰 관심을 가지고 있음을 의미하며 단지 약간의 정제가 필요함을 나타낼 뿐이다.
 
@@ -6386,7 +6319,7 @@ Pre-RFC를 논의하기에 가장 좋은 공간은 [internals.rust-lang.org](htt
 `?` 매크로 기능 RFC 역시 스레드에서 몇 가지 논의가 진행되었다.
 대다수 RFC와 마찬가지로 스레드 논의만으로는 결론을 내리기 어려운 질문들이 존재했으며 기능을 실제 사용해 보고 경험을 쌓는 판단 과정이 필요했다.
 이러한 문제들은 RFC의 "미해결 질문(Unresolved Questions)" 섹션에 정리된다.
-또한 RFC 논의가 진행되는 동안 새 대안이나 선행 작업이 추가되거나 제안 자체의 일부가 수정되는 등 논의 경과를 반영하여 RFC 문서 자체를 지속적으로 업데이트해야 한다.
+RFC 논의가 진행되는 동안 새 대안이나 선행 작업이 추가되거나 제안 자체의 일부가 수정되는 등 논의 경과를 반영하여 RFC 문서 자체를 지속적으로 업데이트해야 한다.
 
 결국 논의가 합의점에 도달하고 다소 진정되면, Rust 팀 멤버가 3가지 의사결정 수순(disposition) 중 하나를 정해 "최종 의견 수렴 기간(FCP)"으로의 전환을 제안할 수 있다.
 이는 관련 팀의 다른 멤버들에게 해당 RFC에 대한 최종 검토 및 의견 표명을 요청함을 의미한다.
@@ -6418,7 +6351,7 @@ RFC가 머지되면 해당 PR이 RFCs 저장소로 통합된다.
 eRFC는 고수준의 필요성은 명확하지만 사전에 세부 명세를 확정하기에는 설계 공간이 너무 넓은 복잡한 기능에 적용되는 RFC 변형 절차이다.
 완성된 최종 설계를 제시하는 대신 eRFC는 활발한 실험적 기간을 승인하기 위한 고수준 전략을 설명한다.
 이를 통해 팀은 기능 게이트 뒤에서 해당 기능을 구현하고 실전 데이터를 수집한 후 안정화를 위한 정식 RFC 논의에 활용한다.
-이 절차는 코루틴([RFC 2033][rfc2033] 참조)과 같은 주요 기능에 사용되었으나, 오늘날에는 명시적인 "eRFC" 라벨이 거의 쓰이지 않는다.
+이 절차는 코루틴([RFC 2033][rfc2033] 참조)과 같은 주요 기능에 사용되었으나 오늘날에는 명시적인 "eRFC" 라벨이 거의 쓰이지 않는다.
 현재 프로젝트는 초기 버전에 대해 표준 RFC를 승인한 뒤 최종 안정화 전 나이틀리 채널을 통해 지속 정제하는 방식을 일반적으로 선호한다.
 
 [rfc2033]: https://github.com/rust-lang/rfcs/pull/2033#issuecomment-309057591
@@ -6429,10 +6362,9 @@ eRFC는 고수준의 필요성은 명확하지만 사전에 세부 명세를 확
 
 컴파일러 변경 작업을 진행하려면 [rust-lang/rust] 저장소를 대상으로 PR을 작성하라.
 
-
 기능/변경/버그 수정/개선 작업의 특성에 따라 구현은 상대적으로 직관적일 수도 있고 대규모 작업이 될 수도 있다.
 숙련된 컴파일러 개발자에게 언제든지 도움이나 멘토링을 요청할 수 있다.
-또한 직접 기능을 구현해야 할 의무는 없으나, 본인이 직접 하지 않는다면 다른 사람이 작업을 시작하기까지 상당한 시간이 소요될 수 있음을 염두에 두어야 한다.
+직접 기능을 구현해야 할 의무는 없으나 본인이 직접 하지 않는다면 다른 사람이 작업을 시작하기까지 상당한 시간이 소요될 수 있음을 염두에 두어야 한다.
 
 `?` 매크로 기능의 경우 컴파일러 내 매크로 확장 관련 소스를 파악해야 했다.
 개인적으로는 코드 내 [주석을 보완하는 작업][comments]이 소스 이해도를 점검하는 매우 유용한 방법이었으나 꼭 이렇게 하실 필요는 없다.
@@ -6477,7 +6409,6 @@ PR이 `@bors` 대기열 최상단에 도달하면, `@bors`는 GitHub Actions에�
 - PR diff 용량이 크거나 리뷰어가 바쁜 경우, 먼저 머지된 다른 PR들로 인해 머지 충돌이 발생할 수 있다.
  표준 Git 절차에 따라 이 머지 충돌들을 해결해야 한다.
 
-
 신규 기능이 아닌 단순 버그 수정과 같은 작업이라면 이것으로 절차가 완료된다!
 기여에 감사드린다 :)
 
@@ -6491,7 +6422,7 @@ PR이 `@bors` 대기열 최상단에 도달하면, `@bors`는 GitHub Actions에�
 `?` 매크로 기능의 경우 최초 구현 이후 몇 번의 반복 정제 과정([impl2], [impl3], [impl4])을 거쳤다.
 
 이 과정에서 RFC에 미해결 질문으로 기재되어 있던 `?`에 구분자를 사용하지 않기로 최종 결정했다.
-또한 모호성 해소 전략도 수정되었다: 다른 반복 연산자(`+` 또는 `*`)에 대한 구분자 토큰으로 `?`를 사용하는 기능을 제거하기로 결정했다. 다만 이는 이전 코드와의 하위 호환성을 파괴하는 변경(breaking change)에 해당하므로 에디션 경계(edition boundary)를 가로질러 적용하기로 결정했다.
+모호성 해소 전략도 수정되었다: 다른 반복 연산자(`+` 또는 `*`)에 대한 구분자 토큰으로 `?`를 사용하는 기능을 제거하기로 결정했다. 다만 이는 이전 코드와의 하위 호환성을 파괴하는 변경(breaking change)에 해당하므로 에디션 경계(edition boundary)를 가로질러 적용하기로 결정했다.
 이에 따라 신규 기능은 2018 에디션 환경에서만 활성화된다. 원래 RFC 명세로부터의 이러한 이탈 과정은 [추가 FCP](https://github.com/rust-lang/rust/issues/51934) 진행을 필요로 했다.
 
 ### 안정화
@@ -6517,9 +6448,6 @@ PR이 `@bors` 대기열 최상단에 도달하면, `@bors`는 GitHub Actions에�
 
 기능 안정화를 위한 세부 단계는 기능 안정화하기 섹션을 참조하라.
 
-
-
-
 ## 신규 언어 기능 구현하기
 
 컴파일러 내부에서 유의미한 신규 기능을 구현하려는 경우, 모든 과정이 원활히 구동되도록 정해진 프로세스를 준수해야 한다.
@@ -6533,7 +6461,7 @@ PR이 `@bors` 대기열 최상단에 도달하면, `@bors`는 GitHub Actions에�
 
 ### `@rfcbot` FCP 절차
 
-변경사항이 소규모이고, 논란의 여지가 없으며 하위 호환성을 파괴하지 않고, 사용자 노출 언어 명세에 영향을 주지 않으며 신규 미확정 기능을 부가하지 않는 경우 해당 코드 영역 담당자로부터 r+를 받는 일반 PR 제출만으로 구현이 진행된다.
+변경사항이 소규모이고 논란의 여지가 없으며 하위 호환성을 파괴하지 않고 사용자 노출 언어 명세에 영향을 주지 않으며 신규 미확정 기능을 부가하지 않는 경우 해당 코드 영역 담당자로부터 r+를 받는 일반 PR 제출만으로 구현이 진행된다.
 하지만 그렇지 않은 경우 더 많은 절차가 수반된다.
 컴파일러 내부 개선 작업이라 할지라도 팀원 간 합의 없이 논란의 여지가 있는 변경을 구동하는 것은 비권장된다 (인지하지 못한 하위 손상을 방지하는 시스템적 관점 및 커뮤니티적 관점 모두 해당).
 
@@ -6546,7 +6474,6 @@ FCP 절차는 팀 합의가 필수적인 경우에만 요구된다.
 일부 팀은 이러한 상황에서 사용할 수 있는 더욱 경량화된 절차를 제공한다. 예를 들어 컴파일러 팀은 전체 합의 없이 의견 및 지원을 수집할 수 있는 경량화된 수단으로 Major Change Proposal([MCP]) 제안을 권장한다.
 
 [MCP]: https://forge.rust-lang.org/compiler/proposals-and-stabilization.html#how-do-i-submit-an-mcp
-
 
 FCP를 제안하기 위해 구현이 r+ 받을 수준으로 완전히 준비될 필요는 없지만 사람들이 무엇에 대해 논의하는지 파악할 수 있도록 최소한의 개념 검증(proof of concept)을 구비하는 것이 좋다.
 
@@ -6729,7 +6656,7 @@ PR을 개설하기 전 `./x test tidy` 명령 및 신규 플래그를 실행하�
 
 - [cfg 조건식 내 불리언 리터럴 테스트 참여 요청](https://github.com/rust-lang/rust/issues/131204#issuecomment-2569314526)
 
-언어 변경의 유의미성 규모에 따라 적절한 홍보 채널을 선택할 수 있으나, [*This Week in Rust*][twir] 소식지 코너는 메인 Rust 공식 블로그의 독립 포스팅보다는 노출도가 낮을 수 있다.
+언어 변경의 유의미성 규모에 따라 적절한 홍보 채널을 선택할 수 있으나 [*This Week in Rust*][twir] 소식지 코너는 메인 Rust 공식 블로그의 독립 포스팅보다는 노출도가 낮을 수 있다.
 
 ### 완성도 다듬기
 
@@ -6751,7 +6678,6 @@ PR을 개설하기 전 `./x test tidy` 명령 및 신규 플래그를 실행하�
 이 시점부터는 하위 호환성을 파괴하는 비호환 변경이 원칙적으로 허용되지 않는다 (상세 내용은 언어 팀의 [semver 정책 정의](https://rust-lang.github.io/rfcs/1122-language-semver.html) 참조).
 안정화에 대한 세부 가이드는 [안정화 가이드][stabilization-guide]를 참조하라.
 
-
 [stabilization-guide]: #stabilization-guide
 [rust-blog]: https://github.com/rust-lang/blog.rust-lang.org/
 [twir]: https://github.com/rust-lang/this-week-in-rust
@@ -6759,7 +6685,6 @@ PR을 개설하기 전 `./x test tidy` 명령 및 신규 플래그를 실행하�
 [`rustfmt`]: https://github.com/rust-lang/rustfmt
 [`rust-analyzer`]: https://github.com/rust-lang/rust-analyzer
 [reference]: https://github.com/rust-lang/reference
-
 
 ## 안정성 보증
 
@@ -6785,7 +6710,6 @@ rustc-dev-guide 링크
 자체 인프라의 일부가 타인에 의해 사용될 수 있더라도 이는 여전히 내부 전용으로 간주되며 안정성 보증이 제공되지 않는다. 다음은 안정성이 보장되지 않는 컴포넌트의 비완전 목록이다:
 
 * `remote-test-client` / `remote-test-server`에서 사용하는 CLI 및 환경 변수
-
 
 ## 안정성 속성
 
@@ -6843,7 +6767,6 @@ const-안정성은 일반 안정성과 달리 *재귀적(recursive)* 특성을 �
 이는 unstable 컴파일러 구현 내용이 stable 코드로 예기치 않게 노출되거나 미완성 구현의 예기치 못한 동작에 묶이는 것을 방지하기 위함이다.
 이 검사를 미세 조율하는 방법은 아래의 rustc_const_stable_indirect 및 rustc_allow_const_fn_unstable 속성을 참조하라.
 
-
 `#[rustc_const_stable(feature = "foo", since = "..69")]` 속성은 `const fn`의 constness가 정식 `stable` 상태임을 명시적으로 표시한다.
 
 ### rustc_const_stable_indirect
@@ -6851,7 +6774,7 @@ const-안정성은 일반 안정성과 달리 *재귀적(recursive)* 특성을 �
 `#[rustc_const_stable_indirect]` 속성을 `#[rustc_const_unstable(...)]` 함수에 부가하여 `#[rustc_const_stable(...)]` 함수에서 해당 함수를 호출할 수 있도록 허용한다.
 이는 구현 측면에서 해당 함수가 stable 상태가 되었음을 의미하며(즉 unstable 컴파일러 기능을 사용하지 않음), 아직 const-stable이 아닌 유일한 사유가 API 검토 관련 사안임을 나타낸다.
 
-또한 컴파일러 내부에서 const 호출이 합성되어 일어나는 랑 아이템(lang item)에도 이 속성을 추가하여 해당 호출이 재귀적 const 안정성 규칙을 우회하지 못하도록 보장해야 한다.
+컴파일러 내부에서 const 호출이 합성되어 일어나는 랑 아이템(lang item)에도 이 속성을 추가하여 해당 호출이 재귀적 const 안정성 규칙을 우회하지 못하도록 보장해야 한다.
 
 ### rustc_intrinsic_const_stable_indirect
 
@@ -6894,7 +6817,7 @@ default-body-unstable 아이템을 가진 트레이트는 해당 아이템에 �
 그러나 특정 기능이 확정 안정화될 것임이 명확하거나 stable 우회책이 존재하는 케이스가 있을 수 있다.
 이 경우 `[rustc_allow_const_fn_unstable(feature, feature2)]` 속성을 사용하여 stable (또는 간접 stable) `const fn` 함수 본문 내부에서 일부 unstable 기능 사용을 예외 허용할 수 있다.
 
-또한 런타임 호출과 컴파일 타임 호출 결과가 동일하게 동작해야 한다는 `const fn` 불변성 지침을 철저히 준수해야 한다 ([블로그 포스팅 참조][blog]).
+런타임 호출과 컴파일 타임 호출 결과가 동일하게 동작해야 한다는 `const fn` 불변성 지침을 철저히 준수해야 한다 ([블로그 포스팅 참조][blog]).
 예를 들어 메모리 주소는 비결정적이며 컴파일 시점에 파악할 수 없으므로 메모리 주소를 정수로 캐스팅(transmute)하는 `const fn`을 작성해서는 안 된다.
 
 **`const fn`에 `rustc_allow_const_fn_unstable` 속성을 새로 부가할 때 항상 `@rust-lang/wg-const-eval` 팀을 핑하라.**
@@ -6946,7 +6869,6 @@ unstable 기능은 이름이 변경되거나 제거될 수 있다.
 
 [blog]: https://www.ralfj.de/blog/2018/07/19/const.html
 
-
 ## 기능 안정화 요청
 
 **참고**: 이 페이지는 *언어* 기능의 안정화에 관한 가이드이다.
@@ -6954,7 +6876,7 @@ unstable 기능은 이름이 변경되거나 제거될 수 있다.
 
 [라이브러리 기능 안정화하기]: #stabilizing-a-library-feature
 
-미확정 기능이 우려사항 없이 충분히 검증되었다면 누구나 안정화를 추진할 수 있으나, 해당 기능을 개발한 멤버들과 함께 협력하는 것이 바람직하다.
+미확정 기능이 우려사항 없이 충분히 검증되었다면 누구나 안정화를 추진할 수 있으나 해당 기능을 개발한 멤버들과 함께 협력하는 것이 바람직하다.
 다음 단계를 이행하라:
 
 ### 필요 시 RFC 작성하기
@@ -6978,7 +6900,7 @@ unstable 기능은 이름이 변경되거나 제거될 수 있다.
  잘 모르겠는 경우, 해당 저장소에 이슈를 개설하여 논의할 수 있다.
 
 - 표준 라이브러리 문서: 필요에 따라 업데이트된다.
- 언어 기능은 이를 필요로 하지 않는 경우가 많으나, `?`가 언어에 추가되었을 때와 같이 관용적인 예제 작성 방식을 변경하는 기능인 경우 표준 라이브러리 문서의 해당 내용을 업데이트하는 것이 중요하다.
+ 언어 기능은 이를 필요로 하지 않는 경우가 많으나 `?`가 언어에 추가되었을 때와 같이 관용적인 예제 작성 방식을 변경하는 기능인 경우 표준 라이브러리 문서의 해당 내용을 업데이트하는 것이 중요하다.
  언어 변경에 따라 업데이트가 필요한 경우가 있으므로 표준 라이브러리의 키워드 문서 및 ABI 문서도 검토하라.
 
 - [Rust by Example][]: 필요에 따라 업데이트된다.
@@ -7038,7 +6960,7 @@ unstable 기능은 이름이 변경되거나 제거될 수 있다.
 `std` 및 rustc 제반 크레이트(`library/` 및 `compiler/` 하위 테스트 폴더 포함, 최상위 `tests/` 폴더 제외)의 `#![feature(XXX)]` 선언을 `#![cfg_attr(bootstrap, feature(XXX))]` 형태로 변경한다.
 이는 현재 베타 컴파일러를 사용해 빌드되는 스테이지 1 단계에만 해당 기능 게이트를 포함시킨다 (현재 베타 환경에서는 해당 기능이 여전히 unstable 상태이므로 필수적임).
 
-또한 테스트 소스(`tests/` 하위)의 해당 선언 문자열들을 삭제하라. 기능 게이트 존재 자체만을 전용 검증하는 테스트(기능 사용 시 기능 게이트가 요구됨을 확인하는 목적 외에 다른 내용이 없는 테스트)인 경우 해당 테스트 파일을 단순히 삭제한다.
+테스트 소스(`tests/` 하위)의 해당 선언 문자열들을 삭제하라. 기능 게이트 존재 자체만을 전용 검증하는 테스트(기능 사용 시 기능 게이트가 요구됨을 확인하는 목적 외에 다른 내용이 없는 테스트)인 경우 해당 테스트 파일을 단순히 삭제한다.
 
 기능 사용 시 기능 게이트 요구사항 제거
 
@@ -7127,7 +7049,6 @@ lang 팀 및 기타 관련 팀들이 안정화 안건을 검토하고 제기된 
 특히 PR을 검토할 때 lang 팀이 고려하고 명시하지 못한 사용자 노출 세부사항이 없는지 유심히 점검하라.
 발견할 경우 관련 내용을 서술하고 해당 PR을 lang 팀 노미네이트 처리하라.
 
-
 ### 안정화 리포트 템플릿
 
 이 템플릿은 무엇인가?
@@ -7169,11 +7090,9 @@ todo!()
 
 ##### 안정화되지 않는 항목
 
-
 #### 설계
 
 ##### 레퍼런스
-
 
 - *TODO*
 
@@ -7191,21 +7110,17 @@ todo!()
 
 ##### RFC 이후 변경점
 
-
 *TODO*
 
 ##### 핵심 포인트
-
 
 *TODO*
 
 ##### 나이틀리 확장 항목
 
-
 *TODO*
 
 ##### 차단되는 가능성
-
 
 #### 피드백
 
@@ -7216,7 +7131,6 @@ todo!()
 *TODO*
 
 ##### 나이틀리 사용 현황
-
 
 *TODO*
 
@@ -7283,7 +7197,6 @@ todo!()
 
 ##### 파괴적 변경
 
-
 *TODO*
 
 Crater 리포트:
@@ -7322,11 +7235,9 @@ Crater 리포트 분석:
 
 ##### 기본 상태에서의 사운드성 (Sound by default?)
 
-
 *TODO*
 
 ##### 추상화 모델 손상 여부 (Breaks the AM?)
-
 
 *TODO*
 
@@ -7346,16 +7257,13 @@ Crater 리포트 분석:
 
 ##### 매크로 확장 전/후
 
-
 *TODO*
 
 ##### 에디션 하이진
 
-
 *TODO*
 
 SemVer 파급 효과
-
 
 *TODO*
 
@@ -7375,7 +7283,6 @@ SemVer 파급 효과
 
 #### 감사
 
-
 *TODO*
 
 #### 미완료 항목
@@ -7385,7 +7292,6 @@ SemVer 파급 효과
 - [ ] *TODO*
 - [ ] *TODO*
 - [ ] *TODO*
-
 
 ## 기능 게이트
 
@@ -7426,7 +7332,6 @@ SemVer 파급 효과
     Some("$why_it_was_removed"))
    ```
 
-
 ### 기능 게이트 이름 변경하기
 
 [renaming]: #renaming-a-feature-gate
@@ -7458,16 +7363,13 @@ SemVer 파급 효과
    (unstable, $new_feature_name, "$version", Some($tracking_issue_number))
    ```
 
-
 ### 기능 안정화하기
 
 안내 지침은 "기능 안정화하기" 챕터의 ["기능 게이트 목록 갱신"] 단원을 참조하라.
 단순 선언 갱신 외에 수행해야 할 추가 단계들이 존재한다!
 
-
 ["코드에서의 안정성"]: #stability-in-code
 ["기능 게이트 목록 갱신"]: #updating-the-feature-gate-listing
-
 
 ## 코딩 컨벤션
 
@@ -7633,7 +7535,6 @@ PR의 커밋 내역을 구성하는 방식은 리뷰어의 검토 작업에 큰 
 
 [crates]: #crates-io
 
-
 ## 파괴적 변경에 대한 절차
 
 이 페이지는 기존 코드의 컴파일을 중단시킬 수 있는 버그 수정이나 컴파일러의 사운드성(soundness) 교정을 다루는 권장 모범 사례 절차를 정의한다. 이 내용은 [RFC 1589](https://github.com/rust-lang/rfcs/blob/master/text/1589-rustc-bug-fix-procedure.md)에 기초한다.
@@ -7683,7 +7584,6 @@ PR의 커밋 내역을 구성하는 방식은 리뷰어의 검토 작업에 큰 
 
 이러한 파괴적 변경 트래킹 이슈를 위한 표준 템플릿은 [여기][template]에서 확인할 수 있다. 이슈의 구성 예시는 [여기][breaking-change-issue]를 참조하라.
 
-
 #### 미래 호환성 경고 발급하기
 
 파괴적 변경을 다루는 가장 훌륭한 방법은 미래 호환성 경고(future-compatibility warnings)를 발급하며 시작하는 것이다. 이는 린트 경고의 특수 카테고리에 속한다.
@@ -7727,7 +7627,7 @@ cx.emit_span_lint(
 
 ```
 
-마지막으로 `compiler/rustc_lint/src/lib.rs` 파일에 린트를 등록한다. 
+마지막으로 `compiler/rustc_lint/src/lib.rs` 파일에 린트를 등록한다.
 해당 파일에는 이를 어떻게 수행하는지 보여주는 수많은 예시가 이미 존재한다.
 
 ##### 유용한 기법
@@ -7739,7 +7639,6 @@ cx.emit_span_lint(
 
 [Crater]는 모든 crates.io 크레이트들과 수많은
 변경된 내용이 반영된 컴파일러로 GitHub의 공개 저장소들을 테스트한다. 이후 기여자의 변경사항으로 인해 컴파일이 실패하거나 반대로 성공하게 된 크레이트 목록 리포트가 리포팅된다. Crater 테스트 실행에는 며칠 정도의 시간이 소요될 수 있다.
-
 
 파급력을 정확히 평가하기 위해 항상 crater run을 수행해야 한다. 파괴적 변경에 영향을 받는 크레이트 작성자에게 문제를 미리 통지해 주는 것이 상호 예의이자 배려이다. 문제를 해결하는 PR까지 직접 작성해 제출할 수 있다면 더욱 좋다.
 
@@ -7772,7 +7671,7 @@ cx.emit_span_lint(
 
 #### 린트 제거하기
 
-"미래 경고"를 하드 에러로 전환하기로 최종 결정되면 해당 커스텀 린트를 코드에서 삭제하는 PR이 필요하다. 예시로 `overlapping_inherent_impls` 호환성 린트를 제거하는 데 필요한 단계이다. 먼저 린트 이름을 대문자(`OVERLAPPING_INHERENT_IMPLS`)로 변환한 후 소스 전체에서 ripgrep 검색을 수행한다. 이 린트 이름이 언급된 모든 지점을 제거/수정한다 (컴파일러 내부에서는 대문자 이름을 사용하며 매크로가 소문자 문자열을 자동 생성하므로, 소문자 `overlapping_inherent_impls`로 검색하면 원하는 지점을 찾기 어렵다).
+"미래 경고"를 하드 에러로 전환하기로 최종 결정되면 해당 커스텀 린트를 코드에서 삭제하는 PR이 필요하다. 예시로 `overlapping_inherent_impls` 호환성 린트를 제거하는 데 필요한 단계이다. 먼저 린트 이름을 대문자(`OVERLAPPING_INHERENT_IMPLS`)로 변환한 후 소스 전체에서 ripgrep 검색을 수행한다. 이 린트 이름이 언급된 모든 지점을 제거/수정한다 (컴파일러 내부에서는 대문자 이름을 사용하며 매크로가 소문자 문자열을 자동 생성하므로 소문자 `overlapping_inherent_impls`로 검색하면 원하는 지점을 찾기 어렵다).
 
 > 참고: 이 예시의 파일 경로가 현재 구조로 개편되었으나 절차 자체는 동일하다.
 
@@ -7861,7 +7760,6 @@ PR을 작성해 제출한다. =)
 
 [rfc 1122]: https://github.com/rust-lang/rfcs/blob/master/text/1122-language-semver.md
 [breaking-change-issue]: https://gist.github.com/nikomatsakis/631ec8b4af9a18b5d062d9d9b7d3d
-
 
 ## 외부 저장소 활용하기
 
@@ -7997,7 +7895,7 @@ git subtree add -P src/tools/clippy https://github.com/rust-lang/rust-clippy.git
 이 명령은 신규 커밋을 생성하며 이 커밋은 어떠한 경우에도 리베이스해서는 안 된다!
 리베이스가 필요한 경우 해당 커밋을 삭제하고 작업을 처음부터 다시 구동하라.
 
-작업이 완료되면 `src/tools/clippy` 디렉터리는 마치 Clippy가 rustc 모노레포의 일부인 것처럼 투명하게 동작하므로, 동기화를 전담하는 담당자를 제외한 일반 개발자는 `git subtree` 명령을 신경 쓸 필요가 없다.
+작업이 완료되면 `src/tools/clippy` 디렉터리는 마치 Clippy가 rustc 모노레포의 일부인 것처럼 투명하게 동작하므로 동기화를 전담하는 담당자를 제외한 일반 개발자는 `git subtree` 명령을 신경 쓸 필요가 없다.
 
 ### 외부 의존성 (서브모듈 / submodules)
 
@@ -8013,7 +7911,7 @@ Rust 빌드 과정에서는 [git 서브모듈] 형태로 추적되는 외부 git
 실제 운용 환경에서 문서 서브모듈의 toolstate가 깨지는 경우는 극히 드물다.
 
 베타(beta) 및 안정판(stable) 채널에서는 이러한 모듈 파손이 절대 허용되지 않으며 PR 머지 전 반드시 해결되어야 한다.
-또한 베타 분기 직전 1주일 동안은 `main` 브랜치에서도 모듈 파손이 금지된다.
+베타 분기 직전 1주일 동안은 `main` 브랜치에서도 모듈 파손이 금지된다.
 
 [`.gitmodules`]: https://github.com/rust-lang/rust/blob/HEAD/.gitmodules
 [Rust Reference]: https://github.com/rust-lang/reference/
@@ -8022,7 +7920,6 @@ Rust 빌드 과정에서는 [git 서브모듈] 형태로 추적되는 외부 git
 [josh-sync]: https://github.com/rust-lang/josh-sync
 [on josh-sync README]: https://github.com/rust-lang/josh-sync#git-peculiarities
 
-
 ## 퍼징
 
 <!-- date-check: Mar 2023 -->
@@ -8030,7 +7927,7 @@ Rust 빌드 과정에서는 [git 서브모듈] 형태로 추적되는 외부 git
 이 가이드의 목적상 *퍼징(fuzzing)*은 rustc 컴파일러 내부의 버그를 발굴하기 위해 매우 다양한 형태의 프로그램 코드를 무작위 생성하여 컴파일해 보는 모든 테스트 방법론을 의미한다.
 퍼징은 컴파일러 내부 에러(ICE, Internal Compiler Error)를 탐지하는 데 주로 활용된다.
 사용자가 실제 개발 중 버그에 직면하기 전에 미리 버그를 포착할 수 있다는 점에서 퍼징은 매우 유용하다.
-또한 버그 추적을 용이하게 해주는 작고 자폐적인 자립형 프로그램 코드를 제공한다.
+버그 추적을 용이하게 해주는 작고 자폐적인 자립형 프로그램 코드를 제공한다.
 그러나 흔히 저지르는 몇 가지 실수로 인해 퍼징의 유용성이 저하되고 기여자의 부담을 가중시킬 수 있다.
 Rust 프로젝트에 기여하는 시너지 효과를 극대화하기 위해 퍼저(fuzzer)가 생성한 버그를 리포트하기 전 이 가이드를 반드시 읽어보기 바란다.
 
@@ -8110,7 +8007,7 @@ ICE 이슈를 등록한 후 Rust 프로젝트에 기여할 수 있는 몇 가지
 
 - 축소된 최소 테스트 케이스를 [크래시 테스트(crash test)]의 일환으로 rust-lang/rust 저장소에 추가하라.
  진행 시 PR에 다른 "추적되지 않은" 크래시 케이스들을 함께 포함시키는 것도 고려해보라.
- PR이 머지되면 관련 모든 이슈들에 `S-bug-has-test` 라벨을 잊지 말고 부여해 달라.
+ PR이 머지되면 관련 모든 이슈에 `S-bug-has-test` 라벨을 잊지 말고 부여해 달라.
 
 [라벨 부가 및 제거 방법][labeling]을 함께 참조하라.
 
@@ -8143,7 +8040,7 @@ rustc를 퍼징할 때 기계어 코드 생성은 주로 LLVM이 담당하므로
 직접 빌드한 컴파일러로 퍼징을 진행하는 경우 초당 실행 횟수를 극대화하기 위해 `-C target-cpu=native` 플래그나 PGO/BOLT 최적화를 적용해 빌드하는 것이 좋다.
 물론 여러 빌드 구성을 시도해 보며 어떤 구성이 우수한 처리량을 보이는지 대조 검증하는 것이 가장 좋다.
 
-추가적인 버그를 탐지하기 위해 디버그 어설션(debug assertions)을 켜고 rustc를 소스 빌드할 수 있으나, 매 실행마다 검사 부하가 증가하여 퍼징 속도가 다소 느려질 수 있다.
+추가적인 버그를 탐지하기 위해 디버그 어설션(debug assertions)을 켜고 rustc를 소스 빌드할 수 있으나 매 실행마다 검사 부하가 증가하여 퍼징 속도가 다소 느려질 수 있다.
 디버그 어설션을 활성화하려면 rustc 컴파일 시 `bootstrap.toml` 파일에 다음 항목을 추가하라:
 
 ```toml
@@ -8163,7 +8060,6 @@ rust.debug-assertions = true
 [fuzz-rustc]: https://github.com/dwrensha/fuzz-rustc
 [icemaker]: https://github.com/matthiaskrgr/icemaker/
 [tree-splicer]: https://github.com/langston-barrett/tree-splicer/
-
 
 ## Notification groups
 
@@ -8209,7 +8105,7 @@ rust.debug-assertions = true
 알림 그룹에 가입하려면 Rust 팀 저장소의 적절한 파일에 본인의 GitHub 사용자 이름을 추가하는 PR을 제출하기만 하면 된다.
 수정할 파일 위치와 감을 잡기 위해 아래 "PR 예시"를 참조하라.
 
-또한 아직 Rust 팀 멤버가 아닌 경우 파일에 이름을 추가하는 것 외에, 해당 저장소를 체크아웃하고 다음 명령을 구동해야 한다:
+아직 Rust 팀 멤버가 아닌 경우 파일에 이름을 추가하는 것 외에, 해당 저장소를 체크아웃하고 다음 명령을 구동해야 한다:
 
 ```bash
 cargo run add-person $your_user_name
@@ -8258,7 +8154,6 @@ PR 예시:
 [`ping`]: https://forge.rust-lang.org/triagebot/pinging.html
 [`triagebot.toml`]: https://github.com/rust-lang/rust/blob/HEAD/triagebot.toml
 
-
 ### Apple 알림 그룹
 
 **GitHub 라벨:** [O-macos], [O-ios], [O-tvos], [O-watchos] 및 [O-visionos] <br>
@@ -8292,7 +8187,7 @@ Apple 플랫폼은 `*_DEPLOYMENT_TARGET` 환경 변수로 제어되며 바이너
 
 #### App Store와 비공개 API
 
-Apple은 비공개(미문서화) API 사용을 매우 엄격하게 금지하므로, 소스 변경 시 새로 도입하는 함수가 실제 공개(public) API인지 확실히 검증하는 것이 매우 중요하다. 바이너리 내에 비공개 API 이름을 단순 표기(직접 호출하지 않더라도)하는 것만으로도 App Store 심사 거절 사유가 될 수 있다.
+Apple은 비공개(미문서화) API 사용을 매우 엄격하게 금지하므로 소스 변경 시 새로 도입하는 함수가 실제 공개(public) API인지 확실히 검증하는 것이 매우 중요하다. 바이너리 내에 비공개 API 이름을 단순 표기(직접 호출하지 않더라도)하는 것만으로도 App Store 심사 거절 사유가 될 수 있다.
 
 예를 들어 Darwin / XNU 커널에는 실제 futex 시스템 콜이 존재하지만 공개 API가 아니기 때문에 `std` 내부에서 이를 사용할 수 없다.
 
@@ -8300,7 +8195,6 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 - 공개 헤더 파일에 등장해야 함 (즉 Xcode와 함께 배포되고 `xcrun --show-sdk-path --sdk $SDK` 경로 아래의 특정 플랫폼 헤더에서 파악 가능한 항목).
 - 해당 헤더 항목에 가용성 속성(`__API_AVAILABLE`, `API_AVAILABLE` 등)이 명시되어 있어야 함.
-
 
 ### ARM 알림 그룹
 
@@ -8311,7 +8205,7 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 ARM 관련 이슈 진단 및 테스트를 돕고 ARM 지원에 관한 흥미로운 질문들의 해결책 조언을 수집하는 데 활용된다.
 
-또한 질문을 게시하고 ARM 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/arm`])이 운영된다.
+질문을 게시하고 ARM 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/arm`])이 운영된다.
 
 참여에 관심이 있다면 ARM 그룹에 가입해 보라!
 [rust-lang/team] 저장소를 대상으로 PR을 작성하면 된다.
@@ -8320,7 +8214,6 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 [`#t-compiler/arm`]: https://rust-lang.zulipchat.com/#narrow/stream/242906-t-compiler.2Farm
 [rust-lang/team]: https://github.com/rust-lang/team
 [eg]: https://github.com/rust-lang/team/pull/358
-
 
 ### Emscripten 알림 그룹
 
@@ -8331,14 +8224,13 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 Emscripten 관련 이슈 진단 및 테스트를 돕고 Emscripten 지원에 관한 흥미로운 질문들의 해결책 조언을 수집하는 데 활용된다.
 
-또한 질문을 게시하고 Emscripten 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/wasm`])이 운영된다.
+질문을 게시하고 Emscripten 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/wasm`])이 운영된다.
 
 참여에 관심이 있다면 Emscripten 그룹에 가입해 보라!
 [rust-lang/team] 저장소를 대상으로 PR을 작성하면 된다.
 [이 예시 PR][eg]을 참고하되 사용자 이름을 본인 것으로 변경하면 된다!
 
 [`#t-compiler/wasm`]: https://rust-lang.zulipchat.com/#narrow/stream/463513-t-compiler.2Fwasm
-
 
 ### Fuchsia 알림 그룹
 
@@ -8351,7 +8243,6 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 [fuchsia]: #tests-ecosystem-test-jobs-fuchsia
 
-
 ### LoongArch 알림 그룹
 
 **GitHub 라벨:** [O-loongarch] <br>
@@ -8361,14 +8252,13 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 LoongArch 관련 이슈 진단 및 테스트를 돕고 LoongArch 지원에 관한 흥미로운 질문들의 해결책 조언을 수집하는 데 활용된다.
 
-또한 질문을 게시하고 LoongArch 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/loong-arch`])이 운영된다.
+질문을 게시하고 LoongArch 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/loong-arch`])이 운영된다.
 
 참여에 관심이 있다면 LoongArch 그룹에 가입해 보라!
 [rust-lang/team] 저장소를 대상으로 PR을 작성하면 된다.
 [이 예시 PR][eg]을 참고하되 사용자 이름을 본인 것으로 변경하면 된다!
 
 [`#t-compiler/loong-arch`]: https://rust-lang.zulipchat.com/#narrow/channel/551512-t-compiler.2Floong-arch
-
 
 ### RISC-V 알림 그룹
 
@@ -8379,14 +8269,13 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 RISC-V 관련 이슈 진단 및 테스트를 돕고 RISC-V 지원에 관한 흥미로운 질문들의 해결책 조언을 수집하는 데 활용된다.
 
-또한 질문을 게시하고 RISC-V 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/risc-v`])이 운영된다.
+질문을 게시하고 RISC-V 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/risc-v`])이 운영된다.
 
 참여에 관심이 있다면 RISC-V 그룹에 가입해 보라!
 [rust-lang/team] 저장소를 대상으로 PR을 작성하면 된다.
 [이 예시 PR][eg]을 참고하되 사용자 이름을 본인 것으로 변경하면 된다!
 
 [`#t-compiler/risc-v`]: https://rust-lang.zulipchat.com/#narrow/stream/250483-t-compiler.2Frisc-v
-
 
 ### Rust for Linux 알림 그룹
 
@@ -8397,13 +8286,12 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 여러 unstable 플래그 및 기능들에 의존하는 [Rust for Linux (RfL)][rfl]의 특성상 컴파일러나 표준 라이브러리 변경이 Rust for Linux를 깨뜨릴 수 있는 양상으로 일어날 때 RfL 메인테이너들에게 알림을 전송하는 데 사용된다. 그러면 RfL 메인테이너는 이상적으로 파손 문제 해결을 위한 지원을 제공하거나 파손을 일시 수용하고 또한 RfL CI 작업들을 일시 제거하여 CI 차단을 해제하는 역할을 지원한다.
 
-또한 질문을 게시하고 Rust for Linux 관련 주제를 논의할 수 있는 전용 Zulip 채널([`#rust-for-linux`])이 운영된다.
+질문을 게시하고 Rust for Linux 관련 주제를 논의할 수 있는 전용 Zulip 채널([`#rust-for-linux`])이 운영된다.
 
 참여에 관심이 있다면 [Zulip의 `#rust-for-linux` 채널][`#rust-for-linux`]을 통해 Rust for Linux 그룹에 등록해 보라!
 
 [rfl]: https://rust-for-linux.com/
 [`#rust-for-linux`]: https://rust-lang.zulipchat.com/#narrow/stream/425075-rust-for-linux
-
 
 ### WASI 알림 그룹
 
@@ -8414,14 +8302,13 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 WASI 관련 이슈 진단 및 테스트를 돕고 WASI 지원에 관한 흥미로운 질문들의 해결책 조언을 수집하는 데 활용된다.
 
-또한 질문을 게시하고 WASI 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/wasm`])이 운영된다.
+질문을 게시하고 WASI 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/wasm`])이 운영된다.
 
 참여에 관심이 있다면 WASI 그룹에 가입해 보라!
 [rust-lang/team] 저장소를 대상으로 PR을 작성하면 된다.
 [이 예시 PR][this example]을 참고하되 사용자 이름을 본인 것으로 변경하면 된다!
 
 [this example]: https://github.com/rust-lang/team/pull/1580
-
 
 ### WebAssembly 알림 그룹
 
@@ -8432,13 +8319,11 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 WebAssembly 관련 이슈 진단 및 테스트를 돕고 WASM 지원에 관한 흥미로운 질문들의 해결책 조언을 수집하는 데 활용된다.
 
-또한 질문을 게시하고 WASM 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/wasm`])이 운영된다.
+질문을 게시하고 WASM 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/wasm`])이 운영된다.
 
 참여에 관심이 있다면 WASM 그룹에 가입해 보라!
 [rust-lang/team] 저장소를 대상으로 PR을 작성하면 된다.
 [이 예시 PR][this example]을 참고하되 사용자 이름을 본인 것으로 변경하면 된다!
-
-
 
 ### Windows 알림 그룹
 
@@ -8449,7 +8334,7 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 명단은 Windows 관련 이슈 진단 및 테스트를 돕고 Windows 지원에 관한 흥미로운 질문들의 해결책 조언을 수집하는 데 활용된다.
 
-또한 질문을 게시하고 Windows 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/windows`])이 운영된다.
+질문을 게시하고 Windows 전용 주제를 논의할 수 있는 전용 Zulip 채널([`#t-compiler/windows`])이 운영된다.
 
 알림 그룹이 수행하는 역할을 직관적으로 이해할 수 있도록 최고의 대응 방향을 결정하는 과정에서 그룹의 조언을 구했던 대표적인 질문 사례이다:
 
@@ -8465,7 +8350,6 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 [#72569]: https://github.com/rust-lang/rust/pull/72569
 [#29520]: https://github.com/rust-lang/rust/pull/29520
 
-
 ### GPU 타겟 알림 그룹
 
 **Github 라벨:** 없음 <br>
@@ -8473,14 +8357,13 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 
 이 알림 그룹은 링커 관련 이슈 및 컴파일러 내부 연동 사안을 담당한다.
 
-또한 질문을 게시하고 GPU 관련 주제 및 이슈를 논의할 수 있는 전용 Zulip 스트림([`#t-compiler/gpgpu-backend`])이 운영된다.
+질문을 게시하고 GPU 관련 주제 및 이슈를 논의할 수 있는 전용 Zulip 스트림([`#t-compiler/gpgpu-backend`])이 운영된다.
 
 참여에 관심이 있다면 편하게 이 그룹에 가입하라!
 [rust-lang/team] 저장소를 대상으로 PR을 작성하고 [이 파일][gpu-target-team]에 본인의 GitHub 사용자 이름을 추가하면 된다.
 
 [`#t-compiler/gpgpu-backend`]: https://rust-lang.zulipchat.com/#narrow/channel/422870-t-compiler.2Fgpgpu-backend
 [gpu-target-team]: https://github.com/rust-lang/team/blob/main/teams/gpu-target.toml
-
 
 ## `rust-lang/rust` 라이선스
 
@@ -8491,7 +8374,7 @@ Apple에 의해 API가 공개 항목으로 간주되기 위한 일반 조건:
 ### 리뷰어를 위한 가이드라인
 
 일반적으로 리뷰어는 기여 코드의 품질뿐만 아니라 적절한 라이선스가 부여되었는지도 함께 점검해야 한다.
-리뷰 시 주의해야 할 사항에 대한 몇 가지 팁이 아래에 준비되어 있으나, 일부 코드가 올바르게 라이선스 부여되었는지 불확실하다면 안전한 방향을 선택하여 이사회(Council)나 컴파일러 팀 리더에게 피드백을 요청하라!
+리뷰 시 주의해야 할 사항에 대한 몇 가지 팁이 아래에 준비되어 있으나 일부 코드가 올바르게 라이선스 부여되었는지 불확실하다면 안전한 방향을 선택하여 이사회(Council)나 컴파일러 팀 리더에게 피드백을 요청하라!
 
 주의 깊게 살펴봐야 할 사항들:
 
@@ -8521,7 +8404,6 @@ rustc에 대한 기여(특히 플랫폼 및 컴파일러 인트린직 연관)는
 
 전체 라이브러리의 포팅(LLVM과 함께 배포되는 C 라이브러리 등)은 원본 라이브러리의 라이선스를 유지해야 한다.
 
-
 ## 에디션
 
 이 챕터는 rustc에서 에디션(Edition) 지원이 작동하는 방식의 개요를 제공한다.
@@ -8533,7 +8415,7 @@ rustc에 대한 기여(특히 플랫폼 및 컴파일러 인트린직 연관)는
 
 `--edition` CLI 플래그는 크레이트에 적용할 에디션을 지정한다.
 이 정보는 [`Session::edition`]을 통해 접근할 수 있다.
-크레이트의 에디션을 검사하기 위해 [`Session::at_least_rust_2021`]과 같은 편의 함수들이 구비되어 있으나, 전역 session을 검사하는지 아니면 특정 span을 검사하는지 신중히 유의해야 한다 ([에디션 하이진] 참조).
+크레이트의 에디션을 검사하기 위해 [`Session::at_least_rust_2021`]과 같은 편의 함수들이 구비되어 있으나 전역 session을 검사하는지 아니면 특정 span을 검사하는지 신중히 유의해야 한다 ([에디션 하이진] 참조).
 
 `at_least_rust_20xx` 편의 메서드의 대안으로 [`Edition`] 타입도 `span.edition() >= Edition::Edition2021`과 같이 범위 검사를 위한 비교 연산을 지원한다.
 
@@ -8593,7 +8475,7 @@ fn enable_precise_capture(tcx: TyCtxt<'_>, span: Span) -> bool {
 대부분의 경우 렉서(lexer)는 에디션에 무관(edition-agnostic)한다.
 [`Lexer`] 내부에서 에디션 전용 동작에 따라 토큰을 수정할 수 있다.
 예를 들어 `c"foo"`와 같은 C-문자열 리터럴은 2021 이전 에디션에서 여러 토큰으로 분할된다.
-또한 2021 에디션의 예약된 프레픽스(reserved prefixes) 같은 사항들도 이곳에서 처리된다.
+2021 에디션의 예약된 프레픽스(reserved prefixes) 같은 사항들도 이곳에서 처리된다.
 
 에디션 전용 파싱은 상대적으로 드물다. 한 가지 예시는 `async fn`으로, 토큰의 span을 검사하여 2015 에디션인지 확인하고 그 경우 에러를 발급한다.
 이는 해당 구문이 이미 유효하지 않은 경우에만 이행할 수 있다.
@@ -8670,7 +8552,7 @@ declare_lint! {
 
 이렇게 선언되면 해당 린트는 적절한 `rust-20xx-compatibility` 린트 그룹에 자동 포함된다.
 사용자가 `cargo fix --edition`을 구동하면 Cargo가 `--force-warn rust-20xx-compatibility` 플래그를 전달하여 에디션 마이그레이션 동안 이 린트들이 모두 노출되도록 강제한다.
-또한 Cargo는 다른 린트가 마이그레이션을 방해하지 않도록 `--cap-lints=allow` 옵션도 전달한다.
+Cargo는 다른 린트가 마이그레이션을 방해하지 않도록 `--cap-lints=allow` 옵션도 전달한다.
 
 예시 코드 스니펫에 올바른 에디션 설정이 포함되었는지 확인하라. 예시는 이전 에디션을 렌더링하고 마이그레이션 경고가 어떻게 표시될지 보여주어야 한다. 예를 들어 2024 마이그레이션용 이 린트는 2021 에디션 예시를 제시한다:
 
@@ -8715,7 +8597,7 @@ declare_lint! {
 }
 ```
 
-여기서 `SOME_LINT_NAME`은 2024 이전의 모든 에디션에서 기본값이 `Allow`이고, 그 이후 에디션에서는 `Warn`이 된다.
+여기서 `SOME_LINT_NAME`은 2024 이전의 모든 에디션에서 기본값이 `Allow`이고 그 이후 에디션에서는 `Warn`이 된다.
 
 다른 대안 옵션들이 존재하므로 이러한 직접 경고 방식은 보통 절제해서 사용해야 한다:
 
@@ -8773,7 +8655,7 @@ declare_lint! {
 
 각 에디션은 표준 라이브러리의 전용 프렐류드(prelude)를 동반한다.
 이들은 [`core::prelude`] 및 [`std::prelude`] 내부의 일반 모듈 형태로 구현된다.
-프렐류드에 신규 항목을 추가할 수 있으나, 기존 사용자 코드와 명칭 충돌을 일으킬 수 있음에 주의해야 한다.
+프렐류드에 신규 항목을 추가할 수 있으나 기존 사용자 코드와 명칭 충돌을 일으킬 수 있음에 주의해야 한다.
 일반적으로 충돌 회피를 위해 기존 코드를 마이그레이션하는 [마이그레이션 린트]를 함께 채택해야 한다.
 예를 들어 [`rust_2021_prelude_collisions`] 린트는 2021 에디션의 신규 트레이트와의 충돌을 처리하는 데 활용되었다.
 
@@ -8805,7 +8687,7 @@ declare_lint! {
 표준 라이브러리 자체의 에디션을 갱신하는 절차는 대략 다음 단계를 거친다:
 
 - 새로 안정화된 에디션이 베타에 도달하고 부트스트랩 컴파일러가 업데이트될 때까지 기다린다.
-- 마이그레이션 린트를 적용한다. 일부 코드는 외부 서브모듈에 있고 표준 라이브러리는 조건부 컴파일을 많이 사용하므로 복잡한 프로세스가 될 수 있다. 또한 표준 라이브러리 자체에 `cargo fix --edition`을 구동하는 것은 비실용적일 수 있다. 한 가지 접근법은 각 린트에 대해 각 크레이트 상단에 `#![warn(...)]`을 개별적으로 추가하고, `./x check library`를 구동하고, 마이그레이션을 적용한 후, `#![warn(...)]`을 제거하고 각 마이그레이션을 별도로 커밋하는 것이다. 완전한 커버리지를 얻으려면 여러 다른 타겟을 대상으로 `--target`을 지정하여 `./x check`를 실행해야 할 가능성이 높다 (그렇지 않으면 CI를 통과시키는 데 며칠 또는 몇 주가 걸릴 수 있다). 더 많은 팁은 [고급 마이그레이션 가이드(advanced migration guide)]를 참조하라.
+- 마이그레이션 린트를 적용한다. 일부 코드는 외부 서브모듈에 있고 표준 라이브러리는 조건부 컴파일을 많이 사용하므로 복잡한 프로세스가 될 수 있다. 또한 표준 라이브러리 자체에 `cargo fix --edition`을 구동하는 것은 비실용적일 수 있다. 한 가지 접근법은 각 린트에 대해 각 크레이트 상단에 `#![warn(...)]`을 개별적으로 추가하고 `./x check library`를 구동하고 마이그레이션을 적용한 후, `#![warn(...)]`을 제거하고 각 마이그레이션을 별도로 커밋하는 것이다. 완전한 커버리지를 얻으려면 여러 다른 타겟을 대상으로 `--target`을 지정하여 `./x check`를 실행해야 할 가능성이 높다 (그렇지 않으면 CI를 통과시키는 데 며칠 또는 몇 주가 걸릴 수 있다). 더 많은 팁은 [고급 마이그레이션 가이드(advanced migration guide)]를 참조하라.
  - [`backtrace-rs`]에 마이그레이션을 적용한다. [2024년 예시](https://github.com/rust-lang/backtrace-rs/pull/700). 이것이 크레이트 자체의 에디션을 업데이트하지는 않는다는 점에 유의하라. 이는 crates.io에 독립적으로 게시되며 그렇지 않으면 최소 Rust 버전을 제한하기 때문이다. 에디션이 업데이트될 때까지 회귀를 방지하기 위해 일부 `#![deny()]` 속성을 추가하는 것을 고려하라.
  - [`stdarch`]에 마이그레이션을 적용하고 에디션 및 포맷팅을 업데이트한다. [2024년 예시](https://github.com/rust-lang/stdarch/pull/1710).
  - backtrace 및 stdarch 서브모듈을 업데이트하는 PR을 개설하고 이것이 랜딩될 때까지 기다린다.
@@ -8837,7 +8719,6 @@ declare_lint! {
 [`Edition::is_stable`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_span/edition/enum.Edition.html#method.is_stable
 [#133582]: https://github.com/rust-lang/rust/issues/133582
 
-
 # 부트스트래핑
 
 ## 컴파일러 부트스트래핑하기
@@ -8858,7 +8739,6 @@ Rust의 경우 초기 컴파일러는 [OCaml로 작성]되었다.
 
 [*부트스트래핑(Bootstrapping)*]: https://en.wikipedia.org/wiki/Bootstrapping_(compilers)
 [OCaml로 작성]: https://github.com/rust-lang/rust/tree/ef75860a0a72f79f97216f8aaa5b388d98da6480/src/boot
-
 
 ## 부트스트랩이 수행하는 일
 
@@ -8977,12 +8857,12 @@ Stage 3 단계는 선택 사항이다.
 
 빌드 시스템이 `stage1` 부트스트래핑 컴파일러를 빌드할 때 현재 베타 컴파일러를 사용하기 때문에, 해당 신규 기능이 베타 채널에 도달하기 전까지 컴파일러 소스 코드 내부에서 일부 신규 언어 기능을 사용할 수 없다 (그렇지 않으면 베타 컴파일러가 해당 구문을 해소하지 못하기 때문).
 반면 [컴파일러 인트린직][intrinsics]이나 내부 기능들의 경우 컴파일러 소스에서 해당 기능을 *반드시* 사용해야만 하는 상황이 발생한다.
-또한 컴파일러는 나이틀리 전용 기능(`#![feature(...)]`)을 적극적으로 활용한다.
+컴파일러는 나이틀리 전용 기능(`#![feature(...)]`)을 적극적으로 활용한다.
 이 문제를 어떻게 해결할 수 있을까?
 
 두 가지 해결 기법이 활용된다:
 
-1. 빌드 시스템이 `stage0`으로 빌드할 때 `--cfg bootstrap`을 부여하므로, `cfg(not(bootstrap))` 조건을 통해 `stage1`으로 빌드될 때만 특정 기능을 사용하도록 분기할 수 있다.
+1. 빌드 시스템이 `stage0`으로 빌드할 때 `--cfg bootstrap`을 부여하므로 `cfg(not(bootstrap))` 조건을 통해 `stage1`으로 빌드될 때만 특정 기능을 사용하도록 분기할 수 있다.
  이 방식으로 `--cfg bootstrap`을 설정하는 것은 막 안정화된 기능에 대해 `stage0`으로 빌드할 때는 `#![feature(...)]`를 사용하고 `stage1` 빌드 시에는 요구하지 않도록 처리하는 데 활용된다.
 
 2. 빌드 시스템이 `RUSTC_BOOTSTRAP=1` 환경변수를 설정한다.
@@ -9061,7 +8941,7 @@ stage N `std`가 없다면 `#![no_core]`가 선언된 프로그램만 컴파일�
 이 2가지 `std`가 달라야 하는 이유는 서로 ABI 호환성을 항상 보장하지는 않기 때문이다: `nightly` 컴파일러에는 베타 컴파일러에 존재하지 않는 신규 메모리 레이아웃 최적화, `MIR` 변경사항, 또는 기타 Rust 메타데이터 변경이 포함될 수 있다.
 
 이 지점에서 `--keep-stage 1 library/std` 플래그의 유용성이 빛을 발한다.
-컴파일러 소스의 대부분의 변경사항이 실제 ABI까지 변화시키지는 않으므로, `stage1` 단계에서 `std`가 일단 한번 생성되었다면 컴파일러가 달라지더라도 해당 `std`를 그대로 재사용하는 것이 가능하다.
+컴파일러 소스의 대부분의 변경사항이 실제 ABI까지 변화시키지는 않으므로 `stage1` 단계에서 `std`가 일단 한번 생성되었다면 컴파일러가 달라지더라도 해당 `std`를 그대로 재사용하는 것이 가능하다.
 ABI가 변하지 않았다면 문제없이 구동되며 `std`를 재컴파일하느라 시간에너지를 낭비할 필요가 없다.
 `--keep-stage` 플래그는 이전 컴파일 결과물이 유효하다고 가정한 채 `cargo` 호출을 스킵하고 해당 아티팩트들을 적절한 경로로 복사하도록 빌드 스크립트에 지시한다.
 
@@ -9086,7 +8966,7 @@ sysroot란 무엇인가요?
 이곳에는 `cargo`가 인지하고 있는 의존성들만 저장되며 특히 표준 라이브러리는 포함되지 않는다.
 그렇다면 `std`나 `proc_macro`는 어디서 공급되는 것일까?
 이들은 컴파일러가 런타임에 빌드 아티팩트들을 로드하는 최상위 디렉터리들인 **sysroot**로부터 도급된다.
-단 `sysroot`에 표준 라이브러리만 저장되는 것은 아니다 - 런타임 시점에 로드되어야 할 모든 항목들이 포함된다.
+단 `sysroot`에 표준 라이브러리만 저장되는 것은 아니다 - 런타임 시점에 로드되어야 할 모든 항목이 포함된다.
 포함 항목 예시 (단 이에 국한되지 않음):
 
 - 라이브러리 파일 (`libstd`/`libtest`/`libproc_macro`).
@@ -9096,7 +8976,7 @@ sysroot란 무엇인가요?
 - LLVM 프로젝트를 위한 공유 객체 파일 `libLLVM.so`.
  저장소 내부에서는 소스로 빌드되거나 CI에서 다운로드되며 외부 환경에서는 `rustup`으로 `llvm-tools-preview` 컴포넌트를 설치해야 한다.
 
-지금까지 기술된 모든 아티팩트들은 *컴파일러* 런타임 의존성에 해당한다.
+지금까지 기술된 모든 아티팩트은 *컴파일러* 런타임 의존성에 해당한다.
 `rustc --print sysroot` 명령을 구동하여 이를 조망할 수 있다:
 
 ```
@@ -9107,7 +8987,7 @@ librustc_driver-4f0cc9f50e53f0ba.so  libtracing_attributes-e4be92c35ab2a33b.so
 librustc_macros-5f0ec4a119c6ac86.so  rustlib
 ```
 
-또한 표준 라이브러리를 위한 런타임 의존성들도 존재한다!
+표준 라이브러리를 위한 런타임 의존성들도 존재한다!
 이들은 `lib/` 직접 하위가 아닌 `lib/rustlib/` 디렉터리에 위치한다.
 
 ```
@@ -9120,17 +9000,17 @@ libcompiler_builtins-ef2408da76957905.rlib
 ```
 
 `lib/rustlib/` 디렉터리에는 표준 라이브러리의 공개 API 일부는 아니지만 내부 구현을 위해 활용되는 `hashbrown` 및 `cfg_if`와 같은 라이브러리들이 포함된다.
-또한 `lib/rustlib/`은 링커의 검색 경로(search path)에 포함되는 반면, `lib` 디렉터리는 링커의 검색 경로에 포함되지 않는다.
+`lib/rustlib/`은 링커의 검색 경로(search path)에 포함되는 반면, `lib` 디렉터리는 링커의 검색 경로에 포함되지 않는다.
 
 ##### `-Z force-unstable-if-unmarked`
 
 `lib/rustlib/` 경로가 링커의 검색 경로에 포함되기 때문에 어떤 크레이트들이 그곳에 포함될지 신중히 관리해야 한다.
-특히 표준 라이브러리를 제외한 모든 크레이트들은 `-Z force-unstable-if-unmarked` 플래그로 빌드되는데, 이는 항상 이용 가능한 표준 라이브러리와 달리 해당 크레이트들을 로드하려면 `#![feature(rustc_private)]`를 선언해야 함을 의미한다.
+특히 표준 라이브러리를 제외한 모든 크레이트은 `-Z force-unstable-if-unmarked` 플래그로 빌드되는데, 이는 항상 이용 가능한 표준 라이브러리와 달리 해당 크레이트들을 로드하려면 `#![feature(rustc_private)]`를 선언해야 함을 의미한다.
 
 `-Z force-unstable-if-unmarked` 플래그는 도움을 주기 위한 다양한 목적을 가진다
 올바른 크레이트들이 `unstable`로 마킹되도록 강제한다.
 이 플래그는 주로 `rustc`와 표준 라이브러리가 `staged_api`를 직접 사용하지 않는 crates.io의 임의 크레이트에 링킹할 수 있도록 허용하기 위해 도입되었다.
-또한 `rustc`는 각 크레이트마다 `unstable` 마킹을 일일이 신경 쓸 필요가 없도록 이 플래그에 의존하여 모든 크레이트를 `rustc_private` 기능을 갖춘 `unstable`로 마킹한다.
+`rustc`는 각 크레이트마다 `unstable` 마킹을 일일이 신경 쓸 필요가 없도록 이 플래그에 의존하여 모든 크레이트를 `rustc_private` 기능을 갖춘 `unstable`로 마킹한다.
 
 이 플래그는 부트스트랩 스크립트에 의해 `rustc` 및 표준 라이브러리 전체에 자동 적용된다.
 컴파일러와 모든 의존성이 모든 사용자에게 `sysroot` 형태로 배포되기 때문에 이것이 필요하다.
@@ -9140,7 +9020,7 @@ libcompiler_builtins-ef2408da76957905.rlib
 - 크레이트 자체가 `stable` 또는 `unstable`로 마킹되지 않은 경우 `rustc_private` 기능과 함께 "`unstable`"로 마킹한다.
 - 이러한 크레이트들이 속성 없이도 다른 강제 unstable 크레이트에 접근할 수 있도록 허용한다.
  일반적으로 크레이트가 다른 `unstable` 크레이트를 사용하려면 `#![feature(rustc_private)]` 속성이 필요하다.
- 
+
  그러나 그렇게 하면 crates.io의 크레이트는 `feature(rustc_private)` 속성을 갖지 않으므로 자체 의존성에 접근하는 것이 불가능해지지만 *모든 것*이 `-Z force-unstable-if-unmarked`로 컴파일되기 때문에 접근이 가능해진다.
 
 `-Z force-unstable-if-unmarked`를 사용하지 않는 코드는 이러한 강제 unstable 크레이트에 접근하기 위해 `#![feature(rustc_private)]` 크레이트 속성을 명시해야 한다.
@@ -9169,7 +9049,7 @@ sysroot에 관한 추가 정보는 다음 링크들을 참조하라:
  `tests/ui` 테스트의 경우 대상은 `compiletest`이다.
  단위 테스트 및 doc 테스트의 경우 대상은 `libtest` 러너이다.
 
-대부분의 테스트 러너들은 `--help` 옵션을 수용하므로, 해당 옵션으로 러너가 지원하는 상세 플래그 목록을 조회할 수 있다.
+대부분의 테스트 러너들은 `--help` 옵션을 수용하므로 해당 옵션으로 러너가 지원하는 상세 플래그 목록을 조회할 수 있다.
 
 ### 환경 변수
 
@@ -9224,7 +9104,6 @@ Building rustdoc for stage1 (x86_64-unknown-linux-gnu)
 `stage1/bin/rustc`는 stage (사전 컴파일된) 컴파일러 및 std로 빌드된 완전한 기능을 갖춘 컴파일러이다.
 소스 트리 내부의 컴파일러와 std만으로 완전히 빌드된 컴파일러를 사용하려면, stage (소스 트리 내) 컴파일러와 std를 사용해 컴파일되는 stage 컴파일러를 빌드해야 한다.
 
-
 ## 부트스트랩의 작동 구조
 
 부트스트랩의 핵심 개념은 빌드 [`Step`]이며 이들은 [`Builder::ensure`]에 의해 사슬처럼 체이닝 연결된다.
@@ -9273,7 +9152,6 @@ pub trait Step: 'static + Clone + Debug + PartialEq + Eq + Hash {
 [`Step`]: https://doc.rust-lang.org/nightly/nightly-rustc/bootstrap/core/builder/trait.Step.html
 [`Builder::ensure`]: https://doc.rust-lang.org/nightly/nightly-rustc/bootstrap/core/builder/struct.Builder.html#method.ensure
 
-
 ## 부트스트랩 내부 도구 작성하기
 
 부트스트랩 내부에서 작성 가능한 도구 유형은 3가지가 있다:
@@ -9299,8 +9177,6 @@ pub trait Step: 'static + Clone + Debug + PartialEq + Eq + Hash {
 
 도구의 유형과 무관하게,
 도구의 [`Step`] 구현체로부터 `ToolBuildResult`를 반환해야 하며 내부에서 `ToolBuild`를 채택해야 한다.
-
-
 
 ## 부트스트랩 디버깅하기
 
@@ -9337,7 +9213,6 @@ running: RUSTC_BOOTSTRAP="1" "/home/jyn/src/rust2/build/x86_64-unknown-linux-gnu
 
 구조화된 로그는 표준 에러 출력(`stderr`)으로 전송되는 반면, 나머지 출력 결과물들은 `<build-dir>/bootstrap-trace/<pid>` 디렉터리의 파일들로 저장된다.
 개발 편의를 위해 부트스트랩은 최신 생성된 트레이스 출력 디렉터리를 가리키는 심볼릭 링크를 `<build-dir>/bootstrap-trace/latest` 경로에 자동 생성한다.
-
 
 [tracing]: https://docs.rs/tracing/0..41/tracing/index.html
 [Chrome trace 파일]: https://www.chromium.org/developers/how-tos/trace-event-profiling-tool/
@@ -9461,7 +9336,6 @@ impl Step for Foo {
 
 아쉽게도 부트스트랩이 `rust-analyzer.linkedProjects` 구조를 띠고 있어, <https://github.com/rust-lang/rust-analyzer/issues/8521> 이슈에서 서술된 기능 미지원 사유로 인해 관련 자동완성을 획득하기 위해 `tracing` 기능을 활성화하여 부트스트랩 자체를 검사/빌드하도록 r-a에 요청할 수 없다.
 
-
 ## 컴파일러 의존성 내부의 `cfg`
 
 Rust 컴파일러는 컴파일러 자신과 순환 의존성에 빠질 수 있는 일부 외부 크레이트들을 사용한다:
@@ -9519,8 +9393,6 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(bootstrap)'] }
 이제 갱신된 크레이트를 바로 사용할 수 있게 된다.
 이 예시의 경우 컴파일러 내부에서 구형 동작을 완전히 제거했음을 의미한다.
 
-
-
 # 고수준 컴파일러 아키텍처
 
 이 가이드의 나머지 파트들에서는 컴파일러가 작동하는 방식을 다룬다.
@@ -9531,10 +9403,9 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(bootstrap)'] }
 이 파트에서는 컴파일러의 고수준 아키텍처를 조망한다.
 특히 전체 컴파일러에 영향을 주는 3가지 포괄적 설계 선택 항목인 쿼리 시스템(query system), 증분 컴파일(incremental compilation), 그리고 인터닝(interning)을 다룬다.
 
-
 ## 컴파일러 개요
 
-이 챕터는 프로그램을 컴파일하는 전체 프로세스 -- 모든 요소들이 서로 조화를 이루는 방식에 대한 내용을 다룬다.
+이 챕터는 프로그램을 컴파일하는 전체 프로세스 -- 모든 요소가 서로 조화를 이루는 방식에 대한 내용을 다룬다.
 
 Rust 컴파일러는 2가지 측면에서 특별하다: 다른 컴파일러들이 수행하지 않는 작업(예: 대여 검사 / borrow-checking)을 소스 코드에 가한다는 점과 독창적인 선택의 구현 방식(예: 쿼리)을 다수 갖추고 있다는 점이다.
 이 챕터에서 이 내용들을 차례로 설명할 것이며 가이드의 나머지 파트들에서 개별 구성요소들을 더 자세히 탐구하게 된다.
@@ -9607,11 +9478,11 @@ lexer는 작은 인터페이스를 가지며 `rustc` 내부의 진단 인프라�
 
 `HIR`은 패턴 및 완결성 검사를 위해 더한층 디슈가링된 `HIR`인 `THIR`을 거쳐, [대여 검사(borrow checking)]에 활용되는 `MIR`로 추가 로어링된다.
 
-`MIR`은 제네릭(generic)한 형태를 유지하므로, 후속 코드 생성 및 컴파일 속도를 향상시키기 위해 [MIR 레벨에서 다양한 최적화][mir-opt]를 구동한다.
+`MIR`은 제네릭(generic)한 형태를 유지하므로 후속 코드 생성 및 컴파일 속도를 향상시키기 위해 [MIR 레벨에서 다양한 최적화][mir-opt]를 구동한다.
 `LLVM-IR` 레벨보다 `MIR` 레벨에서 일부 최적화를 구동하는 것이 훨씬 수월한다.
 예를 들어 LLVM은 [`simplify_try`] `MIR` 최적화 패스가 감지해내는 패턴을 제대로 최적화하지 못하는 것으로 알려져 있다.
 
-또한 Rust 코드는 코드 생성 과정 동안 [_모노모피제이션(monomorphized)_] 과정을 거치게 되며 이는 제네릭 타입 파라미터를 구체적(concrete) 타입으로 대체하여 제네릭 코드의 개별 복사본들을 생성해 내는 것을 의미한다.
+Rust 코드는 코드 생성 과정 동안 [_모노모피제이션(monomorphized)_] 과정을 거치게 되며 이는 제네릭 타입 파라미터를 구체적(concrete) 타입으로 대체하여 제네릭 코드의 개별 복사본들을 생성해 내는 것을 의미한다.
 이를 이행하기 위해 코드를 생성할 구체적 타입 목록을 수집해야 한다.
 이를 _모노모피제이션 수집(monomorphization collection)_이라 부르며 `MIR` 레벨에서 일어난다.
 
@@ -9621,7 +9492,7 @@ lexer는 작은 인터페이스를 가지며 `rustc` 내부의 진단 인프라�
 
 다음으로 단순히 _코드 생성(code generation)_ 또는 _codegen_이라 불리는 단계를 구동한다.
 [코드 생성 단계][codegen]는 소스의 고수준 표현식들이 실행 가능한 바이너리로 전환되는 순간이다.
-`rustc`는 코드 생성을 위해 LLVM을 내부 활용하므로, 첫 번째 단계는 `MIR`을 `LLVM-IR`로 전환하는 것이다.
+`rustc`는 코드 생성을 위해 LLVM을 내부 활용하므로 첫 번째 단계는 `MIR`을 `LLVM-IR`로 전환하는 것이다.
 이 지점에서 `MIR`이 실제 모노모피제이션(단일형화)된다.
 `LLVM-IR`이 LLVM으로 전달되면 LLVM은 그 위에서 더 많은 최적화를 수행하여 추가적인 저수준 타입 및 어노테이션이 부여된 어셈블리 코드 형태의 기계어 코드(ELF 객체 또는 `WASM` 등)를 생성해 낸다.
 이후 개별 라이브러리/바이너리들이 한데 링킹되어 최종 바이너리를 생성한다.
@@ -9666,7 +9537,7 @@ lexer는 작은 인터페이스를 가지며 `rustc` 내부의 진단 인프라�
 
 작동 방식 개요
 
-컴파일러가 소스 코드에 가하는 작업들을 고수준에서 조망했으므로, 이제 이러한 작업들을 컴파일러가 *어떻게* 구동하는지에 대한 내부 작동 방식을 고수준에서 조망해 보겠다.
+컴파일러가 소스 코드에 가하는 작업들을 고수준에서 조망했으므로 이제 이러한 작업들을 컴파일러가 *어떻게* 구동하는지에 대한 내부 작동 방식을 고수준에서 조망해 보겠다.
 컴파일러가 충족하고 최적화해야 하는 수많은 제약 사항과 상충되는 목표들이 존재한다.
 예를 들어,
 
@@ -9700,7 +9571,7 @@ lexer는 작은 인터페이스를 가지며 `rustc` 내부의 진단 인프라�
 
 대다수의 컴파일러와 마찬가지로 `rustc`도 연산을 용이하게 처리하기 위해 몇 가지 중간 표현(IR)을 채택한다.
 일반적으로 소스 코드 텍스트를 직접 다루는 것은 매우 비효율적이며 에러를 유발하기 쉽다.
-소스 코드는 사람 친화적이면서 명확하게 전달되도록 설계되었으나, 타입 검사와 같은 구체적인 작업을 구동하기에는 부적합하다.
+소스 코드는 사람 친화적이면서 명확하게 전달되도록 설계되었으나 타입 검사와 같은 구체적인 작업을 구동하기에는 부적합하다.
 
 따라서 `rustc`를 포함한 대부분의 컴파일러는 소스 코드로부터 분석하기 용이한 형태의 IR을 구성한다.
 `rustc`는 각기 다른 목적에 맞게 최적화된 몇 가지 IR들을 구비하고 있다:
@@ -9739,15 +9610,15 @@ Rust 컴파일러가 쿼리 방식을 취하는 이유는 증분 컴파일(incre
 
 [passes]: https://github.com/rust-lang/rust/blob/e69c7306e2be08939d95f14229e3f96566fb206c/compiler/rustc_interface/src/passes.rs#L
 
-게다가 컴파일러는 원래 쿼리 시스템을 사용하도록 구축되지 않았다. 쿼리 시스템이 컴파일러에 사후 적용되었으므로 일부 파트는 아직 쿼리화되지 않았다.
-또한 LLVM은 우리의 코드가 아니므로 쿼리화되지 않았다.
+컴파일러는 원래 쿼리 시스템을 사용하도록 구축되지 않았다. 쿼리 시스템이 컴파일러에 사후 적용되었으므로 일부 파트는 아직 쿼리화되지 않았다.
+LLVM은 우리의 코드가 아니므로 쿼리화되지 않았다.
 계획은 결국 이전 섹션에 나열된 모든 단계를 쿼리화하는 것이지만 2022년 11월 기준으로 `HIR`과 `LLVM-IR` 사이의 단계만 쿼리화되어 있다.
 즉, 어휘 분석, 파싱, 이름 해소 및 매크로 확장은 전체 프로그램에 대해 한 번에 모두 수행된다.
 
 여기서 언급할 한 가지 다른 사항은 모든 것의 중심에 있는 거대한 구조체인 매우 중요한 "타이핑 문맥(typing context)" [`TyCtxt`]인다.
 (이 이름은 주로 역사적인 이유에서 유래했다는 점에 유의하라. 이는 타입 이론의 `Γ` 또는 `Δ`의 의미에서의 "타이핑 문맥"이 _아니다_. 소스 코드의 구조체 이름이 그것이기 때문에 이름이 유지된다.) 모든 쿼리는 [`TyCtxt`] 타입의 메서드로 정의되며 메모리 내 쿼리 캐시도 그곳에 저장된다.
 코드에서는 보통 타이핑 문맥의 핸들인 `tcx`라는 변수가 존재한다.
-또한 `'tcx`라는 이름의 라이프타임도 보게 될 텐데, 이는 무언가가 [`TyCtxt`]의 라이프타임에 묶여 있음을 의미한다 (보통 그곳에 저장되거나 인터닝됨).
+`'tcx`라는 이름의 라이프타임도 보게 될 텐데, 이는 무언가가 [`TyCtxt`]의 라이프타임에 묶여 있음을 의미한다 (보통 그곳에 저장되거나 인터닝됨).
 
 [`TyCtxt`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TyCtxt.html
 
@@ -9759,9 +9630,9 @@ For more information about queries in the compiler, see [the queries chapter][qu
 
 타입은 Rust에서 매우 중요하며 수많은 컴파일러 분석의 핵심을 형성한다.
 (사용자 프로그램의) 타입을 나타내는 (컴파일러 내부의) 메인 타입은 [`rustc_middle::ty::Ty`][ty]인다.
-이것은 매우 중요해서 [`ty::Ty`][ty]에 대한 전체 챕터를 구비하고 있으나, 지금은 이것이 존재하며 rustc가 타입을 표현하는 방식이라는 점만 언급하고자 한다!
+이것은 매우 중요해서 [`ty::Ty`][ty]에 대한 전체 챕터를 구비하고 있으나 지금은 이것이 존재하며 rustc가 타입을 표현하는 방식이라는 점만 언급하고자 한다!
 
-또한 [`rustc_middle::ty`] 모듈이 앞서 언급한 [`TyCtxt`] 구조체를 정의한다는 점에 유의하라.
+[`rustc_middle::ty`] 모듈이 앞서 언급한 [`TyCtxt`] 구조체를 정의한다는 점에 유의하라.
 
 [ty]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.Ty.html
 [`rustc_middle::ty`]: https://doc.rust-lang.org/beta/nightly-rustc/rustc_middle/ty/index.html
@@ -9791,7 +9662,7 @@ code generation.
 이 과정을 [_부트스트래핑_]이라 부른다.
 
 부트스트래핑은 수많은 유의미한 시사점을 가져온다.
-예를 들어 Rust의 가장 주요한 사용자 중 하나가 바로 Rust 컴파일러 자신임을 의미하므로, 우리는 자신이 만든 소프트웨어를 끊임없이 실전 테스트("자신의 개사료 먹기 / eating our own dogfood")하고 있는 셈이다.
+예를 들어 Rust의 가장 주요한 사용자 중 하나가 바로 Rust 컴파일러 자신임을 의미하므로 우리는 자신이 만든 소프트웨어를 끊임없이 실전 테스트("자신의 개사료 먹기 / eating our own dogfood")하고 있는 셈이다.
 
 부트스트래핑에 대한 세부사항은 [가이드의 부트스트래핑 섹션][rustc-bootstrap]을 참조하라.
 
@@ -9863,10 +9734,9 @@ code generation.
  - 이 단계를 통해 모노모피제이션이 일어나며 1개 codegen unit을 위한 `LLVM-IR`을 생성한다. 이후 백그라운드 스레드를 구동해 LLVM을 실행하며 추후 조인되어야 한다.
  - 모노모피제이션은 [`FunctionCx::monomorphize`](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/mir/struct.FunctionCx.html#method.monomorphize) 및 [`rustc_codegen_ssa::base::codegen_instance `](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/base/fn.codegen_instance.html)를 통해 지연(lazy) 구동된다.
 
-
 ## 컴파일러 소스의 고수준 개요
 
-컴파일러가 [어떤 작업을 수행하는지 확인][orgch]했으므로, rustc 소스 코드가 거주하는 [`rust-lang/rust`] 저장소의 구조를 살펴본다.
+컴파일러가 [어떤 작업을 수행하는지 확인][orgch]했으므로 rustc 소스 코드가 거주하는 [`rust-lang/rust`] 저장소의 구조를 살펴본다.
 
 [`rust-lang/rust`]: https://github.com/rust-lang/rust
 
@@ -9880,12 +9750,12 @@ code generation.
 
 저장소는 3가지 주요 디렉터리로 구성된다:
 
-- [`compiler/`] 디렉터리는 `rustc` 소스 코드를 포함한다. 컴파일러를 이루는 수많은 크레이트들로 구성된다.
- 
+- [`compiler/`] 디렉터리는 `rustc` 소스 코드를 포함한다. 컴파일러를 이루는 수많은 크레이트로 구성된다.
+
 - [`library/`] 디렉터리는 표준 라이브러리들([`core`], [`alloc`], [`std`], [`proc_macro`], [`test`])과 Rust 런타임([`backtrace`], [`rtstartup`], [`lang_start`])을 포함한다.
- 
+
 - [`tests/`] 디렉터리는 컴파일러 테스트들을 포함한다.
- 
+
 - [`src/`] 디렉터리는 [`rustdoc`], [`clippy`], [`cargo`], 빌드 시스템, 언어 문서 등의 소스 코드를 포함한다.
 
 [`alloc`]: https://github.com/rust-lang/rust/tree/HEAD/library/alloc
@@ -9951,7 +9821,7 @@ cargo tree --package rustc_driver
 
 의존성 트리의 최하단에는 전체 컴파일러에 의해 널리 사용되는 소수의 크레이트들(예: [`rustc_span`])이 거주한다. 컴파일 프로세스의 매우 초기 단계들(예: [파싱 및 추상 구문 트리(`AST`)][parser])은 이러한 최하단 크레이트들에만 의존한다.
 
-[`AST`][parser]가 구축되고 여타 조기 분석이 완수된 후, 컴파일러의 [쿼리 시스템][query]이 초기화 배치된다. 쿼리 시스템은 함수 포인터를 활용하는 영리한 방식으로 구현되어 있다. 이를 통해 크레이트 간의 강한 의존성을 차단하여 더 많은 병렬 컴파일을 가능하게 만들어 준다. 쿼리 시스템은 [`rustc_middle`] 내에 정의되어 있으므로, 컴파일러의 거의 모든 후속 구성요소들이 이 크레이트에 의존한다. 이 크레이트는 실제로 매우 거대하여 긴 컴파일 타임을 유발한다. 이를 일부 분리해 내기 위한 시도들이 지속되어 왔다. 또 다른 부작용으로 연관 기능들이 서로 다른 크레이트들에 산재되는 현상이 발생하기도 한다. 예를 들어 린팅(linting) 기능은 크레이트 초반 파트들, [`rustc_lint`], [`rustc_middle`] 및 기타 장소들 전반에 걸쳐 분산되어 존재한다.
+[`AST`][parser]가 구축되고 여타 조기 분석이 완수된 후, 컴파일러의 [쿼리 시스템][query]이 초기화 배치된다. 쿼리 시스템은 함수 포인터를 활용하는 영리한 방식으로 구현되어 있다. 이를 통해 크레이트 간의 강한 의존성을 차단하여 더 많은 병렬 컴파일을 가능하게 만들어 준다. 쿼리 시스템은 [`rustc_middle`] 내에 정의되어 있으므로 컴파일러의 거의 모든 후속 구성요소들이 이 크레이트에 의존한다. 이 크레이트는 실제로 매우 거대하여 긴 컴파일 타임을 유발한다. 이를 일부 분리해 내기 위한 시도들이 지속되어 왔다. 또 다른 부작용으로 연관 기능들이 서로 다른 크레이트들에 산재되는 현상이 발생하기도 한다. 예를 들어 린팅(linting) 기능은 크레이트 초반 파트들, [`rustc_lint`], [`rustc_middle`] 및 기타 장소들 전반에 걸쳐 분산되어 존재한다.
 
 이상적으로는 소수의 결합도가 높은 크레이트 구조로 정리하고 증분 및 병렬 컴파일을 통해 컴파일 타임을 적정 수준으로 유지하는 것이 바람직하다. 그러나 아직 증분 및 병렬 컴파일이 그 수준에 도달하지 못했기 때문에 크레이트를 개별 분할하는 방식이 지금까지의 해결책으로 기능해 왔다.
 
@@ -9964,7 +9834,7 @@ cargo tree --package rustc_driver
 
 [`rustdoc`]의 핵심 로직 대부분은 [`librustdoc`]에 위치한다. 그러나 [`rustdoc`] 바이너리 자체는 [`src/tools/rustdoc`] 경로에 거주하며 [`rustdoc::main`]을 호출하는 것 외에 별도 작업을 직접 수행하지는 않는다.
 
-또한 문서 생성을 위한 `JavaScript` 및 `CSS` 파일들이 [`src/tools/rustdoc-js`] 및 [`src/tools/rustdoc-themes`]에 들어 있다. `--output-format=json` 옵션을 위한 타입 정의는 [`src/rustdoc-json-types`] 경로의 별도 크레이트에 들어 있다.
+문서 생성을 위한 `JavaScript` 및 `CSS` 파일들이 [`src/tools/rustdoc-js`] 및 [`src/tools/rustdoc-themes`]에 들어 있다. `--output-format=json` 옵션을 위한 타입 정의는 [`src/rustdoc-json-types`] 경로의 별도 크레이트에 들어 있다.
 
 [`rustdoc`]에 대해 더 자세한 내용은 [이 챕터][rustdoc-chapter]를 참조하라.
 
@@ -9978,7 +9848,7 @@ cargo tree --package rustc_driver
 
 ### 테스트
 
-상기 언급된 모든 요소들에 대한 테스트 수트는 [`tests/`] 디렉터리에 위치한다. 테스트 수트에 대한 세부사항은 [이 챕터][testsch]를 참조하라.
+상기 언급된 모든 요소에 대한 테스트 수트는 [`tests/`] 디렉터리에 위치한다. 테스트 수트에 대한 세부사항은 [이 챕터][testsch]를 참조하라.
 
 테스트 하네스(harness)는 [`src/tools/compiletest/`][`compiletest/`] 디렉터리에 위치한다.
 
@@ -9986,7 +9856,7 @@ cargo tree --package rustc_driver
 
 ### 빌드 시스템
 
-저장소 내에는 전체 Rust 배포판을 빌드하고 테스트하는 작업과 더불어 컴파일러, 표준 라이브러리, [`rustdoc`] 등을 빌드하기 위한 수많은 도구들이 포함되어 있다.
+저장소 내에는 전체 Rust 배포판을 빌드하고 테스트하는 작업과 더불어 컴파일러, 표준 라이브러리, [`rustdoc`] 등을 빌드하기 위한 수많은 도구가 포함되어 있다.
 
 가장 주된 핵심 도구 중 하나는 [`src/bootstrap/`]이다. 부트스트래핑에 대한 세부사항은 [이 챕터][bootstch]를 참조하라. 빌드 과정에서 [`src/tools/`] 하위의 [`tidy/`] 또는 [`compiletest/`]와 같은 다른 도구들도 함께 활용될 수 있다.
 
@@ -10013,7 +9883,6 @@ cargo tree --package rustc_driver
 - `src/doc`: 몇몇 서브모듈 북을 포함하여 다양한 문서들.
 - `src/etc`: 기타 유틸리티 스크립트들.
 
-
 ## 쿼리: 수요 기반 컴파일
 
 [컴파일러 개요] 단원에서 서술된 바와 같이, Rust 컴파일러는 전통적인 "패스 기반(pass-based)" 구조에서 "수요 기반(demand-driven)" 시스템으로 계속해서 전환을 이행해 오고 있다.
@@ -10026,7 +9895,7 @@ cargo tree --package rustc_driver
 [컴파일러 개요]: #queries
 
 쿼리 실행은 *메모이제이션(memoized)*된다. 쿼리를 최초 호출할 때 실제 연산을 구동하지만 그 다음 호출 시에는 해시테이블 캐시로부터 즉각 결과를 반환한다.
-나아가 쿼리 실행은 *증분 연산(incremental computation)*과 완벽하게 부합한다; 직관적인 메커니즘은 쿼리를 호출할 때 디스크에 저장된 데이터를 로드함으로써 결과를 *반환*받을 수 있다는 점이다.
+쿼리 실행은 *증분 연산(incremental computation)*과 완벽하게 부합한다; 직관적인 메커니즘은 쿼리를 호출할 때 디스크에 저장된 데이터를 로드함으로써 결과를 *반환*받을 수 있다는 점이다.
 
 궁극적으로 컴파일러의 전체 제어 흐름이 쿼리에 의해 완전히 주도되기를 지향한다.
 크레이트에 대한 컴파일을 구동하는 최고위 최상단 쿼리(`compile`)가 존재하고 이 쿼리가 *마지막 단계*부터 시작하여 해당 크레이트에 대한 정보들을 연쇄적으로 요구하는 양상이다.
@@ -10053,7 +9922,6 @@ cargo tree --package rustc_driver
 ```rust
 let ty = tcx.type_of(some_def_id);
 ```
-
 
 ### 컴파일러의 쿼리 실행 방식
 
@@ -10316,7 +10184,6 @@ query type_of(key: DefId) -> Ty<'tcx> { ... }
 [Incremental Compilation Beta]: https://internals.rust-lang.org/t/incremental-compilation-beta/4721
 [Incremental Compilation Announcement]: https://blog.rust-lang.org/2016/09/08/incremental.html
 
-
 ### 쿼리 평가 모델 상세
 
 이 챕터는 쿼리가 기반을 두고 있는 추상 모델에 대해 심층적으로 다룬다.
@@ -10335,7 +10202,7 @@ query type_of(key: DefId) -> Ty<'tcx> { ... }
  - 쿼리가 생성할 결과의 종류를 지정하는 결과 타입 (Result type)
  - 연산 결과가 데이터베이스 캐시에 아직 존재하지 않을 때 결과를 어떻게 계산할지 명시하는 함수인 "프로바이더 (Provider)"
 
-예를 들어 `type_of` 쿼리의 이름은 `type_of`이고, 쿼리 키는 타입을 알고 싶어 하는 아이템을 식별하는 `DefId`이며 결과 타입은 `Ty<'tcx>`이고, 프로바이더는 쿼리 키와 데이터베이스의 나머지 항목에 대한 접근권이 부여될 때 키가 식별하는 아이템의 타입을 연산할 수 있는 함수이다.
+예를 들어 `type_of` 쿼리의 이름은 `type_of`이고 쿼리 키는 타입을 알고 싶어 하는 아이템을 식별하는 `DefId`이며 결과 타입은 `Ty<'tcx>`이고 프로바이더는 쿼리 키와 데이터베이스의 나머지 항목에 대한 접근권이 부여될 때 키가 식별하는 아이템의 타입을 연산할 수 있는 함수이다.
 
 따라서 어떤 의미에서 쿼리는 쿼리 키를 대응하는 결과로 매핑하는 함수에 지나지 않는다. 단 사운드성(soundness)을 담보하기 위해 몇 가지 제한 조건이 적용되어야 한다:
 
@@ -10345,8 +10212,6 @@ query type_of(key: DefId) -> Ty<'tcx> { ... }
 
 데이터베이스는 쿼리를 호출함으로써 느긋하게(lazily) 구축된다. 쿼리 프로바이더들은 다른 쿼리들을 호출할 것이며 그 쿼리들의 결과는 이미 캐싱되어 있거나 다른 쿼리 프로바이더를 호출함으로써 연산될 것이다. 이러한 쿼리 프로바이더 호출들은 개념적으로 방향성 비순환 그래프(DAG, directed acyclic graph)를 형성하며 그 리프(leaf) 노드들에는 쿼리 컨텍스트가 생성될 때 이미 알려진 입력 값들이 위치한다.
 
-
-
 #### 캐싱/메모이제이션
 
 쿼리 호출의 결과는 "메모이제이션(memoized)"되며 이는 쿼리 컨텍스트가 내부 테이블에 결과를 캐싱해 두고 동일한 쿼리 키로 쿼리가 재호출될 때 프로바이더를 재구동하는 대신 캐시로부터 결과를 즉각 반환함을 의미한다.
@@ -10354,8 +10219,6 @@ query type_of(key: DefId) -> Ty<'tcx> { ... }
 이러한 캐싱은 쿼리 엔진의 효율성을 보장하기 위한 핵심 요소이다. 메모이제이션이 없더라도 시스템의 사운드성(즉 동일 결과 출력)은 유지되겠지만 동일한 연산이 거듭 반복 구동되어 심각한 성능 저하가 발생할 것이다.
 
 메모이제이션은 쿼리 프로바이더가 순수 함수여야 하는 가장 주된 사유이다. 프로바이더 함수 호출이 각 호출마다 다른 결과들을 낼 수 있다면(전역 가변 상태 등에 접근하여), 해당 결과를 메모이제이션 캐싱하는 것이 불가능해지기 때문이다.
-
-
 
 #### 입력 데이터
 
@@ -10366,7 +10229,6 @@ query type_of(key: DefId) -> Ty<'tcx> { ... }
 입력 데이터가 없다면 쿼리들은 연산의 기점이 되는 대상을 상실하게 된다 (쿼리 프로바이더는 오직 타 쿼리들과 컨텍스트에만 접근할 수 있을 뿐 외부 상태나 정보에는 접근할 수 없음을 유념하라).
 
 쿼리 프로바이더 관점에서 입력 데이터와 타 쿼리의 연산 결과는 완전히 동일하게 보인다: 단지 컨텍스트에게 "X의 값을 나에게 다오"라고 요청할 뿐이다. 입력 데이터가 불변 상태이므로 프로바이더는 쿼리 결과와 마찬가지로 다른 쿼리 호출 동안에 동일한 상태가 유지됨에 의존할 수 있다.
-
 
 #### 쿼리들의 대표적 실행 트레이스 예시
 
@@ -10414,13 +10276,11 @@ fn type_check_crate_provider(tcx, _key: ()) {
 // (x) 표기는 호출 실행 순서를 의미함
 ```
 
-또한 쿼리 결과가 캐시로부터 자주 읽힐 수 있음을 확인할 수 있다:
+쿼리 결과가 캐시로부터 자주 읽힐 수 있음을 확인할 수 있다:
 `type_of(bar)`는 `type_check_item(foo)`에 의해 연산되었으므로 `type_check_item(bar)`가 해당 결과를 필요로 할 때 이미 캐시 내에 존재하게 된다.
 
 쿼리 결과들은 쿼리 컨텍스트가 살아있는 동안 계속 캐싱되어 유지된다.
 따라서 컴파일러 드라이버가 나중에 또 다른 쿼리를 호출하더라도 상기 그래프는 그대로 유지되어 이미 구동된 쿼리들이 재구동되지 않는다.
-
-
 
 #### 순환 사이클
 
@@ -10438,22 +10298,18 @@ fn cyclic_query_provider(tcx, key) -> u32 {
 
 한때 컴파일러는 "순환 복구(cycle recovery)" 개념을 보유하여 쿼리 구동을 "시도"하고 순환이 유발되면 다른 방식으로 우회 이행하도록 시도했다. 그러나 이것의 이론적 영향(특히 증분 컴파일과 연관하여)이 모호하다는 이유로 나중에 삭제되었다.
 
-
-
 #### "훔치기" 쿼리
 
 일부 쿼리들은 그 결과가 `Steal<T>` 구조체로 감싸져 있다. 이들 쿼리는 한 가지 예외를 제외하고 일반 쿼리와 정확히 동일하게 동작한다: 이들의 결과는 어느 시점에 캐시로부터 "훔쳐지는(stolen)" 것으로 간주되어 프로그램의 다른 영역이 그 소유권을 완전히 이전받아 캐시를 통한 결과 접근이 더 이상 불가능해짐을 의미한다.
 
 이 훔치기 메커니즘은 순전히 성능 최적화 목적으로 존재하는데, 일부 결과 값들(예: 함수의 MIR)을 클론하는 비용이 너무 막대하기 때문이다. 결과 훔치기가 쿼리 결과는 불변이어야 한다는 조건을 위반하는 것처럼 보이지만(어쨌든 캐시로부터 결과 값을 밖으로 빼내는 셈이므로), 이 가변 상태 변경을 사용자가 관찰할 수 없는 한 사운드성에는 문제가 없다. 이는 다음 2가지 조치로 달성된다:
 
-- 결과가 훔쳐지기 전에 해당 결과를 읽어야 할 가능성이 있는 모든 쿼리들을 사전에 수동으로 미리 실행시켜 둔다. 이 쿼리들을 직접 호출해 주는 방식으로 이행된다.
+- 결과가 훔쳐지기 전에 해당 결과를 읽어야 할 가능성이 있는 모든 쿼리을 사전에 수동으로 미리 실행시켜 둔다. 이 쿼리들을 직접 호출해 주는 방식으로 이행된다.
 - 이미 훔쳐진 결과에 쿼리가 접근하려 시도할 때마다 ICE(Internal Compiler Error)를 발생시켜 실수가 묵인되지 않도록 처리한다.
 
 이는 수동 개입이 요구되므로 이상적인 구성 방식은 아니며 특정 결과를 접근할 쿼리들이 명확히 알려져 있는 경우에만 매우 절제하여 제한적으로 채택되어야 한다. 그러나 실제 운용상 훔치기 메커니즘이 큰 유지보수 부담을 초래하지는 않는 것으로 확인되었다.
 
 요약: "Steal 쿼리"는 통제된 방식으로 일부 규칙을 우회한다. 묵인되는 실수가 발생하지 않도록 촘촘한 감시 장치가 마련되어 있다.
-
-
 
 ### 증분 컴파일
 
@@ -10467,7 +10323,7 @@ fn cyclic_query_provider(tcx, key) -> u32 {
 [DAG]: https://en.wikipedia.org/wiki/Directed_acyclic_graph
 > **참고**: 쿼리를 단순히 쿼리의 정의로 생각할 수도 있다.
 > 함수와 유사하여 호출할 수 있고 캐싱된 결과를 반환하거나 실제로 코드를 실행하는 무언가로 말이다.
-> 
+>
 > 요약하자면, 여기서 쿼리라는 단어는 단순히 쿼리의 정의만을 의미하는 것이 아니라 주어진 인자를 가진 특정 쿼리 인스턴스를 의미하기도 한다.
 
 그렇다면 컴파일러의 다음 구동 시 쿼리의 재실행을 회피하기 위해 이러한 쿼리 결과들을 때때로 재사용할 수 있다. 각 쿼리에 **색상(color)**을 할당함으로써 이를 이행한다:
@@ -10525,7 +10381,7 @@ fn main_query(tcx) {
 
 #### 기본 알고리즘 개선 사항
 
-기본 알고리즘 설명에서 컴파일이 완료될 때 구동된 모든 쿼리의 결과를 저장한다고 서술했다. 그러나 실제 운용상 이는 막대한 낭비가 될 수 있다 -- 수많은 결과들은 재연산하는 비용이 매우 저렴하며 그 결과들을 직렬화하고 역직렬화하는 것이 특별한 이점을 주지 못하기 때문이다. 실제 개발 시 이행하는 방식은 구동했던 모든 하위 쿼리들의 **해시(hashes)**를 저장하는 것이다. 그리고 엄선된 특정 케이스들에 대해서만 결과 값을 **함께** 저장한다.
+기본 알고리즘 설명에서 컴파일이 완료될 때 구동된 모든 쿼리의 결과를 저장한다고 서술했다. 그러나 실제 운용상 이는 막대한 낭비가 될 수 있다 -- 수많은 결과은 재연산하는 비용이 매우 저렴하며 그 결과들을 직렬화하고 역직렬화하는 것이 특별한 이점을 주지 못하기 때문이다. 실제 개발 시 이행하는 방식은 구동했던 모든 하위 쿼리들의 **해시(hashes)**를 저장하는 것이다. 그리고 엄선된 특정 케이스들에 대해서만 결과 값을 **함께** 저장한다.
 
 이것이 증분 알고리즘이 노드의 **결과** 연산과 (결과 값이 없어도 자주 판단 가능한) 노드의 **색상** 연산을 명확히 분리하는 사유이다. 노드의 결과 연산은 다음과 같은 단순 알고리즘으로 이행된다:
 
@@ -10542,7 +10398,6 @@ fn main_query(tcx) {
 
 [edge]: https://en.wikipedia.org/wiki/Glossary_of_graph_theory_terms#edge
 [initial-design]: https://github.com/nikomatsakis/rustc-on-demand-incremental-design-doc/blob/master/0000-rustc-on-demand-and-incremental.md
-
 
 ### 증분 컴파일 세부사항
 
@@ -10571,14 +10426,14 @@ fn main_query(tcx) {
   Hir(bar) <--- type_of(bar) <--- type_check_item(bar) <-------+
 ```
 
-한 쿼리에서 다른 쿼리로의 모든 접근이 쿼리 컨텍스트를 거쳐야 하므로, 이러한 접근을 기록하여 메모리 상에 실제로 이 의존성 그래프를 구축할 수 있다.
+한 쿼리에서 다른 쿼리로의 모든 접근이 쿼리 컨텍스트를 거쳐야 하므로 이러한 접근을 기록하여 메모리 상에 실제로 이 의존성 그래프를 구축할 수 있다.
 의존성 추적이 활성화된 상태에서 컴파일이 완료되면, 어떤 쿼리가 호출되었는지(그래프의 노드)와 각 호출에서 어떤 다른 쿼리 또는 입력이 결과 계산에 사용되었는지(그래프의 엣지)를 알 수 있다.
 
 이제 `bar`의 HIR이 이전과 달라지도록 프로그램의 소스 코드를 변경했다고 가정해 보자.
 목표는 다른 모든 쿼리의 캐싱된 결과를 재사용하면서 실제로 변경의 영향을 받는 쿼리만 재연산하는 것이다.
 의존성 그래프가 주어지면 정확히 그렇게 할 수 있다.
 주어진 쿼리 호출에 대해 그래프는
-연산 결과를 가져오기 위해 어떤 데이터가 입력되었는지 알려주므로, 변경된 대상을 만날 때까지 엣지를 따라가기만 하면 된다.
+연산 결과를 가져오기 위해 어떤 데이터가 입력되었는지 알려주므로 변경된 대상을 만날 때까지 엣지를 따라가기만 하면 된다.
 변경 대상을 만나지 못했다면 해당 쿼리는 캐시 내에 이미 보관된 결과와 완전히 동일하게 평가될 것임을 확실히 알 수 있다.
 
 앞서 서술했던 `type_of(foo)` 호출을 예로 들어보면, 입력 항목으로 통하는 엣지를 거슬러 올라감으로써 캐싱된 결과가 여전히 유효한지 검사할 수 있다.
@@ -10590,8 +10445,6 @@ fn main_query(tcx) {
 결과적으로 `type_of(bar)`의 연산 결과는 캐시에 보관된 내용과 달라졌을 *가능성*이 있으며 이어서 파급적으로 `type_check_item(foo)`의 결과 또한 변경되었을 *가능성*이 존재하게 된다.
 따라서 `type_check_item(foo)`를 재실행하게 되고 이는 다시 최신의 `Hir(bar)` 버전을 읽어들임으로써 최신 결과를 출력할 `type_of(bar)`의 재실행을 유발한다.
 마찬가지로 `type_of(bar)`의 결과가 달라졌을 수 있으므로 `type_check_item(bar)` 또한 재실행한다.
-
-
 
 #### 기본 알고리즘의 문제점: 위양성
 
@@ -10611,8 +10464,6 @@ fn main_query(tcx) {
 
 아쉽게도 컴파일러 내부의 실제 쿼리들 전반에는 이와 같은 케이스들이 다수 상재해 있어, 입력에 가해진 아주 작은 변경이 잠재적으로 출력 바이너리의 거대한 파트에 영향을 주게 된다.
 결과적으로 변경 감지 시스템을 훨씬 더 똑똑하고 정확하게 개선해야만 했다.
-
-
 
 #### 정확도 향상: 적-녹 알고리즘
 
@@ -10692,8 +10543,6 @@ fn try_mark_green(tcx, current_node) -> bool {
 구동 후에도 여전히 녹색이 아니라면 비로소 쿼리 프로바이더를 구동하여 결과를 재연산한다.
 쿼리를 재연산하는 과정에서 다시 타 쿼리들이 재귀 호출될 수 있으며 이는 의존 항목들을 대상으로 `try_mark_green()` 알고리즘이 재귀적으로 구동됨을 의미한다.
 
-
-
 #### 실세계의 문제: 영속성이 초래하는 제반 복잡성
 
 상기 섹션들은 증분 컴파일을 이행하기 위한 근본 알고리즘을 설명했다. 그러나 컴파일러 프로세스는 구동이 완수된 후 종료되면서 쿼리 컨텍스트와 결과 캐시를 메모리 상에서 소멸시키기 때문에, 다음 컴파일 세션이 이를 활용할 수 있도록 디스크에 데이터를 영속(persist) 저장해야만 한다.
@@ -10703,7 +10552,7 @@ fn try_mark_green(tcx, current_node) -> bool {
 - 후속 컴파일 세션은 임의의 소스 변경이 적용된 완전히 새로운 코드로 구동을 시작한다.
  전역 순차 카운터로부터 생성되는 모든종류의 ID와 인덱스들(`NodeId`, `DefId` 등)이 위치 이동(shift)을 겪었을 수 있으며 디스크에 영속 보관된 결과 내의 숫자 ID/인덱스가 신규 컴파일 세션에서 완전히 다른 대상을 가리킬 수 있어 즉각 재사용이 불가능해진다.
 
-- 디스크에 데이터를 영속 저장하는 작업 자체에 막대한 비용이 수반되므로, 미세한 정보 조각들 하나하나까지 전부 컴파일 세션 사이에 캐싱하는 것은 불가능하다.
+- 디스크에 데이터를 영속 저장하는 작업 자체에 막대한 비용이 수반되므로 미세한 정보 조각들 하나하나까지 전부 컴파일 세션 사이에 캐싱하는 것은 불가능하다.
  비싼 (역)직렬화 과정을 통과해야 하는 복잡한 구조체보다 고정 크기의 단순 데이터(plain-old-data)를 보관하는 것이 선호된다.
 
 이어지는 섹션들은 컴파일러가 이러한 이슈들을 어떻게 해결하는지 설명한다.
@@ -10725,7 +10574,7 @@ ID 할당은 보통 결정론적(deterministic)이다.
 예를 들어 `std::collections`에 신규 함수를 추가하더라도 `std::collections::HashMap`은 여전히 `std::collections::HashMap`으로 고정 보존된다.
 `DefPath`는 소스 코드 변경에 대해 "안정(stable)"적인 반면 `DefId`는 그렇지 않다.
 
-또한 `DefPath`에 대해 128비트 해시 값을 취한 `DefPathHash`가 존재한다.
+`DefPath`에 대해 128비트 해시 값을 취한 `DefPathHash`가 존재한다.
 두 항목은 동일한 정보를 담고 있으며 `Copy`를 지원하고 독립적이어서 다루기 수월한 `DefPathHash`를 컴파일러 내부에서 주로 사용한다.
 
 이 식별자 안정성 원칙은 디스크 캐시 데이터를 소스 코드 변경에 강건하게 만드는 데 채택된다.
@@ -10733,8 +10582,6 @@ ID 할당은 보통 결정론적(deterministic)이다.
 
 자체 `DefId`를 가지지 않는 HIR 구성요소들을 식별하는 데 사용되는 `HirId` 또한 이러한 안정적인 ID 중 하나이다.
 이는 (개념적으로) `DefPath`와 `LocalId`의 쌍으로 구성되며 `LocalId`는 소유자(`hir::Item` 등) 내부에서 지역적으로 대상(`hir::Expr` 등)을 식별한다. 소유자가 다른 위치로 이동하더라도 내부 `LocalId`들은 변함없이 유지된다.
-
-
 
 ##### 쿼리 결과 변경 검사: `StableHash`와 `Fingerprint`
 
@@ -10758,7 +10605,7 @@ ID 할당은 보통 결정론적(deterministic)이다.
 
 다음 단계는 의존성 그래프와 함께 이러한 핑거프린트들을 보관하는 것이다.
 핑거프린트는 단순 복사 가능한 바이트에 지나지 않으므로 저렴하다.
-또한 의존성 그래프와 함께 핑거프린트 전체 세트를 로드하는 것도 저렴하다.
+의존성 그래프와 함께 핑거프린트 전체 세트를 로드하는 것도 저렴하다.
 
 이제 적-녹 표식이 결과의 변경 여부를 검사해야 하는 시점에 도달하면, (이미 로드된) 이전 핑거프린트를 신규 결과의 핑거프린트와 단순 비교하면 된다.
 
@@ -10774,7 +10621,6 @@ ID 할당은 보통 결정론적(deterministic)이다.
  이것이 증분 컴파일이 비증분 컴파일보다 더 느려질 수 있는 가장 주요한 사유이다.
  우수하고 비싼 해시 함수를 강제로 채택해야 하며 해싱을 구동하는 동안 안정적인 형태로 대응 요소들을 매핑해야만 하기 때문이다.
 
-
 ##### 두 개의 `DepGraph` 이야기: 구형과 신규 (A tale of two `DepGraph`s: the old and the new)
 
 의존성 추적에 대한 최초 설명은 몇 가지 세부사항을 생략하고 넘어갔는데
@@ -10786,7 +10632,7 @@ ID 할당은 보통 결정론적(deterministic)이다.
 이는 *현재* 세션의 쿼리 키에 대응하는 *이전* dep-graph 상의 노드를 녹색으로 표식하고자 시도하고 있음을 의미한다.
 그렇다면 현재의 쿼리 키와 이전 `DepNode` 간의 이 매핑은 어떻게 수행할까?
 해답은 다시 `Fingerprint`에 있다: 의존성 그래프 상의 노드들은 쿼리 키의 핑거프린트에 의해 식별된다.
-핑거프린트가 컴파일 세션 간에 안정적으로 유지되므로, 현재 세션에서 핑거프린트를 연산함으로써 이전 세션의 의존성 그래프 내에서 대응 노드를 찾아낼 수 있다.
+핑거프린트가 컴파일 세션 간에 안정적으로 유지되므로 현재 세션에서 핑거프린트를 연산함으로써 이전 세션의 의존성 그래프 내에서 대응 노드를 찾아낼 수 있다.
 주어진 핑거프린트를 갖는 노드를 찾지 못했다면 해당 쿼리 키가 이전 세션에는 존재하지 않았던 신규 항목을 가리키고 있음을 의미한다.
 
 따라서 이전 의존성 그래프에서 dep-node를 찾아냈다면 해당 의존성 항목들(마찬가지로 이전 그래프 상의 dep-node들)을 조회하고 try-mark-green 알고리즘의 남은 단계를 이어나갈 수 있다.
@@ -10795,10 +10641,8 @@ ID 할당은 보통 결정론적(deterministic)이다.
 신규 dep-graph는 일반적인 의존성 추적 메커니즘을 통해서는 노드와 엣지를 획득할 수 없기 때문에 수동 복제를 수행해야만 한다.
 추적 시스템은 실제로 쿼리를 구동하는 동안에만 엣지들을 기록할 수 있는데 -- 이미 캐싱된 결과가 존재함에도 불구하고 쿼리를 구동하는 것 자체가 우리가 회피하고자 하는 바이기 때문이다.
 
-컴파일 세션이 완료되면 변경되지 않은 모든 파트들이 구형 그래프로부터 신규 의존성 그래프로 복사되어 넘어오고 변경된 파트들은 추적 시스템에 의해 신규 그래프에 추가 배치된다.
+컴파일 세션이 완료되면 변경되지 않은 모든 파트가 구형 그래프로부터 신규 의존성 그래프로 복사되어 넘어오고 변경된 파트들은 추적 시스템에 의해 신규 그래프에 추가 배치된다.
 이 시점에 신규 그래프는 쿼리 결과 캐시와 함께 디스크로 직렬화되어 출력되며 다음 후속 컴파일 세션에서 이전 dep-graph 역할을 이행하게 된다.
-
-
 
 ##### 깜빡 잊은 것은 없는가?: 캐시 프로모션
 
@@ -10819,8 +10663,6 @@ ID 할당은 보통 결정론적(deterministic)이다.
 이러한 현상을 방지하기 위해 컴파일러는 "캐시 프로모션(cache promotion)"이라 불리는 작업을 이행한다: 신규 결과 캐시를 출력하기 전에 모든 녹색 dep-node들을 순회하며 해당 쿼리 결과가 메모리에 로드되어 있는지 확인하고 강제 로드시킨다.
 이 방식을 통해 결과 캐시가 불필요하게 다시 축소되는 낭비를 차단한다.
 
-
-
 ### 증분 컴파일과 컴파일러 백엔드
 
 LLVM과 연관된 컴파일러 백엔드 파트는 쿼리 시스템을 활용하지만 쿼리 자체로 구현되어 있지는 않는다.
@@ -10836,16 +10678,13 @@ LLVM과 연관된 컴파일러 백엔드 파트는 쿼리 시스템을 활용하
 
  - (C++ 객체인 불투명 특성으로 인해) LLVM 모듈에 대한 핑거프린트를 손쉽게 연산할 수 없다는 점,
 
- - 공통 결과 캐시 파일 내에 직렬화된 Rust 값들 대신 디스크 상의 비트코드 및 객체 파일들을 보관하므로, 캐싱된 값을 다루는 로직이 일반 쿼리와 상당히 다르다는 점,
+ - 공통 결과 캐시 파일 내에 직렬화된 Rust 값들 대신 디스크 상의 비트코드 및 객체 파일들을 보관하므로 캐싱된 값을 다루는 로직이 일반 쿼리와 상당히 다르다는 점,
 
  - LLVM 연동 작업은 연산 시간 및 메모리 소비 측면에서 비용이 매우 막대하므로 어떤 작업이 언제 구동되고 메모리에 얼마 동안 유지될지 엄격히 통제해야 한다는 점이다.
 
 쿼리 시스템을 확장하여 상기 상황들을 처리하는 범용 메커니즘을 갖추는 것도 가능하겠지만 지금까지는 그렇게 이행하는 이점보다 공수가 더 컸던 것으로 평가되었다.
 
-
-
 #### 쿼리 수식자
-
 
 [`rustc_middle::query::modifiers`]:
  https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/query/modifiers/index.html
@@ -10887,12 +10726,10 @@ LLVM과 연관된 컴파일러 백엔드 파트는 쿼리 시스템을 활용하
 
 [mod]: ../query.html#adding-a-new-kind-of-query
 
-
 #### 투사 쿼리 패턴
 
 이른바 "투사 쿼리(projection query)" 패턴에서 `eval_always`와 `no_hash`가 함께 결합되어 활용되는 사례를 관찰하는 것은 매우 흥미롭다.
 컴파일러의 입력 전체에 의존하는 단일 쿼리(예: 인덱싱된 HIR)가 존재하고 이 단일체(monolithic) 값으로부터 개별 값들을 투사(project)해 내는 또 다른 쿼리(예: 특정 `DefId`를 갖는 HIR 아이템)가 존재하는 상황이 자주 유발된다. 이러한 투사 쿼리들은 변경 파급을 차단하는 "방화벽(firewalls)"을 구축할 수 있도록 지원해주는데, 단일체 쿼리의 결과가 변경되더라도(매우 빈번히 일어남) 소규모 투사 항목들은 대부분 녹색으로 표식될 수 있기 때문이다.
-
 
 ```ignore
   +------------+
@@ -10916,13 +10753,11 @@ LLVM과 연관된 컴파일러 백엔드 파트는 쿼리 시스템을 활용하
 
 이 패턴은 `eval_always`와 `no_hash` 없이도 구동되지만 두 수식자를 활용해 불필요한 오버헤드를 완벽히 회피할 수 있다.
 단일체 쿼리가 컴파일러 입력의 사소한 변경에도 무조건적으로 달라지는 특성을 띤다면 `eval_always`로 표식하여 의존성 추적 비용을 즉각 차단하는 것이 합리적이다.
-또한 투사 쿼리들이 가능한 녹색 상태를 보존해 주는 책임을 이행하므로 단일체 쿼리를 `no_hash`로 표식하는 것이 항상 유리하다.
-
-
+투사 쿼리들이 가능한 녹색 상태를 보존해 주는 책임을 이행하므로 단일체 쿼리를 `no_hash`로 표식하는 것이 항상 유리하다.
 
 ### 현 시스템의 단점
 
-여전히 개선되어야 할 수많은 요소들이 존재한다.
+여전히 개선되어야 할 수많은 요소가 존재한다.
 
 #### 디스크 데이터 구조의 증분성 부족
 
@@ -10936,10 +10771,8 @@ LLVM과 연관된 컴파일러 백엔드 파트는 쿼리 시스템을 활용하
 특히 "span"(소스 위치) 정보는 변동성이 지극히 높기 때문에, 이를 쿼리 결과에 직접 포함하면 결과의 재사용 가능성이 현저히 떨어지게 된다.
 자세한 내용은 <https://github.com/rust-lang/rust/issues/47389> 이슈를 참조하라.
 
-
 [query-model]: ./query-evaluation-model-in-detail.html
 [try_mark_green]: https://doc.rust-lang.org/nightly/nightly-rustc/src/rustc_middle/dep_graph/graph.rs.html
-
 
 ### 의존성 디버깅 및 테스트
 
@@ -11016,7 +10849,7 @@ RUST_DEP_GRAPH_FILTER='-> TypeckTables & bar'
 RUST_DEP_GRAPH_FILTER='Hir & foo -> TypeckTables & bar'
 ```
 
-이 설정은 `Hir(foo)`에서 `TypeckTables(bar)`로 통하는 모든 노드들을 덤프 출력해 주며 이를 통해 잘못된 엣지의 근원지를 (희망하건대) 포착할 수 있다.
+이 설정은 `Hir(foo)`에서 `TypeckTables(bar)`로 통하는 모든 노드을 덤프 출력해 주며 이를 통해 잘못된 엣지의 근원지를 (희망하건대) 포착할 수 있다.
 
 ##### 잘못된 엣지 추적하기
 
@@ -11035,11 +10868,9 @@ Collect(bar) -> TypeckTables(bar)
 
 첫 번째 엣지가 수상해 보인다. 따라서 `RUST_FORBID_DEP_GRAPH_EDGE`를 `Hir&foo -> Collect&bar`로 설정하고 재구동한 후 백트레이스를 확인한다. 짜잔, 버그 해결!
 
-
 ### Salsa 동작 원리
 
 이 챕터는 Niko Matsakis가 [Salsa](https://github.com/salsa-rs/salsa) 프로젝트에 대해 설명한 [동영상](https://www.youtube.com/watch?v=_muY4HjSqVw)에 기초한다. 더 자세한 내용을 알아보려면 마찬가지로 Niko Matsakis가 진행한 [Salsa In More Depth](https://www.youtube.com/watch?v=i_IhACacPRY)를 시청하기를 권장한다.
-
 
 [chalk]: https://rust-lang.github.io/chalk/book/what_is_chalk.html
 
@@ -11078,7 +10909,7 @@ J <- B <--+
 
 입력 `I`가 변경될 때 파생된 값 `A`도 변경될 수 있다. `I`, `A` 또는 `A`/`I`로부터 파생된 그 어떤 값에도 의존하지 않는 파생 값 `B`는 변경 대상이 아니다. 따라서 Salsa는 다시 재연산할 필요 없이 과거 `B`에 대해 수행되었던 연산 결과를 재사용할 수 있다.
 
-또한 연산이 일찍 종료(terminate early)될 수 있다. 상기 동일 그래프를 유지하며 입력 `I`가 변경되었으나(입력 `J`는 안 됨) `A`를 재연산할 때 `A`의 값이 이전 연산 대비 변경되지 않은 것으로 판별되었다고 가정해 보자. `C`의 두 직접 입력인 `A`와 `B` 모두 변경되지 않았으므로 `C`의 변경 필요 여부를 검사할 필요가 소멸하여 "조기 종료(early termination)"로 이어진다.
+연산이 일찍 종료(terminate early)될 수 있다. 상기 동일 그래프를 유지하며 입력 `I`가 변경되었으나(입력 `J`는 안 됨) `A`를 재연산할 때 `A`의 값이 이전 연산 대비 변경되지 않은 것으로 판별되었다고 가정해 보자. `C`의 두 직접 입력인 `A`와 `B` 모두 변경되지 않았으므로 `C`의 변경 필요 여부를 검사할 필요가 소멸하여 "조기 종료(early termination)"로 이어진다.
 
 #### 핵심 Salsa 개념
 
@@ -11088,9 +10919,9 @@ J <- B <--+
 
 ##### 데이터베이스
 
-데이터베이스는 기본적으로 전체 연산을 이행하는 컨텍스트로서, Salsa의 내부 상태, 각 쿼리의 모든 중간 값들, 그리고 연산에 요구되는 기타 모든 요소들을 보관 저장하는 용도이다. 데이터베이스가 구축되기 전 라이브러리가 실행할 모든 쿼리들을 알고 있어야 하지만 단일 장소에 전부 명시될 필요는 없다.
+데이터베이스는 기본적으로 전체 연산을 이행하는 컨텍스트로서, Salsa의 내부 상태, 각 쿼리의 모든 중간 값들, 그리고 연산에 요구되는 기타 모든 요소을 보관 저장하는 용도이다. 데이터베이스가 구축되기 전 라이브러리가 실행할 모든 쿼리을 알고 있어야 하지만 단일 장소에 전부 명시될 필요는 없다.
 
-데이터베이스가 형성된 후, 함수와 매우 유사한 쿼리들을 통해 접근할 수 있다. 각 쿼리의 결과가 데이터베이스에 보관되므로, 쿼리가 `N`번 호출되면 (입력이 재연산을 요구하는 방식으로 변경되지 않은 한) 쿼리를 재연산하지 않고 `N`개의 **클론된(cloned)** 결과를 반환한다.
+데이터베이스가 형성된 후, 함수와 매우 유사한 쿼리들을 통해 접근할 수 있다. 각 쿼리의 결과가 데이터베이스에 보관되므로 쿼리가 `N`번 호출되면 (입력이 재연산을 요구하는 방식으로 변경되지 않은 한) 쿼리를 재연산하지 않고 `N`개의 **클론된(cloned)** 결과를 반환한다.
 
 각 입력 쿼리(`0-key`)에 대해 "set" 메서드가 자동 생성되어 사용자가 해당 쿼리의 출력을 변경하고 사전에 메모이제이션된 값들을 잠재적으로 무효화할 수 있도록 지원한다.
 
@@ -11188,7 +11019,6 @@ fn main() {
 }
 ```
 
-
 ## rustc의 메모리 관리
 
 일반적으로 rustc는 메모리 관리 방식에 매우 세심한 주의를 기울인다.
@@ -11200,12 +11030,12 @@ fn main() {
 
 ### 아레나와 인터닝
 
-컴파일 과정 동안 *막대한 양*의 데이터 구조들이 생성되므로, 성능상의 이유로 이들을 전역 메모리 풀로부터 할당한다.
+컴파일 과정 동안 *막대한 양*의 데이터 구조들이 생성되므로 성능상의 이유로 이들을 전역 메모리 풀로부터 할당한다.
 각 구조체들은 장수명 *아레나(arena)*로부터 단 한번씩 할당된다.
 이를 _아레나 할당(arena allocation)_이라 부른다.
 이 시스템은 메모리의 할당/해제 횟수를 획기적으로 줄여준다.
-또한 타입 간의 동등성 비교를 매우 손쉽게 처리할 수 있도록 지원한다(타입에 대한 세부사항은 [이곳](#ty) 참조):
-인터닝 처리되는 각 타입 `X`에 대해 [`PartialEq for X`][peqimpl]를 구현해 두었으므로, 단순 포인터 비교만으로 동등성 검사를 구동할 수 있다.
+타입 간의 동등성 비교를 매우 손쉽게 처리할 수 있도록 지원한다(타입에 대한 세부사항은 [이곳](#ty) 참조):
+인터닝 처리되는 각 타입 `X`에 대해 [`PartialEq for X`][peqimpl]를 구현해 두었으므로 단순 포인터 비교만으로 동등성 검사를 구동할 수 있다.
 [`CtxtInterners`] 타입은 인터닝된 타입들의 맵과 아레나 자체를 보관한다.
 
 [`CtxtInterners`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.CtxtInterners.html#structfield.arena
@@ -11248,7 +11078,6 @@ tcx: TyCtxt<'tcx>
 
 확인할 수 있듯이 `TyCtxt` 타입은 수명 파라미터를 받아들인다. `'tcx`와 같은 수명을 갖는 참조를 목격했다면 그것이 아레나에 할당된 데이터(또는 어쨌든 아레나만큼 오랫동안 살아남는 데이터)를 가리키고 있음을 즉시 알 수 있다.
 
-
 #### 수명에 대한 유의사항
 
 Rust 컴파일러는 거대한 데이터 구조들([추상 구문 트리(AST)][ast], [고수준 중간 표현(`HIR`)][hir-docs], 타입 시스템 등)을 다수 포함하는 상당히 거대한 프로그램이며 불필요한 메모리 소모를 최소화하기 위해 아레나와 참조에 막대하게 의존한다. 이는 외부 사용자가 컴파일러에 연동되는 방식(드라이버)에도 영향을 주어 Rust다운 "풀(pull)" 스타일(`Iterator` 트레이트 생각) 대신 "푸시(push)" 스타일의 API(콜백)를 선호하도록 만든다.
@@ -11257,7 +11086,6 @@ Rust 컴파일러는 거대한 데이터 구조들([추상 구문 트리(AST)][a
 
 [ast]: #ast-validation
 [tls]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/tls/index.html
-
 
 ## rustc의 직렬화
 
@@ -11286,7 +11114,7 @@ pub trait Decodable<D: Decoder>: Sized {
 }
 ```
 
-또한 정수형, 부동 소수점형, `bool`, `char`, `str` 등 흔히 사용되는 표준 라이브러리 [기본 타입들(primitives)](https://doc.rust-lang.org/std/#primitives)에 대해 상기 트레이트 구현체들을 기본 구비하고 있다.
+정수형, 부동 소수점형, `bool`, `char`, `str` 등 흔히 사용되는 표준 라이브러리 [기본 타입들(primitives)](https://doc.rust-lang.org/std/#primitives)에 대해 상기 트레이트 구현체들을 기본 구비하고 있다.
 
 이러한 기본 타입들로부터 조립되는 구조체/열거형의 경우, [디라이브(derives)]를 통해 `Encodable` 및 `Decodable`을 주로 구현한다. 이들은 역직렬화를 구조체나 열거형의 필드로 전달하는 구현체를 자동 생성한다. 구조체의 경우 구현 코드는 다음과 같은 형태이다:
 
@@ -11379,7 +11207,7 @@ impl<'tcx, D: TyDecoder<'tcx>> Decodable<D> for MyStruct<'tcx> {
 
 ### `LazyValue<T>`
 
-크레이트 메타데이터는 최초 `TyCtxt<'tcx>`가 생성되기 전에 로드되므로, 일부 역직렬화 작업은 최초 메타데이터 로드 시점 이후로 지연(defer)되어야 한다.
+크레이트 메타데이터는 최초 `TyCtxt<'tcx>`가 생성되기 전에 로드되므로 일부 역직렬화 작업은 최초 메타데이터 로드 시점 이후로 지연(defer)되어야 한다.
 [`LazyValue<T>`] 타입은 `T`가 직렬화된 크레이트 메타데이터 내부의 (상대) 오프셋을 감싼다. 유사한 변형 타입으로 [`LazyArray<T>`] 및 [`LazyTable<I, T>`]도 존재한다.
 
 `LazyArray<[T]>` 및 `LazyTable<I, T>` 타입은 `Lazy<Vec<T>>` 및 `Lazy<HashMap<I, T>>` 대비 다음과 같은 우월한 기능을 선사한다:
@@ -11397,7 +11225,6 @@ impl<'tcx, D: TyDecoder<'tcx>> Decodable<D> for MyStruct<'tcx> {
 
 `DefId`와 같은 소수의 타입들은 각기 다른 `Encoder`들에 대해 특수화된 별도 구현체를 가져야만 한다. 이는 현재 임시 특수화 방식으로 다루어지는데, 예를 들어: `DefId`는 `Encodable<E>`에 대해 기본(`default`) 구현체를 가지는 동시에 `Encodable<CacheEncoder>`를 위한 특수화 구현체를 별도 구비한다.
 
-
 ## 병렬 컴파일
 
 <div class="warning">
@@ -11406,7 +11233,7 @@ impl<'tcx, D: TyDecoder<'tcx>> Decodable<D> for MyStruct<'tcx> {
 트래킹 이슈: <https://github.com/rust-lang/rust/issues/113349>
 </div>
 
-2024년 11월 기준, Rust 컴파일러의 대부분의 파트들이 현재 병렬화(parallelized)되었다.
+2024년 11월 기준, Rust 컴파일러의 대부분의 파트가 현재 병렬화(parallelized)되었다.
 
 - 코드 생성(codegen) 파트는 기본적으로 병렬 동시 실행된다.
  `-C codegen-units=n` 옵션을 사용해 동시 구동 태스크 수량을 제어할 수 있다.
@@ -11448,7 +11275,7 @@ impl<'tcx, D: TyDecoder<'tcx>> Decodable<D> for MyStruct<'tcx> {
 | MappedWriteGuard | parking_lot::MappedRwLockWriteGuard | std::cell::RefMut |
 | LockGuard | parking_lot::MutexGuard | std::cell::RefMut |
 
-- 이러한 스레드 안전 데이터 구조들은 컴파일 도중 도처에서 산재되어 호출되므로, 스레드 수량이 4개를 넘어 증가함에 따라 락 경합(lock contention)을 유발하여 성능을 저하시킬 가능성이 존재한다. 따라서 이러한 데이터 구조의 사용 실태를 면밀히 감사(audit)하여 공유 상태 채택을 줄이도록 리팩터링하거나 원자성(atomicity) 및 락 순서를 명시하는 문서를 작성한다.
+- 이러한 스레드 안전 데이터 구조들은 컴파일 도중 도처에서 산재되어 호출되므로 스레드 수량이 4개를 넘어 증가함에 따라 락 경합(lock contention)을 유발하여 성능을 저하시킬 가능성이 존재한다. 따라서 이러한 데이터 구조의 사용 실태를 면밀히 감사(audit)하여 공유 상태 채택을 줄이도록 리팩터링하거나 원자성(atomicity) 및 락 순서를 명시하는 문서를 작성한다.
 - 반면, 병렬 컴파일 환경에서 작동하지 않을 수 있는 다른 불변성(invariants) 요소들이 컴파일 중에 존재하는지 규명해야 한다.
 
 [`rustc_data_structures::sync`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_data_structures/sync/index.html
@@ -11507,7 +11334,7 @@ impl<'tcx, D: TyDecoder<'tcx>> Decodable<D> for MyStruct<'tcx> {
 
 쿼리 모델은 큰 작업 없이도 다수의 쿼리를 병렬로 평가하는 것을 실제로 가능하게 하는 몇 가지 특성을 가지고 있다:
 
-- 쿼리 제공자(provider)가 접근할 수 있는 모든 데이터는 쿼리 컨텍스트를 통하므로, 쿼리 컨텍스트가 접근 동기화를 담당할 수 있다.
+- 쿼리 제공자(provider)가 접근할 수 있는 모든 데이터는 쿼리 컨텍스트를 통하므로 쿼리 컨텍스트가 접근 동기화를 담당할 수 있다.
 - 쿼리 결과는 불변(immutable)이어야 하므로 서로 다른 스레드가 동시에 안전하게 사용할 수 있다.
 
 쿼리 `foo`가 평가될 때, `foo`에 대한 캐시 테이블이 잠긴다(locked).
@@ -11541,12 +11368,10 @@ impl<'tcx, D: TyDecoder<'tcx>> Decodable<D> for MyStruct<'tcx> {
 [parallel-rustdoc]: https://github.com/rust-lang/rust/issues/82741
 [rustc-rayon]: https://github.com/rust-lang/rust/issues/113349
 
-
 ## Rustdoc 내부 구조
 
 이 페이지는 [`rustdoc`]'의 패스(pass)와 모드에 대해 설명한다.
 `rustdoc`에 대한 개요는 ["Rustdoc 개요" 챕터](#rustdoc)를 참조하라.
-
 
 크레이트에서 clean 구조로
 
@@ -11573,7 +11398,7 @@ fn clean_lifetime<'tcx>(lifetime: &hir::Lifetime, cx: &mut DocContext<'tcx>) -> 
 }
 ```
 
-또한 `clean/mod.rs`는 나중에 문서 페이지를 렌더링하는 데 사용되는 "정리된(cleaned)" [추상 구문 트리(`AST`)][ast]의 타입을 정의한다.
+`clean/mod.rs`는 나중에 문서 페이지를 렌더링하는 데 사용되는 "정리된(cleaned)" [추상 구문 트리(`AST`)][ast]의 타입을 정의한다.
 각각은 보통 `rustc`에서 일부 [`AST`][ast] 또는 [고수준 중간 표현(`HIR`)][hir-docs] 타입을 가져와 적절한 "정리된" 타입으로 변환하는 `clean_*` 함수를 동반한다.
 모듈이나 연관 아이템 같은 "거대한" 아이템은 `clean` 함수에서 몇 가지 추가 처리를 거칠 수 있지만 대부분의 경우 이러한 `impl`은 직관적인 변환이다.
 이 모듈의 "진입점"은 [`clean::utils::krate`][ck0]이며 이는 [`run_global_ctxt`]에 의해 호출된다.
@@ -11657,7 +11482,7 @@ fn clean_lifetime<'tcx>(lifetime: &hir::Lifetime, cx: &mut DocContext<'tcx>) -> 
 - `strip-private`은 외부에서 볼 수 없는 크레이트의 모든 비공개 아이템을 제거한다.
  이 패스는 `--document-private-items`가 전달되면 건너뛴다.
 
-또한 `librustdoc/passes`에는 [`stripper`] 모듈이 있지만 이는 `strip-*` 패스를 위한 유틸리티 함수 모음이며 패스 자체는 아니다.
+`librustdoc/passes`에는 [`stripper`] 모듈이 있지만 이는 `strip-*` 패스를 위한 유틸리티 함수 모음이며 패스 자체는 아니다.
 
 [`librustdoc/passes`]: https://github.com/rust-lang/rust/tree/HEAD/src/librustdoc/passes
 [`stripper`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustdoc/passes/stripper/index.html
@@ -11684,7 +11509,7 @@ Clean 구조에서 HTML로
 `rustdoc`은 직접 작성된 문서와 함께 출력해야 하는 아이템을 만날 때마다 Markdown 파서와 인터페이스하는 [`html/markdown.rs`]를 호출한다.
 이는 Markdown 문자열을 감싸는 일련의 타입으로 노출되며 `fmt::Display`를 구현하여 `HTML` 텍스트를 내보낸다.
 Markdown 파서를 실행하기 전에 각주 및 테이블과 같은 특정 기능을 활성화하고 Rust 코드 블록에 구문 강조를 추가하는 데 세심한 주의를 기울인다(`html/highlight.rs`를 통해).
-또한 `find_testable_codes`에 의해 호출되는 [`find_codes`] 함수가 있어 Rust 코드 블록을 특별히 스캔하므로 테스트 러너 코드가 크레이트의 모든 `doctest`를 찾을 수 있다.
+`find_testable_codes`에 의해 호출되는 [`find_codes`] 함수가 있어 Rust 코드 블록을 특별히 스캔하므로 테스트 러너 코드가 크레이트의 모든 `doctest`를 찾을 수 있다.
 
 [`find_codes`]: https://doc.rust-lang.org/nightly/nightly-rustc/src/rustdoc/html/markdown.rs.html#749-818
 [`formats::renderer::run_format`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustdoc/formats/renderer/fn.run_format.html
@@ -11703,7 +11528,7 @@ Markdown 파서를 실행하기 전에 각주 및 테이블과 같은 특정 기
 [video]: https://www.youtube.com/watch?v=hOLAGYmUQV
 
 `rustdoc`이 `HTML` 생성 중에도 컴파일러에 직접 타입 정보를 요청할 수 있다는 점을 유의하는 것이 중요하다.
-[예전에는 그렇지 않았으며], `rustdoc` 건축 구조의 상당 부분이 그렇게 하지 않는 방향으로 설계되었으나, 이제는 `TyCtxt`가 `formats::renderer::run_format`에 전달되어 `HTML`과 (<!-- date-check --> 2026년 5월 기준 불안정한) JSON 포맷 모두의 생성을 구동하는 데 사용된다.
+[예전에는 그렇지 않았으며], `rustdoc` 건축 구조의 상당 부분이 그렇게 하지 않는 방향으로 설계되었으나 이제는 `TyCtxt`가 `formats::renderer::run_format`에 전달되어 `HTML`과 (<!-- date-check --> 2026년 5월 기준 불안정한) JSON 포맷 모두의 생성을 구동하는 데 사용된다.
 
 이 변경을 통해 `TyCtxt` 쿼리에서 쉽게 파생할 수 있는 데이터를 "clean" [`AST`][ast]에서 제거하는 다른 변경이 가능해졌으며 "clean"에서 필드를 제거하는 PR을 일반적으로 수용하지만(deprecated 처리됨), 이는 `rustdoc`이 작동하는 다른 두 가지 제약 조건으로 인해 복잡하다:
 
@@ -11712,10 +11537,10 @@ Markdown 파서를 실행하기 전에 각주 및 테이블과 같은 특정 기
  이는 `rustdoc`이 `HIR`로부터 문서를 생성할 수 있어야 함을 의미한다.
 
 * 문서는 크레이트 전반에 걸쳐 인라인화할 수 있다.
- 크레이트 메타데이터에는 `HIR`이 포함되어 있지 않으므로, `rustc_middle` 데이터로부터 인라인된 문서를 생성할 수 있어야 한다.
+ 크레이트 메타데이터에는 `HIR`이 포함되어 있지 않으므로 `rustc_middle` 데이터로부터 인라인된 문서를 생성할 수 있어야 한다.
 
 "clean" [`AST`][ast]는 두 입력 포맷 모두에 대한 공통 출력 포맷 역할을 한다.
-또한 auto trait에 대한 합성 `impl` 및 `collect-trait-impls` 패스에 의해 생성된 blanket `impl`과 같이 `HIR`에 직접 대응하지 않는 일부 데이터도 clean에 포함되어 있다.
+auto trait에 대한 합성 `impl` 및 `collect-trait-impls` 패스에 의해 생성된 blanket `impl`과 같이 `HIR`에 직접 대응하지 않는 일부 데이터도 clean에 포함되어 있다.
 
 일부 추가 데이터는 `html::render::context::{Context, SharedContext}`에 저장된다.
 이 두 타입은 멀티스레드 문서 생성으로 나아갈 향후 환경을 대비해 `rustdoc`의 데이터를 격리하고 정리 상태를 유지하는 역할을 한다:
@@ -11761,7 +11586,6 @@ $ python3 -m http.server -d build/[YOUR ARCH]/doc
 
 [`rustdoc` api docs]: https://doc.rust-lang.org/nightly/nightly-rustc/rustdoc/
 [The rustdoc user guide]: https://doc.rust-lang.org/nightly/rustdoc/
-
 
 ### Rustdoc 검색
 
@@ -11835,7 +11659,7 @@ Rustdoc Search는 `search_index.rs`와 `search.js`라는 두 개의 프로그램
  이들을 `normalized`라고 부른다.
 
 * `f` 배열은 타입을 `p` 배열로의 오프셋으로 저장한다.
- 이 타입들은 실제로 다른 크레이트의 것일 수 있으므로, 동일한 인덱스의 여러 크레이트가 동일한 타입을 언급하는 경우 `search.js`는 숫자를 이름으로 변환한 다음 다시 숫자로 변환하여 중복을 제거해야 한다.
+ 이 타입들은 실제로 다른 크레이트의 것일 수 있으므로 동일한 인덱스의 여러 크레이트가 동일한 타입을 언급하는 경우 `search.js`는 숫자를 이름으로 변환한 다음 다시 숫자로 변환하여 중복을 제거해야 한다.
 
 * JSON 파일이지만 사람이 읽을 수 있도록 설계되지 않았다.
  브라우저에는 이미 최적화된 JSON 디코더가 포함되어 있으므로 `search.js` 코드를 절약하고 소형 크레이트에 대해 더 우수한 성능을 발휘하지만 일반적인 JSON 포맷처럼 객체를 사용하는 대신 [DEFLATE]가 사용하는 슬라이딩 윈도우가 중복성을 찾을 수 있도록 동일한 타입의 데이터를 서로 인접하게 배치하려고 시도한다.
@@ -11875,7 +11699,7 @@ Rustdoc Search는 `search_index.rs`와 `search.js`라는 두 개의 프로그램
 
 이 레이아웃의 장점은 이러한 API에 rustdoc이 가정할 수 없지만 DEFLATE가 활용할 수 있는 암묵적 구조가 자주 존재한다는 점이다.
 이름이 일반적으로 CamelCase나 snake_case인 반면 설명은 그렇지 않은 것과 같다.
-또한 불리언 플래그와 같은 항목에 대해 희소 데이터(sparse data)를 더 쉽게 사용할 수 있도록 해준다.
+불리언 플래그와 같은 항목에 대해 희소 데이터(sparse data)를 더 쉽게 사용할 수 있도록 해준다.
 
 `q`는 *첫 번째로 적용 가능한* ID에서 부모 모듈 경로로의 맵이다.
 이는 이상한 기법이지만 의사 코드로 보면 더 이해하기 쉽다:
@@ -12118,8 +11942,6 @@ SERP 테이블에서 이는 가장 오른쪽 열에 나타나는 내용이다.
 
 `FILTER_CRATE`는 생략할 수 있지만("모든 크레이트" 검색과 동등함), `EXPECTED` 또는 `PARSED`를 지정해야 한다.
 
-
-
 기본적으로 테스트 케이스에 지정된 결과 중 하나라도 검색 실행 후 발견되지 않거나, 검색 실행 후 발견된 결과가 테스트에 표시된 순서대로 나타나지 않으면 테스트가 실패한다.
 그러나 실제 검색 결과에는 테스트에 없는 결과가 포함될 수 있다.
 이를 오버라이드하려면 다음 매직 코멘트 중 하나를 지정하라.
@@ -12207,7 +12029,6 @@ const EXPECTED = [
 
 [`//@ revisions`]: #revisions
 
-
 ### `rustdoc-html` 테스트 스위트
 
 이 페이지는 `rustdoc`의 HTML 출력을 테스트하는 데 사용되는 `rustdoc-html`이라는 테스트 스위트에 관한 것이다.
@@ -12248,7 +12069,7 @@ pub type Alias = Option<i32>;
 
 모든 지시어는 `PATH` 인자를 받는다.
 반복을 피하기 위해 `-`를 전달하여 이전 `PATH` 인자를 재사용할 수 있다.
-경로에 크레이트 이름이 포함되어 있으므로, 결과 경로를 단축하기 위해 크레이트 루트에 `#![crate_name = "foo"]` 속성을 추가하는 것이 관례이다.
+경로에 크레이트 이름이 포함되어 있으므로 결과 경로를 단축하기 위해 크레이트 루트에 `#![crate_name = "foo"]` 속성을 추가하는 것이 관례이다.
 
 모든 인자는 `COUNT` 및 `PATH` 특수 폼 `-`를 제외하고 쉘 스타일(단일 또는 이중) 따옴표로 감싸진 문자열 형태를 취한다.
 
@@ -12370,11 +12191,10 @@ HtmlDocCk는 Python 표준 라이브러리의 XPath 구현을 사용한다.
 * 많은 XPath 기능(함수, 축 등)이 지원되지 않는다.
 * 잘 형식화된(well-formed) HTML만 파싱할 수 있다(rustdoc이 일치하지 않는 태그를 출력하지 않기를 바란다).
 
-또한 compiletest [개정판(revisions)]은 지원되지 않는다.
+compiletest [개정판(revisions)]은 지원되지 않는다.
 
 [revisions]: #revisions
 [compiletest directives]: #tests-directives
-
 
 ### `rustdoc-gui` 테스트 스위트
 
@@ -12392,7 +12212,6 @@ rustdoc 전용 다른 테스트 스위트는 Rustdoc 테스트 스위트를 참�
 [rustdoc-gui-readme]: https://github.com/rust-lang/rust/blob/HEAD/tests/rustdoc-gui/README.md
 [goml-script]: https://github.com/GuillaumeGomez/browser-UI-test/blob/main/goml-script.md
 
-
 ### `rustdoc-json` 테스트 스위트
 
 이 페이지는 특히 rustdoc의 [json 출력]을 테스트하는 `rustdoc-json`이라는 테스트 스위트에 관한 것이다.
@@ -12406,7 +12225,6 @@ rustdoc 테스트에 사용되는 다른 테스트 스위트는 Rustdoc 테스�
 - [비공개 아이템 문서화]를 활성화하기 위한 `//@ compile-flags: --document-hidden-items`.
 
 각 크레이트의 json 출력은 [jsondoclint](#jsondocck) 및 [jsondocck](#jsondocck) 두 프로그램에 의해 검사된다.
-
 
 [jsondoclint]는 모든 [`Id`]가 `index`(또는 `paths`)에 존재하는지 확인한다.
 이렇게 하면 매달린(dangling) [`Id`]가 없도록 보장한다.
@@ -12469,7 +12287,6 @@ rustdoc 테스트에 사용되는 다른 테스트 스위트는 Rustdoc 테스�
 [shlex]: https://docs.rs/shlex/1..0/shlex/index.html
 [JSONPath]: https://www.rfc-editor.org/rfc/rfc.html
 
-
 ## std::offload
 
 이 모듈은 활발히 개발 중이다.
@@ -12487,16 +12304,16 @@ rustdoc 테스트에 사용되는 다른 테스트 스위트는 Rustdoc 테스�
 먼저 디바이스(예: nvptx, amdgcn-amd-amdhsa, 향후 intel)용으로 오프로드해야 하는 모든 함수를 컴파일한다.
 현재는 번거로운 `#cfg(target_os="")` 어노테이션이 필요하지만 향후 오프로드 내장(intrinsic)을 기반으로 이를 인식할 예정이다.
 이 첫 번째 컴파일은 현재 rustc의 내부 쿼리 시스템을 활용하지 않으므로 현재로서는 커널을 항상 재컴파일한다.
-이 문제는 쉽게 해결될 수 있으나, 현재는 기능 및 런타임 성능 향상에 우선순위를 두고 있다.
+이 문제는 쉽게 해결될 수 있으나 현재는 기능 및 런타임 성능 향상에 우선순위를 두고 있다.
 구현하고 싶으시다면 언제든 연락해 달라!
 
 그런 다음 오프로딩 로직의 대부분이 일어나는 호스트(예: x86-64)용 코드를 컴파일한다.
 호스트 측에서는 타입의 레이아웃(자동 미분 TypeTree의 단순화된 버전)에 대해 알리기 위해 openmp 오프로드 런타임에 대한 호출을 생성한다.
-또한 타입 시스템을 사용하여 커널 인자를 디바이스로만 이동해야 하는지(예: `&[f;1024]`), 디바이스로부터 이동해야 하는지, 혹은 둘 다 필요한지(예: `&mut [f64]`) 파악한다.
+타입 시스템을 사용하여 커널 인자를 디바이스로만 이동해야 하는지(예: `&[f;1024]`), 디바이스로부터 이동해야 하는지, 혹은 둘 다 필요한지(예: `&mut [f64]`) 파악한다.
 그런 다음 커널을 실행하고 실행 후 런타임에 이 환경을 종료하고 데이터를 다시 이동하도록 알린다(필요한 만큼).
 
 호스트용 두 번째 패스는 이전 컴파일에서 생성된 커널 아티팩트를 로드한다.
-일반적으로 rustc는 빌드 디렉터리 레이아웃을 "추측"하거나 하드코딩할 수 없으므로, 두 번째 호출에서 커널 아티팩트의 경로를 전달받아야 한다.
+일반적으로 rustc는 빌드 디렉터리 레이아웃을 "추측"하거나 하드코딩할 수 없으므로 두 번째 호출에서 커널 아티팩트의 경로를 전달받아야 한다.
 이를 위한 로직은 cargo에 통합될 수 있지만 사소한 cargo 래퍼만 필요하므로 대규모 채택이 이루어질 때까지 crates.io를 통해 사소하게 제공할 수 있다.
 
 단일 소스, 단일 패스 컴파일 접근 방식을 생각하는 것이 유혹적일 수 있다.
@@ -12504,7 +12321,6 @@ rustdoc 테스트에 사용되는 다른 테스트 스위트는 Rustdoc 테스�
 프론트엔드가 두 타겟에 대해 코드를 확장하고 로어링하도록 단순하게 만드는 것은 동일한 심볼의 중복 정의(및 기타 문제)를 초래할 수 있다.
 모든 rustc 미들엔드 및 백엔드가 이제 모든 심볼에 두 개의 구현이 포함될 수 있음을 인식하도록 다듬으려는 것은 막대한 작업이며 대안이 ~5줄짜리 cargo 래퍼라면 왜 전체 컴파일러를 더 복잡하게 만들어야 하는지 의문이다.
 우리는 여전히 전체 컴파일 파이프라인을 제어하고 호스트 및 디바이스 코드를 모두 사용할 수 있으므로 두 접근 방식 간에 런타임 성능 차이가 없어야 한다.
-
 
 ### 설치
 
@@ -12531,8 +12347,6 @@ rustup toolchain link offload build/host/stage1
 rustup toolchain install nightly # enables -Z unstable-options
 ```
 
-
-
 #### LLVM 자체 빌드 지침
 ```console
 git clone git@github.com:llvm/llvm-project
@@ -12544,7 +12358,6 @@ ninja
 ninja install
 ```
 이렇게 하면 작동하는 LLVM 빌드가 준비된다.
-
 
 #### 테스트
 오프로드 전용 테스트를 위해 이 테스트 스크립트를 구동하라:
@@ -12559,7 +12372,6 @@ cargo run --manifest-path src/ci/citool/Cargo.toml run-local dist-x86_64-linux
 이 명령은 모든 컴파일러 아티팩트를 `obj` 디렉터리에 저장하지만 rustc 전용 코드를 수정하는 경우 Docker 이미지에 상태가 캐싱되므로 이 디렉터리를 삭제해야 할 수 있다.
 
 이 시점에서 서브모듈도 체크아웃되어 있어야 한다.
-
 
 ### 사용법
 
@@ -12669,7 +12481,6 @@ LIBOMPTARGET_INFO=-1  ./main
 
 : https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html 또 https://developer.nvidia.com/cuda/gpus 를 참조하라. 또는 `rustc --print target-cpus`를 확인하라.
 
-
 ### 기여하기
 
 기여는 언제나 환영한다.
@@ -12683,17 +12494,17 @@ IR 변경 사항에 만족한 경우에만 새롭게 원하는 출력을 생성�
 
 ```sh
 set -e
-## set -e to avoid continuing on errors, which would likely use stale artifacts
-## inputs:
-## lib.ll (host code) + host.out (device)
+# set -e to avoid continuing on errors, which would likely use stale artifacts
+# inputs:
+# lib.ll (host code) + host.out (device)
 
-## You only need to run the first three commands once to generate lib.ll and host.out from your rust code.
+# You only need to run the first three commands once to generate lib.ll and host.out from your rust code.
 
-## RUSTFLAGS="-Ctarget-cpu=gfx90a --emit=llvm-bc,llvm-ir -Zoffload=Device -Csave-temps -Zunstable-options" cargo +offload build -Zunstable-options -v --target amdgcn-amd-amdhsa -Zbuild-std=core -r
+# RUSTFLAGS="-Ctarget-cpu=gfx90a --emit=llvm-bc,llvm-ir -Zoffload=Device -Csave-temps -Zunstable-options" cargo +offload build -Zunstable-options -v --target amdgcn-amd-amdhsa -Zbuild-std=core -r
 #
-## RUSTFLAGS="--emit=llvm-bc,llvm-ir -Csave-temps -Zoffload=Host=/absolute/path/to/project/target/amdgcn-amd-amdhsa/release/deps/host.out -Zunstable-options" cargo +offload build -r
+# RUSTFLAGS="--emit=llvm-bc,llvm-ir -Csave-temps -Zoffload=Host=/absolute/path/to/project/target/amdgcn-amd-amdhsa/release/deps/host.out -Zunstable-options" cargo +offload build -r
 #
-## cp target/release/deps/<project_name>.ll lib.ll
+# cp target/release/deps/<project_name>.ll lib.ll
 
 opt lib.ll -o lib.bc
 
@@ -12709,7 +12520,6 @@ LIBOMPTARGET_INFO=-1 OFFLOAD_TRACK_ALLOCATION_TRACES=true ./a.out
 `clang-linker-wrapper` 호출 시 `<path>` 플레이스홀더를 업데이트하라.
 라이브러리 경로도 조정해야 할 수 있다.
 자세한 내용은 링크된 사용법 섹션을 참조하라: 사용법
-
 
 ## Autodiff 내부 구조
 
@@ -12741,7 +12551,6 @@ fn main() {
 [libigl]: https://github.com/alecjacobson/libigl-enzyme-example?tab=readme-ov-file#run
 [catalyst]: https://github.com/PennyLaneAI/catalyst
 
-
 `std::autodiff`는 현재 자동 미분을 위한 LLVM 기반 도구인 Enzyme에 기반한다.
 컴파일러 기반 자동 미분에 의존하는 세 가지 주요 이유는 다음과 같다:
 
@@ -12755,7 +12564,6 @@ fn main() {
  예를 들어 MPI 루틴을 호출하는 Rust 코드나 CuBLAS와 같은 라이브러리를 포함한 GPU 코드를 지원할 수 있다.
 
 [Enzyme]: https://dl.acm.org/doi/10.5555/3495724.
-
 
 ### 설치
 
@@ -12869,7 +12677,6 @@ PR에서 `tgymnich`를 핑하여 업데이트 스크립트를 실행하도록 �
 참고: EnzymeAD/rust를 아카이브하고 여기 지침을 업데이트해야 한다.
 explorer는 곧 공식 rust 서버에서 rustc 툴체인을 얻을 수 있을 것이다.
 
-
 #### Enzyme 자체 빌드 지침
 
 위의 Rust 빌드 지침을 따르면 Rust 컴파일러와 함께 LLVMEnzyme, LLDEnzyme 및 ClangEnzyme이 빌드된다.
@@ -12903,12 +12710,11 @@ ninja
 [oxalica rust-overlay]: https://github.com/oxalica/rust-overlay
 [toolchain file]: https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file
 
-
 ### 백엔드 크래시 리포트하기
 
 컴파일 실패 후 대량의 llvm-ir 코드가 표시된다면 enzyme 백엔드가 코드를 컴파일하지 못했을 가능성이 높다.
 이러한 사례는 디버깅하기가 더 어려우므로 여러분의 도움이 대단히 감사하겠다.
-또한 릴리스 빌드가 현재로서는 일반적으로 상시 작동할 가능성이 훨씬 높다는 점을 염두에 두라.
+릴리스 빌드가 현재로서는 일반적으로 상시 작동할 가능성이 훨씬 높다는 점을 염두에 두라.
 
 여기서 최종 목표는 [Enzyme](https://github.com/enzymead/enzyme/issues) 리포지토리에 버그 리포트를 생성하기 위해 enzyme [compiler explorer](https://enzyme.mit.edu/explorer/)에서 버그를 재현하는 것이다.
 
@@ -12941,7 +12747,7 @@ RUSTFLAGS="-Z autodiff=Enable,PrintModBefore" cargo +enzyme build --release &> o
 이전 단계가 제대로 작동했는지 확인하기 위해 llvm의 `opt` 도구를 사용한다.
 `<some_dir>/rust/build/<x86/arm/...-target-triple>/ci-llvm/bin/opt`와 유사한 경로로 opt 바이너리 경로를 찾으라.
 소스에서 LLVM을 빌드하는 경우 `ci-llvm`을 `build`로 교체해야 할 가능성이 높다.
-또한 `/rust/build/target-triple/enzyme/build/enzyme/llvmenzyme-21`과 유사한 `llvmenzyme-21.<so/dll/dylib>` 경로를 찾으라.
+`/rust/build/target-triple/enzyme/build/enzyme/llvmenzyme-21`과 유사한 `llvmenzyme-21.<so/dll/dylib>` 경로를 찾으라.
 llvm은 자주 llvm 백엔드를 업데이트하므로 버전 번호가 더 높을 수 있다(20, 21, ...).
 둘 다 준비되면 다음 명령을 실행한다:
 
@@ -13065,7 +12871,6 @@ rust 재현 코드를 최소화하는 데 도움이 되는 몇 가지 솔루션�
 
 그렇지 않으면 [`treereduce`](https://github.com/langston-barrett/treereduce), [`halfempty`](https://github.com/googleprojectzero/halfempty), 또는 [`picireny`](https://github.com/renatahodovan/picireny), 잠재적으로 [`creduce`](https://github.com/csmith-project/creduce)를 포함한 다양한 대안이 있다.
 
-
 ### 지원되는 `RUSTFLAGS` (Supported `RUSTFLAGS`)
 
 디버깅이나 프로파일링 시 도움을 주기 위해 rustc를 다시 컴파일하지 않고도 Enzyme의 동작을 변경할 수 있는 실험적인 `-Z autodiff` rustc 플래그(cargo에 `RUSTFLAGS`를 통해 전달할 수 있음)에 대한 지원을 추가했다. 현재 `autodiff`에 대해 다음 값들을 지원한다.
@@ -13111,7 +12916,6 @@ RUSTFLAGS="-Z autodiff=Enable,LooseTypes,PrintPerf" cargo +enzyme build
 1. 선택한 컴파일 파이프라인을 실행한다. 릴리스 빌드를 선택한 경우 벡터화 및 루프 언롤링(loop unrolling)을 비활성화한다.
 2. 함수를 미분한다.
 3. 전체 모듈에서 선택한 컴파일 파이프라인을 다시 실행한다. 이번에는 벡터화나 루프 언롤링을 비활성화하지 않는다.
-
 
 ### Autodiff를 위한 TypeTree
 
@@ -13310,7 +13114,6 @@ TypeTree(vec![
 - -1을 사용하면 100개의 별도 오프셋을 나열하는 것을 피할 수 있다.
 - 생성: `{[-1]:Pointer, [-1,-1]:Float@float}`
 
-
 # 소스 코드 표현
 
 이 파트는 사용자로부터 원시 소스 코드를 받아 컴파일러가 쉽게 작업할 수 있는 다양한 형태로 변환하는 프로세스를 설명한다.
@@ -13318,7 +13121,6 @@ TypeTree(vec![
 
 이 프로세스는 컴파일러가 사용자가 요청한 내용을 이해하는 것부터 시작된다: 제공된 명령줄 인자를 파싱하고 컴파일할 대상을 결정한다.
 그 후 컴파일러는 사용자 입력을 사용자가 작성한 것과 점진적으로 덜 닮은 일련의 IR로 변환한다.
-
 
 ## 구문 및 AST
 
@@ -13337,7 +13139,6 @@ TypeTree(vec![
 [lexing, parsing]: #the-parser
 [name resolution]: #name-resolution
 [validation]: #ast-validation
-
 
 ### 어휘 분석 및 구문 분석
 
@@ -13390,7 +13191,6 @@ AST의 모든 노드는 구조체와 같은 최상위 아이템뿐만 아니라 
 [sourcefile]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_span/struct.SourceFile.html
 [visit module]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_ast/visit/index.html
 
-
 ### 매크로 확장
 
 Rust는 매우 강력한 매크로 시스템을 가지고 있다.
@@ -13405,7 +13205,7 @@ Rust는 매우 강력한 매크로 시스템을 가지고 있다.
 
 아래에 서술된 많은 알고리즘과 데이터 구조는 [`rustc_expand`]에 있으며 근본적인 데이터 구조는 [`rustc_expand::base`][base]에 있다.
 
-또한 `cfg` 및 `cfg_attr`은 다른 매크로와 다르게 특수 처리되며 [`rustc_expand::config`][cfg]에서 다룬다.
+`cfg` 및 `cfg_attr`은 다른 매크로와 다르게 특수 처리되며 [`rustc_expand::config`][cfg]에서 다룬다.
 
 [`rustc_expand`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_expand/index.html
 [base]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_expand/base/index.html
@@ -13422,7 +13222,7 @@ Rust는 매우 강력한 매크로 시스템을 가지고 있다.
 
 고수준에서 [`fully_expand_fragment`][fef]는 반복(iteration)으로 작동한다.
 우리는 미해결 매크로 호출(즉, 아직 정의를 찾지 못한 매크로)의 대기열(`queue`)을 유지한다.
-대기열에서 매크로를 선택하고, 분해하고, 확장하고, 다시 통합하는 시도를 반복한다.
+대기열에서 매크로를 선택하고 분해하고 확장하고 다시 통합하는 시도를 반복한다.
 한 반복에서 진행할 수 없는 경우 컴파일 에러를 나타낸다.
 알고리즘은 다음과 같다:
 
@@ -13543,7 +13343,7 @@ struct Bar {
 DEFINE_FOO
 ```
 
-대부분의 사람들은 이와 같이 C를 작성하는 것을 피하며 타당한 이유가 있다: 컴파일되지 않는다.
+대부분의 사람은 이와 같이 C를 작성하는 것을 피하며 타당한 이유가 있다: 컴파일되지 않는다.
 매크로에 의해 정의된 `struct Bar`는 코드에 정의된 `struct Bar`와 이름이 충돌한다.
 다음 예시도 고려하라:
 
@@ -13579,13 +13379,13 @@ Rust 매크로는 위생적이어서 위와 같은 종류의 버그를 작성하
 
 문맥(context)은 AST 노드에 첨부된다.
 매크로에 의해 생성된 모든 AST 노드에는 문맥이 첨부되어 있다.
-또한 일부 디슈가링(desugared)된 구문과 같이 문맥이 첨부된 다른 노드들이 있을 수 있다(매크로로 확장되지 않은 노드는 아래에서 설명하듯이 그냥 "루트(root)" 문맥을 가진 것으로 간주된다).
+일부 디슈가링(desugared)된 구문과 같이 문맥이 첨부된 다른 노드들이 있을 수 있다(매크로로 확장되지 않은 노드는 아래에서 설명하듯이 그냥 "루트(root)" 문맥을 가진 것으로 간주된다).
 컴파일러 전반에 걸쳐 코드 위치를 참조할 때 [`rustc_span::Span`s][span]을 사용한다.
 이 구조체에는 나중에 살펴보겠지만 하이진(hygiene, 위생) 정보도 첨부되어 있다.
 
 [span]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_span/struct.Span.html
 
-매크로 호출과 정의는 중첩될 수 있으므로, 노드의 구문 문맥(syntax context)은 계층 구조(hierarchy)를 형성해야 한다.
+매크로 호출과 정의는 중첩될 수 있으므로 노드의 구문 문맥(syntax context)은 계층 구조(hierarchy)를 형성해야 한다.
 예를 들어 매크로를 확장할 때 생성된 출력에 또 다른 매크로 호출이나 정의가 있다면, 구문 문맥은 이러한 중첩 관계를 반영해야 한다.
 
 하지만 서로 다른 목적을 위해 추적해야 하는 문맥의 유형이 실제로는 몇 가지 존재한다는 점이 밝혀졌다.
@@ -13600,7 +13400,6 @@ Rust 매크로는 위생적이어서 위와 같은 종류의 버그를 작성하
 
 실제 계층 구조는 [`HygieneData`][hd]에 저장된다.
 이것은 어떤 문맥 없이도 임의의 [`Ident`]에서 접근할 수 있는, 하이진 및 확장 정보를 담고 있는 전역 데이터 조각이다.
-
 
 [rootid]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_span/hygiene/struct.ExpnId.html#method.root
 [hd]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_span/hygiene/struct.HygieneData.html
@@ -13719,7 +13518,6 @@ foo!(bar!(baz));
 ##### 매크로 백트레이스
 
 매크로 백트레이스는 [`rustc_span::hygiene`][hy]의 하이진 메커니즘을 사용하여 [`rustc_span`]에 구현되어 있다.
-
 
 #### 매크로 출력 생성하기
 
@@ -13874,13 +13672,11 @@ Rust ABI는 현재 불안정하므로 이 변환에는 C ABI를 사용한다.
 
 <!-- TODO(rylev): more? [#1160](https://github.com/rust-lang/rustc-dev-guide/issues/1160) -->
 
-
 ### 이름 분해
 
 이전 장들에서 우리는 모든 매크로가 확장된 상태에서 [*추상 구문 트리* (`AST`)][ast]가 어떻게 구축되는지 보았다.
-또한 이를 위해 임포트(import)와 매크로 이름을 분해(resolve)하는 이름 분해 작업이 일부 필요하다는 것도 보았다.
+이를 위해 임포트(import)와 매크로 이름을 분해(resolve)하는 이름 분해 작업이 일부 필요하다는 것도 보았다.
 이 장에서는 이것이 실제로 어떻게 수행되는지 그 이상을 보여준다.
-
 
 사실, 매크로 확장 중에는 완전한 이름 분해를 수행하지 않고 이 시점에는 임포트와 매크로만 분해한다.
 이것은 무엇을 확장해야 할지조차 알기 위해 필수적이다.
@@ -13890,7 +13686,7 @@ Rust ABI는 현재 불안정하므로 이 변환에는 C ABI를 사용한다.
 이름을 분해하는 데 실패하면 컴파일러 오류가 된다.
 
 이름 분해는 복잡하다. 서로 다른 네임스페이스(예: 매크로, 값, 타입, 수명)가 존재하며 이름은 서로 다른 (중첩된) 스코프에서 유효할 수 있다.
-또한 이름의 종류에 따라 분해 실패 양상이 다를 수 있고 스코프마다 실패가 다르게 발생할 수 있다.
+이름의 종류에 따라 분해 실패 양상이 다를 수 있고 스코프마다 실패가 다르게 발생할 수 있다.
 예를 들어 모듈 스코프에서 실패란 해당 모듈에 미확장 매크로가 없고 미분해 와일드카드(glob) 임포트가 없음을 의미한다.
 반면에 함수 본문 스코프에서 실패하려면 해당 이름이 우리가 속한 블록, 모든 외부 스코프, 전역 스코프 모두에 존재하지 않아야 한다.
 
@@ -13918,7 +13714,7 @@ Rust의 이름 분해는 2단계 프로세스이다.
 
 두 번째 단계의 입력은 입력 파일을 구문 분석하고 `macro`를 확장하여 생성된 구문 트리이다.
 이 단계는 소스의 모든 이름에서 해당 이름이 도입된 관련 위치로의 링크를 생성한다.
-또한 오타 제안, 임포트할 트레이트, 사용되지 않은 항목에 대한 린트(lint)와 같은 유용한 오류 메시지도 생성한다.
+오타 제안, 임포트할 트레이트, 사용되지 않은 항목에 대한 린트(lint)와 같은 유용한 오류 메시지도 생성한다.
 
 두 번째 단계([`Resolver::resolve_crate`])의 성공적인 실행은 컴파일의 나머지 부분이 현재 이름에 대해 물어볼 수 있도록 일종의 인덱스를 생성한다(`hir::lowering::Resolver` 인터페이스를 통해).
 
@@ -13984,7 +13780,7 @@ fn do_something<T: Default>(val: T) { // <- 타입과 값 모두에서 새로운
 ```
 
 서로 다른 네임스페이스에 대한 규칙이 약간 다르기 때문에, 각 네임스페이스는 다른 스택과 병렬로 구축되는 독립적인 [`Rib`] 스택을 가진다.
-또한 지역 레이블(예: 루프나 블록의 이름)을 위한 [`Rib`] 스택도 있지만 이것은 그 자체로 완전한 네임스페이스는 아니다.
+지역 레이블(예: 루프나 블록의 이름)을 위한 [`Rib`] 스택도 있지만 이것은 그 자체로 완전한 네임스페이스는 아니다.
 
 #### 전반적 전략
 
@@ -14017,7 +13813,7 @@ fn do_something<T: Default>(val: T) { // <- 타입과 값 모두에서 새로운
 
 이것은 코드를 파악하는 첫 번째 패스의 결과이다.
 분명 불완전하고 충분히 자세하지 않다.
-또한 몇몇 부분은 부정확할 수 있다.
+몇몇 부분은 부정확할 수 있다.
 그럼에도 불구하고 내부에서 일어나는 일에 대한 유용한 첫 번째 이정표를 제공할 것이다.
 
 * 정확히 무엇에 링크되고 이것이 컴파일의 다음 단계에서 어떻게 게시되고 소비되는가?
@@ -14065,7 +13861,7 @@ fn do_something<T: Default>(val: T) { // <- 타입과 값 모두에서 새로운
 일반적으로 사용자 정의 매크로 및 proc-macro 헬퍼 속성과의 충돌을 피하기 위해 내장 속성은 처음에는 `#[foo]` 대신 `#[rustc_foo]`로 시작해야 한다.
 그런 다음 안정화 직전에 영향도를 평가하기 위해 crater 실행과 함께 `#[foo]`로의 이름 변경을 별도로 수행해야 하며 T-lang 팀이 고려할 수 있도록 의도적 파손 FCP(Final Comment Period) 제안을 진행해야 한다.
 
-또한 crater는 *완벽하지 않으며* 기존의 모든 안정 코드를 포함하지는 않는다는 점을 기억하라.
+crater는 *완벽하지 않으며* 기존의 모든 안정 코드를 포함하지는 않는다는 점을 기억하라.
 
 참조:
 
@@ -14101,11 +13897,10 @@ fn do_something<T: Default>(val: T) { // <- 타입과 값 모두에서 새로운
 모든 비내장 속성은 다음과 같은 특성을 가진다:
 
 * 다른 모든 정의(예: 구조체)와 마찬가지로 임포트를 통해 스코프 내로 가져와야 한다.
- 많은 표준 라이브러리 속성이 프렐류드(prelude)에 포함되어 있으므로, `#[derive]`를 쓸 때 임포트 없이 작동하는 이유가 바로 이것이다.
+ 많은 표준 라이브러리 속성이 프렐류드(prelude)에 포함되어 있으므로 `#[derive]`를 쓸 때 임포트 없이 작동하는 이유가 바로 이것이다.
 
 * 매크로 확장에 참여한다.
  매크로 구현은 속성 대상을 변경하지 않고 그대로 둘 수도 있고 대상을 수정하거나, 새로운 AST 노드를 생성하거나, 대상을 완전히 제거할 수도 있다.
-
 
 ### `#[test]` 속성
 
@@ -14139,7 +13934,7 @@ mod my_priv_mod {
 
 ### 1단계: 재공개
 
-앞서 언급했듯이 테스트는 비공개 모듈 내에 존재할 수 있으므로, 기존 코드를 깨뜨리지 않으면서 main 함수에 이를 노출할 방법이 필요하다. 이를 위해 [`rustc_ast`][rustc_ast]는 테스트를 재귀적으로 재공개하는 `__test_reexports`라는 지역 모듈을 생성한다. 이 확장은 위 예시를 다음과 같이 변환한다:
+앞서 언급했듯이 테스트는 비공개 모듈 내에 존재할 수 있으므로 기존 코드를 깨뜨리지 않으면서 main 함수에 이를 노출할 방법이 필요하다. 이를 위해 [`rustc_ast`][rustc_ast]는 테스트를 재귀적으로 재공개하는 `__test_reexports`라는 지역 모듈을 생성한다. 이 확장은 위 예시를 다음과 같이 변환한다:
 
 ```rust
 mod my_priv_mod {
@@ -14155,14 +13950,14 @@ mod my_priv_mod {
 }
 ```
 
-이제 우리의 테스트는 `my_priv_mod::__test_reexports::test_priv_func`로 접근할 수 있다. 더 깊은 모듈 구조의 경우 `__test_reexports`는 테스트를 포함하는 모듈을 재공개하므로, `a::b::my_test` 위치의 테스트는 `a::__test_reexports::b::__test_reexports::my_test`가 된다. 이 과정은 매우 안전해 보이지만 이미 기존의 `__test_reexports` 모듈이 있다면 어떻게 될까?
+이제 우리의 테스트는 `my_priv_mod::__test_reexports::test_priv_func`로 접근할 수 있다. 더 깊은 모듈 구조의 경우 `__test_reexports`는 테스트를 포함하는 모듈을 재공개하므로 `a::b::my_test` 위치의 테스트는 `a::__test_reexports::b::__test_reexports::my_test`가 된다. 이 과정은 매우 안전해 보이지만 이미 기존의 `__test_reexports` 모듈이 있다면 어떻게 될까?
 정답은 "아무 일도 일어나지 않는다"이다.
 
-이를 설명하려면 Rust의 [추상 구문 트리(AST)][ast]가 [식별자(Ident)][Ident]를 표현하는 방식을 이해해야 한다. 모든 함수, 변수, 모듈 등의 이름은 문자열로 저장되지 않고 각 식별자에 대한 ID 번호에 해당하는 불투명한 [Symbol][Symbol]로 저장된다. 컴파일러는 필요한 경우(구문 오류 출력 등) Symbol에서 사람이 읽을 수 있는 이름을 복원할 수 있는 별도의 해시 테이블을 유지한다. 컴파일러가 `__test_reexports` 모듈을 생성할 때 식별자에 대한 새로운 [Symbol][Symbol]을 생성하므로, 컴파일러가 생성한 `__test_reexports`가 직접 작성한 것과 이름을 공유하더라도 동일한 [Symbol][Symbol]을 공유하지는 않는다. 이 기법은 코드 생성 중 이름 충돌을 방지하며 Rust의 [`macro`] 하이진(위생)의 기초가 된다.
+이를 설명하려면 Rust의 [추상 구문 트리(AST)][ast]가 [식별자(Ident)][Ident]를 표현하는 방식을 이해해야 한다. 모든 함수, 변수, 모듈 등의 이름은 문자열로 저장되지 않고 각 식별자에 대한 ID 번호에 해당하는 불투명한 [Symbol][Symbol]로 저장된다. 컴파일러는 필요한 경우(구문 오류 출력 등) Symbol에서 사람이 읽을 수 있는 이름을 복원할 수 있는 별도의 해시 테이블을 유지한다. 컴파일러가 `__test_reexports` 모듈을 생성할 때 식별자에 대한 새로운 [Symbol][Symbol]을 생성하므로 컴파일러가 생성한 `__test_reexports`가 직접 작성한 것과 이름을 공유하더라도 동일한 [Symbol][Symbol]을 공유하지는 않는다. 이 기법은 코드 생성 중 이름 충돌을 방지하며 Rust의 [`macro`] 하이진(위생)의 기초가 된다.
 
 #### 2단계: 하네스 생성
 
-이제 테스트를 크레이트의 루트에서 접근할 수 있으므로, [`rustc_ast`][ast]를 사용하여 이들을 다루는 모듈을 다음과 같이 생성해야 한다:
+이제 테스트를 크레이트의 루트에서 접근할 수 있으므로 [`rustc_ast`][ast]를 사용하여 이들을 다루는 모듈을 다음과 같이 생성해야 한다:
 
 ```rust
 #[main]
@@ -14222,7 +14017,6 @@ $ rustc my_mod.rs -Z unpretty=hir
 [tdaf]: https://doc.rust-lang.org/test/struct.TestDescAndFn.html
 [`test_main_static`]: https://doc.rust-lang.org/test/fn.test_main_static.html
 
-
 ### Rust에서의 패닉
 
 #### 1단계: `panic!` 매크로 호출
@@ -14256,7 +14050,7 @@ unsafe { panic_impl(&pi) }
 1. [`compiler/rustc_hir/src/weak_lang_items.rs`]에서 `panic_impl`은 심볼 `rust_begin_unwind`를 가진 '약한 lang 아이템(weak lang item)'으로 선언된다.
  이것은 `rustc_hir_analysis/src/collect.rs`에서 실제 심볼 이름을 `rust_begin_unwind`로 설정하는 데 사용된다.
 
- `panic_impl`은 `extern "Rust"` 블록에 선언되어 있으므로, core는 `rust_begin_unwind`라는 외래 심볼을 호출하려고 시도한다(링크 시점에 해소됨).
+ `panic_impl`은 `extern "Rust"` 블록에 선언되어 있으므로 core는 `rust_begin_unwind`라는 외래 심볼을 호출하려고 시도한다(링크 시점에 해소됨).
 
 2. [`library/std/src/panicking.rs`]에는 다음 정의가 있다:
 
@@ -14328,7 +14122,6 @@ Rust는 두 가지 패닉 런타임인 `panic_abort`와 `panic_unwind`를 제공
 [`compiler/rustc_passes/src/lang_items.rs`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_passes/lang_items/index.html
 [`extract_ast`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_passes/lang_items/fn.extract_ast.html
 
-
 ### AST 검증
 
 _AST 검증_은 트리의 각 아이템을 방문하여 단순한 검사를 수행하는 별도의 AST 패스이다.
@@ -14343,7 +14136,7 @@ _AST 검증_은 트리의 각 아이템을 방문하여 단순한 검사를 수�
 검증은 `rustc_ast_passes` 크레이트에 위치한 `AstValidator` 타입에 정의되어 있다.
 이 타입은 특정 언어 규칙이 위반될 때 오류를 발출하는 다양한 단순 검사들을 구현한다.
 
-또한 `AstValidator`는 AST 아이템(함수, 트레이트, 열거형 등이 될 수 있음)을 방문하는 방법을 정의하는 `Visitor` 트레이트를 구현한다.
+`AstValidator`는 AST 아이템(함수, 트레이트, 열거형 등이 될 수 있음)을 방문하는 방법을 정의하는 `Visitor` 트레이트를 구현한다.
 
 각 아이템에 대해 비지터는 특정 검사를 수행한다.
 예를 들어 함수 선언을 방문할 때 `AstValidator`는 함수가 다음과 같은지 검사한다:
@@ -14403,7 +14196,6 @@ AST 검증이나 확장 이전에, `rustc`는 크레이트 수준의 `#![feature
 
 중심 로직은 [`rustc_ast_passes/src/feature_gate.rs`]에 위치하며 주로 `check_crate` 및 해당 AST 비지터에 존재한다.
 
-
 `check_crate`는 고수준 검증을 수행한다:
 
 - `maybe_stage_features`: stable/beta에서 `#![feature]`를 거부한다.
@@ -14411,7 +14203,6 @@ AST 검증이나 확장 이전에, `rustc`는 크레이트 수준의 `#![feature
 - `check_new_solver_banned_features`: 다음 트레이트 솔버를 위한 컴파일러 모드와 호환되지 않는 기능을 금지한다.
 - `check_features_requiring_new_solver`: 이전 솔버와 호환되지 않는 기능에 대해 새 트레이트 솔버를 요구한다.
 - **파서 게이트 스팬**: 파싱 중 기록된 `GatedSpans`를 처리한다(`GatedSpans` 검사 참조).
-
 
 `check_crate`는 `sess.psess.gated_spans`를 순회한다:
 
@@ -14440,7 +14231,7 @@ AST 검증이나 확장 이전에, `rustc`는 크레이트 수준의 `#![feature
 ##### `cfg` 옵션 (`cfg` options)
 
 - [`rustc_attr_parsing/src/attributes/cfg.rs`]는 `gate_cfg`를 정의하고 [`rustc_feature::find_gated_cfg`]를 사용하여 게이트 보호된 `cfg`를 거부한다.
-- `gate_cfg`는 `Span::allows_unstable`을 존중하므로, 내부 컴파일러 매크로가 `#[allow_internal_unstable]`로 표시되어 있을 때 `cfg` 게이트를 우회할 수 있도록 허용한다.
+- `gate_cfg`는 `Span::allows_unstable`을 존중하므로 내부 컴파일러 매크로가 `#[allow_internal_unstable]`로 표시되어 있을 때 `cfg` 게이트를 우회할 수 있도록 허용한다.
 - 게이트 보호된 cfg 목록은 [`rustc_feature/src/builtin_attrs.rs`]에 정의되어 있다.
 
 진단
@@ -14467,7 +14258,6 @@ AST 검증이나 확장 이전에, `rustc`는 크레이트 수준의 `#![feature
 [`rustc_feature::find_gated_cfg`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_feature/fn.find_gated_cfg.html
 [`rustc_span/src/lib.rs`]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_span/src/lib.rs
 [feature-gates]: #feature-gates
-
 
 ### Lang 아이템
 
@@ -14521,7 +14311,6 @@ if let Some(sized_trait_def_id) = tcx.lang_items().sized_trait() {
 
 [`rustc_hir::LangItem`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir/lang_items/enum.LangItem.html
 
-
 ## HIR
 
 HIR "고수준 중간 표현(High-Level Intermediate Representation)" 은 rustc 대부분에서 사용되는 주된 IR이다.
@@ -14538,7 +14327,7 @@ rustc에 `-Z unpretty=hir-tree` 플래그를 전달하여 코드의 HIR 표현�
 cargo rustc -- -Z unpretty=hir-tree
 ```
 
-또한 `-Z unpretty=hir` 옵션을 사용하여 원래 소스 코드 표현식에 더 가까운 HIR을 생성할 수도 있다:
+`-Z unpretty=hir` 옵션을 사용하여 원래 소스 코드 표현식에 더 가까운 HIR을 생성할 수도 있다:
 
 ```bash
 cargo rustc -- -Z unpretty=hir
@@ -14548,7 +14337,6 @@ cargo rustc -- -Z unpretty=hir
 
 HIR의 최상위 데이터 구조는 현재 컴파일 중인 크레이트의 내용을 저장하는 [`Crate`]이다(우리는 항상 현재 크레이트에 대해서만 HIR을 구축한다).
 AST에서 크레이트 데이터 구조가 기본적으로 루트 모듈만 포함하는 것과 달리, HIR `Crate` 구조체는 더 쉬운 접근을 위해 크레이트의 내용을 구성하는 데 도움이 되는 여러 맵과 기타 항목들을 포함한다.
-
 
 예를 들어 HIR의 개별 아이템(예: 모듈, 함수, 트레이트, impl 등) 내용은 부모에서 즉시 접근할 수 없다.
 따라서 `bar()` 함수를 포함하는 모듈 아이템 `foo`가 있는 경우:
@@ -14611,7 +14399,6 @@ HIR은 공존하며 서로 다른 목적을 수행하는 수많은 식별자를 
 HIR로 작업할 때는 대부분 `TyCtxt`를 통해 수행하게 된다.
 여기에는 다양한 종류의 ID 간 변환을 수행하고 HIR 노드와 관련된 데이터를 조회하기 위해 `hir::map` 모듈에 정의되고 주로 `hir_` 접두사가 붙은 여러 메서드가 포함되어 있다.
 
-
 예를 들어 [`LocalDefId`]가 있고 이를 [`HirId`]로 변환하려면 [`tcx.local_def_id_to_hir_id(def_id)`][local_def_id_to_hir_id]를 사용할 수 있다.
 로컬 아이템만 HIR 노드를 가지므로 `DefId`가 아닌 `LocalDefId`가 필요하다.
 
@@ -14630,7 +14417,6 @@ HIR로 작업할 때는 대부분 `TyCtxt`를 통해 수행하게 된다.
 
 [parent_hir_node]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TyCtxt.html#method.parent_hir_node
 
-
 ### HIR 본문
 
 [`rustc_hir::Body`]는 함수/클로저의 본문이나 상수의 정의와 같은 일종의 실행 가능한 코드를 나타낸다.
@@ -14640,11 +14426,10 @@ HIR로 작업할 때는 대부분 `TyCtxt`를 통해 수행하게 된다.
 [`hir_maybe_body_owned_by`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TyCtxt.html#method.hir_maybe_body_owned_by
 [`hir_body_owner_def_id`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TyCtxt.html#method.hir_body_owner_def_id
 
-
 ### AST 하향 변환
 
 AST 하향 변환 단계는 AST를 [HIR](#hir)로 변환한다.
-이는 타입 분석이나 유사한 구문 독립적 분석과 관련이 없는 많은 구조들이 제거됨을 의미한다.
+이는 타입 분석이나 유사한 구문 독립적 분석과 관련이 없는 많은 구조가 제거됨을 의미한다.
 이러한 구조의 예는 다음과 같다(이에 국한되지 않음):
 
 * 괄호
@@ -14693,12 +14478,11 @@ AST 하향 변환의 구현은 [`rustc_ast_lowering`] 크레이트에 있다.
 [`with_hir_id_owner`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_ast_lowering/struct.LoweringContext.html#method.with_hir_id_owner
 [hir_id_validator]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_passes/src/hir_id_validator.rs
 
-새로운 `DefId`를 생성하는 경우 각 `DefId`마다 해당하는 `NodeId`가 있어야 하므로, 하향 변환 중 새로 생성할 필요가 없도록 이 `NodeId`를 `AST`에 추가하는 것이 권장된다.
+새로운 `DefId`를 생성하는 경우 각 `DefId`마다 해당하는 `NodeId`가 있어야 하므로 하향 변환 중 새로 생성할 필요가 없도록 이 `NodeId`를 `AST`에 추가하는 것이 권장된다.
 이는 `NodeId`를 통해 무언가의 `DefId`를 찾는 방법을 만드는 장점이 있다.
 하향 변환에서 여러 위치에 이 `DefId`가 필요한 경우 모든 위치에서 새 `NodeId`를 생성할 수 없는데, 이 경우 새로운 `DefId`도 얻게 되기 때문이다. `AST`의 `NodeId`를 사용하면 문제가 발생하지 않는다.
 
 `NodeId`를 보유하면 하향 변환 중에 이를 할 수 없이 처리하는 대신 `DefCollector`가 `DefId`를 생성할 수 있게 된다. `DefId` 생성을 한곳에 집중하면 리팩터링하고 추론하기가 더 쉬워진다.
-
 
 ### 속성 구문 분석
 
@@ -14789,7 +14573,6 @@ HIR이 구축되기 전에 파싱된 표현을 사용해야 하는 경우 일반
 린트는 전혀 발출되지 않는 반면 오류는 지연된 버그(delayed bugs)로 발출된다.
 다시 말해 `parse_limited`로 파싱된 속성은 나중에 오류를 발출하는 AST 하향 변환 중에 다시 파싱될 것으로 예상한다.
 
-
 [attributes_page]: #attributes
 [lowering]: #hir-lowering
 [hir_attrs]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir/attrs/index.html
@@ -14798,7 +14581,6 @@ HIR이 구축되기 전에 파싱된 표현을 사용해야 하는 경우 일반
 [template!]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_attr_parsing/macro.template.html
 [find_attr]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir/macro.find_attr.html
 [parse_limited]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_attr_parsing/interface/struct.AttributeParser.html#method.parse_limited
-
 
 ### HIR 디버깅
 
@@ -14812,7 +14594,6 @@ HIR 데이터의 전체 `Debug` 덤프를 보려면 `-Z unpretty=hir-tree` 플�
 `NodeId` 또는 `DefId`를 소스 코드와 연관시키려는 경우 `-Z unpretty=expanded,identified` 플래그가 유용할 수 있다.
 
 TODO: 추가할 항목이 더 있는가? [#1159](https://github.com/rust-lang/rustc-dev-guide/issues/1159)
-
 
 ## 모호한/명확한 타입과 상수
 
@@ -14942,7 +14723,6 @@ fn foo() {
 [`hir::GenericArg::Infer`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir/hir/enum.GenericArg.html#variant.Infer
 [`ast::ExprKind::Underscore`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_ast/ast/enum.ExprKind.html#variant.Underscore
 [`ast::Ty::Path(N)`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_ast/ast/enum.TyKind.html#variant.Path
-
 
 ## THIR
 
@@ -15155,7 +14935,6 @@ Thir {
 [`thir::Expr`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/thir/struct.Expr.html
 [`thir_body`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/context/struct.TyCtxt.html#method.thir_body
 
-
 ## MIR (중간 중간 표현, Mid-level IR)
 
 MIR은 Rust의 _중간 중간 표현(Mid-level Intermediate Representation)_ 이다.
@@ -15164,7 +14943,6 @@ MIR은 [RFC 1211]에서 도입되었다.
 이것은 특정 흐름 민감(flow-sensitive) 안전성 검사(특히 빌림 검사기) 및 최적화와 코드 생성에 사용되는 근본적으로 단순화된 형태의 Rust이다.
 
 MIR에 대한 매우 고수준의 소개와 이것이 의존하는 몇 가지 컴파일러 개념(제어 흐름 그래프 및 디슈가링 등)을 알고 싶다면 [MIR을 소개한 rust-lang 블로그 포스트][blog]를 읽어보는 것이 좋다.
-
 
 ### MIR 소개
 
@@ -15228,7 +15006,6 @@ fn main() -> () {
 이는 컴파일러가 코드에서 해당 값이 결코 접근되지 않는다는 것을 감지하기 때문에 일어난다. `rustc [filename].rs -Z mir-opt-level=0 --emit mir`를 사용하여 최적화되지 않은 MIR을 볼 수 있다.
 이 작업에는 nightly 툴체인이 필요하다.
 
-
 **변수 선언.** 조금 더 자세히 살펴보면 일련의 변수 선언으로 시작하는 것을 볼 수 있다.
 다음과 같은 형태이다:
 
@@ -15251,9 +15028,9 @@ scope 1 {
 ```
 각 `debug <Name> => <Place>;` 어노테이션은 이름이 지정된 사용자 변수와 디버거가 해당 변수의 데이터를 찾을 수 있는 위치(즉, place)를 설명한다.
 여기서 매핑은 단순하지만 최적화에 의해 장소가 복잡해지거나 여러 사용자 변수가 동일한 장소를 공유하게 될 수 있다.
-또한 클로저 캡처는 동일한 시스템을 사용하여 설명되므로 최적화가 없어도 다음과 같이 복잡하다: `debug x => (*((*_1).0: &T));`.
+클로저 캡처는 동일한 시스템을 사용하여 설명되므로 최적화가 없어도 다음과 같이 복잡하다: `debug x => (*((*_1).0: &T));`.
 
-"스코프" 블록(예: `scope 1 { .. }`)은 소스 프로그램의 어휘적 구조(어떤 시점에 어떤 이름이 스코프 내에 있었는지)를 설명하므로, 예를 들어 디버거에서 코드를 한 단계씩 실행할 때 `// in scope 0`으로 어노테이션이 달린 부분에는 `vec`이 빠져 있게 된다.
+"스코프" 블록(예: `scope 1 { .. }`)은 소스 프로그램의 어휘적 구조(어떤 시점에 어떤 이름이 스코프 내에 있었는지)를 설명하므로 예를 들어 디버거에서 코드를 한 단계씩 실행할 때 `// in scope 0`으로 어노테이션이 달린 부분에는 `vec`이 빠져 있게 된다.
 
 **기본 블록.** 더 읽다 보면 첫 번째 **기본 블록(basic block)** 이 나타난다(당연히 직접 볼 때는 약간 다르게 보일 수 있으며 일부 주석은 무시하고 있다):
 
@@ -15319,7 +15096,7 @@ _3 = &mut _1;
 ```
 
 이 문법에서 볼 수 있듯이 r-값은 중첩될 수 없으며 장소와 상수만 참조할 수 있다.
-또한 장소를 사용할 때는 해당 장소를 **복사(copying) 중인지**(장소가 `T: Copy`인 타입 `T`를 가져야 함) 아니면 **이동(moving) 중인지**(모든 타입의 장소에 작동함)를 나타낸다.
+장소를 사용할 때는 해당 장소를 **복사(copying) 중인지**(장소가 `T: Copy`인 타입 `T`를 가져야 함) 아니면 **이동(moving) 중인지**(모든 타입의 장소에 작동함)를 나타낸다.
 따라서 예를 들어 Rust에 `x = a + b + c`라는 표현식이 있다면 두 개의 문과 하나의 임시 변수로 컴파일된다:
 
 ```mir
@@ -15369,7 +15146,7 @@ MIR 상수는 피연산자로 사용된다: `x + CONST`에서 `CONST`는 MIR 상
 평가된 상수("값")는 이미 계산이 완료된 상태이다. 이들의 표현은 타입 시스템 상수와 MIR 상수 간에 다르다: MIR 상수는 `mir::ConstValue`로 평가되고 타입 시스템 상수는 `ty::ValTree`로 평가된다.
 
 타입 시스템 상수는 상수 제네릭을 지원하기 위해 몇 가지 배리언트가 더 존재한다: 지역 상수 제네릭 매개변수를 참조할 수 있으며 추론 대상이 된다.
-또한 `mir::Constant::Ty` 배리언트를 사용하면 임의의 타입 시스템 상수를 MIR 상수로 사용할 수 있다. 이는 상수 제네릭 매개변수가 피연산자로 사용될 때마다 일어난다.
+`mir::Constant::Ty` 배리언트를 사용하면 임의의 타입 시스템 상수를 MIR 상수로 사용할 수 있다. 이는 상수 제네릭 매개변수가 피연산자로 사용될 때마다 일어난다.
 
 #### MIR 상수 값
 
@@ -15412,7 +15189,6 @@ valtree에서 MIR 상수 값으로 다시 변환할 때에는 실제 간접 참�
 
 const-eval 워킹 그룹의 [승격에 관한 문서](https://github.com/rust-lang/const-eval/blob/master/promotion.md)를 참조하라.
 
-
 [mir-middle]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/index.html
 [mirmanip_build]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_build/index.html
 [mirmanip_transform]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_transform/index.html
@@ -15433,7 +15209,6 @@ const-eval 워킹 그룹의 [승격에 관한 문서](https://github.com/rust-la
 [`Operand`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/enum.Operand.html
 [`mir::Constant`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/enum.Const.html
 [`ty::Const`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.Const.html
-
 
 ### MIR 구축
 
@@ -15546,7 +15321,6 @@ let v = match self.generate_more_mir(..) {
 [`rustc_mir_build::thir::cx::expr`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_build/thir/cx/expr/index.html
 [`mir_built`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_transform/fn.mir_built.html
 
-
 ### MIR 비지터
 
 MIR 비지터는 MIR을 순회하며 어떤 항목을 찾거나 변경을 수행하기에 유용한 도구이다.
@@ -15587,7 +15361,6 @@ impl<'tcx> MutVisitor<'tcx> for MyVisitor {
 
 [t]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/traversal/index.html
 [traversal]: https://en.wikipedia.org/wiki/Tree_traversal
-
 
 ### MIR 쿼리 및 패스
 
@@ -15702,7 +15475,7 @@ flowchart BT
 스틸링 메커니즘을 사용하면, 의존성 트리에서 높이가 같거나 더 높은 경기장 모양 쿼리가 실행되기 전에 사각형 모양 쿼리가 먼저 수행되어야 한다.
 
 > **[참고]** `mir_promoted` 쿼리는 튜플 `(&'tcx Steal<Body<'tcx>>, &'tcx Steal<IndexVec<Promoted, Body<'tcx>>>)`를 반환한다. `promoted_mir`는 파트 1(`&'tcx Steal<IndexVec<Promoted, Body<'tcx>>>`)을 훔쳐가고 `mir_drops_elaborated_and_const_checked`는 파트 0(`&'tcx Steal<Body<'tcx>>`)을 훔쳐간다.
-그리고 이들의 훔치기 연산은 서로 무관하므로, 즉 따로 수행될 수 있다.
+그리고 이들의 훔치기 연산은 서로 무관하므로 즉 따로 수행될 수 있다.
 
 > **[참고]** 쿼리의 `*` 접미사는 동일한 접두사를 가진 쿼리 집합을 나타낸다.
 예를 들어 `mir_borrowck*`는 `mir_borrowck`, `mir_borrowck_const_arg` 및 `mir_borrowck_opt_const_arg`를 나타낸다.
@@ -15728,8 +15501,6 @@ flowchart BT
 [cleanup-source]: https://github.com/rust-lang/rust/blob/e2b52ff73edc8b0b7c74bc28760d618187731fe8/compiler/rustc_mir_transform/src/cleanup_post_borrowck.rs#L
 [pass-register]: https://github.com/rust-lang/rust/blob/e2b52ff73edc8b0b7c74bc28760d618187731fe8/compiler/rustc_mir_transform/src/lib.rs#L
 [MIR visitor]: ./visitor.html
-
-
 
 ## 인라인 어셈블리
 개요
@@ -15805,7 +15576,7 @@ AST 하향 변환은 `InlineAsmRegOrRegClass`가 `Symbol`에서 실제 레지스
 
 각 레지스터 클래스에는 함께 사용할 수 있는 타입의 허용 목록이 있다.
 모든 피연산자의 타입이 결정되면 `intrinsicck` 패스는 이러한 타입이 허용 목록에 있는지 검사한다.
-또한 분할 `inout` 피연산자가 호환되는 타입을 가졌는지, `const` 피연산자가 정수 또는 부동 소수점인지 검사한다.
+분할 `inout` 피연산자가 호환되는 타입을 가졌는지, `const` 피연산자가 정수 또는 부동 소수점인지 검사한다.
 전달된 타입을 기반으로 피연산자에 템플릿 수정자를 사용해야 하는 경우 제안 사항이 발출된다.
 
 ### THIR
@@ -15860,7 +15631,7 @@ LLVM은 특정 제약 조건 코드에 대해 수용하는 타입에 대해 다�
 아키텍처에 인라인 어셈블리 지원을 추가하는 것은 주로 해당 아키텍처에 대한 레지스터 및 레지스터 클래스를 정의하는 작업이다.
 레지스터 클래스에 대한 모든 정의는 `compiler/rustc_target/asm/`에 위치한다.
 
-또한 `compiler/rustc_codegen_llvm/asm.rs`에서 이러한 레지스터 클래스를 LLVM 제약 조건 코드로 하향 변환하는 것을 구현해야 한다.
+`compiler/rustc_codegen_llvm/asm.rs`에서 이러한 레지스터 클래스를 LLVM 제약 조건 코드로 하향 변환하는 것을 구현해야 한다.
 
 새로운 아키텍처를 추가할 때 LLVM 소스 코드와 교차 검증해야 한다:
 
@@ -15877,7 +15648,6 @@ LLVM은 특정 제약 조건 코드에 대해 수용하는 타입에 대해 다�
 - `tests/codegen-llvm/asm-*`
 
 인라인 어셈블리가 지원하는 모든 아키텍처는 레지스터 클래스와 타입의 모든 조합을 테스트하는 엄격한 테스트를 `tests/assembly-llvm/asm`에 포함해야 한다.
-
 
 # 지원 인프라
 
@@ -15901,7 +15671,6 @@ LLVM은 특정 제약 조건 코드에 대해 수용하는 타입에 대해 다�
 [unstable book]: https://doc.rust-lang.org/nightly/unstable-book/
 [`parse_bool`]: https://github.com/rust-lang/rust/blob/e5335592e78354e33d798d20c04bcd677c1df62d/src/librustc_session/options.rs#L307-L
 
-
 ## `rustc_driver` 및 `rustc_interface`
 
 ### `rustc_driver`
@@ -15912,7 +15681,6 @@ LLVM은 특정 제약 조건 코드에 대해 수용하는 타입에 대해 다�
 [`rustc_driver`]의 주요 진입점은 [`rustc_driver::run_compiler`][rd_rc]이다.
 이 빌더는 rustc와 동일한 커맨드라인 인자 및 [`Callbacks`] 구현체와 몇 가지 기타 선택적 옵션을 받는다. [`Callbacks`]는 커스텀 컴파일러 설정을 허용할 뿐만 아니라 컴파일의 여러 단계 이후에 커스텀 코드가 실행될 수 있도록 하는 `trait`이다.
 
-
 [`rustc_interface`] 크레이트는 외부 사용자에게 컴파일 프로세스를 수동으로 이끌 수 있는 저수준 API를 제공하여 서드파티가 크레이트를 분석하기 위한 라이브러리로 `rustc` 내부를 효과적으로 사용하거나 [`rustc_driver`]가 충분히 유연하지 않은 경우(예: `rustdoc`이 코드를 컴파일하고 출력을 제공하는 경우) 컴파일러를 임시로 에뮬레이트할 수 있도록 해준다.
 
 [`rustc_interface`]의 주요 진입점([`rustc_interface::run_compiler`][i_rc])은 컴파일러에 대한 설정 변수와 아직 미해결 상태인 [`Compiler`]를 받는 `closure`를 받는다. [`run_compiler`][i_rc]는 설정으로부터 `Compiler`를 생성하고 이를 `closure`에 전달한다. `closure` 내부에서 `Compiler`를 사용하여 크레이트를 컴파일하고 결과를 얻기 위해 다양한 함수를 호출할 수 있다. [`rustc_interface`]를 사용하는 방법에 대한 최소한의 예시는 [여기][example]에서 볼 수 있다.
@@ -15921,14 +15689,12 @@ LLVM은 특정 제약 조건 코드에 대해 수용하는 타입에 대해 다�
 
 > **경고:** 본질적으로 내부 컴파일러 API는 항상 불안정하다. 그럼에도 불구하고 불필요하게 파손을 일으키지 않도록 노력하고 있다.
 
-
 [`Compiler`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_interface/interface/struct.Compiler.html
 [`Callbacks`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_driver/trait.Callbacks.html
 [example]: https://github.com/rust-lang/rustc-dev-guide/blob/main/examples/rustc-interface-example.rs
 [i_rc]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_interface/interface/fn.run_compiler.html
 [rd_rc]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_driver/fn.run_compiler.html
 [rdi_rc]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_driver_impl/fn.run_compiler.html
-
 
 ### 외부 `rustc_driver`들
 
@@ -16016,7 +15782,6 @@ rustup component add rustc-docs
 rustup doc --rustc-docs
 ```
 
-
 ###### 이전 nightlies
 
 이전 nightly의 컴파일러 내부에 의존하는 경우 해당 특정 nightly의 내부 문서를 참조하고 싶을 수 있다.
@@ -16032,13 +15797,11 @@ rustc +nightly-2025-11-08 --version --verbose
 
 출력에는 정확한 소스 리비전을 식별하는 `commit-hash` 줄이 포함된다. 해당 커밋에서 `rust-lang/rust`를 체크아웃한 다음 컴파일러 문서화 단계를 따르라.
 
-
 ##### 추가 리소스
 
 - [GitHub Issue #137421]은 `llvm-tools`가 설치되어 있지 않아 `rustc_private` 링커 실패가 자주 발생한다는 점을 설명한다.
 
 [GitHub Issue #137421]: https://github.com/rust-lang/rust/issues/137421
-
 
 ### 예시: `rustc_driver`를 통한 타입 검사
 
@@ -16053,7 +15816,6 @@ rustc +nightly-2025-11-08 --version --verbose
 ```
 [`after_analysis`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_driver/trait.Callbacks.html#method.after_analysis
 
-
 ### 예시: `rustc_interface`를 통해 진단 메시지 얻기
 
 [`rustc_interface`]를 사용하면 그렇지 않았다면 stderr로 출력되었을 진단 메시지를 가로챌 수 있다.
@@ -16067,7 +15829,6 @@ rustc +nightly-2025-11-08 --version --verbose
 ```
 
 [`TyCtxtEnsureOk::typeck`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/query/struct.TyCtxtEnsureOk.html#method.typeck
-
 
 ## 오류 및 린트
 
@@ -16324,7 +16085,6 @@ CLI 플래그와 관련된 경고 등 일부 경우에는 하드코딩된 경고
 [`Span`][span]은 컴파일 중인 코드의 위치를 나타내기 위해 `rustc`에서 사용하는 기본 데이터 구조이다.
 `Span`은 HIR과 MIR의 대부분 구문 요소에 부착되어 더 풍부한 정보를 담은 에러 보고를 가능하게 한다.
 
-
 [`SourceMap`][sourcemap]에서 `Span`을 조회하여 `SourceMap`의 [`span_to_snippet`][sptosnip] 및 기타 유사한 메서드를 통해 에러 표시에 유용한 "스니펫(snippet)"을 얻을 수 있다.
 
 [sourcemap]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_span/source_map/struct.SourceMap.html
@@ -16533,7 +16293,6 @@ For more information about this error, try `rustc --explain E0999`.
 이러한 린트들은 린트 시스템이 준비되는 컴파일러의 후반 단계까지 *버퍼링(buffered)*되어 보관된다.
 컴파일러 초기 단계에서의 린팅을 참조하라.
 
-
 [AST nodes]: #the-parser
 [AST lowering]: #hir-lowering
 [HIR nodes]: #hir
@@ -16575,7 +16334,7 @@ For more information about this error, try `rustc --explain E0999`.
 트레이트 구현을 통해 린터가 AST를 순회할 때 특정 구문 구조를 검사할 수 있다.
 그런 다음 컴파일 에러와 매우 유사한 방식으로 린트를 출력하도록 선택할 수 있다.
 
-또한 [`declare_lint!`] 매크로를 통해 특정 린트의 메타데이터를 선언한다.
+[`declare_lint!`] 매크로를 통해 특정 린트의 메타데이터를 선언한다.
 이 매크로에는 이름, 기본 단계, 짧은 설명 및 몇 가지 세부 사항이 포함된다.
 
 린트와 린트 패스는 컴파일러에 등록되어야 함에 유의하라.
@@ -16748,7 +16507,7 @@ add_lint_group!(sess,
 
 일부 린트 그룹은 `LintStore::register_lints`에서 자동으로 생성된다.
 예를 들어 이유가 `FutureIncompatibilityReason::FutureReleaseError`인 `FutureIncompatibleInfo`로 선언된 모든 린트(`declare_lint!`에서 `@future_incompatible`이 사용될 때 기본값)는 `future_incompatible` 린트 그룹에 추가된다.
-또한 에디션별로 지정된 에디션에서 파손될 하위 호환 비호환 코드를 신호하는 린트를 위해 자체 린트 그룹(예: `rust_2021_compatibility`)이 자동으로 생성된다.
+에디션별로 지정된 에디션에서 파손될 하위 호환 비호환 코드를 신호하는 린트를 위해 자체 린트 그룹(예: `rust_2021_compatibility`)이 자동으로 생성된다.
 
 ### 컴파일러 초기 단계에서의 린팅
 
@@ -16788,7 +16547,7 @@ $ rustc json_error_demo.rs --error-format json
 출력 결과는 각 줄이 JSON 객체인 여러 줄의 연속이지만 아쉽게도 이 여러 줄 전체를 하나로 취합한 결과는 유효한 JSON이 아니므로 이를 필요로 하는 도구 및 트릭(예: [`python -m json.tool`로 파이프 연결](https://docs.python.org/3/library/json.html#module-json.tool))이 작동하지 않는다.
 (각 줄/객체가 플러시되는 즉시 전송될 수 있도록 LSP 성능 목적으로 의도된 것으로 추측된다.)
 
-또한 문자열로 된 "사람이 읽을 수 있는(human)" 출력을 담고 있는 "rendered" 필드에 유의하라.
+문자열로 된 "사람이 읽을 수 있는(human)" 출력을 담고 있는 "rendered" 필드에 유의하라.
 이는 UI 테스트가 모든 것을 두 번 컴파일할 필요 없이 구조화된 JSON을 활용하는 동시에 (색상은 _제외된_) "사람이 읽을 수 있는" 출력을 확인할 수 있도록 도입되었다.
 
 사람이 읽을 수 있는 형태와 JSON 포맷 출력기(emitter)는 `rustc_errors` 아래에서 찾을 수 있으며 둘 다 `rustc_ast` 크레이트에서 [rustc_errors 크레이트](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/index.html)로 이동되었다.
@@ -16986,7 +16745,6 @@ fn main() {
 
 [diag]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/struct.Diag.html
 
-
 ### 진단 및 하위 진단 구조체
 rustc에는 진단을 만드는 데 사용할 수 있는 두 가지 진단 트레이트가 있다: `Diagnostic` 및 `Subdiagnostic`.
 
@@ -17042,7 +16800,7 @@ pub struct FieldAlreadyDeclared {
 - `Vec<T>`에 적용된 모든 속성은 벡터의 각 요소에 대해 반복된다.
 
 `#[help]`, `#[warning]`, `#[note]`는 구조체 자체에도 적용할 수 있으며 이 경우 하위 진단에 `Span`이 없다는 점을 제외하면 필드에 적용할 때와 동일하게 작동한다.
-또한 동일한 효과를 위해 `()` 타입의 필드에도 이러한 속성을 적용할 수 있으며 이는 `Option` 타입과 결합하여 선택적인 `#[note]`/`#[help]`/`#[warning]` 하위 진단을 나타내는 데 사용될 수 있다.
+동일한 효과를 위해 `()` 타입의 필드에도 이러한 속성을 적용할 수 있으며 이는 `Option` 타입과 결합하여 선택적인 `#[note]`/`#[help]`/`#[warning]` 하위 진단을 나타내는 데 사용될 수 있다.
 
 제안은 다음 네 가지 필드 속성 중 하나를 사용하여 출력할 수 있다:
 
@@ -17219,7 +16977,7 @@ impl<'tcx> Subdiagnostic for ExpectedReturnTypeLabel<'tcx> {
 ##### 인수 공유 및 격리
 
 하위 진단은 정보를 렌더링하기 전에 자체 인수(즉, 해당 구조체의 특정 필드)를 `Diag` 구조체에 추가한다.
-`Diag` 구조체는 메인 진단의 인수도 저장하므로, 하위 진단 역시 메인 진단의 인수를 사용할 수 있다.
+`Diag` 구조체는 메인 진단의 인수도 저장하므로 하위 진단 역시 메인 진단의 인수를 사용할 수 있다.
 
 그러나 `#[derive(Subdiagnostic)]`을 구현하여 하위 진단이 메인 진단에 추가될 때, [rust-lang/rust#142724](https://github.com/rust-lang/rust/pull/142724)에서 도입된 다음 규칙들이 인수(즉, Fluent 메시지에서 사용되는 변수) 처리에 적용된다:
 
@@ -17240,7 +16998,7 @@ impl<'tcx> Subdiagnostic for ExpectedReturnTypeLabel<'tcx> {
 
 이러한 규칙은 하위 진단에 의해 주입된 인수가 해당 하위 진단의 렌더링 범위 내로 엄격히 제한됨을 보장한다.
 메인 진단의 인수는 이름 충돌이 발생하는 경우에도 하위 진단 로직의 영향을 받지 않고 유지된다.
-또한 필요한 경우 하위 진단은 동일한 이름의 메인 진단 인수에 접근할 수 있다.
+필요한 경우 하위 진단은 동일한 이름의 메인 진단 인수에 접근할 수 있다.
 
 ##### `#[derive]` 레퍼런스
 `#[derive(Subdiagnostic)]`는 다음 속성을 지원한다:
@@ -17293,7 +17051,6 @@ impl<'tcx> Subdiagnostic for ExpectedReturnTypeLabel<'tcx> {
 [subdiag_defn]: https://github.com/rust-lang/rust/blob/f1112099eba41abadb6f921df7edba70affe92c5/compiler/rustc_hir_analysis/src/errors.rs#L221-L
 [subdiag_use_1]: https://github.com/rust-lang/rust/blob/f1112099eba41abadb6f921df7edba70affe92c5/compiler/rustc_hir_analysis/src/check/fn_ctxt/suggestions.rs#L670-L
 [subdiag_use_2]: https://github.com/rust-lang/rust/blob/f1112099eba41abadb6f921df7edba70affe92c5/compiler/rustc_hir_analysis/src/check/fn_ctxt/suggestions.rs#L704-L
-
 
 ### 번역
 
@@ -17377,7 +17134,7 @@ Rust 측 식별자에서도 `_`를 사용하므로 `_`가 Rust의 사용 사례�
 
 rustc의 `#[derive(Diagnostic)]` 매크로는 Fluent 메시지의 컴파일 타임 검증을 수행한다.
 Fluent 리소스의 컴파일 타임 검증은 컴파일러를 빌드하는 동안 Fluent 리소스의 구문 분석 에러를 출력하여 잘못된 Fluent 리소스로 인해 컴파일러에서 패닉이 발생하는 것을 방지한다.
-또한 컴파일 타임 검증은 여러 Fluent 메시지가 동일한 식별자를 가질 경우 에러를 출력한다.
+컴파일 타임 검증은 여러 Fluent 메시지가 동일한 식별자를 가질 경우 에러를 출력한다.
 
 #### 내부 메커니즘
 
@@ -17394,7 +17151,7 @@ rustc의 모든 전통적인 진단 API(예: `struct_span_err` 또는 `note`)는
 `DiagMessage`와 직접 상호작용할 필요는 없다.
 Fluent 리소스의 각 진단 메시지에 대해 `DiagMessage` 상수가 생성되거나(아래에 자세히 설명됨), 진단 파생의 매크로 생성 코드 내에서 `DiagMessage`가 생성된다.
 
-`DiagMessage`는 문자열로 변환될 수 있는 모든 타입에 대해 `Into`를 구현하여 이를 번역 불가능 진단으로 변환하므로, 기존의 모든 진단 호출이 정상 작동하도록 유지한다.
+`DiagMessage`는 문자열로 변환될 수 있는 모든 타입에 대해 `Into`를 구현하여 이를 번역 불가능 진단으로 변환하므로 기존의 모든 진단 호출이 정상 작동하도록 유지한다.
 
 ##### 인수
 
@@ -17412,7 +17169,6 @@ rustc 타입은 문자열이나 숫자로의 변환을 제공하는 `IntoDiagArg
 [`compiler/rustc_borrowck/messages.ftl`]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_borrowck/messages.ftl
 [`compiler/rustc_parse/messages.ftl`]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_parse/messages.ftl
 [`rustc_error_messages::DiagMessage`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_error_messages/enum.DiagMessage.html
-
 
 ### 린트
 
@@ -17505,7 +17261,6 @@ rustc 타입은 문자열이나 숫자로의 변환을 제공하는 `IntoDiagArg
 [`rustc_interface::run_compiler`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_interface/index.html#reexport.run_compiler
 [`rustc_lint::internal`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint/internal/index.html
 
-
 ### 에러 코드
 
 우리는 일반적으로 각 에러 메시지에 `E0123`과 같은 고유 코드를 할당하려고 노력한다.
@@ -17522,7 +17277,7 @@ rustc 타입은 문자열이나 숫자로의 변환을 제공하는 `IntoDiagArg
 에러 설명은 에러 메시지를 보완하고 에러가 발생하는 _이유_에 대한 세부정보를 제공해야 한다.
 빠른 수정 코드를 복사-붙여넣기하는 것은 사용자에게 도움이 되지 않으며 설명은 컴파일러가 왜 해당 코드를 수용할 수 없는지 사용자가 이해하도록 도와야 한다.
 러스트는 유용한 에러 메시지를 자랑스럽게 생각하며 긴 형식의 설명도 예외가 아니다.
-하지만 에러 설명이 개편되기 전까지는 정확히 어떻게 작성되어야 하는지가 약간 열려 있으므로, 언제나 그렇듯 리뷰어에게 물어보거나 Rust Zulip에서 주변에 문의하라.
+하지만 에러 설명이 개편되기 전까지는 정확히 어떻게 작성되어야 하는지가 약간 열려 있으므로 언제나 그렇듯 리뷰어에게 물어보거나 Rust Zulip에서 주변에 문의하라.
 
 **[참고]** 드래프트 RFC는 [여기][new-explanations-rfc]를 참조하라.
 
@@ -17581,7 +17336,6 @@ struct_span_code_err!(...)
 ```
 ./x test ./src/tools/error_index_generator
 ```
-
 
 ### 진단 항목
 
@@ -17644,7 +17398,7 @@ struct Penguin;
 * 연관 항목(associated items)은 자체 진단 항목을 갖지 않고 그 항목이 유래된 타입의 진단 항목을 통해 간접적으로 접근해야 한다.
 * `std::mem::swap()`과 같은 독립 함수는 하나의 주요 (내보내기) 모듈을 접두사로 사용하는 `snake_case`로 명명해야 한다(예시: `mem_swap` 및 `cmp_max`).
 * 모듈에는 일반적으로 진단 항목을 부착하지 않아야 한다.
- 진단 항목은 경로 사용을 피하기 위해 도입되었으므로, 모듈에 사용하는 것은 역효과를 낼 가능성이 높다.
+ 진단 항목은 경로 사용을 피하기 위해 도입되었으므로 모듈에 사용하는 것은 역효과를 낼 가능성이 높다.
 #### 진단 항목 사용하기
 
 rustc에서 진단 항목은 [`rustc_span::symbol::sym`] 모듈 내부의 [`Symbol`]을 통해 조회된다.
@@ -17716,13 +17470,12 @@ Clippy에서 진단 항목을 사용할 때 해당 문서도 참조하라.
 [rust#60966]: https://github.com/rust-lang/rust/pull/60966
 [rust-clippy#5393]: https://github.com/rust-lang/rust-clippy/issues/5393
 
-
 ### `ErrorGuaranteed`
 이전 섹션들은 컴파일러 사용자가 보게 되는 에러 메시지에 대한 내용이었다.
 하지만 에러를 출력하는 것은 컴파일러 소스 코드 내부에서 중요한 두 번째 부작용(side effect)을 가질 수 있다: 바로 [`ErrorGuaranteed`][errorguar]를 생성하는 것이다.
 
 `ErrorGuaranteed`는 [`rustc_errors`][rerrors] 크레이트 외부에서는 생성할 수 없는 크기가 0인 타입(zero-sized type)이다.
-이는 사용자에게 에러가 보고될 때마다 생성되므로, 컴파일러 코드가 `ErrorGuaranteed` 타입의 값을 마주치는 경우 해당 컴파일은 _정적으로 실패함이 보장된다_.
+이는 사용자에게 에러가 보고될 때마다 생성되므로 컴파일러 코드가 `ErrorGuaranteed` 타입의 값을 마주치는 경우 해당 컴파일은 _정적으로 실패함이 보장된다_.
 이는 에러 코드 경로가 실패로 이어지는지 정적으로 검사할 수 있어 건전하지 못한 버그(unsoundness bug)를 방지하는 데 유용하다.
 
 `ErrorGuaranteed` 사용에 대한 몇 가지 중요한 고려 사항이 있다:
@@ -17741,8 +17494,6 @@ Clippy에서 진단 항목을 사용할 때 해당 문서도 참조하라.
 [rerrors]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/index.html
 [emit]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/diagnostic/struct.Diag.html#method.emit
 
-
-
 # 분석
 
 이 파트에서는 컴파일러가 코드의 다양한 속성을 검사하고 후속 단계에 정보를 전달하기 위해 사용하는 수많은 분석에 대해 다룬다.
@@ -17752,7 +17503,6 @@ Clippy에서 진단 항목을 사용할 때 해당 문서도 참조하라.
 오히려 컴파일 과정의 여러 부분에 걸쳐 분산되어 나타나며 서로 다른 중간 표현(intermediate representation)을 사용한다.
 예를 들어 타입 검사는 HIR에서 일어나는 반면, 빌림 검사는 MIR에서 일어난다.
 그럼에도 설명의 편의를 위해 이 가이드의 이 파트에서 이러한 모든 분석에 대해 논의할 것이다.
-
 
 ## 제네릭 매개변수 정의
 
@@ -17789,7 +17539,6 @@ trait Trait<T> {
 [`GenericParamDef`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/generics/struct.GenericParamDef.html
 [ch_binders]: #ty-module-binders
 
-
 ### `EarlyBinder` 및 매개변수 인스턴스화
 
 제네릭 매개변수 `T`를 도입하는 항목이 주어졌을 때, `foo` 외부에서 `foo` 내부의 타입(즉, 반환 타입 또는 인수 타입)을 참조할 때마다 `foo`에 정의된 제네릭 매개변수를 처리하도록 주의해야 한다.
@@ -17804,7 +17553,7 @@ fn main() {
 ```
 
 `main`에 대해 타입 검사를 수행할 때 `foo`의 반환 타입을 단순히 순진하게 살펴보고 변수 `c`에 타입 `T`를 할당할 수 없다.
-`main` 함수는 어떠한 제네릭 매개변수도 정의하지 않으므로, 이 컨텍스트에서 `T`는 완전히 무의미하다.
+`main` 함수는 어떠한 제네릭 매개변수도 정의하지 않으므로 이 컨텍스트에서 `T`는 완전히 무의미하다.
 보다 일반적으로 어떤 항목이 제네릭 매개변수를 도입(바인딩)할 때마다 외부에서 항목 내부의 타입에 접근하는 경우, 제네릭 매개변수는 외부 항목의 값으로 인스턴스화(instantiated)되어야 한다.
 
 rustc에서는 이를 [`EarlyBinder`] 타입을 통해 추적한다.
@@ -17878,7 +17627,6 @@ impl<T> Trait for Vec<T> {
 [`type_of`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/context/struct.TyCtxt.html#method.type_of
 [`instantiate_identity`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/type.EarlyBinder.html#method.instantiate_identity
 
-
 ## `Binder` 및 고차 영역
 
 때때로 제네릭 매개변수를 항목이 아닌 타입이나 where 절의 일부로서 정의할 때가 있다.
@@ -17901,7 +17649,7 @@ Binder(
 - 우리가 참조하는 바인더가 어느 것인지 지정하는 DebruijnIndex.
 - `Binder`가 도입하는 매개변수 중 어느 것을 참조하는지 지정하는 [`BoundVar`].
 
-또한 진단 상의 이유로 [`BoundTyKind`]/[`BoundRegionKind`]를 통해 추가 정보를 보관하기도 하지만 이는 타입 동등성이나 보다 일반적으로는 `Ty`의 의미론(semantics)에 중요하지 않다.
+진단 상의 이유로 [`BoundTyKind`]/[`BoundRegionKind`]를 통해 추가 정보를 보관하기도 하지만 이는 타입 동등성이나 보다 일반적으로는 `Ty`의 의미론(semantics)에 중요하지 않다.
 (위 예시에서는 생략됨)
 
 디버그 출력에서(그리고 개발자들끼리 구두로 대화할 때도), 우리는 이러한 바운드 변수(bound variable)를 `^DebruijnIndex_BoundVar` 형식으로 작성하는 경향이 있다.
@@ -17926,7 +17674,7 @@ Binder(
 
 `'^1_0`이 어떻게 `'a` 매개변수를 참조하는지 유의하라.
 가장 안쪽 바인더보다 한 단계 위의 바인더를 참조하기 위해 `DebruijnIndex` `1`을 사용하고 바인딩된 첫 번째 매개변수인 `'a`를 참조하기 위해 var `0`을 사용한다.
-또한 `'b` 매개변수를 참조하기 위해 `'^0`을 사용한다. `DebruijnIndex`가 `0`(가장 안쪽 바인더를 참조함)이므로 생략하고 첫 번째 바운드 매개변수인 `'b`를 참조하는 boundvar `0`만 남긴다.
+`'b` 매개변수를 참조하기 위해 `'^0`을 사용한다. `DebruijnIndex`가 `0`(가장 안쪽 바인더를 참조함)이므로 생략하고 첫 번째 바운드 매개변수인 `'b`를 참조하는 boundvar `0`만 남긴다.
 
 우리가 항상 각 `Binder`에 의해 도입된 바운드 변수 집합을 명시적으로 추적한 것은 아니었으며 이로 인해 수많은 버그(ICE 이슈들 [#81193](https://github.com/rust-lang/rust/issues/81193), [#79949](https://github.com/rust-lang/rust/issues/79949), [#83017](https://github.com/rust-lang/rust/issues/83017) 참조)가 발생했다.
 이들을 명시적으로 추적함으로써 고차 where 절/타입을 생성할 때 탈출하는(escaping) 바운드 변수나 다른 바인더의 변수가 없는지 단정할 수 있다.
@@ -17938,7 +17686,7 @@ Binder(
 )
 ```
 이는 영역 `'^1_0`이 가장 바깥쪽 바인더보다 높은 상위 레벨의 바인더를 참조하므로(즉, 탈출하는 바운드 변수임) 온갖 종류의 문제를 유발한다.
-또한 `'^1` 영역(`'^0_1`로도 쓸 수 있음)은 참조하는 바인더가 두 번째 매개변수를 도입하지 않으므로 형식이 잘못되었다(ill-formed).
+`'^1` 영역(`'^0_1`로도 쓸 수 있음)은 참조하는 바인더가 두 번째 매개변수를 도입하지 않으므로 형식이 잘못되었다(ill-formed).
 최신 rustc는 이러한 두 가지 이유 때문에 이 바인더를 생성할 때 ICE를 발생시킨다.
 과거에는 이를 단순히 동작하도록 허용한 뒤 코드베이스의 다른 부분에서 문제에 직면하곤 했다.
 
@@ -17946,7 +17694,6 @@ Binder(
 [`BoundVar`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.BoundVar.html
 [`BoundRegionKind`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/type.BoundRegionKind.html
 [`BoundTyKind`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/type.BoundTyKind.html
-
 
 ### `Binder` 인스턴스화하기
 
@@ -18038,9 +17785,9 @@ where
 
 - `u32: Bar` 증명을 시도하면서 시작함
 - `impl<T> Bar for T` impl을 발견하고 `u32`로 `EarlyBinder`를 인스턴스화하게 됨(참고: 먼저 추론 변수로 바인더를 인스턴스화한 다음 이를 `u32`로 추론하므로 이것이 _완전히_ 정확하지는 않지만 여기서 그 차이는 그다지 중요하지 않음)
-- impl에 `for<'a> &'^0 T: Trait` where 절이 존재하므로, early binder를 `u32`로 인스턴스화함에 따라 실제로 `for<'a> &'^0 u32: Trait`을 증명해야 함
+- impl에 `for<'a> &'^0 T: Trait` where 절이 존재하므로 early binder를 `u32`로 인스턴스화함에 따라 실제로 `for<'a> &'^0 u32: Trait`을 증명해야 함
 - `impl<T> Trait for T` impl을 발견하고 `&'^0 u32`로 `EarlyBinder`를 인스턴스화하게 됨
-- `for<'a> T: Other<'^0>` where 절이 존재하므로, early binder를 `&'^0 u32`로 인스턴스화함에 따라 실제로 `for<'a> &'^0 u32: Other<'^0>`를 증명해야 함
+- `for<'a> T: Other<'^0>` where 절이 존재하므로 early binder를 `&'^0 u32`로 인스턴스화함에 따라 실제로 `for<'a> &'^0 u32: Other<'^0>`를 증명해야 함
 - `impl<'a> Other<'a> for &'a u32`를 발견하고 빌림과 트레이트 상의 라이프타임이 모두 `'^0`이므로 이 impl이 바운드를 증명하기에 충분함
 
 각자의 제네릭 매개변수를 도입하는 두 개의 별도 바인더가 존재했기 때문에 이 최종 결과는 잘못된 것이며 트레이트 바운드는 `impl<'a> Other<'a> for &'a u32`에 의해 충족되지 _않는_ `for<'a, 'a2> &'^1 u32: Other<'^0>`와 같은 결과로 끝났어야 한다.
@@ -18066,7 +17813,7 @@ where
 
 이는 `Universe`가 매개변수의 사용 위치가 아닌 현재 `InferCtxt`에 특정되기 때문에 이러한 제한이 없는 `Placeholder` 타입/상수/영역과 대조된다.
 
-`Placeholder`가 어떤 컨텍스트에 있든 동일한 표현을 가지므로, `EarlyBinder`를 인스턴스화하고 기존 `Placeholder`와 추론 변수를 단일화하는 것이 사소하게 가능하다.
+`Placeholder`가 어떤 컨텍스트에 있든 동일한 표현을 가지므로 `EarlyBinder`를 인스턴스화하고 기존 `Placeholder`와 추론 변수를 단일화하는 것이 사소하게 가능하다.
 예를 들어 위에서 본 고차 where 절의 바인더를 인스턴스화한다면 `T: Trait<'!1_0, for<'b> fn(&'^0 T, &'!1_0 u32)>`와 같이 표현될 것이다.
 `'a` 두 사용에 대한 `RePlaceholder` 표현은 하나가 다른 `Binder` 아래에 있음에도 불구하고 동일하다.
 
@@ -18118,10 +17865,7 @@ ReLateParam(
 [`Placeholder`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.Placeholder.html
 [`Universe`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.UniverseIndex.html
 
-
-
 ## 조기 바인딩 대 지연 바인딩 매개변수
-
 
 조기 바인딩 매개변수와 지연 바인딩 매개변수 사이의 구분이 도입되었을 때의 블로그 포스트도 참조하라: [Intermingled parameter lists] 및 [Intermingled parameter lists, take 2].
 
@@ -18198,7 +17942,7 @@ impl<'a, T: Sized> Fn<(&'a T,)> for FooFnItem<T> {
 
 이 2단계 시스템에서 조기(early) 대 지연(late) 명명 체계가 유래되었다. 조기 바인딩 매개변수는 *가장 초기* 단계(함수 이름 지정)에서 제공되는 반면, 지연 바인딩 매개변수는 *가장 늦은* 단계(함수 호출)에서 제공된다.
 
-이전 예시의 디슈가링을 보면 `T`는 함수 항목 타입에 존재하지만 `'a`는 존재하지 않으므로, `T`가 조기 바인딩 타입 매개변수이고 `'a`가 지연 바인딩 라이프타임 매개변수임을 알 수 있다.
+이전 예시의 디슈가링을 보면 `T`는 함수 항목 타입에 존재하지만 `'a`는 존재하지 않으므로 `T`가 조기 바인딩 타입 매개변수이고 `'a`가 지연 바인딩 라이프타임 매개변수임을 알 수 있다.
 각 제네릭 매개변수에 인수가 제공되는 위치가 주석으로 처리된 `foo` 호출 예시를 참조하라:
 ```rust
 fn foo<'a, T: Sized>(a: &'a T) -> &'a T {
@@ -18257,8 +18001,8 @@ f(&String::new());
 위에 정의된 `bar` 함수를 사용하여 이를 입증하는 다음 예시를 참조하라:
 
 ```rust
-## fn foo<'a: 'a>(b: &'a String) -> &'a String { b }
-## fn bar<'a>(b: &'a String) -> &'a String { b }
+# fn foo<'a: 'a>(b: &'a String) -> &'a String { b }
+# fn bar<'a>(b: &'a String) -> &'a String { b }
 #
 // 조기 바인딩 매개변수는 여기서 인스턴스화되지만 `'a`는
 // 지연 바인딩이므로 여기 제공되지 않습니다.
@@ -18358,24 +18102,24 @@ impl Foo {
 ```rust
 #![deny(late_bound_lifetime_arguments)]
 
-## fn free_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
+# fn free_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
 #
-## struct Foo;
+# struct Foo;
 #
-## trait Trait: Sized {
-## fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ());
-## fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ());
-## }
+# trait Trait: Sized {
+# fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ());
+# fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ());
+# }
 #
-## impl Trait for Foo {
-## fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
-## fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
-## }
+# impl Trait for Foo {
+# fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
+# fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
+# }
 #
-## impl Foo {
-## fn inherent_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
-## fn inherent_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
-## }
+# impl Foo {
+# fn inherent_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
+# fn inherent_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
+# }
 #
 // 조기 바인딩 매개변수의 개수만큼 인수를 지정하는 것은
 // 항상 하위 호환성 경고(FCW)입니다
@@ -18389,24 +18133,24 @@ free_function::<'static>(&(), &());
 
 두 번째 사례의 경우 (조기든 지연이든) 존재하는 라이프타임 매개변수보다 더 많은 라이프타임 인수로 각 함수를 호출하고 하드 에러를 유발하는 자유/연관 함수와 달리 메서드 호출은 FCW 결과를 낸다는 점에 유의하라:
 ```rust
-## fn free_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
+# fn free_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
 #
-## struct Foo;
+# struct Foo;
 #
-## trait Trait: Sized {
-## fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ());
-## fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ());
-## }
+# trait Trait: Sized {
+# fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ());
+# fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ());
+# }
 #
-## impl Trait for Foo {
-## fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
-## fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
-## }
+# impl Trait for Foo {
+# fn trait_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
+# fn trait_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
+# }
 #
-## impl Foo {
-## fn inherent_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
-## fn inherent_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
-## }
+# impl Foo {
+# fn inherent_method<'a: 'a, 'b>(self, _: &'a (), _: &'b ()) {}
+# fn inherent_function<'a: 'a, 'b>(_: &'a (), _: &'b ()) {}
+# }
 #
 // 메서드 호출 구문을 사용할 때 조기 바인딩 매개변수보다
 // 더 많은 인수를 지정하는 것은 하위 호환성 경고입니다.
@@ -18485,7 +18229,7 @@ fn bar<'b>() {
 현재 제네릭 매개변수가 where 절에서 사용되는 경우 해당 매개변수는 조기 바인딩되어야 한다.
 예를 들어:
 ```rust
-## trait Trait<'a> {}
+# trait Trait<'a> {}
 fn foo<'a, T: Trait<'a>>(_: &'a String, _: T) {}
 ```
 
@@ -18534,7 +18278,7 @@ f(&String::new());
 ```
 
 `'a`가 암묵적으로 `T: 'a`가 성립할 것을 요구하는 `&'a T` 타입에 사용되었음에도 불구하고 이 코드는 컴파일되어 라이프타임 매개변수가 지연 바인딩되었음을 보여준다.
-암시적 바운드를 도입하는 모든 타입은 함수 포인터 타입의 시그니처에 존재하므로, 암시적 바운드는 특수하게 다루어질 수 있으며 이는 함수를 호출할 때 `T: 'a`를 증명해야 함을 알 수 있음을 의미한다.
+암시적 바운드를 도입하는 모든 타입은 함수 포인터 타입의 시그니처에 존재하므로 암시적 바운드는 특수하게 다루어질 수 있으며 이는 함수를 호출할 때 `T: 'a`를 증명해야 함을 알 수 있음을 의미한다.
 
 #### 인수 타입에 의해 제약되어야 함
 
@@ -18575,17 +18319,15 @@ impl<'a> Fn<()> for FooFnItem<'a> {
 }
 ```
 
-
 ## `ty` 모듈: 타입 표현
 
 `ty` 모듈은 Rust 컴파일러가 내부적으로 타입을 표현하는 방법을 정의한다.
-또한 컴파일러의 핵심 데이터 구조인 *타이핑 컨텍스트(typing context)* (`tcx` 또는 `TyCtxt`)를 정의한다.
+컴파일러의 핵심 데이터 구조인 *타이핑 컨텍스트(typing context)* (`tcx` 또는 `TyCtxt`)를 정의한다.
 
 ### `ty::Ty`
 
 rustc가 타입을 표현하는 방법에 대해 대화할 때, 우리는 보통 `Ty`라는 타입을 지칭한다.
 컴파일러에는 `Ty`에 대한 꽤 많은 모듈과 타입이 존재한다([Ty 문서][ty]).
-
 
 우리가 지칭하는 특정 `Ty`는 [`rustc_middle::ty::Ty`][ty_ty]이다([`rustc_hir::Ty`][hir_ty]가 아님).
 이 구분이 중요하므로 `ty::Ty`의 세부사항에 들어가기 전에 먼저 이에 대해 논의할 것이다.
@@ -18609,17 +18351,16 @@ HIR은 타입의 표현을 가지고 있지만 실제로는 사용자가 그 타
 그러나 HIR 관점에서는 이들이 프로그램의 두 위치에서 발생하기 때문에 두 개의 서로 다른 타입 인스턴스가 존재하게 된다.
 즉, 이들은 두 개의 서로 다른 [`Span`][span]을 가진다.
 
-
 **예시: `fn foo(x: &u32) -> &u32`**
 
-또한 HIR에는 정보가 생략되어 있을 수 있다.
-전체 Rust 타입에는 실제로 라이프타임이 존재하지만 우리는 그 라이프타임을 적을 필요가 없었으므로, 이 `&u32` 타입은 미완성 상태이다.
+HIR에는 정보가 생략되어 있을 수 있다.
+전체 Rust 타입에는 실제로 라이프타임이 존재하지만 우리는 그 라이프타임을 적을 필요가 없었으므로 이 `&u32` 타입은 미완성 상태이다.
 정보를 삽입하는 몇 가지 생략(elision) 규칙도 존재한다.
 그 결과는 `fn foo<'a>(x: &'a u32) -> &'a u32`와 같이 될 수 있다.
 
 HIR 레벨에서는 이러한 사항들이 명시되어 있지 않아 그림이 꽤 불완전하다고 말할 수 있다.
 그러나 `ty::Ty` 레벨에서는 이러한 세부사항이 추가되어 완성된다.
-나아가 `rustc_hir::Ty`와 달리 `u32`와 같이 주어진 타입에 대해 정확히 단 하나의 `ty::Ty`만 존재하며 그 `ty::Ty`는 특정 사용이 아닌 전체 프로그램 내의 모든 `u32`에 사용된다.
+`rustc_hir::Ty`와 달리 `u32`와 같이 주어진 타입에 대해 정확히 단 하나의 `ty::Ty`만 존재하며 그 `ty::Ty`는 특정 사용이 아닌 전체 프로그램 내의 모든 `u32`에 사용된다.
 
 요약은 다음과 같다:
 
@@ -18843,7 +18584,6 @@ use ty::{self, Ty, TyCtxt};
 [terr]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.Ty.html#method.new_error
 [terrmsg]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.Ty.html#method.new_error_with_message
 
-
 ### `TyKind` 배리언트 약식 구문
 
 `Ty`의 디버그 출력을 보거나 컴파일러 내부의 다양한 타입에 대해 이야기할 때, 정식 Rust 구문은 아니지만 타입에 대한 내부 정보를 간결하게 표현하기 위한 약식 구문을 접할 수 있다.
@@ -18855,7 +18595,6 @@ use ty::{self, Ty, TyCtxt};
 - 플레이스홀더(Placeholders): `!{id}` 또는 `!{id}_{universe}` (예: `!x`/`!0`/`!x_2`/`!0_2`), 지정된 유니버스에서의 고유한 타입을 나타낸다. 유니버스가 `0`인 경우 생략되는 경우가 많다.
 
 이 내용들은 후속 장에서 더 자세히 다룬다.
-
 
 ### ADT와 제네릭 인수
 
@@ -18933,7 +18672,6 @@ struct MyStruct<T> {
 
 [nominal]: https://en.wikipedia.org/wiki/Nominal_type_system
 
-
 #### `GenericArgs` 타입
 
 제네릭 타입 `MyType<A, B, …>`이 주어지면, `MyType`에 대한 제네릭 인수 목록을 저장해야 한다.
@@ -19008,7 +18746,6 @@ fn main() {
 
 [`generics_of`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TyCtxt.html#method.generics_of
 [late-bound generics]: #early-late-parameters
-
 
 ### 매개변수 `Ty`/`Const`/`Region`
 
@@ -19118,7 +18855,6 @@ fn foo<'a, 'b, T: 'a>(one: T, two: &'a &'b u32) -> &'b u32 {
 [`ConstKind::Bound`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/type.ConstKind.html#variant.Bound
 [`RegionKind::Bound`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/type.RegionKind.html#variant.ReBound
 
-
 <!-- date-check: may 2024 -->
 ## `TypeFoldable` 및 `TypeFolder`
 
@@ -19188,7 +18924,7 @@ impl TypeFoldable for MyFoldable {
 
 **`subst`** 치환의 경우 [실제 folder]가 앞서 언급한 인덱싱을 수행한다.
 거기서 `Folder`를 정의하고 `TypeFoldable`에서 `fold_with`를 호출하여 자기 자신을 처리한다.
-그런 다음 각 타입을 처리하는 메서드인 [fold_ty]는 `ty::Param`을 찾고, 그에 대해서는 치환 목록의 요소로 교체하고, 그렇지 않으면 재귀적으로 타입을 처리한다.
+그런 다음 각 타입을 처리하는 메서드인 [fold_ty]는 `ty::Param`을 찾고 그에 대해서는 치환 목록의 요소로 교체하고 그렇지 않으면 재귀적으로 타입을 처리한다.
 교체하기 위해 [ty_for_param]을 호출하며 이 메서드가 하는 일은 `Param`의 인덱스를 사용하여 치환 목록에 인덱싱하는 것뿐이다.
 
 [이전 장]: #ty-module-instantiating-binders
@@ -19200,12 +18936,10 @@ impl TypeFoldable for MyFoldable {
 [fold_ty]: https://github.com/rust-lang/rust/blob/75ff3110ac6d8a0259023b83fd20d7ab295f8dd6/src/librustc_middle/ty/subst.rs#L512-L
 [ty_for_param]: https://github.com/rust-lang/rust/blob/75ff3110ac6d8a0259023b83fd20d7ab295f8dd6/src/librustc_middle/ty/subst.rs#L552-L
 
-
-
 ## 별칭과 정규화
 ### 별칭
 
-Rust에는 일부 "기저(underlying)" 타입과 동일하다고 간주되는 여러 타입들이 존재한다.
+Rust에는 일부 "기저(underlying)" 타입과 동일하다고 간주되는 여러 타입이 존재한다.
 예로는 자체 연관 타입(inherent associated type), 트레이트 연관 타입, 자유 타입 별칭(`type Foo = u32`), 불투명 타입(opaque type, `-> impl RPIT`)이 있다.
 우리는 이러한 타입들을 "별칭(alias)"으로 간주한다.
 별칭 타입은 [`TyKind::Alias`] 배리언트로 표현되며 별칭의 종류는 [`AliasTyKind`] enum에 의해 추적된다.
@@ -19214,7 +18948,7 @@ Rust에는 일부 "기저(underlying)" 타입과 동일하다고 간주되는 �
 예를 들어 타입 별칭 `type Foo = u32`가 주어졌을 때 `Foo`를 정규화하면 `u32`가 된다.
 
 *타입* 외에도 별칭 개념은 상수/상수 제네릭에도 적용된다.
-다만 현재 컴파일러에서는 상수 별칭을 "일급 개념(first class concept)"으로 제대로 다루지 않고 있으므로, 이 장에서는 개념이 그대로 적용되더라도 주로 타입의 맥락에서 설명한다.
+다만 현재 컴파일러에서는 상수 별칭을 "일급 개념(first class concept)"으로 제대로 다루지 않고 있으므로 이 장에서는 개념이 그대로 적용되더라도 주로 타입의 맥락에서 설명한다.
 
 [`TyKind::Alias`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_type_ir/enum.TyKind.html#variant.Alias
 [`AliasTyKind`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_type_ir/enum.AliasTyKind.html
@@ -19299,7 +19033,7 @@ impl<T: ?Sized> Trait for T {
 ```
 
 궁극적으로 이는 타입 시스템의 별칭이 발산하지 않는다는 보장이 없음을 의미한다.
-별칭은 특정 제네릭 인수에 대해서만 발산할 수 있으므로, 별칭이 완전히 구체화된 후에야 발산 여부를 알 수 있다는 의미이기도 한다.
+별칭은 특정 제네릭 인수에 대해서만 발산할 수 있으므로 별칭이 완전히 구체화된 후에야 발산 여부를 알 수 있다는 의미이기도 한다.
 이는 코드 생성(codegen)/const 평가(const-evaluation)에서도 발산하는 별칭을 처리해야 함을 의미한다:
 
 ```rust
@@ -19379,7 +19113,7 @@ fn bar() {
 첫째, 모호한 별칭을 정규화할 때는 있는 그대로 두는 대신 추론 변수로 정규화한다.
 이는 두 가지 주요 효과를 가진다:
 
-- 추론 변수가 강체 타입은 아니지만 항상 강체 타입*으로* 추론되므로, 정규화 결과가 다시 정규화될 필요가 없도록 보장한다.
+- 추론 변수가 강체 타입은 아니지만 항상 강체 타입*으로* 추론되므로 정규화 결과가 다시 정규화될 필요가 없도록 보장한다.
 - 타입이 비-강체인 모든 경우에 추론 변수가 사용되므로 컴파일러의 나머지 부분이 모호한 별칭과 추론 변수 *둘 다*를 다룰 필요가 없어진다.
 
 둘째, 별칭의 정의에 지정된 타입을 정규화가 직접 반환하도록 하는 대신, 반환하기 전에 해당 타입을 먼저 정규화한다.
@@ -19436,7 +19170,7 @@ HIR Typeck 내부에는 관련 정규화 메서드인 [`fcx.structurally_resolve
 신형 솔버가 활성화된 경우 타입의 구조적 정규화도 시도한다.
 
 이로 인해 HIR typeck에는 먼저 `normalize`를 통해 타입을 정규화하고(구형 솔버에서만 정규화함) 그 다음 `structurally_resolve`를 수행하는(신형 솔버에서만 정규화함) 패턴이 존재한다.
-`structurally_resolve`는 목표(goal)를 평가하여 추론 진행을 시도하는 반면 `structurally_normalize`는 그렇지 않으므로, HIR typeck 중에 `structurally_normalize`를 호출하는 것보다 이 패턴을 선호해야 한다.
+`structurally_resolve`는 목표(goal)를 평가하여 추론 진행을 시도하는 반면 `structurally_normalize`는 그렇지 않으므로 HIR typeck 중에 `structurally_normalize`를 호출하는 것보다 이 패턴을 선호해야 한다.
 
 ##### 심층 `InferCtxt` 정규화
 
@@ -19447,7 +19181,7 @@ HIR Typeck 내부에는 관련 정규화 메서드인 [`fcx.structurally_resolve
 두 메서드 모두 영역(region)을 다룰 수 있다.
 
 신형 솔버가 안정화되면 `infcx.at.normalize` 함수는 제거될 예정이며 모든 요소가 새로운 심층 또는 구조적 정규화 메서드로 마이그레이션될 것이다.
-이러한 이유로 `normalize` 함수는 신형 솔버 아래에서는 아무 작업도 하지 않는 no-op이므로, 구형 솔버에서는 정규화가 필요하지만 신형 솔버에서는 필요하지 않은 경우에만 적합하다.
+이러한 이유로 `normalize` 함수는 신형 솔버 아래에서는 아무 작업도 하지 않는 no-op이므로 구형 솔버에서는 정규화가 필요하지만 신형 솔버에서는 필요하지 않은 경우에만 적합하다.
 
 `deeply_normalize`를 사용하면 모호한 별칭을 마주쳤을 때 에러가 발출된다. *모든* 모호한 별칭을 추론 변수로 정규화하는 것을 지원할 수는 없기 때문이다.
 `deeply_normalize`는 일반적으로 항목 시그니처에서 가져온 타입을 다룰 때처럼 모호한 별칭을 마주칠 것으로 예상되지 않는 경우에만 사용해야 한다.
@@ -19541,7 +19275,7 @@ HIR Typeck 내부에는 관련 정규화 메서드인 [`fcx.structurally_resolve
 ### 발산하는 별칭의 사용 처리
 
 발산하는 별칭은 모호한 별칭과 마찬가지로 추론 변수로 정규화된다.
-발산하는 별칭을 정규화하면 트레이트 솔버 순환이 발생하므로, 구형 솔버에서는 항상 에러가 발생한다.
+발산하는 별칭을 정규화하면 트레이트 솔버 순환이 발생하므로 구형 솔버에서는 항상 에러가 발생한다.
 신형 솔버에서는 현재 컨텍스트에서 모든 목표가 성립하도록 요구하는 상황이 될 때만 에러가 발생한다.
 예를 들어 HIR typeck 동안 발산하는 별칭을 정규화하면 두 솔버 모두에서 에러가 발생한다.
 
@@ -19584,8 +19318,6 @@ struct Bar<T: ?Sized = <u8 as Trait>::Diverges<u8>>(Box<T>);
 [`ConstEvaluatable`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/type.ClauseKind.html#variant.ConstEvaluatable
 [WG-trait-system-refactor label]: https://github.com/rust-lang/rust/labels/WG-trait-system-refactor
 
-
-
 ## 타이핑/매개변수 환경
 ### 타이핑 환경
 
@@ -19607,7 +19339,7 @@ struct Bar<T: ?Sized = <u8 as Trait>::Diverges<u8>>(Box<T>);
 일부 한정자(clause)는 명시적으로 작성되지 않고 [`predicates_of`][predicates_of] 쿼리에서 암묵적으로 추가된다(예: `ConstArgHasType` 또는 (일부) 암묵적 바운드).
 
 대부분의 경우 `ParamEnv`는 전달된 항목의 where 절에서 파생된 `ParamEnv`를 반환하는 [`param_env` 쿼리][query-param-env]를 통해 초기에 생성된다.
-또한 impl의 where 절과 트레이트 정의 함수의 where 절로 구성된 하이브리드 `ParamEnv`를 생성하는 [`compare_method_predicate_entailment`][method_pred_entailment]와 같이 특정 항목에서 파생되지 않은 임의의 한정자 세트로 `ParamEnv`를 생성할 수도 있다.
+impl의 where 절과 트레이트 정의 함수의 where 절로 구성된 하이브리드 `ParamEnv`를 생성하는 [`compare_method_predicate_entailment`][method_pred_entailment]와 같이 특정 항목에서 파생되지 않은 임의의 한정자 세트로 `ParamEnv`를 생성할 수도 있다.
 
 ***
 
@@ -19787,7 +19519,7 @@ fn requires_impl<U: Trait<u32>>(_: U) {}
 
 이를 우회하기 위해 생성 후 `ParamEnv`를 정규화하므로 `foo`의 `ParamEnv`는 실제로는 `[T: Sized, U: Sized, U: Trait<u32>]`가 되며 이는 트레이트 솔버가 `ParamEnv` 내의 `U: Trait<u32>`를 사용하여 트레이트 바운드 `U: Trait<u32>`가 성립한다고 판단할 수 있음을 의미한다.
 
-연관 타입을 정규화하려면 `ParamEnv`가 필요하여 부트스트래핑 문제가 발생하므로, 이 우회책이 모든 경우에 작동하지는 않는다.
+연관 타입을 정규화하려면 `ParamEnv`가 필요하여 부트스트래핑 문제가 발생하므로 이 우회책이 모든 경우에 작동하지는 않는다.
 정규화 결과가 올바르려면 정규화된 `ParamEnv`가 필요하지만 그 `ParamEnv`를 얻으려면 정규화를 수행해야 하기 때문이다.
 현재는 미정규화된 param env를 사용하여 `ParamEnv`를 한 번 정규화하며 이것이 깨지는 일부 예시가 존재함에도 불구하고([예시]) 실제로는 대체로 괜찮은 결과를 제공한다.
 
@@ -19806,7 +19538,6 @@ fn requires_impl<U: Trait<u32>>(_: U) {}
 [penv]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.ParamEnv.html
 [tenv]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TypingEnv.html
 [tmode]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/type.TypingMode.html
-
 
 ## 타입 추론
 
@@ -19961,7 +19692,6 @@ NLL 솔버(실제로는 MIR 타입 검사기)는 작업을 약간 다르게 처�
 
 어휘적 영역 해동은 초기에 각 영역 변수를 빈 값으로 할당하여 수행된다. 그런 다음 고정점(fixed-point)에 도달할 때까지 각 outlives 제약을 반복적으로 처리하면서 영역 변수를 확장한다. 영역 격자(region lattice) 상의 최소 상한(least-upper-bound) 관계를 사용하여 매우 직관적인 방식으로 영역 변수를 확장할 수 있다.
 
-
 ## 트레이트 해동 / 솔빙 (구형 스타일)
 
 이 장에서는 _트레이트 해동(trait resolution)_의 일반적인 과정을 설명하고 직관적이지 않은 몇 가지 사항을 짚어본다.
@@ -20114,8 +19844,7 @@ let y: char = x.convert(); // 참고: 이제 `y: char`임!
 
 위에서 언급했듯이 타입 검사 중에는 트레이트 선택 결과를 저장하지 않는다. 코드 생성 시점에 각 메서드 호출에 대한 특정 impl을 선택하기 위해 트레이트 선택을 반복한다. 이는 `fn codegen_select_candidate`를 사용하여 수행된다. 이 두 번째 선택에서는 각 해동(resolution)이 특정 impl로 해결될 것임을 알고 있으므로 스코프 내의 그 어떤 where-절도 고려하지 않는다.
 
-한 가지 흥미로운 점은 중첩된 의무와 관련이 있다. 일반적으로 코드 생성 시에는 어떤 후보가 적용되는지만 파악하면 되며 중첩된 의무는 이미 참이라고 가정하므로 신경 쓰지 않는다. 그럼에도 불구하고 우리는 현재 이들을 모두 *이행(fulfill)*한다. 이는 때때로 타입 추론 결과에 정보를 제공할 수 있기 때문이다. 즉, impl의 타입 변수에 대한 완벽한 치환을 바로 사용할 수 없으므로, 모든 것을 파악하기 위해 트레이트 선택을 실행해야 한다.
-
+한 가지 흥미로운 점은 중첩된 의무와 관련이 있다. 일반적으로 코드 생성 시에는 어떤 후보가 적용되는지만 파악하면 되며 중첩된 의무는 이미 참이라고 가정하므로 신경 쓰지 않는다. 그럼에도 불구하고 우리는 현재 이들을 모두 *이행(fulfill)*한다. 이는 때때로 타입 추론 결과에 정보를 제공할 수 있기 때문이다. 즉, impl의 타입 변수에 대한 완벽한 치환을 바로 사용할 수 없으므로 모든 것을 파악하기 위해 트레이트 선택을 실행해야 한다.
 
 ### 고차 트레이트 바운드
 
@@ -20196,12 +19925,11 @@ impl<X,F> Foo<X> for F
 
 매칭 후에 우리는 `X => &' isize`와 같은 플레이스홀더 치환이 있는 상황에 처한다. 이 치환을 impl 의무에 적용하면 `F : Bar<&' isize>`를 얻는다. 플레이스홀더 영역 `'0`은 계산 외부로 누출될 수 없으므로 이는 당연히 직접 사용할 수 없다.
 
-우리가 하는 일은 `'0`의 오염 세트에서 `'0`이 유래된 원래 바인딩된 영역(여기서는 `'a`)으로의 역매핑(inverse mapping)을 생성하는 것이다. (이는 `higher_ranked::plug_leaks`에서 수행됨). 우리는 누출 검사가 통과했음을 알고 있으므로 이 오염 세트는 플레이스홀더 영역 자체와 다양한 중간 영역 변수로만 구성된다. 그런 다음 트레이트 참조를 순회하여 해당 오염 세트의 모든 영역을 만기 바인딩(late-bound) 영역으로 다시 변환하므로, 이 경우 `Baz: for<'a> Bar<&'a isize>`로 마무리된다.
-
+우리가 하는 일은 `'0`의 오염 세트에서 `'0`이 유래된 원래 바인딩된 영역(여기서는 `'a`)으로의 역매핑(inverse mapping)을 생성하는 것이다. (이는 `higher_ranked::plug_leaks`에서 수행됨). 우리는 누출 검사가 통과했음을 알고 있으므로 이 오염 세트는 플레이스홀더 영역 자체와 다양한 중간 영역 변수로만 구성된다. 그런 다음 트레이트 참조를 순회하여 해당 오염 세트의 모든 영역을 만기 바인딩(late-bound) 영역으로 다시 변환하므로 이 경우 `Baz: for<'a> Bar<&'a isize>`로 마무리된다.
 
 ### 캐싱 및 이에 따른 미묘한 고려 사항
 
-일반적으로 우리는 트레이트 선택 결과를 캐싱하려고 시도한다. 이는 다소 복잡한 과정이다. 그 이유 중 일부는 트레이트 참조의 모든 타입을 완벽히 알지 못할 때도 결과를 캐싱할 수 있기를 원하기 때문이다. 그런 경우 트레이트 선택 프로세스가 타입 변수에도 영향을 미칠 수 있으므로, 선택 프로세스의 *결과*를 캐싱할 수 있을 뿐만 아니라 타입 변수에 미치는 영향을 *재생(replay)*할 수도 있어야 한다.
+일반적으로 우리는 트레이트 선택 결과를 캐싱하려고 시도한다. 이는 다소 복잡한 과정이다. 그 이유 중 일부는 트레이트 참조의 모든 타입을 완벽히 알지 못할 때도 결과를 캐싱할 수 있기를 원하기 때문이다. 그런 경우 트레이트 선택 프로세스가 타입 변수에도 영향을 미칠 수 있으므로 선택 프로세스의 *결과*를 캐싱할 수 있을 뿐만 아니라 타입 변수에 미치는 영향을 *재생(replay)*할 수도 있어야 한다.
 
 #### 예시
 
@@ -20233,13 +19961,11 @@ impl Foo<isize> for usize { ... } // Impl #22
 [#18290]: https://github.com/rust-lang/rust/issues/18290
 [#22019]: https://github.com/rust-lang/rust/issues/22019
 
-
 ### 함의된 바운드
 
 우리는 현재 명시적인 어노테이션을 피하기 위해 함의된 영역 바운드(implied region bounds)를 추가한다. 예: `fn foo<'a, T>(x: &'a T)`는 명시하지 않고도 `T: 'a`가 성립함을 자유롭게 가정할 수 있다.
 
 함의된 바운드에는 명시적 바운드와 암묵적 바운드의 두 종류가 있다. 명시적 함의된 바운드는 관련 항목의 `fn predicates_of`에 추가되는 반면, 암묵적 바운드는... 암묵적으로 처리된다.
-
 
 명시적 함의된 바운드는 [`fn inferred_outlives_of`]에서 계산된다. ADT와 지연된 타입 별칭(lazy type alias)만 명시적 함의된 바운드를 가지며 이는 [`fn inferred_outlives_crate`] 쿼리의 고정점(fixpoint) 알고리즘을 통해 계산된다.
 
@@ -20293,14 +20019,13 @@ impl을 인스턴스화할 때 `WellFormed` 서술자를 발출할 수 없는데
 [#84591]: https://github.com/rust-lang/rust/issues/84591
 [#100051]: https://github.com/rust-lang/rust/issues/100051
 
-
 ### 특수화
 
 **TODO**: Chalk는 어디에 적합한가? 여기서 언급/논의해야 하는가?
 
 `specialize` 모듈에 정의되어 있다.
 
-기본 전략은 일관성 검사(coherence checking은 중복되는 impl을 찾음) 동안 *특수화 그래프(specialization graph)*를 구축하는 것이다. 
+기본 전략은 일관성 검사(coherence checking은 중복되는 impl을 찾음) 동안 *특수화 그래프(specialization graph)*를 구축하는 것이다.
 그래프에 삽입하면 특수화 계층 구조에서 impl을 배치할 적절한 위치를 찾는다. 적절한 위치가 없으면(부분 중복은 있지만 포함 관계가 없는 경우) 중복(overlap) 에러가 발생한다. impl을 선택할 때 당연히 특수화가 참조되며 특수화 계층 구조 아래로 기본값을 전파할 때 그래프가 참조된다.
 
 선택 과정 중(즉 실제로 특수화를 수행할 때) 특수화 그래프가 사용될 것이라고 기대할 수 있다. 그러나 두 가지 이유로 인해 이렇게 수행하지 않는다:
@@ -20316,7 +20041,6 @@ impl을 인스턴스화할 때 `WellFormed` 서술자를 발출할 수 없는데
 `@sunjay`의 [이 강연][talk]이 유용할 수 있다. 강연은 문제와 해결책에 대한 광범위한 개요만 제공함을 염두에 두라(`@sunjay` 작업의 중간쯤 발표됨). 또한 2018년 6월에 진행되었으므로 시청할 시점에는 일부 내용이 변경되었을 수 있다.
 
 [talk]: https://www.youtube.com/watch?v=rZqS4bLPL
-
 
 ### Chalk 기반 트레이트 솔빙
 
@@ -20343,11 +20067,9 @@ chalk 자체에 대한 자세한 내용은 [Chalk book](https://rust-lang.github
 
 [rustc_traits]: https://github.com/rust-lang/rust/tree/HEAD/compiler/rustc_traits
 
-
 #### 논리로 하강
 
 여기서 핵심 관찰은 Rust 트레이트 시스템이 기본적으로 일종의 논리이며 표준 논리 추론 규칙에 매핑될 수 있다는 점이다. 그런 다음 예를 들어 [Prolog] 솔버가 작동하는 방식과 매우 유사한 방식으로 이러한 추론 규칙에 대한 해법을 찾을 수 있다. 우리가 Prolog 규칙(Horn clause라고도 함)을 *완전히* 사용할 수는 없으며 그보다 다소 더 표현력이 풍부한 변형이 필요함이 드러났다.
-
 
 ##### Rust 트레이트와 논리
 
@@ -20401,7 +20123,7 @@ Eq(Vec<?T>, Vec<?U>) :- Eq(?T, ?U).
 
 ##### 일반 함수 타입 검사
 
-좋다. 이제 트레이트가 구현되는 시점을 표현하고 연관 타입을 다룰 수 있는 일부 논리 규칙을 정의했으므로, **타입 검사(type-checking)**에 조금 더 초점을 맞춰보자. 타입 검사는 우리가 증명해야 하는 목표(goals)를 제공하기 때문에 흥미롭다. 즉, 지금까지 본 모든 내용은 프로그램의 트레이트와 impl로부터 목표를 증명할 수 있는 규칙을 도출하는 방법에 대한 것이었다. 하지만 우리는 증명해야 하는 목표를 도출하는 방법에도 관심이 있으며 이는 타입 검사에서 나온다.
+좋다. 이제 트레이트가 구현되는 시점을 표현하고 연관 타입을 다룰 수 있는 일부 논리 규칙을 정의했으므로 **타입 검사(type-checking)**에 조금 더 초점을 맞춰보자. 타입 검사는 우리가 증명해야 하는 목표(goals)를 제공하기 때문에 흥미롭다. 즉, 지금까지 본 모든 내용은 프로그램의 트레이트와 impl로부터 목표를 증명할 수 있는 규칙을 도출하는 방법에 대한 것이었다. 하지만 우리는 증명해야 하는 목표를 도출하는 방법에도 관심이 있으며 이는 타입 검사에서 나온다.
 
 여기서 `foo()` 함수의 타입 검사를 고려해보라:
 
@@ -20468,7 +20190,6 @@ FOHH를 지원하는 것은 실제로는 그리 어렵지 않음이 드러난다
 
 [lrtl]: http://smallcultfollowing.com/babysteps/blog/2017/01/26/lowering-rust-traits-to-logic/
 
-
 #### 목표와 절
 
 논리 프로그래밍 용어로 **목표(goal)**는 증명해야 하는 대상이며 **절(clause)**은 참인 것으로 알고 있는 대상이다. [논리로 하강](https://rustc-dev-guide.rust-lang.org/lowering-to-logic.html) 장에서 설명했듯이 Rust의 트레이트 솔버는 세습 하롭(HH) 절의 확장을 기반으로 하며 이는 몇 가지 새로운 강력한 기능으로 전통적인 Prolog Horn 절을 확장한다.
@@ -20509,7 +20230,7 @@ K = <type>     // "종류(kind)"
 
 *도메인 목표(Domain goals)*는 트레이트 논리의 원자(atoms)이다. 위에 제시된 정의에서 볼 수 있듯이 일반적인 목표는 기본적으로 도메인 목표의 조합으로 구성된다.
 
-또한 이전에 제공된 절의 정의를 약간 평탄화하면 절이 항상 다음과 같은 형태임을 알 수 있다:
+이전에 제공된 절의 정의를 약간 평탄화하면 절이 항상 다음과 같은 형태임을 알 수 있다:
 ```text
 forall<K1, ..., Kn> { DomainGoal :- Goal }
 ```
@@ -20671,7 +20392,6 @@ Implemented(Foo: Send) :-
 
 - 증명 절차 세부화
 - SLG 풀이 부정적 추론 도입
-
 
 #### 정형 쿼리
 
@@ -20842,10 +20562,7 @@ impl<T> Borrow<T> for T where T: ?Sized
 
 여기서 의무가 성립함을 참으로 증명했음을 말하고 있으며 `?T`와 `?V`가 동일한 타입임도 알고 있다 (다만 해당 타입이 무엇인지는 아직 알지 못함!).
 
-(실제로 함수가 여기서 끝나므로, `t`와 `u`의 요소 타입이 동일함은 알려졌음에도 아직 구체적인 타입을 모르기 때문에 타입 검사기는 이 지점에서 에러를 발생시킬 것이다.)
-
-
-
+(실제로 함수가 여기서 끝나므로 `t`와 `u`의 요소 타입이 동일함은 알려졌음에도 아직 구체적인 타입을 모르기 때문에 타입 검사기는 이 지점에서 에러를 발생시킬 것이다.)
 
 #### 정형화
 
@@ -20863,7 +20580,7 @@ impl<T> Borrow<T> for T where T: ?Sized
 
 ##### 쿼리 정형화하기
 
-이것이 어떻게 작동하는지 보기 위해, `?A`와 `?B`가 바인딩되지 않은 `?A: Foo<'static, ?B>`라는 트레이트 쿼리의 풀이를 요청하고 있다고 상상해 보라. 이 쿼리는 두 개의 바인딩되지 않은 변수를 포함하지만 수명 `'static`도 포함한다. 트레이트 시스템은 일반적으로 모든 수명을 무시하고 동일하게 취급하므로, 정형화할 때 [자유 수명(free lifetime)](https://rustc-dev-guide.rust-lang.org/appendix/background.html#free-vs-bound) 역시 정형 변수로 교체한다 (여기서 `'static`은 사실 *자유* 수명 변수라는 점에 유의하라. 프로그램 전체의 타이핑 맥락에서 다루는 것이 아니라 이 트레이트 참조의 맥락에서만 다룬다. 수학적으로 프로그램 전체를 양화(quantifying)하는 것이 아니라 이 의무만을 양화하는 것임).
+이것이 어떻게 작동하는지 보기 위해, `?A`와 `?B`가 바인딩되지 않은 `?A: Foo<'static, ?B>`라는 트레이트 쿼리의 풀이를 요청하고 있다고 상상해 보라. 이 쿼리는 두 개의 바인딩되지 않은 변수를 포함하지만 수명 `'static`도 포함한다. 트레이트 시스템은 일반적으로 모든 수명을 무시하고 동일하게 취급하므로 정형화할 때 [자유 수명(free lifetime)](https://rustc-dev-guide.rust-lang.org/appendix/background.html#free-vs-bound) 역시 정형 변수로 교체한다 (여기서 `'static`은 사실 *자유* 수명 변수라는 점에 유의하라. 프로그램 전체의 타이핑 맥락에서 다루는 것이 아니라 이 트레이트 참조의 맥락에서만 다룬다. 수학적으로 프로그램 전체를 양화(quantifying)하는 것이 아니라 이 의무만을 양화하는 것임).
 따라서 다음과 같은 결과를 얻는다:
 
 ```text
@@ -20923,7 +20640,7 @@ where X: 'a
 - `?A = Vec<?E>`
 - `?C = ?E`
 
-또한 where 절로 인해 `?E: '?D` 영역 제약 조건도 누적하게 된다.
+where 절로 인해 `?E: '?D` 영역 제약 조건도 누적하게 된다.
 
 최종 쿼리 결과를 생성하기 위해 쿼리의 추론 컨텍스트에서 이러한 값들을 "끌어올려(lift)" 원래 추론 컨텍스트에 다시 적용할 수 있는 형태로 만들어야 한다. 우리는 **정형화를 재적용**하지만 **쿼리 결과(query result)**에 대해 이를 수행함으로써 처리한다.
 
@@ -21023,8 +20740,6 @@ for<T, L> {
 
 (우리가 *실제로* 하는 작업은 그에 대한 약간 최적화된 변형이다: 결과의 모든 정형 값들을 변수로 성급하게 인스턴스화하는 대신, 값들의 벡터를 순회하면서 값이 단순한 정형 변수인 경우를 찾는다. 당사 예시에서 `values`는 `?C`이므로 `?C := ?B` 및 `'?D := 'static`임을 추론할 수 있다. 이는 부분적인 값 세트를 제공한다. 값을 찾지 못한 항목에 대해서는 추론 변수를 생성함.)
 
-
-
 ### 트레이트 솔빙 (신형)
 
 이 장에서는 [`rustc_trait_selection/solve`][solve]에 위치한 개발 중인(WIP) 신형 솔버로 트레이트 풀이가 작동하는 방식을 설명한다. 현재 솔버 및 chalk 솔버 문서를 자유롭게 참조해도 된다.
@@ -21056,14 +20771,13 @@ fn uses_vec_clone<T: Clone>(x: Vec<T>) -> (Vec<T>, Vec<T>) {
 [`CandidateSource`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_infer/infer/canonical/ir/solve/enum.CandidateSource.html
 [`CanonicalResponse`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_trait_selection/traits/solve/type.CanonicalResponse.html
 
-
 #### 타입 시스템의 불변성
 
 FIXME: 이 파일은 풀이기뿐만 아니라 타입 시스템 전체의 불변성에 대해 다룬다.
 
 다른 언어 및 타입 시스템에서 바람직하거나 기대되는, 타입 시스템이 항상 참임을 보장하는 수많은 불변성(invariants)이 존재한다. 안타깝게도 이들 중 상당수는 현재 Rust에서 성립하지 않는다. 이는 설계상의 근본적인 이유 때문이거나 버그로 인한 것이며 향후 변경될 수 있는 부분이다.
 
-타입 시스템을 다루거나 작업할 때 가정할 수 있는 사항을 아는 것이 중요하므로, 핵심 타입 시스템의 불변성에 대한 미완성의 비공식 목록을 아래에 정리했다:
+타입 시스템을 다루거나 작업할 때 가정할 수 있는 사항을 아는 것이 중요하므로 핵심 타입 시스템의 불변성에 대한 미완성의 비공식 목록을 아래에 정리했다:
 
 - ✅: 일부 이상한 예외나 현재 버그를 제외하고는 이 불변성이 대부분 성립함
 - ❌: 이 불변성은 성립하지 않으며 향후에도 성립할 가능성이 낮음. 건전성(soundness)을 위해 이에 의존해서는 안 되며 의존할 경우 매우 주의해야 함
@@ -21095,7 +20809,7 @@ TODO: 이 불변성은 이상한 방식으로 서술되어 있어 부연 설명�
 
 이는 `impl`이 존재하지 않는 목표에 대해 결코 *성공(success)*을 반환해서는 안 됨을 의미한다. 그렇지 않으면 트레이트가 구현되지 않았음에도 구현된 것으로 가정하게 되어 실제 불건전성으로 이어질 가능성이 매우 높다. 목표를 증명하기 위해 `where`-바운드를 사용하는 경우, `impl`은 해당 아이템의 사용자에 의해 제공된다.
 
-이 불변성은 리전 제약 조건을 검사할 때만 성립한다. 일관성(coherence)의 암묵적 부적 겹침 검사(implicit negative overlap check) 중에는 리전 제약 조건을 검사하지 않으므로, 거기서는 이 불변성이 깨진다. 이 검사는 트레이트 풀이기의 *완전성(completeness)*에 의존하므로, 타입 수명(type outlives) 목표 처리가 불완전하여 현재의 리전 제약 조건 검사(`InferCtxt::resolve_regions`)를 사용할 수 없다.
+이 불변성은 리전 제약 조건을 검사할 때만 성립한다. 일관성(coherence)의 암묵적 부적 겹침 검사(implicit negative overlap check) 중에는 리전 제약 조건을 검사하지 않으므로 거기서는 이 불변성이 깨진다. 이 검사는 트레이트 풀이기의 *완전성(completeness)*에 의존하므로 타입 수명(type outlives) 목표 처리가 불완전하여 현재의 리전 제약 조건 검사(`InferCtxt::resolve_regions`)를 사용할 수 없다.
 
 ###### 빈 환경에서 의미론적으로 동등한 별칭을 정규화하면 고유한 타입이 생성됨 ✅
 
@@ -21136,7 +20850,7 @@ HIR typeck 중에는 성공하지만 인스턴스화된 후 실패하는 목표�
 ###### 인스턴스화 후에도 목표가 오버플로될 수 있음
 
 이는 재귀 제한에 도달하기 시작할 때 발생한다.
-또한 제대로 작동하지 않는 발산하는 별칭(diverging aliases)도 존재한다.
+제대로 작동하지 않는 발산하는 별칭(diverging aliases)도 존재한다.
 이들을 어떻게 처리해야 할지는 불분명하다 :3
 
 ###### 빈 환경에서의 트레이트 목표는 고유한 impl에 의해 증명됨 ✅
@@ -21171,7 +20885,7 @@ HIR typeck 중에는 성공하지만 인스턴스화된 후 실패하는 목표�
 
 수명이 서로 다를 때 목표가 성립한다면, 이러한 수명이 동일할 때도 해당 목표가 성립해야 한다. 그렇지 않으면 codegen 중 모노모피제이션 이후 에러가 발생하거나 유효하지 않은 vtable로 인해 불건전성이 발생할 수 있다.
 
-또한 서로 다른 수명으로 목표를 먼저 증명한 다음 나중에 이 수명들이 같도록 제약될 때 일관성 없는 동작이 발생할 수도 있다.
+서로 다른 수명으로 목표를 먼저 증명한 다음 나중에 이 수명들이 같도록 제약될 때 일관성 없는 동작이 발생할 수도 있다.
 
 ###### 본문 내부의 트레이트 풀이는 수명이 같다는 점에 의존해서는 안 됨 ✅
 
@@ -21202,17 +20916,15 @@ transmute를 방지하려면 의미론적으로 다른 `'static` 타입이 서�
 
 ##### const 아이템의 평가 결과는 결정론적임 ✅
 
-const 아이템의 값은 타입 시스템으로 전달될 수 있으므로, const 아이템의 값이 모든 크레이트에서 항상 동일한 것이 중요하다. 그렇지 않으면 "동일한" const 인수를 가진 연관 타입이 존재하여 "동일한" 연관 타입이 되었음에도, 서로 다른 크레이트에서 codegen 중에 정규화될 때 실제로는 다른 타입이 될 수 있다.
+const 아이템의 값은 타입 시스템으로 전달될 수 있으므로 const 아이템의 값이 모든 크레이트에서 항상 동일한 것이 중요하다. 그렇지 않으면 "동일한" const 인수를 가진 연관 타입이 존재하여 "동일한" 연관 타입이 되었음에도, 서로 다른 크레이트에서 codegen 중에 정규화될 때 실제로는 다른 타입이 될 수 있다.
 
-특히 이는 const *함수*에는 적용되지 *않는다*. 타입 시스템은 const *아이템*의 결과만을 가지고 작업하므로, const 함수의 결과가 const 아이템의 최종 값에 영향을 미치지 않는 한 const 함수가 비결정론적이어도 괜찮다.
+특히 이는 const *함수*에는 적용되지 *않는다*. 타입 시스템은 const *아이템*의 결과만을 가지고 작업하므로 const 함수의 결과가 const 아이템의 최종 값에 영향을 미치지 않는 한 const 함수가 비결정론적이어도 괜찮다.
 
 [coherence chapter]: #coherence
-
 
 #### 풀이기
 
 [chalk의 재귀적 풀이기(recursive solver)][chalk] 문서도 읽어보는 것을 고려해 보라. 이 구현과 매우 유사하며 이러한 접근 방식의 한계에 대해서도 설명한다.
-
 
 개략적인 동작 과정
 
@@ -21221,7 +20933,6 @@ const 아이템의 값은 타입 시스템으로 전달될 수 있으므로, con
 `EvalCtxt::evaluate_goal`은 정규화(canonicalization), 캐싱, 오버플로 및 풀이기 순환(cycle)을 처리한다. 작업이 완료되면 별도의 로컬 `InferCtxt`가 있는 중첩된 `EvalCtxt`를 생성하고 '실제 풀이기 동작'을 담당하는 `EvalCtxt::compute_goal`을 호출한다. 여기서는 `PredicateKind`에 대해 패턴 매칭을 수행하고 각 서술자에 대해 별도의 함수로 위임한다.
 
 `Vec<T>: Clone`과 같은 트레이트 목표의 경우, `EvalCtxt::compute_trait_goal`은 `EvalCtxt::assemble_and_evaluate_candidates`를 통해 이 목표를 증명할 수 있는 모든 가능한 방법을 수집해야 한다. 다른 후보에 추론 제약 조건이 누출되지 않도록 각 후보는 별도의 "탐색(probe)"에서 처리된다. 그런 다음 `EvalCtxt::merge_candidates`를 통해 수집된 후보들을 병합하려고 시도한다.
-
 
 ##### 중요한 개념 및 디자인 패턴
 
@@ -21233,7 +20944,7 @@ const 아이템의 값은 타입 시스템으로 전달될 수 있으므로, con
 
 ###### `TyKind`에 대한 패턴 매칭
 
-풀이기에서는 타입을 느긋하게(lazily) 정규화하므로, 어떤 타입이나 상수든 정규화되지 않았을 수 있다고 항상 가정해야 한다. 이는 `TyKind`에 대해 직접 매칭을 수행하는 것이 잘못되기 쉬움을 의미한다.
+풀이기에서는 타입을 느긋하게(lazily) 정규화하므로 어떤 타입이나 상수든 정규화되지 않았을 수 있다고 항상 가정해야 한다. 이는 `TyKind`에 대해 직접 매칭을 수행하는 것이 잘못되기 쉬움을 의미한다.
 
 우리는 정규화를 두 가지 다른 방식으로 처리한다. 연관 타입을 정규화할 때 `Trait` 목표를 증명하는 경우, self 타입에 구조적으로 일치하는지 여부에 따라 후보를 별도로 수집한다. self 타입과 일치하는 후보는 `EvalCtxt::assemble_candidates_via_self_ty`에서 처리되며 이는 self 타입을 한 단계 정규화하는 `EvalCtxt::assemble_candidates_after_normalizing_self_ty`를 통해 재귀 호출된다. `TyKind`에 대해 매칭해야 하는 다른 모든 경우에는 먼저 `EvalCtxt::try_normalize_ty`를 사용하여 가능한 한 타입을 정규화한다.
 
@@ -21248,7 +20959,6 @@ const 아이템의 값은 타입 시스템으로 전달될 수 있으므로, con
 ##### 더 알아보기
 
 풀이기는 꽤 독립적이어야 한다. 위 정보가 코드 자체를 살펴볼 때 좋은 토대가 되기를 바란다. 작업 중 막히는 부분이 있거나 불명확하여 더 나은 주석이 필요하거나 여기에 언급되어야 할 기이한 동작 및 설계 결정이 있다면 Zulip을 통해 문의해 달라.
-
 
 #### 후보 선호도
 
@@ -21312,7 +21022,7 @@ where
 where-바운드가 고차 레벨이 아니고 제네릭 매개변수를 포함하지 않는 경우 전역(global)이다.
 `'static`은 포함할 수 있다.
 
-사용자가 where-바운드를 가장 자유롭게 제어할 수 있으므로, 우리의 후보 선호도가 잘못된 경우 사용자가 가장 쉽게 제약 조건을 조정할 수 있도록 다른 후보보다 where-바운드를 먼저 적용하려고 시도한다.
+사용자가 where-바운드를 가장 자유롭게 제어할 수 있으므로 우리의 후보 선호도가 잘못된 경우 사용자가 가장 쉽게 제약 조건을 조정할 수 있도록 다른 후보보다 where-바운드를 먼저 적용하려고 시도한다.
 
 ###### `Impl` 후보보다 우선함
 
@@ -21327,7 +21037,7 @@ fn foo<'a, T: Trait<'a>>() {
 }
 ```
 
-또한 가려진(shadowed) impl이 현재 모호한 풀이기 순환을 일으킬 수 있으므로 이것이 필요하다: [trait-system-refactor-initiative#76].
+가려진(shadowed) impl이 현재 모호한 풀이기 순환을 일으킬 수 있으므로 이것이 필요하다: [trait-system-refactor-initiative#76].
 우선순위가 없다면 불완전성을 피하기 위해 where-바운드가 리전 제약 조건을 초래할 경우 모호함 에러로 실패할 수밖에 없다.
 ```rust
 trait Super {
@@ -21401,7 +21111,7 @@ where
     impls_bound::<'c, T::Assoc>();
 }
 ```
-또한 불필요한 제약 조건을 초래할 수도 있다:
+불필요한 제약 조건을 초래할 수도 있다:
 ```rust
 trait Bound<'a> {}
 trait Trait<'a> {
@@ -21527,7 +21237,6 @@ fn foo<'a, T: Trait<'a>>() {
 ##### `NormalizesTo` 목표
 
 정규화 중의 후보 선호 동작은 [`fn assemble_and_merge_candidates`]에 구현되어 있다.
-
 
 ###### 우리는 항상 `AliasBound` 후보를 고려함
 
@@ -21757,7 +21466,6 @@ impl<T> Trait for T {
 [#57893]: https://github.com/rust-lang/rust/issues/57893
 [#141347]: https://github.com/rust-lang/rust/pull/141347
 
-
 #### 정규화
 
 정규화는 어떤 값을 컨텍스트로부터 *격리(isolating)*하는 프로세스이며 추론 변수를 포함하는 목표의 전역 캐싱을 위해 필요하다.
@@ -21887,8 +21595,6 @@ where
 TODO: 부연 설명 필요. 여귀납 순환에 대해 chalk와 동일한 접근 방식을 사용한다.
 귀납 순환에 대한 처리는 단순히 `Overflow`를 반환함으로써 현재 다르다는 점에 유의하라.
 chalk 북의 [관련 장][chalk]을 참고하라.
-
-
 
 ##### 향후 과제
 
@@ -22032,7 +21738,6 @@ impl Trait for () {
 [perfect derive]: https://smallcultfollowing.com/babysteps/blog/2022/04/12/implied-bounds-and-perfect-derive
 [ex1]: https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=0a9c3830b93a2380e6978d6328df8f
 
-
 #### 새 트레이트 풀이기에서의 캐싱
 
 트레이트 풀이기의 결과를 캐싱하는 것은 성능을 위해 필요하다.
@@ -22084,7 +21789,6 @@ TODO: 작성 예정 :3
 - 임시 결과의 스택 의존성
 - 예외 케이스: 임시 캐시가 동작에 영향을 미침
 
-
 [`with_anon_task`]: https://github.com/rust-lang/rust/blob/7606c13961ddc1174b70638e934df0439b7dc515/compiler/rustc_trait_selection/src/solve/search_graph.rs#L
 [wdn]: https://github.com/rust-lang/rust/blob/7606c13961ddc1174b70638e934df0439b7dc515/compiler/rustc_middle/src/traits/solve/cache.rs#L
 [overflow]: https://github.com/rust-lang/rust/blob/7606c13961ddc1174b70638e934df0439b7dc515/compiler/rustc_trait_selection/src/solve/search_graph.rs#L
@@ -22104,14 +21808,13 @@ TODO: 작성 예정 :3
 [unstable-result-ex]: https://github.com/rust-lang/rust/blob/7606c13961ddc1174b70638e934df0439b7dc515/tests/ui/traits/next-solver/cycles/coinduction/incompleteness-unstable-result.rs#L4-L
 [cycle-participants]: https://github.com/rust-lang/rust/blob/7606c13961ddc1174b70638e934df0439b7dc515/compiler/rustc_middle/src/traits/solve/cache.rs#L72-L
 
-
 #### 증명 트리
 
 트레이트 풀이기 자체는 목표의 성립 여부와 필요한 제약 조건만을 반환하지만 때로는 목표를 증명하려고 시도하는 동안 어떤 일이 일어났는지 알고 싶을 때가 있다. 트레이트 풀이기는 일반적으로 컴파일러의 나머지 부분에 의해 블랙박스로 취급되어야 하지만 그 내부를 완전히 무시할 수는 없으므로 이에 대한 인터페이스로 "증명 트리(proof trees)"를 제공한다. 이를 사용하려면 [`ProofTreeVisitor`] 트레이트를 구현하며 예시는 기존 구현을 참고하라. 가장 주요한 용도는 [일관성 오류에 대한 크레이트 간 모호함 원인 계산][intercrate-ambig], [트레이트 풀이기 오류 개선][solver-errors], 및 [클로저 시그니처 조급 추론][closure-sig]이다.
 
 ##### 증명 트리 계산
 
-트레이트 풀이기는 Canonicalization을 사용하며 중첩된 각 목표에 대해 완전히 별개의 `InferCtxt`를 사용한다. 진단 및 rustdoc의 auto-traits 모두 "중첩된 목표 들여다보기"를 올바르게 처리해야 한다. `Vec<Vec<?x>>: Debug`와 같은 목표가 주어지면, `exists<T0> Vec<Vec<T0>>: Debug`로 정규화하고, 그 목표를 `Vec<Vec<?0>>: Debug`로 인스턴스화하고, 중첩된 목표 `Vec<?0>: Debug`를 얻고, 이를 정규화하여 `exists<T0> Vec<T0>: Debug`를 얻고, 이를 `Vec<?0>: Debug`로 인스턴스화하여, 모호한 중첩 `?0: Debug` 목표를 결과로 낸다.
+트레이트 풀이기는 Canonicalization을 사용하며 중첩된 각 목표에 대해 완전히 별개의 `InferCtxt`를 사용한다. 진단 및 rustdoc의 auto-traits 모두 "중첩된 목표 들여다보기"를 올바르게 처리해야 한다. `Vec<Vec<?x>>: Debug`와 같은 목표가 주어지면, `exists<T0> Vec<Vec<T0>>: Debug`로 정규화하고 그 목표를 `Vec<Vec<?0>>: Debug`로 인스턴스화하고 중첩된 목표 `Vec<?0>: Debug`를 얻고 이를 정규화하여 `exists<T0> Vec<T0>: Debug`를 얻고 이를 `Vec<?0>: Debug`로 인스턴스화하여, 모호한 중첩 `?0: Debug` 목표를 결과로 낸다.
 
 탐색 그래프에 [`ProofTreeBuilder`]를 전달하여 트레이트 풀이기의 평가 단계를 트리 구조로 변환함으로써 증명 트리를 계산한다. 추론 변수나 플레이스홀더를 사용하여 데이터를 저장할 때, 데이터는 이 계산 중에 생성된 모든 제약되지 않은 추론 변수 목록과 함께 정규화된다. 이 [`CanonicalState`]는 증명 트리를 순회하는 동안 부모 추론 컨텍스트에서 인스턴스화되어 추론 변수 목록을 통해 이 평가 중에 생성된 모든 정규화된 값을 연결한다.
 
@@ -22171,7 +21874,7 @@ fn foo() -> impl Copy {
 
 불투명 타입은 가능한 한 연관 타입과 같은 다른 별칭들과 동일하게 다루어진다. 동작상의 이탈은 가능한 한 적어야 한다.
 
-불투명 타입은 숨겨진 타입으로 정규화될 수 있고 완전성에 대해 동일한 요구 사항을 가진다는 점에서 다른 별칭 타입과 매우 유사하므로 이는 바람직하다. 불투명 타입을 이러한 방식으로 다루는 것은 코드를 공유하여 타입 시스템의 복잡성을 줄여주기도 한다. 불투명 타입을 별도로 다루어야 하는 것은 더 복잡한 규칙과 새로운 종류의 상호작용을 초래한다. 암묵적 부적(implicit-negative) 모드에서 이들을 다른 별칭처럼 다루어야 하므로, 모드 간에 상당한 차이가 존재하는 것 역시 복잡성을 가중시킨다.
+불투명 타입은 숨겨진 타입으로 정규화될 수 있고 완전성에 대해 동일한 요구 사항을 가진다는 점에서 다른 별칭 타입과 매우 유사하므로 이는 바람직하다. 불투명 타입을 이러한 방식으로 다루는 것은 코드를 공유하여 타입 시스템의 복잡성을 줄여주기도 한다. 불투명 타입을 별도로 다루어야 하는 것은 더 복잡한 규칙과 새로운 종류의 상호작용을 초래한다. 암묵적 부적(implicit-negative) 모드에서 이들을 다른 별칭처럼 다루어야 하므로 모드 간에 상당한 차이가 존재하는 것 역시 복잡성을 가중시킨다.
 
 *열린 질문: 인스턴스화할 수 있는 위치가 더 제한된 고정 타입처럼 취급함으로써 여기에 대안적인 접근 방식을 적용할 수 있을까? 이들은 일관성 검사 동안 여전히 일반적인 별칭이어야 할 것이다*
 
@@ -22220,7 +21923,7 @@ https://github.com/rust-lang/trait-system-refactor-initiative/issues/77
 
 이들은 지원되지 않으며 현재 이들을 정의하려는 시도는 항상 에러가 발생해야 한다.
 
-FIXME: 불투명 타입 저장소에서 불투명 타입을 찾는 것이 이제 리전을 통일할 수 있으므로, 불투명 타입이 플레이스홀더를 참조하지 않는지 조급하게 확인해야 한다. 그렇지 않으면 플레이스홀더가 누출된다.
+FIXME: 불투명 타입 저장소에서 불투명 타입을 찾는 것이 이제 리전을 통일할 수 있으므로 불투명 타입이 플레이스홀더를 참조하지 않는지 조급하게 확인해야 한다. 그렇지 않으면 플레이스홀더가 누출된다.
 
 ##### 멤버 제약 조건
 
@@ -22250,7 +21953,6 @@ fn go(i: usize) -> impl Future<Output = ()> + Send + 'static {
 }
 ```
 
-
 #### 주요 변경 사항 및 기이한 동작들
 
 ##### 주요 변경 사항 및 기이한 동작들
@@ -22273,7 +21975,7 @@ fn go(i: usize) -> impl Future<Output = ()> + Send + 'static {
 
 새 구현은 별칭을 연관시킬 때 `AliasRelate` 목표를 내보내는 반면, 기존 구현은 대신 구조적으로 별칭을 연관시킨다. 이를 통해 새 풀이기는 관련 별칭을 정규화할 수 있을 때까지 동등성 판정을 지연시킬 수 있다.
 
-기존 풀이기의 동작은 불완전하며 모호한 별칭을 추론 변수로 대체하는 조급한 정규화에 의존한다. 이는 바운드 변수를 포함하는 별칭에 대해 불가능하므로, 기존 구현은 바인더 내부의 별칭을 올바르게 처리하지 못한다(예: [#102048]). 자세한 내용은 정규화 장을 참고하라.
+기존 풀이기의 동작은 불완전하며 모호한 별칭을 추론 변수로 대체하는 조급한 정규화에 의존한다. 이는 바운드 변수를 포함하는 별칭에 대해 불가능하므로 기존 구현은 바인더 내부의 별칭을 올바르게 처리하지 못한다(예: [#102048]). 자세한 내용은 정규화 장을 참고하라.
 
 [#102048]: https://github.com/rust-lang/rust/issues/102048
 
@@ -22313,7 +22015,6 @@ fn go(i: usize) -> impl Future<Output = ()> + Send + 'static {
 [#122687]: https://github.com/rust-lang/rust/pull/122687
 [normalization]: #normalization
 
-
 #### rust-analyzer와 트레이트 풀이기 공유하기
 
 rust-analyzer는 컴파일러 프론트엔드로 볼 수 있다: 파싱, 어휘 분석, AST 구축 및 로어링(lowering), HIR 로어링, 심지어 제한된 MIR 구축 및 const 평가 등 코드 생성 이전에 실행되는 rustc 부분과 유사한 작업을 수행한다.
@@ -22336,7 +22037,7 @@ rust-analyzer는 컴파일러 프론트엔드로 볼 수 있다: 파싱, 어휘 
 - `rustc_pattern_analysis`
 - `rustc_type_ir`
 
-이러한 크레이트들은 컴파일러의 일반 배포 프로세스의 일부로 `crates.io`에 게시되지 않으므로, rust-analyzer는 자체 게시 파이프라인을 유지 관리한다.
+이러한 크레이트들은 컴파일러의 일반 배포 프로세스의 일부로 `crates.io`에 게시되지 않으므로 rust-analyzer는 자체 게시 파이프라인을 유지 관리한다.
 [rustc-auto-publish 스크립트][rustc-auto-publish]를 사용하여 `ra-ap-rustc_*` 접두사를 붙여 이러한 크레이트들을 `crates.io`에 게시한다
 (예: https://crates.io/crates/ra-ap-rustc_next_trait_solver).
 그런 다음 rust-analyzer는 자체 빌드 시 이러한 재게시된 크레이트들에 의존한다.
@@ -22422,7 +22123,7 @@ rustc에서의 구현체는 `rustc_trait_selection`에 있는 [`InferCtxt`를 �
 일반적으로 우리는 이러한 공유 크레이트에서 rustc의 성능이나 유지 관리 가능성을 크게 해치지 않는 한 rust-analyzer를 rustc만큼 잘 지원하는 것을 목표로 한다.
 (예: [#145377][pr 145377], [#146111][pr 146111], [#146182][pr 146182] 및 [#147723][pr 147723])
 
-rust-analyzer는 안정적인 툴체인으로 빌드되므로, 나이틀리 전용 기능이 필요한 공유 크레이트는 해당 코드를 `nightly` 기능 플래그 뒤에 가려두어야 한다.
+rust-analyzer는 안정적인 툴체인으로 빌드되므로 나이틀리 전용 기능이 필요한 공유 크레이트는 해당 코드를 `nightly` 기능 플래그 뒤에 가려두어야 한다.
 
 앞으로 우리는 더 많은 공유 로직을 `rustc_type_ir`로 승격할 계획이다.
 `ObligationCtxt` ([rustc][rustc oblctxt], [rust-analyzer][r-a oblctxt]) 및 타입 강제 변환(coercion) 로직([rustc][rustc coerce], [rust-analyzer][r-a coerce])과 같이 시간이 지나면서 통일하고 싶은 중복 구현들이 rustc와 rust-analyzer 사이에 여전히 존재한다.
@@ -22477,7 +22178,7 @@ rust-analyzer는 안정적인 툴체인으로 빌드되므로, 나이틀리 전�
 
 대조적으로 `Unsize` 트레이트는 크기 결정 해제가 허용되는 실제 타입에 관련된다.
 
-`Unsize`는 타입을 크기 결정 해제하는 *방법*(즉 codegen)을 컴파일러에게 지시하는 것이 아니라 단순히 크기 결정 해제가 허용되는지 여부만 알리므로, 사용자가 구현하도록 의도되지 않았다. 이는 타입이 어떻게 표현되고 크기 결정 해제되는지 이해해야 하는 codegen과 다소 긴밀하게 결합되어 있다.
+`Unsize`는 타입을 크기 결정 해제하는 *방법*(즉 codegen)을 컴파일러에게 지시하는 것이 아니라 단순히 크기 결정 해제가 허용되는지 여부만 알리므로 사용자가 구현하도록 의도되지 않았다. 이는 타입이 어떻게 표현되고 크기 결정 해제되는지 이해해야 하는 codegen과 다소 긴밀하게 결합되어 있다.
 
 #### 원시 크기 결정 해제 구현들
 
@@ -22493,7 +22194,7 @@ rust-analyzer는 안정적인 툴체인으로 빌드되므로, 나이틀리 전�
 * `TailField<Pi, .., Pj>: Unsize<Ui, .. Uj>`가 주어졌을 때 `Struct<.., Pi, .., Pj, ..>: Unsize<Struct<.., Ui, .., Uj, ..>>`. 이는 구조체의 꼬리 필드가 제네릭 매개변수 `Pi`, .., `Pj`(연속적일 필요는 없음)를 언급하는 유일한 필드인 경우 꼬리 필드의 크기 결정 해제를 허용한다.
 
 구조체 크기 결정 해제 규칙은 둘 이상의 매개변수를 변경(반드시 크기 결정 해제는 아님)할 수 있도록 허용할 수 있으며 구조체의 꼬리 필드 측면에서 가장 잘 서술되므로 다소 복잡하다.
-(튜플 크기 결정 해제는 이전에는 기능 게이트 `unsized_tuple_coercion` 뒤에서 구현되었으나, [#137728]에 의해 구현이 제거되었다.)
+(튜플 크기 결정 해제는 이전에는 기능 게이트 `unsized_tuple_coercion` 뒤에서 구현되었으나 [#137728]에 의해 구현이 제거되었다.)
 
 [#137728]: https://github.com/rust-lang/rust/pull/137728
 
@@ -22523,7 +22224,6 @@ rust-analyzer는 안정적인 툴체인으로 빌드되므로, 나이틀리 전�
 : principal은 `dyn Trait`의 하나의 비-자동 트레이트이다.
 : 이전에는 "객체 안전(object safe)"으로 알려졌다.
 
-
 ### 분리된 `Trait` 및 `Projection` 바운드 가지기
 
 `T: Foo<AssocA = u, AssocB = i32>` where-바운드가 주어지면, 현재 우리는 이를 `Trait(Foo<T>)` 및 분리된 `Projection(<T as Foo>::AssocA, u32)`과 `Projection(<T as Foo>::AssocB, i32)` 바운드로 낮춘다(lower).
@@ -22544,7 +22244,7 @@ alias-bound 대 where-bound 및 전역 where-bound 대 impl을 참고하라.
 별도의 문제는 현재 `Trait` 목표에 대해 `type_of` 연관 타입을 가져오거나 가려진(shadowed) `Projection` 후보에서 가져오는 것이 RPITIT에 대한 쿼리 순환을 일으킬 수 있다는 것이다.
 https://github.com/rust-lang/trait-system-refactor-initiative/issues/185를 참고하라.
 
-또한 일부 내장 impl 후보 사이에 약간의 차이가 존재하는데, 이들은 모두 일반적으로 바람직하지 않아 보이며 통일된 접근 방식을 취한다면 수정될 버그로 간주한다.
+일부 내장 impl 후보 사이에 약간의 차이가 존재하는데, 이들은 모두 일반적으로 바람직하지 않아 보이며 통일된 접근 방식을 취한다면 수정될 버그로 간주한다.
 
 마지막으로 이 분리가 없으면 where-절을 낮추는(lowering) 것이 더 번거로워진다.
 현재 시스템에서는 중복된 where-절을 가지는 것이 문제가 되지 않으며 슈퍼 트레이트 바운드를 정교화할 때 쉽게 일어날 수 있다.
@@ -22570,8 +22270,6 @@ trait Trait<'a>: Super<'a, A = i32> {}
 // how to elaborate
 // T: Trait<'a> + for<'b> Super<'b, B = u32>
 ```
-
-
 
 ## 잘 구성됨
 잘 구성됨이란 무엇인가?
@@ -22628,7 +22326,7 @@ Vec<String> where String: Sized
 ```
 
 `Vec<String>`에 대한 의무를 계산할 때 `Vec<T>`가 `T: Sized` 의무를 생성하는 것을 확인한다.
-`Vec<String>`에서 `T`를 `String`으로 대체하므로, 트레이트 풀이기가 성립한다고 결정할 `String: Sized` 의무를 찾는다.
+`Vec<String>`에서 `T`를 `String`으로 대체하므로 트레이트 풀이기가 성립한다고 결정할 `String: Sized` 의무를 찾는다.
 
 다음은 잘 구성된 것이 **아니다**:
 
@@ -22902,7 +22600,6 @@ Rust에서 우리의 원래 용법은 원본 [프로젝션 및 잘 구성됨 RFC
 : <https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir_analysis/hir_ty_lowering/index.html>
 : #checking-types-of-const-arguments
 
-
 ## 타입 및 수명 매개변수의 변성
 
 변성에 대한 더 일반적인 배경지식은 [배경지식][background] 부록을 참고하라.
@@ -22986,7 +22683,6 @@ Term := + | - | * | o | V(X) | Term x Term
 여기서 `V(X)` 표기법은 타입/리전 매개변수 `X`가 정의된 클래스에 대한 변성을 나타낸다.
 `Term x Term`은 논문에 정의된 "변성 변환(variance transform)"을 나타낸다:
 
-
 > 타입 표현식 `E`에서 타입 변수 `X`의 변성이 `V2`이고 클래스
 ### 제약 조건
 
@@ -23026,7 +22722,7 @@ struct Foo<T: Bar> { ... }
 위에서 언급했듯이 우리는 과거에 트레이트에 대한 변성을 허용하곤 했다.
 이는 메서드 시그니처에서 트레이트 타입 매개변수의 출현을 기반으로 계산되었으며 트레이트 객체에서 vtable의 호환성을 표현하는 데 사용되었다 (그리고 트레이트 바운드에서 "가상" vtable 또는 딕셔너리에도 적용됨).
 한 가지 복잡한 점은 연관 타입의 변성은 연관 타입이 투영되어 수많은 용도로 사용될 수 있으므로 `X<A>::Bar`가 변화하도록 허용하는 것이 언제 안전한지 (또는 실제로 그것이 무엇을 의미하는지) 명확하지 않아 덜 명확하다는 것이었다.
-게다가 (아래에서 다루듯이) 연관 타입을 가진 모든 트레이트의 모든 입력은 불변이어야 했으므로 적용 가능성이 제한되었다.
+(아래에서 다루듯이) 연관 타입을 가진 모든 트레이트의 모든 입력은 불변이어야 했으므로 적용 가능성이 제한되었다.
 마지막으로 모든 트레이트 타입 매개변수가 변성을 갖도록 만드는 데 필요한 어노테이션(`MarkerTrait`, `PhantomFn`)은 적은 이점에 비해 혼란스럽고 번거로웠다.
 
 역사적 참조를 위해 변성 및 트레이트 매칭을 해석할 수 있는 방법을 나타내는 일부 텍스트를 보존한다.
@@ -23086,7 +22782,7 @@ convertAll::<i32, String>(vector);
 
  `&String <: &Object`이므로 `self`에 대해 `&String` 타입의 값을 제공하는 것은 괜찮다.
 
-좋다. 직관적으로 이것이 유효하기를 원하므로, 변성으로 돌아와 올바른 결과를 계산하고 있는지 확인해 보자.
+좋다. 직관적으로 이것이 유효하기를 원하므로 변성으로 돌아와 올바른 결과를 계산하고 있는지 확인해 보자.
 먼저 "`Object,i32`에 대한 impl을 `String,i32`에 대한 impl이 예상되는 곳에 사용할 수 있는가?"라는 질문을 어떻게 표현할지 파악해야 한다.
 
 타입 클래스의 딕셔너리 전달 구현을 생각하는 것이 도움이 될 수 있다.
@@ -23126,7 +22822,7 @@ V_O <: V_S iff
 ```
 
 이는 내가 `T as Trait`를 안다면 `U as Trait`도 안다는 것을 의미한다.
-게다가 딕셔너리 전달 스타일로 생각하면 `<T as Trait>`에 대한 딕셔너리를 `<U as Trait>`에 대한 딕셔너리가 예상되는 곳에 사용해도 안전함을 의미한다.
+딕셔너리 전달 스타일로 생각하면 `<T as Trait>`에 대한 딕셔너리를 `<U as Trait>`에 대한 딕셔너리가 예상되는 곳에 사용해도 안전함을 의미한다.
 
 문제는 `<T as Trait>`로부터 타입을 프로젝션할 수 있을 때, `T==U`가 아닌 한 `<U as Trait>`로부터 프로젝션된 타입과의 관계를 전혀 알 수 없다는 점이다 (자세한 내용은 #21726 참고).
 `Trait`를 불변으로 만들면 이것이 참임을 보장한다.
@@ -23149,7 +22845,6 @@ if 'static : 'a             -- Subtyping rules for relations
 
 반면 이 변경은 `<'static () as Identity>::Out`이 항상 `&'static ()`임을 의미한다 (이는 나중에 별도로 `'a ()`로 업캐스팅될 수 있음).
 이는 #21750을 해결하는 데 도움이 되었다.
-
 
 ## 일관성
 
@@ -23192,7 +22887,6 @@ Inherent impl 블록에 대한 겹침 검사는 `fn check_item` (coherence/inher
 둘 다 겹침이 확실히 불가능함을 증명하려고 시도한다.
 
 [`OverlapMode`]: https://doc.rust-lang.org/beta/nightly-rustc/rustc_middle/traits/specialization_graph/enum.OverlapMode.html
-
 
 이 검사는 [`impl_intersection_has_negative_obligation`]에서 수행된다.
 
@@ -23238,7 +22932,6 @@ impl<E> From<E> for Box<dyn Error> where E: Error {} // in std
 
 [`impl_intersection_has_impossible_obligation`]: https://doc.rust-lang.org/beta/nightly-rustc/rustc_trait_selection/traits/coherence/fn.impl_intersection_has_impossible_obligation.html
 
-
 ## HIR 타입 검사
 
 [`hir_analysis`] 크레이트는 "타입 수집(type collection)" 소스와 여러 관련 기능을 포함한다.
@@ -23277,11 +22970,10 @@ fn foo(x: Foo, y: self::Foo) { ... }
 
 **TODO**: 실제로 타입 검사에 대해 다루기... [#1161](https://github.com/rust-lang/rustc-dev-guide/issues/1161)
 
-
 ### 타입 강제 변환
 <!-- date-check: Dec 2025 -->
- 
-타입 강제 변환(Coercions)은 값을 다른 타입으로 변환하는 암묵적 연산이다. 강제 변환 *위치(site)*는 암묵적으로 강제 변환이 수행될 수 있는 위치이다. 두 가지 종류의 강제 변환 위치가 존재한다: 
+
+타입 강제 변환(Coercions)은 값을 다른 타입으로 변환하는 암묵적 연산이다. 강제 변환 *위치(site)*는 암묵적으로 강제 변환이 수행될 수 있는 위치이다. 두 가지 종류의 강제 변환 위치가 존재한다:
 
 - 일대일 (one-to-one)
 - 최소 상한 (LUB, Least-Upper-Bound)
@@ -23463,7 +23155,7 @@ LUB 강제 변환에 대해 새로운 LUB 타입을 계산할 수 있는 세 가
 
 상호 슈퍼타입을 계산하는 것은 강제 변환 실패 시 서브타이핑을 이미 처리하는 일대일 강제 변환 로직을 재사용함으로 인해 암묵적으로 일어난다.
 
-또한 현재 LUB 타입과 새로운 타입 모두를 함수 포인터로 강제 변환하려고 시도할 때 불필요한 강제 변환을 방지하기 위해 상호 슈퍼타입 계산을 조급하게 시도한다.
+현재 LUB 타입과 새로운 타입 모두를 함수 포인터로 강제 변환하려고 시도할 때 불필요한 강제 변환을 방지하기 위해 상호 슈퍼타입 계산을 조급하게 시도한다.
 
 이 함수의 구조를 개념 모델과 더 긴밀하게 일치하도록 개선할 여지가 존재한다.
 
@@ -23483,7 +23175,7 @@ LUB 강제 변환이 시그니처를 연관시킬 때 단방향 서브타이핑�
 
 이는 고차 레벨 타입의 바인더들이 동등함을 강제하여 정하기 매우 어려울 "가장 일반적인" 바인더를 선택할 필요성을 피한다.
 
-또한 상호 슈퍼타입을 계산하는 프로세스가 *순서 의존적*이 되는 것을 피한다. 타입 `a`와 `b`가 주어졌을 때 `a`와 `b`의 상호 슈퍼타입을 계산하는 것이 `b`와 `a`의 상호 슈퍼타입을 계산하는 것과 동일한 결과를 내는 것이 바람직할 수 있다.
+상호 슈퍼타입을 계산하는 프로세스가 *순서 의존적*이 되는 것을 피한다. 타입 `a`와 `b`가 주어졌을 때 `a`와 `b`의 상호 슈퍼타입을 계산하는 것이 `b`와 `a`의 상호 슈퍼타입을 계산하는 것과 동일한 결과를 내는 것이 바람직할 수 있다.
 
 고차 레벨 타입 및 서브타이핑과 관련된 현재 문제는 상호 슈퍼타입을 계산하는 단순한 방법을 사용하는 경우 이 성질이 성립하지 않도록 만들 것이다.
 
@@ -23541,7 +23233,7 @@ foo::<?x>(match my_bool {
 
 - 표현식 1: `?x=FnDef(a)` 추론
 - 표현식 2: `FnDef(a), FnDef(b)` 사이의 강제 변환 LUB를 찾아 `fn() -> ()` 결과 생성
-- LUB 강제 변환의 최종 타입은 `fn() -> ()`임. `?x eq fn() -> ()`를 동등하게 놓으나, `?x`는 이미 `FnDef(a)`로 추론되었으므로 실제로는 성립하지 않는 `FnDef(a) eq fn() -> ()`를 동등하게 놓게 됨
+- LUB 강제 변환의 최종 타입은 `fn() -> ()`임. `?x eq fn() -> ()`를 동등하게 놓으나 `?x`는 이미 `FnDef(a)`로 추론되었으므로 실제로는 성립하지 않는 `FnDef(a) eq fn() -> ()`를 동등하게 놓게 됨
 
 이러한 바람직하지 않은 추론 제약 조건의 일부(전부는 아님)를 방지하기 위해 LUB 강제 변환의 `Expectation`이 추론 변수인 경우 이를 초기 LUB 타입으로 사용하지 않는다. 대신 새로운 추론 변수를 만든다. 예를 들어 위의 코드 스니펫에서 `?x`를 사용하는 대신 초기 LUB 타입을 위한 새로운 추론 변수 `?y`를 실제 만들 것이다.
 
@@ -23569,10 +23261,9 @@ foo::<?x>(match my_bool {
 [probe]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_infer/infer/struct.InferCtxt.html#method.probe
 [never_to_any]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/adjustment/enum.Adjust.html#variant.NeverToAny
 
-
 ### 메서드 탐색
 
-메서드 탐색은 self 타입, autoderef, 트레이트 탐색 등의 여러 요소들의 상호작용으로 인해 다소 복잡할 수 있다.
+메서드 탐색은 self 타입, autoderef, 트레이트 탐색 등의 여러 요소의 상호작용으로 인해 다소 복잡할 수 있다.
 이 파일은 프로세스의 개요를 제공한다. 더 자세한 노트는 당연히 코드 자체에 존재한다.
 
 메서드 탐색을 생각하는 한 가지 방법은 `receiver.method(...)` 형태의 표현식을 더 명시적인 [완전 정격 구문(fully-qualified syntax)][fully-qualified syntax] (이전에는 [UFCS][]라 불림)으로 변환하는 것이다:
@@ -23636,8 +23327,6 @@ Is this still accurate?
 마지막으로 실제로 메서드를 선택하기 위해 단계별로 내려가며 수신자 타입을 후보 타입과 매칭해 본다. 각 단계에서는 자동 참조(auto-ref) 및 자동 가변 참조(auto-mut-ref)를 통해 후보와 매칭되는지도 확인한다. 결과로 나온 각 수신자 타입에 대해 확장 후보보다 고유 후보를 먼저 고려한다. 한 그룹 내에 매칭되는 후보가 여러 개 있는 경우 에러를 보고하지만 동일한 트레이트의 여러 impl은 단일 매칭으로 처리된다. 그렇지 않으면 가장 먼저 찾은 매칭 항목을 선택한다.
 
 우리 예시의 경우, 첫 번째 단계는 `Rc<Box<[T; 3]>>`이며 이 자체는 어떤 후보와도 매칭되지 않는다. 그러나 이를 자동 참조하면 `&Rc<Box<[T; 3]>>` 타입을 얻게 되며 이는 `&Rc<U>`와 매칭된다. 그런 다음 impl에 등장하는 모든 where-절을 재귀적으로 고려한다. 이것들이 매칭되거나(또는 매칭되지 않음을 배제할 수 없는 경우) 이 메서드가 선택된다. 그렇지 않으면 일련의 단계를 따라 계속 내려간다.
-
-
 
 ## 상수 제네릭
 ### 상수 인자의 종류
@@ -23765,7 +23454,7 @@ where
 세 번째 지점도 다소 미묘하다. 부모 항목의 where 절을 상속받지 않음으로써, 트레이트 해석(trait solving)이 스코프 내에 있는 제네릭 파라미터를 언급하는 where 절을 바탕으로 제네릭 파라미터에 대해 추론 변수를 추론해 버리는 상황을 막을 수 있다.
 예를 들어 표현식 `<() as Trait<?x>>::ASSOC`과 스코프 내의 where 절 `(): Trait<T>`로부터 `?x=T`를 추론하는 것을 방지한다.
 
-또한 이는 컴파일러가 실수로 익명 상수에 제네릭 파라미터를 *허용했을 때*, 익명 상수가 제네릭 파라미터를 올바르게 처리하는 데 필요한 환경 정보를 전혀 가지지 않기 때문에 컴파일러가 ICE를 일으키거나 최소한 어떤 부수적인 에러를 발생시킬 가능성을 훨씬 높여준다.
+이는 컴파일러가 실수로 익명 상수에 제네릭 파라미터를 *허용했을 때*, 익명 상수가 제네릭 파라미터를 올바르게 처리하는 데 필요한 환경 정보를 전혀 가지지 않기 때문에 컴파일러가 ICE를 일으키거나 최소한 어떤 부수적인 에러를 발생시킬 가능성을 훨씬 높여준다.
 
 ##### 배열 반복 표현식
 위의 모든 사항에 대한 단 하나의 예외는 배열 표현식의 반복 횟수(repeat count)이다.
@@ -23792,7 +23481,7 @@ fn foo<T: Sized>() {
 `const N: [u; M]` 또는 `const N: Foo<T>`와 같은 상수 파라미터를 지원하는 것은 현재 익명 상수 설정과 잘 들어맞지 않는다.
 여기에는 두 가지 이유가 있다:
 
-1. 익명 상수는 제네릭 파라미터를 사용할 수 없으므로, 그 타입 *또한* 제네릭 파라미터를 참조할 수 없다.
+1. 익명 상수는 제네릭 파라미터를 사용할 수 없으므로 그 타입 *또한* 제네릭 파라미터를 참조할 수 없다.
  이는 아직 제네릭 파라미터를 참조하는 타입을 가진 상수 파라미터의 인자로 익명 상수를 사용하는 것이 근본적으로 불가능함을 의미한다.
 
     ```rust
@@ -23888,7 +23577,6 @@ type Alias = [u8; ANON];
 [cec_fcw]: https://github.com/rust-lang/rust/issues/76200
 [`const_eval_resolve_for_typeck`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TyCtxt.html#method.const_eval_resolve_for_typeck
 
-
 ## 불투명 타입 (타입 별칭 `impl Trait`)
 
 불투명 타입(Opaque types)은 특정 트레이트 세트만을 인터페이스로 노출하는 불투명 타입 별칭을 선언하는 구문이다. 배경에 있는 구체적인 타입은 불투명 타입의 특정 사용 지점 세트로부터 추론된다.
@@ -23901,7 +23589,7 @@ type Foo = impl Bar;
 
 이는 `Bar`를 구현한다는 정보만 알려진 `Foo`라는 이름의 불투명 타입을 선언한다. 따라서 `Bar`의 인터페이스 중 어떠한 것이든 `Foo` 상에서 사용될 수 있지만 그 외의 것(구체적인 타입이 다른 트레이트를 구현하는지 여부와 상관없이)은 사용할 수 없다.
 
-구체적인 배경 타입이 존재해야 하므로, (2025년 5월 기준) "정의적 사용 지점(defining use site)"에서 불투명 타입을 사용함으로써 해당 타입을 표현할 수 있다.
+구체적인 배경 타입이 존재해야 하므로 (2025년 5월 기준) "정의적 사용 지점(defining use site)"에서 불투명 타입을 사용함으로써 해당 타입을 표현할 수 있다.
 
 ```rust
 struct Struct;
@@ -23985,7 +23673,6 @@ impl Baz for Quux {
     fn foo() -> Self::Foo { Zap }
 }
 ```
-
 
 ### 불투명 타입 (`impl Trait`)의 추론
 
@@ -24196,9 +23883,9 @@ flowchart TD
 ##### MIR 빌림 검사기 내부
 
 MIR 빌림 검사기는 `nll_relate`를 통해 항목들을 연결하며 영역(region)에만 관심을 둔다.
-모든 타입 관계는 숨겨진 타입의 바인딩을 유발하므로, 빌림 검사기는 타입 검사기와 동일한 작업을 수행하지만
+모든 타입 관계는 숨겨진 타입의 바인딩을 유발하므로 빌림 검사기는 타입 검사기와 동일한 작업을 수행하지만
 명백히 죽은 코드(예: 패닉 이후)는 무시한다.
-또한 빌림 검사기는 불투명 타입 선언의 어떤 수명이 숨겨진 타입의 어떤 수명에 대응하는지 올바르게 파악할 수 있는 유일한 존재이므로, 숨겨진 타입에 관한 신뢰할 수 있는 단일 출처(source of truth)이다.
+빌림 검사기는 불투명 타입 선언의 어떤 수명이 숨겨진 타입의 어떤 수명에 대응하는지 올바르게 파악할 수 있는 유일한 존재이므로 숨겨진 타입에 관한 신뢰할 수 있는 단일 출처(source of truth)이다.
 
 #### 하위 호환성 굄목
 
@@ -24251,7 +23938,6 @@ MIR 빌림 검사기는 `nll_relate`를 통해 항목들을 연결하며 영역(
  이 지점은 1번 지점이 추론 변수를 도입하기 때문에 거의 무의미하다.
  따라서 클로저는 추론 변수만 볼 수 있지만 1번 지점을 수정하면 이것이 문제가 될 것이다.
 
-
 ### 트레이트 내 반환 위치 impl Trait
 
 트레이트 내 반환 위치 impl Trait(RPITIT)는 개념적으로(그리고 [#112988] 이후로는 문자 그대로) 사용자가 트레이트 쪽이나 impl 쪽에 GAT를 직접 정의할 필요 없이, 트레이트 메서드의 RPIT를 제네릭 연관 타입(GAT)으로 변환하는 슈가(sugar)이다.
@@ -24278,7 +23964,7 @@ RPITIT에 대한 AST 하위 변환은 RPIT를 하위 변환하는 것과 거의 
 
 ###### 여담: 불투명 수명 중복
 
-*모든 불투명 타입*(RPITIT뿐만 아니라)은 캡처된 수명을 불투명 타입 로컬의 새로운 수명 파라미터로 중복 정의하게 된다. 이렇게 하는 주된 이유는 RPIT가 캡처된 늦은 바인딩(late-bound) 인자를 "구체화(reify)"하거나 조기 바인딩(early-bound) 인자로 변환할 수 있어야 하기 때문이다. 이는 해당 인자들이 불투명 타입의 제네릭 인자로 사용되고 나중에 숨겨진 타입을 인스턴스화하는 데 사용될 수 있도록 하기 위함이다. AST 하위 변환 중에는 어떤 수명이 조기 바인딩인지 늦은 바인딩인지 알 수 없으므로, 모든 수명에 대해 이를 적용한다.
+*모든 불투명 타입*(RPITIT뿐만 아니라)은 캡처된 수명을 불투명 타입 로컬의 새로운 수명 파라미터로 중복 정의하게 된다. 이렇게 하는 주된 이유는 RPIT가 캡처된 늦은 바인딩(late-bound) 인자를 "구체화(reify)"하거나 조기 바인딩(early-bound) 인자로 변환할 수 있어야 하기 때문이다. 이는 해당 인자들이 불투명 타입의 제네릭 인자로 사용되고 나중에 숨겨진 타입을 인스턴스화하는 데 사용될 수 있도록 하기 위함이다. AST 하위 변환 중에는 어떤 수명이 조기 바인딩인지 늦은 바인딩인지 알 수 없으므로 모든 수명에 대해 이를 적용한다.
 
 : 이는 compiler-errors팀의 용어이며 정확하다고 주장하는 것은 아니다 :^)
 
@@ -24313,7 +23999,7 @@ HIR ty 하위 변환의 주요 변경 사항은 RPITIT에 대한 `hir::TyKind::O
 
 쿼리 피딩([`TyCtxtAt::create_def`](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/query/plumbing/struct.TyCtxtAt.html#method.create_def))을 사용하여 각 RPITIT에 대한 합성 GAT에 대한 새 def-id를 합성한다.
 
-로컬에서 rustc의 대부분의 쿼리는 항목의 HIR에 매칭되어 값을 계산한다. RPITIT는 연관된 HIR을 실제로 가지고 있지 않거나, 적어도 연관 타입에 대응하는 HIR을 가지고 있지 않기 때문에, 우리는 많은 쿼리들을 조급하게(eagerly) 계산하고 [피딩](https://github.com/rust-lang/rust/pull/104940)해야 한다. 예를 들어 `opt_def_kind`, `associated_item`, `visibility`, `defaultness` 등이 있다.
+로컬에서 rustc의 대부분의 쿼리는 항목의 HIR에 매칭되어 값을 계산한다. RPITIT는 연관된 HIR을 실제로 가지고 있지 않거나, 적어도 연관 타입에 대응하는 HIR을 가지고 있지 않기 때문에, 우리는 많은 쿼리을 조급하게(eagerly) 계산하고 [피딩](https://github.com/rust-lang/rust/pull/104940)해야 한다. 예를 들어 `opt_def_kind`, `associated_item`, `visibility`, `defaultness` 등이 있다.
 
 이러한 쿼리 대부분의 값은 명확한데, RPITIT가 개념적으로 부모 함수로부터 대부분의 정보(예: `visibility`)를 상속받거나, 연관 타입(`opt_def_kind`)이기 때문에 사소하게 알 수 있기 때문이다.
 
@@ -24416,7 +24102,7 @@ trait FooDesugared {
 }
 ```
 
-`assumed_wf_types`는 로컬 def id에 대해서만 정의되어 있으므로, RPIT를 포함하는 외부 트레이트의 impl에 대해 `assumed_wf_types`를 올바르게 구현하기 위해 외부 쿼리인 [`assumed_wf_types_for_rpitit`](https://github.com/rust-lang/rust/blob/a17c7968b727d8413801961fc4e89869b6ab00d3/compiler/rustc_ty_utils/src/implied_bounds.rs#L14)에 RPITIT의 가정된 wf 타입을 인코딩해야 한다.
+`assumed_wf_types`는 로컬 def id에 대해서만 정의되어 있으므로 RPIT를 포함하는 외부 트레이트의 impl에 대해 `assumed_wf_types`를 올바르게 구현하기 위해 외부 쿼리인 [`assumed_wf_types_for_rpitit`](https://github.com/rust-lang/rust/blob/a17c7968b727d8413801961fc4e89869b6ab00d3/compiler/rustc_ty_utils/src/implied_bounds.rs#L14)에 RPITIT의 가정된 wf 타입을 인코딩해야 한다.
 
 ##### 타입 검사
 
@@ -24450,14 +24136,14 @@ impl Foo for () {
 
 이들 시그니처를 동일시하면 `?0 = Box<String>`을 얻게 되고 `Box<String>: Deref<Target = ?1>` 의무를 처리한 후 `?1 = String`을 얻으며 다른 의무인 `String: Sized`는 참으로 평가된다.
 
-알고리즘이 끝날 때 연관 타입 def-id와 시그니처로부터 추론된 구체적인 타입 간의 매핑을 얻게 된다. 이 매핑은 각 RPITIT에 대해 `type Assoc = ...`에서 `=` 뒤에 와야 하는 타입을 설명하므로, impl 내 합성 연관 타입에 대한 `type_of`를 구현하는 데 사용할 수 있다.
+알고리즘이 끝날 때 연관 타입 def-id와 시그니처로부터 추론된 구체적인 타입 간의 매핑을 얻게 된다. 이 매핑은 각 RPITIT에 대해 `type Assoc = ...`에서 `=` 뒤에 와야 하는 타입을 설명하므로 impl 내 합성 연관 타입에 대한 `type_of`를 구현하는 데 사용할 수 있다.
 </details>
 
 ###### RPITIT 숨겨진 타입 추론에서의 함의된 바운드
 
-`collect_return_position_impl_trait_in_trait_tys`가 이행(fulfillment) 및 영역 해소를 수행하므로, `compare_method_predicate_entailment`가 하는 것과 동일한 예상 함의된 바운드로 영역 의무를 증명할 수 있도록 `assumed_wf_types`를 제공해야 한다.
+`collect_return_position_impl_trait_in_trait_tys`가 이행(fulfillment) 및 영역 해소를 수행하므로 `compare_method_predicate_entailment`가 하는 것과 동일한 예상 함의된 바운드로 영역 의무를 증명할 수 있도록 `assumed_wf_types`를 제공해야 한다.
 
-메서드의 반환 타입은 가정된 WF 타입 중 하나로 이해되며 불투명 타입 추론을 수행하기 위해 반환 타입을 추론 변수로 조급하게 폴딩(fold)하므로, 불투명 타입 추론 후에 반환 타입은 RPITIT의 숨겨진 타입을 포함하도록 해소될 것이다. 이는 RPITIT의 숨겨진 타입들이 독립적으로 잘 형성됨을 증명하지 않고도 잘 형성된 것으로 가정됨을 의미한다. 이로 인해 [미묘한 비건전성 버그](https://github.com/rust-lang/rust/pull/116072)가 발생했다. 이러한 순환 논리를 방지하기 위해, 우리는 메서드의 반환 타입에 있는 RPITIT의 숨겨진 타입을 *플레이스홀더(placeholders)*로 교체하여 함의된 잘 형성됨 바운드를 이끌어내지 않도록 한다.
+메서드의 반환 타입은 가정된 WF 타입 중 하나로 이해되며 불투명 타입 추론을 수행하기 위해 반환 타입을 추론 변수로 조급하게 폴딩(fold)하므로 불투명 타입 추론 후에 반환 타입은 RPITIT의 숨겨진 타입을 포함하도록 해소될 것이다. 이는 RPITIT의 숨겨진 타입들이 독립적으로 잘 형성됨을 증명하지 않고도 잘 형성된 것으로 가정됨을 의미한다. 이로 인해 [미묘한 비건전성 버그](https://github.com/rust-lang/rust/pull/116072)가 발생했다. 이러한 순환 논리를 방지하기 위해, 우리는 메서드의 반환 타입에 있는 RPITIT의 숨겨진 타입을 *플레이스홀더(placeholders)*로 교체하여 함의된 잘 형성됨 바운드를 이끌어내지 않도록 한다.
 
 ###### 기본 트레이트 본문
 
@@ -24557,7 +24243,6 @@ fn test<'a, 'b>() -> bool {
 [RFC 3425]: https://github.com/rust-lang/rfcs/pull/3425
 [#101224]: https://github.com/rust-lang/rust/pull/101224
 [#113704]: https://github.com/rust-lang/rust/pull/113704
-
 
 ### 불투명 타입 영역 추론 제약
 
@@ -24709,7 +24394,6 @@ fn test<'a>() -> Opaque<'a> {
 
 [#116935]: https://github.com/rust-lang/rust/pull/116935
 
-
 #### 클로저 제약
 
 불투명 타입이 클로저/코루틴/인라인 const 본문에서 정의될 때, 클로저에 "외부(external)"인 보편적 수명은 불투명 타입 인자로 허용되지 않는다.
@@ -24788,8 +24472,6 @@ fn test<'a>() -> impl Future<Output = Opaque<'a>> {
 }
 ```
 
-
-
 ## 이펙트, const 트레이트 및 const 조건 검사
 ### `HostEffect` 술어
 
@@ -24799,7 +24481,7 @@ fn test<'a>() -> impl Future<Output = Opaque<'a>> {
 함수의 `T: Tr`과 같은 일반적인 트레이트 바운드가 [`predicates_of`] 쿼리 내에서 수집되어 함수가 호출될 때 증명되고 함수 내에서 가정되는 반면,
 `T: [const] Tr`과 같은 바운드는 일반 트레이트 바운드로 작동하여 `predicates_of` 결과에 `T: Tr`을 추가하지만 [`const_conditions`] 쿼리에 `HostEffectPredicate`를 추가하기도 한다.
 
-반면에 `T: const Tr` 바운드는 컨텍스트에 따라 의미가 변하지 않으므로, `const_conditions`가 아닌 `predicates_of`에 `HostEffect(T: Tr, const)`가 추가되는 결과를 낳는다.
+반면에 `T: const Tr` 바운드는 컨텍스트에 따라 의미가 변하지 않으므로 `const_conditions`가 아닌 `predicates_of`에 `HostEffect(T: Tr, const)`가 추가되는 결과를 낳는다.
 
 [`HostEffectPredicate`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_type_ir/predicate/struct.HostEffectPredicate.html
 [`const_conditions`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/ty/struct.TyCtxt.html#method.const_conditions
@@ -24932,7 +24614,6 @@ const 트레이트에 대한 추가 정보
 이 속성은 주로 `Iterator`와 같은 대형 트레이트를 모든 메서드를 동시에 `const`로 만들지 않으면서 const화하기 위해 사용된다.
 
 트레이트를 `const`로 안정화할 때는 이 속성이 존재하지 않아야 한다.
-
 
 ## 패턴 및 망라성 검사
 
@@ -25071,14 +24752,14 @@ match (0, false) {
 
 ```rust
 enum Direction { North, South, East, West }
-## let wind = (Direction::North, 0u8);
+# let wind = (Direction::North, 0u8);
 match wind {
     (Direction::North, 50..) => {}
     (_, _) => {}
 }
 ```
 
-여기서 `North`가 아닌 모든 생성자를 하나의 그룹으로 처리할 수 있으므로, 두 가지 경우만 다루면 된다:
+여기서 `North`가 아닌 모든 생성자를 하나의 그룹으로 처리할 수 있으므로 두 가지 경우만 다루면 된다:
 `North`, 그리고 그 외 모든 것.
 
 이를 "생성자 분할(constructor splitting)"이라고 부르며 망라성 검사가 합리적인 시간 내에 실행되도록 하는 데 결정적이다.
@@ -25103,20 +24784,20 @@ unsafe {
 ```
 
 이 예시에서 `ptr`은 유효하지 않은 데이터를 가진 장소를 가리키는 유효한 포인터이다.
-`_` 패턴은 장소 `*ptr`의 내용을 들여다보지 않으므로, 이 코드는 괜찮으며 분기가 선택된다.
+`_` 패턴은 장소 `*ptr`의 내용을 들여다보지 않으므로 이 코드는 괜찮으며 분기가 선택된다.
 달리 말해 검사 중인 장소가 `Void` 타입임에도 불구하고 도달 가능한 분기가 존재한다.
 그러나 분기가 바인딩을 가지고 있다면:
 
 ```rust
-## [derive(Copy, Clone)]
-## enum Void {}
-## let x: u8 = 0;
-## let ptr: *const Void = &x as *const u8 as *const Void;
-## unsafe {
+# [derive(Copy, Clone)]
+# enum Void {}
+# let x: u8 = 0;
+# let ptr: *const Void = &x as *const u8 as *const Void;
+# unsafe {
 match *ptr {
     _a => println!("Unreachable!"),
 }
-## }
+# }
 ```
 
 여기서 바인딩은 `*ptr` 장소로부터 `Void` 타입의 값을 로드한다.
@@ -25127,7 +24808,7 @@ match *ptr {
 마지막으로 빈 match `match *ptr {}`를 생각해 보자.
 이것이 망라적이라고 본다면 `*ptr`에 유효하지 않은 데이터를 갖는 것은 유효하지 않다.
 달리 말해 빈 match는 의미상 `_a => ...` match와 동일하다.
-명시성을 존중하여 분기가 존재하는 경우를 선호하므로, 사용자에게 `_a` 분기를 제거하라고 말하지 않을 것이다.
+명시성을 존중하여 분기가 존재하는 경우를 선호하므로 사용자에게 `_a` 분기를 제거하라고 말하지 않을 것이다.
 달리 말해 `_a` 분기는 도달 불가능하지만 중복되지는 않는다.
 이것이 린트 메시지가 "unreachable"이라고 말함에도 불구하고 우리가 도달 불가능한 분기가 아닌 중복 분기에 대해 린트를 방출하는 이유이다.
 이러한 고려 사항은 특정 위치, 즉 UB 없이 유효하지 않은 데이터를 포함할 수 있는 위치에만 영향을 미친다.
@@ -25146,11 +24827,10 @@ stable 채널에서 빈 타입은 대부분 비어있지 않은 것으로 처리
 [`never_patterns`]: https://github.com/rust-lang/rust/issues/118155
 [`exhaustive_patterns`]: https://github.com/rust-lang/rust/issues/51085
 
-
 ## 비안전성 검사
 
 Rust의 특정 표현식은 메모리 안전성을 위반할 수 있으므로 `unsafe` 블록이나 함수 내부에 있어야 한다.
-또한 컴파일러는 대응하는 unsafe 연산 없이 unsafe 블록이 사용되면 경고한다.
+컴파일러는 대응하는 unsafe 연산 없이 unsafe 블록이 사용되면 경고한다.
 
 개요
 
@@ -25161,10 +24841,10 @@ Rust의 특정 표현식은 메모리 안전성을 위반할 수 있으므로 `u
 `unsafe` 블록 내부에서 unsafe 연산이 사용되면,
 해당 블록은 unused_unsafe 린트를 위해 사용됨으로 표시된다.
 
-비안전성 검사에는 타입 정보가 필요하므로, HIR(typeck 결과 이용), THIR, 또는 MIR 상에서 수행될 가능성이 있다.
+비안전성 검사에는 타입 정보가 필요하므로 HIR(typeck 결과 이용), THIR, 또는 MIR 상에서 수행될 가능성이 있다.
 HIR보다 다뤄야 할 케이스가 적기 때문에 THIR이 선택되었다. 예를 들어 unsafe 함수 호출과 unsafe 메서드 호출은 THIR에서 동일한 표현을 가진다.
 안전성 검사는 제어 흐름에 의존하지 않으므로 MIR을 사용할 필요가 없어 검사를 MIR에서 수행하지 않는다.
-또한 MIR은 일부 표현식에 대해 충분히 정밀한 스팬(span)을 가지지 않는다.
+MIR은 일부 표현식에 대해 충분히 정밀한 스팬(span)을 가지지 않는다.
 
 대부분의 unsafe 연산은 THIR에서 `ExprKind`를 검사하고 인자의 타입을 검사함으로써 식별될 수 있다.
 예를 들어 날 포인터(raw pointer) 역참조는 날 포인터 타입을 가진 인자를 갖는 `ExprKind::Deref`에 대응한다.
@@ -25210,7 +24890,6 @@ unsafe {
 [Unsafe 트레이트]: https://doc.rust-lang.org/reference/items/traits.html#unsafe-traits
 [정합성]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_hir_analysis/src/coherence/unsafety.rs
 
-
 ## 데이터플로우 분석
 
 MIR 작업을 하다 보면 다양한 형태의 [데이터플로우 분석]을 자주 접하게 된다.
@@ -25221,7 +24900,7 @@ MIR 작업을 하다 보면 다양한 형태의 [데이터플로우 분석]을 �
 이는 단지 `rustc`에서 이러한 분석을 정의하는 데 사용되는 프레임워크에 대한 설명일 뿐이다.
 독자가 "전이 함수(transfer function)", "고정점(fixpoint)", "격자(lattice)"와 같은 일부 기본 용어뿐만 아니라 핵심 아이디어에 익숙하다고 가정한다.
 이러한 용어가 낯설거나 빠르게 복습하고 싶다면 [*Static Program Analysis*]가 훌륭하고 무료로 이용 가능한 교재이다.
-시각/청각 학습을 선호하는 독자를 위해 이전에는 괴테 대학교 프랑크푸르트의 유튜브 단기 강좌 시리즈를 추천했으나, 이후 삭제되었다.
+시각/청각 학습을 선호하는 독자를 위해 이전에는 괴테 대학교 프랑크푸르트의 유튜브 단기 강좌 시리즈를 추천했으나 이후 삭제되었다.
 배경 문맥은 [이 PR][pr-1295]을, 대체 강좌는 [이 댓글][pr-1295-comment]을 참조하라.
 
 ### 데이터플로우 분석 정의하기
@@ -25236,7 +24915,7 @@ MIR 작업을 하다 보면 다양한 형태의 [데이터플로우 분석]을 �
 `rustc`의 데이터플로우 프레임워크는 기본 블록 내부의 각 문장(및 종결자(terminator))이 자신만의 전이 함수를 정의할 수 있도록 허용한다.
 간결성을 위해 이러한 개별 전이 함수는 "이펙트(effects)"로 알려져 있다.
 각 이펙트는 데이터플로우 순서대로 연속적으로 적용되며 함께 전체 기본 블록에 대한 전이 함수를 정의한다.
-또한 일부 종결자의 특정 나가는 엣지(outgoing edge)에 대한 이펙트를 정의하는 것도 가능하다 (예: `Call` 종결자의 `success` 엣지에 대한 [`apply_call_return_effect`]).
+일부 종결자의 특정 나가는 엣지(outgoing edge)에 대한 이펙트를 정의하는 것도 가능하다 (예: `Call` 종결자의 `success` 엣지에 대한 [`apply_call_return_effect`]).
 이들을 통칭하여 "엣지별 이펙트(per-edge effects)"라고 부른다.
 
 #### "Before" 이펙트
@@ -25280,7 +24959,7 @@ MIR 작업을 하다 보면 다양한 형태의 [데이터플로우 분석]을 �
 다음과 같은 경우 때문에 AND가 아닌 OR을 사용한다:
 
 ```rust
-## unsafe fn example(some_cond: bool) {
+# unsafe fn example(some_cond: bool) {
 let x = if some_cond {
     std::mem::transmute::<i32, u32>(0_i32) // transmute가 호출됨!
 } else {
@@ -25290,7 +24969,7 @@ let x = if some_cond {
 // 이 지점까지 transmute가 호출되었는가? 보수적으로 그렇다고 근사하며
 // 이것이 우리가 OR 연산자를 사용하는 이유다.
 println!("x: {}", x);
-## }
+# }
 ```
 
 ### 데이터플로우 분석 결과 검사하기
@@ -25368,13 +25047,10 @@ for (bb, block) in body.basic_blocks().iter_enumerated() {
 [lattice]: https://en.wikipedia.org/wiki/Lattice_(order)
 [dataflow analysis]: https://en.wikipedia.org/wiki/Data-flow_analysis#Basic_principles
 
-
-
 ## 드롭 엘라보레이션
 ### 동적 드롭
 
 [Rust Reference][reference-drop]에 따르면:
-
 
 MIR을 구축할 때 `Drop` 및 `DropAndReplace` 종결자는 드롭이 발생할 수 있는 위치를 나타낸다.
 그러나 이 단계에서 이러한 종결자의 존재가 소멸자 실행을 보장하지는 않는다.
@@ -25504,7 +25180,7 @@ TODO: 드롭 엘라보레이션과 언바인딩(unwinding)에 대해 논의하�
 
 Rust에서 컴파일 타임 평가 자격이 있는 함수는 `const` 키워드를 사용하여 명시적으로 표시되어야 한다.
 여기에는 `const`일 수도 있고 아닐 수도 있는 `Drop` 트레이트 구현이 포함된다.
-컴파일 타임 평가 자격이 있는 코드는 `const` 함수만 호출할 수 있으므로, 이러한 코드에서 non-const `Drop` 구현 호출은 금지되어야 한다.
+컴파일 타임 평가 자격이 있는 코드는 `const` 함수만 호출할 수 있으므로 이러한 코드에서 non-const `Drop` 구현 호출은 금지되어야 한다.
 
 `Drop` impl 호출은 MIR에서 `Drop` 종결자로 인코딩된다.
 그러나 위에서 논의했듯이 새로 구축된 MIR의 `Drop` 종결자가 반드시 `Drop::drop` 호출로 이어지는 것은 아니다.
@@ -25517,7 +25193,6 @@ Rust에서 컴파일 타임 평가 자격이 있는 함수는 `const` 키워드�
 [drops]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_mir_transform/src/elaborate_drops.rs
 [drops-shim]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_mir_transform/src/shim.rs
 [drops-transform]: https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_mir_transform/src/elaborate_drops.rs
-
 
 ## MIR 빌림 검사
 
@@ -25555,7 +25230,6 @@ Rust에서 컴파일 타임 평가 자격이 있는 함수는 `const` 키워드�
 
 [`replace_regions_in_mir`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/nll/fn.replace_regions_in_mir.html
 
-
 ### 이동 및 초기화 추적
 
 빌림 검사기 작업의 일부는 임의의 특정 시점에 어떤 변수가 "초기화"되었는지 추적하는 것이다 -- 이 역시 이동이 일어나는 위치를 알아내고 이를 추적하는 것을 필요로 한다.
@@ -25591,7 +25265,6 @@ fn foo() {
 
 - 이동 경로 어떤 지역 변수(또는 경우에 따라 지역 변수의 일부)가 초기화되었는지 추적하기 위해 사용하는 *이동 경로(move path)* 개념.
 - TODO *나머지는 아직 작성되지 않음* =)
-
 
 #### 이동 경로
 
@@ -25639,8 +25312,8 @@ MIR 빌림 검사에서 가장 먼저 하는 일 중 하나는 이동 경로 세
 
 사용되는 **모든** [`Place`]에 대해 이동 경로를 실제로 생성하지는 않는다. 특히 [`Place`]로부터의 이동이 불법인 경우 [`MovePathIndex`]가 필요하지 않다. 몇 가지 예시:
 
-- 배열의 개별 요소를 이동할 수 없으므로, 예컨대 `foo: [String; 3]`이 있다면 `foo`에 대한 이동 경로는 없다.
-- 빌려온 참조 내부로부터 이동할 수 없으므로, 예컨대 `foo: &String`이 있다면 `*foo`에 대한 이동 경로는 없다.
+- 배열의 개별 요소를 이동할 수 없으므로 예컨대 `foo: [String; 3]`이 있다면 `foo`에 대한 이동 경로는 없다.
+- 빌려온 참조 내부로부터 이동할 수 없으므로 예컨대 `foo: &String`이 있다면 `*foo`에 대한 이동 경로는 없다.
 
 이러한 규칙은 [`Place`]를 [`MovePathIndex`]로 변환하는 [`move_path_for`] 함수에 의해 강제된다 -- 방금 논의한 것과 같은 에러 케이스에서 이 함수는 `Err`을 반환한다. 이는 해당 장소들이 초기화되어 있는지 여부를 추적하는 수고를 덜어준다는 뜻이다 (오버헤드를 줄여줌).
 
@@ -25679,7 +25352,6 @@ MIR 빌림 검사에서 가장 먼저 하는 일 중 하나는 이동 경로 세
 
 [`find_in_move_path_or_its_descendants`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_dataflow/move_paths/struct.MoveData.html#method.find_in_move_path_or_its_descendants
 
-
 ### MIR 타입 검사
 
 빌림 검사의 핵심 구성 요소는 [MIR 타입 검사](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/type_check/index.html)이다.
@@ -25706,7 +25378,7 @@ fn foo<'a>(x: &'a u32) {
 - 명시적 제네릭 인자, 예: `x.foo<&'a u, Vec<String>>`은
 `UserType::TypeOf(foo_def_id, [&'a u, Vec<String>])`를 결과로 낸다.
 
-HIR 타입 검사의 영역 추론이 MIR typeck에 영향을 미치는 것을 원치 않으므로, HIR로부터 하위 변환한 직후 사용자 타입을 저장한다.
+HIR 타입 검사의 영역 추론이 MIR typeck에 영향을 미치는 것을 원치 않으므로 HIR로부터 하위 변환한 직후 사용자 타입을 저장한다.
 이는 여전히 추론 변수를 포함할 수 있음을 의미하며 우리가 **정규(canonical)** 사용자 타입 주석을 사용하는 이유가 바로 이것이다.
 대신 모든 추론 변수를 존재적 바인딩 변수로 교체한다.
 `let x: Vec<_>`와 같은 것은 따라서 `exists<T> UserType::Ty(Vec<T>)`를 결과로 낼 것이다.
@@ -25718,8 +25390,8 @@ MIR에서 사용자 타입을 두 가지 약간 다른 방식으로 다룬다.
 명시적 타입 주석이 있는 패턴의 변수에 대응하는 MIR 로컬이 주어지면, 해당 로컬의 타입이 [`UserTypeProjection`][proj]의 타입과 동일할 것을 요구한다.
 이는 [`LocalDecl`][decl]에 직접 저장된다.
 
-또한 피검사자(scrutinee) 표현식의 타입도 제약한다, 예: `let _: &'a u = x;`에서 `x`의 타입.
-여기서 `T_x`는 사용자 타입의 서브타입이기만 하면 되므로, 대신 [`StatementKind::AscribeUserType`][stmt]를 사용한다.
+피검사자(scrutinee) 표현식의 타입도 제약한다, 예: `let _: &'a u = x;`에서 `x`의 타입.
+여기서 `T_x`는 사용자 타입의 서브타입이기만 하면 되므로 대신 [`StatementKind::AscribeUserType`][stmt]를 사용한다.
 
 MIR 타입검사기가 타입 및 상수 추론 변수를 다루지 않으므로 사용자 타입을 직접 사용하지 않음에 유의하라. 대신 HIR 타입 검사기로부터 나온 최종 [`inferred_type`][inf]을 저장한다. 그 후 MIR typeck 동안 해당 영역을 새 nll 추론 변수로 교체하고 실제 `UserType`과 연관시켜 올바른 영역 제약 조건을 다시 얻는다.
 
@@ -25835,11 +25507,9 @@ borrowck 전에 일정량의 드롭 엘라보레이션을 추가하여 이 예�
 
 : 이는 [#110288](https://github.com/rust-lang/rust/issues/110288) 및 [RFC 3417](https://github.com/rust-lang/rfcs/pull/3417)의 핵심 가정이다.
 
-
 ### 영역 추론
 
 MIR 기반 영역 검사 코드는 [`rustc_mir::borrow_check` 모듈][nll]에 위치한다.
-
 
 MIR 기반 영역 분석은 두 가지 주요 함수로 구성된다:
 
@@ -25881,7 +25551,7 @@ TODO: 이러한 영역들이 _어떻게_ 계산되는지 작성하기.
 
 #### 영역 변수
 
-영역의 값은 **세트(set)**로 생각할 수 있다. 이 세트는 해당 영역이 유효한 MIR의 모든 지점들과 이 영역에 의해 존속되는(outlived) 모든 영역들을 포함한다(예: `'a: 'b`이면 `end('b)`는 `'a`의 세트에 포함됨); 이 세트의 도메인을 `RegionElement`라고 부른다. 코드에서 모든 영역에 대한 값은 [`rustc_borrowck::region_infer` 모듈][ri]에서 유지 관리된다.
+영역의 값은 **세트(set)**로 생각할 수 있다. 이 세트는 해당 영역이 유효한 MIR의 모든 지점과 이 영역에 의해 존속되는(outlived) 모든 영역을 포함한다(예: `'a: 'b`이면 `end('b)`는 `'a`의 세트에 포함됨); 이 세트의 도메인을 `RegionElement`라고 부른다. 코드에서 모든 영역에 대한 값은 [`rustc_borrowck::region_infer` 모듈][ri]에서 유지 관리된다.
 각 영역에 대해 해당 값에 어떤 요소가 존재하는지 저장하는 세트를 유지 관리한다(이를 효율적으로 만들기 위해 각 요소 종류에 인덱스인 `RegionElementIndex`를 부여하고 희소 비트셋(sparse bitsets)을 사용함).
 
 [ri]: https://github.com/rust-lang/rust/tree/HEAD/compiler/rustc_borrowck/src/region_infer
@@ -25984,7 +25654,6 @@ TODO: 다른 필드도 논의해야 하는가? SCC는 어떤가?
 [`check_type_tests`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/region_infer/struct.RegionInferenceContext.html#method.check_type_tests
 [`check_universal_regions`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/region_infer/struct.RegionInferenceContext.html#method.check_universal_regions
 
-
 #### 제약 조건 전파
 
 영역 추론의 주요 작업은 **제약 조건 전파(constraint propagation)**이며 이는 [`propagate_constraints`] 함수에서 수행된다. NLL에서 사용되는 제약 조건에는 세 가지 종류가 있으며 각 제약 조건을 하나씩 "계층화(layering)"하여 `propagate_constraints`가 작동하는 방식을 설명한다 (각 종류는 다른 것들과 비교적 독립적이다).
@@ -26013,7 +25682,6 @@ TODO: 다른 필드도 논의해야 하는가? SCC는 어떤가?
 그러나 실제로는 좀 더 영리하게 동작한다. 루프에서 제약 조건을 반복 적용하는 대신, 제약 조건을 분석하여 적용할 올바른 순서를 파악함으로써 최종 결과를 찾기 위해 각 제약 조건을 한 번만 적용하면 되도록 한다.
 
 마찬가지로 구현에서 `Values` 집합은 `scc_values` 필드에 저장되지만 *영역*이 아닌 *강결합 요소*(SCC, strongly connected component)로 인덱싱된다. SCC는 수많은 중복 저장과 계산을 피할 수 있는 최적화 기법이다. 이는 아웃라이브 제약 조건 섹션에서 설명한다.
-
 
 **라이브니스 제약 조건(liveness constraint)**은 특정 [지점][point] P에서 영역 R을 포함하는 타입을 가진 변수가 라이브(live) 상태일 때 발생한다. 이는 R의 값이 지점 P를 포함해야 함을 단순하게 의미한다. 라이브니스 제약 조건은 MIR 타입 검사기에 의해 계산된다.
 
@@ -26088,7 +25756,7 @@ SCC를 계산할 때 어떤 영역이 각 SCC의 멤버인지 파악할 뿐만 �
 
 ###### SCC에 라이브니스 제약 조건 적용하기
 
-타입 검사기로부터 전달된 라이브니스 제약 조건은 영역 관점에서 표현된다. 즉, `Liveness: R -> {E}`와 같은 맵을 갖는다. 하지만 최종 결과가 SCC 관점에서 표현되기를 바라므로, 이 합집합(union)을 취함으로써 라이브니스 제약 조건을 매우 쉽게 통합할 수 있다:
+타입 검사기로부터 전달된 라이브니스 제약 조건은 영역 관점에서 표현된다. 즉, `Liveness: R -> {E}`와 같은 맵을 갖는다. 하지만 최종 결과가 SCC 관점에서 표현되기를 바라므로 이 합집합(union)을 취함으로써 라이브니스 제약 조건을 매우 쉽게 통합할 수 있다:
 
 ```txt
 for each region R:
@@ -26112,7 +25780,6 @@ Values(S1) =
 코드에서 이 작업은 모든 SCC를 순회하는 [`propagate_constraints`] 함수에서 시작된다. 각 SCC `S1`에 대해, 후속 노드의 값을 먼저 계산하여 그 값을 계산한다. SCC는 DAG를 형성하므로 사이클을 걱정할 필요가 없지만 특정 SCC를 이미 처리했는지 여부를 추적하기 위해 집합을 유지해야 한다. 각 후속 노드 `S2`에 대해 `S2`의 값이 계산되면 해당 요소들을 `S1` 값으로 합집합할 수 있다. (다만 이 과정에서 고차 플레이스홀더(higher-ranked placeholders)를 올바르게 처리하도록 주의해야 한다.) `S1`의 값에는 이미 [`RegionInferenceContext::new`]에서 추가된 라이브니스 제약 조건이 포함되어 있다.
 
 이 프로세스가 완료되면, 모든 라이브니스 및 아웃라이브 제약 조건을 고려한 `S1`의 "최소 값"을 얻게 된다. 그러나 프로세스를 완료하려면 [이후 섹션][m_c]에서 설명할 [멤버 제약 조건][m_c]도 고려해야 한다.
-
 
 #### 유니버설 영역
 
@@ -26184,8 +25851,6 @@ fn foo<'a, 'b>(x: &'a u32, y: &'b u32) -> &'b u32 {
 오류 감지
 
 제약 조건 전파가 끝나면, 유니버설 영역 `'a`에 요소 `end('b)`가 포함되어 있다면 함수의 바운드(bound)에 `'a: 'b`가 선언되어 있어야 한다는 제약 조건을 적용한다. 예제와 같이 선언되어 있지 않다면 이는 오류이다. 이 검사는 [`check_universal_regions`] 함수에서 수행되며 이 함수는 단순히 모든 유니버설 영역을 순회하며 최종 값을 검사하고 선언된 [`UniversalRegionRelations`]와 비교해 테스트한다.
-
-
 
 #### 멤버 제약 조건
 
@@ -26288,7 +25953,7 @@ fn make(a: &'a u32, b: &'b u32) -> MakeReturn<'a, 'b> {
 더 복잡한 예제에서는 체인이 더 간접적일 수 있다.
 
 하한과 매우 유사한 방식으로 상한을 사용해 멤버 선택지를 배제할 수 있다.
-UB가 어떤 상한이라면 `UB: '0`이 성립해야 함을 알므로, `UB: 'choice`가 성립하지 않는 선택지 `'choice`를 배제할 수 있다.
+UB가 어떤 상한이라면 `UB: '0`이 성립해야 함을 알므로 `UB: 'choice`가 성립하지 않는 선택지 `'choice`를 배제할 수 있다.
 
 예제에서는 선택지 집합을 `['a, 'b, 'static]`에서 `['a]` 하나로 줄일 수 있다.
 `'0`은 상한으로 `'a`를 가지며 `'a: 'b`나 `'a: 'static` 중 어느 것도 성립한다고 알려져 있지 않기 때문이다.
@@ -26324,7 +25989,6 @@ UB가 어떤 상한이라면 `UB: '0`이 성립해야 함을 알므로, `UB: 'ch
 그러나 라이브니스 제약 조건은 **이미** 적용했으므로 그 값에 대한 일부 정보는 가지고 있다.
 특히 수명 매개변수를 나타내는 모든 영역에 대해 해당 값은 자기 자신을 포함한다 (즉, `'a`의 초기 값은 `'a`를 포함하고 `'b`의 값은 `'b`를 포함함).
 따라서 우리가 도달 가능한 모든 수명 매개변수를 수집할 수 있으며 이는 바로 우리가 관심을 갖는 대상이다.
-
 
 #### 플레이스홀더와 유니버스
 
@@ -26625,14 +26289,13 @@ V3 in U2 = {}
 V3 in U2 = {placeholder(1)}
 ```
 
-그런 다음 `V2: V3` 제약 조건이 있으므로, `V2`를 확장하여 (볼 수 있는) `placeholder(1)`을 포함시켜야 한다.
+그런 다음 `V2: V3` 제약 조건이 있으므로 `V2`를 확장하여 (볼 수 있는) `placeholder(1)`을 포함시켜야 한다.
 
 ```text
 V2 in U2 = {placeholder(1), placeholder(2)}
 ```
 
 이제 제약 조건 전파가 완료되었지만 아웃라이브 관계를 검사할 때 `V2`가 이 새로운 요소 `placeholder(1)`을 포함하고 있음을 발견하게 되므로 오류를 보고하게 된다.
-
 
 #### 클로저 제약 조건 전파하기
 
@@ -26641,7 +26304,6 @@ V2 in U2 = {placeholder(1), placeholder(2)}
 구현 방법
 
 `RegionInferenceContext::solve` 내부에서 클로저를 대여 검사하는 동안 지역적으로 증명할 수 없는 경우, 타입-아웃라이브 및 영역-아웃라이브 제약 조건을 부모에게 개별적으로 전파하려 시도한다.
-
 
 `RegionInferenceContext::check_universal_regions`가 아웃라이브 제약 조건 `'longer_fr: 'shorter_fr`을 증명하지 못하면 `fn try_propagate_universal_region_error`에서 이를 전파하려고 시도한다. 이 두 유니버설 영역은 모두 클로저에 로컬이거나 외부 영역이다.
 
@@ -26661,7 +26323,7 @@ V2 in U2 = {placeholder(1), placeholder(2)}
 
 그런 다음 `lower_bound`에 의해 지속되도록 요구되는(즉 대여 검사에서 영역 제약 조건이 추가된) 모든 유니버설 영역 `uv`를 살펴본다. 이들 각각에 대해 `uv`를 아웃라이브한다고 알려진 모든 비로컬 유니버설 영역에 대한 `ClosureOutlivesRequirement`를 발생시킨다.
 
-이 시점에서 클로저의 영역 그래프를 이미 구축했고 일관성을 개별적으로 확인했으므로, 여기서 아웃라이브 제약 조건 `uv: lower_bound`를 가정할 수도 있다.
+이 시점에서 클로저의 영역 그래프를 이미 구축했고 일관성을 개별적으로 확인했으므로 여기서 아웃라이브 제약 조건 `uv: lower_bound`를 가정할 수도 있다.
 
 따라서 증명할 수 없는 타입-아웃라이브 바운드가 있는 경우(예: `T: 'local_infer`), 영역 그래프를 사용하여 `'a: local_infer`인 유니버설 변수 `'a`로 이동한다. `'a`가 로컬인 경우 가정된 아웃라이브 제약 조건을 사용해 비로컬 변수로 이동한다.
 
@@ -26670,11 +26332,9 @@ V2 in U2 = {placeholder(1), placeholder(2)}
 
 TODO: 정확히 어떻게 작동하는지 설명하기 :3
 
-
 #### 영역 오류 보고하기
 
 TODO: 이러한 분석 결과로부터 오류를 생성하는 방법에 대해 논의해야 한다.
-
 
 ### 2단계 대여
 
@@ -26757,7 +26417,6 @@ std::ops::AddAssign::add_assign(temp7, temp8);
 [check]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/struct.MirBorrowckCtxt.html#method.check_activations
 [`Dominators`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_data_structures/graph/dominators/struct.Dominators.html
 [`is_active`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/path_utils/fn.is_active.html
-
 
 ## 클로저 캡처 추론
 
@@ -26915,7 +26574,6 @@ self.tables
 [`Delegate`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir_typeck/expr_use_visitor/trait.Delegate.html
 [ibk]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir_typeck/upvar/struct.InferBorrowKind.html
 [cmt]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir_typeck/expr_use_visitor/index.html
-
 
 ## 비동기 클로저/"코루틴 클로저"
 
@@ -27088,7 +26746,7 @@ async 블록의 클로저 종류는 `ClosureKind::Closure(CoroutineKind::Desugar
 
 ##### 종류가 추론되기 전에 클로저 호출하기
 
-우리는 typeck가 끝날 때까지 코루틴 클로저의 "종류"(즉 최대 호출 모드: `AsyncFnOnce`/`AsyncFnMut`/`AsyncFn`) 계산을 연기한다. 그러나 typeck가 끝나기 전에 해당 코루틴 클로저를 호출할 수 있기를 원하므로, 그 전에 코루틴 클로저의 반환 타입을 마련해야 한다.
+우리는 typeck가 끝날 때까지 코루틴 클로저의 "종류"(즉 최대 호출 모드: `AsyncFnOnce`/`AsyncFnMut`/`AsyncFn`) 계산을 연기한다. 그러나 typeck가 끝나기 전에 해당 코루틴 클로저를 호출할 수 있기를 원하므로 그 전에 코루틴 클로저의 반환 타입을 마련해야 한다.
 
 : <https://github.com/rust-lang/rust/blob/705cfe0e966399e061d64dd3661bfbc57553ed87/compiler/rustc_hir_typeck/src/callee.rs#L169-L210>
 
@@ -27226,7 +26884,7 @@ let c = async || {
 
 #### 인스턴스 리졸루션
 
-코루틴 클로저의 클로저 종류가 `FnOnce`인 경우, 그 `AsyncFnOnce::call_once` 및 `FnOnce::call_once` 구현은 코루틴 클로저의 본문으로 해소(resolve)되고, 반환되는 코루틴의 `Future::poll`은 자식 클로저의 본문으로 해소된다.
+코루틴 클로저의 클로저 종류가 `FnOnce`인 경우, 그 `AsyncFnOnce::call_once` 및 `FnOnce::call_once` 구현은 코루틴 클로저의 본문으로 해소(resolve)되고 반환되는 코루틴의 `Future::poll`은 자식 클로저의 본문으로 해소된다.
 
 : <https://github.com/rust-lang/rust/blob/705cfe0e966399e061d64dd3661bfbc57553ed87/compiler/rustc_ty_utils/src/instance.rs#L351>
 
@@ -27258,7 +26916,6 @@ let c = async || {
 
 [RFC 3668]: https://rust-lang.github.io/rfcs/3668-async-closures.html
 
-
 MIR에서 바이너리로
 
 # MIR에서 바이너리로
@@ -27269,9 +26926,8 @@ MIR에서 바이너리로
 
 지금까지
 컴파일러가 텍스트 형식의 원시 소스 코드를 가져와서 [MIR]로 변환하는 방법을 보여주었다.
-또한 컴파일러가 타입이나 수명 오류 같은 것들을 감지하기 위해 코드상에서 다양한 분석을 수행하는 방법도 보여주었다.
+컴파일러가 타입이나 수명 오류 같은 것들을 감지하기 위해 코드상에서 다양한 분석을 수행하는 방법도 보여주었다.
 이제 드디어 MIR을 가지고 실행 가능한 기계 코드를 생성한다.
-
 
 > NOTE: 컴파일러의 이 부분을 흔히 _백엔드(backend)_라고 부른다.
 > 일반적으로 이 파트에서 "백엔드"라는 단어가 보이면 우리는 "코드 생성 백엔드"를 가리키는 것이다.
@@ -27290,7 +26946,7 @@ MIR에서 바이너리로
 코드 생성을 위한 코드는 몇 가지 요인으로 인해 실제로는 다소 복잡하다:
 
 - 여러 코드 생성 백엔드(LLVM, Cranelift 및 GCC) 지원.
- 우리는 이들 간에 가능한 한 많은 백엔드 코드를 공유하려고 시도하므로, 코드의 많은 부분이 코드 생성 구현에 대해 제네릭한다.
+ 우리는 이들 간에 가능한 한 많은 백엔드 코드를 공유하려고 시도하므로 코드의 많은 부분이 코드 생성 구현에 대해 제네릭한다.
  이는 종종 수많은 추상화 계층이 존재함을 의미한다.
 
 - 성능을 위해 코드 생성은 다른 쓰레드에서 비동기적으로 발생한다.
@@ -27303,7 +26959,6 @@ MIR에서 바이너리로
 
 매우 고수준에서 진입점은 [`rustc_codegen_ssa::base::codegen_crate`][codegen1]인다.
 이 함수는 이 장의 나머지 부분에서 논의할 프로세스를 시작한다.
-
 
 ## MIR 최적화
 
@@ -27398,7 +27053,6 @@ MIR 패스를 개발 중이고 최적화 패스가 실행되어야 하는지 질
 [compiler MCP]: https://github.com/rust-lang/compiler-team/issues/319
 [mir_opt_level]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_session/config/struct.UnstableOptions.html#structfield.mir_opt_level
 
-
 ## MIR 디버깅
 
 `-Z dump-mir` 플래그를 사용하여 MIR의 텍스트 표현을 덤프할 수 있다.
@@ -27482,7 +27136,6 @@ TODO: 추가할 사항이 있는가?
 
 [dataflow state]: ./dataflow.html#graphviz-diagrams
 
-
 ## 상수 평가
 
 상수 평가는 컴파일 타임에 값을 계산하는 프로세스이다.
@@ -27499,7 +27152,7 @@ TODO: 추가할 사항이 있는가?
 * 패턴
  * 겹치는 패턴을 검사하기 위해 파악해야 함
 
-또한 상수 평가는 복잡한 연산을 컴파일 타임에 미리 계산하고 결과만 저장함으로써 런타임 작업량이나 바이너리 크기를 줄이는 데 사용할 수 있다.
+상수 평가는 복잡한 연산을 컴파일 타임에 미리 계산하고 결과만 저장함으로써 런타임 작업량이나 바이너리 크기를 줄이는 데 사용할 수 있다.
 
 상수 평가의 모든 사용은 "타입 시스템에 영향을 미치는 것"(배열 길이, 열거형 변량 판별자, const 제네릭 매개변수)으로 분류되거나, 런타임에 사용할 표현식을 미리 계산하기 위해서만 수행되는 것으로 분류될 수 있다.
 
@@ -27519,7 +27172,6 @@ TODO: 추가할 사항이 있는가?
 [`GlobalId`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/interpret/struct.GlobalId.html
 [`EvalToConstValueResult`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/interpret/error/type.EvalToConstValueResult.html
 [`EvalToValTreeResult`]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/interpret/error/type.EvalToValTreeResult.html
-
 
 ### 인터프리터
 
@@ -27642,7 +27294,7 @@ FOO의 평가가 성공하면 `4096` 값에서 `42`가 차감되고 결과가 `O
 상수에 포인터가 포함되어 있는 경우, 이들은 "인턴(interned)"되어 `TyCtxt`에 속한 전역 "const eval 메모리"로 이동된다.
 이러한 할당은 나머지 계산 동안 남아 있으며 최종 출력으로 직렬화된다 (의존하는 크레이트가 사용할 수 있도록).
 
-또한 함수 포인터도 지원하기 위해 `TyCtxt`에 있는 전역 메모리는 "가상 할당"도 포함할 수 있다: `Allocation` 대신 이들은 `Instance`를 포함한다.
+함수 포인터도 지원하기 위해 `TyCtxt`에 있는 전역 메모리는 "가상 할당"도 포함할 수 있다: `Allocation` 대신 이들은 `Instance`를 포함한다.
 이를 통해 `Pointer`가 일반 데이터 또는 함수를 가리킬 수 있으며 이는 함수 포인터에서 원시 포인터로의 캐스트를 평가할 수 있게 하는 데 필요하다.
 
 마지막으로 전역 메모리에 사용되는 [`GlobalAlloc`] 타입에는 특정 `const` 또는 `static` 아이템을 가리키는 `Static` 변량도 포함되어 있다.
@@ -27682,7 +27334,6 @@ FOO의 평가가 성공하면 `4096` 값에서 `42`가 차감되고 결과가 `O
 각 구문은 이제 로컬 변수나 로컬 변수가 참조하는 가상 메모리를 초기화하거나 수정한다.
 이로 인해 다른 상수나 static을 평가해야 할 수 있으며 이는 재귀적으로 `tcx.const_eval_*`을 호출한다.
 
-
 ## 단일화
 
 아시다시피 Rust는 제네릭 타입을 광범위하게 지원하는 매우 표현력이 풍부한 타입 시스템을 갖추고 있다. 그러나 물론 어셈블리는 제네릭하지 않으므로 코드가 실행되기 전에 모든 제네릭의 구체적인 타입을 파악해야 한다.
@@ -27713,7 +27364,6 @@ fn main() {
 
 자세한 내용은 [수집기 rustdoc][collect]을 참조하라.
 
-
 단일화 수집기는 MIR 로어링 및 코드 생성 바로 직전에 실행된다.
 [`rustc_codegen_ssa::base::codegen_crate`][codegen1]는 [`collect_and_partition_mono_items`][mono] 쿼리를 호출하며 이 쿼리는 단일화 수집을 수행한 다음 이들을 [코드 생성 단위](#codegen-unit)로 분할(partition)한다.
 
@@ -27736,7 +27386,6 @@ fn main() {
 
 [mono]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_monomorphize/partitioning/fn.collect_and_partition_mono_items.html
 [documentation]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_monomorphize/partitioning/index.html
-
 
 ## MIR을 코드 생성 IR로 로어링하기
 
@@ -27773,7 +27422,6 @@ fn main() {
 [ssamir]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/mir/index.html
 
 > TODO: 상수가 생성되는 방식에 대한 논의
-
 
 ## 코드 생성
 
@@ -27819,7 +27467,6 @@ LLVM이 이 모듈들로부터 객체를 생성하면, 이 객체들은 선택�
 [ssaback]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/back/index.html
 [llvmback]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_llvm/back/index.html
 
-
 ### LLVM 업데이트
 
 Rust는 여러 LLVM 버전에 대해 빌드하는 것을 지원한다:
@@ -27829,7 +27476,7 @@ Rust는 여러 LLVM 버전에 대해 빌드하는 것을 지원한다:
 
 * 가장 최근에 릴리스된 메이저 버전은 항상 지원된다.
 * 그 전의 1개 또는 2개 이전 메이저 버전은 보통 빌드가 성공하고 대부분의 테스트를 통과할 것이라는 의미에서 지원된다.
- 그러나 오컴파일에 대한 수정은 이전 LLVM 버전으로 백포트(backport)되지 않는 경우가 많으므로, 이전 버전의 LLVM과 함께 rustc를 사용하는 경우 건전성 버그 위험이 높아진다.
+ 그러나 오컴파일에 대한 수정은 이전 LLVM 버전으로 백포트(backport)되지 않는 경우가 많으므로 이전 버전의 LLVM과 함께 rustc를 사용하는 경우 건전성 버그 위험이 높아진다.
  최신 버전의 LLVM을 사용할 것을 강력히 권장한다.
 
 기본적으로 Rust는 [rust-lang/llvm-project repository]의 자체 포크(fork)를 사용한다.
@@ -27904,7 +27551,6 @@ SGX 활성화를 위한 하나의 관례적 패치를 제외하고 먼저 업스
 예시 PR: [#59089](https://github.com/rust-lang/rust/pull/59089)
 
 #### 새 LLVM 릴리스 업데이트
-
 
 버그 수정과 달리,
 LLVM의 새 릴리스로 업데이트하는 것은 일반적으로 훨씬 더 많은 작업을 필요로 한다.
@@ -28004,14 +27650,12 @@ LLVM의 새 릴리스로 업데이트하는 것은 일반적으로 훨씬 더 �
 * 일반적인 질문이 있는 경우 [wg-llvm]이 도움을 줄 수 있다.
 * 브랜치 생성은 GitHub에서 권한이 필요한 작업이므로 브랜치를 대신 생성해 줄 쓰기 권한이 있는 누군가가 필요할 가능성이 높다.
 
-
 [rust-lang/llvm-project repository]: https://github.com/rust-lang/llvm-project
 [llvm/llvm-project repository]: https://github.com/llvm/llvm-project
 [`llvm-wrapper`]: https://github.com/rust-lang/rust/tree/HEAD/compiler/rustc_llvm/llvm-wrapper
 [wg-llvm]: https://rust-lang.zulipchat.com/#narrow/stream/187780-t-compiler.2Fwg-llvm
 [Dev Desktops]: https://forge.rust-lang.org/infra/docs/dev-desktop.html
 [backport process]: https://llvm.org/docs/GitHub.html#backporting-fixes-to-the-release-branches
-
 
 #### LLVM 디버깅
 
@@ -28071,7 +27715,7 @@ cargo를 통해 빌드하는 경우 `RUSTFLAGS` 환경 변수를 사용하라 (�
 (`cargo install cargo-asm`으로 `cargo asm` 및 `cargo llvm-ir` 설치 가능).
 `--build-type=debug`는 디버그 빌드용 코드를 배출한다.
 다른 유용한 옵션들도 있다.
-또한 LLVM IR의 디버그 정보는 출력을 많이 어지럽힐 수 있으므로 `RUSTFLAGS="-C debuginfo=0"`이 정말 유용하다.
+LLVM IR의 디버그 정보는 출력을 많이 어지럽힐 수 있으므로 `RUSTFLAGS="-C debuginfo=0"`이 정말 유용하다.
 
 `RUSTFLAGS="-C save-temps"`는 컴파일 중 다양한 단계의 LLVM 비트코드를 출력하며 이는 때때로 유용하다.
 출력 LLVM 비트코드는 `rustc`에 대한 `--out-dir DIR` 인수를 통해 설정된 컴파일러 출력 디렉토리의 `.bc` 파일에 존재한다.
@@ -28080,7 +27724,6 @@ cargo를 통해 빌드하는 경우 `RUSTFLAGS` 환경 변수를 사용하라 (�
  (LLVM 개발자는 최소 재현을 위해 Rust 크레이트를 사용하는 버그보다 `.bc` 파일로 축소된 버그를 선호하는 경우가 많다.)
 
  * 인간이 읽을 수 있는 버전의 LLVM 비트코드를 구하려면 rustc의 타겟 로컬 컴파일에 존재해야 하는 `llvm-dis`를 사용해 비트코드(`.bc`) 파일을 `.ll` 파일로 변환하기만 하면 된다.
-
 
 rustc는 LLVM 최적화 없이도 `-O` 활성화 여부에 따라 다른 IR을 배출하므로 rustc가 배출하는 IR을 만져보고 싶다면 다음과 같이 해야 한다:
 
@@ -28093,7 +27736,7 @@ $ $OPT -S -O2 < my-file.ll > my
 LLVM 파이프라인 동안의 LLVM IR을 구하여 예컨대 어떤 IR이 최적화 타임 단언 실패를 유발하는지 확인하거나 LLVM이 특정 최적화를 수행하는 시점을 확인하고 싶다면 rustc 플래그 `-C llvm-args=-print-after-all`을 전달하고 필요시 `-C llvm-args='-filter-print-funcs=EXACT_FUNCTION_NAME`을 추가할 수 있다 (예: `-C llvm-args='-filter-print-funcs=_ZN11collections3str21_$LT$impl$u20$str$GT$7replace17hbe10ea2e7c809b0bE'`).
 
 이는 표준 오류로 엄청나게 많은 출력을 생성하므로 해당 내용을 어떤 파일로 파이프(pipe) 연결하는 것이 좋다.
-또한 `-filter-print-funcs`도 `-C codegen-units=1`도 사용하지 않는 경우 여러 코드 생성 단위가 병렬로 실행되므로 출력 내용이 섞여서 아무것도 읽을 수 없게 된다.
+`-filter-print-funcs`도 `-C codegen-units=1`도 사용하지 않는 경우 여러 코드 생성 단위가 병렬로 실행되므로 출력 내용이 섞여서 아무것도 읽을 수 없게 된다.
 
  * 앞서 언급한 방법론에 대한 한 가지 주의사항: LLVM에 대한 `-print` 계열 옵션은 패스가 실행되는 IR 단위(예: 함수만)만 출력하며 참조된 선언, 전역 변수, 메타데이터 등을 포함하지 않는다. 이는 일반적으로 `-print` 출력을 `llc`로 전달하여 주어진 문제를 재현할 수 없음을 의미한다.
 
@@ -28117,10 +27760,10 @@ $ ./build/$TRIPLE/llvm/bin/llvm-extract     -func='_ZN11collections3str21_$LT$im
 LLVM 자체의 구현을 조사할 때는 [내부 디버그 인프라][llvm-debug]를 숙지해야 한다.
 이는 LLVM Debug 빌드에서 제공되며 bootstrap.toml에서 이 설정을 변경하여 rustc LLVM 빌드에 대해 활성화할 수 있다:
 ```
-## LLVM 단언 활성화 여부를 나타냄
+# LLVM 단언 활성화 여부를 나타냄
 llvm.assertions = true
 
-## LLVM 빌드가 Release 빌드인지 Debug 빌드인지 나타냄
+# LLVM 빌드가 Release 빌드인지 Debug 빌드인지 나타냄
 llvm.optimize = false
 ```
 빠른 요약:
@@ -28187,7 +27830,6 @@ Godbolt에 접속하라: [llvm.godbolt.org](https://llvm.godbolt.org).
 거기에 수정 사항을 반영(land)한 후에는 서브모듈 커밋을 수정하는 PR도 제출해야 한다. 도움이 필요하면 Zulip에서 물어보라.
 
 [rust-lang/llvm-project]: https://github.com/rust-lang/llvm-project/
-
 
 ### 백엔드 독립적 코드 생성
 
@@ -28262,7 +27904,7 @@ struct LocalAnalyzer<'mir, 'a, 'tcx> {
 ```
 
 하지만 가장 중요한 두 구조체인 `CodegenCx`와 `Builder`는 백엔드 독립적 코드에 정의되지 않는다.
-이들의 내용은 백엔드에 매우 특화되어 있으므로, 백엔드 컨텍스트를 위해 제네릭 필드로 좁은 영역만 허용하기보다는 백엔드 구현자에게 이들의 정의를 맡기는 편이 더 타당하기 때문이다.
+이들의 내용은 백엔드에 매우 특화되어 있으므로 백엔드 컨텍스트를 위해 제네릭 필드로 좁은 영역만 허용하기보다는 백엔드 구현자에게 이들의 정의를 맡기는 편이 더 타당하기 때문이다.
 
 ##### 트레이트와 인터페이스
 
@@ -28341,7 +27983,6 @@ LLVM에는 매우 특수한 처리 방식이 존재하기 때문에 이것이 �
 
 리팩토링된 `rustc` 백엔드 버전은 테스트 수트나 성능 벤치마크에서 아무런 회귀(regression)를 유발하지 않았으며 이는 컴파일 타임 매개변수화만 사용하고(트레이트 객체 미사용) 진행한 리팩토링의 성격과 일치한다.
 
-
 ### 암시적 호출자 위치
 
 [RFC 2091]에서 승인된 이 기능은 `Option::unwrap`, `Result::expect`, `Index::index`와 같은 함수에서 시작된 패닉 중에 호출자 위치를 정확하게 보고할 수 있도록 해준다. 이 기능은 함수용 [`#[track_caller]`][attr-reference] 속성, [`caller_location`][intrinsic] 내장(intrinsic), 그리고 안정화 친화적인 [`core::panic::Location::caller`][wrapper] 래퍼를 추가한다.
@@ -28377,7 +28018,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 #### 호출자 위치 읽기
 
-이전에 `panic!`은 `file!()`, `line!()`, `column!()` 매크로를 사용하여 패닉이 발생한 위치를 가리키는 [`Location`]을 생성했다. 이 매크로들에는 재정의된(overridden) 위치를 지정할 수 없었으므로, 의도적으로 `panic!`을 호출하는 함수가 자체 위치를 제공할 수 없어 실제 오류의 원인이 숨겨졌다.
+이전에 `panic!`은 `file!()`, `line!()`, `column!()` 매크로를 사용하여 패닉이 발생한 위치를 가리키는 [`Location`]을 생성했다. 이 매크로들에는 재정의된(overridden) 위치를 지정할 수 없었으므로 의도적으로 `panic!`을 호출하는 함수가 자체 위치를 제공할 수 없어 실제 오류의 원인이 숨겨졌다.
 
 내부적으로 `panic!()`은 이제 전개된 위치를 파악하기 위해 [`core::panic::Location::caller()`][wrapper]를 호출한다. 이 함수 자체도 `#[track_caller]`로 어노테이션되어 있으며 rustc가 구현한 [`caller_location`][intrinsic] 컴파일러 인트린식을 래핑한다. 이 인트린식은 `const` 컨텍스트에서 어떻게 동작하는지로 설명하는 것이 가장 이해하기 쉽다.
 
@@ -28401,7 +28042,7 @@ const 컨텍스트에서는 인트린식이 호출된 위치부터 "스택을 �
 
 추적 대상 함수와 그 호출자에 대해 효율적인 코드를 생성하려면, 런타임에 거슬러 올라갈 스택이 없는 상태에서도 인트린식의 관점에서 동일한 동작을 제공해야 한다. 우리는 접근 방식을 뒤집어, 인트린식이 호출될 때 스택을 거슬러 올라가는 대신 스택을 아래로 확장해 나갈 때 추적 대상 함수 호출에 추가 인수를 전달한다. 이 추가 인수는 호출자 위치가 조회되는 모든 곳에서 반환될 수 있다.
 
-우리가 덧붙이는 인수의 타입은 `&'static core::panic::Location<'static>`이다. 포인터 크기가 작성 시점 기준 `std::mem::size_of::<core::panic::Location>() == 24`의 3분의 1 수준이므로, 불필요한 복사를 피하기 위해 참조를 선택했다.
+우리가 덧붙이는 인수의 타입은 `&'static core::panic::Location<'static>`이다. 포인터 크기가 작성 시점 기준 `std::mem::size_of::<core::panic::Location>() == 24`의 3분의 1 수준이므로 불필요한 복사를 피하기 위해 참조를 선택했다.
 
 추적 대상 함수에 대한 호출을 생성할 때, 위치 인수로 [`FunctionCx::get_caller_location`][fcx-get]의 값을 전달한다.
 
@@ -28448,8 +28089,7 @@ fn main() {
 
 코드 생성 컨텍스트에서는 이 정보를 스택 아래로 전달하기 위해 피호출자 ABI를 수정해야 하지만 해당 속성은 명시적으로 함수의 타입을 수정하지 *않는다*. ABI 변경은 타입 검사에 투명(transparent)해야 하며 모든 사용 사례에서 건전성(soundness)을 유지해야 한다.
 
-추적 대상 함수에 대한 직접 호출은 항상 피호출자의 전체 코드 생성 플래그를 알 수 있으므로 적절한 코드를 생성할 수 있다. 간접 호출자는 이 정보를 가지고 있지 않으며 호출하는 함수 포인터의 타입에도 인코딩되어 있지 않으므로, 함수 포인터를 취할 때마다 해당 함수 주변에 [`ReifyShim`]을 생성한다. 이 쉼(shim)은 간접 호출의 실제 위치를 보고할 수는 없지만(대신 함수의 정의 위치가 보고됨), 오컴파일을 방지하며 완전히 안정화된 타입 시그니처를 수정하지 않고 수행할 수 있는 최선일 것이다.
-
+추적 대상 함수에 대한 직접 호출은 항상 피호출자의 전체 코드 생성 플래그를 알 수 있으므로 적절한 코드를 생성할 수 있다. 간접 호출자는 이 정보를 가지고 있지 않으며 호출하는 함수 포인터의 타입에도 인코딩되어 있지 않으므로 함수 포인터를 취할 때마다 해당 함수 주변에 [`ReifyShim`]을 생성한다. 이 쉼(shim)은 간접 호출의 실제 위치를 보고할 수는 없지만(대신 함수의 정의 위치가 보고됨), 오컴파일을 방지하며 완전히 안정화된 타입 시그니처를 수정하지 않고 수행할 수 있는 최선일 것이다.
 
 #### 속성
 
@@ -28531,7 +28171,7 @@ fn main() {
 
 광범위하게 말해 이 기능의 목표는 안정성 보장을 깨뜨리거나, 최종 사용자의 소스 코드를 수정하도록 요구하거나, 플랫폼 특화 디버그 정보에 의존하거나, 사용자 정의 타입이 동일한 오류 보고 이점을 누리지 못하게 막지 않으면서 흔히 발생하는 Rust 오류 메시지를 개선하는 것이다.
 
-이러한 패닉 출력을 개선하는 것은 적어도 2016년 중반부터 수많은 제안들의 목표였다 (자세한 내용은 승인된 RFC의 [실현 불가능한 대안들][non-viable alternatives] 참조). RFC 2091이 승인되기까지 2년이 더 걸렸으며 이 기능 디자인의 상당한 [근거들][rationale]은 몇몇 이전 제안들에 대한 논의를 통해 밝혀졌다.
+이러한 패닉 출력을 개선하는 것은 적어도 2016년 중반부터 수많은 제안의 목표였다 (자세한 내용은 승인된 RFC의 [실현 불가능한 대안들][non-viable alternatives] 참조). RFC 2091이 승인되기까지 2년이 더 걸렸으며 이 기능 디자인의 상당한 [근거들][rationale]은 몇몇 이전 제안들에 대한 논의를 통해 밝혀졌다.
 
 원래 RFC의 디자인은 상당한 리팩토링 없이 당시 컴파일러 내부에서 수행할 수 있는 구현으로 스스로를 제한했다. 그러나 RFC 승인과 실제 구현 작업 사이의 1년 반 동안, 추적 이슈(tracking issue)에 [수정된 디자인][revised design]이 제안되고 작성되었다. 이를 구현하는 과정에서 함수의 MIR 내 인수 개수를 수정하지 않고도 구현이 가능하다는 것이 발견되었으며 이는 후속 단계를 단순화하고 트레이트에서의 활용을 가능하게 만들었다.
 
@@ -28557,7 +28197,6 @@ RFC의 구현 전략이 트레이트를 쉽게 지원할 수 없었기 때문에
 [fcx-get]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/mir/struct.FunctionCx.html#method.get_caller_location
 [frame-instance]: https://doc.rust-lang.org/nightly/nightly-rustc/rustc_const_eval/interpret/struct.Frame.html#structfield.instance
 
-
 ## 디버그 정보
 
 디버그 정보는 프로그램이 실행되는 동안 디버거가 프로그램의 상태를 올바르게 해석할 수 있도록 컴파일러가 생성하는 정보의 집합이다.
@@ -28573,7 +28212,6 @@ RFC의 구현 전략이 트레이트를 쉽게 지원할 수 없었기 때문에
 5. 사용자 정의 스크립트가 실행되어 변수의 서식과 스타일을 추가로 적용한다.
 6. 디버거 프론트엔드가 사용자에게 변수를 표시하며 필요한 경우 추가 API 레이어(예: [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/)을 통한 VSCode 확장)를 이용할 수 있다.
 
-
 >
 
 ### DWARF
@@ -28582,12 +28220,11 @@ RFC의 구현 전략이 트레이트를 쉽게 지원할 수 없었기 때문에
 보통 바이너리 내에 함께 묶여 있지만 [별도의 파일로 생성될 수도 있다](https://gcc.gnu.org/wiki/DebugFission).
 DWARF 표준은 [여기](https://dwarfstd.org/)에서 확인할 수 있다.
 
-
 ### PDB/CodeView
 
 `*-msvc` 타겟을 위한 주요 디버그 정보 형식이다.
 PDB는 마이크로소프트가 만든 독점 컨테이너 형식으로, 안타깝게도 [여러 의미를 가지고 있다](https://docs.rs/ms-pdb/0..10/ms_pdb/taster/enum.Flavor.html).
-Portable PDB는 주로 .Net 애플리케이션에 사용되므로, 우리가 다루는 것은 일반 PDB 파일이다.
+Portable PDB는 주로 .Net 애플리케이션에 사용되므로 우리가 다루는 것은 일반 PDB 파일이다.
 PDB 파일은 컴파일된 바이너리와 분리되어 있으며 `.pdb` 확장자를 사용한다.
 
 PDB 파일에는 DWARF의 태그와 동등한 CodeView 객체가 포함되어 있다.
@@ -28644,7 +28281,6 @@ Rust는 현재 C++와 매우 유사한 디버그 정보를 출력하므로 Rust�
 * [RAD Debugger](https://github.com/EpicGamesExt/raddebugger)는 Windows 전용 GUI 디버거이다.
  PDB가 변환되는 사용자 지정 디버그 정보 형식을 가지고 있다.
  이 프로젝트에는 링킹 단계 동안 새로운 디버그 정보 형식을 생성할 수 있는 링커도 포함되어 있다.
-
 
 ### Rust 코드 생성
 
@@ -28804,7 +28440,6 @@ union enum2$<RUST_ENUM_NAME> {
 
 작성 예정 (TODO)
 
-
 ### LLVM 코드 생성
 
 Rust가 LLVM `DIBuilder` 함수를 호출할 때, LLVM은 지정된 정보를 형식 독립적인 ["디버그 레코드"][dbg_record]로 변환한다.
@@ -28816,7 +28451,6 @@ Rust가 LLVM `DIBuilder` 함수를 호출할 때, LLVM은 지정된 정보를 �
 타겟이 PDB 디버그 정보를 요청하는 경우, 코드 생성 중에 디버그 레코드가 [DWARF 태그를 CodeView 대응 요소로 변환하는 모듈][cv]을 통과하게 된다.
 
 [cv]:https://github.com/llvm/llvm-project/blob/main/llvm/lib/CodeGen/AsmPrinter/CodeViewDebug.cpp
-
 
 ### 디버거 내부 구조
 
@@ -28830,7 +28464,6 @@ Rust가 LLVM `DIBuilder` 함수를 호출할 때, LLVM은 지정된 정보를 �
 이 섹션에서는 Rust 디버깅 경험과 직접적으로 관련된 서브시스템에 대한 간략한 개요를 제공한다.
 
 마이크로소프트의 디버깅 엔진은 소스가 공개되어 있지 않으므로 여기서는 다루지 않는다.
-
 
 #### LLDB 내부 구조
 
@@ -28863,7 +28496,6 @@ LLDB는 `TypeSystemRust` 추가를 긍정적으로 받아들이고 있지만 이
 
 타겟 언어의 컴파일러와 직접 상호작용하는 `TypeSystem`이 의도된 바지만 필수는 아니다. 플러그인 구현 내에서 필요한 모든 지원 타입을 직접 생성할 수 있다.
 
-
 ##### DWARF vs PDB
 
 LLDB는 DWARF와 PDB 디버그 정보를 모두 처리할 수 있다는 점에서 독특하다.
@@ -28891,7 +28523,6 @@ PDB와 DWARF 모두에 대해 디버그 정보는 LLVM의 디버그 정보 핸�
 파서는 노드를 LLDB의 목적에 맞는 더 편리한 형식으로 변환한다.
 `clang`의 경우 이 형식은 `clang::QualType`, `clang::Decl`, `clang::DeclContext`이며 이는 `clang`이 C와 C++를 컴파일할 때 내부적으로 사용하는 타입들이다.
 다시 말하지만 컴파일러의 타입 표현을 사용하는 것이 필수 사항은 아니지만 플러그인 시스템은 이를 가능성으로 두고 작성되었다.
-
 
 `LangType`은 타입을 나타낸다.
 여기에는 타입 이름, 크기 및 정렬, 분류(예: 구조체, 기본 타입, 포인터), 수식자(예: `const`, `volatile`), 템플릿 인수, 함수 인수 및 반환 타입 등의 정보가 포함된다. [여기][rust_type]에 `RustType`이 어떻게 보일 수 있는지에 대한 예시가 있다.
@@ -28955,7 +28586,7 @@ impl TypeSystem for TypeSystemLang {
 
 처음 두 기능은 지극히 당연하므로 세 번째 기능에 집중하겠다.
 
-비주얼라이저 스크립트로 작업해 본 적이 있다면 `TypeSystem` 인터페이스의 많은 함수들이 익숙해 보일 것이다.
+비주얼라이저 스크립트로 작업해 본 적이 있다면 `TypeSystem` 인터페이스의 많은 함수가 익숙해 보일 것이다.
 이 함수들은 일치하는 이름을 가진 `SBType`과 `SBValue` 함수를 뒷받침한다.
 예를 들어 `TypeSystem::GetFormat`은 타입에 커스텀 포맷터가 적용되지 않은 경우 기본 출력 형식을 반환한다.
 
@@ -28964,7 +28595,7 @@ impl TypeSystem for TypeSystemLang {
 `TypeSystem` 함수에서 반환된 값은 구조체의 어떤 부분을 LLDB의 나머지 부분과 *조금이라도* 상호작용할 수 있는지 결정한다.
 필드가 누락된 경우 해당 필드는 LLDB에게 더 이상 존재하지 않는 것이나 다름없다.
 
-또한 객체를 다루지 않으므로 검사하거나 해석할 기초 메모리가 없다.
+객체를 다루지 않으므로 검사하거나 해석할 기초 메모리가 없다.
 본질적으로 이는 이 함수들이 대응되는 `SyntheticProvider` 함수와 동일한 목적을 갖지 않음을 의미한다.
 `Vec`에 몇 개의 요소가 있는지, 혹은 그 요소들이 어떤 주소에 살고 있는지 결정할 방법이 없다.
 합 타입(sum-type)의 판별자 값을 결정하는 것도 불가능하다.
@@ -28979,7 +28610,6 @@ LLDB의 합성(synthetic) 기능과 프론트엔드가 타입을 예쁘게 만�
 `TypeSystem` 인터페이스에서 몇 가지 추가 함수를 구현해야 한다.
 표현식 파싱 코드의 대부분은 [lldb/source/Plugins/ExpressionParser][expr]에 위치해야 한다.
 
-
 파서에 대해 주목할 점은 그리 많지 않다.
 (가능하면 단순화된) Rust 구문을 처리할 수 있는 간단한 인터프리터를 구현해야 한다.
 이들은 `SBValue`를 뒷받침하는 객체인 `lldb::ValueObject`에 대해 작동한다.
@@ -28993,7 +28623,7 @@ LibCxx 타입에 대한 [CPlusPlusLanguage의 구현][cpp_lang]은 비주얼라�
 [lang_plugin]: https://github.com/llvm/llvm-project/tree/main/lldb/source/Plugins/Language
 [cpp_lang]: https://github.com/llvm/llvm-project/tree/main/lldb/source/Plugins/Language/CPlusPlus
 
-이 플러그인들은 LLDB의 비공개 내부(기초가 되는 `TypeSystem` 포함)에 접근할 수 있으므로, `Language` 플러그인으로 작성된 합성/요약 제공자(synthetic/summary provider)는 Python 대응 항목보다 더 높은 품질의 출력을 제공할 수 있다.
+이 플러그인들은 LLDB의 비공개 내부(기초가 되는 `TypeSystem` 포함)에 접근할 수 있으므로 `Language` 플러그인으로 작성된 합성/요약 제공자(synthetic/summary provider)는 Python 대응 항목보다 더 높은 품질의 출력을 제공할 수 있다.
 
 디버그 노드 구문 분석, 타입 시스템, 표현식 구문 분석은 모두 서로 밀접하게 연결되어 있지만 `Language` 플러그인은 더 많이 캡슐화되어 있어 기존 타입 시스템이 지원하는 언어라면 어떤 언어에 대해서든 "독립형"으로 작성될 수 있다.
 진입 장벽이 낮기 때문에 `RustLanguage` 플러그인은 LLDB에서 완전한 언어 지원을 향해 가는 훌륭한 디딤돌이 될 수 있다.
@@ -29002,12 +28632,10 @@ LibCxx 타입에 대한 [CPlusPlusLanguage의 구현][cpp_lang]은 비주얼라�
 
 작성 중 (WIP)
 
-
 #### GDB 내부 구조
 
 GDB의 Rust 지원은 `gdb/rust-lang.h` 및 `gdb/rust-lang.c`에 위치한다.
 표현식 구문 분석 지원은 `gdb/rust-exp.h` 및 `gdb/rust-parse.c`에서 찾을 수 있다.
-
 
 ### 디버거 비주얼라이저
 
@@ -29074,7 +28702,7 @@ VSCode와 같은 디버거 GUI는 전체 스택 프레임을 한 번에 요청�
 Python 코드를 최적화한다는 아이디어에 거부감을 느끼는 경향이 있지만 실제로는 상당한 영향을 미칠 수 있다.
 코드를 빠르게 유지하도록 도와주는 컴파일러가 없다는 점을 기억하라.
 간단한 변환조차 대신 해주지 않는다.
-Python 최적화 따위 신경 쓰지 말라고 제안하는 사람들의 소음 속에서 Python 성능 팁을 찾기가 어려울 수 있으므로, 이 스크립트들과 관련하여 염두에 두어야 할 몇 가지 사항은 다음과 같다:
+Python 최적화 따위 신경 쓰지 말라고 제안하는 사람들의 소음 속에서 Python 성능 팁을 찾기가 어려울 수 있으므로 이 스크립트들과 관련하여 염두에 두어야 할 몇 가지 사항은 다음과 같다:
 
 * `int`조차도 모든 것이 할당(allocate)을 유발한다.
 * 가능한 경우 튜플을 사용하라.
@@ -29090,7 +28718,7 @@ Python 최적화 따위 신경 쓰지 말라고 제안하는 사람들의 소음
  코드 섹션이 매우 자주 실행되는 경우(very hot) 함수를 수동으로 인라이닝하는 것을 고려하라.
 
 * 로컬 변수 접근은 전역 변수 및 내장 함수 접근보다 훨씬 빠르다.
-* `.` 연산자를 통한 멤버/메서드 접근도 느리므로, 이 비용을 피하기 위해 깊게 중첩된 값을 로컬 변수에 다시 할당하는 것을 고려하라 (예: `h = a.b.c.d.e.f.g.h`).
+* `.` 연산자를 통한 멤버/메서드 접근도 느리므로 이 비용을 피하기 위해 깊게 중첩된 값을 로컬 변수에 다시 할당하는 것을 고려하라 (예: `h = a.b.c.d.e.f.g.h`).
 * 상속된 메서드 및 필드에 접근하는 것은 베이스 클래스 메서드 및 필드보다 약 2배 느린다.
  가능한 항상 상속을 피하라.
 
@@ -29107,14 +28735,12 @@ Python 최적화 따위 신경 쓰지 말라고 제안하는 사람들의 소음
  컴프리헨션을 Rust의 `iter.map()`과 동등한 것으로 생각할 수 있다.
  리스트 컴프리헨션은 마지막에 실질적으로 `collect::<Vec<_>>`를 호출하는 반면, 제너레이터 컴프리헨션은 그렇지 않다.
 
-
 #### LLDB - Python 제공자
 
 >
 
 [minimal_python_install]: https://discourse.llvm.org/t/a-minimal-python-install-for-lldb/88658
 [issue_167001]: https://github.com/llvm/llvm-project/issues/167001
-
 
 [mrpv]: https://discourse.llvm.org/t/rfc-upgrading-llvm-s-minimum-required-python-version/88605/
 
@@ -29147,7 +28773,6 @@ Rust는 거의 항상 `unsigned char`, `signed char`, `char`, `u8`, `i8`을 (부
 래핑된 값은 여전히 `SBValue`이지만 예를 들어 `SBValue.GetChildAtIndex`를 호출할 때 내부적으로 `SyntheticProvider.get_child_at_index`를 호출한다.
 값에 합성 제공자가 있는지 여부는 `SBValue.IsSynthetic()`을 통해, 어떤 합성 제공자인지는 `SBValue.GetTypeSynthetic()`을 통해 확인할 수 있다.
 기초가 되는 비합성(non-synthetic) 값과 상호작용하려면 `SBValue.GetNonSyntheticValue()`를 호출하면 된다.
-
 
 기대되는 인터페이스는 다음과 같다:
 
@@ -29200,7 +28825,6 @@ LLDB는 `update`가 이미 호출되었는지 여부를 추적한다.
 확실하지 않은 경우 `False`/`None`을 반환하라.
 2025년 11월 기준 비주얼라이저 중 어느 것도 `True`를 반환하지 않지만 디버그 정보 테스트 수트가 개선됨에 따라 변경될 수 있다.
 
-
 LLDB는 가능할 때 자식 값을 포함하여 값을 캐싱하려고 시도한다.
 이 캐시는 실질적으로 자식 객체의 개수와 자식 객체가 나타내는 디버깅 대상(debugee) 메모리의 기초 주소이다.
 `True`를 반환함으로써 `update`가 마지막으로 실행된 이후 자식의 개수와 해당 자식들의 주소가 변경되지 않았음을 LLDB에 알리며 이는 캐시된 자식을 재사용할 수 있음을 의미한다.
@@ -29223,7 +28847,6 @@ LLDB는 가능할 때 자식 값을 포함하여 값을 캐싱하려고 시도�
 
 더 자세한 설명은 [이 논의](https://discourse.llvm.org/t/when-is-it-safe-to-cache-syntheticprovider-update/88608)를 참조하라.
 
-
 ###### (선택 사항) `has_children`
 
 > `SBValue.MightHaveChildren`을 오버라이드함
@@ -29240,7 +28863,7 @@ LLDB는 가능할 때 자식 값을 포함하여 값을 캐싱하려고 시도�
 
 자식 수를 계산하는 작업이 비싸질 수 있는 경우(예: 연결 리스트) `max_children` 인수를 반환할 수 있다. 이것이 고려 사항이 아니라면 함수 시그니처에서 `max_children`을 생략할 수 있다.
 
-또한 필드를 사용자에게 접근 가능하게 유지하면서 LLDB로부터 의도적으로 "숨길" 수 있다.
+필드를 사용자에게 접근 가능하게 유지하면서 LLDB로부터 의도적으로 "숨길" 수 있다.
 예를 들어 `vec!`이 요소만 표시되도록 하고 싶지만 여전히 요청 시 `len` 및 `capacity` 값에 접근할 수 있도록 하고 싶을 수 있다.
 `num_children`에서 `3`을 반환함으로써 LLDB가 ``만 표시하도록 제한하는 동시에 사용자는 여전히 `v.len` 및 `v.capacity`에 직접 접근할 수 있다.
 이 구현을 보려면 예시 제공자: Vec\<T\>를 참조하라.
@@ -29257,7 +28880,6 @@ LLDB는 가능할 때 자식 값을 포함하여 값을 캐싱하려고 시도�
 
 한 가지 특별한 값은 `$$dereference$$`이다.
 이 의사 필드(pseudo-field)를 고려하면 LLDB가 LLDB의 표현식 파서를 통해 간접 참조(dereference) 결과로 `get_child_at_index`에서 반환된 `SBValue`를 사용할 수 있게 된다 (예: `*val` 및 `val->field`).
-
 
 > `SBValue.GetChildAtIndex`를 오버라이드함
 
@@ -29284,7 +28906,6 @@ LLDB는 가능할 때 자식 값을 포함하여 값을 캐싱하려고 시도�
 문자열 조작은 약간 다루기 힘들 수 있으며 특히 타입의 제네릭 매개변수에 편리하게 접근할 수 없는 MSVC에서 더욱 그렇다.
 
 #### (선택 사항) `get_value`
-
 
 반환되는 `SBValue`는 기본 타입 또는 포인터일 것으로 기대되며 표현식에서 변수의 값으로 취급된다.
 
@@ -29357,7 +28978,6 @@ InstanceSummaryProvider는 `SyntheticProvider` 인스턴스를 암시하므로 G
 요약과 합성은 보통 제공자가 대상으로 하는 언어의 이름을 딴 "카테고리"와 연관될 수 있다.
 우리가 사용하는 카테고리는 `Rust`라고 불린다.
 
-
 2025년 11월 기준, 우리는 제공자를 추가하기 위해 파일 [`lldb_commands`](https://github.com/rust-lang/rust/blob/main/src/etc/lldb_commands)의 일련의 CLI 명령어를 실행하는 `command source ...`를 사용한다.
 이 파일은 다소 다루기 불편하며 곧 아래에 설명된 Python API 대응 요소로 대체될 예정이다.
 
@@ -29374,7 +28994,7 @@ def __lldb_init_module(debugger: SBDebugger, _lldb_internal) -> None: ...
 
 결정적으로 디버거 자체에 대한 참조가 전달된다.
 이를 통해 `Rust` 카테고리를 생성하고 이에 제공자를 추가할 수 있다.
-또한 스크립트가 감지하는 LLDB 버전에 따라 사용하는 제공자를 조건부로 변경할 수도 있다.
+스크립트가 감지하는 LLDB 버전에 따라 사용하는 제공자를 조건부로 변경할 수도 있다.
 인식기(recognizer) 함수가 lldb 19.0에 추가되었으므로 이를 사용하기 시작하면 하위 호환성을 위해 이것이 필수적이다.
 
 ##### 비주얼라이저 해소
@@ -29437,7 +29057,6 @@ Python 구현은 CLI 명령어 `lldb -P`가 반환하는 경로의 `lldb\__init_
  `SBType.GetTypedefedType`과 달리 원래 `SBType`이 typedef인지 여부에 관계없이 항상 유효한 `SBType`을 반환한다.
 
 * `SBType.GetStaticFieldWithName`은 LLDB 18에 추가되었다. 안타깝게도 정적 필드에 그렇지 않으면 전혀 접근할 수 없기 때문에 하위 호환성이 항상 가능한 것은 아니다.
-
 
 #### 예시 제공자: `Vec<T>`
 
@@ -29521,7 +29140,7 @@ def num_children(self) -> int:
 ```
 
 요소에 접근할 때 인덱싱을 흉내 내기 위해 ``, `` 등의 형식 값을 기대한다.
-또한 디버깅 시 매우 유용할 수 있으므로 사용자가 길이와 용량에 신속하게 접근할 수 있기를 여전히 원한다.
+디버깅 시 매우 유용할 수 있으므로 사용자가 길이와 용량에 신속하게 접근할 수 있기를 여전히 원한다.
 이 값들이 요소 값과 겹치지 않는다고 거의 확실히 보장할 수 있으므로 이 값들에 각각 `u32::MAX - 1` 및 `u32::MAX - 2`를 할당한다.
 전체 이름과 약식 `capacity` 이름 둘 다 고려할 수 있음에 유의하라.
 
@@ -29558,7 +29177,7 @@ def get_child_at_index(self, index: int) -> SBValue:
 
 타입의 표시 이름의 경우 경로 수식자(path qualifier)를 제거할 수 있다.
 `Vec`이라는 이름의 사용자 정의 타입은 전체 경로가 정식으로 붙게(fully qualified) 되므로 모호성이 발생하지 않아야 한다.
-또한 할당자(allocator) 제네릭은 유용한 경우가 매우 드물므로 제거할 수 있다.
+할당자(allocator) 제네릭은 유용한 경우가 매우 드물므로 제거할 수 있다.
 `self.element_type.GetName()` 대신 `get_template_args`를 사용하는 3가지 이유는 다음과 같다:
 
 1. 어떤 이유로든 요소 타입을 해소하는 데 실패하더라도, `self.valobj`의 타입 이름을 통해 사용자가 요소의 실제 타입을 알 수 있게 한다.
@@ -29675,7 +29294,7 @@ error: <user expression 0>:1:6: subscripted value is not an array or pointer
 (int) vec_v[0] = 10
 ```
 
-또한 "숨겨진" 길이와 용량에 여전히 접근할 수 있음을 확인할 수 있다:
+"숨겨진" 길이와 용량에 여전히 접근할 수 있음을 확인할 수 있다:
 
 ```text
 (lldb) v vec_v.len
@@ -29685,7 +29304,6 @@ error: <user expression 0>:1:6: subscripted value is not an array or pointer
 (lldb) v vec_v.cap
 (unsigned long long) vec_v.cap = 5
 ```
-
 
 #### GDB - Python 제공자
 
@@ -29697,11 +29315,9 @@ error: <user expression 0>:1:6: subscripted value is not an array or pointer
 * [Type API](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Types-In-Python.html#Types-In-Python) (LLDB의 `SBType`에 해당)
 * [Type Printing API](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Type-Printing-API.html#Type-Printing-API) (LLDB의 `SyntheticProvider.get_type_name`에 해당)
 
-
 #### CDB - Natvis
 
 Natvis의 공식 문서는 [여기](https://learn.microsoft.com/en-us/visualstudio/debugger/create-custom-views-of-native-objects) 및 [여기](https://code.visualstudio.com/docs/cpp/natvis)에서 찾을 수 있다.
-
 
 ### 테스트
 
@@ -29710,7 +29326,6 @@ Natvis의 공식 문서는 [여기](https://learn.microsoft.com/en-us/visualstud
 자세한 내용은 [이 추적 이슈]를 참조하라.
 
 : https://github.com/rust-lang/rust/issues/148483
-
 
 ### Rust 컴파일러의 디버깅 지원
 
@@ -29726,7 +29341,6 @@ Rust 컴파일러 자체를 디버깅하는 방법을 배우고 싶다면 [컴�
 
 위키백과에 따르면
 
-
 언어를 위한 디버거를 처음부터 새로 작성하는 것은 특히 다양한 플랫폼에서 디버거를 지원해야 하는 경우 많은 작업이 필요하다.
 그러나 GDB와 LLDB는 언어 디버깅을 지원하도록 확장될 수 있다.
 이것이 Rust가 선택한 길이다.
@@ -29735,7 +29349,6 @@ Rust 컴파일러 자체를 디버깅하는 방법을 배우고 싶다면 [컴�
 ##### DWARF
 
 [DWARF] 표준 웹사이트에 따르면
-
 
 DWARF 리더(reader)는 DWARF 형식을 소비하고 디버거와 호환되는 출력을 생성하는 프로그램이다.
 이 프로그램은 컴파일러 자체 내에 존재할 수 있다.
@@ -29861,7 +29474,6 @@ Rust가 항상 이를 수행하는 것은 아니다.
 
 위키백과에 따르면 [시스템 무결성 보호(SIP)][System Integrity Protection]는 다음과 같다:
 
-
 이는 프로세스가 `ptrace` 시스템 호출을 사용하는 것을 방지한다.
 프로세스가 `ptrace`를 사용하려면 코드 서명되어야 한다.
 서명하는 인증서는 사용자의 머신에서 신뢰할 수 있어야 한다.
@@ -29888,7 +29500,7 @@ Tom의 아이디어는 이 인터페이스 타입을 트레이트로 사용하�
 
 DWARF는 참조 타입이 아닌 구체적인 이름만 다룬다.
 따라서 특정 타입에 대한 트레이트의 주어진 구현은 이러한 인터페이스 중 하나(`DW_tag_interface` 타입)가 될 것이다.
-또한 구현 대상 타입은 이 타입이 구현하는 모든 인터페이스를 설명할 것이다.
+구현 대상 타입은 이 타입이 구현하는 모든 인터페이스를 설명할 것이다.
 이에는 DWARF 확장이 필요하다.
 
 GitHub 이슈: [https://github.com/rust-lang/rust/issues/33014]
@@ -30022,7 +29634,6 @@ LLDB는 Clang을 사용하여 코드를 JIT로 컴파일하고 GDB는 GCC로 동
 [Windows Debugging Tools]: https://docs.microsoft.com/en-us/windows-hardware/drivers/debugger/
 [`debugger_visualizer` 속성]: https://doc.rust-lang.org/nightly/reference/attributes/debugger.html#the-debugger_visualizer-attribute
 
-
 ## 라이브러리 및 메타데이터
 
 컴파일러가 외부 크레이트에 대한 참조를 볼 때 해당 크레이트에 대한 일부 정보를 로드해야 한다.
@@ -30071,7 +29682,6 @@ LLDB는 Clang을 사용하여 코드를 JIT로 컴파일하고 GDB는 GCC로 동
 이 파일은 CLI 옵션 [`--emit=metadata`][emit]를 사용할 때 생성된다.
 
 `rmeta` 파일은 컴파일된 오브젝트 파일을 포함하지 않으므로 링킹을 지원하지 않는다.
-
 
 ### 메타데이터
 
@@ -30182,7 +29792,6 @@ Cargo는 `rustc`에게 [`rlib`](#rlib)뿐만 아니라 각 의존성에 대해 [
 
 [metadata]: #metadata
 
-
 ## 프로필 기반 최적화
 
 `rustc`는 프로필 기반 최적화(PGO) 수행을 지원한다.
@@ -30247,7 +29856,6 @@ PGO 최적화 프로그램을 생성하려면 다음 4단계를 거친다:
 [pgo-gen-passmanager]: https://github.com/rust-lang/rust/blob/1..1/src/rustllvm/PassWrapper.cpp#L412-L
 [pgo-gen-symbols]:https://github.com/rust-lang/rust/blob/1..1/src/librustc_codegen_ssa/back/symbol_export.rs#L212-L
 
-
 ##### 최적화가 프로파일링 데이터를 활용하는 바이너리 컴파일
 
 위에서 설명한 워크플로우의 최종 단계에서 최적화 결정을 주도하기 위해 수집된 프로파일링 데이터를 컴파일러가 사용하여 프로그램을 다시 컴파일한다. `rustc`는 여기서도 작업의 대부분을 LLVM에 맡기며 기본적으로 프로파일링 데이터를 찾을 수 있는 위치를 LLVM `PassManagerBuilder`에 [알려주기만 한다][pgo-use-passmanager]:
@@ -30259,7 +29867,6 @@ PGO 최적화 프로그램을 생성하려면 다음 4단계를 거친다:
 [pgo-use-passmanager]: https://github.com/rust-lang/rust/blob/1..1/src/rustllvm/PassWrapper.cpp#L417-L
 
 나머지는 LLVM이 처리한다 (예: 분기 가중치 설정, 함수를 `cold` 또는 `inlinehint`로 표시 등).
-
 
 #### 런타임 측면
 
@@ -30285,7 +29892,6 @@ PGO 워크플로우가 여러 컴파일러 호출에 걸쳐 있으므로 대부�
 Clang 문서에는 [LLVM에서의 PGO][llvm-pgo]에 대한 좋은 개요가 포함되어 있다.
 
 [llvm-pgo]: https://clang.llvm.org/docs/UsersManual.html#profile-guided-optimization
-
 
 ## LLVM 소스 기반 코드 커버리지
 
@@ -30320,11 +29926,11 @@ LLVM 커버리지 계측에는 소스 메타데이터를 인코딩하여 (시작
 profile = "codegen"
 
 중요: 이 설정은 빌드 시스템에 LLVM 프로파일러 런타임을 빌드하도록 알립니다.
-## 이 설정이 없으면 컴파일러가 커버리지 계측 바이너리를 생성할 수 없으며
+# 이 설정이 없으면 컴파일러가 커버리지 계측 바이너리를 생성할 수 없으며
 많은 커버리지 테스트가 생략됩니다.
 build.profiler = true
 
-## 컴파일러에서 디버그 단언 활성화.
+# 컴파일러에서 디버그 단언 활성화.
 rust.debug-assertions = true
 ```
 
@@ -30361,7 +29967,6 @@ LLVM IR에서의 커버리지 계측은 `coverage-map` 모드의 [`tests/coverag
 커버리지 계측 및 커버리지 보고의 엔드투엔드 테스트는 `coverage-run` 모드의 [`tests/coverage`] 테스트 수트 및 [`tests/coverage-run-rustdoc`] 테스트 수트에 의해 수행된다.
 이 테스트들은 커버리지 계측을 포함하여 테스트 프로그램을 컴파일 및 실행한 다음, LLVM 도구를 사용하여 커버리지 데이터를 사람이 읽을 수 있는 커버리지 리포트로 변환한다.
 
-
 마지막으로 [`tests/codegen-llvm/instrument-coverage/testprog.rs`] 테스트는 `-C instrument-coverage`로 간단한 Rust 프로그램을 컴파일하고 컴파일된 프로그램의 LLVM IR을 커버리지 활성화 프로그램에 기대되는 LLVM IR 명령어 및 구조화된 데이터와 비교한다 (Coverage Map 관련 메타데이터 및 런타임 카운터 증가를 위한 LLVM 인트린식 호출에 대한 다양한 검사 포함).
 
 `coverage`, `coverage-run-rustdoc` 및 `mir-opt` 테스트의 기대 결과는 다음을 실행하여 갱신(bless)할 수 있다:
@@ -30374,7 +29979,6 @@ LLVM IR에서의 커버리지 계측은 `coverage-map` 모드의 [`tests/coverag
 
 [`tests/mir-opt/coverage/instrument_coverage.rs`]: https://github.com/rust-lang/rust/blob/HEAD/tests/mir-opt/coverage/instrument_coverage.rs
 [`tests/codegen-llvm/instrument-coverage/testprog.rs`]: https://github.com/rust-lang/rust/blob/HEAD/tests/mir-opt/coverage/instrument_coverage.rs
-
 
 ## 새니타이저 지원
 
@@ -30482,7 +30086,6 @@ LLVM에서 이미 지원하는 새로운 타겟에서 새니타이저를 활성�
 [clang-msan]: https://clang.llvm.org/docs/MemorySanitizer.html
 [clang-tsan]: https://clang.llvm.org/docs/ThreadSanitizer.html
 
-
 # 배경 주제
 
 이 섹션은 이 가이드에 등장하는 수많은 일반적인 컴파일러 용어들을 다룬다. 일반적인 정의를 제공하는 동시에 일부 Rust 특화 맥락을 제공하고자 노력한다.
@@ -30505,7 +30108,7 @@ bb0: {
 }
 ```
 
-Rust에서 익숙한 많은 표현식들이 컴파일되면 여러 기본 블록으로 분해된다. 예를 들어 if 문을 생각해보라:
+Rust에서 익숙한 많은 표현식이 컴파일되면 여러 기본 블록으로 분해된다. 예를 들어 if 문을 생각해보라:
 ```rust
 a = 1;
 if some_variable {
@@ -30749,7 +30352,6 @@ fn foo(_: dyn Debug)
 - [Programming in Martin-Löf's Type Theory](https://www.cse.chalmers.se/research/group/logic/book/)
 - [Polymorphism, Subtyping, and Type Inference in MLsub](https://dl.acm.org/doi/10.1145/3093333.3009882)
 
-
 # 용어집
 
 용어 | 의미
@@ -30837,7 +30439,7 @@ fn foo(_: dyn Debug)
 <span id="rustbuild">rustbuild 👎</span> | Rust로 작성된 부트스트랩 부분을 가리키는 **더 이상 사용되지 않는** 용어
 <span id="scrutinee">스크루티니 (scrutinee)</span> | 스크루티니는 `match` 표현식 및 유사 패턴 매칭 구조에서 매칭 대상이 되는 표현식이다. 예를 들어 `match x { A => 1, B => 2 }`에서 표현식 `x`가 스크루티니이다.
 <span id="sess">`sess`</span> | 컴파일 전반에 걸쳐 사용되는 전역 데이터를 저장하는 컴파일러 _세션(session)_.
-<span id="side-tables">사이드 테이블 (side tables)</span> | [AST](#ast)와 HIR은 생성되고 나면 불변이므로, 특정 노드의 ID로 인덱싱된 해시 테이블의 형태로 이들에 대한 추가 정보를 전달할 때가 많다.
+<span id="side-tables">사이드 테이블 (side tables)</span> | [AST](#ast)와 HIR은 생성되고 나면 불변이므로 특정 노드의 ID로 인덱싱된 해시 테이블의 형태로 이들에 대한 추가 정보를 전달할 때가 많다.
 <span id="sigil">시길 (sigil)</span> | 키워드와 비슷하지만 완전히 비-영숫자 토큰으로 구성된 기호. 예를 들어 `&`는 참조를 위한 시길이다.
 <span id="soundness">건전성 (soundness)</span> | 타입 이론의 기술 용어. 대략 타입 시스템이 건전하다면 타입 검사를 통과한 프로그램은 타입-안전하다. 즉 (Safe Rust에서) 결코 잘못된 타입의 변수로 값을 강제할 수 없다 ("완전성" 참조).
 <span id="span">스팬 (span)</span> | 주로 오류 보고에 사용되는 사용자의 소스 코드 내 위치. 파일명/줄 번호/열 튜플의 강화판으로, 시작/끝 지점을 전달하고 매크로 전개 및 컴파일러 디슈가링도 추적한다. 단 몇 바이트 내에 압축된다 (실제로는 테이블의 인덱스임). 자세한 내용은 [`Span`] 데이터 타입을 참조하라.
@@ -30874,7 +30476,6 @@ fn foo(_: dyn Debug)
 [lto]: https://llvm.org/docs/LinkTimeOptimization.html
 [size-align]: https://doc.rust-lang.org/reference/type-layout.html#size-and-alignment
 [thinlto]: https://clang.llvm.org/docs/ThinLTO.html
-
 
 # 코드 색인
 
@@ -30915,7 +30516,6 @@ rustc에는 많은 중요한 데이터 구조가 있다.
 [Emitting Diagnostics]: ../diagnostics.html
 [Parameter Environment]: ../typing-parameter-envs.html
 [Trait Solving: Goals and Clauses]: ../traits/goals-and-clauses.html#domain-goals
-
 
 # 컴파일러 강좌 시리즈
 
@@ -30983,7 +30583,6 @@ rustc에는 많은 중요한 데이터 구조가 있다.
 
 - [January 2019: Cranelift](https://www.youtube.com/watch?v=9OIA7DTFQWU)
 - [December 2024: LLVM Developers' Meeting - Rust ❤️ LLVM](https://www.youtube.com/watch?v=Kqz-umsAnk8)
-
 
 # Rust 서지 목록
 
@@ -31072,6 +30671,5 @@ Rust 관련 읽을거리 목록이다.
 - [`rustc-ty` 이름 변경 말장난 축제 (`rustc-ty` renaming punfest)](https://rust-lang.zulipchat.com/#narrow/stream/131828-t-compiler/topic/rustc-ty.20naming.20bikeshed..2F.20punfest.20%28was.3A.20design.20meeting..2E.2E.2E/near/189906455)
 - [대신 그들의 이름 "ferris"를 사용해보기 (try using their name "ferris" instead)](https://github.com/rust-lang/rust/pull/91476)
 - [피자에 파인애플 금지하기 (Forbid pineapple on pizza)](https://github.com/rust-lang/rust/pull/70645)
-
 
 [Crater]: #tests-crater

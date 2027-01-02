@@ -1,4 +1,5 @@
 # Rust-Python 바인딩 기초와 실전 프로젝트
+
 ## 개요
 
 이 문서는 `rust-python-binding` 저장소에 담긴 모든 예제 프로젝트의 코드와 구조를 설명한다.
@@ -20,7 +21,7 @@ Rust의 메모리 안전성과 고성능 연산 능력에 Python의 풍부한 �
 
 ***
 
-## Maturin & PyO 빌드 시스템
+## Maturin & PyO3 빌드 시스템
 
 ### 빌드 도구: Maturin
 
@@ -134,15 +135,15 @@ fn func() -> String {
 #### 코드 분석 및 주요 포인트
 
 1. **`#[pyfunction]`**: Rust 함수를 Python에서 호출할 수 있도록 노출한다. 반환 타입으로 `PyResult<T>`를 사용하면 오류가 발생했을 때 Python 예외를 발생시킬 수 있다.
-2. **`Bound<'_, PyModule>` (PyO v.21+ / v.24)**: GIL 수명 주기에 안전하게 묶여 있는 PyO3의 스마트 포인터다.
+2. **`Bound<'_, PyModule>` (PyO3 v0.21+ / v0.24)**: GIL 수명 주기에 안전하게 묶여 있는 PyO3의 스마트 포인터다.
 3. **`wrap_pyfunction!`**: `#[pyfunction]`으로 정의한 Rust 함수를 Python 모듈 객체에 등록하는 래퍼 매크로다.
 4. **서브모듈 등록 (`PyModule::new` & `add_submodule`)**: Rust 측에서 `parent_module.child_module.func()` 형태의 계층형 Python 네임스페이스를 구성할 수 있다.
 
 ***
 
-2. `fibonacci` - 연산 성능 가속 비교
+### 2. `fibonacci` - 연산 성능 가속 비교
 
-`fibonacci` 프로젝트는 반복문 기반 피보나치 계산을 Rust로 작성하고, Python 순수 구현과 실행 속도를 비교 측정한다.
+`fibonacci` 프로젝트는 반복문 기반 피보나치 계산을 Rust로 작성하고 Python 순수 구현과 실행 속도를 비교 측정한다.
 
 #### Rust 소스 코드 (`fibonacci/src/lib.rs`)
 
@@ -206,12 +207,12 @@ assert python_result == rust_result, "계산 결과가 일치하지 않습니다
 
 #### 코드 분석 및 주요 포인트
 
-- **컴파일 최적화 효과**: Rust는 `u64`를 레지스터에서 직접 다루고 루프 언롤링(loop unrolling) 최적화를 적용하므로, 반복 연산에서 Python보다 수십~수백 배 빠르다.
-- **타입 자동 변환**: Python 정수(`int`)는 Rust `u64`로 자동 역직렬화(Unmarshaling)되고, 반환할 때는 다시 Python 객체로 감싸진다.
+- **컴파일 최적화 효과**: Rust는 `u64`를 레지스터에서 직접 다루고 루프 언롤링(loop unrolling) 최적화를 적용하므로 반복 연산에서 Python보다 수십~수백 배 빠르다.
+- **타입 자동 변환**: Python 정수(`int`)는 Rust `u64`로 자동 역직렬화(Unmarshaling)되고 반환할 때는 다시 Python 객체로 감싸진다.
 
 ***
 
-3. `guessing-game` - 표준 입출력 및 외부 크레이트 연동
+### 3. `guessing-game` - 표준 입출력 및 외부 크레이트 연동
 
 `guessing-game`은 Rust 표준 라이브러리의 입출력(`std::io`)과 외부 난수 생성 라이브러리(`rand`)를 사용해 Python 프로세스 안에서 완전한 대화형 콘솔 게임을 실행한다.
 
@@ -268,11 +269,11 @@ fn guessing_game(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #### 코드 분석 및 주요 포인트
 
 - **I/O 스트림 공유**: Rust 함수 안에서 `println!`과 `io::stdin()`을 호출하면 Python 인터프리터가 사용 중인 표준 입출력 파일 디스크립터(stdout/stdin)를 그대로 공유하므로 곧바로 콘솔과 상호작용할 수 있다.
-- **Cargo 의존성 연동**: `Cargo.toml`에 지정한 `rand` 의존성이 바인딩 바이너리에 정적 링크되므로, 별도의 C/C++ 런타임 종속성 없이 Python에서 바로 쓸 수 있다.
+- **Cargo 의존성 연동**: `Cargo.toml`에 지정한 `rand` 의존성이 바인딩 바이너리에 정적 링크되므로 별도의 C/C++ 런타임 종속성 없이 Python에서 바로 쓸 수 있다.
 
 ***
 
-4. `gil` - GIL 릴리즈와 멀티스레딩
+### 4. `gil` - GIL 해제와 멀티스레딩
 
 Python의 CPython 구현체는 멀티스레드 환경에서도 한 번에 하나의 스레드만 바이트코드를 실행할 수 있도록 GIL을 사용한다. `gil` 프로젝트는 Rust가 연산을 수행하는 동안 GIL을 해제해 Python 스레드와 실제로 병렬 실행하는 기법을 보여준다.
 
@@ -368,7 +369,7 @@ print(f"Rust 결과: {result[1]}")
 
 ***
 
-5. `quiver-pdb` - 대용량 단백질 데이터 파서 & Python CLI
+### 5. `quiver-pdb` - 대용량 단백질 데이터 파서 & Python CLI
 
 `quiver-pdb`는 생물정보학에서 사용하는 여러 PDB(Protein Data Bank) 구조 파일을 하나의 압축·태그 기반 아카이브(`.qv`) 파일로 병합, 추출, 분할, 스코어링하는 실전 라이브러리다.
 
@@ -513,11 +514,11 @@ if __name__ == "__main__":
 
 - **`#[pyclass]` 및 `#[pymethods]`**: Rust 구조체를 Python에서 인스턴스화할 수 있는 클래스로 노출한다(`Quiver(filename, mode)`).
 - **스트리밍 I/O 성능**: 수 GB 크기의 바이오 데이터셋을 다룰 때 Python 반복문 대신 Rust의 `BufReader`와 바이트 단위 쓰기를 사용하면 메모리 점유율을 낮추고 I/O 처리량을 극대화할 수 있다.
-- **Python CLI 생태계 활용**: 파싱은 Rust의 성능에 맡기고, 터미널 UI는 Python의 `click` 라이브러리로 구현한다.
+- **Python CLI 생태계 활용**: 파싱은 Rust의 성능에 맡기고 터미널 UI는 Python의 `click` 라이브러리로 구현한다.
 
 ***
 
-6. `polodb-python` - 임베디드 NoSQL 데이터베이스 바인딩
+### 6. `polodb-python` - 임베디드 NoSQL 데이터베이스 바인딩
 
 `polodb-python`은 Rust로 작성된 임베디드 문서 지향 데이터베이스 엔진인 `polodb_core`를 Python에서 MongoDB와 비슷한 인터페이스로 쓸 수 있게 바인딩한 프로젝트다.
 
@@ -732,10 +733,11 @@ class Collection:
 
 ***
 
-# PyO 개발 모범 사례 및 요약
-## PyO 개발 모범 사례
+## PyO3 개발 모범 사례 및 요약
 
-1. Rust-Python 데이터 복사 비용 최소화
+### PyO3 개발 모범 사례
+
+#### 1. Rust-Python 데이터 복사 비용 최소화
 
 - Python과 Rust 사이에서 대규모 데이터셋(리스트, 딕셔너리)을 주고받을 때는 반복적인 직렬화·역직렬화가 오버헤드로 이어진다.
 - 가능하면 Rust 내부에서 일괄 처리(Batching)하거나, `numpy` 배열이나 `pyo3-polars`처럼 버퍼 포인터 기반의 무복사(Zero-Copy) 인터페이스를 검토한다.
@@ -746,7 +748,7 @@ class Collection:
 
 ### 3. 명확한 예외 매핑
 
-- Rust의 `Result<T, E>`는 PyO3의 `PyResult<T>`로 변환하고, 상황에 맞는 표준 Python 예외(`PyValueError`, `PyTypeError`, `PyIOError`, `PyRuntimeError`)로 매핑해야 Python 사용자가 직관적으로 예외 처리(`try-except`)를 구현할 수 있다.
+- Rust의 `Result<T, E>`는 PyO3의 `PyResult<T>`로 변환하고 상황에 맞는 표준 Python 예외(`PyValueError`, `PyTypeError`, `PyIOError`, `PyRuntimeError`)로 매핑해야 Python 사용자가 직관적으로 예외 처리(`try-except`)를 구현할 수 있다.
 
 ***
 

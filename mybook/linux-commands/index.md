@@ -8,7 +8,6 @@
 
 ### 예시
 
-
 ```bash
 ls                   # 현재 작업 디렉터리 내의 파일 표시
 ls {Directory_Path}  # 특정 디렉터리 내의 파일 및 디렉터리 표시
@@ -33,9 +32,7 @@ ls [-OPTION] [DIRECTORY_PATH]
 > [Tony의 ls 명령어 튜토리얼](https://devdojo.com/tnylea/ls-command)
 >
 
-
 ### 옵션
-
 
 **[참고] 전체 옵션 보기 (23개)**
 >
@@ -65,7 +62,6 @@ ls [-OPTION] [DIRECTORY_PATH]
 > |`-s`|`--size`|각 파일의 할당된 크기 출력|
 > |-|`--group-directories-first`|파일보다 디렉터리를 먼저 나열|
 >
-
 
 ### 파일 유형 표시 기호
 
@@ -168,16 +164,16 @@ drwxr-xr-x 2 user group 4.0K Jan 15 10:25 documents
 예시:
 
 ```bash
-## List all PDF and DOCX files
+# List all PDF and DOCX files
 ls *.{pdf,docx}
 
-## List files starting with 'test' followed by a single digit
+# List files starting with 'test' followed by a single digit
 ls test?.log
 
-## List all files starting with uppercase letters
+# List all files starting with uppercase letters
 ls [A-Z]*
 
-## List all hidden configuration files
+# List all hidden configuration files
 ls .config*
 ```
 ### 영구 옵션 설정하기
@@ -222,7 +218,6 @@ Linux에서 `alias` 명령어를 사용하면 명령어 동작을 쉽게 맞춤 
 >
 >  - 정확한 파일 이름을 알고 있는 경우 `ls /var/log/sys*`보다 `ls /var/log/syslog`가 더 빠르다.
 >
-
 
 ### 주요 사용 사례
 
@@ -319,7 +314,6 @@ cd -
 
 이 명령어는 이전 디렉터리의 절대 경로도 출력한다.
 
-
 ```bash
 cd /         # 시스템의 루트 디렉터리로 이동
 cd ..        # 한 단계 상위 디렉터리로 이동
@@ -379,7 +373,7 @@ cd -  # /etc로 돌아감
 심볼릭 링크에서 `-L`과 `-P`를 사용하는 예시:
 
 ```bash
-## /var/www가 /home/user/web을 가리키는 심볼릭 링크라고 가정
+# /var/www가 /home/user/web을 가리키는 심볼릭 링크라고 가정
 cd -L /var/www      # 작업 디렉터리가 /var/www로 표시됨
 pwd                 # 출력: /var/www
 
@@ -418,7 +412,6 @@ pwd                 # 출력: /home/user/web
 > 해결 방법: 파일이 아닌 디렉터리로 이동하고 있는지 확인한다.
 >
 
-
 **[참고] 중요 참고 사항**
 >
 > - 대소문자 구분: Linux 파일 시스템은 대소문자를 구분한다. `cd Documents`와 `cd documents`는 서로 다르다.
@@ -427,7 +420,6 @@ pwd                 # 출력: /home/user/web
 > - 성공 시 출력 없음: 기본적으로 `cd`는 성공적으로 실행되어도 아무것도 출력하지 않는다. 단, `cd -`는 새 경로를 출력한다.
 >
 
-
 ## `cat` 명령어
 
 `cat` 명령어를 사용하면 하나 또는 여러 파일을 생성하거나, 파일의 내용을 확인하거나, 여러 파일을 연결하고 그 출력을 터미널이나 파일로 리디렉션할 수 있다.
@@ -435,7 +427,6 @@ pwd                 # 출력: /home/user/web
 `cat`은 `concatenate`(연결하다)의 앞부분에서 유래한 이름이다. Linux 터미널에서 가장 자주 사용되는 명령어 중 하나이다.
 
 ### 예시
-
 
 ```bash
 cat <specified_file_name>          # 터미널에 파일 내용을 표시한다.
@@ -452,7 +443,6 @@ cat old_file_name > new_file_name  # 지정한 파일의 출력을 다른 파일
 cat filename | more
 cat filename | less
 ```
-
 
 ```bash
 cat file1 >> file2                                     # `file1`의 내용을 `file2`에 추가한다.
@@ -486,7 +476,6 @@ cat [OPTION] [FILE]...
 `tac`은 파일을 마지막 줄부터 시작하여 한 줄씩 볼 수 있게 해주는 Linux 명령어이다. (`tac`은 각 줄의 내용을 뒤집는 것이 아니라 줄이 표시되는 순서만 뒤집는다.) 이름은 `cat`을 거꾸로 한 것에서 유래했다.
 
 ### 예시
-
 
 ```bash
 tac <specified_file_name>                      # 터미널에 파일 내용 출력
@@ -642,7 +631,6 @@ tail -q -n 5 *.log          # No filename headers
 
 ### 옵션
 
-
 **[참고] 전체 옵션 보기 (13개)**
 >
 > | 단축 플래그 | 긴 플래그 | 설명 |
@@ -661,7 +649,6 @@ tail -q -n 5 *.log          # No filename headers
 > | - | `--help` | 이 도움말을 표시하고 종료한다. |
 > | - | `--version` | 버전 정보를 출력하고 종료한다. |
 >
-
 
 **[팁]**
 >
@@ -742,7 +729,6 @@ touch [OPTION]... FILE...
 
 ### 예시
 
-
 ```bash
 touch file.txt                   # `file.txt`가 존재하면 모든 타임스탬프를 현재 시스템 시간으로 설정한다. `file.txt`가 없으면 새로 생성한다.
 touch -c file.txt                # `file.txt`가 존재하면 해당 파일의 시간을 현재 시스템 시간으로 설정한다. 파일이 존재하...
@@ -776,7 +762,6 @@ cal [general options] [-jy] [[month] year]
 | `-d YYYY-MM` | 현재 월이 `YYYY`년의 `MM`번째 월인 것처럼 동작한다. |
 
 ### 예시
-
 
 ```bash
 cal                            # 오늘 날짜를 강조 표시하면서 이번 달의 달력을 표시한다.
@@ -901,7 +886,6 @@ bc [ -hlwsqv ] [long-options] [ file ... ]
 > 2. `bc`의 플래그 중 두 개는 비표준 구문과 관련이 있다. 예를 들어 `100>50 | bc`를 평가하면 이상한 경고가 표시될 수 있다. `bc`에 대한 POSIX 문서에 따르면 관계 연산자는 `if`, `while` 또는 `for` 문 내부에서 사용할 때만 유효하다.
 >
 
-
 ## `df` 명령어
 
 Linux/Unix에서 `df` 명령어는 디스크 사용량과 정보를 표시할 때 사용한다. `df`는 “disk free(디스크 여유 공간)”의 약자이다.
@@ -915,7 +899,6 @@ df [OPTION]... [FILE]...
 ```
 
 ### 옵션
-
 
 **[참고] 전체 옵션 보기 (18개)**
 >
@@ -940,7 +923,6 @@ df [OPTION]... [FILE]...
 > | - | `--help` | 도움말 메시지를 표시한 후 종료한다. |
 > | - | `--version` | 버전 정보를 출력한 후 종료한다. |
 >
-
 
 ### 예시
 
@@ -1182,29 +1164,29 @@ mkdir [OPTIONS] DIRECTORY [DIRECTORY ...]
 ### 단일 디렉터리 생성
 
 ```bash
-## Create a directory in current location
+# Create a directory in current location
 mkdir mydir
 
-## Create directory with absolute path
+# Create directory with absolute path
 mkdir /home/user/documents
 
-## Create directory in home directory
+# Create directory in home directory
 mkdir ~/projects
 ```
 
 ### 다중 디렉터리 생성
 
 ```bash
-## Create multiple directories at once
+# Create multiple directories at once
 mkdir dir1 dir2 dir3
 
-## Create directories with different paths
+# Create directories with different paths
 mkdir ~/documents ~/downloads ~/pictures
 
-## Create numbered directories
+# Create numbered directories
 mkdir project{1,2,3,4,5}
 
-## Create directories with ranges
+# Create directories with ranges
 mkdir folder{01..10}
 ```
 
@@ -1213,45 +1195,45 @@ mkdir folder{01..10}
 ### 중첩 디렉터리 생성 (계층 구조)
 
 ```bash
-## Create nested directory structure (creates parent directories)
+# Create nested directory structure (creates parent directories)
 mkdir -p projects/web/frontend/src
 
-## Create complex directory structure
+# Create complex directory structure
 mkdir -p company/{departments/{hr,finance,it},projects/{web,mobile,desktop}}
 
-## Create directory structure with absolute path
+# Create directory structure with absolute path
 mkdir -p /opt/myapp/{bin,config,logs,data}
 ```
 
 ### 생성 시 디렉터리 권한 지정
 
 ```bash
-## Create directory with specific permissions (755)
+# Create directory with specific permissions (755)
 mkdir -m 755 public_dir
 
-## Create directory with full permissions for owner only (700)
+# Create directory with full permissions for owner only (700)
 mkdir -m 700 private_dir
 
-## Create directory with read/write for owner, read for group and others (644)
+# Create directory with read/write for owner, read for group and others (644)
 mkdir -m 644 shared_dir
 
-## Create directory with full access for everyone (777)
+# Create directory with full access for everyone (777)
 mkdir -m 777 temp_dir
 
-## Using symbolic notation
+# Using symbolic notation
 mkdir -m u=rwx,g=rx,o=rx public_folder
 ```
 
 ### 상세 출력 모드
 
 ```bash
-## Show what directories are being created
+# Show what directories are being created
 mkdir -v newdir
 
-## Verbose with multiple directories
+# Verbose with multiple directories
 mkdir -v dir1 dir2 dir3
 
-## Verbose with nested structure
+# Verbose with nested structure
 mkdir -pv projects/{frontend/{src,dist},backend/{api,database}}
 ```
 
@@ -1260,26 +1242,26 @@ mkdir -pv projects/{frontend/{src,dist},backend/{api,database}}
 ### 프로젝트 디렉터리 구조 생성
 
 ```bash
-## Create a typical web project structure
+# Create a typical web project structure
 mkdir -p mywebsite/{css,js,images,includes,admin}
 
-## Create a software project structure
+# Create a software project structure
 mkdir -p myproject/{src/{main,test},docs,build,config}
 
-## Create a backup directory structure
+# Create a backup directory structure
 mkdir -p backups/{daily,weekly,monthly}/{system,database,files}
 ```
 
 ### 시스템 관리 작업
 
 ```bash
-## Create log directories for an application
+# Create log directories for an application
 sudo mkdir -p /var/log/myapp/{error,access,debug}
 
-## Create configuration directories
+# Create configuration directories
 sudo mkdir -p /etc/myapp/{conf.d,ssl,keys}
 
-## Create data directories with proper permissions
+# Create data directories with proper permissions
 sudo mkdir -p /var/lib/myapp/data
 sudo mkdir -m 750 /var/lib/myapp/secure
 ```
@@ -1287,11 +1269,11 @@ sudo mkdir -m 750 /var/lib/myapp/secure
 ### 사용자 환경 구성
 
 ```bash
-## Set up user development environment
+# Set up user development environment
 mkdir -p ~/development/{projects,tools,scripts}
 mkdir -p ~/development/projects/{personal,work,opensource}
 
-## Create organization directories
+# Create organization directories
 mkdir -p ~/documents/{work,personal,finance,education}
 mkdir -p ~/documents/work/{reports,presentations,spreadsheets}
 ```
@@ -1301,26 +1283,26 @@ mkdir -p ~/documents/work/{reports,presentations,spreadsheets}
 ### 공백이 포함된 디렉터리
 
 ```bash
-## Create directory with spaces (use quotes)
+# Create directory with spaces (use quotes)
 mkdir "My Documents"
 mkdir 'Project Files'
 
-## Create multiple directories with spaces
+# Create multiple directories with spaces
 mkdir "Dir One" "Dir Two" "Dir Three"
 
-## Using escape characters
+# Using escape characters
 mkdir My\ Documents
 ```
 
 ### 특수 문자가 포함된 이름
 
 ```bash
-## Create directories with special characters
+# Create directories with special characters
 mkdir "data-2024"
 mkdir "backup_$(date +%Y%m%d)"
 mkdir "temp.$(whoami)"
 
-## Avoid problematic characters
+# Avoid problematic characters
 mkdir project_2024  # Better than "project 2024"
 mkdir user_data     # Better than "user's data"
 ```
@@ -1330,7 +1312,7 @@ mkdir user_data     # Better than "user's data"
 자주 발생하는 오류 상황
 
 ```bash
-## Check if directory exists before creating
+# Check if directory exists before creating
 if [ ! -d "mydir" ]; then
     mkdir mydir
     echo "Directory created"
@@ -1338,7 +1320,7 @@ else
     echo "Directory already exists"
 fi
 
-## Create directory only if parent exists
+# Create directory only if parent exists
 mkdir subdir  # Fails if current directory doesn't exist
 mkdir -p parentdir/subdir  # Creates both if needed
 ```
@@ -1346,7 +1328,7 @@ mkdir -p parentdir/subdir  # Creates both if needed
 ### 안전한 디렉터리 생성
 
 ```bash
-## Function to safely create directories
+# Function to safely create directories
 create_safe_dir() {
     if mkdir -p "$1" 2>/dev/null; then
         echo "Created directory: $1"
@@ -1356,7 +1338,7 @@ create_safe_dir() {
     fi
 }
 
-## 사용법
+# 사용법
 create_safe_dir "/path/to/new/directory"
 ```
 
@@ -1365,10 +1347,10 @@ create_safe_dir "/path/to/new/directory"
 ### 디렉터리 생성 및 이동
 
 ```bash
-## Create directory and immediately change to it
+# Create directory and immediately change to it
 mkdir myproject && cd myproject
 
-## Create and navigate in one command (function)
+# Create and navigate in one command (function)
 mkcd() {
     mkdir -p "$1" && cd "$1"
 }
@@ -1378,13 +1360,13 @@ mkcd ~/projects/newproject
 ### 디렉터리와 파일 동시 생성
 
 ```bash
-## Create directory structure and add files
+# Create directory structure and add files
 mkdir -p project/{src,docs,tests}
 touch project/src/main.py
 touch project/docs/README.md
 touch project/tests/test_main.py
 
-## Create directory and set up basic files
+# Create directory and set up basic files
 mkdir website
 cd website
 mkdir {css,js,images}
@@ -1394,7 +1376,7 @@ touch index.html css/style.css js/script.js
 ### 일괄(배치) 작업
 
 ```bash
-## Create directories from a list
+# Create directories from a list
 cat > dirlist.txt << EOF
 projects/web
 projects/mobile
@@ -1403,7 +1385,7 @@ documents/reports
 documents/presentations
 EOF
 
-## Create all directories from file
+# Create all directories from file
 while read dir; do
     mkdir -p "$dir"
 done < dirlist.txt
@@ -1414,11 +1396,11 @@ done < dirlist.txt
 ### 생성 후 소유권 변경
 
 ```bash
-## Create directory and set ownership
+# Create directory and set ownership
 mkdir myapp
 sudo chown user:group myapp
 
-## Create with specific permissions and ownership
+# Create with specific permissions and ownership
 sudo mkdir -m 755 /opt/myapp
 sudo chown user:group /opt/myapp
 ```
@@ -1426,7 +1408,7 @@ sudo chown user:group /opt/myapp
 ### 특정 사용자를 위한 디렉터리 생성
 
 ```bash
-## Create user-specific directories
+# Create user-specific directories
 sudo mkdir -p /home/newuser/{Documents,Downloads,Pictures}
 sudo chown -R newuser:newuser /home/newuser
 sudo chmod 755 /home/newuser
@@ -1446,7 +1428,6 @@ sudo chmod 755 /home/newuser
 > sudo restorecon -R /path/to/secure_data
 > ```
 >
-
 
 **[주의] 문제 해결 및 트러블슈팅**
 >
@@ -1558,13 +1539,12 @@ sudo chmod 755 /home/newuser
 > ```
 >
 
-
 ## 다른 도구와의 통합
 
 ### 버전 관리와 함께 사용
 
 ```bash
-## Git을 초기화하면서 프로젝트 생성
+# Git을 초기화하면서 프로젝트 생성
 mkdir myproject
 cd myproject
 git init
@@ -1575,7 +1555,7 @@ touch .gitignore README.md
 ### Docker와 함께 사용
 
 ```bash
-## Docker 프로젝트 구조 생성
+# Docker 프로젝트 구조 생성
 mkdir -p docker-project/{app,data,logs,config}
 touch docker-project/Dockerfile
 touch docker-project/docker-compose.yml
@@ -1599,13 +1579,11 @@ touch docker-project/docker-compose.yml
 > ```
 >
 
-
 ## `gzip` 명령어
 
 Linux/Unix에서 `gzip` 명령어는 데이터를 압축하거나 압축 해제할 때 사용한다.
 
 ## 사용법
-
 
 ## 파일 압축
 
@@ -1613,13 +1591,11 @@ Linux/Unix에서 `gzip` 명령어는 데이터를 압축하거나 압축 해제�
 gzip file_name  # 파일 압축
 ```
 
-
 ## 파일 압축 해제
 
 ```bash
 gzip -d archive_01.gz  # 파일 압축 해제
 ```
-
 
 ## 여러 파일 압축
 
@@ -1627,13 +1603,11 @@ gzip -d archive_01.gz  # 파일 압축 해제
 gzip file_name_01 file_name_02 file_name_03  # 여러 파일 압축
 ```
 
-
 ## 여러 파일 압축 해제
 
 ```bash
 gzip -d archive_01.gz archive_02.gz archive_03.gz  # 여러 파일 압축 해제
 ```
-
 
 ## 디렉터리 압축
 
@@ -1641,13 +1615,11 @@ gzip -d archive_01.gz archive_02.gz archive_03.gz  # 여러 파일 압축 해제
 gzip -r directory_name  # 디렉터리의 모든 파일 압축
 ```
 
-
 ## 디렉터리 압축 해제
 
 ```bash
 gzip -dr directory_name  # 디렉터리의 모든 파일 압축 해제
 ```
-
 
 ## 압축 중 자세한 출력 표시
 
@@ -1727,20 +1699,17 @@ Linux/Unix에서 `free` 명령어는 메모리(RAM/SWAP) 정보를 표시할 때
 
 ## 사용법
 
-
 ## 메모리 사용량 표시
 
 ```bash
 free  # 사용 가능한 메모리와 사용 중인 메모리 및 스왑 사용량을 출력한다.
 ```
 
-
 ## 사람이 읽기 쉬운 형식으로 메모리 사용량 표시
 
 ```bash
 free -h  # 사용 가능한 메모리와 사용 중인 메모리 및 스왑 사용량을 출력한다.
 ```
-
 
 ## 전체 행과 함께 메모리 사용량 표시
 
@@ -1772,7 +1741,6 @@ free -t  # 메모리 사용량을 출력하고 전체 합계를 요약한 행을
 ## 예시
 ### `top`
 
-
 ```bash
 top                    # 실행 중인 프로세스에 대한 동적 실시간 정보를 표시한다.
 top -o mem             # 메모리 사용량을 기준으로 프로세스를 정렬한다. (기본 정렬 기준은 프로세스 ID이다.)
@@ -1781,7 +1749,6 @@ top -user {user_name}  # 지정한 사용자가 소유한 프로세스만 표시
 ```
 
 ### `htop`
-
 
 ```bash
 htop                     # 실행 중인 프로세스에 대한 동적 실시간 정보를 표시한다. `top`의 향상된 버전이다.
@@ -1812,7 +1779,6 @@ htop [OPTIONS]
 ## `sl` 명령어
 
 Linux에서 `sl` 명령어는 터미널을 가로질러 증기 기관차(`sl`)를 실행하는 재미있는 프로그램이다.
-
 
 ## 설치
 
@@ -1851,36 +1817,36 @@ echo [OPTIONS] [STRING...]
 ### 간단한 텍스트 출력
 
 ```bash
-## 간단한 텍스트 표시
+# 간단한 텍스트 표시
 echo "Hello, World!"
 echo Hello World
 
 
-## 여러 인수 표시
+# 여러 인수 표시
 echo Hello World Linux
 echo "Multiple" "words" "here"
 
 
-## 빈 줄
+# 빈 줄
 echo
 ```
 
 ### 변수 표시
 
 ```bash
-## 환경 변수 표시
+# 환경 변수 표시
 echo $HOME
 echo $USER
 echo $PATH
 
 
-## 사용자 지정 변수 표시
+# 사용자 지정 변수 표시
 name="John"
 echo $name
 echo "Hello, $name"
 
 
-## 변수 확장과 함께 표시
+# 변수 확장과 함께 표시
 echo "현재 사용자: $USER, 홈 디렉터리: $HOME"
 ```
 
@@ -1889,7 +1855,7 @@ echo "현재 사용자: $USER, 홈 디렉터리: $HOME"
 ### 이스케이프 시퀀스
 
 ```bash
-## 이스케이프 시퀀스 해석 활성화
+# 이스케이프 시퀀스 해석 활성화
 echo -e "Hello\nWorld"          # 줄바꿈
 echo -e "Name:\tJohn"           # 탭
 echo -e "Hello\bWorld"          # 백스페이스
@@ -1898,7 +1864,7 @@ echo -e "Line 1\vLine 2"        # 수직 탭
 echo -e "\aAlert sound"         # 경고음/알림음
 
 
-## 백슬래시를 문자 그대로 표시
+# 백슬래시를 문자 그대로 표시
 echo -e "Path: C:\\\\Users"     # 백슬래시를 문자 그대로 표시
 echo -e "Quote: \"Hello\""      # 이스케이프된 따옴표
 ```
@@ -1906,18 +1872,18 @@ echo -e "Quote: \"Hello\""      # 이스케이프된 따옴표
 ### 출력 제어
 
 ```bash
-## 끝의 줄바꿈 억제
+# 끝의 줄바꿈 억제
 echo -n "이름을 입력하십시오: "
 
 
-## 줄바꿈 없이 여러 줄 출력
+# 줄바꿈 없이 여러 줄 출력
 echo -n "Loading"
 echo -n "."
 echo -n "."
 echo "."
 
 
-## 사용자 입력을 위해 read와 함께 사용
+# 사용자 입력을 위해 read와 함께 사용
 echo -n "비밀번호를 입력하십시오: "
 read -s password
 ```
@@ -1927,15 +1893,15 @@ read -s password
 ### 파일에 쓰기
 
 ```bash
-## 파일 내용을 덮어씀
+# 파일 내용을 덮어씀
 echo "Hello World" > file.txt
 
 
-## 여러 줄이 포함된 파일 생성
+# 여러 줄이 포함된 파일 생성
 echo -e "Line 1\nLine 2\nLine 3" > multiline.txt
 
 
-## 변수를 파일에 기록
+# 변수를 파일에 기록
 echo "현재 날짜: $(date)" > info.txt
 echo "현재 사용자: $USER" >> info.txt
 ```
@@ -1943,7 +1909,7 @@ echo "현재 사용자: $USER" >> info.txt
 ### 파일에 추가하기
 
 ```bash
-## 기존 파일에 추가
+# 기존 파일에 추가
 echo "New line" >> file.txt
 
 
@@ -1951,7 +1917,7 @@ echo "New line" >> file.txt
 echo "$(date): 로그 항목" >> logfile.txt
 
 
-## 여러 줄 추가
+# 여러 줄 추가
 echo -e "오류 발생\n타임스탬프: $(date)" >> error.log
 ```
 
@@ -1960,15 +1926,15 @@ echo -e "오류 발생\n타임스탬프: $(date)" >> error.log
 ### 텍스트 형식 지정
 
 ```bash
-## Center text (simple approach)
+# Center text (simple approach)
 echo "        Centered Text        "
 
-## Create separators
+# Create separators
 echo "================================"
 echo "          IMPORTANT             "
 echo "================================"
 
-## Box drawing
+# Box drawing
 echo "┌─────────────────┐"
 echo "│   System Info   │"
 echo "└─────────────────┘"
@@ -1977,17 +1943,17 @@ echo "└─────────────────┘"
 ### 색상 출력
 
 ```bash
-## ANSI color codes
+# ANSI color codes
 echo -e "\033[31mRed text\033[0m"
 echo -e "\033[32mGreen text\033[0m"
 echo -e "\033[33mYellow text\033[0m"
 echo -e "\033[34mBlue text\033[0m"
 
-## Background colors
+# Background colors
 echo -e "\033[41mRed background\033[0m"
 echo -e "\033[42mGreen background\033[0m"
 
-## Bold and italic
+# Bold and italic
 echo -e "\033[1mBold text\033[0m"
 echo -e "\033[3mItalic text\033[0m"
 ```
@@ -1997,7 +1963,7 @@ echo -e "\033[3mItalic text\033[0m"
 ### 시스템 정보 출력
 
 ```bash
-## System status script
+# System status script
 echo "=== System Information ==="
 echo "Hostname: $(hostname)"
 echo "Current User: $USER"
@@ -2010,7 +1976,7 @@ echo "Memory Usage: $(free -h | grep Mem | awk '{print $3"/"$2}')"
 ### 설정 파일 자동 생성
 
 ```bash
-## Generate configuration file
+# Generate configuration file
 echo "# Generated configuration - $(date)" > app.conf
 echo "server_name=$HOSTNAME" >> app.conf
 echo "port=8080" >> app.conf
@@ -2021,7 +1987,7 @@ echo "log_level=info" >> app.conf
 ### 로그 파일 관리
 
 ```bash
-## Structured logging
+# Structured logging
 log_info() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') [INFO] $1" >> application.log
 }
@@ -2030,7 +1996,7 @@ log_error() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR] $1" >> application.log
 }
 
-## 사용법
+# 사용법
 log_info "Application started"
 log_error "Database connection failed"
 ```
@@ -2038,7 +2004,7 @@ log_error "Database connection failed"
 ### 대화형 메뉴 생성
 
 ```bash
-## Simple menu system
+# Simple menu system
 show_menu() {
     echo "================================="
     echo "        Main Menu"
@@ -2057,28 +2023,28 @@ show_menu() {
 ### 명령어 대체
 
 ```bash
-## Display command output
+# Display command output
 echo "Current date is: $(date)"
 echo "Number of files: $(ls | wc -l)"
 echo "Free disk space: $(df -h / | tail -1 | awk '{print $4}')"
 
-## Multiple command substitution
+# Multiple command substitution
 echo "System: $(uname -s), Kernel: $(uname -r), Architecture: $(uname -m)"
 ```
 
 배열 및 변수 조작
 
 ```bash
-## Array display
+# Array display
 fruits=("apple" "banana" "orange")
 echo "Fruits: ${fruits[@]}"
 echo "First fruit: ${fruits[0]}"
 
-## Variable with default values
+# Variable with default values
 echo "Editor: ${EDITOR:-nano}"
 echo "Shell: ${SHELL:-/bin/bash}"
 
-## String length and manipulation
+# String length and manipulation
 text="Hello World"
 echo "Text: $text"
 echo "Length: ${#text}"
@@ -2091,24 +2057,24 @@ echo "Lowercase: ${text,,}"
 ### 입력값 검증
 
 ```bash
-## Check if variable is set
+# Check if variable is set
 if [ -n "$USER" ]; then
     echo "User is set to: $USER"
 else
     echo "User variable is not set"
 fi
 
-## Conditional output
+# Conditional output
 [ -d "/tmp" ] && echo "Directory /tmp exists" || echo "Directory /tmp not found"
 ```
 
 ### 오류 메시지 처리
 
 ```bash
-## Error to stderr
+# Error to stderr
 echo "Error: Invalid input" >&2
 
-## Success/failure with exit codes
+# Success/failure with exit codes
 if some_command; then
     echo "✓ Command succeeded"
 else
@@ -2122,12 +2088,12 @@ fi
 ### 사용자 입력 프롬프트
 
 ```bash
-## Simple prompt
+# Simple prompt
 echo -n "Enter your name: "
 read name
 echo "Hello, $name!"
 
-## Yes/No prompt
+# Yes/No prompt
 echo -n "Do you want to continue? (y/n): "
 read -n 1 answer
 echo
@@ -2141,7 +2107,7 @@ esac
 ### 진행률 표시기
 
 ```bash
-## Simple progress bar
+# Simple progress bar
 echo -n "Processing: "
 for i in {1..20}; do
     echo -n "="
@@ -2149,7 +2115,7 @@ for i in {1..20}; do
 done
 echo " Complete!"
 
-## Percentage progress
+# Percentage progress
 for i in {0..100..10}; do
     echo -ne "Progress: $i%\r"
     sleep 0.2
@@ -2162,25 +2128,25 @@ echo -e "\nDone!"
 ### 파이프 및 리디렉션 활용
 
 ```bash
-## Pipe to other commands
+# Pipe to other commands
 echo "hello world" | tr '[:lower:]' '[:upper:]'
 echo "one two three" | wc -w
 
-## Complex pipelines
+# Complex pipelines
 echo "$PATH" | tr ':' '\n' | sort | uniq
 
-## Tee for simultaneous output and file writing
+# Tee for simultaneous output and file writing
 echo "Important message" | tee -a important.log
 ```
 
 ### 데이터 가공 및 처리
 
 ```bash
-## Generate data for processing
+# Generate data for processing
 echo "apple,5,red" | cut -d',' -f2
 echo "one:two:three" | awk -F':' '{print $2}'
 
-## Create structured data
+# Create structured data
 echo -e "Name,Age,City\nJohn,25,NYC\nJane,30,LA" > data.csv
 ```
 ## 옵션 및 플래그 참조
@@ -2192,7 +2158,6 @@ echo -e "Name,Age,City\nJohn,25,NYC\nJane,30,LA" > data.csv
 | `-E` | 백슬래시 이스케이프 시퀀스의 해석을 비활성화한다. (기본값) |
 
 ## 이스케이프 시퀀스 참조
-
 
 **[참고] 전체 옵션 보기 (13개)**
 >
@@ -2212,7 +2177,6 @@ echo -e "Name,Age,City\nJohn,25,NYC\nJane,30,LA" > data.csv
 > | `\nnn` | 8진수 값 `nnn`에 해당하는 문자 |
 > | `\xhh` | 16진수 값 `hh`에 해당하는 문자 |
 >
-
 
 **[팁] 모범 사례**
 >
@@ -2253,7 +2217,6 @@ echo -e "Name,Age,City\nJohn,25,NYC\nJane,30,LA" > data.csv
 > ```
 >
 
-
 **[참고] 중요 참고 사항**
 >
 > - `echo`의 동작은 셸 종류에 따라 달라질 수 있다. (예: bash, dash, zsh)
@@ -2271,7 +2234,6 @@ echo -e "Name,Age,City\nJohn,25,NYC\nJane,30,LA" > data.csv
 > man echo
 > ```
 >
-
 
 ## `finger` 명령어
 
@@ -2332,10 +2294,10 @@ finger [-l] [-m] [-p] [-s] [username]
 
 ### 추가 정보
 
-기본 형식: 
+기본 형식:
 기본 형식에는 로그인 이름, 사용자 전체 이름, 터미널 이름 및 쓰기 상태와 같은 항목이 포함된다. 또한 유휴 시간, 로그인 시간 및 시스템별 정보도 제공한다.
 
-긴 형식: 
+긴 형식:
 긴 형식에서는 사용자의 홈 디렉터리, 로그인 셸, `.plan` 파일 및 `.project` 파일의 내용과 같은 정보가 추가로 표시된다.
 
 ## 개인정보 보호 고려 사항
@@ -2422,7 +2384,6 @@ groups
 $demon# groups
 ```
 
-
 ## `man` 명령어
 
 `man` 명령어는 터미널에서 실행할 수 있는 명령어의 매뉴얼을 표시할 때 사용한다.
@@ -2435,7 +2396,6 @@ $demon# groups
 - 기타 정보
 
 ### 예시
-
 
 ```bash
 man printf           # `printf` 명령어 매뉴얼 페이지 확인
@@ -2577,7 +2537,7 @@ PCPU 시간은 `what` 필드에 표시된 현재 프로세스가 사용한 시�
 
 ```bash
 manish@godsmack:~$ whoami
-## 출력:
+# 출력:
 manish
 ```
 
@@ -2720,10 +2680,10 @@ sudo !!
 8. 이전 명령어의 인수 재사용:
 
 ```bash
-## 다음 명령어를 실행했다고 가정합니다: cat /var/log/syslog
+# 다음 명령어를 실행했다고 가정합니다: cat /var/log/syslog
 다음과 같이 마지막 인수를 사용할 수 있습니다.
 vim !$
-## 다음 명령어가 실행됩니다: vim /var/log/syslog
+# 다음 명령어가 실행됩니다: vim /var/log/syslog
 ```
 
 9. 명령어 기록 삭제:
@@ -2753,24 +2713,24 @@ history -d 456
 `~/.bashrc` 또는 `~/.zshrc` 파일에서 다음 변수를 사용하여 기록 동작을 사용자 지정할 수 있다.
 
 ```bash
-## 기록 크기 늘리기
+# 기록 크기 늘리기
 export HISTSIZE=10000
 export HISTFILESIZE=20000
 
 
-## 중복 명령어 무시
+# 중복 명령어 무시
 export HISTCONTROL=ignoredups
 
 
-## 공백으로 시작하는 명령어 무시
+# 공백으로 시작하는 명령어 무시
 export HISTCONTROL=ignorespace
 
 
-## 두 옵션 모두 적용
+# 두 옵션 모두 적용
 export HISTCONTROL=ignoreboth
 
 
-## 저장하지 않을 특정 명령어 지정
+# 저장하지 않을 특정 명령어 지정
 export HISTIGNORE="ls:cd:pwd:exit:history"
 
 
@@ -2882,19 +2842,19 @@ Linux/Unix에서 `lscpu`는 CPU 아키텍처 정보를 표시하는 데 사용�
 
 ## 옵션
 
-`-a, --all` 
-온라인 CPU와 오프라인 CPU를 모두 출력에 포함한다(`-e`의 기본 동작). 이 옵션은 `-e` 또는 `-p` 옵션과 함께 사용할 때만 지정할 수 있다. 
+`-a, --all`
+온라인 CPU와 오프라인 CPU를 모두 출력에 포함한다(`-e`의 기본 동작). 이 옵션은 `-e` 또는 `-p` 옵션과 함께 사용할 때만 지정할 수 있다.
 예시: `lsof -a`
 
-`-b, --online` 
-출력을 온라인 CPU로 제한한다(`-p`의 기본 동작). 이 옵션은 `-e` 또는 `-p` 옵션과 함께 사용할 때만 지정할 수 있다. 
+`-b, --online`
+출력을 온라인 CPU로 제한한다(`-p`의 기본 동작). 이 옵션은 `-e` 또는 `-p` 옵션과 함께 사용할 때만 지정할 수 있다.
 예시: `lscpu -b`
 
-`-c, --offline` 
+`-c, --offline`
 출력을 오프라인 CPU로 제한한다. 이 옵션은 `-e` 또는 `-p` 옵션과 함께 사용할 때만 지정할 수 있다.
 
-`-e, --extended [=list]` 
-CPU 정보를 사람이 읽기 쉬운 형식으로 표시한다. 
+`-e, --extended [=list]`
+CPU 정보를 사람이 읽기 쉬운 형식으로 표시한다.
 예시: `lsof -e`
 
 자세한 내용은 `man lscpu` 또는 `lscpu --help`를 사용하여 확인할 수 있다.
@@ -3027,7 +2987,6 @@ mv [options] source (file or directory) destination
 ```
 
 ### 예시
-
 
 ```bash
 mv old_name.txt new_name.txt         # `old_name.txt`라는 파일의 이름을 변경한다.
@@ -3254,7 +3213,6 @@ kill [OPTIONS] [PID]...
 
 ### 예시
 
-
 ```bash
 kill -l                         # 사용 가능한 모든 신호를 표시하려면 다음 명령어를 사용한다.
 kill pid                        # `kill` 명령어에서 _PID_를 사용하는 방법은 다음과 같다.
@@ -3345,9 +3303,9 @@ name   해당 이름으로 실행된 모든 프로세스에 신호를 보냅니�
 
 ```bash
 killall conky
-## 또는
+# 또는
 killall -SIGTERM conky
-## 또는
+# 또는
 killall -15 conky
 ```
 
@@ -3418,11 +3376,11 @@ killall -w conky
 5. 실행 시간을 기준으로 프로세스를 종료한다.
 
 ```bash
-## 실행된 지 2분 미만인 모든 firefox 프로세스 종료
+# 실행된 지 2분 미만인 모든 firefox 프로세스 종료
 killall -y 2m firefox
 
 
-## 실행된 지 2시간이 넘은 모든 firefox 프로세스 종료
+# 실행된 지 2시간이 넘은 모든 firefox 프로세스 종료
 killall -o 2h firefox
 ```
 
@@ -3435,7 +3393,6 @@ killall -V, --version
 ```
 
 ### 옵션
-
 
 **[참고] 전체 옵션 보기 (15개)**
 >
@@ -3458,7 +3415,6 @@ killall -V, --version
 > | `-Z` | `--context` | 지정된 컨텍스트를 가진 프로세스만 정규 표현식으로 검색하여 종료한다. (다른 인수보다 먼저 지정해야 한다.) |
 >
 
-
 ### 관련 명령어
 
 `kill`, `pidof`
@@ -3474,7 +3430,6 @@ env [OPTION]... [-] [NAME=VALUE]... [COMMAND [ARG]...]
 ```
 
 ## 사용법
-
 
 ```bash
 env                   # 현재 환경 변수 목록을 출력한다.
@@ -3501,7 +3456,6 @@ env -0                # 각 출력 항목의 끝에 NULL 문자를 추가한다.
 `printenv`는 지정된 [환경 _변수_](https://www.computerhope.com/jargon/e/envivari.htm)의 값을 출력한다. [_변수_](https://www.computerhope.com/jargon/v/variable.htm)를 지정하지 않으면 모든 환경 변수의 이름과 값을 쌍으로 출력한다.
 
 ### 예시
-
 
 ```bash
 printenv                    # 모든 환경 변수의 값을 표시한다.
@@ -3573,7 +3527,6 @@ sudo apt install nano
 ```
 
 ### 예시
-
 
 ```bash
 nano /path/to/filename                       # 기존 파일을 열려면 `nano` 뒤에 파일 경로를 입력한다.
@@ -3649,7 +3602,6 @@ ifconfig [-v] interface [aftype] options
 ```
 
 ### 예시
-
 
 ```bash
 ifconfig                                  # 현재 활성화된 인터페이스를 표시한다.
@@ -3729,26 +3681,26 @@ ip [ OPTIONS ] OBJECT { COMMAND | help }
 ### 네트워크 인터페이스 표시
 
 ```bash
-## 모든 네트워크 인터페이스 표시
+# 모든 네트워크 인터페이스 표시
 ip link show
 
 
-## 특정 인터페이스 표시
+# 특정 인터페이스 표시
 ip link show eth0
 
 
-## 인터페이스 통계 표시
+# 인터페이스 통계 표시
 ip -s link show eth0
 ```
 
 ### IP 주소 관리
 
 ```bash
-## 모든 IP 주소 표시
+# 모든 IP 주소 표시
 ip addr show
 
 
-## 특정 인터페이스의 주소 표시
+# 특정 인터페이스의 주소 표시
 ip addr show eth0
 
 
@@ -3760,7 +3712,7 @@ sudo ip addr add 192.168.1.100/24 dev eth0
 sudo ip addr del 192.168.1.100/24 dev eth0
 
 
-## 인터페이스의 모든 주소 삭제
+# 인터페이스의 모든 주소 삭제
 sudo ip addr flush dev eth0
 ```
 
@@ -3769,38 +3721,38 @@ sudo ip addr flush dev eth0
 ### 인터페이스 활성화 및 비활성화
 
 ```bash
-## 인터페이스 활성화
+# 인터페이스 활성화
 sudo ip link set eth0 up
 
 
-## 인터페이스 비활성화
+# 인터페이스 비활성화
 sudo ip link set eth0 down
 
 
-## 인터페이스 MTU 설정
+# 인터페이스 MTU 설정
 sudo ip link set eth0 mtu 1400
 
 
-## MAC 주소 변경
+# MAC 주소 변경
 sudo ip link set eth0 address 00:11:22:33:44:55
 ```
 
 ### 가상 인터페이스 생성
 
 ```bash
-## VLAN 인터페이스 생성
+# VLAN 인터페이스 생성
 sudo ip link add link eth0 name eth0.100 type vlan id 100
 
 
-## 브리지 인터페이스 생성
+# 브리지 인터페이스 생성
 sudo ip link add name br0 type bridge
 
 
-## 가상 이더넷 쌍 생성
+# 가상 이더넷 쌍 생성
 sudo ip link add veth0 type veth peer name veth1
 
 
-## 가상 인터페이스 삭제
+# 가상 인터페이스 삭제
 sudo ip link delete veth0
 ```
 
@@ -3809,30 +3761,30 @@ sudo ip link delete veth0
 ### 라우팅 경로 확인
 
 ```bash
-## 라우팅 테이블 표시
+# 라우팅 테이블 표시
 ip route show
 
 
-## 특정 대상에 대한 경로 표시
+# 특정 대상에 대한 경로 표시
 ip route get 8.8.8.8
 
 
-## 특정 인터페이스를 통한 경로 표시
+# 특정 인터페이스를 통한 경로 표시
 ip route show dev eth0
 
 
-## IPv6 라우팅 경로 표시
+# IPv6 라우팅 경로 표시
 ip -6 route show
 ```
 
 ### 라우팅 경로 관리
 
 ```bash
-## 기본 경로 추가
+# 기본 경로 추가
 sudo ip route add default via 192.168.1.1
 
 
-## 특정 경로 추가
+# 특정 경로 추가
 sudo ip route add 10.0.0.0/8 via 192.168.1.1
 
 
@@ -3840,18 +3792,18 @@ sudo ip route add 10.0.0.0/8 via 192.168.1.1
 sudo ip route add 172.16.0.0/16 dev eth1
 
 
-## 경로 삭제
+# 경로 삭제
 sudo ip route del 10.0.0.0/8
 
 
-## 기존 경로 교체
+# 기존 경로 교체
 sudo ip route replace default via 192.168.1.254
 ```
 
 ### 여러 라우팅 테이블 사용
 
 ```bash
-## 모든 라우팅 테이블 표시
+# 모든 라우팅 테이블 표시
 ip route show table all
 
 
@@ -3859,11 +3811,11 @@ ip route show table all
 sudo ip route add 192.168.2.0/24 via 10.0.0.1 table 100
 
 
-## 특정 라우팅 테이블 표시
+# 특정 라우팅 테이블 표시
 ip route show table 100
 
 
-## 라우팅 규칙 추가
+# 라우팅 규칙 추가
 sudo ip rule add from 192.168.1.0/24 table 100
 ```
 
@@ -3872,11 +3824,11 @@ sudo ip rule add from 192.168.1.0/24 table 100
 ### ARP 캐시 작업
 
 ```bash
-## ARP 캐시 표시
+# ARP 캐시 표시
 ip neigh show
 
 
-## 특정 인터페이스의 이웃 표시
+# 특정 인터페이스의 이웃 표시
 ip neigh show dev eth0
 
 
@@ -3884,11 +3836,11 @@ ip neigh show dev eth0
 sudo ip neigh add 192.168.1.50 lladdr 00:11:22:33:44:55 dev eth0
 
 
-## ARP 항목 삭제
+# ARP 항목 삭제
 sudo ip neigh del 192.168.1.50 dev eth0
 
 
-## ARP 캐시 삭제
+# ARP 캐시 삭제
 sudo ip neigh flush all
 ```
 
@@ -3897,49 +3849,49 @@ sudo ip neigh flush all
 ### 네트워크 네임스페이스
 
 ```bash
-## 네트워크 네임스페이스 목록 표시
+# 네트워크 네임스페이스 목록 표시
 ip netns list
 
 
-## 네트워크 네임스페이스 생성
+# 네트워크 네임스페이스 생성
 sudo ip netns add myns
 
 
-## 네임스페이스에서 명령어 실행
+# 네임스페이스에서 명령어 실행
 sudo ip netns exec myns ip addr show
 
 
-## 네트워크 네임스페이스 삭제
+# 네트워크 네임스페이스 삭제
 sudo ip netns del myns
 
 
-## 인터페이스를 네임스페이스로 이동
+# 인터페이스를 네임스페이스로 이동
 sudo ip link set eth1 netns myns
 ```
 
 ### 터널링
 
 ```bash
-## GRE 터널 생성
+# GRE 터널 생성
 sudo ip tunnel add gre1 mode gre remote 10.0.0.2 local 10.0.0.1 ttl 255
 
 
-## IPIP 터널 생성
+# IPIP 터널 생성
 sudo ip tunnel add ipip1 mode ipip remote 192.168.1.2 local 192.168.1.1
 
 
-## 터널 표시
+# 터널 표시
 ip tunnel show
 
 
-## 터널 삭제
+# 터널 삭제
 sudo ip tunnel del gre1
 ```
 
 ### 트래픽 제어
 
 ```bash
-## 큐잉 규율 표시
+# 큐잉 규율 표시
 ip qdisc show
 
 
@@ -3947,7 +3899,7 @@ ip qdisc show
 sudo ip qdisc add dev eth0 root handle 1: htb default 30
 
 
-## 트래픽 제어 통계 표시
+# 트래픽 제어 통계 표시
 ip -s qdisc show dev eth0
 ```
 
@@ -3955,34 +3907,34 @@ ip -s qdisc show dev eth0
 ### 인터페이스 통계
 
 ```bash
-## 인터페이스의 상세 통계 표시
+# 인터페이스의 상세 통계 표시
 ip -s link show
 
 
-## 확장 통계 표시
+# 확장 통계 표시
 ip -s -s link show eth0
 
 
-## 인터페이스 변경 사항 모니터링
+# 인터페이스 변경 사항 모니터링
 ip monitor link
 
 
-## 주소 변경 사항 모니터링
+# 주소 변경 사항 모니터링
 ip monitor addr
 ```
 
 ### 실시간 모니터링
 
 ```bash
-## 모든 네트워크 이벤트 모니터링
+# 모든 네트워크 이벤트 모니터링
 ip monitor
 
 
-## 라우팅 경로 변경만 모니터링
+# 라우팅 경로 변경만 모니터링
 ip monitor route
 
 
-## 타임스탬프와 함께 모니터링
+# 타임스탬프와 함께 모니터링
 ip -t monitor
 ```
 
@@ -3991,38 +3943,38 @@ ip -t monitor
 ### 일반 옵션
 
 ```bash
-## 특정 프로토콜 패밀리 사용
+# 특정 프로토콜 패밀리 사용
 ip -4 addr show    # IPv4만
 ip -6 addr show    # IPv6만
 
 
-## 더 자세한 정보 표시
+# 더 자세한 정보 표시
 ip -d link show
 
 
-## JSON 형식으로 출력
+# JSON 형식으로 출력
 ip -j addr show
 
 
-## 출력에 색상 적용
+# 출력에 색상 적용
 ip -c addr show
 
 
-## 이름을 확인하여 변환하지 않음
+# 이름을 확인하여 변환하지 않음
 ip -n route show
 ```
 
 ### 일괄 작업
 
 ```bash
-## 파일에서 명령어 실행
+# 파일에서 명령어 실행
 sudo ip -batch commands.txt
 
 
-## 일괄 작업 파일의 예시 내용:
-## link set eth0 up
-## addr add 192.168.1.100/24 dev eth0
-## route add default via 192.168.1.1
+# 일괄 작업 파일의 예시 내용:
+# link set eth0 up
+# addr add 192.168.1.100/24 dev eth0
+# route add default via 192.168.1.1
 ```
 
 ## 실제 예시
@@ -4030,24 +3982,24 @@ sudo ip -batch commands.txt
 ### 고정 IP 설정
 
 ```bash
-## 고정 IP 전체 설정
+# 고정 IP 전체 설정
 sudo ip addr add 192.168.1.100/24 dev eth0
 sudo ip link set eth0 up
 sudo ip route add default via 192.168.1.1
 
 
-## DNS 추가 (/etc/resolv.conf 편집)
+# DNS 추가 (/etc/resolv.conf 편집)
 echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
 ```
 
 ### VLAN을 사용하는 브리지 생성
 
 ```bash
-## 브리지 생성
+# 브리지 생성
 sudo ip link add name br0 type bridge
 
 
-## VLAN 인터페이스 생성
+# VLAN 인터페이스 생성
 sudo ip link add link eth0 name eth0.10 type vlan id 10
 sudo ip link add link eth0 name eth0.20 type vlan id 20
 
@@ -4057,7 +4009,7 @@ sudo ip link set eth0.10 master br0
 sudo ip link set eth0.20 master br0
 
 
-## 모든 장치 활성화
+# 모든 장치 활성화
 sudo ip link set br0 up
 sudo ip link set eth0.10 up
 sudo ip link set eth0.20 up
@@ -4082,7 +4034,6 @@ sudo ip link set eth0.20 up
 > ip monitor all
 > ```
 >
-
 
 ## 옵션 참조
 
@@ -4125,19 +4076,18 @@ sudo ip link set eth0.20 up
 > - 더 이상 사용이 권장되지 않는 `ifconfig`나 `route` 같은 도구 대신 `ip` 명령어를 사용한다.
 >
 
-
 ## NetworkManager와의 통합
 
 ```bash
-## NetworkManager가 인터페이스를 관리하고 있는지 확인
+# NetworkManager가 인터페이스를 관리하고 있는지 확인
 nmcli device status
 
 
-## 인터페이스에 대한 NetworkManager 관리를 일시적으로 비활성화
+# 인터페이스에 대한 NetworkManager 관리를 일시적으로 비활성화
 sudo nmcli device set eth0 managed no
 
 
-## NetworkManager 관리 다시 활성화
+# NetworkManager 관리 다시 활성화
 sudo nmcli device set eth0 managed yes
 ```
 
@@ -4176,9 +4126,7 @@ $
 
 스크린샷:
 
-
 명령어를 실행하면 터미널 화면이 지워진다.
-
 
 ## `su` 명령어
 
@@ -4203,15 +4151,15 @@ su [OPTIONS] [-] [USER [ARGUMENT...]]
 ### root 사용자로 전환
 
 ```bash
-## root 사용자로 전환 (root 비밀번호 필요)
+# root 사용자로 전환 (root 비밀번호 필요)
 su
 
 
-## 로그인 셸을 사용하여 root로 전환 (권장)
+# 로그인 셸을 사용하여 root로 전환 (권장)
 su -
 
 
-## 로그인 셸을 사용하는 다른 구문
+# 로그인 셸을 사용하는 다른 구문
 su -l
 su --login
 ```
@@ -4219,16 +4167,16 @@ su --login
 ### 특정 사용자로 전환
 
 ```bash
-## 특정 사용자로 전환
+# 특정 사용자로 전환
 su username
 
 
-## 로그인 셸을 사용하여 사용자로 전환
+# 로그인 셸을 사용하여 사용자로 전환
 su - username
 su -l username
 
 
-## 사용자로 전환한 후 특정 명령어 실행
+# 사용자로 전환한 후 특정 명령어 실행
 su - username -c "whoami"
 ```
 
@@ -4237,12 +4185,12 @@ su - username -c "whoami"
 ### 로그인 셸과 비로그인 셸
 
 ```bash
-## 비로그인 셸 (현재 환경 유지)
+# 비로그인 셸 (현재 환경 유지)
 su username
 현재 디렉터리와 환경 변수가 유지됩니다.
 
 
-## 로그인 셸 (새 환경으로 시작)
+# 로그인 셸 (새 환경으로 시작)
 su - username
 사용자의 홈 디렉터리로 이동하고 사용자 프로필을 불러옵니다.
 ```
@@ -4269,50 +4217,50 @@ su - username --preserve-environment=PATH
 ### 그룹 관리
 
 ```bash
-## 사용자와 기본 그룹 전환
+# 사용자와 기본 그룹 전환
 su -g developers username
 
 
-## 보조 그룹과 함께 전환
+# 보조 그룹과 함께 전환
 su -G developers,admins username
 
 
-## 현재 그룹 확인
+# 현재 그룹 확인
 su - username -c "groups"
 ```
 
 ### 셸 선택
 
 ```bash
-## 특정 셸 사용
+# 특정 셸 사용
 su -s /bin/bash username
 su --shell=/bin/zsh username
 
 
-## /etc/shells에서 허용된 셸 사용
+# /etc/shells에서 허용된 셸 사용
 su -s /usr/bin/fish username
 
 
-## 사용 가능한 셸 확인
+# 사용 가능한 셸 확인
 cat /etc/shells
 ```
 
 ### 명령어 실행
 
 ```bash
-## 다른 사용자의 권한으로 단일 명령어 실행
+# 다른 사용자의 권한으로 단일 명령어 실행
 su - username -c "ls -la /home/username"
 
 
-## 여러 명령어 실행
+# 여러 명령어 실행
 su - username -c "cd /tmp && ls -la && pwd"
 
 
-## 다른 사용자의 권한으로 스크립트 실행
+# 다른 사용자의 권한으로 스크립트 실행
 su - username -c "/path/to/script.sh"
 
 
-## 인수와 함께 명령어 실행
+# 인수와 함께 명령어 실행
 su - username -c "grep 'pattern' /var/log/syslog"
 ```
 
@@ -4321,50 +4269,50 @@ su - username -c "grep 'pattern' /var/log/syslog"
 ### 시스템 관리
 
 ```bash
-## 관리 작업을 위해 root로 전환
+# 관리 작업을 위해 root로 전환
 su -
 이제 관리 명령어를 실행할 수 있습니다.
 
 
-## 단일 관리 명령어 실행
+# 단일 관리 명령어 실행
 su -c "systemctl restart apache2"
 
 
-## 시스템 설정 파일 편집
+# 시스템 설정 파일 편집
 su -c "nano /etc/hosts"
 
 
-## 시스템 로그 확인
+# 시스템 로그 확인
 su -c "tail -f /var/log/syslog"
 ```
 
 ### 개발 작업 흐름
 
 ```bash
-## 배포를 위해 애플리케이션 사용자로 전환
+# 배포를 위해 애플리케이션 사용자로 전환
 su - appuser -c "cd /opt/myapp && ./deploy.sh"
 
 
-## 특정 사용자의 권한으로 애플리케이션 실행
+# 특정 사용자의 권한으로 애플리케이션 실행
 su - www-data -c "/usr/bin/php /var/www/html/script.php"
 
 
-## 다른 사용자의 권한으로 권한 테스트
+# 다른 사용자의 권한으로 권한 테스트
 su - testuser -c "ls -la /shared/directory"
 ```
 
 ### 사용자 관리 작업
 
 ```bash
-## 특정 사용자의 권한으로 파일 생성
+# 특정 사용자의 권한으로 파일 생성
 su - username -c "touch /home/username/newfile.txt"
 
 
-## 사용자의 환경 확인
+# 사용자의 환경 확인
 su - username -c "env | sort"
 
 
-## 사용자의 셸 설정 실행
+# 사용자의 셸 설정 실행
 su - username -c "source ~/.bashrc && echo \$PATH"
 ```
 
@@ -4381,38 +4329,38 @@ root는 비밀번호 없이 모든 사용자로 전환할 수 있습니다.
 sudo su - username  # sudo 인증 사용
 
 
-## su를 사용할 수 있는 사용자 확인
+# su를 사용할 수 있는 사용자 확인
 grep su /etc/group
 ```
 
 ### 감사 및 로깅
 
 ```bash
-## 로그에서 su 사용 기록 확인
+# 로그에서 su 사용 기록 확인
 sudo grep su /var/log/auth.log
 
 
-## 현재 su 세션 모니터링
+# 현재 su 세션 모니터링
 w
 who
 
 
-## 로그인 기록 확인
+# 로그인 기록 확인
 last
 ```
 
 ### 안전한 사용 패턴
 
 ```bash
-## 관리 작업에는 항상 로그인 셸 사용
+# 관리 작업에는 항상 로그인 셸 사용
 su -  # 단순히 'su'를 사용하는 것보다 권장
 
 
-## 가능한 경우 su 대신 sudo 사용
+# 가능한 경우 su 대신 sudo 사용
 sudo command  # 'su -c command'보다 권장
 
 
-## root 권한 사용 시간을 제한
+# root 권한 사용 시간을 제한
 su -c "command1 && command2 && exit"
 ```
 
@@ -4421,29 +4369,29 @@ su -c "command1 && command2 && exit"
 `su`를 사용하는 경우
 
 ```bash
-## 여러 관리 명령어 실행
+# 여러 관리 명령어 실행
 su -
-## root 권한으로 여러 명령어 실행
+# root 권한으로 여러 명령어 실행
 exit
 
 
-## 대화형 root 세션
+# 대화형 root 세션
 su -
-## 일정 시간 동안 root 권한으로 작업
+# 일정 시간 동안 root 권한으로 작업
 ```
 
 `sudo`를 사용하는 경우
 
 ```bash
-## 단일 명령어 실행
+# 단일 명령어 실행
 sudo systemctl restart service
 
 
-## 더 나은 보안 및 로깅
+# 더 나은 보안 및 로깅
 sudo -u username command
 
 
-## 일시적인 권한 상승
+# 일시적인 권한 상승
 sudo apt update && sudo apt upgrade
 ```
 
@@ -4452,36 +4400,36 @@ sudo apt update && sudo apt upgrade
 ### PAM 설정
 
 ```bash
-## su에 대한 PAM 설정 확인
+# su에 대한 PAM 설정 확인
 cat /etc/pam.d/su
 
 
-## wheel 그룹으로 su 사용 제한 (일부 배포판)
+# wheel 그룹으로 su 사용 제한 (일부 배포판)
 /etc/pam.d/su를 편집하고 다음 줄의 주석을 해제합니다.
-## auth required pam_wheel.so use_uid
+# auth required pam_wheel.so use_uid
 ```
 
 ### 셸 설정
 
 ```bash
-## 셸이 허용되는지 확인
+# 셸이 허용되는지 확인
 grep username /etc/passwd
 cat /etc/shells
 
 
-## 사용자의 셸 설정
+# 사용자의 셸 설정
 sudo chsh -s /bin/bash username
 ```
 
 ### 환경 사용자 지정
 
 ```bash
-## 로그인 환경 사용자 지정
-## ~/.profile, ~/.bashrc 또는 ~/.bash_profile 편집
+# 로그인 환경 사용자 지정
+# ~/.profile, ~/.bashrc 또는 ~/.bash_profile 편집
 
 
-## su 세션에 사용할 특정 환경 설정
-## ~/.surc를 생성하거나 셸 설정을 수정
+# su 세션에 사용할 특정 환경 설정
+# ~/.surc를 생성하거나 셸 설정을 수정
 ```
 
 **[주의] 문제 해결**
@@ -4531,7 +4479,7 @@ sudo chsh -s /bin/bash username
 
 ```bash
 #!/bin/bash
-## 다른 사용자 권한으로 명령어를 실행하는 스크립트
+# 다른 사용자 권한으로 명령어를 실행하는 스크립트
 
 
 if [ "$EUID" -ne 0 ]; then
@@ -4540,7 +4488,7 @@ if [ "$EUID" -ne 0 ]; then
 fi
 
 
-## appuser로 전환하여 명령어 실행
+# appuser로 전환하여 명령어 실행
 su - appuser -c "
     cd /opt/myapp
     ./backup.sh
@@ -4551,12 +4499,12 @@ su - appuser -c "
 ### 자동화된 작업
 
 ```bash
-## 특정 사용자로 실행되는 cron 작업
-## root의 crontab에 추가:
-## 0 2 * * * su - backupuser -c '/usr/local/bin/backup.sh'
+# 특정 사용자로 실행되는 cron 작업
+# root의 crontab에 추가:
+# 0 2 * * * su - backupuser -c '/usr/local/bin/backup.sh'
 
 
-## 사용자 권한으로 실행되는 시스템 서비스
+# 사용자 권한으로 실행되는 시스템 서비스
 su - serviceuser -c '/opt/service/start.sh' &
 ```
 
@@ -4588,7 +4536,6 @@ su - serviceuser -c '/opt/service/start.sh' &
 > - 시스템 로그를 통해 `su` 사용 기록을 정기적으로 감사한다.
 >
 
-
 **[팁] 운영 모범 사례**
 >
 > - 스크립트에서 사용자를 전환할 때 설명이 포함된 주석을 작성한다.
@@ -4596,7 +4543,6 @@ su - serviceuser -c '/opt/service/start.sh' &
 > - 스크립트에서 인증 실패를 적절히 처리한다.
 > - 시스템 문서에 사용자 전환 요구 사항을 기록한다.
 >
-
 
 **[참고] 중요 참고 사항**
 >
@@ -4615,7 +4561,6 @@ su - serviceuser -c '/opt/service/start.sh' &
 > ```
 >
 
-
 ## `wget` 명령어
 
 `wget` 명령어는 인터넷에서 파일을 다운로드할 때 사용한다. HTTP, HTTPS 및 FTP 프로토콜을 사용한 파일 다운로드를 지원한다. 여러 파일을 한 번에 다운로드하거나, 백그라운드에서 다운로드하거나, 다운로드를 재개하거나, 대역폭을 제한하거나, 웹 사이트를 미러링하는 등 다양한 작업을 수행할 수 있다.
@@ -4631,7 +4576,6 @@ $ wget [options] [URL]
 ### 예시
 
 이 예시에서는 서로 다른 소스에서 Ubuntu 20. 데스크톱 ISO 파일을 다운로드한다. 터미널을 열고 다음 `wget` 명령어를 입력한다. 그러면 다운로드가 시작된다. 다운로드가 완료되기까지 몇 분이 걸릴 수 있다.
-
 
 ```bash
 wget https://releases.ubuntu.com/20.04/ubuntu-20.04.3-desktop-amd64.iso                                              # 일반적인 다운로드 시작
@@ -4816,7 +4760,6 @@ locate .bashrc
 locate .bashrc | less
 ```
 
-
 ```bash
 locate *.md          # 시스템에서 모든 `.md` 파일을 검색한다.
 locate -n 10 *.py    # 모든 `.py` 파일을 검색하고 결과를 10개만 표시한다.
@@ -4865,7 +4808,6 @@ locate [OPTION]... PATTERN...
 
 ### 옵션
 
-
 **[참고] 전체 옵션 보기 (18개)**
 >
 > | 짧은 옵션 | 긴 옵션 | 설명 |
@@ -4890,7 +4832,6 @@ locate [OPTION]... PATTERN...
 > | `-w` | `--wholename` | 지정된 패턴을 전체 경로 이름에 대해서만 일치시킨다. |
 >
 
-
 ## `iostat` 명령어
 
 Linux에서 `iostat` 명령어는 장치와 파티션의 시스템 입출력 통계를 모니터링할 때 사용한다. 장치의 활성 시간과 평균 전송 속도를 관찰하여 시스템 입출력을 모니터링한다.
@@ -4906,7 +4847,6 @@ iostat [ -c ] [ -d ] [ -h ] [ -N ] [ -k | -m ] [ -t ] [ -V ] [ -x ]
 ```
 
 ### 예시
-
 
 ```bash
 iostat -d 2            # 부팅 이후 전체 CPU 및 장치 통계 1회 출력
@@ -4933,7 +4873,6 @@ iostat -p sda 2 6      # sda 및 sdb 장치에 대해 2초 간격으로 확장 �
 `sudo`(“substitute user do” 또는 “super user do”) 명령어는 적절한 권한을 가진 사용자가 슈퍼유저와 같은 다른 사용자의 권한으로 명령어를 실행할 수 있도록 한다.
 
 Windows의 “관리자 권한으로 실행” 옵션과 동일한 기능이다. `sudo` 명령어를 사용하면 현재 사용자 계정에 root 권한을 일시적으로 부여할 수 있다. `sudo`의 root 권한은 일시적으로만 유효하다. 해당 시간이 만료되면 root 권한을 다시 얻기 위해 비밀번호를 입력해야 한다.
-
 
 ### 구문
 
@@ -5103,7 +5042,6 @@ yum -option command
 
 ### 예시
 
-
 ```bash
 yum history             # 과거 트랜잭션에서 발생한 작업의 개요를 확인한다.
 yum history undo <id>   # 이전 트랜잭션을 되돌린다.
@@ -5230,7 +5168,6 @@ root 권한 또는 `sudo` 권한이 있는 사용자만 `shutdown` 명령어를 
 
 ### 예시
 
-
 ```bash
 sudo shutdown now                                     # 시스템을 즉시 종료한다.
 sudo shutdown +10                                     # 10분 후 시스템을 종료한다.
@@ -5261,7 +5198,6 @@ dir [OPTIONS] [FILE]
 ```
 
 ### 예시
-
 
 ```bash
 dir     # 현재 디렉터리의 파일을 나열한다.
@@ -5562,7 +5498,6 @@ tar [options] [archive-file] [file or directory to be archived]
 
 ### 옵션
 
-
 **[참고] 전체 옵션 보기 (16개)**
 >
 > | 플래그 | 설명 |
@@ -5585,7 +5520,6 @@ tar [options] [archive-file] [file or directory to be archived]
 > | `--show-defaults` | 기본적으로 활성화된 옵션을 표시한다. |
 >
 
-
 **[참고] 전체 옵션 보기 (13개)**
 >
 > | 옵션 플래그 | 설명 |
@@ -5604,7 +5538,6 @@ tar [options] [archive-file] [file or directory to be archived]
 > | `--sparse-version=MAJOR,MINOR` | 사용할 희소 파일 형식의 버전을 설정한다. |
 > | `-S` | 희소 파일을 효율적으로 처리한다. |
 >
-
 
 | 덮어쓰기 제어 플래그 | 설명 |
 |:---|:---|
@@ -5628,7 +5561,6 @@ tar [options] [archive-file] [file or directory to be archived]
 `gunzip`은 파일 목록을 인수로 받는다. 이름이 `.gz`, `-gz`, `.z`, `-z` 또는 `_z`로 끝나고 대소문자를 구분하지 않으며 올바른 매직 넘버로 시작하는 각 파일을 압축이 해제된 파일로 교체한다. 이때 원래 확장자는 제거된다.
 
 ### 예시
-
 
 ```bash
 gunzip filename.gz         # 파일의 압축을 해제한다.
@@ -5705,7 +5637,6 @@ $ hostnamectl
 $ hostnamectl status
 ```
 
-
 ```bash
 hostnamectl set-hostname myhostname --static          # 정적 호스트 이름을 `_myhostname_`으로 변경한다. root 권한이 필요할 수도 있고 필요하지...
 hostnamectl set-hostname myotherhostname --transient  # 임시 호스트 이름을 설정하거나 변경한다.
@@ -5754,39 +5685,39 @@ iptables [options] [chain] [rule-specification] [target]
 ### 규칙 나열
 
 ```bash
-## List all rules
+# List all rules
 sudo iptables -L
 
-## List rules with line numbers
+# List rules with line numbers
 sudo iptables -L --line-numbers
 
-## List rules in specific table
+# List rules in specific table
 sudo iptables -t nat -L
 sudo iptables -t mangle -L
 
-## Show packet and byte counters
+# Show packet and byte counters
 sudo iptables -L -v
 
-## Show rules in iptables-save format
+# Show rules in iptables-save format
 sudo iptables -S
 ```
 
 ### 기본 규칙 작업
 
 ```bash
-## Add rule to end of chain
+# Add rule to end of chain
 sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-## Insert rule at specific position
+# Insert rule at specific position
 sudo iptables -I INPUT 1 -p tcp --dport 80 -j ACCEPT
 
-## Delete specific rule
+# Delete specific rule
 sudo iptables -D INPUT -p tcp --dport 22 -j ACCEPT
 
-## Delete rule by line number
+# Delete rule by line number
 sudo iptables -D INPUT 3
 
-## Replace rule at specific position
+# Replace rule at specific position
 sudo iptables -R INPUT 1 -p tcp --dport 443 -j ACCEPT
 ```
 
@@ -5795,45 +5726,45 @@ sudo iptables -R INPUT 1 -p tcp --dport 443 -j ACCEPT
 ### 특정 포트 허용 및 차단
 
 ```bash
-## Allow SSH (port 22)
+# Allow SSH (port 22)
 sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-## Allow HTTP (port 80)
+# Allow HTTP (port 80)
 sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
 
-## Allow HTTPS (port 443)
+# Allow HTTPS (port 443)
 sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
 
-## Block specific port
+# Block specific port
 sudo iptables -A INPUT -p tcp --dport 8080 -j DROP
 ```
 
 ### IP 주소별 허용 및 차단
 
 ```bash
-## Allow specific IP
+# Allow specific IP
 sudo iptables -A INPUT -s 192.168.1.100 -j ACCEPT
 
-## Block specific IP
+# Block specific IP
 sudo iptables -A INPUT -s 192.168.1.50 -j DROP
 
-## Allow subnet
+# Allow subnet
 sudo iptables -A INPUT -s 192.168.1.0/24 -j ACCEPT
 
-## Block IP range
+# Block IP range
 sudo iptables -A INPUT -m iprange --src-range 192.168.1.100-192.168.1.200 -j DROP
 ```
 
 ### 네트워크 인터페이스별 허용 및 차단
 
 ```bash
-## Allow traffic on loopback
+# Allow traffic on loopback
 sudo iptables -A INPUT -i lo -j ACCEPT
 
-## Allow on specific interface
+# Allow on specific interface
 sudo iptables -A INPUT -i eth0 -p tcp --dport 80 -j ACCEPT
 
-## Block on specific interface
+# Block on specific interface
 sudo iptables -A INPUT -i eth1 -j DROP
 ```
 
@@ -5842,40 +5773,40 @@ sudo iptables -A INPUT -i eth1 -j DROP
 ### 상태 기반 연결(Stateful Connections)
 
 ```bash
-## Allow established and related connections
+# Allow established and related connections
 sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
-## Allow new connections on specific ports
+# Allow new connections on specific ports
 sudo iptables -A INPUT -m state --state NEW -p tcp --dport 22 -j ACCEPT
 ```
 
 ### 연결 속도 및 요청 수 제한
 
 ```bash
-## Limit SSH connections (6 per minute)
+# Limit SSH connections (6 per minute)
 sudo iptables -A INPUT -p tcp --dport 22 -m limit --limit 6/min -j ACCEPT
 
-## Limit ping requests
+# Limit ping requests
 sudo iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/sec -j ACCEPT
 ```
 
 ### 시간대별 규칙 적용
 
 ```bash
-## Allow access during business hours
+# Allow access during business hours
 sudo iptables -A INPUT -p tcp --dport 80 -m time --timestart 09:00 --timestop 17:00 -j ACCEPT
 
-## Allow access on weekdays
+# Allow access on weekdays
 sudo iptables -A INPUT -p tcp --dport 22 -m time --weekdays Mon,Tue,Wed,Thu,Fri -j ACCEPT
 ```
 
 ### 다중 포트 일괄 규칙
 
 ```bash
-## Allow multiple ports
+# Allow multiple ports
 sudo iptables -A INPUT -p tcp -m multiport --dports 22,80,443 -j ACCEPT
 
-## Block multiple ports
+# Block multiple ports
 sudo iptables -A INPUT -p tcp -m multiport --dports 135,445,1433 -j DROP
 ```
 
@@ -5884,20 +5815,20 @@ sudo iptables -A INPUT -p tcp -m multiport --dports 135,445,1433 -j DROP
 ### 소스 NAT(SNAT)
 
 ```bash
-## Static SNAT
+# Static SNAT
 sudo iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j SNAT --to-source 203.0.113.1
 
-## Dynamic SNAT (Masquerading)
+# Dynamic SNAT (Masquerading)
 sudo iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j MASQUERADE
 ```
 
 ### 대상 NAT(DNAT)
 
 ```bash
-## Port forwarding
+# Port forwarding
 sudo iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.100:80
 
-## Forward to different IP
+# Forward to different IP
 sudo iptables -t nat -A PREROUTING -d 203.0.113.1 -j DNAT --to-destination 192.168.1.100
 ```
 
@@ -5906,42 +5837,42 @@ sudo iptables -t nat -A PREROUTING -d 203.0.113.1 -j DNAT --to-destination 192.1
 ### 기본 정책
 
 ```bash
-## Set default policies
+# Set default policies
 sudo iptables -P INPUT DROP
 sudo iptables -P FORWARD DROP
 sudo iptables -P OUTPUT ACCEPT
 
-## View current policies
+# View current policies
 sudo iptables -L | grep "policy"
 ```
 
 ### 체인 관리
 
 ```bash
-## Create custom chain
+# Create custom chain
 sudo iptables -N CUSTOM_CHAIN
 
-## Delete custom chain (must be empty)
+# Delete custom chain (must be empty)
 sudo iptables -X CUSTOM_CHAIN
 
-## Flush specific chain
+# Flush specific chain
 sudo iptables -F INPUT
 
-## Flush all chains
+# Flush all chains
 sudo iptables -F
 ```
 
 ## 로깅
 
 ```bash
-## Log dropped packets
+# Log dropped packets
 sudo iptables -A INPUT -j LOG --log-prefix "DROPPED: " --log-level 4
 
-## Log before dropping
+# Log before dropping
 sudo iptables -A INPUT -p tcp --dport 23 -j LOG --log-prefix "TELNET_ATTEMPT: "
 sudo iptables -A INPUT -p tcp --dport 23 -j DROP
 
-## View logs
+# View logs
 sudo tail -f /var/log/syslog | grep "DROPPED:"
 ```
 
@@ -5951,27 +5882,27 @@ sudo tail -f /var/log/syslog | grep "DROPPED:"
 
 ```bash
 #!/bin/bash
-## Clear existing rules
+# Clear existing rules
 sudo iptables -F
 sudo iptables -X
 sudo iptables -t nat -F
 sudo iptables -t nat -X
 
-## Default policies
+# Default policies
 sudo iptables -P INPUT DROP
 sudo iptables -P FORWARD DROP
 sudo iptables -P OUTPUT ACCEPT
 
-## Allow loopback
+# Allow loopback
 sudo iptables -A INPUT -i lo -j ACCEPT
 
-## Allow established connections
+# Allow established connections
 sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
-## Allow SSH
+# Allow SSH
 sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-## Allow ping
+# Allow ping
 sudo iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 ```
 
@@ -5979,26 +5910,26 @@ sudo iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 
 ```bash
 #!/bin/bash
-## Basic web server configuration
+# Basic web server configuration
 sudo iptables -F
 
-## Default policies
+# Default policies
 sudo iptables -P INPUT DROP
 sudo iptables -P FORWARD DROP
 sudo iptables -P OUTPUT ACCEPT
 
-## Allow loopback and established connections
+# Allow loopback and established connections
 sudo iptables -A INPUT -i lo -j ACCEPT
 sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
-## Allow SSH (limit attempts)
+# Allow SSH (limit attempts)
 sudo iptables -A INPUT -p tcp --dport 22 -m limit --limit 6/min -j ACCEPT
 
-## Allow HTTP/HTTPS
+# Allow HTTP/HTTPS
 sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
 sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
 
-## Allow ping
+# Allow ping
 sudo iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 ```
 
@@ -6006,16 +5937,16 @@ sudo iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 
 ```bash
 #!/bin/bash
-## Enable IP forwarding
+# Enable IP forwarding
 echo 1 > /proc/sys/net/ipv4/ip_forward
 
-## NAT for internal network
+# NAT for internal network
 sudo iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j MASQUERADE
 
-## Allow forwarding for established connections
+# Allow forwarding for established connections
 sudo iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
 
-## Allow forwarding from internal network
+# Allow forwarding from internal network
 sudo iptables -A FORWARD -s 192.168.1.0/24 -j ACCEPT
 ```
 
@@ -6024,20 +5955,20 @@ sudo iptables -A FORWARD -s 192.168.1.0/24 -j ACCEPT
 ### 규칙 저장/복원
 
 ```bash
-## Save current rules
+# Save current rules
 sudo iptables-save > /etc/iptables/rules.v4
 
-## Restore rules
+# Restore rules
 sudo iptables-restore < /etc/iptables/rules.v4
 
-## Install persistence package (Ubuntu/Debian)
+# Install persistence package (Ubuntu/Debian)
 sudo apt install iptables-persistent
 ```
 
 ### 자동 로드
 
 ```bash
-## Create systemd service
+# Create systemd service
 sudo vim /etc/systemd/system/iptables-restore.service
 
 [Unit]
@@ -6051,7 +5982,7 @@ ExecStart=/sbin/iptables-restore /etc/iptables/rules.v4
 [Install]
 WantedBy=multi-user.target
 
-## Enable service
+# Enable service
 sudo systemctl enable iptables-restore.service
 ```
 
@@ -6098,7 +6029,6 @@ sudo systemctl enable iptables-restore.service
 > ```
 >
 
-
 **[팁] 보안 모범 사례**
 >
 > ### 기본 거부 정책
@@ -6128,17 +6058,16 @@ sudo systemctl enable iptables-restore.service
 > ```
 >
 
-
 ## 성능 고려 사항
 
 ```bash
-## Use connection tracking for better performance
+# Use connection tracking for better performance
 sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
-## Place frequently matched rules first
+# Place frequently matched rules first
 sudo iptables -I INPUT 1 -m state --state ESTABLISHED,RELATED -j ACCEPT
 
-## Use specific matches to reduce processing
+# Use specific matches to reduce processing
 sudo iptables -A INPUT -p tcp --dport 80 -s 192.168.1.0/24 -j ACCEPT
 ```
 **[참고] 중요 참고 사항**
@@ -6159,7 +6088,6 @@ sudo iptables -A INPUT -p tcp --dport 80 -s 192.168.1.0/24 -j ACCEPT
 > man iptables
 > ```
 >
-
 
 ## `netstat` 명령어
 
@@ -6235,7 +6163,6 @@ lsof [-OPTION] [USER_NAME]
 
 ### 예시
 
-
 ```bash
 lsof                   # 모든 활성 프로세스가 열어 둔 모든 파일을 표시한다.
 lsof -u [USER_NAME]    # 특정 사용자가 열어 둔 파일을 표시한다.
@@ -6307,7 +6234,6 @@ bzip2 -z input.txt
 
 참고: 이 옵션은 원본 파일도 삭제한다.
 
-
 ```bash
 bzip2 -k input.txt      # 강제로 압축하면서 원본 입력 파일도 유지한다.
 bzip2 -d input.txt.bz2  # 강제로 압축을 해제한다.
@@ -6329,7 +6255,6 @@ bzip2 -v input.txt      # 처리하는 각 파일의 압축률을 표시한다.
 
 ### 예시
 
-
 ```bash
 service --status-all                  # 실행 중인 모든 서비스의 상태를 확인한다.
 service SCRIPT-Name start             # 스크립트를 실행한다.
@@ -6344,7 +6269,6 @@ service [SCRIPT] [COMMAND] [OPTIONS]  # 보다 일반적인 구문
 
 ### `vmstat`
 
-
 위에서 볼 수 있듯이 `vmstat`는 매우 유용한 명령어이다. 위 출력에서 가장 중요한 항목은 다음과 같다.
 
 - `free`: 사용되지 않고 남아 있는 여유 공간을 표시한다.
@@ -6355,11 +6279,9 @@ service [SCRIPT] [COMMAND] [OPTIONS]  # 보다 일반적인 구문
 
 `vmstat -a`를 실행하면 실행 중인 시스템의 활성 메모리와 비활성 메모리를 표시한다.
 
-
 ### `vmstat -d`
 
 `vmstat -d` 명령어는 모든 디스크 통계를 표시한다.
-
 
 위에서 볼 수 있듯이 `vmstat`는 가상 메모리에 대한 다양한 통계를 표시하는 매우 유용한 명령어이다.
 
@@ -6395,7 +6317,6 @@ mpstat [options] [<interval> [<count>]]
 | `-ALL` | 모든 CPU에 대한 상세 통계를 표시한다. |
 
 ### 예시
-
 
 ```bash
 mpstat         # 프로세서 및 CPU 통계 출력
@@ -6621,7 +6542,7 @@ rpm {--setperms|--setugids} PACKAGE_NAME .
 
 SCP(Secure Copy)는 두 위치 사이에서 파일과 디렉터리를 안전하게 복사할 수 있는 명령줄 유틸리티이다.
 
-파일과 비밀번호가 모두 암호화되므로, 네트워크 트래픽을 엿보는 사람이 민감한 정보를 확인할 수 없다.
+파일과 비밀번호가 모두 암호화되므로 네트워크 트래픽을 엿보는 사람이 민감한 정보를 확인할 수 없다.
 
 파일 또는 디렉터리를 복사하는 방법
 
@@ -6630,7 +6551,6 @@ SCP(Secure Copy)는 두 위치 사이에서 파일과 디렉터리를 안전하�
 - 로컬 시스템에서 두 원격 시스템 사이로 복사한다.
 
 ### 예시
-
 
 ```bash
 scp /home/documents/local-file root@{remote-ip-address}:/home/                            # 로컬 시스템에서 원격 시스템으로 파일을 복사한다.
@@ -6669,7 +6589,7 @@ scp [OPTION] [user@]SRC_HOST:]file1 [user@]DEST_HOST:]file2
 
 ### 시작하기 전에
 
-`scp` 명령어는 데이터 전송에 `ssh`를 사용하므로, 원격 시스템에서 인증하려면 `ssh 키` 또는 비밀번호가 필요하다.
+`scp` 명령어는 데이터 전송에 `ssh`를 사용하므로 원격 시스템에서 인증하려면 `ssh 키` 또는 비밀번호가 필요하다.
 
 콜론(`:`)은 `scp`가 로컬 위치와 원격 위치를 구분하는 기준이다.
 
@@ -6685,7 +6605,6 @@ scp [OPTION] [user@]SRC_HOST:]file1 [user@]DEST_HOST:]file2
 
 참고: `sleep` 명령어에 둘 이상의 `NUMBER`를 지정하면 각 값의 합만큼 실행이 지연된다.
 
-
 ### 예시
 
 1. 10초 동안 대기:
@@ -6693,7 +6612,6 @@ scp [OPTION] [user@]SRC_HOST:]file1 [user@]DEST_HOST:]file2
 ```bash
 sleep 10s
 ```
-
 
 2. 일반적인 형식의 대기 명령:
 
@@ -6710,7 +6628,6 @@ sleep NUMBER[SUFFIX]...
 
 2. --version
 	 > 버전 정보를 출력하고 종료한다
-
 
 ## `split` 명령어
 
@@ -6753,7 +6670,6 @@ split [options] filename [prefix]
 ```
 ### 옵션
 
-
 **[참고] 전체 옵션 보기 (17개)**
 >
 > | 단축 플래그 | 긴 플래그 | 설명 |
@@ -6776,7 +6692,6 @@ split [options] filename [prefix]
 > | - | `--help` | 이 도움말을 표시한 후 종료한다. |
 > | - | `--version` | 버전 정보를 출력한 후 종료한다. |
 >
-
 
 `SIZE` 인수는 정수와 선택적 단위로 구성된다. (예: `10K`는 `10*1024`를 의미한다.)
 
@@ -6832,7 +6747,6 @@ stat [OPTION] [FILE]
 
 ### 파일에 사용할 수 있는 형식 시퀀스 예시
 
-
 **[참고] 전체 옵션 보기 (19개)**
 >
 > | 형식 | 설명 |
@@ -6857,7 +6771,6 @@ stat [OPTION] [FILE]
 > | `%y` | 마지막 데이터 수정 시간(사람이 읽기 쉬운 형식) |
 > | `%z` | 마지막 상태 변경 시간(사람이 읽기 쉬운 형식) |
 >
-
 
 ## `useradd` 명령어
 
@@ -6972,7 +6885,6 @@ usermod [options] USER
 
 ### 예시
 
-
 ```bash
 sudo usermod -c "This is test user" test_user  # 사용자에 대한 설명(코멘트) 추가
 sudo usermod -d /home/sam test_user            # 사용자의 홈 디렉터리 변경
@@ -7073,7 +6985,6 @@ io_priority = (cpu_nice + 20) / 5
 | `-t` 옵션 | | 오류를 무시하는 옵션이다. |
 | `$ ionice -c -n -p -t` | | 앞의 경고를 무시하려면 `-t` 옵션을 사용할 수 있다. 이 옵션은 오류를 무시한다. |
 
-
 ## 결론
 
 이제 `ionice` 명령어를 살펴보았다.
@@ -7152,7 +7063,7 @@ ping google.com
 ```
 
 3. 보낼 패킷 수 제어:
-앞서 서버/호스트로 전송할 패킷 수를 지정하지 않았으나, -c 옵션을 사용하면 전송할 패킷 수를 제어할 수 있다.
+앞서 서버/호스트로 전송할 패킷 수를 지정하지 않았으나 -c 옵션을 사용하면 전송할 패킷 수를 제어할 수 있다.
 
 ```bash
 ping -c 5 google.com
@@ -7459,13 +7370,11 @@ whois -q keyword
 > | `-x` | 네트워크 주소 접두사가 정확히 일치하는 항목만 검색한다. |
 >
 
-
 ## `ssh` 명령어
 
 Linux에서 `ssh` 명령어는 “Secure Shell(보안 셸)”을 의미한다. 원격 서버나 시스템에 안전하게 연결할 때 사용하는 프로토콜이다. `ssh`는 호스트와 클라이언트 사이에서 데이터를 암호화된 형태로 전송하므로 더 안전하다. `ssh`는 TCP/IP 포트 22에서 실행된다.
 
 ### 예시
-
 
 ```bash
 ssh test.server.com -p 3322                 # 특정 포트 번호로 SSH 연결
@@ -7488,7 +7397,6 @@ ssh sample.ssh.com  ls /tmp/doc
 ```
 
 ### 옵션
-
 
 **[참고] 전체 옵션 보기 (45개)**
 >
@@ -7540,7 +7448,6 @@ ssh sample.ssh.com  ls /tmp/doc
 > | `-Y` | 신뢰된 X 전달을 활성화한다. |
 > | `-y` | syslog 시스템 모듈을 사용하여 로그 정보를 전송한다. 기본적으로 이 정보는 표준 오류로 전송된다. |
 >
-
 
 ## `awk` 명령어
 
@@ -7600,7 +7507,7 @@ tarun peon sales 15000
 
 위 예제에서는 패턴을 지정하지 않았으므로 모든 줄에 동작이 적용된다. 인자 없는 `print` 동작은 기본적으로 줄 전체를 출력하므로 파일의 모든 내용이 출력된다.
 
-2. 지정한 패턴과 일치하는 행만 출력: 
+2. 지정한 패턴과 일치하는 행만 출력:
 
 ```bash
 awk '/manager/ {print}' employee.txt 
@@ -7635,7 +7542,7 @@ Awk의 내장 변수에는 필드 변수인 `$1`, `$2`, `$3` 등이 포함된다
 - NR: 입력 레코드 수의 현재 누적 개수를 저장한다. 레코드는 일반적으로 한 줄을 의미한다. Awk 명령어는 파일의 각 레코드에 대해 패턴/액션 문을 한 번씩 실행한다.
 - NF: 현재 입력 레코드에 포함된 필드 수를 저장한다.
 - FS: 입력 줄에서 필드를 나누는 데 사용되는 필드 구분 문자를 저장한다. 기본값은 공백 문자이며 스페이스와 탭 문자를 의미한다. 필드 구분자를 변경하려면 `FS`를 다른 문자로 재할당할 수 있다(일반적으로 `BEGIN` 블록에서 설정).
-- RS: 현재 레코드 구분 문자를 저장한다. 기본적으로 입력 줄이 입력 레코드이므로, 기본 레코드 구분 문자는 줄바꿈 문자이다.
+- RS: 현재 레코드 구분 문자를 저장한다. 기본적으로 입력 줄이 입력 레코드이므로 기본 레코드 구분 문자는 줄바꿈 문자이다.
 - OFS: Awk가 필드를 출력할 때 필드 사이를 구분하는 출력 필드 구분 문자를 저장한다. 기본값은 공백 하나이다. `print`에 여러 매개변수를 쉼표로 구분하여 지정하면 각 매개변수 사이에 `OFS` 값이 출력된다.
 - ORS: Awk가 출력할 때 출력 줄을 구분하는 출력 레코드 구분 문자를 저장한다. 기본값은 줄바꿈 문자이다. `print`는 출력할 내용의 끝에 `ORS` 값을 자동으로 출력한다.
 
@@ -7653,7 +7560,6 @@ crontab [ -u user ] [ -i ] { -e | -l | -r }
 ```
 
 ### 예시
-
 
 ```bash
 crontab -l              # `-l` 옵션: 현재 등록된 crontab 일정을 표준 출력으로 표시한다.
@@ -7775,7 +7681,6 @@ nohup OPTION
 
 ### 예시
 
-
 ```bash
 pstree           # 실행 중인 모든 프로세스를 계층적 트리 구조로 표시한다.
 pstree [pid]     # 지정한 프로세스를 트리의 루트로 하여 트리를 표시한다.
@@ -7791,7 +7696,6 @@ ps [OPTIONS] [USER 또는 PID]
 ```
 
 ### 옵션
-
 
 **[참고] 전체 옵션 보기 (19개)**
 >
@@ -7817,7 +7721,6 @@ ps [OPTIONS] [USER 또는 PID]
 > | `-V` | `--version` | 버전 정보를 표시한다. |
 > | `-Z` | `--security-context` | SELinux 보안 컨텍스트를 표시한다. |
 >
-
 
 ## `tree` 명령어
 
@@ -7848,7 +7751,6 @@ tree  [-acdfghilnpqrstuvxACDFQNSUX]  [-L  level [-R]] [-H baseHREF] [-T title]
 
 ### 옵션
 
-
 **[참고] 전체 옵션 보기 (13개)**
 >
 > | 플래그 | 설명 |
@@ -7868,7 +7770,6 @@ tree  [-acdfghilnpqrstuvxACDFQNSUX]  [-L  level [-R]] [-H baseHREF] [-T title]
 > | `-i` | 들여쓰기를 출력하지 않는다. |
 >
 
-
 ## `whereis` 명령어
 
 `whereis` 명령어는 Linux 시스템에서 지정한 명령어의 소스 파일과 바이너리 파일 위치, 그리고 매뉴얼 섹션의 위치를 찾는 데 사용된다. `whereis` 명령어를 `find` 명령어와 비교하면 두 명령어 모두 비슷한 용도로 사용할 수 있지만 `whereis`는 상대적으로 더 적은 시간을 사용하면서 더 정확한 결과를 제공한다.
@@ -7877,7 +7778,7 @@ tree  [-acdfghilnpqrstuvxACDFQNSUX]  [-L  level [-R]] [-H baseHREF] [-T title]
 
 `whereis` 명령어는 결과를 빠르게 제공하기 위해 `chdir`(디렉터리 변경)을 사용한다. 따라서 `-M`, `-S` 또는 `-B` 옵션으로 지정하는 경로명은 완전하고 명확한 경로여야 한다. 즉, `/`로 시작해야 하며 시스템 디렉터리에 실제로 존재하는 유효한 경로여야 한다. 그렇지 않으면 유효한 결과를 출력하지 않고 종료된다.
 
-`whereis` 명령어는 하드코딩된 경로(동적으로 변경되지 않고 사양에 따라 고정된 코드)를 사용하므로, 항상 찾고자 하는 항목을 찾을 수 있는 것은 아니다.
+`whereis` 명령어는 하드코딩된 경로(동적으로 변경되지 않고 사양에 따라 고정된 코드)를 사용하므로 항상 찾고자 하는 항목을 찾을 수 있는 것은 아니다.
 
 ### 구문
 
@@ -8001,7 +7902,6 @@ printf "We know %f is %s %d" 12.07 "larger than" 12
 
 `printf`가 특수 문자로 해석하는 문자 시퀀스:
 
-
 **[참고] 전체 옵션 보기 (16개)**
 >
 > | 이스케이프 문자 | 설명 |
@@ -8024,7 +7924,6 @@ printf "We know %f is %s %d" 12.07 "larger than" 12
 > | `%b` | 위에 나열된 `\` 이스케이프를 해석한 문자열로 `ARGUMENT`를 출력한다. 단, 8진수 이스케이프는 `\0` 또는 `\0NN` 형식을 사용한다. |
 >
 
-
 ### 예시
 
 `printf`에서 일반적으로 사용하는 형식 지정자는 다음 예제와 같다.
@@ -8036,7 +7935,6 @@ $ printf "%s\n" "Printf command documentation!"
 ```
 
 이 명령어는 셸에 `Printf command documentation!`을 출력한다.
-
 
 ### `printf` 명령어의 기타 주요 속성
 
@@ -8140,7 +8038,7 @@ cut OPTION... [FILE]...
 
 `sed`는 스크립트를 사용해 편집할 수 있는 `ed`와 같은 편집기와 어느 정도 유사하지만 입력을 한 번만 순회하면서 처리하므로 더 효율적이다. 그러나 다른 유형의 편집기와 `sed`를 특히 구별하는 기능은 파이프라인에서 텍스트를 필터링할 수 있다는 점이다.
 
-`sed` 명령어는 주로 텍스트를 치환하거나 찾기 및 바꾸기 작업을 수행할 때 사용된다. 파일을 직접 열지 않고도 `sed`를 사용하여 파일을 편집할 수 있으므로, 파일에서 특정 내용을 찾아 바꾸는 더 빠른 방법이 될 수 있다. 또한 복잡한 패턴을 검색할 수 있도록 기본 정규 표현식과 확장 정규 표현식을 지원한다. 대부분의 Linux 배포판에는 GNU `sed`가 기본적으로 미리 설치되어 있다.
+`sed` 명령어는 주로 텍스트를 치환하거나 찾기 및 바꾸기 작업을 수행할 때 사용된다. 파일을 직접 열지 않고도 `sed`를 사용하여 파일을 편집할 수 있으므로 파일에서 특정 내용을 찾아 바꾸는 더 빠른 방법이 될 수 있다. 또한 복잡한 패턴을 검색할 수 있도록 기본 정규 표현식과 확장 정규 표현식을 지원한다. 대부분의 Linux 배포판에는 GNU `sed`가 기본적으로 미리 설치되어 있다.
 
 ### 예시
 
@@ -8197,7 +8095,7 @@ GNU `sed` 홈페이지: [http://www.gnu.org/software/sed/](http://www.gnu.org/so
 Vim 텍스트 편집기는 [Bram Moolenaar](https://en.wikipedia.org/wiki/Bram_Moolenaar)가 개발했다. 대부분의 파일 형식을 지원하며 Vim 편집기는 프로그래머를 위한 편집기로도 알려져 있다. 주로 메뉴나 마우스를 사용하지 않고 키보드만으로 모든 작업을 수행할 수 있기 때문이다.
 
 **[참고]**
-> `vim`과 `vi`를 혼동하지 마라. “Visual”을 의미하는 `vi`는 [Bill Joy](https://en.wikipedia.org/wiki/Bill_Joy)가 1976년에 개발한 텍스트 편집기이다. `vim`은 “Vi Improved”의 약자로, `vi` 편집기를 개선한 클론이다. 
+> `vim`과 `vi`를 혼동하지 마라. “Visual”을 의미하는 `vi`는 [Bill Joy](https://en.wikipedia.org/wiki/Bill_Joy)가 1976년에 개발한 텍스트 편집기이다. `vim`은 “Vi Improved”의 약자로, `vi` 편집기를 개선한 클론이다.
 
 ### `vim`에 관해 가장 많이 검색되는 질문
 
@@ -8262,7 +8160,6 @@ vim [FILE_PATH/FILE_NAME]
 ```
 
 ### 예시
-
 
 ```bash
 vim demo.txt                           # 현재 디렉터리에서 `demo.txt` 파일 열기
@@ -8372,7 +8269,6 @@ Vim에 대해 더 알아보려면 다음 문서를 참고하라.
 `chown` 명령어를 사용하면 파일이나 디렉터리의 소유권을 변경할 수 있다. 사용자와 그룹은 Linux의 기본 구성 요소이며 `chown`을 사용하여 파일이나 디렉터리의 소유자를 변경할 수 있다. 디렉터리의 소유권을 재귀적으로 변경하는 것도 가능하다. `chown`은 지정한 파일 또는 디렉터리의 소유자를 변경하는 명령어이다. [ibm](https://www.ibm.com/docs/ko/ssw_aix_72/c_commands/chown.html)
 
 ### 예시
-
 
 ```bash
 chown user file.txt         # 파일의 소유자를 변경한다.
@@ -8641,7 +8537,6 @@ rmdir [OPTION]... DIRECTORY...
 
 ## 예시
 
-
 ```bash
 lsblk               # 기본 사용법은 매우 간단하다. 옵션 없이 `lsblk`를 실행한다.
 lsblk -a            # 빈 장치도 표시한다.
@@ -8686,7 +8581,6 @@ lsblk /dev/sda
 
 다음은 `lsblk`에서 사용할 수 있는 유용한 플래그이다.
 
-
 **[참고] 전체 옵션 보기 (28개)**
 >
 > | 단축 플래그 | 긴 플래그 | 설명 |
@@ -8721,7 +8615,6 @@ lsblk /dev/sda
 > | `-` | `--sysroot directory` | `lsblk` 명령어를 실행한 시스템이 아닌 다른 Linux 인스턴스의 데이터를 수집한다. 지정한 디렉터리는 검사할 Linux 인스턴스의 시스템 루트이다. |
 >
 
-
 ## 종료 코드
 
 다른 모든 Unix/Linux 프로그램과 마찬가지로 `lsblk`도 환경에 종료 코드를 반환한다. 다음은 모든 종료 코드에 대한 표이다.
@@ -8748,7 +8641,6 @@ cmatrix
 
 그러면 다음과 같은 화면이 표시된다.
 
-
 이제 매트릭스에 접근할 수 있는 것처럼 보인다. 물론 실제로 그런 것은 아니다.
 
 실제로는 재미로 가지고 놀 수 있는 간단한 명령어이다. 사용할 수 있는 옵션도 몇 가지 있다. 예를 들어 텍스트 색상을 변경할 수 있다. 초록색, 빨간색, 파란색, 흰색, 노란색, 청록색, 자홍색 및 검은색 중에서 선택할 수 있다.
@@ -8756,7 +8648,6 @@ cmatrix
 ```bash
 cmatrix -C red
 ```
-
 
 그러면 화면에서 떨어지는 문자가 빨간색으로 표시된다. 이 명령어가 업무에 도움을 주는 것은 아니지만 Linux에서 이런 재미있는 작업도 할 수 있다는 점을 알아 두면 좋다. `cmatrix`는 Debian/Ubuntu 계열에서 패키지로 설치하여 실행할 수 있다. [summerorange.tistory](https://summerorange.tistory.com/entry/Ubuntu-%EC%9E%88%EC%96%B4%EB%B9%8C%EB%A6%AC%ED%8B%B0%ED%95%9C-cmatrix)
 
@@ -8774,7 +8665,7 @@ chmod u=rwx,g=rx,o=r myfile
 
 위 명령어의 의미는 다음과 같다.
 
-- 사용자는 `myfile`을 읽고, 쓰고, 실행할 수 있다.
+- 사용자는 `myfile`을 읽고 쓰고 실행할 수 있다.
 - 그룹은 `myfile`을 읽고 실행할 수 있다.
 - 기타 사용자는 `myfile`을 읽을 수 있다.
 
@@ -8786,7 +8677,7 @@ chmod 754 myfile user:group file.txt
 
 위 명령어의 의미는 다음과 같다.
 
-- 사용자는 `myfile`을 읽고, 쓰고, 실행할 수 있다.
+- 사용자는 `myfile`을 읽고 쓰고 실행할 수 있다.
 - 그룹은 `myfile`을 읽고 실행할 수 있다.
 - 기타 사용자는 `myfile`을 읽을 수 있다.
 
@@ -8815,7 +8706,7 @@ chmod [OPTIONS] MODE FILE(s)
  - `r`: 읽기
  - `w`: 쓰기
  - `x`: 실행
- - 예를 들어 `u=rwx`는 사용자가 읽고, 쓰고, 실행할 수 있다는 의미다.
+ - 예를 들어 `u=rwx`는 사용자가 읽고 쓰고 실행할 수 있다는 의미다.
 
 - 숫자 모드 설명
 
@@ -8832,7 +8723,6 @@ chmod [OPTIONS] MODE FILE(s)
 `grep` 필터는 파일에서 특정 문자 패턴을 검색하고 해당 패턴이 포함된 모든 행을 표시한다. `grep`은 “globally search for regular expression and print out”의 약자이다. 파일에서 검색하는 패턴을 정규 표현식이라고 한다.
 
 ### 예시
-
 
 ```bash
 grep -i "KeY" destination.txt                                                     # `destination.txt` 파일에서 문자열 `"KeY"`를 대소문자 구분 없이 검색한다.
@@ -8851,7 +8741,6 @@ grep [options] pattern [files]
 ```
 
 ### 옵션
-
 
 **[참고] 전체 옵션 보기 (13개)**
 >
@@ -8872,9 +8761,7 @@ grep [options] pattern [files]
 > | - | `--line-buffered` | 출력을 행 버퍼 방식으로 강제한다. |
 >
 
-
 ### 추가 실전 예시
-
 
 ```bash
 grep -r "pattern" /path/to/directory         # 디렉터리 안의 모든 파일을 재귀적으로 검색한다.
@@ -8886,26 +8773,26 @@ grep -E "pattern1|pattern2" destination.txt  # 확장 정규 표현식을 사용
 10. 일치하는 행의 앞뒤 문맥을 함께 검색하고 표시한다.
 
 ```bash
-## 각 일치 항목 앞 2개 행과 뒤 2개 행 표시
+# 각 일치 항목 앞 2개 행과 뒤 2개 행 표시
 grep -C 2 "error" logfile.txt
 
 
-## 각 일치 항목 앞 3개 행만 표시
+# 각 일치 항목 앞 3개 행만 표시
 grep -B 3 "error" logfile.txt
 
 
-## 각 일치 항목 뒤 3개 행만 표시
+# 각 일치 항목 뒤 3개 행만 표시
 grep -A 3 "error" logfile.txt
 ```
 
 11. 행의 시작이나 끝에 있는 패턴을 검색한다.
 
 ```bash
-## "Error"로 시작하는 행
+# "Error"로 시작하는 행
 grep "^Error" logfile.txt
 
 
-## ".txt"로 끝나는 행
+# ".txt"로 끝나는 행
 grep "\.txt$" filelist.txt
 ```
 
@@ -8918,11 +8805,11 @@ grep -c "pattern" file1.txt file2.txt file3.txt
 13. 패턴이 포함된 파일을 찾고 다른 명령어로 파이프한다.
 
 ```bash
-## "import numpy"가 포함된 모든 Python 파일 검색
+# "import numpy"가 포함된 모든 Python 파일 검색
 grep -r "import numpy" --include="*.py" .
 
 
-## 압축된 로그 파일 검색
+# 압축된 로그 파일 검색
 zgrep "error" /var/log/syslog.*.gz
 ```
 
@@ -9051,7 +8938,6 @@ $ nc -zv host.ip 20-2000 # 확인할 포트 범위
 
 플래그 및 기능
 
-
 **[참고] 전체 옵션 보기 (16개)**
 >
 > | 단축 플래그 | 설명 |
@@ -9073,7 +8959,6 @@ $ nc -zv host.ip 20-2000 # 확인할 포트 범위
 > | `-x` | 프록시 서버와 통신할 때 지정한 프로토콜을 사용한다. |
 > | `-z` | 데이터를 전송하지 않고 수신 대기 중인 데몬을 검색한다. |
 >
-
 
 `nc`는 TCP/UDP 연결, 파일 전송, 포트 확인 등에 사용할 수 있다. [betwe.tistory](https://betwe.tistory.com/entry/Linux-%EB%A6%AC%EB%88%85%EC%8A%A4-nc-%EB%AA%85%EB%A0%B9%EC%96%B4%EC%97%90-%EB%8C%80%ED%95%9C-%EC%9E%90%EC%84%B8%ED%95%9C-%EC%84%A4%EB%AA%85-%EB%B0%8F-%EC%98%88%EC%8B%9C)
 
@@ -9146,7 +9031,6 @@ clean-letter:
 > - [linoxide Linux make 명령어 예제](https://linoxide.com/linux-make-command-examples/)
 > - [makefiletutorial.com 이름만 보아도 내용을 알 수 있는 Makefile 튜토리얼](https://makefiletutorial.com/)
 >
-
 
 ## `basename` 명령
 
@@ -9272,7 +9156,7 @@ banner 101LinuxCommands
 
 ## `alias` 명령
 
-`alias` 명령을 사용하면 명령의 단축키를 만들거나 사용자 지정 명령을 정의할 수 있다. 
+`alias` 명령을 사용하면 명령의 단축키를 만들거나 사용자 지정 명령을 정의할 수 있다.
 주로 긴 명령을 입력하지 않기 위해 사용한다.
 
 ### 예시
@@ -9354,7 +9238,6 @@ which netcat uptime ping
 ```
 
 which 명령은 왼쪽에서 오른쪽으로 검색한다. PATH 경로 변수에 나열된 디렉터리에서 일치 항목을 둘 이상 찾으면 첫 번째 항목만 출력한다.
-
 
 ```bash
 which [filename] -a  # 지정한 명령의 모든 경로 표시
@@ -9450,7 +9333,6 @@ date "+%[format-options ...]"
 
 ### 출력 날짜와 시간을 제어하는 형식 지정자 목록
 
-
 **[참고] 전체 옵션 보기 (45개)**
 >
 > |지정자 |설명 |
@@ -9501,7 +9383,6 @@ date "+%[format-options ...]"
 > |`%:::z`|필요한 정밀도에 맞춰 `:`를 사용한 숫자 시간대 *(예: -04, +05:30)*|
 > |`%Z`|알파벳 시간대 약어 *(예: EDT)*|
 >
-
 
 ## `mount` 명령
 
@@ -9619,7 +9500,6 @@ wc [OPTION]... [FILE]...
 > * 원하는 결과를 출력하기 위해 둘 이상의 플래그를 조합할 수 있다.
 >
 
-
 ## `tr` 명령
 
 UNIX에서 tr 명령은 문자를 변환하거나 삭제하는 명령줄 유틸리티이다.
@@ -9695,9 +9575,7 @@ tr [options] string1 [string2]
 - 새 파티션을 위한 공간 생성.
 - 데이터를 새 파티션으로 이동.
 
-
 ### 예시
-
 
 ```bash
 fdisk -l           # 시스템에서 사용 가능한 모든 파티션의 기본 세부 정보 보기
@@ -9835,9 +9713,9 @@ zcat [  -n ] [  -V ] [  File ... ]
 
 ## `fold` 명령어
 
-Linux의 `fold` 명령어는 입력 파일의 각 줄을 지정한 너비에 맞게 줄바꿈하여 표준 출력으로 표시한다. 
+Linux의 `fold` 명령어는 입력 파일의 각 줄을 지정한 너비에 맞게 줄바꿈하여 표준 출력으로 표시한다.
 
-기본적으로 최대 80열 너비에서 줄을 바꾸지만 이 값은 변경할 수 있다. 
+기본적으로 최대 80열 너비에서 줄을 바꾸지만 이 값은 변경할 수 있다.
 
 fold 명령어로 입력을 줄바꿈하려면 파일 또는 표준 입력을 명령어에 전달한다.
 
@@ -9864,7 +9742,7 @@ fold -w[n] [FILE]
 fold -w60 file1.txt
 ```
 
--b : 이 옵션은 열 수가 아니라 바이트 수로 출력 너비를 제한한다. 
+-b : 이 옵션은 열 수가 아니라 바이트 수로 출력 너비를 제한한다.
 
 이 옵션을 사용하면 출력 너비를 지정한 바이트 수로 강제할 수 있다.
 
@@ -9878,7 +9756,7 @@ fold -b[n] [FILE]
 fold -b40 file1.txt
 ```
 
--s : 단어가 끊어지지 않도록 공백을 기준으로 줄을 바꾸는 옵션이다. 
+-s : 단어가 끊어지지 않도록 공백을 기준으로 줄을 바꾸는 옵션이다.
 
 줄의 처음 width열 안에 공백 문자가 있으면, 너비 제한을 만족하는 마지막 공백 문자 뒤에서 줄을 바꾼다.
 
@@ -10057,7 +9935,6 @@ $ spd-say "Hello"
 
 `xeyes`는 마우스 커서의 움직임을 따라가는 눈 모양을 데스크톱에 표시하는 그래픽 사용자 인터페이스 프로그램이다. 실용적인 명령어라기보다는 재미를 위한 명령어처럼 보이지만 재미를 제공하는 것 자체도 유용한 기능의 한 측면이라고 할 수 있다.
 
-
 ### 구문
 
 ```bash
@@ -10231,7 +10108,7 @@ pidof sshd
 `sshd`와 일치하는 이름의 실행 중인 프로세스가 있으면 해당 프로세스의 PID가 화면에 표시된다. 일치하는 프로세스를 찾지 못하면 출력 결과는 비어 있다.
 
 ```bash
-## Output
+# Output
 4382 4368 811
 ```
 
@@ -10273,13 +10150,13 @@ Linux의 `shuf` 명령어는 입력된 줄을 무작위로 섞은 순열 형태�
 ## 구문
 
 ```bash
-## file shuf
+# file shuf
 shuf [OPTION] [FILE]
 
-## list shuf
+# list shuf
 shuf -e [OPTION]... [ARG]
 
-## range shuf
+# range shuf
 shuf -i LO-HI [OPTION]
 ```
 
@@ -10476,7 +10353,6 @@ less [options] file_path
 
 ## 몇 가지 예시
 
-
 ```bash
 less /etc/updatedb.conf            # 텍스트 파일 열기
 less -N /etc/init/mysql.conf       # 줄 번호 표시
@@ -10515,7 +10391,6 @@ nslookup [options] [host]
 ```
 
 ## 예시
-
 
 ```bash
 nslookup www.google.com           # DNS 서버를 조회한다.
@@ -10800,7 +10675,6 @@ ln [options] target... directory
 
 ## 예시
 
-
 ```bash
 ln file.txt hardlink.txt                             # 하드 링크를 생성한다.
 ln -s /path/to/original/file.txt symlink.txt         # 심볼릭 링크를 생성한다.
@@ -10835,7 +10709,6 @@ ln -sv /source/file /destination/link                # 자세한 출력을 표�
 > man ln
 > ```
 >
-
 
 ## `systemctl` 명령어
 
@@ -10883,7 +10756,6 @@ hibernate              Hibernate the system
 ```
 
 ## 예시
-
 
 ```bash
 systemctl start nginx                      # 서비스 시작
@@ -10934,7 +10806,6 @@ systemctl poweroff                         # 시스템 종료
 > 자세한 내용은 매뉴얼을 확인한다: `man systemctl`
 >
 
-
 ## `journalctl` 명령
 
 `journalctl` 명령은 구조화되고 색인된 형식으로 시스템 로그를 수집하고 저장하는 systemd 저널을 조회하고 검색하는 데 사용된다. 최신 Linux 배포판에서 시스템 로그를 확인할 때 사용하는 기본 도구다.
@@ -10981,7 +10852,6 @@ journalctl [options] [matches]
 ```
 
 ## 예시
-
 
 ```bash
 journalctl                                            # 모든 저널 항목 보기
@@ -11050,7 +10920,6 @@ cat        Very short format
 > 자세한 내용은 매뉴얼을 확인한다: `man journalctl`
 >
 
-
 ## `watch` 명령
 
 `watch` 명령은 일정한 간격으로 명령을 반복 실행하고 그 출력을 표시하는 데 사용된다. 시스템 상태, 파일 내용 또는 시간에 따른 명령 출력의 변화를 모니터링할 때 특히 유용하다.
@@ -11078,7 +10947,6 @@ watch [options] command
 ```
 
 ## 예시
-
 
 ```bash
 watch uptime                                     # 2초마다 시스템 가동 시간 확인(기본값)
@@ -11132,7 +11000,6 @@ watch -t 'date'                                  # 헤더 없이 확인
 > - 헤더에는 마지막 업데이트 시간과 간격이 표시된다.
 >
 
-
 **[팁]**
 >
 > - 변경 사항을 쉽게 확인하려면 `-d` 옵션을 사용한다.
@@ -11144,7 +11011,6 @@ watch -t 'date'                                  # 헤더 없이 확인
 >
 > 자세한 내용은 매뉴얼을 확인한다: `man watch`
 >
-
 
 ## `jobs` 명령어
 
@@ -11179,7 +11045,6 @@ jobs [options] [job_spec]
 - 종료됨(Terminated): 작업이 강제 종료되었거나 비정상적으로 끝났다.
 
 ## 예시
-
 
 ```bash
 jobs     # 현재 모든 작업 나열
@@ -11221,13 +11086,12 @@ jobs
 4. 실행 중인 작업 일시 중지 (`Ctrl+Z`):
 
 ```bash
-## Start a command
+# Start a command
 vim myfile.txt
-## Press Ctrl+Z to stop it
-## Then check jobs
+# Press Ctrl+Z to stop it
+# Then check jobs
 jobs
 ```
-
 
 ```bash
 fg %1    # 작업을 포그라운드로 가져오기
@@ -11250,41 +11114,41 @@ kill %2  # 특정 작업 강제 종료
 1. 여러 작업을 시작하고 관리한다.
 
 ```bash
-## Start some background jobs
+# Start some background jobs
 sleep 300 &
 ping localhost > /dev/null &
 find /usr -name "*.conf" > /tmp/configs.txt 2>/dev/null &
 
-## List all jobs
+# List all jobs
 jobs -l
 
-## Bring first job to foreground
+# Bring first job to foreground
 fg %1
 
-## Put it back to background (after stopping with Ctrl+Z)
+# Put it back to background (after stopping with Ctrl+Z)
 bg %1
 
-## Kill second job
+# Kill second job
 kill %2
 
-## Check remaining jobs
+# Check remaining jobs
 jobs
 ```
 
 2. 중지된 작업 다루기
 
 ```bash
-## Start a text editor
+# Start a text editor
 nano myfile.txt
 
-## Stop it with Ctrl+Z
-## Check jobs
+# Stop it with Ctrl+Z
+# Check jobs
 jobs
 
-## Resume in background
+# Resume in background
 bg
 
-## Resume in foreground
+# Resume in foreground
 fg
 ```
 
@@ -11313,7 +11177,6 @@ fg
 > - 실행 중인 작업을 중지하려면 `Ctrl+Z`를 누르면 된다.
 > - 실행 중인 작업을 종료하려면 `Ctrl+C`를 누르면 된다.
 >
-
 
 ## 고급 예제
 
@@ -11364,7 +11227,6 @@ bg [job_spec]
 
 ## 예시
 
-
 ```bash
 bg           # 현재 중지된 작업을 백그라운드로 보내기
 bg %1        # 특정 작업을 백그라운드로 보내기
@@ -11376,7 +11238,6 @@ bg %1 %2 %3  # 여러 작업을 백그라운드로 보내기
 다음은 `bg` 사용 방법을 보여주는 일반적인 작업 흐름이다.
 
 1. 오래 실행되는 명령어를 시작한다.
-
 
 ```bash
 find / -name "*.log" > /tmp/findlogs.txt 2>/dev/null
@@ -11430,52 +11291,52 @@ Output:
 1. 텍스트 편집기 사용하기
 
 ```bash
-## Start editing a file
+# Start editing a file
 vim myfile.txt
 
-## Stop with Ctrl+Z
-## Put it in background
+# Stop with Ctrl+Z
+# Put it in background
 bg
 
-## Now you can run other commands while vim runs in background
+# Now you can run other commands while vim runs in background
 ls -la
 
-## Bring vim back to foreground when needed
+# Bring vim back to foreground when needed
 fg %1
 ```
 
 2. 여러 백그라운드 작업 관리하기
 
 ```bash
-## Start several tasks and stop them
+# Start several tasks and stop them
 ping google.com > /tmp/ping1.txt
-## Ctrl+Z
+# Ctrl+Z
 sleep 300
-## Ctrl+Z
+# Ctrl+Z
 tar czf backup.tar.gz /home/user/documents
-## Ctrl+Z
+# Ctrl+Z
 
-## Check all stopped jobs
+# Check all stopped jobs
 jobs
 
-## Put all in background
+# Put all in background
 bg %1
 bg %2
 bg %3
 
-## Or put specific ones
+# Or put specific ones
 bg %ping    # Job starting with "ping"
 ```
 
 3. 명령어를 백그라운드에서 바로 시작 vs bg 사용
 
 ```bash
-## Method 1: Start directly in background
+# Method 1: Start directly in background
 find /usr -name "*.conf" > /tmp/configs.txt &
 
-## Method 2: Start normally, stop, then background
+# Method 2: Start normally, stop, then background
 find /usr -name "*.conf" > /tmp/configs.txt
-## Ctrl+Z
+# Ctrl+Z
 bg
 ```
 
@@ -11504,7 +11365,6 @@ bg
 > - `fg`를 사용하면 백그라운드 작업을 다시 포그라운드로 가져올 수 있다
 > - 리다이렉트하지 않는 한 백그라운드 작업은 계속 stdout/stderr에 출력한다
 >
-
 
 ## 오류 처리
 
@@ -11549,7 +11409,6 @@ fg [job_spec]
 
 ## 예시
 
-
 ```bash
 fg           # 현재 작업을 포그라운드로 가져오기
 fg %1        # 특정 작업을 포그라운드로 가져오기
@@ -11571,7 +11430,7 @@ ping google.com > /tmp/ping.txt &
 
 ```bash
 vim myfile.txt
-## Press Ctrl+Z to stop
+# Press Ctrl+Z to stop
 ```
 
 3. 현재 작업 확인
@@ -11604,58 +11463,58 @@ fg %1
 1. 편집기 사용하기
 
 ```bash
-## Start editing
+# Start editing
 nano config.txt
-## Stop with Ctrl+Z
-## Do other work
+# Stop with Ctrl+Z
+# Do other work
 ls -la
-## Return to editor
+# Return to editor
 fg
 ```
 
 2. 여러 개발 작업 관리하기
 
 ```bash
-## Start compilation in background
+# Start compilation in background
 make all > build.log 2>&1 &
 
-## Start editing source code
+# Start editing source code
 vim main.c
-## Stop editor (Ctrl+Z)
+# Stop editor (Ctrl+Z)
 
-## Check build progress
+# Check build progress
 fg %make
-## Stop build monitoring (Ctrl+Z)
+# Stop build monitoring (Ctrl+Z)
 
-## Return to editing
+# Return to editing
 fg %vim
 ```
 
 3. 대화형 디버깅 세션
 
 ```bash
-## Start debugger
+# Start debugger
 gdb ./myprogram
-## Stop debugger (Ctrl+Z)
+# Stop debugger (Ctrl+Z)
 
-## Check core dumps or logs
+# Check core dumps or logs
 ls -la core.*
 
-## Return to debugger
+# Return to debugger
 fg %gdb
 ```
 
 4. 여러 터미널 및 세션 간 작업 관리:
 
 ```bash
-## Start SSH session
+# Start SSH session
 ssh user@remote-server
-## Stop SSH (Ctrl+Z)
+# Stop SSH (Ctrl+Z)
 
-## Do local work
+# Do local work
 ps aux | grep myprocess
 
-## Return to SSH session
+# Return to SSH session
 fg %ssh
 ```
 
@@ -11664,22 +11523,22 @@ fg %ssh
 1. 여러 중지된 작업 간 전환
 
 ```bash
-## Start several editors
+# Start several editors
 vim file1.txt
-## Ctrl+Z
+# Ctrl+Z
 vim file2.txt
-## Ctrl+Z
+# Ctrl+Z
 nano file3.txt
-## Ctrl+Z
+# Ctrl+Z
 
-## Check all jobs
+# Check all jobs
 jobs
 
-## Switch between them
+# Switch between them
 fg %1    # vim file1.txt
-## Ctrl+Z
+# Ctrl+Z
 fg %2    # vim file2.txt
-## Ctrl+Z
+# Ctrl+Z
 fg %3    # nano file3.txt
 ```
 
@@ -11687,17 +11546,17 @@ fg %3    # nano file3.txt
 
 ```bash
 #!/bin/bash
-## Start background monitoring
+# Start background monitoring
 tail -f /var/log/syslog &
 MONITOR_PID=$!
 
-## Do main work
+# Do main work
 ./main_script.sh
 
-## Bring monitor to foreground for review
+# Bring monitor to foreground for review
 fg %tail
 
-## Or kill it
+# Or kill it
 kill $MONITOR_PID
 ```
 
@@ -11728,7 +11587,6 @@ kill $MONITOR_PID
 > - 백그라운드 작업은 포그라운드에 없어도 계속 실행된다
 >
 
-
 ## 오류 처리
 
 `fg` 사용 시 자주 발생하는 문제:
@@ -11745,12 +11603,12 @@ kill $MONITOR_PID
 4. 출력 리다이렉트: 간섭을 피하도록 백그라운드 작업의 출력을 리다이렉트하라
 
 ```bash
-## Good practice
+# Good practice
 tail -f /var/log/messages > monitor.out 2>&1 &
 vim script.sh
-## Ctrl+Z
+# Ctrl+Z
 fg %tail  # Review logs
-## Ctrl+Z
+# Ctrl+Z
 fg %vim   # Continue editing
 ```
 
@@ -11818,7 +11676,6 @@ sys     0m0.567s
 
 ## 예시
 
-
 ```bash
 time ls -la                               # 간단한 명령어 실행 시간 측정
 time ./my_script.sh                       # 스크립트 실행 시간 측정
@@ -11829,7 +11686,6 @@ time -v python large_calculation.py       # 상세 시간 측정 정보 출력
 ```
 
 ## 고급 사용법
-
 
 ```bash
 time (command1 && command2 && command3)                                # 여러 명령어 실행 시간 측정
@@ -11979,7 +11835,6 @@ sys     0m0.789s    # 시스템 모드에서 사용한 CPU 시간(0.789초)
 > ```
 >
 
-
 ## 사용 사례
 
 - 성능 최적화: 느린 작업을 식별한다.
@@ -11998,9 +11853,7 @@ sys     0m0.789s    # 시스템 모드에서 사용한 CPU 시간(0.789초)
 > - 파일 작업 시간을 측정할 때는 시스템 캐시를 고려한다.
 >
 
-
 ## 다른 도구와 함께 사용하기
-
 
 ```bash
 time nice -n 10 ./cpu_intensive_task         # `nice`와 함께 우선순위를 제어한다.
@@ -12119,7 +11972,6 @@ export EDITOR="vim"
 export VISUAL="code"
 ```
 
-
 ```bash
 export LANG="en_US.UTF-8"                        # `LANG` 시스템 언어 및 로케일
 export PS1="\u@\h:\w\$ "                         # `PS1` 기본 프롬프트 문자열
@@ -12179,7 +12031,7 @@ echo 'export MY_VAR="permanent_value"' >> ~/.zshrc
 3. 시스템 전체 `/etc/environment` 또는 `/etc/profile`
 
 ```bash
-## /etc/environment
+# /etc/environment
 MY_GLOBAL_VAR="system_wide_value"
 ```
 
@@ -12196,12 +12048,12 @@ echo $MY_VAR
 2. 변수의 범위를 확인한다.
 
 ```bash
-## 지역 변수
+# 지역 변수
 MY_LOCAL="test"
 bash -c 'echo $MY_LOCAL'  # 빈 출력
 
 
-## 내보낸 변수
+# 내보낸 변수
 export MY_EXPORTED="test"
 bash -c 'echo $MY_EXPORTED'  # "test" 출력
 ```
@@ -12264,17 +12116,16 @@ validate_and_export "API_KEY" "your-secret-key"
 > - `PATH`와 같은 일부 변수는 기존 값을 대체하지 말고 뒤에 추가하는 것이 좋다.
 >
 
-
 ## 보안 고려 사항
 
 1. export에 민감한 데이터를 직접 포함하지 않기
 
 ```bash
-## 잘못된 방법
+# 잘못된 방법
 export PASSWORD="secret123"
 
 
-## 더 나은 방법 - 보안 파일에서 읽거나 입력받기
+# 더 나은 방법 - 보안 파일에서 읽거나 입력받기
 read -s -p "비밀번호를 입력하십시오: " PASSWORD
 export PASSWORD
 ```
@@ -12282,7 +12133,7 @@ export PASSWORD
 2. 민감한 작업에는 임시 export 사용
 
 ```bash
-## 임시로 export
+# 임시로 export
 export TEMP_TOKEN="secret"
 my_command_that_needs_token
 unset TEMP_TOKEN  # 정리
@@ -12314,11 +12165,11 @@ ufw [options] command [parameters]
 ## 설치
 
 ```bash
-## Ubuntu/Debian
+# Ubuntu/Debian
 sudo apt update && sudo apt install ufw
 
 
-## UFW 설치 여부 확인
+# UFW 설치 여부 확인
 which ufw
 ```
 
@@ -12327,15 +12178,15 @@ which ufw
 ### UFW 활성화 및 비활성화
 
 ```bash
-## UFW 활성화
+# UFW 활성화
 sudo ufw enable
 
 
-## UFW 비활성화
+# UFW 비활성화
 sudo ufw disable
 
 
-## UFW 상태 확인
+# UFW 상태 확인
 sudo ufw status
 sudo ufw status verbose
 sudo ufw status numbered
@@ -12348,40 +12199,40 @@ sudo ufw status numbered
 1. 특정 포트 허용
 
 ```bash
-## SSH 허용 (포트 22)
+# SSH 허용 (포트 22)
 sudo ufw allow 22
 sudo ufw allow ssh
 
 
-## HTTP 허용 (포트 80)
+# HTTP 허용 (포트 80)
 sudo ufw allow 80
 sudo ufw allow http
 
 
-## HTTPS 허용 (포트 443)
+# HTTPS 허용 (포트 443)
 sudo ufw allow 443
 sudo ufw allow https
 
 
-## 사용자 지정 포트 허용
+# 사용자 지정 포트 허용
 sudo ufw allow 8080
 ```
 
 2. 특정 포트 거부
 
 ```bash
-## 포트 80 거부
+# 포트 80 거부
 sudo ufw deny 80
 
 
-## 특정 IP에서의 SSH 접근 거부
+# 특정 IP에서의 SSH 접근 거부
 sudo ufw deny from 192.168.1.100 to any port 22
 ```
 
 3. 서비스 이름으로 허용 또는 거부
 
 ```bash
-## 일반적인 서비스 허용
+# 일반적인 서비스 허용
 sudo ufw allow ssh
 sudo ufw allow http
 sudo ufw allow https
@@ -12394,11 +12245,11 @@ sudo ufw allow smtp
 ### 포트 범위
 
 ```bash
-## Allow port range
+# Allow port range
 sudo ufw allow 1000:2000/tcp
 sudo ufw allow 1000:2000/udp
 
-## Allow specific protocol
+# Allow specific protocol
 sudo ufw allow 53/udp  # DNS
 sudo ufw allow 53/tcp  # DNS over TCP
 ```
@@ -12408,33 +12259,33 @@ sudo ufw allow 53/tcp  # DNS over TCP
 1. 특정 IP 주소 허용/거부
 
 ```bash
-## 특정 IP 허용
+# 특정 IP 허용
 sudo ufw allow from 192.168.1.100
 
-## 특정 IP 거부
+# 특정 IP 거부
 sudo ufw deny from 192.168.1.50
 
-## 서브넷 허용
+# 서브넷 허용
 sudo ufw allow from 192.168.1.0/24
 ```
 
 2. 특정 포트에 대한 IP 허용
 
 ```bash
-## 특정 IP에 SSH 허용
+# 특정 IP에 SSH 허용
 sudo ufw allow from 192.168.1.100 to any port 22
 
-## 웹 서버에 서브넷 허용
+# 웹 서버에 서브넷 허용
 sudo ufw allow from 10.0.0.0/8 to any port 80
 ```
 
 ### 인터페이스별 규칙
 
 ```bash
-## 특정 인터페이스에서 허용
+# 특정 인터페이스에서 허용
 sudo ufw allow in on eth0 to any port 80
 
-## 특정 인터페이스에서 아웃바운드 허용
+# 특정 인터페이스에서 아웃바운드 허용
 sudo ufw allow out on eth1 to any port 443
 ```
 
@@ -12443,23 +12294,23 @@ sudo ufw allow out on eth1 to any port 443
 ### 규칙 목록
 
 ```bash
-## 상태 및 규칙 표시
+# 상태 및 규칙 표시
 sudo ufw status
 
-## 번호가 매겨진 규칙 표시
+# 번호가 매겨진 규칙 표시
 sudo ufw status numbered
 
-## 상세 상태 표시
+# 상세 상태 표시
 sudo ufw status verbose
 ```
 
 ### 규칙 삭제
 
 ```bash
-## 규칙 번호로 삭제
+# 규칙 번호로 삭제
 sudo ufw delete 3
 
-## 규칙을 지정하여 삭제
+# 규칙을 지정하여 삭제
 sudo ufw delete allow 80
 sudo ufw delete allow from 192.168.1.100
 ```
@@ -12467,19 +12318,19 @@ sudo ufw delete allow from 192.168.1.100
 ### 규칙 삽입
 
 ```bash
-## 특정 위치에 규칙 삽입
+# 특정 위치에 규칙 삽입
 sudo ufw insert 1 allow from 192.168.1.0/24
 ```
 
 ## 기본 정책
 
 ```bash
-## 기본 정책 설정
+# 기본 정책 설정
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw default deny forward
 
-## 현재 기본 설정 확인
+# 현재 기본 설정 확인
 sudo ufw status verbose
 ```
 
@@ -12488,10 +12339,10 @@ sudo ufw status verbose
 ### 사용 가능한 프로필 목록
 
 ```bash
-## 애플리케이션 프로필 목록
+# 애플리케이션 프로필 목록
 sudo ufw app list
 
-## 프로필 정보 표시
+# 프로필 정보 표시
 sudo ufw app info OpenSSH
 sudo ufw app info "Apache Full"
 ```
@@ -12499,12 +12350,12 @@ sudo ufw app info "Apache Full"
 ### 애플리케이션 프로필 사용
 
 ```bash
-## 애플리케이션 허용
+# 애플리케이션 허용
 sudo ufw allow OpenSSH
 sudo ufw allow "Apache Full"
 sudo ufw allow "Nginx Full"
 
-## 주요 애플리케이션 프로필
+# 주요 애플리케이션 프로필
 sudo ufw allow "OpenSSH"
 sudo ufw allow "Apache"
 sudo ufw allow "Apache Secure"
@@ -12516,28 +12367,28 @@ sudo ufw allow "Nginx Full"
 ## 로깅
 
 ```bash
-## 로깅 활성화
+# 로깅 활성화
 sudo ufw logging on
 
-## 로그 레벨 설정
+# 로그 레벨 설정
 sudo ufw logging low
 sudo ufw logging medium
 sudo ufw logging high
 
-## 로깅 비활성화
+# 로깅 비활성화
 sudo ufw logging off
 
-## 로그 확인
+# 로그 확인
 sudo tail -f /var/log/ufw.log
 ```
 
 ## 초기화 및 다시 로드
 
 ```bash
-## 모든 규칙을 기본값으로 리셋
+# 모든 규칙을 기본값으로 리셋
 sudo ufw --force reset
 
-## UFW 새로고침
+# UFW 새로고침
 sudo ufw reload
 ```
 
@@ -12546,7 +12397,7 @@ sudo ufw reload
 ### 기본 웹 서버 설정
 
 ```bash
-## SSH, HTTP 및 HTTPS 허용
+# SSH, HTTP 및 HTTPS 허용
 sudo ufw allow ssh
 sudo ufw allow http
 sudo ufw allow https
@@ -12556,7 +12407,7 @@ sudo ufw enable
 ### 데이터베이스 서버(MySQL)
 
 ```bash
-## 애플리케이션 서버에서만 MySQL 허용
+# 애플리케이션 서버에서만 MySQL 허용
 sudo ufw allow from 192.168.1.10 to any port 3306
 sudo ufw allow from 192.168.1.11 to any port 3306
 ```
@@ -12564,7 +12415,7 @@ sudo ufw allow from 192.168.1.11 to any port 3306
 ### 개발 서버
 
 ```bash
-## 주요 개발 포트 허용
+# 주요 개발 포트 허용
 sudo ufw allow 3000  # Node.js
 sudo ufw allow 8000  # Django
 sudo ufw allow 5000  # Flask
@@ -12574,7 +12425,7 @@ sudo ufw allow 4200  # Angular
 ### 메일 서버
 
 ```bash
-## 메일 서버 포트 허용
+# 메일 서버 포트 허용
 sudo ufw allow smtp      # Port 25
 sudo ufw allow 587/tcp   # SMTP submission
 sudo ufw allow 993/tcp   # IMAPS
@@ -12584,7 +12435,7 @@ sudo ufw allow 995/tcp   # POP3S
 ### DNS 서버
 
 ```bash
-## DNS 트래픽 허용
+# DNS 트래픽 허용
 sudo ufw allow 53/tcp
 sudo ufw allow 53/udp
 ```
@@ -12625,7 +12476,6 @@ sudo ufw allow 53/udp
 > ```
 >
 
-
 **[주의] 문제 해결**
 >
 > ### 현재 규칙 확인
@@ -12654,13 +12504,12 @@ sudo ufw allow 53/udp
 > ```
 >
 
-
 ## 고급 설정
 
 ### 사용자 지정 규칙 파일
 
 ```bash
-## UFW 규칙 직접 편집
+# UFW 규칙 직접 편집
 sudo vim /etc/ufw/user.rules
 sudo vim /etc/ufw/user6.rules
 ```
@@ -12668,7 +12517,7 @@ sudo vim /etc/ufw/user6.rules
 ### 속도 제한
 
 ```bash
-## IP당 연결 제한
+# IP당 연결 제한
 sudo ufw limit ssh
 sudo ufw limit 80/tcp
 ```
@@ -12676,7 +12525,7 @@ sudo ufw limit 80/tcp
 ### 포트 전달
 
 ```bash
-## IP 포워딩 활성화
+# IP 포워딩 활성화
 echo 'net.ipv4.ip_forward=1' | sudo tee -a /etc/ufw/sysctl.conf
 
 /etc/ufw/before.rules에 NAT 규칙 추가
@@ -12687,18 +12536,18 @@ echo 'net.ipv4.ip_forward=1' | sudo tee -a /etc/ufw/sysctl.conf
 ### Docker 통합
 
 ```bash
-## Docker 컨테이너 허용
+# Docker 컨테이너 허용
 sudo ufw allow from 172.17.0.0/16
 
-## Docker 우회 차단(/etc/ufw/after.rules)
+# Docker 우회 차단(/etc/ufw/after.rules)
 ```
 
 ### Fail2ban 통합
 
 ```bash
-## UFW와 fail2ban 연동
+# UFW와 fail2ban 연동
 sudo apt install fail2ban
-## UFW 액션을 사용하도록 fail2ban 설정
+# UFW 액션을 사용하도록 fail2ban 설정
 ```
 
 **[참고] 중요 참고 사항**
@@ -12711,11 +12560,10 @@ sudo apt install fail2ban
 > - 원격에서 UFW를 활성화하기 전에 SSH 액세스 규칙을 먼저 추가한다.
 >
 
-
 ## 빠른 참조
 
 ```bash
-## 주요 필수 명령어
+# 주요 필수 명령어
 sudo ufw enable                    # Enable firewall
 sudo ufw status                    # Check status
 sudo ufw allow 22                  # Allow SSH
@@ -12742,18 +12590,18 @@ traceroute [options] destination
 ## 설치
 
 ```bash
-## Ubuntu/Debian
+# Ubuntu/Debian
 sudo apt update && sudo apt install traceroute
 
-## CentOS/RHEL/Fedora
+# CentOS/RHEL/Fedora
 sudo yum install traceroute
-## or
+# or
 sudo dnf install traceroute
 
-## macOS (usually pre-installed)
+# macOS (usually pre-installed)
 traceroute
 
-## 설치 여부 확인
+# 설치 여부 확인
 which traceroute
 ```
 
@@ -12797,7 +12645,6 @@ traceroute 208.67.222.222
 
 ## 예시
 
-
 ```bash
 traceroute google.com          # 기본 traceroute
 traceroute -n google.com       # IP 주소만 표시(DNS 확인 안 함)
@@ -12834,22 +12681,21 @@ traceroute to google.com (172.217.164.174), 30 hops max, 60 byte packets
 ## 일반적인 사용 사례
 
 ```bash
-## 패킷이 손실되는 위치 확인
+# 패킷이 손실되는 위치 확인
 traceroute -n problematic-server.com
 
-## 서로 다른 목적지 경로 비교
+# 서로 다른 목적지 경로 비교
 traceroute server1.com
 traceroute server2.com
 ```
 
-
 ### 성능 분석
 
 ```bash
-## 속도가 느린 홉 식별
+# 속도가 느린 홉 식별
 traceroute -w 10 slow-website.com
 
-## 여러 지역에 대한 지연 시간 확인
+# 여러 지역에 대한 지연 시간 확인
 traceroute eu-server.com
 traceroute us-server.com
 traceroute asia-server.com
@@ -12858,17 +12704,17 @@ traceroute asia-server.com
 ### 네트워크 보안 분석
 
 ```bash
-## 트래픽이 예기치 않은 국가를 거치는지 확인
+# 트래픽이 예기치 않은 국가를 거치는지 확인
 traceroute -n suspicious-site.com
 
-## VPN 라우팅 검증
+# VPN 라우팅 검증
 traceroute -n whatismyip.com
 ```
 
 ### ISP 경로 분석
 
 ```bash
-## ISP 라우팅 결정 확인
+# ISP 라우팅 결정 확인
 traceroute -n 8.8.8.8
 traceroute -n 1.1.1.1
 traceroute -n 208.67.222.222
@@ -12879,7 +12725,7 @@ traceroute -n 208.67.222.222
 ### TCP Traceroute (tcptraceroute)
 
 ```bash
-## tcptraceroute 설치
+# tcptraceroute 설치
 sudo apt install tcptraceroute
 
 웹 서버 경로로 TCP 추적
@@ -12890,10 +12736,10 @@ sudo tcptraceroute -n github.com 443
 ### MTR (My TraceRoute)
 
 ```bash
-## mtr 설치
+# mtr 설치
 sudo apt install mtr
 
-## 통계 정보가 포함된 지속적인 Traceroute
+# 통계 정보가 포함된 지속적인 Traceroute
 mtr google.com
 mtr -n google.com    # No DNS resolution
 mtr -r google.com    # Report mode
@@ -12902,7 +12748,7 @@ mtr -r google.com    # Report mode
 ### Paris Traceroute
 
 ```bash
-## 로드 밸런싱 네트워크에서 더 정확함
+# 로드 밸런싱 네트워크에서 더 정확함
 sudo apt install paris-traceroute
 paris-traceroute google.com
 ```
@@ -12920,11 +12766,11 @@ traceroute -6 ipv6.google.com
 ### Visual Traceroute Tools
 
 ```bash
-## 웹 기반 시각적 Traceroute
-## 방문: traceroute-online.com
-## 또는 GUI 버전 mtr 사용
+# 웹 기반 시각적 Traceroute
+# 방문: traceroute-online.com
+# 또는 GUI 버전 mtr 사용
 
-## GUI용 mtr-gtk 설치
+# GUI용 mtr-gtk 설치
 sudo apt install mtr-gtk
 mtr-gtk
 ```
@@ -12934,24 +12780,24 @@ mtr-gtk
 ### 문제 식별
 
 ```bash
-## 특정 홉에서의 높은 지연 시간
-## 응답 시간의 급격한 증가 확인
+# 특정 홉에서의 높은 지연 시간
+# 응답 시간의 급격한 증가 확인
 
-## 패킷 손실
+# 패킷 손실
 * * * 응답 확인
 
-## 비대칭 라우팅
-## 패킷별로 서로 다른 경로 사용
+# 비대칭 라우팅
+# 패킷별로 서로 다른 경로 사용
 ```
 
 ### 지리적 분석
 
 ```bash
-## 홉 위치를 식별하기 위해 whois 사용
+# 홉 위치를 식별하기 위해 whois 사용
 whois 203.0.113.1
 
-## 온라인 IP 위치 정보 서비스 사용
-## 경로를 지리적으로 매핑
+# 온라인 IP 위치 정보 서비스 사용
+# 경로를 지리적으로 매핑
 ```
 
 **[주의] 일반적인 문제 해결**
@@ -12988,16 +12834,15 @@ whois 203.0.113.1
 > ```
 >
 
-
 ## 보안 고려 사항
 
 ### 정보 노출
 
 ```bash
-## Traceroute는 네트워크 토폴로지를 드러냄
-## 결과를 공개적으로 공유할 때 주의
+# Traceroute는 네트워크 토폴로지를 드러냄
+# 결과를 공개적으로 공유할 때 주의
 
-## 내부 호스트 이름을 노출하지 않으려면 -n 사용
+# 내부 호스트 이름을 노출하지 않으려면 -n 사용
 traceroute -n destination
 ```
 
@@ -13028,7 +12873,7 @@ done
 
 ```bash
 #!/bin/bash
-## 경로 변경 모니터링
+# 경로 변경 모니터링
 while true; do
     traceroute -n google.com > "/tmp/trace_$(date +%s).txt"
     sleep 3600  # Check every hour
@@ -13039,12 +12884,12 @@ done
 
 ```bash
 #!/bin/bash
-## 서로 다른 위치에서의 경로 비교
+# 서로 다른 위치에서의 경로 비교
 echo "Route from current location:"
 traceroute -n $1
 
 echo "Route from VPN:"
-## VPN 연결 후 다시 실행
+# VPN 연결 후 다시 실행
 ```
 
 ## 대체 명령
@@ -13059,7 +12904,7 @@ pathping google.com
 ### mtr (더 나은 대안)
 
 ```bash
-## 지속적 모니터링
+# 지속적 모니터링
 mtr --report google.com
 mtr --report-cycles 10 google.com
 ```
@@ -13076,23 +12921,23 @@ sudo hping3 -T -p 80 -c 3 google.com
 ### traceroute 속도 향상
 
 ```bash
-## 홉당 프로브 수 감소
+# 홉당 프로브 수 감소
 traceroute -q 1 google.com
 
-## 최대 홉 수 감소
+# 최대 홉 수 감소
 traceroute -m 15 google.com
 
-## DNS 이름 확인 건너뛰기
+# DNS 이름 확인 건너뛰기
 traceroute -n google.com
 ```
 
 ### 상세 분석
 
 ```bash
-## 정확성을 위한 더 많은 프로브 전송
+# 정확성을 위한 더 많은 프로브 전송
 traceroute -q 5 google.com
 
-## 느린 링크를 위한 더 긴 타임아웃
+# 느린 링크를 위한 더 긴 타임아웃
 traceroute -w 15 google.com
 ```
 
@@ -13110,15 +12955,14 @@ traceroute -w 15 google.com
 > 자세한 내용은 `man traceroute` 매뉴얼을 참조하라.
 >
 
-
 ## `nmcli` 명령
 
-`nmcli` 명령은 네트워크를 처리하는 데몬인 NetworkManager를 명령줄에서 제어하여 네트워크 연결을 관리하는 데 사용된다. 
-이 명령은 Network Manager Command Line Interface의 약자이다. 
+`nmcli` 명령은 네트워크를 처리하는 데몬인 NetworkManager를 명령줄에서 제어하여 네트워크 연결을 관리하는 데 사용된다.
+이 명령은 Network Manager Command Line Interface의 약자이다.
 
 ### 설치
 
-대부분의 Linux 배포판에는 `nmcli` 명령이 기본으로 설치되어 있다. 시스템에 설치되어 있는지 확인하려면 다음을 입력한다: 
+대부분의 Linux 배포판에는 `nmcli` 명령이 기본으로 설치되어 있다. 시스템에 설치되어 있는지 확인하려면 다음을 입력한다:
 
 ```bash
 nmcli --version
@@ -13132,7 +12976,7 @@ Ubuntu 또는 Debian:
 sudo apt install network manager
 ```
 
-이 명령은 시스템에 NetworkManager를 설치한다. 
+이 명령은 시스템에 NetworkManager를 설치한다.
 이제 네트워크 관리 서비스를 시작해야 한다.
 
 ```bash
@@ -13166,7 +13010,6 @@ sudo systemctl start NetworkManager
 ```
 
 ### 예시
-
 
 ```bash
 nmcli device wifi list                                          # 사용 가능한 모든 Wi-Fi 네트워크 나열
@@ -13279,39 +13122,39 @@ nmcli [OPTIONS...] { help | general | networking | radio | connection | device |
 ### 비파괴 읽기 테스트 (기본)
 
 ```bash
-## 기본 비파괴 읽기 검사
+# 기본 비파괴 읽기 검사
 sudo badblocks -sv /dev/sdb
 ```
 
 ```bash
-## 쓰기 테스트 (모든 데이터가 삭제되므로 사전 백업 필수!)
-## Make sure to backup first!
+# 쓰기 테스트 (모든 데이터가 삭제되므로 사전 백업 필수!)
+# Make sure to backup first!
 sudo badblocks -wsv /dev/sdb
 
-## 다회차 파괴적 테스트
+# 다회차 파괴적 테스트
 sudo badblocks -wsv -p 3 /dev/sdb
 ```
 
 ### 특정 범위 테스트
 
 ```bash
-## Test blocks 1000 to 2000
+# Test blocks 1000 to 2000
 sudo badblocks -sv /dev/sdb 2000 1000
 
-## Test first 1GB (assuming 4K blocks)
+# Test first 1GB (assuming 4K blocks)
 sudo badblocks -sv -b 4096 /dev/sdb 262144 0
 ```
 
 ### fsck 통합
 
 ```bash
-## Create bad blocks file
+# Create bad blocks file
 sudo badblocks -sv -o /tmp/badblocks /dev/sdb1
 
-## Use with fsck to mark bad blocks
+# Use with fsck to mark bad blocks
 sudo fsck.ext4 -l /tmp/badblocks /dev/sdb1
 
-## For new filesystem
+# For new filesystem
 sudo mke2fs -l /tmp/badblocks /dev/sdb1
 ```
 
@@ -13320,16 +13163,16 @@ sudo mke2fs -l /tmp/badblocks /dev/sdb1
 ### 블록 크기 선택
 
 ```bash
-## 1KB blocks (default)
+# 1KB blocks (default)
 sudo badblocks -b 1024 /dev/sdb
 
-## 4KB blocks (common for modern drives)
+# 4KB blocks (common for modern drives)
 sudo badblocks -b 4096 /dev/sdb
 
-## 512 byte blocks (traditional sector size)
+# 512 byte blocks (traditional sector size)
 sudo badblocks -b 512 /dev/sdb
 
-## Match filesystem block size
+# Match filesystem block size
 sudo tune2fs -l /dev/sdb1 | grep "Block size"
 sudo badblocks -b 4096 /dev/sdb1
 ```
@@ -13339,26 +13182,26 @@ sudo badblocks -b 4096 /dev/sdb1
 ### 쓰기 테스트 패턴
 
 ```bash
-## Alternating pattern (0xaa = 10101010)
+# Alternating pattern (0xaa = 10101010)
 sudo badblocks -w -t 0xaa /dev/sdb
 
-## All ones pattern
+# All ones pattern
 sudo badblocks -w -t 0xff /dev/sdb
 
-## All zeros pattern
+# All zeros pattern
 sudo badblocks -w -t 0x00 /dev/sdb
 
-## Random pattern
+# Random pattern
 sudo badblocks -w -t random /dev/sdb
 ```
 
 ### 여러 패턴
 
 ```bash
-## Test with multiple patterns
+# Test with multiple patterns
 sudo badblocks -w -t 0xaa -t 0x55 -t 0xff -t 0x00 /dev/sdb
 
-## Four-pass test with different patterns
+# Four-pass test with different patterns
 sudo badblocks -wsv -p 4 -t 0xaa -t 0x55 -t 0xff -t 0x00 /dev/sdb
 ```
 
@@ -13367,26 +13210,26 @@ sudo badblocks -wsv -p 4 -t 0xaa -t 0x55 -t 0xff -t 0x00 /dev/sdb
 ### 표준 출력
 
 ```bash
-## Basic output (just bad block numbers)
+# Basic output (just bad block numbers)
 sudo badblocks /dev/sdb
 
-## Verbose output with details
+# Verbose output with details
 sudo badblocks -v /dev/sdb
 
-## Progress indicator
+# Progress indicator
 sudo badblocks -s /dev/sdb
 ```
 
 ### 결과를 파일에 저장
 
 ```bash
-## Save bad blocks list
+# Save bad blocks list
 sudo badblocks -o badblocks.txt /dev/sdb
 
-## Append to existing file
+# Append to existing file
 sudo badblocks -o badblocks.txt /dev/sdb >> all_badblocks.txt
 
-## Save with verbose output to different files
+# Save with verbose output to different files
 sudo badblocks -v -o badblocks.txt /dev/sdb 2> scan_log.txt
 ```
 
@@ -13395,42 +13238,42 @@ sudo badblocks -v -o badblocks.txt /dev/sdb 2> scan_log.txt
 ### 기존 하드 드라이브
 
 ```bash
-## Standard test for HDDs
+# Standard test for HDDs
 sudo badblocks -sv /dev/sda
 
-## Thorough test with multiple passes
+# Thorough test with multiple passes
 sudo badblocks -wsv -p 4 /dev/sda
 ```
 
 ### 솔리드 스테이트 드라이브
 
 ```bash
-## Read-only test (preferred for SSDs)
+# Read-only test (preferred for SSDs)
 sudo badblocks -sv /dev/sdb
 
-## Non-destructive test
+# Non-destructive test
 sudo badblocks -nsv /dev/sdb
 
-## Avoid excessive write tests on SSDs
+# Avoid excessive write tests on SSDs
 ```
 
 ### USB 드라이브
 
 ```bash
-## Test USB drive
+# Test USB drive
 sudo badblocks -sv /dev/sdc
 
-## Fast test for quick verification
+# Fast test for quick verification
 sudo badblocks -sv -c 65536 /dev/sdc
 ```
 
 ### SD 카드
 
 ```bash
-## Test SD card
+# Test SD card
 sudo badblocks -sv /dev/mmcblk0
 
-## Write test for fake capacity detection
+# Write test for fake capacity detection
 sudo badblocks -wsv /dev/mmcblk0
 ```
 
@@ -13439,23 +13282,23 @@ sudo badblocks -wsv /dev/mmcblk0
 ### ext2/ext3/ext4
 
 ```bash
-## Create filesystem with bad block check
+# Create filesystem with bad block check
 sudo mke2fs -c /dev/sdb1
 
-## Check existing filesystem
+# Check existing filesystem
 sudo fsck.ext4 -c /dev/sdb1
 
-## Thorough check
+# Thorough check
 sudo fsck.ext4 -cc /dev/sdb1
 ```
 
 ### e2fsck와 함께 사용
 
 ```bash
-## Create bad blocks list
+# Create bad blocks list
 sudo badblocks -sv -o /tmp/badblocks /dev/sdb1
 
-## Apply to filesystem
+# Apply to filesystem
 sudo e2fsck -l /tmp/badblocks /dev/sdb1
 ```
 
@@ -13464,7 +13307,7 @@ sudo e2fsck -l /tmp/badblocks /dev/sdb1
 ### 예약 점검
 
 ```bash
-## Create script for regular checking
+# Create script for regular checking
 #!/bin/bash
 DEVICE="/dev/sdb"
 LOGFILE="/var/log/badblocks_$(date +%Y%m%d).log"
@@ -13479,10 +13322,10 @@ fi
 ### SMART 통합
 
 ```bash
-## Check SMART status first
+# Check SMART status first
 sudo smartctl -a /dev/sdb
 
-## Run badblocks if SMART shows issues
+# Run badblocks if SMART shows issues
 sudo smartctl -t short /dev/sdb
 sleep 300
 sudo smartctl -a /dev/sdb
@@ -13494,26 +13337,26 @@ sudo badblocks -sv /dev/sdb
 ### 속도 최적화
 
 ```bash
-## Increase block count for faster scanning
+# Increase block count for faster scanning
 sudo badblocks -c 65536 /dev/sdb
 
-## Use larger block size
+# Use larger block size
 sudo badblocks -b 4096 -c 16384 /dev/sdb
 
-## Combine options for maximum speed
+# Combine options for maximum speed
 sudo badblocks -sv -b 4096 -c 65536 /dev/sdb
 ```
 
 ### 시스템 영향
 
 ```bash
-## Run with lower priority
+# Run with lower priority
 sudo nice -n 19 badblocks -sv /dev/sdb
 
-## Limit I/O impact
+# Limit I/O impact
 sudo ionice -c 3 badblocks -sv /dev/sdb
 
-## Combine nice and ionice
+# Combine nice and ionice
 sudo nice -n 19 ionice -c 3 badblocks -sv /dev/sdb
 ```
 
@@ -13522,29 +13365,29 @@ sudo nice -n 19 ionice -c 3 badblocks -sv /dev/sdb
 ### 불량 블록 없음
 
 ```bash
-## Output: "Pass completed, 0 bad blocks found."
-## This indicates a healthy drive
+# Output: "Pass completed, 0 bad blocks found."
+# This indicates a healthy drive
 ```
 
 ### 불량 블록 발견
 
 ```bash
-## Output shows block numbers of bad sectors
-## Example:
-## Pass completed, 5 bad blocks found. (0/0/5 errors)
-## 1024
-## 2048
-## 4096
-## 8192
-## 16384
+# Output shows block numbers of bad sectors
+# Example:
+# Pass completed, 5 bad blocks found. (0/0/5 errors)
+# 1024
+# 2048
+# 4096
+# 8192
+# 16384
 ```
 
 ### 블록 번호 이해하기
 
 ```bash
-## Convert block numbers to byte offsets
-## Block 1024 with 4KB block size = 1024 * 4096 = 4,194,304 bytes
-## This helps locate physical position on drive
+# Convert block numbers to byte offsets
+# Block 1024 with 4KB block size = 1024 * 4096 = 4,194,304 bytes
+# This helps locate physical position on drive
 ```
 
 **[주의] 문제 해결**
@@ -13587,33 +13430,32 @@ sudo nice -n 19 ionice -c 3 badblocks -sv /dev/sdb
 > ```
 >
 
-
 ## 안전 고려 사항
 
 ### 데이터 백업
 
 ```bash
-## Always backup before destructive tests
+# Always backup before destructive tests
 sudo dd if=/dev/sdb of=/backup/sdb_backup.img bs=1M
 
-## Or use filesystem-level backup
+# Or use filesystem-level backup
 sudo rsync -av /mount/point/ /backup/location/
 ```
 
 ### 드라이브 상태 평가
 
 ```bash
-## Check SMART data first
+# Check SMART data first
 sudo smartctl -a /dev/sdb
 
-## Look for reallocated sectors
+# Look for reallocated sectors
 sudo smartctl -A /dev/sdb | grep Reallocated
 ```
 
 ### 드라이브 교체 시점
 
 ```bash
-## Replace if:
+# Replace if:
 - Many bad blocks found (>50-100)
 - Bad blocks increasing over time
 - SMART indicates drive failure
@@ -13625,7 +13467,7 @@ sudo smartctl -A /dev/sdb | grep Reallocated
 ### SMART 도구
 
 ```bash
-## Use smartctl for health monitoring
+# Use smartctl for health monitoring
 sudo smartctl -t long /dev/sdb
 sudo smartctl -a /dev/sdb
 ```
@@ -13633,7 +13475,7 @@ sudo smartctl -a /dev/sdb
 ### 제조업체 도구
 
 ```bash
-## Many manufacturers provide specific tools
+# Many manufacturers provide specific tools
 - Western Digital: WD Data Lifeguard
 - Seagate: SeaTools
 - Samsung: Samsung Magician
@@ -13653,7 +13495,6 @@ sudo smartctl -a /dev/sdb
 >
 > 자세한 내용은 `man badblocks` 매뉴얼을 참조하라.
 >
-
 
 ## `fsck` 명령
 
@@ -13678,26 +13519,26 @@ fsck [options] [filesystem...]
 ### 단순 파일 시스템 검사
 
 ```bash
-## Check specific partition
+# Check specific partition
 sudo fsck /dev/sdb1
 
-## Check by mount point
+# Check by mount point
 sudo fsck /home
 
-## Check with verbose output
+# Check with verbose output
 sudo fsck -v /dev/sdb1
 ```
 
 ### 모든 파일 시스템 검사
 
 ```bash
-## Check all file systems in /etc/fstab
+# Check all file systems in /etc/fstab
 sudo fsck -A
 
-## Check all except root
+# Check all except root
 sudo fsck -AR
 
-## Check all with progress
+# Check all with progress
 sudo fsck -AV
 ```
 
@@ -13740,42 +13581,42 @@ sudo fsck -C /dev/sdb1
 ### ext2/ext3/ext4 (e2fsck)
 
 ```bash
-## Check ext4 file system
+# Check ext4 file system
 sudo fsck.ext4 /dev/sdb1
 
-## Force check
+# Force check
 sudo e2fsck -f /dev/sdb1
 
-## Fix bad blocks
+# Fix bad blocks
 sudo e2fsck -c /dev/sdb1
 
-## Thorough check with bad block scan
+# Thorough check with bad block scan
 sudo e2fsck -cc /dev/sdb1
 ```
 
 ### XFS (xfs_repair)
 
 ```bash
-## Check XFS file system (read-only)
+# Check XFS file system (read-only)
 sudo xfs_repair -n /dev/sdb1
 
-## Repair XFS file system
+# Repair XFS file system
 sudo xfs_repair /dev/sdb1
 
-## Verbose repair
+# Verbose repair
 sudo xfs_repair -v /dev/sdb1
 ```
 
 ### FAT (fsck.fat)
 
 ```bash
-## Check FAT32 file system
+# Check FAT32 file system
 sudo fsck.fat /dev/sdb1
 
-## Repair FAT32
+# Repair FAT32
 sudo fsck.fat -r /dev/sdb1
 
-## Verbose check
+# Verbose check
 sudo fsck.fat -v /dev/sdb1
 ```
 
@@ -13784,13 +13625,13 @@ sudo fsck.fat -v /dev/sdb1
 ### 마운트 전 확인
 
 ```bash
-## Always check before mounting suspicious drives
+# Always check before mounting suspicious drives
 sudo fsck -n /dev/sdb1
 
-## If clean, mount normally
+# If clean, mount normally
 sudo mount /dev/sdb1 /mnt/usb
 
-## If errors found, repair first
+# If errors found, repair first
 sudo fsck -y /dev/sdb1
 sudo mount /dev/sdb1 /mnt/usb
 ```
@@ -13798,28 +13639,28 @@ sudo mount /dev/sdb1 /mnt/usb
 ### 충돌 후 시스템 복구
 
 ```bash
-## Boot from live CD/USB
-## Check root file system
+# Boot from live CD/USB
+# Check root file system
 sudo fsck -f /dev/sda1
 
-## Check other partitions
+# Check other partitions
 sudo fsck -f /dev/sda2
 sudo fsck -f /dev/sda3
 
-## Reboot if repairs were made
+# Reboot if repairs were made
 sudo reboot
 ```
 
 ### 예약 유지 관리
 
 ```bash
-## Force check on all file systems
+# Force check on all file systems
 sudo fsck -Af
 
-## Check with automatic repair
+# Check with automatic repair
 sudo fsck -Ap
 
-## Check with progress indicators
+# Check with progress indicators
 sudo fsck -AVC
 ```
 
@@ -13828,39 +13669,39 @@ sudo fsck -AVC
 ### 읽기 전용 확인
 
 ```bash
-## Check without making changes
+# Check without making changes
 sudo fsck -n /dev/sdb1
 
-## Verbose read-only check
+# Verbose read-only check
 sudo fsck -nv /dev/sdb1
 
-## Generate report only
+# Generate report only
 sudo fsck -n /dev/sdb1 > fsck_report.txt 2>&1
 ```
 
 ### 자동 복구
 
 ```bash
-## Repair automatically (dangerous!)
+# Repair automatically (dangerous!)
 sudo fsck -y /dev/sdb1
 
-## Safer automatic repair
+# Safer automatic repair
 sudo fsck -p /dev/sdb1
 
-## Batch mode for multiple file systems
+# Batch mode for multiple file systems
 sudo fsck -Ap
 ```
 
 ### 대화형 복구
 
 ```bash
-## Interactive mode (default)
+# Interactive mode (default)
 sudo fsck /dev/sdb1
 
-## Ask before each fix
+# Ask before each fix
 sudo fsck -r /dev/sdb1
 
-## Show detailed information
+# Show detailed information
 sudo fsck -rv /dev/sdb1
 ```
 
@@ -13869,38 +13710,38 @@ sudo fsck -rv /dev/sdb1
 ### 자동 검사
 
 ```bash
-## Configure automatic checks in /etc/fstab
-## Sixth field controls fsck behavior:
-## 0 = no check
-## 1 = check first (root filesystem)
-## 2 = check after root filesystem
+# Configure automatic checks in /etc/fstab
+# Sixth field controls fsck behavior:
+# 0 = no check
+# 1 = check first (root filesystem)
+# 2 = check after root filesystem
 
-## Example /etc/fstab entry:
-## /dev/sda1 / ext4 defaults 1 1
-## /dev/sda2 /home ext4 defaults 1 2
+# Example /etc/fstab entry:
+# /dev/sda1 / ext4 defaults 1 1
+# /dev/sda2 /home ext4 defaults 1 2
 ```
 
 ### 다음 부팅 시 강제 검사
 
 ```bash
-## Create forcefsck file (traditional method)
+# Create forcefsck file (traditional method)
 sudo touch /forcefsck
 
-## Or use tune2fs for ext filesystems
+# Or use tune2fs for ext filesystems
 sudo tune2fs -C 1 -c 1 /dev/sda1
 
-## Set maximum mount count
+# Set maximum mount count
 sudo tune2fs -c 30 /dev/sda1
 ```
 
 ### 검사 간격
 
 ```bash
-## Set check interval (ext filesystems)
+# Set check interval (ext filesystems)
 sudo tune2fs -i 30d /dev/sda1  # Check every 30 days
 sudo tune2fs -i 0 /dev/sda1    # Disable time-based checks
 
-## Set mount count interval
+# Set mount count interval
 sudo tune2fs -c 25 /dev/sda1   # Check every 25 mounts
 sudo tune2fs -c 0 /dev/sda1    # Disable mount-based checks
 ```
@@ -13947,19 +13788,18 @@ sudo tune2fs -c 0 /dev/sda1    # Disable mount-based checks
 > ```
 >
 
-
 ## 고급 복구 옵션
 
 ### 불량 블록 처리
 
 ```bash
-## Scan for bad blocks during check
+# Scan for bad blocks during check
 sudo e2fsck -c /dev/sdb1
 
-## Thorough bad block scan
+# Thorough bad block scan
 sudo e2fsck -cc /dev/sdb1
 
-## Use existing bad block list
+# Use existing bad block list
 sudo badblocks -sv /dev/sdb1 > badblocks.list
 sudo e2fsck -l badblocks.list /dev/sdb1
 ```
@@ -13967,10 +13807,10 @@ sudo e2fsck -l badblocks.list /dev/sdb1
 ### 저널 복구
 
 ```bash
-## ext3/ext4 journal recovery
+# ext3/ext4 journal recovery
 sudo e2fsck -y /dev/sdb1
 
-## Force journal recovery
+# Force journal recovery
 sudo tune2fs -O ^has_journal /dev/sdb1
 sudo e2fsck -f /dev/sdb1
 sudo tune2fs -j /dev/sdb1
@@ -13979,13 +13819,13 @@ sudo tune2fs -j /dev/sdb1
 ### inode 문제
 
 ```bash
-## Check inode usage
+# Check inode usage
 sudo e2fsck -D /dev/sdb1
 
-## Rebuild directory index
+# Rebuild directory index
 sudo e2fsck -D -f /dev/sdb1
 
-## Fix inode count problems
+# Fix inode count problems
 sudo e2fsck -f /dev/sdb1
 ```
 
@@ -13993,10 +13833,10 @@ sudo e2fsck -f /dev/sdb1
 ### 결과 확인
 
 ```bash
-## View fsck results
+# View fsck results
 dmesg | grep -i fsck
 
-## Check system logs
+# Check system logs
 journalctl | grep fsck
 tail -f /var/log/messages | grep fsck
 ```
@@ -14004,20 +13844,20 @@ tail -f /var/log/messages | grep fsck
 ### 파일 시스템 상태
 
 ```bash
-## Check filesystem status
+# Check filesystem status
 sudo tune2fs -l /dev/sda1 | grep -i "filesystem state"
 
-## Check last fsck time
+# Check last fsck time
 sudo tune2fs -l /dev/sda1 | grep -i "last checked"
 
-## Check mount count
+# Check mount count
 sudo tune2fs -l /dev/sda1 | grep -i "mount count"
 ```
 
 ### 자동 모니터링
 
 ```bash
-## Script to check filesystem health
+# Script to check filesystem health
 #!/bin/bash
 for fs in $(awk '$3 ~ /^ext[234]$/ && $2 != "/" {print $1}' /etc/fstab); do
     echo "Checking $fs..."
@@ -14057,20 +13897,19 @@ done
 > ```
 >
 
-
 ## 복구 시나리오
 
 ### 부팅 실패
 
 ```bash
-## Boot from live USB/CD
-## Mount root filesystem read-only
+# Boot from live USB/CD
+# Mount root filesystem read-only
 sudo mount -o ro /dev/sda1 /mnt
 
-## Copy important data
+# Copy important data
 sudo cp -r /mnt/home/user/important /backup/
 
-## Unmount and check
+# Unmount and check
 sudo umount /mnt
 sudo fsck -f /dev/sda1
 ```
@@ -14078,20 +13917,20 @@ sudo fsck -f /dev/sda1
 ### 데이터 복구
 
 ```bash
-## Use ddrescue for severely damaged drives
+# Use ddrescue for severely damaged drives
 sudo ddrescue /dev/sdb /backup/disk.img /backup/disk.log
 
-## Then fsck the image
+# Then fsck the image
 sudo fsck -f /backup/disk.img
 
-## Mount and recover data
+# Mount and recover data
 sudo mount -o loop /backup/disk.img /mnt/recovery
 ```
 
 ### 여러 오류
 
 ```bash
-## Progressive repair approach
+# Progressive repair approach
 sudo fsck -n /dev/sdb1           # Check first
 sudo fsck -p /dev/sdb1           # Auto-repair safe issues
 sudo fsck -y /dev/sdb1           # Force repair remaining issues
@@ -14103,22 +13942,22 @@ sudo fsck -f /dev/sdb1           # Final thorough check
 ### 속도 최적화
 
 ```bash
-## Use progress indicator
+# Use progress indicator
 sudo fsck -C /dev/sdb1
 
-## Parallel checking (careful with dependencies)
+# Parallel checking (careful with dependencies)
 sudo fsck -A -P
 
-## Skip time-consuming checks when appropriate
+# Skip time-consuming checks when appropriate
 sudo fsck -p /dev/sdb1
 ```
 
 ### 시스템 영향
 
 ```bash
-## Run during low-activity periods
-## Schedule during maintenance windows
-## Use ionice for lower priority
+# Run during low-activity periods
+# Schedule during maintenance windows
+# Use ionice for lower priority
 sudo ionice -c 3 fsck /dev/sdb1
 ```
 
@@ -14133,19 +13972,18 @@ sudo ionice -c 3 fsck /dev/sdb1
 > - 복구를 시작하기 전에 복구 계획을 마련해 두라.
 >
 
-
 ## 종료 코드
 
 ```bash
-## fsck exit codes:
-## 0: No errors
-## 1: Filesystem errors corrected
-## 2: System should be rebooted
-## 4: Filesystem errors left uncorrected
-## 8: Operational error
-## 16: Usage or syntax error
-## 32: Checking canceled by user request
-## 128: Shared-library error
+# fsck exit codes:
+# 0: No errors
+# 1: Filesystem errors corrected
+# 2: System should be rebooted
+# 4: Filesystem errors left uncorrected
+# 8: Operational error
+# 16: Usage or syntax error
+# 32: Checking canceled by user request
+# 128: Shared-library error
 ```
 
 `fsck` 명령은 파일 시스템 무결성을 유지하고 손상 문제를 복구하는 데 핵심적이다.
@@ -14175,13 +14013,13 @@ mkfs.type [options] device
 ### 파일 시스템 생성
 
 ```bash
-## Auto-detect and create default filesystem
+# Auto-detect and create default filesystem
 sudo mkfs /dev/sdb1
 
-## Specify filesystem type
+# Specify filesystem type
 sudo mkfs -t ext4 /dev/sdb1
 
-## Direct filesystem creation
+# Direct filesystem creation
 sudo mkfs.ext4 /dev/sdb1
 sudo mkfs.xfs /dev/sdb2
 sudo mkfs.fat /dev/sdb3
@@ -14190,16 +14028,16 @@ sudo mkfs.fat /dev/sdb3
 ### 일반 파일 시스템 유형
 
 ```bash
-## ext4 (recommended for Linux)
+# ext4 (recommended for Linux)
 sudo mkfs.ext4 /dev/sdb1
 
-## XFS (good for large files)
+# XFS (good for large files)
 sudo mkfs.xfs /dev/sdb1
 
-## FAT32 (cross-platform compatibility)
+# FAT32 (cross-platform compatibility)
 sudo mkfs.fat -F32 /dev/sdb1
 
-## NTFS (Windows compatibility)
+# NTFS (Windows compatibility)
 sudo mkfs.ntfs /dev/sdb1
 ```
 
@@ -14208,102 +14046,102 @@ sudo mkfs.ntfs /dev/sdb1
 ### ext 파일 시스템
 
 ```bash
-## Basic ext4 creation
+# Basic ext4 creation
 sudo mkfs.ext4 /dev/sdb1
 
-## With label
+# With label
 sudo mkfs.ext4 -L MyData /dev/sdb1
 
-## Custom block size
+# Custom block size
 sudo mkfs.ext4 -b 4096 /dev/sdb1
 
-## Custom inode ratio
+# Custom inode ratio
 sudo mkfs.ext4 -i 4096 /dev/sdb1
 
-## With journal
+# With journal
 sudo mkfs.ext4 -J size=128 /dev/sdb1
 ```
 
 ### 고급 ext 옵션
 
 ```bash
-## Disable journaling (ext2-like)
+# Disable journaling (ext2-like)
 sudo mkfs.ext4 -O ^has_journal /dev/sdb1
 
-## Enable encryption support
+# Enable encryption support
 sudo mkfs.ext4 -O encrypt /dev/sdb1
 
-## Set reserved blocks percentage
+# Set reserved blocks percentage
 sudo mkfs.ext4 -m 1 /dev/sdb1
 
-## Custom UUID
+# Custom UUID
 sudo mkfs.ext4 -U 12345678-1234-1234-1234-123456789012 /dev/sdb1
 ```
 
 ### XFS 파일 시스템
 
 ```bash
-## Basic XFS creation
+# Basic XFS creation
 sudo mkfs.xfs /dev/sdb1
 
-## Force creation (overwrite existing)
+# Force creation (overwrite existing)
 sudo mkfs.xfs -f /dev/sdb1
 
-## With label
+# With label
 sudo mkfs.xfs -L MyXFS /dev/sdb1
 
-## Custom block size
+# Custom block size
 sudo mkfs.xfs -b size=4096 /dev/sdb1
 
-## Custom sector size
+# Custom sector size
 sudo mkfs.xfs -s size=4096 /dev/sdb1
 ```
 
 ### 고급 XFS 옵션
 
 ```bash
-## Separate log device
+# Separate log device
 sudo mkfs.xfs -l logdev=/dev/sdc1 /dev/sdb1
 
-## Real-time device
+# Real-time device
 sudo mkfs.xfs -r rtdev=/dev/sdd1 /dev/sdb1
 
-## Custom inode size
+# Custom inode size
 sudo mkfs.xfs -i size=512 /dev/sdb1
 
-## Allocation group size
+# Allocation group size
 sudo mkfs.xfs -d agcount=8 /dev/sdb1
 ```
 
 ### FAT 파일 시스템
 
 ```bash
-## Basic FAT32 creation
+# Basic FAT32 creation
 sudo mkfs.fat -F32 /dev/sdb1
 
-## With label
+# With label
 sudo mkfs.fat -F32 -n USBDRIVE /dev/sdb1
 
-## Custom cluster size
+# Custom cluster size
 sudo mkfs.fat -F32 -s 8 /dev/sdb1
 
-## Custom volume ID
+# Custom volume ID
 sudo mkfs.fat -F32 -i 12345678 /dev/sdb1
 ```
 
 ### NTFS 파일 시스템
 
 ```bash
-## Basic NTFS creation
+# Basic NTFS creation
 sudo mkfs.ntfs /dev/sdb1
 
-## Quick format
+# Quick format
 sudo mkfs.ntfs -Q /dev/sdb1
 
-## With label
+# With label
 sudo mkfs.ntfs -L WindowsData /dev/sdb1
 
-## Custom cluster size
+# Custom cluster size
 sudo mkfs.ntfs -c 4096 /dev/sdb1
 ```
 
@@ -14312,18 +14150,18 @@ sudo mkfs.ntfs -c 4096 /dev/sdb1
 ### Preparing a USB Drive
 
 ```bash
-## Check device name
+# Check device name
 lsblk
 
-## Create partition table (if needed)
+# Create partition table (if needed)
 sudo fdisk /dev/sdc
-## or
+# or
 sudo cfdisk /dev/sdc
 
-## Format with FAT32 for compatibility
+# Format with FAT32 for compatibility
 sudo mkfs.fat -F32 -n MYUSB /dev/sdc1
 
-## Mount and test
+# Mount and test
 sudo mkdir /mnt/usb
 sudo mount /dev/sdc1 /mnt/usb
 ```
@@ -14331,40 +14169,40 @@ sudo mount /dev/sdc1 /mnt/usb
 ### Setting Up a Data Drive
 
 ```bash
-## Create ext4 with optimal settings
+# Create ext4 with optimal settings
 sudo mkfs.ext4 -L DataDrive -b 4096 -m 1 /dev/sdb1
 
-## Create mount point
+# Create mount point
 sudo mkdir /mnt/data
 
-## Add to fstab for automatic mounting
+# Add to fstab for automatic mounting
 echo "LABEL=DataDrive /mnt/data ext4 defaults 0 2" | sudo tee -a /etc/fstab
 
-## Mount
+# Mount
 sudo mount /mnt/data
 ```
 
 ### High-Performance Storage
 
 ```bash
-## XFS for large files and high performance
+# XFS for large files and high performance
 sudo mkfs.xfs -f -L HighPerf -b size=4096 -d agcount=8 /dev/sdb1
 
-## Or ext4 with performance optimizations
+# Or ext4 with performance optimizations
 sudo mkfs.ext4 -L HighPerf -b 4096 -E stride=32,stripe-width=64 /dev/sdb1
 ```
 
 ### SSD Optimization
 
 ```bash
-## ext4 for SSD with TRIM support
+# ext4 for SSD with TRIM support
 sudo mkfs.ext4 -L SSD -b 4096 -E discard /dev/sdb1
 
-## XFS for SSD
+# XFS for SSD
 sudo mkfs.xfs -f -L SSD -K /dev/sdb1
 
-## Add discard option in fstab
-## /dev/sdb1 /mnt/ssd ext4 defaults,discard 0 2
+# Add discard option in fstab
+# /dev/sdb1 /mnt/ssd ext4 defaults,discard 0 2
 ```
 
 ## 고급 구성
@@ -14372,37 +14210,37 @@ sudo mkfs.xfs -f -L SSD -K /dev/sdb1
 ### Large File Systems
 
 ```bash
-## ext4 for very large filesystems
+# ext4 for very large filesystems
 sudo mkfs.ext4 -T largefile4 /dev/sdb1
 
-## XFS with optimizations for large files
+# XFS with optimizations for large files
 sudo mkfs.xfs -f -i size=512 -d agcount=32 /dev/sdb1
 
-## Increase inode ratio for many small files
+# Increase inode ratio for many small files
 sudo mkfs.ext4 -T small /dev/sdb1
 ```
 
 ### RAID Configurations
 
 ```bash
-## ext4 for RAID arrays
+# ext4 for RAID arrays
 sudo mkfs.ext4 -b 4096 -E stride=16,stripe-width=32 /dev/md0
 
-## XFS for RAID
+# XFS for RAID
 sudo mkfs.xfs -f -d su=64k,sw=2 /dev/md0
 
-## Where:
-## stride = (chunk-size / block-size)
-## stripe-width = (number-of-data-disks * stride)
+# Where:
+# stride = (chunk-size / block-size)
+# stripe-width = (number-of-data-disks * stride)
 ```
 
 ### Encryption Support
 
 ```bash
-## ext4 with encryption
+# ext4 with encryption
 sudo mkfs.ext4 -O encrypt /dev/sdb1
 
-## Setup LUKS encryption first
+# Setup LUKS encryption first
 sudo cryptsetup luksFormat /dev/sdb1
 sudo cryptsetup open /dev/sdb1 encrypted_disk
 sudo mkfs.ext4 /dev/mapper/encrypted_disk
@@ -14413,44 +14251,44 @@ sudo mkfs.ext4 /dev/mapper/encrypted_disk
 ### 포맷하기 전 확인
 
 ```bash
-## Verify device
+# Verify device
 lsblk /dev/sdb
 fdisk -l /dev/sdb
 
-## Check for mounted filesystems
+# Check for mounted filesystems
 mount | grep /dev/sdb
 lsof /dev/sdb*
 
-## Backup important data
+# Backup important data
 sudo dd if=/dev/sdb of=/backup/sdb_backup.img bs=1M
 ```
 
 ### 파티션 테이블 백업
 
 ```bash
-## Backup partition table
+# Backup partition table
 sudo sfdisk -d /dev/sdb > sdb_partition_table.txt
 
-## Restore if needed
+# Restore if needed
 sudo sfdisk /dev/sdb < sdb_partition_table.txt
 ```
 
 ### 사용 전 테스트
 
 ```bash
-## Create filesystem
+# Create filesystem
 sudo mkfs.ext4 /dev/sdb1
 
-## Mount and test
+# Mount and test
 sudo mkdir /mnt/test
 sudo mount /dev/sdb1 /mnt/test
 
-## Basic functionality test
+# Basic functionality test
 echo "test" | sudo tee /mnt/test/testfile
 cat /mnt/test/testfile
 sudo rm /mnt/test/testfile
 
-## Unmount
+# Unmount
 sudo umount /mnt/test
 ```
 
@@ -14497,45 +14335,44 @@ sudo umount /mnt/test
 > ```
 >
 
-
 ## 성능 최적화
 
 ### 블록 크기 선택
 
 ```bash
-## For small files (default: 4096)
+# For small files (default: 4096)
 sudo mkfs.ext4 -b 1024 /dev/sdb1
 
-## For large files
+# For large files
 sudo mkfs.ext4 -b 4096 /dev/sdb1
 
-## For very large files (ext4 only)
+# For very large files (ext4 only)
 sudo mkfs.ext4 -b 65536 /dev/sdb1
 ```
 
 ### inode 구성
 
 ```bash
-## More inodes for many small files
+# More inodes for many small files
 sudo mkfs.ext4 -i 1024 /dev/sdb1
 
-## Fewer inodes for large files
+# Fewer inodes for large files
 sudo mkfs.ext4 -i 16384 /dev/sdb1
 
-## Fixed number of inodes
+# Fixed number of inodes
 sudo mkfs.ext4 -N 1000000 /dev/sdb1
 ```
 
 ### 저널 최적화
 
 ```bash
-## Large journal for write-heavy workloads
+# Large journal for write-heavy workloads
 sudo mkfs.ext4 -J size=128 /dev/sdb1
 
-## External journal device
+# External journal device
 sudo mkfs.ext4 -J device=/dev/sdc1 /dev/sdb1
 
-## Disable journal for read-only media
+# Disable journal for read-only media
 sudo mkfs.ext4 -O ^has_journal /dev/sdb1
 ```
 
@@ -14544,32 +14381,32 @@ sudo mkfs.ext4 -O ^has_journal /dev/sdb1
 ### 부팅 가능한 미디어
 
 ```bash
-## FAT32 for UEFI boot
+# FAT32 for UEFI boot
 sudo mkfs.fat -F32 -n BOOT /dev/sdb1
 
-## ext4 for Linux boot
+# ext4 for Linux boot
 sudo mkfs.ext4 -L BOOT /dev/sdb2
 
-## Install bootloader after filesystem creation
+# Install bootloader after filesystem creation
 ```
 
 ### 네트워크 저장소
 
 ```bash
-## XFS for NFS exports
+# XFS for NFS exports
 sudo mkfs.xfs -f -L NFSSHARE /dev/sdb1
 
-## ext4 for Samba shares
+# ext4 for Samba shares
 sudo mkfs.ext4 -L SAMBA /dev/sdb1
 ```
 
 ### 컨테이너 저장소
 
 ```bash
-## ext4 with specific features for containers
+# ext4 with specific features for containers
 sudo mkfs.ext4 -O project -L CONTAINERS /dev/sdb1
 
-## XFS with project quotas
+# XFS with project quotas
 sudo mkfs.xfs -f -i size=512 /dev/sdb1
 ```
 
@@ -14578,23 +14415,23 @@ sudo mkfs.xfs -f -i size=512 /dev/sdb1
 ### 파일 시스템 정보
 
 ```bash
-## ext4 information
+# ext4 information
 sudo tune2fs -l /dev/sdb1
 
-## XFS information
+# XFS information
 sudo xfs_info /dev/sdb1
 
-## General filesystem info
+# General filesystem info
 df -T /mnt/mountpoint
 ```
 
 ### 상태 확인
 
 ```bash
-## Check filesystem after creation
+# Check filesystem after creation
 sudo fsck -n /dev/sdb1
 
-## Mount and verify
+# Mount and verify
 sudo mount /dev/sdb1 /mnt/test
 sudo df -h /mnt/test
 sudo ls -la /mnt/test
@@ -14632,7 +14469,6 @@ sudo ls -la /mnt/test
 > ```
 >
 
-
 **[참고] 중요 참고 사항**
 >
 > - 포맷하기 전에 항상 데이터를 백업하라.
@@ -14647,7 +14483,6 @@ sudo ls -la /mnt/test
 >
 > 자세한 내용은 매뉴얼을 확인한다: `man mkfs`
 >
-
 
 ## `cpio` 명령
 
@@ -14667,36 +14502,36 @@ cpio [options] -p destination-directory
 ### Copy-out mode (-o)
 
 ```bash
-## Create archive from file list
+# Create archive from file list
 find . -name "*.txt" | cpio -o > archive.cpio
 
-## Create compressed archive
+# Create compressed archive
 find . -type f | cpio -o | gzip > archive.cpio.gz
 
-## Verbose output
+# Verbose output
 find . -name "*.conf" | cpio -ov > config_backup.cpio
 ```
 
 ### Copy-in mode (-i)
 
 ```bash
-## Extract archive
+# Extract archive
 cpio -i < archive.cpio
 
-## Extract to specific directory
+# Extract to specific directory
 cd /restore && cpio -i < /backup/archive.cpio
 
-## Extract specific files
+# Extract specific files
 cpio -i "*.txt" < archive.cpio
 ```
 
 ### Pass-through mode (-p)
 
 ```bash
-## Copy files to another directory
+# Copy files to another directory
 find /source -type f | cpio -p /destination
 
-## Preserve attributes while copying
+# Preserve attributes while copying
 find /etc -name "*.conf" | cpio -pdm /backup/configs
 ```
 
@@ -14745,22 +14580,22 @@ cpio -oB > archive.cpio
 ### 사용 가능한 형식
 
 ```bash
-## Binary format (default, obsolete)
+# Binary format (default, obsolete)
 cpio -o > archive.cpio
 
-## New ASCII format (recommended)
+# New ASCII format (recommended)
 cpio -oH newc > archive.cpio
 
-## Old ASCII format
+# Old ASCII format
 cpio -oH odc > archive.cpio
 
-## CRC format
+# CRC format
 cpio -oH crc > archive.cpio
 
-## TAR format
+# TAR format
 cpio -oH tar > archive.tar
 
-## USTAR format
+# USTAR format
 cpio -oH ustar > archive.tar
 ```
 
@@ -14769,25 +14604,25 @@ cpio -oH ustar > archive.tar
 ### 시스템 백업
 
 ```bash
-## Backup entire system (excluding certain directories)
+# Backup entire system (excluding certain directories)
 find / -path /proc -prune -o -path /sys -prune -o -path /dev -prune -o -print | \
 sudo cpio -oH newc | gzip > system_backup.cpio.gz
 
-## Backup specific directories
+# Backup specific directories
 find /etc /home /var -type f | cpio -oH newc > important_files.cpio
 
-## Backup with verbose output
+# Backup with verbose output
 find /home/user -type f | cpio -ovH newc > user_backup.cpio
 ```
 
 ### initramfs 생성
 
 ```bash
-## Create initramfs image (common in Linux boot process)
+# Create initramfs image (common in Linux boot process)
 cd /tmp/initramfs
 find . | cpio -oH newc | gzip > /boot/initramfs.img
 
-## Extract existing initramfs
+# Extract existing initramfs
 cd /tmp/extract
 zcat /boot/initramfs.img | cpio -id
 ```
@@ -14795,25 +14630,25 @@ zcat /boot/initramfs.img | cpio -id
 ### 선택적 파일 작업
 
 ```bash
-## Archive only configuration files
+# Archive only configuration files
 find /etc -name "*.conf" -o -name "*.cfg" | cpio -oH newc > configs.cpio
 
-## Archive files modified in last 7 days
+# Archive files modified in last 7 days
 find /home -type f -mtime -7 | cpio -oH newc > recent_files.cpio
 
-## Archive files larger than 1MB
+# Archive files larger than 1MB
 find /var/log -type f -size +1M | cpio -oH newc > large_logs.cpio
 ```
 
 ### 압축 아카이브 작업
 
 ```bash
-## Create compressed archive
+# Create compressed archive
 find . -type f | cpio -oH newc | gzip > archive.cpio.gz
 find . -type f | cpio -oH newc | bzip2 > archive.cpio.bz2
 find . -type f | cpio -oH newc | xz > archive.cpio.xz
 
-## Extract compressed archives
+# Extract compressed archives
 zcat archive.cpio.gz | cpio -id
 bzcat archive.cpio.bz2 | cpio -id
 xzcat archive.cpio.xz | cpio -id
@@ -14824,27 +14659,27 @@ xzcat archive.cpio.xz | cpio -id
 ### Device Files and Special Files
 
 ```bash
-## Archive including device files
+# Archive including device files
 find /dev -type c -o -type b | sudo cpio -oH newc > device_files.cpio
 
-## Archive symbolic links
+# Archive symbolic links
 find . -type l | cpio -oH newc > symlinks.cpio
 
-## Archive with all file types preserved
+# Archive with all file types preserved
 find . | sudo cpio -oH newc > complete_backup.cpio
 ```
 
 ### 속성 보존
 
 ```bash
-## Preserve ownership and permissions
+# Preserve ownership and permissions
 find . | sudo cpio -oH newc > backup.cpio
 sudo cpio -idm < backup.cpio
 
-## Preserve modification times
+# Preserve modification times
 cpio -im < archive.cpio
 
-## Preserve all attributes in pass-through mode
+# Preserve all attributes in pass-through mode
 find /source | sudo cpio -pdm /destination
 ```
 
@@ -14853,23 +14688,23 @@ find /source | sudo cpio -pdm /destination
 ### 패턴 일치
 
 ```bash
-## Extract specific file patterns
+# Extract specific file patterns
 cpio -i "*.txt" "*.conf" < archive.cpio
 
-## Extract files in specific directory
+# Extract files in specific directory
 cpio -i "etc/*" < archive.cpio
 
-## Extract with shell globbing
+# Extract with shell globbing
 cpio -i "*backup*" < archive.cpio
 ```
 
 ### 제외 패턴
 
 ```bash
-## Create archive excluding certain files
+# Create archive excluding certain files
 find . -type f ! -name "*.tmp" ! -name "*.log" | cpio -oH newc > clean_archive.cpio
 
-## Use grep to filter
+# Use grep to filter
 find . -type f | grep -v -E '\.(tmp|log|cache)$' | cpio -oH newc > filtered.cpio
 ```
 
@@ -14878,27 +14713,27 @@ find . -type f | grep -v -E '\.(tmp|log|cache)$' | cpio -oH newc > filtered.cpio
 ### 원격 백업
 
 ```bash
-## Send archive over network
+# Send archive over network
 find /home | cpio -oH newc | ssh user@remote "cat > backup.cpio"
 
-## Compressed network backup
+# Compressed network backup
 find /data | cpio -oH newc | gzip | ssh user@remote "cat > data_backup.cpio.gz"
 
-## Receive archive from network
+# Receive archive from network
 ssh user@remote "cat backup.cpio" | cpio -id
 ```
 
 ### 테이프 작업
 
 ```bash
-## Write to tape device
+# Write to tape device
 find /home | cpio -oH newc > /dev/st0
 
-## Read from tape
+# Read from tape
 cpio -itv < /dev/st0  # List contents
 cpio -id < /dev/st0   # Extract
 
-## Multi-volume archives
+# Multi-volume archives
 find /large_dataset | cpio -oH newc --split-at=700M > /dev/st0
 ```
 
@@ -14907,26 +14742,26 @@ find /large_dataset | cpio -oH newc --split-at=700M > /dev/st0
 ### 아카이브 내용 나열
 
 ```bash
-## List all files in archive
+# List all files in archive
 cpio -tv < archive.cpio
 
-## List with detailed information
+# List with detailed information
 cpio -itv < archive.cpio
 
-## Count files in archive
+# Count files in archive
 cpio -it < archive.cpio | wc -l
 
-## Search for specific files
+# Search for specific files
 cpio -it < archive.cpio | grep "filename"
 ```
 
 ### 아카이브 검증
 
 ```bash
-## Test archive integrity
+# Test archive integrity
 cpio -it < archive.cpio > /dev/null
 
-## Compare with filesystem
+# Compare with filesystem
 find . | cpio -oH newc | cpio -it | sort > archive_list.txt
 find . | sort > filesystem_list.txt
 diff archive_list.txt filesystem_list.txt
@@ -14935,12 +14770,12 @@ diff archive_list.txt filesystem_list.txt
 ### 아카이브 업데이트
 
 ```bash
-## Append to existing archive (not directly supported)
-## Workaround: extract, add files, recreate
+# Append to existing archive (not directly supported)
+# Workaround: extract, add files, recreate
 mkdir /tmp/archive_work
 cd /tmp/archive_work
 cpio -id < /path/to/archive.cpio
-## Add new files
+# Add new files
 find . | cpio -oH newc > /path/to/new_archive.cpio
 ```
 
@@ -14949,18 +14784,18 @@ find . | cpio -oH newc > /path/to/new_archive.cpio
 ### 블록 사이즈 최적화
 
 ```bash
-## Use larger block size for better performance
+# Use larger block size for better performance
 cpio -oB > archive.cpio          # 5120 bytes
 cpio -o --block-size=32768 > archive.cpio  # 32KB blocks
 
-## For tape drives
+# For tape drives
 cpio -o --block-size=65536 > /dev/st0  # 64KB blocks
 ```
 
 ### 압축 전략
 
 ```bash
-## Different compression methods
+# Different compression methods
 find . | cpio -oH newc | gzip -1 > fast_compress.cpio.gz    # Fast
 find . | cpio -oH newc | gzip -9 > best_compress.cpio.gz    # Best ratio
 find . | cpio -oH newc | lz4 > lz4_compress.cpio.lz4        # Very fast
@@ -14970,10 +14805,10 @@ find . | cpio -oH newc | xz -9 > xz_compress.cpio.xz        # Best ratio
 ### 병렬 처리
 
 ```bash
-## Use parallel compression
+# Use parallel compression
 find . | cpio -oH newc | pigz > parallel_compressed.cpio.gz
 
-## Parallel decompression
+# Parallel decompression
 pigz -dc archive.cpio.gz | cpio -id
 ```
 
@@ -14982,17 +14817,17 @@ pigz -dc archive.cpio.gz | cpio -id
 ### `find`와 함께 사용
 
 ```bash
-## Complex find expressions
+# Complex find expressions
 find /var/log -name "*.log" -size +10M -mtime +30 | cpio -oH newc > old_large_logs.cpio
 
-## Execute commands during find
+# Execute commands during find
 find . -name "*.txt" -exec grep -l "important" {} \; | cpio -oH newc > important_texts.cpio
 ```
 
 ### `rsync`와 함께 사용
 
 ```bash
-## Create incremental backups
+# Create incremental backups
 rsync -av --link-dest=/backup/previous /source/ /backup/current/
 find /backup/current -type f | cpio -oH newc > incremental.cpio
 ```
@@ -15000,10 +14835,10 @@ find /backup/current -type f | cpio -oH newc > incremental.cpio
 ### `tar`과 같이 쓰기
 
 ```bash
-## Convert tar to cpio
+# Convert tar to cpio
 tar -cf - files | cpio -oH tar > archive.tar
 
-## Convert cpio to tar
+# Convert cpio to tar
 cpio -it < archive.cpio | tar -cf archive.tar -T -
 ```
 
@@ -15052,14 +14887,13 @@ cpio -it < archive.cpio | tar -cf archive.tar -T -
 > ```
 >
 
-
 ## 스크립팅 및 자동화
 
 ### 백업 스크립트
 
 ```bash
 #!/bin/bash
-## Automated backup script
+# Automated backup script
 BACKUP_DIR="/backup/$(date +%Y%m%d)"
 SOURCE="/home /etc /var/log"
 
@@ -15073,7 +14907,7 @@ done
 
 ```bash
 #!/bin/bash
-## Automated restoration script
+# Automated restoration script
 ARCHIVE="$1"
 DEST="${2:-/restore}"
 
@@ -15124,7 +14958,6 @@ fi
 > ```
 >
 
-
 **[참고] 중요 참고 사항**
 >
 > - 적절한 형식 선택: 최신 시스템에는 `newc` 형식을 사용한다.
@@ -15138,7 +14971,6 @@ fi
 >
 > 자세한 내용은 매뉴얼을 확인한다: `man cpio`
 >
-
 
 ## `lsb_release` 명령
 
@@ -15162,29 +14994,29 @@ lsb_release [options]
 ### Show All Information
 
 ```bash
-## Display all available information
+# Display all available information
 lsb_release -a
 
-## Example output:
-## Distributor ID: Ubuntu
-## Description:    Ubuntu 22.04.1 LTS
-## Release:        22.04
-## Codename:       jammy
+# Example output:
+# Distributor ID: Ubuntu
+# Description:    Ubuntu 22.04.1 LTS
+# Release:        22.04
+# Codename:       jammy
 ```
 
 ### Individual Information
 
 ```bash
-## Distribution ID only
+# Distribution ID only
 lsb_release -i
 
-## Release version only
+# Release version only
 lsb_release -r
 
-## Codename only
+# Codename only
 lsb_release -c
 
-## Description only
+# Description only
 lsb_release -d
 ```
 
@@ -15215,13 +15047,13 @@ lsb_release -c
 -s: Short format (no field names)
 lsb_release -a -s
 
-## Example output:
-## Ubuntu
-## Ubuntu 22.04.1 LTS
-## 22.04
-## jammy
+# Example output:
+# Ubuntu
+# Ubuntu 22.04.1 LTS
+# 22.04
+# jammy
 
-## Individual fields in short format
+# Individual fields in short format
 lsb_release -i -s  # Output: Ubuntu
 lsb_release -r -s  # Output: 22.04
 lsb_release -c -s  # Output: jammy
@@ -15232,15 +15064,15 @@ lsb_release -c -s  # Output: jammy
 ### 시스템 식별
 
 ```bash
-## Get distribution name
+# Get distribution name
 DISTRO=$(lsb_release -i -s)
 echo "Running on: $DISTRO"
 
-## Get version
+# Get version
 VERSION=$(lsb_release -r -s)
 echo "Version: $VERSION"
 
-## Get codename
+# Get codename
 CODENAME=$(lsb_release -c -s)
 echo "Codename: $CODENAME"
 ```
@@ -15249,7 +15081,7 @@ echo "Codename: $CODENAME"
 
 ```bash
 #!/bin/bash
-## Script that behaves differently based on distribution
+# Script that behaves differently based on distribution
 
 DISTRO=$(lsb_release -i -s)
 VERSION=$(lsb_release -r -s)
@@ -15277,7 +15109,7 @@ esac
 
 ```bash
 #!/bin/bash
-## Install packages based on distribution
+# Install packages based on distribution
 
 install_package() {
     local package=$1
@@ -15308,14 +15140,14 @@ install_package "curl"
 ### Ubuntu/Debian 시스템
 
 ```bash
-## Check Ubuntu version
+# Check Ubuntu version
 lsb_release -a
-## Distributor ID: Ubuntu
-## Description:    Ubuntu 22.04.1 LTS
-## Release:        22.04
-## Codename:       jammy
+# Distributor ID: Ubuntu
+# Description:    Ubuntu 22.04.1 LTS
+# Release:        22.04
+# Codename:       jammy
 
-## Check if it's LTS version
+# Check if it's LTS version
 if lsb_release -d -s | grep -q "LTS"; then
     echo "This is an LTS release"
 fi
@@ -15324,14 +15156,14 @@ fi
 ### CentOS/RHEL 시스템
 
 ```bash
-## CentOS example
+# CentOS example
 lsb_release -a
-## Distributor ID: CentOS
-## Description:    CentOS Linux release 8.4.2105
-## Release:        8.4.2105
-## Codename:       n/a
+# Distributor ID: CentOS
+# Description:    CentOS Linux release 8.4.2105
+# Release:        8.4.2105
+# Codename:       n/a
 
-## Check major version
+# Check major version
 MAJOR_VERSION=$(lsb_release -r -s | cut -d. -f1)
 echo "Major version: $MAJOR_VERSION"
 ```
@@ -15339,12 +15171,12 @@ echo "Major version: $MAJOR_VERSION"
 ### Fedora 시스템
 
 ```bash
-## Fedora example
+# Fedora example
 lsb_release -a
-## Distributor ID: Fedora
-## Description:    Fedora release 36 (Thirty Six)
-## Release:        36
-## Codename:       ThirtySix
+# Distributor ID: Fedora
+# Description:    Fedora release 36 (Thirty Six)
+# Release:        36
+# Codename:       ThirtySix
 ```
 
 ## 대안 정보 소스
@@ -15352,7 +15184,7 @@ lsb_release -a
 ### lsb_release를 사용할 수 없을 때
 
 ```bash
-## Check if lsb_release exists
+# Check if lsb_release exists
 if command -v lsb_release >/dev/null 2>&1; then
     lsb_release -a
 else
@@ -15377,20 +15209,20 @@ fi
 ### /etc/os-release 사용
 
 ```bash
-## Modern alternative to lsb_release
+# Modern alternative to lsb_release
 cat /etc/os-release
 
-## Example output:
-## PRETTY_NAME="Ubuntu 22.04.1 LTS"
-## NAME="Ubuntu"
-## VERSION_ID="22.04"
-## VERSION="22.04.1 LTS (Jammy Jellyfish)"
-## ID=ubuntu
-## ID_LIKE=debian
-## HOME_URL="https://www.ubuntu.com/"
-## SUPPORT_URL="https://help.ubuntu.com/"
+# Example output:
+# PRETTY_NAME="Ubuntu 22.04.1 LTS"
+# NAME="Ubuntu"
+# VERSION_ID="22.04"
+# VERSION="22.04.1 LTS (Jammy Jellyfish)"
+# ID=ubuntu
+# ID_LIKE=debian
+# HOME_URL="https://www.ubuntu.com/"
+# SUPPORT_URL="https://help.ubuntu.com/"
 
-## Parse specific values
+# Parse specific values
 source /etc/os-release
 echo "Distribution: $NAME"
 echo "Version: $VERSION_ID"
@@ -15403,7 +15235,7 @@ echo "Pretty Name: $PRETTY_NAME"
 
 ```bash
 #!/bin/bash
-## Comprehensive system information
+# Comprehensive system information
 
 echo "=== System Information ==="
 echo "Date: $(date)"
@@ -15439,7 +15271,7 @@ df -h
 
 ```bash
 #!/bin/bash
-## Setup development environment based on distribution
+# Setup development environment based on distribution
 
 DISTRO=$(lsb_release -i -s 2>/dev/null || echo "Unknown")
 VERSION=$(lsb_release -r -s 2>/dev/null || echo "Unknown")
@@ -15478,7 +15310,7 @@ esac
 
 ```bash
 #!/bin/bash
-## Compare distribution versions
+# Compare distribution versions
 
 check_minimum_version() {
     local current_version=$(lsb_release -r -s)
@@ -15497,7 +15329,7 @@ check_minimum_version() {
     fi
 }
 
-## Check if Ubuntu 20.04 or later
+# Check if Ubuntu 20.04 or later
 if [[ "$(lsb_release -i -s)" == "Ubuntu" ]]; then
     check_minimum_version "20.04"
 fi
@@ -15508,33 +15340,33 @@ fi
 ### Ansible Facts
 
 ```bash
-## lsb_release information is often used in Ansible
-## Example Ansible task:
+# lsb_release information is often used in Ansible
+# Example Ansible task:
 
 - name: Install package on Ubuntu
-## apt:
-## name: nginx
-## state: present
-## when: ansible_lsb.id == "Ubuntu"
+# apt:
+# name: nginx
+# state: present
+# when: ansible_lsb.id == "Ubuntu"
 
 - name: Install package on CentOS
-## yum:
-## name: nginx
-## state: present
-## when: ansible_lsb.id == "CentOS"
+# yum:
+# name: nginx
+# state: present
+# when: ansible_lsb.id == "CentOS"
 ```
 
 ### Docker Integration
 
 ```bash
 #!/bin/bash
-## Create Dockerfile based on host distribution
+# Create Dockerfile based on host distribution
 
 HOST_DISTRO=$(lsb_release -i -s)
 HOST_VERSION=$(lsb_release -r -s)
 
 cat > Dockerfile << EOF
-## Generated Dockerfile based on host: $HOST_DISTRO $HOST_VERSION
+# Generated Dockerfile based on host: $HOST_DISTRO $HOST_VERSION
 FROM ${HOST_DISTRO,,}:$HOST_VERSION
 
 RUN apt-get update && apt-get install -y \\
@@ -15542,7 +15374,7 @@ RUN apt-get update && apt-get install -y \\
     wget \\
     git
 
-## Add application-specific configurations
+# Add application-specific configurations
 EOF
 
 echo "Dockerfile generated for $HOST_DISTRO $HOST_VERSION"
@@ -15612,34 +15444,33 @@ echo "Dockerfile generated for $HOST_DISTRO $HOST_VERSION"
 > ```
 >
 
-
 ## 최신 대안 명령어
 
 ### hostnamectl (systemd)
 
 ```bash
-## Modern systemd-based alternative
+# Modern systemd-based alternative
 hostnamectl
 
-## Example output:
-## Static hostname: ubuntu-server
-## Icon name: computer-vm
-## Chassis: vm
-## Machine ID: 12345...
-## Boot ID: 67890...
-## Virtualization: vmware
-## Operating System: Ubuntu 22.04.1 LTS
-## Kernel: Linux 5.15.0-58-generic
-## Architecture: x86-64
+# Example output:
+# Static hostname: ubuntu-server
+# Icon name: computer-vm
+# Chassis: vm
+# Machine ID: 12345...
+# Boot ID: 67890...
+# Virtualization: vmware
+# Operating System: Ubuntu 22.04.1 LTS
+# Kernel: Linux 5.15.0-58-generic
+# Architecture: x86-64
 ```
 
 ### /etc/os-release
 
 ```bash
-## Standard file across modern distributions
+# Standard file across modern distributions
 cat /etc/os-release
 
-## Parse specific fields
+# Parse specific fields
 grep '^NAME=' /etc/os-release | cut -d= -f2 | tr -d '"'
 grep '^VERSION_ID=' /etc/os-release | cut -d= -f2 | tr -d '"'
 ```
@@ -15684,7 +15515,6 @@ grep '^VERSION_ID=' /etc/os-release | cut -d= -f2 | tr -d '"'
 > ```
 >
 
-
 **[참고] 중요 참고 사항**
 >
 > - 설치 필요: `lsb_release`는 기본적으로 설치되어 있지 않을 수 있다.
@@ -15702,7 +15532,6 @@ grep '^VERSION_ID=' /etc/os-release | cut -d= -f2 | tr -d '"'
 >
 > `dmidecode` 명령은 DMI(Desktop Management Interface) 테이블(시스템 관리 BIOS, SMBIOS(System Management BIOS)라고도 함)에서 하드웨어 정보를 가져오는 데 사용된다. 메인보드, CPU, RAM, BIOS 및 기타 시스템 구성 요소를 비롯한 시스템 하드웨어에 대한 상세 정보를 제공한다.
 >
-
 
 ## 구문
 
@@ -15723,10 +15552,10 @@ dmidecode [options] [type]
 ### 모든 정보 표시
 
 ```bash
-## Display all available hardware information
+# Display all available hardware information
 sudo dmidecode
 
-## Show specific information types
+# Show specific information types
 sudo dmidecode -t system
 sudo dmidecode -t processor
 sudo dmidecode -t memory
@@ -15735,22 +15564,22 @@ sudo dmidecode -t memory
 ### 일반적인 정보 유형
 
 ```bash
-## BIOS information
+# BIOS information
 sudo dmidecode -t bios
 
-## System information
+# System information
 sudo dmidecode -t system
 
-## Base board (motherboard) information
+# Base board (motherboard) information
 sudo dmidecode -t baseboard
 
-## Chassis information
+# Chassis information
 sudo dmidecode -t chassis
 
-## Processor information
+# Processor information
 sudo dmidecode -t processor
 
-## Memory information
+# Memory information
 sudo dmidecode -t memory
 ```
 
@@ -15759,53 +15588,53 @@ sudo dmidecode -t memory
 ### 숫자 유형 코드
 
 ```bash
-## Type 0: BIOS Information
+# Type 0: BIOS Information
 sudo dmidecode -t 0
 
-## Type 1: System Information
+# Type 1: System Information
 sudo dmidecode -t 1
 
-## Type 2: Base Board Information
+# Type 2: Base Board Information
 sudo dmidecode -t 2
 
-## Type 3: Chassis Information
+# Type 3: Chassis Information
 sudo dmidecode -t 3
 
-## Type 4: Processor Information
+# Type 4: Processor Information
 sudo dmidecode -t 4
 
-## Type 16: Physical Memory Array
+# Type 16: Physical Memory Array
 sudo dmidecode -t 16
 
-## Type 17: Memory Device
+# Type 17: Memory Device
 sudo dmidecode -t 17
 ```
 
 ### 문자열 유형 이름
 
 ```bash
-## BIOS information
+# BIOS information
 sudo dmidecode -t bios
 
-## System information (manufacturer, model, serial)
+# System information (manufacturer, model, serial)
 sudo dmidecode -t system
 
-## Motherboard information
+# Motherboard information
 sudo dmidecode -t baseboard
 
-## Case/chassis information
+# Case/chassis information
 sudo dmidecode -t chassis
 
-## CPU information
+# CPU information
 sudo dmidecode -t processor
 
-## Memory information
+# Memory information
 sudo dmidecode -t memory
 
-## Slot information
+# Slot information
 sudo dmidecode -t slot
 
-## Cache information
+# Cache information
 sudo dmidecode -t cache
 ```
 
@@ -15814,32 +15643,32 @@ sudo dmidecode -t cache
 ### 시스템 식별
 
 ```bash
-## Get system manufacturer and model
+# Get system manufacturer and model
 sudo dmidecode -s system-manufacturer
 sudo dmidecode -s system-product-name
 sudo dmidecode -s system-serial-number
 
-## Example output:
-## Dell Inc.
-## OptiPlex 7090
-## 1234567
+# Example output:
+# Dell Inc.
+# OptiPlex 7090
+# 1234567
 
-## Complete system information
+# Complete system information
 sudo dmidecode -t system
 ```
 
 ### 하드웨어 인벤토리
 
 ```bash
-## CPU information
+# CPU information
 echo "=== CPU Information ==="
 sudo dmidecode -t processor | grep -E "(Family|Model|Speed|Cores|Threads)"
 
-## Memory information
+# Memory information
 echo "=== Memory Information ==="
 sudo dmidecode -t memory | grep -E "(Size|Speed|Manufacturer|Type)"
 
-## Motherboard information
+# Motherboard information
 echo "=== Motherboard Information ==="
 sudo dmidecode -t baseboard | grep -E "(Manufacturer|Product|Version)"
 ```
@@ -15847,15 +15676,15 @@ sudo dmidecode -t baseboard | grep -E "(Manufacturer|Product|Version)"
 ### 메모리 세부 정보
 
 ```bash
-## Total memory slots and usage
+# Total memory slots and usage
 echo "Memory Slots:"
 sudo dmidecode -t memory | grep -E "(Locator|Size|Speed)" | grep -v "Bank Locator"
 
-## Maximum memory capacity
+# Maximum memory capacity
 echo "Maximum Memory Capacity:"
 sudo dmidecode -t 16 | grep "Maximum Capacity"
 
-## Memory module details
+# Memory module details
 echo "Installed Memory Modules:"
 sudo dmidecode -t 17 | grep -E "(Size|Speed|Manufacturer|Part Number)" | grep -v "No Module"
 ```
@@ -15865,45 +15694,45 @@ sudo dmidecode -t 17 | grep -E "(Size|Speed|Manufacturer|Part Number)" | grep -v
 ### BIOS 정보
 
 ```bash
-## BIOS details
+# BIOS details
 sudo dmidecode -t bios
 
-## Specific BIOS information
+# Specific BIOS information
 sudo dmidecode -s bios-vendor
 sudo dmidecode -s bios-version
 sudo dmidecode -s bios-release-date
 
-## Example output:
-## American Megatrends Inc.
-## 2.15.1237
-## 03/15/2023
+# Example output:
+# American Megatrends Inc.
+# 2.15.1237
+# 03/15/2023
 ```
 
 ### CPU 정보
 
 ```bash
-## Processor details
+# Processor details
 sudo dmidecode -t processor
 
-## Specific CPU information
+# Specific CPU information
 echo "CPU Family: $(sudo dmidecode -s processor-family)"
 echo "CPU Manufacturer: $(sudo dmidecode -s processor-manufacturer)"
 echo "CPU Version: $(sudo dmidecode -s processor-version)"
 
-## CPU specifications
+# CPU specifications
 sudo dmidecode -t processor | grep -E "(Version|Family|Max Speed|Current Speed|Core Count|Thread Count)"
 ```
 
 ### 메모리 정보
 
 ```bash
-## Memory array information
+# Memory array information
 sudo dmidecode -t 16
 
-## Individual memory modules
+# Individual memory modules
 sudo dmidecode -t 17
 
-## Memory summary
+# Memory summary
 echo "Total Memory Slots:"
 sudo dmidecode -t 17 | grep "Locator:" | wc -l
 
@@ -15917,10 +15746,10 @@ sudo dmidecode -t 17 | grep "Size:" | grep -v "No Module" | awk '{sum+=$2} END {
 ### 메인보드 정보
 
 ```bash
-## Motherboard details
+# Motherboard details
 sudo dmidecode -t baseboard
 
-## Specific motherboard information
+# Specific motherboard information
 echo "Motherboard Manufacturer: $(sudo dmidecode -s baseboard-manufacturer)"
 echo "Motherboard Model: $(sudo dmidecode -s baseboard-product-name)"
 echo "Motherboard Version: $(sudo dmidecode -s baseboard-version)"
@@ -15932,7 +15761,7 @@ echo "Motherboard Serial: $(sudo dmidecode -s baseboard-serial-number)"
 ### 파싱 및 필터링
 
 ```bash
-## Extract specific information using grep and awk
+# Extract specific information using grep and awk
 get_memory_info() {
     sudo dmidecode -t 17 | awk '
     /Memory Device/,/^$/ {
@@ -15955,7 +15784,7 @@ get_memory_info
 ### 시스템 자산 정보
 
 ```bash
-## Create system asset report
+# Create system asset report
 create_asset_report() {
     echo "=== System Asset Report ==="
     echo "Generated: $(date)"
@@ -19188,9 +19017,8 @@ create_asset_report() {
 > ```
 >
 
-
 ```bash
-## Find devices without drivers
+# Find devices without drivers
 find_missing_drivers() {
     echo "=== Devices Without Drivers ==="
 
@@ -19213,11 +19041,10 @@ find_missing_drivers() {
 find_missing_drivers
 ```
 
-
 ### 하드웨어 호환성 확인
 
 ```bash
-## Check hardware compatibility
+# Check hardware compatibility
 check_compatibility() {
     echo "=== Hardware Compatibility Check ==="
 
@@ -19248,7 +19075,7 @@ check_compatibility
 ### PCI 구성 공간(Configuration Space) 분석
 
 ```bash
-## Analyze specific device configuration
+# Analyze specific device configuration
 analyze_device_config() {
     local device_id="$1"
 
@@ -19266,13 +19093,13 @@ analyze_device_config() {
     lspci -s "$device_id" -vv | grep -A 20 "Capabilities:"
 }
 
-## 사용법: analyze_device_config "00:02.0"
+# 사용법: analyze_device_config "00:02.0"
 ```
 
 ### 링크 대역폭 및 속도 분석
 
 ```bash
-## Analyze PCIe bandwidth
+# Analyze PCIe bandwidth
 analyze_bandwidth() {
     echo "=== PCIe Bandwidth Analysis ==="
 
@@ -19292,7 +19119,7 @@ analyze_bandwidth
 ### 전원 관리 상태 확인
 
 ```bash
-## Check power management capabilities
+# Check power management capabilities
 check_power_management() {
     echo "=== Power Management Status ==="
 
@@ -19308,7 +19135,7 @@ check_power_management
 ### `lsmod`와 조합하여 드라이버 확인
 
 ```bash
-## Match PCI devices with loaded modules
+# Match PCI devices with loaded modules
 match_devices_modules() {
     echo "=== PCI Devices and Kernel Modules ==="
 
@@ -19328,7 +19155,7 @@ match_devices_modules() {
 ### 2. udev와 함께 사용하기
 
 ```bash
-## Check udev rules for PCI devices
+# Check udev rules for PCI devices
 check_udev_rules() {
     local device_id="$1"
 
@@ -19351,7 +19178,7 @@ check_udev_rules() {
 ### 하드웨어 보안
 
 ```bash
-## Check for security-relevant hardware
+# Check for security-relevant hardware
 check_security_hardware() {
     echo "=== Security Hardware Check ==="
 
@@ -19440,7 +19267,6 @@ check_security_hardware
 > ```
 >
 
-
 **[참고] 중요 참고 사항**
 >
 > - 루트 권한: 일부 상세 정보에는 루트 권한이 필요하다.
@@ -19454,7 +19280,6 @@ check_security_hardware
 >
 > 자세한 내용은 매뉴얼을 확인한다: `man lspci`
 >
-
 
 ## `cfdisk` 명령
 
@@ -19479,13 +19304,13 @@ cfdisk [options] [device]
 ### cfdisk 시작
 
 ```bash
-## Open cfdisk on primary disk
+# Open cfdisk on primary disk
 sudo cfdisk /dev/sda
 
-## Open cfdisk on secondary disk
+# Open cfdisk on secondary disk
 sudo cfdisk /dev/sdb
 
-## Auto-detect and use first available disk
+# Auto-detect and use first available disk
 sudo cfdisk
 ```
 
@@ -19518,36 +19343,36 @@ sudo cfdisk
 ### 새 파티션 생성
 
 ```bash
-## Start cfdisk
+# Start cfdisk
 sudo cfdisk /dev/sdb
 
-## Steps in cfdisk:
-## 1. Select "New" from menu
-## 2. Choose partition size
+# Steps in cfdisk:
+# 1. Select "New" from menu
+# 2. Choose partition size
 3. Select partition type (primary/extended)
 4. Choose partition type (Linux, swap, etc.)
 5. Select "Write" to save changes
-## 6. Type "yes" to confirm
-## 7. Select "Quit" to exit
+# 6. Type "yes" to confirm
+# 7. Select "Quit" to exit
 ```
 
 ### 파티션 삭제
 
 ```bash
-## In cfdisk interface:
+# In cfdisk interface:
 1. Navigate to partition to delete
-## 2. Select "Delete" from menu
-## 3. Confirm deletion
+# 2. Select "Delete" from menu
+# 3. Confirm deletion
 4. Select "Write" to save changes
-## 5. Type "yes" to confirm
+# 5. Type "yes" to confirm
 ```
 
 ### 파티션 유형 변경
 
 ```bash
-## In cfdisk interface:
+# In cfdisk interface:
 1. Navigate to target partition
-## 2. Select "Type" from menu
+# 2. Select "Type" from menu
 3. Choose new partition type from list
 4. Select "Write" to save changes
 ```
@@ -19571,16 +19396,16 @@ sudo cfdisk /dev/sdb
 ## 명령줄 옵션
 
 ```bash
-## Show help
+# Show help
 cfdisk --help
 
-## Show version
+# Show version
 cfdisk --version
 
-## Use alternative device
+# Use alternative device
 cfdisk /dev/sdc
 
-## Start with specific partition table type
+# Start with specific partition table type
 cfdisk -t gpt /dev/sdb
 cfdisk -t dos /dev/sdb
 ```
@@ -19590,46 +19415,46 @@ cfdisk -t dos /dev/sdb
 ### 새 USB 드라이브 파티션 나누기
 
 ```bash
-## Insert USB drive (assume it's /dev/sdc)
-## Check device name
+# Insert USB drive (assume it's /dev/sdc)
+# Check device name
 lsblk
 
-## Start cfdisk
+# Start cfdisk
 sudo cfdisk /dev/sdc
 
-## Create new partition table if needed
-## Create partitions as needed
-## Write changes and quit
+# Create new partition table if needed
+# Create partitions as needed
+# Write changes and quit
 ```
 
 ### 스왑 파티션 추가
 
 ```bash
-## Start cfdisk on target disk
+# Start cfdisk on target disk
 sudo cfdisk /dev/sda
 
-## Create new partition
-## Set type to "82" (Linux swap)
-## Write changes
+# Create new partition
+# Set type to "82" (Linux swap)
+# Write changes
 
-## Format as swap
+# Format as swap
 sudo mkswap /dev/sda3
 
-## Enable swap
+# Enable swap
 sudo swapon /dev/sda3
 ```
 
 ### LVM용 디스크 준비
 
 ```bash
-## Start cfdisk
+# Start cfdisk
 sudo cfdisk /dev/sdb
 
-## Create partition
-## Set type to "8e" (Linux LVM)
-## Write changes
+# Create partition
+# Set type to "8e" (Linux LVM)
+# Write changes
 
-## Create physical volume
+# Create physical volume
 sudo pvcreate /dev/sdb1
 ```
 
@@ -19638,25 +19463,25 @@ sudo pvcreate /dev/sdb1
 ### 변경 사항 추적
 
 ```bash
-## cfdisk tracks all changes
-## Shows asterisk (*) next to modified partitions
-## Changes only applied when "Write" is selected
+# cfdisk tracks all changes
+# Shows asterisk (*) next to modified partitions
+# Changes only applied when "Write" is selected
 ```
 
 ### 확인 필요
 
 ```bash
-## Writing changes requires typing "yes"
-## Provides final warning before applying changes
-## Can quit without saving if no "Write" performed
+# Writing changes requires typing "yes"
+# Provides final warning before applying changes
+# Can quit without saving if no "Write" performed
 ```
 
 ### 검증
 
 ```bash
-## Built-in partition table verification
-## Warns about potential issues
-## Suggests corrections for problems
+# Built-in partition table verification
+# Warns about potential issues
+# Suggests corrections for problems
 ```
 
 ## 다양한 파티션 테이블 사용
@@ -19664,10 +19489,10 @@ sudo pvcreate /dev/sdb1
 ### GPT(GUID 파티션 테이블)
 
 ```bash
-## Create GPT partition table
+# Create GPT partition table
 sudo cfdisk -t gpt /dev/sdb
 
-## Features:
+# Features:
 - Supports >2TB disks
 - Up to 128 partitions
 - Backup partition table
@@ -19677,10 +19502,10 @@ sudo cfdisk -t gpt /dev/sdb
 ### MBR/DOS 파티션 테이블
 
 ```bash
-## Create MBR partition table
+# Create MBR partition table
 sudo cfdisk -t dos /dev/sdb
 
-## Limitations:
+# Limitations:
 - 4 primary partitions maximum
 - 2TB disk size limit
 - Extended partitions for >4 partitions
@@ -19691,15 +19516,15 @@ sudo cfdisk -t dos /dev/sdb
 ### 파티션 작업 후
 
 ```bash
-## Verify partition creation
+# Verify partition creation
 lsblk /dev/sdb
 fdisk -l /dev/sdb
 
-## Format partitions
+# Format partitions
 sudo mkfs.ext4 /dev/sdb1
 sudo mkfs.xfs /dev/sdb2
 
-## Mount partitions
+# Mount partitions
 sudo mkdir /mnt/partition1
 sudo mount /dev/sdb1 /mnt/partition1
 ```
@@ -19707,10 +19532,10 @@ sudo mount /dev/sdb1 /mnt/partition1
 ### 변경 전 백업
 
 ```bash
-## Backup partition table before changes
+# Backup partition table before changes
 sudo sfdisk -d /dev/sdb > sdb_partition_backup.txt
 
-## Restore if needed
+# Restore if needed
 sudo sfdisk /dev/sdb < sdb_partition_backup.txt
 ```
 
@@ -19749,7 +19574,6 @@ sudo sfdisk /dev/sdb < sdb_partition_backup.txt
 > sudo cfdisk -t dos /dev/sdb  # For MBR
 > ```
 >
-
 
 **[팁] 모범 사례**
 >
@@ -19790,7 +19614,6 @@ sudo sfdisk /dev/sdb < sdb_partition_backup.txt
 > ```
 >
 
-
 ## 다른 도구와 비교
 
 ### fdisk와 비교
@@ -19822,7 +19645,6 @@ sudo sfdisk /dev/sdb < sdb_partition_backup.txt
 > 자세한 내용은 매뉴얼을 확인한다: `man cfdisk`
 >
 
-
 ## `ifplugstatus` 명령
 
 `ifplugstatus` 명령은 Linux 시스템에서 네트워크 인터페이스의 물리적 링크 상태를 확인하는 진단 유틸리티이다. 인터페이스(예: eth0, enp0s3, wlan0)에 네트워크 케이블이 연결되어 있는지 보고한다. 유선 네트워크 연결 문제를 해결하고 케이블이 빠졌는지 감지할 때 특히 유용하다.
@@ -19845,13 +19667,13 @@ ifplugstatus [options] [interface]
 배포판에 따라 다음 명령으로 설치할 수 있다.
 
 ```bash
-## Ubuntu/Debian
+# Ubuntu/Debian
 sudo apt update
 sudo apt install ifplugd
 
-## CentOS/RHEL/Fedora
+# CentOS/RHEL/Fedora
 sudo yum install ifplugd
-## or
+# or
 sudo dnf install ifplugd
 ```
 
@@ -20024,7 +19846,6 @@ watch -n 5 ifplugstatus eth0
 > 팁: 항상 `ifplugd` 패키지가 설치되어 있고 사용자에게 네트워크 인터페이스에 접근할 권한이 있는지 확인한다.
 >
 
-
 ## 관련 명령
 
 | 명령 | 설명 |
@@ -20041,7 +19862,6 @@ watch -n 5 ifplugstatus eth0
 > - 읽기 전용 도구이므로 시스템 설정을 변경하지 않는다.
 > - 데스크톱과 서버 환경 모두에서 안전하게 사용할 수 있는 가벼운 도구다.
 >
-
 
 ## 매뉴얼 참조
 
@@ -20077,28 +19897,28 @@ column [options] [file]...
 1. 기본 열 형식 지정
 
 ```bash
-## Create a simple list and format it into columns
+# Create a simple list and format it into columns
 ls | column
 ```
 
 2. 구분된 데이터로 표 만들기
 
 ```bash
-## Format /etc/passwd entries into a neat table
+# Format /etc/passwd entries into a neat table
 cut -d: -f1,6,7 /etc/passwd | column -t -s:
 ```
 
 3. 명령 출력 형식 지정
 
 ```bash
-## Display mount information in a clean tabular format
+# Display mount information in a clean tabular format
 mount | column -t
 ```
 
 4. 사용자 지정 열 구분 기호
 
 ```bash
-## Format CSV data with custom separator
+# Format CSV data with custom separator
 echo -e "Name,Age,City\nJohn,25,NYC\nJane,30,LA" | column -t -s,
 
 Name  Age  City
@@ -20110,7 +19930,7 @@ Jane  30   LA
 5. 왼쪽 정렬 표
 
 ```bash
-## Create a left-aligned table from space-separated data
+# Create a left-aligned table from space-separated data
 ps aux | head -n 5 | column -t -L
 ```
 
@@ -20165,32 +19985,31 @@ column -t -s, data.txt
 
 1. 기본 메뉴 인터페이스 열기:
 
- `nmtui` 
+ `nmtui`
  *연결 편집*, *연결 활성화*, *시스템 호스트 이름 설정* 옵션이 있는 기본 TUI(텍스트 사용자 인터페이스) 창을 연다.
 
 2. 네트워크 연결 직접 편집:
 
- `nmtui edit` 
+ `nmtui edit`
  이더넷과 Wi-Fi 네트워크 연결을 생성·수정·삭제할 수 있다.
 
 3. 연결 직접 활성화 또는 비활성화:
 
- `nmtui connect` 
+ `nmtui connect`
  네트워크 인터페이스를 활성화하거나 비활성화할 수 있는 *연결 활성화* 메뉴를 연다.
 
 4. 시스템 호스트 이름 설정 또는 변경:
 
- `nmtui hostname` 
+ `nmtui hostname`
  네트워크에서 시스템을 식별할 때 사용하는 호스트 이름을 설정하는 대화 상자를 연다.
 
 5. 특정 Wi-Fi 네트워크에 직접 연결:
 
- `nmtui connect "MyWiFiNetwork"` 
+ `nmtui connect "MyWiFiNetwork"`
  지정한 Wi-Fi 네트워크가 통신 범위 안에 있으면 연결한다.
 
-6. 인터페이스 종료: 
+6. 인터페이스 종료:
  Tab → Quit을 사용하거나 Esc를 누른다.
-
 
 ### 🧩 일반 옵션 및 하위 명령
 
@@ -20203,7 +20022,6 @@ column -t -s, data.txt
 | `nmtui connect <SSID>` | 특정 Wi-Fi 네트워크에 직접 연결 |
 | `nmtui help` | 기본 사용법 도움말 표시 |
 
-
 ### ⚙️ 인터페이스 탐색
 
 - 화살표 키 또는 Tab으로 필드 사이를 이동한다.
@@ -20211,32 +20029,30 @@ column -t -s, data.txt
 - 스페이스바로 확인란이나 옵션을 전환한다.
 - Esc를 누르거나 Quit을 선택해 안전하게 종료한다.
 
-
 ### 📡 일반적인 사용 사례
 
 1. 고정 IP 주소 구성:
 
-`nmtui edit ` 
-→ 이더넷 연결 선택 
-→ “IPv4 CONFIGURATION”을 *Manual*로 설정 
-→ IP, 게이트웨이, DNS 입력 
+`nmtui edit `
+→ 이더넷 연결 선택
+→ “IPv4 CONFIGURATION”을 *Manual*로 설정
+→ IP, 게이트웨이, DNS 입력
 → 저장 → 연결 활성화
 
 2. 터미널에서 Wi-Fi에 연결:
 
-`nmtui connect` 
-→ 무선 인터페이스 선택 
-→ SSID 선택 
-→ 비밀번호 입력 
+`nmtui connect`
+→ 무선 인터페이스 선택
+→ SSID 선택
+→ 비밀번호 입력
 → 연결 활성화
 
 3. 호스트 이름 변경:
 
-`nmtui hostname` 
-→ 새 호스트 이름 입력 
-→ 확인 후 종료 
+`nmtui hostname`
+→ 새 호스트 이름 입력
+→ 확인 후 종료
 → 새 호스트 이름이 즉시 적용된다.
-
 
 **[주의] 🛠 문제 해결**
 >
@@ -20248,7 +20064,6 @@ column -t -s, data.txt
 > | Wi-Fi가 없음 | 무선 드라이버가 설치되어 있고 `nmcli device status`에 Wi-Fi 어댑터가 표시되는지 확인 |
 >
 
-
 ### 🧰 관련 명령
 
 | 명령 | 용도 |
@@ -20259,17 +20074,16 @@ column -t -s, data.txt
 | `systemctl restart NetworkManager` | NetworkManager 서비스 재시작 |
 | `hostnamectl` | 시스템 호스트 이름 직접 관리 |
 
-
 ### 🧾 예제: `nmtui`로 이더넷 구성
 
-`sudo nmtui` 
-→ 연결 편집 선택 
-→ Wired connection 1 선택 
-→ IPv4를 Manual로 설정 
+`sudo nmtui`
+→ 연결 편집 선택
+→ Wired connection 1 선택
+→ IPv4를 Manual로 설정
 → 다음 값 입력:
-Address: 192...50/24 
-Gateway: 192... 
-DNS: 8... 
+Address: 192...50/24
+Gateway: 192...
+DNS: 8...
 → 저장 → 뒤로 → 연결 활성화 → Wired connection 1 선택
 
 ✅ 이제 네트워크 연결에서 고정 IP를 사용한다.
@@ -20355,11 +20169,11 @@ Linux는 단순한 운영 체제 그 이상이다. 개방적인 협업, 지속�
 
 서버를 관리하는 시스템 관리자든, 애플리케이션을 만드는 개발자든, 배포를 자동화하는 DevOps 엔지니어든, 기술을 탐구하는 호기심 많은 학습자든, 이 Linux 명령은 여정에서 귀중한 동반자가 될 것이다.
 
-기억한다. 터미널은 여러분의 친구이다. 실험하고, 실수하고, 그 과정에서 배우는 것을 두려워하지 마라. 모든 Linux 전문가는 지금 여러분이 있는 바로 그 지점에서 시작했다.
+기억한다. 터미널은 여러분의 친구이다. 실험하고 실수하고 그 과정에서 배우는 것을 두려워하지 마라. 모든 Linux 전문가는 지금 여러분이 있는 바로 그 지점에서 시작했다.
 
 ### 🚀 계속 배우고 계속 성장하라
 
-Linux의 세계는 광대하며 끊임없이 발전한다. 호기심을 유지하고 계속 연습하며, 무엇보다 Linux가 제공하는 놀라운 힘과 유연성을 탐구하는 과정을 즐겨라.
+Linux의 세계는 광대하며 끊임없이 발전한다. 호기심을 유지하고 계속 연습하며 무엇보다 Linux가 제공하는 놀라운 힘과 유연성을 탐구하는 과정을 즐겨라.
 
 ## 라이선스
 

@@ -2,11 +2,11 @@
 
 ### 서문
 
-항체 기반 치료제 분야는 수십 년에 걸친 과학적 돌파구와 기술 발전을 토대로 빠르게 진화하고 있다. 한때 제약 산업을 주도한 것은 저분자 약물이었지만, 이제는 항체와 항체 유래 분자가 주요 치료제군으로 자리 잡았다. 그 임상적 영향력은 종양학, 자가면역 질환, 감염병을 넘어 이제는 신경계 질환으로까지 뻗어 있다. 2026년 초 현재 전 세계적으로 200개가 넘는 치료용 항체가 규제 승인을 받았고, 수백 개가 임상 개발 단계를 밟고 있다. 이러한 변화는 항체 공학이 끊임없이 정교해진 덕분이며, 그 결과 더 안전하고 강력하며 표적 지향적인 바이오의약품을 개발할 수 있게 되었다.
+항체 기반 치료제 분야는 수십 년에 걸친 과학적 돌파구와 기술 발전을 토대로 빠르게 진화하고 있다. 한때 제약 산업을 주도한 것은 저분자 약물이었지만 이제는 항체와 항체 유래 분자가 주요 치료제군으로 자리 잡았다. 그 임상적 영향력은 종양학, 자가면역 질환, 감염병을 넘어 이제는 신경계 질환으로까지 뻗어 있다. 2026년 초 현재 전 세계적으로 200개가 넘는 치료용 항체가 규제 승인을 받았고 수백 개가 임상 개발 단계를 밟고 있다. 이러한 변화는 항체 공학이 끊임없이 정교해진 덕분이며 그 결과 더 안전하고 강력하며 표적 지향적인 바이오의약품을 개발할 수 있게 되었다.
 
-1970년대 이래 항체 공학은 하이브리도마 기술이라는 출발점에서 생의학의 최전선에 선 정교한 학문으로 놀랍게 변모했다. 1975년 단일클론항체 생산이라는 획기적 발견이 표적 면역치료의 토대를 놓았다. 이후 수십 년 동안 인간화 기법, 파지 디스플레이 기술, 완전 인간 항체 개발 같은 돌파구가 치료 응용 분야를 혁신했다. 21세기에는 이중특이성 항체, 항체–약물 접합체, 나노바디가 등장하며 혁신이 가속화되었고, 공학적으로 설계된 항체의 임상 활용 범위도 극적으로 넓어졌다. 2026년에 이르러 계산 기반 설계, 합성생물학, AI 기반 플랫폼이 축적된 임상 데이터와 결합하면서 발견의 속도는 한층 더 빨라졌고, 항체 공학은 정밀의학과 차세대 바이오의약품의 초석이 되었다.
+1970년대 이래 항체 공학은 하이브리도마 기술이라는 출발점에서 생의학의 최전선에 선 정교한 학문으로 놀랍게 변모했다. 1975년 단일클론항체 생산이라는 획기적 발견이 표적 면역치료의 토대를 놓았다. 이후 수십 년 동안 인간화 기법, 파지 디스플레이 기술, 완전 인간 항체 개발 같은 돌파구가 치료 응용 분야를 혁신했다. 21세기에는 이중특이성 항체, 항체–약물 접합체, 나노바디가 등장하며 혁신이 가속화되었고 공학적으로 설계된 항체의 임상 활용 범위도 극적으로 넓어졌다. 2026년에 이르러 계산 기반 설계, 합성생물학, AI 기반 플랫폼이 축적된 임상 데이터와 결합하면서 발견의 속도는 한층 더 빨라졌고 항체 공학은 정밀의학과 차세대 바이오의약품의 초석이 되었다.
 
-치료와 진단에 대한 수요가 꾸준히 늘어나면서, 새롭고 성능이 뛰어난 항체 형식에 대한 요구도 그 어느 때보다 커졌다. 항체 공학은 생물학, 화학, 의학이 교차하는 지점의 중심 학문으로서, 연구자들이 더 높은 효능, 개선된 안정성, 맞춤형 이펙터 기능, 향상된 제조 가능성을 갖춘 분자를 설계할 수 있게 해 준다.
+치료와 진단에 대한 수요가 꾸준히 늘어나면서 새롭고 성능이 뛰어난 항체 형식에 대한 요구도 그 어느 때보다 커졌다. 항체 공학은 생물학, 화학, 의학이 교차하는 지점의 중심 학문으로서, 연구자들이 더 높은 효능, 개선된 안정성, 맞춤형 이펙터 기능, 향상된 제조 가능성을 갖춘 분자를 설계할 수 있게 해 준다.
 
 *Antibody Engineering: Methods and Protocols* 제4판은 기초 기법과 고급 기법을 모두 아우르는 포괄적 안내서로서 이전 판의 전통을 이어 간다. 나이브(naïve), 합성형, 면역형을 포함한 다양한 항체 라이브러리의 구축과, 파지·효모·포유류 디스플레이 시스템을 이용한 후보 선별을 다룬다. 또한 항체 발견과 특성 규명을 개선하기 위한 계산 기반 설계, 에피토프 예측, 딥러닝 같은 인 실리코 접근법도 조명한다. 발현과 정제에서 특성 규명과 최적화에 이르기까지, 이 책은 연구·진단·치료 응용을 위한 차세대 항체 기반 분자를 만들어 내는 데 필요한 방대한 도구 상자를 제공한다.
 
@@ -18,40 +18,39 @@ Marie-Paule Lefranc, Gérard Lefranc
 
 ### 초록
 
-IMGT®(국제 면역유전학 정보 시스템, international ImMunoGeneTics information system®)는 어류에서 인간에 이르는 유악 척추동물의 적응 면역 반응에 관여하는 항원 수용체, 곧 면역글로불린(IG, 항체)과 T 세포 수용체(TR)의 방대한 다양성을 관리하고자 1989년 Marie-Paule Lefranc(몽펠리에 대학교 및 CNRS)가 프랑스 몽펠리에에서 창설했다. IMGT의 창설은 면역유전학과 생물정보학의 경계에서 등장한 새로운 학문인 면역정보학의 출현을 알렸다. 면역정보학은 모든 객체와 과정, 관계가 식별·기술·분류·번호 부여·위치 지정·방향 설정되어야 하며, 획득 방식 또한 규정될 수 있다고 가정하는 일곱 가지 공리 위에 세워졌다. IMGT-ONTOLOGY 공리(대문자로 표기)는 개념으로 이어졌고, 그 개념에서 IMGT Scientific chart 규칙이 생성되었다(예: CLASSIFICATION > 분류 개념 > 명명법, NUMEROTATION > 번호 매김 개념 > IMGT 고유 번호 …). 첫 번째 IMGT 면역정보학적 돌파구는 IG 또는 TR 사슬의 합성에 참여하는 가변(V), 다양성(D), 결합(J) DNA를 통상적인 유전자와 마찬가지로 공식적인 "유전자"로 인정받게 하고 게놈 데이터베이스에 등록한 것이다. 이를 토대로 유전자좌, 군, 아군, 유전자, 대립유전자에 기반한 표준화된 IG 및 TR 명명법(IMGT 명명법)이 확립되었으며, 기능성 유전자와 개방 해독틀(ORF), 슈도유전자를 모두 포함한 인간(*Homo sapiens*) IG 및 TR 유전자(orphon 포함)가 1999년 HGNC의 승인을 받았다. 두 번째 돌파구는 IG와 TR의 가변 도메인과 불변 도메인을, 서열상의 근본적 차이(V–(D)–J 영역 대 C 영역 엑손, CDR-IMGT 대 루프)와 가닥의 수 및 종류("9개의 역평행 가닥" 대 "7개의 역평행 가닥과 하나의 가로지르는 CD 가닥")에도 불구하고 진화적으로 관련된 구조 단위로 본 것이다. 이는 V 도메인과 C 도메인에 대한 표준화된 IMGT 고유 번호 체계(이황화 결합의 C23과 C104, W41, 소수성 89번이라는 네 개의 공통 아미노산 포함)와 그 그래픽 표현인 IMGT Collier de Perles로 이어졌다. 이러한 돌파구 덕분에 IMGT 정보 시스템(7개 데이터베이스, 17개 도구, 25,000개가 넘는 웹 페이지)은 35년 동안 면역유전학과 면역정보학의 세계적 기준이 되었다. IMGT 명명법은 공학적으로 설계되고 인간화된 치료용 항체 및 T 세포 수용체의 서열과 구조를 연결하며, 세계보건기구(WHO) 국제 일반명(INN)으로 공표된 치료용 단일클론항체의 대립유전자, 동종이형(allotype), 공학적 변이체에 대한 표준화된 특성 규정을 제공한다. 주요 조직적합성(MH) 복합체의 가변(V), 불변(C), 홈(G) 도메인에 IMGT 고유 번호 체계와 IMGT Colliers de Perles를 적용하면, 적응 면역계의 항원 수용체를 특징짓는 특이적 아미노산 상호작용(IG/항원 및 TR/펩타이드-MH(pMH1 또는 pMH2)의 파라토프/에피토프)을 기술할 수 있다. 이러한 표준화는 면역글로불린 슈퍼패밀리(IgSF)와 MH 슈퍼패밀리(MhSF)에 속하는 단백질의 V 유사, C 유사, G 유사 도메인으로까지 확장되었다.
+IMGT®(국제 면역유전학 정보 시스템, international ImMunoGeneTics information system®)는 어류에서 인간에 이르는 유악 척추동물의 적응 면역 반응에 관여하는 항원 수용체, 곧 면역글로불린(IG, 항체)과 T 세포 수용체(TR)의 방대한 다양성을 관리하고자 1989년 Marie-Paule Lefranc(몽펠리에 대학교 및 CNRS)가 프랑스 몽펠리에에서 창설했다. IMGT의 창설은 면역유전학과 생물정보학의 경계에서 등장한 새로운 학문인 면역정보학의 출현을 알렸다. 면역정보학은 모든 객체와 과정, 관계가 식별·기술·분류·번호 부여·위치 지정·방향 설정되어야 하며 획득 방식 또한 규정될 수 있다고 가정하는 일곱 가지 공리 위에 세워졌다. IMGT-ONTOLOGY 공리(대문자로 표기)는 개념으로 이어졌고 그 개념에서 IMGT Scientific chart 규칙이 생성되었다(예: CLASSIFICATION > 분류 개념 > 명명법, NUMEROTATION > 번호 매김 개념 > IMGT 고유 번호 …). 첫 번째 IMGT 면역정보학적 돌파구는 IG 또는 TR 사슬의 합성에 참여하는 가변(V), 다양성(D), 결합(J) DNA를 통상적인 유전자와 마찬가지로 공식적인 "유전자"로 인정받게 하고 게놈 데이터베이스에 등록한 것이다. 이를 토대로 유전자좌, 군, 아군, 유전자, 대립유전자에 기반한 표준화된 IG 및 TR 명명법(IMGT 명명법)이 확립되었으며 기능성 유전자와 개방 해독틀(ORF), 슈도유전자를 모두 포함한 인간(*Homo sapiens*) IG 및 TR 유전자(orphon 포함)가 1999년 HGNC의 승인을 받았다. 두 번째 돌파구는 IG와 TR의 가변 도메인과 불변 도메인을, 서열상의 근본적 차이(V–(D)–J 영역 대 C 영역 엑손, CDR-IMGT 대 루프)와 가닥의 수 및 종류("9개의 역평행 가닥" 대 "7개의 역평행 가닥과 하나의 가로지르는 CD 가닥")에도 불구하고 진화적으로 관련된 구조 단위로 본 것이다. 이는 V 도메인과 C 도메인에 대한 표준화된 IMGT 고유 번호 체계(이황화 결합의 C23과 C104, W41, 소수성 89번이라는 네 개의 공통 아미노산 포함)와 그 그래픽 표현인 IMGT Collier de Perles로 이어졌다. 이러한 돌파구 덕분에 IMGT 정보 시스템(7개 데이터베이스, 17개 도구, 25,000개가 넘는 웹 페이지)은 35년 동안 면역유전학과 면역정보학의 세계적 기준이 되었다. IMGT 명명법은 공학적으로 설계되고 인간화된 치료용 항체 및 T 세포 수용체의 서열과 구조를 연결하며 세계보건기구(WHO) 국제 일반명(INN)으로 공표된 치료용 단일클론항체의 대립유전자, 동종이형(allotype), 공학적 변이체에 대한 표준화된 특성 규정을 제공한다. 주요 조직적합성(MH) 복합체의 가변(V), 불변(C), 홈(G) 도메인에 IMGT 고유 번호 체계와 IMGT Colliers de Perles를 적용하면, 적응 면역계의 항원 수용체를 특징짓는 특이적 아미노산 상호작용(IG/항원 및 TR/펩타이드-MH(pMH1 또는 pMH2)의 파라토프/에피토프)을 기술할 수 있다. 이러한 표준화는 면역글로불린 슈퍼패밀리(IgSF)와 MH 슈퍼패밀리(MhSF)에 속하는 단백질의 V 유사, C 유사, G 유사 도메인으로까지 확장되었다.
 
 핵심어  IMGT 명명법, IMGT 고유 번호 체계, IMGT Collier de Perles, 면역유전학, 면역정보학, 면역글로불린(IG), T 세포 수용체(TR), IMGT-ONTOLOGY, 동종이형(allotype), 파라토프
 
 ### 1  서론
 
-1989년 6월 Marie-Paule Lefranc(몽펠리에 대학교 및 CNRS, 프랑스 몽펠리에)가 IMGT, 즉 국제 면역유전학 정보 시스템(international ImMunoGeneTics information system) [1]을 창설한 것은 면역유전학과 생물정보학의 경계에 자리한 새로운 과학, 면역정보학의 탄생을 알리는 사건이었다 [2] (참고 1 참조). 면역글로불린(IG) 또는 항체 [3]와 T 세포 수용체(TR) [4] 도메인에 대한 IMGT 명명법과 IMGT 고유 번호 체계는 적응 면역 반응의 지식과 공학을 위한 35년 면역정보학의 두 기둥이다. IMGT 명명법과, 그래픽 표현인 IMGT Collier de Perles를 동반한 IMGT 고유 번호 체계는 각각 IMGT-ONTOLOGY [2–4]에서 분류 개념(CLASSIFICATION 공리)과 번호 매김 개념(NUMEROTATION 공리)으로 정식화되었다. 이러한 IMGT-ONTOLOGY 개념과 공리에서 생성된 IMGT Scientific chart 규칙에 기반하여, IMGT®는 면역유전학과 면역정보학의 세계적 기준이 되었고, IG 및 TR 유전자와 대립유전자에 대한 IMGT 명명법과, 서열 및 구조에서의 가변(V) 및 불변(C) 도메인에 대한 IMGT 고유 번호 체계를 제공한다 [2]. 표준화된 데이터는 7개의 IMGT 데이터베이스(예: IMGT/LIGM-DB, IMGT/GENE-DB, IMGT/2Dstructure-DB, IMGT/3Dstructure-DB)와 17개의 대화형 도구(예: IMGT/V-QUEST, IMGT/HighV-QUEST, IMGT/DomainGapAlign), 25,000페이지가 넘는 웹 자원에서 관리된다 [2]. 더 넓게 보면, IMGT 명명법과 IMGT 고유 번호 체계는 턱이 있는 모든 척추동물(Gnathostomata, 유악류)에서 유전자와 좌위부터 서열, 단백질 구조와 기능에 이르기까지 IG와 TR의 다형성 있고 복잡하며 방대한 다양성을 해독하는 열쇠이며 [2], 적응 면역의 항원 수용체를 공학적으로 설계하고 인간화하는 데에도 열쇠가 된다.
+1989년 6월 Marie-Paule Lefranc(몽펠리에 대학교 및 CNRS, 프랑스 몽펠리에)가 IMGT, 즉 국제 면역유전학 정보 시스템(international ImMunoGeneTics information system) [1]을 창설한 것은 면역유전학과 생물정보학의 경계에 자리한 새로운 과학, 면역정보학의 탄생을 알리는 사건이었다 [2] (참고 1 참조). 면역글로불린(IG) 또는 항체 [3]와 T 세포 수용체(TR) [4] 도메인에 대한 IMGT 명명법과 IMGT 고유 번호 체계는 적응 면역 반응의 지식과 공학을 위한 35년 면역정보학의 두 기둥이다. IMGT 명명법과, 그래픽 표현인 IMGT Collier de Perles를 동반한 IMGT 고유 번호 체계는 각각 IMGT-ONTOLOGY [2–4]에서 분류 개념(CLASSIFICATION 공리)과 번호 매김 개념(NUMEROTATION 공리)으로 정식화되었다. 이러한 IMGT-ONTOLOGY 개념과 공리에서 생성된 IMGT Scientific chart 규칙에 기반하여, IMGT®는 면역유전학과 면역정보학의 세계적 기준이 되었고 IG 및 TR 유전자와 대립유전자에 대한 IMGT 명명법과, 서열 및 구조에서의 가변(V) 및 불변(C) 도메인에 대한 IMGT 고유 번호 체계를 제공한다 [2]. 표준화된 데이터는 7개의 IMGT 데이터베이스(예: IMGT/LIGM-DB, IMGT/GENE-DB, IMGT/2Dstructure-DB, IMGT/3Dstructure-DB)와 17개의 대화형 도구(예: IMGT/V-QUEST, IMGT/HighV-QUEST, IMGT/DomainGapAlign), 25,000페이지가 넘는 웹 자원에서 관리된다 [2]. 더 넓게 보면, IMGT 명명법과 IMGT 고유 번호 체계는 턱이 있는 모든 척추동물(Gnathostomata, 유악류)에서 유전자와 좌위부터 서열, 단백질 구조와 기능에 이르기까지 IG와 TR의 다형성 있고 복잡하며 방대한 다양성을 해독하는 열쇠이며 [2], 적응 면역의 항원 수용체를 공학적으로 설계하고 인간화하는 데에도 열쇠가 된다.
 
-유악 척추동물(또는 유악류)이 4억 5천만 년 전에 획득한 적응 면역은 어류에서 인간에 이르는 모든 현존 유악 척추동물 종에서 발견되며, 놀라운 면역 특이성과 기억을 특징으로 한다. 이는 항원 수용체의 극단적 다양성 덕분에 B 세포와 T 세포가 지니는 성질이다 [2]. B 세포와 형질세포의 IG는 항원을 원래의(가공되지 않은) 형태로 인식하는 반면, T 세포의 TR은 가공된 항원을 인식하는데, 이들은 고도로 다형성인 주요 조직적합성(MH, 인간에서는 HLA, 즉 인간 백혈구 항원) 단백질에 의해 펩타이드로 제시된다. 개인마다 지닐 수 있는 항원 수용체 레퍼토리는 약 2 × 10¹²개의 서로 다른 IG와 TR로 추정되며, 제한 요인은 유기체가 유전적으로 생산하도록 프로그램된 B 세포와 T 세포의 수일 뿐이다 [2]. 이 방대한 다양성은 IG와 TR 사슬 [3, 4], 그중에서도 사슬의 N말단에서 항원을 인식하고 결합하는 가변 도메인(V-DOMAIN)의 복잡한 분자 합성에서 비롯된다 [2] (그림 1).
+유악 척추동물(또는 유악류)이 4억 5천만 년 전에 획득한 적응 면역은 어류에서 인간에 이르는 모든 현존 유악 척추동물 종에서 발견되며 놀라운 면역 특이성과 기억을 특징으로 한다. 이는 항원 수용체의 극단적 다양성 덕분에 B 세포와 T 세포가 지니는 성질이다 [2]. B 세포와 형질세포의 IG는 항원을 원래의(가공되지 않은) 형태로 인식하는 반면, T 세포의 TR은 가공된 항원을 인식하는데, 이들은 고도로 다형성인 주요 조직적합성(MH, 인간에서는 HLA, 즉 인간 백혈구 항원) 단백질에 의해 펩타이드로 제시된다. 개인마다 지닐 수 있는 항원 수용체 레퍼토리는 약 2 × 10¹²개의 서로 다른 IG와 TR로 추정되며 제한 요인은 유기체가 유전적으로 생산하도록 프로그램된 B 세포와 T 세포의 수일 뿐이다 [2]. 이 방대한 다양성은 IG와 TR 사슬 [3, 4], 그중에서도 사슬의 N말단에서 항원을 인식하고 결합하는 가변 도메인(V-DOMAIN)의 복잡한 분자 합성에서 비롯된다 [2] (그림 1).
 
 IG와 TR 도메인의 합성에는 DNA 수준에서 일어나는 몇 가지 독특한 기전이 포함된다: (i) V-DOMAIN을 암호화하는 V, D, J 유전자의 조합적 재배열[전사체에서 V–(D)–J는 C-REGION을 암호화하는 C 유전자에 스플라이싱된다], (ii) V, D, J 유전자 코딩 영역 말단의 엑소뉴클레아제 트리밍과 말단 데옥시뉴클레오티딜전이효소 TdT에 의한 뉴클레오타이드의 무작위 부가.
 
 ![](images/fig_p16_1_1243.png)
 
-그림 1 면역글로불린(IG) 또는 항체의 짝지어진 가변 VH 및 VL 도메인 [48]. VH와 VL 도메인은 각각 IGH V–D–J-REGION과 IGK(여기서는) 또는 IGL V–J-REGION에 의해 암호화되며, 이는 재배열된 V, D, J 유전자의 유형을 나타낸다 [2, 3]. 골격 영역은 회색으로 표시했다. 초가변 루프 또는 상보성 결정 영역 CDR1-IMGT, CDR2-IMGT, CDR3-IMGT는 VH의 경우 각각 빨강, 주황, 보라로, VL의 경우 각각 파랑, 초록, 청록으로 표시했다 [48]. VH와 VL의 여섯 루프가 항원 인식 및 결합 부위를 구성한다. 고도로 보존된 아미노산은 V-DOMAIN의 IMGT 고유 번호 체계 [52]에 따른 위치와 함께 빨간색으로 표시했다: VH의 C23(1st-CYS), W41(CONSERVED-TRP), L89(보존된 소수성 아미노산), C104(2nd-CYS 104), W118(J-TRP), 그리고 VL의 F118(J-PHE). 이때 104와 118은 CDR3-IMGT의 앵커 위치다. CDR1-IMGT의 앵커 위치는 26과 39이고, CDR2-IMGT는 55와 66이다(검은색으로 표기)(M.-P. Lefranc와 G. Lefranc, LIGM, IMGT® 창설자 겸 저자, https://www.imgt.org의 허가를 받아 사용).
+그림 1 면역글로불린(IG) 또는 항체의 짝지어진 가변 VH 및 VL 도메인 [48]. VH와 VL 도메인은 각각 IGH V–D–J-REGION과 IGK(여기서는) 또는 IGL V–J-REGION에 의해 암호화되며 이는 재배열된 V, D, J 유전자의 유형을 나타낸다 [2, 3]. 골격 영역은 회색으로 표시했다. 초가변 루프 또는 상보성 결정 영역 CDR1-IMGT, CDR2-IMGT, CDR3-IMGT는 VH의 경우 각각 빨강, 주황, 보라로, VL의 경우 각각 파랑, 초록, 청록으로 표시했다 [48]. VH와 VL의 여섯 루프가 항원 인식 및 결합 부위를 구성한다. 고도로 보존된 아미노산은 V-DOMAIN의 IMGT 고유 번호 체계 [52]에 따른 위치와 함께 빨간색으로 표시했다: VH의 C23(1st-CYS), W41(CONSERVED-TRP), L89(보존된 소수성 아미노산), C104(2nd-CYS 104), W118(J-TRP), 그리고 VL의 F118(J-PHE). 이때 104와 118은 CDR3-IMGT의 앵커 위치다. CDR1-IMGT의 앵커 위치는 26과 39이고 CDR2-IMGT는 55와 66이다(검은색으로 표기)(M.-P. Lefranc와 G. Lefranc, LIGM, IMGT® 창설자 겸 저자, https://www.imgt.org의 허가를 받아 사용).
 
 ![](images/fig_p17_1_1304.png)
 
-그림 2 면역글로불린(IG) 또는 항체의 분자 합성과 그 다양성의 기원 [48]. 유전자 번호는 인간(*Homo sapiens*) IGH, IGK, IGL 좌위에서 가져왔다. 적응 면역 반응의 항원 수용체 다양성을 만들어 내는 분자 기전으로는 조합적 다양성(V–D–J 재배열), 접합부 다양성(N-다양성 포함), 체세포 과돌연변이(SHM), 중쇄와 경쇄의 짝지음이 있다. B 세포에서 DNA 수준으로 일어나는 이 모든 다양성 기전을 종합하면 중쇄는 약 6.3 × 10⁶가지, 경쇄는 약 3.5 × 10⁵가지의 조합이 가능하며, 하나의 중쇄가 하나의 경쇄와 짝을 이루면(항체는 동일한 중쇄와 경쇄 두 쌍으로 이루어진다) 2 × 10¹²개의 서로 다른 항체라는 잠재적 레퍼토리가 만들어진다 [48]. IG 또는 항체의 클래스나 서브클래스에 따라 달라지는 두 개의 H–L 간 이황화 결합과 H–H 간 이황화 결합은 표시하지 않았다. H쇄 VH 도메인(V–D–J 영역)과 L쇄 VL 도메인(V–J 영역)의 재배열에 관여하는 유전자 영역을 강조했다: V 영역(초록), D 영역, 더 정확히는 (N–D) 영역(빨강), J 영역(노랑)이며, C 유전자가 암호화하는 C 영역은 파랑이다 [48](M.-P. Lefranc와 G. Lefranc, LIGM, IMGT® 창설자 겸 저자, https://www.imgt.org의 허가를 받아 사용).
+그림 2 면역글로불린(IG) 또는 항체의 분자 합성과 그 다양성의 기원 [48]. 유전자 번호는 인간(*Homo sapiens*) IGH, IGK, IGL 좌위에서 가져왔다. 적응 면역 반응의 항원 수용체 다양성을 만들어 내는 분자 기전으로는 조합적 다양성(V–D–J 재배열), 접합부 다양성(N-다양성 포함), 체세포 과돌연변이(SHM), 중쇄와 경쇄의 짝지음이 있다. B 세포에서 DNA 수준으로 일어나는 이 모든 다양성 기전을 종합하면 중쇄는 약 6.3 × 10⁶가지, 경쇄는 약 3.5 × 10⁵가지의 조합이 가능하며 하나의 중쇄가 하나의 경쇄와 짝을 이루면(항체는 동일한 중쇄와 경쇄 두 쌍으로 이루어진다) 2 × 10¹²개의 서로 다른 항체라는 잠재적 레퍼토리가 만들어진다 [48]. IG 또는 항체의 클래스나 서브클래스에 따라 달라지는 두 개의 H–L 간 이황화 결합과 H–H 간 이황화 결합은 표시하지 않았다. H쇄 VH 도메인(V–D–J 영역)과 L쇄 VL 도메인(V–J 영역)의 재배열에 관여하는 유전자 영역을 강조했다: V 영역(초록), D 영역, 더 정확히는 (N–D) 영역(빨강), J 영역(노랑)이며 C 유전자가 암호화하는 C 영역은 파랑이다 [48](M.-P. Lefranc와 G. Lefranc, LIGM, IMGT® 창설자 겸 저자, https://www.imgt.org의 허가를 받아 사용).
 
-여기서 TdT(DNTT, DNA 뉴클레오티딜렉소트랜스퍼레이스)는 접합부 N-다양성 영역을 만들어 내며, (iii) IG의 경우 B 세포 분화 과정 후반에 체세포 과돌연변이(SHM)와 클래스 또는 서브클래스 전환이 일어난다 [2, 3] (그림 2).
+여기서 TdT(DNTT, DNA 뉴클레오티딜렉소트랜스퍼레이스)는 접합부 N-다양성 영역을 만들어 내며 (iii) IG의 경우 B 세포 분화 과정 후반에 체세포 과돌연변이(SHM)와 클래스 또는 서브클래스 전환이 일어난다 [2, 3] (그림 2).
 
 ### 2  IMGT® 유전자 및 대립유전자 명명법
 
 1989년 6월 HGM10에서 *Homo sapiens* TRG 유전자가 승인된 것이 IMGT®와, 면역유전학과 생물정보학의 경계에 자리한 새로운 과학인 면역정보학의 탄생을 알린 첫 번째 돌파구다 [2]. 실제로 이때 처음으로 면역글로불린(IG) 또는 항체와 T 세포 수용체(TR)의 가변(V), 다양성(D), 결합(J), 불변(C) 유전자가 통상적인 유전자와 마찬가지로 공식적인 "유전자"로 인정되었다 [2]. 이 중대한 돌파구 덕분에 복잡하고 고도로 다양한 적응 면역 반응의 IG 및 TR 유전자와 대립유전자에 표준화된 유전자 이름을 부여하고 [3–30], 이를 게놈 데이터베이스와 도구에서 관리할 수 있게 되었다. 공식 IMGT 유전자 명명법 [3–8]은 1999년 인간게놈기구(HUGO) 명명위원회(HGNC)의 국제적 승인을 받았고 [31, 32], IUIS 명명위원회의 지지를 받았다 [33, 34] (그림 3) (참고 2 참조).
 
-IMGT IG 및 TR 유전자 이름은 게놈 프로젝트의 공식 기준이며, 따라서 IMGT/GENE-DB [35], Genome Database(GDB) [36], 미국 국립생물공학정보센터(NCBI)의 LocusLink [37], 이 데이터베이스(현재는 "Gene"으로 명명)가 LocusLink를 대체했을 때의 NCBI Entrez Gene [38], NCBI Map Viewer, 유럽생물정보학연구소(EBI)의 Ensembl [39], 영국 웰컴트러스트 생어연구소의 Vertebrate Genome Annotation(Vega) Browser [40]에 등록되었다. 인간 IG 및 TR 불변 유전자(예: *Homo sapiens* IGHM, IGHG1, IGHG2)의 아미노산 서열은 2008년 UniProt에 제공되었고, 인간 IG 가변 유전자의 서열은 IMGT/HGNC 유전자 정의(예: *Homo sapiens* IGHV1-2 immunoglobulin heavy variable 1–2)와 함께 2016년에 제공되었다 [41]. HGNC, NCBI Gene, Ensembl, UniProt은 IMGT/GENE-DB로 직접 연결된다 [35]. IMGT 인간 IG 및 TR 유전자는 NCBO BioPortal의 IMGT-ONTOLOGY와, 같은 사이트의 HUGO 온톨로지 및 미국 국립암연구소(NCI) 메타시소러스에도 통합되었다. 2008년 이래 IMGT 유전자 및 대립유전자 이름은 WHO INN 프로그램의 단일클론항체(mAb) 정의에 사용되었고 [42–44], 해당 아미노산 서열은 IMGT 구조 데이터베이스인 IMGT/2Dstructure-DB와 IMGT/3Dstructure-DB에 등록되었다 [45–47].
+IMGT IG 및 TR 유전자 이름은 게놈 프로젝트의 공식 기준이며 따라서 IMGT/GENE-DB [35], Genome Database(GDB) [36], 미국 국립생물공학정보센터(NCBI)의 LocusLink [37], 이 데이터베이스(현재는 "Gene"으로 명명)가 LocusLink를 대체했을 때의 NCBI Entrez Gene [38], NCBI Map Viewer, 유럽생물정보학연구소(EBI)의 Ensembl [39], 영국 웰컴트러스트 생어연구소의 Vertebrate Genome Annotation(Vega) Browser [40]에 등록되었다. 인간 IG 및 TR 불변 유전자(예: *Homo sapiens* IGHM, IGHG1, IGHG2)의 아미노산 서열은 2008년 UniProt에 제공되었고 인간 IG 가변 유전자의 서열은 IMGT/HGNC 유전자 정의(예: *Homo sapiens* IGHV1-2 immunoglobulin heavy variable 1–2)와 함께 2016년에 제공되었다 [41]. HGNC, NCBI Gene, Ensembl, UniProt은 IMGT/GENE-DB로 직접 연결된다 [35]. IMGT 인간 IG 및 TR 유전자는 NCBO BioPortal의 IMGT-ONTOLOGY와, 같은 사이트의 HUGO 온톨로지 및 미국 국립암연구소(NCI) 메타시소러스에도 통합되었다. 2008년 이래 IMGT 유전자 및 대립유전자 이름은 WHO INN 프로그램의 단일클론항체(mAb) 정의에 사용되었고 [42–44], 해당 아미노산 서열은 IMGT 구조 데이터베이스인 IMGT/2Dstructure-DB와 IMGT/3Dstructure-DB에 등록되었다 [45–47].
 
 IG 명명법의 한 예로, 표 1은 기능성 *Homo sapiens* 면역글로불린 IGHV, IGKV, IGLV 유전자 이름과 CDR-IMGT 길이, 유전자당 대립유전자 수, 유전자 복제수 변이(copy number variation, CNV), 좌위 유전자 순서를 보여 준다 [3, 48, 49].
 
-
 3  IMGT 고유 번호 체계와 IMGT 콜리에 드 페를
 
-면역정보학의 두 번째 돌파구는 IMGT 고유 번호 체계(IMGT unique numbering) [50–57]이다. 이는 번호 매기기(numerotation) [55–57]의 핵심 개념이다. IMGT 고유 번호 체계 [50–57]는 1997년 V 도메인용으로 [50–52], 2005년 C 도메인 [53]과 G 도메인 [54]용으로 처음 확립되었으며, 뉴클레오타이드(코돈) 서열과 아미노산 서열 [3, 4], 2D 구조와 3D 구조에 모두 적용된다. 이 체계 덕분에 면역정보학과 IMGT 정보 시스템 [58–63] 안에서, 항체 공학과 인간화 [64–75]에서, IMGT 데이터베이스 [35, 45–47, 76–78]와 IMGT 도구 [2, 46, 79–81], 그리고 IMGT 웹 자원(대립유전자 정렬 [3, 4], 단백질 표시 [3, 4, 15, 22, 48], IMGT 콜리에 드 페를 [82–88]) 사이에서 서열과 3D 구조 간의 간극을 메울 수 있다. IMGT 고유 번호 체계는 이제 가변(V) 도메인 [52, 55–57], 불변(C) 도메인 [53, 55–57], 홈(G) 도메인 [54–57]을 기술하는 표준이 되었다(참고 3 참조).
+면역정보학의 두 번째 돌파구는 IMGT 고유 번호 체계(IMGT unique numbering) [50–57]이다. 이는 번호 매기기(numerotation) [55–57]의 핵심 개념이다. IMGT 고유 번호 체계 [50–57]는 1997년 V 도메인용으로 [50–52], 2005년 C 도메인 [53]과 G 도메인 [54]용으로 처음 확립되었으며 뉴클레오타이드(코돈) 서열과 아미노산 서열 [3, 4], 2D 구조와 3D 구조에 모두 적용된다. 이 체계 덕분에 면역정보학과 IMGT 정보 시스템 [58–63] 안에서, 항체 공학과 인간화 [64–75]에서, IMGT 데이터베이스 [35, 45–47, 76–78]와 IMGT 도구 [2, 46, 79–81], 그리고 IMGT 웹 자원(대립유전자 정렬 [3, 4], 단백질 표시 [3, 4, 15, 22, 48], IMGT 콜리에 드 페를 [82–88]) 사이에서 서열과 3D 구조 간의 간극을 메울 수 있다. IMGT 고유 번호 체계는 이제 가변(V) 도메인 [52, 55–57], 불변(C) 도메인 [53, 55–57], 홈(G) 도메인 [54–57]을 기술하는 표준이 되었다(참고 3 참조).
 
 #### 3.1  IMGT 고유 번호 체계
 
@@ -88,7 +87,7 @@ IMGT 위치와 길이는 V 도메인(V-DOMAIN 및 V-LIKE-DOMAIN)용 IMGT 고유 
 ^c^ 잔기@위치(Residue@Position)는 IMGT® 번호 매기기 개념으로, IMGT 고유 번호 체계에 근거하여 특정 잔기(또는 보존적 성질의 아미노산 부류)의 위치에 번호를 부여한다.
 ^d^ IG 및 TR V-DOMAIN의 레이블에서 FR4-IMGT(G-가닥)는 J-REGION의 C-말단 부분에 해당하며, 위치 118–121의 정규 모티프 F/W–G–X–G(J-MOTIF) 시작점인 J-PHE 또는 J-TRP 118에 의해 5′ 쪽이 경계지어진다.
 
-V-LAMBDA. 사람과 마우스 IG의 CDR1-IMGT 및 CDR2-IMGT 길이 [3, 45–47]와 정규 구조(canonical structure) [90–92] 간 대응 관계 링크는 IMGT Index > Canonical structures CDR1-IMGT https://www.imgt.org/IMGTrepertoire/2D-3Dstruct/FClength/canonCDR1IG.html (2025년 3월 6일 접속), CDR2-IMGT https://www.imgt.org/IMGTrepertoire/2D-3Dstruct/FClength/canonCDR2IG.html (2025년 3월 6일 접속)에서 볼 수 있다. CDR-IMGT를 규정할 때는 정규 구조 대신 CDR-IMGT 길이를 사용한다. 실제로 CDR-IMGT 길이를 이용하면 3D 구조가 없더라도 서열과 구조를 비교 분석할 수 있다(참고 4 참조). 표준화된 CDR-IMGT와 FR-IMGT는 WHO INN 프로그램 [42–44]의 승인을 받았으며, 이 프로그램은 INN mAb 신청 시 CDR-IMGT 길이를 요구한다. 세 CDR-IMGT의 길이는 대괄호 안에 아미노산 수를 점으로 구분하여 표시한다. 예를 들어 [8.8.13]과 같다.
+V-LAMBDA. 사람과 마우스 IG의 CDR1-IMGT 및 CDR2-IMGT 길이 [3, 45–47]와 정규 구조(canonical structure) [90–92] 간 대응 관계 링크는 IMGT Index > Canonical structures CDR1-IMGT https://www.imgt.org/IMGTrepertoire/2D-3Dstruct/FClength/canonCDR1IG.html (2025년 3월 6일 접속), CDR2-IMGT https://www.imgt.org/IMGTrepertoire/2D-3Dstruct/FClength/canonCDR2IG.html (2025년 3월 6일 접속)에서 볼 수 있다. CDR-IMGT를 규정할 때는 정규 구조 대신 CDR-IMGT 길이를 사용한다. 실제로 CDR-IMGT 길이를 이용하면 3D 구조가 없더라도 서열과 구조를 비교 분석할 수 있다(참고 4 참조). 표준화된 CDR-IMGT와 FR-IMGT는 WHO INN 프로그램 [42–44]의 승인을 받았으며 이 프로그램은 INN mAb 신청 시 CDR-IMGT 길이를 요구한다. 세 CDR-IMGT의 길이는 대괄호 안에 아미노산 수를 점으로 구분하여 표시한다. 예를 들어 [8.8.13]과 같다.
 
 IMGT 고유 번호 체계는 C 도메인을 기술하는 표준이다 [53, 55–57] (표 3).
 
@@ -98,7 +97,7 @@ IMGT 고유 번호 체계는 G 도메인을 기술하는 표준이다 [54–57].
 
 3.1.5  G 도메인 기술을 위한 IMGT 고유 번호 체계
 
-IMGT 콜리에 드 페를 [82–88]은 IMGT가 정의한 도메인(예: V, C, G)을 그래픽 2D로 표현한 것으로 [87], IMGT 고유 번호 체계 [50–57]에 근거하며 서열과 3D 구조 사이의 간극을 메운다. 따라서 V 및 C 도메인용 IMGT 고유 번호 체계에서는 V 도메인(FR-IMGT)(표 2)과 C 도메인(표 3)의 골격 영역(참고 5 참조)에서 보존된 아미노산이 항상 같은 번호를 갖는다. 수용체 종류(IG, TR 또는 기타 IgSF)와 무관하고, 사슬 종류(IG 중쇄, 경쇄 카파, 람다; TR 알파, 베타, 감마, 델타)와 무관하며, 도메인(V 또는 C)과 무관하고, 유래 종과도 무관하다. 예를 들어 시스테인 23(B-가닥), 트립토판 41(C-가닥), 소수성 아미노산 89(E-가닥), 시스테인 104(F-가닥)가 그렇다(그림 1).
+IMGT 콜리에 드 페를 [82–88]은 IMGT가 정의한 도메인(예: V, C, G)을 그래픽 2D로 표현한 것으로 [87], IMGT 고유 번호 체계 [50–57]에 근거하며 서열과 3D 구조 사이의 간극을 메운다. 따라서 V 및 C 도메인용 IMGT 고유 번호 체계에서는 V 도메인(FR-IMGT)(표 2)과 C 도메인(표 3)의 골격 영역(참고 5 참조)에서 보존된 아미노산이 항상 같은 번호를 갖는다. 수용체 종류(IG, TR 또는 기타 IgSF)와 무관하고 사슬 종류(IG 중쇄, 경쇄 카파, 람다; TR 알파, 베타, 감마, 델타)와 무관하며 도메인(V 또는 C)과 무관하고 유래 종과도 무관하다. 예를 들어 시스테인 23(B-가닥), 트립토판 41(C-가닥), 소수성 아미노산 89(E-가닥), 시스테인 104(F-가닥)가 그렇다(그림 1).
 
 #### 3.2  IMGT 콜리에 드 페를
 
@@ -129,9 +128,9 @@ IMGT 위치와 길이는 C 도메인(C-DOMAIN 및 C-LIKE-DOMAIN)용 IMGT 고유 
 ^b^ 아미노산(또는 코돈) 수 기준.
 ^c^ 잔기@위치(Residue@Position)는 IMGT® 번호 매기기 개념으로, IMGT 고유 번호 체계에 근거하여 특정 잔기(또는 보존적 성질의 아미노산 부류)의 위치에 번호를 부여한다.
 
-드 페를은 3D 구조에 더 가까운 그래픽 표현을 얻고, mAb가 결정화된 경우 수소 결합까지 보여주기 위해 두 개의 층으로 표시할 수 있다 [45–47] (그림 4).
+드 페를은 3D 구조에 더 가까운 그래픽 표현을 얻고 mAb가 결정화된 경우 수소 결합까지 보여주기 위해 두 개의 층으로 표시할 수 있다 [45–47] (그림 4).
 
-IMGT 콜리에 드 페를은 생산적으로 재배열된 서열 2474개의 V-REGION(1360개 IGHV, 585개 IGKV, 529개 IGLV)에서 골격 아미노산 위치의 아미노산 통계 프로파일을 시각화하는 데 사용되었다. 이들 서열은 IMGT 고유 번호 체계에 따라 번호가 매겨졌다 [83]. 두 가지 통계 기법(대응 분석과 계층적 분류)을 사용하여 FR1-, FR2-, FR3-IMGT의 골격 위치 237개(IGHV 80개, IGKV 79개, IGLV 78개)를 20가지 일반 아미노산의 세 가지 성질(수화도, 부피, 화학적 특성)에 대해 분석했다 [83]. IMGT 콜리에 드 페를 통계 프로파일을 보면, 수화도·부피·화학적 특성 세 성질 모두에서 IGHV와 IGKV + IGLV에 공통으로 보존된 위치가 열네 개다. 21, 89, 100(지방족), 23 및 104(황), 102 및 103(Y), 41(W), 44(아마이드), 46(P), 47(G), 75(염기성), 83(하이드록실), 98(산성)이 그것이다. 다섯 위치는 두 성질(수화도와 화학적 특성)에서 보존되지만 부피에서는 차이(위치 77) 또는 더 큰 가변성(19, 22, 77, 79, 94)을 보인다 [83]. 서른 위치는 세 성질 모두에서 IGKV와 IGLV에 공통으로 보존되며, 다른 열한 위치는 두 성질(수화도와 화학적 특성)에서 보존된다. 일곱 위치는 IGHV/IGKV + IGLV 영역 간의 특정 차이를 규정한다. 8(G/P), 12(지방족/하이드록실), 42(–/P), 43(염기성/아마이드), 50(–/P), 52(W/지방족), 78(–/G)이다. 네 위치는 IGKV/IGLV 영역 간의 특정 차이를 규정한다. 7(하이드록실/P), 24(염기성/하이드록실), 86(산성/–), 87(F/지방족)이다 [83].
+IMGT 콜리에 드 페를은 생산적으로 재배열된 서열 2474개의 V-REGION(1360개 IGHV, 585개 IGKV, 529개 IGLV)에서 골격 아미노산 위치의 아미노산 통계 프로파일을 시각화하는 데 사용되었다. 이들 서열은 IMGT 고유 번호 체계에 따라 번호가 매겨졌다 [83]. 두 가지 통계 기법(대응 분석과 계층적 분류)을 사용하여 FR1-, FR2-, FR3-IMGT의 골격 위치 237개(IGHV 80개, IGKV 79개, IGLV 78개)를 20가지 일반 아미노산의 세 가지 성질(수화도, 부피, 화학적 특성)에 대해 분석했다 [83]. IMGT 콜리에 드 페를 통계 프로파일을 보면, 수화도·부피·화학적 특성 세 성질 모두에서 IGHV와 IGKV + IGLV에 공통으로 보존된 위치가 열네 개다. 21, 89, 100(지방족), 23 및 104(황), 102 및 103(Y), 41(W), 44(아마이드), 46(P), 47(G), 75(염기성), 83(하이드록실), 98(산성)이 그것이다. 다섯 위치는 두 성질(수화도와 화학적 특성)에서 보존되지만 부피에서는 차이(위치 77) 또는 더 큰 가변성(19, 22, 77, 79, 94)을 보인다 [83]. 서른 위치는 세 성질 모두에서 IGKV와 IGLV에 공통으로 보존되며 다른 열한 위치는 두 성질(수화도와 화학적 특성)에서 보존된다. 일곱 위치는 IGHV/IGKV + IGLV 영역 간의 특정 차이를 규정한다. 8(G/P), 12(지방족/하이드록실), 42(–/P), 43(염기성/아마이드), 50(–/P), 52(W/지방족), 78(–/G)이다. 네 위치는 IGKV/IGLV 영역 간의 특정 차이를 규정한다. 7(하이드록실/P), 24(염기성/하이드록실), 86(산성/–), 87(F/지방족)이다 [83].
 
 IMGT 콜리에 드 페를의 특정 위치에 있는 아미노산의 물리화학적 성질과 통계 프로파일 분석은 종 간 IG 및 TR 유전체 레퍼토리를 비교 연구하는 데 이용할 수 있다.
 
@@ -157,7 +156,7 @@ IMGT 콜리에 드 페를은 항체 공학과 항체 인간화, 그리고 치료
 면역정보학의 두 가지 획기적 성과, 즉 IG와 TR의 IMGT 유전자 및 대립유전자
 명명법[2–8]과 IMGT Collier de Perles와 결합한 V, C, G 도메인의 IMGT 고유
 번호 체계[50–54]는 각각 분류 개념(concept of classification)과 번호 부여
-개념(concept of numerotation)이며, 둘 다 IMGT-ONTOLOGY[67, 103–116]의
+개념(concept of numerotation)이며 둘 다 IMGT-ONTOLOGY[67, 103–116]의
 일부이다. IMGT-ONTOLOGY는 일곱 가지 공리, 곧 IDENTIFICATION, DESCRIPTION,
 CLASSIFICATION, NUMEROTATION, LOCALIZATION, ORIENTATION, OBTENTION으로
 이루어진다(그림 5). 이 공리들은 모든 객체, 모든 과정, 모든 관계가 식별되고
@@ -170,7 +169,7 @@ IMGT Scientific chart 규칙 https://www.imgt.org/IMGTScientificChart/ 을
 
 식별(identification) 개념[111]은 325개가 넘는 IMGT® 표준화 키워드(서열용
 189개, 3D 구조용 137개)를 정의하는 토대가 되었다. 표준화 키워드는 주석
-과정에서 부여되는 통제 어휘(controlled vocabulary)를 뜻하며, IMGT
+과정에서 부여되는 통제 어휘(controlled vocabulary)를 뜻하며 IMGT
 데이터베이스를 검색하고 서열과 3D 구조를 추출할 때 표준화된 검색 기준을
 제공한다. 이 키워드들은 2010년 미국 국립 생의학 온톨로지 센터(NCBO)의
 BioPortal에 등록되었다(https://bioportal.bioontology.org/ontologies/1491).
@@ -182,7 +181,7 @@ BioPortal에 등록되었다(https://bioportal.bioontology.org/ontologies/1491).
 그림 5 정식 IMGT-ONTOLOGY 공리[67, 110]. 일곱 가지 공리인 IDENTIFICATION,
 DESCRIPTION, CLASSIFICATION, NUMEROTATION, LOCALIZATION, ORIENTATION,
 OBTENTION은 식별, 기술, 분류, 번호 부여, 위치 설정, 방향 설정, 획득의
-개념을 낳았고, 이 개념들은 IMGT Scientific chart 규칙(예: IMGT 표준화
+개념을 낳았고 이 개념들은 IMGT Scientific chart 규칙(예: IMGT 표준화
 키워드, IMGT 표준화 레이블, IMGT 유전자 및 대립유전자 명명법, V, C, G
 도메인의 IMGT 고유 번호 체계)을 세우는 데 필수적이었다(M.-P. Lefranc과
 G. Lefranc, LIGM, IMGT®의 창립자 및 저자, 국제 ImMunoGeneTics 정보
@@ -366,7 +365,7 @@ IMGT-ONTOLOGY에서 "Molecule_EntityType" 개념(IDENTIFICATION 공리)은
 단백질이다(뉴클레오타이드 서열 데이터베이스에서는 "cDNA" 대신 "mRNA"를
 쓴다는 점에 유의해야 한다). 유전자 유형은 통상(일반) 유전자와, IG 및 TR의
 경우 가변(V), 다양성(D), 결합(J), 불변(C) 유형으로 나뉜다. 배열 유형은
-통상 유전자와 IG 및 TR의 C 유전자에서는 정의되지 않으며, IG 및 TR의 재배열
+통상 유전자와 IG 및 TR의 C 유전자에서는 정의되지 않으며 IG 및 TR의 재배열
 유전자(V, D, J 유전자)에서는 생식계열(germline)이나 재배열(또는 부분
 재배열, 도시하지 않음) 가운데 하나이다. "Molecule_EntityType"에는 열아홉
 개의 실체(온톨로지의 리프 개념)가 포함된다. 그중 "gene", "nt-sequence",
@@ -375,13 +374,13 @@ IMGT-ONTOLOGY에서 "Molecule_EntityType" 개념(IDENTIFICATION 공리)은
 
 그림 6 식별의 "Molecule_EntityType" 개념(IDENTIFICATION)[111].
 "Molecule_EntityType"은 열아홉 개의 실체(온톨로지의 리프 개념)를
-포함하며, 이들은 세 가지 일반 실체(gene, nt-sequence, AA-sequence)와
+포함하며 이들은 세 가지 일반 실체(gene, nt-sequence, AA-sequence)와
 IG 및 TR에 특이적인 열여섯 개의 실체(예: V-gene, D-gene, J-gene, C-gene,
 L–V–D–J–C-sequence, L–V–J–C-sequence)를 식별한다[111].
 "Molecule_EntityType" 개념은 식별 개념인 "MoleculeType"(gDNA, mRNA, in
 vitro cDNA, 단백질), "GeneType"(통상, 가변, 다양성, 결합, 불변),
 "ConfigurationType"(정의되지 않음, 생식계열, 재배열, (도시하지 않음) 부분
-재배열)으로 정의되며, "Functionality"(기능성, ORF, 슈도유전자, 생산성,
+재배열)으로 정의되며 "Functionality"(기능성, ORF, 슈도유전자, 생산성,
 비생산성)와 (도시하지 않은) "StructureType"(예: 정규형, 키메라형,
 인간화형) 개념에서 식별되는 속성을 지닌다. 화살표는 상호 관계
 "is_defined_by"와 "defines", "_has_"와 "_for_"를 나타낸다. IMGT 전문가
@@ -412,16 +411,16 @@ sequence", "V–J–C sequence"), 그리고 부분 재배열("D–J-gene")이나
 대문자). 이 가운데 "GENE", "nt-SEQUENCE", "AA-SEQUENCE" 세 개는 통상
 유전자에 해당한다. 열여섯 개의 실체는 IG와 TR을 기술할 수 있게 한다.
 gDNA용 여섯 개는 생식계열("V-GENE", "D-GENE", "J-GENE"), 정의되지 않은
-배열("C-GENE"), 재배열("V–D–J-GENE", "V–J-GENE")이고, mRNA 및 in vitro
+배열("C-GENE"), 재배열("V–D–J-GENE", "V–J-GENE")이고 mRNA 및 in vitro
 cDNA용 두 개는 "L–V–D–J–C-SEQUENCE", "L–V–J–C-SEQUENCE", 단백질용 두
 개는 "V–D–J–C-SEQUENCE", "V–J–C-SEQUENCE", 부분 재배열용 하나는
 "D–J-GENE", 불임 생식계열 전사체용 다섯 개는 예컨대 L–V-SEQUENCE이다(왼쪽
 열). IG와 TR의 V, D, J 유전자를 포함하는 열 개의 실체는 생식계열
 유전자에서 재배열 유전자로의 이행, 그다음 mRNA로의 전사, 이어서 단백질
 서열로의 번역을 보여준다. 여기에는 V-GENE, D-GENE, J-GENE(주황색
-배경)이 포함되며, 이들은 V–J-GENE, D–J-GENE, V–D–J-GENE(파란색
-배경)으로 재배열되고, C-GENE(정의되지 않은 배열, 배경색 없음)과 함께
-L–V–J–C-SEQUENCE와 L–V–D–J–C-SEQUENCE로 전사되며, 번역과 성숙 과정을
+배경)이 포함되며 이들은 V–J-GENE, D–J-GENE, V–D–J-GENE(파란색
+배경)으로 재배열되고 C-GENE(정의되지 않은 배열, 배경색 없음)과 함께
+L–V–J–C-SEQUENCE와 L–V–D–J–C-SEQUENCE로 전사되며 번역과 성숙 과정을
 거쳐 V–J–C-SEQUENCE와 V–D–J–C-SEQUENCE가 된다(M.-P. Lefranc과
 G. Lefranc, LIGM, IMGT®의 창립자 및 저자, 국제 ImMunoGeneTics 정보
 시스템®, https://www.imgt.org의 허가를 받아 사용).
@@ -440,13 +439,13 @@ functionality(https://www.imgt.org/IMGTScientificChart/SequenceDescription/IMGTf
 
 수용체의 식별에서는 여러 도식 표현 방식을 함께 고려하여, 서로 다른
 데이터베이스(서열, 유전자, 구조)에서 사슬과 도메인의 공통 특징과 고유한
-특성을 식별하고, 치료용 항체와 면역 응용용 융합 단백질(FPIA)의 경우 다양한
+특성을 식별하고 치료용 항체와 면역 응용용 융합 단백질(FPIA)의 경우 다양한
 엔지니어링 형식을 관리한다. 예를 들어 IG 또는 항체는
 "Molecule_ReceptorType"의 개념으로 식별된다(그림 8).
 
-네 가지 표현은 서로 다르지만, 모두 IG를 네 개의 사슬, 즉 두 개의
+네 가지 표현은 서로 다르지만 모두 IG를 네 개의 사슬, 즉 두 개의
 IG-Heavy_chains와 두 개의 IG-Light_chains로 이루어진 수용체로 식별하고,
-각 사슬이 도메인으로 조직되어 있음을 보여주며, 이를 뉴클레오타이드
+각 사슬이 도메인으로 조직되어 있음을 보여주며 이를 뉴클레오타이드
 영역과 연결해 준다. 따라서 VH와 VL은 각각 V–D–J 영역과 V–J 영역이
 암호화하는 V형 도메인이다. CL, CH1, CH2, CH3는 C형 도메인이다. C 유전자
 유형은 C-영역(경쇄의 CL, 중쇄의 CH1, 힌지, CH2, CH3, 그리고 도시하지
@@ -458,7 +457,7 @@ IMGT/2Dstructure-DB와 IMGT/3Dstructure-DB에서 쓰는 레이블은 수용체 �
 중쇄), VL(가변 경쇄), V-KAPPA, V-LAMBDA이다. C 도메인의 레이블은
 경쇄에서는 C-REGION(C-KAPPA, C-LAMBDA)에, 중쇄에서는 C-REGION의
 일부(예: IG-Heavy-Gamma 사슬의 CH1, CH2, CH3 도메인. CH1과 CH2 사이에
-힌지 영역이 있고, 가용성 형태의 CH3 C-말단에 CHS가 있다)에 해당한다.
+힌지 영역이 있고 가용성 형태의 CH3 C-말단에 CHS가 있다)에 해당한다.
 
 단백질 기술을 표준화하기 위해 20가지 일반 아미노산(AA)을 열한 개의 IMGT
 물리화학적 분류로 나누었다[83](https://www.imgt.org/IMGTeducation/Aide-memoire/ > Amino acids)(그림 9).
@@ -467,8 +466,8 @@ IMGT/2Dstructure-DB와 IMGT/3Dstructure-DB에서 쓰는 레이블은 수용체 �
 
 그림 8 IG 또는 항체를 "Molecule_ReceptorType"의 실체(온톨로지의 리프
 개념)로 식별한 모습. 이 실체는 네 개의 사슬, 즉 두 개의 IG-Heavy-Chain과
-두 개의 IG-Light-Chain("ChainType" 개념)으로 이루어진다(IDENTIFICATION)[110]. 네 가지 표현은 서로 다르지만, 모두
-IG를 네 개의 사슬로 이루어진 수용체로 식별하고, 각 사슬이
+두 개의 IG-Light-Chain("ChainType" 개념)으로 이루어진다(IDENTIFICATION)[110]. 네 가지 표현은 서로 다르지만 모두
+IG를 네 개의 사슬로 이루어진 수용체로 식별하고 각 사슬이
 도메인("DomainType" 개념)으로 조직되어 있음을 보여준다. VH와 VL은 각각
 V–D–J 영역과 V–J 영역이 암호화하는 V형 도메인이다. CL, CH1, CH2, CH3는
 C형 도메인이다. C형 도메인은 불변 영역(IG-Light-Chain의 CL, IG-Heavy-Chain의
@@ -484,7 +483,7 @@ CH2, CH3와 경쇄(L)의 VL, CL에 레이블을 붙인 IG 또는 항체 3D 분�
 사용된다(예: IMGT/mAb-DB). (d) V, D, J, C 유전자 유형이 암호화하는 영역을
 선형으로 나타낸 IG 또는 항체. 가변 도메인을 암호화하는 V, D, J 영역을
 강조했다. VH는 재배열된 V–D–J 영역이, VL은 재배열된 V–J 영역이
-암호화하며, V는 초록색, D는 빨간색, J는 노란색이다. Y자 모양으로 도식화한
+암호화하며 V는 초록색, D는 빨간색, J는 노란색이다. Y자 모양으로 도식화한
 이 표현은 IG 또는 항체를 나타낼 때 흔히 쓰인다(M.-P. Lefranc과 G. Lefranc,
 LIGM, IMGT®의 창립자 및 저자, 국제 ImMunoGeneTics 정보 시스템®,
 https://www.imgt.org의 허가를 받아 사용).
@@ -511,7 +510,7 @@ T(전하 없는 하이드록실), H(염기성)가 포함된다. 티로신은 OH�
 
 국제 ImMunoGeneTics 정보 시스템®인 IMGT®[67, 117], https://www.imgt.org는
 서열, 게놈, 구조 면역유전학 데이터를 한곳에서 제공한다. 이 데이터에는 IMGT
-명명법과 IMGT 고유 번호 체계로 주석이 달려 있으며, 그 바탕에는
+명명법과 IMGT 고유 번호 체계로 주석이 달려 있으며 그 바탕에는
 IMGT-ONTOLOGY의 개념과 IMGT Scientific chart 규칙이 있다. IMGT®는 서열,
 유전자, 구조(2D 및 3D)를 위한 일곱 개의 IMGT 데이터베이스, 서열·유전자·구조
 분석을 위한 17개의 대화형 온라인 IMGT 도구(그림 10), 그리고 25,000쪽이
@@ -740,7 +739,7 @@ https://www.imgt.org/genedb/ 2025년 2월 27일 접속). IMGT/GENE-DB
 #### 6.1  IMGT 데이터베이스 유전자용: IMGT/
 GENE-DB
 
-통계는 종별로 IG 또는 TR 유전자와 대립유전자의 총수를 제공하고, 각 종에
+통계는 종별로 IG 또는 TR 유전자와 대립유전자의 총수를 제공하고 각 종에
 대해 IMGT 그룹별, 기능별(F, ORF, P) 유전자와 대립유전자 수를 제공한다.
 
 IMGT/LIGM-DB[76]는 IG 및 TR의 뉴클레오타이드 서열을 위한 IMGT
@@ -772,7 +771,7 @@ CDR3-IMGT는 2nd-CYS와 J-TRP 사이에 걸쳐 있는데, 이 둘은 CDR3-IMGT�
 앵커이며 각각 FR3-IMGT와 FR4-IMGT에 속한다. JUNCTION은 두 앵커인
 2nd-CYS와 J-TRP를 포함하므로 CDR3-IMGT보다 아미노산 두 개가 더 길다.
 J-TRP(포함)에서 J-REGION의 DONOR-SPLICE까지의 암호화 영역이
-FR4-IMGT이며, 이는 V-DOMAIN의 G-STRAND에 해당한다. 서른아홉 개의
+FR4-IMGT이며 이는 V-DOMAIN의 G-STRAND에 해당한다. 서른아홉 개의
 레이블("V-GENE"용 27개, "V–D–J-GENE"용 32개 중 20개는 공통)과 열두 개의
 관계[113]가 이들 프로토타입을 완전히 기술하는 데 필요하고 충분하다
 (M.-P. Lefranc과 G. Lefranc, LIGM, IMGT®의 창립자 및 저자, 국제
@@ -784,14 +783,14 @@ C-REGION이며 각각 V, D, J, C 유전자의 암호화 영역에 해당한다. 
 Archive(ENA)/DNA Data Bank of Japan(DDBJ))보다 훨씬 강력한 검색이
 가능하다. 예를 들어 "Homo sapiens" "cDNA" "productive"
 "IG-Heavy-Gamma" 서열을 "CDR3-IMGT" 레이블로 검색할 수 있다(예컨대
-1,826개 서열이 검색되며, 그중 "CDR3-IMGT" 뉴클레오타이드 또는 아미노산
+1,826개 서열이 검색되며 그중 "CDR3-IMGT" 뉴클레오타이드 또는 아미노산
 서열을 추출하거나 내려받을 수 있다).
 
-IMGT/2Dstructure-DB[45]는 서열과 3D 구조 사이의 간극을 메우고, 3D 구조가
+IMGT/2Dstructure-DB[45]는 서열과 3D 구조 사이의 간극을 메우고 3D 구조가
 없는 항체의 아미노산 서열을 기술·분석하기 위해 IMGT/3Dstructure-DB
 (https://www.imgt.org/3Dstructure-DB/)의 확장으로 만들어졌다.
 IMGT/2Dstructure-DB는 IMGT/3Dstructure-DB의 정보학 프레임과 인터페이스를
-사용하므로, 여러 사슬로 이루어진 고분자 수용체로서 항체를 분석·관리·검색할
+사용하므로 여러 사슬로 이루어진 고분자 수용체로서 항체를 분석·관리·검색할
 수 있다. 이는 IG 서열을 개별적으로 분석·관리하는 IMGT/LIGM-DB 서열
 데이터베이스와 대조적이다. 이들 아미노산 서열은 표준화 명명법, 기술, 번호
 부여라는 동일한 IMGT 기준으로 분석·관리된다.
@@ -818,7 +817,7 @@ IMGT/3Dstructure-DB는 3차원(3D) 구조를 PDB [93]에서 가져온 수용체�
 
 그림 12 IMGT/2Dstructure-DB 개요 결과. 이 개요 결과 페이지는 IMGT/2Dstructure-DB [45–47] https://www.imgt.org/3Dstructure-DB/ (2023년 11월 17일 접속)에서 IMGT 항목 유형 “INN”과 IMGT 수용체 유형 “IG”로 조회한 결과이다(IMGT-ONTOLOGY IDENTIFICATION axiom). 표에는 “IMGT entry ID”(INN 코드에 해당), 분자 이름(각 항목 줄에서 가장 먼저 표시되는 이름이 INN이다. 나머지 이름은 INN 이전에 쓰이던 통용 명칭, 실험실 코드 및/또는 상품명), 종, IMGT 항목 유형, IMGT 수용체 설명, Proposed 및 Recommended 목록(해당 항목이 발표된 첫 번째 INN 목록), CAS 번호 열이 포함된다. 처음 몇 개 항목은 다음과 같다: 10002, lokivetmab, Caninized, IG-GAMMA-2_KAPPA; 10010, durvalumab, Homo sapiens, IG-GAMMA-1_KAPPA; 10013, evinacumab, Homo sapiens, IG-GAMMA-4_KAPPA. 표에는 모두 1069개 항목이 선택되었음이 표시되어 있다. IMGT 항목 ID를 클릭하면 IMGT/2Dstructure-DB 카드로 이동한다. IMGT/2Dstructure-DB 카드 [45–47]는 IMGT/mAb-DB 데이터베이스 [77, 78, 117]에서도 열람할 수 있다(M.-P. Lefranc과 G. Lefranc, LIGM, IMGT®의 창시자 및 저자, 국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org의 허가를 받아 사용).
 
-“IMGT/3Dstructure-DB 카드”는 IMGT/3Dstructure-DB [45–47]의 핵심 단위이다. 실제로 PDB 항목마다 하나씩, IMGT/3Dstructure-DB 항목마다 하나의 카드가 있으며, 이 카드를 통해 해당 항목과 관련된 모든 데이터에 접근한다. 이 카드는 IMGT/2Dstructure-DB 카드의 모델로 쓰였다. IMGT/3Dstructure-DB 카드의 “Chain details” 절은 먼저 사슬 자체에 관한 정보를, 그다음에는 도메인별 정보를 담고 있다(그림 13).
+“IMGT/3Dstructure-DB 카드”는 IMGT/3Dstructure-DB [45–47]의 핵심 단위이다. 실제로 PDB 항목마다 하나씩, IMGT/3Dstructure-DB 항목마다 하나의 카드가 있으며 이 카드를 통해 해당 항목과 관련된 모든 데이터에 접근한다. 이 카드는 IMGT/2Dstructure-DB 카드의 모델로 쓰였다. IMGT/3Dstructure-DB 카드의 “Chain details” 절은 먼저 사슬 자체에 관한 정보를, 그다음에는 도메인별 정보를 담고 있다(그림 13).
 
 IMGT/3Dstructure-DB 카드
 
@@ -833,7 +832,7 @@ IMGT/3Dstructure-DB 카드
 
 ![](images/fig_p43_1_5086.png)
 
-그림 13 IMGT/3Dstructure-DB 카드 [45–47]. “IMGT/3Dstructure-DB 카드”는 데이터베이스의 각 항목마다 열람할 수 있다. 인간화 항체 motavizumab Fab의 Fab에서 VH–CH1 사슬(Chain ID: 3ixt_A)에 대한 “Chain details” 절이 표시되어 있다. 사슬 길이는 225이다. 사슬과 도메인은 표준화된 IMGT 표기를 사용해 기술한다. IMGT 사슬 설명은 VH–CH1 = VH (1–120) [D1] + CH1 (121–218) [D2]이다. 사슬 서열은 색으로 구분된 영역과 함께 표시된다. VH 도메인 [D1]에서는 V-REGION(녹색), (N–D)-REGION(적색), J-REGION(황색)이고, CH1 도메인 [D2]는 청색이다. V-DOMAIN 절은 IMGT 도메인 설명 VH (1–120) [D1], IGHV와 IGHJ에 대한 정렬 상세가 딸린 IMGT 유전자 및 대립유전자 이름, 2D 표현(한 층의 IMGT Collier de Perles 또는 2층 IMGT Collier de Perles), Contact analysis와 Domain contacts(개요)로 이어지는 링크, CDR-IMGT 길이 [10.7.12], 시트 구성 [A′ B D E] [A″C C′C″ F G], V-DOMAIN의 IMGT 고유 번호와 IMGT 색상 메뉴에 따라 CDR1-IMGT(적색), CDR2-IMGT(주황색), CDR3-IMGT(보라색)를 표시한 아미노산 서열, 생식계열과 다른 아미노산을 주황색으로 강조한 서열, 그리고 IMGT/DomainGapAlign 결과로 가는 링크를 제공한다. C-DOMAIN 절은 CH1 도메인에 대해 IMGT 도메인 설명, IMGT 유전자 및 대립유전자 이름, 2D 표현과 Contact analysis로 가는 링크, 시트 구성 [A B D E] [C F G], C-DOMAIN의 IMGT 고유 번호에 따른 아미노산 서열 표시, IMGT/DomainGapAlign 결과 링크 등 유사한 세부 정보를 제공한다. IMGT/2Dstructure-DB 카드에서도 비슷한 결과 화면이 제공된다. 다만 그 경우에는 실험적 구조 데이터에 관한 정보(두 층 IMGT Collier de Perles의 수소 결합, Domain contacts)가, 해당 항체가
+그림 13 IMGT/3Dstructure-DB 카드 [45–47]. “IMGT/3Dstructure-DB 카드”는 데이터베이스의 각 항목마다 열람할 수 있다. 인간화 항체 motavizumab Fab의 Fab에서 VH–CH1 사슬(Chain ID: 3ixt_A)에 대한 “Chain details” 절이 표시되어 있다. 사슬 길이는 225이다. 사슬과 도메인은 표준화된 IMGT 표기를 사용해 기술한다. IMGT 사슬 설명은 VH–CH1 = VH (1–120) [D1] + CH1 (121–218) [D2]이다. 사슬 서열은 색으로 구분된 영역과 함께 표시된다. VH 도메인 [D1]에서는 V-REGION(녹색), (N–D)-REGION(적색), J-REGION(황색)이고 CH1 도메인 [D2]는 청색이다. V-DOMAIN 절은 IMGT 도메인 설명 VH (1–120) [D1], IGHV와 IGHJ에 대한 정렬 상세가 딸린 IMGT 유전자 및 대립유전자 이름, 2D 표현(한 층의 IMGT Collier de Perles 또는 2층 IMGT Collier de Perles), Contact analysis와 Domain contacts(개요)로 이어지는 링크, CDR-IMGT 길이 [10.7.12], 시트 구성 [A′ B D E] [A″C C′C″ F G], V-DOMAIN의 IMGT 고유 번호와 IMGT 색상 메뉴에 따라 CDR1-IMGT(적색), CDR2-IMGT(주황색), CDR3-IMGT(보라색)를 표시한 아미노산 서열, 생식계열과 다른 아미노산을 주황색으로 강조한 서열, 그리고 IMGT/DomainGapAlign 결과로 가는 링크를 제공한다. C-DOMAIN 절은 CH1 도메인에 대해 IMGT 도메인 설명, IMGT 유전자 및 대립유전자 이름, 2D 표현과 Contact analysis로 가는 링크, 시트 구성 [A B D E] [C F G], C-DOMAIN의 IMGT 고유 번호에 따른 아미노산 서열 표시, IMGT/DomainGapAlign 결과 링크 등 유사한 세부 정보를 제공한다. IMGT/2Dstructure-DB 카드에서도 비슷한 결과 화면이 제공된다. 다만 그 경우에는 실험적 구조 데이터에 관한 정보(두 층 IMGT Collier de Perles의 수소 결합, Domain contacts)가, 해당 항체가
 
 “Chain sequence”(영역과 도메인의 경계 표시, 가장 가까운 유전자 및 대립유전자와 다른 아미노산(AA)을 주황색으로 강조, FASTA 형식 서열 및 IMGT 형식 서열로 가는 링크 포함).
 
@@ -875,7 +874,7 @@ Position은 IMGT 위치 번호, 잔기
 
 ![](images/fig_p45_1_5171.png)
 
-그림 14 IMGT/3Dstructure-DB 접촉 분석 결과 [46, 47]. (a) 펩타이드 에피토프에 결합한 motavizumab Fab 결정에서 motavizumab VH 도메인 [D1] 3ixt_H와 융합 당단백질 F1(리간드) 3ixt_P 사이의 IMGT/3Dstructure-DB 도메인 쌍 접촉. 요약 절에는 32개의 잔기 쌍 접촉이 있고, 원자쌍 접촉 유형은 모두 289개로 극성 29개, 수소 3개, 비극성 260개가 포함된다. 표의 처음 네 열에는 VH[D1] 3ixt_H의 IMGT 번호, 잔기, 도메인, 사슬이, 다음 네 열에는 (리간드) 3ixt_P의 같은 정보가, 그리고 더 오른쪽의 원자쌍 접촉 유형 네 열에는 접촉 수(전체, 극성, 수소, 비극성)가 나열된다. 이 구조에서 리간드와 접촉하는 VH 위치는 모두 CDR-IMGT에 속하며, CDR1-IMGT에 속하는 위치(A35, G36)는 적색, CDR2-IMGT에 속하는 위치(W57, W58, D59, K64)는 주황색, CDR3-IMGT에 속하는 위치(I109, F110, N112, F113, Y114)는 보라색으로 표시된다. 이는 VH의 잔기 이름, IMGT 도메인 설명, IMGT 사슬 ID(예: 35–ALA (A)–VH–3ixt_H)로 정의된다(참고 11 참조). IMGT Residue@Position 카드는 IMGT/3Dstructure-DB 카드의 아미노산 서열에서, 또는 IMGT Colliers de Perles에서 아미노산 하나를 클릭해 바로 열람할 수 있다.
+그림 14 IMGT/3Dstructure-DB 접촉 분석 결과 [46, 47]. (a) 펩타이드 에피토프에 결합한 motavizumab Fab 결정에서 motavizumab VH 도메인 [D1] 3ixt_H와 융합 당단백질 F1(리간드) 3ixt_P 사이의 IMGT/3Dstructure-DB 도메인 쌍 접촉. 요약 절에는 32개의 잔기 쌍 접촉이 있고 원자쌍 접촉 유형은 모두 289개로 극성 29개, 수소 3개, 비극성 260개가 포함된다. 표의 처음 네 열에는 VH[D1] 3ixt_H의 IMGT 번호, 잔기, 도메인, 사슬이, 다음 네 열에는 (리간드) 3ixt_P의 같은 정보가, 그리고 더 오른쪽의 원자쌍 접촉 유형 네 열에는 접촉 수(전체, 극성, 수소, 비극성)가 나열된다. 이 구조에서 리간드와 접촉하는 VH 위치는 모두 CDR-IMGT에 속하며 CDR1-IMGT에 속하는 위치(A35, G36)는 적색, CDR2-IMGT에 속하는 위치(W57, W58, D59, K64)는 주황색, CDR3-IMGT에 속하는 위치(I109, F110, N112, F113, Y114)는 보라색으로 표시된다. 이는 VH의 잔기 이름, IMGT 도메인 설명, IMGT 사슬 ID(예: 35–ALA (A)–VH–3ixt_H)로 정의된다(참고 11 참조). IMGT Residue@Position 카드는 IMGT/3Dstructure-DB 카드의 아미노산 서열에서, 또는 IMGT Colliers de Perles에서 아미노산 하나를 클릭해 바로 열람할 수 있다.
 
 원자쌍 접촉은 각 수준(“R@P”, “DomPair”, 개요)에서 원자 접촉 유형(비공유, 극성, 수소 결합 등) 및/또는 원자 접촉 범주((BB) 골격/골격, (SS) 곁사슬/곁사슬 등)로 조회할 수 있다[46, 47](참고 12 참조).
 
@@ -885,11 +884,11 @@ IMGT 파라토프와 에피토프
 
 IMGT/3Dstructure-DB에서 IG/Ag 복합체에 대한 “IMGT paratope and epitope” 절은 접촉 분석과 상호작용 점수 함수를 결합해 결정된다. 이들은 표준화된 방식으로 기술된다. 따라서 3ixt의 Ag 에피토프(그림 15)는 융합 당단백질 F1(3ixt_P)의 아미노산으로 구성된다. 11개의 아미노산이 Ag 에피토프를 형성한다. 에피토프에 속하는 각 아미노산은 3D 구조에서 사슬 내 위치로 정의된다(아미노산이 V, C, G 도메인의 일부라면 그 위치는 IMGT 고유 번호 [52–54]에 따라 제시된다).
 
-3ixt(motavizumab Fab)의 IG 파라토프(그림 15)는 VH(3ixt_H 사슬)와 V-KAPPA(3ixt_L 사슬)의 아미노산으로 구성된다. IG의 아미노산 15개, 즉 VH에서 8개, V-KAPPA에서 7개가 파라토프를 형성한다. IMGT Collier de Perles(그림 4)를 보면 파라토프의 8개 위치가 모두 VH CDR-IMGT에 속하고(A35는 CDR1-IMGT, W58, D59, K64는 CDR2-IMGT, I109, F110, N112, F113은 CDR3-IMGT), 파라토프의 7개 위치가 모두 V-KAPPA CDR-IMGT에 속한다(G37과 Y38은그림 14 (계속) IMGT 색상 메뉴(적색, 주황색, 보라색)를 따른 것이다(참고 9 참조). 온라인에서 R@P를 클릭하면 해당 잔기@위치의 쌍 접촉을 볼 수 있다. (b) motavizumab의 V-KAPPA [D1] 도메인(3ixt_L)과 융합 당단백질 F1(리간드)(3ixt_P) 사이의 IMGT/3Dstructure-DB 도메인 쌍 접촉. “Atom contact types”에서 표시 전에 “Polar,” “Hydrogen bonds,” “Nonpolar”를 선택했다. 요약 절에는 14개의 잔기 쌍 접촉이 있고, 원자쌍 접촉 유형은 모두 122개로 극성 25개, 수소 3개, 비극성 97개가 포함된다. 표의 처음 네 열에는 V-KAPPA [D1] 사슬 3ixt_L의 IMGT 번호, 잔기, 도메인, 사슬이, 다음 네 열에는 (리간드) 3ixt_P의 같은 정보가, 그리고 더 오른쪽의 원자쌍 접촉 유형 네 열에는 접촉 수(전체, 극성, 수소, 비극성)가 나열된다. 이 구조에서 리간드와 접촉하는 V-KAPPA 위치는 FR2-IMGT의 H40을 제외하면 모두 CDR-IMGT에 속한다. CDR1-IMGT에 속하는 아미노산(V29, G37, Y38)은 청색, CDR2-IMGT에 속하는 아미노산(D56)은 녹색, CDR3-IMGT에 속하는 아미노산(G107, S108, G109, Y114, F116)은 청록색으로 표시된다. 이는 VL(V-kappa 또는 V-lambda)의 CDR-IMGT에 대한 IMGT 색상 메뉴(청색, 녹색, 청록색)를 따른 것이다(참고 9 참조). 온라인에서 R@P를 클릭하면 IMGT Residue@Position 카드 [46, 47]의 쌍 접촉을 볼 수 있다(M.-P. Lefranc과 G. Lefranc, LIGM, IMGT®의 창시자 및 저자, 국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org의 허가를 받아 사용).
+3ixt(motavizumab Fab)의 IG 파라토프(그림 15)는 VH(3ixt_H 사슬)와 V-KAPPA(3ixt_L 사슬)의 아미노산으로 구성된다. IG의 아미노산 15개, 즉 VH에서 8개, V-KAPPA에서 7개가 파라토프를 형성한다. IMGT Collier de Perles(그림 4)를 보면 파라토프의 8개 위치가 모두 VH CDR-IMGT에 속하고(A35는 CDR1-IMGT, W58, D59, K64는 CDR2-IMGT, I109, F110, N112, F113은 CDR3-IMGT), 파라토프의 7개 위치가 모두 V-KAPPA CDR-IMGT에 속한다(G37과 Y38은그림 14 (계속) IMGT 색상 메뉴(적색, 주황색, 보라색)를 따른 것이다(참고 9 참조). 온라인에서 R@P를 클릭하면 해당 잔기@위치의 쌍 접촉을 볼 수 있다. (b) motavizumab의 V-KAPPA [D1] 도메인(3ixt_L)과 융합 당단백질 F1(리간드)(3ixt_P) 사이의 IMGT/3Dstructure-DB 도메인 쌍 접촉. “Atom contact types”에서 표시 전에 “Polar,” “Hydrogen bonds,” “Nonpolar”를 선택했다. 요약 절에는 14개의 잔기 쌍 접촉이 있고 원자쌍 접촉 유형은 모두 122개로 극성 25개, 수소 3개, 비극성 97개가 포함된다. 표의 처음 네 열에는 V-KAPPA [D1] 사슬 3ixt_L의 IMGT 번호, 잔기, 도메인, 사슬이, 다음 네 열에는 (리간드) 3ixt_P의 같은 정보가, 그리고 더 오른쪽의 원자쌍 접촉 유형 네 열에는 접촉 수(전체, 극성, 수소, 비극성)가 나열된다. 이 구조에서 리간드와 접촉하는 V-KAPPA 위치는 FR2-IMGT의 H40을 제외하면 모두 CDR-IMGT에 속한다. CDR1-IMGT에 속하는 아미노산(V29, G37, Y38)은 청색, CDR2-IMGT에 속하는 아미노산(D56)은 녹색, CDR3-IMGT에 속하는 아미노산(G107, S108, G109, Y114, F116)은 청록색으로 표시된다. 이는 VL(V-kappa 또는 V-lambda)의 CDR-IMGT에 대한 IMGT 색상 메뉴(청색, 녹색, 청록색)를 따른 것이다(참고 9 참조). 온라인에서 R@P를 클릭하면 IMGT Residue@Position 카드 [46, 47]의 쌍 접촉을 볼 수 있다(M.-P. Lefranc과 G. Lefranc, LIGM, IMGT®의 창시자 및 저자, 국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org의 허가를 받아 사용).
 
 ![](images/fig_p47_1_5241.png)
 
-그림 15 IG/Ag 복합체의 “IMGT paratope and epitope”. IMGT/3Dstructure-DB에서 가져온 이 표는 펩타이드 에피토프에 결합한 motavizumab Fab 결정(3ixt)의 IMGT 파라토프와 에피토프를 보여 준다. 여기에는 motavizumab Fab(FAB-GAMMA-1 KAPPA) Numax® 인간화 항체(3ixt_H, 3ixt_L)와 인간 호흡기 세포융합 바이러스 A2(3ixt_P)의 융합 당단백질 F1 254–277번 잔기 사이의 IG/Ag 경계면에 관한 정보가 포함된다. 3ixt의 H_L/P 사슬과 A_B/C 사슬에 대해 제공되는 파라토프/에피토프 결과는 동일하다. 파라토프는 불연속이며 15개의 아미노산이 유지되었다(IMGT 접촉 분석에서 검출된 20개 가운데)(그림 14a, b): A(35_H) + WD(58-59_H) + K(64_H) + IFNF(109-113_H) + GY(37-38_L) + D(56_L) + GSGY(107-114_L). VH(3ixt_H)의 아미노산 8개와 V-KAPPA(3ixt_L)의 아미노산 7개가 IG 파라토프에 참여한다. IG 파라토프에 속하는 각 아미노산은 IMGT 고유 번호 [52]에 따른 V 도메인 내 위치로 특징지어지므로, 그것이 CDR1-IMGT(27–38), CDR2-IMGT(56–65) 및/또는 CDR3-IMGT(105–117)에 속하는지(또는 속하지 않는지)를 판별할 수 있다. 3ixt에서 파라토프의 아미노산 15개(VH에서 8개, V-KAPPA에서 7개)는 모두 CDR-IMGT에 속하며, 6개의 CDR-IMGT가 모두 참여한다. 3ixt_H의 VH에서는 A35가 CDR1-IMGT에, W58, D59, K64가 CDR2-IMGT에, I109, F110, N112, F113이 CDR3-IMGT에 속하고(그림 14a), 3ixt_L의 V-KAPPA에서는 G37과 Y38이 CDR1-IMGT에, D56이 CDR2-IMGT에, G107, S108, G109, Y114가 CDR3-IMGT에 속한다(그림 14b). 에피토프 역시 불연속이며 11개의 아미노산이 유지되었다(접촉 분석에서 검출된 16개 가운데). S(3_P) + LS(6-7_P) + ND(10-11_P) + ND(16-17_P) + KK(19-20_P) + SN(23-24_P). 항원 결정기(에피토프)에 속하는 각 아미노산은 그 위치(여기서는 3D 구조에서 사슬 내 위치)로 특징지어진다. 예를 들어 “S (3_P)”는 세린(S)이 융합 당단백질 F1 리간드(3ixt_P)의 3번 위치에 있음을, “SN (23-24_P)”는 세린(S)과 아스파라긴(N)이 23, 24번 위치에 있음을 뜻한다. IG/Ag 3D 구조(3ixt)의 “IMGT paratope and epitope” 분석은 IMGT/3Dstructure-DB, https://www.imgt.org/3Dstructure-DB/ [46, 47]에서 가져온 것이다(M.-P. Lefranc과 G. Lefranc, LIGM, IMGT®의 창시자 및 저자, 국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org의 허가를 받아 사용).
+그림 15 IG/Ag 복합체의 “IMGT paratope and epitope”. IMGT/3Dstructure-DB에서 가져온 이 표는 펩타이드 에피토프에 결합한 motavizumab Fab 결정(3ixt)의 IMGT 파라토프와 에피토프를 보여 준다. 여기에는 motavizumab Fab(FAB-GAMMA-1 KAPPA) Numax® 인간화 항체(3ixt_H, 3ixt_L)와 인간 호흡기 세포융합 바이러스 A2(3ixt_P)의 융합 당단백질 F1 254–277번 잔기 사이의 IG/Ag 경계면에 관한 정보가 포함된다. 3ixt의 H_L/P 사슬과 A_B/C 사슬에 대해 제공되는 파라토프/에피토프 결과는 동일하다. 파라토프는 불연속이며 15개의 아미노산이 유지되었다(IMGT 접촉 분석에서 검출된 20개 가운데)(그림 14a, b): A(35_H) + WD(58-59_H) + K(64_H) + IFNF(109-113_H) + GY(37-38_L) + D(56_L) + GSGY(107-114_L). VH(3ixt_H)의 아미노산 8개와 V-KAPPA(3ixt_L)의 아미노산 7개가 IG 파라토프에 참여한다. IG 파라토프에 속하는 각 아미노산은 IMGT 고유 번호 [52]에 따른 V 도메인 내 위치로 특징지어지므로 그것이 CDR1-IMGT(27–38), CDR2-IMGT(56–65) 및/또는 CDR3-IMGT(105–117)에 속하는지(또는 속하지 않는지)를 판별할 수 있다. 3ixt에서 파라토프의 아미노산 15개(VH에서 8개, V-KAPPA에서 7개)는 모두 CDR-IMGT에 속하며 6개의 CDR-IMGT가 모두 참여한다. 3ixt_H의 VH에서는 A35가 CDR1-IMGT에, W58, D59, K64가 CDR2-IMGT에, I109, F110, N112, F113이 CDR3-IMGT에 속하고(그림 14a), 3ixt_L의 V-KAPPA에서는 G37과 Y38이 CDR1-IMGT에, D56이 CDR2-IMGT에, G107, S108, G109, Y114가 CDR3-IMGT에 속한다(그림 14b). 에피토프 역시 불연속이며 11개의 아미노산이 유지되었다(접촉 분석에서 검출된 16개 가운데). S(3_P) + LS(6-7_P) + ND(10-11_P) + ND(16-17_P) + KK(19-20_P) + SN(23-24_P). 항원 결정기(에피토프)에 속하는 각 아미노산은 그 위치(여기서는 3D 구조에서 사슬 내 위치)로 특징지어진다. 예를 들어 “S (3_P)”는 세린(S)이 융합 당단백질 F1 리간드(3ixt_P)의 3번 위치에 있음을, “SN (23-24_P)”는 세린(S)과 아스파라긴(N)이 23, 24번 위치에 있음을 뜻한다. IG/Ag 3D 구조(3ixt)의 “IMGT paratope and epitope” 분석은 IMGT/3Dstructure-DB, https://www.imgt.org/3Dstructure-DB/ [46, 47]에서 가져온 것이다(M.-P. Lefranc과 G. Lefranc, LIGM, IMGT®의 창시자 및 저자, 국제 ImMunoGeneTics 정보 시스템®, https://www.imgt.org의 허가를 받아 사용).
 
 에서 CDR1-IMGT, D56은 CDR2-IMGT, G107, S108, G109, Y114는 CDR3-IMGT에 속한다). “Epitope IMGT Residue@Position cards”와 “Paratope IMGT Residue@Position cards”(그림 15)를 클릭하면 각각 에피토프와 파라토프에 속하는 아미노산마다 상세한 접촉 정보를 얻을 수 있다. IMGT 파라토프와 에피토프는
 
@@ -899,7 +898,7 @@ IMGT/3Dstructure-DB에서 IG/Ag 복합체에 대한 “IMGT paratope and epitope
 
 IMGT/3Dstructure-DB(https://www.imgt.org/3Dstructure-DB/)에서는 IG/Ag 3D 구조에 대해 자동으로 결정된다.
 
-IMGT/mAb-DB(https://www.imgt.org/mAb-DB/, 2025년 3월 6일 접속) [42, 77, 78]는 치료용 단일클론항체(IG, mAb), TR, FPIA, 임상 응용용 복합 단백질(CPCA) 및 치료적 관심 대상 관련 단백질(RPI)을 위한 조회 인터페이스를 제공한다. IMGT/mAb-DB의 1586개 항목 가운데 1407개가 INN에서 유래했으며, 여기에는 IG 1224개, TR 10개, FPIA 47개, CPCA 62개, RPI 64개가 포함된다. 이들은 WHO INN 프로그램 목록 [42–44], 아미노산 서열을 위한 IMGT/2Dstructure-DB, 그리고 3D 구조가 있으면 IMGT/3Dstructure-DB [45–47]로 연결된다(그림 16).
+IMGT/mAb-DB(https://www.imgt.org/mAb-DB/, 2025년 3월 6일 접속) [42, 77, 78]는 치료용 단일클론항체(IG, mAb), TR, FPIA, 임상 응용용 복합 단백질(CPCA) 및 치료적 관심 대상 관련 단백질(RPI)을 위한 조회 인터페이스를 제공한다. IMGT/mAb-DB의 1586개 항목 가운데 1407개가 INN에서 유래했으며 여기에는 IG 1224개, TR 10개, FPIA 47개, CPCA 62개, RPI 64개가 포함된다. 이들은 WHO INN 프로그램 목록 [42–44], 아미노산 서열을 위한 IMGT/2Dstructure-DB, 그리고 3D 구조가 있으면 IMGT/3Dstructure-DB [45–47]로 연결된다(그림 16).
 
 #### 6.4  IMGT 데이터베이스 (치료용
 단일클론
@@ -920,7 +919,7 @@ Analysis
 7.2.1  IMGT/V-QUEST and
 IMGT/JunctionAnalysis
 
-2010년 10월 이후로는 차세대 염기서열 분석(NGS)(또는 고처리량 염기서열 분석(HTS), 심층 염기서열 분석)으로 얻은 IG 또는 항체와 TR V-영역 염기서열의 분석을 IMGT/HighV-QUEST [127, 133–136]로 수행할 수 있다. 이 도구는 실행당 최대 1,000,000개 서열(scFv 포함 [137])을 분석하고, IMGT 클론형(AA) [135]을 식별·비교하며(현재 배치 간 최대 100만 서열), 다양성 및 발현 통계 분석을 더 진행할 수 있도록 다운로드 가능한 IMGT/StatClonotype 도구 [138, 139]용 결과를 제공한다.
+2010년 10월 이후로는 차세대 염기서열 분석(NGS)(또는 고처리량 염기서열 분석(HTS), 심층 염기서열 분석)으로 얻은 IG 또는 항체와 TR V-영역 염기서열의 분석을 IMGT/HighV-QUEST [127, 133–136]로 수행할 수 있다. 이 도구는 실행당 최대 1,000,000개 서열(scFv 포함 [137])을 분석하고 IMGT 클론형(AA) [135]을 식별·비교하며(현재 배치 간 최대 100만 서열), 다양성 및 발현 통계 분석을 더 진행할 수 있도록 다운로드 가능한 IMGT/StatClonotype 도구 [138, 139]용 결과를 제공한다.
 
 7.2.2  IMGT/HighV-
 QUEST, the IMGT Portal for
@@ -936,7 +935,7 @@ QUEST
 
 대립유전자 다형성과 무관하게 함께 정렬해야 할 때 유용할 수 있다. IMGT/V-QUEST 참조 디렉터리는 인간과 마우스처럼 폭넓게 연구된 종을 위해 구축되어 있다. 이는 IMGT 참조 디렉터리 세트가 완전하지 않은 다른 종이나 분류군에도 해당한다. 그런 경우에는 IMGT 참조 디렉터리의 상태(IMGT® 웹사이트의 갱신 정보)를 고려해 결과를 해석해야 한다. IMGT/V-QUEST 참조 디렉터리 세트로 가는 링크는 IMGT/V-QUEST Welcome 페이지에서 제공된다.
 
-IMGT/DomainGapAlign [46, 80, 81]은 V, C, G 도메인의 아미노산 서열을 분석하는 IMGT® 도구이다. IMGT/DomainGapAlign은 아미노산 도메인 서열을 IMGT 참조 디렉터리 세트(IMGT/GENE-DB [35]의 생식계열 V 및 J 유전자와 C 유전자 도메인을 번역한 것)와 비교해 분석한다. 이 참조 아미노산 서열은 IMGT/DomainDisplay를 조회해 표시할 수 있다. 여러 아미노산 서열을 동시에 분석할 수 있으나, 같은 도메인 유형에 속해야 한다. IMGT/DomainGapAlign은 가장 가까운 생식계열 V-REGION 및 J-REGION 대립유전자(V 도메인의 경우)와 가장 가까운 C-DOMAIN 대립유전자(C 도메인의 경우)를 식별한다. IMGT/DomainGapAlign은 사용자의 V 영역 아미노산 서열을 가장 가까운 V 및 J 영역과 정렬해 보여 주며(그림 17), IG와 TR V-DOMAIN의 경우 IMGT 갭과 FR-IMGT(가닥) 및 CDR-IMGT(루프)의 경계를 V에 대한 IMGT 고유 번호 [52]에 따라 표시한다. 예를 들어 motavizumab VH 도메인의 V-REGION과 J-REGION은 각각 Homo sapiens IGHV2-70*01 및 IGHJ3*01과 86.9%, 92.9%의 동일성을 갖는 것으로 식별된다. 가장 가까운 대립유전자가 여러 개 식별되면 사용자는 해당 정렬을 각각 선택해 볼 수 있다(그림 17a). 아미노산 서열은 IMGT 색상 메뉴에 따라 V-REGION, J-REGION, 그리고 VH 도메인의 경우 (N–D)-REGION의 경계와 함께 표시된다.
+IMGT/DomainGapAlign [46, 80, 81]은 V, C, G 도메인의 아미노산 서열을 분석하는 IMGT® 도구이다. IMGT/DomainGapAlign은 아미노산 도메인 서열을 IMGT 참조 디렉터리 세트(IMGT/GENE-DB [35]의 생식계열 V 및 J 유전자와 C 유전자 도메인을 번역한 것)와 비교해 분석한다. 이 참조 아미노산 서열은 IMGT/DomainDisplay를 조회해 표시할 수 있다. 여러 아미노산 서열을 동시에 분석할 수 있으나 같은 도메인 유형에 속해야 한다. IMGT/DomainGapAlign은 가장 가까운 생식계열 V-REGION 및 J-REGION 대립유전자(V 도메인의 경우)와 가장 가까운 C-DOMAIN 대립유전자(C 도메인의 경우)를 식별한다. IMGT/DomainGapAlign은 사용자의 V 영역 아미노산 서열을 가장 가까운 V 및 J 영역과 정렬해 보여 주며(그림 17), IG와 TR V-DOMAIN의 경우 IMGT 갭과 FR-IMGT(가닥) 및 CDR-IMGT(루프)의 경계를 V에 대한 IMGT 고유 번호 [52]에 따라 표시한다. 예를 들어 motavizumab VH 도메인의 V-REGION과 J-REGION은 각각 Homo sapiens IGHV2-70*01 및 IGHJ3*01과 86.9%, 92.9%의 동일성을 갖는 것으로 식별된다. 가장 가까운 대립유전자가 여러 개 식별되면 사용자는 해당 정렬을 각각 선택해 볼 수 있다(그림 17a). 아미노산 서열은 IMGT 색상 메뉴에 따라 V-REGION, J-REGION, 그리고 VH 도메인의 경우 (N–D)-REGION의 경계와 함께 표시된다.
 
 #### 7.3 IMGT/DomainGapAlign: 아미노산 서열 분석을 위한 IMGT 도구
 
@@ -970,9 +969,9 @@ IMGT/DomainSuperimpose는 IMGT/3Dstructure-DB [45–47]에 있는 두 도메인�
 
 ## 8 TR 모방 항체와 TR 표적 펩타이드-HLA의 접촉 분석
 
-IMGT 고유 번호 체계 [50–57]에 기반한 접촉 분석 비교는 IgSF나 MhSF에 속하는 단백질의 V, C, G 도메인 사이에서 손쉽게 수행할 수 있으며, 그 예가 IMGT/3Dstructure-DB [45–47]에 수천 건의 복합체로 제시되어 있다. 결정화된 복합체에서 항원 수용체와 그 표적 사이의 접촉 분석 [45–47, 93]은 한편으로는 IG/항원, 다른 한편으로는 TR/펩타이드-MH(pMH1 또는 pMH2)를 포함한다.
+IMGT 고유 번호 체계 [50–57]에 기반한 접촉 분석 비교는 IgSF나 MhSF에 속하는 단백질의 V, C, G 도메인 사이에서 손쉽게 수행할 수 있으며 그 예가 IMGT/3Dstructure-DB [45–47]에 수천 건의 복합체로 제시되어 있다. 결정화된 복합체에서 항원 수용체와 그 표적 사이의 접촉 분석 [45–47, 93]은 한편으로는 IG/항원, 다른 한편으로는 TR/펩타이드-MH(pMH1 또는 pMH2)를 포함한다.
 
-흥미롭게도, 비교하는 두 복합체가 IG와 TR이라는 서로 다른 두 유형의 항원 수용체 V 도메인을 포함하는 특이한 상황에서도 표준화된 접촉 분석 비교가 가능하다. 동일한 pMH1을 표적으로 하는 TR 모방 항체와 진짜 TR의 복합체를 비교하는 경우가 바로 그렇다. peptide-HLA를 함께 표적으로 하는 TR 모방 항체와 TR의 접촉 분석 [144]이 실제로 그림 19에 제시되어 있으며, 여기에는 IG와 TR 모두에 유효한 IMGT 유전자 및 대립유전자 명명법 [3, 4]과 V-DOMAIN 고유 번호 체계 [52], 그리고 MH에 유효한 G-DOMAIN IMGT 고유 번호 체계 [54]가 사용되었다 [145–147]. IG Fab "Fab 3M4E5"(VH-CH1_L-람다 단편 항체)는 TR 알파-베타 "1G4_a58b61"과 마찬가지로 HLA-A*02:01이 제시하는 NY-ESO-1 펩타이드에 결합하기 때문에 TR 모방체라고 불린다 [148]. 접촉면에는 IG Fab의 VH와 V-LAMBDA, 그리고 TR의 V-BETA와 V-ALPHA가 리간드(1행), G-ALPHA1 도메인(2행), G-ALPHA2 도메인(3행)에 대해 형성하는 접촉이 포함된다. IG Fab의 VH [8.8.12]와 V-LAMBDA [9.3.9], 그리고 TR의 V-BETA [5.6.12]와 V-ALPHA [6.7.13]의 IMGT Collier de Perles가 한 층(4행)과, 실험적으로 확인된 수소 결합과 함께 두 층(5행)으로 제시된다. 6행에서 NY-ESO-1 펩타이드 SLLMWITQC와 MH1 HLA-A*02:01 홈 사이의 접촉은 예상대로 두 peptide-HLA 복합체에서 유사하다 [145–147].
+흥미롭게도, 비교하는 두 복합체가 IG와 TR이라는 서로 다른 두 유형의 항원 수용체 V 도메인을 포함하는 특이한 상황에서도 표준화된 접촉 분석 비교가 가능하다. 동일한 pMH1을 표적으로 하는 TR 모방 항체와 진짜 TR의 복합체를 비교하는 경우가 바로 그렇다. peptide-HLA를 함께 표적으로 하는 TR 모방 항체와 TR의 접촉 분석 [144]이 실제로 그림 19에 제시되어 있으며 여기에는 IG와 TR 모두에 유효한 IMGT 유전자 및 대립유전자 명명법 [3, 4]과 V-DOMAIN 고유 번호 체계 [52], 그리고 MH에 유효한 G-DOMAIN IMGT 고유 번호 체계 [54]가 사용되었다 [145–147]. IG Fab "Fab 3M4E5"(VH-CH1_L-람다 단편 항체)는 TR 알파-베타 "1G4_a58b61"과 마찬가지로 HLA-A*02:01이 제시하는 NY-ESO-1 펩타이드에 결합하기 때문에 TR 모방체라고 불린다 [148]. 접촉면에는 IG Fab의 VH와 V-LAMBDA, 그리고 TR의 V-BETA와 V-ALPHA가 리간드(1행), G-ALPHA1 도메인(2행), G-ALPHA2 도메인(3행)에 대해 형성하는 접촉이 포함된다. IG Fab의 VH [8.8.12]와 V-LAMBDA [9.3.9], 그리고 TR의 V-BETA [5.6.12]와 V-ALPHA [6.7.13]의 IMGT Collier de Perles가 한 층(4행)과, 실험적으로 확인된 수소 결합과 함께 두 층(5행)으로 제시된다. 6행에서 NY-ESO-1 펩타이드 SLLMWITQC와 MH1 HLA-A*02:01 홈 사이의 접촉은 예상대로 두 peptide-HLA 복합체에서 유사하다 [145–147].
 
 ![](images/fig_p55_1_5710.png)
 
@@ -984,11 +983,11 @@ IMGT 고유 번호 체계 [50–57]에 기반한 접촉 분석 비교는 IgSF나
 
 ### 9 인간 IG 사슬의 동종이형
 
-인간 IG 동종이형(allotype)은 인간 IG 중쇄와 경쇄에서 혈청학적으로, 전통적으로는 혈구응집 억제법으로 판정되는 항원 결정기(또는 '표지')이다. 동종이형은 gamma1, gamma2, gamma3, alpha2 중쇄(각각 G1m, G2m, G3m, A2m 동종이형으로 지정)와 카파 경쇄(Km 동종이형)에서 확인되었다 [99, 100]. Gm 및 Am 동종이형은 집단유전학에서 가장 강력한 도구 가운데 하나였고 [99, 100, 149–153], 인간 IGHC 유전자의 분자적 특성 규명(유전자 전환, 복제수 변이 또는 CNV, 유전자 순서)에 결정적으로 기여했다 [154–162](참고 13 참조). 동종이형은 키메라 항체나 인간화 항체의 특정 위치에서 잠재적으로 면역원성이 있는 아미노산을 규명하는 데 사용되어 왔다 [94–96]. 동종이형 및 대립유전자 다형성 아미노산은 질량분석법으로 단백질 서열에서 동정되었다 [97, 98]. 동종이형은 아미노산 및 형태 변화와 관련하여 다형성 IG 사슬의 면역원성을 이해하는 주요 체계를 이룬다 [99, 100]. C-DOMAIN에 대한 IMGT 고유 번호 체계는 Gm, Am, Km 동종이형에 대한 표준화된 기술을 제공하고, G1m, G2m, G3m, A2m, Km 동종이형과 IGHG1, IGHG2, IGHG3, IGHA2, IGKC 대립유전자 사이의 상관관계를 최초로 확립함으로써 항체 공학과 인간화에 기여했다 [99, 100](표 6). 이 정보는 염기서열 분석으로 얻은 다형성 데이터 [155]와 항체 단백체 분석에서의 동종이형 특성 규명 [97, 98]을 해석하는 데 특히 유용하다.
+인간 IG 동종이형(allotype)은 인간 IG 중쇄와 경쇄에서 혈청학적으로, 전통적으로는 혈구응집 억제법으로 판정되는 항원 결정기(또는 '표지')이다. 동종이형은 gamma1, gamma2, gamma3, alpha2 중쇄(각각 G1m, G2m, G3m, A2m 동종이형으로 지정)와 카파 경쇄(Km 동종이형)에서 확인되었다 [99, 100]. Gm 및 Am 동종이형은 집단유전학에서 가장 강력한 도구 가운데 하나였고 [99, 100, 149–153], 인간 IGHC 유전자의 분자적 특성 규명(유전자 전환, 복제수 변이 또는 CNV, 유전자 순서)에 결정적으로 기여했다 [154–162](참고 13 참조). 동종이형은 키메라 항체나 인간화 항체의 특정 위치에서 잠재적으로 면역원성이 있는 아미노산을 규명하는 데 사용되어 왔다 [94–96]. 동종이형 및 대립유전자 다형성 아미노산은 질량분석법으로 단백질 서열에서 동정되었다 [97, 98]. 동종이형은 아미노산 및 형태 변화와 관련하여 다형성 IG 사슬의 면역원성을 이해하는 주요 체계를 이룬다 [99, 100]. C-DOMAIN에 대한 IMGT 고유 번호 체계는 Gm, Am, Km 동종이형에 대한 표준화된 기술을 제공하고 G1m, G2m, G3m, A2m, Km 동종이형과 IGHG1, IGHG2, IGHG3, IGHA2, IGKC 대립유전자 사이의 상관관계를 최초로 확립함으로써 항체 공학과 인간화에 기여했다 [99, 100](표 6). 이 정보는 염기서열 분석으로 얻은 다형성 데이터 [155]와 항체 단백체 분석에서의 동종이형 특성 규명 [97, 98]을 해석하는 데 특히 유용하다.
 
 IgG1은 치료용 항체에서 가장 흔한 아형으로, H-gamma1 사슬의 불변 영역은 Homo sapiens IGHG1*01(100%), G1m17,1(CH1 K120 (214), CH3 D12 (356), L14 (358)), Homo sapiens IGHG1*03(100%), G1m3, nG1m1(CH1 R120 (214), CH3 E12 (356), M14 (358)), 또는 조작 변이체 IGHG1*03v, G1m3>G1m17, nG1m1(CH1 R120>K (214), CH3 E12 (356), M14 (358))에 의해 암호화된다(괄호 안의 숫자는 Eu-IMGT 위치이다 [102])(IMGT Scientific chart https://www.imgt.org/IMGTScientificChart/ > 2. Numbering > Correspondence between C numberings).
 
-H-gamma2 사슬의 불변 영역은 Homo sapiens IGHG2*01(100%), G2m..(CH2 V45.1 (282)) 또는 조작 변이체 IGHG2*02v, G2m23 > G2m..(CH2 M45.1 > V (282))에 의해 암호화된다(IMGT Repertoire https://www.imgt.org/IMGTrepertoire/ > 4. Allotypes > IGHC: human (Homo sapiens) > G2m allotypes > G2m23 allotype and G2m..). H-gamma3 사슬은 길고 다형성이 큰 힌지(4개 엑손 힌지의 경우 62개 아미노산) 때문에 치료용 항체에서는 거의 사용되지 않지만, Homo sapiens IGHG3*01, G3m5*(G3m5,10,11,13,14,26,27) CH3 S44 (384), M84 (397), Q98 (419), I101 (422), R115 (435), F116 (436)에 의해 암호화되는 불변 영역이 보고되어 있다(다른 아이소타입과 비교할 때 괄호 안의 숫자는 CH3의 Eu-IMGT 위치이다 [102]. IMGT G3m 대립유전자 나비 표현 [99, 100]은 IMGT Repertoire https://www.imgt.org/IMGTrepertoire/ > 4. Allotypes > IGHC: Human (Homo sapiens) > G3m allotypes에서 확인할 수 있다.
+H-gamma2 사슬의 불변 영역은 Homo sapiens IGHG2*01(100%), G2m..(CH2 V45.1 (282)) 또는 조작 변이체 IGHG2*02v, G2m23 > G2m..(CH2 M45.1 > V (282))에 의해 암호화된다(IMGT Repertoire https://www.imgt.org/IMGTrepertoire/ > 4. Allotypes > IGHC: human (Homo sapiens) > G2m allotypes > G2m23 allotype and G2m..). H-gamma3 사슬은 길고 다형성이 큰 힌지(4개 엑손 힌지의 경우 62개 아미노산) 때문에 치료용 항체에서는 거의 사용되지 않지만 Homo sapiens IGHG3*01, G3m5*(G3m5,10,11,13,14,26,27) CH3 S44 (384), M84 (397), Q98 (419), I101 (422), R115 (435), F116 (436)에 의해 암호화되는 불변 영역이 보고되어 있다(다른 아이소타입과 비교할 때 괄호 안의 숫자는 CH3의 Eu-IMGT 위치이다 [102]. IMGT G3m 대립유전자 나비 표현 [99, 100]은 IMGT Repertoire https://www.imgt.org/IMGTrepertoire/ > 4. Allotypes > IGHC: Human (Homo sapiens) > G3m allotypes에서 확인할 수 있다.
 
 표 6 IGHG1 대립유전자와 G1m 대립유전자의 대응 관계
 
@@ -1011,9 +1010,9 @@ G1m 동종이형 또는 G1m 대립유전자에 관여하는 아미노산을 지�
 | IGHG1*03v g | G1m3 > G1m17 | nG1m1 | I | K | E | M | V | A | H | Y | Engineered |
 | IGHG1*01v g | G1m17,1 > G1m3,1 | nG1m17 | I | R | D | L | V | A | H | Y | Engineered |
 
-a Negroid 집단에서는 G1m17,1 대립유전자가 G1m27 및/또는 G1m28을 흔히 포함하며, 이로써 세 가지 추가 G1m 대립유전자, 즉 G1m17,1,27, G1m17,1,28, G1m17,1,27,28이 생겨난다. 이들은 혈청학적으로 입증되었고 [99, 100], 그중 하나인 IGHG1*04는 서열 수준에서 확인되었으며, IGHG1*05p와 IGHG1*06p의 존재가 예상된다.
+a Negroid 집단에서는 G1m17,1 대립유전자가 G1m27 및/또는 G1m28을 흔히 포함하며 이로써 세 가지 추가 G1m 대립유전자, 즉 G1m17,1,27, G1m17,1,28, G1m17,1,27,28이 생겨난다. 이들은 혈청학적으로 입증되었고 [99, 100], 그중 하나인 IGHG1*04는 서열 수준에서 확인되었으며 IGHG1*05p와 IGHG1*06p의 존재가 예상된다.
 
-b IMGT 위치는 C 도메인에 대한 IMGT 고유 번호 체계 [53]를 따르며, 괄호 안은 엑손 번호, 기울임체는 Eu 번호이다. 표에서 G1m 동종이형에 해당하는 아미노산은 굵게 표시하였다.
+b IMGT 위치는 C 도메인에 대한 IMGT 고유 번호 체계 [53]를 따르며 괄호 안은 엑손 번호, 기울임체는 Eu 번호이다. 표에서 G1m 동종이형에 해당하는 아미노산은 굵게 표시하였다.
 
 c Gm1 음성 및 Gm-17 음성 gamma-1 사슬(및 다른 gamma 사슬)에 존재하는 nG1m1 및 nG1m17 동종이형(isoallotype)은 기울임체로 표시하였다.
 
@@ -1023,7 +1022,7 @@ e IGHG1*01과 IGHG1*02는 염기 수준에서만 다르다(CH2의 코돈 85.1).
 
 f 문자 'p'는 이들 대립유전자가 아직 염기 수준에서 서열이 결정되지 않았음을 뜻하며 [99, 100], 따라서 IMGT Repertoire(IG and TR) https://www.imgt.org/IMGTrepertoire/ > Alignments of alleles > IGHC > human (Homo sapiens) > IGHG1에는 제시되지 않는다.
 
-g 변형된 동종이형을 지닌 조작 대립유전자 IGHG1*03v와 IGHG1*01v는 각각 자연 대립유전자 IGHG1*09p 및 IGHG1*08p와 동일한 아미노산 서열을 갖지만, 조작된 치료용 항체에는 *03v 및 *01v 명명법을 사용해야 한다.
+g 변형된 동종이형을 지닌 조작 대립유전자 IGHG1*03v와 IGHG1*01v는 각각 자연 대립유전자 IGHG1*09p 및 IGHG1*08p와 동일한 아미노산 서열을 갖지만 조작된 치료용 항체에는 *03v 및 *01v 명명법을 사용해야 한다.
 
 색상은 동종이형 또는 동종이형(isoallotype)에 관여하는 아미노산을 강조한다: 연한 청색(G1m17), 진한 청색(G1m3), 황색(G1m1), 연한 황색(nG1m1), 녹색(G1m27), 보라색(G1m2).
 
@@ -1039,9 +1038,9 @@ IG 중쇄의 IGHG 불변 영역에 있는 아미노산은 치료용 단일클론
 
 이러한 특성과 기능을 바탕으로 IMGT 조작 변이체는 네 범주에 대응하는 18가지 유형으로 분류되었다 [101, 102]. 첫 번째 범주인 "이펙터(Effector)"(유형 1–8)는 이펙터 특성에 영향을 주는 변이체를 가리킨다. 1. ADCC 감소, 2. ADCC 증강, 3. ADCC 및 ADCP 증강, 4. CDC 증강, 5. CDC 감소, 6. ADCC 및 CDC 감소, 7. FcγRIIB 결합 증가 및 B 세포 억제(동일 세포에서 항원과 FcγR의 동시 결합), 8. CH2 84.4 글리코실화 녹아웃. 두 번째 범주인 "반감기(Half-life)"(유형 9)는 반감기에 영향을 주는 변이체를 가리킨다(대부분 반감기를 늘리거나, 일부는 줄인다). 세 번째 범주인 "물리화학적 특성(Physicochemical properties)"(유형 10)에는 Protein A 결합의 소실, 열 안정성, pI, 산 유도 응집의 감소 같은 특성이 포함된다. 네 번째 범주인 "구조(Structure)"(유형 11–18)는 단일특이성, 이중특이성 또는 다중특이성 항체의 안정성이나 구조에 영향을 주는 변이체를 가리키며 다음을 포함한다. 11. scFv를 비롯한 도메인 안정화를 위한 추가 가교 형성, 12. IgG4 half-IG 교환 방지, 13. 헥사머화, 14. knobs-into-holes 및 이중특이성 항체 H–H 이종이량체화 증강, 15. H–L 간 및/또는 H–H 간 이황화 결합의 억제, 16. 부위특이적 약물 부착(예: 추가 시스테인), 17. 이중특이성 항체의 H–L 이종쌍 형성 증강, 18. 이중특이성 IgG의 half-IG 교환 제어 [101, 102].
 
-표준화된 IMGT 조작 변이체 명명법 [101, 102]은 이펙터 특성(ADCC, ADCP, CDC), 반감기, 치료용 단일클론항체의 구조와 관련된 조작 항체 변이체를 더 쉽게 비교할 수 있도록 마련되었다. IMGT 조작 변이체 이름은 종(예: Homo sapiens의 경우 Homsap), 변이체 유형(1부터 18까지의 숫자), 유전자 이름 약어(예: IGHG1의 경우 G1), 그리고 숫자가 붙은 문자 "v"(예: Homsap 1-G1v1)로 구성된다. 변이체 이름에 덧붙는 IMGT 조작 변이체 정의는 각 조작된 AA 변화마다 도메인, 한 글자 약어로 표기한 AA [83]와 C 도메인에 대한 IMGT 고유 번호 체계 [53]에 따른 위치, 그 뒤에 괄호로 묶인 Eu-IMGT 위치를 포함한다(예: Homsap 1-G1v1, CH2 P1.4 (233)) [101, 102](표 7). 치료용 항체의 WHO INN 기술 [42–44]에서는 Eu-IMGT 위치 대신 항체 사슬 서열에서의 AA 변화 위치를 사용한다. Fc 조작 변이체의 표준화된 특성 기술(표 7)에는 또한 (1) IGHG CH 도메인의 IMGT AA 변화(예: CH2 E1.4 > P), (2) Eu-IMGT 위치에서의 AA 변화(예: E233P), (3) IMGT 고유 번호 체계 [53]에 따른 위치와 함께 유전자 및 도메인에서 확인할 수 있는 IMGT 위상학적 모티프 서열로서, 변화에 관여하는 AA를 각각 변화 전에는 적색, 변화 후에는 녹색으로 굵게 강조하여 표시한 것(예: IGHG1 CH2 1.6–3 APELLGGPS > APPLLGGPS. 모티프에서 밑줄 친 아미노산은 C 도메인에 대한 IMGT 고유 번호 체계 [53]의 추가 위치에 해당하며, 예컨대 APELLG와 APPLLG는 1.6, 1.5, 1.4, 1.3, 1.2, 1.1에 해당한다), 그리고 (4) "특성 및 기능"(변이체당 최소 하나, 최대 세 개)과 가능한 경우 3D 구조가 포함된다(표 7) [101, 102].
+표준화된 IMGT 조작 변이체 명명법 [101, 102]은 이펙터 특성(ADCC, ADCP, CDC), 반감기, 치료용 단일클론항체의 구조와 관련된 조작 항체 변이체를 더 쉽게 비교할 수 있도록 마련되었다. IMGT 조작 변이체 이름은 종(예: Homo sapiens의 경우 Homsap), 변이체 유형(1부터 18까지의 숫자), 유전자 이름 약어(예: IGHG1의 경우 G1), 그리고 숫자가 붙은 문자 "v"(예: Homsap 1-G1v1)로 구성된다. 변이체 이름에 덧붙는 IMGT 조작 변이체 정의는 각 조작된 AA 변화마다 도메인, 한 글자 약어로 표기한 AA [83]와 C 도메인에 대한 IMGT 고유 번호 체계 [53]에 따른 위치, 그 뒤에 괄호로 묶인 Eu-IMGT 위치를 포함한다(예: Homsap 1-G1v1, CH2 P1.4 (233)) [101, 102](표 7). 치료용 항체의 WHO INN 기술 [42–44]에서는 Eu-IMGT 위치 대신 항체 사슬 서열에서의 AA 변화 위치를 사용한다. Fc 조작 변이체의 표준화된 특성 기술(표 7)에는 또한 (1) IGHG CH 도메인의 IMGT AA 변화(예: CH2 E1.4 > P), (2) Eu-IMGT 위치에서의 AA 변화(예: E233P), (3) IMGT 고유 번호 체계 [53]에 따른 위치와 함께 유전자 및 도메인에서 확인할 수 있는 IMGT 위상학적 모티프 서열로서, 변화에 관여하는 AA를 각각 변화 전에는 적색, 변화 후에는 녹색으로 굵게 강조하여 표시한 것(예: IGHG1 CH2 1.6–3 APELLGGPS > APPLLGGPS. 모티프에서 밑줄 친 아미노산은 C 도메인에 대한 IMGT 고유 번호 체계 [53]의 추가 위치에 해당하며 예컨대 APELLG와 APPLLG는 1.6, 1.5, 1.4, 1.3, 1.2, 1.1에 해당한다), 그리고 (4) "특성 및 기능"(변이체당 최소 하나, 최대 세 개)과 가능한 경우 3D 구조가 포함된다(표 7) [101, 102].
 
-IMGT 조작 변이체는 해당 유전자의 *01 대립유전자와 비교하여 분류하며, 그 효과가 대립유전자에 무관한 경우에는 다른 대립유전자의 아미노산(AA) 변화를 기술하기 위한 기준으로 삼는다. 이러한 경우 동일 종의 같은 유전자에 속한 모든 대립유전자에 동일한 변이체(v) 번호를 사용한다.
+IMGT 조작 변이체는 해당 유전자의 *01 대립유전자와 비교하여 분류하며 그 효과가 대립유전자에 무관한 경우에는 다른 대립유전자의 아미노산(AA) 변화를 기술하기 위한 기준으로 삼는다. 이러한 경우 동일 종의 같은 유전자에 속한 모든 대립유전자에 동일한 변이체(v) 번호를 사용한다.
 
 표 7에 제시된, 치료용 항체에서 발견되는 Fc 조작 변이체의 예 [101, 102]는 다음과 같다.
 
@@ -1088,7 +1087,7 @@ IMGT® 데이터베이스와 도구를 사용하는 저자들은 이 논문을 �
 
 4.	 IMGT-ONTOLOGY에서는 CDR-IMGT를 규정할 때 정준 구조(canonical structure, CS) 대신 CDR-IMGT 길이를 사용한다. 그 이유는 다음과 같다. (1) 확인된 CS 19개 가운데 15개가 특정 CDR-IMGT 길이에 대응한다. (2) 서로 다른 (단 두 개의) CS를 갖는 CDR-IMGT 길이는 IGLV의 9개 아미노산[9..]으로 된 CDR1-IMGT와 IGHV의 8개 아미노산[.8.]으로 된 CDR2-IMGT뿐이다. (3) 모든 CDR-IMGT 길이에 대해 CS가 확인된 것은 아니다. (4) 문헌에는 실험적 구조 증거 없이 서열만으로 기술된 'CS 변이형'이 다수 보고되어 있다. (5) CDR3는 길이와 서열의 다양성, 그리고 유연성 때문에 표준화된 CS를 규정할 수 없다. (6) CS 동정은 3D 구조를 알고 있을 때만 신뢰할 수 있다. 따라서 서열을 다루는 상황에서 세 개의 CDR을 정의하는 가장 정확한 방법은 CDR-IMGT 길이다. CDR-IMGT 길이는 대괄호 안에 마침표로 구분한 세 숫자로 표시한다(예: [8.8.13]). 필요하다면 Residue@Position 특성으로 정보를 보완할 수 있다.
 
-5.	 골격은 역평행 베타 가닥으로 이루어지며, V 도메인에는 9개(A, B, C, C′, C″, D, E, F, G), C 도메인에는 7개(A, B, C, D, E, F, G)가 있다.
+5.	 골격은 역평행 베타 가닥으로 이루어지며 V 도메인에는 9개(A, B, C, C′, C″, D, E, F, G), C 도메인에는 7개(A, B, C, D, E, F, G)가 있다.
 
 6.	 '3ixt'는 RCSB(Research Collaboratory for Structural Bioinformatics) 단백질 데이터 뱅크(PDB)[93]의 3D 구조 항목 코드, 즉 'PDB 코드'(네 개의 문자 및/또는 숫자로 구성)이다. IMGT®는 IMGT/3Dstructure-DB의 3D 구조에 대해 'PDB 코드'를 'IMGT 항목 ID'로 사용한다(https://www.imgt.org/3Dstructure-DB/) [45–47]. '_'로 구분된 추가 문자는 하나의 3D 구조 안에서 서로 다른 사슬을 나타낸다. 예를 들어 3ixt 항목은 IG/항원(Ag) 복합체(항원인 '리간드' 융합 당단백질 F1과 복합체를 이룬 motavizumab Fab)의 3D 구조로, IG Fab의 경우 3ixt_A와 3ixt_H(VH–CH1), 3ixt_B와 3ixt_L(L-KAPPA) 사슬을, 항원('리간드')의 경우 3ixt_C와 3ixt_P 사슬을 포함한다.
 
@@ -1096,9 +1095,9 @@ IMGT® 데이터베이스와 도구를 사용하는 저자들은 이 논문을 �
 
 아미노산의 물리화학적 특성에 관한 자세한 정보[83]와 분류표(https://www.imgt.org/IMGTeducation/Aide-memoire/_UK/aminoacids/IMGTclasses.html)는 IMGT Aide-Memoire(https://www.imgt.org/IMGTeducation/Aide-memoire/)에서 확인할 수 있다. Residue@Position에서는 아미노산 세 글자 약어를 대문자로 표기한다.
 
-8.	 앵커 위치(anchor position)는 V 도메인에 대해 처음 정의되었으며, 가닥(또는 V-DOMAIN의 FR-IMGT)에 속하면서 세 개의 BC, C′C″, FG 루프(V-DOMAIN에서는 각각 CDR1-IMGT, CDR2-IMGT, CDR3-IMGT)를 지지하는 '앵커' 역할을 한다. V 도메인(IG와 TR의 V-DOMAIN, 그리고 IG와 TR 이외 IgSF의 V-LIKE-DOMAIN)의 앵커 위치는 26번과 39번, 55번과 66번, 104번과 118번이다[52]. 이와 유사하게 C 도메인에서는 여섯 개의 앵커 위치가 정의되었는데[53], 26번과 39번, 45번과 77번(C 도메인의 특징적인 가로 방향 CD 가닥을 한정한다), 104번과 118번이다[53]. 이는 구조적으로 IG와 TR J-REGION의 J-PHE 또는 J-TRP에 해당한다[3, 4]. 앵커 위치는 IMGT Colliers de Perles에서 사각형으로 표시된다.
+8.	 앵커 위치(anchor position)는 V 도메인에 대해 처음 정의되었으며 가닥(또는 V-DOMAIN의 FR-IMGT)에 속하면서 세 개의 BC, C′C″, FG 루프(V-DOMAIN에서는 각각 CDR1-IMGT, CDR2-IMGT, CDR3-IMGT)를 지지하는 '앵커' 역할을 한다. V 도메인(IG와 TR의 V-DOMAIN, 그리고 IG와 TR 이외 IgSF의 V-LIKE-DOMAIN)의 앵커 위치는 26번과 39번, 55번과 66번, 104번과 118번이다[52]. 이와 유사하게 C 도메인에서는 여섯 개의 앵커 위치가 정의되었는데[53], 26번과 39번, 45번과 77번(C 도메인의 특징적인 가로 방향 CD 가닥을 한정한다), 104번과 118번이다[53]. 이는 구조적으로 IG와 TR J-REGION의 J-PHE 또는 J-TRP에 해당한다[3, 4]. 앵커 위치는 IMGT Colliers de Perles에서 사각형으로 표시된다.
 
-9.	 V-DOMAIN의 CDR-IMGT에 대한 IMGT 색상 메뉴는 재배열 유형, 즉 V–J 또는 V–D–J를 나타낸다[3, 4]. 따라서 CDR1-IMGT, CDR2-IMGT, CDR3-IMGT의 IMGT 색상 메뉴는 VH(V–D–J 재배열에서 생긴 V–D–J-REGION에 의해 암호화된다)의 경우 빨강, 주황, 보라이고, V-KAPPA 또는 V-LAMBDA(V–J 재배열에서 생긴 V–J-REGION에 의해 암호화된다)의 경우 파랑, 초록, 초록–파랑이다(https://www.imgt.org/IMGTScientificChart/RepresentationRules/colormenu.php). 이 배정은 IMGT/DomainGapAlign이 자동으로 수행한다[46, 80, 81].
+9.	 V-DOMAIN의 CDR-IMGT에 대한 IMGT 색상 메뉴는 재배열 유형, 즉 V–J 또는 V–D–J를 나타낸다[3, 4]. 따라서 CDR1-IMGT, CDR2-IMGT, CDR3-IMGT의 IMGT 색상 메뉴는 VH(V–D–J 재배열에서 생긴 V–D–J-REGION에 의해 암호화된다)의 경우 빨강, 주황, 보라이고 V-KAPPA 또는 V-LAMBDA(V–J 재배열에서 생긴 V–J-REGION에 의해 암호화된다)의 경우 파랑, 초록, 초록–파랑이다(https://www.imgt.org/IMGTScientificChart/RepresentationRules/colormenu.php). 이 배정은 IMGT/DomainGapAlign이 자동으로 수행한다[46, 80, 81].
 
 10.	 원자쌍 접촉(atom pair contact)은 두 'R@P'의 원자 사이 상호작용을 규정한다. IMGT/3Dstructure-DB에서는 두 원자 사이에 물 분자가 들어갈 수 없을 때 접촉으로 간주하는 로컬 프로그램으로 이를 산출한다[46, 47].
 
@@ -1106,7 +1105,7 @@ IMGT® 데이터베이스와 도구를 사용하는 저자들은 이 논문을 �
 
 12.	 아미노산(AA) 변화는 소수성(세 등급), 부피(다섯 등급), 물리화학적 특성(11등급)에 따라 기술한다[83]. S40>G (+ + −)는 40번 코돈에서 변화에 관여한 두 아미노산(S>G)이 같은 소수성(+) 및 부피(+) 등급에 속하지만 물리화학적 특성은 다른 등급(−)에 속한다는 뜻이다[83]. 이를 바탕으로 우리는 네 가지 유형의 아미노산 변화를 구분했다. 매우 유사(+ + +), 유사(+ + −, + − +), 상이(− − +, − + −, + − −), 매우 상이(− − −)이다[46, 80, 81].
 
-13.	 튀니지의 한 근친 가계에서 G1m 동종이형이 없었던 것이 계기가 되어, 건강한 70세 여성에서 동형접합 상태의 IGHC 유전자 다유전자 결손이 처음 확인되었고, IgG1, IgA1, IgG2, IgG4 아형이 동시에 완전히 결여되어 있음과 함께 인간의 IGHC 유전자 순서 5′-M-D-G3-G1-EP1-A1-GP-G2-G4-E-A2-3′가 밝혀졌다[156–158]. 건강한 개인에서 150 kb에 걸친 다른 다유전자 결손과 다양한 CNV(IGHE 유전자가 없어 IgE 클래스가 결여된 경우 포함)도 튀니지[159–161]와 다른 집단[162–164]에서 보고되었다.
+13.	 튀니지의 한 근친 가계에서 G1m 동종이형이 없었던 것이 계기가 되어, 건강한 70세 여성에서 동형접합 상태의 IGHC 유전자 다유전자 결손이 처음 확인되었고 IgG1, IgA1, IgG2, IgG4 아형이 동시에 완전히 결여되어 있음과 함께 인간의 IGHC 유전자 순서 5′-M-D-G3-G1-EP1-A1-GP-G2-G4-E-A2-3′가 밝혀졌다[156–158]. 건강한 개인에서 150 kb에 걸친 다른 다유전자 결손과 다양한 CNV(IGHE 유전자가 없어 IgE 클래스가 결여된 경우 포함)도 튀니지[159–161]와 다른 집단[162–164]에서 보고되었다.
 
 감사의 글
 
@@ -1116,160 +1115,160 @@ IMGT 참고문헌 목록에서 확인할 수 있는 IMGT Booklet의 PDF를 제�
 
 ### 참고문헌
 
-1.	Lefranc M-P (2003) IMGT, the international 
-ImMunoGeneTics information system. In: 
-Bock G, Goode J (eds) Immunoinformatics: 
-Bioinformatic strategies for better understanding of immune function, vol 254. 
-Novartis Foundation Symposium, John Wiley 
-and Sons, Chichester, pp 126–126, discussion 
+1.	Lefranc M-P (2003) IMGT, the international
+ImMunoGeneTics information system. In:
+Bock G, Goode J (eds) Immunoinformatics:
+Bioinformatic strategies for better understanding of immune function, vol 254.
+Novartis Foundation Symposium, John Wiley
+and Sons, Chichester, pp 126–126, discussion
 136–142, 216–222, 250–252
-	
-2.	Lefranc M-P (2014) Immunoglobulin and 
-T cell receptor genes: IMGT® and the 
-birth and rise of immunoinformatics. Front 
+
+2.	Lefranc M-P (2014) Immunoglobulin and
+T cell receptor genes: IMGT® and the
+birth and rise of immunoinformatics. Front
 Immunol 5:22. https://doi.org/10.3389/
 fimmu.2014.00022
-	
-3.	Lefranc 
-M-P, 
-Lefranc 
-G 
-(2001) 
-The 
-Immunoglobulin FactsBook. Academic Press, 
-London, Harcourt Science and Technology 
+
+3.	Lefranc
+M-P,
+Lefranc
+G
+(2001)
+The
+Immunoglobulin FactsBook. Academic Press,
+London, Harcourt Science and Technology
 Company, San Diegop p. 458
-	
-4.	Lefranc M-P, Lefranc G (2001) The T cell 
-receptor FactsBook. Academic Press, London, 
-Harcourt Science and Technology Company, 
+
+4.	Lefranc M-P, Lefranc G (2001) The T cell
+receptor FactsBook. Academic Press, London,
+Harcourt Science and Technology Company,
 San Diegop p. 398
-	
-5.	Lefranc M-P (2000) Nomenclature of the 
-human immunoglobulin genes. In: Coligan 
-JE, Bierer BE, Margulies DE, Shevach EM, 
-Strober W (eds) Current Protocols in 
-Immunology. John Wiley and Sons, Hoboken 
+
+5.	Lefranc M-P (2000) Nomenclature of the
+human immunoglobulin genes. In: Coligan
+JE, Bierer BE, Margulies DE, Shevach EM,
+Strober W (eds) Current Protocols in
+Immunology. John Wiley and Sons, Hoboken
 N.J., pp A.1 P.1–A.1 P.37
-	
-6.	Lefranc M-P (2000) Nomenclature of the 
-human T cell Receptor genes. In: Coligan 
-JE, Bierer BE, Margulies DE, Shevach EM, 
-Strober W (eds) Current Protocols in 
-Immunology. John Wiley and Sons, Hoboken 
+
+6.	Lefranc M-P (2000) Nomenclature of the
+human T cell Receptor genes. In: Coligan
+JE, Bierer BE, Margulies DE, Shevach EM,
+Strober W (eds) Current Protocols in
+Immunology. John Wiley and Sons, Hoboken
 N.J., pp A.1 O.1–A.1 O.23
-	
-7.	Lefranc M-P (2000) Locus maps and genomic 
-repertoire of the human T cell receptor genes. 
+
+7.	Lefranc M-P (2000) Locus maps and genomic
+repertoire of the human T cell receptor genes.
 Immunologist 8/3:72–79
-	
-8.	Lefranc M-P (2000) Locus maps and genomic 
-repertoire of the human immunoglobulin 
+
+8.	Lefranc M-P (2000) Locus maps and genomic
+repertoire of the human immunoglobulin
 genes. Immunologist 8/3:80–88
-	
-9.	Lefranc M-P (1998) IMGT locus in focus: 
-a new section of experimental and clinical 
-immunogenetics. Exp Clin Immunogenet 
+
+9.	Lefranc M-P (1998) IMGT locus in focus:
+a new section of experimental and clinical
+immunogenetics. Exp Clin Immunogenet
 15:1–7. PMID: 9619395
 	 10.	Pallarès N, Frippiat J-P, Giudicelli V, Lefranc
 
-(IGLJ) segments. Exp Clin Immunogenet 
+(IGLJ) segments. Exp Clin Immunogenet
 15:8–18. PMID: 9619396
 	 11.	Barbié V, Lefranc M-P (1998) The human
 
-immunoglobulin 
-kappa 
-variable 
-(IGKV) 
-genes and joining (IGKJ) segments. Exp Clin 
+immunoglobulin
+kappa
+variable
+(IGKV)
+genes and joining (IGKJ) segments. Exp Clin
 Immunogenet 15:171–183. PMID: 9813414
 	 12.	Martinez C, Lefranc M-P (1998) The mouse
 
-(Mus musculus) immunoglobulin kappa variable (IGKV) genes and joining (IGKJ) segments. Exp Clin Immunogenet 15:184–193. 
+(Mus musculus) immunoglobulin kappa variable (IGKV) genes and joining (IGKJ) segments. Exp Clin Immunogenet 15:184–193.
 PMID: 9813415
 	 13.	Pallarès N, Lefebvre S, Contet V, Mastuda F,
 
-Lefranc M-P (1999) The human immunoglobulin heavy variable (IGHV) genes. 
-Exp Clin Immunogenet 16:36–60. PMID: 
+Lefranc M-P (1999) The human immunoglobulin heavy variable (IGHV) genes.
+Exp Clin Immunogenet 16:36–60. PMID:
 10087405
 	 14.	Ruiz M, Pallarès N, Contet V, Barbié V,
 
-Lefranc M-P (1999) The human immunoglobulin heavy diversity (IGHD) and joining 
-(IGHJ) segments. Exp Clin Immunogenet 
+Lefranc M-P (1999) The human immunoglobulin heavy diversity (IGHD) and joining
+(IGHJ) segments. Exp Clin Immunogenet
 16:173–184. PMID: 10394055
 	 15.	Scaviner D, Barbié V, Ruiz M, Lefranc M-P
 
-(1999) Protein displays of the human immunoglobulin heavy, kappa and lambda variable 
-and joining regions. Exp Clin Immunogenet 
+(1999) Protein displays of the human immunoglobulin heavy, kappa and lambda variable
+and joining regions. Exp Clin Immunogenet
 16:234–240. PMID: 10575277
 	 16.	Folch G, Lefranc M-P (2000) The human
 
-T cell receptor beta variable (TRBV) genes. 
-Exp Clin Immunogenet 17:42–54. PMID: 
+T cell receptor beta variable (TRBV) genes.
+Exp Clin Immunogenet 17:42–54. PMID:
 10686482
 	 17.	Scaviner D, Lefranc M-P (2000) The human
 
-T cell receptor alpha variable (TRAV) genes. 
-Exp Clin Immunogenet 17:83–96. PMID: 
+T cell receptor alpha variable (TRAV) genes.
+Exp Clin Immunogenet 17:83–96. PMID:
 10810225
 	 18.	Scaviner D, Lefranc M-P (2000) The human
 
-T cell receptor alpha joining (TRAJ) genes. 
-Exp Clin Immunogenet 17:97–106. PMID: 
+T cell receptor alpha joining (TRAJ) genes.
+Exp Clin Immunogenet 17:97–106. PMID:
 10810226
 	 19.	Folch G, Lefranc M-P (2000) The human T
 
-cell receptor beta diversity (TRBD) and beta 
-joining (TRBJ) genes. Exp Clin Immunogenet 
+cell receptor beta diversity (TRBD) and beta
+joining (TRBJ) genes. Exp Clin Immunogenet
 17:107–114. PMID: 10810227
 	 20.	Artero S, Lefranc M-P (2000) The Teleostei
 
-immunoglobulin heavy IGH genes. Exp 
-Clin Immunogenet 17:148–161. PMID: 
+immunoglobulin heavy IGH genes. Exp
+Clin Immunogenet 17:148–161. PMID:
 10899740
 
-M-P (1998) The human immunoglobulin 
+M-P (1998) The human immunoglobulin
 lambda variable (IGLV) genes and joining
 
-59:899–902. 
+59:899–902.
 https://doi.org/10.1007/
 s00251-007-0260-4
 	 34.	Lefranc M-P (2008) WHO-IUIS Nomen-
 
 21.	Artero S, Lefranc M-P (2000) The Teleostei
 
-immunoglobulin light IGL1 and IGL2 V, 
-J and C genes. Exp Clin Immunogenet 
+immunoglobulin light IGL1 and IGL2 V,
+J and C genes. Exp Clin Immunogenet
 17:162–172. PMID: 10899741
 	 22.	Folch G, Scaviner D, Contet V, Lefranc M-P
 
-clature Subcommittee for immunoglobulins 
-and T cell receptors report August 2007, 
-13th International Congress of Immunology, 
-Rio de Janeiro, Brazil. Dev Comp Immunol 
-32:461–463. 
+clature Subcommittee for immunoglobulins
+and T cell receptors report August 2007,
+13th International Congress of Immunology,
+Rio de Janeiro, Brazil. Dev Comp Immunol
+32:461–463.
 https://doi.org/10.1016/j.
 dci.2007.09.008
 	 35.	Giudicelli V, Chaume D, Lefranc M-P (2005)
 
-(2000) Protein displays of the human T cell 
-receptor alpha, beta, gamma and delta variable 
-and joining regions. Exp Clin Immunogenet 
+(2000) Protein displays of the human T cell
+receptor alpha, beta, gamma and delta variable
+and joining regions. Exp Clin Immunogenet
 17:205–215. PMID: 11096259
 	 23.	Bosc N, Lefranc M-P (2000) The mouse
 
-(Mus musculus) T-cell receptor beta variable (TRBV), diversity (TRBD) and joining (TRBJ) genes. Exp Clin Immunogenet 
+(Mus musculus) T-cell receptor beta variable (TRBV), diversity (TRBD) and joining (TRBJ) genes. Exp Clin Immunogenet
 17:216–228. PMID: 11096260
 	 24.	Bosc N, Contet V, Lefranc M-P (2001) The
 
-IMGT/GENE-DB: a comprehensive database for human and mouse immunoglobulin 
-and T cell receptor genes. Nucl Acids Res 
+IMGT/GENE-DB: a comprehensive database for human and mouse immunoglobulin
+and T cell receptor genes. Nucl Acids Res
 33:D256–D261. https://doi.org/10.1093/
 nar/gki010
 	 36.	Letovsky SI, Cottingham RW, Porter CJ, Li
 
-mouse (Mus musculus) T cell receptor delta 
-variable (TRDV), diversity (TRDD) and joining (TRDJ) genes. Exp Clin Immunogenet 
+mouse (Mus musculus) T cell receptor delta
+variable (TRDV), diversity (TRDD) and joining (TRDJ) genes. Exp Clin Immunogenet
 18:51–58. PMID: 11150853
 	 25.	Lefranc M-P (2001) Nomenclature of the
 
@@ -1277,85 +1276,85 @@ PW (1998) GDB: the human genome database. Nucl Acids Res 26(1):94–99. https://
 doi.org/10.1093/nar/26.1.94
 	 37.	Maglott DR, Katz KS, Sicotte H, Pruitt KD
 
-human immunoglobulin heavy (IGH) genes. 
-Exp Clin Immunogenet 18:100–116. PMID: 
+human immunoglobulin heavy (IGH) genes.
+Exp Clin Immunogenet 18:100–116. PMID:
 11340299
 	 26.	Lefranc M-P (2001) Nomenclature of the
 
-(2000) NCBI’s LocusLink and RefSeq. Nucl 
-Acids 
-Res 
-28(1):126–128. 
+(2000) NCBI’s LocusLink and RefSeq. Nucl
+Acids
+Res
+28(1):126–128.
 https://doi.
 org/10.1093/nar/28.1.126
 	 38.	Maglott D, Ostell J, Pruitt KD, Tatusova T
 
-human immunoglobulin kappa (IGK) genes. 
-Exp Clin Immunogenet 18:161–174. PMID: 
+human immunoglobulin kappa (IGK) genes.
+Exp Clin Immunogenet 18:161–174. PMID:
 11549845
 	 27.	Lefranc M-P (2001) Nomenclature of the
 
-(2007) Entrez Gene: gene-centered information at NCBI. Nucl Acids Res 35:D26–D31. 
+(2007) Entrez Gene: gene-centered information at NCBI. Nucl Acids Res 35:D26–D31.
 https://doi.org/10.1093/nar/gkl993
 	 39.	Stabenau A, McVicker G, Melsopp C, Proctor
 
-human immunoglobulin lambda (IGL) genes. 
-Exp Clin Immunogenet 18:242–254. PMID: 
+human immunoglobulin lambda (IGL) genes.
+Exp Clin Immunogenet 18:242–254. PMID:
 11872955
 	 28.	Martinez-Jean C, Folch G, Lefranc M-P
 
-G, Clamp M, Birney E (2004) The Ensembl 
+G, Clamp M, Birney E (2004) The Ensembl
 core software libraries. Genome Res 14:929–
 933. https://doi.org/10.1101/gr.1857204
 	 40.	Wilming LG, Gilbert JG, Howe K, Trevanion
 
-(2001) Nomenclature and overview of 
-the mouse (Mus musculus and Mus sp .) 
-immunoglobulin kappa (IGK) genes. Exp 
-Clin Immunogenet 18:255–279. PMID: 
+(2001) Nomenclature and overview of
+the mouse (Mus musculus and Mus sp .)
+immunoglobulin kappa (IGK) genes. Exp
+Clin Immunogenet 18:255–279. PMID:
 11872956
 	 29.	Bosc N, Lefranc M-P (2003) IMGT locus
 
-S, Hubbard T, Harrow JL (2008) The vertebrate genome annotation (Vega) database. 
+S, Hubbard T, Harrow JL (2008) The vertebrate genome annotation (Vega) database.
 Nucl Acids Res 36:D753–D760. https://doi.
 org/10.1093/nar/gkm987
 	 41.	Argoud-Puy G, IMGT®, the international
 
-ImMunoGeneTics 
-information 
-system®, 
-and 
-The 
-UniProt 
-Consortium 
-(2017) 
-Representative 
-functional 
-immunoglobulin (IG) genes in UniProtKB/Swiss-Prot. 
-Poster 13th [BC]2—the Basel Computational 
-Biology 
-Conference, 
-Basel, 
-Switzerland, 
+ImMunoGeneTics
+information
+system®,
+and
+The
+UniProt
+Consortium
+(2017)
+Representative
+functional
+immunoglobulin (IG) genes in UniProtKB/Swiss-Prot.
+Poster 13th [BC]2—the Basel Computational
+Biology
+Conference,
+Basel,
+Switzerland,
 September 12–15
 	 42.	Lefranc M-P (2011) Antibody nomenclature:
 
-in focus: the mouse (Mus musculus) T cell 
-receptor alpha (TRA) and delta (TRD) variable genes. Dev Comp Immunol 27:465–497. 
+in focus: the mouse (Mus musculus) T cell
+receptor alpha (TRA) and delta (TRD) variable genes. Dev Comp Immunol 27:465–497.
 PMID: 12697305
-	 30.	Lefranc 
-M-P, 
-Lefranc 
-G 
-(2004) 
-Immunoglobulin lambda (IGL) genes of 
-human and mouse. In: Honjo T, Alt FW, 
-Neuberger MS (eds) Molecular biology of 
-B cells. Academic Press, Elsevier Science, pp 
+	 30.	Lefranc
+M-P,
+Lefranc
+G
+(2004)
+Immunoglobulin lambda (IGL) genes of
+human and mouse. In: Honjo T, Alt FW,
+Neuberger MS (eds) Molecular biology of
+B cells. Academic Press, Elsevier Science, pp
 37–59
 	 31.	Wain HM, Bruford EA, Lovering RC et al
 
-from IMGT-ONTOLOGY to INN definition. 
+from IMGT-ONTOLOGY to INN definition.
 MAbs 3(1):1–2. https://doi.org/10.4161/
 mabs.3.1.14151
 	 43.	World Health Organization. General policies
@@ -1364,412 +1363,412 @@ mabs.3.1.14151
 org/10.1006/geno.2002.6748
 	 32.	Bruford EA, Lush MJ, Wright MW, Sneddon
 
-for monoclonal antibodies. INN Working 
-Document 09.251. Update 18 Dec 2009. 
+for monoclonal antibodies. INN Working
+Document 09.251. Update 18 Dec 2009.
 https://www.who.int/publications/m/
 item/inn-09-251. Accessed 19 Nov 2023
 	 44.	Guimaraes Koch SS, Thorpe R, Kawasaki N
 
-TP, Povey S, Birney E (2008) The HGNC 
-Database in 2008: a resource for the human 
-genome. Nucleic Acids Res 36:D445–D448. 
+TP, Povey S, Birney E (2008) The HGNC
+Database in 2008: a resource for the human
+genome. Nucleic Acids Res 36:D445–D448.
 https://doi.org/10.1093/nar/gkm881
 	 33.	Lefranc M-P (2007) WHO-IUIS Nomen-
 
-et al (2022) International nonproprietary 
-names for monoclonal antibodies: an evolving 
-nomenclature system. MAbs 14(1):2075078. 
+et al (2022) International nonproprietary
+names for monoclonal antibodies: an evolving
+nomenclature system. MAbs 14(1):2075078.
 https://doi.org/10.1080/19420862.2022.
 2075078. PMID: 35584276
 
-clature Subcommittee for immunoglobulins 
+clature Subcommittee for immunoglobulins
 and T cell receptors report. Immunogenetics
 
 and MhSF. Cold Spring Harb Protoc 6:633–
 642. https://doi.org/10.1101/pdb.ip85
 	 56.	Lefranc M-P (2013) IMGT unique number45.	Kaas Q, Ruiz M, Lefranc M-P (2004)
 
-IMGT/3Dstructure-DB 
-and 
+IMGT/3Dstructure-DB
+and
 IMGT/
-StructuralQuery, a database and a tool for 
-immunoglobulin, T cell receptor and MHC 
+StructuralQuery, a database and a tool for
+immunoglobulin, T cell receptor and MHC
 structural data. Nucl Acids Res 32:D208–
 D210. https://doi.org/10.1093/nar/gkh042
 	 46.	Ehrenmann F, Kaas Q, Lefranc M-P (2010)
 
-ing. In: Dubitzky W, Wolkenhauer O, Cho 
-K-H, Yokota H (eds) Encyclopedia of systems 
-biology. Springer Science+Business Media, 
+ing. In: Dubitzky W, Wolkenhauer O, Cho
+K-H, Yokota H (eds) Encyclopedia of systems
+biology. Springer Science+Business Media,
 LLC, New York, 952–959
 	 57.	Lefranc M-P (2014) Immunoinformatics of
 
-IMGT/3Dstructure-DB 
-and 
+IMGT/3Dstructure-DB
+and
 IMGT/
-DomainGapAlign: a database and a tool for 
-immunoglobulins or antibodies, T cell receptors, MHC, IgSF and MhcSF. Nucl Acids Res 
+DomainGapAlign: a database and a tool for
+immunoglobulins or antibodies, T cell receptors, MHC, IgSF and MhcSF. Nucl Acids Res
 38:D301–D307. https://doi.org/10.1093/
 nar/gkp946
-	 47.	Ehrenmann 
-F, 
-Lefranc 
-M-P 
-(2011) 
-IMGT/3Dstructure-DB: 
-querying 
-the 
-IMGT database for 3D structures in immunology and immunoinformatics (IG or antibodies, TR, MH, RPI, and FPIA). Cold 
+	 47.	Ehrenmann
+F,
+Lefranc
+M-P
+(2011)
+IMGT/3Dstructure-DB:
+querying
+the
+IMGT database for 3D structures in immunology and immunoinformatics (IG or antibodies, TR, MH, RPI, and FPIA). Cold
 Spring Harb Protoc 6:750–761. https://doi.
 org/10.1101/pdb.prot5637
-	 48.	Lefranc 
-M-P, 
-Lefranc 
-G 
-(2020) 
-Immunoglobulins or antibodies: IMGT® 
-bridging genes, structures and functions. 
+	 48.	Lefranc
+M-P,
+Lefranc
+G
+(2020)
+Immunoglobulins or antibodies: IMGT®
+bridging genes, structures and functions.
 Biomedicines 8(9):E319. https://doi.org/
 10.3390/biomedicines8090319
 	 49.	Lefranc M-P, Lefranc G (2022) IMGT® Homo
 
-the V, C, and G domains: IMGT® definitive 
-system for IG, TR and IgSF, MH, and MhSF. 
+the V, C, and G domains: IMGT® definitive
+system for IG, TR and IgSF, MH, and MhSF.
 Methods Mol Biol 1184:59–107. https://
 doi.org/10.1007/978-1-4939-1115-8_4
 	 58.	Lefranc M-P, Giudicelli V, Ginestoux C,
 
-Chaume D (2003) IMGT, the international 
-ImMunoGeneTics information system: the 
-reference in immunoinformatics. Stud Health 
+Chaume D (2003) IMGT, the international
+ImMunoGeneTics information system: the
+reference in immunoinformatics. Stud Health
 Technol Inform 95:74–79
 	 59.	Lefranc M-P (2003) IMGT databases, web
 
-resources and tools for immunoglobulin and 
-T cell receptor sequence analysis. Leukemia 
+resources and tools for immunoglobulin and
+T cell receptor sequence analysis. Leukemia
 17(1):260–266. https://doi.org/10.1038/
 sj.leu.2402637
 	 60.	Lefranc M-P (2004) IMGT, the international
 
-ImMunoGenetics information system®. In: 
-Lo BKC (ed) Antibody engineering methods 
-and protocols. Methods in Molecular Biology, 
-2nd ed, vol 248. Humana Press, Totowa, pp 
+ImMunoGenetics information system®. In:
+Lo BKC (ed) Antibody engineering methods
+and protocols. Methods in Molecular Biology,
+2nd ed, vol 248. Humana Press, Totowa, pp
 27–49
-	 61.	Lefranc M-P (2005) IMGT, the intersapiens IG and TR loci, gene order, CNV 
-and haplotypes: new concepts as a paradigm 
-for jawed vertebrates genome assemblies. 
-12(3):381. 
+	 61.	Lefranc M-P (2005) IMGT, the intersapiens IG and TR loci, gene order, CNV
+and haplotypes: new concepts as a paradigm
+for jawed vertebrates genome assemblies.
+12(3):381.
 https://doi.org/10.3390/
 biom12030381. PMID: 35327572
-	 50.	Lefranc M-P (1997) Unique database numnational 
-ImMunoGeneTics 
-information 
-system: a standardized approach for immunogenetics and immunoinformatics. Immunome 
-Res 
-20(1):3. 
+	 50.	Lefranc M-P (1997) Unique database numnational
+ImMunoGeneTics
+information
+system: a standardized approach for immunogenetics and immunoinformatics. Immunome
+Res
+20(1):3.
 https://doi.org/10.1186/
 1745-7580-1-3
-	 62.	Lefranc M-P (2007) IMGT®, the interbering system for immunogenetic analysis. 
+	 62.	Lefranc M-P (2007) IMGT®, the interbering system for immunogenetic analysis.
 Immunol Today 18:509. https://doi.org/
 10.1016/S0167-5699(97)01163-8
-	 51.	Lefranc M-P (1999) The IMGT unique numnational 
-ImMunoGeneTics 
-information 
-system® for immunoinformatics. Methods 
-for querying IMGT® databases, tools and 
-Web resources in the context of immunoinformatics. In: Flower DR (ed) Immunoinformatics: predicting immunogenicity in 
-silico. Methods in Molecular Biology, Chap. 
-2, vol 409. Humana Press, Springer, Totowa, 
-pp 19–42. doi: https://doi.org/10.1007/ 
+	 51.	Lefranc M-P (1999) The IMGT unique numnational
+ImMunoGeneTics
+information
+system® for immunoinformatics. Methods
+for querying IMGT® databases, tools and
+Web resources in the context of immunoinformatics. In: Flower DR (ed) Immunoinformatics: predicting immunogenicity in
+silico. Methods in Molecular Biology, Chap.
+2, vol 409. Humana Press, Springer, Totowa,
+pp 19–42. doi: https://doi.org/10.1007/
 978-1-60327-118-9_2
 	 63.	Lefranc M-P (2008) IMGT, the international
 
-bering for immunoglobulins, T cell receptors and Ig-like domains. Immunologist 
+bering for immunoglobulins, T cell receptors and Ig-like domains. Immunologist
 7:132–136
 	 52.	Lefranc M-P, Pommié C, Ruiz M et al (2003)
 
-IMGT unique numbering for immunoglobulin and T cell receptor variable domains 
-and Ig superfamily V-like domains. Dev 
+IMGT unique numbering for immunoglobulin and T cell receptor variable domains
+and Ig superfamily V-like domains. Dev
 Comp Immunol 27:55–77. https://doi.
 org/10.1016/S0145-305X(02)00039-3
 	 53.	Lefranc M-P, Pommié C, Kaas Q et al (2005)
 
-IMGT unique numbering for immunoglobulin and T cell receptor constant domains 
-and Ig superfamily C-like domains. Dev 
+IMGT unique numbering for immunoglobulin and T cell receptor constant domains
+and Ig superfamily C-like domains. Dev
 Comp Immunol 29:185–203. https://doi.
 org/10.1016/j.dci.2004.07.003
 	 54.	Lefranc M-P, Duprat E, Kaas Q, Tranne M,
 
-ImMunoGeneTics information system for 
-immunoinformatics: methods for querying 
-IMGT® databases, tools and Web resources 
-in the context of immunoinformatics. Mol 
+ImMunoGeneTics information system for
+immunoinformatics: methods for querying
+IMGT® databases, tools and Web resources
+in the context of immunoinformatics. Mol
 Biotechnol 40:101–111. https://doi.org/
-10.1007/s12033-008-9062-7. Epub (2008) 
+10.1007/s12033-008-9062-7. Epub (2008)
 May 8
 	 64.	Lefranc M-P (2009) Antibody databases and
 
-Thiriot A, Lefranc G (2005) IMGT unique 
-numbering for MHC groove G-DOMAIN 
+Thiriot A, Lefranc G (2005) IMGT unique
+numbering for MHC groove G-DOMAIN
 and MHC superfamily (MhcSF) G-LIKE-
-DOMAIN. Dev Comp Immunol 29:917–938. 
+DOMAIN. Dev Comp Immunol 29:917–938.
 https://doi.org/10.1016/j.dci.2005.03.003
-	 55.	Lefranc M-P (2011) IMGT unique numbertools: the IMGT® experience. In: Zhiqiang 
-An (ed) Therapeutic monoclonal antibodies: 
-from Bench to Clinic. John Wiley & Sons, 
+	 55.	Lefranc M-P (2011) IMGT unique numbertools: the IMGT® experience. In: Zhiqiang
+An (ed) Therapeutic monoclonal antibodies:
+from Bench to Clinic. John Wiley & Sons,
 Inc, Hoboken, New Jersey, 91–114
 	 65.	Lefranc M-P (2009) Antibody databases:
 
-ing for the Variable (V), Constant (C), and 
+ing for the Variable (V), Constant (C), and
 Groove (G) domains of IG, TR, MH, IgSF,
 
 IMGT®, a French platform of world-wide
 
 diseases. ASM Press, Washington, DC, AID-
-0001-2012, 
-pp 
-363–379. 
+0001-2012,
+pp
+363–379.
 https://doi.
 org/10.1128/microbiolspec
 	 75.	Marillet S, Lefranc M-P, Boudinot P, Cazals F
 
-interest [in French]. Bases de données anticorps: IMGT®, une plate-forme française 
-d’intérêt 
-mondial. 
-Médecine/Sciences 
+interest [in French]. Bases de données anticorps: IMGT®, une plate-forme française
+d’intérêt
+mondial.
+Médecine/Sciences
 25:1020–1023. https://doi.org/10.1051/
 medsci/200925121020
 	 66.	Ehrenmann F, Duroux P, Giudicelli V, Lefranc
 
-(2017) Novel structural parameters of Ig-Ag 
-complexes yield a quantitative description of 
-interaction specificity and binding affinity. 
-Front 
-Immunol 
-8:34. 
+(2017) Novel structural parameters of Ig-Ag
+complexes yield a quantitative description of
+interaction specificity and binding affinity.
+Front
+Immunol
+8:34.
 https://doi.org/
 10.3389/fimmu.2017.00034
 	 76.	Giudicelli V, Duroux P, Ginestoux C et al
 
-M-P (2010) Standardized sequence and structure analysis of antibody using IMGT®. In: 
-Kontermann R, Dübel S (eds), Antibody 
-engineering, vol 2, chap. 2. Springer-Verlag, 
+M-P (2010) Standardized sequence and structure analysis of antibody using IMGT®. In:
+Kontermann R, Dübel S (eds), Antibody
+engineering, vol 2, chap. 2. Springer-Verlag,
 Berlin, Heidelberg, pp 11–31
 	 67.	Lefranc M-P (2011) IMGT, the International
 
-(2006) IMGT/LIGM-DB, the IMGT® 
-comprehensive database of immunoglobulin and T cell receptor nucleotide sequences. 
+(2006) IMGT/LIGM-DB, the IMGT®
+comprehensive database of immunoglobulin and T cell receptor nucleotide sequences.
 Nucl Acids Res 34:D781–D784. https://doi.
 org/10.1093/nar/gkj088
 	 77.	Poiron C, Wu Y, Ginestoux C, Ehrenmann F,
 
-ImMunoGeneTics Information System. Cold 
+ImMunoGeneTics Information System. Cold
 Spring Harb Protoc 6:595–603. https://doi.
 org/10.1101/pdb.top115
 	 68.	Lefranc M-P, Ehrenmann F, Ginestoux
 
-C, Duroux P, Giudicelli V (2012) Use of 
-IMGT® databases and tools for antibody 
-engineering and humanization. In: Chames 
-P (ed) Antibody engineering, Methods in 
-Molecular Biology, Chap 1, vol 907. Humana 
+C, Duroux P, Giudicelli V (2012) Use of
+IMGT® databases and tools for antibody
+engineering and humanization. In: Chames
+P (ed) Antibody engineering, Methods in
+Molecular Biology, Chap 1, vol 907. Humana
 Press, Springer, New York, pp 3–37
 	 69.	Lefranc M-P (2013) IMGT® Information
 
 Duroux P, Lefranc M-P (2010) IMGT/
-mAb-DB: the IMGT® database for therapeutic 
-monoclonal 
-antibodies. 
-11èmes 
-Journées Ouvertes de Biologie, Informatique 
-et Mathématiques (JOBIM), Montpellier, 
+mAb-DB: the IMGT® database for therapeutic
+monoclonal
+antibodies.
+11èmes
+Journées Ouvertes de Biologie, Informatique
+et Mathématiques (JOBIM), Montpellier,
 7–9 September 2010. Poster 13. http://
 www.jobim2010.fr/indexe662.html?q=en/
 node/56. Accessed 19 Nov 2023
 	 78.	Lefranc M-P (2010) IMGT/HighV-QUEST,
 
-System. In: Dubitzky W, Wolkenhauer O, 
-Cho K-H and Yokota H (eds). Encyclopedia 
-of 
-Systems 
-Biology. 
-doi: 
+System. In: Dubitzky W, Wolkenhauer O,
+Cho K-H and Yokota H (eds). Encyclopedia
+of
+Systems
+Biology.
+doi:
 https://doi.
-org/10.1007/978-1-4419-9863-7. Springer 
-Science+Business Media, LLC012, New York, 
-pp 959–964 
+org/10.1007/978-1-4419-9863-7. Springer
+Science+Business Media, LLC012, New York,
+pp 959–964
 	 70.	Shirai H, Prades C, Vita R et al (2014) Antibody
 
-IMGT/DomainGapAlign 
-and 
+IMGT/DomainGapAlign
+and
 IMGT/
-mAb-DB: novel IMGT contribution for antibody 
-engineering 
-and 
-humanization. 
-Antibody Engineering, IBC 21st Annual 
-International Conference, December 5–9, 
+mAb-DB: novel IMGT contribution for antibody
+engineering
+and
+humanization.
+Antibody Engineering, IBC 21st Annual
+International Conference, December 5–9,
 2010, San Diego, USA
 	 79.	Lane J, Duroux P, Lefranc M-P (2010) From
 
-informatics for drug discovery. Biochim 
+informatics for drug discovery. Biochim
 Biophys Acta 1844(11):2002–2015. https://
 doi.org/10.1016/j.bbapap.2014.07.006
 	 71.	Alamyar E, Giudicelli V, Duroux P, Lefranc
 
-IMGT-ONTOLOGY to IMGT/LIGMotif: 
-the IMGT® standardized approach for immunoglobulin and T cell receptor gene identification 
+IMGT-ONTOLOGY to IMGT/LIGMotif:
+the IMGT® standardized approach for immunoglobulin and T cell receptor gene identification
 and description in large genomic sequences. BMC Bioinformatics 11:223. https://
 doi.org/10.1186/1471-2105-11-223
 	 80.	Ehrenmann F, Lefranc M-P (2011) IMGT/
 
-M-P (2014) Antibody V and C domain 
-sequence, structure and interaction analysis with special reference to IMGT®. Meth 
-Mol Biol 1131:337–381. In: Ossipow V, 
-Fisher N (eds) Monoclonal antibodies: 
-Methods and Protocols, 2nd ed. Humana 
-Press, Springer Science+Business Media, 
-LLC, New York. https://doi.org/10.1007/ 
+M-P (2014) Antibody V and C domain
+sequence, structure and interaction analysis with special reference to IMGT®. Meth
+Mol Biol 1131:337–381. In: Ossipow V,
+Fisher N (eds) Monoclonal antibodies:
+Methods and Protocols, 2nd ed. Humana
+Press, Springer Science+Business Media,
+LLC, New York. https://doi.org/10.1007/
 978-1-62703-992-5_21
 	 72.	Lefranc M-P (2014) How to use IMGT® for
 
-DomainGapAlign: IMGT standardized analysis of amino acid sequences of variable, constant, and groove domains (IG, TR, MH, 
-IgSF, MhSF). Cold Spring Harb Protoc 
+DomainGapAlign: IMGT standardized analysis of amino acid sequences of variable, constant, and groove domains (IG, TR, MH,
+IgSF, MhSF). Cold Spring Harb Protoc
 6:737–749. https://doi.org/10.1101/pdb.
 prot5636
 	 81.	Ehrenmann F, Lefranc M-P (2012) IMGT/
 
-therapeutic antibody engineering. In: Dübel 
-S, Reichert J (eds). Handbook of therapeutic antibodies, vol 4, 2nd ed. Wiley, Volume 
-1: Defining the right antibody composition, 
+therapeutic antibody engineering. In: Dübel
+S, Reichert J (eds). Handbook of therapeutic antibodies, vol 4, 2nd ed. Wiley, Volume
+1: Defining the right antibody composition,
 Chap. 10, pp 229–264
-	 73.	Lefranc M-P (2014) IMGT® immunoglobuDomainGapAlign: the IMGT® tool for the 
-analysis of IG, TR, MHC, IgSF and MhcSF 
-domain 
-amino 
-acid 
-polymorphism. 
-In 
-Christiansen F, Tait B (eds) Immunogenetics, 
-Methods in Molecular Biology, Chap. 33, 
-vol 882. Humana Press, Springer, New York, 
-pp 605–633. doi: https://doi.org/10.1007/ 
+	 73.	Lefranc M-P (2014) IMGT® immunoglobuDomainGapAlign: the IMGT® tool for the
+analysis of IG, TR, MHC, IgSF and MhcSF
+domain
+amino
+acid
+polymorphism.
+In
+Christiansen F, Tait B (eds) Immunogenetics,
+Methods in Molecular Biology, Chap. 33,
+vol 882. Humana Press, Springer, New York,
+pp 605–633. doi: https://doi.org/10.1007/
 978-1-61779-842-9_33
 	 82.	Ruiz M, Lefranc M-P (2002) IMGT gene
 
-lin repertoire analysis and antibody humanization. In: Alt FW, Honjo T, Radbruch A, Reth 
-M (eds) Molecular biology of B cells, 2nd 
-ed. Academic Press, Elsevier Ltd, London, 
-UK, Chapter 26, pp 481–514. ISBN: 
+lin repertoire analysis and antibody humanization. In: Alt FW, Honjo T, Radbruch A, Reth
+M (eds) Molecular biology of B cells, 2nd
+ed. Academic Press, Elsevier Ltd, London,
+UK, Chapter 26, pp 481–514. ISBN:
 978-0-12-397933-9
 	 74.	Lefranc M-P (2015) Antibody Informatics:
 
-identification and Colliers de Perles of human 
-immunoglobulins with known 3D structures. 
+identification and Colliers de Perles of human
+immunoglobulins with known 3D structures.
 Immunogenetics 53:857–883. https://doi.
 org/10.1007/s00251-001-0408-6
 
-IMGT, the International ImMunoGeneTics 
-Information System. In: Crowe J, Boraschi 
+IMGT, the International ImMunoGeneTics
+Information System. In: Crowe J, Boraschi
 D, Rappuoli R (eds) Antibodies for infectious
 
 83.	Pommié C, Levadoux S, Sabatier R, Lefranc G,
 
-95.	Jefferis R, Lefranc M-P (2009) Human immuLefranc M-P (2004) IMGT standardized criteria for statistical analysis of immunoglobulin V-REGION amino acid properties. J 
+95.	Jefferis R, Lefranc M-P (2009) Human immuLefranc M-P (2004) IMGT standardized criteria for statistical analysis of immunoglobulin V-REGION amino acid properties. J
 Mol Recognit 17:17–32. https://doi.org/
 10.1002/jmr.647
 	 84.	Kaas Q, Lefranc M-P (2007) IMGT Colliers
 
-noglobulin allotypes: possible implications 
-for immunogenicity. MAbs 1(4):332–338. 
+noglobulin allotypes: possible implications
+for immunogenicity. MAbs 1(4):332–338.
 https://doi.org/10.4161/mabs.1.4.9122
 	 96.	Magdelaine-Beuzelin C, Vermeire S, Goodall
 
-M et al (2009) IgG1 heavy chain-coding 
-gene polymorphism (G1m allotypes) and 
-development 
-of 
-antibodies-to-infliximab. 
+M et al (2009) IgG1 heavy chain-coding
+gene polymorphism (G1m allotypes) and
+development
+of
+antibodies-to-infliximab.
 Pharmacogenet Genomics 19:383–387
 	 97.	Dechavanne C, Guillonneau F, Chiappetta G
 
-de Perles: standardized sequence-structure 
+de Perles: standardized sequence-structure
 representations of the IgSF and MhcSF superfamily domains. CBIO 2:21–30
 	 85.	Kaas Q, Ehrenmann F, Lefranc M-P (2007)
 
-et al (2012) Mass spectrometry detection of G3m and IGHG3 alleles and 
-follow-up of differential mother and neonate 
-IgG3. 
-PLoS 
-One 
-7(9):e46097. 
+et al (2012) Mass spectrometry detection of G3m and IGHG3 alleles and
+follow-up of differential mother and neonate
+IgG3.
+PLoS
+One
+7(9):e46097.
 https://doi.org/10.1371/jour nal.
 pone.0046097
 	 98.	Dambrun M, Dechavanne C, Emmanuel A
 
-IG, TR and IgSf, MHC and MhcSF: what do 
-we learn from the IMGT Colliers de Perles. 
-Brief Funct Genomic Proteomic 6:253–264. 
+IG, TR and IgSf, MHC and MhcSF: what do
+we learn from the IMGT Colliers de Perles.
+Brief Funct Genomic Proteomic 6:253–264.
 https://doi.org/10.1093/bfgp/elm032
 	 86.	Ehrenmann F, Giudicelli V, Duroux P, Lefranc
 
-M-P (2011) IMGT/Collier de Perles: IMGT 
-standardized representation of domains (IG, 
-TR, and IgSF variable and constant domains, 
-MH and MhSF groove domains). Cold Spring 
+M-P (2011) IMGT/Collier de Perles: IMGT
+standardized representation of domains (IG,
+TR, and IgSF variable and constant domains,
+MH and MhSF groove domains). Cold Spring
 Harb Protoc (6). https://doi.org/10.1101/
 pdb.prot5635
 	 87.	Lefranc M-P (2011) IMGT Collier de Perles
 
-et al (2017) Human immunoglobulin heavy 
-gamma chain polymorphisms: molecular confirmation of proteomic assessment. Mol Cell 
-Proteomics 
-16(5):824–839. 
+et al (2017) Human immunoglobulin heavy
+gamma chain polymorphisms: molecular confirmation of proteomic assessment. Mol Cell
+Proteomics
+16(5):824–839.
 https://doi.
-org/10.1074/mcp.M116.064733. 
-Epub 
+org/10.1074/mcp.M116.064733.
+Epub
 2017 Mar 6
 	 99.	Lefranc M-P, Lefranc G (2012) Human Gm,
 
-for the Variable (V), Constant (C), and 
-Groove (G) domains of IG, TR, MH, IgSF, 
+for the Variable (V), Constant (C), and
+Groove (G) domains of IG, TR, MH, IgSF,
 and MhSF. Cold Spring Harb Protoc 6:643–
 651. https://doi.org/10.1101/pdb.ip86
 	 88.	Lefranc M-P (2013) IMGT Collier de Perles.
 
-Km and Am allotypes and their molecular characterization: a remarkable demonstration of 
-polymorphism. Meth Mol Biol 882:635–680. 
+Km and Am allotypes and their molecular characterization: a remarkable demonstration of
+polymorphism. Meth Mol Biol 882:635–680.
 https://doi.org/10.1007/978-1-61779-
-842-9_34. In: Christiansen F, Tait B (eds) 
-Immunogenetics, chap. 34. Humana Press, 
+842-9_34. In: Christiansen F, Tait B (eds)
+Immunogenetics, chap. 34. Humana Press,
 Springer New York
 	100.	Lefranc M-P, Lefranc G (2023) Human
 
-In: Dubitzky W, Wolkenhauer O, Cho K-H, 
-Yokota H (eds) Encyclopedia of Systems 
-Biology. Springer Science+Business Media, 
+In: Dubitzky W, Wolkenhauer O, Cho K-H,
+Yokota H (eds) Encyclopedia of Systems
+Biology. Springer Science+Business Media,
 LLC, New York, 944–952
 	 89.	Kabat EA, Wu TT, Perry H, Gottesman K,
 
-Gm, Km, and Am Allotypes: WHO/IMGT 
-nomenclature and IMGT unique numbering for immunoinformatics and therapeutical 
-antibodies. 
-BioMedInformatics 
-3(3):649690. 
+Gm, Km, and Am Allotypes: WHO/IMGT
+nomenclature and IMGT unique numbering for immunoinformatics and therapeutical
+antibodies.
+BioMedInformatics
+3(3):649690.
 https://doi.org/10.3390/
 biomedinformatics3030044
 	101.	Lefranc M-P, Lefranc G (2022) IMGT®
 
-Foeller C (1991) Sequences of Proteins of 
-Immunological interest, U.S. Department 
-of Health and Human Services USDHHS, 
-Public Health Service, National Institutes 
-of Health. NIH Publication N° 91-3242, 
+Foeller C (1991) Sequences of Proteins of
+Immunological interest, U.S. Department
+of Health and Human Services USDHHS,
+Public Health Service, National Institutes
+of Health. NIH Publication N° 91-3242,
 Bethesda, MD
-	 90.	Chothia C, Lesk AM (1987) Canonical strucnomenclature of engineered IGHG variants involved in antibody effector properties 
-and formats. Antibodies (Basel) 11(4):65. 
-https://doi.org/10.3390/antib11040065. 
+	 90.	Chothia C, Lesk AM (1987) Canonical strucnomenclature of engineered IGHG variants involved in antibody effector properties
+and formats. Antibodies (Basel) 11(4):65.
+https://doi.org/10.3390/antib11040065.
 PMID: 36278618
 	102.	Lefranc M-P, Lefranc G (2024) Using
 
@@ -1777,187 +1776,187 @@ tures for the hypervariable regions of immunoglobulins. J Mol Biol 196:901–917
 doi.org/10.1016/0022-2836(87)90412-8
 	 91.	Chothia C, Lesk AM, Tramontano A et al
 
-(1989) Conformations of immunoglobulin 
+(1989) Conformations of immunoglobulin
 hypervariable regions. Nature 342:877–883
 	 92.	Al-Lazikani B, Lesk AM, Chothia C (1997)
 
-IMGT unique numbering for IG allotypes 
-and Fc-engineered variants of effector properties and half-life of therapeutic antibodies. 
+IMGT unique numbering for IG allotypes
+and Fc-engineered variants of effector properties and half-life of therapeutic antibodies.
 Immunol Rev 328:473–506. https://doi.
 org/10.1111/imr.13399. PMID: 39367563
 	103.	Giudicelli V, Lefranc M-P (1999) Ontology
 
-Standard conformations for the canonical 
-structures of immunoglobulins. J Mol Biol 
+Standard conformations for the canonical
+structures of immunoglobulins. J Mol Biol
 273:927–948
 	 93.	Rose PW, Beran B, Bi C et al (2011) The
 
-RCSB Protein Data Bank: redesigned web site 
+RCSB Protein Data Bank: redesigned web site
 and web services. Nucleic Acids Res 39:D392–
 D401. https://doi.org/10.1002/jcc.23328
 	 94.	Magdelaine-Beuzelin C, Kaas Q, Wehbi V et al
 
-for immunogenetics: IMGT-ONTOLOGY. 
+for immunogenetics: IMGT-ONTOLOGY.
 Bioinformatics 15:1047–1054. https://doi.
 org/10.1093/bioinformatics/15.12.1047
 	104.	Giudicelli V, Lefranc M-P (2003) IMGT-
 
-(2007) Structure-function relationships of 
-the variable domains of monoclonal antibodies approved for cancer treatment. Crit Rev 
+(2007) Structure-function relationships of
+the variable domains of monoclonal antibodies approved for cancer treatment. Crit Rev
 Oncol Hematol 64:210–225. https://doi.
 org/10.1016/j.critrevonc.2007.04.011
 
-ONTOLOGY: gestion et découverte de connaissances au sein d’IMGT. In: Hacid M-S, 
-Kodratoff Y, Boulanger D (eds) Extraction 
-et gestion des connaissances (EGC'2003), 
+ONTOLOGY: gestion et découverte de connaissances au sein d’IMGT. In: Hacid M-S,
+Kodratoff Y, Boulanger D (eds) Extraction
+et gestion des connaissances (EGC'2003),
 Actes des troisièmes journées Extraction et
 
-Genet 
-3:79. 
+Genet
+3:79.
 https://doi.org/10.3389/
 fgene.2012.00079. eCollection 2012
 	115.	Giudicelli V, Lefranc M-P (2013) IMGT-
 
-Gestion des Connaissances, Lyon, France, 
-22–24 janvier 2003. Revue des Sciences et 
-Technologies de l’Information, RSTI, série 
-Revue d’Intelligence Artificielle- Extraction 
+Gestion des Connaissances, Lyon, France,
+22–24 janvier 2003. Revue des Sciences et
+Technologies de l’Information, RSTI, série
+Revue d’Intelligence Artificielle- Extraction
 des Connaissances et Apprentissage (RIA-
-ECA), Hermès Science Publications, ISBN 
-2-7462-0631-5, 
-17(1–2–3), 
-pp 
-13–23. 
+ECA), Hermès Science Publications, ISBN
+2-7462-0631-5,
+17(1–2–3),
+pp
+13–23.
 Lavoisier, Cachan, Paris
 	105.	Lefranc M-P (2004) IMGT-ONTOLOGY
 
-ONTOLOGY. In: Dubitzky W, Wolkenhauer 
-O, Cho K-H and Yokota H (eds), Encyclopedia 
-of 
-Systems 
-Biology, 
-doi: 
+ONTOLOGY. In: Dubitzky W, Wolkenhauer
+O, Cho K-H and Yokota H (eds), Encyclopedia
+of
+Systems
+Biology,
+doi:
 https://doi.
-org/10.1007/978-1-4419-9863-7. Springer 
-Science+Business Media, LLC012, New York, 
+org/10.1007/978-1-4419-9863-7. Springer
+Science+Business Media, LLC012, New York,
 pp 964–972
 	116.	Lefranc M-P (2014) Immunoglobulins: 25
 
-and IMGT databases, tools and Web resources 
-for immunogenetics and immunoinformatics. 
+and IMGT databases, tools and Web resources
+for immunogenetics and immunoinformatics.
 Mol Immunol 40(10):647–660. https://doi.
 org/10.1016/j.molimm.2003.09.006
 	106.	Lefranc M-P, Giudicelli V, Ginestoux C et al
 
 years of Immunoinformatics and IMGT-
-ONTOLOGY. Biomolecules 4(4):1102–1139. 
+ONTOLOGY. Biomolecules 4(4):1102–1139.
 https://doi.org/10.3390/biom4041102
 	117.	Lefranc M-P, Giudicelli V, Duroux P
 
-(2004) IMGT-ONTOLOGY for immunogenetics and immunoinformatics. In Silico Biol 
+(2004) IMGT-ONTOLOGY for immunogenetics and immunoinformatics. In Silico Biol
 4:17–29
 	107.	Lefranc M-P, Clément O, Kaas Q et al (2005)
 
-et al (2015) IMGT®, the international 
-ImMunoGeneTics information system® 25 
-years on. Nucl Acids Res 43:D413–D422. 
-https://doi.org/10.1093/nar/gku1056 
+et al (2015) IMGT®, the international
+ImMunoGeneTics information system® 25
+years on. Nucl Acids Res 43:D413–D422.
+https://doi.org/10.1093/nar/gku1056
 Epub 2014 Nov 5
 	118.	Lefranc M-P (2001) IMGT, the international
 
-IMGT-choreography for immunogenetics and 
+IMGT-choreography for immunogenetics and
 immunoinformatics. In Silico Biol 5:45–60
 	108.	Lefranc M-P (2008) IMGT-ONTOLOGY,
 
-ImMunoGeneTics database. Nucleic Acids Res 
+ImMunoGeneTics database. Nucleic Acids Res
 29:D207–D209. https://doi.org/10.1093/
 nar/29.1.207. PMID:11125093
-	119.	Lefranc M-P (2003) IMGT, the internaIMGT® databases, tools and Web resources 
-for Immunoinformatics. In: Schoenbach 
-C, 
-Ranganathan 
-S, 
-Brusic 
-V 
-(eds) 
-Immunoinformatics. Immunomics Reviews. 
-Series of Springer Science and Business Media 
-LLC, vol 1, Chap. 1. Springer, New York, pp 
+	119.	Lefranc M-P (2003) IMGT, the internaIMGT® databases, tools and Web resources
+for Immunoinformatics. In: Schoenbach
+C,
+Ranganathan
+S,
+Brusic
+V
+(eds)
+Immunoinformatics. Immunomics Reviews.
+Series of Springer Science and Business Media
+LLC, vol 1, Chap. 1. Springer, New York, pp
 1–18
 	109.	Lefranc M-P, Giudicelli V, Regnier L, Duroux
 
-tional ImMunoGeneTics database®. Nucleic 
+tional ImMunoGeneTics database®. Nucleic
 Acids Res 31:D307–D310. https://doi.org/
 10.1093/nar/gkg085. PMID:12520009
 	120.	Folch G, Bertrand J, Lemaitre M, Lefranc M-P
 
-(2004) IMGT/PRIMER-DB. In: Galperin 
-MY (ed) The Molecular Biology Databases. 
-Collection: 2004 update. Database listing. 
+(2004) IMGT/PRIMER-DB. In: Galperin
+MY (ed) The Molecular Biology Databases.
+Collection: 2004 update. Database listing.
 Nucleic Acids Res 32:D3–D22. https://doi.
 org/10.1093/nar/gkh143
 	121.	Brochet X (2008) Conception et intégration
 
-P (2008) IMGT®, a system and an ontology that bridge biological and computational 
-spheres in bioinformatics. Brief Bioinform 
+P (2008) IMGT®, a system and an ontology that bridge biological and computational
+spheres in bioinformatics. Brief Bioinform
 9:263–275. https://doi.org/10.1093/bib/
 bbn014
 	110.	Duroux P, Kaas Q, Brochet X et al (2008)
 
-d’un système d’information dédié à l’analyse 
-et à la gestion des séquences réarrangées des 
-récepteurs d’antigènes au sein d’IMGT®: 
-application à la leucémie lymphoïde chronique, 
+d’un système d’information dédié à l’analyse
+et à la gestion des séquences réarrangées des
+récepteurs d’antigènes au sein d’IMGT®:
+application à la leucémie lymphoïde chronique,
 PhD thesis (in French). Université de Montpellier, 18 décembre 2008
 	122.	Giudicelli V, Chaume D, Lefranc M-P (2004)
 
 IMGT-Kaleidoscope, the Formal IMGT-
-ONTOLOGY 
-paradigm. 
-Biochimie 
+ONTOLOGY
+paradigm.
+Biochimie
 90:
 570–583. https://doi.org/10.1016/j.biochi.
 2007.09.003
-	111.	Lefranc 
-M-P 
-(2011) 
-From 
+	111.	Lefranc
+M-P
+(2011)
+From
 IMGT-
-ONTOLOGY IDENTIFICATION axiom 
-to IMGT standardized keywords: for immunoglobulins (IG), T cell receptors (TR), and 
-conventional genes. Cold Spring Harb Protoc 
+ONTOLOGY IDENTIFICATION axiom
+to IMGT standardized keywords: for immunoglobulins (IG), T cell receptors (TR), and
+conventional genes. Cold Spring Harb Protoc
 6:604–613. https://doi.org/10.1101/pdb.
 ip82
 	112.	Lefranc M-P (2011) From IMGT-ONTOLOGY
 
-IMGT/V-QUEST, an integrated software for 
-immunoglobulin and T cell receptor V-J and 
-V-D-J rearrangement analysis. Nucl Acids Res 
+IMGT/V-QUEST, an integrated software for
+immunoglobulin and T cell receptor V-J and
+V-D-J rearrangement analysis. Nucl Acids Res
 32:W435–W440. https://doi.org/10.1093/
 nar/gkh412
 	123.	Giudicelli V, Lefranc M-P (2005) Interactive
 
-CLASSIFICATION axiom to IMGT standardized gene and allele nomenclature: for immunoglobulins (IG) and T cell receptors (TR). Cold 
+CLASSIFICATION axiom to IMGT standardized gene and allele nomenclature: for immunoglobulins (IG) and T cell receptors (TR). Cold
 Spring Harb Protoc 6:627–632. https://doi.
 org/10.1101/pdb.ip84
-	113.	Lefranc 
-M-P 
-(2011) 
-From 
+	113.	Lefranc
+M-P
+(2011)
+From
 IMGT-
-ONTOLOGY DESCRIPTION axiom to 
-IMGT standardized labels: for immunoglobulin (IG) and T cell receptor (TR) sequences and 
+ONTOLOGY DESCRIPTION axiom to
+IMGT standardized labels: for immunoglobulin (IG) and T cell receptor (TR) sequences and
 structures. Cold Spring Harb Protoc 6:614–
 626. https://doi.org/10.1101/pdb.ip83
 	114.	Giudicelli V, Lefranc M-P (2012) IMGT-
 
-IMGT on-line tools for the analysis of immunoglobulin and T cell receptor repertoires. In: 
-Veskler BA (ed) New research on immunology. Nova Science Publishers Inc, New York, 
+IMGT on-line tools for the analysis of immunoglobulin and T cell receptor repertoires. In:
+Veskler BA (ed) New research on immunology. Nova Science Publishers Inc, New York,
 77–105
 	124.	Brochet X, Lefranc M-P, Giudicelli V (2008)
 
-IMGT/V-QUEST: the highly customized 
-and integrated system for IG and TR standardized V-J and V-D-J sequence analysis. Nucl 
+IMGT/V-QUEST: the highly customized
+and integrated system for IG and TR standardized V-J and V-D-J sequence analysis. Nucl
 Acids Res 36:W503–W508. https://doi.
 org/10.1093/nar/gkn316
 	125.	Giudicelli V, Lefranc M-P (2008) IMGT®
@@ -1966,263 +1965,263 @@ ONTOLOGY 2012. Frontiers in Bioinformatics and Computational Biology. Front
 
 standardized analysis of immunoglobulin rearranged sequences. In: Ghia P, Rosenquist R,
 
-Davi F (eds) Immunoglobulin gene analysis 
-in Chronic Lymphocytic Leukemia. Wolters 
+Davi F (eds) Immunoglobulin gene analysis
+in Chronic Lymphocytic Leukemia. Wolters
 Kluwer Health Italy, Italy, chapter 2, 33–52
 	126.	Giudicelli V, Brochet X, Lefranc M-P (2011)
 
-et Mathématiques (JOBIM), Montpellier, 7–9 
+et Mathématiques (JOBIM), Montpellier, 7–9
 September 2010
 	134.	Alamyar E, Giudicelli V, Li S, Duroux P,
 
-Lefranc M-P (2012) IMGT/HighV-QUEST: 
-the IMGT® web portal for immunoglobulin 
-(IG) or antibody and T cell receptor (TR) 
-analysis from NGS high throughput and deep 
+Lefranc M-P (2012) IMGT/HighV-QUEST:
+the IMGT® web portal for immunoglobulin
+(IG) or antibody and T cell receptor (TR)
+analysis from NGS high throughput and deep
 sequencing. Immunome Res 8(1):2. https://
 doi.org/10.1007/978-1-61779-842-9_32
 	135.	Li S, Lefranc M-P, Miles JJ et al (2013)
 
-IMGT/V-QUEST: IMGT standardized analysis of the immunoglobulin (IG) and T cell 
-receptor (TR) nucleotide sequences. Cold 
+IMGT/V-QUEST: IMGT standardized analysis of the immunoglobulin (IG) and T cell
+receptor (TR) nucleotide sequences. Cold
 Spring Harb Protoc 6:695–715. https://doi.
 org/10.1101/pdb.prot5633
 	127.	Alamyar E, Duroux P, Lefranc M-P, Giudicelli
 
-IMGT/HighV-QUEST paradigm for T cell 
-receptor IMGT clonotype diversity and next 
-generation 
-repertoire 
-immunoprofiling. 
-Nat 
-Commun 
-4:2333. 
+IMGT/HighV-QUEST paradigm for T cell
+receptor IMGT clonotype diversity and next
+generation
+repertoire
+immunoprofiling.
+Nat
+Commun
+4:2333.
 https://doi.
 org/10.1038/ncomms3333
 	136.	Giudicelli V, Duroux P, Lavoie A, Aouinti S,
 
-V (2012) IMGT® tools for the nucleotide analysis of immunoglobulin (IG) and T cell receptor (TR) V-(D)-J repertoires, polymorphisms, 
-and IG mutations: IMGT/V-QUEST and 
-IMGT/HighV-QUEST for NGS, Meth Mol 
-Biol, 882, 569-604. In: Christiansen F, Tait 
-B (eds) Immunogenetics, chap. 32. Humana 
+V (2012) IMGT® tools for the nucleotide analysis of immunoglobulin (IG) and T cell receptor (TR) V-(D)-J repertoires, polymorphisms,
+and IG mutations: IMGT/V-QUEST and
+IMGT/HighV-QUEST for NGS, Meth Mol
+Biol, 882, 569-604. In: Christiansen F, Tait
+B (eds) Immunogenetics, chap. 32. Humana
 Press, Springer, New York. doi: https://doi.
 org/10.1007/978-1-61779-842-9_32
 	128.	Yousfi Monod M, Giudicelli V, Chaume D,
 
 Lefranc M-P, Kossida S (2015) From IMGT-
-ONTOLOGY to IMGT/HighV-QUEST for 
-NGS immunoglobulin (IG) and T cell receptor (TR) repertoires in autoimmune and infectious diseases. Autoimmun Infec Dis 1(1). 
+ONTOLOGY to IMGT/HighV-QUEST for
+NGS immunoglobulin (IG) and T cell receptor (TR) repertoires in autoimmune and infectious diseases. Autoimmun Infec Dis 1(1).
 https://doi.org/10.16966/aidoa.103
 	137.	Giudicelli V, Duroux P, Kossida S, Lefranc
 
-Lefranc M-P (2004) IMGT/JunctionAnalysis: 
-the first tool for the analysis of the immunoglobulin and T cell receptor complex V-J 
-and V-D-J JUNCTIONs. Bioinformatics 
-20:i379–i385. 
+Lefranc M-P (2004) IMGT/JunctionAnalysis:
+the first tool for the analysis of the immunoglobulin and T cell receptor complex V-J
+and V-D-J JUNCTIONs. Bioinformatics
+20:i379–i385.
 https://doi.org/10.1093/
 bioinformatics/bth945
 	129.	Giudicelli V, Lefranc M-P (2011) IMGT/
 
-M-P (2017) IG and TR single chain Fragment 
-variable (scFv) sequence analysis: a new 
-advanced functionality of IMGT/V-QUEST 
-and IMGT/HighV-QUEST. BMC Immunol 
+M-P (2017) IG and TR single chain Fragment
+variable (scFv) sequence analysis: a new
+advanced functionality of IMGT/V-QUEST
+and IMGT/HighV-QUEST. BMC Immunol
 18(1):35. https://doi.org/10.1186/s12865-
 017-0218-8
 	138.	Aouinti S, Malouche D, Giudicelli V, Kossida
 
-JunctionAnalysis: IMGT standardized analysis 
-of the V-J and V-D-J junctions of the rearranged 
-immunoglobulins (IG) and T cell receptors 
-(TR). Cold Spring Harb Protoc 6:716–725. 
+JunctionAnalysis: IMGT standardized analysis
+of the V-J and V-D-J junctions of the rearranged
+immunoglobulins (IG) and T cell receptors
+(TR). Cold Spring Harb Protoc 6:716–725.
 https://doi.org/10.1101/pdb.prot5634
-	130.	Rollin 
-M, 
-Giudicelli 
-V, 
-Lefranc 
-M-P 
-(2019) 
-IMGT/JunctionAnalysis: 
-IMGT 
+	130.	Rollin
+M,
+Giudicelli
+V,
+Lefranc
+M-P
+(2019)
+IMGT/JunctionAnalysis:
+IMGT
 JUNCTION decryption values for (3’V)3’{N}
 [5’(D)3’{N}]5’(5’J). https://www.imgt.org/
 IMGT_jcta/decryption. Accessed 26 Nov 2023
 	131.	Giudicelli V, Protat C, Lefranc M-P (2003)
 
 S, Lefranc M-P (2015). IMGT/HighV-
-QUEST statistical significance of IMGT clonotype (AA) diversity per gene for standardized 
-comparisons of next generation sequencing 
-immunoprofiles of immunoglobulins and T 
-cell receptors. PLoS One 10(11):e0142353. 
-doi: https://doi.org/10.1371/journal.pone. 
-0142353. eCollection 2015. Correction: PLoS 
+QUEST statistical significance of IMGT clonotype (AA) diversity per gene for standardized
+comparisons of next generation sequencing
+immunoprofiles of immunoglobulins and T
+cell receptors. PLoS One 10(11):e0142353.
+doi: https://doi.org/10.1371/journal.pone.
+0142353. eCollection 2015. Correction: PLoS
 One 2016 1(1):e0146702. https://doi.org/
 10.1371/journal.pone.0146702
 	139.	Aouinti S, Giudicelli V, Duroux P, Malouche
 
-The IMGT strategy for the automatic annotation of IG and TR cDNA sequences: 
-IMGT/Automat. In: Proceedings of the 
-European Conference on Computational 
-Biology (ECCB 2003),” Data and Knowledge 
-Bases, Poster DKB_31, ECCB. Paris: Institut 
-National de Recherche en Informatique et en 
+The IMGT strategy for the automatic annotation of IG and TR cDNA sequences:
+IMGT/Automat. In: Proceedings of the
+European Conference on Computational
+Biology (ECCB 2003),” Data and Knowledge
+Bases, Poster DKB_31, ECCB. Paris: Institut
+National de Recherche en Informatique et en
 Automatique, pp 103–104
 	132.	Giudicelli V, Chaume D, Jabado-Michaloud
 
 D, Kossida S, Lefranc M-P (2016) IMGT/
-StatClonotype for pairwise evaluation and 
-visualization of NGS IG and TR IMGT clonotype (AA) diversity or expression from 
-IMGT/HighV-QUEST. 
-Front 
-Immunol 
-7:339. 
+StatClonotype for pairwise evaluation and
+visualization of NGS IG and TR IMGT clonotype (AA) diversity or expression from
+IMGT/HighV-QUEST.
+Front
+Immunol
+7:339.
 https://doi.org/10.3389/fimmu.
 2016.00339. eCollection 2016
 	140.	Elemento O, Lefranc M-P (2003) IMGT/
 
-J, Lefranc M-P (2005) Immunogenetics 
-sequence annotation: the strategy of IMGT 
-based on IMGT-ONTOLOGY. Stud Health 
+J, Lefranc M-P (2005) Immunogenetics
+sequence annotation: the strategy of IMGT
+based on IMGT-ONTOLOGY. Stud Health
 Technol Inform 116:3–8
 	133.	Alamyar E, Giudicelli V, Duroux P, Lefranc
 
-PhyloGene: an on-line tool for comparative 
+PhyloGene: an on-line tool for comparative
 analysis of immunoglobulin and T cell receptor genes. Dev Comp Immunol 27:763–779
 	141.	Baum TP, Pasqual N, Thuderoz F et al (2004)
 
-M-P (2010) IMGT/HighV-QUEST: a highthroughput system and web portal for the 
-analysis of rearranged nucleotide sequences 
-of antigen receptors - High-throughput version of IMGT/V-QUEST. Poster, 11èmes 
+M-P (2010) IMGT/HighV-QUEST: a highthroughput system and web portal for the
+analysis of rearranged nucleotide sequences
+of antigen receptors - High-throughput version of IMGT/V-QUEST. Poster, 11èmes
 Journées Ouvertes de Biologie, Informatique
 
-IMGT/GeneInfo: enhancing V(D)J recombination database accessibility. Nucleic Acids 
+IMGT/GeneInfo: enhancing V(D)J recombination database accessibility. Nucleic Acids
 Res 32:D51–D54. PMID: 14681357
 	142.	Baum TP, Hierle V, Pascal N et al (2006)
 
-IMGT/GeneInfo: T cell receptor gamma 
+IMGT/GeneInfo: T cell receptor gamma
 TRG and delta TRD genes in database give
 
-access to all TR potential V(D)J recombinations. BMC Bioinform 7:224. PMID: 
+access to all TR potential V(D)J recombinations. BMC Bioinform 7:224. PMID:
 16640788
 	143.	Ruiz M, Lefranc M-P (2000) IMGT sequence
 
-length polymorphism. Nucleic Acids Res 
+length polymorphism. Nucleic Acids Res
 12:1303–1311
 	153.	Lefranc M-P, Lefranc G (1990) Molecular
 
-genetics of immunoglobulin allotype expression. In: Shakib F (ed) The human IgG 
-subclasses: molecular analysis of structure, 
-function and regulation. Pergamon Press, pp 
+genetics of immunoglobulin allotype expression. In: Shakib F (ed) The human IgG
+subclasses: molecular analysis of structure,
+function and regulation. Pergamon Press, pp
 43–78
 	154.	Osipova LP, Posukh OL, Wiebe VP et al
 
-profile: a standardized visualization for the 
-immunoglobulin 
-and 
-T 
-cell 
-receptor 
-V-REGIONs applicable to other protein alignments. Currents in Computational Molecular 
-Biology, Frontiers Science Series n°30. Universal 
+profile: a standardized visualization for the
+immunoglobulin
+and
+T
+cell
+receptor
+V-REGIONs applicable to other protein alignments. Currents in Computational Molecular
+Biology, Frontiers Science Series n°30. Universal
 Academy Press, Tokyo, 126–127
 	144.	Lefranc M-P, Lefranc G (2023) Antibody
 
-(1999) BamHI-SacI RFLP and Gm analysis 
-of the immunoglobulin IGHG genes in 
+(1999) BamHI-SacI RFLP and Gm analysis
+of the immunoglobulin IGHG genes in
 Northern Selkups (West Siberia): new haplotypes with deletion, duplication and triplication. Hum Genet 105:530–541
 	155.	Dard P, Lefranc M-P, Osipova L, Sanchez-
 
-sequence and structure analyses using IMGT®: 
-30 years of immunoinformatics. In: Tsumoto 
-K, Kuroda D (eds) Computer-aided antibody 
-design: methods and protocols. Springer 
-Science+Business Media, LLC. Methods 
-in Molecular Biology, vol. 2552, pp 3–59. 
+sequence and structure analyses using IMGT®:
+30 years of immunoinformatics. In: Tsumoto
+K, Kuroda D (eds) Computer-aided antibody
+design: methods and protocols. Springer
+Science+Business Media, LLC. Methods
+in Molecular Biology, vol. 2552, pp 3–59.
 https://doi.org/10.1007/978-1-0716-
 2609-2_1. PMID: 36346584
-	145.	Kaas Q, Lefranc M-P (2005) T cell recepMazas A (2001) DNA sequence variability of IGHG3 genes associated to the main 
-G3m haplotypes in human populations. Eur J 
+	145.	Kaas Q, Lefranc M-P (2005) T cell recepMazas A (2001) DNA sequence variability of IGHG3 genes associated to the main
+G3m haplotypes in human populations. Eur J
 Human Genet 9:765–772
 	156.	Lefranc M-P, Lefranc G, Rabbitts TH (1982)
 
-tor/peptide/MHC molecular characterization and standardized pMHC contact sites 
-in IMGT/3Dstructure-DB. In Silico Biol 
+tor/peptide/MHC molecular characterization and standardized pMHC contact sites
+in IMGT/3Dstructure-DB. In Silico Biol
 5:505–528
 	146.	Kaas Q, Duprat E, Tourneur G, Lefranc
 
-Inherited deletion of immunoglobulin heavy 
-chain constant region genes in normal human 
-individuals. Nature 300:760–762. PMID: 
+Inherited deletion of immunoglobulin heavy
+chain constant region genes in normal human
+individuals. Nature 300:760–762. PMID:
 6817143
 	157.	Lefranc G, Chaabani H, Van Loghem E,
 
-M-P (2008)  IMGT standardization for 
-molecular characterization of the T cell 
-receptor/peptide/MHC 
-complexes. 
-In: 
-Schoenbach C, Ranganathan S, Brusic V (eds) 
-Immunoinformatics. Springer, New York, 
+M-P (2008)  IMGT standardization for
+molecular characterization of the T cell
+receptor/peptide/MHC
+complexes.
+In:
+Schoenbach C, Ranganathan S, Brusic V (eds)
+Immunoinformatics. Springer, New York,
 19–49
 	147.	Lefranc M-P, Lefranc G (2022) IMGT/
 
-Lefranc M-P, De Lange G, Helal AN (1983) 
-Simultaneous absence of the human IgG1, 
-IgG2, IgG4 and IgA1 subclasses: immunological and immunogenetical considerations. Eur J Immunol 13:240–244. PMID: 
+Lefranc M-P, De Lange G, Helal AN (1983)
+Simultaneous absence of the human IgG1,
+IgG2, IgG4 and IgA1 subclasses: immunological and immunogenetical considerations. Eur J Immunol 13:240–244. PMID:
 6832214
 	158.	Lefranc M-P, Lefranc G, De Lange G et al
 
-3Dstructure-DB: T-cell receptor TR paratope and peptide/major histocompatibility 
-pMH contact sites and epitope. Methods 
+3Dstructure-DB: T-cell receptor TR paratope and peptide/major histocompatibility
+pMH contact sites and epitope. Methods
 Mol Biol 2453:533–570. https://doi.org/
-10.1007/978-1-0716-2115-8_25. 
-PMID: 
+10.1007/978-1-0716-2115-8_25.
+PMID:
 35622341
 	148.	Holland CJ, Crean RM, Pentier JM et al
 
-(1983) Instability of the human immunoglobulin heavy chain constant region locus 
-indicated by different inherited chromosomal 
-deletions. Mol Biol Med 1:207–217. PMID: 
+(1983) Instability of the human immunoglobulin heavy chain constant region locus
+indicated by different inherited chromosomal
+deletions. Mol Biol Med 1:207–217. PMID:
 6438434
-	159.	Lefranc M-P, Lefranc G (1987) Human immunoglobulin heavy-chain multigene deletions in 
-healthy individuals. FEBS Lett 213:231–237. 
+	159.	Lefranc M-P, Lefranc G (1987) Human immunoglobulin heavy-chain multigene deletions in
+healthy individuals. FEBS Lett 213:231–237.
 PMID: 3104087
 	160.	Keyeux G, Lefranc G, Lefranc M-P (1989) A
 
-(2020) Specificity of bispecific T cell receptors and antibodies targeting peptide-HLA. 
+(2020) Specificity of bispecific T cell receptors and antibodies targeting peptide-HLA.
 J Clin Invest 130(5):2673–2688. https://doi.
 org/10.1172/JCI130562. PMID: 32310221
 	149.	Lefranc G, Loiselet J, Rivat L, Ropartz C
 
-multigene deletion in the human IGH constant region locus involves highly homologous 
+multigene deletion in the human IGH constant region locus involves highly homologous
 hot spots of recombination. Genomics 5:431–
 441. PMID: 2613231
 	161.	Wiebe V, Helal A, Lefranc M-P, Lefranc G
 
-(1976) Gm, Km and Isf allotypes in the 
-Lebanese population. Acta Anthropogenet 
+(1976) Gm, Km and Isf allotypes in the
+Lebanese population. Acta Anthropogenet
 1:34–45
 	150.	Lefranc G, De Lange G, Rivat L et al (1979)
 
-(1994) Molecular analysis of the T17 immunoglobulin CH multigene deletion (del 
-A1-GP-G2-G4-E). Hum Genet 93:520–528. 
+(1994) Molecular analysis of the T17 immunoglobulin CH multigene deletion (del
+A1-GP-G2-G4-E). Hum Genet 93:520–528.
 PMID: 8168828
 	162.	Hammarström L, Carbonara AO, De Marchi
 
-Gm, Am and Km immunoglobulin allotypes 
-of two populations in Tunisia. Hum Genet 
+Gm, Am and Km immunoglobulin allotypes
+of two populations in Tunisia. Hum Genet
 50:199–211
 	151.	Van Loghem E, De Lange G, Van Leeuwen
 
-AM et al (1982) Human IgG allotypes cooccurring in more than one IgG subclass. Vox 
+AM et al (1982) Human IgG allotypes cooccurring in more than one IgG subclass. Vox
 Sang 43:301–309
 	152.	Lefranc M-P, Rabbitts TH (1984) Human
 
-M, Lefranc G, Lefranc M-P, Smith CIE (1987) 
-Generation of the antibody repertoire in individuals with multiple immunoglobulin heavy 
-chain constant region gene deletions. Scand J 
+M, Lefranc G, Lefranc M-P, Smith CIE (1987)
+Generation of the antibody repertoire in individuals with multiple immunoglobulin heavy
+chain constant region gene deletions. Scand J
 Immunol 25:189–194. PMID: 3823791
 
 immunoglobulin heavy chain A2 gene allotype determination by restriction fragment
@@ -2231,22 +2230,22 @@ immunoglobulin heavy chain A2 gene allotype determination by restriction fragmen
 
 164.	Bottaro A, Gallina R, Brusco A et al (1993)
 
-Lefranc G (1991) Gene deletions in the 
-human immunoglobulin heavy chain constant 
-region locus: molecular and immunological 
-analysis. Immunodefic Rev 2:265–281. 
+Lefranc G (1991) Gene deletions in the
+human immunoglobulin heavy chain constant
+region locus: molecular and immunological
+analysis. Immunodefic Rev 2:265–281.
 PMID: 1905558
 
-Familial clustering of IGHC deletions and 
-duplications: 
-functional 
-and 
-molecular 
-analysis. Immunogenetics 37(5):356–363. 
-https://doi.org/10.1007/BF00216800. 
+Familial clustering of IGHC deletions and
+duplications:
+functional
+and
+molecular
+analysis. Immunogenetics 37(5):356–363.
+https://doi.org/10.1007/BF00216800.
 PMID: 8428768
 
-이 장은 Creative Commons Attribution 4.0 International License(http://creativecommons.org/licenses/by/4.0/)의 조건에 따라 오픈 액세스로 제공됩니다. 이 라이선스는 원저자와 출처를 적절히 밝히고, Creative Commons 라이선스 링크를 함께 제시하며, 변경 여부를 명시하는 한, 매체나 형식에 관계없이 공유·적용·배포·재현하는 것을 허용합니다.
+이 장은 Creative Commons Attribution 4.0 International License(http://creativecommons.org/licenses/by/4.0/)의 조건에 따라 오픈 액세스로 제공됩니다. 이 라이선스는 원저자와 출처를 적절히 밝히고 Creative Commons 라이선스 링크를 함께 제시하며 변경 여부를 명시하는 한, 매체나 형식에 관계없이 공유·적용·배포·재현하는 것을 허용합니다.
 
 이 장에 포함된 이미지와 기타 제3자 자료 역시 해당 자료에 별도의 출처 표시가 없는 한 이 장의 Creative Commons 라이선스에 포함됩니다. 해당 자료가 이 장의 Creative Commons 라이선스에 포함되지 않거나, 의도한 사용이 법정 허용 범위를 넘거나 라이선스가 허용하는 범위를 초과하는 경우에는 저작권자로부터 직접 허가를 받아야 합니다.
 
@@ -2256,25 +2255,25 @@ Floriane Eshak and Anne Goupil-Lamy
 
 ### 초록
 
-항체와 항체 유도체는 표적에 대한 높은 특이성과 친화도 덕분에 최근 신약 개발의 중심으로 떠올랐다. 이 생물학적 제제는 다양한 특성과 성질을 지녀 약물 개발과 공학적 설계에 매력적인 대상이 된다. 지난 10년 동안 약 175종의 항체 기반 치료제가 규제 심사를 받았거나 승인되었다. 이들 항체는 방향성 진화(directed evolution)에서부터 인 실리코(in silico) 약물 설계에 이르기까지 다양한 접근법으로 설계되었다. 이 장에서는 항체와 나노바디 같은 항체 단편의 폴딩을 이해하고, 항체–항원 상호작용을 해독하며, 항체의 성질을 예측하기 위해 물리 기반 접근법과 인공지능 도구 같은 인 실리코 도구를 활용하는 데 주로 초점을 맞춘다. 이러한 측면은 항체와 그 유도체를 설계하는 데 필수적이다.
+항체와 항체 유도체는 표적에 대한 높은 특이성과 친화도 덕분에 최근 신약 개발의 중심으로 떠올랐다. 이 생물학적 제제는 다양한 특성과 성질을 지녀 약물 개발과 공학적 설계에 매력적인 대상이 된다. 지난 10년 동안 약 175종의 항체 기반 치료제가 규제 심사를 받았거나 승인되었다. 이들 항체는 방향성 진화(directed evolution)에서부터 인 실리코(in silico) 약물 설계에 이르기까지 다양한 접근법으로 설계되었다. 이 장에서는 항체와 나노바디 같은 항체 단편의 폴딩을 이해하고 항체–항원 상호작용을 해독하며 항체의 성질을 예측하기 위해 물리 기반 접근법과 인공지능 도구 같은 인 실리코 도구를 활용하는 데 주로 초점을 맞춘다. 이러한 측면은 항체와 그 유도체를 설계하는 데 필수적이다.
 
 핵심어  Antibody, Nanobody, Epitope identification, Molecular dynamics, Artificial intelligence, AlphaFold, Homology modeling, Docking
 
 ### 1  서론
 
-약 40년 전, 최초의 단일클론항체가 FDA 승인을 받으면서 더 많은 항체 기반 의약품이 시장에 나올 수 있는 길이 열렸다 [1]. 그 결과 기존 항체와 항체 단편은 치료와 진단 양쪽의 다양한 응용 분야에서 흥미롭고 새로운 도구로 부상했다. 이 생물학적 제제는 항원 선택성과 높은 친화도 같은 폭넓은 특성을 제공하므로, 다른 치료제와 비교할 때 안전성이 높은 약리학적 프로파일을 보장한다. 이들의 높은 특이성은 주로 파라토프(paratope)를 구성하는 6개의 초가변 루프에서 비롯된다.
+약 40년 전, 최초의 단일클론항체가 FDA 승인을 받으면서 더 많은 항체 기반 의약품이 시장에 나올 수 있는 길이 열렸다 [1]. 그 결과 기존 항체와 항체 단편은 치료와 진단 양쪽의 다양한 응용 분야에서 흥미롭고 새로운 도구로 부상했다. 이 생물학적 제제는 항원 선택성과 높은 친화도 같은 폭넓은 특성을 제공하므로 다른 치료제와 비교할 때 안전성이 높은 약리학적 프로파일을 보장한다. 이들의 높은 특이성은 주로 파라토프(paratope)를 구성하는 6개의 초가변 루프에서 비롯된다.
 
-기존 항체는 두 개의 중쇄와 두 개의 경쇄로 이루어진 Y자형 단백질 구조를 형성하며, 총 분자량은 150 kDa이다(그림 1a). 각 중쇄에는 세 개의 불변 도메인(CH1, CH2, CH3)과 하나의 가변 도메인(VH)이 있고, 각 경쇄는 단일
+기존 항체는 두 개의 중쇄와 두 개의 경쇄로 이루어진 Y자형 단백질 구조를 형성하며 총 분자량은 150 kDa이다(그림 1a). 각 중쇄에는 세 개의 불변 도메인(CH1, CH2, CH3)과 하나의 가변 도메인(VH)이 있고 각 경쇄는 단일
 
 ![](images/fig_p78_1_7607.png)
 
 그림 1 기존 항체와 그 유도체의 모식도. a 왼쪽 패널은 기존 항체의 도메인 구성을, 오른쪽 패널은 나노바디(VHH 도메인)의 구조를 강조하여 중쇄 항체의 도메인 구성을 나타낸다. b 왼쪽 패널은 짝을 이룬 중쇄와 경쇄로 구성되어 6개의 초가변 루프를 나타내는 기존 항체의 파라토프를, 오른쪽 패널은 세 개의 CDR로 구성된 VHH의 파라토프를 나타낸다.
 
-불변 도메인(CL)과 하나의 가변 도메인(VL)으로 구성된다 [2–6]. CH1/CL/VH/VL이 짝을 이룬 도메인은 항원 결합 단편(Fab)을 이루며 항원 인식과 결합을 담당하고, 나머지 보존된 도메인은 결정화 가능 단편(Fc)을 구성한다. 후자는 이펙터 기능과 면역세포 동원에 결정적이다 [7, 8]. 단일클론항체(mAb)는 6개의 상보성 결정 영역(CDR)으로 이루어진 큰 파라토프를 필요로 하는데, 그중 세 개는 VH 도메인(H1, H2, H3)에, 세 개는 VL 도메인(L1, L2, L3)에 속한다(그림 1b). 이렇게 넓은 파라토프는 약 600–900 Å²의 표면적을 제공하여 항원 결합 능력을 온전히 발휘하게 한다. 기존 항체는 파라토프의 다양성이 매우 커서 평평한 표면을 지닌 에피토프를 포함한 폭넓은 에피토프를 인식할 수 있다 [8]. 또한 VH와 VL 도메인은 고도로 보존된 골격 영역(FR)으로 구성된다.
+불변 도메인(CL)과 하나의 가변 도메인(VL)으로 구성된다 [2–6]. CH1/CL/VH/VL이 짝을 이룬 도메인은 항원 결합 단편(Fab)을 이루며 항원 인식과 결합을 담당하고 나머지 보존된 도메인은 결정화 가능 단편(Fc)을 구성한다. 후자는 이펙터 기능과 면역세포 동원에 결정적이다 [7, 8]. 단일클론항체(mAb)는 6개의 상보성 결정 영역(CDR)으로 이루어진 큰 파라토프를 필요로 하는데, 그중 세 개는 VH 도메인(H1, H2, H3)에, 세 개는 VL 도메인(L1, L2, L3)에 속한다(그림 1b). 이렇게 넓은 파라토프는 약 600–900 Å²의 표면적을 제공하여 항원 결합 능력을 온전히 발휘하게 한다. 기존 항체는 파라토프의 다양성이 매우 커서 평평한 표면을 지닌 에피토프를 포함한 폭넓은 에피토프를 인식할 수 있다 [8]. 또한 VH와 VL 도메인은 고도로 보존된 골격 영역(FR)으로 구성된다.
 
-기존 항체를 넘어서, 약 20년 전에는 중쇄 항체(HcAb) 같은 항체 유도체가 발견되었다 [9]. HcAb는 연골어류와 낙타과 종에서만 확인되는데, 후자에서의 발견이 나노바디로 이어졌다. 나노바디는 HcAb의 항원 결합 도메인으로 정의되며, 단일 도메인 항체(중쇄의 가변 중쇄 도메인: VHH)라고도 한다(그림 1a) [10]. 기존 항체의 VH 도메인과 마찬가지로, 나노바디는 네 개의 비교적 보존된 골격 영역(FR1–FR4)과 세 개의 초가변 CDR 영역(CDR1–CDR3)으로 이루어지며, 이들이 주로 파라토프를 구성한다(그림 2.1b). 나노바디는 기존 항체보다 약 10배 작아서 높은 안정성과 용해도 같은 유리한 성질을 지닌다 [11–21]. 더욱이 나노바디는 매우 가변적이고 비정규적인 CDR3 루프 덕분에 기존 항체에 필적하는 친화도를 달성할 수 있다. 평균 길이가 18개 잔기이고 특정한 경우에는 24개 잔기 이상까지 늘어날 수 있어, 나노바디의 CDR3 루프는 기존 항체의 평균 14개 아미노산보다 훨씬 길다 [22–26]. 나노바디 CDR3의 이러한 길이와 아미노산 조성의 다양성 덕분에, 이들은 기존 항체에서는 관찰되지 않는 폭넓은 비제약적·비정규적 형태를 취할 수 있다. 이 성질은 숨겨진 틈새와 감춰진 에피토프(cryptic epitope)에 접근할 수 있게 하여 표적 결합에서의 활용 범위를 넓혀 준다 [27–30].
+기존 항체를 넘어서 약 20년 전에는 중쇄 항체(HcAb) 같은 항체 유도체가 발견되었다 [9]. HcAb는 연골어류와 낙타과 종에서만 확인되는데, 후자에서의 발견이 나노바디로 이어졌다. 나노바디는 HcAb의 항원 결합 도메인으로 정의되며 단일 도메인 항체(중쇄의 가변 중쇄 도메인: VHH)라고도 한다(그림 1a) [10]. 기존 항체의 VH 도메인과 마찬가지로, 나노바디는 네 개의 비교적 보존된 골격 영역(FR1–FR4)과 세 개의 초가변 CDR 영역(CDR1–CDR3)으로 이루어지며 이들이 주로 파라토프를 구성한다(그림 2.1b). 나노바디는 기존 항체보다 약 10배 작아서 높은 안정성과 용해도 같은 유리한 성질을 지닌다 [11–21]. 더욱이 나노바디는 매우 가변적이고 비정규적인 CDR3 루프 덕분에 기존 항체에 필적하는 친화도를 달성할 수 있다. 평균 길이가 18개 잔기이고 특정한 경우에는 24개 잔기 이상까지 늘어날 수 있어, 나노바디의 CDR3 루프는 기존 항체의 평균 14개 아미노산보다 훨씬 길다 [22–26]. 나노바디 CDR3의 이러한 길이와 아미노산 조성의 다양성 덕분에, 이들은 기존 항체에서는 관찰되지 않는 폭넓은 비제약적·비정규적 형태를 취할 수 있다. 이 성질은 숨겨진 틈새와 감춰진 에피토프(cryptic epitope)에 접근할 수 있게 하여 표적 결합에서의 활용 범위를 넓혀 준다 [27–30].
 
-앞서 언급했듯이, 항체와 표적 사이의 결합 방식과 상호작용을 이해하면 에피토프 표적 설계와 공학적 개량에 귀중한 통찰을 얻을 수 있다. 이런 구조 정보는 X선 결정학, 극저온 전자현미경, 핵자기공명(NMR) 같은 다양한 실험 기법으로 얻을 수 있지만, 이러한 방법은 대개 시간이 오래 걸리고 비용이 많이 든다. 따라서 계산 기반 방법은 더 빠르고 비용 효율적이라는 점에서 에피토프 식별의 유용한 대안이 된다. 이 절에서는 Eshak 등이 보고한 바와 같이 [31], 지금까지 시험된 인 실리코 접근법을 바탕으로 물리 기반 방법과 딥러닝 알고리즘을 모두 사용해 항체와 나노바디의 구조 및 폴딩을 예측하는 다양한 프로토콜을 소개한다. 이어서 항체의 에피토프 식별로 넘어가는데, 여기서 목표는 그림 2에 나타낸 것처럼 항체가 에피토프에 대해 취하는 결합 방식을 이해하는 것이다. 항체–항원 모델을 바탕으로 에피토프 표적 설계와 친화도 성숙을 비롯한 여러 응용을 수행할 수 있으며, 이에 대해서도 다룬다. 이어서 항체 제형(formulation) 성질 예측과 인간화를 논의하는데, 이는 설계된 항체나 항체 단편의 약물화 가능성(druggability)을 보장하는 데 결정적이기 때문이다.
+앞서 언급했듯이, 항체와 표적 사이의 결합 방식과 상호작용을 이해하면 에피토프 표적 설계와 공학적 개량에 귀중한 통찰을 얻을 수 있다. 이런 구조 정보는 X선 결정학, 극저온 전자현미경, 핵자기공명(NMR) 같은 다양한 실험 기법으로 얻을 수 있지만 이러한 방법은 대개 시간이 오래 걸리고 비용이 많이 든다. 따라서 계산 기반 방법은 더 빠르고 비용 효율적이라는 점에서 에피토프 식별의 유용한 대안이 된다. 이 절에서는 Eshak 등이 보고한 바와 같이 [31], 지금까지 시험된 인 실리코 접근법을 바탕으로 물리 기반 방법과 딥러닝 알고리즘을 모두 사용해 항체와 나노바디의 구조 및 폴딩을 예측하는 다양한 프로토콜을 소개한다. 이어서 항체의 에피토프 식별로 넘어가는데, 여기서 목표는 그림 2에 나타낸 것처럼 항체가 에피토프에 대해 취하는 결합 방식을 이해하는 것이다. 항체–항원 모델을 바탕으로 에피토프 표적 설계와 친화도 성숙을 비롯한 여러 응용을 수행할 수 있으며 이에 대해서도 다룬다. 이어서 항체 제형(formulation) 성질 예측과 인간화를 논의하는데, 이는 설계된 항체나 항체 단편의 약물화 가능성(druggability)을 보장하는 데 결정적이기 때문이다.
 
 ![](images/fig_p80_1_7716.png)
 
@@ -2282,7 +2281,7 @@ Floriane Eshak and Anne Goupil-Lamy
 
 ### 2  재료
 
-항체와 나노바디의 구조 예측에는 Discovery Studio에 구현된 Modeler [32], IgFold [33], ImmuneBuilder [34], NanoNet [35]을 사용하였다. Discovery Studio 프로토콜로 시스템을 준비한 뒤 NAMD [36]를 이용한 분자 동역학 기반 구조 최적화를 적용하였다. 에피토프 동정에는 ZDOCK [37], HADDOCK2.4 [38]와 같은 도킹 도구를 사용하였고, 여기에 AlphaFold2 Multimer [39]와 AlphaFold3 [40]를 적용한 뒤 복합체의 안정성을 평가하기 위해 분자 동역학을 수행하였다. RMSD 계산, 비결합 상호작용, 응집 성향(aggregation propensity) 점수 계산처럼 모두 Discovery Studio에 구현되어 있는 도구들은 항체/항원 복합체의 결합 방식을 통찰하고 결합에 결정적인 핵심 잔기를 선별하는 데 유용하다. 친화도 성숙에는 Discovery Studio의 Mutation Energy of Binding과 Diffab [41]을 사용하였다. 마지막으로 점도, 용해도, 개발 가능성 지수(developability index) 같은 단백질 제형 특성 계산은 모두 Discovery Studio의 여러 프로토콜로 평가하였다. 끝으로 후보 항체의 인간화는 Discovery Studio의 “Predict Humanizing Mutations” 프로토콜로 수행한다.
+항체와 나노바디의 구조 예측에는 Discovery Studio에 구현된 Modeler [32], IgFold [33], ImmuneBuilder [34], NanoNet [35]을 사용하였다. Discovery Studio 프로토콜로 시스템을 준비한 뒤 NAMD [36]를 이용한 분자 동역학 기반 구조 최적화를 적용하였다. 에피토프 동정에는 ZDOCK [37], HADDOCK2.4 [38]와 같은 도킹 도구를 사용하였고 여기에 AlphaFold2 Multimer [39]와 AlphaFold3 [40]를 적용한 뒤 복합체의 안정성을 평가하기 위해 분자 동역학을 수행하였다. RMSD 계산, 비결합 상호작용, 응집 성향(aggregation propensity) 점수 계산처럼 모두 Discovery Studio에 구현되어 있는 도구들은 항체/항원 복합체의 결합 방식을 통찰하고 결합에 결정적인 핵심 잔기를 선별하는 데 유용하다. 친화도 성숙에는 Discovery Studio의 Mutation Energy of Binding과 Diffab [41]을 사용하였다. 마지막으로 점도, 용해도, 개발 가능성 지수(developability index) 같은 단백질 제형 특성 계산은 모두 Discovery Studio의 여러 프로토콜로 평가하였다. 끝으로 후보 항체의 인간화는 Discovery Studio의 “Predict Humanizing Mutations” 프로토콜로 수행한다.
 
 항체와 나노바디의 구조 예측에는 Discovery Studio에 구현된
 3  방법
@@ -2293,17 +2292,17 @@ Floriane Eshak and Anne Goupil-Lamy
 
 그럼에도 에피토프 동정, 에피토프 기반 설계와 공학 같은 다양한 응용을 위해서는 거의 정확한 항체 구조를 확보하는 일이 핵심 단계다.
 
-상동성 모델링은 템플릿 기반 접근법으로, 단백질 데이터 뱅크(PDB)에서 얻고 X선 결정학, 극저온 전자현미경, 핵자기 공명으로 규명한 템플릿 구조를 필요로 한다. 상동성 모델링의 원리는 두 단백질이 높은 서열 동일성을 공유하면 유사한 구조도 공유할 확률이 높다는 생각에 기반한다. 하나의 구조를 템플릿으로 삼아 여러 방법으로 다른 단백질의 구조를 예측할 수 있는데, 여기에는 분절 매칭(SEGMOD/ENCAD) [42], 강체 조립(SWISS-MODEL) [43], 공간 구속 조건(MODELLER) [44], 인공 진화 기법(NEST) [45] 등이 있다. 항체 3차원 구조 생성에는 일관되게 좋은 성능을 보여 MODELLER를 선택하였다. MODELLER는 질의 서열과 템플릿 서열의 정렬에서 도출한 공간 구속 조건을 만족시키는 방식으로 3차원 모델을 만들며, 이 구속 조건들은 구속 유형별 확률 밀도 함수(PDF)로 표현된다(참고 1 참조). 예측된 3차원 구조는 이 구속 조건을 최대한 따라야 한다.
+상동성 모델링은 템플릿 기반 접근법으로, 단백질 데이터 뱅크(PDB)에서 얻고 X선 결정학, 극저온 전자현미경, 핵자기 공명으로 규명한 템플릿 구조를 필요로 한다. 상동성 모델링의 원리는 두 단백질이 높은 서열 동일성을 공유하면 유사한 구조도 공유할 확률이 높다는 생각에 기반한다. 하나의 구조를 템플릿으로 삼아 여러 방법으로 다른 단백질의 구조를 예측할 수 있는데, 여기에는 분절 매칭(SEGMOD/ENCAD) [42], 강체 조립(SWISS-MODEL) [43], 공간 구속 조건(MODELLER) [44], 인공 진화 기법(NEST) [45] 등이 있다. 항체 3차원 구조 생성에는 일관되게 좋은 성능을 보여 MODELLER를 선택하였다. MODELLER는 질의 서열과 템플릿 서열의 정렬에서 도출한 공간 구속 조건을 만족시키는 방식으로 3차원 모델을 만들며 이 구속 조건들은 구속 유형별 확률 밀도 함수(PDF)로 표현된다(참고 1 참조). 예측된 3차원 구조는 이 구속 조건을 최대한 따라야 한다.
 
-이 분야의 최근 발전은 인공지능(AI) 기반 접근법이 이끌었고, AlphaFold2 [46]의 개발과 함께 서열에 담긴 공진화 정보를 이용해 단백질 구조를 정확히 예측하는 능력을 입증하였다. 이처럼 큰 진전에도 항체 구조 예측은 서열에 공진화 정보가 없다는 점 때문에 여전히 어렵다. 그렇다고 해서 과학계가 항체 구조 예측을 위한 딥러닝 접근법과 신경망 알고리즘 개발을 포기한 것은 아니다. 이런 방법에는 IgFold [33]와 ImmuneBuilder가 있으며, 둘 다 주어진 항체나 나노바디 서열에 대해 3차원 구조를 예측하는 종단 간(end-to-end) 방법이다 [34]. IgFold는 나노바디 서열을 수백만 개의 항체 서열로 사전 학습한 트랜스포머 언어 모델인 AntiBERTy [31]로 문맥 임베딩으로 변환하는 딥러닝 모델이다. IgFold는 AntiBERTy가 생성한 서열 임베딩을 예측의 입력으로 사용한다. 이 임베딩을 활용해 IgFold는 항체 구조를 규정하는 원자 좌표를 곧바로 예측할 수 있다. 골격 원자 좌표를 예측한 뒤 IgFold는 Rosetta [47]로 곁사슬을 만들고 최적화한다. ImmuneBuilder는 주로 항원 특이적 버전의 AlphaFold-Multimer 접근법을 채택한다. 독립적으로 학습된 네 개의 딥러닝 모델로 구성되어 네 개 구조의 앙상블을 생성하고, 그중 가장 좋은 구조를 선택한다. 주어진 나노바디나 항체 서열에 대해 ImmuneBuilder와 IgFold는 3차원 구조를 생성하는 데 몇 초밖에 걸리지 않는다. AbodyBuilder3 역시 항체 구조 예측에서 좋은 성능을 보이는 것으로 확인되었다 [48].
+이 분야의 최근 발전은 인공지능(AI) 기반 접근법이 이끌었고 AlphaFold2 [46]의 개발과 함께 서열에 담긴 공진화 정보를 이용해 단백질 구조를 정확히 예측하는 능력을 입증하였다. 이처럼 큰 진전에도 항체 구조 예측은 서열에 공진화 정보가 없다는 점 때문에 여전히 어렵다. 그렇다고 해서 과학계가 항체 구조 예측을 위한 딥러닝 접근법과 신경망 알고리즘 개발을 포기한 것은 아니다. 이런 방법에는 IgFold [33]와 ImmuneBuilder가 있으며 둘 다 주어진 항체나 나노바디 서열에 대해 3차원 구조를 예측하는 종단 간(end-to-end) 방법이다 [34]. IgFold는 나노바디 서열을 수백만 개의 항체 서열로 사전 학습한 트랜스포머 언어 모델인 AntiBERTy [31]로 문맥 임베딩으로 변환하는 딥러닝 모델이다. IgFold는 AntiBERTy가 생성한 서열 임베딩을 예측의 입력으로 사용한다. 이 임베딩을 활용해 IgFold는 항체 구조를 규정하는 원자 좌표를 곧바로 예측할 수 있다. 골격 원자 좌표를 예측한 뒤 IgFold는 Rosetta [47]로 곁사슬을 만들고 최적화한다. ImmuneBuilder는 주로 항원 특이적 버전의 AlphaFold-Multimer 접근법을 채택한다. 독립적으로 학습된 네 개의 딥러닝 모델로 구성되어 네 개 구조의 앙상블을 생성하고 그중 가장 좋은 구조를 선택한다. 주어진 나노바디나 항체 서열에 대해 ImmuneBuilder와 IgFold는 3차원 구조를 생성하는 데 몇 초밖에 걸리지 않는다. AbodyBuilder3 역시 항체 구조 예측에서 좋은 성능을 보이는 것으로 확인되었다 [48].
 
 IgFold, ImmuneBuilder, AbodyBuilder3의 코드는 GitHub에서 내려받을 수 있다.
 
 항체 구조 예측에는 여섯 개 가변 루프의 구조를 예측하고 VL과 VH의 상대적 배향을 결정해야 하는 등 여러 난제가 있다. VH와 VL의 배향을 CDR 폴딩과 함께 정확히 모델링하는 것은 이들이 함께 파라토프를 이루고 항원 결합에서 중추적 역할을 하기 때문에 매우 중요하다. 첫 단계는 상동성 모델 도구로 항체의 관심 영역에 대한 3차원 구조를 만드는 것이다. 예를 들어 Modeler는 Discovery Studio에 구현된 형태로, Fab 영역 구조 예측을 위해 설계된 사용하기 쉬운 올인원 프로토콜인 Antibody Modeling Cascade를 통해 항체 모델링에 사용할 수 있다. 이 프로토콜은 항체 도메인 확인, 경쇄와 중쇄 짝짓기, 상동성 모델 구축, CDR 루프 영역 정제 같은 단계를 수행하는 자동화된 과정이다.
 
-3.1.1  항체 구조 예측이 프로토콜은 입력으로 항체 서열을 받아 항체 구조 예측의 종단 간 과정을 수행한다. Antibody Modeling Cascade 프로토콜은 경쇄와 중쇄 서열을 바탕으로 하나 이상의 항체 Fab 또는 Fv 영역에 대한 3차원 모델 구조 생성을 자동화한다. 이 과정에는 항체 도메인 확인, 경쇄와 중쇄 짝짓기, 서열 유사성이 높은 골격 템플릿 선택, 골격 영역의 상동성 모델 구축, CDR 템플릿으로 CDR 루프 영역 정제, 그리고 선택적으로 예측된 Fab 구조를 템플릿 전장 구조에 이식하기가 포함된다. 이 이식 과정은 모델 Fab의 베타 시트를 전장 템플릿의 해당 잔기에 겹쳐 놓고, 템플릿의 Fab 영역을 대체하며, 다시 만든 펩타이드 결합과 링커 영역 이황화 결합의 기하 구조를 정리하는 작업이다.
+3.1.1  항체 구조 예측이 프로토콜은 입력으로 항체 서열을 받아 항체 구조 예측의 종단 간 과정을 수행한다. Antibody Modeling Cascade 프로토콜은 경쇄와 중쇄 서열을 바탕으로 하나 이상의 항체 Fab 또는 Fv 영역에 대한 3차원 모델 구조 생성을 자동화한다. 이 과정에는 항체 도메인 확인, 경쇄와 중쇄 짝짓기, 서열 유사성이 높은 골격 템플릿 선택, 골격 영역의 상동성 모델 구축, CDR 템플릿으로 CDR 루프 영역 정제, 그리고 선택적으로 예측된 Fab 구조를 템플릿 전장 구조에 이식하기가 포함된다. 이 이식 과정은 모델 Fab의 베타 시트를 전장 템플릿의 해당 잔기에 겹쳐 놓고 템플릿의 Fab 영역을 대체하며 다시 만든 펩타이드 결합과 링커 영역 이황화 결합의 기하 구조를 정리하는 작업이다.
 
-항체 구조 예측을 위해서는 먼저 Discovery Studio 세션에 항체 서열을 불러온 뒤, Macromolecules>Model Antibody>“Annotate Antibody Sequence” 프로토콜로 IMGT 넘버링 체계나 적절한 다른 넘버링을 서열에 부여한다. 이 프로토콜은 여섯 개 초가변 루프를 식별한다. 주석이 달린 항체 질의 서열을 입력하고, Model Antibody 도구 패널의 “Antibody Modeling Cascade” 프로토콜로 3차원 모델링에 필요한 여러 매개변수를 지정한다. Framework Template Types는 top 5로 설정해 VH 및 VL 도메인을 모델링할 상위 5개 항체 골격 구조 템플릿을 선택하는데, 대부분의 경우 VH·VL 배향에 최적이다. Sequence Similarity Cutoff는 10으로 설정하는데, 이는 상위 5개 골격 중 가장 좋은 적중과 이 비율 범위를 벗어나는 구조 템플릿을 배제한다. 여섯 개 초가변 루프 모델링에서는 CDR Loop Definition에 IMGT [49] 넘버링 체계를 선택한다. 파라토프 모델링 정확도를 높이기 위해 여섯 개 초가변 루프를 모두 지정한다(참고 2 참조). 고급 매개변수에서는 골격 구조 템플릿 검색에서 CDR 영역을 제외한다. 생성된 모델은 PDF 에너지 점수에 따라 순위가 매겨지며, 이를 통해 모델링 위반이 가장 적은 모델을 사용자가 선택할 수 있다.
+항체 구조 예측을 위해서는 먼저 Discovery Studio 세션에 항체 서열을 불러온 뒤, Macromolecules>Model Antibody>“Annotate Antibody Sequence” 프로토콜로 IMGT 넘버링 체계나 적절한 다른 넘버링을 서열에 부여한다. 이 프로토콜은 여섯 개 초가변 루프를 식별한다. 주석이 달린 항체 질의 서열을 입력하고 Model Antibody 도구 패널의 “Antibody Modeling Cascade” 프로토콜로 3차원 모델링에 필요한 여러 매개변수를 지정한다. Framework Template Types는 top 5로 설정해 VH 및 VL 도메인을 모델링할 상위 5개 항체 골격 구조 템플릿을 선택하는데, 대부분의 경우 VH·VL 배향에 최적이다. Sequence Similarity Cutoff는 10으로 설정하는데, 이는 상위 5개 골격 중 가장 좋은 적중과 이 비율 범위를 벗어나는 구조 템플릿을 배제한다. 여섯 개 초가변 루프 모델링에서는 CDR Loop Definition에 IMGT [49] 넘버링 체계를 선택한다. 파라토프 모델링 정확도를 높이기 위해 여섯 개 초가변 루프를 모두 지정한다(참고 2 참조). 고급 매개변수에서는 골격 구조 템플릿 검색에서 CDR 영역을 제외한다. 생성된 모델은 PDF 에너지 점수에 따라 순위가 매겨지며 이를 통해 모델링 위반이 가장 적은 모델을 사용자가 선택할 수 있다.
 
 IgFold로 항체 구조를 예측하려면 먼저 IgFold 설치 안내를 따라 설치한다(참고 3 참조). IgFold_Antibody.py라는 파일을 만들고 다음 코드를 적는다.
 
@@ -2349,7 +2348,7 @@ antibody.save(output_file)
 
 상동성 모델링에는 항체 구조 예측과 마찬가지로 Discovery Studio에 구현된 Modeler [32]를 사용한다. 앞서 설명한 올인원 Antibody Modeling Cascade 프로토콜 외에도, 템플릿 선택에 사용자가 개입할 수 있는 단계별 프로토콜 묶음을 쓸 수 있다.
 
-먼저 VHH 서열을 불러온 뒤 “Annotate Antibody Sequence” 프로토콜로 VHH 서열에 IMGT 넘버링 체계를 부여한다. “Identify Framework Templates” 프로토콜로 적중하는 골격 구조 템플릿을 검색한다. 주석이 달린 나노바디 서열을 Heavy Chain Sequence에 입력한다. Maximum Templates는 25, 구조 템플릿의 Resolution Threshold는 3.5 Å, Exclude CDR Regions는 True로 설정한다. 골격 서열 동일성·유사성 백분율, 템플릿 해상도, 그리고 주어진 서열 데이터베이스에서 적중을 찾을 가능성의 추정치 역할을 하는 E-value를 기준으로 적합한 구조 템플릿을 선택한다. 선택한 템플릿의 생물 종이 Camelidae에 속하는지 반드시 확인한다. “Align Sequences” 프로토콜로 질의 서열과 선택한 구조 템플릿의 서열 정렬을 수행한다. 그다음 Macromolecules>Create Homology Models>“Build Homology Models” 프로토콜로 나노바디의 3차원 모델을 생성한다. 선택한 구조 템플릿과 앞 단계에서 얻은 서열 정렬을 입력한다. Number of Models는 30으로 설정하고 필요하면 늘리며, 더 나은 성능을 위해 Optimization Level은 high로 설정한다. 30개 모델은 PDF 총 에너지에 따라 순위가 매겨진다. Discovery Studio의 Macromolecules>Model Antibody>“Model Antibody Loops” 프로토콜로 루프 정제에 쓸 최적 모델을 선택한다 [32]. 이 프로토콜은 세 CDR 각각에 대해 상동성 모델링을 수행해 루프 모델링 정확도를 높인다(참고 5 참조).
+먼저 VHH 서열을 불러온 뒤 “Annotate Antibody Sequence” 프로토콜로 VHH 서열에 IMGT 넘버링 체계를 부여한다. “Identify Framework Templates” 프로토콜로 적중하는 골격 구조 템플릿을 검색한다. 주석이 달린 나노바디 서열을 Heavy Chain Sequence에 입력한다. Maximum Templates는 25, 구조 템플릿의 Resolution Threshold는 3.5 Å, Exclude CDR Regions는 True로 설정한다. 골격 서열 동일성·유사성 백분율, 템플릿 해상도, 그리고 주어진 서열 데이터베이스에서 적중을 찾을 가능성의 추정치 역할을 하는 E-value를 기준으로 적합한 구조 템플릿을 선택한다. 선택한 템플릿의 생물 종이 Camelidae에 속하는지 반드시 확인한다. “Align Sequences” 프로토콜로 질의 서열과 선택한 구조 템플릿의 서열 정렬을 수행한다. 그다음 Macromolecules>Create Homology Models>“Build Homology Models” 프로토콜로 나노바디의 3차원 모델을 생성한다. 선택한 구조 템플릿과 앞 단계에서 얻은 서열 정렬을 입력한다. Number of Models는 30으로 설정하고 필요하면 늘리며 더 나은 성능을 위해 Optimization Level은 high로 설정한다. 30개 모델은 PDF 총 에너지에 따라 순위가 매겨진다. Discovery Studio의 Macromolecules>Model Antibody>“Model Antibody Loops” 프로토콜로 루프 정제에 쓸 최적 모델을 선택한다 [32]. 이 프로토콜은 세 CDR 각각에 대해 상동성 모델링을 수행해 루프 모델링 정확도를 높인다(참고 5 참조).
 
 IgFold로 나노바디 구조를 예측하려면 IgFold_nanobody.py라는 파일을 만들고 다음 코드를 적는다.
 
@@ -2395,9 +2394,9 @@ nanobody.save(output_file)
 python NanoNet.py fasta_file -m.
 ```
 
--m 옵션은 Modeller를 이용한 곁사슬 재구성을 위해 추가한다. 항체와 나노바디 모델을 생성한 뒤에는 시간을 들여 모델 품질을 평가하고 3차원 구조를 비교하며, 모델을 여러 개 생성한 경우 평균 제곱근 편차(RMSD)를 계산한다 [31]. 이어서 동역학 연구를 통한 구조 최적화를 고려한다.
+-m 옵션은 Modeller를 이용한 곁사슬 재구성을 위해 추가한다. 항체와 나노바디 모델을 생성한 뒤에는 시간을 들여 모델 품질을 평가하고 3차원 구조를 비교하며 모델을 여러 개 생성한 경우 평균 제곱근 편차(RMSD)를 계산한다 [31]. 이어서 동역학 연구를 통한 구조 최적화를 고려한다.
 
-상동성 모델링, IgFold, ImmuneBuilder, NanoNet 모델 중 최적 모델을 선택한 뒤에는 그 모델을 Discovery Studio의 Graphics view에 불러오고, Macromolecules의 Prepare Protein 도구 패널에 있는 “Clean Protein” 도구와 “Prepare Proteins” 프로토콜로 구조를 준비한다. Clean Protein 하위 페이지의 Preferences 대화상자에서 대체 형태(alternate conformation)를 제거하고, 말단을 추가하며, 누락된 곁사슬 원자를 보완하도록 설정한다. 이 단계는 선택 사항이지만, 프로토콜이 역장(forcefield) 유형을 지정할 때 생길 수 있는 문제를 피하려면 권장한다.
+상동성 모델링, IgFold, ImmuneBuilder, NanoNet 모델 중 최적 모델을 선택한 뒤에는 그 모델을 Discovery Studio의 Graphics view에 불러오고 Macromolecules의 Prepare Protein 도구 패널에 있는 “Clean Protein” 도구와 “Prepare Proteins” 프로토콜로 구조를 준비한다. Clean Protein 하위 페이지의 Preferences 대화상자에서 대체 형태(alternate conformation)를 제거하고 말단을 추가하며 누락된 곁사슬 원자를 보완하도록 설정한다. 이 단계는 선택 사항이지만 프로토콜이 역장(forcefield) 유형을 지정할 때 생길 수 있는 문제를 피하려면 권장한다.
 
 3.1.2  분자 동역학을 이용한 구조 최적화그다음 “Prepare Proteins” 프로토콜로 생리학적 pH에서 구조를 양성자화한다. 구조에서 물 분자, 모든 비특이적 리간드와 이온을 제거하는 것이 권장된다.
 
@@ -2415,11 +2414,11 @@ python NanoNet.py fasta_file -m.
 
 항체나 나노바디 구조를 예측하고 CDR 루프를 더 정확하게 정제하고 나면, 그 결합 방식을 예측하고 에피토프를 동정하는 일이 흥미로워진다.
 
-항체–항원 상호작용을 해독하고 이해하려면 에피토프 동정이 필수적인 과정이 된다. 이는 항체와 항원의 결합 방식을 지배하는 상호작용을 이해하는 일이다. 이를 위해 딥러닝 알고리즘을 쓰거나, 항체와 항원 구조를 모두 모델링해야 하는 단백질–단백질 도킹을 쓰는 두 가지 방법이 있다. 도킹 과정은 표집(sampling)과 점수화(scoring)라는 두 핵심 단계를 포함한다. 표집 단계에서는 형태 공간을 탐색하기 위해 여러 형태를 생성한다. 이어서 점수화 단계에서는 각 형태에 대해 점수 함수를 계산하고, 그 결과 모델의 순위를 매겨 복합체의 원래 구조를 정확히 나타낼 확률이 높은 모델을 찾아낸다. 이상적으로는 표집 과정에서 알고리즘이
+항체–항원 상호작용을 해독하고 이해하려면 에피토프 동정이 필수적인 과정이 된다. 이는 항체와 항원의 결합 방식을 지배하는 상호작용을 이해하는 일이다. 이를 위해 딥러닝 알고리즘을 쓰거나, 항체와 항원 구조를 모두 모델링해야 하는 단백질–단백질 도킹을 쓰는 두 가지 방법이 있다. 도킹 과정은 표집(sampling)과 점수화(scoring)라는 두 핵심 단계를 포함한다. 표집 단계에서는 형태 공간을 탐색하기 위해 여러 형태를 생성한다. 이어서 점수화 단계에서는 각 형태에 대해 점수 함수를 계산하고 그 결과 모델의 순위를 매겨 복합체의 원래 구조를 정확히 나타낼 확률이 높은 모델을 찾아낸다. 이상적으로는 표집 과정에서 알고리즘이
 
 #### 3.2  에피토프 동정
 
-원래에 가까운 결합 방식을 효과적으로 재현해야 하고, 점수 함수는 그 결합 방식을 상위 포즈 안에 순위 매길 수 있어야 한다. 점수 함수는 두 개체 사이의 결합 친화도를 예측하는 데 쓰는 수학적 방정식이다. 에피토프 매핑에는 두 가지 도킹 접근법을 쓸 수 있다. 두 개체를 모두 형태적으로 강체라고 보는 강성 도킹(rigid docking), 또는 잔기 곁사슬의 유연성을 고려하는 유연 도킹(flexible docking)이다. 반면 AlphaFold2 Multimer와 AlphaFold3 같은 딥러닝 알고리즘은 항체와 항원의 서열을 모두 필요로 한다 [39, 40]. 두 알고리즘은 최근 나노바디 에피토프 예측에서 완만한 성공률(AlphaFold2-Multimer 약 32%, AlphaFold3 약 47%)을 보였고, 나노바디 CDR3의 길이와 형태에 크게 의존하였다 [52]. 또한 두 알고리즘 모두 항체 에피토프 예측에서 60%를 넘는 실패율을 보인다는 사실이 앞서 보고되었다 [53, 54](참고 10 참조).
+원래에 가까운 결합 방식을 효과적으로 재현해야 하고 점수 함수는 그 결합 방식을 상위 포즈 안에 순위 매길 수 있어야 한다. 점수 함수는 두 개체 사이의 결합 친화도를 예측하는 데 쓰는 수학적 방정식이다. 에피토프 매핑에는 두 가지 도킹 접근법을 쓸 수 있다. 두 개체를 모두 형태적으로 강체라고 보는 강성 도킹(rigid docking), 또는 잔기 곁사슬의 유연성을 고려하는 유연 도킹(flexible docking)이다. 반면 AlphaFold2 Multimer와 AlphaFold3 같은 딥러닝 알고리즘은 항체와 항원의 서열을 모두 필요로 한다 [39, 40]. 두 알고리즘은 최근 나노바디 에피토프 예측에서 완만한 성공률(AlphaFold2-Multimer 약 32%, AlphaFold3 약 47%)을 보였고 나노바디 CDR3의 길이와 형태에 크게 의존하였다 [52]. 또한 두 알고리즘 모두 항체 에피토프 예측에서 60%를 넘는 실패율을 보인다는 사실이 앞서 보고되었다 [53, 54](참고 10 참조).
 
 강성 도킹에는 Discovery Studio에 구현된 ZDOCK [37]이 흔히 쓰인다. ZDOCK은 결합 부위에 대한 정보를 거의 요구하지 않아 블라인드 도킹에 최적이다.
 
@@ -2431,39 +2430,39 @@ python NanoNet.py fasta_file -m.
 
 RDock으로 얻은 Refine 결과를 ZRank 점수 함수를 사용한 Process 도킹 출력과 비교한다. 두 접근법과 두 점수 함수에서 유사한 포즈가 상위에 오르면 원래에 가까운 에피토프일 가능성을 시사한다. 또한 포즈 밀도와 군집 크기를 평가하는데, 이는 좋은 형태 상보성을 나타내는 지표다.
 
-나아가 상위 포즈를 검토하는데, 이들은 경험적 점수 함수 값이 낮아 표적 단백질과 리간드 단백질 사이에 많은 상호작용과 형태 상보성이 있음을 보여 준다.
+상위 포즈를 검토하는데, 이들은 경험적 점수 함수 값이 낮아 표적 단백질과 리간드 단백질 사이에 많은 상호작용과 형태 상보성이 있음을 보여 준다.
 
-유연 도킹에는 HADDOCK2.4나 더 새로운 버전인 HADDOCK3.0을 웹서버 또는 로컬에서 사용할 수 있으며(참고 13 참조), 항원–항체 모델링 프로토콜을 따른다 [38]. HADDOCK 2.4를 로컬에 설치하는 경우 표적 단백질과 리간드 단백질(항체 또는 나노바디) 모두에 대한 입력 파일을 준비한다. FreeSASA [55]로 각 잔기의 용매 접근성을 계산한다. HADDOCK2.4는 모호한 구속 조건(AIR)을 정의해 데이터 기반 도킹을 지원한다(참고 14 참조). 프로그램을 실행하면 몇 시간이 걸려 3단계 도킹 과정이 생성된다. 첫 단계는 강체 에너지 최소화(it0)이고, 이어서 세 가지 과정을 포함하는 반유연 정제(it1)가 진행된다. 이 상태에서 상위 200개 모델이 마지막 단계의 정제를 거치는데, 이 단계는 계면 잔기 사이의 정전기 상호작용을 정제하기 위해 명시적 용매에서 짧은 분자 동역학 시뮬레이션으로 구성되며 모든 분자가 유연하다 [38, 56]. 세 번째 단계에서 생성된 포즈는 RMSD에 따라 군집화된다. 가장 큰 네 개 포즈 군집을 분석하고, 각 군집에서 HADDOCK 점수가 가장 낮은 최고 5개 모델을 비교한다. 포즈 밀도가 높고 HADDOCK 점수가 좋은 도킹 포즈일수록 원래에 가까운 포즈일 가능성이 높다.
+유연 도킹에는 HADDOCK2.4나 더 새로운 버전인 HADDOCK3.0을 웹서버 또는 로컬에서 사용할 수 있으며(참고 13 참조), 항원–항체 모델링 프로토콜을 따른다 [38]. HADDOCK 2.4를 로컬에 설치하는 경우 표적 단백질과 리간드 단백질(항체 또는 나노바디) 모두에 대한 입력 파일을 준비한다. FreeSASA [55]로 각 잔기의 용매 접근성을 계산한다. HADDOCK2.4는 모호한 구속 조건(AIR)을 정의해 데이터 기반 도킹을 지원한다(참고 14 참조). 프로그램을 실행하면 몇 시간이 걸려 3단계 도킹 과정이 생성된다. 첫 단계는 강체 에너지 최소화(it0)이고 이어서 세 가지 과정을 포함하는 반유연 정제(it1)가 진행된다. 이 상태에서 상위 200개 모델이 마지막 단계의 정제를 거치는데, 이 단계는 계면 잔기 사이의 정전기 상호작용을 정제하기 위해 명시적 용매에서 짧은 분자 동역학 시뮬레이션으로 구성되며 모든 분자가 유연하다 [38, 56]. 세 번째 단계에서 생성된 포즈는 RMSD에 따라 군집화된다. 가장 큰 네 개 포즈 군집을 분석하고 각 군집에서 HADDOCK 점수가 가장 낮은 최고 5개 모델을 비교한다. 포즈 밀도가 높고 HADDOCK 점수가 좋은 도킹 포즈일수록 원래에 가까운 포즈일 가능성이 높다.
 
 3.2.2  유연 도킹도킹 실험에서 잠재적 에피토프를 선택한 뒤에는 원래에 가까운 에피토프 동정을 이끌기 위해 여러 분석을 수행할 수 있다. 이런 분석에는 동역학 연구와 응집 성향 점수가 포함될 수 있다.
 
-3.2.3  에피토프 동정잠재적인 항체–항원 또는 나노바디–항원 복합체를 선택한 뒤에는 분자 동역학 시뮬레이션을 수행해 시뮬레이션 전반에서 파라토프의 안정성을 평가한다. 자연에서는 원래에 가까운 에피토프가 보통 더 높은 안정성을 보이며, 이는 일관되고 지속적인 상호작용으로 유지된다. 따라서 여러 복합체의 안정성을 비교하면 에피토프 동정에 값진 통찰을 얻을 수 있다.
+3.2.3  에피토프 동정잠재적인 항체–항원 또는 나노바디–항원 복합체를 선택한 뒤에는 분자 동역학 시뮬레이션을 수행해 시뮬레이션 전반에서 파라토프의 안정성을 평가한다. 자연에서는 원래에 가까운 에피토프가 보통 더 높은 안정성을 보이며 이는 일관되고 지속적인 상호작용으로 유지된다. 따라서 여러 복합체의 안정성을 비교하면 에피토프 동정에 값진 통찰을 얻을 수 있다.
 
 분자 동역학 시뮬레이션
 
 항체–항원 또는 나노바디–항원 복합체 각각에 대해 다음 단계를 수행한다. 먼저 “Prepare Protein” 프로토콜로 생리학적 pH에서 복합체를 양성자화한다. 가능하면 모든 물 분자와 이온을 제거한다. Discovery Studio의 “Apply Forcefield” 대화상자로 CHARMM36 역장을 사용해 복합체를 매개변수화한다. 표적 단백질이 막관통 단백질이 아니면 앞서 설명한 항체와 나노바디 구조 예측 정제 프로토콜을 따른다. 단백질이 막관통 단백질이면 이 프로토콜을 따른다(참고 15 참조). 평형화 후에는 앞서 설명한 대로 Dynamics (NAMD) 프로토콜로 분자 동역학 생산 단계를 수행한다(참고 9 참조).
 
-분자 동역학 시뮬레이션 후에는 Process Trajectory 프로토콜로 궤적에서 물을 제거한다. 그다음 non-bond Interactions 대화상자로 항체–항원 복합체 양쪽 사이의 분자 내 상호작용을 선택한다. Analyze Trajectory 프로토콜로 분자 동역학 시뮬레이션 전반에서 나노바디와 항체 파라토프의 RMSD를 모니터링한다. 선별한 비결합 상호작용은 분자 동역학 전반에 걸쳐 모니터링한다. RMSD는 파라토프의 안정성에 값진 통찰을 주며, 이 복합체가 자연에서 형성되어 안정하게 유지될 수 있는지에 대한 확실한 지표가 된다. 비결합 상호작용을 모니터링하면 결합 상호작용에 관여하는 잔기의 일관성과 빈도를 알 수 있다. 끝으로 결합 부위 안에서 항체/나노바디의 형태 변화를 관찰하는데, 이는 에피토프 동정에 중요한 단서를 제공한다.
+분자 동역학 시뮬레이션 후에는 Process Trajectory 프로토콜로 궤적에서 물을 제거한다. 그다음 non-bond Interactions 대화상자로 항체–항원 복합체 양쪽 사이의 분자 내 상호작용을 선택한다. Analyze Trajectory 프로토콜로 분자 동역학 시뮬레이션 전반에서 나노바디와 항체 파라토프의 RMSD를 모니터링한다. 선별한 비결합 상호작용은 분자 동역학 전반에 걸쳐 모니터링한다. RMSD는 파라토프의 안정성에 값진 통찰을 주며 이 복합체가 자연에서 형성되어 안정하게 유지될 수 있는지에 대한 확실한 지표가 된다. 비결합 상호작용을 모니터링하면 결합 상호작용에 관여하는 잔기의 일관성과 빈도를 알 수 있다. 끝으로 결합 부위 안에서 항체/나노바디의 형태 변화를 관찰하는데, 이는 에피토프 동정에 중요한 단서를 제공한다.
 
-응집 성향 점수는 잔기의 소수성과 용매 접근성을 모두 고려하며, 처음에는 표면 잔기가 응집하는 경향을 측정하는 데 쓰였다. 그러나 이 점수는 항체–항원 복합체 사이의 잠재적 소수성 상보성, 즉 두 개체 사이의 인식을 이끌 수 있는 성질을 나타내는 지표가 되기도 한다. 따라서 표적 단백질과 리간드 단백질 양쪽에서 잔기의 응집 성향 점수를 평가하는 것이 중요하다.
+응집 성향 점수는 잔기의 소수성과 용매 접근성을 모두 고려하며 처음에는 표면 잔기가 응집하는 경향을 측정하는 데 쓰였다. 그러나 이 점수는 항체–항원 복합체 사이의 잠재적 소수성 상보성, 즉 두 개체 사이의 인식을 이끌 수 있는 성질을 나타내는 지표가 되기도 한다. 따라서 표적 단백질과 리간드 단백질 양쪽에서 잔기의 응집 성향 점수를 평가하는 것이 중요하다.
 
 응집 성향 점수 계산
 
-Discovery Studio의 Macromolecules>Predict Protein Formulation Properties>“Calculate Aggregation Score” 프로토콜을 사용하는데, 선택한 포즈에서 얻은 표적 단백질을 선택해 수행한 뒤 리간드 단백질에 대해서도 수행한다. 두 단백질은 응집 성향 점수에 따라 색으로 구분된다. 선택한 잠재적 포즈의 파라토프와 에피토프 사이에 소수성 상보성이 있는지 평가한다. 소수성 상보성은 항원–항체 결합에 반드시 필요한 것은 아니지만, 예측을 이끌고 특정 결합 방식을 설명하는 데 도움이 될 수 있다.
+Discovery Studio의 Macromolecules>Predict Protein Formulation Properties>“Calculate Aggregation Score” 프로토콜을 사용하는데, 선택한 포즈에서 얻은 표적 단백질을 선택해 수행한 뒤 리간드 단백질에 대해서도 수행한다. 두 단백질은 응집 성향 점수에 따라 색으로 구분된다. 선택한 잠재적 포즈의 파라토프와 에피토프 사이에 소수성 상보성이 있는지 평가한다. 소수성 상보성은 항원–항체 결합에 반드시 필요한 것은 아니지만 예측을 이끌고 특정 결합 방식을 설명하는 데 도움이 될 수 있다.
 
-결정 구조나 계산적으로 동정한 항체–항원 복합체 모델에서 검증된 에피토프를 바탕으로 여러 응용을 수행할 수 있으며, 여기에는 에피토프 기반 설계가 포함된다. 여기에는 항체의 항원에 대한 결합 친화도를 높이는 것을 목표로 하는 친화도 성숙과, 에피토프를 변이시켜 다른 에피토프를 인식할 수 있게 하는 것을 목표로 하는 재에피토핑(re-epitoping)이 포함될 수 있다.
+결정 구조나 계산적으로 동정한 항체–항원 복합체 모델에서 검증된 에피토프를 바탕으로 여러 응용을 수행할 수 있으며 여기에는 에피토프 기반 설계가 포함된다. 여기에는 항체의 항원에 대한 결합 친화도를 높이는 것을 목표로 하는 친화도 성숙과, 에피토프를 변이시켜 다른 에피토프를 인식할 수 있게 하는 것을 목표로 하는 재에피토핑(re-epitoping)이 포함될 수 있다.
 
 #### 3.3 친화도 성숙(affinity maturation)
 
-기존의 복합체 구조나 모델을 기반으로, 알려진 에피토프에 대한 항체의 선택성과 결합 친화도를 높이기 위한 친화도 성숙을 다룬다. 복합체 결합에 관여하는 잔기를 식별하기 위해 결합 상호작용을 철저히 분석해야 한다. 주로 선택성을 결정하는 항체의 H3 또는 나노바디의 CDR3 등 세 개의 초가변 루프에 집중하는 것이 바람직하다. 모든 상호작용을 확인한 후, 항원에 대한 항체의 결합 친화도를 높이기 위해 돌연변이를 삽입하는 것이 목표이다. 돌연변이 삽입은 여러 방법으로 수행할 수 있으며, 이어서 돌연변이 결합 에너지 계산이 이루어진다.
+기존의 복합체 구조나 모델을 기반으로, 알려진 에피토프에 대한 항체의 선택성과 결합 친화도를 높이기 위한 친화도 성숙을 다룬다. 복합체 결합에 관여하는 잔기를 식별하기 위해 결합 상호작용을 철저히 분석해야 한다. 주로 선택성을 결정하는 항체의 H3 또는 나노바디의 CDR3 등 세 개의 초가변 루프에 집중하는 것이 바람직하다. 모든 상호작용을 확인한 후, 항원에 대한 항체의 결합 친화도를 높이기 위해 돌연변이를 삽입하는 것이 목표이다. 돌연변이 삽입은 여러 방법으로 수행할 수 있으며 이어서 돌연변이 결합 에너지 계산이 이루어진다.
 
 (참고 16 참조.)
 
 3.3.1 Discovery Studio를 활용한 사용자가 정의한 점 및 순차적 돌연변이복합체 설정
 
-Discovery Studio 세션에서는 PDB에서 항체–항원 단백질 구조를 불러오거나, 복합체 모델을 Graphics View로 열어야 한다. 그런 다음 Macromolecules의 Prepare protein 도구 패널에서 “Prepare Proteins” 프로토콜을 선택하여 원하는 pH(가급적 생리학적 pH)에서 복합체를 양성자화하고, 누락된 잔기와 루프를 구축해야 한다. 가급적 모든 물 분자와 이온을 제거한다. 그 후 Simulations>Change Forcefield>Apply Forcefield 또는 Assign Forcefield 프로토콜을 선택하여 CHARMm Polar H forcefield로 복합체 구조를 매개변수화한다.
+Discovery Studio 세션에서는 PDB에서 항체–항원 단백질 구조를 불러오거나, 복합체 모델을 Graphics View로 열어야 한다. 그런 다음 Macromolecules의 Prepare protein 도구 패널에서 “Prepare Proteins” 프로토콜을 선택하여 원하는 pH(가급적 생리학적 pH)에서 복합체를 양성자화하고 누락된 잔기와 루프를 구축해야 한다. 가급적 모든 물 분자와 이온을 제거한다. 그 후 Simulations>Change Forcefield>Apply Forcefield 또는 Assign Forcefield 프로토콜을 선택하여 CHARMm Polar H forcefield로 복합체 구조를 매개변수화한다.
 
-파라토프(paratope)를 찾아 철저히 분석한 후, non-bond interaction 패널을 통해 상호작용에 관여하는 잔기를 선택한다. 항체 또는 나노바디의 CDR에 속하는 상호작용의 핵심 잔기를 선택한다. 그런 다음 Graphics 화면에서 이 잔기들을 선택한다. Macromolecules의 Design Protein 도구 패널에서 “Calculate Mutation Energy (Binding)” 프로토콜을 열어야 한다. Input Typed Molecule에서 복합체 이름을 참조하고, 항체 또는 나노바디의 체인을 Ligand chain으로 설정한다. 그런 다음 Mutation Sites로 첫 번째 실행에서 Single Mutations을 선택하며, 이는 그림 3에 나타낸 것과 같다. Mutations에서 돌연변이를 정의하면 선택된 잔기가 표시되고, 모든 아미노산, 산성, 염기성 또는 특정 아미노산 중에서 시뮬레이션할 돌연변이를 선택할 수 있다. 실험 중이라면 모든 아미노산을 선택한다. 다만 계산 시간이 늘어난다. pH Dependent Electrostatics을 True로 설정한다. 프로토콜을 실행한다. 돌연변이 계산 후 각 돌연변이에 대한 결합 에너지 값이 계산된다. 이 ΔΔG 값은 돌연변이 시 항체가 항원에 대해 예측되는 결합 친화도를 나타낸다. 양의 ΔΔG 값은 불안정화 효과를 나타내어 결합 친화도 감소를 예측하며, 음의 ΔΔG 값은 안정화 효과를 나타내어 결합 친화도 향상을 예측한다 [57]. 음의 ΔΔG 값을 주는 돌연변이를 선택한다. 그림 3에 나타난 것처럼 안정화 돌연변이를 고려하여 두 번째로 조합 돌연변이를 실행할 수 있다. 두 번째 실행에서는 “Calculate Mutation Energy (Binding)” 프로토콜을 선택한다. 항체 또는 나노바디의 체인을 Ligand chain으로 설정한다. 그런 다음 Mutation Sites에서 All Selected Residues을 선택한다. Mutations에서 첫 번째 실행 결과를 기반으로 돌연변이를 정의한다. pH Dependent Electrostatics을 True로 설정한 후 프로토콜을 실행한다.
+파라토프(paratope)를 찾아 철저히 분석한 후, non-bond interaction 패널을 통해 상호작용에 관여하는 잔기를 선택한다. 항체 또는 나노바디의 CDR에 속하는 상호작용의 핵심 잔기를 선택한다. 그런 다음 Graphics 화면에서 이 잔기들을 선택한다. Macromolecules의 Design Protein 도구 패널에서 “Calculate Mutation Energy (Binding)” 프로토콜을 열어야 한다. Input Typed Molecule에서 복합체 이름을 참조하고 항체 또는 나노바디의 체인을 Ligand chain으로 설정한다. 그런 다음 Mutation Sites로 첫 번째 실행에서 Single Mutations을 선택하며 이는 그림 3에 나타낸 것과 같다. Mutations에서 돌연변이를 정의하면 선택된 잔기가 표시되고 모든 아미노산, 산성, 염기성 또는 특정 아미노산 중에서 시뮬레이션할 돌연변이를 선택할 수 있다. 실험 중이라면 모든 아미노산을 선택한다. 다만 계산 시간이 늘어난다. pH Dependent Electrostatics을 True로 설정한다. 프로토콜을 실행한다. 돌연변이 계산 후 각 돌연변이에 대한 결합 에너지 값이 계산된다. 이 ΔΔG 값은 돌연변이 시 항체가 항원에 대해 예측되는 결합 친화도를 나타낸다. 양의 ΔΔG 값은 불안정화 효과를 나타내어 결합 친화도 감소를 예측하며 음의 ΔΔG 값은 안정화 효과를 나타내어 결합 친화도 향상을 예측한다 [57]. 음의 ΔΔG 값을 주는 돌연변이를 선택한다. 그림 3에 나타난 것처럼 안정화 돌연변이를 고려하여 두 번째로 조합 돌연변이를 실행할 수 있다. 두 번째 실행에서는 “Calculate Mutation Energy (Binding)” 프로토콜을 선택한다. 항체 또는 나노바디의 체인을 Ligand chain으로 설정한다. 그런 다음 Mutation Sites에서 All Selected Residues을 선택한다. Mutations에서 첫 번째 실행 결과를 기반으로 돌연변이를 정의한다. pH Dependent Electrostatics을 True로 설정한 후 프로토콜을 실행한다.
 
 결합 친화도 향상(Enhancing Binding Affinity)
 
@@ -2477,7 +2476,7 @@ Diffab [41]은 항원 특이적 항체와 나노바디 설계를 위한 확산 �
 
 3.3.2 확산 모델: Diffab [41]
 
-앞서 언급한 것처럼 항원–항체 복합체를 준비해야 한다. 또한 항체 또는 나노바디는 Chothia 방식 [58]으로 주석 처리되어야 한다. 주석 처리는 Discovery Studio에서 복합체를 Graphics View로 불러오고, Macromolecules의 Model Antibody 도구 패널에서 “Annotate Antibody Sequence” 프로토콜을 선택하여 수행할 수 있다. Annotation Scheme을 Chothia로 설정한다. ANARCI [59]와 AbRSA [60]와 같은 다른 번호 매기기 도구들도 사용할 수 있다.
+앞서 언급한 것처럼 항원–항체 복합체를 준비해야 한다. 또한 항체 또는 나노바디는 Chothia 방식 [58]으로 주석 처리되어야 한다. 주석 처리는 Discovery Studio에서 복합체를 Graphics View로 불러오고 Macromolecules의 Model Antibody 도구 패널에서 “Annotate Antibody Sequence” 프로토콜을 선택하여 수행할 수 있다. Annotation Scheme을 Chothia로 설정한다. ANARCI [59]와 AbRSA [60]와 같은 다른 번호 매기기 도구들도 사용할 수 있다.
 
 복합체 설정
 
@@ -2501,22 +2500,22 @@ export PYTHONPATH=$PYTHONPATH:/insert_pathway/diffab
 python diffab/tools/relax/run.py –root./results/mode/
 complex.pdb_*/ --pipeline pyrosetta
 
-To compute the mutation binding energy and evaluate using 
+To compute the mutation binding energy and evaluate using
 Rosetta:
 export PYTHONPATH=$PYTHONPATH:/insert_pathway/diffab/
 diffab
 python tools/eval/run.py --root ./../results/mode/
 complex.pdb_*/
 
-./../results/mode/complex.pdb_* 폴더는 결과가 생성되는 곳이며, summary.csv도 함께 확인해야 한다. 후자는 생성된 모델에 대한 중요한 정보를 담은 컬럼을 포함하며, 예를 들어 RMSD는 야생형과 설계 모델 간의 RMSD를 계산하고, dG_gen과 dG_ref는 항체와 항원의 결합 에너지를 나타낸다. 마지막으로 ddG 컬럼은 돌연변이 결합 에너지, 즉 돌연변이와 야생형 간의 결합 에너지 차이를 나타낸다. 음의 ΔΔG 값은 돌연변이 시 결합 친화도 향상을 의미한다. 모델에 대한 구조 분석을 수행하고 추가적인 상호작용을 확인해야 한다.
+./../results/mode/complex.pdb_* 폴더는 결과가 생성되는 곳이며 summary.csv도 함께 확인해야 한다. 후자는 생성된 모델에 대한 중요한 정보를 담은 컬럼을 포함하며 예를 들어 RMSD는 야생형과 설계 모델 간의 RMSD를 계산하고 dG_gen과 dG_ref는 항체와 항원의 결합 에너지를 나타낸다. 마지막으로 ddG 컬럼은 돌연변이 결합 에너지, 즉 돌연변이와 야생형 간의 결합 에너지 차이를 나타낸다. 음의 ΔΔG 값은 돌연변이 시 결합 친화도 향상을 의미한다. 모델에 대한 구조 분석을 수행하고 추가적인 상호작용을 확인해야 한다.
 
-항체와 나노바디 설계를 위한 구조 기반 생성 프레임워크의 최근 등장에 주목할 필요가 있다. 이는 확산 기반 단백질 백본 생성과 서열 최적화, 또는 구조–서열 통합 모델을 결합한다. 이러한 접근법은 de novo 스캐폴드 생성과 표적 조건 설계를 모두 가능하게 하며, 면역글로불린(IG) 형식에 점점 전문화되고 있다. 특정 구현이 계속 빠르게 발전하고 있지만, 이러한 파이프라인은 이미 현대 항체 공학(antibody engineering) 워크플로의 핵심 도구가 되었다 [61–63].
+항체와 나노바디 설계를 위한 구조 기반 생성 프레임워크의 최근 등장에 주목할 필요가 있다. 이는 확산 기반 단백질 백본 생성과 서열 최적화, 또는 구조–서열 통합 모델을 결합한다. 이러한 접근법은 de novo 스캐폴드 생성과 표적 조건 설계를 모두 가능하게 하며 면역글로불린(IG) 형식에 점점 전문화되고 있다. 특정 구현이 계속 빠르게 발전하고 있지만 이러한 파이프라인은 이미 현대 항체 공학(antibody engineering) 워크플로의 핵심 도구가 되었다 [61–63].
 
 #### 3.4 Discovery Studio로 단백질 제형 특성 계산
 
 “Calculate Protein Formulation Properties” 프로토콜은 동일한 계열의 단백질에 대해 개발 가능성 지수(DI), 용해도, 점도를 계산하여, 생물학적 제제를 발현, 인큐베이션, 정제 및 저장하기 전에 적합성을 빠르게 평가할 수 있도록 한다.
 
-단백질, 특히 항체는 치료에 필요한 높은 농도로 저장할 때 응집이 발생하기 쉬우며, 이는 활성을 감소시키고 면역 반응을 유발할 수 있다.
+단백질, 특히 항체는 치료에 필요한 높은 농도로 저장할 때 응집이 발생하기 쉬우며 이는 활성을 감소시키고 면역 반응을 유발할 수 있다.
 
 3.4.1 개발 가능성 지수(DI)
 
@@ -2535,17 +2534,17 @@ total charge
 −
 ×
 
-여기서 APS는 양성 응집 점수이며, 모든 양성 원자 응집 점수의 합으로 계산된다. 단백질에 하나 이상의 가변 영역이 있는 항체인 경우, DI(Fv) 점수를 생성하기 위해 이들 영역에 대해 APS가 계산된다.
+여기서 APS는 양성 응집 점수이며 모든 양성 원자 응집 점수의 합으로 계산된다. 단백질에 하나 이상의 가변 영역이 있는 항체인 경우, DI(Fv) 점수를 생성하기 위해 이들 영역에 대해 APS가 계산된다.
 
-분자들은 DI 값의 낮은 값에서 높은 값 순으로 순위가 매겨지며, 높은 값일수록 응집 가능성이 높고 개발에 덜 유리하다.
+분자들은 DI 값의 낮은 값에서 높은 값 순으로 순위가 매겨지며 높은 값일수록 응집 가능성이 높고 개발에 덜 유리하다.
 
-또한 변성 도메인과 전체 분자에 대해 모든 원자 응집 점수의 합으로 구성된 순수한 분자 응집 점수가 계산된다.
+변성 도메인과 전체 분자에 대해 모든 원자 응집 점수의 합으로 구성된 순수한 분자 응집 점수가 계산된다.
 
 치료용 단백질, 특히 항체는 여러 의학적 상태의 치료 접근법으로 간주된다. 앞서 언급한 것처럼 설계된 항체는 높은 용해도를 가져야 하므로 높은 농도로 저장 및 투여할 수 있다. 예측된 항체 용해도는 개발 주기 전반을 통해 항체 후보를 순위 매기고 필터링하여 개발 위험을 줄이는 강력한 도구이다.
 
 3.4.2 용해도 점수
 
-정전기적 상호작용과 소수성 상호작용은 단백질 용해도와 응집에 영향을 미치는 핵심 요인이다. 단백질 용해도가 등전점에서 최소라는 것은 잘 알려져 있다 [64]. 이는 단백질 분자 간 정전기적 상호작용이 용해도에 얼마나 중요한지 보여준다. 단백질 분자 간 정전기적 상호작용은 반발력과 인력의 조합이다. 일반적으로 분자 순전하 Z가 증가하면 반발력이 커지며, 전하 불대칭은 예를 들어 양과 음의 표면 전위와 같은 반대 전하를 가진 단백질 부분 사이의 인력을 유발할 수 있다. 첫 번째 근사로 전하 불대칭은 분자 쌍극자 모멘트 D로 평가할 수 있다. 용해도에 영향을 미치는 또 다른 pH 의존 요인은 분자가 용액에서 응집(결정 또는 응집) 상으로 전이하는 전이 에너지의 일부인 용매화 에너지 ΔGsolv이다 [65]. 리보뉴클레아제 SA 돌연변이와 인슐린을 이용한 단백질 용해도의 pH 의존성 검증을 기반으로, 용해도에 대한 정전기적 기여를 평가하는 다음 경험적 점수 함수 SpH(pH)가 사용된다:
+정전기적 상호작용과 소수성 상호작용은 단백질 용해도와 응집에 영향을 미치는 핵심 요인이다. 단백질 용해도가 등전점에서 최소라는 것은 잘 알려져 있다 [64]. 이는 단백질 분자 간 정전기적 상호작용이 용해도에 얼마나 중요한지 보여준다. 단백질 분자 간 정전기적 상호작용은 반발력과 인력의 조합이다. 일반적으로 분자 순전하 Z가 증가하면 반발력이 커지며 전하 불대칭은 예를 들어 양과 음의 표면 전위와 같은 반대 전하를 가진 단백질 부분 사이의 인력을 유발할 수 있다. 첫 번째 근사로 전하 불대칭은 분자 쌍극자 모멘트 D로 평가할 수 있다. 용해도에 영향을 미치는 또 다른 pH 의존 요인은 분자가 용액에서 응집(결정 또는 응집) 상으로 전이하는 전이 에너지의 일부인 용매화 에너지 ΔGsolv이다 [65]. 리보뉴클레아제 SA 돌연변이와 인슐린을 이용한 단백질 용해도의 pH 의존성 검증을 기반으로, 용해도에 대한 정전기적 기여를 평가하는 다음 경험적 점수 함수 SpH(pH)가 사용된다:
 
 (
 )
@@ -2565,7 +2564,7 @@ C
 −
 +
 
-순전하 Z, 쌍극 모멘트 D, ΔGsolv는 Calculate Protein Ionization and Residue pK 프로토콜과 동일한 방식으로 pH의 함수로 계산되며, α, β, C는 조정 가능한 매개변수이다.
+순전하 Z, 쌍극 모멘트 D, ΔGsolv는 Calculate Protein Ionization and Residue pK 프로토콜과 동일한 방식으로 pH의 함수로 계산되며 α, β, C는 조정 가능한 매개변수이다.
 
 단백질 분자 간 소수성 상호작용은 낮은 용해도를 유발하는 또 다른 인력이다. 이는 개발 가능성 지수(DI)에서처럼 양성 응집 점수(APS)로 근사할 수 있다:
 
@@ -2580,17 +2579,17 @@ SpH(pH )
 
 용해도 점수가 더 양수이면 더 좋은 용해도를 의미한다.
 
-항체 구조의 상대적 점도 점수는 표면 전하 지도 방법 [66]을 사용하여 추정된다. 이 방법은 정전기적 표면 패치를 정량화하며, 항체 구조의 경우 Fv 영역의 음의 정전기적 패치가 실험적으로 결정된 점도와 잘 상관관계가 있음이 밝혀진 바 있다(참고 18 및 19 참조).
+항체 구조의 상대적 점도 점수는 표면 전하 지도 방법 [66]을 사용하여 추정된다. 이 방법은 정전기적 표면 패치를 정량화하며 항체 구조의 경우 Fv 영역의 음의 정전기적 패치가 실험적으로 결정된 점도와 잘 상관관계가 있음이 밝혀진 바 있다(참고 18 및 19 참조).
 
 3.4.3 점도 점수
 
-먼저 Discovery Studio Viewer의 Graphics view로 항체/항체 유도체 구조를 불러오는 것부터 시작한다. 그런 다음 이전 섹션에서 권장한 대로 “Prepare Protein” 프로토콜을 사용하여 단백질을 준비한다. 그 후 Macromolecules> Predict Protein Formulation Properties tools> Calculate Formulation Properties를 연다. Input Protein Molecules로 항체(들)를 설정하고, 제형 조건에 맞는 pH와 이온 강도 값을 pH와 Ionic Strength에 입력한다. 마지막으로 적절한 Forcefield를 선택한다.
+먼저 Discovery Studio Viewer의 Graphics view로 항체/항체 유도체 구조를 불러오는 것부터 시작한다. 그런 다음 이전 섹션에서 권장한 대로 “Prepare Protein” 프로토콜을 사용하여 단백질을 준비한다. 그 후 Macromolecules> Predict Protein Formulation Properties tools> Calculate Formulation Properties를 연다. Input Protein Molecules로 항체(들)를 설정하고 제형 조건에 맞는 pH와 이온 강도 값을 pH와 Ionic Strength에 입력한다. 마지막으로 적절한 Forcefield를 선택한다.
 
 View Results를 클릭하여 계산된 제형 특성을 단일 Molecule Window로 열어야 한다. 보고서는 계산된 제형 특성의 정렬 가능한 테이블과 상세 결과 및 개별 구조를 보여주는 클릭 가능한 링크를 포함한다. 필요한 특성이 계산된 경우 이 구조에는 표면과 Site 그룹이 추가된다; 응집과 전하 지도 특성이 모두 존재하면, 이를 독립적으로 표시하기 위해 두 개의 별도 구조가 열린다:
 
 • 응집 경향 표면(Aggregation Propensity Surface): 이 표면은 원자별 응집 점수에 따라 색상이 지정된다. 응집에 더 취약할 것으로 예측되는 영역은 그림 4에 나타난 것처럼 빨간색이다. Predict Protein Formulation Properties 도구 패널의 View Aggregation Sites 시각화 도구를 사용하여 응집 부위에 대한 상세 분석을 수행할 수 있다.
 
-• 전하 지도 표면(Charge Map Surface): 이 표면은 잔기 표면 전하 지도 점수에 따라 색상이 지정된다. 항체 구조의 경우 Fv 영역의 음의 정전기적 패치가 더 높은 점도와 상관관계가 있으며, 이들은 빨간색이다. 또한 Hierarchy View에는 Active QMap Score Sites와 Negative Active QMap Score Sites 그룹이 포함되어 있다. 표준 Discovery Studio 기능을 사용하여 선택하고 집중할 수 있다. 표면은 투명하며 원자들도 QMap 속성을 사용하여 색상이 지정되어 부위 그룹 분석을 용이하게 한다. 이는 그림 5에 나타난 것과 같다.
+• 전하 지도 표면(Charge Map Surface): 이 표면은 잔기 표면 전하 지도 점수에 따라 색상이 지정된다. 항체 구조의 경우 Fv 영역의 음의 정전기적 패치가 더 높은 점도와 상관관계가 있으며 이들은 빨간색이다. 또한 Hierarchy View에는 Active QMap Score Sites와 Negative Active QMap Score Sites 그룹이 포함되어 있다. 표준 Discovery Studio 기능을 사용하여 선택하고 집중할 수 있다. 표면은 투명하며 원자들도 QMap 속성을 사용하여 색상이 지정되어 부위 그룹 분석을 용이하게 한다. 이는 그림 5에 나타난 것과 같다.
 
 ![](images/fig_p95_1_8313.png)
 
@@ -2598,26 +2597,25 @@ View Results를 클릭하여 계산된 제형 특성을 단일 Molecule Window�
 
 그림 5 Charge Map Surface
 
-
 #### 3.5 항체 인간화
 
 with Discovery Studio
 
 “Predict Humanizing Mutations” 프로토콜은 쿼리 항체 시퀀스를 받아, 더 인간적인 형태로 만들기 위한 돌연변이를 제안한다.
 
-목표는 항체 가변 도메인을 변형하여, 결과적으로 생성된 항체가 원래 비인간 항체의 항원 결합 특이성과 친화도를 유지하면서, 낮은 인간 면역 원성과 안정성 손상 없이 만들어지는 항체를 만드는 것이다. 이를 위해 프레임워크 영역의 잔기를 변형하여 인간의 항체에서 흔히 발견되는 잔기 유형과 더 유사하게 만든다. 기본적으로, 원하는 결합 친화도와 특이도를 부여하는 CDR 영역과 CDR conformation을 안정화하는 데 중요한 프레임워크 잔기인 Vernier 잔기가 유지된다 [67]. 이후 돌연변이가 항체 안정성에 미치는 영향을 평가할 수 있다.
+목표는 항체 가변 도메인을 변형하여, 결과적으로 생성된 항체가 원래 비인간 항체의 항원 결합 특이성과 친화도를 유지하면서 낮은 인간 면역 원성과 안정성 손상 없이 만들어지는 항체를 만드는 것이다. 이를 위해 프레임워크 영역의 잔기를 변형하여 인간의 항체에서 흔히 발견되는 잔기 유형과 더 유사하게 만든다. 기본적으로, 원하는 결합 친화도와 특이도를 부여하는 CDR 영역과 CDR conformation을 안정화하는 데 중요한 프레임워크 잔기인 Vernier 잔기가 유지된다 [67]. 이후 돌연변이가 항체 안정성에 미치는 영향을 평가할 수 있다.
 
-인간의 항체에서 각 서열 위치에서 발견되는 잔기 유형에 대한 데이터 소스는 두 가지이다. 하나는 일치하는 인간 생식계열(germline) 유전자 서열을 사용하는 것이다. 다른 하나는 Observed Antibody Space 데이터베이스(OAS) [68]에서 모든 인간 항체 가변 도메인 서열을 추출하여 편찬한 빈도 통계 세트이다. VH, VL_Kappa, VL_Lambda 도메인 서열은 IMGT 방식(IMGT scheme)으로 번호 매기기되며, 각 서열 위치에서 발견되는 각 잔기 유형의 빈도는 개별 도메인 유형별로 계산된다. OAS 데이터베이스의 서열은 IGHV1, IGHV2 등과 같은 V 유전자 유형을 매칭하여 추가로 클러스터링된다. 이후 해당 클러스터에서 각 잔기에 대한 유전자별 통계가 수집되며, 여기에는 D 및 J 인코딩 영역이 포함된다.
+인간의 항체에서 각 서열 위치에서 발견되는 잔기 유형에 대한 데이터 소스는 두 가지이다. 하나는 일치하는 인간 생식계열(germline) 유전자 서열을 사용하는 것이다. 다른 하나는 Observed Antibody Space 데이터베이스(OAS) [68]에서 모든 인간 항체 가변 도메인 서열을 추출하여 편찬한 빈도 통계 세트이다. VH, VL_Kappa, VL_Lambda 도메인 서열은 IMGT 방식(IMGT scheme)으로 번호 매기기되며 각 서열 위치에서 발견되는 각 잔기 유형의 빈도는 개별 도메인 유형별로 계산된다. OAS 데이터베이스의 서열은 IGHV1, IGHV2 등과 같은 V 유전자 유형을 매칭하여 추가로 클러스터링된다. 이후 해당 클러스터에서 각 잔기에 대한 유전자별 통계가 수집되며 여기에는 D 및 J 인코딩 영역이 포함된다.
 
 “Predict Humanizing Mutations” 프로토콜은 선택된 옵션에 따라 여러 서열을 생성한다. 여기에는 빈도 통계에 의해 제안된 돌연변이를 포함하는 서열과, 생식계열 유전자 서열 비교에 기반한 돌연변이를 포함하는 서열이 있을 수 있다.
 
-추가로, 머신러닝(ML) 방법은 범위의 목표 “인간성” 점수에 대해 인간화 돌연변이를 예측할 수 있다 [69]. 프로토콜은 또한 ML 방법, 생식계열, 그리고 5% 이상의 빈도를 보이는 각 서열 위치에서 발견되는 서로 다른 잔기 유형을 스크리닝하여 생성된 돌연변이를 포함하는 서열을 생성할 수 있으며, 이는 구조적 안정성을 위한 것이다. 돌연변이 에너지 계산을 수행한 경우, 이러한 돌연변이가 포함된 구조가 생성된다. 또한, 쿼리 시퀀스의 각 가변 도메인에 대해 상호작용식 잔기 분석 보고서가 표시되며, 이를 통해 각 서열 위치의 잔기와 가능한 치환을 자세히 검토할 수 있다.
+추가로, 머신러닝(ML) 방법은 범위의 목표 “인간성” 점수에 대해 인간화 돌연변이를 예측할 수 있다 [69]. 프로토콜은 또한 ML 방법, 생식계열, 그리고 5% 이상의 빈도를 보이는 각 서열 위치에서 발견되는 서로 다른 잔기 유형을 스크리닝하여 생성된 돌연변이를 포함하는 서열을 생성할 수 있으며 이는 구조적 안정성을 위한 것이다. 돌연변이 에너지 계산을 수행한 경우, 이러한 돌연변이가 포함된 구조가 생성된다. 또한, 쿼리 시퀀스의 각 가변 도메인에 대해 상호작용식 잔기 분석 보고서가 표시되며 이를 통해 각 서열 위치의 잔기와 가능한 치환을 자세히 검토할 수 있다.
 
-쿼리 항체 시퀀스를 Sequence Window에 불러오는 것으로 시작하며, 이는 경쇄와/또는 중쇄 가변 도메인을 포함해야 하고, 이는 그림 6에 나타난 것과 같다. 선택 사항으로, 쿼리와 동일한 가변 도메인 유형 또는 유형을 가진 참조 항체 시퀀스를 비교용으로 불러올 수 있다. 선택 사항으로, 3D 모델 또는 PDB에서 제공된 해당 Fv 또는 Fab 영역 항체 구조를 불러올 수 있으며, 이 구조는 가급적 이전에 설명한 대로 CHARMm Polar H forcefield로 준비되고 타이핑된 것이 바람직하다.
+쿼리 항체 시퀀스를 Sequence Window에 불러오는 것으로 시작하며 이는 경쇄와/또는 중쇄 가변 도메인을 포함해야 하고 이는 그림 6에 나타난 것과 같다. 선택 사항으로, 쿼리와 동일한 가변 도메인 유형 또는 유형을 가진 참조 항체 시퀀스를 비교용으로 불러올 수 있다. 선택 사항으로, 3D 모델 또는 PDB에서 제공된 해당 Fv 또는 Fab 영역 항체 구조를 불러올 수 있으며 이 구조는 가급적 이전에 설명한 대로 CHARMm Polar H forcefield로 준비되고 타이핑된 것이 바람직하다.
 
-Macromolecules> Model Antibody 도구 > Predict Humanizing Mutations...를 열어 “Predict Humanizing Mutations” 대화 상자를 연다. Query Sequence을 인간화할 항체 시퀀스로 설정하고, Query Structure을 돌연변이 에너지 계산에 사용될 해당 구조로 설정한다. 비교용 생식계열 유전자 서열을 선택하는 방법은 Germline Gene Sequence Options에서 지정하고, 제안된 돌연변이에 대한 돌연변이 에너지를 계산할지는 Calculate Mutation Energy 매개변수에서 지정한다. 마지막으로 남은 매개변수를 원하는 대로 설정한 후 계산을 시작한다.
+Macromolecules> Model Antibody 도구 > Predict Humanizing Mutations...를 열어 “Predict Humanizing Mutations” 대화 상자를 연다. Query Sequence을 인간화할 항체 시퀀스로 설정하고 Query Structure을 돌연변이 에너지 계산에 사용될 해당 구조로 설정한다. 비교용 생식계열 유전자 서열을 선택하는 방법은 Germline Gene Sequence Options에서 지정하고 제안된 돌연변이에 대한 돌연변이 에너지를 계산할지는 Calculate Mutation Energy 매개변수에서 지정한다. 마지막으로 남은 매개변수를 원하는 대로 설정한 후 계산을 시작한다.
 
-이 보고서에는 쿼리 시퀀스의 각 잔기와 가능한 치환에 대한 풍부한 데이터가 포함되어 있으며, 이는 그림 7에 나타난 것과 같다. 쿼리 셀의 링크를 사용하여 세부 사항을 검토한다. 특히, 인간 빈도 통계에서 생식계열 유전자와 일치하지 않으면서 발생률이 낮은(<5%) 프레임워크 위치인 hotspots에 주의를 기울인다.
+이 보고서에는 쿼리 시퀀스의 각 잔기와 가능한 치환에 대한 풍부한 데이터가 포함되어 있으며 이는 그림 7에 나타난 것과 같다. 쿼리 셀의 링크를 사용하여 세부 사항을 검토한다. 특히, 인간 빈도 통계에서 생식계열 유전자와 일치하지 않으면서 발생률이 낮은(<5%) 프레임워크 위치인 hotspots에 주의를 기울인다.
 
 3.5.1 Interactive Residue Analysis Reports
 
@@ -2641,7 +2639,7 @@ Macromolecules> Model Antibody 도구 > Predict Humanizing Mutations...를 열�
 
 • 인간 통계 데이터베이스에서 5% 이상의 빈도로 발견된 최대 세 가지 잔기 유형
 
-잔기 위에 마우스를 올려 Chothia 및 Honegger 번호 매기기와 데이터베이스에서 3% 이상 빈도로 발견된 모든 잔기 유형을 포함한 추가 정보를 표시한다. 위치가 주도적 유형(빈도 >75%)을 가지고 있으며 쿼리 시퀀스가 다른 유형을 가지는 경우에도 이를 표시한다. antibody_variable 데이터베이스에 대한 BLAST 검색이 수행된 경우, 상위 10개 히트에 대해 발견된 잔기 유형이 표시된다. VL 및 VH 계면 잔기와 Vernier 잔기의 위치는 메인 테이블과 잔기 세부 사항에 표시된다. 또한, 프레임워크 영역에 있는 계면 잔기의 위치가 제공되며, 이들이 보존된 유형인지 여부를 보여준다 [70].
+잔기 위에 마우스를 올려 Chothia 및 Honegger 번호 매기기와 데이터베이스에서 3% 이상 빈도로 발견된 모든 잔기 유형을 포함한 추가 정보를 표시한다. 위치가 주도적 유형(빈도 >75%)을 가지고 있으며 쿼리 시퀀스가 다른 유형을 가지는 경우에도 이를 표시한다. antibody_variable 데이터베이스에 대한 BLAST 검색이 수행된 경우, 상위 10개 히트에 대해 발견된 잔기 유형이 표시된다. VL 및 VH 계면 잔기와 Vernier 잔기의 위치는 메인 테이블과 잔기 세부 사항에 표시된다. 또한, 프레임워크 영역에 있는 계면 잔기의 위치가 제공되며 이들이 보존된 유형인지 여부를 보여준다 [70].
 
 이 정렬은 쿼리 시퀀스의 두 사본 또는 구조가 제공된 경우 입력 구조의 전체 서열로 구성된다:
 
@@ -2671,80 +2669,80 @@ Macromolecules> Model Antibody 도구 > Predict Humanizing Mutations...를 열�
 
 1. PDFs 제약 조건은 동종 유래 제약 조건과 결합 길이, 결합 각도, 사면 각도, 비결합 거리와 같은 입체 화학적 제약 조건을 포함한다.
 
-2. 프레임워크와 CDR 템플릿 히트 선택 시 Resolution Threshold를 3.5 Å로 설정한다. 정확도를 높이기 위해 Optimization Level을 high로 설정하며, 이는 simulated annealing 단계에서 높은 수준의 샘플링을 고려한다. 필요에 따라 Number of Framework Models와 Number of CDR Models을 30 이상으로 설정한다. Maximum Number of Templates Per Loop는 5로 설정한다. 이 매개변수들은 사용 가능한 구조적 템플릿에 따라 조정할 수 있다.
+2. 프레임워크와 CDR 템플릿 히트 선택 시 Resolution Threshold를 3.5 Å로 설정한다. 정확도를 높이기 위해 Optimization Level을 high로 설정하며 이는 simulated annealing 단계에서 높은 수준의 샘플링을 고려한다. 필요에 따라 Number of Framework Models와 Number of CDR Models을 30 이상으로 설정한다. Maximum Number of Templates Per Loop는 5로 설정한다. 이 매개변수들은 사용 가능한 구조적 템플릿에 따라 조정할 수 있다.
 
 3. 설치 방법은 다음에서 찾을 수 있다: https://github.com/Graylab/IgFold.
 
 4. 설치 방법은 다음에 나타난다: https://github.com/oxpig/ImmuneBuilder.
 
-5. Maximum Templates per loop를 5로 설정하고, CDR1-CDR3 루프를 최적화한다. Resolution Threshold를 3.5 Å로 설정하고, 모델 수를 30으로 설정한다. Optimization Level을 high로 설정한다. 생성된 모델은 PDF 총 에너지 기준으로 랭킹된다. 모델 수를 더 높은 값으로 설정할 수 있으며, 이는 더 많은 시간을 필요로 하지만 더 정확한 모델을 생성할 수 있다.
+5. Maximum Templates per loop를 5로 설정하고 CDR1-CDR3 루프를 최적화한다. Resolution Threshold를 3.5 Å로 설정하고 모델 수를 30으로 설정한다. Optimization Level을 high로 설정한다. 생성된 모델은 PDF 총 에너지 기준으로 랭킹된다. 모델 수를 더 높은 값으로 설정할 수 있으며 이는 더 많은 시간을 필요로 하지만 더 정확한 모델을 생성할 수 있다.
 
-6. Maximum Steps를 2000 steps로 설정하고, generalized born switching과 같은 Implicit Solvent Model을 선택한다.
+6. Maximum Steps를 2000 steps로 설정하고 generalized born switching과 같은 Implicit Solvent Model을 선택한다.
 
-7. Cell Shape을 Orthorhombic 또는 truncated octahedron으로 설정하고, Minimum Distance From Boundary를 12 Å로 설정한다. Add Counterion을 True로 설정하여 시스템을 중성화하고, Salt Concentration을 0.145 Molar로 설정하며, Cation Type을 Sodium, Anion Type을 Chloride로 설정한다.
+7. Cell Shape을 Orthorhombic 또는 truncated octahedron으로 설정하고 Minimum Distance From Boundary를 12 Å로 설정한다. Add Counterion을 True로 설정하여 시스템을 중성화하고 Salt Concentration을 0.145 Molar로 설정하며 Cation Type을 Sodium, Anion Type을 Chloride로 설정한다.
 
-8. 초기 Minimization 단계에서는 steepest descent를 Algorithm type으로 선택하고, Max steps를 1000 steps로 설정하여 시스템의 초기 불량 접촉을 해결한다. 두 번째 Minimization 단계에서는 conjugate gradient method를 Algorithm type으로 선택하고, Max Steps를 2000 steps로 설정한다. Heating 단계에서는 Simulation Time을 500 ps(0.5 ns)로 설정하고, Target Temperature를 300K로 설정한다. Equilibration 단계에서는 1500 ps(1.5 ns)로 설정한다.
+8. 초기 Minimization 단계에서는 steepest descent를 Algorithm type으로 선택하고 Max steps를 1000 steps로 설정하여 시스템의 초기 불량 접촉을 해결한다. 두 번째 Minimization 단계에서는 conjugate gradient method를 Algorithm type으로 선택하고 Max Steps를 2000 steps로 설정한다. Heating 단계에서는 Simulation Time을 500 ps(0.5 ns)로 설정하고 Target Temperature를 300K로 설정한다. Equilibration 단계에서는 1500 ps(1.5 ns)로 설정한다.
 
-9. Simulation Time을 30 000 ps(30 ns)로 설정하고, Save Results Interval을 10 ps로 설정하며, Thermodynamic ensemble을 NPT로 선택하고, Time step을 2 fs로, Target Temperature를 300 K로 설정한다. 온도 및 압력 제어에는 각각 Langevin dynamics와 Langevin piston Nose-Hoover 방법을 선택한다.
+9. Simulation Time을 30 000 ps(30 ns)로 설정하고 Save Results Interval을 10 ps로 설정하며 Thermodynamic ensemble을 NPT로 선택하고 Time step을 2 fs로, Target Temperature를 300 K로 설정한다. 온도 및 압력 제어에는 각각 Langevin dynamics와 Langevin piston Nose-Hoover 방법을 선택한다.
 
 10. AlphaFold2 Multimer은 google collab(https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb)을 통해 접근할 수 있거나 Discovery Studio에 구현될 수 있다. AlphaFold3은 다음 웹서버(https://alphafoldserver.com/)를 통해 접근 가능하다.
 
-11. Angular Step Size를 6으로 설정하여 더 광범위한 리간드 방향 샘플링을 수행하고, 540 000 poses를 생성한다. Poses는 target protein과 antibody 간 상호작용 결과로 다른 docking 결과를 의미한다. 구조 데이터 또는 글리코실화 데이터에 따라, Receptor blocked residues 파라미터를 사용하여 특정 영역을 conformation sampling에서 제거하기 위해 receptor residues를 차단할 수 있다. ZRank 점수를 활성화하여 초기 단계의 ZDock 예측에 대한 reranking 점수를 사용하며, 이는 자세한 electrostatics, van der Waals 및 desolvation energy 항목을 포함한다. poses Clustering에서는 scoring function 기준으로 상위 2000 poses를 선택하고, RMSD Cutoff와 Interface Cutoff를 10 Å로 설정하여 클러스터링한다. Clustering은 target protein 표면에서 pose의 다른 밀도와 그룹을 보여준다.
+11. Angular Step Size를 6으로 설정하여 더 광범위한 리간드 방향 샘플링을 수행하고 540 000 poses를 생성한다. Poses는 target protein과 antibody 간 상호작용 결과로 다른 docking 결과를 의미한다. 구조 데이터 또는 글리코실화 데이터에 따라, Receptor blocked residues 파라미터를 사용하여 특정 영역을 conformation sampling에서 제거하기 위해 receptor residues를 차단할 수 있다. ZRank 점수를 활성화하여 초기 단계의 ZDock 예측에 대한 reranking 점수를 사용하며 이는 자세한 electrostatics, van der Waals 및 desolvation energy 항목을 포함한다. poses Clustering에서는 scoring function 기준으로 상위 2000 poses를 선택하고 RMSD Cutoff와 Interface Cutoff를 10 Å로 설정하여 클러스터링한다. Clustering은 target protein 표면에서 pose의 다른 밀도와 그룹을 보여준다.
 
 12. Input Receptor Protein 구조, Input Ligand Protein(항체 또는 나노바디 구조), Input Poses(처리된 포즈의 전체 또는 상위 30% 또는 40%)를 선택한다.
 
 13. HADDOCK2.4의 로컬 설치는 https://www.bonvinlab.org/software/haddock2.4/installation/에서 찾을 수 있다.
 
-14. 이러한 제약 조건은 샘플링 및 스코어링의 두 주요 docking 단계를 안내하는 데 유용한 정보를 제공한다. 제약 조건은 두 가지 방식으로 나뉜다: active, 즉 binding interface에 반드시 존재해야 하며, passive, 즉 interface에 존재해야 한다. blind docking에서는 target protein의 passive restraints를 선택할 때 상대적 solvent accessible value가 40인 solvent accessible residues를 선택한다. antibody 및 nanobody epitope identification에서는 CDR residues를 solvent accessible residues와 교차 참조하여 선택한다. threshold로 40을 설정한다. FreeSASA를 사용한다. target protein의 특정 영역을 restraints에서 제거하여 제거할 수 있다. active 및 passive 리스트를 생성한 후, AIRs input file을 생성하여 사용한다. 구성 파일에서 target protein, ligand protein, and the AIR file을 지정한다.
+14. 이러한 제약 조건은 샘플링 및 스코어링의 두 주요 docking 단계를 안내하는 데 유용한 정보를 제공한다. 제약 조건은 두 가지 방식으로 나뉜다: active, 즉 binding interface에 반드시 존재해야 하며 passive, 즉 interface에 존재해야 한다. blind docking에서는 target protein의 passive restraints를 선택할 때 상대적 solvent accessible value가 40인 solvent accessible residues를 선택한다. antibody 및 nanobody epitope identification에서는 CDR residues를 solvent accessible residues와 교차 참조하여 선택한다. threshold로 40을 설정한다. FreeSASA를 사용한다. target protein의 특정 영역을 restraints에서 제거하여 제거할 수 있다. active 및 passive 리스트를 생성한 후, AIRs input file을 생성하여 사용한다. 구성 파일에서 target protein, ligand protein, and the AIR file을 지정한다.
 
-15. Discovery Studio의 “Minimization” 프로토콜을 사용하여 complex를 최소화하고, Smart Minimizer를 energy minimization Algorithm으로 선택하며, Max Steps를 3000, RMS Gradient를 0.01로 설정한다. Implicit Solvent Model로 Generalized Born Switching을 선택하고 Dielectric Constant을 1로 설정한다. complex energy minimization 후, Macromolecules> Analyze Transmembrane Proteins>“Add membrane” followed by “Edit Membrane” dialogs 또는 Macromolecules>Analyze Transmembrane Proteins>“Add Membrane and Orient Molecule” 프로토콜을 사용하여 membrane를 추가한다. Discovery Studio의 Simulation>Run Simulations>“Solvate with Explicit Membrane” 프로토콜을 사용하여 system solvation 및 equilibration을 수행한다. Lipid Type으로 POPC (1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine)를 선택하고, lipids와 water addition을 위해 Minimum XY Distance From Boundaries를 24, Minimum Z Distance From Boundaries를 14로 설정한다. Add Counterion을 enable하여 system을 중성화한다. Salt Concentration을 0.145 Molar로 설정하고, Cation Type을 Sodium, Anion Type을 Chloride로 선택한다. Equilibration을 enable하여 NPT thermodynamic ensemble에서 Temperature 300K, Pressure 1 bar로 설정한다. 세 가지 다른 equilibration 단계가 수행되므로, Time for Stages 1, 2, and 3을 각각 500 ps, 1000 ps, 1500 ps로 설정한다.
+15. Discovery Studio의 “Minimization” 프로토콜을 사용하여 complex를 최소화하고 Smart Minimizer를 energy minimization Algorithm으로 선택하며 Max Steps를 3000, RMS Gradient를 0.01로 설정한다. Implicit Solvent Model로 Generalized Born Switching을 선택하고 Dielectric Constant을 1로 설정한다. complex energy minimization 후, Macromolecules> Analyze Transmembrane Proteins>“Add membrane” followed by “Edit Membrane” dialogs 또는 Macromolecules>Analyze Transmembrane Proteins>“Add Membrane and Orient Molecule” 프로토콜을 사용하여 membrane를 추가한다. Discovery Studio의 Simulation>Run Simulations>“Solvate with Explicit Membrane” 프로토콜을 사용하여 system solvation 및 equilibration을 수행한다. Lipid Type으로 POPC (1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine)를 선택하고 lipids와 water addition을 위해 Minimum XY Distance From Boundaries를 24, Minimum Z Distance From Boundaries를 14로 설정한다. Add Counterion을 enable하여 system을 중성화한다. Salt Concentration을 0.145 Molar로 설정하고 Cation Type을 Sodium, Anion Type을 Chloride로 선택한다. Equilibration을 enable하여 NPT thermodynamic ensemble에서 Temperature 300K, Pressure 1 bar로 설정한다. 세 가지 다른 equilibration 단계가 수행되므로 Time for Stages 1, 2, and 3을 각각 500 ps, 1000 ps, 1500 ps로 설정한다.
 
 16. 이 도구의 장점은 사용자가 결합 부위 분석을 기반으로 변이와 mutant을 정의할 수 있다는 점이다.
 
 17. https://github.com/luost26/diffab에서 제시된 설치 지침을 따른다.
 
-18. DI와 점도 점수는 항체 Fv 도메인을 사용하여 파라미터화되고 테스트된다. 다른 단백질 또는 단백질 도메인에 적용하려면 추가 검증이 필요할 수 있으며, DI의 스케일링 인자는 재교육 및 조정이 필요할 수 있다.
+18. DI와 점도 점수는 항체 Fv 도메인을 사용하여 파라미터화되고 테스트된다. 다른 단백질 또는 단백질 도메인에 적용하려면 추가 검증이 필요할 수 있으며 DI의 스케일링 인자는 재교육 및 조정이 필요할 수 있다.
 
 19. 용해도 예측은 리보뉴클레아제 SA, 인슐린, 항체 Fab 도메인 등의 다양한 구형 단백질에 대해 검증된다. 전체 항체 용해도 예측에 항체 Fv 도메인만 사용될 경우, Charge Scaling과 Dipole Scaling 파라미터를 재교육하고 조정해야 할 수 있다.
 
 이해 상충
 
-이 장은 Floriane Eshak이 프랑스 국립 연구 기구(ANR) 지원으로 공동 저술했으며, Anne Goupil-Lamy는 Dassault Systèmes에 고용되어 있다. Dassault Systèmes는 본 장에 언급된 일부 소프트웨어 도구를 개발한다. 저자들은 다른 경쟁 이익이 없음을 선언한다.
+이 장은 Floriane Eshak이 프랑스 국립 연구 기구(ANR) 지원으로 공동 저술했으며 Anne Goupil-Lamy는 Dassault Systèmes에 고용되어 있다. Dassault Systèmes는 본 장에 언급된 일부 소프트웨어 도구를 개발한다. 저자들은 다른 경쟁 이익이 없음을 선언한다.
 
 ### 참고문헌
 
 1.	Liu JKH (2014) The history of monoclonal
 
-4.	Edelman GM, Benacerraf B (1962) On strucantibody development – progress, remaining 
-challenges and future innovations. Ann Med 
+4.	Edelman GM, Benacerraf B (1962) On strucantibody development – progress, remaining
+challenges and future innovations. Ann Med
 Surg (Lond) 3(4):113–116
-	 2.	Padlan EA (1994) Anatomy of the antitural and functional relations between antibodies and proteins of the gamma-system. Proc 
+	 2.	Padlan EA (1994) Anatomy of the antitural and functional relations between antibodies and proteins of the gamma-system. Proc
 Natl Acad Sci USA 48(6):1035–1042
 	 5.	Poljak RJ, Amzel LM, Chen BL, Phizackerley
 
 body 
-molecule. 
-Mol 
-Immunol 
+molecule.
+Mol
+Immunol
 31(3):
 169–217
 	 3.	Putnam FW, Liu YS, Low TL (1979) Primary
 
-RP, Saul F (1974) The three-dimensional structure of the Fab′ fragment of a human myeloma 
-immunoglobulin at 2.0-Å resolution. Proc Natl 
+RP, Saul F (1974) The three-dimensional structure of the Fab′ fragment of a human myeloma
+immunoglobulin at 2.0-Å resolution. Proc Natl
 Acad Sci USA 71(9):3440–3444
 	 6.	Chiu ML, Goulet DR, Teplyakov A, Gilliland
 
-structure of a human IgA1 immunoglobulin. 
+structure of a human IgA1 immunoglobulin.
 ## IV. Streptococcal IgA1 protease, digestion,
-Fab and Fc fragments, and the complete amino 
-acid sequence of the alpha 1 heavy chain. J Biol 
+Fab and Fc fragments, and the complete amino
+acid sequence of the alpha 1 heavy chain. J Biol
 Chem 254(8):2865–2874
 
-GL (2019) Antibody structure and function: the basis for engineering therapeutics. 
+GL (2019) Antibody structure and function: the basis for engineering therapeutics.
 Antibodies (Basel) 8(4):55
 
-non-catalytic α-exosite binding region. J Mol 
+non-catalytic α-exosite binding region. J Mol
 Biol 397(4):1106–1118
 	20.	Doña V, Urrutia M, Bayardo M, Alzogaray
 
@@ -2752,324 +2750,324 @@ Biol 397(4):1106–1118
 org/10.1128/microbiolspec.aid-0012–2013.
 	 8.	Sundberg EJ, Mariuzza RA (2002) Molecular
 
-V, Goldbaum FA, Chirdo FG (2010) Single 
-domain antibodies are specially suited for 
-quantitative determination of gliadins under 
-denaturing conditions. J Agric Food Chem 
+V, Goldbaum FA, Chirdo FG (2010) Single
+domain antibodies are specially suited for
+quantitative determination of gliadins under
+denaturing conditions. J Agric Food Chem
 58(2):918–926
 	21.	Ewert S, Cambillau C, Conrath K, Plückthun
 
-recognition in antibody-antigen complexes. 
-In: Advances in protein chemistry [Internet]. 
-Elsevier [cited 2023 Sep 19]. pp 119–160. 
+recognition in antibody-antigen complexes.
+In: Advances in protein chemistry [Internet].
+Elsevier [cited 2023 Sep 19]. pp 119–160.
 https://linkinghub.elsevier.com/retrieve/pii/
 S0065323302610046
-	 9.	Hamers-Casterman 
-C, 
-Atarhouch 
-T, 
-Muyldermans S, Robinson G, Hammers C, 
-Songa EB et al (1993) Naturally occurring 
-antibodies devoid of light chains. Nature 
+	 9.	Hamers-Casterman
+C,
+Atarhouch
+T,
+Muyldermans S, Robinson G, Hammers C,
+Songa EB et al (1993) Naturally occurring
+antibodies devoid of light chains. Nature
 363(6428):446–448
 	10.	Muyldermans S (2013) Nanobodies: natural
 
-A (2002) Biophysical properties of camelid VHH 
-domains compared to those of human VH 3 
+A (2002) Biophysical properties of camelid VHH
+domains compared to those of human VH 3
 domains. Biochemistry 41(11):3628–3636
 	22.	Harmsen MM, De Haard HJ (2007) Properties,
 
-production, and applications of camelid single-domain antibody fragments. Appl Microbiol 
+production, and applications of camelid single-domain antibody fragments. Appl Microbiol
 Biotechnol 77(1):13–22
 	23.	Vu KB, Ghahroudi MA, Wyns L, Muyldermans
 
-single-domain antibodies. Annu Rev Biochem 
+single-domain antibodies. Annu Rev Biochem
 82:775–797
 	11.	De Genst E, Saerens D, Muyldermans S,
 
-S (1997) Comparison of llama VH sequences 
-from conventional and heavy chain antibodies. 
+S (1997) Comparison of llama VH sequences
+from conventional and heavy chain antibodies.
 Mol Immunol 34(16–17):1121–1131
 	24.	Muyldermans S, Baral TN, Retamozzo VC,
 
-Conrath K (2006) Antibody repertoire development in camelids. Dev Comp Immunol 
+Conrath K (2006) Antibody repertoire development in camelids. Dev Comp Immunol
 30(1–2):187–198
 	12.	Dumoulin M, Conrath K, Van Meirhaeghe A,
 
-De Baetselier P, De Genst E, Kinne J et al 
-(2009) Camelid immunoglobulins and nanobody technology. Vet Immunol Immunopathol 
+De Baetselier P, De Genst E, Kinne J et al
+(2009) Camelid immunoglobulins and nanobody technology. Vet Immunol Immunopathol
 128(1–3):178–183
 	25.	Wu TT, Johnson G, Kabat EA (1993) Length
 
-Meersman F, Heremans K, Frenken LGJ et 
-al (2002) Single-domain antibody fragments 
-with high conformational stability. Protein Sci 
+Meersman F, Heremans K, Frenken LGJ et
+al (2002) Single-domain antibody fragments
+with high conformational stability. Protein Sci
 11(3):500–515
 	13.	Hussack G, Hirama T, Ding W, MacKenzie R,
 
-distribution of CDRH3 in antibodies. Proteins 
+distribution of CDRH3 in antibodies. Proteins
 16(1):1–7
 	26.	Silva-Pilipich N, Smerdou C, Vanrell L (2021)
 
-Tanha J (2011) Engineered single-domain antibodies with high protease stability and thermal 
+Tanha J (2011) Engineered single-domain antibodies with high protease stability and thermal
 stability. PLoS One 6(11):e28218
 	14.	Skaff O, Law RH, Lupton CJ, Adams TE,
 
-In vitro and in vivo application of nanobodies 
-against viral and bacterial infections. Arch 
+In vitro and in vivo application of nanobodies
+against viral and bacterial infections. Arch
 Immunol Ther Exp 69(1):1–14
-	27.	Kabat EA, Wu TT (1991) Identical V region 
+	27.	Kabat EA, Wu TT (1991) Identical V region
 
-Huntington JA, Whisstock JC et al (2020) An 
-inhibitory antibody against conformational 
-change, applied to α1-antitrypsin. Nat 
+Huntington JA, Whisstock JC et al (2020) An
+inhibitory antibody against conformational
+change, applied to α1-antitrypsin. Nat
 Commun 11(1):5213
-	15.	Muyldermans S (2021) A guide to: nanobody 
+	15.	Muyldermans S (2021) A guide to: nanobody
 
-amino acid sequences and segments of sequences 
-in antibodies of different specificities: relative 
-contributions of VH and VL genes, minigenes, 
-and complementarity-determining regions to 
-binding of antibody-combining sites. J Immunol 
+amino acid sequences and segments of sequences
+in antibodies of different specificities: relative
+contributions of VH and VL genes, minigenes,
+and complementarity-determining regions to
+binding of antibody-combining sites. J Immunol
 147(5):1709–1719
 	28.	Chothia C, Lesk AM (1987) Canonical struc
 cloning and expression. FEBS J 288(7):2084–
 2102
 	16.	Jovčevska I, Muyldermans S (2020) The ther
 tures for the hypervariable regions of immunoglobulins. J Mol Biol 196(4):901–917
-	29.	Al-Lazikani B, Lesk AM, Chothia C (1997) 
+	29.	Al-Lazikani B, Lesk AM, Chothia C (1997)
 
-apeutic potential of nanobodies. BioDrugs 
+apeutic potential of nanobodies. BioDrugs
 34(1):11–26
 	17.	Harlow E, Lane D (1988) Antibodies: a labo
 Standard conformations for the canonical structures of immunoglobulins. J Mol Biol 273(4):
 927–948
-	30.	North B, Lehmann A, Dunbrack RL Jr (2011) 
+	30.	North B, Lehmann A, Dunbrack RL Jr (2011)
 
-ratory manual. Cold Spring Harbor Laboratory, 
+ratory manual. Cold Spring Harbor Laboratory,
 Cold Spring Harbor, 726 pp
 	18.	Koehler G, Milstein C (1975) Continuous cul
 A new clustering of antibody CDR loop conformations. J Mol Biol 406(2):228–256
-	31.	Lefranc MP, Pommié C, Ruiz M, Giudicelli 
+	31.	Lefranc MP, Pommié C, Ruiz M, Giudicelli
 
 tures of fused cells secreting antibody of predefined specificity. Nature 256(5517):495–497
 	19.	Kashyap AK, Steel J, Oner AF, Dietrich MA,
 
-V, Duroux P, Lingner C et al (2003) IMGT 
-unique numbering for immunoglobulin and T cell 
-receptor variable domains and Ig superfamily 
+V, Duroux P, Lingner C et al (2003) IMGT
+unique numbering for immunoglobulin and T cell
+receptor variable domains and Ig superfamily
 V-like domains. Dev Comp Immunol 27(1):
 55–77
-	32.	Lu X, Willuda J, Lee L, Valler M, Valler M, 
+	32.	Lu X, Willuda J, Lee L, Valler M, Valler M,
 
-Zhu X, Sun P-C et al (2008) Combinatorial 
-antibody libraries from survivors of the Turkish 
-H5N1 avian influenza outbreak for prophylactic and therapeutic applications. Proc Natl Acad 
+Zhu X, Sun P-C et al (2008) Combinatorial
+antibody libraries from survivors of the Turkish
+H5N1 avian influenza outbreak for prophylactic and therapeutic applications. Proc Natl Acad
 Sci 105(16):5986–5991
-	33.	Glanville J, Zhai W, Berka J, Telman D, Huerta 
+	33.	Glanville J, Zhai W, Berka J, Telman D, Huerta
 
-Sauer G et al (2009) Structural and biological 
-characterization of a human monoclonal antibody targeting the membrane-proximal domain 
-of connective tissue growth factor. J Biol Chem 
+Sauer G et al (2009) Structural and biological
+characterization of a human monoclonal antibody targeting the membrane-proximal domain
+of connective tissue growth factor. J Biol Chem
 284(4):2454–2462
 	46.	Sivasubramanian A, Sircar A, Chaudhury S,
 
-G, Mehta D et al (2009) Precise determination 
-of the diversity of a combinatorial antibody 
-library gives insight into the human germline 
+G, Mehta D et al (2009) Precise determination
+of the diversity of a combinatorial antibody
+library gives insight into the human germline
 repertoire. Proc Natl Acad Sci 106(48):20216–
 20221
 	34.	Bradbury ARM, Sidhu S, Dübel S, McCafferty
 
-Gray JJ (2009) Toward high-resolution homology modeling of antibody Fv regions and 
-application to antibody-antigen docking. 
+Gray JJ (2009) Toward high-resolution homology modeling of antibody Fv regions and
+application to antibody-antigen docking.
 Proteins 74(2):497–514
 	47.	Marks C, Deane CM (2020) Antibody molec
-J (2011) Beyond natural antibodies: the power 
-of in vitro display technologies. Nat Biotechnol 
+J (2011) Beyond natural antibodies: the power
+of in vitro display technologies. Nat Biotechnol
 29(3):245–254
 	35.	Marks JD, Hoogenboom HR, Bonnert TP,
 
-ular engineering: in silico tools. In: The 
-superfamily [Internet]. CRC Press [cited 2023 
+ular engineering: in silico tools. In: The
+superfamily [Internet]. CRC Press [cited 2023
 Sep 22]. pp 101–118. https://www.taylorfrancis.
 com/books/9780429402128/chapters/10.120
 1/9780429402128–6
-	48.	Dunbar J, Krawczyk K, Leem J, Baker T, Fuchs 
+	48.	Dunbar J, Krawczyk K, Leem J, Baker T, Fuchs
 
-McCafferty J, Griffiths AD, Winter G (1991) 
-By-passing immunization: human antibodies 
-from V-gene libraries displayed on phage. J Mol 
+McCafferty J, Griffiths AD, Winter G (1991)
+By-passing immunization: human antibodies
+from V-gene libraries displayed on phage. J Mol
 Biol 222(3):581–597
 	36.	Clackson T, Hoogenboom HR, Griffiths AD,
 
-A, Georges G et al (2014) SAbDab: the structural antibody database. Nucleic Acids Res 
+A, Georges G et al (2014) SAbDab: the structural antibody database. Nucleic Acids Res
 42(Database issue):D1140–D1146
 	49.	Adolf-Bryfogle J, Kalyuzhniy O, Kubitz M,
 
-Winter G (1991) Making antibody fragments 
+Winter G (1991) Making antibody fragments
 using phage display libraries. Nature 352(6336):
 624–628
 	37.	McCafferty J, Griffiths AD, Winter G, Chiswell
 
-Weitzner BD, Hu X, Jing X et al (2018) 
-RosettaAntibodyDesign (RAbD): a knowledgebased protein design framework for antibodies. 
+Weitzner BD, Hu X, Jing X et al (2018)
+RosettaAntibodyDesign (RAbD): a knowledgebased protein design framework for antibodies.
 PLoS Comput Biol 14(4):e1006112
 	50.	Berman HM, Westbrook J, Feng Z, Gilliland
 
-DJ (1990) Phage antibodies: filamentous 
-phage displaying antibody variable domains. 
+DJ (1990) Phage antibodies: filamentous
+phage displaying antibody variable domains.
 Nature 348(6301):552–554
-	38.	Almagro JC, Fransson J (2008) Humanization 
+	38.	Almagro JC, Fransson J (2008) Humanization
 
-G, Bhat TN, Weissig H et al (2000) The protein 
+G, Bhat TN, Weissig H et al (2000) The protein
 data bank. Nucleic Acids Res 28(1):235–242
-	51.	Li T, Pantazes RJ, Maranas CD (2014) 
+	51.	Li T, Pantazes RJ, Maranas CD (2014)
 
 of antibodies. Front Biosci 13(1):1619–1633
-	39.	Dukhovny D, Nussinov R, Wolfson HJ (2020) 
+	39.	Dukhovny D, Nussinov R, Wolfson HJ (2020)
 
-OptMAVEn: a new framework for the de novo 
-design of antibody variable regions. BMC 
+OptMAVEn: a new framework for the de novo
+design of antibody variable regions. BMC
 Bioinformatics 15(1):387
-	52.	Baran D, Pszolla MG, Lapidoth GD, Norn 
+	52.	Baran D, Pszolla MG, Lapidoth GD, Norn
 
-Computational prediction of protein-protein 
-interactions. In: Structural bioinformatics. 
-Methods in molecular biology, vol 2112. 
+Computational prediction of protein-protein
+interactions. In: Structural bioinformatics.
+Methods in molecular biology, vol 2112.
 Humana, New York, NY. pp 207–225
 	40.	Ferdous S, Martin ACR (2018) AbDb: anti
 
-C, Dym O, Unger T et al (2017) Principles 
-for computational design of binding antibodies. 
+C, Dym O, Unger T et al (2017) Principles
+for computational design of binding antibodies.
 Proc Natl Acad Sci 114(41):10900–10905
 	53.	Leaver-Fay A, Tyka M, Lewis SM, Lange OF,
 
-body structure database—a database of annotated 
-three-dimensional structures of antibodies. 
+body structure database—a database of annotated
+three-dimensional structures of antibodies.
 Database 2018:bay040
-	41.	Luo S, Su Y, Peng X, Wang S, Peng J, Ma J 
+	41.	Luo S, Su Y, Peng X, Wang S, Peng J, Ma J
 
-Thompson J, Jacak R et al (2011) ROSETTA3: 
-an object-oriented software suite for the simulation and molecular design of macromolecules. 
-In: Methods in enzymology. Academic Press 
+Thompson J, Jacak R et al (2011) ROSETTA3:
+an object-oriented software suite for the simulation and molecular design of macromolecules.
+In: Methods in enzymology. Academic Press
 [cited 2023 Sep 20]. pp 545–574. https://
 linkinghub.elsevier.com/retrieve/pii/B978012
 3812704000196
-	54.	Brooks BR, Brooks CL, Mackerell AD, Nilsson 
+	54.	Brooks BR, Brooks CL, Mackerell AD, Nilsson
 
-(2022) Antigen-specific antibody design and 
-optimization with diffusion-based generative 
-models [Internet]. bioRxiv; 2022 [cited 2023 
-Jul 14]. p. 2022.07.10.499518. Available from: 
+(2022) Antigen-specific antibody design and
+optimization with diffusion-based generative
+models [Internet]. bioRxiv; 2022 [cited 2023
+Jul 14]. p. 2022.07.10.499518. Available from:
 https://www.biorxiv.org/content/10.1101/
 2022.07.10.499518v1
-	42.	Al-Lazikani B, Lesk AM, Chothia C (2000) 
+	42.	Al-Lazikani B, Lesk AM, Chothia C (2000)
 
-L, Petrella RJ, Roux B et al (2009) CHARMM: 
-the biomolecular simulation program. J Comput 
+L, Petrella RJ, Roux B et al (2009) CHARMM:
+the biomolecular simulation program. J Comput
 Chem 30(10):1545–1614
-	55.	Kortkhonjia E, Brandman R, Zhou J, 
+	55.	Kortkhonjia E, Brandman R, Zhou J,
 
-Canonical structures for the hypervariable 
-regions of T cell αβ receptors. J Mol Biol 
+Canonical structures for the hypervariable
+regions of T cell αβ receptors. J Mol Biol
 295(4):979–995
 	43.	Lefranc M-P, Pommié C, Kaas Q, Duprat E,
 
-Alvarez-Cabrera H, Ferguson N, Raghunathan 
-G et al (2013) Probing antibody internal 
-dynamics with fluorescence anisotropy and 
+Alvarez-Cabrera H, Ferguson N, Raghunathan
+G et al (2013) Probing antibody internal
+dynamics with fluorescence anisotropy and
 molecular dynamics simulations. MAbs 5(2):
 306–322
-	56.	Yang H, Zhang Q, Kang H, Shen Y, Du X 
+	56.	Yang H, Zhang Q, Kang H, Shen Y, Du X
 
-Bosc N, Guiraudou D et al (2005) IMGT 
-standardized approach for IMGT/Domenene 
-delineation and IMGT Colliers de Perles for 
-antibody engineering and antibody humanization. 
-In: Molecular biology of b cells. Elsevier. pp 
+Bosc N, Guiraudou D et al (2005) IMGT
+standardized approach for IMGT/Domenene
+delineation and IMGT Colliers de Perles for
+antibody engineering and antibody humanization.
+In: Molecular biology of b cells. Elsevier. pp
 881–897. https://linkinghub.elsevier.com/
 retrieve/pii/B9780120536412500585
-	44.	Šali A, Blundell TL (1993) Comparative protein 
+	44.	Šali A, Blundell TL (1993) Comparative protein
 
-(2023) Prediction of antibody developability 
+(2023) Prediction of antibody developability
 using deep learning. Brief Bioinform 24(2):
 bbad023
-	57.	Kuroda D, Tsumoto K (2011) In silico 
+	57.	Kuroda D, Tsumoto K (2011) In silico
 
-modelling by satisfaction of spatial restraints. 
+modelling by satisfaction of spatial restraints.
 J Mol Biol 234(3):779–815
 	45.	Petrey D, Xiang Z, Tang CL, Xie L, Gimpelev M,
 
-mutagenesis of protein–protein interfaces: in 
+mutagenesis of protein–protein interfaces: in
 silico design of therapeutic antibodies with prolonged half-life. Proteins 81(4):704–714
 	58.	Chothia C, Novotný J, Bruccoleri R, Karplus M
 
-Mitros T et al (2003) Using multiple structure 
+Mitros T et al (2003) Using multiple structure
 alignments, fast model building, and energetic
 
 (1985) Domain association in immunoglobulin
 
-molecules: the packing of variable domains. 
+molecules: the packing of variable domains.
 J Mol Biol 186(3):651–663
-	59.	Dunbar J, Deane CM (2016) ANARCI: anti65.	Tjong H, Zhou HX (2008) Prediction of protein solubility from calculation of transfer free 
+	59.	Dunbar J, Deane CM (2016) ANARCI: anti65.	Tjong H, Zhou HX (2008) Prediction of protein solubility from calculation of transfer free
 energy. Biophys J 95(6):2601–2609
 	66.	Agrawal NJ, Helk B, Kumar S, Mody
 
 gen receptor numbering and receptor classification. Bioinformatics 32(2):298–300
 	60.	Li L, Chen S, Miao Z, Liu Y, Liu X, Xiao Z et
 
-N, Sathish  HA, Samra HS et al (2016) 
-Computational tool for the early screening of 
-monoclonal antibodies for their viscosities. Mabs 
+N, Sathish  HA, Samra HS et al (2016)
+Computational tool for the early screening of
+monoclonal antibodies for their viscosities. Mabs
 8(1):43–48
 	67.	Almagro JC, Teplyakov A, Luo J, Sweet RW,
 
-al (2019) AbRSA: A robust tool for antibody 
+al (2019) AbRSA: A robust tool for antibody
 numbering. Protein Sci 28(8):1524–1531
 	61.	Bennett NR, Watson JL, Ragotte RJ, Borst
 
-Kodangattil S, Hernandez-Guzman F et al 
-(2014) Second antibody modeling assessment 
+Kodangattil S, Hernandez-Guzman F et al
+(2014) Second antibody modeling assessment
 (AMA-II). Proteins 82(8):1553–1562
 	68.	Kovaltsuk A, Leem J, Kelm S, Snowden J,
 
-AJ, See DL, Weidle C et al (2025) Atomically 
-accurate de novo design of antibodies with 
-RFdiffusion [Internet]. bioRxiv; 2025 [cited 
-2025 Jun 18]. p. 2024.03.14.585103. Available 
+AJ, See DL, Weidle C et al (2025) Atomically
+accurate de novo design of antibodies with
+RFdiffusion [Internet]. bioRxiv; 2025 [cited
+2025 Jun 18]. p. 2024.03.14.585103. Available
 from: https://www.biorxiv.org/content/10.1
 101/2024.03.14.585103v2
 	62.	Watson JL, Juergens D, Bennett NR, Trippe
 
-Deane CM, Krawczyk K (2018) Observed 
-antibody space: a resource for data mining 
+Deane CM, Krawczyk K (2018) Observed
+antibody space: a resource for data mining
 next-generation sequencing of antibody repertoires. J Immunol 201(8):2502–2509
 	69.	Marks C, Hummer AM, Chin M, Deane
 
-BL, Yim J, Eisenach HE et al (2023) De novo 
-design of protein structure and function with 
+BL, Yim J, Eisenach HE et al (2023) De novo
+design of protein structure and function with
 RFdiffusion. Nature 620(7976):1089–1100
 	63.	Dauparas J, Anishchenko I, Bennett N, Bai H,
 
-CM 
-(2021) 
-Humanization 
-of 
-antibodies using a machine learning approach on 
-large-scale repertoire data. Bioinformatics 
+CM
+(2021)
+Humanization
+of
+antibodies using a machine learning approach on
+large-scale repertoire data. Bioinformatics
 37(22):4041–4047
 	70.	McCafferty J, Hoogenboom H, Chiswell D
 
-Ragotte RJ, Milles LF et al (2022) Robust deep 
-learning based protein sequence design using 
+Ragotte RJ, Milles LF et al (2022) Robust deep
+learning based protein sequence design using
 ProteinMPNN. Science 378(6615):49–56
 	64.	Tanford C (1961) Physical chemistry of mac
 
-(eds) (1996) Antibody engineering: a practical approach. Oxford University Press, Oxford, 
+(eds) (1996) Antibody engineering: a practical approach. Oxford University Press, Oxford,
 348 pp (Practical Approach Series)
 
-romolecules, First Edition. John Wiley & Sons 
+romolecules, First Edition. John Wiley & Sons
 Inc, New York, p. 710
 
 ## Chapter 3 Prediction of Protein Antigen Epitopes from Monoclonal Antibodies by In Silico Molecular Docking
@@ -3078,7 +3076,7 @@ Tânia Maria Manieri and Gabriela Massaro Barreiros
 
 ### 초록
 
-항체는 B 림프구가 분비하는 분자이며, 동형단백질(isotype) 중 IgG 형태가 가장 풍부하다. 단일클론항체(mAb)는 해당 수용체에 대해 높은 친화도와 특이성을 지닌 거대분자로, 다양한 작용 기전을 나타낼 수 있어 난치성 질환 치료를 위해 가장 활발히 연구되는 치료제다. 항원–항체 상호작용의 특성 분석은 항체의 작용과 효능을 이해하는 데 매우 중요하다. 생물정보학 도구의 지속적인 발전에 힘입어 이러한 분자를 평가하고 분석하는 데 인 실리코(in silico) 방법의 활용도가 날로 높아지고 있다. 이러한 방법을 통해 항체의 파라토프(paratope)와 항원의 에피토프(epitope), 그리고 항원과 항체 간의 최적 상호작용을 예측할 수 있다. 항원–항체 복합체의 최적 상호작용은 도킹(docking) 방법을 통해 수행할 수 있으며, 항체와 항원의 3차원 구조로부터 두 분자 간의 최적 결합 형태를 결정할 수 있다.
+항체는 B 림프구가 분비하는 분자이며 동형단백질(isotype) 중 IgG 형태가 가장 풍부하다. 단일클론항체(mAb)는 해당 수용체에 대해 높은 친화도와 특이성을 지닌 거대분자로, 다양한 작용 기전을 나타낼 수 있어 난치성 질환 치료를 위해 가장 활발히 연구되는 치료제다. 항원–항체 상호작용의 특성 분석은 항체의 작용과 효능을 이해하는 데 매우 중요하다. 생물정보학 도구의 지속적인 발전에 힘입어 이러한 분자를 평가하고 분석하는 데 인 실리코(in silico) 방법의 활용도가 날로 높아지고 있다. 이러한 방법을 통해 항체의 파라토프(paratope)와 항원의 에피토프(epitope), 그리고 항원과 항체 간의 최적 상호작용을 예측할 수 있다. 항원–항체 복합체의 최적 상호작용은 도킹(docking) 방법을 통해 수행할 수 있으며 항체와 항원의 3차원 구조로부터 두 분자 간의 최적 결합 형태를 결정할 수 있다.
 
 현재 사용 가능한 수많은 도구 중에서도 본 장에서는 학술 연구용 무료 플랫폼에 초점을 맞춘다. ABodyBuilder 플랫폼을 이용해 상동성 모델링으로 항체의 3차원 구조를 확보하는 과정부터 HADDOCK 2.4를 이용한 도킹에 이르기까지 상세히 기술한다. 마지막으로 LigPlot+ 소프트웨어를 사용하여 결합 잔기를 식별하는 방법론을 설명한다.
 
@@ -3086,23 +3084,23 @@ Tânia Maria Manieri and Gabriela Massaro Barreiros
 
 ### 1  서론
 
-항체는 B 림프구가 분비하는 분자이며, 세포막에 발현된 수용체와 동일한 항원 인식 부위를 갖는다. 항체는 Fab와 Fc라는 두 개의 단편으로 구성된 분자로 설명할 수도 있다. 항원 결합 단편(fragment antigen-binding)의 약자인 Fab 영역은 중쇄 및 경쇄 가변 도메인인 VH와 VL, 그리고 불변 도메인인 CH1과 CL로 이루어진다. 가변 도메인(Fv)은 7개의 영역으로 구성되는데, 그중 세 개는 상보성 결정 영역(CDR)이고 네 개는 골격 영역(FR)이라 부른다. CDR은 항원 결합 부위의 골격을 형성하여 항체 특이성에 기여한다. 골격 영역은 CDR이 형성하는 루프의 형태와 유연성에 영향을 줌으로써 항체의 특이성에 기여한다. Fc 영역은 항체의 이펙터 기능을 담당하며, 세포 수용체와 결합하는 부위다.
+항체는 B 림프구가 분비하는 분자이며 세포막에 발현된 수용체와 동일한 항원 인식 부위를 갖는다. 항체는 Fab와 Fc라는 두 개의 단편으로 구성된 분자로 설명할 수도 있다. 항원 결합 단편(fragment antigen-binding)의 약자인 Fab 영역은 중쇄 및 경쇄 가변 도메인인 VH와 VL, 그리고 불변 도메인인 CH1과 CL로 이루어진다. 가변 도메인(Fv)은 7개의 영역으로 구성되는데, 그중 세 개는 상보성 결정 영역(CDR)이고 네 개는 골격 영역(FR)이라 부른다. CDR은 항원 결합 부위의 골격을 형성하여 항체 특이성에 기여한다. 골격 영역은 CDR이 형성하는 루프의 형태와 유연성에 영향을 줌으로써 항체의 특이성에 기여한다. Fc 영역은 항체의 이펙터 기능을 담당하며 세포 수용체와 결합하는 부위다.
 
 항체의 구조와 작용을 규명할 수 있는 방법론은 이러한 분자의 개발 및 개량에 훌륭한 도구가 된다. 최근 수십 년 동안 컴퓨팅 역량이 기하급수적으로 증가함에 따라 항체와 같은 분자의 계산 최적화 기법 역시 눈부시게 발전했다. 이러한 맥락에서 에피토프, 파라토프와 같은 구조를 예측하고 항원과 항체 등 두 분자 간의 최적 결합 형태를 예측하는 인 실리코 도구들이 널리 활용되고 있다.
 
-파라토프는 항원과 직접 접촉하는 항체의 아미노산 잔기로 정의되며, 통상 골격 영역의 직접적인 관여와 함께 CDR 잔기들이 항원 결합에 참여한다. 반면 에피토프는 항원–항체 복합체가 형성될 때 항체와 접촉하는 항원 부위다.
+파라토프는 항원과 직접 접촉하는 항체의 아미노산 잔기로 정의되며 통상 골격 영역의 직접적인 관여와 함께 CDR 잔기들이 항원 결합에 참여한다. 반면 에피토프는 항원–항체 복합체가 형성될 때 항체와 접촉하는 항원 부위다.
 
-파라토프와 에피토프를 규명하면 항원–항체 상호작용에 관여하는 잔기를 식별하는 데 유용한 정보를 얻을 수 있으나, 이들 잔기 사이의 구체적인 상호작용 정보까지는 제공하지 못한다. 이러한 한계는 분자 도킹(molecular docking) 방법으로 극복할 수 있다. 분자 도킹을 활용하면 두 분자 간의 결합 인터페이스를 정밀하게 예측할 수 있다.
+파라토프와 에피토프를 규명하면 항원–항체 상호작용에 관여하는 잔기를 식별하는 데 유용한 정보를 얻을 수 있으나 이들 잔기 사이의 구체적인 상호작용 정보까지는 제공하지 못한다. 이러한 한계는 분자 도킹(molecular docking) 방법으로 극복할 수 있다. 분자 도킹을 활용하면 두 분자 간의 결합 인터페이스를 정밀하게 예측할 수 있다.
 
-도킹 알고리즘은 일반적으로 샘플링(sampling)과 채점(scoring)이라는 두 단계로 나뉜다. 샘플링 단계에서는 수천 개의 가능한 구조 형태(conformation)를 생성하며, 채점 단계에서는 이들 형태를 평가·분류하여 천연 구조 형태에 가장 가까운 것을 식별한다 [1].
+도킹 알고리즘은 일반적으로 샘플링(sampling)과 채점(scoring)이라는 두 단계로 나뉜다. 샘플링 단계에서는 수천 개의 가능한 구조 형태(conformation)를 생성하며 채점 단계에서는 이들 형태를 평가·분류하여 천연 구조 형태에 가장 가까운 것을 식별한다 [1].
 
-항체 전산 분석의 첫 번째 단계는 항체 서열을 매핑하는 것이다. 1차 뉴클레오타이드 서열을 데이터베이스 서열과 비교·평가하여 생식계열(germline) 서열과 대조함으로써 V(D)J 영역을 구분하고, 이를 통해 가변 체인의 골격 영역과 CDR을 결정한다. 아미노산 서열 분석을 통해서도 표준화된 참조 체계, 즉 번호 체계(numbering scheme)를 확립하여 가변 영역의 각 아미노산에 고유 식별자를 부여할 수 있다. 번호 체계는 항체 구조 내 각 잔기의 위치 정보를 제공하므로 CDR과 골격 영역을 신속하게 구분할 수 있게 해 준다 [2].
+항체 전산 분석의 첫 번째 단계는 항체 서열을 매핑하는 것이다. 1차 뉴클레오타이드 서열을 데이터베이스 서열과 비교·평가하여 생식계열(germline) 서열과 대조함으로써 V(D)J 영역을 구분하고 이를 통해 가변 체인의 골격 영역과 CDR을 결정한다. 아미노산 서열 분석을 통해서도 표준화된 참조 체계, 즉 번호 체계(numbering scheme)를 확립하여 가변 영역의 각 아미노산에 고유 식별자를 부여할 수 있다. 번호 체계는 항체 구조 내 각 잔기의 위치 정보를 제공하므로 CDR과 골격 영역을 신속하게 구분할 수 있게 해 준다 [2].
 
-항체 서열을 평가하는 데 사용할 수 있는 온라인 도구는 매우 많으며, 본 장에서 다룰 abYsis 도구 [3]도 그중 하나다. 이 도구에서는 서열에 IMGT [4] 등 널리 쓰이는 번호 체계가 자동으로 적용된 후 CDR과 잠재적인 번역 후 변형(PTM) 같은 중요 정보가 주석(annotation)으로 달린다. abYsis는 항체의 각 위치별 아미노산 잔기 빈도표를 제공하므로, 특정 위치에서 보기 드문 이례적인 잔기를 쉽게 확인할 수 있다 [3].
+항체 서열을 평가하는 데 사용할 수 있는 온라인 도구는 매우 많으며 본 장에서 다룰 abYsis 도구 [3]도 그중 하나다. 이 도구에서는 서열에 IMGT [4] 등 널리 쓰이는 번호 체계가 자동으로 적용된 후 CDR과 잠재적인 번역 후 변형(PTM) 같은 중요 정보가 주석(annotation)으로 달린다. abYsis는 항체의 각 위치별 아미노산 잔기 빈도표를 제공하므로 특정 위치에서 보기 드문 이례적인 잔기를 쉽게 확인할 수 있다 [3].
 
-수많은 모델링 및 예측 방법이 항체와 항원의 3차원 구조를 활용한다. 이러한 결정 구조 중 상당수는 단백질 데이터 은행(PDB)과 같은 데이터베이스에서 구할 수 있다. 실험 구조가 존재하지 않는 경우에는 분자의 아미노산 서열을 바탕으로 3차원 구조를 모델링할 수 있다. 항체의 경우 가변 도메인의 차이가 구조적·기능적 다양성을 결정하므로, 구조 예측의 대부분은 Fv 모델링을 기반으로 수행된다 [5]. 상동성 모델링으로 구조를 얻는 데 AlphaFold [6]나 Rosetta Antibody Protocol [7]을 사용할 수도 있지만, 본 장에서는 Fv 모델링을 통해 항체의 3차원 구조를 확보하는 도구로 ABodyBuilder 플랫폼을 사용한다. 이 알고리즘은 템플릿 모델 선택, 배향 예측, CDR 루프 모델링, 곁사슬 예측이라는 4가지 표준 단계를 따른다. 그런 다음 ABodyBuilder는 항체 구성 요소(예: CDRL3 루프)가 특정 평균 제곱근 편차(RMSD) 임계값 이내로 모델링될 확률을 모델의 '신뢰도(confidence)'로 제시한다. 또한 체외(in vitro) 개발 과정에서 문제를 일으키는 것으로 알려진 구조 모티프를 모델 내에서 탐지하여 표시해 준다 [8]. 분자 도킹을 수행하려면 도킹 알고리즘의 요구 조건에 맞게 구조를 정비해야 한다.
+수많은 모델링 및 예측 방법이 항체와 항원의 3차원 구조를 활용한다. 이러한 결정 구조 중 상당수는 단백질 데이터 은행(PDB)과 같은 데이터베이스에서 구할 수 있다. 실험 구조가 존재하지 않는 경우에는 분자의 아미노산 서열을 바탕으로 3차원 구조를 모델링할 수 있다. 항체의 경우 가변 도메인의 차이가 구조적·기능적 다양성을 결정하므로 구조 예측의 대부분은 Fv 모델링을 기반으로 수행된다 [5]. 상동성 모델링으로 구조를 얻는 데 AlphaFold [6]나 Rosetta Antibody Protocol [7]을 사용할 수도 있지만 본 장에서는 Fv 모델링을 통해 항체의 3차원 구조를 확보하는 도구로 ABodyBuilder 플랫폼을 사용한다. 이 알고리즘은 템플릿 모델 선택, 배향 예측, CDR 루프 모델링, 곁사슬 예측이라는 4가지 표준 단계를 따른다. 그런 다음 ABodyBuilder는 항체 구성 요소(예: CDRL3 루프)가 특정 평균 제곱근 편차(RMSD) 임계값 이내로 모델링될 확률을 모델의 '신뢰도(confidence)'로 제시한다. 또한 체외(in vitro) 개발 과정에서 문제를 일으키는 것으로 알려진 구조 모티프를 모델 내에서 탐지하여 표시해 준다 [8]. 분자 도킹을 수행하려면 도킹 알고리즘의 요구 조건에 맞게 구조를 정비해야 한다.
 
-예를 들어 많은 도킹 알고리즘이 항체 구조를 두 개의 분리된 체인(중쇄와 경쇄)으로 인식하지 못하므로, 두 체인을 단일 서열로 재번호 부여해야 한다. 본 장에서는 도킹을 위해 구조를 전처리하는 도구로 PDBtools와 PyMOL을 사용한다. PDBtools는 PDB 파일을 유연하게 조작할 수 있는 온라인 도구다. pdb-tools 패키지의 40여 개 개별 도구를 조합하여 활용할 수 있는 그래픽 인터페이스를 제공한다. 처리된 결과 PDB 파일은 온라인에서 바로 확인하고 다운로드할 수 있다 [9]. PyMOL 분자 그래픽 시스템(버전 2.0 Schrödinger, LLC)은 Python 프로그래밍 언어로 작성된 프로그램으로, 구조 데이터의 시각화, 해석 및 분석에 널리 활용된다.
+예를 들어 많은 도킹 알고리즘이 항체 구조를 두 개의 분리된 체인(중쇄와 경쇄)으로 인식하지 못하므로 두 체인을 단일 서열로 재번호 부여해야 한다. 본 장에서는 도킹을 위해 구조를 전처리하는 도구로 PDBtools와 PyMOL을 사용한다. PDBtools는 PDB 파일을 유연하게 조작할 수 있는 온라인 도구다. pdb-tools 패키지의 40여 개 개별 도구를 조합하여 활용할 수 있는 그래픽 인터페이스를 제공한다. 처리된 결과 PDB 파일은 온라인에서 바로 확인하고 다운로드할 수 있다 [9]. PyMOL 분자 그래픽 시스템(버전 2.0 Schrödinger, LLC)은 Python 프로그래밍 언어로 작성된 프로그램으로, 구조 데이터의 시각화, 해석 및 분석에 널리 활용된다.
 
 도킹에는 강체 도킹(rigid docking), 반유연 도킹(semi-flexible docking), 유연 도킹(flexible docking)의 세 가지 유형이 있다. 강체 도킹에서는 두 구조가 모두 고정된 형태, 즉 단단한 분자로 유지되므로 결합 과정에서 구조적 자유도를 반영하기 어렵다. 반유연 도킹에서는 항체는 단단한 구조로 고정되고 항원만 유연하게 움직인다. 유연 도킹에서는 상호작용 시 두 단백질 구조가 모두 유연하게 변화한다. 본 장에서는 유연 도킹 도구인 HADDOCK을 사용한다. HADDOCK [10, 11](High Ambiguity Driven biomolecular DOCKing)은 단백질 도킹 모델링에 널리 쓰이는 소프트웨어다. 핵자기공명(NMR) 분광학 데이터, 부위지정 돌연변이, 구조 정보 등 실험 및 이론 정보를 활용하여 단백질 간 상호작용을 예측한다. HADDOCK은 다양한 구조 형태의 단백질에 대해 여러 무작위 초기 포즈(pose)를 생성한 뒤, 구조적 유사도를 바탕으로 이들 포즈를 정밀화(refinement)하고 군집화(clustering)한다.
 
@@ -3112,7 +3110,7 @@ Tânia Maria Manieri and Gabriela Massaro Barreiros
 
 ### 2  재료
 
-항체 서열 번호를 부여하고 CDR 영역을 구분하기 위해 다음 웹 주소에서 온라인으로 이용 가능한 abYsis 플랫폼을 사용한다: http://www.abysis.org/abysis/. 서열 입력은 아미노산 서열 또는 뉴클레오타이드 서열로 할 수 있으며, 가변 경쇄와 가변 중쇄 분석은 각각 개별적으로 수행해야 한다. 본 장에서 사용하는 번호 체계는 IMGT 번호 체계다.
+항체 서열 번호를 부여하고 CDR 영역을 구분하기 위해 다음 웹 주소에서 온라인으로 이용 가능한 abYsis 플랫폼을 사용한다: http://www.abysis.org/abysis/. 서열 입력은 아미노산 서열 또는 뉴클레오타이드 서열로 할 수 있으며 가변 경쇄와 가변 중쇄 분석은 각각 개별적으로 수행해야 한다. 본 장에서 사용하는 번호 체계는 IMGT 번호 체계다.
 
 #### 2.1  항체 서열 분석
 
@@ -3168,7 +3166,7 @@ HADDOCK 플랫폼에서 도킹을 수행하려면 플랫폼 튜토리얼에 설�
 
 4.	 최종 파일은 “Final output” 섹션에서 다운로드할 수 있다.
 
-1.	 도킹 알고리즘은 두 개의 분리된 체인으로 구성된 구조를 인식하지 못하며, 항체에서 흔히 쓰이는 삽입 서열의 문자 포함 번호 매김(숫자 + 문자)도 인식하지 못한다. 따라서 상동성 모델링으로 얻은 구조나 데이터베이스에서 얻은 구조는 번호를 다시 매겨야 한다. 이를 위해 PDBtools 플랫폼에 접속한다: https://wenmr.science.uu.nl/pdbtools/submit;
+1.	 도킹 알고리즘은 두 개의 분리된 체인으로 구성된 구조를 인식하지 못하며 항체에서 흔히 쓰이는 삽입 서열의 문자 포함 번호 매김(숫자 + 문자)도 인식하지 못한다. 따라서 상동성 모델링으로 얻은 구조나 데이터베이스에서 얻은 구조는 번호를 다시 매겨야 한다. 이를 위해 PDBtools 플랫폼에 접속한다: https://wenmr.science.uu.nl/pdbtools/submit;
 
 3.3.2  항체 구조 설정
 
@@ -3192,17 +3190,17 @@ HADDOCK 플랫폼에서 도킹을 수행하려면 플랫폼 튜토리얼에 설�
 
 6.	 매개변수는 기본값으로 설정된다. “Next”를 클릭한다;
 
-7.	 Molecule 1: 활성 잔기의 번호를 “Active residues” 필드에 입력한다. 활성 잔기는 이전에 정의된(“Antibody sequence analysis”, 단계 5) 모든 CDR의 구성 잔기이다. 도킹을 위해 번호를 다시 매긴 뒤의 잔기 번호를 확인하고, 쉼표로 구분하여 모든 잔기 번호를 입력한다;
+7.	 Molecule 1: 활성 잔기의 번호를 “Active residues” 필드에 입력한다. 활성 잔기는 이전에 정의된(“Antibody sequence analysis”, 단계 5) 모든 CDR의 구성 잔기이다. 도킹을 위해 번호를 다시 매긴 뒤의 잔기 번호를 확인하고 쉼표로 구분하여 모든 잔기 번호를 입력한다;
 
 8.	 Molecule 1: “Automatically define passive residues around the active residues” 버튼을 비활성화하도록 클릭한다;
 
-9.	 Molecule 2: 에피토프에 대한 정보가 없으므로, “Active residues” 필드를 비워 둔다;
+9.	 Molecule 2: 에피토프에 대한 정보가 없으므로 “Active residues” 필드를 비워 둔다;
 
 10.	 Molecule 2: “Automatically define surface residues as passive” 스위치를 켜도록 클릭한다. “Automatically define passive residues around the active residues” 버튼이 자동으로 비활성화된다;
 
 11.	 다른 매개변수는 기본값으로 설정된다. “Next”를 클릭한다;
 
-12.	 에피토프를 정의하지 않았고 전체 표면을 선택했으므로, 샘플링을 증가시켜야 한다. 이를 위해 “Sampling parameters” 탭을 확장하고 다음 매개변수를 설정한다:
+12.	 에피토프를 정의하지 않았고 전체 표면을 선택했으므로 샘플링을 증가시켜야 한다. 이를 위해 “Sampling parameters” 탭을 확장하고 다음 매개변수를 설정한다:
 
 i.	 강체 도킹 구조 수: 10 000;
 
@@ -3222,7 +3220,7 @@ iv.	 분석할 구조 수: 400.
 
 17.	 얻은 모델은 FCC 기준을 사용하여 클러스터로 분류하여 선택되었다. 얻은 복합체는 Pymol에서 시각화할 수 있다(참고 6 참조).
 
-에피토프의 결정은 도킹 단계에서 얻은 복합체의 평가를 통해 이루어진다. 이를 위해 클러스터로 분류된 복합체를 평가하며, 얻은 모델 중 가장 좋은 분류를 받은 것이 어떤 모델인지를 확인한다.
+에피토프의 결정은 도킹 단계에서 얻은 복합체의 평가를 통해 이루어진다. 이를 위해 클러스터로 분류된 복합체를 평가하며 얻은 모델 중 가장 좋은 분류를 받은 것이 어떤 모델인지를 확인한다.
 
 #### 3.4  에피토프와
 파라토프의
@@ -3236,12 +3234,12 @@ iv.	 분석할 구조 수: 400.
 
 4.	 파일이 선택되면 “DIMPLOT”(참고 7 참조) 탭을 클릭하고 “Run”을 클릭한다;
 
-5.	 기본적으로 체인 A는 항체를 나타내고, 체인 B는 항원을 나타낸다.
+5.	 기본적으로 체인 A는 항체를 나타내고 체인 B는 항원을 나타낸다.
 
-6.	 클러스터로 분류된 모든 복합체를 평가한다. 체인 B에 표시된 잔기, 즉 항체와 결합하는 잔기(에피토프)를 적어 둔다. 확인된 잔기의 빈도를 평가하고, 에피토프의 구성 잔기를 결정할 수 있도록 절단 빈도(cutoff frequency)를 정의한다.
+6.	 클러스터로 분류된 모든 복합체를 평가한다. 체인 B에 표시된 잔기, 즉 항체와 결합하는 잔기(에피토프)를 적어 둔다. 확인된 잔기의 빈도를 평가하고 에피토프의 구성 잔기를 결정할 수 있도록 절단 빈도(cutoff frequency)를 정의한다.
 ### 4  참고
 
-1.	 온라인 도구는 빠르게 업데이트되고 있다. 실험을 시작하기 전에 업데이트 여부를 항상 확인할 것을 권장한다. 이 장을 작성하는 동안 도구가 업데이트되었으며, https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabpred/abodybuilder2/에서 확인할 수 있다.
+1.	 온라인 도구는 빠르게 업데이트되고 있다. 실험을 시작하기 전에 업데이트 여부를 항상 확인할 것을 권장한다. 이 장을 작성하는 동안 도구가 업데이트되었으며 https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabpred/abodybuilder2/에서 확인할 수 있다.
 
 2.	 상동성 모델링으로 얻은 항체 구조에서는 잔기가 누락될 수 있다. 따라서 상동성 정렬 후 얻은 구조의 아미노산 서열을 항체의 원래 아미노산 서열과 비교하여 모든 잔기가 올바른지 확인하는 것이 중요하다.
 
@@ -3253,7 +3251,7 @@ iv.	 분석할 구조 수: 400.
 
 – 항체 PDB 파일을 연다;
 
-– 명령줄에 “renumber chain H”를 입력하여 중쇄의 번호를 다시 매긴다. 체인은 1부터 마지막 잔기까지 다시 번호 매겨진다(예: 1부터 122까지). 경쇄의 번호를 다시 매기려면 중쇄의 마지막 잔기 다음 번호부터 시작해야 한다(예시에서 123부터). 경쇄의 번호를 다시 매기려면 “renumber chain L, X” 명령을 입력하고, “X”를 중쇄의 마지막 잔기 다음 번호로 대체한다(예: renumber chain L, 123);
+– 명령줄에 “renumber chain H”를 입력하여 중쇄의 번호를 다시 매긴다. 체인은 1부터 마지막 잔기까지 다시 번호 매겨진다(예: 1부터 122까지). 경쇄의 번호를 다시 매기려면 중쇄의 마지막 잔기 다음 번호부터 시작해야 한다(예시에서 123부터). 경쇄의 번호를 다시 매기려면 “renumber chain L, X” 명령을 입력하고 “X”를 중쇄의 마지막 잔기 다음 번호로 대체한다(예: renumber chain L, 123);
 
 – 수정된 PDB 구조를 저장하려면 “File” → “Export Molecule”을 선택한다. PDB 형식을 선택하고 번호를 다시 매긴 분자를 대상 폴더에 저장한다.
 
@@ -3291,7 +3289,7 @@ Esam Tolba Abualrous, Wade Miller and Daniel Andrew Cannon
 
 ### 초록
 
-이 장은 특정 표적에 대한 항체의 친화도를 향상시키기 위해 계산 알고리즘을 활용하는 방법에 대한 개요를 제공하는 것을 목적으로 한다. 대부분의 경우 구조 정보가 필요하지만, 필요한 정보는 항상 이용 가능하지 않다. 여기서는 항체의 아포 구조나 복합체 구조가 알려지지 않은 시나리오를 독자에게 안내하는 하향식 접근법을 취한다. 이 장의 초점은 계산 도구와 워크플로를 사용하여 항체 친화도 성숙 과정에서 발생할 수 있는 한계를 해결하고, 바람직한 특성을 가진 친화도 성숙 항체 변이를 찾아내는 방법에 있다. 항체 구조 예측 개요부터 시작하여 항체–항원 복합체 예측, 항체 친화도, 안정성, 개발 가능성을 다루고, 마지막으로 항체 계산 설계를 위한 지침과 모범 사례로 마무리한다.
+이 장은 특정 표적에 대한 항체의 친화도를 향상시키기 위해 계산 알고리즘을 활용하는 방법에 대한 개요를 제공하는 것을 목적으로 한다. 대부분의 경우 구조 정보가 필요하지만 필요한 정보는 항상 이용 가능하지 않다. 여기서는 항체의 아포 구조나 복합체 구조가 알려지지 않은 시나리오를 독자에게 안내하는 하향식 접근법을 취한다. 이 장의 초점은 계산 도구와 워크플로를 사용하여 항체 친화도 성숙 과정에서 발생할 수 있는 한계를 해결하고 바람직한 특성을 가진 친화도 성숙 항체 변이를 찾아내는 방법에 있다. 항체 구조 예측 개요부터 시작하여 항체–항원 복합체 예측, 항체 친화도, 안정성, 개발 가능성을 다루고 마지막으로 항체 계산 설계를 위한 지침과 모범 사례로 마무리한다.
 
 핵심어  항체 공학, 친화도 성숙, 계산적 단백질 설계, 인 실리코 돌연변이, 단백질–단백질 도킹, 단백질 구조 예측, 항체 개발 가능성
 
@@ -3300,61 +3298,59 @@ Esam Tolba Abualrous, Wade Miller and Daniel Andrew Cannon
 성공적인 치료용 항체의 개발은 효능, 개발 가능성, 안전성과 관련된 여러 측면을 신중하게 고려해야 한다 [1–6]. 항체가 적중 생성(hit generation)부터 리드 확인(lead identification)과 리드 최적화(lead optimization)를 거쳐 전임상 실험과 임상 시험에 이르는 여정 중, 여러 특성이 최적화되어야 한다. 친화도, Fc 이펙터 기능, 약동학적 특성, 열안정성, 응집 경향, 화학적 안정성, 그리고 체외 면역원성 같은 특성들 사이의 적절한 균형을 찾는 것은 상당한 자원과 시간을 요구한다 [2, 7].
 #### 2.2  항체–항원 복합체 구조 예측
 
-공개된 항체 구조의 대다수는 항원과 복합체를 이루는 형태이며, 약 10,000개 중 약 8,400개이다. 항원의 종류는 단백질에서 펩타이드, 핵산, 당류 등 다양하지만, 이 구조들에서 항원의 대다수는 단백질(약 7,200개)이다.
+공개된 항체 구조의 대다수는 항원과 복합체를 이루는 형태이며 약 10,000개 중 약 8,400개이다. 항원의 종류는 단백질에서 펩타이드, 핵산, 당류 등 다양하지만 이 구조들에서 항원의 대다수는 단백질(약 7,200개)이다.
 
 2.2.1  항체–항원 복합체 구조
 
-항체가 표적과 결합하는 것은 주로 CDR 상호작용을 통해 이루어지며, 수소 결합, 염교(salt-bridge), π–π 스태킹, π-카티온 상호작용, 비특이적 소수성 상호작용 등의 분자간 상호작용의 조합에 의해 촉진된다. 항체가 표적에 결합하는 힘의 종류는 에피토프(epitope)의 아미노산 구성과 기하학적 배열에 따라 달라지며, 더 나은 형태와 물리화학적 상보성이 더 강하고 안정적인 결합을 유도한다.
+항체가 표적과 결합하는 것은 주로 CDR 상호작용을 통해 이루어지며 수소 결합, 염교(salt-bridge), π–π 스태킹, π-카티온 상호작용, 비특이적 소수성 상호작용 등의 분자간 상호작용의 조합에 의해 촉진된다. 항체가 표적에 결합하는 힘의 종류는 에피토프(epitope)의 아미노산 구성과 기하학적 배열에 따라 달라지며 더 나은 형태와 물리화학적 상보성이 더 강하고 안정적인 결합을 유도한다.
 
 항체 구조 자체와 마찬가지로, 항체–항원 복합체 구조를 확보할 수 없다면 예측이 필요하다. 일반적으로 단백질 복합체 구조를 모델링할 때는 단백질–단백질 도킹(protein–protein docking)이라는 기법을 활용한다.
 
-단백질–단백질 도킹의 목표는 두 개 이상 단백질로 이루어진 복합체에서 결합 상호작용을 정확히 예측하는 것이다. 일반적으로 모든 단백질–단백질 도킹 알고리즘에는 두 가지 핵심 측면이 있다: 구조적 샘플링과 생성된 구조의 점수 평가이다. 샘플링과 관련하여 가장 일반적인 방법은 템플릿 기반 샘플링과 탐색 기반 샘플링이다 [61]. 템플릿 기반 방법은 기존 구조를 활용하여 관심 결합 파트너를 기하학적 유사성에 따라 정렬한다. 탐색 기반(“자유”) 도킹 알고리즘은 반면 6차원 회전–구조 공간을 탐색하여 가능한 도킹 구조 집단을 생성한다. 구조적 탐색의 난이도를 단순화하기 위해 대부분의 사용 가능한 방법은 두 결합 파트너 구조를 정적 상태로 처리하는 강체 접근법을 사용한다. 대표적인 알고리즘으로는 PIPER [62], HADDOCK [63, 64], ZDOCK [65] 등이 있으며, 그 외에도 [66–68]이 있다. 실제로 단백질은 강체로 존재하지 않지만 [69], 이는 합리적인 가정으로 확인되었다 [70, 71]. 일부 알고리즘 [72, 73]은 단백질 유연성을 고려하여 구조 예측, 분자 동역학 또는 NMR과 같은 실험적 방법으로부터 유래한 결합 파트너의 구조 앙상블을 받아들이며, 일부는 템플릿 기반 탐색에만 적용될 수 있다 [74, 75]. 이 메서드들은 종종 유연하거나 앙상블 도킹 접근법으로 불린다. 구조적 탐색 이후 예측된 자세는 점수를 받는다. 많은 점수 평가 알고리즘이 존재하며 [61, 76–78], 각 알고리즘의 목표는 원래와 유사한 자세를 무관한 자세(디코이, decoy)보다 높은 순위로 매기는 것이다. 물론 각 점수 함수에는 미묘한 차이가 있지만, 일반적으로 결합 인터페이스에서 더 큰 3차원 형태와 화학적 상보성을 가진 자세에 더 좋은 점수를 부여하는 원칙을 따른다. 대부분의 경우 이 알고리즘들은 항체에 특화된 하위 루틴을 포함하여 항체의 비-CDR 영역을 마스킹하거나, CDR 루프가 인터페이스에 있는 자세를 더 유리하게 평가하거나 둘 다 수행한다. 항체–항원 복합체를 예측할 때는 일반적으로 이 하위 루틴이나 필터를 호출할 것을 권장한다.
+단백질–단백질 도킹의 목표는 두 개 이상 단백질로 이루어진 복합체에서 결합 상호작용을 정확히 예측하는 것이다. 일반적으로 모든 단백질–단백질 도킹 알고리즘에는 두 가지 핵심 측면이 있다: 구조적 샘플링과 생성된 구조의 점수 평가이다. 샘플링과 관련하여 가장 일반적인 방법은 템플릿 기반 샘플링과 탐색 기반 샘플링이다 [61]. 템플릿 기반 방법은 기존 구조를 활용하여 관심 결합 파트너를 기하학적 유사성에 따라 정렬한다. 탐색 기반(“자유”) 도킹 알고리즘은 반면 6차원 회전–구조 공간을 탐색하여 가능한 도킹 구조 집단을 생성한다. 구조적 탐색의 난이도를 단순화하기 위해 대부분의 사용 가능한 방법은 두 결합 파트너 구조를 정적 상태로 처리하는 강체 접근법을 사용한다. 대표적인 알고리즘으로는 PIPER [62], HADDOCK [63, 64], ZDOCK [65] 등이 있으며 그 외에도 [66–68]이 있다. 실제로 단백질은 강체로 존재하지 않지만 [69], 이는 합리적인 가정으로 확인되었다 [70, 71]. 일부 알고리즘 [72, 73]은 단백질 유연성을 고려하여 구조 예측, 분자 동역학 또는 NMR과 같은 실험적 방법으로부터 유래한 결합 파트너의 구조 앙상블을 받아들이며 일부는 템플릿 기반 탐색에만 적용될 수 있다 [74, 75]. 이 메서드들은 종종 유연하거나 앙상블 도킹 접근법으로 불린다. 구조적 탐색 이후 예측된 자세는 점수를 받는다. 많은 점수 평가 알고리즘이 존재하며 [61, 76–78], 각 알고리즘의 목표는 원래와 유사한 자세를 무관한 자세(디코이, decoy)보다 높은 순위로 매기는 것이다. 물론 각 점수 함수에는 미묘한 차이가 있지만 일반적으로 결합 인터페이스에서 더 큰 3차원 형태와 화학적 상보성을 가진 자세에 더 좋은 점수를 부여하는 원칙을 따른다. 대부분의 경우 이 알고리즘들은 항체에 특화된 하위 루틴을 포함하여 항체의 비-CDR 영역을 마스킹하거나, CDR 루프가 인터페이스에 있는 자세를 더 유리하게 평가하거나 둘 다 수행한다. 항체–항원 복합체를 예측할 때는 일반적으로 이 하위 루틴이나 필터를 호출할 것을 권장한다.
 
 2.2.2  단백질–단백질 도킹
 
-최근에는 랜덤 포레스트(random forest) [79, 80]나 그래프 신경망(graph neural network) [81]과 같은 기법을 활용하여 도킹 점수 함수의 정확도를 높이고자 하는 새로운 머신러닝 기반 방법이 보고되었다. 그러나 이러한 접근법은 종종 한계가 있다. 단백질 도킹은 본질적으로 많은 잘못된 구조를 생성하며, 이러한 방법이 학습된 데이터셋은 불가피하게 심하게 왜곡되어 있어 후속 보강이 필요하다 [82]. 따라서 머신러닝 방법의 가장 성공적인 적용은 주로 구조 예측 자체, 특히 딥러닝(deep learning)을 통한 것임은 놀라운 일이 아니다 [51, 83]. AlphaFold2의 확장인 AlphaFold-multimer [83]는 결합 파트너의 공동 폴딩(co-folding)을 통해 항체와 항원 복합체 구조를 예측할 수 있으며, AlphaFold3, Chai-1, DiffDock-PP [84]는 확산 생성 모델(diffusion generative model)을 활용하여 단백질 복합체를 예측한다. 또한 EQUIDOCK [85]과 Sverrisson et al.이 개발한 물리학 기반 딥 신경망 강체 단백질 도킹 알고리즘 [86]은 전통적인 강체 도킹 접근법과 일부 유사하며, 핵심 차이점은 전통적인 빠른 푸리에 변환 방법이 확산 모델이나 새로운 신경망으로 대체된다는 것이다.
+최근에는 랜덤 포레스트(random forest) [79, 80]나 그래프 신경망(graph neural network) [81]과 같은 기법을 활용하여 도킹 점수 함수의 정확도를 높이고자 하는 새로운 머신러닝 기반 방법이 보고되었다. 그러나 이러한 접근법은 종종 한계가 있다. 단백질 도킹은 본질적으로 많은 잘못된 구조를 생성하며 이러한 방법이 학습된 데이터셋은 불가피하게 심하게 왜곡되어 있어 후속 보강이 필요하다 [82]. 따라서 머신러닝 방법의 가장 성공적인 적용은 주로 구조 예측 자체, 특히 딥러닝(deep learning)을 통한 것임은 놀라운 일이 아니다 [51, 83]. AlphaFold2의 확장인 AlphaFold-multimer [83]는 결합 파트너의 공동 폴딩(co-folding)을 통해 항체와 항원 복합체 구조를 예측할 수 있으며 AlphaFold3, Chai-1, DiffDock-PP [84]는 확산 생성 모델(diffusion generative model)을 활용하여 단백질 복합체를 예측한다. 또한 EQUIDOCK [85]과 Sverrisson et al.이 개발한 물리학 기반 딥 신경망 강체 단백질 도킹 알고리즘 [86]은 전통적인 강체 도킹 접근법과 일부 유사하며 핵심 차이점은 전통적인 빠른 푸리에 변환 방법이 확산 모델이나 새로운 신경망으로 대체된다는 것이다.
 
-그러나 모든 ML/AI 방법과 마찬가지로 충분히 고품질의 학습 데이터의 가용성이 성능에 결정적인 역할을 한다. 따라서 초기 예측은 매우 유망하지만, 분자 동역학 시뮬레이션이나 de novo 루프 정제와 같은 추가 정제 기법이 모델 품질을 향상시키기 위해 필요할 수 있다 [79–82].
-
+그러나 모든 ML/AI 방법과 마찬가지로 충분히 고품질의 학습 데이터의 가용성이 성능에 결정적인 역할을 한다. 따라서 초기 예측은 매우 유망하지만 분자 동역학 시뮬레이션이나 de novo 루프 정제와 같은 추가 정제 기법이 모델 품질을 향상시키기 위해 필요할 수 있다 [79–82].
 
 2.2.3  단백질 복합체 예측을 위한 머신러닝 방법
 
-이러한 하이브리드 워크플로우는 전통적인 단백질–단백질 도킹 방법의 일부 요소와 ML 방법의 요소를 결합하며, 예를 들어 AlphaFold2를 포함한다. ML 방법은 클러스터링이나 자세의 재점수를 위해 전통적인 단백질–단백질 도킹 방법(예: ClusPro)에 의해 생성된 복합체를 정제하는 데 사용되었다 [87, 88]. 이러한 하이브리드 접근법은 현재 드물지만, 가까운 미래에 더 많이 등장할 가능성이 높다.
+이러한 하이브리드 워크플로우는 전통적인 단백질–단백질 도킹 방법의 일부 요소와 ML 방법의 요소를 결합하며 예를 들어 AlphaFold2를 포함한다. ML 방법은 클러스터링이나 자세의 재점수를 위해 전통적인 단백질–단백질 도킹 방법(예: ClusPro)에 의해 생성된 복합체를 정제하는 데 사용되었다 [87, 88]. 이러한 하이브리드 접근법은 현재 드물지만 가까운 미래에 더 많이 등장할 가능성이 높다.
 
 2.2.4  하이브리드 방법
 
-계산적 친화도 성숙의 목표는 표적 항원에 대한 결합 친화도를 높인 항체 변이체를 식별하는 것이다. 항체에 대한 대부분의 돌연변이는 표적에 대한 친화도를 조절할 때 중성 또는 유해한 결과를 초래하므로, 실험적 방법을 통한 항체 변이체의 망라적 열거와 테스트는 좋은 “히트율”을 반환하지 않는다. 계산적 방법을 사용하면 상대적으로 빠르고 저렴하게 대량의 변이체를 기획할 수 있으며, 돌연변이가 친화도에 미치는 상대적 영향을 평가하고, 이어서 돌연변이 탐색 공간을 좁힐 수 있다.
+계산적 친화도 성숙의 목표는 표적 항원에 대한 결합 친화도를 높인 항체 변이체를 식별하는 것이다. 항체에 대한 대부분의 돌연변이는 표적에 대한 친화도를 조절할 때 중성 또는 유해한 결과를 초래하므로 실험적 방법을 통한 항체 변이체의 망라적 열거와 테스트는 좋은 “히트율”을 반환하지 않는다. 계산적 방법을 사용하면 상대적으로 빠르고 저렴하게 대량의 변이체를 기획할 수 있으며 돌연변이가 친화도에 미치는 상대적 영향을 평가하고 이어서 돌연변이 탐색 공간을 좁힐 수 있다.
 
 #### 2.3  단백질 변이체
 
-계산적 친화도 성숙의 첫 단계는 항체와 항원 사이의 결합 인터페이스를 특성화하는 것이다. 명시적인 분자간 상호작용에 대한 구조적 검사는 유용한 출발점이다. 염교(salt-bridge), 수소 결합, π–π, π-카티온, 소수성 상호작용에 참여하는 측사슬을 가진 잔기(residue)는 일반적으로 돌연변이되어서는 안 된다. 이러한 상호작용은 표적 단백질에 대한 유리한 인력력을 수반하기 때문이다 [89]. 이는 종종 인 실리코(in silico) 알라닌 스캐닝(alanine scanning)을 통해 입증할 수 있으며, 각 순차적 부위가 알라닌으로 돌연변이된다 [31, 90, 91]. 이 유형의 실험에서 수소 결합 공여자(donor) 또는 수용체(acceptor), 또는 측사슬의 충전된 부분을 포함하는 잔기는 일반적으로 극성 잔기 측사슬로 대체되어, 결합을 주도하는 부위에서 결합 친화도의 상당한 손실을 초래한다. 반대로 일부 부위는 알라닌 돌연변이에 적합할 수 있으며, 이는 추가 기획의 잠재적 기회를 나타낸다. 다른 연구들은 체세포 과돌연변이(somatic hypermutation)를 돌연변이 부위와 돌연변이할 아미노산을 식별하는 템플릿으로 검토했다 [66, 92–94]. 일반적으로 항체–항원 인터페이스에 있거나 그 근처의 돌연변이가 가장 큰 영향을 미친다고 밝혀졌다. 이는 인터페이스에만 있는 돌연변이만이 친화도에 영향을 미친다는 의미는 아니다. 실제로 인터페이스에서 멀리 떨어진 돌연변이의 영향이 결합 특성에 크게 영향을 줄 수 있는 최근 연구들이 있으며, 많은 경우 VH–VL 상호작용과 유연성의 조절을 통해 작용한다 [95, 96]. 그러나 대부분의 계산적 변이체 생성 방법이 이러한 현상을 관찰하기 위해 필요한 큰 구조적 재배열이나 시간 규모를 샘플링하지 않으므로, 돌연변이는 일반적으로 항원과 인터페이스에 있는 부위를 대상으로 하는 것이 가장 적절하다.
+계산적 친화도 성숙의 첫 단계는 항체와 항원 사이의 결합 인터페이스를 특성화하는 것이다. 명시적인 분자간 상호작용에 대한 구조적 검사는 유용한 출발점이다. 염교(salt-bridge), 수소 결합, π–π, π-카티온, 소수성 상호작용에 참여하는 측사슬을 가진 잔기(residue)는 일반적으로 돌연변이되어서는 안 된다. 이러한 상호작용은 표적 단백질에 대한 유리한 인력력을 수반하기 때문이다 [89]. 이는 종종 인 실리코(in silico) 알라닌 스캐닝(alanine scanning)을 통해 입증할 수 있으며 각 순차적 부위가 알라닌으로 돌연변이된다 [31, 90, 91]. 이 유형의 실험에서 수소 결합 공여자(donor) 또는 수용체(acceptor), 또는 측사슬의 충전된 부분을 포함하는 잔기는 일반적으로 극성 잔기 측사슬로 대체되어, 결합을 주도하는 부위에서 결합 친화도의 상당한 손실을 초래한다. 반대로 일부 부위는 알라닌 돌연변이에 적합할 수 있으며 이는 추가 기획의 잠재적 기회를 나타낸다. 다른 연구들은 체세포 과돌연변이(somatic hypermutation)를 돌연변이 부위와 돌연변이할 아미노산을 식별하는 템플릿으로 검토했다 [66, 92–94]. 일반적으로 항체–항원 인터페이스에 있거나 그 근처의 돌연변이가 가장 큰 영향을 미친다고 밝혀졌다. 이는 인터페이스에만 있는 돌연변이만이 친화도에 영향을 미친다는 의미는 아니다. 실제로 인터페이스에서 멀리 떨어진 돌연변이의 영향이 결합 특성에 크게 영향을 줄 수 있는 최근 연구들이 있으며 많은 경우 VH–VL 상호작용과 유연성의 조절을 통해 작용한다 [95, 96]. 그러나 대부분의 계산적 변이체 생성 방법이 이러한 현상을 관찰하기 위해 필요한 큰 구조적 재배열이나 시간 규모를 샘플링하지 않으므로 돌연변이는 일반적으로 항원과 인터페이스에 있는 부위를 대상으로 하는 것이 가장 적절하다.
 
 2.3.1  돌연변이 부위의 식별
 
-돌연변이 부위가 선택되면 그 안에서 돌연변이의 설계는 다양한 방식으로 수행될 수 있다. 파시모니우스 포화 돌연변이(parsimonious saturation mutagenesis), 즉 각 부위를 유전적으로 암호화된 모든 다른 아미노산으로 단일 돌연변이하는 방식은 종종 사용되며, 많은 가설을 빠르게 기획하고 평가할 수 있기 때문이다 [31]. MM-GBSA와 MM-PBSA와 같은 방법은 분자 역학(MM)과 암묵적 용매 모델(GBSA/PBSA)을 결합하여 특정 돌연변이가 친화도나 안정성에 미치는 영향을 예측한다 [97, 98]. 이 방법들은 일반적으로 돌연변이 후 단백질 골격의 구조적 변화를 광범위하게 샘플링하지 않으므로, 실험적 ∆∆G 값과의 상관관계가 낮은 경향이 있다 [99, 100]. 그러나 잔기 스캐닝 접근법과 실험적 친화도 간의 직접적인 정량적 비교 패러다임은 본질적으로 제한된 구조적 샘플링을 가진 방법에 너무 많은 부담을 주는 것일 수 있다. 소분자 약물 발견에서 리간드 도킹 점수는 일반적으로 결합 자유 에너지 값과 직접 비교하기보다는 화합물을 순위화하는 데 사용된다.
+돌연변이 부위가 선택되면 그 안에서 돌연변이의 설계는 다양한 방식으로 수행될 수 있다. 파시모니우스 포화 돌연변이(parsimonious saturation mutagenesis), 즉 각 부위를 유전적으로 암호화된 모든 다른 아미노산으로 단일 돌연변이하는 방식은 종종 사용되며 많은 가설을 빠르게 기획하고 평가할 수 있기 때문이다 [31]. MM-GBSA와 MM-PBSA와 같은 방법은 분자 역학(MM)과 암묵적 용매 모델(GBSA/PBSA)을 결합하여 특정 돌연변이가 친화도나 안정성에 미치는 영향을 예측한다 [97, 98]. 이 방법들은 일반적으로 돌연변이 후 단백질 골격의 구조적 변화를 광범위하게 샘플링하지 않으므로 실험적 ∆∆G 값과의 상관관계가 낮은 경향이 있다 [99, 100]. 그러나 잔기 스캐닝 접근법과 실험적 친화도 간의 직접적인 정량적 비교 패러다임은 본질적으로 제한된 구조적 샘플링을 가진 방법에 너무 많은 부담을 주는 것일 수 있다. 소분자 약물 발견에서 리간드 도킹 점수는 일반적으로 결합 자유 에너지 값과 직접 비교하기보다는 화합물을 순위화하는 데 사용된다.
 
 2.3.2  계산적 변이체 생성
 
 이러한 고처리량 접근법의 목표는 친화도가 낮은 화합물이나 변이체보다 높은 친화도의 화합물이나 변이체를 풍부하게 만드는 것이다. 이는 명백히 불리한 분자가 후속 실험이나 라이브러리에서 빠르게 스크리닝되어 제외될 수 있도록 한다.
 
-많은 인 실리코 변이체 생성 또는 잔기 스캐닝 방법이 있으며, 각각 특정한 강점과 약점이 있다 [46, 101–108]. 콘센서스 방식의 접근법 [109, 110]조차도 근본적으로 샘플링과 점수 평가의 한계에 의해 제한된다.
+많은 인 실리코 변이체 생성 또는 잔기 스캐닝 방법이 있으며 각각 특정한 강점과 약점이 있다 [46, 101–108]. 콘센서스 방식의 접근법 [109, 110]조차도 근본적으로 샘플링과 점수 평가의 한계에 의해 제한된다.
 
-최근 ML/AI 기법의 발전이 단백질 서열과 그 변이체로 확장되었으며, 단백질 언어 모델(protein language models, PLM)이 선도적인 접근법으로 부상했다. 대규모 언어 모델(LLM)이 생성 AI의 텍스트에 사용되는 것과 유사하게, PLM은 방대한 단백질 서열 데이터셋, 종종 자연 발생 단백질이나 항체 레퍼토리에서 유래한 데이터셋 [111–113]으로 학습된 신경망의 일종이다. 이 모델들은 복잡한 신경망 구조로 구축되어 있으며, 각 구조는 이러한 서열에 기반하여 수많은 파라미터를 계산하도록 설계된다. PLM은 CDRH3 루프와 같은 특정 단백질 영역에 적용되며, 관심 영역을 마스킹하고 학습된 서열 패턴에 기반하여 마스킹된 부위에 존재할 가능성이 높은 아미노산을 예측한다. 출력은 일반적으로 각 부위에서 가장 가능성이 높은 아미노산을 나타내는 확률 분포이다. 이 접근법은 자연스러운 서열 선례를 활용하여 현실적인 아미노산 예측을 가능하게 하면서도 가능성이 낮은 패턴을 제외한다. 그러나 고변이 영역에서는 여전히 과제가 남아 있으며, 이 방법들이 서열 기반이므로 단백질 인터페이스의 3차원 구조적 맥락이 부족하여 제안된 돌연변이가 특정 항원을 대상으로 하지 않는다는 한계가 있다.
+최근 ML/AI 기법의 발전이 단백질 서열과 그 변이체로 확장되었으며 단백질 언어 모델(protein language models, PLM)이 선도적인 접근법으로 부상했다. 대규모 언어 모델(LLM)이 생성 AI의 텍스트에 사용되는 것과 유사하게, PLM은 방대한 단백질 서열 데이터셋, 종종 자연 발생 단백질이나 항체 레퍼토리에서 유래한 데이터셋 [111–113]으로 학습된 신경망의 일종이다. 이 모델들은 복잡한 신경망 구조로 구축되어 있으며 각 구조는 이러한 서열에 기반하여 수많은 파라미터를 계산하도록 설계된다. PLM은 CDRH3 루프와 같은 특정 단백질 영역에 적용되며 관심 영역을 마스킹하고 학습된 서열 패턴에 기반하여 마스킹된 부위에 존재할 가능성이 높은 아미노산을 예측한다. 출력은 일반적으로 각 부위에서 가장 가능성이 높은 아미노산을 나타내는 확률 분포이다. 이 접근법은 자연스러운 서열 선례를 활용하여 현실적인 아미노산 예측을 가능하게 하면서도 가능성이 낮은 패턴을 제외한다. 그러나 고변이 영역에서는 여전히 과제가 남아 있으며 이 방법들이 서열 기반이므로 단백질 인터페이스의 3차원 구조적 맥락이 부족하여 제안된 돌연변이가 특정 항원을 대상으로 하지 않는다는 한계가 있다.
 
 2.3.3  친화도 성숙된 변이체를 식별하는 머신러닝 기반 방법
 
-잔기 스캐닝이나 머신러닝 기반 접근법은 특히 명확히 불리한 돌연변이를 설계 라이브러리에서 제거하는 목적을 가지고, 상대적으로 빠르게 많은 돌연변이 가설을 테스트하는 데 중요한 역할을 한다. 이 방법들의 상대적으로 낮은 계산 비용은 실험적 자유 에너지에 대한 정확성을 희생하는 대가로 얻어지므로, 종종 더 계산적으로 엄밀한 방법으로 돌연변이를 추가 평가하는 것이 신중하다. 계산적 자유 에너지 방법은 단백질의 안정성과 단백질–단백질 복합체의 결합 친화도를 예측하는 데 적용되어 왔으며, 실제로 적용된다 [31, 39, 114–118]. 단백질 친화도와 관련하여, 평균 힘 잠재(potential of mean force, PMF) 방법은 일반적으로 결합 파트너가 결합 상태에서 비결합 상태로 이동할 때 시스템의 에너지 변화를 계산함으로써 작동한다. 우산 샘플링(umbrella sampling) [119, 120]과 스티어드 분자 동역학(steered molecular dynamics) [121, 122]은 예를 들어 단백질 복합체의 결합 자유 에너지를 연구하는 데 각각 적용되어 왔다. 이러한 접근법의 과제는 결합 파트너의 충분한 분리를 허용하기 위해 큰 분자 동역학 시스템이 필요하며, 이는 복합체 상태에 비해 계산 비용을 크게 증가시킨다는 것이다. 또한 에너지의 수렴을 달성하기 위해 수백 개 수준의 여러 복제(replica)나 긴 시뮬레이션 시간이 필요하다. 연금술적 자유 에너지(alchemical free energy) 방법은 한편으로 단백질 돌연변이의 효과를 평가할 때 더 효율적이고 실용적일 수 있다. 이 방법에서는 관심 아미노산 측사슬이 부모 상태에서 돌연변이 상태로 중간체(람다 상태, lambda state라 불림) 시리즈를 통해 변환된다. 이 자유 에너지 섭동(free energy perturbation, FEP) 방법은 일반적으로 분자 동역학 시뮬레이션과 함께 사용되며, 때로는 돌연변이 중 발생할 수 있는 유도 적합 효과(induced-fit effects)를 수용하고 구조적 샘플링 효율을 향상시키기 위해 용질 온도 조절(replica-exchange with solute tempering, REST)과 같은 향상된 샘플링 방법과 결합된다 [123]. 슈뢰딩거의 FEP+와 같은 알케미컬 자유 에너지 방법은 단백질 돌연변이의 열 안정성 [39, 114, 115]과 단백질–단백질 친화도 [31, 116–118]의 자유 에너지 변화를 예측하는 데 광범위하게 적용되어 왔다. 최근 논문은 다양한 시스템과 돌연변이 유형에 걸쳐 FEP+의 상대적 친화도 예측 성능을 탐구했으며 [116], 수백 개의 유해, 중성, 친화도 향상 변이체에 걸쳐 실험 측정과 비교했을 때 1.5 kcal mol−1 미만의 오차를 보여주었다. 이러한 방법들은 잔기 스캐닝 기법의 샘플링 및 점수 평가 한계를 극복하는 데 유용하며, 합리적인 항체 친화도 성숙에 대한 정량적 통찰을 제공할 수 있다 [124, 125].
+잔기 스캐닝이나 머신러닝 기반 접근법은 특히 명확히 불리한 돌연변이를 설계 라이브러리에서 제거하는 목적을 가지고 상대적으로 빠르게 많은 돌연변이 가설을 테스트하는 데 중요한 역할을 한다. 이 방법들의 상대적으로 낮은 계산 비용은 실험적 자유 에너지에 대한 정확성을 희생하는 대가로 얻어지므로 종종 더 계산적으로 엄밀한 방법으로 돌연변이를 추가 평가하는 것이 신중하다. 계산적 자유 에너지 방법은 단백질의 안정성과 단백질–단백질 복합체의 결합 친화도를 예측하는 데 적용되어 왔으며 실제로 적용된다 [31, 39, 114–118]. 단백질 친화도와 관련하여, 평균 힘 잠재(potential of mean force, PMF) 방법은 일반적으로 결합 파트너가 결합 상태에서 비결합 상태로 이동할 때 시스템의 에너지 변화를 계산함으로써 작동한다. 우산 샘플링(umbrella sampling) [119, 120]과 스티어드 분자 동역학(steered molecular dynamics) [121, 122]은 예를 들어 단백질 복합체의 결합 자유 에너지를 연구하는 데 각각 적용되어 왔다. 이러한 접근법의 과제는 결합 파트너의 충분한 분리를 허용하기 위해 큰 분자 동역학 시스템이 필요하며 이는 복합체 상태에 비해 계산 비용을 크게 증가시킨다는 것이다. 또한 에너지의 수렴을 달성하기 위해 수백 개 수준의 여러 복제(replica)나 긴 시뮬레이션 시간이 필요하다. 연금술적 자유 에너지(alchemical free energy) 방법은 한편으로 단백질 돌연변이의 효과를 평가할 때 더 효율적이고 실용적일 수 있다. 이 방법에서는 관심 아미노산 측사슬이 부모 상태에서 돌연변이 상태로 중간체(람다 상태, lambda state라 불림) 시리즈를 통해 변환된다. 이 자유 에너지 섭동(free energy perturbation, FEP) 방법은 일반적으로 분자 동역학 시뮬레이션과 함께 사용되며 때로는 돌연변이 중 발생할 수 있는 유도 적합 효과(induced-fit effects)를 수용하고 구조적 샘플링 효율을 향상시키기 위해 용질 온도 조절(replica-exchange with solute tempering, REST)과 같은 향상된 샘플링 방법과 결합된다 [123]. 슈뢰딩거의 FEP+와 같은 알케미컬 자유 에너지 방법은 단백질 돌연변이의 열 안정성 [39, 114, 115]과 단백질–단백질 친화도 [31, 116–118]의 자유 에너지 변화를 예측하는 데 광범위하게 적용되어 왔다. 최근 논문은 다양한 시스템과 돌연변이 유형에 걸쳐 FEP+의 상대적 친화도 예측 성능을 탐구했으며 [116], 수백 개의 유해, 중성, 친화도 향상 변이체에 걸쳐 실험 측정과 비교했을 때 1.5 kcal mol−1 미만의 오차를 보여주었다. 이러한 방법들은 잔기 스캐닝 기법의 샘플링 및 점수 평가 한계를 극복하는 데 유용하며 합리적인 항체 친화도 성숙에 대한 정량적 통찰을 제공할 수 있다 [124, 125].
 
 2.3.4  단백질 변이체의 정량화
 
-계산적 친화도 성숙에서 종종 간과되는 핵심 고려사항은 돌연변이가 단백질 안정성에 미치는 영향이다. 실제로 표적 결합이 개선되더라도 열 안정성의 대가로 이루어질 수 있으며, 이는 용융 온도와 단백질이 올바르게 접히는 능력과 같은 특성에 영향을 미친다 [126, 127]. 따라서 안정성 계산은 항상 친화도 계산과 병행하여 수행되어야 하며, 단백질 안정성에 유해한 돌연변이는 제외되어야 한다.
+계산적 친화도 성숙에서 종종 간과되는 핵심 고려사항은 돌연변이가 단백질 안정성에 미치는 영향이다. 실제로 표적 결합이 개선되더라도 열 안정성의 대가로 이루어질 수 있으며 이는 용융 온도와 단백질이 올바르게 접히는 능력과 같은 특성에 영향을 미친다 [126, 127]. 따라서 안정성 계산은 항상 친화도 계산과 병행하여 수행되어야 하며 단백질 안정성에 유해한 돌연변이는 제외되어야 한다.
 
 친화도 향상 돌연변이를 리드 최적화 과정에 도입하면 잠재적으로 개발 가능성(developability) 프로파일이 악화되어, 안전성 문제로 인해 임상 단계 연구 중 실패 위험이 증가할 수 있다. 따라서 친화도 성숙된 항체의 인 실리코 개발 가능성 평가를 활용하여 잠재적인 문제를 식별하고 리드 후보를 위험 완화해야 한다. 친화도와 개발 가능성 간의 좋은 예는 MEDI-1912로, 이는 부모 항체 MEDI-578의 파지 디스플레이(phage display) 친화도 성숙 변이체 [128]로, 표적에 대한 결합 친화도가 10배 향상되었지만 이량체(dimer)와 더 높은 분자량 다량체(multimer)로 인한 매우 불량한 개발 가능성 프로파일을 보였다. 계산적 단백질 표면 분석에 따르면 MEDI-1912에 존재하지만 MEDI-578에는 없었던 세 개의 잔기가 응집(aggregation)을 주도하는 주요 원인이었다.
 
-
 2.4  추가 고려사항
 
-친화도 성숙 변이체에서 부모 항체로의 역돌연변이(back mutation)는 각 변이체에서 높은 성능의 크기 배제 크로마토그래피(HP-SEC) 유지 시간을 개선했다. Maier et al.이 개발한 AggScore 알고리즘 [129]은 각 변이체에 대해 보고된 HP-SEC 유지 시간과 매우 좋은 상관관계를 보여주며, 그림 2는 계산적 개발 가능성 알고리즘이 임상 연구 단계 전에 이러한 위험을 제거하고 더 일찍 불량한 개발 가능성 프로파일을 가진 항체 변이체를 식별할 잠재력을 입증한다.
+친화도 성숙 변이체에서 부모 항체로의 역돌연변이(back mutation)는 각 변이체에서 높은 성능의 크기 배제 크로마토그래피(HP-SEC) 유지 시간을 개선했다. Maier et al.이 개발한 AggScore 알고리즘 [129]은 각 변이체에 대해 보고된 HP-SEC 유지 시간과 매우 좋은 상관관계를 보여주며 그림 2는 계산적 개발 가능성 알고리즘이 임상 연구 단계 전에 이러한 위험을 제거하고 더 일찍 불량한 개발 가능성 프로파일을 가진 항체 변이체를 식별할 잠재력을 입증한다.
 
 ![](images/fig_p128_1_10122.png)
 
@@ -3368,75 +3364,73 @@ Esam Tolba Abualrous, Wade Miller and Daniel Andrew Cannon
 
 그림 3 일반적인 계산적 항체 친화도 성숙 캠페인의 주요 데이터(분홍), 방법(노랑), 출력(흰색) 흐름도. 데이터 가용성에 따라 사용자를 안내하기 위한 결정 트리가 표시됨.
 
-계산적 친화도 성숙 캠페인을 시작할 때는 조사 대상 시스템의 기존 실험 데이터를 먼저 탐색해야 한다. 최소 요구사항에는 고품질의 항체와 항원 서열 접근이 포함된다. 이 맥락에서 고품질 서열은 원하는 모델과 정확히 일치하고, 누락된 영역이 없으며, 이상적으로는 fasta 또는 csv와 같은 표준 서열 파일 형식이 아닌 Excel 스프레드시트 형태를 갖추는 것이다. X선 결정학(crystallography)이나 저온전자현미경(cryo-EM)과 같은 방법으로 얻은 실험적으로 결정된 구조의 존재는 매우 유리하며, 이상적으로는 자유 항체 또는 가급적 항체–항원 복합체 구조를 확보하는 것이 좋다. 특히 등온 적정 열량법(ITC)이나 등온 적정 형광법(ITF)을 통한 단백질 안정성, 또는 표면 플라즈몬 공명(SPR), 형광 편광/이방성(FP/FA) 및 관련 기법을 포함하는 친화도 기반 방법의 시험 결과는 매우 가치 있다. 적어도 100배의 차이를 제공하는 높은 동적 범위 조건에서 얻어진 결과, 최소 2배 차이의 변이체와 함께, 워크플로의 초기 벤치마킹에서 중요한 역할을 할 수 있다.
+계산적 친화도 성숙 캠페인을 시작할 때는 조사 대상 시스템의 기존 실험 데이터를 먼저 탐색해야 한다. 최소 요구사항에는 고품질의 항체와 항원 서열 접근이 포함된다. 이 맥락에서 고품질 서열은 원하는 모델과 정확히 일치하고 누락된 영역이 없으며 이상적으로는 fasta 또는 csv와 같은 표준 서열 파일 형식이 아닌 Excel 스프레드시트 형태를 갖추는 것이다. X선 결정학(crystallography)이나 저온전자현미경(cryo-EM)과 같은 방법으로 얻은 실험적으로 결정된 구조의 존재는 매우 유리하며 이상적으로는 자유 항체 또는 가급적 항체–항원 복합체 구조를 확보하는 것이 좋다. 특히 등온 적정 열량법(ITC)이나 등온 적정 형광법(ITF)을 통한 단백질 안정성, 또는 표면 플라즈몬 공명(SPR), 형광 편광/이방성(FP/FA) 및 관련 기법을 포함하는 친화도 기반 방법의 시험 결과는 매우 가치 있다. 적어도 100배의 차이를 제공하는 높은 동적 범위 조건에서 얻어진 결과, 최소 2배 차이의 변이체와 함께, 워크플로의 초기 벤치마킹에서 중요한 역할을 할 수 있다.
 
 #### 3.1  실험 데이터 가용성
 
-일시적인(transient) 또는 불안정한(labile) 단백질–단백질 상호작용을 보고하는 추가 실험 정보, 예를 들어 단백질 가교결합(cross-linking) 실험도 과정에 유용한 통찰을 제공한다. 조사 대상 항체의 다른 항원 변이체나 종에 대한 교차반응성(cross-reactivity) 지식 또한 돌연변이 과정에서 고려해야 할 부위를 식별하는 데 유용할 수 있다. 특히 실험적 복합체 구조가 해결되지 않은 경우, 수소–중수소 교환(HDX) 데이터는 결합 및 비결합 상태에서 항체 또는 항원이 상대적인 중수소 흡수율에 의해 인터페이스에 있는 잔기를 식별하는 데 매우 유용할 수 있으며, 이러한 정보는 도킹 실험을 안내하거나 결과 자세를 필터링하는 데 사용될 수 있다.
+일시적인(transient) 또는 불안정한(labile) 단백질–단백질 상호작용을 보고하는 추가 실험 정보, 예를 들어 단백질 가교결합(cross-linking) 실험도 과정에 유용한 통찰을 제공한다. 조사 대상 항체의 다른 항원 변이체나 종에 대한 교차반응성(cross-reactivity) 지식 또한 돌연변이 과정에서 고려해야 할 부위를 식별하는 데 유용할 수 있다. 특히 실험적 복합체 구조가 해결되지 않은 경우, 수소–중수소 교환(HDX) 데이터는 결합 및 비결합 상태에서 항체 또는 항원이 상대적인 중수소 흡수율에 의해 인터페이스에 있는 잔기를 식별하는 데 매우 유용할 수 있으며 이러한 정보는 도킹 실험을 안내하거나 결과 자세를 필터링하는 데 사용될 수 있다.
 
 실험적 구조를 확보할 수 없는 시나리오에서는 항체 구조 예측이 사용 가능한 예측 도구를 활용하여 가능해진다. 이는 일반적으로 두 가지 주요 범주로 분류된다:
 
 #### 3.2  단백질 구조 모델링
 
-항체 구조의 상동성 모델링(homology modeling)은 일반적으로 알려진 상동 구조를 기반으로 하며, 다단계 절차로 진행된다:
+항체 구조의 상동성 모델링(homology modeling)은 일반적으로 알려진 상동 구조를 기반으로 하며 다단계 절차로 진행된다:
 
 3.2.1  상동성 모델링 프로토콜
 
-i.	 상동 구조 식별: 이 단계는 주로 골격 영역(FR)의 구조를 예측하기 위한 것으로, 공개 단백질 구조 데이터베이스(예: Protein Data Bank—PDB) 또는 자체 독점 데이터베이스를 검색하여 상동 구조를 찾아낸다. 목표 항체와 높은 서열 유사성을 공유하고 항체 Fv 영역에서 가장 높은 해상도와 구조 완전성을 가진 템플릿 구조를 선택한다. 서열과 해상도 중 어느 것을 우선순위로 할지 결정할 때는 일반적으로 더 높은 서열 유사성을 가진 템플릿을 선택하는 것이 좋지만, 약 3.0 Å 이상의 해상도를 가진 구조는 사용을 피하는 것이 가장 좋다. 이러한 템플릿은 골격과 측사슬 기하학 모두에서 상당한 모호성을 갖고 있어, 모델링 후 상당한 정제를 요구하거나 unreliable한 모델을 생성할 수 있기 때문이다(참고 1 참조).
+i.	 상동 구조 식별: 이 단계는 주로 골격 영역(FR)의 구조를 예측하기 위한 것으로, 공개 단백질 구조 데이터베이스(예: Protein Data Bank—PDB) 또는 자체 독점 데이터베이스를 검색하여 상동 구조를 찾아낸다. 목표 항체와 높은 서열 유사성을 공유하고 항체 Fv 영역에서 가장 높은 해상도와 구조 완전성을 가진 템플릿 구조를 선택한다. 서열과 해상도 중 어느 것을 우선순위로 할지 결정할 때는 일반적으로 더 높은 서열 유사성을 가진 템플릿을 선택하는 것이 좋지만 약 3.0 Å 이상의 해상도를 가진 구조는 사용을 피하는 것이 가장 좋다. 이러한 템플릿은 골격과 측사슬 기하학 모두에서 상당한 모호성을 갖고 있어, 모델링 후 상당한 정제를 요구하거나 unreliable한 모델을 생성할 수 있기 때문이다(참고 1 참조).
 
 ii.	 루프 모델링: 일반적으로 루프 모델링 프로토콜은 실험적으로 결정된 항체 루프 구조를 포함하는 루프 데이터베이스나 라이브러리 검색에 의존한다. 항체 캐노니컬 CDR 루프(H1, H2, L1, L2, L3)의 고품질 루프 모델은 1.5 Å 이하의 평균제곱근 편차(RMSD)로 달성할 수 있다. H3 루프의 서열과 구조의 높은 변이성으로 인해 추가적인 구조 정제가 일반적으로 권장된다(참고 2 참조).
 
-iii.	 모델 구축 및 정제: 이는 CDR 루프를 골격 좌표에 이식(grafting)하고, 측사슬을 재패킹(repacking)하며, 결과 구조의 에너지 최소화를 포함한다. 가능할 경우 여러 모델을 구축해야 하며, 일반적으로 5개 이상이 후속 과정에서 구조적 앙상블(conformational ensemble)을 제공하기 위해 필요하다(참고 3 참조).
+iii.	 모델 구축 및 정제: 이는 CDR 루프를 골격 좌표에 이식(grafting)하고 측사슬을 재패킹(repacking)하며 결과 구조의 에너지 최소화를 포함한다. 가능할 경우 여러 모델을 구축해야 하며 일반적으로 5개 이상이 후속 과정에서 구조적 앙상블(conformational ensemble)을 제공하기 위해 필요하다(참고 3 참조).
 
 ML 기반 항체 구조 예측 프로토콜은 일반적으로 사용자의 개입이 최소한으로 이루어진다. 과정은 일반적으로 항체 중쇄와 경쇄의 쿼리 서열을 입력으로 제공하는 것을 포함한다. 최종 출력은 일반적으로 각 구조 모델과 함께 해당 점수가 포함된 여러 구조 모델로 구성된다. AlphaFold2와 AlphaFold3와 같은 알고리즘은 이후 모델 호출에서 구조 영역에 pLDDT라는 신뢰도 점수(confidence score)를 할당한다. 낮은 pLDDT를 보이는 영역에 대해서는 후속 정제가 권장된다.
 
 3.2.2  ML 기반 접근법
 
-이전에 언급한 두 가지 접근법(상동성 모델링 또는 ML 기반 프로토콜) 모두를 사용하여 여러 모델을 구축하는 것이 매우 권장된다. 이 모델들은 이어서 분자 동역학(MD) 시뮬레이션의 입력으로 사용하여 생성된 항체 모델의 구조적 앙상블을 생성할 수 있다. 이 앙상블은 동적 조건에서 항체가 채택할 수 있는 다양한 구조의 집합을 나타낸다. 가장 관련성이 높은 구조를 식별하는 것은 구조적 클러스터링(structural clustering)을 통해 수행할 수 있으며, 분자 동역학 궤적의 구조들이 기하학에 기반하여 그룹화된다. 결과 ‘그룹’ 또는 클러스터는 일반적으로 클러스터 구성원의 평균 기하학에서 파생된 단일 중심 구조(centroid structure)로 나타낼 수 있다. 클러스터의 분포(population) 역시 유용할 수 있으며, 더 높은 구조 분포를 가진 클러스터가 물리적으로 가장 관련성이 높을 가능성이 크다. 계산적 모델링 기법과 MD 시뮬레이션의 강점을 결합함으로써 연구자들은 항체 구조 예측의 정확도와 신뢰성을 향상시킬 수 있다. 결과 구조적 앙상블은 생리학적 조건과 더 가까운 시스템에서 항체의 동적 행동을 연구할 수 있는 귀중한 자원을 제공한다.
+이전에 언급한 두 가지 접근법(상동성 모델링 또는 ML 기반 프로토콜) 모두를 사용하여 여러 모델을 구축하는 것이 매우 권장된다. 이 모델들은 이어서 분자 동역학(MD) 시뮬레이션의 입력으로 사용하여 생성된 항체 모델의 구조적 앙상블을 생성할 수 있다. 이 앙상블은 동적 조건에서 항체가 채택할 수 있는 다양한 구조의 집합을 나타낸다. 가장 관련성이 높은 구조를 식별하는 것은 구조적 클러스터링(structural clustering)을 통해 수행할 수 있으며 분자 동역학 궤적의 구조들이 기하학에 기반하여 그룹화된다. 결과 ‘그룹’ 또는 클러스터는 일반적으로 클러스터 구성원의 평균 기하학에서 파생된 단일 중심 구조(centroid structure)로 나타낼 수 있다. 클러스터의 분포(population) 역시 유용할 수 있으며 더 높은 구조 분포를 가진 클러스터가 물리적으로 가장 관련성이 높을 가능성이 크다. 계산적 모델링 기법과 MD 시뮬레이션의 강점을 결합함으로써 연구자들은 항체 구조 예측의 정확도와 신뢰성을 향상시킬 수 있다. 결과 구조적 앙상블은 생리학적 조건과 더 가까운 시스템에서 항체의 동적 행동을 연구할 수 있는 귀중한 자원을 제공한다.
 
 3.2.3  추가 구조적 샘플링
 
-항원–항체 복합체의 구조를 확보할 수 없는 경우, 항체와 항원 사이의 상호작용은 단백질–단백질 도킹과 같은 계산적 방법 또는 AlphaFold Multimer 또는 AlphaFold3와 같은 고급 ML 기반 기법을 통해 연구할 수 있으며, 이는 단백질 구조를 예측하는 머신러닝 방법이다.
-
+항원–항체 복합체의 구조를 확보할 수 없는 경우, 항체와 항원 사이의 상호작용은 단백질–단백질 도킹과 같은 계산적 방법 또는 AlphaFold Multimer 또는 AlphaFold3와 같은 고급 ML 기반 기법을 통해 연구할 수 있으며 이는 단백질 구조를 예측하는 머신러닝 방법이다.
 
 #### 3.3  단백질–단백질 상호작용
 
-단백질 도킹은 결합 파트너의 다양한 구조적 상태나 자세(poses)가 샘플링되고 점수가 매겨지는 방법이다. 대부분의 현대 단백질 도킹 알고리즘에서 기본 매개변수는 일반적으로 포괄적인 탐색을 허용하기에 충분하지만, 특히 큰 항원의 경우 샘플링되는 회전 수를 늘리는 것이 prudent하다. 단백질 도킹의 점수 평가 구성 요소는 결합 인터페이스의 형태와 물리화학적 유사성에 기반한 점수를 각 자세에 적용한다. 그런 다음 자세는 순위가 매겨지며, 가장 높은 순위를 가진 자세가 이상적으로는 실제 복합체 상태에 해당해야 한다. 항체 도킹 실험을 수행할 때 일반적인 과정은 다음과 같다:
+단백질 도킹은 결합 파트너의 다양한 구조적 상태나 자세(poses)가 샘플링되고 점수가 매겨지는 방법이다. 대부분의 현대 단백질 도킹 알고리즘에서 기본 매개변수는 일반적으로 포괄적인 탐색을 허용하기에 충분하지만 특히 큰 항원의 경우 샘플링되는 회전 수를 늘리는 것이 prudent하다. 단백질 도킹의 점수 평가 구성 요소는 결합 인터페이스의 형태와 물리화학적 유사성에 기반한 점수를 각 자세에 적용한다. 그런 다음 자세는 순위가 매겨지며 가장 높은 순위를 가진 자세가 이상적으로는 실제 복합체 상태에 해당해야 한다. 항체 도킹 실험을 수행할 때 일반적인 과정은 다음과 같다:
 
 3.3.1  단백질–단백질 도킹
 
 i.	 구조 준비: 도킹을 위해 항체와 항원의 구조를 준비하여 구조가 최적화되고 도킹 소프트웨어에 맞게 올바르게 형식화되었는지 확인한다. 경우에 따라 도킹 알고리즘 자체가 후속 단계 전에 자동으로 준비를 적용하거나 업데이트할 수 있다.
 
-ii.	 마스킹과 제약: 항체의 경우 결합은 주로 CDR을 통해 이루어지므로, 출력에서 무관한 자세의 발생을 최소화하기 위해 비-CDR 영역을 마스킹할 것을 권장한다; 대부분의 도킹 알고리즘에는 해당 옵션이 있다. 실험에서 중요한 잔기가 알려진 경우(예: 실험적 돌연변이, 교차반응성, HDX), 중요한 잔기에 제약(restraint)을 추가하는 것이 매우 유익할 수 있다. 도킹 계산에 긍정적인 제약을 추가하면 중요한 인터페이스 잔기가 더 높은 순위로 매겨지는 자세가 얻어지는 경향이 있다. 반대로 결합에 관여하지 않는 것으로 알려진 부위가 있다면, 반발 제약(repulsive restraint)을 추가할 수 있다.
+ii.	 마스킹과 제약: 항체의 경우 결합은 주로 CDR을 통해 이루어지므로 출력에서 무관한 자세의 발생을 최소화하기 위해 비-CDR 영역을 마스킹할 것을 권장한다; 대부분의 도킹 알고리즘에는 해당 옵션이 있다. 실험에서 중요한 잔기가 알려진 경우(예: 실험적 돌연변이, 교차반응성, HDX), 중요한 잔기에 제약(restraint)을 추가하는 것이 매우 유익할 수 있다. 도킹 계산에 긍정적인 제약을 추가하면 중요한 인터페이스 잔기가 더 높은 순위로 매겨지는 자세가 얻어지는 경향이 있다. 반대로 결합에 관여하지 않는 것으로 알려진 부위가 있다면, 반발 제약(repulsive restraint)을 추가할 수 있다.
 
 iii.	 구조적 탐색: 이 단계에서 결합 파트너 사이의 복합체 구조에 대한 수천 개의 추측이 3차원 공간에서 분자를 이동시키고 회전시키면서 생성된다. 구조적 탐색의 가장 일반적인 알고리즘에는 빠른 푸리에 변환(FFT) 기반 방법, 기하학적 해싱(geometric hashing), 몬테 카를로 기반 접근법이 포함된다.
 
-iv.	 자세 점수 평가: 다양한 결합 자세의 에너지학을 평가하기 위해 점수 함수는 반 데르 발스(van der Waals) 힘, 정전기적 상호작용, 수소 결합, 그리고 용매화 에너지를 평가한다. 다른 점수 알고리즘은 이러한 요소에 서로 다른 가중치를 부여하며, 원래와 유사한 자세의 순위를 개선하기 위한 추가 항목을 종종 포함한다.
+iv.	 자세 점수 평가: 다양한 결합 자세의 에너지학을 평가하기 위해 점수 함수는 반 데르 발스(van der Waals) 힘, 정전기적 상호작용, 수소 결합, 그리고 용매화 에너지를 평가한다. 다른 점수 알고리즘은 이러한 요소에 서로 다른 가중치를 부여하며 원래와 유사한 자세의 순위를 개선하기 위한 추가 항목을 종종 포함한다.
 
 v.	 자세 필터링: 결합에 관여하는 잔기에 대한 지식이 있다면, 출력 자세를 필터링하여 잔기가 결합 인터페이스에서 멀리 (>5.0 Å) 있는 자세를 제외하는 것이 종종 좋은 관행이다. 여러 인터페이스 잔기가 알려진 경우에는 필터링 기준에 일부 여유를 두는 것이 prudent하다. 예를 들어 여덟 개의 인터페이스 잔기가 알려진 경우, 여섯 개만 인터페이스에 있는 자세가 허용될 수 있다. 나머지 두 개는 인터페이스 임계값 외부에 약간 위치하거나 후속 자세 정제 과정에서 인터페이스로 재배열될 수 있기 때문이다.
 
 vi.	 자세 정제: 에너지 최소화나 MD 시뮬레이션과 같은 기법을 복합체의 기하학을 최적화하고 처음 예측된 결합 자세를 정제하여 정확도를 향상시키는 데 적용할 수 있다. 일반적으로 상위 순위의 일부 자세만 정제하는 것이 가장 좋으며(에너지 최소화의 경우 상위 50–100개, 분자 동역학의 경우 상위 5개), 정제 절차는 계산 비용이 많이 들 수 있기 때문이다.
 
-단백질 도킹과 필터링 워크플로의 종료 시점에서 사용자는 점수에 따라 순위가 매겨진 일련의 자세를 가지게 되며, 이상적으로는 실험적 정보에 의해 안내받는다(참고 4 참조).
+단백질 도킹과 필터링 워크플로의 종료 시점에서 사용자는 점수에 따라 순위가 매겨진 일련의 자세를 가지게 되며 이상적으로는 실험적 정보에 의해 안내받는다(참고 4 참조).
 
-AlphaFold Multimer와 AlphaFold3와 같은 차세대 모델의 일반적인 입력은 사용자의 개입이 최소한인 항체와 항원의 서열이다. AlphaFold3의 경우, 항체–항원 인터페이스 예측 성능이 목표당 시드 수가 1000개까지 증가함에 따라 크게 향상되는 것으로 밝혀졌다. 이 개선은 항체–항원 인터페이스 예측 작업에만 관찰되며, Chai-1이나 HelixFold3와 같은 유사하게 사용 가능한 모델들에서 체계적으로 탐구되지 않았다. Chai-1은 현재 기존 실험 데이터를 기반으로 제약을 추가할 수 있는 유일한 차세대 모델이며, 이는 추론 시 입력된다. 단백질–단백질 도킹과 마찬가지로, 출력 모델을 분자 동역학으로 정제하고 데이터가 허용하는 경우 후향적 인 실리코 돌연변이 실험을 통해 검증하는 것이 prudent하다.
+AlphaFold Multimer와 AlphaFold3와 같은 차세대 모델의 일반적인 입력은 사용자의 개입이 최소한인 항체와 항원의 서열이다. AlphaFold3의 경우, 항체–항원 인터페이스 예측 성능이 목표당 시드 수가 1000개까지 증가함에 따라 크게 향상되는 것으로 밝혀졌다. 이 개선은 항체–항원 인터페이스 예측 작업에만 관찰되며 Chai-1이나 HelixFold3와 같은 유사하게 사용 가능한 모델들에서 체계적으로 탐구되지 않았다. Chai-1은 현재 기존 실험 데이터를 기반으로 제약을 추가할 수 있는 유일한 차세대 모델이며 이는 추론 시 입력된다. 단백질–단백질 도킹과 마찬가지로, 출력 모델을 분자 동역학으로 정제하고 데이터가 허용하는 경우 후향적 인 실리코 돌연변이 실험을 통해 검증하는 것이 prudent하다.
 
 3.3.2  AlphaFold Multimer 및 차세대 ML 모델
 
-항체–항원 복합체 구조의 정제된 모델이 생성되면, 다양한 계산적 방법론이 단일 또는 다중 돌연변이의 도입이 복합체의 친화도와 안정성에 미치는 영향을 예측하기 위해 적용될 수 있다. 아래 방법론을 미래로 적용하기 전에 반드시 후향적 검증(retrospective validation)을 수행해야 한다. 이 과정은 생성된 항체–항원 복합체가 원하는 생물물리학적 현상을 충분히 정확히 포착하는지 확인하고, 모델링 프로토콜의 최적화를 안내하는 데 도움이 된다. 다음 지침은 단일 돌연변이 전략에 초점을 맞춘다. 동시에 발생하는 돌연변이의 탐색은 여러 복잡성을 도입할 수 있다. 가능한 여러 돌연변이의 수가 빠르게 계산 기술로 합리적으로 탐색 가능한 규모를 넘어갈 수 있으며, 실제로 brute force 돌연변이 접근법은 친화도를 향상시키지 않지만 동일한 변이체 내 다른 유리한 돌연변이의 결과로 도입되는 ‘캐리어 돌연변이(carrier mutations)’의 도입으로 이어질 수 있다. 또한 잔기 스캐닝과 같은 방법의 경우 제한된 구조적 샘플링으로 인해 돌연변이 사이의 잠재적인 협력 효과(cooperative effects)가 쉽게 감지되지 않으며, 개별 돌연변이의 효과는 일반적으로 가산적(additive)이다. 따라서 단일 돌연변이로 진행한 후, 유리한 변이체를 최종 단계에서 결합하여 향상된 샘플링 방법(예: FEP+)을 활용하여 조합 효과를 계산할 것을 권장한다.
-
+항체–항원 복합체 구조의 정제된 모델이 생성되면, 다양한 계산적 방법론이 단일 또는 다중 돌연변이의 도입이 복합체의 친화도와 안정성에 미치는 영향을 예측하기 위해 적용될 수 있다. 아래 방법론을 미래로 적용하기 전에 반드시 후향적 검증(retrospective validation)을 수행해야 한다. 이 과정은 생성된 항체–항원 복합체가 원하는 생물물리학적 현상을 충분히 정확히 포착하는지 확인하고 모델링 프로토콜의 최적화를 안내하는 데 도움이 된다. 다음 지침은 단일 돌연변이 전략에 초점을 맞춘다. 동시에 발생하는 돌연변이의 탐색은 여러 복잡성을 도입할 수 있다. 가능한 여러 돌연변이의 수가 빠르게 계산 기술로 합리적으로 탐색 가능한 규모를 넘어갈 수 있으며 실제로 brute force 돌연변이 접근법은 친화도를 향상시키지 않지만 동일한 변이체 내 다른 유리한 돌연변이의 결과로 도입되는 ‘캐리어 돌연변이(carrier mutations)’의 도입으로 이어질 수 있다. 또한 잔기 스캐닝과 같은 방법의 경우 제한된 구조적 샘플링으로 인해 돌연변이 사이의 잠재적인 협력 효과(cooperative effects)가 쉽게 감지되지 않으며 개별 돌연변이의 효과는 일반적으로 가산적(additive)이다. 따라서 단일 돌연변이로 진행한 후, 유리한 변이체를 최종 단계에서 결합하여 향상된 샘플링 방법(예: FEP+)을 활용하여 조합 효과를 계산할 것을 권장한다.
 
 #### 3.4 친화도 향상을 위한 인 실리코(in silico) 단백질 공학
 
-MM-PBSA/GBSA를 활용한 잔기 스캐닝(residue scanning)은 정확도와 계산 효율 사이에서 유리한 균형을 제공하므로 널리 사용된다. 돌연변이(mutation)는 표준 노트북에서 수 초에서 수 분 내에 수행할 수 있지만, 실험값 대비 피어슨 상관계수(Pearson correlation coefficient)는 낮으며 보통 0.5 미만이다. 따라서 잔기 스캐닝은 많은 아이디어를 효율적으로 평가하는 초기 단계로 권장되며, 정량적 자유 에너지 계산에 앞서 농축(enrichment) 또는 사전 필터링(prefiltering) 접근법으로 기능한다. 인 실리코 친화도 성숙(affinity maturation) 워크플로는 일반적으로 다음 단계로 구성된다.
+MM-PBSA/GBSA를 활용한 잔기 스캐닝(residue scanning)은 정확도와 계산 효율 사이에서 유리한 균형을 제공하므로 널리 사용된다. 돌연변이(mutation)는 표준 노트북에서 수 초에서 수 분 내에 수행할 수 있지만 실험값 대비 피어슨 상관계수(Pearson correlation coefficient)는 낮으며 보통 0.5 미만이다. 따라서 잔기 스캐닝은 많은 아이디어를 효율적으로 평가하는 초기 단계로 권장되며 정량적 자유 에너지 계산에 앞서 농축(enrichment) 또는 사전 필터링(prefiltering) 접근법으로 기능한다. 인 실리코 친화도 성숙(affinity maturation) 워크플로는 일반적으로 다음 단계로 구성된다.
 
-i. 구조 준비: 복합체 구조는 완전하고 잘 정제되어 있어야 하며, 이는 누락된 측쇄(side chain)나 루프(loop)가 재구축되고 기하학적 최적화가 수행되었음을 의미한다(참고 5 참조).
+i. 구조 준비: 복합체 구조는 완전하고 잘 정제되어 있어야 하며 이는 누락된 측쇄(side chain)나 루프(loop)가 재구축되고 기하학적 최적화가 수행되었음을 의미한다(참고 5 참조).
 
 ii. 부위 선정: 일반 원칙으로, 항원과 계면을 이루는 부위만 돌연변이 유도(mutagenesis)를 위해 선택해야 한다. MM-GBSA 유형 방법을 이용한 알라닌 스캐닝(alanine scanning)은 어떤 부위가 돌연변이에 불안정한지 유용한 통찰을 제공할 수 있다. 실제로 알라닌 돌연변이에 의해 결합 친화도(binding affinity)가 현저히 감소하는 부위는 후속 돌연변이 단계에서 제외해야 한다(참고 6 참조).
 
-iii. 잔기 스캐닝: 부위 선정 단계에서 돌연변이에 적합하다고 판단된 부위에 대해, 시스테인을 제외한 다른 모든 아미노산으로의 돌연변이를 권장한다. 시스테인은 높은 화학적 반응성으로 인해 번역 후 변형(post-translational modification)의 위험이 더 크므로 일반적으로 제외된다. 유전적으로 암호화된 다른 모든 아미노산으로의 돌연변이는 비교적 간단하며, 부위 수에 따라 수 분에서 수 시간 내에 수행할 수 있다. 대부분의 잔기 스캐닝 알고리즘은 사용자가 상대적 친화도와 안정성(stability)을 동시에 계산할 수 있도록 허용하며, 가능하면 이 옵션을 활용해야 한다.
+iii. 잔기 스캐닝: 부위 선정 단계에서 돌연변이에 적합하다고 판단된 부위에 대해, 시스테인을 제외한 다른 모든 아미노산으로의 돌연변이를 권장한다. 시스테인은 높은 화학적 반응성으로 인해 번역 후 변형(post-translational modification)의 위험이 더 크므로 일반적으로 제외된다. 유전적으로 암호화된 다른 모든 아미노산으로의 돌연변이는 비교적 간단하며 부위 수에 따라 수 분에서 수 시간 내에 수행할 수 있다. 대부분의 잔기 스캐닝 알고리즘은 사용자가 상대적 친화도와 안정성(stability)을 동시에 계산할 수 있도록 허용하며 가능하면 이 옵션을 활용해야 한다.
 
-iv. 잔기 돌연변이 필터링: 잔기 스캐닝 계산의 출력은 일반적으로 테스트된 돌연변이 목록과 친화도 및 안정성에 대한 에너지 변화(∆E)이다. 돌연변이는 친화도 변화가 가장 좋은 것부터 가장 나쁜 것 순으로 순위를 매기고, 안정성에 해로운 영향을 미치는 돌연변이는 제거해야 한다.
+iv. 잔기 돌연변이 필터링: 잔기 스캐닝 계산의 출력은 일반적으로 테스트된 돌연변이 목록과 친화도 및 안정성에 대한 에너지 변화(∆E)이다. 돌연변이는 친화도 변화가 가장 좋은 것부터 가장 나쁜 것 순으로 순위를 매기고 안정성에 해로운 영향을 미치는 돌연변이는 제거해야 한다.
 
 v. 응집 예측 및 필터링: 자유 에너지 계산을 수행하기 전에 돌연변이 탐색 공간(mutational search space)을 더 줄이기 위해, 각 필터링된 항체 변이체는 상대적 응집 경향성(aggregation propensity)에 대해 평가해야 한다. 이 계산은 항원 없이 항체 단독으로 수행해야 한다. AggScore의 경우, 각 변이체에는 점수가 부여되며 점수가 높을수록 응집 경향이 높음을 의미한다(참고 7 참조).
 
@@ -3444,11 +3438,11 @@ vi. 돌연변이 자유 에너지 계산: 잔기 스캐닝과 응집 예측에�
 
 친화도에는 유리하면서 안정성에 부정적인 영향을 주지 않는 돌연변이가 식별되고 정량화되면, 이들은 친화도와 안정성의 실험적 검증을 위해 진행되어야 한다. 돌연변이 유도 워크플로에서 실험적 복합체 구조가 사용되지 않으면, 최고 품질의 구조 모델에도 내재된 부정확성이 발생할 가능성이 더 높다. 이러한 경우, 실험적 검증의 첫 라운드와 모델 정제(model refinement)는 후속 친화도 성숙 워크플로를 개선하는 데 매우 가치가 있을 수 있다 [31, 132].
 
-항체–항원 복합체 구조가 없더라도, 현재 사용 가능한 광범위한 단백질 모델링 알고리즘과 워크플로는 많은 프로젝트에서 계산적 항체 친화도 성숙을 위한 견고한 기반을 제공한다. 이러한 방법론의 강점을 활용하면서 과학적·기술적 한계를 이해함으로써, 연구자들은 돌연변이 탐색 공간을 효과적으로 줄이는 워크플로를 개발할 수 있다. 이러한 접근법은 실험 방법만 사용하는 것보다 종종 더 짧은 시간 내에 향상된 개발 가능성(developability) 프로파일을 가진 유리한 돌연변이를 식별할 수 있게 한다. 이러한 프로토콜의 특정 임계값이나 매개변수는 방법론이 발전함에 따라 진화할 수 있지만, 안정성과 개발 가능성 같은 핵심 고려사항은 항체 치료제의 계산적 설계에서 계속 중심이 될 것이다(참고 9 참조).
+항체–항원 복합체 구조가 없더라도, 현재 사용 가능한 광범위한 단백질 모델링 알고리즘과 워크플로는 많은 프로젝트에서 계산적 항체 친화도 성숙을 위한 견고한 기반을 제공한다. 이러한 방법론의 강점을 활용하면서 과학적·기술적 한계를 이해함으로써, 연구자들은 돌연변이 탐색 공간을 효과적으로 줄이는 워크플로를 개발할 수 있다. 이러한 접근법은 실험 방법만 사용하는 것보다 종종 더 짧은 시간 내에 향상된 개발 가능성(developability) 프로파일을 가진 유리한 돌연변이를 식별할 수 있게 한다. 이러한 프로토콜의 특정 임계값이나 매개변수는 방법론이 발전함에 따라 진화할 수 있지만 안정성과 개발 가능성 같은 핵심 고려사항은 항체 치료제의 계산적 설계에서 계속 중심이 될 것이다(참고 9 참조).
 
 #### 3.5 결론과 미래 전망
 
-FEP+ [114–116]와 같은 방법은 잔기 스캐닝 기술의 한계를 극복하고 합리적인 항체 친화도 성숙을 위한 정량적 통찰을 제공함으로써 그 가치를 입증해 왔다. 그러나 많은 수의 동시 돌연변이를 탐색할 때는 상대적 에너지 변화를 예측하기 위한 강건한 정확도를 갖춘 확장 가능한 접근법이 명확히 필요하다. 돌연변이가 시너지(synergistically) 또는 길항적으로(antagonistically) 결합된 경우에도 주의 깊게 고려해야 하며, 이러한 효과는 설계 전략에 상당한 영향을 미칠 수 있다. Schrödinger가 최근 도입한 람다 역학(lambda dynamics)을 통합한 FEP+ 잔기 스캐닝은 유망한 진전이다. 이 방법은 단백질 안정성과 결합 친화도에 대한 상대적 자유 에너지를 빠르고 신뢰성 있게 계산할 수 있게 한다. 또한, 잔기 스캐닝이나 람다 역학과 같은 기술을 사용하여 불리한 돌연변이를 사전에 제외함으로써 더 효율적인 합리적 설계를 가능하게 한다. 이 간소화된 접근법은 실험적 노력을 안내하거나 더 계산 집약적인 방법(예: 단백질 FEP+)을 위한 돌연변이 우선순위를 정함으로써 항체 공학 워크플로의 효율성과 정확도를 향상시킬 수 있다.
+FEP+ [114–116]와 같은 방법은 잔기 스캐닝 기술의 한계를 극복하고 합리적인 항체 친화도 성숙을 위한 정량적 통찰을 제공함으로써 그 가치를 입증해 왔다. 그러나 많은 수의 동시 돌연변이를 탐색할 때는 상대적 에너지 변화를 예측하기 위한 강건한 정확도를 갖춘 확장 가능한 접근법이 명확히 필요하다. 돌연변이가 시너지(synergistically) 또는 길항적으로(antagonistically) 결합된 경우에도 주의 깊게 고려해야 하며 이러한 효과는 설계 전략에 상당한 영향을 미칠 수 있다. Schrödinger가 최근 도입한 람다 역학(lambda dynamics)을 통합한 FEP+ 잔기 스캐닝은 유망한 진전이다. 이 방법은 단백질 안정성과 결합 친화도에 대한 상대적 자유 에너지를 빠르고 신뢰성 있게 계산할 수 있게 한다. 또한, 잔기 스캐닝이나 람다 역학과 같은 기술을 사용하여 불리한 돌연변이를 사전에 제외함으로써 더 효율적인 합리적 설계를 가능하게 한다. 이 간소화된 접근법은 실험적 노력을 안내하거나 더 계산 집약적인 방법(예: 단백질 FEP+)을 위한 돌연변이 우선순위를 정함으로써 항체 공학 워크플로의 효율성과 정확도를 향상시킬 수 있다.
 
 요약하면, 계산적 방법은 항체 치료제의 설계와 최적화에서 없어서는 안 될 도구가 되었다. 확립된 워크플로에 고급 인 실리코 기술을 통합함으로써, 연구자들은 계산 효율성과 예측 정확도 사이의 균형을 달성할 수 있다. 이러한 방법론이 계속 발전함에 따라, 실험 일정 단축, 개발 가능성 향상, 그리고 항체 공학 분야의 혁신을 이끌어낼 가능성이 있다.
 
@@ -3456,118 +3450,118 @@ FEP+ [114–116]와 같은 방법은 잔기 스캐닝 기술의 한계를 극복
 
 1. 해당 실험 구조가 없으면 새로운 항체에 대한 예측 모델을 진정으로 검증하는 것은 명백히 불가능하다. 따라서 좋은 전략은 일반적으로 다섯 개 이상 여러 모델을 생성하여 실제 실험 구조에 가까운 모델을 찾을 가능성을 높이거나, 단백질의 본질적인 역동적 특성과 CDR 루프의 유연성을 고려할 때 불합리하지 않은, 여러 형태의 구조적 특성을 평균화하는 것이다.
 
-2. 대부분의 항체 모델링 알고리즘은 자동 루프 템플릿 선택 모드를 제공하지만, 수동 선택이 필요한 경우에는 쿼리 서열과 가장 높은 유사성을 가진 템플릿을 선택해야 한다.
+2. 대부분의 항체 모델링 알고리즘은 자동 루프 템플릿 선택 모드를 제공하지만 수동 선택이 필요한 경우에는 쿼리 서열과 가장 높은 유사성을 가진 템플릿을 선택해야 한다.
 
-3. 항체 모델링과 정제 과정에서 여러 모델이 생성되며, 각 모델에는 해당 점수나 에너지 값이 부여된다. 이러한 점수—특히 높거나 불리한 값을 찾아—저품질 모델이나 비현실적인 형태를 식별하는 데 도움이 될 수 있다.
+3. 항체 모델링과 정제 과정에서 여러 모델이 생성되며 각 모델에는 해당 점수나 에너지 값이 부여된다. 이러한 점수—특히 높거나 불리한 값을 찾아—저품질 모델이나 비현실적인 형태를 식별하는 데 도움이 될 수 있다.
 
 4. 항체–항원 도킹에서 여러 후보 포즈가 사용 가능할 때—특히 상당한 형태적 다양성을 보이는 경우—후향적 돌연변이 분석(retrospective mutagenesis)이 유용한 통찰을 제공할 수 있다. 이러한 경우, 인 실리코 돌연변이 유도를 수행하여 실험 데이터와 비교할 수 있다. 일반적으로 항체와 항원 모두의 여러 형태를 고려하는 앙상블 도킹(ensemble docking)을 사용하는 것이 바람직하다. 이 접근법은 분자 유연성을 포착하고 잠재적 결합 상호작용에 대한 더 넓은 시각을 제공한다. 실제로는 각 결합 파트너의 여러 형태에 대해 도킹 시뮬레이션을 반복함으로써 형태 샘플링과 예측 정확도를 향상시킨다.
 
-5. 인 실리코 단백질 공학에서 구조 준비를 위해, 아스파르트산, 글루탐산 및 히스티딘 잔기의 양성자화 상태(protonation state)를 올바르게 지정하는 것이 중요하며, 실제로 종종 수동 점검이 필요하다.
+5. 인 실리코 단백질 공학에서 구조 준비를 위해, 아스파르트산, 글루탐산 및 히스티딘 잔기의 양성자화 상태(protonation state)를 올바르게 지정하는 것이 중요하며 실제로 종종 수동 점검이 필요하다.
 
-6. 공학 부위 선정 시, 단백질 언어 모델(PLM)은 유망한 위치와 돌연변이를 식별하는 데 도움이 될 수 있으며, 이상적으로는 인 실리코 알라닌 스캐닝을 통해 교차 검증해야 한다.
+6. 공학 부위 선정 시, 단백질 언어 모델(PLM)은 유망한 위치와 돌연변이를 식별하는 데 도움이 될 수 있으며 이상적으로는 인 실리코 알라닌 스캐닝을 통해 교차 검증해야 한다.
 
-7. 응집 위험 평가에서 AggScore의 절대 점수에 대한 확정적인 임계값은 일반적으로 없으나, 부모 항체가 좋은 개발 가능성 프로파일을 가진 것으로 알려져 있다면 동일하거나 더 낮은 점수를 가진 변이체를 진행하는 것이 합리적이다.
+7. 응집 위험 평가에서 AggScore의 절대 점수에 대한 확정적인 임계값은 일반적으로 없으나 부모 항체가 좋은 개발 가능성 프로파일을 가진 것으로 알려져 있다면 동일하거나 더 낮은 점수를 가진 변이체를 진행하는 것이 합리적이다.
 
-8. 가능한 한 많은 돌연변이를 수행하면 유리한 돌연변이를 찾을 가능성이 높아지므로, 원 잔기 스캐닝 돌연변이 수의 상위 25–30% 이상에 대해 FEP+와 같은 자유 에너지 계산을 수행하는 것이 권장되며, 잔기 스캐닝에서 더 좋은 순위를 받은 것들을 우선시해야 한다. 잔기 스캐닝과 마찬가지로, 친화도와 안정성 계산을 모두 수행하여 잠재적으로 유리한 돌연변이가 항체 안정성을 해치지 않도록 해야 한다.
+8. 가능한 한 많은 돌연변이를 수행하면 유리한 돌연변이를 찾을 가능성이 높아지므로 원 잔기 스캐닝 돌연변이 수의 상위 25–30% 이상에 대해 FEP+와 같은 자유 에너지 계산을 수행하는 것이 권장되며 잔기 스캐닝에서 더 좋은 순위를 받은 것들을 우선시해야 한다. 잔기 스캐닝과 마찬가지로, 친화도와 안정성 계산을 모두 수행하여 잠재적으로 유리한 돌연변이가 항체 안정성을 해치지 않도록 해야 한다.
 
-9. 항체–항원 복합체 구조가 없더라도, 현대 단백질 모델링 알고리즘은 계산적 항체 친화도 성숙을 위한 강력한 기반을 제공한다. 이러한 도구를 전략적으로 사용하고 그 한계를 이해함으로써, 연구자들은 돌연변이 탐색 공간을 효율적으로 좁히고 향상된 개발 가능성을 가진 유리한 돌연변이를 식별할 수 있다. FEP+와 같은 기술은 전통적인 잔기 스캐닝 대비 정량적 이점을 제공하며, 특히 안정성과 친화도를 평가할 때 그렇다. 람다 역학을 통합한 Schrödinger의 FEP+ 잔기 스캐닝은 확장성과 예측력을 향상시켜 더 빠르고 정확한 유망 변이체 선별을 가능하게 한다. 이러한 계산적 접근법은 이제 실험적 노력을 안내하고, 워크플로를 최적화하며, 항체 치료제 설계를 가속화하는 데 필수적이다.
+9. 항체–항원 복합체 구조가 없더라도, 현대 단백질 모델링 알고리즘은 계산적 항체 친화도 성숙을 위한 강력한 기반을 제공한다. 이러한 도구를 전략적으로 사용하고 그 한계를 이해함으로써, 연구자들은 돌연변이 탐색 공간을 효율적으로 좁히고 향상된 개발 가능성을 가진 유리한 돌연변이를 식별할 수 있다. FEP+와 같은 기술은 전통적인 잔기 스캐닝 대비 정량적 이점을 제공하며 특히 안정성과 친화도를 평가할 때 그렇다. 람다 역학을 통합한 Schrödinger의 FEP+ 잔기 스캐닝은 확장성과 예측력을 향상시켜 더 빠르고 정확한 유망 변이체 선별을 가능하게 한다. 이러한 계산적 접근법은 이제 실험적 노력을 안내하고 워크플로를 최적화하며 항체 치료제 설계를 가속화하는 데 필수적이다.
 
 ### 참고문헌
 
-1.	Wang B, Gallolu Kankanamalage S, Dong J, 
-Liu Y (2021) Optimization of therapeutic 
+1.	Wang B, Gallolu Kankanamalage S, Dong J,
+Liu Y (2021) Optimization of therapeutic
 antibodies. Antib Therap 4(1):45–54
-	
-2.	Lu R-M et al (2020) Development of therapeutic antibodies for the treatment of diseases. 
+
+2.	Lu R-M et al (2020) Development of therapeutic antibodies for the treatment of diseases.
 J Biomed Sci 27:1–30
-	
-3.	Goulet DR, Atkins WM (2020) Considerations 
-for the design of antibody-based therapeutics. 
+
+3.	Goulet DR, Atkins WM (2020) Considerations
+for the design of antibody-based therapeutics.
 J Pharm Sci 109(1):74–103
-	
-4.	Bailly M et al (2020) Predicting antibody 
-developability profiles through early stage discovery screening. In: MAbs, vol 12. Taylor & 
+
+4.	Bailly M et al (2020) Predicting antibody
+developability profiles through early stage discovery screening. In: MAbs, vol 12. Taylor &
 Francis, p 157
-	
-5.	Mackness BC et al (2019) Antibody Fc engineering for enhanced neonatal Fc receptor 
-binding and prolonged circulation half-life. 
+
+5.	Mackness BC et al (2019) Antibody Fc engineering for enhanced neonatal Fc receptor
+binding and prolonged circulation half-life.
 In: MAbs, vol 11. Taylor & Francis, p 157
-	
-6.	Ovacik M, Lin K (2018) Tutorial on monoclonal antibody pharmacokinetics and its considerations in early development. Clin Transl 
+
+6.	Ovacik M, Lin K (2018) Tutorial on monoclonal antibody pharmacokinetics and its considerations in early development. Clin Transl
 Sci 11(6):540–552
-	
-7.	Elgundi Z et al (2017) The state-of-play and 
-future of antibody therapeutics. Adv Drug 
+
+7.	Elgundi Z et al (2017) The state-of-play and
+future of antibody therapeutics. Adv Drug
 Deliv Rev 122:2–19
 
-8.	Kuhlman B et al (2003) Design of a novel 
+8.	Kuhlman B et al (2003) Design of a novel
 globular protein fold with atomic-level accuracy. Science 302(5649):1364–1368
-	
-9.	Huang P-S, Boyken SE, Baker D (2016) The 
-coming of age of de novo protein design. 
+
+9.	Huang P-S, Boyken SE, Baker D (2016) The
+coming of age of de novo protein design.
 Nature 537(7620):320–327
 	 10.	Quinn TP et al (1994) Betadoublet: de novo
 
-design, synthesis, and characterization of a 
-beta-sandwich protein. Proc Natl Acad Sci 
+design, synthesis, and characterization of a
+beta-sandwich protein. Proc Natl Acad Sci
 USA 91(19):8747–8751
 	 11.	Kaplan J, DeGrado W (2004) De novo design
 
-of catalytic proteins. Proc Natl Acad Sci USA 
+of catalytic proteins. Proc Natl Acad Sci USA
 101(32):11566–11570
 	 12.	Joh NH et al (2014) De novo design of a
 
-transmembrane Zn2+-transporting four-helix 
+transmembrane Zn2+-transporting four-helix
 bundle. Science 346(6216):1520–1524
 	 13.	Huang PS, Love JJ, Mayo SL (2007) A de
 
-novo designed protein–protein interface. 
+novo designed protein–protein interface.
 Protein Sci 16(12):2770–2774
 	 14.	Pantazes R, Maranas CD (2010) OptCDR: a
 
-general computational method for the design 
-of antibody complementarity determining 
-regions for targeted epitope binding. Protein 
+general computational method for the design
+of antibody complementarity determining
+regions for targeted epitope binding. Protein
 Eng Des Selection 23(11):849–858
 
 15.	Chowdhury R, Allan MF, Maranas CD (2018)
 
-generative models for protein structures. Adv 
+generative models for protein structures. Adv
 Neural Inf Process Syst 35:9754–9767
-	 30.	Peng Z et al (2023) Generative diffuOptMAVEn-2.0: de novo design of variable 
-antibody regions against targeted antigen 
+	 30.	Peng Z et al (2023) Generative diffuOptMAVEn-2.0: de novo design of variable
+antibody regions against targeted antigen
 epitopes. Antibodies 7(3):23
 	 16.	Li T, Pantazes RJ, Maranas CD (2014)
 
-sion models for antibody design, docking, 
-and 
-optimization. 
-bioRxiv 
+sion models for antibody design, docking,
+and
+optimization.
+bioRxiv
 https://doi.
 org/10.1101/2023.09.25.559190
 	 31.	Cannon DA et al (2019) Experimentally
 
-OptMAVEn—a new framework for the de 
-novo design of antibody variable region models targeting specific antigen epitopes. PLoS 
+OptMAVEn—a new framework for the de
+novo design of antibody variable region models targeting specific antigen epitopes. PLoS
 One 9(8):e105954
 	 17.	Wong WK et al (2021) Ab-Ligity: identifying
 
-guided computational antibody affinity maturation with de novo docking, modelling 
-and rational design. PLoS Comput Biol 
+guided computational antibody affinity maturation with de novo docking, modelling
+and rational design. PLoS Comput Biol
 15(5):e1006980
 	 32.	Kiyoshi M et al (2014) Affinity improvement
 
-sequence-dissimilar antibodies that bind to 
-the same epitope. In: MAbs, vol 13. Taylor & 
+sequence-dissimilar antibodies that bind to
+the same epitope. In: MAbs, vol 13. Taylor &
 Francis, p 157
 	 18.	Nimrod G et al (2018) Computational design
 
-of a therapeutic antibody by structure-based 
-computational design: generation of electrostatic interactions in the transition state stabilizes the antibody-antigen complex. PLoS 
+of a therapeutic antibody by structure-based
+computational design: generation of electrostatic interactions in the transition state stabilizes the antibody-antigen complex. PLoS
 One 9(1):e87099
 	 33.	Lippow SM, Wittrup KD, Tidor B (2007)
 
-of epitope-specific functional antibodies. Cell 
+of epitope-specific functional antibodies. Cell
 Rep 25(8):2121–2131. e2125
 	 19.	Shanehsazzadeh A et al (2023) In vitro
 
@@ -3575,81 +3569,81 @@ validated antibody design against multiple therapeutic antigens using generative
 org/10.1101/2023.12.08.570889
 	 20.	Callan CG Jr, Mora T, Walczak AM (2017)
 
-Computational design of antibody-affinity 
-improvement beyond in vivo maturation. Nat 
+Computational design of antibody-affinity
+improvement beyond in vivo maturation. Nat
 Biotechnol 25(10):1171–1176
 	 34.	Yoshida K et al (2019) Exploring designability
 
-Repertoire sequencing and the statistical 
-ensemble approach to adaptive immunity. 
+Repertoire sequencing and the statistical
+ensemble approach to adaptive immunity.
 Curr Opin Syst Biol 1:44–47
 	 21.	Greiff V et al (2017) Systems analysis reveals
 
-of electrostatic complementarity at an antigen-antibody interface directed by mutagenesis, biophysical analysis, and molecular 
+of electrostatic complementarity at an antigen-antibody interface directed by mutagenesis, biophysical analysis, and molecular
 dynamics simulations. Sci Rep 9(1):4482
-	 35.	Regep C et al (2017) The H3 loop of antihigh genetic and antigen-driven predetermination of antibody repertoires throughout B 
+	 35.	Regep C et al (2017) The H3 loop of antihigh genetic and antigen-driven predetermination of antibody repertoires throughout B
 cell development. Cell Rep 19(7):1467–1478
-	 22.	Greiff V et al (2017) Learning the high-dibodies shows unique structural characteristics. 
+	 22.	Greiff V et al (2017) Learning the high-dibodies shows unique structural characteristics.
 Proteins 85(7):1311–1318
 	 36.	Weitzner BD, Dunbrack RL, Gray JJ (2015)
 
-mensional immunogenomic features that predict public and private antibody repertoires. 
+mensional immunogenomic features that predict public and private antibody repertoires.
 J Immunology 199(8):2985–2997
 	 23.	Asti L, Uguzzoni G, Marcatili P, Pagnani
 
-The origin of CDR H3 structural diversity. 
+The origin of CDR H3 structural diversity.
 Structure 23(2):302–311
-	 37.	Dunbar J et al (2014) SAbDab: the structural antibody database. Nucleic acids Res 
+	 37.	Dunbar J et al (2014) SAbDab: the structural antibody database. Nucleic acids Res
 42(D1):D1140–D1146
 	 38.	Dalton JA, Jackson RM (2007) An evaluation
 
-A (2016) Maximum-entropy models of 
-sequenced immune repertoires predict antigen-antibody affinity. PLoS Comput Biol 
+A (2016) Maximum-entropy models of
+sequenced immune repertoires predict antigen-antibody affinity. PLoS Comput Biol
 12(4):e1004870
-	 24.	Miho E et al (2018) Computational strateof automated homology modelling methods 
-at low target–template sequence similarity. 
+	 24.	Miho E et al (2018) Computational strateof automated homology modelling methods
+at low target–template sequence similarity.
 Bioinformatics 23(15):1901–1908
 	 39.	Lihan M, Lupyan D, Oehme D (2023)
 
-gies for dissecting the high-dimensional complexity of adaptive immune repertoires. Front 
+gies for dissecting the high-dimensional complexity of adaptive immune repertoires. Front
 Immunol 9:224
 	 25.	Shanehsazzadeh A et al (2023) Unlocking
 
-Target-template relationships in protein structure prediction and their effect on the accuracy of thermostability calculations. Protein 
+Target-template relationships in protein structure prediction and their effect on the accuracy of thermostability calculations. Protein
 Sci 32(2):e4557
-	 40.	Ruffolo JA et al (2020) Geometric potende novo antibody design with generative 
+	 40.	Ruffolo JA et al (2020) Geometric potende novo antibody design with generative
 artificial intelligence. bioRxiv https://doi.
 org/10.1101/2023.01.08.523187
 	 26.	Chungyoun M, Gray JJ (2023) AI models for
 
-tials from deep learning improve prediction 
-of CDR H3 loop structures. Bioinformatics 
+tials from deep learning improve prediction
+of CDR H3 loop structures. Bioinformatics
 36(Supplement_1):i268–i275
 	 41.	Bujotzek A et al (2015) Prediction of VH–
 
 protein design are driving antibody engineering. Curr Opin Biomed Eng 100473
 	 27.	Krause B et al (2023) Improving antibody
 
-VL domain orientation for antibody variable 
+VL domain orientation for antibody variable
 domain modeling. Proteins 83(4):681–695
 	 42.	Leem J et al (2016) ABodyBuilder: automated
 
-affinity using laboratory data with language 
+affinity using laboratory data with language
 model guided design. bioRxiv https://doi.
 org/10.1101/2023.09.13.557505
 	 28.	Mason DM et al (2021) Optimization of
 
 antibody structure prediction with data–
-driven accuracy estimation. In: MAbs, vol 8. 
+driven accuracy estimation. In: MAbs, vol 8.
 Taylor & Francis, p 157
 	 43.	Dunbar J, Fuchs A, Shi J, Deane CM (2013)
 
-therapeutic antibodies by predicting antigen 
-specificity from antibody sequence via deep 
+therapeutic antibodies by predicting antigen
+specificity from antibody sequence via deep
 learning. Nat Biomed Eng 5(6):600–612
 	 29.	Luo S et al (2022) Antigen-specific antibody
 
-ABangle: characterising the VH–VL orientation in antibodies. Protein Eng Des Selection 
+ABangle: characterising the VH–VL orientation in antibodies. Protein Eng Des Selection
 26(10):611–620
 
 design and optimization with diffusion-based
@@ -3658,71 +3652,71 @@ design and optimization with diffusion-based
 
 60.	Almagro JC et al (2014) Second antibody
 
-combined algorithm for predicting the structurally variable regions of protein models. 
+combined algorithm for predicting the structurally variable regions of protein models.
 Protein Sci 10(3):599–612
-	 45.	Choi Y, Deane CM (2011) Predicting antimodeling assessment (AMA-II). In: Wiley 
+	 45.	Choi Y, Deane CM (2011) Predicting antimodeling assessment (AMA-II). In: Wiley
 Online Library
 	 61.	Porter KA, Desta I, Kozakov D, Vajda S
 
 (2019) What method to use for protein–protein docking. Curr Opin Struct Biol 55:1–7
 	 62.	Kozakov D, Brenke R, Comeau SR, Vajda S
 
-body complementarity determining region 
-structures without classification. Mol Biosyst 
+body complementarity determining region
+structures without classification. Mol Biosyst
 7(12):3327–3334
 	 46.	Krivov GG, Shapovalov MV, Dunbrack JrRL
 
-(2006) PIPER: an FFT-based protein docking program with pairwise potentials. Proteins 
+(2006) PIPER: an FFT-based protein docking program with pairwise potentials. Proteins
 65(2):392–406
 	 63.	De Vries SJ, Van Dijk M, Bonvin AM (2010) The
 
-(2009) Improved prediction of protein sidechain conformations with SCWRL4. Proteins 
+(2009) Improved prediction of protein sidechain conformations with SCWRL4. Proteins
 77(4):778–795
 	 47.	Abanades B, Georges G, Bujotzek A,
 
 HADDOCK web server for data-driven biomolecular docking. Nat Protoc 5(5):883–897
 	 64.	Vangone A et al (2017) Sense and simplicity
 
-Deane  CM (2022) ABlooper: fast accurate 
-antibody CDR loop structure prediction 
-with accuracy estimation. Bioinformatics 
+Deane  CM (2022) ABlooper: fast accurate
+antibody CDR loop structure prediction
+with accuracy estimation. Bioinformatics
 38(7):1877–1880
 	 48.	Ruffolo JA, Sulam J, Gray JJ (2022) Antibody
 
 in HADDOCK scoring: lessons from CASP-
 CAPRI round 1. Proteins 85(3):417–423
-	 65.	Pierce BG et al (2014) ZDOCK server: interactive docking prediction of protein–protein complexes and symmetric multimers. 
+	 65.	Pierce BG et al (2014) ZDOCK server: interactive docking prediction of protein–protein complexes and symmetric multimers.
 Bioinformatics 30(12):1771–1773
 	 66.	Pons C et al (2010) Optimization of pyDock
 
-structure prediction using interpretable deep 
+structure prediction using interpretable deep
 learning. Patterns 3(2):100406–100414
-	 49.	Leman JK et al (2020) Macromolecular modeling and design in Rosetta: recent methods 
+	 49.	Leman JK et al (2020) Macromolecular modeling and design in Rosetta: recent methods
 and frameworks. Nat Methods 17(7):665–680
 	 50.	Ruffolo JA, Chu L-S, Mahajan SP, Gray JJ
 
-for the new CAPRI challenges: docking of 
-homology-based 
-models, 
-domain–domain 
-assembly and protein-RNA binding. Proteins 
+for the new CAPRI challenges: docking of
+homology-based
+models,
+domain–domain
+assembly and protein-RNA binding. Proteins
 78(15):3182–3188
 	 67.	Yan Y, Huang S-Y (2020) Modeling pro
 
-(2023) Fast, accurate antibody structure prediction from deep learning on massive set of 
+(2023) Fast, accurate antibody structure prediction from deep learning on massive set of
 natural antibodies. Nat Commun 14(1):2389
 	 51.	Jumper J et al (2021) Highly accurate protein
 
-tein–protein or protein–DNA/RNA complexes using the HDOCK webserver. Protein 
+tein–protein or protein–DNA/RNA complexes using the HDOCK webserver. Protein
 Struct Predict 2165:217–229. https://doi.
 org/10.1007/978-1-0716-0708-4
 	 68.	Yan Y, Tao H, He J, Huang S-Y (2020) The
 
-structure prediction with AlphaFold. Nature 
+structure prediction with AlphaFold. Nature
 596(7873):583–589
 	 52.	Abramson J et al (2024) Accurate structure
 
-prediction of biomolecular interactions with 
+prediction of biomolecular interactions with
 AlphaFold 3. Nature 630(8016):493–500
 	 53.	Liu L et al (2024) Technical Report of
 
@@ -3733,8 +3727,8 @@ HelixFold3 for biomolecular structure prediction. Preprint at https://doi.org/10
 arXiv.2408.16975
 	 54.	Discovery C et al (2024) Chai-1: decoding the
 
-Computing the dynamic supramolecular 
-structural proteome. In: Public Library of 
+Computing the dynamic supramolecular
+structural proteome. In: Public Library of
 Science San Francisco, CA
 	 70.	Vakser IA (2014) Protein-protein docking:
 
@@ -3742,110 +3736,110 @@ molecular interactions of life. bioRxiv https://
 doi.org/10.1101/2024.10.10.615955
 	 55.	Abanades B et al (2023) ImmuneBuilder:
 
-from interaction to interactome. Biophys J 
+from interaction to interactome. Biophys J
 107(8):1785–1793
 	 71.	Desta IT et al (2020) Performance and its
 
-deep-Learning models for predicting the 
-structures of immune proteins. Commun Biol 
+deep-Learning models for predicting the
+structures of immune proteins. Commun Biol
 6(1):575
 	 56.	Zhu K, Day T (2013) Ab initio structure
 
-limits in rigid body protein-protein docking. 
+limits in rigid body protein-protein docking.
 Structure 28(9):1071–1081. e1073
 	 72.	Torchala M et al (2013) SwarmDock: a
 
-server for flexible protein–protein docking. 
+server for flexible protein–protein docking.
 Bioinformatics 29(6):807–809
 	 73.	Moal IH, Chaleil RA and Bates PA (2018) Flexible
 
-prediction of the antibody hypervariable H3 
+prediction of the antibody hypervariable H3
 loop. Proteins 81(6):1081–1089
-	 57.	Zhu K et al (2014) Antibody structure deterprotein-protein docking with SwarmDock. 
-Protein Complex Assembly 1764:413–428. 
+	 57.	Zhu K et al (2014) Antibody structure deterprotein-protein docking with SwarmDock.
+Protein Complex Assembly 1764:413–428.
 https://doi.org/10.1007/978-1-4939-7759-8
 	 74.	Sircar A, Gray JJ (2010) SnugDock: paratope
 
-mination using a combination of homology 
-modeling, energy-based refinement, and loop 
+mination using a combination of homology
+modeling, energy-based refinement, and loop
 prediction. Proteins 82(8):1646–1655
-	 58.	Fiser A and Šali A (2003) Modeller: genstructural optimization during antibody-antigen docking compensates for errors in antibody homology models. PLoS Comput Biol 
+	 58.	Fiser A and Šali A (2003) Modeller: genstructural optimization during antibody-antigen docking compensates for errors in antibody homology models. PLoS Comput Biol
 6(1):e1000644
 	 75.	Jeliazkov JR, Frick R, Zhou J, Gray JJ
 
-eration and refinement of homology-based 
-protein structure models. In: Methods in 
+eration and refinement of homology-based
+protein structure models. In: Methods in
 enzymology, vol 374. Elsevier, pp 461–491
 	 59.	Schwede T, Kopp J, Guex N, Peitsch MC
 
-(2003) SWISS-MODEL: an automated protein homology-modeling server. Nucleic 
+(2003) SWISS-MODEL: an automated protein homology-modeling server. Nucleic
 Acids Res 31(13):3381–3385
 
-(2021) Robustification of Rosetta antibody and Rosetta snugdock. PLoS One 
+(2021) Robustification of Rosetta antibody and Rosetta snugdock. PLoS One
 16(3):e0234282
 
 76.	Moal IH, Torchala M, Bates PA, Fernández-
 
-interactions: a novel approach to evaluate binding free energies. J Am Chem Soc 
+interactions: a novel approach to evaluate binding free energies. J Am Chem Soc
 121(36):8133–8143
 	 92.	Schramm CA, Douek DC (2018) Beyond hot
 
-Recio J (2013) The scoring of poses in protein-protein docking: current capabilities and 
+Recio J (2013) The scoring of poses in protein-protein docking: current capabilities and
 future directions. BMC Bioinforma 14:1–15
 	 77.	Sunny S, Jayaraj P (2022) Protein–protein
 
-spots: biases in antibody somatic hypermutation and implications for vaccine design. Front 
+spots: biases in antibody somatic hypermutation and implications for vaccine design. Front
 Immunol 9:1876
-	 93.	Sheng Z et al (2017) Gene-specific substitudocking: past, present, and future. Protein J 
+	 93.	Sheng Z et al (2017) Gene-specific substitudocking: past, present, and future. Protein J
 41(1):1–26
 	 78.	Gromiha MM, Yugandhar K, Jemimah S
 
-(2017) Protein–protein interactions: scoring schemes and binding affinity. Curr Opin 
+(2017) Protein–protein interactions: scoring schemes and binding affinity. Curr Opin
 Struct Biol 44:31–38
 	 79.	Jung Y et al (2023) MetaScore: a novel machine-
 
-tion profiles describe the types and frequencies of amino acid changes during antibody 
-somatic 
-hypermutation. 
-Front 
-Immunol 
+tion profiles describe the types and frequencies of amino acid changes during antibody
+somatic
+hypermutation.
+Front
+Immunol
 8:537
 	 94.	Burkovitz A, Sela-Culang I, Ofran Y (2014)
 
-learning-based approach to improve traditional 
-scoring functions for scoring protein–protein 
+learning-based approach to improve traditional
+scoring functions for scoring protein–protein
 docking conformations. Biomolecules 13(1):121
-	 80.	Stebliankin V et al (2023) PIsToN: evaluLarge-scale analysis of somatic hypermutations 
-in antibodies reveals which structural regions, 
-positions and amino acids are modified to 
+	 80.	Stebliankin V et al (2023) PIsToN: evaluLarge-scale analysis of somatic hypermutations
+in antibodies reveals which structural regions,
+positions and amino acids are modified to
 improve affinity. FEBS J 281(1):306–319
-	 95.	Fernández-Quintero 
-ML 
-et 
-al 
-(2020) 
-Antibody CDR loops as ensembles in solution 
-vs. canonical clusters from X-ray structures. 
+	 95.	Fernández-Quintero
+ML
+et
+al
+(2020)
+Antibody CDR loops as ensembles in solution
+vs. canonical clusters from X-ray structures.
 In: MAbs, vol 12. Taylor & Francis, p 157
 	 96.	Briney BS, Willis JR, Crowe J (2012) Location
 
-ating protein binding interfaces with transformer 
-networks. 
-bioRxiv 
+ating protein binding interfaces with transformer
+networks.
+bioRxiv
 https://doi.
 org/10.1101/2023.01.03.522623
 	 81.	Wang X, Flannery ST, Kihara D (2021)
 
-Protein docking model evaluation by graph 
+Protein docking model evaluation by graph
 neural networks. Front Mol Biosci 8:647915
 	 82.	Barradas-Bautista D et al (2023) Improving
 
-and length distribution of somatic hypermutation-associated DNA insertions and deletions 
+and length distribution of somatic hypermutation-associated DNA insertions and deletions
 reveals regions of antibody structural plasticity. Genes Immun 13(7):523–529
 	 97.	Srinivasan J et al (1998) Continuum solvent
 
 classification of correct and incorrect protein–
-protein docking models by augmenting the 
+protein docking models by augmenting the
 training set. Bioinforma Adv 3(1):vbad012
 	 83.	Evans R et al (2021) Protein complex prediction
 
@@ -3853,45 +3847,45 @@ with AlphaFold-Multimer. bioRxiv https://
 doi.org/10.1101/2021.10.04.463034
 	 84.	Ketata MA et al (2023) DiffDock-PP: rigid
 
-studies of the stability of DNA, RNA, and 
-phosphoramidate−DNA helices. J Am Chem 
+studies of the stability of DNA, RNA, and
+phosphoramidate−DNA helices. J Am Chem
 Soc 120(37):9401–9409
 	 98.	Kollman PA et al (2000) Calculating strucprotein-protein docking with diffusion models. Preprint at https://doi.org/10.48550/
 arXiv.2304.03889
 	 85.	Ganea O-E et al (2021) Independent se
 
-tures and free energies of complex molecules: 
+tures and free energies of complex molecules:
 combining molecular mechanics and continuum models. Acc Chem Res 33(12):889–897
 	 99.	Hou T, Wang J, Li Y, Wang W (2011)
 
-(3)-equivariant models for end-to-end rigid 
+(3)-equivariant models for end-to-end rigid
 protein docking. Preprint at https://doi.
 org/10.48550/arXiv.2111.07786
 	 86.	Sverrisson F et al (2022) Physics-informed
 
-Assessing the performance of the MM/PBSA 
-and MM/GBSA methods. 1. The accuracy 
-of binding free energy calculations based on 
-molecular dynamics simulations. J Chem Inf 
+Assessing the performance of the MM/PBSA
+and MM/GBSA methods. 1. The accuracy
+of binding free energy calculations based on
+molecular dynamics simulations. J Chem Inf
 Model 51(1):69–82
 	100.	Sun H et al (2014) Assessing the performance
 
-deep neural network for rigid-body protein 
-docking. In: MLDD workshop of ICLR 
+deep neural network for rigid-body protein
+docking. In: MLDD workshop of ICLR
 2022. p 157
 	 87.	Gaudreault F, Corbeil CR, Sulea T (2023)
 
-of MM/PBSA and MM/GBSA methods. 4. 
-Accuracies of MM/PBSA and MM/GBSA 
-methodologies evaluated by various simulation protocols using PDBbind data set. Phys 
+of MM/PBSA and MM/GBSA methods. 4.
+Accuracies of MM/PBSA and MM/GBSA
+methodologies evaluated by various simulation protocols using PDBbind data set. Phys
 Chem Chem Phys 16(31):16719–16729
 	101.	Schymkowitz J et al (2005) The FoldX web
 
-Enhanced antibody-antigen structure prediction 
-from 
-molecular 
-docking 
-using 
+Enhanced antibody-antigen structure prediction
+from
+molecular
+docking
+using
 AlphaFold2. Sci Rep 13(1):15107
 	 88.	Ghani U et al (2021) Improved docking of
 
@@ -3899,26 +3893,26 @@ protein models by a combination of alphafold2 and cluspro. bioRxiv https://doi.
 org/10.1101/2021.09.07.459290
 	 89.	Chiu ML, Goulet DR, Teplyakov A, Gilliland
 
-server: an online force field. Nucleic Acids Res 
+server: an online force field. Nucleic Acids Res
 33(suppl_2):W382–W388
 	102.	Guerois R, Nielsen JE, Serrano L (2002)
 
-GL (2019) Antibody structure and function: the basis for engineering therapeutics. 
+GL (2019) Antibody structure and function: the basis for engineering therapeutics.
 Antibodies 8(4):55
 	 90.	Huo S, Massova I, Kollman PA (2002)
 
-Predicting changes in the stability of proteins 
-and protein complexes: a study of more than 
+Predicting changes in the stability of proteins
+and protein complexes: a study of more than
 1000 mutations. J Mol Biol 320(2):369–387
 	103.	Sulea T, Hogues H, Purisima EO (2012)
 
-Computational alanine scanning of the 1: 
-1 human growth hormone–receptor complex. 
+Computational alanine scanning of the 1:
+1 human growth hormone–receptor complex.
 J Comput Chem 23(1):15–27
 	 91.	Massova I,  Kollman PA (1999) Computational
 
-Exhaustive search and solvated interaction 
-energy (SIE) for virtual screening and affinity 
+Exhaustive search and solvated interaction
+energy (SIE) for virtual screening and affinity
 prediction. J Comput Mol Des 26:617–633
 	104.	Naïm M et al (2007) Solvated interaction
 
@@ -3926,141 +3920,141 @@ alanine scanning to probe protein−protein
 
 energy (SIE) for scoring protein−ligand
 
-binding affinities. 1. Exploring the parameter 
+binding affinities. 1. Exploring the parameter
 space. J Chem Inf Model 47(1):122–133
 	105.	Sulea T and Purisima EO (2012) The sol119.	Bai Z et al (2023) Design of nanobody-based
 
-bispecific constructs by in silico affinity maturation and umbrella sampling simulations. 
+bispecific constructs by in silico affinity maturation and umbrella sampling simulations.
 Comput Struct Biotechnol J 21:601–613
 	120.	Lee H (2021) All-atom simulations and
 
-vated interaction energy method for scoring 
-binding 
-affinities. 
-Comput 
-Drug 
-Discov 
-Des 
-819:295–303. 
+vated interaction energy method for scoring
+binding
+affinities.
+Comput
+Drug
+Discov
+Des
+819:295–303.
 https://doi.
 org/10.1007/978-1-61779-465-0
 	106.	Ó Conchúir S et al (2015) A web resource for
 
-free-energy calculations of antibodies bound 
-to the spike protein of SARS-CoV-2: the binding strength and multivalent hydrogen-bond 
+free-energy calculations of antibodies bound
+to the spike protein of SARS-CoV-2: the binding strength and multivalent hydrogen-bond
 interactions. Adv Theory Simul 4(5):2100012
 	121.	Hanasaki I, Haga T, Kawano S (2008) The
 
-standardized benchmark datasets, metrics, and 
+standardized benchmark datasets, metrics, and
 Rosetta protocols for macromolecular modeling and design. PLoS One 10(9):e0130433
 	107.	Rohl CA, Strauss CE, Misura KM, Baker D
 
-antigen–antibody unbinding process through 
-steered molecular dynamics of a complex 
-of an Fv fragment and lysozyme. J Phys 
+antigen–antibody unbinding process through
+steered molecular dynamics of a complex
+of an Fv fragment and lysozyme. J Phys
 20(25):255238
 	122.	Do P-C, Le VT (2024) Steered molecu
 
-(2004) Protein structure prediction using 
-Rosetta. In: Methods enzymology, vol 383. 
+(2004) Protein structure prediction using
+Rosetta. In: Methods enzymology, vol 383.
 Elsevier, pp 66–93
 	108.	Beard H et al (2013) Applying physics-based
 
-lar dynamics simulation as a post-process to 
-optimize the iBRAB-designed Fab model. 
+lar dynamics simulation as a post-process to
+optimize the iBRAB-designed Fab model.
 J Comput Mol Des 38(1):1–16
 	123.	Wang L, Friesner RA, Berne B (2011) Replica
 
-scoring to calculate free energies of binding for 
+scoring to calculate free energies of binding for
 single amino acid mutations in protein-protein complexes. PLoS One 8(12):e82849
 	109.	Vivcharuk V et al (2017) Assisted design of
 
-exchange with solute scaling: a more efficient version of replica exchange with solute tempering (REST2). J Phys Chem B 
+exchange with solute scaling: a more efficient version of replica exchange with solute tempering (REST2). J Phys Chem B
 115(30):9431–9438
 	124.	Bhadane R, Salo-Ahen OM (2022) High-
 
-antibody and protein therapeutics (ADAPT). 
+antibody and protein therapeutics (ADAPT).
 PLoS One 12(7):e0181490
 	110.	Sulea T et al (2018) Application of Assisted
 
-design of antibody and protein therapeutics 
-(ADAPT) improves efficacy of a Clostridium 
-difficile toxin A single-domain antibody. Sci 
+design of antibody and protein therapeutics
+(ADAPT) improves efficacy of a Clostridium
+difficile toxin A single-domain antibody. Sci
 Rep 8(1):2260
 	111.	Saka K et al (2021) Antibody design using
 
-throughput 
-molecular 
-dynamics-based 
-alchemical free energy calculations for predicting the binding free energy change associated with the selected omicron mutations in 
+throughput
+molecular
+dynamics-based
+alchemical free energy calculations for predicting the binding free energy change associated with the selected omicron mutations in
 the spike receptor-binding domain of SARS-
 CoV-2. Biomedicines 10(11):2779
 	125.	Zhu F et al (2022) Large-scale application of
 
-LSTM based deep generative model from 
-phage display library for affinity maturation. 
+LSTM based deep generative model from
+phage display library for affinity maturation.
 Sci Rep 11(1):5852
 	112.	Shin J-E et al (2021) Protein design and varifree energy perturbation calculations for antibody design. Sci Rep 12(1):12489
-	126.	Julian MC et al (2017) Efficient affinity maturaant prediction using autoregressive generative 
+	126.	Julian MC et al (2017) Efficient affinity maturaant prediction using autoregressive generative
 models. Nat Commun 12(1):2403
-	113.	Alley EC et al (2019) Unified rational protion of antibody variable domains requires co-selection of compensatory mutations to maintain 
+	113.	Alley EC et al (2019) Unified rational protion of antibody variable domains requires co-selection of compensatory mutations to maintain
 thermodynamic stability. Sci Rep 7(1):45259
 	127.	Shehata L et al (2019) Affinity maturation
 
-tein engineering with sequence-based deep 
-representation 
-learning. 
-Nat 
-Methods 
+tein engineering with sequence-based deep
+representation
+learning.
+Nat
+Methods
 16(12):1315–1322
 	114.	Duan J, Lupyan D, Wang L (2020) Improving
 
-enhances antibody specificity but compromises conformational stability. Cell Rep 
+enhances antibody specificity but compromises conformational stability. Cell Rep
 28(13):3300–3308. e3304
 	128.	Dobson CL et al (2016) Engineering the
 
-the accuracy of protein thermostability predictions for single point mutations. Biophys J 
+the accuracy of protein thermostability predictions for single point mutations. Biophys J
 119(1):115–127
 	115.	Scarabelli G, Oloo EO, Maier JK, Rodriguez-
 
-surface properties of a human monoclonal 
-antibody prevents self-association and rapid 
+surface properties of a human monoclonal
+antibody prevents self-association and rapid
 clearance in vivo. Sci Rep 6(1):38644
 	129.	Sankar K et al (2018) AggScore: prediction
 
-Granillo A (2022) Accurate prediction of protein thermodynamic stability changes upon 
+Granillo A (2022) Accurate prediction of protein thermodynamic stability changes upon
 residue mutation using free energy perturbation. J Mol Biol 434(2):167375
 	116.	Sampson JM et al (2024) Robust prediction
 
-of aggregation-prone regions in proteins 
-based on the distribution of surface patches. 
+of aggregation-prone regions in proteins
+based on the distribution of surface patches.
 Proteins 86(11):1147–1156
 	130.	Raybould MI et al (2019) Five computational
 
 of relative binding energies for protein-protein complex mutations using free energy perturbation calculations. J Mol Biol 168640
-	117.	Clark AJ et al (2017) Free energy perturbadevelopability 
-guidelines 
-for 
-therapeutic 
-antibody profiling. Proc Natl Acad Sci USA 
+	117.	Clark AJ et al (2017) Free energy perturbadevelopability
+guidelines
+for
+therapeutic
+antibody profiling. Proc Natl Acad Sci USA
 116(10):4025–4030
-	131.	Negron C et al (2022) Separating clinical antition calculation of relative binding free energy 
-between broadly neutralizing antibodies and 
-the gp120 glycoprotein of HIV-1. J Mol Biol 
+	131.	Negron C et al (2022) Separating clinical antition calculation of relative binding free energy
+between broadly neutralizing antibodies and
+the gp120 glycoprotein of HIV-1. J Mol Biol
 429(7):930–947
-	118.	Clark AJ et al (2019) Relative binding affinbodies from repertoire antibodies, a path to in 
-silico developability assessment. In: MAbs, vol 
+	118.	Clark AJ et al (2019) Relative binding affinbodies from repertoire antibodies, a path to in
+silico developability assessment. In: MAbs, vol
 14. Taylor & Francis, p 157
 	132.	Doria-Rose NA, Joyce MG (2015) Strategies
 
-ity prediction of charge-changing sequence 
+ity prediction of charge-changing sequence
 mutations with FEP in protein–protein interfaces. J Mol Biol 431(7):1481–1493
 
 to guide the antibody affinity maturation process. Curr Opvirol 11:137–147
 
 ## 제2부 다양성 생성 및 후보 선정
 
-제2부
+## 제2부
 
 다양성 생성 및 후보 선정
 
@@ -4070,21 +4064,21 @@ Jia Xuan Yeoh, Jing Yi Lai, Angela Chiew Wen Ch’ng and Theam Soon Lim
 
 ### 초록
 
-파지 디스플레이(phage display)는 다양한 표적 항원에 대해 단일클론항체(mAb)를 신속히 분리하는 데 널리 사용되는 접근법이다. 다양한 항체 라이브러리의 확보는 모든 파지 디스플레이 캠페인의 핵심 구성 요소이다. 항체 라이브러리의 생성은 단일클론항체의 확인을 가능하게 하는 반복적 과정인 패닝(biopanning)과 결합된다. 항체 라이브러리는 인간 말초혈액 단핵세포(PBMC)로부터 얻거나, 직접 분류된 B 세포 집단으로부터 얻은 항체 레퍼토리로 구성된다. 원하는 항체 라이브러리의 분류에 따라 사용되는 항체 이소형이 달라진다. 나이브 라이브러리는 IgM 레퍼토리를 활용하며, 면역 라이브러리는 항체 유전자 구성 요소로 IgG 레퍼토리를 적용한다. 항체 유전자는 중합효소연쇄반응(PCR)으로 증폭되고, 다양한 라이브러리 레퍼토어를 생성하기 위해 조합 방식으로 클로닝된다. 이 프로토콜은 Fab 형태의 나이브 또는 면역 인간 항체 라이브러리 구축에 적용할 수 있는 2단계 클로닝 접근법을 설명한다. 또한 이 프로토콜은 Fab 라이브러리를 사용한 표준 패닝 프로토콜도 포함한다.
+파지 디스플레이(phage display)는 다양한 표적 항원에 대해 단일클론항체(mAb)를 신속히 분리하는 데 널리 사용되는 접근법이다. 다양한 항체 라이브러리의 확보는 모든 파지 디스플레이 캠페인의 핵심 구성 요소이다. 항체 라이브러리의 생성은 단일클론항체의 확인을 가능하게 하는 반복적 과정인 패닝(biopanning)과 결합된다. 항체 라이브러리는 인간 말초혈액 단핵세포(PBMC)로부터 얻거나, 직접 분류된 B 세포 집단으로부터 얻은 항체 레퍼토리로 구성된다. 원하는 항체 라이브러리의 분류에 따라 사용되는 항체 이소형이 달라진다. 나이브 라이브러리는 IgM 레퍼토리를 활용하며 면역 라이브러리는 항체 유전자 구성 요소로 IgG 레퍼토리를 적용한다. 항체 유전자는 중합효소연쇄반응(PCR)으로 증폭되고 다양한 라이브러리 레퍼토어를 생성하기 위해 조합 방식으로 클로닝된다. 이 프로토콜은 Fab 형태의 나이브 또는 면역 인간 항체 라이브러리 구축에 적용할 수 있는 2단계 클로닝 접근법을 설명한다. 또한 이 프로토콜은 Fab 라이브러리를 사용한 표준 패닝 프로토콜도 포함한다.
 
 핵심어  나이브 항체 레퍼토리, 면역 항체 레퍼토리, 항체 라이브러리, 조합, Fab, 인간, 파지 디스플레이, 파지미드, 단일클론항체
 
 ### 1  서론
 
-George P. Smith은 1985년에 파지 디스플레이(phage display)를 처음 기술했으며, 박테리오파지가 표면에 펩티드를 디스플레이하여 선별할 수 있는 능력을 보여준 선구적인 연구를 발표했다. 이후 이 기술은 단일클론항체(mAb) 발굴을 포함한 다양한 응용으로 확장되었다 [1]. 파지 디스플레이는 표현형과 유전자형 사이에 직접적인 물리적 연결이 형성될 수 있는 고유한 특성 덕분에 방향성 진화를 위한 독특한 도구다. 일반적인 항체 파지 디스플레이 설계는 관심 유전자(항체 유전자)를 파지 외피 단백질 유전자와 융합하는 방식이다. 이렇게 발현된 융합 단백질은 패키징 시 박테리오파지 표면에 고정된다 [2]. 파지 디스플레이는 이후 효소 [3], 스캐폴드 [4, 5], 수용체 [6], 항체 [7–10] 등 다른 복잡한 생체분자의 디스플레이로 응용이 확대되어, 이 방법의 견고하고 다재다능한 특성을 잘 보여준다.
+George P. Smith은 1985년에 파지 디스플레이(phage display)를 처음 기술했으며 박테리오파지가 표면에 펩티드를 디스플레이하여 선별할 수 있는 능력을 보여준 선구적인 연구를 발표했다. 이후 이 기술은 단일클론항체(mAb) 발굴을 포함한 다양한 응용으로 확장되었다 [1]. 파지 디스플레이는 표현형과 유전자형 사이에 직접적인 물리적 연결이 형성될 수 있는 고유한 특성 덕분에 방향성 진화를 위한 독특한 도구다. 일반적인 항체 파지 디스플레이 설계는 관심 유전자(항체 유전자)를 파지 외피 단백질 유전자와 융합하는 방식이다. 이렇게 발현된 융합 단백질은 패키징 시 박테리오파지 표면에 고정된다 [2]. 파지 디스플레이는 이후 효소 [3], 스캐폴드 [4, 5], 수용체 [6], 항체 [7–10] 등 다른 복잡한 생체분자의 디스플레이로 응용이 확대되어, 이 방법의 견고하고 다재다능한 특성을 잘 보여준다.
 
-모든 항체 파지 디스플레이 캠페인의 기본 요건은 다양한 항체 라이브러리의 확보다. 항체 레퍼토리의 기원에 따라 항체 라이브러리는 naïve(비면역), immune(면역), synthetic(합성) 라이브러리로 분류된다. Naïve 라이브러리는 일반적으로 샘플 채취 시점에 건강한 개인의 IgM 레퍼토리로 생성된다 [11]. Naïve 라이브러리 레퍼토리는 면역계의 견고한 특성 덕분에 편향이 없고 다양하다고 일반적으로 인식된다. 그러나 IgM과 관련된 면역 기억의 영향이 유전자 다양성에 잠재적 영향을 미칠 수 있다는 점을 고려해야 한다 [12]. 따라서 개인이 평생 다양한 감염을 경험하고 예방접종을 받았기 때문에 완전히 편향이 없는 레퍼토리는 달성하기 어려울 수 있다. 그럼에도 불구하고 naïve 라이브러리는 질병 특이적 항원을 포함한 다양한 표적에 대해 우수한 친화도를 가진 mAb를 생성할 만큼 충분히 다양하다는 것이 입증되었다 [13, 14]. 반면 면역 라이브러리는 레퍼토리 다양성이 더 낮다고 여겨지지만 특정 질병 쪽으로 편향되어 있다. 이는 면역 라이브러리 생성 시 질병에 감염된 개인으로부터 얻은 항체 레퍼토리를 사용하기 때문이다. 면역 라이브러리는 감염의 경우 일반적으로 IgG 아이소타입을 사용하지만, 알레르기 항원의 경우 때로는 IgE를 사용해 생성하기도 한다. 면역 라이브러리에서 생성된 mAb는 레퍼토리의 친화도 성숙(affinity maturation) 덕분에 naïve 라이브러리에서 유래한 mAb보다 일반적으로 친화도가 더 높다 [15, 16]. 이는 면역 라이브러리의 일반적인 트레이드오프(trade-off)로, 편향된 레퍼토리 때문에 해당 감염에만 주로 적용 가능하다. 따라서 다른 감염에 대한 항체를 얻으려면 새로운 라이브러리가 필요하며, 이는 일부 실험실에 번거롭고 비용이 많이 드는 요인이 될 수 있다.
+모든 항체 파지 디스플레이 캠페인의 기본 요건은 다양한 항체 라이브러리의 확보다. 항체 레퍼토리의 기원에 따라 항체 라이브러리는 naïve(비면역), immune(면역), synthetic(합성) 라이브러리로 분류된다. Naïve 라이브러리는 일반적으로 샘플 채취 시점에 건강한 개인의 IgM 레퍼토리로 생성된다 [11]. Naïve 라이브러리 레퍼토리는 면역계의 견고한 특성 덕분에 편향이 없고 다양하다고 일반적으로 인식된다. 그러나 IgM과 관련된 면역 기억의 영향이 유전자 다양성에 잠재적 영향을 미칠 수 있다는 점을 고려해야 한다 [12]. 따라서 개인이 평생 다양한 감염을 경험하고 예방접종을 받았기 때문에 완전히 편향이 없는 레퍼토리는 달성하기 어려울 수 있다. 그럼에도 불구하고 naïve 라이브러리는 질병 특이적 항원을 포함한 다양한 표적에 대해 우수한 친화도를 가진 mAb를 생성할 만큼 충분히 다양하다는 것이 입증되었다 [13, 14]. 반면 면역 라이브러리는 레퍼토리 다양성이 더 낮다고 여겨지지만 특정 질병 쪽으로 편향되어 있다. 이는 면역 라이브러리 생성 시 질병에 감염된 개인으로부터 얻은 항체 레퍼토리를 사용하기 때문이다. 면역 라이브러리는 감염의 경우 일반적으로 IgG 아이소타입을 사용하지만 알레르기 항원의 경우 때로는 IgE를 사용해 생성하기도 한다. 면역 라이브러리에서 생성된 mAb는 레퍼토리의 친화도 성숙(affinity maturation) 덕분에 naïve 라이브러리에서 유래한 mAb보다 일반적으로 친화도가 더 높다 [15, 16]. 이는 면역 라이브러리의 일반적인 트레이드오프(trade-off)로, 편향된 레퍼토리 때문에 해당 감염에만 주로 적용 가능하다. 따라서 다른 감염에 대한 항체를 얻으려면 새로운 라이브러리가 필요하며 이는 일부 실험실에 번거롭고 비용이 많이 드는 요인이 될 수 있다.
 
-파지 디스플레이는 단백질 발현과 파지 패키징을 위해 박테리아 숙주 시스템을 활용한다. 따라서 전체 길이의 IgG 항체는 박테리아 발현 기구에 수용하기에는 너무 크다. 이 때문에 M13 박테리오파지 표면에 대형 단백질을 디스플레이하는 것은 비효율적인 과정이 된다. 결과적으로 항체의 파지 표면 디스플레이 효율을 높이기 위해 더 작은 재조합 포맷이 도입되었다. 파지 패키징 기구의 크기 내성을 극복하기 위해 사용되는 일반적인 작은 재조합 포맷에는 단일 도메인 항체(sdAb), 단일 사슬 가변 영역 항체(scFv), 항원 결합 단편(Fab)이 포함된다 [17]. sdAb는 중쇄(VH) 또는 경쇄(VL) 가변 도메인 중 하나만 디스플레이되는 가장 작은 항체 포맷이다 [18]. scFv 포맷은 중쇄와 경쇄의 가변 도메인을 짧고 유연한 링커로 연결하여 VH-VL 구성을 형성한다 [19]. Fab 단편은 중쇄와 경쇄의 가변 도메인과 함께 해당 불변 도메인을 추가로 포함한다. 이로 인해 중쇄(VH, CH1)와 경쇄(VL, CL)로 구성된 구조가 형성되며, 중쇄와 경쇄 도메인은 이황화 결합으로 서로 연결된다 [20]. Fab의 크기는 상대적으로 더 크기 때문에 scFv보다 파지 프레젠테이션에서 더 큰 어려움을 제기한다. 그러나 Fab 항체는 안정성과 후속 응용을 위한 IgG 분자로의 쉬운 재포맷(reformatting) 측면에서 유리하다 [20, 21].
+파지 디스플레이는 단백질 발현과 파지 패키징을 위해 박테리아 숙주 시스템을 활용한다. 따라서 전체 길이의 IgG 항체는 박테리아 발현 기구에 수용하기에는 너무 크다. 이 때문에 M13 박테리오파지 표면에 대형 단백질을 디스플레이하는 것은 비효율적인 과정이 된다. 결과적으로 항체의 파지 표면 디스플레이 효율을 높이기 위해 더 작은 재조합 포맷이 도입되었다. 파지 패키징 기구의 크기 내성을 극복하기 위해 사용되는 일반적인 작은 재조합 포맷에는 단일 도메인 항체(sdAb), 단일 사슬 가변 영역 항체(scFv), 항원 결합 단편(Fab)이 포함된다 [17]. sdAb는 중쇄(VH) 또는 경쇄(VL) 가변 도메인 중 하나만 디스플레이되는 가장 작은 항체 포맷이다 [18]. scFv 포맷은 중쇄와 경쇄의 가변 도메인을 짧고 유연한 링커로 연결하여 VH-VL 구성을 형성한다 [19]. Fab 단편은 중쇄와 경쇄의 가변 도메인과 함께 해당 불변 도메인을 추가로 포함한다. 이로 인해 중쇄(VH, CH1)와 경쇄(VL, CL)로 구성된 구조가 형성되며 중쇄와 경쇄 도메인은 이황화 결합으로 서로 연결된다 [20]. Fab의 크기는 상대적으로 더 크기 때문에 scFv보다 파지 프레젠테이션에서 더 큰 어려움을 제기한다. 그러나 Fab 항체는 안정성과 후속 응용을 위한 IgG 분자로의 쉬운 재포맷(reformatting) 측면에서 유리하다 [20, 21].
 
 항체 라이브러리 구축 과정의 핵심은 클로닝 접근법이다. 일반적으로 mRNA로부터 B-림프구를 통해 RT-PCR로 cDNA를 얻는다. 항체 레퍼토리는 이 cDNA로부터 유전자 특이적 프라이머를 사용해 증폭한 후 파지미드(phagemid)로 클로닝된다. 수년간 PCR 어셈블리 [22], TOPO 중간 클로닝 [23], 등온 롤링 서클 증폭 [24], Golden Gate 클로닝 [25] 등 여러 접근법이 보고되었다. 라이브러리 클로닝의 전통적인 전략은 두 단계 클로닝 과정으로, 먼저 경쇄를 파지미드에 삽입하여 중간 미니 라이브러리를 생성한 후, 중쇄를 삽입하여 완전한 라이브러리 레퍼토리를 생성하는 방식이다 [26]. 클로닝 과정은 라이브러리 레퍼토리가 매우 다양하면서도 서열 중복과 클로닝 편향을 줄이도록 보장하는 데 핵심적인 역할을 한다. 일반적으로 naïve 라이브러리의 크기는 추정된 항체 친화도와 비례 관계가 있다고 여겨진다. 따라서 아나노몰(sub-nanomolar) 친화도를 가진 항체를 얻을 가능성은 더 큰 라이브러리에서 증가한다고 믿어진다 [28–31].
 
-이 프로토콜에서는 표준 두 단계 클로닝 방법을 사용하여 다양한 인간 Fab 항체 파지 디스플레이 라이브러리를 구축하는 방법을 설명한다. 이 프로토콜은 naïve 라이브러리와 면역 라이브러리 모두에 적용할 수 있으며, 유일한 차이점은 레퍼토리 증폭에 사용되는 아이소타입 특이적 프라이머의 선택이다. 또한 이 프로토콜은 Fab 단일클론항체 생성의 패닝 과정도 설명한다. 본 프로토콜이 초보 항체 개발자에게 일반적인 참고 자료로 활용되기를 바란다.
+이 프로토콜에서는 표준 두 단계 클로닝 방법을 사용하여 다양한 인간 Fab 항체 파지 디스플레이 라이브러리를 구축하는 방법을 설명한다. 이 프로토콜은 naïve 라이브러리와 면역 라이브러리 모두에 적용할 수 있으며 유일한 차이점은 레퍼토리 증폭에 사용되는 아이소타입 특이적 프라이머의 선택이다. 또한 이 프로토콜은 Fab 단일클론항체 생성의 패닝 과정도 설명한다. 본 프로토콜이 초보 항체 개발자에게 일반적인 참고 자료로 활용되기를 바란다.
 
 ### 2  재료
 
@@ -4094,7 +4088,7 @@ George P. Smith은 1985년에 파지 디스플레이(phage display)를 처음 �
 
 2. Phosphate-buffered saline (PBS), pH 7.4: 8 g NaCl, 0.2 g KCl,
 
-Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 3. RNA Blood Mini Kit.
 
@@ -4214,35 +4208,35 @@ Primer sequence
 Fab HC amplification
 
 VH1 NcoI Fw
-5’- CCC AGC CGG CCA TGG CC CAG GTC CAG CTK GTR 
+5’- CCC AGC CGG CCA TGG CC CAG GTC CAG CTK GTR
 CAG TCT GG -3’
 
 VH157 NcoI Fw
-5’- CCC AGC CGG CCA TGG CC CAG GTG CAG CTG GTG 
+5’- CCC AGC CGG CCA TGG CC CAG GTG CAG CTG GTG
 SAR TCT GG -3’
 
 VH2 NcoI Fw
-5’- CCC AGC CGG CCA TGG CC CAG RTC ACC TTG AAG 
+5’- CCC AGC CGG CCA TGG CC CAG RTC ACC TTG AAG
 GAG TCT G -3’
 
 VH3 NcoI Fw
-5’- CCC AGC CGG CCA TGG CC GAG GTG CAG CTG KTG 
+5’- CCC AGC CGG CCA TGG CC GAG GTG CAG CTG KTG
 GAG WCY -3’
 
 VH4 NcoI Fw
-5’- CCC AGC CGG CCA TGG CC CAG GTG CAG CTG CAG 
+5’- CCC AGC CGG CCA TGG CC CAG GTG CAG CTG CAG
 GAG TCS G -3’
 
 VH4 DP63 NcoI Fw
-5’- CCC AGC CGG CCA TGG CC CAG GTG CAG CTA CAG 
+5’- CCC AGC CGG CCA TGG CC CAG GTG CAG CTA CAG
 CAG TGG G -3’
 
 VH6 NcoI Fw
-5’- CCC AGC CGG CCA TGG CC CAG GTA CAG CTG CAG 
+5’- CCC AGC CGG CCA TGG CC CAG GTA CAG CTG CAG
 CAG TCA -3’
 
 Human Fab IgM CH1 MluI Rv
-5’- ATG ACG CGT TGG AAG AGG CAC GTT CTT TTC TTT 
+5’- ATG ACG CGT TGG AAG AGG CAC GTT CTT TTC TTT
 -3’
 
 Human Fab IgG CH1 MluI Rv
@@ -4251,43 +4245,43 @@ Human Fab IgG CH1 MluI Rv
 Fab LC amplification
 
 Vλ1 SalI Fw
-5’- TGT GAC AAA GTC GAC G CAG TCT GTS BTG ACG 
+5’- TGT GAC AAA GTC GAC G CAG TCT GTS BTG ACG
 CAG CCG CC -3’
 
 Vλ1459 SalI Fw
-5’- TGT GAC AAA GTC GAC G CAG CCT GTG CTG ACT 
+5’- TGT GAC AAA GTC GAC G CAG CCT GTG CTG ACT
 CAR YC -3’
 
 Vλ15910 SalI Fw
-5’- TGT GAC AAA GTC GAC G CAG CCW GKG CTG ACT 
+5’- TGT GAC AAA GTC GAC G CAG CCW GKG CTG ACT
 CAG CCM CC -3’
 
 Vλ2 SalI Fw
-5’- TGT GAC AAA GTC GAC G CAG TCT GYY CTG AYT 
+5’- TGT GAC AAA GTC GAC G CAG TCT GYY CTG AYT
 CAG CCT -3’
 
 Vλ3 SalI Fw
-5’- TGT GAC AAA GTC GAC G TCC TAT GWG CTG ACW 
+5’- TGT GAC AAA GTC GAC G TCC TAT GWG CTG ACW
 CAG CCA A -3’
 
 Vλ3 DPL16 SalI Fw
-5’- TGT GAC AAA GTC GAC G TCC TCT GAG CTG AST 
+5’- TGT GAC AAA GTC GAC G TCC TCT GAG CTG AST
 CAG GAS CC -3’
 
 Vλ338 SalI Fw
-5’- TGT GAC AAA GTC GAC G TCC TAT GAG CTG AYR 
+5’- TGT GAC AAA GTC GAC G TCC TAT GAG CTG AYR
 CAG CYA CC -3’
 
 Vλ6 SalI Fw
-5’- TGT GAC AAA GTC GAC G AAT TTT ATG CTG ACT 
+5’- TGT GAC AAA GTC GAC G AAT TTT ATG CTG ACT
 CAG CCC C -3’
 
 Vκ1 SalI Fw
-5’- TGT GAC AAA GTC GAC G GAC ATC CRG DTG ACC 
+5’- TGT GAC AAA GTC GAC G GAC ATC CRG DTG ACC
 CAG TCT CC -3’
 
 Vκ246 SalI Fw
-5’- TGT GAC AAA GTC GAC G GAT ATT GTG MTG ACB 
+5’- TGT GAC AAA GTC GAC G GAT ATT GTG MTG ACB
 CAG WCT CC -3’
 
 (continued)
@@ -4299,30 +4293,30 @@ Primer name
 Primer sequence
 
 Vκ3 SalI Fw
-5’- TGT GAC AAA GTC GAC G GAA ATT GTR WTG ACR 
+5’- TGT GAC AAA GTC GAC G GAA ATT GTR WTG ACR
 CAG TCT CC -3’
 
 Vκ5 SalI Fw
-5’- TGT GAC AAA GTC GAC G GAA ACG ACA CTC ACG 
+5’- TGT GAC AAA GTC GAC G GAA ACG ACA CTC ACG
 CAG TCT C -3’
 
 Fab Lambda CL1 NheI Rv
-5’- CTT GCT AGC TTA TGA ACA TTC TGT AGG GGC CAC 
+5’- CTT GCT AGC TTA TGA ACA TTC TGT AGG GGC CAC
 TG -3’
 
 Fab Lambda CL2 NheI Rv
-5’- CTT GCT AGC TTA TGA ACA TTC CGT AGG GGC AAC 
+5’- CTT GCT AGC TTA TGA ACA TTC CGT AGG GGC AAC
 TG -3’
 
 Fab Kappa CL NheI Rv
-5’- CTT GCT AGC TTA ACA CTC TCC CCT GTT GAA GCT 
+5’- CTT GCT AGC TTA ACA CTC TCC CCT GTT GAA GCT
 CTT -3’
 
 6. Agarose.
 
 7. 10× TBE buffer, pH 8.0: 108 g Tris, 55 g boric acid, and 7.4 g
 
-EDTA 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+EDTA 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 8. Gel Extraction Kit.
 
@@ -4346,7 +4340,7 @@ pSEX, pADL 등 Fab용으로 변형된 시판 파지미드 벡터.
 
 7. Ampicillin stock solution (50 mg/mL): 2.5 g ampicillin
 
-나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고, 여과 멸균한 뒤 
+나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고 여과 멸균한 뒤
 −20 °C에 보관한다.
 
 8. 40% (w/v) glucose: 40 g d-(+)-glucose 을 탈이온수 100 mL에 녹이고,
@@ -4355,12 +4349,12 @@ pSEX, pADL 등 Fab용으로 변형된 시판 파지미드 벡터.
 
 9. 2× YT medium: 16 g tryptone, 10 g yeast extract, and
 
-5 g NaCl 을 탈이온수 1 L에 녹이고, autoclave and store at room 
+5 g NaCl 을 탈이온수 1 L에 녹이고 autoclave and store at room
 temperature.
 
 10. 2× YT agar: 16 g tryptone, 10 g yeast extract, 5 g NaCl, and
 
-15.5 g agar 을 탈이온수 1 L에 녹이고, autoclave.
+15.5 g agar 을 탈이온수 1 L에 녹이고 autoclave.
 
 11. 2× YT-amp medium: 2× YT medium, 0.1 mg/mL ampicillin,
 
@@ -4370,7 +4364,7 @@ and 2% (v/v) glucose.
 
 and 2% (v/v) glucose.
 
-13. 80% (v/v) glycerol: 40 mL glycerol 을 탈이온수 10 mL에 녹이고, 고압멸균한 후 실온에 보관한다.
+13. 80% (v/v) glycerol: 40 mL glycerol 을 탈이온수 10 mL에 녹이고 고압멸균한 후 실온에 보관한다.
 
 14. Sterile Petri Dish, 90 mm.
 
@@ -4380,26 +4374,26 @@ and 2% (v/v) glucose.
 
 1. NcoI.
 
-2.4.1  First Step Cloning 
+2.4.1  First Step Cloning
 (Fab HC)
 
 2. MluI.
 
 3. ElectroMAX™ DH10β Cells (Invitrogen, USA), genotype: F-
 
-mcrA Δ(mrr-hsdRMS-mcrBC) Φ80lacZΔM15 ΔlacX74 recA1 
+mcrA Δ(mrr-hsdRMS-mcrBC) Φ80lacZΔM15 ΔlacX74 recA1
 endA1 araD139Δ(ara, leu)7697 galU galK λ-rpsL nupG.
 
 1. SalI.
 
-2.4.2  Second Step 
+2.4.2  Second Step
 Cloning (Fab LC)
 
 2. NheI.
 
 3. XL1-Blue MRF’ Competent Cells (Agilent Technologies,
 
-USA), genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44 
+USA), genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44
 relA1 lac [F´ proAB lacIq Z∆M15 Tn10 (Tetr)].
 
 1. DreamTaq DNA Polymerase (Thermo Scientific, USA).
@@ -4414,15 +4408,15 @@ relA1 lac [F´ proAB lacIq Z∆M15 Tn10 (Tetr)].
 
 #### 2.6  Fab Phage Library Packaging
 
-NaCl 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+NaCl 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 2. 2× YT agar: 16 g tryptone, 10 g yeast extract, 5 g NaCl, and
 
-15.5 g agar 을 탈이온수 1 L에 녹이고, autoclave.
+15.5 g agar 을 탈이온수 1 L에 녹이고 autoclave.
 
 3. Ampicillin stock solution (50 mg/mL): 2.5 g ampicillin
 
-나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고, 여과 멸균한 뒤 
+나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고 여과 멸균한 뒤
 −20 °C에 보관한다.
 
 4. 카나마이신 저장액(30 mg/mL): 카나마이신 황산염 1.5 g을 탈이온수 50 mL에 녹여 여과 멸균한 뒤 −20 °C에 보관한다.
@@ -4445,12 +4439,12 @@ NaCl 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한�
 
 11. PEG/NaCl solution: 200 g polyethylene glycol 6000 (PEG
 
-6000) and 146 g NaCl 을 탈이온수 1 L에 녹이고, autoclave and store at 
+6000) and 146 g NaCl 을 탈이온수 1 L에 녹이고 autoclave and store at
 room temperature.
 
 12. 1 M Isopropyl-β-d-thiogalactopyranoside (IPTG): 2.38 g
 
-IPTG 을 탈이온수 10 mL에 녹이고, 여과 멸균한 뒤 −20 °C에 보관한다.
+IPTG 을 탈이온수 10 mL에 녹이고 여과 멸균한 뒤 −20 °C에 보관한다.
 
 13. Phosphate-buffered saline (PBS), pH 7.4: 8 g NaCl, 0.2 g
 
@@ -4461,11 +4455,11 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 #### 2.7  Phage Titration
 
-을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 2. 2× YT agar: 16 g tryptone, 10 g yeast extract, 5 g NaCl, and
 
-15.5 g agar 을 탈이온수 1 L에 녹이고, autoclave.
+15.5 g agar 을 탈이온수 1 L에 녹이고 autoclave.
 
 3. 2× YT-amp agar: 2× YT agar, 0.1 mg/mL ampicillin, and 2%
 
@@ -4475,11 +4469,11 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 5. Phosphate-buffered saline (PBS), pH 7.4: 8 g NaCl, 0.2 g KCl,
 
-Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 6. TG1 Electrocompetent Cells (Lucigen, USA), genotype: supE
 
-thi-1 Δ(lac-proAB) Δ(mcrB-hsdSM)5(rK - mK -) [F' traD36 
+thi-1 Δ(lac-proAB) Δ(mcrB-hsdSM)5(rK - mK -) [F' traD36
 proAB lacIqZ ΔM15].
 
 1. 96-well clear polystyrene high bind Stripwell™ microplate.
@@ -4503,13 +4497,13 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 2 참조).
 
-6. Trypsin (10 µg/mL): 10 μg trypsin 을 탈이온수 1 mL에 녹이고, store at
+6. Trypsin (10 µg/mL): 10 μg trypsin 을 탈이온수 1 mL에 녹이고 store at
 
 −20 ºC.
 
 7. Ampicillin stock solution (50 mg/mL): 2.5 g ampicillin
 
-나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고, 여과 멸균한 뒤 
+나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고 여과 멸균한 뒤
 −20 °C에 보관한다.
 
 8. 카나마이신 저장액(30 mg/mL): 카나마이신 황산염 1.5 g을 탈이온수 50 mL에 녹여 여과 멸균한 뒤 −20 °C에 보관한다.
@@ -4520,7 +4514,7 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 10. 2× YT 배지(pH 7.2): 트립톤 16 g, 효모 추출물 10 g,
 
-and 5 g NaCl 을 탈이온수 1 L에 녹이고, autoclave and store at room 
+and 5 g NaCl 을 탈이온수 1 L에 녹이고 autoclave and store at room
 temperature.
 
 11. 10× amp: 1 mg/mL ampicillin and 20% (v/v) glucose in PBS.
@@ -4535,16 +4529,16 @@ and 0.06 mg/mL kanamycin.
 
 14. 1 M Isopropyl-β-d-thiogalactopyranoside (IPTG): 2.38 g
 
-IPTG 을 탈이온수 10 mL에 녹이고, 여과 멸균한 뒤 −20 °C에 보관한다.
+IPTG 을 탈이온수 10 mL에 녹이고 여과 멸균한 뒤 −20 °C에 보관한다.
 
 15. XL1-Blue Competent Cells (Agilent Technologies, USA),
 
-genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44 relA1 
+genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44 relA1
 lac [F´ proAB lacIq Z∆M15 Tn10 (Tetr)].
 
 1. Bovine Serum Albumin (BSA) Fraction V (Sigma-Aldrich,
 
-2.8.2  Polyclonal and 
+2.8.2  Polyclonal and
 Monoclonal Phage ELISA
 
 USA).
@@ -4556,7 +4550,6 @@ USA).
 2 참조).
 
 4. 항-M13 서양고추냉이 과산화효소(HRP) 접합항체: PTM 차단 완충액에 1:5000으로 희석하여 준비한다.
-
 
 5. 2,2´-azino-bis(3-ethylbenzothiazoline-6-sulphonic acid) (ABTS)
 
@@ -4584,20 +4577,20 @@ Tablets (Roche, USA).
 1. 제조사 절차에 따라 SuperScript™ II 역전사효소를 사용하여 mRNA로부터 1차 가닥 cDNA를 합성한다.
 2. cDNA는 사용 시까지 −20 °C에 보관한다.
 
-이 cDNA는 Fab 중쇄(HC)와 Fab 경쇄(LC) 레퍼토리를 PCR로 증폭하기 위한 주형으로 쓰인다. Fab HC 단편은 VH와 CH1으로 구성되고, Fab LC 단편은 VL과 CL 영역을 포함한다. 라이브러리 유형에 따라 중쇄 증폭에 사용하는 역방향 프라이머가 달라진다. 나이브 라이브러리 구축에는 IgM CH1 Rv를, 면역 라이브러리 구축에는 IgG CH1 Rv를 사용한다. 두 라이브러리에 공통으로 쓰는 정방향 프라이머는 VH 프라이머 7종, Vλ 프라이머 8종, Vκ 프라이머 4종이다(표 1 참조).
+이 cDNA는 Fab 중쇄(HC)와 Fab 경쇄(LC) 레퍼토리를 PCR로 증폭하기 위한 주형으로 쓰인다. Fab HC 단편은 VH와 CH1으로 구성되고 Fab LC 단편은 VL과 CL 영역을 포함한다. 라이브러리 유형에 따라 중쇄 증폭에 사용하는 역방향 프라이머가 달라진다. 나이브 라이브러리 구축에는 IgM CH1 Rv를, 면역 라이브러리 구축에는 IgG CH1 Rv를 사용한다. 두 라이브러리에 공통으로 쓰는 정방향 프라이머는 VH 프라이머 7종, Vλ 프라이머 8종, Vκ 프라이머 4종이다(표 1 참조).
 
 #### 3.3 HC 및 LC Fab 유전자 레퍼토리 증폭
 
-1. cDNA 200 ng, dNTP 200 µM, Fw 및 Rv 프라이머(표 1) 각 0.2 µM, MgSO₄가 포함된 Pfu 완충액 2 µL, Pfu DNA 중합효소 0.5 U를 넣어 PCR 반응을 준비하고, dH₂O로 최종 부피 20 µL를 맞춘다(참고 6 참조).
+1. cDNA 200 ng, dNTP 200 µM, Fw 및 Rv 프라이머(표 1) 각 0.2 µM, MgSO₄가 포함된 Pfu 완충액 2 µL, Pfu DNA 중합효소 0.5 U를 넣어 PCR 반응을 준비하고 dH₂O로 최종 부피 20 µL를 맞춘다(참고 6 참조).
 2. 다음 프로그램으로 PCR을 수행한다: 95 °C에서 2분간 초기 변성, 30회 증폭 사이클(95 °C 30초 변성, 55 °C 또는 62 °C 30초 어닐링, 72 °C 45초 신장), 마지막으로 72 °C에서 5분간 최종 신장(참고 7 참조).
 3. 증폭된 PCR 산물을 1% TBE 아가로스 겔에서 110 V로 50분간 전기영동하여 분리한다. 목적 밴드(약 650–700 bp)를 절제하고 겔 추출 키트로 제조사 프로토콜에 따라 DNA를 추출한다(참고 8 참조).
 4. 추출한 DNA의 농도를 측정한 뒤, 말단 돌출부를 갖는 제한효소 부위를 도입하기 위한 2차 증폭으로 진행한다. 또는 사용 시까지 DNA를 −20 °C에 보관한다.
-5. 2차 증폭에서는 증폭된 HC 또는 LC Fab 단편 20 µg, dNTP 200 µM, Fw 및 Rv 프라이머(표 2) 각 0.2 µM, ThermoPol® 완충액 2 µL, Vent® DNA 중합효소 0.4 U를 넣어 PCR 반응을 준비하고, dH₂O로 최종 부피 20 µL를 맞춘다.
+5. 2차 증폭에서는 증폭된 HC 또는 LC Fab 단편 20 µg, dNTP 200 µM, Fw 및 Rv 프라이머(표 2) 각 0.2 µM, ThermoPol® 완충액 2 µL, Vent® DNA 중합효소 0.4 U를 넣어 PCR 반응을 준비하고 dH₂O로 최종 부피 20 µL를 맞춘다.
 6. 다음 프로그램으로 PCR을 수행한다: 95 °C에서 2분간 초기 변성, 30회 증폭 사이클(95 °C 30초 변성, 55 °C 또는 62 °C 30초 어닐링, 72 °C 45초 신장), 마지막으로 72 °C에서 5분간 최종 신장(참고 7 참조).
 7. 증폭된 PCR 산물을 1% TBE 아가로스 겔에서 110 V로 50분간 전기영동하여 분리한다. 밴드(약 650–700 bp)를 절제하고 겔 추출 키트로 제조사 프로토콜에 따라 DNA를 추출한다(참고 8 참조).
 8. 공여자 5명 단위의 하위 패밀리별로 DNA를 합친다. 농도를 측정한 후 사용 시까지 −20 °C에 보관한다(참고 9 참조).
 
-라이브러리 클로닝은 2단계 클로닝 전략으로 수행한다. 1단계에서는 DH10β 세포를 이용해 Fab HC 레퍼토리를 포함하는 미니 라이브러리를 만들고, 2단계에서 Fab LC(κ 및 λ) 레퍼토리를 HC 미니 라이브러리에 도입하여 XL1-Blue 세포로 최종 Fab 라이브러리를 구축한다. Fab 라이브러리 구축 과정의 개략적인 도식은 그림 1에 제시되어 있다.
+라이브러리 클로닝은 2단계 클로닝 전략으로 수행한다. 1단계에서는 DH10β 세포를 이용해 Fab HC 레퍼토리를 포함하는 미니 라이브러리를 만들고 2단계에서 Fab LC(κ 및 λ) 레퍼토리를 HC 미니 라이브러리에 도입하여 XL1-Blue 세포로 최종 Fab 라이브러리를 구축한다. Fab 라이브러리 구축 과정의 개략적인 도식은 그림 1에 제시되어 있다.
 
 #### 3.4  이중 단계 조합(Two-step Cloning)
 
@@ -4609,7 +4602,7 @@ Tablets (Roche, USA).
 
 2.	 double-digest 된 pLABEL-Fab 배지에 alkaline phosphatase를 5 U 가하여 37 °C에서 1 시간 동안 인큐베이션 한다. 반응을 80 °C에서 2 분 동안 가열 안정화 한다.
 
-3.	 digested vector를 gel electrophoresis를 사용해 1% TBE agarose gel 위에 분리(separate)하고, band를 Excise하여 manufacturer's protocol에 따라 Gel Extraction Kit를 사용하여 분리 한다.
+3.	 digested vector를 gel electrophoresis를 사용해 1% TBE agarose gel 위에 분리(separate)하고 band를 Excise하여 manufacturer's protocol에 따라 Gel Extraction Kit를 사용하여 분리 한다.
 
 4.	 digested Fab HC를 PCR Purification Kit에 따라 manufacturer's protocol에 정제(purify)한다.
 
@@ -4696,7 +4689,7 @@ total volume
 
 3.	 다음 프로그램을 사용해 PCR을 Run 한다: 초기 denaturation 95 °C에서 5 min, 20 cycle의 amplification에서 denaturation 95 °C에서 30 s, annealing 55 °C에서 30 s, elongation 72 °C에서 2 min, 최종 elongation 72 °C에서 5 min.
 
-4.	 amplificate된 PCR product를 gel electrophoresis로 1% TBE agarose gel 위에 분리하고, 110 V에서 50 min 동안 run한다 (see Note 16).
+4.	 amplificate된 PCR product를 gel electrophoresis로 1% TBE agarose gel 위에 분리하고 110 V에서 50 min 동안 run한다 (see Note 16).
 
 5.	 sequencing을 위해 올바른 band 크기를 가진 colonies를 Send한다.
 
@@ -4772,7 +4765,7 @@ Phage titer (cfu/mL) = (number of colonies × dilution factor) / total volume sp
 
 13.	 culture를 10¹¹ M13KO7 helper phage로 Infect 하고 static로 37 °C에서 30 min 동안 incubate 한다.
 
-14.	 배양액을 3,500 × g에서 10분간 원심분리하여 펠렛을 회수한다. 세포 펠렛을 100 µM IPTG가 첨가된 2× YT-amp/kan 230 µL에 재현탁하고, 30 °C, 700 rpm에서 하룻밤 동안 배양한다.
+14.	 배양액을 3,500 × g에서 10분간 원심분리하여 펠렛을 회수한다. 세포 펠렛을 100 µM IPTG가 첨가된 2× YT-amp/kan 230 µL에 재현탁하고 30 °C, 700 rpm에서 하룻밤 동안 배양한다.
 
 15.	 overnight culture를 3,500 × g, 10 min 동안 pelleting 한다.
 
@@ -4818,7 +4811,7 @@ A successful panning campaign would yield an increasing trend in the polyclonal 
 
 a.	 질병 병력이 있는 가족, 자가면역 질환을 앓고 있거나 발열 등 진행 중인 감염 증상이 있는 사람, 채혈 기준 한 달 내에 항생제·면역억제제 등 약물을 복용한 사람은 나이브 라이브러리 채취에 적합하지 않다.
 
-b.	 면역 라이브러리 채취 시에는 공여자의 복용 약물 이력(치료 유형 및 상태)을 기록해야 한다. 질병에 의해 유도되는 공여자의 면역 반응에 영향이 가지 않도록 라이브러리 구축 공정을 표준화하는 것이 중요하며, 항체 생성에 효과적인 레퍼토리를 분리하기 위해 필수적이다. 면역억제제를 처방받은 공여자는 면역 반응이 불완전하므로 적합하지 않다. 다만 질병 기전에 따라 약물·치료 고려사항은 달라질 수 있다.
+b.	 면역 라이브러리 채취 시에는 공여자의 복용 약물 이력(치료 유형 및 상태)을 기록해야 한다. 질병에 의해 유도되는 공여자의 면역 반응에 영향이 가지 않도록 라이브러리 구축 공정을 표준화하는 것이 중요하며 항체 생성에 효과적인 레퍼토리를 분리하기 위해 필수적이다. 면역억제제를 처방받은 공여자는 면역 반응이 불완전하므로 적합하지 않다. 다만 질병 기전에 따라 약물·치료 고려사항은 달라질 수 있다.
 
 4.	 혈액층이 Ficoll-Paque™ PLUS 용액과 섞이지 않도록 하여 적혈구 응집을 방지한다. 응집물에 갇힌 림프구가 적혈구와 함께 튜브 바닥으로 가라앉아 림프구 회수율이 낮아진다.
 
@@ -4832,13 +4825,13 @@ b.	 면역 라이브러리 채취 시에는 공여자의 복용 약물 이력(�
 
 9.	 제안된 pooling 구성은 사용자의 구체적 상황에 따라 변경할 수 있다. pooling은 레퍼토리 다양성 손실을 최소화하면서 실행 가능한 최종 시료 규모를 맞추기 위해 수행한다. 이상적으로는 레퍼토리 다양성을 충분히 확보하기 위해 시료 pooling을 최소화하는 것이 좋다.
 
-10.	 사용된 파지미드는 Fab HC를 pIII 유전자에 융합하여 파지 입자에 직접 결합하도록 설계되었다. Fab LC는 주변세포질에서 Fab HC와 공동 발현되어 이황화 결합을 형성하고, 성숙한 Fab 분자가 파지 입자에 제시된다.
+10.	 사용된 파지미드는 Fab HC를 pIII 유전자에 융합하여 파지 입자에 직접 결합하도록 설계되었다. Fab LC는 주변세포질에서 Fab HC와 공동 발현되어 이황화 결합을 형성하고 성숙한 Fab 분자가 파지 입자에 제시된다.
 
 11.	 후속 클로닝 단계에 필요한 DNA를 충분히 얻으려면 제한효소 소화 반응 횟수를 늘린다. 두 제한효소가 서로 다른 완충액을 요구하면 염 농도가 소화 효율에 영향을 주므로 순차 소화를 수행한다.
 
 12.	 높은 다양성의 라이브러리를 얻으려면 여러 연결 반응이 필요할 수 있다. 중쇄 레퍼토리의 라이브러리 크기는 VH가 항원 결합의 주요 부위이므로 가능한 한 크게 해야 한다. 나이브 라이브러리는 10⁷–10⁹ 이상, 면역 라이브러리는 10⁵–10⁷ 이상이 권장된다.
 
-13.	 1단계 클로닝에서 Fab HC의 예상 밴드 크기는 약 1200 bp이고, 2단계 클로닝에서 전체 Fab의 예상 밴드 크기는 1800 bp이다.
+13.	 1단계 클로닝에서 Fab HC의 예상 밴드 크기는 약 1200 bp이고 2단계 클로닝에서 전체 Fab의 예상 밴드 크기는 1800 bp이다.
 
 14.	 최종 라이브러리 크기는 나이브 라이브러리에서 10⁹–10¹² 이상, 면역 라이브러리에서 10⁶–10⁸ 이상이어야 한다.
 
@@ -4848,7 +4841,7 @@ b.	 면역 라이브러리 채취 시에는 공여자의 복용 약물 이력(�
 
 17.	 라이브러리 레퍼토리 다양성은 딥 시퀀싱으로도 확인할 수 있다.
 
-18.	 과량의 포도당은 HC::pIII 융합 단백질과 유리 LC의 발현을 억제하므로, 세포를 침전시키고 포도당이 함유된 배지를 제거해야 한다.
+18.	 과량의 포도당은 HC::pIII 융합 단백질과 유리 LC의 발현을 억제하므로 세포를 침전시키고 포도당이 함유된 배지를 제거해야 한다.
 
 19.	 Fab 파지 패키징 시 100 µM IPTG를 첨가하면 HC::pIII 융합 단백질과 LC 단량체의 발현이 유도되어 파지 입자에 Fab 항체 분자가 자연스럽게 형성된다.
 
@@ -4880,57 +4873,57 @@ b.	 면역 라이브러리 채취 시에는 공여자의 복용 약물 이력(�
 
 ### 참고문헌
 
-1.	Smith 
-GP 
-(1985) 
-Filamentous 
-fusion 
-phage: novel expression vectors that display cloned antigens on the virion surface. 
+1.	Smith
+GP
+(1985)
+Filamentous
+fusion
+phage: novel expression vectors that display cloned antigens on the virion surface.
 Science 228(4705):1315–1317. https://doi.
 org/10.1126/science.4001944
 	 2.	McCafferty J, Griffiths AD, Winter G et
 
-of an artificial phage-display library based 
-on a new scaffold improved for average stability of the randomized proteins. Sci Rep 
-13(1), 
-1339. 
+of an artificial phage-display library based
+on a new scaffold improved for average stability of the randomized proteins. Sci Rep
+13(1),
+1339.
 https://doi.org/10.1038/
 s41598-023-27710-4
 	 5.	Möller M, Jönsson M, Lundqvist M, Hedin B,
 
-al (1990) Phage antibodies: filamentous 
-phage displaying antibody variable domains. 
-Nature 
-348(6301):552–554. 
+al (1990) Phage antibodies: filamentous
+phage displaying antibody variable domains.
+Nature
+348(6301):552–554.
 https://doi.
 org/10.1038/348552a0
 	 3.	Chan SK, Lai JY, Gan CY, Lim TS (2023)
 
-Larsson L, Larsson E, Rockberg J, Uhlén M, 
-Lindbo S, Tegel H, Hober S (2023) An easyto-use high-throughput selection system for the 
-discovery of recombinant protein binders from 
-alternative scaffold libraries. Protein Eng Des 
+Larsson L, Larsson E, Rockberg J, Uhlén M,
+Lindbo S, Tegel H, Hober S (2023) An easyto-use high-throughput selection system for the
+discovery of recombinant protein binders from
+alternative scaffold libraries. Protein Eng Des
 Sel 36:gzad011. https://doi.org/10.1093/
 protein/gzad011
 	 6.	Ch’ng ACW, Lam P, Alassiri M, Lim TS (2022)
 
-A semi-rational mutagenesis approach for 
+A semi-rational mutagenesis approach for
 improved substrate activity of microbial transglutaminase. Food Chem 419:136070. https://
 doi.org/10.1016/j.foodchem.2023.136070
 	 4.	Gomes M, Fleck A, Degaugue A, Gourmelon
 
-Application of phage display for T-cell receptor 
+Application of phage display for T-cell receptor
 discovery. Biotechnol Adv 54:107870. https://
 doi.org/10.1016/j.biotechadv.2021.107870
 	 7.	Lawrie J, Waldrop S, Morozov A et al (2021)
 
-F, Léger C, Aumont-Nicaise M, Mesneau 
-A, Jean-Jacques H, Hassaine G, Urvoas A, 
+F, Léger C, Aumont-Nicaise M, Mesneau
+A, Jean-Jacques H, Hassaine G, Urvoas A,
 Minard P, Valerio-Lepiniec M (2023) Design
 
 Engineering of a small protein scaffold to
 
-recognize sulfotyrosine with high specificity. 
+recognize sulfotyrosine with high specificity.
 ACS Chem Biol 16(8):1508–1517. https://
 doi.org/10.1021/acschembio.1c00382
 	 8.	Rahumatullah A, Abdul Karim IZ, Noordin
@@ -4939,13 +4932,13 @@ Int J Biol Macromol 163:640–648. https://
 doi.org/10.1016/j.ijbiomac.2020.06.268
 	18.	Almagro JC, Pedraza-Escalona M, Arrieta HI
 
-et al (2019) Phage display libraries for antibody therapeutic discovery and development. 
+et al (2019) Phage display libraries for antibody therapeutic discovery and development.
 Antibodies 8(3):44
 	19.	Shim H (2017) Antibody phage display. Adv
 
-R, Lim TS (2017) Antibody-based protective 
-immunity against helminth infections: antibody 
-phage display derived antibodies against BmR1 
+R, Lim TS (2017) Antibody-based protective
+immunity against helminth infections: antibody
+phage display derived antibodies against BmR1
 antigen. Int J Mol Sci 18(11):2376. https://
 doi.org/10.3390/ijms18112376
 	 9.	Bertoglio F, Ko YP, Thomas S, Giordano L,
@@ -4954,114 +4947,114 @@ Exp Med Biol 1053:21–34. https://doi.
 org/10.1007/978-3-319-72077-7_2
 	20.	Feng M, Bian H, Wu X et al (2019) Construction
 
-Scommegna FR, Meier D, Polten S, Becker 
-M, Arora S, Hust M, Höök M, Visai L (2023) 
-Antibodies to coagulase of Staphylococcus 
-aureus crossreact to Efb and reveal different 
-binding of shared fibrinogen binding repeats. 
+Scommegna FR, Meier D, Polten S, Becker
+M, Arora S, Hust M, Höök M, Visai L (2023)
+Antibodies to coagulase of Staphylococcus
+aureus crossreact to Efb and reveal different
+binding of shared fibrinogen binding repeats.
 Front Immunol 14:1221108. https://doi.
 org/10.3389/fimmu.2023.1221108
 	10.	Omar N, Hamidon NH, Yunus MH et al (2018)
 
-and next-generation sequencing analysis of a 
-large phage-displayed VNAR single-domain antibody library from six naive nurse sharks. Antib 
+and next-generation sequencing analysis of a
+large phage-displayed VNAR single-domain antibody library from six naive nurse sharks. Antib
 Ther 2(1):1–11
 	21.	Kang AS, Barbas CF, Janda KD et al (1991)
 
-Linkage of recognition and replication functions by assembling combinatorial antibody 
-Fab libraries along phage surfaces. PNAS 
+Linkage of recognition and replication functions by assembling combinatorial antibody
+Fab libraries along phage surfaces. PNAS
 88(10):4363–4366
 	22.	Steinwand M, Droste P, Frenzel A et al (2014)
 
-Generation and selection of naïve Fab library 
-for parasitic antigen: anti-bmsxp antibodies for 
-lymphatic filariasis. Biotechnol Appl Biochem 
-65(3):346–354. 
+Generation and selection of naïve Fab library
+for parasitic antigen: anti-bmsxp antibodies for
+lymphatic filariasis. Biotechnol Appl Biochem
+65(3):346–354.
 https://doi.org/10.1002/
 bab.1591
 	11.	Valldorf B, Hinz SC, Russo G, Pekar L,
 
-The influence of antibody fragment format on 
-phage display based affinity maturation of IgG. 
+The influence of antibody fragment format on
+phage display based affinity maturation of IgG.
 mAbs 6(1):204–218. https://doi.org/10.4161/
 mabs.27227
 	23.	Bates A, Power CA (2019) David vs. Goliath:
 
-Mohr L, Klemm J, Doerner A, Krah S, Hust 
-M, Zielonka S (2021) Antibody display technologies: selecting the cream of the crop. 
+Mohr L, Klemm J, Doerner A, Krah S, Hust
+M, Zielonka S (2021) Antibody display technologies: selecting the cream of the crop.
 Biol Chem 403(5-6):455–477. https://doi.
 org/10.1515/hsz-2020-0377
-	12.	Lai JY, Lim TS (2020) Infectious disease antithe structure, function, and clinical prospects of 
+	12.	Lai JY, Lim TS (2020) Infectious disease antithe structure, function, and clinical prospects of
 antibody fragments. Antibodies 8(2):28
 	24.	Nannini F, Parekh F, Wawrzyniecka P et al
 
-(2020) A primer set for the rapid isolation of 
-scFv fragments against cell surface antigens from 
+(2020) A primer set for the rapid isolation of
+scFv fragments against cell surface antigens from
 immunised rats. Sci Rep 10(1), 19168. https://
 doi.org/10.1038/s41598-020-76069-3
 	25.	Rahumatullah A, Ahmad A, Noordin R et al
 
-bodies for biomedical applications: a mini review 
-of immune antibody phage library repertoire. 
+bodies for biomedical applications: a mini review
+of immune antibody phage library repertoire.
 Int J Biol Macromol 163:640–648. https://
 doi.org/10.1016/j.ijbiomac.2020.06.268
 	13.	Chan SK, Rahumatullah A, Lai JY et al (2017)
 
-(2015) Delineation of bmsxp antibody V-gene 
-usage from a lymphatic filariasis based immune 
-scFv antibody library. Mol Immunol 67(2, Part 
-B):512–523. 
+(2015) Delineation of bmsxp antibody V-gene
+usage from a lymphatic filariasis based immune
+scFv antibody library. Mol Immunol 67(2, Part
+B):512–523.
 https://doi.org/10.1016/j.
 molimm.2015.07.040
 	26.	Huovinen T, Brockmann E-C, Akter S et al
 
-Naïve human antibody libraries for infectious 
-diseases. In: Lim TS (ed) Recombinant antibodies for infectious diseases. Springer International 
-Publishing, 
-Cham, 
-35–59 
+Naïve human antibody libraries for infectious
+diseases. In: Lim TS (ed) Recombinant antibodies for infectious diseases. Springer International
+Publishing,
+Cham,
+35–59
 https://doi.
 org/10.1007/978-3-319-72077-7_3
 	14.	Weill J-C, Reynaud C-A (2020) IgM memory B
 
-(2012) Primer extension mutagenesis powered 
-by selective rolling circle amplification. PLoS 
+(2012) Primer extension mutagenesis powered
+by selective rolling circle amplification. PLoS
 One 7(2):e31817. https://doi.org/10.1371/
 journal.pone.0031817
 	27.	Shahsavarian MA, Le Minoux D, Matti KM et
 
-cells: specific effectors of innate-like and adaptive responses. Curr Opin Immunol 63:1–6. 
+cells: specific effectors of innate-like and adaptive responses. Curr Opin Immunol 63:1–6.
 https://doi.org/10.1016/j.coi.2019.09.003
 	15.	Vaughan TJ, Williams AJ, Pritchard K et al
 
-al (2014) Exploitation of rolling circle amplification for the construction of large phage-display antibody libraries. J Immunol Methods 
-407:26–34. 
+al (2014) Exploitation of rolling circle amplification for the construction of large phage-display antibody libraries. J Immunol Methods
+407:26–34.
 https://doi.org/10.1016/j.
 jim.2014.03.015
 	28.	Chockalingam K, Peng Z, Vuong CN et al
 
-(1996) Human antibodies with sub-nanomolar affinities isolated from a large non-immunized phage display library. Nat Biotechnol 
-14(3):309–314. 
+(1996) Human antibodies with sub-nanomolar affinities isolated from a large non-immunized phage display library. Nat Biotechnol
+14(3):309–314.
 https://doi.org/10.1038/
 nbt0396-309
 	16.	Roth KDR, Wenzel EV, Ruschig M et al (2021)
 
-(2020) Golden gate assembly with a bi-directional promoter (GBid): a simple, scalable method for phage display Fab library 
+(2020) Golden gate assembly with a bi-directional promoter (GBid): a simple, scalable method for phage display Fab library
 creation. Sci Rep 10(1), 2888. https://doi.
 org/10.1038/s41598-020-59745-2
 	29.	Sheets MD, Amersdorfer P, Finnern R et al
 
-Developing recombinant antibodies by phage 
-display against infectious diseases and toxins 
-for diagnostics and therapy. Front Cell Infect 
+Developing recombinant antibodies by phage
+display against infectious diseases and toxins
+for diagnostics and therapy. Front Cell Infect
 Microbiol 11:617
-	17.	Lai JY, Lim TS (2020) Infectious disease antibodies for biomedical applications: a mini review 
+	17.	Lai JY, Lim TS (2020) Infectious disease antibodies for biomedical applications: a mini review
 of immune antibody phage library repertoire.
 
 (1998) Efficient construction of a large nonimmune phage antibody library: the production
 
-of high-affinity human single-chain antibodies 
-to protein antigens. PNAS 95(11):6157–6162. 
+of high-affinity human single-chain antibodies
+to protein antigens. PNAS 95(11):6157–6162.
 https://doi.org/10.1073/pnas.95.11.6157
 	30.	de Haard HJ, van Neer N, Reurs A et al (1999)
 
@@ -5069,15 +5062,15 @@ Chem 274(26):18218–18230. https://doi.
 org/10.1074/jbc.274.26.18218
 	31.	Erasmus MF, D’Angelo S, Ferrara F et al (2021)
 
-A single donor is sufficient to produce a highly 
-functional in vitro antibody library. Commun 
-Biol 
-4(1):350. 
+A single donor is sufficient to produce a highly
+functional in vitro antibody library. Commun
+Biol
+4(1):350.
 https://doi.org/10.1038/
 s42003-021-01881-0
 
-A large non-immunized human fab fragment 
-phage library that permits rapid isolation and 
+A large non-immunized human fab fragment
+phage library that permits rapid isolation and
 kinetic analysis of high affinity antibodies. J Biol
 
 ## 제6장 나이브 인간 scFv 파지 디스플레이 라이브러리의 생성과 패닝
@@ -5086,23 +5079,23 @@ Jia Xuan Yeoh, Jing Yi Lai, Angela Chiew Wen Ch’ng and Theam Soon Lim
 
 ### 초록
 
-항체 라이브러리는 파지 디스플레이 실험에서 단일클론항체를 분리하는 핵심 요소이다. 나이브 항체 라이브러리는 다양한 표적에 대한 단일클론항체를 확인하는 데 사용되어 왔으며, 작은 분자부터 큰 단백질 표적까지 포함한다. 좋은 나이브 라이브러리 생성의 기본 요건은 다양한 항체 유전자 집합을 유전적 공급원으로 확보하는 것이다. 나이브 항체 라이브러리에 사용되는 항체 유전자 풀은 건강한 기증자에서 얻은 IgM 레퍼토리이다. 얻은 항체 유전자는 일반적으로 파지 디스플레이에 선호되는 작은 크기와 특성 때문에 단일체 가변 영역(scFv) 형태로 클로닝된다. 이 프로토콜은 2단계 클로닝 방법을 사용한 라이브러리 클로닝 과정과 이후의 바이오패닝 선별 과정을 포함한다.
+항체 라이브러리는 파지 디스플레이 실험에서 단일클론항체를 분리하는 핵심 요소이다. 나이브 항체 라이브러리는 다양한 표적에 대한 단일클론항체를 확인하는 데 사용되어 왔으며 작은 분자부터 큰 단백질 표적까지 포함한다. 좋은 나이브 라이브러리 생성의 기본 요건은 다양한 항체 유전자 집합을 유전적 공급원으로 확보하는 것이다. 나이브 항체 라이브러리에 사용되는 항체 유전자 풀은 건강한 기증자에서 얻은 IgM 레퍼토리이다. 얻은 항체 유전자는 일반적으로 파지 디스플레이에 선호되는 작은 크기와 특성 때문에 단일체 가변 영역(scFv) 형태로 클로닝된다. 이 프로토콜은 2단계 클로닝 방법을 사용한 라이브러리 클로닝 과정과 이후의 바이오패닝 선별 과정을 포함한다.
 
 핵심어 나이브 라이브러리, scFv, Human, 파지 디스플레이, 파지미드, 단일클론항체
 
 ### 1  서론
 
-항체 개발 기술은 하이브리도마 기술이 등장한 이후로 계속 발전해왔다. 지난 수년간 디스플레이 기술의 도입으로 항체 기술이 급속히 진화했다. 최근 몇 년 동안 여러 다른 디스플레이 기술이 적용되었지만, 파지 디스플레이는 여전히 단일클론항체(mAb)를 분리하는 표준적인 방법으로 널리 인정받고 있다 [1]. 파지 디스플레이 기술은 처음에는 펩타이드 표시용으로 사용되었으나, 빠르게 항체를 포함한 더 큰 단백질을 표시하도록 발전했다.
+항체 개발 기술은 하이브리도마 기술이 등장한 이후로 계속 발전해왔다. 지난 수년간 디스플레이 기술의 도입으로 항체 기술이 급속히 진화했다. 최근 몇 년 동안 여러 다른 디스플레이 기술이 적용되었지만 파지 디스플레이는 여전히 단일클론항체(mAb)를 분리하는 표준적인 방법으로 널리 인정받고 있다 [1]. 파지 디스플레이 기술은 처음에는 펩타이드 표시용으로 사용되었으나 빠르게 항체를 포함한 더 큰 단백질을 표시하도록 발전했다.
 
-성공적인 항체 파지 디스플레이 패닝 실험을 수행하려면, 다양한 면역글로불린(Ig) 유전자 레퍼토리가 라이브러리로 함께 모아져 있어야 한다. 항체 유전자는 적절한 파지미드 벡터에 클로닝되며, 일반적으로 pIII 유전자와의 코트 단백질 융합 형태이다. 클로닝된 유전자는 파지 패키징 과정에서 번역되어 인체 유래 단일클론항체가 박테리오파지 표면에 라이브러리 형태로 표시된다 [2]. 파지 디스플레이에 이상적인 필라멘트성 파지의 핵심 특성은 견고하고 안정적인 파지 입자의 특성이다. 파지 디스플레이가 표면에 항체 단편을 안정적으로 표시할 수 있는 능력 덕분에 다양한 조건 하에서 표적에 대한 항체 선별에 성공적으로 활용되어 왔다 [3]. 파지 디스플레이를 통해 표적 특이적 항체를 확인할 성공률을 높이기 위해, 항체 유전자 라이브러리의 품질은 중요한 영향 요인이다 [3]. 고품질 파지 디스플레이 항체 라이브러리를 준비할 때 가장 중요한 고려 사항은 다양성과 순도가 높은 항체 유전자 공급원이다. 항체 유전자 집합의 다양성은 생체 내 자연 항체 반응의 다양성을 재현할 만큼 충분히 커야 한다 [4].
+성공적인 항체 파지 디스플레이 패닝 실험을 수행하려면, 다양한 면역글로불린(Ig) 유전자 레퍼토리가 라이브러리로 함께 모아져 있어야 한다. 항체 유전자는 적절한 파지미드 벡터에 클로닝되며 일반적으로 pIII 유전자와의 코트 단백질 융합 형태이다. 클로닝된 유전자는 파지 패키징 과정에서 번역되어 인체 유래 단일클론항체가 박테리오파지 표면에 라이브러리 형태로 표시된다 [2]. 파지 디스플레이에 이상적인 필라멘트성 파지의 핵심 특성은 견고하고 안정적인 파지 입자의 특성이다. 파지 디스플레이가 표면에 항체 단편을 안정적으로 표시할 수 있는 능력 덕분에 다양한 조건 하에서 표적에 대한 항체 선별에 성공적으로 활용되어 왔다 [3]. 파지 디스플레이를 통해 표적 특이적 항체를 확인할 성공률을 높이기 위해, 항체 유전자 라이브러리의 품질은 중요한 영향 요인이다 [3]. 고품질 파지 디스플레이 항체 라이브러리를 준비할 때 가장 중요한 고려 사항은 다양성과 순도가 높은 항체 유전자 공급원이다. 항체 유전자 집합의 다양성은 생체 내 자연 항체 반응의 다양성을 재현할 만큼 충분히 커야 한다 [4].
 
-항체 파지 디스플레이 라이브러리는 원칙적으로 각 개별 파지 입자가 표면에 고유한 항체 클론을 표시하는 대규모 파지 입자 집합으로 구성된다. 이 고유한 항체 클론은 파지 내부의 고유한 항체 유전자와 대응된다 [5]. 항체 라이브러리에 이상적으로 필요한 고유 항체 서열의 수는 라이브러리 유형에 따라 10⁸개에서 10¹¹개의 고유 클론 사이에서 달라질 수 있다. 파지 입자는 일반적으로 표시에 필요한 소량의 코트 단백질과 항체 구조가 융합되도록 설계된다. 이 특징은 파지미드 설계에 통합되며, 항체 단편이 소량의 코트 단백질인 pIII 옆에 클로닝된다 [6].
+항체 파지 디스플레이 라이브러리는 원칙적으로 각 개별 파지 입자가 표면에 고유한 항체 클론을 표시하는 대규모 파지 입자 집합으로 구성된다. 이 고유한 항체 클론은 파지 내부의 고유한 항체 유전자와 대응된다 [5]. 항체 라이브러리에 이상적으로 필요한 고유 항체 서열의 수는 라이브러리 유형에 따라 10⁸개에서 10¹¹개의 고유 클론 사이에서 달라질 수 있다. 파지 입자는 일반적으로 표시에 필요한 소량의 코트 단백질과 항체 구조가 융합되도록 설계된다. 이 특징은 파지미드 설계에 통합되며 항체 단편이 소량의 코트 단백질인 pIII 옆에 클로닝된다 [6].
 
-항체 라이브러리는 나이브, 면역형, 합성형 라이브러리로 분류할 수 있다 [7]. 라이브러리 분류는 라이브러리 생성에 사용된 항체 V 유전자 공급원의 출처에 따라 결정된다 [7]. 나이브 항체 라이브러리는 최근 감염이 없고 일반적으로 IgM 이소타입의 레퍼토리에 초점을 맞춘 건강한 기증자에서 유래한다 [1]. IgM 이소타입 항체는 일반적으로 체세포 과돌연변이가 적고, 다클론이며 자가반응성으로 인해 낮은 내재 친화도 또는 낮은 특이성을 보인다 [8]. 기증자 수집 시점에 알려진 감염이 없거나 예방접종이 이루어지지 않았다고 가정하면, 나이브 라이브러리의 레퍼토리는 특정 항원 그룹에 편향되지 않을 것이다 [9]. 그러나 나이브 항체 라이브러리에서 분리된 항체는 일반적으로 면역형 라이브러리보다 낮은 친화도를 보이는데, 이는 레퍼토리가 생체 내 친화도 성숙을 거치지 않았기 때문이다 [3]. 따라서 라이브러리의 크기와 레퍼토리 다양성이 충분히 정의되어야 하며, 이는 생성되는 단일클론항체의 품질에 영향을 미친다. 라이브러리 크기와 항체 친화도 사이에는 직접적인 상관관계가 있으며, 라이브러리 크기는 항체 친화도에 직접적으로 비례한다 [7]. 대규모 항체 라이브러리를 생성하기 위해 여러 “나이브” 기증자의 레퍼토리를 결합하면 라이브러리의 전체 항체 레퍼토리가 증가할 수 있다 [10]. 따라서 성공적인 항체 파지 디스플레이 라이브러리 생성을 위해 기증자 수와 클로닝 다양성 사이의 섬세한 균형을 달성해야 한다.
+항체 라이브러리는 나이브, 면역형, 합성형 라이브러리로 분류할 수 있다 [7]. 라이브러리 분류는 라이브러리 생성에 사용된 항체 V 유전자 공급원의 출처에 따라 결정된다 [7]. 나이브 항체 라이브러리는 최근 감염이 없고 일반적으로 IgM 이소타입의 레퍼토리에 초점을 맞춘 건강한 기증자에서 유래한다 [1]. IgM 이소타입 항체는 일반적으로 체세포 과돌연변이가 적고 다클론이며 자가반응성으로 인해 낮은 내재 친화도 또는 낮은 특이성을 보인다 [8]. 기증자 수집 시점에 알려진 감염이 없거나 예방접종이 이루어지지 않았다고 가정하면, 나이브 라이브러리의 레퍼토리는 특정 항원 그룹에 편향되지 않을 것이다 [9]. 그러나 나이브 항체 라이브러리에서 분리된 항체는 일반적으로 면역형 라이브러리보다 낮은 친화도를 보이는데, 이는 레퍼토리가 생체 내 친화도 성숙을 거치지 않았기 때문이다 [3]. 따라서 라이브러리의 크기와 레퍼토리 다양성이 충분히 정의되어야 하며 이는 생성되는 단일클론항체의 품질에 영향을 미친다. 라이브러리 크기와 항체 친화도 사이에는 직접적인 상관관계가 있으며 라이브러리 크기는 항체 친화도에 직접적으로 비례한다 [7]. 대규모 항체 라이브러리를 생성하기 위해 여러 “나이브” 기증자의 레퍼토리를 결합하면 라이브러리의 전체 항체 레퍼토리가 증가할 수 있다 [10]. 따라서 성공적인 항체 파지 디스플레이 라이브러리 생성을 위해 기증자 수와 클로닝 다양성 사이의 섬세한 균형을 달성해야 한다.
 
-항체 라이브러리 생성은 일반적인 인간 항체 형식의 사용을 포함한다. 가장 일반적인 형식은 단일체 가변 영역(scFv), 항원 결합 단편(Fab), 그리고 도메인 항체이다 [11]. 이 재조합 항체 단편은 E. coli의 폴딩 기계 한계와 파지 표시에 따른 크기 제한으로 인해 완전한 IgG 형식이 아닌 항체 파지 디스플레이에 일상적으로 사용된다 [12]. 그러나 scFv 형식은 다양한 형식 중 가장 많이 사용되는 형식으로, 중쇄와 경쇄의 가변 영역 모두의 다양성을 허용 가능한 크기로 파지에 제시할 수 있기 때문이다 [13]. scFv 형식의 항체는 중쇄(VH)와 경쇄(VL)의 가변 영역으로 구성되며, 유연한 펩티드 링커로 연결되어 E. coli에서 기능적인 형태로 쉽게 발현될 수 있다 [13]. 이 형식은 분해에 취약하지 않고 비교적 쉽게 발현되며, 중쇄와 경쇄의 추가적인 다양성을 제공한다 [14].
+항체 라이브러리 생성은 일반적인 인간 항체 형식의 사용을 포함한다. 가장 일반적인 형식은 단일체 가변 영역(scFv), 항원 결합 단편(Fab), 그리고 도메인 항체이다 [11]. 이 재조합 항체 단편은 E. coli의 폴딩 기계 한계와 파지 표시에 따른 크기 제한으로 인해 완전한 IgG 형식이 아닌 항체 파지 디스플레이에 일상적으로 사용된다 [12]. 그러나 scFv 형식은 다양한 형식 중 가장 많이 사용되는 형식으로, 중쇄와 경쇄의 가변 영역 모두의 다양성을 허용 가능한 크기로 파지에 제시할 수 있기 때문이다 [13]. scFv 형식의 항체는 중쇄(VH)와 경쇄(VL)의 가변 영역으로 구성되며 유연한 펩티드 링커로 연결되어 E. coli에서 기능적인 형태로 쉽게 발현될 수 있다 [13]. 이 형식은 분해에 취약하지 않고 비교적 쉽게 발현되며 중쇄와 경쇄의 추가적인 다양성을 제공한다 [14].
 
-바이오패닝은 파지 디스플레이의 체외 선별 과정을 설명하는 용어로 널리 사용된다. 이 과정은 사용자가 다양한 라이브러리에서 양성 클론을 선별하고 이후 양성 집단을 확인할 수 있게 한다 [15]. 선별 과정은 친화도 기반 선별에 기초하며, 강한 친화도를 가진 클론이 표적에 결합하고 양성 집단이 회수 과정을 통해 농축된다 [15]. 바이오패닝 선별 과정은 표적 결합 파지 클론의 반복적인 결합, 세척, 증폭 주기를 포함한다 [15]. 이 과정을 통해 표적 결합 집단이 여러 차례의 선별을 거쳐 주된 집단이 나타날 때까지 농축된다.
+바이오패닝은 파지 디스플레이의 체외 선별 과정을 설명하는 용어로 널리 사용된다. 이 과정은 사용자가 다양한 라이브러리에서 양성 클론을 선별하고 이후 양성 집단을 확인할 수 있게 한다 [15]. 선별 과정은 친화도 기반 선별에 기초하며 강한 친화도를 가진 클론이 표적에 결합하고 양성 집단이 회수 과정을 통해 농축된다 [15]. 바이오패닝 선별 과정은 표적 결합 파지 클론의 반복적인 결합, 세척, 증폭 주기를 포함한다 [15]. 이 과정을 통해 표적 결합 집단이 여러 차례의 선별을 거쳐 주된 집단이 나타날 때까지 농축된다.
 
 이 장은 이전에 출판된 장을 업데이트하여 인간 나이브 scFv 항체 라이브러리의 구축과 이후 표적 특이적 단일클론항체를 확인하기 위한 바이오패닝 과정을 설명한다. 파지 디스플레이는 고친화도 단일클론항체를 빠르게 생성하고 수정할 수 있으므로 오늘날 많은 분야에서 필수적인 기술이 되었다 [16]. 이 프로토콜은 인간 scFv 항체 파지 디스플레이 라이브러리의 구축과 바이오패닝 과정을 포함하는 2단계 클로닝 방법을 적용한다. 이 프로토콜은 기초 연구, 진단 및 치료 목적의 항체 개발 프로젝트에 적응 가능하다.
 
@@ -5114,7 +5107,7 @@ Jia Xuan Yeoh, Jing Yi Lai, Angela Chiew Wen Ch’ng and Theam Soon Lim
 
 2.	 Phosphate-buffered saline (PBS), pH 7.4: 8 g NaCl, 0.2 g KCl,
 
-Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 3.	 RNA Blood Mini Kit
 
@@ -5308,14 +5301,14 @@ Vκ5 SalI Fw
 
 scFv Lambda
 
-5’- ATG ATG ATG TGC GGC CGC AGA GGA SGG YGG GAA CAG AGT GAC 
+5’- ATG ATG ATG TGC GGC CGC AGA GGA SGG YGG GAA CAG AGT GAC
 -3’
 
 NotI Rv
 
 scFv Kappa NotI
 
-5’- ATG ATG ATG TGC GGC CGC GAA GAC AGA TGG TGC AGC CAC AGT 
+5’- ATG ATG ATG TGC GGC CGC GAA GAC AGA TGG TGC AGC CAC AGT
 -3’
 
 Rv
@@ -5324,7 +5317,7 @@ Rv
 
 7.	 10× TBE buffer, pH 8.0: 108 g Tris, 55 g boric acid, and 7.4 g
 
-EDTA 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+EDTA 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 8.	 Gel Extraction Kit
 
@@ -5339,7 +5332,7 @@ EDTA 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한�
 탈이온수에 녹이고 빙초산으로 pH를 5.2로 맞춘 뒤 탈이온수로 최종 부피를 1 L로
 맞추어 실온에 보관한다.
 
-4.	 In house pLABEL phagemid vector or any other commercially available phagemid vector like pHEN, pComb, pSEX, 
+4.	 In house pLABEL phagemid vector or any other commercially available phagemid vector like pHEN, pComb, pSEX,
 pADL 같은 시판 파지미드 벡터.
 
 5.	 Plasmid Maxiprep Kit
@@ -5350,7 +5343,7 @@ pADL 같은 시판 파지미드 벡터.
 
 8.	 Ampicillin stock solution (50 mg/mL): 2.5 g ampicillin
 
-나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고, 여과 멸균한 뒤 
+나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고 여과 멸균한 뒤
 −20 °C에 보관한다.
 
 9.	 40% (w/v) glucose: 40 g d-(+)-glucose 을 탈이온수 100 mL에 녹이고,
@@ -5359,11 +5352,11 @@ pADL 같은 시판 파지미드 벡터.
 
 10.	 2× YT medium: 16 g tryptone, 10 g yeast extract, and 5 g
 
-NaCl 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+NaCl 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 11.	 2× YT agar: 16 g tryptone, 10 g yeast extract, 5 g NaCl, and
 
-15.5 g agar 을 탈이온수 1 L에 녹이고, autoclave.
+15.5 g agar 을 탈이온수 1 L에 녹이고 autoclave.
 
 12.	 2× YT-amp medium: 2× YT medium, 0.1 mg/mL ampicillin,
 
@@ -5373,7 +5366,7 @@ and 2% (v/v) glucose.
 
 and 2% (v/v) glucose.
 
-14.	 80% (v/v) glycerol: 40 mL glycerol 을 탈이온수 10 mL에 녹이고, 고압멸균한 후 실온에 보관한다.
+14.	 80% (v/v) glycerol: 40 mL glycerol 을 탈이온수 10 mL에 녹이고 고압멸균한 후 실온에 보관한다.
 
 15.	 Sterile Petri Dish, 90 mm.
 
@@ -5389,7 +5382,7 @@ and 2% (v/v) glucose.
 
 3.	 ElectroMAX™ DH10β Cells (Invitrogen, USA), genotype: F-
 
-mcrA Δ(mrr-hsdRMS-mcrBC) Φ80lacZΔM15 ΔlacX74 recA1 
+mcrA Δ(mrr-hsdRMS-mcrBC) Φ80lacZΔM15 ΔlacX74 recA1
 endA1 araD139Δ(ara, leu)7697 galU galK λ-rpsL nupG
 
 1.	 NcoI.
@@ -5400,7 +5393,7 @@ endA1 araD139Δ(ara, leu)7697 galU galK λ-rpsL nupG
 
 3.	 XL1-Blue MRF’ Competent Cells (Agilent Technologies,
 
-USA), genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44 
+USA), genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44
 relA1 lac [F´ proAB lacIq Z∆M15 Tn10 (Tetr)].
 
 1.	 DreamTaq DNA Polymerase (Thermo Scientific, USA).
@@ -5415,18 +5408,18 @@ relA1 lac [F´ proAB lacIq Z∆M15 Tn10 (Tetr)].
 
 2.6  scFv 파지 라이브러리 패키징
 
-NaCl 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+NaCl 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 2.	 2× YT agar: 16 g tryptone, 10 g yeast extract, 5 g NaCl, and
 
-15.5 g agar 을 탈이온수 1 L에 녹이고, autoclave.
+15.5 g agar 을 탈이온수 1 L에 녹이고 autoclave.
 
 3.	 Ampicillin stock solution (50 mg/mL): 2.5 g ampicillin
 
-나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고, 여과 멸균한 뒤 
+나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고 여과 멸균한 뒤
 −20 °C에 보관한다.
 
-4.	 Kanamycin stock solution (30 mg/mL): 1.5 g kanamycin sulfate 을 탈이온수 50 mL에 녹이고, 여과 멸균한 뒤 −20 °C에 보관한다.
+4.	 Kanamycin stock solution (30 mg/mL): 1.5 g kanamycin sulfate 을 탈이온수 50 mL에 녹이고 여과 멸균한 뒤 −20 °C에 보관한다.
 
 5.	 40% (w/v) glucose: 40 g d-(+)-glucose 을 탈이온수 100 mL에 녹이고,
 
@@ -5448,7 +5441,7 @@ and 2% (v/v) glucose.
 
 11.	 PEG/NaCl solution: 200 g polyethylene glycol 6000 (PEG
 
-6000) and 146 g NaCl 을 탈이온수 1 L에 녹이고, autoclave and store at 
+6000) and 146 g NaCl 을 탈이온수 1 L에 녹이고 autoclave and store at
 room temperature.
 
 12.	 Phosphate-buffered saline (PBS), pH 7.4: 8 g NaCl, 0.2 g
@@ -5460,11 +5453,11 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 #### 2.7  파지 타이트레이션
 
-을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 2.	 2× YT agar: 16 g tryptone, 10 g yeast extract, 5 g NaCl, and
 
-15.5 g agar 을 탈이온수 1 L에 녹이고, autoclave.
+15.5 g agar 을 탈이온수 1 L에 녹이고 autoclave.
 
 3.	 2× YT-amp agar: 2× YT agar, 0.1 mg/mL ampicillin, and 2%
 
@@ -5474,11 +5467,11 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 5.	 Phosphate-buffered saline (PBS), pH 7.4: 8 g NaCl, 0.2 g KCl,
 
-Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고, 고압멸균한 후 실온에 보관한다.
+Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g 을 탈이온수 1 L에 녹이고 고압멸균한 후 실온에 보관한다.
 
 6.	 TG1 Electrocompetent Cells (Lucigen, USA), genotype: supE
 
-thi-1 Δ(lac-proAB) Δ(mcrB-hsdSM)5(rK - mK -) [F'traD36 
+thi-1 Δ(lac-proAB) Δ(mcrB-hsdSM)5(rK - mK -) [F'traD36
 proAB lacIqZ ΔM15].
 
 1.	 96-well clear polystyrene high bind Stripwell™ microplate ).
@@ -5502,16 +5495,16 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 2 참조).
 
-6.	 Trypsin (10 µg/mL): 10 μg trypsin 을 탈이온수 1 mL에 녹이고, store at
+6.	 Trypsin (10 µg/mL): 10 μg trypsin 을 탈이온수 1 mL에 녹이고 store at
 
 −20 °C.
 
 7.	 Ampicillin stock solution (50 mg/mL): 2.5 g ampicillin
 
-나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고, 여과 멸균한 뒤 
+나트륨염을 50%(v/v) 에탄올 50 mL에 녹이고 여과 멸균한 뒤
 −20 °C에 보관한다.
 
-8.	 Kanamycin stock solution (30 mg/mL): 1.5 g kanamycin sulfate 을 탈이온수 50 mL에 녹이고, 여과 멸균한 뒤 −20 °C에 보관한다.
+8.	 Kanamycin stock solution (30 mg/mL): 1.5 g kanamycin sulfate 을 탈이온수 50 mL에 녹이고 여과 멸균한 뒤 −20 °C에 보관한다.
 
 9.	 40% (w/v) glucose: 40 g d-(+)-glucose 을 탈이온수 100 mL에 녹이고,
 
@@ -5519,7 +5512,7 @@ Na2HPO4·2H2O 1.44 g, KH2PO4 0.24 g을 탈이온수 1 L에 녹인다.
 
 10.	 2× YT medium, pH 7.2: 16 g tryptone, 10 g yeast extract
 
-and 5 g NaCl 을 탈이온수 1 L에 녹이고, autoclave and store at room 
+and 5 g NaCl 을 탈이온수 1 L에 녹이고 autoclave and store at room
 temperature.
 
 11.	 10× amp: 1 mg/mL ampicillin and 20% (v/v) glucose in PBS.
@@ -5534,7 +5527,7 @@ and 0.06 mg/mL kanamycin.
 
 14.	 XL1-Blue Competent Cells (Agilent Technologies, USA),
 
-genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44 relA1 
+genotype: recA1 endA1 gyrA96 thi-1 hsdR17 supE44 relA1
 lac [F´ proAB lacIq Z∆M15 Tn10 (Tetr)].
 
 1.	 Bovine Serum Albumin (BSA) Fraction V.
@@ -5549,22 +5542,21 @@ Note 2).
 
 4.	 항-M13 서양고추냉이 과산화효소(HRP) 접합항체: PTM 차단 완충액에 1:5000으로 희석하여 준비한다.
 
-
-5.	 2,2’-azino-bis 
-(3-ethylbenzothiazoline-6-sulphonic 
-acid) 
+5.	 2,2’-azino-bis
+(3-ethylbenzothiazoline-6-sulphonic
+acid)
 (ABTS) Tablets (Roche, USA).
 
 6.	 ABTS Buffer (Roche, USA).
 
 3  방법
 
-시료 채취 전에 기증자 선정 및 제외 기준을 명확히 정의해야 하며, (참고 3 참조)에서 일부 고려 사항이 포함된다. 인간 나이브 라이브러리 구축에 사용되는 항체 레퍼토리는 이상적으로 최근 감염이 없고 약물을 복용하지 않으며 완전한 예방접종 기록을 가진 건강한 기증자의 혈액 시료에서 얻어야 한다.
+시료 채취 전에 기증자 선정 및 제외 기준을 명확히 정의해야 하며 (참고 3 참조)에서 일부 고려 사항이 포함된다. 인간 나이브 라이브러리 구축에 사용되는 항체 레퍼토리는 이상적으로 최근 감염이 없고 약물을 복용하지 않으며 완전한 예방접종 기록을 가진 건강한 기증자의 혈액 시료에서 얻어야 한다.
 #### 3.1  총 림프구 분리
 
 1.	 EDTA 처리한 신선 혈액을 채혈한 후 PBS로 1:1 비율로 희석한다.
 
-2.	 전체 혈액 10 mL를 7.5 mL Ficoll-Paque™ PLUS (Note 4 참고) 위에 조심스럽게 층을 쌓고, 18 °C에서 1200 × g로 15분간 원심분리한다.
+2.	 전체 혈액 10 mL를 7.5 mL Ficoll-Paque™ PLUS (Note 4 참고) 위에 조심스럽게 층을 쌓고 18 °C에서 1200 × g로 15분간 원심분리한다.
 
 3.	 Ficoll-Paque™ PLUS와 혈장 사이에 층을 이룬 림프구를 조심스럽게 흡인하여 멸균 50 mL 폴리프로필렌 튜브에 옮긴다.
 
@@ -5590,7 +5582,7 @@ Transcriptase를 사용하여 합성한다.
 
 3.	 cDNA는 사용 시까지 −20 °C에 보관한다.
 
-파지 디스플레이(phage display)에 일반적으로 사용되는 여러 형식이 있다. 그러나 중쇄(VH)와 경쇄(VL) 가변 영역으로 구성되고 유연한 펩타이드 링커로 연결된 scFv 단편이 가장 흔히 사용되는 형식이다. 합성된 cDNA는 라이브러리 클로닝을 위해 VH와 VL 레퍼토리(repertoire)를 증폭하는 주형(template)으로 사용된다. VH와 VL 모두 여러 V 유전자 패밀리가 존재하므로, 레퍼토리 증폭을 위해 여러 프라이머의 완전한 세트가 필요하다. 이를 위해 7개의 VH 프라이머, 9개의 Vλ 프라이머, 4개의 Vκ 프라이머로 구성된 사전 설계된 프라이머 세트가 사용된다(표 1 참고).
+파지 디스플레이(phage display)에 일반적으로 사용되는 여러 형식이 있다. 그러나 중쇄(VH)와 경쇄(VL) 가변 영역으로 구성되고 유연한 펩타이드 링커로 연결된 scFv 단편이 가장 흔히 사용되는 형식이다. 합성된 cDNA는 라이브러리 클로닝을 위해 VH와 VL 레퍼토리(repertoire)를 증폭하는 주형(template)으로 사용된다. VH와 VL 모두 여러 V 유전자 패밀리가 존재하므로 레퍼토리 증폭을 위해 여러 프라이머의 완전한 세트가 필요하다. 이를 위해 7개의 VH 프라이머, 9개의 Vλ 프라이머, 4개의 Vκ 프라이머로 구성된 사전 설계된 프라이머 세트가 사용된다(표 1 참고).
 
 #### 3.3  중쇄와 경쇄 유전자 레퍼토리 증폭
 
@@ -5632,7 +5624,7 @@ Transcriptase를 사용하여 합성한다.
 
 6.	 연결된 DNA를 에탄올 2.5배 부피와 3 M sodium acetate 0.1배 부피를 사용하여 침전(precipitate)한다. DNA를 −80 °C에서 1시간 인큐베이션하거나 액체 질소에서 순간 냉동(flash freeze)한 후, 14,000 × g로 20분간 원심분리한다(Note 11 참고).
 
-7.	 DNA 펠릿을 70% (v/v) 에탄올 500 µL로 세척하고, 다시 14,000 × g로 20분간 원심분리한다.
+7.	 DNA 펠릿을 70% (v/v) 에탄올 500 µL로 세척하고 다시 14,000 × g로 20분간 원심분리한다.
 
 8.	 DNA 펠릿을 각 연결 반응당 dH₂O 4 µL로 용해한다.
 
@@ -5642,7 +5634,7 @@ Transcriptase를 사용하여 합성한다.
 
 11.	 전기천공된 혼합물을 사전에 데운 2× YT 배지 1 mL로 다시 현탁(resuspend)하고 1.5 mL 마이크로원심분리 튜브로 옮긴다. 세포 현탁액을 37 °C, 700 rpm에서 1시간 인큐베이션한다.
 
-12.	 세포 현탁액을 하위 패밀리별로 합치고, 클로닝 효율을 확인하기 위해 세포 10 µL를 채취한다. 10 µL 세포 분주액(aliquot)을 90 µL 2× YT-amp로 희석하여 90 mm 페트리 디쉬의 2× YT-amp 아가로스 플레이트에 도말한다.
+12.	 세포 현탁액을 하위 패밀리별로 합치고 클로닝 효율을 확인하기 위해 세포 10 µL를 채취한다. 10 µL 세포 분주액(aliquot)을 90 µL 2× YT-amp로 희석하여 90 mm 페트리 디쉬의 2× YT-amp 아가로스 플레이트에 도말한다.
 
 13.	 나머지 풀링된 세포 현탁액을 2× YT-amp 아가로스가 들어 있는 30개의 BioAssay Dish에 도말한다. 아가로스 플레이트를 37 °C에서 하룻밤 인큐베이션한다.
 
@@ -5666,7 +5658,7 @@ Transcriptase를 사용하여 합성한다.
 
 5.	 scFv 라이브러리를 XL1-Blue MRF’ 세포로 변환한다.
 
-6.	 세포 현탁액을 하위 패밀리별로 합치고, 클로닝 효율 확인을 위해 세포 10 µL를 채취한다. 10 µL 세포를 90 µL 2× YT-amp로 희석하여 2× YT-amp 아가로스 플레이트(90 mm 페트리 디쉬)에 도말한다.
+6.	 세포 현탁액을 하위 패밀리별로 합치고 클로닝 효율 확인을 위해 세포 10 µL를 채취한다. 10 µL 세포를 90 µL 2× YT-amp로 희석하여 2× YT-amp 아가로스 플레이트(90 mm 페트리 디쉬)에 도말한다.
 
 7.	 나머지 풀링된 세포 현탁액을 2× YT-amp 아가로스가 들어 있는 40개의 BioAssay Dish에 도말한다. 아가로스 플레이트를 37 °C에서 하룻밤 인큐베이션한다.
 
@@ -5697,9 +5689,9 @@ Transcriptase를 사용하여 합성한다.
 
 1.	 모든 BioAssay Dish의 집락을 4500 × g, 10분간 50 mL 폴리프로필렌 튜브로 긁어내고 2× YT-amp를 사용한다.
 
-2.	 집락을 한 튜브로 합치고, 14,000 × g로 15분간 원심분리하여 집락을 침전시킨다.
+2.	 집락을 한 튜브로 합치고 14,000 × g로 15분간 원심분리하여 집락을 침전시킨다.
 
-3.	 침전물(pellet)을 적절한 양의 2× YT-amp로 다시 현탁하고, 세포 현탁액에 80% (v/v) 글리세롤을 첨가하여 20% 글리세롤 라이브러리 저장액을 만든다(Note 14 참고).
+3.	 침전물(pellet)을 적절한 양의 2× YT-amp로 다시 현탁하고 세포 현탁액에 80% (v/v) 글리세롤을 첨가하여 20% 글리세롤 라이브러리 저장액을 만든다(Note 14 참고).
 
 4.	 최종 라이브러리 현탁액을 2 mL 극저온 바이알(cryogenic vial)에 분주(aliquot)하고 사용 시까지 −80 °C에 보관한다.
 
@@ -5721,7 +5713,7 @@ Transcriptase를 사용하여 합성한다.
 
 1.	 라이브러리 글리세롤 저장액 한 튜브를 해동하여 500 mL 2× YT-amp에 접종한다. 37 °C에서 200 rpm으로 흔들어 배양하고 OD₆₀₀이 약 0.5에 도달할 때까지 배양한다.
 
-2.	 배양액 250 mL에 M13KO7 헬퍼 파지(helper phage) 10¹²를 감염시키고, 감염 다중도(multiplicity of infection, MOI) 1:20을 따른다. 37 °C에서 30분간 정지 인큐베이션한다.
+2.	 배양액 250 mL에 M13KO7 헬퍼 파지(helper phage) 10¹²를 감염시키고 감염 다중도(multiplicity of infection, MOI) 1:20을 따른다. 37 °C에서 30분간 정지 인큐베이션한다.
 
 3.	 배양액을 3500 × g로 10분간 원심분리하여 침전시킨다. 상층액을 제거한다(Note 17 참고).
 
@@ -5781,7 +5773,7 @@ Transcriptase를 사용하여 합성한다.
 
 7.	 결합된 파지를 10 µg/mL 트립신(trypsin) 100 µL로 용출(elute)하고 37 °C에서 30분간 정지 인큐베이션한다(Note 24 참고).
 
-8.	 용출된 파지를 새 2 mL 마이크로원심분리 튜브로 옮기고, OD₆₀₀이 약 0.5인 XL1-Blue MRF’ 세포 100 µL를 첨가한다. 세포를 37 °C에서 30분간 정지 인큐베이션한 후, 700 rpm으로 30분간 흔들며 인큐베이션한다.
+8.	 용출된 파지를 새 2 mL 마이크로원심분리 튜브로 옮기고 OD₆₀₀이 약 0.5인 XL1-Blue MRF’ 세포 100 µL를 첨가한다. 세포를 37 °C에서 30분간 정지 인큐베이션한 후, 700 rpm으로 30분간 흔들며 인큐베이션한다.
 
 9.	 감염된 배양액 10 µL를 채취하여 구조된(rescued) 파지 역가를 확인한다(§ 3.7 참고).
 
@@ -5797,7 +5789,7 @@ Transcriptase를 사용하여 합성한다.
 
 15.	 하룻밤 배양액을 3500 × g로 10분간 침전시킨다.
 
-16.	 상층액을 새 깨끗한 튜브로 옮긴다. 후속 바이오패닝 라운드에 사용할 파지 100 µL를 채취하고, 나머지 파지 용액은 다클론 ELISA(polyclonal ELISA)를 위해 4 °C에 보관한다. 각 바이오패닝 라운드의 증폭된 파지 역가는 확인된다(§ 3.7 참고)(Note 25 참고).
+16.	 상층액을 새 깨끗한 튜브로 옮긴다. 후속 바이오패닝 라운드에 사용할 파지 100 µL를 채취하고 나머지 파지 용액은 다클론 ELISA(polyclonal ELISA)를 위해 4 °C에 보관한다. 각 바이오패닝 라운드의 증폭된 파지 역가는 확인된다(§ 3.7 참고)(Note 25 참고).
 
 성공적인 바이오패닝 캠페인은 바이오패닝 라운드가 증가함에 따라 다클론 ELISA에서 흡광도(abundance) 패턴이 증가하는 결과를 보여준다. 각 라운드에서 최적의 바이오패닝 라운드를 선택하여 특이성(specificity)과 다양성이 좋은 다양한 단일클론항체(monoclonal antibodies)를 분리하는 것이 중요하다.
 
@@ -5842,7 +5834,7 @@ a.	 포함 기준: 건강한 배경의 공여자, 표준 일반 예방접종 완
 
 b.	 제외 기준: 심각한 질병 가족력, 자가면역 질환, 진행 중인 감염, 감염 증상 또는 항생제와 면역억제제를 포함한 약물 복용(혈액 채혈일로부터 한 달 내).
 
-4.	 혈액 층이 Ficoll-Paque™ PLUS 용액과 섞이지 않도록 주의해야 한다. 그렇지 않으면 적혈구 응집(aggregation)이 발생하여 림프구 수확률이 낮아질 수 있으며, 응집물에 갇힌 림프구는 적혈구와 함께 튜브 바닥으로 침전된다.
+4.	 혈액 층이 Ficoll-Paque™ PLUS 용액과 섞이지 않도록 주의해야 한다. 그렇지 않으면 적혈구 응집(aggregation)이 발생하여 림프구 수확률이 낮아질 수 있으며 응집물에 갇힌 림프구는 적혈구와 함께 튜브 바닥으로 침전된다.
 
 5.	 림프구에서 추출한 전체 RNA의 무결성(integrity)과 농도는 Bioanalyzer Instrument(Agilent, USA) 또는 유사한 장비를 사용하여 분석할 수 있다.
 
@@ -5854,7 +5846,7 @@ b.	 제외 기준: 심각한 질병 가족력, 자가면역 질환, 진행 중�
 
 9.	 필요한 DNA 양을 확보하기 위해 절단 반응 수를 필요에 따라 늘릴 수 있다. 서로 호환되지 않는 반응 완충액을 가진 다른 제한 효소를 사용할 경우, 절단 효율이 염 함량에 영향을 받으므로 순차적 절단(sequential digestion)이 필요할 수 있다.
 
-10.	 중쇄 레퍼토리의 나이브 라이브러리 크기는 약 10⁷–10⁹ 이상이어야 한다. 중쇄(VH)는 항원 결합의 주요 영역이므로, 높은 다양성 라이브러리를 얻기 위해 여러 연결 반응이 필요할 수 있다.
+10.	 중쇄 레퍼토리의 나이브 라이브러리 크기는 약 10⁷–10⁹ 이상이어야 한다. 중쇄(VH)는 항원 결합의 주요 영역이므로 높은 다양성 라이브러리를 얻기 위해 여러 연결 반응이 필요할 수 있다.
 
 11.	 DNA 에탄올 침전을 수행할 때 DNA 펠릿이 보이지 않을 수 있다. 보기 어렵다면 GlycoBlue와 같은 색소 공동 침전제(color dye coprecipitant)를 샘플에 첨가하여 DNA 펠릿을 눈에 띄게 만든 후 더 쉽게 처리할 수 있다.
 
@@ -5874,7 +5866,7 @@ b.	 제외 기준: 심각한 질병 가족력, 자가면역 질환, 진행 중�
 
 19.	 파지 준비물은 4 °C에서 4주 이상 보관하지 않는다. 표시된 항체의 프로테올리시스(proteolysis)로 인한 결합 손실을 방지하기 위해 파지를 새로 패키징하여 사용해야 한다.
 
-20.	 암피실린 아가로스 플레이트의 집락 수는 카나마이신 플레이트보다 적어도 두 배 이상 높아야 하며, 이는 파지 라이브러리와 함께 생성되는 헬퍼 파지의 양이 적음을 나타낸다. 또한 이 집락은 바이오패닝 전에 파지 라이브러리의 크기를 추정하는 데 사용할 수 있다.
+20.	 암피실린 아가로스 플레이트의 집락 수는 카나마이신 플레이트보다 적어도 두 배 이상 높아야 하며 이는 파지 라이브러리와 함께 생성되는 헬퍼 파지의 양이 적음을 나타낸다. 또한 이 집락은 바이오패닝 전에 파지 라이브러리의 크기를 추정하는 데 사용할 수 있다.
 
 21.	 농축이 어렵게 얻어질 경우 코팅할 항원의 양을 증가시킬 수 있다. 바이오패닝 전에 항원의 순도를 확인하기 위해 SDS-PAGE와 웨스턴 블롯(Western blot)을 사용하여 특정 scFv 항체 결합체의 분리(isolation)를 개선한다.
 
@@ -6006,21 +5998,21 @@ and Chao Tu
 
 ### 초록
 
-파지 디스플레이와 포유류 세포 디스플레이 기술은 항체 스크리닝에서 각자 고유한 장점과 한계를 지닌다. 여기서는 이 두 플랫폼을 통합하여 전장 IgG 항체의 동시 친화도 스크리닝을 수행하는 혁신적인 방법론을 소개한다. 이 새로운 전략은 파지 디스플레이의 고처리량 능력을 활용하면서, 포유류 세포 디스플레이를 이용해 친화도가 최적이 아니거나 발현이 부족한 항체를 효과적으로 걸러낸다. 이 기술들을 병합함으로써, 이 방법은 친화도가 향상된 단일클론항체의 발견을 가속화하고 면역원성이 감소된 항체를 발굴하는 것을 목표로 한다.
+파지 디스플레이와 포유류 세포 디스플레이 기술은 항체 스크리닝에서 각자 고유한 장점과 한계를 지닌다. 여기서는 이 두 플랫폼을 통합하여 전장 IgG 항체의 동시 친화도 스크리닝을 수행하는 혁신적인 방법론을 소개한다. 이 새로운 전략은 파지 디스플레이의 고처리량 능력을 활용하면서 포유류 세포 디스플레이를 이용해 친화도가 최적이 아니거나 발현이 부족한 항체를 효과적으로 걸러낸다. 이 기술들을 병합함으로써, 이 방법은 친화도가 향상된 단일클론항체의 발견을 가속화하고 면역원성이 감소된 항체를 발굴하는 것을 목표로 한다.
 
 핵심어  파지 디스플레이, 포유류 세포 디스플레이, 항체 스크리닝, FACS, ELISA
 
 ### 1  서론
 
-파지 디스플레이 기술은 1985년 George Smith가 처음 개발했고, 이후 Gregory Winter는 치료용 단일클론항체 개발에 이 기술을 적용해 발전시켰다[1]. 그 이후 파지 디스플레이는 항체 약물 발견과 개발의 중요한 플랫폼으로 진화했다. 이 기술은 외래 단백질이나 폴리펩티드의 유전자 서열을 파지 외피 단백질의 구조 유전자 내 특정 위치에 삽입함으로써, 재조합 자손 파지들을 통해 외래 펩타이드나 단백질이 파지 표면에 발현되도록 한다. 이는 파지 캡시드에서 융합 단백질의 상대적 공간 구조와 생물학적 활성을 보존하는 방식이다[2]. 파지 디스플레이 시스템 중 M13 파지 pIII 디스플레이 시스템이 가장 널리 쓰인다. 이 시스템에서는 관심 유전자가 pIII 외피 단백질의 C말단 영역과 융합되며, 그 결과 융합 단백질이 파지 꼬리 끝에서 발현된다. Scripps Research Institute가 개발한 pComb3x 파지 벡터는 일반적으로 pIII 끝에서 관심 유전자를 표시하는 데 사용된다. pComb3x 벡터는 F1 파지 replicon만 포함하고 있어, 파지 복제와 E. coli 내 포장에는 E. coli replicon ori를 가진 VCSM13 헬퍼 파지가 필요하다. pComb3x 벡터는 앰피실린(Amp) 내성을 암호화하고, VCSM13 헬퍼 파지는 카나마이신(Kan) 내성을 부여한다. 두 항생물질의 이중 선택 압력 아래에서는 목표 유전자를 포함한 파지가 효율적으로 스크리닝될 수 있다.
+파지 디스플레이 기술은 1985년 George Smith가 처음 개발했고 이후 Gregory Winter는 치료용 단일클론항체 개발에 이 기술을 적용해 발전시켰다[1]. 그 이후 파지 디스플레이는 항체 약물 발견과 개발의 중요한 플랫폼으로 진화했다. 이 기술은 외래 단백질이나 폴리펩티드의 유전자 서열을 파지 외피 단백질의 구조 유전자 내 특정 위치에 삽입함으로써, 재조합 자손 파지들을 통해 외래 펩타이드나 단백질이 파지 표면에 발현되도록 한다. 이는 파지 캡시드에서 융합 단백질의 상대적 공간 구조와 생물학적 활성을 보존하는 방식이다[2]. 파지 디스플레이 시스템 중 M13 파지 pIII 디스플레이 시스템이 가장 널리 쓰인다. 이 시스템에서는 관심 유전자가 pIII 외피 단백질의 C말단 영역과 융합되며 그 결과 융합 단백질이 파지 꼬리 끝에서 발현된다. Scripps Research Institute가 개발한 pComb3x 파지 벡터는 일반적으로 pIII 끝에서 관심 유전자를 표시하는 데 사용된다. pComb3x 벡터는 F1 파지 replicon만 포함하고 있어, 파지 복제와 E. coli 내 포장에는 E. coli replicon ori를 가진 VCSM13 헬퍼 파지가 필요하다. pComb3x 벡터는 앰피실린(Amp) 내성을 암호화하고 VCSM13 헬퍼 파지는 카나마이신(Kan) 내성을 부여한다. 두 항생물질의 이중 선택 압력 아래에서는 목표 유전자를 포함한 파지가 효율적으로 스크리닝될 수 있다.
 
-이 방법에서 설명하는 포유류 세포 디스플레이 기술은 표면에 전장 기능성 항체를 표시할 수 있는 CHO 세포를 의미한다[3]. 이 접근법은 Flp-In™ 시스템(Invitrogen)을 활용하며, Flp 재조합효소가 단일 FRT(Fip Recombination Target) 부위에서 DNA 재조합을 중재하여 표적 유전자(FVTM)를 포함하는 발현 벡터를 숙주 게놈에 통합한다. 이를 통해 개별 숙주 세포 내에서 특정 항체만 발현된다. 이 벡터는 선택 가능한 하이그로마이신 내성 유전자를 포함하지만, 이 유전자는 시작 코돈과 프로모터가 없으므로 숙주 세포 게놈 내 FRT 부위의 ATG 코돈과 상류 프로모터와 통합되어야만 발현된다. 형광 활성 세포 분류법(FACS)과 결합하면, 세포 표면에서 발현된 항체의 항원 결합 활성을 직접 확인하고 분리할 수 있다.
+이 방법에서 설명하는 포유류 세포 디스플레이 기술은 표면에 전장 기능성 항체를 표시할 수 있는 CHO 세포를 의미한다[3]. 이 접근법은 Flp-In™ 시스템(Invitrogen)을 활용하며 Flp 재조합효소가 단일 FRT(Fip Recombination Target) 부위에서 DNA 재조합을 중재하여 표적 유전자(FVTM)를 포함하는 발현 벡터를 숙주 게놈에 통합한다. 이를 통해 개별 숙주 세포 내에서 특정 항체만 발현된다. 이 벡터는 선택 가능한 하이그로마이신 내성 유전자를 포함하지만 이 유전자는 시작 코돈과 프로모터가 없으므로 숙주 세포 게놈 내 FRT 부위의 ATG 코돈과 상류 프로모터와 통합되어야만 발현된다. 형광 활성 세포 분류법(FACS)과 결합하면, 세포 표면에서 발현된 항체의 항원 결합 활성을 직접 확인하고 분리할 수 있다.
 
-파지 디스플레이 기술은 높은 스크리닝 처리량, 낮은 비용, 짧은 주기를 포함한 여러 장점을 제공한다. 그러나 주요 한계는 번역 후 수정이 없으며 전장 IgG 항체를 표시하는 데 비효율적이어서, 이후 진핵 세포 발현 시스템에서 검증 시 거짓양성이 발생할 수 있다는 점이다. 이에 비해 포유류 세포 디스플레이 기술은 라이브러리 용량이 낮고 비용이 높으며 주기가 길지만, 파지 디스플레이에서 부족한 번역 후 수정을 보완하여 고친화력, 완전히 기능적인 IgG 항체를 발견할 가능성을 크게 높인다. 포유류 세포 디스플레이를 통해 스크리닝된 항체는 종종 뛰어난 개발 가능성을 보인다. 두 시스템의 장점을 결합하기 위해 우리는 파지 디스플레이와 포유류 세포 디스플레이를 통합한 새로운 방법을 제안하며[4], 전장 IgG 항체의 동시 친화도 스크리닝이 가능하면서 각 접근법의 강점을 활용한다. 이 결합 전략을 사용하여 우리는 다표적, 고친화력의 완전 인간 단일클론항체를 성공적으로 확보했으며, 체외·체내 실험으로 효능이 확인되었다.
+파지 디스플레이 기술은 높은 스크리닝 처리량, 낮은 비용, 짧은 주기를 포함한 여러 장점을 제공한다. 그러나 주요 한계는 번역 후 수정이 없으며 전장 IgG 항체를 표시하는 데 비효율적이어서 이후 진핵 세포 발현 시스템에서 검증 시 거짓양성이 발생할 수 있다는 점이다. 이에 비해 포유류 세포 디스플레이 기술은 라이브러리 용량이 낮고 비용이 높으며 주기가 길지만 파지 디스플레이에서 부족한 번역 후 수정을 보완하여 고친화력, 완전히 기능적인 IgG 항체를 발견할 가능성을 크게 높인다. 포유류 세포 디스플레이를 통해 스크리닝된 항체는 종종 뛰어난 개발 가능성을 보인다. 두 시스템의 장점을 결합하기 위해 우리는 파지 디스플레이와 포유류 세포 디스플레이를 통합한 새로운 방법을 제안하며[4], 전장 IgG 항체의 동시 친화도 스크리닝이 가능하면서 각 접근법의 강점을 활용한다. 이 결합 전략을 사용하여 우리는 다표적, 고친화력의 완전 인간 단일클론항체를 성공적으로 확보했으며 체외·체내 실험으로 효능이 확인되었다.
 
 ### 2  재료
 
-건강한 자원봉사자 40명의 혼합 PBMC cDNA를 이용해 대규모 파지 디스플레이 나이브 인간 Fab 라이브러리를 구축했으며, 그 역가는 1.5 × 10¹¹에 달했다[5]. 모든 용액은 초순수와 분석 등급 시약을 사용해 준비한다. 폐기물 처리 규정을 엄격히 준수하며 폐기물 처리 및 폐기 시 주의한다[6].
+건강한 자원봉사자 40명의 혼합 PBMC cDNA를 이용해 대규모 파지 디스플레이 나이브 인간 Fab 라이브러리를 구축했으며 그 역가는 1.5 × 10¹¹에 달했다[5]. 모든 용액은 초순수와 분석 등급 시약을 사용해 준비한다. 폐기물 처리 규정을 엄격히 준수하며 폐기물 처리 및 폐기 시 주의한다[6].
 
 #### 2.1  파지 디스플레이와 항체 스크리닝
 
@@ -6174,7 +6166,7 @@ and Chao Tu
 
 4. 얼음 위에서 2 시간 또는 상온에서 30 분간 반응을 인큐베이션한다.
 
-5. 표지된 단백질을 3 kD 초여과관에 넣고, 4 °C에서 최소 세 번 초여과하여 반응하지 않은 비오틴을 제거한 후 완충액을 PBS로 교체한다. 비오틴 표지된 단백질은 필요에 따라 −80 °C에 보관한다.
+5. 표지된 단백질을 3 kD 초여과관에 넣고 4 °C에서 최소 세 번 초여과하여 반응하지 않은 비오틴을 제거한 후 완충액을 PBS로 교체한다. 비오틴 표지된 단백질은 필요에 따라 −80 °C에 보관한다.
 
 1. 스크리닝 전날, TG1 세포를 2YT 한천판에 접종하고 30 °C에서 하룻밤 인큐베이션한다. 스크리닝 당일, TG1 단일 클론을 2 mL 2YT 배지에 접종하고 37 °C에서 진탕 배양하여 OD₆₀₀이 0.6이 될 때까지 배양한다(약 1.5–2 시간)(참고 2 참조).
 
@@ -6182,13 +6174,13 @@ and Chao Tu
 
 2. 20% PEG8000/NaCl 250 µl를 인간 Fab 파지 라이브러리(약 1 × 10¹² pfu/ml) 글리세롤 저장액 1 ml에 첨가하고 얼음 위에서 30 분간 방치하여 파지를 침전시킨다(참고 3 참조). 4 °C에서 7104 × g로 10 분간 원심분리한 후 상층액을 주의 깊게 버린다. 파지 침전물을 무균 PBS 100 µl에 재현탁한다.
 
-3. 재현탁한 파지 라이브러리(100 µl)와 M-PBS(330 µl), PBS, 비오틴 표지 항원 단백질(5 µg)을 EP 튜브에 혼합하여 1 ml 인큐베이션 시스템을 형성하고, 회전 혼합기로 상온에서 30 분간 인큐베이션한다. 이후 Dynabeads™(M-280 Streptavidin) 20 µl를 첨가하고 상온에서 추가로 1.5 시간 인큐베이션한다.
+3. 재현탁한 파지 라이브러리(100 µl)와 M-PBS(330 µl), PBS, 비오틴 표지 항원 단백질(5 µg)을 EP 튜브에 혼합하여 1 ml 인큐베이션 시스템을 형성하고 회전 혼합기로 상온에서 30 분간 인큐베이션한다. 이후 Dynabeads™(M-280 Streptavidin) 20 µl를 첨가하고 상온에서 추가로 1.5 시간 인큐베이션한다.
 
 4. 인큐베이션된 시스템을 자석 선반 위에 놓는다. 상온에서 최소 5 분간 방치한 후 자석 비드가 단단히 흡착되면 액체를 주의 깊게 제거한다.
 
 5. 자석 선반에서 EP 튜브를 분리하고 PBS-T 1 ml를 첨가하여 튜브 벽면의 자석 비드를 부드럽게 떨어뜨린다. 피펫으로 위아래 혼합한다. 자석 비드를 새 EP 튜브로 옮긴다. 자석 선반 위에 5 분간 방치하고 PBS 1 ml를 첨가하여 자석 비드를 다시 세척한 후 최종적으로 자석 비드를 PBS 100 µl에 재현탁한다(참고 4 참조).
 
-6. 자석 비드를 1단계의 TG1 세포 배양액에 첨가하고, 감염을 위해 37 °C에서 45 분간 흔들지 않고 인큐베이션한다. 감염 후 2% 포도당 용액과 100 µg/ml 앰피실린을 첨가하고, 성공적으로 감염된 파지를 증폭하기 위해 TG1-자석 비드-파지를 195 × g, 37 °C에서 2 시간 추가 배양한다.
+6. 자석 비드를 1단계의 TG1 세포 배양액에 첨가하고 감염을 위해 37 °C에서 45 분간 흔들지 않고 인큐베이션한다. 감염 후 2% 포도당 용액과 100 µg/ml 앰피실린을 첨가하고 성공적으로 감염된 파지를 증폭하기 위해 TG1-자석 비드-파지를 195 × g, 37 °C에서 2 시간 추가 배양한다.
 
 7. M13 헬퍼 파지 10 µl(최종 농도 1 × 10¹¹ pfu/ml)을 첨가한다. 감염을 위해 37 °C에서 45 분간 흔들지 않고 인큐베이션한다.
 
@@ -6198,7 +6190,7 @@ and Chao Tu
 
 10. 다음 날, 2단계와 같이 상층액 내 파지를 20% PEG8000/NaCl로 침전시켜 두 번째 라운드 스크리닝을 진행한다. 남은 파지는 4 °C에서 최대 1개월까지 보관한다.
 
-11. 두 번째 스크리닝 라운드에서는 위 단계를 반복하되, 비오틴 표지 항원 단백질의 양을 3 µg로 줄이고 자석 비드의 PBS-T 세척 단계를 두 번 반복한다. 두 번째 라운드에서 자석 비드로 TG1을 감염시킨 후, Plasmid Mini Kit을 사용하여 TG1 세포에서 플라스미드(pComb3x-Fab)를 추출하고, 이 플라스미드는 이후 포유류 세포 디스플레이 라이브러리 구축에 사용된다.
+11. 두 번째 스크리닝 라운드에서는 위 단계를 반복하되, 비오틴 표지 항원 단백질의 양을 3 µg로 줄이고 자석 비드의 PBS-T 세척 단계를 두 번 반복한다. 두 번째 라운드에서 자석 비드로 TG1을 감염시킨 후, Plasmid Mini Kit을 사용하여 TG1 세포에서 플라스미드(pComb3x-Fab)를 추출하고 이 플라스미드는 이후 포유류 세포 디스플레이 라이브러리 구축에 사용된다.
 
 스크리닝 과정의 농축 정도는 다클론 파지 ELISA로 평가할 수 있다(참고 6 참조).
 
@@ -6216,9 +6208,9 @@ and Chao Tu
 
 6. 2단계와 같이 세척한다. 각 웰에 TMB–HRP 기질 용액 50 µL를 첨가하고 파란색이 발현될 때까지 상온에서 2–10 분간 인큐베이션한다. 마이크로플레이트 리더로 405 nm에서 OD를 측정한다.
 
-7. 두 라운드 스크리닝의 OD₄₀₅ₙₘ 값을 비교한다. 두 번째 라운드의 값이 더 높으면 항원 단백질을 표적으로 하는 파지가 효과적으로 농축되었음을 나타내며, 이는 이후 포유류 세포 디스플레이 라이브러리 구축에 활용할 수 있다(참고 7 참조).
+7. 두 라운드 스크리닝의 OD₄₀₅ₙₘ 값을 비교한다. 두 번째 라운드의 값이 더 높으면 항원 단백질을 표적으로 하는 파지가 효과적으로 농축되었음을 나타내며 이는 이후 포유류 세포 디스플레이 라이브러리 구축에 활용할 수 있다(참고 7 참조).
 
-FVTM 벡터(그림 1)는 이중 포유류 발현 카세트와 고유한 제한 효소 BsmBI와 SfiI가 인식하는 서열을 포함하며, 이 효소들은 자가 결찰을 방지하기 위해 고유한 비팔린드롬 서열을 인식하고 절단할 수 있다. 전장 경쇄와 중쇄 가변 도메인 유전자가 네 방향 결찰을 통해 한 번에 벡터에 삽입된다. 세포 표면에 항체가 발현되도록 하는 막관통 도메인을 포함한다. Flp-In 시스템을 사용하여 개별 FCHO 세포 게놈에 단일 사본 벡터가 통합되도록 보장한다.
+FVTM 벡터(그림 1)는 이중 포유류 발현 카세트와 고유한 제한 효소 BsmBI와 SfiI가 인식하는 서열을 포함하며 이 효소들은 자가 결찰을 방지하기 위해 고유한 비팔린드롬 서열을 인식하고 절단할 수 있다. 전장 경쇄와 중쇄 가변 도메인 유전자가 네 방향 결찰을 통해 한 번에 벡터에 삽입된다. 세포 표면에 항체가 발현되도록 하는 막관통 도메인을 포함한다. Flp-In 시스템을 사용하여 개별 FCHO 세포 게놈에 단일 사본 벡터가 통합되도록 보장한다.
 
 #### 3.4  경쇄/중쇄 교체 포유류 세포 디스플레이 라이브러리 구축
 
@@ -6230,11 +6222,11 @@ FVTM 벡터(그림 1)는 이중 포유류 발현 카세트와 고유한 제한 �
 
 2. 50 µl 중합효소 연쇄 반응(PCR) 반응을 준비한다. 정방향 프라이머와 역방향 프라이머 각각 200 nM, VH 또는 LC를 포함한 주형 벡터 50 ng, 2× Master Mix 25 µl를 포함한다.
 
-3. 증폭 조건은 다음과 같다: 주형 변성을 위해 94 °C에서 5 분, 이후 94 °C에서 30 초, 55 °C에서 30 초, 증폭할 DNA 길이 1 kb당 72 °C에서 1 분씩 연장하는 30 사이클을 수행하고, 최종적으로 72 °C에서 7 분 연장으로 마무리한다.
+3. 증폭 조건은 다음과 같다: 주형 변성을 위해 94 °C에서 5 분, 이후 94 °C에서 30 초, 55 °C에서 30 초, 증폭할 DNA 길이 1 kb당 72 °C에서 1 분씩 연장하는 30 사이클을 수행하고 최종적으로 72 °C에서 7 분 연장으로 마무리한다.
 
 4. PCR 산물을 1% 아가로스 겔에서 전기영동하고 QIAquick Gel Extraction Kit으로 정제한다(참고 8 참조).
 
-5. VH 또는 LC 프래그먼트 10 µg, 제한 효소 1 µl, 1× rCutSmart Buffer를 포함하는 50 µl 소화 반응을 준비한다. VH와 LC 프래그먼트는 각각 55 °C(BsmBI) 또는 50 °C(SfiI)에서 3 시간 소화하고, 전기영동 후 겔 정제로 회수한다(참고 8 참조).
+5. VH 또는 LC 프래그먼트 10 µg, 제한 효소 1 µl, 1× rCutSmart Buffer를 포함하는 50 µl 소화 반응을 준비한다. VH와 LC 프래그먼트는 각각 55 °C(BsmBI) 또는 50 °C(SfiI)에서 3 시간 소화하고 전기영동 후 겔 정제로 회수한다(참고 8 참조).
 
 6. 벡터 FVTM을 BsmBI와 SfiI로 이중 소화한다. 반응 조건은 50 °C에서 3 시간, 이후 55 °C에서 3 시간 소화이다. 전기영동 후 겔 정제로 5 kb와 3 kb(참고 9 참조) 벡터 프래그먼트를 회수한다(참고 8 참조). PCR과 소화는 모두 PCR 기기를 사용하여 수행한다.
 
@@ -6254,31 +6246,31 @@ FVTM 벡터(그림 1)는 이중 포유류 발현 카세트와 고유한 제한 �
 
 14. 중쇄 교체 라이브러리 일시 형질주입 시스템은 경쇄 교체 라이브러리와 동일한 비율로 세 배 증폭한다.
 
-15. 혼합액을 T175 세포 배양 플라스크에 약간 흔들어가며 한 방울씩 첨가하고, FCHO 세포를 5% CO₂ 인큐베이터에서 37 °C로 4–6 시간 인큐베이션한 후 P/S와 10% FBS를 포함한 새 F12 배지로 교체한다.
+15. 혼합액을 T175 세포 배양 플라스크에 약간 흔들어가며 한 방울씩 첨가하고 FCHO 세포를 5% CO₂ 인큐베이터에서 37 °C로 4–6 시간 인큐베이션한 후 P/S와 10% FBS를 포함한 새 F12 배지로 교체한다.
 
-16. 24 시간 후, FCHO 세포를 T175 세포 배양 플라스크와 함께 계대하고 세포 현탁액 1 mL를 6웰 세포 배양 플레이트에 분주하여 라이브러리 크기를 계산한다. 48 시간 후, 배양액에 하이그로마이신 B를 최종 농도 500 µg/ml로 첨가하여 선택 압력을 가하고, 5% CO₂ 인큐베이터에서 37 °C로 약 1–2주간 배양을 계속한다. 하이그로마이신 B를 포함한 배지로 2–3일마다 교체한다.
+16. 24 시간 후, FCHO 세포를 T175 세포 배양 플라스크와 함께 계대하고 세포 현탁액 1 mL를 6웰 세포 배양 플레이트에 분주하여 라이브러리 크기를 계산한다. 48 시간 후, 배양액에 하이그로마이신 B를 최종 농도 500 µg/ml로 첨가하여 선택 압력을 가하고 5% CO₂ 인큐베이터에서 37 °C로 약 1–2주간 배양을 계속한다. 하이그로마이신 B를 포함한 배지로 2–3일마다 교체한다.
 
-17. 72 시간 후, 소수의 FCHO 형질주입 세포(16단계)를 0.05% 트립신으로 소화하여 FACS를 통해 항체 발현을 평가한 후 염색 완충액으로 한 번 세척하고, 세포(5 × 10⁵)를 형광 이소티오시아네이트(FITC)-접합 마우스 anti-human IgG(FITC-IgG) 및/또는 피코에리트린(PE)-접합 마우스 anti-human κ 경쇄 항체(PE-kappa)로 50 µl 총 부피, 4 °C에서 염색한 후 FACS 분석을 수행한다. 이중 염색 시스템에서 이중 양성 신호(FITC+ PE+)의 검출은 경쇄와 중쇄 단백질이 FCHO 세포 표면에서 동시에 성공적으로 발현되었음을 나타낸다.
+17. 72 시간 후, 소수의 FCHO 형질주입 세포(16단계)를 0.05% 트립신으로 소화하여 FACS를 통해 항체 발현을 평가한 후 염색 완충액으로 한 번 세척하고 세포(5 × 10⁵)를 형광 이소티오시아네이트(FITC)-접합 마우스 anti-human IgG(FITC-IgG) 및/또는 피코에리트린(PE)-접합 마우스 anti-human κ 경쇄 항체(PE-kappa)로 50 µl 총 부피, 4 °C에서 염색한 후 FACS 분석을 수행한다. 이중 염색 시스템에서 이중 양성 신호(FITC+ PE+)의 검출은 경쇄와 중쇄 단백질이 FCHO 세포 표면에서 동시에 성공적으로 발현되었음을 나타낸다.
 
 18. 단일 클론이 자라나면(약 1주 후). 배지를 제거하고 Crystal Violet을 첨가하여 6웰 세포 배양 플레이트의 세포를 염색한다. 이후 라이브러리 크기를 다음과 같이 계산한다(VL 약 10⁴, VH 약 10⁵): 1 ml 세포 현탁액에서 자란 단일 클론의 총 수에 현탁액의 총 부피(16단계)를 곱한다.
 
 19. FCHO 형질주입 세포를 0.05% 트립신으로 소화한다. PBS로 한 번 세척한 후 경쇄 교체 라이브러리와 중쇄 교체 라이브러리를 세포 배양 동결 배지와 함께 −80 °C에서 동결한다. 각 세포 라이브러리에서 일부 세포를 연속 배양과 이후 스크리닝을 위해 분리한다.
 
-FACS 분류 기술을 기반으로 포유류 세포 디스플레이 라이브러리의 양성 클론이 스크리닝된다. 스크리닝 원리는 PE anti-human Ig 경쇄 κ 항체로 염색된 경쇄 교체 라이브러리(또는 중쇄 교체 라이브러리)와 FITC 표지 표적 항원 단백질이 함께 인큐베이션되는 것이다. 결합하지 않은 과잉 단백질이나 시약을 세척한 후, FACS로 FITC+ PE+ 이중 양성 세포를 검출하여 양성 클론으로 판정하며, 이는 경쇄와 중쇄 단백질이 올바르게 발현되고 표적 항원과 결합 활성을 가진 세포다. 스크리닝 과정은 다음과 같다:
+FACS 분류 기술을 기반으로 포유류 세포 디스플레이 라이브러리의 양성 클론이 스크리닝된다. 스크리닝 원리는 PE anti-human Ig 경쇄 κ 항체로 염색된 경쇄 교체 라이브러리(또는 중쇄 교체 라이브러리)와 FITC 표지 표적 항원 단백질이 함께 인큐베이션되는 것이다. 결합하지 않은 과잉 단백질이나 시약을 세척한 후, FACS로 FITC+ PE+ 이중 양성 세포를 검출하여 양성 클론으로 판정하며 이는 경쇄와 중쇄 단백질이 올바르게 발현되고 표적 항원과 결합 활성을 가진 세포다. 스크리닝 과정은 다음과 같다:
 
 #### 3.5  포유류 세포 디스플레이 라이브러리 스크리닝
 
 1. 이후 사용을 위해 표적 항원 단백질을 FITC 시약으로 표지한다.
 
-2. 경쇄 교체 라이브러리와 중쇄 교체 라이브러리를 Versene으로 소화한다. 이후 흐름 염색 시스템을 별도로 준비한다. 각 50 µl 염색 시스템에는 2 × 10⁵개의 FCHO 세포, 25 nM FITC-Ag(1단계), PE anti-human Ig 경쇄 κ 항체 1 µl를 포함한다. 세포를 얼음 위에서 30 분간 인큐베이션한다. 염색하지 않은 대조군과 단일 염색 대조군을 준비하며, 염색 시스템은 실제 필요에 따라 확대할 수 있다.
+2. 경쇄 교체 라이브러리와 중쇄 교체 라이브러리를 Versene으로 소화한다. 이후 흐름 염색 시스템을 별도로 준비한다. 각 50 µl 염색 시스템에는 2 × 10⁵개의 FCHO 세포, 25 nM FITC-Ag(1단계), PE anti-human Ig 경쇄 κ 항체 1 µl를 포함한다. 세포를 얼음 위에서 30 분간 인큐베이션한다. 염색하지 않은 대조군과 단일 염색 대조군을 준비하며 염색 시스템은 실제 필요에 따라 확대할 수 있다.
 
-3. 상온에서 710 × g로 5 분간 원심분리한 후 상층액을 주의 깊게 흡인 제거한다. 각 염색군에 염색 완충액 1 ml를 첨가하고 최소 두 번 세척한다. 이중 염색 세포는 염색 완충액 1–2 ml에 재현탁하며, 대조 세포는 염색 완충액 500 µl에 재현탁한다.
+3. 상온에서 710 × g로 5 분간 원심분리한 후 상층액을 주의 깊게 흡인 제거한다. 각 염색군에 염색 완충액 1 ml를 첨가하고 최소 두 번 세척한다. 이중 염색 세포는 염색 완충액 1–2 ml에 재현탁하며 대조 세포는 염색 완충액 500 µl에 재현탁한다.
 
-4. 흐름 분류 중, 사멸 세포를 배제하기 위해 이중 염색 세포 현탁액에 Propidium Iodide(PI) 10 µl를 첨가한다(참고 10 참조). 흐름 분류 기술을 사용하여 FITC+ PE+ 이중 양성 세포를 96웰 플레이트로 분류한다. 각 라이브러리당 4–6개의 96웰 플레이트를 분류하고, 남은 세포는 FITC+ PE+ 이중 양성 세포 풀을 분류하는 데 사용할 수 있다(참고 11 참조). 분류된 세포는 10% FBS를 포함한 F12 배지와 함께 37 °C, 5% CO₂ 인큐베이터에서 배양한다.
+4. 흐름 분류 중, 사멸 세포를 배제하기 위해 이중 염색 세포 현탁액에 Propidium Iodide(PI) 10 µl를 첨가한다(참고 10 참조). 흐름 분류 기술을 사용하여 FITC+ PE+ 이중 양성 세포를 96웰 플레이트로 분류한다. 각 라이브러리당 4–6개의 96웰 플레이트를 분류하고 남은 세포는 FITC+ PE+ 이중 양성 세포 풀을 분류하는 데 사용할 수 있다(참고 11 참조). 분류된 세포는 10% FBS를 포함한 F12 배지와 함께 37 °C, 5% CO₂ 인큐베이터에서 배양한다.
 
 5. 단일 세포 클론(4단계)이 96 반웰 플레이트에서 포화 상태에 도달하면, 각 웰에서 FCHO 세포 2 × 10⁵를 취하여 25 nM FITC-Ag와 PE anti-human Ig 경쇄 κ 항체 1 µl로 염색하여 유세포 분석 재검사를 수행한다. FITC+ PE+ 이중 양성 신호를 유지하는 클론이 양성 클론으로 확인된다.
 
-6. 양성 클론은 배양을 위해 확장한다. 각 양성 클론의 일부는 −80 °C에서 동결하고, 나머지 부분은 이후 DNA 추출에 사용한다.
+6. 양성 클론은 배양을 위해 확장한다. 각 양성 클론의 일부는 −80 °C에서 동결하고 나머지 부분은 이후 DNA 추출에 사용한다.
 
 #### 3.6 전장 IgG 생산
 
@@ -6294,9 +6286,9 @@ FACS 분류 기술을 기반으로 포유류 세포 디스플레이 라이브러
 
 6. 경쇄 pTT 플라스미드와 이에 대응하는 중쇄 pTT 플라스미드를 짝지어, 중쇄와 경쇄의 1:2 몰비 조건에서 PEI를 사용하여 Expi293 세포에 공동 형질주입(co-transfection)한다. 다음 성분을 사용한다: 경쇄 pTT 플라스미드 0.4 µg(4단계), 중쇄 pTT 플라스미드 0.2 µg, F12 배지 50 µL, PEI 1.8 µL.
 
-7. 형질주입 48시간 후 세포 배양액을 원심분리하고, 가용성 IgG 항체가 포함된 상층액을 회수한다.
+7. 형질주입 48시간 후 세포 배양액을 원심분리하고 가용성 IgG 항체가 포함된 상층액을 회수한다.
 
-8. 가용성 항체를 표적 항원을 안정적으로 발현하는 세포와 함께 얼음 위에서 30분간 인큐베이션한다. 염색 완충액 1 mL로 세척하여 결합하지 않은 항체를 제거한다. 이어서 PE 항-인간 Ig 경쇄 κ 항체를 첨가하고 얼음 위에서 30분간 인큐베이션한다. 최소 2회 세척을 거친 후, 유세포 분석을 통해 가용성 항체의 세포 표면 항원 결합 활성을 검출하고, 양성 클론(PE+)을 플라스미드 염기서열 분석에 의뢰한다.
+8. 가용성 항체를 표적 항원을 안정적으로 발현하는 세포와 함께 얼음 위에서 30분간 인큐베이션한다. 염색 완충액 1 mL로 세척하여 결합하지 않은 항체를 제거한다. 이어서 PE 항-인간 Ig 경쇄 κ 항체를 첨가하고 얼음 위에서 30분간 인큐베이션한다. 최소 2회 세척을 거친 후, 유세포 분석을 통해 가용성 항체의 세포 표면 항원 결합 활성을 검출하고 양성 클론(PE+)을 플라스미드 염기서열 분석에 의뢰한다.
 
 9. 염기서열 분석 결과(8단계)에 따라 서열 정렬(alignment)을 수행하여 중복 서열을 제거한 후, 고유한 서열을 지닌 항체들을 발현 및 정제하여 ELISA를 진행한다.
 
@@ -6308,7 +6300,7 @@ FACS 분류 기술을 기반으로 포유류 세포 디스플레이 라이브러
 
 3. 웰당 100 µL의 3% BSA/PBS를 넣고 37 °C에서 1시간 동안 인큐베이션하여 플레이트를 블로킹한다.
 
-4. 2단계와 동일하게 세척한 후, 500 nM부터 3배 단계 희석한 IgG 항체를 각 웰에 50 µL씩 첨가하며, 농도당 3개의 반복 웰을 만든다. 37 °C에서 1.5시간 동안 인큐베이션한다.
+4. 2단계와 동일하게 세척한 후, 500 nM부터 3배 단계 희석한 IgG 항체를 각 웰에 50 µL씩 첨가하며 농도당 3개의 반복 웰을 만든다. 37 °C에서 1.5시간 동안 인큐베이션한다.
 
 5. 2단계와 동일하게 세척한 후, 1% BSA에 희석한 HRP-anti-human Fab(1:40,000 희석)를 웰당 50 µL씩 넣고 37 °C에서 45분간 인큐베이션한다.
 
@@ -6336,7 +6328,7 @@ FACS 분류 기술을 기반으로 포유류 세포 디스플레이 라이브러
 
 9. FVTM 벡터의 3 kb 단편은 hIgG1 서열과 중쇄의 C말단에 막관통 도메인을 포함하고 있어 온전한 IgG 항체가 FCHO 세포 표면에 제시될 수 있도록 한다.
 
-10. 프로피디움 요오드화물(PI)은 적색 형광을 띠는 핵 및 염색체 대조염색 시약이다. 살아있는 세포막을 통과하지 못하므로, 세포 집단 내에서 사멸 세포를 검출하는 데 흔히 쓰인다.
+10. 프로피디움 요오드화물(PI)은 적색 형광을 띠는 핵 및 염색체 대조염색 시약이다. 살아있는 세포막을 통과하지 못하므로 세포 집단 내에서 사멸 세포를 검출하는 데 흔히 쓰인다.
 
 11. FITC+ PE+ 이중 양성 세포 풀은 추후 사용을 위해 동결 보관하거나 양성 단일 클론을 추가로 분취하는 데 활용할 수 있다.
 
@@ -6361,7 +6353,7 @@ He Huang, Xinran Gao, Guangbo Kang
 
 ### 초록
 
-리보솜 디스플레이(ribosome display)는 펩타이드나 단백질을 고처리량으로 선별할 수 있는 강력한 공학적 연구 도구로서, 거의 모든 관심 항원에 결합하는 고성능 결합체를 제작할 수 있게 해 준다. 무세포(cell-free) 디스플레이 시스템인 리보솜 디스플레이는 20년 이상 발전을 거듭하며 수많은 탁월한 성과를 거두어 왔다. 다른 관련 디스플레이 기법과 비교할 때 리보솜 디스플레이는 독보적인 장점과 발전 전망을 지닌다. 이 도구는 시험관 내(in vitro)에서 기능적이고 특이적인 결합체를 선별하는 데 성공적으로 응용되어 왔다. 본 장에서는 리보솜 디스플레이 천연 나노바디 라이브러리의 구축 및 특성 규명 방법을 다루며, 이를 통해 특이적 나노바디 스크리닝을 수행할 수 있다.
+리보솜 디스플레이(ribosome display)는 펩타이드나 단백질을 고처리량으로 선별할 수 있는 강력한 공학적 연구 도구로서, 거의 모든 관심 항원에 결합하는 고성능 결합체를 제작할 수 있게 해 준다. 무세포(cell-free) 디스플레이 시스템인 리보솜 디스플레이는 20년 이상 발전을 거듭하며 수많은 탁월한 성과를 거두어 왔다. 다른 관련 디스플레이 기법과 비교할 때 리보솜 디스플레이는 독보적인 장점과 발전 전망을 지닌다. 이 도구는 시험관 내(in vitro)에서 기능적이고 특이적인 결합체를 선별하는 데 성공적으로 응용되어 왔다. 본 장에서는 리보솜 디스플레이 천연 나노바디 라이브러리의 구축 및 특성 규명 방법을 다루며 이를 통해 특이적 나노바디 스크리닝을 수행할 수 있다.
 
 핵심어 리보솜 디스플레이, 나노바디, 시험관 내 선별, 디스플레이 기술
 
@@ -6369,7 +6361,7 @@ He Huang, Xinran Gao, Guangbo Kang
 
 지난 수십 년간 분자생물학과 단백질체학이 급속히 발전함에 따라 연구자들은 다양한 디스플레이 기법을 확립해 왔다. 이러한 학문과 관련 기법의 진보는 대규모 개체군과 폭넓은 다양성을 특징으로 하는 항체 [1], 폴리펩타이드 [2, 3], 핵산 라이브러리 [4, 5]의 제작을 가능하게 했다. 결합체 라이브러리와 결합된 디스플레이 기술은 높은 효능을 지닌 특이적 변이체를 분리할 수 있는 강력한 수단을 제공했다 [6, 7]. 이러한 디스플레이 방식은 크게 세포 기반(cell-based) 기법과 무세포(cell-free) 기법의 두 가지 범주로 나뉜다 [8]. 디스플레이 기술의 핵심 원리는 표현형(표면에 제시된 결합 분자)과 유전자형(해당 결합 분자를 암호화하는 유전 정보) 간의 물리적 연결 고리를 형성한다는 점이다 [9]. 세포 기반 디스플레이 기법은 박테리아 디스플레이, 효모 디스플레이 [10], 포유류 세포 디스플레이 [11, 12]처럼 살아있는 세포를 직접 이용하거나, 파지 디스플레이 [13, 14]처럼 세포를 간접적으로 활용한다. 그러나 세포 기반 디스플레이 기법에는 몇 가지 한계가 존재한다. 낮은 형질전환 효율로 인해 라이브러리 크기가 줄어들고 라이브러리 다양성이 제약을 받아, 뛰어난 친화도를 지닌 결합체를 곧바로 분리하기가 어려워진다 [15]. 또한 세포 기반 선별법은 다양화 단계를 도입하기 위해 시험관 내 다양화와 생체 내 선별 사이를 반복적으로 오가야 한다 [16].
 
-지난 20년 동안 리보솜 디스플레이는 다른 디스플레이 기술에 비해 독보적인 장점을 지니고 있어 과학자들의 주목을 받아 왔다 [17, 18]. 이 기술의 광범위한 응용 분야에는 항체 공학, 단백질체학, 진단 및 치료가 포함된다 [19]. 우리 연구실에서는 나노바디 기반 항암 결합체 스크리닝에 리보솜 디스플레이와 파지 디스플레이 [20]를 모두 적용해 보았으며, 나노바디 제작에서 리보솜 디스플레이가 파지 디스플레이에 비해 더 강력한 이점을 지님을 확인했다 [21]. 일례로 리보솜 디스플레이 나노바디 라이브러리를 구축할 때는 단 세 번의 연속적인 PCR 반응만 거치면 되므로 복잡한 클로닝 과정이 필요 없다. 이 방법은 라이브러리 구축의 작업 부담을 대폭 줄여주며 막대한 잠재적 다양성(10¹²개 초과)을 지닌 라이브러리를 손쉽게 만들어 낼 수 있다. 이처럼 거대한 라이브러리에서는 높은 친화도를 지닌 희귀 서열을 발굴할 가능성이 매우 높다. 또한 리보솜 디스플레이는 파지 디스플레이에 비해 스크리닝 과정을 단순화한다. 고친화도 기능성 단백질 [23, 24], 특히 항체의 신속한 분리와 지향 진화(directed evolution) [22]는 리보솜 디스플레이의 가장 강력한 응용 분야다 [25].
+지난 20년 동안 리보솜 디스플레이는 다른 디스플레이 기술에 비해 독보적인 장점을 지니고 있어 과학자들의 주목을 받아 왔다 [17, 18]. 이 기술의 광범위한 응용 분야에는 항체 공학, 단백질체학, 진단 및 치료가 포함된다 [19]. 우리 연구실에서는 나노바디 기반 항암 결합체 스크리닝에 리보솜 디스플레이와 파지 디스플레이 [20]를 모두 적용해 보았으며 나노바디 제작에서 리보솜 디스플레이가 파지 디스플레이에 비해 더 강력한 이점을 지님을 확인했다 [21]. 일례로 리보솜 디스플레이 나노바디 라이브러리를 구축할 때는 단 세 번의 연속적인 PCR 반응만 거치면 되므로 복잡한 클로닝 과정이 필요 없다. 이 방법은 라이브러리 구축의 작업 부담을 대폭 줄여주며 막대한 잠재적 다양성(10¹²개 초과)을 지닌 라이브러리를 손쉽게 만들어 낼 수 있다. 이처럼 거대한 라이브러리에서는 높은 친화도를 지닌 희귀 서열을 발굴할 가능성이 매우 높다. 또한 리보솜 디스플레이는 파지 디스플레이에 비해 스크리닝 과정을 단순화한다. 고친화도 기능성 단백질 [23, 24], 특히 항체의 신속한 분리와 지향 진화(directed evolution) [22]는 리보솜 디스플레이의 가장 강력한 응용 분야다 [25].
 
 이에 따라 본 장에서는 리보솜 디스플레이 천연 나노바디 라이브러리의 구축 및 특성 규명 방법과, 이 라이브러리를 이용하여 특이적 나노바디를 스크리닝하는 절차를 상세히 기술한다. 이 기술은 새로운 활성 항체의 선별과 발굴을 가속화할 것이다.
 
@@ -6428,7 +6420,7 @@ He Huang, Xinran Gao, Guangbo Kang
 
 3 방법
 
-본 절에서는 리보솜 디스플레이를 위한 천연 나노바디 DNA 주형의 구축 과정을 설명한다. 분자 클로닝 기법을 이용하여 VHH 암호화 서열을 필수 리보솜 디스플레이 요소들과 조립함으로써 완전한 디스플레이 작제물을 제작한다. 완성된 벡터는 나노바디의 항원 결합 도메인과 리보솜 디스플레이 시스템 안정성에 필요한 핵심 구조 성분을 모두 포함하며, 이를 통해 후속 시험관 내 디스플레이 및 선별 실험의 분자적 토대를 마련한다.
+본 절에서는 리보솜 디스플레이를 위한 천연 나노바디 DNA 주형의 구축 과정을 설명한다. 분자 클로닝 기법을 이용하여 VHH 암호화 서열을 필수 리보솜 디스플레이 요소들과 조립함으로써 완전한 디스플레이 작제물을 제작한다. 완성된 벡터는 나노바디의 항원 결합 도메인과 리보솜 디스플레이 시스템 안정성에 필요한 핵심 구조 성분을 모두 포함하며 이를 통해 후속 시험관 내 디스플레이 및 선별 실험의 분자적 토대를 마련한다.
 
 #### 3.1 리보솜 디스플레이용 천연 나노바디 라이브러리 구축
 
@@ -6440,7 +6432,7 @@ He Huang, Xinran Gao, Guangbo Kang
 
 #### 3.1.2 VHH 유전자의 중첩 PCR 증폭
 
-1. 역전사를 통해 얻은 1차 가닥 cDNA를 주형으로 하고, P1 F 및 P1 R 프라이머를 사용하여 1차 PCR을 수행한다. 이를 통해 중쇄 항체와 통상 항체 모두의 신호 펩타이드 영역부터 CH2 도메인에 이르는 유전자 단편을 증폭한다. 반응 혼합액 조성과 열 순환 조건은 표 3과 표 4에 제시되어 있다.
+1. 역전사를 통해 얻은 1차 가닥 cDNA를 주형으로 하고 P1 F 및 P1 R 프라이머를 사용하여 1차 PCR을 수행한다. 이를 통해 중쇄 항체와 통상 항체 모두의 신호 펩타이드 영역부터 CH2 도메인에 이르는 유전자 단편을 증폭한다. 반응 혼합액 조성과 열 순환 조건은 표 3과 표 4에 제시되어 있다.
 
 2. VHH 유전자를 추가 증폭하기 위해, EasyPure Quick Gel Extraction Kit에 따라 1차 PCR 산물 중 약 700 bp 크기의 밴드를 잘라내어 다음과 같이 회수한다:
 전기영동 후 아가로스 겔에서 약 700 bp 부근의 DNA 밴드를 잘라내어 무게를 미리 측정한 깨끗한 원심분리 튜브에 넣고 무게를 잰다(예: 겔 무게가 100 mg이면 100 µL로 간주하는 방식).
@@ -6482,9 +6474,9 @@ PCR 반응 프로시저
 | 신장 | 72 | 40초 | |
 | 최종 신장 | 72 | 5분 | 1 |
 
-3. 부피 대 무게 1:3 비율로 GSB 용액을 첨가하고 55 °C 수조에서 10분간 인큐베이션하며, 2~3분 간격으로 튜브를 위아래로 뒤집어 섞어 겔이 잘 녹도록 한다.
+3. 부피 대 무게 1:3 비율로 GSB 용액을 첨가하고 55 °C 수조에서 10분간 인큐베이션하며 2~3분 간격으로 튜브를 위아래로 뒤집어 섞어 겔이 잘 녹도록 한다.
 
-4. 수집 튜브에 담긴 흡착 컬럼을 원심분리한 후 녹인 겔 용액을 흡착 컬럼으로 옮겨 실온에서 2분간 정치하고, 12,000 rpm에서 1분간 원심분리한 뒤 수집 튜브의 액체를 버린다.
+4. 수집 튜브에 담긴 흡착 컬럼을 원심분리한 후 녹인 겔 용액을 흡착 컬럼으로 옮겨 실온에서 2분간 정치하고 12,000 rpm에서 1분간 원심분리한 뒤 수집 튜브의 액체를 버린다.
 
 5. 컬럼을 수집 튜브에 다시 장착하고 650 µL의 WB 용액을 넣은 뒤, 12,000 rpm에서 1분간 원심분리하고 수집 튜브의 액체를 버린다.
 
@@ -6548,7 +6540,7 @@ PCR 반응 프로시저
 
 #### 3.1.4 중복 연장 PCR을 이용한 DNA 디스플레이 주형 구축
 
-증폭된 gene III 단편의 5′ 말단이 VHH 유전자의 3′ 말단과 상보적이므로, 중복 연장(overlap extension) PCR을 통해 두 단편을 연결하여 완전한 DNA 디스플레이 주형을 구축한다.
+증폭된 gene III 단편의 5′ 말단이 VHH 유전자의 3′ 말단과 상보적이므로 중복 연장(overlap extension) PCR을 통해 두 단편을 연결하여 완전한 DNA 디스플레이 주형을 구축한다.
 
 표 7
 PCR 반응 시스템
@@ -6596,7 +6588,7 @@ $$
 
 1. 신선한 고체 배지 플레이트에서 pCANTAB 5Em 플라스미드를 포함하는 단일 콜로니를 따서 (참고 2 참조) 5 mL의 2×TY/A 액체 배지에 넣고 37 °C, 220 rpm의 진탕기에서 밤새 배양한다. 다음 날 TIANprep Mini Plasmid Kit II 지침에 따라 pCANTAB 5Em 플라스미드를 추출한다.
 
-2. pCANTAB 5Em 플라스미드와 VHH 유전자 라이브러리를 NcoI 및 NotI으로 이중 절단한다. 먼저 두 절단 시스템에 NcoI을 첨가하여 37 °C에서 10분간 절단한 후 65 °C에서 15분간 가열하여 NcoI을 비활성화한다. 이어서 반응계에 NotI을 첨가하여 37 °C에서 절단한다(pCANTAB 5Em 플라스미드는 30분간, VHH 유전자는 5분간 절단). 그 후 80 °C 수조에서 5분간 가열하여 효소를 비활성화한다. 절단 후 EasyPure Quick Gel Extraction Kit를 사용하여 pCANTAB 5Em 플라스미드 단편을 정제하고, EasyPure PCR Purification Kit를 사용하여 VHH 유전자 단편을 정제한다. 상세 절차는 3.1.2절을 참조한다.
+2. pCANTAB 5Em 플라스미드와 VHH 유전자 라이브러리를 NcoI 및 NotI으로 이중 절단한다. 먼저 두 절단 시스템에 NcoI을 첨가하여 37 °C에서 10분간 절단한 후 65 °C에서 15분간 가열하여 NcoI을 비활성화한다. 이어서 반응계에 NotI을 첨가하여 37 °C에서 절단한다(pCANTAB 5Em 플라스미드는 30분간, VHH 유전자는 5분간 절단). 그 후 80 °C 수조에서 5분간 가열하여 효소를 비활성화한다. 절단 후 EasyPure Quick Gel Extraction Kit를 사용하여 pCANTAB 5Em 플라스미드 단편을 정제하고 EasyPure PCR Purification Kit를 사용하여 VHH 유전자 단편을 정제한다. 상세 절차는 3.1.2절을 참조한다.
 
 3. 정제된 pCANTAB 5Em 및 VHH 유전자 이중 절단 산물을 T4 DNA ligase를 사용하여 라이게이션함으로써 재조합 플라스미드를 구축한다. 22 °C 수조에서 2~3시간 동안 라이게이션을 수행한다. 라이게이션 후 65 °C 수조에서 15분간 반응계를 비활성화한 다음 EasyPure PCR Purification Kit를 사용하여 정제한다. 상세 절차는 3.1.2절을 참조한다.
 
@@ -6623,11 +6615,11 @@ $$
 | T4 DNA ligase | 0.5 µL |
 | ddH2O | 최종 50 µL까지 채움 |
 
-10. 전기형질전환 직후 전기천공 큐벳에 1 mL의 SOC 배지를 첨가하고, 파이펫팅으로 섞은 균체액을 멸균 원심분리 튜브로 옮긴 후 37 °C, 240 rpm의 진탕기에서 1시간 동안 소생(resuscitation)시킨다.
+10. 전기형질전환 직후 전기천공 큐벳에 1 mL의 SOC 배지를 첨가하고 파이펫팅으로 섞은 균체액을 멸균 원심분리 튜브로 옮긴 후 37 °C, 240 rpm의 진탕기에서 1시간 동안 소생(resuscitation)시킨다.
 
 11. 회복된 균체액을 2000 × g에서 5분간 원심분리하고 상층액 일부를 버린 뒤, 남은 배지(200 µL)로 세포를 재현탁한다. 지름 150 mm의 2×TYE/A 플레이트에 현탁액을 골고루 펴 바르고 37 °C에서 밤새 뒤집어 배양한다.
 
-12. 플레이트에서 100개의 고유한 콜로니를 무작위로 선택하여 2×TY/A 액체 배지에 접종하고, 37 °C, 220 rpm으로 밤새 진탕 배양한다. 그 후 염기서열 분석을 통해 클론을 검증한다.
+12. 플레이트에서 100개의 고유한 콜로니를 무작위로 선택하여 2×TY/A 액체 배지에 접종하고 37 °C, 220 rpm으로 밤새 진탕 배양한다. 그 후 염기서열 분석을 통해 클론을 검증한다.
 
 13. SnapGene Viewer 소프트웨어를 사용하여 염기서열 분석 결과를 분석한다.
 
@@ -6643,7 +6635,7 @@ $$
 
 2. −80 °C 냉동고에서 800 ng 나노바디 라이브러리와 TNT® T7 Quick for PCR DNA Kit를 꺼낸다. 손의 온기로 TNT® T7 Quick Master Mix를 빠르게 녹인 후 즉시 얼음 위에 놓는다. 나머지 구성 성분은 실온에서 해동한 뒤 모두 얼음으로 옮긴다.
 
-3. 효소가 없는(enzyme-free) 원심분리 튜브에 모든 구성 요소를 모으고, 파이펫팅으로 부드럽게 섞은 후 짧게 원심분리하여 액체를 튜브 바닥으로 모은다 (참고 4 참조). 반응 시스템 조성은 표 10과 같다.
+3. 효소가 없는(enzyme-free) 원심분리 튜브에 모든 구성 요소를 모으고 파이펫팅으로 부드럽게 섞은 후 짧게 원심분리하여 액체를 튜브 바닥으로 모은다 (참고 4 참조). 반응 시스템 조성은 표 10과 같다.
 
 표 10
 반응 시스템
@@ -6664,7 +6656,7 @@ $$
 
 1. 코팅 완충액을 사용하여 항원을 0.1 mg/mL로 희석한 후 96웰 플레이트로 옮긴다. 웰당 200 µL씩 넣고 플레이트를 밀봉한 뒤 4 °C에서 밤새 인큐베이션한다.
 
-2. 코팅액을 버리고, 미리 냉각된 PBSM 용액으로 각 웰을 3회 세척한다(세척당 3분).
+2. 코팅액을 버리고 미리 냉각된 PBSM 용액으로 각 웰을 3회 세척한다(세척당 3분).
 
 3. 각 웰에 200 µL의 PBSMBH 용액(5 mM MgCl2 포함)을 넣는다. 실온에서 2시간 동안 인큐베이션하여 블로킹한다.
 
@@ -6710,7 +6702,7 @@ $$
 
 3. 각 웰에 20:1 비율(M13KO7:TG1)로 헬퍼 파지 M13KO7을 첨가한다. 37 °C에서 45분간 인큐베이션한다.
 
-4. 플레이트를 4 °C, 2000 × g에서 10분간 원심분리하고 상층액을 버린 후, 각 웰에 300 µL의 신선한 2×TY/A/K 배지를 넣어 균체 침전물을 재현탁하고, 30 °C, 180 rpm에서 흔들어주며 밤새 배양한다.
+4. 플레이트를 4 °C, 2000 × g에서 10분간 원심분리하고 상층액을 버린 후, 각 웰에 300 µL의 신선한 2×TY/A/K 배지를 넣어 균체 침전물을 재현탁하고 30 °C, 180 rpm에서 흔들어주며 밤새 배양한다.
 
 5. 4 °C, 10,000 × g에서 5분간 원심분리하여 상층액을 회수한다.
 
@@ -6786,29 +6778,29 @@ Yue Sun, Bhupal Ban, Diane A. Blake
 
 ### 1 서론
 
-재조합 항체 기술은 항체 발굴 분야에 혁신을 가져왔으며, 사실상 거의 모든 표적 분자에 결합하는 항체를 선별할 수 있게 했다. 이러한 분자생물학적 기법은 선별, 스크리닝 및 공학적 개량을 통해 표적 결합력을 높이고 개발 가능성(developability) 특성을 개선한다 [1]. 효모 표면 디스플레이(YSD)는 치료, 진단, 생명공학적 응용에 요구되는 특성을 갖추도록 단백질 분자를 개발하고 조작하는 강력한 지향 진화 방법이다 [2–4]. 단백질 공학에서 YSD의 효능은 기존 단백질 결합 스캐폴드의 친화도 성숙을 통해 처음 입증되었으나 [5], 이후 나이브 조합 라이브러리와 면역 라이브러리 모두에서 데 노보(de novo) 단백질 결합체를 분리하는 데에도 중요한 역할을 하는 것으로 밝혀졌다 [6]. 다수의 면역글로불린 및 비면역글로불린 스캐폴드로 구성된 조합 라이브러리는 기존 친화도를 높이거나 금속 이온, 저분자 유기 화합물, 펩타이드, 수용성 및 막 단백질을 아우르는 광범위한 표적에 대해 새로운 결합 기능을 부여하기 위해 제작되어 왔다 [7]. 결합 항체의 친화도를 향상시키는 것 외에도, YSD 기술은 교차반응성 단백질 결합체 개발 [8], 입체형태 특이적 결합체 제작 [9, 10], 항체의 안정성 및 생물물리학적 특성 개선 [11, 12] 등에 폭넓게 응용되어 왔다. 다양한 항체 단편을 제시하기 위해 서로 다른 효모 균주와 수많은 세포벽 앵커(anchor)가 활용되었지만 [13–15], 교배 단백질 a-아글루티닌의 *Saccharomyces cerevisiae* Aga2 단백질이 여전히 가장 널리 쓰인다. 이 시스템에서 단백질 스캐폴드는 두 개의 이황화 결합을 통해 a-아글루티닌 Aga1 단백질과 연결된 Aga2 단백질과의 융합체로 발현되어 효모 세포 표면에 공유결합 복합체를 형성한다 (그림 1). Aga1 단백질을 암호화하는 유전자는 효모 염색체에 안정적으로 삽입되어 있는 반면, 단백질 스캐폴드-Aga2 융합체를 암호화하는 유전자는 선택적 성장을 위한 영양 요구성 마커를 이용하여 효모 내에서 에피솜(episome) 형태로 유지되는 원형 효모 디스플레이 플라스미드 벡터에 클로닝된다 (그림 2).
+재조합 항체 기술은 항체 발굴 분야에 혁신을 가져왔으며 사실상 거의 모든 표적 분자에 결합하는 항체를 선별할 수 있게 했다. 이러한 분자생물학적 기법은 선별, 스크리닝 및 공학적 개량을 통해 표적 결합력을 높이고 개발 가능성(developability) 특성을 개선한다 [1]. 효모 표면 디스플레이(YSD)는 치료, 진단, 생명공학적 응용에 요구되는 특성을 갖추도록 단백질 분자를 개발하고 조작하는 강력한 지향 진화 방법이다 [2–4]. 단백질 공학에서 YSD의 효능은 기존 단백질 결합 스캐폴드의 친화도 성숙을 통해 처음 입증되었으나 [5], 이후 나이브 조합 라이브러리와 면역 라이브러리 모두에서 데 노보(de novo) 단백질 결합체를 분리하는 데에도 중요한 역할을 하는 것으로 밝혀졌다 [6]. 다수의 면역글로불린 및 비면역글로불린 스캐폴드로 구성된 조합 라이브러리는 기존 친화도를 높이거나 금속 이온, 저분자 유기 화합물, 펩타이드, 수용성 및 막 단백질을 아우르는 광범위한 표적에 대해 새로운 결합 기능을 부여하기 위해 제작되어 왔다 [7]. 결합 항체의 친화도를 향상시키는 것 외에도, YSD 기술은 교차반응성 단백질 결합체 개발 [8], 입체형태 특이적 결합체 제작 [9, 10], 항체의 안정성 및 생물물리학적 특성 개선 [11, 12] 등에 폭넓게 응용되어 왔다. 다양한 항체 단편을 제시하기 위해 서로 다른 효모 균주와 수많은 세포벽 앵커(anchor)가 활용되었지만 [13–15], 교배 단백질 a-아글루티닌의 *Saccharomyces cerevisiae* Aga2 단백질이 여전히 가장 널리 쓰인다. 이 시스템에서 단백질 스캐폴드는 두 개의 이황화 결합을 통해 a-아글루티닌 Aga1 단백질과 연결된 Aga2 단백질과의 융합체로 발현되어 효모 세포 표면에 공유결합 복합체를 형성한다 (그림 1). Aga1 단백질을 암호화하는 유전자는 효모 염색체에 안정적으로 삽입되어 있는 반면, 단백질 스캐폴드-Aga2 융합체를 암호화하는 유전자는 선택적 성장을 위한 영양 요구성 마커를 이용하여 효모 내에서 에피솜(episome) 형태로 유지되는 원형 효모 디스플레이 플라스미드 벡터에 클로닝된다 (그림 2).
 
 Aga1과 Aga2의 발현은 갈락토오스 유도 프로모터에 의해 조절된다. 항체 결합체의 기능을 저해할 수 있는 입체 장애를 방지하기 위해 융합 방향은 실험적으로 결정해야 한다. 그러나 대부분의 항체 작제물은 Aga2의 C말단에 융합되었을 때 우수한 거동을 보인다.
 
 ![](images/fig_p214_1_15396.png)
 
-그림 1 scFv 효모 표면 디스플레이의 모식도 및 선별 전략에 사용된 표지. 항체 라이브러리 유전자를 상동 재조합을 통해 효모 디스플레이 벡터에 클로닝하고 효모 표면에 발현시킨다. 형광 접합 항-c-Myc 항체를 사용하여 scFv 항체를 검출할 수 있으며, 결합된 항원은 형광 접합 스트렙타비딘(Streptavidin-Alexa Fluor 633)을 활용하여 검출할 수 있다.
+그림 1 scFv 효모 표면 디스플레이의 모식도 및 선별 전략에 사용된 표지. 항체 라이브러리 유전자를 상동 재조합을 통해 효모 디스플레이 벡터에 클로닝하고 효모 표면에 발현시킨다. 형광 접합 항-c-Myc 항체를 사용하여 scFv 항체를 검출할 수 있으며 결합된 항원은 형광 접합 스트렙타비딘(Streptavidin-Alexa Fluor 633)을 활용하여 검출할 수 있다.
 
 ![](images/fig_p215_1_15452.png)
 
 그림 2 pDNL6 벡터 맵. 벡터는 다음 요소들을 포함한다: GAL1-10 프로모터, Aga2 유전자, HA 에피토프 태그, c-Myc 에피토프 태그, 포스포리보실안트라닐산 이성질화효소 유전자(TRP1), 동원체 서열(CEN6), 자율 복제 서열(ARSH4), MF α-1 종결인자, TEM-1 β-락타마아제 유전자(AmpR), ColE1 복제원점.
 
-각 효모 세포는 통상 약 5 × 10⁴ 카피의 재조합 항체 단편-Aga2 융합체를 표면에 제시하지만, 개별 발현 수준은 항체 단편의 안정성과 용해도에 따라 더 낮거나 높을 수 있다.
+각 효모 세포는 통상 약 5 × 10⁴ 카피의 재조합 항체 단편-Aga2 융합체를 표면에 제시하지만 개별 발현 수준은 항체 단편의 안정성과 용해도에 따라 더 낮거나 높을 수 있다.
 
-또한 YSD는 형광활성화 세포선별기(FACS)를 이용하여 조합 라이브러리의 고처리량 정량적 스크리닝과 생물물리학적 특성 규명을 가능하게 한다. 이는 여러 이점을 제공한다. 첫째, 효모 디스플레이는 진핵생물의 번역 후 기전(예: 이황화 결합 이성질화 및 글리코실화)에 의존한다. 이는 박테리아 발현계에서 발현되기 어려운 다수의 이황화 결합을 포함하는 거대 당화 항체 단백질의 폴딩과 분비를 촉진한다. 둘째, 평형 결합, 제한된 가용성 표적에 대한 경쟁, 동역학적 경쟁 등 다양한 단백질 표적 표지 방식을 적용함으로써, 효모 디스플레이와 유세포 분석의 결합은 표적에 대한 결합 친화도가 서로 다른 단백질 결합체들을 정량적이고 정밀하게 구별할 수 있게 해 준다. 셋째, 항체 발현(anti-HA 또는 anti-c-Myc 태그)을 위한 형광단과 특이적 표적 결합을 위한 또 다른 형광단을 결합한 2색 표지 플롯을 사용하면, 효모에 제시된 각 항체를 더 높은 친화도, 특이성, 안정성에 대해 동시에 선별할 수 있다. 마지막으로 유세포 분석을 통해 단일 세포를 분리하면 서브클로닝, 가용성 발현, 정제 과정 없이도 세포 표면 융합체 상태에서 개별 단백질 결합체의 생물물리학적 특성을 규명할 수 있다.
+YSD는 형광활성화 세포선별기(FACS)를 이용하여 조합 라이브러리의 고처리량 정량적 스크리닝과 생물물리학적 특성 규명을 가능하게 한다. 이는 여러 이점을 제공한다. 첫째, 효모 디스플레이는 진핵생물의 번역 후 기전(예: 이황화 결합 이성질화 및 글리코실화)에 의존한다. 이는 박테리아 발현계에서 발현되기 어려운 다수의 이황화 결합을 포함하는 거대 당화 항체 단백질의 폴딩과 분비를 촉진한다. 둘째, 평형 결합, 제한된 가용성 표적에 대한 경쟁, 동역학적 경쟁 등 다양한 단백질 표적 표지 방식을 적용함으로써, 효모 디스플레이와 유세포 분석의 결합은 표적에 대한 결합 친화도가 서로 다른 단백질 결합체들을 정량적이고 정밀하게 구별할 수 있게 해 준다. 셋째, 항체 발현(anti-HA 또는 anti-c-Myc 태그)을 위한 형광단과 특이적 표적 결합을 위한 또 다른 형광단을 결합한 2색 표지 플롯을 사용하면, 효모에 제시된 각 항체를 더 높은 친화도, 특이성, 안정성에 대해 동시에 선별할 수 있다. 마지막으로 유세포 분석을 통해 단일 세포를 분리하면 서브클로닝, 가용성 발현, 정제 과정 없이도 세포 표면 융합체 상태에서 개별 단백질 결합체의 생물물리학적 특성을 규명할 수 있다.
 
-효모 디스플레이 기술에도 한계는 있다. YSD의 라이브러리 다양성(약 10⁷~10⁹)은 통상 박테리아(약 10⁹~10¹¹), 파지(약 10⁹~10¹¹), mRNA(약 10¹³~10¹⁴) 디스플레이 등 다른 디스플레이 시스템에 비해 수 자릿수 정도 낮다 [16]. 이러한 이유로 대부분의 연구자들은 먼저 더 높은 다양성을 지닌 라이브러리를 스크리닝하여 잠재적인 결합 단백질을 확인한 후 선별된 집단을 YSD 시스템으로 이전한다 [7]. 그러나 YSD는 효모 내부에서 분비 단백질의 번역 후 처리가 일어나기 때문에 이처럼 더 큰 라이브러리들에 비해 기능적 라이브러리 다양성이 더 높은 편이다 [17]. 이러한 추가적인 가공 처리는 어느 정도 YSD의 낮은 라이브러리 다양성을 보완해 준다. 효모와 포유류 세포는 글리코실화 패턴에서 차이를 보이지만, 최근 연구들은 이러한 한계를 극복할 수 있음을 보여주었다 [18, 19]. 마지막으로 올리고머 단백질 표적의 경우, 효모 표면에 존재하는 다수의 항체 카피로 인해 원치 않는 다가 결합(multivalent binding)이 발생할 수 있으며, 이는 단일 단백질 에피토프와 상호작용하는 고친화도(친화도가 아닌 avidity에 기인한 것이 아닌) 결합체를 식별하는 데 방해가 될 수 있다. 다가 결합은 저분자 화합물이나 펩타이드 표적을 겨냥한 항체 작제물을 발굴할 때도 간섭을 일으킬 수 있다.
+효모 디스플레이 기술에도 한계는 있다. YSD의 라이브러리 다양성(약 10⁷~10⁹)은 통상 박테리아(약 10⁹~10¹¹), 파지(약 10⁹~10¹¹), mRNA(약 10¹³~10¹⁴) 디스플레이 등 다른 디스플레이 시스템에 비해 수 자릿수 정도 낮다 [16]. 이러한 이유로 대부분의 연구자은 먼저 더 높은 다양성을 지닌 라이브러리를 스크리닝하여 잠재적인 결합 단백질을 확인한 후 선별된 집단을 YSD 시스템으로 이전한다 [7]. 그러나 YSD는 효모 내부에서 분비 단백질의 번역 후 처리가 일어나기 때문에 이처럼 더 큰 라이브러리들에 비해 기능적 라이브러리 다양성이 더 높은 편이다 [17]. 이러한 추가적인 가공 처리는 어느 정도 YSD의 낮은 라이브러리 다양성을 보완해 준다. 효모와 포유류 세포는 글리코실화 패턴에서 차이를 보이지만 최근 연구들은 이러한 한계를 극복할 수 있음을 보여주었다 [18, 19]. 마지막으로 올리고머 단백질 표적의 경우, 효모 표면에 존재하는 다수의 항체 카피로 인해 원치 않는 다가 결합(multivalent binding)이 발생할 수 있으며 이는 단일 단백질 에피토프와 상호작용하는 고친화도(친화도가 아닌 avidity에 기인한 것이 아닌) 결합체를 식별하는 데 방해가 될 수 있다. 다가 결합은 저분자 화합물이나 펩타이드 표적을 겨냥한 항체 작제물을 발굴할 때도 간섭을 일으킬 수 있다.
 
-기존에 보고된 선별 프로토콜들 [9, 20]은 단백질 항체 선별 효율을 대폭 향상시킨 강력한 도구를 제공했지만, 저분자량 햅텐에 대한 항체를 선별할 때 발생하는 문제를 해결하지는 못했다. 햅텐은 면역 반응을 유도하기 위해 운반체 단백질과 공유결합으로 접합되어야 하는데, 우리 연구에 따르면 햅텐-단백질 접합체를 사용하여 생성된 항체는 유리 햅텐보다 단백질에 접합된 햅텐에 100~10,000배 더 강하게 결합한다 [21–23]. YSD는 스크리닝 단계에서 단백질에 접합된 햅텐을 필요로 하므로 (그림 1), 일반적인 YSD 프로토콜로는 수용성 햅텐을 인식하는 항체와 햅텐-단백질 접합체에 일차적 특이성을 갖는 항체를 효과적으로 분리해 내지 못한다. 본 장에서는 이러한 항-햅텐 항체를 분리하기 위한 상세하고 업데이트된 프로토콜을 제공한다. 이 연구의 독창성은 고도로 특이적인 결합 특성을 지닌 희귀 scFv 집단을 분리하도록 설계된 경쟁적 FACS 절차를 도입한 데 있다. 여기에 설명된 절차는 햅텐 특이적 scFv를 위한 것이지만, 고도의 선택성을 가진 항체가 필요한 경우라면 언제든 이 일반적인 방법을 응용할 수 있다.
+기존에 보고된 선별 프로토콜들 [9, 20]은 단백질 항체 선별 효율을 대폭 향상시킨 강력한 도구를 제공했지만 저분자량 햅텐에 대한 항체를 선별할 때 발생하는 문제를 해결하지는 못했다. 햅텐은 면역 반응을 유도하기 위해 운반체 단백질과 공유결합으로 접합되어야 하는데, 우리 연구에 따르면 햅텐-단백질 접합체를 사용하여 생성된 항체는 유리 햅텐보다 단백질에 접합된 햅텐에 100~10,000배 더 강하게 결합한다 [21–23]. YSD는 스크리닝 단계에서 단백질에 접합된 햅텐을 필요로 하므로 (그림 1), 일반적인 YSD 프로토콜로는 수용성 햅텐을 인식하는 항체와 햅텐-단백질 접합체에 일차적 특이성을 갖는 항체를 효과적으로 분리해 내지 못한다. 본 장에서는 이러한 항-햅텐 항체를 분리하기 위한 상세하고 업데이트된 프로토콜을 제공한다. 이 연구의 독창성은 고도로 특이적인 결합 특성을 지닌 희귀 scFv 집단을 분리하도록 설계된 경쟁적 FACS 절차를 도입한 데 있다. 여기에 설명된 절차는 햅텐 특이적 scFv를 위한 것이지만 고도의 선택성을 가진 항체가 필요한 경우라면 언제든 이 일반적인 방법을 응용할 수 있다.
 
 #### 1.1 본 절차의 성공에 필수적이었던 두 가지 핵심 요소
 
-먼저, 효모 라이브러리에서 경쟁적 FACS 선별을 진행할 다양한 scFv 풀을 확보하기 위해 파지 면역 라이브러리의 초기 패닝을 제한적으로 수행해야 했다. 이에 따라 원래의 파지 라이브러리에서 일부 하위 집합을 선별하기 위한 최소한의 프로토콜을 고안했다 [7]: 1단계는 고정화된 햅텐-단백질 접합체(페난트렌 또는 메틸화 페난트렌-BSA)에 결합하는 클론을 선별하는 것이었다. 2단계에서는 용매 조건(1% DMSO)을 도입하여 이 용매에서 불안정한 항체를 배제했다. 이 두 단계에서는 pH 2.2의 글리신 완충액을 사용하여 고정화된 햅텐-단백질 접합체에 여전히 결합해 있는 파지 입자들을 회수했다. 3단계에서는 고정화된 햅텐-단백질 접합체에 결합된 파지 입자를 용출하기 위해 1% DMSO가 포함된 완충액에 녹인 가용성 햅텐(페난트렌 또는 메틸화 페난트렌, 100 µM)을 사용했다. 세 번째 단계는 가용성 햅텐을 인식하는 scFv를 라이브러리에 농축하도록 설계되었다. 가용성 햅텐에 대한 결합은 경쟁적 파지 ELISA로 확인했다(자세한 내용은 [7] 참조). 이 세 차례의 패닝 단계 후, 미니프렙 키트로 선별된 파지미드를 분리하고 전달 프라이머 쌍(참고 6에 설명)을 사용하여 scFv 유전자를 증폭했다. 효모 디스플레이 플라스미드 pDNL6-GFP-c-Myc을 BssHII 및 NheI 제한효소로 절단하고, GFP 삽입물이 제거된 선형 플라스미드를 겔 정제했다. 절단된 pDNL6 플라스미드와 정제된 scFv 유전자 PCR 산물을 시판 효모 형질전환 키트를 사용하여 EBY100 효모 컴피턴트 세포에 형질전환했다. 플라스미드의 상동 영역과 PCR 산물의 인접 영역이 효모의 상동 복구 메커니즘을 유도하여 scFv 삽입물을 지닌 원형 플라스미드가 형성되었다. 이것이 추가 분석에 사용된 효모 라이브러리다. 그림 3은 경쟁적 FACS 분석 전략을 보여준다. scFv를 발현하고(x축 신호) 비오틴화된 햅텐-BSA 접합체에 결합하는(y축 신호) 효모 세포 집단을 가용성 햅텐(Phen 또는 2MePhen) 존재하에 인큐베이션한다.
+먼저, 효모 라이브러리에서 경쟁적 FACS 선별을 진행할 다양한 scFv 풀을 확보하기 위해 파지 면역 라이브러리의 초기 패닝을 제한적으로 수행해야 했다. 이에 따라 원래의 파지 라이브러리에서 일부 하위 집합을 선별하기 위한 최소한의 프로토콜을 고안했다 [7]: 1단계는 고정화된 햅텐-단백질 접합체(페난트렌 또는 메틸화 페난트렌-BSA)에 결합하는 클론을 선별하는 것이었다. 2단계에서는 용매 조건(1% DMSO)을 도입하여 이 용매에서 불안정한 항체를 배제했다. 이 두 단계에서는 pH 2.2의 글리신 완충액을 사용하여 고정화된 햅텐-단백질 접합체에 여전히 결합해 있는 파지 입자들을 회수했다. 3단계에서는 고정화된 햅텐-단백질 접합체에 결합된 파지 입자를 용출하기 위해 1% DMSO가 포함된 완충액에 녹인 가용성 햅텐(페난트렌 또는 메틸화 페난트렌, 100 µM)을 사용했다. 세 번째 단계는 가용성 햅텐을 인식하는 scFv를 라이브러리에 농축하도록 설계되었다. 가용성 햅텐에 대한 결합은 경쟁적 파지 ELISA로 확인했다(자세한 내용은 [7] 참조). 이 세 차례의 패닝 단계 후, 미니프렙 키트로 선별된 파지미드를 분리하고 전달 프라이머 쌍(참고 6에 설명)을 사용하여 scFv 유전자를 증폭했다. 효모 디스플레이 플라스미드 pDNL6-GFP-c-Myc을 BssHII 및 NheI 제한효소로 절단하고 GFP 삽입물이 제거된 선형 플라스미드를 겔 정제했다. 절단된 pDNL6 플라스미드와 정제된 scFv 유전자 PCR 산물을 시판 효모 형질전환 키트를 사용하여 EBY100 효모 컴피턴트 세포에 형질전환했다. 플라스미드의 상동 영역과 PCR 산물의 인접 영역이 효모의 상동 복구 메커니즘을 유도하여 scFv 삽입물을 지닌 원형 플라스미드가 형성되었다. 이것이 추가 분석에 사용된 효모 라이브러리다. 그림 3은 경쟁적 FACS 분석 전략을 보여준다. scFv를 발현하고(x축 신호) 비오틴화된 햅텐-BSA 접합체에 결합하는(y축 신호) 효모 세포 집단을 가용성 햅텐(Phen 또는 2MePhen) 존재하에 인큐베이션한다.
 
 ![](images/fig_p217_1_15541.png)
 
@@ -6818,13 +6810,13 @@ Aga1과 Aga2의 발현은 갈락토오스 유도 프로모터에 의해 조절�
 
 #### 1.2 경쟁적 FACS 절차의 두 번째 핵심 요소
 
-두 번째 핵심 요소는 햅텐-BSA-비오틴 접합체가 아닌 비오틴화 BSA에 결합하는 세포를 제거하기 위해 고안된 음성 선별(Negative Selection) 전략이었다. 이 음성 선별 절차를 위해서는 소 혈청 알부민(BSA)을 BSA-햅텐-비오틴 접합체와 동등한 치환도로 비오틴화해야 했다 [7]. (비오틴 치환도는 비색법이나 형광법으로 측정할 수 있으며, 일부 비오틴화 키트에는 이 분석에 필요한 시약이 포함되어 있다.) 비오틴화 BSA를 세포 집단과 함께 인큐베이션했을 때, 비오틴화 BSA에 결합하는 다수의 클론이 관찰되었다 (그림 4a의 Q2). 이러한 세포들은 그림 4b, c에 나타난 바와 같이 경쟁적 FACS를 진행하기 위해 Q4 영역(빨간색 사각형)의 세포만을 회수함으로써 후속 분석에서 제거되었다. 모든 효모 라이브러리가 이 음성 선별 절차를 필요로 하는 것은 아니다. 비오틴화 BSA와 인큐베이션한 후 얻은 FACS 프로파일에서 대부분의 세포가 Q4 사분면에 위치하고 Q2 사분면의 세포가 극소수라면, 이 음성 선별 프로토콜은 생략할 수 있다.
+두 번째 핵심 요소는 햅텐-BSA-비오틴 접합체가 아닌 비오틴화 BSA에 결합하는 세포를 제거하기 위해 고안된 음성 선별(Negative Selection) 전략이었다. 이 음성 선별 절차를 위해서는 소 혈청 알부민(BSA)을 BSA-햅텐-비오틴 접합체와 동등한 치환도로 비오틴화해야 했다 [7]. (비오틴 치환도는 비색법이나 형광법으로 측정할 수 있으며 일부 비오틴화 키트에는 이 분석에 필요한 시약이 포함되어 있다.) 비오틴화 BSA를 세포 집단과 함께 인큐베이션했을 때, 비오틴화 BSA에 결합하는 다수의 클론이 관찰되었다 (그림 4a의 Q2). 이러한 세포들은 그림 4b, c에 나타난 바와 같이 경쟁적 FACS를 진행하기 위해 Q4 영역(빨간색 사각형)의 세포만을 회수함으로써 후속 분석에서 제거되었다. 모든 효모 라이브러리가 이 음성 선별 절차를 필요로 하는 것은 아니다. 비오틴화 BSA와 인큐베이션한 후 얻은 FACS 프로파일에서 대부분의 세포가 Q4 사분면에 위치하고 Q2 사분면의 세포가 극소수라면, 이 음성 선별 프로토콜은 생략할 수 있다.
 
 ![](images/fig_p218_1_15559.png)
 
 그림 4 음성 선별이 필요했던 세포 집단의 FACS 분석. x축은 스트렙타비딘-Alexa633이 비오틴화 단백질(비오틴화 햅텐-BSA 또는 비오틴화 BSA)에 결합하여 발생하는 신호를 나타낸다. y축은 피코에리트린 표지 염소 항-마우스 항체가 scFv 상의 c-Myc 에피토프를 인식하는 마우스 단일클론항체 9E10에 결합하여 발생하는 신호를 나타낸다. (a) 세포는 비오틴-BSA와 인큐베이션했을 때 상당한 배경 신호를 보였다(Q2 신호 참조). Q4에서 빨간색 테두리로 표시된 클론들을 회수하여 재배양하고 후속 선별을 진행했다. (b) 패널 (a)의 Q4에서 회수한 효모 세포를 비오틴-BSA-페난트렌 접합체와 인큐베이션했다. (c) 패널 A의 효모 세포를 비오틴-BSA-페난트렌 접합체 및 200 µM 가용성 페난트렌과 함께 인큐베이션했다. 가용성 페난트렌이 존재할 때 원형 영역에 더 많은 수의 세포가 나타남에 주목하라. 추가 분석을 위해 패널 (c)의 빨간색 원 안의 세포들을 회수했다. Y. Sun et al (2016) Anal. Chem. 88:9181–9189에서 허가를 받아 전재함. Copyright 2016 American Chemical Society.
 
-최종 선별된 개별 클론(그림 4c에서 빨간색 원으로 표시된 클론들)을 재배양하여 단일클론 경쟁적 FACS 분석을 수행했다(해당 데이터는 문헌 [7] 참조). 분석된 184개 클론 중 70개(38%)가 y축 신호에서 뚜렷한 하향 이동(downward shift)을 나타냈다. 단일클론 FACS를 통해 확인된 70개 클론 모두를 발현 벡터에 서브클로닝하여 가용성 scFv 단백질을 생산했으며, 효모 디스플레이 시스템에서 발생할 수 있는 결합력(avidity)이나 기타 간섭 현상 없이 scFv의 가용성 햅텐 결합을 경쟁적 ELISA로 확인하기 위해 조 페리플라즘 추출물(crude periplasmic extract)을 사용했다. 경쟁적 유세포 분석으로 확인된 70개 클론(확보 가능한 약 1,000,000개의 고유 서열 중) 가운데 65개 클론이 경쟁적 ELISA 형식에서도 활성을 나타냈다. 염기서열 분석 결과 서로 구별되는 7개의 고유 scFv 서열이 확인되었다. 이미 생체 내에서 상당한 선별이 일어난 면역 라이브러리에서는 이러한 서열 중복이 자연스러운 현상이다. 유사한 결합 특성을 지닌 중복 클론들이 분리되었다는 사실은 본 방법의 탁월한 성능과 선택성을 잘 보여준다. 경쟁적 FACS 기법을 통해 발현 벡터에 서브클로닝하고 가용성 발현을 유도하여 경쟁적 ELISA로 테스트해야 하는 클론의 수를 극적으로 줄임으로써(약 1,000,000개에서 70개로), 수 주에서 수 개월에 달하는 실험실 연구 시간을 크게 단축할 수 있었다.
+최종 선별된 개별 클론(그림 4c에서 빨간색 원으로 표시된 클론들)을 재배양하여 단일클론 경쟁적 FACS 분석을 수행했다(해당 데이터는 문헌 [7] 참조). 분석된 184개 클론 중 70개(38%)가 y축 신호에서 뚜렷한 하향 이동(downward shift)을 나타냈다. 단일클론 FACS를 통해 확인된 70개 클론 모두를 발현 벡터에 서브클로닝하여 가용성 scFv 단백질을 생산했으며 효모 디스플레이 시스템에서 발생할 수 있는 결합력(avidity)이나 기타 간섭 현상 없이 scFv의 가용성 햅텐 결합을 경쟁적 ELISA로 확인하기 위해 조 페리플라즘 추출물(crude periplasmic extract)을 사용했다. 경쟁적 유세포 분석으로 확인된 70개 클론(확보 가능한 약 1,000,000개의 고유 서열 중) 가운데 65개 클론이 경쟁적 ELISA 형식에서도 활성을 나타냈다. 염기서열 분석 결과 서로 구별되는 7개의 고유 scFv 서열이 확인되었다. 이미 생체 내에서 상당한 선별이 일어난 면역 라이브러리에서는 이러한 서열 중복이 자연스러운 현상이다. 유사한 결합 특성을 지닌 중복 클론들이 분리되었다는 사실은 본 방법의 탁월한 성능과 선택성을 잘 보여준다. 경쟁적 FACS 기법을 통해 발현 벡터에 서브클로닝하고 가용성 발현을 유도하여 경쟁적 ELISA로 테스트해야 하는 클론의 수를 극적으로 줄임으로써(약 1,000,000개에서 70개로), 수 주에서 수 개월에 달하는 실험실 연구 시간을 크게 단축할 수 있었다.
 
 ### 2 재료
 
@@ -6850,13 +6842,13 @@ EBY100 *S. cerevisiae* 효모에 형질전환된 scFv 유전자(참고 2 참조)
 
 2.	 효모 배양 및 유도 배지(표 1).
 
-•	
+•
 YPD 효모 복합 배지(YPD Yeast Complex Media).
 
-•	
+•
 SD-CAA 효모 최소 배지(SD-CAA-Yeast Minimal Media).
 
-•	
+•
 SG/R-CAA 효모 최소 배지(SG/R-CAA-Yeast Minimal Media).
 
 3.	 Anti-c-Myc 항체, Clone 9E10(자체 제작 및 검증, 참고 3 참조).
@@ -6998,9 +6990,9 @@ NaH2PO4 • H2O
 
 SD-CAA에 접종하고 30 °C에서 밤새 인큐베이션하여 활성화한다(참고 7 참조).
 
-2.	 16–20 h 후 활성화된 효모 세포를 유도 배지인 SG/R-CAA에 OD600 = 0.5로 희석하고, 20 °C에서 밤새 배양한다(참고 8 참조).
+2.	 16–20 h 후 활성화된 효모 세포를 유도 배지인 SG/R-CAA에 OD600 = 0.5로 희석하고 20 °C에서 밤새 배양한다(참고 8 참조).
 
-3.	 유도 후 유도된 효모 세포 10⁷개(OD600 = 0.5에서 2 ml)를 원심분리하고 세척 완충액 I 0.5 ml로 2회, 세척 완충액 II 0.5 ml로 1회 세척한다. 이 세포들은 이제 선별이나 특성 규명에 사용할 준비가 되었다. 모든 세포 세척은 완충액을 첨가한 뒤 볼텍싱하여 혼합하는 방식으로 2 ml 에펜도르프 튜브에서 수행하며, 마이크로원심분리기(~12,000 × g)로 원심분리한 후 세포 침전물에서 상층액을 조심스럽게 제거한다.
+3.	 유도 후 유도된 효모 세포 10⁷개(OD600 = 0.5에서 2 ml)를 원심분리하고 세척 완충액 I 0.5 ml로 2회, 세척 완충액 II 0.5 ml로 1회 세척한다. 이 세포들은 이제 선별이나 특성 규명에 사용할 준비가 되었다. 모든 세포 세척은 완충액을 첨가한 뒤 볼텍싱하여 혼합하는 방식으로 2 ml 에펜도르프 튜브에서 수행하며 마이크로원심분리기(~12,000 × g)로 원심분리한 후 세포 침전물에서 상층액을 조심스럽게 제거한다.
 
 a)	 햅텐 항원의 접합
 
@@ -7024,13 +7016,13 @@ b)	 BSA-항원 접합체 및 대조군 BSA의 비오틴화.
 
 2.	 PBS를 완충액으로 사용하는 PD-10 탈염 컬럼을 이용해 반응하지 않은 sulfo-NHS-biotin을 제거한다.
 
-BCA 방법으로 단백질 농도를 측정하고, Biotin Quantitation Kit를 이용해 비오틴 접합 정도를 측정한다. 비오틴 치환도는 비오틴화된 햅텐-BSA와 대조군으로 사용되는 비오틴화된 BSA에서 유사해야 한다. 이는 이후의 음성 FACS 선별 단계에서 중요하다.
+BCA 방법으로 단백질 농도를 측정하고 Biotin Quantitation Kit를 이용해 비오틴 접합 정도를 측정한다. 비오틴 치환도는 비오틴화된 햅텐-BSA와 대조군으로 사용되는 비오틴화된 BSA에서 유사해야 한다. 이는 이후의 음성 FACS 선별 단계에서 중요하다.
 
 a)	 음성 선별(Negative selection)
 
 #### 3.3  선별
 
-먼저 효모 라이브러리의 비특이적 결합 신호를 분석해야 하며, 필요한 경우 정제를 위해 음성 선별 단계를 거쳐야 한다(참고 10 및 그림 4a 참조).
+먼저 효모 라이브러리의 비특이적 결합 신호를 분석해야 하며 필요한 경우 정제를 위해 음성 선별 단계를 거쳐야 한다(참고 10 및 그림 4a 참조).
 
 1.	 유도된 효모 세포(위 3.1절 참조)를 비오틴화 대조군 100 nM(비특이적 결합의 마커로 사용되는 비오틴화-BSA 등)과 항-c-Myc 항체 2 μg/ml(scFv 발현의 마커로 사용)가 포함된 세척 완충액 II 0.5 ml와 함께 30 min 동안 인큐베이션한다. 그림 1은 scFv 디스플레이 시스템과 선별 전략에 사용된 모든 표지를 개식적으로 보여 준다. 그림 3은 세포가 사분면 1, 2, 3, 4(Q1, Q2, Q3, Q4)에 이론적으로 어떻게 위치해야 하는지 설명한다(참고 11 참조).
 
@@ -7068,7 +7060,7 @@ c)	 경쟁적 선별(양성 선별에서 얻은 세포, 수용성 햅텐 첨가 
 
 4.	 염색된 효모 세포를 세척 완충액 II로 3회 세척하고 유세포 분석을 위해 PBS 1 ml에 재현탁한다.
 
-5.	 경쟁 물질 존재 하에 또는 없이 인큐베이션한 효모 세포를 비교하여 집단 이동(population shift)을 확인한다(그림 4b, c 참조). 이동된 효모 집단(그림 4c에서 동그라미로 표시된 세포)을 미리 덥힌 YPD 배지 2 mL에 분리 분주하고, 30 °C에서 흔들지 않고 30 min 동안 인큐베이션한 후 30 °C 진탕배양기로 옮겨 2일간 배양한다.
+5.	 경쟁 물질 존재 하에 또는 없이 인큐베이션한 효모 세포를 비교하여 집단 이동(population shift)을 확인한다(그림 4b, c 참조). 이동된 효모 집단(그림 4c에서 동그라미로 표시된 세포)을 미리 덥힌 YPD 배지 2 mL에 분리 분주하고 30 °C에서 흔들지 않고 30 min 동안 인큐베이션한 후 30 °C 진탕배양기로 옮겨 2일간 배양한다.
 
 d)	 단일클론 효모 세포 분석
 
@@ -7096,9 +7088,9 @@ d)	 단일클론 효모 세포 분석
 
 6.	 고유한 scFv 클론을 지닌 BL21(DE3) 세포를 암피실린이 첨가된 2xYT 배지 1.4 l에서 대수 증식기(OD600 = 0.5)까지 37 °C로 배양한다.
 
-7.	 0.5 mM IPTG로 scFv 발현을 유도하고, 30 °C에서 추가로 16 h 동안 세포를 배양한다.
+7.	 0.5 mM IPTG로 scFv 발현을 유도하고 30 °C에서 추가로 16 h 동안 세포를 배양한다.
 
-8.	 유도 후 4 °C에서 8000 × g로 15 min 동안 원심분리하여 세균을 수확하고, 침전물을 −20 °C에서 최소 2 h 동안 보관한다.
+8.	 유도 후 4 °C에서 8000 × g로 15 min 동안 원심분리하여 세균을 수확하고 침전물을 −20 °C에서 최소 2 h 동안 보관한다.
 
 9.	 냉동된 침전물을 잠시 해동한 다음 용해 완충액 40 ml(PBS 내 1 mg/ml 리소자임 및 제조사 지침에 따라 사용된 EDTA-free 단백질분해효소 저해제(Thermo Scientific))에 현탁한다.
 
@@ -7137,11 +7129,11 @@ d)	 단일클론 효모 세포 분석
 11.	 마이크로플레이트 광도계에서 OD405–OD600 값을 측정하여
 ### 4  참고(Notes)
 
-1.	 아이소뷰틸 클로로포메이트(Isobutyl chloroformate)는 휘발성이 강하고 부식성이 매우 높은 물질이며, 흡입 시 독성이 있을 수 있다. 이 시약은 냉장 보관해야 하며 화학 흄후드 안에서 사용해야 한다. 장갑과 보안경 착용이 필수적이다. 아이소뷰틸 클로로포메이트는 접합 과정 중에 비활성화되며 이후의 투석 과정에서 안전하게 제거될 수 있다.
+1.	 아이소뷰틸 클로로포메이트(Isobutyl chloroformate)는 휘발성이 강하고 부식성이 매우 높은 물질이며 흡입 시 독성이 있을 수 있다. 이 시약은 냉장 보관해야 하며 화학 흄후드 안에서 사용해야 한다. 장갑과 보안경 착용이 필수적이다. 아이소뷰틸 클로로포메이트는 접합 과정 중에 비활성화되며 이후의 투석 과정에서 안전하게 제거될 수 있다.
 
 2.	 효모 디스플레이 플라스미드 pDNL6은 로스앨러모스 국립연구소(Los Alamos National Laboratory) 생명과학부에서 친절히 제공해 주었다. 본 연구실에서는 원래의 V5 태그를 c-Myc 단백질 유래의 10개 아미노산 태그(EQKLISEEDL, 본 장에서는 c-Myc 태그로 지칭함)로 교체하도록 수정하였다.
 
-3.	 c-Myc 태그에 대한 항체를 분비하는 하이브리도마(클론 9E10)는 미국 아이오와주 아이오와시티(Iowa City, IA 52242-1324, 210 E. Iowa Ave., 028 BBE) 아이오와 대학교 생물학과의 발달 연구 하이브리도마 은행(Developmental Studies Hybridoma Bank, dshb@uiowa.edu)에서 구하였다. 상용 안티-c-Myc 항체(클론 9E10)를 사용할 수도 있으나, 우리 경험상 자체 제작한 9E10 항체가 활성이 더 우수하고 비용이 훨씬 저렴하다.
+3.	 c-Myc 태그에 대한 항체를 분비하는 하이브리도마(클론 9E10)는 미국 아이오와주 아이오와시티(Iowa City, IA 52242-1324, 210 E. Iowa Ave., 028 BBE) 아이오와 대학교 생물학과의 발달 연구 하이브리도마 은행(Developmental Studies Hybridoma Bank, dshb@uiowa.edu)에서 구하였다. 상용 안티-c-Myc 항체(클론 9E10)를 사용할 수도 있으나 우리 경험상 자체 제작한 9E10 항체가 활성이 더 우수하고 비용이 훨씬 저렴하다.
 
 4.	 본 연구에는 Beckman FACS Aria 시스템이 사용되었다.
 
@@ -7158,15 +7150,15 @@ Phage to Yeast reverse: CGTTCAGGTCTTCTTCAGAGATCAGTTTCTGTTCAGCAC CTGAGCTAGCGCGTTT
 
 9.	 접합 효율을 극대화하기 위해 햅텐:BSA의 몰 접합비는 100:1을 초과한다. KLH의 경우 이 비율이 더 낮은데, 이는 낮은 치환도가 마우스 면역화 시 더 높은 항체가(titer)로 이어지기 때문이다.
 
-10.	 햅텐 항체 스크리닝에서 가장 큰 어려움 중 하나는 원하는 햅텐 특이적 양성 클론의 빈도가 원치 않는 클론에 비해 매우 낮다는 점이다. 원치 않는 클론에는 비오틴화된 운반 단백질에 결합하는 클론과 비오틴화된 햅텐-단백질 접합체에는 결합하지만 수용성 햅텐에는 결합하지 않는 클론이 포함된다. FACS를 이용해 원치 않는 클론을 식별하고 제거하는 작업은 세 단계로 진행되었다: (1) 음성 선별을 통해 효모 라이브러리에서 비오틴화-BSA에 결합하는 클론을 제거한다. 그림 4a는 우리 라이브러리의 대규모 클론 집단이 비오틴화-BSA에 결합하고 있음을 보여 준다(Q2에 표시). 우리는 Q4 사분면에 위치한 세포만을 선별하여 증식시킴으로써 라이브러리에서 이들 세포를 제거하였다(그림 4a의 붉은색 상자). (2) 경쟁적 선별에 앞서 라이브러리 내 햅텐 결합 클론을 농축하기 위해 양성 선별을 사용하였다(데이터 미제시). (3) 그런 다음 경쟁적 FACS를 사용하여 수용성 햅텐의 존재 하에 및 부재 하에 인큐베이션된 세포 집단을 비교하고, 수용성 항원이 존재할 때 x축 상의 위치가 아래쪽으로 이동한 클론들이 농축된 수집 윈도우를 선택하였다. 그림 4b와 c는 각각 수용성 항원의 부재 및 존재 하에서의 FACS 결과를 보여 준다. 각 실험 조건에서 세포를 수집하기 위해 동일한 x 및 y 좌표를 사용하였다(동그라미 참조).
+10.	 햅텐 항체 스크리닝에서 가장 큰 어려움 중 하나는 원하는 햅텐 특이적 양성 클론의 빈도가 원치 않는 클론에 비해 매우 낮다는 점이다. 원치 않는 클론에는 비오틴화된 운반 단백질에 결합하는 클론과 비오틴화된 햅텐-단백질 접합체에는 결합하지만 수용성 햅텐에는 결합하지 않는 클론이 포함된다. FACS를 이용해 원치 않는 클론을 식별하고 제거하는 작업은 세 단계로 진행되었다: (1) 음성 선별을 통해 효모 라이브러리에서 비오틴화-BSA에 결합하는 클론을 제거한다. 그림 4a는 우리 라이브러리의 대규모 클론 집단이 비오틴화-BSA에 결합하고 있음을 보여 준다(Q2에 표시). 우리는 Q4 사분면에 위치한 세포만을 선별하여 증식시킴으로써 라이브러리에서 이들 세포를 제거하였다(그림 4a의 붉은색 상자). (2) 경쟁적 선별에 앞서 라이브러리 내 햅텐 결합 클론을 농축하기 위해 양성 선별을 사용하였다(데이터 미제시). (3) 그런 다음 경쟁적 FACS를 사용하여 수용성 햅텐의 존재 하에 및 부재 하에 인큐베이션된 세포 집단을 비교하고 수용성 항원이 존재할 때 x축 상의 위치가 아래쪽으로 이동한 클론들이 농축된 수집 윈도우를 선택하였다. 그림 4b와 c는 각각 수용성 항원의 부재 및 존재 하에서의 FACS 결과를 보여 준다. 각 실험 조건에서 세포를 수집하기 위해 동일한 x 및 y 좌표를 사용하였다(동그라미 참조).
 
-11.	 본 논문의 그림 3은 FACS 분석의 Q1, Q2, Q3, Q4에서 이론적으로 발견될 것으로 예상되는 세포들의 특성을 설명한다. 플롯의 x축은 각 효모 세포에서의 scFv 발현 수준을 측정한다. 이는 scFv의 C말단에 존재하는 c-Myc 태그(10개 아미노산 서열)의 존재로 정량화된다. c-Myc 태그는 9E10 마우스 단일클론항체에 의해 인식되며, 피코에리트린(phycoerythrin)이 접합된 시판 염소 항-마우스 항체와 함께 인큐베이션하여 FACS에서 검출된다. y축은 scFv와 비오틴화 햅텐-BSA 접합체 간의 결합 강도를 측정하며, 시판 스트렙타비딘-Alexa633 접합체와 함께 인큐베이션하여 FACS에서 검출된다. 그래프의 좌측 상단 사분면(Q1)은 scFv 발현 수준이 낮고 비오틴화 햅텐-BSA 접합체에 대한 결합이 거의 없거나 전혀 없는 세포를 나타낸다. 우측 상단 사분면인 사분면 2(Q2)는 증가된 scFv 발현 수준과 비오틴화 햅텐-BSA 접합체에 대한 증가된 결합을 나타낸다. 사분면 3(Q3)은 표지되지 않은 세포를 나타낸다. 사분면 4(Q4)는 scFv를 발현하지만 비오틴화 햅텐-BSA 접합체에는 거의 또는 전혀 결합하지 않는 세포를 나타낸다.
+11.	 본 논문의 그림 3은 FACS 분석의 Q1, Q2, Q3, Q4에서 이론적으로 발견될 것으로 예상되는 세포들의 특성을 설명한다. 플롯의 x축은 각 효모 세포에서의 scFv 발현 수준을 측정한다. 이는 scFv의 C말단에 존재하는 c-Myc 태그(10개 아미노산 서열)의 존재로 정량화된다. c-Myc 태그는 9E10 마우스 단일클론항체에 의해 인식되며 피코에리트린(phycoerythrin)이 접합된 시판 염소 항-마우스 항체와 함께 인큐베이션하여 FACS에서 검출된다. y축은 scFv와 비오틴화 햅텐-BSA 접합체 간의 결합 강도를 측정하며 시판 스트렙타비딘-Alexa633 접합체와 함께 인큐베이션하여 FACS에서 검출된다. 그래프의 좌측 상단 사분면(Q1)은 scFv 발현 수준이 낮고 비오틴화 햅텐-BSA 접합체에 대한 결합이 거의 없거나 전혀 없는 세포를 나타낸다. 우측 상단 사분면인 사분면 2(Q2)는 증가된 scFv 발현 수준과 비오틴화 햅텐-BSA 접합체에 대한 증가된 결합을 나타낸다. 사분면 3(Q3)은 표지되지 않은 세포를 나타낸다. 사분면 4(Q4)는 scFv를 발현하지만 비오틴화 햅텐-BSA 접합체에는 거의 또는 전혀 결합하지 않는 세포를 나타낸다.
 
 12.	 모든 세척은 원심침전된 세포에서 상층액을 조심스럽게 제거하고 세척 완충액 0.5 ml를 첨가한 후 마이크로원심분리기에서 약 12,000 × g로 원심분리하여 수행한다. 우리는 분젠 버너 위에서 팁의 얇은 부분을 가열 용융하고 부드러워진 유리를 잡아당겨 더 작은 구멍을 만든 9인치 유리 피펫을 자주 사용한다.
 
-13.	 세포 선별(cell sorting)은 효모 세포에 손상을 줄 수 있으므로, 선별된 집단을 미리 덥힌 배지(30 °C)에 수집하고 진탕 수조에 넣기 전 30 min 동안 회복시켰다.
+13.	 세포 선별(cell sorting)은 효모 세포에 손상을 줄 수 있으므로 선별된 집단을 미리 덥힌 배지(30 °C)에 수집하고 진탕 수조에 넣기 전 30 min 동안 회복시켰다.
 
-14.	 경쟁 물질과 햅텐-단백질 항원의 인큐베이션 순서는 결정적으로 중요하다. scFv는 햅텐-단백질 접합체보다 유리 햅텐에 덜 강하게 결합할 가능성이 높기 때문에, 햅텐-단백질 접합체를 첨가하기 전에 과량의 수용성 햅텐과 함께 효모 세포를 미리 인큐베이션하는 것이 중요하다. 경쟁적 FACS 실험에 사용된 수용성 햅텐과 비오틴화 햅텐-BSA 접합체의 농도는 일반적인 지침으로 제공된 것이다. 다른 햅텐을 표적으로 하는 효모 라이브러리의 경우 농도를 조정해야 할 수 있다. 햅텐에 결합하는 클론은 햅텐-단백질 접합체에도 결합하므로, 이러한 경쟁적 FACS 실험에서는 수용성 햅텐이 없는 대조군을 항상 함께 진행해야 하며 완충액 조건도 동일해야 한다.
+14.	 경쟁 물질과 햅텐-단백질 항원의 인큐베이션 순서는 결정적으로 중요하다. scFv는 햅텐-단백질 접합체보다 유리 햅텐에 덜 강하게 결합할 가능성이 높기 때문에, 햅텐-단백질 접합체를 첨가하기 전에 과량의 수용성 햅텐과 함께 효모 세포를 미리 인큐베이션하는 것이 중요하다. 경쟁적 FACS 실험에 사용된 수용성 햅텐과 비오틴화 햅텐-BSA 접합체의 농도는 일반적인 지침으로 제공된 것이다. 다른 햅텐을 표적으로 하는 효모 라이브러리의 경우 농도를 조정해야 할 수 있다. 햅텐에 결합하는 클론은 햅텐-단백질 접합체에도 결합하므로 이러한 경쟁적 FACS 실험에서는 수용성 햅텐이 없는 대조군을 항상 함께 진행해야 하며 완충액 조건도 동일해야 한다.
 
 예를 들어, 우리 실험에서는 페난트렌 햅텐을 가용화하기 위해 2% DMSO를 첨가하였으므로 수용성 햅텐이 없는 대조군 완충액에도 2% DMSO를 포함시켰다. 그림 3에서 예측된 바와 같이 햅텐 결합 클론은 Q2 사분면에서 아래쪽으로 이동하게 된다. 경쟁적 FACS의 실제 결과는 그림 (b)와 (c)에 나타나 있다.
 
@@ -7182,127 +7174,125 @@ Phage to Yeast reverse: CGTTCAGGTCTTCTTCAGAGATCAGTTTCTGTTCAGCAC CTGAGCTAGCGCGTTT
 
 6.	Feldhaus MJ, Siegel RW, Opresko LK et al
 
-Blueprint for antibody biologics developability. 
+Blueprint for antibody biologics developability.
 MAbs 15:2185924
 	 2.	Boder ET, Raeeszadeh-Sarmazdeh M, Price JV
 
-(2003) Flow-cytometric isolation of human 
-antibodies from a nonimmune Saccharomyces 
-cerevisiae surface display library. Nat Biotechnol 
+(2003) Flow-cytometric isolation of human
+antibodies from a nonimmune Saccharomyces
+cerevisiae surface display library. Nat Biotechnol
 21:163–170
 	 7.	Sun Y, Ban B, Bradbury A et al (2016)
 
-(2012) Engineering antibodies by yeast display. 
+(2012) Engineering antibodies by yeast display.
 Arch Biochem Biophys 526:99–106
 	 3.	Raeeszadeh-Sarmazdeh M, Boder ET (2022)
 
-Combining yeast display and competitive 
-FACS to select rare hapten-specific clones from 
-recombinant antibody libraries. Anal Chem 
+Combining yeast display and competitive
+FACS to select rare hapten-specific clones from
+recombinant antibody libraries. Anal Chem
 88:9181–9189
 	 8.	Garcia-Rodriguez C, Levy R, Arndt JW et
 
-Yeast surface display: new opportunities for 
-a time-tested protein engineering system. 
+Yeast surface display: new opportunities for
+a time-tested protein engineering system.
 Methods Mol Biol 2491:3–25
 	 4.	Oh EJ, Liu R, Liang L et al (2020) Multiplex
 
-evolution of antibody fragments utilizing a 
-yeast surface display platform. ACS Syn Biol 
+evolution of antibody fragments utilizing a
+yeast surface display platform. ACS Syn Biol
 9:2197–2202
 	 5.	Boder ET, Wittrup KD (1997) Yeast surface
 
-al (2007) Molecular evolution of antibody 
+al (2007) Molecular evolution of antibody
 cross-reactivity for two subtypes of type A botulinum neurotoxin. Nat Biotechnol 25:107–116
 	 9.	Zahradník J, Dey D, Marciano S et al. (2020) An
 
-display for screening combinatorial polypeptide 
+display for screening combinatorial polypeptide
 libraries. Nat Biotechnol 15:553–557
 
-enhanced yeast display platform demonstrates 
+enhanced yeast display platform demonstrates
 the binding plasticity under various selection
 
 pressures. bioRxiv 2020:12.16.423176. https://
-doi.org/10.1101/2020.12.16.423176v1 
+doi.org/10.1101/2020.12.16.423176v1
 	10.	McMahon C, Baier AS, Pascolutti R et al
 
 18.	Fiebig D, Bogen JP, Carrara SC et al (2022)
 
-Streamlining the transition from yeast surface display of antibody fragment immune 
-libraries to the production as IgG format in 
-mammalian cells. Front Bioeng Biotechnol 
+Streamlining the transition from yeast surface display of antibody fragment immune
+libraries to the production as IgG format in
+mammalian cells. Front Bioeng Biotechnol
 10:794389
 	19.	Shenoy A, Yalamanchili S, Davis AR et al
 
-(2018) Yeast surface display platform for rapid 
+(2018) Yeast surface display platform for rapid
 discovery of conformationally selective nanobodies. Nat Struct Mol Biol 25:289–296
 	11.	Traxlmayr MW, Obinger C (2012) Directed
 
-evolution of proteins for increased stability and 
-expression using yeast display. Arch Biochem 
+evolution of proteins for increased stability and
+expression using yeast display. Arch Biochem
 Biophys 526:174–180
 	12.	Rosace A, Bennett A, Oeller M et al (2023)
 
-(2021) Expression and display of glycoengineered antibodies and antibody fragments with 
+(2021) Expression and display of glycoengineered antibodies and antibody fragments with
 an engineered yeast strain. Antibodies 10:38
 	20.	Teymennet-Ramírez KV, Martínez-Morales
 
-Automated optimisation of solubility and conformational stability of antibodies and proteins. 
-Nat Commun 14:1937 
+Automated optimisation of solubility and conformational stability of antibodies and proteins.
+Nat Commun 14:1937
 	13.	Ananphongmanee V, Srisala J, Sritunyalucksana
 
-F, Trejo-Hernández MR (2022) Yeast surface 
-display system: strategies for improvement and 
-biotechnological applications. Front Bioeng 
+F, Trejo-Hernández MR (2022) Yeast surface
+display system: strategies for improvement and
+biotechnological applications. Front Bioeng
 Biotechnol 9:794742
 	21.	Blake DA, Chakrabarti P, Khosraviani M
 
-K et al (2015) Yeast surface display of two proteins previously shown to be protective against 
-White Spot Syndrome Virus (WSSV) in shrimp. 
+K et al (2015) Yeast surface display of two proteins previously shown to be protective against
+White Spot Syndrome Virus (WSSV) in shrimp.
 PLoS ONE 10:e0128764
 	14.	Mei M, Zhou Y, Peng W et al (2017)
 
-et al (1996) Metal binding properties of a 
+et al (1996) Metal binding properties of a
 monoclonal antibody directed toward metal-chelate complexes. J Biol Chem 271:
 27677–27685
 	22.	Khosraviani M, Blake RCII, Pavlov AR et al
 
-Application of modified yeast surface display technologies for non-antibody protein 
+Application of modified yeast surface display technologies for non-antibody protein
 engineering. Microbiological Res 196:118–128
 	15.	Lozančić M, Hossain AS, Mrša V (2019) Surf
 
-(2000) Binding properties of a monoclonal 
+(2000) Binding properties of a monoclonal
 antibody directed toward lead-chelate complexes. Bioconj Chem 11:267–277
 	23.	Blake RCII, Pavlov AR, Khosraviani M et al
 
 display—an alternative class enzyme immobilization. Catalysts 9:728
 	16.	Ban B, Blake DA (2012) Recombinant anti
 
-(2004) Novel monoclonal antibodies with 
-specificity for chelated uranium(VI): Isolation 
-and 
-binding 
-properties. 
-Bioconj 
-Chem 
+(2004) Novel monoclonal antibodies with
+specificity for chelated uranium(VI): Isolation
+and
+binding
+properties.
+Bioconj
+Chem
 15:1125–1136
 	24.	Matschulat D, Deng A, Niessner R, Knopp D
 
-bodies and non-antibody scaffolds for immunoassays. In: Advances in immunoassay technology. 
+bodies and non-antibody scaffolds for immunoassays. In: Advances in immunoassay technology.
 Intech Publishing, Rijeka, Croatia, pp1–22
 	17.	Patel CA, Wang J, Wang X et al (2011) Parallel
 
-(2005) Development of a highly sensitive monoclonal antibody-based ELISA for detection 
-of benzo[a]pyrene in potable water. Analyst 
+(2005) Development of a highly sensitive monoclonal antibody-based ELISA for detection
+of benzo[a]pyrene in potable water. Analyst
 130:1078–1086
 
-selection of antibody libraries on phage and 
-yeast surfaces via a cross-species display. Protein 
+selection of antibody libraries on phage and
+yeast surfaces via a cross-species display. Protein
 Eng Des Selection 24:711–719
 
 ## 파트 III 항체의 특성 규명
-
-
 
 ## 제10장 항체 및 항체 단편의 일시적 발현과 특성 규명
 
@@ -7310,7 +7300,7 @@ Greg del Val, Florence Gauye, Romain Ollier, Damien Nevoltris
 
 ### 초록
 
-이 장에서는 면역글로불린 G(IgG) 및 그에 대응하는 항체 단편, 즉 항원 결합 단편(Fab)과 단일 사슬 가변 단편(scFv)의 클로닝 전략, 발현, 정제 및 특성 규명을 설명한다. 예시로는 표준 항체로서 항-HER2 항체인 트라스투주맙(Trastuzumab)을 사용한다. 첫 번째 방법은 깁슨 어셈블리(Gibson assembly)를 사용하여 표준 인간 IgG1을 항체 단편으로 쉽고 빠르게 재형식화(reformatting)할 수 있는 클로닝 전략을 상세히 다룬다. 이 접근법은 CMV 프로모터의 제어 하에 경쇄 또는 중쇄 유전자를 운반하는 두 개의 플라스미드를 생성한다. 두 번째 방법이자 대안적 설계로서, 두 유전자가 내부 리보솜 진입 부위(IRES)로 분리되어 경쇄와 중쇄 유전자를 모두 운반하는 단일 벡터 접근법을 제시한다. 마지막으로, 이 장에서는 차이니즈 햄스터 난소(CHO) 포유류 세포에서의 일시적 형질주입 과정에 이어 실험실 적용을 위한 항체 정제 및 특성 규명 단계를 개략적으로 설명하며, IgG, Fab 및 scFv에서 최적의 결과를 얻기 위한 핵심 참고 사항을 강조한다.
+이 장에서는 면역글로불린 G(IgG) 및 그에 대응하는 항체 단편, 즉 항원 결합 단편(Fab)과 단일 사슬 가변 단편(scFv)의 클로닝 전략, 발현, 정제 및 특성 규명을 설명한다. 예시로는 표준 항체로서 항-HER2 항체인 트라스투주맙(Trastuzumab)을 사용한다. 첫 번째 방법은 깁슨 어셈블리(Gibson assembly)를 사용하여 표준 인간 IgG1을 항체 단편으로 쉽고 빠르게 재형식화(reformatting)할 수 있는 클로닝 전략을 상세히 다룬다. 이 접근법은 CMV 프로모터의 제어 하에 경쇄 또는 중쇄 유전자를 운반하는 두 개의 플라스미드를 생성한다. 두 번째 방법이자 대안적 설계로서, 두 유전자가 내부 리보솜 진입 부위(IRES)로 분리되어 경쇄와 중쇄 유전자를 모두 운반하는 단일 벡터 접근법을 제시한다. 마지막으로, 이 장에서는 차이니즈 햄스터 난소(CHO) 포유류 세포에서의 일시적 형질주입 과정에 이어 실험실 적용을 위한 항체 정제 및 특성 규명 단계를 개략적으로 설명하며 IgG, Fab 및 scFv에서 최적의 결과를 얻기 위한 핵심 참고 사항을 강조한다.
 
 핵심어 항체, 면역글로불린 G(IgG), 항원 결합 단편(Fab), 단일 사슬 가변 단편(scFv), 내부 리보솜 진입 부위(IRES), 깁슨 어셈블리(Gibson assembly), 항체 정제, SDS-PAGE 겔, 크기 배제 크로마토그래피
 
@@ -7322,7 +7312,7 @@ Greg del Val, Florence Gauye, Romain Ollier, Damien Nevoltris
 
 Greg del Val, Florence Gauye – The authors contributed equally as Co-authors.
 
-항원 결합 단편(Fab)과 단일 사슬 가변 단편(scFv)이 있다. 더 작은 형태를 사용하면 조직 침투력을 높이는 데 유리할 수 있으며, 이는 입체 장애로 인해 IgG가 접근할 수 없는 에피토프에 도달하거나 세포 내 표적화를 위해 필요할 수 있다 [3]. Fab 단편은 일반적으로 안정적인 항체 형태이지만, scFv는 종종 낮은 열안정성과 콜로이드 불안정성, 그리고 결정화 가능한 단편(Fc) 영역의 부재로 인한 항체 이펙터 기능의 소실과 현저히 감소된 반감기와 관련이 있다.
+항원 결합 단편(Fab)과 단일 사슬 가변 단편(scFv)이 있다. 더 작은 형태를 사용하면 조직 침투력을 높이는 데 유리할 수 있으며 이는 입체 장애로 인해 IgG가 접근할 수 없는 에피토프에 도달하거나 세포 내 표적화를 위해 필요할 수 있다 [3]. Fab 단편은 일반적으로 안정적인 항체 형태이지만 scFv는 종종 낮은 열안정성과 콜로이드 불안정성, 그리고 결정화 가능한 단편(Fc) 영역의 부재로 인한 항체 이펙터 기능의 소실과 현저히 감소된 반감기와 관련이 있다.
 
 본 장에서는 항-HER2(Human Epidermal Growth Factor Receptor 2) 항체인 트라스투주맙(Trastuzumab)을 예로 들어, 한 쌍의 가변 도메인 서열에서 시작하여 재조합 전항체, Fab 및 scFv 단편을 생성하는 방법을 설명한다.
 
@@ -7474,7 +7464,6 @@ pcDNA3.4 벡터의 준비
 
 1.	 전압 조절식 전원 공급 장치를 갖춘 SDS-PAGE 전기영동 시스템.
 
-
 #### 2.6	 비환원 및 환원 조건 하 SDS-PAGE를 통한 단백질
 
 순도 평가
@@ -7546,7 +7535,7 @@ DNA (1 mg/mL)
 
 2.	 부드럽게 섞고 37 °C에서 2 h 동안 인큐베이션한다.
 
-3.	 절단된 플라스미드 20 µL 분주액/웰과 DNA 래더를 1% 아가로스 겔에 로딩한다. 절단된 플라스미드를 나타내는 가장 큰 단편(약 6 kb)을 분리할 수 있을 만큼 충분한 분리가 이루어지도록 0.5x TBE 완충액에서 150–180 V로 겔을 전기영동한다. UV 광선 아래에서 겔을 분석하며, 절단이 완전하다면 절단된 플라스미드를 나타내는 1개의 밴드가 ~6 kb에서 보여야 한다.
+3.	 절단된 플라스미드 20 µL 분주액/웰과 DNA 래더를 1% 아가로스 겔에 로딩한다. 절단된 플라스미드를 나타내는 가장 큰 단편(약 6 kb)을 분리할 수 있을 만큼 충분한 분리가 이루어지도록 0.5x TBE 완충액에서 150–180 V로 겔을 전기영동한다. UV 광선 아래에서 겔을 분석하며 절단이 완전하다면 절단된 플라스미드를 나타내는 1개의 밴드가 ~6 kb에서 보여야 한다.
 
 4.	 보호 장구를 착용한 상태에서 UV 광선 아래에서 ~6 kb 밴드를 자른다.
 
@@ -7710,7 +7699,7 @@ AGCAGCGTATCCACATAGCG
 
 4.	 먼저, 25 µg의 플라스미드 DNA를 1 mL의 차가운 OptiPRO 배지와 혼합한다(참고 26 및 27 참조). 둘째로, 다른 튜브에서 80 µL의 ExpiFectamine을 0.92 mL의 차가운 OptiPRO 배지와 혼합한다(참고 28 참조). 그런 다음 ExpiFectamine과 플라스미드를 포함하는 두 용액을 섞고 복합체를 실온에서 1–5 min 이하로 인큐베이션한다. 마지막으로 ExpiFectamine-플라스미드 복합체 혼합물을 세포에 한 방울씩 첨가하며 첨가 중 플라스크를 부드럽게 흔들어 준다. 플라스크를 배양기에 다시 넣고 형질주입된 세포를 37 °C, 가습 환경, 120 rpm 오비탈 진탕 및 8% CO2 조건에서 배양한다.
 
-5.	 형질주입 후 18–22 h에 150 µL의 ExpiFectamine CHO Enhancer와 7.5 mL의 ExpiCHO Feed를 세포에 공급하고, 위와 동일한 조건에서 7–10일 동안 세포를 배양한다(참고 29–31 참조).
+5.	 형질주입 후 18–22 h에 150 µL의 ExpiFectamine CHO Enhancer와 7.5 mL의 ExpiCHO Feed를 세포에 공급하고 위와 동일한 조건에서 7–10일 동안 세포를 배양한다(참고 29–31 참조).
 
 6.	 세포 배양액을 원심분리 튜브로 옮기고 실온에서 3200 rcf로 10 min 동안 원심분리하여 세포를 수확한다.
 
@@ -7742,7 +7731,7 @@ AGCAGCGTATCCACATAGCG
 
 3.4.2	 scFv의 정제
 
-1.	 레진 결합 용량을 높이기 위해 세포 상층액을 시료 부피보다 100배 큰 부피의 1× PBS 완충액에서 최소 3회 투석할 것을 권장한다(참고 39 참조). 투석은 4 °C에서 수행하며, 매회 최소 5–6 h 동안 진행한다.
+1.	 레진 결합 용량을 높이기 위해 세포 상층액을 시료 부피보다 100배 큰 부피의 1× PBS 완충액에서 최소 3회 투석할 것을 권장한다(참고 39 참조). 투석은 4 °C에서 수행하며 매회 최소 5–6 h 동안 진행한다.
 
 2.	 투석된 세포 상층액을 필요한 사전 평형화된 레진과 혼합한다(참고 34 참조). 결합 용량과 예상 역가에 맞춰 레진 부피를 조절하되, 50%의 여유 레진 부피를 추가한다(참고 35 참조). 진탕 플라스크에서 얻어지는 scFv 역가는 일반적으로 1에서 100 mg/L 사이이다.
 
@@ -7770,7 +7759,7 @@ AGCAGCGTATCCACATAGCG
 
 순도 평가
 
-분자의 무결성, 올바른 조립 및 이황화 결합 형성을 평가하기 위해서는 환원 및 비환원 조건 모두에서 SDS-PAGE를 수행하는 것이 결정적으로 중요하다. 비환원 조건에서 IgG, Fab 및 scFv는 각각 ~150, ~50 및 ~25–30 kDa 위치에서 단량체로 나타난다. 환원 조건에서 IgG는 ~25 kDa의 경쇄와 ~50 kDa의 중쇄로 분리되며, Fab 경쇄와 중쇄는 모두 ~25 kDa 위치에, scFv는 ~25–30 kDa 위치에 나타난다(참고 43 참조).
+분자의 무결성, 올바른 조립 및 이황화 결합 형성을 평가하기 위해서는 환원 및 비환원 조건 모두에서 SDS-PAGE를 수행하는 것이 결정적으로 중요하다. 비환원 조건에서 IgG, Fab 및 scFv는 각각 ~150, ~50 및 ~25–30 kDa 위치에서 단량체로 나타난다. 환원 조건에서 IgG는 ~25 kDa의 경쇄와 ~50 kDa의 중쇄로 분리되며 Fab 경쇄와 중쇄는 모두 ~25 kDa 위치에, scFv는 ~25–30 kDa 위치에 나타난다(참고 43 참조).
 
 1.	 비환원 및 환원 조건에서 각 시료를 다음과 같이 준비한다:
 
@@ -7841,7 +7830,7 @@ IgG, Fab 및 scFv의 폴딩과 응집을 모니터링하는 것은 매우 중요
 단계 3: 용출: 1.5 CV.
 단계 4: 컬럼 세척/평형화: 1 CV.
 
-8.	 분리된 결과 크로마토그램을 면적에 따라 피크별로 적분한다(그림 5). 그런 다음 각 피크의 면적을 분리된 총 단백질의 백분율로 보고한다. 즉, 적분된 모든 피크의 합은 100%와 같다. 정제된 IgG 또는 Fab의 경우 최적의 항체라면 최소 95%의 단량체 함량을 가져야 한다. 더 높은 분자량 형태는 응집체로 간주되며, 더 낮은 분자량 형태는 조립되지 않은 경쇄(LC) 및 중쇄(HC) 또는 분해 산물이 풍부한 것으로 간주되는데, 둘 다 항체 안정성의 결여를 나타낼 수 있다. 대조적으로, scFv는 그 안정성에 따라 더 큰 올리고머 형태를 가질 수 있다. 이러한 모든 관찰은 정제된 항체를 사용한 향후 분석 결과를 예측하거나 해석하는 데 기여한다(참고 49–52 참조).
+8.	 분리된 결과 크로마토그램을 면적에 따라 피크별로 적분한다(그림 5). 그런 다음 각 피크의 면적을 분리된 총 단백질의 백분율로 보고한다. 즉, 적분된 모든 피크의 합은 100%와 같다. 정제된 IgG 또는 Fab의 경우 최적의 항체라면 최소 95%의 단량체 함량을 가져야 한다. 더 높은 분자량 형태는 응집체로 간주되며 더 낮은 분자량 형태는 조립되지 않은 경쇄(LC) 및 중쇄(HC) 또는 분해 산물이 풍부한 것으로 간주되는데, 둘 다 항체 안정성의 결여를 나타낼 수 있다. 대조적으로, scFv는 그 안정성에 따라 더 큰 올리고머 형태를 가질 수 있다. 이러한 모든 관찰은 정제된 항체를 사용한 향후 분석 결과를 예측하거나 해석하는 데 기여한다(참고 49–52 참조).
 
 9.	 마지막으로, 원하는 단량체와 올리고머를 분리하고 응집체나 분해 산물을 제거하기 위해 분획을 수집하는 분취용(preparative) SEC를 사용하여 단백질을 농축할 수 있다.
 
@@ -7855,13 +7844,13 @@ IgG, Fab 및 scFv의 폴딩과 응집을 모니터링하는 것은 매우 중요
 
 4.	 너무 높은 온도에서 암피실린을 첨가하면 항생제가 분해되어 플라스미드 선별에 영향을 미칠 수 있다.
 
-5.	 인간 IgG는 단백질 A 또는 G 레진을 사용하여 포획하지만, IgG3는 예외적으로 단백질 G 레진으로만 포획 및 정제된다. 마우스 IgG는 단백질 A 또는 G 레진으로 포획되나, IgG1은 단백질 G 레진을 사용할 때 더 효율적으로 포획된다.
+5.	 인간 IgG는 단백질 A 또는 G 레진을 사용하여 포획하지만 IgG3는 예외적으로 단백질 G 레진으로만 포획 및 정제된다. 마우스 IgG는 단백질 A 또는 G 레진으로 포획되나, IgG1은 단백질 G 레진을 사용할 때 더 효율적으로 포획된다.
 
 6.	 5 mM 농도의 이미다졸은 레진에 비특이적으로 결합한 단백질을 제거하는 데 도움이 된다.
 
 7.	 디티오트레이톨(dithiothreitol, DTT)은 다이싸이올(dithiol) 화합물로서 이황화 결합을 유리 시스테인으로 완전히 치환할 수 있기 때문에 모노싸이올인 β-머캅토에탄올보다 선호된다. 또한 DTT는 이황화 결합을 환원시키는 산화환원 전위가 −330 mV로, β-머캅토에탄올(−260 mV)에 비해 더 낮다. 그러나 DTT 수용액은 실온과 4 °C에서 안정하지 않으므로 냉동하여 −20 °C에 보관한다.
 
-8.	 폴리아크릴아마이드 겔에 포함된 SDS는 염색 중에 저분자 단백질을 가용화시켜 씻겨 나가게 만들 수 있으며, 이로 인해 검출되지 않을 수 있다. 이러한 경우 쿠마시 블루 염색 전에 단백질을 겔 내에 침전시키기 위해 먼저 10% 빙초산에 실온에서 1 h 동안 겔을 인큐베이션하는 것이 권장된다.
+8.	 폴리아크릴아마이드 겔에 포함된 SDS는 염색 중에 저분자 단백질을 가용화시켜 씻겨 나가게 만들 수 있으며 이로 인해 검출되지 않을 수 있다. 이러한 경우 쿠마시 블루 염색 전에 단백질을 겔 내에 침전시키기 위해 먼저 10% 빙초산에 실온에서 1 h 동안 겔을 인큐베이션하는 것이 권장된다.
 
 9.	 완충액의 완전한 탈기는 여과된 액체를 진공 상태에서 10 min 동안 유지하거나 초음파 수조로 옮겨 실온에서 5 min 동안 초음파 처리함으로써 달성할 수 있다.
 
@@ -7900,13 +7889,13 @@ RADAAPTVSIFPPSSEQLTSGGASVVCFLNNFYPKDINVKWKIDGSERQNGVLNSWTDQDSKDSTYSMSSTLTLTKDEYE
 CH IgG2a
 AKTTAPSVYPLAPVCGDTTGSSVTLGCLVKGYFPEPVTLTWNSGSLSSGVHTFPAVLQSDLYTLSSSVTVTSSTWPSQSITCNVAHPASSTKVDKKIEPRGPTIKPCPPCKCPAPNLLGGPSVFIFPPKIKDVLMISLSPIVTCVVVDVSEDDPDVQISWFVNNVEVHTAQTQTHREDYNSTLRVVSALPIQHQDWMSGKEFKCKVNNKDLPAPIERTISKPKGSVRAPQVYVLPPPEEEMTKKQVTLTCMVTDFMPEDIYVEWTNNGKTELNYKNTEPVLDSDGSYFMYSKLRVEKKNWVERNSYSCSVVHEGLHNHHTTKSFSRTPGK
 
-14.	 다른 IRES 유형은 이들 세포에서 침묵(silent)될 수 있으므로, CHO 및 HEK와 같은 광범위한 포유류 세포에서 발현을 보장하려면 Type II IRES(ECMV IRES, 588 bp)를 선택하는 것이 중요하다 [6, 7]. IRES 3′ 말단이 2개의 ATG를 코딩하고 있더라도, 리보솜이 여기에 접근하지 않고 중쇄의 신호 펩타이드 ATG에서 번역이 개시되므로 이 서열들을 수정하지 않고 그대로 두어야 한다. 또한 신호 펩타이드는 소포체로 들어갈 때 절단되므로 잔여 펩타이드가 남을 가능성이 제거된다. 결정적으로, mRNA 산물의 2차 및 3차 구조에서 핵산이 수행하는 본질적인 역할 [8], 즉 IRES 3′ 말단에서의 리보솜 인식 및 개시 인자 eIF4G, eIF3, eIF4A, eIF4B와 같은 다양한 전사 인자의 결합으로 인해 IRES 서열의 코돈 최적화는 반드시 피해야 한다 [9, 10]. 주목할 점은, IRES 뒤에 오는 두 번째 유전자(여기서는 중쇄)의 번역 속도가 첫 번째 유전자보다 낮다는 것이다 [9, 10]. 기술된 구조체의 유전자 배열 순서는 항체의 분비와 역가를 높이고 응집 수준을 낮추기 위해 중쇄 유전자에 비해 경쇄 유전자의 몰 과량이 요구된다는 점에서 항체 발현에 매우 유리하다 [11, 12]. 놀랍게도 이 구조체 유형은 2-플라스미드 접근법과 유사한 IgG 역가를 제공하여, 본 IRES 기반 단일 플라스미드 형질주입의 가치를 입증한다.
+14.	 다른 IRES 유형은 이들 세포에서 침묵(silent)될 수 있으므로 CHO 및 HEK와 같은 광범위한 포유류 세포에서 발현을 보장하려면 Type II IRES(ECMV IRES, 588 bp)를 선택하는 것이 중요하다 [6, 7]. IRES 3′ 말단이 2개의 ATG를 코딩하고 있더라도, 리보솜이 여기에 접근하지 않고 중쇄의 신호 펩타이드 ATG에서 번역이 개시되므로 이 서열들을 수정하지 않고 그대로 두어야 한다. 또한 신호 펩타이드는 소포체로 들어갈 때 절단되므로 잔여 펩타이드가 남을 가능성이 제거된다. 결정적으로, mRNA 산물의 2차 및 3차 구조에서 핵산이 수행하는 본질적인 역할 [8], 즉 IRES 3′ 말단에서의 리보솜 인식 및 개시 인자 eIF4G, eIF3, eIF4A, eIF4B와 같은 다양한 전사 인자의 결합으로 인해 IRES 서열의 코돈 최적화는 반드시 피해야 한다 [9, 10]. 주목할 점은, IRES 뒤에 오는 두 번째 유전자(여기서는 중쇄)의 번역 속도가 첫 번째 유전자보다 낮다는 것이다 [9, 10]. 기술된 구조체의 유전자 배열 순서는 항체의 분비와 역가를 높이고 응집 수준을 낮추기 위해 중쇄 유전자에 비해 경쇄 유전자의 몰 과량이 요구된다는 점에서 항체 발현에 매우 유리하다 [11, 12]. 놀랍게도 이 구조체 유형은 2-플라스미드 접근법과 유사한 IgG 역가를 제공하여, 본 IRES 기반 단일 플라스미드 형질주입의 가치를 입증한다.
 
 15.	 IRES 구조체의 클로닝은 2차 구조의 존재로 인해 까다로울 수 있다. 따라서 직접 합성된 유전자를 주문하는 것이 권장된다.
 
 16.	 인서트와 벡터의 길이에 따라 필요한 인서트 양을 계산하는 데 온라인 도구인 NEBioCalculator를 활용할 수 있다.
 
-17.	 DH5α Mix&Go 컴피턴트 세포의 형질전환에는 42 °C 열충격(heat-shock)이 필요하지 않으나, 표준 DH5α 또는 다른 세포를 사용할 경우 열충격을 가한 후 배지에서 회복 과정을 거칠 수 있다.
+17.	 DH5α Mix&Go 컴피턴트 세포의 형질전환에는 42 °C 열충격(heat-shock)이 필요하지 않으나 표준 DH5α 또는 다른 세포를 사용할 경우 열충격을 가한 후 배지에서 회복 과정을 거칠 수 있다.
 
 18.	 시퀀싱 전에 콜로니 PCR로 클론을 검증하여 인서트가 예상 크기를 갖는지 확인할 수 있다. 플라스미드 시퀀싱은 2–3개의 분리된 집락을 직접 보내거나 개별 미니프렙을 수행하여 보낼 수 있다. 시퀀싱할 집락은 배지에 접종하거나 한천 평판에 도말하여 항상 보존해 두어야 한다.
 
@@ -7928,9 +7917,9 @@ AKTTAPSVYPLAPVCGDTTGSSVTLGCLVKGYFPEPVTLTWNSGSLSSGVHTFPAVLQSDLYTLSSSVTVTSSTWPSQSI
 
 27.	 시약을 얼음 위에 보관할 필요는 없다. 그러나 높은 형질주입 효율을 보장하기 위해 차가운 시약을 사용하여 ExpiFectamine과 플라스미드 복합체를 준비하는 것이 중요하다.
 
-28.	 ExpiFectamine CHO 시약은 플라스미드를 첨가하기 직전에 차가운 OptiPRO 배지로 희석하고, 희석된 플라스미드 DNA에 첨가하기까지 5 min 이상 지체하지 않는 것이 좋다. 시간이 지체되면 단백질 역가가 감소할 수 있다.
+28.	 ExpiFectamine CHO 시약은 플라스미드를 첨가하기 직전에 차가운 OptiPRO 배지로 희석하고 희석된 플라스미드 DNA에 첨가하기까지 5 min 이상 지체하지 않는 것이 좋다. 시간이 지체되면 단백질 역가가 감소할 수 있다.
 
-29.	 세포는 리포펙타민 계열 시약에 의해 스트레스를 받으며, 배지에 피딩 배지를 보충하지 않으면 48 h 후부터 죽기 시작한다.
+29.	 세포는 리포펙타민 계열 시약에 의해 스트레스를 받으며 배지에 피딩 배지를 보충하지 않으면 48 h 후부터 죽기 시작한다.
 
 30.	 형질주입 후 첫 번째 피딩 이후 세 가지 프로토콜을 사용할 수 있다. 즉 표준, 고역가, 최대 역가 프로토콜이다. 표준 프로토콜은 위에 기술된 내용을 따른다. 고역가를 위해서는 세포를 32 °C, 5% CO2 조건에서 10–12일간 배양한다. 최대 역가를 위해서는 5일째에 두 번째 피딩을 추가하고 그 후 더 오랜 기간(12–14일) 동안 배양하는 고역가 프로토콜을 반복한다.
 
@@ -7946,11 +7935,11 @@ AKTTAPSVYPLAPVCGDTTGSSVTLGCLVKGYFPEPVTLTWNSGSLSSGVHTFPAVLQSDLYTLSSSVTVTSSTWPSQSI
 
 36.	 레진이 마르지 않도록 주의하며 컬럼에 로딩한다. 통과액은 잠재적으로 결합되지 않은 분자를 확인하기 위해 SDS-PAGE로 분석할 수 있도록 보관해 둔다.
 
-37.	 낮은 pH(pH 2.8–3.2)에서의 장시간 노출은 항체 응집 및 변성을 유발할 수 있으므로, 용출 즉시(5–10 min 이내) 중화 완충액과 혼합하여 pH를 중성으로 되돌려야 한다.
+37.	 낮은 pH(pH 2.8–3.2)에서의 장시간 노출은 항체 응집 및 변성을 유발할 수 있으므로 용출 즉시(5–10 min 이내) 중화 완충액과 혼합하여 pH를 중성으로 되돌려야 한다.
 
 38.	 대부분의 정제 단백질은 분획 1에서 용출되며 분획 2는 일반적으로 소량만 함유한다. 일반적으로 scFv는 IgG나 Fab에 비해 생산 역가가 낮아 정제 수율도 더 낮다.
 
-39.	 무혈청 배지에 포함된 아미노산이나 비타민 등의 성분은 금속 친화성 크로마토그래피(IMAC) 레진의 결합을 방해하므로, scFv 정제 전 충분한 투석을 거치는 것이 필수적이다.
+39.	 무혈청 배지에 포함된 아미노산이나 비타민 등의 성분은 금속 친화성 크로마토그래피(IMAC) 레진의 결합을 방해하므로 scFv 정제 전 충분한 투석을 거치는 것이 필수적이다.
 
 40.	 1 mg/mL 농도의 전형적인 IgG 흡광도는 OD 280 nm에서 1.37을 기준으로 삼을 수 있으나 서열별 정확한 흡광계수를 사용하는 것이 더 정확하다. 이미다졸은 280 nm에서 강하게 흡광하므로 scFv 농도 측정 전 반드시 투석이나 탈염으로 이미다졸을 완전히 제거해야 한다.
 
@@ -7976,7 +7965,7 @@ AKTTAPSVYPLAPVCGDTTGSSVTLGCLVKGYFPEPVTLTWNSGSLSSGVHTFPAVLQSDLYTLSSSVTVTSSTWPSQSI
 
 51.	 scFv 단량체(~25–30 kDa)는 Superdex 200 컬럼에서 약 16–18 mL에서 용출된다. scFv 구조체는 상당 비율의 이합체(~50 kDa) 및 고분자량 중합체를 형성하는 경향이 있다.
 
-52.	 scFv는 Fab보다 물리적 크기가 작지만, 크로마토그래피 분리 중 나타나는 입체 구조적 특성으로 인해 두 분자는 유사한 머무름 시간(retention time)을 나타낸다.
+52.	 scFv는 Fab보다 물리적 크기가 작지만 크로마토그래피 분리 중 나타나는 입체 구조적 특성으로 인해 두 분자는 유사한 머무름 시간(retention time)을 나타낸다.
 
 이해 상충
 
@@ -7986,14 +7975,14 @@ Greg del Val, Florence Gauye, Romain Ollier, Damien Névoltris는 AC Immune의 �
 
 1.	Walsh G (2018) Biopharmaceutical benchvectors. BMC Biotechnol 4:16. https://doi.
 org/10.1186/1472-6750-4-16
-	 8.	Lozano 
-G, 
-Martinez-Salas 
-E 
-(2015) 
-Structural insights into viral IRES-dependent 
-translation mechanisms. Curr Opin Virol 
-12:113–120. 
+	 8.	Lozano
+G,
+Martinez-Salas
+E
+(2015)
+Structural insights into viral IRES-dependent
+translation mechanisms. Curr Opin Virol
+12:113–120.
 https://doi.org/10.1016/j.
 coviro.2015.04.008
 	 9.	Abdullah SW, Wu J, Wang X, Guo H, Sun
@@ -8002,70 +7991,70 @@ marks 2018. Nat Biotechnol 36(12):1136–
 1145. https://doi.org/10.1038/nbt.4305
 	 2.	Szkodny AC, Lee KH (2022) Biopharmaceutical
 
-manufacturing: historical perspectives and 
-future directions. Annu Rev Chem Biomol 
+manufacturing: historical perspectives and
+future directions. Annu Rev Chem Biomol
 Eng 13:141–165. https://doi.org/10.1146/
 annurev-chembioeng-092220-125832
 	 3.	Bates A, Power CA (2019) David vs. Goliath:
 
-S (2023) Advances and breakthroughs in 
-IRES-directed 
-translation 
-and 
-replication 
-of Picornaviruses. mBio 14(2):e0035823. 
+S (2023) Advances and breakthroughs in
+IRES-directed
+translation
+and
+replication
+of Picornaviruses. mBio 14(2):e0035823.
 https://doi.org/10.1128/mbio.00358-23
 	10.	Pestova TV, Kolupaeva VG, Lomakin IB,
 
-The structure, function, and clinical prospects of antibody fragments. Antibodies 
+The structure, function, and clinical prospects of antibody fragments. Antibodies
 (Basel) 8(2):28. https://doi.org/10.3390/
-antib8020028 
+antib8020028
 	 4.	Yeo JHM, Mariati, Yang Y (2018) An IRES-
 
-Pilipenko EV, Shatsky IN, Agol VI, Hellen 
-CU (2001) Molecular mechanisms of translation initiation in eukaryotes. Proc Natl Acad 
+Pilipenko EV, Shatsky IN, Agol VI, Hellen
+CU (2001) Molecular mechanisms of translation initiation in eukaryotes. Proc Natl Acad
 Sci USA 98(13):7029–7036. https://doi.
 org/10.1073/pnas.111145798
 	11.	Li J, Zhang C, Jostock T, Dubel S (2007)
 
-mediated 
-tricistronic 
-vector 
-for 
-efficient 
-generation of stable, high-level monoclonal 
-antibody producing CHO DG44 cell lines. 
+mediated
+tricistronic
+vector
+for
+efficient
+generation of stable, high-level monoclonal
+antibody producing CHO DG44 cell lines.
 Methods Mol Biol 1827:335–349. https://
 doi.org/10.1007/978-1-4939-8648-4_17
-	 5.	Pelletier J, Sonenberg N (1988) Internal iniAnalysis of IgG heavy chain to light chain ratio 
-with mutant Encephalomyocarditis virus internal ribosome entry site. Protein Eng Des Sel 
+	 5.	Pelletier J, Sonenberg N (1988) Internal iniAnalysis of IgG heavy chain to light chain ratio
+with mutant Encephalomyocarditis virus internal ribosome entry site. Protein Eng Des Sel
 20(10):491–496. https://doi.org/10.1093/
 protein/gzm038
 	12.	Ho SC, Koh EY, van Beers M, Mueller M, Wan
 
-tiation of translation of eukaryotic MRNA 
-directed by a sequence derived from poliovirus 
+tiation of translation of eukaryotic MRNA
+directed by a sequence derived from poliovirus
 RNA. Nature 334(6180):320–325. https://
 doi.org/10.1038/334320a0
-	 6.	Bochkov 
-YA, 
-Palmenberg 
-AC 
-(2006) 
-Translational efficiency of EMCV IRES in bicistronic vectors is dependent upon IRES sequence 
+	 6.	Bochkov
+YA,
+Palmenberg
+AC
+(2006)
+Translational efficiency of EMCV IRES in bicistronic vectors is dependent upon IRES sequence
 and gene location. Biotechniques 41(3):283–
-284. https://doi.org/10.2144/000112243 
+284. https://doi.org/10.2144/000112243
 	 7.	Douin V, Bornes S, Creancier L, Rochaix P,
 
-C, Teo G, Song Z, Tong YW, Bardor M, Yang 
-Y (2013) Control of IgG LC:HC ratio in stably 
-transfected CHO cells and study of the impact 
-on expression, aggregation, glycosylation and 
+C, Teo G, Song Z, Tong YW, Bardor M, Yang
+Y (2013) Control of IgG LC:HC ratio in stably
+transfected CHO cells and study of the impact
+on expression, aggregation, glycosylation and
 conformational stability. J Biotechnol 165
 (3–4):157–166. https://doi.org/10.1016/j.
 jbiotec.2013.03.019
 
-Favre G, Prats AC, Couderc B (2004) Use 
+Favre G, Prats AC, Couderc B (2004) Use
 and comparison of different internal ribosomal entry sites (IRES) in tricistronic retroviral
 
 ## 제11장 단백질-단백질 상호작용 분석을 위한 Biacore 활용 지침 최신 개정판
@@ -8074,15 +8063,15 @@ Hui Ma, Stephen Hearty, Paul Leonard, Richard O’Kennedy
 
 ### 초록
 
-거대 분자 상호작용을 연구하기 위한 광학 바이오센서의 활용은 이제 잠재적 치료제 및 진단 시약의 생물물리학적 특성을 규명하는 데 필수적인 기술로 자리 잡았다. 실제로 Cytiva(2025, Key-SPR-applications)에 따르면 지금까지 50,000편이 넘는 Biacore 관련 논문이 발표되었으며, 그 방대한 양과 다양성은 이제 막 Biacore를 시작하는 연구자가 지식을 축적하고 파악하는 데 상당한 부담을 안겨 준다. 본 장은 독자가 Biacore에서 반응속도론(kinetic) 실험을 준비, 설계 및 효율적으로 수행하는 데 필요한 도구를 제공하도록 구성되었다. 본 문서는 Biacore 사용자를 위한 기본 이론, 시스템 유지보수 및 분석 설정을 안내하는 동시에, Biacore 기반 연구에 유용한 실용적인 팁을 제공하도록 작성되었다. 반응속도론 기반의 수많은 스크리닝 분석은 분석에 앞서 철저한 시료 준비와 정제를 요구한다. 이러한 절차를 명확히 보여 주기 위해 본 프로토콜에서는 항체 친화성 포획(antibody affinity capture) 방식을 활용하여 정제되지 않은 조 세균 용해물로부터 단일 사슬 가변 단편(scFv) 항체 단편의 반응속도론적 특성을 규명하는 과정을 설명한다. 여기서는 반응속도론 분석에 앞서 항-HA 태그 단일클론항체가 고정화된 표면에 HA-태그 scFv 항체 단편을 포획하는 과정을 구체적으로 기술하지만, 이러한 방법론은 보편적으로 적용 가능하며 실질적으로 모든 친화성 쌍과 대부분의 Biacore 시스템에 활용될 수 있다.
+거대 분자 상호작용을 연구하기 위한 광학 바이오센서의 활용은 이제 잠재적 치료제 및 진단 시약의 생물물리학적 특성을 규명하는 데 필수적인 기술로 자리 잡았다. 실제로 Cytiva(2025, Key-SPR-applications)에 따르면 지금까지 50,000편이 넘는 Biacore 관련 논문이 발표되었으며 그 방대한 양과 다양성은 이제 막 Biacore를 시작하는 연구자가 지식을 축적하고 파악하는 데 상당한 부담을 안겨 준다. 본 장은 독자가 Biacore에서 반응속도론(kinetic) 실험을 준비, 설계 및 효율적으로 수행하는 데 필요한 도구를 제공하도록 구성되었다. 본 문서는 Biacore 사용자를 위한 기본 이론, 시스템 유지보수 및 분석 설정을 안내하는 동시에, Biacore 기반 연구에 유용한 실용적인 팁을 제공하도록 작성되었다. 반응속도론 기반의 수많은 스크리닝 분석은 분석에 앞서 철저한 시료 준비와 정제를 요구한다. 이러한 절차를 명확히 보여 주기 위해 본 프로토콜에서는 항체 친화성 포획(antibody affinity capture) 방식을 활용하여 정제되지 않은 조 세균 용해물로부터 단일 사슬 가변 단편(scFv) 항체 단편의 반응속도론적 특성을 규명하는 과정을 설명한다. 여기서는 반응속도론 분석에 앞서 항-HA 태그 단일클론항체가 고정화된 표면에 HA-태그 scFv 항체 단편을 포획하는 과정을 구체적으로 기술하지만 이러한 방법론은 보편적으로 적용 가능하며 실질적으로 모든 친화성 쌍과 대부분의 Biacore 시스템에 활용될 수 있다.
 
 핵심어 항체, 표면 플라즈몬 공명(SPR), Biacore, 반응속도론, 바이오센서, 분석, 단백질–단백질 상호작용
 
 ### 1  서론
 
-단백질 발굴 및 항체 생산 방법론 모두에서 최근 이루어진 발전은 분자 수준에서 단백질–단백질 상호작용을 신속하게 연구할 수 있는 방법에 대해 전례 없는 수요를 창출하였다. 이 기간 동안 Biacore 시스템과 같은 표면 플라즈몬 공명(SPR) 바이오센서 [1, 2]는 단백질 특성 규명 및 결합 상호작용 연구의 표준 도구로 함께 발전해 왔다. 성숙기에 접어든 이러한 바이오센서 시장의 잠재력은 학술 연구 기관, 제약 및 식품 산업 전반에서 SPR 기반 분석의 도입이 증가하고 있는 점 [3–5], SPR 기반 센싱 기술을 활용한 출판물의 양과 다양성 [1–6], 그리고 Meso Scale Discovery(MSD), Kinetic Exclusion Assay(KinExA), 용액 기반 열량 측정, Carterra LSA, ForteBio Octet Red384, Octet RED96, IBIS MX96 등과의 비교 연구에서 도출된 Biacore 데이터의 뛰어난 품질을 통해 명백히 입증된다 [7–13]. Biacore 기반 바이오센서는 포유류 세포 [14–16], 세균 [17–22], 바이러스 [23], 단백질 [24–27], 독소 [28, 29] 및 햅텐 [30–32] 분석에 널리 활용되어 왔으나, 항체의 특성 규명 및 선별이 단연 가장 보편적인 응용 분야이다 [33–38].
+단백질 발굴 및 항체 생산 방법론 모두에서 최근 이루어진 발전은 분자 수준에서 단백질–단백질 상호작용을 신속하게 연구할 수 있는 방법에 대해 전례 없는 수요를 창출하였다. 이 기간 동안 Biacore 시스템과 같은 표면 플라즈몬 공명(SPR) 바이오센서 [1, 2]는 단백질 특성 규명 및 결합 상호작용 연구의 표준 도구로 함께 발전해 왔다. 성숙기에 접어든 이러한 바이오센서 시장의 잠재력은 학술 연구 기관, 제약 및 식품 산업 전반에서 SPR 기반 분석의 도입이 증가하고 있는 점 [3–5], SPR 기반 센싱 기술을 활용한 출판물의 양과 다양성 [1–6], 그리고 Meso Scale Discovery(MSD), Kinetic Exclusion Assay(KinExA), 용액 기반 열량 측정, Carterra LSA, ForteBio Octet Red384, Octet RED96, IBIS MX96 등과의 비교 연구에서 도출된 Biacore 데이터의 뛰어난 품질을 통해 명백히 입증된다 [7–13]. Biacore 기반 바이오센서는 포유류 세포 [14–16], 세균 [17–22], 바이러스 [23], 단백질 [24–27], 독소 [28, 29] 및 햅텐 [30–32] 분석에 널리 활용되어 왔으나 항체의 특성 규명 및 선별이 단연 가장 보편적인 응용 분야이다 [33–38].
 
-SPR은 금속 박막–액체 경계면에서 일어나는 빛의 전반사(total internal reflection) 결과로 나타나는 광학적 현상이다. 전반사 조건 하에서 입사광은 금박막 내의 플라즈몬을 여기시키며, 이 현상이 발생하는 각도(SPR 각도)는 용액의 굴절률 변화에 매우 민감하다. Biacore 바이오센서는 칩 표면의 질량 변화에 따른 SPR 각도의 이동을 측정하므로 표지(label)를 사용하지 않고도 단백질–단백질 상호작용을 실시간으로 검출하고 측정할 수 있다. 수용성 일가 분석물질(A)과 고정화된 일가 리간드(B) 사이의 생체분자 상호작용에 대한 가장 기본적인 설명은 다음과 같이 나타낼 수 있다:
+SPR은 금속 박막–액체 경계면에서 일어나는 빛의 전반사(total internal reflection) 결과로 나타나는 광학적 현상이다. 전반사 조건 하에서 입사광은 금박막 내의 플라즈몬을 여기시키며 이 현상이 발생하는 각도(SPR 각도)는 용액의 굴절률 변화에 매우 민감하다. Biacore 바이오센서는 칩 표면의 질량 변화에 따른 SPR 각도의 이동을 측정하므로 표지(label)를 사용하지 않고도 단백질–단백질 상호작용을 실시간으로 검출하고 측정할 수 있다. 수용성 일가 분석물질(A)과 고정화된 일가 리간드(B) 사이의 생체분자 상호작용에 대한 가장 기본적인 설명은 다음과 같이 나타낼 수 있다:
 
 ≓
 
@@ -8237,11 +8226,11 @@ D
 
 3  방법
 
-다양한 기기를 사용한 수많은 센서그램, 분석 형식 및 상세 프로토콜이 문헌에 기술되어 있으나 [41–45], Biacore 기술을 사용한 항체/항원 복합체 분석은 일반적으로 센서 칩 표면에 한쪽 상호작용 물질(비교적 순수한 형태)을 고정화한 다음 두 번째 상호작용 물질을 주입하는 방식을 요구하며, 결합 속도 상수 ka의 계산을 위해서는 주입하는 물질의 농도를 정확히 알아야 한다. 친화성 기반 고정화(친화성 포획) [24–28]는 표면 재생과 항체의 배향 정렬을 용이하게 하는 대안적 형식이다 [46]. 기본적으로 본 장에서 설명하는 친화성 기반 고정화 프로토콜은 분석물질 주입 전에 재조합 scFv 항체 단편을 표면에 가역적으로 고정하기 위해 고친화성 리간드(항-HA 태그 단일클론항체)를 비가역적으로 고정화(아민 커플링)하는 과정을 포함한다. scFv 항체 포획의 재현성이 보장된다면 각 결합 주기 후 scFv 항체 단편을 교체(재생)함으로써 항체 결합 활성의 손실을 방지할 수 있다(표면 재생에 관한 3.4절 참조).
+다양한 기기를 사용한 수많은 센서그램, 분석 형식 및 상세 프로토콜이 문헌에 기술되어 있으나 [41–45], Biacore 기술을 사용한 항체/항원 복합체 분석은 일반적으로 센서 칩 표면에 한쪽 상호작용 물질(비교적 순수한 형태)을 고정화한 다음 두 번째 상호작용 물질을 주입하는 방식을 요구하며 결합 속도 상수 ka의 계산을 위해서는 주입하는 물질의 농도를 정확히 알아야 한다. 친화성 기반 고정화(친화성 포획) [24–28]는 표면 재생과 항체의 배향 정렬을 용이하게 하는 대안적 형식이다 [46]. 기본적으로 본 장에서 설명하는 친화성 기반 고정화 프로토콜은 분석물질 주입 전에 재조합 scFv 항체 단편을 표면에 가역적으로 고정하기 위해 고친화성 리간드(항-HA 태그 단일클론항체)를 비가역적으로 고정화(아민 커플링)하는 과정을 포함한다. scFv 항체 포획의 재현성이 보장된다면 각 결합 주기 후 scFv 항체 단편을 교체(재생)함으로써 항체 결합 활성의 손실을 방지할 수 있다(표면 재생에 관한 3.4절 참조).
 
-실험 설계와 무관하게 바이오센서 데이터의 품질은 항상 사용되는 시약의 품질에 직접적으로 좌우된다 [47]. 조 추출물(crude matrix)로부터 항체의 순위를 매기기 위해 포획 분석을 사용할 수 있지만 [27], 분석물질은 특성 규명이 잘 되어 있어야 하고(정확한 농도를 알고 있어야 함), 고순도(>95%)여야 하며, 우수한 무결성(응집체가 없는 기능성 상태)을 가져야 하고, 1:1 상호작용 연구의 경우 일가(monovalent)여야 한다. Biacore 사용자는 장비 준비에 철저해야 하며(3.1절에서 논의), 상호작용 쌍에 적합한 분석 설정을 선택하는 데 시간을 투자하고(참고 2 참조), 비특이적 결합과 같은 인공산물(artifact)을 배제하도록 노력해야 하며(참고 3 참조), 세척(참고 4 참조) 및 재생 단계(참고 5 참조)의 영향을 평가하고, 항상 시료 반복 시험군을 포함해야 한다(참고 6 참조).
+실험 설계와 무관하게 바이오센서 데이터의 품질은 항상 사용되는 시약의 품질에 직접적으로 좌우된다 [47]. 조 추출물(crude matrix)로부터 항체의 순위를 매기기 위해 포획 분석을 사용할 수 있지만 [27], 분석물질은 특성 규명이 잘 되어 있어야 하고(정확한 농도를 알고 있어야 함), 고순도(>95%)여야 하며 우수한 무결성(응집체가 없는 기능성 상태)을 가져야 하고 1:1 상호작용 연구의 경우 일가(monovalent)여야 한다. Biacore 사용자는 장비 준비에 철저해야 하며(3.1절에서 논의), 상호작용 쌍에 적합한 분석 설정을 선택하는 데 시간을 투자하고(참고 2 참조), 비특이적 결합과 같은 인공산물(artifact)을 배제하도록 노력해야 하며(참고 3 참조), 세척(참고 4 참조) 및 재생 단계(참고 5 참조)의 영향을 평가하고 항상 시료 반복 시험군을 포함해야 한다(참고 6 참조).
 
-본 장에 기술된 방법은 Biacore 3000 및 Biacore X100 장비에서 수행되었으나, 사용 기종에 관계없이 고품질 데이터를 생성하기 위해서는 적절하고 정기적인 시스템 유지보수가 필수적이다. Biacore 핸드북에 나열된 “Desorb” 및 “Sanitize” 유지보수 프로토콜을 수행한 뒤 [40], 새로운 CM5 센서 칩의 사전 조절(preconditioning)을 진행할 것을 권장한다.
+본 장에 기술된 방법은 Biacore 3000 및 Biacore X100 장비에서 수행되었으나 사용 기종에 관계없이 고품질 데이터를 생성하기 위해서는 적절하고 정기적인 시스템 유지보수가 필수적이다. Biacore 핸드북에 나열된 “Desorb” 및 “Sanitize” 유지보수 프로토콜을 수행한 뒤 [40], 새로운 CM5 센서 칩의 사전 조절(preconditioning)을 진행할 것을 권장한다.
 
 #### 3.1  장비 세척 및 표면 준비
 
@@ -8257,9 +8246,9 @@ D
 
 6.	 장비의 유지보수 칩을 언도킹하고 새로운 CM5 센서 칩을 도킹한다. 러닝 완충액으로 칩 프라임을 3회 수행한다.
 
-7.	 장비 유속을 100 μL/min으로 설정하고, 100 mM HCl, 50 mM NaOH 및 0.5% (w/v) SDS를 각각 주입당 10 s 동안 2회 연속 주입하여 칩의 사전 조절(preconditioning)을 진행한다.
+7.	 장비 유속을 100 μL/min으로 설정하고 100 mM HCl, 50 mM NaOH 및 0.5% (w/v) SDS를 각각 주입당 10 s 동안 2회 연속 주입하여 칩의 사전 조절(preconditioning)을 진행한다.
 
-낮은 이온 강도의 완충액은 양전하를 띤 단백질(단백질의 등전점(pI)보다 낮은 pH를 갖는 저이온 완충액 내 단백질)이 음전하를 띤 덱스트란 표면에 정전기적으로 흡착되도록 유도하여, 후속 고정화를 위한 센서 표면으로의 단백질 “사전 농축(preconcentration)”을 극대화하고 이에 따라 고정화 리간드의 잠재적 수율을 높인다. 생체 성분의 양성자화된 아민기와 칩 표면의 음전하를 띤 카복실기 사이의 정전기적 결합은 pH를 단백질의 등전점(pI) 이하로 조정함으로써 촉진된다. 따라서 10 mM 아세트산나트륨과 같은 저이온 강도 완충액에서 다양한 pH 범위로 단백질 용액을 준비하고, 이 용액들을 유도체화되지 않은(underivatized) 칩 표면 위로 통과시키며 정전기적 결합 정도를 모니터링해야 한다. 유도체화되지 않은 표면 위로 충분한 단백질 사전 농축이 관찰되는 가장 높은 pH(참고 8 참조)를 고정화 pH로 선택해야 한다. 사용자 선호도에 따라 아래 설명된 방법은 수동 작동 기능, 애플리케이션 마법사 또는 메서드 제어 기능을 사용하여 수행할 수 있다.
+낮은 이온 강도의 완충액은 양전하를 띤 단백질(단백질의 등전점(pI)보다 낮은 pH를 갖는 저이온 완충액 내 단백질)이 음전하를 띤 덱스트란 표면에 정전기적으로 흡착되도록 유도하여, 후속 고정화를 위한 센서 표면으로의 단백질 “사전 농축(preconcentration)”을 극대화하고 이에 따라 고정화 리간드의 잠재적 수율을 높인다. 생체 성분의 양성자화된 아민기와 칩 표면의 음전하를 띤 카복실기 사이의 정전기적 결합은 pH를 단백질의 등전점(pI) 이하로 조정함으로써 촉진된다. 따라서 10 mM 아세트산나트륨과 같은 저이온 강도 완충액에서 다양한 pH 범위로 단백질 용액을 준비하고 이 용액들을 유도체화되지 않은(underivatized) 칩 표면 위로 통과시키며 정전기적 결합 정도를 모니터링해야 한다. 유도체화되지 않은 표면 위로 충분한 단백질 사전 농축이 관찰되는 가장 높은 pH(참고 8 참조)를 고정화 pH로 선택해야 한다. 사용자 선호도에 따라 아래 설명된 방법은 수동 작동 기능, 애플리케이션 마법사 또는 메서드 제어 기능을 사용하여 수행할 수 있다.
 
 #### 3.2  리간드 사전 농축
 
@@ -8271,17 +8260,17 @@ D
 
 4.	 사전 농축 반응의 크기와 기울기를 평가하고(그림 1 참조) 원하는 리간드 밀도를 달성할 수 있는지 확인한다. 원하는 고정화 수준을 달성할 수 있는 가장 온화한 pH 조건을 사용한다.
 
-CM5 센서 칩 표면에 리간드를 고정화하는 과정은 표면 활성화, 리간드 사전 농축/고정화, 그리고 최종 표면 비활성화 단계를 포함한다. 커플링에 사용 가능한 잔기에 따라 CM 덱스트란 표면에 리간드를 커플링하기 위한 다양한 고정화 화학법이 존재하지만, 가장 보편적으로 사용되는 전략은 EDC(N-에틸-N′-(다이메틸아미노프로필)카보다이이미드) 및 NHS(N-하이드록시석신이미드) 화학법이다. 카보다이이미드 EDC를 사용하면 NHS 존재 하에 CM 덱스트란 카복실기를 활성 에스터 작용기로 변환할 수 있다. 그런 다음 표면의 NHS 에스터는 단백질 내 적절한 아미노기와 반응할 수 있으며, 1 M 에탄올아민-HCl(pH 8.5) 주입을 통해 표면을 비활성화(capping)한다. 이는 또한 단백질과 CM-덱스트란(카복시메틸 덱스트란 나트륨염) 사이의 정전기적 인력을 줄여 비공유 결합된 단백질을 제거하는 역할도 한다.
+CM5 센서 칩 표면에 리간드를 고정화하는 과정은 표면 활성화, 리간드 사전 농축/고정화, 그리고 최종 표면 비활성화 단계를 포함한다. 커플링에 사용 가능한 잔기에 따라 CM 덱스트란 표면에 리간드를 커플링하기 위한 다양한 고정화 화학법이 존재하지만 가장 보편적으로 사용되는 전략은 EDC(N-에틸-N′-(다이메틸아미노프로필)카보다이이미드) 및 NHS(N-하이드록시석신이미드) 화학법이다. 카보다이이미드 EDC를 사용하면 NHS 존재 하에 CM 덱스트란 카복실기를 활성 에스터 작용기로 변환할 수 있다. 그런 다음 표면의 NHS 에스터는 단백질 내 적절한 아미노기와 반응할 수 있으며 1 M 에탄올아민-HCl(pH 8.5) 주입을 통해 표면을 비활성화(capping)한다. 이는 또한 단백질과 CM-덱스트란(카복시메틸 덱스트란 나트륨염) 사이의 정전기적 인력을 줄여 비공유 결합된 단백질을 제거하는 역할도 한다.
 
 #### 3.3  고정화
 
 ![](images/fig_p259_1_18019.png)
 
-그림 1 CM-덱스트란 센서 칩 표면과 정전기적으로 상호작용하는 단일클론 포획 항체의 전형적인 사전 농축 프로파일. 다양한 단계별 pH(센서그램에 표시됨)의 10 mM 아세트산나트륨 완충액 내 50 μg/mL 항체 용액을 비활성화된 CM-덱스트란 표면 위로 10 μL/min 유속으로 2 min 동안 통과시켰다. 아세트산 완충액의 낮은 이온 강도는 음전하를 띤 덱스트란 층과 양전하를 띤 단백질(즉, 등전점 이하) 사이의 정전기적 인력을 촉진한다. 사전 농축 정도는 각 시료 주입이 끝나기 직전의 반응값으로부터 측정되었으며, 150 mM NaCl을 함유하는 HBS 러닝 완충액의 이온 강도는 표면으로부터 정전기적으로 유인된 항체를 제거하기에 충분하였다. 단일클론항체를 CM-덱스트란 칩 표면에 고밀도로 고정화(> 10,000 RU)하기 위해 사용된 pH는 pH 4.5였다(비록 pH 4.8까지도 효율적인 사전 농축이 관찰되었음)
+그림 1 CM-덱스트란 센서 칩 표면과 정전기적으로 상호작용하는 단일클론 포획 항체의 전형적인 사전 농축 프로파일. 다양한 단계별 pH(센서그램에 표시됨)의 10 mM 아세트산나트륨 완충액 내 50 μg/mL 항체 용액을 비활성화된 CM-덱스트란 표면 위로 10 μL/min 유속으로 2 min 동안 통과시켰다. 아세트산 완충액의 낮은 이온 강도는 음전하를 띤 덱스트란 층과 양전하를 띤 단백질(즉, 등전점 이하) 사이의 정전기적 인력을 촉진한다. 사전 농축 정도는 각 시료 주입이 끝나기 직전의 반응값으로부터 측정되었으며 150 mM NaCl을 함유하는 HBS 러닝 완충액의 이온 강도는 표면으로부터 정전기적으로 유인된 항체를 제거하기에 충분하였다. 단일클론항체를 CM-덱스트란 칩 표면에 고밀도로 고정화(> 10,000 RU)하기 위해 사용된 pH는 pH 4.5였다(비록 pH 4.8까지도 효율적인 사전 농축이 관찰되었음)
 
 1.	 0.4 M EDC 100 μL, 0.1 M NHS 100 μL, 25 μg/mL 항-HA 태그 단일클론항체(포획 항체) 200 μL 및 1 M 에탄올아민-HCl 100 μL를 준비한다.
 
-2.	 동량의 0.4 M EDC와 0.1 M NHS를 혼합하고, 사전 농축을 진행했던 플로우 셀 2 또는 4(Biacore X100의 경우 플로우 셀 1만 사용) 위로 10 μL/min 유속으로 70 μL를 주입한다(참고 11 참조).
+2.	 동량의 0.4 M EDC와 0.1 M NHS를 혼합하고 사전 농축을 진행했던 플로우 셀 2 또는 4(Biacore X100의 경우 플로우 셀 1만 사용) 위로 10 μL/min 유속으로 70 μL를 주입한다(참고 11 참조).
 
 3.	 활성화된 표면 위로 포획 항체 150 μL를 10 μL/min 속도로 주입한다(참고 12 참조).
 
@@ -8291,7 +8280,7 @@ CM5 센서 칩 표면에 리간드를 고정화하는 과정은 표면 활성화
 
 6.	 선택 사항: 플로우 셀 1 또는 3(Biacore X100의 경우 플로우 셀 1만 사용)에 위 1–5단계를 반복하여 기준 표면을 준비하되, 3단계의 포획 항체를 25 μg/mL의 다른 비특이적 단백질로 대체한다(참고 13 참조).
 
-MCK는 결합 측정을 위한 고전적인 표준 방법이다. MCK에서는 개별 주입 후 각 분석물질 농도[0 농도의 분석물질(러닝 완충액만 주입하는 블랭크 사이클) 하나 이상 포함]를 별도의 사이클로 실행하며, 각 주입 후 표면 재생을 수행한다(그림 2a 참조). 사이클 간에 일관된 표면 성능을 유지하기 위해 충분한 재생이 필수적이다 [48, 49].
+MCK는 결합 측정을 위한 고전적인 표준 방법이다. MCK에서는 개별 주입 후 각 분석물질 농도[0 농도의 분석물질(러닝 완충액만 주입하는 블랭크 사이클) 하나 이상 포함]를 별도의 사이클로 실행하며 각 주입 후 표면 재생을 수행한다(그림 2a 참조). 사이클 간에 일관된 표면 성능을 유지하기 위해 충분한 재생이 필수적이다 [48, 49].
 
 #### 3.4  표면 재생을 동반한 다중 사이클 속도론(MCK) 또는
 
@@ -8299,17 +8288,17 @@ MCK는 결합 측정을 위한 고전적인 표준 방법이다. MCK에서는 �
 
 속도론(SCK)
 
-그럼에도 불구하고 MCK의 성공은 사이클 간 일관된 표면 특성에 좌우되므로, 적절한 재생 조건을 찾기 어려운 경우(예: 표면 재생에 필요한 조건이 리간드의 기능을 손상시키거나 비가역적으로 비활성화하는 경우)에는 MCK를 적용할 수 없다. 이러한 경우 SCK(반응속도론적 적정(kinetic titration)으로도 알려짐)를 적용할 수 있으며, 이는 단백질 및 DNA 검출에 성공적으로 적용되어 왔다 [50–52].
+그럼에도 불구하고 MCK의 성공은 사이클 간 일관된 표면 특성에 좌우되므로 적절한 재생 조건을 찾기 어려운 경우(예: 표면 재생에 필요한 조건이 리간드의 기능을 손상시키거나 비가역적으로 비활성화하는 경우)에는 MCK를 적용할 수 없다. 이러한 경우 SCK(반응속도론적 적정(kinetic titration)으로도 알려짐)를 적용할 수 있으며 이는 단백질 및 DNA 검출에 성공적으로 적용되어 왔다 [50–52].
 
 ![](images/fig_p260_1_18036.png)
 
-그림 2 a와 b로 표시된 두 개의 선 그래프로 구성된 이미지. "MCK"라는 제목의 그래프 A는 시간에 따라 피크가 증가하는 여러 곡선을 보여 주며, 0에서 400 s의 시간 범위 동안 0에서 60 RU(반응 단위)의 다양한 반응 수준을 나타낸다. "SCK"라는 제목의 그래프 B는 19, 37, 75, 150 및 300 nM로 표시된 다양한 농도에서 피크를 갖는 단일 선을 보여 주며, 0에서 2000 s의 시간 범위 동안 반응 수준 역시 0에서 60 RU 범위이다. 두 그래프 모두 시간에 따른 반응 변화를 보여 준다
+그림 2 a와 b로 표시된 두 개의 선 그래프로 구성된 이미지. "MCK"라는 제목의 그래프 A는 시간에 따라 피크가 증가하는 여러 곡선을 보여 주며 0에서 400 s의 시간 범위 동안 0에서 60 RU(반응 단위)의 다양한 반응 수준을 나타낸다. "SCK"라는 제목의 그래프 B는 19, 37, 75, 150 및 300 nM로 표시된 다양한 농도에서 피크를 갖는 단일 선을 보여 주며 0에서 2000 s의 시간 범위 동안 반응 수준 역시 0에서 60 RU 범위이다. 두 그래프 모두 시간에 따른 반응 변화를 보여 준다
 
-SCK를 실행하기 위해 리간드 위로 분석물질을 저농도에서 고농도로 순차적으로 주입한다. 각 시료 사이에는 해리나 재생 단계를 두지 않는다. 다만 가장 높은 농도인 마지막 분석물질 농도 주입 후에는 한 번의 긴 해리 단계를 둔다(그림 2b) [48, 49]. 따라서 SCK는 MCK에 비해 분석 시간이 적게 소요되며, MCK에서는 여러 번 재생되고 재적용되는 반면 SCK에서는 한 번만 적용되므로 리간드 비용을 절감할 수 있다. 그러나 SCK는 사이클 지속 시간이 길어 더 높은 안정성을 요구하기 때문에 드리프트(drift)에 더 민감하며, 이는 센서그램 분석을 더 어렵게 만들고 적절히 분석하지 않을 경우 잘못된 결과 해석으로 이어질 수 있다 [49].
+SCK를 실행하기 위해 리간드 위로 분석물질을 저농도에서 고농도로 순차적으로 주입한다. 각 시료 사이에는 해리나 재생 단계를 두지 않는다. 다만 가장 높은 농도인 마지막 분석물질 농도 주입 후에는 한 번의 긴 해리 단계를 둔다(그림 2b) [48, 49]. 따라서 SCK는 MCK에 비해 분석 시간이 적게 소요되며 MCK에서는 여러 번 재생되고 재적용되는 반면 SCK에서는 한 번만 적용되므로 리간드 비용을 절감할 수 있다. 그러나 SCK는 사이클 지속 시간이 길어 더 높은 안정성을 요구하기 때문에 드리프트(drift)에 더 민감하며 이는 센서그램 분석을 더 어렵게 만들고 적절히 분석하지 않을 경우 잘못된 결과 해석으로 이어질 수 있다 [49].
 
-MCK와 SCK 모두 장단점이 있으므로, 어떤 방법을 선택할지 결정하기 전에 가능한 모든 요소를 검토하여 신중하게 실험을 설계해야 한다. 본 장에서는 두 가지 접근법을 모두 설명한다.
+MCK와 SCK 모두 장단점이 있으므로 어떤 방법을 선택할지 결정하기 전에 가능한 모든 요소를 검토하여 신중하게 실험을 설계해야 한다. 본 장에서는 두 가지 접근법을 모두 설명한다.
 
-항체 결합 표면의 효율적이고 재현 가능한 재생은 직접 “실시간” 바이오센싱 기술에서 요구되는 재사용 가능한 센서 형식에서 매우 중요하지만, 달성하기 어려운 경우가 많다 [46]. 정확한 반응속도론 분석을 위해서는 리간드의 무결성을 유지하면서 표면을 재생하는 것이 대단히 중요하다(참고 14 참조). 표면 재생 연구는 일반적으로 적절한 재생 완충액의 탐색(재생 스카우팅)과 표면의 성능 평가(표면 성능 테스트)를 포함한다. 재생 연구의 목적은 완전히 기능하는 리간드 표면을 유지하면서 결합된 모든 분석물질을 제거하는 적절한 완충액을 찾는 것이다. 리간드 표면을 파괴하지 않기 위해 완충액 스카우팅은 항상 온화한 완충액부터 시작하여 쉽게 재생되지 않을 경우 더 가혹한 완충액으로 높여 가는 것이 권장된다. 적합한 완충액(또는 여러 완충액)이 확인되면 반복적인 결합 연구를 통해 시간에 따른 리간드 안정성에 미치는 영향을 평가하여 반응속도론 연구에 적합한지 결정한다(즉, 연구 기간 동안 완전히 활성화된 표면을 유지하는가?). 다수의 분석물질을 스크리닝할 때 포획 반응속도론 실험은 광범위한 분석물질 친화도로 인해 재생에 서로 다른 완충액 조건이 요구될 수 있는 직접 결합 연구에 비해 단 하나의 결합 상호작용(포획 리간드 결합 상호작용) 조건만 요구되므로 재생 연구를 단순화한다.
+항체 결합 표면의 효율적이고 재현 가능한 재생은 직접 “실시간” 바이오센싱 기술에서 요구되는 재사용 가능한 센서 형식에서 매우 중요하지만 달성하기 어려운 경우가 많다 [46]. 정확한 반응속도론 분석을 위해서는 리간드의 무결성을 유지하면서 표면을 재생하는 것이 대단히 중요하다(참고 14 참조). 표면 재생 연구는 일반적으로 적절한 재생 완충액의 탐색(재생 스카우팅)과 표면의 성능 평가(표면 성능 테스트)를 포함한다. 재생 연구의 목적은 완전히 기능하는 리간드 표면을 유지하면서 결합된 모든 분석물질을 제거하는 적절한 완충액을 찾는 것이다. 리간드 표면을 파괴하지 않기 위해 완충액 스카우팅은 항상 온화한 완충액부터 시작하여 쉽게 재생되지 않을 경우 더 가혹한 완충액으로 높여 가는 것이 권장된다. 적합한 완충액(또는 여러 완충액)이 확인되면 반복적인 결합 연구를 통해 시간에 따른 리간드 안정성에 미치는 영향을 평가하여 반응속도론 연구에 적합한지 결정한다(즉, 연구 기간 동안 완전히 활성화된 표면을 유지하는가?). 다수의 분석물질을 스크리닝할 때 포획 반응속도론 실험은 광범위한 분석물질 친화도로 인해 재생에 서로 다른 완충액 조건이 요구될 수 있는 직접 결합 연구에 비해 단 하나의 결합 상호작용(포획 리간드 결합 상호작용) 조건만 요구되므로 재생 연구를 단순화한다.
 
 3.4.1  표면 재생을 동반한 MCK
 
@@ -8321,7 +8310,7 @@ MCK와 SCK 모두 장단점이 있으므로, 어떤 방법을 선택할지 결�
 
 ![](images/fig_p262_1_18122.png)
 
-그림 3 온화한 완충액 조건부터 가혹한 조건(그래프에 표시됨)으로 재생된 반복적인 scFv 용해물 결합 사이클을 사용한 항-HA 태그 항체 표면 성능 연구. 각 완충액에 대해 6회의 결합 사이클을 수행하였으며, 기준선(사각형)과 결합 반응(다이아몬드)을 측정하였다. 10 mM 글라이신-HCl, pH 1.5가 안정적인 기준선과 반복적인 결합을 제공하는 가장 효과적인 완충액으로 확인되었다
+그림 3 온화한 완충액 조건부터 가혹한 조건(그래프에 표시됨)으로 재생된 반복적인 scFv 용해물 결합 사이클을 사용한 항-HA 태그 항체 표면 성능 연구. 각 완충액에 대해 6회의 결합 사이클을 수행하였으며 기준선(사각형)과 결합 반응(다이아몬드)을 측정하였다. 10 mM 글라이신-HCl, pH 1.5가 안정적인 기준선과 반복적인 결합을 제공하는 가장 효과적인 완충액으로 확인되었다
 
 3.	 가장 온화한 완충액부터 시작하여 재생 완충액 15 μL를 30 μL/min 속도로 주입한다.
 
@@ -8406,15 +8395,15 @@ SCK의 경우 블랭크 사이클에 시료 사이클과 동일한 횟수의 영
 
 (iii)	리간드 고정화 표면의 특성을 모방하기 위해 비활성 리간드(일반적으로 단백질)를 고정화하기.
 
-대부분의 경우 미처리 기준 표면은 수정되지 않은 표면과 시료 간의 상호작용에 대한 음성 대조군을 제공하므로 항체 및 항원 상호작용 분석에 충분할 수 있다. 배경 노이즈가 높은 경우 카복시메틸 덱스트란 표면의 음전하 밀도를 최소화하기 위해 기준 표면을 활성화(EDC/NHS 사용)한 후 비활성화(아민 커플링의 경우 에탄올아민 사용)할 수 있다. 이것으로 해결되지 않으면 기준 표면에 비특이적 리간드(예: 항체 또는 단백질)를 고정화하여 리간드 고정화 표면과 가장 유사한 표면을 생성할 수 있으며, 일반적으로 이것이 가장 적절한 표면으로 간주된다.
+대부분의 경우 미처리 기준 표면은 수정되지 않은 표면과 시료 간의 상호작용에 대한 음성 대조군을 제공하므로 항체 및 항원 상호작용 분석에 충분할 수 있다. 배경 노이즈가 높은 경우 카복시메틸 덱스트란 표면의 음전하 밀도를 최소화하기 위해 기준 표면을 활성화(EDC/NHS 사용)한 후 비활성화(아민 커플링의 경우 에탄올아민 사용)할 수 있다. 이것으로 해결되지 않으면 기준 표면에 비특이적 리간드(예: 항체 또는 단백질)를 고정화하여 리간드 고정화 표면과 가장 유사한 표면을 생성할 수 있으며 일반적으로 이것이 가장 적절한 표면으로 간주된다.
 
 2.	 Biacore에서 결합 분석을 설계할 때 상호작용 물질 중 하나는 일반적으로 표면에 포획되거나 고정화되고(리간드), 다른 상호작용 물질은 표면 위를 통과한다(분석물질). 친화성 쌍 중 어느 상호작용 물질을 고정화할지는 안정성(고정화 및 재생이 기능에 미치는 영향), 비특이적 결합(NSB) 성향(pI가 높은 단백질은 덱스트란 표면에 NSB를 보이는 경향이 있어 리간드로 사용하는 것이 좋음), 가수(valency, 가능하면 항상 일가 분자를 분석물질로 사용), 크기(우수한 실험 설계를 통해 최신 Biacore 1 시리즈 기기(예: Biacore X100)는 100 Da만큼 작은 분석물질의 결합 반응도 측정할 수 있지만 더 큰 분자가 분석물질로 선호됨)에 따라 달라진다 [53].
 
 3.	 많은 생물학적 재료가 종종 센서 표면에 결합하는 경향을 보일 수 있으므로 분석 설정 전에 NSB 평가가 필요하다. 이는 분석에 사용될 최고 농도로 각 시약을 블랭크 표면 위로 개별 주입함으로써 간단히 수행할 수 있다. NSB가 높은 경우 실험 완충액 변경을 고려하거나(즉, 시료 완충액에 12 mg/mL CM 덱스트란과 12 mg/mL BSA를 첨가하면 NSB를 줄이는 데 도움이 됨), 센서 칩 화학을 변경(다른 센서 칩 유형을 사용하거나 아민 커플링 후 에탄올아민 대신 에틸렌다이아민으로 비활성화 고려)하는 것을 고려한다.
 
-4.	 반응속도론 분석, 특히 직접 결합 연구(즉, 포획 단계를 거치지 않는 연구)는 결합 사이클 사이에 이월되는 소량의 재생 완충액으로 인해 복잡해질 수 있으며, 이는 시료 플러그를 오염시키고 다음 결합 반응에 영향을 미칠 수 있다. 사이클 사이에 세척 단계와 완충액 주입을 수행하면 이를 배제하는 데 도움이 될 수 있다.
+4.	 반응속도론 분석, 특히 직접 결합 연구(즉, 포획 단계를 거치지 않는 연구)는 결합 사이클 사이에 이월되는 소량의 재생 완충액으로 인해 복잡해질 수 있으며 이는 시료 플러그를 오염시키고 다음 결합 반응에 영향을 미칠 수 있다. 사이클 사이에 세척 단계와 완충액 주입을 수행하면 이를 배제하는 데 도움이 될 수 있다.
 
-5.	 결합된 분석물질을 완전히 제거하면서 리간드 기능을 유지하는 것은 재현 가능한 반응속도론 실험에 필수적이며, 올바른 조건을 탐색하는 데 들이는 상당한 노력은 얻어지는 반응속도론 데이터의 품질로 보답받게 된다.
+5.	 결합된 분석물질을 완전히 제거하면서 리간드 기능을 유지하는 것은 재현 가능한 반응속도론 실험에 필수적이며 올바른 조건을 탐색하는 데 들이는 상당한 노력은 얻어지는 반응속도론 데이터의 품질로 보답받게 된다.
 
 6.	 분석의 반복성, 재생 단계 및 시간에 따른 리간드 활성을 입증하기 위해 반복 분석(중복 또는 3중)과 분석물질 무작위화가 필요하다.
 
@@ -8438,154 +8427,154 @@ SCK의 경우 블랭크 사이클에 시료 사이클과 동일한 횟수의 영
 
 16.	 연구에 사용된 최고 농도 이상의 농도로 HA-태그 scFv 항체를 주입한다. 이는 고발현 클론의 스톡 용해물일 수 있다.
 
-17.	 일반적인 규칙으로, 반응속도론 연구에는 0.1에서 10배 KD 범위의 다중 분석물질 농도를 사용해야 하며, 최소 하나 이상(가급적 더 많이)의 농도를 중복으로 수행해야 한다. 우리 경험상 면역 항체 라이브러리에서 엄격하게 선별된(시험관 내 친화도 성숙 단계를 포함하지 않음) 항체 클론의 친화도는 일반적으로 약 50에서 0.5 nM 범위이다. 따라서 고처리량 스크리닝 실행에서 모든 클론에 대해 “신뢰성 있게 측정될 수 있는” [39] 분석물질 농도 범위를 선택하는 것은 사용자가 설정한 스크리닝 기준에 따라 달라진다(즉, 상세한 반응속도론 분석이 필요한 경우 광범위한 농도를 분석해야 하며 신뢰성 있게 측정될 수 있는 농도가 곡선 피팅 및 통계 분석에 사용된다. 이상적으로 최저 농도는 측정 가능한 반응을 제공하고 최고 농도는 정지 상태(steady-state)에 도달한다. 주입 시간을 연장하면 최고 농도가 정지 상태에 접근하도록 할 수 있다 [49]. 그러나 실험 목적이 많은 수의 클론을 속도론적으로 순위 매기는 것이라면 더 낮은 분석물질 농도 범위를 사용할 수 있으며 선별된 클론은 그 친화도에 더 적합한 분석물질 범위에서 재분석할 수 있다).
+17.	 일반적인 규칙으로, 반응속도론 연구에는 0.1에서 10배 KD 범위의 다중 분석물질 농도를 사용해야 하며 최소 하나 이상(가급적 더 많이)의 농도를 중복으로 수행해야 한다. 우리 경험상 면역 항체 라이브러리에서 엄격하게 선별된(시험관 내 친화도 성숙 단계를 포함하지 않음) 항체 클론의 친화도는 일반적으로 약 50에서 0.5 nM 범위이다. 따라서 고처리량 스크리닝 실행에서 모든 클론에 대해 “신뢰성 있게 측정될 수 있는” [39] 분석물질 농도 범위를 선택하는 것은 사용자가 설정한 스크리닝 기준에 따라 달라진다(즉, 상세한 반응속도론 분석이 필요한 경우 광범위한 농도를 분석해야 하며 신뢰성 있게 측정될 수 있는 농도가 곡선 피팅 및 통계 분석에 사용된다. 이상적으로 최저 농도는 측정 가능한 반응을 제공하고 최고 농도는 정지 상태(steady-state)에 도달한다. 주입 시간을 연장하면 최고 농도가 정지 상태에 접근하도록 할 수 있다 [49]. 그러나 실험 목적이 많은 수의 클론을 속도론적으로 순위 매기는 것이라면 더 낮은 분석물질 농도 범위를 사용할 수 있으며 선별된 클론은 그 친화도에 더 적합한 분석물질 범위에서 재분석할 수 있다).
 
-18.	 결합 화학량론에 대한 정보[결합 화학량론 = (분석물질 Rmax/리간드 밀도) / (분석물질 MW/리간드 MW), 여기서 MW는 분자량]는 고정화된 리간드의 무결성에 대한 지표를 제공한다. 구체적으로 화학량론이 예상보다 적다면 리간드가 일부 활성을 잃었음을 나타낼 수 있으며, 이는 무작위 고정화 커플링 화학법에서 흔히 볼 수 있는 인공산물이다 [56]. 포획 실험은 리간드 활성을 유지하는 경향이 있으므로 1:1 결합의 경우 분석물질 MW를 리간드 MW로 나누고 여기에 리간드 반응값(RU)을 곱하여 이론적 Rmax를 쉽게 계산할 수 있다. 소수의 시료를 분석할 때 원하는 Rmax를 달성하는 데 필요한 실험적 scFv 포획 수준은 포획 표면 위로 희석된 시료를 반복 주입하여 결정할 수 있다. 그러나 발현 수준에서 1000배 이상의 차이를 보이는 조 세균 용해물로부터 수백 개의 항체를 고처리량으로 스크리닝하는 경우 이는 비실용적이며, 우리 경험상 고용량 항-HA 단일클론항체 표면 위로 scFv 함유 용해물을 1/10 희석하여 2–3 min 동안 주입하는 것으로 대부분의 조류 scFv 항체 클론에 충분하다 [27].
+18.	 결합 화학량론에 대한 정보[결합 화학량론 = (분석물질 Rmax/리간드 밀도) / (분석물질 MW/리간드 MW), 여기서 MW는 분자량]는 고정화된 리간드의 무결성에 대한 지표를 제공한다. 구체적으로 화학량론이 예상보다 적다면 리간드가 일부 활성을 잃었음을 나타낼 수 있으며 이는 무작위 고정화 커플링 화학법에서 흔히 볼 수 있는 인공산물이다 [56]. 포획 실험은 리간드 활성을 유지하는 경향이 있으므로 1:1 결합의 경우 분석물질 MW를 리간드 MW로 나누고 여기에 리간드 반응값(RU)을 곱하여 이론적 Rmax를 쉽게 계산할 수 있다. 소수의 시료를 분석할 때 원하는 Rmax를 달성하는 데 필요한 실험적 scFv 포획 수준은 포획 표면 위로 희석된 시료를 반복 주입하여 결정할 수 있다. 그러나 발현 수준에서 1000배 이상의 차이를 보이는 조 세균 용해물로부터 수백 개의 항체를 고처리량으로 스크리닝하는 경우 이는 비실용적이며 우리 경험상 고용량 항-HA 단일클론항체 표면 위로 scFv 함유 용해물을 1/10 희석하여 2–3 min 동안 주입하는 것으로 대부분의 조류 scFv 항체 클론에 충분하다 [27].
 
 이해 상충
 
 저자들은 본 장의 내용과 관련하여 선언할 이해 상충이 없다.
 ### 참고문헌
 
-1.	Cytiva 
-(2025) 
-Key-SPR-applications 
-[online]. 
-Available 
-from 
+1.	Cytiva
+(2025)
+Key-SPR-applications
+[online].
+Available
+from
 https://www.
 cytivalifesciences.com/en/us/solutions/
 protein-research/Interaction-analysis-with-
 Biacore-surface-plasmon-resonance-SPR/
 Key-SPR-applications
-	 2.	Janith 
-GI, 
-Herath 
-HS, 
-Hendeniya 
-N, 
-Attygalle D, Amarasinghe DAS, Logeeshan 
-V, Wickramasinghe PMTB, Wijayasinghe YS 
-(2023) Advances in surface plasmon resonance 
-biosensors for medical diagnostics: an overview of recent developments and techniques. J 
+	 2.	Janith
+GI,
+Herath
+HS,
+Hendeniya
+N,
+Attygalle D, Amarasinghe DAS, Logeeshan
+V, Wickramasinghe PMTB, Wijayasinghe YS
+(2023) Advances in surface plasmon resonance
+biosensors for medical diagnostics: an overview of recent developments and techniques. J
 Pharm Biomed Anal Open 2:100019. https://
 doi.org/10.3390/bios12030180
 	 3.	Olaru A, Bala C, Jaffrezic-Renault N, Aboul-
 
 9.	Forest-Nault C, Koyuturk I, Gaudreault J, et
 
-al (2022) Impact of the temperature on the 
-interactions between common variants of the 
-SARS-CoV-2 receptor binding domain and the 
+al (2022) Impact of the temperature on the
+interactions between common variants of the
+SARS-CoV-2 receptor binding domain and the
 human ACE2. Sci Rep 12, 11520. https://doi.
 org/10.1038/s41598-022-15215-5
 	10.	Gauglitz G (2020) Critical assessment of
 
-relevant methods in the field of biosensors 
-with direct optical detection based on fibers and waveguides using plasmonic, resonance, and interference effects. Anal Bioanal 
-Chem 
-412(14):3317–3349. 
+relevant methods in the field of biosensors
+with direct optical detection based on fibers and waveguides using plasmonic, resonance, and interference effects. Anal Bioanal
+Chem
+412(14):3317–3349.
 https://doi.
 org/10.1007/s00216-020-02581-0
 	11.	Knowling S, Clark J, Sjuts H, Abdiche
 
-YN (2020) Direct comparison of labelfree biosensor binding kinetics obtained 
-on the Biacore 8K and the Carterra LSA. 
+YN (2020) Direct comparison of labelfree biosensor binding kinetics obtained
+on the Biacore 8K and the Carterra LSA.
 SLAS Discov 25(9):977–984. https://doi.
 org/10.1177/2472555220934814
 	12.	Li K, Huntwork RHC, Horn GQ, Alam SM,
 
-Enein HY (2015) Surface plasmon resonance 
-(SPR) biosensors in pharmaceutical analysis. 
+Enein HY (2015) Surface plasmon resonance
+(SPR) biosensors in pharmaceutical analysis.
 Crit Rev Anal Chem 45(2):97–105. https://
 doi.org/10.1080/10408347.2014.881250
 	 4.	Nevetha R, Sandhya K, Yashini M, Rajeshwari
 
-S, Mamathi CA, Nirmal TS, Sunil CK (2023) 
-Recent advances in surface plasmon resonance 
-(SPR) biosensors for food analysis: a review. 
-Crit Rev Food Sci Nutr 63(8):1055–1077. 
+S, Mamathi CA, Nirmal TS, Sunil CK (2023)
+Recent advances in surface plasmon resonance
+(SPR) biosensors for food analysis: a review.
+Crit Rev Food Sci Nutr 63(8):1055–1077.
 https://doi.org/10.1080/10408398.2021.1
 958745
 	 5.	Tiwari PB, Bencheqroun C, Lemus M, et al
 
-Tomaras GD, Dennison SM (2023) Titration 
-analysis: a tool for high throughput binding 
-kinetics data analysis for multiple label-free 
+Tomaras GD, Dennison SM (2023) Titration
+analysis: a tool for high throughput binding
+kinetics data analysis for multiple label-free
 platforms. Gates Open Res 7:107. https://doi.
 org/10.12688/gatesopenres
 	13.	Rath C, Burger J, Norval L, Kraemer SD,
 
-Gensch N, van der Kooi A, Reinemann C, 
-O'Sullivan C, Svobodova M, Roth G (2019) 
-Comparison of different label-free imaging high-throughput biosensing systems for 
-aptamer binding measurements using thrombin 
+Gensch N, van der Kooi A, Reinemann C,
+O'Sullivan C, Svobodova M, Roth G (2019)
+Comparison of different label-free imaging high-throughput biosensing systems for
+aptamer binding measurements using thrombin
 aptamers. Anal Biochem 583:113323. https://
 doi.org/10.1016/j.ab.2019.05.012
 	14.	Skottrup P, Hearty S, Frokiaer H, Leonard
 
-(2021) SPRD: a surface plasmon resonance database of common factors for better experimental 
+(2021) SPRD: a surface plasmon resonance database of common factors for better experimental
 planning. BMC Mol Cell Biol 22:17. https://
 doi.org/10.1186/s12860-021-00354-w
 	 6.	Park JH, Cho YW, Kim TH (2022) Recent
 
 advances in surface plasmon resonance sensors for sensitive optical detection of pathogens. Biosensors 12(3):180. https://doi.
-org/10.3390/bios12030180 
+org/10.3390/bios12030180
 	 7.	Brown ME, Bedinger D, Lilov A, Rathanaswami
 
-P, Hejgaard J, O'Kennedy R, Nicolaisen 
-M, Justesen AF (2007) Detection of fungal 
-spores using a generic surface plasmon resonance immunoassay. Biosens Bioelectron 
-22:2724–2729. 
+P, Hejgaard J, O'Kennedy R, Nicolaisen
+M, Justesen AF (2007) Detection of fungal
+spores using a generic surface plasmon resonance immunoassay. Biosens Bioelectron
+22:2724–2729.
 https://doi.org/10.1016/j.
 bios.2006.11.017
 	15.	Gaudreault J, Forest-Nault C, De Crescenzo
 
-P, Vásquez M, Durand S, Wallace-Moyer 
-I, Zhong L, Nett JH, Burnina I, Caffry I, 
-Lynaugh H, Sinclair M, Sun T, Bukowski J, 
-Xu Y, Abdiche YN (2020) Assessing the binding properties of the anti-PD-1 antibody landscape using label-free biosensors. PLoS One 
+P, Vásquez M, Durand S, Wallace-Moyer
+I, Zhong L, Nett JH, Burnina I, Caffry I,
+Lynaugh H, Sinclair M, Sun T, Bukowski J,
+Xu Y, Abdiche YN (2020) Assessing the binding properties of the anti-PD-1 antibody landscape using label-free biosensors. PLoS One
 15(3):e0229206. https://doi.org/10.1371/
-journal.pone.0229206 
+journal.pone.0229206
 	 8.	Drake AW, Myszka DG, Klakamp SL (2004)
 
-G, Durocher Y, Henry O (2021) On the use 
-of surface plasmon resonance-based biosensors for advanced bioprocess monitoring. 
+G, Durocher Y, Henry O (2021) On the use
+of surface plasmon resonance-based biosensors for advanced bioprocess monitoring.
 Processes 9:1996. https://doi.org/10.3390/
 pr9111996
-	16.	Wang SH, Yu JD (2016) ata for peptide-bindCharacterizing high-affinity antigen/antibody 
-complexes by kinetic- and equilibrium-based 
+	16.	Wang SH, Yu JD (2016) ata for peptide-bindCharacterizing high-affinity antigen/antibody
+complexes by kinetic- and equilibrium-based
 methods. Anal Biochem 328:35–43. https://
 doi.org/10.1016/j.ab.2003.12.025
 
-ing assay with oriented immobilization of 
-GRP78 in Biacore. Data Brief 7:1696–1699. 
+ing assay with oriented immobilization of
+GRP78 in Biacore. Data Brief 7:1696–1699.
 https://doi.org/10.1016/j.dib.2016.04.064
 
 17.	Brzozowska E, Koba M, Śmietana M, Górska S,
 
-A100. J Immunol Methods 323:172–179. 
+A100. J Immunol Methods 323:172–179.
 https://doi.org/10.1016/j.jim.2007.04.010
 	28.	McPartlin DA, Murphy C, Fitzgerald J, Ma H,
 
-Janik M, Gamian A, Bock WJ (2016) Label-free 
-Gram-negative bacteria detection using bacteriophage-adhesin-coated long-period gratings. 
+Janik M, Gamian A, Bock WJ (2016) Label-free
+Gram-negative bacteria detection using bacteriophage-adhesin-coated long-period gratings.
 Biomed Opt Express 7(3):829–840. https://
 doi.org/10.1364/BOE.7.000829
 	18.	Hearty S, Leonard P, Quinn J, O'Kennedy
 
-Regan F, O'Kennedy RJ (2019) Understanding 
-microcystin-LR antibody binding interactions 
-using in silico docking and in vitro mutagenesis. 
+Regan F, O'Kennedy RJ (2019) Understanding
+microcystin-LR antibody binding interactions
+using in silico docking and in vitro mutagenesis.
 Protein Eng Des Sel 32(12):533–542. https://
 doi.org/10.1093/protein/gzaa016
 	29.	Patel K, Halevi S, Melman P, Schwartz J, Cai S,
 
-R (2006) Production, characterisation and 
-potential application of a novel monoclonal 
-antibody for rapid identification of virulent 
-Listeria monocytogenes. J Microbiol Methods 
-66:294–312. 
+R (2006) Production, characterisation and
+potential application of a novel monoclonal
+antibody for rapid identification of virulent
+Listeria monocytogenes. J Microbiol Methods
+66:294–312.
 https://doi.org/10.1016/j.
 mimet.2005.12.009
 	19.	Leonard P, Hearty S, Quinn J, O'Kennedy R
@@ -8594,17 +8583,17 @@ Singh BR (2017) A novel surface plasmon resonance biosensor for the rapid detect
 doi.org/10.3390/bios7030032
 	30.	Chatterjee D, Lewis FJ, Sutton HJ, Kaczmarski
 
-(2004) A generic approach for the detection of 
-whole Listeria monocytogenes cells in contaminated samples using surface plasmon resonance. 
+(2004) A generic approach for the detection of
+whole Listeria monocytogenes cells in contaminated samples using surface plasmon resonance.
 Biosens Bioelectron 19:1331–1335. https://
 doi.org/10.1016/j.bios.2003.11.009
 	20.	Leonard P, Hearty S, Wyatt G, Quinn J, O'Kennedy
 
-JA, Gao X, Cai Y, McNamara HA, Jackson 
-CJ, Cockburn IA (2021) Avid binding by 
-B cells to the Plasmodium circumsporozoite protein repeat suppresses responses to 
-protective subdominant epitopes. Cell Rep 
-35(2):108996. 
+JA, Gao X, Cai Y, McNamara HA, Jackson
+CJ, Cockburn IA (2021) Avid binding by
+B cells to the Plasmodium circumsporozoite protein repeat suppresses responses to
+protective subdominant epitopes. Cell Rep
+35(2):108996.
 https://doi.org/10.1016/j.
 celrep.2021.108996
 	31.	Lacy A, Dunne L, Fitzpatrick B, Daly S, Keating
@@ -8613,124 +8602,124 @@ R (2005) Development of a surface plasmon resonance-based immunoassay for Lister
 org/10.4315/0362-028x-68.4.728
 	21.	Tang J, Guo M, Chen M, et al (2023) A
 
-G, Baxter A, Hearty S, O'Kennedy R (2006) 
-Rapid analysis of coumarins using surface plasmon resonance. J AOAC Int 89:884–892. 
+G, Baxter A, Hearty S, O'Kennedy R (2006)
+Rapid analysis of coumarins using surface plasmon resonance. J AOAC Int 89:884–892.
 https://doi.org/10.1093/jaoac/89.3.884
 	32.	Winzor DJ (2018) Interpretation of results
 
-link between STK signalling and capsular 
-polysaccharide 
-synthesis 
-in 
-Streptococcus 
+link between STK signalling and capsular
+polysaccharide
+synthesis
+in
+Streptococcus
 suis. Nat Commun 14, 2480. https://doi.
 org/10.1038/s41467-023-38210-4
 	22.	Mamer SB, Page P, Murphy M, et al (2020)
 
-from the competitive Biacore procedure for 
-characterizing immunochemical interactions 
-in solution. J Mol Recognit 31(7):e2702. 
+from the competitive Biacore procedure for
+characterizing immunochemical interactions
+in solution. J Mol Recognit 31(7):e2702.
 https://doi.org/10.1002/jmr.2702
 	33.	Shen Y, Wang Y, Jiang X, Lu L, Wang C, Luo
 
-The convergence of cell-based surface plasmon 
-resonance and biomaterials: the future of quantifying bio-molecular interactions-a review. 
+The convergence of cell-based surface plasmon
+resonance and biomaterials: the future of quantifying bio-molecular interactions-a review.
 Ann Biomed Eng 48:2078–2089. https://doi.
 org/10.1007/s10439-019-02429-4
 	23.	Yau YH, Shochat SG (2014) Analysis of affinity of
 
-W, Zhang Y, Li P, Du Z, Dai T, Wu C, Fang A, 
-Yao Y, Peng Q, Yang J (2018) Preparation and 
-characterization of a high-affinity monoclonal 
-antibody against human epididymis protein-4. 
+W, Zhang Y, Li P, Du Z, Dai T, Wu C, Fang A,
+Yao Y, Peng Q, Yang J (2018) Preparation and
+characterization of a high-affinity monoclonal
+antibody against human epididymis protein-4.
 Protein Expr Purif 141:44–51. https://doi.
 org/10.1016/j.pep.2017.09.005
 	34.	Meschendoerfer W, Gassner C, Lipsmeier F,
 
-dengue virus protein interaction using Biacore. 
+dengue virus protein interaction using Biacore.
 Methods Mol Biol 1138:271–284. https://
 doi.org/10.1007/978-1-4939-0348-1_17
 	24.	Breen JC, Martin SD, Ma H, McQuaid K,
 
-Regula JT, Moelleken J (2017) SPR-based 
-assays enable the full functional analysis of 
-bispecific molecules. J Pharm Biomed Anal 
-132:141–147. 
+Regula JT, Moelleken J (2017) SPR-based
+assays enable the full functional analysis of
+bispecific molecules. J Pharm Biomed Anal
+132:141–147.
 https://doi.org/10.1016/j.
 jpba.2016.09.028
 	35.	Conroy PJ, O'Kennedy RJ, Hearty S (2012)
 
-O'Kennedy R, Findlay BCJ (2015) Production 
+O'Kennedy R, Findlay BCJ (2015) Production
 of functional human vitamin A transporter/
 RBP receptor (STRA6) for structure determination. PLoS One 10:e0122293. https://doi.
 org/10.1371/journal.pone.0122293
 	25.	Drescher DG, Dakshnamurthy S, Drescher
 
-Cardiac troponin I: a case study in rational 
-antibody 
-design 
-for 
-human 
-diagnostics. 
+Cardiac troponin I: a case study in rational
+antibody
+design
+for
+human
+diagnostics.
 Protein Eng Des Sel 25:295–305. https://doi.
 org/10.1093/protein/gzs018
 	36.	Grasmeier MK, Weber S, Treiber M, Thaler
 
-MJ, Ramakrishnan NA (2016) Surface plasmon resonance (SPR) analysis of binding 
-interactions of inner-ear proteins. Methods 
-Mol 
-Biol 
-1427:165–187. 
+MJ, Ramakrishnan NA (2016) Surface plasmon resonance (SPR) analysis of binding
+interactions of inner-ear proteins. Methods
+Mol
+Biol
+1427:165–187.
 https://doi.
 org/10.1007/978-1-4939-3615-1_10
-	26.	Drescher DG, Drescher MJ (2023) Protein interMA, Luppa PB (2023) Surface plasmon resonance assays for the therapeutic drug monitoring of infliximab indicate clinical relevance 
-of anti-infliximab antibody binding properties. 
-Clin Chem Lab Med 8; 61(7):1255–1265. 
-https://doi.org/10.1515/cclm-2022-0949 
+	26.	Drescher DG, Drescher MJ (2023) Protein interMA, Luppa PB (2023) Surface plasmon resonance assays for the therapeutic drug monitoring of infliximab indicate clinical relevance
+of anti-infliximab antibody binding properties.
+Clin Chem Lab Med 8; 61(7):1255–1265.
+https://doi.org/10.1515/cclm-2022-0949
 	37.	Hayes CJ, Leonard P, O'Kennedy R (2012)
 
-action analysis by surface plasmon resonance. 
+action analysis by surface plasmon resonance.
 Methods Mol Biol 2652:319–344. https://
 doi.org/10.1007/978-1-0716-3147-8_19
 	27.	Leonard P, Safsten P, Hearty S, McDonnell B,
 
-Finlay W, O'Kennedy R (2007) High throughput ranking of recombinant avian scFv antibody 
+Finlay W, O'Kennedy R (2007) High throughput ranking of recombinant avian scFv antibody
 fragments from crude lysates using the Biacore
 
 Overcoming antibody expression and screening limitations by smart design: applications to
 
-PSA immunoassay development. Protein Expr 
+PSA immunoassay development. Protein Expr
 Purif 83:84–91. https://doi.org/10.1016/j.
 pep.2012.02.007
 	38.	Ross GMS, Bremer MGEG, Wichers JH, van
 
-60(1):1–8. 
+60(1):1–8.
 https://doi.org/10.1042/
 EBC20150001.
-	48.	Cytiva (2025) Kinetics and affinity measurements with Biacore systems [online]. Available 
+	48.	Cytiva (2025) Kinetics and affinity measurements with Biacore systems [online]. Available
 from https://cdn.cytivalifesciences.com/api/
 public/content/digi-33041-pdf
 	49.	Cytiva (2025) Overview of kinetic analysis
 
-Amerongen A, Nielen MWF (2018) Rapid 
-antibody selection using surface plasmon resonance for high-speed and sensitive hazelnut 
-lateral flow prototypes. Biosensors 8(4):130. 
+Amerongen A, Nielen MWF (2018) Rapid
+antibody selection using surface plasmon resonance for high-speed and sensitive hazelnut
+lateral flow prototypes. Biosensors 8(4):130.
 https://doi.org/10.3390/bios8040130
-	39.	Onell A, Andersson K (2005) Kinetic deterusing Biacore™ systems [online]. Available 
+	39.	Onell A, Andersson K (2005) Kinetic deterusing Biacore™ systems [online]. Available
 from https://cdn.cytivalifesciences.com/api/
 public/content/digi-16794-pdf
 	50.	Dillon PP, Killard AJ, Daly SJ, Leonard P,
 
-minations of molecular interactions using 
-Biacore-minimum data requirements for efficient experimental design. J Mol Recognit 
-18:307–317. 
+minations of molecular interactions using
+Biacore-minimum data requirements for efficient experimental design. J Mol Recognit
+18:307–317.
 https://doi.org/10.1002/
 jmr.745
 	40.	Cytiva (2025) BiacoreTM sensor surface
 
-O'Kennedy R (2005) Novel assay format permitting the prolonged use of regeneration-based 
-sensor chip technology. J Immunol Methods 
-296:77–82. 
+O'Kennedy R (2005) Novel assay format permitting the prolonged use of regeneration-based
+sensor chip technology. J Immunol Methods
+296:77–82.
 https://doi.org/10.1016/j.
 jim.2004.10.013
 	51.	Nakagawa F, Kikkawa M, Chen S, Miyashita Y,
@@ -8739,80 +8728,80 @@ jim.2004.10.013
 digi-16475-pdf.
 	41.	Gomes P, Andreu D (2002) Direct kinetic assay
 
-Hamaguchi-Suzuki N, Shibuya M, Yamashita 
-S, Nagase L, Yasuda S, Shiroishi M, Senda T, 
-Ito K, Murata T, Ogasawara S (2023) Antinanodisc antibodies specifically capture nanodiscs and facilitate molecular interaction 
-kinetics studies for membrane protein. Sci Rep 
-13(1), 
-11627. 
+Hamaguchi-Suzuki N, Shibuya M, Yamashita
+S, Nagase L, Yasuda S, Shiroishi M, Senda T,
+Ito K, Murata T, Ogasawara S (2023) Antinanodisc antibodies specifically capture nanodiscs and facilitate molecular interaction
+kinetics studies for membrane protein. Sci Rep
+13(1),
+11627.
 https://doi.org/10.1038/
 s41598-023-38547-2
 	52.	Plácido A, Ferreira-da-Silva F, Leite JRSA,
 
-of interactions between small peptides and 
-immobilized antibodies using a surface plasmon resonance biosensor. J Immunol Methods 
-259:217–230. 
+of interactions between small peptides and
+immobilized antibodies using a surface plasmon resonance biosensor. J Immunol Methods
+259:217–230.
 https://doi.org/10.1016/
 s0022-1759(01)00503-8
-	42.	Karlsson R, Larsson A (2004) Affinity measurement using surface plasmon resonance. 
+	42.	Karlsson R, Larsson A (2004) Affinity measurement using surface plasmon resonance.
 Methods Mol Biol 248:389–415
 	43.	Murphy M, Jason-Moller L, Bruno J (2006)
 
-de-Los-Santos-Álvarez N, Delerue-Matos C 
-(2020) A convenient renewable surface plasmon resonance chip for relative quantification 
-of genetically modified soybean in food and 
+de-Los-Santos-Álvarez N, Delerue-Matos C
+(2020) A convenient renewable surface plasmon resonance chip for relative quantification
+of genetically modified soybean in food and
 feed. PLoS One 15(2):e0229659. https://doi.
 org/10.1371/journal.pone.0229659
-	53.	Cytiva 
-(2025) 
-Biacore 
-X100 
-Operating 
+	53.	Cytiva
+(2025)
+Biacore
+X100
+Operating
 Instructions [online]. Available from https://
 cdn.cytivalifesciences.com/api/public/
 content/digi-14524-original
 	54.	Darcy E, Leonard P, Fitzgerald J, Danaher
 
-Using Biacore to measure the binding kinetics of an antibody-antigen interaction. Curr 
-Protoc 
-Protein 
-Sci 
-19:14. 
+Using Biacore to measure the binding kinetics of an antibody-antigen interaction. Curr
+Protoc
+Protein
+Sci
+19:14.
 https://doi.
 org/10.1002/0471142301.ps1914s45
 	44.	Myszka DG (2000) Kinetic, equilibrium, and
 
-thermodynamic analysis of macromolecular 
-interactions with BIACORE. Methods Enzymol 
-323:325–340. 
+thermodynamic analysis of macromolecular
+interactions with BIACORE. Methods Enzymol
+323:325–340.
 https://doi.org/10.1016/
 S0076-6879(00)23372-7
-	45.	Schräml M, Biehl M (2012) Kinetic screenM, Ma H, O'Kennedy R (2017) Purification 
-of antibodies using affinity chromatography. 
+	45.	Schräml M, Biehl M (2012) Kinetic screenM, Ma H, O'Kennedy R (2017) Purification
+of antibodies using affinity chromatography.
 Methods Mol Biol 1485:305–318. https://
 doi.org/10.1007/978-1-4939-6412-3_15
 	55.	Karlsson R, Katsamba PS, Nordin H, Pol E,
 
-ing in the antibody development process. 
+ing in the antibody development process.
 Methods Mol Biol 901:171–181. https://doi.
 org/10.1007/978-1-61779-931-0_11
 	46.	Quinn J, Patel P, Fitzpatrick B, Manning B,
 
-Myszka DG (2006) Analyzing a kinetic titration 
-series using affinity biosensors. Anal Biochem 
-349:136–147. 
+Myszka DG (2006) Analyzing a kinetic titration
+series using affinity biosensors. Anal Biochem
+349:136–147.
 https://doi.org/10.1016/j.
 ab.2005.09.034
 	56.	Shen M, Rusling J, Dixit CK (2017) Site-
 
-Dillon P, Daly S, Okennedy R, Alcocer M, Lee 
-H, Morgan M, Lang K (1999) The use of regenerable, affinity ligand-based surfaces for immunosensor applications. Biosens Bioelectron 
-14:587–595. 
+Dillon P, Daly S, Okennedy R, Alcocer M, Lee
+H, Morgan M, Lang K (1999) The use of regenerable, affinity ligand-based surfaces for immunosensor applications. Biosens Bioelectron
+14:587–595.
 https://doi.org/10.1016/
 s0956-5663(99)00032-9
 	47.	Bhalla N, Jolly P, Formisano N, Estrela P (2016)
 
-selective orientated immobilization of antibodies and conjugates for immunodiagnostics 
+selective orientated immobilization of antibodies and conjugates for immunodiagnostics
 development. Methods 116:95–111. https://
 doi.org/10.1016/j.ymeth.2016.11.010
 
@@ -8824,17 +8813,17 @@ Adva Mechaly, Ohad Mazor
 
 ### 초록
 
-진단용 또는 치료용 항체의 개발은 여러 유망 후보 물질(lead)에 대한 광범위한 특성 규명을 요구한다. 특성 규명 과정에서 매우 중요한 단계 중 하나는 에피토프 매핑(비닝, binning)으로, 여기서 서로 다른 항체들은 기능적 활성과 직접적으로 연결된 항원 인식 부위에 따라 여러 “빈(bin)”으로 분류된다. 생물층 간섭법(BLI)은 생체 거대 분자 간의 상호작용을 특성 규명하는 데 사용되는 기술이며, 이에 따라 항체의 특성을 규명하는 데 광범위하게 활용된다. 본 프로토콜은 항체 비닝을 위한 BLI의 활용을 설명한다. 고전적인 쌍체 매핑(pairwise mapping) 모델과 더불어, 본 프로토콜에서는 정제되지 않은 항체의 특성 규명뿐만 아니라 다가 항원 상에서의 비닝 과제도 함께 다룬다.
+진단용 또는 치료용 항체의 개발은 여러 유망 후보 물질(lead)에 대한 광범위한 특성 규명을 요구한다. 특성 규명 과정에서 매우 중요한 단계 중 하나는 에피토프 매핑(비닝, binning)으로, 여기서 서로 다른 항체들은 기능적 활성과 직접적으로 연결된 항원 인식 부위에 따라 여러 “빈(bin)”으로 분류된다. 생물층 간섭법(BLI)은 생체 거대 분자 간의 상호작용을 특성 규명하는 데 사용되는 기술이며 이에 따라 항체의 특성을 규명하는 데 광범위하게 활용된다. 본 프로토콜은 항체 비닝을 위한 BLI의 활용을 설명한다. 고전적인 쌍체 매핑(pairwise mapping) 모델과 더불어, 본 프로토콜에서는 정제되지 않은 항체의 특성 규명뿐만 아니라 다가 항원 상에서의 비닝 과제도 함께 다룬다.
 
 핵심어 에피토프 비닝(Epitope binning), 생물층 간섭법(BLI), 단일클론항체, 다량체 항원, 하이브리도마 상층액
 
 ### 1  서론
 
-항체는 높은 특이성과 친화도, 그리고 수많은 진단 및 치료 플랫폼에서의 성공적인 적용 덕분에 광범위하게 연구되어 왔다. 실제로 임상에서 사용 승인을 받은 FDA 승인 항체의 증가로 인해 단일클론항체는 최근 제약 산업이 경험하고 있는 “바이오의약품 붐”을 이끌고 있다 [1–3]. 단일클론항체의 개발 및 공학적 조작은 천연/면역화/감염된 인간 및 동물을 포함한 다양한 기원 생물뿐만 아니라 합성 항체 라이브러리를 활용하여 여러 다양한 기술(하이브리도마, 파지 디스플레이, 효모 디스플레이, B 세포 선별 등)을 통해 이루어진다 [3]. 친화도 및 기타 의약품 관련 매개변수는 후기 개발 단계에서 개선될 수 있지만, 항체의 기능적 활성과 직접적인 상관관계가 있는 항체 인식 부위(에피토프)는 (현재 존재하는 도구로는) 변경하기가 극히 어렵다. 따라서 에피토프 매핑(비닝)은 항체 개발에서 가장 중요한 매개변수 중 하나이며 가능한 한 조기에 결정되어야 한다 [4, 5]. 이 방법론에서는 모든 항체 후보 물질이 서로 구별되는 항원 결합 에피토프에 따라 클러스터(빈)로 분류된다. 그러나 특성 규명된 항체들이 겹치거나 인접한 에피토프를 덮고 있을 수 있으므로 동일한 클러스터에 속한다고 해서 반드시 동일한 에피토프/활성을 의미하는 것은 아니라는 점에 유의해야 한다 [6]. 항원에 동시에 결합할 수 있는 다양한 결합 부위를 가진 항체를 생성하면 진단 [7, 8] 및 치료 [9–11] 모두에 결정적일 수 있는 올리고클론 제제의 제조가 가능해진다.
+항체는 높은 특이성과 친화도, 그리고 수많은 진단 및 치료 플랫폼에서의 성공적인 적용 덕분에 광범위하게 연구되어 왔다. 실제로 임상에서 사용 승인을 받은 FDA 승인 항체의 증가로 인해 단일클론항체는 최근 제약 산업이 경험하고 있는 “바이오의약품 붐”을 이끌고 있다 [1–3]. 단일클론항체의 개발 및 공학적 조작은 천연/면역화/감염된 인간 및 동물을 포함한 다양한 기원 생물뿐만 아니라 합성 항체 라이브러리를 활용하여 여러 다양한 기술(하이브리도마, 파지 디스플레이, 효모 디스플레이, B 세포 선별 등)을 통해 이루어진다 [3]. 친화도 및 기타 의약품 관련 매개변수는 후기 개발 단계에서 개선될 수 있지만 항체의 기능적 활성과 직접적인 상관관계가 있는 항체 인식 부위(에피토프)는 (현재 존재하는 도구로는) 변경하기가 극히 어렵다. 따라서 에피토프 매핑(비닝)은 항체 개발에서 가장 중요한 매개변수 중 하나이며 가능한 한 조기에 결정되어야 한다 [4, 5]. 이 방법론에서는 모든 항체 후보 물질이 서로 구별되는 항원 결합 에피토프에 따라 클러스터(빈)로 분류된다. 그러나 특성 규명된 항체들이 겹치거나 인접한 에피토프를 덮고 있을 수 있으므로 동일한 클러스터에 속한다고 해서 반드시 동일한 에피토프/활성을 의미하는 것은 아니라는 점에 유의해야 한다 [6]. 항원에 동시에 결합할 수 있는 다양한 결합 부위를 가진 항체를 생성하면 진단 [7, 8] 및 치료 [9–11] 모두에 결정적일 수 있는 올리고클론 제제의 제조가 가능해진다.
 
-생물층 간섭법(BLI)은 거대 분자(예: 단백질, DNA, 바이러스 및 소형 세균) 간의 상호작용을 실시간으로 모니터링할 수 있는 광학적 무표지(label-free) 기술이며, 항체–항원 상호작용의 반응속도론, 정량 및 “다양성 분석”에 성공적으로 적용되어 왔다 [5, 12–14]. BLI 실험에서는 분자 중 하나인 리간드를 센서에 고정화하고, 바이오센서 팁에서 반사되는 백색광의 간섭 패턴을 분석하여 두 번째 분자인 분석물질과의 결합을 모니터링한다. 결합 사건의 결과로 나타나는 간섭 패턴의 변화는 결합된 분자의 수에 비례한다.
+생물층 간섭법(BLI)은 거대 분자(예: 단백질, DNA, 바이러스 및 소형 세균) 간의 상호작용을 실시간으로 모니터링할 수 있는 광학적 무표지(label-free) 기술이며 항체–항원 상호작용의 반응속도론, 정량 및 “다양성 분석”에 성공적으로 적용되어 왔다 [5, 12–14]. BLI 실험에서는 분자 중 하나인 리간드를 센서에 고정화하고 바이오센서 팁에서 반사되는 백색광의 간섭 패턴을 분석하여 두 번째 분자인 분석물질과의 결합을 모니터링한다. 결합 사건의 결과로 나타나는 간섭 패턴의 변화는 결합된 분자의 수에 비례한다.
 
-쌍체 매핑(pairwise mapping)이라 불리는 항체 비닝의 고전적 형식은 단일클론항체–항원 상호작용의 특이성에 기초하며, 일반적으로 정제된 항체와 수용성 표적 단량체 항원을 사용하여 수행된다. 이 순차적 절차(그림 1a에 개식적으로 표시됨)에서는 정제된 항체(mAb1)를 비오틴화하여 스트렙타비딘 BLI 센서로 포획한다(단계 I, 로딩). 그런 다음 센서를 세척하고(단계 II, 기준선), 결합된 항체가 표적 항원에 결합하도록 한다(단계 III, 스트렙타비딘 결합 항체와 표적 항원의 결합). 추가 세척 단계(단계 IV, 해리) 후, 미리 형성된 첫 번째 항체–항원 복합체에 대한 두 번째 항체(mAb2)의 결합을 측정한다(단계 V, 2차 항체와 항원의 결합). 동시 결합이 일어나면 간섭 패턴의 파장 이동이 유도되며(그림 1b에 나타나 있고 삽입 패널에 확대됨), 이는 두 항체가 겹치지 않는 에피토프에 결합함을 나타낸다(분홍색 선, 그림 1b). 대조적으로 두 항체가 동일하거나 부분적으로 겹치는 에피토프에 결합하는 경우 파장 이동이 일어나지 않거나 매우 낮게 유도된다(청록색 선, 그림 1b). 그런 다음 센서를 세척하고(단계 VI, 항원으로부터 두 번째 항체의 해리), 낮은 pH 완충액으로 재생한 후(단계 VII, 센서를 첫 번째 항체 수준까지 박리), pH를 중화하고 센서의 재사용을 가능하게 하기 위해 퀜칭(quenching)을 수행한다(단계 VIII). 앞서 언급한 고전적 쌍체 비닝 형식의 한 가지 한계는 결과의 올바른 해석을 위해 단량체 항원이 필요하다는 점이다. 이러한 한계를 극복하기 위해 항원이 다가(multivalent) 에피토프를 제시하는 경우 mAb1 자체 차단(self-blocking) 단계를 추가해야 하며, 이를 통해 모든 포획 항체 부위의 포화를 보장한다 [8]. 또 다른 과제는 항체를 발현하는 하이브리도마 또는 포유류 세포 상층액의 특성 규명이다. 이러한 특성 규명을 가능하게 하려면 굴절률 불일치를 상쇄하기 위해 분석 센서와 병행하여 항체가 없는 대조군 센서를 함께 실행해야 한다.
+쌍체 매핑(pairwise mapping)이라 불리는 항체 비닝의 고전적 형식은 단일클론항체–항원 상호작용의 특이성에 기초하며 일반적으로 정제된 항체와 수용성 표적 단량체 항원을 사용하여 수행된다. 이 순차적 절차(그림 1a에 개식적으로 표시됨)에서는 정제된 항체(mAb1)를 비오틴화하여 스트렙타비딘 BLI 센서로 포획한다(단계 I, 로딩). 그런 다음 센서를 세척하고(단계 II, 기준선), 결합된 항체가 표적 항원에 결합하도록 한다(단계 III, 스트렙타비딘 결합 항체와 표적 항원의 결합). 추가 세척 단계(단계 IV, 해리) 후, 미리 형성된 첫 번째 항체–항원 복합체에 대한 두 번째 항체(mAb2)의 결합을 측정한다(단계 V, 2차 항체와 항원의 결합). 동시 결합이 일어나면 간섭 패턴의 파장 이동이 유도되며(그림 1b에 나타나 있고 삽입 패널에 확대됨), 이는 두 항체가 겹치지 않는 에피토프에 결합함을 나타낸다(분홍색 선, 그림 1b). 대조적으로 두 항체가 동일하거나 부분적으로 겹치는 에피토프에 결합하는 경우 파장 이동이 일어나지 않거나 매우 낮게 유도된다(청록색 선, 그림 1b). 그런 다음 센서를 세척하고(단계 VI, 항원으로부터 두 번째 항체의 해리), 낮은 pH 완충액으로 재생한 후(단계 VII, 센서를 첫 번째 항체 수준까지 박리), pH를 중화하고 센서의 재사용을 가능하게 하기 위해 퀜칭(quenching)을 수행한다(단계 VIII). 앞서 언급한 고전적 쌍체 비닝 형식의 한 가지 한계는 결과의 올바른 해석을 위해 단량체 항원이 필요하다는 점이다. 이러한 한계를 극복하기 위해 항원이 다가(multivalent) 에피토프를 제시하는 경우 mAb1 자체 차단(self-blocking) 단계를 추가해야 하며 이를 통해 모든 포획 항체 부위의 포화를 보장한다 [8]. 또 다른 과제는 항체를 발현하는 하이브리도마 또는 포유류 세포 상층액의 특성 규명이다. 이러한 특성 규명을 가능하게 하려면 굴절률 불일치를 상쇄하기 위해 분석 센서와 병행하여 항체가 없는 대조군 센서를 함께 실행해야 한다.
 
 본 프로토콜은 비오틴화 및 분석 보정에서부터 비닝 실험의 실행 및 분석에 이르기까지 항체(IgG 형식)의 고전적 쌍체 비닝을 수행하기 위한 단계별 지침을 제공한다. 다가 항원을 다루는 작업, 항체를 하이브리도마 상층액 형태로 적용하는 작업, 항원에 대한 여러 항체의 순차적·동시적 결합을 검증하는 작업을 포함한 고전적 방법론의 변형은 “참고(Notes)” 절에서 제시될 것이다. 본 프로토콜은 항체 비닝을 기준으로 설명되었으나 이론적으로 관심 있는 대부분의 리간드/분석물질 쌍에 적용될 수 있음을 강조하고자 한다(참고 1 참조).
 
@@ -8871,7 +8860,7 @@ Adva Mechaly, Ohad Mazor
 2.	 Octet® Data Analysis 소프트웨어 버전 8.1
 3  방법
 
-BLI는 바이오센서 표면(팁) 근처에서 일어나는 상호작용의 실시간 모니터링을 가능하게 한다. 앞서 언급한 바와 같이(그림 1) 실험은 센서를 완충액, 항체 또는 항원이 담긴 서로 다른 웰에 순차적으로 담그는 단계별 방식으로 수행된다(이 때문에 “Dip and Read™” 바이오센서라는 이름이 붙었다). 따라서 실험 진행 중에 모든 결합/해리 사건이 모니터링되며, 실제 실험(항체–항원 상호작용)의 배경에서는 센서로부터 첫 번째 항체가 해리되는 현상이 일어난다. 이 배경 해리 속도가 항체–항원의 해리 속도보다 빠르면 실제 비닝 결과가 가려질 수 있다. 따라서 비오틴 표지된 항체를 아비딘 코팅 센서에 결합시켜(KD = 1.3 × 10⁻¹5 M) 배경 드리프트를 방지하고 결과의 올바른 해석을 돕는 것이 권장된다(참고 2 참조). 선택된 IgG 항체를 비오틴화하려면 다음을 수행해야 한다:
+BLI는 바이오센서 표면(팁) 근처에서 일어나는 상호작용의 실시간 모니터링을 가능하게 한다. 앞서 언급한 바와 같이(그림 1) 실험은 센서를 완충액, 항체 또는 항원이 담긴 서로 다른 웰에 순차적으로 담그는 단계별 방식으로 수행된다(이 때문에 “Dip and Read™” 바이오센서라는 이름이 붙었다). 따라서 실험 진행 중에 모든 결합/해리 사건이 모니터링되며 실제 실험(항체–항원 상호작용)의 배경에서는 센서로부터 첫 번째 항체가 해리되는 현상이 일어난다. 이 배경 해리 속도가 항체–항원의 해리 속도보다 빠르면 실제 비닝 결과가 가려질 수 있다. 따라서 비오틴 표지된 항체를 아비딘 코팅 센서에 결합시켜(KD = 1.3 × 10⁻¹5 M) 배경 드리프트를 방지하고 결과의 올바른 해석을 돕는 것이 권장된다(참고 2 참조). 선택된 IgG 항체를 비오틴화하려면 다음을 수행해야 한다:
 
 #### 3.1  항체 비오틴화
 
@@ -8881,7 +8870,7 @@ BLI는 바이오센서 표면(팁) 근처에서 일어나는 상호작용의 실
 
 3.	 원심분리 여과 필터(1단계에 기술됨)를 사용하여 과잉의 비오틴을 제거하고 항체 농도를 결정한다(예: Nanodrop 사용).
 
-비닝 전에 예비 보정 실험을 수행해야 한다. 이 실험의 목적은 항체가 실제로 비오틴화되었고 활성이 있는지(센서에 결합하고 항원과 상호작용할 수 있는지) 확인하고, 작업 항원 농도를 결정하며, 센서를 재사용할 수 있는지 확립하는 것이다. 이 실험에서는 실험 중에 발생할 수 있는 모든 비특이적 상호작용을 확인해야 한다.
+비닝 전에 예비 보정 실험을 수행해야 한다. 이 실험의 목적은 항체가 실제로 비오틴화되었고 활성이 있는지(센서에 결합하고 항원과 상호작용할 수 있는지) 확인하고 작업 항원 농도를 결정하며 센서를 재사용할 수 있는지 확립하는 것이다. 이 실험에서는 실험 중에 발생할 수 있는 모든 비특이적 상호작용을 확인해야 한다.
 
 #### 3.2  분석 조건의 보정
 
@@ -8893,16 +8882,16 @@ BLI는 바이오센서 표면(팁) 근처에서 일어나는 상호작용의 실
 
 2.	 다음과 같은 본 실험(레인 A)과 세 가지 대조군(레인 B–D)을 준비한다(그림 2a, 플레이트 2):
 
-•	
+•
 레인 A—특이적 비오틴화 항체와 표적 항원을 모두 포함한다.
 
-•	
+•
 레인 B—특이적 비오틴화 항체를 포함하되 항원은 포함하지 않는다(기준 웰). 이 레인은 드리프트 감산을 가능하게 한다.
 
-•	
+•
 레인 C—비특이적 단일클론 또는 다클론 비오틴화 항체(특이적 항체와 동일한 종 및 이소형이 알려져 있다면 가급적 동일한 것 권장)와 표적 항원을 포함한다. 이 레인은 Fc 비특이적 결합의 검출을 가능하게 한다.
 
-•	
+•
 레인 D—항체를 포함하지 않고 표적 항원만 포함한다(기준 센서). 이 레인은 센서에 대한 항원의 비특이적 결합 검출을 가능하게 한다.
 
 ![](images/fig_p277_1_19234.png)
@@ -8939,15 +8928,15 @@ VI.	퀜칭: 60 s
 
 2.	 레인 A의 특이적 비오틴화 항체는 유의미한 항체–항원 상호작용(최소 0.2–0.5 nm의 파장 이동, 붉은색 선-결합 단계)을 입증해야 한다. 원하는 이동을 얻기 위해 항원 농도(더 낮게/더 높게)를 조정해야 한다.
 
-3.	 레인 B(파란색 선)는 결합 단계에서 파장 이동을 보이지 않아야 하며, 이는 레인 A에서 관찰된 상호작용이 항체–항원 상호작용에 의한 것임을 나타낸다. 실험 중 기준선 드리프트가 발생하는 경우 레인 A에서 레인 B를 감산하면 이 문제를 보정할 수 있다.
+3.	 레인 B(파란색 선)는 결합 단계에서 파장 이동을 보이지 않아야 하며 이는 레인 A에서 관찰된 상호작용이 항체–항원 상호작용에 의한 것임을 나타낸다. 실험 중 기준선 드리프트가 발생하는 경우 레인 A에서 레인 B를 감산하면 이 문제를 보정할 수 있다.
 
-4.	 레인 C(갈색 선)는 항원이 존재함에도 불구하고 결합 단계에서 파장 이동을 보이지 않아야 하며, 이는 항원이 동일 종 항체의 Fc와 비특이적으로 상호작용하지 않음을 나타낸다. 상호작용이 관찰되는 경우 항체 Fab 분획을 사용하거나 가능한 경우 항체를 변경(예: 항원의 하위 단위 사용)하는 것을 고려한다.
+4.	 레인 C(갈색 선)는 항원이 존재함에도 불구하고 결합 단계에서 파장 이동을 보이지 않아야 하며 이는 항원이 동일 종 항체의 Fc와 비특이적으로 상호작용하지 않음을 나타낸다. 상호작용이 관찰되는 경우 항체 Fab 분획을 사용하거나 가능한 경우 항체를 변경(예: 항원의 하위 단위 사용)하는 것을 고려한다.
 
-5.	 레인 D(초록색 선)는 평평한 직선이어야 한다. 결합 단계에서 어떠한 상호작용도 관찰되지 않아야 하며, 이는 항원이 센서와 비특이적으로 상호작용하지 않음을 시사한다. 상호작용이 관찰되는 경우 센서(참고 2 참조)나 항원(이전 항목에서 설명한 바와 같음)을 변경하는 것을 고려한다.
+5.	 레인 D(초록색 선)는 평평한 직선이어야 한다. 결합 단계에서 어떠한 상호작용도 관찰되지 않아야 하며 이는 항원이 센서와 비특이적으로 상호작용하지 않음을 시사한다. 상호작용이 관찰되는 경우 센서(참고 2 참조)나 항원(이전 항목에서 설명한 바와 같음)을 변경하는 것을 고려한다.
 
-6.	 재생 및 퀜칭 후의 기준선이 로딩 후 달성된 기준선과 동일한 경우 센서를 재사용할 수 있다(참고 5 참조). 더 높은 기준선은 센서 표면에 대한 비특이적 흡착 또는 비가역적 항체–항원 상호작용을 나타내며, 더 낮은 기준선은 센서 표면의 항체가 손상되었음을 나타낼 수 있다. 두 경우 모두 재생 시간과 완충액을 더 온화하거나 더 가혹한 재생 조건으로 변경할 수 있다. 사용한 센서를 장기 보관하려면 결합 완충액에 담가 냉장 보관해야 한다(센서가 한 번 마르면 재사용하지 않는다).
+6.	 재생 및 퀜칭 후의 기준선이 로딩 후 달성된 기준선과 동일한 경우 센서를 재사용할 수 있다(참고 5 참조). 더 높은 기준선은 센서 표면에 대한 비특이적 흡착 또는 비가역적 항체–항원 상호작용을 나타내며 더 낮은 기준선은 센서 표면의 항체가 손상되었음을 나타낼 수 있다. 두 경우 모두 재생 시간과 완충액을 더 온화하거나 더 가혹한 재생 조건으로 변경할 수 있다. 사용한 센서를 장기 보관하려면 결합 완충액에 담가 냉장 보관해야 한다(센서가 한 번 마르면 재사용하지 않는다).
 
-분석 매개변수가 결정되면 그림 3에 기술된 대로 비닝 실험을 진행한다. 이 실험에서는 Bio-mAb1이 로딩된 센서를 (보정 실험 중에 확립된) 단일의 사전 결정된 항원 농도와 함께 인큐베이션하고 세척한 후, 그림 3a에 나타낸 일련의 표지되지 않은 항체(mAb1–8)와 함께 인큐베이션한다. 음성 대조군으로서 항상 표지되지 않은 mAb1(센서에 포획된 항체와 동일함)을 2차 무표지 항체 중 하나로 적용한다. 동일한 항체가 로딩된 센서를 연속적으로 적용하는 대안적 비닝 설정도 가능하다(참고 8 참조). 이 대안적 설정은 센서가 효과적인 재생을 거쳐 직접 재사용될 수 있는 경우에만 적용할 수 있으며, 실제로 훨씬 경제적이어서 여러 항체 쌍의 동시적 행렬 특성 규명을 가능하게 한다. 본 참고 사항(참고 8 참조)은 또한 하이브리도마 상층액과 같은 미정제 항체를 사용한 비닝 실험을 수행하기 위한 적절한 대조군(항원 로딩 없이 동일한 모든 시료에 담긴 병렬 센서)을 보여 준다. 상기 모든 설정에 적용된 형식은 고전적인 “샌드위치” 설정인 항체–항원–항체이다. 다른 형식(예: 센서에 의해 포획된 비오틴화 항체와 포획된 항원에 연속적으로 반응할 수 있는 두 개의 표지되지 않은 항체)도 권장되며 다른 연구자들에 의해 사용되었다(Brooks 등 [4]).
+분석 매개변수가 결정되면 그림 3에 기술된 대로 비닝 실험을 진행한다. 이 실험에서는 Bio-mAb1이 로딩된 센서를 (보정 실험 중에 확립된) 단일의 사전 결정된 항원 농도와 함께 인큐베이션하고 세척한 후, 그림 3a에 나타낸 일련의 표지되지 않은 항체(mAb1–8)와 함께 인큐베이션한다. 음성 대조군으로서 항상 표지되지 않은 mAb1(센서에 포획된 항체와 동일함)을 2차 무표지 항체 중 하나로 적용한다. 동일한 항체가 로딩된 센서를 연속적으로 적용하는 대안적 비닝 설정도 가능하다(참고 8 참조). 이 대안적 설정은 센서가 효과적인 재생을 거쳐 직접 재사용될 수 있는 경우에만 적용할 수 있으며 실제로 훨씬 경제적이어서 여러 항체 쌍의 동시적 행렬 특성 규명을 가능하게 한다. 본 참고 사항(참고 8 참조)은 또한 하이브리도마 상층액과 같은 미정제 항체를 사용한 비닝 실험을 수행하기 위한 적절한 대조군(항원 로딩 없이 동일한 모든 시료에 담긴 병렬 센서)을 보여 준다. 상기 모든 설정에 적용된 형식은 고전적인 “샌드위치” 설정인 항체–항원–항체이다. 다른 형식(예: 센서에 의해 포획된 비오틴화 항체와 포획된 항원에 연속적으로 반응할 수 있는 두 개의 표지되지 않은 항체)도 권장되며 다른 연구자들에 의해 사용되었다(Brooks 등 [4]).
 
 #### 3.3  에피토프 비닝
 
@@ -8991,7 +8980,7 @@ VIII.	퀜칭: 60 s
 
 3.3.2  비닝 실험 분석
 
-1.	 음성 대조군 레인(그림 3b, 청록색 선)에서 mAb1으로 포획된 항체–항원에 대한 표지되지 않은 mAb1의 “결합”(단계 V, 청록색 선)은 평평하거나(그림 3b의 청록색 선에 나타난 바와 같이) 하향 추세선을 보여야 하며, 이는 mAb1의 단일 인식 부위가 이미 점유되어 있음을 나타낸다(간섭 패턴에서 파장 이동이 관찰되지 않음). 어떠한 결합도 일어나지 않으므로 이 추세선은 실제로 mAb1–항원 해리 속도를 나타낸다. 그러나 음성 대조군의 단계 V에서 결합 사건이 관찰된다면 항원 표면에 해당 항체의 결합 부위가 둘 이상 존재함을 의미할 수 있다. 이러한 경우 복합체를 2차 항체로 탐침하기 전에 항원 포획 후 (표지되지 않은 mAb1을 사용한) 항원 포화 단계를 추가하는 다른 비닝 전략을 적용해야 한다(참고 9 참조).
+1.	 음성 대조군 레인(그림 3b, 청록색 선)에서 mAb1으로 포획된 항체–항원에 대한 표지되지 않은 mAb1의 “결합”(단계 V, 청록색 선)은 평평하거나(그림 3b의 청록색 선에 나타난 바와 같이) 하향 추세선을 보여야 하며 이는 mAb1의 단일 인식 부위가 이미 점유되어 있음을 나타낸다(간섭 패턴에서 파장 이동이 관찰되지 않음). 어떠한 결합도 일어나지 않으므로 이 추세선은 실제로 mAb1–항원 해리 속도를 나타낸다. 그러나 음성 대조군의 단계 V에서 결합 사건이 관찰된다면 항원 표면에 해당 항체의 결합 부위가 둘 이상 존재함을 의미할 수 있다. 이러한 경우 복합체를 2차 항체로 탐침하기 전에 항원 포획 후 (표지되지 않은 mAb1을 사용한) 항원 포화 단계를 추가하는 다른 비닝 전략을 적용해야 한다(참고 9 참조).
 
 2.	 그림 3에 묘사된 구체적인 예에서 검사된 모든 mAb(2–8)는 검사된 항원 상에서 mAb1과 다른 에피토프를 인식한다(이것이 그들 모두가 동일한 에피토프를 인식한다는 것을 의미하지는 않는다).
 
@@ -9011,13 +9000,13 @@ VIII.	퀜칭: 60 s
 
 4.	 센서 표면 근처의 파장 이동은 상호작용 물질의 크기와 친화도 모두에 따라 달라진다. 따라서 저분자량 항원은 상호작용 시 가시적이고 유의미한 파장 이동(0.2–0.5 nm)을 달성하기 위해 더 높은 항원 농도를 사용해야 한다. 따라서 결과로 나타나는 이동이 너무 낮으면 더 높은 항원 농도와 더 긴 결합 시간을 사용하거나 로딩 시간을 늘려 리간드 용량을 증가시킨다(항체가 비오틴화 시 활성을 잃지 않았음을 확인한 후 진행. 이는 ELISA 분석에서 표지된 항체와 표지되지 않은 항체의 성능을 비교하여 확인할 수 있음).
 
-5.	 재생 단계의 목적은 센서를 박리하여 후속 분석에서 재사용할 수 있도록 하는 것이다. 따라서 포획된 항체에 잔류 항원이 남아 있지 않으면서 항체가 온전한 활성을 유지할 수 있도록 재생 펄스의 길이와 사용되는 완충액의 가혹성 사이에 균형을 유지해야 한다. 센서를 재사용할 때는 일련의 실험 전후에 알려진 표준 물질(특성 규명된 항원일 수 있음)을 실행하고 상호작용 시 파장 간섭의 진폭을 비교할 것을 권장한다. 진폭이 동일해야 해당 센서로 수행된 모든 실험이 유효함을 나타낸다. 다른 센서(아민 커플링 센서 제외)를 사용할 때 재생 후의 기준선은 사용하지 않은 센서의 기준선(로딩 단계가 아님!)과 동일해야 하며, 재사용을 위해서는 각 사이클마다 로딩 단계를 수행해야 한다는 점에 유의한다.
+5.	 재생 단계의 목적은 센서를 박리하여 후속 분석에서 재사용할 수 있도록 하는 것이다. 따라서 포획된 항체에 잔류 항원이 남아 있지 않으면서 항체가 온전한 활성을 유지할 수 있도록 재생 펄스의 길이와 사용되는 완충액의 가혹성 사이에 균형을 유지해야 한다. 센서를 재사용할 때는 일련의 실험 전후에 알려진 표준 물질(특성 규명된 항원일 수 있음)을 실행하고 상호작용 시 파장 간섭의 진폭을 비교할 것을 권장한다. 진폭이 동일해야 해당 센서로 수행된 모든 실험이 유효함을 나타낸다. 다른 센서(아민 커플링 센서 제외)를 사용할 때 재생 후의 기준선은 사용하지 않은 센서의 기준선(로딩 단계가 아님!)과 동일해야 하며 재사용을 위해서는 각 사이클마다 로딩 단계를 수행해야 한다는 점에 유의한다.
 
 6.	 리간드 로딩 밀도는 특히 친화도 측정을 수행할 때 결과 해석에 영향을 미칠 수 있는 중요한 매개변수이다. 친화도 측정의 경우 결합력(avidity) 효과를 최소화하기 위해 더 낮은 리간드 밀도가 권장된다. 그러나 비닝의 경우 저친화도 항체의 검출을 가능하게 하기 위해 높은 밀도(3–4 nm 또는 센서가 포화될 때까지)가 권장된다.
 
 7.	 때때로 비오틴화 과정이 결합 활성의 손실로 이어질 수 있다. 이러한 경우 더 낮은 비오틴/항체 몰 과량 비율을 적용하여 더 온화한 반응을 수행할 수 있다(제조사의 지침 참조). 대안적으로 다른 센서를 사용할 수 있다(참고 2 참조).
 
-8.	 그림 4에 나타낸 바와 같이 동일한 로딩 센서를 활용하여 연속적인 방식으로 비닝 실험(그림 3에 기술된 것과 유사함)을 수행할 수도 있다. 이 예시(그림 4a, 파란색 선)에서는 스트렙타비딘 센서에 항체(Bio-mAb1)를 로딩하고 순환 방식으로 쌍체 실험을 수행하며, 2차 항체와의 상호작용 후 센서를 재생하여 직접 재사용한다. 이 예시에서 테스트된 항체는 정제되지 않은 하이브리도마 상층액(Octet 완충액과 1:1 희석됨)으로 적용되었음에 유의한다. 이 경우 결정적인 요소는 항원이 로딩되지 않은 추가 기준 센서이다(그림 4a, 붉은색 선). 확인할 수 있듯이(그림 4b, 보라색 선), 기준 센서를 감산하여 (완충액 조성의 불일치로 인한) 굴절률 변화 효과를 제거한 후에야 결과를 명확히 해석할 수 있다. 또 다른 중요한 대조군(앞서 언급한 바와 같음)은 센서에 의해 포획된 것과 동일한 항체를 표지되지 않은 항체로 실행하는 것이다. 이 경우 표지되지 않은 mAb1(음성 대조군)은 mAb1으로 포획된 항원과 상호작용하지 않음이 명확하다(음성 대조군 항체의 결합 시도 중에 관찰되는 하향 추세는 실제로 센서 결합 mAb1으로부터 항원이 해리되는 속도이다). 또한 mAb2와 4는 mAb1과 다른 에피토프와 상호작용하는 반면 mAb3은 동일한 에피토프를 인식함을 유추할 수 있다(그림 4b). 특성 규명 대상 항체들이 조 하이브리도마 상층액으로 테스트되는 반면 센서 결합 항체는 정제 및 비오틴화되어야 한다는 점을 지적하는 것이 중요하다(3.3절에 기술된 바와 같이 이것이 불가능한 경우 다른 형식을 사용할 수 있음). 증발을 피하기 위해 긴 실험 중에는 BLI 플레이트를 덮어 둘 것(장비가 허용하는 경우)을 권장한다. 증발은 완충액 조성을 변화시켜 기준선 드리프트를 유발한다.
+8.	 그림 4에 나타낸 바와 같이 동일한 로딩 센서를 활용하여 연속적인 방식으로 비닝 실험(그림 3에 기술된 것과 유사함)을 수행할 수도 있다. 이 예시(그림 4a, 파란색 선)에서는 스트렙타비딘 센서에 항체(Bio-mAb1)를 로딩하고 순환 방식으로 쌍체 실험을 수행하며 2차 항체와의 상호작용 후 센서를 재생하여 직접 재사용한다. 이 예시에서 테스트된 항체는 정제되지 않은 하이브리도마 상층액(Octet 완충액과 1:1 희석됨)으로 적용되었음에 유의한다. 이 경우 결정적인 요소는 항원이 로딩되지 않은 추가 기준 센서이다(그림 4a, 붉은색 선). 확인할 수 있듯이(그림 4b, 보라색 선), 기준 센서를 감산하여 (완충액 조성의 불일치로 인한) 굴절률 변화 효과를 제거한 후에야 결과를 명확히 해석할 수 있다. 또 다른 중요한 대조군(앞서 언급한 바와 같음)은 센서에 의해 포획된 것과 동일한 항체를 표지되지 않은 항체로 실행하는 것이다. 이 경우 표지되지 않은 mAb1(음성 대조군)은 mAb1으로 포획된 항원과 상호작용하지 않음이 명확하다(음성 대조군 항체의 결합 시도 중에 관찰되는 하향 추세는 실제로 센서 결합 mAb1으로부터 항원이 해리되는 속도이다). 또한 mAb2와 4는 mAb1과 다른 에피토프와 상호작용하는 반면 mAb3은 동일한 에피토프를 인식함을 유추할 수 있다(그림 4b). 특성 규명 대상 항체들이 조 하이브리도마 상층액으로 테스트되는 반면 센서 결합 항체는 정제 및 비오틴화되어야 한다는 점을 지적하는 것이 중요하다(3.3절에 기술된 바와 같이 이것이 불가능한 경우 다른 형식을 사용할 수 있음). 증발을 피하기 위해 긴 실험 중에는 BLI 플레이트를 덮어 둘 것(장비가 허용하는 경우)을 권장한다. 증발은 완충액 조성을 변화시켜 기준선 드리프트를 유발한다.
 
 ![](images/fig_p284_1_19509.png)
 
@@ -9027,7 +9016,7 @@ VIII.	퀜칭: 60 s
 
 ![](images/fig_p285_1_19526.png)
 
-그림 5 다가 항원을 이용한 에피토프 비닝. (a) 다가 항원을 이용한 비닝의 2-사이클 대표 실행 결과. (b) 사이클 1 및 2의 2차 항체 결합 단계(0으로 정렬됨). 스트렙타비딘 센서를 Bio-mAb1과 반응시켜 항원을 포획하는 데 사용한다. 첫 번째 사이클에서 mAb1 포획 항원은 2차 항체인 mAb1, mAb2 또는 비특이적 항체와 직접 반응한다(각각 빨간색, 파란색 및 초록색 선). 재생 후 절차를 반복하되, 이번에는 2차 항체를 첨가하기 전에 mAb1 자체 차단 단계(노란색 상자로 표시됨, 450 s 동안 100 nM mAb1)를 포함한다차단이 없을 때 mAb1(빨간색 선)은 mAb1–항원 복합체에 결합할 수 있지만(사이클 1), 차단 후(사이클 2)에는 결합이 거의 관찰되지 않음이 분명하다. 대조적으로 mAb2는 차단 유무에 관계없이 항원에 결합한다. 두 번째 사이클에서의 최대 파장 이동은 차단 없이 관찰된 이동(첫 번째 사이클)의 약 절반이며, 이는 아마도 일부 입체적 간섭이 발생함을 나타낸다.
+그림 5 다가 항원을 이용한 에피토프 비닝. (a) 다가 항원을 이용한 비닝의 2-사이클 대표 실행 결과. (b) 사이클 1 및 2의 2차 항체 결합 단계(0으로 정렬됨). 스트렙타비딘 센서를 Bio-mAb1과 반응시켜 항원을 포획하는 데 사용한다. 첫 번째 사이클에서 mAb1 포획 항원은 2차 항체인 mAb1, mAb2 또는 비특이적 항체와 직접 반응한다(각각 빨간색, 파란색 및 초록색 선). 재생 후 절차를 반복하되, 이번에는 2차 항체를 첨가하기 전에 mAb1 자체 차단 단계(노란색 상자로 표시됨, 450 s 동안 100 nM mAb1)를 포함한다차단이 없을 때 mAb1(빨간색 선)은 mAb1–항원 복합체에 결합할 수 있지만(사이클 1), 차단 후(사이클 2)에는 결합이 거의 관찰되지 않음이 분명하다. 대조적으로 mAb2는 차단 유무에 관계없이 항원에 결합한다. 두 번째 사이클에서의 최대 파장 이동은 차단 없이 관찰된 이동(첫 번째 사이클)의 약 절반이며 이는 아마도 일부 입체적 간섭이 발생함을 나타낸다.
 
 10.	 (특정 항원 상의 서로 다른 에피토프를 인식하는) 모든 항체가 동시에 결합할 수 있는지 확인하기 위해 다음 실험을 실행한다(그림 6): 정제 및 비오틴화된 mAb1을 스트렙타비딘 센서로 포획하고 항원과 상호작용시킨다. 그런 다음 서로 다른 “빈”을 대표하는 mAb 2, 3, 4, 5를 결과로 생성된 mAb1–항원 복합체와 동시에 반응시킨다. 최대 파장 이동을 확립하기 위한 대조군으로서 동일한 mAb1–항원 복합체에 대해 각 항체를 개별적으로 실행한다.
 
@@ -9042,118 +9031,118 @@ VIII.	퀜칭: 60 s
 저자들은 본 장의 내용과 관련하여 선언할 이해 상충이 없다.
 ### 참고문헌
 
-1.	Kaplon 
-H, 
-Crescioli 
-S, 
-Chenoweth 
-A, 
-Visweswaraiah J, Reichert JM (2023) Antibodies 
-to watch in 2023. MAbs 15(1):2153410. 
+1.	Kaplon
+H,
+Crescioli
+S,
+Chenoweth
+A,
+Visweswaraiah J, Reichert JM (2023) Antibodies
+to watch in 2023. MAbs 15(1):2153410.
 https://doi.org/10.1080/19420862.2022.2
 153410
 	 2.	Lu RM, Hwang YC, Liu IJ, Lee CC, Tsai
 
-Mechaly A (2021) Sensitive immunodetection 
+Mechaly A (2021) Sensitive immunodetection
 of severe acute respiratory syndrome coronavirus 2 variants of concern 501Y.V2 and 501Y.
 V1. J Infect Dis 224(4):616–619. https://doi.
 org/10.1093/infdis/jiab278
 	 8.	Mechaly A, Vitner EB, Levy Y, Gur D,
 
-HZ, Li HJ, Wu HC (2020) Development of 
-therapeutic antibodies for the treatment of 
+HZ, Li HJ, Wu HC (2020) Development of
+therapeutic antibodies for the treatment of
 diseases. J Biomed Sci 27(1):1. https://doi.
 org/10.1186/s12929-019-0592-z
 	 3.	Wang Z, Wang G, Lu H, Li H, Tang M,
 
-Barlev-Gross M, Sittner A, Koren M, Levy 
-H, Mamroud E, Fisher M (2021) Epitope 
-binning of novel monoclonal anti F1 and 
-anti LcrV antibodies and their application in 
-a simple, short, HTRF test for clinical plague 
+Barlev-Gross M, Sittner A, Koren M, Levy
+H, Mamroud E, Fisher M (2021) Epitope
+binning of novel monoclonal anti F1 and
+anti LcrV antibodies and their application in
+a simple, short, HTRF test for clinical plague
 detection. Pathogens 10(3):285. https://doi.
-org/10.3390/pathogens10030285 
+org/10.3390/pathogens10030285
 	 9.	Li M, Lee D, Obi CR, Freeberg JK, Farr-Jones
 
-Tong A (2022) Development of therapeutic 
-antibodies for the treatment of diseases. Mol 
+Tong A (2022) Development of therapeutic
+antibodies for the treatment of diseases. Mol
 Biomed 3(1):35. https://doi.org/10.1186/
 s43556-022-00100-4
 	 4.	Brooks BD, Miles AR, Abdiche YN (2014)
 
-S, Tomic MT (2018) An ambient temperature-stable antitoxin of nine co-formulated 
-antibodies for botulism caused by serotypes A, 
+S, Tomic MT (2018) An ambient temperature-stable antitoxin of nine co-formulated
+antibodies for botulism caused by serotypes A,
 B and E. PLoS One 13(5):e0197011. https://
 doi.org/10.1371/journal.pone.0197011
 	10.	Noy-Porat T, Alcalay R, Epstein E, Sabo T,
 
-High-throughput epitope binning of therapeutic 
-monoclonal antibodies: why you need to bin the 
-fridge. Drug Discov Today 19(8):1040–1044. 
+High-throughput epitope binning of therapeutic
+monoclonal antibodies: why you need to bin the
+fridge. Drug Discov Today 19(8):1040–1044.
 https://doi.org/10.1016/j.drudis.2014.
 05.011
 	 5.	Zhang W, Wang H, Feng N, Li Y, Gu J,
 
-Kronman C, Mazor O (2017) Extended therapeutic window for post-exposure treatment 
-of ricin intoxication conferred by the use of 
-high-affinity antibodies. Toxicon 127:100–105. 
+Kronman C, Mazor O (2017) Extended therapeutic window for post-exposure treatment
+of ricin intoxication conferred by the use of
+high-affinity antibodies. Toxicon 127:100–105.
 https://doi.org/10.1016/j.toxicon.2017.
 01.009
 	11.	Rasetti-Escargueil C, Avril A, Miethe S, Mazuet
 
-Wang Z (2022) Developability assessment at 
-early-stage discovery to enable development 
-of antibody-derived therapeutics. Antibody 
-Therapeutics 
-6(1):13–29. 
+Wang Z (2022) Developability assessment at
+early-stage discovery to enable development
+of antibody-derived therapeutics. Antibody
+Therapeutics
+6(1):13–29.
 https://doi.
 org/10.1093/abt/tbac029
 	 6.	Mechaly A, Alcalay R, Noy-Porat T, Epstein
 
-C, Derman Y, Selby K, Thullier P, Pelat T, 
-Urbain R, Fontayne A, Korkeala H, Sesardic 
-D, Hust M, Popoff MR (2017) The European 
-AntibotABE framework program and its 
-update: development of innovative botulinum 
+C, Derman Y, Selby K, Thullier P, Pelat T,
+Urbain R, Fontayne A, Korkeala H, Sesardic
+D, Hust M, Popoff MR (2017) The European
+AntibotABE framework program and its
+update: development of innovative botulinum
 antibodies. Toxins (Basel) 9(10). https://doi.
 org/10.3390/toxins9100309
 	12.	Le HT, Liu M, Grimes CL (2023) Application
 
-E, Gal Y, Mazor O (2018) Novel phage display-derived 
-anti-abrin 
-antibodies 
-confer 
+E, Gal Y, Mazor O (2018) Novel phage display-derived
+anti-abrin
+antibodies
+confer
 post-exposure protection against abrin intoxication. Toxins (Basel) 10(2):80. https://doi.
-org/10.3390/toxins10020080 
+org/10.3390/toxins10020080
 	 7.	Barlev-Gross M, Weiss S, Paran N, Yahalom-
 
-Ronen Y, Israeli O, Nemet I, Kliker L, 
-Zuckerman N, Glinert I, Noy-Porat T, Alcalay 
-R, Rosenfeld R, Levy H, Mazor O, Mandelboim 
+Ronen Y, Israeli O, Nemet I, Kliker L,
+Zuckerman N, Glinert I, Noy-Porat T, Alcalay
+R, Rosenfeld R, Levy H, Mazor O, Mandelboim
 M, Mendelson E, Beth-Din A, Israely T,
 
-of bioanalytical and computational methods in 
-decoding the roles of glycans in host-pathogen 
+of bioanalytical and computational methods in
+decoding the roles of glycans in host-pathogen
 interactions. Curr Op Chem Biol 74:102301.
 
 https://doi.org/10.1016/j.cbpa.2023.
 102301
 	13.	Murali S, Rustandi RR, Zheng X, Payne A,
 
-Characterization of antibody-antigen interactions using biolayer interferometry. STAR Protoc 
-2(4):100836. 
+Characterization of antibody-antigen interactions using biolayer interferometry. STAR Protoc
+2(4):100836.
 https://doi.org/10.1016/j.
 xpro.2021.100836
 	15.	Mechaly A, Cohen H, Cohen O, Mazor O
 
-Shang L (2022) Applications of surface plasmon resonance and biolayer interferometry 
-for virus-ligand binding. Viruses 14(4):717. 
+Shang L (2022) Applications of surface plasmon resonance and biolayer interferometry
+for virus-ligand binding. Viruses 14(4):717.
 https://doi.org/10.3390/v14040717
 	14.	Noy-Porat T, Alcalay R, Mechaly A, Peretz E,
 
-(2016) A biolayer interferometry-based assay 
-for rapid and highly sensitive detection of 
-biowarfare agents. Anal Biochem 506:22–27. 
+(2016) A biolayer interferometry-based assay
+for rapid and highly sensitive detection of
+biowarfare agents. Anal Biochem 506:22–27.
 https://doi.org/10.1016/j.ab.2016.04.018
 
 Makdasi E, Rosenfeld R, Mazor  O (2021)
@@ -9170,9 +9159,9 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 
 ### 1  서론
 
-항체는 과학 연구, 진단, 질병 치료에서 핵심적인 역할을 한다. 항체가 항원의 표면에 있는 에피토프를 통해 특정 항원을 인식하는 능력은 항체 기능의 근간이다. 에피토프 매핑(epitope mapping)은 항원-항체 상호작용의 기전을 이해하는 데 매우 중요하며, 항체 기반 시약과 치료제의 개발, 그리고 지적재산 보호에도 기여한다.
+항체는 과학 연구, 진단, 질병 치료에서 핵심적인 역할을 한다. 항체가 항원의 표면에 있는 에피토프를 통해 특정 항원을 인식하는 능력은 항체 기능의 근간이다. 에피토프 매핑(epitope mapping)은 항원-항체 상호작용의 기전을 이해하는 데 매우 중요하며 항체 기반 시약과 치료제의 개발, 그리고 지적재산 보호에도 기여한다.
 
-현재까지 약 700만 개의 항체가 생산되었지만, 이들 대부분은 에피토프 정보가 알려져 있지 않다 [1]. 항체의 에피토프를 효율적으로 규명하기 위해 우리는 Antibody binding epitope Mapping(AbMap) 기술을 개발하였다 [2]. AbMap은 파지 디스플레이된 무작위 펩타이드 라이브러리(phage-displayed random peptide library)와 차세대 염기서열 분석(NGS)을 강력하게 결합하여 고처리량(high-throughput) 에피토프 프로파일링을 가능하게 한다 [3, 4]. AbMap에서는 각 항체를 파지 디스플레이된 무작위 펩타이드 라이브러리와 함께 인큐베이션한다. 항체에 결합한 파지는 단백질 G 코팅된 자성 비드(protein G-coated magnetic beads)로 농축(co-immunoprecipitated)되고, 결합하지 않은 파지는 세척하여 제거된다. 항체에 결합한 펩타이드는 농축된 파지의 염기서열을 해독함으로써 확인되며, 이 결합 펩타이드로부터 에피토프를 계산할 수 있다.
+현재까지 약 700만 개의 항체가 생산되었지만 이들 대부분은 에피토프 정보가 알려져 있지 않다 [1]. 항체의 에피토프를 효율적으로 규명하기 위해 우리는 Antibody binding epitope Mapping(AbMap) 기술을 개발하였다 [2]. AbMap은 파지 디스플레이된 무작위 펩타이드 라이브러리(phage-displayed random peptide library)와 차세대 염기서열 분석(NGS)을 강력하게 결합하여 고처리량(high-throughput) 에피토프 프로파일링을 가능하게 한다 [3, 4]. AbMap에서는 각 항체를 파지 디스플레이된 무작위 펩타이드 라이브러리와 함께 인큐베이션한다. 항체에 결합한 파지는 단백질 G 코팅된 자성 비드(protein G-coated magnetic beads)로 농축(co-immunoprecipitated)되고 결합하지 않은 파지는 세척하여 제거된다. 항체에 결합한 펩타이드는 농축된 파지의 염기서열을 해독함으로써 확인되며 이 결합 펩타이드로부터 에피토프를 계산할 수 있다.
 
 무작위 펩타이드 라이브러리의 다용성과, 바코드가 부착된 혼합 시료를 고처리량으로 해독할 수 있는 NGS의 강력한 능력 덕분에, AbMap은 한 번의 실험으로 수백에서 수천 개의 항체 에피토프를 해독할 수 있다. AbMap의 기본 워크플로는 세 가지 주요 단계로 구성된다: (1) 항체 결합 파지의 스크리닝, (2) NGS용 라이브러리 구성, (3) 에피토프의 처리와 계산(그림 1). 이 장에서는 연구자들이 효율적이고 신뢰성 있게 에피토프를 프로파일링할 수 있도록 AbMap 기술(버전 1.0)의 상세한 실험 절차를 제공한다.
 
@@ -9220,7 +9209,7 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 
 10.	 Taq DNA 중합효소(Taq DNA polymerase).
 
-11.	 pMD™18-T Vector Cloning Kit (TaKaRa. 이 시약은 TA 클로닝(TA cloning)에 사용되며, 매우 일반적인 실험이므로 다른 공급업체의 유사 제품도 잘 작동함).
+11.	 pMD™18-T Vector Cloning Kit (TaKaRa. 이 시약은 TA 클로닝(TA cloning)에 사용되며 매우 일반적인 실험이므로 다른 공급업체의 유사 제품도 잘 작동함).
 
 12.	 DH5α 적격 세포(DH5α competent cells).
 
@@ -9242,13 +9231,13 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 
 1.	 96-well 플레이트의 각 웰에 차단액 200 μl를 넣는다. 자체접착 밀봉 필름으로 밀봉하고 4°C에서 하룻밤(12–16 h) 회전시킨다.
 
-2.	 차단액을 버리고, 흡수지로 깐 원심분리용 바스켓을 사용하여 1,000 × g에서 1분간 원심분리하여 배출한다(참고 1 참조).
+2.	 차단액을 버리고 흡수지로 깐 원심분리용 바스켓을 사용하여 1,000 × g에서 1분간 원심분리하여 배출한다(참고 1 참조).
 
 3.1.1  차단
 
 #### 3.1.2  항체와 파지 디스플레이된 무작위 펩타이드 라이브러리의 인큐베이션
 
-1.	 각 웰당 필요한 파지 라이브러리와 TBST의 부피를 계산한다. 파지 라이브러리와 TBST를 미리 혼합하고, 차단된 96-well 플레이트의 각 웰에 이 혼합액을 분주하여, 이론적 라이브러리 다양성(diversity)의 100배 커버리지(100-fold coverage)에 해당하는 입력량이 각 웰에 들어가도록 하고, 최종 부피를 TBST로 200 μl로 맞춘다(참고 2 참조).
+1.	 각 웰당 필요한 파지 라이브러리와 TBST의 부피를 계산한다. 파지 라이브러리와 TBST를 미리 혼합하고 차단된 96-well 플레이트의 각 웰에 이 혼합액을 분주하여, 이론적 라이브러리 다양성(diversity)의 100배 커버리지(100-fold coverage)에 해당하는 입력량이 각 웰에 들어가도록 하고 최종 부피를 TBST로 200 μl로 맞춘다(참고 2 참조).
 
 2.	 미리 설계된 배치에 따라 각 웰에 항체 1 μg을 넣는다. 이때 양성 대조군인 항-His 및 항-GST 항체를 포함시킨다. 또한 배경 잡음(background noise)을 제거하기 위해 항체를 전혀 넣지 않는 공백 대조군(blank control) 웰을 최소 세 개 이상 남겨둔다(참고 3 참조).
 
@@ -9256,7 +9245,7 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 
 #### 3.1.3  항체 결합 파지의 유전체 획득
 
-1.	 자석 스탠드 위에서 TBST로 단백질 G 자성 비드 현탁액을 세 번 세척하고, 각 세척 시 최소 세 번 이상 피펫으로 불어넣는다(참고 4 참조).
+1.	 자석 스탠드 위에서 TBST로 단백질 G 자성 비드 현탁액을 세 번 세척하고 각 세척 시 최소 세 번 이상 피펫으로 불어넣는다(참고 4 참조).
 
 2.	 각 웰에 단백질 G 자성 비드 현탁액 10 μl를 넣는다.
 
@@ -9264,7 +9253,7 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 
 4.	 플레이트를 자석 랙에 몇 분간 올려 비드를 응집시키고 상층액(supernatant)을 조심스럽게 제거하여 버린다. 비드를 200 μl TBST로 세 번 세척한 후, 마지막으로 ddH2O로 한 번 더 헹군다(참고 5 참조).
 
-5.	 각 웰에 ddH2O 25 μl를 넣는다. 플레이트를 밀봉하고 보텍스(vortex)하여 내용물을 재현탁시킨다. 그런 다음 짧게 원심분리하여 튜브 벽에 맺힌 액적을 모으고, 비드 현탁액을 새 96-well 플레이트로 옮긴다.
+5.	 각 웰에 ddH2O 25 μl를 넣는다. 플레이트를 밀봉하고 보텍스(vortex)하여 내용물을 재현탁시킨다. 그런 다음 짧게 원심분리하여 튜브 벽에 맺힌 액적을 모으고 비드 현탁액을 새 96-well 플레이트로 옮긴다.
 
 6.	 플레이트를 95°C에서 5분간 가열하여 파지 DNA를 방출시킨다(참고 6 참조).
 
@@ -9272,9 +9261,9 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 
 ![](images/fig_p290_1_19811.png)
 
-그림 1 AbMap의 개략도와 워크플로. (a) 각 항체에 결합한 파지는 단백질 G 코팅된 자성 비드로 선별되어 농축된다. (b) 농축된 파지로부터 DNA를 방출하고 PCR을 통해 고유의 바코드와 인덱스 쌍으로 태그한다. (c) 혼합된 PCR 산물을 NGS 염기서열 분석에 사용하고, 염기서열 데이터를 처리하여 에피토프를 결정한다.
+그림 1 AbMap의 개략도와 워크플로. (a) 각 항체에 결합한 파지는 단백질 G 코팅된 자성 비드로 선별되어 농축된다. (b) 농축된 파지로부터 DNA를 방출하고 PCR을 통해 고유의 바코드와 인덱스 쌍으로 태그한다. (c) 혼합된 PCR 산물을 NGS 염기서열 분석에 사용하고 염기서열 데이터를 처리하여 에피토프를 결정한다.
 
-농축된 파지 유전체는 두 차례의 PCR을 통해 증폭되며, 서로 다른 인덱스와 바코드를 도입하여 그림 2에 나타난 구조의 NGS 라이브러리를 완성한다.
+농축된 파지 유전체는 두 차례의 PCR을 통해 증폭되며 서로 다른 인덱스와 바코드를 도입하여 그림 2에 나타난 구조의 NGS 라이브러리를 완성한다.
 
 ![](images/fig_p296_1_20378.png)
 
@@ -9301,7 +9290,7 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 | ddH2O | 3.25 | — |
 | **Total** | **25** | — |
 
-3.	 자체접착 밀봉 필름으로 96-well PCR 플레이트를 밀봉한다. 그런 다음 보텍스하여 혼합하고, 1,000 × g에서 1분간 원심분리하여 모든 액체를 모은다.
+3.	 자체접착 밀봉 필름으로 96-well PCR 플레이트를 밀봉한다. 그런 다음 보텍스하여 혼합하고 1,000 × g에서 1분간 원심분리하여 모든 액체를 모은다.
 
 4.	 플레이트를 PCR 기기에 넣고 아래 절차에 따라 반응을 수행한다.
 
@@ -9314,7 +9303,7 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 | 72°C | 2 min |
 | 4°C | Hold on |
 
-5.	 2% 아가로스 겔로 전기영동하여 PCR 산물(~170 bp)을 확인한다: 각 웰에 6× DNA 로딩 완충액 5 μl를 넣고, 혼합액 25 μl를 120 V에서 45분간 전기영동한다.
+5.	 2% 아가로스 겔로 전기영동하여 PCR 산물(~170 bp)을 확인한다: 각 웰에 6× DNA 로딩 완충액 5 μl를 넣고 혼합액 25 μl를 120 V에서 45분간 전기영동한다.
 
 6.	 UV 광 아래에서 겔을 관찰하고 ~170 bp의 관심 밴드를 절취한다. 그런 다음 겔 DNA 추출 키트를 사용하여 DNA를 추출하고 정제한다. DNA 용출 시에는 65–70°C로 예열한 ddH2O 30 μl를 사용하는 것이 권장된다.
 
@@ -9335,7 +9324,7 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 | ddH2O | 11.75 | — |
 | **Total** | **25** | — |
 
-3.	 자체접착 밀봉 필름으로 96-well PCR 플레이트를 밀봉한다. 그런 다음 보텍스하여 혼합하고, 1,000 × g에서 1분간 원심분리한다.
+3.	 자체접착 밀봉 필름으로 96-well PCR 플레이트를 밀봉한다. 그런 다음 보텍스하여 혼합하고 1,000 × g에서 1분간 원심분리한다.
 
 4.	 플레이트를 PCR 기기에 넣고 아래에 제시된 절차에 따라 증폭을 수행한다.
 
@@ -9348,7 +9337,7 @@ Wen-jing Du, Huan Qi, Sheng-ce Tao
 | 72°C | 2 min |
 | 4°C | Hold on |
 
-5.	 두 번째 PCR 산물의 평가는 첫 번째 PCR과 동일하다: 각 웰에 6× DNA 로딩 완충액 5 μl를 넣고, 혼합액 25 μl를 2% 아가로스 겔에 로딩하여 120 V에서 45분간 전기영동한다.
+5.	 두 번째 PCR 산물의 평가는 첫 번째 PCR과 동일하다: 각 웰에 6× DNA 로딩 완충액 5 μl를 넣고 혼합액 25 μl를 2% 아가로스 겔에 로딩하여 120 V에서 45분간 전기영동한다.
 
 6.	 UV 광 아래에서 겔을 관찰하고 ~240 bp의 관심 밴드를 절취한다. 그런 다음 겔 DNA 추출 키트를 사용하여 DNA를 추출하고 정제한다. DNA 용출 시에는 65–70°C로 예열한 ddH2O 30 μl를 사용한다.
 
@@ -9400,7 +9389,7 @@ NGS 라이브러리는 TA 클로닝과 Sanger 염기서열 분석으로 평가�
 
 13.	 정제 및 검증된 DNA를 차세대 염기서열 분석(NGS)으로 보낸다.
 
-Trimmomatic(버전 0.35) 소프트웨어를 사용하여 원시 데이터(raw data)에서 품질이 낮은 리드를 필터링하였다. MINLEN 파라미터를 150으로 설정하고, 나머지 파라미터는 기본값(default)을 유지하였다. 라이브러리의 삽입 크기가 103 bp이므로 각 리드의 나머지 47 bp는 3′ 어댑터로 트리밍된다. 염기서열 분석의 정확도를 최대한 보장하기 위해, 삽입 서열(103 bp 영역)이 동일한 길이를 가진 쌍 리드(paired reads)만 후속 분석에 사용한다.
+Trimmomatic(버전 0.35) 소프트웨어를 사용하여 원시 데이터(raw data)에서 품질이 낮은 리드를 필터링하였다. MINLEN 파라미터를 150으로 설정하고 나머지 파라미터는 기본값(default)을 유지하였다. 라이브러리의 삽입 크기가 103 bp이므로 각 리드의 나머지 47 bp는 3′ 어댑터로 트리밍된다. 염기서열 분석의 정확도를 최대한 보장하기 위해, 삽입 서열(103 bp 영역)이 동일한 길이를 가진 쌍 리드(paired reads)만 후속 분석에 사용한다.
 
 #### 3.3  NGS 데이터 처리 및 분석
 
@@ -9412,7 +9401,7 @@ Trimmomatic(버전 0.35) 소프트웨어를 사용하여 원시 데이터(raw da
 
 2.	 각 항체에 대해 각 펩타이드 서열의 리드 수(read count)를 해당 항체의 전체 염기서열 리드 수로 나누어 정규화한다. 이렇게 하면 각 샘플의 각 펩타이드에 대한 정규화된 리드 수(normalized read count)가 산출된다.
 
-아래 공식에서 r_peptide X는 펩타이드 서열의 리드 수를, R_total은 샘플의 전체 염기서열 리드 수를 나타낸다. 산출된 정규화된 리드 수는 샘플이 포획한 펩타이드의 빈도(frequency)를 나타내며, 이를 F_peptide X로 표현한다.
+아래 공식에서 r_peptide X는 펩타이드 서열의 리드 수를, R_total은 샘플의 전체 염기서열 리드 수를 나타낸다. 산출된 정규화된 리드 수는 샘플이 포획한 펩타이드의 빈도(frequency)를 나타내며 이를 F_peptide X로 표현한다.
 
 $$ r_{\text{peptide X}} = \frac{R_{\text{peptide X}}}{R_{\text{total}}} $$
 
@@ -9444,15 +9433,15 @@ $$ E^_{\max} = 1 \times \text{cutoff} $$
 
 3.	 일반적으로 각 웰에 항체 1 μg이 충분하다. 그러나 테스트할 항체의 친화도(affinity)가 비교적 낮다면 더 높은 항체 용량을 시도할 수 있다.
 
-4.	 세척에 사용되는 TBST 완충액의 부피는 일반적으로 원래 비드 현탁액의 부피와 대략 동일하지만, 편의상 약간 더 많거나 적어도 무방하다. 단, 마지막 세척 후 비드를 재현탁하는 데 사용되는 TBST 완충액의 부피는 원래 비드 현탁액의 부피와 일치해야 하며, 이를 통해 각 웰에 추가되는 비드의 양이 일정하게 유지된다.
+4.	 세척에 사용되는 TBST 완충액의 부피는 일반적으로 원래 비드 현탁액의 부피와 대략 동일하지만 편의상 약간 더 많거나 적어도 무방하다. 단, 마지막 세척 후 비드를 재현탁하는 데 사용되는 TBST 완충액의 부피는 원래 비드 현탁액의 부피와 일치해야 하며 이를 통해 각 웰에 추가되는 비드의 양이 일정하게 유지된다.
 
-5.	 세척을 위한 충분한 공급을 확보하기 위해, 미리 200 μl 피펫 팁을 대량으로 준비해야 하며, 급한 상황에서는 멸균하지 않아도 무방하다.
+5.	 세척을 위한 충분한 공급을 확보하기 위해, 미리 200 μl 피펫 팁을 대량으로 준비해야 하며 급한 상황에서는 멸균하지 않아도 무방하다.
 
-6.	 밀봉 후 웰에 공기 방울이 있으면 먼저 원심분리하고, 그다음 보텍스하여 내용물이 가열 전에 현탁되도록 한다. 가열 후 플레이트는 4°C에서 보관할 수 있다.
+6.	 밀봉 후 웰에 공기 방울이 있으면 먼저 원심분리하고 그다음 보텍스하여 내용물이 가열 전에 현탁되도록 한다. 가열 후 플레이트는 4°C에서 보관할 수 있다.
 
 7.	 굵은 글씨로 표시된 서열은 바코드와 인덱스 영역을 나타낸다. 이 프라이머는 Illumina에서 권장하는 것으로, 변경 및 적응이 가능하다.
 
-8.	 PCR 구성 성분도 전체 양에 따라 미리 혼합한 후 분주해야 한다. 각 항체용 프라이머는 보통 96-well 플레이트에 미리 할당되어 있다. PCR 혼합액을 먼저 분주하고, 마지막으로 주형 15 μl를 추가한다.
+8.	 PCR 구성 성분도 전체 양에 따라 미리 혼합한 후 분주해야 한다. 각 항체용 프라이머는 보통 96-well 플레이트에 미리 할당되어 있다. PCR 혼합액을 먼저 분주하고 마지막으로 주형 15 μl를 추가한다.
 
 9.	 두 번째 PCR 구성 성분도 주형을 제외한 나머지를 미리 혼합한 후, 새 96-well PCR 플레이트의 각 웰에 분주한다. 마지막으로 각 웰에 주형 5 μl를 추가한다.
 
@@ -9480,13 +9469,13 @@ Na-Young Kwon, Murat Karadag and Peter M. Tessier
 
 ### 초록
 
-초기 단계에서 항체의 개발 가능성(developability) 특성을 스크리닝하는 것은 강력한 생물학적 활성을 가진 단일클론항체(mAb) 후보 중, 유리한 생물물리학적 특성을 가진 후보를 식별하는 데 중요하다. 그러나 이는 다수의 mAb 후보, 그리고 이들의 낮은 양, 농도, 순도 때문에 어려운 과제이다. 본 장에서는 자가회합(self-association)과 비특이적 결합(non-specific binding) 수준을 기준으로 초희석 농도(~0.01–0.05 mg/ml)에서 mAb의 개발 가능성을 평가하는 방법을 제시한다. 자가회합 측정은 AC-SINS와 CS-SINS 분석법을 사용하여 면역금(immunogold) 접합체에 mAb를 포획하고, 제형(formulation, CS-SINS) 또는 생리학적(AC-SINS) 용액 조건에서 플라즈몬 이동(plasmon shifts)을 평가함으로써 수행된다. 비특이적 결합 측정은 PSP 분석법을 사용하여 단백질 A 기능화된 자성 비드에 mAb를 포획하고, 생리학적 용액 조건에서 단백질 시약과의 상호작용을 유세포 분석법(flow cytometry)을 사용하여 평가함으로써 수행된다. 이 방법들을 함께 사용하면 높은 자가회합(예: 높은 점도 또는 낮은 용해도)과 높은 비특이적 결합(예: 빠른 항체 제거)과 관련된 개발 위험을 감소시킨 mAb를 식별할 수 있다.
+초기 단계에서 항체의 개발 가능성(developability) 특성을 스크리닝하는 것은 강력한 생물학적 활성을 가진 단일클론항체(mAb) 후보 중, 유리한 생물물리학적 특성을 가진 후보를 식별하는 데 중요하다. 그러나 이는 다수의 mAb 후보, 그리고 이들의 낮은 양, 농도, 순도 때문에 어려운 과제이다. 본 장에서는 자가회합(self-association)과 비특이적 결합(non-specific binding) 수준을 기준으로 초희석 농도(~0.01–0.05 mg/ml)에서 mAb의 개발 가능성을 평가하는 방법을 제시한다. 자가회합 측정은 AC-SINS와 CS-SINS 분석법을 사용하여 면역금(immunogold) 접합체에 mAb를 포획하고 제형(formulation, CS-SINS) 또는 생리학적(AC-SINS) 용액 조건에서 플라즈몬 이동(plasmon shifts)을 평가함으로써 수행된다. 비특이적 결합 측정은 PSP 분석법을 사용하여 단백질 A 기능화된 자성 비드에 mAb를 포획하고 생리학적 용액 조건에서 단백질 시약과의 상호작용을 유세포 분석법(flow cytometry)을 사용하여 평가함으로써 수행된다. 이 방법들을 함께 사용하면 높은 자가회합(예: 높은 점도 또는 낮은 용해도)과 높은 비특이적 결합(예: 빠른 항체 제거)과 관련된 개발 위험을 감소시킨 mAb를 식별할 수 있다.
 
 핵심어  mAb, IgG, AC-SINS, CS-SINS, Polyreactivity, Polyspecificity, Nonspecificity, Selfinteraction, Protein engineering, Biophysical
 
 ### 1  서론
 
-항체 의약품은 우수한 활성, 개발 가능성(developability), 안전성 프로파일이 조화를 이루고 있어 치료 목적으로 널리 활용되고 있다 [1–9]. 표적 항원을 특이적으로 인식하는 항체의 주된 활성은 항원 결합 가변 단편(Fv) 내의 상보성 결정 영역(CDR)에 의해 매개된다. 하전 잔기와 소수성 잔기의 조성이 매우 다양한 CDR의 극단적인 다양성으로 인해 항체 간의 개발 가능성 특성은 크게 달라질 수 있으며, 가장 활성이 뛰어난 항체가 반드시 개발 가능성이 가장 우수한 항체인 것은 아니다 [6, 10–15].
+항체 의약품은 우수한 활성, 개발 가능성(developability), 안전성 프로파일이 조화를 이루고 있어 치료 목적으로 널리 활용되고 있다 [1–9]. 표적 항원을 특이적으로 인식하는 항체의 주된 활성은 항원 결합 가변 단편(Fv) 내의 상보성 결정 영역(CDR)에 의해 매개된다. 하전 잔기와 소수성 잔기의 조성이 매우 다양한 CDR의 극단적인 다양성으로 인해 항체 간의 개발 가능성 특성은 크게 달라질 수 있으며 가장 활성이 뛰어난 항체가 반드시 개발 가능성이 가장 우수한 항체인 것은 아니다 [6, 10–15].
 
 Na-Young Kwon, Murat Karadag – 저자들은 공동 제1저자로서 동등하게 기여하였음.
 
@@ -9498,7 +9487,7 @@ Na-Young Kwon, Murat Karadag – 저자들은 공동 제1저자로서 동등하�
 
 ![](images/fig_p304_1_20968.png)
 
-그림 1 생리적 용액 조건(pH 7.4, PBS)의 극저농도에서 항체 자기회합을 측정하는 친화성 포획 자기상호작용 나노입자 분광법(AC-SINS) 개요. (1) 금 나노입자에 (2) 포획 항체를 코팅하고, (3) 티올화 BSA(thio-BSA)로 블로킹한다. 이어서 (4) 금 면역접합체를 (5) 0.05 mg/ml 농도의 단일클론항체(mAb)와 함께 인큐베이션한다. 마지막으로 (6) 플라즈몬 파장을 측정하여 항체의 자기회합을 결정한다. 하단 행에는 (1) 비기능화 금 나노입자, (4) 항-인간 Fc 및 thio-BSA가 코팅된 금 나노입자, (6) 두 대조 항체(트라스투주맙(tras.) 및 보코시주맙(boco.))를 포함한 mAb가 고정된 접합체의 흡광 스펙트럼이 제시되어 있다. 본 그림은 BioRender.com을 사용하여 제작되었다.
+그림 1 생리적 용액 조건(pH 7.4, PBS)의 극저농도에서 항체 자기회합을 측정하는 친화성 포획 자기상호작용 나노입자 분광법(AC-SINS) 개요. (1) 금 나노입자에 (2) 포획 항체를 코팅하고 (3) 티올화 BSA(thio-BSA)로 블로킹한다. 이어서 (4) 금 면역접합체를 (5) 0.05 mg/ml 농도의 단일클론항체(mAb)와 함께 인큐베이션한다. 마지막으로 (6) 플라즈몬 파장을 측정하여 항체의 자기회합을 결정한다. 하단 행에는 (1) 비기능화 금 나노입자, (4) 항-인간 Fc 및 thio-BSA가 코팅된 금 나노입자, (6) 두 대조 항체(트라스투주맙(tras.) 및 보코시주맙(boco.))를 포함한 mAb가 고정된 접합체의 흡광 스펙트럼이 제시되어 있다. 본 그림은 BioRender.com을 사용하여 제작되었다.
 
 이에 본 연구진은 나노입자 기반의 두 가지 방법, 즉 친화성 포획 자기상호작용 나노입자 분광법(AC-SINS; 그림 1)과 전하 안정화 자기상호작용 나노입자 분광법(CS-SINS; 그림 2)을 개발했다 [19–28]. 두 방법 모두 금 나노입자 표면에 포획 항체(항-인간 IgG 항체)를 고정화한 뒤 플라즈몬 파장 측정을 통해 항체 간 자기회합을 평가하는 원리다. 일반적으로 인력에 의한 자기상호작용은 상대적인 적색 이동(red shift)을, 척력에 의한 상호작용은 상대적인 청색 이동(blue shift)을 유도한다.
 
@@ -9508,11 +9497,11 @@ Na-Young Kwon, Murat Karadag – 저자들은 공동 제1저자로서 동등하�
 
 그림 2 일반적인 제형 조건(pH 6, 10 mM 히스티딘)의 극저농도에서 항체 자기회합을 측정하는 전하 안정화 자기상호작용 나노입자 분광법(CS-SINS) 개요. (1) 금 나노입자에 (2) 포획 항체 및 폴리라이신을 코팅한다. 이어서 (3) 금 면역접합체를 (4) 0.01 mg/ml 농도의 mAb와 함께 인큐베이션한다. 마지막으로 (5) mAb가 코팅된 면역접합체의 플라즈몬 파장을 측정하여 항체 자기회합을 결정한다. 하단 행에는 (1) 비기능화 금 나노입자, (3) 항-인간 Fc 및 폴리라이신이 코팅된 금 나노입자, (5) 낮은 자기회합 수준(토실리주맙(toc.)) 또는 높은 자기회합 수준(페피네맙(pepin.))을 보이는 두 항체를 포함한 mAb 고정 면역접합체의 흡광 스펙트럼이 제시되어 있다. 본 그림은 BioRender.com을 사용하여 제작되었다.
 
-이에 본 연구진은 단백질 A로 작용기화된 마이크로미터 크기의 자기 비드에 항체를 고정하고 유세포 분석법을 통해 다양한 다특이성 시약에 대한 결합을 평가하는 비드 기반의 분석법, 즉 다특이성 입자(PSP, PolySpecificity Particle) 분석법을 개발했다(그림 3) [30]. 본 장에서는 자기회합(AC-SINS 및 CS-SINS) 및 비특이적 결합(PSP) 측정을 위한 최적화된 실험 절차를 보고하며, 흔히 발생하는 문제점과 이를 극복하는 방법을 함께 제시한다.
+이에 본 연구진은 단백질 A로 작용기화된 마이크로미터 크기의 자기 비드에 항체를 고정하고 유세포 분석법을 통해 다양한 다특이성 시약에 대한 결합을 평가하는 비드 기반의 분석법, 즉 다특이성 입자(PSP, PolySpecificity Particle) 분석법을 개발했다(그림 3) [30]. 본 장에서는 자기회합(AC-SINS 및 CS-SINS) 및 비특이적 결합(PSP) 측정을 위한 최적화된 실험 절차를 보고하며 흔히 발생하는 문제점과 이를 극복하는 방법을 함께 제시한다.
 
 ![](images/fig_p306_1_21069.png)
 
-그림 3 항체의 비특이적 상호작용을 평가하는 다특이성 입자(PSP) 분석법 개요. PSP 분석법에서는 (1) 단백질 A가 코팅된 마이크로미터 크기의 자기 비드에 시료 및 대조군 IgG 항체를 고정화한다. (2) 다음으로 이 접합체를 CHO 세포에서 분리한 가용성 막 단백질(SMP) 시약 등 비오틴화된 다특이성 시약 중 하나와 함께 인큐베이션한다. (3) 다특이성 시약과의 인큐베이션 후, 비드를 두 종류의 2차 시약과 반응시킨다: (i) 단백질 A 비드 상의 mAb 고정화를 검출하는 형광 표지 인간 Fc 특이적 F(ab')2 항체, (ii) 비오틴화 다특이성 시약에 대한 항체 결합을 검출하는 형광 표지 스트렙타비딘. (4) 유세포 분석을 수행하고 결과를 평가하여 항체의 다특이성 점수를 산출한다. (4)의 좌측 두 세포분석도(cytogram)는 전방 산란(488 nm) 대 측방 산란(488 nm) 결과를 보여주며, R2 게이트에 항체 코팅 자기 비드의 단일체(singlet) 모집단이 강조되어 있다. (4)의 우측 두 세포분석도는 R2 게이트 내 mAb 고정화(488 nm) 및 항체 비특이적 결합(647 nm) 형광 강도를 나타낸다. 본 그림은 BioRender.com을 사용하여 제작되었다.
+그림 3 항체의 비특이적 상호작용을 평가하는 다특이성 입자(PSP) 분석법 개요. PSP 분석법에서는 (1) 단백질 A가 코팅된 마이크로미터 크기의 자기 비드에 시료 및 대조군 IgG 항체를 고정화한다. (2) 다음으로 이 접합체를 CHO 세포에서 분리한 가용성 막 단백질(SMP) 시약 등 비오틴화된 다특이성 시약 중 하나와 함께 인큐베이션한다. (3) 다특이성 시약과의 인큐베이션 후, 비드를 두 종류의 2차 시약과 반응시킨다: (i) 단백질 A 비드 상의 mAb 고정화를 검출하는 형광 표지 인간 Fc 특이적 F(ab')2 항체, (ii) 비오틴화 다특이성 시약에 대한 항체 결합을 검출하는 형광 표지 스트렙타비딘. (4) 유세포 분석을 수행하고 결과를 평가하여 항체의 다특이성 점수를 산출한다. (4)의 좌측 두 세포분석도(cytogram)는 전방 산란(488 nm) 대 측방 산란(488 nm) 결과를 보여주며 R2 게이트에 항체 코팅 자기 비드의 단일체(singlet) 모집단이 강조되어 있다. (4)의 우측 두 세포분석도는 R2 게이트 내 mAb 고정화(488 nm) 및 항체 비특이적 결합(647 nm) 형광 강도를 나타낸다. 본 그림은 BioRender.com을 사용하여 제작되었다.
 
 ### 2  재료
 
@@ -9520,7 +9509,7 @@ Na-Young Kwon, Murat Karadag – 저자들은 공동 제1저자로서 동등하�
 
 ##### 2.1.1  면역접합체 준비
 
-1.	 인산염 완충액: 일염기성 인산염 1.36 g을 탈이온수(DI water) 1000 ml에 녹이고, 이염기성 인산염 1.74 g을 탈이온수 1000 ml에 녹여 각각 50 mM 짝산 및 짝염기 용액을 제조한다. 산 및 염기 용액을 사용하여 인산염 완충액의 pH를 pH 8로 조정한다. 0.22 µm 필터로 멸균 여과한 뒤 실온에서 보관한다.
+1.	 인산염 완충액: 일염기성 인산염 1.36 g을 탈이온수(DI water) 1000 ml에 녹이고 이염기성 인산염 1.74 g을 탈이온수 1000 ml에 녹여 각각 50 mM 짝산 및 짝염기 용액을 제조한다. 산 및 염기 용액을 사용하여 인산염 완충액의 pH를 pH 8로 조정한다. 0.22 µm 필터로 멸균 여과한 뒤 실온에서 보관한다.
 
 2.	 포획 항체: 염소 항-인간 Fc 특이적 항체(Goat anti-human Fc-specific antibody, Jackson ImmunoResearch).
 
@@ -9576,7 +9565,7 @@ Na-Young Kwon, Murat Karadag – 저자들은 공동 제1저자로서 동등하�
 
 #### 2.3  PSP
 
-다특이성 분석은 세 가지 서로 다른 시약, 즉 가용성 막 단백질(SMP), 가용성 세포질 단백질(SCP), 오브알부민(ovalbumin)을 사용하여 수행할 수 있다. 오브알부민은 시판 제품을 구입할 수 있으며, SMP 및 SCP 시약은 포유류(CHO) 세포를 이용하여 직접 제조해야 한다.
+다특이성 분석은 세 가지 서로 다른 시약, 즉 가용성 막 단백질(SMP), 가용성 세포질 단백질(SCP), 오브알부민(ovalbumin)을 사용하여 수행할 수 있다. 오브알부민은 시판 제품을 구입할 수 있으며 SMP 및 SCP 시약은 포유류(CHO) 세포를 이용하여 직접 제조해야 한다.
 
 ##### 2.3.1  다특이성 시약의 제조
 
@@ -9652,7 +9641,7 @@ Na-Young Kwon, Murat Karadag – 저자들은 공동 제1저자로서 동등하�
 
 3.	 활성화된 티올화 포획 항체 2 ml에 금 나노입자 용액 9 ml를 첨가한다. 얼음 위에서 2시간 동안 인큐베이션한다.
 
-4.	 15 ml 튜브를 사용하여 11 ml의 금/항체 접합체에 BSA 2.5 mg을 직접 녹이고, 튜브를 조심스럽게 세 번 뒤집어 섞는다. 4 °C에서 밤새 인큐베이션한다.
+4.	 15 ml 튜브를 사용하여 11 ml의 금/항체 접합체에 BSA 2.5 mg을 직접 녹이고 튜브를 조심스럽게 세 번 뒤집어 섞는다. 4 °C에서 밤새 인큐베이션한다.
 
 5.	 접합체를 1.5 ml 튜브에 옮겨 담고(튜브당 ~1 ml, 통상 11개 튜브), 4 °C에서 13,000 × g로 15분간 원심분리한다.
 
@@ -9684,7 +9673,7 @@ Na-Young Kwon, Murat Karadag – 저자들은 공동 제1저자로서 동등하�
 
 1.	 아세트산 완충액으로 2개의 탈염 컬럼을 3회 평형화한다(500 μl 컬럼 기준 평형화당 ~300 μl). 탈염 컬럼에 염소 항-인간 Fc 특이적 항체(~2.4 mg/ml) 150 µl를 넣는다. 1,500 × g에서 1분간 원심분리한다. 이 완충액 교환 과정을 한 번 더 반복한다. 미량 분광광도계로 280 nm에서의 흡광도를 측정하고 염소 항체의 흡광 계수(1.26 ml/(mg*cm))를 이용하여 농도를 계산한다. 이 단계의 전형적인 항체 농도는 2.0–2.2 mg/ml이다. 아세트산 완충액을 사용하여 항체를 0.8 mg/ml로 희석한다.
 
-2.	 포획 접합체 200 µl(즉, 항-Fc 항체와 폴리라이신을 포함하지만 인간 mAb는 없는 접합체)를 준비하기 위해 농축된 금 나노입자 100 µl를 준비해야 한다. 금 나노입자(스톡 용액) 1.2 ml가 담긴 1.5 ml 튜브 2개를 21,300 × g에서 6분간 원심분리한다. 각 1.5 ml 튜브에서 상층액 1150 µl를 제거하여 버리고, 튜브당 남아 있는 ~50 μl로 침전물을 재현탁한 뒤, 재현탁된 용액들을 새 1.5 ml 튜브 하나로 합쳐 최종 부피 100 µl가 되도록 한다.
+2.	 포획 접합체 200 µl(즉, 항-Fc 항체와 폴리라이신을 포함하지만 인간 mAb는 없는 접합체)를 준비하기 위해 농축된 금 나노입자 100 µl를 준비해야 한다. 금 나노입자(스톡 용액) 1.2 ml가 담긴 1.5 ml 튜브 2개를 21,300 × g에서 6분간 원심분리한다. 각 1.5 ml 튜브에서 상층액 1150 µl를 제거하여 버리고 튜브당 남아 있는 ~50 μl로 침전물을 재현탁한 뒤, 재현탁된 용액들을 새 1.5 ml 튜브 하나로 합쳐 최종 부피 100 µl가 되도록 한다.
 
 3.	 폴리라이신 10 µl(5 mg/ml)에 아세트산 완충액 8.73 µl를 첨가하여 최종 농도 2.67 mg/ml의 폴리라이신 용액을 만든다.
 
@@ -9728,7 +9717,7 @@ $$\text{선형 적합도의 } R^2 : R^2 > 0.9$$
 
 ![](images/fig_p313_1_21404.png)
 
-그림 4 적합(pass) 및 부적합(fail) 판정을 받은 CS-SINS 보정의 예. 시험 #1에서 성공적인 보정으로 판정되려면 인간 다클론항체(pAb) 및 NIST mAb의 플라즈몬 파장이 각각 534 nm 미만 및 533 nm 미만이어야 한다. 시험 #2에서는 기준 실험과 신규 실험 보정 간의 선형 적합 매개변수가 이상적인 값의 10% 이내여야 한다(기울기 1 ± 0.1, 절편 0 ± 0.1, $R^2$ 1 ± 0.1). 부적합 사례는 낮은 농도의 폴리라이신을 사용했거나 실온에서 6주간 보관된 노화 히스티딘 완충액을 사용하여 발생했다. 낮은 폴리라이신 농도로 인한 첫 번째 부적합 사례는 시험 #1과 시험 #2를 모두 통과하지 못했고, 두 번째 부적합 사례는 시험 #1은 통과했으나 선형 적합 매개변수가 이상적인 범위를 벗어나 시험 #2에서 부적합 판정을 받았다.
+그림 4 적합(pass) 및 부적합(fail) 판정을 받은 CS-SINS 보정의 예. 시험 #1에서 성공적인 보정으로 판정되려면 인간 다클론항체(pAb) 및 NIST mAb의 플라즈몬 파장이 각각 534 nm 미만 및 533 nm 미만이어야 한다. 시험 #2에서는 기준 실험과 신규 실험 보정 간의 선형 적합 매개변수가 이상적인 값의 10% 이내여야 한다(기울기 1 ± 0.1, 절편 0 ± 0.1, $R^2$ 1 ± 0.1). 부적합 사례는 낮은 농도의 폴리라이신을 사용했거나 실온에서 6주간 보관된 노화 히스티딘 완충액을 사용하여 발생했다. 낮은 폴리라이신 농도로 인한 첫 번째 부적합 사례는 시험 #1과 시험 #2를 모두 통과하지 못했고 두 번째 부적합 사례는 시험 #1은 통과했으나 선형 적합 매개변수가 이상적인 범위를 벗어나 시험 #2에서 부적합 판정을 받았다.
 
 6.	 두 보정 시험을 모두 통과하면 추가 항체들에 대한 CS-SINS 점수 평가를 진행한다. 이때 점수는 토실리주맙과 오말리주맙의 플라즈몬 파장 자체가 아닌 피팅된 매개변수 #1과 #2를 사용하여 산출한다.
 
@@ -9750,15 +9739,15 @@ $$\text{선형 적합도의 } R^2 : R^2 > 0.9$$
 
 6.	 초음파 파쇄기(sonic dismembrator)를 사용하여 재현탁된 세포를 4사이클 동안 균질화한다(사이클당 30초 펄스 후 30초 냉각).
 
-7.	 현탁액을 40,000 × g에서 1시간 동안 원심분리한다. 원심분리 후 상층액에는 SCP 분획이 포함되고, 침전물에는 SMP 분획이 포함된다.
+7.	 현탁액을 40,000 × g에서 1시간 동안 원심분리한다. 원심분리 후 상층액에는 SCP 분획이 포함되고 침전물에는 SMP 분획이 포함된다.
 
-8.	 SCP 분획이 포함된 상층액을 새 튜브로 옮기고, SMP 분획이 든 침전물은 얼음 위에 둔다. BCA 단백질 정량법으로 상층액의 단백질 농도를 측정하고, 단백질분해효소 억제제가 든 용해 완충액을 사용하여 최종 농도 1 mg/ml로 희석한다. 이것이 비오틴화에 사용할 SCP 시약이다. 비오틴화를 진행할 때까지 −80 °C에서 보관한다.
+8.	 SCP 분획이 포함된 상층액을 새 튜브로 옮기고 SMP 분획이 든 침전물은 얼음 위에 둔다. BCA 단백질 정량법으로 상층액의 단백질 농도를 측정하고 단백질분해효소 억제제가 든 용해 완충액을 사용하여 최종 농도 1 mg/ml로 희석한다. 이것이 비오틴화에 사용할 SCP 시약이다. 비오틴화를 진행할 때까지 −80 °C에서 보관한다.
 
 9.	 8단계에서 얻은 침전물을 추가 원심분리 없이 단백질분해효소 억제제가 든 용해 완충액 1 ml로 1회 헹구고 상층액을 버린다.
 
 10.	 단백질분해효소 억제제가 든 용해 완충액 3 ml로 침전물을 재현탁한 뒤 바운스 균질기(Dounce homogenizer) 튜브로 옮긴다. 유봉(pestle)을 위아래로 부드럽게 30~35회 움직여 현탁액을 균질화한다.
 
-11.	 농축된 막 분획을 새 튜브(예: 15 ml 원뿔형 튜브)로 옮기고, 유봉에 묻은 잔여물은 단백질분해효소 억제제가 든 용해 완충액으로 헹궈 모은다. 계면활성제 호환 단백질 정량 키트로 단백질 농도를 측정하고 가용화 완충액을 사용하여 최종 농도 1 mg/ml로 희석한다. 4 °C에서 밤새 엔드오버엔드(end-over-end) 회전 교반하여 현탁액을 혼합한다.
+11.	 농축된 막 분획을 새 튜브(예: 15 ml 원뿔형 튜브)로 옮기고 유봉에 묻은 잔여물은 단백질분해효소 억제제가 든 용해 완충액으로 헹궈 모은다. 계면활성제 호환 단백질 정량 키트로 단백질 농도를 측정하고 가용화 완충액을 사용하여 최종 농도 1 mg/ml로 희석한다. 4 °C에서 밤새 엔드오버엔드(end-over-end) 회전 교반하여 현탁액을 혼합한다.
 
 12.	 다음 날 현탁액을 40,000 × g에서 1시간 동안 원심분리하고 가용성 막 단백질이 포함된 상층액을 하나 이상의 새 튜브에 회수한다.
 
@@ -9772,7 +9761,7 @@ $$\text{선형 적합도의 } R^2 : R^2 > 0.9$$
 
 ##### 3.3.2  PSP 비드 접합 및 측정
 
-1.	 1.5 ml 원뿔형 원심분리 튜브를 자석 랙에 거치하고, 차가운 PBSB 1 ml와 30 mg/ml 단백질 A Dynabeads 10 μl를 각각 첨가한다(참고 9 참조). 모든 비드가 자석 주변에 모일 때까지 기다린다(통상 1분 미만).
+1.	 1.5 ml 원뿔형 원심분리 튜브를 자석 랙에 거치하고 차가운 PBSB 1 ml와 30 mg/ml 단백질 A Dynabeads 10 μl를 각각 첨가한다(참고 9 참조). 모든 비드가 자석 주변에 모일 때까지 기다린다(통상 1분 미만).
 
 2.	 비드를 건드리지 않고 피펫팅을 통해 완충액을 제거한다.
 
@@ -9796,7 +9785,7 @@ $$\text{선형 적합도의 } R^2 : R^2 > 0.9$$
 
 12.	 비드를 0.1 mg/ml 비오틴화 다특이성 시약(차가운 PBSB로 1 mg/ml 스톡 용액에서 희석한 SMP, SCP 또는 오브알부민) 200 μl에 재현탁한다. 피펫팅을 여러 번 반복하여 부드럽게 섞는다.
 
-13.	 마이크로플레이트 필름으로 플레이트를 밀봉하고, SMP 및 SCP 시약의 경우 4 °C 또는 얼음 위에서 20분간 인큐베이션한다. 오브알부민 시약의 경우 실온에서 3시간 동안 인큐베이션한다.
+13.	 마이크로플레이트 필름으로 플레이트를 밀봉하고 SMP 및 SCP 시약의 경우 4 °C 또는 얼음 위에서 20분간 인큐베이션한다. 오브알부민 시약의 경우 실온에서 3시간 동안 인큐베이션한다.
 
 14.	 플레이트를 2,500 × g에서 5분간 원심분리하고 상층액을 버린다.
 
@@ -9854,7 +9843,7 @@ $$\text{다특이성 점수(Polyspecificity score)} = \frac{\text{MFI (해당 �
 
 이해상충
 
-P.M.T.는 Nabla Bio, Aureka Biotechnologies, Dualitas Therapeutics의 과학자문위원회 위원이며, Sanofi, Eli Lilly, Pfizer 및 생체분자 상호작용 기술 센터(Biomolecular Interaction Technology Center)로부터 본 분석법과 관련된 연구비를 지원받았다. 다른 저자들은 본 원고에서 논의된 재료와 관련하여 어떠한 재정적 또는 비재정적 경쟁 관계, 이해관계, 소속 기관과의 관계가 없음을 밝힌다.
+P.M.T.는 Nabla Bio, Aureka Biotechnologies, Dualitas Therapeutics의 과학자문위원회 위원이며 Sanofi, Eli Lilly, Pfizer 및 생체분자 상호작용 기술 센터(Biomolecular Interaction Technology Center)로부터 본 분석법과 관련된 연구비를 지원받았다. 다른 저자들은 본 원고에서 논의된 재료와 관련하여 어떠한 재정적 또는 비재정적 경쟁 관계, 이해관계, 소속 기관과의 관계가 없음을 밝힌다.
 
 ### 참고문헌
 
@@ -9902,7 +9891,7 @@ Sébastien Menant, Damien Nevoltris, Romain Ollier
 
 ### 1  서론
 
-단일클론항체(mAb)는 긴 혈청 반감기를 갖는 것으로 잘 알려져 있다. 항체의 약동학(PK)은 표적 생물학, 투여 경로, 표면 전하 등 여러 요인의 영향을 받지만, 신생아 Fc 수용체(FcRn)에 대한 결합은 mAb의 연장된 반감기를 결정하는 핵심 요인이다 [1]. FcRn은 혈관 내피세포와 순환 단핵구에 발현되며, pH 의존적인 재활용 메커니즘을 통해 면역글로불린(Ig)의 세포 내 분해를 방지한다. 순환하는 IgG는 음세포작용에 의해 세포 내로 수동 흡수된다. 산성의 엔도솜 구획(pH 6.0)에서 IgG는 결정화 가능 단편(Fc) 도메인을 통해 FcRn에 결합한다. 형성된 FcRn-IgG 복합체는 다시 세포 표면으로 재활용되며, 생리적 pH(pH 7.4)를 띠는 혈액 순환계로 방출된다 [2]. 비록 pH 6.0에서의 FcRn 결합 친화도 차이가 혈청 반감기와 항상 직접적으로 비례하는 것은 아니지만 [3], 가변 도메인과의 상호작용이나 Fc 변형으로 인해 pH 7.4에서 잔류 결합이 발생하는 경우 항체의 빠른 소실 및 반감기 단축과 밀접한 연관이 있는 것으로 밝혀졌다 [4, 5].
+단일클론항체(mAb)는 긴 혈청 반감기를 갖는 것으로 잘 알려져 있다. 항체의 약동학(PK)은 표적 생물학, 투여 경로, 표면 전하 등 여러 요인의 영향을 받지만 신생아 Fc 수용체(FcRn)에 대한 결합은 mAb의 연장된 반감기를 결정하는 핵심 요인이다 [1]. FcRn은 혈관 내피세포와 순환 단핵구에 발현되며 pH 의존적인 재활용 메커니즘을 통해 면역글로불린(Ig)의 세포 내 분해를 방지한다. 순환하는 IgG는 음세포작용에 의해 세포 내로 수동 흡수된다. 산성의 엔도솜 구획(pH 6.0)에서 IgG는 결정화 가능 단편(Fc) 도메인을 통해 FcRn에 결합한다. 형성된 FcRn-IgG 복합체는 다시 세포 표면으로 재활용되며 생리적 pH(pH 7.4)를 띠는 혈액 순환계로 방출된다 [2]. 비록 pH 6.0에서의 FcRn 결합 친화도 차이가 혈청 반감기와 항상 직접적으로 비례하는 것은 아니지만 [3], 가변 도메인과의 상호작용이나 Fc 변형으로 인해 pH 7.4에서 잔류 결합이 발생하는 경우 항체의 빠른 소실 및 반감기 단축과 밀접한 연관이 있는 것으로 밝혀졌다 [4, 5].
 
 따라서 모든 전임상 단계에 진입하기 전, 항체 발굴 초기 단계에서 IgG-FcRn 간의 상호작용을 pH 의존적 방식으로 평가해야 한다. 면역글로불린의 인간 FcRn 결합 및 방출을 평가하는 세포 기반 분석법이나 FcRn 크로마토그래피 등 여러 방법이 존재하지만 [5, 6], 이들 기법은 비용이나 기술적 장벽으로 인해 많은 실험실에서 쉽게 활용하기 어렵다. 본 장에서는 표면 플라즈몬 공명(SPR) 기법을 이용하여 25 °C에서 인간 IgG1과 인간 FcRn 사이의 친화도를 측정하는 방법을 기술한다. 이 방법에서는 비오틴화된 인간 FcRn을 스트렙타비딘 CM5 센서 칩에 포획하여 혈관 내피세포 표면을 모사한다. 이어서 엔도솜 구획(pH < 6.5)을 모사하기 위해 pH 6.0에서, 또는 생리적 조건인 pH 7.4에서 mAb의 친화도를 측정한다. 아울러 본 장에서는 25 °C, pH 6.0 및 pH 7.4 조건에서 인간 IgG1의 전형적인 센서그램과 함께 바람직하지 못한 거동을 나타내는 항체의 사례를 제시한다.
 
@@ -10002,7 +9991,7 @@ FcRn 매개 IgG 재활용 과정(그림 1)은 산성 엔도솜과 생리적 세�
 
 #### 3.4 친화도 측정 — pH 6.0 및 pH 7.4에서의 측정
 
-측정은 Biacore 8K에서 A-B-A 주입 명령을 사용한 다중 사이클 동력학 분석으로 수행한다. 이 기능을 사용하면 단일 러닝 완충액을 사용하면서 한 번의 실행에서 두 pH 모두에 대한 결합을 측정할 수 있다(참고 14 및 15 참조). 본 프로토콜에서는 분석물질 용액 B(해당 측면 용액 A에 희석한 항체)를 주입하기 전에 측면 용액 A(pH 6.0 또는 7.4의 PBS-P+)를 주입하고, 이어 같은 A 용액에서 해리시킨다(그림 2).
+측정은 Biacore 8K에서 A-B-A 주입 명령을 사용한 다중 사이클 동력학 분석으로 수행한다. 이 기능을 사용하면 단일 러닝 완충액을 사용하면서 한 번의 실행에서 두 pH 모두에 대한 결합을 측정할 수 있다(참고 14 및 15 참조). 본 프로토콜에서는 분석물질 용액 B(해당 측면 용액 A에 희석한 항체)를 주입하기 전에 측면 용액 A(pH 6.0 또는 7.4의 PBS-P+)를 주입하고 이어 같은 A 용액에서 해리시킨다(그림 2).
 
 ![](images/fig_p325_1_21919.png)
 
@@ -10014,13 +10003,13 @@ FcRn 매개 IgG 재활용 과정(그림 1)은 산성 엔도솜과 생리적 세�
 
 1. 시료 보관함 온도를 20 °C로 설정한다(참고 16 참조).
 
-2. 분석 전에 최소 3회의 시작(startup) 사이클로 실행을 시작한다. 각 사이클은 기준 표면과 활성 표면(fc1, fc2) 위로 pH 6.0의 PBS-P+를 30 µL/min 유속으로 120초 주입하고, 이어 pH 7.4의 PBS-P+를 30 µL/min 유속으로 30초씩 2회 재생 주입한다. 목적은 분석 전 센서 칩 표면을 안정화하는 것이다.
+2. 분석 전에 최소 3회의 시작(startup) 사이클로 실행을 시작한다. 각 사이클은 기준 표면과 활성 표면(fc1, fc2) 위로 pH 6.0의 PBS-P+를 30 µL/min 유속으로 120초 주입하고 이어 pH 7.4의 PBS-P+를 30 µL/min 유속으로 30초씩 2회 재생 주입한다. 목적은 분석 전 센서 칩 표면을 안정화하는 것이다.
 
-3. 같은 실행에서 pH 7.4(1단계)와 pH 6.0(2단계)의 상호작용을 각각 측정한다. 두 단계는 동일한 명령 계열과 동일한 사이클 수를 두 플로우 셀에 적용하며, 필요하면 여러 번 반복할 수 있다. 각 단계에서 사이클은 다음 주입 순서의 A-B-A 명령으로 시작한다.
+3. 같은 실행에서 pH 7.4(1단계)와 pH 6.0(2단계)의 상호작용을 각각 측정한다. 두 단계는 동일한 명령 계열과 동일한 사이클 수를 두 플로우 셀에 적용하며 필요하면 여러 번 반복할 수 있다. 각 단계에서 사이클은 다음 주입 순서의 A-B-A 명령으로 시작한다.
 
 • 기준선을 정의하기 위해 측면 용액 A를 30 µL/min 유속으로 60초 주입한다.
 
-• 용액 B(단일 항체 희석액)를 30 µL/min 유속으로 90~120초 주입한다. 가장 낮은 농도에서 시작해 가장 높은 농도로 끝내며, 동일한 희석액을 사용한 공백 사이클을 최소 한 번 포함한다.
+• 용액 B(단일 항체 희석액)를 30 µL/min 유속으로 90~120초 주입한다. 가장 낮은 농도에서 시작해 가장 높은 농도로 끝내며 동일한 희석액을 사용한 공백 사이클을 최소 한 번 포함한다.
 
 • 분석물질 주입 후 해당 측면 용액 A를 30 µL/min 유속으로 180초 최종 주입한다(참고 17 참조).
 
@@ -10032,7 +10021,7 @@ FcRn 매개 IgG 재활용 과정(그림 1)은 산성 엔도솜과 생리적 세�
 
 6. 친화도 그래프에 정상 상태 모델을 피팅하여 pH 6.0에서 피팅 곡선으로부터 정상 상태 평형 해리 상수(KD)를 도출한다. 그림 3은 대표적인 친화도 그래프와 해당 정상 상태 피팅 곡선을 보여 준다(참고 20 참조).
 
-7. 시험 항체와 대조 IgG의 pH 6.0 및 pH 7.4 결합 결과를 정리한다. 본 설정에서 인간 IgG1의 적합한 결합 프로파일은 25 °C에서 pH 6.0의 인간 FcRn 친화도가 100~700 nM 범위이고, pH 6.0의 KD에 해당하는 농도에서 pH 7.4의 결합이 없는 것이다. 이 기준을 충족하지 못하는 항체는 체내에서 빠르게 소실될 위험이 있으므로 추가 조사가 필요하다. 이상적으로는 Dostalek 등 [10]이 기술한 바와 같이 SPR 측정은 더 큰 개발 가능성 평가 패널에 포함되어야 한다.
+7. 시험 항체와 대조 IgG의 pH 6.0 및 pH 7.4 결합 결과를 정리한다. 본 설정에서 인간 IgG1의 적합한 결합 프로파일은 25 °C에서 pH 6.0의 인간 FcRn 친화도가 100~700 nM 범위이고 pH 6.0의 KD에 해당하는 농도에서 pH 7.4의 결합이 없는 것이다. 이 기준을 충족하지 못하는 항체는 체내에서 빠르게 소실될 위험이 있으므로 추가 조사가 필요하다. 이상적으로는 Dostalek 등 [10]이 기술한 바와 같이 SPR 측정은 더 큰 개발 가능성 평가 패널에 포함되어야 한다.
 
 ![](images/fig_p327_1_21995.png)
 
@@ -10050,7 +10039,7 @@ FcRn 매개 IgG 재활용 과정(그림 1)은 산성 엔도솜과 생리적 세�
 
 3.	 완충액 교환 중 IgG 손실을 줄이려면 원심 여과 유닛의 멤브레인을 pH 6.0 또는 pH 7.4의 PBS-P+로 미리 적신 뒤 4 °C에서 10,000 × g로 10분간 원심분리한다. 여과 유닛에 mAb를 넣기 전에 완충액을 버린다.
 
-4.	 완충액 교환은 투석으로도 할 수 있다. 그러나 시료 수가 적을 때는 원심 여과 유닛이 더 빠르며, 필요하면 시료를 농축할 수도 있다.
+4.	 완충액 교환은 투석으로도 할 수 있다. 그러나 시료 수가 적을 때는 원심 여과 유닛이 더 빠르며 필요하면 시료를 농축할 수도 있다.
 
 5.	 완충액 교환한 IgG의 회수율을 높이려면 원심분리 직후 멤브레인을 신선한 완충액으로 빠르게 헹군다.
 
@@ -10060,7 +10049,7 @@ FcRn 매개 IgG 재활용 과정(그림 1)은 산성 엔도솜과 생리적 세�
 
 8.	 재구성한 FcRn 용액을 단백질 담체로 0.1% BSA를 함유한 PBS(pH 7.4)에 희석해 10 µL 단위로 소분하고 −80 °C에 보관한다. 소분액을 반복하여 동결·해동하지 않는다.
 
-9.	 Biacore 제어 소프트웨어에 포함된 사전 정의 방법을 그대로 가져와 기본 "고정화" 방법을 새로 만들고, 칩 종류를 SA(스트렙타비딘)로 변경한 뒤 SA-비오틴 포획 단계를 추가하면 주입 순서를 바로 적용할 수 있다.
+9.	 Biacore 제어 소프트웨어에 포함된 사전 정의 방법을 그대로 가져와 기본 "고정화" 방법을 새로 만들고 칩 종류를 SA(스트렙타비딘)로 변경한 뒤 SA-비오틴 포획 단계를 추가하면 주입 순서를 바로 적용할 수 있다.
 
 10.	 분석의 유효성은 리간드 품질에 크게 좌우된다. 순도 95% 이상의 고순도 비오틴화 FcRn을 사용하는 것이 매우 중요하다.
 
@@ -10094,70 +10083,70 @@ Sébastien Menant, Damien Nevoltris, Romain Ollier는 AC Immune의 직원이며 
 420862.2019.1605270
  	 7.	Neuber T, Frese K, Jaehrling J, Jager S,
 
-nal antibody pharmacokinetics and its considerations in early development. Clin Transl Sci 
-11(6):540–552. 
+nal antibody pharmacokinetics and its considerations in early development. Clin Transl Sci
+11(6):540–552.
 https://doi.org/10.1111/
 cts.12567
  	 2.	Roopenian DC, Akilesh S (2007) FcRn:
 
-Daubert D, Felderer K, Linnemann M, Hohne 
-A, Kaden S, Kolln J, Tiller T, Brocks B, 
-Ostendorp R, Pabst S (2014) Characterization 
-and screening of IgG binding to the neonatal 
+Daubert D, Felderer K, Linnemann M, Hohne
+A, Kaden S, Kolln J, Tiller T, Brocks B,
+Ostendorp R, Pabst S (2014) Characterization
+and screening of IgG binding to the neonatal
 Fc receptor. MAbs 6(4):928–942. https://doi.
 org/10.4161/mabs.28744
  	 8.	Wang X, McKay P, Yee LT, Dutina G, Hass PE,
 
-the neonatal Fc receptor comes of age. Nat 
+the neonatal Fc receptor comes of age. Nat
 Rev Immunol 7(9):715–725. https://doi.
 org/10.1038/nri2155
  	 3.	Gurbaxani B, Dela Cruz LL, Chintalacharuvu
 
-Nijem I, Allison D, Cowan KJ, Lin K, Quarmby 
-V, Yang J (2017) Impact of SPR biosensor 
-assay configuration on antibody: neonatal Fc 
-receptor binding data. MAbs 9(2):319–332. 
+Nijem I, Allison D, Cowan KJ, Lin K, Quarmby
+V, Yang J (2017) Impact of SPR biosensor
+assay configuration on antibody: neonatal Fc
+receptor binding data. MAbs 9(2):319–332.
 https://doi.org/10.1080/19420862.2016.1
 261774
  	 4.	Dall'Acqua WF, Kiener PA, Wu H (2006)
 
-Barman I, Strop P, Chin SM, Pham A, Bolton 
-G, McDonough D, Lindquist K, Pons J, Rajpal 
-A (2015) The neonatal Fc receptor (FcRn) 
-binds independently to both sites of the IgG 
-homodimer with identical affinity. MAbs 
+Barman I, Strop P, Chin SM, Pham A, Bolton
+G, McDonough D, Lindquist K, Pons J, Rajpal
+A (2015) The neonatal Fc receptor (FcRn)
+binds independently to both sites of the IgG
+homodimer with identical affinity. MAbs
 7(2):331–343. https://doi.org/10.1080/194
 20862.2015.1008353
 	10.	Dostalek M, Prueksaritanont T, Kelley RF
 
-Properties of human IgG1s engineered for 
-enhanced binding to the neonatal Fc receptor 
-(FcRn). J Biol Chem 281(33):23514–23524. 
+Properties of human IgG1s engineered for
+enhanced binding to the neonatal Fc receptor
+(FcRn). J Biol Chem 281(33):23514–23524.
 https://doi.org/10.1074/jbc.M604292200
  	 5.	Schoch A, Kettenberger H, Mundigl O,
 
-Winter G, Engert J, Heinrich J, Emrich 
-T (2015) Charge-mediated influence of 
-the antibody variable domain on FcRndependent pharmacokinetics. Proc Natl Acad 
+Winter G, Engert J, Heinrich J, Emrich
+T (2015) Charge-mediated influence of
+the antibody variable domain on FcRndependent pharmacokinetics. Proc Natl Acad
 Sci U S A 112(19):5997–6002. https://doi.
 org/10.1073/pnas.1408766112
  	 6.	Chung S, Nguyen V, Lin YL, Lafrance-
 
-(2017) Pharmacokinetic de-risking tools for 
+(2017) Pharmacokinetic de-risking tools for
 selection of monoclonal antibody lead candidates. MAbs 9(5):756–766. https://doi.org/
 10.1080/19420862.2017.1323160
 	11.	Cytiva handbook. Fc receptor binding assays
 
-Vanasse J, Scales SJ, Lin K, Deng R, Williams 
-K, Sperinde G, Li JJ, Zheng K, Sukumaran S, 
-Tesar D, Ernst JA, Fischer S, Lazar GA, Prabhu 
-S, Song A (2019) An in vitro FcRn- dependent transcytosis assay as a screening tool for 
-predictive assessment of nonspecific clearance 
+Vanasse J, Scales SJ, Lin K, Deng R, Williams
+K, Sperinde G, Li JJ, Zheng K, Sukumaran S,
+Tesar D, Ernst JA, Fischer S, Lazar GA, Prabhu
+S, Song A (2019) An in vitro FcRn- dependent transcytosis assay as a screening tool for
+predictive assessment of nonspecific clearance
 of antibody therapeutics in humans. MAbs
 
-using  surface plasmon resonance [online]. 
-Available 
-at: 
+using  surface plasmon resonance [online].
+Available
+at:
 https://cdn.cytivalifesciences.
 com/api/public/content/digi-34141-pdf.
 	12.	Anna Moberg, Cytiva poster. Facilitating IgG
@@ -10168,31 +10157,29 @@ content/7u38tlpYT0Wp_O6AGG4fNg-pdf.
 
 ## 파트 IV 항체 공학 및 최적화
 
-
-
 ## 제16장 항체의 동시 친화도 성숙 및 결함 제거
 
 Camila Leal, Fortunato Ferrara, Andrew Raymon Morton Bradbury and Andre A. R. Teixeira
 
 ### 초록
 
-나노몰 이하 또는 피코몰 수준의 친화도나 특정 해리 속도(Koff)를 지닌 항체는 연구, 진단, 치료 분야에서 널리 선호된다. 친화도 성숙을 위한 프로토콜은 많지만, 서열 공간을 비효율적으로 탐색하거나 모체 분자의 개발 가능성이 훼손되어 원하는 결과를 얻지 못하는 경우가 적지 않다. 여기서는 특정 항체의 서열 공간을 효율적으로 탐색하는 2단계 프로토콜을 기술함으로써 친화도와 개발 가능성을 동시에 높일 수 있게 한다.
+나노몰 이하 또는 피코몰 수준의 친화도나 특정 해리 속도(Koff)를 지닌 항체는 연구, 진단, 치료 분야에서 널리 선호된다. 친화도 성숙을 위한 프로토콜은 많지만 서열 공간을 비효율적으로 탐색하거나 모체 분자의 개발 가능성이 훼손되어 원하는 결과를 얻지 못하는 경우가 적지 않다. 여기서는 특정 항체의 서열 공간을 효율적으로 탐색하는 2단계 프로토콜을 기술함으로써 친화도와 개발 가능성을 동시에 높일 수 있게 한다.
 
 핵심어 친화도 성숙, 서열 결함(liabilities), 효모 디스플레이, 라이브러리 설계, 개발 가능성
 
 ### 1  서론
 
-1990년대 초반부터 파지, 리보솜, 박테리아, 효모 디스플레이 같은 플랫폼을 이용한 대규모 항체 레퍼토리와 디스플레이 기법의 급속한 발전이 보고되었다 [1–5].이러한 기법은 대규모 항체 라이브러리의 구축과 선별을 가능하게 했지만, 다양성과 친화도의 상관관계가 추측되기도 했음에도 여러 선별 캠페인에서는 평형 해리 상수(KD)가 100 nM을 넘는 결합체가 선택되는 결과가 나왔다 [6].
+1990년대 초반부터 파지, 리보솜, 박테리아, 효모 디스플레이 같은 플랫폼을 이용한 대규모 항체 레퍼토리와 디스플레이 기법의 급속한 발전이 보고되었다 [1–5].이러한 기법은 대규모 항체 라이브러리의 구축과 선별을 가능하게 했지만 다양성과 친화도의 상관관계가 추측되기도 했음에도 여러 선별 캠페인에서는 평형 해리 상수(KD)가 100 nM을 넘는 결합체가 선택되는 결과가 나왔다 [6].
 
 나노몰 이하 또는 피코몰 수준의 친화도나 특정 결합 속도(Kon) 및 해리 속도(Koff)를 지닌 항체는 연구, 진단, 치료 분야에서 널리 선호된다 [7, 8]. 이 때문에 파지 디스플레이, 효모 디스플레이, 심지어 마우스 면역화로 확인된 유망한 리드 후보는 결합 활성을 높이기 위해 친화도 성숙 캠페인을 거치는 경우가 많다.
 
-일반적인 아이디어는 항체 유전자에 돌연변이를 도입하고 변이 항체 유전자 라이브러리를 만든 뒤 개선된 결합체를 선별하는 것이다. 이를 수행하는 공개된 방법은 많지만, 이 목적을 위한 보편적으로 합의된 프로토콜은 아직 없다. 성공적인 돌연변이 전략으로는 오류 유발 PCR(error-prone PCR) [9], 상보성 결정 영역(CDR)의 부위특이적 돌연변이 [10, 11], 사슬 셔플링(chain shuffling) [12] 등이 개발되었다. 그러나 이러한 방법은 이후 분자 개발 단계에서 문제를 일으킬 수 있는 서열 결함이 삽입되는 것을 제어하지 못한다.
+일반적인 아이디어는 항체 유전자에 돌연변이를 도입하고 변이 항체 유전자 라이브러리를 만든 뒤 개선된 결합체를 선별하는 것이다. 이를 수행하는 공개된 방법은 많지만 이 목적을 위한 보편적으로 합의된 프로토콜은 아직 없다. 성공적인 돌연변이 전략으로는 오류 유발 PCR(error-prone PCR) [9], 상보성 결정 영역(CDR)의 부위특이적 돌연변이 [10, 11], 사슬 셔플링(chain shuffling) [12] 등이 개발되었다. 그러나 이러한 방법은 이후 분자 개발 단계에서 문제를 일으킬 수 있는 서열 결함이 삽입되는 것을 제어하지 못한다.
 
 각 클론에 여러 조합을 암호화하는 포괄적인 돌연변이 라이브러리를 생성하려면 매우 다양한 변이체 집합을 만들어야 하는데, 이는 현재 기술로는 달성하기 어렵고 항체 친화도 성숙의 주요 한계이자 과제가 되고 있다. 더욱이 매우 다양한 라이브러리는 구현이 가능하더라도 선별에 많은 노력과 비용이 소요된다.
 
 본 장에서는 단일사슬 가변 단편(scFv)의 효모 디스플레이에 기반한 친화도 성숙 전략 [13]의 프로토콜을 기술한다. 이 접근법은 다른 항체 형식에도 적용할 수 있다. 2단계 프로토콜을 사용한다: 1단계에서는 한두 개의 CDR에만 다양성을 갖는 라이브러리를 구축하고 고친화도 결합체를 걸러 낸다. 2단계에서는 1단계의 산물로 조합 라이브러리를 만들고 이를 선별하여, 모체 분자보다 약 500배 향상된 친화도 변이체를 얻는다. 이 2단계 접근법을 사용하면 전체 분자에 다양성을 도입하는 기존 방식으로는 불가능한 방식으로 서열 공간을 효과적으로 탐색할 수 있다.
 
-전 과정에서 골격 영역(항체 스캐폴드)은 일정하게 유지한다. 동시에 CDR 서열은 사람 대상 차세대 염기서열 분석 실험에서 확인된 자연 CDR 서열을 사용하거나 계산 기반 부위지정 돌연변이로 생성하여 다양화하며, 선택한 CDR 공학 전략과 무관하게 서열 결함이 포함된 CDR은 제거한다. 개별 CDR을 암호화하는 올리고뉴클레오타이드를 화학적으로 합성하고, 생성된 CDR 다양성을 한 번에 한두 부위씩 리드 분자에 도입한다(본 장에서는 LCDR1-2, LCDR3, HCDR1-2를 사용하지만 모든 조합이 가능하다). 이때 HCDR3는 그대로 유지하거나 함께 돌연변이시킬 수 있다. 이러한 'CDR 제한 미니 라이브러리'가 효모 디스플레이로 고친화도 변이체 선별 라운드를 거친 뒤(1단계), 각 라이브러리의 가변 영역을 합쳐 더 긴 세척 단계나 강한 조건, 해리 속도가 더 느린 결합체를 선별하기 위한 전략을 사용하여 콤보 라이브러리를 추가 선별한다(2단계).
+전 과정에서 골격 영역(항체 스캐폴드)은 일정하게 유지한다. 동시에 CDR 서열은 사람 대상 차세대 염기서열 분석 실험에서 확인된 자연 CDR 서열을 사용하거나 계산 기반 부위지정 돌연변이로 생성하여 다양화하며 선택한 CDR 공학 전략과 무관하게 서열 결함이 포함된 CDR은 제거한다. 개별 CDR을 암호화하는 올리고뉴클레오타이드를 화학적으로 합성하고 생성된 CDR 다양성을 한 번에 한두 부위씩 리드 분자에 도입한다(본 장에서는 LCDR1-2, LCDR3, HCDR1-2를 사용하지만 모든 조합이 가능하다). 이때 HCDR3는 그대로 유지하거나 함께 돌연변이시킬 수 있다. 이러한 'CDR 제한 미니 라이브러리'가 효모 디스플레이로 고친화도 변이체 선별 라운드를 거친 뒤(1단계), 각 라이브러리의 가변 영역을 합쳐 더 긴 세척 단계나 강한 조건, 해리 속도가 더 느린 결합체를 선별하기 위한 전략을 사용하여 콤보 라이브러리를 추가 선별한다(2단계).
 #### 2.4	효모 디스플레이 선별
 
 2.	스트렙타비딘 마이크로비즈(Streptavidin MicroBead, Miltenyi #130-048-102).
@@ -10244,13 +10231,13 @@ Camila Leal, Fortunato Ferrara, Andrew Raymon Morton Bradbury and Andre A. R. Te
 
 본 프로토콜은 동일한 에피토프 결합을 유지하고 서열 개발 저해 요소(sequence liabilities)의 수를 능동적으로 줄이면서 선도 항체(antibody leads)의 친화도를 피코몰(pM) 수준의 KD 값까지 개선하기 위해 고안되었다. 이는 항체 영역별로 독립적인 친화도 성숙을 수행하는 1단계(phase 1)와, 이후 개선된 집단들을 단일 라이브러리로 병합하여 최종 사이클을 진행하는 2단계(phase 2)로 구성된 반복적 탐색 전략에 기반한다. 이러한 접근법을 사용하면 이론적인 조합 다양성이 실험적으로 달성 가능한 수준을 훨씬 초과해 종래에는 불가능했던 방대한 서열 공간을 매우 효과적으로 탐색할 수 있다.
 
-확보된 CDR 다양성은 그림 1a에 나타낸 바와 같이 선도 분자에 한 번에 한두 부위(LCDR1-2, LCDR3, HCDR1-2)에 도입된다. HCDR3와 골격 영역은 전 과정에 걸쳐 일정하게 유지된다. 필요에 따라 별도의 라이브러리에서 H3의 돌연변이 스캐닝을 추가할 수 있으며, 그림에 예시되어 있다. 라이브러리는 CDR 풀과 scFv 모체 유전자에서 유래한 나머지 고정 영역들을 결합하여 조립된다. 예를 들어 L1L2 라이브러리는 (1) 합성 올리고 풀로부터 인접 골격 영역을 포함하는 LCDR1 및 LCDR2를 증폭하고, (2) 모체 클론으로부터 scFv의 나머지 부위를 증폭한 뒤, (3) 중첩 PCR(overlap PCR)을 통해 생성된 단편들을 어셈블하고, (4) 제작된 scFv 카세트를 절단된 효모 디스플레이 벡터와 함께 *S. cerevisiae*에 동시 형질주입하여 조립한다(그림 1b). 본 프로토콜은 scFv 클론의 효모 디스플레이 기반 친화도 성숙 캠페인을 기준으로 기술되었으나, 파지 디스플레이 기반의 친화도 성숙이나 다른 항체 형식(scFab, Fab, VHH 등)의 디스플레이에도 동일하게 응용될 수 있다.
+확보된 CDR 다양성은 그림 1a에 나타낸 바와 같이 선도 분자에 한 번에 한두 부위(LCDR1-2, LCDR3, HCDR1-2)에 도입된다. HCDR3와 골격 영역은 전 과정에 걸쳐 일정하게 유지된다. 필요에 따라 별도의 라이브러리에서 H3의 돌연변이 스캐닝을 추가할 수 있으며 그림에 예시되어 있다. 라이브러리는 CDR 풀과 scFv 모체 유전자에서 유래한 나머지 고정 영역들을 결합하여 조립된다. 예를 들어 L1L2 라이브러리는 (1) 합성 올리고 풀로부터 인접 골격 영역을 포함하는 LCDR1 및 LCDR2를 증폭하고 (2) 모체 클론으로부터 scFv의 나머지 부위를 증폭한 뒤, (3) 중첩 PCR(overlap PCR)을 통해 생성된 단편들을 어셈블하고 (4) 제작된 scFv 카세트를 절단된 효모 디스플레이 벡터와 함께 *S. cerevisiae*에 동시 형질주입하여 조립한다(그림 1b). 본 프로토콜은 scFv 클론의 효모 디스플레이 기반 친화도 성숙 캠페인을 기준으로 기술되었으나 파지 디스플레이 기반의 친화도 성숙이나 다른 항체 형식(scFab, Fab, VHH 등)의 디스플레이에도 동일하게 응용될 수 있다.
 
 ![](images/fig_p338_1_22596.png)
 
 그림 1 (a) 1단계 라이브러리 조립의 모식도. 각 단편을 증폭하는 데 사용된 주형이 단편 번호 아래에 표시되어 있다. scFv 상의 프라이머 위치가 표시되어 있으며 단편 설명과 일치하도록 색상으로 구분되어 있다. (b) 라이브러리 제작에 포함된 단계들.
 
-1단계 동안에는 효모 디스플레이를 사용하여 허용 가능한 다양성에 대해 LCDR1-2, LCDR3, HCDR1-2 라이브러리를 농축한다. 2단계 동안에는 농축된 다양성을 회수하여 콤보 라이브러리로 조립하고, 이로부터 향상된 친화도를 지닌 변이체를 선별한다. 생어 시퀀싱을 통한 단일클론 스크리닝을 통해 고유한 클론을 식별하고, 이들이 모체 클론과 함께 결합 동력학 특성을 규명해야 한다.
+1단계 동안에는 효모 디스플레이를 사용하여 허용 가능한 다양성에 대해 LCDR1-2, LCDR3, HCDR1-2 라이브러리를 농축한다. 2단계 동안에는 농축된 다양성을 회수하여 콤보 라이브러리로 조립하고 이로부터 향상된 친화도를 지닌 변이체를 선별한다. 생어 시퀀싱을 통한 단일클론 스크리닝을 통해 고유한 클론을 식별하고 이들이 모체 클론과 함께 결합 동력학 특성을 규명해야 한다.
 
 모체 항체는 친화도 성숙 실험 절차를 위해 디스플레이 형식으로 변환되어야 한다. 우리는 효모 표면에서 scFv 디스플레이를 사용한다. 이는 서열의 간단한 조작이 가능하고 친화도 및 동력학 매개변수를 잘 조정할 수 있게 해주기 때문이다. pYD1 벡터는 대부분의 연구소에서 구할 수 있으며 디스플레이 플랫폼으로 사용할 수 있다. scFv는 NheI 및 XhoI 사이트 사이에 삽입되어야 한다(참고 1 참조).
 
@@ -10258,15 +10245,15 @@ Camila Leal, Fortunato Ferrara, Andrew Raymon Morton Bradbury and Andre A. R. Te
 
 아미노산 서열을 DNA로 변환할 때, 대장균 및 *S. cerevisiae*에서 희귀 코돈을 피하기 위해 ‘하나의 아미노산, 하나의 코돈’ 전략(표 1)을 사용하여 DNA 서열을 생성한다. VL 및 VH 서열 사이에는 Lox 링커 서열([3])이 삽입된다. 본 장에서는 서열과 구조의 예시로 항체 아달리무맙(adalimumab)을 사용한다(표 2).
 
-대부분의 경우 관심 항체-항원 복합체의 구조 정보는 이용할 수 없다. 이러한 경우 CDR 영역에 다양성을 도입하면 결합 인터페이스에 영향을 미칠 가능성을 최대화할 수 있다. 다양한 CDR 정의가 존재하지만, 모든 CDR에 대해 IMGT 정의([14])를 사용하며 LCDR2에 대해서는 Kabat 정의([15])를 사용한다(표 3).
+대부분의 경우 관심 항체-항원 복합체의 구조 정보는 이용할 수 없다. 이러한 경우 CDR 영역에 다양성을 도입하면 결합 인터페이스에 영향을 미칠 가능성을 최대화할 수 있다. 다양한 CDR 정의가 존재하지만 모든 CDR에 대해 IMGT 정의([14])를 사용하며 LCDR2에 대해서는 Kabat 정의([15])를 사용한다(표 3).
 
 #### 3.2	다양성 설계
 
 여기서 CDR 다양성을 생성하는 두 가지 방법을 예시한다: 딥 변이 스캐닝(deep mutational scanning)과 자연 CDR 서열(natural CDR sequences). 이 설계된 다양성에서 N-글리코실화, 아스파라긴 탈아미드화(asparagine deamidation), 아스파르트산 이성질화(aspartate isomerization), 절단(fragmentation), 기타 서열 개발 저해 요소(sequence liabilities)를 포함하는 CDR은 제거하여 최종 항체의 개발 가능성(developability)을 높일 수 있다([4], 표 4).
 
-CDR 다양성과 더불어 각 라이브러리에는 다른 도입 CDR과 동일한 밀도로 모체 CDR 서열이 포함되어야 하며, 이들이 서열 개발 저해 요소를 포함하더라도 동일하게 포함되어야 한다. 이는 모체 CDR 서열이 결합에 필수적인 경우 활성을 보장하기 위함이다(참고 2 참조).
+CDR 다양성과 더불어 각 라이브러리에는 다른 도입 CDR과 동일한 밀도로 모체 CDR 서열이 포함되어야 하며 이들이 서열 개발 저해 요소를 포함하더라도 동일하게 포함되어야 한다. 이는 모체 CDR 서열이 결합에 필수적인 경우 활성을 보장하기 위함이다(참고 2 참조).
 
-단일 점 돌연변이를 생성하는 것이 가장 간단한 방법이다. 각 CDR의 각 위치에서 모든 가능한 아미노산(시스테인을 제외한)을 포함하는 변이체를 생성할 수 있다. CDR의 돌연변이 과정에서 서열 개발 저해 요소가 발생할 수 있으므로, 합성 전에 이를 제거하는 것이 필수적이다. 우리는 항상 모체 CDR을 포함한다. 모체 서열이 결합에 결정적인 경우를 대비하여 서열 개발 저해 요소가 있더라도 포함한다.
+단일 점 돌연변이를 생성하는 것이 가장 간단한 방법이다. 각 CDR의 각 위치에서 모든 가능한 아미노산(시스테인을 제외한)을 포함하는 변이체를 생성할 수 있다. CDR의 돌연변이 과정에서 서열 개발 저해 요소가 발생할 수 있으므로 합성 전에 이를 제거하는 것이 필수적이다. 우리는 항상 모체 CDR을 포함한다. 모체 서열이 결합에 결정적인 경우를 대비하여 서열 개발 저해 요소가 있더라도 포함한다.
 
 3.2.1	딥 변이 스캐닝표 2 예시 항체 아달리무맙(adalimumab)의 scFv 서열(Lox 링커 사용)
 
@@ -10289,12 +10276,12 @@ tcatcgattacgctgattctgttgaaggtcgtttcaccatctctcgtgataacgctaa
 taaactctctgtacctgcagatgaactctctgcgtgctgaagacacggccgtgtatt
 tactgtgctaaagtttcttacctgtctaccgcttcttctctggattactggggtcaggg	taccctggttaccgtttcttct
 
-YAMHWVRQAPGKGL | 
-EWVSAITWNSGHIDY | 
-ADSVEGRFTISRDNAK | 
-NSLYLQMNSLRAEDT | 
-AVYYCAKVSYLSTAS | 
-SLDYWGQGTLVTVSS | 
+YAMHWVRQAPGKGL |
+EWVSAITWNSGHIDY |
+ADSVEGRFTISRDNAK |
+NSLYLQMNSLRAEDT |
+AVYYCAKVSYLSTAS |
+SLDYWGQGTLVTVSS |
 
 표 3 아달리무맙(adalimumab) CDR 서열(IMGT 정의 기반, LCDR2는 Kabat 정의 사용)
 
@@ -10326,34 +10313,34 @@ HCDR3 | AKVSYLSTASSLDY | gctaaagtttcttacctgtctaccgcttcttctctggattact
 분자간 상호작용(Intermolecular interaction) | | 분자간 상호작용
 양전하(Positive charge) | pH 7에서 전하 >1 | 양전하 모티프
 
-CDR의 스캐닝 돌연변이 생성 Python 예시 코드가 아래에 제공된다. 변수 CDR_AA는 변이시킬 CDR 서열로 변경해야 하며, 제거할 저해 요소 모티프는 MOTIFS 변수로 설정할 수 있다.
+CDR의 스캐닝 돌연변이 생성 Python 예시 코드가 아래에 제공된다. 변수 CDR_AA는 변이시킬 CDR 서열로 변경해야 하며 제거할 저해 요소 모티프는 MOTIFS 변수로 설정할 수 있다.
 
 ```python
 from re import search
 
-## 입력 CDR 서열
+# 입력 CDR 서열
 CDR_AA = "QGIRNY"
 
-## 제거할 저해 요소 모티프
+# 제거할 저해 요소 모티프
 MOTIFS = ["N[^P][ST]",  # N-글리코실화
            "D[DGHSTP]",  # 아스파르트산 이중화/균열
            "N[GNST]",  # 아스파탐 데아미드화
            "GN[FY]",  # 아스파탐 데아미드화
            ]
 
-## 스캐닝에서 사용되는 아미노산(보통 Cys는 제외)
+# 스캐닝에서 사용되는 아미노산(보통 Cys는 제외)
 AA_MUTATIONS = list("ADEFGHIKLMNPQRSTVWY")
 
-## 아미노산 → 뉴클레오타이드 대응
+# 아미노산 → 뉴클레오타이드 대응
 AA_TO_NT = {"A": "GCT", "C": "TGT", "D": "GAT", "E": "GAA", "F": "TTC", "G": "GGT",
             "H": "CAC", "I": "ATC", "K": "AAA", "L": "CTG", "M": "ATG", "N": "AAC",
             "P": "CCA", "Q": "CAG", "R": "CGT", "S": "TCT", "T": "ACC", "V": "GTT",
             "W": "TGG", "Y": "TAC",}
 
-## (continued)
+# (continued)
 
-## 돌연변이 생성
-## CDR의 모든 위치를 순회
+# 돌연변이 생성
+# CDR의 모든 위치를 순회
 for i in range(len(CDR_AA)):
 # 원하는 모든 아미노산을 순회
     for aa in AA_MUTATIONS:
@@ -10499,7 +10486,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 8.\t정제된 단편의 농도를 측정한다(참고 8 참조).
 
-초기 조합 다양성을 줄이고 각 부자리에서 잠재력을 충분히 탐색하기 위해 1단계(Phase I)에서는 L1L2, H1H2, L3 세 개의 별도 라이브러리를 생성한다(참고 9 참조). 1단계 라이브러리를 통해 각 라이브러리의 이론적 조합 다양성보다 더 많은 형질전환체를 생성할 수 있다. 또한 각 라이브러리에서 최소 4개의 모체 CDR(HCDR3 포함)을 고정함으로써 탐색 공간이 줄어들어 항원에 동일한 방식으로 결합하는 새로운 변이체를 발견할 가능성이 높아지고, 이는 생물학적 활성을 유지하는 데 필수적이다. 겔 정제된 단편은 두 단계 과정으로 scFv 라이브러리로 어셈블된다: (1) 어셈블: 프라이머 없이 PCR과 유사한 반응에서 단편을 어셈블한 후 외부 프라이머로 PCR을 수행하여 어셈블된 scFv를 증폭한다; (2) 어셈블 증폭: 어셈블된 scFv를 겔 정제한 후 대량 PCR로 재증폭하고 표준 컬럼 정제하여 정제한다.
+초기 조합 다양성을 줄이고 각 부자리에서 잠재력을 충분히 탐색하기 위해 1단계(Phase I)에서는 L1L2, H1H2, L3 세 개의 별도 라이브러리를 생성한다(참고 9 참조). 1단계 라이브러리를 통해 각 라이브러리의 이론적 조합 다양성보다 더 많은 형질전환체를 생성할 수 있다. 또한 각 라이브러리에서 최소 4개의 모체 CDR(HCDR3 포함)을 고정함으로써 탐색 공간이 줄어들어 항원에 동일한 방식으로 결합하는 새로운 변이체를 발견할 가능성이 높아지고 이는 생물학적 활성을 유지하는 데 필수적이다. 겔 정제된 단편은 두 단계 과정으로 scFv 라이브러리로 어셈블된다: (1) 어셈블: 프라이머 없이 PCR과 유사한 반응에서 단편을 어셈블한 후 외부 프라이머로 PCR을 수행하여 어셈블된 scFv를 증폭한다; (2) 어셈블 증폭: 어셈블된 scFv를 겔 정제한 후 대량 PCR로 재증폭하고 표준 컬럼 정제하여 정제한다.
 
 #### 3.6\t효모 라이브러리 전환
 
@@ -10571,7 +10558,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 10.\t세포 침전물을 50 mL 얼음 효모 전기천공 완충액으로 한 번 세척한다.
 
-11.\t세포 침전물을 100~200 μL 효모 전기천공 완충액에 재현탁하여 최종 부피 1 mL가 되도록 한다. 최종 부피는 약 1.6 × 10⁹ 세포/mL에 해당하며, 400 μL 전기천공용 컴피턴트 세포를 2회 사용하기에 충분한 양이다(참고 11 참조).
+11.\t세포 침전물을 100~200 μL 효모 전기천공 완충액에 재현탁하여 최종 부피 1 mL가 되도록 한다. 최종 부피는 약 1.6 × 10⁹ 세포/mL에 해당하며 400 μL 전기천공용 컴피턴트 세포를 2회 사용하기에 충분한 양이다(참고 11 참조).
 
 12.\t세포는 전기천공 전까지 얼음 위에 보관한다(참고 12 참조).
 
@@ -10613,7 +10600,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 3.	 비오틴 정량 키트를 사용하여 분자당 비오틴 분자 수를 평가하는 것을 권장한다. 분자당 비오틴의 이상적인 개수는 1~3개 사이다.
 
-1단계 동안에는 관심 항원에 결합하는 다양성을 선별하기 위해 자석 보조 세포 분리(MACS, Magnetic-Assisted Cell Sorting) 및 형광 활성화 세포 분리(FACS, Fluorescence-Activated Cell Sorting)를 통해 나이브 라이브러리를 스크리닝한다(참고 15 및 16 참조). scFv는 갈락토스 프로모터의 유도를 통해 효모 세포 표면에 발현 및 디스플레이된다. 유도 후 효모 세포를 비오틴화 항원으로 염색하여 결합 여부를 평가한다. 10⁵ 이하의 다양성을 갖는 나이브 라이브러리는 FACS로 직접 스크리닝할 수 있다. 다양성이 10⁵를 초과하는 대규모 라이브러리의 경우, FACS 선별이 가능한 크기로 라이브러리를 줄이기 위해 먼저 자기 비드 선별(MACS)을 수행해야 한다. 라이브러리 크기와 무관하게 명확히 구분되는 결합 신호가 관찰되지 않는다면 항원 농도를 높이거나 MACS를 수행해야 한다. 자기 비드 선별에서는 비오틴화 항원을 스트렙타비딘 코팅 자기 비드에 고정화하고, 비오틴화 항원에 대한 양성 선별을 진행한다. 2단계 동안에도 선별 초기 단계에서 조합 다양성을 충분히 샘플링할 수 있도록 유사한 가이드라인을 따라야 한다. 더 높은 선택 압력은 콤보(Combo) 라이브러리에서 친화도가 향상된 변이체를 농축시키며, 분리(sorting) 전략은 동일한 염색 조건에서 모체 클론과의 비교를 통해 결정해야 한다.
+1단계 동안에는 관심 항원에 결합하는 다양성을 선별하기 위해 자석 보조 세포 분리(MACS, Magnetic-Assisted Cell Sorting) 및 형광 활성화 세포 분리(FACS, Fluorescence-Activated Cell Sorting)를 통해 나이브 라이브러리를 스크리닝한다(참고 15 및 16 참조). scFv는 갈락토스 프로모터의 유도를 통해 효모 세포 표면에 발현 및 디스플레이된다. 유도 후 효모 세포를 비오틴화 항원으로 염색하여 결합 여부를 평가한다. 10⁵ 이하의 다양성을 갖는 나이브 라이브러리는 FACS로 직접 스크리닝할 수 있다. 다양성이 10⁵를 초과하는 대규모 라이브러리의 경우, FACS 선별이 가능한 크기로 라이브러리를 줄이기 위해 먼저 자기 비드 선별(MACS)을 수행해야 한다. 라이브러리 크기와 무관하게 명확히 구분되는 결합 신호가 관찰되지 않는다면 항원 농도를 높이거나 MACS를 수행해야 한다. 자기 비드 선별에서는 비오틴화 항원을 스트렙타비딘 코팅 자기 비드에 고정화하고 비오틴화 항원에 대한 양성 선별을 진행한다. 2단계 동안에도 선별 초기 단계에서 조합 다양성을 충분히 샘플링할 수 있도록 유사한 가이드라인을 따라야 한다. 더 높은 선택 압력은 콤보(Combo) 라이브러리에서 친화도가 향상된 변이체를 농축시키며 분리(sorting) 전략은 동일한 염색 조건에서 모체 클론과의 비교를 통해 결정해야 한다.
 
 #### 3.8  효모 디스플레이 선별
 
@@ -10635,7 +10622,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 8.	 항원 농도를 점차 낮추면서 친화도 성숙 라이브러리에 대한 초기 유세포 분석 평가를 수행한다.
 
-9.	 유도된 라이브러리의 1:10 희석액의 OD600을 측정하여 세포 밀도를 결정한다. 7개의 1.5 ml 튜브에 10⁶개의 효모 세포(참고 17 참조)를 넣고, 10,000 × g에서 30초간 원심분리한 뒤 상층액을 조심스럽게 제거하는 방식으로 효모 세척 완충액 1 ml를 사용하여 2회 세척한다.
+9.	 유도된 라이브러리의 1:10 희석액의 OD600을 측정하여 세포 밀도를 결정한다. 7개의 1.5 ml 튜브에 10⁶개의 효모 세포(참고 17 참조)를 넣고 10,000 × g에서 30초간 원심분리한 뒤 상층액을 조심스럽게 제거하는 방식으로 효모 세척 완충액 1 ml를 사용하여 2회 세척한다.
 
 10.	 200, 100, 50, 10, 1, 0 nM의 비오틴화 표적 항원이 포함된 PBS 100 μL에 세포를 재현탁한다(참고 20 참조). 25 °C에서 30분간 인큐베이션한다.
 
@@ -10647,7 +10634,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 14.	 각 반응물을 PBS 1 ml에 재현탁한다. 분석 준비가 될 때까지 암소 조건, 얼음 위에 세포를 보관한다.
 
-15.	 유세포 분석기에서 모든 반응물을 분석하여 최소 10% 이상의 결합을 나타내는 최저 항원 농도를 식별하고, 1차 분리(sorting) 라운드에 해당 농도를 적용한다(참고 20 참조).
+15.	 유세포 분석기에서 모든 반응물을 분석하여 최소 10% 이상의 결합을 나타내는 최저 항원 농도를 식별하고 1차 분리(sorting) 라운드에 해당 농도를 적용한다(참고 20 참조).
 
 ##### 3.8.2  자기 보조 세포 분리(MACS)
 
@@ -10709,7 +10696,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 ##### 3.8.4  평형 상태 스크리닝(Equilibrium Screening)
 
-1.	 유도된 배양액의 OD600을 측정하여 세포 밀도를 결정한다. 조건당 10⁶개의 세포(참고 17 참조)를 1.5 ml 튜브에 분주하고, 10,000 × g에서 30초간 원심분리하여 상층액을 조심스럽게 제거하며 효모 세척 완충액 1 ml로 2회 세척한다.
+1.	 유도된 배양액의 OD600을 측정하여 세포 밀도를 결정한다. 조건당 10⁶개의 세포(참고 17 참조)를 1.5 ml 튜브에 분주하고 10,000 × g에서 30초간 원심분리하여 상층액을 조심스럽게 제거하며 효모 세척 완충액 1 ml로 2회 세척한다.
 
 2.	 서로 다른 농도의 비오틴화 표적 항원이 포함된 PBS 100 μL에 세포를 재현탁한다. 25 °C에서 30분간 인큐베이션한다.
 
@@ -10821,7 +10808,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 12.	 콤보 라이브러리는 '라이브러리 조립' 프로토콜에 따라 어셈블리하고 '효모 전기천공' 프로토콜에 따라 형질전환한다. 마지막으로 콤보 라이브러리는 '효모 디스플레이의 평형 및 동력학 분리'에 기술된 대로 스크리닝한다. 최종 선별 라운드에 도달했는지, 친화도 향상 목표가 달성되었는지를 검증하기 위해 효모에 디스플레이된 scFv 모체 클론과 다클론성(polyclonal) 집단을 직접 비교한다.
 
-라이브러리의 친화도 성숙에 대한 표현형적 수렴(phenotypic convergence)이 관찰되면 시퀀싱을 위해 DNA를 추출할 수 있다. 효모 세포 내의 플라스미드 복제수는 직접 시퀀싱하기에는 너무 낮으므로, 분리된 DNA를 컴피턴트 *E. coli*에 형질전환해야 한다. 집락 시퀀싱을 통해 우세한 서열, 모체 서열로의 수렴, 서열 개발 저해요소의 유무 등을 규명할 수 있다. 식별된 고유 클론은 다시 컴피턴트 효모로 재형질전환한다. 이렇게 확보된 고유 클론들은 효모 표면에서 직접 결합 동력학 및 친화도를 특성화하는 데 사용될 수 있다(참고 24 참조).
+라이브러리의 친화도 성숙에 대한 표현형적 수렴(phenotypic convergence)이 관찰되면 시퀀싱을 위해 DNA를 추출할 수 있다. 효모 세포 내의 플라스미드 복제수는 직접 시퀀싱하기에는 너무 낮으므로 분리된 DNA를 컴피턴트 *E. coli*에 형질전환해야 한다. 집락 시퀀싱을 통해 우세한 서열, 모체 서열로의 수렴, 서열 개발 저해요소의 유무 등을 규명할 수 있다. 식별된 고유 클론은 다시 컴피턴트 효모로 재형질전환한다. 이렇게 확보된 고유 클론들은 효모 표면에서 직접 결합 동력학 및 친화도를 특성화하는 데 사용될 수 있다(참고 24 참조).
 
 #### 3.10  고유 클론의 스크리닝 및 친화도 결정
 
@@ -10883,7 +10870,7 @@ pYD1-seq-R | AGATCAGCGGGTTTAAACTCAATG | 역방향 프라이머. 1단계 모든 �
 
 11.	 형질전환 반응마다 10 mg/ml 끓인 연어 정소 DNA 1 μL와 효모 컴피턴트 세포 10 µL가 필요하다. 원하는 클론 수를 형질전환하는 데 필요한 적절한 부피를 계산한다. 1.5 ml 튜브에서 세포와 DNA를 혼합하고 볼텍싱한다.
 
-12.	 96 딥웰 플레이트의 각 웰에 플라스미드 추출액 50 ng을 넣고, 오염 대조군으로서 H12 웰에는 플라스미드를 넣지 않는다.
+12.	 96 딥웰 플레이트의 각 웰에 플라스미드 추출액 50 ng을 넣고 오염 대조군으로서 H12 웰에는 플라스미드를 넣지 않는다.
 
 13.	 연어 DNA로 블로킹된 컴피턴트 세포 11 μL를 각 웰에 첨가하고 혼합한다.
 
@@ -10976,7 +10963,7 @@ $$y = m_1 + \frac{m_2 \times m_0}{m_3 + m_0}$$
 
 1.	 사용한 링커(linker)에 XhoI 사이트가 있다. 벡터는 의도한 효소로 소화하되, scFv를 벡터에 삽입할 때는 다른 조립 방법(예: Gibson, NEBuilder)을 사용한다. 또한 워크플로에서 제한효소를 사용할 계획이라면 설계한 CDR과 scFv에서 가능한 사이트를 제거해야 한다.
 
-2.	 많은 경우 부모 항체의 CDR 중 하나 이상이 이미 최적이며, 여러 선별 라운드 후 클론은 다양성에 표현된 부모 서열로 다시 수렴한다. 이는 부모 서열이 더 적은 변화를 견디고, 라이브러리에 부모 CDR 서열을 포함할 정당성을 시사한다.
+2.	 많은 경우 부모 항체의 CDR 중 하나 이상이 이미 최적이며 여러 선별 라운드 후 클론은 다양성에 표현된 부모 서열로 다시 수렴한다. 이는 부모 서열이 더 적은 변화를 견디고 라이브러리에 부모 CDR 서열을 포함할 정당성을 시사한다.
 
 3.	 모든 PCR 증폭에 대해 음성 대조반응을 포함한다.
 
@@ -11002,13 +10989,13 @@ $$y = m_1 + \frac{m_2 \times m_0}{m_3 + m_0}$$
 
 14.	 DNA 혼합물(scFv 라이브러리 산물과 소화된 디스플레이 플라스미드)의 최종 부피는 50 µL 미만이어야 한다. 구성 요소 중 어느 하나가 너무 희석되어 있으면 정제 컬럼으로 농축한다.
 
-15.	 결합 패턴은 친화도 성숙 대상 클론에 특이적이다. 특정 1단계 라이브러리는 다른 라이브러리나 부모 클론에 비해 항원 결합 집단이 더 작거나 클 수 있으며, 이는 해당 CDR 위치와 해당 클론에 대한 개선 잠재력과 서열 변화 허용성을 시사한다.
+15.	 결합 패턴은 친화도 성숙 대상 클론에 특이적이다. 특정 1단계 라이브러리는 다른 라이브러리나 부모 클론에 비해 항원 결합 집단이 더 작거나 클 수 있으며 이는 해당 CDR 위치와 해당 클론에 대한 개선 잠재력과 서열 변화 허용성을 시사한다.
 
 16.	 유세포 분석 결과에 따라 1단계 라이브러리는 부모보다 현저히 높은 친화도를 가진 클론을 포함할 수 있다. 따라서 친화도 성숙 캠페인의 목표에 따라 1단계 각 위치를 평가하고 어떤 라이브러리가 2단계로 넘어가거나 거기서 중단할지 결정할 수 있다.
 
 17.	 1 OD600 = 10⁷ yeast cells/mL 배양액.
 
-18.	 유도 후 항상 V5-음성 집단이 존재하며, 유도 수준은 실험마다 달라진다.
+18.	 유도 후 항상 V5-음성 집단이 존재하며 유도 수준은 실험마다 달라진다.
 
 19.	 0 nM 샘플의 비특이적 결합 집단은 스트렙타비딘 결합체를 나타낸다. 정렬 중 이차 시약 결합체(예: Neutravidin)의 농축을 최소화하기 위해 적절한 형광 염료(APC, Alexa633)로 표지된 다양한 이차 시약을 교대로 사용한다. 그러나 항원 결합을 감지하기 위해 이차 시약으로 0 nM 염색 대조를 반복해야 한다.
 
@@ -11016,13 +11003,13 @@ $$y = m_1 + \frac{m_2 \times m_0}{m_3 + m_0}$$
 
 21.	 선택된 정렬 스트링전시(stringency)는 정렬 게이트 배치로 조절할 수 있다. 1단계 라이브러리 게이트의 스트링전시를 낮추는 것을 권장한다.
 
-22.	 참고로, 비표지 표적 항원 경쟁 없이 유사 농도의 바이오티닐화 표적 항원으로 표준 염색을 수행한다. Time 0은 기준점에 해당하며, 즉 비표지 표적 항원 경쟁 없이 유사 농도의 바이오티닐화 표적 항원의 표준 염색이다.
+22.	 참고로, 비표지 표적 항원 경쟁 없이 유사 농도의 바이오티닐화 표적 항원으로 표준 염색을 수행한다. Time 0은 기준점에 해당하며 즉 비표지 표적 항원 경쟁 없이 유사 농도의 바이오티닐화 표적 항원의 표준 염색이다.
 
 23.	 효모 배양에서 추출한 DNA는 순도와 농도가 낮다. 저장 시 플라스미드 분해를 방지하기 위해 즉시 사용하거나 신선한 배양에서 새로운 플라스미드 DNA를 준비한다.
 
 24.	 1–200 nM 범위 이하의 친화도는 효모 디스플레이로 결정해서는 안 된다. 효모 디스플레이 친화도 검증은 친화도 성숙 캠페인에서 얻은 고친화도 결합체의 특성화를 위한 편의성이나 민감도가 충분하지 않다. Lead 검증은 IgG 재형성, 발현, 그리고 표면 플라즈몬 공명(SPR) 특성분석으로 이루어져야 한다.
 
-25.	 96-well 플레이트의 플레이트 성장은 DeepWell Maximizers(TaiTec)에서 1000 rpm으로 수행할 수 있으며, 수평 편심 진동을 흔들기 방법으로 사용한다. 표준 궤적 19 또는 25 mm의 진탕 인큐베이터를 사용하면 세포가 침전된다.
+25.	 96-well 플레이트의 플레이트 성장은 DeepWell Maximizers(TaiTec)에서 1000 rpm으로 수행할 수 있으며 수평 편심 진동을 흔들기 방법으로 사용한다. 표준 궤적 19 또는 25 mm의 진탕 인큐베이터를 사용하면 세포가 침전된다.
 
 26.	 1×10⁵ yeast cells는 약 10⁹–10¹⁰개의 항원 결합 부위(scFv)을 가진다. 1×10⁵ scFv/yeast와 세포의 50%가 scFv를 발현한다고 가정한다. 비고갈(ligand) 조건을 유지하기 위해 표시된 scFv 수보다 최소 10배 이상의 항원 분자를 사용한다.
 
@@ -11058,27 +11045,27 @@ Tim D. Jones
 
 ### 초록
 
-항체 인간화(antibody humanization)는 동물(주로 마우스)의 항체를 사람 항체와 더 유사하게 공학적으로 설계하여 임상에서 사용될 때 항약물항체(anti-drug antibody, ADA) 반응을 유발할 가능성이 적도록 하는 과정이다. 이 과정은 사람 항체 수용체(acceptor) 템플릿의 선택으로 시작되며, 항원 결합을 유지하기 위해 인간화된 서열에서 보존해야 할 마우스 서열의 아미노산을 식별하는 것으로 이어진다. 이 아미노산들은 CDR 잔기와 CDR의 전체 구조를 유지하는 데 중요한 추가 골격 영역(framework) 잔기로 구성된다. 항체의 물리화학적 특성과 이러한 특성이 인간화 과정에서 어떻게 최적화될 수 있는지에 대해서도 추가로 고려한다.
+항체 인간화(antibody humanization)는 동물(주로 마우스)의 항체를 사람 항체와 더 유사하게 공학적으로 설계하여 임상에서 사용될 때 항약물항체(anti-drug antibody, ADA) 반응을 유발할 가능성이 적도록 하는 과정이다. 이 과정은 사람 항체 수용체(acceptor) 템플릿의 선택으로 시작되며 항원 결합을 유지하기 위해 인간화된 서열에서 보존해야 할 마우스 서열의 아미노산을 식별하는 것으로 이어진다. 이 아미노산들은 CDR 잔기와 CDR의 전체 구조를 유지하는 데 중요한 추가 골격 영역(framework) 잔기로 구성된다. 항체의 물리화학적 특성과 이러한 특성이 인간화 과정에서 어떻게 최적화될 수 있는지에 대해서도 추가로 고려한다.
 
 핵심어  ADA, 인간화, 항체, CDR, 골격 영역, 공여자, 수용체, 이식
 
 ### 1	 서론
 
-임상에 최초로 사용된 항체는 1986년에 승인된 완전 쥐 유래 단일클론항체 무로모납(Muromonab, 동종이식 거부 반응용)이었다. 이 항체는 환자 상당수에서 항약물항체(ADA) 반응을 유도해 효능을 제한했다 [1, 2]. 이후 ADA 발생률을 줄이기 위해 쥐 가변 도메인을 사람 항체 불변 도메인에 융합한 키메라 항체(예: 리툭시맙, 인플릭시맙)가 개발되었지만, ADA는 여전히 높은 빈도로 생성되었다 [3–5]. 그다음 쥐 가변(V) 도메인의 상보성 결정 영역(CDR)을 선택된 골격 잔기와 함께 사람 항체 서열에 이식하여 치료용 항체의 '인간성'을 더욱 높였고 [6, 7], 최초의 인간화 항체인 다클리주맙 [8]이 1997년에 허가되었다. 이후 약 10년간 쥐 아미노산 함량을 최소화하고 환자에서 ADA 유도 가능성을 줄이려는 다양한 인간화 방법이 개발되었다 [9]. 다만 이들 방법 중 일부의 차이는 모호하여 특허 회피를 위한 수단에 가까운 경우도 있다.
+임상에 최초로 사용된 항체는 1986년에 승인된 완전 쥐 유래 단일클론항체 무로모납(Muromonab, 동종이식 거부 반응용)이었다. 이 항체는 환자 상당수에서 항약물항체(ADA) 반응을 유도해 효능을 제한했다 [1, 2]. 이후 ADA 발생률을 줄이기 위해 쥐 가변 도메인을 사람 항체 불변 도메인에 융합한 키메라 항체(예: 리툭시맙, 인플릭시맙)가 개발되었지만 ADA는 여전히 높은 빈도로 생성되었다 [3–5]. 그다음 쥐 가변(V) 도메인의 상보성 결정 영역(CDR)을 선택된 골격 잔기와 함께 사람 항체 서열에 이식하여 치료용 항체의 '인간성'을 더욱 높였고 [6, 7], 최초의 인간화 항체인 다클리주맙 [8]이 1997년에 허가되었다. 이후 약 10년간 쥐 아미노산 함량을 최소화하고 환자에서 ADA 유도 가능성을 줄이려는 다양한 인간화 방법이 개발되었다 [9]. 다만 이들 방법 중 일부의 차이는 모호하여 특허 회피를 위한 수단에 가까운 경우도 있다.
 
-항체 기술의 추가 발전으로 인간 파지 디스플레이 라이브러리에서 선택하거나 인간 항체 유전자를 형질전환한 마우스에서 분리하는 방식으로 '완전 인간' 항체를 개발할 수 있게 되었다 [10]. 이러한 기술이 임상에서 ADA 빈도를 낮추는 경향이 있기는 하지만, 낮은 면역원성 프로파일을 가진 치료용 항체를 일상적으로 제공하지는 못한다 [11]. 완전 인간 항체인 아달리무맙이 그 예인데, 이 항체에서 ADA가 발생하면 임상 반응이 나타나지 않는 것과 관련이 있다 [12].
+항체 기술의 추가 발전으로 인간 파지 디스플레이 라이브러리에서 선택하거나 인간 항체 유전자를 형질전환한 마우스에서 분리하는 방식으로 '완전 인간' 항체를 개발할 수 있게 되었다 [10]. 이러한 기술이 임상에서 ADA 빈도를 낮추는 경향이 있기는 하지만 낮은 면역원성 프로파일을 가진 치료용 항체를 일상적으로 제공하지는 못한다 [11]. 완전 인간 항체인 아달리무맙이 그 예인데, 이 항체에서 ADA가 발생하면 임상 반응이 나타나지 않는 것과 관련이 있다 [12].
 
-1986년 이후 임상에 진입하는 항체 수는 급속히 증가했으며, 현재 미국 식품의약국(US FDA)이 허가한 항체는 170종이 넘는다. 인간 파지 디스플레이 라이브러리의 등장과 인간 항체 유전자 형질전환 마우스의 개발에도 불구하고, 인간화 항체는 해마다 항체 허가에서 높은 비중을 차지한다(그림 1). 원하는 임상 프로파일을 가진 쥐 단일클론항체를 쉽게 구할 수 있다면 완전 인간 버전을 새로 만들기 위해 시간과 비용을 들일 필요가 없으며, 새로 만든 항체가 정확히 동일한 특성을 갖는다는 보장도 없다. 또한 완전 인간 항체를 만드는 기술, 특히 형질전환 마우스는 독점적이어서 접근에 마일스톤 지급이나 로열티 같은 추가 비용이 수반되는 경우가 많다. 전통적인 하이브리도마 방법이나 처리량이 높은 B 세포 선별 기법으로 쥐 항체를 개발하는 것은 상대적으로
+1986년 이후 임상에 진입하는 항체 수는 급속히 증가했으며 현재 미국 식품의약국(US FDA)이 허가한 항체는 170종이 넘는다. 인간 파지 디스플레이 라이브러리의 등장과 인간 항체 유전자 형질전환 마우스의 개발에도 불구하고 인간화 항체는 해마다 항체 허가에서 높은 비중을 차지한다(그림 1). 원하는 임상 프로파일을 가진 쥐 단일클론항체를 쉽게 구할 수 있다면 완전 인간 버전을 새로 만들기 위해 시간과 비용을 들일 필요가 없으며 새로 만든 항체가 정확히 동일한 특성을 갖는다는 보장도 없다. 또한 완전 인간 항체를 만드는 기술, 특히 형질전환 마우스는 독점적이어서 접근에 마일스톤 지급이나 로열티 같은 추가 비용이 수반되는 경우가 많다. 전통적인 하이브리도마 방법이나 처리량이 높은 B 세포 선별 기법으로 쥐 항체를 개발하는 것은 상대적으로
 
 ![](images/fig_p370_1_25135.png)
 
 그림 1 항체 기원별 연간 누적 신규 항체 허가 현황(2024년 말 기준). 참고: 'Display'는 파지 디스플레이, 'TRX Mice'는 인간 항체 유전자를 형질전환한 마우스이다. 데이터 출처: 미국 FDA(https://www.fda.gov/drugs/development-approval-process-drugs/drug-approvals-and-databases).
 
-접근 가능하고 인간화 공정도 이제 상당히 일상적이므로, 이러한 기술로 임상 후보를 개발하는 것은 여전히 매우 중요하다. 주요 단점은 인간화 및 인간화 변이체 시험에 추가로 3~4개월이 소요되어 개발 경로가 다소 길어진다는 점이다.
+접근 가능하고 인간화 공정도 이제 상당히 일상적이므로 이러한 기술로 임상 후보를 개발하는 것은 여전히 매우 중요하다. 주요 단점은 인간화 및 인간화 변이체 시험에 추가로 3~4개월이 소요되어 개발 경로가 다소 길어진다는 점이다.
 
-위의 총설 [9]에서 기술했듯 인간화 과정에는 여러 변형이 있다: CDR을 단일 인간 생식계열 수용체 골격에 이식하는 기존 CDR 이식 기법, 쥐 서열과 가장 유사한 골격을 개별적으로 선택하는 방법, 더 짧은 인간 서열 조각('스트링')을 사용하는 방법, 복합 인간 서열을 생성하는 방법 등이 있다. 이러한 방법론의 일반적 목적은 환자에서 ADA 위험을 줄이기 위해 인간화 항체에 남아 있는 쥐 서열을 최소화하는 것이다. 본 장에서는 이 중 한 가지 방법만 다루지만, 최종 항체 설계에 유지할 쥐 잔기를 선택하는 원칙은 모든 설계 방법에 일반적으로 적용된다.
+위의 총설 [9]에서 기술했듯 인간화 과정에는 여러 변형이 있다: CDR을 단일 인간 생식계열 수용체 골격에 이식하는 기존 CDR 이식 기법, 쥐 서열과 가장 유사한 골격을 개별적으로 선택하는 방법, 더 짧은 인간 서열 조각('스트링')을 사용하는 방법, 복합 인간 서열을 생성하는 방법 등이 있다. 이러한 방법론의 일반적 목적은 환자에서 ADA 위험을 줄이기 위해 인간화 항체에 남아 있는 쥐 서열을 최소화하는 것이다. 본 장에서는 이 중 한 가지 방법만 다루지만 최종 항체 설계에 유지할 쥐 잔기를 선택하는 원칙은 모든 설계 방법에 일반적으로 적용된다.
 
-인간화 항체 설계는 인 실리코 과정이므로 실험실 재료나 장비는 필요하지 않지만, 컴퓨터 소프트웨어와 인터넷 접근이 필요하다. 인간화 항체 설계에 유용한 온라인 데이터베이스와 도구가 많으며, 인간화 과정을 돕는 항체 구조 모델 생성용 정교한 소프트웨어도 포함된다. 이 중 일부 도구는 특히 상업적 사용 시 라이선스가 필요하다. 또한 인터넷을 통해 이러한 도구를 사용하는 것이 안전하지 않을 수 있으므로 주의가 필요하다. 일부는 데스크톱 애플리케이션으로 설치할 수 있다. 본 장에서는 가능한 한 무료로 이용 가능한 소프트웨어와 데이터베이스 사용에 집중하며, 라이선스가 필요한 경우 이를 명시한다. 권장 도구는 다음과 같다:
+인간화 항체 설계는 인 실리코 과정이므로 실험실 재료나 장비는 필요하지 않지만 컴퓨터 소프트웨어와 인터넷 접근이 필요하다. 인간화 항체 설계에 유용한 온라인 데이터베이스와 도구가 많으며 인간화 과정을 돕는 항체 구조 모델 생성용 정교한 소프트웨어도 포함된다. 이 중 일부 도구는 특히 상업적 사용 시 라이선스가 필요하다. 또한 인터넷을 통해 이러한 도구를 사용하는 것이 안전하지 않을 수 있으므로 주의가 필요하다. 일부는 데스크톱 애플리케이션으로 설치할 수 있다. 본 장에서는 가능한 한 무료로 이용 가능한 소프트웨어와 데이터베이스 사용에 집중하며 라이선스가 필요한 경우 이를 명시한다. 권장 도구는 다음과 같다:
 
 1. IMGT (https://www.imgt.org/) [13, 14]. 항체 유전자 데이터베이스 및 이를 검색하는 도구. 상업적 사용 시 라이선스 필요.
 
@@ -11120,15 +11107,15 @@ CDR 범위가 정해지면 가장 일치도가 높은 골격 영역을 확인해
 
 #### 3.2 사람 생식계열 V 유전자 수용체 서열 선택
 
-IgBlast 검색 도구를 사용하여 위의 가변 중쇄(VH) 또는 가변 카파 경쇄(Vk) 서열에서 CDR 잔기를 "x"로 치환한 뒤 서열 입력란에 붙여넣고, "Search Parameters"를 단백질 검색인 "Blast P"로 설정한다. 이 예시에서는 사용자 정의 "Germline gene databases" 옵션을 선택했다. 검색 실행 전 "Formatting Options"를 Kabat V 도메인 구획 체계로 생식계열 유전자 10개를 표시하도록 설정했다. 검색 결과는 그림 2에 있다: (a)는 VH 검색, (b)는 Vk 검색 결과다. VH 도메인의 최적 적중은 생식계열 유전자 IGVH1-69와 두 개의 대립유전자 변이체다. 또 다른 대립유전자 변이체는 아미노산 한 개가 다르며, 중복 유전자 IGHV1-69D도 마찬가지다. 생식계열 유전자 IGHV1-46과 IGHV1-18도 근접한 적중이다. 사람 항체 레퍼토리에서 잘 발현되는 생식계열 유전자를 선택하는 것이 바람직한데, 이 정보는 IMGT 데이터베이스에서 얻을 수 있다. 홈페이지에서 "Tools"를 선택한 뒤 자원 목록에서 "IMGT/GeneFrequency"를 고른다. VH 도메인의 경우 기본 설정을 사용하고 "Generate"를 클릭한다. 그러면 IMGT/LIGM-DB [24] 내 각 생식계열 유전자에 할당된 cDNA 재배열 면역글로불린 유전자 서열의 빈도 그래프가 생성된다. 이 데이터베이스는 무작위로 선택하여 염기서열을 결정한 항체 유전자로 구축되었으므로, 재배열 유전자가 데이터베이스에서 발견되는 빈도는 사람 레퍼토리에서 해당 유전자가 발현되는 빈도를 반영한다.
+IgBlast 검색 도구를 사용하여 위의 가변 중쇄(VH) 또는 가변 카파 경쇄(Vk) 서열에서 CDR 잔기를 "x"로 치환한 뒤 서열 입력란에 붙여넣고 "Search Parameters"를 단백질 검색인 "Blast P"로 설정한다. 이 예시에서는 사용자 정의 "Germline gene databases" 옵션을 선택했다. 검색 실행 전 "Formatting Options"를 Kabat V 도메인 구획 체계로 생식계열 유전자 10개를 표시하도록 설정했다. 검색 결과는 그림 2에 있다: (a)는 VH 검색, (b)는 Vk 검색 결과다. VH 도메인의 최적 적중은 생식계열 유전자 IGVH1-69와 두 개의 대립유전자 변이체다. 또 다른 대립유전자 변이체는 아미노산 한 개가 다르며 중복 유전자 IGHV1-69D도 마찬가지다. 생식계열 유전자 IGHV1-46과 IGHV1-18도 근접한 적중이다. 사람 항체 레퍼토리에서 잘 발현되는 생식계열 유전자를 선택하는 것이 바람직한데, 이 정보는 IMGT 데이터베이스에서 얻을 수 있다. 홈페이지에서 "Tools"를 선택한 뒤 자원 목록에서 "IMGT/GeneFrequency"를 고른다. VH 도메인의 경우 기본 설정을 사용하고 "Generate"를 클릭한다. 그러면 IMGT/LIGM-DB [24] 내 각 생식계열 유전자에 할당된 cDNA 재배열 면역글로불린 유전자 서열의 빈도 그래프가 생성된다. 이 데이터베이스는 무작위로 선택하여 염기서열을 결정한 항체 유전자로 구축되었으므로 재배열 유전자가 데이터베이스에서 발견되는 빈도는 사람 레퍼토리에서 해당 유전자가 발현되는 빈도를 반영한다.
 
 ![](images/fig_p373_1_25336.png)
 
 그림 2 사용자 정의 생식계열 V 유전자 데이터베이스를 사용한 IgBlast 출력. (a) 리툭시맙 VH, (b) CDR 잔기를 "x"로 치환한 리툭시맙 Vk로 검색한 결과. 생식계열 유전자 데이터베이스를 검색했으므로 CDR3과 J 단편(Fw4)은 출력에 나타나지 않는다.
 
-그래프를 보면 IGHV1-69가 이 데이터베이스에서 가장 풍부한 생식계열 유전자이며, IGHV1-46과 IGHV1-18도 잘 나타난다. 따라서 IGHV1-69를 인간화 주형으로 선택했다.
+그래프를 보면 IGHV1-69가 이 데이터베이스에서 가장 풍부한 생식계열 유전자이며 IGHV1-46과 IGHV1-18도 잘 나타난다. 따라서 IGHV1-69를 인간화 주형으로 선택했다.
 
-리툭시맙 Vk 유전자(그림 2b)의 최적 적중은 IGKV3–11, 3–15, 3–20와 그 유전자 중복, 그리고 IGKV1–16, 1–9다. IMGT/Genefrequency 도구 시작 페이지에서 좌위 선택 상자를 "IGK locus"로 전환하고 "Generate"를 클릭하여 이들의 발현 정도를 확인한다. 그래프에서 IGKV3–20이 IMGT/LIGM-DB 데이터베이스에서 가장 자주 발견되는 재배열 유전자이며, 3–11과 3–15도 잘 나타난다. IGKV1–16과 1–9는 더 드물다. 따라서 경쇄 인간화의 생식계열 주형으로 IGKV3–20을 선택했다.
+리툭시맙 Vk 유전자(그림 2b)의 최적 적중은 IGKV3–11, 3–15, 3–20와 그 유전자 중복, 그리고 IGKV1–16, 1–9다. IMGT/Genefrequency 도구 시작 페이지에서 좌위 선택 상자를 "IGK locus"로 전환하고 "Generate"를 클릭하여 이들의 발현 정도를 확인한다. 그래프에서 IGKV3–20이 IMGT/LIGM-DB 데이터베이스에서 가장 자주 발견되는 재배열 유전자이며 3–11과 3–15도 잘 나타난다. IGKV1–16과 1–9는 더 드물다. 따라서 경쇄 인간화의 생식계열 주형으로 IGKV3–20을 선택했다.
 
 조립한 인간화 주형에서 잠재적 글리코실화 부위(모티프: NX(S/T), X는 프롤린을 제외한 모든 아미노산)를 살펴본다. 이러한 부위가 있으면 다른 골격을 선택해야 한다. 역돌연변이 잔기를 선택할 때 새로운 글리코실화 부위가 생기지 않도록 주의해야 한다(3.4절 참조).
 
@@ -11172,24 +11159,24 @@ JL7: AVFGGGTQLTVL
 
 ![](images/fig_p375_1_25437.png)
 
-그림 3 역돌연변이 잔기 확인. 리툭시맙 VH (a) 및 리툭시맙 Vk (b); 서열은 Kabat에 따라 번호가 매겨졌고 CDR 위치는 빨간 상자로 표시했다. 첫 행은 원래 쥐 서열이다. 두 번째 행은 선택한 수용체 사람 생식계열 V 유전자 서열과 선택한 J 단편을 보여 주며, 쥐 서열과 동일한 아미노산은 점으로 표시했다. 세 번째 행은 이후 행에서 확인된 모든 위치에 쥐 잔기(빨간색)를 포함한 예비 인간화 서열이다. 사람으로 변경된 잔기는 초록색으로 표시했다. 네 번째~일곱 번째 행은 항원 결합 유지에 역할이 있는 위치를 "X"로 표시하고, 여덟 번째 행은 본문에 기술한 추가 기준으로 확인한 잔기를 보여 준다. Adair [38]가 확인한 일부 위치에는 상호 의존성이 있으므로 표 아래에 이를 표시했다.
+그림 3 역돌연변이 잔기 확인. 리툭시맙 VH (a) 및 리툭시맙 Vk (b); 서열은 Kabat에 따라 번호가 매겨졌고 CDR 위치는 빨간 상자로 표시했다. 첫 행은 원래 쥐 서열이다. 두 번째 행은 선택한 수용체 사람 생식계열 V 유전자 서열과 선택한 J 단편을 보여 주며 쥐 서열과 동일한 아미노산은 점으로 표시했다. 세 번째 행은 이후 행에서 확인된 모든 위치에 쥐 잔기(빨간색)를 포함한 예비 인간화 서열이다. 사람으로 변경된 잔기는 초록색으로 표시했다. 네 번째~일곱 번째 행은 항원 결합 유지에 역할이 있는 위치를 "X"로 표시하고 여덟 번째 행은 본문에 기술한 추가 기준으로 확인한 잔기를 보여 준다. Adair [38]가 확인한 일부 위치에는 상호 의존성이 있으므로 표 아래에 이를 표시했다.
 
-특이 잔기는 AbYsis 데이터베이스 [15]로 서열을 검색하여 확인할 수 있다. 홈페이지에서 "Annotate" 탭을 선택하고 검색할 서열을 "protein" 상자에 붙여넣은 뒤 "Organism" 상자를 선택 해제하고 검색을 실행한다. 출력에는 다른 정보와 함께 관련 항체 서열 데이터베이스의 각 위치별 아미노산 빈도가 표시된다. 기본 출력은 데이터베이스의 모든 서열에 대한 것이므로 "Comparison Organism" 선택 상자에서 Mus musculus로 제한해야 한다. 출력이 갱신되면 서열을 훑어 보며 빈도가 1% 이하인 골격 아미노산을 찾는다. VH에는 그러한 잔기가 없고, Vk에서는 V60이 특이 잔기로 확인된다.
+특이 잔기는 AbYsis 데이터베이스 [15]로 서열을 검색하여 확인할 수 있다. 홈페이지에서 "Annotate" 탭을 선택하고 검색할 서열을 "protein" 상자에 붙여넣은 뒤 "Organism" 상자를 선택 해제하고 검색을 실행한다. 출력에는 다른 정보와 함께 관련 항체 서열 데이터베이스의 각 위치별 아미노산 빈도가 표시된다. 기본 출력은 데이터베이스의 모든 서열에 대한 것이므로 "Comparison Organism" 선택 상자에서 Mus musculus로 제한해야 한다. 출력이 갱신되면 서열을 훑어 보며 빈도가 1% 이하인 골격 아미노산을 찾는다. VH에는 그러한 잔기가 없고 Vk에서는 V60이 특이 잔기로 확인된다.
 
-또한 사람 생식계열 수용체 서열에서는 프롤린이지만 쥐 공여자 서열에서는 프롤린이 아닌 잔기를 찾는다. 마지막으로 공여자 서열의 글리신 잔기 중 수용체 서열에서 다른 잔기로 바뀐 것을 확인한다. VH에는 더 고려할 잔기가 없고, 경쇄 80번 위치에 프롤린을 도입할 가능성이 있다(그림 3b).
+사람 생식계열 수용체 서열에서는 프롤린이지만 쥐 공여자 서열에서는 프롤린이 아닌 잔기를 찾는다. 마지막으로 공여자 서열의 글리신 잔기 중 수용체 서열에서 다른 잔기로 바뀐 것을 확인한다. VH에는 더 고려할 잔기가 없고 경쇄 80번 위치에 프롤린을 도입할 가능성이 있다(그림 3b).
 
-위에서 역돌연변이로 확인한 잔기를 제외하고, 사람 수용체 서열과 다른 골격 잔기를 쥐 공여자 서열로 옮겨 예비 인간화 VH 및 Vk 사슬을 생성한다. 따라서 VH 서열에서는 12개 잔기가, Vk 서열에서는 11개 잔기가 사람으로 변경된다. VH 서열에서는 공여자와 수용체가 다른 잔기 7개가 쥐로 유지되고, Vk 서열에서는 13개가 쥐로 유지된다(그림 3). VH64 위치의 잔기 하나는 사람 잔기로 추가 변경된다(참고 1 참조).
+위에서 역돌연변이로 확인한 잔기를 제외하고 사람 수용체 서열과 다른 골격 잔기를 쥐 공여자 서열로 옮겨 예비 인간화 VH 및 Vk 사슬을 생성한다. 따라서 VH 서열에서는 12개 잔기가, Vk 서열에서는 11개 잔기가 사람으로 변경된다. VH 서열에서는 공여자와 수용체가 다른 잔기 7개가 쥐로 유지되고 Vk 서열에서는 13개가 쥐로 유지된다(그림 3). VH64 위치의 잔기 하나는 사람 잔기로 추가 변경된다(참고 1 참조).
 
 #### 3.5 예비 인간화 서열 생성
 
 잠재적 역돌연변이의 구조적 위치를 고려하여 결합 친화도 유지에 대한 기여 가능성을 평가하는 것이 중요하다. 이 정보로 인간화 변이체에 포함할 역돌연변이 최종 목록을 만든다. 이를 위해 쥐 V 도메인의 상동성 모델을 생성하고 살펴보는 것이 유용하다. 상동성 모델은 AbYmod [15] 또는 SWISS-MODEL [18, 20]으로 만들 수 있다. 본 장에서는 SWISS-MODEL을 사용한다.
 #### 3.6  뮤린 항체의 구조 모델 생성
 
-SWISS-MODEL 홈페이지에 접속하여 'Start Modeling'을 클릭한다. 'Target Sequence(s)' 상자에 리툭시맙 VH 서열을 붙여넣는다. 새롭게 나타난 'Add Hetero Target' 버튼을 클릭하고 Vk 서열을 입력한다. 프로젝트 제목을 지정한 후 'Search for Templates' 버튼을 클릭한다 (참고 5 참조). 검색된 주형(template) 결과에서 100% 일치도를 보이는 4kaq.1의 선택을 해제하고, 82% 일치도를 나타내는 6ev2.1을 모델링용 주형으로 선택한다. 필요에 따라 주형 검색 결과를 확장하여 리툭시맙 서열과 주형 간의 서열 정렬을 확인할 수 있다.
+SWISS-MODEL 홈페이지에 접속하여 'Start Modeling'을 클릭한다. 'Target Sequence(s)' 상자에 리툭시맙 VH 서열을 붙여넣는다. 새롭게 나타난 'Add Hetero Target' 버튼을 클릭하고 Vk 서열을 입력한다. 프로젝트 제목을 지정한 후 'Search for Templates' 버튼을 클릭한다 (참고 5 참조). 검색된 주형(template) 결과에서 100% 일치도를 보이는 4kaq.1의 선택을 해제하고 82% 일치도를 나타내는 6ev2.1을 모델링용 주형으로 선택한다. 필요에 따라 주형 검색 결과를 확장하여 리툭시맙 서열과 주형 간의 서열 정렬을 확인할 수 있다.
 
 'Build Model' 버튼을 클릭한 뒤, 'Model Results' 탭에서 'Download Files'를 클릭하고 pdb 포맷을 선택한다.
 
-3.6절에서 생성된 pdb 파일은 Swiss-PdbViewer [18] 등 구조 파일 시각화 소프트웨어를 통해 열 수 있다. 해당 소프트웨어의 사용법을 설명하는 것은 본 장의 범위를 벗어나므로 공식 홈페이지의 상세 매뉴얼을 참조하기 바란다. 이 소프트웨어로 리툭시맙 모델을 3차원으로 시각화하고, 역돌연변이 후보로 잠정 선별된 아미노산 잔기들을 강조 표시하여 검토한다. 표 2는 이러한 잔기들과 구조 내 위치에 대한 설명, 항원 결합 유지에 결정적인 핵심 잔기 및 최종 변이체 세트에 추가로 포함을 고려해야 할 잔기들을 정리한 것이다. HCDR3의 모델링된 구조는 대개 불확실성이 매우 높으므로, 여기에 영향을 미치는 잠재적 역돌연변이 잔기는 신중하게 평가하고 실험적 검증을 고려해야 한다. 본 프로젝트에서는 이에 해당하는 잔기가 발견되지 않았다.
+3.6절에서 생성된 pdb 파일은 Swiss-PdbViewer [18] 등 구조 파일 시각화 소프트웨어를 통해 열 수 있다. 해당 소프트웨어의 사용법을 설명하는 것은 본 장의 범위를 벗어나므로 공식 홈페이지의 상세 매뉴얼을 참조하기 바란다. 이 소프트웨어로 리툭시맙 모델을 3차원으로 시각화하고 역돌연변이 후보로 잠정 선별된 아미노산 잔기들을 강조 표시하여 검토한다. 표 2는 이러한 잔기들과 구조 내 위치에 대한 설명, 항원 결합 유지에 결정적인 핵심 잔기 및 최종 변이체 세트에 추가로 포함을 고려해야 할 잔기들을 정리한 것이다. HCDR3의 모델링된 구조는 대개 불확실성이 매우 높으므로 여기에 영향을 미치는 잠재적 역돌연변이 잔기는 신중하게 평가하고 실험적 검증을 고려해야 한다. 본 프로젝트에서는 이에 해당하는 잔기가 발견되지 않았다.
 
 #### 3.7  역돌연변이 선별 잔기의 구조적 평가 표 2
 초기 역돌연변이 후보로 선별된 아미노산 잔기들의 구조적 평가
@@ -11202,7 +11189,7 @@ SWISS-MODEL 홈페이지에 접속하여 'Start Modeling'을 클릭한다. 'Targ
 VH
 
 M20
-VH 도메인의 코어 내부에 매몰되어 있음. 이에 상응하는 인간 잔기는 V로 부피가 훨씬 작아 도메인의 전체 구조에 영향을 줄 수 있으나, 허용되는 대체 표준 잔기(canonical residue)에 해당함.
+VH 도메인의 코어 내부에 매몰되어 있음. 이에 상응하는 인간 잔기는 V로 부피가 훨씬 작아 도메인의 전체 구조에 영향을 줄 수 있으나 허용되는 대체 표준 잔기(canonical residue)에 해당함.
 N
 Y
 
@@ -11284,7 +11271,7 @@ N
 N
 
 S70
-용매에 노출되어 있고 항원 결합 부위 반대쪽을 향하고 있으나, D로 치환될 경우 R24와 염교(salt bridge)를 형성할 가능성이 있음.
+용매에 노출되어 있고 항원 결합 부위 반대쪽을 향하고 있으나 D로 치환될 경우 R24와 염교(salt bridge)를 형성할 가능성이 있음.
 N
 N
 
@@ -11299,23 +11286,23 @@ N
 N
 
 T85
-용매에 노출되어 있으며 항원 결합 부위에서 멀리 떨어져 있으나, 소수성 인간 잔기 V로의 치환이 구조적 영향을 미칠 수 있음.
+용매에 노출되어 있으며 항원 결합 부위에서 멀리 떨어져 있으나 소수성 인간 잔기 V로의 치환이 구조적 영향을 미칠 수 있음.
 N
 Y
 
 핵심 잔기로 식별된 아미노산은 모든 인간화 변이체에 반드시 포함해야 한다. 추가로 포함할 잔기도 함께 명시했다.
 
-이 모델을 활용하면 주쇄 결합각이 비정상적이어서(주로 글리신) 구조적으로 중요할 가능성이 높은 아미노산을 식별할 수도 있다. Swiss-PdbViewer에 모델의 pdb 파일이 표시되면 분석할 잔기들을 선택하고(개별 사슬별로 진행하는 것이 편리함) 'Ctrl-R'을 눌러 라마찬드란 플롯(Ramachandran plot) [27]을 띄운다 (참고 6 참조). 이 플롯을 보면 CDR 외부에서 VH 영역에 비정상적인 결합각을 갖는 잔기가 3개(15, 44, 106번), Vk에 4개(16, 57, 68, 101번) 존재하지만, 이들은 공여자와 수용체 서열 모두에 공통으로 나타난다.
+이 모델을 활용하면 주쇄 결합각이 비정상적이어서(주로 글리신) 구조적으로 중요할 가능성이 높은 아미노산을 식별할 수도 있다. Swiss-PdbViewer에 모델의 pdb 파일이 표시되면 분석할 잔기들을 선택하고(개별 사슬별로 진행하는 것이 편리함) 'Ctrl-R'을 눌러 라마찬드란 플롯(Ramachandran plot) [27]을 띄운다 (참고 6 참조). 이 플롯을 보면 CDR 외부에서 VH 영역에 비정상적인 결합각을 갖는 잔기가 3개(15, 44, 106번), Vk에 4개(16, 57, 68, 101번) 존재하지만 이들은 공여자와 수용체 서열 모두에 공통으로 나타난다.
 
-장기 보관 시 항체의 거동과 생체 내 기능에 영향을 줄 수 있는 요인은 여러 가지가 있다. 개발 초기 단계에 이러한 요인들을 미리 고려하는 것이 바람직하며, 상당수 요인은 인간화 과정의 일환으로 제어할 수 있다 [28–30].
+장기 보관 시 항체의 거동과 생체 내 기능에 영향을 줄 수 있는 요인은 여러 가지가 있다. 개발 초기 단계에 이러한 요인들을 미리 고려하는 것이 바람직하며 상당수 요인은 인간화 과정의 일환으로 제어할 수 있다 [28–30].
 
 #### 3.8  기타 고려사항
 
-리툭시맙 V 도메인의 등전점(pI)은 Expasy 생물정보학 포털 [31]의 ProtParam [21] 도구를 사용하여 평가할 수 있다 (참고 7 참조). 홈페이지의 입력 상자에 VH와 VK 서열을 단일 아미노산 스트링으로 붙여넣고 'Compute parameters'를 클릭한다. 뮤린 가변 도메인의 pI는 9.06인 반면, 예비 인간화 서열의 pI는 8.95이다. 가변 도메인의 전체 전하를 낮추기 위해 Vk 위치 1번(Q에서 E), 60번(V에서 D), 70번(S에서 D)에 산성 인간 잔기를 선택할 수 있다. 이 잔기들을 모두 인간 잔기로 선택하면 pI를 8.06까지 낮출 수 있으므로, 인간화 변이체에서 이 잔기들을 우선적으로 고려해야 한다. VH 도메인에서는 추가로 선택할 수 있는 산성 잔기가 없다.
+리툭시맙 V 도메인의 등전점(pI)은 Expasy 생물정보학 포털 [31]의 ProtParam [21] 도구를 사용하여 평가할 수 있다 (참고 7 참조). 홈페이지의 입력 상자에 VH와 VK 서열을 단일 아미노산 스트링으로 붙여넣고 'Compute parameters'를 클릭한다. 뮤린 가변 도메인의 pI는 9.06인 반면, 예비 인간화 서열의 pI는 8.95이다. 가변 도메인의 전체 전하를 낮추기 위해 Vk 위치 1번(Q에서 E), 60번(V에서 D), 70번(S에서 D)에 산성 인간 잔기를 선택할 수 있다. 이 잔기들을 모두 인간 잔기로 선택하면 pI를 8.06까지 낮출 수 있으므로 인간화 변이체에서 이 잔기들을 우선적으로 고려해야 한다. VH 도메인에서는 추가로 선택할 수 있는 산성 잔기가 없다.
 
 ##### 3.8.1  항체 등전점(pI)
 
-리툭시맙 서열에서 N 또는 D 다음에 G, A, S 또는 T가 이어지는 배열이 있는지 분석한다 (참고 8 참조). 예비 인간화 변이체의 VH에는 Kabat 위치 54번(NG)에 1개의 잠재적 탈아미드화 부위가 있고, 56번과 86번(모두 DT)에 2개의 잠재적 이성화 부위가 존재한다. 54번과 56번 위치는 CDR2 내에 있으므로, 이들 잔기 중 하나라도 변경 가능한지 확인하려면 추가 실험이 필요하다. 86번 위치의 DT 모티프는 항체의 '인간성'을 훼손하지 않고는 변경하기 어렵다.
+리툭시맙 서열에서 N 또는 D 다음에 G, A, S 또는 T가 이어지는 배열이 있는지 분석한다 (참고 8 참조). 예비 인간화 변이체의 VH에는 Kabat 위치 54번(NG)에 1개의 잠재적 탈아미드화 부위가 있고 56번과 86번(모두 DT)에 2개의 잠재적 이성화 부위가 존재한다. 54번과 56번 위치는 CDR2 내에 있으므로 이들 잔기 중 하나라도 변경 가능한지 확인하려면 추가 실험이 필요하다. 86번 위치의 DT 모티프는 항체의 '인간성'을 훼손하지 않고는 변경하기 어렵다.
 
 ##### 3.8.2  탈아미드화/이성화
 
@@ -11327,13 +11314,13 @@ VK에는 잠재적인 탈아미드화나 이성화 부위가 없다. 82번 위�
 
 예비 인간화 VH에는 20, 34, 80번 위치에 3개의 메티오닌 잔기가 있다. 상동성 모델 예측에 따르면 세 잔기 모두 항체 구조의 코어 내부에 매몰되어 있어 용매에 노출될 가능성이 낮다. 그러나 인간화 과정의 일환으로 M20을 V로 변경할 여지가 있다. 비록 표준 잔기이기는 하지만 발린이 허용되는 대안이므로 이 변경을 고려할 만하다. 매몰되지 않은 트립토판 잔기는 존재하지 않는다.
 
-예비 인간화 Vk 서열에는 21번 위치에 1개의 메티오닌 잔기가 있다. 마찬가지로 상동성 모델에서는 이 곁사슬이 매몰되어 있어 산화 위험이 낮은 것으로 예측하지만, 인간화 과정에서 이를 류신으로 변경할 수 있다. CDR3 내(91번 위치)에 부분적으로 용매에 노출될 가능성이 있는 트립토판 잔기가 1개 존재하나, 이는 항원 결합력을 저하시키지 않고 변경하기는 어려울 것으로 보인다.
+예비 인간화 Vk 서열에는 21번 위치에 1개의 메티오닌 잔기가 있다. 마찬가지로 상동성 모델에서는 이 곁사슬이 매몰되어 있어 산화 위험이 낮은 것으로 예측하지만 인간화 과정에서 이를 류신으로 변경할 수 있다. CDR3 내(91번 위치)에 부분적으로 용매에 노출될 가능성이 있는 트립토판 잔기가 1개 존재하나, 이는 항원 결합력을 저하시키지 않고 변경하기는 어려울 것으로 보인다.
 
 이전 절들의 모든 정보를 종합하여 인간화 변이체의 합리적 설계를 완성한다. VH와 Vk 모두에서 항원 결합력을 유지하기 위해 반드시 뮤린 잔기로 유지해야 하는 특정 잔기들이 식별되었다. 또한 항원 결합에 영향을 미칠 수 있는 추가 잔기들도 식별되었다 (표 2). 핵심 잔기는 모든 변이체에서 유지되는 반면, 추가 잔기들은 그 중요도를 파악하기 위해 다양하게 조합된다. 추가 잔기를 포함시키는 우선순위는 경험을 바탕으로 결정하되, 항체의 물리화학적 특성을 개선할 수 있는 변경과 CDR에서 더 멀리 떨어진 잔기를 우선시한다. 이를 바탕으로 4종의 VH 변이체와 5종의 Vk 변이체를 설계했다 (표 3).
 
 #### 3.9  최종 변이체의 설계 및 평가
 
-다음 단계는 불변 도메인이 일치하는 키메라 항체와 함께 인간화 변이체들의 모든 조합을 소규모로 발현시키고, 적절한 결합 분석법(표적 항원에 따라 다름)으로 평가하는 것이다. 키메라 Vk와 조합하여 모든 VH 변이체를 발현시키거나 그 반대로 발현시키는 것도 도움이 될 수 있다. 이를 통해 문제의 원인을 특정 사슬로 좁힐 수 있다. 결과에 따라 유지되는 추가 잔기의 조합을 변경하거나, 최종 설계에서 처음에 제외했던 역돌연변이를 하나 이상 다시 추가하는 등 몇 가지 변이체를 추가로 제작하는 것이 바람직할 수 있다.
+다음 단계는 불변 도메인이 일치하는 키메라 항체와 함께 인간화 변이체들의 모든 조합을 소규모로 발현시키고 적절한 결합 분석법(표적 항원에 따라 다름)으로 평가하는 것이다. 키메라 Vk와 조합하여 모든 VH 변이체를 발현시키거나 그 반대로 발현시키는 것도 도움이 될 수 있다. 이를 통해 문제의 원인을 특정 사슬로 좁힐 수 있다. 결과에 따라 유지되는 추가 잔기의 조합을 변경하거나, 최종 설계에서 처음에 제외했던 역돌연변이를 하나 이상 다시 추가하는 등 몇 가지 변이체를 추가로 제작하는 것이 바람직할 수 있다.
 
 또 다른 대안은 잠재적 역돌연변이들의 모든 가능한 조합으로 소규모 라이브러리를 구축하고 디스플레이 기술을 사용하여 결합체를 선별하는 것이다.
 
@@ -11396,25 +11383,25 @@ F36, P46, W47, Y71
 
 ### 4  참고
 
-1.	 CDR의 경계를 적절히 설정하는 것은 인간화 성공의 핵심이다. 안타깝게도 CDR을 정의하는 데는 여러 가지 서로 다른 규약이 존재한다. 주로 서열 변이성에 기반한 방법(Kabat 체계) [23, 32], 구조 데이터를 포함하는 방법(Chothia 체계) [33], 혹은 베타 가닥 사이 루프의 구조적 위치를 엄격히 따르는 방법(IMGT 체계) [34]이 사용된다. 이러한 영역들은 공여자(뮤린) 서열에서 수용체(인간 생식계열) 서열로 통째로 옮겨지는 경우가 많으므로 그 정의가 매우 중요하다. Chothia 체계와 Kabat 체계의 정의는 대체로 유사하나, Chothia 체계는 대개 CDR H1의 시작 부분에 5개의 아미노산을 추가로 포함하고, Kabat 체계는 CDR H2의 C말단 쪽에 추가 잔기를 포함한다.
-앞서 언급했듯이 CDR은 원래 가변 도메인 내 특정 위치의 고유한 초변이성에 의해 정의되었으므로 항체의 기능성에 기반을 두었다. 이후 이들은 본질적으로 베타 샌드위치 구조 내의 루프라는 항체의 구조적 특징으로 인식되었다. IMGT CDR 정의 [34]는 엄격한 구조적 분류에 기반하여 CDR을 단순히 베타 가닥들을 연결하는 루프로 간주한다. 후자의 좁은 CDR 정의는 구조적으로는 정확하지만, 이 엄격한 정의 바깥의 잔기들이 고도로 변이하며 항원과 직접 접촉하거나 CDR 형태를 지지함으로써 항원 결합에 기여한다는 구조-기능 상관관계를 충분히 반영하지 못한다 [33, 35].
-경험상 뮤린 항체에서 IMGT CDR과 보존된 인접 잔기만을 인간 주형으로 옮길 경우 대개 항원 결합력이 재현되지 않으며, 대부분 결합력이 감지되지 않는 결과를 낳는다. 이식되는 잔기를 가장 넓은 정의의 CDR 잔기(즉, Chothia/Kabat 통합 정의)로 확장하면 일반적으로 어느 정도의 결합력이 회복되며(어떤 경우에는 출발 항체와 동등한 결합력을 보임), 이것이 항체 인간화 프로젝트의 권장 시작점이다. 다만 CDR H2의 C말단 3개 잔기(Kabat 번호 63~65번)는 경험상 항원 결합에 거의 영향을 미치지 않으므로 인간 잔기로 유지할 수 있다. 구조 데이터에 따르면 63번 잔기는 CDR2의 말단을 가변 도메인 본체에 고정하는 소수성 잔기이며, 64번과 65번 잔기는 항원 결합 부위에서 멀리 떨어져 있고 VH/VL 상호작용에도 영향을 미치지 않는다.
+1.	 CDR의 경계를 적절히 설정하는 것은 인간화 성공의 핵심이다. 안타깝게도 CDR을 정의하는 데는 여러 가지 서로 다른 규약이 존재한다. 주로 서열 변이성에 기반한 방법(Kabat 체계) [23, 32], 구조 데이터를 포함하는 방법(Chothia 체계) [33], 혹은 베타 가닥 사이 루프의 구조적 위치를 엄격히 따르는 방법(IMGT 체계) [34]이 사용된다. 이러한 영역들은 공여자(뮤린) 서열에서 수용체(인간 생식계열) 서열로 통째로 옮겨지는 경우가 많으므로 그 정의가 매우 중요하다. Chothia 체계와 Kabat 체계의 정의는 대체로 유사하나, Chothia 체계는 대개 CDR H1의 시작 부분에 5개의 아미노산을 추가로 포함하고 Kabat 체계는 CDR H2의 C말단 쪽에 추가 잔기를 포함한다.
+앞서 언급했듯이 CDR은 원래 가변 도메인 내 특정 위치의 고유한 초변이성에 의해 정의되었으므로 항체의 기능성에 기반을 두었다. 이후 이들은 본질적으로 베타 샌드위치 구조 내의 루프라는 항체의 구조적 특징으로 인식되었다. IMGT CDR 정의 [34]는 엄격한 구조적 분류에 기반하여 CDR을 단순히 베타 가닥들을 연결하는 루프로 간주한다. 후자의 좁은 CDR 정의는 구조적으로는 정확하지만 이 엄격한 정의 바깥의 잔기들이 고도로 변이하며 항원과 직접 접촉하거나 CDR 형태를 지지함으로써 항원 결합에 기여한다는 구조-기능 상관관계를 충분히 반영하지 못한다 [33, 35].
+경험상 뮤린 항체에서 IMGT CDR과 보존된 인접 잔기만을 인간 주형으로 옮길 경우 대개 항원 결합력이 재현되지 않으며 대부분 결합력이 감지되지 않는 결과를 낳는다. 이식되는 잔기를 가장 넓은 정의의 CDR 잔기(즉, Chothia/Kabat 통합 정의)로 확장하면 일반적으로 어느 정도의 결합력이 회복되며(어떤 경우에는 출발 항체와 동등한 결합력을 보임), 이것이 항체 인간화 프로젝트의 권장 시작점이다. 다만 CDR H2의 C말단 3개 잔기(Kabat 번호 63~65번)는 경험상 항원 결합에 거의 영향을 미치지 않으므로 인간 잔기로 유지할 수 있다. 구조 데이터에 따르면 63번 잔기는 CDR2의 말단을 가변 도메인 본체에 고정하는 소수성 잔기이며 64번과 65번 잔기는 항원 결합 부위에서 멀리 떨어져 있고 VH/VL 상호작용에도 영향을 미치지 않는다.
 
-2.	 서론에서 기술했듯이 골격 영역을 선택하는 방법에는 여러 가지가 있으며, 본 장에서는 (CDR 서열을 제외하고) 전반적으로 가장 일치도가 높은 골격을 선택한다. 이를 위해서는 인간 생식계열 항체 가변 유전자 데이터베이스가 필요하다. 현재 이용 가능한 가장 포괄적인 온라인 데이터베이스는 IMGT에서 관리하며, DomainGapAlign 도구 [13, 14] 또는 NCBI의 IgBlast 도구 [16]를 통해 검색할 수 있다. 본 장에서는 IgBlast 도구와 함께 주로 HGNC [36]에서 수집한 자체 데이터베이스를 사용한다.
+2.	 서론에서 기술했듯이 골격 영역을 선택하는 방법에는 여러 가지가 있으며 본 장에서는 (CDR 서열을 제외하고) 전반적으로 가장 일치도가 높은 골격을 선택한다. 이를 위해서는 인간 생식계열 항체 가변 유전자 데이터베이스가 필요하다. 현재 이용 가능한 가장 포괄적인 온라인 데이터베이스는 IMGT에서 관리하며 DomainGapAlign 도구 [13, 14] 또는 NCBI의 IgBlast 도구 [16]를 통해 검색할 수 있다. 본 장에서는 IgBlast 도구와 함께 주로 HGNC [36]에서 수집한 자체 데이터베이스를 사용한다.
 
 3.	 역돌연변이를 고려해야 하는 잔기들의 포괄적인 목록은 항체 인간화의 실질적 지침서 역할을 하는 특허 WO9109967 및 WO94004679 [37, 38]에서 찾아볼 수 있다. CDR 형태 결정에 결정적인 역할을 하는 잔기들은 CDR 형태를 결정하는 아미노산(즉, '표준 구조(canonical structure)') [33, 39–42], 항원과 접촉할 가능성이 있는 잔기 [35], 혹은 골격의 '베르니에 지대(Vernier Zone)' 잔기 [43]에 관한 항체 결정 구조 데이터를 기반으로 식별되었다. AbYsis 데이터베이스 [15]를 검색해도 이러한 잔기들을 유용하게 확인할 수 있다.
 
-4.	 특이 잔기(unusual residue)란 CDR 외부에 위치하면서 뮤린 항체 서열의 특정 위치에서 드물게 발견되는 잔기를 말하며, 따라서 항체의 친화도 성숙 과정에서 기능을 위해 선택되었을 가능성이 있다. 프롤린은 특히 2차 구조 요소를 종결시키는 것과 관련하여 특정한 구조적 기능을 가지므로, 특정 잔기를 프롤린으로 변경하면 인간화 항체의 전반적인 2차 및 3차 구조에 영향을 줄 수 있다. 마찬가지로 글리신 잔기는 곁사슬이 없어 펩타이드 결합에서 때때로 비정상적인 회전각(Phi 및 Psi)을 허용할 수 있으므로 고유한 구조적 기능을 담당할 수 있다.
+4.	 특이 잔기(unusual residue)란 CDR 외부에 위치하면서 뮤린 항체 서열의 특정 위치에서 드물게 발견되는 잔기를 말하며 따라서 항체의 친화도 성숙 과정에서 기능을 위해 선택되었을 가능성이 있다. 프롤린은 특히 2차 구조 요소를 종결시키는 것과 관련하여 특정한 구조적 기능을 가지므로 특정 잔기를 프롤린으로 변경하면 인간화 항체의 전반적인 2차 및 3차 구조에 영향을 줄 수 있다. 마찬가지로 글리신 잔기는 곁사슬이 없어 펩타이드 결합에서 때때로 비정상적인 회전각(Phi 및 Psi)을 허용할 수 있으므로 고유한 구조적 기능을 담당할 수 있다.
 
-5.	 새로운 항체의 경우 이 후속 단계가 필요하지 않으며, 'Build Model' 버튼을 클릭하면 도구가 자동으로 주형을 선택하여 모델을 생성한다. 본 예시에서는 RSCB-PDB 데이터베이스 [44]에 리툭시맙의 구조가 이미 등록되어 있으므로, 실제 과정을 충실히 재현하기 위해 모델링 시 리툭시맙 구조 자체는 선택에서 제외한다.
+5.	 새로운 항체의 경우 이 후속 단계가 필요하지 않으며 'Build Model' 버튼을 클릭하면 도구가 자동으로 주형을 선택하여 모델을 생성한다. 본 예시에서는 RSCB-PDB 데이터베이스 [44]에 리툭시맙의 구조가 이미 등록되어 있으므로 실제 과정을 충실히 재현하기 위해 모델링 시 리툭시맙 구조 자체는 선택에서 제외한다.
 
-6.	 라마찬드란 플롯은 단백질 서열 내 모든 아미노산의 알파 탄소 원자 양쪽에 위치한 주쇄 비틀림각(Phi 및 Psi)을 나타내는 2차원 플롯으로, 비정상적인 주쇄 각도를 갖는 잔기를 식별하는 데 사용할 수 있다. Swiss-PdbViewer에 표시되는 이 플롯에서 노란색 등고선은 가장 선호되는 각도를 나타내며, 파란색 등고선은 덜 선호되는 각도를 나타낸다. 파란색 등고선 바깥에 위치한 잔기는 매우 비정상적인 각도를 취하고 있어 구조적으로 중요할 수 있다. 이러한 잔기는 역돌연변이 목록에 포함시키는 것을 고려해야 한다.
+6.	 라마찬드란 플롯은 단백질 서열 내 모든 아미노산의 알파 탄소 원자 양쪽에 위치한 주쇄 비틀림각(Phi 및 Psi)을 나타내는 2차원 플롯으로, 비정상적인 주쇄 각도를 갖는 잔기를 식별하는 데 사용할 수 있다. Swiss-PdbViewer에 표시되는 이 플롯에서 노란색 등고선은 가장 선호되는 각도를 나타내며 파란색 등고선은 덜 선호되는 각도를 나타낸다. 파란색 등고선 바깥에 위치한 잔기는 매우 비정상적인 각도를 취하고 있어 구조적으로 중요할 수 있다. 이러한 잔기는 역돌연변이 목록에 포함시키는 것을 고려해야 한다.
 
-7.	 골격의 선택과 항체 가변 도메인의 전체 전하가 생체 내 항체 제거 속도(clearance rate)에 영향을 미칠 수 있으며, 등전점(pI)이 높은 항체는 원치 않게 빠른 소실 속도를 보일 위험이 있다는 증거가 있다 [29, 45]. 따라서 인간화 변이체에 대해 이 특성을 평가해야 한다. 인간화 변이체가 바람직하지 않은 특성을 보일 경우, 인간화를 위한 대체 생식계열 골격 주형을 선택하거나 공여자에서 수용체로 전달할 잔기를 신중하게 선택하여 pI를 허용 범위 내로 유지할 수 있다.
+7.	 골격의 선택과 항체 가변 도메인의 전체 전하가 생체 내 항체 제거 속도(clearance rate)에 영향을 미칠 수 있으며 등전점(pI)이 높은 항체는 원치 않게 빠른 소실 속도를 보일 위험이 있다는 증거가 있다 [29, 45]. 따라서 인간화 변이체에 대해 이 특성을 평가해야 한다. 인간화 변이체가 바람직하지 않은 특성을 보일 경우, 인간화를 위한 대체 생식계열 골격 주형을 선택하거나 공여자에서 수용체로 전달할 잔기를 신중하게 선택하여 pI를 허용 범위 내로 유지할 수 있다.
 
-8.	 서열 및 구조적 맥락에 따라 아스파라긴과 아스파르트산 잔기는 각각 탈아미드화 및 이성화에 취약할 수 있다 [46–48]. 이로 인해 아스파라긴은 아스파르트산으로, 아스파르트산은 이소아스파르트산으로 변환될 수 있다. CDR 내부 아스파라긴의 탈아미드화는 항원 결합력에 영향을 미칠 수 있으며, 이소아스파르트산의 형성은 주쇄 형태를 변화시켜 단백질 구조에 해로운 영향을 줄 수 있다. 이 화학 반응은 아스파라긴/아스파르트산 곁사슬이 회전하여 사슬 내 다음 펩타이드 결합(n+1)의 질소 원자와 상호작용해야 하므로, 바로 뒤따르는 아미노산의 종류와 구조적 환경이 반응 가능성을 결정하는 데 중요하다. n+1 위치의 부피가 큰 곁사슬은 아스파라긴/아스파르트산 곁사슬의 필수적인 회전을 입체적으로 방해한다. 따라서 흔히 취약한 모티프로는 N 또는 D 뒤에 G, A, S 또는 T가 오는 서열이 꼽힌다 [28, 46, 47]. 그러나 임상 단계 항체 131종을 대상으로 한 연구에 따르면, 서열 기반 핫스팟에서의 탈아미드화 및 이성화 경향성이 매우 다양할 뿐만 아니라 가장 예측되지 않았던 모티프에서도 분해가 일어남이 밝혀져 구조적 맥락의 중요성이 강조되었다 [47, 49]. 탈아미드화/이성화 부위 예측의 어려움에도 불구하고 인간화 과정에서 이러한 반응의 가능성을 염두에 두고 예측된 핫스팟에 N이나 D가 포함되는 것을 가능한 한 피하는 것이 현명하다. 다만 CDR 내부를 변경하는 것은 항원 결합에 부정적인 영향을 미칠 수 있으므로 인간화 완료 후 추가적인 항체 공학 작업이 필요할 수 있다.
+8.	 서열 및 구조적 맥락에 따라 아스파라긴과 아스파르트산 잔기는 각각 탈아미드화 및 이성화에 취약할 수 있다 [46–48]. 이로 인해 아스파라긴은 아스파르트산으로, 아스파르트산은 이소아스파르트산으로 변환될 수 있다. CDR 내부 아스파라긴의 탈아미드화는 항원 결합력에 영향을 미칠 수 있으며 이소아스파르트산의 형성은 주쇄 형태를 변화시켜 단백질 구조에 해로운 영향을 줄 수 있다. 이 화학 반응은 아스파라긴/아스파르트산 곁사슬이 회전하여 사슬 내 다음 펩타이드 결합(n+1)의 질소 원자와 상호작용해야 하므로 바로 뒤따르는 아미노산의 종류와 구조적 환경이 반응 가능성을 결정하는 데 중요하다. n+1 위치의 부피가 큰 곁사슬은 아스파라긴/아스파르트산 곁사슬의 필수적인 회전을 입체적으로 방해한다. 따라서 흔히 취약한 모티프로는 N 또는 D 뒤에 G, A, S 또는 T가 오는 서열이 꼽힌다 [28, 46, 47]. 그러나 임상 단계 항체 131종을 대상으로 한 연구에 따르면, 서열 기반 핫스팟에서의 탈아미드화 및 이성화 경향성이 매우 다양할 뿐만 아니라 가장 예측되지 않았던 모티프에서도 분해가 일어남이 밝혀져 구조적 맥락의 중요성이 강조되었다 [47, 49]. 탈아미드화/이성화 부위 예측의 어려움에도 불구하고 인간화 과정에서 이러한 반응의 가능성을 염두에 두고 예측된 핫스팟에 N이나 D가 포함되는 것을 가능한 한 피하는 것이 현명하다. 다만 CDR 내부를 변경하는 것은 항원 결합에 부정적인 영향을 미칠 수 있으므로 인간화 완료 후 추가적인 항체 공학 작업이 필요할 수 있다.
 
-9.	 단백질 내의 메티오닌과 트립토판 잔기는 자외선 광산화에 취약하며 [28, 50], 이는 항체 기능의 상실로 이어질 수 있다 [51, 52]. 국소적인 단백질 미세환경과 마찬가지로 용매 접근성은 이러한 곁사슬의 산화에 중요한 요인이지만, 산화 취약성을 정확히 예측하기는 쉽지 않다 [53]. 따라서 인간화 과정에서 이러한 잔기가 추가로 도입되는 것을 피해야 하며, 가능한 경우 해당 잔기의 제거를 고려해야 한다. 트립토판의 경우 골격 영역에 위치할 때는 거의 항상 구조 내부에 매몰되어 있으며, CDR에 위치할 때는 항원 결합에 중요한 역할을 할 수 있다 [54]. 그 결과 추가적인 실험을 병행하더라도 이를 치환하는 것은 까다로울 수 있다.
+9.	 단백질 내의 메티오닌과 트립토판 잔기는 자외선 광산화에 취약하며 [28, 50], 이는 항체 기능의 상실로 이어질 수 있다 [51, 52]. 국소적인 단백질 미세환경과 마찬가지로 용매 접근성은 이러한 곁사슬의 산화에 중요한 요인이지만 산화 취약성을 정확히 예측하기는 쉽지 않다 [53]. 따라서 인간화 과정에서 이러한 잔기가 추가로 도입되는 것을 피해야 하며 가능한 경우 해당 잔기의 제거를 고려해야 한다. 트립토판의 경우 골격 영역에 위치할 때는 거의 항상 구조 내부에 매몰되어 있으며 CDR에 위치할 때는 항원 결합에 중요한 역할을 할 수 있다 [54]. 그 결과 추가적인 실험을 병행하더라도 이를 치환하는 것은 까다로울 수 있다.
 
 이해상충
 
@@ -11484,7 +11471,7 @@ Urša Štrancar, Ario de Marco
 
 ### 초록
 
-항체와 같은 면역 시약은 특정 용도에 사용하기 전에 종종 기능화(functionalization) 과정을 거쳐야 하며, 이러한 수식은 시약의 물리화학적 특성에 큰 영향을 미칠 수 있다. 반면 재조합 항체 단편은 선별된 잔기를 정밀하게 조작할 수 있어 목적에 맞춘 맞춤형 시약을 얻기에 용이하다. 이러한 목표를 달성하기 위해 다양한 원리를 활용하고 서로 다른 노력이 요구되는 여러 대체 전략을 활용할 수 있다. 항체 단편을 형광 단백질과 융합하여 직접 표지할 수도 있고, 결합체에 태그 서열을 덧붙인 뒤 화학적 또는 효소적 반응으로 수식할 수도 있다. 본 장에서는 하나의 모델 시스템을 제시하고 다른 대안들과 비교함으로써, 기능화 전략을 선택할 때 어떠한 요인들을 고려해야 하는지 설명한다.
+항체와 같은 면역 시약은 특정 용도에 사용하기 전에 종종 기능화(functionalization) 과정을 거쳐야 하며 이러한 수식은 시약의 물리화학적 특성에 큰 영향을 미칠 수 있다. 반면 재조합 항체 단편은 선별된 잔기를 정밀하게 조작할 수 있어 목적에 맞춘 맞춤형 시약을 얻기에 용이하다. 이러한 목표를 달성하기 위해 다양한 원리를 활용하고 서로 다른 노력이 요구되는 여러 대체 전략을 활용할 수 있다. 항체 단편을 형광 단백질과 융합하여 직접 표지할 수도 있고 결합체에 태그 서열을 덧붙인 뒤 화학적 또는 효소적 반응으로 수식할 수도 있다. 본 장에서는 하나의 모델 시스템을 제시하고 다른 대안들과 비교함으로써, 기능화 전략을 선택할 때 어떠한 요인들을 고려해야 하는지 설명한다.
 
 핵심어  재조합 항체, 기능화 전략, 형광 단백질, 비천연 아미노산, 유도체화 태그, AviTag
 
@@ -11492,23 +11479,23 @@ Urša Štrancar, Ario de Marco
 
 항체는 고유한 특이성, 항원에 대한 높은 친화도, 우수한 생체적합성 덕분에 여전히 가장 중요한 생물학적 시약군으로 자리잡고 있다. 그러나 형식(format) 측면에서는 부피가 큰 IgM 및 IgG 형식에서 벗어나 항체 단편뿐만 아니라 압타머(aptamer)나 대체 골격(scaffold) 유래 분자처럼 조직 침투성, 조절 가능한 체내 소실 속도, 초고해상도 현미경 관찰에 더 적합한 소형 결합체로 점차 전환되는 추세이다. 이러한 발전은 진단 감도를 높였을 뿐만 아니라 보다 효과적인 항암 치료와 생체 내 영상화를 가능하게 했다 [1, 2]. 천연 항체를 재조합 거대분자로 대체한 것은 이 분야의 발전을 이끈 또 하나의 핵심 요소다. 재조합 항체는 박테리아에서 저비용으로 대량 생산할 수 있을 뿐만 아니라, 표준 분자생물학 기법을 통해 손쉽게 조작할 수 있다는 결정적인 이점을 지닌다.
 
-천연 항체의 기능화는 분자 표면에 노출된 아미노산의 반응성 작용기를 수식하는 방식으로 이루어진다. 이러한 반응성 작용기는 주로 라이신이 제공하는 1차 아민이다. 단백질 내에 라이신이 흔히 존재하기 때문에 특정 단일 잔기만을 선택적으로 반응시키는 것은 거의 불가능하다. 그 결과 기능화 반응을 거치면 활성화된 라이신의 수와 위치가 서로 다른 고도로 불균일한 시약 집단이 생성된다 [3]. 이러한 변화는 항체의 안정성과 기능을 저하시킬 수 있으며, 수식된 잔기가 파라토프에 속해 있다면 결합력이 완전히 소실될 수도 있다. 설령 결합력이 유지된다 하더라도 생성된 혼합물에는 서로 다른 활성, 안정성, 효능, 안전성 프로파일 및 생체 내 약동학을 지닌 시약들이 뒤섞이게 된다. 나아가 이러한 접근법은 재현성을 확보할 수 없어 배치(batch)마다 시약의 특성이 달라지고, 그에 따라 생체 내 안정성이나 치료 활성과 같은 핵심적인 성질까지 변동을 겪게 된다 [4–6]. 이러한 관점에서는 전장 항체나 단백질 분해로 얻은 단편이나 차이가 없다.
+천연 항체의 기능화는 분자 표면에 노출된 아미노산의 반응성 작용기를 수식하는 방식으로 이루어진다. 이러한 반응성 작용기는 주로 라이신이 제공하는 1차 아민이다. 단백질 내에 라이신이 흔히 존재하기 때문에 특정 단일 잔기만을 선택적으로 반응시키는 것은 거의 불가능하다. 그 결과 기능화 반응을 거치면 활성화된 라이신의 수와 위치가 서로 다른 고도로 불균일한 시약 집단이 생성된다 [3]. 이러한 변화는 항체의 안정성과 기능을 저하시킬 수 있으며 수식된 잔기가 파라토프에 속해 있다면 결합력이 완전히 소실될 수도 있다. 설령 결합력이 유지된다 하더라도 생성된 혼합물에는 서로 다른 활성, 안정성, 효능, 안전성 프로파일 및 생체 내 약동학을 지닌 시약들이 뒤섞이게 된다. 나아가 이러한 접근법은 재현성을 확보할 수 없어 배치(batch)마다 시약의 특성이 달라지고 그에 따라 생체 내 안정성이나 치료 활성과 같은 핵심적인 성질까지 변동을 겪게 된다 [4–6]. 이러한 관점에서는 전장 항체나 단백질 분해로 얻은 단편이나 차이가 없다.
 
 반면 서열이 명확히 밝혀진 재조합 결합체를 사용하면 무작위 변형 대신 부위특이적 수식(site-specific modification)을 정밀하게 제어할 수 있는 대단히 매력적인 대안이 열린다. 특히 시약을 1:1 비율로 기능화할 수 있다는 점은 매우 유용한데, 이는 실험적으로 측정된 결합 반응의 크기를 선형 척도에 따라 정량화할 수 있게 해 주기 때문이다.
 
-재조합 항체나 대체 골격의 제어된 수식에는 그림 1에 요약된 키메라 단백질 생산에 기반한 다양한 전략을 활용할 수 있다. 재조합 결합체를 표지하는 가장 단순한 방법은 추가적인 수식 단계 없이 직접 검출이 가능하도록 형광 단백질과 융합 발현시키는 것이다 [7]. 또는 말레이미드(maleimide) 반응에 적합한 유리 시스테인처럼 단일 반응성 잔기를 항체 단편 서열에 융합할 수도 있다 [8]. 또 다른 대안으로 고유한 부위특이적 비오틴화 기회를 제공하는 AviTag을 부가할 수도 있다 [9]. 물론 융합 키메라는 더욱 정교하게 구성될 수 있으며, SpyTag과 ALFAtag의 두 짧은 서열 조합을 이용하는 것처럼 각각 직교하는(orthogonal) 유도체화 특성을 지녀 추가 기능을 장착할 수 있는 복수의 태그를 포함할 수도 있다 [10, 11]. 기능화 전략을 세울 때는 다운스트림 응용에 필요한 기술적 요구사항과 준비된 시약의 적합성을 평가하기 위해 항체의 최종 용도를 항상 고려해야 한다. 이러한 이유로 맞춤형(용도 특이적) 최종 제품을 위해 DNA 서열을 손쉽게 교체할 수 있는 발현 플라스미드 세트를 구축해 두는 것이 유용하다 [12].
+재조합 항체나 대체 골격의 제어된 수식에는 그림 1에 요약된 키메라 단백질 생산에 기반한 다양한 전략을 활용할 수 있다. 재조합 결합체를 표지하는 가장 단순한 방법은 추가적인 수식 단계 없이 직접 검출이 가능하도록 형광 단백질과 융합 발현시키는 것이다 [7]. 또는 말레이미드(maleimide) 반응에 적합한 유리 시스테인처럼 단일 반응성 잔기를 항체 단편 서열에 융합할 수도 있다 [8]. 또 다른 대안으로 고유한 부위특이적 비오틴화 기회를 제공하는 AviTag을 부가할 수도 있다 [9]. 물론 융합 키메라는 더욱 정교하게 구성될 수 있으며 SpyTag과 ALFAtag의 두 짧은 서열 조합을 이용하는 것처럼 각각 직교하는(orthogonal) 유도체화 특성을 지녀 추가 기능을 장착할 수 있는 복수의 태그를 포함할 수도 있다 [10, 11]. 기능화 전략을 세울 때는 다운스트림 응용에 필요한 기술적 요구사항과 준비된 시약의 적합성을 평가하기 위해 항체의 최종 용도를 항상 고려해야 한다. 이러한 이유로 맞춤형(용도 특이적) 최종 제품을 위해 DNA 서열을 손쉽게 교체할 수 있는 발현 플라스미드 세트를 구축해 두는 것이 유용하다 [12].
 
 본 프로토콜에서는 부위특이적 비오틴화에 적합한 AviTag이 융합된 나노바디(인간 수용체 CD20 특이적)의 제조 과정을 보여줌으로써 수식 가능한 재조합 항체의 대표적인 생산 절차를 제시한다 (그림 2). 가장 널리 쓰이는 타당한 대안들은 그림 1의 범례에 정리되어 있다.
 
 ![](images/fig_p389_1_26552.png)
 
-그림 1 재조합 결합체의 제어된 기능화에 적합한 태그의 모식도. 항체 단편이나 안키린(ankyrin), 아디론(adhiron), 아피머(affimer) 등 대체 골격의 과돌연변이를 통해 얻은 결합체는 1:1 부위특이적 기능화에 적합한 태그와 함께 융합 단백질로 발현될 수 있다. 구조체의 금속 친화성 정제에 유용한 6xHis와 같은 추가 태그를 삽입할 수도 있다. 제시된 목록이 전부는 아니지만 가장 흔히 활용되는 방식들을 요약한 것이다. 구체적으로: (i) 유리 시스테인(cys)은 말레이미드 잔기를 지닌 시약을 부착하는 데 사용된다. (ii) SNAP 태그는 모든 O6-벤질구아닌 유도체를 사용하여 공유결합성 자가 표지를 유도하는 변형된 인간 O6-알킬구아닌-DNA-알킬전이효소에 해당한다 [19]. CLIP은 벤질시토신 유도체를 활용하는 SNAP의 변형 버전이다 [20]. HALO 태그는 작용기가 연결된 클로로알칸 모이어티와 반응할 수 있는 박테리아 할로알칸 탈할로겐화효소의 변형 버전이다 [21]. 이 태그들은 모두 광범위한 시험관 내(in vitro) 및 생체 내(in vivo) 조건에서 매우 효과적인 공유결합을 가능하게 한다. 또한 상용화된 호환 시약이 다양하게 존재하지만, 태그의 분자량이 크기 때문에(20~33 kDa) 일부 응용 분야에서는 불리하게 작용할 수 있다. (iii) ALFAtag은 합리적으로 설계된 태그로, 고친화도 나노바디에 의해 거의 비가역적으로 결합하며, 이 나노바디는 용도에 맞게 표지하여 사용할 수 있다 [22]. (iv) AviTag은 특이적 비오틴화에 적합한 서열이며 (자세한 내용은 그림 2c 참조), 생성된 단일비오틴화 구조체는 아비딘/스트렙타비딘 기반의 모든 시약과 반응할 수 있다 [23]. (v) '소르타아제 태그(sortase tag)'는 N말단 펜타글리신 서열을 지닌 폴리펩타이드와 공유결합으로 연결될 수 있는 짧은 서열(LPXTG)에 해당한다. 이 반응은 박테리아 효소군(트랜스펩티다아제)에 의해 촉매된다 [24]. (vi) 형광 단백질(FP)은 재조합 결합체와 동일한 해독틀로 직접 발현될 수 있다. 가시광선 전 영역을 아우르는 광범위한 FP가 개발되어 있다. (vii) C-Tag은 특정 나노바디에 의해 인식되는 4개의 아미노산 서열(EPEA)로, 요구되는 용도에 맞춰 기능화될 수 있다 [25]. (viii) APX2는 단량체 페록시다아제로, 결합체에 융합되어 표적 항원의 근접 비오틴화(proximity biotinylation)에 적합하다 [26]. 이는 1:1 표지는 아니지만 주변의 다른 대량 단백질에 비해 해당 항원을 (매우) 특이적으로 표지할 수 있다. (ix) SpyTag은 짝을 이루는 파트너인 SpyCatcher의 존재 하에 자발적으로 아미드 결합을 형성하는 펩타이드(RGVPHIVMVDAYKRYK)이며 [27], 최종 용도에 맞춰 표지된 상태로 제작될 수 있다. 직교 시스템으로는 SnoopTag과 DogTag이 있다 [28, 29]. (x) VirD2 태그는 단일가닥 DNA(ssDNA)를 단백질에 공유결합시키는 효소 도메인이다 [30]. (xi) DSLEFIASKLA 서열을 사용하면 태그의 첫 번째 세린 잔기에 CoA 유도체를 1:1로 접합할 수 있다 [31]. (xii) 비천연 아미노산(non-canonical amino acid)을 단백질 서열에 삽입하여 클릭 화학(click chemistry)을 통해 적절한 시약을 부위특이적으로 도입할 수 있다 [32].
+그림 1 재조합 결합체의 제어된 기능화에 적합한 태그의 모식도. 항체 단편이나 안키린(ankyrin), 아디론(adhiron), 아피머(affimer) 등 대체 골격의 과돌연변이를 통해 얻은 결합체는 1:1 부위특이적 기능화에 적합한 태그와 함께 융합 단백질로 발현될 수 있다. 구조체의 금속 친화성 정제에 유용한 6xHis와 같은 추가 태그를 삽입할 수도 있다. 제시된 목록이 전부는 아니지만 가장 흔히 활용되는 방식들을 요약한 것이다. 구체적으로: (i) 유리 시스테인(cys)은 말레이미드 잔기를 지닌 시약을 부착하는 데 사용된다. (ii) SNAP 태그는 모든 O6-벤질구아닌 유도체를 사용하여 공유결합성 자가 표지를 유도하는 변형된 인간 O6-알킬구아닌-DNA-알킬전이효소에 해당한다 [19]. CLIP은 벤질시토신 유도체를 활용하는 SNAP의 변형 버전이다 [20]. HALO 태그는 작용기가 연결된 클로로알칸 모이어티와 반응할 수 있는 박테리아 할로알칸 탈할로겐화효소의 변형 버전이다 [21]. 이 태그들은 모두 광범위한 시험관 내(in vitro) 및 생체 내(in vivo) 조건에서 매우 효과적인 공유결합을 가능하게 한다. 또한 상용화된 호환 시약이 다양하게 존재하지만 태그의 분자량이 크기 때문에(20~33 kDa) 일부 응용 분야에서는 불리하게 작용할 수 있다. (iii) ALFAtag은 합리적으로 설계된 태그로, 고친화도 나노바디에 의해 거의 비가역적으로 결합하며 이 나노바디는 용도에 맞게 표지하여 사용할 수 있다 [22]. (iv) AviTag은 특이적 비오틴화에 적합한 서열이며 (자세한 내용은 그림 2c 참조), 생성된 단일비오틴화 구조체는 아비딘/스트렙타비딘 기반의 모든 시약과 반응할 수 있다 [23]. (v) '소르타아제 태그(sortase tag)'는 N말단 펜타글리신 서열을 지닌 폴리펩타이드와 공유결합으로 연결될 수 있는 짧은 서열(LPXTG)에 해당한다. 이 반응은 박테리아 효소군(트랜스펩티다아제)에 의해 촉매된다 [24]. (vi) 형광 단백질(FP)은 재조합 결합체와 동일한 해독틀로 직접 발현될 수 있다. 가시광선 전 영역을 아우르는 광범위한 FP가 개발되어 있다. (vii) C-Tag은 특정 나노바디에 의해 인식되는 4개의 아미노산 서열(EPEA)로, 요구되는 용도에 맞춰 기능화될 수 있다 [25]. (viii) APX2는 단량체 페록시다아제로, 결합체에 융합되어 표적 항원의 근접 비오틴화(proximity biotinylation)에 적합하다 [26]. 이는 1:1 표지는 아니지만 주변의 다른 대량 단백질에 비해 해당 항원을 (매우) 특이적으로 표지할 수 있다. (ix) SpyTag은 짝을 이루는 파트너인 SpyCatcher의 존재 하에 자발적으로 아미드 결합을 형성하는 펩타이드(RGVPHIVMVDAYKRYK)이며 [27], 최종 용도에 맞춰 표지된 상태로 제작될 수 있다. 직교 시스템으로는 SnoopTag과 DogTag이 있다 [28, 29]. (x) VirD2 태그는 단일가닥 DNA(ssDNA)를 단백질에 공유결합시키는 효소 도메인이다 [30]. (xi) DSLEFIASKLA 서열을 사용하면 태그의 첫 번째 세린 잔기에 CoA 유도체를 1:1로 접합할 수 있다 [31]. (xii) 비천연 아미노산(non-canonical amino acid)을 단백질 서열에 삽입하여 클릭 화학(click chemistry)을 통해 적절한 시약을 부위특이적으로 도입할 수 있다 [32].
 
 ![](images/fig_p390_1_26612.png)
 
-그림 2 나노바디-AviTag 구조체 생산에 사용된 벡터의 특성 및 비오틴화 반응의 모식적 기전. 항-CD20 나노바디를 AviTag 및 6xHis 태그와 동일 해독틀(in frame)로 클로닝했다. 벡터의 특성은 (a)에 표시되어 있고, 클로닝 부위 주변 영역과 사용된 프라이머 서열은 (b)에 제시되어 있다. (c) 결합체를 NcoI-NotI 제한효소 부위로 AviTag 및 6xHis와 인프레임 클로닝하여, BirA 효소 활성을 통해 AviTag 내부의 라이신 잔기에서 선택적으로 비오틴화될 수 있는 구조체를 제작한다.
+그림 2 나노바디-AviTag 구조체 생산에 사용된 벡터의 특성 및 비오틴화 반응의 모식적 기전. 항-CD20 나노바디를 AviTag 및 6xHis 태그와 동일 해독틀(in frame)로 클로닝했다. 벡터의 특성은 (a)에 표시되어 있고 클로닝 부위 주변 영역과 사용된 프라이머 서열은 (b)에 제시되어 있다. (c) 결합체를 NcoI-NotI 제한효소 부위로 AviTag 및 6xHis와 인프레임 클로닝하여, BirA 효소 활성을 통해 AviTag 내부의 라이신 잔기에서 선택적으로 비오틴화될 수 있는 구조체를 제작한다.
 
-저자들의 경험에 비추어 볼 때, 설프히드릴 산화효소(sulfhydryl oxidase) 존재 하에서 항체 단편을 세포질 발현시키는 방식을 제시하고자 한다. 이 접근법은 개별 융합 파트너들의 (잠재적으로 상충될 수 있는) 산화환원 요구조건과 무관하게 모든 융합 구조체의 제조에 호환되기 때문이다 [7]. 특정 제품을 사용한 경우에만 공급업체 정보를 명시했다. 물론 다른 상용 제품을 사용해도 유사한 결과를 얻을 수 있겠으나, 제품의 다양성으로 인해 본문에서 일일이 다룰 수 없는 프로토콜 조정이 필요할 수 있다.
+저자들의 경험에 비추어 볼 때, 설프히드릴 산화효소(sulfhydryl oxidase) 존재 하에서 항체 단편을 세포질 발현시키는 방식을 제시하고자 한다. 이 접근법은 개별 융합 파트너들의 (잠재적으로 상충될 수 있는) 산화환원 요구조건과 무관하게 모든 융합 구조체의 제조에 호환되기 때문이다 [7]. 특정 제품을 사용한 경우에만 공급업체 정보를 명시했다. 물론 다른 상용 제품을 사용해도 유사한 결과를 얻을 수 있겠으나 제품의 다양성으로 인해 본문에서 일일이 다룰 수 없는 프로토콜 조정이 필요할 수 있다.
 
 ### 2  재료
 
@@ -11644,13 +11631,13 @@ Rev: 5′GAGCCTCGAAGATGTCGTTCAGACCGCGGCCGCTCCCGATGAAAC3′.
 
 6.	 컴피턴트 세포를 마이크로원심분리 튜브에 분주(aliquot)한 뒤 액체 질소로 급속 냉동하여 -80 °C에 보관한다.
 
-7.	 BL21 (DE3) 컴피턴트 세포 분주액 30 µl에 SOX 플라스미드 1.5 µl(50 ng)를 첨가하여 얼음 위에서 30분간 인큐베이션하고, 42 °C에서 40초간 열충격을 가한 뒤 다시 얼음 위에 2분간 놓아둔다.
+7.	 BL21 (DE3) 컴피턴트 세포 분주액 30 µl에 SOX 플라스미드 1.5 µl(50 ng)를 첨가하여 얼음 위에서 30분간 인큐베이션하고 42 °C에서 40초간 열충격을 가한 뒤 다시 얼음 위에 2분간 놓아둔다.
 
-8.	 120 µl의 LB를 첨가하고, 37 °C에서 270 rpm으로 진탕하며 1시간 동안 배양한 후 1× 클로람페니콜이 도포된 LB 한천 배지에 평판 도말한다.
+8.	 120 µl의 LB를 첨가하고 37 °C에서 270 rpm으로 진탕하며 1시간 동안 배양한 후 1× 클로람페니콜이 도포된 LB 한천 배지에 평판 도말한다.
 
 9.	 37 °C에서 밤새 배양한 후 BL21 (DE3) SOX 세포에 해당하는 콜로니를 회수한다.
 
-10.	 LB + 1× 클로람페니콜 배지에서 소규모 액체 배양을 시작하고, 일부 분주액은 -80 °C에 보관한다.
+10.	 LB + 1× 클로람페니콜 배지에서 소규모 액체 배양을 시작하고 일부 분주액은 -80 °C에 보관한다.
 
 11.	 나머지는 1단계와 같이 SOB++ 배지에 접종하는 데 사용한다. 위의 절차를 반복하여 컴피턴트 SOX 세포를 제조한다. 이렇게 준비된 세포는 결합체 구조체가 클로닝된 벡터와 동시형질전환하는 데 사용할 수 있다.
 
@@ -11696,7 +11683,7 @@ Rev: 5′GAGCCTCGAAGATGTCGTTCAGACCGCGGCCGCTCCCGATGAAAC3′.
 
 11.	 항상 얼음 위에서 냉각 상태를 유지하며 2분간 초음파 파쇄하고 2분간 휴지하는 과정을 3회 반복한다.
 
-12.	 최종 농도가 1 mg/ml가 되도록 라이소자임을 첨가하고, 최종 농도가 50 μg/ml가 되도록 DNase I을 첨가한다. 실온에서 30분 동안 회전 교반한다.
+12.	 최종 농도가 1 mg/ml가 되도록 라이소자임을 첨가하고 최종 농도가 50 μg/ml가 되도록 DNase I을 첨가한다. 실온에서 30분 동안 회전 교반한다.
 
 13.	 원심분리(10,000 × g에서 15분)하여 상층액 분획을 분리한다. 이 단계가 끝났을 때 핵산 거대분자의 존재를 나타내는 점성 물질이 전혀 감지되지 않아야 한다.
 
@@ -11724,9 +11711,9 @@ Rev: 5′GAGCCTCGAAGATGTCGTTCAGACCGCGGCCGCTCCCGATGAAAC3′.
 
 4.	 280 nm에서의 흡광도 값과 단백질 소광계수(extinction coefficient)를 조합하여 나노바디 구조체의 농도를 계산한다 (참고 13 참조).
 
-5.	 260 nm 흡광도 / 280 nm 흡광도 비율(Abs 260/Abs 280)을 계산한다. 이 값은 0.6 ± 0.1이어야 하며, 이를 초과하면 핵산 오염이 문제가 된다.
+5.	 260 nm 흡광도 / 280 nm 흡광도 비율(Abs 260/Abs 280)을 계산한다. 이 값은 0.6 ± 0.1이어야 하며 이를 초과하면 핵산 오염이 문제가 된다.
 
-6.	 100 × Abs 340 nm / (Abs 280 nm - Abs 340 nm) 수식을 계산한다. 이 값은 1 미만이어야 하며, 그렇지 않을 경우 수용성 응집체(soluble aggregate)가 존재할 가능성이 높다.
+6.	 100 × Abs 340 nm / (Abs 280 nm - Abs 340 nm) 수식을 계산한다. 이 값은 1 미만이어야 하며 그렇지 않을 경우 수용성 응집체(soluble aggregate)가 존재할 가능성이 높다.
 
 7.	 이와 병행하여 구조체 시료의 SDS-PAGE를 수행한다 (참고 14 참조).
 
@@ -11745,19 +11732,19 @@ Rev: 5′GAGCCTCGAAGATGTCGTTCAGACCGCGGCCGCTCCCGATGAAAC3′.
 5.	 나노바디의 친화도 측정을 수행한다 (참고 17 참조).
 ### 4  참고
 
-1.	 저자들은 두 가지 벡터를 성공적으로 테스트했다: pLysS 유래 바이시스트로닉(Erv1p 및 DsbC) 플라스미드 [14]와 비교적 최근에 제안된 DisCoTune(Erv1p 및 hPDI) [15]이다. 이러한 'SOX 벡터'(Erv1p는 설프히드릴 산화효소 활성을 지님)는 클로람페니콜 저항성을 가지므로 일반적으로 암피실린 또는 카나마이신 저항성을 제공하는 표준 발현 벡터와 호환된다. 결합체가 발현되는 시점에 SOX 활성이 이미 확보되어 있는 것이 중요하므로, SOX의 발현 제어는 표적 단백질의 발현과 독립적이어야 한다. 언급된 두 벡터 모두에서 SOX 발현은 아라비노스에 의해 조절되므로, 재조합 단백질 발현이 IPTG로 유도되는 벡터와 호환된다. 이황화 이성화효소(DsbC 또는 hPDI)의 동시 발현은 표적 단백질이 둘 이상의 이황화 결합을 가질 때 결정적인 역할을 할 수 있다.
+1.	 저자들은 두 가지 벡터를 성공적으로 테스트했다: pLysS 유래 바이시스트로닉(Erv1p 및 DsbC) 플라스미드 [14]와 비교적 최근에 제안된 DisCoTune(Erv1p 및 hPDI) [15]이다. 이러한 'SOX 벡터'(Erv1p는 설프히드릴 산화효소 활성을 지님)는 클로람페니콜 저항성을 가지므로 일반적으로 암피실린 또는 카나마이신 저항성을 제공하는 표준 발현 벡터와 호환된다. 결합체가 발현되는 시점에 SOX 활성이 이미 확보되어 있는 것이 중요하므로 SOX의 발현 제어는 표적 단백질의 발현과 독립적이어야 한다. 언급된 두 벡터 모두에서 SOX 발현은 아라비노스에 의해 조절되므로 재조합 단백질 발현이 IPTG로 유도되는 벡터와 호환된다. 이황화 이성화효소(DsbC 또는 hPDI)의 동시 발현은 표적 단백질이 둘 이상의 이황화 결합을 가질 때 결정적인 역할을 할 수 있다.
 
 2.	 재조합 항체의 부위특이적 기능화의 일례로서, 여기서는 목적 단백질을 AviTag(1:1 유도체화에 사용) 및 친화성 정제에 적합한 6xHis 태그와의 융합 구조체로 발현시킬 수 있는 벡터에 나노바디를 클로닝한 조합을 제시했다. AviTag은 라이신 잔기에서 단일 비오틴 분자를 부착하도록 효소적으로 수식될 수 있다 (그림 2c). 부착된 비오틴은 아비딘과 가역적 복합체를 형성하거나 스트렙타비딘 시약과 유사 공유결합(pseudo-covalent) 복합체를 형성할 수 있다.
 
 3.	 선별된 나노바디는 여러 종양 세포 표면에 과발현되는 생체표지자인 인간 CD20 수용체에 특이적이다. 따라서 응용 관점에서 항-CD20-AviTag은 영상화에 적합한 형광 염료, 반응을 유발할 수 있는 효소, 또는 표적 세포 표면에 방사성 핵종을 전달하기 위한 킬레이트 모이어티 등 다양한 스트렙타비딘 유래 시약으로 기능화될 수 있다.
 
-4.	 이러한 단계를 수행하는 데 사용할 수 있는 상용 키트와 기기는 다양하다. 여기에 나열된 재료들은 저자들의 연구실에서 사용된 것이며, 독자들이 각자의 연구실에 구비된 재료와 특성을 비교할 수 있도록 참고 차원에서 제공했다.
+4.	 이러한 단계를 수행하는 데 사용할 수 있는 상용 키트와 기기는 다양하다. 여기에 나열된 재료들은 저자들의 연구실에서 사용된 것이며 독자들이 각자의 연구실에 구비된 재료와 특성을 비교할 수 있도록 참고 차원에서 제공했다.
 
-5.	 이는 하나의 예시로 보아야 하며, 완충액의 '최적' pH를 일률적으로 제시하는 것은 오해를 부를 수 있다. 몇 가지 조건(산성 조건은 컬럼에서 이온을 탈락시키므로 피해야 함)을 준수해야 함에도 불구하고, 작업 완충액은 표적 단백질의 등전점(pI)에 맞추어 보정해야 한다. 일반적인 규칙은 단백질 pI와 최소 0.5 단위 이상 차이 나는 pH를 사용하는 것이다. ExPasy의 ProtParam 프로그램(https://web.expasy.org/protparam/)은 모든 아미노산 서열의 pI 및 소광계수와 같은 유용한 파라미터를 제공한다.
+5.	 이는 하나의 예시로 보아야 하며 완충액의 '최적' pH를 일률적으로 제시하는 것은 오해를 부를 수 있다. 몇 가지 조건(산성 조건은 컬럼에서 이온을 탈락시키므로 피해야 함)을 준수해야 함에도 불구하고 작업 완충액은 표적 단백질의 등전점(pI)에 맞추어 보정해야 한다. 일반적인 규칙은 단백질 pI와 최소 0.5 단위 이상 차이 나는 pH를 사용하는 것이다. ExPasy의 ProtParam 프로그램(https://web.expasy.org/protparam/)은 모든 아미노산 서열의 pI 및 소광계수와 같은 유용한 파라미터를 제공한다.
 
-6.	 AviTag 비오틴화를 얻기 위해 이용 가능한 전략은 더 존재한다. 가장 직접적인 방법은 동일 세포 내에서 융합 단백질과 BirA 효소를 동시 발현시키고 배양 배지에 비오틴을 공급하는 것이다(생체 내, in vivo 방식). 또는 박테리아 용해물을 원심분리한 후 얻은 상층액에 BirA와 비오틴을 넣고 인큐베이션할 수도 있다(생체 외, ex vivo). 본 프로토콜에서는 시험관 내(in vitro) 방식을 택했는데, 즉 이미 정제된 AviTag 융합 단백질을 사용하여 반응을 수행한다. 가장 긴 프로토콜이기는 하지만, 적어도 저자들의 경험상 독립적인 정제 간에 더 높은 수율과 우수한 재현성을 보였다.
+6.	 AviTag 비오틴화를 얻기 위해 이용 가능한 전략은 더 존재한다. 가장 직접적인 방법은 동일 세포 내에서 융합 단백질과 BirA 효소를 동시 발현시키고 배양 배지에 비오틴을 공급하는 것이다(생체 내, in vivo 방식). 또는 박테리아 용해물을 원심분리한 후 얻은 상층액에 BirA와 비오틴을 넣고 인큐베이션할 수도 있다(생체 외, ex vivo). 본 프로토콜에서는 시험관 내(in vitro) 방식을 택했는데, 즉 이미 정제된 AviTag 융합 단백질을 사용하여 반응을 수행한다. 가장 긴 프로토콜이기는 하지만 적어도 저자들의 경험상 독립적인 정제 간에 더 높은 수율과 우수한 재현성을 보였다.
 
-7.	 저자들은 클론의 발현 여부와 정제 특성에 관한 예비 정보를 얻고 서로 다른 배양 조건을 비교하기 위해 대개 소규모(3 ml) 배양을 수행한다 [16]. 이 단계를 거치면 비용 효율적으로 여러 요인을 분석할 수 있으며, 자원이 많이 소모되는 대량 생산으로 전환하기 전에 프로세스 산출물을 개선하기 위한 직접적인 지침을 얻을 수 있다. 소규모 정제의 주요 목적은 단백질의 실제 발현(예상 밴드가 침전물 또는 상층액에 나타나야 함), 표적 단백질의 용해도(상층액 내 밴드), 컬럼에 대한 결합 능력을 확인하는 것이다. 비록 소규모와 대규모 간에 수율 측면에서 일치도가 다소 떨어지는 경우가 관찰되기는 하지만, 이 과정을 표준 프로토콜에 포함시킬 것을 권장한다. 이러한 차이는 시험관/딥웰과 대형 플라스크에서 얻어지는 박테리아 배양액의 산소 공급 차이에서 기인할 가능성이 높다. 소규모 생산 시 교반 속도(rpm)를 높이면 이러한 단점을 부분적으로 보완할 수 있다.
+7.	 저자들은 클론의 발현 여부와 정제 특성에 관한 예비 정보를 얻고 서로 다른 배양 조건을 비교하기 위해 대개 소규모(3 ml) 배양을 수행한다 [16]. 이 단계를 거치면 비용 효율적으로 여러 요인을 분석할 수 있으며 자원이 많이 소모되는 대량 생산으로 전환하기 전에 프로세스 산출물을 개선하기 위한 직접적인 지침을 얻을 수 있다. 소규모 정제의 주요 목적은 단백질의 실제 발현(예상 밴드가 침전물 또는 상층액에 나타나야 함), 표적 단백질의 용해도(상층액 내 밴드), 컬럼에 대한 결합 능력을 확인하는 것이다. 비록 소규모와 대규모 간에 수율 측면에서 일치도가 다소 떨어지는 경우가 관찰되기는 하지만 이 과정을 표준 프로토콜에 포함시킬 것을 권장한다. 이러한 차이는 시험관/딥웰과 대형 플라스크에서 얻어지는 박테리아 배양액의 산소 공급 차이에서 기인할 가능성이 높다. 소규모 생산 시 교반 속도(rpm)를 높이면 이러한 단점을 부분적으로 보완할 수 있다.
 
 8.	 단백질 pI에 따라 적합한 pH 범위가 결정되면 완충액(예: PBS 또는 25 mM Tris-HCl, 150 mM NaCl)을 조제할 수 있다.
 
@@ -11765,13 +11752,13 @@ Rev: 5′GAGCCTCGAAGATGTCGTTCAGACCGCGGCCGCTCCCGATGAAAC3′.
 
 10.	 겔 여과 크로마토그래피는 정제된 단백질의 1차 품질 검사를 가능하게 하며 단량체와 가용성 응집체를 분리할 수 있게 해 준다. 활용이 가능하다면 겔 여과를 다각도 광산란(MALS) 장치와 연계하는 것이 바람직하다.
 
-11.	 최근 저자들은 불충분한 단백질 품질 관리가 다운스트림 실험의 신뢰성에 얼마나 자주 악영향을 미치는지를 보고한 바 있으며, 따라서 정제된 단백질을 사용하기 전에 수행해야 할 최소한의 분석 세트를 제안했다 [16, 17]. 상세한 가이드라인은 https://p4eu.org/protein-quality-standard-pqs/ 에서도 확인할 수 있다. 여기에는 가능할 경우 기능 평가가 포함되어야 하며, 적절한 대조군과 친화도를 비교할 수 있는 나노바디의 경우가 이에 해당한다. 태그는 항원 결합 특성에 영향을 미칠 수 있으나, 이는 분자량이 큰 융합 파트너에서 더 두드러지게 나타나며 대개 KD 값보다는 결합 반응속도론(kinetics)을 변화시킨다 [18].
+11.	 최근 저자들은 불충분한 단백질 품질 관리가 다운스트림 실험의 신뢰성에 얼마나 자주 악영향을 미치는지를 보고한 바 있으며 따라서 정제된 단백질을 사용하기 전에 수행해야 할 최소한의 분석 세트를 제안했다 [16, 17]. 상세한 가이드라인은 https://p4eu.org/protein-quality-standard-pqs/ 에서도 확인할 수 있다. 여기에는 가능할 경우 기능 평가가 포함되어야 하며 적절한 대조군과 친화도를 비교할 수 있는 나노바디의 경우가 이에 해당한다. 태그는 항원 결합 특성에 영향을 미칠 수 있으나 이는 분자량이 큰 융합 파트너에서 더 두드러지게 나타나며 대개 KD 값보다는 결합 반응속도론(kinetics)을 변화시킨다 [18].
 
 12.	 이 신속 시험을 통해 핵산 오염뿐만 아니라 가용성 응집체의 존재 여부를 감지할 수 있다. 스펙트럼 해석에 관한 자세한 내용은 https://p4eu.org/protein-quality-standard-pqs/ 를 참조한다.
 
 13.	 ProtParam 프로그램(https://web.expasy.org/protparam/)에 관해서는 참고 5를 참조한다.
 
-14.	 참고 11에 기술된 바와 같이 구조체 품질에 관한 완전한 정보를 얻는 것이 대단히 중요하며, 겔 전기영동 분석은 이러한 품질 관리의 핵심적인 부분이다 [17].
+14.	 참고 11에 기술된 바와 같이 구조체 품질에 관한 완전한 정보를 얻는 것이 대단히 중요하며 겔 전기영동 분석은 이러한 품질 관리의 핵심적인 부분이다 [17].
 
 15.	 반응하지 않은 잉여 비오틴을 제거해야 한다. 이는 투석, 필터 원심분리, 또는 IMAC을 통한 단백질 재정제로 수행할 수 있다. 연구자들이 각자의 실험실 환경에 맞춰 자유롭게 적용할 수 있도록 프로토콜에 별도의 선호 방식을 지정하지 않았다.
 
@@ -11830,7 +11817,7 @@ Carina Lynn Gehlert, Steffen Krohn, Dorothee Winterberg, Ammelie Svea Boje, Thom
 
 ### 1  서론
 
-항체 기반 면역치료는 암 치료에서 매우 효과적인 기회를 제공하며 다양한 임상 환경에서 널리 적용되고 있다 [1]. 단일클론항체는 특이적 결합 능력과 더불어 Fc 도메인을 통해 환자의 면역계 구성요소와 상호작용하는 능력을 지니고 있어 다양한 암종의 치료 성적을 현저히 향상시켰다 [2]. 그러나 모든 환자가 기존 항체 치료로부터 반응을 얻는 것은 아니며, 내재적 저항성이나 재발은 여전히 중대한 임상 과제로 남아 있다. Fc 매개 이펙터 기능은 많은 단일클론항체의 치료 활성에 필수적이므로, ADCC, ADCP 및 CDC의 개선은 현행 항체 요법의 한계를 극복하는 돌파구가 될 수 있다.
+항체 기반 면역치료는 암 치료에서 매우 효과적인 기회를 제공하며 다양한 임상 환경에서 널리 적용되고 있다 [1]. 단일클론항체는 특이적 결합 능력과 더불어 Fc 도메인을 통해 환자의 면역계 구성요소와 상호작용하는 능력을 지니고 있어 다양한 암종의 치료 성적을 현저히 향상시켰다 [2]. 그러나 모든 환자가 기존 항체 치료로부터 반응을 얻는 것은 아니며 내재적 저항성이나 재발은 여전히 중대한 임상 과제로 남아 있다. Fc 매개 이펙터 기능은 많은 단일클론항체의 치료 활성에 필수적이므로 ADCC, ADCP 및 CDC의 개선은 현행 항체 요법의 한계를 극복하는 돌파구가 될 수 있다.
 
 현재 암 치료에서 가장 흔히 사용되는 이소형(isotype)은 인간 IgG1이다. 이에 따라 이 이소형의 Fc 매개 이펙터 기능을 조절하기 위한 다양한 항체 공학 전략이 개발되었다 [2]. 이펙터 기능의 조절은 여러 Fc 공학 전략을 통해 달성할 수 있다 [3]. 치료용 항체의 글리코실화 패턴을 변형하는 것을 Fc 당공학(Fc glyco-engineering)이라 한다 (표 1 [3–8] 참조). 예를 들어 항체 Fc 부분의 퓨코스(fucose) 수준을 낮추면 자연살해(NK) 세포의 Fcγ 수용체(FcγR) IIIa 결합력이 향상되어 결과적으로 더욱 강력한 ADCC가 유도된다 (표 1 [3–8] 참조). FcR 결합에 결정적인 위치의 특정 아미노산 잔기를 치환하는 소위 Fc 단백질 공학(Fc protein-engineering)은 서로 다른 FcγR에 대한 친화도를 증대시켜 조절된 ADCC 및/또는 ADCP 활성을 유도하는 대안적 접근법이다 (표 1 [3–8] 참조). Fc 단백질 공학은 또한 Fc 부분에 대한 C1q 결합력을 변화시키거나, 세포 표면 항원에 결합한 후 Fc–Fc 상호작용을 강화하여 항체의 6량체화(hexamerization) 및 증대된 CDC를 유도함으로써 CDC 활성을 조절하는 데에도 활용된다 (표 2 [3, 9–14] 참조).
 
@@ -12087,7 +12074,7 @@ S239D/I332E/E345K (DE 대비) | DEK | − | − | − | − | − | ↑↑↑ | 
 
 #### 3.2  Fc 단백질 조작 항체 생산을 위한 발현 벡터의 구축
 
-선별된 Fc 변이체가 포함된 적절한 클로닝 카세트를 교체함으로써(그림 2, 표 1, 2, 3 및 참고 3 참조), '클로닝 인공산물(cloning artefacts)'에 의한 원치 않는 아미노산 치환을 도입하지 않고 단일 또는 이중 Fc 단백질 조작 항체(그림 1)를 제작할 수 있다. ADCC, ADCP 또는 CDC 활성을 증대시키는 대부분의 아미노산 치환은 하부 힌지(lower hinge), CH2 도메인 또는 CH2/CH3 경계면에 위치하므로, Fc 부분 전체를 교체할 필요가 없는 경우가 많다. 클로닝 카세트는 적절한 인접 제한효소 부위를 갖추어 드 노보(de novo) 화학 합성으로 제작할 수 있다 (그림 2).
+선별된 Fc 변이체가 포함된 적절한 클로닝 카세트를 교체함으로써(그림 2, 표 1, 2, 3 및 참고 3 참조), '클로닝 인공산물(cloning artefacts)'에 의한 원치 않는 아미노산 치환을 도입하지 않고 단일 또는 이중 Fc 단백질 조작 항체(그림 1)를 제작할 수 있다. ADCC, ADCP 또는 CDC 활성을 증대시키는 대부분의 아미노산 치환은 하부 힌지(lower hinge), CH2 도메인 또는 CH2/CH3 경계면에 위치하므로 Fc 부분 전체를 교체할 필요가 없는 경우가 많다. 클로닝 카세트는 적절한 인접 제한효소 부위를 갖추어 드 노보(de novo) 화학 합성으로 제작할 수 있다 (그림 2).
 
 ![](images/fig_p409_1_28259.png)
 
@@ -12149,7 +12136,7 @@ IgG1 단량체로부터 고분자량 응집체를 제거하기 위해 크기 배
 
 ![](images/fig_p412_1_28383.png)
 
-그림 3 Fc 최적화 CD19 항체 변이체의 제작 및 생산. Fc 조작 CD19 변이체 발현 구조체 제작을 위해 승인된 CD19 항체인 타파시타맙(tafasitamab)의 가변 서열과, FcγR 결합 강화를 위해 CH2 도메인에 아미노산 치환(S239D 및 I332E)을 도입하고 표적 세포 표면에서 항체의 Fc 6량체 형성을 촉진하여 효율적인 C1q 결합을 유도하기 위해 CH3 도메인에 추가적인 E345K 아미노산 치환을 도입한 Fc 서열을 사용했다 [11, 13]. 항체 변이체(CD19-DE; 파란색 [22] 및 CD19-DEK; 주황색(표 3; [23]))는 MaxCyte (STx) 대용량 전기천공 시스템으로 발현 벡터를 CHO-S 세포에 전기천공하여 생산되었으며, 세포 배양 상층액에서 친화성 크로마토그래피로 정제한 뒤 크기 배제 크로마토그래피(SEC)를 진행했다. Fc 조작 항체는 SEC 재분석에서 단일 단백질 피크를 나타냈다 (a). 항체 변이체의 순도는 환원(왼쪽 패널) 또는 비환원(오른쪽 패널) 조건 하의 SDS-PAGE 후 쿠마시 블루 염색 또는 경쇄(항-인간 κ LC) 및 중쇄(항-인간 Fc)에 대한 면역검출 웨스턴 블롯 분석으로 검증했다. 환원 조건에서 분자량 50 kDa의 중쇄(HC)와 25 kDa의 경쇄(LC)에 해당하는 두 개의 예상 밴드가 검출되었다. 비환원 조건에서는 분자량 약 150 kDa에서 완전 항체(FL)의 단일 예상 밴드가 관찰되었다 (b). [23]에서 수정 인용.
+그림 3 Fc 최적화 CD19 항체 변이체의 제작 및 생산. Fc 조작 CD19 변이체 발현 구조체 제작을 위해 승인된 CD19 항체인 타파시타맙(tafasitamab)의 가변 서열과, FcγR 결합 강화를 위해 CH2 도메인에 아미노산 치환(S239D 및 I332E)을 도입하고 표적 세포 표면에서 항체의 Fc 6량체 형성을 촉진하여 효율적인 C1q 결합을 유도하기 위해 CH3 도메인에 추가적인 E345K 아미노산 치환을 도입한 Fc 서열을 사용했다 [11, 13]. 항체 변이체(CD19-DE; 파란색 [22] 및 CD19-DEK; 주황색(표 3; [23]))는 MaxCyte (STx) 대용량 전기천공 시스템으로 발현 벡터를 CHO-S 세포에 전기천공하여 생산되었으며 세포 배양 상층액에서 친화성 크로마토그래피로 정제한 뒤 크기 배제 크로마토그래피(SEC)를 진행했다. Fc 조작 항체는 SEC 재분석에서 단일 단백질 피크를 나타냈다 (a). 항체 변이체의 순도는 환원(왼쪽 패널) 또는 비환원(오른쪽 패널) 조건 하의 SDS-PAGE 후 쿠마시 블루 염색 또는 경쇄(항-인간 κ LC) 및 중쇄(항-인간 Fc)에 대한 면역검출 웨스턴 블롯 분석으로 검증했다. 환원 조건에서 분자량 50 kDa의 중쇄(HC)와 25 kDa의 경쇄(LC)에 해당하는 두 개의 예상 밴드가 검출되었다. 비환원 조건에서는 분자량 약 150 kDa에서 완전 항체(FL)의 단일 예상 밴드가 관찰되었다 (b). [23]에서 수정 인용.
 
 #### 3.5  SDS-PAGE, 쿠마시 염색 및 웨스턴 블롯팅
 
@@ -12187,7 +12174,7 @@ Fc 조작 항체 변이체의 다양한 FcγR 결합 분석을 위해, 활성화
 
 1.	 시험할 모든 항체 농도 및 해당 이소형 대조군에 대해 튜브당 3 × 10⁵개의 세포를 준비한다.
 
-2.	 500 µl의 블로킹 완충액으로 세포를 1회 세척하고, 원심분리(4 °C, 229 × g에서 5분)하여 세포를 침전시킨 뒤 상층액을 버린다.
+2.	 500 µl의 블로킹 완충액으로 세포를 1회 세척하고 원심분리(4 °C, 229 × g에서 5분)하여 세포를 침전시킨 뒤 상층액을 버린다.
 
 3.	 블로킹 완충액에 연속 희석한 각 항체 변이체 용액(일반적으로 100~0.001 mg/ml 농도 범위, FcR 상호작용 분석 시에는 최대 500 µg/ml) 25~50 µl에 세포 침전물을 재부유한다.
 
@@ -12229,7 +12216,7 @@ IgG1 항체의 Fc 도메인에 도입된 E345K 아미노산 치환이 보체 성
 
 6.	 37 °C, 상대습도 95%, 6% CO2 분위기에서 10분간 세포를 인큐베이션한다.
 
-7.	 얼음처럼 차가운 블로킹 완충액 1 ml를 첨가하여 세포를 3회 세척하고, 원심분리(4 °C, 229 × g에서 5분)하여 상층액을 버린다.
+7.	 얼음처럼 차가운 블로킹 완충액 1 ml를 첨가하여 세포를 3회 세척하고 원심분리(4 °C, 229 × g에서 5분)하여 상층액을 버린다.
 
 8.	 50 µg/ml 농도의 다클론 FITC 접합 항-인간 C1q, C3b/c 또는 C4b/c 용액 25~50 µl에 세포 침전물을 재부유한다.
 
@@ -12265,7 +12252,7 @@ IgG1 항체의 이중 Fc 단백질 공학이 종양 표적 세포에 대해 ADCC
 
 9.	 상층액을 따라내고 세포 침전물을 1× PBS에 재부유한다.
 
-10.	 혈소판을 제거하기 위해 1× PBS로 세포 침전물을 3회 세척하고, 최종적으로 세포 배양 배지 5 ml에 세포 침전물을 재부유한다.
+10.	 혈소판을 제거하기 위해 1× PBS로 세포 침전물을 3회 세척하고 최종적으로 세포 배양 배지 5 ml에 세포 침전물을 재부유한다.
 
 11.	 세포 수를 세고 후속 세포독성 분석에서 원하는 이펙터 대 표적 세포(E:T) 비율을 맞추도록 세포 농도를 조정하거나, 37 °C, 상대습도 95%, 6% CO2 배양기에서 2 × 10⁶ cells/ml 밀도로 밤새 배양 배지에 보관한다.
 
@@ -12338,7 +12325,7 @@ IgG1 항체의 이중 Fc 단백질 공학이 종양 표적 세포에 대해 ADCC
 
 ![](images/fig_p419_1_28713.png)
 
-그림 7 이중 Fc 조작 CD19-DEK 항체는 단일 Fc 최적화 CD19-DE에 비해 전혈 분석에서 증가된 세포독성 활성을 나타낸다. 건강한 공여자의 25% 인간 전혈, B-ALL 세포주 SEM 및 증가하는 항체 농도를 사용하여 4시간 크롬 방출 분석에서 세포독성 활성을 평가했다. 보체 매개 종양 세포 용해는 50 µg/ml 에쿨리주맙의 첨가로 억제되었다 (오른쪽). CD19-DEK(주황색)는 보체계(CDC)와 FcγR 양성 이펙터 세포(ADCC)가 모두 존재하는 환경(전혈; 왼쪽)에서 CD19-DE(파란색)에 비해 개선된 세포독성 활성을 나타냈다. C5 중화를 통한 보체 매개 종양 세포 용해 억제 실험은 더 높은 CD19-DEK 농도에서는 CDC가 지배적인 이펙터 기전이었던 반면, 매우 낮은 CD19-DEK 농도에서는 ADCC가 두드러진 기전임을 드러냈다 (오른쪽). 에쿨리주맙의 첨가는 CD19-DE 매개 종양 세포 용해에 영향을 미치지 않았으며, 이는 ADCC가 주된 이펙터 기능이었음을 시사한다. 이러한 데이터는 이중 Fc 조작 항체가 분리된 이펙터 구성요소들과 함께 더 우수한 ADCC, ADCP 및 CDC를 유도함을 입증한다. 그러나 모든 이펙터 집단이 함께 적용될 때 강력한 보체 활성은 NK 세포 매개 이펙터 세포 사멸에 부정적인 영향을 미칠 수 있다. 3회의 독립적인 실험의 평균값 ± SEM, *p < 0.05. CD19-DEK 대 CD19-DE n.s. 유의하지 않음. Bonferroni 사후 검정을 포함한 이원 분산분석. [23]에서 수정 인용.
+그림 7 이중 Fc 조작 CD19-DEK 항체는 단일 Fc 최적화 CD19-DE에 비해 전혈 분석에서 증가된 세포독성 활성을 나타낸다. 건강한 공여자의 25% 인간 전혈, B-ALL 세포주 SEM 및 증가하는 항체 농도를 사용하여 4시간 크롬 방출 분석에서 세포독성 활성을 평가했다. 보체 매개 종양 세포 용해는 50 µg/ml 에쿨리주맙의 첨가로 억제되었다 (오른쪽). CD19-DEK(주황색)는 보체계(CDC)와 FcγR 양성 이펙터 세포(ADCC)가 모두 존재하는 환경(전혈; 왼쪽)에서 CD19-DE(파란색)에 비해 개선된 세포독성 활성을 나타냈다. C5 중화를 통한 보체 매개 종양 세포 용해 억제 실험은 더 높은 CD19-DEK 농도에서는 CDC가 지배적인 이펙터 기전이었던 반면, 매우 낮은 CD19-DEK 농도에서는 ADCC가 두드러진 기전임을 드러냈다 (오른쪽). 에쿨리주맙의 첨가는 CD19-DE 매개 종양 세포 용해에 영향을 미치지 않았으며 이는 ADCC가 주된 이펙터 기능이었음을 시사한다. 이러한 데이터는 이중 Fc 조작 항체가 분리된 이펙터 구성요소들과 함께 더 우수한 ADCC, ADCP 및 CDC를 유도함을 입증한다. 그러나 모든 이펙터 집단이 함께 적용될 때 강력한 보체 활성은 NK 세포 매개 이펙터 세포 사멸에 부정적인 영향을 미칠 수 있다. 3회의 독립적인 실험의 평균값 ± SEM, *p < 0.05. CD19-DEK 대 CD19-DE n.s. 유의하지 않음. Bonferroni 사후 검정을 포함한 이원 분산분석. [23]에서 수정 인용.
 
 3.	 1× PBS로 세포를 3회 조심스럽게 세척하고 비부착 세포를 버린다.
 
@@ -12358,7 +12345,7 @@ IgG1 항체의 이중 Fc 단백질 공학이 종양 표적 세포에 대해 ADCC
 
 3.	 제조사 지침에 따라 pHrodo로 항원 양성 표적 세포를 표지한다.
 
-4.	 96웰 평평한 바닥 플레이트에서 대식세포와 표적 세포를 1:1의 E:T 비율로 혼합하고, 최종 농도 10 µg/ml의 항원 특이적 항체 또는 이소형 대조군 항체와 함께 37 °C, 상대습도 95%, 6% CO2 분위기에서 최대 8시간 동안 인큐베이션한다 (= 실험 형광). 최대 형광 신호(= 최대 형광)를 얻기 위해 표적 세포 단독에 0.1 M 글리신 pH 3.0을 첨가한다. 기저 형광 신호(= 기저 형광)는 표적 세포만을 사용하여 측정할 수 있다.
+4.	 96웰 평평한 바닥 플레이트에서 대식세포와 표적 세포를 1:1의 E:T 비율로 혼합하고 최종 농도 10 µg/ml의 항원 특이적 항체 또는 이소형 대조군 항체와 함께 37 °C, 상대습도 95%, 6% CO2 분위기에서 최대 8시간 동안 인큐베이션한다 (= 실험 형광). 최대 형광 신호(= 최대 형광)를 얻기 위해 표적 세포 단독에 0.1 M 글리신 pH 3.0을 첨가한다. 기저 형광 신호(= 기저 형광)는 표적 세포만을 사용하여 측정할 수 있다.
 
 실험 형광
 • 50 µl 표적 세포 (5000 cells/웰)
@@ -12387,7 +12374,7 @@ IgG1 항체의 이중 Fc 단백질 공학이 종양 표적 세포에 대해 ADCC
 
 1.	 진핵 발현을 위해 포유류 발현 벡터인 pSEC-Tag2-Hygro(Thermo Fisher Scientific/Invitrogen™), pcDNA™3.1(+) 포유류 발현 벡터(Thermo Fisher Scientific/Invitrogen™) 또는 GS 발현 시스템(예: pEE 계열 벡터, Lonza) 등을 사용할 수 있다.
 
-2.	 생산 수율은 각 구조체마다 상이하게 나타나며, 이는 가변 영역의 종류와 사용된 분비 리더에 기인할 가능성이 높다.
+2.	 생산 수율은 각 구조체마다 상이하게 나타나며 이는 가변 영역의 종류와 사용된 분비 리더에 기인할 가능성이 높다.
 
 3.	 Lec13 등의 숙주세포에서 Fc 단백질 조작 항체 변이체를 발현시키면 Fc 당공학과 Fc 단백질 공학이 복합된 변이체를 생산하고 분석할 수 있다 [15, 16, 19].
 
@@ -12403,7 +12390,7 @@ IgG1 항체의 이중 Fc 단백질 공학이 종양 표적 세포에 대해 ADCC
 
 9.	 Zeller 등이 기술한 바와 같이 극성화된 M1 및 M2 대식세포를 활용할 수 있다 [20].
 
-10.	 대식세포는 탈착 후 즉시 ADCP 분석에 사용할 수도 있고, 96웰 평평한 바닥 플레이트에 미리 분주하여 37 °C, 상대습도 95%, 6% CO2 분위기에서 밤새 배양해 둘 수도 있다.
+10.	 대식세포는 탈착 후 즉시 ADCP 분석에 사용할 수도 있고 96웰 평평한 바닥 플레이트에 미리 분주하여 37 °C, 상대습도 95%, 6% CO2 분위기에서 밤새 배양해 둘 수도 있다.
 
 11.	 응결 현상과 측정 오차를 방지하기 위해 웰 내부의 기포를 제거하고 미리 예열된 뚜껑을 사용한다.
 
@@ -12444,7 +12431,7 @@ Hiroki Akiba, Kouhei Tsumoto
 
 ### 초록
 
-이중특이성 항체는 뛰어난 치료 잠재력을 지니고 있어 생물학적 제제 개발을 위한 스크리닝 전략이 큰 주목을 받고 있다. 그러나 많은 이중특이성 항체 형식은 개별 분자마다 최적화된 공학적 설계나 미세 조정된 정제 공정을 요구하므로, 특히 불순물이 허용되지 않는 조건에서 단순한 스크리닝을 진행하는 데 걸림돌이 된다. 본 장에서는 두 개의 폴리펩타이드 단위를 번역 후 융합시키는 인테인 매개 단백질 트랜스-스플라이싱(intein-mediated protein trans-splicing)을 통해 IgG 유사 이중특이성 항체를 생산하는 방법을 설명한다. 이 방법은 두 항원 결합 단편을 분리 발현할 수 있게 하여 경쇄 미스페어링 문제(light chain problem)를 근본적으로 해결한다. 또한 동종이가(homobivalent) 분자에 의한 오염이 발생하지 않는다. 아울러 크기 배제 크로마토그래피로 마무리되는 공통 정제 공정을 통해 시험관 내(in vitro) 스크리닝에 적합한 이중특이성 항체를 체계적으로 생산할 수 있다.
+이중특이성 항체는 뛰어난 치료 잠재력을 지니고 있어 생물학적 제제 개발을 위한 스크리닝 전략이 큰 주목을 받고 있다. 그러나 많은 이중특이성 항체 형식은 개별 분자마다 최적화된 공학적 설계나 미세 조정된 정제 공정을 요구하므로 특히 불순물이 허용되지 않는 조건에서 단순한 스크리닝을 진행하는 데 걸림돌이 된다. 본 장에서는 두 개의 폴리펩타이드 단위를 번역 후 융합시키는 인테인 매개 단백질 트랜스-스플라이싱(intein-mediated protein trans-splicing)을 통해 IgG 유사 이중특이성 항체를 생산하는 방법을 설명한다. 이 방법은 두 항원 결합 단편을 분리 발현할 수 있게 하여 경쇄 미스페어링 문제(light chain problem)를 근본적으로 해결한다. 또한 동종이가(homobivalent) 분자에 의한 오염이 발생하지 않는다. 아울러 크기 배제 크로마토그래피로 마무리되는 공통 정제 공정을 통해 시험관 내(in vitro) 스크리닝에 적합한 이중특이성 항체를 체계적으로 생산할 수 있다.
 
 핵심어  항체, 이중특이성 항체, 이중파라토프 항체, 스크리닝, 인테인, 단백질 트랜스-스플라이싱
 
@@ -12464,7 +12451,7 @@ Fc 영역의 이종이량체(heterodimer) 형성을 유도하는 여러 접근�
 
 본 장에서는 힌지 영역 내에 2개의 아미노산 치환이 도입된 인간 IgG1 서브클래스의 IgG 유사 BsAb를 제조하는 방법을 설명한다 [15]. 이 방법은 시험관 내 분석에 적합한 양(0.1~1 mg)의 BsAb를 체계적으로 생산하는 데 특화되어 있다. 크기 배제 크로마토그래피(SEC)를 사용하는 공통 최종 정제 단계를 거쳐 BsAb의 균일성을 확보한다. 이 기술은 본 연구진이 이중파라토프 항체(biparatopic antibody) 생산에 적용했던 것처럼 [17], 단일특이성 이가(monospecific bivalent) 분자의 혼입이 허용되지 않는 BsAb 스크리닝 시스템에 매우 유용하다.
 
-본 장에서 BsAb는 두 항체 A와 B의 가변 영역을 사용하여 제작된다. 항체 A의 Fv는 IntN에 융합되어 FabA-IntN을 형성하고, 항체 B의 Fv는 IntC-Fc에 융합되어 FabB/IntC-Fc를 형성한다 (그림 2a).
+본 장에서 BsAb는 두 항체 A와 B의 가변 영역을 사용하여 제작된다. 항체 A의 Fv는 IntN에 융합되어 FabA-IntN을 형성하고 항체 B의 Fv는 IntC-Fc에 융합되어 FabB/IntC-Fc를 형성한다 (그림 2a).
 
 ![](images/fig_p425_1_29045.png)
 
@@ -12505,7 +12492,7 @@ FabB/IntC-Fc | VLB-Cκ3 | (신호)-(VLB)-TVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQ
 FabB/IntC-Fc | VHB-CH1-Fc(knob) | (신호)-(VHB)-ASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPKSCDKTHTCPPCPAPELLGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSHEDPEVKFNWYVDGVEVHNAKTKPREEQYNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKALPAPIEKTISKAKGQPREPQVYTLPPCREEMTKNQVSLWCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSKLTVDKSRWQQGNVFSCSVMHEALHNHYTQKSLSLSPGK
 FabB/IntC-Fc | MBP-IntC-Fc(hole)4 | MVRLPLQCVLWGCLLTAVHPSGHHHHHHGGSGKIEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELVKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQGSGSSGGVKIISRKSLGTQNVYDIGVEKDHNFLLKNGLVASNCFNTHTCPPCPAPELLGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSHEDPEVKFNWYVDGVEVHNAKTKPREEQYNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKALPAPIEKTISKAKGQPREPQVCTLPPSRDELTKNQVSLSCAVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLVSKLTVDKSRWQQGNVFSCSVMHEALHNHYTQKSLSLSPGK
 
-1 [15] 참조. 2 밑줄 친 부분은 각각 IntN과 His 태그임. 말토오스 결합 단백질(MBP)은 IntN의 C말단에 융합되어 있으며, C말단 헥사히스티딘 태그와 추가로 연결됨. 3 Cλ를 대신 사용할 수 있음. 4 밑줄 친 부분은 각각 His 태그와 IntC임. MBP는 IntC의 N말단에 융합되어 있으며, N말단 헥사히스티딘 태그와 추가로 연결됨. N말단 신호 서열은 제시된 서열에 한정되지 않음.
+1 [15] 참조. 2 밑줄 친 부분은 각각 IntN과 His 태그임. 말토오스 결합 단백질(MBP)은 IntN의 C말단에 융합되어 있으며 C말단 헥사히스티딘 태그와 추가로 연결됨. 3 Cλ를 대신 사용할 수 있음. 4 밑줄 친 부분은 각각 His 태그와 IntC임. MBP는 IntC의 N말단에 융합되어 있으며 N말단 헥사히스티딘 태그와 추가로 연결됨. N말단 신호 서열은 제시된 서열에 한정되지 않음.
 
 9.	 플라스미드 제작에 적합한 대장균 균주의 컴피턴트 세포(예: DH5α 또는 JM109), 해당 균주 및 발현 벡터에 적합한 배지와 항생제.
 
@@ -12691,7 +12678,7 @@ FabB/IntC-Fc | MBP-IntC-Fc(hole)4 | MVRLPLQCVLWGCLLTAVHPSGHHHHHHGGSGKIEEGKLVIWIN
 
 16.	 선형화된 벡터는 제한효소 절단으로 제작할 수도 있다.
 
-17.	 인테인 융합 항체의 일시적 발현을 위한 최적 배양 규모는 Fv에 따라 다르지만, 일반적으로 1 L 플라스크 배양 규모면 각각 25 nmol 및 100 nmol의 IntN 및 IntC 융합 재료(각각 2.5 mg 및 15 mg에 해당)를 생산하기에 충분하다. 수율이 낮은 항체를 얻기 위해서는 추가적인 규모 확대가 필요할 수 있다. 특히 불안정한 Fv의 경우 FabA-IntN-MBP의 수율이 현저히 낮을 수 있다. 가능하면 해당 Fv가 FabB/IntC-Fc 형태로 융합되어 사용되도록 시스템을 설계하는 것이 좋다.
+17.	 인테인 융합 항체의 일시적 발현을 위한 최적 배양 규모는 Fv에 따라 다르지만 일반적으로 1 L 플라스크 배양 규모면 각각 25 nmol 및 100 nmol의 IntN 및 IntC 융합 재료(각각 2.5 mg 및 15 mg에 해당)를 생산하기에 충분하다. 수율이 낮은 항체를 얻기 위해서는 추가적인 규모 확대가 필요할 수 있다. 특히 불안정한 Fv의 경우 FabA-IntN-MBP의 수율이 현저히 낮을 수 있다. 가능하면 해당 Fv가 FabB/IntC-Fc 형태로 융합되어 사용되도록 시스템을 설계하는 것이 좋다.
 
 18.	 형질주입 후 6일차에 상층액을 수거할 수도 있다.
 
@@ -12701,9 +12688,9 @@ FabB/IntC-Fc | MBP-IntC-Fc(hole)4 | MVRLPLQCVLWGCLLTAVHPSGHHHHHHGGSGKIEEGKLVIWIN
 
 21.	 소광계수는 예를 들어 Expasy.org의 ProtParam 도구를 사용하여 계산할 수 있다 [22].
 
-22.	 인테인 융합 항체는 액체 질소로 급속 동결하여 -80 °C에서 장기간(수년) 보관할 수 있다. 단기 보관 시에는 4 °C에 보관하고 인테인의 가수분해를 방지하기 위해 1주일 이내에 다음 단계로 진행한다. 동결-해동 주기의 반복은 권장되지 않으나, 저자들은 2회의 동결-해동 주기까지는 후속 트랜스-스플라이싱 수율이 유지됨을 확인했다.
+22.	 인테인 융합 항체는 액체 질소로 급속 동결하여 -80 °C에서 장기간(수년) 보관할 수 있다. 단기 보관 시에는 4 °C에 보관하고 인테인의 가수분해를 방지하기 위해 1주일 이내에 다음 단계로 진행한다. 동결-해동 주기의 반복은 권장되지 않으나 저자들은 2회의 동결-해동 주기까지는 후속 트랜스-스플라이싱 수율이 유지됨을 확인했다.
 
-23.	 낮은 온도에서 인큐베이션을 시작하면 반응 수율이 저하될 수 있다. 근본적인 메커니즘은 명확하지 않으나, 배양 온도가 낮으면 트랜스-스플라이싱 반응 도중 가수분해가 촉진될 수 있다.
+23.	 낮은 온도에서 인큐베이션을 시작하면 반응 수율이 저하될 수 있다. 근본적인 메커니즘은 명확하지 않으나 배양 온도가 낮으면 트랜스-스플라이싱 반응 도중 가수분해가 촉진될 수 있다.
 
 24.	 더 큰 튜브를 사용하면 온도 상승이 느려져 반응 수율이 감소한다.
 
@@ -12758,27 +12745,27 @@ Sarah Ash, Greta Maria Paola Giordano Attianese, Paris Kosti, Aikaterini Semilie
 
 ### 초록
 
-키메라 항원 수용체(CAR)는 항원 결합을 T 세포 활성화와 연결하는 합성 수용체다. 암 치료를 위해 임상에서 사용되는 대부분의 CAR는 2세대(2G) 구조로, (i) 표적 종양 항원에 결합하는 단일사슬 가변 단편(scFv), (ii) 링커/힌지 영역, (iii) 막관통 도메인, (iv) 공동자극 엔도도메인, (v) CD3 제타(zeta) 엔도도메인으로 구성된다. 본 연구실은 고형암 치료를 위해 기능과 안전성이 향상된 차세대 CAR-T 세포 개발에 주력하고 있다. 예를 들어 독성이나 T 세포 탈진을 완화하기 위해 저분자 물질 투여로 원격 제어하여 켜거나 끌 수 있는 스위치형 CAR를 설계했다. 또한 고형암 종양 미세환경이 CAR-T 세포에 미치는 장벽을 극복하기 위해 세포 기능을 지탱하는 합리적인 동시조작 전략을 개발하고 있다. 연구실에서 T 세포 공학을 위해 CRISPR/Cas9 녹아웃 및 녹인, 아데닌 염기 교정, 트랜스포존 기반 시스템과 같은 비바이러스 도구를 구축해 왔으나, 현재 전임상 연구에는 주로 렌티바이러스와 레트로바이러스를 활용하고 있다. 본 장에서는 수년간 실험실에서 개선해 온 렌티바이러스 및 레트로바이러스의 생산과 역가 측정 프로토콜, 그리고 마우스 및 인간 CAR-T 세포의 정제, 활성화, 형질도입 및 증식에 가장 빈번하게 사용되는 프로토콜을 제시한다. 아울러 형질도입 효율, 증식능, 면역 표현형, 사이토카인/케모카인 분비, 세포독성, 스트레스 저항성 평가를 포함하여 CAR-T 세포 특성 분석에 널리 쓰이는 시험관 내 분석 프로토콜을 공유한다. 이러한 프로토콜 대부분은 T 세포 수용체(TCR) 조작 T 세포의 생산 및 특성 분석에도 적용될 수 있다. 마지막으로 동계(syngeneic) 및 이종이식(xenograft) 피하 종양 마우스 모델 모두에서 CAR-T 세포 전달 연구를 설정하고 수행하는 방법과 치료 후 종양 조직에 대한 생체 외(ex vivo) 분석법을 설명한다.
+키메라 항원 수용체(CAR)는 항원 결합을 T 세포 활성화와 연결하는 합성 수용체다. 암 치료를 위해 임상에서 사용되는 대부분의 CAR는 2세대(2G) 구조로, (i) 표적 종양 항원에 결합하는 단일사슬 가변 단편(scFv), (ii) 링커/힌지 영역, (iii) 막관통 도메인, (iv) 공동자극 엔도도메인, (v) CD3 제타(zeta) 엔도도메인으로 구성된다. 본 연구실은 고형암 치료를 위해 기능과 안전성이 향상된 차세대 CAR-T 세포 개발에 주력하고 있다. 예를 들어 독성이나 T 세포 탈진을 완화하기 위해 저분자 물질 투여로 원격 제어하여 켜거나 끌 수 있는 스위치형 CAR를 설계했다. 또한 고형암 종양 미세환경이 CAR-T 세포에 미치는 장벽을 극복하기 위해 세포 기능을 지탱하는 합리적인 동시조작 전략을 개발하고 있다. 연구실에서 T 세포 공학을 위해 CRISPR/Cas9 녹아웃 및 녹인, 아데닌 염기 교정, 트랜스포존 기반 시스템과 같은 비바이러스 도구를 구축해 왔으나 현재 전임상 연구에는 주로 렌티바이러스와 레트로바이러스를 활용하고 있다. 본 장에서는 수년간 실험실에서 개선해 온 렌티바이러스 및 레트로바이러스의 생산과 역가 측정 프로토콜, 그리고 마우스 및 인간 CAR-T 세포의 정제, 활성화, 형질도입 및 증식에 가장 빈번하게 사용되는 프로토콜을 제시한다. 아울러 형질도입 효율, 증식능, 면역 표현형, 사이토카인/케모카인 분비, 세포독성, 스트레스 저항성 평가를 포함하여 CAR-T 세포 특성 분석에 널리 쓰이는 시험관 내 분석 프로토콜을 공유한다. 이러한 프로토콜 대부분은 T 세포 수용체(TCR) 조작 T 세포의 생산 및 특성 분석에도 적용될 수 있다. 마지막으로 동계(syngeneic) 및 이종이식(xenograft) 피하 종양 마우스 모델 모두에서 CAR-T 세포 전달 연구를 설정하고 수행하는 방법과 치료 후 종양 조직에 대한 생체 외(ex vivo) 분석법을 설명한다.
 
 핵심어  키메라 항원 수용체(CAR), 렌티바이러스, 레트로바이러스, 형질도입, 고형암, 암, 면역치료, 입양세포전달(ACT), 유전자 공학
 
 ### 1  서론
 
-T 세포는 종양 세포 및 항원제시세포(APC) 표면에서 인간 백혈구 항원(HLA-p) 복합체(마우스의 경우 주요 조직적합성 복합체, MHC-p)에 의해 제시되는 세포 내 단백질 유래 항원 펩타이드(p)를 TCR 매개로 인식함으로써 암 감시 및 면역에서 중추적인 역할을 담당한다. TCR은 이종이량체로서 알파 사슬과 베타 사슬의 가변 영역을 통해 HLA-p와 결합하지만, 생산적인 결합 시 세포 내 신호전달은 제타 사슬을 포함하는 CD3 복합체 단백질에 의해 매개된다 (그림 1a). 반면 CAR는 세포 표면에 발현된 항원(예: 단백질, 당단백질, 강글리오시드 등)을 HLA 비의존적 방식으로 인식한다. 전형적인 2세대(2G) CAR는 scFv, 링커/힌지, 막관통 영역, 1개의 공동자극 수용체 엔도도메인(주로 CD28 또는 4-1BB), 그리고 T 세포 활성화 신호 1을 전달하는 제타 엔도도메인으로 구성된다 [1] (그림 1b). 이에 비해 3세대(3G) CAR는 둘 이상의 공동자극 엔도도메인을 포함하며, 1세대(1G) CAR는 공동자극 구성요소가 없어 체내 지속성이 떨어지기 때문에 거의 사용되지 않는다 [1].
+T 세포는 종양 세포 및 항원제시세포(APC) 표면에서 인간 백혈구 항원(HLA-p) 복합체(마우스의 경우 주요 조직적합성 복합체, MHC-p)에 의해 제시되는 세포 내 단백질 유래 항원 펩타이드(p)를 TCR 매개로 인식함으로써 암 감시 및 면역에서 중추적인 역할을 담당한다. TCR은 이종이량체로서 알파 사슬과 베타 사슬의 가변 영역을 통해 HLA-p와 결합하지만 생산적인 결합 시 세포 내 신호전달은 제타 사슬을 포함하는 CD3 복합체 단백질에 의해 매개된다 (그림 1a). 반면 CAR는 세포 표면에 발현된 항원(예: 단백질, 당단백질, 강글리오시드 등)을 HLA 비의존적 방식으로 인식한다. 전형적인 2세대(2G) CAR는 scFv, 링커/힌지, 막관통 영역, 1개의 공동자극 수용체 엔도도메인(주로 CD28 또는 4-1BB), 그리고 T 세포 활성화 신호 1을 전달하는 제타 엔도도메인으로 구성된다 [1] (그림 1b). 이에 비해 3세대(3G) CAR는 둘 이상의 공동자극 엔도도메인을 포함하며 1세대(1G) CAR는 공동자극 구성요소가 없어 체내 지속성이 떨어지기 때문에 거의 사용되지 않는다 [1].
 
 ![](images/fig_p440_1_29775.png)
 
-그림 1 T 세포 수용체와 키메라 항원 수용체 설계의 비교. (a) HLA-펩타이드 복합체와 결합하여 CD3 제타를 포함한 CD3 복합체 단백질을 통해 T 세포 신호전달을 촉발할 수 있는 T 세포 수용체(TCR). (b) 2세대(2G) CAR는 표적 항원 결합 단일사슬 가변 단편(scFv)에 링커, 막관통 도메인, 공동자극 엔도도메인 1개(신호 2 전달), T 세포 활성화 신호 1을 전달하는 CD3 제타 엔도도메인이 융합된 형태이다. 반면 1G CAR는 공동자극 엔도도메인을 포함하지 않으며, 3G CAR는 둘 이상의 공동자극 엔도도메인을 포함한다(미표시). (c) 이종이량체 ON-CAR는 수용체 사슬과 신호전달 사슬로 분리되어 종양 항원 결합이 T 세포 신호전달과 분리된다. 소분자 이량체화 유도 물질의 존재 하에서 표적 종양 항원과 결합할 때만 ON-CAR-T 세포가 활성화될 수 있다. (d) STOP-CAR의 경우 평상시에는 신호전달 사슬과 수용체 사슬이 결합되어 있으나 저분자 해리 물질을 투여하면 분리되어 기능을 중단시킬 수 있다. (e) TCR 조작 T 세포의 기능을 향상시키기 위해 공동자극 CAR를 활용할 수 있다. (f) CAR-T 세포가 면역조절 분자나 기타 수용체를 분비하도록 동시조작하여 기능을 강화할 수 있다. 또한 CAR-T 세포의 면역관문(예: TIGIT)을 녹아웃하여 기능을 높일 수도 있다(미표시). 이러한 세포들을 차세대 CAR-T 세포라 부른다.
+그림 1 T 세포 수용체와 키메라 항원 수용체 설계의 비교. (a) HLA-펩타이드 복합체와 결합하여 CD3 제타를 포함한 CD3 복합체 단백질을 통해 T 세포 신호전달을 촉발할 수 있는 T 세포 수용체(TCR). (b) 2세대(2G) CAR는 표적 항원 결합 단일사슬 가변 단편(scFv)에 링커, 막관통 도메인, 공동자극 엔도도메인 1개(신호 2 전달), T 세포 활성화 신호 1을 전달하는 CD3 제타 엔도도메인이 융합된 형태이다. 반면 1G CAR는 공동자극 엔도도메인을 포함하지 않으며 3G CAR는 둘 이상의 공동자극 엔도도메인을 포함한다(미표시). (c) 이종이량체 ON-CAR는 수용체 사슬과 신호전달 사슬로 분리되어 종양 항원 결합이 T 세포 신호전달과 분리된다. 소분자 이량체화 유도 물질의 존재 하에서 표적 종양 항원과 결합할 때만 ON-CAR-T 세포가 활성화될 수 있다. (d) STOP-CAR의 경우 평상시에는 신호전달 사슬과 수용체 사슬이 결합되어 있으나 저분자 해리 물질을 투여하면 분리되어 기능을 중단시킬 수 있다. (e) TCR 조작 T 세포의 기능을 향상시키기 위해 공동자극 CAR를 활용할 수 있다. (f) CAR-T 세포가 면역조절 분자나 기타 수용체를 분비하도록 동시조작하여 기능을 강화할 수 있다. 또한 CAR-T 세포의 면역관문(예: TIGIT)을 녹아웃하여 기능을 높일 수도 있다(미표시). 이러한 세포들을 차세대 CAR-T 세포라 부른다.
 
-CAR는 주로 αβ TCR T 세포를 조작하는 데 사용되어 왔으나, γδ T 세포 [2], 대식세포 [3], NK 세포 [4] 등에도 도입되고 있다. 기능과 안전성을 향상시키기 위한 폭넓고 혁신적인 CAR 설계들도 개발되었다. 예를 들어 CD3 제타 대신 ZAP70과 같은 대체 활성화 엔도도메인을 사용하면 CAR-T 세포의 적합도(fitness)와 일부 종양 모델에 대한 제어력이 개선되는 것으로 보고되었다 [5, 6]. 또한 본 연구진이 최근 총설에서 정리한 바와 같이 [7], 원격 제어가 가능한 ON-스위치(그림 1c) 및 OFF-스위치(그림 1d) CAR [8–12]뿐만 아니라 SynNotch (AND-게이트) CAR [14]와 같은 논리회로 기반(logic-gated) CAR [13]는 안전성을 높이고 탈진을 완화할 수 있다. 나아가 T 세포 기능을 강화하기 위해 기능이 결합된 소위 공동자극 CAR(자체적으로는 T 세포를 활성화할 수 없음)로 TCR-T 세포를 조작하는 것도 가능하다 [15] (그림 1e). 이러한 사례들은 CAR 설계 발전의 일부에 불과하다.
+CAR는 주로 αβ TCR T 세포를 조작하는 데 사용되어 왔으나 γδ T 세포 [2], 대식세포 [3], NK 세포 [4] 등에도 도입되고 있다. 기능과 안전성을 향상시키기 위한 폭넓고 혁신적인 CAR 설계들도 개발되었다. 예를 들어 CD3 제타 대신 ZAP70과 같은 대체 활성화 엔도도메인을 사용하면 CAR-T 세포의 적합도(fitness)와 일부 종양 모델에 대한 제어력이 개선되는 것으로 보고되었다 [5, 6]. 또한 본 연구진이 최근 총설에서 정리한 바와 같이 [7], 원격 제어가 가능한 ON-스위치(그림 1c) 및 OFF-스위치(그림 1d) CAR [8–12]뿐만 아니라 SynNotch (AND-게이트) CAR [14]와 같은 논리회로 기반(logic-gated) CAR [13]는 안전성을 높이고 탈진을 완화할 수 있다. 나아가 T 세포 기능을 강화하기 위해 기능이 결합된 소위 공동자극 CAR(자체적으로는 T 세포를 활성화할 수 없음)로 TCR-T 세포를 조작하는 것도 가능하다 [15] (그림 1e). 이러한 사례들은 CAR 설계 발전의 일부에 불과하다.
 
-연구를 위한 CAR의 선택(scFv 또는 다른 결합 모이어티, 링커 길이/유연성, 공동자극 엔도도메인 등 구성요소 포함)은 표적 항원의 특성(정상 조직 대비 종양 세포에서의 발현 수준 등)과 종양 모델을 포함한 여러 요인을 기반으로 결정된다. 전임상 및 임상 연구를 위해 바이러스 또는 비바이러스 엔지니어링 도구를 선택하는 것 역시 중요한 고려사항이다 [16]. 본 연구실은 CRISPR/Cas9 [17, 18], 아데닌 염기 교정(ABE) [19], 트랜스포존 기반 기법 [20] 등 비바이러스 도구를 확립해 두었으나, 연구에는 주로 레트로바이러스와 렌티바이러스를 활용하고 있으며 [21], 본 장에서 그 상세한 프로토콜을 제시한다.
+연구를 위한 CAR의 선택(scFv 또는 다른 결합 모이어티, 링커 길이/유연성, 공동자극 엔도도메인 등 구성요소 포함)은 표적 항원의 특성(정상 조직 대비 종양 세포에서의 발현 수준 등)과 종양 모델을 포함한 여러 요인을 기반으로 결정된다. 전임상 및 임상 연구를 위해 바이러스 또는 비바이러스 엔지니어링 도구를 선택하는 것 역시 중요한 고려사항이다 [16]. 본 연구실은 CRISPR/Cas9 [17, 18], 아데닌 염기 교정(ABE) [19], 트랜스포존 기반 기법 [20] 등 비바이러스 도구를 확립해 두었으나 연구에는 주로 레트로바이러스와 렌티바이러스를 활용하고 있으며 [21], 본 장에서 그 상세한 프로토콜을 제시한다.
 
 CAR-T 세포는 불응성 B 세포 림프종 및 급성 림프모구 백혈병 환자 치료에서 표준 치료법으로 자리잡았다 [22]. 초기 보고들은 CAR-T 세포가 자가항원 특이적 B 세포의 제거뿐만 아니라 표적 항원에 대해 면역 조절을 유도하는 조절 T 세포(Treg)를 통해 자가면역 질환에도 탁월한 잠재력을 지니고 있음을 시사한다 [23, 24]. 본 연구실은 암종의 대다수를 차지하며 CAR-T 세포 치료에 수많은 난관을 제시하는 비혈액암 고형암 치료용 CAR-T 세포 개발에 집중하고 있다. 난관의 예로는 종양 혈관 장벽으로 인한 제한된 이동 및 침투 [25], 불충분한 공동자극과 결합된 만성적인 항원 노출로 인해 종양 내 T 세포 탈진이 촉발되는 현상 [26] 등을 들 수 있다. 또한 고형암은 Treg, 종양 연관 대식세포(TAM), 암 연관 섬유아세포(CAF) 등의 존재로 인해 본질적으로 고도의 면역억제 환경을 형성한다. 게다가 종양 미세환경은 대개 산성화되어 있어 T 세포 신호전달과 기능을 크게 억제하며 [27], CAR-T 세포를 유지하는 데 필요한 산소와 영양분(예: 포도당)이 결핍되어 있다.
 
-고형암 제어의 장벽을 극복하기 위해 본 연구진은 CAR-T 세포의 기능을 직접 강화하거나 종양 미세환경을 재프로그래밍하여 NK 세포 및 대식세포를 포함한 내인성 면역을 동원하는 병용 [28] 또는 동시조작 전략을 개발하고 있다 [7, 29]. 특히 일부 면역조절 분자는 CAR-T 세포에 의해 상시 발현될 경우 독성을 나타낼 수 있다. 이에 따라 본 연구진은 T 세포를 형질도입하여 CAR(또는 TCR)는 상시 발현시키고, 목적 유전자는 T 세포 활성화 시 독립적으로 유도 발현시킬 수 있는 최적화된 렌티바이러스 벡터를 개발했다 [21] (그림 1f). 도입 유전자 측면에서는 포도당 흡수와 T 세포 적합도를 촉진하기 위해 고친화도 포도당 수용체 GLUT3의 강제 발현 [30], 대식세포에 의한 식세포작용을 촉진하기 위한 CD47(여러 종양에서 상향 조절되는 'don't eat me' 신호) 디코이(decoy) [31], 그리고 IL-2 변이체 [32], 경보 사이토카인 IL-33 [33], IL-15 [35]를 비롯한 다양한 사이토카인을 탐색해 왔다.
+고형암 제어의 장벽을 극복하기 위해 본 연구진은 CAR-T 세포의 기능을 직접 강화하거나 종양 미세환경을 재프로그래밍하여 NK 세포 및 대식세포를 포함한 내인성 면역을 동원하는 병용 [28] 또는 동시조작 전략을 개발하고 있다 [7, 29]. 특히 일부 면역조절 분자는 CAR-T 세포에 의해 상시 발현될 경우 독성을 나타낼 수 있다. 이에 따라 본 연구진은 T 세포를 형질도입하여 CAR(또는 TCR)는 상시 발현시키고 목적 유전자는 T 세포 활성화 시 독립적으로 유도 발현시킬 수 있는 최적화된 렌티바이러스 벡터를 개발했다 [21] (그림 1f). 도입 유전자 측면에서는 포도당 흡수와 T 세포 적합도를 촉진하기 위해 고친화도 포도당 수용체 GLUT3의 강제 발현 [30], 대식세포에 의한 식세포작용을 촉진하기 위한 CD47(여러 종양에서 상향 조절되는 'don't eat me' 신호) 디코이(decoy) [31], 그리고 IL-2 변이체 [32], 경보 사이토카인 IL-33 [33], IL-15 [35]를 비롯한 다양한 사이토카인을 탐색해 왔다.
 
-일반적으로 본 연구진은 엔지니어링 전략을 인간 및 마우스 T 세포 모두에서 검증하는 것을 목표로 한다. 포괄적인 시험관 내 실험에 이어 인간 CAR-T 세포는 면역결핍 마우스(예: NOD scid gamma, NSG)를 이용한 이종이식 종양 모델에서 평가하고, 마우스 CAR-T 세포는 면역적격 마우스(예: C57BL/6)를 이용한 동계 종양 모델에서 평가한다. 동계 종양 모델 연구의 중요성은 종양 미세환경이 CAR-T 세포에 미치는 영향과 그 역의 상호작용을 온전히 규명할 수 있다는 데 있다. 본 연구진은 Lanitis 등에 기술되고 [35] 본 장에도 제시된 바와 같이, 입양세포전달 연구를 위한 마우스 T 세포 레트로바이러스 형질도입 및 증식을 최적화하는 데 상당한 노력을 기울여 왔다. 바이러스 생산부터 생체 내 실험에 이르는 본 장의 방법들이 (그림 2) CAR-T 세포 공학 연구자들에게 유용한 지침이 되고, 환자를 위한 개선된 치료법 개발에 기여하기를 기대한다.
+일반적으로 본 연구진은 엔지니어링 전략을 인간 및 마우스 T 세포 모두에서 검증하는 것을 목표로 한다. 포괄적인 시험관 내 실험에 이어 인간 CAR-T 세포는 면역결핍 마우스(예: NOD scid gamma, NSG)를 이용한 이종이식 종양 모델에서 평가하고 마우스 CAR-T 세포는 면역적격 마우스(예: C57BL/6)를 이용한 동계 종양 모델에서 평가한다. 동계 종양 모델 연구의 중요성은 종양 미세환경이 CAR-T 세포에 미치는 영향과 그 역의 상호작용을 온전히 규명할 수 있다는 데 있다. 본 연구진은 Lanitis 등에 기술되고 [35] 본 장에도 제시된 바와 같이, 입양세포전달 연구를 위한 마우스 T 세포 레트로바이러스 형질도입 및 증식을 최적화하는 데 상당한 노력을 기울여 왔다. 바이러스 생산부터 생체 내 실험에 이르는 본 장의 방법들이 (그림 2) CAR-T 세포 공학 연구자들에게 유용한 지침이 되고 환자를 위한 개선된 치료법 개발에 기여하기를 기대한다.
 
 ![](images/fig_p442_1_29928.png)
 
@@ -13172,7 +13159,7 @@ T 세포 배양 및 유지
 
 1. 표적 세포.
 
-종양 세포의 준비 및 
+종양 세포의 준비 및
 접종
 
 2. 세포 표면 마커를 보존하는 세포 해리액(cell dissociation solution).
@@ -13191,14 +13178,14 @@ T 세포 배양 및 유지
 
 9. 캘리퍼(수동 또는 디지털).
 
-캘리퍼 측정을 통한 
+캘리퍼 측정을 통한
 종양 성장 모니터링
 
 10. 그래프 작성 소프트웨어 (예: GraphPad Prism).
 
 11. 생체발광 이미징 장치.
 
-생체발광 이미징을 통한 
+생체발광 이미징을 통한
 종양 성장 모니터링
 
 12. d-루시페린 기질 (예: PerkinElmer).
@@ -13211,15 +13198,15 @@ T 세포 배양 및 유지
 
 1. Microsoft Excel 소프트웨어.
 
-2.5.2 CAR-T 세포 연구를 
+2.5.2 CAR-T 세포 연구를
 위한 마우스 군 배정
 
-2.5.3 CAR-T 세포 
+2.5.3 CAR-T 세포
 주입 매개변수 결정
 
 1. 마우스.
 
-CAR-T 세포 용량 
+CAR-T 세포 용량
 선택
 
 2. 표적 세포.
@@ -13256,7 +13243,7 @@ CAR-T 세포 용량
 1. 멸균 수술 도구.
 
 ### 2.5.5 생체 외 분석:
-후속 분석을 위한 
+후속 분석을 위한
 조직 처리
 
 2. 분리된 마우스 조직.
@@ -13337,7 +13324,7 @@ CAR-T 세포 용량
 10. FACS 분류기(sorter).
 
 ### 2.5.8 생체 외 분석:
-후속 분석을 위한 
+후속 분석을 위한
 혈액 처리
 
 1. 무코팅 수혈 튜브 또는 겔 기반 장벽 튜브.
@@ -13361,8 +13348,8 @@ CAR-T 세포 용량
 1. 완전 RPMI (Sect. 2: Media and buffers 참조).
 
 ### 2.5.9 생체 외 분석:
-포르말린 고정 파라핀 
-포매(FFPE) 조직의 
+포르말린 고정 파라핀
+포매(FFPE) 조직의
 면역형광 염색
 
 2. 얼음.
@@ -13410,7 +13397,7 @@ CAR-T 세포 용량
 1. 완전 RPMI (Sect. 2: Media and buffers 참조).
 
 ### 2.5.10 생체 외 분석:
-동결 조직(Fresh-Frozen)의 
+동결 조직(Fresh-Frozen)의
 면역형광 염색
 
 2. 얼음.
@@ -13483,13 +13470,13 @@ o 전달 플라스미드: 22 µg
 
 7. 형질주입 배지 + DNA 혼합액을 실온에서 30분간 인큐베이션한다.
 
-8. HEK293T 플라스크에서 배양 배지를 제거하고, 플라스크당 3 ml의 형질주입 배지 + DNA 혼합액을 조심스럽게 첨가한다. 용액이 플라스크 내에 골고루 퍼지도록 실온에서 1분간 정치한다.
+8. HEK293T 플라스크에서 배양 배지를 제거하고 플라스크당 3 ml의 형질주입 배지 + DNA 혼합액을 조심스럽게 첨가한다. 용액이 플라스크 내에 골고루 퍼지도록 실온에서 1분간 정치한다.
 
-9. 플라스크당 총 부피가 16.5 ml가 되도록 완전 RPMI를 조심스럽게 첨가하고, 바이러스 수확 전까지 37 °C에서 48시간 동안 배양한다 (참고 3 참조).
+9. 플라스크당 총 부피가 16.5 ml가 되도록 완전 RPMI를 조심스럽게 첨가하고 바이러스 수확 전까지 37 °C에서 48시간 동안 배양한다 (참고 3 참조).
 
-10. 형질주입 후 48시간째에 바이러스 상층액을 수거하며, 플라스크 2개 분량의 상층액을 각 50 ml 튜브에 합친다 (튜브당 총 33 ml).
+10. 형질주입 후 48시간째에 바이러스 상층액을 수거하며 플라스크 2개 분량의 상층액을 각 50 ml 튜브에 합친다 (튜브당 총 33 ml).
 
-4일 차 - 48시간 바이러스 
+4일 차 - 48시간 바이러스
 상층액 수거 및 농축:
 
 11. 0.45 µm 필터를 통해 초원심분리 튜브로 바이러스 상층액을 직접 여과한다.
@@ -13532,9 +13519,9 @@ o 전달 플라스미드: 22 µg
 
 13. CAR 검출용 항체가 포함된 인간 Fc 차단 용액 10~25 µl(제조사 권장 농도 또는 사전 적정으로 결정된 농도)를 세포에 직접 첨가하고 파이페팅하여 섞는다. 4 °C에서 30분간 인큐베이션한다 (참고 9 참조).
 
-14. 10~11단계를 반복하여 세포를 세척하고, 적절한 부피의 FACS 완충액으로 재현탁한 뒤 FACS 튜브로 옮긴다.
+14. 10~11단계를 반복하여 세포를 세척하고 적절한 부피의 FACS 완충액으로 재현탁한 뒤 FACS 튜브로 옮긴다.
 
-15. 획득 직전에 제조사 지침에 따라 적절한 농도로 생사 염색 시약을 세포에 첨가하고, 필요한 경우 70 µm 필터를 통과시킨다.
+15. 획득 직전에 제조사 지침에 따라 적절한 농도로 생사 염색 시약을 세포에 첨가하고 필요한 경우 70 µm 필터를 통과시킨다.
 
 16. 샘플당 최소 5,000개의 살아있는 세포를 획득한다.
 
@@ -13560,12 +13547,12 @@ CAR 양성 세포 비율 = 50%인 경우 분율 = 0.5
 
 여기서는 인간 CD8+/CD4+ T 세포의 분리, 활성화, 형질도입 및 증식 프로토콜을 설명한다 (그림 4).
 
-3.1.3 CD8+ 및 CD4+ T 세포의 
+3.1.3 CD8+ 및 CD4+ T 세포의
 분리, 활성화 및 형질도입
 
 1. 50 ml SepMate 튜브당 기포가 생기지 않도록 주의하며 Lymphoprep 15 ml를 조심스럽게 첨가한다. 공여자 1명당(45~50 ml 혈액백 기준) 4개의 튜브를 준비한다.
 
-0일 차: T 세포 분리 및 
+0일 차: T 세포 분리 및
 활성화
 
 2. 인간 버피코트(buffy coat, 45~50 ml 전혈)를 T 세포 분리 완충액 45 ml가 미리 채워진 T75 플라스크에 옮겨 1:2로 희석하고 부드럽게 섞는다.
@@ -13584,7 +13571,7 @@ CAR 양성 세포 비율 = 50%인 경우 분율 = 0.5
 
 7. 느슨한 침전물이 흐트러지지 않도록 주의하며 상층액을 조심스럽게 제거한다 (참고 12 참조).
 
-8. 10 ml T 세포 분리 완충액으로 재현탁하고, 동일 공여자의 모든 튜브를 단일 50 ml 튜브에 합친다. T 세포 분리 완충액으로 50 ml까지 채운다.
+8. 10 ml T 세포 분리 완충액으로 재현탁하고 동일 공여자의 모든 튜브를 단일 50 ml 튜브에 합친다. T 세포 분리 완충액으로 50 ml까지 채운다.
 
 9. 6단계를 반복하고 튜브당 50 ml T 세포 분리 완충액으로 재현탁한다.
 
@@ -13594,16 +13581,16 @@ CAR 양성 세포 비율 = 50%인 경우 분율 = 0.5
 
 12. 제조사 지침에 따라 StemCell Technologies의 적절한 음성 선별 키트를 사용하여 CD8+/CD4+ T 세포 분리를 진행한다.
 
-13. 분리 후 T 세포를 계수하여 필요한 수의 CD8+/CD4+ 세포를 취하고, 비드:세포 비율을 2:1로 하여 항-CD3/CD28 Dynabeads를 첨가한다.
+13. 분리 후 T 세포를 계수하여 필요한 수의 CD8+/CD4+ 세포를 취하고 비드:세포 비율을 2:1로 하여 항-CD3/CD28 Dynabeads를 첨가한다.
 
-14. 250 × g에서 5분간 원심분리하고, 50 U/ml IL-2가 보충된 완전 RPMI로 세포 농도를 1 × 10⁶ cells/ml로 맞추어 재현탁한다.
+14. 250 × g에서 5분간 원심분리하고 50 U/ml IL-2가 보충된 완전 RPMI로 세포 농도를 1 × 10⁶ cells/ml로 맞추어 재현탁한다.
 
 15. 48-웰 플레이트의 웰당 250,000~500,000개의 세포를 분주하고 37 °C에서 24시간 동안 배양한다.
 
 단일 렌티바이러스 형질도입:
 
 0일 차~3일 차: 렌티-/
-레트로바이러스 단일 또는 
+레트로바이러스 단일 또는
 이중 형질도입:
 
 • 1일 차 — 렌티바이러스 형질도입
@@ -13661,7 +13648,7 @@ RetroNectin 코팅
 
 배지 + IL-2 첨가
 
-T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 있으나, non-TC 처리 플레이트에서 장기간 배양하면 생존율이 감소할 수 있다. 더 높은 생존율이 필요한 경우, 스피노큘레이션 다음 날 2배 부피의 완전 RPMI + IL-2를 첨가하기 전에 RetroNectin에서 T 세포를 수확할 수 있다(아래 5일 차: RetroNectin에서 T 세포 수확 및 항-CD3/CD28 Dynabeads 제거 참조). 그렇지 않다면 비드 제거와 동시에 5일 차에 수확해도 무방하다.
+T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 있으나 non-TC 처리 플레이트에서 장기간 배양하면 생존율이 감소할 수 있다. 더 높은 생존율이 필요한 경우, 스피노큘레이션 다음 날 2배 부피의 완전 RPMI + IL-2를 첨가하기 전에 RetroNectin에서 T 세포를 수확할 수 있다(아래 5일 차: RetroNectin에서 T 세포 수확 및 항-CD3/CD28 Dynabeads 제거 참조). 그렇지 않다면 비드 제거와 동시에 5일 차에 수확해도 무방하다.
 
 31. 스피노큘레이션 다음 날, 최종 농도 50 U/ml의 IL-2가 보충된 완전 RPMI를 기존 배양액의 2배 부피로 첨가한다.
 
@@ -13669,7 +13656,7 @@ T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 �
 
 활성화 유도성 프로모터(예: 6×NFAT)의 제어 하에 관심 유전자를 암호화하는 구조체로 형질도입된 T 세포의 경우, 입양 세포 전이(ACT) 전에 도입 유전자 화물의 발현을 방지하기 위해 3일 차에 Dynabeads를 제거할 수 있다([31]에 기술됨) (참고 18 참조). 그렇지 않은 경우 5일 차에 비드를 제거할 수 있다.
 
-5일 차: RetroNectin에서 T 세포 
+5일 차: RetroNectin에서 T 세포
 수확 및 CD3/CD28 Dynabeads 제거
 
 33. 강하게 파이페팅하여 RetroNectin에서 T 세포를 떼어낸다.
@@ -13698,7 +13685,7 @@ T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 �
 
 형질도입 효율(TE)은 비드 제거 후 2일째부터 평가할 수 있다. 에피솜 DNA의 일시적 발현으로 인한 위-형질도입(pseudo-transduction) 검출을 방지하기 위해 안정화된(rested) T 세포를 TE 평가에 사용해야 한다. TE는 발현된 CAR 구조체에 특이적인 항체(또는 비오틴화/형광 표지된 재조합 표적 종양 항원)를 사용하여 유세포 분석법으로 평가할 수 있다:
 
-형질도입 효율 평가를 위한 
+형질도입 효율 평가를 위한
 유세포 분석법
 
 41. 완전 RPMI에서 세포를 수확하여 96-웰 V-바닥 플레이트로 옮긴다. 포함해야 할 세포 대조군은 다음과 같다:
@@ -13729,9 +13716,9 @@ T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 �
 
 50. 샘플당 최소 5,000개의 살아있는 세포를 획득한다. 비감염 대조군 샘플을 사용하여 배경 염색 수준을 확인하고 유세포 분석 게이트를 설정한다. CAR 양성 T 세포의 비율(%)을 결정한다.
 
-51. 세포는 비드 제거 후 최소 2~3일이 지난 뒤에야 기능 분석에 사용할 수 있다. 신선한 IL-7 및 IL-15를 첨가한 후 24시간 이내에는 기능 분석을 수행하지 않는 것이 좋다. 배양 기간이 길어지면 T 세포의 적합도(fitness)와 생존율이 저하될 수 있으며, 공여자 간에 높은 변이성이 관찰될 수 있다.
+51. 세포는 비드 제거 후 최소 2~3일이 지난 뒤에야 기능 분석에 사용할 수 있다. 신선한 IL-7 및 IL-15를 첨가한 후 24시간 이내에는 기능 분석을 수행하지 않는 것이 좋다. 배양 기간이 길어지면 T 세포의 적합도(fitness)와 생존율이 저하될 수 있으며 공여자 간에 높은 변이성이 관찰될 수 있다.
 
-마우스 T 세포 공학의 경우 렌티바이러스에서 낮은 TE가 관찰되었기 때문에 레트로바이러스를 사용한다. 마우스 CAR-T 세포의 레트로바이러스 형질도입은 이전에 Lanitis 등의 연구 [35]에서 최적화되었으며, 해당 방법은 아래에 상세히 설명되어 있다.
+마우스 T 세포 공학의 경우 렌티바이러스에서 낮은 TE가 관찰되었기 때문에 레트로바이러스를 사용한다. 마우스 CAR-T 세포의 레트로바이러스 형질도입은 이전에 Lanitis 등의 연구 [35]에서 최적화되었으며 해당 방법은 아래에 상세히 설명되어 있다.
 
 #### 3.2 CAR 암호화 레트로바이러스를 이용한 마우스 T 세포의 형질도입
 
@@ -13744,7 +13731,7 @@ T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 �
 
 2. 다음 단계로 넘어가기 전 Phoenix-Eco 플라스크의 밀집도가 70%~80%인지 확인한다.
 
-2일 차: Phoenix-Eco 세포의 
+2일 차: Phoenix-Eco 세포의
 형질주입
 
 3. 50 ml 튜브에 플라스크당 Turbofect 형질주입 시약 110 µl와 Opti-MEM 3 ml 비율로 천천히 섞어 형질주입 배지를 준비한다. 부드럽게 섞은 뒤 실온에서 최소 5분간 인큐베이션한다.
@@ -13755,23 +13742,23 @@ T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 �
 
 • 관심 플라스미드(형질주입 등급 플라스미드 DNA) 21.4 µg
 
-5. DNA 혼합액에 형질주입 배지 약 0.7 ml(T150 플라스크당)를 넣고, DNA 침전을 방지하기 위해 이 형질주입 배지 + DNA 혼합액(DNA 혼합액 부피를 포함한 총 부피)을 즉시 형질주입 혼합액에 방울방울 다시 첨가한 다음 파이페팅하여 부드럽게 섞는다.
+5. DNA 혼합액에 형질주입 배지 약 0.7 ml(T150 플라스크당)를 넣고 DNA 침전을 방지하기 위해 이 형질주입 배지 + DNA 혼합액(DNA 혼합액 부피를 포함한 총 부피)을 즉시 형질주입 혼합액에 방울방울 다시 첨가한 다음 파이페팅하여 부드럽게 섞는다.
 
 6. 형질주입 배지 + DNA 혼합액을 실온에서 30분간 인큐베이션한다.
 
-7. Phoenix-Eco 플라스크에서 배양 배지를 제거하고, 플라스크당 3 ml의 형질주입 배지 + DNA 혼합액을 조심스럽게 첨가한다. 용액이 플라스크 내에 골고루 퍼지도록 실온에서 1분간 정치한다.
+7. Phoenix-Eco 플라스크에서 배양 배지를 제거하고 플라스크당 3 ml의 형질주입 배지 + DNA 혼합액을 조심스럽게 첨가한다. 용액이 플라스크 내에 골고루 퍼지도록 실온에서 1분간 정치한다.
 
 8. 플라스크당 완전 RPMI 30 ml를 조심스럽게 첨가하고 37 °C에서 24시간 동안 배양한다.
 
 9. 세포에서 배지를 조심스럽게 제거하고 신선한 완전 RPMI 33 ml로 교체한다.
 
-3일 차: 레트로바이러스 
+3일 차: 레트로바이러스
 배지 교체
 
 10. 바이러스를 완전 마우스 T 세포 배지에 재현탁하는 것을 제외하고는 Sect. 3.1.1에 기술된 대로 레트로바이러스 함유 상층액을 수확하고 여과 및 농축한다.
 
-4일 차 및 5일 차: 
-레트로바이러스 상층액 수거 
+4일 차 및 5일 차:
+레트로바이러스 상층액 수거
 및 농축
 
 바이러스 적정은 Sect. 3.1.2와 같이 패키징 세포(예: Phoenix-Eco 세포)를 사용하여 수행하거나 마우스 T 세포에서 직접 수행할 수 있다. 여기서는 마우스 T 세포를 직접 사용하는 적정법을 설명한다. 패키징 세포를 이용한 적정을 선호하는 경우, T 세포 형질도입을 위한 MOI는 패키징 세포와 동일한 수준의 형질도입을 T 세포에서 달성하는 데 필요한 바이러스 역가의 배수에 해당한다. 예를 들어 패키징 세포의 50%를 형질도입하는 데 필요한 바이러스 입자 수가 X이고 T 세포의 50%를 형질도입하는 데 필요한 바이러스 입자 수가 10X라면 MOI는 10이다.
@@ -13788,7 +13775,7 @@ T 세포는 RetroNectin 코팅 플레이트에서 5일 차까지 배양할 수 �
 
 5. 96-웰 플레이트에 맞게 부피를 조절하여 Sect. 3.1.3에 설명된 대로 RetroNectin 코팅 플레이트를 세척하고 차단한다.
 
-6. RetroNectin 코팅된 웰당 레트로바이러스 연속 희석액 100 µl를 첨가하고, 완전 마우스 T 세포 배지 100 µl만 넣은 대조군 웰을 포함한다.
+6. RetroNectin 코팅된 웰당 레트로바이러스 연속 희석액 100 µl를 첨가하고 완전 마우스 T 세포 배지 100 µl만 넣은 대조군 웰을 포함한다.
 
 7. 플레이트를 32 °C, 2,000 × g에서 90분간 원심분리한다.
 
@@ -13833,12 +13820,12 @@ CAR 양성 세포 비율 = 50%인 경우 분율 = 0.5
 여기서는 마우스 CD8+/CD4+ T 세포의 분리, 활성화, 레트로바이러스 형질도입 및 증식 프로토콜을 설명한다 (그림 5).
 
 ### 3.2.3 마우스 T 세포의
-분리, 활성화 및 레트로바이러스 
+분리, 활성화 및 레트로바이러스
 형질도입
 
 1. 소독된 수술 도구를 사용하여 마우스에서 비장(spleen)을 적출하고 멸균 완전 RPMI에 넣는다. 이 단계부터는 멸균 시약을 사용하여 멸균 환경에서 작업한다.
 
-0일 차: 마우스 T 세포 분리 
+0일 차: 마우스 T 세포 분리
 및 활성화
 
 2. 멸균 70 µm 세포 여과기를 50 ml 튜브에 장착하고 5 ml의 순수 RPMI(plain RPMI)로 적셔준다(prime).
@@ -13863,13 +13850,13 @@ CAR 양성 세포 비율 = 50%인 경우 분율 = 0.5
 
 10. 단일 또는 균일한 세포 현탁액을 확보하기 위해 1 ml의 T 세포 분리 완충액(또는 완전 RPMI)으로 미리 적셔둔 70 µm 세포 여과기에 세포를 통과시킨다.
 
-11. 세포 여과기를 2 ml의 T 세포 분리 완충액(또는 완전 RPMI)으로 헹구고, 여과기 바닥 면에 남아 있는 여액까지 모두 수거한다.
+11. 세포 여과기를 2 ml의 T 세포 분리 완충액(또는 완전 RPMI)으로 헹구고 여과기 바닥 면에 남아 있는 여액까지 모두 수거한다.
 
 12. 회수된 비장세포(splenocyte) 수를 계수한다.
 
-13. 5~6단계를 반복하고, CD8+ 및 CD4+ T 세포가 비장세포의 각각 약 8.3% 및 16.7%를 차지한다는 점을 고려하여 인간 T 세포에 대한 Sect. 3.1.3에 설명된 대로 원하는 T 세포 집단의 분리를 진행한다.
+13. 5~6단계를 반복하고 CD8+ 및 CD4+ T 세포가 비장세포의 각각 약 8.3% 및 16.7%를 차지한다는 점을 고려하여 인간 T 세포에 대한 Sect. 3.1.3에 설명된 대로 원하는 T 세포 집단의 분리를 진행한다.
 
-14. 분리 후 T 세포를 계수하고, 비드:세포 비율을 2:1로 하여 마우스 항-CD3/CD28 Dynabeads로 활성화한다. 배양액에 넣기 전에 마우스 T 세포 배지로 비드를 세척한다.
+14. 분리 후 T 세포를 계수하고 비드:세포 비율을 2:1로 하여 마우스 항-CD3/CD28 Dynabeads로 활성화한다. 배양액에 넣기 전에 마우스 T 세포 배지로 비드를 세척한다.
 
 15. 마우스 T 세포 배지에 50 U/ml 농도로 IL-2를 첨가하고 세포 농도를 1 × 10⁶ cells/ml로 맞춘다.
 
@@ -13881,7 +13868,7 @@ CAR 양성 세포 비율 = 50%인 경우 분율 = 0.5
 
 보통 활성화 후 24시간째에 수행한다 (활성화 후 48시간째에 수행할 수도 있음).
 
-1일 차: 마우스 T 세포의 
+1일 차: 마우스 T 세포의
 레트로바이러스 형질도입
 
 19. RetroNectin 용액을 제거하고(참고 24 참조) 웰당 0.5~1 ml의 PBS로 세척한다.
@@ -13900,14 +13887,14 @@ CAR 양성 세포 비율 = 50%인 경우 분율 = 0.5
 
 26. 강하게 피펫팅하여 RetroNectin에서 T 세포를 떼어내고 세포 수를 계수한다.
 
-3일 차: 마우스 T 세포의 
+3일 차: 마우스 T 세포의
 수확 및 증식
 
 27. 마우스 T 세포 증식 배지를 사용하여 T 세포 농도를 0.5 × 10⁶ cells/ml로 조절하고 적절한 크기의 용기에서 배양한다.
 
 28. 적절한 크기의 튜브로 세포를 옮긴다 (참고 19 참조).
 
-5일 차: 항-CD3/CD28 
+5일 차: 항-CD3/CD28
 Dynabeads 제거
 
 29. 튜브를 자석 스탠드에 꽂고 1~3분간 정치하여 자석에 인접한 튜브 벽면으로 비드가 끌려오도록 한다.
@@ -13946,7 +13933,7 @@ Dynabeads 제거
 
 • 선택 사항이지만 권장됨: FMO 대조군 (하나의 마커를 제외한 모든 마커로 염색된 세포)
 
-2. 350 × g에서 2분간 원심분리하고, 세포 배양 상층액을 버린 뒤 침전물을 250 µl FACS 완충액으로 재현탁한다.
+2. 350 × g에서 2분간 원심분리하고 세포 배양 상층액을 버린 뒤 침전물을 250 µl FACS 완충액으로 재현탁한다.
 
 3. 대조군 세포 집단의 50%를 사멸시켜 생사 판별 대조군을 만든다.
 
@@ -13962,7 +13949,7 @@ Dynabeads 제거
 
 9. 4단계를 반복한다.
 
-10. 350 × g에서 2분간 원심분리하고, 상층액을 버린 뒤 침전물을 100 µl FACS 완충액으로 재현탁한다.
+10. 350 × g에서 2분간 원심분리하고 상층액을 버린 뒤 침전물을 100 µl FACS 완충액으로 재현탁한다.
 
 11. FACS 튜브로 옮기고 필요한 경우 70 µm 필터를 통과시킨 뒤 유세포 분석기로 샘플을 분석한다. 최소 5,000개 세포를 획득한다.
 
@@ -13984,7 +13971,7 @@ Dynabeads 제거
 
 • 선택 사항이지만 권장됨: FMO 대조군 (하나의 마커를 제외한 모든 마커로 염색된 세포)
 
-2. 350 × g에서 2분간 원심분리하고, 세포 배양 상층액을 버린 뒤 침전물을 250 µl FACS 완충액으로 재현탁한다.
+2. 350 × g에서 2분간 원심분리하고 세포 배양 상층액을 버린 뒤 침전물을 250 µl FACS 완충액으로 재현탁한다.
 
 3. 대조군 세포 집단의 50%를 사멸시켜 생사 판별 대조군을 만든다.
 
@@ -14018,7 +14005,7 @@ Dynabeads 제거
 
 18. 형질도입되지 않은 T 세포 대조군 샘플을 사용하여 배경 신호를 확인하고 유세포 분석 게이트를 설정한다.
 
-T 세포가 활성화되면 증식 속도가 증가한다. 따라서 T 세포 증식률을 활성화 상태의 판독 지표로 분석할 수 있다. 증식 분석법은 분열할 때마다 희석되는 염료로 세포를 표지하는 원리로 작동하며, 강한 신호와 약한 신호는 각각 낮은 증식률과 높은 증식률을 나타낸다 (그림 6).
+T 세포가 활성화되면 증식 속도가 증가한다. 따라서 T 세포 증식률을 활성화 상태의 판독 지표로 분석할 수 있다. 증식 분석법은 분열할 때마다 희석되는 염료로 세포를 표지하는 원리로 작동하며 강한 신호와 약한 신호는 각각 낮은 증식률과 높은 증식률을 나타낸다 (그림 6).
 
 ### 3.3.3 유세포 분석 기반
 CAR-T 세포 증식 분석
@@ -14051,7 +14038,7 @@ CAR-T 세포 증식 분석
 
 12. 배양 후 350 × g에서 5분간 원심분리하여 세포와 잔해물을 침전시킨다.
 
-13. 세포와 잔해물이 없는 상층액을 새로운 96-웰 U-바닥 플레이트에 수확하고, 급속 냉동하여 -80 °C에 보관한다 (이는 분비된 사이토카인을 정량하기 위한 ELISA 또는 CBA와 같은 다른 분석에 사용할 수 있다). 세포는 96-웰 V-바닥 플레이트로 옮긴다.
+13. 세포와 잔해물이 없는 상층액을 새로운 96-웰 U-바닥 플레이트에 수확하고 급속 냉동하여 -80 °C에 보관한다 (이는 분비된 사이토카인을 정량하기 위한 ELISA 또는 CBA와 같은 다른 분석에 사용할 수 있다). 세포는 96-웰 V-바닥 플레이트로 옮긴다.
 
 14. 250 µl FACS 완충액으로 세포를 2회 세척한다.
 
@@ -14131,9 +14118,9 @@ CAR-T 세포 표현형 평가
 
 11. FACS 튜브로 옮기고 필요한 경우 70 µm 필터를 통과시킨 뒤 유세포 분석기로 샘플을 분석한다. 최소 5,000개 세포를 획득한다.
 
-12. 기억 표현형을 결정하기 위해 먼저 CD3+ 집단을 게이팅한 다음 CD4+ 및 CD8+ 하위 집합을 게이팅하고, 이어 CAR+ 하위 집합을 결정한다. 이 하위 집합들의 CD45RA 및 CCR7 발현을 평가하여 나이브(TN), 중앙 기억(TCM), 이펙터 기억(TEM) 및 말단 분화(TEMRA) T 세포의 백분율을 결정한다 (그림 7).
+12. 기억 표현형을 결정하기 위해 먼저 CD3+ 집단을 게이팅한 다음 CD4+ 및 CD8+ 하위 집합을 게이팅하고 이어 CAR+ 하위 집합을 결정한다. 이 하위 집합들의 CD45RA 및 CCR7 발현을 평가하여 나이브(TN), 중앙 기억(TCM), 이펙터 기억(TEM) 및 말단 분화(TEMRA) T 세포의 백분율을 결정한다 (그림 7).
 
-T 세포가 활성화되면 세포내 신호전달을 통해 다양한 사이토카인/케모카인이 분비되며, 이를 T 세포 활성화의 지표로 검출할 수 있다 (그림 8a). 세포내 염색은 이들 사이토카인/케모카인이 분비되기 전에 검출하지만, 특정 사이토카인/케모카인을 생성함으로써 자극(예: CD3/CD28 활성화 비드 또는 동족 항원을 발현하는 표적 세포)에 반응하는 T 세포의 백분율을 정량할 수 있다는 장점이 있다.
+T 세포가 활성화되면 세포내 신호전달을 통해 다양한 사이토카인/케모카인이 분비되며 이를 T 세포 활성화의 지표로 검출할 수 있다 (그림 8a). 세포내 염색은 이들 사이토카인/케모카인이 분비되기 전에 검출하지만 특정 사이토카인/케모카인을 생성함으로써 자극(예: CD3/CD28 활성화 비드 또는 동족 항원을 발현하는 표적 세포)에 반응하는 T 세포의 백분율을 정량할 수 있다는 장점이 있다.
 
 ### 3.3.5 사이토카인/케모카인
 생성 측정: 세포내 염색
@@ -14228,10 +14215,10 @@ ELISA 분석법은 T 세포가 세포 배양 상층액으로 분비한 사이토
 
 10. 선택한 ELISA 키트 제조사의 권장 사항에 따라 관심 사이토카인/케모카인의 농도를 결정한다.
 
-세포계측 비드 어레이(Cytometric Bead Array, CBA) 분석은 요약하면 포획 항체로 코팅된 비드를 사용하여 관심 단백질을 고정화하고, 단백질의 다른 에피토프를 인식하는 형광물질 결합 항체로 염색한 후 유세포 분석을 통해 검출하는 방식이다 (그림 8c). 서로 다른 비드 크기와 다양한 형광물질의 조합을 통해 단일 실험에서 여러 단백질을 동시에 검출할 수 있다는 점이 이 분석법의 특별한 장점이다. 사전 구성된 BD CBA 키트를 사용하거나 목적에 맞게 자체 패널을 설계할 수 있다(아래에서는 사용자 정의 패널을 사용하는 BD CBA 절차를 설명한다). 분석용 상층액은 위의 ELISA 검출에서 설명한 대로 생성할 수 있다.
+세포계측 비드 어레이(Cytometric Bead Array, CBA) 분석은 요약하면 포획 항체로 코팅된 비드를 사용하여 관심 단백질을 고정화하고 단백질의 다른 에피토프를 인식하는 형광물질 결합 항체로 염색한 후 유세포 분석을 통해 검출하는 방식이다 (그림 8c). 서로 다른 비드 크기와 다양한 형광물질의 조합을 통해 단일 실험에서 여러 단백질을 동시에 검출할 수 있다는 점이 이 분석법의 특별한 장점이다. 사전 구성된 BD CBA 키트를 사용하거나 목적에 맞게 자체 패널을 설계할 수 있다(아래에서는 사용자 정의 패널을 사용하는 BD CBA 절차를 설명한다). 분석용 상층액은 위의 ELISA 검출에서 설명한 대로 생성할 수 있다.
 
 ### 3.3.7 사이토카인/케모카인
-생성 측정: 세포계측 
+생성 측정: 세포계측
 비드 어레이
 
 1. 동결건조 바이알에서 원하는 표준품 스피어(standard sphere)를 15 ml 튜브로 옮긴다.
@@ -14240,7 +14227,7 @@ ELISA 분석법은 T 세포가 세포 배양 상층액으로 분비한 사이토
 
 2. 원하는 스톡/최고 농도 표준품 농도를 얻기 위해 2 ml의 분석 희석액(또는 제조사 지침에 따름)으로 표준품 스피어 믹스를 재구성하고 실온에서 15분간 정치한다. 이것이 분석을 위한 최고 농도 표준품(top standard)이 된다.
 
-3. 분석 희석액을 사용하여 최고 농도 표준품 용액으로부터 연속 희석액을 준비하며, 통상 최소 8단계의 1:2 연속 희석이면 충분하다. 최종 표준품(0 pg/ml)에는 분석 희석액만 사용한다.
+3. 분석 희석액을 사용하여 최고 농도 표준품 용액으로부터 연속 희석액을 준비하며 통상 최소 8단계의 1:2 연속 희석이면 충분하다. 최종 표준품(0 pg/ml)에는 분석 희석액만 사용한다.
 
 4. 표준 곡선을 작성하기 위해 각 표준품에서 50 µl씩 96-웰 V-바닥 플레이트에 2회 반복(duplicate)으로 옮긴다.
 
@@ -14256,7 +14243,7 @@ ELISA 분석법은 T 세포가 세포 배양 상층액으로 분비한 사이토
 
 9. 총 반응 수(표준품, 대조군 및 미지 샘플)를 결정한다.
 
-PE 결합 검출 항체 
+PE 결합 검출 항체
 용액 준비
 
 10. 반응당 각 PE 결합 항체(각 분석물질에 해당) 1 µl를 준비하여 PE 결합 항체 믹스와 검출 시약 희석액의 최종 부피가 50 µl가 되도록 검출 시약 희석액에 옮긴다 (예: 1개 반응, 4개 분석물질 = 4 µl PE 결합 항체를 46 µl 검출 시약 희석액에 첨가).
@@ -14271,7 +14258,7 @@ PE 결합 검출 항체
 
 15. 세척 완충액(BD CBA 키트에 제공됨) 또는 FACS 완충액으로 2회 세척한다.
 
-16. 세척 완충액 또는 FACS 완충액으로 포획 비드를 재현탁하고, 제조사 지침에 따라 미리 보정된 유세포 분석기에서 샘플 데이터를 획득한다 (참고 37 참조).
+16. 세척 완충액 또는 FACS 완충액으로 포획 비드를 재현탁하고 제조사 지침에 따라 미리 보정된 유세포 분석기에서 샘플 데이터를 획득한다 (참고 37 참조).
 
 유세포 분석 기반 세포독성 시험은 정해진 공배양 시간 후 특정 세포외 마커를 발현하는 잔여 살아있는 세포를 정량하는 과정을 포함한다 (그림 9). 생사 염료와 Annexin V와 같은 세포사멸 특이적 검출 시약을 사용하여
 
@@ -14280,7 +14267,7 @@ PE 결합 검출 항체
 
 ![](images/fig_p479_1_32255.png)
 
-그림 9 세포독성 시험. 유세포 분석 기반 세포독성 시험의 모식도. 잔여 생존 표적 세포와 T 세포를 결정할 수 있으며, 두 세포 모두 관련 세포 유형 특이적 표면 마커의 발현을 통해 식별된다. 표적 세포가 비부착성이어서 IncuCyte와 같은 이미징 플랫폼으로 쉽게 검출되지 않는 경우 이 유세포 분석 기반 세포독성 시험을 선호할 수 있다(단, IncuCyte 방법에서도 비부착성 세포주를 사용하는 것은 가능하다. 3.3.9절 참조).
+그림 9 세포독성 시험. 유세포 분석 기반 세포독성 시험의 모식도. 잔여 생존 표적 세포와 T 세포를 결정할 수 있으며 두 세포 모두 관련 세포 유형 특이적 표면 마커의 발현을 통해 식별된다. 표적 세포가 비부착성이어서 IncuCyte와 같은 이미징 플랫폼으로 쉽게 검출되지 않는 경우 이 유세포 분석 기반 세포독성 시험을 선호할 수 있다(단, IncuCyte 방법에서도 비부착성 세포주를 사용하는 것은 가능하다. 3.3.9절 참조).
 
 1. 완전 배지에서 표적 세포를 수확하고(참고 26 및 38 참조), 세포 수를 계수하여 시험에 필요한 세포 수를 취한다 (참고 27 참조).
 
@@ -14304,7 +14291,7 @@ PE 결합 검출 항체
 
 11. 배양 후 350 × g에서 5분간 원심분리하여 세포와 잔해물을 침전시킨다.
 
-12. 세포와 잔해물이 없는 상층액을 새로운 96-웰 U-바닥 플레이트에 수확하고, 급속 냉동하여 -80 °C에 보관한다 (분비된 사이토카인을 정량하기 위한 ELISA 또는 CBA와 같은 다른 시험에 사용할 수 있다). 세포는 96-웰 V-바닥 플레이트로 옮긴다.
+12. 세포와 잔해물이 없는 상층액을 새로운 96-웰 U-바닥 플레이트에 수확하고 급속 냉동하여 -80 °C에 보관한다 (분비된 사이토카인을 정량하기 위한 ELISA 또는 CBA와 같은 다른 시험에 사용할 수 있다). 세포는 96-웰 V-바닥 플레이트로 옮긴다.
 
 13. 250 µl FACS 완충액으로 세포를 2회 세척한다.
 
@@ -14324,33 +14311,33 @@ PE 결합 검출 항체
 
 21. 샘플 내 모든 살아있는 집단, 즉 단일 세포 중 살아있는 T 세포의 빈도를 추출한다. 도표화된 값은 T 세포에 기인하지 않은 세포 사멸을 보정하기 위해 종양 세포 단독 배양 시의 사멸 세포 빈도를 차감하여 보정할 수 있다 (그림 9).
 
-IncuCyte 기술은 세포 배양 플레이트 웰의 실시간 이미징과 다양한 시각적 인자의 후속 분석을 가능하게 한다. T 세포 세포독성 시험의 경우, 표적 세포를 형광 핵 염료(예: Nuclear Red)로 표지하거나, 사멸 세포가 흡수하는 형광 염료(예: Cytotox Red)를 배양 배지에 첨가한다. 이후 표적 세포를 T 세포와 공배양하고 IncuCyte 분석 알고리즘을 사용하여 시간에 따른 형광 면적(예: 총 적색 면적)을 정량한다. 이 시험법은 시간에 따른 T 세포 사멸 동역학을 모니터링하는 데 특히 유용하며, 추가적인 노력 없이도 T 세포 사멸에 대한 이미지 기반 근거를 제공한다. IncuCyte 세포독성 시험에서는 부유 세포보다 부착성 표적 세포가 선호된다. 부유 세포를 사용하는 경우 폴리-L-라이신(poly-L-lysine) 용액을 사용하여 플레이트에 표적 세포를 포획할 것을 권장한다 (그림 10).
+IncuCyte 기술은 세포 배양 플레이트 웰의 실시간 이미징과 다양한 시각적 인자의 후속 분석을 가능하게 한다. T 세포 세포독성 시험의 경우, 표적 세포를 형광 핵 염료(예: Nuclear Red)로 표지하거나, 사멸 세포가 흡수하는 형광 염료(예: Cytotox Red)를 배양 배지에 첨가한다. 이후 표적 세포를 T 세포와 공배양하고 IncuCyte 분석 알고리즘을 사용하여 시간에 따른 형광 면적(예: 총 적색 면적)을 정량한다. 이 시험법은 시간에 따른 T 세포 사멸 동역학을 모니터링하는 데 특히 유용하며 추가적인 노력 없이도 T 세포 사멸에 대한 이미지 기반 근거를 제공한다. IncuCyte 세포독성 시험에서는 부유 세포보다 부착성 표적 세포가 선호된다. 부유 세포를 사용하는 경우 폴리-L-라이신(poly-L-lysine) 용액을 사용하여 플레이트에 표적 세포를 포획할 것을 권장한다 (그림 10).
 
-3.3.9 IncuCyte 기반 
+3.3.9 IncuCyte 기반
 세포독성 시험
 
 1. 폴리-L-라이신 스톡 용액을 3차 증류수(dH2O)에 1:10으로 희석한다.
 
-폴리-L-라이신 코팅 
+폴리-L-라이신 코팅
 플레이트 준비
 
 2. 각 웰에 0.001% 폴리-L-라이신 50 µl를 첨가한다.
 
 3. 실온에서 5분간 인큐베이션한다.
 
-4. 인큐베이션 후 폴리-L-라이신 용액을 흡인하여 제거하고, 플레이트를 뚜껑을 열어 둔 채 멸균 환경에서 건조시킨다.
+4. 인큐베이션 후 폴리-L-라이신 용액을 흡인하여 제거하고 플레이트를 뚜껑을 열어 둔 채 멸균 환경에서 건조시킨다.
 
-5. 건조되면 플레이트에 표적 세포를 넣고, 작동 세포(effector cells)를 첨가하기 전에 최소 10분간 37 °C에서 배양한다.
+5. 건조되면 플레이트에 표적 세포를 넣고 작동 세포(effector cells)를 첨가하기 전에 최소 10분간 37 °C에서 배양한다.
 
 ![](images/fig_p481_1_32343.png)
 
 그림 10 IncuCyte 시험. CAR-T 세포 및 표적 종양 세포를 이용한 IncuCyte 세포독성 시험의 실험 절차 모식도
 
-6. 세포 표면 항원을 보존하는 해리액(예: Accutase)을 사용하여 표적 세포를 수확하고, 계수한 뒤 완전 배지(참고 28 참조)에서 원하는 농도(예: 12,500 cells/50 µl)로 재현탁한다 (참고 42 참조).
+6. 세포 표면 항원을 보존하는 해리액(예: Accutase)을 사용하여 표적 세포를 수확하고 계수한 뒤 완전 배지(참고 28 참조)에서 원하는 농도(예: 12,500 cells/50 µl)로 재현탁한다 (참고 42 참조).
 
 공배양물 준비
 
-7. 96-웰 평저 플레이트의 각 웰에 표적 세포를 50 µl씩 분주하며, 표적 세포 단독 조건을 포함하여 각 시험 조건별 기술적 반복군을 준비한다.
+7. 96-웰 평저 플레이트의 각 웰에 표적 세포를 50 µl씩 분주하며 표적 세포 단독 조건을 포함하여 각 시험 조건별 기술적 반복군을 준비한다.
 
 8. 표적 세포가 플레이트에 부착될 수 있도록 37 °C에서 4~5시간 동안 배양한다.
 
@@ -14360,13 +14347,13 @@ IncuCyte 기술은 세포 배양 플레이트 웰의 실시간 이미징과 다�
 
 11. 적절한 시험 플레이트 웰에 CAR-T 또는 대조군 T 세포를 100 µl씩 옮긴다.
 
-12. 완전 RPMI 5 ml에 25 µl를 희석하여 Cytotox Red 시약을 준비하고, 시험 플레이트의 웰당 50 µl씩 첨가한다.
+12. 완전 RPMI 5 ml에 25 µl를 희석하여 Cytotox Red 시약을 준비하고 시험 플레이트의 웰당 50 µl씩 첨가한다.
 
 13. 표적 세포 사멸의 양성 대조군을 준비하기 위해, 표적 세포 단독이 포함된 웰에 5% Triton 용액 50 µl를 첨가한다.
 
 14. 모든 웰의 부피를 200 µl로 맞춘다 (예: 표적 세포 단독 웰에는 완전 RPMI 50 µl 추가).
 
-15. 마지막 시약으로 약물이나 화합물을 첨가하며, 시험 플레이트의 모든 웰에서 동일한 최종 부피를 유지한다.
+15. 마지막 시약으로 약물이나 화합물을 첨가하며 시험 플레이트의 모든 웰에서 동일한 최종 부피를 유지한다.
 
 16. 플레이트를 IncuCyte 장비에 넣기 전에 기포를 제거한다.
 
@@ -14376,7 +14363,7 @@ IncuCyte 기술은 세포 배양 플레이트 웰의 실시간 이미징과 다�
 
 수년에 걸쳐 다양한 CAR-T 세포 스트레스 시험(종양 세포 재공격 시험)이 개발되었다. 스트레스 시험의 목적은 표적 세포에 반복적으로 노출되었을 때 CAR-T 세포의 지속성 및 기능성(예: 세포독성 능력, 사이토카인 분비)을 확인하는 것이다(즉, CAR-T 세포가 생체 내에서 직면하게 될 환경을 보다 잘 재현함). 여기서는 문헌 [36]을 바탕으로 연구실에서 수정 적용한 시험법을 설명한다 (그림 11).
 
-3.3.10 CAR-T 세포 체외 
+3.3.10 CAR-T 세포 체외
 스트레스 시험
 
 1. 완전 배지에서 표적 종양 세포를 수확하고(참고 26 참조), 세포 수를 계수하여 시험에 필요한 세포 수를 취한다 (참고 44 참조).
@@ -14419,11 +14406,11 @@ IncuCyte 기술은 세포 배양 플레이트 웰의 실시간 이미징과 다�
 
 #### 3.4  체내(In Vivo) CAR-T 세포 연구
 
-CAR-T 세포의 최적 이식 시점을 결정하기 위해서는 먼저 표적 종양의 성장 속도를 파악하는 것이 실용적이다. 세포주마다 성장 속도가 다르며, 동일한 세포주라도 한 동물 시설에서 다른 시설로 옮기면 달라질 수 있다(예를 들어, 마우스의 미생물군이 다를 수 있다). 따라서 직접 자신의 조건에서 성장 속도를 평가하고, 세포주가 마이코플라즈마(Mycoplasma)로 오염되지 않았는지 확인하는 것이 신중하다. 먼저 문헌과 동료를 참고하여 주입할 종양 세포의 수와 이식할 CAR-T 세포의 용량을 선택한다.
+CAR-T 세포의 최적 이식 시점을 결정하기 위해서는 먼저 표적 종양의 성장 속도를 파악하는 것이 실용적이다. 세포주마다 성장 속도가 다르며 동일한 세포주라도 한 동물 시설에서 다른 시설로 옮기면 달라질 수 있다(예를 들어, 마우스의 미생물군이 다를 수 있다). 따라서 직접 자신의 조건에서 성장 속도를 평가하고 세포주가 마이코플라즈마(Mycoplasma)로 오염되지 않았는지 확인하는 것이 신중하다. 먼저 문헌과 동료를 참고하여 주입할 종양 세포의 수와 이식할 CAR-T 세포의 용량을 선택한다.
 
 ### 3.4.1  종양 성장률 측정
 
-1.	 대상 세포주를 일반적인 방법에 따라 해동하고, 생체 내(in vivo) 사용 전에 최소 세 번의 계대 배양을 수행한다.
+1.	 대상 세포주를 일반적인 방법에 따라 해동하고 생체 내(in vivo) 사용 전에 최소 세 번의 계대 배양을 수행한다.
 
 Preparation and
 Inoculation of Tumor Cells
@@ -14461,7 +14448,7 @@ L × W
 
 11.	 종양 세포 주입 후 일수를 종양 부피와 대비하여 종양 성장 곡선을 만들 수 있다(그림 13).
 
-종양 세포주가 생물발광 마커 또는 효소(예: 반딧불이 루시퍼라아제, firefly luciferase)를 발현하는 경우, 생물발광 이미징을 통해 종양 성장을 모니터링할 수 있다. 이를 위해서는 생물발광 이미징 장치(예: IVIS)에 접근해야 한다. 생물발광 이미징에서는 많은 요인이 빛 방출에 영향을 미칠 수 있으므로, 먼저 선택한 모델에 대한 동역학 곡선을 생성하여 과학적 재현성과 정확성을 보장하는 것이 중요하다. 이 동역학 곡선은 이후 기질 주입과 이미징 사이의 최적 시간 간격을 결정하는 데 사용된다. 아래에 제시된 프로토콜은 반딧불이 루시퍼라아제의 생물발광 이미징을 위한 예시이다.
+종양 세포주가 생물발광 마커 또는 효소(예: 반딧불이 루시퍼라아제, firefly luciferase)를 발현하는 경우, 생물발광 이미징을 통해 종양 성장을 모니터링할 수 있다. 이를 위해서는 생물발광 이미징 장치(예: IVIS)에 접근해야 한다. 생물발광 이미징에서는 많은 요인이 빛 방출에 영향을 미칠 수 있으므로 먼저 선택한 모델에 대한 동역학 곡선을 생성하여 과학적 재현성과 정확성을 보장하는 것이 중요하다. 이 동역학 곡선은 이후 기질 주입과 이미징 사이의 최적 시간 간격을 결정하는 데 사용된다. 아래에 제시된 프로토콜은 반딧불이 루시퍼라아제의 생물발광 이미징을 위한 예시이다.
 
 종양 성장 모니터링
 
@@ -14481,7 +14468,7 @@ A)	 동역학 곡선 생성
 
 5.	 이후 5–10분 간격으로 동물(들)을 최대 40분까지 계속 이미징한다.
 
-6.	 이미징이 완료되면, 생물발광 신호를 가장 잘 포착하는 노출 시간을 결정하고, 해당 노출 시간의 모든 이미지를 사용하여 동역학 곡선을 작성한다(예: 20초와 60초 노출로 이미징한 경우, 20초 이미지 전체 또는 60초 이미지 전체 중 하나만 사용해야 하며, 두 가지를 혼합해서는 안 된다).
+6.	 이미징이 완료되면, 생물발광 신호를 가장 잘 포착하는 노출 시간을 결정하고 해당 노출 시간의 모든 이미지를 사용하여 동역학 곡선을 작성한다(예: 20초와 60초 노출로 이미징한 경우, 20초 이미지 전체 또는 60초 이미지 전체 중 하나만 사용해야 하며 두 가지를 혼합해서는 안 된다).
 
 7.	 동역학 곡선을 검토하고 기질 주입 후 신호가 안정적이고 최고 강도에 도달하는 시점(일반적으로 15–20분 후)을 결정한다. 이 시간 간격이 향후 실험에서 모델을 이미징하는 데 사용될 것이다.
 
@@ -14629,7 +14616,7 @@ CAR-T 세포 용량 선택
 
 •	 지역적 전달은 종양으로 이동해야 하는 전신 전달보다 더 적은 용량의 CAR-T 세포가 필요할 수 있다.
 
-일반적으로 전임상 생체 내 연구에서는 1–1000만 개의 CAR-T 세포가 전달되며, 파일럿 연구에서는 한 개 이상의 용량을 테스트하는 것이 권장된다.
+일반적으로 전임상 생체 내 연구에서는 1–1000만 개의 CAR-T 세포가 전달되며 파일럿 연구에서는 한 개 이상의 용량을 테스트하는 것이 권장된다.
 
 1.	 0일차에 초기 종양 성장 곡선으로 적절하다고 판단된 종양 세포 수를 접종한다.
 
@@ -14645,7 +14632,7 @@ CAR-T 세포 용량 선택
 
 ![](images/fig_p489_2_32866.png)
 
-그림 15 CAR-T 세포에 의한 종양 제어. 비형질도입(UTD) T 세포(주황색) 또는 저용량(초록색)·고용량(파란색) CAR-T 세포 이식 후의 이론적 종양 성장 곡선. 고용량에서는 CAR-T 세포가 20일까지 종양을 완전히 제어한다. 종양이 최종적으로 탈출하는지 확인하기 위해 연구 기간을 연장할 수 있으며, 마우스 반대쪽 옆구리에 종양 세포를 주입하여 재공격 연구를 수행할 수도 있다. CAR-T 세포 이식 후 종양에 대한 생체 외 분석(대조 종양과 비교)을 통해 이식 정착 정도와 종양 미세환경 상태를 평가하는 것도 유용할 수 있다
+그림 15 CAR-T 세포에 의한 종양 제어. 비형질도입(UTD) T 세포(주황색) 또는 저용량(초록색)·고용량(파란색) CAR-T 세포 이식 후의 이론적 종양 성장 곡선. 고용량에서는 CAR-T 세포가 20일까지 종양을 완전히 제어한다. 종양이 최종적으로 탈출하는지 확인하기 위해 연구 기간을 연장할 수 있으며 마우스 반대쪽 옆구리에 종양 세포를 주입하여 재공격 연구를 수행할 수도 있다. CAR-T 세포 이식 후 종양에 대한 생체 외 분석(대조 종양과 비교)을 통해 이식 정착 정도와 종양 미세환경 상태를 평가하는 것도 유용할 수 있다
 
 1.	 마우스를 희생시키고 조직(들)을 수집한다. 각 조직을 혈청이 포함되지 않은 배양 배지의 충분한 양에 담고 얼음 위에서 운반한다.
 
@@ -14661,7 +14648,7 @@ CAR-T 세포 용량 선택
 
 3.4.5  생체 외 분석: 후속 분석을 위한 조직 처리
 
-2.	 동결 건조된 Liberase M을 혈청이 포함되지 않은 RPMI 2 ml로 재구성하고, 15 ml 튜브로 옮겨 혈청이 포함되지 않은 RPMI로 1:5로 추가 희석한다.
+2.	 동결 건조된 Liberase M을 혈청이 포함되지 않은 RPMI 2 ml로 재구성하고 15 ml 튜브로 옮겨 혈청이 포함되지 않은 RPMI로 1:5로 추가 희석한다.
 
 3.	 새 24-웰 플레이트를 준비하여 웰당 1 ml의 희석된 Liberase M과 100 µg/ml DNAse I(참고 55 참조)를 보충한 용액을 넣거나, 필요에 따라 규모를 확대한다.
 
@@ -14701,7 +14688,7 @@ CAR-T 세포 용량 선택
 
 10.	 세포 내 염색(예: CTLA4, 그랜자임 B, 퍼포린 또는 사이토카인)을 수행하는 경우 참고 Sect. 3.3.2를 참조한다.
 
-11.	 세포를 350 × g에서 5분간 원심분리하여 침전시키고, 세포 외부 염색만 수행하는 경우 250 µl FACS 완충액으로, 세포 내부 염색을 포함하는 경우 투과화 완충액(permeabilization buffer)으로 두 번 세척한다.
+11.	 세포를 350 × g에서 5분간 원심분리하여 침전시키고 세포 외부 염색만 수행하는 경우 250 µl FACS 완충액으로, 세포 내부 염색을 포함하는 경우 투과화 완충액(permeabilization buffer)으로 두 번 세척한다.
 
 12.	 세포를 100 µl FACS 완충액에 다시 현탁시키고 FACS 튜브로 옮긴다. 필요 시 획득 전에 70 µm 필터를 통과시킨다.
 
@@ -14711,7 +14698,7 @@ CAR-T 세포 용량 선택
 
 그림 16 생체 외 조직 분석. 종양을 보유한 마우스에 CAR-T 세포를 이식한 후 생체 외 조직 분석의 실험 절차 모식도
 
-FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 필요하므로, 분류 시간은 가능한 한 최소화되어야 한다. 또는 세포 분류를 완전히 생략하고 자기 비드 기반 키트(magnetic bead-based kits)로 관심 집단을 농축할 수 있다. 쥐 조직에서 입양적으로 이식된 인간 T 세포를 농축하기 위한 다양한 키트가 있다. 이러한 키트는 하류 분석에 필요한 에피토프를 가리거나 T 세포 활성화를 유발할 수 있는 표면 발현 T 세포 수용체(TCR, T cell receptor)를 표적으로 하지 않아야 한다. 인간 CD45 농축 키트는 이러한 기준을 충족하며, EasySep Release Human CD45 Positive Selection Kit는 농축된 집단에서 비드 제거가 가능하다는 장점이 있다. 또한 이 키트는 선택 컬럼의 사용에 의존하지 않으므로, 컬럼의 막힘으로 인한 세포 손실을 방지할 수 있다. 원하는 집단을 농축한 후, 세포는 직접 하류 응용으로 처리하거나 원하는 표면 마커를 사용하여 추가로 FACS 분류할 수 있다. RNA 품질이 중요한 전사체 분석과 같은 민감한 접근법에서는 세포를 얼음 위에 유지하고 실험 절차를 가능한 한 빠르게 진행해야 한다.
+FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 필요하므로 분류 시간은 가능한 한 최소화되어야 한다. 또는 세포 분류를 완전히 생략하고 자기 비드 기반 키트(magnetic bead-based kits)로 관심 집단을 농축할 수 있다. 쥐 조직에서 입양적으로 이식된 인간 T 세포를 농축하기 위한 다양한 키트가 있다. 이러한 키트는 하류 분석에 필요한 에피토프를 가리거나 T 세포 활성화를 유발할 수 있는 표면 발현 T 세포 수용체(TCR, T cell receptor)를 표적으로 하지 않아야 한다. 인간 CD45 농축 키트는 이러한 기준을 충족하며 EasySep Release Human CD45 Positive Selection Kit는 농축된 집단에서 비드 제거가 가능하다는 장점이 있다. 또한 이 키트는 선택 컬럼의 사용에 의존하지 않으므로 컬럼의 막힘으로 인한 세포 손실을 방지할 수 있다. 원하는 집단을 농축한 후, 세포는 직접 하류 응용으로 처리하거나 원하는 표면 마커를 사용하여 추가로 FACS 분류할 수 있다. RNA 품질이 중요한 전사체 분석과 같은 민감한 접근법에서는 세포를 얼음 위에 유지하고 실험 절차를 가능한 한 빠르게 진행해야 한다.
 
 3.4.7	 생체 외 분석:
 해리된 조직의 형광 활성화 세포 분류(FACS)
@@ -14728,7 +14715,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 4.	 혈청(상층액)을 수집하고 직접 분석(예: ELISA, CBA 등)에 사용하거나 드라이 아이스에서 급속 동결하여 −80°C에 보관한다.
 
-또는 혈액을 젤 기반 세포 장벽이 포함된 튜브(예: BD microtainer 튜브)에 직접 수집하고 제조사의 지침에 따라 즉시 원심분리할 수 있다. 튜브 내 젤 물질은 세포와 혈청 사이의 물리적 장벽 역할을 하며, 원심분리 후 혈청(상층액)을 수집하여 즉시 사용하거나 나중에 사용할 수 있다.
+또는 혈액을 젤 기반 세포 장벽이 포함된 튜브(예: BD microtainer 튜브)에 직접 수집하고 제조사의 지침에 따라 즉시 원심분리할 수 있다. 튜브 내 젤 물질은 세포와 혈청 사이의 물리적 장벽 역할을 하며 원심분리 후 혈청(상층액)을 수집하여 즉시 사용하거나 나중에 사용할 수 있다.
 
 혈장(plasma)이 필요하고/또는 전혈 세포 염색이 필요한 경우:
 
@@ -14746,7 +14733,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 11.	 하류 염색을 진행한다.
 
-1.	 마우스를 희생시키고 관심 있는 장기를 수집한다. 장기를 덮을 정도의 완전 RPMI가 담긴 접시/튜브에 장기를 담고, 마우스 시설에서 운반하는 동안 샘플을 얼음 위에 유지한다.
+1.	 마우스를 희생시키고 관심 있는 장기를 수집한다. 장기를 덮을 정도의 완전 RPMI가 담긴 접시/튜브에 장기를 담고 마우스 시설에서 운반하는 동안 샘플을 얼음 위에 유지한다.
 
 3.4.9  생체 외 분석: 포르말린 고정 파라핀 포매(FFPE) 조직의 면역형광 염색
 
@@ -14788,7 +14775,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 18.	 절편을 PBS 단독으로 한 번 세척한다.
 
-19.	 절편이 직접 닿지 않도록 최대한 건조시키고, 4–8 µl의 마운팅 매체를 추가한 후 절편 위에 커버슬립을 올린다.
+19.	 절편이 직접 닿지 않도록 최대한 건조시키고 4–8 µl의 마운팅 매체를 추가한 후 절편 위에 커버슬립을 올린다.
 
 20.	 슬라이드를 실온에서 30–60분간 건조시킨다.
 
@@ -14800,7 +14787,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 2.	 장기를 크리오몰드(cryomold) 안에 놓고 OCT 매체로 부드럽게 덮는다. 이때 기포가 생기지 않도록 주의한다.
 
-3.	 크리오몰드를 드라이 아이스 위에 올려 동결을 시작하고, −20°C로 옮겨 동결을 완료하고 보관한다.
+3.	 크리오몰드를 드라이 아이스 위에 올려 동결을 시작하고 −20°C로 옮겨 동결을 완료하고 보관한다.
 
 4.	 −15에서 −23°C 사이로 설정된 크리오스탯(cryostat)을 사용하여 5–20 µm 절편을 절단하고 현미경 슬라이드에 직접 해동하여 부착한다(참고 64 참조).
 
@@ -14810,7 +14797,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 7.	 절편을 PBS로 5분씩 세 번 세척하여 OCT를 제거한다.
 
-선택 사항: 절편을 4% 파라포름알데히드/에탄올/아세톤으로 고정할 수 있다. 고정은 항원 회수가 필요한 에피토프 마스킹을 유발할 수 있으나, 항원 회수 프로토콜은 일반적으로 크리오스탯 절단 절편에는 너무 강하다는 점을 유의해야 한다.
+선택 사항: 절편을 4% 파라포름알데히드/에탄올/아세톤으로 고정할 수 있다. 고정은 항원 회수가 필요한 에피토프 마스킹을 유발할 수 있으나 항원 회수 프로토콜은 일반적으로 크리오스탯 절단 절편에는 너무 강하다는 점을 유의해야 한다.
 
 8.	 5% 정상 혈청(참고 62 참조)과 0.5% Triton X-100을 1× PBS에 추가하여 IFB를 준비한다.
 
@@ -14830,7 +14817,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 16.	 절편을 PBS 단독으로 한 번 세척한다.
 
-17.	 절편이 직접 닿지 않도록 최대한 건조시키고, 마운팅 매체 한 방울을 추가한 후 절편 위에 커버슬립을 올린다.
+17.	 절편이 직접 닿지 않도록 최대한 건조시키고 마운팅 매체 한 방울을 추가한 후 절편 위에 커버슬립을 올린다.
 
 18.	 슬라이드를 실온에서 30–60분간 건조시킨다.
 
@@ -14840,7 +14827,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 ### 4  참고(Notes)
 
-1. 항체 데이터시트에 항원 복원 방법이 명시되어 있는 경우 해당 방법을 사용해야 하며, 그렇지 않은 경우 최적의 복원 방법을 실험적으로 결정해야 한다. 열 유도 항원 복원과 효소적 항원 복원의 예시는 Abcam 웹사이트(https://www.abcam.com/protocols/ihc-antigen-retrieval-protocol)에 제공되어 있다.
+1. 항체 데이터시트에 항원 복원 방법이 명시되어 있는 경우 해당 방법을 사용해야 하며 그렇지 않은 경우 최적의 복원 방법을 실험적으로 결정해야 한다. 열 유도 항원 복원과 효소적 항원 복원의 예시는 Abcam 웹사이트(https://www.abcam.com/protocols/ihc-antigen-retrieval-protocol)에 제공되어 있다.
 
 2. 렌티바이러스와 레트로바이러스의 이중 형질도입 시에는 바이러스 외피 단백질이 각자의 세포 표면 수용체에 대해 경쟁하는 것을 방지하기 위해 서로 다른 외피 플라스미드를 사용한다. 렌티바이러스와 레트로바이러스는 각각 VSVG 및 RD114 외피 단백질로 패키징된다. 단일 레트로바이러스 형질도입의 경우 두 패키징 플라스미드가 동등하게 효율적이므로 어느 쪽이든 사용할 수 있다.
 
@@ -14850,11 +14837,11 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 5. 배양 후 원하는 세포 밀집도(confluency)는 50%이다. 이를 달성하기 위해 세포 성장 속도를 바탕으로 분주할 정확한 세포 수를 연구자가 직접 결정해야 할 수 있다.
 
-6. 연속 희석 시에는 웰마다 팁을 교체할 것을 권장한다. 연속 희석은 최소 2회 반복(duplicate)으로 준비해야 한다. 각 바이러스의 희석 배수는 연구자가 결정해야 하며, 이는 바이러스 생산 효율에 크게 좌우된다.
+6. 연속 희석 시에는 웰마다 팁을 교체할 것을 권장한다. 연속 희석은 최소 2회 반복(duplicate)으로 준비해야 한다. 각 바이러스의 희석 배수는 연구자가 결정해야 하며 이는 바이러스 생산 효율에 크게 좌우된다.
 
 7. 감염은 2회 또는 3회 반복으로 준비해야 한다. 정확한 감염 방법은 연구자의 표준 프로토콜에 따라 조정할 수 있다.
 
-8. 4일 차까지 세포는 90%~100% 밀집도에 도달해야 한다. 웰이 지나치게 과밀한 경우 1단계에서 웰당 분주하는 초기 세포 수를 이에 맞추어 줄여야 한다. 또한 세포 표면에 발현된 서로 다른 CAR 분자의 해리 용액에 대한 민감도가 다를 수 있으므로, 트립신-EDTA 대신 세포 표면의 CAR을 보존할 수 있는 다른 효소적 또는 비효소적 해리 용액을 사용할 수 있다.
+8. 4일 차까지 세포는 90%~100% 밀집도에 도달해야 한다. 웰이 지나치게 과밀한 경우 1단계에서 웰당 분주하는 초기 세포 수를 이에 맞추어 줄여야 한다. 또한 세포 표면에 발현된 서로 다른 CAR 분자의 해리 용액에 대한 민감도가 다를 수 있으므로 트립신-EDTA 대신 세포 표면의 CAR을 보존할 수 있는 다른 효소적 또는 비효소적 해리 용액을 사용할 수 있다.
 
 9. 항체 염색은 연구자의 표준 프로토콜에 따라 조정할 수 있다. (1차) 항-CAR 항체가 형광물질과 직접 접합되어 있지 않은 경우, 후속 단계에서 세포를 2차 항체와 함께 인큐베이션할 수 있다.
 
@@ -14864,17 +14851,17 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 12. 상층액은 부드럽게 따라내거나 피펫으로 조심스럽게 제거할 수 있다. 침전물이 흐트러지지 않도록 주의하면서 가능한 한 많은 상층액을 제거해야 한다. 침전물을 보존하기 위해 소량의 상층액이 남아 있는 것은 무방하다.
 
-13. 활성화 후 5일 차에 비드를 제거할 때까지 배양 T 세포를 48-웰 플레이트에서 유지하는 것이 최적의 T 세포 증식에 중요하며, 여러 웰을 모아 더 큰 용기에서 배양하면 성장이 둔화됨을 확인하였다. 개별 연구자는 이 단계를 자신의 표준 프로토콜에 맞게 조정해야 할 수 있다.
+13. 활성화 후 5일 차에 비드를 제거할 때까지 배양 T 세포를 48-웰 플레이트에서 유지하는 것이 최적의 T 세포 증식에 중요하며 여러 웰을 모아 더 큰 용기에서 배양하면 성장이 둔화됨을 확인하였다. 개별 연구자는 이 단계를 자신의 표준 프로토콜에 맞게 조정해야 할 수 있다.
 
-14. RetroNectin 코팅은 레트로바이러스 형질도입 당일 실온 또는 37 °C에서 2시간 동안 인큐베이션하여 수행할 수도 있으나, 4 °C에서 하룻밤 동안 코팅하는 것이 더 바람직하다. 본 프로토콜에서는 더 큰 용기 대신 48-웰 플레이트를 사용하는 것이 높은 형질도입 효율을 얻는 중요한 단계임을 확인하였다. 그러나 연구자는 자신의 표준 프로토콜을 바탕으로 이 단계를 최적화해야 할 수 있다.
+14. RetroNectin 코팅은 레트로바이러스 형질도입 당일 실온 또는 37 °C에서 2시간 동안 인큐베이션하여 수행할 수도 있으나 4 °C에서 하룻밤 동안 코팅하는 것이 더 바람직하다. 본 프로토콜에서는 더 큰 용기 대신 48-웰 플레이트를 사용하는 것이 높은 형질도입 효율을 얻는 중요한 단계임을 확인하였다. 그러나 연구자는 자신의 표준 프로토콜을 바탕으로 이 단계를 최적화해야 할 수 있다.
 
 15. VSV-G로 패키징된 렌티바이러스를 이용한 렌티바이러스 형질도입의 최적 시간대는 T 세포 활성화 후 18~22시간으로 관찰되었다.
 
-16. 렌티바이러스를 T 세포에 첨가하기 전에 Lentiboost와 미리 혼합할 수도 있으나, 신속한 조작과 바이러스-Lentiboost 혼합물의 즉각적인 세포 전달을 권장한다.
+16. 렌티바이러스를 T 세포에 첨가하기 전에 Lentiboost와 미리 혼합할 수도 있으나 신속한 조작과 바이러스-Lentiboost 혼합물의 즉각적인 세포 전달을 권장한다.
 
-17. RD114로 패키징된 레트로바이러스의 경우 형질도입 시간대가 더 넓게 나타났으며, 24시간과 48시간 레트로바이러스 형질도입 간에 유사한 효율이 관찰되었으므로 프로토콜을 이에 맞추어 조정할 수 있다. 코팅된 플레이트에서 남은 과량의 RetroNectin은 회수하여 4 °C에 보관하고 최대 3회까지 재사용할 수 있으며, 그 이상 재사용하면 형질도입 효율이 감소할 수 있다. 23~26단계를 진행하는 동안 RetroNectin 코팅 웰이 마르지 않도록 주의해야 한다.
+17. RD114로 패키징된 레트로바이러스의 경우 형질도입 시간대가 더 넓게 나타났으며 24시간과 48시간 레트로바이러스 형질도입 간에 유사한 효율이 관찰되었으므로 프로토콜을 이에 맞추어 조정할 수 있다. 코팅된 플레이트에서 남은 과량의 RetroNectin은 회수하여 4 °C에 보관하고 최대 3회까지 재사용할 수 있으며 그 이상 재사용하면 형질도입 효율이 감소할 수 있다. 23~26단계를 진행하는 동안 RetroNectin 코팅 웰이 마르지 않도록 주의해야 한다.
 
-18. 3일 차에 비드를 제거하면 비드를 나중에 제거하는 것에 비해 T 세포 증식률이 낮아질 수 있으나, 배양 증식 단계 동안 프로모터의 누출(leakiness)을 현저히 줄일 수 있다.
+18. 3일 차에 비드를 제거하면 비드를 나중에 제거하는 것에 비해 T 세포 증식률이 낮아질 수 있으나 배양 증식 단계 동안 프로모터의 누출(leakiness)을 현저히 줄일 수 있다.
 
 19. 한 조건당 여러 웰이 있는 경우 이들 웰을 더 큰 15 ml 또는 50 ml 튜브에 모은 후 적절한 자석 스탠드에 놓을 수 있다.
 
@@ -14884,15 +14871,15 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 22. 다양한 배양 용기에 대해 플레이트 표면적 cm2당 4~20 µg에 해당하는 부피를 첨가한다.
 
-23. 플레이트의 RetroNectin 코팅은 레트로바이러스 형질도입 당일 실온 또는 37 °C에서 2시간 동안 인큐베이션하여 수행할 수도 있으나, 4 °C에서 하룻밤 동안 코팅하는 것이 더 바람직하다.
+23. 플레이트의 RetroNectin 코팅은 레트로바이러스 형질도입 당일 실온 또는 37 °C에서 2시간 동안 인큐베이션하여 수행할 수도 있으나 4 °C에서 하룻밤 동안 코팅하는 것이 더 바람직하다.
 
-24. 코팅된 플레이트에서 남은 과량의 RetroNectin은 회수하여 4 °C에 보관하고 최대 3회까지 재사용할 수 있으며, 그 이상 재사용하면 형질도입 효율이 감소할 수 있다. 19~22단계를 진행하는 동안 RetroNectin 코팅 웰이 마르지 않도록 주의해야 한다.
+24. 코팅된 플레이트에서 남은 과량의 RetroNectin은 회수하여 4 °C에 보관하고 최대 3회까지 재사용할 수 있으며 그 이상 재사용하면 형질도입 효율이 감소할 수 있다. 19~22단계를 진행하는 동안 RetroNectin 코팅 웰이 마르지 않도록 주의해야 한다.
 
 25. T 세포의 상태와 바이러스에 의한 잠재적 독성 발생을 평가하기 위해 형질도입 후 매일 현미경 관찰을 수행하는 것이 바람직하다.
 
-26. 세포 표면에 발현된 서로 다른 CAR 분자의 해리 용액에 대한 민감도가 다를 수 있으므로, 트립신-EDTA 대신 세포 표면의 CAR을 보존할 수 있는 다른 효소적 또는 비효소적 해리 용액을 사용할 수 있다.
+26. 세포 표면에 발현된 서로 다른 CAR 분자의 해리 용액에 대한 민감도가 다를 수 있으므로 트립신-EDTA 대신 세포 표면의 CAR을 보존할 수 있는 다른 효소적 또는 비효소적 해리 용액을 사용할 수 있다.
 
-27. 각 조건당 정확한 종양 세포 수는 연구자의 필요에 맞게 조정해야 한다. 웰당 25,000~100,000개의 종양 세포 범위를 권장하며, 이는 웰의 과밀화를 유발하지 않으면서 실험 종료 시 고품질 유세포 분석을 위한 충분한 세포 수를 보장한다.
+27. 각 조건당 정확한 종양 세포 수는 연구자의 필요에 맞게 조정해야 한다. 웰당 25,000~100,000개의 종양 세포 범위를 권장하며 이는 웰의 과밀화를 유발하지 않으면서 실험 종료 시 고품질 유세포 분석을 위한 충분한 세포 수를 보장한다.
 
 28. 가능한 경우 인간 종양 세포주와 CAR-T 세포를 동일한 완전 배지에서 배양한다. 서로 다른 배지를 사용하는 경우 CAR-T 세포 활성에 최적의 조건을 보장하기 위해 완전 RPMI에서 시험을 수행한다.
 
@@ -14900,11 +14887,11 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 30. 최적 염료 농도는 연구자가 직접 결정해야 할 수 있다. T 세포는 염료로 사전 표지할 수도 있고 나중에 항-Ki-67 항체로 염색할 수도 있다. 증식하는 세포는 Ki-67에 양성으로 염색되어야 하며 증식 염료의 잔류량이 감소해야 한다. 그러나 연구 질문에 따라 두 염색을 모두 사용하는 것은 중복일 수 있다. 또한 핵내 염색 프로토콜이 증식 염료에 영향을 미칠 수 있으므로 두 접근법의 호환성을 사전에 테스트해야 할 수 있다. 증식 염료를 이용한 고품질 염색은 세포당 완료된 세포 주기 수에 관한 추가 정보를 제공할 수 있다.
 
-31. 항체 패널에는 CD8+ 및 CD4+ T 세포에 대한 항체가 포함되어야 하며, 종양 세포가 형광 마커를 발현하지 않는 경우 선택적으로 종양 세포 표면 단백질에 대한 항체도 포함되어야 한다.
+31. 항체 패널에는 CD8+ 및 CD4+ T 세포에 대한 항체가 포함되어야 하며 종양 세포가 형광 마커를 발현하지 않는 경우 선택적으로 종양 세포 표면 단백질에 대한 항체도 포함되어야 한다.
 
 32. CAR 검출을 위해 항-Fab 항체를 사용하는 경우, 추가 항체로 염색하는 2단계 전에 이 염색만을 단독으로 수행해야 한다. 이렇게 하면 항-Fab 항체와 다른 항체 사이의 교차 반응성을 피할 수 있다.
 
-33. 세포를 Golgi Stop과 함께 최대 16시간 동안 인큐베이션할 수 있으나, 이 시점을 넘어서면 시약의 독성으로 인해 세포가 사멸하기 시작한다.
+33. 세포를 Golgi Stop과 함께 최대 16시간 동안 인큐베이션할 수 있으나 이 시점을 넘어서면 시약의 독성으로 인해 세포가 사멸하기 시작한다.
 
 34. 미지 샘플의 최적 희석 배수는 연구자가 파일럿 연구를 통해 결정해야 한다.
 
@@ -14912,11 +14899,11 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 36. 본 프로토콜은 V-바닥 96-웰 플레이트(Greiner Bio-One) 및 플레이트 모듈을 사용하는 Cytoflex 유세포 분석기(Beckman Coulter)에서의 데이터 획득에 최적화되어 있다. 대안으로, 샘플을 먼저 혼합 포획 비드 용액과 혼합하여 암상태, 4 °C에서 2시간 동안 인큐베이션한 후, 원심분리 및 상층액 제거를 거쳐 포획 비드를 혼합 검출 항체 용액에 재현탁하고 암상태, 4 °C에서 추가로 1시간 동안 인큐베이션할 수도 있다.
 
-37. 포획 비드는 웰/튜브의 바닥에 가라앉는 경향이 있으므로, 데이터 획득 중에 비드가 균일하게 분포되도록 각 샘플을 획득하기 직전에 피펫팅 등으로 잘 섞어주는 것이 권장된다.
+37. 포획 비드는 웰/튜브의 바닥에 가라앉는 경향이 있으므로 데이터 획득 중에 비드가 균일하게 분포되도록 각 샘플을 획득하기 직전에 피펫팅 등으로 잘 섞어주는 것이 권장된다.
 
 38. 유세포 분석 기반 살해능 시험의 경우, 종양 세포의 마커로 활용할 수 있도록 NucLight Red, mKate2, ZsGreen과 같은 세포질 또는 핵 형광물질을 발현하도록 조작된 표적 세포를 사용할 것을 권장한다(세포의 뚜렷한 형태학적 특징 및/또는 기타 표면 발현 단백질과 병행하여 활용).
 
-39. 공배양 기간은 CAR-T 세포의 살해 동역학 및 종양 세포 유형에 따라 달라질 수 있다. 표적 세포가 더 작고 T 세포가 살해하기 쉬운 혈액암을 표적할 때는 단기 공배양(4~6시간)이 선호된다. 반대로 고형암/부착성 종양 세포의 살해는 최대 72시간의 인큐베이션이 필요할 수 있다. 최적의 시험 기간을 결정하기 위한 파일럿 실험이 필요할 수 있으며, 권장 시험 시간은 24시간 및 48시간이다.
+39. 공배양 기간은 CAR-T 세포의 살해 동역학 및 종양 세포 유형에 따라 달라질 수 있다. 표적 세포가 더 작고 T 세포가 살해하기 쉬운 혈액암을 표적할 때는 단기 공배양(4~6시간)이 선호된다. 반대로 고형암/부착성 종양 세포의 살해는 최대 72시간의 인큐베이션이 필요할 수 있다. 최적의 시험 기간을 결정하기 위한 파일럿 실험이 필요할 수 있으며 권장 시험 시간은 24시간 및 48시간이다.
 
 40. 패널에는 CD8+ 및 CD4+ T 세포뿐만 아니라 표적 종양 세포의 표면 단백질(세포가 형광 마커를 발현하지 않는 경우)에 대한 항체가 포함되어야 한다. 이 단계에서 T 세포에 대해 기억 마커(예: CCR7, CD45RA/RO 등), 활성화 마커(CD25, CD69, CD137 등) 또는 억제성 수용체(예: PD-1, CTLA-4, TIM-3, LAG-3 등) 발현에 대한 추가적인 표현형 분석을 진행할 수 있다. 평가할 마커의 선택은 연구 질문, 공배양 기간, T 세포 활성화 후 마커 상향조절 동역학에 따라 달라진다.
 
@@ -14926,7 +14913,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 43. E:T 비율 또한 실험 목적에 따라 시험해야 한다. 낮은 E:T 비율(예: T 세포 1개 대 종양 세포 10개)은 일반적으로 높은 E:T 비율보다 더 엄격한 조건이다. 아래에 설명된 절차는 부착 세포주(PC3-PIP) [38]에서 시작하여 2:1의 E:T 비율을 사용하는 파라미터를 고려한 것이다. CD4+ 및 CD8+ 비율은 실험적으로 결정해야 한다. 서로 다른 CAR 구조체를 비교할 때는 조건당 CAR+ T 세포의 백분율이 동일하도록 모든 T 세포를 표준화(보정)하는 것이 적절하다.
 
-44. CAR-T 세포 스트레스 시험의 목적은 표적 세포와의 다회 자극에 따른 기능적 능력을 평가하는 것이다. IncuCyte 세포독성 시험과 마찬가지로 표적 세포 및 이펙터 세포 수는 사용하는 표적 세포의 크기와 시험의 엄격성에 따라 실험적으로 결정해야 한다. 본 시험의 목적은 CAR-T 세포가 과도하게 작용하여 스트레스를 받도록 유도하는 것이므로, 각 CAR-T 세포가 다수의 표적 세포에 둘러싸이는 더 낮은 E:T 비율이 일반적으로 본 시험에 더 적절하다는 점을 고려해야 한다.
+44. CAR-T 세포 스트레스 시험의 목적은 표적 세포와의 다회 자극에 따른 기능적 능력을 평가하는 것이다. IncuCyte 세포독성 시험과 마찬가지로 표적 세포 및 이펙터 세포 수는 사용하는 표적 세포의 크기와 시험의 엄격성에 따라 실험적으로 결정해야 한다. 본 시험의 목적은 CAR-T 세포가 과도하게 작용하여 스트레스를 받도록 유도하는 것이므로 각 CAR-T 세포가 다수의 표적 세포에 둘러싸이는 더 낮은 E:T 비율이 일반적으로 본 시험에 더 적절하다는 점을 고려해야 한다.
 
 45. 시험에서 종양 세포가 분비한 인자들의 축적이 필요한 경우 이 기간을 24시간까지 연장할 수 있다.
 46. 종양 세포가 남아 있는 웰 내의 T 세포는 표적 제거에 실패한 것으로 간주하여 시험을 더 이상 진행하지 않는다. 첫 번째 공격에서 이미 이러한 현상이 발생한다면 E:T 비율이 너무 낮을 가능성이 높으므로 조정해야 한다. 3~4회의 공격 후에도 모든 조건에서 완전한 종양 세포 제거가 여전히 관찰된다면 E:T 비율이 너무 높을 가능성이 높으므로 조정해야 한다.
@@ -14939,7 +14926,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 50. 종양 성장률을 전혀 알지 못하는 경우 접종 후 1일 차부터 즉시 종양 성장을 모니터링할 수 있다.
 
-51. 일반적으로 깨어 있는 동물에 루시페린을 주사하는 것이 선호되지만, 주사를 위해 동물을 마취해야 하는 경우 루시페린 동역학이 연장될 수 있음을 유념해야 한다.
+51. 일반적으로 깨어 있는 동물에 루시페린을 주사하는 것이 선호되지만 주사를 위해 동물을 마취해야 하는 경우 루시페린 동역학이 연장될 수 있음을 유념해야 한다.
 
 52. 생체발광 신호가 너무 약하거나 포화되지 않도록 여러 노출 시간(예: 20초 및 60초)을 시험해 보는 것이 좋다.
 
@@ -14953,7 +14940,7 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 57. 동결-해동 주기는 세포 사멸 증가로 이어질 수 있으므로 항상 신선한 세포를 사용하는 것이 선호된다.
 
-58. 적혈구 용해 완충액의 부피는 채취한 혈액 부피에 따라 달라지며, 혈액 50 µl~1 ml에 대해 1~5 ml 범위일 수 있다. 부피와 인큐베이션 시간 모두 제조사에 따라 다를 수 있으므로 제품의 권장 사항을 따르거나 실험에 맞게 조건을 최적화하는 것이 항상 유용하다.
+58. 적혈구 용해 완충액의 부피는 채취한 혈액 부피에 따라 달라지며 혈액 50 µl~1 ml에 대해 1~5 ml 범위일 수 있다. 부피와 인큐베이션 시간 모두 제조사에 따라 다를 수 있으므로 제품의 권장 사항을 따르거나 실험에 맞게 조건을 최적화하는 것이 항상 유용하다.
 
 59. 잔여 적혈구가 있는 경우 두 번째 RBC 용해를 수행하는 방법이 있으나 이는 나머지 세포의 품질에 영향을 미칠 수 있다. 또 다른 방법은 적혈구를 배제하기 위해 Ter119와 같은 적혈구 표면 마커를 염색에 포함하는 것이다.
 
@@ -14975,269 +14962,269 @@ FACS 공정은 세포에 스트레스를 주며 종종 추가 하류 처리가 �
 
 ### 참고문헌
 
-B cell tumors: a phase 1/2 trial. Nat Med 
+B cell tumors: a phase 1/2 trial. Nat Med
 30:772–784
 	 5.	Tousley AM, Rotiroti MC, Labanieh L, Rysavy
 
 1.	Irving M, Vuillefroy de Silly R, Scholten K,
 
-Dilek N, Coukos G (2017) Engineering chimeric antigen receptor T cells for racing in solid 
-tumors: don't forget the fuel. Front Immunol 
+Dilek N, Coukos G (2017) Engineering chimeric antigen receptor T cells for racing in solid
+tumors: don't forget the fuel. Front Immunol
 8:267
 	 2.	Capsomidis A, Benthall G, Van Acker HH,
 
-LW, Kim WJ, Lareau C, Sotillo E, Weber EW, 
-Rietberg SP, Dalton GN, Yin Y, Klysz D, Xu 
-P, de la Serna EL, Dunn AR, Satpathy AT, 
-Mackall CL, Majzner RG (2023) Co-opting 
+LW, Kim WJ, Lareau C, Sotillo E, Weber EW,
+Rietberg SP, Dalton GN, Yin Y, Klysz D, Xu
+P, de la Serna EL, Dunn AR, Satpathy AT,
+Mackall CL, Majzner RG (2023) Co-opting
 signalling molecules enables logic-gated control of CAR-T cells. Nature 615:507–516
 	 6.	Balagopalan L, Moreno T, Qin H, Angeles
 
-Fisher J, Kramer AM, Abeln Z, Majani Y, 
-Gileadi T, Wallace R, Gustafsson K, Flutter B, 
-Anderson J (2018) Chimeric antigen receptor-engineered human gamma delta T cells: 
-enhanced cytotoxicity with retention of cross 
+Fisher J, Kramer AM, Abeln Z, Majani Y,
+Gileadi T, Wallace R, Gustafsson K, Flutter B,
+Anderson J (2018) Chimeric antigen receptor-engineered human gamma delta T cells:
+enhanced cytotoxicity with retention of cross
 presentation. Mol Ther 26:354–365
-	 3.	Klichinsky 
-M, 
-Ruella 
-M, 
-Shestova 
-O, 
-Lu  XM, Best  A, Zeeman M, Schmierer M, 
-Gabrusiewicz  K, Anderson NR, Petty NE, 
-Cummins KD, Shen F, Shan X, Veliz K, 
+	 3.	Klichinsky
+M,
+Ruella
+M,
+Shestova
+O,
+Lu  XM, Best  A, Zeeman M, Schmierer M,
+Gabrusiewicz  K, Anderson NR, Petty NE,
+Cummins KD, Shen F, Shan X, Veliz K,
 Blouch 
-K, 
-Yashiro-Ohtani 
-Y, 
-Kenderian 
-SS, Kim  MY, O'Connor RS, Wallace SR, 
-Kozlowski  MS, Marchione DM, Shestov M, 
-Garcia BA, June CH, Gill S (2020) Human chimeric antigen receptor macrophages for cancer 
+K,
+Yashiro-Ohtani
+Y,
+Kenderian
+SS, Kim  MY, O'Connor RS, Wallace SR,
+Kozlowski  MS, Marchione DM, Shestov M,
+Garcia BA, June CH, Gill S (2020) Human chimeric antigen receptor macrophages for cancer
 immunotherapy. Nat Biotechnol 38:947–953
 	 4.	Marin D, Li Y, Basar R, Rafei H, Daher  M,
 
-BC, Kondo T, Yi J, McIntire KM, Alvinez 
-N, Pallikkuth S, Lee ME, Yamane H, Tran 
-AD, Youkharibache P, Cachau RE, Taylor N, 
-Samelson LE (2024) Generation of antitumor 
-chimeric antigen receptors incorporating T cell 
+BC, Kondo T, Yi J, McIntire KM, Alvinez
+N, Pallikkuth S, Lee ME, Yamane H, Tran
+AD, Youkharibache P, Cachau RE, Taylor N,
+Samelson LE (2024) Generation of antitumor
+chimeric antigen receptors incorporating T cell
 signaling motifs. Sci Signal 17:eadp8569
 	 7.	Giordano Attianese GMP, Ash S, Irving M
 
-(2023) Coengineering specificity, safety, and 
-function into T cells for cancer immunotherapy. 
+(2023) Coengineering specificity, safety, and
+function into T cells for cancer immunotherapy.
 Immunol Rev 320:166–198
 	 8.	Giordano-Attianese G, Gainza P, Gray-Gaillard
 
-E, Cribioli E, Shui S, Kim S, Kwak MJ, Vollers S, 
-Corria Osorio AJ, Reichenbach P, Bonet J, Oh 
-BH, Irving M, Coukos G, Correia BE (2020) 
-A computationally designed chimeric antigen 
-receptor provides a small-molecule safety switch 
-for T cell therapy. Nat Biotechnol 38:426–432 
+E, Cribioli E, Shui S, Kim S, Kwak MJ, Vollers S,
+Corria Osorio AJ, Reichenbach P, Bonet J, Oh
+BH, Irving M, Coukos G, Correia BE (2020)
+A computationally designed chimeric antigen
+receptor provides a small-molecule safety switch
+for T cell therapy. Nat Biotechnol 38:426–432
 	 9.	Labanieh L, Majzner RG, Klysz D, Sotillo E,
 
-Dou  J, Mohanty V, Dede M, Nieto Y, 
-Uprety N, Acharya S, Liu E, Wilson J, Banerjee 
-P, Macapinlac HA, Ganesh C, Thall PF, Bassett 
-R, Ammari M, Rao S, Cao K, Shanley M, 
-Kaplan M, Hosing C, Kebriaei P, Nastoupil 
-LJ, Flowers CR, Moseley SM, Lin P, Ang S, 
-Popat UR, Qazilbash MH, Champlin RE, 
-Chen K, Shpall EJ, Rezvani K (2024) Safety, 
+Dou  J, Mohanty V, Dede M, Nieto Y,
+Uprety N, Acharya S, Liu E, Wilson J, Banerjee
+P, Macapinlac HA, Ganesh C, Thall PF, Bassett
+R, Ammari M, Rao S, Cao K, Shanley M,
+Kaplan M, Hosing C, Kebriaei P, Nastoupil
+LJ, Flowers CR, Moseley SM, Lin P, Ang S,
+Popat UR, Qazilbash MH, Champlin RE,
+Chen K, Shpall EJ, Rezvani K (2024) Safety,
 efficacy and determinants of response of allogeneic CD19-specific CAR-NK cells in CD19(+)
 
-Fisher CJ, Vilches-Moure JG, Pacheco KZB, 
-Malipatlolla M, Xu P, Hui JH, Murty T, 
-Theruvath J, Mehta N, Yamada-Hunter SA, 
-Weber EW, Heitzeneder S, Parker KR, Satpathy 
+Fisher CJ, Vilches-Moure JG, Pacheco KZB,
+Malipatlolla M, Xu P, Hui JH, Murty T,
+Theruvath J, Mehta N, Yamada-Hunter SA,
+Weber EW, Heitzeneder S, Parker KR, Satpathy
 AT, Chang HY, Lin MZ, Cochran JR, Mackall
 
-CL (2022) Enhanced safety and efficacy of 
-protease-regulated CAR-T cell receptors. Cell 
+CL (2022) Enhanced safety and efficacy of
+protease-regulated CAR-T cell receptors. Cell
 185:1745–1763
 	10.	Wu CY, Roybal KT, Puchner EM, Onuffer J,
 
 21.	Reichenbach P, Giordano Attianese GMP,
 
-Ouchen K, Cribioli E, Triboulet M, Ash S, 
-Saillard M, Vuillefroy de Silly R, Coukos G, 
-Irving M (2023) A lentiviral vector for the production of T cells with an inducible transgene 
-and a constitutively expressed tumour-targeting 
+Ouchen K, Cribioli E, Triboulet M, Ash S,
+Saillard M, Vuillefroy de Silly R, Coukos G,
+Irving M (2023) A lentiviral vector for the production of T cells with an inducible transgene
+and a constitutively expressed tumour-targeting
 receptor. Nat Biomed Eng 7:1063–1080
 	22.	Sterner RC, Sterner RM (2021) CAR-T cell
 
-Lim WA (2015) Remote control of therapeutic 
-T cells through a small molecule-gated chimeric 
+Lim WA (2015) Remote control of therapeutic
+T cells through a small molecule-gated chimeric
 receptor. Science 350:aab4077
 	11.	Li HS, Wong NM, Tague E, Ngo JT, Khalil
 
-AS, Wong WW (2022) High-performance multiplex drug-gated CAR circuits. Cancer Cell 
+AS, Wong WW (2022) High-performance multiplex drug-gated CAR circuits. Cancer Cell
 40:1294–1305
 	12.	Scheller L, Attianese GMPG, Castellanos-
 
 therapy: current limitations and potential strategies. Blood Cancer J 11:69
 	23.	Aghajanian H, Rurik JG, Epstein JA (2022)
 
-CAR-based 
-therapies: 
-opportunities 
-for 
-immuno-medicine beyond cancer. Nat Metab 
+CAR-based
+therapies:
+opportunities
+for
+immuno-medicine beyond cancer. Nat Metab
 4:163–169
 	24.	Chung JB, Brudno JN, Borie D, Kochenderfer
 
-Rueda R, Di Roberto RB, Barden M, Triboulet 
-M, Shui S, Cribioli E, Marchand A, Georgeon 
-S, Abken H, Reddy S, Correia BE, Irving M 
-(2024) Drug-controlled CAR-T cells through 
-the regulation of cell-cell interactions. bioRxiv 
-2024:2008.2006.606454. 
+Rueda R, Di Roberto RB, Barden M, Triboulet
+M, Shui S, Cribioli E, Marchand A, Georgeon
+S, Abken H, Reddy S, Correia BE, Irving M
+(2024) Drug-controlled CAR-T cells through
+the regulation of cell-cell interactions. bioRxiv
+2024:2008.2006.606454.
 	13.	Hamieh M, Mansilla-Soto J, Riviere I, Sadelain
 
-JN (2024) Chimeric antigen receptor T cell 
-therapy for autoimmune disease. Nat Rev 
-Immunol 24(11):830–845. 
+JN (2024) Chimeric antigen receptor T cell
+therapy for autoimmune disease. Nat Rev
+Immunol 24(11):830–845.
 	25.	Lanitis E, Irving M, Coukos G (2015)
 
-M (2023) Programming CAR-T cell tumor 
-recognition: tuned antigen sensing and logic 
+M (2023) Programming CAR-T cell tumor
+recognition: tuned antigen sensing and logic
 gating. Cancer Discov 13:829–843
 	14.	Roybal KT, Rupp LJ, Morsut L, Walker WJ,
 
-Targeting the tumor vasculature to enhance T 
+Targeting the tumor vasculature to enhance T
 cell activity. Curr Opin Immunol 33C:55–63
 	26.	Wherry EJ (2011) T cell exhaustion. Nat
 
 Immunol 12:492–499
 	27.	Vuillefroy de Silly R, Pericou L, Seijo B, Crespo
 
-McNally KA, Park JS, Lim WA (2016) Precision 
+McNally KA, Park JS, Lim WA (2016) Precision
 tumor recognition by T cell combinatorial antigen-sensing circuits. Cell 164:770–779
 	15.	Omer B, Cardenas MG, Pfeiffer T, Daum R,
-I, Irving M (2024) Acidity suppresses CD8 + 
-T cell function by perturbing IL-2, mTORC1, 
-and c-Myc signaling. EMBO J 43:4922–4953. 
+I, Irving M (2024) Acidity suppresses CD8 +
+T cell function by perturbing IL-2, mTORC1,
+and c-Myc signaling. EMBO J 43:4922–4953.
 	28.	Herrera FG, Ronet C, Ochoa de Olza M, Barras
 
-Huynh M, Sharma S, Nouraee N, Xie C, Tat C, 
-Perconti S, Van Pelt S, Scherer L, DeRenzo C, 
-Shum T, Gottschalk S, Arber C, Rooney CM 
-(2022) A costimulatory CAR improves TCRbased cancer immunotherapy. Cancer Immunol 
+Huynh M, Sharma S, Nouraee N, Xie C, Tat C,
+Perconti S, Van Pelt S, Scherer L, DeRenzo C,
+Shum T, Gottschalk S, Arber C, Rooney CM
+(2022) A costimulatory CAR improves TCRbased cancer immunotherapy. Cancer Immunol
 Res 10:512–524
 	16.	Irving M, Lanitis E, Migliorini D, Ivics Z,
 
-D, Crespo I, Andreatta M, Corria-Osorio J, 
-Spill A, Benedetti F, Genolet R, Orcurto A, 
-Imbimbo M, Ghisoni E, Navarro Rodrigo B, 
-Berthold DR, Sarivalasis A, Zaman K, Duran 
-R, Dromain C, Prior J, Schaefer N, Bourhis 
-J, Dimopoulou G, Tsourti Z, Messemaker M, 
-Smith T, Warren SE, Foukas P, Rusakiewicz 
-S, Pittet MJ, Zimmermann S, Sempoux C, 
-Dafni U, Harari A, Kandalaft LE, Carmona SJ, 
-Dangaj Laniti D, Irving M, Coukos G (2022) 
-Low-dose radiotherapy reverses tumor immune 
+D, Crespo I, Andreatta M, Corria-Osorio J,
+Spill A, Benedetti F, Genolet R, Orcurto A,
+Imbimbo M, Ghisoni E, Navarro Rodrigo B,
+Berthold DR, Sarivalasis A, Zaman K, Duran
+R, Dromain C, Prior J, Schaefer N, Bourhis
+J, Dimopoulou G, Tsourti Z, Messemaker M,
+Smith T, Warren SE, Foukas P, Rusakiewicz
+S, Pittet MJ, Zimmermann S, Sempoux C,
+Dafni U, Harari A, Kandalaft LE, Carmona SJ,
+Dangaj Laniti D, Irving M, Coukos G (2022)
+Low-dose radiotherapy reverses tumor immune
 desertification and resistance to immunotherapy. Cancer Discov 12:108–133
 	29.	Lanitis E, Coukos G, Irving M (2020) All
 
-Guedan S (2021) Choosing the right tool for 
-genetic engineering: clinical lessons from chimeric antigen receptor-T cells. Hum Gene Ther 
+Guedan S (2021) Choosing the right tool for
+genetic engineering: clinical lessons from chimeric antigen receptor-T cells. Hum Gene Ther
 32:1044–1058
 	17.	Oh SA, Senger K, Madireddi S, Akhmetzyanova
 
-I, Ishizuka IE, Tarighat S, Lo JH, Shaw D, 
-Haley B, Rutz S (2022) High-efficiency nonviral CRISPR/Cas9-mediated gene editing of 
-human T cells using plasmid donor DNA. J Exp 
+I, Ishizuka IE, Tarighat S, Lo JH, Shaw D,
+Haley B, Rutz S (2022) High-efficiency nonviral CRISPR/Cas9-mediated gene editing of
+human T cells using plasmid donor DNA. J Exp
 Med 219:e20211530
 	18.	Eyquem J, Mansilla-Soto J, Giavridis T, van der
 
-systems go: converging synthetic biology and 
+systems go: converging synthetic biology and
 combinatorial treatment for CAR-T cell therapy. Curr Opin Biotechnol 65:75–87
 	30.	Cribioli E, Giordano Attianese GMP, Ginefra
 
-Stegen SJ, Hamieh M, Cunanan KM, Odak 
-A, Gonen M, Sadelain M (2017) Targeting 
+Stegen SJ, Hamieh M, Cunanan KM, Odak
+A, Gonen M, Sadelain M (2017) Targeting
 a CAR-To the TRAC locus with CRISPR/
-Cas9 enhances tumour rejection. Nature 
+Cas9 enhances tumour rejection. Nature
 543:113–117
 	19.	Gaudelli NM, Komor AC, Rees HA, Packer
 
-P, Signorino-Gelo A, Vuillefroy de Silly R, 
-Vannini N, Hess C, Irving M, Coukos G 
-(2022) Enforcing GLUT3 expression in CD8+ 
-T cells improves fitness and tumor control by 
-promoting glucose uptake and energy storage. 
+P, Signorino-Gelo A, Vuillefroy de Silly R,
+Vannini N, Hess C, Irving M, Coukos G
+(2022) Enforcing GLUT3 expression in CD8+
+T cells improves fitness and tumor control by
+promoting glucose uptake and energy storage.
 Front Immunol 13:976628
 	31.	Stefanidis E, Semilietof A, Pujol J, Seijo
 
-MS, Badran AH, Bryson DI, Liu DR (2017) 
-Programmable base editing of A*T to G*C in 
-genomic DNA without DNA cleavage. Nature 
+MS, Badran AH, Bryson DI, Liu DR (2017)
+Programmable base editing of A*T to G*C in
+genomic DNA without DNA cleavage. Nature
 551:464–471
 	20.	Magnani CF, Tettamanti S, Alberti G, Pisani
 
-B, Scholten K, Zoete V, Michielin O, 
-Sandaltzopoulos R, Coukos G, Irving M 
-(2024) Combining SiRPalpha decoy-coengineered T cells and antibodies augments macrophage-mediated phagocytosis of tumor cells. 
+B, Scholten K, Zoete V, Michielin O,
+Sandaltzopoulos R, Coukos G, Irving M
+(2024) Combining SiRPalpha decoy-coengineered T cells and antibodies augments macrophage-mediated phagocytosis of tumor cells.
 J Clin Invest 134:e161660
 
-I, Biondi A, Serafini M, Gaipa G (2020) 
-Transposon-based CAR-T cell acute leukemias: 
+I, Biondi A, Serafini M, Gaipa G (2020)
+Transposon-based CAR-T cell acute leukemias:
 where are we going? Cell 9:1337
 
 32.	Ortiz-Miranda Y, Masid M, Jiménez-Luna C,
 
-beneficial effects of IL-15 coexpression. J Exp 
+beneficial effects of IL-15 coexpression. J Exp
 Med 218:e20192203
-	35.	Drayman N, Oppenheim A (2011) Rapid titraMontalvo Bereau GM, Muller T, Rayroux N, 
-Cribioli E, Corría-Osorio J, Carrasco Hope H, 
-Vuillefroy de Silly R, Seijo B, Ginefra P, León K, 
-Vannini N, Ho P-C, Crespo I, Hatzimanikatis 
-V, Irving M, Coukos G (2023) Transcriptional 
-reprogramming by IL-2 variant generates 
-metabolically active stem-like T cells. bioRxiv 
-2023:2005.2024.541283. 
+	35.	Drayman N, Oppenheim A (2011) Rapid titraMontalvo Bereau GM, Muller T, Rayroux N,
+Cribioli E, Corría-Osorio J, Carrasco Hope H,
+Vuillefroy de Silly R, Seijo B, Ginefra P, León K,
+Vannini N, Ho P-C, Crespo I, Hatzimanikatis
+V, Irving M, Coukos G (2023) Transcriptional
+reprogramming by IL-2 variant generates
+metabolically active stem-like T cells. bioRxiv
+2023:2005.2024.541283.
 	33.	Corria-Osorio J, Carmona SJ, Stefanidis E,
 
-tion of viruses by flow cytometry. Curr Protoc 
-Cell Biol Chapter 26, Unit 26:11. 
+tion of viruses by flow cytometry. Curr Protoc
+Cell Biol Chapter 26, Unit 26:11.
 	36.	Lange S, Sand LGL, Bell M, Patil SL, Langfitt
 
 D, Gottschalk S (2021) A chimeric GM-CSF/
-IL18 receptor to sustain CAR-T cell function. 
+IL18 receptor to sustain CAR-T cell function.
 Cancer Discov 11:1661–1671
 	37.	Skovgard MS, Hocine HR, Saini JK, Moroz M,
 
-Andreatta M, Ortiz-Miranda Y, Muller T, 
+Andreatta M, Ortiz-Miranda Y, Muller T,
 Rota IA, Crespo I, Seijo B, Castro W, Jimenez-
-Luna C, Scarpellino L, Ronet C, Spill A, Lanitis 
-E, Romero P, Luther SA, Irving M, Coukos 
-G (2023) Orthogonal cytokine engineering 
-enables novel synthetic effector states escaping canonical exhaustion in tumor-rejecting 
+Luna C, Scarpellino L, Ronet C, Spill A, Lanitis
+E, Romero P, Luther SA, Irving M, Coukos
+G (2023) Orthogonal cytokine engineering
+enables novel synthetic effector states escaping canonical exhaustion in tumor-rejecting
 CD8(+) T cells. Nat Immunol 24:869–883
 	34.	Lanitis E, Rota G, Kosti P, Ronet C, Spill
 
-Bellis RY, Banerjee S, Morello A, Ponomarev 
-V, Villena-Vargas J, Adusumilli PS (2021) 
-Imaging CAR-T cell kinetics in solid tumors: 
-translational implications. Mol Ther Oncolytics 
+Bellis RY, Banerjee S, Morello A, Ponomarev
+V, Villena-Vargas J, Adusumilli PS (2021)
+Imaging CAR-T cell kinetics in solid tumors:
+translational implications. Mol Ther Oncolytics
 22:355–367
 	38.	Zuccolotto G, Fracasso G, Merlo A, Montagner
 
-IM, Rondina M, Bobisse S, Figini M, Cingarlini 
-S, Colombatti M, Zanovello P, Rosato A (2014) 
-PSMA-specific CAR-engineered T cells eradicate disseminated prostate cancer in preclinical 
+IM, Rondina M, Bobisse S, Figini M, Cingarlini
+S, Colombatti M, Zanovello P, Rosato A (2014)
+PSMA-specific CAR-engineered T cells eradicate disseminated prostate cancer in preclinical
 models. PLoS One 9:e109427
 
-A, Seijo B, Romero P, Dangaj D, Coukos 
+A, Seijo B, Romero P, Dangaj D, Coukos
 G, Irving M (2021) Optimized gene engineering of murine CAR-T cells reveals the
 
 ## 제22장 IL-18의 기능을 모방하는 이중특이성 VHH 유래 대리 작용제의 제작 및 특성 규명
 
-Britta Lipinski, Desislava Elter, Paul Arras, Laura Unmuth, Simon Krah, 
+Britta Lipinski, Desislava Elter, Paul Arras, Laura Unmuth, Simon Krah,
 Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka
 
 ### 초록
@@ -15248,7 +15235,7 @@ Achim Doerner, Andreas Evers, Lukas Pekar and Stefan Zielonka
 
 ### 1  서론
 
-IL-18은 IL-18 수용체 소단위체인 IL-18Rα 및 IL-18Rβ의 이종이량체화(heterodimerization)를 통해 신호전달을 매개하는 전염증성 사이토카인(pro-inflammatory cytokine)이다 [1]. 과거 인터페론-γ(IFN-γ) 유도 인자로 알려졌던 IL-18은 IL-12와의 시너지 작용을 통해 IFN-γ 생성을 유도하는 능력이 주된 신호전달 경로 특성 중 하나이다 [2]. 이에 따라 이 사이토카인은 암 치료를 위한 유망한 분자로 부상하였다. 이에 재조합 인간(rh) IL-18이 임상시험에서 평가되었으며, 내약성은 우수했으나 단독요법에서는 낮은 반응률을 보였다 [3–6]. 생리적 환경에서 IL-18의 활성은 음성 되먹임 고리(negative feedback loop)를 통해 조절되며, 여기에는 IL-18이 수용체에 결합하는 것을 방지하여 효율적으로 중화시키는 IL-18 결합 단백질(IL-18BP)이 관여한다 [7, 8]. Ring 연구팀은 여러 종양의 종양 미세환경에서 IL-18BP가 발견될 수 있음을 입증하였다 [9]. 동일 연구에서 연구진은 비소세포폐암 환자에게 항-PD-1 또는 항-PD-L1 치료를 시행한 후 IL-18BP 수치가 상승함을 보여주었다 [9]. 이러한 비정상적으로 가로채진(hijacked) IL-18 억제 기전을 극복하기 위해, Ring 연구팀은 IL-18과 비교해 다양한 전임상 모델에서 우수한 효능을 보이는 유인 수용체 저항성(decoy-resistant) 돌연변이 IL-18을 우아하게 조작해냈다 [9]. 본 연구진은 이전에 IL-18BP 유인 수용체 저항성 방식으로 IL-18 생물학적 기전을 활용하는 대안적 접근법을 기술한 바 있다 [10]. 해당 연구에서 우리는 IL-18Rα 및 IL-18Rβ를 표적하여 각 소단위체를 가교(crosslinking)시킴으로써 수용체 활성화를 유도하는 낙타과 유래 단일 도메인 항체(sdAb) 기반 이중특이성 구조를 활용하였다 [11]. 낙타과 유래 VHH는 단순한 구조 덕분에 다양한 재포맷(reformatting) 옵션을 제공한다는 장점이 있다 [12–17]. IL-18Rα 및 IL-18Rβ 표적 VHH는 낙타과 동물 면역화 후 효모 표면 디스플레이를 거치는 공정을 통해 생성되었다 [18]. 그러나 원칙적으로 VHH 발굴에는 다른 일반적인 플랫폼 기술도 활용될 수 있다 [19–21]. 각 수용체 소단위체에 대해 1가(monovalent)인 이중특이성 항체로의 조합적 재포맷 후, IL-18 리포터 세포 분석법을 통해 대리 작용제(surrogate agonist)를 선별하였으며 말초혈액 단핵세포(PBMC) 기반 IFN-γ 방출 분석법으로 추가 검증하였다. 최종적으로 전체 구조 내에서 개별 파라토프의 공간적 배향 및 파라토프 가수(valency)를 조절함으로써 IL-18 모방체의 역가(potency)와 효능(efficacy)을 크게 최적화하였다 [22].
+IL-18은 IL-18 수용체 소단위체인 IL-18Rα 및 IL-18Rβ의 이종이량체화(heterodimerization)를 통해 신호전달을 매개하는 전염증성 사이토카인(pro-inflammatory cytokine)이다 [1]. 과거 인터페론-γ(IFN-γ) 유도 인자로 알려졌던 IL-18은 IL-12와의 시너지 작용을 통해 IFN-γ 생성을 유도하는 능력이 주된 신호전달 경로 특성 중 하나이다 [2]. 이에 따라 이 사이토카인은 암 치료를 위한 유망한 분자로 부상하였다. 이에 재조합 인간(rh) IL-18이 임상시험에서 평가되었으며 내약성은 우수했으나 단독요법에서는 낮은 반응률을 보였다 [3–6]. 생리적 환경에서 IL-18의 활성은 음성 되먹임 고리(negative feedback loop)를 통해 조절되며 여기에는 IL-18이 수용체에 결합하는 것을 방지하여 효율적으로 중화시키는 IL-18 결합 단백질(IL-18BP)이 관여한다 [7, 8]. Ring 연구팀은 여러 종양의 종양 미세환경에서 IL-18BP가 발견될 수 있음을 입증하였다 [9]. 동일 연구에서 연구진은 비소세포폐암 환자에게 항-PD-1 또는 항-PD-L1 치료를 시행한 후 IL-18BP 수치가 상승함을 보여주었다 [9]. 이러한 비정상적으로 가로채진(hijacked) IL-18 억제 기전을 극복하기 위해, Ring 연구팀은 IL-18과 비교해 다양한 전임상 모델에서 우수한 효능을 보이는 유인 수용체 저항성(decoy-resistant) 돌연변이 IL-18을 우아하게 조작해냈다 [9]. 본 연구진은 이전에 IL-18BP 유인 수용체 저항성 방식으로 IL-18 생물학적 기전을 활용하는 대안적 접근법을 기술한 바 있다 [10]. 해당 연구에서 우리는 IL-18Rα 및 IL-18Rβ를 표적하여 각 소단위체를 가교(crosslinking)시킴으로써 수용체 활성화를 유도하는 낙타과 유래 단일 도메인 항체(sdAb) 기반 이중특이성 구조를 활용하였다 [11]. 낙타과 유래 VHH는 단순한 구조 덕분에 다양한 재포맷(reformatting) 옵션을 제공한다는 장점이 있다 [12–17]. IL-18Rα 및 IL-18Rβ 표적 VHH는 낙타과 동물 면역화 후 효모 표면 디스플레이를 거치는 공정을 통해 생성되었다 [18]. 그러나 원칙적으로 VHH 발굴에는 다른 일반적인 플랫폼 기술도 활용될 수 있다 [19–21]. 각 수용체 소단위체에 대해 1가(monovalent)인 이중특이성 항체로의 조합적 재포맷 후, IL-18 리포터 세포 분석법을 통해 대리 작용제(surrogate agonist)를 선별하였으며 말초혈액 단핵세포(PBMC) 기반 IFN-γ 방출 분석법으로 추가 검증하였다. 최종적으로 전체 구조 내에서 개별 파라토프의 공간적 배향 및 파라토프 가수(valency)를 조절함으로써 IL-18 모방체의 역가(potency)와 효능(efficacy)을 크게 최적화하였다 [22].
 
 본 장에서는 IL-18Rα 및 IL-18Rβ 특이적 단일 도메인 항체 패널로부터 VHH 유래 이중특이성 IL-18 모방체를 제작하고 특성화하는 프로토콜을 상세히 설명한다. 효모 표면 디스플레이 또는 파지 디스플레이를 통한 항원 특이적 VHH 제작 프로토콜은 본 연구진에 의해 이미 보고된 바 있으며 다른 문헌에서도 확인할 수 있다 [18, 23]. 이중특이성 대리 작용제 발굴을 위한 초기 공정은 그림 1에 제시되어 있다. 이는 포유류 세포에서 사슬 교환 조작 도메인(strand-exchanged engineered domain, SEED) 기술 [24]을 기반으로 한 이중특이성 항체(bsAb)의 조합적 발현 및 정제와 이에 이어지는 HEKBlue™ IL-18 리포터 세포 분석법을 포함한다.
 
@@ -15289,7 +15276,7 @@ IL-18은 IL-18 수용체 소단위체인 IL-18Rα 및 IL-18Rβ의 이종이량�
 | CH3 of AG heavy chain | GQPFRPEVHLLPPSREEMTKNQVSLTCLARGFYPKDIAVEWESNG<br>QPENNYKTTPSRQEPSQGTTTFAVTSKLTVDKSRWQQGNVFSCS<br>VMHEALHNHYTQKTISLSPGK |
 | CH3 of GA heavy chain | GQPREPQVYTLPPPSEELALNELVTLTCLVKGFYPSDIAVEWLQG<br>SQELPREKYLTWAPVLDSDGSFFLYSILRVAAEDWKKGDTFSCSV<br>MHEALHNRFTQKSLDRSPGK |
 
-4.	 3 M NaCl 스톡 용액: 탈이온수(deionized H2O) 1 L에 NaCl 175.32 g을 용해하고, 0.22 μm 보틀 탑 필터(bottle top filter)를 이용해 멸균 여과하기 전에 pH를 7.0으로 맞춘다.
+4.	 3 M NaCl 스톡 용액: 탈이온수(deionized H2O) 1 L에 NaCl 175.32 g을 용해하고 0.22 μm 보틀 탑 필터(bottle top filter)를 이용해 멸균 여과하기 전에 pH를 7.0으로 맞춘다.
 5.	 1 M Na2HPO4 스톡 용액: 탈이온수 1 L에 Na2HPO4·2H2O 177.99 g을 용해한다.
 6.	 1 M NaH2PO4 스톡 용액: 탈이온수 1 L에 NaH2PO4·1H2O 137.99 g을 용해한다.
 7.	 인산나트륨 완충액: 1 M Na2HPO4 스톡 용액 932 ml와 1 M NaH2PO4 스톡 용액 68 ml를 혼합하고 3 M NaOH로 pH를 8.0으로 맞춘다. 이와 병행하여 1 M Na2HPO4 스톡 용액 577 ml와 1 M NaH2PO4 스톡 용액 423 ml를 혼합하고 pH를 7.0으로 맞춘다. 0.22 μm 보틀 탑 필터로 멸균 여과하여 완충액 내 미립자를 제거한다.
@@ -15369,7 +15356,7 @@ IL-18은 IL-18 수용체 소단위체인 IL-18Rα 및 IL-18Rβ의 이종이량�
 
 #### 3.2  Protein A 기반 항체 정제
 
-Protein A 기반 항체 정제는 미정제 상층액에서 원하는 항체만을 포획하여 정제하도록 보장하는 널리 사용되는 방법이다. 여기서는 단시간에 많은 수의 발현 시료를 처리하는 데 적합한 MabSelect™ 비즈를 이용한 손쉬운 정제 절차를 설명한다. 이 Protein A 비즈는 발현 상층액 내의 표적 항체를 포획하며, 크로마토그래피 컬럼 없이도 필터 플레이트에서 산성 용출을 사용하여 고도로 병렬화된 방식으로 정제된다.
+Protein A 기반 항체 정제는 미정제 상층액에서 원하는 항체만을 포획하여 정제하도록 보장하는 널리 사용되는 방법이다. 여기서는 단시간에 많은 수의 발현 시료를 처리하는 데 적합한 MabSelect™ 비즈를 이용한 손쉬운 정제 절차를 설명한다. 이 Protein A 비즈는 발현 상층액 내의 표적 항체를 포획하며 크로마토그래피 컬럼 없이도 필터 플레이트에서 산성 용출을 사용하여 고도로 병렬화된 방식으로 정제된다.
 
 1.	 적절한 완충액과 용액을 준비한다.
 2.	 6일간의 발현 후 수집한 각 세포 상층액에 MabSelect™ 비즈 400 μl를 첨가한다 (참고 6 참조).
@@ -15377,7 +15364,7 @@ Protein A 기반 항체 정제는 미정제 상층액에서 원하는 항체만�
 4.	 이어서 흔들림 없이 실온에서 30분 이상 MabSelect™ 비즈가 튜브 바닥에 가라앉도록 정치한다.
 5.	 24-웰 필터 플레이트 아래에 폐액 저장조를 배치하여 QiaVac 진공 장치를 조립하고 완성된 장치를 진공 펌프에 연결한다.
 6.	 침전된 비즈가 최대 약 5 ml 정도 남도록 주의를 기울여 한 번의 동작으로 상층액을 폐액 튜브에 천천히 따라낸다.
-7.	 남아 있는 MabSelect™ 액체를 필터 플레이트의 선택된 웰에 붓고, 50 ml 튜브를 고염 완충액 5 ml로 헹군 뒤 동일한 웰에 첨가한다.
+7.	 남아 있는 MabSelect™ 액체를 필터 플레이트의 선택된 웰에 붓고 50 ml 튜브를 고염 완충액 5 ml로 헹군 뒤 동일한 웰에 첨가한다.
 8.	 빈 웰에는 고염 완충액 1 ml를 첨가하고 포일로 덮는다.
 9.	 약한 진공을 가하여 혼합물이 필터를 통과해 배출되도록 한다.
 10.	 약한 음압 진공 하에서 고염 완충액 1 ml로 4회 세척한다.
@@ -15399,17 +15386,17 @@ Protein A 기반 항체 정제는 미정제 상층액에서 원하는 항체만�
 
 #### 3.4  리포터 세포 분석법
 
-이 섹션에서는 해당 사이토카인 수용체의 모든 소단위체와 그 하위 경로 조절 인자를 안정적으로 발현하는 HEK-Blue™ IL-18 리포터 세포를 이용한 생리활성 사이토카인 모방체의 스크리닝을 설명한다. NF-κB 및 AP-1 경로를 활성화함으로써 이들 세포는 분비형 배아 알칼리성 인산분해효소(SEAP)를 발현하며, 그 수준은 기질(QuantiBlue™)과 세포 상층액의 비색 반응을 통해 쉽게 측정할 수 있다. 본 프로토콜은 96-웰 플레이트를 이용한 분석을 기술하고 있으나, 필요한 경우 1536-웰 플레이트로 축소하여 고효율 스크리닝(HTS) 절차를 적용할 수 있다.
+이 섹션에서는 해당 사이토카인 수용체의 모든 소단위체와 그 하위 경로 조절 인자를 안정적으로 발현하는 HEK-Blue™ IL-18 리포터 세포를 이용한 생리활성 사이토카인 모방체의 스크리닝을 설명한다. NF-κB 및 AP-1 경로를 활성화함으로써 이들 세포는 분비형 배아 알칼리성 인산분해효소(SEAP)를 발현하며 그 수준은 기질(QuantiBlue™)과 세포 상층액의 비색 반응을 통해 쉽게 측정할 수 있다. 본 프로토콜은 96-웰 플레이트를 이용한 분석을 기술하고 있으나 필요한 경우 1536-웰 플레이트로 축소하여 고효율 스크리닝(HTS) 절차를 적용할 수 있다.
 
 1.	 HEK-Blue™ IL-18 리포터 세포를 70–80% 융합도(confluence)에서 증식 배지를 사용하여 주 2회 계대배양하며 유지한다. 생존율이 90% 이상인 상태로 2회 계대배양한 후 1× HEK-Blue™ 선택 항생제 첨가를 시작할 수 있다. 이후 세포는 2회 계대 후부터 20계대까지 사용할 수 있다.
 2.	 분석 당일, 시험 배지에 HEK-Blue™ IL-18 리포터 세포 현탁액을 2.8 × 10⁵ vc/ml 농도로 준비한다. 평저 96-웰 플레이트에 준비된 세포 180 µl를 분주하여 웰당 50,000개 세포가 되도록 한다.
 3.	 rh IL-18 및 bsAb를 시험 배지에 1000 nM로 희석하여 시료 희석 플레이트를 준비한다. 용량 의존적 분석을 위해 시료를 계단식으로 연속 희석한다(예: 1:5). 배양 플레이트에 20 µl를 첨가하여 시료를 목표 농도 100 nM로 희석한다.
 4.	 습도 챔버 내에서 37 °C, 5% CO2 조건으로 20–24시간 동안 인큐베이션한다.
-5.	 다음 날 QUANTI-Blue™ 용액을 준비하고, 해당 플레이트 리더기에서 판독 가능한 평저 96-웰 플레이트의 각 웰에 재현탁된 용액 180 µl를 분주한다.
+5.	 다음 날 QUANTI-Blue™ 용액을 준비하고 해당 플레이트 리더기에서 판독 가능한 평저 96-웰 플레이트의 각 웰에 재현탁된 용액 180 µl를 분주한다.
 6.	 HEK-Blue™ IL-18 리포터 세포와 시료의 20–24시간 인큐베이션 후, QUANTI-Blue™ 용액에 세포 상층액 20 µl를 첨가한다.
 7.	 분석 플레이트를 알루미늄 포일로 밀봉하고 37 °C에서 3시간 동안 인큐베이션한다.
 8.	 SEAP 수준을 분석하기 위해 플레이트 리더기로 600 nm에서 흡광도를 측정한다.
-9.	 데이터 분석을 위해 시험 배지만 들어있는 웰(공시료, blank)의 값을 빼고, 양성 대조군인 100 nM rh IL-18의 최고 측정값에 대해 시료 값을 표준화한다. 적절한 소프트웨어(예: GraphPad Prism)를 사용하여 데이터를 플롯하고 4모수 가변 기울기 비선형 회귀(non-linear four parameter variable regression slope)로 용량-반응 곡선을 피팅하여 EC50 값을 결정한다 (표 2; 그림 2).
+9.	 데이터 분석을 위해 시험 배지만 들어있는 웰(공시료, blank)의 값을 빼고 양성 대조군인 100 nM rh IL-18의 최고 측정값에 대해 시료 값을 표준화한다. 적절한 소프트웨어(예: GraphPad Prism)를 사용하여 데이터를 플롯하고 4모수 가변 기울기 비선형 회귀(non-linear four parameter variable regression slope)로 용량-반응 곡선을 피팅하여 EC50 값을 결정한다 (표 2; 그림 2).
 
 ![](images/fig_p514_1_34055.png)
 
@@ -15430,14 +15417,14 @@ Protein A 기반 항체 정제는 미정제 상층액에서 원하는 항체만�
 
 #### 3.6  PBMC 기반 IFN-γ 방출 분석법
 
-건강한 공여자 유래 PBMC를 사용하는 일차 세포 기반 분석에서 기능성을 평가하는 것은 조작된 세포주를 사용하는 것보다 비용과 시간이 많이 소요되지만, 잠재적인 VHH 유래 이중특이성 대리 작용제를 철저히 스크리닝하는 데 필수적이다. 균일 시간 분해 형광(HTRF) 분석의 형광 공명 에너지 전달(FRET) 기술은 ELISA 판독법과 비교하여 세척 단계나 코팅 플레이트 없이도 세포 상층액의 사이토카인 농도를 정량할 수 있다. 본 섹션에서는 IL-18 모방 bsAb와 인큐베이션한 후 세포 상층액으로 방출된 IFN-γ 양을 쉽고 빠르게 분석하기 위한 정보를 제공한다.
+건강한 공여자 유래 PBMC를 사용하는 일차 세포 기반 분석에서 기능성을 평가하는 것은 조작된 세포주를 사용하는 것보다 비용과 시간이 많이 소요되지만 잠재적인 VHH 유래 이중특이성 대리 작용제를 철저히 스크리닝하는 데 필수적이다. 균일 시간 분해 형광(HTRF) 분석의 형광 공명 에너지 전달(FRET) 기술은 ELISA 판독법과 비교하여 세척 단계나 코팅 플레이트 없이도 세포 상층액의 사이토카인 농도를 정량할 수 있다. 본 섹션에서는 IL-18 모방 bsAb와 인큐베이션한 후 세포 상층액으로 방출된 IFN-γ 양을 쉽고 빠르게 분석하기 위한 정보를 제공한다.
 
 1.	 bsAb 및 rh IL-18을 AIM V 배지에 5000 nM로 희석하고 1:3 희석 계열로 적정한다(목표 농도 1000 nM의 경우 웰당 40 µl 사용).
 2.	 15 ml 튜브에서 AIM V 배지를 사용하여 IL-12를 100 ng/ml 스톡 용액으로 희석한다(목표 농도 10 ng/ml의 경우 웰당 20 µl 사용).
 3.	 각 공여자의 PBMC를 계수하고 140 µl당 1 × 10⁶ vc/well이 되도록 세포 수를 7.14 × 10⁶ vc/ml로 조정한다.
 4.	 습도 챔버 내에서 37 °C, 5% CO2 조건으로 24시간 동안 밤새 인큐베이션한다.
 5.	 Cisbio사의 Human IFN-γ Kit 검출 완충액에 XL 항체와 Eu Cryptate 항체를 1:40으로 희석하여 필요한 양만큼 FRET 항체 용액을 준비한다.
-6.	 동결건조된 IFN-γ 표준물질을 12 ng/ml 스톡 용액이 되도록 표시된 대로 Milli-Q 수 300 µl에 재구성한다. 표준 스톡 용액 60 µl를 배양 배지 120 µl에 첨가하여 4000 pg/ml부터 시작하는 AIM V 배지 작업 표준 용액을 준비한다. 상위 농도 표준액 100 µl를 취해 AIM V 110 µl에 혼합하는 방식으로 6단계 연속 희석을 수행하여 46.6 pg/ml까지 희석하며, 추가 표준물질로 배지만 있는 웰을 포함한다.
+6.	 동결건조된 IFN-γ 표준물질을 12 ng/ml 스톡 용액이 되도록 표시된 대로 Milli-Q 수 300 µl에 재구성한다. 표준 스톡 용액 60 µl를 배양 배지 120 µl에 첨가하여 4000 pg/ml부터 시작하는 AIM V 배지 작업 표준 용액을 준비한다. 상위 농도 표준액 100 µl를 취해 AIM V 110 µl에 혼합하는 방식으로 6단계 연속 희석을 수행하여 46.6 pg/ml까지 희석하며 추가 표준물질로 배지만 있는 웰을 포함한다.
 7.	 다채널 피펫을 사용하여 저용량 HTRF 플레이트의 각 웰에 FRET 항체 혼합액 4 µl를 분주한다 (참고 12 참조).
 8.	 24시간 인큐베이션 후 플레이트를 500 × g에서 5분간 원심분리하고 준비된 HTRF 플레이트의 각 웰에 PBMC 상층액 16 µl를 분주한다.
 9.	 각 농도의 표준물질 16 µl를 HTRF 플레이트에 3반복(triplicate)으로 첨가한다.
@@ -15449,17 +15436,17 @@ Protein A 기반 항체 정제는 미정제 상층액에서 원하는 항체만�
 ### 4  참고사항
 
 1.	 면역 이펙터 기능이 침묵된 Fc 단편을 위한 적절한 아미노산 치환 [28]뿐만 아니라, GA:GA 동종이량체의 Protein A 결합을 방지하기 위한 RF 돌연변이 [29]의 도입을 권장한다. SEED 포맷을 활용하는 것 외에도 중쇄 이종이량체화를 가능하게 하는 다른 백본 구조도 활용할 수 있다.
-2.	 pTT5 발현 벡터는 포유류 숙주 발현에 적합하며, Geneious(Biomatters)와 같은 소프트웨어 응용 프로그램을 사용하여 설계하고 전문 공급업체(예: Invitrogen GeneArt)를 통해 합성하거나 골든 게이트 어셈블리(Golden Gate Assembly) 또는 이에 상응하는 클로닝 전략을 사용하여 연구자가 직접 제작할 수 있다. 충분한 양의 DNA는 E. coli를 이용한 재형질전환 플라스미드 조제를 통해 얻을 수 있으며, PureLink Quick Plasmid Miniprep Kit(Invitrogen) 또는 GenElute HP Midiprep Kit(Sigma)를 이용한 미니프렙(Mini-prep) 또는 미디프렙(Midi-prep)으로 수행한다. 벡터 DNA 농도는 약 0.1–1 mg/ml 수준이어야 한다.
+2.	 pTT5 발현 벡터는 포유류 숙주 발현에 적합하며 Geneious(Biomatters)와 같은 소프트웨어 응용 프로그램을 사용하여 설계하고 전문 공급업체(예: Invitrogen GeneArt)를 통해 합성하거나 골든 게이트 어셈블리(Golden Gate Assembly) 또는 이에 상응하는 클로닝 전략을 사용하여 연구자가 직접 제작할 수 있다. 충분한 양의 DNA는 E. coli를 이용한 재형질전환 플라스미드 조제를 통해 얻을 수 있으며 PureLink Quick Plasmid Miniprep Kit(Invitrogen) 또는 GenElute HP Midiprep Kit(Sigma)를 이용한 미니프렙(Mini-prep) 또는 미디프렙(Midi-prep)으로 수행한다. 벡터 DNA 농도는 약 0.1–1 mg/ml 수준이어야 한다.
 3.	 형질감염을 진행하기 위해 Expi293™ 세포는 뭉침(clumping) 현상이 없어야 하며 생존율이 95% 이상이어야 한다. Expi293™ 세포의 희석은 ExpiFectamine 용액과 DNA 혼합액의 20분 인큐베이션 단계 중에 수행하는 것이 바람직하다. 대량의 시료를 일시적 형질감염하는 경우, 인큐베이션 시간이 5분을 초과하지 않도록 ExpiFectamine 용액의 준비 및 첨가를 여러 단계로 나누어 진행해야 한다.
 4.	 형질감염된 Expi293™ 세포 배양물은 단백질 수율에 큰 차이 없이 5–7일 동안 배양할 수 있다. 일시적 형질감염은 다양한 규모로 수행 가능하다. 더 많은 수의 시료를 효율적으로 생산하기 위해 24-웰 플레이트의 5 ml 발현 배치로 축소(downscaling)할 수도 있다.
 5.	 면역글로불린의 Fc 영역과 Protein A 간의 상호작용을 기반으로 미정제 무세포 상층액에서 직접 생체막 간섭계(BLI) 측정을 수행하여 발현 여부 및 그 효율을 검증할 수 있다. 올바른 항체 형성을 확인하기 위해 정제 과정을 시작하기 전 상층액을 1:20으로 희석하고 Prot-A 바이오센서에 대한 결합 속도를 분석한다.
 6.	 발현 후 상층액에 첨가하기 전에 MabSelect™ Protein A 비즈를 완전히 재현탁한다. 피펫 팁 내부의 현탁액이 너무 투명해 보인다면 에탄올 혼합액 내 비즈의 양이 너무 적은 것일 수 있다. 비즈 슬러리가 너무 점성이 높으면 20% 에탄올 용액을 첨가하고 다시 혼합할 수 있다. 발현 상층액에 첨가한 후, 비즈가 단시간 내에 튜브 바닥으로 가라앉으므로 비즈의 양을 시각적으로 확인할 수 있다.
-7.	 정제된 표적 단백질을 PBS(pH 6.8) 조건에서 장기 보관하려면 Dialysis-Kit-Pur-A-Lyzer Maxi3500(Sigma-Aldrich)을 사용하여 밤새 투석을 수행할 수 있다. 이를 위해 표적 단백질을 투석 컵에 옮기고 4 °C의 PBS(pH 6.8)에서 밤새 교반한다. 단백질은 다음 날 멸균 여과할 수 있다. 대량의 분자나 초기 스크리닝 단계에서는 이 단계로 인해 시간과 재료 소모가 증가하므로, 특히 장기 보관용으로 제작된 작제물이 아니라면 용출 완충액 대 중화 완충액의 비율을 정밀하게 적용함으로써 투석 단계를 생략할 수 있다.
+7.	 정제된 표적 단백질을 PBS(pH 6.8) 조건에서 장기 보관하려면 Dialysis-Kit-Pur-A-Lyzer Maxi3500(Sigma-Aldrich)을 사용하여 밤새 투석을 수행할 수 있다. 이를 위해 표적 단백질을 투석 컵에 옮기고 4 °C의 PBS(pH 6.8)에서 밤새 교반한다. 단백질은 다음 날 멸균 여과할 수 있다. 대량의 분자나 초기 스크리닝 단계에서는 이 단계로 인해 시간과 재료 소모가 증가하므로 특히 장기 보관용으로 제작된 작제물이 아니라면 용출 완충액 대 중화 완충액의 비율을 정밀하게 적용함으로써 투석 단계를 생략할 수 있다.
 8.	 기능성에 영향을 미칠 수 있는 응집체 형성 여부와 관련하여 용액 내 표적 작제물의 겉보기 분자량 및 구성을 확인하기 위해 HPLC 기반 분석용 크기 배제 크로마토그래피(SEC)와 같은 적절한 품질 관리를 적용한다.
 9.	 PBMC 분리용 세척 완충액은 4 °C에서 1주일 이상 보관할 수 있다. Lymphoprep™을 채운 SepMate™ 튜브는 사전에 준비하여 실온의 암소에서 보관할 수 있다.
 10.	 PBMC 분리를 위한 주 원심분리 단계는 원심분리기가 정지할 때 연막(buffy coat)이 흐트러지지 않도록 가능한 한 가장 낮은 브레이크 설정으로 수행할 수 있다. 원심분리기 설정에 따라 격막(diaphragm)이 밀도상의 분리를 보장하므로 원심분리 시간을 단축하기 위해 더 높은 브레이크 설정을 사용할 수도 있다.
 11.	 선택 사항으로, PBMC 기반 IFN-γ 방출 분석의 경우 여러 공여자를 다룰 때 작업 부하를 줄이기 위해 PBMC를 AIM V 배지에서 5 × 10⁶ vc/ml 농도로 37 °C, 5% CO2 조건 하에 밤새 안정화(rest)시킬 수 있다.
-12.	 사전에 테스트된 경우 판독을 위해 세포 상층액 8 µl를 사용하여 필요한 FRET 항체를 웰당 2 µl로 축소할 수 있다. 저용량 HTRF 플레이트는 이 구성과 호환되어야 하지만, 해당 플레이트 리더기는 해당 플레이트에 맞게 조정할 수 있는 초점 높이 조절 기능이 있어야 한다.
+12.	 사전에 테스트된 경우 판독을 위해 세포 상층액 8 µl를 사용하여 필요한 FRET 항체를 웰당 2 µl로 축소할 수 있다. 저용량 HTRF 플레이트는 이 구성과 호환되어야 하지만 해당 플레이트 리더기는 해당 플레이트에 맞게 조정할 수 있는 초점 높이 조절 기능이 있어야 한다.
 
 이해상충
 
@@ -15517,7 +15504,7 @@ Camille Martin, Sreenivasachary Nampally
 
 말레이미드 접합은 항체의 사슬 간 이황화 결합(interchain disulfide bond)을 온화한 조건에서 환원시켜 생성된 시스테인의 친핵성을 활용하여 티올 마이클 첨가 반응(thiol Michael addition)을 통해 말레이미드 잔기와 반응시키는 방식이다. 말레이미드 접합은 상용화 및 임상 단계의 ADC에서 단연 가장 널리 사용되는 접합 기술이다. 이는 기성의(off-the-shelf) 모든 항체를 ADC로 전환할 수 있는 구현의 용이성과 라이신 접합에 비해 향상된 균일성(homogeneity) 덕분일 것이다.
 
-본 장에서는 대표적인 말레이미드 기반 세포독성 링커-페이로드(베도틴, maleimidocaproyl-Val-Cit-PABC-MMAE) [4] (그림 1)를 IgG에 접합하고, 생성된 접합체를 정제한 뒤 단량체 순도 및 DAR을 결정하기 위한 분석 프로토콜을 설명한다.
+본 장에서는 대표적인 말레이미드 기반 세포독성 링커-페이로드(베도틴, maleimidocaproyl-Val-Cit-PABC-MMAE) [4] (그림 1)를 IgG에 접합하고 생성된 접합체를 정제한 뒤 단량체 순도 및 DAR을 결정하기 위한 분석 프로토콜을 설명한다.
 
 ### 2  재료
 
@@ -15620,7 +15607,7 @@ $$
 
 그림 4 곡선하면적을 기반으로 RP-HPLC를 통해 ADC 평균 DAR을 결정하는 예시. 마우스 IgG2a를 사용하여 합성된 ADC
 
-여기서 “AUC”는 곡선하면적이며, “LC, peak x”는 각각 0개 및 1개의 링커-페이로드가 접합된 경쇄에 해당하는 LCDAR 0 및 LCDAR 1 피크이고, “HC, peak x”는 각각 0, 1, 2, 3개 등의 링커-페이로드가 접합된 중쇄에 해당하는 HCDAR 0, HCDAR 1, HCDAR 2, HCDAR 3 등의 피크이다.
+여기서 “AUC”는 곡선하면적이며 “LC, peak x”는 각각 0개 및 1개의 링커-페이로드가 접합된 경쇄에 해당하는 LCDAR 0 및 LCDAR 1 피크이고 “HC, peak x”는 각각 0, 1, 2, 3개 등의 링커-페이로드가 접합된 중쇄에 해당하는 HCDAR 0, HCDAR 1, HCDAR 2, HCDAR 3 등의 피크이다.
 
 ### 4  참고사항
 
@@ -15631,7 +15618,7 @@ $$
 5.	 제형에서 제거해야 할 반응 물질에 따라 멤브레인의 분획 분자량(MWCO)은 10–50 kDa 범위에서 선택할 수 있다. 분획 분자량이 더 큰 멤브레인을 사용하면 회수율이 낮아질 수 있다.
 6.	 완충액 교환 중 항체가 지나치게 농축되는 것을 방지하기 위해 긴 원심분리 주기보다는 짧은 주기를 여러 번 수행하는 것이 가장 좋다.
 7.	 이 단계에서 항체를 더 농축하려면 접합 완충액을 추가하지 않고 추가적인 원심 스핀다운을 수행할 수 있다.
-8.	 항체 응집 문제를 방지하기 위해 5 mg/mL 농도에서 접합을 수행하는 것이 권장되며, 이는 정제 후 약 ~2 mg/ml의 ADC를 얻을 수 있게 한다.
+8.	 항체 응집 문제를 방지하기 위해 5 mg/mL 농도에서 접합을 수행하는 것이 권장되며 이는 정제 후 약 ~2 mg/ml의 ADC를 얻을 수 있게 한다.
 9.	 생체접합 단계에서 마그네틱 바 교반은 응집을 유발할 수 있으므로 피하고 완만한 흔들림(예: 서모믹서 진탕)을 권장한다.
 10.	 사전 포장된 레진 컬럼의 경우 평형화 완충액 부피는 약 25 ml이어야 한다. 수동으로 충전하는 레진 컬럼의 경우 사용 전 +4 °C의 1× PBS에서 24시간 동안 레진을 팽윤(swelling)시켜야 한다.
 11.	 중력 용출을 사용할 경우, 시료의 희석을 최소화하기 위해 400–500 µl의 완충액으로 분획을 용출해야 한다.

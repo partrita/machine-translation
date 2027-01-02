@@ -13,8 +13,6 @@ knitr::opts_chunk$set(
 options(knitr.duplicate.label = "allow")
 ```
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: index.Rmd -->
 <!-- ========================================= -->
@@ -59,7 +57,6 @@ Nguyen, M. (2025) *Foundations of Data Analysis*. Vol. 1. Springer Cham. Availab
 }
 ```
 
-
 ### 제2권: 데이터 분석을 위한 회귀 기법
 
 1. APA (제7판)
@@ -89,7 +86,6 @@ Nguyen, M. (2025) *Regression Techniques for Data Analysis*. Vol. 2. Springer Ch
   url       = {https://link.springer.com/book/9783032018342}
 }
 ```
-
 
 ### 제3권: 고급 모델링과 데이터 당면 과제
 
@@ -121,7 +117,6 @@ Nguyen, M. (2025) *Advanced Modeling and Data Challenges*. Vol. 3. Springer Cham
 }
 ```
 
-
 ### 제4권: 실험 설계
 
 1. APA (제7판)
@@ -152,7 +147,6 @@ Nguyen, M. (2025) *Experimental Design*. Vol. 4. Springer Cham. Available at: [h
 }
 ```
 
-
 # 서론
 
 21세기에 접어든 이래, 통계학, 정보기술, 컴퓨터 과학, 그리고 급부상하는 데이터 과학 분야를 중심으로 눈부신 발전과 혁신이 이어지고 있다. 그러나 이러한 흐름 속에서 *빅데이터(big data)*, *머신러닝(machine learning)*, *딥러닝(deep learning)*과 같은 유행어(buzzwords)가 남발되는 부작용도 나타났다. 이들 용어는 맥락에 맞게 쓰일 때는 강력하지만 때로는 그 기저에 깔린 근본적인 원리를 가리기도 한다.
@@ -171,7 +165,7 @@ Nguyen, M. (2025) *Experimental Design*. Vol. 4. Springer Cham. Available at: [h
 - 응용통계학 (Applied Statistics)\
 - 계산사회과학 (Computational Social Science)
 
-새로운 도구와 기술을 익히는 것은 매우 흥미로운 일이지만, 방대한 개념을 온전히 머릿속에 담아 두기란 결코 쉽지 않다. 저자에게 이러한 아이디어를 내재화하고 실전에 적용하는 가장 효과적인 방법은, 데이터 분석의 전 과정을 처음부터 끝까지 직접 기록하며 정리하는 것이었다.
+새로운 도구와 기술을 익히는 것은 매우 흥미로운 일이지만 방대한 개념을 온전히 머릿속에 담아 두기란 결코 쉽지 않다. 저자에게 이러한 아이디어를 내재화하고 실전에 적용하는 가장 효과적인 방법은, 데이터 분석의 전 과정을 처음부터 끝까지 직접 기록하며 정리하는 것이었다.
 
 이러한 취지로 이제 매력적인 데이터 분석의 세계로 함께 떠나 보자.
 
@@ -205,7 +199,7 @@ knitr::include_graphics('images/meme.jpg')
  - 특정 함수의 상세 정보를 확인하려면 R 콘솔에 `help(함수명)` 또는 `?함수명`을 입력한다.
  - 예를 들어 `hist` 함수의 세부 사항을 확인하려면 콘솔에 `?hist` 또는 `help(hist)`를 입력한다.
 
-- 아울러 온라인 검색(구글, ChatGPT 등) 또한 매우 강력한 도구이다. R에서는 동일한 분석 결과를 얻기 위해 다양한 패키지를 활용할 수 있으므로, *"histogram in R"*과 같은 간단한 검색만으로도 다양한 접근법과 예시를 찾을 수 있다.
+- 아울러 온라인 검색(구글, ChatGPT 등) 또한 매우 강력한 도구이다. R에서는 동일한 분석 결과를 얻기 위해 다양한 패키지를 활용할 수 있으므로 *"histogram in R"*과 같은 간단한 검색만으로도 다양한 접근법과 예시를 찾을 수 있다.
 
 이러한 전략을 활용하면 자신의 목표에 맞추어 학습 효율을 극대화하고 이 책의 가치를 온전히 누릴 수 있다.
 
@@ -227,7 +221,7 @@ library("devtools")
 ```
 
 ```r
-## R 패키지용 bib 데이터베이스 자동 생성
+# R 패키지용 bib 데이터베이스 자동 생성
 knitr::write_bib(c(
   .packages(), 'bookdown', 'knitr', 'rmarkdown'
 ), 'packages.bib')
@@ -239,14 +233,14 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE)
 본 도서는 `r R.version.string` 및 다음 패키지 환경에서 작성되었다:
 
 ```r
-## usethis::use_description_defaults()
-## usethis::use_description(package = c("tidyverse","usethis"),check_name = F)
-## 
-## .libPaths()
-## deps <- desc::desc_get_deps("C:/Program Files/R/R-4.0.4/library")
-## deps <- desc::desc_get_deps("C:/Users/tn9k4/OneDrive - University of Missouri/Documents/R/win-library/4.0")
+# usethis::use_description_defaults()
+# usethis::use_description(package = c("tidyverse","usethis"),check_name = F)
+# 
+# .libPaths()
+# deps <- desc::desc_get_deps("C:/Program Files/R/R-4.0.4/library")
+# deps <- desc::desc_get_deps("C:/Users/tn9k4/OneDrive - University of Missouri/Documents/R/win-library/4.0")
 
-## if you want to make it beautiful for markdown
+# if you want to make it beautiful for markdown
 deps <- desc::desc_get_deps()
 pkgs <- sort(deps$package[deps$type == "Imports"])
 pkgs <- sessioninfo::package_info(pkgs, dependencies = FALSE)
@@ -261,21 +255,20 @@ knitr::kable(df, format = "markdown",
 
 ```r
 devtools::session_info()
-## usethis::use_package("dplyr") # Default is "Imports"
-## usethis::use_package("ggplot2", "Suggests")` # Suggests
+# usethis::use_package("dplyr") # Default is "Imports"
+# usethis::use_package("ggplot2", "Suggests")` # Suggests
 ```
 
 <!-- ========================================= -->
 <!-- Chapter: 02.1-prerequisites.Rmd -->
 <!-- ========================================= -->
 
-
 ## 선수 지식
 
 이 장에서는 효과적인 통계 분석을 수행하는 데 필수적인 수학적 및 계산적 도구들을 복습한다. 행렬론(Matrix Theory)과 선형대수학의 핵심 개념부터 시작하여 확률변수, 확률분포, 기댓값을 포함하는 기초 확률론(Probability Theory)을 살펴본다. 또한 함수, 도함수, 로그와 같은 중요한 수학적 기초를 되짚어본 후, R을 활용한 데이터 입출력 및 데이터 조작과 같은 실무적 요소로 나아간다. 이러한 주제들을 탄탄히 다져 두면 독자는 이후 장에서 제시될 고급 통계 방법론을 다룰 수 있는 충분한 역량을 갖추게 된다.
 
 ```r
-## knitr::opts_chunk$set(warning = FALSE, message = FALSE,cache = TRUE)
+# knitr::opts_chunk$set(warning = FALSE, message = FALSE,cache = TRUE)
 knitr::opts_chunk$set(out.width = "100%")
 ```
 
@@ -297,7 +290,7 @@ $$
 a_{11} & a_{12} \\
 a_{21} & a_{22}
 \end{bmatrix}
-$$ 
+$$
 
 $\mathbf{A}'$는 $\mathbf{A}$의 전치행렬(transpose)이다. 행렬의 전치는 행과 열을 서로 바꾼다.
 
@@ -321,9 +314,9 @@ $$
 \mathbf{(AB)'} & = \mathbf{B'A'} \quad &\text{(곱의 전치는 순서가 역순이 됨)} \\
 \mathbf{(AB)^} & = \mathbf{B^A^} \quad &\text{(곱의 역행렬은 순서가 역순이 됨)} \\
 \mathbf{A+B} & = \mathbf{B + A} \quad &\text{(행렬 덧셈은 교환법칙이 성립함)} \\
-\mathbf{AA^} & = \mathbf{I} \quad &\text{(행렬과 역행렬의 곱은 단위행렬)} 
+\mathbf{AA^} & = \mathbf{I} \quad &\text{(행렬과 역행렬의 곱은 단위행렬)}
 \end{aligned}
-$$ 
+$$
 
 이러한 성질들은 연립방정식의 풀이, 모형 최적화, 데이터 변환을 수행할 때 매우 중요하다.
 
@@ -333,21 +326,21 @@ $$
 
 $$
 \begin{aligned}
-\mathbf{A} &= 
+\mathbf{A} &=
 \begin{bmatrix}
-a_{11} & a_{12} & a_{13} \\ 
-a_{21} & a_{22} & a_{23} 
+a_{11} & a_{12} & a_{13} \\
+a_{21} & a_{22} & a_{23}
 \end{bmatrix}
 \begin{bmatrix}
 b_{11} & b_{12} & b_{13} \\
 b_{21} & b_{22} & b_{23} \\
 b_{31} & b_{32} & b_{33}
 \end{bmatrix} \\
-&= 
+&=
 \begin{bmatrix}
 a_{11}b_{11}+a_{12}b_{21}+a_{13}b_{31} & \sum_{i=1}^{3}a_{1i}b_{i2} & \sum_{i=1}^{3}a_{1i}b_{i3} \\
 \sum_{i=1}^{3}a_{2i}b_{i1} & \sum_{i=1}^{3}a_{2i}b_{i2} & \sum_{i=1}^{3}a_{2i}b_{i3}
-\end{bmatrix} 
+\end{bmatrix}
 \end{aligned}
 $$
 
@@ -471,8 +464,8 @@ $\mathbf{x} = (x_1, x_2)'$라 하고 $2 \times 2$ 단위행렬 $\mathbf{I}$를 �
 
 $$
 \begin{aligned}
-\mathbf{x'Ix} 
-&= (x_1, x_2) 
+\mathbf{x'Ix}
+&= (x_1, x_2)
 \begin{bmatrix}
 1 & 0 \\
 0 & 1
@@ -582,7 +575,7 @@ $$
 $f(\mathbf{X})$를 스칼라 함수라 하고 $\mathbf{X}$를 $n \times p$ 행렬이라 할 때, 도함수는 다음과 같다:
 
 $$
-\frac{\partial f(\mathbf{X})}{\partial \mathbf{X}} = 
+\frac{\partial f(\mathbf{X})}{\partial \mathbf{X}} =
 \begin{bmatrix}
 \frac{\partial f(\mathbf{X})}{\partial x_{11}} & \cdots & \frac{\partial f(\mathbf{X})}{\partial x_{1p}} \\
 \vdots & \ddots & \vdots \\
@@ -674,7 +667,6 @@ $$
 
 통계학에서 다루는 많은 중요한 행렬, 특히 공분산 행렬이나 정밀도 행렬(precision matrix, 집중 행렬)은 대칭이면서 동시에 양의 정부호이다.
 
-
 ##### 존재성
 
 대칭이면서 양의 정부호인 실수 $n \times n$ 행렬 $A$는 항상 촐레스키 분해 $A = L L^T$가 가능하다. 이 정리는 통계학에서 유효한(즉, 양의 정부호인) 모든 공분산 행렬을 촐레스키 분해를 통해 분해할 수 있음을 보장한다.
@@ -703,15 +695,14 @@ $$
  3. $L$의 나머지 원소들은 0으로 유지되거나 후속 단계에서 계산된다.
 3. 결과: $L$은 하삼각행렬이고 $L^T$는 그 전치행렬이다.
 
-촐레스키 분해의 계산 비용은 일반적인 LU 분해의 약 절반 수준이다. 구체적으로 약 $\frac{1}{3} n^3$회의 부동소수점 연산(flops)이 필요하므로, 양의 정부호 시스템에 대해 다른 분해법보다 실무에서 훨씬 더 효율적이다.
-
+촐레스키 분해의 계산 비용은 일반적인 LU 분해의 약 절반 수준이다. 구체적으로 약 $\frac{1}{3} n^3$회의 부동소수점 연산(flops)이 필요하므로 양의 정부호 시스템에 대해 다른 분해법보다 실무에서 훨씬 더 효율적이다.
 
 ##### 예제
 
 간단한 $3 \times 3$ 양의 정부호 행렬을 살펴보자:
 
 $$
-A = 
+A =
 \begin{pmatrix}
 4 & 2 & 4 \\
 2 & 5 & 6 \\
@@ -731,7 +722,7 @@ $A$가 양의 정부호라고 가정하자(주요 소행렬식을 계산하거�
  - $L_{31} = \frac{A_{31}}{L_{11}} = \frac{4}{2} = 2.$
 3. $L_{22}$ 계산:\
  $$
- L_{22} = \sqrt{A_{22} - L_{21}^2} 
+ L_{22} = \sqrt{A_{22} - L_{21}^2}
  = \sqrt{5 - 1^2}
  = \sqrt{4} = 2.
  $$
@@ -755,7 +746,7 @@ $A$가 양의 정부호라고 가정하자(주요 소행렬식을 계산하거�
 따라서 다음과 같다:
 
 $$
-L = 
+L =
 \begin{pmatrix}
 2 & 0 & 0 \\
 1 & 2 & 0 \\
@@ -764,7 +755,6 @@ L =
 $$
 
 $L L^T = A$임을 직접 검증할 수 있다.
-
 
 ##### 통계학에서의 응용
 
@@ -791,7 +781,7 @@ $L L^T = A$임을 직접 검증할 수 있다.
 가우시안 프로세스 모델링(공간통계학, 머신러닝, 지구통계학에서 흔히 사용됨)에서는 관측 데이터 지점 간의 상관관계를 설명하는 대규모 공분산 행렬을 빈번하게 다룬다:
 
 $$
-\Sigma = 
+\Sigma =
 \begin{pmatrix}
 k(x_1, x_1) & k(x_1, x_2) & \cdots & k(x_1, x_n) \\
 k(x_2, x_1) & k(x_2, x_2) & \cdots & k(x_2, x_n) \\
@@ -803,9 +793,9 @@ $$
 여기서 $k(\cdot, \cdot)$는 공분산(커널) 함수이다. 로그 가능도(log-likelihood)를 평가하기 위해 $\Sigma$를 반복해서 역행렬 계산하거나 분해해야 할 수 있다:
 
 $$
-\log \mathcal{L}(\theta) \sim 
+\log \mathcal{L}(\theta) \sim
 
-- \tfrac{1}{2} \left( y - m(\theta) \right)^T \Sigma^ \left( y - m(\theta) \right) 
+- \tfrac{1}{2} \left( y - m(\theta) \right)^T \Sigma^ \left( y - m(\theta) \right)
 - \tfrac{1}{2} \log \left| \Sigma \right|,
 $$
 
@@ -823,7 +813,6 @@ $$
 - 이러한 사전분포 또는 사후분포(posterior distributions)로부터 표본 추출.
 - 대규모 공분산 행렬의 정칙화(regularization).
 - 공분산 구조를 분해하여 마르코프 연쇄 몬테카를로(MCMC) 계산 속도 향상.
-
 
 ##### 기타 참고 사항
 
@@ -845,7 +834,6 @@ $$
 
 - 불완전 촐레스키 분해 (Incomplete Cholesky): 특히 대규모 희소(sparse) 시스템에서 완전한 촐레스키 분해가 너무 비용이 많이 들 때 반복 해법(iterative solvers)에서 사용된다.
 - $LDL^T$ 분해: 제곱근 계산을 피하는 변형 기법으로, 양의 준정부호 또는 부정부호 시스템에 피벗팅 전략과 함께 주의 깊게 사용된다.
-
 
 ### 확률론
 
@@ -953,7 +941,7 @@ $$
 \sqrt{\mathbb{E}[s^2]}.
 $$
 
-그러나 제곱근 함수는 오목(concave) 함수이므로, 젠센 부등식에 의해 다음이 성립한다:
+그러나 제곱근 함수는 오목(concave) 함수이므로 젠센 부등식에 의해 다음이 성립한다:
 $$
 \sqrt{\mathbb{E}[s^2]} \leq \mathbb{E}[\sqrt{s^2}] = \mathbb{E}[s].
 $$
@@ -989,7 +977,7 @@ $$
 
 확률변수 간의 관계의 강도는 가장 강한 관계부터 가장 약한 관계 순으로 다음과 같이 나열할 수 있다:
 
-1. 독립성 (Independence): 
+1. 독립성 (Independence):
  - $f(x, y) = f_X(x)f_Y(y)$
  - $f_{Y|X}(y|x) = f_Y(y)$ 및 $f_{X|Y}(x|y) = f_X(x)$
  - $E[g_1(X)g_2(Y)] = E[g_1(X)]E[g_2(Y)]$
@@ -1186,7 +1174,7 @@ $$
 
 $$ \mathbf{\Sigma_{uv}} = cov(\mathbf{u,v}) = E[\mathbf{(u-\mu_u)(v-\mu_v)'}] $$
 
-$\Sigma_{uv} \neq \Sigma_{vu}$이지만, $\Sigma_{uv} = \Sigma_{vu}'$가 성립한다.
+$\Sigma_{uv} \neq \Sigma_{vu}$이지만 $\Sigma_{uv} = \Sigma_{vu}'$가 성립한다.
 
 공분산 행렬의 성질
 
@@ -1249,7 +1237,6 @@ $$
  - 평균: $\mu_Y = \alpha_0 + \alpha_1 \mu_1 + \alpha_2 \mu_2 + \dots + \alpha_n \mu_n$.
  - 분산: $\sigma_Y^2 = \alpha_1^2 \sigma_1^2 + \alpha_2^2 \sigma_2^2 + \dots + \alpha_n^2 \sigma_n^2$.
 
-
 #### 적률
 
 +--------------+-------------------------------+-------------------------------------------+
@@ -1269,7 +1256,7 @@ $$
 - 왜도(Skewness): $\text{Skewness}(X) = \frac{E[(X-\mu)^3]}{\sigma^3}$
 
  - 정의: 왜도는 평균을 중심으로 한 확률분포의 비대칭성을 측정한다.
- - 해석: 
+ - 해석:
  - 양의 왜도(Positive skewness): 오른쪽 꼬리(높은 값)가 왼쪽 꼬리보다 더 길거나 두껍다.
 
  - 음의 왜도(Negative skewness): 왼쪽 꼬리(낮은 값)가 오른쪽 꼬리보다 더 길거나 두껍다.
@@ -1282,7 +1269,7 @@ $$
 
  - 초과 첨도(Excess kurtosis, 흔히 보고됨): 정규분포의 첨도인 3과 비교하기 위해 첨도에서 3을 뺀 값이다.
 
- - 해석: 
+ - 해석:
 
  - 높은 첨도 (\>3): 두꺼운 꼬리(heavy tails), 극단적인 이상치(outliers)가 더 많이 발생함.
 
@@ -1298,33 +1285,33 @@ $$
 
  - 양의 왜도는 분포의 오른쪽 꼬리(높은 값)가 더 길거나 두꺼울 때 발생한다.
 
- - 예시: 
+ - 예시:
 
- - 소득 분포: 대다수의 사람들은 중간 수준의 소득을 벌지만 소수의 초고소득자가 분포의 오른쪽 꼬리를 길게 늘어뜨린다.
+ - 소득 분포: 대다수의 사람은 중간 수준의 소득을 벌지만 소수의 초고소득자가 분포의 오른쪽 꼬리를 길게 늘어뜨린다.
 
  - 주택 가격: 대부분의 주택은 적정 가격대에 머물지만 소수의 초호화 대저택이 매우 길고 비싼 상위 꼬리를 만든다.
 
 그림은 시뮬레이션된 소득 및 주택 가격 분포를 통해 양의 왜도를 보여준다.
 
 ```r
-## 필수 라이브러리 불러오기
+# 필수 라이브러리 불러오기
 library(ggplot2)
 
-## 양의 왜도 데이터 시뮬레이션
+# 양의 왜도 데이터 시뮬레이션
 set.seed(123)
 positive_skew_income <-
     rbeta(1000, 5, 2) * 100  # 소득 분포 예시
 positive_skew_housing <-
     rbeta(1000, 5, 2) * 1000  # 주택 가격 예시
 
-## 데이터 결합
+# 데이터 결합
 data_positive_skew <- data.frame(
     value = c(positive_skew_income, positive_skew_housing),
     example = c(rep("Income Distribution", 1000),
                 rep("Housing Prices", 1000))
 )
 
-## 양의 왜도 시각화
+# 양의 왜도 시각화
 ggplot(data_positive_skew, aes(x = value, fill = example)) +
     geom_histogram(bins = 30,
                    alpha = 0.7,
@@ -1344,30 +1331,30 @@ ggplot(data_positive_skew, aes(x = value, fill = example)) +
 
 - 음의 왜도는 분포의 왼쪽 꼬리(낮은 값)가 더 길거나 두꺼울 때 발생한다.
 
-- 예시: 
+- 예시:
 
  - 쉬운 시험 점수: 시험이 매우 쉬우면 대다수 학생이 높은 점수를 받고 소수의 학생만 낮은 점수를 받아 왼쪽 꼬리가 길어진다.
 
- - 은퇴 연령: 대부분의 사람들은 공통적인 정년(예: 65세 이상) 즈음에 은퇴하며 매우 일찍 은퇴하는 사람의 수는 적어 왼쪽 꼬리를 늘린다.
+ - 은퇴 연령: 대부분의 사람은 공통적인 정년(예: 65세 이상) 즈음에 은퇴하며 매우 일찍 은퇴하는 사람의 수는 적어 왼쪽 꼬리를 늘린다.
 
 그림은 시뮬레이션된 쉬운 시험 점수와 은퇴 연령 분포를 통해 음의 왜도를 보여준다.
 
 ```r
-## 음의 왜도 데이터 시뮬레이션
+# 음의 왜도 데이터 시뮬레이션
 set.seed(123)
 negative_skew_test <-
     10 - rbeta(1000, 5, 2) * 10  # 쉬운 시험 점수 예시
 negative_skew_retirement <-
     80 - rbeta(1000, 5, 2) * 20  # 은퇴 연령 예시
 
-## 데이터 결합
+# 데이터 결합
 data_negative_skew <- data.frame(
     value = c(negative_skew_test, negative_skew_retirement),
     example = c(rep("Easy Test Scores", 1000),
                 rep("Retirement Age", 1000))
 )
 
-## 음의 왜도 시각화
+# 음의 왜도 시각화
 ggplot(data_negative_skew, aes(x = value, fill = example)) +
     geom_histogram(bins = 30,
                    alpha = 0.7,
@@ -1381,7 +1368,7 @@ ggplot(data_negative_skew, aes(x = value, fill = example)) +
 
 - 쉬운 시험 점수(Easy Test Scores) 예시에서는 대다수 학생이 우수한 성적을 거두지만 소수의 낮은 점수가 왼쪽 꼬리를 형성한다.
 
-- 은퇴 연령(Retirement Age) 예시에서는 대부분의 사람들이 비슷한 나이에 은퇴하지만 소수의 조기 은퇴자가 왼쪽 꼬리를 늘린다.
+- 은퇴 연령(Retirement Age) 예시에서는 대부분의 사람이 비슷한 나이에 은퇴하지만 소수의 조기 은퇴자가 왼쪽 꼬리를 늘린다.
 
 #### 첨도
 
@@ -1398,18 +1385,18 @@ ggplot(data_negative_skew, aes(x = value, fill = example)) +
 그림은 높은 첨도(시장 수익률)와 낮은 첨도(키 분포)를 대비하여 보여준다.
 
 ```r
-## 첨도 데이터 시뮬레이션
+# 첨도 데이터 시뮬레이션
 low_kurtosis <- runif(1000, 0, 10) 
 high_kurtosis <- c(rnorm(900, 5, 1), rnorm(100, 5, 5))
 
-## 데이터 결합
+# 데이터 결합
 data_kurtosis <- data.frame(
   value = c(low_kurtosis, high_kurtosis),
   kurtosis_type = c(rep("Low Kurtosis (Height Distribution)", 1000), 
                     rep("High Kurtosis (Market Returns)", 1000))
 )
 
-## 첨도 시각화
+# 첨도 시각화
 ggplot(data_kurtosis, aes(x = value, fill = kurtosis_type)) +
   geom_histogram(bins = 30, alpha = 0.7, position = "identity") +
   facet_wrap(~kurtosis_type) +
@@ -1424,7 +1411,6 @@ ggplot(data_kurtosis, aes(x = value, fill = kurtosis_type)) +
 - 왼쪽 패널은 인간의 키 분포와 유사한 낮은 첨도(low kurtosis)를 보여주며 정점이 완만하고 꼬리가 얇다.
 
 - 오른쪽 패널은 금융 시장 수익률을 반영하는 높은 첨도(high kurtosis)를 보여주며 극단적인 수익이나 손실을 나타내는 이상치가 더 많이 존재한다.
-
 
 ##### 조건부 적률
 
@@ -1447,7 +1433,6 @@ $$
  \int_y (y - E[Y|X=x])^2 f_Y(y|x) dy & \text{(연속확률변수의 경우)}.
  \end{cases}
  $$
-
 
 ##### 다변량 적률
 
@@ -1492,7 +1477,6 @@ $$
  \end{aligned}
  $$
 
-
 ##### 적률의 성질
 
 1. $E[aX + bY + c] = aE[X] + bE[Y] + c$
@@ -1513,7 +1497,6 @@ $X$와 $Y$가 독립이면:
 $$
 f_{X|Y}(x|y) = f_X(x).
 $$
-
 
 ##### 이산확률분포
 
@@ -1559,7 +1542,6 @@ $$
 $$
 \sigma^2 = \text{Var}(X) = p(1-p)
 $$
-
 
 ###### 이항분포
 
@@ -1608,7 +1590,6 @@ $$
 \sigma^2 = np(1-p)
 $$
 
-
 ###### 포아송 분포
 
 $X \sim \text{Poisson}(\lambda)$는 평균 발생률이 $\lambda$일 때, 고정된 구간 내에서 어떤 사건이 발생하는 횟수를 모델링한다.
@@ -1655,7 +1636,6 @@ $$
 $$
 \sigma^2 = Var(X) = k
 $$
-
 
 ###### 기하분포
 
@@ -1709,7 +1689,6 @@ $$
 $$
 \sigma^2 = \frac{1-p}{p^2}
 $$
-
 
 ###### 초기하분포
 
@@ -1809,7 +1788,6 @@ $$
 \sigma^2 = \text{Var}(X) = \frac{(b-a)^2}{12}
 $$
 
-
 ###### 감마분포
 
 감마분포는 지수분포와 카이제곱($\chi^2$) 분포를 정의하는 데 사용된다.
@@ -1869,7 +1847,6 @@ $$
 $$
 \sigma^2 = \text{Var}(X) = \alpha \beta^2
 $$
-
 
 ###### 정규분포
 
@@ -1955,7 +1932,6 @@ $X$가 모수 $\mu$와 $\sigma$를 갖는 정규분포를 따를 때,
 - $P(-2\sigma < X - \mu < 2\sigma) \approx .95$
 - $P(-3\sigma < X - \mu < 3\sigma) \approx .997$
 
-
 ###### 로지스틱 분포
 
 로지스틱 분포는 로지스틱 회귀 및 기타 다양한 통계 모델링에 흔히 사용되는 연속확률분포이다. 정규분포와 유사하지만 꼬리가 더 두꺼워 극단값이 더 잘 발생할 수 있다.
@@ -2005,7 +1981,6 @@ $$
 $$
 \sigma^2 = \text{Var}(X) = \frac{\pi^2 s^2}{3}
 $$
-
 
 ###### 라플라스 분포
 
@@ -2063,7 +2038,6 @@ $$
 \sigma^2 = \text{Var}(X) = 2b^2
 $$
 
-
 ###### 로그정규분포
 
 로그정규분포는 로그 변환된 값이 정규분포를 따르는 확률변수의 연속확률분포이다. 소득이나 생물학적 측정값과 같이 양의 왜도(오른쪽으로 긴 꼬리)를 갖는 변수를 모델링하는 데 자주 사용된다.
@@ -2115,7 +2089,6 @@ $$
 $$
 \sigma^2 = \text{Var}(X) = \left( e^{\sigma^2} - 1 \right) e^{2\mu + \sigma^2}
 $$
-
 
 ###### 지수분포
 
@@ -2172,7 +2145,6 @@ $$
 \sigma^2 = \text{Var}(X) = \beta^2
 $$
 
-
 ###### 카이제곱분포
 
 카이제곱분포는 통계적 추론, 특히 가설 검정 및 분산에 대한 신뢰구간 구축에 흔히 사용되는 연속확률분포이다. 적합도 검정(goodness-of-fit tests)에도 널리 활용된다.
@@ -2228,7 +2200,6 @@ $$
 $$
 \sigma^2 = \text{Var}(X) = 2k
 $$
-
 
 ###### 스튜던트 t-분포
 
@@ -2290,7 +2261,6 @@ $$
 \sigma^2 = \text{Var}(X) = \frac{v}{v - 2}
 $$
 
-
 ###### 비중심 t-분포
 
 $T(v, \lambda)$로 표기되는 비중심 t-분포는 스튜던트 t-분포의 일반화된 형태이다. 다음과 같이 정의된다:
@@ -2349,7 +2319,6 @@ $v > 2$일 때:
 $$
 \text{Var}(T) = \frac{v}{v - 2} + \lambda^2.
 $$
-
 
 +-------------------------+-------------------------------------+-----------------------------------------------+
 | 특징 | 스튜던트 t-분포 | 비중심 t-분포 |
@@ -2433,7 +2402,6 @@ $$
 \sigma^2 = \text{Var}(X) = \frac{2 d_2^2 (d_1 + d_2 - 2)}{d_1 (d_2 - 2)^2 (d_2 - 4)}
 $$
 
-
 ###### 코시 분포
 
 코시 분포는 물리학에서 자주 사용되는 연속확률분포로, 정규분포보다 훨씬 두꺼운 꼬리를 가진다. 유한한 평균이나 분산이 존재하지 않는다는 점이 큰 특징이다.
@@ -2444,7 +2412,7 @@ $$
 ###### 밀도함수
 
 $$
-f(x; x_0, \gamma) = \frac{1}{\pi \gamma \left[ 1 + \left( \frac{x - x_0}{\gamma} 
+f(x; x_0, \gamma) = \frac{1}{\pi \gamma \left[ 1 + \left( \frac{x - x_0}{\gamma}
 \right)^2 \right]}
 $$
 
@@ -2483,7 +2451,6 @@ hist(
 
 코시 분포의 분산은 정의되지 않는다(undefined).
 
-
 ###### 다변량 정규분포
 
 $y$를 평균이 $\mu$이고 분산-공분산 행렬이 $\Sigma$인 $p$차원 다변량 정규(multivariate normal, MVN) 확률변수라 하자. $y$의 밀도함수는 다음과 같이 주어진다:
@@ -2514,7 +2481,7 @@ $$ \mathbf{Y} \sim MVN(\mathbf{\mu}, \mathbf{\Sigma}) $$
 ###### 밀도함수
 
 $$
-f(\mathbf{x}; \boldsymbol{\mu}, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{k/2} | \boldsymbol{\Sigma}|^{1/2}} \exp\left( -\frac{1}{2} (\mathbf{x} - \boldsymbol{\mu})^T \boldsymbol{\Sigma}^ (\mathbf{x} - \boldsymbol{\mu}) 
+f(\mathbf{x}; \boldsymbol{\mu}, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{k/2} | \boldsymbol{\Sigma}|^{1/2}} \exp\left( -\frac{1}{2} (\mathbf{x} - \boldsymbol{\mu})^T \boldsymbol{\Sigma}^ (\mathbf{x} - \boldsymbol{\mu})
 \right)
 $$
 
@@ -2545,7 +2512,7 @@ hist(
 ##### 적률생성함수
 
 $$
-m_{\mathbf{X}}(\mathbf{t}) = \exp\left(\boldsymbol{\mu}^T \mathbf{t} + \frac{1}{2} \mathbf{t}^T \boldsymbol{\Sigma} \mathbf{t} 
+m_{\mathbf{X}}(\mathbf{t}) = \exp\left(\boldsymbol{\mu}^T \mathbf{t} + \frac{1}{2} \mathbf{t}^T \boldsymbol{\Sigma} \mathbf{t}
 \right)
 $$
 
@@ -2565,13 +2532,11 @@ $$
 <!-- Chapter: 03-descriptive-stat.Rmd -->
 <!-- ========================================= -->
 
-
 ## 기술통계학
 
 기술통계학은 데이터 탐색의 초석 역할을 한다. 이 장에서는 중심경향치, 산포도, 왜도 및 첨도와 같은 형태 측정치를 포함하여 데이터를 요약하고 시각화하는 핵심 도구를 다룬다. 특히 데이터 내 패턴, 이상치, 변수 간 관계를 효과적으로 파악하기 위한 적절한 시각화 기법의 중요성을 강조한다. 또한 정규성 검정 절차와 이변량 분석 기초를 소개하여 이후 장에서 다룰 추론통계 방법론의 토대를 마련한다. 아울러 실제 비즈니스 사례를 통해 기술통계 기법이 어떻게 유의미한 통찰을 제공하고 후속 심층 분석의 방향을 제시하는지 살펴본다.
 
 연구하고자 하는 관심 분야나 해결해야 할 문제, 규명하고자 하는 관계가 있을 때, 이론적·실증적 프로세스는 훌륭한 나침반이 된다.
-
 
 피추정량의 대표적인 예는 다음과 같다:
 
@@ -2584,7 +2549,6 @@ $$
 <!-- ========================================= -->
 <!-- Chapter: 04-basic-inference.Rmd -->
 <!-- ========================================= -->
-
 
 ## 기초 통계적 추론
 
@@ -2616,7 +2580,6 @@ $$
 
 대신 통계적 추론은 표본 데이터가 주어졌을 때 모집단 모수에 대한 확률적 진술을 도출할 수 있는 체계적인 프레임워크를 제공한다.
 
-
 가설검정 프레임워크
 
 가설검정(Hypothesis testing)은 통계학의 가장 기초적인 도구 중 하나이다. 이는 표본 데이터를 사용하여 모집단 모수에 대한 주장이나 가정(가설)을 검정하는 공식적인 절차를 제공한다. 이 과정은 "새로운 마케팅 전략이 매출을 증가시키는가?" 또는 "두 가지 교수법 간에 시험 점수의 유의미한 차이가 있는가?"와 같은 질문에 답하는 데 도움을 주므로 비즈니스, 의학, 사회과학 등 다양한 분야에서 필수적이다.
@@ -2631,7 +2594,6 @@ $$
 4. 기각역 설정(Define the Rejection Region): 귀무가설을 기각할 값의 범위를 지정한다.
 5. 검정통계량 계산(Compute the Test Statistic): 표본 데이터를 사용하여 검정통계량을 계산한다.
 6. 의사결정(Make a Decision): 검정통계량을 임계값과 비교하거나 p-값을 사용하여 귀무가설을 기각할지 또는 기각하지 못할지를 결정한다.
-
 
 #### 귀무가설과 대립가설
 
@@ -2650,7 +2612,6 @@ $$
  - 예시:
  - $H_a: \mu_1 \neq \mu_2$ (두 집단의 평균이 서로 다름).
  - $H_a: \beta \neq 0$ (예측변수가 유의미한 효과를 가짐).
-
 
 #### 가설검정에서의 오류
 
@@ -2675,7 +2636,6 @@ $$
 - 제2종 오류: 유죄인 사람을 처벌하지 않고 풀어주는 것 (위음성, False Negative).
 
 가설검정에서 $\alpha$와 $\beta$의 균형을 맞추는 것은 매우 중요하다. 한쪽을 줄이면 대개 다른 쪽이 증가하기 때문이다. 예를 들어 $H_0$을 기각하기 어렵게 만들면($\alpha$ 감소), 실제 존재하는 효과를 탐지하지 못할 가능성이 높아진다($\beta$ 증가).
-
 
 가설검정에서 분포의 역할
 
@@ -2733,7 +2693,6 @@ p-값은 $H_0$에 반하는 증거의 강도를 정량화한다.
 
 분포는 통계 분석에서 우연의 역할을 이해하기 위한 틀을 제공한다. 이는 기대되는 결과를 결정하고 의사결정을 위한 기준점(임계값 및 기각역)을 설정하며 p-값을 계산하는 데 필수적이다. 분포에 대한 확실한 이해는 가설검정을 해석하고 수행하는 능력을 크게 향상시켜 데이터로부터 의미 있는 결론을 도출하기 쉽게 만들어 준다.
 
-
 #### 검정통계량
 
 검정통계량(test statistic)은 관측된 데이터가 귀무가설($H_0$)이 참일 때 기대되는 값으로부터 얼마나 벗어났는지를 수치화하므로 가설검정에서 결정적인 요소이다. 본질적으로 검정통계량은 관측된 결과를 $H_0$이 설정한 기댓값과 비교하는 표준화된 방법을 제공하여 관측 결과가 단순한 무작위 우연 때문인지 아니면 유의미한 효과를 나타내는지를 평가할 수 있게 한다.
@@ -2773,7 +2732,6 @@ $$
 1. 임계값과의 비교: 예를 들어 $\alpha = 0.05$인 양측 $z$-검정에서 임계값은 $-1.96$과 $1.96$이다. 검정통계량이 이 범위를 벗어나면 $H_0$을 기각한다.
 2. p-값 계산: p-값은 분포로부터 도출되며 $H_0$이 참일 때 계산된 검정통계량만큼 극단적인 값을 관측할 확률을 반영한다.
 
-
 #### 임계값과 기각역
 
 임계값(critical value)은 분포 상에서 기각역과 비기각역을 구분하는 기준점이다.
@@ -2783,26 +2741,25 @@ $$
 
 기각역은 유의수준($\alpha$)에 따라 결정된다. $\alpha = 0.05$인 양측 검정의 경우 임계값은 분포의 상위 2.5%와 하위 2.5%에 해당한다.
 
-
 #### 가설검정의 시각화
 
-그림은 이러한 개념들을 종합적으로 보여준다. 중앙의 비기각역(파란색)은 선택된 $\alpha$에서 $H_0$과 일치하는 검정통계량 값들을 포함하고 양쪽 꼬리 영역(빨간색)은 기각으로 이어지는 값들을 모아 놓은 것이다. 관측된 검정통계량(녹색 점)이 오른쪽 기각역 내에 위치하므로, $\alpha = 0.05$에서 $H_0$을 기각한다.
+그림은 이러한 개념들을 종합적으로 보여준다. 중앙의 비기각역(파란색)은 선택된 $\alpha$에서 $H_0$과 일치하는 검정통계량 값들을 포함하고 양쪽 꼬리 영역(빨간색)은 기각으로 이어지는 값들을 모아 놓은 것이다. 관측된 검정통계량(녹색 점)이 오른쪽 기각역 내에 위치하므로 $\alpha = 0.05$에서 $H_0$을 기각한다.
 
 ```r
-## 모수 설정
+# 모수 설정
 alpha <- 0.05  # 유의수준
 df <- 29       # 자유도 (t-분포용)
 t_critical <-
     qt(1 - alpha / 2, df)  # 양측 검정 임계값
 
-## t-분포 값 생성
+# t-분포 값 생성
 t_values <- seq(-4, 4, length.out = 1000)
 density <- dt(t_values, df)
 
-## 관측 검정통계량
+# 관측 검정통계량
 t_obs <- 2.5  # 예시 관측 검정통계량
 
-## t-분포 플롯
+# t-분포 플롯
 plot(
     t_values,
     density,
@@ -2815,7 +2772,7 @@ plot(
     ylim = c(0, 0.4)
 )
 
-## 기각역 음영 처리
+# 기각역 음영 처리
 polygon(c(t_values[t_values <= -t_critical], -t_critical),
         c(density[t_values <= -t_critical], 0),
         col = "red",
@@ -2841,7 +2798,7 @@ text(
     pos = 3
 )
 
-## 임계값 강조선
+# 임계값 강조선
 abline(
     v = c(-t_critical, t_critical),
     col = "black",
@@ -2862,7 +2819,7 @@ text(
     col = "black"
 )
 
-## p-값 계산
+# p-값 계산
 p_value <- 2 * (1 - pt(abs(t_obs), df))  # 양측 p-값
 text(0,
      0.35,
@@ -2870,7 +2827,7 @@ text(0,
      col = "blue",
      pos = 3)
 
-## 영역 주석
+# 영역 주석
 text(-3,
      0.15,
      "기각역 (Rejection Region)",
@@ -2883,7 +2840,7 @@ text(0,
      col = "blue",
      pos = 3)
 
-## 범례 추가
+# 범례 추가
 legend(
     "topright",
     legend = c("기각역", "임계값", "관측 검정통계량"),
@@ -2893,7 +2850,6 @@ legend(
     bty = "n"
 )
 ```
-
 
 ### 핵심 개념 및 정의
 
@@ -2972,7 +2928,6 @@ $$
 
 참고 (Note): $S^2$은 $\sigma^2$의 불편추정량이지만 $S$는 $\sigma$의 편향된(biased) 추정량이다.
 
-
 #### 표본평균의 분포
 
 표본평균 $\bar{X}$의 표본분포(sampling distribution)는 다음에 따라 달라진다.
@@ -2996,7 +2951,6 @@ $$
  $$
 
 표준오차가 작을수록 모집단 평균에 대한 추정이 더 정밀해진다.
-
 
 ### 단일 표본 추론
 
@@ -3077,7 +3031,6 @@ $$
 
 아래에서는 단측 및 양측 z-검정 모두에 대해 검정력을 유도한다.
 
-
 ###### 단측 z-검정
 
 다음과 같은 가설을 고려해 본다.
@@ -3091,10 +3044,10 @@ H_0: \mu \leq \mu_0 \quad \text{대} \quad H_A: \mu > \mu_0
 3. 따라서 검정력은 다음과 같다.
 
 $$
-\begin{aligned} 
-\pi(\mu) &= P\left(\bar{y} > \mu_0 + z_{\alpha} \frac{\sigma}{\sqrt{n}} \middle| \mu \right) \\ 
-&= P\left(Z > z_{\alpha} + \frac{\mu_0 - \mu}{\sigma / \sqrt{n}} \middle| \mu \right), \quad \left(Z = \frac{\bar{y} - \mu}{\sigma / \sqrt{n}}\right) \\ 
-&= 1 - \Phi\left(z_{\alpha} + \frac{(\mu_0 - \mu)\sqrt{n}}{\sigma}\right) \\ 
+\begin{aligned}
+\pi(\mu) &= P\left(\bar{y} > \mu_0 + z_{\alpha} \frac{\sigma}{\sqrt{n}} \middle| \mu \right) \\
+&= P\left(Z > z_{\alpha} + \frac{\mu_0 - \mu}{\sigma / \sqrt{n}} \middle| \mu \right), \quad \left(Z = \frac{\bar{y} - \mu}{\sigma / \sqrt{n}}\right) \\
+&= 1 - \Phi\left(z_{\alpha} + \frac{(\mu_0 - \mu)\sqrt{n}}{\sigma}\right) \\
 &= \Phi\left(-z_{\alpha} + \frac{(\mu - \mu_0)\sqrt{n}}{\sigma}\right).
 \end{aligned}
 $$
@@ -3103,7 +3056,7 @@ $$
 
 처치를 받았을 때의 평균 반응 $\mu$가 처치를 받지 않았을 때의 평균 반응 $\mu_0$보다 높다는 점을 입증하고자 한다고 가정해 본다(즉, 처치 효과 $\delta = \mu - \mu_0$가 큼).
 
-검정력은 $\mu - \mu_0$에 대한 증가함수이므로, $\mu = \mu_0 + \delta$에서 원하는 검정력 $1 - \beta$를 달성하는 표본 크기 $n$을 구하는 것으로 충분하다. $\mu = \mu_0 + \delta$에서의 검정력은 다음과 같다.
+검정력은 $\mu - \mu_0$에 대한 증가함수이므로 $\mu = \mu_0 + \delta$에서 원하는 검정력 $1 - \beta$를 달성하는 표본 크기 $n$을 구하는 것으로 충분하다. $\mu = \mu_0 + \delta$에서의 검정력은 다음과 같다.
 
 $$
 \pi(\mu_0 + \delta) = \Phi\left(-z_{\alpha} + \frac{\delta \sqrt{n}}{\sigma}\right) = 1 - \beta
@@ -3146,13 +3099,13 @@ $$
 $\bar{y}$가 구간 $\mu_0 \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$의 바깥에 위치할 때 $H_0$을 기각한다. 검정의 검정력은 다음과 같다.
 
 $$
-\begin{aligned} 
-\pi(\mu) &= P\left(\bar{y} < \mu_0 - z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \middle| \mu \right) + P\left(\bar{y} > \mu_0 + z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \middle| \mu \right) \\ 
+\begin{aligned}
+\pi(\mu) &= P\left(\bar{y} < \mu_0 - z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \middle| \mu \right) + P\left(\bar{y} > \mu_0 + z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \middle| \mu \right) \\
 &= \Phi\left(-z_{\alpha/2} + \frac{(\mu - \mu_0)\sqrt{n}}{\sigma}\right) + \Phi\left(-z_{\alpha/2} - \frac{(\mu - \mu_0)\sqrt{n}}{\sigma}\right).
 \end{aligned}
 $$
 
-처치 효과 $\delta = |\mu - \mu_0|$가 최소한 특정 값 이상일 때 $1-\beta$의 검정력을 보장하기 위해 $n$을 구한다. 양측 검정의 검정력 함수는 $|\mu - \mu_0|$에 대해 증가하며 대칭이므로, $\mu = \mu_0 + \delta$일 때 검정력이 $1-\beta$가 되도록 $n$을 구하는 것으로 충분하다. 결과는 다음과 같다.
+처치 효과 $\delta = |\mu - \mu_0|$가 최소한 특정 값 이상일 때 $1-\beta$의 검정력을 보장하기 위해 $n$을 구한다. 양측 검정의 검정력 함수는 $|\mu - \mu_0|$에 대해 증가하며 대칭이므로 $\mu = \mu_0 + \delta$일 때 검정력이 $1-\beta$가 되도록 $n$을 구하는 것으로 충분하다. 결과는 다음과 같다.
 
 $$
 n = \left(\frac{(z_{\alpha/2} + z_{\beta}) \sigma}{\delta}\right)^2
@@ -3173,7 +3126,7 @@ $$
 필요한 정밀도를 보장하기 위해 이 값은 가장 가까운 정수로 올림해야 한다.
 
 ```r
-## 난수 데이터 생성 및 95% 신뢰구간 계산
+# 난수 데이터 생성 및 95% 신뢰구간 계산
 data <- rnorm(100) # 100개의 정규 난수 생성
 t.test(data, conf.level = 0.95) # 95% 신뢰구간으로 t-검정 수행
 ```
@@ -3181,7 +3134,7 @@ t.test(data, conf.level = 0.95) # 95% 신뢰구간으로 t-검정 수행
 $H_0: \mu \geq 30$ 대 $H_a: \mu < 30$과 같은 단측 가설검정의 경우:
 
 ```r
-## 단측 t-검정 수행
+# 단측 t-검정 수행
 t.test(data, mu = 30, alternative = "less")
 ```
 
@@ -3279,7 +3232,7 @@ $$
 
 - $t_{v; \alpha/2}$ 및 $t_{v; \beta}$는 각각 유의수준 $\alpha$ 및 원하는 검정력에 대한 스튜던트 t-분포의 임계값이다.
 
-- $v$가 $n^*$에 의존하므로, 이 과정은 반복적인 미세 조정(iterative refinement)이 필요할 수 있다.
+- $v$가 $n^*$에 의존하므로 이 과정은 반복적인 미세 조정(iterative refinement)이 필요할 수 있다.
 
 참고사항:
 
@@ -3290,15 +3243,15 @@ $$
  - 그리고 모집단 변동성 $\sigma$에 대해서는 감소함수이다.
 
 ```r
-## 예제: 단일 표본 t-검정의 검정력 계산
+# 예제: 단일 표본 t-검정의 검정력 계산
 library(pwr)
 
-## 모수 설정
+# 모수 설정
 effect_size <- 0.5  # 코헨의 d (Cohen's d)
 alpha <- 0.05       # 유의수준
 power <- 0.8        # 목표 검정력
 
-## 표본 크기 계산
+# 표본 크기 계산
 sample_size <-
     pwr.t.test(
         d = effect_size,
@@ -3307,12 +3260,12 @@ sample_size <-
         type = "one.sample"
     )$n
 
-## 결과 출력
+# 결과 출력
 cat("단일 표본 t-검정에 필요한 표본 크기:",
     ceiling(sample_size),
     "\n")
 
-## 주어진 표본 크기에 대한 검정력 계산
+# 주어진 표본 크기에 대한 검정력 계산
 calculated_power <-
     pwr.t.test(
         n = ceiling(sample_size),
@@ -3413,7 +3366,6 @@ $$
 \hat{p} = \frac{x_1 + x_2}{n_1 + n_2} = \frac{n_1\hat{p_1} + n_2\hat{p_2}}{n_1 + n_2}
 $$
 
-
 #### 단일 비율에 대한 추론
 
 모집단 비율 $p$에 대한 $100(1-\alpha)\%$ 신뢰구간은 다음과 같다.
@@ -3439,7 +3391,6 @@ $H_0: p = p_0$ 검정을 위한 검정통계량은 다음과 같다.
 $$
 z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}
 $$
-
 
 #### 단일 분산에 대한 추론
 
@@ -3536,7 +3487,6 @@ $$
  P(S \le s_-) = \sum_{i=0}^{s_-} \binom{n}{i} \left(\frac{1}{2}\right)^n
  $$
 
-
 ##### 대표본 정규 근사
 
 $n$이 큰 경우 이항 검정에 정규 근사를 사용한다. 다음의 경우 $H_0$을 기각한다.
@@ -3569,16 +3519,16 @@ $z \ge z_{\alpha/2}$이면 유의수준 $\alpha$에서 $H_0$을 기각한다.
 3. 0 제외 (Ignore Zeros): 0을 데이터에서 제외한다. 단, 이는 표본 크기와 검정력을 감소시킨다.
 
 ```r
-## 예제 데이터
+# 예제 데이터
 data <- c(0.76, 0.82, 0.80, 0.79, 1.06, 0.83, -0.43, -0.34, 3.34, 2.33)
 
-## 양의 부호 개수 계산
+# 양의 부호 개수 계산
 s_plus <- sum(data > 0)
 
-## 0을 제외한 표본 크기
+# 0을 제외한 표본 크기
 n <- length(data)
 
-## 단측 이항 검정 수행
+# 단측 이항 검정 수행
 binom.test(s_plus, n, p = 0.5, alternative = "greater")
 ```
 
@@ -3611,9 +3561,8 @@ $$
  w_+ + w_- = \sum_{i=1}^n r_i = \frac{n(n+1)}{2}
  $$
 
-3. 의사결정 규칙 (Decision Rule): 
+3. 의사결정 규칙 (Decision Rule):
  - $w_+$가 크면(동등하게 $w_-$가 작으면) $H_0$을 기각한다.
-
 
 $W_+$의 귀무분포 (Null Distribution of $W_+$)
 
@@ -3630,7 +3579,6 @@ $\alpha$-수준 검정은 $w_+ \ge w_{n,\alpha}$일 때 $H_0$을 기각하며 �
 $$
 p\text = 2P(W \ge w_{max}) = 2P(W \le w_{min})
 $$
-
 
 ##### 대표본 정규 근사
 
@@ -3658,7 +3606,6 @@ $$
 p\text = 2P(W \ge w_{max}) = 2P(W \le w_{min})
 $$
 
-
 ##### 동순위 처리
 
 일부 관측치 $|y_i|$의 절댓값이 동일한 경우(동순위), 동순위를 갖는 모든 값에 평균 순위(또는 "midrank")를 부여한다. 예를 들면 다음과 같다.
@@ -3670,23 +3617,23 @@ $$
  - $|y_4| = 5$: $r_4 = 4$
 
 ```r
-## 예제 데이터
+# 예제 데이터
 data <- c(0.76, 0.82, 0.80, 0.79, 1.06, 0.83, -0.43, -0.34, 3.34, 2.33)
 
-## 윌콕슨 부호 순위 검정 수행 (정확 검정)
+# 윌콕슨 부호 순위 검정 수행 (정확 검정)
 wilcox_exact <- wilcox.test(data, exact = TRUE)
 
-## 결과 출력
+# 결과 출력
 wilcox_exact
 ```
 
 대표본의 경우 `exact = FALSE`로 설정하여 정규 근사를 사용할 수 있다.
 
 ```r
-## 윌콕슨 부호 순위 검정 수행 (정규 근사)
+# 윌콕슨 부호 순위 검정 수행 (정규 근사)
 wilcox_normal <- wilcox.test(data, exact = FALSE)
 
-## 결과 출력
+# 결과 출력
 wilcox_normal
 ```
 
@@ -3755,11 +3702,11 @@ $$
 중앙값 초과 및 미만 값을 기준으로 검정을 수행하는 수치형 데이터셋의 예:
 
 ```r
-## 예제 데이터셋
+# 예제 데이터셋
 data <- c(1.2, -0.5, 3.4, -1.1, 2.8, -0.8, 4.5, 0.7)
 
 library(randtests)
-## 런 검정 수행 (중앙값 기준)
+# 런 검정 수행 (중앙값 기준)
 runs.test(data)
 ```
 
@@ -3827,32 +3774,32 @@ $$
 50번째 백분위수(중앙값) 이하에 속하는 관측치의 비율이 기댓값 $p = 0.5$와 일치하는지 검정하는 예제:
 
 ```r
-## 예제 데이터
+# 예제 데이터
 data <- c(12, 15, 14, 10, 13, 11, 14, 16, 15, 13)
 
-## 검정할 분위수 정의
+# 검정할 분위수 정의
 quantile_value <- quantile(data, 0.5) # 중앙값
 p <- 0.5                             # H0 하의 비율
 
-## 분위수 이하의 관측값 개수 카운트
+# 분위수 이하의 관측값 개수 카운트
 k <- sum(data <= quantile_value)
 
-## 표본 크기
+# 표본 크기
 n <- length(data)
 
-## H0 하의 기대 개수
+# H0 하의 기대 개수
 expected_count <- n * p
 
-## 분산
+# 분산
 variance <- n * p * (1 - p)
 
-## 검정통계량 (z-값)
+# 검정통계량 (z-값)
 z <- (k - expected_count) / sqrt(variance)
 
-## 양측 검정 p-값 계산
+# 양측 검정 p-값 계산
 p_value <- 2 * (1 - pnorm(abs(z)))
 
-## 결과 출력
+# 결과 출력
 list(
   quantile_value = quantile_value,
   observed_count = k,
@@ -3865,10 +3812,10 @@ list(
 단측 검정의 경우(예: 비율이 $p$보다 큰지 검정):
 
 ```r
-## 단측 p-값 계산
+# 단측 p-값 계산
 p_value_one_sided <- 1 - pnorm(z)
 
-## 단측 p-값 출력
+# 단측 p-값 출력
 p_value_one_sided
 ```
 
@@ -3890,7 +3837,6 @@ p_value_one_sided
 
 - 사용된 분위수(예: 중앙값)가 데이터로부터 명확하게 정의되고 올바르게 계산되었다고 가정한다.
 
-
 ### 두 표본 추론
 
 #### 평균에 대한 추론
@@ -3901,7 +3847,6 @@ p_value_one_sided
 - $x_1, \dots, x_{n_x}$
 
 이는 각각 평균이 $\mu_y, \mu_x$이고 분산이 $\sigma_y^2, \sigma_x^2$인 서로 독립인 두 모집단으로부터 추출된 무작위 표본이다. 우리의 목표는 $\mu_y$와 $\mu_x$를 비교하거나 $\sigma_y^2 = \sigma_x^2$인지 검정하는 것이다.
-
 
 ##### 대표본 검정
 
@@ -3957,11 +3902,11 @@ $$
 $\delta_0 = 0$인 경우, 이는 두 모집단 평균이 동일한지를 검정한다.
 
 ```r
-## 대표본 검정
+# 대표본 검정
 y <- c(10, 12, 14, 16, 18)
 x <- c(9, 11, 13, 15, 17)
 
-## 평균 및 분산
+# 평균 및 분산
 mean_y <- mean(y)
 mean_x <- mean(x)
 var_y <- var(y)
@@ -3969,13 +3914,12 @@ var_x <- var(x)
 n_y <- length(y)
 n_x <- length(x)
 
-## 검정통계량 계산
+# 검정통계량 계산
 z <- (mean_y - mean_x) / sqrt(var_y / n_y + var_x / n_x)
 p_value <- 2 * (1 - pnorm(abs(z)))
 
 list(z = z, p_value = p_value)
 ```
-
 
 ##### 소표본 검정
 
@@ -4080,11 +4024,10 @@ $$
 $$
 
 ```r
-## 등분산 가정 하의 소표본 t-검정
+# 등분산 가정 하의 소표본 t-검정
 t_test_equal <- t.test(y, x, var.equal = TRUE)
 t_test_equal
 ```
-
 
 ###### 이분산 가정
 
@@ -4158,7 +4101,7 @@ t = \frac{\bar{y} - \bar{x}-\delta_0}{\sqrt{s^2_y/n_y + s^2_x /n_x}}
 $$
 
 ```r
-## 이분산 가정 하의 소표본 t-검정 (웰치의 t-검정)
+# 이분산 가정 하의 소표본 t-검정 (웰치의 t-검정)
 t_test_unequal <- t.test(y, x, var.equal = FALSE)
 t_test_unequal
 ```
@@ -4172,7 +4115,6 @@ F_{ndf,ddf} = \frac{s_1^2}{s_2^2}
 $$
 
 여기서 $s_1^2 > s_2^2$이며 $ndf = n_1 - 1$과 $ddf = n_2 - 1$은 각각 분자와 분모의 자유도이다.
-
 
 ##### F-검정
 
@@ -4218,17 +4160,17 @@ $$
  - 정규성 가정이 충족되지 않는 경우, 평균 대신 중앙값을 기반으로 집단 분산을 비교하는 수정 레빈 검정 (브라운-포사이스 검정)과 같은 강건한 검정을 사용한다.
 
 ```r
-## iris 데이터셋 로드
+# iris 데이터셋 로드
 data(iris)
 
-## 두 종(species)에 대한 데이터 추출
+# 두 종(species)에 대한 데이터 추출
 irisVe <- iris$Petal.Width[iris$Species == "versicolor"]
 irisVi <- iris$Petal.Width[iris$Species == "virginica"]
 
-## F-검정 수행
+# F-검정 수행
 f_test <- var.test(irisVe, irisVi)
 
-## 결과 출력
+# 결과 출력
 f_test
 ```
 
@@ -4288,17 +4230,17 @@ $$
  $$
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(car)
 
-## 레빈 검정 수행 (평균 기준 절대 편차)
+# 레빈 검정 수행 (평균 기준 절대 편차)
 levene_test_mean <- leveneTest(Petal.Width ~ Species, data = iris)
 
-## 레빈 검정 수행 (중앙값 기준 절대 편차)
+# 레빈 검정 수행 (중앙값 기준 절대 편차)
 levene_test_median <-
     leveneTest(Petal.Width ~ Species, data = iris, center = median)
 
-## 결과 출력
+# 결과 출력
 levene_test_mean
 levene_test_median
 ```
@@ -4359,24 +4301,24 @@ $$
 이는 절대 편차에 대해 2표본 t-검정을 적용하는 것과 동등하다.
 
 ```r
-## 중앙값 기준 절대 편차 계산
+# 중앙값 기준 절대 편차 계산
 dVe <- abs(irisVe - median(irisVe))
 dVi <- abs(irisVi - median(irisVi))
 
-## 절대 편차에 대한 t-검정 수행
+# 절대 편차에 대한 t-검정 수행
 levene_test <- t.test(dVe, dVi, var.equal = TRUE)
 
-## 결과 출력
+# 결과 출력
 levene_test
 ```
 
 표본 크기가 작은 경우, 원래 데이터에 대해 이분산 t-검정을 직접 적용하는 것이 강건한 대안이 된다.
 
 ```r
-## 이분산 소표본 t-검정
+# 이분산 소표본 t-검정
 small_sample_test <- t.test(irisVe, irisVi, var.equal = FALSE)
 
-## 결과 출력
+# 결과 출력
 small_sample_test
 ```
 
@@ -4426,10 +4368,10 @@ $$
 또는 p-값을 사용하여 p-값 $\leq \alpha$이면 $H_0$을 기각한다.
 
 ```r
-## 바틀렛 검정 수행
+# 바틀렛 검정 수행
 bartlett_test <- bartlett.test(Petal.Width ~ Species, data = iris)
 
-## 결과 출력
+# 결과 출력
 bartlett_test
 ```
 
@@ -4519,20 +4461,20 @@ $$
 - $\delta$: 평균 간의 최소 탐지 가능 차이.
 
 ```r
-## 모수 설정
+# 모수 설정
 alpha <- 0.05   # 유의수준
 beta <- 0.2     # 제2종 오류율 (1 - 검정력 = 0.2)
 sigma <- 1      # 공통 표준편차
 delta <- 0.5    # 최소 탐지 가능 차이
 
-## 임계값 계산
+# 임계값 계산
 z_alpha <- qnorm(1 - alpha)
 z_beta <- qnorm(1 - beta)
 
-## 표본 크기 계산
+# 표본 크기 계산
 n <- (2 * sigma ^ 2 * (z_alpha + z_beta) ^ 2) / delta ^ 2
 
-## 필요한 표본 크기 출력 (집단당)
+# 필요한 표본 크기 출력 (집단당)
 ceiling(n)
 ```
 
@@ -4564,13 +4506,13 @@ $$
 이 보정은 t-분포의 증가된 변동성을 반영하며 특히 소표본 크기에서 중요하다.
 
 ```r
-## 모수 설정
+# 모수 설정
 alpha <- 0.05    # 유의수준
 power <- 0.8     # 목표 검정력
 sigma <- 1       # 공통 표준편차
 delta <- 0.5     # 최소 탐지 가능 차이
 
-## 양측 검정에 대한 표본 크기 계산
+# 양측 검정에 대한 표본 크기 계산
 sample_size <-
     power.t.test(
         delta = delta,
@@ -4581,7 +4523,7 @@ sample_size <-
         alternative = "two.sided"
     )
 
-## 결과 출력
+# 결과 출력
 sample_size
 ```
 
@@ -4608,7 +4550,6 @@ sample_size
 #### 대응쌍 설계
 
 대응쌍 설계(Matched pair designs)에서는 동일한 피험자에게 두 가지 처치를 모두 적용하여 반응을 측정하고 비교한다. 각 피험자가 스스로의 대조군 역할을 하므로 피험자 간 변동성(subject-to-subject variability)의 영향이 최소화된다.
-
 
 두 가지 처치가 존재하며 데이터는 다음과 같이 구성된다.
 
@@ -4696,17 +4637,17 @@ $$
 $$
 
 ```r
-## 표본 데이터
+# 표본 데이터
 treatment_a <- c(85, 90, 78, 92, 88)
 treatment_b <- c(80, 86, 75, 89, 85)
 
-## 차이 계산
+# 차이 계산
 differences <- treatment_a - treatment_b
 
-## 차이에 대한 단일 표본 t-검정 수행 (대응표본 t-검정)
+# 차이에 대한 단일 표본 t-검정 수행 (대응표본 t-검정)
 t_test <- t.test(differences, mu = 0, alternative = "two.sided")
 
-## 결과 출력
+# 결과 출력
 t_test
 ```
 
@@ -4772,7 +4713,6 @@ $$
 
 두 검정은 수학적으로 동등하며 한 표본이 다른 표본보다 체계적으로 더 큰지를 검정한다.
 
-
 ##### 윌콕슨 순위합 검정
 
 윌콕슨 순위합 검정(Wilcoxon Rank-Sum Test)은 두 독립 표본을 비교하여 분포의 위치가 다른지 평가하는 비모수 검정이다. 이는 실제 수치 값 대신 결합된 관측치들의 순위에 기초한다.
@@ -4821,11 +4761,11 @@ $$
  $$
 
 ```r
-## 두 종에 대한 데이터 추출
+# 두 종에 대한 데이터 추출
 irisVe <- iris$Petal.Width[iris$Species == "versicolor"]
 irisVi <- iris$Petal.Width[iris$Species == "virginica"]
 
-## 윌콕슨 순위합 검정 수행 (근사 검정, 대표본)
+# 윌콕슨 순위합 검정 수행 (근사 검정, 대표본)
 wilcox_result <- wilcox.test(
     irisVe,
     irisVi,
@@ -4834,7 +4774,7 @@ wilcox_result <- wilcox.test(
     exact = FALSE,             # 대표본 근사 검정
     correct = TRUE             # 연속성 수정 적용)
 
-## 결과 출력
+# 결과 출력
 wilcox_result
 ```
 
@@ -4938,11 +4878,11 @@ $$
 $y_i = x_j$인 동순위가 발생할 경우 해당 쌍에 대해 $u_y$와 $u_x$에 각각 $1/2$씩 부여한다. 동순위가 존재할 때 정확 표본분포는 약간 달라지지만 대표본 정규 근사는 여전히 타당하다.
 
 ```r
-## 두 종에 대한 데이터 추출
+# 두 종에 대한 데이터 추출
 irisVe <- iris$Petal.Width[iris$Species == "versicolor"]
 irisVi <- iris$Petal.Width[iris$Species == "virginica"]
 
-## 맨-휘트니 U 검정 수행
+# 맨-휘트니 U 검정 수행
 mann_whitney <- wilcox.test(
     irisVe, irisVi, 
     alternative = "two.sided", 
@@ -4950,7 +4890,7 @@ mann_whitney <- wilcox.test(
     exact = FALSE,   # 대표본 근사 검정
     correct = TRUE   # 연속성 수정 적용)
 
-## 결과 출력
+# 결과 출력
 mann_whitney
 ```
 
@@ -4966,7 +4906,6 @@ mann_whitney
 3. 대표본 근사: 큰 $n_y, n_x$에 대해 검정통계량 $U$는 근사적으로 정규분포를 따라 계산을 단순화한다.
 4. 동순위 처리: 동순위는 $u_y$와 $u_x$에 분수 기여도를 배정하여 처리한다.
 
-
 ### 범주형 데이터 분석
 
 범주형 데이터 분석(Categorical Data Analysis)은 결과변수가 범주형(categorical)일 때 사용된다.
@@ -4975,7 +4914,6 @@ mann_whitney
 - 순위형 변수 (Ordinal Variables): 범주 간에 논리적 순서가 존재하지만 값들 간의 상대적 거리(간격)는 명확히 정의되지 않는 변수 (예: 소, 중, 대).
 
 범주형 데이터에서는 종종 한 변수의 분포가 다른 변수의 수준에 따라 어떻게 변화하는지를 분석한다. 예를 들어 분할표에서 열에 따라 행 백분율이 다르게 나타날 수 있다.
-
 
 #### 연관성 검정
 
@@ -4999,7 +4937,6 @@ mann_whitney
 
 총 성공 횟수 $m$을 조건화하면, 표본 1의 성공 횟수는 초기하분포(Hypergeometric distribution)를 따른다.
 
-
 검정통계량
 
 $H_0: p_1 = p_2$ 대 $H_a: p_1 \neq p_2$를 검정하기 위해 다음 검정통계량을 사용한다.
@@ -5022,18 +4959,18 @@ $$
 피셔의 정확 검정은 연관성이 없다는 귀무가설 하에서 관측 빈도가 기대 빈도와 유의미하게 다른지 검정하기 위해 분할표(contingency table) 환경으로 확장될 수 있다.
 
 ```r
-## 2x2 분할표 생성
+# 2x2 분할표 생성
 data_table <- matrix(c(8, 2, 1, 5), nrow = 2, byrow = TRUE)
 colnames(data_table) <- c("Success", "Failure")
 rownames(data_table) <- c("Group 1", "Group 2")
 
-## 분할표 출력
+# 분할표 출력
 data_table
 
-## 피셔의 정확 검정 수행
+# 피셔의 정확 검정 수행
 fisher_result <- fisher.test(data_table)
 
-## 결과 출력
+# 결과 출력
 fisher_result
 ```
 
@@ -5043,7 +4980,7 @@ fisher_result
 - Alternative Hypothesis: 검정이 단측인지 양측인지 명시.
 - p-값이 $\alpha$보다 작으면 $H_0$을 기각하고 두 변수 간에 유의미한 연관성이 존재한다고 결론짓는다.
 
-###### 정확 카이제곱 검정 
+###### 정확 카이제곱 검정
 
 정규 근사가 적용되지 않는 소표본의 경우 피셔의 정확 검정 또는 몬테카를로 시뮬레이션 방법을 사용하여 정확 카이제곱 검정을 계산할 수 있다.
 
@@ -5062,7 +4999,7 @@ $$
 
 ##### 대표본
 
-###### 피어슨 카이제곱 검정 
+###### 피어슨 카이제곱 검정
 
 피어슨 카이제곱 검정(Pearson Chi-Square Test)은 두 범주형 변수 간에 연관성이 존재하는지 검정하는 데 널리 사용된다. 분할표의 관측 빈도를 귀무가설 하의 기대 빈도와 비교한다.
 
@@ -5077,7 +5014,6 @@ $$
 - 귀무가설 ($H_0$): 관측 데이터가 기댓값과 일치한다 (연관성이 없거나 모델로부터의 이탈이 없음).
 - 대립가설 ($H_a$): 관측 데이터가 기댓값과 유의미하게 다르다.
 
-
 검정의 주요 특징
 
 1. 모델 검증(Validation of Models): \
@@ -5086,16 +5022,15 @@ $$
 2. 연관성의 강도(Strength of Association): \
  카이제곱 검정은 연관성의 존재 여부를 감지하지만 연관성의 강도를 측정하지는 않는다. 강도를 측정하려면 크래머의 V(Cramér's V)나 파이 계수(Phi coefficient)와 같은 지표를 사용해야 한다.
 
-3. 표본 크기의 영향(Effect of Sample Size): 
+3. 표본 크기의 영향(Effect of Sample Size):
 
  - 카이제곱 통계량은 표본 크기를 직접 반영한다. 연관성의 강도가 동일하더라도 표본 크기가 2배가 되면 $\chi^2$ 통계량도 2배가 된다.
  - 이러한 민감성은 때때로 실무적으로 의미가 없는 사소한 차이까지 유의미한 결과로 탐지하게 만들 수 있다.
 
-4. 기대 셀 빈도(Expected Cell Frequencies): 
+4. 기대 셀 빈도(Expected Cell Frequencies):
 
  - 분할표에서 셀의 20% 이상이 5 미만의 기대 빈도를 갖는 경우 이 검정은 적절하지 않다.
  - 표본 크기가 작은 경우 피셔의 정확 검정이나 정확 p-값을 대신 사용해야 한다.
-
 
 1. 단일 비율 검정 (Test for a Single Proportion)\
  관측된 성공 비율이 0.5와 같은지 검정한다.
@@ -5108,10 +5043,10 @@ H_a&: p_J < 0.
 $$
 
 ```r
-## 관측 데이터
+# 관측 데이터
 july.x <- 480
 july.n <- 1000
-## 단일 비율 검정 수행
+# 단일 비율 검정 수행
 prop.test(
   x = july.x,
   n = july.n,
@@ -5131,17 +5066,16 @@ H_a&: p_J \neq p_S
 $$
 
 ```r
-## 두 집단의 관측 데이터
+# 두 집단의 관측 데이터
 sept.x <- 704
 sept.n <- 1600
-## 비율 동일성 검정 수행
+# 비율 동일성 검정 수행
 prop.test(
   x = c(july.x, sept.x),
   n = c(july.n, sept.n),
   correct = FALSE
 )
 ```
-
 
 +---------------------+--------------+--------------+------------+--------------+
 | 구분 | 실험 1 | 실험 2 | ... | 실험 k |
@@ -5162,7 +5096,6 @@ H_0: p_1 = p_2 = \dots = p_k
 $$
 
 대립가설은 적어도 하나의 비율이 다르다는 것이다.
-
 
 ##### 통합 비율
 
@@ -5191,7 +5124,6 @@ $$
 $$
 
 이는 $k - 1$의 자유도를 갖는다.
-
 
 ##### 이차원 분할표
 
@@ -5260,8 +5192,8 @@ $$
  - 설계 2는 집단 간 열 비율이 동질적인지 검정한다(예: 집단들이 유사한가?).
 
 ```r
-## 표본추출 설계 1: 총 표본 크기 고정
-## 다항분포 모수 설정
+# 표본추출 설계 1: 총 표본 크기 고정
+# 다항분포 모수 설정
 r <- 3  # 행의 수
 c <- 4  # 열의 수
 n <- 100  # 총 표본 크기
@@ -5269,11 +5201,11 @@ p <- matrix(c(0.1, 0.2, 0.1, 0.1,
               0.05, 0.15, 0.05, 0.1,
               0.05, 0.05, 0.025, 0.075), nrow = r, byrow = TRUE)
 
-## 단일 무작위 표본 생성
+# 단일 무작위 표본 생성
 set.seed(123)  # 재현성을 위한 시드 설정
 n_ij <- rmultinom(1, size = n, prob = as.vector(p))
 
-## 분할표 형태로 재구성
+# 분할표 형태로 재구성
 contingency_table_fixed_total <-
     matrix(n_ij,
            nrow = r,
@@ -5282,10 +5214,10 @@ contingency_table_fixed_total <-
 rownames(contingency_table_fixed_total) <- paste0("Row", 1:r)
 colnames(contingency_table_fixed_total) <- paste0("Col", 1:c)
 
-## 가설검정 (독립성 카이제곱 검정)
+# 가설검정 (독립성 카이제곱 검정)
 chisq_test_fixed_total <- chisq.test(contingency_table_fixed_total)
 
-## 결과 출력
+# 결과 출력
 print("분할표 (총 표본 크기 고정):")
 print(contingency_table_fixed_total)
 print("카이제곱 검정 결과:")
@@ -5296,26 +5228,26 @@ print(chisq_test_fixed_total)
 - 결론: 귀무가설 기각. 데이터는 행 변수와 열 변수 사이에 유의미한 종속성이 존재함을 시사한다.
 
 ```r
-## 표본추출 설계 2: 행 합계 고정
-## 고정된 행 합계 모수 설정
+# 표본추출 설계 2: 행 합계 고정
+# 고정된 행 합계 모수 설정
 n_row <- c(30, 40, 30)  # 행별 합계
 c <- 4  # 열의 수
 p_col <- c(0.25, 0.25, 0.25, 0.25)  # H0 하의 공통 열 확률
 
-## 각 행에 대해 독립적인 다항 표본 생성
+# 각 행에 대해 독립적인 다항 표본 생성
 set.seed(123)  # 재현성을 위한 시드 설정
 row_samples <- lapply(n_row, function(size)
     t(rmultinom(1, size, prob = p_col)))
 
-## 분할표로 결합
+# 분할표로 결합
 contingency_table_fixed_rows <- do.call(rbind, row_samples)
 rownames(contingency_table_fixed_rows) <- paste0("Row", 1:length(n_row))
 colnames(contingency_table_fixed_rows) <- paste0("Col", 1:c)
 
-## 가설검정 (동질성 카이제곱 검정)
+# 가설검정 (동질성 카이제곱 검정)
 chisq_test_fixed_rows <- chisq.test(contingency_table_fixed_rows)
 
-## 결과 출력
+# 결과 출력
 print("분할표 (행 합계 고정):")
 print(contingency_table_fixed_rows)
 print("카이제곱 검정 결과:")
@@ -5348,8 +5280,7 @@ print(chisq_test_fixed_rows)
 - 두 검정 모두 동일한 통계적 메커니즘(카이제곱 검정)을 사용하지만 실험 설계와 귀무가설에 따라 그 해석이 달라진다.
 - 동일한 데이터셋이라도 설정된 가정에 따라 서로 다른 결론에 도달할 수 있다.
 
-
-###### 독립성 카이제곱 검정 
+###### 독립성 카이제곱 검정
 
 귀무가설 하에서의 기대 빈도 $\hat{e}_{ij}$는 다음과 같다.
 
@@ -5378,18 +5309,18 @@ $$
 - 기대 빈도 가정: 기대 셀 빈도의 20% 이상이 5 미만인 경우 검정이 유효하지 않으며 이 경우 정확 검정이 선호된다.
 
 ```r
-## 분할표 생성
+# 분할표 생성
 data_table <- matrix(c(30, 10, 20, 40), nrow = 2, byrow = TRUE)
 colnames(data_table) <- c("Category 1", "Category 2")
 rownames(data_table) <- c("Group 1", "Group 2")
 
-## 분할표 출력
+# 분할표 출력
 print(data_table)
 
-## 카이제곱 검정 수행
+# 카이제곱 검정 수행
 chi_result <- chisq.test(data_table)
 
-## 결과 출력
+# 결과 출력
 chi_result
 ```
 
@@ -5435,7 +5366,6 @@ chi_result
 - 피셔의 정확 검정과 정확 카이제곱 검정은 소규모 데이터셋을 위한 정밀한 방법이다.
 - 피어슨 카이제곱 검정과 독립성 카이제곱 검정은 대규모 데이터셋에 초점을 맞추며 많은 맥락에서 혼용된다.
 
-
 #### 순위 연관성
 
 순위 연관성(Ordinal association)은 한 변수의 수준이 다른 변수의 수준에 반응하여 일관된 증가 또는 감소 패턴을 나타내는 두 변수 간의 관계를 의미한다. 이러한 연관성은 고객 평가("나쁨", "보통", "좋음", "매우 좋음")나 소득 분위("저소득", "중소득", "고소득")와 같이 자연스러운 순서가 있는 순위형 변수를 다룰 때 특히 중요하다.
@@ -5459,7 +5389,7 @@ chi_result
 - 표본 크기: 표본 크기가 클수록 더 신뢰할 수 있는 추정치와 강력한 검정력을 제공한다.
 - 맥락적 타당성: 데이터 및 연구 질문의 맥락 내에서 결과를 해석한다. 예를 들어 유의미한 스피어만 상관관계는 인과관계를 의미하는 것이 아니라 일관된 추세를 의미한다.
 
-##### 맨텔-헨젤 카이제곱 검정 
+##### 맨텔-헨젤 카이제곱 검정
 
 맨텔-헨젤 카이제곱 검정(Mantel-Haenszel Chi-square Test)은 순위 연관성을 평가하기 위한 통계 도구로, 특히 데이터가 다양한 조건이나 층(strata) 하에서 동일한 연관성을 조사하는 여러 개의 $2 \times 2$ 분할표로 구성되어 있을 때 사용된다. 상관계수와 같은 연관성 측도와 달리 이 검정은 연관성의 강도를 수치화하기보다는 층화(stratification)를 통제한 후에도 연관성이 여전히 존재하는지 여부를 평가한다.
 
@@ -5479,7 +5409,7 @@ chi_result
 
 $n_{11k}$의 기댓값은 다음과 같다.
 $$
- m_{11k} = E(n_{11k}) = \frac{n_{1.k} n_}{n_} 
+ m_{11k} = E(n_{11k}) = \frac{n_{1.k} n_}{n_}
  $n_{11k}$의 분산은 다음과 같다.
  var(n_{11k}) = \frac{n_{1.k} n_{2.k} n_ n_}{n_^2 (n_ - 1)}
  $$
@@ -5496,7 +5426,6 @@ $$
 - 검정통계량은 조건부 독립의 귀무가설 하에서 자유도 1인 $\chi^2$ 분포를 따른다.
 
 이 방법은 행과 열의 수가 각각 $I$와 $J$이고 층의 수가 $K$인 일반적인 $I \times J \times K$ 분할표로 확장될 수 있다.
-
 
 귀무가설 ($H_0$):
 
@@ -5516,11 +5445,10 @@ $$
 H_a: \text{오즈비(Odds Ratio, OR)} \neq 1 \quad \text{또는} \quad \text{위험비(Risk Ratio, RR)} \neq 1
 $$
 
-
 기업이 여러 지역(예: 북부, 남부, 서부)에 걸쳐 고객 만족도(만족 대 불만족)와 재구매 가능성(예 대 아니오) 사이의 관계를 평가하고자 하는 시나리오를 고려해 본다. 목표는 이 관계가 지역 전반에 걸쳐 일관되게 유지되는지 확인하는 것이다.
 
 ```r
-## 2 x 2 x 3 분할표 생성
+# 2 x 2 x 3 분할표 생성
 CustomerData = array(
     c(40, 30, 200, 300, 35, 20, 180, 265, 50, 25, 250, 275),
     dim = c(2, 2, 3),
@@ -5531,7 +5459,7 @@ CustomerData = array(
     )
 )
 
-## 주변표 확인 (지역별로 요약된 전체 표)
+# 주변표 확인 (지역별로 요약된 전체 표)
 margin.table(CustomerData, c(1, 2))
 ```
 
@@ -5612,7 +5540,6 @@ $$
 - 0.5는 표본 크기가 작을 때 적용되는 연속성 수정이다.
 - 선호도 변화가 없다는 귀무가설 하에서 $M^2$은 자유도 1인 $\chi^2$ 분포를 따른다.
 
-
 참가자들을 캠페인 전후로 설문 조사한 투표 행동 연구를 분석해 본다.
 
 - 행: 캠페인 전 투표 선호 (Yes, No).
@@ -5626,7 +5553,7 @@ vote = matrix(c(682, 22, 86, 810), nrow = 2, byrow = TRUE,
                 "After" = c("Yes", "No")
               ))
 
-## 연속성 수정을 적용한 맥니머 검정 수행
+# 연속성 수정을 적용한 맥니머 검정 수행
 mcnemar_result <- mcnemar.test(vote, correct = TRUE)
 mcnemar_result
 ```
@@ -5649,10 +5576,9 @@ mcnemar_result
 2. 제품 테스트: 새로운 기능이나 리디자인이 고객 평가를 변화시키는지 확인.
 3. 의학 연구: 대응 임상시험에서 처치 효과 분석.
 
-##### 맥니머-바우커 검정 
+##### 맥니머-바우커 검정
 
 맥니머-바우커 검정(McNemar-Bowker Test)은 3개 이상의 범주를 갖는 대응 명목형 데이터를 분석하기 위해 설계된 맥니머 검정의 확장이다. 모든 범주에 걸쳐 비대각 원소를 비교하여 전체 분할표의 대칭성을 평가한다. 이 검정은 범주 간의 변화가 균등하게 분포되어 있는지 아니면 유의미한 비대칭성이 존재하는지 이해하는 데 특히 유용하다.
-
 
 데이터가 $r \times r$ 정사각 분할표로 구성되어 있고 $r$은 범주의 수이며 비대각 원소는 범주 간의 전환을 나타낸다고 가정한다.
 
@@ -5676,7 +5602,6 @@ $$
  $$
 이는 비대각 원소가 대칭적이지 않으며 적어도 한 쌍의 범주 간 전환에서 방향성 선호가 존재함을 의미한다.
 
-
 맥니머-바우커 검정통계량은 다음과 같다.
 $$
 B^2 = \sum_{i < j} \frac{(n_{ij} - n_{ji})^2}{n_{ij} + n_{ji}}
@@ -5689,11 +5614,10 @@ $$
 
 귀무가설 하에서 검정통계량 $B^2$은 근사적으로 자유도 $\frac{r(r-1)}{2}$인 $\chi^2$ 분포를 따른다(고유한 범주 쌍의 수에 해당).
 
-
 예를 들어 한 기업이 새로운 정책을 시행하기 전과 후에 고객 만족도를 조사한다. 만족도는 1부터 3까지의 척도로 평가된다(1 = 낮음, 2 = 보통, 3 = 높음). 대응된 응답은 다음의 $3 \times 3$ 분할표로 요약된다.
 
 ```r
-## 개입 전후의 만족도 평가 데이터
+# 개입 전후의 만족도 평가 데이터
 satisfaction_table <- matrix(c(
     30, 10, 5,  # 전: 낮음
     8, 50, 12,  # 전: 보통
@@ -5703,7 +5627,7 @@ dimnames = list(
     "After" = c("Low", "Medium", "High")
 ))
 
-## 맥니머-바우커 검정을 수행하는 함수 정의
+# 맥니머-바우커 검정을 수행하는 함수 정의
 mcnemar_bowker_test <- function(table) {
   if (!all(dim(table)[1] == dim(table)[2])) {
     stop("Input must be a square matrix.")
@@ -5727,10 +5651,10 @@ mcnemar_bowker_test <- function(table) {
   return(list(statistic = stat, df = df, p_value = p_value))
 }
 
-## 검정 실행
+# 검정 실행
 result <- mcnemar_bowker_test(satisfaction_table)
 
-## 결과 출력
+# 결과 출력
 cat("McNemar-Bowker Test Results:\n")
 cat("Test Statistic (B^2):", result$statistic, "\n")
 cat("Degrees of Freedom:", result$df, "\n")
@@ -5755,12 +5679,11 @@ cat("p-value:", result$p_value, "\n")
 2. 마케팅 캠페인: 광고에 따른 다중 브랜드 간의 브랜드 선호도 변화 평가.
 3. 제품 테스트: 리디자인 후 서로 다른 제품 기능에 대한 사용자 선호도 변화 파악.
 
-##### 스튜어트-맥스웰 검정 
+##### 스튜어트-맥스웰 검정
 
 스튜어트-맥스웰 검정(Stuart-Maxwell Test)은 3개 이상의 범주를 갖는 대응 범주형 데이터의 변화를 분석하는 데 사용된다. 이는 맥니머 검정의 일반화로, 비대각 원소가 범주 간 전환을 나타내는 정사각 분할표에 적용된다. 모든 쌍에 걸친 대칭성을 검정하는 맥니머-바우커 검정과 달리, 스튜어트-맥스웰 검정은 전체적인 주변 동질성(marginal homogeneity)에 초점을 맞춘다.
 
 이 검정은 대응 데이터의 주변 분포(marginal distributions)가 범주 전반에 걸쳐 일관된지를 평가한다. 이는 개입 전후와 같은 두 조건 사이에서 응답 분포가 이동했는지를 조사할 때 특히 유용하다.
-
 
 스튜어트-맥스웰 검정의 가설:
 
@@ -5774,7 +5697,6 @@ $$
  \text{대응 데이터의 주변 분포가 동질적이지 않다 (차이가 존재함).}
  $$
 
-
 스튜어트-맥스웰 검정통계량은 다음과 같이 계산된다.
 $$
 M^2 = \mathbf{b}' \mathbf{V}^ \mathbf{b}
@@ -5786,11 +5708,10 @@ $$
 
 검정통계량 $M^2$은 자유도 $(r - 1)$인 $\chi^2$ 분포를 따르며 여기서 $r$은 범주의 수이다.
 
-
 한 기업이 새로운 직장 정책을 시행하기 전과 후에 직원 만족도 수준(낮음, 보통, 높음)을 조사한다. 결과는 다음의 $3 \times 3$ 분할표로 요약된다.
 
 ```r
-## 정책 변경 전후의 직원 만족도 데이터
+# 정책 변경 전후의 직원 만족도 데이터
 satisfaction_table <- matrix(c(
     40, 10, 5,  # 전: 낮음
     8, 50, 12,  # 전: 보통
@@ -5800,7 +5721,7 @@ dimnames = list(
     "After" = c("Low", "Medium", "High")
 ))
 
-## 스튜어트-맥스웰 검정을 수행하는 함수 정의
+# 스튜어트-맥스웰 검정을 수행하는 함수 정의
 stuart_maxwell_test <- function(table) {
   if (!all(dim(table)[1] == dim(table)[2])) {
     stop("Input must be a square matrix.")
@@ -5826,10 +5747,10 @@ stuart_maxwell_test <- function(table) {
   return(list(statistic = M2, df = df, p_value = p_value))
 }
 
-## 스튜어트-맥스웰 검정 실행
+# 스튜어트-맥스웰 검정 실행
 result <- stuart_maxwell_test(satisfaction_table)
 
-## 결과 출력
+# 결과 출력
 cat("Stuart-Maxwell Test Results:\n")
 cat("Test Statistic (M^2):", result$statistic, "\n")
 cat("Degrees of Freedom:", result$df, "\n")
@@ -5860,19 +5781,16 @@ CMH 검정은 다음과 같은 시나리오를 다룬다.
 
 이 검정은 다음 질문에 답한다: 제3의 변수에 의해 정의된 층 전반에 걸쳐 두 변수 사이에 일관된 연관성이 존재하는가?
 
-
 CMH 검정은 데이터의 특성에 따라 세 가지 주요 변형을 갖는다.
 
 1. 순위 데이터를 위한 상관 검정 (Correlation Test for Ordinal Data): 층 전반에 걸쳐 두 순위 변수 간에 선형 연관성이 존재하는지 평가한다.
 2. 일반 연관성 검정 (General Association Test): 제3의 변수로 층화하면서 두 변수 간의 일반적인 연관성(반드시 순위형일 필요는 없음)을 검정한다.
 3. 동질성 검정 (Homogeneity Test): 두 변수 간의 연관성 강도가 층 전반에 걸쳐 일관된지를 확인한다.
 
-
 가설
 
 - 귀무가설 ($H_0$): 모든 층에 걸쳐 두 변수 사이에 연관성이 없거나, 연관성의 강도가 층 전반에 걸쳐 일관된다.
 - 대립가설 ($H_A$): 적어도 하나의 층에서 두 변수 사이에 연관성이 존재하거나, 연관성의 강도가 층마다 다르다.
-
 
 CMH 검정통계량은 다음과 같다.
 $$
@@ -5886,11 +5804,10 @@ $$
 
 검정통계량은 귀무가설 하에서 자유도 1인 $\chi^2$ 분포를 따른다.
 
-
 기업이 세 가지 경력 수준(주니어, 미드레벨, 시니어) 전반에 걸쳐 영업 성과(낮음, 보통, 높음)가 제품 만족도(낮음, 보통, 높음)와 연관되어 있는지 평가한다. 데이터는 $3 \times 3 \times 3$ 분할표로 구성된다.
 
 ```r
-## 영업 성과 데이터
+# 영업 성과 데이터
 sales_data <- array(
     c(20, 15, 10, 12, 18, 15, 8, 12, 20,   # 주니어
       25, 20, 15, 20, 25, 30, 10, 15, 20,  # 미드레벨
@@ -5903,10 +5820,10 @@ sales_data <- array(
     )
 )
 
-## CMH 검정을 위한 vcd 패키지 로드
+# CMH 검정을 위한 vcd 패키지 로드
 library(vcd)
 
-## CMH 검정 수행
+# CMH 검정 수행
 cmh_result <- mantelhaen.test(sales_data, correct = FALSE)
 cmh_result
 ```
@@ -5944,7 +5861,6 @@ cmh_result
 
 ##### : 범주형 연관성 검정 요약표
 
-
 올바른 검정 선택 방법
 
 1. 대응 데이터 대 층화 데이터:
@@ -5956,7 +5872,6 @@ cmh_result
 3. 순위 추세:
  - 층화 변수를 통제하면서 순위 연관성을 검정할 때는 코크런-맨텔-헨젤 (CMH) 검정을 사용한다.
 
-
 #### 순위 추세
 
 순위형 데이터를 분석할 때 변수들 사이에 일관된 추세(trend)가 존재하는지 확인하는 것이 중요한 경우가 많다. 추세 검정은 한 변수의 변화가 다른 변수의 변화와 체계적으로 연관되어 있는 단조적 관계(monotonic relationships)를 감지하도록 특별히 설계되었다. 이러한 검정은 고객 만족도 평가, 소득 분위, 교육 수준과 같은 순서화된 범주를 포함하는 시나리오에서 널리 사용된다.
@@ -5966,24 +5881,22 @@ cmh_result
 1. 단조적 관계 감지: 한 변수의 높거나 낮은 범주가 다른 변수의 높거나 낮은 범주와 연관되어 있는지 확인한다.
 2. 순위 구조 반영: 데이터의 고유한 순서를 활용하여 명목형 데이터를 위해 설계된 검정에 비해 더 민감하고 해석하기 쉬운 결과를 제공한다.
 
-
 추세 검정의 주요 고려사항
 
 1. 데이터 구조:
  - 변수들이 자연스러운 순서를 가지고 있으며 순위형으로 취급되는지 확인한다.
  - 선택한 추세 검정이 데이터 구조(예: 이진 결과 대 다수준 순위 변수)와 일치하는지 확인한다.
 2. 가정:
- - 많은 검정들이 관계가 도중에 방향을 바꾸지 않는 단조적 추세를 가정한다.
+ - 많은 검정이 관계가 도중에 방향을 바꾸지 않는 단조적 추세를 가정한다.
 3. 해석:
  - 유의미한 결과는 추세의 존재를 나타내지만 인과관계를 의미하지는 않는다.
  - 추세의 방향과 강도는 데이터의 맥락 내에서 신중하게 해석되어야 한다.
 
-##### 코크런-아미티지 검정 
+##### 코크런-아미티지 검정
 
 코크런-아미티지 추세 검정(Cochran-Armitage Test for Trend)은 예측변수의 순서화된 범주 전반에 걸쳐 비율의 선형 추세를 감지하도록 설계된 통계적 방법이다. 이는 이진 결과(예: 성공/실패)와 $J$개의 순서화된 수준을 갖는 순위형 예측변수가 있는 $2 \times J$ 분할표에서 특히 유용하다.
 
 코크런-아미티지 검정은 순위형 예측변수의 수준에 따라 이진 결과의 비율이 체계적으로 변화하는지를 평가한다. 이 검정은 예측변수의 순위적 특성을 활용하여 일반적인 카이제곱 검정에 비해 민감도와 검정력을 향상시킨다.
-
 
 가설
 
@@ -5996,7 +5909,6 @@ $$
 $$
  \text{이진 결과의 비율이 순위형 예측변수의 수준 전반에 걸쳐 선형 추세를 보인다.}
  $$
-
 
 코크런-아미티지 검정통계량은 다음과 같이 계산된다.
 
@@ -6023,7 +5935,6 @@ $$
 2. 이진 결과: 반응변수는 이분형이어야 한다(예: 성공/실패).
 3. 독립적 관측치: 범주 내 및 범주 간 관측치들이 서로 독립이어야 한다.
 
-
 마케팅 캠페인의 성공률이 세 가지 소득 수준(저소득, 중소득, 고소득)에 따라 달라지는지 조사하는 연구를 고려해 본다. 데이터는 $2 \times 3$ 분할표로 구성된다.
 
 | 소득 수준 (Income Level) | 성공 (Success) | 실패 (Failure) | 합계 (Total) |
@@ -6041,11 +5952,11 @@ success <- c(20, 35, 45)
 failure <- c(30, 15, 5)
 total <- success + failure
 
-## 순위 수준에 대한 점수 부여 (사용자 정의 가중치 가능)
+# 순위 수준에 대한 점수 부여 (사용자 정의 가중치 가능)
 scores <- 1:length(income_levels)
 
-## 코크런-아미티지 검정
-## Z 통계량을 계산하는 함수 정의
+# 코크런-아미티지 검정
+# Z 통계량을 계산하는 함수 정의
 cochran_armitage_test <- function(success, failure, scores) {
   N <- success + failure
   p_hat <- sum(success) / sum(N)
@@ -6064,10 +5975,10 @@ cochran_armitage_test <- function(success, failure, scores) {
   return(list(Z_statistic = Z, p_value = p_value))
 }
 
-## 검정 수행
+# 검정 수행
 result <- cochran_armitage_test(success, failure, scores)
 
-## 결과 출력
+# 결과 출력
 cat("Cochran-Armitage Test for Trend Results:\n")
 cat("Z Statistic:", result$Z_statistic, "\n")
 cat("p-value:", result$p_value, "\n")
@@ -6089,7 +6000,7 @@ cat("p-value:", result$p_value, "\n")
 2. 의료: 약물 투여량 수준과 회복률 간의 용량-반응(dose-response) 관계 평가.
 3. 교육: 교육 지원 수준이 높아짐에 따라 합격률이 향상되는지 연구.
 
-##### 융크히레-테르프스트라 검정 
+##### 융크히레-테르프스트라 검정
 
 융크히레-테르프스트라 검정(Jonckheere-Terpstra Test)은 집단 간의 순서화된 차이를 감지하도록 설계된 비모수 검정이다. 이는 예측변수와 반응변수가 모두 단조적 추세를 나타내는 순위형 데이터에 특히 적합하다. 집단 간의 임의의 차이를 평가하는 크루스칼-월리스(Kruskal-Wallis) 검정과 같은 일반적인 비모수 검정과 달리, 융크히레-테르프스트라 검정은 데이터가 사전에 지정된 순서를 따르는지 구체적으로 평가한다.
 
@@ -6097,7 +6008,6 @@ cat("p-value:", result$p_value, "\n")
 
 1. 예측변수의 순서화된 집단 전반에 걸쳐 반응변수에 단조적 추세가 존재하는가.
 2. 데이터가 사전 설정된 가설적 순서(예: 집단 1 < 집단 2 < 집단 3)와 일치하는가.
-
 
 가설
 
@@ -6112,7 +6022,6 @@ $$
  $$
 
 추세는 증가, 감소, 또는 가설로 설정된 임의의 방향일 수 있다.
-
 
 융크히레-테르프스트라 검정통계량은 가설된 추세와 일치하는 쌍별 비교($U$)의 개수를 기반으로 한다. $k$개의 집단에 대해:
 
@@ -6149,7 +6058,6 @@ $$
 2. 독립 집단: 집단 내 및 집단 간 관측치들이 서로 독립이어야 한다.
 3. 사전 가설 설정: 추세의 방향(예: 증가 또는 감소)은 사전에 명시되어야 한다.
 
-
 서비스 등급(기본, 표준, 프리미엄)이 높아질수록 고객 만족도 평가(1~5점 척도)가 향상되는지 분석하는 연구를 고려해 본다.
 
 ```r
@@ -6160,11 +6068,11 @@ satisfaction <- list(
   Premium = c(4, 5, 4, 5, 5)
 )
 
-## 데이터 준비
+# 데이터 준비
 ratings <- unlist(satisfaction)
 groups <- factor(rep(names(satisfaction), times = sapply(satisfaction, length)))
 
-## 쌍별 비교를 계산하는 함수 정의
+# 쌍별 비교를 계산하는 함수 정의
 manual_jonckheere <- function(ratings, groups) {
   n_groups <- length(unique(groups))
   pairwise_comparisons <- 0
@@ -6199,10 +6107,10 @@ manual_jonckheere <- function(ratings, groups) {
   return(list(T_statistic = T, Z_statistic = Z, p_value = p_value))
 }
 
-## 검정 수행
+# 검정 수행
 result <- manual_jonckheere(ratings, groups)
 
-## 결과 출력
+# 결과 출력
 cat("Jonckheere-Terpstra Test Results:\n")
 cat("T Statistic (Sum of Concordant Pairs):", result$T_statistic, "\n")
 cat("Z Statistic:", result$Z_statistic, "\n")
@@ -6227,12 +6135,11 @@ cat("p-value:", result$p_value, "\n")
 2. 의료 연구: 치료 투여량이 증가함에 따라 회복률이 향상되는지 검정.
 3. 교육 연구: 교육적 개입 수준이 높아짐에 따라 시험 점수가 향상되는지 분석.
 
-##### 추세를 위한 맨텔 검정 
+##### 추세를 위한 맨텔 검정
 
 추세를 위한 맨텔 검정(Mantel Test for Trend)은 두 순위 변수 간의 선형 연관성을 감지하도록 설계된 통계적 방법이다. 이는 맨텔-헨젤 카이제곱 검정의 확장이며 두 변수가 모두 순위형인 $I \times J$ 표와 같은 순위 분할표에서 추세를 분석하는 데 특히 적합하다.
 
 추세를 위한 맨텔 검정은 두 순위 변수 사이에 증가하거나 감소하는 추세가 존재하는지 평가한다. 범주의 순서를 활용하여 선형 관계를 평가하므로 카이제곱과 같은 일반적인 연관성 검정에 비해 추세에 더 민감하다.
-
 
 가설
 
@@ -6245,7 +6152,6 @@ $$
 $$
  \text{두 순위 변수 사이에 유의미한 선형 연관성이 존재한다.}
  $$
-
 
 맨텔 검정은 순위 분할표에서 행과 열 점수 사이의 피어슨 상관계수를 기반으로 한다. 검정통계량은 다음과 같다.
 $$
@@ -6268,11 +6174,10 @@ $$
 2. 선형 추세: 행과 열에 부여된 점수 사이에 선형 관계를 가정한다.
 3. 독립성: 관측치들이 서로 독립이어야 한다.
 
-
 고객 만족도 수준(낮음, 보통, 높음)이 구매 빈도 증가(낮음, 보통, 높음)와 연관되어 있는지 평가하는 마케팅 연구를 고려해 본다.
 
 ```r
-## 고객 만족도 및 구매 빈도 데이터
+# 고객 만족도 및 구매 빈도 데이터
 data <- matrix(
   c(10, 5, 2, 15, 20, 8, 25, 30, 12), 
   nrow = 3, 
@@ -6283,11 +6188,11 @@ data <- matrix(
   )
 )
 
-## 행과 열에 점수 부여
+# 행과 열에 점수 부여
 row_scores <- 1:nrow(data)
 col_scores <- 1:ncol(data)
 
-## 맨텔 통계량을 직접 계산하는 함수 정의
+# 맨텔 통계량을 직접 계산하는 함수 정의
 mantel_test_manual <- function(data, row_scores, col_scores) {
   numerator <- sum(outer(row_scores, col_scores, "*") * data)
   row_marginals <- rowSums(data)
@@ -6302,10 +6207,10 @@ mantel_test_manual <- function(data, row_scores, col_scores) {
   return(list(Mantel_statistic = M, p_value = p_value))
 }
 
-## 맨텔 검정 수행
+# 맨텔 검정 수행
 result <- mantel_test_manual(data, row_scores, col_scores)
 
-## 결과 출력
+# 결과 출력
 cat("Mantel Test for Trend Results:\n")
 cat("Mantel Statistic (M):", result$Mantel_statistic, "\n")
 cat("p-value:", result$p_value, "\n")
@@ -6327,18 +6232,16 @@ cat("p-value:", result$p_value, "\n")
 2. 의료 연구: 치료 수준과 결과 사이의 용량-반응 관계 검정.
 3. 사회과학: 순서화된 범주 전반에 걸친 설문조사 응답 추세 분석.
 
-##### 선형 추세를 위한 카이제곱 검정 
+##### 선형 추세를 위한 카이제곱 검정
 
 선형 추세를 위한 카이제곱 검정(Chi-square Test for Linear Trend)은 순위형 예측변수와 이진 결과변수 간의 선형 관계를 감지하기 위해 사용되는 통계적 방법이다. 이는 순서화된 범주를 위해 특별히 설계된 카이제곱 검정의 확장으로, 일반적인 독립성 카이제곱 검정에 비해 비율의 선형 추세에 더 민감하다.
 
 선형 추세를 위한 카이제곱 검정은 예측변수의 순서화된 범주 전반에 걸쳐 이진 결과(예: 성공/실패)의 비율이 체계적으로 변화하는지를 평가한다. 이는 용량-반응 관계를 분석하거나 설문조사 응답의 추세를 평가하는 것과 같은 상황에서 널리 사용된다.
 
-
 가설
 
 - 귀무가설 ($H_0$): 순서화된 범주 전반에 걸쳐 이진 결과의 비율에 선형 추세가 없다.
 - 대립가설 ($H_A$): 순서화된 범주 전반에 걸쳐 이진 결과의 비율에 유의미한 선형 추세가 존재한다.
-
 
 검정통계량은 다음과 같다.
 
@@ -6356,27 +6259,25 @@ $$
 
 검정통계량은 귀무가설 하에서 자유도 1인 카이제곱 분포를 따른다.
 
-
 주요 가정
 
 1. 이진 결과: 반응변수는 이분형이어야 한다(예: 성공/실패).
 2. 순위형 예측변수: 예측변수는 자연스러운 순서를 가져야 한다.
 3. 독립적 관측치: 범주 전반의 데이터는 독립적이어야 한다.
 
-
 제품을 추천하는 고객의 비율이 고객 만족도 수준(낮음, 보통, 높음)에 따라 증가하는지 분석하는 연구를 고려해 본다.
 
 ```r
-## 예제 데이터: 고객 만족도 및 추천 여부
+# 예제 데이터: 고객 만족도 및 추천 여부
 satisfaction_levels <- c("Low", "Medium", "High")
 success <- c(20, 35, 50)  # 제품을 추천한 고객 수
 failure <- c(30, 15, 10)  # 제품을 추천하지 않은 고객 수
 total <- success + failure
 
-## 순위 점수 부여
+# 순위 점수 부여
 scores <- 1:length(satisfaction_levels)
 
-## 전체 성공 비율 계산
+# 전체 성공 비율 계산
 p_hat <- sum(success) / sum(total)
 ```
 
@@ -6413,7 +6314,6 @@ p_hat <- sum(success) / sum(total)
 
 ##### : 추세 검정의 비교
 
-
 ### 분포 비교를 위한 발산 지표 및 검정
 
 발산 지표(Divergence metrics)는 확률분포 간의 유사도(similarity) 또는 비유사도(dissimilarity)를 측정하는 데 사용되는 강력한 도구이다. 편차(deviation) 및 이탈도(deviance) 통계량과 달리, 발산 지표는 개별 데이터 포인트나 특정 모델 적합도 지표보다는 전체 확률분포 간의 거시적 관계에 초점을 맞춘다. 이러한 차이점을 명확히 정리하면 다음과 같다.
@@ -6431,7 +6331,7 @@ p_hat <- sum(success) / sum(total)
 
 - 정의: 발산 지표는 하나의 확률분포가 다른 확률분포와 얼마나 다른지를 측정한다.
 
-- 주요 특성: 
+- 주요 특성:
 
  - 비대칭성 (Asymmetry): 쿨백-라이블러(KL) 발산과 같은 많은 발산 지표는 대칭적이지 않다 (즉, $D(P \|\| Q) \neq D(Q \|\| P)$).
 
@@ -6439,7 +6339,7 @@ p_hat <- sum(success) / sum(total)
 
  - 무단위 (Unitless): 발산은 종종 정보량 단위(예: bits 또는 nats)로 표현된다.
 
-- 사용 시점: 
+- 사용 시점:
 
  - 머신러닝, 통계적 추론 또는 모델 평가에서 두 확률분포 간의 불일치 정도를 평가할 때 발산 지표를 사용한다.
 
@@ -6447,7 +6347,7 @@ p_hat <- sum(success) / sum(total)
 
 - 정의: 거리 지표는 확률분포, 데이터셋 또는 공간 상의 점을 포함한 두 대상 간의 "거리" 또는 비유사도를 측정한다.
 
-- 주요 특성: 
+- 주요 특성:
 
  - 대칭성 (Symmetry): $D(P, Q) = D(Q, P)$.
 
@@ -6455,7 +6355,7 @@ p_hat <- sum(success) / sum(total)
 
  - 비음수성 (Non-Negativity): $D(P, Q) \geq 0$ 이며 $P=Q$일 때만 $D(P, Q) = 0$.
 
-- 사용 시점: 
+- 사용 시점:
 
  - 대칭성과 기하학적 특성이 중요한 데이터셋, 분포 또는 군집화 결과 간의 비교에 거리 지표를 사용한다.
 
@@ -6470,7 +6370,6 @@ p_hat <- sum(success) / sum(total)
 +-------------------------+----------------------------------------------+----------------------------------------------------------+
 
 : 분포 분석에서 발산 지표와 거리 지표의 비교 (Comparison of divergence and distance metrics in distribution analysis)
-
 
 발산 지표의 응용 분야
 
@@ -6500,11 +6399,9 @@ p_hat <- sum(success) / sum(total)
 
 - 금융 포트폴리오 분석: 다양한 자산군에 대한 기대 수익률과 실제 성과 분포 간의 발산을 평가하여 투자 전략을 조정한다.
 
-
-#### 콜모고로프-스미르노프 검정 
+#### 콜모고로프-스미르노프 검정
 
 콜모고로프-스미르노프(Kolmogorov-Smirnov, KS) 검정은 두 분포가 유의미하게 다른지 또는 표본 분포가 기준 분포와 일치하는지를 확인하는 데 사용되는 비모수 검정이다. 연속분포에 적용되며 가설검정 및 모델 평가에 널리 사용된다.
-
 
 수학적 정의
 
@@ -6529,13 +6426,12 @@ KS 통계량의 성질
 
 - 값의 범위:
 $$
- D \in 
+ D \in
  $$
 
  - $D = 0$: 분포 간의 완벽한 일치.
  - $D = 1$: 분포 간의 최대 비유사도.
 - 비모수적 성질: KS 검정은 데이터의 기저 분포에 대해 아무런 가정을 하지 않는다.
-
 
 KS 검정은 다음과 같은 다양한 시나리오에서 유용하다.
 
@@ -6544,19 +6440,18 @@ KS 검정은 다음과 같은 다양한 시나리오에서 유용하다.
 3. 시간 경과에 따른 데이터 드리프트나 분포의 이동을 감지할 때.
 4. 시뮬레이션 결과를 실제 데이터와 비교하여 검증할 때.
 
-
 예제 1: 연속분포의 비교
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(stats)
 
-## 두 표본 분포 생성
+# 두 표본 분포 생성
 set.seed(1)
 sample_1 <- rnorm(100)        # 표준정규분포 표본
 sample_2 <- rnorm(100, mean = 1)  # 평균이 1로 이동한 정규분포 표본
 
-## 콜모고로프-스미르노프 검정 수행
+# 콜모고로프-스미르노프 검정 수행
 ks_test_result <- ks.test(sample_1, sample_2)
 print(ks_test_result)
 ```
@@ -6570,11 +6465,11 @@ print(ks_test_result)
 ```r
 library(Matching)
 
-## 두 개의 이산형 표본 정의
+# 두 개의 이산형 표본 정의
 discrete_sample_1 <- c(0:10)
 discrete_sample_2 <- c(0:10)
 
-## 붓스트랩 KS 검정 수행
+# 붓스트랩 KS 검정 수행
 ks_boot_result <- ks.boot(Tr = discrete_sample_1, Co = discrete_sample_2)
 print(ks_boot_result)
 ```
@@ -6589,10 +6484,10 @@ KL 발산과 같은 발산 측도를 포함하도록 분석을 확장하고자 �
 library(entropy)
 library(tidyverse)
 
-## 다중 표본 정의
+# 다중 표본 정의
 lst <- list(sample_1 = c(1:20), sample_2 = c(2:30), sample_3 = c(3:30))
 
-## 모든 분포 쌍 간의 KL 발산 계산
+# 모든 분포 쌍 간의 KL 발산 계산
 result <- expand.grid(1:length(lst), 1:length(lst)) %>%
     rowwise() %>%
     mutate(KL = KL.empirical(lst[[Var1]], lst[[Var2]]))
@@ -6602,10 +6497,9 @@ print(result)
 
 이 코드는 리스트에 있는 모든 분포 쌍에 대해 KL 발산을 계산하여 분포 간의 관계에 대한 추가적인 통찰력을 제공한다.
 
-#### 앤더슨-달링 검정 
+#### 앤더슨-달링 검정
 
 앤더슨-달링(Anderson-Darling, AD) 검정은 데이터 표본이 특정 분포에서 유래했는지를 평가하는 적합도 검정(goodness-of-fit test)이다. 이는 콜모고로프-스미르노프 검정의 개선된 형태로, 분포의 꼬리(tails) 부분의 편차에 대해 더 높은 민감도를 갖는다.
-
 
 앤더슨-달링 검정통계량은 다음과 같이 정의된다.
 
@@ -6621,7 +6515,6 @@ $$
 
 AD 검정은 분포의 꼬리 부분에 더 많은 가중치를 부여함으로써 KS 검정의 기본 틀을 수정하여 꼬리 불일치에 특히 민감하게 반응하도록 설계되었다.
 
-
 가설
 
 - 귀무가설 ($H_0$): 표본 데이터가 지정된 분포를 따른다.
@@ -6632,24 +6525,22 @@ AD 검정은 분포의 꼬리 부분에 더 많은 가중치를 부여함으로�
 1. 꼬리 민감도: 콜모고로프-스미르노프 검정과 달리 앤더슨-달링 검정은 분포 꼬리 부분의 불일치를 강조한다.
 2. 분포별 임계값: AD 검정은 검정되는 특정 분포(예: 정규분포, 지수분포)에 맞춰 조정된 임계값을 제공한다.
 
-
 앤더슨-달링 검정은 다음과 같은 경우에 흔히 사용된다.
 
 1. 정규분포, 지수분포, 균일분포와 같은 이론적 분포에 대한 표본의 적합도 검정.
 2. 가설검정에서 모수적 모델의 적절성 평가.
 3. 품질 관리 및 신뢰성 분석에서의 분포 가정 검토.
 
-
 예제: 앤더슨-달링 검정을 이용한 정규성 검정
 
 ```r
 library(nortest)
 
-## 정규분포로부터 표본 생성
+# 정규분포로부터 표본 생성
 set.seed(1)
 sample_data <- rnorm(100, mean = 0, sd = 1)
 
-## 정규성에 대한 앤더슨-달링 검정 수행
+# 정규성에 대한 앤더슨-달링 검정 수행
 ad_test_result <- ad.test(sample_data)
 print(ad_test_result)
 ```
@@ -6661,12 +6552,12 @@ p-값이 선택한 유의수준(예: 0.05) 미만이면 데이터가 정규분�
 재표본추출(resampling) 기법을 사용하여 두 경험분포를 비교하는 데에도 AD 검정을 적용할 수 있다.
 
 ```r
-## 두 표본 정의
+# 두 표본 정의
 set.seed(1)
 sample_1 <- rnorm(100, mean = 0, sd = 1)
 sample_2 <- rnorm(100, mean = 1, sd = 1)
 
-## 재표본추출 기반 앤더슨-달링 검정 수행
+# 재표본추출 기반 앤더슨-달링 검정 수행
 library(twosamples)
 ad_test_result_empirical <- ad_test(sample_1, sample_2)
 print(ad_test_result_empirical)
@@ -6674,13 +6565,12 @@ print(ad_test_result_empirical)
 
 이 코드는 두 경험분포가 유의미하게 다른지 여부를 평가한다.
 
-#### 카이제곱 적합도 검정 
+#### 카이제곱 적합도 검정
 
 카이제곱 적합도 검정(Chi-Square Goodness-of-Fit Test)은 표본 데이터가 특정 분포를 갖는 모집단에서 유래했는지를 평가하는 비모수 통계 검정이다. 가설화된 분포 하에서의 기대 빈도와 실제 관측 빈도를 비교한다.
 
 - 귀무가설 ($H_0$): 데이터가 지정된 분포를 따른다.
 - 대립가설 ($H_a$): 데이터가 지정된 분포를 따르지 않는다.
-
 
 카이제곱 검정통계량은 다음과 같이 계산된다.
 
@@ -6702,13 +6592,11 @@ $$
 
 여기서 $p$는 데이터로부터 추정된 모수의 개수이다.
 
-
 통계적 가정
 
 1. 무작위 표본추출: 표본 데이터는 모집단으로부터 무작위로 추출되어야 한다.
 2. 최소 기대 빈도: 기대 빈도 $E_i$는 충분히 커야 한다(통상 $E_i \geq 5$).
 3. 독립성: 표본 내의 관측치들은 서로 독립이어야 한다.
-
 
 ##### 의사결정 규칙
 
@@ -6720,7 +6608,6 @@ $$
  - $p \leq \alpha$이면 $H_0$을 기각한다.
  - $p > \alpha$이면 $H_0$ 기각에 실패한다.
 
-
 카이제곱 적합도 검정의 절차:
 
 1. 가설화된 분포를 기반으로 기대 빈도를 정의한다.
@@ -6728,7 +6615,6 @@ $$
 3. 검정통계량 $\chi^2$을 계산한다.
 4. 자유도 $\nu$를 결정한다.
 5. $\chi^2$을 임계값과 비교하거나 p-값을 사용하여 의사결정을 내린다.
-
 
 ##### 예제: 공정한 주사위 검정
 
@@ -6738,16 +6624,16 @@ $$
 - 기대 빈도: 공정한 주사위는 각 면이 나올 확률이 동일하므로 각 면에 대해 $E_i = 60 / 6 = 10$이다.
 
 ```r
-## 관측 빈도
+# 관측 빈도
 observed <- c(10, 12, 8, 11, 9, 10)
 
 공정한 주사위 하의 기대 빈도
 expected <- rep(10, 6)
 
-## 카이제곱 적합도 검정 수행
+# 카이제곱 적합도 검정 수행
 chisq_test <- chisq.test(x = observed, p = expected / sum(expected))
 
-## 결과 출력
+# 결과 출력
 chisq_test
 ```
 
@@ -6756,19 +6642,19 @@ chisq_test
 각 면의 확률이 동일하지 않은 주사위(예: 조작된 주사위)의 경우 기대 확률을 명시적으로 정의한다.
 
 ```r
-## 관측 빈도
+# 관측 빈도
 observed <- c(10, 12, 8, 11, 9, 10)
 
-## 기대 확률 (조작된 주사위 예시)
+# 기대 확률 (조작된 주사위 예시)
 probabilities <- c(0.1, 0.2, 0.3, 0.1, 0.2, 0.1)
 
-## 기대 빈도
+# 기대 빈도
 expected <- probabilities * sum(observed)
 
-## 카이제곱 적합도 검정 수행
+# 카이제곱 적합도 검정 수행
 chisq_test_loaded <- chisq.test(x = observed, p = probabilities)
 
-## 결과 출력
+# 결과 출력
 chisq_test_loaded
 ```
 
@@ -6780,10 +6666,9 @@ chisq_test_loaded
 
 카이제곱 적합도 검정은 품질 관리, 유전학, 시장 조사 등 다양한 분야에서 널리 활용되는 다재다능한 도구이다.
 
-#### 크라메르-폰 미제스 검정 
+#### 크라메르-폰 미제스 검정
 
 크라메르-폰 미제스(Cramér-von Mises, CvM) 검정은 표본 데이터가 지정된 분포에서 유래했는지를 평가하는 적합도 검정이다. 콜모고로프-스미르노프 검정(KS) 및 앤더슨-달링 검정(AD)과 유사하게 경험적 누적분포함수와 이론적 누적분포함수 간의 불일치를 평가한다. 그러나 최대 차이에 집중하는 KS 검정이나 꼬리를 강조하는 AD 검정과 달리, CvM 검정은 전체 분포에 걸쳐 균등한 민감도를 갖는다.
-
 
 크라메르-폰 미제스 검정통계량은 다음과 같이 정의된다.
 
@@ -6805,12 +6690,10 @@ $$
 
 여기서 $X_i$는 오름차순으로 정렬된 표본값이다.
 
-
 가설
 
 - 귀무가설 ($H_0$): 표본 데이터가 지정된 분포를 따른다.
 - 대립가설 ($H_a$): 표본 데이터가 지정된 분포를 따르지 않는다.
-
 
 주요 특성
 
@@ -6818,24 +6701,22 @@ $$
 2. 비모수적 성질: 지정된 분포 외에는 데이터에 대해 강한 모수적 가정을 하지 않는다.
 3. KS 및 AD 검정과의 상호보완성: KS 검정이 최대 거리에 집중하고 AD 검정이 꼬리를 강조하는 반면, CvM 검정은 분포의 전체 범위에 걸쳐 균형 잡힌 민감도를 제공한다.
 
-
 크라메르-폰 미제스 검정의 주요 활용 분야:
 
 1. 적합도 검정: 데이터가 지정된 이론적 분포(예: 정규분포, 지수분포)를 따르는지 평가.
 2. 모델 검증: 통계 및 머신러닝 환경에서 확률 모델의 적합도 평가.
 3. 상호보완적 검정: 분포 가정을 포괄적으로 분석하기 위해 KS 및 AD 검정과 함께 사용.
 
-
 예제 1: 정규성 검정
 
 ```r
 library(nortest)
 
-## 정규분포 표본 생성
+# 정규분포 표본 생성
 set.seed(1)
 sample_data <- rnorm(100, mean = 0, sd = 1)
 
-## 정규성에 대한 크라메르-폰 미제스 검정 수행
+# 정규성에 대한 크라메르-폰 미제스 검정 수행
 cvm_test_result <- cvm.test(sample_data)
 print(cvm_test_result)
 ```
@@ -6847,7 +6728,7 @@ print(cvm_test_result)
 정규분포 이외의 분포에 대해서는 재표본추출 기법이나 사용자 정의 구현을 사용할 수 있다. 다음은 지수분포에 대한 계산 예시이다.
 
 ```r
-## 사용자 정의 ECDF 및 이론적 CDF 비교
+# 사용자 정의 ECDF 및 이론적 CDF 비교
 set.seed(1)
 sample_data <-
     rexp(100, rate = 1)  # 지수분포 표본 추출
@@ -6856,10 +6737,10 @@ theoretical_cdf <-
         pexp(x, rate = 1)
     }  # 지수분포 CDF
 
-## 경험적 CDF 계산
+# 경험적 CDF 계산
 empirical_cdf <- ecdf(sample_data)
 
-## CvM 통계량 계산
+# CvM 통계량 계산
 cvm_statistic <-
     sum((empirical_cdf(sample_data) - theoretical_cdf(sample_data)) ^ 2) / 
     length(sample_data)
@@ -6885,7 +6766,7 @@ print(paste("Cramér-von Mises Statistic (Custom):",
 
 크라메르-폰 미제스 검정은 전체 분포에 걸쳐 균형 잡힌 민감도를 제공하는 강력하고 다재다능한 적합도 검정이다. KS 및 AD 검정과의 상호보완성은 이론적 및 응용 환경 모두에서 분포 가정을 검증하는 필수 도구로 만든다.
 
-#### 쿨백-라이블러 발산 
+#### 쿨백-라이블러 발산
 
 상대 엔트로피(relative entropy)로도 알려진 쿨백-라이블러(Kullback-Leibler, KL) 발산은 두 확률분포 간의 유사성을 정량화하는 척도이다. 이는 통계적 추론, 머신러닝, 정보이론에서 중요한 역할을 한다. 그러나 KL 발산은 삼각부등식을 만족하지 않으므로 진정한 의미의 거리(metric)는 아니다.
 
@@ -6899,7 +6780,6 @@ $$
 - 다변량 확장성: 다변량 분포로 쉽게 확장될 수 있어 복잡한 분석에 유연하다.
 
 - 정보 손실 정량화: 참 분포 $P$를 예측 분포 $Q$로 근사할 때 발생하는 "정보 손실(information loss)"을 측정한다. 따라서 값이 작을수록 두 분포 간의 유사도가 높음을 의미한다.
-
 
 수학적 정의
 
@@ -6917,7 +6797,6 @@ $$
 D_{KL}(P \| Q) = \int P(x) \log\left(\frac{P(x)}{Q(x)}\right) dx
 $$
 
-
 - 값의 범위:
 $$
  D_{KL}(P \| Q) \in 0, \infty)
@@ -6927,25 +6806,24 @@ $$
  - 값이 클수록 $P$와 $Q$ 사이의 비유사도가 큼.
 - 비대칭적 성질: $D_{KL}(P \| Q)$와 $D_{KL}(Q \| P)$는 동일하지 않으며 방향성이 있는 척도이다.
 
-
 ```r
 library(philentropy)
 
 예제 1: 연속형의 경우
-## 명확한 패턴을 갖는 두 연속 확률분포 정의
+# 명확한 패턴을 갖는 두 연속 확률분포 정의
 X_continuous <- c(0.1, 0.2, 0.3, 0.4)  # 합이 1이 되도록 정규화됨
 Y_continuous <- c(0.4, 0.3, 0.2, 0.1)  # 합이 1이 되도록 정규화됨
 
-## KL 발산 계산 (밑 2인 로그 사용)
+# KL 발산 계산 (밑 2인 로그 사용)
 KL_continuous <- KL(rbind(X_continuous, Y_continuous), unit = "log2")
 print(paste("KL 발산 (연속형):", round(KL_continuous, 2)))
 
 예제 2: 이산형의 경우
-## 두 이산 확률분포 정의 (사건 발생 빈도)
+# 두 이산 확률분포 정의 (사건 발생 빈도)
 X_discrete <- c(5, 10, 15, 20)
 Y_discrete <- c(20, 15, 10, 5)
 
-## 빈도로부터 확률을 경험적으로 추정하여 KL 발산 계산
+# 빈도로부터 확률을 경험적으로 추정하여 KL 발산 계산
 KL_discrete <- KL(rbind(X_discrete, Y_discrete), est.prob = "empirical")
 print(paste("KL 발산 (이산형):", round(KL_discrete, 2)))
 ```
@@ -6956,7 +6834,7 @@ print(paste("KL 발산 (이산형):", round(KL_discrete, 2)))
 2. 이산형의 경우 빈도로부터 확률을 경험적으로 추정한다.
 3. KL 발산이 두 분포 간의 "통계적 거리"를 어떻게 수치화하는지 확인할 수 있다.
 
-#### 젠센-섀넌 발산 
+#### 젠센-섀넌 발산
 
 젠센-섀넌(Jensen-Shannon, JS) 발산은 두 확률분포 간의 유사도를 측정하는 대칭적이고 유계된(bounded) 척도이다. [쿨백-라이블러 발산(KL)으로부터 도출되었지만 혼합 분포를 도입하여 KL 발산의 비대칭성과 비유계성 문제를 해결한다.
 
@@ -6976,10 +6854,10 @@ $$
  D_{JS}(P \| Q) = D_{JS}(Q \| P)
  $$
 
-- 유계성 (Boundedness): 
+- 유계성 (Boundedness):
  - 밑이 2인 로그를 사용할 때:
 $$
- D_{JS} \in 
+ D_{JS} \in
  $$
 
  - 자연로그(밑이 $e$)를 사용할 때:
@@ -6989,16 +6867,15 @@ $$
 
 - 해석 용이성: JS 발산은 혼합 분포 $M$에서 $P$ 또는 $Q$로 이동할 때의 평균 정보 획득량을 측정한다. 유계된 범위를 가지므로 데이터셋 간의 비교가 용이하다.
 
-
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(philentropy)
 
 예제 1: 연속형의 경우
 X_continuous <- 1:10
 Y_continuous <- 1:20
 
-## JS 발산 계산 (밑 2인 로그 사용)
+# JS 발산 계산 (밑 2인 로그 사용)
 JS_continuous <- JSD(rbind(X_continuous, Y_continuous), unit = "log2")
 print(paste("JS 발산 (연속형):", round(JS_continuous, 2)))
 
@@ -7009,17 +6886,16 @@ X_continuous와 Y_continuous는 연속분포를 나타냅니다.
 X_discrete <- c(5, 10, 15, 20)  # 관측 빈도
 Y_discrete <- c(20, 15, 10, 5)  # 관측 빈도
 
-## 경험적 확률 추정을 통한 JS 발산 계산
+# 경험적 확률 추정을 통한 JS 발산 계산
 JS_discrete <- JSD(rbind(X_discrete, Y_discrete), est.prob = "empirical")
 print(paste("JS 발산 (이산형):", round(JS_discrete, 2)))
 ```
 
 발산을 계산하기 전에 확률이 경험적으로 추정된다.
 
-#### 헬링거 거리 
+#### 헬링거 거리
 
 헬링거 거리(Hellinger distance)는 두 확률분포 간의 유사도를 측정하는 유계되고 대칭적인 거리 척도이다. 통계학과 머신러닝에서 두 분포가 얼마나 "가까운지"를 수치화하는 데 널리 사용되며 0(동일한 분포)부터 1(완전히 분리된 분포) 사이의 값을 갖는다.
-
 
 수학적 정의
 
@@ -7050,14 +6926,13 @@ $$
 
 2. 유계성:
 $$
- H(P, Q) \in 
+ H(P, Q) \in
  $$
 
  - $H = 0$: 두 분포가 동일함 ($P(x) = Q(x)$).
  - $H = 1$: 두 분포가 겹치지 않음 ($P(x) \neq Q(x)$).
 
 3. 해석 용이성: 척도 불변 측도를 제공하므로 다양한 맥락에서 분포를 비교하기에 적합하다.
-
 
 헬링거 거리의 주요 활용:
 
@@ -7066,37 +6941,35 @@ $$
 - 베이즈 분석: 사전분포와 사후분포 간의 차이 정량화.
 - 경제학 및 생태학: 소득 분포, 종 풍부도, 지리적 데이터의 비유사도 측정.
 
-
 ```r
 library(philentropy)
 
-## 예제 1: 이산분포에 대한 헬링거 거리 계산
+# 예제 1: 이산분포에 대한 헬링거 거리 계산
 P_discrete <- c(0.1, 0.2, 0.3, 0.4)  # 정규화된 확률
 Q_discrete <- c(0.3, 0.3, 0.2, 0.2)  # 정규화된 확률
 
-## 헬링거 거리 계산
+# 헬링거 거리 계산
 hellinger_discrete <-
     distance(rbind(P_discrete, Q_discrete), method = "hellinger")
 print(paste("헬링거 거리 (이산형):", round(hellinger_discrete, 4)))
 
-## 예제 2: 경험분포에 대한 헬링거 거리 계산
+# 예제 2: 경험분포에 대한 헬링거 거리 계산
 P_empirical <- c(10, 20, 30, 40)  # 분포 P의 빈도
 Q_empirical <- c(30, 30, 20, 20)  # 분포 Q의 빈도
 
-## 빈도를 확률로 정규화
+# 빈도를 확률로 정규화
 P_normalized <- P_empirical / sum(P_empirical)
 Q_normalized <- Q_empirical / sum(Q_empirical)
 
-## 헬링거 거리 계산
+# 헬링거 거리 계산
 hellinger_empirical <-
     distance(rbind(P_normalized, Q_normalized), method = "hellinger")
 print(paste("헬링거 거리 (경험적):", round(hellinger_empirical, 4)))
 ```
 
-#### 바타차리야 거리 
+#### 바타차리야 거리
 
 바타차리야 거리(Bhattacharyya Distance)는 두 확률분포 간의 유사도 또는 중첩(overlap) 정도를 정량화하는 통계적 측도이다. 패턴 인식, 신호 처리, 통계학에서 두 분포가 얼마나 밀접하게 관련되어 있는지 평가하는 데 흔히 사용된다. 이산분포와 연속분포를 모두 비교하는 데 특히 효과적이다.
-
 
 두 확률분포 $P$와 $Q$ 사이의 바타차리야 거리는 다음과 같이 정의된다.
 
@@ -7114,7 +6987,6 @@ $$
 
 - $P(x)$와 $Q(x)$는 분포 $P$와 $Q$의 확률밀도 또는 확률이다.
 - $\int \sqrt{P(x) Q(x)} dx$ 항을 바타차리야 계수(Bhattacharyya coefficient)라고 한다.
-
 
 주요 특성
 
@@ -7137,7 +7009,6 @@ $$
  H(P, Q) = \sqrt{1 - \sum_x \sqrt{P(x) Q(x)}}
  $$
 
-
 바타차리야 거리의 주요 응용:
 
 1. 분류: 머신러닝에서 특징 분포 간의 유사도 측정.
@@ -7145,21 +7016,20 @@ $$
 3. 영상 처리: 픽셀 강도 분포 또는 색상 히스토그램 비교.
 4. 경제학 및 생태학: 소득 분포 또는 생물 종 풍부도의 유사도 평가.
 
-
 예제 1: 이산분포
 
 ```r
-## 두 이산 확률분포 정의
+# 두 이산 확률분포 정의
 P_discrete <- c(0.1, 0.2, 0.3, 0.4)  # 정규화된 확률
 Q_discrete <- c(0.3, 0.3, 0.2, 0.2)  # 정규화된 확률
 
-## 바타차리야 계수 계산
+# 바타차리야 계수 계산
 bhattacharyya_coefficient <- sum(sqrt(P_discrete * Q_discrete))
 
-## 바타차리야 거리 계산
+# 바타차리야 거리 계산
 bhattacharyya_distance <- -log(bhattacharyya_coefficient)
 
-## 결과 출력
+# 결과 출력
 print(paste(
     "Bhattacharyya Coefficient:",
     round(bhattacharyya_coefficient, 4)
@@ -7177,29 +7047,29 @@ print(paste(
 연속분포의 경우, 아래 히스토그램 기반 예시처럼 수치 적분 또는 이산화를 통해 바타차리야 거리를 근사할 수 있다.
 
 ```r
-## 두 연속분포 생성
+# 두 연속분포 생성
 set.seed(1)
 P_continuous <-
     rnorm(1000, mean = 0, sd = 1)  # 표준정규분포
 Q_continuous <-
     rnorm(1000, mean = 1, sd = 1)  # 평균이 1인 정규분포
 
-## 확률 근사를 위한 히스토그램 생성
+# 확률 근사를 위한 히스토그램 생성
 hist_P <- hist(P_continuous, breaks = 50, plot = FALSE)
 hist_Q <- hist(Q_continuous, breaks = 50, plot = FALSE)
 
-## 히스토그램 빈도를 확률로 정규화
+# 히스토그램 빈도를 확률로 정규화
 prob_P <- hist_P$counts / sum(hist_P$counts)
 prob_Q <- hist_Q$counts / sum(hist_Q$counts)
 
-## 바타차리야 계수 계산
+# 바타차리야 계수 계산
 bhattacharyya_coefficient_continuous <- sum(sqrt(prob_P * prob_Q))
 
-## 바타차리야 거리 계산
+# 바타차리야 거리 계산
 bhattacharyya_distance_continuous <-
     -log(bhattacharyya_coefficient_continuous)
 
-## 결과 출력
+# 결과 출력
 print(paste(
     "Bhattacharyya Coefficient (Continuous):",
     round(bhattacharyya_coefficient_continuous, 4)
@@ -7218,10 +7088,9 @@ print(paste(
 2. 연속형의 경우:
  1. 분포를 히스토그램으로 이산화하여 바타차리야 계수와 거리를 근사한다.
 
-#### 바서슈타인 거리 
+#### 바서슈타인 거리
 
 어스 무버스 거리(Earth Mover's Distance, EMD)로도 알려진 바서슈타인 거리(Wasserstein distance)는 두 확률분포 간의 유사도를 측정하는 기하학적 척도이다. 하나의 분포를 다른 분포로 변환하는 데 필요한 "최소 비용"을 수치화하므로 연속형 데이터와 기하학적 구조가 중요한 응용 분야에 특히 적합하다.
-
 
 수학적 정의
 
@@ -7245,49 +7114,46 @@ $$
 
 이는 "단위 질량"이 이동해야 하는 거리에 비례하여 비용이 발생할 때, 분포 $P$를 $Q$로 변환하는 최소 비용을 나타낸다.
 
-
 주요 특성
 
 - 해석 용이성: 한 분포를 다른 분포로 변형하는 데 필요한 "노력(effort)"을 나타낸다.
 - 거리(Metric) 성질: 바서슈타인 거리는 대칭성, 비음수성, 삼각부등식을 포함한 엄격한 거리의 성질을 모두 만족한다.
 - 유연성: 경험분포와 연속분포를 모두 원활하게 처리할 수 있다.
 
-
 바서슈타인 거리의 주요 활용:
 
-1. 머신러닝: 
+1. 머신러닝:
  - Wasserstein GAN과 같은 생성 모델 학습.
  - 온라인 시스템에서의 데이터 드리프트 모니터링.
-2. 통계학: 
+2. 통계학:
  - 관측 데이터로부터 도출된 경험분포 간의 비교.
  - 분포 이동 하에서의 강건성 검정.
-3. 경제학: 
+3. 경제학:
  - 소득 또는 부의 분포 불평등 정량화.
-4. 영상 처리: 
+4. 영상 처리:
  - 이미지 분포 간의 구조적 차이 측정.
-
 
 ```r
 library(transport)
 library(twosamples)
 
-## 예제 1: 1차원 바서슈타인 거리 계산
+# 예제 1: 1차원 바서슈타인 거리 계산
 set.seed(1)
-## 표준정규분포 표본 생성
+# 표준정규분포 표본 생성
 dist_1 <- rnorm(100)
-## 평균이 1로 이동한 표본 생성
+# 평균이 1로 이동한 표본 생성
 dist_2 <- rnorm(100, mean = 1)     
 
-## 바서슈타인 거리 계산
+# 바서슈타인 거리 계산
 wass_distance <- wasserstein1d(dist_1, dist_2)
 print(paste("1차원 바서슈타인 거리:", round(wass_distance, 4)))
 
-## 예제 2: 통계량으로서의 바서슈타인 지표
+# 예제 2: 통계량으로서의 바서슈타인 지표
 set.seed(1)
 wass_stat_value <- wass_stat(dist_1, dist_2)
 print(paste("바서슈타인 통계량:", round(wass_stat_value, 4)))
 
-## 예제 3: 바서슈타인 검정 (순열 기반 2표본 검정)
+# 예제 3: 바서슈타인 검정 (순열 기반 2표본 검정)
 set.seed(1)
 wass_test_result <- wass_test(dist_1, dist_2)
 print(wass_test_result)
@@ -7297,10 +7163,9 @@ print(wass_test_result)
 - 예제 2는 통계적 지표로서의 바서슈타인 거리를 계산한다.
 - 예제 3은 바서슈타인 지표를 사용한 순열 기반(permutation-based) 2표본 검정을 수행한다.
 
-#### 에너지 거리 
+#### 에너지 거리
 
 에너지 거리(Energy Distance)는 두 확률분포 간의 유사도를 정량화하는 통계적 거리 지표이다. 특히 다차원(고차원) 분포를 비교하는 데 매우 효과적이다.
-
 
 두 분포 $P$와 $Q$ 사이의 에너지 거리는 다음과 같이 정의된다.
 
@@ -7325,7 +7190,6 @@ $$
 - $m$과 $n$은 각각 분포 $P$와 $Q$의 표본 크기이다.
 - $X_i$와 $Y_j$는 $P$와 $Q$의 표본 관측치이다.
 
-
 주요 특성
 
 1. 거리(Metric) 성질: 대칭성, 비음수성, 삼각부등식을 모두 만족한다.
@@ -7338,7 +7202,6 @@ $$
  - 값이 클수록 비유사도가 큼.
 3. 다차원 데이터에 대한 효과성: 전통적인 지표들과 달리 고차원 공간에서도 매우 안정적으로 작동한다.
 
-
 에너지 거리의 주요 활용:
 
 1. 가설검정: 두 다차원 분포가 동일한지 검정.
@@ -7346,33 +7209,32 @@ $$
 3. 군집화: 다차원 데이터에서 군집 간의 비유사도 측정.
 4. 변수 선택: 서로 다른 클래스 간의 변수 분포를 비교하여 판별력 평가.
 
-
 예제 1: 두 분포의 비교
 
 ```r
-## 'energy' 패키지 로드
+# 'energy' 패키지 로드
 library(energy)
 
-## 두 다차원 표본 분포 생성
+# 두 다차원 표본 분포 생성
 set.seed(1)
 X <- matrix(rnorm(1000, mean = 0, sd = 1), ncol = 2)  # 분포 P
 Y <- matrix(rnorm(1000, mean = 1, sd = 1), ncol = 2)  # 분포 Q
 
-## X와 Y를 결합하고 집단 식별자 생성
+# X와 Y를 결합하고 집단 식별자 생성
 combined <- rbind(X, Y)
 groups <- c(rep(1, nrow(X)), rep(2, nrow(Y)))
 
-## 에너지 거리 계산
+# 에너지 거리 계산
 energy_dist <- edist(combined, sizes = table(groups))
 
-## 에너지 거리 출력
+# 에너지 거리 출력
 print(paste("에너지 거리:", round(energy_dist, 4)))
 ```
 
 예제 2: 분포 동일성을 위한 에너지 검정
 
 ```r
-## 에너지 검정 수행
+# 에너지 검정 수행
 energy_test <-
     eqdist.etest(rbind(X, Y), sizes = c(nrow(X), nrow(Y)), R = 999)
 print(energy_test)
@@ -7389,10 +7251,9 @@ print(energy_test)
 2. 비모수적 성질: 분포의 특정 형태에 대해 가정을 하지 않는다.
 3. 강건성: 복잡한 데이터 구조에서도 효과적이다.
 
-#### 전변동 거리 
+#### 전변동 거리
 
 전변동 거리(Total Variation Distance, TV 거리)는 두 확률분포 간의 최대 확률 질량 차이를 측정하는 지표이다. 확률론, 통계학, 머신러닝에서 두 분포가 얼마나 다른지 수치화하는 데 널리 사용된다.
-
 
 두 확률분포 $P$와 $Q$ 사이의 전변동 거리는 다음과 같이 정의된다.
 
@@ -7415,7 +7276,7 @@ $$
 
 1. 값의 범위:
 $$
- D_{TV}(P, Q) \in 
+ D_{TV}(P, Q) \in
  $$
 
  - $D_{TV} = 0$: 두 분포가 동일함 ($P = Q$).
@@ -7428,22 +7289,20 @@ $$
 
 3. 해석 용이성: $D_{TV}(P, Q)$는 $P$를 $Q$로 변환하기 위해 이동시켜야 하는 최대 확률 질량을 나타낸다.
 
-
 전변동 거리의 주요 활용:
 
 1. 가설검정: 관측 분포와 기대 분포 간의 차이 정량화.
 2. 머신러닝: 예측 분포와 실제 분포 간의 유사도 평가.
 3. 정보이론: 통신 및 암호학과 같은 환경에서 분포 비교.
 
-
 예제 1: 이산분포
 
 ```r
-## 두 이산 확률분포 정의
+# 두 이산 확률분포 정의
 P_discrete <- c(0.1, 0.2, 0.3, 0.4)  # 정규화된 확률
 Q_discrete <- c(0.3, 0.3, 0.2, 0.2)  # 정규화된 확률
 
-## 전변동 거리 계산
+# 전변동 거리 계산
 tv_distance <- sum(abs(P_discrete - Q_discrete)) / 2
 print(paste("전변동 거리 (이산형):", round(tv_distance, 4)))
 ```
@@ -7453,22 +7312,22 @@ print(paste("전변동 거리 (이산형):", round(tv_distance, 4)))
 연속분포의 경우 히스토그램 이산화나 수치 적분을 통해 전변동 거리를 근사할 수 있다.
 
 ```r
-## 두 연속분포 생성
+# 두 연속분포 생성
 set.seed(1)
 P_continuous <-
     rnorm(1000, mean = 0, sd = 1)  # 표준정규분포
 Q_continuous <-
     rnorm(1000, mean = 1, sd = 1)  # 평균이 1인 정규분포
 
-## 확률 근사를 위한 히스토그램 생성
+# 확률 근사를 위한 히스토그램 생성
 hist_P <- hist(P_continuous, breaks = 50, plot = FALSE)
 hist_Q <- hist(Q_continuous, breaks = 50, plot = FALSE)
 
-## 히스토그램 빈도를 확률로 정규화
+# 히스토그램 빈도를 확률로 정규화
 prob_P <- hist_P$counts / sum(hist_P$counts)
 prob_Q <- hist_Q$counts / sum(hist_Q$counts)
 
-## 전변동 거리 계산
+# 전변동 거리 계산
 tv_distance_continuous <- sum(abs(prob_P - prob_Q)) / 2
 print(paste(
     "전변동 거리 (연속형 근사):",
@@ -7523,15 +7382,13 @@ print(paste(
 
 ##### : 거리 지표 요약표
 
-
 <!-- ========================================= -->
 <!-- Chapter: 04.05-likelihood-inference.Rmd -->
 <!-- ========================================= -->
 
+## 우도와 추론 이론
 
-## 우도와 추론 이론 
-
-본 장의 앞선 절들에서는 추론을 다소 실무적(operational) 방식으로 다루었다. 가설을 설정하고, 검정통계량을 계산하며 이를 기준 분포와 비교하고, 신뢰구간을 보고하는 방식이었다. 이러한 절차는 유용하지만 더 근본적인 질문을 남긴다. 왜 특정 추정량이 데이터를 요약하는 올바른 방법이며 그 표준오차는 어디에서 비롯되는 것일까? 본 절에서는 개념적 기초로 돌아가 이를 살펴본다. 먼저 데이터가 어떻게 생성되었는지를 명시적으로 설명하는 통계 모델(statistical model)을 도입하고 세 가지 고전적 추론 이론인 우도(likelihood), 베이즈(Bayesian), 네이만-피어슨(Neyman-Pearson) 접근법을 제시한다. 그런 다음 우도 접근법을 상세히 전개하여 최대우도추정법(Maximum Likelihood Estimation, MLE), 그 표본추출 특성, 그리고 본서 전반에서 활용하는 곡률 기반 표준오차(curvature-based standard errors)를 도출한다. 본 절의 전개는 king1998unifying 의 통합적 관점과 casella2002statistical 및 wasserman2004all 의 교과서적 구성을 따른다.
+본 장의 앞선 절들에서는 추론을 다소 실무적(operational) 방식으로 다루었다. 가설을 설정하고 검정통계량을 계산하며 이를 기준 분포와 비교하고 신뢰구간을 보고하는 방식이었다. 이러한 절차는 유용하지만 더 근본적인 질문을 남긴다. 왜 특정 추정량이 데이터를 요약하는 올바른 방법이며 그 표준오차는 어디에서 비롯되는 것일까? 본 절에서는 개념적 기초로 돌아가 이를 살펴본다. 먼저 데이터가 어떻게 생성되었는지를 명시적으로 설명하는 통계 모델(statistical model)을 도입하고 세 가지 고전적 추론 이론인 우도(likelihood), 베이즈(Bayesian), 네이만-피어슨(Neyman-Pearson) 접근법을 제시한다. 그런 다음 우도 접근법을 상세히 전개하여 최대우도추정법(Maximum Likelihood Estimation, MLE), 그 표본추출 특성, 그리고 본서 전반에서 활용하는 곡률 기반 표준오차(curvature-based standard errors)를 도출한다. 본 절의 전개는 king1998unifying 의 통합적 관점과 casella2002statistical 및 wasserman2004all 의 교과서적 구성을 따른다.
 
 #### 통계 모델
 
@@ -7614,7 +7471,7 @@ $$
 
 여기서 $P(\theta \mid y)$는 사후밀도(posterior density), $P(y \mid \theta)$는 일반 확률(우도에 비례함), 분모는 정규화 상수, $P(\theta)$는 사전밀도(prior density)이다. 사전분포는 베이즈 추론이 우도와 갈라지는 핵심 지점이다. 이는 현재 데이터셋 외부에서 얻은 $\theta$에 대한 증거를 공식화한다. 이는 외부 정보를 추정량에 도입할 수 있다는 점에서 기회인 동시에, 항상 어떤 사전분포를 명시해야 한다는 점에서 요구사항이기도 한다. 베이즈적 관점은 모든 미지의 대상을 결합분포를 갖는 확률변수로 취급하고 관측 데이터를 고정된 것으로 취급하며 조건화와 적분을 통해 추론을 도출한다.
 
-우도와 달리 사후분포는 진정한 확률밀도이므로, 적분을 통해 $\theta$에 대한 확률적 진술을 직접 도출할 수 있다. 관련 영역에서 사전분포가 평탄할 때($P(\theta) \propto 1$), 사후분포와 우도는 일치한다. 두 이론 간의 철학적 간극은 크지만 희소한 데이터를 사용하는 예측 문제처럼 사전분포가 실질적인 비중을 갖지 않는 한 실무적 차이는 종종 작다. 무정보(diffuse) 사전분포는 수치적 안정성과 식별력을 향상시키는 경향이 있으므로, 실질적인 결론이 우도 기반 결과와 일치하더라도 베이즈 계산이 더 원활하게 수행될 수 있다. 실용적인 경험칙은 더 단순한 우도 접근법으로 시작하고 외부 정보나 계산 구조상 이점이 있을 때 베이즈 체계를 채택하는 것이다.
+우도와 달리 사후분포는 진정한 확률밀도이므로 적분을 통해 $\theta$에 대한 확률적 진술을 직접 도출할 수 있다. 관련 영역에서 사전분포가 평탄할 때($P(\theta) \propto 1$), 사후분포와 우도는 일치한다. 두 이론 간의 철학적 간극은 크지만 희소한 데이터를 사용하는 예측 문제처럼 사전분포가 실질적인 비중을 갖지 않는 한 실무적 차이는 종종 작다. 무정보(diffuse) 사전분포는 수치적 안정성과 식별력을 향상시키는 경향이 있으므로 실질적인 결론이 우도 기반 결과와 일치하더라도 베이즈 계산이 더 원활하게 수행될 수 있다. 실용적인 경험칙은 더 단순한 우도 접근법으로 시작하고 외부 정보나 계산 구조상 이점이 있을 때 베이즈 체계를 채택하는 것이다.
 
 ##### 네이만-피어슨 이론
 
@@ -7654,7 +7511,7 @@ $$
 \ln L(\beta \mid y) = \ln k(y) - \frac{n}{2}\ln(2\pi) - \frac{1}{2}\sum_{i=1}^{n}(y_i - \beta)^2 \;\doteq\; -\frac{1}{2}\sum_{i=1}^{n}(y_i - \beta)^2,
 $$
 
-여기서 $\doteq$는 덧셈 상수를 제외하고 같음을 의미한다. 로그우도를 극대화하는 것은 편차 제곱합을 최소화하는 것을 의미하므로, MLE는 표본평균 $\hat{\beta} = \bar{y}$가 된다.
+여기서 $\doteq$는 덧셈 상수를 제외하고 같음을 의미한다. 로그우도를 극대화하는 것은 편차 제곱합을 최소화하는 것을 의미하므로 MLE는 표본평균 $\hat{\beta} = \bar{y}$가 된다.
 
 극대화 해가 닫힌 형태(closed form)로 구해지지 않을 때는 가능한 경우 로그우도의 도함수를 0으로 놓고 풀어 해석적으로 구한다.
 
@@ -7668,7 +7525,7 @@ $$
 set.seed(123)
 y <- rnorm(50, mean = 2, sd = 1)
 
-## 상수항을 제외한 로그우도 (Log-likelihood up to an additive constant)
+# 상수항을 제외한 로그우도 (Log-likelihood up to an additive constant)
 loglik <- function(beta, y) {
     -0.5 * sum((y - beta)^2)
 }
@@ -7680,7 +7537,7 @@ plot(beta_grid, ll_values, type = "l", lwd = 2,
      xlab = expression(beta), ylab = "Log-likelihood")
 abline(v = mean(y), lty = 2)
 
-## 그리드 상의 최적화 값이 표본평균과 일치함
+# 그리드 상의 최적화 값이 표본평균과 일치함
 beta_grid[which.max(ll_values)]
 mean(y)
 ```
@@ -7711,7 +7568,7 @@ abline(v = true_mu, col = "grey50")
 legend("topright", legend = paste0("n = ", sample_sizes),
        lwd = 2, lty = 1:3, bty = "n")
 
-## MLE의 분산은 대략 1/n에 비례하여 감소함
+# MLE의 분산은 대략 1/n에 비례하여 감소함
 sapply(draws, var)
 ```
 
@@ -7763,12 +7620,12 @@ y <- rnorm(80, mean = 5, sd = 2)
 n <- length(y)
 sigma2 <- var(y)
 
-## 평균의 MLE에 대한 곡률 기반 분산:
-## beta에 대한 로그우도의 2차 도함수는 -n / sigma2
+# 평균의 MLE에 대한 곡률 기반 분산:
+# beta에 대한 로그우도의 2차 도함수는 -n / sigma2
 V_hat <- 1 / (n / sigma2)
 se_curvature <- sqrt(V_hat)
 
-## 교과서의 표본평균 표준오차 공식과 비교
+# 교과서의 표본평균 표준오차 공식과 비교
 se_textbook <- sqrt(sigma2) / sqrt(n)
 
 c(curvature = se_curvature, textbook = se_textbook)
@@ -7786,10 +7643,10 @@ n <- length(y)
 beta_hat <- mean(y)
 V_hat <- var(y) / n
 
-## MLE의 점근적 표본분포로부터 난수 추출
+# MLE의 점근적 표본분포로부터 난수 추출
 sims <- rnorm(5000, mean = beta_hat, sd = sqrt(V_hat))
 
-## 점추정치 및 시뮬레이션 기반 95% 신뢰구간
+# 점추정치 및 시뮬레이션 기반 95% 신뢰구간
 c(estimate = beta_hat,
   lower = quantile(sims, 0.025),
   upper = quantile(sims, 0.975))
@@ -7798,8 +7655,8 @@ c(estimate = beta_hat,
 모수가 유계이거나 제약이 있는 모델의 경우, 수치 최적화 알고리즘이 더 안정적으로 작동하고 중심극한정리가 더 빨리 적용되도록 최적화 전에 제약이 없는 척도로 재모수화하는 것이 일반적이다. 예를 들어 분산 모수 $\sigma > 0$는 $\sigma = e^{\eta}$로 나타내어 제약이 없는 $\eta$를 직접 최적화할 수 있다. 다음 개요는 정규 선형 모델에 대한 사용자 정의 로그우도를 작성하고 범용 최적화 함수로 극대화하는 방법을 보여준다. 이는 설계 행렬과 결과변수의 입력에 의존하므로 실행되지 않음(`eval=FALSE`)으로 설정되어 있다.
 
 ```r
-## 정규 선형 모델에 대한 음의 로그우도(Negative log-likelihood),
-## 제약 없는 최적화를 위해 sigma를 exp(eta)로 재모수화함
+# 정규 선형 모델에 대한 음의 로그우도(Negative log-likelihood),
+# 제약 없는 최적화를 위해 sigma를 exp(eta)로 재모수화함
 neg_loglik <- function(par, X, y) {
     X <- cbind(1, X)
     k <- ncol(X)
@@ -7810,11 +7667,11 @@ neg_loglik <- function(par, X, y) {
         sum(resid^2) / (2 * sigma^2)
 }
 
-## 우도 극대화 (음의 로그우도 최소화)
+# 우도 극대화 (음의 로그우도 최소화)
 fit <- optim(par = rep(0, ncol(X) + 2), fn = neg_loglik,
              X = X, y = y, hessian = TRUE)
 
-## 곡률 기반 분산-공분산 행렬: 헤시안(Hessian) 행렬의 역행렬
+# 곡률 기반 분산-공분산 행렬: 헤시안(Hessian) 행렬의 역행렬
 V_hat <- solve(fit$hessian)
 ```
 
@@ -7824,14 +7681,11 @@ V_hat <- solve(fit$hessian)
 <!-- Chapter: 04.1-part-Regression.Rmd -->
 <!-- ========================================= -->
 
-
 # II. 회귀 분석
-
 
 <!-- ========================================= -->
 <!-- Chapter: 05-linear-regression.Rmd -->
 <!-- ========================================= -->
-
 
 ## 선형회귀
 
@@ -7877,7 +7731,6 @@ $$Y = \beta_0 + \beta_1 X + \epsilon,$$
 
 인과관계를 확립하려면 통제된 실험(controlled experiments), 도구변수 기법(instrumental variables), 또는 면밀한 관찰 연구 설계(observational study designs)와 같은 추가적인 절차가 필요하다. 선형회귀의 세부 내용을 다루면서 이 구분을 다시 짚어보고 인과관계를 추론할 수 있는 상황과 그렇지 않은 상황을 강조할 것이다.
 
-
 추정량이란 무엇인가?
 
 회귀분석의 핵심에는 데이터를 사용하여 모집단 또는 모델의 알려지지 않은 특성을 규명하는 과정인 추정(estimation)이 있다.
@@ -7890,7 +7743,6 @@ $$Y = \beta_0 + \beta_1 X + \epsilon,$$
  - 모수 추정 → 모수적 모델(Parametric models: 유한한 수의 모수, 예: 회귀 계수).
 - 함수(Functions): 고정된 함수 형태를 가정하지 않고 모델링되는 데이터 내의 미지의 관계나 패턴.
  - 함수 추정 → 비모수적 모델(Non-parametric models: 고정된 모수 개수가 아닌 형태나 추세에 초점).
-
 
 ### 추정량의 유형
 
@@ -7905,7 +7757,6 @@ $$Y = \beta_0 + \beta_1 X + \epsilon,$$
  비모수적 추정은 변수 간 관계에 대한 특정한 함수 형태를 가정하지 않는다. 대신 데이터로부터 직접 패턴이나 추세를 추정하는 데 초점을 맞춘다. 예를 들어 선형이나 2차 관계를 강제하지 않고 산점도 평활화(scatterplot smoothing) 기법을 사용하여 광고비 지출에 따라 매출이 어떻게 변하는지 시각화하는 경우가 이에 해당한다.
 
 이 두 범주는 통계 분석의 근본적인 절충(trade-off)을 반영한다. 모수적 모델은 대체로 더 단순하고 해석하기 쉽지만 강한 가정이 필요한 반면, 비모수적 모델은 더 유연하지만 더 많은 데이터와 계산 자원이 필요할 수 있다.
-
 
 ### 추정량의 바람직한 성질
 
@@ -7927,12 +7778,11 @@ $$Y = \beta_0 + \beta_1 X + \epsilon,$$
  - 최소자승법(Ordinary Least Squares)은 가우스-마르코프 정리(Gauss-Markov Theorem)에 의해 최량선형불편추정량(Best Linear Unbiased Estimator, BLUE)이 되므로 효율적이다.
  - 특정한 분포 가정(예: 정규성)을 만족하는 추정량의 경우, 최대우도추정량(Maximum Likelihood Estimator)은 점근적 효율성(asymptotically efficient)을 가진다. 즉, 표본 크기가 커짐에 따라 가능한 가장 작은 분산을 달성한다.
 
-
 이러한 성질들이 중요한 이유
 
 이러한 성질들을 이해하는 것은 우리가 추정에 사용하는 방법들이 신뢰할 수 있고 정밀하며 강건함을 보장하기 때문에 매우 중요하다. 회귀 모델의 계수를 추정하든 데이터에서 복잡한 패턴을 발견하든, 이러한 성질들은 통계적 추론과 의사결정의 기초를 제공한다.
 
-추정량이 무엇인지, 마주하게 될 추정량의 유형, 그리고 이들의 바람직한 성질을 확립했으므로, 이제 이러한 개념들이 선형회귀의 중추인 최소자승법(Ordinary Least Squares)에 구체적으로 어떻게 적용되는지 살펴본다.
+추정량이 무엇인지, 마주하게 될 추정량의 유형, 그리고 이들의 바람직한 성질을 확립했으므로 이제 이러한 개념들이 선형회귀의 중추인 최소자승법(Ordinary Least Squares)에 구체적으로 어떻게 적용되는지 살펴본다.
 
 | 추정 방법 | 주요 가정 | 장점 | 한계점 |
 |---|---|---|---|
@@ -7945,11 +7795,9 @@ $$Y = \beta_0 + \beta_1 X + \epsilon,$$
 
 : 회귀분석에서의 추정 방법 비교
 
-
 ### 최소자승법
 
 최소자승법(Ordinary Least Squares, OLS)은 통계 모델링의 중추이자, 변수 간 관계를 이해하기 위한 출발점 역할을 하는 매우 기초적인 방법론이다. 매출 예측, 경제 동향 추정, 과학 연구에서의 패턴 발견 등 어떤 분야에서든 OLS는 중요한 도구로 남아 있다. OLS의 매력은 단순성에 있다. OLS는 관측값과 예측값 사이의 제곱 차이를 최소화함으로써 반응변수와 하나 이상의 예측변수 간의 관계를 모델링한다.
-
 
 OLS가 작동하는 이유: 선형 및 비선형 관계
 
@@ -7966,7 +7814,6 @@ OLS는 $X$가 주어졌을 때 $Y$의 기댓값을 나타내는 조건부 기댓
 다시 말해 회귀분석은 단순한 "선형" 관계만을 위한 도구가 아니라, 복잡하고 불완전한 현실 세계의 데이터에 놀라울 정도로 잘 적응하는 핵심 도구이다.
 
 <!-- **[참고] 그림을 불러올 수 없습니다: meme linear regerssion**{width="80%"} -->
-
 
 #### 단순회귀(기본) 모델
 
@@ -8013,7 +7860,6 @@ $$
 
 $\text{Cov}(\epsilon_i, \epsilon_j) = 0$이므로 관측치 간의 결과는 독립적이다. 따라서 $X$가 조건부로 주어졌을 때 $Y_i$와 $Y_j$ 역시 서로 무상관(uncorrelated)이다.
 
-
 ##### 최소자승법에서의 추정
 
 OLS의 목표는 반응변수 $Y$와 독립변수 $X$ 사이의 관계를 가장 잘 설명하는 회귀 모수($\beta_0, \beta_1$)를 추정하는 것이다. 이를 달성하기 위해 관측값 $Y_i$와 모델에 의해 예측된 기댓값 사이의 편차 제곱합을 최소화한다.
@@ -8052,13 +7898,11 @@ $$
 
 절편은 회귀직선이 데이터의 중심점을 지나도록 정렬함으로써 결정된다.
 
-
 추정량에 담긴 직관
 
 - $b_1$ (기울기): $X$가 1단위 증가할 때 $Y$의 평균 변화량을 측정한다. 이 공식은 평균으로부터의 편차를 사용하여 $X$와 $Y$의 결합 변동성(joint variability)을 포착한다.
 
 - $b_0$ (절편): 회귀직선이 데이터 포인트들의 중심점인 $(\bar{X}, \bar{Y})$를 반드시 지나도록 보장하여 모델을 관측 데이터의 중심에 고정시킨다.
-
 
 동일하게 이 모수들을 공분산 형태로 표현할 수도 있다.
 
@@ -8095,7 +7939,6 @@ $$ \beta_0 = E[Y_i] - \beta_1 E(X_i) $$
 
 최소자승 추정량($b_0, b_1$)의 성질은 이들의 통계적 거동에 기초하여 유도된다. 이러한 성질들은 추정값의 정확성, 변동성 및 신뢰성에 대한 통찰을 제공한다.
 
-
 ###### OLS 추정량의 기댓값
 
 OLS 추정량 $b_0$(절편)과 $b_1$(기울기)은 불편추정량이다. 즉, 이들의 기댓값은 참된 모집단 모수와 일치한다:
@@ -8121,7 +7964,6 @@ $$
 
 따라서 $b_0$와 $b_1$은 각각의 모집단 모수 $\beta_0$와 $\beta_1$에 대한 불편추정량이다.
 
-
 ###### OLS 추정량의 분산
 
 OLS 추정량의 변동성은 예측변수 $X$의 산포도(spread)와 오차 분산 $\sigma^2$에 따라 결정된다. 분산은 다음과 같이 주어진다:
@@ -8143,7 +7985,6 @@ $$
 - $X_i$ 값들이 평균 $\bar{X}$ 주변에 널리 퍼져 있다면, 관측치 수가 증가함에 따라 $\text{Var}(b_1) \to 0$이 된다.
 - $X_i$ 값들이 적절히 선택된다면(즉, 모두 평균 근처에만 몰려 있지 않다면), $n$이 증가함에 따라 $\text{Var}(b_0) \to 0$이 된다.
 
-
 ##### 평균제곱오차
 
 평균제곱오차(Mean Square Error, MSE)는 모델의 평균 잔차(오차) 제곱을 정량화한다:
@@ -8159,7 +8000,6 @@ MSE의 기댓값은 오차 분산과 같다(즉, 오차 분산 $\sigma^2$의 불
 $$
 E(MSE) = \sigma^2.
 $$
-
 
 ##### OLS 계수의 분산 추정
 
@@ -8188,7 +8028,6 @@ E(s^2(b_0)) &= \text{Var}(b_0).
 \end{aligned}
 $$
 
-
 이러한 성질들이 갖는 의미
 
 1. 불편성: $b_0$와 $b_1$의 불편성은 평균적으로 회귀 모델이 모집단의 실제 관계를 정확하게 반영함을 보장한다.
@@ -8216,7 +8055,6 @@ $$
 - $e_i$는 $\epsilon_i = Y_i - E(Y_i)$의 추정치이다.
 - $\beta_0$와 $\beta_1$의 참값을 알 수 없기 때문에 $\epsilon_i$는 항상 미지의 상태로 남는다.
 
-
 ###### 잔차의 주요 성질
 
 잔차는 OLS 추정 과정과 일치하는 몇 가지 수학적 성질을 갖는다:
@@ -8238,7 +8076,6 @@ $$
  $$
 
  이는 OLS가 $X$축이 아닌 $Y$축을 따라 잔차의 제곱 편차를 최소화한다는 사실을 반영한다.
-
 
 ###### 잔차의 기댓값
 
@@ -8263,7 +8100,6 @@ $$
 
 이러한 성질들은 잔차가 예측변수나 적합값에 대한 체계적인 정보를 포함하지 않음을 보여주며 모델이 기저 관계를 효과적으로 포착했음을 나타낸다.
 
-
 ###### 잔차의 실무적 중요성
 
 1. 모델 진단(Model Diagnostics):\
@@ -8279,14 +8115,12 @@ $$
 
 통계적 추론(Inference)을 통해 우리는 회귀 모수($\beta_0, \beta_1$)와 예측값($Y_h$)에 대한 확률론적 서술을 할 수 있다. 유효한 추론을 수행하기 위해서는 오차의 분포에 대한 특정 가정이 필요하다.
 
-
 ##### 정규성 가정
 
 - OLS 추정 자체에는 정규성 가정이 필요하지 않다.
 - 그러나 $\beta_0, \beta_1$ 및 예측값에 대한 가설검정을 수행하거나 신뢰구간을 구축하려면 분포 가정이 필요하다.
 - $\beta_0$와 $\beta_1$에 대한 추론은 중심극한정리(Central Limit Theorem) 덕분에 특히 대규모 표본에서 정규성 위반에 대해 강건(robust)하다.
 - 예측값 $Y_{pred}$에 대한 추론은 정규성 위반에 더 민감하다.
-
 
 정규 오차 모델(normal error model)을 가정할 때, 반응변수 $Y_i$는 다음과 같이 모델링된다:
 
@@ -8301,14 +8135,13 @@ $$
 
 이 모델 하에서 OLS 추정량 $b_0$와 $b_1$의 표본분포(sampling distribution)를 유도할 수 있다.
 
-
 ###### $\beta_1$ (기울기)에 대한 추론
 
 정규 오차 모델 하에서:
 
 1. $b_1$의 표본분포:
 
- $$ 
+ $$
  b_1 \sim N\left(\beta_1, \frac{\sigma^2}{\sum_{i=1}^{n} (X_i - \bar{X})^2}\right).
  $$
 
@@ -8316,7 +8149,7 @@ $$
 
 2. 검정통계량:
 
- $$ 
+ $$
  t = \frac{b_1 - \beta_1}{s(b_1)} \sim t_{n-2},
  $$
 
@@ -8329,10 +8162,9 @@ $$
 
  $\beta_1$에 대한 $(1-\alpha) 100\%$ 신뢰구간은 다음과 같다:
 
- $$ 
+ $$
  b_1 \pm t_{1-\alpha/2; n-2} \cdot s(b_1).
  $$
-
 
 ###### $\beta_0$ (절편)에 대한 추론
 
@@ -8340,13 +8172,13 @@ $$
 
  정규 오차 모델 하에서 $b_0$의 표본분포는 다음과 같다:
 
- $$ 
+ $$
  b_0 \sim N\left(\beta_0, \sigma^2 \left(\frac{1}{n} + \frac{\bar{X}^2}{\sum_{i=1}^{n} (X_i - \bar{X})^2}\right)\right).
  $$
 
 2. 검정통계량:
 
- $$ 
+ $$
  t = \frac{b_0 - \beta_0}{s(b_0)} \sim t_{n-2},
  $$
 
@@ -8359,10 +8191,9 @@ $$
 
  $\beta_0$에 대한 $(1-\alpha) 100\%$ 신뢰구간은 다음과 같다:
 
- $$ 
+ $$
  b_0 \pm t_{1-\alpha/2; n-2} \cdot s(b_0).
  $$
-
 
 ###### 평균 반응값
 
@@ -8388,7 +8219,6 @@ $$
 
 따라서 $\hat{Y}_h$는 $X_h$에서의 평균 반응값에 대한 신뢰할 수 있는 추정치를 제공한다.
 
-
 $\hat{Y}_h$의 분산은 평균 반응값 추정의 불확실성을 반영한다:
 
 $$
@@ -8401,7 +8231,7 @@ $$
 \end{aligned}
 $$
 
-오차항($\epsilon_i$)의 독립성에 의해 $\text{Cov}(\bar{Y}, b_1) = 0$이므로, 분산은 다음과 같이 단순화된다:
+오차항($\epsilon_i$)의 독립성에 의해 $\text{Cov}(\bar{Y}, b_1) = 0$이므로 분산은 다음과 같이 단순화된다:
 
 $$
 \text{Var}(\hat{Y}_h) = \frac{\sigma^2}{n} + (X_h - \bar{X})^2 \frac{\sigma^2}{\sum_{i=1}^{n} (X_i - \bar{X})^2}.
@@ -8419,7 +8249,6 @@ $$
 s^2(\hat{Y}_h) = MSE \left( \frac{1}{n} + \frac{(X_h - \bar{X})^2}{\sum_{i=1}^{n} (X_i - \bar{X})^2} \right).
 $$
 
-
 정규 오차 모델 하에서 $\hat{Y}_h$의 표본분포는 다음과 같다:
 
 $$
@@ -8430,7 +8259,6 @@ $$
 $$
 
 이 결과는 $\hat{Y}_h$가 정규분포를 따르는 확률변수들의 선형 결합이고 그 분산이 $s^2(\hat{Y}_h)$를 사용하여 추정되기 때문에 성립한다.
-
 
 평균 반응값 $E(Y_h)$에 대한 $100(1-\alpha)\%$ 신뢰구간은 다음과 같이 주어진다:
 
@@ -8444,14 +8272,12 @@ $$
 - $s(\hat{Y}_h)$: 평균 반응값의 추정 표준오차,
 - $t_{1-\alpha/2; n-2}$: 자유도 $n-2$인 $t$-분포의 임계값.
 
-
 ###### 새로운 관측값의 예측
 
 회귀분석 결과를 분석할 때 다음 두 가지를 구분하는 것이 중요하다:
 
 1. 특정 $X$ 값에서의 평균 반응값 추정
 2. 특정 $X$ 값에서의 개별 관측값(individual outcome) 예측
-
 
 평균 반응값 vs. 개별 관측값
 
@@ -8466,7 +8292,6 @@ $$
 
 따라서 (개별 결과에 대한) 예측구간(prediction interval)은 더 많은 불확실성을 반영하므로 (평균 반응값에 대한) 신뢰구간(confidence interval)보다 항상 넓다.
 
-
 주어진 $X_h$에 대한 개별 결과를 예측하기 위해 평균 반응값과 무작위 오차를 결합한다:
 
 $$
@@ -8478,7 +8303,6 @@ $E(\epsilon) = 0$이므로 최소자승 예측량은 다음과 같다:
 $$
 \hat{Y}_{pred} = b_0 + b_1 X_h.
 $$
-
 
 새로운 관측값 $Y_{pred}$에 대한 예측값의 분산은 다음 두 가지를 모두 포함한다:
 
@@ -8518,7 +8342,6 @@ $$
 \hat{Y}_{pred} \pm t_{1-\alpha/2; n-2} \cdot s(pred).
 $$
 
-
 ###### 신뢰대
 
 회귀분석에서는 예측변수 $X$의 단일 값뿐만 아니라 전체 회귀직선 주변의 불확실성을 평가해야 하는 경우가 많다. 이는 $X$ 값의 전체 범위에 걸쳐 평균 반응값 $E(Y) = \beta_0 + \beta_1 X$에 대한 신뢰구간을 제공하는 신뢰대(confidence band)를 사용하여 달성할 수 있다.
@@ -8540,7 +8363,6 @@ $$
  $$
  s^2(\hat{Y}_h) = MSE \left( \frac{1}{n} + \frac{(X_h - \bar{X})^2}{\sum_{i=1}^{n} (X_i - \bar{X})^2} \right).
  $$
-
 
 신뢰대의 주요 성질
 
@@ -8597,21 +8419,19 @@ SSTO &= SSR + SSE \\
 \end{aligned}
 $$
 
-
 교차곱 항이 0임을 확인하는 과정은 다음과 같다:
 
 $$
 \begin{aligned}
-\sum_{i=1}^n (Y_i - \hat{Y}_i)(\hat{Y}_i - \bar{Y}) 
+\sum_{i=1}^n (Y_i - \hat{Y}_i)(\hat{Y}_i - \bar{Y})
 &= \sum_{i=1}^{n}(Y_i - \bar{Y} -b_1 (X_i - \bar{X}))(\bar{Y} + b_1 (X_i - \bar{X})-\bar{Y}) \quad \text{($Y_i - \hat{Y}_i$ 및 $\hat{Y}_i - \bar{Y}$ 전개)} \\
 &=\sum_{i=1}^{n}(Y_i - \bar{Y} -b_1 (X_i - \bar{X}))( b_1 (X_i - \bar{X})) \\
 &= b_1 \sum_{i=1}^n (Y_i - \bar{Y})(X_i - \bar{X}) - b_1^2 \sum_{i=1}^n (X_i - \bar{X})^2 \quad \text{(곱의 항 분배)} \\
 &= b_1 \frac{\sum_{i=1}^n (Y_i - \bar{Y})(X_i - \bar{X})}{\sum_{i=1}^n (X_i - \bar{X})^2} \sum_{i=1}^n (X_i - \bar{X})^2 - b_1^2 \sum_{i=1}^n (X_i - \bar{X})^2 \quad \text{($b_1$의 정의 대입)} \\
 &= b_1^2 \sum_{i=1}^n (X_i - \bar{X})^2 - b_1^2 \sum_{i=1}^n (X_i - \bar{X})^2 \\
-&= 0 
+&= 0
 \end{aligned}
 $$
-
 
 분산분석표(ANOVA table)는 변동성의 분할을 다음과 같이 요약한다:
 
@@ -8624,7 +8444,6 @@ $$
 +---------------------+----------------+------------+-------------------------+-----------------------+
 | 총합 (수정) | $SSTO$ | $n-1$ | | |
 +---------------------+----------------+------------+-------------------------+-----------------------+
-
 
 평균제곱의 기댓값은 다음과 같다:
 
@@ -8643,7 +8462,6 @@ $$
  - 추가 항 $\beta_1^2 \sum_{i=1}^{n} (X_i - \bar{X})^2$은 예측변수 $X$에 의해 설명되는 분산을 나타낸다.
 
 $E(MSR)$과 $E(MSE)$의 차이를 통해 그 비율을 비교함으로써 $\beta_1 \neq 0$인지 여부를 추론할 수 있다.
-
 
 오차항 $\epsilon_i$가 서로 독립이고 동일하게 $N(0, \sigma^2)$를 따른다고 가정할 때, 귀무가설 $H_0: \beta_1 = 0$ 하에서:
 
@@ -8701,7 +8519,6 @@ $$
 - $SSTO$: 총제곱합(Total Sum of Squares, 평균 주변 $Y$의 총 변동).
 - $SSE$: 오차제곱합(Error Sum of Squares, 모델에 의해 설명되지 않는 변동).
 
-
 $R^2$의 성질
 
 1. 범위:
@@ -8719,7 +8536,6 @@ $$
  - $R^2$는 회귀 모델에 의해 $Y$의 분산이 얼마나 설명되는지를 보여주지만 인과관계를 의미하지는 않는다.
 
  - 교란변수(confounding variables)나 가짜 상관(spurious correlations)이 있는 경우에도 $X$와 $Y$ 사이에 직접적인 인과관계가 없음에도 불구하고 $R^2$가 높게 나타날 수 있다.
-
 
 $X$에 대한 $Y$의 단순선형회귀에서:
 
@@ -8756,12 +8572,11 @@ $$
 - 표준화는 단위를 제거하므로 스케일링 팩터 $\frac{s_Y}{s_X}$가 1이 된다.
 - 이 형태에서 계수는 *단위가 없으며(unitless)* $X$와 $Y$의 위치를 바꾸어도 대칭적이다.
 
-
 상관관계의 대칭성 vs. 기울기의 비대칭성
 
 - 상관관계: $r(X,Y) = r(Y,X)$. 상관관계는 대칭적이므로 $X$와 $Y$ 사이의 상관관계는 $Y$와 $X$ 사이의 상관관계와 동일하다.
 
-- 비표준화 기울기: 
+- 비표준화 기울기:
 
  - $X$에 대한 $Y$의 기울기: $b_1^{Y|X} = r \cdot \frac{s_Y}{s_X}$
  - $Y$에 대한 $X$의 기울기: $b_1^{X|Y} = r \cdot \frac{s_X}{s_Y}$
@@ -8774,7 +8589,6 @@ $$
 - 기울기는 원래 단위로 *변화율(rate of change)*을 측정한다: "$X$가 1단위 변할 때 $Y$가 얼마나 변하는가."
 - 표준화는 측정 단위와 척도의 영향을 제거하여 회귀 계수를 $r$과 동일하게 만든다.
 - 변수들의 단위가 서로 다를 때(예: 달러 vs. 킬로그램), 어떤 변수를 예측변수로 두고 어떤 변수를 결과변수로 두는지에 따라 비표준화 기울기는 달라지지만 상관관계는 동일하게 유지된다.
-
 
 ##### 회귀에서의 적합결여
 
@@ -8815,7 +8629,6 @@ $$
 - $SSLF$ (적합결여제곱합, Lack of Fit Sum of Squares): 반복 평균 $\bar{Y}_j$와 모델 예측값 $\hat{Y}_{ij}$ 사이의 변동이다. SSLF가 크다면 모델이 $X$와 $Y$ 사이의 관계를 적절하게 설명하지 못하고 있음을 시사한다.
  - 자유도: $df_{lf} = c - 2$, 여기서 2는 선형회귀 모델의 모수 개수($\beta_0, \beta_1$)를 반영한다.
 
-
 - 순수오차 평균제곱 (MSPE):\
  $$
  MSPE = \frac{SSPE}{df_{pe}} = \frac{SSPE}{n-c}.
@@ -8842,7 +8655,6 @@ $$
  H_a: Y_{ij} = \alpha_0 + \alpha_1 X_i + f(X_i, Z_1, \dots) + \epsilon_{ij}^*, \quad \epsilon_{ij}^* \sim \text{i.i.d. } N(0, \sigma^2).
  $$
 
-
 평균제곱의 기댓값
 
 - 순수오차 평균제곱(MSPE)의 기댓값은 $H_0$와 $H_a$ 하에서 동일하다:
@@ -8863,7 +8675,6 @@ $$
  E(MSLF) = \sigma^2 + \frac{\sum n_j f(X_i, Z_1, \dots)^2}{n-2}.
  $$
 
-
 적합결여 검정의 검정통계량은 다음과 같다:
 
 $$
@@ -8880,7 +8691,6 @@ $H_0$ 하에서 $F$-통계량은 $F$-분포를 따른다:
 $$
 F \sim F_{c-2, n-c}.
 $$
-
 
 의사결정 규칙
 
@@ -8926,14 +8736,12 @@ $$
 3. 반복 관측치의 중요성:
  - $X$의 모든 수준에서 반복 관측치가 필요한 것은 아니지만 반복 관측치가 존재함으로써 순수오차와 적합결여를 분리할 수 있게 되어 적합결여에 대한 $F$-검정이 가능해진다.
 
-
 반복 관측치가 있을 때 $\sigma^2$의 추정
 
 1. MSE의 활용:
  - $H_0$가 적절할 때(모델이 잘 적합될 때)는 더 많은 자유도를 가져 더 신뢰할 수 있는 추정치를 제공하므로 $MSPE$ 대신 일반적으로 $MSE$를 $\sigma^2$의 추정치로 사용한다.
 2. 추정치 통합(Pooling):
  - 실무에서는 $H_0$가 성립할 경우 $MSE$와 $MSPE$를 통합하여 $\sigma^2$에 대한 더 정밀한 추정치를 얻을 수 있다.
-
 
 ##### 회귀 모수에 대한 결합 추론
 
@@ -8966,7 +8774,6 @@ $$
 
 이는 각 모수의 유의수준이 $\alpha$일 때, 결합 신뢰계수가 최소 $1 - 2\alpha$ 이상임을 의미한다. 이 부등식을 본페로니 부등식(Bonferroni Inequality)이라고 한다.
 
-
 본페로니 신뢰구간
 
 $\beta_0$와 $\beta_1$ 모두에 대해 원하는 $(1-\alpha)$의 결합 신뢰수준을 확보하기 위해, 본페로니 방법은 $\alpha$를 모수의 개수로 나누어 각 모수의 신뢰수준을 조정한다. 모수가 2개인 경우:
@@ -8984,7 +8791,6 @@ $\beta_0$와 $\beta_1$ 모두에 대해 원하는 $(1-\alpha)$의 결합 신뢰�
 
  여기서 $B = t_{1-\alpha/4; n-2}$는 자유도 $n-2$인 $t$-분포의 임계값이다.
 
-
 본페로니 신뢰구간의 해석
 
 1. 포함 확률(Coverage Probability):
@@ -8995,14 +8801,14 @@ $\beta_0$와 $\beta_1$ 모두에 대해 원하는 $(1-\alpha)$의 결합 신뢰�
  - 이러한 보수성으로 인해 통계적 검정력(statistical power)이 다소 감소한다.
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(ggplot2)
 library(MASS)
 
-## 재현성을 위한 시드 설정
+# 재현성을 위한 시드 설정
 set.seed(123)
 
-## 인공 데이터 생성
+# 인공 데이터 생성
 n <- 100  # 관측치 수
 x <- rnorm(n, mean = 0, sd = 1)  # 예측변수
 beta_0 <- 2  # 참된 절편
@@ -9011,32 +8817,32 @@ sigma <- 1  # 오차의 표준편차
 y <-
     beta_0 + beta_1 * x + rnorm(n, mean = 0, sd = sigma)  # 반응변수
 
-## 선형 모델 적합
+# 선형 모델 적합
 model <- lm(y ~ x)
 summary(model)
 
-## 계수 및 표준오차 추출
+# 계수 및 표준오차 추출
 b0_hat <- coef(model)[1]
 b1_hat <- coef(model)[2]
 s_b0 <-
     summary(model)$coefficients[1, 2]  # 절편의 표준오차
 s_b1 <- summary(model)$coefficients[2, 2]  # 기울기의 표준오차
 
-## 목표 신뢰수준
+# 목표 신뢰수준
 alpha <- 0.05  # 전체 유의수준
 
-## 본페로니 보정
+# 본페로니 보정
 adjusted_alpha <- alpha / 2  # 각 모수별 조정된 유의수준
 
-## 본페로니 조정을 위한 임계 t-값
+# 본페로니 조정을 위한 임계 t-값
 t_crit <-
     qt(1 - adjusted_alpha, df = n - 2)  # 자유도 n-2
 
-## 본페로니 신뢰구간
+# 본페로니 신뢰구간
 ci_b0 <- c(b0_hat - t_crit * s_b0, b0_hat + t_crit * s_b0)
 ci_b1 <- c(b1_hat - t_crit * s_b1, b1_hat + t_crit * s_b1)
 
-## 결과 출력
+# 결과 출력
 cat("Bonferroni Confidence Intervals:\n")
 cat("Intercept (beta_0): [",
     round(ci_b0[1], 2),
@@ -9049,16 +8855,16 @@ cat("Slope (beta_1): [",
     round(ci_b1[2], 2),
     "]\n")
 
-## 계수의 공분산 행렬 계산
+# 계수의 공분산 행렬 계산
 cov_matrix <- vcov(model)
 
-## 신뢰 타원 생성을 위한 난수 생성
+# 신뢰 타원 생성을 위한 난수 생성
 ellipse_points <-
     MASS::mvrnorm(n = 1000,
                   mu = coef(model),
                   Sigma = cov_matrix)
 
-## 시각화를 위한 데이터프레임 변환
+# 시각화를 위한 데이터프레임 변환
 ellipse_df <- as.data.frame(ellipse_points)
 colnames(ellipse_df) <- c("beta_0", "beta_1")
 ```
@@ -9067,7 +8873,7 @@ colnames(ellipse_df) <- c("beta_0", "beta_1")
 
 ```r
 
-## 신뢰구간 및 신뢰 타원 시각화
+# 신뢰구간 및 신뢰 타원 시각화
 p <- ggplot() +
 # 신뢰 타원
     geom_point(
@@ -9231,9 +9037,9 @@ $$
 오차 분산의 일정성(등분산성 검정)
 
 - 등분산성에 대한 통계적 검정:
- - 브라운-포사이스 검정(Brown-Forsythe Test, 수정 레빈 검정): 
+ - 브라운-포사이스 검정(Brown-Forsythe Test, 수정 레빈 검정):
  - 비정규성에 강건하며 예측변수의 수준별 잔차 분산을 검사한다.
- - 브루쉬-패건 검정(Breusch-Pagan Test, 쿡-와이즈버그 검정): 
+ - 브루쉬-패건 검정(Breusch-Pagan Test, 쿡-와이즈버그 검정):
  - 잔차 제곱을 예측변수에 회귀시켜 이분산성을 검정한다.
 
 ##### 가정 위반에 대한 구제 조치
@@ -9244,7 +9050,6 @@ $$
 
 - 더 복잡한 모델(예: 비선형 모델, 일반화선형모델)을 사용한다.
 - 분산을 안정화하거나, 관계를 선형화하거나, 잔차를 정규화하기 위해 $X$ 및/또는 $Y$에 변수 변환(변수 변환(Variable Transformation) 참고)을 적용한다. 변환이 항상 "최적"의 결과를 가져오는 것은 아니다.
-
 
 ###### 가정 위반에 대한 구체적 대책
 
@@ -9269,7 +9074,6 @@ $$
 +---------------------------------+----------------------------------------------------------------------------+------------------------------------------------------------------------------------------+
 
 : 흔히 발생하는 회귀 문제와 구제 대책
-
 
 ###### 대책에 대한 상세 설명
 
@@ -9303,7 +9107,6 @@ $$
  - 진단:
  - 쿡의 거리(Cook's Distance), 지렛대(leverage) 통계량, 또는 스튜던트화 잔차를 사용하여 이상치를 식별한다.
 
-
 ##### 회귀분석에서의 변수 변환
 
 변환은 비선형성, 이분산성, 비정규성과 같은 문제를 해결하기 위해 한 변수 또는 두 변수 모두를 수정하는 것을 포함한다. 그러나 최소자승 추정량의 성질은 원래 변수가 아닌 변환된 모델에 적용된다는 점에 유의해야 한다.
@@ -9320,7 +9123,6 @@ $$
 \hat{Y}_i = g^(b_0 + b_1 X_i).
 $$
 
-
 예측값을 직접 역변환하면 편향(bias)이 발생할 수 있다. 예를 들어 로그 변환 모델에서:
 
 $$
@@ -9334,7 +9136,6 @@ $$
 $$
 
 여기서 $\frac{\sigma^2}{2}$는 로그 변환에 따른 편향 보정(bias correction)을 반영한다.
-
 
 박스-콕스 변환군
 
@@ -9360,43 +9161,42 @@ $$
 
 : 람다 값에 따른 박스-콕스 변환
 
-
 변환 모수 $\lambda$의 선택
 
 $\lambda$ 값은 다음 방법 중 하나를 사용하여 선택할 수 있다:
 
-1. 시행착오(Trial and Error): 
+1. 시행착오(Trial and Error):
  - 서로 다른 변환을 적용하고 잔차 도표나 모델 적합 통계량(예: $R^2$ 또는 AIC)을 비교한다.
 2. 최대우도추정(Maximum Likelihood Estimation):
  - 오차가 정규분포를 따른다는 가정 하에 우도 함수를 최대화하는 $\lambda$를 선택한다.
-3. 수치적 탐색(Numerical Search): 
+3. 수치적 탐색(Numerical Search):
  - 잔차제곱합(RSS) 또는 다른 적합도 기준을 최소화하기 위해 계산적 최적화 기법을 사용한다.
 
 그림은 람다 후보값에 따른 프로파일 로그우도를 추적하고 95% 신뢰구간을 표시한다.
 
 ```r
-## 필요한 라이브러리 설치 및 로드
+# 필요한 라이브러리 설치 및 로드
 if (!require("MASS")) install.packages("MASS")
 library(MASS)
 
-## 선형 모델 적합
+# 선형 모델 적합
 set.seed(123)
 n <- 50
 x <- rnorm(n, mean = 5, sd = 2)
 y <- 3 + 2 * x + rnorm(n, mean = 0, sd = 2)
 model <- lm(y ~ x)
 
-## 박스-콕스 변환 적용
+# 박스-콕스 변환 적용
 boxcox_result <- boxcox(model, lambda = seq(-2, 2, 0.1), plotit = TRUE)
 
-## 최적 람다 탐색
+# 최적 람다 탐색
 optimal_lambda <- boxcox_result$x[which.max(boxcox_result$y)]
 cat("Optimal lambda for Box-Cox transformation:", optimal_lambda, "\n")
 ```
 
 참고사항
 
-1. 변수 변환의 이점: 
+1. 변수 변환의 이점:
 
  - 분산 안정화: 이분산성 문제를 해결하는 데 도움이 됨.
 
@@ -9404,13 +9204,13 @@ cat("Optimal lambda for Box-Cox transformation:", optimal_lambda, "\n")
 
  - 잔차 정규화: 비정규성 문제를 완화함.
 
-2. 주의사항: 
+2. 주의사항:
 
  - 해석 가능성: 변환된 변수는 해석을 복잡하게 만들 수 있음.
 
  - 과도한 변환: 지나친 변환은 변수 간의 본래 관계를 왜곡할 수 있음.
 
-3. 적용 가능성: 
+3. 적용 가능성:
 
  - 변환은 비선형성이나 비상수 분산 문제에 가장 효과적이다. 독립성 위반이나 누락 변수 문제를 해결하는 데는 효과가 떨어진다.
 
@@ -9470,7 +9270,6 @@ $$
 
 $h(\mu)$의 구체적인 형태는 표준편차와 평균 사이의 관계를 설명하는 함수 $f(\mu)$에 따라 달라진다.
 
-
 +--------------+----------------------------------------------+---------------------------------------------------------------+
 | $f(\mu)$ | 변환 $h(Y)$ | 목적 |
 +==============+==============================================+===============================================================+
@@ -9526,23 +9325,23 @@ $$
 그림은 원본 포아송 반응변수의 잔차를 보여주며 예상된 깔때기 모양을 드러낸다.
 
 ```r
-## 포아송 데이터 시뮬레이션
+# 포아송 데이터 시뮬레이션
 set.seed(123)
 n <- 500
 x <- rnorm(n, mean = 5, sd = 2)
 y <- rpois(n, lambda = exp(1 + 0.3 * x))  # 포아송 분포를 따르는 Y
 
-## 변환 없이 선형 모델 적합
+# 변환 없이 선형 모델 적합
 model_raw <- lm(y ~ x)
 
-## 제곱근 변환 적용
+# 제곱근 변환 적용
 y_trans <- sqrt(y)
 model_trans <- lm(y_trans ~ x)
 
-## 잔차 도표 비교
-## par(mfrow = c(2, 1), mar = c(4, 4, 2, 1))
+# 잔차 도표 비교
+# par(mfrow = c(2, 1), mar = c(4, 4, 2, 1))
 
-## 원본 데이터에 대한 잔차 도표
+# 원본 데이터에 대한 잔차 도표
 plot(
     fitted(model_raw),
     resid(model_raw),
@@ -9556,7 +9355,7 @@ abline(h = 0, col = "red", lty = 2)
 그림은 제곱근 변환을 적용한 후의 잔차를 보여주며 분산이 이제 0 주변에서 안정화되었음을 알 수 있다.
 
 ```r
-## 변환된 데이터에 대한 잔차 도표
+# 변환된 데이터에 대한 잔차 도표
 plot(
     fitted(model_trans),
     resid(model_trans),
@@ -9571,12 +9370,12 @@ abline(h = 0, col = "blue", lty = 2)
 
 $\text{var}(Y)$와 $\mu$ 사이의 관계(즉, $f(\mu)$)를 알 수 없는 경우 다음 단계를 활용할 수 있다:
 
-1. 시행착오: 
+1. 시행착오:
  - 일반적인 변환(예: $\log(Y)$, $\sqrt{Y}$)을 적용하고 잔차 도표를 살펴본다.
  - 분산이 안정화된(도표에서 잔차가 뚜렷한 패턴을 보이지 않는) 변환을 선택한다.
-2. 선행 연구 활용: 
+2. 선행 연구 활용:
  - 유사한 실험을 수행한 연구자나 문헌을 참조하여 일반적으로 사용되는 변환을 파악한다.
-3. 동일한 예측변수 값을 갖는 관측치 분석: 
+3. 동일한 예측변수 값을 갖는 관측치 분석:
  - 동일한 $X$ 값에서 여러 관측치 $Y_{ij}$가 존재하는 경우:
  - 각 그룹별 평균 $\bar{Y}_i$와 표준편차 $s_i$를 계산한다.
  - $s_i \propto \bar{Y}_i^{\lambda}$ 관계가 성립하는지 확인한다.
@@ -9591,9 +9390,8 @@ $$
  $$
 
  - $\ln(\bar{Y}_i)$에 대해 $\ln(s_i)$를 회귀분석하여 $\lambda$를 추정하고 $f(\mu)$의 형태를 제안한다.
-4. 관측치 그룹화: 
+4. 관측치 그룹화:
  - 개별 관측치가 희소한 경우, 유사한 $X$ 값을 갖는 관측치들을 그룹화하여 각 그룹의 $\bar{Y}_i$와 $s_i$를 계산해 본다.
-
 
 ###### 주요 변환 및 응용 분야
 
@@ -9617,23 +9415,21 @@ $$
 
 : 분산 구조 및 데이터 유형에 따른 권장 변환
 
-1. 변환 선택: 
+1. 변환 선택:
  - 잔차의 분산($var(\epsilon_i)$)과 반응변수의 평균($E(Y_i)$) 사이의 관계를 파악하는 것부터 시작한다.
  - 파악된 분산 구조와 일치하는 변환을 선택한다.
-2. 0 값을 갖는 데이터에 대한 변환: 
+2. 0 값을 갖는 데이터에 대한 변환:
  - 0이 포함된 데이터의 경우 정의되지 않는 값을 피하기 위해 $\sqrt{Y+1}$ 또는 $\log(Y+1)$과 같은 변환을 사용할 수 있다. 그러나 이는 모델 가정을 심각하게 위협할 수 있다 (chen2024logs).
-3. 회귀 모델에서의 활용: 
+3. 회귀 모델에서의 활용:
  - 회귀 모델의 반응변수 $Y$에 이러한 변환을 적용한다.
  - 변환이 분산을 안정화하고 비선형성을 해결하는지 확인하기 위해 항상 잔차 도표를 점검해야 한다.
-4. 변환 후 해석: 
+4. 변환 후 해석:
  - $Y$를 변환한 후에는 변환된 변수 척도에서 결과를 해석한다.
  - 실무적 해석을 위해 예측값을 역변환하고 이와 관련된 편향을 고려한다.
-
 
 <!-- ========================================= -->
 <!-- Chapter: 06-nonlinear-regession.Rmd -->
 <!-- ========================================= -->
-
 
 ## 비선형 회귀
 
@@ -9685,15 +9481,13 @@ library(MASS)
 
 - 복잡한 함수 형태(Complex Functional Forms): 비선형 회귀는 직선이나 평면이 아닌 다양한 형태의 곡선 관계를 허용한다.
 - 해석상의 난점(Interpretability Challenges): 특히 함수 형태가 복잡한 경우 비선형 모델은 해석하기 어려울 수 있다.
-- 실무적 활용 사례(Practical Use Cases): 
+- 실무적 활용 사례(Practical Use Cases):
  - 성장 곡선(Growth curves)
  - 고차 다항식(High-order polynomials)
  - 선형 근사(Linear approximations, 예: 테일러 전개)
  - 국소 선형 모델 또는 기저 함수 집합(Collections of locally linear models or basis functions, 예: 스플라인)
 
 이러한 접근법들은 데이터를 근사할 수 있지만 해석력 저하 문제를 겪거나 데이터가 희소할 때 일반화가 잘 되지 않을 수 있다. 따라서 본질적 비선형 모델(intrinsically non-linear models)이 선호되는 경우가 많다.
-
-
 
 본질적 비선형 회귀 모델의 일반적인 형태는 다음과 같다:
 
@@ -9723,7 +9517,6 @@ $$
 - $x$: 독립변수(예: 시간).
 - $\epsilon$: 확률 오차(Random error).
 
-
 ### 추론
 
 $\epsilon_i \sim \text{iid}(0, \sigma^2)$인 $Y_i = f(\mathbf{x}_i, \theta) + \epsilon_i$에서, 잔차제곱합(sum of squared errors)을 최소화하여 모수($\hat{\theta}$)를 추정할 수 있다:
@@ -9739,7 +9532,6 @@ s^2 = \hat{\sigma}^2_{\epsilon} = \frac{\sum_{i=1}^{n} \big(Y_i - f(\mathbf{x}_i
 $$
 
 여기서 $p$는 $\mathbf{\theta}$에 포함된 모수의 개수이고 $n$은 관측치 수이다.
-
 
 $\hat{\theta}$의 점근 분포(Asymptotic Distribution)
 
@@ -9802,7 +9594,6 @@ $$
 \mathbf{a'\hat{\theta}} \sim AN\big(\mathbf{a'\theta}, \sigma^2 \mathbf{a'[\mathbf{F}(\theta)'\mathbf{F}(\theta)]^a}\big)
 $$
 
-
 ##### 선형 대비의 신뢰구간
 
 $\mathbf{a'\hat{\theta}}$는 $s^2$과 점근적으로 독립이므로($O(1/n)$ 차수까지), $\mathbf{a'\theta}$에 대한 양측 $100(1-\alpha)\%$ 신뢰구간은 다음과 같이 주어진다:
@@ -9825,7 +9616,6 @@ $$
 $$
 
 여기서 $\hat{c}^j$는 $[\mathbf{F}(\hat{\theta})'\mathbf{F}(\hat{\theta})]^$의 $j$번째 대각 원소이다.
-
 
 #### 모수의 비선형 함수
 
@@ -9877,7 +9667,6 @@ $$
 
 여기서 $\mathbf{h}$와 $\mathbf{F}(\theta)$는 $\hat{\theta}$에서 평가된다.
 
-
 $x = x_0$에서 새로운 관측치 $Y_0$에 대한 예측구간(prediction interval)을 계산하기 위해:
 
 1. 모델 정의(Model Definition):
@@ -9926,7 +9715,6 @@ $$
 
 여기서 $\mathbf{f}_0$와 $\mathbf{F}$에 $\hat{\theta}$를 대입한다. $s$는 $\sigma$의 추정치임을 상기하라.
 
-
 때로는 개별 미래 관측치에 대한 예측구간이 아니라 $E(Y_i)$(즉, $x_0$에서의 평균 반응(mean response))에 대한 신뢰구간을 구하고자 할 수 있다. 이 경우 확률 오차 $\epsilon_0$에 대한 분산 항은 포함되지 않는다. 따라서 공식은 동일하지만 "+1"이 빠진다:
 
 $$
@@ -9945,7 +9733,6 @@ $$
 형태로 작성될 수 있고 $g_j(x)$가 $\theta$에 의존하지 않는다면, 이는 $\theta$에 대해 선형이다. 이 경우 야코비 행렬 $\mathbf{F}(\theta)$는 $\theta$ 자체에 의존하지 않고($x_i$에만 의존), 정확한 공식은 선형 회귀에서 친숙한 결과와 일치한다.
 
 - 모수의 비선형 함수: $f(x, \theta)$가 비선형적인 방식으로 $\theta$에 의존하는 경우(예: $\theta_1 e^{\theta_2 x}, \beta_1/\beta_2$ 또는 더 복잡한 수식), $\mathbf{F}(\theta)$는 $\theta$에 의존한다. 추정에는 일반적으로 반복 수치 최적화 방법(예: 가우스-뉴턴, 레벤버그-마쿼트)이 필요하며 점근적 결과는 $\hat{\theta}$에서 평가된 편도함수에 의존한다. 그럼에도 불구하고 점근적 정규성 논증 덕분에 최종 추론 공식(예: 신뢰구간, 예측구간)은 유사한 형태를 갖는다.
-
 
 ### 비선형 최소자승 추정
 
@@ -9997,19 +9784,17 @@ $$
 
 : 비선형 추정을 위한 최적화 방법 비교
 
-
 #### 반복 최적화
 
 ##### 가우스-뉴턴 알고리즘
 
-가우스-뉴턴 알고리즘(Gauss-Newton Algorithm)은 비선형 최소자승 문제에서 모수를 추정하는 데 사용되는 반복 최적화 기법이다. 이 알고리즘은 1차 도함수를 사용하여 헤시안 행렬(Hessian matrix)을 근사함으로써 모수 추정치를 갱신하므로, 많은 실무 응용(예: 금융 및 마케팅 분석의 회귀 모델)에서 계산 효율성이 뛰어나다. 목표는 잔차제곱합(SSE):
+가우스-뉴턴 알고리즘(Gauss-Newton Algorithm)은 비선형 최소자승 문제에서 모수를 추정하는 데 사용되는 반복 최적화 기법이다. 이 알고리즘은 1차 도함수를 사용하여 헤시안 행렬(Hessian matrix)을 근사함으로써 모수 추정치를 갱신하므로 많은 실무 응용(예: 금융 및 마케팅 분석의 회귀 모델)에서 계산 효율성이 뛰어나다. 목표는 잔차제곱합(SSE):
 
 $$
 SSE(\theta) = \sum_{i=1}^{n} [Y_i - f_i(\theta)]^2,
 $$
 
 을 최소화하는 것이며 여기서 $\mathbf{Y} = [Y_1, \dots, Y_n]'$은 관측된 반응변수이고 $f_i(\theta)$는 모델의 예측값이다.
-
 
 ##### 테일러 전개를 통한 반복적 개선
 
@@ -10023,10 +9808,10 @@ $\hat{\theta}^{(0)}$ 주변에서 $f(\mathbf{x}_i; \theta)$를 전개하고 고�
 
 $$
 \begin{aligned}
-Y_i &\approx f(\mathbf{x}_i; \hat{\theta}^{(0)}) 
+Y_i &\approx f(\mathbf{x}_i; \hat{\theta}^{(0)})
 
-+ \sum_{j=1}^{p} \frac{\partial f(\mathbf{x}_i; \theta)}{\partial \theta_j} \bigg|_{\theta = \hat{\theta}^{(0)}} 
-\left(\theta_j - \hat{\theta}_j^{(0)}\right) 
++ \sum_{j=1}^{p} \frac{\partial f(\mathbf{x}_i; \theta)}{\partial \theta_j} \bigg|_{\theta = \hat{\theta}^{(0)}}
+\left(\theta_j - \hat{\theta}_j^{(0)}\right)
 
 + \epsilon_i.
 \end{aligned}
@@ -10038,7 +9823,7 @@ $$
 \mathbf{Y} =
 \begin{bmatrix}
 Y_1 \\ \vdots \\ Y_n
-\end{bmatrix}, 
+\end{bmatrix},
 \quad
 \mathbf{f}(\hat{\theta}^{(0)}) =
 \begin{bmatrix}
@@ -10060,7 +9845,7 @@ $$
 그러면,
 
 $$
-\mathbf{Y} \approx \mathbf{f}(\hat{\theta}^{(0)}) 
+\mathbf{Y} \approx \mathbf{f}(\hat{\theta}^{(0)})
 
 + \mathbf{F}(\hat{\theta}^{(0)})(\theta - \hat{\theta}^{(0)}) + \epsilon,
 $$
@@ -10070,7 +9855,7 @@ $$
 이 선형 근사로부터,
 
 $$
-\mathbf{Y} - \mathbf{f}(\hat{\theta}^{(0)}) 
+\mathbf{Y} - \mathbf{f}(\hat{\theta}^{(0)})
 \approx \mathbf{F}(\hat{\theta}^{(0)})(\theta - \hat{\theta}^{(0)}).
 $$
 
@@ -10079,7 +9864,6 @@ $$
 $$
 \hat{\theta}^{(1)} = \hat{\theta}^{(0)} + \hat{\delta}^{(1)}.
 $$
-
 
 ##### 단계별 절차
 
@@ -10093,7 +9877,6 @@ $$
 $$
 \hat{\sigma}^2 = \frac{1}{n-p} \left(\mathbf{Y} - \mathbf{f}(\mathbf{x}; \hat{\theta})\right)' \left(\mathbf{Y} - \mathbf{f}(\mathbf{x}; \hat{\theta})\right).
 $$
-
 
 ##### 수렴 기준
 
@@ -10111,7 +9894,6 @@ $$
 
 3. 잔차 투영 기준(Residual Projection Criterion): 잔차가 (bates1981relative)에 정의된 수렴 조건을 만족할 때.
 
-
 갱신 단계를 바라보는 또 다른 관점은 최솟값의 필요조건(necessary condition for a minimum)을 살펴보는 것이다: $\theta$에 대한 $SSE(\theta)$의 그래디언트는 0이어야 한다.
 
 $$
@@ -10121,7 +9903,7 @@ $$
 에 대해 그래디언트는 다음과 같다:
 
 $$
-\frac{\partial SSE(\theta)}{\partial \theta} 
+\frac{\partial SSE(\theta)}{\partial \theta}
 = 2\mathbf{F}(\theta)' \left[\mathbf{Y} - \mathbf{f}(\theta)\right].
 $$
 
@@ -10129,13 +9911,13 @@ $$
 
 $$
 \begin{aligned}
-\hat{\theta}^{(j+1)} 
+\hat{\theta}^{(j+1)}
 &= \hat{\theta}^{(j)} + \hat{\delta}^{(j+1)} \\
-&= \hat{\theta}^{(j)} + \left[\mathbf{F}(\hat{\theta}^{(j)})' \mathbf{F}(\hat{\theta}^{(j)})\right]^ 
+&= \hat{\theta}^{(j)} + \left[\mathbf{F}(\hat{\theta}^{(j)})' \mathbf{F}(\hat{\theta}^{(j)})\right]^
 \mathbf{F}(\hat{\theta}^{(j)})' \left[\mathbf{Y} - \mathbf{f}(\hat{\theta}^{(j)})\right] \\
-&= \hat{\theta}^{(j)} 
+&= \hat{\theta}^{(j)}
 
-- \frac{1}{2} \left[\mathbf{F}(\hat{\theta}^{(j)})' \mathbf{F}(\hat{\theta}^{(j)})\right]^ 
+- \frac{1}{2} \left[\mathbf{F}(\hat{\theta}^{(j)})' \mathbf{F}(\hat{\theta}^{(j)})\right]^
  \frac{\partial SSE(\hat{\theta}^{(j)})}{\partial \theta},
 \end{aligned}
 $$
@@ -10148,12 +9930,11 @@ $$
 
 가우스-뉴턴 방법은 해 주변에서 비선형 모델이 1차 테일러 전개로 정확하게 근사될 수 있을 때 잘 작동한다. 만약 잔차 함수 $\mathbf{r}(\theta) = \mathbf{Y} - \mathbf{f}(\theta)$의 근사적 선형성(near-linearity) 가정이 위배되면 수렴이 느려지거나 전혀 수렴하지 않을 수 있다. 이러한 경우 가우스-뉴턴에 감쇠 파라미터를 추가하여 수정한 레벤버그-마쿼트 알고리즘과 같이 더욱 강건한 방법이 선호되는 경우가 많다.
 
-
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(minpack.lm)  # 비선형 최소자승 함수 제공
 
-## 비선형 함수 정의 (지수 모델)
+# 비선형 함수 정의 (지수 모델)
 nonlinear_model <- function(theta, x) {
 # theta는 모수 벡터: theta[1] = A, theta[2] = B
 # x는 독립변수
@@ -10161,30 +9942,30 @@ nonlinear_model <- function(theta, x) {
     theta[1] * exp(theta[2] * x)
 }
 
-## 명확성을 위해 SSE 함수 정의
+# 명확성을 위해 SSE 함수 정의
 sse <- function(theta, x, y) {
 # SSE = 실제 y와 모델 예측값 사이의 잔차제곱합
     sum((y - nonlinear_model(theta, x)) ^ 2)
 }
 
-## 합성 데이터 생성
+# 합성 데이터 생성
 set.seed(123)                     # 재현성을 위한 시드 설정
 x <- seq(0, 10, length.out = 100) # 0부터 10까지 100개 점
 true_theta <- c(2, 0.3)           # 참 모수 값
 y <- nonlinear_model(true_theta, x) + rnorm(length(x), sd = 0.5)
 
-## 처음 몇 개 데이터 포인트 출력
+# 처음 몇 개 데이터 포인트 출력
 head(data.frame(x, y))
 
-## nls.lm을 사용한 가우스-뉴턴 최적화 (확장 형태로서의 레벤버그-마쿼트)
-## theta의 초기 추측값: c(1, 0.1)
+# nls.lm을 사용한 가우스-뉴턴 최적화 (확장 형태로서의 레벤버그-마쿼트)
+# theta의 초기 추측값: c(1, 0.1)
 fit <- nls.lm(
     par = c(1, 0.1),
     fn = function(theta)
         y - nonlinear_model(theta, x)
 )
 
-## 추정된 모수 출력
+# 추정된 모수 출력
 cat("추정된 모수 (A, B):\n")
 print(fit$par)
 ```
@@ -10199,7 +9980,7 @@ print(fit$par)
 그림은 시뮬레이션된 관측치와 가우스-뉴턴 / 레벤버그-마쿼트 솔버를 통해 복원된 적합 곡선을 비교하여 보여준다.
 
 ```r
-## 데이터 및 적합 모델 시각화
+# 데이터 및 적합 모델 시각화
 plot(
   x,
   y,
@@ -10244,7 +10025,6 @@ $$
 
 이 학습률 $\alpha_j$는 적응형 보폭 조정(adaptive step size adjustments)을 가능하게 하여 과도한 모수 도약을 방지하고 각 반복마다 SSE가 감소하도록 보장한다.
 
-
 $\alpha_j$를 결정하는 일반적인 접근법은 보폭 반감법(step halving)으로, 각 반복이 SSE를 감소시키는 방향으로 진행되도록 보장한다. 고정된 $\alpha_j$를 사용하는 대신 SSE가 감소할 때까지 반복적으로 보폭을 줄여나간다:
 
 $$
@@ -10270,7 +10050,6 @@ $$
 
 이는 SSE의 단조 감소를 보장하여 지나치게 공격적인 이동으로 인한 발산을 방지한다.
 
-
 ##### 수정된 알고리즘의 일반화된 형태
 
 보폭 제어와 행렬 $\mathbf{A}_j$를 포함하는 갱신 규칙의 보다 일반적인 형태는 다음과 같다:
@@ -10284,7 +10063,6 @@ $$
 - $\mathbf{A}_j$는 갱신 방향을 사전 조건화(precondition)하는 양의 정부호 행렬(positive definite matrix)이다.
 - $\alpha_j$는 학습률(learning rate)이다.
 - $\frac{\partial Q(\hat{\theta}^{(j)})}{\partial \theta}$는 목적함수 $Q(\theta)$의 그래디언트(gradient)이며 비선형 회귀에서는 일반적으로 SSE이다.
-
 
 ##### 수정된 가우스-뉴턴 알고리즘과의 연계
 
@@ -10301,28 +10079,27 @@ $$
 
 따라서 표준 가우스-뉴턴 방법은 사전 조건화된 경사하강법 접근법을 취하는 더 넓은 최적화 프레임워크의 특수한 경우로 해석될 수 있다.
 
-
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(minpack.lm)
 
-## 비선형 함수 정의 (지수 모델)
+# 비선형 함수 정의 (지수 모델)
 nonlinear_model <- function(theta, x) {
   theta[1] * exp(theta[2] * x)
 }
 
-## 잔차제곱합(SSE) 함수 정의
+# 잔차제곱합(SSE) 함수 정의
 sse <- function(theta, x, y) {
   sum((y - nonlinear_model(theta, x)) ^ 2)
 }
 
-## 합성 데이터 생성
+# 합성 데이터 생성
 set.seed(123)
 x <- seq(0, 10, length.out = 100)
 true_theta <- c(2, 0.3)
 y <- nonlinear_model(true_theta, x) + rnorm(length(x), sd = 0.5)
 
-## 보폭 반감법을 적용한 가우스-뉴턴
+# 보폭 반감법을 적용한 가우스-뉴턴
 gauss_newton_modified <-
   function(theta_init,
            x,
@@ -10371,11 +10148,11 @@ gauss_newton_modified <-
     return(theta)
   }
 
-## 수정된 가우스-뉴턴 알고리즘 실행
+# 수정된 가우스-뉴턴 알고리즘 실행
 theta_init <- c(1, 0.1)  # 초기 모수 추측값
 estimated_theta <- gauss_newton_modified(theta_init, x, y)
 
-## 추정된 모수 출력
+# 추정된 모수 출력
 cat("수정된 가우스-뉴턴을 사용한 추정 모수 (A, B):\n")
 print(estimated_theta)
 ```
@@ -10383,7 +10160,7 @@ print(estimated_theta)
 그림은 수정된 가우스-뉴턴 갱신 규칙을 적용하여 얻은 적합 결과를 시각화한다.
 
 ```r
-## 데이터 및 적합 곡선 시각화
+# 데이터 및 적합 곡선 시각화
 plot(
   x,
   y,
@@ -10429,9 +10206,8 @@ $$
 ###### 경사하강법의 특징
 
 - 느린 수렴(Slow to converge): 알고리즘이 그래디언트 방향으로 이동하지만 곡률(curvature)을 고려하지 않기 때문에, 특히 조건수가 나쁜 문제(ill-conditioned problems)에서 수렴이 매우 느릴 수 있다.
-- 초기 빠른 이동(Moves rapidly initially): 초반에는 빠른 진전(fast initial progress)을 보일 수 있으나, 최솟값에 가까워질수록 보폭이 작아져 수렴이 느려진다.
+- 초기 빠른 이동(Moves rapidly initially): 초반에는 빠른 진전(fast initial progress)을 보일 수 있으나 최솟값에 가까워질수록 보폭이 작아져 수렴이 느려진다.
 - 초기화에 유용(Useful for initialization): 구현이 간단하고 직관적이어서 뉴턴 방법(Newton's method)이나 가우스-뉴턴 알고리즘과 같은 고급 기법의 초기값(starting values)을 얻는 데 자주 사용된다.
-
 
 | 방법 (Method) | 갱신 규칙 (Update Rule) | 장점 (Advantages) | 단점 (Disadvantages) |
 |:---|:---|:---|:---|
@@ -10441,7 +10217,6 @@ $$
 : 경사하강법과 가우스-뉴턴 최적화 방법 비교
 
 핵심 차이점은 경사하강법이 그래디언트 방향만 고려하는 반면, 가우스-뉴턴과 뉴턴 방법은 곡률 정보를 반영한다는 점이다.
-
 
 학습률 $\alpha_j$의 선택
 
@@ -10456,23 +10231,22 @@ $$
 
 일반적인 접근법은 $\mathbf{Q}(\theta)$의 감소가 관찰될 때까지 $\alpha_j$를 반복적으로 줄여나가는 백트래킹 직선 탐색(backtracking line search)이다.
 
-
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(ggplot2)
 
 
-## 비선형 함수 정의 (지수 모델)
+# 비선형 함수 정의 (지수 모델)
 nonlinear_model <- function(theta, x) {
     theta[1] * exp(theta[2] * x)
 }
 
-## 잔차제곱합(SSE) 함수 정의
+# 잔차제곱합(SSE) 함수 정의
 sse <- function(theta, x, y) {
     sum((y - nonlinear_model(theta, x)) ^ 2)
 }
 
-## theta에 대한 SSE의 그래디언트 정의 (수치적 계산)
+# theta에 대한 SSE의 그래디언트 정의 (수치적 계산)
 gradient_sse <- function(theta, x, y) {
     n <- length(y)
     residuals <- y - nonlinear_model(theta, x)
@@ -10486,13 +10260,13 @@ gradient_sse <- function(theta, x, y) {
     return(c(grad_1, grad_2))
 }
 
-## 합성 데이터 생성
+# 합성 데이터 생성
 set.seed(123)
 x <- seq(0, 10, length.out = 100)
 true_theta <- c(2, 0.3)
 y <- nonlinear_model(true_theta, x) + rnorm(length(x), sd = 0.5)
 
-## 안전한 경사하강법 구현
+# 안전한 경사하강법 구현
 gradient_descent <-
     function(theta_init,
              x,
@@ -10535,16 +10309,16 @@ gradient_descent <-
         return(list(theta = theta, sse_values = sse_values))
     }
 
-## 안전한 구현을 사용한 경사하강법 실행
+# 안전한 구현을 사용한 경사하강법 실행
 theta_init <- c(1, 0.1)  # 초기 추측값
 alpha <- 0.001           # 학습률
 result <- gradient_descent(theta_init, x, y, alpha)
 
-## 결과 추출
+# 결과 추출
 estimated_theta <- result$theta
 sse_values <- result$sse_values
 
-## 추정된 모수 출력
+# 추정된 모수 출력
 cat("경사하강법을 사용한 추정 모수 (A, B):\n")
 print(estimated_theta)
 ```
@@ -10552,14 +10326,14 @@ print(estimated_theta)
 그림은 경사하강법이 최솟값을 향해 반복 진행함에 따라 잔차제곱합이 어떻게 감소하는지를 보여준다.
 
 ```r
-## 반복에 따른 SSE 수렴 과정 시각화
-## sse_values에 유효한 데이터가 있는지 확인
+# 반복에 따른 SSE 수렴 과정 시각화
+# sse_values에 유효한 데이터가 있는지 확인
 sse_df <- data.frame(
   Iteration = seq_along(sse_values),
   SSE = sse_values
 )
 
-## ggplot()을 사용한 개선된 시각화
+# ggplot()을 사용한 개선된 시각화
 ggplot(sse_df, aes(x = Iteration, y = SSE)) +
   geom_line(color = "blue", linewidth = 1) +
   labs(
@@ -10591,7 +10365,6 @@ ggplot(sse_df, aes(x = Iteration, y = SSE)) +
  - Adam (Adaptive Moment Estimation): 모멘텀과 적응형 학습률을 결합한다.
 
 실무에서 Adam은 머신러닝과 딥러닝에서 널리 사용되는 반면, 비선형 회귀에서는 가우스-뉴턴을 포함한 뉴턴 기반 방법이 선호된다.
-
 
 ##### 레벤버그-마쿼트 알고리즘
 
@@ -10629,27 +10402,27 @@ $$
 이러한 조정을 통해 알고리즘은 불안정성을 피하면서 효율적으로 이동할 수 있다.
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(minpack.lm)
 library(ggplot2)
 
-## 비선형 함수 정의 (지수 모델)
+# 비선형 함수 정의 (지수 모델)
 nonlinear_model <- function(theta, x) {
     theta[1] * exp(theta[2] * x)
 }
 
-## SSE 함수 정의
+# SSE 함수 정의
 sse <- function(theta, x, y) {
     sum((y - nonlinear_model(theta, x)) ^ 2)
 }
 
-## 합성 데이터 생성
+# 합성 데이터 생성
 set.seed(123)
 x <- seq(0, 10, length.out = 100)
 true_theta <- c(2, 0.3)
 y <- nonlinear_model(true_theta, x) + rnorm(length(x), sd = 0.5)
 
-## 강건한 레벤버그-마쿼트 최적화 구현
+# 강건한 레벤버그-마쿼트 최적화 구현
 levenberg_marquardt <-
     function(theta_init,
              x,
@@ -10720,15 +10493,15 @@ tau를 줄이되 너무 작아지지 않도록 방지
         return(list(theta = theta, sse_values = sse_values))
     }
 
-## 레벤버그-마쿼트 실행
+# 레벤버그-마쿼트 실행
 theta_init <- c(1, 0.1)  # 초기 추측값
 result <- levenberg_marquardt(theta_init, x, y)
 
-## 결과 추출
+# 결과 추출
 estimated_theta <- result$theta
 sse_values <- result$sse_values
 
-## 추정된 모수 출력
+# 추정된 모수 출력
 cat("레벤버그-마쿼트를 사용한 추정 모수 (A, B):\n")
 print(estimated_theta)
 ```
@@ -10736,7 +10509,7 @@ print(estimated_theta)
 그림은 감쇠 파라미터가 조정되기 전의 일시적인 급증을 포함하여 레벤버그-마쿼트 알고리즘 하에서의 SSE 궤적을 보여준다.
 
 ```r
-## 반복에 따른 SSE 수렴 과정 시각화
+# 반복에 따른 SSE 수렴 과정 시각화
 sse_df <-
     data.frame(Iteration = seq_along(sse_values), SSE = sse_values)
 
@@ -10813,20 +10586,20 @@ $$
  - 복잡한 함수의 경우 2차 도함수를 계산하는 것이 종종 어렵다.
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(ggplot2)
 
-## 비선형 함수 정의 (지수 모델)
+# 비선형 함수 정의 (지수 모델)
 nonlinear_model <- function(theta, x) {
     theta[1] * exp(theta[2] * x)
 }
 
-## SSE 함수 정의
+# SSE 함수 정의
 sse <- function(theta, x, y) {
     sum((y - nonlinear_model(theta, x)) ^ 2)
 }
 
-## SSE의 그래디언트 (1차 도함수) 계산
+# SSE의 그래디언트 (1차 도함수) 계산
 gradient_sse <- function(theta, x, y) {
     residuals <- y - nonlinear_model(theta, x)
     
@@ -10839,7 +10612,7 @@ gradient_sse <- function(theta, x, y) {
     return(c(grad_1, grad_2))
 }
 
-## SSE의 헤시안 (2차 도함수) 계산
+# SSE의 헤시안 (2차 도함수) 계산
 hessian_sse <- function(theta, x, y) {
     residuals <- y - nonlinear_model(theta, x)
     
@@ -10860,13 +10633,13 @@ hessian_sse <- function(theta, x, y) {
     ))
 }
 
-## 합성 데이터 생성
+# 합성 데이터 생성
 set.seed(123)
 x <- seq(0, 10, length.out = 100)
 true_theta <- c(2, 0.3)
 y <- nonlinear_model(true_theta, x) + rnorm(length(x), sd = 0.5)
 
-## 뉴턴-라프슨 최적화 구현
+# 뉴턴-라프슨 최적화 구현
 newton_raphson <-
     function(theta_init,
              x,
@@ -10907,15 +10680,15 @@ newton_raphson <-
         return(list(theta = theta, sse_values = sse_values))
     }
 
-## 뉴턴-라프슨 실행
+# 뉴턴-라프슨 실행
 theta_init <- c(1, 0.1)  # 초기 추측값
 result <- newton_raphson(theta_init, x, y)
 
-## 결과 추출
+# 결과 추출
 estimated_theta <- result$theta
 sse_values <- result$sse_values
 
-## 추정된 모수 출력
+# 추정된 모수 출력
 cat("뉴턴-라프슨을 사용한 추정 모수 (A, B):\n")
 print(estimated_theta)
 ```
@@ -10923,7 +10696,7 @@ print(estimated_theta)
 그림은 초기 추측값이 최적점에 가까울 때 뉴턴-라프슨 방법의 특징인 빠른 이차 수렴(quadratic convergence)을 보여준다.
 
 ```r
-## 반복에 따른 SSE 수렴 과정 시각화
+# 반복에 따른 SSE 수렴 과정 시각화
 sse_df <-
     data.frame(Iteration = seq_along(sse_values), SSE = sse_values)
 
@@ -10958,7 +10731,6 @@ $$
 - 준뉴턴은 반복적으로 근사함으로써 헤시안을 직접 계산하는 것을 회피한다.
 - 1차 방법(헤시안 없이 그래디언트만 필요한 방법) 중에서 준뉴턴 방법의 성능이 가장 뛰어나다.
 
-
 ##### 헤시안 근사
 
 헤시안 $\mathbf{H}_j$를 직접 계산하는 대신, 준뉴턴 방법은 근사 행렬 $\mathbf{H}_j$를 반복적으로 갱신한다.
@@ -10975,28 +10747,27 @@ $$
 - $\mathbf{y}_j = \nabla Q(\hat{\theta}^{(j+1)}) - \nabla Q(\hat{\theta}^{(j)})$ (그래디언트의 변화량).
 - $\mathbf{H}_j$는 현재의 역헤시안 근사 행렬(inverse Hessian approximation)이다.
 
-
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(ggplot2)
 
-## 비선형 함수 정의 (지수 모델)
+# 비선형 함수 정의 (지수 모델)
 nonlinear_model <- function(theta, x) {
     theta[1] * exp(theta[2] * x)
 }
 
-## SSE 함수 정의
+# SSE 함수 정의
 sse <- function(theta, x, y) {
     sum((y - nonlinear_model(theta, x))^2)
 }
 
-## 합성 데이터 생성
+# 합성 데이터 생성
 set.seed(123)
 x <- seq(0, 10, length.out = 100)
 true_theta <- c(2, 0.3)
 y <- nonlinear_model(true_theta, x) + rnorm(length(x), sd = 0.5)
 
-## optim()을 사용한 BFGS 최적화 실행
+# optim()을 사용한 BFGS 최적화 실행
 theta_init <- c(1, 0.1)  # 초기 추측값
 result <- optim(
     par = theta_init,
@@ -11005,17 +10776,17 @@ result <- optim(
     control = list(trace = 0)  # 최적화 진행 상황 출력 생략
 # control = list(trace = 1, REPORT = 1)  # 최적화 진행 상황 출력)
 
-## 결과 추출
+# 결과 추출
 estimated_theta <- result$par
 sse_final <- result$value
 convergence_status <- result$convergence  # 0은 성공적인 수렴을 의미함
 
-## 추정된 모수 출력
+# 추정된 모수 출력
 cat("\n=== 최적화 결과 ===\n")
 cat("준뉴턴 BFGS를 사용한 추정 모수 (A, B):\n")
 print(estimated_theta)
 
-## 최종 SSE 출력
+# 최종 SSE 출력
 cat("\n최종 SSE:", sse_final, "\n")
 ```
 
@@ -11049,7 +10820,6 @@ $$
 
 - $\Delta_j$는 동적으로 조정되는 신뢰 영역 반경(trust-region radius)이다.
 
-
 ##### 신뢰 영역 조정
 
 알고리즘은 비율 $\rho_j$를 기반으로 보폭을 동적으로 수정한다:
@@ -11078,23 +10848,22 @@ $$
 
 이를 통해 최적화가 모수 경계(parameter bounds)를 준수하도록 보장한다.
 
-
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(ggplot2)
 
 
-## 비선형 함수 정의 (지수 모델)
+# 비선형 함수 정의 (지수 모델)
 nonlinear_model <- function(theta, x) {
     theta[1] * exp(theta[2] * x)
 }
 
-## SSE 함수 정의
+# SSE 함수 정의
 sse <- function(theta, x, y) {
     sum((y - nonlinear_model(theta, x)) ^ 2)
 }
 
-## SSE의 그래디언트 (1차 도함수) 계산
+# SSE의 그래디언트 (1차 도함수) 계산
 gradient_sse <- function(theta, x, y) {
     residuals <- y - nonlinear_model(theta, x)
     
@@ -11107,7 +10876,7 @@ gradient_sse <- function(theta, x, y) {
     return(c(grad_1, grad_2))
 }
 
-## SSE의 헤시안 근사치 계산
+# SSE의 헤시안 근사치 계산
 hessian_sse <- function(theta, x, y) {
     residuals <- y - nonlinear_model(theta, x)
     
@@ -11128,13 +10897,13 @@ hessian_sse <- function(theta, x, y) {
     ))
 }
 
-## 합성 데이터 생성
+# 합성 데이터 생성
 set.seed(123)
 x <- seq(0, 10, length.out = 100)
 true_theta <- c(2, 0.3)
 y <- nonlinear_model(true_theta, x) + rnorm(length(x), sd = 0.5)
 
-## 수동 신뢰 영역 반사 최적화 구현
+# 수동 신뢰 영역 반사 최적화 구현
 trust_region_reflective <-
     function(theta_init,
              x,
@@ -11210,11 +10979,11 @@ trust_region_reflective <-
         return(list(theta = theta, sse_values = sse_values))
     }
 
-## 수동 신뢰 영역 반사 알고리즘 실행
+# 수동 신뢰 영역 반사 알고리즘 실행
 theta_init <- c(1, 0.1)  # 초기 추측값
 result <- trust_region_reflective(theta_init, x, y)
 
-## 결과 추출
+# 결과 추출
 estimated_theta <- result$theta
 sse_values <- result$sse_values
 ```
@@ -11222,7 +10991,7 @@ sse_values <- result$sse_values
 그림은 진전이 정체될 때 보폭을 줄이는 신뢰 영역 반사 방법의 SSE 경로를 도식화한 것이다.
 
 ```r
-## 반복에 따른 SSE 수렴 과정 시각화
+# 반복에 따른 SSE 수렴 과정 시각화
 sse_df <-
     data.frame(Iteration = seq_along(sse_values), SSE = sse_values)
 
@@ -11234,26 +11003,21 @@ ggplot(sse_df, aes(x = Iteration, y = SSE)) +
     theme_minimal()
 ```
 
-
 <!-- ========================================= -->
 <!-- Chapter: 07-generalized-linear-models.Rmd -->
 <!-- ========================================= -->
 
-
 ## 일반화 선형 모형
-
-
 
 <!-- ========================================= -->
 <!-- Chapter: 07.5-discrete-choice.Rmd -->
 <!-- ========================================= -->
 
-
-## 이산선택 및 제한종속변수 모형 
+## 이산선택 및 제한종속변수 모형
 
 경제학 및 사회과학에서 다루는 대부분의 결과변수는 선형 회귀에서 가정하는 매끄럽고 한계가 없는 연속형(unbounded continua) 변수가 아니다. 사람들은 취업 여부를 결정하고 어떤 교통수단을 이용할지 선택하며 몇 명의 자녀를 가질지 고민하거나, 여러 브랜드 중 어떤 제품을 구매할지 선택한다. 이러한 의사결정으로 인해 도출되는 결과변수는 이항(binary), 순서형(ordered), 범주가 많은 비순서형(unordered with many categories), 특정 경계에서 중도절단(censored), 또는 음이 아닌 정수(non-negative integers)로 제한된 형태를 띤다. 이러한 결과변수에 선형 모형을 적합하면 0 미만이나 1을 초과하는 예측 확률이 발생할 수 있고 우연적이 아니라 구조적으로 내재된 이분산성(heteroskedasticity)이 생기며 경제 이론상 일정하지 않아야 할 편효과(partial effects)가 모형 설정상 상수로 고정되는 문제가 발생한다.
 
-본 장에서는 이러한 제한종속변수(limited dependent variables)를 다루기 위한 현대적 분석 도구를 체계적으로 정리한다. mcfadden1974conditional 에 의해 정립된 중심 개념은 확률효용 모형(Random Utility Model)이다. 의사결정자는 잠재 효용(latent utility)이 가장 높은 대안을 선택하며 계량경제학자는 그 효용 자체가 아니라 오직 관측된 '선택'만을 보게 된다. 효용의 관측되지 않는 오차 성분에 대한 다양한 분포 가정을 통해 로짓(logit), 프로빗(probit), 순서형(ordered), 다항(multinomial), 중첩(nested), 혼합(mixed) 모형 등이 도출된다. 본 장은 이항 선택 사례에서 출발하여, 순서형 및 비순서형 다항 결과로 확장하고, 한계효과(marginal effects)와 탄력성(elasticities)을 통한 모형 해석을 다룬 후, 가산 데이터(count data), 희귀 사건(rare events), 로그 0 문제(log-of-zero problem), 그리고 총량 수요 추정(aggregate demand estimation)으로 나아간다. 총량 수요 추정 내용은 구조 계량경제학과 수요 추정 절의 구조적 산업조직론(structural industrial organization) 논의와 직접 연결된다.
+본 장에서는 이러한 제한종속변수(limited dependent variables)를 다루기 위한 현대적 분석 도구를 체계적으로 정리한다. mcfadden1974conditional 에 의해 정립된 중심 개념은 확률효용 모형(Random Utility Model)이다. 의사결정자는 잠재 효용(latent utility)이 가장 높은 대안을 선택하며 계량경제학자는 그 효용 자체가 아니라 오직 관측된 '선택'만을 보게 된다. 효용의 관측되지 않는 오차 성분에 대한 다양한 분포 가정을 통해 로짓(logit), 프로빗(probit), 순서형(ordered), 다항(multinomial), 중첩(nested), 혼합(mixed) 모형 등이 도출된다. 본 장은 이항 선택 사례에서 출발하여, 순서형 및 비순서형 다항 결과로 확장하고 한계효과(marginal effects)와 탄력성(elasticities)을 통한 모형 해석을 다룬 후, 가산 데이터(count data), 희귀 사건(rare events), 로그 0 문제(log-of-zero problem), 그리고 총량 수요 추정(aggregate demand estimation)으로 나아간다. 총량 수요 추정 내용은 구조 계량경제학과 수요 추정 절의 구조적 산업조직론(structural industrial organization) 논의와 직접 연결된다.
 
 ```r
 knitr::opts_chunk$set(warning = FALSE, message = FALSE)
@@ -11377,7 +11141,7 @@ xbar <- colMeans(dat[, c("x1", "x2", "x3")])
 inv_logit(coef(fit_logit)[1] + sum(coef(fit_logit)[-1] * xbar))
 ```
 
-`predict` 메서드는 동일한 값과 함께 표준오차를 제공하므로, 이를 통해 예측 확률에 대한 점별 신뢰구간(pointwise confidence intervals)을 구할 수 있다.
+`predict` 메서드는 동일한 값과 함께 표준오차를 제공하므로 이를 통해 예측 확률에 대한 점별 신뢰구간(pointwise confidence intervals)을 구할 수 있다.
 
 ```r
 nd <- data.frame(x1 = mean(dat$x1), x2 = mean(dat$x2),
@@ -11399,7 +11163,7 @@ $$
 
 여기서 $\Phi$는 표준정규 cdf이다. 오차가 분산이 1로 고정된 정규분포를 따른다는 점을 제외하면 잠재변수 유도 과정은 완전히 동일하다. $\Phi$는 지수를 선형화하는 닫힌 형태(closed-form)의 역함수가 없기 때문에 승산비로 해석할 수 없으며 프로빗 계수는 부호와 한계효과를 통해 해석한다.
 
-로짓과 프로빗은 부호, 유의성 및 적합 확률 측면에서 거의 항상 일치하며 주로 오차 분포의 꼬리 두께(tail thickness)에서 차이가 난다. 로짓은 꼬리 부분에 다소 더 많은 확률 질량을 부여하므로, 극단적인 지수 값에 대해 약간 더 높은 확률을 예측한다. 둘 중 어느 모형을 선택할지는 대개 관례의 문제이다. 역학(epidemiology)과 선택 모델링(choice modeling)에서는 승산비 해석 및 확률효용과의 명시적 연결 덕분에 로짓이 우세한 반면, 계량경제학에서는 특히 이항 방정식이 표본선택(sample-selection)이나 연립방정식(simultaneous-equations) 모형과 같은 더 큰 정규분포 시스템의 일부일 때 프로빗이 널리 사용된다.
+로짓과 프로빗은 부호, 유의성 및 적합 확률 측면에서 거의 항상 일치하며 주로 오차 분포의 꼬리 두께(tail thickness)에서 차이가 난다. 로짓은 꼬리 부분에 다소 더 많은 확률 질량을 부여하므로 극단적인 지수 값에 대해 약간 더 높은 확률을 예측한다. 둘 중 어느 모형을 선택할지는 대개 관례의 문제이다. 역학(epidemiology)과 선택 모델링(choice modeling)에서는 승산비 해석 및 확률효용과의 명시적 연결 덕분에 로짓이 우세한 반면, 계량경제학에서는 특히 이항 방정식이 표본선택(sample-selection)이나 연립방정식(simultaneous-equations) 모형과 같은 더 큰 정규분포 시스템의 일부일 때 프로빗이 널리 사용된다.
 
 ```r
 fit_probit <- glm(y ~ x1 + x2 + x3, family = binomial(link = "probit"),
@@ -11445,7 +11209,7 @@ $x_1$이 증가함에 따라 확률 질량이 낮은 범주에서 높은 범주�
 
 #### 설명변수가 투입되는 두 가지 방식
 
-순서가 없는 대안을 다룰 때는 두 종류의 설명변수를 구분하는 것이 필수적이다. 소득이나 연령과 같은 의사결정자의 특성(characteristics of the decision maker)은 대안에 따라 변하지 않으므로 대안별 고유 계수(alternative-specific coefficients)와 함께 투입되어야 한다. 이것이 다항 로짓(multinomial logit)이다. 반면 가격이나 이동 시간과 같은 대안의 속성(attributes of the alternatives)은 대안에 따라 달라지며 단일한 일반 계수(generic coefficient)와 함께 투입된다. 이것이 mcfadden1974conditional 의 조건부 로짓(conditional logit)이다. 두 방식을 결합한 모형은 초기 문헌에서 종종 혼합(mixed) 모형으로 불렸으나, 현재 이 용어는 주로 확률계수(random coefficients) 모형을 지칭한다.
+순서가 없는 대안을 다룰 때는 두 종류의 설명변수를 구분하는 것이 필수적이다. 소득이나 연령과 같은 의사결정자의 특성(characteristics of the decision maker)은 대안에 따라 변하지 않으므로 대안별 고유 계수(alternative-specific coefficients)와 함께 투입되어야 한다. 이것이 다항 로짓(multinomial logit)이다. 반면 가격이나 이동 시간과 같은 대안의 속성(attributes of the alternatives)은 대안에 따라 달라지며 단일한 일반 계수(generic coefficient)와 함께 투입된다. 이것이 mcfadden1974conditional 의 조건부 로짓(conditional logit)이다. 두 방식을 결합한 모형은 초기 문헌에서 종종 혼합(mixed) 모형으로 불렸으나 현재 이 용어는 주로 확률계수(random coefficients) 모형을 지칭한다.
 
 결정론적 효용을 다음과 같이 표기할 때,
 
@@ -11459,14 +11223,14 @@ $$
 P_{ij} = \frac{\exp(V_{ij})}{\sum_{k=1}^J \exp(V_{ik})}.
 $$
 
-효용의 차이만이 중요하므로, 하나의 대안을 기준(reference) 대안으로 설정한다. 기준 대안의 상수항과 $\boldsymbol\gamma$는 0으로 정규화되므로, 식별 가능한 대안별 상수항 및 계수 벡터는 최대 $J-1$개이다.
+효용의 차이만이 중요하므로 하나의 대안을 기준(reference) 대안으로 설정한다. 기준 대안의 상수항과 $\boldsymbol\gamma$는 0으로 정규화되므로 식별 가능한 대안별 상수항 및 계수 벡터는 최대 $J-1$개이다.
 
 #### nnet과 mlogit을 활용한 추정
 
 `nnet::multinom` 함수는 개체 특성 변수(case-specific regressors)를 포함하는 다항 로짓을 적합한다. 다음 예제는 연속형 공변량에 의해 유도되는 3개 범주의 선택을 시뮬레이션한다.
 
 ```r
-## 아래 시뮬레이션 효용을 위한 굼벨 난수 생성 (추가 패키지 의존성 방지)
+# 아래 시뮬레이션 효용을 위한 굼벨 난수 생성 (추가 패키지 의존성 방지)
 rgumbel <- function(k) -log(-log(runif(k)))
 ```
 
@@ -11494,7 +11258,7 @@ library(mlogit)
 data("Heating", package = "mlogit")
 H <- dfidx(Heating, choice = "depvar", varying = c(3:12))
 
-## 일반 비용 계수, 대안별 상수항 없음
+# 일반 비용 계수, 대안별 상수항 없음
 m0 <- mlogit(depvar ~ ic + oc | 0, H)
 summary(m0)
 
@@ -11527,7 +11291,7 @@ $$
 E\Bigl(\max_j U_{ij}\Bigr) = \ln \sum_{j=1}^J e^{V_{ij}} + C,
 $$
 
-여기서 $C$는 차분을 취할 때 상쇄되는 상수이다. 로그합의 변화량을 소득의 한계효용(가격 또는 비용 계수의 음수값)으로 나누면, 정책으로 인한 속성 변화를 소비자 잉여의 보상변화(Compensating Variation, CV) 측도로 환산할 수 있다. `mlogit`의 `logsum` 함수는 이 항을 직접 계산하므로, 예를 들어 대중교통 이동 시간 단축으로 인한 후생 잉여는 정책 변화 전후의 포괄가치 차이를 적절히 스케일링하여 계산할 수 있다.
+여기서 $C$는 차분을 취할 때 상쇄되는 상수이다. 로그합의 변화량을 소득의 한계효용(가격 또는 비용 계수의 음수값)으로 나누면, 정책으로 인한 속성 변화를 소비자 잉여의 보상변화(Compensating Variation, CV) 측도로 환산할 수 있다. `mlogit`의 `logsum` 함수는 이 항을 직접 계산하므로 예를 들어 대중교통 이동 시간 단축으로 인한 후생 잉여는 정책 변화 전후의 포괄가치 차이를 적절히 스케일링하여 계산할 수 있다.
 
 선택 모형에서의 한계효과
 
@@ -11547,7 +11311,6 @@ $$
 $$
 
 따라서 특정 대안의 자체 속성이 개선되면 해당 대안의 선택 확률이 증가하고 모든 경쟁 대안의 확률은 비례적으로 감소한다. 이러한 비례성이 바로 다음에 살펴볼 무관한 대안의 독립성(IIA) 속성이다.
-
 
 #### IIA 속성과 그에 대한 비판
 
@@ -11571,7 +11334,7 @@ H = (\hat{\boldsymbol\beta}_s - \hat{\boldsymbol\beta}_f)'
 (\hat{\boldsymbol\beta}_s - \hat{\boldsymbol\beta}_f),
 $$
 
-여기서 $\hat{\boldsymbol\beta}_f$와 $\hat{\mathbf V}_f$는 전체 선택 집합에서 얻은 추정치이고 $\hat{\boldsymbol\beta}_s$와 $\hat{\mathbf V}_s$는 공통 계수로 제한된 부분 집합에서 얻은 추정치이다. IIA라는 귀무가설 하에서 $H$는 공통 계수의 개수와 같은 자유도를 갖는 점근적 카이제곱 분포를 따른다. 통계량이 크다는 것은 대안을 제외했을 때 추정치가 크게 변한다는 신호이며 이는 IIA가 기각되고 더 풍부한 상관 구조가 필요함을 의미한다. 이 검정은 유한 표본에서 공분산 행렬의 차분이 양의 준정부호(positive definite)가 되지 않는 등 표본 성질이 불안정할 수 있으므로, 해당 응용 분야에서 IIA의 실질적인 타당성과 함께 종합적으로 해석하는 것이 좋다.
+여기서 $\hat{\boldsymbol\beta}_f$와 $\hat{\mathbf V}_f$는 전체 선택 집합에서 얻은 추정치이고 $\hat{\boldsymbol\beta}_s$와 $\hat{\mathbf V}_s$는 공통 계수로 제한된 부분 집합에서 얻은 추정치이다. IIA라는 귀무가설 하에서 $H$는 공통 계수의 개수와 같은 자유도를 갖는 점근적 카이제곱 분포를 따른다. 통계량이 크다는 것은 대안을 제외했을 때 추정치가 크게 변한다는 신호이며 이는 IIA가 기각되고 더 풍부한 상관 구조가 필요함을 의미한다. 이 검정은 유한 표본에서 공분산 행렬의 차분이 양의 준정부호(positive definite)가 되지 않는 등 표본 성질이 불안정할 수 있으므로 해당 응용 분야에서 IIA의 실질적인 타당성과 함께 종합적으로 해석하는 것이 좋다.
 
 ### IIA 가정의 완화
 
@@ -11583,7 +11346,7 @@ $$
 \exp\!\left(-\sum_{m=1}^{M}\Bigl(\sum_{j \in B_m} e^\Bigr)^{\lambda_m}\right),
 $$
 
-여기서 $B_m$은 둥지 $m$에 속한 대안들의 집합이고 $\lambda_m \in (0,1]$은 둥지 내 상관관계를 통제하는 모수이다. 모든 둥지에 대해 $\lambda_m = 1$이면 오차는 i.i.d. 굼벨이 되어 일반 로짓 모형으로 축소된다. $\lambda_m$이 작을수록 더 강한 상관관계를 의미하므로, $1 - \lambda_m$은 둥지 내 의존성(within-nest dependence)의 측도가 된다. 선택 확률은 둥지의 한계 확률과 둥지 내 대안의 조건부 확률의 곱으로 깔끔하게 분해된다.
+여기서 $B_m$은 둥지 $m$에 속한 대안들의 집합이고 $\lambda_m \in (0,1]$은 둥지 내 상관관계를 통제하는 모수이다. 모든 둥지에 대해 $\lambda_m = 1$이면 오차는 i.i.d. 굼벨이 되어 일반 로짓 모형으로 축소된다. $\lambda_m$이 작을수록 더 강한 상관관계를 의미하므로 $1 - \lambda_m$은 둥지 내 의존성(within-nest dependence)의 측도가 된다. 선택 확률은 둥지의 한계 확률과 둥지 내 대안의 조건부 확률의 곱으로 깔끔하게 분해된다.
 
 $$
 P_j = \underbrace{\frac{e^{Z_j/\lambda_l}}{\sum_{k\in B_l} e^{Z_k/\lambda_l}}}_{\text{둥지 내(within-nest)}}
@@ -11593,7 +11356,7 @@ P_j = \underbrace{\frac{e^{Z_j/\lambda_l}}{\sum_{k\in B_l} e^{Z_k/\lambda_l}}}_{
 I_l = \ln \sum_{k\in B_l} e^{Z_k/\lambda_l},
 $$
 
-여기서 $I_l$은 둥지 $l$의 포괄가치(inclusive value)이며 $W_l + \lambda_l I_l$은 해당 둥지에서 최선의 대안을 선택할 때의 기대 효용이다. IIA는 둥지 내부에서는 성립하지만 둥지 간에는 성립하지 않으므로, 두 버스를 동일한 둥지에 묶음으로써 빨간 버스/파란 버스 문제를 해결한다. 이 모형은 완전정보 최대우도법(Full-Information Maximum Likelihood, FIML)으로 추정하거나, 하위(둥지 내) 모형을 먼저 추정한 후 그 포괄가치를 상위(둥지) 모형에 투입하는 2단계 순차 추정법(일치성은 있으나 효율성은 다소 떨어짐)으로 추정할 수 있다. 모든 둥지 모수가 1이라는 가설(중첩 없음)과 둥지 모수들이 서로 같다는 가설은 우도비 검정, 왈드 검정, 또는 스코어 검정을 통해 검정할 수 있다.
+여기서 $I_l$은 둥지 $l$의 포괄가치(inclusive value)이며 $W_l + \lambda_l I_l$은 해당 둥지에서 최선의 대안을 선택할 때의 기대 효용이다. IIA는 둥지 내부에서는 성립하지만 둥지 간에는 성립하지 않으므로 두 버스를 동일한 둥지에 묶음으로써 빨간 버스/파란 버스 문제를 해결한다. 이 모형은 완전정보 최대우도법(Full-Information Maximum Likelihood, FIML)으로 추정하거나, 하위(둥지 내) 모형을 먼저 추정한 후 그 포괄가치를 상위(둥지) 모형에 투입하는 2단계 순차 추정법(일치성은 있으나 효율성은 다소 떨어짐)으로 추정할 수 있다. 모든 둥지 모수가 1이라는 가설(중첩 없음)과 둥지 모수들이 서로 같다는 가설은 우도비 검정, 왈드 검정, 또는 스코어 검정을 통해 검정할 수 있다.
 
 #### 다항 프로빗
 
@@ -11604,7 +11367,7 @@ U_{ij} = V_{ij} + \varepsilon_{ij}, \qquad
 (\varepsilon_{i1},\dots,\varepsilon_{iJ})' \sim N(\mathbf 0, \boldsymbol\Omega),
 $$
 
-따라서 어떠한 대체 패턴도 허용되며 IIA 가정은 완전히 배제된다. 그 대가로 선택 확률은 닫힌 형태가 존재하지 않는 $(J-1)$차원 정규 적분(normal integrals)이 된다. 효용의 차이만이 식별 가능하므로, 차분 행렬 $M^l$에 대해 오차 차분의 공분산이 $\boldsymbol\Omega^l = M^l \boldsymbol\Omega M^{l\prime}$인 오차 차분 모형으로 추정되며 전체 척도는 분산 하나를 정규화하여 고정한다. $J$개의 대안이 있을 때 공분산 행렬은 $J(J+1)/2$개의 구조적 모수를 가지며 이 중 $J(J-1)/2 - 1$개만이 식별된다. 적분값은 시뮬레이션을 통해 계산되는데, GHK(Geweke-Hajivassiliou-Keane) 평활 순환 시뮬레이터(smooth recursive simulator)를 사용하여 결합 확률을 절단 정규분포(truncated normal)의 난수 추출로 계산되는 조건부 1변량 정규 확률들의 곱으로 분해한다. 이후 시뮬레이션 최대우도법(Simulated Maximum Likelihood, SML)을 통해 시뮬레이션된 확률을 극대화한다.
+따라서 어떠한 대체 패턴도 허용되며 IIA 가정은 완전히 배제된다. 그 대가로 선택 확률은 닫힌 형태가 존재하지 않는 $(J-1)$차원 정규 적분(normal integrals)이 된다. 효용의 차이만이 식별 가능하므로 차분 행렬 $M^l$에 대해 오차 차분의 공분산이 $\boldsymbol\Omega^l = M^l \boldsymbol\Omega M^{l\prime}$인 오차 차분 모형으로 추정되며 전체 척도는 분산 하나를 정규화하여 고정한다. $J$개의 대안이 있을 때 공분산 행렬은 $J(J+1)/2$개의 구조적 모수를 가지며 이 중 $J(J-1)/2 - 1$개만이 식별된다. 적분값은 시뮬레이션을 통해 계산되는데, GHK(Geweke-Hajivassiliou-Keane) 평활 순환 시뮬레이터(smooth recursive simulator)를 사용하여 결합 확률을 절단 정규분포(truncated normal)의 난수 추출로 계산되는 조건부 1변량 정규 확률들의 곱으로 분해한다. 이후 시뮬레이션 최대우도법(Simulated Maximum Likelihood, SML)을 통해 시뮬레이션된 확률을 극대화한다.
 
 #### 혼합(확률계수) 로짓 Logit)
 
@@ -11631,7 +11394,7 @@ P_{il} = \sum_{c=1}^{C} \pi_c \,
 \frac{e^{\boldsymbol\beta_c'\mathbf x_{il}}}{\sum_j e^{\boldsymbol\beta_c'\mathbf x_{ij}}} .
 $$
 
-잠재계층 로짓은 이질성이 매끄러운 연속 분포보다는 충성 고객 대 가격 민감 고객과 같이 소수의 구별되는 소비자 유형으로 더 잘 설명되는 응용 분야에 적합하며 혼합 분포에 대한 모수적 형태를 가정할 필요가 없다는 장점이 있다. 빈 계층이 존재할 수 있을 때 통상적인 우도비 검정은 비표준적이므로, 계층 수는 BIC와 같은 정보 기준(information criteria)을 바탕으로 선택한다. R에서는 `gmnl` 패키지를 통해 혼합 로짓과 잠재계층 로짓을 모두 추정할 수 있다.
+잠재계층 로짓은 이질성이 매끄러운 연속 분포보다는 충성 고객 대 가격 민감 고객과 같이 소수의 구별되는 소비자 유형으로 더 잘 설명되는 응용 분야에 적합하며 혼합 분포에 대한 모수적 형태를 가정할 필요가 없다는 장점이 있다. 빈 계층이 존재할 수 있을 때 통상적인 우도비 검정은 비표준적이므로 계층 수는 BIC와 같은 정보 기준(information criteria)을 바탕으로 선택한다. R에서는 `gmnl` 패키지를 통해 혼합 로짓과 잠재계층 로짓을 모두 추정할 수 있다.
 
 해석, 한계효과 및 적합도
 
@@ -11648,10 +11411,10 @@ $$
 상호작용항이나 다항식이 없는 일반 선형 모형에서는 편효과가 관측치 간에 변하지 않으므로 두 값이 일치한다. 그러나 상호작용항, 다항식, 또는 로짓이나 프로빗과 같은 연결함수로 인해 조건부 평균이 선형성을 벗어나는 순간, 평균에서의 편효과(PEA)와 평균 편효과(APE)는 일반적으로 서로 달라진다. APE는 가상의 평균적 개인을 묘사하기보다는 실제 행위자들의 분포 전체에 걸쳐 평균을 취하기 때문에 일반적으로 모집단에 대해 더 의미 있는 요약치이다. 반면 PEA는 예를 들어 이항 설명변수의 평균값이 정수가 아닌 경우처럼 데이터의 지지집합(support)을 벗어난 지점에서 계산될 위험이 있다. 프로빗 모형에서 $x_k$가 확률에 미치는 한계효과는 $\phi(\mathbf x_i'\boldsymbol\beta)\,\beta_k$이고 로짓 모형에서는 $\Lambda(\mathbf x_i'\boldsymbol\beta)(1-\Lambda(\mathbf x_i'\boldsymbol\beta))\,\beta_k$이다. 첫 번째 형태를 표본 전체에서 평균하면 APE가 되고 $\bar{\mathbf x}$에서 평가하면 PEA가 된다.
 
 ```r
-## 개별 기울기를 평균하여 로짓 모형에서 x1의 평균 편효과(APE) 계산
+# 개별 기울기를 평균하여 로짓 모형에서 x1의 평균 편효과(APE) 계산
 lp <- predict(fit_logit, type = "link")
 ape_x1 <- mean(dlogis(lp)) * coef(fit_logit)["x1"]
-## 평균에서의 편효과(PEA) 계산
+# 평균에서의 편효과(PEA) 계산
 pea_x1 <- dlogis(sum(coef(fit_logit) * c(1, colMeans(dat[, c("x1","x2","x3")])))) *
   coef(fit_logit)["x1"]
 c(APE = unname(ape_x1), PEA = unname(pea_x1))
@@ -11691,7 +11454,7 @@ $$
 R^2_{\text{McF}} = 1 - \frac{\ln \hat L_{\text{full}}}{\ln \hat L_0},
 $$
 
-이는 절편만 포함된 모형 대비 최대화된 로그우도의 비례적 개선도를 나타낸다. 0과 1 사이에 유계되지만 선형 $R^2$와 같은 분산 설명 비율의 의미를 갖지는 않는다. 대략 0.2에서 0. 사이의 값만으로도 이미 매우 우수한 적합도를 나타낸다. 상호보완적인 의사결정 중심의 지표는 분류 정확도(classification accuracy, 적중률 hit rate)이다. 이는 적합 확률이 특정 임계값(0.5보다는 표본 내 1의 비율을 사용하는 경우가 많음)을 초과할 때 $y = 1$로 예측하고 혼동 행렬(confusion matrix)에서 정분류와 오분류를 교차 집계하여 구한다. 적중률은 임의의 분류 기준값에 의존하므로, 모든 임계값에 걸쳐 민감도(sensitivity) 대 1-특이도(1 - specificity)를 적분한 ROC 곡선 아래 면적(AUC)이 임계값에 독립적인 판별력 요약 지표로 활용된다.
+이는 절편만 포함된 모형 대비 최대화된 로그우도의 비례적 개선도를 나타낸다. 0과 1 사이에 유계되지만 선형 $R^2$와 같은 분산 설명 비율의 의미를 갖지는 않는다. 대략 0.2에서 0. 사이의 값만으로도 이미 매우 우수한 적합도를 나타낸다. 상호보완적인 의사결정 중심의 지표는 분류 정확도(classification accuracy, 적중률 hit rate)이다. 이는 적합 확률이 특정 임계값(0.5보다는 표본 내 1의 비율을 사용하는 경우가 많음)을 초과할 때 $y = 1$로 예측하고 혼동 행렬(confusion matrix)에서 정분류와 오분류를 교차 집계하여 구한다. 적중률은 임의의 분류 기준값에 의존하므로 모든 임계값에 걸쳐 민감도(sensitivity) 대 1-특이도(1 - specificity)를 적분한 ROC 곡선 아래 면적(AUC)이 임계값에 독립적인 판별력 요약 지표로 활용된다.
 
 ```r
 ll_full <- as.numeric(logLik(fit_logit))
@@ -11734,7 +11497,7 @@ summary(fit_pois)$coefficients
 포아송 모형은 조건부 분산이 조건부 평균과 같다는 등산포(equidispersion) 제약을 부과한다. 그러나 실제 가산 데이터는 관측되지 않은 이질성이나 사건의 군집화로 인해 분산이 평균을 초과하는 과산포(overdispersion)를 보이는 경우가 대부분이다. 과산포를 무시하더라도 계수 추정치는 여전히 일치성을 유지하지만 보고되는 표준오차가 과도하게 작아져 통계적 유의성이 과장된다. cameron1986econometric 의 아이디어에 기반한 공식 검정법은 잔차 제곱에 대한 보조 표현식을 적합된 평균에 회귀시켜 분산이 평균보다 빠르게 증가하는지 확인한다.
 
 ```r
-## 보조 과산포 검정: 분산 대 평균
+# 보조 과산포 검정: 분산 대 평균
 muhat <- predict(fit_pois, type = "response")
 z <- ((cd$yc - muhat)^2 - cd$yc) / muhat
 od_test <- summary(lm(z ~ muhat - 1))$coefficients
@@ -11777,20 +11540,19 @@ $$
 
 #### 확률계수 수요 모형)
 
-총량 데이터에 적용된 기본 로짓 모형은 IIA 속성을 그대로 이어받으므로, 교차 가격 탄력성이 제품 간 유사도가 아니라 오직 시장 점유율에만 의존하게 되어 빨간 버스/파란 버스 비판에서 제기된 비현실적인 대체 패턴을 만든다. BLP 모형으로 불리는 berry1995automobile 은 선호 계수 $\boldsymbol\beta_i$와 가격 민감도 $\alpha_i$가 소비자 분포에 따라 변하도록 허용함으로써 이 문제를 해결하며 이는 혼합 로짓 개념을 총량 데이터에 정확히 적용한 것이다. 확률계수는 소비자가 유사한 특성을 가진 제품으로 대체하도록 유도하므로, 특정 미니밴의 가격 인하는 모든 자동차에서 균등하게 점유율을 흡수하는 것이 아니라 다른 미니밴들로부터 불균등하게 많은 점유율을 끌어오게 되어 현실적인 자체 및 교차 가격 탄력성을 생성한다.
+총량 데이터에 적용된 기본 로짓 모형은 IIA 속성을 그대로 이어받으므로 교차 가격 탄력성이 제품 간 유사도가 아니라 오직 시장 점유율에만 의존하게 되어 빨간 버스/파란 버스 비판에서 제기된 비현실적인 대체 패턴을 만든다. BLP 모형으로 불리는 berry1995automobile 은 선호 계수 $\boldsymbol\beta_i$와 가격 민감도 $\alpha_i$가 소비자 분포에 따라 변하도록 허용함으로써 이 문제를 해결하며 이는 혼합 로짓 개념을 총량 데이터에 정확히 적용한 것이다. 확률계수는 소비자가 유사한 특성을 가진 제품으로 대체하도록 유도하므로 특정 미니밴의 가격 인하는 모든 자동차에서 균등하게 점유율을 흡수하는 것이 아니라 다른 미니밴들로부터 불균등하게 많은 점유율을 끌어오게 되어 현실적인 자체 및 교차 가격 탄력성을 생성한다.
 
 추정은 3개의 루프(loops)를 중첩하여 진행된다. 내부 루프(inner loop)는 수축 매핑(contraction mapping)을 통해 점유율 방정식 시스템을 풀어, 임의의 후보 모수 벡터에 대해 예측 점유율과 관측 점유율을 일치시키는 평균 효용 $\delta_{jt}$를 도출한다. 중간 단계에서는 구조적 오차 $\xi_{jt} = \delta_{jt} - (\mathbf x_{jt}'\boldsymbol\beta - \alpha p_{jt})$를 구성하고 이를 도구변수와 결합하여 GMM 모멘트를 구축한다. 외부 루프(outer loop)는 GMM 목적함수를 최소화하도록 비선형 확률계수 모수를 탐색한다. 확률계수(대체) 모수의 식별은 경쟁 제품의 특성에 점유율이 어떻게 반응하는지로부터 도출되며 이것이 BLP 도구변수가 핵심적인 이유다. R에서는 `BLPestimatoR` 패키지가 완전한 추정량을 구현하고 있다. 이러한 수요 시스템의 비모수적 식별을 포함한 계량경제학적 기초는 berry2014identification 에서 발전되었으며 수요 추정부터 반사실적 합병 및 후생 분석에 이르는 완전한 구조적 분석 과정은 구조 계량경제학과 수요 추정 절에서 다룬다.
 
 ### 요약
 
-확률효용 모형(random utility model)은 본 장을 관통하는 핵심 줄기이다. 임계값을 넘는 잠재 지수는 이항 로짓과 프로빗을 생성하고 순서화된 구간으로 분할된 단일 지수는 순서형 로짓과 프로빗을 도출하며 경쟁하는 대안별 효용은 다항 로짓과 조건부 로짓을 구성하는데, 이들의 i.i.d. 굼벨 오차는 무관한 대안의 독립성(IIA)을 부과한다. 이 가정을 완화하려는 시도는 중첩 로짓, 다항 프로빗, 그리고 매우 유연한 혼합 로짓 및 잠재계층 로짓의 개발로 이어졌다. 이러한 모형들은 모두 비선형이므로, 평균에서의 편효과(PEA)와 평균 편효과(APE)의 구분이 중요한 한계효과, 탄력성 및 준탄력성, 그리고 상호작용항과 모형 적합도에 대한 신중한 처리를 통해 해석이 이루어진다. 동일한 우도 기반 방법론은 포아송 및 음이항 회귀를 통해 가산 데이터로 확장되며 여기서 강건 표준오차를 결합한 포아송 준최대우도(Poisson QML)는 강건한 기본 접근법이자 로그 0 변환을 지양하라는 현대적 조언의 근거를 명확히 해준다. 마지막으로 베리 역변환과 BLP 확률계수 및 내생 가격에 대한 도구변수를 결합하여 소비자 전체에 걸쳐 확률효용 논리를 집계함으로써, 구조 계량경제학과 수요 추정 절의 구조적 산업조직론 분석을 뒷받침하는 수요 시스템을 도출할 수 있다.
+확률효용 모형(random utility model)은 본 장을 관통하는 핵심 줄기이다. 임계값을 넘는 잠재 지수는 이항 로짓과 프로빗을 생성하고 순서화된 구간으로 분할된 단일 지수는 순서형 로짓과 프로빗을 도출하며 경쟁하는 대안별 효용은 다항 로짓과 조건부 로짓을 구성하는데, 이들의 i.i.d. 굼벨 오차는 무관한 대안의 독립성(IIA)을 부과한다. 이 가정을 완화하려는 시도는 중첩 로짓, 다항 프로빗, 그리고 매우 유연한 혼합 로짓 및 잠재계층 로짓의 개발로 이어졌다. 이러한 모형들은 모두 비선형이므로 평균에서의 편효과(PEA)와 평균 편효과(APE)의 구분이 중요한 한계효과, 탄력성 및 준탄력성, 그리고 상호작용항과 모형 적합도에 대한 신중한 처리를 통해 해석이 이루어진다. 동일한 우도 기반 방법론은 포아송 및 음이항 회귀를 통해 가산 데이터로 확장되며 여기서 강건 표준오차를 결합한 포아송 준최대우도(Poisson QML)는 강건한 기본 접근법이자 로그 0 변환을 지양하라는 현대적 조언의 근거를 명확히 해준다. 마지막으로 베리 역변환과 BLP 확률계수 및 내생 가격에 대한 도구변수를 결합하여 소비자 전체에 걸쳐 확률효용 논리를 집계함으로써, 구조 계량경제학과 수요 추정 절의 구조적 산업조직론 분석을 뒷받침하는 수요 시스템을 도출할 수 있다.
 
 <!-- ========================================= -->
 <!-- Chapter: 07.6-tweedie-regression.Rmd -->
 <!-- ========================================= -->
 
-
-## 트위디 회귀 
+## 트위디 회귀
 
 우리가 모형화하려는 많은 결과변수(outcome)는 정확한 0과 연속형 양수 금액의 혼합(mixture) 형태를 띤다. 보험 가입자가 1년 동안 보험사에 청구하는 총 보험금은 대다수 고객에게 0원이며 청구가 발생한 나머지 고객에게는 오른쪽으로 치우친(right-skewed) 양수이다. 특정 기상 관측소의 일일 강수량은 비가 오지 않는 한 0이다. 트롤선(trawl)으로 어획한 특정 어종의 생물량(biomass)은 대부분의 예망(haul)에서 0이고 나머지는 양수이다. 고객의 월간 총 지출액은 비활동 고객에게는 0이고 활동 고객에게는 양수이다. 이들 각각은 0에 확률 질량의 스파이크(spike)가 집중되어 있는 연속형 변수이며 가우시안(Gaussian, 정규분포), 감마(Gamma), 포아송(Poisson) 분포 중 그 어느 것으로도 이를 적절히 설명할 수 없다. 가우시안 분포는 왜도(skewness)와 0에서의 하한을 무시하고 감마 분포는 엄격하게 양수만 취하므로 0에서 확률 질량을 가질 수 없으며 포아송 분포는 연속형 금액(amounts)이 아닌 가산치(counts, 횟수)를 위한 분포이기 때문이다. 이러한 형태에 정확히 부합하는 분포이자 이를 기반으로 구축된 회귀모형이 바로 트위디(Tweedie) 분포이다.
 
@@ -11821,7 +11583,7 @@ $$
 | $p = 3$ | 역가우시안(inverse Gaussian) | $(0,\infty)$ | $\phi\mu^3$ |
 | $p > 2$ | 양의 안정분포(positive stable) | $(0,\infty)$ | $\phi\mu^p$ |
 
-트위디 분포를 대체 불가능하게 만들며 표준 GLM 분포 중 유사한 예를 찾을 수 없게 하는 핵심 구간은 $1 < p < 2$이다. 오직 이 구간에서만 분포가 양의 실수선 위에서 연속적이면서도 단일 점 0에 엄격한 양의 확률을 부여한다. 이는 확률적 횟수로 발생하는 양의 금액들의 합이 따르는 법칙이며 본 장의 나머지 부분에서 주로 다룰 주제이기도 한다. $0 < p < 1$ 구간에서 트위디 모형이 존재하지 않는 것은 유도 과정의 누락 때문이 아니다. jorgensen1997theory 는 어떠한 지수분산모형도 이러한 분산 함수를 가질 수 없음을 증명하였으므로, 이 구간은 수학적으로 완전히 비어 있다.
+트위디 분포를 대체 불가능하게 만들며 표준 GLM 분포 중 유사한 예를 찾을 수 없게 하는 핵심 구간은 $1 < p < 2$이다. 오직 이 구간에서만 분포가 양의 실수선 위에서 연속적이면서도 단일 점 0에 엄격한 양의 확률을 부여한다. 이는 확률적 횟수로 발생하는 양의 금액들의 합이 따르는 법칙이며 본 장의 나머지 부분에서 주로 다룰 주제이기도 한다. $0 < p < 1$ 구간에서 트위디 모형이 존재하지 않는 것은 유도 과정의 누락 때문이 아니다. jorgensen1997theory 는 어떠한 지수분산모형도 이러한 분산 함수를 가질 수 없음을 증명하였으므로 이 구간은 수학적으로 완전히 비어 있다.
 
 $p \neq 1, 2$일 때 정준 모수와 큐뮬런트 함수는 다음과 같은 닫힌 형태(closed form)를 가진다.
 $$
@@ -11880,7 +11642,7 @@ ggplot(data.frame(y = ygrid, d = dens), aes(y, d)) +
   causalverse::ama_theme()
 ```
 
-분산 함수 자체는 트위디 분포가 인접한 다른 분포들 사이에서 어디에 위치하는지 보여주는 가장 명확한 방법이다. $\operatorname{Var}(Y) = \phi\,\mu^{p}$이므로, 거듭제곱 $p$는 평균 증가에 따라 분산이 얼마나 빠르게 증가하는지를 제어하며 가우시안의 상수 분산, 포아송의 선형 분산, 감마의 이차 분산 사이를 연속적으로 보간(interpolate)한다.
+분산 함수 자체는 트위디 분포가 인접한 다른 분포들 사이에서 어디에 위치하는지 보여주는 가장 명확한 방법이다. $\operatorname{Var}(Y) = \phi\,\mu^{p}$이므로 거듭제곱 $p$는 평균 증가에 따라 분산이 얼마나 빠르게 증가하는지를 제어하며 가우시안의 상수 분산, 포아송의 선형 분산, 감마의 이차 분산 사이를 연속적으로 보간(interpolate)한다.
 
 ```r
 mu_seq <- seq(0.2, 5, length.out = 200)
@@ -11913,7 +11675,7 @@ $$
 $$
 w_i = \frac{1}{V(\mu_i)}\left(\frac{\partial \mu_i}{\partial \eta_i}\right)^{2} = \frac{\mu_i^{2}}{\mu_i^{p}} = \mu_i^{2-p}
 $$
-수렴할 때까지 이를 반복한다. 이 스코어 방정식은 준우도 추정방정식(quasi-likelihood estimating equations)과 정확히 일치하므로, 설령 완전한 트위디 분포 가정이 문자 그대로 정확하지 않더라도 평균 모형과 분산 함수만 올바르다면 회귀계수 추정량은 일치성(consistency)을 갖는다. 이는 트위디 모형이 실무에서 매우 강건(robust)한 이유 중 하나이다. IRLS가 최소화하는 이탈도(deviance)는 개별 단위 이탈도들의 합이다.
+수렴할 때까지 이를 반복한다. 이 스코어 방정식은 준우도 추정방정식(quasi-likelihood estimating equations)과 정확히 일치하므로 설령 완전한 트위디 분포 가정이 문자 그대로 정확하지 않더라도 평균 모형과 분산 함수만 올바르다면 회귀계수 추정량은 일치성(consistency)을 갖는다. 이는 트위디 모형이 실무에서 매우 강건(robust)한 이유 중 하나이다. IRLS가 최소화하는 이탈도(deviance)는 개별 단위 이탈도들의 합이다.
 $$
 d(y, \mu) = 2\left[\frac{y\,(y^{1-p} - \mu^{1-p})}{1-p} - \frac{y^{2-p} - \mu^{2-p}}{2-p}\right], \qquad p \neq 1, 2,
 $$
@@ -11925,7 +11687,7 @@ $$
 
 #### 프로파일 우도를 통한 거듭제곱 모수 추정
 
-거듭제곱 모수 $p$는 고정된 분포 내부의 모수가 아니라 우리가 어떤 분포를 적합하고 있는지를 결정하는 지수이므로, GLM 알고리즘 자체만으로는 추정할 수 없는 유일한 모수이다. 이는 프로파일 우도(profile likelihood)를 통해 추정된다. 격자(grid) 상의 각 후보 $p$에 대해 GLM을 적합하고, 분산 모수를 추정한 뒤, 밀도 계산 루틴을 활용하여 적합값에서의 전체 트위디 로그우도를 계산하고, 이를 극대화하는 $p$를 선택한다. 이 단계가 바로 닫힌 형태가 없는 밀도함수를 진정으로 필요로 하는 유일한 과정이며 dunn2005series 와 dunn2008evaluation 의 연구가 존재하는 이유이기도 하다. 프로파일 우도 계산 과정은 $p$에 대해 루프를 돌며 모형을 적합하고 로그 밀도를 합산하는 방식으로 매우 직관적이고 직접 구현하기 쉽다. 다음 절의 시뮬레이션에서는 이 과정을 그대로 수행하여 참값인 거듭제곱 모수를 정확히 복원해 낸다.
+거듭제곱 모수 $p$는 고정된 분포 내부의 모수가 아니라 우리가 어떤 분포를 적합하고 있는지를 결정하는 지수이므로 GLM 알고리즘 자체만으로는 추정할 수 없는 유일한 모수이다. 이는 프로파일 우도(profile likelihood)를 통해 추정된다. 격자(grid) 상의 각 후보 $p$에 대해 GLM을 적합하고 분산 모수를 추정한 뒤, 밀도 계산 루틴을 활용하여 적합값에서의 전체 트위디 로그우도를 계산하고 이를 극대화하는 $p$를 선택한다. 이 단계가 바로 닫힌 형태가 없는 밀도함수를 진정으로 필요로 하는 유일한 과정이며 dunn2005series 와 dunn2008evaluation 의 연구가 존재하는 이유이기도 하다. 프로파일 우도 계산 과정은 $p$에 대해 루프를 돌며 모형을 적합하고 로그 밀도를 합산하는 방식으로 매우 직관적이고 직접 구현하기 쉽다. 다음 절의 시뮬레이션에서는 이 과정을 그대로 수행하여 참값인 거듭제곱 모수를 정확히 복원해 낸다.
 
 ### 참값을 복원하는 시뮬레이션
 
@@ -11983,7 +11745,7 @@ knitr::kable(
 
 ### 실제 데이터 응용: 자동차 보험 순보험료
 
-보험 청구 비용 모형화는 jorgensen1994fitting 및 smyth2002fitting 에 의한 트위디 GLM의 발전을 이끈 대표적인 응용 분야이며 오늘날에도가 모형의 교과서적인 활용 사례로 남아 있다. 이들 연구자는 자체 보유한 비공개 포트폴리오를 사용했으므로, 여기서는 그들의 수치를 그대로 재현하기보다 공개 벤치마크 데이터인 `insuranceData` 패키지의 `dataCar` 포트폴리오에 동일한 방법을 적용한다. 이 데이터는 dejong2008glm 의 보험 GLM 교과서에서 심도 있게 분석된 바 있다. 이는 67,856건의 1년 만기 호주 자동차 보험 계약으로 구성된 실제 데이터셋이다. 반응변수 `claimcst0`는 각 증권별로 발생한 총 청구 비용이며 공변량은 차량 가액 및 차종, 차량 연식, 운전자 연령대 및 성별, 거주 지역 등 일반적인 요율 산정 요인(rating factors)이다. 각 증권은 1년 중 일부 기간 동안 관측된 위험 노출도인 `exposure`를 가지며 이는 추정된 평균이 단위 노출당 비율인 순보험료(pure premium)가 되도록 가중치(weight)로 모형에 포함된다. dejong2008glm 은 바로가 데이터를 사용하여 빈도 및 심도 GLM을 적합하고 해석했으므로, 이들의 결론은 우리의 분석 결과를 검증할 수 있는 훌륭한 외부 벤치마크를 제공한다. 이는 재현 연구를 올바르게 수행하는 방식이기도 한다. 즉, 단순히 코드가 실행되는지를 넘어 실질적인 분석 결과가 일치하는지를 확인하는 것이다.
+보험 청구 비용 모형화는 jorgensen1994fitting 및 smyth2002fitting 에 의한 트위디 GLM의 발전을 이끈 대표적인 응용 분야이며 오늘날에도가 모형의 교과서적인 활용 사례로 남아 있다. 이들 연구자는 자체 보유한 비공개 포트폴리오를 사용했으므로 여기서는 그들의 수치를 그대로 재현하기보다 공개 벤치마크 데이터인 `insuranceData` 패키지의 `dataCar` 포트폴리오에 동일한 방법을 적용한다. 이 데이터는 dejong2008glm 의 보험 GLM 교과서에서 심도 있게 분석된 바 있다. 이는 67,856건의 1년 만기 호주 자동차 보험 계약으로 구성된 실제 데이터셋이다. 반응변수 `claimcst0`는 각 증권별로 발생한 총 청구 비용이며 공변량은 차량 가액 및 차종, 차량 연식, 운전자 연령대 및 성별, 거주 지역 등 일반적인 요율 산정 요인(rating factors)이다. 각 증권은 1년 중 일부 기간 동안 관측된 위험 노출도인 `exposure`를 가지며 이는 추정된 평균이 단위 노출당 비율인 순보험료(pure premium)가 되도록 가중치(weight)로 모형에 포함된다. dejong2008glm 은 바로가 데이터를 사용하여 빈도 및 심도 GLM을 적합하고 해석했으므로 이들의 결론은 우리의 분석 결과를 검증할 수 있는 훌륭한 외부 벤치마크를 제공한다. 이는 재현 연구를 올바르게 수행하는 방식이기도 한다. 즉, 단순히 코드가 실행되는지를 넘어 실질적인 분석 결과가 일치하는지를 확인하는 것이다.
 
 ```r
 library(insuranceData)
@@ -12000,7 +11762,7 @@ ggplot(subset(dataCar, claimcst0 > 0), aes(claimcst0)) +
   causalverse::ama_theme()
 ```
 
-모형화의 목표는 단위 노출당 기대 비용인 순보험료(pure premium)이므로, ohlsson2010nonlife 의 표준적인 계리적 구성 방식에 따라 비용을 노출도로 나눈 값을 반응변수로 설정하고 각 관측치를 노출도로 가중 처리한다. 먼저 표본의 일부(subsample)에서 거듭제곱 모수를 프로파일링한 후, 선택된 $p$에서 전체 포트폴리오에 대해 트위디 GLM을 적합하다.
+모형화의 목표는 단위 노출당 기대 비용인 순보험료(pure premium)이므로 ohlsson2010nonlife 의 표준적인 계리적 구성 방식에 따라 비용을 노출도로 나눈 값을 반응변수로 설정하고 각 관측치를 노출도로 가중 처리한다. 먼저 표본의 일부(subsample)에서 거듭제곱 모수를 프로파일링한 후, 선택된 $p$에서 전체 포트폴리오에 대해 트위디 GLM을 적합하다.
 
 ```r
 library(statmod)
@@ -12012,7 +11774,7 @@ d$veh_age <- factor(d$veh_age)
 d$pp <- d$claimcst0 / d$exposure          # 순보험료 반응변수
 form <- pp ~ veh_body + veh_age + agecat + gender + area
 
-## 표본 일부에서 거듭제곱 모수 프로파일링 (밀도 계산에 연산 비용이 많이 듭니다).
+# 표본 일부에서 거듭제곱 모수 프로파일링 (밀도 계산에 연산 비용이 많이 듭니다).
 set.seed(1)
 sub <- d[sample(nrow(d), 12000), ]
 p_grid <- seq(1.4, 1.7, by = 0.05)
@@ -12072,10 +11834,10 @@ knitr::kable(
 트위디 모형에 대한 전통적인 계리적 대안은 문제를 둘로 나누는 2단계(two-part) 접근법이다. 즉, 청구 건수를 모형화하는 빈도 모형(frequency model)과 청구 1건당 평균 비용을 모형화하는 심도 모형(severity model)을 각각 구축한 뒤, 둘을 곱하여 순보험료를 산출하는 방식이다. 빈도 모형은 노출도를 오프셋(offset)으로 사용하는 포아송(또는 음이항) GLM이며 심도 모형은 실제로 청구가 발생한 계약들을 대상으로 적합한 감마 GLM이다. 트위디 모형은 엄밀한 의미에서가 두 단계를 하나로 결합한 단일 분포이며 그렇기 때문에 거듭제곱 모수가 빈도와 심도의 분할 비율을 인코딩하고 있는 것이다. 두 접근법을 모두 적합하여 동일한 포트폴리오에서 비교해 본다.
 
 ```r
-## 빈도: 로그 노출도 오프셋을 적용한 포아송 청구 건수 모형.
+# 빈도: 로그 노출도 오프셋을 적용한 포아송 청구 건수 모형.
 freq <- glm(numclaims ~ veh_body + veh_age + agecat + gender + area,
             offset = log(exposure), family = poisson, data = d)
-## 심도: 최소 1건 이상 청구가 발생한 계약을 대상으로 한 감마 건당 평균 비용 모형.
+# 심도: 최소 1건 이상 청구가 발생한 계약을 대상으로 한 감마 건당 평균 비용 모형.
 pos  <- subset(d, claimcst0 > 0)
 sev  <- glm(claimcst0 / numclaims ~ veh_body + veh_age + agecat + gender + area,
             weights = numclaims, family = Gamma(link = "log"), data = pos)
@@ -12112,14 +11874,14 @@ cat("mgcv 추정 트위디 거듭제곱 p =",
     round(gam_fit$family$getTheta(TRUE), 3), "\n")
 ```
 
-REML로 추정된 거듭제곱 모수는 약 $1.6$으로, GLM 프로파일 추정치보다 다소 낮다. 이는 거듭제곱 모수가 모형의 나머지 부분과 결합하여 추정되며 평균 모형의 명세에 따라 달라질 수 있음을 다시 한번 보여준다. 다수의 상관된 요인이 존재하는 고차원(high-dimensional) 요율 산정 문제의 경우, qian2016tweedie 는 범주형 요인의 더미 변수 그룹 구조를 유지하면서 계수를 선택하고 축소하는 트위디 복합 포아송 모형용 그룹 엘라스틱넷(grouped elastic net)을 개발하였으며 이는 `HDtweedie` 패키지에 구현되어 있다. 오늘날 보험 실무를 지배하고 있는 유연하고 복잡한 상호작용 중심의 모형에서는 트위디 이탈도(Tweedie deviance)가 그래디언트 부스팅(gradient boosting) 라이브러리의 손실 함수(loss function)로 제공되므로, 부스팅 트리 기반 순보험료 모형은 GLM의 직접적인 비모수적 확장으로 사용된다. 이 두 방법은 추가 패키지와 하이퍼파라미터 튜닝이 필요하므로 실행하는 대신 참고용 코드로 제시한다.
+REML로 추정된 거듭제곱 모수는 약 $1.6$으로, GLM 프로파일 추정치보다 다소 낮다. 이는 거듭제곱 모수가 모형의 나머지 부분과 결합하여 추정되며 평균 모형의 명세에 따라 달라질 수 있음을 다시 한번 보여준다. 다수의 상관된 요인이 존재하는 고차원(high-dimensional) 요율 산정 문제의 경우, qian2016tweedie 는 범주형 요인의 더미 변수 그룹 구조를 유지하면서 계수를 선택하고 축소하는 트위디 복합 포아송 모형용 그룹 엘라스틱넷(grouped elastic net)을 개발하였으며 이는 `HDtweedie` 패키지에 구현되어 있다. 오늘날 보험 실무를 지배하고 있는 유연하고 복잡한 상호작용 중심의 모형에서는 트위디 이탈도(Tweedie deviance)가 그래디언트 부스팅(gradient boosting) 라이브러리의 손실 함수(loss function)로 제공되므로 부스팅 트리 기반 순보험료 모형은 GLM의 직접적인 비모수적 확장으로 사용된다. 이 두 방법은 추가 패키지와 하이퍼파라미터 튜닝이 필요하므로 실행하는 대신 참고용 코드로 제시한다.
 
 ```r
-## 고차원 그룹 엘라스틱넷 (Qian, Yang & Zou 2016).
+# 고차원 그룹 엘라스틱넷 (Qian, Yang & Zou 2016).
 library(HDtweedie)
 cv <- cv.HDtweedie(x = X, y = y, group = grp, p = 1.5)
 
-## 트위디 이탈도 손실 함수를 적용한 그래디언트 부스팅 트리.
+# 트위디 이탈도 손실 함수를 적용한 그래디언트 부스팅 트리.
 library(xgboost)
 bst <- xgboost(data = X, label = y, nrounds = 200,
                objective = "reg:tweedie",
@@ -12132,7 +11894,7 @@ bst <- xgboost(data = X, label = y, nrounds = 200,
 
 트위디 분석을 성공적으로 수행하기 위해 유의해야 할 몇 가지 핵심 사항은 다음과 같다.
 
-거듭제곱 모수 $p$는 임의로 가정하기보다 추정해야 하지만 지나치게 정밀하게 추정할 필요는 없다. 타당한 범위 내에서 $p$의 미세한 변화에 대해 모형 적합도와 회귀계수는 비교적 둔감하게 반응하므로, 대략적인 격자 상에서의 프로파일링이나 `mgcv`의 REML 추정치만으로도 대체로 충분하다. 초기 분석 단계에서 $p$를 $1.5$와 같은 대표값으로 고정해 보는 것은 합리적인 습관이지만 최종 모형에서는 프로파일링되거나 결합 추정된 거듭제곱 모수를 보고해야 한다.
+거듭제곱 모수 $p$는 임의로 가정하기보다 추정해야 하지만 지나치게 정밀하게 추정할 필요는 없다. 타당한 범위 내에서 $p$의 미세한 변화에 대해 모형 적합도와 회귀계수는 비교적 둔감하게 반응하므로 대략적인 격자 상에서의 프로파일링이나 `mgcv`의 REML 추정치만으로도 대체로 충분하다. 초기 분석 단계에서 $p$를 $1.5$와 같은 대표값으로 고정해 보는 것은 합리적인 습관이지만 최종 모형에서는 프로파일링되거나 결합 추정된 거듭제곱 모수를 보고해야 한다.
 
 위험 노출도(exposure)는 공변량이 아니라 순보험료 반응변수에 대한 가중치(weight)로 모형에 포함되어야 한다. 노출도를 회귀변수로 처리하면 위험에 노출된 기간과 요율 산정 요인이 교락(confounding)되어 해석할 수 없는 계수가 산출된다. 앞서 사용한 방식, 즉 반응변수를 '비용 / 노출도'로 정의하고 가중치를 '노출도'로 설정하는 구성이 표준적인 계리적 접근법이며 이를 통해 적합된 평균이 단위당 비율(rate)의 의미를 갖게 된다.
 
@@ -12144,16 +11906,13 @@ bst <- xgboost(data = X, label = y, nrounds = 200,
 <!-- Chapter: 08-linear-mixed-models.Rmd -->
 <!-- ========================================= -->
 
-
-## 선형 혼합 모형 
-
+## 선형 혼합 모형
 
 <!-- ========================================= -->
 <!-- Chapter: 09-nonlinear_generalized_linear_mixed.Rmd -->
 <!-- ========================================= -->
 
-
-## 비선형 및 일반화 선형 혼합 모형 
+## 비선형 및 일반화 선형 혼합 모형
 
 본 장에서는 비선형 모형 및 일반화 모형의 유연성을 변량효과(random-effects) 구조와 결합하여 비선형 혼합 모형(NLMM)과 일반화 선형 혼합 모형(GLMM)을 도출한다. 주변부(marginal) 해석과 조건부(conditional) 해석을 명확히 구분하여 설명하고 근사 기법을 소개하며 고차원 변량계수에서의 식별성(identifiability) 문제를 다룬다. 또한 NLMM과 GLMM을 체계적으로 비교하여 각각 어떤 상황에 적합한지 살펴보고 모형 구축, 수렴 여부 평가, 추론 결과 보고에 이르는 전체 추정 워크플로를 제공한다.
 
@@ -12162,13 +11921,11 @@ bst <- xgboost(data = X, label = y, nrounds = 200,
 - NLMM: 비선형 모형을 확장하여 고정효과와 변량효과를 모두 포함함으로써 데이터의 비선형 관계를 반영한다.
 - GLMM: 일반화 선형 모형을 확장하여 변량효과를 포함함으로써 상관관계가 있는 데이터와 비일정한 분산 구조를 효과적으로 다룬다.
 
-
 <!-- ========================================= -->
 <!-- Chapter: 10-nonparam-regression.Rmd -->
 <!-- ========================================= -->
 
-
-## 비모수 회귀분석 
+## 비모수 회귀분석
 
 본 장에서는 함수 형태(functional form)에 대한 가정을 완화하는 회귀 분석 기법들을 살펴본다. 커널(kernel) 추정량 및 국소 다항(local-polynomial) 추정량에서 시작하여 편향-분산 트레이드오프(bias-variance trade-off)와 대역폭(bandwidth) 선택 기준을 도출한다. 이어 스플라인(splines), 일반화 가법 모형(generalized additive models; GAM), 회귀 나무(regression trees), 랜덤 포레스트(random forests), 웨이블릿 회귀(wavelet regression)를 탐구하며 해석 가능성과 강건성(robustness)을 집중 조명한다. 방사 기저 함수(radial-basis functions)를 통한 다변량 비모수 방법도 소개한다. 점근론 및 부트스트랩(bootstrap) 방법을 통한 신뢰구간 구축을 상세히 다루고 비모수적 아이디어가 현대 머신러닝 알고리즘의 기초를 어떻게 형성하는지 논의하며 회귀 분석의 발전하는 지평을 조망한다.
 
@@ -12193,26 +11950,23 @@ $$
 
 여기서 $\beta_0, \beta_1, \ldots, \beta_d$는 추정해야 할 모수(parameter)이다. 반면 비모수 회귀는 이러한 가정을 완화하고 $m(x)$의 구조를 미리 지정하지 않고도 잠재적으로 복잡한 형태에 적응할 수 있는 방법을 사용한다.
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 10.05-quantile-distributional.Rmd -->
 <!-- ========================================= -->
 
-
-## 분위수 회귀 및 분포적 방법 
+## 분위수 회귀 및 분포적 방법
 
 비모수 회귀를 다룬 이전 장(제 비모수 회귀분석 장)에서는 조건부 평균 $E[Y \mid X]$의 함수 형태(functional form)에 대한 가정을 완화하여 데이터가 회귀 곡선의 형태를 결정하도록 했다. 본 장에서는 이와 다르면서도 더욱 근본적인 가정, 즉 공변량(covariate)이 반응변수(outcome)와 맺는 관계를 조건부 평균만으로 충분히 요약할 수 있다는 가정을 완화한다. 많은 경제학적 질문은 분산(spread), 왜도(skewness), 꼬리 거동(tail behavior), 불평등(inequality) 등 평균만으로는 결코 드러낼 수 없는 반응변수 분포의 특성에 관심을 둔다. 분위수 회귀(quantile regression)와 더 넓은 범주의 분포적 방법론(distributional methods)은 조건부 분위수 함수 $Q_\tau(Y \mid X)$, 나아가 조건부 분포 전체 $F_{Y \mid X}$를 목표로 삼는다. 이 두 가지 가정 완화의 흐름은 비모수 분위수 회귀(nonparametric quantile regression)에서 만나 함수 형태와 분포 요약 모두를 한 번에 자유롭게 만든다.
 
 본 장은 단계적으로 내용을 전개한다. 먼저 모집단 및 표본 분위수의 정의, 분위수를 최적 예측자(optimal predictor)로 규정하는 체크 함수(check function), 그리고 이것이 일반화하는 최소 절대 편차(least absolute deviations; LAD) 개념으로 시작한다. 이어서 조건부 분위수 함수와 koenker1978regression 의 선형 분위수 회귀 추정량, 점근적 추론(asymptotic inference), 강건성(robustness) 특성을 다룬다. 다음으로 powell1986censored 에 따른 중도절단 분위수 회귀(censored quantile regression)를 살펴보고 분위수 처치 효과(quantile treatment effects; QTE)와 평균 처치 효과(average treatment effects; ATE) 간의 뚜렷한 차이를 논의한다. 분포 회귀(distribution regression)는 동일한 분포적 대상을 다루는 상호보완적인 경로를 제공하며 마지막으로 단일 요약 통계량이 아닌 전체 분포의 우열을 매기는 확률 지배(stochastic dominance)를 다루며 장을 마무리한다.
 
-### 방법론 간의 관계 
+### 방법론 간의 관계
 
 본격적으로 들어가기에 앞서, 본 장과 비모수 회귀 내용 간의 관계를 정리해 두는 것이 유용하다. 표준적인 최소제곱법(least squares)은 $E[Y \mid X]$에 대한 모수적 함수 형태(통상적으로 모수에 대해 선형)와, 이 조건부 평균이 추정할 가치가 있는 유일한 대상이라는 가정을 둘 다 취한다. 비모수 회귀는 조건부 평균에 계속 초점을 맞추되 함수 형태를 버리고 커널(kernel), 국소 다항식(local polynomial), 스플라인(spline) 등을 통해 $E[Y \mid X = x]$를 유연하게 추정한다. 반면 분위수 및 분포적 방법론은 기본적으로 정반대의 접근법을 취한다. 선형 분위수 회귀는 각 분위수 수준에서 공변량에 대해 선형인 모수적 함수 형태를 유지하지만 단 하나의 중심 위치 요약치(central summary)가 관심 관계를 모두 포착할 수 있다는 전제를 버린다. 대신 다양한 분위수 수준 $\tau$에 걸쳐 $Q_\tau(Y \mid X)$를 추적함으로써 공변량이 조건부 분포의 위치(location), 척도(scale), 형상(shape)을 어떻게 변화시키는지 복원한다.
 
 이 두 가지 아이디어는 서로 직교(orthogonal)하므로 결합(composable)이 가능하다. 함수 형태를 완화하면 비모수 평균 회귀가 된다. 평균 요약 가정을 완화하면 분위수 회귀가 된다. 둘 다 완화하면 비모수 분위수 회귀가 되며 여기서는 각 $\tau$에 대해 $x$에 따라 국소적이고 유연하게 $Q_\tau(Y \mid X = x)$를 추정한다. 분포적 관점은 여기서 한 걸음 더 나아간다. 한 번에 하나의 분위수만 추정하는 대신, 분포 회귀는 조건부 분포 함수 전체를 추정한 뒤 이를 역함수화(inverting)하여 분위수, 익스펙타일(expectile), 불평등 지표, 꼬리 확률 등을 모두 단 하나의 추정 대상으로부터 도출 가능한 범함수(functional)로 만든다.
 
-### 분위수와 분위수 함수 
+### 분위수와 분위수 함수
 
 분포를 평균 하나로 요약하면 많은 정보가 손실된다. $Y \sim N(\mu, \sigma^2)$인 경우 평균만으로는 산포(spread)를 알 수 없으며 비대칭이거나 꼬리가 두꺼운(heavy-tailed) 분포의 경우 정책적으로 가장 중요할 때가 많은 왜도나 꼬리 확률 질량(tail mass)을 숨기게 된다. 분위수는 형태, 산포도, 꼬리 부분을 직접 설명함으로써 평균을 보완한다.
 
@@ -12222,10 +11976,10 @@ $$
 Q_\tau(Y) \equiv \inf\{ y : F_Y(y) \ge \tau \}.
 $$
 
-분위수를 $\tau$의 함수로 바라보면 $0 < \tau < 1$에 대한 분위수 함수(quantile function) $Q_Y(\tau) \equiv \inf\{ y : F_Y(y) \ge \tau \}$를 얻는다. 몇 가지 구조적 특성이 성립한다. $F_Y$가 역함수를 가지면 $Q_Y = F_Y^$이다. $F_Y$에 평탄한 구간(확률밀도가 0인 영역)이 있으면 $Q_Y$에는 도약이 발생한다. $Y$가 이산형일 때처럼 $F_Y$에 도약이 있으면 $Q_Y$에는 그에 상응하는 평탄한 구간이 생긴다. 누적분포함수는 우연속이고 좌극한을 갖는(right-continuous with left limits; RCLL) 반면, 분위수 함수는 좌연속이고 우극한을 갖는다(left-continuous with right limits; LCRL). $\tau$-분위수와 $100\tau$ 백분위수(percentile)는 동일한 대상이므로, $Q_{0.5}(Y)$는 중앙값(median)이고 $Q_{0.9}(Y) - Q_{0.1}(Y)$는 산포의 강건한 측정치인 십분위수 범위(interdecile range)이다.
+분위수를 $\tau$의 함수로 바라보면 $0 < \tau < 1$에 대한 분위수 함수(quantile function) $Q_Y(\tau) \equiv \inf\{ y : F_Y(y) \ge \tau \}$를 얻는다. 몇 가지 구조적 특성이 성립한다. $F_Y$가 역함수를 가지면 $Q_Y = F_Y^$이다. $F_Y$에 평탄한 구간(확률밀도가 0인 영역)이 있으면 $Q_Y$에는 도약이 발생한다. $Y$가 이산형일 때처럼 $F_Y$에 도약이 있으면 $Q_Y$에는 그에 상응하는 평탄한 구간이 생긴다. 누적분포함수는 우연속이고 좌극한을 갖는(right-continuous with left limits; RCLL) 반면, 분위수 함수는 좌연속이고 우극한을 갖는다(left-continuous with right limits; LCRL). $\tau$-분위수와 $100\tau$ 백분위수(percentile)는 동일한 대상이므로 $Q_{0.5}(Y)$는 중앙값(median)이고 $Q_{0.9}(Y) - Q_{0.1}(Y)$는 산포의 강건한 측정치인 십분위수 범위(interdecile range)이다.
 
 ```r
-## 우측 꼬리가 긴(오른쪽 왜곡) 표본의 경험적 CDF 및 분위수 함수
+# 우측 꼬리가 긴(오른쪽 왜곡) 표본의 경험적 CDF 및 분위수 함수
 set.seed(1)
 y <- rlnorm(500, meanlog = 0, sdlog = 0.6)
 
@@ -12241,7 +11995,7 @@ ggplot(data.frame(tau = tau, q = qf), aes(tau, q)) +
     )
 ```
 
-### 최적 예측자로서의 분위수: 체크 함수 
+### 최적 예측자로서의 분위수: 체크 함수
 
 평균과 마찬가지로 분위수 또한 손실 함수(loss function) 하에서의 최적 예측자(optimal predictor)로 도출된다. 손실 함수 $L(y, g)$는 실제 실현값이 $y$일 때 $g$로 예측하는 데 따르는 비용을 측정한다. 기대 손실 $E[L(Y, g)]$은 위험(risk)이라고도 부르며 $Y$의 분포에 대해 평균을 취한 값이고 최적 예측자는 이 위험을 최소화한다.
 
@@ -12285,7 +12039,7 @@ ggplot(grid, aes(u, loss, color = tau)) +
     )
 ```
 
-### 무조건부 분위수 추정 
+### 무조건부 분위수 추정
 
 표본 평균으로 이어지는 두 가지 경로와 마찬가지로, 모집단 분위수에서 표본 추정량으로 도달하는 두 가지 동등한 경로가 존재한다. 첫 번째는 플러그인(plug-in) 또는 유추 원리(analogy principle)이다. 독립동일분포(i.i.d.) 데이터에서 경험적 분포 함수(empirical distribution function; ECDF)는 다음과 같다.
 
@@ -12308,7 +12062,7 @@ $$
 이는 가중 최소 절대 편차(weighted least absolute deviations) 문제이다. 이 두 경로는 동일한 추정량을 산출한다. 그중 최소화 경로는 조건부 설정으로 깔끔하게 일반화되며 분위수 회귀의 기초를 이룬다.
 
 ```r
-## 체크 함수 위험의 최소화는 표본 분위수를 복원함
+# 체크 함수 위험의 최소화는 표본 분위수를 복원함
 set.seed(7)
 y <- rgamma(400, shape = 2, rate = 1)
 tau <- 0.75
@@ -12322,7 +12076,7 @@ c(minimizer = g_hat, sample_quantile = unname(quantile(y, tau, type = 1)))
 
 경험적 체크 함수 위험의 최소값(minimizer)과 순서 통계량(order statistic) 기반의 표본 분위수는 그리드의 이산성(discreteness)과 분위수 정의 방식(quantile convention)의 차이를 제외하면 일치한다.
 
-### 조건부 분위수 함수와 분위수 회귀 
+### 조건부 분위수 함수와 분위수 회귀
 
 조건부 기댓값 함수 $E[Y \mid X]$는 오직 제곱 손실(squared loss) 하에서만 $X$가 주어졌을 때 $Y$의 최적 예측자이다. 다른 손실 함수를 사용하면 최적 예측자도 바뀌며 체크 함수 손실 하에서는 조건부 분위수 함수가 최적 예측자가 된다. 모집단 조건부 $\tau$-분위수는 다음과 같다.
 
@@ -12339,13 +12093,13 @@ $$
 계수 벡터 $\beta(\tau)$는 $\tau$에 따라 달라질 수 있으며 이는 바로 본 방법론이 단순한 중심 경향 이상의 것을 설명할 수 있게 해주는 핵심이다. 특정 공변량은 반응변수의 하위 분위수를 한 방향으로 이동시키고 상위 분위수를 다른 방향으로 이동시켜, 평균 회귀가 상쇄해 버리는 산포와 형태에 대한 효과를 포착할 수 있다. $\tau = 0.5$로 설정하면 조건부 중앙값 회귀, 즉 최소 절대 편차(LAD) 추정량이 되며 이는 보통 최소제곱법(OLS)보다 $Y$의 이상치(outlier)에 훨씬 더 강건하다. 이 추정량은 선형 계획법(linear program)의 해이며 koenker2005quantile 의 포괄적 저작에서 상술된 바와 같이 대규모 표본에서도 효율적으로 계산된다. koenker2001quantile 의 설명은 실제 응용 사례와 함께 이해하기 쉬운 입문을 제공한다.
 
 ```r
-## quantreg 패키지를 이용한 선형 분위수 회귀 (Koenker & Bassett)
+# quantreg 패키지를 이용한 선형 분위수 회귀 (Koenker & Bassett)
 library(quantreg)
 
 set.seed(11)
 n <- 600
 x <- runif(n, 0, 5)
-## 위치-척도(location-scale) 설계: x가 증가함에 따라 y의 산포가 커지므로 분위수 기울기가 달라짐
+# 위치-척도(location-scale) 설계: x가 증가함에 따라 y의 산포가 커지므로 분위수 기울기가 달라짐
 y <- 1 + 0.8 * x + (0.5 + 0.4 * x) * rnorm(n)
 dat <- data.frame(x = x, y = y)
 
@@ -12360,7 +12114,7 @@ coef(fit_ols)
 $X$가 커짐에 따라 $Y$의 조건부 산포가 넓어지는 위치-척도(location-scale) 설계에서는 추정된 기울기 $\hat\beta_1(\tau)$가 $\tau$에 따라 증가한다. 상위 분위수는 하위 분위수보다 더 빠르게 부채꼴 모양으로 퍼지며 보통 최소제곱법(OLS)은 단 하나의 평균 기울기만을 보고하므로 이러한 이분산성(heteroskedastic) 구조를 완전히 놓친다. 아래 코드는 외부 패키지 없이 직접 최적화를 수행하는 방식으로가 현상을 재현한다.
 
 ```r
-## 직접 최적화를 통한 자체 구현 선형 분위수 회귀
+# 직접 최적화를 통한 자체 구현 선형 분위수 회귀
 set.seed(11)
 n <- 600
 x <- runif(n, 0, 5)
@@ -12383,7 +12137,7 @@ coefs
 
 기울기 추정치가 $\tau$ 전반에 걸쳐 증가하는 것은, 상위 조건부 분위수가 하위 분위수보다 $X$에 더 강하게 반응한다는 것을 보여주며 이는 조건부 산포가 증가하고 있음을 나타내는 특징적인 징후이다.
 
-### 분위수 추정량의 통계적 추론 
+### 분위수 추정량의 통계적 추론
 
 독립동일분포(i.i.d.) 표본추출 하에서 무조건부 표본 분위수의 점근 분포(asymptotic distribution)는 다음과 같다.
 
@@ -12396,7 +12150,7 @@ $$
 동일한 구조가 분위수 회귀 계수에도 적용되며 이들의 점근 분산은 희소성 가중치가 부여된 샌드위치 형태(sparsity-weighted sandwich form)를 갖는다. 유한 표본에서 희소성을 비모수적으로 추정하는 것은 매우 까다로우며 밀도 추정 오차로 인해 플러그인 표준오차가 왜곡될 수 있다. 따라서 실무에서는 리샘플링(resampling) 기법을 선호하는 경우가 많다. 베이지안 부트스트랩을 포함한 부트스트랩(bootstrap) 및 그 변형 기법들은 직접적인 밀도 추정을 우회하며 순위 점수 검정의 역변환(inversion of rank-score tests)은 이분산성에 강건한 비모수적(distribution-free) 신뢰구간을 제공한다. koenker2005quantile 은 이러한 대안들과 각 방법의 장단점을 상세히 정리하고 있다.
 
 ```r
-## 희소성이 정밀도를 지배함: 꼬리 분위수는 중앙 분위수보다 잡음(노이즈)이 큼
+# 희소성이 정밀도를 지배함: 꼬리 분위수는 중앙 분위수보다 잡음(노이즈)이 큼
 set.seed(3)
 sim_se <- function(tau, n = 400, reps = 400) {
     est <- replicate(reps, quantile(rnorm(n), tau, type = 7))
@@ -12409,13 +12163,13 @@ data.frame(tau = taus, monte_carlo_se = round(se, 4))
 
 시뮬레이션된 표준오차는 중앙값에서 가장 작고 꼬리 쪽으로 갈수록 커지는데, 이는 희소성 항이 예측하는 바와 정확히 일치한다.
 
-### 강건성과 효율성 
+### 강건성과 효율성
 
 중앙값은 평균이 존재하지 않는 분포를 포함하여 모든 분포에서 잘 정의된다. 코시 분포(Cauchy distribution)는 중앙값이 0이지만 유한한 평균을 갖지 않으며 분위수 기반 요약은 이러한 분포에서도 여전히 유의미하다. 또한 중앙값은 오염(contamination)에 강하다. 만약 $i = 1, \dots, 98$에 대해 $Y_i = i$이고 $Y_{99} = J$라면, $J \to \infty$일 때 표본 평균은 발산하지만 표본 중앙값은 50으로 고정된다. 이러한 붕괴 강건성(breakdown robustness)은 조건부 중앙값 회귀로도 확장되어 최소제곱법보다 반응변수의 이상치에 훨씬 더 잘 견딘다.
 
 그러나 이러한 강건성은 일면적(one-sided)이다. 분위수 회귀는 $Y$의 이상치로부터는 보호되지만 극단적인 공변량 값이 적합 결과를 지배할 수 있으므로 $X$ 공간의 고레버리지 이상치(high-leverage outliers)에는 취약하다. 최소 중앙값 제곱(least median of squares; LMS)이나 최소 절사 제곱(least trimmed squares; LTS)과 같이 설계 공간의 오염을 다루도록 고안된 추정량들이 이러한 별도의 문제를 해결한다. 효율성 측면도 존재한다. 데이터의 꼬리가 두꺼울 때 중앙값은 더 작은 표본 분산을 가져 평균보다 효율적일 수 있는 반면, 가우스(정규) 데이터 하에서는 평균이 더 효율적인 요약 통계량이다. 따라서 평균과 분위수 목표 사이의 선택은 분포의 어떤 특성에 관심이 있는지에 대한 질문이자, 데이터 생성 환경에 대한 강건성 문제이기도 한다.
 
-### 중도절단 분위수 회귀 
+### 중도절단 분위수 회귀
 
 분위수는 반응변수가 중도절단(censored)되었을 때 특히 유용하다. 여기서 중도절단이란 관측값이 참값의 알려진 비가역적(noninvertible) 함수여서 참값을 항상 온전히 복원할 수 없는 상태를 의미한다. 소득 데이터의 상단 코딩(top-coding, 상한 제한)이 대표적인 예이다. 실제 소득을 $Y^*$라 하고 상단 코딩 임계값을 $c$라 하면, 관측된 반응변수는 다음과 같다.
 
@@ -12423,7 +12177,7 @@ $$
 Y = \begin{cases} Y^* & \text{if } Y^* \le c, \\ c & \text{if } Y^* > c. \end{cases}
 $$
 
-$P(Y = c) = P(Y^* \ge c)$이므로, $Y^*$가 연속형이라 할지라도 관측된 분포는 $c$에서 확률 질량이 뭉치는 질량점(mass point)을 가지며 관측된 분포 함수는 $c$에서 1로 도약한다.
+$P(Y = c) = P(Y^* \ge c)$이므로 $Y^*$가 연속형이라 할지라도 관측된 분포는 $c$에서 확률 질량이 뭉치는 질량점(mass point)을 가지며 관측된 분포 함수는 $c$에서 1로 도약한다.
 
 $$
 F_Y(y) = \begin{cases} F_{Y^*}(y) & y < c, \\ 1 & y \ge c. \end{cases}
@@ -12446,7 +12200,7 @@ $$
 이 방법은 토빗(Tobit) 모형과 달리 오차항에 대한 특정 분포 가정을 필요로 하지 않으며 이분산성 하에서도 일치성을 유지한다. 목적함수가 비볼록(nonconvex)이어서 계산 시 반복 선형 계획법(iterative linear programming)이나 관련 알고리즘을 사용해야 하지만 완전하게 명시된 우도(likelihood) 대신 분위수에 기반하여 중도절단 데이터를 준모수적(semiparametric)으로 처리할 수 있다는 강력한 이점을 제공한다.
 
 ```r
-## 상단 코딩(top-coding)은 상위 꼬리를 왜곡하지만 하위 분위수는 그대로 보존함
+# 상단 코딩(top-coding)은 상위 꼬리를 왜곡하지만 하위 분위수는 그대로 보존함
 set.seed(5)
 ystar <- rlnorm(2000, meanlog = 1, sdlog = 0.7)
 c_top <- quantile(ystar, 0.85)
@@ -12463,7 +12217,7 @@ comparison
 
 잠재 분위수와 관측 분위수는 85번째 백분위수 이하에서는 정확히 일치하고 그 이상에서는 갈라지는데, 이는 왜 하위 및 중앙 분위수로 기술된 질문은 상단 코딩 하에서도 온전히 유지되는 반면 평균 기반 질문은 그렇지 못한지를 잘 보여준다.
 
-### 분위수 처치 효과 대 평균 처치 효과 
+### 분위수 처치 효과 대 평균 처치 효과
 
 평균 목표와 분위수 목표 간의 차이는 인과 추론(causal analysis)에서 가장 두드러진다. 개별 경제주체의 처치 및 미처치 잠재적 결과(potential outcomes)를 각각 $Y_1$과 $Y_0$이라 하고 개별 처치 효과를 $Y_1 - Y_0$이라 하겠다. 기댓값 연산은 선형적이므로 평균 처치 효과(average treatment effect; ATE)는 $E(Y_1 - Y_0) = E(Y_1) - E(Y_0)$로 분해되어 평균 처치 효과는 잠재적 결과들의 평균 차이와 같다. 그러나 분위수는 이러한 선형성을 갖지 않는다. 일반적으로 다음이 성립한다.
 
@@ -12477,7 +12231,7 @@ $$
 \text{QTE}(\tau) \equiv Q_\tau(Y_1) - Q_\tau(Y_0).
 $$
 
-이는 처치 집단 분포의 $\tau$-분위수와 통제 집단 분포의 $\tau$-분위수를 비교한다. 처치를 받았을 때 $\tau$-분위수에 위치하는 개인이 통제 상태에서 $\tau$-분위수에 위치했을 사람과 동일인일 필요는 없으므로, 이는 특정 개인에게 미치는 효과를 설명하는 것이 아니다. 반면 $Y_1 - Y_0$의 분포를 구하려면 잠재적 결과들의 결합 분포(joint distribution)가 필요하며 이는 순위 보존(rank invariance)이나 유사한 가정 없이는 데이터로부터 식별될 수 없다.
+이는 처치 집단 분포의 $\tau$-분위수와 통제 집단 분포의 $\tau$-분위수를 비교한다. 처치를 받았을 때 $\tau$-분위수에 위치하는 개인이 통제 상태에서 $\tau$-분위수에 위치했을 사람과 동일인일 필요는 없으므로 이는 특정 개인에게 미치는 효과를 설명하는 것이 아니다. 반면 $Y_1 - Y_0$의 분포를 구하려면 잠재적 결과들의 결합 분포(joint distribution)가 필요하며 이는 순위 보존(rank invariance)이나 유사한 가정 없이는 데이터로부터 식별될 수 없다.
 
 간단한 수치 예시를 통해 이 차이를 구체적으로 확인할 수 있다. 동일한 확률을 갖는 네 가지 유형의 잠재적 결과가 다음과 같다고 가정해 본다.
 
@@ -12496,7 +12250,7 @@ y1 <- c(1, 2, 4, 0)
 prob <- rep(0.25, 4)
 
 ate <- sum((y1 - y0) * prob)
-## tau = 0.4에서의 주변 분포 분위수 (type-1 / 좌연속 정의 방식)
+# tau = 0.4에서의 주변 분포 분위수 (type-1 / 좌연속 정의 방식)
 q <- function(values, p) sort(values)[ceiling(p * length(values))]
 qte_04 <- q(y1, 0.4) - q(y0, 0.4)
 q_te_04 <- q(y1 - y0, 0.4)
@@ -12506,15 +12260,15 @@ c(ATE = ate, QTE_marginal_diff = qte_04, Q_of_TE = q_te_04)
 
 동일한 점을 구조적 관점에서 살펴보면 결과를 $Y = \beta_0(U) + \beta_1(U) X$로 쓸 수 있으며 여기서 잠재 순위 변수(latent rank variable) $U$는 관측되지 않는 이질성(unobserved heterogeneity)을 나타낸다. 단조성, $U$와 $X$의 독립성, 그리고 $U \sim \text{Unif}(0,1)$이라는 정규화 하에서 조건부 분위수는 선형 $Q_\tau(Y \mid X = x) = \beta_0(\tau) + \beta_1(\tau) x$이 되며 분위수 회귀 계수 $\beta_1(\tau)$는 $\tau$ 순위에 위치한 개인에 대한 효과라는 구조적 의미를 갖는다. 그러나 처치가 자의적으로 선택되는 환경에서는 독립성 가정 $U \perp\!\!\!\perp X$이 너무 강하고 비현실적일 때가 많다. chernozhukov2005iv 는 분위수 처치 효과의 도구변수(instrumental variables) 모형을 통해 이 가정을 완화하였으며 처치의 내생성을 허용하면서 순위 변수와 독립인 도구변수를 통해 구조적 분위수 효과를 식별한다. 이들의 프레임워크는 선형 분위수 회귀 개념을 내생성이 존재하는 환경으로 확장한 것으로, 2단계 최소제곱법(2SLS)의 분위수 버전에 해당한다.
 
-### 분포 회귀와 무조건부 분위수 효과 
+### 분포 회귀와 무조건부 분위수 효과
 
-분위수 회귀는 한 번에 하나의 조건부 분위수를 추정한다. 반면 분포 회귀(distribution regression)는 조건부 분포 함수 전체를 추정한 뒤 원하는 범함수를 추출하는 상호보완적 접근법을 취한다. 기본 아이디어는 임계값 $y$의 그리드에 대해 $F_{Y \mid X}(y \mid x) = \Lambda(x'\beta(y))$를 모형화하는 것이며 여기서 $\Lambda$는 로지스틱이나 프로빗과 같이 잘 알려진 연결 함수(link function)이다. 각 임계값은 공변량에 대해 회귀되는 이항 반응변수 $\mathbb{1}\{Y \le y\}$를 정의하며 $y$에 걸쳐 적합된 조건부 분포 함수들을 쌓아 올림(stacking)으로써 조건부 분포 전체에 대한 추정치를 생성한다. 이를 역함수화하면 조건부 분위수를 복원할 수 있으므로, 분포 회귀와 분위수 회귀는 서로 반대 방향(하나는 임계값을 기준으로 인덱싱하고 다른 하나는 순위를 기준으로 인덱싱)에서 동일한 기저 대상을 목표로 삼는다. 분포 회귀 접근법은 이산형 및 혼합형(mixed) 반응변수를 매끄럽게 처리하며 정책 분석을 위한 반사실적 분포(counterfactual distributions)를 제공하는데, 이는 chernozhukov2013counterfactual 에서 체계화되었다.
+분위수 회귀는 한 번에 하나의 조건부 분위수를 추정한다. 반면 분포 회귀(distribution regression)는 조건부 분포 함수 전체를 추정한 뒤 원하는 범함수를 추출하는 상호보완적 접근법을 취한다. 기본 아이디어는 임계값 $y$의 그리드에 대해 $F_{Y \mid X}(y \mid x) = \Lambda(x'\beta(y))$를 모형화하는 것이며 여기서 $\Lambda$는 로지스틱이나 프로빗과 같이 잘 알려진 연결 함수(link function)이다. 각 임계값은 공변량에 대해 회귀되는 이항 반응변수 $\mathbb{1}\{Y \le y\}$를 정의하며 $y$에 걸쳐 적합된 조건부 분포 함수들을 쌓아 올림(stacking)으로써 조건부 분포 전체에 대한 추정치를 생성한다. 이를 역함수화하면 조건부 분위수를 복원할 수 있으므로 분포 회귀와 분위수 회귀는 서로 반대 방향(하나는 임계값을 기준으로 인덱싱하고 다른 하나는 순위를 기준으로 인덱싱)에서 동일한 기저 대상을 목표로 삼는다. 분포 회귀 접근법은 이산형 및 혼합형(mixed) 반응변수를 매끄럽게 처리하며 정책 분석을 위한 반사실적 분포(counterfactual distributions)를 제공하는데, 이는 chernozhukov2013counterfactual 에서 체계화되었다.
 
 이와 구별되면서도 밀접한 관련이 있는 질문은 조건부 분위수가 아니라 반응변수의 무조건부(또는 주변) 분위수에 미치는 공변량의 효과에 관한 것이다. firpo2009unconditional 의 재중심화 영향 함수(Recentered Influence Function; RIF) 회귀가 이에 대한 답을 제공한다. 이 방법은 반응변수를 무조건부 분위수 통계량의 재중심화 영향 함수로 대체하고 이 변환된 변수를 공변량에 대해 회귀시킴으로써, 공변량 분포의 한계적 이동(marginal shift)이 무조건부 분위수에 미치는 효과를 도출한다. 집단 내(within-group) 조건부 분위수가 아니라 전체 인구 집단에서 노조 가입이 임금 분포의 90번째 백분위수에 미치는 효과와 같이 정책적 질문이 결과 변수의 전반적 분포를 대상으로 할 때, 이 무조건부 분위수 편효과(unconditional quantile partial effect)는 자연스러운 분석 목표가 된다.
 
 ```r
-## 분포 회귀: 이항 회귀 그리드를 통해 F(y | x)를 추정한 뒤,
-## 이를 역함수화하여 조건부 분위수를 도출
+# 분포 회귀: 이항 회귀 그리드를 통해 F(y | x)를 추정한 뒤,
+# 이를 역함수화하여 조건부 분위수를 도출
 set.seed(21)
 n <- 1500
 x <- runif(n, 0, 4)
@@ -12523,13 +12277,13 @@ y <- 0.5 + 0.6 * x + (0.6 + 0.3 * x) * rnorm(n)
 y_grid <- quantile(y, probs = seq(0.05, 0.95, by = 0.05))
 x_eval <- 3
 
-## 각 임계값에서 1{Y <= y_k}의 로짓 모형을 x에 적합하고 x_eval에서 예측
+# 각 임계값에서 1{Y <= y_k}의 로짓 모형을 x에 적합하고 x_eval에서 예측
 F_hat <- vapply(y_grid, function(yk) {
     fit <- glm((y <= yk) ~ x, family = binomial())
     predict(fit, newdata = data.frame(x = x_eval), type = "response")
 }, numeric(1))
 
-## 몇 가지 목표 분위수에 대해 추정된 조건부 CDF를 역함수화
+# 몇 가지 목표 분위수에 대해 추정된 조건부 CDF를 역함수화
 invert <- function(tau) min(y_grid[F_hat >= tau])
 data.frame(tau = c(0.25, 0.5, 0.75),
            cond_quantile_at_x3 = sapply(c(0.25, 0.5, 0.75), invert))
@@ -12537,7 +12291,7 @@ data.frame(tau = c(0.25, 0.5, 0.75),
 
 역함수화된 분포 회귀는 평가 지점에서의 조건부 분위수를 제공하며 분위수 회귀가 직접 추정하는 것과 동일한 분포 정보를 복원한다.
 
-### 확률 지배 
+### 확률 지배
 
 분위수 및 분포적 방법론은 평균으로는 제기할 수 없는 질문, 즉 한 분포 전체가 다른 분포보다 언제 더 선호되는가라는 질문을 던진다. 1차 확률 지배(First-Order Stochastic Dominance; FSD)가 이에 대한 답을 제시한다. 모든 약증가(weakly increasing) 효용 함수에 대해 $Y_1$ 하에서의 기대 효용이 $Y_2$ 하에서의 기대 효용보다 크거나 같을 때, $Y_1$이 $Y_2$를 1차 확률 지배한다고 하며 이를 $Y_1 \succeq_{\text{FSD}} Y_2$로 표기한다.
 
@@ -12545,12 +12299,12 @@ $$
 E[u(Y_1)] \ge E[u(Y_2)] \quad \text{모든 약증가 함수 } u\text{에 대해}.
 $$
 
-이 추상적인 조건은 두 가지 구체적이고 동등한 특성화를 갖는다. 분포 함수 관점에서 $Y_1$이 $Y_2$를 지배하는 것은 모든 $y$에 대해 $F_1(y) \le F_2(y)$인 것과 동치이며 따라서 지배하는 분포는 항상 다른 분포보다 아래쪽(또는 같음)에 위치한다. 분위수 함수 관점에서는 이 관계가 뒤집혀 모든 $\tau$에 대해 $Q_1(\tau) \ge Q_2(\tau)$가 되므로, 지배하는 분포는 모든 순위에서 더 큰(또는 같은) 분위수를 갖는다. 분위수 함수가 분포 함수의 역함수이기 때문에 두 진술은 동일한 의미를 갖는다. 모든 점에서 분포 함수가 더 낮다는 것은 더 큰 값들에 확률 질량이 더 많이 실려 있음을 의미하고 이는 더 큰 분위수를 의미하며 따라서 단조 증가 효용 함수를 갖는 모든 의사결정자가 $Y_1$을 선호함을 뜻한다.
+이 추상적인 조건은 두 가지 구체적이고 동등한 특성화를 갖는다. 분포 함수 관점에서 $Y_1$이 $Y_2$를 지배하는 것은 모든 $y$에 대해 $F_1(y) \le F_2(y)$인 것과 동치이며 따라서 지배하는 분포는 항상 다른 분포보다 아래쪽(또는 같음)에 위치한다. 분위수 함수 관점에서는 이 관계가 뒤집혀 모든 $\tau$에 대해 $Q_1(\tau) \ge Q_2(\tau)$가 되므로 지배하는 분포는 모든 순위에서 더 큰(또는 같은) 분위수를 갖는다. 분위수 함수가 분포 함수의 역함수이기 때문에 두 진술은 동일한 의미를 갖는다. 모든 점에서 분포 함수가 더 낮다는 것은 더 큰 값들에 확률 질량이 더 많이 실려 있음을 의미하고 이는 더 큰 분위수를 의미하며 따라서 단조 증가 효용 함수를 갖는 모든 의사결정자가 $Y_1$을 선호함을 뜻한다.
 
-1차 확률 지배는 매우 강한 순서 관계(ordering)여서 분포 함수들이 교차할 경우 성립하지 않는 경우가 많다. 누적분포함수의 적분값을 비교하여 정의되는 2차 확률 지배(Second-Order Stochastic Dominance; SSD)는 오목한(concave) 효용 함수를 갖는 위험 회피적(risk-averse) 의사결정자들을 위해 분포의 순위를 매기며 1차 지배보다 더 빈번하게 충족된다. 실증적으로는 추정된 분포 함수나 분위수 함수를 비교하여 확률 지배를 검정하며 정규 검정 절차는 곡선들의 표본 변동성을 고려한다. 본 장과의 연관성은 직접적이다. 분포 회귀와 분위수 회귀는 확률 지배가 비교하는 바로 그 곡선들을 추정하므로, 분포 방법론 툴킷은 분포를 요약하는 것뿐만 아니라 광범위한 선호 체계를 존중하는 방식으로 대립하는 분포 간의 우열을 가릴 수 있는 역량을 제공한다.
+1차 확률 지배는 매우 강한 순서 관계(ordering)여서 분포 함수들이 교차할 경우 성립하지 않는 경우가 많다. 누적분포함수의 적분값을 비교하여 정의되는 2차 확률 지배(Second-Order Stochastic Dominance; SSD)는 오목한(concave) 효용 함수를 갖는 위험 회피적(risk-averse) 의사결정자들을 위해 분포의 순위를 매기며 1차 지배보다 더 빈번하게 충족된다. 실증적으로는 추정된 분포 함수나 분위수 함수를 비교하여 확률 지배를 검정하며 정규 검정 절차는 곡선들의 표본 변동성을 고려한다. 본 장과의 연관성은 직접적이다. 분포 회귀와 분위수 회귀는 확률 지배가 비교하는 바로 그 곡선들을 추정하므로 분포 방법론 툴킷은 분포를 요약하는 것뿐만 아니라 광범위한 선호 체계를 존중하는 방식으로 대립하는 분포 간의 우열을 가릴 수 있는 역량을 제공한다.
 
 ```r
-## 경험적 CDF를 통한 1차 확률 지배의 시각화
+# 경험적 CDF를 통한 1차 확률 지배의 시각화
 set.seed(9)
 a <- rnorm(2000, mean = 1, sd = 1)
 b <- rnorm(2000, mean = 0, sd = 1) # a가 b를 지배: 동일한 산포, 더 높은 위치
@@ -12570,7 +12324,7 @@ ggplot(df, aes(y, color = dist)) +
 
 $Y_1$의 경험적 분포 함수는 $Y_2$의 경험적 분포 함수보다 모든 곳에서 아래에 위치하며 이는 1차 확률 지배의 전형적인 시각적 특징이다. 따라서 단조 증가 효용을 갖는 모든 의사결정자는 $Y_1$을 선호한다.
 
-### 최근 발전 동향: 분포 머신러닝과 인과추론의 최전선 
+### 최근 발전 동향: 분포 머신러닝과 인과추론의 최전선
 
 앞서 설명한 고전적 방법론 체계는 선형 조건부 분위수와 분포 함수를 추정한다. 최근 연구의 세 가지 흐름은 이를 유연한 함수군(flexible function classes), 유효한 유한 표본 추론(valid finite-sample inference), 현대적 인과 설계(modern causal designs)로 확장하며 연구의 최전선을 형성하고 있다.
 
@@ -12580,13 +12334,13 @@ $Y_1$의 경험적 분포 함수는 $Y_2$의 경험적 분포 함수보다 모�
 
 세 번째 흐름은 분포를 현대적 인과 설계에 내재화하는 것이다. 변화 속의 변화(Changes-in-Changes; CiC) 모형은 비선형 이중차분(DiD) 가정 하에서 일반적인 평행 추세 설계가 평균만 식별할 수 있는 상황에서도 반사실적 결과 분포 전체와 분위수 처치 효과를 식별한다 (athey2006identification). 패널 확장 모형은 분포 안정성 조건 하에서 처치집단에 대한 분위수 처치 효과(QTT)를 추정한다 (callaway2019quantile). 분포 합성 통제(Distributional Synthetic Controls)는 처치 단위의 전체 반사실적 분위수 함수를 통제 단위 분위수 함수들의 가중 무게중심(weighted barycenter / Wasserstein barycenter)으로 재구성하여 합성 통제 아이디어를 단일 시계열에서 분포 전체로 확장한다 (gunsilius2023distributional). 고차원 패널의 경우, 분위수 요인 모형(Quantile Factor Models)은 잠재 요인이 각 시계열의 평균뿐만 아니라 분위수를 이동시키도록 하여 평균 요인 모형이 놓치는 꼬리와 산포의 공통 변동을 포착한다 (chen2021quantile). 이 세 흐름 전체를 관통하는 핵심 주제는 일관된다. 즉, 관심 대상은 조건부 분포이며 방법론적 진보는 이를 유연하고 방어 가능하며 인과적으로 추정하는 데 있다.
 
-### 비즈니스 및 경영 연구에서의 분위수 및 분포 방법론 
+### 비즈니스 및 경영 연구에서의 분위수 및 분포 방법론
 
 이러한 방법론들은 결과 분포의 꼬리, 산포, 형태 자체가 경제학적 의미를 갖는 실증 경영학 연구 전반에서 핵심적인 위치를 차지하고 있으며 특히 최고 수준 학술지 응용 사례가 가장 집중된 분야는 금융(finance)이다. 아래에서 재현할 adrian2019vulnerable 의 성장-위험(Growth-at-Risk; GaR) 프로그램은 여러 분위수에 걸쳐 미래 GDP 성장률을 금융 여건에 대해 회귀 분석하여 금융 여건이 긴축될 때 하위 분위수는 급격히 악화되는 반면 상위 분위수는 거의 변하지 않는다는 점을 밝혔다. 즉, 금융 불안이 위협하는 것은 거시경제 전망의 중심부가 아니라 하방 위험(downside risk)이라는 점을 보여준다. 동일한 회귀 분위수 논리가 금융시장 위험의 주요 측정 지표들의 기초를 이룬다. 조건부 자기회귀 위험가치(Conditional Autoregressive Value-at-Risk; CAViaR) 모형은 개별 기업의 위험가치(Value-at-Risk; VaR)를 수익률의 동적 조건부 분위수로 직접 추정한다 (engle2004caviar). 시스템적 위험 측정 지표인 CoVaR(Conditional VaR)는 특정 금융기관이 부실에 빠졌을 때 금융 시스템 전체의 위험가치를 분위수 회귀로부터 도출하여 꼬리 위험의 동조 현상(tail co-movement)을 금융 감독 지표로 변환한다 (adrian2016covar). 또한 SRISK와 같은 자본부족액(capital shortfall) 측정 지표는 시스템적 꼬리 사건 발생 시 기업에 필요한 자본확충 규모를 정량화한다 (brownlees2017srisk). VaR와 기대 숏폴(Expected Shortfall; ES)이 시장 위험에 대한 규제 언어인 만큼, 이 둘의 동시 유도 가능성(joint elicitability)을 활용하여 두 지표를 동시에 추정하는 결합 회귀 모형은 현재 매우 활발한 방법론적 프론티어이다 (patton2019dynamic).
 
 금융을 넘어 분포적 방법론은 정책이나 개입이 결과 분포를 균일하게 이동시키는 것이 아니라 분포의 형태를 재편할 것으로 예상되는 모든 곳에서 자연스러운 도구가 된다. 공공 및 노동경제학에서 분위수 처치 효과는 평균 효과가 숨기는 이질성을 드러낸다. 복지 개혁 실험에 대한 분포 분석은 평균적 영향으로는 완전히 놓치는 소득 분포 특정 구간에 효과가 집중되어 있음을 보여주며 (bitler2006mean), 도구변수 분위수 방법은 순응자(compliers)에 대해 직업 훈련이 훈련생 소득 분위수에 미치는 효과를 복원하고 (abadie2002instrumental), 군집 및 분포 설계(bunching-and-distributional designs)는 최저임금이 임금 분포의 하위 꼬리를 어떻게 재편하는지 추적한다 (cengiz2019effect). 무조건부 분위수 회귀 및 그 분해 기법은 임금 불평등의 변화를 공변량 효과와 가격(수익률) 효과로 귀속시키는 표준적인 핵심 도구로 남아 있다 (firpo2009unconditional). 마케팅과 운영관리(OM) 분야에서는 이러한 도구들의 활용이 비교적 최근에 시작되었으나 빠르게 증가하고 있다. 분포 인과추론을 뒷받침하는 편향 제거 머신러닝(debiased machine learning)은 마케팅에서 타깃 프로모션 효과를 분해하는 데 적용되었으며 (ellickson2023estimating), 특성 기반 신문판매원 문제(feature-based newsvendor)에서는 이윤 극대화 주문량이 수요의 조건부 분위수 자체임을 인식하여 평균 예측이 아닌 분위수 목적함수가 재고 결정을 위한 올바른 학습 목표임을 규명했다 (ban2019big). 이 모든 것을 관통하는 공통점은 재고 부족, 하방 위험, 최악의 서비스 수준, 또는 고객 가치 분포의 최하단에 관심을 갖는 관리자는 곧 분위수에 대한 질문을 던지고 있는 것이며 이러한 방법론들이 그에 대한 직접적인 해답을 제공한다는 점이다.
 
-### 실증 재현: 성장-위험 
+### 실증 재현: 성장-위험
 
 최신 데이터를 바탕으로 adrian2019vulnerable 의 핵심 결과를 재현해 본다. 이 실증 분석은 FRED의 1973년부터 2025년까지의 분기별 시계열 데이터를 사용하여 1분기 후의 연율화 실질 GDP 성장률을 현재 성장률 및 시카고 연방준비은행의 국가금융여건지수(National Financial Conditions Index; NFCI)에 대해 5개 분위수별로 나누어 회귀 분석한다. 분위수 전반에 걸친 금융 여건 계수의 변화가 이 분석의 핵심이다.
 
@@ -12653,7 +12407,7 @@ ggplot(dens, aes(y, density, color = period)) +
 
 위기 분기의 밀도는 평온한 분기의 밀도가 단순히 통째로 왼쪽으로 평행 이동한 것이 아니다. 상위 꼬리는 거의 변하지 않은 반면, 하위 꼬리가 길게 늘어지고 왜곡되어 성장-위험(GaR)을 중앙값보다 훨씬 아래로 끌어내렸다. 이것이 바로 평균 예측이나 평균 중심의 대칭적 구간 예측으로는 지워질 수밖에 없는 분포적 정보이며 분위수 회귀가 거시 금융 위험 모니터링의 표준적인 도구로 자리잡게 된 이유다.
 
-### 요약 
+### 요약
 
 분위수 및 분포적 방법론은 계량경제학의 관심을 조건부 평균에서 조건부 분포로 이동시킨다. 체크 함수는 분위수를 비대칭 손실 하에서의 최적 예측자로 규정하며 이에 상응하는 표본 손실을 최소화함으로써 koenker1978regression 의 분위수 회귀 추정량을 얻는다. 분위수 수준에 따라 계수가 달라지도록 허용함으로써, 본 방법론은 평균 회귀가 상쇄해 버리는 산포, 왜도, 꼬리에 대한 효과를 온전히 설명할 수 있다. powell1986censored 에 따른 중도절단 분위수 회귀는 상위 꼬리가 상단 코딩(top-coding)되어 있더라도 하위 분위수는 식별된다는 사실을 활용한다. 분위수 처치 효과는 전체 결과 분포들을 비교하는 것이며 개별 처치 효과의 분포와 혼동해서는 안 되고 도구변수 분위수 방법은 내생적 처치가 존재하는 상황으로 분석을 확장한다. 분포 회귀와 재중심화 영향 함수(RIF) 회귀는 각각 전체 조건부 분포와 무조건부 분위수 효과를 추정하며 확률 지배는 이러한 곡선들을 활용하여 광범위한 선호 체계에 걸쳐 분포들의 순위를 매긴다. 제 비모수 회귀분석 장의 비모수 평균 회귀와 결합되고 비모수 분위수 회귀에서 만나게 됨으로써, 이러한 도구들은 공변량이 평균적인 결과뿐만 아니라 결과의 전체 분포를 어떻게 형성하는지에 대한 유연하고 포괄적인 설명을 완성한다.
 
@@ -12729,22 +12483,17 @@ article{chernozhukov2013counterfactual,
 <!-- Chapter: 10.1-part-rami.Rmd -->
 <!-- ========================================= -->
 
-
 # 제3부. 확장 및 심화
-
-
 
 <!-- ========================================= -->
 <!-- Chapter: 11-data.Rmd -->
 <!-- ========================================= -->
-
 
 ## 데이터
 
 이 장에서는 통계 분석에 필수적인 데이터 구조의 개념을 살펴본다. 데이터 유형을 개괄한 뒤 변수의 특성이 분석 전략에 어떤 영향을 미치는지 설명한다. 마케팅과 금융의 실제 사례를 통해 횡단면, 시계열, 반복 횡단면, 패널 데이터의 차이와 함의를 이해하는 데 중점을 둔다. 또한 특정 연구 질문에 가장 적합한 데이터 구조를 선택하는 방법을 제시한다. 이는 응용 연구에서 자주 간과되지만 중요한 단계다. 마지막으로 데이터 수집과 사용에서 고려해야 할 윤리적 문제를 다룬다. 이 장을 마치면 독자는 다양한 데이터셋의 구조와 강점, 한계를 비판적으로 평가하여 이후 모델링 작업의 탄탄한 분석 기반을 마련할 수 있다.
 
 데이터는 참고 분석, 추론에 사용할 수 있는 값·사실·통계의 집합으로 넓게 정의할 수 있다. 연구에서 데이터는 현상을 이해하고 가설을 검정하며 근거에 기반한 결론을 도출하는 과정을 이끈다. 올바른 데이터 유형을 선택하고 그 강점과 한계를 이해하는 것은 연구 결과의 타당성과 신뢰성에 결정적이다.
-
 
 ### 데이터 유형
 
@@ -12809,7 +12558,6 @@ article{chernozhukov2013counterfactual,
 
 측정 수준은 어떤 통계 검정(t-test, ANOVA, 상관, 회귀 등)이 타당한지와 데이터의 차이 또는 비율을 어떻게 해석할 수 있는지에 영향을 미친다.
 
-
 데이터를 분류하는 다른 방법
 
 Beyond observational structure, there are multiple other dimensions used to classify data:
@@ -12868,8 +12616,7 @@ Beyond observational structure, there are multiple other dimensions used to clas
 
 : 실증 연구에서 데이터 구조의 비교
 
-
-### 횡단면 데이터 
+### 횡단면 데이터
 
 횡단면 데이터는 여러 개체(예: 개인, 기업, 지역 또는 국가)를 한 시점 또는 매우 짧은 기간에 관측한 자료다. 이때 시간은 변동의 주요 차원이 아니다.
 
@@ -12900,7 +12647,6 @@ Beyond observational structure, there are multiple other dimensions used to clas
 - 내생성: 역인과관계나 측정오차가 편향을 유발할 수 있다.
 - 이분산성: 개체마다 오차의 분산이 다를 수 있으므로 강건 표준오차가 필요하다.
 
-
 전형적인 횡단면 회귀 모형은 다음과 같다.
 
 $$
@@ -12913,10 +12659,9 @@ $$
 - $x_{ij}$는 설명 변수이다.
 - $\epsilon_i$는 관측되지 않은 요인을 포착하는 오차항이다.
 
+### 시계열 데이터
 
-### 시계열 데이터 
-
-시계열 데이터는 단일 개체(또는 집계된 개체)에 대해 여러 시점에 걸쳐 기록된 *동일한 변수(들)*의 관측치로 구성된다. 이러한 데이터는 보통 일정한 간격(시간별, 일별, 월별, 분기별, 연별)으로 수집되며, 추세, 패턴, 예측 분석을 가능하게 한다.
+시계열 데이터는 단일 개체(또는 집계된 개체)에 대해 여러 시점에 걸쳐 기록된 *동일한 변수(들)*의 관측치로 구성된다. 이러한 데이터는 보통 일정한 간격(시간별, 일별, 월별, 분기별, 연별)으로 수집되며 추세, 패턴, 예측 분석을 가능하게 한다.
 
 예시
 
@@ -12944,14 +12689,12 @@ $$
 - 구조적 단절: 정책 변화나 경제 위기로 인한 갑작스러운 변화가 분석을 왜곡할 수 있다.
 - 계절성: 잘못된 결론을 피하기 위해 반드시 고려해야 한다.
 
-
 시계열은 일반적으로 네 가지 핵심 구성 요소로 이루어진다.
 
 1. 추세(Trend): 시간에 따른 데이터의 장기적인 방향성 움직임
 2. 계절성(Seasonality): 규칙적이고 주기적인 변동(예: 12월 소매 판매 증가)
 3. 순환 패턴(Cyclical Patterns): 불규칙하지만 반복적으로 나타나는 장기적인 경제 순환
 4. 불규칙(임의) 성분(Irregular / Random Component): 추세, 계절성, 순환으로 설명되지 않는 예측 불가능한 변동
-
 
 일반적인 선형 시계열 모형은 다음과 같이 표현할 수 있다.
 
@@ -12991,7 +12734,6 @@ $$
 GDP_t = \beta_0 + \beta_1 GDP_{t-1} + \epsilon_t
 $$
 
-
 #### 시계열 모델의 통계적 특성
 
 시계열 회귀에서는 표준 OLS 가정을 신중하게 검토해야 한다. 다음 조건들이 추정에 영향을 미친다.
@@ -12999,14 +12741,13 @@ $$
 유한 표본 성질
 
 - A1-A3: OLS는 여전히 불편추정량이다.
-- A1-A4: 표준오차가 일치성을 가지며, [가우스-마르코프 정리(Gauss-Markov Theorem)]가 성립한다(OLS는 BLUE이다).
+- A1-A4: 표준오차가 일치성을 가지며 [가우스-마르코프 정리(Gauss-Markov Theorem)]가 성립한다(OLS는 BLUE이다).
 - A1-A6: 유한 표본 Wald 검정(예: t-검정, F-검정)이 여전히 유효하다.
 
 그러나 시계열 환경에서는 다음 요인으로 인해 A가 자주 성립하지 않는다.
 
 - 가짜 시간 추세(Spurious Time Trends, 시간 추세를 포함시켜 해결 가능)
 - 엄격한 외생성 대 동시적 외생성(Strict vs. Contemporaneous Exogeneity, 때때로 피할 수 없음)
-
 
 일반적인 시계열 과정
 
@@ -13021,7 +12762,6 @@ $$
 - 자기회귀 조건부 이분산성(ARCH(p)): 시간에 따라 변하는 변동성을 모형화한다.
 
 - 일반화 ARCH(GARCH(p, q)): 과거의 조건부 분산을 포함시켜 ARCH를 확장한 모형이다.
-
 
 #### 결정론적 시간 추세
 
@@ -13103,8 +12843,7 @@ $$
 
 - 유한 분포 시차(FDL) 모형에서 적절한 개수의 시차를 포함하지 않으면 누락 변수 편의와 회귀 변수-오차항 간 상관이 발생한다.
 
-
-##### 피드백 효과 
+##### 피드백 효과
 
 단순 회귀 모형:
 
@@ -13132,8 +12871,7 @@ $$
 - 표준 OLS 추정량은 편향되고 비일치하게 된다.
 - 일반적인 해결책 중 하나는 [도구 변수(Instrumental Variables)]를 사용하여 $x_t$의 외생적 변동을 분리하는 것이다.
 
-
-##### 동적 설정 
+##### 동적 설정
 
 동적으로 설정된 모형은 시차 종속 변수를 포함한다.
 
@@ -13159,8 +12897,7 @@ $$
 - OLS 추정치는 편향되고 비일치하다.
 - 표준 자기회귀 모형(AR)은 일반화 적률법(GMM)이나 [최대우도법(Maximum Likelihood)]과 같은 대안적 추정 기법을 필요로 한다.
 
-
-##### 동적 완전성과 누락된 시차 
+##### 동적 완전성과 누락된 시차
 
 유한 분포 시차(FDL) 모형:
 
@@ -13179,10 +12916,9 @@ $$
 함의:
 
 - 회귀 모형이 누락 변수 편의를 겪게 되어 OLS 추정치를 신뢰할 수 없다.
-- 해결책: 
+- 해결책:
  - $x_t$의 추가 시차를 포함한다.
  - 시차 선택 기준(예: AIC, BIC)을 사용하여 적절한 시차 구조를 결정한다.
-
 
 외생성 위반의 결과
 
@@ -13196,7 +12932,6 @@ $$
 
 1. [대표본 성질(Large Sample Properties)]에 의존한다: 특정 조건하에서 일치성은 여전히 성립할 수 있다.
 2. 더 약한 형태의 외생성을 사용한다: 엄격한 외생성(A3)에서 동시적 외생성(A3a)으로 전환한다.
-
 
 엄격한 외생성이 성립하지 않으면 대신 A3a(동시적 외생성)를 가정할 수 있다.
 
@@ -13221,7 +12956,6 @@ $$
  y_t = \beta_0 + y_{t-1} \beta_1 + \epsilon_t
  $$
 
-
 시계열의 [대표본 성질(Large Sample Properties)] 도출
 
 일치성과 점근적 정규성을 확립하기 위해 다음 가정에 의존한다.
@@ -13230,9 +12964,9 @@ $$
 - A2: 완전 계수(완전 다중공선성 없음)
 - A3a: 동시적 외생성
 
-그러나 OLS의 표준 [약대수의 법칙(Weak Law of Large Numbers)]과 [중심극한정리(Central Limit Theorem)]는 A(무작위 표본 추출)에 의존하며, 이는 시계열 환경에서는 성립하지 않는다.
+그러나 OLS의 표준 [약대수의 법칙(Weak Law of Large Numbers)]과 [중심극한정리(Central Limit Theorem)]는 A(무작위 표본 추출)에 의존하며 이는 시계열 환경에서는 성립하지 않는다.
 
-시계열 데이터는 시간에 따른 의존성을 보이므로, A(무작위 표본 추출)를 더 약한 가정으로 대체한다.
+시계열 데이터는 시간에 따른 의존성을 보이므로 A(무작위 표본 추출)를 더 약한 가정으로 대체한다.
 
 - A5a: 약한 의존성(정상성)
 
@@ -13247,7 +12981,6 @@ $$
  $$
 
 - 유효한 추론을 보장하기 위해 Newey-West HAC 추정량과 같은 방법으로 표준오차를 보정해야 한다.
-
 
 #### 높은 지속성을 가진 데이터
 
@@ -13274,9 +13007,8 @@ $$
 
 여기서 $u_t$는 백색잡음 오차항이다.
 
-- $y_t$는 평균으로 회귀하지 않으며, $t \to \infty$일 때 무한한 분산을 갖는다.
+- $y_t$는 평균으로 회귀하지 않으며 $t \to \infty$일 때 무한한 분산을 갖는다.
 - 충격이 누적되어 표준 회귀 분석을 신뢰할 수 없게 된다.
-
 
 ##### 해결책: 1차 차분
 
@@ -13298,8 +13030,7 @@ $$
 
 이를 통해 OLS 추정이 여전히 유효하게 유지된다.
 
-
-#### 단위근 검정 
+#### 단위근 검정
 
 시계열이 단위근을 포함하는지(즉, 비정상인지) 공식적으로 판단하기 위해 다음 식을 검정한다.
 
@@ -13319,8 +13050,7 @@ $$
 - $H_0$하에서 OLS가 표준 분포를 따르지 않으므로 일반적인 t-검정은 유효하지 않다.
 - 대신 Dickey-Fuller 검정 및 Augmented Dickey-Fuller 검정과 같은 특화된 검정이 필요하다.
 
-
-##### 단위근에 대한 Dickey-Fuller 검정 
+##### 단위근에 대한 Dickey-Fuller 검정
 
 Dickey-Fuller 검정은 양변에서 $y_{t-1}$을 빼서 원래 식을 변환한다.
 
@@ -13337,13 +13067,12 @@ $$
 - 귀무가설($H_0: \theta = 0$) → $\rho = 1$(단위근, 비정상)을 의미한다.
 - 대립가설($H_a: \theta < 0$) → $\rho < 1$(정상)을 의미한다.
 
-$H_0$하에서 $y_t$는 비표준 점근 분포를 따르므로, Dickey와 Fuller는 특화된 임계값을 도출하였다.
+$H_0$하에서 $y_t$는 비표준 점근 분포를 따르므로 Dickey와 Fuller는 특화된 임계값을 도출하였다.
 
 판정 규칙
 
 - 검정 통계량이 임계값보다 더 작으면(더 음수이면) $H_0$을 기각한다 → $y_t$는 정상이다.
 - 그렇지 않으면 $H_0$을 기각하지 못한다 → $y_t$는 단위근을 갖는다(비정상이다).
-
 
 표준 DF 검정은 두 가지 주요 한계로 인해 실패할 수 있다.
 
@@ -13379,8 +13108,7 @@ $$
 - 시간에 대한 2차 관계를 허용한다.
 - 임계값이 달라지므로 조정된 통계 검정이 필요하다.
 
-
-##### Augmented Dickey-Fuller 검정 
+##### Augmented Dickey-Fuller 검정
 
 ADF 검정은 다음 두 가지를 허용하여 DF 검정을 일반화한다.
 
@@ -13400,8 +13128,7 @@ $$
 - $H_0: \theta = 0$ (단위근: 비정상)
 - $H_a: \theta < 0$ (정상)
 
-
-#### Newey-West 표준오차 
+#### Newey-West 표준오차
 
 이분산성 및 자기상관 일치(HAC: Heteroskedasticity and Autocorrelation Consistent) 추정량으로도 알려진 Newey-West 표준오차는 오차가 이분산성(즉, 등분산성 가정 A가 위반됨)과 계열 상관을 모두 보일 때 유효한 추론을 제공한다. 이 표준오차는 오차 구조의 의존성을 조정하여 가설 검정이 유효하게 유지되도록 한다.
 
@@ -13424,7 +13151,6 @@ $$
 - $e_t$는 OLS 회귀의 잔차이다.
 - $\mathbf{x}_t$는 설명 변수이다.
 
-
 시차 길이($g$) 선택
 
 적절한 시차 절단 모수($g$)를 선택하는 것은 효율성과 편의 사이의 균형을 맞추는 데 중요하다. 일반적인 기준은 다음과 같다.
@@ -13440,11 +13166,11 @@ $$
 - 대안적 경험칙: $g = \lfloor T^{1/4} \rfloor$
 
 ```r
-## Load necessary libraries
+# Load necessary libraries
 library(sandwich)
 library(lmtest)
 
-## Simulate data
+# Simulate data
 set.seed(42)
 T <- 100  # Sample size
 time <- 1:T
@@ -13452,17 +13178,16 @@ x <- rnorm(T)
 epsilon <- arima.sim(n = T, list(ar = 0.5))  # Autocorrelated errors
 y <- 2 + 3 * x + epsilon  # True model
 
-## Estimate OLS model
+# Estimate OLS model
 model <- lm(y ~ x)
 
-## Compute Newey-West standard errors
+# Compute Newey-West standard errors
 lag_length <- floor(4 * (T / 100) ^ (2 / 9))  # Newey-West rule
 nw_se <- NeweyWest(model, lag = lag_length, prewhite = FALSE)
 
-## Display robust standard errors
+# Display robust standard errors
 coeftest(model, vcov = nw_se)
 ```
-
 
 ##### 계열 상관 검정
 
@@ -13474,9 +13199,9 @@ $$
 
 계열 상관 탐지 단계
 
-1. OLS 회귀 추정: 
+1. OLS 회귀 추정:
  - $y_t$를 $\mathbf{x}_t$에 대해 회귀하여 잔차 $e_t$를 얻는다.
-2. 잔차의 자기상관 검정: 
+2. 잔차의 자기상관 검정:
  - $e_t$를 $\mathbf{x}_t$와 시차 잔차 $e_{t-1}$에 대해 회귀한다.
 
  $$
@@ -13484,7 +13209,7 @@ $$
  $$
 
  - $\rho$가 0과 통계적으로 유의하게 다른지 검정한다.
-3. 판정 규칙: 
+3. 판정 규칙:
  - $\rho$가 5% 유의수준에서 통계적으로 유의하면 계열 상관이 없다는 귀무가설을 기각한다.
 
 고차 계열 상관
@@ -13501,41 +13226,41 @@ $$
 ###### 1단계: OLS 회귀를 추정하고 잔차 얻기
 
 ```r
-## Load necessary libraries
+# Load necessary libraries
 library(lmtest)
 library(sandwich)
 
-## Generate some example data
+# Generate some example data
 set.seed(123)
 n <- 100
 x <- rnorm(n)
 y <- 1 + 0.5 * x + rnorm(n)  # True model: y = 1 + 0.5*x + e
 
-## Estimate the OLS regression
+# Estimate the OLS regression
 model <- lm(y ~ x)
 
-## Obtain residuals
+# Obtain residuals
 residuals <- resid(model)
 ```
 
 ###### 2단계: 잔차의 자기상관 검정
 
 ```r
-## Create lagged residuals
+# Create lagged residuals
 lagged_residuals <- c(NA, residuals[-length(residuals)])
 
-## Regress residuals on x and lagged residuals
+# Regress residuals on x and lagged residuals
 autocorr_test_model <- lm(residuals ~ x + lagged_residuals)
 
-## Summary of the regression
+# Summary of the regression
 summary(autocorr_test_model)
 
-## Test if the coefficient of lagged_residuals is significant
+# Test if the coefficient of lagged_residuals is significant
 rho <- coef(autocorr_test_model)["lagged_residuals"]
 rho_p_value <-
     summary(autocorr_test_model)$coefficients["lagged_residuals", "Pr(>|t|)"]
 
-## Decision Rule
+# Decision Rule
 if (rho_p_value < 0.05) {
     cat("Reject the null hypothesis: There is evidence of serial correlation.\n")
 } else {
@@ -13546,33 +13271,32 @@ if (rho_p_value < 0.05) {
 ###### 3단계: 고차 계열 상관 검정
 
 ```r
-## Number of lags to test
+# Number of lags to test
 p <- 2  # Example: testing for 2nd order autocorrelation
 
-## Create a matrix of lagged residuals
+# Create a matrix of lagged residuals
 lagged_residuals_matrix <- sapply(1:p, function(i) c(rep(NA, i), residuals[1:(n - i)]))
 
-## Regress residuals on x and lagged residuals
+# Regress residuals on x and lagged residuals
 higher_order_autocorr_test_model <- lm(residuals ~ x + lagged_residuals_matrix)
 
-## Summary of the regression
+# Summary of the regression
 summary(higher_order_autocorr_test_model)
 
-## Joint F-test for the significance of lagged residuals
+# Joint F-test for the significance of lagged residuals
 f_test <- car::linearHypothesis(higher_order_autocorr_test_model, 
                            paste0("lagged_residuals_matrix", 1:p, " = 0"))
 
-## Print the F-test results
+# Print the F-test results
 print(f_test)
 
-## Decision Rule
+# Decision Rule
 if (f_test$`Pr(>F)`[2] < 0.05) {
   cat("Reject the null hypothesis: There is evidence of higher-order serial correlation.\n")
 } else {
   cat("Fail to reject the null hypothesis: No evidence of higher-order serial correlation.\n")
 }
 ```
-
 
 계열 상관에 대한 보정
 
@@ -13587,12 +13311,11 @@ if (f_test$`Pr(>F)`[2] < 0.05) {
 
 : 회귀 모형에서 계열 상관을 해결하기 위한 전략
 
-
-### 반복 횡단면 데이터 
+### 반복 횡단면 데이터
 
 반복 횡단면 데이터(repeated cross-sectional data)는 서로 다른 시점에 수집된 여러 개의 독립적인 횡단면으로 구성된다. 동일한 개체를 시간에 따라 추적하는 패널 데이터와 달리, 반복 횡단면은 각 조사 회차마다 새로운 표본을 추출한다.
 
-이 접근법은 연구자가 시간에 따른 집계 추세를 분석할 수 있게 하지만, 개체 수준의 변화는 추적하지 못한다.
+이 접근법은 연구자가 시간에 따른 집계 추세를 분석할 수 있게 하지만 개체 수준의 변화는 추적하지 못한다.
 
 예시
 
@@ -13600,7 +13323,6 @@ if (f_test$`Pr(>F)`[2] < 0.05) {
 - 정치 여론조사: 대중 심리의 변화를 추적하기 위해 매월 유권자 조사를 수행한다.
 - 국가 건강 조사: 인구 전체의 건강 추세를 모니터링하기 위해 매년 새로운 표본으로 연구한다.
 - 교육 조사: 학습 성과를 평가하기 위해 매년 서로 다른 학생 집단을 표집한다.
-
 
 #### 주요 특성
 
@@ -13616,10 +13338,9 @@ if (f_test$`Pr(>F)`[2] < 0.05) {
  - 설문지 설계
  - 주요 변수의 정의
 
-
 #### 반복 횡단면의 통계적 모델링
 
-반복 횡단면은 동일한 개체를 추적하지 않으므로, 시간에 따른 변화를 분석하기 위해 특정 회귀 방법이 사용된다.
+반복 횡단면은 동일한 개체를 추적하지 않으므로 시간에 따른 변화를 분석하기 위해 특정 회귀 방법이 사용된다.
 
 1. 합동 횡단면 회귀(시간 고정 효과)
 
@@ -13645,7 +13366,6 @@ $$
 
 - 시간에 따른 $\mathbf{x}_i$의 일정한 효과를 가정하지 않고 전체 모집단 추세를 추적한다.
 
-
 2. 합동 횡단면에서의 구조 변화 허용(시간 의존적 효과)
 
 변수 간 관계가 시간에 따라 변하는지(구조적 단절) 검정하기 위해 시간 더미와 설명 변수 간의 상호작용을 도입할 수 있다:
@@ -13666,7 +13386,6 @@ $$
 
 - 정책이 시간에 따라 특정 하위 집단에 다르게 영향을 미칠 수 있는 정책 분석에 유용하다.
 
-
 3. 시간에 따른 평균 차이
 
 집계 추세를 비교하는 간단한 접근법:
@@ -13676,13 +13395,11 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 - 평균 결과가 시간에 따라 변했는지 측정한다.
 - 정책 평가에서 흔히 사용된다(예: 최저임금 인상이 평균 소득에 미치는 효과 평가).
 
-
 4. 합성 코호트 분석
 
-반복 횡단면은 개체를 추적하지 않으므로, 공통 특성을 기준으로 관측치를 그룹화하여 합성 코호트(synthetic cohort)를 생성할 수 있다:
+반복 횡단면은 개체를 추적하지 않으므로 공통 특성을 기준으로 관측치를 그룹화하여 합성 코호트(synthetic cohort)를 생성할 수 있다:
 
 - 예시: 여러 회차에 걸쳐 교육 수준이 수집된다면, 교육 집단 내 평균 소득 변화를 추적하여 추세를 근사할 수 있다.
-
 
 #### 반복 횡단면 데이터의 장점
 
@@ -13695,7 +13412,6 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 
 : 반복 횡단면 데이터의 장점
 
-
 #### 반복 횡단면 데이터의 단점
 
 | 단점 | 설명 |
@@ -13706,7 +13422,6 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 
 : 반복 횡단면 데이터의 단점
 
-
 시간에 따른 타당한 비교를 보장하려면:
 
 - 일관된 표집: 각 회차는 동일한 표집 틀과 방법론을 사용해야 한다.
@@ -13714,8 +13429,7 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 - 가중치 조정: 표집 전략이 변경되면 대표성을 유지하기 위해 조사 가중치를 적용한다.
 - 구조적 변화 고려: 경제적, 인구통계학적, 사회적 변화가 비교 가능성에 영향을 줄 수 있다.
 
-
-### 패널 데이터 
+### 패널 데이터
 
 패널 데이터(종단 데이터라고도 함)는 여러 기간에 걸쳐 동일한 개체를 관측한 데이터로 구성된다. 각 회차마다 새로운 표본을 추출하는 반복 횡단면과 달리, 패널 데이터는 동일한 개인, 가구, 기업 또는 지역을 시간에 따라 추적하여 더 풍부한 통계 분석을 가능하게 한다.
 
@@ -13727,7 +13441,6 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 - 의학 종단 연구: 질병의 진행을 연구하기 위해 수개월 또는 수년에 걸쳐 동일한 환자를 추적한다.
 - 기업 수준 재무 데이터: 재무제표를 통해 여러 해에 걸쳐 일련의 기업을 추적한다.
 - 학생 성취도 연구: 학업 발전을 평가하기 위해 서로 다른 학년에 걸쳐 동일한 학생을 추적한다.
-
 
 구조
 
@@ -13742,7 +13455,6 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 - 장기 패널(Long Panel): 기간($T$)은 많지만 개체 수($N$)는 적다.
 - 둘 다 큰 패널: $N$과 $T$ 모두 크다(예: 수십 년간의 기업 수준 데이터).
 
-
 #### 패널 데이터의 장점
 
 | 장점 | 설명 |
@@ -13754,7 +13466,6 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 
 : 패널 데이터의 장점
 
-
 #### 패널 데이터의 단점
 
 | 단점 | 설명 |
@@ -13764,7 +13475,6 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 | 측정 오차 | 오차가 시간에 따라 누적되어 잠재적 편향으로 이어질 수 있다. |
 
 : 패널 데이터의 단점
-
 
 #### 패널 데이터의 변동 원천
 
@@ -13786,8 +13496,7 @@ $$ \bar{y}_t - \bar{y}_{t-1} $$
 
 참고: $s_O^2 \approx s_B^2 + s_W^2$
 
-
-#### 합동 OLS 추정량 
+#### 합동 OLS 추정량
 
 합동 보통최소제곱(Pooled OLS) 추정량은 패널 데이터에서 관계를 추정하는 가장 간단한 방법이다. 이는 개체별 효과와 시간 의존성을 무시하고 패널 데이터를 하나의 큰 횡단면 데이터셋으로 취급한다.
 
@@ -13812,7 +13521,6 @@ $$
  - $u_{it}$는 특이 충격(idiosyncratic shock)이다.
 
 모든 관측치를 독립으로 취급함으로써 합동 OLS는 $\mathbf{x}_{it}$로 포착되는 것 외에 개체 간 체계적 차이가 없다고 가정한다.
-
 
 합동 OLS가 일치적이고 불편적이려면 다음 조건이 성립해야 한다:
 
@@ -13849,7 +13557,6 @@ $$
 
  - 이 가정은 흔히 합리적이지만 항상 타당하지는 않다(예: 기업 수준 또는 국가 수준 패널 데이터).
 
-
 합동 OLS가 일치적이려면 A3a가 필요하다:
 
 $$
@@ -13877,7 +13584,6 @@ $$
 
 - $c_i$가 $\mathbf{x}_{it}$와 상관되지 않으면 합동 OLS는 일치적이지만 비효율적이다.
 
-
 패널 데이터의 분산 분해
 
 패널 데이터는 개체 간 변동과 개체 내 변동을 모두 포함하므로 총 분산은 다음과 같이 분해할 수 있다:
@@ -13902,7 +13608,6 @@ $$
 
 - 확률효과 모형은 개체 내 변동과 개체 간 변동을 모두 사용한다.
 
-
 합동 OLS에서의 강건 추론
 
 표준 가정이 실패하면 조정이 필요하다:
@@ -13917,7 +13622,6 @@ $$
  1. 중복 변수를 제거한다.
  2. [분산 팽창 인자] 진단을 사용한다.
 
-
 합동 OLS와 대안 패널 모형 비교
 
 | 모형 | $c_i$에 대한 가정 | 개체 내 변동 사용? | 개체 간 변동 사용? | 적합한 경우 |
@@ -13928,7 +13632,6 @@ $$
 
 : 합동 OLS와 대안 패널 모형 비교
 
-
 합동 OLS를 언제 사용하는가?
 
 - 개체 이질성이 무시할 수 있을 정도인 경우
@@ -13938,7 +13641,6 @@ $$
 - 확률효과 가정이 성립하는 경우($E(\mathbf{x}_{it}' c_i) = 0$)
 
 이러한 조건이 실패하면 대신 고정효과 또는 확률효과 모형을 사용해야 한다.
-
 
 #### 개체별 효과 모형
 
@@ -13964,8 +13666,7 @@ $$
 | 고정효과 | $c_i$가 $x_{it}$와 상관됨 | 예 | 아니오 | 관측되지 않은 이질성 편향 존재 |
 | 확률효과 | $c_i$가 $x_{it}$와 비상관 | 예 | 예 | 설명 변수와 상관없음 |
 
-
-#### 확률효과 추정량 
+#### 확률효과 추정량
 
 확률효과(RE) 추정량은 패널 데이터 분석에 사용되는 [실행 가능 일반화 최소제곱법] 방법이다. 이는 개체별 효과($c_i$)가 설명 변수($\mathbf{x}_{it}$)와 상관되지 않는다고 가정하여 집단 내(시간 변동) 변동과 집단 간(횡단면 변동) 변동을 모두 사용해 추정할 수 있게 한다.
 
@@ -13988,7 +13689,6 @@ $$
 - $u_{it}$는 특이 오차(시간 가변)다.
 
 데이터를 평균 제거하여 $c_i$를 소거하는 고정효과 모형과 달리, 확률효과 모형은 $c_i$를 확률변수로 취급하여 오차 구조에 통합한다.
-
 
 ##### 확률효과의 주요 가정
 
@@ -14031,7 +13731,6 @@ $$
 
 - [일반화 최소제곱법] 조정 또는 군집 강건 표준 오차가 필요하다.
 
-
 ##### 확률효과의 효율성
 
 RE 추정량은 GLS 추정량이므로 동분산성 하에서 BLUE(최선 선형 불편 추정량)다.
@@ -14045,7 +13744,6 @@ RE 추정량은 GLS 추정량이므로 동분산성 하에서 BLUE(최선 선형
 
 - 오차의 분산이 개체마다 다르더라도 RE는 여전히 사용할 수 있지만 강건 표준 오차로 조정해야 한다.
 - 오차가 시간에 따라 상관되면 표준 Newey-West 또는 군집 강건 표준 오차를 적용해야 한다.
-
 
 $\beta$를 효율적으로 추정하기 위해 [일반화 최소제곱법]을 사용하여 RE 모형을 변환한다.
 
@@ -14076,8 +13774,7 @@ $$
 
 이는 GLS로 추정한다.
 
-
-#### 고정효과 추정량 
+#### 고정효과 추정량
 
 집단 내 추정량(Within Estimator)으로도 알려진 FE 모형은 변환을 통해 개체별 효과를 제거하여 통제한다.
 
@@ -14095,8 +13792,7 @@ FE의 과제
 - 시차 종속 변수에서의 편향: FE는 동적 모형에서 편향된다(nickell1981biases; narayanan2013estimating).
 - 측정 오차 악화: FE는 변수 내 오차(errors-in-variables) 편향을 악화시킬 수 있다.
 
-
-##### 평균 제거 변환 
+##### 평균 제거 변환
 
 $c_i$를 제거하기 위해 회귀 방정식의 개체 평균을 취한다:
 
@@ -14145,8 +13841,7 @@ $$
 
 - 군집 강건 표준 오차를 사용해야 한다.
 
-
-##### 더미변수 접근법 
+##### 더미변수 접근법
 
 더미변수 접근법은 패널 데이터에서 고정효과를 추정하는 대안적 방법이다. 데이터를 평균 제거하여 변환(집단 내 변환)하는 대신, 이 방법은 개체별 이질성을 통제하기 위해 개체 더미 변수를 명시적으로 포함한다.
 
@@ -14190,13 +13885,11 @@ $$
 
 - 이 $N$개의 더미 변수는 모든 개체별 변동을 흡수하여 개체 내(시간에 따른) 변동만 남게 한다.
 
-
 더미변수 접근법의 장점
 
 1. 해석이 용이함: 개체별 효과를 명시적으로 포함하므로 개체 이질성이 어떻게 모형화되는지 이해하기 쉽다.
 2. 집단 내(평균 제거) 변환과 동치: 수학적으로 이 접근법은 집단 내 변환과 동일한 계수 추정치를 산출한다.
 3. 시간 더미 포함 가능: 기간 특유 충격을 통제하기 위해 시간 더미($d_t$)를 쉽게 포함할 수 있다.
-
 
 더미변수 접근법의 한계
 
@@ -14209,8 +13902,7 @@ $$
 3. 자유도 소모
  - $N$개의 추가 모수를 도입하면 자유도가 감소하여 과적합으로 이어질 수 있다.
 
-
-##### 1차 차분 접근법 
+##### 1차 차분 접근법
 
 개체별 효과($c_i$)를 제거하는 대안적 방법은 개체 평균을 빼는 대신 시간에 따른 1차 차분을 취하는 것이다.
 
@@ -14228,7 +13920,6 @@ $$
 
 이 변환은 $c_i$를 완전히 제거하여 합동 OLS로 추정할 수 있는 모형을 남긴다.
 
-
 1차 차분 접근법의 장점
 
 1. 개체 효과($c_i$) 제거
@@ -14237,7 +13928,6 @@ $$
  - $T$가 작으면 여러 기간에 걸쳐 평균을 구할 필요가 없는 1차 차분이 집단 내 변환보다 선호되는 경우가 많다.
 3. 계산 부담이 적음
  - $N$개의 추가 모수를 추정해야 하는 더미변수 접근법과 달리 1차 차분 접근법은 문제의 차원을 줄인다.
-
 
 1차 차분 접근법의 한계
 
@@ -14250,7 +13940,6 @@ $$
  - $u_{it} - u_{i(t-1)}$을 차분하므로 이제 오차항은 자기상관을 나타낸다.
  - 이는 표준 OLS 가정(독립 오차)이 더 이상 성립하지 않음을 의미하며 강건 표준 오차의 사용을 요구한다.
 
-
 ##### FE 접근법 비교
 
 | 접근법 | 작동 방식 | 장점 | 단점 |
@@ -14260,7 +13949,6 @@ $$
 | 1차 차분 접근법 | $c_i$를 제거하기 위해 시간 차분 수행 | 간단하고 작은 $T$에서 잘 작동함 | 표본 크기 감소, 자기상관 유발 |
 
 : FE 접근법 비교
-
 
 핵심 통찰
 
@@ -14276,10 +13964,9 @@ $$
  - 전환자가 근본적으로 다르다면 FE 추정량은 여전히 편향될 수 있다.
  - 전환자/비전환자에 대한 기술통계는 강건성을 확인하는 데 도움이 된다.
 
-
 ##### FE에서 오차의 분산
 
-FE는 $c_i$를 제거하여 변동을 줄이며, 이는 오차 분산에 영향을 미친다:
+FE는 $c_i$를 제거하여 변동을 줄이며 이는 오차 분산에 영향을 미친다:
 
 $$ \hat{\sigma}^2_{\epsilon} = \frac{SSR_{OLS}}{NT - K} $$
 
@@ -14362,10 +14049,9 @@ $$
 
 - $\epsilon_{ijt}$ = 오차항.
 
-
 할머니 고정효과 모형
 
-자녀($j$)는 어머니($m$) 안에 내포되고, 어머니는 할머니($g$) 안에 내포되므로 다음을 추정한다:
+자녀($j$)는 어머니($m$) 안에 내포되고 어머니는 할머니($g$) 안에 내포되므로 다음을 추정한다:
 
 $$
 Y_{ijgmt} = X_{it} \beta_{i} + I_{jt} \alpha_i + \gamma_g + u_{ijgmt}
@@ -14393,7 +14079,6 @@ $$
 
 - 소득의 측정 오차가 감쇠 편향을 과장할 수 있음
 
-
 ###### 교사 질 연구의 고정효과 (babcock2010)
 
 이 연구는 다음을 조사한다:
@@ -14403,7 +14088,6 @@ $$
 - 학생이 과거 성적 평가 경험에 따라 수강 신청 행동을 조정하는지 여부.
 
 - 선택 편향과 측정 오차를 해결하면서 교사 고정효과를 적절히 추정하는 방법.
-
 
 초기 모형은 수업 기대치와 학생 특성을 바탕으로 학생 성취도($T_{ijct}$)를 추정한다:
 
@@ -14424,7 +14108,6 @@ $$
 - $u_{ijct}$ = 특이 오차항.
 
 이 모형의 핵심 문제는 성적 기대치가 무작위로 배정되지 않을 수 있다는 점이다. 학생이 성적 기대치에 따라 과목을 선택하면 동시성 편향이 발생할 수 있다.
-
 
 강사와 과목의 이질성을 통제하기 위해 모형은 교사-과목 고정효과($\mu_{jc}$)를 도입한다:
 
@@ -14448,7 +14131,6 @@ $$
 2. 학생 기대치의 변화
  - 과목 내용이 일정하더라도 학생들은 과거 성적 경험에 따라 기대치를 조정한다.
  - 이는 향후 수강 선택 행동에 영향을 미친다.
-
 
 식별 전략
 
@@ -14484,7 +14166,6 @@ $$
 
 - $\Gamma_{it}$는 교사 내 변동을 나타낸다.
 
-
 교사 영향을 추가로 분석하기 위해 학생 시험 점수를 다음과 같이 표현한다:
 
 $$
@@ -14508,7 +14189,6 @@ $$
 - $\delta_j$ = 집단 수준의 교사 효과.
 
 - $\tilde{e}_{ijt}$ = 잔차 오차.
-
 
 이전 학생 성취도를 통제하기 위해 시차 시험 점수를 도입한다:
 
@@ -14540,7 +14220,6 @@ $$
 
 - 여기서 $N_j$는 교사 $j$의 학급 학생 수다.
 - 학급 규모가 작을수록 $\frac{1}{N_j} \sum_{i = 1}^{N_j} \epsilon_{ijkt} \neq 0$이 교사 고정효과를 부풀리므로 교사 효과 추정치의 편향이 커진다. 대신 확률 교사 효과를 사용하더라도 $\tau$는 여전히 편향을 포함하며 편향의 방향을 알 수 없다.
-
 
 교사가 학교를 옮긴다면 다음을 분리하여 추정할 수 있다:
 
@@ -14583,8 +14262,7 @@ $$
 - 이 변환은 교사 고정효과($\tau$)를 제거한다.
 - $\tau$를 명시적으로 추정하려면 평균 제거 전에 교사 고정효과를 포함해야 한다.
 
-이 논문은 학교 고정효과($P_k$)를 통제하면 선택 편향이 없어지며, 즉 학생이 학교 내에서 무작위로 배정된다고 주장한다.
-
+이 논문은 학교 고정효과($P_k$)를 통제하면 선택 편향이 없어지며 즉 학생이 학교 내에서 무작위로 배정된다고 주장한다.
 
 이 논문의 핵심 주장은 교사의 질($\tau$)이 교사당 학생 수($N_j$)에 의존하지 않는다는 것이다.
 
@@ -14615,7 +14293,6 @@ $$
 - 교사 효과의 분산은 서로 다른 학급 규모($N_j$)에 걸쳐 안정적으로 유지된다.
 
 - 이는 교사 간 학생의 무작위 배정이 $\tau$를 편향시키지 않음을 시사한다.
-
 
 교사 효과($\tau_j$)는 오차와 함께 추정되므로([측정 오차]의 파생), 다음과 같이 분해한다:
 
@@ -14659,7 +14336,6 @@ $$
 
 여기서 $\hat{\sigma}^2_j$는 교사 $j$의 제곱 표준 오차다(표본 크기 $N_j$에 의존함).
 
-
 교사 효과 추정치의 신호 대 잡음비(또는 신뢰도)는 다음과 같다:
 
 $$
@@ -14680,7 +14356,6 @@ $$
 
 참 교사 질이 학급 규모($N_j$)에 의존하더라도 $\lambda$를 추정하는 방법은 영향을 받지 않는다.
 
-
 교사 효과가 표집 오차에 의해 편향되는지 확인하기 위해 추정된 교사 효과($\hat{\tau}_j$)를 교사 특성($X_j$)에 회귀한다:
 
 $$
@@ -14695,16 +14370,15 @@ $$
 
 이는 교사 특성이 측정 오차와 상관되지 않음을 확인하여 식별 전략을 검증해 준다.
 
+#### 고정효과와 확률효과의 연결: 먼들락 장치와 하우스만 검정
 
-#### 고정효과와 확률효과의 연결: 먼들락 장치와 하우스만 검정 
-
-위에서 전개한 합동 OLS, 확률효과, 고정효과 추정량은 모두 동일한 기저 모형에 일반화 최소제곱법을 적용한 형태로 쓸 수 있다. 이들을 진정으로 가르는 것은 평균 제거 또는 준평균 제거의 산술이 아니라 개체별 효과 $c_i$에 대한 모형화 결정이다. 역사적으로 고정효과 추정량은 mundlak1961empirical과 함께 경제학에 도입되었고, 확률효과 추정량은 balestra1966pooling의 천연가스 수요 연구에서 도입되었다. 수십 년 동안 응용 연구의 질문은 단순히 둘 중 어느 것을 채택할 것인가였다.
+위에서 전개한 합동 OLS, 확률효과, 고정효과 추정량은 모두 동일한 기저 모형에 일반화 최소제곱법을 적용한 형태로 쓸 수 있다. 이들을 진정으로 가르는 것은 평균 제거 또는 준평균 제거의 산술이 아니라 개체별 효과 $c_i$에 대한 모형화 결정이다. 역사적으로 고정효과 추정량은 mundlak1961empirical과 함께 경제학에 도입되었고 확률효과 추정량은 balestra1966pooling의 천연가스 수요 연구에서 도입되었다. 수십 년 동안 응용 연구의 질문은 단순히 둘 중 어느 것을 채택할 것인가였다.
 
 ##### 고정인가 확률인가: 계산이 아닌 모형화의 선택
 
 이 구분은 $c_i$를 어떻게 바라보느냐에 달려 있다. 고정효과 관점에서 $c_i$는 각 단위에 부여된 미지의 모수로, 개체 더미를 통해 직접 추정하거나 집단 내 변환을 통해 제거하는 고정된 양이다. 확률효과 관점에서 $c_i$는 모집단 분포에서 추출된 무작위 표본으로, 단위별로 추정하는 것이 아니라 모형화하는 오차의 관측되지 않은 성분이다.
 
-이 차이는 단 하나의 가정 때문에 중요하다. 확률효과는 $c_i$가 설명 변수와 비상관($E(\mathbf{x}_{it}' c_i) = 0$)이어야 한다. 이 가정이 성립할 때 확률효과는 개체 내 변동과 개체 간 변동을 모두 사용하므로 더 효율적이다. 고정효과는 그러한 요구가 없다. $c_i$를 차분해 없앰으로써 개체 효과가 공변량과 상관될 때도 일치성을 유지하지만, 그 대가로 개체 간 변동과 모든 시간 불변 설명 변수를 버린다. 따라서 두 추정량은 경쟁하는 계산 절차라기보다 $c_i$와 $\mathbf{x}_{it}$의 상관에 대해 무엇을 가정할 것인가로 구분되는 단일 모형 설정의 양 끝단이다.
+이 차이는 단 하나의 가정 때문에 중요하다. 확률효과는 $c_i$가 설명 변수와 비상관($E(\mathbf{x}_{it}' c_i) = 0$)이어야 한다. 이 가정이 성립할 때 확률효과는 개체 내 변동과 개체 간 변동을 모두 사용하므로 더 효율적이다. 고정효과는 그러한 요구가 없다. $c_i$를 차분해 없앰으로써 개체 효과가 공변량과 상관될 때도 일치성을 유지하지만 그 대가로 개체 간 변동과 모든 시간 불변 설명 변수를 버린다. 따라서 두 추정량은 경쟁하는 계산 절차라기보다 $c_i$와 $\mathbf{x}_{it}$의 상관에 대해 무엇을 가정할 것인가로 구분되는 단일 모형 설정의 양 끝단이다.
 
 ##### 먼들락 장치
 
@@ -14714,7 +14388,7 @@ $$
 c_i = \bar{\mathbf{x}}_i' \gamma + \nu_i
 $$
 
-여기서 $\bar{\mathbf{x}}_i = \frac{1}{T} \sum_{t} \mathbf{x}_{it}$는 개체 $i$의 시간 평균을 모은 것이고, $\nu_i$는 구성상 이러한 평균과 직교한다. 이를 개체 효과 모형에 대입하면 먼들락 회귀식이 된다:
+여기서 $\bar{\mathbf{x}}_i = \frac{1}{T} \sum_{t} \mathbf{x}_{it}$는 개체 $i$의 시간 평균을 모은 것이고 $\nu_i$는 구성상 이러한 평균과 직교한다. 이를 개체 효과 모형에 대입하면 먼들락 회귀식이 된다:
 
 $$
 y_{it} = \alpha + \mathbf{x}_{it}' \beta + \bar{\mathbf{x}}_i' \gamma + \nu_i + u_{it}
@@ -14723,9 +14397,9 @@ $$
 이는 집단 평균 $\bar{\mathbf{x}}_i$를 설명 변수로 추가한 확률효과 모형으로 추정한다. 이 확장된 모형에는 두 가지 시사적인 극한 경우가 있다.
 
 - $\gamma = 0$이면 개체 효과는 설명 변수와 비상관이며 표준 확률효과 모형을 회복한다.
-- $\gamma \neq 0$이면 집단 평균은 $c_i$ 중 $\mathbf{x}_{it}$와 상관된 부분을 정확히 흡수하고, 시간 가변 설명 변수의 계수 $\beta$는 고정효과(집단 내) 추정치와 같아진다.
+- $\gamma \neq 0$이면 집단 평균은 $c_i$ 중 $\mathbf{x}_{it}$와 상관된 부분을 정확히 흡수하고 시간 가변 설명 변수의 계수 $\beta$는 고정효과(집단 내) 추정치와 같아진다.
 
-두 번째 경우가 핵심 결과다. 집단 평균을 추가한 확률효과는 고정효과 추정량을 재현하므로, 둘은 경쟁하는 절차가 아니라 하나의 모형 설정의 양 끝단이다. 집단 평균의 계수 $\gamma$는 개체 내 변동과 개체 간 변동 사이의 괴리를 측정하며, 이는 바로 $c_i$와 설명 변수 간의 상관이 유발하는 양이다.
+두 번째 경우가 핵심 결과다. 집단 평균을 추가한 확률효과는 고정효과 추정량을 재현하므로 둘은 경쟁하는 절차가 아니라 하나의 모형 설정의 양 끝단이다. 집단 평균의 계수 $\gamma$는 개체 내 변동과 개체 간 변동 사이의 괴리를 측정하며 이는 바로 $c_i$와 설명 변수 간의 상관이 유발하는 양이다.
 
 ##### 하우스만 검정
 
@@ -14735,9 +14409,9 @@ $$
 H = (\hat{\beta}_{RE} - \hat{\beta}_{FE})' \left[ \operatorname{Var}(\hat{\beta}_{RE}) - \operatorname{Var}(\hat{\beta}_{FE}) \right]^ (\hat{\beta}_{RE} - \hat{\beta}_{FE}) \sim \chi^2_k
 $$
 
-여기서 $k$는 비교되는 시간 가변 설명 변수의 수다. 통계량이 크고 이에 상응해 p-값이 작으면 확률효과를 기각하고 고정효과를 채택한다. 귀무가설이 확률효과의 효율성을 요구하므로 차이의 분산은 분산의 차이로 단순화되며, 바로 그것이 역행렬 안에 나타난다. 먼들락 회귀에서 $\gamma = 0$을 검정하는 것은 동일한 결론에 이르는 대수적으로 동치인 경로이며, 분산 차이가 양의 정부호가 아닐 때도 잘 정의된다는 실용적 장점이 있다.
+여기서 $k$는 비교되는 시간 가변 설명 변수의 수다. 통계량이 크고 이에 상응해 p-값이 작으면 확률효과를 기각하고 고정효과를 채택한다. 귀무가설이 확률효과의 효율성을 요구하므로 차이의 분산은 분산의 차이로 단순화되며 바로 그것이 역행렬 안에 나타난다. 먼들락 회귀에서 $\gamma = 0$을 검정하는 것은 동일한 결론에 이르는 대수적으로 동치인 경로이며 분산 차이가 양의 정부호가 아닐 때도 잘 정의된다는 실용적 장점이 있다.
 
-현대적 주의사항을 짚고 넘어가야 한다. 능력, 경영의 질, 제도적 맥락 같은 개체 특유 특성이 일상적으로 설명 변수와 상관되므로, 확률효과를 효율적으로 만드는 엄격한 외생성은 대부분의 관측 연구 환경에서 방어하기 어렵다. 이 때문에 많은 응용 연구자는 더 이상 하우스만 검정을 문지기로 취급하지 않는다. 그들은 강건성을 대가로 효율성 손실을 감수하며 기본적으로 군집 강건 표준 오차를 결합한 고정효과를 사용하고, 개체 간 변동이 진정으로 유익하거나 시간 불변 설명 변수의 효과에 관심이 있는 경우에 한해 확률효과를 남겨 둔다. 먼들락 장치가 남긴 지속적인 교훈은 실질적 쟁점이 명칭의 선택이 아니라 관측되지 않은 이질성이 공변량과 상관되는지 여부라는 것이다.
+현대적 주의사항을 짚고 넘어가야 한다. 능력, 경영의 질, 제도적 맥락 같은 개체 특유 특성이 일상적으로 설명 변수와 상관되므로 확률효과를 효율적으로 만드는 엄격한 외생성은 대부분의 관측 연구 환경에서 방어하기 어렵다. 이 때문에 많은 응용 연구자는 더 이상 하우스만 검정을 문지기로 취급하지 않는다. 그들은 강건성을 대가로 효율성 손실을 감수하며 기본적으로 군집 강건 표준 오차를 결합한 고정효과를 사용하고 개체 간 변동이 진정으로 유익하거나 시간 불변 설명 변수의 효과에 관심이 있는 경우에 한해 확률효과를 남겨 둔다. 먼들락 장치가 남긴 지속적인 교훈은 실질적 쟁점이 명칭의 선택이 아니라 관측되지 않은 이질성이 공변량과 상관되는지 여부라는 것이다.
 
 다음 표는 이 대조를 요약한다.
 
@@ -14753,7 +14427,7 @@ $$
 
 ##### 간단한 시연
 
-아래 시뮬레이션은 개체 효과 $c_i$를 의도적으로 설명 변수와 상관시켜 확률효과는 불일치적이고 고정효과는 일치적인 작은 패널을 구성한다. `plm`으로 두 추정량을 적합하고 `plm::phtest`로 하우스만 검정을 실행한 뒤, 확률효과 모형에 설명 변수의 집단 평균을 추가하여 먼들락 회귀를 적합한다. 시간 가변 설명 변수에 대한 먼들락 계수는 집단 내 추정치를 회복하며, 집단 평균에 대한 계수는 하우스만 검정이 탐지하는 괴리다.
+아래 시뮬레이션은 개체 효과 $c_i$를 의도적으로 설명 변수와 상관시켜 확률효과는 불일치적이고 고정효과는 일치적인 작은 패널을 구성한다. `plm`으로 두 추정량을 적합하고 `plm::phtest`로 하우스만 검정을 실행한 뒤, 확률효과 모형에 설명 변수의 집단 평균을 추가하여 먼들락 회귀를 적합한다. 시간 가변 설명 변수에 대한 먼들락 계수는 집단 내 추정치를 회복하며 집단 평균에 대한 계수는 하우스만 검정이 탐지하는 괴리다.
 
 ```r
 library(plm)
@@ -14762,7 +14436,7 @@ set.seed(123)
 n_id <- 100 # number of units
 n_t  <- 6   # time periods per unit
 
-## unit effect correlated with the unit's average regressor level
+# unit effect correlated with the unit's average regressor level
 c_i   <- rnorm(n_id)
 x_bar <- 0.8 * c_i + rnorm(n_id) # between-unit regressor mean tied to c_i
 
@@ -14789,7 +14463,7 @@ plm::phtest(fe, re)      # rejects RE because c_i is correlated with x
 ```
 
 ```r
-## add the within-unit mean of x, then estimate by random effects
+# add the within-unit mean of x, then estimate by random effects
 pdata$x_bar <- ave(pdata$x, pdata$id)
 mundlak <- plm(y ~ x + x_bar, data = pdata, model = "random")
 
@@ -14797,8 +14471,7 @@ coef(mundlak)["x"]       # matches the fixed effects slope above
 coef(mundlak)["x_bar"]   # the FE-RE discrepancy Hausman detects
 ```
 
-문들랙(Mundlak) 회귀에서 `x`의 기울기는 고정효과 추정치와 일치하며, 이는 그룹 평균을 추가한 확률효과 모형이 집단 내(within) 추정량을 재현함을 확인해 준다. `x_bar`의 기울기가 0이 아닌 것은 정확히 $c_i$가 설명변수와 상관되도록 구성되었기 때문이며, 이는 하우스만(Hausman) 검정이 포착하는 동일한 모형 오지정(misspecification)이다.
-
+문들랙(Mundlak) 회귀에서 `x`의 기울기는 고정효과 추정치와 일치하며 이는 그룹 평균을 추가한 확률효과 모형이 집단 내(within) 추정량을 재현함을 확인해 준다. `x_bar`의 기울기가 0이 아닌 것은 정확히 $c_i$가 설명변수와 상관되도록 구성되었기 때문이며 이는 하우스만(Hausman) 검정이 포착하는 동일한 모형 오지정(misspecification)이다.
 
 #### 패널 데이터 분석에서의 가정 검정
 
@@ -14913,7 +14586,7 @@ pcdtest(inv ~ value + capital,
 library(plm)
 data("Produc", package = "plm")
 
-## Wooldridge test for unobserved individual effects
+# Wooldridge test for unobserved individual effects
 pwtest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
        data = Produc)
 ```
@@ -14934,7 +14607,7 @@ pwtest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
  - 이는 계열상관과 확률효과가 모두 존재하지 않는다고 가정하는 것과 동치이다.
 
 ```r
-## Baltagi and Li's joint test for serial correlation and random effects
+# Baltagi and Li's joint test for serial correlation and random effects
 pbsytest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
          data = Produc, 
          test = "j")
@@ -15001,7 +14674,7 @@ pbltest(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 - 고차 계열상관을 검정할 수 있다.
 
 ```r
-## Baltagi-Griffin test for higher-order serial correlation
+# Baltagi-Griffin test for higher-order serial correlation
 plm::pbgtest(plm::plm(inv ~ value + capital, 
                       data = Grunfeld, 
                       model = "within"), 
@@ -15030,7 +14703,7 @@ pwartest(log(emp) ~ log(wage) + log(capital),
 ```r
 library(tseries)
 
-## Example: Test for unit root in GDP data
+# Example: Test for unit root in GDP data
 adf.test(Produc$gsp, alternative = "stationary")
 ```
 
@@ -15048,7 +14721,7 @@ $H_0$를 기각하면 해당 계열은 정상적이며 확률적 추세를 보�
 library(tseries)
 library(plm)
 
-## Levin-Lin-Chu (LLC) Unit Root Test
+# Levin-Lin-Chu (LLC) Unit Root Test
 purtest(Grunfeld, test = "levinlin")
 ```
 
@@ -15073,11 +14746,11 @@ $H_0$를 기각하면 해당 계열은 정상적이다.
 ```r
 library(lmtest)
 
-## Fit a panel model (pooled OLS)
+# Fit a panel model (pooled OLS)
 model <- lm(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
             data = Produc)
 
-## Breusch-Pagan Test for Heteroskedasticity
+# Breusch-Pagan Test for Heteroskedasticity
 bptest(model)
 
 ```
@@ -15099,23 +14772,21 @@ bptest(model)
 ```r
 library(plm)
 
-## Fit a fixed effects model
+# Fit a fixed effects model
 fe_model <- plm(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
                 data = Produc, 
                 model = "within")
 
-## Compute robust standard errors using Arellano's method
+# Compute robust standard errors using Arellano's method
 coeftest(fe_model, vcov = vcovHC(fe_model, method = "arellano"))
 
 ```
 
 강건한 공분산 행렬을 사용하면 이분산성 및/또는 계열상관을 보정하여 타당한 추론을 보장할 수 있다.
 
-
 #### 패널 데이터에서의 모형 선택
 
 패널 데이터 모형은 데이터의 구조와 기저 가정에 근거하여 선택해야 한다. 이 절에서는 합동 OLS, 확률효과, 고정효과 모형 중에서 선택하는 지침을 제공한다.
-
 
 ##### 합동 OLS 대 확률효과
 
@@ -15131,7 +14802,7 @@ POLS와 RE 사이의 선택은 관측되지 않은 개체 효과가 존재하는
 ```r
 library(plm)
 
-## Breusch-Pagan LM Test
+# Breusch-Pagan LM Test
 plmtest(plm(inv ~ value + capital, data = Grunfeld, 
             model = "pooling"), type = "bp")
 ```
@@ -15173,11 +14844,11 @@ FE와 RE 사이의 선택은 개체 고유 효과가 설명변수와 상관되�
 ```r
 library(plm)
 
-## Fit FE and RE models
+# Fit FE and RE models
 fe_model <- plm(inv ~ value + capital, data = Grunfeld, model = "within")
 re_model <- plm(inv ~ value + capital, data = Grunfeld, model = "random")
 
-## Hausman test
+# Hausman test
 phtest(fe_model, re_model)
 ```
 
@@ -15261,7 +14932,7 @@ FE
 
 ##### `plm` 패키지
 
-R의 `plm` 패키지는 패널 데이터 분석을 위해 설계되었으며, 합동 OLS, 고정효과, 확률효과를 비롯한 계량경제학에서 흔히 쓰이는 다양한 모형을 추정할 수 있게 해 준다.
+R의 `plm` 패키지는 패널 데이터 분석을 위해 설계되었으며 합동 OLS, 고정효과, 확률효과를 비롯한 계량경제학에서 흔히 쓰이는 다양한 모형을 추정할 수 있게 해 준다.
 
 자세한 가이드는 다음을 참고한다:
 
@@ -15270,22 +14941,22 @@ R의 `plm` 패키지는 패널 데이터 분석을 위해 설계되었으며, �
 - [모형 성분 참고 문서](https://cran.r-project.org/web/packages/plm/vignettes/C_plmModelComponents.html).
 
 ```r
-## Load the package
+# Load the package
 library("plm")
 
 data("Produc", package = "plm")
 
-## Display first few rows
+# Display first few rows
 head(Produc)
 ```
 
 패널 데이터를 지정하려면 개체(횡단면) 식별자와 시간 식별자를 정의한다:
 
 ```r
-## Convert data to panel format
+# Convert data to panel format
 pdata <- pdata.frame(Produc, index = c("state", "year"))
 
-## Check structure
+# Check structure
 summary(pdata)
 ```
 
@@ -15430,13 +15101,13 @@ bptest(log(gsp) ~ log(pcap) + log(emp) + unemp,  data = pdata)
 확률효과 모형의 경우
 
 ```r
-## Original coefficients
+# Original coefficients
 coeftest(random)
 
-## Heteroskedasticity-consistent standard errors
+# Heteroskedasticity-consistent standard errors
 coeftest(random, vcovHC)
 
-## Different HC types
+# Different HC types
 t(sapply(c("HC0", "HC1", "HC2", "HC3", "HC4"), function(x)
     sqrt(diag(vcovHC(random, type = x)))
 )) 
@@ -15452,16 +15123,16 @@ t(sapply(c("HC0", "HC1", "HC2", "HC3", "HC4"), function(x)
 고정효과 모형의 경우
 
 ```r
-## Original coefficients
+# Original coefficients
 coeftest(fixed)
 
-## Heteroskedasticity-consistent standard errors
+# Heteroskedasticity-consistent standard errors
 coeftest(fixed, vcovHC)
 
-## Arellano method for robust errors
+# Arellano method for robust errors
 coeftest(fixed, vcovHC(fixed, method = "arellano"))
 
-## Different HC types
+# Different HC types
 t(sapply(c("HC0", "HC1", "HC2", "HC3", "HC4"), function(x)
     sqrt(diag(vcovHC(fixed, type = x)))
 )) 
@@ -15477,12 +15148,11 @@ t(sapply(c("HC0", "HC1", "HC2", "HC3", "HC4"), function(x)
 
 : 모형 선택 요약
 
-
 분산 성분 구조(Variance Components Structure)
 
 표준 확률효과 모형 외에도 `plm` 패키지는 분산 성분 모형을 추정하기 위한 추가 방법과 패널 데이터의 내생성을 다루기 위한 도구변수 기법을 제공한다.
 
-문헌에는 분산 성분 구조에 대한 다양한 추정량이 존재하며, `plm`에서는 `random.method` 인자를 통해 이를 지정할 수 있다.
+문헌에는 분산 성분 구조에 대한 다양한 추정량이 존재하며 `plm`에서는 `random.method` 인자를 통해 이를 지정할 수 있다.
 
 확률효과 추정량:
 
@@ -15532,15 +15202,13 @@ ercomp(log(gsp) ~ log(pcap) + log(emp) + unemp,
 
 - 고유 오차의 분산.
 
-
 패널 데이터 균형 확인
 
-패널 데이터셋은 균형(각 개체가 모든 시점의 관측치를 가짐)이거나 불균형(일부 개체의 관측치가 결측됨)일 수 있다. `punbalancedness()` 함수는 데이터의 균형 정도를 측정하며, 값이 1에 가까울수록 균형 패널임을 나타낸다 (ahrens1981two).
+패널 데이터셋은 균형(각 개체가 모든 시점의 관측치를 가짐)이거나 불균형(일부 개체의 관측치가 결측됨)일 수 있다. `punbalancedness()` 함수는 데이터의 균형 정도를 측정하며 값이 1에 가까울수록 균형 패널임을 나타낸다 (ahrens1981two).
 
 ```r
 punbalancedness(random)
 ```
-
 
 패널 데이터의 도구변수(Instrumental Variables)
 
@@ -15555,7 +15223,6 @@ punbalancedness(random)
 - `"am"`: 아메미야-마커디(Amemiya-MaCurdy) 추정량 (amemiya1986instrumental).
 
 - `"bms"`: 브로이쉬-미존-슈미트(Breusch-Mizon-Schmidt) 추정량 (breusch1989efficient).
-
 
 패널 데이터 모형의 기타 추정량
 
@@ -15588,7 +15255,7 @@ summary(random_pvcm)
 
 일반화 적률법 추정량(`pgmm`)
 
-일반화 적률법(GMM) 추정량은 동태 패널 모형에서 흔히 사용되며, 특히 다음과 같은 경우에 쓰인다:
+일반화 적률법(GMM) 추정량은 동태 패널 모형에서 흔히 사용되며 특히 다음과 같은 경우에 쓰인다:
 
 - 시차 종속변수의 내생성에 대한 우려가 있을 때.
 
@@ -15597,8 +15264,8 @@ summary(random_pvcm)
 ```r
 library(plm)
 
-## estimates a dynamic labor demand function using one-step GMM,
-## applying lagged variables as instruments
+# estimates a dynamic labor demand function using one-step GMM,
+# applying lagged variables as instruments
 z2 <- pgmm(
     log(emp) ~ lag(log(emp), 1) + lag(log(wage), 0:1) +
         lag(log(capital), 0:1) | 
@@ -15616,7 +15283,7 @@ summary(z2, robust = TRUE)
 인자 설명:
 
 - `log(emp) ~ lag(log(emp), 1) + lag(log(wage), 0:1) + lag(log(capital), 0:1)`\
- → 동태 모형을 지정하며, `log(emp)`가 자신의 1기 시차값 및 `log(wage)`와 `log(capital)`의 당기와 시차값에 의존한다.
+ → 동태 모형을 지정하며 `log(emp)`가 자신의 1기 시차값 및 `log(wage)`와 `log(capital)`의 당기와 시차값에 의존한다.
 
 - `| lag(log(emp), 2:99) + lag(log(wage), 2:99) + lag(log(capital), 2:99)`\
  → 추가 시차값을 사용하여 내생 설명변수에 대한 도구변수를 지정한다.
@@ -15634,11 +15301,11 @@ summary(z2, robust = TRUE)
 
 FGLS 추정량(`pggls`)은 다음에 대해 강건하다:
 
-- 집단 내 이분산성. 
+- 집단 내 이분산성.
 
 - 계열상관(집단 내).
 
-그러나 횡단면 상관이 없다고 가정하며, N(횡단면 단위)이 T(시간 기간)보다 훨씬 큰 경우, 즉 긴 패널보다는 넓은 패널에 가장 적합하다.
+그러나 횡단면 상관이 없다고 가정하며 N(횡단면 단위)이 T(시간 기간)보다 훨씬 큰 경우, 즉 긴 패널보다는 넓은 패널에 가장 적합하다.
 
 확률효과 FGLS 모형:
 
@@ -15680,10 +15347,9 @@ summary(zz)
 
 : 대안적 패널 데이터 추정량 요약
 
-
 ##### `fixest` 패키지
 
-`fixest` 패키지는 패널 데이터에서 고정효과 및 일반화 선형 모형을 추정하기 위한 효율적이고 유연한 방법을 제공한다. 고차원 고정효과가 포함된 대규모 데이터셋을 처리하는 데 최적화되어 있으며, 다중 모형 추정, 강건한 표준오차, 분할 표본 추정 등을 지원한다.
+`fixest` 패키지는 패널 데이터에서 고정효과 및 일반화 선형 모형을 추정하기 위한 효율적이고 유연한 방법을 제공한다. 고차원 고정효과가 포함된 대규모 데이터셋을 처리하는 데 최적화되어 있으며 다중 모형 추정, 강건한 표준오차, 분할 표본 추정 등을 지원한다.
 
 자세한 내용은 공식 [fixest 비네트(vignette)](https://cran.r-project.org/web/packages/fixest/vignettes/exporting_tables.html)를 참고한다.
 
@@ -15704,7 +15370,7 @@ summary(zz)
 library(fixest)
 data(airquality)
 
-## Setting a variable dictionary for output labeling
+# Setting a variable dictionary for output labeling
 setFixest_dict(
     c(
         Ozone   = "Ozone (ppb)",
@@ -15714,31 +15380,31 @@ setFixest_dict(
     )
 )
 
-## Fixed effects OLS with stepwise estimation and clustering
+# Fixed effects OLS with stepwise estimation and clustering
 est <- feols(
     Ozone ~ Solar.R + sw0(Wind + Temp) | csw(Month, Day),
     data = airquality,
     cluster = ~ Day
 )
 
-## Display results
+# Display results
 etable(est)
 
-## Output in LaTeX format
-## etable(est, tex = TRUE)
+# Output in LaTeX format
+# etable(est, tex = TRUE)
 
-## Extract fixed-effects coefficients
+# Extract fixed-effects coefficients
 fixedEffects <- fixef(est[[1]])
 summary(fixedEffects)
 
-## View fixed effects for one dimension
+# View fixed effects for one dimension
 fixedEffects$Month
 ```
 
 그림은 적합된 모형에서 추출한 중심화된 고정효과 추정치를 시각화한다.
 
 ```r
-## Plot fixed effects
+# Plot fixed effects
 plot(fixedEffects)
 ```
 
@@ -15751,7 +15417,6 @@ plot(fixedEffects)
 - 표준오차의 군집화 (`cluster = ~ Day`).
 
 - 고정효과 추출 및 시각화.
-
 
 다중 모형 추정(Multiple Model Estimation)
 
@@ -15814,10 +15479,9 @@ etable(res)
 : 단계적 모형 선택 함수 및 동작 개요
 
 ```r
-## Example: Cumulative Stepwise Estimation
+# Example: Cumulative Stepwise Estimation
 etable(feols(Ozone ~ csw(Solar.R, Wind, Temp), data = airquality))
 ```
-
 
 분할 표본 추정(Split-Sample Estimation)
 
@@ -15830,7 +15494,6 @@ etable(feols(Ozone ~ Solar.R + Wind,
 ```
 
 이는 데이터셋의 각 월(Month)별로 별도의 모형을 추정한다.
-
 
 `fixest`에서의 강건한 표준오차
 
@@ -15856,7 +15519,7 @@ etable(feols(Ozone ~ Solar.R + Wind,
 
  - `vcov = conley ~ latitude + longitude`
 
- - 거리 임계값(cutoff)을 지정하려면 `vcov = vcov_conley(lat = "lat", lon = "long", cutoff = 100, distance = "spherical")`와 같이 쓰며, 이는 `conley()` 도우미 함수를 사용한다.
+ - 거리 임계값(cutoff)을 지정하려면 `vcov = vcov_conley(lat = "lat", lon = "long", cutoff = 100, distance = "spherical")`와 같이 쓰며 이는 `conley()` 도우미 함수를 사용한다.
 
 - `hc`: `sandwich` 패키지에서 제공한다
 
@@ -15917,7 +15580,6 @@ etable(feols(
 
 이는 소표본으로 작업할 때 발생하는 편향을 보정한다.
 
-
 ### 올바른 데이터 유형 선택
 
 적절한 데이터 유형의 선택은 다음에 달려 있다:
@@ -15930,8 +15592,7 @@ etable(feols(
 
 4. 분석 목표: 시계열 예측, 인과추론, 기술적 비교는 각각 서로 다른 데이터 요건을 가진다.
 
-5. 가용성: 때로는 2차 데이터나 반복 횡단면 데이터만 구할 수 있으며, 이것이 연구 설계를 제약한다.
-
+5. 가용성: 때로는 2차 데이터나 반복 횡단면 데이터만 구할 수 있으며 이것이 연구 설계를 제약한다.
 
 ### 데이터 품질과 윤리적 고려 사항
 
@@ -15951,9 +15612,9 @@ etable(feols(
 
 ### 표본 구성 문서화
 
-모든 실증 논문에는 "100만 건의 레코드에서 시작하여 가격이 결측된 관측치를 제외하고 기업 특성을 병합한 뒤 214,000건의 분석 표본에 도달했다"와 같은 문장이 포함된다. 이 문장은 긴 조인(join)과 필터(filter)의 연쇄를 압축한 것이며, 각 연결 고리는 표본이 중요한 방식으로 소리 없이 바뀔 수 있는 지점이다. 다대다 병합은 행을 중복시켜 표본을 부풀릴 수 있고, 내부 조인(inner join)은 빠졌을 때 추정치에 편향을 일으키는 개체들을 제거할 수 있으며, 특정 웨이브의 데이터에 맞게 작성된 필터는 다음 웨이브에서 다르게 작동할 수 있다. 심사자, 재현 연구자, 그리고 소송 지원 업무에서는 상대측 전문가가 분석 표본이 정확히 어떻게 구축되었는지 물을 것이며, "스크립트를 다시 실행해서 확인해 보라"는 받아들여질 수 없는 답변이다.
+모든 실증 논문에는 "100만 건의 레코드에서 시작하여 가격이 결측된 관측치를 제외하고 기업 특성을 병합한 뒤 214,000건의 분석 표본에 도달했다"와 같은 문장이 포함된다. 이 문장은 긴 조인(join)과 필터(filter)의 연쇄를 압축한 것이며 각 연결 고리는 표본이 중요한 방식으로 소리 없이 바뀔 수 있는 지점이다. 다대다 병합은 행을 중복시켜 표본을 부풀릴 수 있고 내부 조인(inner join)은 빠졌을 때 추정치에 편향을 일으키는 개체들을 제거할 수 있으며 특정 웨이브의 데이터에 맞게 작성된 필터는 다음 웨이브에서 다르게 작동할 수 있다. 심사자, 재현 연구자, 그리고 소송 지원 업무에서는 상대측 전문가가 분석 표본이 정확히 어떻게 구축되었는지 물을 것이며 "스크립트를 다시 실행해서 확인해 보라"는 받아들여질 수 없는 답변이다.
 
-이 문제를 해결하는 원칙이 바로 감사 추적(audit trail)이다. 즉, 모든 조인과 필터에 대해 몇 개의 행이 들어오고 몇 개가 나갔으며 그 이유가 무엇인지를 기록한 표이다. 이를 수작업으로 작성하면 전사 오류가 생기기 쉽지만, 일반적인 `dplyr` 동사를 감싸는 작은 래퍼(wrapper)로 이를 자동 생성할 수 있다. 아래 유틸리티는 데이터 프레임을 `TrackedData` 객체로 감싸며, 이 객체의 조인 및 필터 메서드는 모든 단계를 기록한다.
+이 문제를 해결하는 원칙이 바로 감사 추적(audit trail)이다. 즉, 모든 조인과 필터에 대해 몇 개의 행이 들어오고 몇 개가 나갔으며 그 이유가 무엇인지를 기록한 표이다. 이를 수작업으로 작성하면 전사 오류가 생기기 쉽지만 일반적인 `dplyr` 동사를 감싸는 작은 래퍼(wrapper)로 이를 자동 생성할 수 있다. 아래 유틸리티는 데이터 프레임을 `TrackedData` 객체로 감싸며 이 객체의 조인 및 필터 메서드는 모든 단계를 기록한다.
 
 ```r
 library(dplyr)
@@ -16009,7 +15670,7 @@ get_data <- function(tracked) tracked$data
 get_log  <- function(tracked) tracked$log
 ```
 
-`dplyr`의 동사는 S 제네릭(generic)이므로, 감싸진 객체는 일반적인 파이프라인에 그대로 들어맞는다. 아래 예제는 설문조사를 구매 기록 및 인구통계와 병합한 뒤 분석 필터를 적용한다.
+`dplyr`의 동사는 S 제네릭(generic)이므로 감싸진 객체는 일반적인 파이프라인에 그대로 들어맞는다. 아래 예제는 설문조사를 구매 기록 및 인구통계와 병합한 뒤 분석 필터를 적용한다.
 
 ```r
 set.seed(1)
@@ -16025,7 +15686,7 @@ sample_log <- track_data(survey, label = "survey responses") |>
 get_log(sample_log)
 ```
 
-이 로그만으로도 이미 출판 가능한 부록 표가 된다. 폭포수 차트(waterfall chart)를 사용하면 동일한 정보를 한눈에 파악할 수 있으며, 이는 발표 자료나 비기술적 독자를 위한 보고서에서 유용하다.
+이 로그만으로도 이미 출판 가능한 부록 표가 된다. 폭포수 차트(waterfall chart)를 사용하면 동일한 정보를 한눈에 파악할 수 있으며 이는 발표 자료나 비기술적 독자를 위한 보고서에서 유용하다.
 
 ```r
 plot_waterfall <- function(log_df) {
@@ -16057,14 +15718,13 @@ plot_waterfall <- function(log_df) {
 plot_waterfall(get_log(sample_log))
 ```
 
-세 가지 습관이 감사 추적을 가장 유용하게 만든다. 첫째, 사후가 아니라 코드를 작성하는 순간에 각 필터의 이유를 말로 기록한다. 설명(description) 열이 바로 단순한 행 개수 집계와 감사 추적의 차이이다. 둘째, 예상치 못한 부호를 가진 단계는 그렇지 않음이 입증될 때까지 버그로 취급한다. 왼쪽 조인(left join)은 절대로 행 개수를 바꾸지 않아야 하므로, 거기서 양의 변화가 나타나면 오른쪽 테이블에 중복된 키가 있다는 신호이다. 셋째, 원시 데이터가 갱신될 때 두 로그를 줄 단위로 비교(diff)할 수 있도록 분석 결과물과 함께 로그를 보관한다. 동일한 표는 학술지들이 점점 더 많이 요구하는 탈락(attrition) 문서화 역할과 소송 전문가 보고서에서 당연히 제공해야 하는 문서화 역할을 겸한다.
+세 가지 습관이 감사 추적을 가장 유용하게 만든다. 첫째, 사후가 아니라 코드를 작성하는 순간에 각 필터의 이유를 말로 기록한다. 설명(description) 열이 바로 단순한 행 개수 집계와 감사 추적의 차이이다. 둘째, 예상치 못한 부호를 가진 단계는 그렇지 않음이 입증될 때까지 버그로 취급한다. 왼쪽 조인(left join)은 절대로 행 개수를 바꾸지 않아야 하므로 거기서 양의 변화가 나타나면 오른쪽 테이블에 중복된 키가 있다는 신호이다. 셋째, 원시 데이터가 갱신될 때 두 로그를 줄 단위로 비교(diff)할 수 있도록 분석 결과물과 함께 로그를 보관한다. 동일한 표는 학술지들이 점점 더 많이 요구하는 탈락(attrition) 문서화 역할과 소송 전문가 보고서에서 당연히 제공해야 하는 문서화 역할을 겸한다.
 
 <!-- ========================================= -->
 <!-- Chapter: 11.5-time-series.Rmd -->
 <!-- ========================================= -->
 
-
-## 시계열 분석 
+## 시계열 분석
 
 시계열(Time series)은 시간에 따라 인덱스된 관측치의 순차적 나열 $\{y_t\}_{t=1}^{T}$로, 그 관측 순서 자체가 유의미한 정보를 담고 있다. 횡단면 데이터(cross-sectional data)와 달리, 연속적인 관측치들은 일반적으로 서로 종속되어(dependent) 있으며 우리는 바로 이러한 종속성을 기술(description), 추론(inference), 예측(forecasting)에 활용한다. 본 장에서는 응용 시계열 계량경제학의 표준적인 도구들을 논리적 흐름에 따라 단계별로 살펴본다. 먼저 통상적인 점근 이론(asymptotics)의 적용 여부를 결정하는 정상성(stationarity)과 계열 종속성(serial dependence)이라는 기초 개념부터 시작한다. 그런 다음 조건부 평균을 위한 단변량 모형(자기회귀, 이동평균 및 이들의 차분 결합 모형)을 구축하고 조건부 분산 모형(ARCH 및 GARCH 패밀리)을 살펴본 후, 시차분포(distributed lag) 및 자기회귀 시차분포(autoregressive distributed lag, ARDL) 모형을 통해 설명변수를 포함하도록 조건부 평균 모형을 확장한다. 이어서 벡터 자기회귀(VAR), 그랜저 인과성(Granger causality), 충격반응 분석(impulse response analysis), 예측오차 분산분해(forecast error variance decomposition)를 다루는 진정한 다변량 동태 분석으로 나아간다. 이러한 다양한 모형들을 통일된 상태공간(state space) 프레임워크로 정식화하고 이를 포괄하는 광범위한 동태 모형의 분류 체계를 스케치한 뒤, 계열상관 진단, 강건한 표준오차(robust standard errors), 그리고 연령-기간-코호트(age, period, cohort) 모형에 대한 간략한 논의로 마무리한다.
 
@@ -16190,7 +15850,7 @@ $$
 \phi(L)\,(1 - L)^d\, y_t = c + \theta(L)\, \varepsilon_t,
 $$
 
-여기서 $\phi(L)$과 $\theta(L)$은 각각 자기회귀 및 이동평균 시차 다항식이다. 과도한 차분(overdifferencing)은 가역 불가능한(noninvertible) 이동평균 성분을 도입하고 분산을 부풀릴 수 있으므로, $d$의 선택은 자동화된 기준에만 의존하기보다는 단근 검정을 통해 결정해야 한다.
+여기서 $\phi(L)$과 $\theta(L)$은 각각 자기회귀 및 이동평균 시차 다항식이다. 과도한 차분(overdifferencing)은 가역 불가능한(noninvertible) 이동평균 성분을 도입하고 분산을 부풀릴 수 있으므로 $d$의 선택은 자동화된 기준에만 의존하기보다는 단근 검정을 통해 결정해야 한다.
 
 차수 선택은 흔히 자동화된다. `forecast` 패키지는 Hyndman-Khandakar의 단계적 탐색 알고리즘을 구현하고 있으며 사전 로드되어 있지 않으므로 여기서는 실행 없이 표시한다.
 
@@ -16221,20 +15881,20 @@ $$
 ```r
 library(forecast)
 
-## 추세와 계절성을 갖는 월별 시계열
+# 추세와 계절성을 갖는 월별 시계열
 y_seasonal <- ts(
     cumsum(rnorm(120)) + 3 * sin(2 * pi * (1:120) / 12),
     frequency = 12
 )
 
-## 계절 차분 필요성 점검
+# 계절 차분 필요성 점검
 nsdiffs(y_seasonal)   # 제안된 계절 차분 차수 D
 ndiffs(y_seasonal)    # 제안된 비계절 차분 차수 d
 
 fit_sarima <- Arima(y_seasonal, order = c(1, 1, 1), seasonal = c(0, 1, 1))
 summary(fit_sarima)
 
-## 계절 및 비계절 차수에 대한 자동 탐색
+# 계절 및 비계절 차수에 대한 자동 탐색
 auto_sarima <- auto.arima(y_seasonal, seasonal = TRUE)
 summary(auto_sarima)
 ```
@@ -16265,7 +15925,7 @@ GARCH(1,1) 특수 형태는 자산 수익률 변동성 모형화의 핵심 기�
 
 ```r
 library(fGarch)
-## GARCH(1,1) 수익률 시계열 시뮬레이션 및 재추정
+# GARCH(1,1) 수익률 시계열 시뮬레이션 및 재추정
 spec <- garchSpec(model = list(omega = 1e-6, alpha = 0.08, beta = 0.9))
 r <- garchSim(spec, n = 1000)
 fit <- garchFit(~ garch(1, 1), data = r, trace = FALSE)
@@ -16369,7 +16029,7 @@ y_reg <- 2 + 1.5 * x_reg + eta
 ols_fit <- lm(y_reg ~ x_reg)
 acf(residuals(ols_fit), main = "OLS 잔차 ACF: AR(1) 구조가 남아있음")
 
-## 결합 재적합: ML을 통한 회귀계수 + AR(1) 오차 구조 추정
+# 결합 재적합: ML을 통한 회귀계수 + AR(1) 오차 구조 추정
 arima_err_fit <- Arima(y_reg, order = c(1, 0, 0), xreg = x_reg)
 summary(arima_err_fit)
 ```
@@ -16384,10 +16044,10 @@ library(TSA)
 x_input  <- arima.sim(model = list(ar = 0.7), n = 300)
 y_output <- stats::filter(x_input, filter = 0.5, method = "recursive") + rnorm(300, sd = 0.5)
 
-## 원시 CCF: 각 시계열 자체의 자기상관에 의해 오염됨
+# 원시 CCF: 각 시계열 자체의 자기상관에 의해 오염됨
 ccf(as.numeric(x_input), as.numeric(y_output), main = "Raw CCF")
 
-## 사전백색화: x에 AR 모형을 적합하고 동일한 필터를 x와 y에 적용한 후 CCF 계산
+# 사전백색화: x에 AR 모형을 적합하고 동일한 필터를 x와 y에 적용한 후 CCF 계산
 prewhiten(as.numeric(x_input), as.numeric(y_output), main = "Prewhitened CCF")
 ```
 
@@ -16409,7 +16069,7 @@ $$
 
 ```r
 library(vars)
-## 안정한 2변량 VAR(1) 시뮬레이션
+# 안정한 2변량 VAR(1) 시뮬레이션
 A <- matrix(c(0.5, 0.1, 0.2, 0.4), 2, 2)
 n <- 500
 Y <- matrix(0, n, 2)
@@ -16431,7 +16091,7 @@ $$
 
 에서 결합 귀무가설 $H_0: \theta_1 = \cdots = \theta_r = 0$을 $F$ 검정으로 검정한다. 귀무가설의 기각은 $x$의 적어도 하나의 시차가 $y$에 대한 예측 정보를 담고 있음을 의미하며 이 경우 $x$가 $y$를 그랜저 인과한다고 한다. 비제약 모형은 $x$의 시차들을 포함하며 제약 모형은 이를 제외한다. 이는 구조적 인과(structural causation)가 아니라 예측상의 선행성(predictive precedence)이다. 즉, 기각은 $x$가 $y$의 예측에 도움을 준다는 것을 의미할 뿐, $x$에 개입(intervention)한다고 해서 $y$가 변한다는 것을 뜻하지는 않는다. 검정이 선택된 정보 집합에 조건부로 이루어지므로 누락 변수(omitted variables)는 심각한 문저자가 될 수 있으며 관련된 제3의 시계열이 추가되면 결과가 뒤집힐 수 있다. 이러한 이유로 검정은 개별 변수 쌍보다는 다변량 VAR 내에서 수행하는 것이 가장 바람직한다.
 
-표준 검정이 유효하려면 시계열이 정상성을 만족해야 하므로, 단근 과정은 먼저 차분해야 한다. 아래 예제는 `lmtest` 패키지를 사용하며 실행 없이 표시한다.
+표준 검정이 유효하려면 시계열이 정상성을 만족해야 하므로 단근 과정은 먼저 차분해야 한다. 아래 예제는 `lmtest` 패키지를 사용하며 실행 없이 표시한다.
 
 ```r
 library(lmtest)
@@ -16443,7 +16103,7 @@ grangertest(x ~ y, order = 2, data = adl_data)  # 역방향 검정
 
 그랜저 인과성과 매개효과
 
-그랜저 프레임워크는 여러 시계열 간의 매개효과 질문으로 자연스럽게 확장된다. 벡터 자기회귀 내에서 방정식 간 계수들은 방향성 있는 예측 연결고리를 인코딩하므로, $x$에서 중간 시계열 $m$을 거쳐 $y$로 이어지는 매개 경로는 그랜저 인과 관계의 패턴으로 표현될 수 있다: $x$가 $m$을 그랜저 인과하고 $x$를 조건부로 할 때 $m$이 $y$를 그랜저 인과한다. 2변량 시스템
+그랜저 프레임워크는 여러 시계열 간의 매개효과 질문으로 자연스럽게 확장된다. 벡터 자기회귀 내에서 방정식 간 계수들은 방향성 있는 예측 연결고리를 인코딩하므로 $x$에서 중간 시계열 $m$을 거쳐 $y$로 이어지는 매개 경로는 그랜저 인과 관계의 패턴으로 표현될 수 있다: $x$가 $m$을 그랜저 인과하고 $x$를 조건부로 할 때 $m$이 $y$를 그랜저 인과한다. 2변량 시스템
 
 $$
 \begin{aligned}
@@ -16460,7 +16120,7 @@ $$
 
 #### 충격반응 분석
 
-적합된 VAR 모형은 충격반응함수(IRF, Impulse Response Functions)를 통해 가장 풍부한 정보를 제공한다. 충격반응함수는 한 변수에 가해진 1회성 충격이 이후 기간 동안 전체 시스템에 미치는 동태적 효과를 추적한다. 안정한 VAR 모형은 벡터 이동평균 표현 $\mathbf{y}_t = \boldsymbol{\mu} + \sum_{i=0}^{\infty} \boldsymbol{\Psi}_i\, \mathbf{u}_{t-i}$을 가지므로, 행렬 $\boldsymbol{\Psi}_i$가 정확히 이러한 반응을 나타낸다. 어려운 점은 축약형 혁신 $\mathbf{u}_t$가 동시점 상관관계를 갖기 때문에 하나의 충격만을 분리하여 고려할 수 없다는 것이다. 식별을 위해서는 혁신을 직교화(orthogonalization)해야 하며 가장 일반적으로 $\boldsymbol{\Sigma}$의 촐레스키 분해(Cholesky decomposition)를 사용한다. 이는 재귀적 순서(recursive ordering)를 부과한다. 즉, 첫 번째 변수는 충격 발생 시점에 자신의 충격에만 반응하고 두 번째 변수는 처음 두 변수에 반응하는 식이다. 이러한 순서는 경제학적 가정을 인코딩하며 결과가 순서에 민감할 수 있으므로 대안적인 순서에 대한 강건성을 함께 보고해야 한다. 충격반응에 대한 신뢰구간은 일반적으로 붓스트랩(bootstrap)으로 도출한다.
+적합된 VAR 모형은 충격반응함수(IRF, Impulse Response Functions)를 통해 가장 풍부한 정보를 제공한다. 충격반응함수는 한 변수에 가해진 1회성 충격이 이후 기간 동안 전체 시스템에 미치는 동태적 효과를 추적한다. 안정한 VAR 모형은 벡터 이동평균 표현 $\mathbf{y}_t = \boldsymbol{\mu} + \sum_{i=0}^{\infty} \boldsymbol{\Psi}_i\, \mathbf{u}_{t-i}$을 가지므로 행렬 $\boldsymbol{\Psi}_i$가 정확히 이러한 반응을 나타낸다. 어려운 점은 축약형 혁신 $\mathbf{u}_t$가 동시점 상관관계를 갖기 때문에 하나의 충격만을 분리하여 고려할 수 없다는 것이다. 식별을 위해서는 혁신을 직교화(orthogonalization)해야 하며 가장 일반적으로 $\boldsymbol{\Sigma}$의 촐레스키 분해(Cholesky decomposition)를 사용한다. 이는 재귀적 순서(recursive ordering)를 부과한다. 즉, 첫 번째 변수는 충격 발생 시점에 자신의 충격에만 반응하고 두 번째 변수는 처음 두 변수에 반응하는 식이다. 이러한 순서는 경제학적 가정을 인코딩하며 결과가 순서에 민감할 수 있으므로 대안적인 순서에 대한 강건성을 함께 보고해야 한다. 충격반응에 대한 신뢰구간은 일반적으로 붓스트랩(bootstrap)으로 도출한다.
 
 #### 예측오차 분산분해
 
@@ -16568,7 +16228,7 @@ coeftest(fit, vcov = NeweyWest(fit, lag = 4, prewhite = FALSE))
 
 ### 연령, 기간 및 코호트 모형
 
-마지막 동태 구조는 관측치가 단일 시간 차원이 아니라 세 가지 차원, 즉 개체의 연령(age), 관측의 달력 기간(period), 개체가 속한 코호트(cohort)로 인덱스될 때 발생한다. 인구학, 역학, 사회과학 분야의 결과변수는 종종 개체의 나이에 따라 달라지는 효과, 특정 시점에 모든 사람에게 공통적으로 나타나는 효과, 동일한 시기에 출생하거나 형성된 개체들이 공유하는 효과라는 세 가지 영향력을 동시에 반영한다. 근본적인 장애물은 코호트가 기간에서 연령을 뺀 값과 같다는($\text{코호트} = \text{기간} - \text{연령}$) 정확한 선형 종속성이 존재한다는 점이며 이로 인해 추가적인 가정 없이는 세 가지 효과를 식별(identify)할 수 없다. 제약 없는 연령, 기간, 코호트 항을 포함하는 모형은 이들의 선형 성분을 분리해낼 수 없으므로, 모든 분해는 데이터로부터 읽어내는 것이 아니라 분석가가 정당화해야 하는 제약조건에 의존하게 된다.
+마지막 동태 구조는 관측치가 단일 시간 차원이 아니라 세 가지 차원, 즉 개체의 연령(age), 관측의 달력 기간(period), 개체가 속한 코호트(cohort)로 인덱스될 때 발생한다. 인구학, 역학, 사회과학 분야의 결과변수는 종종 개체의 나이에 따라 달라지는 효과, 특정 시점에 모든 사람에게 공통적으로 나타나는 효과, 동일한 시기에 출생하거나 형성된 개체들이 공유하는 효과라는 세 가지 영향력을 동시에 반영한다. 근본적인 장애물은 코호트가 기간에서 연령을 뺀 값과 같다는($\text{코호트} = \text{기간} - \text{연령}$) 정확한 선형 종속성이 존재한다는 점이며 이로 인해 추가적인 가정 없이는 세 가지 효과를 식별(identify)할 수 없다. 제약 없는 연령, 기간, 코호트 항을 포함하는 모형은 이들의 선형 성분을 분리해낼 수 없으므로 모든 분해는 데이터로부터 읽어내는 것이 아니라 분석가가 정당화해야 하는 제약조건에 의존하게 된다.
 
 현대 연구들은 이러한 식별 문제를 정면으로 다룬다. fosse2019analyzing 은 임의의 제약 없이 연령, 기간, 코호트 효과의 어떤 특징들을 추정할 수 있는지 분석하고 데이터와 일치하는 해의 집합을 특성화하여 데이터가 무엇을 밝혀낼 수 있고 무엇을 밝혀낼 수 없는지 보고할 수 있는 원칙적인 방법을 제공한다. 다양한 응용 분야에서 이러한 아이디어를 지속적으로 확장하고 있으며 시간에 따른 고객 및 제품 동태 연구 (oblander2023frontiers)와 행동 과학 환경 (blanchard2024game)이 이에 포함된다. 실무적 교훈은 모든 연령, 기간, 코호트 분해에서 식별 가정을 명시적으로 밝히고 결론이 해당 가정한 제약에 얼마나 민감한지를 평가해야 한다는 점이다.
 
@@ -16576,16 +16236,13 @@ coeftest(fit, vcov = NeweyWest(fit, lag = 4, prewhite = FALSE))
 <!-- Chapter: 12-variable_transformation.Rmd -->
 <!-- ========================================= -->
 
-
 ## 변수 변환
 
 본 장에서는 모형 적합도(model fit)를 개선하고 통계적 가정을 충족하며 해석 가능성(interpretability)을 높이기 위한 변수 변환 기법의 이론적 근거와 실무적 적용을 소개한다. 먼저 표준화(standardization), 로그 변환(log transformation), 거듭제곱 변환(Box-Cox 등), 윈저화(winsorization)를 포함한 연속형 변수의 변환부터 다룬다. 이러한 방법들은 왜도(skewness) 완화, 분산 안정화(variance stabilization), 회귀계수 해석에 미치는 영향의 관점에서 설명된다. 또한 더미 코딩(dummy coding), 효과 코딩(effects coding), 처리 대비(treatment contrasts) 등 범주형 변수의 변환 전략도 다룬다. 독자들은 언제 변수 변환이 적절한지, 어떤 경우에 해석을 모호하게 만들 수 있는지, 그리고 변환이 모형 명체(model specification)와 어떻게 상호작용하는지 학습하게 된다. 본 장 전반에 걸쳐 실무적 구현과 변환 결정에 대한 분석적 논리에 중점을 둔다.
 
-
 <!-- ========================================= -->
 <!-- Chapter: 13-imputation.Rmd -->
 <!-- ========================================= -->
-
 
 ## 결측치 대체
 
@@ -16659,7 +16316,6 @@ coeftest(fit, vcov = NeweyWest(fit, lag = 4, prewhite = FALSE))
 
 - 예측: 결측치 대체(Imputation)는 불완전한 케이스로 인한 정보 손실을 줄여주므로 예측 모델링에서 더 유용할 수 있다. 관측된 데이터를 활용함으로써 결측치 대체(Imputation)는 표준 오차를 낮추고 모델의 정확도를 향상시킬 수 있다.
 
-
 #### 통계 모델링에서 결측 데이터 처리의 중요성
 
 결측 데이터의 적절한 처리는 다음을 보장한다:
@@ -16674,7 +16330,6 @@ coeftest(fit, vcov = NeweyWest(fit, lag = 4, prewhite = FALSE))
 2. 검정력 손실: 샘플 크기가 줄어들면 표준 오차가 커지고 통계적 유의성이 약해진다.
 3. 잘못된 결론: 지나치게 단순한 결측치 대체 방법(예: 평균 대체)은 변수 간의 관계를 왜곡할 수 있다.
 
-
 #### 다양한 분야에 걸친 결측 데이터의 만연함
 
 결측 데이터는 사실상 모든 분야에 영향을 미친다:
@@ -16683,13 +16338,11 @@ coeftest(fit, vcov = NeweyWest(fit, lag = 4, prewhite = FALSE))
 - 의료: 불완전한 환자 병력 또는 일관되지 않은 데이터 입력으로 인한 전자 건강 기록(EHR)의 결측 데이터.
 - 사회과학: 대규모 설문조사에서의 무응답 또는 부분적 응답으로 인해 편향된 결론 유발.
 
-
 #### 결측치 대체를 위한 실용적 고려사항
 
 - 진단 확인: 결측치 대체(Imputation)를 적용하기 전에 항상 결측 데이터의 패턴과 메커니즘을 조사하라 (결측 데이터 메커니즘 진단).
 - 모델 선택: 결측치 대체 방법을 결측 데이터 메커니즘 및 연구 목표에 맞추라.
 - 검증: 민감도 분석 또는 교차 검증을 통해 결측치 대체가 결과에 미치는 영향을 평가하라.
-
 
 ### 결측 데이터의 이론적 기초
 
@@ -16702,7 +16355,6 @@ coeftest(fit, vcov = NeweyWest(fit, lag = 4, prewhite = FALSE))
 - 무작위 결측(MAR): 결측될 확률이 관측된 데이터와는 관련이 있지만 결측된 데이터 자체와는 관련이 없다. 이는 관측된 변수를 통제한 후에는 결측이 무작위임을 의미한다.
 
 - 비무작위 결측(MNAR): 결측될 확률이 관측되지 않은 데이터나 결측값 자체에 따라 달라진다. 이 경우 결측은 누락된 바로 그 정보와 관련이 있으며 이는 분석에서 다루기 가장 어려운 유형이다.
-
 
 ##### 완전 무작위 결측
 
@@ -16752,7 +16404,6 @@ MCAR 데이터는 편향을 유발하지 않으므로 다음 기법을 사용하
 - 한 변수의 "결측성(missingness)"이 다른 변수의 "결측성"과 상관관계가 있더라도 MCAR 가정을 위반하지 않을 수 있다.
 - 편향에 대한 증거 부재(예: t-검정 기각 실패)가 데이터가 MCAR임을 확인해 주는 것은 아니다.
 
-
 ##### 무작위 결측
 
 무작위 결측(MAR)은 결측이 관측된 변수에는 의존하지만 결측값 자체에는 의존하지 않을 때 발생한다. 이 메커니즘은 관측된 데이터가 결측을 설명하기에 충분한 정보를 제공한다고 가정한다. 즉, 결측값의 성향과 관측된 데이터 사이에는 체계적인 관계가 있지만 결측 데이터 자체와는 관계가 없다.
@@ -16794,7 +16445,6 @@ MAR을 처리하는 일반적인 방법은 다음과 같다:
 - 회귀 기반 대체: 관측된 공변량을 사용하여 결측값을 예측한다.
 
 이러한 방법들은 관측된 변수가 결측을 완전히 설명한다고 가정한다. MAR을 효과적으로 처리하려면 세심한 모델링이 필요하며 분석의 기초가 되는 가정을 검증하기 위한 도메인별 지식이 자주 요구된다.
-
 
 ##### 비무작위 결측
 
@@ -16877,7 +16527,6 @@ MNAR은 결측 메커니즘을 명시적으로 모델링해야 한다. 일반적
 
 예를 들어: 소득에 관한 설문조사에서 결측이 응답자의 연령(관측된 변수)과 연관이 있지만 소득 자체(관측되지 않은 변수)와는 무관하다면 MAR을 가정할 수 있다. 하지만 소득이 무응답에 직접적으로 영향을 미친다면 MAR 가정은 위반된다.
 
-
 ##### 무시할 수 없는 결측 데이터
 
 결측 데이터는 다음의 경우 무시할 수 없다(non-ignorable):
@@ -16899,23 +16548,21 @@ MNAR은 결측 메커니즘을 명시적으로 모델링해야 한다. 일반적
 
 무시할 수 없는 메커니즘은 민감하거나 개인적인 데이터와 종종 연관된다:
 
-- 예시: 
+- 예시:
 
  - 교육 수준이 낮은 사람은 자신의 교육 정보를 누락할 수 있다.
 
  - 논란이 되거나 낙인이 찍힌 건강 상태를 가진 참가자는 설문조사 자체에서 완전히 빠질 수 있다.
 
-- 정책 및 의사결정에 미치는 영향: 
+- 정책 및 의사결정에 미치는 영향:
 
  - MNAR로 인한 편향은 빈곤 유병률을 과소평가하거나 모집단의 건강 요구사항을 잘못 특성화하는 등 정책 수립에 심각한 결과를 초래할 수 있다.
 
 무시할 수 없는 결측을 명시적으로 다룸으로써 연구자는 편향을 완화하고 연구 결과가 모집단의 근본적인 특성을 정확하게 반영하도록 보장할 수 있다.
 
-
 결측 데이터 메커니즘 진단
 
 결측 데이터 이면의 메커니즘을 이해하는 것은 데이터를 처리하는 적절한 방법을 선택하는 데 매우 중요하다. 결측 데이터에 대한 세 가지 주요 메커니즘은 MCAR (완전 무작위 결측), MAR (무작위 결측), MNAR (비무작위 결측)이다. 이 섹션에서는 기술적 및 추론적 접근 방식을 포함하여 이러한 메커니즘을 진단하는 방법에 대해 논의한다.
-
 
 기술적 방법
 
@@ -16926,7 +16573,7 @@ MNAR은 결측 메커니즘을 명시적으로 모델링해야 한다. 일반적
 그림은 `Amelia::missmap`을 사용하여 airquality 변수 전반에 걸쳐 결측된 셀의 위치를 강조 표시한다.
 
 ```r
-## Example: Visualizing missing data
+# Example: Visualizing missing data
 library(Amelia)
 missmap(
     airquality,
@@ -16945,7 +16592,7 @@ missmap(
 - 단변량 분석: 각 변수의 결측 데이터 비율을 계산한다.
 
 ```r
-## Example: Proportion of missing values
+# Example: Proportion of missing values
 missing_proportions <- colSums(is.na(airquality)) / nrow(airquality)
 print(missing_proportions)
 ```
@@ -16953,7 +16600,7 @@ print(missing_proportions)
 - 다변량 분석: 한 변수의 결측이 다른 변수와 관련이 있는지 검사한다. 이는 관측된 값과 결측값의 산점도를 사용하여 시각화할 수 있다.
 
 ```r
-## Example: Missingness correlation
+# Example: Missingness correlation
 library(naniar)
 ```
 Figure 은 naniar 패키지를 사용하여 변수별 결측 셀의 비율을 보고한다.
@@ -16985,7 +16632,7 @@ $$
 - $E_i$= MCAR 하에서의 기대 빈도 (Expected frequency under MCAR)
 
 ```r
-## Example: Little's test
+# Example: Little's test
 naniar::mcar_test(airquality)
 misty::na.test(airquality)
 ```
@@ -17007,13 +16654,13 @@ misty::na.test(airquality)
  - T-검정: 결측 지시 변수에 따른 (다른) 관측 변수의 평균을 비교한다.
 
 ```r
-## Example: Chi-square test
+# Example: Chi-square test
 airquality$missing_var <- as.factor(ifelse(is.na(airquality$Ozone), 1, 0))
-## Across groups of months
+# Across groups of months
 table(airquality$missing_var, airquality$Month)
 chisq.test(table(airquality$missing_var, airquality$Month))
 
-## Example: T-test (of other variable)
+# Example: T-test (of other variable)
 t.test(Wind ~ missing_var, data = airquality)
 ```
 
@@ -17041,7 +16688,7 @@ t.test(Wind ~ missing_var, data = airquality)
 
 - 민감도 분석: 결측 메커니즘의 불확실성을 고려하기 위해 연구자는 여러 가정(예: MAR 및 MNAR 접근 방식을 모두 사용하여 데이터 대체) 하의 결과를 비교하여 민감도 분석을 수행할 수 있다. 이 과정은 결측 메커니즘을 잘못 분류했을 때 연구 결론에 미칠 수 있는 잠재적 영향을 정량화하는 데 도움이 된다.
 
-- 실제 사례: 
+- 실제 사례:
 
  - 고객 피드백 설문조사에서는 무응답 편향(non-response bias)으로 인해 더 높은 평점이 과대 대표될 수 있다. 부정적인 경험을 한 고객은 설문조사를 완료할 가능성이 낮아 MNAR 시나리오로 이어질 수 있다.
  - 재무 보고에서 결측된 감사 데이터는 재정적 어려움을 겪는 기업과 상관관계가 있을 수 있으며 이는 결측 여부가 관측되지 않은 재무 건전성 지표에 의존하는 전형적인 MNAR 사례이다.
@@ -17053,7 +16700,6 @@ t.test(Wind ~ missing_var, data = airquality)
 - 무작위 결측(MAR): 결측이 관측된 데이터와 관련이 있음; 모델링 가정 또는 대리 변수 분석이 필요하다.
 
 - 비무작위 결측(MNAR): 결측이 관측되지 않은 데이터에 의존함; 외부 검증 또는 민감도 분석이 필요하다.
-
 
 결측치 처리 방법
 
@@ -17078,7 +16724,6 @@ t.test(Wind ~ missing_var, data = airquality)
 - 데이터가 MAR이지만 MCAR이 아닌 경우 편향된 추정치가 발생할 수 있다.
 - 비회귀 분석(non-regression contexts)의 경우 더 정교한 방법이 종종 완전 제거법보다 더 나은 성능을 보인다.
 
-
 ##### 가용 케이스 분석
 
 쌍별 제거법(Pairwise deletion)은 완전한 케이스를 요구하지 않고 각 변수 쌍에 대해 가용한 모든 데이터를 사용하여 추정치를 계산한다. 상관행렬이나 공분산 행렬에 의존하는 선형 회귀, 요인 분석(factor analysis), SEM과 같은 방법에 특히 적합하다.
@@ -17097,7 +16742,6 @@ t.test(Wind ~ missing_var, data = airquality)
 - 소프트웨어 구현 방식에 따라 표본 크기를 처리하는 방식이 다르며 이는 표준 오차에 영향을 미칠 수 있다.
 
 참고 (Note): 표본 크기가 어떻게 처리되는지 이해하기 위해 소프트웨어 문서를 신중하게 검토하라. 이는 표준 오차 계산에 영향을 미치기 때문이다.
-
 
 지시 변수 방법
 
@@ -17137,7 +16781,6 @@ $$
 - MCAR 조건 하에서도 계수의 편향된 추정치를 산출한다 (Jones (1996)).
 - "결측 효과(missingness effect)"의 과도한 해석을 초래하여 모델 해석을 복잡하게 만들 수 있다.
 
-
 ##### 기본 방법의 장단점
 
 | 방법 (Method) | 장점 (Advantages) | 단점 (Disadvantages) |
@@ -17151,7 +16794,6 @@ $$
 #### 단일 대체 기법
 
 단일 대체 방법(Single imputation methods)은 결측 데이터를 단일 값으로 대체하여 표준 기법을 사용해 분석할 수 있는 완전한 데이터셋을 생성한다. 편리하지만 단일 대체는 일반적으로 변동성을 과소평가하고 결과에 편향을 일으킬 위험이 있다.
-
 
 결정론적 방법
 
@@ -17184,7 +16826,6 @@ $$
 - 결측이 긴 간격에 걸쳐 있거나 체계적으로 발생하는 경우 편향된다.
 - 기저 프로세스의 추세나 변화를 포착할 수 없다.
 
-
 ##### 통계적 예측 모델
 
 ###### 선형 회귀 대체
@@ -17214,7 +16855,6 @@ $$
 
 - 기저 로지스틱 모델이 적절하다고 가정한다.
 - 대체된 값의 불확실성을 설명하지 않는다.
-
 
 비모수적 방법
 
@@ -17262,10 +16902,10 @@ $Y$ 변수에 대한 완전한 데이터를 가진 케이스의 수를 $n_1$이�
 
 ##### 주요 참고 사항
 
-- 좋은 측면: 
+- 좋은 측면:
  - 대체된 값은 관측된 가능성 내로 제약된다.
  - 무작위 선택은 다중 대체 시나리오에 유용한 변동성을 도입한다.
-- 과제: 
+- 과제:
  - "유사성"을 정의하고 조작화하는 것은 이 방법을 효과적으로 적용하는 데 있어 여전히 중요한 단계다.
 
 아래는 R에서 핫덱 대체를 설명하는 예제 코드 스니펫이다:
@@ -17273,17 +16913,17 @@ $Y$ 변수에 대한 완전한 데이터를 가진 케이스의 수를 $n_1$이�
 ```r
 library(Hmisc)
 
-## Example dataset with missing values
+# Example dataset with missing values
 data <- data.frame(
   ID = 1:10,
   Age = c(25, 30, NA, 40, NA, 50, 60, NA, 70, 80),
   Gender = c("M", "F", "F", "M", "M", "F", "M", "F", "M", "F")
 )
 
-## Perform Hot Deck Imputation using Hmisc::impute
+# Perform Hot Deck Imputation using Hmisc::impute
 data$Age_imputed <- impute(data$Age, "random")
 
-## Display the imputed dataset
+# Display the imputed dataset
 print(data)
 ```
 
@@ -17323,23 +16963,23 @@ print(data)
 결측치가 있는 현재 데이터셋과 유사한 변수를 가진 과거 데이터셋이 있다고 가정해 본다. 다음 예제는 콜드덱 대체를 어떻게 구현할 수 있는지 보여준다:
 
 ```r
-## 결측치가 있는 현재 데이터셋
+# 결측치가 있는 현재 데이터셋
 current_data <- data.frame(
   ID = 1:5,
   Age = c(25, 30, NA, 45, NA),
   Gender = c("M", "F", "F", "M", "M")
 )
 
-## 외부 참조 데이터셋 (기증자 풀)
+# 외부 참조 데이터셋 (기증자 풀)
 reference_data <- data.frame(
   Age = c(28, 35, 42, 50),
   Gender = c("M", "F", "F", "M")
 )
 
-## 콜드덱 대체 수행
+# 콜드덱 대체 수행
 library(dplyr)
 
-## 가장 가까운 기증자를 찾는 매칭 함수 정의
+# 가장 가까운 기증자를 찾는 매칭 함수 정의
 impute_cold_deck <- function(missing_row, reference_data) {
 # 성별이 동일한 기증자 필터링
   possible_donors <- reference_data %>%
@@ -17349,7 +16989,7 @@ impute_cold_deck <- function(missing_row, reference_data) {
   return(mean(possible_donors$Age, na.rm = TRUE))
 }
 
-## 결측치가 있는 행에 콜드덱 대체 적용
+# 결측치가 있는 행에 콜드덱 대체 적용
 current_data <- current_data %>%
   rowwise() %>%
   mutate(
@@ -17360,7 +17000,7 @@ current_data <- current_data %>%
     )
   )
 
-## 대체된 데이터셋 출력
+# 대체된 데이터셋 출력
 print(current_data)
 ```
 
@@ -17383,16 +17023,16 @@ print(current_data)
 
 장점
 
-- 변동성 보존: 
+- 변동성 보존:
  - 관측된 데이터에서 무작위로 값을 추출함으로써, 이 방법은 대체된 값이 해당 변수의 내재적 변동성을 반영하도록 보장한다.
-- 계산적 단순성: 
+- 계산적 단순성:
  - 과정이 직관적이며 모델 적합이나 복잡한 계산이 필요하지 않다.
 
 단점
 
-- 변수 간의 관계 무시: 
+- 변수 간의 관계 무시:
  - 결측치 대체가 해당 변수의 관측된 분포에만 기반하기 때문에 다른 변수와의 관계나 종속성을 고려하지 않는다.
-- 추세와 불일치할 가능성: 
+- 추세와 불일치할 가능성:
  - 대체된 값이 무작위이므로 시계열 구조나 상호작용과 같이 데이터에 존재하는 패턴이나 추세와 일치하지 않을 수 있다.
 
 무작위 추출 대체의 단계
@@ -17404,14 +17044,14 @@ print(current_data)
 다음 예제는 결측치를 채우기 위해 무작위 추출 대체를 어떻게 사용하는지 보여준다:
 
 ```r
-## 결측치가 있는 예제 데이터셋
+# 결측치가 있는 예제 데이터셋
 set.seed(123)
 data <- data.frame(
   ID = 1:10,
   Value = c(10, 20, NA, 30, 40, NA, 50, 60, NA, 70)
 )
 
-## 무작위 추출 대체 수행
+# 무작위 추출 대체 수행
 random_draw_impute <- function(data, variable) {
   observed_values <- data[[variable]][!is.na(data[[variable]])] # 관측된 값
   data[[variable]][is.na(data[[variable]])] <- sample(observed_values, 
@@ -17420,20 +17060,20 @@ random_draw_impute <- function(data, variable) {
   return(data)
 }
 
-## 대체 적용
+# 대체 적용
 imputed_data <- random_draw_impute(data, variable = "Value")
 
-## 대체된 데이터셋 출력
+# 대체된 데이터셋 출력
 print(imputed_data)
 ```
 
 고려사항
 
-- 사용 시기: 
+- 사용 시기:
 
  - 이 방법은 탐색적 분석이나 단변량 맥락에서 결측 데이터를 처리하는 빠른 방법으로 적합하다.
 
-- 한계점: 
+- 한계점:
 
  - 무작위 추출은 데이터셋의 광범위한 맥락, 특히 변수가 다른 변수들과 강한 관계를 갖는 경우 잘 들어맞지 않는 결과를 초래할 수 있다.
 
@@ -17507,10 +17147,10 @@ y  <- round(runif(N,-10, 10))                 # 목표 변수 Y
 x1 <- y + round(runif(N, 0, 50))              # 보조 변수 1
 x2 <- round(y + 0.25 * x1 + rnorm(N,-3, 15))  # 보조 변수 2
 x3 <- round(0.1 * x1 + rpois(N, 2))           # 보조 변수 3
-## (범주형 변수)
+# (범주형 변수)
 x4 <- as.factor(round(0.02 * y + runif(N)))   # 보조 변수 4 
 
-## Y에 20%의 결측 데이터 삽입
+# Y에 20%의 결측 데이터 삽입
 y[rbinom(N, 1, 0.2) == 1] <- NA               
 
 data <- data.frame(y, x1, x2, x3, x4)         # 데이터셋에 데이터 저장
@@ -17522,14 +17162,14 @@ library("mice") # mice 패키지 로드
 
 imp_single <- mice::mice(data, m = 1, method = "pmm") # 결측치 대체
 data_imp_single <- mice::complete(imp_single)         # 대체된 데이터 저장
-## head(data_imp_single)
+# head(data_imp_single)
 
-## 단일 대체는 표준오차를 과소추정하므로,
+# 단일 대체는 표준오차를 과소추정하므로,
 다중 대체를 사용합니다
 
 ##### 예측 평균 매칭 (다중 대체) #####
 
-## 결측치를 여러 번 대체
+# 결측치를 여러 번 대체
 imp_multi <- mice(data, m = 5, method = "pmm")  
 data_imp_multi_all <-
 # 다중 대체된 데이터 저장
@@ -17551,26 +17191,26 @@ library(mice)
 library(VIM)
 library(lattice)
 library(ggplot2)
-## 관측치를 NA로 설정
+# 관측치를 NA로 설정
 anscombe <- within(anscombe, {
     y1[1:3] <- NA
     y4[3:5] <- NA
 })
-## 보기
+# 보기
 head(anscombe)
 ```
 
 그림은 수정된 Anscombe 데이터셋에 존재하는 결측 패턴을 표로 나타낸다.
 
 ```r
-## 결측 데이터 패턴 확인
+# 결측 데이터 패턴 확인
 md.pattern(anscombe)
 ```
 
 아래의 `md.pairs()` 요약은 수정된 Anscombe 데이터셋의 모든 변수 쌍에 대해 네 가지 관측/결측 조합을 표로 나타낸다.
 
 ```r
-## 모든 변수 쌍에 대한 패턴별 관측치 수
+# 모든 변수 쌍에 대한 패턴별 관측치 수
 p <- md.pairs(anscombe)
 p
 ```
@@ -17583,22 +17223,22 @@ p
 그림은 y1에 대한 y4의 이변량 산점도와 하나의 변수에서만 사용할 수 있는 관측치를 나타내는 한계 상자 수염 그림(marginal boxplots)을 결합한다.
 
 ```r
-## y1과 y4의 주변부 플롯
+# y1과 y4의 주변부 플롯
 marginplot(anscombe[c(5, 8)], col = c("blue", "red", "orange"))
 ```
 
 ```r
-## 모든 결측치에 대한 5번의 대체
+# 모든 결측치에 대한 5번의 대체
 imp1 <- mice(anscombe, m = 5)
 
-## 각 대체된 데이터셋에 대한 선형 회귀 - 5개의 회귀가 실행됨
+# 각 대체된 데이터셋에 대한 선형 회귀 - 5개의 회귀가 실행됨
 fitm <- with(imp1, lm(y1 ~ y4 + x1))
 summary(fitm)
 
-## 5개의 회귀 모델 전체에서 계수와 표준오차 풀링
+# 5개의 회귀 모델 전체에서 계수와 표준오차 풀링
 mice::pool(fitm)
 
-## 파라미터 추정치 출력
+# 파라미터 추정치 출력
 summary(mice::pool(fitm))
 ```
 
@@ -17616,19 +17256,19 @@ $$
 
 확률적 대체의 장점
 
-- 회귀 대체의 모든 이점 유지: 
+- 회귀 대체의 모든 이점 유지:
  - 데이터셋 내 변수 간의 관계를 보존한다.
  - 관측된 데이터의 정보를 활용하여 결측치 대체에 반영한다.
-- 무작위성 도입: 
+- 무작위성 도입:
  - 무작위 잔차 항을 포함시켜 변동성을 추가함으로써, 대체된 값을 더 현실적으로 만들고 결측 데이터의 불확실성을 더 잘 나타낸다.
-- 다중 대체(Multiple Imputation) 지원: 
+- 다중 대체(Multiple Imputation) 지원:
  - 각 반복마다 다른 무작위 잔차를 생성하여 강력한 통계 분석을 위한 여러 개의 그럴듯한 데이터셋 생성을 촉진한다.
 
 확률적 대체의 단점
 
-- 비현실적 값: 
+- 비현실적 값:
  - 무작위 잔차에 따라, 대체된 값이 현실적인 범위(예: 나이나 소득과 같은 변수의 음수 값)를 벗어날 수 있다.
-- 이분산성 처리 불가: 
+- 이분산성 처리 불가:
  - 데이터가 이분산성(즉, 잔차의 비일정한 분산)을 보일 경우, 확률적 대체에 의해 추가된 무작위성이 기저자의 변동성을 정확하게 반영하지 못할 수 있다.
 
 확률적 대체의 단계
@@ -17639,14 +17279,14 @@ $$
 4. 예측값에 무작위 잔차를 더하여 결측치를 대체(Imputation)한다.
 
 ```r
-## 결측치가 있는 예제 데이터셋
+# 결측치가 있는 예제 데이터셋
 set.seed(123)
 data <- data.frame(
   X = rnorm(10, mean = 50, sd = 10),
   Y = c(100, 105, 110, NA, 120, NA, 130, 135, 140, NA)
 )
 
-## 확률적 대체 수행
+# 확률적 대체 수행
 stochastic_impute <- function(data, predictor, target) {
 # 완전한 케이스를 가진 데이터 부분집합 추출
   complete_data <- data[!is.na(data[[target]]), ]
@@ -17667,10 +17307,10 @@ stochastic_impute <- function(data, predictor, target) {
   return(data)
 }
 
-## 확률적 대체 적용
+# 확률적 대체 적용
 imputed_data <- stochastic_impute(data, predictor = "X", target = "Y")
 
-## 대체된 데이터셋 출력
+# 대체된 데이터셋 출력
 print(imputed_data)
 ```
 
@@ -17691,7 +17331,7 @@ print(imputed_data)
 : 무작위 추출 및 회귀 기반 대체(Imputation) 방법의 비교
 
 ```r
-## Income data
+# Income data
 set.seed(1)                              # Set seed
 N <- 1000                                    # Sample size
 
@@ -17703,7 +17343,7 @@ x1 <- income + rnorm(N, 1000, 1500)          # Auxiliary variables
 x2 <- income + rnorm(N,-5000, 2000)
 
 
-## Create 10% missingness in income
+# Create 10% missingness in income
 income[rbinom(N, 1, 0.1) == 1] <- NA
 
 data_inc_miss <- data.frame(income, x1, x2)
@@ -17727,14 +17367,14 @@ data_inc_pmm <- mice::complete(imp_inc_pmm)
 
 ```r
 data_inc_sri$income[data_inc_sri$income < 0]
-## No values below 0
+# No values below 0
 data_inc_pmm$income[data_inc_pmm$income < 0]
 ```
 
 이분산성 데이터에 대한 증거
 
 ```r
-## Heteroscedastic data
+# Heteroscedastic data
  
 set.seed(1) # Set seed
 N <- 1:1000 # Sample size
@@ -17771,28 +17411,28 @@ data_het_pmm <- mice::complete(imp_het_pmm)
 그림은 이분산성 예제에서 확률론적 회귀 대체와 예측 평균 일치 대체를 나란히 비교한다.
 
 ```r
-## Both plots in one graphic
+# Both plots in one graphic
 par(mfrow = c(1, 2))
 
-## Plot of observed values
+# Plot of observed values
 plot(x[!is.na(data_het_sri$y)],
      data_het_sri$y[!is.na(data_het_sri$y)],
      main = "",
      xlab = "X",
      ylab = "Y")
-## Plot of missing values
+# Plot of missing values
 points(x[is.na(y)], data_het_sri$y[is.na(y)],
        col = "red")
 
-## Title of plot
+# Title of plot
 title("Stochastic Regression Imputation",        
       line = 0.5)
 
-## Regression line
+# Regression line
 abline(lm(y ~ x, data_het_sri),                   
        col = "#1b98e0", lwd = 2.5)
 
-## Legend
+# Legend
 legend(
   "topleft",
   c("Observed Values", "Imputed Values", "Regression Y ~ X"),
@@ -17801,7 +17441,7 @@ legend(
   col = c("black", "red", "#1b98e0")
 )
 
-## Plot of observed values
+# Plot of observed values
 plot(x[!is.na(data_het_pmm$y)],
      data_het_pmm$y[!is.na(data_het_pmm$y)],
      main = "",
@@ -17809,17 +17449,17 @@ plot(x[!is.na(data_het_pmm$y)],
      ylab = "Y")
 
 
-## Plot of missing values
+# Plot of missing values
 points(x[is.na(y)], data_het_pmm$y[is.na(y)],
        col = "red")
 
-## Title of plot
+# Title of plot
 title("Predictive Mean Matching",
       line = 0.5)
 abline(lm(y ~ x, data_het_pmm),
        col = "#1b98e0", lwd = 2.5)
 
-## Legend
+# Legend
 legend(
   "topleft",
   c("Observed Values", "Imputed Values", "Regression Y ~ X"),
@@ -17923,7 +17563,6 @@ $$
 
 단일 대체 기법은 직관적이고 접근하기 쉽지만 종종 불확실성을 과소평가하고 변수 간의 관계를 온전히 활용하지 못한다. 이러한 한계점 때문에, 다중 대체(Multiple Imputation)나 모델 기반 접근법과 비교했을 때 엄밀한 분석에는 덜 이상적이다.
 
-
 #### 머신 러닝과 최신 접근법
 
 트리 기반 방법
@@ -17932,18 +17571,17 @@ $$
 
 랜덤 포레스트 대체(Random Forest Imputation)는 반복적인 프로세스를 사용하여 한 번에 한 변수의 결측치를 예측하며 다른 변수들을 예측 변수(predictors)로 취급한다. 이 과정은 수렴할 때까지 계속된다.
 
-- 수학적 프레임워크 (Mathematical Framework): 
+- 수학적 프레임워크 (Mathematical Framework):
  1. 결측치를 가진 변수 $X_j$에 대해, $X_j$를 반응 변수로 취급한다.
  2. 다른 변수들 $X_$를 예측 변수로 사용하여 랜덤 포레스트 모델 $f(X_)$를 적합하다.
  3. 결측치를 $\hat{X}_j = f(X_)$로 예측한다.
  4. 결측 데이터가 있는 모든 변수에 대해 대체된 값들이 안정될 때까지 반복한다.
-- 장점 (Advantages): 
+- 장점 (Advantages):
  - 복잡한 상호작용과 비선형성을 포착한다.
  - 혼합된 데이터 타입(mixed data types)을 원활하게 처리한다.
-- 한계 (Limitations): 
+- 한계 (Limitations):
  - 대규모 데이터셋에서는 계산 집약적이다.
  - 데이터 관계의 품질에 민감하다.
-
 
 ###### 그래디언트 부스팅 머신
 
@@ -17957,16 +17595,15 @@ $$
 
 - 결측치는 $y_i$로 취급되어 반복적으로 예측된다.
 
-- 장점: 
+- 장점:
 
  - 높은 예측 정확도.
  - 변수 중요도(variable importance) 포착.
 
-- 한계: 
+- 한계:
 
  - 과적합(Overfitting) 위험.
  - 신중한 하이퍼파라미터 튜닝 필요.
-
 
 ##### 신경망 기반 대체
 
@@ -17994,7 +17631,6 @@ $$
  - 계산 요구량이 많음.
  - 효과적인 훈련을 위해 대규모 데이터셋이 필요함.
 
-
 ###### 데이터 대체를 위한 생성적 적대 신경망
 
 GAN은 생성자(generator)와 판별자(discriminator)로 구성된다. 대체(Imputation)를 위해, 생성자는 결측치를 채우고 판별자는 대체된 값들의 품질을 평가한다.
@@ -18006,13 +17642,12 @@ $$
 
  - $D(x)$: $x$가 실제일 판별자의 확률.
  - $G(z)$: 잠재 입력(latent input) $z$에 대한 생성자의 출력.
-- 장점: 
+- 장점:
  - 기본 분포(underlying distributions)를 반영하는 현실적인 대체.
  - 복잡한 데이터 타입 처리.
-- 한계: 
+- 한계:
  - 훈련 및 튜닝이 어려움.
  - 계산 집약적.
-
 
 ##### 행렬 분해 및 행렬 완성
 
@@ -18034,7 +17669,6 @@ $$
  - 선형 관계를 가정함.
  - 희소성(sparsity)에 민감함.
 
-
 ###### 협업 필터링 접근법
 
 협업 필터링은 행(사용자) 또는 열(항목) 간의 유사성을 사용하여 결측 데이터를 대체(impute)한다. 예를 들어, $X_{ij}$의 값은 다음과 같이 예측된다:
@@ -18042,7 +17676,6 @@ $$
 \hat{X}_{ij} = \frac{\sum_{k \in N(i)} w_{ik} X_{kj}}{\sum_{k \in N(i)} w_{ik}},
 $$
 여기서 $w_{ik}$는 유사성 가중치(similarity weights)를 나타내고 $N(i)$는 이웃의 집합이다.
-
 
 ##### K-최근접 이웃 대체 Imputation)
 
@@ -18063,11 +17696,9 @@ $$
 
  - 대규모 데이터셋에 대해 계산 비용이 높음.
 
-
 하이브리드 방법
 
 하이브리드 방법은 통계적 접근법과 머신 러닝 접근법을 결합한다. 예를 들어, 평균 대체를 수행한 후 머신 러닝 모델로 미세 조정(fine-tuning)하는 방식이다. 이러한 방법들은 여러 기법의 장점을 활용하는 것을 목표로 한다.
-
 
 ##### 요약 표
 
@@ -18190,26 +17821,25 @@ $$
 
 ###### 모범 사례
 
-1. 알고리즘 선택: 
+1. 알고리즘 선택:
  - 혼합된 데이터 유형을 가진 데이터셋이나 변수 간의 관계가 복잡한 경우 MICE(Multivariate Imputation by Chained Equations)를 사용하라.
  - 작은 데이터셋이나 예측 변수들의 상관관계가 높은 경우 베이지안 릿지 회귀(Bayesian Ridge Regression)를 적용하라.
-2. 진단 확인: 
+2. 진단 확인:
  - 신뢰할 수 있는 결과를 보장하기 위해 트레이스 플롯(trace plots)이나 진단 통계량을 사용하여 대체의 품질을 평가하고 수렴을 확인하라.
-3. 데이터 변환: 
+3. 데이터 변환:
  - 치우친(skewed) 데이터나 비율 데이터의 경우, 대체 전에 로그 또는 로짓 변환을 적용하고 데이터의 원래 척도를 유지하기 위해 이후에 역변환을 수행하는 것을 고려하라.
-4. 비선형 관계 처리: 
+4. 비선형 관계 처리:
  - 비선형 관계나 상호작용의 경우, 정확한 추정치를 보장하기 위해 관련된 범주형 변수의 수준별로 대체를 층화(stratify)하라.
-5. 대체의 수: 
+5. 대체의 수:
  - 작은 데이터셋이나 결측성이 높은 데이터셋의 경우 최소 20번의 대체를 사용하라. 이는 후속 분석에서 견고하고 신뢰할 수 있는 결과를 보장한다.
-6. 더미 변수에 대한 대체값을 반올림하지 마라: 
+6. 더미 변수에 대한 대체값을 반올림하지 마라:
  - 많은 대체 방법(예: 마르코프 연쇄 몬테카를로 [MCMC])은 더미 변수에 대해도 정규성을 가정한다. 역사적으로 이진 변수에 대해 대체된 값을 0이나 1로 반올림하는 것이 권장되었지만 연구에 따르면 이는 파라미터 추정치에 편향을 도입한다. 대신, 직관에 어긋나 보일지라도 대체된 값을 소수 형태 그대로 남겨두라.
-7. 대체 전 치우친 변수를 변환하지 마라: 
+7. 대체 전 치우친 변수를 변환하지 마라:
  - 대체 전에 정규성 가정을 충족하기 위해 변수를 변환하면 다른 변수들과의 관계가 왜곡되어 편향된 대체를 초래하고 잠재적으로 이상치를 도입할 수 있다. 치우친 변수를 직접 대체하는 것이 더 좋다.
-8. 더 많은 대체를 사용하라: 
- - 전통적인 조언은 편향 없는 추정치를 위해 5~10번의 대체면 충분하다고 제안하지만 반복된 분석에서 불일치가 발생할 수 있다. (Bodner_2008)은 결측 데이터의 비율과 동일한 수의 대체를 사용할 것을 제안한다. 추가적인 대체가 일반적으로 계산 작업량을 크게 증가시키지 않으므로, 더 많은 대체를 사용하는 것이 현명한 선택이다.
-9. 대체 전에 곱셈 항(Multiplicative Terms)을 생성하라: 
+8. 더 많은 대체를 사용하라:
+ - 전통적인 조언은 편향 없는 추정치를 위해 5~10번의 대체면 충분하다고 제안하지만 반복된 분석에서 불일치가 발생할 수 있다. (Bodner_2008)은 결측 데이터의 비율과 동일한 수의 대체를 사용할 것을 제안한다. 추가적인 대체가 일반적으로 계산 작업량을 크게 증가시키지 않으므로 더 많은 대체를 사용하는 것이 현명한 선택이다.
+9. 대체 전에 곱셈 항(Multiplicative Terms)을 생성하라:
  - 모델에 상호작용 또는 이차 항이 포함된 경우, 결측치를 대체하기 전에 이러한 항을 먼저 생성하라. 대체한 후 이러한 항을 생성하면, (von_Hippel_2009)이 강조한 바와 같이 회귀 파라미터에 편향이 발생할 수 있다.
-
 
 ### 대체 방법의 평가
 
@@ -18233,7 +17863,6 @@ MAE는 대체 성능에 대한 직관적인 평가를 제공하며 RMSE보다 �
 
 실무에서 이러한 지표들은 밀도 플롯(density plots) 및 잔차 분석과 같은 그래픽 방법과 결합되어 대체 성능을 보다 철저히 이해하는 데 사용될 수 있다.
 
-
 #### 대체에서의 편향-분산 트레이드오프
 
 대체 방법은 신뢰할 수 있는 결과를 얻기 위해 편향과 분산 사이의 균형을 맞춰야 한다. 평균 또는 최빈값 대체와 같은 더 단순한 방법은 특히 결측 메커니즘이 무작위가 아닐 경우 편향된 파라미터 추정치로 이어지는 경우가 많다. 이러한 방법들은 변동성을 과소평가하여 표준 오차를 축소시키고 잠재적으로 통계적 추론에 대한 과도한 확신으로 이어질 수 있다.
@@ -18246,7 +17875,6 @@ MAE는 대체 성능에 대한 직관적인 평가를 제공하며 RMSE보다 �
 
 - 저편향, 중등도 분산(Low Bias, Moderate Variance): 고급 방법들(예: 다중 대체, FIML, 베이지안 방법).
 
-
 #### 민감도 분석
 
 민감도 분석은 다양한 가정 하에서 대체 방법의 견고성을 평가하는 데 중요하다. 두 가지 주요 초점 영역은 다음과 같다:
@@ -18258,7 +17886,6 @@ MAE는 대체 성능에 대한 직관적인 평가를 제공하며 RMSE보다 �
  - 대체가 회귀 모델의 인과 추론에 영향을 미치는가?
  - 가설 검정이나 예측 모델링의 결론이 대체 기법에 대해 견고한가?
 
-
 #### 시뮬레이션 데이터와 실제 사례 연구를 이용한 검증
 
 대체 방법의 검증은 시뮬레이션된 데이터와 실제 사례의 조합을 통해 수행하는 것이 가장 좋다:
@@ -18269,7 +17896,6 @@ MAE는 대체 성능에 대한 직관적인 평가를 제공하며 RMSE보다 �
  - 대체가 실행 가능한 결과(예: 시장 세분화, 위험 평가)에 미치는 영향을 평가한다.
 
 이러한 접근법을 결합하면 방법들이 다양한 맥락과 데이터 구조에 걸쳐 잘 일반화됨을 보장할 수 있다.
-
 
 ### 효과적인 접근법 선택 기준
 
@@ -18312,7 +17938,6 @@ FIML(Full Information Maximum Likelihood):
 - 다운스트림 분석 방법과의 호환성.
 - 데이터의 결측 메커니즘과의 정렬(Alignment).
 
-
 ### 도전 과제 및 윤리적 고려사항
 
 #### 고차원 데이터에서의 과제
@@ -18324,7 +17949,6 @@ FIML(Full Information Maximum Likelihood):
 - 정규화 방법(Regularized Methods): LASSO, 릿지 회귀(Ridge Regression) 및 엘라스틱 넷(Elastic Net)과 같은 기법들은 고차원 결측 데이터를 처리하는 데 사용될 수 있다. 이러한 방법들은 모델 계수를 축소시켜 과적합(overfitting)을 방지한다.
 
 - 행렬 분해(Matrix Factorization): 주성분 분석(PCA) 또는 특이값 분해(SVD)와 같은 방법들은 종종 고차원 데이터셋에서 차원을 먼저 축소함으로써 결측치를 대체하는 데 적응되어 사용된다.
-
 
 #### 빅데이터 환경에서의 결측 데이터
 
@@ -18344,7 +17968,6 @@ FIML(Full Information Maximum Likelihood):
 
 - 실시간 대체(Real-Time Imputation): 전자 상거래에서 클라우드 기반 솔루션은 추천 시스템이나 사기 탐지를 위한 실시간 대체를 가능하게 하여 원활한 사용자 경험을 보장한다.
 
-
 #### 윤리적 우려
 
 ##### 편향 증폭
@@ -18363,7 +17986,6 @@ FIML(Full Information Maximum Likelihood):
 
 - 윤리적 프레임워크: 유럽 연합의 GDPR이나 산업별 규약에서 제공하는 것과 같은 윤리적 가이드라인은 데이터 처리의 투명성 중요성을 강조한다.
 
-
 ### 결측 데이터 처리의 최신 동향
 
 #### 신경망 접근법의 발전
@@ -18374,13 +17996,13 @@ FIML(Full Information Maximum Likelihood):
 
 - 개요: 변분 오토인코더(VAEs)는 데이터를 잠재 공간(latent space)으로 인코딩하고 이를 재구성하여 재구성 중 결측치를 채우는 생성 모델(generative models)이다.
 
-- 장점: 
+- 장점:
 
  - 변수 간의 복잡하고 비선형적인 관계를 처리한다.
  - 고차원 데이터셋으로 확장 가능하다.
  - 불확실성을 반영하여 확률적 대체를 생성한다.
 
-- 응용: 
+- 응용:
 
  - 마케팅에서 VAEs는 계절적 및 인구 통계학적 변동을 고려하면서 결측된 고객 행동 데이터를 대체할 수 있다.
  - 금융에서 VAEs는 자산 간의 의존성을 모델링하여 결측된 주가 데이터를 대체하는 데 도움을 준다.
@@ -18389,16 +18011,15 @@ FIML(Full Information Maximum Likelihood):
 
 - 생성적 적대 신경망(Generative Adversarial Networks, GANs): GANs는 생성자(generator)와 판별자(discriminator)로 구성되며 생성자는 결측 데이터를 대체하고 판별자는 그 품질을 평가한다.
 
-- 장점: 
+- 장점:
 
  - 데이터 분포를 보존하고 과도한 평활화(over-smoothing)를 방지한다.
  - 복잡한 패턴이나 다봉(multi-modal) 분포를 가진 데이터셋의 대체에 적합하다.
 
-- 응용: 
+- 응용:
 
  - 의료 분야에서 GANs는 환자 프라이버시와 데이터 무결성을 보존하면서 결측된 환자 기록을 대체하는 데 사용되었다.
  - 소매업에서 GANs는 결측된 판매 데이터를 모델링하여 트렌드를 예측하고 재고를 최적화할 수 있다.
-
 
 #### 강화 학습과의 통합
 
@@ -18406,16 +18027,15 @@ FIML(Full Information Maximum Likelihood):
 
 - 마르코프 결정 과정(Markov Decision Processes, MDPs): RL은 결측 데이터 처리를 MDP로 모델링하며 여기서 행동(대체)은 보상(예측 또는 결정의 정확성)을 기반으로 최적화된다.
 
-- 능동적 대체(Active Imputation): 
+- 능동적 대체(Active Imputation):
 
  - RL은 다운스트림 작업에 가장 큰 영향을 미치는 결측 데이터 포인트를 우선 순위화하여 능동적으로 질의하는 데 사용할 수 있다.
  - 예시: 고객 이탈 예측에서 RL은 가치가 높은 고객 기록의 대체를 최적화할 수 있다.
 
-- 응용: 
+- 응용:
 
  - 재무 예측: RL 모델을 사용하여 결측된 거래 데이터를 동적으로 대체하고 포트폴리오 결정을 최적화한다.
  - 스마트 시티: RL 기반 모델은 트래픽 관리의 실시간 의사결정을 향상시키기 위해 결측된 센서 데이터를 처리한다.
-
 
 #### 결측 데이터를 위한 합성 데이터 생성
 
@@ -18423,43 +18043,41 @@ FIML(Full Information Maximum Likelihood):
 
 - 데이터 증강(Data Augmentation): 결측치가 있는 데이터셋을 증강하기 위해 합성 데이터를 생성하여 대체로 인해 도입되는 편향을 줄인다.
 
-- 기법: 
+- 기법:
 
  - 시뮬레이션: 몬테카를로 시뮬레이션은 관측된 분포에 기반하여 그럴듯한 데이터 포인트를 생성한다.
  - 생성 모델: GANs 및 VAEs는 기존 패턴과 일치하는 사실적인 합성 데이터를 생성한다.
 
-- 응용: 
+- 응용:
 
  - 사기 탐지에서, 합성 데이터셋은 결측치가 이상 탐지에 미치는 영향 사이의 균형을 맞춘다.
  - 보험에서, 합성 데이터는 불완전한 계약자 기록의 공백을 채워 가격 책정 모델을 지원한다.
-
 
 #### 연합 학습과 프라이버시 보존 대체
 
 연합 학습은 데이터 프라이버시를 보존하면서 협업 분석을 위한 방법으로 견인력을 얻었다.
 
-- 연합 대체(Federated Imputation): 
+- 연합 대체(Federated Imputation):
  - 분산형 대체 알고리즘은 탈중앙화된 데이터에서 작동하여 민감한 정보가 로컬에 남아 있도록 보장한다.
  - 예시: 병원들은 개별 기록을 공유하지 않고도 결측된 환자 데이터를 협력하여 대체한다.
-- 프라이버시 메커니즘: 
+- 프라이버시 메커니즘:
  - 차등 프라이버시(Differential privacy)는 대체된 값에 노이즈를 추가하여 개인 수준의 데이터를 보호한다.
  - 동형 암호화(Homomorphic encryption)는 암호화된 데이터에 대한 연산을 허용하여 대체 과정 전반에 걸쳐 프라이버시를 보장한다.
-- 응용: 
+- 응용:
  - 의료: 연합 학습을 통해 여러 클리닉에서 결측된 진단 데이터를 대체한다.
  - 은행: 금융 거래 데이터의 협업적 대체는 규정을 준수하면서 위험 모델링을 지원한다.
-
 
 #### 스트리밍 및 온라인 데이터 환경에서의 대체
 
 비즈니스와 기술에서 스트리밍 데이터의 사용이 증가함에 따라, 중단 없는 분석을 보장하기 위해 실시간 대체 방법이 요구된다.
 
-- 도전 과제: 
+- 도전 과제:
  - 데이터가 스트리밍으로 유입될 때 동적으로 대체가 이루어져야 한다.
  - 실시간 의사결정을 유지하기 위해 낮은 지연(low latency)과 높은 정확성이 필수적이다.
-- 기법: 
+- 기법:
  - 온라인 학습 알고리즘(Online Learning Algorithms): 새로운 데이터가 도착함에 따라 대체 모델을 점진적으로 업데이트한다.
  - 슬라이딩 윈도우 방식(Sliding Window Methods): 최근 데이터를 사용하여 실시간으로 결측치를 추정하고 대체한다.
-- 응용: 
+- 응용:
  - IoT 장치: 스마트 홈이나 산업용 모니터링을 위한 센서 네트워크에서의 대체는 데이터 전송 문제에도 불구하고 지속적인 작동을 보장한다.
  - 금융 시장: 스트리밍 대체 모델은 실시간 주가 피드(feeds)의 공백을 예측하고 채워 거래 알고리즘에 정보를 제공한다.
 
@@ -18490,14 +18108,14 @@ library(ggplot2)
 그림은 `airquality` 데이터에서 결측된 항목과 관측된 항목의 비율을 간략하게 보여준다.
 
 ```r
-## 결측 데이터 시각화
+# 결측 데이터 시각화
 vis_miss(airquality)
 ```
 
 그림은 업셋 플롯(upset plot)을 사용하여 `Solar`와 `Ozone` 간에 동시 발생하는 결측을 분류한다.
 
 ```r
-## 업셋 플롯을 사용한 결측 패턴
+# 업셋 플롯을 사용한 결측 패턴
 gg_miss_upset(airquality)
 ```
 
@@ -18509,10 +18127,10 @@ ggplot(airquality, aes(x, y)) +
   geom_miss_point() +
   facet_wrap(~ group)
 
-## 변수별 결측값
+# 변수별 결측값
 gg_miss_var(data, facet = group)
 
-## 요인과 관련된 결측
+# 요인과 관련된 결측
 gg_miss_fct(x = variable1, fct = variable2)
 ```
 
@@ -18543,10 +18161,10 @@ $$
 ```r
 library(missForest)
 
-## 데이터 불러오기
+# 데이터 불러오기
 data <- iris
 
-## 무작위로 10%의 결측값 생성
+# 무작위로 10%의 결측값 생성
 set.seed(1)
 iris.mis <- prodNA(iris, noNA = 0.1)
 
@@ -18560,11 +18178,11 @@ iris.mis <- subset(iris.mis, select = -c(Species))
 평균, 중앙값 또는 최빈값 대체는 단순하지만 흔히 사용되는 기법이다.
 
 ```r
-## 전체 데이터셋에 대한 대체
+# 전체 데이터셋에 대한 대체
 e1071::impute(iris.mis, what = "mean")        # 평균으로 대체
 e1071::impute(iris.mis, what = "median")      # 중앙값으로 대체
 
-## 변수별 대체
+# 변수별 대체
 Hmisc::impute(iris.mis$Sepal.Length, mean)    # 평균으로 대체
 Hmisc::impute(iris.mis$Sepal.Length, median)  # 중앙값으로 대체
 Hmisc::impute(iris.mis$Sepal.Length, 0)       # 특정 값으로 대체
@@ -18575,11 +18193,11 @@ Hmisc::impute(iris.mis$Sepal.Length, 0)       # 특정 값으로 대체
 예측값과 실제값을 비교하여 정확도를 확인할 수 있다.
 
 ```r
-## 예제 데이터
+# 예제 데이터
 actuals <- iris$Sepal.Width[is.na(iris.mis$Sepal.Width)]
 predicteds <- rep(mean(iris$Sepal.Width, na.rm = TRUE), length(actuals))
 
-## MLmetrics 패키지 사용
+# MLmetrics 패키지 사용
 library(MLmetrics)
 
 MAE(predicteds, actuals)
@@ -18602,7 +18220,7 @@ anyNA(knnOutput)  # 남은 결측값이 있는지 확인
 ```r
 actuals <- iris$Sepal.Width[is.na(iris.mis$Sepal.Width)]
 predicteds <- knnOutput[is.na(iris.mis$Sepal.Width), "Sepal.Width"]
-## MLmetrics 패키지 사용
+# MLmetrics 패키지 사용
 library(MLmetrics)
 
 MAE(predicteds, actuals)
@@ -18619,7 +18237,7 @@ KNN은 예측 정확도 측면에서 평균이나 중앙값 대체를 일반적�
 ```r
 library(rpart)
 
-## 범주형 변수에 대한 대체
+# 범주형 변수에 대한 대체
 class_mod <- rpart(
   Species ~ . - Sepal.Length,
   data = iris.mis.cat[!is.na(iris.mis.cat$Species), ],
@@ -18627,7 +18245,7 @@ class_mod <- rpart(
   na.action = na.omit
 )
 
-## 수치형 변수에 대한 대체
+# 수치형 변수에 대한 대체
 anova_mod <- rpart(
   Sepal.Width ~ . - Sepal.Length,
   data = iris.mis[!is.na(iris.mis$Sepal.Width), ],
@@ -18635,7 +18253,7 @@ anova_mod <- rpart(
   na.action = na.omit
 )
 
-## 예측
+# 예측
 species_pred <- predict(class_mod, iris.mis.cat[is.na(iris.mis.cat$Species), ])
 width_pred <- predict(anova_mod, iris.mis[is.na(iris.mis$Sepal.Width), ])
 ```
@@ -18666,7 +18284,7 @@ MICE는 데이터가 무작위 결측(MAR, Missing at Random)이라고 가정한
 - 비례 오즈 모형(Proportional Odds Model): 순서형 요인 변수용 (수준이 2개 이상).
 
 ```r
-## 패키지 로드
+# 패키지 로드
 library(mice)
 library(VIM)
 ```
@@ -18674,14 +18292,14 @@ library(VIM)
 그림은 결측값(NA)을 주입한 후 iris sepal 변수의 결측 데이터 패턴을 보여준다.
 
 ```r
-## 결측값 패턴 확인
+# 결측값 패턴 확인
 md.pattern(iris.mis, rotate.names = T)
 ```
 
 그림은 변수별 결측도를 보여주는 막대 차트와 관측치 수준 패턴의 행렬 플롯을 함께 보여준다.
 
 ```r
-## 결측값 플롯
+# 결측값 플롯
 aggr(
   iris.mis,
   col = c('navyblue', 'yellow'),
@@ -18697,7 +18315,7 @@ aggr(
 ##### 데이터 대체
 
 ```r
-## MICE를 이용한 다중 대체(Multiple Imputation) 수행
+# MICE를 이용한 다중 대체(Multiple Imputation) 수행
 imputed_Data <- mice(
   iris.mis,
   m = 5,             # 대체된 데이터셋 수
@@ -18710,21 +18328,21 @@ imputed_Data <- mice(
 대체된 데이터 평가
 
 ```r
-## 대체된 데이터의 요약
+# 대체된 데이터의 요약
 summary(imputed_Data)
 ```
 
 그림은 대체 품질을 진단하기 위해 각 대체된 데이터셋의 밀도를 관측된 분포와 겹쳐서 보여준다.
 
 ```r
-## 밀도 플롯: 대체된 값(빨간색)과 관측된 값(파란색) 비교
+# 밀도 플롯: 대체된 값(빨간색)과 관측된 값(파란색) 비교
 densityplot(imputed_Data)
 ```
 
 ##### 대체된 데이터 접근 및 사용
 
 ```r
-## 완전한 데이터셋에 접근
+# 완전한 데이터셋에 접근
 completeData1 <- mice::complete(imputed_Data, 1)  # 첫 번째로 대체된 데이터셋
 completeData2 <- mice::complete(imputed_Data, 2)  # 두 번째로 대체된 데이터셋
 ```
@@ -18732,19 +18350,19 @@ completeData2 <- mice::complete(imputed_Data, 2)  # 두 번째로 대체된 데�
 ##### 대체된 데이터셋을 이용한 회귀 모델
 
 ```r
-## 대체된 데이터셋을 사용하여 회귀 모델 적합
+# 대체된 데이터셋을 사용하여 회귀 모델 적합
 fit <-
   with(data = imputed_Data,
        exp = lm(Sepal.Width ~ Sepal.Length + Petal.Width))
 
-## 5개 모델의 결과 결합
+# 5개 모델의 결과 결합
 combine <- mice::pool(fit)
 summary(combine)
 ```
 
 #### Amelia
 
-Amelia는 대체를 위해 부트스트랩 기반 기댓값 최대화(Bootstrap-based Expectation Maximization, EMB) 알고리즘을 사용하므로, 더 빠르며 횡단면 및 시계열 데이터에 적합하다.
+Amelia는 대체를 위해 부트스트랩 기반 기댓값 최대화(Bootstrap-based Expectation Maximization, EMB) 알고리즘을 사용하므로 더 빠르며 횡단면 및 시계열 데이터에 적합하다.
 
 ##### 가정
 
@@ -18766,19 +18384,19 @@ Amelia는 대체를 위해 부트스트랩 기반 기댓값 최대화(Bootstrap-
 library(Amelia)
 data("iris")
 
-## 10%의 결측값 주입
+# 10%의 결측값 주입
 set.seed(123)
 iris.mis <- prodNA(iris, noNA = 0.1)
 
-## 컬럼 지정 및 Amelia 실행
+# 컬럼 지정 및 Amelia 실행
 amelia_fit <- amelia(
   iris.mis,
   m = 5,                      # 대체 횟수
   parallel = "multicore",     # 멀티코어 프로세싱 사용
   noms = "Species"            # 명목 변수)
 
-## 대체된 출력 결과에 접근
-## amelia_fit$imputations[[1]]
+# 대체된 출력 결과에 접근
+# amelia_fit$imputations[[1]]
 
 ```
 
@@ -18800,19 +18418,19 @@ missForest의 주요 특징
 ```r
 library(missForest)
 
-## 기본 파라미터를 사용하여 결측값 대체
+# 기본 파라미터를 사용하여 결측값 대체
 iris.imp <- missForest(iris.mis)
 
-## 대체된 값 확인
-## 대체된 데이터셋 보기
-## iris.imp$ximp
+# 대체된 값 확인
+# 대체된 데이터셋 보기
+# iris.imp$ximp
 ```
 
 ```r
-## OOB 오류 추정치
+# OOB 오류 추정치
 iris.imp$OOBerror
 
-## 오류 계산을 위해 대체된 데이터를 원본 데이터와 비교
+# 오류 계산을 위해 대체된 데이터를 원본 데이터와 비교
 iris.err <- mixError(iris.imp$ximp, iris.mis, iris)
 iris.err
 ```
@@ -18825,7 +18443,7 @@ Hmisc의 특징
 
 1. `impute()`: 평균, 중앙값 또는 임의의 값과 같이 사용자 정의 방법을 사용한 단순한 대체.
 
-2. `aregImpute()`: 
+2. `aregImpute()`:
 
  - 가법 회귀(additive regression), 부트스트랩, 예측 평균 매칭을 결합한다.
 
@@ -18842,23 +18460,23 @@ Hmisc의 특징
 ```r
 library(Hmisc)
 
-## 평균을 사용한 대체
+# 평균을 사용한 대체
 iris.mis$imputed_SepalLength <- with(iris.mis, impute(Sepal.Length, mean))
 
-## 임의의 값을 사용한 대체
+# 임의의 값을 사용한 대체
 iris.mis$imputed_SepalLength2 <- with(iris.mis, impute(Sepal.Length, 'random'))
 
-## aregImpute를 사용한 고급 대체
+# aregImpute를 사용한 고급 대체
 impute_arg <- aregImpute(
   ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width + Species,
   data = iris.mis,
   n.impute = 5
 )
 
-## 예측된 결측값에 대한 R-제곱(R-squared) 값 확인
+# 예측된 결측값에 대한 R-제곱(R-squared) 값 확인
 impute_arg
 
-## Sepal.Length에 대한 대체된 값에 접근
+# Sepal.Length에 대한 대체된 값에 접근
 impute_arg$imputed$Sepal.Length
 
 ```
@@ -18882,17 +18500,16 @@ mi의 특징
 ```r
 library(mi)
 
-## mi를 이용한 대체 수행
+# mi를 이용한 대체 수행
 mi_data <- mi(iris.mis, seed = 1)
 
-## 대체 과정 요약
+# 대체 과정 요약
 summary(mi_data)
 ```
 
 <!-- ========================================= -->
 <!-- Chapter: 14-model_specification.Rmd -->
 <!-- ========================================= -->
-
 
 ## 모형 명체 검정
 
@@ -18913,7 +18530,6 @@ summary(mi_data)
 <!-- Chapter: 15-variable-selection.Rmd -->
 <!-- ========================================= -->
 
-
 ## 변수 선택
 
 단서들로 가득 찬 핀보드 앞에 서 있는 탐정을 상상해 보라. 어떤 단서는 너무나 명백하지만 어떤 단서는 주의를 딴 데로 돌리는 함정(red herring)일 수 있다. 독자의 임무는 무엇일까? 바로 사건을 해결할 핵심 증거를 골라내는 것이다. 이것이 통계학에서 변수 선택(variable selection)의 본질이다. 즉, 데이터 이면의 본질적인 이야기를 가장 잘 밝혀낼 변수가 무엇인지 결정하는 작업이다. 이는 단순한 기계적 작업이 결코 아니며 분석 목표, 도메인 통찰, 데이터의 현실적 특성, 계산 가능성을 조화롭게 융합해야 하는 매우 중요한 균형 잡기 과정이다.
@@ -18930,14 +18546,13 @@ summary(mi_data)
 <!-- Chapter: 16-hypothesis.Rmd -->
 <!-- ========================================= -->
 
-
 ## 가설 검정
 
 가설 검정(Hypothesis testing)은 경제학, 금융학, 심리학 등 다양한 학문 분야에서 널리 활용되는 통계적 추론의 핵심 기둥 중 하나이다. 연구자들은 표본 데이터를 바탕으로 모집단 모수에 대한 결론을 도출하기 위해 가설 검정을 적용한다. 이 과정의 중심에는 *p-값(p-value)*이라는 개념이 있으며 이는 귀무가설이 참일 때 관측된 데이터(또는 이보다 더 극단적인 데이터)가 나타날 가능성이 얼마나 희박한지를 정량화하는 데 도움을 준다.
 
 그러나 특히 빅데이터 시대에 접어들며 데이터 수집이 더욱 쉬워지고 저렴해짐에 따라, *대규모 표본 크기*(큰 $n$)가 통계적으로 유의하지만 실질적으로는 무시할 수 있을 정도로 작은 효과를 유의한 것으로 발견할 가능성을 부풀릴 수 있다는 인식이 커지고 있다. 게다가 이는 연구자가 통상적인 유의수준(흔히 $p < .05$)에 도달하는 (때로는 매우 미미한) 효과를 찾을 때까지 수많은 검정을 실행하거나 유연한 분석 방식을 채택하는 "p-값 해킹(p-hacking)"으로 이어질 수 있다.
 
-### 다중 비교와 위발견율 
+### 다중 비교와 위발견율
 
 단일 가설 검정은 귀무가설이 참일 때 거짓 기각(false rejection, 1종 오류)이 발생할 확률이 사전에 설정한 유의수준 $\alpha$와 같도록 보정된다. 문제는 현대 실증 연구의 표준 관행처럼 한 번에 수많은 가설을 동시에 검정할 때 시작된다. 수십 개의 회귀계수를 포함하는 회귀분석, 수천 개의 유전자를 스캐닝하는 유전체학 연구, 수백 개의 지표를 평가하는 A/B 테스트 플랫폼, 또는 수많은 하위 집단으로 데이터를 나누어 분석하는 이질적 처치효과(heterogeneous treatment effect) 분석 등이 그 예이다. 각 검정은 고유한 위양성(false positive) 확률을 수반하며 이러한 확률들은 검정 횟수가 늘어남에 따라 누적된다.
 
@@ -18961,13 +18576,13 @@ holm1979simple 의 홀름 단계적 하향(Holm's step-down) 절차는 본페로
 
 가정이 BH에 비해 너무 약하고 검정 간의 의존성을 알 수 없거나 음의 상관관계가 존재할 가능성이 있는 경우에는 벤자미니-예쿠티엘리(BY, Benjamini-Yekutieli) 절차 (benjamini2001control)를 적용한다. 이 방법은 동일한 단계적 상향 논리를 사용하지만 임계값을 $m$번째 조화수(harmonic number)인 $c(m) = \sum_{i=1}^{m} 1/i$ 인수로 축소하여 $p_{(k)}$를 $\frac{k}{m \, c(m)} q$와 비교한다. 이는 *임의의* 의존성 구조 하에서도 FDR 제어를 보장하지만 $c(m)$이 $\ln m$에 비례하여 증가하므로 눈에 띄게 더 보수적이라는 대가를 치르ㄴ다. 상관관계 구조에 대해 아무것도 가정할 수 없고 명목 FDR을 초과했을 때의 결과가 심각한 상황에서는 BY가 안전한 선택이다.
 
-상당수의 귀무가설이 실제로 거짓인 일반적인 상황에서, BH는 임계값을 설정할 때 모든 $m$개의 귀무가설이 참이라고 암묵적으로 가정하기 때문에 검정력을 온전히 활용하지 못한다. 적응형(Adaptive) 절차는 먼저 참인 귀무가설의 수 $m_0$를 추정한 다음, $m$ 대신 $\widehat{m}_0$를 사용하여 BH 규칙을 적용함으로써 임계값을 완화한다. 벤자미니-크리거-예쿠티엘리(BKY, Benjamini-Krieger-Yekutieli) 2단계 선형 단계적 상향 절차 (benjamini2006adaptive)가 정확히가 방식을 따른다. 첫 번째 BH 패스에서 기각 수를 기반으로 참인 귀무가설의 비율을 추정하고 두 번째 패스에서 해당 추정치를 활용하여 검정력을 높인다. BKY는 BH와 동일한 독립성 또는 PRDS 가정을 필요로 하지만 균일하게 더 강력하므로, 이러한 가정이 타당하고 실제 효과가 존재하는 비율이 상당할 것으로 예상될 때 매력적인 기본 선택지이다.
+상당수의 귀무가설이 실제로 거짓인 일반적인 상황에서, BH는 임계값을 설정할 때 모든 $m$개의 귀무가설이 참이라고 암묵적으로 가정하기 때문에 검정력을 온전히 활용하지 못한다. 적응형(Adaptive) 절차는 먼저 참인 귀무가설의 수 $m_0$를 추정한 다음, $m$ 대신 $\widehat{m}_0$를 사용하여 BH 규칙을 적용함으로써 임계값을 완화한다. 벤자미니-크리거-예쿠티엘리(BKY, Benjamini-Krieger-Yekutieli) 2단계 선형 단계적 상향 절차 (benjamini2006adaptive)가 정확히가 방식을 따른다. 첫 번째 BH 패스에서 기각 수를 기반으로 참인 귀무가설의 비율을 추정하고 두 번째 패스에서 해당 추정치를 활용하여 검정력을 높인다. BKY는 BH와 동일한 독립성 또는 PRDS 가정을 필요로 하지만 균일하게 더 강력하므로 이러한 가정이 타당하고 실제 효과가 존재하는 비율이 상당할 것으로 예상될 때 매력적인 기본 선택지이다.
 
-이 세 가지 FDR 방법은 가정 사다리(assumption ladder)를 형성한다. BKY는 독립성 또는 PRDS를 가정하고 참인 귀무가설의 비율을 적응적으로 추정하여 가장 높은 검정력을 제공하므로, 이러한 가정이 성립하고 실제 효과가 많을 것으로 예상될 때 사용한다. BH는 적응 단계 없이 동일한 독립성 또는 PRDS 조건을 가정하며 대부분의 독자와 심사자가 기대하는 널리 확립된 표준이다. BY는 의존성에 대해 아무런 가정도 하지 않으므로 가장 보수적이며 검정 간 상관관계를 알 수 없거나 음의 상관관계가 있을 수 있는 상황을 위해 남겨두어야 한다. 사다리 아래로 내려갈수록 강건성(robustness)을 얻는 대신 검정력(power)을 대가로 지불하게 된다.
+이 세 가지 FDR 방법은 가정 사다리(assumption ladder)를 형성한다. BKY는 독립성 또는 PRDS를 가정하고 참인 귀무가설의 비율을 적응적으로 추정하여 가장 높은 검정력을 제공하므로 이러한 가정이 성립하고 실제 효과가 많을 것으로 예상될 때 사용한다. BH는 적응 단계 없이 동일한 독립성 또는 PRDS 조건을 가정하며 대부분의 독자와 심사자가 기대하는 널리 확립된 표준이다. BY는 의존성에 대해 아무런 가정도 하지 않으므로 가장 보수적이며 검정 간 상관관계를 알 수 없거나 음의 상관관계가 있을 수 있는 상황을 위해 남겨두어야 한다. 사다리 아래로 내려갈수록 강건성(robustness)을 얻는 대신 검정력(power)을 대가로 지불하게 된다.
 
 #### q-값
 
-q-값(q-value)은 p-값이 검정별 오류율을 부여하는 것과 동일한 방식으로 각 개별 검정에 FDR 해석을 부여한다. 특정 발견의 q-값은 대략적으로 해당 발견이 유의한 발견으로 선언될 수 있는 최소 FDR 수준을 의미하므로, p-값에 대응하는 FDR 상응물이다 (storey2003positive). q-값을 보고하면 독자가 단일 임계값에 얽매이지 않고 사후에 자신의 위발견 허용 수준을 직접 선택할 수 있으며 이는 유전체학 소프트웨어에서 FDR 분석의 표준 출력 형식이다. 다른 모든 추정치와 마찬가지로 q-값 자체도 표본 변동성의 영향을 받으며 유한 표본에서 실제 FDR을 과소평가할 수 있으므로, 절대적인 보장이라기보다는 하나의 추정치로 이해해야 한다.
+q-값(q-value)은 p-값이 검정별 오류율을 부여하는 것과 동일한 방식으로 각 개별 검정에 FDR 해석을 부여한다. 특정 발견의 q-값은 대략적으로 해당 발견이 유의한 발견으로 선언될 수 있는 최소 FDR 수준을 의미하므로 p-값에 대응하는 FDR 상응물이다 (storey2003positive). q-값을 보고하면 독자가 단일 임계값에 얽매이지 않고 사후에 자신의 위발견 허용 수준을 직접 선택할 수 있으며 이는 유전체학 소프트웨어에서 FDR 분석의 표준 출력 형식이다. 다른 모든 추정치와 마찬가지로 q-값 자체도 표본 변동성의 영향을 받으며 유한 표본에서 실제 FDR을 과소평가할 수 있으므로 절대적인 보장이라기보다는 하나의 추정치로 이해해야 한다.
 
 #### FWER과 FDR 간의 선택
 
@@ -18992,7 +18607,7 @@ mu      <- 3
 is_null <- c(rep(FALSE, m_true), rep(TRUE, m - m_true))
 z       <- rnorm(m, mean = ifelse(is_null, 0, mu))
 
-## 표준정규분포로부터 양측 p-값을 계산합니다.
+# 표준정규분포로부터 양측 p-값을 계산합니다.
 p <- 2 * pnorm(-abs(z))
 
 methods <- c("bonferroni", "holm", "BH", "BY")
@@ -19021,8 +18636,7 @@ summary_table
 <!-- Chapter: 17-marginal-effect.Rmd -->
 <!-- ========================================= -->
 
-
-## 한계효과 
+## 한계효과
 
 한계효과(Marginal effects)는 특히 설명변수가 결과변수에 미치는 영향을 분석할 때 회귀 모형을 해석하는 데 핵심적인 역할을 한다. 한계효과는 독립변수의 미세한 변화가 종속변수에 어떤 영향을 미치는지에 대한 정확한 척도를 제공한다.
 
@@ -19032,7 +18646,6 @@ summary_table
 <!-- Chapter: 18-moderation.Rmd -->
 <!-- ========================================= -->
 
-
 ## 조절효과 분석
 
 조절효과 분석(Moderation analysis)은 두 변수 간의 관계가 제3의 변수 값에 따라 달라지는 상호작용 효과(interaction effects)를 이해하는 데 필수적이다. 본 장에서는 실제 사례를 통해가 개념을 소개한다. 일반적인 조절의 유형(이진형, 연속형, 위계형)을 개괄한 후, 조절변수(moderators), 초점 예측변수(focal predictors), 조건부 효과(conditional effects)를 포함한 핵심 용어를 살펴본다. 또한 고전적인 조절 모형을 다루고 회귀분석에서의 상호작용항을 소개한다. 이후 절에서는 이원 상호작용(two-way interactions) 및 삼원 상호작용(three-way interactions)을 심도 있게 다루며 명체화(specification), 추정(estimation), 해석(interpretation)에 대한 상세한 가이드를 제공한다. 상호작용 도표(interaction plots)와 한계효과 시각화를 활용하여 상호작용 효과를 탐색하는 시각적 방법을 강조한다. 본 장을 통해 독자는 상호작용 효과를 올바르게 모형화할 뿐만 아니라 비전문가 이해관계자에게도 이를 명확하게 전달할 수 있는 역량을 갖추게 된다.
@@ -19040,7 +18653,6 @@ summary_table
 <!-- ========================================= -->
 <!-- Chapter: 19-mediation.Rmd -->
 <!-- ========================================= -->
-
 
 ## 매개효과 분석
 
@@ -19105,7 +18717,6 @@ $$
 2. 로지스틱 회귀 (근사치만 성립)
 3. 다층 모델 (Multilevel Models) (bauer2006conceptualizing)
 
-
 매개효과 측정 방법
 
 간접효과($ab$)를 정량화하는 몇 가지 접근법이 존재한다:
@@ -19122,7 +18733,6 @@ $$
  $$c - c'$$\
  개념상 곱셈법과 유사하지만 소표본에서는 정밀도가 떨어진다.
 
-
 #### 선형 매개 모델의 가정
 
 유효한 매개분석을 위해서는 다음 가정들이 성립해야 한다:
@@ -19130,7 +18740,6 @@ $$
 1. $X-Y$, $X-M$, $M-Y$ 사이에 측정되지 않은 교란요인(Unmeasured Confounders)이 없어야 함.
 2. 역인과관계(Reverse Causality) 부재: $X$는 $M-Y$ 관계에도 영향을 미치는 교란요인($C$)의 영향을 받지 않아야 함.
 3. 측정 신뢰도(Measurement Reliability): $M$은 측정 오차 없이 측정되어야 함 (오차가 있는 경우 변수오차 모델(Errors-in-variables Models) 고려).
-
 
 매개 단계별 회귀 방정식
 
@@ -19166,7 +18775,6 @@ $$
 
 : 매개분석 결과의 해석
 
-
 매개효과 검정 방법
 
 간접효과($ab$)가 유의한지 평가하기 위한 여러 통계적 검정 방법이 존재한다:
@@ -19181,18 +18789,15 @@ $$
  - 정규성을 가정하지 않음.
  - 중소 규모 표본에 적극 권장됨.
 
-
 #### 추가 고려사항
 
 - 근위 매개(Proximal Mediation, 경로 $a$가 경로 $b$보다 큰 경우)는 다중공선성을 유발하고 통계적 검정력을 낮출 수 있다. 반면 원위 매개(Distal Mediation, 경로 $b$가 경로 $a$보다 큰 경우)는 검정력을 극대화하는 경향이 있다. 실제로 $b$가 $a$보다 약간 더 큰 약간의 원위 매개는 매개분석에서 검정력의 이상적인 균형을 이루는 경우가 많다 (hoyle1999statistical).
 - 직접효과($c$ 및 $c'$)에 대한 검정은 일반적으로 간접효과($ab$)에 대한 검정보다 검정력이 낮다. 그 결과 직접효과($c$)가 유의하지 않더라도 간접효과($ab$)는 통계적으로 유의할 수 있다. 이러한 상황은 "완전 매개"를 나타내는 것처럼 보일 수 있지만 $X$와 $Y$ 사이의 통계적으로 유의한 직접효과(즉 $c'$)의 부재가 다른 가능성을 결정적으로 배제하는 것은 아니다 (kenny2014power).
-- $ab$를 검정하는 것은 본질적으로 두 검정을 결합하는 것이므로, $c'$만을 단독으로 검정하는 것보다 검정력 면에서 이점이 있다. 그러나 적절한 표본 크기와 검정력의 중요성을 고려할 때, 비유의한 $c'$만을 유일한 기준으로 삼아 완전 매개를 주장하는 것은 신중해야 한다. 실제로 hayes2013relative 는 특히 부분 매개가 여전히 존재할 수 있는 상황에서 비유의한 $c'$에만 기반하여 완전 매개를 주장하는 것을 피할 것을 권장한다.
-
+- $ab$를 검정하는 것은 본질적으로 두 검정을 결합하는 것이므로 $c'$만을 단독으로 검정하는 것보다 검정력 면에서 이점이 있다. 그러나 적절한 표본 크기와 검정력의 중요성을 고려할 때, 비유의한 $c'$만을 유일한 기준으로 삼아 완전 매개를 주장하는 것은 신중해야 한다. 실제로 hayes2013relative 는 특히 부분 매개가 여전히 존재할 수 있는 상황에서 비유의한 $c'$에만 기반하여 완전 매개를 주장하는 것을 피할 것을 권장한다.
 
 #### 매개분석의 기본 가정
 
 유효한 매개분석을 위해서는 몇 가지 핵심 가정이 충족되어야 하며 이는 인과 방향(Causal Direction), 상호작용 효과(Interaction Effects), 측정 신뢰도(Measurement Reliability), 교란 통제(Confounding Control)로 분류할 수 있다.
-
 
 ##### 인과 방향
 
@@ -19206,7 +18811,6 @@ $$
 
  - smith1982beliefs 는 $M$과 $Y$를 서로에 대한 잠재적 매개변수로 취급할 것을 제안하며 인과 효과의 교차 오염을 방지하기 위해 각각에 대해 구별되는 별도의 도구변수가 필요하다고 설명한다.
 
-
 매개분석에서의 상호작용 효과
 
 - $Y$를 예측할 때 $M$이 $X$와 상호작용한다면, $M$은 매개변수인 동시에 조절변수(Moderator)가 된다 (baron1986moderator).
@@ -19214,7 +18818,6 @@ $$
 - 가능한 조절효과를 반영하기 위해 모델에 상호작용 항 $X \times M$을 항상 포함해야 한다.
 
 - 매개 모델에서 이러한 상호작용을 해석하는 방법은 조절된 매개(Moderated Mediation) 분석을 위한 프레임워크를 제공하는 (vanderweele2015explanation)를 참조하시기 바란다.
-
 
 ##### 신뢰도
 
@@ -19239,7 +18842,6 @@ $$
  - 비표준화 변수의 경우 편향이 발생하지 않는다.
  - 표준화 변수의 경우 감쇠 편향(오차 분산으로 인해 효과 크기 축소)이 발생한다.
 
-
 ##### 매개분석에서의 교란요인
 
 누락 변수 편향(Omitted Variable Bias)은 세 가지 핵심 관계($X \to Y$, $X \to M$, $M \to Y$) 중 어느 것이든 왜곡할 수 있다. 교란을 해결하려면 설계 기반 전략이나 통계적 전략이 필요하다.
@@ -19261,11 +18863,9 @@ $$
  - 이 가정은 통계적으로 공식 검정할 수 없지만 민감도 분석(Sensitivity Analysis)을 통해 강건성을 평가할 수 있다.
  - 매개 모델에서 IPW를 구현하는 R 코드는 [Heiss](https://www.andrewheiss.com/blog/2020/12/01/ipw-binary-continuous/)를 참조하라.
 
-
 #### 간접효과 검정
 
 간접효과($ab$)를 검정하는 것은 매개분석에서 매우 중요하다. 여러 방법이 존재하며 각 방법마다 장단점이 있다.
-
 
 ##### 소벨 검정 (델타 방법)
 
@@ -19302,12 +18902,11 @@ library(bda)
 library(mediation)
 data("boundsdata")
 
-## 매개효과에 대한 소벨 검정 (Sobel Test for Mediation)
+# 매개효과에 대한 소벨 검정 (Sobel Test for Mediation)
 bda::mediation.test(boundsdata$med, boundsdata$ttt, boundsdata$out) |>
     tibble::rownames_to_column() |>
     causalverse::nice_tab(2)
 ```
-
 
 ##### 동시 유의성 검정
 
@@ -19316,7 +18915,6 @@ bda::mediation.test(boundsdata$med, boundsdata$ttt, boundsdata$out) |>
 - 붓스트랩과 유사한 성능을 보인다 (hayes2013relative).
 - 비정규성에는 더 강건하지만 이분산성(Heteroscedasticity)에 민감할 수 있다 (fossum2023use).
 - 신뢰구간을 제공하지 않아 효과 크기 해석이 어렵다.
-
 
 ##### 붓스트랩 (권장 방법)
 
@@ -19336,7 +18934,7 @@ bda::mediation.test(boundsdata$med, boundsdata$ttt, boundsdata$out) |>
 - 원시 데이터 없이도 여러 연구에서 얻은 $a, b, var(a), var(b), cov(a,b)$만을 사용하여 붓스트랩을 적용할 수 있다.
 
 ```r
-## 매개효과를 위한 메타분석적 붓스트랩 (Meta-Analytic Bootstrapping for Mediation)
+# 매개효과를 위한 메타분석적 붓스트랩 (Meta-Analytic Bootstrapping for Mediation)
 library(causalverse)
 
 result <- causalverse::med_ind(
@@ -19357,7 +18955,7 @@ result$plot
 ```r
 library(DiagrammeR)
 
-## 단순 처치-결과 모델
+# 단순 처치-결과 모델
 grViz("
 digraph {
   graph []
@@ -19369,7 +18967,7 @@ digraph {
   { rank = same; X; Y }
 }")
 
-## 도구변수를 포함한 매개 모델
+# 도구변수를 포함한 매개 모델
 grViz("
 digraph {
   graph []
@@ -19396,16 +18994,16 @@ library(fixest)
 
 data("boundsdata")
 
-## 1단계: 총효과 (c)
+# 1단계: 총효과 (c)
 out1 <- feols(out ~ ttt, data = boundsdata)
 
-## 2단계: 간접효과 (a)
+# 2단계: 간접효과 (a)
 out2 <- feols(med ~ ttt, data = boundsdata)
 
-## 3단계: 직접효과 및 간접효과 (c' 및 b)
+# 3단계: 직접효과 및 간접효과 (c' 및 b)
 out3 <- feols(out ~ med + ttt, data = boundsdata)
 
-## 매개 비율 (Proportion of Mediation)
+# 매개 비율 (Proportion of Mediation)
 coef(out2)['ttt'] * coef(out3)['med'] / coef(out1)['ttt'] * 100
 ```
 
@@ -19415,7 +19013,7 @@ coef(out2)['ttt'] * coef(out3)['med'] / coef(out1)['ttt'] * 100
 library(boot)
 set.seed(1)
 
-## 붓스트랩 함수 정의
+# 붓스트랩 함수 정의
 mediation_fn <- function(data, i) {
     df <- data[i,]
     
@@ -19433,17 +19031,17 @@ mediation_fn <- function(data, i) {
     return(c(ind_ef, total_ef))
 }
 
-## 붓스트랩 수행
+# 붓스트랩 수행
 boot_med <- boot(boundsdata, mediation_fn, R = 100, parallel = "multicore", ncpus = 2)
 boot_med 
 
-## 요약 및 신뢰구간
+# 요약 및 신뢰구간
 summary(boot_med) |> causalverse::nice_tab()
 
-## 신뢰구간 (백분위수 붓스트랩 권장)
+# 신뢰구간 (백분위수 붓스트랩 권장)
 boot.ci(boot_med, type = c("norm", "perc"))
 
-## 점추정치 (간접효과 및 총효과)
+# 점추정치 (간접효과 및 총효과)
 colMeans(boot_med$t)
 
 ```
@@ -19462,7 +19060,7 @@ library(robmed)
 ```r
 library(pwr2ppl)
 
-## 간접효과(ab 경로)에 대한 검정력 분석
+# 간접효과(ab 경로)에 대한 검정력 분석
 medjs(
     rx1m1 = .3,  # 상관관계: X → M (경로 a)
     rx1y  = .1,  # 상관관계: X → Y (경로 c')
@@ -19490,7 +19088,6 @@ medjs(
 
 어떤 경우에는 단일 매개변수($M$)가 $X$가 $Y$에 미치는 간접효과를 완전히 포착하지 못할 수 있다. 다중 매개 모델은 둘 이상의 매개변수를 포함하여 전통적 매개분석을 확장함으로써, 여러 경로가 결과에 어떻게 기여하는지 분석할 수 있도록 한다.
 
-
 다중 매개 모델을 처리하는 여러 R 패키지가 있다:
 
 - manymome: 다중 매개 모형화를 위한 유연한 패키지.
@@ -19517,11 +19114,11 @@ library(mma)
 다중 매개를 검정하기 위해 먼저 두 매개변수($M_1$ 및 $M_2$)가 결과($Y$)에 기여하는 데이터를 시뮬레이션한다.
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(MASS)  # mvrnorm (상관된 오차 생성용)
 library(lavaan)
 
-## 가상 데이터 생성 함수
+# 가상 데이터 생성 함수
 generate_data <- function(n = 10000, a1 = 0.5, a2 = -0.35, 
                           b1 = 0.7, b2 = 0.48, 
                           corr = TRUE, correlation_value = 0.7) {
@@ -19549,10 +19146,10 @@ generate_data <- function(n = 10000, a1 = 0.5, a2 = -0.35,
 1. 상관된 매개변수를 올바르게 모형화하기
 
 ```r
-## 상관된 매개변수를 포함하는 데이터 생성
+# 상관된 매개변수를 포함하는 데이터 생성
 Data_corr <- generate_data(n = 10000, corr = TRUE, correlation_value = 0.7)
 
-## 다중 매개를 위한 SEM 모델 정의
+# 다중 매개를 위한 SEM 모델 정의
 model_corr <- '
   Y ~ b1 * M1 + b2 * M2 + c * X
   M1 ~ a1 * X
@@ -19560,27 +19157,27 @@ model_corr <- '
   M1 ~~ M2  # 상관된 매개변수 (상관관계를 올바르게 모형화)
 '
 
-## SEM 모델 적합
+# SEM 모델 적합
 fit_corr <- sem(model_corr, data = Data_corr)
 
-## 모수 추정치 추출
+# 모수 추정치 추출
 parameterEstimates(fit_corr)[, c("lhs", "rhs", "est", "se", "pvalue")]
 ```
 
 2. 매개변수 간 상관관계를 무시하고 잘못 모형화하기
 
 ```r
-## 매개변수 간 상관관계를 모형화하지 않은 SEM 모델 정의
+# 매개변수 간 상관관계를 모형화하지 않은 SEM 모델 정의
 model_uncorr <- '
   Y ~ b1 * M1 + b2 * M2 + c * X
   M1 ~ a1 * X
   M2 ~ a2 * X
 '
 
-## 잘못된 모델 적합
+# 잘못된 모델 적합
 fit_uncorr <- sem(model_uncorr, data = Data_corr)
 
-## 모수 추정치 비교
+# 모수 추정치 비교
 parameterEstimates(fit_uncorr)[, c("lhs", "rhs", "est", "se", "pvalue")]
 
 ```
@@ -19590,12 +19187,12 @@ parameterEstimates(fit_uncorr)[, c("lhs", "rhs", "est", "se", "pvalue")]
 상관관계를 모형화하는 것이 중요한지 확인하기 위해 AIC와 RMSEA를 비교한다.
 
 ```r
-## 모델 적합도 통계량 추출
+# 모델 적합도 통계량 추출
 fit_measures <- function(fit) {
   fitMeasures(fit, c("aic", "bic", "rmsea", "chisq"))
 }
 
-## 모델 적합도 비교
+# 모델 적합도 비교
 fit_measures(fit_corr)  # 올바른 모델 (상관된 매개변수)
 fit_measures(fit_uncorr)  # 잘못된 모델 (상관관계 무시)
 ```
@@ -19615,18 +19212,18 @@ fit_measures(fit_uncorr)  # 잘못된 모델 (상관관계 무시)
 3. 총효과(Total Effect): 직접효과와 간접효과의 합.
 
 ```r
-## 간접효과 및 직접효과 추출
+# 간접효과 및 직접효과 추출
 parameterEstimates(fit_corr, standardized = TRUE)
 ```
 
 $c'$가 감소하지만 여전히 유의하다면 부분 매개가 존재한다. $c' \approx 0$이면 완전 매개를 나타낸다.
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(MASS)  # mvrnorm용
 library(lavaan)
 
-## 매개변수에 대해 올바르게 상관된 오차를 갖는 가상 데이터 생성 함수
+# 매개변수에 대해 올바르게 상관된 오차를 갖는 가상 데이터 생성 함수
 generate_data <-
   function(n = 10000,
            a1 = 0.5,
@@ -19653,10 +19250,10 @@ generate_data <-
     data.frame(X = X, M1 = M1, M2 = M2, Y = Y)
 }
 
-## 비교를 위한 참값 (Ground truth)
+# 비교를 위한 참값 (Ground truth)
 ground_truth <- data.frame(Parameter = c("b1", "b2"), GroundTruth = c(0.7, 0.48))
 
-## 주요 추정치, 표준오차 및 모델 적합도를 추출하는 함수
+# 주요 추정치, 표준오차 및 모델 적합도를 추출하는 함수
 extract_estimates_b1_b2 <- function(fit) {
     estimates <- parameterEstimates(fit)
     estimates <- estimates[estimates$lhs == "Y" & estimates$rhs %in% c("M1", "M2"), c("rhs", "est", "se")]
@@ -19666,7 +19263,7 @@ extract_estimates_b1_b2 <- function(fit) {
     return(list(estimates = estimates, fit_stats = fit_stats))
 }
 
-## 사례 1: 매개변수의 오차가 상관됨 (올바르게 모형화됨)
+# 사례 1: 매개변수의 오차가 상관됨 (올바르게 모형화됨)
 Data_corr <- generate_data(n = 10000, corr = TRUE, correlation_value = 0.7)
 model_corr <- '
   Y ~ b1 * M1 + b2 * M2 + c * X
@@ -19677,7 +19274,7 @@ model_corr <- '
 fit_corr <- sem(model = model_corr, data = Data_corr)
 results_corr <- extract_estimates_b1_b2(fit_corr)
 
-## 사례 2: 매개변수의 오차가 상관되지 않음 (올바르게 모형화됨)
+# 사례 2: 매개변수의 오차가 상관되지 않음 (올바르게 모형화됨)
 Data_uncorr <- generate_data(n = 10000, corr = FALSE)
 model_uncorr <- '
   Y ~ b1 * M1 + b2 * M2 + c * X
@@ -19687,15 +19284,15 @@ model_uncorr <- '
 fit_uncorr <- sem(model = model_uncorr, data = Data_uncorr)
 results_uncorr <- extract_estimates_b1_b2(fit_uncorr)
 
-## 사례 3: 오차가 상관되어 있으나 상관관계를 모형화하지 않음
+# 사례 3: 오차가 상관되어 있으나 상관관계를 모형화하지 않음
 fit_corr_incorrect <- sem(model = model_uncorr, data = Data_corr)
 results_corr_incorrect <- extract_estimates_b1_b2(fit_corr_incorrect)
 
-## 사례 4: 오차가 상관되어 있지 않으나 상관관계를 모형화함
+# 사례 4: 오차가 상관되어 있지 않으나 상관관계를 모형화함
 fit_uncorr_incorrect <- sem(model = model_corr, data = Data_uncorr)
 results_uncorr_incorrect <- extract_estimates_b1_b2(fit_uncorr_incorrect)
 
-## 비교를 위해 모든 추정치 결합
+# 비교를 위해 모든 추정치 결합
 estimates_combined <- list(
     "Correlated (Correct)" = results_corr$estimates,
     "Uncorrelated (Correct)" = results_uncorr$estimates,
@@ -19703,20 +19300,20 @@ estimates_combined <- list(
     "Uncorrelated (Incorrect)" = results_uncorr_incorrect$estimates
 )
 
-## 모두 단일 테이블로 결합
+# 모두 단일 테이블로 결합
 comparison_table <- do.call(rbind, lapply(names(estimates_combined), function(case) {
     df <- estimates_combined[[case]]
     df$Case <- case
     df
 }))
 
-## 최종 비교를 위해 참값과 병합
+# 최종 비교를 위해 참값과 병합
 comparison_table <- merge(comparison_table, ground_truth, by = "Parameter")
 
-## 비교 테이블 출력
+# 비교 테이블 출력
 comparison_table
 
-## 각 사례별 모델 적합도 통계량 출력
+# 각 사례별 모델 적합도 통계량 출력
 fit_stats_combined <- list(
     "Correlated (Correct)" = results_corr$fit_stats,
     "Uncorrelated (Correct)" = results_uncorr$fit_stats,
@@ -19734,33 +19331,31 @@ fit_stats_combined
 PROCESS (SPSS/R) 예제는 다음을 참조하라:\
 [Process Mediation with Multiple Treatments](https://core.ecu.edu/wuenschk/MV/multReg/Mediation_Multicategorical.pdf).
 
-
 ### 인과추론 관점의 매개효과 분석
 
 전통적인 매개 모델은 회귀 기반 추정치가 유효한 인과추론을 제공한다고 가정한다. 그러나 인과 매개분석(Causal Mediation Analysis, CMA)은 잠재적 결과(Potential Outcomes)와 반사실(Counterfactuals)의 관점에서 매개효과를 명시적으로 정의함으로써 전통적 모델을 확장한다.
 
-
-#### 예제: 전통적 매개분석 
+#### 예제: 전통적 매개분석
 
 먼저 고전적인 3단계 매개 접근법으로 시작한다.
 
 ```r
-## 데이터 로드
+# 데이터 로드
 myData <- read.csv("data/mediationData.csv")
 
-## 1단계 (총효과: X → Y) [더 이상 필수가 아님]
+# 1단계 (총효과: X → Y) [더 이상 필수가 아님]
 model.0 <- lm(Y ~ X, data = myData)
 summary(model.0)
 
-## 2단계 (X가 M에 미치는 효과)
+# 2단계 (X가 M에 미치는 효과)
 model.M <- lm(M ~ X, data = myData)
 summary(model.M)
 
-## 3단계 (X를 통제한 상태에서 M이 Y에 미치는 효과)
+# 3단계 (X를 통제한 상태에서 M이 Y에 미치는 효과)
 model.Y <- lm(Y ~ X + M, data = myData)
 summary(model.Y)
 
-## 4단계: ACME를 위한 붓스트랩
+# 4단계: ACME를 위한 붓스트랩
 library(mediation)
 results <-
     mediate(
@@ -19868,11 +19463,11 @@ library(mediation)
 set.seed(2014)
 data("framing", package = "mediation")
 
-## 1단계: 매개변수 모델 적합 (M ~ T, X)
+# 1단계: 매개변수 모델 적합 (M ~ T, X)
 med.fit <-
     lm(emo ~ treat + age + educ + gender + income, data = framing)
 
-## 2단계: 결과변수 모델 적합 (Y ~ M, T, X)
+# 2단계: 결과변수 모델 적합 (Y ~ M, T, X)
 out.fit <-
     glm(
         cong_mesg ~ emo + treat + age + educ + gender + income,
@@ -19880,7 +19475,7 @@ out.fit <-
         family = binomial("probit")
     )
 
-## 3단계: 인과 매개분석 (준베이지안 방식)
+# 3단계: 인과 매개분석 (준베이지안 방식)
 med.out <-
     mediate(
         med.fit,
@@ -19936,13 +19531,13 @@ summary(med.out)
 test.TMint(med.out, conf.level = .95)  # 상호작용 효과 검정
 ```
 
-순차적 무시가능성은 검정할 수 없으므로, 측정되지 않은 교란요인이 ACME 추정치에 어떤 영향을 미치는지 살펴본다.
+순차적 무시가능성은 검정할 수 없으므로 측정되지 않은 교란요인이 ACME 추정치에 어떤 영향을 미치는지 살펴본다.
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(mediation)
 
-## 예제 데이터 시뮬레이션
+# 예제 데이터 시뮬레이션
 set.seed(123)
 n <- 100
 data <- data.frame(
@@ -19950,20 +19545,20 @@ data <- data.frame(
   med = rnorm(n),                   # 연속형 매개변수
   outcome = rnorm(n)                 # 연속형 결과변수)
 
-## 매개변수 모델 적합 (med ~ treat)
+# 매개변수 모델 적합 (med ~ treat)
 med_model <- lm(med ~ treat, data = data)
 
-## 결과변수 모델 적합 (outcome ~ treat + med)
+# 결과변수 모델 적합 (outcome ~ treat + med)
 outcome_model <- lm(outcome ~ treat + med, data = data)
 
-## 매개분석 수행
+# 매개분석 수행
 med_out <- mediate(med_model, 
                    outcome_model, 
                    treat = "treat", 
                    mediator = "med", 
                    sims = 100)
 
-## 민감도 분석 수행
+# 민감도 분석 수행
 sens_out <- medsens(med_out, sims = 100)
 
 summary(sens_out)
@@ -19991,10 +19586,9 @@ plot(sens.out, sens.par = "R2", r.type = "total", sign.prod = "positive")
 
 : 전통적 매개분석과 인과 매개분석의 비교
 
+### 시계열 데이터를 활용한 매개분석
 
-### 시계열 데이터를 활용한 매개분석 
-
-위의 전통적 매개 프레임워크와 인과 매개 프레임워크는 모두 $X, M, Y$를 개체당 단일 횡단면 추출로 취급한다. 반면 처치, 매개변수, 결과변수가 시간에 따른 시퀀스로 관측될 때(예: 주간 단위로 측정된 광고 충격과 이에 따른 인지도 및 매출 효과, 또는 월간 단위로 측정된 정책 개입과 중간 시장 결과에 미치는 영향), 위의 횡단면 도구로는 해결할 수 없는 두 가지 문저자가 발생한다. 첫째, 시점 $t$에서의 매개변수와 결과변수는 일반적으로 자신의 과거 값과 상관되어 있으므로, 매개변수 및 결과변수 방정식의 잔차 오차 자체가 시간에 따라 자기상관(Autocorrelated) 및 교차상관(Cross-correlated)되어 계수 곱 추정량 및 ACME 추정량이 의존하는 독립성 가정을 위반한다. 둘째, 매개변수와 결과변수가 공통의 시간에 따라 변하는 동인(Time-varying Driver)을 공유하는 경우 순차적 무시가능성에 내포된 "측정되지 않은 매개변수-결과변수 교란 부재" 조건을 정당화하기가 더욱 어려워진다. 이러한 교란은 두 방정식 간의 상관된 오차로 정확히 나타나기 때문이다.
+위의 전통적 매개 프레임워크와 인과 매개 프레임워크는 모두 $X, M, Y$를 개체당 단일 횡단면 추출로 취급한다. 반면 처치, 매개변수, 결과변수가 시간에 따른 시퀀스로 관측될 때(예: 주간 단위로 측정된 광고 충격과 이에 따른 인지도 및 매출 효과, 또는 월간 단위로 측정된 정책 개입과 중간 시장 결과에 미치는 영향), 위의 횡단면 도구로는 해결할 수 없는 두 가지 문저자가 발생한다. 첫째, 시점 $t$에서의 매개변수와 결과변수는 일반적으로 자신의 과거 값과 상관되어 있으므로 매개변수 및 결과변수 방정식의 잔차 오차 자체가 시간에 따라 자기상관(Autocorrelated) 및 교차상관(Cross-correlated)되어 계수 곱 추정량 및 ACME 추정량이 의존하는 독립성 가정을 위반한다. 둘째, 매개변수와 결과변수가 공통의 시간에 따라 변하는 동인(Time-varying Driver)을 공유하는 경우 순차적 무시가능성에 내포된 "측정되지 않은 매개변수-결과변수 교란 부재" 조건을 정당화하기가 더욱 어려워진다. 이러한 교란은 두 방정식 간의 상관된 오차로 정확히 나타나기 때문이다.
 
 시계열 장의 그랜저 인과성과 매개분석 절에서는 이변량 VAR(Bivariate VAR)이 방정식 간 시차 계수를 통해 매개 경로 $x \to m \to y$를 추적하는 방법을 이미 보여주었다. 다중 피험자 기능 영상 데이터를 위해 Zhao and Luo (2019)가 개발하였으나 개체당 반복된 매개변수/결과변수 관측치가 있는 모든 환경에 적용 가능한 그랜저 매개분석(Granger Mediation Analysis)은 동일한 아이디어를 더욱 발전시키ㄴ다. 즉, VAR의 시차 구조에서만 매개효과를 읽어내는 대신, 매개변수 및 결과변수 방정식 자체의 오차를 벡터 자기회귀(VAR)로 통합하고 측정되지 않은 매개변수-결과변수 교란을 직접적이고 검정 가능한 방식으로 확인해 주는 단일 상관 파라미터를 추정한다 (zhao2019granger).
 
@@ -20019,11 +19613,9 @@ VAR 오차 구조로부터 세 가지 결과가 직접 도출되며 그랜저 �
 2. $\delta$는 단순한 성가신 모수(Nuisance Parameter)가 아니라 진단 지표이다. 유의한 $\hat\delta$는 관측된 처치 시계열과 자체 시차가 설명하는 것 이상으로 매개변수와 결과변수 시계열이 모형화되지 않은 공통 변동을 공유하고 있음을 나타내며 이는 제어 함수 접근법에서 제어 함수 잔차의 유의한 계수와 정확히 유사하다. 이는 기술적 보정으로 폐기할 것이 아니라 $a, b, c$와 함께 보고되어야 한다.
 3. $N=1$로 집계하면 추정량이 붕괴된다. $\sqrt{NT}$ 일치성 결과는 시간에 따라 관측되는 여러 독립적인 단위(피험자, 시장, 매장)를 갖는 것에 의존한다. 단일 장기 시계열에 적용할 경우 모델은 일반적인 VAR 매개 명세로 축소되며 패널 버전의 점근적 보장이 더 이상 적용되지 않는다.
 
-
 <!-- ========================================= -->
 <!-- Chapter: 20-prediction_estimation.Rmd -->
 <!-- ========================================= -->
-
 
 ## 예측과 추정
 
@@ -20035,22 +19627,17 @@ VAR 오차 구조로부터 세 가지 결과가 직접 도출되며 그랜저 �
 
 이 두 가지 목표는 겉보기에는 유사해 보이지만 서로 구별되는 철학적·수학적 토대 위에 놓여 있다. 아래에서는 공식적인 정의, 정리, 증명(해당되는 경우), 그리고 주요 연구 문헌을 참조하여 핵심 개념을 바탕으로 이러한 차이점을 자세히 살펴본다.
 
-
 <!-- ========================================= -->
 <!-- Chapter: 20.1-part-causal.Rmd -->
 <!-- ========================================= -->
 
-
 # IV. 인과추론
-
-
 
 <!-- ========================================= -->
 <!-- Chapter: 21-causality.Rmd -->
 <!-- ========================================= -->
 
-
-## 인과추론 
+## 인과추론
 
 통계학의 여러 개념을 탐구하면서 우리는 데이터 속의 패턴, 상관관계, 추세를 발견해 왔다. 그러나 이제 우리는 모든 연구와 의사결정에서 가장 심오한 질문에 도달하게 된다: 무엇이 진정으로 무엇을 유발하는가?
 
@@ -20068,11 +19655,9 @@ VAR 오차 구조로부터 세 가지 결과가 직접 도출되며 그랜저 �
 
 그러나 통계적 방법론의 한계도 명확히 인식해야 한다. 본서 전반에 걸쳐 논의했듯이, 도메인 전문 지식을 결합하지 않고 순수하게 데이터에만 의존하는 것은 오해의 소지가 있는 결론으로 이어질 수 있다. 인과관계를 확립하기 위해서는 전문가의 판단, 선행 연구, 그리고 엄밀한 실험 설계가 반드시 필요하다.
 
-
 유명한 [Tyler Vigen의 가짜 상관 모음집](http://www.tylervigen.com/spurious-correlations)과 같이 터무니없는 관계(예: "니콜라스 케이지의 영화 출연 편수와 수영장 익사 사고 건수의 상관관계")를 보여주는 흥미로운 사례를 접해본 적이 있을 것이다. 이러한 사례들은 상관관계를 인과관계로 착각할 때 발생하는 위험을 잘 보여준다.
 
 역사적으로 회귀분석을 사용하여 인과관계를 추론하려 했던 최초의 시도 중 하나는 구호 정책이 빈곤에 미치는 영향을 조사한 yule 의 연구였다. 안타깝게도 그의 분석은 구호 정책이 빈곤을 증가시킨다는 결론을 시사했는데, 이는 고려되지 않은 교란요인(Confounders)으로 인한 잘못된 결론이었다.
-
 
 오랫동안 통계학은 본질적으로 인과관계가 배제된 학문(Causality-free discipline)이었다. 통계학이 인과관계를 다루기 시작한 것은 1920년대 Sewall Wright가 인과관계를 그래픽으로 표현하는 접근법인 경로 분석(Path Analysis)을 도입하면서부터였다 (wright1920relative). 그러나 인과관계를 다루는 정형화된 수학적 체계(Calculus)를 갖추게 된 것은 1990년대 Judea Pearl의 인과 혁명(Causal Revolution)에 이르러서였다.
 
@@ -20080,7 +19665,6 @@ Pearl의 프레임워크는 두 가지 핵심 혁신을 도입했다:
 
 1. 인과 다이어그램(Causal Diagrams, 유향 비순환 그래프 DAGs): 원인과 결과 관계를 시각적으로 표현하는 그래프.
 2. 기호 언어인 Do-연산자($do(X)$): 개입(Intervention)을 나타내는 수학적 표기법.
-
 
 전통적인 통계학은 조건부 확률(Conditional Probabilities)을 다룬다:
 
@@ -20110,7 +19694,6 @@ $$
 
 이 개념은 정책 평가, 의학, 비즈니스 의사결정 등의 분야에서 필수적이다.
 
-
 Pearl_2018 은 인과적 학습에 필요한 세 가지 인지 능력 수준을 제시한다:
 
 1. 보기(Seeing): 데이터에서 연관성(Association)을 관찰하기.
@@ -20120,7 +19703,6 @@ Pearl_2018 은 인과적 학습에 필요한 세 가지 인지 능력 수준을 
 이는 인과적 추론의 세 가지 계층적 수준을 설명하는 Pearl의 *인과의 사다리(Ladder of Causation)*로 알려져 있다.
 
 각 단계는 더 높은 인지 능력과 더 많은 데이터를 요구한다. 고전 통계학은 1단계(연관성)에서 작동하는 반면, 인과추론은 2단계(개입)와 3단계(반사실)에 도달할 수 있게 해준다.
-
 
 ### 인과성의 정형적 표기법
 
@@ -20149,7 +19731,6 @@ $$
 
 인과 다이어그램(Causal Diagrams)과 do-연산 체계(Do-calculus)를 사용하면 개입을 정형적으로 표현하고 2단계(개입) 수준의 질문에 답할 수 있다.
 
-
 pearl2019seven 은 인과추론을 위한 Pearl의 *구조적 인과 모델(Structural Causal Model, SCM)* 프레임워크를 소개한다. 이 프레임워크는 다음 일곱 가지 활동을 포함한다:
 
 1. 인과적 가정의 부호화: 투명성과 검정 가능성을 위해 인과 그래프 활용.
@@ -20170,7 +19751,6 @@ R에서 인과추론을 탐색하려면 [CRAN Task View: Causal Inference](https
 - *The Book of Why*, Judea Pearl (Pearl_2018)
 - *Causal Inference in Statistics: A Primer*, Pearl, Glymour, and Jewell
 - *Causality: Models, Reasoning, and Inference*, Judea Pearl
-
 
 ### 심슨의 역설
 
@@ -20234,7 +19814,6 @@ R에서 인과추론을 탐색하려면 [CRAN Task View: Causal Inference](https
 - 심슨의 역설 해결: 집계 데이터에 기반하여 결론을 내리기 전에 항상 하위 집단 수준의 추세를 분석한다.
 - 결론: 심슨의 역설은 종종 누락 변수 편향에 의해 발생하지만 단순한 OVB를 넘어 오해를 부르는 데이터 집계의 근본적인 문제이다.
 
-
 #### 심슨의 역설 예시: 마케팅 캠페인 전환율
 
 실제 비즈니스 예제를 통해가 역설을 살펴본다.
@@ -20251,10 +19830,10 @@ R에서 인과추론을 탐색하려면 [CRAN Task View: Causal Inference](https
 2. 저가치(Low-Value) 고객 (전환율이 낮음)
 
 ```r
-## 필수 라이브러리 로드
+# 필수 라이브러리 로드
 library(dplyr)
 
-## 다음 조건의 데이터셋 생성:
+# 다음 조건의 데이터셋 생성:
 - 개별 세그먼트 각각에서는 B가 A보다 우수함.
 - 전체(집계) 데이터를 보면 A가 더 우수한 것으로 나타남.
 
@@ -20264,11 +19843,11 @@ marketing_data <- data.frame(
   Visitors = c(500, 2000, 300, 3000),    # 각 세그먼트의 총 방문자 수
   Conversions = c(290, 170, 180, 270)   # 전환 성공 수)
 
-## 세그먼트별 전환율 계산
+# 세그먼트별 전환율 계산
 marketing_data <- marketing_data %>%
   mutate(Conversion_Rate = Conversions / Visitors)
 
-## 데이터 출력
+# 데이터 출력
 print(marketing_data)
 
 ```
@@ -20294,7 +19873,7 @@ print(marketing_data)
 이제 고객 세그먼트를 고려하지 않고 각 캠페인의 전체 전환율을 계산해 본다.
 
 ```r
-## 각 캠페인별 전체 전환율 계산
+# 각 캠페인별 전체 전환율 계산
 overall_rates <- marketing_data %>%
   group_by(Campaign) %>%
   summarise(
@@ -20303,7 +19882,7 @@ overall_rates <- marketing_data %>%
     Overall_Conversion_Rate = Total_Conversions / Total_Visitors
   )
 
-## 전체 전환율 출력
+# 전체 전환율 출력
 print(overall_rates)
 ```
 
@@ -20312,7 +19891,7 @@ print(overall_rates)
 어느 캠페인의 전환율이 더 높아 보이는지 확인해 본다.
 
 ```r
-## 전체 전환율이 더 높은 캠페인 확인
+# 전체 전환율이 더 높은 캠페인 확인
 best_campaign_overall <- overall_rates %>%
     filter(Overall_Conversion_Rate == max(Overall_Conversion_Rate)) %>%
     select(Campaign, Overall_Conversion_Rate)
@@ -20328,7 +19907,7 @@ print(best_campaign_overall)
 이제 고가치 및 저가치 고객에 대해 전환율을 별도로 분석한다.
 
 ```r
-## 고객 세그먼트별 전환율 계산
+# 고객 세그먼트별 전환율 계산
 by_segment <- marketing_data %>%
   select(Campaign, Segment, Conversion_Rate) %>%
   arrange(Segment)
@@ -20350,7 +19929,7 @@ print(by_segment)
 ```r
 library(ggplot2)
 
-## 캠페인 및 세그먼트별 전환율 시각화
+# 캠페인 및 세그먼트별 전환율 시각화
 ggplot(marketing_data,
        aes(x = Segment,
            y = Conversion_Rate,
@@ -20398,7 +19977,7 @@ B에서 저가치 방문자의 절대적인 규모가 매우 크기 때문에(A�
 로지스틱 회귀분석을 사용하여 교란변수를 조정해 본다.
 
 ```r
-## 세그먼트를 조정한 로지스틱 회귀분석
+# 세그먼트를 조정한 로지스틱 회귀분석
 model <- glm(
   cbind(Conversions, Visitors - Conversions) ~ Campaign + Segment,
   family = binomial(),
@@ -20422,8 +20001,7 @@ summary(model)
 3. 단순한 데이터 분석은 잘못된 비즈니스 의사결정으로 이어질 수 있다.
  - 전체 전환율에만 기반하여 캠페인 A 대신 B에 예산을 더 적게 배정하거나 반대로 배정한다면, 잘못된 전략에 투자하게 될 수 있다!
 
-
-### 인과관계가 변동을 의미하지는 않는다 
+### 인과관계가 변동을 의미하지는 않는다
 
 > "인과관계가 변동을 의미하지는 않는다 (Causation does not imply variation)."
 >
@@ -20433,7 +20011,6 @@ summary(model)
 1. 설명변수가 결과변수의 분산을 거의 설명하지 못한다는 이유로 큰 인과 효과를 "중요하지 않다"고 일축하는 경우.
 2. 분산의 큰 부분을 설명한다는 이유로 예측력이 높은 회귀분석을 인과관계의 증거로 받아들이는 경우.
 3. 식별(Identification)을 분산 분해(Variance Decomposition)와 혼동하고 "변동을 주도한다(drives variation)"라는 표현을 마치 인과적 언어인 것처럼 사용하는 경우.
-
 
 핵심은 *인과 추정대상(Causal Estimands)은 반사실적 대상(Counterfactual Objects)*인 반면, *분산 점유율(Variance Shares)은 실현된 결합분포(Realized Joint Distributions)의 속성*이라는 점이다. 이들은 서로 다른 질문이며 서로 다른 입력값을 사용하고 설계나 환경이 바뀔 때 서로 다르게 움직인다. 아래 논의는 네 가지 층위로 진행된다:
 
@@ -20550,7 +20127,7 @@ $\mathrm{Var}(\mathbb{E}[Y\mid D]) = \mathrm{Var}(g(D))$가 된다.
 
 회귀 대수학: 식별은 중요성이 아니다
 
-회귀분석은 실증 연구의 주요 언어이므로, 이러한 혼동은 종종 회귀 결과표를 통해 나타난다.
+회귀분석은 실증 연구의 주요 언어이므로 이러한 혼동은 종종 회귀 결과표를 통해 나타난다.
 
 다음 선형 모델을 고려한다:
 
@@ -20653,7 +20230,6 @@ LATE는 인과적이지만 국소적이다
 
 실험에서의 간섭에 대한 공식적인 프레임워크는 hudgens2008toward 에서 개발되었으며 응용 관점은 sobel2006randomized 에 제시되어 있다. 처치 외부효과가 중요한 대표적인 개발경제학 사례는 miguel2004worms 의 구충제 연구이다.
 
-
 #### 보고 표준: 효과 크기, 식별, 분산의 분리
 
 실증 연구 작성의 표준적인 기준은 세 가지 뚜렷한 대상을 보고하고 선택적으로 기술적인 네 번째 대상을 추가하는 것이다:
@@ -20720,7 +20296,7 @@ set.seed(456)
 n <- 200000
 U <- rnorm(n)
 
-## 결과와 처치 모두 U에 의존함
+# 결과와 처치 모두 U에 의존함
 Y <- 2 * U + rnorm(n, sd = 1)
 D <- 2 * U + rnorm(n, sd = 1)
 
@@ -20775,7 +20351,7 @@ n <- 200000
 
 Z <- rbinom(n, 1, 0.5)
 
-## 순응자가 드묾: Z가 변할 때 소수만이 D를 변경함
+# 순응자가 드묾: Z가 변할 때 소수만이 D를 변경함
 complier <- rbinom(n, 1, 0.05)
 D <- ifelse(complier == 1, Z, 0)
 
@@ -20822,7 +20398,7 @@ id <- rep(seq_len(n_id), each = t_per)
 alpha_i <- rnorm(n_id, sd = 5)
 alpha <- alpha_i[id]
 
-## id 내에서 처치가 드물게 변함
+# id 내에서 처치가 드물게 변함
 D <- rbinom(n, 1, 0.05) * rbinom(n, 1, 0.2) # 희소하고 산발적임
 
 tau <- 3
@@ -20841,11 +20417,11 @@ coef(fe)
 ```r
 dat <- data.frame(Y, D, id)
 
-## 총점유율
+# 총점유율
 tau_hat <- coef(fe)[["D"]]
 share_total <- var(tau_hat * dat$D) / var(dat$Y)
 
-## 개체 내 점유율: id 고정효과에 대해 Y와 D를 잔차화
+# 개체 내 점유율: id 고정효과에 대해 Y와 D를 잔차화
 Y_within <- resid(feols(Y ~ 1 | id, data = dat))
 D_within <- resid(feols(D ~ 1 | id, data = dat))
 
@@ -20876,7 +20452,7 @@ tibble(
 
 - "변수 $D$는 변동을 거의 설명하지 못하므로 중요하지 않다."
 - "$R^2$가 높기 때문에가 관계는 인과적이다."
-- "변동의 대부분이 $D$에 의해 주도되므로, $D$가 주요 원인이다."
+- "변동의 대부분이 $D$에 의해 주도되므로 $D$가 주요 원인이다."
 
 이러한 표현들은 반사실적 인과성과 실현된 분산을 혼동하는 것이다.
 
@@ -20908,7 +20484,6 @@ tibble(
  - $D^\perp$의 기저 분산 보고,
  - 분산 점유율을 인과적 중요성으로 해석하지 말 것.
 
-
 ### 실험설계 대 준실험설계
 
 특정 개입이나 처치가 관측된 결과를 유발하는지 확인하기 위해서는 단순한 연관성 관찰 이상의 것이 필요하다. 이는 엄밀한 인과추론 프레임워크를 요구한다.
@@ -20921,7 +20496,7 @@ tibble(
 
 표 1 는이 두 가지 접근법의 주요 차이점을 요약하여 실증 연구에서의 강점, 한계, 활용 사례를 보여준다.
 
-: 실험설계와 준실험설계의 주요 차이점 
+: 실험설계와 준실험설계의 주요 차이점
 
 +------------------------------+-----------------------------------------------+------------------------------------------------+
 | 특징 | 실험설계 (Experimental Design) | 준실험설계 (Quasi-Experimental Design) |
@@ -20987,7 +20562,6 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 
 방법론적 발전으로 관찰 데이터를 통한 인과추론 도구가 크게 개선되었지만 이를 효과적으로 적용하려면 기저 가정에 대한 철저한 주의와 신뢰할 수 있는 인과적 주장을 뒷받침하기 위한 성실한 검증이 요구된다.
 
-
 ### 인과추론 방법론의 계층 구조
 
 인과추론 도구는 방법론적 엄밀성에 따라 분류할 수 있으며 무작위 대조 시험(RCT)이 표준(Gold standard)으로 간주된다.
@@ -21016,7 +20590,6 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 
 #### 내생적 표본 선택
 
-
 ### 연구에서의 타당성 유형
 
 연구에서의 타당성(Validity)은 다음을 포함한다:
@@ -21029,8 +20602,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 
 이러한 타당성을 검토함으로써 연구의 측정이 정확하고 발견된 관계가 신뢰할 수 있는 인과관계이며 결론이 더 넓은 맥락으로 일반화될 수 있는지를 확인할 수 있다.
 
-
-#### 측정 타당성 
+#### 측정 타당성
 
 측정 타당성은 사용하는 도구나 방법이 측정하고자 하는 대상을 진정으로 측정하고 있는지와 관련이 있다. 여기에는 몇 가지 하위 유형이 있다:
 
@@ -21046,7 +20618,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 - 중요성: 주제/구성개념의 전체 영역이 적절하게 표집되어야 하는 교육이나 심리 검사 분야에서 특히 중요하다.
 - 예시: 대수학, 기하학, 미적분학 문제를 고루 포함하는 수학 시험은 포괄적인 수학 능력 평가를 위한 내용 타당도가 높다. 만약 대수학만 출제된다면 내용 타당도는 낮아진다.
 
-#### 구성 타당도 
+#### 구성 타당도
 
 - 정의: 검사나 측정 도구가 측정하고자 하는 이론적 구성개념(예: 지능, 동기부여, 자존감)을 정확하게 반영하는 정도.
 - 증거 유형:
@@ -21054,7 +20626,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
  - 판별(이차) 타당도(Discriminant/Divergent Validity): 이론적으로 관련이 없어야 하는 측정값들이 상관관계를 보이지 않을 때 입증됨.
 - 예시: "직무 만족도"에 대한 새로운 설문지는 기존에 확립된 다른 직무 만족도 설문지와 높은 상관관계를 보여야 하지만(수렴 타당도), "신체 건강"과 같은 관련 없는 구성개념과는 강한 상관관계를 보이지 않아야 한다(판별 타당도).
 
-#### 기준 타당도 
+#### 기준 타당도
 
 - 정의: 측정이 결과 기준(Outcome criterion)을 얼마나 잘 예측하거나 상관관계를 갖는지를 나타내는 정도. 즉, 측정 점수가 외부 기준에 부합하는가?
 - 유형:
@@ -21062,7 +20634,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
  - 동시 타당도(Concurrent Validity): 측정이 동일한 시점에 측정된 공인된 기존 측정 도구와 상관관계를 보임 (예: 표준 임상 면담과 비교한 새로운 우울증 척도).
 - 예시: 새로운 운전 능력 시험에서 높은 점수를 받은 사람이 실제 도로 주행 시험에서도 더 우수한 성과를 낸다면 높은 기준 타당도(예측 타당도)를 갖는다.
 
-#### 내적 타당성 
+#### 내적 타당성
 
 내적 타당성은 연구가 *인과관계(Cause-and-effect)*를 얼마나 확실하게 규명할 수 있는지를 의미한다. 높은 내적 타당성은 관측된 효과가 교란요인이나 대안적 설명이 아닌 처치 또는 개입 자체에 기인한다는 확신을 준다. 이는 경제학자와 응용 과학자들이 가장 중요하게 여기는 타당성이다.
 
@@ -21085,7 +20657,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 - 매칭 또는 층화: 무작위 배정이 불가능할 때 핵심 특성에 대해 참가자를 매칭하여 선택 편향을 줄인다.
 - 사전-사후 검사 설계: 개입 전후의 성과를 비교한다 (단, 검사 효과에 유의해야 함).
 
-#### 외적 타당성 
+#### 외적 타당성
 
 외적 타당성은 연구 결과를 연구의 구체적인 맥락을 넘어 일반화할 수 있는지를 다룬다. 높은 외적 타당성을 가진 연구는 다른 모집단, 환경 또는 시점에도 적용될 수 있다. 반면 국소성(Localness)은 외적 타당성에 영향을 미칠 수 있다.
 
@@ -21109,7 +20681,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 - 다양한 맥락에서의 반복 검증: 서로 다른 환경, 지리적 위치, 모집단에 걸쳐 연구를 반복한다.
 - 종단 연구: 장기간에 걸쳐 관계가 유지되는지 평가한다.
 
-#### 생태학적 타당성 
+#### 생태학적 타당성
 
 생태학적 타당성은 종종 외적 타당성의 하위 범주로 논의된다. 이는 연구 환경과 과업의 *현실성(Realism)*에 특히 초점을 맞춘다:
 
@@ -21122,7 +20694,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 - 현실적인 과업: 실제 세계의 과제나 행동을 밀접하게 모방하는 과업을 사용한다.
 - 최소한의 개입: 연구자는 환경의 인위성을 줄여 참가자가 가능한 한 자연스럽게 행동하도록 유도한다.
 
-#### 통계적 결론 타당성 
+#### 통계적 결론 타당성
 
 내적 타당성과 함께 자주 논의되지만 통계적 결론 타당성은 연구에 사용된 통계 검정 방법이 적절하고 충분한 검정력을 가지며 올바르게 적용되었는지에 초점을 맞춘다.
 
@@ -21156,8 +20728,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 - 고도로 통제된 실험실 연구는 내적 타당성은 뛰어나지만 외적 타당성과 생태학적 타당성이 제한될 수 있다.
 - 광범위하고 자연스러운 현장 연구는 외적 타당성이나 생태학적 타당성은 높지만 교란변수에 대한 통제력이 낮아 내적 타당성이 상대적으로 약할 수 있다.
 
-단 하나의 연구로 모든 타당성 유형을 동시에 극대화할 수는 없으므로, 연구의 전반적인 신뢰성을 높이기 위해서는 반복 연구, 삼각측량법(Triangulation, 다양한 방법론 혼용), 투명한 보고가 필수적인 전략이다.
-
+단 하나의 연구로 모든 타당성 유형을 동시에 극대화할 수는 없으므로 연구의 전반적인 신뢰성을 높이기 위해서는 반복 연구, 삼각측량법(Triangulation, 다양한 방법론 혼용), 투명한 보고가 필수적인 전략이다.
 
 ### 처치 환경에서의 피험자 유형
 
@@ -21170,7 +20741,7 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 - 항상 참여자(Always-Takers): 통제 집단에 배정되더라도 항상 처치를 받는 개체.
 - 절대 미참여자(Never-Takers): 처치 집단에 배정되더라도 결코 처치를 받지 않는 개체.
 
-이들의 행동은 배정과 독립적이므로, 항상 참여자와 절대 미참여자는 표준 무작위 실험에서 인과 효과를 식별하는 데 기여하지 않는다. 오히려 이들의 존재는 특히 의도 기반 분석(Intention-to-Treat Analysis)에서 처치 효과 추정에 편향을 유발할 수 있다.
+이들의 행동은 배정과 독립적이므로 항상 참여자와 절대 미참여자는 표준 무작위 실험에서 인과 효과를 식별하는 데 기여하지 않는다. 오히려 이들의 존재는 특히 의도 기반 분석(Intention-to-Treat Analysis)에서 처치 효과 추정에 편향을 유발할 수 있다.
 
 #### 전환자
 
@@ -21213,7 +20784,6 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 
 이러한 다양한 피험자 유형을 올바르게 식별하고 고려함으로써 연구자는 보다 정확한 인과추론을 보장하고 처치 효과 추정의 편향을 최소화할 수 있다.
 
-
 ### 처치 효과의 유형
 
 개입의 인과적 영향을 평가할 때 연구 설계 및 순응도에 대한 가정에 따라 처치 효과를 측정하기 위해 다양한 추정대상(Estimands, 관심 대상 모수)을 사용할 수 있다.
@@ -21227,9 +20797,9 @@ imbens2024lalonde 는 비실험 데이터를 사용하여 인과 효과를 추�
 $$
 \begin{aligned}
 &\text{추정량} - \text{진정한 인과 효과} \\
-&= \underbrace{\textbf{은닉 편향 (Hidden bias)}}_{\text{설계로 인한 편향}} 
+&= \underbrace{\textbf{은닉 편향 (Hidden bias)}}_{\text{설계로 인한 편향}}
 
-+ \underbrace{\textbf{오명세 편향 (Misspecification bias)}}_{\text{모델링으로 인한 편향}} 
++ \underbrace{\textbf{오명세 편향 (Misspecification bias)}}_{\text{모델링으로 인한 편향}}
 +\underbrace{\textbf{통계적 노이즈 (Statistical noise)}}_{\text{유한 표본으로 인한 변동}}
 \end{aligned}
 $$
@@ -21250,8 +20820,7 @@ $$
 
 실무에서는이 세 가지 편향과 불확실성의 원천이 다양한 정도로 공존한다.
 
-
-#### 평균 처치 효과 
+#### 평균 처치 효과
 
 평균 처치 효과(ATE)는 처치를 받은 개체와 받지 않은 개체 간의 결과변수 기댓값의 차이이다.
 
@@ -21298,7 +20867,6 @@ $$
 ATE = E[Y(1)] - E[Y(0)]
 $$
 
-
 잠재적 결과 프레임워크를 회귀분석 형태로 표현할 수도 있으며 이를 통해 인과추론 개념을 표준 회귀분석과 연결할 수 있다.
 
 처치 효과를 잠재적 결과로 표기하는 대신, 관측된 결과 $Y_i$를 회귀 방정식으로 정의할 수 있다:
@@ -21327,7 +20895,6 @@ $$
 - $\beta_{1i} = Y_i(1) - Y_i(0)$는 개별 처치 효과를 나타낸다.
 
 따라서 이상적인 환경에서 회귀식의 $D_i$에 대한 계수는 처치 효과를 나타낸다.
-
 
 관찰 연구에서 처치 배정 $D_i$는 종종 무작위가 아니며 이로 인해 내생성(Endogeneity)이 발생한다. 이는 회귀 방정식의 오차항이 $D_i$와 상관될 수 있음을 의미하며 최소제곱법(OLS) 추정량의 핵심 가정을 위반하게 된다.
 
@@ -21366,7 +20933,6 @@ $$
 
 이러한 문제들은 OLS 회귀분석에서 외생성 가정을 위반하여 $\beta_1$의 편향된 추정치로 이어진다.
 
-
 OLS 회귀를 사용하여 처치 효과를 추정할 때 잠재적인 추정 문제를 인지해야 한다.
 
 1. OLS 추정량과 평균 차이
@@ -21393,8 +20959,7 @@ $$
 
 이를 해결하기 위해 이분산성에 강건한 표준오차(Heteroskedasticity-robust standard errors)를 사용하여 관측치 간 분산이 일정하지 않은 경우에도 유효한 추론을 보장한다.
 
-
-#### 조건부 평균 처치 효과 
+#### 조건부 평균 처치 효과
 
 처치 효과는 모집단 내의 다양한 하위 집단에 따라 다를 수 있다. 조건부 평균 처치 효과(CATE)는 하위 모집단 전반에 걸친 처치 효과의 이질성을 포착한다.
 
@@ -21416,8 +20981,7 @@ CATE가 유용한 이유
 
 CATE를 추정하면 정책 입안자와 연구자가 개입으로부터 누가 가장 큰 혜택을 받는지 식별할 수 있다.
 
-
-#### 의도 기반 처치 효과 
+#### 의도 기반 처치 효과
 
 실증 연구의 핵심 문제 중 하나는 개체가 배정된 처치를 항상 따르지는 않는 비순응(Non-compliance)이다 (예: 처치를 받기로 되어 있던 사람이 받지 않거나, 통제 집단에 있어야 할 사람이 처치를 받는 경우). 의도 기반 처치 효과(ITT 효과)는 개체가 실제로 처치를 받았는지 여부와 관계없이 처치를 제공받은(배정받은) 것 자체의 영향을 측정한다.
 
@@ -21441,8 +21005,7 @@ ITT를 사용하는 이유
 
 현실에서는 비순응이 흔하기 때문에 ITT 효과는 진정한 처치 효과보다 작은 경우가 많다. 이 경우 처치 집단과 통제 집단 간의 관측된 평균 차이는 평균 처치 효과(ATE)가 아니라 의도 기반 처치 효과(ITT)가 된다.
 
-
-#### 국소 평균 처치 효과 
+#### 국소 평균 처치 효과
 
 많은 실증 환경에서 처치에 배정된 모든 개체가 실제로 처치를 받는 것은 아니다(비순응). 처치에 배정된 모든 사람에 대한 처치 효과(즉, 의도 기반 처치 효과)를 추정하는 대신, 배정 프로토콜에 실제로 순응한(Comply) 사람들에 대한 처치 효과를 추정하고자 할 때가 많다.
 
@@ -21451,7 +21014,6 @@ ITT를 사용하는 이유
 - LATE는 순응자(처치에 배정되었을 때에만 처치를 받는 하위 집단)에 대한 처치 효과이다.
 - 관측 가능한 하위 집단 간의 이질성을 설명하는 조건부 평균 처치 효과와 달리, LATE는 순응 행동에 초점을 맞춘다.
 - 우리는 일반적으로 무작위 처치 배정을 도구변수로 활용하여 도구변수를 통해 LATE를 도출한다.
-
 
 ##### 도구변수를 활용한 LATE 추정
 
@@ -21485,7 +21047,6 @@ $$
 - 부분적 순응(Partial Compliance)은 분석하기가 까다롭다.
 - IV/2SLS 추정량은 소표본에서 편향될 수 있으므로 베이지안 보정 방법이 필요할 수 있다 (long; jin; jin2008).
 
-
 ##### 단측 비순응
 
 단측 비순응은 표본에서 순응자와 절대 미참여자만 관측되는 경우(즉, 항상 참여자가 없음)에 발생한다.
@@ -21502,7 +21063,6 @@ LATE = \frac{ITT}{\text{순응자 비율}}
 $$
 
 절대 미참여자는 처치를 받지 않으므로 추정이 단순화된다.
-
 
 ##### 양측 비순응
 
@@ -21521,7 +21081,7 @@ $$
 LATE = \frac{ITT}{\text{순응자 비율}}
 $$
 
-- 항상 참여자는 배정과 관계없이 처치를 받으므로, 단조성이 성립하는 한 이들의 존재는 LATE를 편향시키지 않는다.
+- 항상 참여자는 배정과 관계없이 처치를 받으므로 단조성이 성립하는 한 이들의 존재는 LATE를 편향시키지 않는다.
 - 실무에서 거부자는 매우 드물기 때문에 단조성 가정은 일반적으로 타당하다.
 
 +------------------------------------------------------+---------------------------------------+-------------------------------------------------------------------+------------------------------------------+
@@ -21534,7 +21094,6 @@ $$
 
 : 처치 비순응 하에서의 추정대상 비교
 
-
 모집단 대 표본 평균 처치 효과
 
 실험 및 관찰 연구에서 우리는 종종 유한한 표본을 사용하여 표본 평균 처치 효과(Sample Average Treatment Effect, SATE)를 추정한다. 그러나 보다 폭넓은 일반화를 수행할 때 관심의 대상이 되는 모수는 모집단 평균 처치 효과(Population Average Treatment Effect, PATE)이다.
@@ -21543,7 +21102,6 @@ $$
 표본 선택 편향과 처치 불균형으로 인해 SATE는 PATE와 반드시 같지 않다.
 
 SATE가 PATE와 달라지는 조건에 대한 심층적인 논의는 (imai2008)을 참조하라.
-
 
 크기가 $N$인 유한 모집단에서 크기가 $n$인 표본을 관측한다고 가정한다 ($N \gg n$). 표본의 절반은 처치를 받고 절반은 통제 집단에 배정된다.
 
@@ -21577,7 +21135,7 @@ SATE가 PATE와 달라지는 조건에 대한 심층적인 논의는 (imai2008)�
  $$
 
 - 관측된 결과: \
- 동일한 개체에 대해 두 잠재적 결과를 동시에 관측할 수 없으므로, 관측된 결과는 다음과 같다:
+ 동일한 개체에 대해 두 잠재적 결과를 동시에 관측할 수 없으므로 관측된 결과는 다음과 같다:
 
  $$
  Y_i | I_i = 1 = T_i Y_i(1) + (1 - T_i) Y_i(0)
@@ -21607,7 +21165,6 @@ $$
 PATE는 전체 모집단에 걸친 진정한 처치 효과를 나타낸다.
 
 모집단의 일부만을 관측하므로 SATE는 PATE와 일치하지 않을 수 있다.
-
 
 ##### 추정 오차의 분해
 
@@ -21677,8 +21234,8 @@ $$
 
 $$
 \begin{aligned}
-PATE - D &= \underbrace{(PATE - SATE)}_{\Delta_S:\text{표본 선택 편향}} 
-+ 
+PATE - D &= \underbrace{(PATE - SATE)}_{\Delta_S:\text{표본 선택 편향}}
++
 \underbrace{(SATE - D)}_{\Delta_T:\text{처치 불균형}} \\
 &= \underbrace{(\Delta_{S_X} + \Delta_{S_U})}_{X\text{에 의한 선택} + U\text{에 의한 선택}}
 +
@@ -21724,7 +21281,6 @@ $$
 
 관측되지 않은 특성을 직접 조정할 수는 없으므로 불균형 보정 방법은 관측 가능한 특성에 집중한다.
 
-
 ##### (관측 가능한) 처치 불균형의 보정
 
 그러나 실제 연구에서는:
@@ -21736,7 +21292,6 @@ $$
 
 1. 블록화 (구획화)[Randomized Block Designs]
 2. 매칭 방법 (Matching Methods)
-
 
 +----------------------------------------+-------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | 방법 | 블록화[Randomized Block Designs] | 매칭 방법[Matching Methods] |
@@ -21757,7 +21312,6 @@ $$
 
 : 공변량 균형을 위한 블록화와 매칭 방법의 비교
 
-
 처치집단 및 통제집단에 대한 평균 처치 효과
 
 많은 실증 연구에서 연구자들은 전체 모집단이 아닌 특정 하위 모집단에 처치가 미치는 영향에 관심을 갖는다. 흔히 사용되는 두 가지 처치 효과 지표는 다음과 같다:
@@ -21767,8 +21321,7 @@ $$
 
 ATT, ATC, ATE 간의 차이를 이해하는 것은 외적 타당성을 판단하고 맞춤형 정책을 설계하는 데 매우 중요하다.
 
-
-##### 처치집단에 대한 평균 처치 효과 
+##### 처치집단에 대한 평균 처치 효과
 
 ATT는 실제로 처치를 받은 사람들만을 대상으로 기대되는 처치 효과를 측정한다:
 
@@ -21784,7 +21337,7 @@ $$
 - ATT는 처치를 받은 개체들이 가상의 반사실적 결과(처치를 받지 않았을 경우)와 비교하여 얼마나 더 나아졌는지(또는 나빠졌는지)를 알려준다.
 - 처치에 스스로 참여(자발적 참여)한 사람들을 대상으로 개입의 효과성을 평가할 때 유용하다.
 
-##### 통제집단에 대한 평균 처치 효과 
+##### 통제집단에 대한 평균 처치 효과
 
 ATC는 처치를 받지 않은 사람들만을 대상으로 기대되는 처치 효과를 측정한다:
 
@@ -21815,8 +21368,7 @@ $$
 
 그러나 관찰 연구 환경에서는 선택 편향과 처치 이질성으로 인해 ATT와 ATC가 ATE와 달라질 수 있다.
 
-
-##### 표본 처치집단 평균 처치 효과 
+##### 표본 처치집단 평균 처치 효과
 
 표본 ATT (SATT)는 유한 표본에서 ATT를 경험적으로 추정한 값이다:
 
@@ -21830,7 +21382,7 @@ $$
 - $n$은 표본 내 처치 단위의 수이다.
 - 합산은 표본 내 처치 단위에 대해만 이루어진다.
 
-##### 모집단 처치집단 평균 처치 효과 
+##### 모집단 처치집단 평균 처치 효과
 
 모집단 ATT (PATT)는 ATT를 전체 처치 모집단으로 일반화한다:
 
@@ -21845,7 +21397,6 @@ $$
 - 합산은 모집단 내의 모든 처치 개체에 대해 이루어진다.
 
 표본이 무작위로 추출된 경우 $SATT \approx PATT$이지만 표본이 대표성을 갖지 못하면 $SATT$는 $PATT$를 과대평가하거나 과소평가할 수 있다.
-
 
 ATT와 ATC가 ATE와 달라지는 경우
 
@@ -21897,8 +21448,7 @@ $$
 
 : 처치 효과 추정대상 비교: ATE, ATT, ATC
 
-
-#### 분위수 평균 처치 효과 
+#### 분위수 평균 처치 효과
 
 평균 효과(ATE)에만 집중하는 대신, 분위수 처치 효과(Quantile Treatment Effects, QTE)는 처치가 결과변수의 전체 분포를 어떻게 변화시키는지 이해할 수 있도록 도와준다.
 
@@ -21937,8 +21487,7 @@ QTE는 다음을 통해 추정할 수 있다:
 
 따라서 QTE는 전체 소득 분포에 걸친 처치 효과에 대해 훨씬 더 상세한 시각을 제공한다.
 
-
-#### 이진 결과에 대한 로그 오즈 처치 효과 
+#### 이진 결과에 대한 로그 오즈 처치 효과
 
 결과변수가 이진형(Binary)인 경우(예: 성공/실패, 취업/실업, 생존/사망), 처치 효과를 로그 오즈(Log-odds) 형태로 측정하는 것이 유용할 때가 많다.
 
@@ -21984,7 +21533,6 @@ $$
 
 - 귀속 효과 (Attributable Effects): (rosenbaum2002attributing)의 방법과 같은 대안적 접근법은 처치에 기인하는 사례의 비율을 추정한다.
 
-
 #### 처치 효과 추정대상 요약표
 
 +------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+
@@ -22017,24 +21565,19 @@ $$
 <!-- Chapter: 21.1-part-ex-design.Rmd -->
 <!-- ========================================= -->
 
-
 # A. 실험설계
-
-
 
 <!-- ========================================= -->
 <!-- Chapter: 22-experiment.Rmd -->
 <!-- ========================================= -->
 
-
-## 실험설계 
+## 실험설계
 
 본 장에서는 A/B 테스팅, 소비자 행동 연구, 시장 조사와 같은 비즈니스 실험에서의 응용에 초점을 맞추어 실험설계(Experimental Design)의 기본 원리를 다룬다. 먼저 핵심 용어를 정의하고 인과관계를 규명하는 데 있어 무작위 배정(Randomization)이 왜 표준(Gold standard)으로 간주되는지 설명한다. 본 장에서는 완전 무작위 배정 설계(Completely Randomized Designs), 요인 설계(Factorial Designs), 교차 시험(Crossover Trials)을 포함한 고전적 및 고급 설계를 폭넓게 다룬다. 또한 선택 문제(Selection Problem)와 편향이 초래하는 결과에 대해 심도 있게 논의한다. 블록화(Blocking), 층화(Stratification), 요인 조작(Factorial Manipulation)과 같은 주제를 실무적 구현 관점에서 탐구한다. 처치 배정 메커니즘을 설명하기 위해 통계적 표기법을 도입하고 복잡한 개념을 명확히 전달하기 위해 시각적 다이어그램을 활용한다. 나아가 독자들이 실제 비즈니스 환경의 복잡성에 대비할 수 있도록 최근 연구 동향과 전통적 설계의 한계점도 함께 살펴본다.
 
 신규 광고 캠페인이 매출을 증대시킬지 결정하려는 마케팅 관리자나, 세제 혜택이 소비자 지출에 미치는 영향을 조사하는 경제학자를 상상해 보라. 두 경우 모두 단순한 상관관계가 아닌 인과 효과를 규명할 수 있는 방법이 필요하다. 바로가 지점에서 실험설계가 필수적인 도구가 된다.
 
 실험설계의 핵심은 연구가 효율적으로 수행되고 타당한 결론을 도출할 수 있도록 보장하는 것이다. 비즈니스 응용에서 실험은 가격 책정 전략, 마케팅 전술, 금융 개입의 효과를 정량화하는 데 도움을 준다. 잘 설계된 실험은 편향을 줄이고 변동성을 통제하며 인과추론의 정확성을 극대화한다.
-
 
 ### 실험설계의 기본 원칙
 
@@ -22046,8 +21589,7 @@ $$
 
 이러한 원칙 외에도 블록화(Blocking)와 요인 설계(Factorial Designs)를 통해 실험의 정확도를 더욱 향상시킬 수 있다.
 
-
-### 인과추론의 표준: 무작위 대조 시험 
+### 인과추론의 표준: 무작위 대조 시험
 
 무작위 대조 시험(Randomized Controlled Trials, RCT)은 인과추론의 가장 확실한 표준(Gold standard)이다. RCT의 강력한 힘은 무작위 배정(Random Assignment)에서 비롯되며 이는 처치 집단과 통제 집단 간의 차이가 오직 개입(처치)에 의해서만 발생하도록 보장한다.
 
@@ -22072,7 +21614,6 @@ RCT는 두 개의 그룹으로 구성된다:
 이러한 문제를 해결하기 위해 사회과학자들은 실험 환경을 근사하는 준실험 방법론(Quasi-Experimental Methods)을 사용한다.
 
 RCT는 내적 타당성(Internal Validity)을 확립하여 관찰된 처치 효과를 인과적으로 해석 가능하게 만든다. 비록 무작위 배정이 *다른 모든 조건이 동일하다(ceteris paribus)*는 것과 완전히 같은 의미는 아니지만 유사한 효과를 달성한다. 즉, 평균적으로 처치 집단과 통제 집단은 비교 가능해진다.
-
 
 선택 문제
 
@@ -22107,7 +21648,7 @@ $$
 Y_i = Y_{0i} + (Y_{1i} - Y_{0i})D_i
 $$
 
-이는 특정 개인에 대해 $Y_{1i}$ 또는 $Y_{0i}$ 중 하나만을 관측할 뿐, 둘 다를 동시에 관측할 수는 없음을 의미한다. 타임머신을 발명하지 않는 한 반사실(Counterfactual)을 직접 관측할 수 없으므로, 처치 효과를 추정하기 위해 통계적 추론에 의존해야 한다.
+이는 특정 개인에 대해 $Y_{1i}$ 또는 $Y_{0i}$ 중 하나만을 관측할 뿐, 둘 다를 동시에 관측할 수는 없음을 의미한다. 타임머신을 발명하지 않는 한 반사실(Counterfactual)을 직접 관측할 수 없으므로 처치 효과를 추정하기 위해 통계적 추론에 의존해야 한다.
 
 결과의 관측된 차이
 
@@ -22160,7 +21701,6 @@ E[Y_i | D_i = 1] - E[Y_i | D_i = 0] = E[Y_{1i} - Y_{0i}]
 $$
 
 따라서 무작위 대조 시험은 평균 처치 효과(ATE)의 불편추정치를 제공한다.
-
 
 #### 회귀분석을 통한 또 다른 표현
 
@@ -22218,7 +21758,6 @@ $$
 
 따라서 진정한 무작위 배정 하에서는 선택 편향이 사라지고 관측된 차이가 인과 효과 $\rho$를 직접 추정한다.
 
-
 ##### 추가 변수 통제
 
 실제 현실에서는 무작위 배정이 불완전하여 선택 편향이 여전히 존재할 수 있다. 이를 완화하기 위해 인구통계학적 특성, 기업 규모, 이전 구매 행동과 같은 통제변수 ($X_i$)를 도입한다.
@@ -22243,13 +21782,11 @@ $$
 
 bertrand2004emily 의 유명한 연구는 동일한 입사 지원서에 흑인식 이름과 백인식 이름을 무작위로 배정하여 채용 과정에서의 인종 차별을 조사했다. 저자들은 이름을 무작위로 배정함으로써 교육 및 경력과 같은 교란요인을 제거하여 인종이 면접 연락률에 미치는 인과 효과를 추정할 수 있었다.
 
-
-### 실험설계에서의 분산 감소 기법 
+### 실험설계에서의 분산 감소 기법
 
 무작위 배정은 평균의 차이가 평균 처치 효과의 불편추정치임을 보장하지만 정밀도(Precision)에 대해는 아무것도 보장하지 않는다. 지출액, 매출, 체류 시간, 트레이딩 손익과 같이 결과변수에 노이즈가 많은 경우 작은 효과라도 감지하려면 대규모 표본이 필요하다. 분산 감소 기법(Variance Reduction Methods)은이 문제를 직접적으로 해결한다. 이 방법들은 무작위 배정 전에 확정된 정보를 활용하여 결과변수를 조정함으로써 추정량의 기댓값을 왜곡하지 않고 표준오차를 줄인다. 현대 온라인 실험에서 이러한 보정 기법은 가장 적은 비용으로 가장 높은 효과를 얻을 수 있는 개선책 중 하나이다 (deng2013improving).
 
 본 절에서는 실무에서 널리 활용되는 두 가지 대표적인 보정 기법을 다룬다. CUPED는 실험 전 공변량(주로 동일 지표의 실험 전 기간 데이터)을 사용한다. CUPAC은 과거 데이터로 학습된 머신러닝 모델의 예측값으로 해당 공변량을 대체하여가 아이디어를 일반화한다. 두 기법 모두 회귀 조정(Regression Adjustment)으로 환원되며 본서의 다른 장에서 다루는 이중차분법(Difference-in-Differences)의 논리와도 밀접하게 연결된다.
-
 
 #### CUPED
 
@@ -22502,7 +22039,6 @@ tibble(
 )
 ```
 
-
 #### CUPED 대 이중차분법
 
 CUPED는 특히 공변량이 결과변수의 실험 전 기간 값일 때 이중차분법(DiD)과 매우 유사해 보인다. 그러나 두 기법은 근본적으로 서로 다른 문제를 해결한다. CUPED는 무작위 실험을 위한 정밀도 향상(분산 감소) 도구인 반면, 이중차분법은 비무작위 환경에서 시간을 활용하여 편향을 제거하는 식별(Identification) 도구이다. 두 방법은 특수한 대수학적 조건에서만 일치한다.
@@ -22560,10 +22096,10 @@ Y1  <- 0.8 * Y0 + rnorm(n, sd = 2) + tau * T
 
 dat_did <- data.frame(T, Y0, Y1)
 
-## 변화 점수(Change score) 평균 차이로서의 이중차분법
+# 변화 점수(Change score) 평균 차이로서의 이중차분법
 did <- with(dat_did, mean((Y1 - Y0)[T == 1]) - mean((Y1 - Y0)[T == 0]))
 
-## theta = 1로 고정한 CUPED
+# theta = 1로 고정한 CUPED
 cuped_theta1 <- with(
   dat_did,
   mean((Y1 - 1 * (Y0 - mean(Y0)))[T == 1]) -
@@ -22588,10 +22124,9 @@ c(theta_star = theta_star, CUPED_opt = cuped_opt)
 
 실무 적용 규칙은 명확하다. 사전 데이터가 있는 무작위 실험에서는 계수를 추정하는 CUPED나 ANCOVA를 사용하라. 이것이 정밀도 관점에서 최적의 선택이다. 무작위 배정이 없는 환경에서는 이중차분법을 사용하되 그래프, 위약 검정, 사건 연구 증거를 통해 평행 추세를 입증해야 한다. 이중차분법은 본질적으로 $\theta = 1$인 CUPED와 유사하지만 가정을 통한 식별을 위한 도구이며 CUPED는 무작위 배정 하에서 분산 감소를 위한 도구이다.
 
-
 #### CUPAC
 
-항상 훌륭한 실험 전 지표를 사용할 수 있는 것은 아니다. 신규 유저나 신제품은 일관된 사전 기간이 없고, 희소한 지표는 대다수 유저가 0의 값을 가지며 완전히 새로운 지표는 과거 이력이 없고, 계절성이나 런칭 효과가 사전 기간을 왜곡할 수 있다. CUPAC(Controlled-experiment Using Pre-experiment data with Adaptive Covariates)은 원시 사전 지표 대신 과거 행동, 계정 속성, 맥락 정보와 같은 풍부한 처치 전 특성으로 구축된 예측값 $\hat{m}$으로 이를 대체하여가 문제를 해결한다. 깔끔한 사전 지표가 없더라도 기준선 결과는 처치 전 데이터로부터 종종 예측 가능하다는 직관에 기반한다.
+항상 훌륭한 실험 전 지표를 사용할 수 있는 것은 아니다. 신규 유저나 신제품은 일관된 사전 기간이 없고 희소한 지표는 대다수 유저가 0의 값을 가지며 완전히 새로운 지표는 과거 이력이 없고 계절성이나 런칭 효과가 사전 기간을 왜곡할 수 있다. CUPAC(Controlled-experiment Using Pre-experiment data with Adaptive Covariates)은 원시 사전 지표 대신 과거 행동, 계정 속성, 맥락 정보와 같은 풍부한 처치 전 특성으로 구축된 예측값 $\hat{m}$으로 이를 대체하여가 문제를 해결한다. 깔끔한 사전 지표가 없더라도 기준선 결과는 처치 전 데이터로부터 종종 예측 가능하다는 직관에 기반한다.
 
 ##### 설정 및 추정량
 
@@ -22647,7 +22182,7 @@ W <- tibble(
   x3 = runif(n, -1, 1)
 )
 
-## 기준선 매출 신호 + 노이즈, 두터운 꼬리를 갖는 승수
+# 기준선 매출 신호 + 노이즈, 두터운 꼬리를 갖는 승수
 baseline_signal  <- 2 + 1.5 * W$x1 + 0.8 * W$x2 - 1.0 * W$x3
 noise            <- rnorm(n, 0, 3)
 heavy_multiplier <- rlnorm(n, meanlog = 0, sdlog = 0.35)
@@ -22657,7 +22192,7 @@ tau_i <- 0.3 + 0.2 * W$x1   # 작은 이질적 효과
 T     <- rbinom(n, 1, 0.5)
 Y     <- Y0 + T * tau_i
 
-## 노이즈가 많고 희소한 사전 기간 매출 프록시
+# 노이즈가 많고 희소한 사전 기간 매출 프록시
 X_pre <- pmax(0, 0.6 * Y0 + rnorm(n, 0, 6))
 X_pre <- ifelse(runif(n) < 0.35, 0, X_pre)   # 35%는 사전 활동이 없음
 
@@ -22683,7 +22218,7 @@ Y0_hist               <- (baseline_signal_hist + noise_hist) * heavy_multiplier_
 
 hist_dat <- bind_cols(W_hist, tibble(Y0 = Y0_hist))
 
-## 처치 전 특성으로부터 기준선 결과 예측
+# 처치 전 특성으로부터 기준선 결과 예측
 m_fit <- lm(Y0 ~ x1 + x2 + x3, data = hist_dat)
 mhat  <- predict(m_fit, newdata = dat)
 
@@ -22771,7 +22306,7 @@ t_stat <- d / se
 p_val  <- 2 * stats::pt(abs(t_stat), df = n1 + n0 - 2, lower.tail = FALSE)
 smd    <- d / sqrt((s1^2 + s0^2) / 2)
 
-## 설계에 맞춘 무작위 순열 기반 p-값
+# 설계에 맞춘 무작위 순열 기반 p-값
 set.seed(1)
 B <- 100
 d_perm <- replicate(B, {
@@ -22824,11 +22359,9 @@ tibble(
 
 고차원 처치 전 특성의 경우 CUPAC은 넓은 회귀식에서 자유도를 낭비하는 대신 많은 공변량을 단일한 강력한 예측값으로 압축하여 보정하므로 특히 매력적이다. 동일한 예측값은 이질적 효과를 탐색할 때 기준선 통제변수로 사용될 수 있으며 예측 후 보정(Predict-then-adjust) 논리는 무작위 배정이 사라졌을 때 더욱 중요해지는 이중 강건 추정량의 결과 회귀 구성요소와 직접적으로 연결된다.
 
-
 ### 고전적 실험설계
 
 실험설계는 실험 결과가 통계적으로 유효하고 실무적으로 적용 가능하도록 구조화된 프레임워크를 제공한다. 설계의 선택은 연구 질문, 처치의 성격, 잠재적인 변동성 원천에 따라 달라진다. 이러한 설계들에 대한 보다 심도 있는 통계적 이해는 분산분석(ANOVA) 장에서 다시 다룰 것이다.
-
 
 #### 완전 무작위 배정 설계
 
@@ -22854,7 +22387,7 @@ $$
 ```r
 set.seed(123)
 
-## 이메일 마케팅 실험을 위한 시뮬레이션 데이터셋
+# 이메일 마케팅 실험을 위한 시뮬레이션 데이터셋
 data <- data.frame(
   group = rep(c("A", "B", "C"), each = 10),
   response = c(rnorm(10, mean=50, sd=5),
@@ -22862,7 +22395,7 @@ data <- data.frame(
                rnorm(10, mean=60, sd=5))
 )
 
-## 그룹 간 차이를 검정하기 위한 ANOVA
+# 그룹 간 차이를 검정하기 위한 ANOVA
 anova_result <- aov(response ~ group, data = data)
 summary(anova_result)
 ```
@@ -22894,7 +22427,7 @@ $$
 ```r
 set.seed(123)
 
-## 매장 레이아웃 실험을 위한 시뮬레이션 데이터셋
+# 매장 레이아웃 실험을 위한 시뮬레이션 데이터셋
 data <- data.frame(
   block = rep(c("Urban", "Suburban", "Rural"), each = 6),
   layout = rep(c("A", "B", "C"), times = 6),
@@ -22903,7 +22436,7 @@ data <- data.frame(
             rnorm(6, mean=210, sd=20))
 )
 
-## 블록 요인을 포함한 ANOVA
+# 블록 요인을 포함한 ANOVA
 anova_block <- aov(sales ~ layout + block, data = data)
 summary(anova_block)
 
@@ -22935,14 +22468,14 @@ $$
 ```r
 set.seed(123)
 
-## 시뮬레이션 데이터셋
+# 시뮬레이션 데이터셋
 data <- expand.grid(
   Price = c("High", "Low"),
   Advertising = c("TV", "Social Media"),
   Replicate = 1:10
 )
 
-## 반응 변수 (매출) 생성
+# 반응 변수 (매출) 생성
 data$Sales <- with(data, 
                    100 + 
                    ifelse(Price == "Low", 10, 0) + 
@@ -22950,7 +22483,7 @@ data$Sales <- with(data,
                    ifelse(Price == "Low" & Advertising == "Social Media", 5, 0) +
                    rnorm(nrow(data), sd=5))
 
-## 이원 분산분석 (Two-way ANOVA)
+# 이원 분산분석 (Two-way ANOVA)
 anova_factorial <- aov(Sales ~ Price * Advertising, data = data)
 summary(anova_factorial)
 ```
@@ -22978,7 +22511,7 @@ $$
 ```r
 set.seed(123)
 
-## 시뮬레이션 데이터셋
+# 시뮬레이션 데이터셋
 data <- data.frame(
   Subject = rep(1:10, each = 2),
   Period = rep(c("Period 1", "Period 2"), times = 10),
@@ -22986,7 +22519,7 @@ data <- data.frame(
   Response = c(rnorm(10, mean=50, sd=5), rnorm(10, mean=55, sd=5))
 )
 
-## 교차 ANOVA
+# 교차 ANOVA
 anova_crossover <-
   aov(Response ~ Treatment + Period + Error(Subject / Period),
       data = data)
@@ -23001,7 +22534,6 @@ summary(anova_crossover)
 예시: 농업 실험
 
 한 농장에서 두 가지 관개 방식(점적 관개 vs. 스프링클러)과 두 가지 토양 유형(점토 vs. 모래)이 작물 수확량에 미치는 영향을 테스트한다. 관개 시스템은 농장 단위로 설치되어 변경하기 어려우므로 주구 요인으로 처리된다. 반면 서로 다른 토양 유형은 각 농장 내에 존재하여 보다 쉽게 테스트할 수 있으므로 세구 요인이 된다.
-
 
 수학적 모델
 
@@ -23023,13 +22555,12 @@ $$
 
 분할구 설계의 핵심적인 특징은 주구 요인($\alpha_i$)은 농장 수준 분산($B_k$)에 대해 검정되는 반면, 세구 요인($\beta_j$)은 개별 분산($\epsilon_{ijk}$)에 대해 검정된다는 점이다.
 
-
 주구 수준의 변동성을 고려하기 위해 농장을 확률 효과(Random Effect)로 처리하는 혼합 효과 모델(Mixed Effects Model)을 사용하여 분할구 설계를 모형화한다.
 
 ```r
 set.seed(123)
 
-## 분할구 실험을 위한 시뮬레이션 데이터셋
+# 분할구 실험을 위한 시뮬레이션 데이터셋
 data <- data.frame(
   Farm = rep(1:6, each = 4), # 6개 농장 (주구)
   
@@ -23041,13 +22572,13 @@ data <- data.frame(
   Yield = c(rnorm(12, mean=30, sd=5), rnorm(12, mean=35, sd=5)) 
 )
 
-## 혼합 효과 모델 라이브러리 로드
+# 혼합 효과 모델 라이브러리 로드
 library(lme4)
 
-## 혼합 효과 모델: 농장 변동을 고려한 주구 요인(관개) 모델링
+# 혼합 효과 모델: 농장 변동을 고려한 주구 요인(관개) 모델링
 model_split <- lmer(Yield ~ Irrigation * Soil + (1 | Farm), data = data)
 
-## 모델 요약
+# 모델 요약
 summary(model_split)
 ```
 
@@ -23086,13 +22617,12 @@ $$
 
 이를 통해 각 처치가 두 교란요인 전체에 걸쳐 균등하게 균형을 이루도록 한다.
 
-
 조립 방법을 주요 요인으로 취급하고 교대조와 작업대를 통제하여 라틴 방격 설계를 구현한다.
 
 ```r
 set.seed(123)
 
-## 라틴 방격 배치 정의
+# 라틴 방격 배치 정의
 latin_square <- data.frame(
   Shift = rep(1:3, each = 3), # 행
   Workstation = rep(1:3, times = 3), # 열
@@ -23103,7 +22633,7 @@ latin_square <- data.frame(
            rnorm(3, mean = 28, sd = 3),
            rnorm(3, mean = 32, sd = 3)) # 조립 시간)
 
-## 라틴 방격 설계를 위한 ANOVA
+# 라틴 방격 설계를 위한 ANOVA
 anova_latin <-
   aov(Time ~ factor(Shift) + factor(Workstation) + factor(Method),
       data = latin_square)
@@ -23113,7 +22643,6 @@ summary(anova_latin)
 
 - "Method"의 p-값이 유의하면 조립 방법에 따라 생산 시간에 차이가 있다고 결론을 내린다.
 - "Shift"나 "Workstation"이 유의하다면 해당 변수들에 걸쳐 체계적인 차이가 존재함을 나타낸다.
-
 
 ### 고급 실험설계
 
@@ -23133,7 +22662,7 @@ summary(anova_latin)
 ```r
 set.seed(123)
 
-## 층화 집단 생성
+# 층화 집단 생성
 data <- data.frame(
   income_group = rep(c("Low", "Medium", "High"), each = 10),
   
@@ -23141,7 +22670,7 @@ data <- data.frame(
   treatment = sample(rep(c("New Policy", "Old Policy"), each = 15)) 
 )
 
-## 층화 결과 확인
+# 층화 결과 확인
 table(data$income_group, data$treatment)
 ```
 
@@ -23153,7 +22682,7 @@ table(data$income_group, data$treatment)
 
 그러나 많은 학교가 정원 초과(수요가 공급을 초과) 상태였기 때문에 자리를 배정하기 위해 무작위 복권 추첨(Lottery) 시스템을 사용했다.
 
-따라서 학교 등록 자체는 완전히 무작위가 아니었지만 복권 추첨 결과는 무작위였으므로, 연구자들은 복권에 당첨된 모든 학생이 실제로 등록하지는 않았다는 점을 고려하면서 의도 기반 처치 효과(ITT)를 추정할 수 있었다.
+따라서 학교 등록 자체는 완전히 무작위가 아니었지만 복권 추첨 결과는 무작위였으므로 연구자들은 복권에 당첨된 모든 학생이 실제로 등록하지는 않았다는 점을 고려하면서 의도 기반 처치 효과(ITT)를 추정할 수 있었다.
 
 이 상황은 다음과 같은 고전적인 사례를 보여준다:
 
@@ -23206,7 +22735,6 @@ $$
 
 이 도구변수 접근법은 무작위 복권 배정을 활용하여 선택 편향을 교정한다.
 
-
 수치 예제
 
 10명의 학생이 당첨되고 10명의 학생이 탈락했다고 가정한다.
@@ -23231,7 +22759,6 @@ $$
 
 : 순응 유형별 선택 및 처치 효과 (탈락자)
 
-
 의도 기반 처치 효과 계산:
 
 복권에 당첨된 학생과 탈락한 학생의 기대 결과를 계산한다.
@@ -23249,7 +22776,6 @@ $$
 \text{의도 기반 처치 효과 (ITT)} = 0. - 0. = 0.
 $$
 
-
 이제 당첨자와 탈락자의 등록 확률을 계산한다:
 
 $$
@@ -23266,7 +22792,6 @@ $$
 $$
 
 이를 통해 진정한 처치 효과가 1단위임을 확인한다.
-
 
 추가적인 요인($X_i$)을 반영하기 위해 모델을 다음과 같이 확장한다:
 
@@ -23290,8 +22815,7 @@ $$
 
 이는 복권 기반 배정이 인과추론에 유용하지만 불완전한 도구인 이유를 보여준다: 복권 당첨은 무작위이지만 지원자는 무작위가 아니기 때문이다.
 
-
-#### 재무작위화 
+#### 재무작위화
 
 표준 무작위 배정에서 기준선 공변량은 평균적으로만 균형을 이룰 뿐이며 무작위 우연에 의해 불균형이 여전히 발생할 수 있다. 재무작위화(Re-randomization)는 실험이 시작되기 전에 공변량 균형을 점검하여 바람직하지 않은 무작위 배정을 사전에 걸러내ㄴ다 (morgan2012rerandomization).
 
@@ -23299,8 +22823,8 @@ $$
 
 - 무작위 배정이 항상 균형을 보장하지는 않음:
  - 예시: 10개의 공변량이 있을 때 $\alpha = 0.05$ 수준에서 적어도 하나의 불균형이 발생할 확률은 다음과 같다:
- $$ 
- 1 - (1 - 0.05)^{10} = 0. = 40\% 
+ $$
+ 1 - (1 - 0.05)^{10} = 0. = 40\%
  $$
 
  - 이는 처치 집단 간에 일부 불균형이 발생할 가능성이 상당히 높음을 의미한다.
@@ -23315,7 +22839,6 @@ $$
 
 **[참고] 그림을 불러올 수 없습니다: The Randomization Procedure**
 
-
 예시: 실험 그룹 균형 맞추기
 
 온라인 소매업체가 두 가지 웹사이트 디자인(A와 B)을 테스트하면서 주요 고객 인구통계 특성(예: 연령)이 처치 집단 간에 균형을 이루도록 하고자 한다.
@@ -23325,12 +22848,12 @@ $$
 ```r
 set.seed(123)
 
-## 균형 기준 정의: 평균 연령 차이가 1세 미만인지 확인
+# 균형 기준 정의: 평균 연령 차이가 1세 미만인지 확인
 balance_criterion <- function(data) {
   abs(mean(data$age[data$group == "A"]) - mean(data$age[data$group == "B"])) < 1
 }
 
-## 균형 기준이 충족될 때까지 무작위 배정 반복
+# 균형 기준이 충족될 때까지 무작위 배정 반복
 repeat {
   data <- data.frame(
     age = rnorm(100, mean = 35, sd = 10),
@@ -23339,7 +22862,7 @@ repeat {
   if (balance_criterion(data)) break
 }
 
-## 최종 그룹별 평균 확인
+# 최종 그룹별 평균 확인
 tapply(data$age, data$group, mean)
 ```
 
@@ -23348,7 +22871,7 @@ tapply(data$age, data$group, mean)
 재무작위화는 공변량 행렬($\mathbf{X}$)과 처치 배정($\mathbf{W}$)의 함수에 기반한다.
 
 $$
-W_i = 
+W_i =
 \begin{cases}
 1, & \text{처치} \\
 0, & \text{통제}
@@ -23378,7 +22901,6 @@ $$
 
 여기서 $k$는 균형을 맞추고자 하는 공변량의 수이다.
 
-
 재무작위화 임계값 선택 ($M > a$)
 
 $p_a$를 무작위 배정을 수락할 확률로 정의한다:
@@ -23394,19 +22916,18 @@ $$
 
 여기서 $a$는 허용 가능한 균형 임계값을 기반으로 선택된다.
 
-
 실험을 진행하기 전에 처치 집단과 통제 집단이 잘 일치하도록 마할라노비스 거리를 균형 기준으로 적용한다.
 
 ```r
 set.seed(123)
 library(MASS)
 
-## 2개의 공변량을 갖는 데이터셋 생성
+# 2개의 공변량을 갖는 데이터셋 생성
 n <- 100
 X <- mvrnorm(n, mu = c(0, 0), Sigma = matrix(c(1, 0.5, 0.5, 1), 2, 2))
 colnames(X) <- c("Covariate1", "Covariate2")
 
-## 마할라노비스 거리를 이용한 균형 함수
+# 마할라노비스 거리를 이용한 균형 함수
 balance_criterion <- function(X, group) {
   X_treat <- X[group == 1, ]
   X_control <- X[group == 0, ]
@@ -23419,18 +22940,17 @@ balance_criterion <- function(X, group) {
   return(M < 3.84)  
 }
 
-## 균형이 맞을 때까지 무작위 배정 반복
+# 균형이 맞을 때까지 무작위 배정 반복
 repeat {
   group <- sample(c(0, 1), n, replace = TRUE)
   if (balance_criterion(X, group)) break
 }
 
-## 최종 균형 점검 결과 출력
+# 최종 균형 점검 결과 출력
 table(group)
 colMeans(X[group == 1, ])  # 처치 집단 평균
 colMeans(X[group == 0, ])  # 통제 집단 평균
 ```
-
 
 #### 2단계 무작위 실험
 
@@ -23445,7 +22965,6 @@ colMeans(X[group == 0, ])  # 통제 집단 평균
 1. 초기 처치의 효과.
 2. 후속 처치의 효과.
 3. 두 단계 간의 잠재적 상호작용 효과.
-
 
 ##### 예시: 맞춤형 광고 실험
 
@@ -23466,16 +22985,15 @@ $$
 
 내포(Nested) 구조는 2단계 처치($\beta_{j(i)}$)가 각 1단계 처치 집단 내에서 배정되도록 보장한다.
 
-
 ```r
 set.seed(123)
 
-## 1단계 무작위 배정 생성 (초기 광고)
+# 1단계 무작위 배정 생성 (초기 광고)
 data <- data.frame(
   stage1 = sample(c("Ad A", "Ad B"), 100, replace = TRUE),
   stage2 = rep(NA, 100)  # 2단계 무작위 배정을 위한 플레이스홀더)
 
-## 1단계 반응에 기반한 2단계 배정
+# 1단계 반응에 기반한 2단계 배정
 data$stage2[data$stage1 == "Ad A"] <-
     sample(c("Discount", "No Discount"),
            sum(data$stage1 == "Ad A"),
@@ -23485,7 +23003,7 @@ data$stage2[data$stage1 == "Ad B"] <-
            sum(data$stage1 == "Ad B"),
            replace = TRUE)
 
-## 최종 무작위 배정 결과 출력
+# 최종 무작위 배정 결과 출력
 table(data$stage1, data$stage2)
 ```
 
@@ -23493,7 +23011,6 @@ table(data$stage1, data$stage2)
 
 1. 초기 광고의 공정한 배정.
 2. 사용자 참여도에 기반한 2단계 적응형 타깃팅.
-
 
 #### 간섭과 비순응이 존재하는 2단계 무작위 실험
 
@@ -23531,7 +23048,7 @@ $$
 set.seed(123)
 library(ivreg)  # 도구변수 회귀 패키지 로드
 
-## 1단계 처치 배정 데이터 생성
+# 1단계 처치 배정 데이터 생성
 n <- 500
 data <- data.frame(
   Z = sample(c(0, 1), n, replace = TRUE),  # 초기 무작위 배정
@@ -23539,14 +23056,14 @@ data <- data.frame(
   Y = NA   # 결과변수 (예: 구매액)
 )
 
-## 비순응 도입: 80% 순응률
+# 비순응 도입: 80% 순응률
 data$D <- ifelse(runif(n) < 0.8, data$Z, 1 - data$Z)
 
-## 진정한 처치 효과를 반영한 결과변수(Y) 생성
-## D가 Y에 미치는 실제 효과는 3
+# 진정한 처치 효과를 반영한 결과변수(Y) 생성
+# D가 Y에 미치는 실제 효과는 3
 data$Y <- 5 + 3 * data$D + rnorm(n, mean = 0, sd = 2)  
 
-## 2단계 최소제곱법 (2SLS) 추정
+# 2단계 최소제곱법 (2SLS) 추정
 iv_model <- ivreg(Y ~ D | Z, data = data)
 summary(iv_model)
 
@@ -23555,9 +23072,9 @@ summary(iv_model)
 - 1단계 회귀는 $Z$가 $D$에 얼마나 강하게 영향을 미치는지(순응도)를 추정한다.
 - 2단계 회귀는 $D$가 $Y$에 미치는 진정한 인과 효과를 추정한다.
 
-간섭이 존재하는 경우 표준 도구변수 방법도 편향될 수 있으므로, 연구자들은 네트워크 기반 무작위 배정이나 공간 모델을 탐색해야 한다.
+간섭이 존재하는 경우 표준 도구변수 방법도 편향될 수 있으므로 연구자들은 네트워크 기반 무작위 배정이나 공간 모델을 탐색해야 한다.
 
-#### 간섭 편향을 완화하기 위한 클러스터 무작위 배정 
+#### 간섭 편향을 완화하기 위한 클러스터 무작위 배정
 
 표준 무작위 대조 시험은 안정적 단위 처치 값 가정(SUTVA)에 의존하며 이는 두 부분으로 구성된다. 간섭 부재(No interference) 조건은 한 단위의 잠재적 결과가 다른 단위의 처치 배정에 영향을 받지 않는다는 것을 의미한다. 즉, $Y_i(Z)$는 $Z_i$에만 의존하며 $j \ne i$인 $Z_j$에는 의존하지 않는다. 숨겨진 처치 버전 부재(No hidden versions of treatment) 조건은 각 처치 조건이 명확하게 정의되고 단위 간에 일관되게 적용됨을 의미한다.
 
@@ -23577,7 +23094,7 @@ $$Y_i(Z) = \alpha_i + \beta Z_i + \gamma \rho_i + \varepsilon_i$$
 
 여기서 $\beta$는 직접 처치 효과(Direct treatment effect), $\gamma$는 파급(간접) 효과(Spillover/indirect effect), $\rho_i = \frac{1}{|N_i|} \sum_{j \in N_i} Z_j$는 처치된 이웃의 비율이다. $\gamma \neq 0$일 때 간섭이 존재하며 $\beta$와 $\gamma$의 부호가 다르면 간섭으로 인해 TATE 추정치가 과대 또는 과소평가될 수 있다. 행렬 형태로 $\mathbb{E}[Y_i(Z)] = \alpha_i + \sum_j B_{ij} Z_j$를 만족하는 간섭 행렬 $B$를 정의할 수 있으며 대각 원소는 직접 효과를, 비대각 원소는 간섭을 나타낸다.
 
-클러스터 무작위 배정(Cluster Randomization)은 개별 단위 대신 단위들의 전체 클러스터(그룹)를 처치 또는 통제군에 배정한다. 클러스터 내의 단위들은 서로 간섭할 가능성이 높으므로, 클러스터 전체에 동일한 처치를 적용하면 간섭을 그룹 내부로 국한시킬 수 있다. holtz2025reducing 은 eckles2021bias 를 확장하여 일관된 부호의 $B_{ii}$와 $B_{ij}$를 갖는 선형 간섭 모델에서 클러스터 무작위 배정이 개별 수준 무작위 배정에 비해 항상 간섭 편향을 줄인다는 것을 보였다:
+클러스터 무작위 배정(Cluster Randomization)은 개별 단위 대신 단위들의 전체 클러스터(그룹)를 처치 또는 통제군에 배정한다. 클러스터 내의 단위들은 서로 간섭할 가능성이 높으므로 클러스터 전체에 동일한 처치를 적용하면 간섭을 그룹 내부로 국한시킬 수 있다. holtz2025reducing 은 eckles2021bias 를 확장하여 일관된 부호의 $B_{ii}$와 $B_{ij}$를 갖는 선형 간섭 모델에서 클러스터 무작위 배정이 개별 수준 무작위 배정에 비해 항상 간섭 편향을 줄인다는 것을 보였다:
 
 $$|\mathbb{E}[\hat{\tau}_{\text{cr}} - \tau]| \le |\mathbb{E}[\hat{\tau}_{\text{ind}} - \tau]|$$
 
@@ -23604,7 +23121,7 @@ holtz2025reducing 은 간섭 편향을 실증적으로 측정하고 클러스터
 ##### 실무 적용 청사진
 
 1. 간섭 진단: 먼저 순위 알고리즘, 가격 비교 등 가능한 파급 경로를 이론화한 후, 이중 무작위 배정을 활용한 메타 실험을 수행하여 TATE를 비교하고 네트워크 또는 아이템 유사도 행렬을 사용하여 노출 확률을 정량화한다.
-2. 클러스터 구축: 클릭이나 예약 기반의 대체 행렬 $S$가 주어지면 $W = (S + S^\top)/2$로 대칭화하고, 정규화된 그래프 라플라시안 $L$을 계산한 후, $L$의 상위 $k$개 고유벡터를 통해 노드를 임베딩하고, $k$-평균 군집화를 적용(Gap 통계량으로 $k$ 결정)하며 필요한 경우 극소 클러스터를 병합한다. 이웃 순도(동일 클러스터 내 가장 가까운 이웃의 비율)를 통해 평가하며 Airbnb는 최소 0.9의 기준을 사용했다.
+2. 클러스터 구축: 클릭이나 예약 기반의 대체 행렬 $S$가 주어지면 $W = (S + S^\top)/2$로 대칭화하고 정규화된 그래프 라플라시안 $L$을 계산한 후, $L$의 상위 $k$개 고유벡터를 통해 노드를 임베딩하고 $k$-평균 군집화를 적용(Gap 통계량으로 $k$ 결정)하며 필요한 경우 극소 클러스터를 병합한다. 이웃 순도(동일 클러스터 내 가장 가까운 이웃의 비율)를 통해 평가하며 Airbnb는 최소 0.9의 기준을 사용했다.
 3. 분석 계획: 클러스터 강건 표준오차 또는 호비츠-톰슨 가중치를 사용하고 클러스터 내 상관관계를 보정하며 검정력을 향상시키기 위해 사전 층화를 포함한 OLS를 고려한다.
 
 짧은 시뮬레이션을 통해 편향 감소 효과를 확인할 수 있다:
@@ -23632,7 +23149,6 @@ c(t_ind = t_ind, t_cr = t_cr)
 
 트레이드오프: 클러스터 무작위 배정은 구현 복잡성 증가와 검정력 감소를 대가로 간섭 편향을 실질적으로 낮춘다. 적절한 선택은 파급효과 크기 $\gamma$, 간섭 구조의 세분성, 클러스터 내 사전 층화의 실행 가능성에 따라 달라진다.
 
-
 ### 최근 연구 동향
 
 최근 연구는 온라인 광고 실험에서 광고 콘텐츠의 인과 효과를 측정하는 데 따르는 중대한 과제들을 강조하고 있다. 디지털 광고 플랫폼은 알고리즘 기반 타깃팅 및 동적 광고 전달 메커니즘을 사용하므로 A/B 테스트에 체계적인 편향이 발생할 수 있다 (braun2025where). 주요 우려 사항은 다음과 같다:
@@ -23641,7 +23157,6 @@ c(t_ind = t_ind, t_cr = t_cr)
 - 발산 전달 (Divergent Delivery): 최적화 과정은 "발산 전달"로 이어져, 사용자 참여 패턴과 플랫폼 목표의 차이로 인해 비교 불가능한 처치 집단이 형성될 수 있다. 이는 광고 콘텐츠의 진정한 효과와 노출 알고리즘의 편향을 혼동시키ㄴ다.
 - 측정된 효과의 편향: 알고리즘 타깃팅, 사용자 이질성, 데이터 집계는 추정된 광고 효과의 크기와 방향을 모두 왜곡할 수 있다. 이는 전통적인 A/B 테스트 결과가 광고 소재의 진정한 영향을 정확하게 반영하지 못할 수 있음을 의미한다.
 - 제한된 투명성: 플랫폼은 광고주나 연구자가 독점 타깃팅 메커니즘으로부터 광고 콘텐츠 효과를 분리하도록 지원할 유인이 거의 없다. 따라서 실험 설계자는 이러한 편향을 완화하기 위해 세심한 식별 전략을 설계해야 한다.
-
 
 #### 온라인 A/B 테스팅에서의 공변량 균형: 비둘기집 설계
 
@@ -23669,8 +23184,7 @@ zhao2024pigeonhole 의 연구 결과는 온라인 A/B 테스트를 수행하는 
 
 이 연구는 동적 환경에서의 무작위 실험설계에 관한 광범위한 논의에 기여하며 전통적인 접근 방식에 대한 강력한 대안을 제시한다.
 
-
-#### 값이 0인 결과변수의 처리 
+#### 값이 0인 결과변수의 처리
 
 처치 효과를 분석할 때 흔히 발생하는 문제 중 하나는 결과변수에 0 값이 다수 포함되어 있는 경우이다.
 
@@ -23689,7 +23203,6 @@ zhao2024pigeonhole 의 연구 결과는 온라인 A/B 테스트를 수행하는 
  - 집약적 마진 (Intensive margin): 결과가 이미 양수인 상태에서의 증가량 (예: 구매 고객의 구매액 증가).
  - 처치가 결과에 단조적 효과(Monotonic effect)를 미친다고 가정할 때 집약적 마진의 한계(Bounds)를 추정하기 위해 lee2009training 의 리 한계(Lee Bounds)를 사용할 수 있다.
 
-
 결과변수(예: 매출, 웹사이트 클릭 수)에 0이 많고 처치가 외연적 마진과 집약적 마진 모두에 영향을 미치는 시나리오를 시뮬레이션하는 데이터셋을 생성한다.
 
 ```r
@@ -23699,23 +23212,23 @@ library(tidyverse)
 n <- 1000 # 관측치 수
 p_treatment <- 0.5 # 처치 확률
 
-## 1단계: 처치 변수 D 생성
+# 1단계: 처치 변수 D 생성
 D <- rbinom(n, 1, p_treatment)
 
-## 2단계: 잠재적 결과 생성
-## 미처치 잠재적 결과 (대부분 0)
+# 2단계: 잠재적 결과 생성
+# 미처치 잠재적 결과 (대부분 0)
 Y0 <- rnorm(n, mean = 0, sd = 1) * (runif(n) < 0.3)
 
-## 처치 잠재적 결과 (외연적 및 집약적 마진 모두에 영향)
+# 처치 잠재적 결과 (외연적 및 집약적 마진 모두에 영향)
 Y1 <- Y0 + rnorm(n, mean = 2, sd = 1) * (runif(n) < 0.7)
 
-## 3단계: 처치 배정에 기반한 관측 결과 합성
+# 3단계: 처치 배정에 기반한 관측 결과 합성
 Y_observed <- (1 - D) * Y0 + D * Y1
 
-## 음수 결과 방지 (현실적인 상황 모형화)
+# 음수 결과 방지 (현실적인 상황 모형화)
 Y_observed[Y_observed < 0] <- 0
 
-## 추가 통제변수를 포함한 데이터셋 생성
+# 추가 통제변수를 포함한 데이터셋 생성
 data <- data.frame(
     ID = 1:n,
     Treatment = D,
@@ -23723,14 +23236,14 @@ data <- data.frame(
     X = rnorm(n) # 통제변수) |>
     dplyr::mutate(positive = Outcome > 0) # 외연적 마진 지시변수
 
-## 처음 몇 행 확인
+# 처음 몇 행 확인
 head(data)
 ```
 
 그림은 예제에서 사용된 시뮬레이션 결과변수의 분포를 보여준다.
 
 ```r
-## 결과변수 분포 시각화
+# 결과변수 분포 시각화
 hist(
     data$Outcome,
     breaks = 30,
@@ -23741,19 +23254,19 @@ hist(
 
 ##### 평균의 백분율 변화 추정
 
-로그 변환을 사용할 수 없으므로, 0 값을 갖는 결과변수에 강건한 포아송 QMLE를 사용하여 백분율 변화를 추정한다.
+로그 변환을 사용할 수 없으므로 0 값을 갖는 결과변수에 강건한 포아송 QMLE를 사용하여 백분율 변화를 추정한다.
 
 ```r
 library(fixest)
 
-## 포아송 준최대우도추정 (Poisson QMLE)
+# 포아송 준최대우도추정 (Poisson QMLE)
 res_pois <- fepois(
     fml = Outcome ~ Treatment + X, 
     data = data, 
     vcov = "hetero"
 )
 
-## 결과 출력
+# 결과 출력
 etable(res_pois)
 
 ```
@@ -23764,7 +23277,7 @@ etable(res_pois)
 - 비례적 효과(Proportional effect)를 계산하기 위해 계수에 지수 함수를 취한다:
 
 ```r
-## 처치의 비례적 효과 계산
+# 처치의 비례적 효과 계산
 treatment_effect <- exp(coefficients(res_pois)["Treatment"]) - 1
 treatment_effect
 ```
@@ -23772,7 +23285,7 @@ treatment_effect
 표준오차 계산:
 
 ```r
-## 표준오차 계산
+# 표준오차 계산
 se_treatment <- exp(coefficients(res_pois)["Treatment"]) *
     sqrt(res_pois$cov.scaled["Treatment", "Treatment"])
 se_treatment
@@ -23854,14 +23367,13 @@ combined_res |>
 <!-- Chapter: 22.5-interference-spillover.Rmd -->
 <!-- ========================================= -->
 
-
-## 간섭과 파급효과 
+## 간섭과 파급효과
 
 본서에서 다루는 인과추론 기법의 대부분은 한 단위의 처치가 다른 단위의 결과에 영향을 미치지 않는다는 가정에 암묵적으로 의존하고 있다. 그러나가 가정은 편리할 뿐 실제로는 위반되는 경우가 매우 흔한다. 백신 접종을 받은 사람이 백신을 맞지 않은 이웃의 감염 위험을 낮추는 경우, 한 고객에 대한 가격 할인 프로모션이 친구의 구매를 잠식(Cannibalization)하는 경우, 한 학교의 구충제 보급 프로그램이 인근 학교의 감염 전파를 줄이는 경우, 또는 한 은행에 대한 규제 충격이 은행 간 상호 익스포저자를 통해 전파되는 경우처럼, 한 단위의 결과는 다른 단위들의 처치 상태에 의존하게 된다. 이러한 현상은 통계학과 계량경제학에서 밀접하게 관련된 두 가지 용어로 불리ㄴ다. 통계학자들은 이를 간섭(Interference), 즉 안정적 단위 처치 값 가정(SUTVA)의 '간섭 부재' 조건 위반이라고 부른다. 경제학자와 실증 연구자들은 흔히 파급효과(Spillover Effect), 동료 효과(Peer Effect), 외부효과(Externality), 또는 전염(Contagion)이라고 부른다. 사용하는 어휘는 다르지만 구조적 문제는 동일하다. 본 장의 목적은이 문제를 엄밀하게 정형화하고 간섭을 인정했을 때 무엇이 식별되고 무엇이 식별되지 않는지 밝히며 실험 이론을 본서의 다른 곳에서 다루는 준실험 및 관찰 연구 설계와 연결하는 것이다.
 
 본 장은 분석가가 직접 제어하는 실험 설계에서 출발하여 관찰 데이터로 나아간다. 먼저 간섭과 이것이 위반하는 SUTVA 가정을 정의하고 노출 매핑(Exposure Mappings)을 중심으로 잠재적 결과 프레임워크를 재구축하며 알려진 무작위 배정을 활용하는 설계 기반 호비츠-톰슨(Horvitz-Thompson) 추정량 (aronow2017estimating)과 노출 매핑이 미지이거나 잘못 명시되었을 때 무엇을 추정할 수 있는지에 대한 현대 이론 (savje2021average; leung2022causal), 그리고 간섭 하에서도 정확성을 유지하는 무작위화 검정(Randomization Tests) (athey2018exact; basse2019randomization)을 다룬다. 이어서 파급효과 추정을 정형화한 부분 간섭(Partial Interference) 설계를 다룬다: 직접, 간접, 총, 전체 효과를 정의한 hudgens2008toward 의 2단계 무작위 설계, `inferference` 패키지 (saul2017recipe)를 활용한 역확률 가중(IPW) 추정, nickerson2008voting 의 가구 내 투표 동원 실험 재현, 경제학자들이 구축 효과(Displacement)와 일반균형 파급효과를 측정하기 위해 사용하는 무작위 포화 실험(Randomized Saturation Experiments) (crepon2013labor; egger2022general)을 살펴본다. 관찰 연구 영역에서는 manski1993identification 의 동료 효과 회귀분석에서의 반사 문제(Reflection Problem), 관측된 네트워크에서의 인과추론, 이분형(Bipartite) 및 군집형 간섭, 플랫폼 및 시간적 간섭, 실증 금융에서 사용되는 연계성(Connectedness) 지표를 다룬다. 마지막으로 파급효과가 이중차분법(DiD)의 통제군을 오염시키고 도구변수(IV) 설계의 배제 제약을 위협하며 매칭(Matching)의 비교 논리를 훼손하는 준실험 설계에서의 간섭 위협을 다룬다. 본 장은 이중차분법의 현대적 이슈(제 DiD에서의 현대적 주요 쟁점 절) 및 준실험 기초(제 준실험 방법론 절)와 상호 참조되며 그곳에서 전제된 간섭 부재 가정을 정면으로 검토하는 장이다.
 
-### SUTVA와 간섭 부재의 의미 
+### SUTVA와 간섭 부재의 의미
 
 rubin1980randomization 에서 공식화되고 Imbens 등 (2015) 에서 심도 있게 다루어진 안정적 단위 처치 값 가정(SUTVA)은 두 가지 요구사항을 포함한다. 첫째는 간섭 부재(No interference)로, 한 단위의 잠재적 결과는 오직 자신의 처치 배정에만 의존하며 다른 단위들의 배정에는 영향을 받지 않는다는 것이다. 둘째는 처치의 숨겨진 변형 부재(No hidden variation in treatment)로, 각 처치 수준의 정의가 명확하고 일관되어 "처치됨"이 모든 단위에 대해 동일한 의미를 갖는다는 것이다. 두 조건 모두 실질적이며 사회과학에서 일상적으로 위반되지만 본 장에서는 첫 번째 조건에 집중한다.
 
@@ -23879,7 +23391,7 @@ $$
 
 문헌에서 다루는 세 가지 체제를 구분하는 것이 유용하다. 간섭 부재(No interference) 하에서는 자신의 처치로의 축소가 정확히 성립한다. 임의의(일반적) 간섭(Arbitrary/General interference) 하에서는 $Y_i$가 아무런 제약 없이 전체 벡터 $\mathbf{D}$에 의존할 수 있으며 이는 가장 솔직한 가정이지만 반복(Replication)을 제공하는 설계 없이는 식별이 가장 어렵다. 이 둘 사이에 sobel2006randomized 및 hudgens2008toward 가 도입한 부분 간섭(Partial interference)이 위치한다. 부분 간섭 하에서는 모집단이 여러 그룹(가구, 학급, 마을, 시장)으로 분할되어 그룹 내에서는 간섭이 자유롭게 작용하지만 그룹 간에는 간섭이 발생하지 않는다고 가정한다. 부분 간섭은 각 그룹 내에서 파급효과를 추정하는 데 필요한 독립적인 반복을 제공하므로가 분야의 핵심 작업 가정이 되며 아래의 설계 이론 대부분은 이를 전제한다.
 
-### 간섭 하에서의 잠재적 결과와 노출 매핑 
+### 간섭 하에서의 잠재적 결과와 노출 매핑
 
 $Y_i$가 다른 단위들의 배정에 의존한다는 점을 인정하고 나면, 의미 있는 효과 유형들을 정의하기 위한 언어가 필요하다. hudgens2008toward 의 형식적 전개를 따라 단위 $i$를 제외한 모든 단위의 배정을 $\mathbf{D}_$로 표기하면 $Y_i = Y_i(D_i, \mathbf{D}_)$가 된다. 여기서 개념적으로 구별되는 두 가지 대비가 도출된다.
 
@@ -23899,7 +23411,7 @@ $$
 
 ugander2013graph 의 그래프-클러스터 무작위 배정(Graph-Cluster Randomization)은 동일한 문제에 대한 보완적 엔지니어링 대응이다. 개인이 아닌 거친 네트워크 클러스터에 처치를 배정함으로써 한 단위와 그 모든 이웃이 동일한 처치 상태를 공유할 확률을 높여 "완전 처치된 이웃" 노출이 추정 가능할 만큼 충분히 자주 발생하도록 만든다. eckles2017design 은이 설계 논리를 더욱 발전시켜 클러스터 무작위 배정과 노출 기반 분석의 결합이 표준 추정량에서 간섭으로 인한 편향을 실질적으로 줄인다는 것을 이론과 실제 소셜 네트워크 실험을 통해 입증했다. 일반적인 교훈은 간섭 하에서는 설계와 추정대상을 함께 선택해야 한다는 것이다. 무작위 배정 체계가 어떤 노출 대비를 추정할 수 있는지를 근본적으로 결정하기 때문이다.
 
-#### 알려진 노출 확률을 이용한 설계 기반 추정 
+#### 알려진 노출 확률을 이용한 설계 기반 추정
 
 노출 매핑이 채택되면 추정은 설계 기반 표본추출과 정확히 동일하게 진행되며 무작위 배정 자체가 확률을 제공한다. 매핑이 각 단위에 유한한 노출 수준 집합 $k$ 중 하나를 부여한다고 가정하고 일반화된 노출 확률을 다음과 같이 정의한다:
 $$
@@ -23916,11 +23428,11 @@ $$
 $$
 \hat{\mu}_{HT}(k) = \frac{1}{N} \sum_{i=1}^{N} \frac{\mathbf{1}\{f(\mathbf{D}, \theta_i) = k\}\, Y_i}{\pi_i(k)}.
 $$
-이는 모든 단위가 $\pi_i(k) > 0$을 만족하고(양수성 조건, Positivity) 노출 매핑이 올바르게 명시되었을 때 항상 불편성을 가진다. 하예크(Hajek) 변형은 $N$ 대신 역확률 가중치의 합으로 정규화하며 점근적으로만 불편성을 갖지만 가중치의 편차가 클 때 일반적으로 분산이 훨씬 작다. 인과적 대비는 차이 $\tau(k, k') = \mu(k) - \mu(k')$이며 단위 쌍의 결합 노출 확률로부터 보수적인 분산 추정량을 도출할 수 있다. 정밀도는 설계에 의해 지배된다: 베르누이 배정 하에서 "처치되었으나 처치된 이웃이 없음"과 같은 노출은 고차수 단위에게 극히 드물게 발생하여 가중치가 폭발하므로, 클러스터 무작위 배정은 추정대상이 필요로 하는 극단적 노출의 확률을 높이기 위한 장치로 이해할 수 있다.
+이는 모든 단위가 $\pi_i(k) > 0$을 만족하고(양수성 조건, Positivity) 노출 매핑이 올바르게 명시되었을 때 항상 불편성을 가진다. 하예크(Hajek) 변형은 $N$ 대신 역확률 가중치의 합으로 정규화하며 점근적으로만 불편성을 갖지만 가중치의 편차가 클 때 일반적으로 분산이 훨씬 작다. 인과적 대비는 차이 $\tau(k, k') = \mu(k) - \mu(k')$이며 단위 쌍의 결합 노출 확률로부터 보수적인 분산 추정량을 도출할 수 있다. 정밀도는 설계에 의해 지배된다: 베르누이 배정 하에서 "처치되었으나 처치된 이웃이 없음"과 같은 노출은 고차수 단위에게 극히 드물게 발생하여 가중치가 폭발하므로 클러스터 무작위 배정은 추정대상이 필요로 하는 극단적 노출의 확률을 높이기 위한 장치로 이해할 수 있다.
 
 단순 대비가 추정하는 것과 놓치는 것
 
-랜덤 네트워크에서의 간단한 시뮬레이션을 통해 설계 기반 메커니즘을 구체화하고 단순 평균 차이의 미묘한 문제를 살펴본다. 결과변수는 자신의 처치로 인해 1만큼 증가하고 적어도 하나의 이웃이 처치되었을 때 1.5만큼 추가로 증가하므로, 전원 처치 대 전원 미처치의 글로벌 정책 대비는 2.5이다.
+랜덤 네트워크에서의 간단한 시뮬레이션을 통해 설계 기반 메커니즘을 구체화하고 단순 평균 차이의 미묘한 문제를 살펴본다. 결과변수는 자신의 처치로 인해 1만큼 증가하고 적어도 하나의 이웃이 처치되었을 때 1.5만큼 추가로 증가하므로 전원 처치 대 전원 미처치의 글로벌 정책 대비는 2.5이다.
 
 ```r
 set.seed(2026)
@@ -23928,8 +23440,8 @@ library(igraph)
 
 n <- 4000
 g <- sample_gnp(n, p = 6 / (n - 1))
-## 추정대상에 포함된 모든 단위가 모든 노출 수준에서 양의 확률을 갖도록
-## 적어도 하나의 이웃을 가진 단위만 유지 (양수성 조건 만족)
+# 추정대상에 포함된 모든 단위가 모든 노출 수준에서 양의 확률을 갖도록
+# 적어도 하나의 이웃을 가진 단위만 유지 (양수성 조건 만족)
 g <- induced_subgraph(g, which(degree(g) > 0))
 n <- vcount(g)
 A <- as_adjacency_matrix(g, sparse = TRUE)
@@ -23937,7 +23449,7 @@ deg <- degree(g)
 
 p_treat <- 0.5
 
-## iid 베르누이(p) 배정 하에서의 닫힌 형태 노출 확률
+# iid 베르누이(p) 배정 하에서의 닫힌 형태 노출 확률
 pi_c11 <- p_treat * (1 - (1 - p_treat)^deg)
 pi_c10 <- p_treat * (1 - p_treat)^deg
 pi_c01 <- (1 - p_treat) * (1 - (1 - p_treat)^deg)
@@ -23974,7 +23486,7 @@ round(cbind(mean = rowMeans(reps), sd = apply(reps, 1, sd)), 3)
 
 이 표에서 세 가지 교훈을 얻을 수 있다. 첫째, 단순 평균 차이는 정책 대비인 2.5가 아니라 직접효과인 1 근처에 위치한다. 베르누이 배정 하에서 자신의 처치는 이웃 노출과 독립이므로 파급효과 항이 비교 과정에서 완전히 상쇄되며 평균 차이를 "전체 롤아웃의 효과"로 해석하는 분석가는 효과를 60%나 과소평가하게 된다. 이는 추정량의 편향이라기보다는 추정량과 정책 질문 간의 불일치이다. 둘째, 노출 매핑에 기반한 호비츠-톰슨 및 하예크 추정량은 글로벌 대비, 직접효과, 파급효과를 개별적으로 정확하게 복원한다. 셋째, 글로벌 대비에 대한 하예크 추정량의 표준편차는 호비츠-톰슨 추정량의 절반 수준으로, 정규화되지 않은 역확률 가중치의 실무적 대가를 보여준다.
 
-### 미지의 또는 오명세된 노출 매핑 하에서의 추정 
+### 미지의 또는 오명세된 노출 매핑 하에서의 추정
 
 위의 설계 기반 결과는 노출 매핑을 올바르게 알고 있다는 조건에 의존하지만 실제로는 2차 이웃이 영향을 미치거나, 측정된 네트워크에서 일부 엣지가 누락되거나, 인접 행렬에 기록되지 않은 채널을 통해 파급효과가 전파되는 등 완벽한 매핑을 알기 어렵다. 최근 연구들은 간섭 구조를 알 수 없거나 잘못 명시되었거나 근사적으로만 국소적일 때 표준 추정량이 무엇을 추정하는지 규명하고 있다.
 
@@ -23986,9 +23498,9 @@ $$
 
 간섭이 근사적으로 국소적인 환경을 위해 leung2022causal 은 근사 이웃 간섭(Approximate Neighborhood Interference)을 도입한다. 이는 네트워크에서 먼 단위의 배정이 미치는 영향이 특정 반경에서 갑자기 사라지는 것이 아니라 그래프 거리에 따라 감쇠한다는 가정이다. 이 조건 하에서 1차 이웃 노출로 구축된 추정량은 일치성과 점근 정규성을 유지하며 시계열의 HAC 분산 추정량에 대응하는 네트워크 HAC 분산 추정량을 통해 유효한 표준오차를 얻을 수 있다 (leung2020treatment; li2022random). 이러한 결과들은 실무에서 1차 이웃 노출 매핑을 사용하는 관행을 정당화하면서도, 더 강한 노출 가정 없이는 글로벌 반사실을 복원할 수 없음을 명확히 한다.
 
-### 간섭 하에서의 무작위화 검정 
+### 간섭 하에서의 무작위화 검정
 
-추정과 함께 또 다른 강력한 경로는 검정(Testing)이다. 피셔의 무작위화 검정(Fisherian Randomization Tests)은 점근 이론이나 분산 공식 없이 알려진 배정 메커니즘만을 필요로 하므로 간섭 환경에서 매우 유용하다. 그러나 "파급효과가 없다"는 귀무가설은 자신의 처치 효과를 제한하지 않으므로, 단위를 재무작위 배정하면 결과가 알 수 없게 변하여 단순 순열 검정이 무효화되는 문저자가 발생한다.
+추정과 함께 또 다른 강력한 경로는 검정(Testing)이다. 피셔의 무작위화 검정(Fisherian Randomization Tests)은 점근 이론이나 분산 공식 없이 알려진 배정 메커니즘만을 필요로 하므로 간섭 환경에서 매우 유용하다. 그러나 "파급효과가 없다"는 귀무가설은 자신의 처치 효과를 제한하지 않으므로 단위를 재무작위 배정하면 결과가 알 수 없게 변하여 단순 순열 검정이 무효화되는 문저자가 발생한다.
 
 athey2018exact 는 초점 단위(Focal units)를 중심으로 인위적 실험(Artificial experiments)을 구축하여 이를 해결한다. 배정과 독립적으로 초점 단위 부분집합을 선택하고 초점 단위 자신의 배정은 고정한 채 비초점 단위의 배정만을 설계에 따라 재무작위화한다. 비초점 단위의 배정이 초점 단위의 결과에 영향을 미치지 않는다는 귀무가설 하에서 초점 단위의 결과는 변하지 않으므로 검정통계량의 정확한 분포를 얻을 수 있다. basse2019randomization 은 이를 조건부 무작위화 검정 이론으로 일반화하여 비-예리한(Non-sharp) 귀무가설을 조건부 집합 내에서 예리하게 만드는 방법을 제시했다 (liu2014large).
 
@@ -24026,7 +23538,7 @@ c(p_with_spillover = focal_test(tau_spill = 1.5),
 
 실제 파급효과가 있을 때는 검정이 결정적으로 기각되고 파급효과가 없을 때는 유의하지 않은 p-값을 생성한다. 이 검정은 파급효과의 추정치나 분산 공식, 점근적 근사 없이 순수하게 설계만을 활용한다.
 
-### 부분 간섭과 2단계 무작위 설계 
+### 부분 간섭과 2단계 무작위 설계
 
 가장 정교하게 발전된 식별 결과는 부분 간섭과 위계적 2단계 무작위 배정을 가정한다. 표준 프레임워크는 hudgens2008toward 로, 표준이 된 4가지 인과 추정대상을 정의하였으며 tchetgen2012causal 및 vanderweele2012components 에 의해 확장되었다.
 
@@ -24052,25 +23564,25 @@ n <- n_clusters * cluster_size
 
 cluster <- rep(seq_len(n_clusters), each = cluster_size)
 
-## 참 구조 모수
+# 참 구조 모수
 tau_direct <- 1.0   # 직접효과
 tau_spill  <- 2.0   # 클러스터 내 처치 비율의 파급효과
 
-## 각 클러스터 내 무작위 배정 (클러스터별 포화도 무작위 결정)
+# 각 클러스터 내 무작위 배정 (클러스터별 포화도 무작위 결정)
 saturation <- rep(runif(n_clusters, 0.1, 0.9), each = cluster_size)
 D <- rbinom(n, size = 1, prob = saturation)
 
-## 클러스터 내 다른 구성원들의 처치 비율 (Leave-one-out)
+# 클러스터 내 다른 구성원들의 처치 비율 (Leave-one-out)
 treated_in_cluster <- ave(D, cluster, FUN = sum)
 peer_frac <- (treated_in_cluster - D) / (cluster_size - 1)
 
-## 직접효과와 파급효과를 포함하는 결과변수
+# 직접효과와 파급효과를 포함하는 결과변수
 Y <- 0.5 + tau_direct * D + tau_spill * peer_frac + rnorm(n, sd = 1)
 
-## 단순 추정량: 자신의 처치만 포함
+# 단순 추정량: 자신의 처치만 포함
 naive <- coef(lm(Y ~ D))["D"]
 
-## 간섭 고려 추정량: 자신의 처치 및 동료 노출 포함
+# 간섭 고려 추정량: 자신의 처치 및 동료 노출 포함
 aware <- coef(lm(Y ~ D + peer_frac))[c("D", "peer_frac")]
 
 round(c(naive_direct = unname(naive),
@@ -24080,7 +23592,7 @@ round(c(naive_direct = unname(naive),
 
 단순 회귀 계수는 편향을 보이는 반면, 동료 노출을 조건부로 포함한 모델은 직접효과(1)와 파급효과(2)를 모두 정확히 복원한다.
 
-#### 설계에서 추정으로: 역확률 가중치 
+#### 설계에서 추정으로: 역확률 가중치
 
 hudgens2008toward 의 추정대상은 반사실적 배정 프로그램에 대해 정의된다. tchetgen2012causal 은 관측 데이터를 임의의 관심 배정으로 재가중하는 일반적인 역확률 가중(IPW) 추정량을 제공한다:
 $$
@@ -24093,7 +23605,7 @@ $$
 $$
 대표본 이론은 성향 점수 파라미터와 가중 평균을 적층 M-추정 문제로 처리하여 샌드위치 분산 추정량을 제공한다 (perez2014assessing; liu2014large).
 
-#### 소프트웨어 및 백신 응용: inferference 패키지 
+#### 소프트웨어 및 백신 응용: inferference 패키지
 
 이 추정량은 `inferference` 패키지 (saul2017recipe)에 구현되어 있다. 방글라데시 마틀랍의 콜레라 백신 시험 데이터를 모방한 `vaccinesim` 데이터를 활용하여 20%부터 80% 포화도에 걸친 전체 효과 표면을 추정한다.
 
@@ -24130,7 +23642,7 @@ polygon(c(x, rev(x)), c(u, rev(l)), col = "skyblue", border = NA)
 lines(x, y, lwd = 2)
 ```
 
-#### 재현 연구: 가구 내 투표 전염 효과 
+#### 재현 연구: 가구 내 투표 전염 효과
 
 nickerson2008voting 은 2002년 예비선거 전 2인 유권자 가구를 대상으로 방문 투표 독려 실험을 수행했다. 가구원 중 한 명만 대화에 참여하도록 설계하여 직접 접촉 효과와 접촉하지 않은 동거인에 대한 전염 효과를 분리했다. `inferference` 패키지의 `voters` 데이터를 활용하여 이를 재현한다.
 
@@ -24146,19 +23658,19 @@ reach_cnt <- tapply(voters$reached, voters$family, sum)
 voters <- voters[!(voters$family %in% names(reach_cnt[reach_cnt > 1])), ]
 voters <- voters[voters$hsecontact == 1, ]
 
-## 응답 구성원의 접촉 성향 점수
+# 응답 구성원의 접촉 성향 점수
 voters1 <- do.call(rbind, by(voters, voters[, "family"], function(x) x[1, ]))
 coef.voters <- coef(glm(reached ~ c_age, data = voters1,
                          family = binomial(link = "logit")))
 
-## 오라클 성향 함수 정의
+# 오라클 성향 함수 정의
 household_propensity <- function(b, X, A, parameters,
                                  group.randomization = .5) {
   if (!is.matrix(X)) X <- as.matrix(X)
   if (sum(A) == 0) {
     pr <- group.randomization
   } else {
-## X.1 <- X[1, ]; A.1 <- A[1]
+# X.1 <- X[1, ]; A.1 <- A[1]
     h  <- plogis(X.1 %*% parameters)
     pr <- group.randomization * dbinom(A.1, 1, h)
   }
@@ -24184,7 +23696,7 @@ ie(contagion, .5, 0)[, c("estimate", "std.error", "conf.low", "conf.high")]
 
 비순응이 존재하는 현실의 2단계 설계는 basse2018analyzing 및 imai2021causal 을 통해 보완될 수 있다.
 
-### 경제학에서의 무작위 포화 설계 
+### 경제학에서의 무작위 포화 설계
 
 경제학에서는 동일한 2단계 논리가 무작위 포화(Randomized Saturation)라는 이름으로 발전하였으며 구축 효과(Displacement), 시장 수준 효과, 일반균형 파급효과를 측정하는 주요 도구로 자리잡았다.
 
@@ -24193,7 +23705,7 @@ ie(contagion, .5, 0)[, c("estimate", "std.error", "conf.low", "conf.high")]
 - 노동시장 구축 효과: crepon2013labor 는 프랑스 청년 구직 지원 프로그램에서 포화도가 높은 시장일수록 미지원 구직자의 취업이 지연되는 구축 효과를 확인했다.
 - 일반균형 재정 승수: egger2022general 은 케냐 농촌의 현금 지급 실험에서 비수혜 가구의 소비와 자산도 증가하여 약 2.5의 지역 재정 승수가 발생함을 보였다. muralidharan2023general 역시 인도 고용보장제도에서 시장 임금 상승이라는 일반균형 효과를 규명했다.
 
-### 동료 효과와 반사 문제 
+### 동료 효과와 반사 문제
 
 관찰 데이터에서 파급효과를 인과적 동료 효과로 식별하는 것은 manski1993identification 이 명명한 반사 문제(Reflection Problem)로 인해 훨씬 어렵다. Manski는 참조 집단의 평균 결과와 개인 결과가 함께 움직이는 세 가지 이유를 구분한다:
 
@@ -24205,7 +23717,7 @@ ie(contagion, .5, 0)[, c("estimate", "std.error", "conf.low", "conf.high")]
 
 이를 해결하기 위해 moffitt2001policy 는 부분 포화 개입을 제안하였으며 bramoulle2009identification 은 소셜 네트워크의 비이행성(Intransitivity, 친구의 친구이지만 나의 친구는 아닌 관계)을 도구변수로 활용하는 방안을 제시했다 (lee2007identification; goldsmith2013social). 그러나 내생적 소팅과 네트워크 측정 오차는 여전히 주의해야 할 주요 한계이다.
 
-### 네트워크 관찰 연구에서의 간섭 
+### 네트워크 관찰 연구에서의 간섭
 
 네트워크가 관측된 관찰 연구에서는 자신과 이웃의 처치 쌍 $(D_i, G_i)$에 대해 조건부 비교란성(Unconfoundedness)을 가정한다:
 $$
@@ -24213,46 +23725,45 @@ Y_i(d, g) \perp (D_i, G_i) \mid X_i, X_i^{\mathcal{N}}.
 $$
 forastiere2021identification 은 결합 성향 점수(Joint Propensity Score)를 정의하고 이를 통한 가중 추정 및 편향 공식을 도출했다. tchetgen2021auto 는 단일 연결 네트워크를 위한 auto-g-computation을 개발하였고 ogburn2024causal 은 네트워크 TMLE 준모수 추정을 제안했다. 기저자의 인과 다이어그램은 ogburn2014causal 에 의해 체계화되었다.
 
-### 이분형 및 군집형 간섭 
+### 이분형 및 군집형 간섭
 
 이분형 간섭(Bipartite Interference)은 발전소 배출 규제와 지역사회 오염 노출, 병원 수준 개입과 환자 결과, 플랫폼 알고리즘 변경과 유저 결과처럼 처치 단위와 결과 단위가 구조적으로 다를 때 발생한다 (zigler2021bipartite; papadogeorgou2019causal).
 
-### 플랫폼 및 시간적 간섭 
+### 플랫폼 및 시간적 간섭
 
 디지털 플랫폼에서는 공유 재고와 가격 경쟁으로 인해 A/B 테스트의 간섭이 심각하다. johari2022experimental 은 공급측과 수요측 양면 무작위 설계를 제안하였고 wager2021experimenting 은 국소 정책 섭동을 통한 한계 균형 효과 추정을 제시했다.
 
 시간에 따른 간섭에 대해는 시스템 전체가 시간 블록별로 처치와 통제를 교대하는 스위치백(Switchback) 설계가 사용된다 (bojinov2019time; bojinov2023design).
 
-### 네트워크 및 연계성 지표 
+### 네트워크 및 연계성 지표
 
 실증 금융에서는 Diebold & Yilmaz의 연계성(Connectedness) 프레임워크 (diebold2009measuring; diebold2012better; diebold2014network)를 통해 VAR의 예측오차 분산분해(Forecast-Error Variance Decomposition)로부터 파급효과와 총·방향성·순 연계성을 측정한다.
 
-### 준실험 및 관찰 연구 환경에서의 간섭 
+### 준실험 및 관찰 연구 환경에서의 간섭
 
-#### 이중차분법 통제군 오염 
+#### 이중차분법 통제군 오염
 
 처치가 인근 통제군으로 파급될 때 평행 추세 가정이 무너진다. 지리적 거리별 동심원(Ring) 지시변수를 회귀에 포함하여 파급효과의 감쇠를 모형화하고 오염되지 않은 원거리 단위를 기준 비교군으로 삼아야 한다 (berg2021spillover; huber2021framework).
 
-#### 도구변수 배제 제약 위협 
+#### 도구변수 배제 제약 위협
 
 한 단위의 도구변수가 다른 단위의 처치나 결과에 영향을 미치면 배제 제약이 위반된다.
 
-#### 매칭 방법론 위협 
+#### 매칭 방법론 위협
 
 매칭된 통제군이 처치군 인근에 위치하여 파급을 받는 경우 비교가 왜곡된다. 개인 공변량뿐만 아니라 이웃의 노출 특성이나 이웃 성향 점수를 함께 매칭해야 한다 (forastiere2021identification).
 
-#### 일반적 원칙 
+#### 일반적 원칙
 
 간섭 부재는 평행 추세나 외생성과 대등한 식별 가정이다. 오염되지 않은 통제군을 선택하거나, 파급효과를 명시적으로 모형화하거나, 간섭을 고려한 추정대상으로 재정의하는 적극적인 대응이 필요하다 (miguel2004worms; elenev2024staggered; roche2024proximate).
 
-### 요약 
+### 요약
 
 간섭은 사회과학과 비즈니스 환경에서 예외가 아닌 일반적인 규칙이다. SUTVA의 간섭 부재 가정을 완화하면 잠재적 결과는 전체 배정 벡터에 의존하며 노출 매핑과 설계 기반 추정량(HT, Hajek)을 통해 글로벌 정책 대비를 올바르게 복원할 수 있다. 2단계 무작위 설계와 역확률 가중치는 직접, 간접, 총, 전체 효과를 명확히 분리하여 백신 집단 면역, 투표 전염, 노동시장 구축 효과, 일반균형 승수와 같은 중대한 정책적 통찰을 제공한다. 관찰 연구와 준실험 환경에서도 간섭을 단순 무시하기보다 명시적으로 모형화하고 대처하는 것이 타당한 인과추론의 필수 요건이다.
 
 <!-- ========================================= -->
 <!-- Chapter: 23-sampling.Rmd -->
 <!-- ========================================= -->
-
 
 ## 표본추출
 
@@ -24262,8 +23773,7 @@ forastiere2021identification 은 결합 성향 점수(Joint Propensity Score)를
 <!-- Chapter: 23.5-survey-quality.Rmd -->
 <!-- ========================================= -->
 
-
-## 설문조사 및 응답 품질 
+## 설문조사 및 응답 품질
 
 설문 연구(Survey research)는 사회과학, 마케팅, 보건학 분야에서 실증적 기록의 상당 부분을 생성한다. 이러한 기록의 신뢰성은 설문 응답의 본질에 관한 일련의 연쇄적 가정에 의존한다. 즉, 측정 도구가 측정하고자 하는 바를 제대로 측정하고 있는가(타당도, validity), 반복 측정이 동일한 결과를 도출하는가(신뢰도, reliability), 응답자가 연구자가 의도한 방식으로 문항을 읽고 이해하여 응답하는가(인지적 충실도, cognitive fidelity), 실현된 표본이 목표 모집단에 대한 정보를 제공하는가(대표성, representativeness), 그리고 응답 과정이 사회적 바람직성 편향, 조사 방식(mode), 면접원, 피로도 또는 기타 체계적 왜곡에 의해 오염되지 않았는가 하는 점이다. 이 연쇄 고리의 각 연결고리는 저마다 취약성을 지니고 있으며 설문 방법론(survey methodology)이라는 학문 분야는 지난 60년 동안 이러한 취약성을 분류하고 부분적으로 완화하는 데 전념해 왔다.
 
@@ -24273,9 +23783,7 @@ forastiere2021identification 은 결합 성향 점수(Joint Propensity Score)를
 
 여기서의 논의는 여섯 가지 문헌 체계를 바탕으로 구성된다. (1) cronbach1955construct의 구성 타당도(construct validity) 프레임워크와 campbell1959convergent의 다특질-다방법 행렬(multitrait-multimethod matrix)로 시작된 *타당도 이론(Validity theory)*은 도구가 측정하고자 주장하는 대상을 측정한다는 것이 무엇을 의미하는지 정의한다. (2) 응답 과정을 일련의 인지적 연산으로 분해하고 각 단계에서의 오차 원인을 규명하는 *설문 응답의 인지심리학(Cognitive psychology of survey response)* (tourangeau2000psychology; schwarz1999self; krosnick; krosnick1999survey; schaeffer2020advances). (3) 반세기 동안 학계에서 활용되어 온 검사-재검사, 내적 일관성 및 준마르코프 심플렉스 도구를 제공하는 *고전 심리측정 신뢰도 이론(Classical psychometric reliability theory)* (lord; cronbach1951coefficient; heise1969separating; wiley1970estimation; alwin2007margins). (4) 체계적인 비실질적 응답 패턴(긍정 편향, 극단 응답, 중간점 선택, 일렬 표기, 불성실 신속 응답, 무의견 게임)과 이를 완화하는 설계 선택지를 분류한 *응답 양식 및 만족화 문헌(Response-style and satisficing literature)* (krosnick; greenleaf1992measuring; baumgartner2001response; vanvaerenbergh2013response; zhang2014speeding; krosnick2002impact). (5) 총설문오차(Total Survey Error) 프레임워크 및 실무 참고 문헌에 집약된 *현대 설문 방법론의 통합 이론* (groves2009survey; saris2014design; beatty2007research; willis2005cognitive; schaeffer2010interviewers; heerwegh2009mode; holbrook2003telephone; stantcheva2023how). (6) 고전적 심리측정 프레임워크에서 오차로 귀인했던 잔차 불안정성에 대해 기제적 설명을 제공하는 *확률 일치에 관한 의사결정론 및 행동경제학 문헌(Decision-theoretic and behavioural-economic literature on probability matching)* (vulkan; erev1998predicting; lo; kahneman1979prospect). 최근의 설문 방법론 연구들은 이러한 흐름들을 연결하여 엄밀한 식별 가정 하에서 응답 불안정성을 수량화하고 있으며 (clayton; jenke2026working), 부주의한 응답(careless responding) 관련 문헌 (meade2012identifying; curran2016methods; oppenheimer; berinsky; hauser; aronow2019note; chandler2014nonnaivete)은 이러한 프레임워크를 실용적인 필터 설계로 전환하고 있다.
 
-
-
-### 설문 문항 응답의 인지 과정 
+### 설문 문항 응답의 인지 과정
 
 응답자가 설문 문항에 대한 답변을 어떻게 구성하는지에 대해 가장 큰 영향력을 미친 통합 모형은 tourangeau2000psychology 의 4단계 모형이다. 이 모형은 응답 과정을 다음과 같이 분해한다.
 
@@ -24322,8 +23830,6 @@ digraph cognitive {
 ", height = 360)
 ```
 
-
-
 ```r
 stages <- tibble::tibble(
   `단계 (Stage)`             = c("1. 문항 이해 (Comprehension)",
@@ -24357,8 +23863,7 @@ knitr::kable(
 
 4단계 모형은 고전적인 문항 표현(question-wording) 문헌을 위치시키기에도 적합한 틀이다. schwarz1999self 는 자극의 미묘한 특징(척도의 언어적 라벨, 숫자 범위, 선택지 순서, 이전 질문들)이 획득된 응답을 체계적으로 변화시킨다는 30년간의 실험 증거를 종합했다. 두 가지 대표적 발견이 이를 잘 보여준다. 응답자들에게 "정말로 짜증이 나는(really irritated)" 빈도를 물을 때 응답 선택지가 "1년에 1회 미만"에서 "한 달에 1회 이상"으로 주어지면 드물게 짜증이 난다고 보고하지만 선택지가 "하루에 1회 미만"에서 "한 달에 수 회"로 주어지면 훨씬 더 자주 짜증이 난다고 보고한다. 일일 텔레비전 시청 시간에 대한 응답 선택지가 중간값 2시간을 중심으로 구성되면 응답자들은 낮게 닻을 내리고 4시간을 중심으로 구성되면 높게 닻을 내린다. 이는 단순한 특이 사례가 아니며 응답 선택지 구성이 1단계와 4단계에 작용하여 나타나는 체계적 효과이다. 설문 방법론에서 이러한 효과를 가장 광범위하게 분류한 문헌은 여전히 schuman1981questions 이다.
 
-
-### 총설문오차 프레임워크 
+### 총설문오차 프레임워크
 
 설문 추정치에서 오차가 발생하는 경로를 종합한 표준 대학원 수준의 이론적 틀은 groves2009survey 의 총설문오차(Total Survey Error, TSE) 프레임워크이다. TSE는 추정 오차를 표 에 제시된 구성 요소들로 구분한다. 이 프레임워크는 설문 방법론 감사의 공용어로 통용되며 본 장의 기여를이 프레임워크 내에서 위치매김함으로써 주장하는 바를 명확히 할 수 있다.
 
@@ -24431,10 +23936,9 @@ digraph tse {
 ", height = 420)
 ```
 
-본 장의 기여는 그림과 표 의 응답자 측면 분기, 즉 응답자 자신의 응답 생성 과정에 기인하는 측정 오차 부분에 위치한다. 기존 연구에서는이 항목을 설문 도구 설계를 개선하면 언젠가는 줄일 수 있는 잔차로 취급해 왔으나, 실제로는 그 상당 부분이 내재적 확률성이라는 구조적 특성을 지니고 있어 설문 설계만으로는 제거할 수 없다는 것이 본 장의 핵심 주장이다.
+본 장의 기여는 그림과 표 의 응답자 측면 분기, 즉 응답자 자신의 응답 생성 과정에 기인하는 측정 오차 부분에 위치한다. 기존 연구에서는이 항목을 설문 도구 설계를 개선하면 언젠가는 줄일 수 있는 잔차로 취급해 왔으나 실제로는 그 상당 부분이 내재적 확률성이라는 구조적 특성을 지니고 있어 설문 설계만으로는 제거할 수 없다는 것이 본 장의 핵심 주장이다.
 
-
-### 타당도: 우리가 측정하고자 하는 것을 제대로 측정하고 있는가? 
+### 타당도: 우리가 측정하고자 하는 것을 제대로 측정하고 있는가?
 
 신뢰도(Reliability)와 타당도(Validity)는 개념적으로 구별된다. 완벽하게 신뢰할 수 있는 도구라도 엉뚱한 대상을 측정할 수 있으며 타당한 도구라도 노이즈가 클 수 있다. 본 장의 대부분은 신뢰도와 노이즈를 다루지만 본 절에서는 나머지 논의의 전저자가 되는 타당도 프레임워크를 간략히 정립한다.
 
@@ -24486,7 +23990,6 @@ knitr::kable(
 4. 다중 구성개념 도구의 경우 예산이 허용된다면 MTMM 설계를 적용한다(수렴 및 판별 타당도).
 5. 도구를 현장에 적용하고 신뢰도를 측정한다(본 장의 나머지 부분).
 
-
 #### 측정 불변성
 
 집단 간, 시점 간, 또는 조사 방식 간 비교를 수행할 때 타당도를 확보하려면 집단 내 구성 타당도 이상의 조건이 필요하다. 즉, 잠재 요인 구조가 비교 단위 전반에서 *동등하게* 유지되어야 한다. vandenberg2000review 는 측정 불변성 위계를 다음과 같은 중첩된 확인적 요인 분석(CFA) 제약 조건으로 체계화했다: (a) 형태 불변성(configural invariance, 동일한 요인 구조), (b) 동일성/측정단위 불변성(metric invariance, 동일한 요인 적재량), (c) 절편/스칼라 불변성(scalar invariance, 동일한 문항 절편), (d) 엄격 불변성(strict invariance, 동일한 문항 잔차 분산). 잠재 평균의 집단 간 비교에는 최소한 측정단위 및 스칼라 불변성이 요구되며 잠재 요인에 대한 회귀계수 비교에는 최소한 측정단위 불변성이 필요하다. R의 `lavaan` 및 `semTools` 패키지에서 표준 검정을 제공한다.
@@ -24497,8 +24000,7 @@ knitr::kable(
 
 제 고전 신뢰도 이론과 그 한계 절에서 다루는 심리측정 신뢰도 체계는 반복 측정 시 도구가 얼마나 *일관되게* 작동하는지를 측정한다. 제 응답 양식, 만족화 및 비실질적 응답 절부터 제 조사 방식, 면접원 및 사전조사 효과 절까지의 응답 품질 체계는 응답자가 자신의 역할을 진지하게 수행하고 있는지를 평가하며 제 설문 응답 불안정성의 정의 절부터 제 의사결정론적 기초 절까지 발전시키는 내재적 확률성 프레임워크는 앞선 두 진단을 통과하고도 남아 있는 응답자 내부 노이즈의 환원 불가능한 요소를 다룬다.
 
-
-### 응답 양식, 만족화 및 비실질적 응답 
+### 응답 양식, 만족화 및 비실질적 응답
 
 타당한 도구와 주의 깊은 응답자가 존재하더라도, 기록된 분산의 상당 부분은 실질적 내용보다는 응답 과정 자체에 의해 유도되는 패턴인 체계적 비실질적 응답(systematic non-substantive responding)을 반영한다. 고전적 분류 체계 (krosnick; baumgartner2001response; vanvaerenbergh2013response)는 표 의 패턴들을 구분한다.
 
@@ -24579,8 +24081,7 @@ baumgartner2001response 는 마케팅 연구 분야에서 응답 양식 분류 �
 
 위의 구조화된 패턴 외에도 일부 응답자는 단순히 무작위로 응답한다. 응답 벡터에 대한 마할라노비스 거리(Mahalanobis distance) $D_i^2 = (\mathbf{x}_i - \bar{\mathbf{x}})^\top \mathbf{S}^ (\mathbf{x}_i - \bar{\mathbf{x}})$ 는 다변량 이상치를 탐지한다. 개인-전체 상관(person-total correlation) $r_i = \mathrm{cor}(\mathbf{x}_i, \bar{\mathbf{x}}_)$ 는 응답 패턴이 표본 평균 응답 패턴과 상관을 보이지 않는 응답자를 식별한다. meade2012identifying 는 단일 지표에 의존하기보다 최장 연속 동일 응답 및 과업 시간(TOT) 진단법과 함께가 두 가지를 모두 계산하고 *결합 분포*를 활용할 것을 권장한다. 제 부주의한 응답의 다변량 탐지 절에서 이러한 결합 탐지 도구 세트를 구현한다.
 
-
-### 조사 방식, 면접원 및 사전조사 효과 
+### 조사 방식, 면접원 및 사전조사 효과
 
 설문 조사 방식(Mode)과 면접원의 특성은 사소한 설계 요소가 아니다. 조사 방식의 변경은 동일한 설문 도구 내의 실질적인 처치 효과에 필적하는 수준으로 응답 분포를 변화시킬 수 있으며 민감한 단일 문항에서 면접원에 의해 유발된 효과는 모집단 추정치의 표준오차를 압도할 수 있다.
 
@@ -24612,21 +24113,20 @@ beatty2007research 는 설문 문항 사전 검사를 위한 표준 인지적 �
 
 인지적 면접은 대규모 현장 사전 검사를 보완하는 것이지 대체하는 것이 아니다. 현장 사전 검사에서의 행동 코딩(면접원의 추가 질문 빈도, 응답자의 설명 요청, 중도 이탈 기록)은 인지적 면접이 놓칠 수 있는 설계상의 문제, 특히 면접원 조사 방식에서의 문제를 포착한다 (schaeffer2010interviewers).
 
-
-### 설문 응답 불안정성의 정의 
+### 설문 응답 불안정성의 정의
 
 #### 설정 및 표기법
 
 $N$명의 응답자로 구성된 유한 모집단과 이진(binary) 설문 문항을 고려해 보자. $C_{it} \in \{0, 1\}$ 를 시행 $t \in \{1, 2\}$ 에서 응답자 $i$의 관측된 선택이라 하자. 여기서 두 시행은 일정 시간 간격과 중간 개입 문항들로 분리되어 있다. 개인 수준 설문 불안정성(individual-level survey instability)을 다음의 지시변수로 정의한다.
 
 $$
-D_i \;=\; \mathbb{1}\!\left( C_{i1} \neq C_{i2} \right), 
+D_i \;=\; \mathbb{1}\!\left( C_{i1} \neq C_{i2} \right),
 $$
 
 그리고 모집단 평균 불안정성(population mean instability)은 모집단 전체에 대한 식 eq-individual-d 의 $D_i$의 평균이다.
 
 $$
-\Delta \;=\; \frac{1}{N} \sum_{i=1}^{N} D_i. 
+\Delta \;=\; \frac{1}{N} \sum_{i=1}^{N} D_i.
 $$
 
 식 eq-population-d 에서 그 여집합인 $1 - \Delta$ 는 이진 문항에 대한 *응답자 내 신뢰도(intra-respondent reliability)*라고도 불리ㄴ다. 이는 평가자 간 신뢰도(동일 대상에 대한 *평가자 간* 일치도), 내적 일관성(크론바흐 $\alpha$, 척도 내 *문항 간* 일치도; 제 고전 신뢰도 이론과 그 한계 절), 단일차원성(문항들이 단일 잠재 요인에 적재되는지 여부)과 개념적으로 명확히 다르다. 응답자 내 신뢰도는 응답자 내·문항 내 차원의 신뢰도 개념이다.
@@ -24634,7 +24134,7 @@ $$
 포함 지시변수 $S_i \in \{0,1\}$ 및 포함 확률 $\pi_i^{\mathrm{(samp)}}$ 을 갖는 표본설계 하에서 추출된 $n < N$명의 표본에 대해, $\Delta$의 설계 기반 비편향 호비츠-톰슨(Horvitz--Thompson) 추정량은 다음과 같다.
 
 $$
-\widehat{\Delta} \;=\; \frac{1}{N}\sum_{i=1}^{N} \frac{S_i\, D_i}{\pi_i^{\mathrm{(samp)}}}. 
+\widehat{\Delta} \;=\; \frac{1}{N}\sum_{i=1}^{N} \frac{S_i\, D_i}{\pi_i^{\mathrm{(samp)}}}.
 $$
 
 비복원 단순 무작위 추출 및 무시 가능한 무응답 하에서, 식 eq-ht-d 는 표본평균 $\bar D = n^ \sum_{i:S_i=1} D_i$ 로 단순화된다. 본 장의 나머지 부분에서는 $\bar D$를 사용한다. 표본설계가 단순 무작위에서 벗어날 때 필요한 설계 기반 보정은 표본추출 장에서 다룬다.
@@ -24687,7 +24187,7 @@ knitr::kable(
 셋째, $\bar D$는 결과변수의 한계 분포(marginal distribution)에 의존하지 않지만 상관계수는 의존한다. 고전적인 관계식은 다음과 같다.
 
 $$
-r_{tt} \;=\; 1 - \frac{\bar D}{2 p (1-p)}, 
+r_{tt} \;=\; 1 - \frac{\bar D}{2 p (1-p)},
 $$
 
 여기서 $p = \Pr(C = 1)$ 이다. 식 eq-rtt-vs-d 는 한계 의존성을 명시적으로 보여준다. $\bar D$를 고정할 때, $p$가 $\tfrac{1}{2}$에 가까워질수록 $r_{tt}$는 0을 향해 줄어드ㄴ다. 이는 이분화된 데이터에 대한 폴리코릭 상관계수 및 피어슨 상관계수가 한계 분포에 의존한다는 고전적 사실의 이진 문항 버전이다. achen 가 정치행동론에서의 표준적 논의를 제시했으며 광범위한 심리측정 문헌 (alwin2007margins)도 순서형 문항에 대해 동일한 패턴을 확인하고 있다.
@@ -24714,18 +24214,17 @@ knitr::kable(
 
 #### $\bar D$의 표본 분포
 
-$D_i \in \{0,1\}$ 이며 단순 무작위 추출 하에서 응답자 간에 독립적으로 추출되므로, $\bar D$는 모집단 분산 $\Delta(1-\Delta)$를 갖는 독립적인 베르누이$(\Delta)$ 확률변수들의 표본평균이다. 표준오차는 다음과 같다.
+$D_i \in \{0,1\}$ 이며 단순 무작위 추출 하에서 응답자 간에 독립적으로 추출되므로 $\bar D$는 모집단 분산 $\Delta(1-\Delta)$를 갖는 독립적인 베르누이$(\Delta)$ 확률변수들의 표본평균이다. 표준오차는 다음과 같다.
 
 $$
-\mathrm{SE}(\bar D) \;=\; \sqrt{\frac{\Delta(1-\Delta)}{n}} \;\approx\; \sqrt{\frac{\bar D(1-\bar D)}{n}}. 
+\mathrm{SE}(\bar D) \;=\; \sqrt{\frac{\Delta(1-\Delta)}{n}} \;\approx\; \sqrt{\frac{\bar D(1-\bar D)}{n}}.
 $$
 
 식 eq-se-d 에 기초한 양측 $1 - \alpha$ 왈드(Wald) 신뢰구간은 $\bar D \pm z_{1-\alpha/2}\mathrm{SE}(\bar D)$ 이다. 소표본이거나 $\bar D$가 0 또는 0.5에 가까운 경우 왈드 구간 대신 클로퍼-피어슨(Clopper--Pearson) 정확 신뢰구간이나 윌슨 스코어(Wilson score) 구간을 사용하는 것이 바람직한다. 제 R을 활용한 실무 워크플로 절에서 두 방법을 모두 예시한다.
 
 비이진 문항의 경우 $\bar D$의 자연스러운 일반화는 응답자 내 평균 절대 불일치(mean absolute discrepancy)이며 순서형 문항의 경우 반복 측정 간의 응답자 내 스피어만 순위 상관계수이다. 수학적 형식은 바뀌지만 *내재적 확률성을 식별하기 위해 동일 세션 내 반복 측정 종속변수를 사용한다*는 핵심 개념은 동일하다.
 
-
-### 고전 신뢰도 이론과 그 한계 
+### 고전 신뢰도 이론과 그 한계
 
 3원 분산 분해를 발전시키기 전에 고전 심리측정학이 이미 제공하는 바를 명확히 할 필요가 있다. 본 장의 주장은 고전 신뢰도 이론이 틀렸다는 것이 아니라, 노이즈의 특정 구성 요소에 대해 침묵하고 있다는 것이다. 고전 이론이 무엇을 식별하는지 정확히 아는 것은 고전 이론이 식별하지 못하는 것이 무엇인지를 파악하기 위한 전제 조건이다.
 
@@ -24734,13 +24233,13 @@ $$
 기초적인 참고 문헌은 lord 이다. 관측 점수 $X$는 진점수 $T$와 오차항 $E$로 분해된다.
 
 $$
-X \;=\; T + E,\qquad \mathrm{Var}(X) \;=\; \mathrm{Var}(T) + \mathrm{Var}(E), 
+X \;=\; T + E,\qquad \mathrm{Var}(X) \;=\; \mathrm{Var}(T) + \mathrm{Var}(E),
 $$
 
 여기서 정의상 $\mathrm{Cov}(T, E) = 0$ 이다. 측정의 신뢰도는 다음과 같다.
 
 $$
-\rho \;=\; \frac{\mathrm{Var}(T)}{\mathrm{Var}(T) + \mathrm{Var}(E)} \;=\; 1 - \frac{\mathrm{Var}(E)}{\mathrm{Var}(X)}, 
+\rho \;=\; \frac{\mathrm{Var}(T)}{\mathrm{Var}(T) + \mathrm{Var}(E)} \;=\; 1 - \frac{\mathrm{Var}(E)}{\mathrm{Var}(X)},
 $$
 
 이는 $$ 사이의 값이다. 식 eq-reliability 의 $\rho$에 대한 표준 추정량은 데이터의 성격에 따라 달라진다.
@@ -24750,7 +24249,7 @@ $$
 측정이 $k$개 문항 척도로 구성될 때, 표준적인 내적 일관성 추정량은 cronbach1951coefficient 의 $\alpha$이다.
 
 $$
-\alpha \;=\; \frac{k}{k - 1} \left( 1 - \frac{\sum_{j=1}^{k} \mathrm{Var}(X_j)}{\mathrm{Var}\!\left(\sum_{j=1}^{k} X_j\right)} \right), 
+\alpha \;=\; \frac{k}{k - 1} \left( 1 - \frac{\sum_{j=1}^{k} \mathrm{Var}(X_j)}{\mathrm{Var}\!\left(\sum_{j=1}^{k} X_j\right)} \right),
 $$
 
 식 eq-alpha 는 문항들이 $\tau$-동등(tau-equivalent)하다는 가정 하에서 $\rho$의 하한값이다. 크론바흐 $\alpha$는 응답자 내·문항 내 노이즈에 대해 침묵하며 *문항 간* 일관성만을 요약한다. $\alpha = 0.95$인 척도라도 개별 문항 각각에서는 여전히 $\bar D = 0.25$를 나타낼 수 있다.
@@ -24760,7 +24259,7 @@ $$
 크론바흐 $\alpha$가 학계의 기본 신뢰도 통계량으로 널리 쓰이고 있지만 심리측정학자들은 $\tau$-동등성 가정이 무너질 때 $\alpha$가 형편없는 하한값이자 진정한 신뢰도의 왜곡된 점추정치라고 수십 년간 지적해 왔다. 현대적인 대안은 척도의 요인분석적 표현에서 도출되는 mcdonald1999test 의 오메가 계수($\omega$)이다. 요인 적재량 $\lambda_j$와 문항 잔차 분산 $\psi_j^2$를 갖는 단일 요인 척도에 대해, 총점수 신뢰도는 다음과 같다.
 
 $$
-\omega_t \;=\; \frac{(\sum_{j} \lambda_j)^2}{(\sum_{j} \lambda_j)^2 + \sum_{j} \psi_j^2}. 
+\omega_t \;=\; \frac{(\sum_{j} \lambda_j)^2}{(\sum_{j} \lambda_j)^2 + \sum_{j} \psi_j^2}.
 $$
 
 동류 척도(congeneric scales)의 경우 식 eq-omega 에서 $\omega_t \ge \alpha$ 가 성립하며 등호는 $\tau$-동등성(동일한 적재량) 하에서만 성립한다. revelle2009coefficients 는 총점수 신뢰도로서 $\omega_t$를, 일반 요인에 기인하는 분산 비율로서 $\omega_h$를 사용하고 $\alpha$는 폐기해야 한다고 주장한다. R의 `psych` 패키지는 세 가지를 모두 보고한다. 실무자에게는 학계의 보고 관행이 따라잡을 때까지 $\alpha$와 함께 $\omega_t$를 병기할 것을 권장한다.
@@ -24787,11 +24286,10 @@ $$
 아래 제시된 하이즈 추정량의 식별을 위해서는 $\mathrm{Var}(T_t)$가 시간에 따라 불변하여 신뢰도 $\rho = \mathrm{Var}(T_t)/\mathrm{Var}(X_t)$가 웨이브 간에 일정하다는 정상성 가정(stationarity assumption)이 필요하다. wiley1970estimation 은 추가 웨이브를 활용하여가 가정을 완화하고 시간에 따라 변하는 오차 분산을 허용하는 심플렉스의 최대우도 버전을 개발했다. 정상성 가정 하에서 3개 웨이브가 주어지면 세 가지 쌍별 상관계수 $r_{12}, r_{23}, r_{13}$이 $(\rho, \beta_1, \beta_2)$를 과대식별하여 다음과 같은 하이즈 추정량을 도출한다.
 
 $$
-\hat\rho_2 \;=\; \frac{r_{12} \cdot r_{23}}{r_{13}},\qquad \hat\beta_1 \;=\; \frac{r_{13}}{r_{23}},\qquad \hat\beta_2 \;=\; \frac{r_{13}}{r_{12}}. 
+\hat\rho_2 \;=\; \frac{r_{12} \cdot r_{23}}{r_{13}},\qquad \hat\beta_1 \;=\; \frac{r_{13}}{r_{23}},\qquad \hat\beta_2 \;=\; \frac{r_{13}}{r_{12}}.
 $$
 
 하이즈-와일리 심플렉스는 사회학 및 정치학에서 종단적 신뢰도 추정을 위한 고전적 도구로 남아 있다.
-
 
 다특질-다방법 신뢰도
 
@@ -24799,19 +24297,18 @@ saris2014design 은 현대적인 와일리 스타일의 통합을 제시한다. 
 
 동일 설문 내 반복 종속변수 프로토콜(제 외생적 품질 측정치로서의 과업 소요 시간 절)은 이러한 관점에서 볼 때 단일 세션 내 반복 측정을 결합한 단일 특질-단일 방법 설계이다. 특질/방법의 포괄성을 희생하는 대신, 도구 노이즈로부터 내재적 확률성을 분리해내는 능력을 얻는다.
 
-
-### 3원 분산 분해 
+### 3원 분산 분해
 
 식 eq-classical-decomp 의 고전적 분해는 신호(signal)가 아닌 모든 것을 단일 잔차로 뭉뚱그리ㄴ다. 우리는 이를 다음과 같이 대체해야 한다고 주장한다.
 
 $$
-\mathrm{Var}(X) \;=\; \underbrace{\mathrm{Var}(T)}_{\text{신호}} \;+\; \underbrace{\mathrm{Var}(M)}_{\text{측정 오차 (도구 측면)}} \;+\; \underbrace{\mathrm{Var}(S)}_{\text{내재적 확률성 (응답자 측면)}}, 
+\mathrm{Var}(X) \;=\; \underbrace{\mathrm{Var}(T)}_{\text{신호}} \;+\; \underbrace{\mathrm{Var}(M)}_{\text{측정 오차 (도구 측면)}} \;+\; \underbrace{\mathrm{Var}(S)}_{\text{내재적 확률성 (응답자 측면)}},
 $$
 
 식 eq-three-way-decomp 에서 $T, M, S$는 쌍별로 무상관이다. 세 번째 항은 측정 도구의 결함이 아니라 *응답자*의 응답 생성 과정에 속하는 노이즈를 포착한다. 새로운 신뢰도 비율은 다음과 같다.
 
 $$
-\rho^{\ast} \;=\; \frac{\mathrm{Var}(T)}{\mathrm{Var}(T) + \mathrm{Var}(M) + \mathrm{Var}(S)}. 
+\rho^{\ast} \;=\; \frac{\mathrm{Var}(T)}{\mathrm{Var}(T) + \mathrm{Var}(M) + \mathrm{Var}(S)}.
 $$
 
 식 eq-rho-star 에 정의된 $\rho^{\ast}$는 일반적으로 $\rho^{\ast} \le \rho$를 만족한다. 고전적인 $\rho$는 $\mathrm{Var}(M) + \mathrm{Var}(S)$를 단일 잔차로 혼동하지만 $\rho^{\ast}$는 둘을 분리한다.
@@ -24878,8 +24375,7 @@ knitr::kable(
 
 응용 분석가에게 시사하는 바는 명확하다. 이진 결과변수에서 예컨대 $\bar D = 0.20$을 관측하고 이미 도구의 편향을 제거하는 세심한 작업을 완료했다면, 연구에 실패했다고 결론내리지 마라. 해당 모집단과 문항에 대한 환원 불가능한 기준선에 도달하고 있다고 결론짓고 그에 따라 추론과 보고를 조정해야 한다.
 
-
-### 의사결정론적 기초 
+### 의사결정론적 기초
 
 내재적 확률성의 존재는 고전 신뢰도 이론이 답하지 못하는 질문을 던진다. 즉, 노이즈는 어떤 기제를 통해 응답으로 유입되는가 하는 점이다. 완전한 답을 얻으려면 응답자가 자신의 (잠재적으로 불확실한) 선호를 어떻게 관측된 선택으로 변환하는지에 대한 모형이 필요하다. 현실성이 높아지는 순서대로 세 가지 후보 모형을 검토한다.
 
@@ -24888,23 +24384,23 @@ knitr::kable(
 $\theta_i \in \{0, 1\}$ 를 응답자 $i$의 진정한 선호라 하고(제 고전 신뢰도 이론과 그 한계 절의 고전 신뢰도 비율 $\rho$와의 혼동을 피하기 위해 $\rho$ 대신 $\theta$를 사용함), $\pi_i \in $ 를 $\theta_i = 1$일 것이라는 그들의 신념이라 하자. (특이적 충격이 없는) 기대효용 하에서 응답자는 항상 옳을 확률이 더 높은 선택지를 선택한다.
 
 $$
-C_{it} \;=\; \mathbb{1}\!\left( \pi_i > 0. \right). 
+C_{it} \;=\; \mathbb{1}\!\left( \pi_i > 0. \right).
 $$
 
-식 eq-eu 하에서는 $\pi_{i1} = \pi_{i2}$가 모든 응답자에 대해 $C_{i1} = C_{i2}$를 함의하므로, 자신의 선호를 알고 있는 모든 응답자에 대해 $D_i = 0$이 된다. 이 모형은 불안정성이 전혀 관측되지 않을 것으로 예측하지만 이는 합리적인 크기의 표본에서는 실증적으로 명백히 거짓이다.
+식 eq-eu 하에서는 $\pi_{i1} = \pi_{i2}$가 모든 응답자에 대해 $C_{i1} = C_{i2}$를 함의하므로 자신의 선호를 알고 있는 모든 응답자에 대해 $D_i = 0$이 된다. 이 모형은 불안정성이 전혀 관측되지 않을 것으로 예측하지만 이는 합리적인 크기의 표본에서는 실증적으로 명백히 거짓이다.
 
 #### 확률효용 (확률적 입력, 결정론적 의사결정 규칙)
 
 이산선택 모델링의 기초가 되는 경제학적 해결책은 결정 직전에 평균이 0인 충격을 추가하는 것이다.
 
 $$
-C_{it} \;=\; \mathbb{1}\!\left( \pi_i + \eta_{it} > 0. \right),\qquad \eta_{it} \perp \!\!\! \perp \eta_{is}\ \text{for}\ t \neq s, 
+C_{it} \;=\; \mathbb{1}\!\left( \pi_i + \eta_{it} > 0. \right),\qquad \eta_{it} \perp \!\!\! \perp \eta_{is}\ \text{for}\ t \neq s,
 $$
 
 여기서 $\eta_{it}$는 각 시행마다 새롭게 추출된다. 이것이 hainmueller2014causal AMCE 추정량을 포함한 모든 로짓(logit) 및 프로빗(probit) 이산선택 모형의 기초이다. 식 eq-rum 하에서 불안정성은 양수이지만 $|\pi_i - 0.5|$가 커지거나 $\mathrm{Var}(\eta_{it})$가 0으로 줄어들면 사라진다. 응답자당 불안정성은 다음과 같다.
 
 $$
-\Delta_i^{\mathrm{RUM}} \;=\; 2\, p_i (1 - p_i),\qquad p_i \;=\; \Pr(\pi_i + \eta_{it} > 0.5), 
+\Delta_i^{\mathrm{RUM}} \;=\; 2\, p_i (1 - p_i),\qquad p_i \;=\; \Pr(\pi_i + \eta_{it} > 0.5),
 $$
 
 식 eq-rum-instab 는 임의의 단봉 대칭 충격에 대해 $|\pi_i - 0.5|$의 엄격한 감소함수이다. RUM은 일탈이 평균이 0인 충격으로 유입되는 한 kahneman1979prospect 의 전망이론적 기대효용 일탈과 일관성을 갖지만 본질적으로 확률적인 선택과는 일치하지 않는다.
@@ -24914,13 +24410,13 @@ $$
 심리학적 대안은 신념이 완벽하게 알려져 있을 때조차 선택 자체를 확률적인 것으로 취급한다.
 
 $$
-C_{it} \;\sim\; \mathrm{Bernoulli}(\pi_i),\qquad C_{i1} \perp \!\!\! \perp C_{i2}\mid \pi_i. 
+C_{it} \;\sim\; \mathrm{Bernoulli}(\pi_i),\qquad C_{i1} \perp \!\!\! \perp C_{i2}\mid \pi_i.
 $$
 
 식 eq-pm 하에서는 $\pi_i$에 대해 완벽한 정보를 가진 응답자라 하더라도 반드시 더 높은 확률의 선택지를 선택하는 것은 *아니다*. 기대되는 응답자당 불안정성은 다음과 같다.
 
 $$
-\Delta_i^{\mathrm{PM}} \;=\; 2\, \pi_i (1 - \pi_i), 
+\Delta_i^{\mathrm{PM}} \;=\; 2\, \pi_i (1 - \pi_i),
 $$
 
 식 eq-pm-instability 는 $\pi_i \in (0, 1)$일 때 항상 엄격한 양수이며 $\pi_i = 0.5$에서 최댓값 $0.5$에 도달한다. 확률 일치(Probability matching)는 인간, 영장류, 어류, 비둘기, 꿀벌에서 모두 관찰되었으며 이를 없애기 위한 반세기의 설계 노력에도 불구하고 실험 의사결정 과학에서 가장 일관되게 재현되는 발견 중 하나로 남아 있다 (vulkan; lo2021). 이 현상은 단순한 기이함이 아니다. 인센티브가 부여된 금융 의사결정 실험에서도 통계 교육을 받은 피험자들조차 극대화하기보다는 체계적으로 무작위화를 선택하며 (lo2021), 확률 일치를 *예측*하는 강화학습 모형은 실험적 게임 플레이 데이터에 자연스럽게 적합하다 (erev1998predicting).
@@ -24974,8 +24470,7 @@ ggplot(sim_df, aes(pi, instability, colour = model, linetype = model)) +
 
 그림은 세 가지 사실을 명확히 보여준다. 첫째, 기대효용은 $\pi_i$와 관계없이 모든 응답자에 대해 0의 불안정성을 예측한다. 둘째, 확률 일치는 $\pi_i = 0.5$에서 $\Delta_i = 0.5$로 정점을 찍고 신념이 확실해질수록 감소하지만 양 끝점을 제외하고는 결코 0에 도달하지 않는다. 셋째, 작은 노이즈를 가진 확률효용은 $\pi_i = 0.5$ 근처에 집중되며 노이즈가 커질수록 넓게 퍼져 기저 과정은 다름에도 불구하고 확률 일치 곡선의 형태에 근접한다.
 
-
-### 의사결정 모형을 넘어서: 확률성을 조절하는 요인들 
+### 의사결정 모형을 넘어서: 확률성을 조절하는 요인들
 
 의사결정이 확률적이라는 점을 받아들이면, 그 확률성의 크기를 무엇이 조절하는지 질문할 수 있다. 설문 방법론과 인지심리학의 실증 문헌은 이에 대한 답을 응답과의 근접성에 따라 중첩된 4단계 수준으로 체계화한다.
 
@@ -25029,8 +24524,7 @@ knitr::kable(
 
 이러한 문항들이야말로 사전 검사가 가장 가치 있고 동일 세션 내 반복 측정이 가장 많은 정보를 제공하는 문항이다. 단순한 문항들(예: 잘 앵커링된 5개 이하의 선택지를 가진 양극 태도 문항을 한 번 질문하는 경우)은 긴 설문 도구에서도 전체 $\bar D$에 상대적으로 적게 기여한다.
 
-
-### 필터 설계: 5가지 기준 
+### 필터 설계: 5가지 기준
 
 데이터 품질을 개선하기 위해 응답자를 필터링하는 것은 필요하지만 위험하다. 훌륭한 필터는 다음 5가지 기준을 모두 충족해야 한다.
 
@@ -25080,7 +24574,7 @@ oppenheimer 의 지시사항 조작 점검(IMC, Instructional Manipulation Check
 
 종합적인 결론은 IMC가 쓸모없다는 것이 아니라(연구 진단용이나 심사자들의 기대에 부응하는 용도로는 여전히 가치가 있음), *1차적인* 탈락 필터로는 부적절하다는 것이다.
 
-#### 부주의한 응답의 다변량 탐지 
+#### 부주의한 응답의 다변량 탐지
 
 부주의한 응답 문헌 (meade2012identifying; curran2016methods; ward2023dealing)은 단일 IMC를 넘어서는 일련의 탐지 지표를 개발했다. 문헌에서 반복적으로 등장하는 다섯 가지 계열은 다음과 같다.
 
@@ -25096,11 +24590,9 @@ meade2012identifying 는 단일 지표로 대상을 탈락시키기보다는 여
 
 검증된 4점 척도 선행 몰두 문항은 동의 직후, 그리고 어떠한 핵심 문항도 제시되기 전에 투입된다. 실행 가능한 문구는 다음과 같다.
 
-
 이 응답을 4수준 순서형 변수로 처리한다. 선행 몰두 상태만을 근거로 응답자를 탈락시키지 마라. 그렇게 하면 추정 대상 모수가 변경된다. 결과적으로 얻어지는 표본이 결과변수와 상관된 변수에서 모집단을 더 이상 대표하지 못하기 때문이다. 대신 몰두 상태가 심한 응답자에게 *플래그*를 부여하고 플래그된 하위 집합을 포함한 추정치와 제외한 추정치를 나란히 보고하라. 이렇게 하면 모집단 수준의 추정 대상을 보존하면서도 가장 몰두된 응답자들에게 결론이 얼마나 의존하는지 독자에게 알릴 수 있다.
 
-
-### 외생적 품질 측정치로서의 과업 소요 시간 
+### 외생적 품질 측정치로서의 과업 소요 시간
 
 두 번째로 권장되는 품질 신호는 핵심 문항이 아닌 *사전 연습(burn-in)* 문항에서 측정된 과업 소요 시간(Time on Task, TOT)이다. 이 구분은 중요하다. 핵심 문항에서의 TOT는 내생적이다(응답자가 문항이 어려워서, 잡념이 많아서 또는 매우 주의 깊어서 느릴 수 있으며 사후적으로 이를 분리할 수 없음). 반면 사전 연습 문항에서의 TOT는 외생적인 측정치를 제공한다.
 
@@ -25144,8 +24636,7 @@ ggplot(df_tot, aes(tot, D)) +
        title = "과업 소요 시간과 응답 불안정성: 임계값 효과")
 ```
 
-
-### 설문 설계를 위한 실무적 시사점 
+### 설문 설계를 위한 실무적 시사점
 
 위의 이론과 증거는 설문 조사표를 작성하는 실무자에게 직접적인 지침을 제공한다.
 
@@ -25156,15 +24647,14 @@ ggplot(df_tot, aes(tot, D)) +
 5. 긴 행렬형 질문 피하기. 긴 그리드는 일렬 표기와 불성실 신속 응답을 유발한다. 문항들을 개별 화면으로 분할하거나 순서를 무작위화하라.
 6. 사전 검사. 복잡한 문항에 대해 인지적 면접과 현장 사전 검사를 실시하여 이해 및 매핑 오류를 사전에 차단하라.
 
-
-### 분석을 위한 시사점 
+### 분석을 위한 시사점
 
 #### 표준오차 및 유효 표본 크기
 
 내재적 확률성은 추정치의 분산을 팽창시키며 유효 표본 크기를 감소시키ㄴ다. 이진 결과변수의 경우, 노이즈가 없는 완벽한 응답 하에서의 유효 표본 크기 $n_{\text{eff}}$는 다음과 같이 근사할 수 있다.
 
 $$
-n_{\text{eff}} \;\approx\; n \,(1 - 2\bar D)^2. 
+n_{\text{eff}} \;\approx\; n \,(1 - 2\bar D)^2.
 $$
 
 예를 들어 $\bar D = 0.20$인 경우, $n = 1000$명의 표본은 통계적 정밀도 측면에서 노이즈가 없는 데이터의 약 $1000 \times (1 - 0.40)^2 = 360$명에 불과한 정보를 제공한다. 표본 크기 계획 시 이를 반드시 고려해야 한다.
@@ -25175,33 +24665,33 @@ $$
 
 1. 모집단 AMCE(pAMCE). delacuesta2022improving 은 속성 수준의 표본 분포가 목표 모집단과 다를 때 발생하는 문제를 해결하기 위해 pAMCE를 개발했다.
 2. 한계를 넘어서는 인과적 상호작용. egami2019causal 은 요인 설계에서 다중 속성 상호작용으로 AMCE를 적절히 일반화한 평균 한계 상호작용 효과(AMIE)를 개발했다. 기존 상호작용 효과와 달리 AMIE는 기준 조건의 선택에 의존하지 않으므로 고차 상호작용에 대해도 부호와 크기를 명확히 해석할 수 있다.
-3. 선택 과업 만족화. bansak2018number 는 응답자당 최대 30개의 쌍별 프로파일 과업을 부여하여 컨조인트 도구를 테스트한 결과 만족화로 인한 AMCE 저하를 발견했으나, 그 크기는 "상당히 제한적"이었다. 이는 설계의 유효성을 훼손하지 않고도 많은 과업을 부여할 수 있음을 시사하지만 계획된 과업 수의 상한선에서 과업 피로도를 사전에 검사해야 한다.
+3. 선택 과업 만족화. bansak2018number 는 응답자당 최대 30개의 쌍별 프로파일 과업을 부여하여 컨조인트 도구를 테스트한 결과 만족화로 인한 AMCE 저하를 발견했으나 그 크기는 "상당히 제한적"이었다. 이는 설계의 유효성을 훼손하지 않고도 많은 과업을 부여할 수 있음을 시사하지만 계획된 과업 수의 상한선에서 과업 피로도를 사전에 검사해야 한다.
 4. 응답자 내부 측정 오차. clayton 의 오분류형 측정 오차 보정은 반복 종속변수로부터 얻은 $\bar D$를 사용하여 감쇄되지 않은 효과를 복원하기 위해 AMCE/pAMCE/AMIE와 함께 적용되어야 한다. 이를 적용하지 않으면 AMCE는 0을 향해 편향되며 그 편향은 결코 작지 않다. clayton 는 8개의 저명한 출판 컨조인트 분석에서 편향이 상당했음을 정량화했다. hainmueller2015validating 의 컨조인트 실험에 대한 행동 검증 연구는 실세계 선택 확률이 컨조인트로 복원된 AMCE와 긴밀하게 일치함을 보여주어 컨조인트 설계가 실제 선호에 대해 유익함을 확립했다. clayton 는 응답자 내부 측정 오차 보정이 이러한 일치성을 더욱 강화함을 보여준다.
 
 이 4가지 감사 요소(pAMCE, AMIE, 만족화, $\bar D$ 보정)는 현대 컨조인트 분석의 최소 수용 기준을 정의한다.
 
 본 장에서 깊이 다루지는 않지만 마케팅 응용에서 리커트 척도의 대안으로 언급할 가치가 있는 진술 선호 방법은 최선-최악 척도법(Best-Worst Scaling, MaxDiff)이다. 응답자는 항목 목록을 보고 각 부분집합에서 가장 좋은 것과 가장 나쁜 것을 선택한다. 결과적으로 얻어지는 강제 선택 데이터는 동일 항목에 대한 리커트 평정보다 응답 양식 오염이 훨씬 적은 완전 순서형 순위를 식별한다 (louviere2015best). MaxDiff는 이제 마케팅 연구에서 속성 중요도 추정을 위한 표준으로 자리 잡았으며 리커트 대비 극단 응답 및 긍정 편향을 줄이는 것으로 입증되었다. 민감하거나 응답 양식에 취약한 구성개념에 대해 리커트 배터리를 고려하는 분석가에게 MaxDiff는 선호되는 대안이다.
 
-#### 이진 회귀분석을 위한 닫힌 형태의 감쇄 보정 
+#### 이진 회귀분석을 위한 닫힌 형태의 감쇄 보정
 
 이진 설문 결과변수를 공변량에 회귀시키는 광범위한 분석의 경우, 가장 단순하면서도 방어 가능한 보정은 응답자 내부 노이즈를 대칭적 오분류(symmetric misclassification)로 처리하는 것이다. 회귀분석의 관측된 이진 결과변수를 $Y_i$라 하자(제 설문 응답 불안정성의 정의 절의 세션 내 반복 측정 표기법에서 첫 번째 시행인 $Y_i = C_{i1}$과 동일함). *진정한* 이진 결과변수가 $Y^\ast$이고 관측된 $Y$가 확률 $1 - q$로 $Y^\ast$와 같고 확률 $q$로 $1 - Y^\ast$와 같으며 $q$는 시행당 반전 확률이고 노이즈는 공변량과 독립이라고 가정해 보자. $Y$를 $X$에 회귀시키는 *선형 확률 모형(LPM)*의 경우, 고전적인 Aigner (1973) 및 bound2001measurement 결과는 감쇄 인자 $1 - 2q$를 제공한다(따라서 식 eq-beta-corr 의 보정은 선형 회귀에 대해 정확하다). $Y$를 $X$에 회귀시키는 *로지스틱 회귀*의 경우 감쇄는 $1 - 2q$로 단순 곱셈되지 않으며 해당 보정은 clayton 의 구조적 컨조인트 추정량이나 다음에 설명할 SIMEX 절차를 필요로 한다. 제 R을 활용한 실무 워크플로 절의 6단계에서는 선형 확률 적합에는 정확하고 로지스틱 적합에는 근사적인 1차 조정으로 닫힌 형태의 보정을 적용하며 7단계에서는 보다 강건한 대안으로 SIMEX를 적용한다.
 
 $$
 \widehat\beta_{\text{naive}}^{\,\text{LPM}} \;=\; (1 - 2q)\,\beta_{\text{true}}
 \quad\Longleftrightarrow\quad
-\widehat\beta_{\text{corrected}}^{\,\text{LPM}} \;=\; \frac{\widehat\beta_{\text{naive}}^{\,\text{LPM}}}{1 - 2q}. 
+\widehat\beta_{\text{corrected}}^{\,\text{LPM}} \;=\; \frac{\widehat\beta_{\text{naive}}^{\,\text{LPM}}}{1 - 2q}.
 $$
 
 설문 내 반복 측정은 $q$를 식별한다. 독립적인 노이즈 하에서 $\bar D = 2q(1-q)$ 이므로 다음이 성립한다.
 
 $$
-\widehat q \;=\; \frac{1 - \sqrt{1 - 2 \bar D}}{2}, \qquad 1 - 2\widehat q \;=\; \sqrt{1 - 2\bar D}. 
+\widehat q \;=\; \frac{1 - \sqrt{1 - 2 \bar D}}{2}, \qquad 1 - 2\widehat q \;=\; \sqrt{1 - 2\bar D}.
 $$
 
 식 eq-attn-corr 와 eq-q-from-d 를 결합하면 실용적인 추정량이 도출된다.
 
 $$
-\widehat\beta_{\text{corrected}} \;=\; \frac{\widehat\beta_{\text{naive}}}{\sqrt{1 - 2\bar D}}. 
+\widehat\beta_{\text{corrected}} \;=\; \frac{\widehat\beta_{\text{naive}}}{\sqrt{1 - 2\bar D}}.
 $$
 
 표준오차 보정은 델타 방법(delta method)에 의해 따르거나, 보다 간단하게는 회귀분석과 $\bar D$ 추정에 대해 결합 쌍별 부트스트랩(paired-bootstrap) 재표집을 수행하여 도출할 수 있다(제 R을 활용한 실무 워크플로 절, 6단계). 식 eq-beta-corr 는 기저 노이즈가 대칭적 오분류가 아닌 확률 일치일 때 근사적이다. 우리는 이를 유용한 1차 조정으로 취급하며 구조적 컨조인트 보정에 대해는 clayton 를 참조한다.
@@ -25232,8 +24722,7 @@ $$
 
 이러한 항목들을 추가하는 데는 공간이 거의 들지 않지만 보고된 추정치가 실제로 무엇을 나타내는지 독자가 평가하는 능력을 크게 향상시키ㄴ다.
 
-
-### R을 활용한 실무 워크플로 
+### R을 활용한 실무 워크플로
 
 원시 설문 데이터부터 품질을 고려한 분석 표에 이르는 전체 파이프라인을 보여주는 실습 예제로 본 장을 마무리한다. 이 예제는 현실적인 모수 설정을 가진 시뮬레이션 데이터를 사용하며 코드는 최소한의 수정만으로 실제 데이터에 직접 이식하여 사용할 수 있도록 설계되었다.
 
@@ -25297,7 +24786,7 @@ knitr::kable(
 ```
 
 ```r
-## B = 2000 부트스트랩 재표집을 통해 백분위수 신뢰구간 산출
+# B = 2000 부트스트랩 재표집을 통해 백분위수 신뢰구간 산출
 set.seed(42)
 B <- 2000
 boot_d <- replicate(B, {
@@ -25371,12 +24860,12 @@ knitr::kable(
 ```r
 library(lme4)
 
-## 장시간 및 단시간 시행 데이터를 long 포맷으로 재구성
+# 장시간 및 단시간 시행 데이터를 long 포맷으로 재구성
 long_resp <- respondents_q |>
   select(respondent_id, age_group, preoccupation, bi_tot_mean, Q1a, Q1b, x_covariate) |>
   pivot_longer(cols = c(Q1a, Q1b), names_to = "wave", values_to = "Y")
 
-## 응답자 랜덤 절편을 포함한 일반화 선형 혼합 모형(GLMM) 적합
+# 응답자 랜덤 절편을 포함한 일반화 선형 혼합 모형(GLMM) 적합
 glmm_fit <- glmer(Y ~ x_covariate + (1 | respondent_id),
                   data = long_resp, family = binomial)
 summary(glmm_fit)
@@ -25390,12 +24879,12 @@ naive_logit <- glm(Q1a ~ x_covariate, data = respondents, family = binomial)
 beta_naive <- coef(naive_logit)["x_covariate"]
 se_naive <- summary(naive_logit)$coefficients["x_covariate", "Std. Error"]
 
-## 2. 닫힌 형태 보정 공식 적용
+# 2. 닫힌 형태 보정 공식 적용
 D_est <- mean(respondents$D)
 correction_factor <- sqrt(max(0.01, 1 - 2 * D_est))
 beta_corrected <- beta_naive / correction_factor
 
-## 3. 쌍별 부트스트랩을 통한 보정 표준오차 산출
+# 3. 쌍별 부트스트랩을 통한 보정 표준오차 산출
 set.seed(123)
 boot_betas <- replicate(1000, {
   idx <- sample.int(nrow(respondents), replace = TRUE)
@@ -25426,7 +24915,7 @@ knitr::kable(
 #### 7단계: SIMEX 보정
 
 ```r
-## SIMEX 절차 구현
+# SIMEX 절차 구현
 lambdas <- c(0.5, 1.0, 1.5, 2.0)
 simex_coefs <- numeric(length(lambdas))
 
@@ -25441,7 +24930,7 @@ for (k in seq_along(lambdas)) {
   simex_coefs[k] <- coef(m_sim)["x_covariate"]
 }
 
-## 2차 다항식 외삽 적합
+# 2차 다항식 외삽 적합
 fit_simex <- lm(c(beta_naive, simex_coefs) ~ poly(c(0, lambdas), 2, raw = TRUE))
 beta_simex <- predict(fit_simex, newdata = data.frame(c = -1))[1]
 
@@ -25513,7 +25002,7 @@ meade2012identifying 와 curran2016methods 를 따라, 표는 시뮬레이션 �
 ```r
 set.seed(31)
 
-## 부주의 응답 진단에 현실적인 입력을 제공하기 위해 기존 데이터와 함께
+# 부주의 응답 진단에 현실적인 입력을 제공하기 위해 기존 데이터와 함께
 10문항 태도 그리드를 시뮬레이션합니다. 실제로는 실제 도구에서 생성됩니다.
 n <- nrow(respondents)
 K_grid <- 10
@@ -25522,27 +25011,27 @@ grid_items <- matrix(
   nrow = n, ncol = K_grid,
   dimnames = list(NULL, paste0("g", seq_len(K_grid)))
 )
-## 일부 하위 집합에 일렬 표기(Straightlining) 주입
+# 일부 하위 집합에 일렬 표기(Straightlining) 주입
 straight_idx <- sample(seq_len(n), size = round(0.05 * n))
 grid_items[straight_idx, ] <- 3L
 
-## 최장 연속 동일 응답(Long-string): 각 행 내에서 가장 긴 동일 응답의 길이
+# 최장 연속 동일 응답(Long-string): 각 행 내에서 가장 긴 동일 응답의 길이
 long_string_run <- function(x) {
   r <- rle(as.integer(x))$lengths
   max(r)
 }
 LS <- apply(grid_items, 1, long_string_run)
 
-## 그리드 전반의 응답자 내 표준편차: 0에 가까우면 일렬 표기를 시사함
+# 그리드 전반의 응답자 내 표준편차: 0에 가까우면 일렬 표기를 시사함
 grid_sd <- apply(grid_items, 1, sd)
 
-## 개인-전체 상관: 응답자의 응답 벡터 대 문항 전반의 표본 평균 응답 벡터
+# 개인-전체 상관: 응답자의 응답 벡터 대 문항 전반의 표본 평균 응답 벡터
 item_means <- colMeans(grid_items)
 person_total <- apply(grid_items, 1, function(r) {
   if (sd(r) == 0) NA_real_ else suppressWarnings(cor(r, item_means))
 })
 
-## 그리드 상의 마할라노비스 거리
+# 그리드 상의 마할라노비스 거리
 m_dist <- mahalanobis(
   grid_items,
   center = colMeans(grid_items),
@@ -25612,8 +25101,7 @@ knitr::kable(
 )
 ```
 
-
-### 문화 간 및 개인 간 비교가능성: 앵커링 비네트 
+### 문화 간 및 개인 간 비교가능성: 앵커링 비네트
 
 응답자들이 *동일한 응답 척도*를 *서로 다른 방식*으로 사용할 때 또 다른 식별 문저자가 발생한다. 두 응답자가 "이동의 자유"나 "정부에 대한 신뢰"에 대해 동일한 수준을 보고하더라도 각 응답자가 자신의 삶의 경험에 암묵적으로 척도의 닻을 내리고 있기 때문에 완전히 다른 의미를 가질 수 있다. 고전적인 예시는 주관적 건강 평가의 국가 간 비교이다. 모든 객관적 지표에서 건강 상태가 더 나쁜 국가의 응답자들이 일상적으로 자신의 건강을 더 양호하다고 평가한다. 데이터가 틀린 것이 아니라 *비교 불가능한(incomparable)* 것이다.
 
@@ -25624,7 +25112,7 @@ king2004enhancing 은 표준 해결책으로서 앵커링 비네트(anchoring vi
 잠재 특질을 $Y_i^\ast$라 하자. 범주 $k \in \{1, \dots, K\}$를 가진 순서형 척도에서 관측된 자기평가 $y_i$는 다음과 같이 생성된다.
 
 $$
-y_i \;=\; k \quad \Longleftrightarrow \quad \tau_i^{(k-1)} \;\le\; Y_i^\ast \;<\; \tau_i^{(k)}, 
+y_i \;=\; k \quad \Longleftrightarrow \quad \tau_i^{(k-1)} \;\le\; Y_i^\ast \;<\; \tau_i^{(k)},
 $$
 
 여기서 $\tau_i^{(0)} = -\infty$, $\tau_i^{(K)} = +\infty$ 이며 절단점 $\boldsymbol{\tau}_i = (\tau_i^{(1)}, \dots, \tau_i^{(K-1)})$ 은 응답자마다 다르다. 이를 차등 문항 기능(differential item functioning, DIF)이라 부른다. $\boldsymbol{\tau}_i$가 응답자 특성(예: 국가, 교육 수준)에 따라 변하면 관측된 순서형 점수 $y_i$의 단순 비교는 편향된다.
@@ -25634,7 +25122,7 @@ $$
 $J$개의 비네트가 제공된다고 하자. 각 비네트 $j$는 고정된 객관적 특질 수준 $\theta_j$를 가진 가상 인물을 묘사한다. 응답자 $i$의 비네트 $j$에 대한 관측된 평정 $z_{ij}$는 자기평가와 동일한 절단점 $\boldsymbol{\tau}_i$를 따른다.
 
 $$
-z_{ij} \;=\; k \quad \Longleftrightarrow \quad \tau_i^{(k-1)} \;\le\; \theta_j + \epsilon_{ij} \;<\; \tau_i^{(k)}. 
+z_{ij} \;=\; k \quad \Longleftrightarrow \quad \tau_i^{(k-1)} \;\le\; \theta_j + \epsilon_{ij} \;<\; \tau_i^{(k)}.
 $$
 
 두 가지 핵심 가정이 식별을 가능하게 한다.
@@ -25644,8 +25132,7 @@ $$
 
 이 두 가정 하에서 king2004enhancing 의 비모수적 결합 척도는 관측된 자기평가 $y_i$를 비네트 평정 $z_{i1}, \dots, z_{iJ}$에 대한 위치로 변환한다. 예를 들어 정렬된 2개의 비네트($z_{i1} < z_{i2}$)에 대해 보정된 척도 $C_i$는 $y_i < z_{i1}$일 때 1, $y_i = z_{i1}$일 때 2, $z_{i1} < y_i < z_{i2}$일 때 3, $y_i = z_{i2}$일 때 4, $y_i > z_{i2}$일 때 5를 취한다. 모수적 분석의 경우 비네트-보정 순서형 프로빗 모형(CHOPIT)이 R의 `anchoring` 패키지를 통해 구현된다.
 
-
-### 민감한 질문 방법론 
+### 민감한 질문 방법론
 
 직접 질문 시 사회적 바람직성 편향이나 사법적 처벌 우려로 인해 허위 보고나 무응답이 발생하는 민감한 질문(약물 복용, 투표 불참, 탈세, 부정행위 등)에 대해 설문 방법론은 세 가지 주요 도구를 제공한다.
 
@@ -25654,7 +25141,7 @@ $$
 warner1965randomized 의 고전적 기법은 동전 던지기와 같은 무작위화 장치를 사용하여 응답자의 답변을 보호한다. 예를 들어 응답자는 동전을 던져 앞면이 나오면 진실을 답하고 뒷면이 나오면 "예"라고 답한다. 조사자는 개별 응답자가 진실을 말했는지 알 수 없지만 전체 표본에서 민감한 행동의 참 비율 $\pi$를 비편향적으로 복원할 수 있다.
 
 $$
-\widehat\pi \;=\; \frac{\widehat P - (1 - p_{\text{truth}})}{p_{\text{truth}}}, 
+\widehat\pi \;=\; \frac{\widehat P - (1 - p_{\text{truth}})}{p_{\text{truth}}},
 $$
 
 여기서 $\widehat P$는 관측된 "예" 비율이며 $p_{\text{truth}}$는 진실을 응답하도록 배정된 확률이다.
@@ -25717,8 +25204,7 @@ digraph sens_tree {
 ", height = 300)
 ```
 
-
-### 다수준 회귀 및 사후계층화 
+### 다수준 회귀 및 사후계층화
 
 비대표적 표본(예: 대규모 온라인 패널)으로부터 하위 지리적 영역(예: 주별, 선거구별)의 대중 의견을 추정하는 가장 강력한 현대적 도구는 다수준 회귀 및 사후계층화(Multilevel Regression and Poststratification, MRP)이다 (park2004bayesian; lax2009estimate).
 
@@ -25729,7 +25215,7 @@ MRP는 두 단계로 진행된다.
 1단계: 다수준 모형 적합. 인구통계학적 범주 $j$와 지리적 단위 $s$의 교차 셀 $c = (j, s)$에 속한 개인 $i$의 응답 $Y_i$에 대해 다수준 로짓 모형을 적합하다.
 
 $$
-\Pr(Y_i = 1) \;=\; \text{logit}^\left( \alpha + \mathbf{X}_j \boldsymbol{\beta} + \alpha_{s[i]}^{\text{state}} + \alpha_{j[i]}^{\text{demo}} \right), 
+\Pr(Y_i = 1) \;=\; \text{logit}^\left( \alpha + \mathbf{X}_j \boldsymbol{\beta} + \alpha_{s[i]}^{\text{state}} + \alpha_{j[i]}^{\text{demo}} \right),
 $$
 
 여기서 주 수준 효과 $\alpha_s^{\text{state}} \sim \mathcal{N}(0, \sigma_{\text{state}}^2)$ 및 인구통계 효과들은 부분 풀링(partial pooling)을 통해 정규화되어 데이터가 희소한 셀에서도 과적합 없이 안정적인 추정치를 도출한다.
@@ -25737,7 +25223,7 @@ $$
 2단계: 인구총조사 기반 사후계층화. 센서스(Census) 데이터로부터 각 셀 $c$의 실제 모집단 수 $N_c$를 가져와 각 지리적 단위 $s$에 대한 모집단 지지도를 가중 평균으로 계산한다.
 
 $$
-\widehat\theta_s \;=\; \frac{\sum_{c \in s} N_c \, \widehat\pi_c}{\sum_{c \in s} N_c}. 
+\widehat\theta_s \;=\; \frac{\sum_{c \in s} N_c \, \widehat\pi_c}{\sum_{c \in s} N_c}.
 $$
 
 그림은 2단계 MRP 파이프라인을 보여준다.
@@ -25775,8 +25261,7 @@ digraph mrp {
 
 최신 MRP 연구는 기계학습(BART, 딥러닝)을 결합한 심층 상호작용 모형 (ghitza2013deep) 및 시간에 따른 시계열 변동을 추적하는 동적 IRT-MRP 모형 (caughey2015dynamic)으로 확장되고 있다.
 
-
-### 강건성, 재현성 및 데이터 조작 탐지 
+### 강건성, 재현성 및 데이터 조작 탐지
 
 #### 연구자의 자유도와 위양성
 
@@ -25813,8 +25298,7 @@ knitr::kable(
 )
 ```
 
-
-### 온라인 패널 및 플랫폼 응답자 
+### 온라인 패널 및 플랫폼 응답자
 
 비순수성 / 숙련 응답자 문제
 
@@ -25824,7 +25308,7 @@ MTurk, Prolific, Lucid 등의 온라인 패널 응답자들은 수백~수천 개
 
 동일한 개인이 여러 계정을 생성하거나 가상사설망(VPN)을 통해 지리적 제한을 우회하여 중복 참여하는 현상이 만연한다. IP 주소 로깅, 지오로케이션 검증 및 고유 브라우저 핑거프린팅이 필수적이다.
 
-#### MTurk 데이터 품질 저하 
+#### MTurk 데이터 품질 저하
 
 2018년 이후 Amazon Mechanical Turk의 데이터 품질은 봇 농장과 저품질 응답자의 유입으로 인해 급격히 저하되었다 (chmielewski2020mturk; kay2025why). 반면 Prolific과 같은 플랫폼은 엄격한 신원 검증과 참여자 관리를 통해 상대적으로 높은 품질을 유지하고 있다.
 
@@ -25842,13 +25326,11 @@ LLM 기반 봇이나 스크립트가 설문을 자동으로 완료하는 위협�
 
 온라인 패널을 사용할 때는 플랫폼 명칭, 모집 기간, 참여자 보상(시간당 환산액), 스크리닝 기준, 탈락률 및 봇 탐지 절차를 논문에 상세히 명시해야 한다.
 
-
-### 합성 응답자와 거대언어모델 
+### 합성 응답자와 거대언어모델
 
 GPT-4, Claude와 같은 거대언어모델(LLM)을 활용하여 설문 응답을 시뮬레이션하는 '합성 응답자(Synthetic Respondents)' 연구가 급부상하고 있다 (argyle2023out; bisbee2024synthetic). LLM은 페르소나 프롬프팅을 통해 특정 인구통계학적 집단의 응답 분포를 놀라울 정도로 정밀하게 모사할 수 있다.
 
 그러나 다음과 같은 명확한 한계가 존재한다. (1) 인간 내재적 확률성과의 괴리: LLM은 결정론적 디코딩이나 인위적 온도(temperature) 노이즈에 의존하여 인간 특유의 인지적 피로도 및 확률 일치 패턴을 온전히 재현하지 못한다. (2) 사회적 바람직성 및 정렬 편향: RLHF(인간 피드백 기반 강화학습) 과정에서 주입된 안전성 편향으로 인해 민감한 문항에서 극단적 태도를 회피하는 경향이 있다. 합성 응답자는 설문 도구의 사전 파일럿 테스트 및 가설 생성 도구로는 유용하지만 인간 모집단에 대한 실증적 증거를 대체할 수는 없다.
-
 
 ### 설문 측정 결과변수를 활용한 인과추론
 
@@ -25858,7 +25340,6 @@ GPT-4, Claude와 같은 거대언어모델(LLM)을 활용하여 설문 응답을
 - 통계적 검정력 감소: 추가적인 오차 분산 $\mathrm{Var}(S)$로 인해 표준오차가 커지고 검정력이 저하된다.
 - 차분 설계에서의 특성: 이중차분법(DiD) 및 회귀단절(RDD)에서 응답자 내부의 확률적 변동은 평균적으로 상쇄되지만 표준오차는 고전 이론이 예측하는 것보다 크게 유지된다. 따라서 표본 크기 계산 시 $\bar D$를 고려한 검정력 보정이 필수적이다.
 
-
 ### 요약
 
 1. 설문 측정 오차의 상당 부분은 도구의 결함이 아니라 응답자 의사결정 과정의 내재적 확률성(Intrinsic Stochasticity)에 기인한다.
@@ -25867,14 +25348,12 @@ GPT-4, Claude와 같은 거대언어모델(LLM)을 활용하여 설문 응답을
 4. 부주의한 응답자를 거르기 위한 1차 필터로는 주의력 확인 문항(IMC)보다 선행 몰두(Preoccupation)와 사전 연습 과업 소요 시간(TOT)이 우수하다.
 5. 이진 회귀분석 및 컨조인트 분석에서는 $\bar D$를 활용한 감쇄 보정을 적용하여 진정한 효과 크기를 복원해야 한다.
 
-
 ### 더 읽을거리
 
 - 설문 방법론 및 인지 과정: Tourangeau, Rips, and Rasinski (2000), *The Psychology of Survey Response*; Groves et al. (2009), *Total Survey Error in Practice*; Stantcheva (2023), "How to Run Surveys: A Guide for Practitioners".
 - 신뢰도 및 내재적 확률성: Lord and Novick (1968), *Statistical Theories of Mental Test Scores*; Clayton et al. (2025), "Measuring and Correcting for Response Instability in Surveys"; McDonald (1999), *Test Theory: A Unified Treatment*.
 - 부주의 응답 및 데이터 품질: Meade and Craig (2012), "Identifying Careless Responses in Survey Data"; Ward and Meade (2023), "Dealing with Careless Responding in Survey Data: Prevention, Identification, and Solutions"; Oppenheimer et al. (2009), "Instructional Manipulation Checks".
 - 고급 설문 설계 (MRP, 비네트, 민감 문항): Gelman and Little (1997), King et al. (2004), Blair and Imai (2012), Rosenfeld et al. (2016).
-
 
 연습문제
 
@@ -25922,10 +25401,9 @@ GPT-4, Claude와 같은 거대언어모델(LLM)을 활용하여 설문 응답을
 <!-- Chapter: 24-ANOVA.Rmd -->
 <!-- ========================================= -->
 
+## 분산 분석
 
-## 분산 분석 
-
-분산분석(Analysis of Variance, ANOVA)은 실험설계와 통계적 추론을 잇는 핵심 연결고리이며, 이 장에서는 ANOVA의 이론적 토대와 실용적 응용을 심도 있게 다룬다. 완전무작위설계(Completely Randomized Design)에서 출발하여 직관적인 시각화와 대수적 표현을 통해 분산의 분할과 F-검정을 소개한다. 이어서 무작위블록설계(randomized blocks)와 내포설계(nested designs) 같은 고급 설계를 전개하고, 정규성 및 등분산성 가정을 완화하는 비모수적 접근법을 다룬다. 기댓값 평균제곱(expected mean squares)과 분산의 직교 분해를 포함해 ANOVA의 수학적 배경을 상세히 유도한다. 특히 $p$-값과 효과크기(effect size)의 올바른 해석을 강조한다. 마지막으로 표본 크기 계획에 대한 지침과 공분산 모형의 소개로 장을 마무리한다.
+분산분석(Analysis of Variance, ANOVA)은 실험설계와 통계적 추론을 잇는 핵심 연결고리이며 이 장에서는 ANOVA의 이론적 토대와 실용적 응용을 심도 있게 다룬다. 완전무작위설계(Completely Randomized Design)에서 출발하여 직관적인 시각화와 대수적 표현을 통해 분산의 분할과 F-검정을 소개한다. 이어서 무작위블록설계(randomized blocks)와 내포설계(nested designs) 같은 고급 설계를 전개하고 정규성 및 등분산성 가정을 완화하는 비모수적 접근법을 다룬다. 기댓값 평균제곱(expected mean squares)과 분산의 직교 분해를 포함해 ANOVA의 수학적 배경을 상세히 유도한다. 특히 $p$-값과 효과크기(effect size)의 올바른 해석을 강조한다. 마지막으로 표본 크기 계획에 대한 지침과 공분산 모형의 소개로 장을 마무리한다.
 
 ANOVA는 선형회귀와 기본 메커니즘을 공유한다. 그러나 ANOVA는 다른 관점에서 분석에 접근하기 때문에 질적 변수와 설계된 실험을 연구할 때 특히 유용하다.
 
@@ -25948,24 +25426,23 @@ ANOVA는 선형회귀와 기본 메커니즘을 공유한다. 그러나 ANOVA는
 
 실험설계의 발전
 
-1. 요인실험(Factorial Experiments): 
+1. 요인실험(Factorial Experiments):
  - 여러 요인을 동시에 조사한다.
  - 요인 간 상호작용을 연구할 수 있게 한다.
-2. 반복(Replication): 
+2. 반복(Replication):
  - 실험을 반복하면 통계적 검정력이 높아진다.
  - 평균제곱오차(MSE)를 추정하는 데 도움이 된다.
-3. 무작위화(Randomization): 
+3. 무작위화(Randomization):
  - 1900년대 초 R.A. 피셔(Fisher)에 의해 공식적으로 도입되었다.
  - 처치 배정이 체계적으로 편향되지 않도록 보장한다.
  - 시간, 공간 또는 기타 잠재변수로 인한 교란효과를 제거하는 데 도움이 된다.
-4. 국소통제(Local Control, 블록화/층화): 
+4. 국소통제(Local Control, 블록화/층화):
  - 알려진 변동 원인을 통제하여 실험오차를 줄인다.
  - 처치를 무작위화하기 전에 유사한 실험단위를 함께 묶어 검정력을 높인다.
 
 무작위화는 시간과 공간에 따른 상관관계를 제거하는 데도 도움이 된다.
 
-
-### 완전무작위설계 (Completely Randomized Design) 
+### 완전무작위설계 (Completely Randomized Design)
 
 완전무작위설계(CRD)는 실험단위를 처치에 무작위로 배정하는 가장 단순한 형태의 실험설계다.
 
@@ -25985,7 +25462,7 @@ $$
 k = \frac{N!}{n_1! n_2! \dots n_a!}
 $$
 
-각 배정이 선택될 확률은 $1/k$로 동일하다. 각 실험단위의 반응값은 $Y_{ij}$로 표기하며, 여기서:
+각 배정이 선택될 확률은 $1/k$로 동일하다. 각 실험단위의 반응값은 $Y_{ij}$로 표기하며 여기서:
 
 - $i$는 처치 집단의 색인이다.
 - $j$는 처치 $i$ 내 개별 단위의 색인이다.
@@ -26016,8 +25493,7 @@ $$
 \bar{Y_} = \frac{1}{N} \sum_{i} \sum_{j} Y_{ij}
 $$
 
-
-#### 단일요인 고정효과 분산분석 (Single-Factor Fixed Effects ANOVA) 
+#### 단일요인 고정효과 분산분석 (Single-Factor Fixed Effects ANOVA)
 
 일원배치 분산분석(One-Way ANOVA) 또는 ANOVA 제1형(Type I) 모형이라고도 한다.
 
@@ -26080,8 +25556,7 @@ ANOVA의 선형모형 해석에는 다음 두 가지가 있다:
 1. 셀 평균 모형(Cell Means Model)
 2. 처치효과 모형(Treatment Effect / Factor Effects Model)
 
-
-##### 셀 평균 모형 (Cell Means Model) 
+##### 셀 평균 모형 (Cell Means Model)
 
 셀 평균 모형은 반응값을 다음과 같이 기술한다:
 
@@ -26098,28 +25573,27 @@ $$
 
 모든 관측값은 처치 전반에 걸쳐 동일한 분산을 가진다고 가정한다.
 
-
 예제: 처치가 $a = 3$개인 ANOVA
 
 세 개의 처치($a = 3$)가 있고 각 처치에 두 번의 반복($n_1 = n_2 = n_3 = 2$)이 있는 경우를 고려하자. 반응 벡터는 행렬 형태로 다음과 같이 표현할 수 있다:
 
 $$
 \begin{aligned}
-\left(\begin{array}{c} 
+\left(\begin{array}{c}
 Y_{11}\\
 Y_{12}\\
 Y_{21}\\
 Y_{22}\\
 Y_{31}\\
 Y_{32}\\
-\end{array}\right) &= 
-\left(\begin{array}{ccc} 
-1 & 0 & 0 \\ 
-1 & 0 & 0 \\ 
-0 & 1 & 0 \\ 
-0 & 1 & 0 \\ 
-0 & 0 & 1 \\ 
-0 & 0 & 1 \\ 
+\end{array}\right) &=
+\left(\begin{array}{ccc}
+1 & 0 & 0 \\
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1 \\
+0 & 0 & 1 \\
 \end{array}\right)
 \left(\begin{array}{c}
 \mu_1 \\
@@ -26152,9 +25626,9 @@ $$
 \mu_1 \\
 \mu_2 \\
 \mu_3 \\
-\end{array}\right] &= 
+\end{array}\right] &=
 (\mathbf{X}'\mathbf{X})^\mathbf{X}'\mathbf{y} \\
-& = 
+& =
 \left[\begin{array}{ccc}
 n_1 & 0 & 0\\
 0 & n_2 & 0\\
@@ -26165,13 +25639,13 @@ Y_1\\
 Y_2\\
 Y_3\\
 \end{array}\right] \\
-& = 
+& =
 \left[\begin{array}{c}
 \bar{Y_1}\\
 \bar{Y_2}\\
 \bar{Y_3}\\
-\end{array}\right] 
-\end{aligned} 
+\end{array}\right]
+\end{aligned}
 $$
 따라서 추정된 처치 평균은 다음과 같다:
 
@@ -26242,7 +25716,6 @@ $$
 
 따라서 MSE는 처치 평균이 같은지 여부와 관계없이 $\sigma^2$의 비편향추정량이다.
 
-
 처치의 기댓값 평균제곱(MSTR)은 다음과 같다:
 
 $$
@@ -26260,7 +25733,6 @@ $$
 $$
 E(MSTR) = \sigma^2
 $$
-
 
 처치 평균의 동일성에 대한 $F$-검정
 
@@ -26296,7 +25768,6 @@ $$
 - $F \leq F_{(a-1, N-a;1-\alpha)}$이면 $H_0$을 기각하지 않는다.
 - $F \geq F_{(a-1, N-a;1-\alpha)}$이면 $H_0$을 기각한다.
 
-
 처치가 두 개뿐이면($a = 2$), ANOVA $F$-검정은 이표본 $t$-검정으로 축약된다:
 
 $$
@@ -26308,7 +25779,6 @@ $$
 $$
 t = \frac{\bar{Y_1} - \bar{Y_2}}{\sqrt{MSE \left(\frac{1}{n_1} + \frac{1}{n_2} \right)}}
 $$
-
 
 ##### 처치효과 모형 (Treatment Effects)
 
@@ -26327,21 +25797,21 @@ $$Y_{ij} = \mu + \tau_i + \epsilon_{ij}$$
 
 $$
 \begin{aligned}
-\left(\begin{array}{c} 
+\left(\begin{array}{c}
 Y_{11}\\
 Y_{12}\\
 Y_{21}\\
 Y_{22}\\
 Y_{31}\\
 Y_{32}\\
-\end{array}\right) &= 
-\left(\begin{array}{cccc} 
-1 & 1 & 0 & 0 \\ 
-1 & 1 & 0 & 0 \\ 
-1 & 0 & 1 & 0 \\ 
-1 & 0 & 1 & 0 \\ 
-1 & 0 & 0 & 1 \\ 
-1 & 0 & 0 & 1 \\ 
+\end{array}\right) &=
+\left(\begin{array}{cccc}
+1 & 1 & 0 & 0 \\
+1 & 1 & 0 & 0 \\
+1 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 \\
+1 & 0 & 0 & 1 \\
+1 & 0 & 0 & 1 \\
 \end{array}\right)
 \left(\begin{array}{c}
 \mu \\
@@ -26356,13 +25826,13 @@ Y_{32}\\
 \epsilon_{31} \\
 \epsilon_{32} \\
 \end{array}\right)\\
-\mathbf{y} &= \mathbf{X\beta} +\mathbf{\epsilon} 
-\end{aligned} 
+\mathbf{y} &= \mathbf{X\beta} +\mathbf{\epsilon}
+\end{aligned}
 $$
 그러나 다음 행렬은:
 
 $$
-\mathbf{X'X} = 
+\mathbf{X'X} =
 \left(
 \begin{array}{cccc}
 \sum_{i}n_i & n_1 & n_2 & n_3 \\
@@ -26380,7 +25850,6 @@ $$
 $$
 E(Y_{ij}) = \mu + \tau_i = \mu_i = \text{$i$번째 처치의 평균 반응값}
 $$
-
 
 ###### 처치효과의 합에 대한 제약조건
 
@@ -26419,7 +25888,7 @@ $$
 \mu_a = \mu + \tau_a = \mu - (\tau_1 + \tau_2 + \dots + \tau_{a-1})
 $$
 
-이로써 모수의 수가 $a + 1$개에서 $a$개로 줄어들며, 다음을 추정한다:
+이로써 모수의 수가 $a + 1$개에서 $a$개로 줄어들며 다음을 추정한다:
 
 $$
 \mu, \tau_1, \tau_2, ..., \tau_{a-1}
@@ -26429,21 +25898,21 @@ $$
 
 \begin{equation}
 \begin{aligned}
-\left(\begin{array}{c} 
+\left(\begin{array}{c}
 Y_{11}\\
 Y_{12}\\
 Y_{21}\\
 Y_{22}\\
 Y_{31}\\
 Y_{32}\\
-\end{array}\right) &= 
-\left(\begin{array}{ccc} 
-1 & 1 & 0 \\ 
-1 & 1 & 0 \\ 
-1 & 0 & 1 \\ 
-1 & 0 & 1 \\ 
-1 & -1 & -1 \\ 
-1 & -1 & -1 \\ 
+\end{array}\right) &=
+\left(\begin{array}{ccc}
+1 & 1 & 0 \\
+1 & 1 & 0 \\
+1 & 0 & 1 \\
+1 & 0 & 1 \\
+1 & -1 & -1 \\
+1 & -1 & -1 \\
 \end{array}\right)
 \left(\begin{array}{c}
 \mu \\
@@ -26461,7 +25930,6 @@ Y_{32}\\
 \end{aligned}
 \end{equation}
 여기서 $\beta = [\mu, \tau_1, \tau_2]'$이다.
-
 
 ###### 첫 번째 $\tau$에 대한 제약조건
 
@@ -26483,8 +25951,8 @@ $$
 
 $$
 \begin{aligned}
-\mathbf{y} 
-&= \begin{pmatrix} 
+\mathbf{y}
+&= \begin{pmatrix}
 Y_{11}\\
 Y_{12}\\
 Y_{21}\\
@@ -26492,15 +25960,15 @@ Y_{22}\\
 Y_{31}\\
 Y_{32}\\
 \end{pmatrix}
-= 
+=
 \underbrace{
-\begin{pmatrix} 
-1 & 0 & 0 \\ 
-1 & 0 & 0 \\ 
-1 & 1 & 0 \\ 
-1 & 1 & 0 \\ 
-1 & 0 & 1 \\ 
-1 & 0 & 1 \\ 
+\begin{pmatrix}
+1 & 0 & 0 \\
+1 & 0 & 0 \\
+1 & 1 & 0 \\
+1 & 1 & 0 \\
+1 & 0 & 1 \\
+1 & 0 & 1 \\
 \end{pmatrix}
 }_{\mathbf{X}}
 \begin{pmatrix}
@@ -26524,10 +25992,10 @@ $$
 여기서
 
 $$
-\beta = 
+\beta =
 \begin{pmatrix}
-\mu \\ 
-\tau_2 \\ 
+\mu \\
+\tau_2 \\
 \tau_3
 \end{pmatrix}.
 $$
@@ -26536,7 +26004,7 @@ OLS 추정량은 다음과 같다:
 
 $$
 \mathbf{b}
-= 
+=
 \begin{pmatrix}
 \hat{\mu} \\
 \hat{\tau_2} \\
@@ -26551,7 +26019,7 @@ $$
 \begin{aligned}
 \mathbf{b}
  & = \left[\begin{array}{ccc} \sum_{i}n_i & n_2 & n_3\\ n_2 & n_2 & 0\\ n_3 & 0 & n_3 \\ \end{array}\right]^\left[\begin{array}{c} Y_\\ Y_{2.}\\ Y_{3.}\\ \end{array}\right] \\
-&= 
+&=
 \begin{pmatrix}
 \bar{Y}_{1\cdot} \\
 \bar{Y}_{2\cdot} - \bar{Y}_{1\cdot} \\
@@ -26564,10 +26032,10 @@ $$
 $\mathbf{b}$의 기댓값을 취하면 다음이 확인된다:
 
 $$
-E(\mathbf{b}) 
-= 
+E(\mathbf{b})
+=
 \beta
-= 
+=
 \begin{pmatrix}
 \mu \\
 \tau_2 \\
@@ -26584,8 +26052,8 @@ $$
 다음을 상기하자:
 
 $$
-\text{Var}(\mathbf{b}) 
-= 
+\text{Var}(\mathbf{b})
+=
 \sigma^2(\mathbf{X}'\mathbf{X})^.
 $$
 
@@ -26593,7 +26061,7 @@ $$
 
 $$
 \begin{aligned}
-\text{Var}(\hat{\mu}) 
+\text{Var}(\hat{\mu})
 &= \text{Var}(\bar{Y}_{1\cdot})
 = \frac{\sigma^2}{n_1}, \\
 \text{Var}(\hat{\tau_2})
@@ -26605,10 +26073,9 @@ $$
 \end{aligned}
 $$
 
-
 ##### 모수화의 동등성 (Equivalence of Parameterizations)
 
-모형을 쓰는 방식은 다르지만, 세 가지 모수화는 모두 동일한 ANOVA 표를 산출한다:
+모형을 쓰는 방식은 다르지만 세 가지 모수화는 모두 동일한 ANOVA 표를 산출한다:
 
 1. 모형 1: $Y_{ij} = \mu_i + \epsilon_{ij}$.
 2. 모형 2: $Y_{ij} = \mu + \tau_i + \epsilon_{ij}$, 단 $\sum_i \tau_i = 0$.
@@ -26618,10 +26085,9 @@ $$
 
 $$
 \mathbf{\hat{Y}} = \mathbf{X}\bigl(\mathbf{X}'\mathbf{X}\bigr)^\mathbf{X}'\mathbf{Y}
-= \mathbf{PY} 
+= \mathbf{PY}
 = \mathbf{Xb}.
 $$
-
 
 ##### 분산분석표 (ANOVA Table)
 
@@ -26639,16 +26105,16 @@ $$
 +-------------------------+-------------------------------------------------------------------------------------------------------------------------+-------+--------------------+--------------------+
 | 총계(보정) | $\sum_{i}\sum_{j}(Y_{ij} - \overline{Y}_{\cdot\cdot})^2 = \mathbf{Y}'\mathbf{Y} - \mathbf{Y}'\mathbf{P}_1\mathbf{Y}$ | $N-1$ | | |
 +-------------------------+-------------------------------------------------------------------------------------------------------------------------+-------+--------------------+--------------------+
-: 일원배치 ANOVA 요약. 
+: 일원배치 ANOVA 요약.
 
-여기서 $\mathbf{P}_1 = \frac{1}{n}\mathbf{J}$, $n = \sum_i n_i$이며, $\mathbf{J}$는 모든 원소가 1인 행렬이다.
+여기서 $\mathbf{P}_1 = \frac{1}{n}\mathbf{J}$, $n = \sum_i n_i$이며 $\mathbf{J}$는 모든 원소가 1인 행렬이다.
 
-$F$-통계량은 $(a-1, N-a)$ 자유도를 가지며, 그 수치는 세 모수화 중 어느 것을 사용해도 변하지 않는다. 약간의 차이는 귀무가설을 진술하는 방식에 있다:
+$F$-통계량은 $(a-1, N-a)$ 자유도를 가지며 그 수치는 세 모수화 중 어느 것을 사용해도 변하지 않는다. 약간의 차이는 귀무가설을 진술하는 방식에 있다:
 
 $$
 \begin{aligned}
-H_0 &: \mu_1 = \mu_2 = \dots = \mu_a, \\ 
-H_0 &: \mu + \tau_1 = \mu + \tau_2 = \dots = \mu + \tau_a, \\ 
+H_0 &: \mu_1 = \mu_2 = \dots = \mu_a, \\
+H_0 &: \mu + \tau_1 = \mu + \tau_2 = \dots = \mu + \tau_a, \\
 H_0 &: \tau_1 = \tau_2 = \dots = \tau_a.
 \end{aligned}
 $$
@@ -26662,18 +26128,18 @@ $$
 - 처치 평균 간 대비
 - 처치 평균의 선형결합
 
-###### 단일 처치 평균 (Single Treatment Mean) 
+###### 단일 처치 평균 (Single Treatment Mean)
 
 단일 처치 집단의 경우 표본평균이 모평균의 추정량 역할을 한다:
 
 $$
-\hat{\mu_i} = \bar{Y}_{i.} 
+\hat{\mu_i} = \bar{Y}_{i.}
 $$
 
 여기서:
 
 - $E(\bar{Y}_{i.}) = \mu_i$이므로 비편향성을 나타낸다.
-- $var(\bar{Y}_{i.}) = \frac{\sigma^2}{n_i}$이며, 이는 $s^2(\bar{Y}_{i.}) = \frac{MSE}{n_i}$로 추정된다.
+- $var(\bar{Y}_{i.}) = \frac{\sigma^2}{n_i}$이며 이는 $s^2(\bar{Y}_{i.}) = \frac{MSE}{n_i}$로 추정된다.
 
 표준화된 검정통계량
 
@@ -26681,7 +26147,7 @@ $$
 T = \frac{\bar{Y}_{i.} - \mu_i}{s(\bar{Y}_{i.})}
 $$
 
-은 자유도가 $N-a$인 $t$-분포($t_{N-a}$)를 따르므로, $\mu_i$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음과 같다:
+은 자유도가 $N-a$인 $t$-분포($t_{N-a}$)를 따르므로 $\mu_i$에 대한 $(1-\alpha)100\%$ 신뢰구간은 다음과 같다:
 
 $$
 \bar{Y}_{i.} \pm t_{1-\alpha/2;N-a} s(\bar{Y}_{i.})
@@ -26709,7 +26175,7 @@ $$
 |T| > t_{1-\alpha/2;N-a}
 $$
 
-###### 처치 평균 간 차이 (Differences Between Treatment Means) 
+###### 처치 평균 간 차이 (Differences Between Treatment Means)
 
 쌍체 비교(pairwise comparison)라고도 하는 두 처치 평균 간의 차이는 다음과 같다:
 
@@ -26775,7 +26241,7 @@ $$
 |T| > t_{1-\alpha/2;N-a}
 $$
 
-###### 처치 평균 간 대비 (Contrast Among Treatment Means) 
+###### 처치 평균 간 대비 (Contrast Among Treatment Means)
 
 두 평균의 비교를 일반화하기 위해 대비(contrast)를 도입한다.
 
@@ -26864,7 +26330,7 @@ $$
 |T| > t_{1-\alpha/2;N-a}
 $$
 
-###### 처치 평균의 선형결합 (Linear Combination of Treatment Means) 
+###### 처치 평균의 선형결합 (Linear Combination of Treatment Means)
 
 처치 평균의 선형결합은 대비의 개념을 확장한 것이다:
 
@@ -26874,7 +26340,7 @@ $$
 
 대비와 달리 계수 $c_i$에 대한 제약조건이 없다(즉, 합이 0일 필요가 없다).
 
-단일 처치 평균, 쌍체 차이, 대비 검정은 모두 이 일반 형태의 특수한 경우이므로, 가설검정을 다음과 같이 표현할 수 있다:
+단일 처치 평균, 쌍체 차이, 대비 검정은 모두 이 일반 형태의 특수한 경우이므로 가설검정을 다음과 같이 표현할 수 있다:
 
 $$
 \begin{aligned}
@@ -26896,7 +26362,6 @@ F = T^2 \sim F_{1,N-a}
 $$
 
 이는 분자 자유도가 항상 1이므로 이러한 모든 검정을 단일 자유도 $F$-검정으로 볼 수 있음을 의미한다.
-
 
 다중 대비 (Multiple Contrasts)
 
@@ -26927,8 +26392,7 @@ $k \geq 2$개의 대비를 동시에 검정할 때, 검정통계량 $T_1, T_2, .
 - 셰페(Scheffé): 모든 가능한 대비에 사용한다.
 - 본페로니(Bonferroni): 고정된 개수의 계획된 비교에 사용한다.
 
-
-###### 투키 (Tukey) 
+###### 투키 (Tukey)
 
 처치 평균의 모든 쌍체 비교에 사용한다:
 
@@ -26970,8 +26434,7 @@ $$
 
 - 투키 방법은 조사하는 효과가 쌍체 비교인 한 데이터 스누핑에도 사용할 수 있다.
 
-
-###### 셰페 (Scheffé) 
+###### 셰페 (Scheffé)
 
 셰페 방법은 모든 가능한 대비를 검정하는 데 사용한다:
 
@@ -27023,8 +26486,7 @@ $$
 - 셰페 방법은 모든 대비에 적용되므로 데이터 스누핑에 유용하다.
 - 쌍체 비교만 필요한 경우에는 투키 방법이 셰페보다 좁은 신뢰구간을 제공한다.
 
-
-###### 본페로니 (Bonferroni) 
+###### 본페로니 (Bonferroni)
 
 본페로니 보정은 표본 크기가 같든 다르든 상관없이 적용할 수 있다. 특히 소수의 계획된 비교에 관심이 있을 때 유용하다.
 
@@ -27071,7 +26533,6 @@ $$
 - 실용적 권고: 투키, 셰페, 본페로니를 모두 계산한 뒤 신뢰구간이 가장 좁은 방법을 사용한다.
 - 본페로니는 데이터를 보기 전에 비교를 계획했다고 가정하므로 데이터 스누핑에 사용할 수 없다.
 
-
 ###### 피셔의 최소유의차 (Fisher's Least Significant Difference)
 
 피셔 LSD 방법은 집단별 오류율(family-wise error rate)을 통제하지 않으므로 다중비교를 보정하지 않는다. 그러나 예비 ANOVA가 유의할 때 탐색적 분석에는 유용할 수 있다.
@@ -27102,7 +26563,6 @@ $$
 - 전체 ANOVA가 유의할 때(즉, 처치효과가 없다는 전역 귀무가설이 기각될 때)만 유효하다.
 - 많은 비교를 수행할 때는 투키와 본페로니 방법이 선호된다.
 
-
 ###### 뉴먼-쿨스 (Newman-Keuls)
 
 뉴먼-쿨스 절차는 투키 방법과 유사하지만 덜 엄격한 단계적 다중비교 검정이다.
@@ -27128,7 +26588,7 @@ $$
 
 어떤 실험에서는 모든 처치 집단을 서로 비교하는 대신 각 처치를 대조군(control)과 비교하는 데 특별히 관심이 있다. 이는 한 집단이 기준선 역할을 하는 임상시험이나 A/B 테스트에서 흔하다.
 
-더넷 검정은 $a$개 집단이 있는 실험을 위해 설계되었으며, 여기서:
+더넷 검정은 $a$개 집단이 있는 실험을 위해 설계되었으며 여기서:
 
 - 한 집단은 대조군(예: 위약 또는 표준 처치)이다.
 
@@ -27145,14 +26605,12 @@ $$
 더넷 검정 vs. 다른 방법
 
 - 투키 방법(모든 쌍을 비교)과 달리 더넷 방법은 처치군을 대조군하고만 비교한다.
-- 더넷 검정은 집단별 오류율을 통제하며, 이 시나리오에서는 본페로니보다 검정력이 높다.
+- 더넷 검정은 집단별 오류율을 통제하며 이 시나리오에서는 본페로니보다 검정력이 높다.
 - 처치군 간 상호 비교도 목적이라면 투키 방법이 더 바람직하다.
 
-
-#### 단일요인 무선효과 분산분석 (Single Factor Random Effects ANOVA) 
+#### 단일요인 무선효과 분산분석 (Single Factor Random Effects ANOVA)
 
 ANOVA 제2형(Type II) 모형이라고도 하는 단일요인 무선효과 모형은 처치가 더 큰 모집단에서 무작위로 선택된다고 가정한다. 따라서 추론은 관측된 처치를 넘어 전체 처치 모집단으로 확장된다.
-
 
 ##### 무선 셀 평균 모형 (Random Cell Means Model)
 
@@ -27176,7 +26634,6 @@ E(Y_{ij}) &= E(\mu_i) = \mu \\
 var(Y_{ij}) &= var(\mu_i) + var(\epsilon_{ij}) = \sigma^2_{\mu} + \sigma^2
 \end{aligned}
 $$
-
 
 ###### 공분산 구조 (Covariance Structure)
 
@@ -27213,7 +26670,6 @@ $$
 $$
 \rho(Y_{ij}, Y_{ij'}) = \frac{\sigma^2_{\mu}}{\sigma^2_{\mu} + \sigma^2}, \quad j \neq j'
 $$
-
 
 ###### 변량효과 모형에 대한 추론
 
@@ -27257,10 +26713,9 @@ $$
 F > f_{(1-\alpha; a-1, a(n-1))}
 $$
 
-
 ###### 비교: 고정효과 모형 대 변량효과 모형
 
-ANOVA 계산은 고정효과 모형과 변량효과 모형에서 동일하지만, 결과의 해석은 다르다.
+ANOVA 계산은 고정효과 모형과 변량효과 모형에서 동일하지만 결과의 해석은 다르다.
 
 | 변량효과 모형 | 고정효과 모형 |
 |-----------------------------------------|----------------------------------------------------------------|
@@ -27269,15 +26724,14 @@ ANOVA 계산은 고정효과 모형과 변량효과 모형에서 동일하지만
 
 : 고정효과 모형과 변량효과 모형에서의 기대 평균제곱
 
-- $\sigma^2_{\mu} = 0$이면 $E(MSTR) = E(MSE)$이며, 이는 처치 효과가 없음을 의미한다.
-- 그렇지 않으면 $E(MSTR) > E(MSE)$이며, 유의한 처치 변동이 있음을 시사한다.
+- $\sigma^2_{\mu} = 0$이면 $E(MSTR) = E(MSE)$이며 이는 처치 효과가 없음을 의미한다.
+- 그렇지 않으면 $E(MSTR) > E(MSE)$이며 유의한 처치 변동이 있음을 시사한다.
 
 표본 크기가 같지 않은 경우에도 $F$-검정은 유효하지만 자유도는 다음과 같이 바뀐다:
 
 $$
 F \sim F_{(a-1, N-a)}
 $$
-
 
 ###### $\mu$의 추정
 
@@ -27316,7 +26770,6 @@ $$
 \bar{Y}_ \pm t_{1-\alpha/2; a-1} s(\bar{Y}_)
 $$
 
-
 ###### 급내상관계수 $\frac{\sigma^2_\mu}{\sigma^2_{\mu}+\sigma^2}$의 추정
 
 변량효과 모형과 고정효과 모형 모두에서 $MSTR$과 $MSE$는 독립이다.
@@ -27353,7 +26806,6 @@ $$
 
 $L^*$가 음수이면 관례상 0으로 설정한다.
 
-
 ###### $\sigma^2$의 추정
 
 다음이 성립하므로:
@@ -27373,7 +26825,6 @@ $$
 $$
 df = N - a
 $$
-
 
 ###### $\sigma^2_\mu$의 추정
 
@@ -27409,8 +26860,7 @@ $$
 n' = \frac{1}{a-1} \left(\sum_i n_i - \frac{\sum_i n_i^2}{\sum_i n_i} \right)
 $$
 
-
-$\sigma^2_\mu$에 대한 정확한 신뢰구간은 존재하지 않지만, 새터스웨이트(Satterthwaite) 절차를 사용하여 근사할 수 있다.
+$\sigma^2_\mu$에 대한 정확한 신뢰구간은 존재하지 않지만 새터스웨이트(Satterthwaite) 절차를 사용하여 근사할 수 있다.
 
 ###### 새터스웨이트 근사
 
@@ -27444,7 +26894,6 @@ $$
 df = \frac{(d_1 MS_1 + \dots + d_h MS_h)^2}{\sum_{i=1}^{h} \frac{(d_i MS_i)^2}{df_i}}
 $$
 
-
 새터스웨이트 방법을 단일요인 변량효과 모형에 적용하면:
 
 $$
@@ -27456,7 +26905,6 @@ $$
 $$
 df = \frac{(s^2_\mu)^2}{\frac{(MSTR)^2}{a-1} + \frac{(MSE)^2}{a(n-1)}}
 $$
-
 
 ##### 변량 처치효과 모형
 
@@ -27490,7 +26938,6 @@ $$
 - $\tau_{i}$와 $\epsilon_{ij}$는 $i = 1, \dots, a$ 및 $j = 1, \dots, n$에 대해 상호 독립이다.
 - 균형 단일요인 ANOVA(처치 간 표본 크기가 동일함)만 고려한다.
 
-
 ##### 모형 가정에 대한 진단 측도
 
 가정을 확인하는 것은 유효한 추론을 위해 필수적이다. 흔한 문제는 다음과 같다:
@@ -27505,7 +26952,6 @@ $$
 
 : 흔한 회귀 문제와 진단 도구
 
-
 ##### 대처 방안
 
 진단 검사에서 가정 위반이 나타나면 가능한 해결책은 다음과 같다:
@@ -27513,7 +26959,6 @@ $$
 - [가중 최소제곱법]: 이분산성을 조정한다.
 - [변수 변환]: 로그 변환이나 Box-Cox 변환은 정규성을 개선하거나 분산을 안정화할 수 있다.
 - 비모수 절차: 정규성 가정이 위배될 때 Kruskal-Wallis 검정이나 부트스트래핑을 사용한다.
-
 
 ##### 강건성에 대한 주요 참고 사항
 
@@ -27524,7 +26969,6 @@ $$
 - 변량효과 ANOVA는 다음에 민감하다:
  - 독립성 결여(고정효과 모형과 변량효과 모형 모두에 심각한 영향을 미침).
  - 이분산성(특히 분산 성분을 추정할 때).
-
 
 #### 이요인 고정효과 분산분석
 
@@ -27547,7 +26991,6 @@ $$
 - 각 처치 조합은 $n$개의 반복을 가진다.
 - 전체 관측치 수:\
  $$ N = abn $$
-
 
 ##### 셀 평균 모형
 
@@ -27594,7 +27037,6 @@ var(\mathbf{Y}) &= \sigma^2 \mathbf{I}
 \end{aligned}
 $$
 
-
 ###### 상호작용 효과
 
 상호작용은 한 요인의 효과가 다른 요인의 수준에 의존하는지 여부를 측정한다. 다음과 같이 정의한다:
@@ -27617,7 +27059,6 @@ $$
 - 상호작용 효과:\
  $$ (\alpha \beta)_{ij} = \mu_{ij} - \mu_{i.} - \mu_ + \mu_ $$
 
-
 상호작용이 존재하는지 확인하려면:
 
 1. 모든 $\mu_{ij}$를 $\mu_ + \alpha_i + \beta_j$의 합으로 쓸 수 있는지 확인한다\
@@ -27628,7 +27069,6 @@ $$
 4. 그래프적 방법:
  - 요인 B의 각 수준에 대한 처치 평균을 그린다.
  - 선들이 평행하지 않으면 상호작용이 존재한다.
-
 
 상호작용 항은 다음을 만족한다:
 
@@ -27660,7 +27100,6 @@ $$
 $$
 \sum_i \sum_j (\alpha \beta)_{ij} = 0, \quad \sum_i \alpha_i = 0, \quad \sum_j \beta_j = 0
 $$
-
 
 ##### 요인 효과 모형
 
@@ -27699,7 +27138,6 @@ Y_{ijk} &\sim N (\mu_ + \alpha_i + \beta_j + (\alpha \beta)_{ij}, \sigma^2)
 \end{aligned}
 $$
 
-
 ##### 모수 개수 세기와 제약조건
 
 셀 평균 모형은 각 요인 수준 조합에 해당하는 $ab$개의 모수를 가진다.\
@@ -27722,7 +27160,6 @@ $$
 
 이는 셀 평균 모형의 모수 개수와 일치한다.
 
-
 모수를 유일하게 추정하기 위해 다음 제약조건을 적용한다:
 
 $$
@@ -27735,7 +27172,6 @@ $$
 $$
 
 이 모형은 최소제곱법 또는 최대우도추정법을 사용하여 적합할 수 있다.
-
 
 ###### 셀 평균 모형 추정
 
@@ -27756,7 +27192,6 @@ e_{ijk} &= Y_{ijk} - \hat{Y}_{ijk} = Y_{ijk} - \bar{Y}_{ij}
 $$
 
 여기서 $e_{ijk} \sim \text{독립 } N(0, \sigma^2)$이다.
-
 
 ###### 요인 효과 모형 추정
 
@@ -27788,7 +27223,6 @@ $$
 \end{aligned}
 $$
 
-
 적합값은 다음과 같다:
 
 $$
@@ -27813,7 +27247,6 @@ $$
 e_{ijk} \sim \text{독립 } N(0, \sigma^2)
 $$
 
-
 추정된 효과의 분산은 다음과 같다:
 
 $$
@@ -27824,7 +27257,6 @@ s^2_{\hat{\beta}_j} &= MSE \left(\frac{1}{na} - \frac{1}{nab} \right) \\
 s^2_{(\hat{\alpha\beta})_{ij}} &= MSE \left(\frac{1}{n} - \frac{1}{na} - \frac{1}{nb} + \frac{1}{nab} \right)
 \end{aligned}
 $$
-
 
 ###### 총 제곱합의 분할
 
@@ -27905,7 +27337,6 @@ $$
 - $SSB$는 추정된 요인 B 수준 평균($\bar{Y}_$)의 변동성을 측정한다.
 - $SSAB$는 상호작용 효과의 변동성을 측정한다.
 
-
 이요인 분산분석에서 자유도 분할은 다음과 같다:
 
 | 제곱합 | 자유도 (df) |
@@ -27940,7 +27371,6 @@ $$
 - $df_{SSAB} = (a - 1)(b - 1)$\
  (상호작용 제약조건으로 인해).
 
-
 평균제곱은 제곱합을 해당 자유도로 나누어 얻는다:
 
 $$
@@ -27966,7 +27396,6 @@ $$
 마찬가지로 요인 B의 효과가 없으면 $MSB = MSE$이다.
 
 따라서 MSA \> MSE이고 MSB \> MSE이면 요인 효과가 존재함을 시사한다.
-
 
 ##### 상호작용 검정
 
@@ -28000,7 +27429,6 @@ $$
 F > F_{1-\alpha; (a-1)(b-1), ab(n-1)}
 $$
 
-
 ##### 이원 분산분석 요약표
 
 이원 분산분석표는 총 변동을 그 구성 요소로 분할한다:
@@ -28014,7 +27442,6 @@ $$
 | 총계 (수정됨) | $SSTO$ | $abn - 1$ | \- | \- |
 
 : 변동 요인, 제곱합 및 F-통계량
-
 
 이원 분산분석 결과 해석
 
@@ -28034,7 +27461,6 @@ $$
  - Scheffé
  - Bonferroni
 - 상호작용이 유의하면 사후 검정에서 단순효과(한 요인의 각 수준 내에서의 비교)를 조사해야 한다.
-
 
 ###### 이원 분산분석에서의 대비
 
@@ -28061,7 +27487,6 @@ $$
 $$
 \frac{MSE}{bn} \sum c_i^2
 $$
-
 
 ###### 이원 분산분석에서의 직교 대비
 
@@ -28098,7 +27523,6 @@ $$
 
 따라서 직교 대비를 통해 제곱합을 더 세분화할 수 있다.
 
-
 ###### 직교 다항 대비
 
 - 요인 수준이 등간격일 때 사용한다(예: 투여량 수준 0, 15, 30, 45, 60).
@@ -28129,7 +27553,6 @@ $$
 $$
 
 모든 대비의 자유도는 $df = 1$이다.
-
 
 ##### 불균형 이원 분산분석
 
@@ -28164,7 +27587,6 @@ $$
 
 균형 설계와 달리 비직교 설계이므로 제곱합 분할이 깔끔하게 더해지지 않는다.
 
-
 ###### 요인 수준을 위한 지시 변수
 
 불균형 데이터를 다루기 위해 지시(더미) 변수를 예측변수로 사용한다.
@@ -28173,10 +27595,10 @@ $$
 
 $$
 u_i =
-\begin{cases} 
-+1 & \text{관측치가 요인 A의 수준 } i\text{인 경우} \\ 
--1 & \text{관측치가 기준 수준(수준 } a\text{)인 경우} \\ 
-0 & \text{그 외의 경우} 
+\begin{cases}
++1 & \text{관측치가 요인 A의 수준 } i\text{인 경우} \\
+-1 & \text{관측치가 기준 수준(수준 } a\text{)인 경우} \\
+0 & \text{그 외의 경우}
 \end{cases}
 $$
 
@@ -28184,10 +27606,10 @@ $$
 
 $$
 v_j =
-\begin{cases} 
-+1 & \text{관측치가 요인 B의 수준 } j\text{인 경우} \\ 
--1 & \text{관측치가 기준 수준(수준 } b\text{)인 경우} \\ 
-0 & \text{그 외의 경우} 
+\begin{cases}
++1 & \text{관측치가 요인 B의 수준 } j\text{인 경우} \\
+-1 & \text{관측치가 기준 수준(수준 } b\text{)인 경우} \\
+0 & \text{그 외의 경우}
 \end{cases}
 $$
 
@@ -28206,7 +27628,6 @@ $$
 - $\beta_j$ (요인 B의 주효과),
 
 - $(\alpha \beta)_{ij}$ (상호작용 효과).
-
 
 ###### 추가 제곱합을 이용한 가설 검정
 
@@ -28230,10 +27651,9 @@ $$
 \end{aligned}
 $$
 
-
 ###### 요인 평균 분석과 대비
 
-요인 평균과 대비(예: 쌍별 비교)는 균형 설계와 유사하게 작동하지만, 서로 다른 표본 크기로 인해 조정이 필요하다.
+요인 평균과 대비(예: 쌍별 비교)는 균형 설계와 유사하게 작동하지만 서로 다른 표본 크기로 인해 조정이 필요하다.
 
 대비의 분산 추정치:
 
@@ -28249,7 +27669,6 @@ $$
 
 불균형 표본 크기가 직교성을 깨뜨리기 때문에 직교 대비를 정의하기가 더 어렵다.
 
-
 ###### 불균형 분산분석에 대한 회귀 접근법
 
 대안으로 셀 평균 모형을 회귀 모형으로 적합할 수 있다:
@@ -28261,7 +27680,6 @@ $$
 이를 통해 각 처치 평균을 개별적으로 분석할 수 있다.
 
 그러나 빈 셀(일부 요인 조합에 관측치가 없는 경우)이 있으면 회귀 접근법은 실패하며 부분적인 분석만 수행할 수 있다.
-
 
 #### 이원 변량효과 분산분석
 
@@ -28281,8 +27699,7 @@ $$
 - $(\alpha \beta)_{ij} \sim N(0, \sigma^2_{\alpha \beta})$, $i = 1, \dots, a$, $j = 1, \dots, b$ (변량 상호작용 효과, 독립 분포).
 - $\epsilon_{ijk} \sim N(0, \sigma^2)$ (확률 오차, 독립 분포).
 
-또한 모든 변량효과($\alpha_i, \beta_j, (\alpha \beta)_{ij}$)와 오차항($\epsilon_{ijk}$)은 상호 독립이다.
-
+모든 변량효과($\alpha_i, \beta_j, (\alpha \beta)_{ij}$)와 오차항($\epsilon_{ijk}$)은 상호 독립이다.
 
 ##### 기대값
 
@@ -28300,7 +27717,6 @@ $$
 
 따라서 모든 요인 수준에 걸친 평균 반응값은 $\mu_$이다.
 
-
 ##### 분산
 
 관측치의 총 분산은 모든 분산 성분의 합이다:
@@ -28317,7 +27733,6 @@ $$
 $$
 Y_{ijk} \sim N(\mu_, \sigma^2_{\alpha} + \sigma^2_{\beta} + \sigma^2_{\alpha \beta} + \sigma^2)
 $$
-
 
 ##### 공분산 구조
 
@@ -28357,7 +27772,6 @@ $$
 
 모든 변량효과가 서로 다른 요인 수준 간에 독립이기 때문이다.
 
-
 분산-공분산 구조 요약
 
 | 경우 | 조건 | 공분산 |
@@ -28368,7 +27782,6 @@ $$
 | 다른 요인 수준 | $i \neq i'$, $j \neq j'$ | $0$ |
 
 : 분산-공분산 구조 요약
-
 
 #### 이원 혼합효과 분산분석
 
@@ -28394,8 +27807,7 @@ $$
 - $\epsilon_{ijk} \sim N(0, \sigma^2)$ (확률 오차).
 - $\beta_j, (\alpha \beta)_{ij}, \epsilon_{ijk}$는 쌍별 독립이다.
 
-상호작용 분산에 대한 제약($\frac{a-1}{a} \sigma^2_{\alpha \beta}$)은 기대 평균제곱을 단순화하지만, 일부 문헌에서는 $var((\alpha \beta)_{ij}) = \sigma^2_{\alpha \beta}$를 가정하기도 한다.
-
+상호작용 분산에 대한 제약($\frac{a-1}{a} \sigma^2_{\alpha \beta}$)은 기대 평균제곱을 단순화하지만 일부 문헌에서는 $var((\alpha \beta)_{ij}) = \sigma^2_{\alpha \beta}$를 가정하기도 한다.
 
 비제약 모형은 상호작용 항에 대한 제약조건을 제거한다.
 
@@ -28410,8 +27822,7 @@ $$
 
 여기서 $\beta^*$와 $(\alpha \beta)^*_{ij}$는 비제약 변량효과이다.
 
-일부는 제약 모형을 더 일반적이라고 보지만, 여기서는 단순성을 위해 제약 형태를 사용한다.
-
+일부는 제약 모형을 더 일반적이라고 보지만 여기서는 단순성을 위해 제약 형태를 사용한다.
 
 기대값을 취하면:
 
@@ -28424,7 +27835,6 @@ $$
 $$
 var(Y_{ijk}) = \sigma^2_\beta + \frac{a-1}{a} \sigma^2_{\alpha \beta} + \sigma^2
 $$
-
 
 공분산 구조
 
@@ -28442,7 +27852,6 @@ $$
 
 제약 혼합 모형의 장점은 동일한 변량 요인(B) 수준에서 나온 두 관측치가 양의 상관 또는 음의 상관을 가질 수 있다는 점이다. 비제약 모형에서는 양의 상관만 가질 수 있다.
 
-
 | 평균제곱 | 고정 ANOVA (A, B 고정) | 변량 ANOVA (A, B 변량) | 혼합 ANOVA (A 고정, B 변량) |
 |-----------------|--------------------------------------------------------------|----------------------------------------|------------------------------------------------------------------------------------|
 | MSA | $\sigma^2 + n b \frac{\sum \alpha_i^2}{a-1}$ | $\sigma^2 + n b \sigma^2_{\alpha}$ | $\sigma^2 + n b \frac{\sum_{i = 1}^a \alpha_i^2}{a-1} + n \sigma^2_{\alpha \beta}$ |
@@ -28452,8 +27861,7 @@ $$
 
 : 고정효과, 변량효과, 혼합효과 모형 비교
 
-SS와 df는 모형 간에 동일하지만 기대 평균제곱은 다르며, 이는 검정통계량에 영향을 미친다.
-
+SS와 df는 모형 간에 동일하지만 기대 평균제곱은 다르며 이는 검정통계량에 영향을 미친다.
 
 ###### 혼합 ANOVA에서의 가설 검정
 
@@ -28487,7 +27895,6 @@ $$
 
 : 모형 가정별 요인 ANOVA의 F-검정 분모
 
-
 ###### 분산 성분 추정
 
 변량효과 모형과 혼합효과 모형에서는 분산 성분을 추정하는 데 관심이 있다.
@@ -28509,7 +27916,6 @@ $$
 - 새터스웨이트 절차.
 - 수정 대표본(MLS) 방법
 
-
 ###### 혼합 모형에서의 고정효과 추정
 
 고정효과 $\alpha_i$는 다음과 같이 추정한다:
@@ -28529,7 +27935,6 @@ $$
 s^2(\hat{\alpha}_i) &= \frac{MSAB}{bn}
 \end{aligned}
 $$
-
 
 ###### 고정효과에 대한 대비
 
@@ -28551,7 +27956,6 @@ $$
 \sigma^2(\hat{L}) = \sum c^2_i \sigma^2(\hat{\alpha}_i), \quad s^2(\hat{L}) = \frac{MSAB}{bn} \sum c^2_i
 $$
 
-
 ##### 불균형 이원 혼합효과 분산분석
 
 불균형 이원 혼합 모형(예: $a = 2, b = 4$)에서도 모형은 동일하다:
@@ -28566,7 +27970,6 @@ $$
 - $\beta_j \sim N(0, \sigma^2_\beta)$: 요인 B의 변량효과.
 - $(\alpha \beta)_{ij} \sim N(0, \frac{\sigma^2_{\alpha \beta}}{2})$: 상호작용 효과.
 - $\epsilon_{ijk} \sim N(0, \sigma^2)$: 잔차 오차.
-
 
 ###### 분산 성분
 
@@ -28594,7 +27997,6 @@ $$
 var(Y_{ijk}) = \sigma^2_{\beta} + \frac{\sigma^2_{\alpha \beta}}{2} + \sigma^2
 $$
 
-
 ###### 공분산 구조
 
 요인 B(확률 효과)를 공유하는 관측값들은 서로 상관되어 있다.
@@ -28608,7 +28010,6 @@ $$
 : 경우별 공분산
 
 따라서 동일한 확률 요인 수준 내의 관측값들만 종속성을 공유한다.
-
 
 ###### 행렬 표현
 
@@ -28652,11 +28053,9 @@ $$
 - $|M|$: 분산-공분산 행렬의 행렬식.
 - $(\mathbf{Y} - \mathbf{X} \beta)' M^ (\mathbf{Y} - \mathbf{X} \beta)$: 우도 함수 내의 이차 형식.
 
-
-### 비모수 분산분석 
+### 비모수 분산분석
 
 정규성과 등분산성 가정이 충족되지 않을 때는 원시 값 대신 데이터에 순위를 매기는 비모수 분산분석(Nonparametric ANOVA) 검정을 사용한다.
-
 
 #### 크루스칼-월리스 검정
 
@@ -28683,7 +28082,6 @@ $$
 $$
 H_0: \theta_1 = \theta_2 = \dots = \theta_a
 $$
-
 
 절차
 
@@ -28740,7 +28138,6 @@ $$
 
  - 각 크루스칼-월리스 통계량을 평가하고 경험적 p-값을 결정한다.
 
-
 #### 프리드먼 검정
 
 프리드먼 검정(Friedman test)은 무작위 완전 블록 설계로 데이터를 측정하고 정규성을 가정할 수 없을 때 이원 분산분석의 분포 무관(distribution-free) 대안이다.
@@ -28768,7 +28165,6 @@ $$
 &H_a: \tau_j > \tau_{j'} \text{ for some } j \neq j'
 \end{aligned}
 $$
-
 
 절차
 
@@ -28824,8 +28220,7 @@ $$
 
  - 각 프리드먼 통계량을 평가하고 경험적 p-값을 결정한다.
 
-
-### 무작위 블록 설계 
+### 무작위 블록 설계
 
 처리 간 비교의 정밀도를 높이기 위해 실험 단위를 블록으로 그룹화하여 실험 단위 간의 변동성을 줄일 수 있다.\
 각 블록은 동질적인 단위를 포함하므로 잡음 변동의 영향을 줄인다.
@@ -28835,7 +28230,6 @@ $$
 - 각 블록 내에서 처리를 실험 단위에 무작위로 할당한다.
 - 블록당 단위의 수는 요인 조합 수의 배수이다.
 - 일반적으로 각 처리는 블록당 한 번씩 나타난다.
-
 
 #### 블록화의 이점
 
@@ -28855,8 +28249,7 @@ $$
 
 - 이는 MSE를 줄이지 못하면서 t-검정과 F-검정의 자유도를 감소시켜 약간의 검정력 손실을 초래한다.
 
-
-#### 가법성을 갖는 확률 블록 효과 
+#### 가법성을 갖는 확률 블록 효과
 
 무작위 블록 설계의 통계 모형은 다음과 같다.
 
@@ -28872,13 +28265,13 @@ $$
 
 - $\mu_$: 전체 평균 반응(모든 블록과 처리에 걸친 평균).
 
-- $\rho_i$: 블록 효과($i$번째 블록의 평균 차이)이며, 다음 제약을 만족한다.
+- $\rho_i$: 블록 효과($i$번째 블록의 평균 차이)이며 다음 제약을 만족한다.
 
  $$
  \sum_i \rho_i = 0
  $$
 
-- $\tau_j$: 처리 효과(블록에 걸친 평균)이며, 다음 제약을 만족한다.
+- $\tau_j$: 처리 효과(블록에 걸친 평균)이며 다음 제약을 만족한다.
 
  $$
  \sum_j \tau_j = 0
@@ -28898,27 +28291,25 @@ $$
 
 - 이는 블록화가 처리 비교가 아니라 변동성에만 영향을 미치도록 보장한다.
 
-
 모형 모수의 추정량
 
-- 전체 평균: 
+- 전체 평균:
 
  $$
  \hat{\mu} = \bar{Y}_
  $$
 
-- 블록 효과: 
+- 블록 효과:
 
  $$
  \hat{\rho}_i = \bar{Y}_{i.} - \bar{Y}_
  $$
 
-- 처리 효과: 
+- 처리 효과:
 
  $$
  \hat{\tau}_j = \bar{Y}_ - \bar{Y}_
  $$
-
 
 - 적합 반응값:
 $$
@@ -28936,7 +28327,6 @@ $$
  $$
  e_{ij} = Y_{ij} - \hat{Y}_{ij} = Y_{ij} - \bar{Y}_{i.} - \bar{Y}_ + \bar{Y}_
  $$
-
 
 분산분석(ANOVA) 분해는 총 변동성을 블록, 처리 및 잔차 오차의 기여분으로 분할한다.
 
@@ -28983,14 +28373,12 @@ $$
 F > f_{(1-\alpha; r-1, (n-1)(r-1))}
 $$
 
-
 블록에 대해 F-검정을 사용하지 않는 이유
 
 다음과 같은 이유로 블록 효과에 대해서는 검정하지 않는다.
 
 1. 블록은 사전적으로 서로 다르다고 가정한다.
 2. 각 블록 내에서 무작위화가 수행되어 처리들이 비교 가능하도록 보장한다.
-
 
 블록화를 통한 효율성 향상
 
@@ -29022,7 +28410,6 @@ $$
 \left( \frac{\hat{\sigma}^2_{CR}}{\hat{\sigma}^2_{RB}} - 1 \right) \times 100\%
 $$
 
-
 확률 블록과 혼합 모형
 
 블록이 무작위로 선택되는 경우 확률 효과로 취급한다.\
@@ -29044,7 +28431,6 @@ $$
 - $\rho_i \sim iid N(0, \sigma^2_\rho)$ (확률 블록 효과).
 - $\tau_j$는 고정 효과이다(또는 $\sum \tau_j = 0$인 확률 효과).
 - $\epsilon_{ij} \sim iid N(0, \sigma^2)$.
-
 
 ##### 분산 및 공분산 구조
 
@@ -29075,7 +28461,6 @@ $$
 \frac{\sigma^2_{\rho}}{\sigma^2 + \sigma^2_{\rho}}
 $$
 
-
 | 변동 요인 | SS | E(MS) |
 |----------------|------|------------------------------------------|
 | 블록 | SSBL | $\sigma^2 + r \sigma^2_\rho$ |
@@ -29084,8 +28469,7 @@ $$
 
 : 고정 처리에 대한 기대평균제곱
 
-
-##### 상호작용이 있는 확률 블록 효과 
+##### 상호작용이 있는 확률 블록 효과
 
 블록-처리 상호작용이 존재하는 경우 모형을 다음과 같이 수정한다.
 
@@ -29112,7 +28496,6 @@ $$
  $$
 
 - $\epsilon_{ij} \sim iid N(0, \sigma^2)$.
-
 
 상호작용이 있는 경우의 분산 및 공분산
 
@@ -29142,7 +28525,6 @@ $$
 
 상호작용 모형의 제곱합과 자유도는 가법 모형과 동일하다. 차이는 기대평균제곱에만 존재한다.
 
-
 | 변동 요인 | SS | df | E(MS) |
 |----------------|--------|--------------|-----------------------------------------------------------------|
 | 블록 | $SSBL$ | $n-1$ | $\sigma^2 + r \sigma^2_\rho$ |
@@ -29151,18 +28533,15 @@ $$
 
 : 상호작용 효과를 포함한 분산분석표
 
-
 - 상호작용이 존재하는 경우 블록 효과에 대한 정확한 검정은 불가능하다(블록이 주로 실험 오차 변동성을 줄이는 데 사용되는 경우에는 중요하지 않다).
-- $E(MSE) = \sigma^2 + \sigma^2_{\rho \tau}$는 오차 항 분산과 상호작용 분산 $\sigma^2_{\rho \tau}$의 합이다. 이 모형으로는 두 성분을 별도로 추정할 수 없으며, 둘은 교락되어(confounded) 있다.
-- 처리-블록 조합당 관측값이 두 개 이상인 경우 고정 블록 효과와 상호작용을 고려할 수 있으며, 이를 일반화 무작위 블록 설계(다요인 분석)라고 한다.
-
+- $E(MSE) = \sigma^2 + \sigma^2_{\rho \tau}$는 오차 항 분산과 상호작용 분산 $\sigma^2_{\rho \tau}$의 합이다. 이 모형으로는 두 성분을 별도로 추정할 수 없으며 둘은 교락되어(confounded) 있다.
+- 처리-블록 조합당 관측값이 두 개 이상인 경우 고정 블록 효과와 상호작용을 고려할 수 있으며 이를 일반화 무작위 블록 설계(다요인 분석)라고 한다.
 
 ##### 투키 가법성 검정
 
 투키의 1자유도 가법성 검정(Tukey's 1-degree-of-freedom test for additivity)은 무작위 블록 설계에서 블록과 처리 간의 상호작용 효과에 대한 공식적인 검정을 제공한다.
 
 이 검정은 셀당 관측값이 하나뿐인 이원 분산분석에서도 사용할 수 있다.
-
 
 무작위 블록 설계에서 가법 모형은 다음을 가정한다.
 
@@ -29212,7 +28591,6 @@ $$
 SS_{int} = \sum_i \sum_j \hat{D}^2 (\bar{Y}_{i.} - \bar{Y}_)^2 (\bar{Y}_ - \bar{Y}_)^2
 $$
 
-
 분산분석 분해
 
 총 제곱합(SSTO)은 다음과 같이 분해된다.
@@ -29234,7 +28612,6 @@ $$
 $$
 SS_{Rem} = SSTO - SSBL - SSTR - SS_{int}
 $$
-
 
 다음 가설을 검정한다.
 
@@ -29269,8 +28646,7 @@ $$
 F > f_{(1-\alpha; 1, nr - r - n)}
 $$
 
-
-### 지분 설계 
+### 지분 설계
 
 지분 설계(Nested design)는 한 요인이 다른 요인 내부에 완전히 포함될 때 발생한다. 이는 한 요인의 모든 수준이 다른 요인의 모든 수준에 걸쳐 나타나는 교차 설계(Crossed design)와 다르다.
 
@@ -29288,19 +28664,17 @@ $$
 - 분류 요인(Classification Factors): 조작할 수 없는 요인(예: 지리적 지역, 피험자).
 - 실험 요인(Experimental Factors): 실험에서 무작위로 할당되는 요인.
 
-
 #### 이요인 지분 설계
 
 다음과 같은 이요인 지분 모형을 고려한다.
 
 - 요인 A는 $a$개의 수준을 가진다.
 
-- 요인 B는 요인 A에 지분되어 있으며, A의 각 수준당 $b$개의 수준을 가진다.
+- 요인 B는 요인 A에 지분되어 있으며 A의 각 수준당 $b$개의 수준을 가진다.
 
 - 두 요인 모두 고정 요인이다.
 
 - 모든 처리 평균은 동일하게 중요하다.
-
 
 요인 A의 수준 $i$에서의 평균 반응:
 
@@ -29326,7 +28700,7 @@ $$
 \sum_i \alpha_i = 0
 $$
 
-A 내 요인 B의 지분 효과는 $\beta_{j(i)}$로 표기하며, 다음과 같다.
+A 내 요인 B의 지분 효과는 $\beta_{j(i)}$로 표기하며 다음과 같다.
 
 $$
 \begin{aligned}
@@ -29352,7 +28726,6 @@ $$
 $$
 \mu_{ij} = \mu_ + (\mu_{i.} - \mu_) + (\mu_{ij} - \mu_{i.})
 $$
-
 
 이요인 지분 설계의 통계 모형은 다음과 같다.
 
@@ -29387,7 +28760,6 @@ $$
 
 참고: 요인 B의 수준은 A의 각 수준 내에서 고유하므로 지분 모형에는 상호작용 항이 없다.
 
-
 최소제곱 및 최대우도 추정량은 다음과 같다.
 
 | 모수 | 추정량 |
@@ -29404,7 +28776,6 @@ $$
 $$
 e_{ijk} = Y_{ijk} - \bar{Y}_{ij.}
 $$
-
 
 총 제곱합(SSTO)은 다음과 같이 분할된다.
 
@@ -29424,7 +28795,6 @@ $$
 \end{aligned}
 $$
 
-
 | 변동 요인 | SS | df | MS | E(MS) |
 |-------------------------|----------|-----------|----------|---------------------------------------------------|
 | 요인 A | $SSA$ | $a-1$ | $MSA$ | $\sigma^2 + bn \frac{\sum \alpha_i^2}{a-1}$ |
@@ -29433,7 +28803,6 @@ $$
 | 합계 | $SSTO$ | $abn -1$ | | |
 
 : 지분 설계의 분산분석표
-
 
 ##### 요인 효과에 대한 검정
 
@@ -29452,7 +28821,6 @@ $$
  $$
 
  $F > f_{(1-\alpha; a(b-1), ab(n-1))}$이면 $H_0$를 기각한다.
-
 
 ##### 요인 효과 대비 검정
 
@@ -29480,7 +28848,6 @@ $$
 s^2(\hat{L}) = \sum c_i^2 s^2(\bar{Y}_{i..}), \quad \text{여기서} \quad s^2(\bar{Y}_{i..}) = \frac{MSE}{bn}, \quad df = ab(n-1)
 $$
 
-
 ##### 처리 평균 검정
 
 처리 평균의 경우에도 유사한 접근 방식이 적용된다.
@@ -29500,7 +28867,6 @@ $$
 $$
 s^2(\hat{L}) = \frac{MSE}{n} \sum c_i^2
 $$
-
 
 #### 불균형 이요인 지분 설계
 
@@ -29538,7 +28904,6 @@ $$
 \beta_{3(1)} = -\beta_{1(1)} - \beta_{2(1)}, \quad
 \beta_{2(2)} = -\beta_{1(2)}
 $$
-
 
 불균형 설계는 지시 변수를 사용하여 모형화할 수 있다.
 
@@ -29589,7 +28954,6 @@ $$
 
 여기서 $X_1, X_2, X_3, X_4$는 서로 다른 요인 효과를 나타낸다.
 
-
 #### 확률 요인 효과
 
 요인이 확률 요인인 경우:
@@ -29601,7 +28965,6 @@ $$
 \end{aligned}
 $$
 
-
 | 평균제곱 | 기대평균제곱 (A 고정, B 확률) | 기대평균제곱 (A 확률, B 확률) |
 |-----------------|----------------------------------------------------------------|------------------------------------------------------|
 | MSA | $\sigma^2 + n \sigma^2_\beta + bn \frac{\sum \alpha_i^2}{a-1}$ | $\sigma^2 + bn \sigma^2_{\alpha} + n \sigma^2_\beta$ |
@@ -29610,14 +28973,12 @@ $$
 
 : 확률 효과에 대한 기대평균제곱
 
-
 | 요인 | F-검정 (A 고정, B 확률) | F-검정 (A 확률, B 확률) |
 |-----------------|--------------------------------|---------------------------------|
 | 요인 A | $\frac{MSA}{MSB(A)}$ | $\frac{MSA}{MSB(A)}$ |
 | 요인 B(A) | $\frac{MSB(A)}{MSE}$ | $\frac{MSB(A)}{MSE}$ |
 
 : 요인 효과에 대한 F-검정
-
 
 처리 비교의 정밀도를 높이는 또 다른 방법은 회귀 모형을 사용하여 공변량을 보정하는 것이다. 이를 공분산분석(Analysis of Covariance, ANCOVA)이라고 한다.
 
@@ -29629,8 +28990,7 @@ $$
 
 - 분산분석과 회귀분석을 결합하여 더 정밀한 비교를 제공한다.
 
-
-### 분산분석을 위한 표본 크기 계획 
+### 분산분석을 위한 표본 크기 계획
 
 #### 균형 설계
 
@@ -29662,7 +29022,6 @@ $$
 
 검정력을 결정하기 위해 비중심 F 분포(non-central F distribution)를 사용한다.
 
-
 검정력 표 사용
 
 다음 조건이 충족될 때 검정력 표를 직접 사용할 수 있다.
@@ -29689,7 +29048,6 @@ $$
 - $\Delta/\sigma$가 작을 때 필요한 표본 크기가 급격히 증가한다.
 - $\alpha$ 또는 $\beta$를 낮추면 필요한 표본 크기가 증가한다.
 - $\sigma$ 추정의 오차는 표본 크기 계산에 큰 영향을 미칠 수 있다.
-
 
 #### 다요인 연구
 
@@ -29720,7 +29078,6 @@ $$
 \end{aligned}
 $$
 
-
 ###### 요인 $A$ 주효과에 대한 검정
 
 비중심성 모수:
@@ -29743,7 +29100,6 @@ $$
 \upsilon_2 &= ab(n-1)
 \end{aligned}
 $$
-
 
 ###### 요인 $B$ 주효과에 대한 검정
 
@@ -29768,15 +29124,13 @@ $$
 \end{aligned}
 $$
 
-
 #### 표본 크기 선택 절차
 
 1. 요인 $A$ 평균의 최소 범위를 지정한다.
 2. $r = a$를 사용하여 검정력 표에서 표본 크기를 구한다.
- - 얻어진 표본 크기는 $bn$이며, 이로부터 $n$을 도출할 수 있다.
+ - 얻어진 표본 크기는 $bn$이며 이로부터 $n$을 도출할 수 있다.
 3. 요인 $B$에 대해 1-2단계를 반복한다.
 4. 요인 $A$와 $B$의 계산 결과 중 더 큰 표본 크기를 선택한다.
-
 
 #### 무작위 블록 실험
 
@@ -29791,13 +29145,12 @@ $$
 - 오차 분산 $\sigma^2$가 다르다.
 - df(MSE)가 다르다.
 
-
-### 단일 요인 공분산 모형 
+### 단일 요인 공분산 모형
 
 단일 요인 공분산 모형(공분산분석, ANCOVA)은 처리 효과와 연속형 공변량을 모두 고려한다.
 
 $$
-Y_{ij} = \mu_{.} + \tau_i + \gamma(X_{ij} - \bar{X}_) + \epsilon_{ij} 
+Y_{ij} = \mu_{.} + \tau_i + \gamma(X_{ij} - \bar{X}_) + \epsilon_{ij}
 $$
 
 여기서 $i = 1, \dots, r$ (처리)이고 $j = 1, \dots, n_i$ (처리당 관측값)이다.
@@ -29827,7 +29180,6 @@ $$
 
 여기서 $\sum \tau_i = 0$이다. 평균 반응 $\mu_{ij}$는 각 처리 $i$에 대해 절편이 $\mu_. + \tau_i$이고 기울기가 $\gamma$인 회귀선이다.
 
-
 주요 가정
 
 1. 모든 처리는 동일한 기울기($\gamma$)를 공유한다.
@@ -29839,7 +29191,6 @@ $$
 $$
 Y_{ij} = \mu_. + \tau_i + \gamma_1(X_{ij1}-\bar{X}_) + \gamma_2(X_{ij2}-\bar{X}_) + \epsilon_{ij}
 $$
-
 
 처리에 대해 지시 변수를 사용하는 경우:
 
@@ -29872,7 +29223,6 @@ $$
 여기서 $I_{ij,1}$은 처리 $i$의 $j$번째 사례에 대한 지시 변수 $l_1$이다.
 
 처리 효과($\tau_i$)는 단순히 지시 변수의 회귀 계수이다.
-
 
 #### 처리 효과에 대한 통계적 추론
 
@@ -29919,7 +29269,6 @@ $$
 F \sim F_{(r-1, N-(r+1))}
 $$
 
-
 처리 효과의 비교
 
 $r = 3$일 때 다음을 추정한다.
@@ -29931,7 +29280,6 @@ $r = 3$일 때 다음을 추정한다.
 | $\tau_2 - \tau_3$ | $\hat{\tau}_1 + 2 \hat{\tau}_2$ | $var(\hat{\tau}_1) + 4var(\hat{\tau}_2) - 4cov(\hat{\tau}_1, \hat{\tau}_2)$ |
 
 : 처리 비교를 위한 추정치 및 분산
-
 
 #### 평행 기울기 검정
 
@@ -29956,7 +29304,6 @@ $$
 
 $F$-검정이 $H_0$를 기각하지 못하면 평행 기울기를 가정한다.
 
-
 #### 보정 평균
 
 보정된 처리 평균은 공변량 효과를 반영한다.
@@ -29977,21 +29324,17 @@ $$
 
 이는 공변량 효과를 통제한 후의 추정 처리 평균을 제공한다.
 
-
 이 장에서는 여러 실험 조건에서 집단 평균을 비교하는 기본 기법인 분산분석(ANOVA)을 살펴보았다. 완전 무작위 설계에서 시작하여 분산분석이 변동성을 어떻게 분할하는지 이해하기 위한 기본 틀을 확립했다. 그런 다음 전통적인 분산분석 가정이 위배되는 상황에 대응하여 비모수 분산분석으로 논의를 확장했다.
 
 이후 절에서는 구조화된 이질성 요인을 고려하여 정밀도와 변동성 통제를 강화하는 무작위 블록 설계 및 지분 설계와 같은 고급 설계를 소개했다. 또한 통계적 검정력과 설계 효율성의 중요성을 강조하며 표본 크기 계획을 다루었다. 마지막으로 교란 변수를 보정하고 추정 정확도를 높이기 위해 공변량을 분산분석 프레임워크에 통합하는 단일 요인 공분산 모형을 살펴보았다.
 
 이 주제들은 독자가 복잡한 실제 환경에서 다중 집단 비교를 수반하는 실험을 설계, 구현 및 해석하는 데 필요한 방법론적 엄밀성을 갖추도록 해 준다.
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 25-multivariate.Rmd -->
 <!-- ========================================= -->
 
-
-## 다변량 분석 방법론 
+## 다변량 분석 방법론
 
 이전의 분산분석(ANOVA) 장에서는 단일 반응 변수(Single response variable) 가정하에 여러 집단의 평균을 비교하는 데 집중했다. 이 프레임워크는 매우 강력하고 널리 사용되지만 결과 변수들이 거의 독립적으로 발생하지 않는 실제 비즈니스 데이터의 복잡성을 다룰 때는 한계에 부딪히기 쉽다.
 
@@ -30006,7 +29349,6 @@ $$
 다변량 분석 방법론(Multivariate methods)은 고전적 통계 기법을 확장하여 여러 종속 변수(Multiple dependent variables)를 동시에 수용함으로써 복잡한 현상을 보다 종합적으로 이해할 수 있게 해준다. 이러한 방법들은 각 변수의 개별적인 거동뿐만 아니라 변수들 간의 관계도 함께 고려한다. 이러한 기법들의 수학적 핵심에는 변수 간의 쌍별 선형 연관성을 포착하는 분산의 일반화인 공분산 행렬(Covariance matrix)이 자리 잡고 있다.
 
 다변량 분석은 단순히 단변량 분석의 기술적 확장이 아니라 개념적 전환이다. 이는 변수들이 현실에서 거의 단독으로 작동하지 않으며 결합된 거동을 분석함으로써 더욱 풍부하고 정확한 결론을 도출할 수 있다는 현실을 반영한다.
-
 
 ### 기본 개념
 
@@ -30034,7 +29376,7 @@ E(\mathbf{y}) =
 \end{bmatrix}
 $$
 
-#### 공분산 행렬 
+#### 공분산 행렬
 
 임의의 두 변수 $y_i$와 $y_j$ 사이의 공분산(Covariance)은 다음과 같다:
 
@@ -30111,7 +29453,7 @@ $$
 따라서 상관 행렬 $\mathbf{R}$은 다음과 같다:
 
 $$
-\mathbf{R} = 
+\mathbf{R} =
 \begin{bmatrix}
 \rho_{11} & \rho_{12} & \dots & \rho_{1p} \\
 \rho_{21} & \rho_{22} & \dots & \rho_{2p} \\
@@ -30132,7 +29474,6 @@ $$
 
 - $\text{diag}(\mathbf{\Sigma})$는 대각원소로 $\sigma_{ii}$를 갖고 나머지 원소는 0인 대각행렬이다.
 - $\mathbf{A}^{1/2}$ (대칭행렬의 제곱근)는 $\mathbf{A} = \mathbf{A}^{1/2} \mathbf{A}^{1/2}$를 만족하는 대칭행렬이다.
-
 
 #### 기댓값과 분산의 성질
 
@@ -30169,7 +29510,6 @@ $$
  \mathbf{A}\Sigma_y\mathbf{A}'+\mathbf{B}\Sigma_x\mathbf{B}'+\mathbf{A}\Sigma_{yx}\mathbf{B}'+\mathbf{B}\Sigma'_{yx}\mathbf{A}'
  $$
 
-
 #### 다변량 정규분포
 
 다변량 정규분포(Multivariate Normal Distribution, MVN)는 다변량 분석의 핵심 기초이다. $\mathbf{y}$가 평균 벡터 $\mu$와 공분산 행렬 $\mathbf{\Sigma}$를 갖는 다변량 정규 확률 변수라고 하자. 그러면 그 확률밀도함수(Probability Density Function, PDF)는 다음과 같다:
@@ -30184,7 +29524,6 @@ $$
 $$
 \mathbf{y} \sim N_p(\mu, \mathbf{\Sigma}).
 $$
-
 
 ##### 다변량 정규분포의 성질
 
@@ -30226,7 +29565,6 @@ $$
  $$
  \mathbf{c'y} \sim N_1 (\mathbf{c' \mu}, \mathbf{c' \Sigma c}).
  $$
-
 
 다변량 정규분포의 분할
 
@@ -30299,7 +29637,6 @@ $$
 
 이 성질은 가설 검정과 마할라노비스 거리(Mahalanobis distance) 계산에서 필수적이다.
 
-
 ##### 독립인 다변량 정규 확률 변수의 합
 
 $\mathbf{y}_i$가 다음을 따르는 독립적인 확률 벡터라고 하자:
@@ -30324,7 +29661,6 @@ $$
 
 이 성질은 다변량 회귀분석 및 선형 판별 분석(LDA)의 이론적 기초가 된다.
 
-
 ##### 다중회귀분석
 
 다변량 분석에서 다중회귀분석은 여러 예측 변수가 하나의 반응 변수에 영향을 미치는 경우로 단순 회귀를 확장한다. 다음과 같은 분포를 가정한다:
@@ -30336,7 +29672,7 @@ Y \\
 \mathbf{x}
 \end{array}
 \right)
-\sim 
+\sim
 N_{p+1}
 \left(
 \left[
@@ -30395,7 +29731,6 @@ $$
 
 이는 $\mathbf{x}$를 알게 됨으로써 $Y$ 예측의 불확실성이 감소함을 보여준다.
 
-
 ##### 다변량 정규 모집단으로부터의 표본
 
 크기가 $n$인 확률 표본이 다음과 같이 주어졌다고 하자:
@@ -30412,7 +29747,7 @@ $$
  \bar{\mathbf{y}} = \frac{1}{n} \sum_{i=1}^n \mathbf{y}_i.
  $$
 
- $\mathbf{y}_i$들이 독립항등분포(iid)를 따르므로, 다음이 성립한다:
+ $\mathbf{y}_i$들이 독립항등분포(iid)를 따르므로 다음이 성립한다:
 
  $$
  \bar{\mathbf{y}} \sim N_p (\mathbf{\mu}, \mathbf{\Sigma} / n).
@@ -30460,7 +29795,6 @@ $$
 5. $\bar{\mathbf{y}}$와 $\mathbf{S}$의 충족성(Sufficiency): 순서쌍 $(\bar{\mathbf{y}}, \mathbf{S})$는 $(\mathbf{\mu}, \mathbf{\Sigma})$에 대한 충분통계량(Sufficient statistics)이다.\
  즉, 표본 크기에 상관없이 표본에 포함된 $\mathbf{\mu}$와 $\mathbf{\Sigma}$에 대한 모든 정보가 $\bar{\mathbf{y}}$와 $\mathbf{S}$에 들어 있다.
 
-
 ##### 대표본 성질
 
 평균이 $\mathbf{\mu}$이고 분산-공분산 행렬이 $\mathbf{\Sigma}$인 모집단에서 추출한 확률 표본 $\mathbf{y}_1, \dots, \mathbf{y}_n$을 고려한다.
@@ -30498,7 +29832,6 @@ $$
 
  이는 $\mathbf{\mu}$에 대한 가설 검정에 유용하다.
 
-
 ##### 다변량 정규분포의 최대우도추정
 
 $\mathbf{y}_1, \dots, \mathbf{y}_n$이 다음 분포로부터의 iid 확률 벡터라고 하자:
@@ -30511,9 +29844,9 @@ $$
 
 $$
 \begin{aligned}
-L(\mathbf{\mu}, \mathbf{\Sigma}) &= \prod_{j=1}^n \left[ \frac{1}{(2\pi)^{p/2}|\mathbf{\Sigma}|^{1/2}} 
+L(\mathbf{\mu}, \mathbf{\Sigma}) &= \prod_{j=1}^n \left[ \frac{1}{(2\pi)^{p/2}|\mathbf{\Sigma}|^{1/2}}
 \exp \left(-\frac{1}{2} (\mathbf{y}_j - \mathbf{\mu})' \mathbf{\Sigma}^ (\mathbf{y}_j - \mathbf{\mu}) \right) \right] \\
-&= \frac{1}{(2\pi)^{np/2}|\mathbf{\Sigma}|^{n/2}} 
+&= \frac{1}{(2\pi)^{np/2}|\mathbf{\Sigma}|^{n/2}}
 \exp \left(-\frac{1}{2} \sum_{j=1}^n (\mathbf{y}_j - \mathbf{\mu})' \mathbf{\Sigma}^ (\mathbf{y}_j - \mathbf{\mu}) \right).
 \end{aligned}
 $$
@@ -30539,7 +29872,6 @@ $$
 $$
 
 이는 $\mathbf{S}$와 $\frac{n-1}{n}$ 비율만큼 차이가 나며 따라서 $\hat{\mathbf{\Sigma}}$는 $\mathbf{\Sigma}$의 편향 추정량(Biased estimator)이 된다.
-
 
 ###### 최대우도추정량의 성질
 
@@ -30576,7 +29908,6 @@ MLE는 몇 가지 중요한 이론적 성질을 갖는다:
  - 피셔 정보 행렬은 데이터가 $\theta$에 대해 담고 있는 정보의 양을 측정한다.
  - 이는 $\hat{\theta}_n$에서 로그 우도 함수의 2계 도함수를 평가하여 추정할 수 있다.
 
-
 ###### 우도비 검정
 
 MLE를 통해 가설 검정을 위한 우도비 검정(Likelihood Ratio Test)을 구성할 수 있다.
@@ -30605,7 +29936,6 @@ MLE를 통해 가설 검정을 위한 우도비 검정(Likelihood Ratio Test)을
  - $v$는 비제약 모델과 제약 모델 간의 모수 개수 차이이다.
  - 이를 통해 카이제곱 분포를 사용하여 $-2 \log \Lambda$의 분포를 근사할 수 있다.
 
-
 #### 다변량 정규성 검정
 
 다변량 정규성을 평가하는 것은 다변량 회귀, 주성분 분석(PCA), MANOVA를 포함한 많은 통계 기법에서 필수적이다. 아래는 다변량 정규성을 검정하는 주요 방법들이다.
@@ -30620,8 +29950,7 @@ MLE를 통해 가설 검정을 위한 우도비 검정(Likelihood Ratio Test)을
 
 따라서 단변량 정규성은 다변량 정규분포(MVN)를 위한 필요조건이지만 충분조건은 아니다.
 
-
-##### 마디아의 다변량 정규성 검정 
+##### 마디아의 다변량 정규성 검정
 
 mardia1970measures 는 MVN을 평가하기 위한 두 가지 측도를 제안했다:
 
@@ -30682,7 +30011,6 @@ $$
 - 평균의 비정규성은 왜도($\beta_{1,p}$)와 연관된다.
 - 공분산의 비정규성은 첨도($\beta_{2,p}$)와 연관된다.
 
-
 ##### 도르닉-한센 검정
 
 - 이 검정은 왜도와 첨도 보정을 사용하여 변수들을 정규성에 가깝도록 변환한다 (doornik2008omnibus).
@@ -30722,7 +30050,6 @@ $$
 - 큰 표본 크기가 필요하다.
 - 데이터가 실제로 다변량 정규분포를 따르더라도 꼬리 부분에서는 벗어날 수 있다.
 
-
 ##### 비정규성 처리
 
 데이터가 다변량 정규성 검정을 통과하지 못한 경우, 다음과 같은 접근 방식을 취할 수 있다:
@@ -30732,32 +30059,31 @@ $$
 3. 근사 모델 적용 (예: 일반화 선형 혼합 모델(GLMM)).
 4. 데이터 변환 (예: 로그, Box-Cox, 또는 순위 변환).
 
-
 아래 설정 코드 청크는 `trees` 데이터셋을 불러오고 요약 진단 통계를 출력하며 이후 그림 에 렌더링될 패싯 Q-Q `ggplot` 객체(`gg`)를 준비한다.
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(heplots)      # 다변량 가설 검정
 library(ICSNP)        # 다변량 검정
 library(MVN)          # 다변량 정규성 검정
 library(tidyverse)    # 데이터 가공 및 시각화
 
 
-## 데이터셋 로드
+# 데이터셋 로드
 trees <- read.table("images/trees.dat")
 names(trees) <-
     c("Nitrogen", "Phosphorous", "Potassium", "Ash", "Height")
 
-## 데이터셋 구조 확인
+# 데이터셋 구조 확인
 str(trees)
 
-## 요약 통계량
+# 요약 통계량
 summary(trees)
 
-## 피어슨 상관 행렬
+# 피어슨 상관 행렬
 cor(trees, method = "pearson")
 
-## 각 변수별 Q-Q 플롯 생성
+# 각 변수별 Q-Q 플롯 생성
 gg <- trees %>%
     pivot_longer(everything(), names_to = "Var", values_to = "Value") %>%
     ggplot(aes(sample = Value)) +
@@ -30773,11 +30099,11 @@ print(gg)
 ```
 
 ```r
-## 단변량 정규성에 대한 샤피로-윌크(Shapiro-Wilk) 검정
+# 단변량 정규성에 대한 샤피로-윌크(Shapiro-Wilk) 검정
 sw_tests <- apply(trees, MARGIN = 2, FUN = shapiro.test)
 sw_tests
 
-## 정규성에 대한 콜모고로프-스미르노프(Kolmogorov-Smirnov) 검정
+# 정규성에 대한 콜모고로프-스미르노프(Kolmogorov-Smirnov) 검정
 ks_tests <- map(trees, ~ ks.test(scale(.x), "pnorm"))
 ks_tests
 ```
@@ -30785,7 +30111,7 @@ ks_tests
 그림은 마디아 검정(Mardia's test)으로 생성된 카이제곱 Q-Q 그림을 보여준다.
 
 ```r
-## 마디아의 다변량 정규성 검정
+# 마디아의 다변량 정규성 검정
 mardia_test <-
     MVN::mvn(
         trees,
@@ -30802,7 +30128,7 @@ mardia_test$multivariate_normality
 그림은 도르닉-한센 검정(Doornik-Hansen test)에 대응하는 플롯을 보여준다.
 
 ```r
-## 도르닉-한센 검정
+# 도르닉-한센 검정
 dh_test <-
     mvn(
         trees,
@@ -30818,7 +30144,7 @@ dh_test$multivariate_normality
 그림은 헨체-치르클러 검정(Henze-Zirkler test)에 대응하는 플롯을 보여준다.
 
 ```r
-## 헨체-치르클러 검정
+# 헨체-치르클러 검정
 hz_test <-
     mvn(
         trees,
@@ -30834,7 +30160,7 @@ hz_test$multivariate_normality
 그림은 로이스턴 검정(Royston's test)에 대응하는 플롯을 보여준다.
 
 ```r
-## 로이스턴 검정 (3 < 관측수 < 5000 일 때만 가능)
+# 로이스턴 검정 (3 < 관측수 < 5000 일 때만 가능)
 royston_test <-
     mvn(
         trees,
@@ -30850,7 +30176,7 @@ royston_test$multivariate_normality
 그림은 에너지 검정(Energy test)에 대응하는 플롯을 보여준다.
 
 ```r
-## 에너지 검정
+# 에너지 검정
 estat_test <-
     mvn(
         trees,
@@ -30907,7 +30233,6 @@ $$
 
 이러한 형태는 다변량의 경우로 자연스럽게 확장될 수 있다.
 
-
 ##### 다변량으로의 일반화: 호텔링 $T^2$ 검정
 
 $p$차원 평균 벡터에 대해 다음 가설을 검정한다:
@@ -30945,7 +30270,6 @@ $$
 F > f_{(1-\alpha, p, n-p)}.
 $$
 
-
 호텔링 $T^2$ 검정의 주요 성질
 
 1. 측정 단위에 대한 불변성(Invariance to Measurement Scale):
@@ -30966,31 +30290,30 @@ $$
 2. 우도비 검정(Likelihood Ratio Test):
  - $T^2$ 검정은 $H_0: \mathbf{\mu} = \mathbf{\mu}_0$에 대한 우도비 검정으로 유도될 수 있다.
 
-
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(MASS)    # 다변량 분석용
 library(ICSNP)   # 호텔링 T^2 검정용
 
-## 시뮬레이션 데이터셋 (5개 변수, 30개 관측치)
+# 시뮬레이션 데이터셋 (5개 변수, 30개 관측치)
 set.seed(123)
 n <- 30  # 표본 크기
 p <- 5   # 변수 개수
 mu <- rep(0, p)  # 모집단 평균 벡터
 Sigma <- diag(p) # 항등 공분산 행렬
 
-## 다변량 정규 데이터 생성
+# 다변량 정규 데이터 생성
 data <- mvrnorm(n, mu, Sigma)
 colnames(data) <- paste0("V", 1:p)
 
-## 표본 평균 및 공분산 계산
+# 표본 평균 및 공분산 계산
 sample_mean <- colMeans(data)
 sample_cov  <- cov(data)
 
-## 호텔링 T^2 검정 수행 (mu_0 = rep(0, p) 에 대한 검정)
+# 호텔링 T^2 검정 수행 (mu_0 = rep(0, p) 에 대한 검정)
 hotelling_test <- HotellingsT2(data, mu = rep(0, p))
 
-## 결과 출력
+# 결과 출력
 print(hotelling_test)
 ```
 
@@ -31013,7 +30336,6 @@ $$
 
 - $\mathbf{\mu}$에 대해 타당한 값들의 결합적 평가를 제공한다.
 - 그러나 실무에서는 종종 각 평균 성분에 대한 개별 신뢰구간을 선호한다.
-
 
 ###### 동시 신뢰구간
 
@@ -31045,7 +30367,6 @@ $$
 
 - 이 구간들은 "데이터 탐색(Data snooping)"에 유용하다(ANOVA의 셰페(Scheffé) 방법과 유사).
 
-
 ###### 개별 신뢰구간
 
 더 단순한 대안은 각 평균 성분에 대해 개별적으로 신뢰구간을 구축하는 것이다:
@@ -31070,46 +30391,45 @@ $$
 - 이는 전체 신뢰수준이 $100(1 - \alpha)\%$로 유지되도록 보장한다.
 - 비교 횟수 $k$가 증가할수록 방법이 더 보수적이 된다.
 
-
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(MASS)       # 다변량 분석용
 library(ICSNP)      # 호텔링 T2 검정용
 library(tidyverse)  # 데이터 가공 및 플로팅용
 
-## 시뮬레이션 데이터셋 (5개 변수, 30개 관측치)
+# 시뮬레이션 데이터셋 (5개 변수, 30개 관측치)
 set.seed(123)
 n <- 30  # 표본 크기
 p <- 5   # 변수 개수
 alpha <- 0.05  # 유의수준
 
-## 모집단 평균 및 공분산
+# 모집단 평균 및 공분산
 mu <- rep(0, p)  
 Sigma <- diag(p)  
 
-## 다변량 정규 데이터 생성
+# 다변량 정규 데이터 생성
 data <- mvrnorm(n, mu, Sigma)
 colnames(data) <- paste0("V", 1:p)
 
-## 표본 평균 및 공분산 계산
+# 표본 평균 및 공분산 계산
 sample_mean <- colMeans(data)
 sample_cov  <- cov(data)
 
-## 호텔링 T^2 통계량 계산
+# 호텔링 T^2 통계량 계산
 T2 <-
     n * t(sample_mean - mu) %*% solve(sample_cov) %*% (sample_mean - mu)
 
-## 호텔링 T^2 검정의 임계값
+# 호텔링 T^2 검정의 임계값
 F_crit <- ((n - 1) * p / (n - p)) * qf(1 - alpha, p, n - p)
 
-## 신뢰영역 포함 여부 확인
+# 신뢰영역 포함 여부 확인
 T2 <= F_crit  # TRUE이면 평균 벡터가 신뢰영역 내에 위치함
 
-## 동시 신뢰구간 한계 계산
+# 동시 신뢰구간 한계 계산
 CI_limits <-
     sqrt(((n - 1) * p) / (n - p) * qf(1 - alpha, p, n - p) * diag(sample_cov) / n)
 
-## 동시 신뢰구간 데이터프레임 구성
+# 동시 신뢰구간 데이터프레임 구성
 simultaneous_CI <- data.frame(
   Variable = colnames(data),
   Lower = sample_mean - CI_limits,
@@ -31118,7 +30438,7 @@ simultaneous_CI <- data.frame(
 
 print(simultaneous_CI)
 
-## 본페로니 보정 개별 신뢰구간 계산
+# 본페로니 보정 개별 신뢰구간 계산
 t_crit <- qt(1 - alpha / (2 * p), n - 1)
 
 bonferroni_CI <- data.frame(
@@ -31132,7 +30452,7 @@ print(bonferroni_CI)
 
 #### 일반적인 가설 검정
 
-##### 일표본 다변량 검정 
+##### 일표본 다변량 검정
 
 다음 가설에 대한 검정을 고려한다:
 
@@ -31164,7 +30484,6 @@ $$
 F \sim f_{(c, n-c)}.
 $$
 
-
 예제: 변수 간 평균 동일성 검정
 
 모든 평균 성분이 동일한지 검정한다:
@@ -31184,10 +30503,10 @@ $$
 \end{aligned}
 $$
 
-$p-1$개의 제약조건을 검정하므로, 대비 행렬 $\mathbf{C}$는 $(p-1) \times p$ 행렬이다:
+$p-1$개의 제약조건을 검정하므로 대비 행렬 $\mathbf{C}$는 $(p-1) \times p$ 행렬이다:
 
 $$
-\mathbf{C} = 
+\mathbf{C} =
 \begin{bmatrix}
 1 & -1 & 0 & \dots & 0 \\
 0 & 1 & -1 & \dots & 0 \\
@@ -31205,7 +30524,7 @@ $$
 이때 대비 행렬 $\mathbf{C}$는 다음과 같이 된다:
 
 $$
-\mathbf{C} = 
+\mathbf{C} =
 \begin{bmatrix}
 -1 & 1 & 0 & \dots & 0 \\
 -1 & 0 & 1 & \dots & 0 \\
@@ -31217,7 +30536,6 @@ $$
 주요 성질
 
 - $T^2$의 값은 $\mathbf{C}$의 이러한 서로 다른 선택에 대해 불변(Invariant)이다.
-
 
 ##### 응용: 반복측정 설계
 
@@ -31232,7 +30550,6 @@ $$
 $$
 N_T (\mathbf{\mu}, \mathbf{\Sigma}).
 $$
-
 
 예제: 시간에 따른 평균 동일성 검정
 
@@ -31262,7 +30579,7 @@ $$
 대응하는 대비 행렬은 다음과 같다:
 
 $$
-\mathbf{C} = 
+\mathbf{C} =
 \begin{bmatrix}
 1 & -1 & 0 & 0 & 0 & 0 \\
 0 & 1 & -1 & 0 & 0 & 0 \\
@@ -31277,57 +30594,56 @@ $$
 예를 들어 2차 및 3차 추세가 결합적으로 0인지 검정하기 위해 다음을 사용한다:
 
 $$
-\mathbf{C} = 
+\mathbf{C} =
 \begin{bmatrix}
 1 & -1 & -1 & 1 \\
 -1 & 3 & -3 & 1
 \end{bmatrix}.
 $$
 
-
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(MASS)    # 다변량 정규 데이터용
 library(ICSNP)   # 호텔링 T^2 검정용
 
-## 시뮬레이션 데이터셋 (6개 변수, 8명 피험자)
+# 시뮬레이션 데이터셋 (6개 변수, 8명 피험자)
 set.seed(123)
 n <- 8   # 피험자 수
 p <- 6   # 시점 수
 
-## 표본 데이터 생성
+# 표본 데이터 생성
 mu <- rep(5, p)  # 모집단 평균
 Sigma <- diag(p)  # 항등 공분산 행렬
 
 data <- mvrnorm(n, mu, Sigma)
 colnames(data) <- paste0("Time", 1:p)
 
-## 표본 평균 및 공분산 계산
+# 표본 평균 및 공분산 계산
 sample_mean <- colMeans(data)
 sample_cov  <- cov(data)
 
-## 동일 평균 가설을 위한 대비 행렬 정의
+# 동일 평균 가설을 위한 대비 행렬 정의
 C <- matrix(0, nrow = p - 1, ncol = p)
 for (i in 1:(p - 1)) {
   C[i, i] <- 1
   C[i, i + 1] <- -1
 }
 
-## 호텔링 T^2 통계량 계산
+# 호텔링 T^2 통계량 계산
 T2 <-
     n * t(C %*% sample_mean) %*% solve(C %*% sample_cov %*% t(C)) %*% (C %*% sample_mean)
 
-## F 통계량 계산
+# F 통계량 계산
 c <- nrow(C)
 F_stat <- ((n - c) / ((n - 1) * c)) * T2
 
-## 임계값 계산
+# 임계값 계산
 F_crit <- qf(0.95, c, n - c)
 
-## 의사결정 규칙
+# 의사결정 규칙
 decision <- F_stat > F_crit
 
-## 결과 출력
+# 결과 출력
 list(
   T2_statistic = T2,
   F_statistic = F_stat,
@@ -31336,8 +30652,7 @@ list(
 )
 ```
 
-
-##### 이표본 다변량 검정 
+##### 이표본 다변량 검정
 
 두 다변량 모집단 평균의 동일성 검정을 고려한다. 두 개의 독립적인 확률 표본이 있다고 가정한다:
 
@@ -31355,7 +30670,6 @@ $$
 - 동일한 분산-공분산 행렬: $\mathbf{\Sigma}_1 = \mathbf{\Sigma}_2 = \mathbf{\Sigma}$.
 
 - 표본 간의 독립성.
-
 
 충분통계량을 사용하여 데이터를 요약한다:
 
@@ -31426,7 +30740,6 @@ $$
 F \geq f_{(1- \alpha, p , n_1 + n_2 - p -1)}.
 $$
 
-
 $\mathbf{\mu}_1 - \mathbf{\mu}_2$에 대한 $100(1-\alpha)\%$ 신뢰영역은 다음을 만족하는 모든 벡터 $\mathbf{\delta}$로 구성된다:
 
 $$
@@ -31445,19 +30758,18 @@ $$
 (\bar{y}_{1i} - \bar{y}_{2i}) \pm t_{(1-\alpha/2k, n_1 + n_2 - 2)} \sqrt{\left(\frac{1}{n_1} + \frac{1}{n_2}\right) s_{ii}}.
 $$
 
-
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(MASS)    # 다변량 분석용
 library(ICSNP)   # 호텔링 T^2 검정용
 
-## 시뮬레이션 데이터셋 (p = 4개 변수, 2개 그룹)
+# 시뮬레이션 데이터셋 (p = 4개 변수, 2개 그룹)
 set.seed(123)
 n1 <- 20  # 그룹 1 표본 크기
 n2 <- 25  # 그룹 2 표본 크기
 p <- 4    # 변수 개수
 
-## 두 그룹의 데이터 생성
+# 두 그룹의 데이터 생성
 mu1 <- rep(0, p)  # 그룹 1 평균 벡터
 mu2 <- rep(1, p)  # 그룹 2 평균 벡터
 Sigma <- diag(p)  # 항등 공분산 행렬
@@ -31465,26 +30777,26 @@ Sigma <- diag(p)  # 항등 공분산 행렬
 data1 <- mvrnorm(n1, mu1, Sigma)
 data2 <- mvrnorm(n2, mu2, Sigma)
 
-## 표본 평균 및 공분산 행렬 계산
+# 표본 평균 및 공분산 행렬 계산
 y1_bar <- colMeans(data1)
 y2_bar <- colMeans(data2)
 S1 <- cov(data1)
 S2 <- cov(data2)
 
-## 합동 공분산 행렬 계산
+# 합동 공분산 행렬 계산
 S_pooled <- ((n1 - 1) * S1 + (n2 - 1) * S2) / (n1 + n2 - 2)
 
-## 호텔링 T^2 통계량 계산
+# 호텔링 T^2 통계량 계산
 T2 <- (y1_bar - y2_bar) %*% solve(S_pooled * (1/n1 + 1/n2)) %*% (y1_bar - y2_bar)
 
-## F-통계량으로 변환
+# F-통계량으로 변환
 F_stat <- ((n1 + n2 - p - 1) / ((n1 + n2 - 2) * p)) * T2
 F_crit <- qf(0.95, p, n1 + n2 - p - 1)
 
-## 의사결정 규칙
+# 의사결정 규칙
 decision <- F_stat > F_crit
 
-## 결과 출력
+# 결과 출력
 list(
   T2_statistic = T2,
   F_statistic = F_stat,
@@ -31505,7 +30817,6 @@ list(
 - $n_1 > n_2$이고 $\mathbf{\Sigma}_1 \mathbf{\Sigma}_2^$의 고윳값들이 1보다 작으면 제1종 오류율이 팽창한다.
 - $n_1 > n_2$이고 $\mathbf{\Sigma}_1 \mathbf{\Sigma}_2^$의 일부 고윳값들이 1보다 크면 제1종 오류율이 너무 작아져 검정력이 감소한다.
 
-
 비정규성의 영향
 
 다변량 검정은 종종 정규성을 가정하지만 실제 데이터는 정규분포를 따르지 않을 수 있다.
@@ -31518,7 +30829,7 @@ list(
 직관
 
 - 일표본 검정은 개별 변수의 분포에 의존하므로 정규성 위반에 더 민감하다.
-- 이표본 검정은 차이의 분포에 의존하므로, 두 그룹이 유사한 분포를 갖는 경우 비정규성에 덜 민감할 수 있다.
+- 이표본 검정은 차이의 분포에 의존하므로 두 그룹이 유사한 분포를 갖는 경우 비정규성에 덜 민감할 수 있다.
 
 해결책
 
@@ -31546,7 +30857,6 @@ list(
  (\mathbf{\bar{y}}_1 - \mathbf{\bar{y}}_2)' \left( \frac{1}{n_1} \mathbf{S}_1 + \frac{1}{n_2} \mathbf{S}_2 \right)^ (\mathbf{\bar{y}}_1 - \mathbf{\bar{y}}_2) \dot{\sim} \chi^2_p.
  $$
 
-
 ###### 공분산 행렬의 동일성 검정
 
 각각 $p$차원 벡터를 갖는 $k$개의 독립 그룹에 대해 다음을 검정한다:
@@ -31565,7 +30875,6 @@ $$
 $$
 
 자유도는 $\sum_{i=1}^k (n_i -1)$이다.
-
 
 ###### 공분산 동일성에 대한 바틀렛 검정
 
@@ -31600,21 +30909,20 @@ $$
 - 비정규성에 민감함: 데이터가 정규분포를 따르지 않으면 $MC^$가 우측으로 치우친 분포를 띠게 되어(즉, 명목 $\chi^2$ 분포보다 우측으로 이동) 위양성(False positive)이 증가한다.
 - 모범 사례: 바틀렛 검정을 사용하기 전에 먼저 단변량 및 다변량 정규성을 확인하라.
 
-
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(MASS)    # 다변량 정규 데이터용
 library(ICSNP)   # 다변량 검정용
 library(car)     # 등분산성 검정용
 
-## 시뮬레이션 데이터셋 (3개 그룹, p = 4개 변수)
+# 시뮬레이션 데이터셋 (3개 그룹, p = 4개 변수)
 set.seed(123)
 n1 <- 20  # 그룹 1 표본 크기
 n2 <- 25  # 그룹 2 표본 크기
 n3 <- 30  # 그룹 3 표본 크기
 p <- 4    # 변수 개수
 
-## 서로 다른 공분산 구조로부터 데이터 생성
+# 서로 다른 공분산 구조로부터 데이터 생성
 mu1 <- rep(0, p)  
 mu2 <- rep(1, p)  
 mu3 <- rep(2, p)  
@@ -31627,24 +30935,23 @@ data1 <- mvrnorm(n1, mu1, Sigma1)
 data2 <- mvrnorm(n2, mu2, Sigma2)
 data3 <- mvrnorm(n3, mu3, Sigma3)
 
-## 결합 데이터셋 생성
+# 결합 데이터셋 생성
 group_labels <- c(rep("Group1", n1), rep("Group2", n2), rep("Group3", n3))
 data <- data.frame(Group = group_labels, rbind(data1, data2, data3))
 
-## 공분산 행렬 계산
+# 공분산 행렬 계산
 S1 <- cov(data1)
 S2 <- cov(data2)
 S3 <- cov(data3)
 
-## 공분산 동일성에 대한 바틀렛 검정
+# 공분산 동일성에 대한 바틀렛 검정
 bartlett_test <- bartlett.test(data[,-1], g = data$Group)
 print(bartlett_test)
 
-## Box's M 검정 (다변량 동질성을 위한 대안)
+# Box's M 검정 (다변량 동질성을 위한 대안)
 box_test <- boxM(data[,-1], data$Group)
 print(box_test)
 ```
-
 
 ##### 이표본 반복측정 분석
 
@@ -31672,7 +30979,6 @@ $$
 
 - $H_0$가 참이면 두 그룹은 동일한 평균 구조를 갖는다.
 
-
 반복측정에 대한 호텔링 $T^2$ 통계량은 다음과 같다:
 
 $$
@@ -31684,7 +30990,6 @@ $$
 $$
 F = \frac{n_1 + n_2 - c - 1}{(n_1 + n_2 - 2)c} T^2 \sim f_{(c, n_1 + n_2 - c - 1)}.
 $$
-
 
 $H_0: \mathbf{\mu}_1 = \mathbf{\mu}_2$를 기각하는 경우, 프로파일이 평행한지 검정할 수 있다:
 
@@ -31708,7 +31013,7 @@ $$
 - 대비 행렬 $\mathbf{C}$는 다음과 같다:
 
 $$
-\mathbf{C} = 
+\mathbf{C} =
 \begin{bmatrix}
 1 & -1 & 0 & \dots & 0 \\
 0 & 1 & -1 & \dots & 0 \\
@@ -31717,29 +31022,28 @@ $$
 \end{bmatrix}_{(t-1) \times t}.
 $$
 
-
 1. 일표본 호텔링 $T^2$ 검정
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(ICSNP)
 library(dplyr)
 
-## 데이터: 3개 변수에 대한 측정치
+# 데이터: 3개 변수에 대한 측정치
 plants <- data.frame(
     y1 = c(2.11, 2.36, 2.13, 2.78, 2.17),
     y2 = c(10.1, 35.0, 2.0, 6.0, 2.0),
     y3 = c(3.4, 4.1, 1.9, 3.8, 1.7)
 )
 
-## 가설 평균으로 데이터 중심화
+# 가설 평균으로 데이터 중심화
 plants_ctr <- plants %>%
     transmute(y1_ctr = y1 - 2.85,
               y2_ctr = y2 - 15.0,
               y3_ctr = y3 - 6.0) %>%
     as.matrix()
 
-## 일표본 호텔링 T^2에 대한 윌크스 람다 검정 수행
+# 일표본 호텔링 T^2에 대한 윌크스 람다 검정 수행
 onesamp_fit <- anova(lm(plants_ctr ~ 1), test = "Wilks")
 print(onesamp_fit)
 ```
@@ -31753,7 +31057,7 @@ print(onesamp_fit)
 각 피험자가 두 세트의 쌍을 이룬 측정치를 가질 때 사용된다.
 
 ```r
-## 데이터: 상업 연구소 vs 주립 연구소 폐기물 분석
+# 데이터: 상업 연구소 vs 주립 연구소 폐기물 분석
 waste <- data.frame(
     case = 1:11,
     com_y1 = c(6, 6, 18, 8, 11, 34, 28, 71, 43, 33, 20),
@@ -31762,12 +31066,12 @@ waste <- data.frame(
     state_y2 = c(15, 13, 22, 29, 31, 64, 30, 64, 56, 20, 21)
 )
 
-## 상업 및 주립 연구소 간 차이 계산
+# 상업 및 주립 연구소 간 차이 계산
 waste_diff <- waste %>%
     transmute(y1_diff = com_y1 - state_y1,
               y2_diff = com_y2 - state_y2)
 
-## 대응표본 호텔링 T^2 검정 수행
+# 대응표본 호텔링 T^2 검정 수행
 paired_fit <- HotellingsT2(waste_diff)
 print(paired_fit)
 ```
@@ -31781,7 +31085,7 @@ print(paired_fit)
 두 독립 그룹을 비교할 때 사용된다.
 
 ```r
-## 철강 강도 데이터 읽기
+# 철강 강도 데이터 읽기
 steel <- read.table("images/steel.dat")
 names(steel) <- c("Temp", "Yield", "Strength")
 
@@ -31798,17 +31102,17 @@ ggplot(steel, aes(x = Yield, y = Strength)) +
 ```
 
 ```r
-## 공분산 동일성에 대한 바틀렛 검정
+# 공분산 동일성에 대한 바틀렛 검정
 bart_test <- boxM(steel[, -1], steel$Temp)
 print(bart_test)  # p > 0.05 이면 공분산 동일성 기각 실패
 
-## 윌크스 람다를 사용한 다변량 분산분석(MANOVA)
+# 윌크스 람다를 사용한 다변량 분산분석(MANOVA)
 twosamp_fit <-
     anova(lm(cbind(Yield, Strength) ~ factor(Temp), data = steel), 
           test = "Wilks")
 print(twosamp_fit)
 
-## 독립표본 호텔링 T^2 검정
+# 독립표본 호텔링 T^2 검정
 twosamp_fit2 <-
     HotellingsT2(cbind(steel$Yield, steel$Strength) ~ factor(steel$Temp))
 print(twosamp_fit2)
@@ -31827,8 +31131,7 @@ print(twosamp_fit2)
 
 : 반복측정 가설 검정 요약
 
-
-### 다변량 분산분석 
+### 다변량 분산분석
 
 다변량 분산분석(MANOVA)은 단변량 분산분석(ANOVA)을 확장하여 연구자가 여러 종속 변수를 동시에 검토할 수 있도록 해준다. 그룹 간 단일 종속 변수의 평균 차이를 평가하는 ANOVA와 달리, MANOVA는 둘 이상의 상관된 종속 변수에 걸쳐 집단 간 통계적으로 유의한 차이가 있는지를 평가한다.
 
@@ -31905,7 +31208,6 @@ $$
 
 또는 동등하게 $\boldsymbol{\tau}_h = \mathbf{0}$으로 설정할 수 있다.
 
-
 단변량 ANOVA와 마찬가지로 총변동은 다음과 같이 분할된다:
 
 $$
@@ -31918,7 +31220,7 @@ $$
 
 - 좌변(LHS): 총 보정 제곱합 및 교차곱(SSCP) 행렬.
 
-- 우변(RHS): 
+- 우변(RHS):
 
  - 첫 번째 항: 그룹 간(Between-groups) SSCP 행렬 ($\mathbf{H}$로 표기).
 
@@ -31967,15 +31269,15 @@ $$
 $$
 
 ```r
-## 데이터셋 로드
+# 데이터셋 로드
 data(iris)
 
-## MANOVA 모델 적합
+# MANOVA 모델 적합
 manova_fit <-
     manova(cbind(Sepal.Length, Sepal.Width, Petal.Length, Petal.Width) ~ Species,
            data = iris)
 
-## MANOVA 검정 결과 요약
+# MANOVA 검정 결과 요약
 summary(manova_fit, test = "Wilks")
 ```
 
@@ -32008,7 +31310,7 @@ $$
 반응 행렬:
 
 $$
-\mathbf{Y}_{(n \times p)} = 
+\mathbf{Y}_{(n \times p)} =
 \begin{bmatrix}
 \mathbf{y}_{11}' \\
 \vdots \\
@@ -32021,7 +31323,7 @@ $$
 계수 행렬:
 
 $$
-\mathbf{B}_{(h \times p)} = 
+\mathbf{B}_{(h \times p)} =
 \begin{bmatrix}
 \boldsymbol{\mu}' \\
 \boldsymbol{\tau}_1' \\
@@ -32033,7 +31335,7 @@ $$
 오차 행렬:
 
 $$
-\boldsymbol{\epsilon}_{(n \times p)} = 
+\boldsymbol{\epsilon}_{(n \times p)} =
 \begin{bmatrix}
 \boldsymbol{\epsilon}_{11}' \\
 \vdots \\
@@ -32046,7 +31348,7 @@ $$
 계획 행렬 $\mathbf{X}$는 처치 배정을 인코딩한다:
 
 $$
-\mathbf{X}_{(n \times h)} = 
+\mathbf{X}_{(n \times h)} =
 \begin{bmatrix}
 1 & 1 & 0 & \dots & 0 \\
 \vdots & \vdots & \vdots & & \vdots \\
@@ -32054,7 +31356,7 @@ $$
 \vdots & \vdots & \vdots & \dots & \vdots \\
 1 & 0 & 0 & \dots & 0 \\
 \vdots & \vdots & \vdots & & \vdots \\
-1 & 0 & 0 & \dots & 0 
+1 & 0 & 0 & \dots & 0
 \end{bmatrix}
 $$
 
@@ -32123,7 +31425,6 @@ $$
 
 이들 행렬 $\mathbf{H}$와 $\mathbf{E}$는 다변량 환경에서 상대적 처치 효과를 평가하는 기초로 작용한다.
 
-
 ###### MANOVA의 검정통계량
 
 처치 효과가 다변량 반응에 유의한 영향을 미치는지 검정하기 위해 $\mathbf{HE}^$의 고윳값을 조사하며 이는 몇 가지 공통 검정통계량으로 이어진다:
@@ -32159,23 +31460,23 @@ $$
 아래 청크는 GPA/GMAT 입학 데이터를 로드하고 입학 결정별 두 결과의 라벨이 지정된 산점도를 작성하며 대응하는 일원 MANOVA를 적합하다.
 
 ```r
-## 일원 MANOVA
+# 일원 MANOVA
 
 library(car)
 library(emmeans)
 library(profileR)
 library(tidyverse)
 
-## 데이터 로드
+# 데이터 로드
 gpagmat <- read.table("images/gpagmat.dat")
 
-## 변수명 변경
+# 변수명 변경
 names(gpagmat) <- c("y1", "y2", "admit")
 
-## 데이터셋 구조 확인
+# 데이터셋 구조 확인
 str(gpagmat)
 
-## 데이터 시각화
+# 데이터 시각화
 gg <- ggplot(gpagmat, aes(x = y1, y = y2)) +
     geom_text(aes(label = admit, col = as.character(admit))) +
     scale_color_discrete(name = "입학 여부",
@@ -32183,19 +31484,19 @@ gg <- ggplot(gpagmat, aes(x = y1, y = y2)) +
     scale_x_continuous(name = "GPA") +
     scale_y_continuous(name = "GMAT")
 
-## 일원 MANOVA 모델 적합
+# 일원 MANOVA 모델 적합
 oneway_fit <- manova(cbind(y1, y2) ~ admit, data = gpagmat)
 
-## 윌크스 람다를 사용한 MANOVA 검정
+# 윌크스 람다를 사용한 MANOVA 검정
 summary(oneway_fit, test = "Wilks")
 ```
 
-윌크스 람다 검정 결과 $p$-값이 매우 작으므로, 세 입학 그룹 간의 다변량 평균 벡터가 동일하다는 귀무가설을 기각한다.
+윌크스 람다 검정 결과 $p$-값이 매우 작으므로 세 입학 그룹 간의 다변량 평균 벡터가 동일하다는 귀무가설을 기각한다.
 
 반복측정 MANOVA
 
 ```r
-## 반복측정 예제를 위한 데이터셋 생성
+# 반복측정 예제를 위한 데이터셋 생성
 stress <- data.frame(
     subject = 1:8,
     begin = c(3, 2, 5, 6, 1, 5, 1, 5),
@@ -32211,16 +31512,16 @@ stress <- data.frame(
 - 각 시점을 별도의 변수로 취급하는 경우 MANOVA를 사용한다(구형성 가정이 필요하지 않다).
 
 ```r
-## 반복측정을 위한 MANOVA 모델 적합
+# 반복측정을 위한 MANOVA 모델 적합
 stress_mod <- lm(cbind(begin, middle, final) ~ 1, data = stress)
 
-## 개체 내 요인(Within-subject factor) 정의
+# 개체 내 요인(Within-subject factor) 정의
 idata <- data.frame(time = factor(
     c("begin", "middle", "final"),
     levels = c("begin", "middle", "final")
 ))
 
-## 반복측정 MANOVA 수행
+# 반복측정 MANOVA 수행
 repeat_fit <- Anova(
     stress_mod,
     idata = idata,
@@ -32228,7 +31529,7 @@ repeat_fit <- Anova(
     icontrasts = "contr.poly"
 )
 
-## 결과 요약
+# 결과 요약
 summary(repeat_fit) 
 ```
 
@@ -32239,13 +31540,13 @@ summary(repeat_fit)
 시간의 영향을 더 자세히 탐색하기 위해 다항 대비를 살펴본다.
 
 ```r
-## 주변 평균에 대한 참조 그리드 확인
+# 주변 평균에 대한 참조 그리드 확인
 ref_grid(stress_mod, mult.name = "time")
 
-## 시간 수준별 주변 평균 계산
+# 시간 수준별 주변 평균 계산
 contr_means <- emmeans(stress_mod, ~ time, mult.name = "time")
 
-## 다항 추세 검정
+# 다항 추세 검정
 contrast(contr_means, method = "poly")
 ```
 
@@ -32256,22 +31557,22 @@ contrast(contr_means, method = "poly")
 이제 서로 다른 약물 처치에 대한 다변량 반응을 분석한다. 아래 설정 청크는 심박수 패널 데이터를 읽고 각 시점별 약물 반응 평균을 도출하며 그림 에 렌더링될 `gg_profile` 객체를 구성한다.
 
 ```r
-## 데이터셋 읽기
+# 데이터셋 읽기
 heart <- read.table("images/heart.dat")
 
-## 변수명 지정
+# 변수명 지정
 names(heart) <- c("drug", "y1", "y2", "y3", "y4")
 
-## 약물 그룹 내에 중첩된 피험자 ID 생성
+# 약물 그룹 내에 중첩된 피험자 ID 생성
 heart <- heart %>%
     group_by(drug) %>%
     mutate(subject = row_number()) %>%
     ungroup()
 
-## 데이터셋 구조 확인
+# 데이터셋 구조 확인
 str(heart)
 
-## 프로파일 플롯을 위한 평균 요약 생성
+# 프로파일 플롯을 위한 평균 요약 생성
 heart_means <- heart %>%
     group_by(drug) %>%
     summarize_at(vars(starts_with("y")), mean) %>%
@@ -32279,7 +31580,7 @@ heart_means <- heart %>%
     pivot_longer(-drug, names_to = "time", values_to = "mean") %>%
     mutate(time = as.numeric(as.factor(time)))
 
-## 프로파일 플롯 생성
+# 프로파일 플롯 생성
 gg_profile <- ggplot(heart_means, aes(x = time, y = mean)) +
     geom_line(aes(col = drug)) +
     geom_point(aes(col = drug)) +
@@ -32295,34 +31596,34 @@ gg_profile
 ```
 
 ```r
-## MANOVA 모델 적합
+# MANOVA 모델 적합
 heart_mod <- lm(cbind(y1, y2, y3, y4) ~ drug, data = heart)
 
-## MANOVA 검정 수행
+# MANOVA 검정 수행
 man_fit <- car::Anova(heart_mod)
 
-## 결과 요약
+# 결과 요약
 summary(man_fit)
 ```
 
-작은 $p$-값을 얻었으므로, 처치 간 평균의 차이가 없다는 귀무가설을 기각한다.
+작은 $p$-값을 얻었으므로 처치 간 평균의 차이가 없다는 귀무가설을 기각한다.
 
 ##### 처치 그룹 간 대비
 
 그룹 간 차이를 더 깊이 조사하기 위해 대비 행렬(Contrast matrices)을 정의한다.
 
 ```r
-## 약물 변수를 팩터형으로 변환
+# 약물 변수를 팩터형으로 변환
 heart$drug <- factor(heart$drug)
 
-## 대비 행렬 L 정의
+# 대비 행렬 L 정의
 L <- matrix(c(0, 2,
               1, -1,-1, -1), nrow = 3, byrow = TRUE)
 
 colnames(L) <- c("bww9:ctrl", "ax23:rest")
 rownames(L) <- unique(heart$drug)
 
-## 대비 할당
+# 대비 할당
 contrasts(heart$drug) <- L
 contrasts(heart$drug)
 ```
@@ -32332,15 +31633,15 @@ contrasts(heart$drug)
 `heart$drug`에 대비를 설정하는 대신 대비 행렬 $\mathbf{M}$을 사용한다:
 
 ```r
-## 추가 검정을 위한 대비 행렬 M 정의
+# 추가 검정을 위한 대비 행렬 M 정의
 M <- matrix(c(1, -1, 0, 0,
               0, 1, -1, 0,
               0, 0, 1, -1), nrow = 4)
 
-## 대비 검정을 위한 모델 업데이트
+# 대비 검정을 위한 모델 업데이트
 heart_mod2 <- update(heart_mod)
 
-## 모델 계수 표시
+# 모델 계수 표시
 coef(heart_mod2)
 ```
 
@@ -32360,7 +31661,7 @@ bww9vctrl <-
 bww9vctrl
 ```
 
-$p$-값이 유의하지 않으므로, 대조군과 `bww9` 약물 처치 간에는 유의한 차이가 없다고 결론을 내린다.
+$p$-값이 유의하지 않으므로 대조군과 `bww9` 약물 처치 간에는 유의한 차이가 없다고 결론을 내린다.
 
 약물 `ax23` 대 나머지 처치 비교
 
@@ -32378,10 +31679,9 @@ axx23vrest <-
 axx23vrest
 ```
 
-유의한 $p$-값을 얻었으므로, `ax23` 약물 처치가 나머지 처치들과 유의하게 다르다고 결론을 내린다.
+유의한 $p$-값을 얻었으므로 `ax23` 약물 처치가 나머지 처치들과 유의하게 다르다고 결론을 내린다.
 
-
-#### 프로파일 분석 
+#### 프로파일 분석
 
 프로파일 분석은 종단적 데이터에서 처치 효과 간의 유사성을 검토하기 위해 사용되는 반복측정 ANOVA의 다변량 확장이다. 귀무가설은 모든 처치가 동일한 평균 효과를 갖는다는 것이다:
 
@@ -32409,7 +31709,6 @@ $$
 
 - 집단 간 시점의 부분집합 내에서의 차이.
 
-
 예제: 프로파일 분석 설정
 
 다음과 같은 예제를 고려한다:
@@ -32420,8 +31719,7 @@ $$
 
 각 처치 그룹의 프로파일이 평균 이동(Mean shift)을 제외하고 동일한지(즉, 평행한지)를 분석한다.
 
-
-##### 평행 프로파일 가설 
+##### 평행 프로파일 가설
 
 처치 평균의 차이가 시간에 걸쳐 일정하게 유지되는지 검정한다:
 
@@ -32453,7 +31751,7 @@ $$
 \begin{array}{ccc}
 \mu_{11} & \dots & \mu_{14} \\
 \mu_{21} & \dots & \mu_{24} \\
-\mu_{31} & \dots & \mu_{34} 
+\mu_{31} & \dots & \mu_{34}
 \end{array}
 \right]
 \left[
@@ -32475,14 +31773,13 @@ $$
 
 - 세 번째 행렬은 각 처치 내에서 시점들을 비교한다.
 
-
 첫 번째 행렬 곱 $\mathbf{LB}$는 다음과 같은 결과를 내ㄴ다:
 
 $$
 \left[
 \begin{array}{cccc}
 \mu_{11} - \mu_{21} & \mu_{12} - \mu_{22} & \mu_{13} - \mu_{23} & \mu_{14} - \mu_{24}\\
-\mu_{11} - \mu_{31} & \mu_{12} - \mu_{32} & \mu_{13} - \mu_{33} & \mu_{14} - \mu_{34} 
+\mu_{11} - \mu_{31} & \mu_{12} - \mu_{32} & \mu_{13} - \mu_{33} & \mu_{14} - \mu_{34}
 \end{array}
 \right]
 $$
@@ -32495,13 +31792,12 @@ $$
 \left[
 \begin{array}{ccc}
 (\mu_{11} - \mu_{21}) - (\mu_{12} - \mu_{22}) & (\mu_{11} - \mu_{21}) - (\mu_{13} - \mu_{23}) & (\mu_{11} - \mu_{21}) - (\mu_{14} - \mu_{24}) \\
-(\mu_{11} - \mu_{31}) - (\mu_{12} - \mu_{32}) & (\mu_{11} - \mu_{31}) - (\mu_{13} - \mu_{33}) & (\mu_{11} - \mu_{31}) - (\mu_{14} - \mu_{34}) 
+(\mu_{11} - \mu_{31}) - (\mu_{12} - \mu_{32}) & (\mu_{11} - \mu_{31}) - (\mu_{13} - \mu_{33}) & (\mu_{11} - \mu_{31}) - (\mu_{14} - \mu_{34})
 \end{array}
 \right]
 $$
 
 이 행렬은 시간에 따른 처치 차이의 변화를 포착한다.
-
 
 셀 평균 모수화 대신 효과(Effects)의 관점에서 모델을 표현할 수도 있다:
 
@@ -32510,7 +31806,7 @@ $$
 \left[
 \begin{array}{cccc}
 0 & 1 & -1 & 0 \\
-0 & 1 & 0 & -1 
+0 & 1 & 0 & -1
 \end{array}
 \right]
 \left[
@@ -32548,7 +31844,6 @@ $$
 
 이며 이는 처치 간($\mathbf{L}$) 및 시점 간($\mathbf{M}$)의 차이를 검정하고 있음을 나타낸다.
 
-
 $\mathbf{L}$과 $\mathbf{M}$의 다른 선택도 동일한 가설로 이어진다:
 
 $$
@@ -32556,7 +31851,7 @@ $$
 \left[
 \begin{array}{cccc}
 0 & 1 & 0 & -1 \\
-0 & 0 & 1 & -1 
+0 & 0 & 1 & -1
 \end{array}
 \right]
 $$
@@ -32575,8 +31870,7 @@ $$
 
 이러한 선택 또한 동일한 프로파일 비교 구조를 산출한다.
 
-
-##### 일치 프로파일 가설 
+##### 일치 프로파일 가설
 
 프로파일이 평행하다는 것을 확인한 후(즉, 평행 프로파일 검정에서 기각에 실패한 후), 다음 질문을 던진다:
 
@@ -32587,7 +31881,7 @@ $$
 일치 프로파일에 대한 가설
 
 $$
-H_0: \mathbf{1'}_p \boldsymbol{\mu}_1 = \mathbf{1'}_p \boldsymbol{\mu}_2 = \dots = \mathbf{1'}_p \boldsymbol{\mu}_h 
+H_0: \mathbf{1'}_p \boldsymbol{\mu}_1 = \mathbf{1'}_p \boldsymbol{\mu}_2 = \dots = \mathbf{1'}_p \boldsymbol{\mu}_h
 $$
 
 행렬 표기법으로는 다음과 같다:
@@ -32599,7 +31893,7 @@ $$
 여기서 셀 평균 모수화 하에서:
 
 $$
-\mathbf{L} = 
+\mathbf{L} =
 \begin{bmatrix}
 1 & 0 & -1 \\
 0 & 1 & -1
@@ -32609,7 +31903,7 @@ $$
 이고
 
 $$
-\mathbf{M} = 
+\mathbf{M} =
 \begin{bmatrix}
 1 & 1 & 1 & 1
 \end{bmatrix}'
@@ -32627,7 +31921,7 @@ $$
 =
 \begin{bmatrix}
 0 \\
-0 
+0
 \end{bmatrix}
 $$
 
@@ -32635,8 +31929,7 @@ $$
 
 이전의 경우와 마찬가지로 $\mathbf{L}$과 $\mathbf{M}$을 다르게 선택해도 동일한 결과를 얻을 수 있다.
 
-
-##### 수평 프로파일 가설 
+##### 수평 프로파일 가설
 
 $h$개의 프로파일이 모두 동일하다는 귀무가설을 기각하지 못한 경우(즉, 평행하고 일치하는 프로파일을 확인한 경우), 다음 질문을 던진다:
 
@@ -32653,9 +31946,9 @@ $$
 여기서
 
 $$
-\mathbf{L} = 
+\mathbf{L} =
 \begin{bmatrix}
-1 & 0 & 0 
+1 & 0 & 0
 \end{bmatrix}
 $$
 
@@ -32677,7 +31970,7 @@ $$
 
 $$
 \begin{bmatrix}
-(\mu_{11} - \mu_{12}) & (\mu_{12} - \mu_{13}) & (\mu_{13} - \mu_{14}) 
+(\mu_{11} - \mu_{12}) & (\mu_{12} - \mu_{13}) & (\mu_{13} - \mu_{14})
 \end{bmatrix}
 =
 \begin{bmatrix}
@@ -32686,7 +31979,6 @@ $$
 $$
 
 따라서가 가설을 기각하는 것은 공통 프로파일에서 적어도 하나의 시점이 다른 시점들과 유의하게 다름을 시사한다.
-
 
 ##### 프로파일 검정 요약
 
@@ -32707,14 +31999,14 @@ $$
 : 반복측정 설계에서의 프로파일 검정과 해당 ANOVA 대응표
 
 ```r
-## heart 데이터셋에 대한 프로파일 분석
+# heart 데이터셋에 대한 프로파일 분석
 profile_fit <- pbg(
     data = as.matrix(heart[, 2:5]),   # 반응 변수
     group = as.matrix(heart[, 1]),    # 처치 그룹
     original.names = TRUE,            # 원래 변수명 유지
     profile.plot = FALSE              # 자동 플롯 비활성화)
 
-## 프로파일 분석 결과 요약
+# 프로파일 분석 결과 요약
 summary(profile_fit)
 ```
 
@@ -32735,7 +32027,6 @@ summary(profile_fit)
 <!-- ========================================= -->
 <!-- Chapter: 25.1-part-quasi-ex.Rmd -->
 <!-- ========================================= -->
-
 
 # B. 준실험 설계
 
@@ -32788,8 +32079,7 @@ summary(profile_fit)
 <!-- Chapter: 26-quasi-experimental.Rmd -->
 <!-- ========================================= -->
 
-
-## 준실험 방법론 
+## 준실험 방법론
 
 무작위 배정 실험(Randomized experiments)은 인과추론의 표준(Gold standard)이다. 그러나 응용 연구자들에게 중요한 대부분의 환경(국가 정책, 마케팅 캠페인, 규제 판결, 대대적인 조직 개편 평가 등)에서 실험을 실행하는 것은 비현실적이거나 비윤리적이거나 정치적으로 불가능하다. 가계별로 세율을 무작위로 할당하거나, 국가별로 봉쇄 조치를 무작위로 시행하거나, 공장별로 해고를 무작위로 배정할 수는 없다. 본 파트에서 다루는 방법론들은 세상이 우리가 선호하는 연구 설계에 온전히 협조하기를 거부할 때 이를 해결하기 위해 존재한다.
 
@@ -32817,7 +32107,6 @@ summary(profile_fit)
 
 <!-- - [Causal Inference](https://cran.r-project.org/web/views/CausalInference.html): Provides tools for estimating causal effects under different identification assumptions. -->
 
-
 ### 준실험에서의 식별 전략
 
 준실험에는 무작위 배정이 제공하는 인과성에 대한 형식적 통계적 증명이 결여되어 있다. 무작위 배정은 처치 집단과 미처치 집단의 비교 가능성을 설계 자체의 고유한 속성으로 만든다. 그러나 무작위 배정을 포기하는 순간, 비교 가능성은 당연시되는 것이 아니라 논증되어야 한다. 연구의 궁극적인 신뢰성은 가정한 통제 변수들이 주어졌을 때 활용되는 변이가 진정으로 무작위 배정에 준하는가(As good as random)에 대해 독자를 설득할 수 있는지에 달려 있다. 독자는 합리적인 회의론을 가질 권리가 있으며 훌륭한 연구는 그러한 회의론을 미리 예상한다.
@@ -32834,7 +32123,7 @@ summary(profile_fit)
 
 이어지는 거의 모든 장에서 반복해서 등장하는 몇 가지 실무적 핵심 사항들이 있다. 각각은 사소해 보이지만 다운스트림에 큰 영향을 미치며 심사자가 뒤늦게 지적하기 쉬운 유형의 문제들이다. 아래 목록이 모든 것을 포괄하지는 않으며 각 방법론을 진행하면서 특정 설계에 고유한 추가 고려사항들이 계속해서 제시될 것이다.
 
-- $R^2$는 인과적 신뢰성의 척도가 아니다. $R^2$가 0.9인 회귀 모델도 심각하게 편향될 수 있으며 $R^2$가 0.05인 회귀 모델도 깔끔한 인과 효과를 식별할 수 있다. 중요한 것은 설명변수의 변이가 외생적인가이지, 모델이 결과 변수의 분산을 얼마나 많이 설명하는가가 아니다. ebbes2011sense 는 이에 대한 대표적인 경고이다. 심사자가 더 높은 $R^2$를 요구하는 경우가 종종 있으나, 이는 잘못된 요구이다.
+- $R^2$는 인과적 신뢰성의 척도가 아니다. $R^2$가 0.9인 회귀 모델도 심각하게 편향될 수 있으며 $R^2$가 0.05인 회귀 모델도 깔끔한 인과 효과를 식별할 수 있다. 중요한 것은 설명변수의 변이가 외생적인가이지, 모델이 결과 변수의 분산을 얼마나 많이 설명하는가가 아니다. ebbes2011sense 는 이에 대한 대표적인 경고이다. 심사자가 더 높은 $R^2$를 요구하는 경우가 종종 있으나 이는 잘못된 요구이다.
 
 - 표준오차의 군집화(Clustering)는 설계의 문제이지, 결과를 입맛대로 고르기 위한 낚시(Fishing expedition)가 아니다. 군집화 단위는 처치가 배정된 수준이나 설계상 관측치들이 상관관계를 가질 수 있는 수준을 반영해야 한다. 더 유리한 $p$-값을 얻기 위해 임의로 선택되어서는 안 된다. abadie2023should 는 설계 기반의 군집화 논리를 엄밀하게 정립하였으므로 군집화를 적용하기 전 반드시 숙지해야 한다.
 
@@ -32846,15 +32135,13 @@ summary(profile_fit)
 
 - 나쁜 통제 변수(Bad controls)를 주의하라. 통제 변수를 무조건 많이 추가하는 것이 항상 안전한 방어책은 아니다. 처치 자체에 의해 영향을 받는 변수, 충돌 변수(Collider), 또는 매개 변수(Mediator)를 조건부로 통제하면 편향을 제거하기는커녕 오히려 편향을 유발할 수 있다. DAG 기반의 엄격한 원칙은 후보 인과 구조로부터 조정 집합(Adjustment set)을 도출하고 그 외의 공변량을 추가하려는 유혹을 억제하는 것이다.
 
-
 ### 인과 기전의 확립
 
 인과 효과를 식별하는 것은 실증 연구 프로젝트의 끝이 아니라 시작이다. 직업 훈련 프로그램이 평균적으로 소득을 증가시킨다는 사실을 아는 것은 유용하지만 여전히 더 본질적인 질문들이 남아 있다: 소득이 증가한 이유가 참가자들이 시장성 있는 기술을 습득했기 때문인가, 프로그램이 고용주에게 성실성을 알리는 신호 역할을 했기 때문인가, 사람들을 더 밀집된 노동 시장으로 이동시켰기 때문인가, 아니면이 세 가지의 결합 때문인가? 그 효과는 프로그램이 없었다면 가장 어려움을 겪었을 근로자들에게 집중되었는가, 아니면 프로그램이 가장 덜 필요했던 이들에게 나타났는가? 기전(Mechanism)이 뒷받침되지 않은 추정치는 외삽하기 어렵고 개선하기 어려우며 이후 이어지는 정책 논의에서 방어하기 어렵다.
 
 기전과 관련된 가장 흔한 두 가지 질문은 처치가 *어떻게(How)* 작용하는가와 *누구를 위해(For whom)* 작용하는가이다. 전자는 총효과를 중간 변수를 거쳐 전달되는 부분과 그렇지 않은 부분으로 분해하는 매개 분석(Mediation analysis)의 영역이다. 후자는 처치 효과가 하위 그룹 전반에 걸쳐 균일한지 아니면 특정 식별 가능한 그룹에 집중되는지를 묻는 조절 분석(Moderation analysis)의 영역이다. 둘 다 유용하지만 둘 다 잘못 해석되기 쉽다. 본 절의 나머지 부분에서는 각각이 제공할 수 있는 것과 어디서 주로 한계에 부딪히는지를 살펴본다.
 
-
-#### 매개 분석: 인과 경로의 설명 
+#### 매개 분석: 인과 경로의 설명
 
 매개 분석은 처치와 결과 사이의 블랙박스를 열고자 한다. 구체적으로는 처치 $T$가 결과 $Y$에 미치는 영향이 *매개 변수(Mediator)*라 불리는 중간 변수 $M$을 거쳐 전달되는지를 묻는다. 이때 총효과는 $M$을 거치지 않고 $T$에서 $Y$로 직접 전달되는 직접 효과(Direct effect)와 $T \to M \to Y$ 경로로 전달되는 간접 효과(Indirect effect)로 분해된다:
 
@@ -32868,7 +32155,7 @@ $$
 \underbrace{\text{Total effect of } T \text{ on } Y}_{T \to Y} \;=\; \underbrace{\text{Direct effect}}_{T \to Y \text{ not through } M} \;+\; \underbrace{\text{Indirect effect}}_{T \to M \to Y}.
 $$
 
-이 분해는 단순해 보이지만 식별 문제는 결코 단순하지 않다. 각 부분을 인과적으로 해석하려면 두 단계의 무작위 배정에 준하는 변이가 필요하다: 하나는 $T$의 외생적 변이를 제공하고 다른 하나는 $T$가 주어졌을 때 $M$의 외생적 변이를 제공해야 한다. 이에 대한 표준적인 형식적 버전이 바로 순차적 무시가능성(Sequential ignorability)이다: 처치는 무조건적으로(또는 기준선 공변량 조건부로) 무작위 배정에 준해야 하며 *동시에* 매개 변수는 처치와 공변량이 주어졌을 때 무작위 배정에 준해야 한다 (imai2010general). 두 번째 조건이 매우 까다롭다. 대부분의 관찰 연구에서 $M$을 유발하는 요인은 $Y$도 함께 유발하므로, 추정된 간접 효과는 매개체-결과 교란(Mediator-outcome confounding)에 의해 오염되기 쉽다.
+이 분해는 단순해 보이지만 식별 문제는 결코 단순하지 않다. 각 부분을 인과적으로 해석하려면 두 단계의 무작위 배정에 준하는 변이가 필요하다: 하나는 $T$의 외생적 변이를 제공하고 다른 하나는 $T$가 주어졌을 때 $M$의 외생적 변이를 제공해야 한다. 이에 대한 표준적인 형식적 버전이 바로 순차적 무시가능성(Sequential ignorability)이다: 처치는 무조건적으로(또는 기준선 공변량 조건부로) 무작위 배정에 준해야 하며 *동시에* 매개 변수는 처치와 공변량이 주어졌을 때 무작위 배정에 준해야 한다 (imai2010general). 두 번째 조건이 매우 까다롭다. 대부분의 관찰 연구에서 $M$을 유발하는 요인은 $Y$도 함께 유발하므로 추정된 간접 효과는 매개체-결과 교란(Mediator-outcome confounding)에 의해 오염되기 쉽다.
 
 일반적으로 몇 가지 추정 전략이 사용되며 방어해야 하는 가정의 강도가 높아지는 순서대로 아래에 나열한다.
 
@@ -32889,9 +32176,7 @@ $$
 
 매개 질문은 모든 분야에서 나타난다. 마케팅: 광고가 매출을 올린 이유가 브랜드 인지도를 높였기 때문인가, 아니면 다른 이유인가? 교육: 튜터링 프로그램이 시험 점수를 올린 이유가 출석률을 개선해서인가, 동기를 부여해서인가, 부모의 관심을 유도해서인가? 노동경제학: 직업 훈련이 임금을 올린 이유가 기술을 축적해서인가, 근로자를 더 적합한 일자리로 매칭해서인가, 대조군에 대한 낙인 효과 때문인가?
 
-
-
-#### 조절 분석: 누구를 위해, 어떤 조건에서 작용하는가? 
+#### 조절 분석: 누구를 위해, 어떤 조건에서 작용하는가?
 
 매개가 처치가 *어떻게* 작용하는지를 묻는다면, 조절은 처치가 *언제*, *누구를 위해* 작용하는지를 묻는다. 동일한 개입이라도 한 하위 그룹에서는 결과를 크게 개선하지만 다른 그룹에서는 거의 효과가 없을 수 있으며 하위 그룹들을 통합한 평균 효과는 이러한 이질성을 완전히 가려버릴 수 있다. 조절 분석은 이를 표면화하기 위한 툴킷이다.
 
@@ -32924,13 +32209,11 @@ $$
 | 매개 분석 (Mediation) | 중간 변수 식별 | 순차적 무시가능성, 누락된 교란요인 없음 | 매개 변수가 내생적일 수 있음 |
 | 하위 그룹 분석 (Subgroup Analysis) | 그룹별 효과 추정 | 충분한 표본 크기, 균형 잡힌 공변량 | 불균형으로 인한 허위 차이 발생 |
 | 상호작용 항 (Interaction Terms) | 조건부 효과 추정 | 올바른 모델 사양 | 비유의한 항의 잘못된 해석 |
-: 기전 분석 접근법. 
-
+: 기전 분석 접근법.
 
 매개와 조절은 실증 추정치와 이론을 연결하는 상호보완적인 다리 역할을 한다. 매개는 추정치를 처치가 어떻게 변화를 이끌어내는가에 대한 설명인 *과정 이론(Process theories)*과 연결하며 조절은 처치가 언제 누구에게 작동하는가에 대한 설명인 *조건 이론(Contingency theories)*과 연결한다. 완전한 실증 논문에서 두 가지를 모두 다루기는 어렵지만 자신의 연구가 둘 중 어느 쪽에 집중하고 있는지를 명확히 인식하는 것이 정직한 연구 프레이밍을 유지하는 길이다. 응용 비즈니스 연구에서 실무적 가치는 직접적이다: 매개는 제품 및 개입 설계를 안내(효과를 얻기 위해 어떤 채널에 투자해야 하는가?)하는 반면, 조절은 타겟팅과 개인화를 안내(어떤 고객에게 집중해야 하는가?)한다. 예를 들어 고객 유지 실험에서 매개 분석을 통해 고객 만족도가 충성도 프로그램을 통해 갱신율을 높이는 경로임을 보여주고 조절 분석을 통해 이러한 상승 효과가 장기 고객보다는 신규 고객에게 집중됨을 보여줄 수 있다. 이 두 가지 발견이 결합되면 어느 하나만으로는 얻을 수 없는 실행 가능한 전략을 도출할 수 있다.
 
-
-### 로버스트성 검정 
+### 로버스트성 검정
 
 로버스트성 검정은 결과를 합리적으로 뒤집을(Overturn) 수 있을 때 진정한 가치를 갖는다. 출판된 대부분의 로버스트성 절은이 기준을 통과하지 못한다. 주요 추정치에 전혀 영향을 주지 않을 방식으로 통제 변수 집합이나 표본 구간을 살짝 수정한 후 변하지 않은 수치를 보고 "로버스트하다"고 부르곤 한다. 유용한 로버스트성 프로그램은 그 반대로 작동한다: 식별 가정이 틀렸다면 추정치가 어떻게 반응해야 하는지 묻고 데이터에서 그러한 양상을 찾아내려고 시도한다.
 
@@ -32952,13 +32235,11 @@ goldfarb2022conducting 은 마케팅 및 경영학 분야의 관행에 대한 �
 
 실무적 기본 원칙: 가능한 한 로버스트성을 시각적으로 제시하고 똑똑한 회의론자를 가장 불편하게 만들 가장 위협적인 검정을 부록에 묻어두지 말고 표의 맨 앞에 배치하라. 취약점에 대한 투명성은 역설적으로 신뢰할 수 있는 설계를 위한 가장 강력한 방어책이다.
 
-
-### 준실험의 한계 
+### 준실험의 한계
 
 준실험 방법론은 강력하지만 그 강력함에는 조건이 따른다. 식별이 연구자가 통제하는 배정 메커니즘이 아니라 관찰된 변이에 기초하기 때문에, 핵심적인 역할을 하는 가정들은 무작위 시험의 대응하는 가정들보다 더 엄격하고 검증하기 어려우며 위배되기 쉽다. 진지한 준실험 논문은 단순히 식별 가정을 서술하는 데 그치지 않고 가정을 스트레스 테스트하고 불편한 결과가 나오더라도 그 결과를 솔직하게 보고한다.
 
 본 절의 나머지 부분에서는 연구자와 비판적 독자 모두가 항상 염두에 두어야 할 네 가지 질문을 중심으로 표준적인 한계점들을 정리한다: 무엇이 가정되고 있는가, 어떤 위협이 결과를 훼손할 수 있는가, 그 위협들을 어떻게 점검할 수 있는가, 그리고 도출된 추정치가 어디까지 일반화될 수 있는가. 이 질문들은 순차적으로 쌓이다: 첫 번째 질문에 답할 수 없는 연구는 다른 질문들을 시도할 자격이 없다.
-
 
 #### 식별 가정
 
@@ -32971,7 +32252,6 @@ goldfarb2022conducting 은 마케팅 및 경영학 분야의 관행에 대한 �
 도구 변수(IV)는 외생성(Exogeneity)과 배제성(Exclusion)을 요구한다: 도구 변수는 결과의 관찰되지 않은 결정요인과 무관해야 하며 오직 관심 처치 경로를 통해서만 결과에 영향을 미쳐야 한다. 본 파트의 모든 가정 중에서 배제 제약은 충격이 전달될 수 있는 경로가 대개 여러 개 존재하기 때문에 은밀하게 위배될 가능성이 가장 높은 가정이다.
 
 세 방법 모두에 대한 모범 사례는 동일하다: 시각적 진단, 역사적 증거, 사전 추세 분석은 가정을 *더 그럴듯하게* 만들 수는 있지만 결코 *확실하게* 만들지는 못한다.
-
 
 #### 타당성에 대한 위협
 
@@ -32991,13 +32271,11 @@ goldfarb2022conducting 은 마케팅 및 경영학 분야의 관행에 대한 �
 
 올바른 원칙은 독자에게 각 위협을 설명하고 그것이 왜 연구 환경에서 문저자가 되거나 되지 않는지 설명하며 가능한 경우 그 설명을 뒷받침하는 검정이나 진단 결과를 보고하는 것이다.
 
-
 #### 타당성 위협에 대한 대응
 
 로버스트성 및 민감도 검정(이전 절에서 다룸)은 위협을 수사적 주장이 아닌 구체적인 검증 대상으로 만드는 방법이다. 가장 일반적으로 유용한 방법은 처치가 발생하지 않은 기간이나 그룹에 대한 위약 검정, 처치가 영향을 미치지 않아야 할 반증 결과, DiD에 대한 사전 추세 진단, RD에 대한 대역폭 및 다항식 민감도 분석, 독자가 의문을 품을 수 있는 모델링 선택 전반에 걸친 대안적 사양 검정, 그리고 식별 가정이 가장 취약한 지점을 드러내는 이질성 분석이다.
 
 예를 들어 약 20개의 타당한 사양에 걸친 계수 추정치를 보여주는 그래픽 로버스트성 플롯은 한 문단의 글보다 훨씬 더 많은 것을 전달한다. 주요 결과에 유리하지 않은 검정을 포함하여 어떤 검정을 시도했는지에 대한 투명성은 신뢰할 수 있는 연구와 겉포장만 깔끔한 연구를 구분 짓는 기준이다.
-
 
 #### 외적 타당성 및 향후 연구 방향
 
@@ -33011,7 +32289,6 @@ goldfarb2022conducting 은 마케팅 및 경영학 분야의 관행에 대한 �
 
 정직한 한계점 서술은 향후 연구 방향을 제시하기도 한다. 외생적 변이의 새로운 원천, 식별된 추정 대상을 넘어 신중하게 외삽하는 구조적 확장, 가정 검정을 위한 더 정밀한 진단법, 인접 환경에서의 재현 연구 등은 모두 자연스러운 다음 단계다. 훌륭한 논문은 결론 직전 한 문단에 한계를 묻어두기보다는 자신의 한계를 연구 아젠다로 전환한다.
 
-
 | 위협 요인 | 대표 설계 | 진단 도구 | 해결책 또는 점검법 |
 |-------------------------------------|--------------------|-----------------------------------|----------------------------------------------|
 | 관찰되지 않은 교란 | 매칭, DiD | 사전 추세 검정, 공변량 균형 | 민감도 분석, 반증 결과 |
@@ -33019,10 +32296,9 @@ goldfarb2022conducting 은 마케팅 및 경영학 분야의 관행에 대한 �
 | 배정 변수의 조작 | RD | 밀도 검정 (McCrary) | 조작 구간 제외, 퍼지 RD 사용 |
 | 파급 효과 / 간섭 | 전체 | 공간 또는 네트워크 데이터 분석 | 군집화 설계, SUTVA 논의 |
 | 좁은 순응자 모집단 | IV | 순응자에 대한 공변량 균형 | 경계 추정법(Bounding), LATE 명확히 보고 |
-: 한계점과 대응 방안 예시. 
+: 한계점과 대응 방안 예시.
 
 준실험 방법론은 강력하지만 그 강점은 완벽함이 아니라 투명성에 있다. 명확한 한계와 가정에 대한 열린 논의를 갖춘 잘 기록된 준실험은 불완전하게 보고된 실험보다 과학적 지식에 더 크게 기여하는 경우가 많다. 각 장을 진행하면서 불완전한 데이터로부터 신뢰할 수 있는 인과적 주장을 도출하는 데 필요한 엄격성에 초점을 맞추어 모범적인 적용 사례와 문저자가 있는 적용 사례를 모두 살펴보게 될 것이다.
-
 
 ### 처치 효과 식별을 위한 기본 가정
 
@@ -33036,11 +32312,9 @@ goldfarb2022conducting 은 마케팅 및 경영학 분야의 관행에 대한 �
 
 본 절의 나머지 부분에서는 각 가정이 무엇을 의미하는지, 언제 주로 위배되는지, 그리고 위배되었을 때 어떻게 대처해야 하는지를 자세히 살펴본다.
 
-
-#### 안정적 단위 처치 가치 가정 
+#### 안정적 단위 처치 가치 가정
 
 SUTVA는 위배되기 전까지는 자신이 그 가정을 하고 있다는 사실조차 깨닫기 어려운 가정이다. 두 가지 구성 요소가 이를 뒷받침한다. 첫째인 일관성(Consistency)은 처치 지표 $Z \in \{0,1\}$이 단일하고 명확하게 정의된 개입을 지칭할 것을 요구한다. 하나의 라벨 아래 묶인 숨겨진 버전의 "처치"가 존재하지 않아야 하는데, 만약 존재한다면 우리가 계산하고자 하는 잠재적 결과가 유일하지 않기 때문이다. 둘째인 상호 간섭 없음(No interference)은 한 단위의 결과가 다른 단위의 처치 배정에 의존하지 않을 것을 요구한다. 이 두 구성 요소가 결합되어 단위 $i$의 자체 처치 $Z_i$하에서의 잠재적 결과인 $Y_i(Z_i)$라는 기호가 의미를 갖게 된다. 이들은 루빈 인과 모델(Rubin's Causal Model)의 기초이다. SUTVA가 위배되면 ATE 추정량은 편향될 수 있을 뿐만 아니라 표준오차가 예측 불가능한 방향으로 왜곡될 수 있다.
-
 
 SUTVA가 실제로 보장하는 바를 확인하기 위해, 각각 이진 처치를 받는 $N$개의 단위가 있고 $\mathbf{Z} = (Z_1, \dots, Z_N)$이 전체 처치 배정 벡터를 나타낼 때 단위 $i$의 비제약 잠재적 결과를 작성해 보자. 완전한 일반성 하에서 단위 $i$의 잠재적 결과는 전체 벡터의 함수이다:
 
@@ -33055,7 +32329,6 @@ Y_i(\mathbf{Z}) = Y_i(Z_i) \qquad \text{모든 } \mathbf{Z}_\text{에 대해}.
 $$
 
 $N$개 인자의 함수에서 단일 인자의 함수로의 이러한 축소는 이어지는 장들에서 보게 될 ATE의 모든 표준 공식을 정당화하는 근거가 된다. 이것이 없다면 $Y_i(1)$이라는 기호는 다른 모든 단위가 무엇을 배정받았는지에 따라 여러 다른 잠재적 결과를 의미할 수 있으므로 모호해진다.
-
 
 ##### SUTVA의 함의
 
@@ -33078,14 +32351,13 @@ $$
 | 추정량의 편향 | 간섭을 무시할 경우 처치 효과가 과대 또는 과소 추정될 수 있음. |
 | 부정확한 표준오차 | 파급 효과를 무시하면 표준오차가 과소평가될 수 있고 숨겨진 처치 변이가 존재하면 과대평가될 수 있음. |
 | 모호하게 정의된 인과 효과 | 여러 처치 버전이 존재하는 경우 어떤 인과 효과가 추정되고 있는지 불명확해짐. |
-: SUTVA 위반의 결과. 
+: SUTVA 위반의 결과.
 
 대부분의 경제, 마케팅 및 플랫폼 환경처럼 SUTVA가 성립하기 어려운 경우 연구자는 선택에 직면한다. 위반이 무시할 수 있을 만큼 작다고 주장하거나(때로는 옳지만 종종 희망사항에 불과함), 간섭이나 처치 이질성을 명시적으로 모델링하는 방법론을 채택하거나, 한 군집의 "처치"가 다른 군집의 "통제"로 누출되지 않는 더 높은 집계 수준에서 연구를 재설계할 수 있다. 각 선택은 추정 대상이 무엇인지에 영향을 미치며 각 방법론에 대한 다음 장들에서가 질문이 반복해서 다루어질 것이다.
 
+##### 상호 간섭 없음
 
-##### 상호 간섭 없음 
-
-SUTVA의 상호 간섭 없음 구성 요소는 한 단위의 처치가 다른 단위의 결과에 영향을 미치지 않는다는 것을 의미한다. 이 문구는 추상적으로는 무해하게 들리지만 실무에서는이 툴킷 전체에서 가장 자주 위배되는 가정이다. 백신은 지역사회 전파를 줄여 비접종자가 타인의 접종으로부터 혜택을 받는다. 온라인 광고는 대화, 추천, 공유를 통해 타겟팅된 사용자로부터 친구들에게 파급된다. 마을에서의 현금 지급은 현지 물가와 노동 공급을 변화시켜 비수급자에게 영향을 미친다. 역학자에게 이는 파급 효과(Spillovers)이고 경제학자에게는 외부효과(Externalities)이며 사회학자에게는 동료 효과(Peer effects)이다. $Y_i(0)$을 정의하려는 통계학자에게 이들은 모두 동일한 문제로 귀결된다: "통제" 결과가 처치받은 이들에게 가해진 조치에 의존하므로, 우리가 원하는 반사실이 더 이상 아니라는 점이다.
+SUTVA의 상호 간섭 없음 구성 요소는 한 단위의 처치가 다른 단위의 결과에 영향을 미치지 않는다는 것을 의미한다. 이 문구는 추상적으로는 무해하게 들리지만 실무에서는이 툴킷 전체에서 가장 자주 위배되는 가정이다. 백신은 지역사회 전파를 줄여 비접종자가 타인의 접종으로부터 혜택을 받는다. 온라인 광고는 대화, 추천, 공유를 통해 타겟팅된 사용자로부터 친구들에게 파급된다. 마을에서의 현금 지급은 현지 물가와 노동 공급을 변화시켜 비수급자에게 영향을 미친다. 역학자에게 이는 파급 효과(Spillovers)이고 경제학자에게는 외부효과(Externalities)이며 사회학자에게는 동료 효과(Peer effects)이다. $Y_i(0)$을 정의하려는 통계학자에게 이들은 모두 동일한 문제로 귀결된다: "통제" 결과가 처치받은 이들에게 가해진 조치에 의존하므로 우리가 원하는 반사실이 더 이상 아니라는 점이다.
 
 형식적으로 전체 처치 배정 벡터를 $\mathbf{Z} = (Z_1, \dots, Z_N)$이라 할 때 간섭이 없다는 것은 다음을 의미한다:
 
@@ -33101,11 +32373,9 @@ $$
 
 여기서 $\mathcal{N}(i)$는 단위 $i$에 대한 이웃 함수이다. $\mathcal{N}(i) \neq \emptyset$이면 가장 엄격한 형태의 SUTVA는 위배되지만 $\mathcal{N}(i)$의 구조는 유용한 정보를 제공한다. 즉 파급이 국소적(Local)이므로 설계를 포기하기보다는 공간 계량경제학, 네트워크 기반 인과추론, 또는 그래프 기반 처치 효과 추정량을 사용하여 이를 모델링할 수 있다.
 
-
 ###### 간섭의 특수한 유형
 
 몇 가지 간섭 패턴은 이름을 붙일 만큼 자주 나타난다. 완전 간섭(Complete interference)은 소규모의 완전 연결된 소셜 네트워크나 가격이 전역적으로 청산되는 단일 시장처럼 모든 단위의 결과가 다른 모든 단위의 처치에 의존하도록 한다. 여기서 $\mathcal{N}(i)$가 전체 모집단이기 때문에 추정 문저자가 특히 어렵다. 부분 간섭(Partial interference)은 파급을 식별 가능한 그룹 내로 제한하고 그룹 간에는 허용하지 않는다. 예를 들어 한 교실 내의 학생들은 서로 영향을 미치지만 다른 학교의 학생들에게는 영향을 미치지 않으며 한 상권 내의 고객들은 서로 영향을 미치지만 먼 도시의 고객들에게는 영향을 미치지 않는다. 부분 간섭은 그룹 내 개체들이 독립적이지 않더라도 그룹 자체를 독립적인 단위로 취급할 수 있게 해주므로 실증적으로 가장 다루기 쉬운 경우이다. 네트워크 간섭(Network interference)은 그 중간에 위치한다: 파급이 알려진 그래프(트위터 팔로우, 공급망 관계, 주거 도로망)를 따라 전달되며 목표는 이를 무시하는 것이 아니라 그래프 구조를 활용하여 처치 효과의 전달을 모델링하는 것이다. 각 패턴은 서로 다른 식별 논리를 요구하며 현재 각각 독립된 연구 분야를 형성하고 있다.
-
 
 통계학자와 경제학자는 대략 동일한 의미를 갖는 두 가지 다른 어휘를 사용하여 상호 간섭 없음에 대해 이야기하는 경향이 있다. 경제학자들은이 문구를 들으면 즉시 익숙한 표현들로 번역한다: "외부효과 없음(No externalities)", "동료 효과 없음(No peer effects)", "부분 균형(Partial equilibrium)", "대규모 시장에서의 미세한 충격(Small shock in a big market)", "전략적 상호작용 없음(No strategic interaction)". 이들 각각은 어떤 경로를 배제하고 있는지에 중점을 둘 뿐, *한 경제 주체의 행동이 다른 주체의 결과에 영향을 미치지 않는다*는 점을 말하는 방식이다. 표 6 는 통계적 표현과 경제학적 표현, 그리고 기본 직관을 나란히 정리하여 통계학적 훈련을 받은 독자가 시차 없이 경제학자의 논증을 따라갈 수 있도록 돕는다.
 
@@ -33116,8 +32386,7 @@ $$
 | 단위의 처치가 가격에 영향을 주지 않음 | 부분 균형 (Partial equilibrium) | 누가 처치를 받든 시장 가격은 고정된 상태로 유지됨 |
 | 처치 단위가 극미함 (Infinitesimal) | 일반 균형 피드백 없음 (No GE feedback) | 처치된 비율이 너무 작아 총공급/수요를 변화시키지 못함 |
 | 네트워크 의존성 없음 | 파급 효과 없음 (No spillovers) | 타인으로의 이주, 전염, 공급망 효과가 없음 |
-: 경제학자의 관점에서의 상호 간섭 없음. 
-
+: 경제학자의 관점에서의 상호 간섭 없음.
 
 대부분의 경제 환경에서 간섭 없음은 매우 강한 가정이며 정확하게 성립하기 어렵다. 시장은 서로 연결되어 있으므로 한 시장의 가격 변화는 대체재와 보완재로 전파될 수 있다. 경제 주체들은 전략적이므로 경쟁자, 소비자, 근로자는 타인의 처치에 반응하여 자신의 행동을 조정한다. 자원은 희소하므로 노동, 자본, 신용을 한 용도로 끌어당기는 처치는 다른 용도로부터 이를 빼앗아 온다. 정보, 이주, 전염의 네트워크는 분석가가 별개로 생각하고 싶어 하는 결과들을 서로 연결한다.
 
@@ -33129,13 +32398,11 @@ $$
 | 특정 산업에 대한 세제 혜택 | 노동과 자본이 해당 산업으로 이동하여 타 산업에 영향 | 요소 시장 재배분 |
 | 백신 접종 프로그램 | 전체 집단의 질병 유병률을 낮춤 | 역학적 파급 |
 | 신규 수출 보조금 | 환율을 변화시켜 다른 수출 기업에 영향 | 거시경제적 파급 |
-: 경제학에서의 주요 위반 사례. 
+: 경제학에서의 주요 위반 사례.
 
 간섭 없음이 단순한 희망사항이 아니라 진정으로 방어 가능한 환경들도 존재한다. 전체 인구 중 극히 일부만 처치를 받는 개인 수준 무작위 배정 처치는 지역사회 효과를 유발할 만큼 처치 단위의 밀도가 높지 않기 때문에 무시할 수 있는 수준의 파급만을 생성하는 경향이 있다. 먼 거리로 분리된 소도시, 서로 다른 주에 위치한 교실과 같이 지리적, 사회적, 경제적으로 고립된 단위들은 서로 간섭할 수 있는 경로가 거의 없다. 어떠한 상호작용도 발생하기 전에 실현되는 결과(개입 당일에 치러진 시험)는 서서히 진행되는 파급 효과에 의해 오염될 수 없다. 밀폐된 실험실 실험은 물리적 설계를 통해 간섭 없음을 강제한다.
 
-
-
-##### 처치 내 숨겨진 변이 없음 
+##### 처치 내 숨겨진 변이 없음
 
 SUTVA의 두 번째 기둥은 처치 지표 $Z$가 단일하고 명확한 개입을 지칭해야 한다고 요구한다. 처치가 전달된 방식(How)에서의 숨겨진 변이(서로 다른 복용량, 서로 다른 기간, 서로 다른 실행 품질)는 은밀하게 "그" 처치를 여러 구별되는 처치들의 혼합물로 바꾸어 버리며 우리가 결국 추정하게 되는 인과 효과는 우리가 명시하지 않은 혼합물에 대한 일종의 가중 평균이 된다. 추정치는 실재하지만 그것이 무엇에 대한 추정치인지는 불분명해진다.
 
@@ -33155,7 +32422,6 @@ $$
 
 해결책은 원인에 따라 다르다. 처치의 변이 자체가 외생적 요인에 의해 유도된 경우, 도구 변수(IV)를 통해 단일 용량 또는 버전에 대한 반응을 분리해 낼 수 있다. 변이가 관찰되지 않은 순응도에 의해 유도된 경우, 잠재 변수 모델이나 주 층화(Principal stratification)를 통해 반응이 다른 하위 모집단을 특성화할 수 있다. 가장 방어하기 어려운 대응은 이질성을 무시하고 처치가 균일했던 것처럼 가장하는 단일 수치를 보고하는 것이다.
 
-
 ##### SUTVA 위반에 대한 대응 전략
 
 SUTVA가 위배될 때 적절한 대응은 안심시키는 말이 아니라 재설계이다. 서로 다른 실패 유형에 맞추어 몇 가지 접근법이 자주 사용된다.
@@ -33174,8 +32440,7 @@ SUTVA가 위배될 때 적절한 대응은 안심시키는 말이 아니라 재�
 
 실무적 조언: SUTVA 위반에 대한 최선의 대응이 단일 기법인 경우는 드물다. 설계 개선(군집 수준 처치, 포화)과 모델 개선(네트워크 또는 공간 구조)을 결합하고 파급 보정 추정치와 단순 추정치를 모두 보고하여 SUTVA가 실제로 어떤 역할을 하고 있었는지 독자가 확인할 수 있도록 하라.
 
-
-#### 조건부 무시가능성 가정 
+#### 조건부 무시가능성 가정
 
 SUTVA가 명확히 정의된 잠재적 결과를 제공한 후, 다음 질문은 처치 집단과 미처치 집단을 비교하는 것이 실제로 인과 효과를 식별하는가이다. 처치받은 사람들이 관찰된 특성을 통제한 후에도 받지 않은 사람들과 *평균적으로* 유사하지 않다면 인과 효과는 식별되지 않는다. 이것이 조건부 무시가능성 가정이며 외생적 변이의 구조적 원천을 활용하지 않는 모든 관찰 연구 설계의 핵심 식별 가정이다.
 
@@ -33186,7 +32451,6 @@ Y(1), Y(0) \;\perp\!\!\!\perp\; Z \mid X.
 $$
 
 이 가정이 보장하는 것은 $X$의 층(Strata) 내에서 처치 단위와 미처치 단위를 비교하고 그 결과를 인과적으로 해석할 수 있는 권한이다. 반면이 가정이 제공하지 못하는 것은 확실성이다. 이 가정은 근본적으로 검증 불가능하기 때문이다. 가정이 성립함을 아는 유일한 방법은 모든 관련 비관찰 교란요인을 아는 것이며 만약 그것을 안다면 애초에 관찰되지 않은 요인이 아닐 것이다.
-
 
 이 가정을 표현하는 두 가지 동등한 방식이 있으며 각각 유용한 직관을 제공한다. 첫 번째는 공변량이 주어졌을 때 잠재적 결과와 처치 간의 조건부 독립성으로 작성하는 것이다:
 
@@ -33210,7 +32474,6 @@ $$
 
 이는 처치와 $X$가 주어졌을 때 결과의 조건부 기댓값(회귀 문제)을 추정할 수 있다면, $X$의 분포 전반에 걸쳐 그 차이를 평균함으로써 평균 처치 효과를 복원할 수 있음을 말해준다. 표준 회귀분석, $X$에 대한 매칭, 성향점수 가중치 부여, 현대의 이중 로버스트(Doubly-robust) 추정량은 모두가 공식을 구현하는 서로 다른 방식들이다. 이들은 유한 표본에서 서로 다른 결과를 내고 사양 오류에 대한 민감도도 다르지만 동일한 식별 가정을 공유한다.
 
-
 인과 다이어그램과 후문 경로의 역할
 
 방향성 비순환 그래프(DAG)를 그리는 것은 자신과 독자에게 식별 가정을 시각화하는 가장 경제적인 방법이다. DAG는 어떤 변수가 다른 어떤 변수에 영향을 미치는지 명시하도록 강제하며 처치 단위와 미처치 단위 간의 비교를 오염시킬 수 있는 후문 경로(Backdoor paths)를 드러낸다. 후문 경로는 공통 원인을 거쳐 $Z$에서 $Y$로 이어지는 모든 비인과적 경로를 의미한다. 교란(Confounding)은 정확히 열린 후문 경로의 존재를 의미하며 올바른 공변량을 조건부로 통제하면 이러한 경로가 차단되어 무시가능성이 요구하는 무작위 배정에 준하는 비교가 복원된다.
@@ -33218,12 +32481,12 @@ $$
 그림 의 단순한 DAG는이 문제의 기본 구조를 보여준다.
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(dagitty)
 library(ggdag)
 library(ggplot2)
 
-## 수동 좌표를 사용한 DAG 정의
+# 수동 좌표를 사용한 DAG 정의
 dag <- dagitty('dag {
   X [pos="0,1"]
   Z [pos="1,0"]
@@ -33233,7 +32496,7 @@ dag <- dagitty('dag {
   X -> Y
 }')
 
-## DAG 플롯
+# DAG 플롯
 ggdag(dag) +
     theme_void() +  # 배경 제거
     theme(legend.position = "none") +  # 범례 제거
@@ -33245,7 +32508,6 @@ ggdag(dag) +
 이 그림이 시사하는 실증적 과제는 충분 조정 집합(Sufficient adjustment set)을 식별하는 것이다. 이는 조건부로 통제했을 때 새로운 가짜 경로를 열지 않으면서(예: 충돌 변수를 통제하여 발생하는 경로) $Z$와 $Y$ 사이의 모든 후문 경로를 차단하는 관찰된 공변량들의 집합이다. 이는 이론이 어떤 변수가 처치와 결과를 유발하는지 알려주는 도메인 지식의 문제이자, Pearl의 후문 기준(Back-door criterion) 및 이를 구현하는 소프트웨어(`dagitty`, `ggdag` 등)를 통해 후보 DAG로부터 유효한 조정 집합을 직접 계산하는 형식적 인과 구조의 문제이다.
 
 두 가지 실무적 전략이 따른다. 첫 번째는 최소 충분 조정 집합(Minimal sufficient adjustment set)을 찾는 것이다. 무관한 변수를 조건부로 통제하면 자유도를 낭비하고 약한 도구 변수의 편향을 증폭시킬 수 있기 때문이다. 두 번째는 성향점수 방법(Propensity-score methods)을 사용하는 것이다: 종종 고차원인 공변량 벡터 $X$를 직접 통제하는 대신 성향점수 $e(X) = P(Z=1 \mid X)$를 추정하고 매칭, 역확률 가중치(IPW), 또는 층화를 통해가 스칼라 값을 통제한다. 성향점수 축소는 고차원 균형 문제를 1차원 문제로 변환하기 때문에 관찰 인과추론에서 가장 유용한 기법 중 하나이다.
-
 
 ##### 무시가능성 가정의 위반
 
@@ -33262,7 +32524,7 @@ $$
 교란의 고전적인 예시는 흡연과 폐암에 관한 문헌에 나타나 있다; 그림을 참조하라.
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(dagitty)
 library(ggdag)
 library(ggplot2)
@@ -33277,7 +32539,7 @@ dag <- dagitty('dag {
   Gene -> Cancer
 }')
 
-## 가독성을 높인 DAG 플롯
+# 가독성을 높인 DAG 플롯
 ggdag(dag, text = TRUE) + 
   theme_void() +  # 배경 제거
   ggtitle("교란의 예시 (Example of Confounding)") +
@@ -33286,7 +32548,6 @@ ggdag(dag, text = TRUE) +
 ```
 
 유전적 소인은 흡연 성향과 폐암 발생 성향 모두에 영향을 미친다. 유전자가 측정되지 않았다면 유전적 후문 경로가 열려 있기 때문에 관찰된 다른 모든 변수를 통제한 후에도 흡연이 폐암에 미치는 추정 효과는 편향된다. 이 논쟁의 역사적 해결은 동일한 관찰 데이터에 대한 더 정교한 통계 기법에서 나온 것이 아니라, 생물학, 쌍둥이 연구, 그리고 궁극적으로 원래의 횡단면 회귀분석이 접근할 수 없었던 증거를 통해 후문 경로를 차단한 동물 실험에서 비롯되었다.
-
 
 ##### 위반에 대한 대응 전략
 
@@ -33300,14 +32561,13 @@ ggdag(dag, text = TRUE) +
 
 성향점수 방법은 무시가능성을 대체하기보다는 무시가능성 프레임워크 내에서 작동한다. 고차원 균형 문제를 추정된 성향점수 $e(X) = P(Z = 1 \mid X)$ 상의 1차원 문제로 변환한 후 매칭, 역확률 가중치, 또는 층화를 사용하여 비교 가능한 그룹을 구성한다. 비관찰 교란으로부터 구원해주지는 못하지만 회귀 사양에 숨겨져 있던 공통 지지 문제를 드러내는 경우가 많다.
 
-민감도 분석(특히 로젠바움 민감도 경계)은 관찰 연구에서 던질 수 있는 가장 유용한 질문을 던진다: *이 결론을 뒤집으려면 관찰되지 않은 교란이 얼마나 강해야 하는가?* 그 답은 관찰된 공변량과 동일한 단위로 보고되므로, 독자는 "내가 통제해야 했던 가장 강력한 변수만큼 강한 교란"이가 환경에서 타당한지 질문할 수 있다. 타당한 수준의 비관찰 교란을 견뎌내는 결론을 가진 연구는 질문 자체를 무시하는 연구보다 의미 있게 더 강력하다.
-
+민감도 분석(특히 로젠바움 민감도 경계)은 관찰 연구에서 던질 수 있는 가장 유용한 질문을 던진다: *이 결론을 뒤집으려면 관찰되지 않은 교란이 얼마나 강해야 하는가?* 그 답은 관찰된 공변량과 동일한 단위로 보고되므로 독자는 "내가 통제해야 했던 가장 강력한 변수만큼 강한 교란"이가 환경에서 타당한지 질문할 수 있다. 타당한 수준의 비관찰 교란을 견뎌내는 결론을 가진 연구는 질문 자체를 무시하는 연구보다 의미 있게 더 강력하다.
 
 ##### 실무적 고려사항
 
 무시가능성 기반 분석에서 가장 중대한 결정은 $X$에 어떤 공변량을 포함할 것인가이다. 세 가지 지침이 함께 작용한다.
 
-첫 번째이자 가장 중요한 것은 도메인 지식이다. 제도를 잘 아는 사람들과 대화하고, 정책 문서를 읽고, 타이밍을 이해하라. 대부분의 누락 변수 문제는 통계적 미스터리가 아니라 외부인이라면 질문할 생각조차 못 했을 해당 환경의 사실들이다.
+첫 번째이자 가장 중요한 것은 도메인 지식이다. 제도를 잘 아는 사람들과 대화하고 정책 문서를 읽고 타이밍을 이해하라. 대부분의 누락 변수 문제는 통계적 미스터리가 아니라 외부인이라면 질문할 생각조차 못 했을 해당 환경의 사실들이다.
 
 두 번째는 공식 인과 발견 방법(Formal causal-discovery methods)이다: 구조 학습 알고리즘, DAG 기반 식별(`dagitty` 등 활용), 그리고 후보 인과 구조가 주어졌을 때 조정 집합을 제안하는 베이지안 네트워크 방법들이다. 이들은 손으로 그린 DAG에 대한 건전성 검사로 유용하지만 제도적 지식을 대체할 수는 없으며 사용자가 이미 믿고 있는 바를 인코딩할 뿐이다.
 
@@ -33315,8 +32575,7 @@ ggdag(dag, text = TRUE) +
 
 변수 선택 자체는 트레이드오프이다. 너무 적은 공변량을 포함하면 후문 경로가 열려 편향된 추정치가 생성된다. 반면 너무 많은 공변량, 특히 처치에 영향을 받는 변수, 처치 후 결과, 또는 순수 충돌 변수를 포함하면 *새로운* 후문 경로가 열리거나 분산이 증폭될 수 있다. 가장 깔끔한 원칙은 먼저 DAG를 작성하고 그로부터 조정 집합을 도출하며 DAG가 요구하지 않는 "딱 하나의 변수만 더" 추가하려는 유혹을 억제하는 것이다.
 
-
-#### 공통 지지 (양수성) 가정 
+#### 공통 지지 (양수성) 가정
 
 무시가능성은 적절한 공변량이 주어졌을 때 처치 집단과 미처치 집단의 비교가 교란되지 않는다고 말한다. 반면 공통 지지는 비교가 가능하다는 것, 즉 모집단 내 $X_i$의 모든 값에 대해 처치를 받은 단위와 받지 않은 단위가 모두 존재함을 말한다. 공통 지지가 없다면 회귀 모델은 여전히 적합되고 성향점수도 추정되며 표준오차도 출력되겠지만 서포트의 특정 부분에 대한 추정 효과는 데이터가 아닌 외삽(Extrapolation)에 의해 주도된다. 모델은 채워 넣을 근거가 없는 반사실을 채워 넣고 있으며 공식의 우아함은 데이터가 침묵하고 있다는 사실을 은폐한다.
 
@@ -33332,14 +32591,12 @@ $$
 
 ATO는 통계적으로 로버스트하지만 해석상 다소 까다롭다. "중첩 모집단"은 정책 입안자가 쉽게 알아볼 수 있는 모집단이 아니라 가중치 부여의 인위적 결과물이기 때문이다. 해석 가능성이나 정책적 관련성 때문에 ATT를 원하지만 공통 지지 부족으로 역확률 가중치가 폭주할 때 균형 가중치(Balancing weights)가 유용한 대안이 된다. 이는 적합된 성향점수 모델로부터 가중치를 구성하는 대신 추정 중에 공변량 균형을 직접 목표로 삼아 가중치를 유계로 유지하고 추정 대상을 친숙하게 유지한다. ben2023using 은 공통 지지 부족으로 인해 IPW가 실패하는 환경에서도 균형 가중치가 ATT를 복원할 수 있음을 보여주며 통계적 안정성과 해석 가능성 사이의 유용한 타협점을 제공한다.
 
-
 이 가정을 평이한 용어로 다시 설명할 가치가 있다. 공통 지지는 결정론적 처치 배정(Deterministic treatment assignment)을 배제한다: 처치가 반드시 발생하거나 발생하지 않도록 보장되는 $X_i$ 값은 존재하지 않는다. 두 가지 결과가 따른다.
 
 1. 양수성(Positivity): 모든 단위는 각 처치 수준을 받을 엄격히 양수의 확률을 가지며 누구도 구조적으로 어느 한쪽 팔에서 배제되지 않는다.
 2. 결정론적 배정 없음: 어떤 $X_i$ 값에 대해 $P(Z_i = 1 \mid X_i) = 0$ 또는 $1$이라면, 데이터에 반사실적 관측치가 존재하지 않기 때문에 해당 $X_i$ 값에서 인과 효과는 식별되지 않는다.
 
 어떤 하위 모집단이 항상 처치를 받고(규칙, 자격 요건, 또는 거의 확실성을 낳는 강한 자기 선택으로 인해) 다른 하위 모집단은 절대 처치를 받지 않는다면, 그 설계는 암묵적으로 "모집단"의 정의를 재규정한 것이다. 추론은 두 군 모두가 지지(Support)를 갖는 영역으로 제한되며 그 이상의 외삽은 데이터가 아닌 모델링 가정에 불과하다.
-
 
 ##### 공통 지지 가정 위반의 함의
 
@@ -33351,12 +32608,11 @@ ATO는 통계적으로 로버스트하지만 해석상 다소 까다롭다. "중
 | ATT는 여전히 식별 가능할 수 있음 | 일부 중첩이 존재하면 ATT를 추정할 수 있으나 처치 집단으로 한정됨. |
 | 심각한 위반 시 ATT 추정 불가 | 중첩이 전혀 없으면 ATT조차 식별할 수 없음. |
 | 외삽 편향 (Extrapolation Bias) | 약한 중첩은 모델의 외삽을 강제하여 불안정하고 편향된 추정치를 초래함. |
-: 공통 지지 가정 위반의 결과. 
+: 공통 지지 가정 위반의 결과.
 
 ###### 예시: 교육 개입과 사회경제적 지위
 
 구체적인 사례가 직관을 명확하게 해준다. 재정이 풍부한 학교에만 도입된 교육 개입을 연구한다고 가정해 보자. 이 경우 모든 고소득 학생은 처치를 받고($P(Z = 1 \mid X = \text{고소득}) = 1$), 저소득 학생은 아무도 처치를 받지 않는다($P(Z = 1 \mid X = \text{저소득}) = 0$). 미처치 대조군이 없으므로 고소득 학생에 대한 처치 효과는 정의되지 않으며 처치 대조군이 없으므로 저소득 학생에 대한 처치 효과 역시 정의되지 않는다. 결과를 처치와 소득에 회귀시키면 모델이 실행되고 계수가 출력되며 신뢰구간도 생성되겠지만 그 추정치는 광고된 것과는 다른 작업을 수행하고 있다: 소득 집단 자체를 비교하고 있으며 처치 상태는 소득 대비에 흡수되어 버리ㄴ다. 어떠한 정교한 공변량 조정으로도 이를 바로잡을 수 없다. 데이터 자체가 해당 추론을 뒷받침하지 못하기 때문이다.
-
 
 공통 지지 가정 위반의 진단
 
@@ -33369,7 +32625,6 @@ ATO는 통계적으로 로버스트하지만 해석상 다소 까다롭다. "중
 세 번째는 처치 상태별 성향점수의 커널 밀도 플롯(Kernel density plots)으로, 표준 히스토그램보다 더 세밀한 뷰를 제공한다. 한 집단의 밀도가 다른 집단보다 훨씬 큰 영역은 모델의 추정치가 비교 가능한 단위가 아니라 외삽에 의해 주도될 영역과 정확히 일치한다.
 
 대부분의 실무 환경에서 가장 유익한 단일 진단 도구는 성향점수 밀도 플롯이다. 이를 부록이 아닌 본문에 제시하라.
-
 
 ##### 공통 지지 가정 위반에 대한 대응 전략
 
@@ -33386,7 +32641,6 @@ ATO는 통계적으로 로버스트하지만 해석상 다소 까다롭다. "중
 다섯 번째는 민감도 분석을 보고하는 것이다: 중첩 패턴이 암시하는 비관찰 교란이 다양한 수준에서 결과와 상관된다면 결론이 어떻게 변할 것인가? 로젠바움 민감도 경계는 바로가 목적으로 설계되었으며 위의 전략들과 결합하면 궁극적인 주장을 더욱 방어 가능하게 만든다.
 
 실무적 원칙: 여러 해결책을 시도하고 여러 추정치를 보고하며 결론이 선택에 얼마나 의존하는지 독자가 확인할 수 있도록 하라. 합리적인 조정 전반에 걸쳐 안정적인 추론은 강력하며 크게 요동치는 추론은 원래 사양이 무엇을 숨기고 있었는지에 대한 정보를 제공한다.
-
 
 중첩 모집단에 대한 평균 처치 효과
 
@@ -33405,7 +32659,7 @@ $$
 | ATE | 전체 모집단 | 강함 |
 | ATT | 처치받은 모집단 | 중간 |
 | ATO | 중첩 모집단 | 약함 |
-: 인과 추정 대상의 비교. 
+: 인과 추정 대상의 비교.
 
 ###### ATO의 실무적 적용
 
@@ -33413,8 +32667,7 @@ ATO는 두 가지 환경에서 자연스럽게 활용된다. 첫 번째는 자�
 
 많은 응용 환경에서 합리적인 타협안은 선호하는 사양하의 ATT(또는 ATE)와 중첩 가중치하의 ATO를 모두 보고하고 둘 간의 차이를 논의하는 것이다. 큰 격차는 주요 추정치가 외삽에 의해 주도되고 있다는 신호이며 작은 격차는 결론이 공통 지지 우려에 로버스트하다는 신호이다.
 
-
-### 자연 실험 
+### 자연 실험
 
 자연 실험은 세상이 우리를 대신하여 실험을 실행해 줄 때 발생한다. 정책 변화, 법원 판결, 기술적 오류, 기상 이변 충격, 자의적인 행정 마감일과 같은 외부 이벤트가 단위 스스로 조작하지 않은 방식으로 일부 단위에는 처치를 배정하고 다른 단위에는 배정하지 않는다. 연구자의 역할은 그 순간을 포착하고 무작위 배정에 준하는 변이를 문서화하며 이를 사용하여 무작위 대조 시험(RCT)이 현실적으로 제공할 수 없었던 인과 효과를 식별하는 것이다. 이 용어는 공식적인 잠재적 결과 프레임워크보다 다소 이전의 전통에서 유래했지만 기본 아이디어는 동일하다: 무작위 배정이 주어지지 않을 때 차선책은 동일한 비교가 성립할 수 있을 만큼 무작위 배정과 충분히 닮은 변이를 활용하는 것이다.
 
@@ -33426,12 +32679,11 @@ ATO는 두 가지 환경에서 자연스럽게 활용된다. 첫 번째는 자�
 
 세 조건은 순차적으로 쌓이다. 충격이 외생적(외부 요인에 의해 주도됨)이더라도 단위 간 기존의 차이와 상관된다면 무작위 배정에 준하는 변이를 생성하지 못할 수 있으며 어떤 의미에서 무작위 배정에 준하는 변이를 생성하더라도 노출된 단위와 노출되지 않은 단위가 매우 다르다면 비교 가능한 집단을 제공하지 못할 수 있다. 자연 실험 논문을 읽을 때가 세 가지 질문을 순서대로 던지라.
 
-
 #### 경제학 및 마케팅에서의 자연 실험 사례
 
 네 가지 예시는 자연 실험이 발생하는 다양한 환경과 각각이 진정으로 무작위 배정에 준한다는 것을 논증하기 위해 얼마나 많은 노력이 들어가는지를 잘 보여준다.
 
-현대 실증 경제학에서 가장 유명한 사례는 최저임금과 고용에 관한 card1993minimum 의 연구이다. 뉴저지주는 1992년에 최저임금을 인상한 반면 인접한 펜실베이니아주는 인상하지 않았다. 두 주의 패스트푸드 노동 시장은 그 시점까지 평행하게 움직이고 있었으므로, 이 정책 변화는 유용한 비교를 제공했다: 정책 발효 후 뉴저지의 고용은 펜실베이니아에 비해 어떻게 변화했는가? 이 논문의 핵심적인 방법론적 기여는 비교 가능성 질문을 진지하게 다루어, 펜실베이니아가 인상이 없었을 경우 뉴저지가 겪었을 상황에 대한 신뢰할 수 있는 반사실 역할을 했음을 데이터로 논증한 점이었다. 동일한 DiD 논리가 이후 수백 편의 정책 평가 연구의 기초가 되었다.
+현대 실증 경제학에서 가장 유명한 사례는 최저임금과 고용에 관한 card1993minimum 의 연구이다. 뉴저지주는 1992년에 최저임금을 인상한 반면 인접한 펜실베이니아주는 인상하지 않았다. 두 주의 패스트푸드 노동 시장은 그 시점까지 평행하게 움직이고 있었으므로 이 정책 변화는 유용한 비교를 제공했다: 정책 발효 후 뉴저지의 고용은 펜실베이니아에 비해 어떻게 변화했는가? 이 논문의 핵심적인 방법론적 기여는 비교 가능성 질문을 진지하게 다루어, 펜실베이니아가 인상이 없었을 경우 뉴저지가 겪었을 상황에 대한 신뢰할 수 있는 반사실 역할을 했음을 데이터로 논증한 점이었다. 동일한 DiD 논리가 이후 수백 편의 정책 평가 연구의 기초가 되었다.
 
 두 번째 범주는 광고 또는 제품 금지 조치를 포함한다. 한 국가(또는 주, 도시)가 담배, 주류, 가공식품 광고를 금지하고 비교 가능한 이웃 지역은 금지하지 않을 때, 법적 노출의 급격한 분기를 활용하여 규저자가 매출, 유병률, 또는 소비에 미치는 인과 효과를 추정할 수 있다. 설계의 신뢰성은 금지 조치가 기저자의 소비 추세와 무관한 이유로 통과되었는지에 달려 있다: 특정 제품의 소비가 이미 감소하고 있던 관할 구역이 금지 조치를 통과시킬 가능성도 더 높다면, 설계는 정책 효과와 정책을 촉발한 추세를 혼동하게 된다.
 
@@ -33440,7 +32692,6 @@ ATO는 두 가지 환경에서 자연스럽게 활용된다. 첫 번째는 자�
 네 번째 범주는 정원 초과 학교나 프로그램에 대한 추첨 기반 입학 배정(Lottery-based admissions)이다. 지원자가 무작위 추첨으로 선발되기 때문에 추첨 자체가 연구자가 설계할 필요가 없었던 무작위화를 구성한다. 차터 스쿨, 마그넷 프로그램, 영재 트랙에 대한 연구들은 이러한 추첨을 활용하여 이후의 시험 점수, 대학 진학, 소득에 미치는 인과 효과를 추정해 왔다. 설계의 깔끔함은 추첨이 진정으로 무작위였는지, 당첨자의 실제 참여율이 추론을 뒷받침할 만큼 높은지, 그리고 낙첨자가 다른 경로를 통해 유사한 프로그램에 체계적으로 접근할 수 없었는지에 달려 있다.
 
 이 모든 예시는 동일한 구조적 접근을 보여준다: 세상이 제공한 변이를 찾고 그것이 무작위 배정에 준함을 논증하며 연구자가 달리 실행할 수 없었을 비교의 설계 뼈대로 활용하는 것이다.
-
 
 자연 실험이 중요한 이유
 
@@ -33451,7 +32702,6 @@ ATO는 두 가지 환경에서 자연스럽게 활용된다. 첫 번째는 자�
 별개로 점점 더 널리 인식되고 있는 우려는 동일한 자연 실험의 다수 연구 간 재사용(Reuse of the same natural experiment)이다. 동일한 법원 판결, 동일한 추첨, 동일한 규제 변화가 서로 다른 결과를 조사하는 수십, 수백 편의 논문을 뒷받침할 수 있다. 그러면 전체 연구 생태계는 엄청나게 많은 가설이 검정된 단일 데이터셋과 유사해지며 표준 $p$-값은 문헌이 이를 깨닫기 훨씬 전에 명목적 의미를 상실한다. 최근의 시뮬레이션 연구는 이를 수치로 증명하였으며 그 수치는 응용 실증 연구자에게 경종을 울릴 만한다.
 
 선택 편향, 잔여 교란, 다중 검정 팽창은 현대 자연 실험 연구를 형성하는 세 가지 도전 과제이다. 앞의 두 가지는 신중한 설계와 이어지는 장들의 방법론을 통해 해결된다. 세 번째는 다음 소절의 초점이다.
-
 
 동일한 자연 실험의 재사용 문제
 
@@ -33478,7 +32728,6 @@ $\alpha = 0.05$이고 $m = 20$일 때, 이는 $1 - (0.95)^{20} \approx 0.64$가 
 세 번째는 동일한 자연 실험이 시간에 걸쳐 결과를 생성할 때 발생하는 순차적 검정(Sequential testing)이다. 각 새로운 분석은 사실상 동일한 가설 모집단에 대한 중간 점검(Interim look)에 해당하며 표준 $p$-값은 연구자가 결과를 계속 훔쳐보았다는 사실을 조정하지 않는다. 임상 시험 모니터링을 위해 개발된 보정법이 여기에도 적용될 수 있지만 관찰 연구에서는 거의 적용되지 않고 있다.
 
 세 경우 모두에 대한 해결책은 사전에 적절한 다중 검정 보정을 적용하고 결과를 확인하기 전에 이를 선택하며 원시 $p$-값과 함께 보정된 $p$-값을 보고하는 것이다. 사전에 명시되지 않은 보정은 무용지물에 가깝지만 사전에 명시된 보정은 가장 경제적인 신뢰성 확보 방안 중 하나이다.
-
 
 #### 해결책: 다중 검정 보정
 
@@ -33518,28 +32767,27 @@ FDR 절차는 기각된 가설 중 허위 발견의 기대 비율을 제한하�
 
 긴 방법론적 논의 대신 방어 가능한 기본값을 원하는 실무 연구자를 위해 heath2023reusing (p. 2356)은 표 AI에서 경험적 임계값을 제공한다; 이러한 임계값을 Romano-Wolf 또는 BH 절차와 결합하는 것은 대부분의 자연 실험 환경에서 현명한 출발점이다.
 
-
 ##### 구현
 
 본 파트에서 가장 유용한 두 가지 보정법인 `wildrwolf`를 통한 Romano-Wolf 보정과 `multtest`를 통한 광범위한 보정 절차들의 동작 방식을 작은 예제로 살펴본다.
 
 ```r
-## 필수 패키지 설치
-## install.packages("fixest")
-## install.packages("wildrwolf")
+# 필수 패키지 설치
+# install.packages("fixest")
+# install.packages("wildrwolf")
 
 library(fixest)
 library(wildrwolf)
 
-## 예제 데이터 로드
+# 예제 데이터 로드
 data(iris)
 
-## 다중 회귀 모델 적합
+# 다중 회귀 모델 적합
 fit1 <- feols(Sepal.Width ~ Sepal.Length, data = iris)
 fit2 <- feols(Petal.Length ~ Sepal.Length, data = iris)
 fit3 <- feols(Petal.Width ~ Sepal.Length, data = iris)
 
-## Romano-Wolf 단계별 보정 적용
+# Romano-Wolf 단계별 보정 적용
 res <- rwolf(
   models = list(fit1, fit2, fit3),
   param = "Sepal.Length",
@@ -33554,12 +32802,12 @@ res
 더 넓은 다중 검정 메뉴(Bonferroni, Holm, Hochberg, Šidák, BH, BY, adaptive BH, two-stage BH)의 경우 Bioconductor `multtest` 패키지를 통해 한 번의 호출로 구현할 수 있다.
 
 ```r
-## 필요한 경우 패키지 설치
-## BiocManager::install("multtest")
+# 필요한 경우 패키지 설치
+# BiocManager::install("multtest")
 
 library(multtest)
 
-## 다양한 다중 보정 절차 정의
+# 다양한 다중 보정 절차 정의
 procs <-
     c("Bonferroni",
       "Holm",
@@ -33571,18 +32819,17 @@ procs <-
       "ABH",
       "TSBH")
 
-## 시연을 위한 무작위 p-값 생성
+# 시연을 위한 무작위 p-값 생성
 p_values <- runif(10)
 
-## 다중 검정 보정 적용
+# 다중 검정 보정 적용
 adj_pvals <- mt.rawp2adjp(p_values, procs)
 
-## 읽기 쉬운 형태로 결과 출력
+# 읽기 쉬운 형태로 결과 출력
 adj_pvals |> causalverse::nice_tab()
 
-## adj_pvals$adjp
+# adj_pvals$adjp
 ```
-
 
 ### 설계 기반 vs. 모델 기반 접근법
 
@@ -33593,10 +32840,10 @@ adj_pvals |> causalverse::nice_tab()
 그림은이 연속선상에 가장 일반적인 준실험 방법론들을 배치한다.
 
 ```r
-## 필수 패키지 로드
+# 필수 패키지 로드
 library(ggplot2)
 
-## 방법론 및 스펙트럼 상의 위치 데이터프레임 생성
+# 방법론 및 스펙트럼 상의 위치 데이터프레임 생성
 methods <- data.frame(
     Method = c(
         "RCT (기준 벤치마크)",
@@ -33615,7 +32862,7 @@ methods <- data.frame(
     Position = c(0.0, 0.1, 0.2, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.65, 0.75, 0.9)
 )
 
-## 플롯 생성
+# 플롯 생성
 ggplot(methods, aes(x = Position, y = 1)) +
   geom_hline(yintercept = 1, color = "black", size = 1) +  # 스펙트럼 선
   geom_point(color = "blue", size = 4) +  # 점으로 방법론 표시
@@ -33649,12 +32896,11 @@ ggplot(methods, aes(x = Position, y = 1)) +
 | 대표 예시 | RCT, 자연 실험, RD, DiD | 구조 모델, 성향점수 매칭(PSM) |
 | 장점 | 투명함, 사양 오류에 로버스트함 | 설계가 불가능할 때 유용함 |
 | 단점 | 제한된 일반화 가능성, 맥락 특이적임 | 가정에 민감함 |
-: 두 관점의 비교. 
+: 두 관점의 비교.
 
 두 흐름은 상호보완적이며 많은 실증 프로젝트가 두 요소의 결합을 포함한다. 예를 들어 정책 질문이 설계가 식별하는 모집단을 넘어설 때 설계 기반 추정치를 모델 기반 외삽으로 보완할 수 있으며 무시가능성 가정을 완화하기 위해 모델 기반 프레임워크에 부분적인 설계 특징(준무작위 시프터, 패널 차분)을 보완할 수 있다. 표 10 는 해석에 가장 큰 영향을 미치는 차원들(의존하는 가정의 유형, 강점과 약점, 대표적인 연구 유형)을 따라 두 관점의 대조를 보여준다.
 
-
-#### 설계 기반 관점 
+#### 설계 기반 관점
 
 설계 기반 관점은 세상에 대한 질문(*여기서 진정으로 무작위 배정에 준하는 처치 변이는 무엇인가?*)으로 시작하여 종종 제도적 세부사항에 대한 긴 탐색을 거쳐 주로 그 변이에 식별의 기초를 둔 모델로 끝을 맺는다. 설계가 보다 정교한 모델이 시도해야 했을 작업을 이미 수행했기 때문에 모델 자체는 종종 매우 단순하다. 표 11 는 본 파트에서 설계에 가장 크게 의존하는 방법론들을 요약한다.
 
@@ -33667,10 +32913,9 @@ ggplot(methods, aes(x = Position, y = 1)) +
 | 사건 연구 (Event Studies) | 이벤트가 시간에 따라 결과를 어떻게 변화시키는지 측정함. | 평행 사전 추세, 사전 기대 효과 없음. | 블랙 프라이데이 매출, 주가 반응. |
 | 매칭 방법론 (Matching) | 유사한 처치 단위와 미처치 단위를 매칭함. | 관찰 변수에 기반한 선택, 공통 지지. | 광고 노출 vs 비노출, 교육과 소득. |
 | 도구 변수 (IV) | 무작위화를 모방하기 위해 외생 변수를 사용함. | 도구 변수의 관련성, 결과에 직접 영향 불가(배제성). | 광고 노출의 IV로서의 광고 규제, 추첨 기반 대학 입학. |
-: 설계 기반 인과추론 방법론 요약. 
+: 설계 기반 인과추론 방법론 요약.
 
-
-#### 모델 기반 관점 
+#### 모델 기반 관점
 
 모델 기반 관점은 어떠한 설계도 도움을 주지 못할 때 선택하는 방법이다. 기준점도 없고 정책 충격도 없으며 도구 변수도 없다; 보유한 것은 풍부한 공변량을 가진 관찰 데이터와 답이 필요한 질문뿐이다. 전략은 변수 간의 관계를 명시적으로 지정하고 모델을 사용하여 교란을 통제하며 그에 따른 반사실로부터 처치 효과를 읽어내는 것이다. 표 12 는 실무에서 자주 사용되는 네 가지 모델 기반 방법론 군과 각각이 기초하는 핵심 가정, 그리고 마케팅이나 경제학의 대표적인 예시를 요약한다.
 
@@ -33694,11 +32939,11 @@ ggplot(methods, aes(x = Position, y = 1)) +
 | 구조적 인과 모델 (SCMs) / DAGs | 방향성 비순환 그래프(DAG)를 사용하여 인과 관계를 명시함. | 올바른 인과 구조, 누락된 경로 없음. | 고객 이탈 예측, 가격 책정이 매출에 미치는 영향. |
 | 공변량 조정 (회귀 기반 접근법) | 교란 변수를 통제하기 위해 회귀분석을 사용함. | 선형 또는 비선형 함수 형태가 올바르게 지정됨. | 온라인 광고가 매출에 미치는 영향 추정. |
 | 인과추론을 위한 머신러닝 | 처치 효과를 추정하기 위해 ML 알고리즘(Causal Forest, BART 등)을 사용함. | 데이터 주도 방식이 복잡한 관계를 포착할 수 있다고 가정. | 개인화된 마케팅 캠페인, 대출 연체율 예측. |
-: 모델 기반 인과추론 방법론 요약. 
+: 모델 기반 인과추론 방법론 요약.
 
 ##### 성향점수 매칭 및 가중치 부여
 
-성향점수 방법은 처치 단위와 미처치 단위 간의 공변량을 균형화하는 고차원 문제를 1차원 문제로 축소한다. 성향점수 $e(X) = P(Z = 1 \mid X)$를 추정하고(주로 로지스틱 회귀를 사용하지만 그래디언트 부스팅 트리와 랜덤 포레스트의 사용도 증가하고 있음), 해당 점수를 기준으로 단위를 매칭, 가중치 부여, 또는 층화하여 결과적인 비교가 무작위 시험과 유사해지도록 만든다. 동일한 처치 확률을 가진 두 단위는 기댓값 기준으로 교환 가능해야 하므로, 성향점수 층 내에서의 비교는 관찰된 공변량으로 인한 교란을 제거한다는 직관이다.
+성향점수 방법은 처치 단위와 미처치 단위 간의 공변량을 균형화하는 고차원 문제를 1차원 문제로 축소한다. 성향점수 $e(X) = P(Z = 1 \mid X)$를 추정하고(주로 로지스틱 회귀를 사용하지만 그래디언트 부스팅 트리와 랜덤 포레스트의 사용도 증가하고 있음), 해당 점수를 기준으로 단위를 매칭, 가중치 부여, 또는 층화하여 결과적인 비교가 무작위 시험과 유사해지도록 만든다. 동일한 처치 확률을 가진 두 단위는 기댓값 기준으로 교환 가능해야 하므로 성향점수 층 내에서의 비교는 관찰된 공변량으로 인한 교란을 제거한다는 직관이다.
 
 이 방법의 식별은 두 가지 가정에 기초한다. 성향점수 모델의 올바른 지정: 모델이 관련 공변량을 누락하거나 잘못된 함수 형태를 부과하면 성향점수가 배정 과정을 올바르게 포착하지 못하여 결과적인 균형은 착각에 불과하게 된다. 무시가능성: 모든 관련 교란요인이 관찰되고 포함되어야 한다. 두 가정 모두 앞선 조건부 무시가능성 논의에서 익숙한 것이며 성향점수 방법이 모델 기반인 이유다. 전체 식별이 모델링 선택과 무관한 설계 특징이 아니라 모델이 올바르다는 점에 의존하기 때문이다.
 
@@ -33747,10 +32992,9 @@ ML 기반 인과 추정량이 모델 기반인 이유는 이전 방법들과 동
 | 교란요인 통제 | 부분적으로 설계를 통해 통제함 (예: RD의 기준점 활용). | 전적으로 공변량 통제를 통해 수행함. |
 | 비관찰 교란요인 처리 | 종종 설계 가정을 통해 처리됨. | 무시가능성(비관찰 교란 없음)을 가정함. |
 | 대표 예시 | RD, DiD, IV, 합성 통제(SC). | PSM, DAGs, 회귀 기반, ML 기반 인과추론. |
-: 모델 기반 vs. 설계 기반 인과추론의 주요 차이점. 
+: 모델 기반 vs. 설계 기반 인과추론의 주요 차이점.
 
-
-### 본 파트에서 사용되는 표기법 
+### 본 파트에서 사용되는 표기법
 
 본 파트의 장들 전반에 걸쳐 다음 표기법이 일관되게 사용된다(표 14). 개별 장에서는 필요한 경우 첨자(예: 시간 $t$, 그룹 $g$)를 추가할 수 있다.
 
@@ -33768,7 +33012,7 @@ ML 기반 인과 추정량이 모델 기반인 이유는 이전 방법들과 동
 | $\alpha_i$, $\lambda_t$ | 단위 및 시간 고정효과 (Fixed effects) |
 | $c$ | RD 설계에서의 기준점 값 (Cutoff value) |
 | $\beta$, $\tau$ | 관심 있는 추정 대상 (처치 효과) |
-: 준실험 파트 전반의 표기 규약. 
+: 준실험 파트 전반의 표기 규약.
 
 #### 본 파트에서 사용되는 주요 추정 대상 약어
 
@@ -33779,8 +33023,7 @@ ML 기반 인과 추정량이 모델 기반인 이유는 이전 방법들과 동
 - CATE, 조건부 평균 처치 효과 (Conditional ATE): $E[Y_i(1) - Y_i(0) \mid X_i = x]$
 - QTT / QTE, 분위수 처치 효과 (처치 집단에 대해): 주어진 $\theta$에서 $Y(1)$과 $Y(0)$ 분위수의 차이
 
-
-### 방법론 선택: 의사결정 프레임워크 
+### 방법론 선택: 의사결정 프레임워크
 
 단 하나의 준실험 방법론이 다른 모든 방법론을 압도하지는 않는다. 올바른 선택은 데이터의 구조, 처치의 특성, 그리고 연구자가 방어하고자 하는 식별 가정에 달려 있다. 표 15 은 본 파트에서 소개된 방법론들을 대략적인 식별 신뢰성 순서로 일반적인 연구 환경과 매칭한다.
 
@@ -33799,7 +33042,7 @@ ML 기반 인과 추정량이 모델 기반인 이유는 이전 방법들과 동
 | 내생적 처치; 외생적 시프터(Shifter) 활용 가능 | 도구 변수 (IV) | 관련성 + 배제성 + 독립성 (LATE를 위한 단조성) | 제 도구변수 장 |
 | 내생적 처치; 의사결정자(판사, 심사관, 담당자)의 준무작위 배정 | 심사관 설계 (Examiner Design) | 무작위에 준하는 심사관 + 배제성 + 관대함의 단조성 | 의사결정자 IV |
 | 관찰 데이터; 풍부한 공변량; 관찰 변수에 기반한 선택이 타당함 | 매칭 (Matching) (주로 사전 처리 단계) | 조건부 독립성 + 공통 지지 | 제 매칭 방법 장 |
-: 연구 환경과 방법론을 매칭하는 의사결정 프레임워크. 
+: 연구 환경과 방법론을 매칭하는 의사결정 프레임워크.
 
 표를 관통하는 몇 가지 설계 원칙이 있으며 방법론 선택이 문제될 때마다 염두에 둘 가치가 있다.
 
@@ -33807,7 +33050,7 @@ ML 기반 인과 추정량이 모델 기반인 이유는 이전 방법들과 동
 
 - 방법론들은 경쟁하기보다 결합되는 경우가 많다. 매칭은 DiD나 IV를 적용하기 전 데이터를 사전 처리하는 데 자주 사용된다; 사건 연구 플롯은 DiD나 RD의 동적 효과를 시각화한다; 민감도 분석(로젠바움 경계 또는 HonestDiD 등)은 검증 불가능한 가정에 의존하는 모든 설계에 수반되어야 한다. 깔끔한 논문은 단 하나의 도구만을 사용하는 경우가 드물다. 올바른 조합을 사용하고 어떤 도구가 어떤 역할을 수행하는지 정직하게 밝힌다.
 
-- 데이터 구조가 선택을 통제하도록 하라. 시차 처치 도입은 정적인 이원 고정효과(TWFE) 대신 시차 도입을 위한 최신 추정량을 요구하고, 단일 처치 단위는 DiD를 배제하고 합성 통제를 가리키며 분포적 질문은 변화 속의 변화(CiC)를 가리키고, 표준 임계값 미만의 1단계 F 통계량은 표준 2SLS 대신 약한 도구 변수 로버스트 추론을 요구한다.
+- 데이터 구조가 선택을 통제하도록 하라. 시차 처치 도입은 정적인 이원 고정효과(TWFE) 대신 시차 도입을 위한 최신 추정량을 요구하고 단일 처치 단위는 DiD를 배제하고 합성 통제를 가리키며 분포적 질문은 변화 속의 변화(CiC)를 가리키고 표준 임계값 미만의 1단계 F 통계량은 표준 2SLS 대신 약한 도구 변수 로버스트 추론을 요구한다.
 
 - 추정 대상(Estimand)을 정책 질문에 맞추라. 순응자에 대한 LATE, 처치 집단에 대한 ATT, 기준점에서의 ATE, 또는 중첩 모집단에 대한 ATO는 모두 서로 다른 질문에 답한다. 의사결정자가 실제로 필요로 하는 추정 대상을 제공하는 설계를 선택하고 이를 "전체" 효과로 포장하지 말고 명시적으로 보고하라.
 
@@ -33819,8 +33062,7 @@ ML 기반 인과 추정량이 모델 기반인 이유는 이전 방법들과 동
 <!-- Chapter: 27-regression-discontinuity.Rmd -->
 <!-- ========================================= -->
 
-
-## 회귀 불연속 
+## 회귀 불연속
 
 무작위 실험을 시행하기 어렵거나 비윤리적이거나 비용이 지나치게 많이 드는 경우, 인과 추론에는 창의적인 접근이 필요하다. 이런 상황에서 연구자들은 특정 가정하에 무작위 실험의 구조를 모방하는 준실험 설계를 활용한다. 그중 가장 설득력 있고 엄밀한 방법의 하나가 회귀 불연속(Regression Discontinuity, RD) 설계다. 이는 겉보기에는 임의적인 정책 규칙을 인과효과를 추정할 기회로 바꾸는 방법이다.
 
@@ -33839,7 +33081,6 @@ RD 설계에는 두 가지 기본 유형이 있다.
 어느 경우든 핵심 특징은 연속형 점수에 기반한 처치 배정 규칙의 불연속이다. 이 점수는 흔히 실행변수(running variable), 강제변수(forcing variable) 또는 배정변수(assignment variable)라고 부른다.
 
 회귀 불연속은 특히 처치 배정 규칙이 엄격하고 알려져 있을 때, 강력하면서도 직관적인 인과 추론 방법을 제공한다. 다음 절에서는 RD 설계의 형식적 틀을 전개하고 타당성을 뒷받침하는 핵심 가정을 살펴보며 이 방법을 실제 비즈니스 및 정책 문제에 적용한다.
-
 
 ### 개념적 틀
 
@@ -33860,7 +33101,6 @@ RD는 고립된 방법이 아니다. 다른 여러 인과 추론 틀과 개념�
 - 도구변수: RD는 구조적 IV 모형 (angrist1999using)의 특수한 경우로 구성할 수 있다. 이때 실행변수는 기준값에서 처치에 외생적 변이를 유발한다.
 - 매칭 방법: RD는 매우 표적화된 매칭 형태(단일 기준값의 바로 위·아래 단위들을 매칭)와 유사하다 (heckman1999economics).
 - 중단 시계열(ITS): 실행변수가 정밀하게 측정된 연속형 변수라면 RD가 ITS보다 우수하다. 그러나 자료가 매우 이산적이거나 시간적으로 집계된 경우(예: 분기별 매출 또는 연간 범죄율)에는 ITS가 더 적합할 수 있다. 반면 자료가 조밀하거나 사실상 연속적이라면 RD가 더 정밀하고 방어 가능한 설계를 제공한다.
-
 
 ### 회귀 불연속 설계의 유형
 
@@ -33888,8 +33128,6 @@ RD는 모든 상황에 그대로 적용할 수 있는 만능 방법이 아니다
  - 적용: 알려진 시점에 시작되는 개입의 즉각적인 영향을 평가한다.
  - 주의: 시간 추세는 다른 사건과 교란되는 경우가 많으므로 개입 전후 추세를 신중하게 모형화해야 한다.
 
-
-
 이 대표 유형을 넘어 응용 연구에서는 원래의 틀이 예상하지 못한 설정에도 RD를 적용해 왔다. 하위집단별 기준값을 갖는 정책, 여러 점수로 공동 결정되는 처치, 지리적 경계, 시간이 지나며 효과가 나타나는 처치, 그리고 실행변수에 따라 지시변수 상태가 아니라 강도가 달라지는 용량-반응 설정이 그 예다. 다음 목록은 이러한 확장을 자주 접하는 순서로 살펴본다. 각 확장은 불연속 근처 단위들을 비교한다는 RD의 핵심 논리를 유지하지만 기준값 통합, 2차원 점수 공간에서의 경계 정의, 지연효과 모형화 같은 설계 선택을 도입하므로 분석가가 이를 명시적으로 정당화해야 한다. 기본적인 Sharp-Fuzzy 선택을 마친 뒤 아래 항목을 선택지 목록으로 활용하라.
 
 - 다중 기준값:
@@ -33908,10 +33146,9 @@ RD는 모든 상황에 그대로 적용할 수 있는 만능 방법이 아니다
  - 정의: 이진 처치 대신 단위가 실행변수에 따라 서로 다른 처치 강도를 받고 관심 대상은 기준값에서의 단일 대비가 아니라 용량-반응 곡선이다.
  - 예: 고객 참여도 점수에 따라 점진적으로 증가하는 광고 노출, 가구의 소득이 자격 기준보다 얼마나 낮은지에 따라 금액이 조정되는 소득심사형 이전급여.
 
+#### RD 타당성 가정
 
-#### RD 타당성 가정 
-
-분석가가 어떤 변형을 선택하든 RD 식별은 국소 무작위화 해석을 정당화하는 몇 가지 조건에 의존한다. 다음 네 가정은 하나의 일관된 이야기로 읽는 것이 좋다. 배정은 실행변수에만 의존해야 하고, 잠재적 결과의 조건부 기댓값은 처치와 무관한 이유로 기준값에서 점프해서는 안 되며 기준값 자체는 단위에 대해 외생적이어야 하고, 결과의 다른 결정요인들은 경계를 가로질러 매끄러워야 한다. 이 조건 중 하나라도 실패하면 기준값의 불연속은 처치효과와 그곳에서 변하는 다른 요인을 뒤섞게 되고 신뢰할 수 있는 추론은 무너진다.
+분석가가 어떤 변형을 선택하든 RD 식별은 국소 무작위화 해석을 정당화하는 몇 가지 조건에 의존한다. 다음 네 가정은 하나의 일관된 이야기로 읽는 것이 좋다. 배정은 실행변수에만 의존해야 하고 잠재적 결과의 조건부 기댓값은 처치와 무관한 이유로 기준값에서 점프해서는 안 되며 기준값 자체는 단위에 대해 외생적이어야 하고 결과의 다른 결정요인들은 경계를 가로질러 매끄러워야 한다. 이 조건 중 하나라도 실패하면 기준값의 불연속은 처치효과와 그곳에서 변하는 다른 요인을 뒤섞게 되고 신뢰할 수 있는 추론은 무너진다.
 
 1. 독립적 배정: 처치는 오로지 실행변수에 근거하여 배정된다.
 
@@ -33932,8 +33169,7 @@ RD는 모든 상황에 그대로 적용할 수 있는 만능 방법이 아니다
 | 공변량 연속성 위반 | 처치 이외의 다른 변수가 기준값에서 불연속을 보이면 추정효과가 편향될 수 있다. | 처치 전 공변량에 대해 균형 검정을 실시한다. |
 | 다중 불연속 | 여러 기준값 효과가 존재하면 식별이 더 어려워진다. | 대안적 모형 설정으로 강건성 검토를 수행한다. |
 | 실행변수 조작 | 연구 대상자가 처치를 받기 위해 $X_i$를 조작할 수 있다(예: 시험 점수에서의 전략적 행동). | $X_i$ 분포의 불연속을 확인하기 위해 McCrary 밀도 검정을 실시한다. |
-: RD 타당성에 대한 위협. 
-
+: RD 타당성에 대한 위협.
 
 ### 모형 추정 전략
 
@@ -34016,7 +33252,7 @@ $$
 
 모범 사례: 여러 모형 설정을 사용하여 결과의 일관성을 확인하라.
 
-#### 비선형성과 불연속의 구분 
+#### 비선형성과 불연속의 구분
 
 RD 설계에서 가장 중요한 추론 위험은 매끄러운 비선형 추세를 인과적 점프로 착각하는 것이다. 기준값 양쪽에 선형 적합을 강제한 회귀는 기준값에서 실제로 아무 일도 일어나지 않더라도 참된 관계가 휘어 있으면 불연속을 보고한다. 그림은 세 경우를 대비한다. 처음 두 경우는 진정한 불연속을 보이며 하나는 선형 추세이고 다른 하나는 비선형 추세로 양쪽을 실제 점프가 나눈다. 세 번째는 점프가 전혀 없는 하나의 매끄러운 3차 관계를 보이지만 양쪽에 순진한 선형 적합을 적용하면(점선 구간) 곡률만으로 겉보기 간격이 만들어진다.
 
@@ -34070,10 +33306,9 @@ ggplot(rd_cases, aes(x, y)) +
 
 이 실수를 막는 방법은 두 가지다. 첫째, 곡률을 흡수할 만큼 유연한 다항 회귀나 국소 회귀를 적합하여 비선형성을 직접 모형화하되, 선택한 차수는 판단의 문제이므로 민감도 분석을 수행해야 한다 (gelman2019high). 둘째, 어떤 매끄러운 함수든 근사적으로 선형이 되는 기준값 근처의 관측치로 구간을 좁혀, 국소 선형 적합이 곡률을 점프와 혼동할 가능성을 낮추는 것이다. 두 전략은 서로를 보강한다. 유연한 전역 적합과 좁은 국소 적합 모두에서 살아남는 결과가 특정 함수형에 의존하는 결과보다 훨씬 신뢰할 만하다.
 
-
 ### 형식적 정의
 
-직관을 살펴보았으므로, 이저자가 장 전체에서 사용할 표기법을 명확히 하자. 기억해야 할 대상은 간단하다. 처치를 결정하는 연속형 점수, 고정된 기준값, 그리고 단위가 처치를 받았는지를 나타내는 지시변수다.
+직관을 살펴보았으므로 이저자가 장 전체에서 사용할 표기법을 명확히 하자. 기억해야 할 대상은 간단하다. 처치를 결정하는 연속형 점수, 고정된 기준값, 그리고 단위가 처치를 받았는지를 나타내는 지시변수다.
 
 $X_i$를 실행변수, $c$를 기준값, $D_i$를 처치 지시변수라고 하자.
 
@@ -34109,7 +33344,6 @@ $$ \begin{aligned} \alpha_{LR} &= E[Y_{1i} - Y_{0i}|X_i \in W] \\ &= \frac{1}{N_
 
 RD 추정치는 국소적이므로 전체 모집단에 일반화되지 않을 수 있다. 그러나 많은 응용에서는 외적 타당성보다 내적 타당성이 주된 관심사다.
 
-
 ### 추정과 추론
 
 #### 국소 무작위화 기반 접근법
@@ -34134,8 +33368,7 @@ RD 추정치는 국소적이므로 전체 모집단에 일반화되지 않을 �
 - (Fisher) 무작위화 추론
 - (Neyman) 설계 기반 방법
 
-
-#### 연속성 기반 접근법 
+#### 연속성 기반 접근법
 
 국소 다항 회귀 방법이라고도 하는이 접근법은 기준값 주변에 다항 모형을 국소적으로 적합하여 처치효과를 추정한다. 전역 다항 회귀는 다음과 같은 문제 때문에 권장되지 않는다.
 
@@ -34152,10 +33385,9 @@ RD 추정치는 국소적이므로 전체 모집단에 일반화되지 않을 �
 
 이 방법은 추정을 국소적으로 유지하여 기준값에서의 처치효과를 정확히 포착한다.
 
-
 ### 모형 설정 검토
 
-RD 설계의 성패는 자료에서 가정이 실제로 성립하는지에 달려 있으므로, 신뢰할 수 있는 적용에서는 여러 설정 검토를 수행해야 한다. 가장 중요한 것은 조작·정렬 검토다. 단위가 스스로 기준값을 넘나들 수 있다면 설계는 무너지고 대역폭을 아무리 조정해도 이를 구할 수 없다. 다음은 균형 검토다. 기초 공변량의 불연속은 정책 이외의 무언가가 기준값에서 변한다는 뜻이기 때문이다. 그 밖의 검토인 가짜 기준값에서의 위약 검정, 대역폭 선택에 대한 강건성, 조작을 배제할 수 없을 때의 부분식별 구간은 관문이라기보다 확인적 증거로 해석하는 것이 적절하다.
+RD 설계의 성패는 자료에서 가정이 실제로 성립하는지에 달려 있으므로 신뢰할 수 있는 적용에서는 여러 설정 검토를 수행해야 한다. 가장 중요한 것은 조작·정렬 검토다. 단위가 스스로 기준값을 넘나들 수 있다면 설계는 무너지고 대역폭을 아무리 조정해도 이를 구할 수 없다. 다음은 균형 검토다. 기초 공변량의 불연속은 정책 이외의 무언가가 기준값에서 변한다는 뜻이기 때문이다. 그 밖의 검토인 가짜 기준값에서의 위약 검정, 대역폭 선택에 대한 강건성, 조작을 배제할 수 없을 때의 부분식별 구간은 관문이라기보다 확인적 증거로 해석하는 것이 적절하다.
 
 1. 균형 검토
 2. 정렬, 뭉침 및 조작
@@ -34163,16 +33395,14 @@ RD 설계의 성패는 자료에서 가정이 실제로 성립하는지에 달�
 4. 대역폭 선택에 대한 민감도
 5. 조작에 강건한 회귀 불연속 구간
 
-
-#### 균형 검토 
+#### 균형 검토
 
 평균 공변량의 불연속 검토라고도 하는이 검정은 처치의 영향을 받지 않아야 하는 공변량이 기준값에서 불연속을 보이는지 살펴본다.
 
 - 귀무가설($H_0$): 의사 결과(즉, 처치의 영향을 받지 않아야 하는 결과)에 대한 공변량의 평균 효과가 0이다.
 - 기각되면 RD 설계에 심각한 의문이 제기되므로 강력한 정당화가 필요하다.
 
-
-#### 정렬, 뭉침 및 조작 
+#### 정렬, 뭉침 및 조작
 
 강제변수 분포의 불연속 검토라고도 하는이 검정은 연구 대상자가 처치에 들어가거나 빠지기 위해 실행변수를 조작하는지 탐지한다.
 
@@ -34189,7 +33419,7 @@ RD에서는 실행변수에 조작이 없다고 가정한다. 그러나 기업�
 
 - 표준 RD 틀에서는 관측 분포와 반사실적(조작이 없는) 분포가 같다고 가정하여 조작이 없음을 전제하므로가 단계가 불필요하다.
 
-##### McCrary 정렬 검정 
+##### McCrary 정렬 검정
 
 널리 사용되는 형식적 검정은 McCrary 밀도 검정(mccrary2008manipulation)이며 이후 cattaneo2019practical이 이를 개선했다.
 
@@ -34226,7 +33456,6 @@ RD에서는 실행변수에 조작이 없다고 가정한다. 그러나 기업�
 
 뭉침 검정에서 조작이 탐지되지 않으면 위약 검정으로 진행한다.
 
-
 ##### McCrary 밀도 검정(강제변수의 불연속)
 
 ```r
@@ -34238,7 +33467,7 @@ set.seed(1)
 그림은 불연속이 없는 시뮬레이션 자료를 보여 준다.
 
 ```r
-## Simulated data without discontinuity
+# Simulated data without discontinuity
 x <- runif(100, -1, 1)
 DCdensity(x, 0)  # No discontinuity
 ```
@@ -34246,7 +33475,7 @@ DCdensity(x, 0)  # No discontinuity
 그림은 불연속이 있는 시뮬레이션 자료를 보여 준다.
 
 ```r
-## Simulated data with discontinuity
+# Simulated data with discontinuity
 x <- runif(1000, -1, 1)
 x <- x + 2 * (runif(1000, -1, 1) > 0 & x < 0)
 DCdensity(x, 0)  # Discontinuity detected
@@ -34257,16 +33486,16 @@ DCdensity(x, 0)  # Discontinuity detected
 ```r
 library(rddensity)
 
-## Simulated continuous density
+# Simulated continuous density
 set.seed(1)
 x   <- rnorm(100, mean = -0.5)
 rdd <- rddensity(X = x, vce = "jackknife")
 summary(rdd)
 
-## Plot requires customization (refer to package documentation)
-## rdplotdensity(rdd, x,
-## xlabel = "Running Variable",
-## ylabel = "Density")
+# Plot requires customization (refer to package documentation)
+# rdplotdensity(rdd, x,
+# xlabel = "Running Variable",
+# ylabel = "Density")
 ```
 
 #### 위약 검정
@@ -34304,7 +33533,6 @@ $$
 
 여러 공변량 $Z_i$를 동시에 검정할 때는 결합분포를 시뮬레이션하여 다중 비교로 인한 위양성을 피할 수 있다. 공변량이 독립적이라면이 단계가 불필요하지만 실제로 그런 독립성은 드물다.
 
-
 대역폭 선택에 대한 민감도
 
 대역폭 선택은 RD 추정에서 매우 중요하다. 대역폭을 선택하는 방법에는 다음과 같은 것들이 있다.
@@ -34321,33 +33549,32 @@ $$
 - 처치효과 추정에 최적인 대역폭은 공변량 검정에 최적인 대역폭과 다를 수 있지만 두 값은 상당히 가까워야 한다.
 
 ```r
-## Load required package
+# Load required package
 library(rdd)
 
-## Simulate some data
+# Simulate some data
 set.seed(123)
 n <- 100  # Sample size
 
-## Running variable centered around 0
+# Running variable centered around 0
 running_var <- runif(n, -1, 1)  
 
-## Treatment assigned at cutpoint 0
+# Treatment assigned at cutpoint 0
 treatment   <- ifelse(running_var >= 0, 1, 0)  
 
-## Outcome variable
+# Outcome variable
 outcome_var <- 2 * running_var + treatment * 1.5 + rnorm(n)  
 
-## Compute the optimal Imbens-Kalyanaraman bandwidth
+# Compute the optimal Imbens-Kalyanaraman bandwidth
 bandwidth <-
     IKbandwidth(running_var,
                 outcome_var,
                 cutpoint = 0,
                 kernel = "triangular")
 
-## Print the bandwidth
+# Print the bandwidth
 print(bandwidth)
 ```
-
 
 ##### `rdrobust`를 이용한 현대적 대역폭 선택과 강건한 추론
 
@@ -34359,11 +33586,11 @@ print(bandwidth)
 위의 `rdd` 예제는 이전 방식에 대한 참고와 교육적 연속성을 위해 남겨 두었다. 새로운 응용 연구에서는 아래의 절차를 권장한다.
 
 ```r
-## install.packages("rdrobust")
+# install.packages("rdrobust")
 library(rdrobust)
 
-## Use the same simulated data: outcome_var, running_var, cutpoint = 0
-## Step 1: CCT (Calonico-Cattaneo-Titiunik) optimal bandwidth selection
+# Use the same simulated data: outcome_var, running_var, cutpoint = 0
+# Step 1: CCT (Calonico-Cattaneo-Titiunik) optimal bandwidth selection
 bw_cct <- rdbwselect(
     y         = outcome_var,
     x         = running_var,
@@ -34373,7 +33600,7 @@ bw_cct <- rdbwselect(
 )
 summary(bw_cct)
 
-## Step 2: Bias-corrected point estimate with robust CIs
+# Step 2: Bias-corrected point estimate with robust CIs
 rd_fit <- rdrobust(
     y      = outcome_var,
     x      = running_var,
@@ -34384,8 +33611,6 @@ summary(rd_fit)
 ```
 
 `summary(rd_fit)` 출력에는 세 행이 보고된다. 통상적 추정치(편향 보정 없음), 편향 보정 추정치, 그리고 추론에 권장되는 신뢰구간을 제공하는 강건 추정치다. 양측 MSE 최적 대역폭 또는 포함오차율(CER) 최적 선택기를 사용하는 다른 설계에서는 `bwselect`를 `"msetwo"` 또는 `"cerrd"`로 바꾼다. Fuzzy 설계에서는 `fuzzy` 인자로 처치 지시변수를 제공한다.
-
-
 
 #### 조작에 강건한 회귀 불연속 구간
 
@@ -34411,7 +33636,6 @@ summary(rd_fit)
 
 - 다양한 $\tau$ 가정에서 결과를 비교하여 강건성을 평가한다.
 
-
 독립 관측치 $(X_i, Y_i, D_i)$를 생각하자.
 
 - $X_i$: 실행변수.
@@ -34427,10 +33651,9 @@ Sharp RD 설계에서는 $D_i = I(X_i \geq c)$가 성립하는 반면, Fuzzy RD 
 
 항상 배정 단위가 존재하지 않으면(어떤 단위에도 $M_i = 1$이 아니면) 표준 RD 모형이 성립한다.
 
-
 ##### 핵심 가정
 
-조작에 강건한 틀은 정렬이 없다는 표준 RD 가정을 단방향 조작을 명시적으로 허용하는 더 약한 조건으로 대체한다. 실행변수의 밀도가 기준값에서 연속이어야 한다고 요구하는 대신 불연속을 허용하되 그 원천을 제한한다. 즉, "항상 배정된" 단위만 기준값 한쪽에 뭉칠 수 있고 매끄러운 하위 모집단은 통상적인 연속성 요건을 계속 만족한다. 아래 조건은 이러한 구분을 형식화한다. 구간 식별이 매끄러운 단위의 국소 독립성, 주변 밀도의 매끄러움, 조작된 단위가 도달할 수 있는 위치에 대한 단방향 제약에 동시에 의존하므로, 이 조건은 처음 보이는 것보다 강하다.
+조작에 강건한 틀은 정렬이 없다는 표준 RD 가정을 단방향 조작을 명시적으로 허용하는 더 약한 조건으로 대체한다. 실행변수의 밀도가 기준값에서 연속이어야 한다고 요구하는 대신 불연속을 허용하되 그 원천을 제한한다. 즉, "항상 배정된" 단위만 기준값 한쪽에 뭉칠 수 있고 매끄러운 하위 모집단은 통상적인 연속성 요건을 계속 만족한다. 아래 조건은 이러한 구분을 형식화한다. 구간 식별이 매끄러운 단위의 국소 독립성, 주변 밀도의 매끄러움, 조작된 단위가 도달할 수 있는 위치에 대한 단방향 제약에 동시에 의존하므로 이 조건은 처음 보이는 것보다 강하다.
 
 1. 국소 독립성과 연속성:
  - 잠재적 배정 단위 사이에서 처치 확률은 $c$에서 점프한다:
@@ -34480,7 +33703,7 @@ $$
 | 인과효과를 직접 추정한다. | 다른 영역에서 외삽한다. |
 | 조작을 명시적으로 고려한다. | 가상의 반사실적 세계를 가정한다. |
 | 조작에 대한 가정에 덜 민감하다. | 편향에 대한 강한 가정이 필요하다. |
-: 조작에 강건한 RD 설계와 도넛홀 RD 설계의 비교. 
+: 조작에 강건한 RD 설계와 도넛홀 RD 설계의 비교.
 
 ##### 식별 과제
 
@@ -34658,10 +33881,10 @@ rdbounds_est_tau <-
 
 ```r
 causalverse::plot_rd_aa_share(rdbounds_est_tau) # For SRD (default)
-## causalverse::plot_rd_aa_share(rdbounds_est_tau, rd_type = "FRD")  # For FRD
+# causalverse::plot_rd_aa_share(rdbounds_est_tau, rd_type = "FRD")  # For FRD
 ```
 
-### Fuzzy 회귀 불연속 설계 
+### Fuzzy 회귀 불연속 설계
 
 Fuzzy 회귀 불연속 설계는 기준값의 배정 규칙이 처치 상태를 완벽히 결정하지 않고 처치 확률에 불연속을 일으킬 때 사용한다. 기준값을 넘는 것이 처치를 완전히 결정하는 Sharp RD 설계와 달리, Fuzzy RD에서는 기준값 양쪽의 일부 개인이 처치받을 수도 있고 받지 않을 수도 있다.
 
@@ -34777,13 +34000,13 @@ $$
 #### 실무적 고려사항
 
 - 대역폭 선택: 임계값 근처의 관측치만 사용해야 한다. 교차검증이나 calonico2020optimal 최적 대역폭 선택 같은 방법이 도움이 된다.
-- 다항식 차수: 일반적으로 국소 선형 모형을 선호하지만, 고차 다항식을 신중하게 사용할 수도 있다.
+- 다항식 차수: 일반적으로 국소 선형 모형을 선호하지만 고차 다항식을 신중하게 사용할 수도 있다.
 - 강건한 추론: 필요에 따라 이분산 강건 표준오차와 군집 표준오차를 사용하여 표준오차를 계산해야 한다.
 - 강한 1단계(예: $F$-통계량 $\ge$ 16), 배제 제약 위반 없음, 결과와 처치 수용 모형에 동일한 모형 적용.
 
 #### Fuzzy RD 절차
 
-완전한 퍼지 RD 분석은 시각화 진단, 2단계 추정, 일련의 강건성 검토라는 세 가지 연결된 단계를 거친다. 각 단계가 다음 단계에 정보를 제공하므로 이를 단순한 체크리스트가 아니라 순서대로 진행하는 것이 중요하다. 시각화 단계는 결과에 불연속성이 존재하는지, 임계값이 실제로 처치 확률을 변화시키는지에 대한 직관을 형성한다. 추정 단계는 2단계 최소제곱법을 통해 그 직관을 공식화하며, 강건성 단계는 RD 타당성에 대한 가장 흔한 위협에 맞서 추정치를 검증한다. 특히 시각화 단계를 건너뛰면 1단계가 너무 약해 IV 추론을 신뢰할 수 없는 경우를 놓치기 쉽다.
+완전한 퍼지 RD 분석은 시각화 진단, 2단계 추정, 일련의 강건성 검토라는 세 가지 연결된 단계를 거친다. 각 단계가 다음 단계에 정보를 제공하므로 이를 단순한 체크리스트가 아니라 순서대로 진행하는 것이 중요하다. 시각화 단계는 결과에 불연속성이 존재하는지, 임계값이 실제로 처치 확률을 변화시키는지에 대한 직관을 형성한다. 추정 단계는 2단계 최소제곱법을 통해 그 직관을 공식화하며 강건성 단계는 RD 타당성에 대한 가장 흔한 위협에 맞서 추정치를 검증한다. 특히 시각화 단계를 건너뛰면 1단계가 너무 약해 IV 추론을 신뢰할 수 없는 경우를 놓치기 쉽다.
 
 ##### 시각화
 
@@ -34822,7 +34045,7 @@ $$
    - 공변량이 점프한다면 내생적 정렬이나 누락 변수 편향을 시사할 수 있다.
 2. 뭉침에 대한 가설 검정(McCrary 검정):
    - $c$에서 $X_i$의 밀도가 불연속적으로 변하는지 살펴 실행 변수 조작 여부를 검정한다.
-   - 유의한 밀도 점프는 정렬 행동을 시사하며, 이는 RD 가정을 무효화할 수 있다.
+   - 유의한 밀도 점프는 정렬 행동을 시사하며 이는 RD 가정을 무효화할 수 있다.
 3. 위약 검정:
    - 가짜 임계값(개입이 발생하지 않는 $X$ 값)에서 분석을 반복한다.
    - 위약 임계값에서 처치효과가 나타난다면 가짜 RD 효과를 시사한다.
@@ -34830,8 +34053,7 @@ $$
    - 임계값 주변의 다양한 대역폭을 사용하여 분석을 다시 실행한다.
    - 구간이 좁아지거나 넓어져도 추정치가 안정적으로 유지되는지 확인한다.
 
-
-### Sharp 회귀 불연속 설계 
+### Sharp 회귀 불연속 설계
 
 Sharp 회귀 불연속 설계(Sharp RD)는 처치 배정이 알려진 임계값에서 엄격한 규칙을 따를 때 발생한다. 즉, 개체는 실행 변수 $X_i$가 임계값 $c$를 넘을 때만 처치를 받는다.
 
@@ -34916,7 +34138,7 @@ $$
 
 - 고차항 $(X_i - c)^k$은 비선형 관계를 포착한다.
 
-- 일반적으로 $K$는 2 또는 3을 선택하지만, 더 높은 차수는 과적합을 유발할 수 있다.
+- 일반적으로 $K$는 2 또는 3을 선택하지만 더 높은 차수는 과적합을 유발할 수 있다.
 
 3. 비모수 국소 회귀
 
@@ -34926,7 +34148,7 @@ $$
 E[Y | X = x] = \sum_{i=1}^{n} K_h (X_i - x) Y_i.
 $$
 
-여기서 $K_h$는 커널 함수(예: Epanechnikov)이고, $h$는 대역폭이다.
+여기서 $K_h$는 커널 함수(예: Epanechnikov)이고 $h$는 대역폭이다.
 
 - 더 작은 $h$는 국소적 변동을 포착하지만 분산을 증가시킨다.
 - 더 큰 $h$는 잡음을 평활화하지만 편향 위험이 있다.
@@ -34969,7 +34191,7 @@ $$
 2. McCrary 밀도 검정(조작 확인)
 
 - $c$에서 $X_i$의 밀도가 불연속성을 보이는지 살펴보기 위해 McCrary 검정을 실행한다.
-- 유의한 점프는 정렬 행동을 나타내며, 이는 RD 설계를 무효화할 수 있다.
+- 유의한 점프는 정렬 행동을 나타내며 이는 RD 설계를 무효화할 수 있다.
 
 3. 위약 검정
 
@@ -34982,21 +34204,20 @@ $$
 - 결과가 급격하게 변한다면 처치효과가 대역폭 선택에 매우 민감할 수 있다.
 - 데이터 기반 대역폭 선택 방법(예: imbens2012optimal)을 사용한다.
 
-
-### 회귀 킨크 설계 
+### 회귀 킨크 설계
 
 회귀 킨크 설계(RKD, Regression Kink Design)는 처치 배정의 불연속적 점프가 아니라 알려진 임계값에서 처치 강도 함수의 기울기 변화를 활용하여 RD의 논리를 확장한다.
 
 $X = c$에서 처치 확률이 RD 점프를 보이는 대신, 처치 함수 $b(X)$가 임계값에서 꺾임(kink)을 보인다.
 
-- Sharp RKD에서 꺾임은 결정적이며, 이는 처치 함수 $b(X)$가 정확히 $X = c$에서 기울기를 바꾼다는 뜻이다.
-- Fuzzy RKD에서 처치 배정은 확률적으로 남아 있으며, Fuzzy RD와 유사한 도구변수 접근법이 필요하다.
+- Sharp RKD에서 꺾임은 결정적이며 이는 처치 함수 $b(X)$가 정확히 $X = c$에서 기울기를 바꾼다는 뜻이다.
+- Fuzzy RKD에서 처치 배정은 확률적으로 남아 있으며 Fuzzy RD와 유사한 도구변수 접근법이 필요하다.
 
 예시: 실업급여
 
 이전 소득이 증가함에 따라 급여가 체감하는 속도로 증가하는 실업보험 프로그램을 생각해보자. 급여를 결정하는 함수 $b(X)$는 임계값 $X = c$에서 꺾임을 보인다. RKD 프레임워크를 사용하면 추가 급여가 고용 기간에 미치는 한계 인과효과를 추정할 수 있다.
 
-#### Sharp 회귀 킨크 설계에서의 식별 
+#### Sharp 회귀 킨크 설계에서의 식별
 
 Sharp RKD에서 처치 강도 함수 $b(X)$는 $X = c$에서 알려진 기울기 변화를 보인다. 공식적으로는 다음과 같다.
 
@@ -35027,13 +34248,13 @@ $b(X)$가 알려져 있고 결정적이면 분모가 비확률적이므로 $\alp
 1. 잠재적 결과의 연속성
    - 기댓값 잠재적 결과 $E[Y(d)|X]$는 $X$에서 매끄럽다(점프 없음).
 2. 실행 변수의 조작 없음
-   - $X$의 밀도는 $X = c$에서 연속이며, 이는 행위자가 꺾임을 기준으로 자신을 정렬할 수 없음을 의미한다.
+   - $X$의 밀도는 $X = c$에서 연속이며 이는 행위자가 꺾임을 기준으로 자신을 정렬할 수 없음을 의미한다.
 3. 1단계 타당성
    - $X = c$에서 $b(X)$의 기울기가 반드시 변해야 한다(즉, 꺾임이 존재해야 한다).
 
 이러한 가정이 충족되면 $\alpha_{KRD}$는 처치 강도가 결과에 미치는 한계 인과효과를 나타낸다.
 
-#### Fuzzy 회귀 킨크 설계에서의 식별 
+#### Fuzzy 회귀 킨크 설계에서의 식별
 
 Fuzzy RKD에서 처치 함수 $D_i$는 결정적 함수 $b(X)$를 직접 따르지 않고 확률 분포에서 꺾임을 보인다.
 
@@ -35133,8 +34354,7 @@ $$
 4. 대역폭 민감도
    - 일관성을 확인하기 위해 다양한 대역폭으로 RKD 효과를 추정한다.
 
-
-### 다중 임계값 회귀 불연속 설계 
+### 다중 임계값 회귀 불연속 설계
 
 다중 임계값 회귀 불연속 설계(Multi-Cutoff RD)는 서로 다른 집단이나 지리적 지역에 걸쳐 여러 임계값을 허용함으로써 표준 RD 프레임워크를 확장한다. 단일 임계값 $c$ 대신, 서로 다른 하위 집단에 서로 다른 임계값 $C_i$가 배정된다. 이 프레임워크는 다음과 같은 이질적 처치효과 함수를 허용한다.
 
@@ -35291,8 +34511,7 @@ $$
 - 서로 다른 대역폭을 사용하여 처치효과를 다시 추정한다.
 - $\hat{\tau}(x,c)$가 급격하게 변한다면 대역폭 선택에 민감함을 시사한다.
 
-
-### 다중 점수 회귀 불연속 설계 
+### 다중 점수 회귀 불연속 설계
 
 다중 점수 회귀 불연속 설계(Multi-Score RD)는 처치 자격을 동시에 결정하는 여러 실행 변수를 도입하여 표준 단일 점수 RD와 다중 임계값 RD를 확장한다. 배정을 위해 단일 임계값에 의존하는 대신, 이제 처치는 여러 연속 점수가 사전 결정된 임계값을 넘는 조합에 따라 달라진다.
 
@@ -35373,7 +34592,6 @@ $$
 
 이러한 가정이 충족되면 처치효과는 $(C_1, C_2)$에서 $E[Y | X_1, X_2]$의 불연속성으로 식별된다.
 
-
 #### 추정 접근법
 
 ##### 2차원 국소 선형 회귀
@@ -35398,7 +34616,7 @@ $$
 \hat{\tau} = \hat{E}[Y | X_1 = C_1^+, X_2 = C_2^+] - \hat{E}[Y | X_1 = C_1^-, X_2 = C_2^-].
 $$
 
-이 접근법은 국소 선형성을 가정하지만, 고차 다항식을 사용할 수도 있다.
+이 접근법은 국소 선형성을 가정하지만 고차 다항식을 사용할 수도 있다.
 
 $$
 Y_i = \alpha + \sum_{k=1}^{K} \beta_k (X_{1i} - C_1)^k + \sum_{k=1}^{K} \gamma_k (X_{2i} - C_2)^k + \tau D_i + \epsilon_i.
@@ -35441,15 +34659,15 @@ $$
 4. 대역폭 변경
    - 강건성을 위해 서로 다른 대역폭을 사용하여 다시 추정한다.
 
-### 자유 불연속 회귀 
+### 자유 불연속 회귀
 
 다중 임계값 RD와 다중 점수 RD를 포함한 고전적 회귀 불연속은 분석가가 불연속 위치를 사전에 지정해야 한다. Sharp RD의 임계값 $c$, 다중 임계값 RD의 임계값 벡터 $\{C_1, C_2, \ldots\}$, 다중 점수 RD의 경계 $\{x : X_1 = C_1 \text{ or } X_2 = C_2\}$는 모두 알려진 것으로 취급된다. 식별 단계는 사전 결정된 위치에서의 불연속성을 활용한다.
 
-일부 응용 분야에서는 분석가가 조건부 기댓값 곡면의 점프가 어디에서 발생하는지, 혹은 몇 개나 존재하는지 모른다. 처치가 투명하지 않은 규칙에 의해 발동되거나, 정책 영역이 공변량 공간에서 불규칙한 경계를 가지거나, 데이터가 급격한 변화는 보이지만 사전 지정되지 않은 공간 지도일 수 있다. 이러한 환경을 위해 gunsilius2023free는 불연속 집합에 대한 사전 지식 없이 회귀 곡면을 평활화하고, 서로소인 조각으로 분할하며, 점프의 위치와 크기를 동시에 복원하는 비모수 추정량인 자유 불연속 회귀(FDR, Free Discontinuity Regression)를 개발한다.
+일부 응용 분야에서는 분석가가 조건부 기댓값 곡면의 점프가 어디에서 발생하는지, 혹은 몇 개나 존재하는지 모른다. 처치가 투명하지 않은 규칙에 의해 발동되거나, 정책 영역이 공변량 공간에서 불규칙한 경계를 가지거나, 데이터가 급격한 변화는 보이지만 사전 지정되지 않은 공간 지도일 수 있다. 이러한 환경을 위해 gunsilius2023free는 불연속 집합에 대한 사전 지식 없이 회귀 곡면을 평활화하고 서로소인 조각으로 분할하며 점프의 위치와 크기를 동시에 복원하는 비모수 추정량인 자유 불연속 회귀(FDR, Free Discontinuity Regression)를 개발한다.
 
 #### 설정 및 추정 대상
 
-$i = 1, \ldots, n$에 대해 공변량 벡터 $X_i \in \mathbb{R}^d$에서 관찰된 스칼라 결과를 $Y_i$라 하자. 조건부 기댓값 $m(x) = \mathbb{E}[Y_i \mid X_i = x]$는 구간별 매끄러움(piecewise smooth)을 가정한다. 즉, $m$은 알 수 없는 개수의 서로소 영역 $\Omega_1, \ldots, \Omega_K \subset \mathbb{R}^d$ 각각에서 매끄럽고, 이를 구분하는 알 수 없는 $(d-1)$차원 경계를 가로질러 점프하며, 이 경계들의 합집합을 점프 집합 $S = \bigcup_k \partial \Omega_k$로 모은다. 추정 대상은 모두 미지인 세 가지 객체로 구성된다: 경계를 포함한 영역 $\{\Omega_k\}$, 각 영역 내부의 회귀 곡면을 기술하는 매끄러운 조각 $\{m_k\}$, 그리고 경계의 각 지점을 가로지르는 점프 크기 $\jmath(x) = m(x^+) - m(x^-)$(여기서 $x^+$와 $x^-$는 양쪽 극한을 의미한다).
+$i = 1, \ldots, n$에 대해 공변량 벡터 $X_i \in \mathbb{R}^d$에서 관찰된 스칼라 결과를 $Y_i$라 하자. 조건부 기댓값 $m(x) = \mathbb{E}[Y_i \mid X_i = x]$는 구간별 매끄러움(piecewise smooth)을 가정한다. 즉, $m$은 알 수 없는 개수의 서로소 영역 $\Omega_1, \ldots, \Omega_K \subset \mathbb{R}^d$ 각각에서 매끄럽고 이를 구분하는 알 수 없는 $(d-1)$차원 경계를 가로질러 점프하며 이 경계들의 합집합을 점프 집합 $S = \bigcup_k \partial \Omega_k$로 모은다. 추정 대상은 모두 미지인 세 가지 객체로 구성된다: 경계를 포함한 영역 $\{\Omega_k\}$, 각 영역 내부의 회귀 곡면을 기술하는 매끄러운 조각 $\{m_k\}$, 그리고 경계의 각 지점을 가로지르는 점프 크기 $\jmath(x) = m(x^+) - m(x^-)$(여기서 $x^+$와 $x^-$는 양쪽 극한을 의미한다).
 
 FDR은 회귀에 맞게 조정된 Mumford-Shah 유형의 범함수를 최소화하여 이들을 함께 추정한다.
 
@@ -35457,7 +34675,7 @@ $$
 (\hat m, \hat S) \;=\; \arg\min_{m, S} \;\; \sum_{i=1}^n (Y_i - m(X_i))^2 \;+\; \alpha \int_{\mathbb{R}^d \setminus S} \|\nabla m(x)\|^2 \, dx \;+\; \beta \, \mathcal{H}^{d-1}(S),
 $$
 
-여기서 $\mathcal{H}^{d-1}(S)$는 $S$의 $(d-1)$차원 하우스도르프 측도($d=2$일 때 호의 길이, $d=3$일 때 표면적)이고, $\alpha > 0$은 각 영역 내부의 출렁거림에 벌칙을 부과하며, $\beta > 0$은 점프 집합의 전체 크기에 벌칙을 부과한다. 세 항은 데이터 적합도, 영역 내 매끄러움, 분할의 간결성 사이의 균형을 맞춘다.
+여기서 $\mathcal{H}^{d-1}(S)$는 $S$의 $(d-1)$차원 하우스도르프 측도($d=2$일 때 호의 길이, $d=3$일 때 표면적)이고 $\alpha > 0$은 각 영역 내부의 출렁거림에 벌칙을 부과하며 $\beta > 0$은 점프 집합의 전체 크기에 벌칙을 부과한다. 세 항은 데이터 적합도, 영역 내 매끄러움, 분할의 간결성 사이의 균형을 맞춘다.
 
 #### 식별 가정
 
@@ -35466,9 +34684,9 @@ $$
 1. *콤팩트성*. $X_i$의 지지집합은 콤팩트하다($X_i \in \mathcal{X} \subset \mathbb{R}^d$).
 2. *구간별 매끄러움*. 각 $\Omega_k$에 대한 $m$의 제한이 소볼레프 공간 $W^{1,2}$의 함수로 확장되는 $\mathcal{X}$의 유한 분할 $\{\Omega_1, \ldots, \Omega_K\}$가 존재한다. 영역의 수 $K$는 유한하지만 알려져 있지 않다.
 3. *정류 가능 경계*. 점프 집합 $S$는 닫혀 있고 $(d-1)$-정류 가능하다. 즉, 국소적으로 $\mathbb{R}^{d-1}$에서 정의된 립시츠 사상의 상(image)이며 유한한 $\mathcal{H}^{d-1}$-측도를 가진다. 이는 프랙탈 경계를 배제한다.
-4. *점프 분리*. $\inf_{x \in S} |\jmath(x)| \ge \jmath_{\min} > 0$. 경계는 잡음에 의존하는 임계값 이상에서만 탐지 가능하며, 유한 표본에서는 임의로 작은 점프를 회귀 오차와 분리할 수 없다.
-5. *유계 잡음*. 조건부 잡음 $\varepsilon_i = Y_i - m(X_i)$는 $\mathbb{E}[\varepsilon_i \mid X_i] = 0$ 및 $\mathbb{E}[\varepsilon_i^2 \mid X_i] \le \sigma^2 < \infty$를 만족하며, 수렴 속도 결과에는 준가우시안(sub-Gaussian) 꼬리로 충분하다.
-6. *벌칙 스케줄*. $n \to \infty$일 때 벌칙은 $\alpha_n = c_\alpha n^$ 및 $\beta_n = c_\beta n^$로 스케일링된다. 이 속도는 $(d-1)$-정류 가능 점프 집합을 갖는 $W^{1,2}$ 회귀에서 분산과 편향을 최적으로 조정하며, 유한 표본에서는 둘 다 교차검증으로 선택한다.
+4. *점프 분리*. $\inf_{x \in S} |\jmath(x)| \ge \jmath_{\min} > 0$. 경계는 잡음에 의존하는 임계값 이상에서만 탐지 가능하며 유한 표본에서는 임의로 작은 점프를 회귀 오차와 분리할 수 없다.
+5. *유계 잡음*. 조건부 잡음 $\varepsilon_i = Y_i - m(X_i)$는 $\mathbb{E}[\varepsilon_i \mid X_i] = 0$ 및 $\mathbb{E}[\varepsilon_i^2 \mid X_i] \le \sigma^2 < \infty$를 만족하며 수렴 속도 결과에는 준가우시안(sub-Gaussian) 꼬리로 충분하다.
+6. *벌칙 스케줄*. $n \to \infty$일 때 벌칙은 $\alpha_n = c_\alpha n^$ 및 $\beta_n = c_\beta n^$로 스케일링된다. 이 속도는 $(d-1)$-정류 가능 점프 집합을 갖는 $W^{1,2}$ 회귀에서 분산과 편향을 최적으로 조정하며 유한 표본에서는 둘 다 교차검증으로 선택한다.
 
 조건 1~6 하에서 gunsilius2023free는 하우스도르프 거리에서 $\hat S \to S$이고 $\mathcal{X} \setminus S$의 콤팩트 부분집합에서 $\hat m \to m$이 균등 수렴함을 증명한다. 내부 지점 $x_0 \in S$에서의 점별 점프 추정량 $\hat\jmath(x_0) = \hat m(x_0^+) - \hat m(x_0^-)$는 추정량별 속도로 중심화 및 스케일링한 후 일치성을 가지며 점근 정규분포를 따른다.
 
@@ -35484,9 +34702,9 @@ $$
 
 ambrosio1992approximation은 $\epsilon \to 0$일 때 (eq-fdr-mumford-shah)로의 $\Gamma$-수렴을 증명한다. 코드에서는 작은 $\epsilon$을 고정하고 두 볼록 하위 문제를 번갈아 푼다. 즉, $v$를 고정하고 $m$에 대해 푼 뒤(가중 릿지 회귀), $m$을 고정하고 $v$에 대해 푼다($v$에 대한 이차 문제).
 
-*그래프 컷 이산화*. $\mathcal{X}$를 간선으로 연결된 노드들의 정칙 격자 위에 이산화한다. $\int \|\nabla m\|^2$를 $\sum_{(i,j) \in E} w_{ij} (m_i - m_j)^2$로, $\mathcal{H}^{d-1}(S)$를 $m$이 점프하는 절단 간선의 총 가중치로 대체한다. 그 결과 문제는 볼록 완화를 허용하는 그래프 컷 문제가 되며 ADMM 또는 교대 방향 근접 분할법으로 푼다. 계산 비용은 $O(n \cdot |\text{grid}| \cdot \text{iterations})$로 스케일링되며, $d = 2$에서 $200 \times 200$ 격자의 경우 수 분 내에 끝난다.
+*그래프 컷 이산화*. $\mathcal{X}$를 간선으로 연결된 노드들의 정칙 격자 위에 이산화한다. $\int \|\nabla m\|^2$를 $\sum_{(i,j) \in E} w_{ij} (m_i - m_j)^2$로, $\mathcal{H}^{d-1}(S)$를 $m$이 점프하는 절단 간선의 총 가중치로 대체한다. 그 결과 문제는 볼록 완화를 허용하는 그래프 컷 문제가 되며 ADMM 또는 교대 방향 근접 분할법으로 푼다. 계산 비용은 $O(n \cdot |\text{grid}| \cdot \text{iterations})$로 스케일링되며 $d = 2$에서 $200 \times 200$ 격자의 경우 수 분 내에 끝난다.
 
-FDR 목적함수의 1차원 유사체는 *fused lasso*(1차원 총변동 노이즈 제거라고도 함)로, $\mathcal{H}^{d-1}(S)$를 연속 차분의 $\ell_1$ 노름으로 대체한다. fused lasso는 완전히 볼록하고 `genlasso` 패키지에 잘 개발된 해법기가 있으며, 고차원에서 FDR이 산출하는 것과 동일한 정성적 결과(데이터에서 점프 위치가 복원되는 구간별 상수 적합)를 제공한다. 다음 시연은 FDR 파이프라인을 구체화하기 위해 1차원 문제를 사용한다.
+FDR 목적함수의 1차원 유사체는 *fused lasso*(1차원 총변동 노이즈 제거라고도 함)로, $\mathcal{H}^{d-1}(S)$를 연속 차분의 $\ell_1$ 노름으로 대체한다. fused lasso는 완전히 볼록하고 `genlasso` 패키지에 잘 개발된 해법기가 있으며 고차원에서 FDR이 산출하는 것과 동일한 정성적 결과(데이터에서 점프 위치가 복원되는 구간별 상수 적합)를 제공한다. 다음 시연은 FDR 파이프라인을 구체화하기 위해 1차원 문제를 사용한다.
 
 ```r
 suppressPackageStartupMessages({
@@ -35496,8 +34714,8 @@ suppressPackageStartupMessages({
 
 set.seed(20240515)
 
-## Stylized 1D data with three unknown jumps and a noisy signal in between.
-## True jump locations: x = -1.0, 0.3, 1.4. Jump sizes: +2, -3, +1.5.
+# Stylized 1D data with three unknown jumps and a noisy signal in between.
+# True jump locations: x = -1.0, 0.3, 1.4. Jump sizes: +2, -3, +1.5.
 n <- 500
 x <- sort(runif(n, -2, 2))
 true_m <- function(x) {
@@ -35510,24 +34728,24 @@ true_m <- function(x) {
 m_x <- true_m(x)
 y   <- m_x + rnorm(n, sd = 0.4)
 
-## Fused lasso (the 1D analog of the FDR objective):
-## min_m  sum (y - m)^2 + beta * sum |m_{i+1} - m_i|.
-## genlasso::fusedlasso1d returns the full solution path over beta.
+# Fused lasso (the 1D analog of the FDR objective):
+# min_m  sum (y - m)^2 + beta * sum |m_{i+1} - m_i|.
+# genlasso::fusedlasso1d returns the full solution path over beta.
 fit  <- fusedlasso1d(y)
-## Pick beta by 5-fold cross-validation.
+# Pick beta by 5-fold cross-validation.
 cv   <- cv.trendfilter(fit, k = 5)
 m_hat <- coef(fit, lambda = cv$lambda.1se)$beta[, 1]
 
-## Recover the jump set: locations where consecutive m_hat differ
-## by more than a noise-driven threshold. The threshold is calibrated
-## at twice the residual SD divided by sqrt of the local window size.
+# Recover the jump set: locations where consecutive m_hat differ
+# by more than a noise-driven threshold. The threshold is calibrated
+# at twice the residual SD divided by sqrt of the local window size.
 resid_sd  <- sd(y - m_hat)
 threshold <- 2 * resid_sd / sqrt(5)
 diffs     <- diff(m_hat)
 raw_idx   <- which(abs(diffs) > threshold)
 
-## Merge runs of adjacent indices into a single jump.
-## This avoids splitting one true jump across consecutive grid points.
+# Merge runs of adjacent indices into a single jump.
+# This avoids splitting one true jump across consecutive grid points.
 if (length(raw_idx) > 0) {
   group_id  <- cumsum(c(1, diff(raw_idx) > 1))
   merged <- tapply(raw_idx, group_id, function(idx) {
@@ -35545,7 +34763,7 @@ data.frame(jump_location = round(jump_locs, 3),
            jump_size     = round(jump_sizes, 2))
 ```
 
-복원된 점프 위치는 세 개의 참 위치($-1., 0., 1.4$) 근처에 모이고, 복원된 점프 크기는 참 크기($+2, -3, +1.5$)에 근사한다. 그래프 점검을 통해 분할 결과를 확인할 수 있다.
+복원된 점프 위치는 세 개의 참 위치($-1., 0., 1.4$) 근처에 모이고 복원된 점프 크기는 참 크기($+2, -3, +1.5$)에 근사한다. 그래프 점검을 통해 분할 결과를 확인할 수 있다.
 
 ```r
 plot_df <- data.frame(x = x, y = y, m_true = m_x, m_hat = m_hat)
@@ -35561,24 +34779,24 @@ ggplot(plot_df, aes(x = x)) +
   theme_minimal()
 ```
 
-2차원에서도 동일한 파이프라인을 2차원 격자와 그래프 컷 해법기에 적용한다. 추정된 점프 집합 $\hat S$는 유한한 점 목록이 아니라 곡선($d=2$) 또는 곡면($d=3$)이 된다. 2차원 파이프라인은 gunsilius2023free가 야간 조명 데이터에서 아프리카 인터넷 차단 지역의 지리적 경계를 복원할 때 사용한 방법이다. 여기서 실행 공변량은 위도와 경도, 결과는 빛의 세기이며, 추정된 경계 $\hat S$는 입력으로 주어지지 않아도 차단 범위의 공간을 추적한다.
+2차원에서도 동일한 파이프라인을 2차원 격자와 그래프 컷 해법기에 적용한다. 추정된 점프 집합 $\hat S$는 유한한 점 목록이 아니라 곡선($d=2$) 또는 곡면($d=3$)이 된다. 2차원 파이프라인은 gunsilius2023free가 야간 조명 데이터에서 아프리카 인터넷 차단 지역의 지리적 경계를 복원할 때 사용한 방법이다. 여기서 실행 공변량은 위도와 경도, 결과는 빛의 세기이며 추정된 경계 $\hat S$는 입력으로 주어지지 않아도 차단 범위의 공간을 추적한다.
 
 #### 추론
 
 일반적으로 두 가지 추론 대상이 보고된다. 첫째는 점프 집합 $\hat S$에 대한 신뢰집합으로, $\mathbb{P}(d_H(\hat S, S) \le r) \ge 1 - \alpha_\text{level}$을 만족하는 하우스도르프 거리의 반경 $r$인 튜브로 표현된다. 둘째는 복원된 경계의 고정점 $x_0$에서의 점프 크기 $\jmath(x_0)$에 대한 신뢰구간이다.
 
-gunsilius2023free는 두 대상 모두에 대해 무작위화 기반 추론을 개발한다. 이 절차는 복원된 곡면 주변의 잔차를 재표본화하고, 각 재표본에서 FDR을 다시 적합하여 $\hat S^{(b)}, \hat m^{(b)}$를 구한 뒤, $\hat\jmath^{(b)}(x_0)$의 부트스트랩 분포로부터 백분위수 유형의 구간을 구성한다. 무작위화 단계는 데이터 기반의 $S$ 선택을 반영하므로 선택 이후에도 구간이 타당하다. 실무적 주의점으로, 무작위화 기반 신뢰구간은 계산 비용이 높고(각 부트스트랩 반복마다 전체 FDR 재적합이 필요함) 점프 분리 조건이 경계에 가까울 때 보수적이다.
+gunsilius2023free는 두 대상 모두에 대해 무작위화 기반 추론을 개발한다. 이 절차는 복원된 곡면 주변의 잔차를 재표본화하고 각 재표본에서 FDR을 다시 적합하여 $\hat S^{(b)}, \hat m^{(b)}$를 구한 뒤, $\hat\jmath^{(b)}(x_0)$의 부트스트랩 분포로부터 백분위수 유형의 구간을 구성한다. 무작위화 단계는 데이터 기반의 $S$ 선택을 반영하므로 선택 이후에도 구간이 타당하다. 실무적 주의점으로, 무작위화 기반 신뢰구간은 계산 비용이 높고(각 부트스트랩 반복마다 전체 FDR 재적합이 필요함) 점프 분리 조건이 경계에 가까울 때 보수적이다.
 
-위에서 사용한 1차원 fused-lasso 유사체의 경우, 선택 이후 추론은 tibshirani2016exact(R: `selectiveInference`)의 방법으로 수행할 수 있으며, 이는 lasso 경로가 중단점을 선택한 뒤 점프 크기에 대한 정확한 조건부 신뢰구간을 제공한다.
+위에서 사용한 1차원 fused-lasso 유사체의 경우, 선택 이후 추론은 tibshirani2016exact(R: `selectiveInference`)의 방법으로 수행할 수 있으며 이는 lasso 경로가 중단점을 선택한 뒤 점프 크기에 대한 정확한 조건부 신뢰구간을 제공한다.
 
-#### 강건성 검토 
+#### 강건성 검토
 
 신뢰할 수 있는 FDR 분석은 네 가지 진단을 보고한다.
 
 1. *$\alpha$와 $\beta$에 대한 민감도*. 벌칙 격자에서 재적합하여 $\hat S$, 복원된 영역 수, 몇몇 두드러진 위치에서의 점프 크기를 표로 정리한다. 각 벌칙의 10배 구간에서 결론이 안정적이면 분할이 벌칙이 아니라 데이터에 의해 주도됨을 나타낸다.
-2. *부분표본 안정성*. 크기 $0.8n$의 부트스트랩 부분표본에서 재적합하고 복원된 점프 집합을 겹쳐 그린다. 대부분의 부분표본에 나타나는 경계 구간은 신뢰할 수 있고, 소수에만 나타나는 구간은 가짜 저진폭 특징이다.
-3. *알려진 경계와의 비교*. 제도적 지식이 후보 경계(행정 경계, 자격 임계값, 정책 영역)를 시사한다면 그 위에 $\hat S$를 겹쳐 그린다. 부분적 일치는 신뢰성의 지표이며, 완전한 불일치는 FDR이 잡음에 적합되고 있다는 경고다.
-4. *적용 가능한 곳에서의 고전적 RD*. 알려진 임계값과 일치하는 모든 경계 구간에서 [Sharp 또는 Fuzzy RD도 함께 실행하고 국소 점프 추정치를 비교한다. 자릿수 수준의 일치는 두 분석 모두를 뒷받침하며, 큰 괴리는 FDR 곡면이 국소적으로 과도하게 또는 부족하게 평활화되었음을 알린다.
+2. *부분표본 안정성*. 크기 $0.8n$의 부트스트랩 부분표본에서 재적합하고 복원된 점프 집합을 겹쳐 그린다. 대부분의 부분표본에 나타나는 경계 구간은 신뢰할 수 있고 소수에만 나타나는 구간은 가짜 저진폭 특징이다.
+3. *알려진 경계와의 비교*. 제도적 지식이 후보 경계(행정 경계, 자격 임계값, 정책 영역)를 시사한다면 그 위에 $\hat S$를 겹쳐 그린다. 부분적 일치는 신뢰성의 지표이며 완전한 불일치는 FDR이 잡음에 적합되고 있다는 경고다.
+4. *적용 가능한 곳에서의 고전적 RD*. 알려진 임계값과 일치하는 모든 경계 구간에서 [Sharp 또는 Fuzzy RD도 함께 실행하고 국소 점프 추정치를 비교한다. 자릿수 수준의 일치는 두 분석 모두를 뒷받침하며 큰 괴리는 FDR 곡면이 국소적으로 과도하게 또는 부족하게 평활화되었음을 알린다.
 
 #### FDR이 적합한 도구인 경우
 
@@ -35588,7 +34806,7 @@ FDR은 불연속성의 위치 자체가 관심 대상이거나, 배정 메커니
 - 분석가가 실행 공변량은 보지만 기저 규칙은 보지 못하는 다차원 자격 규칙.
 - 원격 탐사 결과 및 디지털 흔적 데이터를 포함한 경제 데이터에 적용되는 이미지 분할 유형의 문제.
 
-신뢰할 수 있는 임계값이 알려져 있을 때는 고전적 Sharp 또는 Fuzzy RD가 선호된다. 이는 $m$의 전역 형태에 더 적은 가정을 부과하고 알려진 경계에서 더 날카로운 추론을 제공하기 때문이다. 임계값이 모호하거나 발견해야 할 때는 FDR이 데이터로 위치를 찾으면서 불연속 구조를 존중하는 원칙적인 대안을 제공한다. 실무에서 둘은 상호보완적이다. FDR에서 복원된 $\hat S$는 후보 경계를 제시하고, 이를 적절한 부분표본에서 고전적 RD로 재검토할 수 있다.
+신뢰할 수 있는 임계값이 알려져 있을 때는 고전적 Sharp 또는 Fuzzy RD가 선호된다. 이는 $m$의 전역 형태에 더 적은 가정을 부과하고 알려진 경계에서 더 날카로운 추론을 제공하기 때문이다. 임계값이 모호하거나 발견해야 할 때는 FDR이 데이터로 위치를 찾으면서 불연속 구조를 존중하는 원칙적인 대안을 제공한다. 실무에서 둘은 상호보완적이다. FDR에서 복원된 $\hat S$는 후보 경계를 제시하고 이를 적절한 부분표본에서 고전적 RD로 재검토할 수 있다.
 
 #### 구현 참고사항
 
@@ -35598,7 +34816,7 @@ FDR의 참조 구현은 CRAN이나 PyPI 패키지가 아니라 gunsilius2023free
 
 1. 적합 전에 $X$의 모든 좌표를 중심화하고 스케일링한다. 벌칙 $\beta \mathcal{H}^{d-1}(S)$는 스케일에 의존하므로 스케일링되지 않은 좌표는 불안정한 경계를 만든다.
 2. $\alpha$와 $\beta$는 교차검증으로 선택한다. 영역을 섞어 매끄러움 벌칙을 저하시키는 균등 무작위 폴드 대신, 각 복원된 영역 내에서 별도의 폴드를 사용한다.
-3. 분할 결과와 점프 크기 추정치를 모두 보고한다. 분할만으로는 기술적이며, 타당한 신뢰구간이 있는 점프 크기 추정치가 추론적으로 해석 가능한 출력이다.
+3. 분할 결과와 점프 크기 추정치를 모두 보고한다. 분할만으로는 기술적이며 타당한 신뢰구간이 있는 점프 크기 추정치가 추론적으로 해석 가능한 출력이다.
 4. $\hat S$를 제도적 지식과 함께 시각화한다. 신뢰할 수 있는 FDR 분석은 대개 알려진 경계와의 부분적 일치와 더불어 분석가가 사전 지정하지 않았지만 데이터가 식별한 추가 특징을 보여준다.
 5. 점프 위치에 대한 실질적인 주장을 하기 전에 위의 강건성 검토와 FDR을 함께 수행한다.
 
@@ -35650,7 +34868,7 @@ $$
 \hat{f}(X) = \lim_{x \uparrow c} f(X) - \lim_{x \downarrow c} f(X).
 $$
 
-유의한 차이는 정렬 행동을 시사하며, 이는 RD 가정을 위반한다.
+유의한 차이는 정렬 행동을 시사하며 이는 RD 가정을 위반한다.
 
 #### 실행 변수의 함수 형태
 
@@ -35778,7 +34996,7 @@ $$
 
 #### RD의 외적 타당성
 
-RD는 강한 내적 타당성을 제공하지만, 일반화 가능성은 종종 제한적이다.
+RD는 강한 내적 타당성을 제공하지만 일반화 가능성은 종종 제한적이다.
 
 1. RD 추정치의 국소적 성격
    - RD 추정치는 임계값에서만 적용된다.
@@ -35787,7 +35005,6 @@ RD는 강한 내적 타당성을 제공하지만, 일반화 가능성은 종종 
    - $\tau$가 하위 집단에 따라 달라진다면 RD 추정치는 일반화되지 않을 수 있다.
 3. 파급 효과
    - 처치효과가 임계값 너머로 확장된다면(예: 또래 효과), RD 가정이 위반될 수 있다.
-
 
 ### RD 설계의 응용
 
@@ -35805,15 +35022,15 @@ RD는 강한 내적 타당성을 제공하지만, 일반화 가능성은 종종 
 
 #### 마케팅 분야 응용
 
-RD는 가격 책정, 광고, 제품 포지셔닝의 인과효과를 추정하기 위해 마케팅 연구에서 널리 적용되었다.
+RD는 가격 책정, 광고 제품 포지셔닝의 인과효과를 추정하기 위해 마케팅 연구에서 널리 적용되었다.
 
 1. 광고의 위치 효과
 
-(narayanan2015position)은 검색 엔진 광고 배치의 인과적 영향을 추정하기 위해 RD 접근법을 사용한다. 광고 배치는 경매 기반 시스템을 따르므로, 최상위 광고가 하위 광고보다 불균형적으로 더 많은 클릭을 받는 불연속성이 발생한다.
+(narayanan2015position)은 검색 엔진 광고 배치의 인과적 영향을 추정하기 위해 RD 접근법을 사용한다. 광고 배치는 경매 기반 시스템을 따르므로 최상위 광고가 하위 광고보다 불균형적으로 더 많은 클릭을 받는 불연속성이 발생한다.
 
 주요 통찰:
 
-- 상위 광고는 더 많은 클릭률을 생성하지만, 이것이 항상 더 높은 전환율로 이어지지는 않는다.
+- 상위 광고는 더 많은 클릭률을 생성하지만 이것이 항상 더 높은 전환율로 이어지지는 않는다.
 
 - RD 프레임워크는 순위 임계값을 활용하여 상관관계와 인과관계를 구분하는 데 도움을 준다.
 
@@ -35877,7 +35094,7 @@ Y_i = \beta_0 + \beta_1 X_i + \beta_2 W_i + u_i
 $$
 
 $$
-X_i = 
+X_i =
 \begin{cases}
 1, W_i \ge c \\
 0, W_i < c
@@ -35887,45 +35104,45 @@ $$
 We simulate 100 observations, where GPA is the forcing variable and career success depends on GPA and the treatment effect.
 
 ```r
-## Set seed for reproducibility
+# Set seed for reproducibility
 set.seed(42)
 
 n = 100
 
-## Simulate GPA scores (0-4 scale)
+# Simulate GPA scores (0-4 scale)
 GPA <- runif(n, 0, 4)
 
-## Generate future success with treatment effect at GPA >= 3.5
+# Generate future success with treatment effect at GPA >= 3.5
 future_success <- 10 + 2 * GPA + 10 * (GPA >= 3.5) + rnorm(n)
 
-## Load RD package
+# Load RD package
 library(rddtools)
 
-## Format data for RD analysis
+# Format data for RD analysis
 data <- rdd_data(future_success, GPA, cutpoint = 3.5)
 ```
 
 The figure below shows the scatter plot of GPA and Future Success.
 
 ```r
-## Plot RD scatterplot
+# Plot RD scatterplot
 plot(data, col = "red", cex = 0.5, xlab = "GPA", ylab = "Future Success")
 ```
 
 We estimate the Sharp RD treatment effect using local linear regression:
 
 ```r
-## Estimate the sharp RDD model
+# Estimate the sharp RDD model
 rdd_mod <- rdd_reg_lm(rdd_object = data, slope = "same")
 
-## Display results
+# Display results
 summary(rdd_mod)
 ```
 
 Figure plots the RD regression line with binned observations:
 
 ```r
-## Plot RD regression
+# Plot RD regression
 plot(rdd_mod, cex = 0.5, col = "red", xlab = "GPA", ylab = "Future Success")
 ```
 
@@ -35934,10 +35151,10 @@ We verify whether results hold under different bandwidths and functional forms:
 ##### 대역폭 변경
 
 ```r
-## Using rdrobust for robust estimation
+# Using rdrobust for robust estimation
 library(rdrobust)
 
-## Estimate RD with optimal bandwidth
+# Estimate RD with optimal bandwidth
 rd_out <- rdrobust(y = future_success, x = GPA, c = 3.5)
 summary(rd_out)
 
@@ -35948,7 +35165,7 @@ summary(rd_out)
 ```r
 library(rddensity)
 
-## Check for discontinuities in GPA distribution
+# Check for discontinuities in GPA distribution
 rddensity(GPA, c = 3.5)
 ```
 
@@ -35957,7 +35174,7 @@ rddensity(GPA, c = 3.5)
 We compare linear and quadratic specifications:
 
 ```r
-## Estimate RD with a quadratic polynomial
+# Estimate RD with a quadratic polynomial
 rdd_mod_quad <- rdd_reg_lm(rdd_object = data, slope = "separate", order = 2)
 summary(rdd_mod_quad)
 ```
@@ -35978,7 +35195,6 @@ bowblis2021occupational investigates this tradeoff using a Fuzzy RD based on a t
 - Nursing homes with 120 or more beds are required to hire a certain fraction of licensed/certified workers.
 
 - The study examines whether this policy improves quality of care or merely restricts labor market competition.
-
 
 ##### OLS Estimation: Naïve Approach and Its Bias
 
@@ -36029,7 +35245,6 @@ where:
 
 This model estimates discontinuities in quality outcomes at the 120-bed threshold.
 
-
 퍼지 회귀 불연속인 이유
 
 Unlike a Sharp RD, treatment is not fully determined at the cutoff:
@@ -36051,7 +35266,6 @@ Thus, the RD framework must be modified:
  - RD typically excludes pre-treatment periods, whereas fixed-effects require before-and-after comparisons.
 3. Variation in Facility Size:
  - Hospitals rarely change bed capacity, so including hospital-specific fixed effects removes variation necessary for RD estimation.
-
 
 ##### 도구변수 접근법
 
@@ -36088,7 +35302,6 @@ where:
 - The larger the discontinuity at 120 beds, the closer $\gamma_1 \approx \beta_1$.
 - The ITT effect ($\beta_1$) will always be weaker than the local average treatment effect ($\gamma_1$).
 
-
 ##### 실증적 과제
 
 1. Bunching at Round Numbers:
@@ -36108,7 +35321,6 @@ where:
 
 <!-- Data available at: [OpenICPSR](https://www.openicpsr.org/openicpsr/project/113550/version/V1/view?flag=follow&pageSize=100&sortOrder=(?title)&sortAsc=true). -->
 
-
 <!-- ### Additional RD Applications -->
 
 <!-- For a comprehensive empirical RD application, see thoemmes2017analysis, where: -->
@@ -36117,22 +35329,21 @@ where:
 
 <!-- - Robustness checks are performed across bandwidth selection and polynomial orders. -->
 
-
-### 용량-반응 및 다중값 처치 RD 
+### 용량-반응 및 다중값 처치 RD
 
 전형적인 Sharp RD 설계는 임계값에서 처치군과 비처치군을 비교한다. 그러나 많은 정책 환경에서 임계값은 처치를 끄고 켜는 것이 아니라 진행 중인 처치의 *강도*를 변화시킨다. 가구가 자격 임계값보다 얼마나 아래에 있는지에 따라 금액이 달라지는 자산조사 이전지출, 연속적인 소득 구간마다 공제율이 단계적으로 올라가는 누진 세액공제, 자격 기준을 넘는 연속 점수에 따라 장학금이 달라지는 대학원 펠로우십 제안 등은 모두 실질적인 질문이 처치 대 비처치의 평균 효과가 아니라 용량-반응의 형태인 환경이다. 이 절에서는 이러한 환경에 적용되는 RD 방법론을 다룬다.
 
-이 프레임워크는 서로 관련되지만 구별되는 두 설계를 포괄한다. 용량-반응 RD에서 처치 강도 $D$는 임계값의 한쪽 또는 양쪽에서 실행 변수 $X$의 결정적 연속 함수이며, 관심 추정 대상은 임계값에서의 강도의 한계 효과다. 다중값 처치 RD에서 실행 변수는 개체가 여러 이산 처치 수준 중 어느 수준을 받는지 결정하며, 추정 대상은 용량별 수준 효과 집합이다. 두 경우 모두 더 넓은 아이디어의 사례다. 즉, 임계값이 이진 스위치가 아닐 때 RD 추정 대상은 스칼라가 아닌 함수가 되며, 분석가의 임무는 이를 축약하는 것이 아니라 그 함수를 복원하는 것이다.
+이 프레임워크는 서로 관련되지만 구별되는 두 설계를 포괄한다. 용량-반응 RD에서 처치 강도 $D$는 임계값의 한쪽 또는 양쪽에서 실행 변수 $X$의 결정적 연속 함수이며 관심 추정 대상은 임계값에서의 강도의 한계 효과다. 다중값 처치 RD에서 실행 변수는 개체가 여러 이산 처치 수준 중 어느 수준을 받는지 결정하며 추정 대상은 용량별 수준 효과 집합이다. 두 경우 모두 더 넓은 아이디어의 사례다. 즉, 임계값이 이진 스위치가 아닐 때 RD 추정 대상은 스칼라가 아닌 함수가 되며 분석가의 임무는 이를 축약하는 것이 아니라 그 함수를 복원하는 것이다.
 
 #### 식별 전략
 
-이 영역의 두 가지 주요 식별 프레임워크는 dong2015identifying과 caetano2023regression에서 나오며, 서로 다르지만 상호보완적인 가정을 한다.
+이 영역의 두 가지 주요 식별 프레임워크는 dong2015identifying과 caetano2023regression에서 나오며 서로 다르지만 상호보완적인 가정을 한다.
 
-dong2015identifying은 정책 임계값 자체가 변하는 경우(예: 자격 임계값이 한 소득 수준에서 다른 수준으로 이동)를 연구하며, 관심 모수는 임계값 이동의 한계 효과다. 식별 논리는 새로운 임계값이 단일 데이터셋에서는 불연속성이 아니더라도, 임계값의 *변화*가 이전 및 새 임계값에서 추정된 수준 효과를 비교하여 그 효과를 복원할 수 있는 연속 처치 개입처럼 작용한다는 것이다. 이 추정 대상은 분석가가 "자격 규칙을 완화하면 프로그램 효과가 얼마나 변하는가?"와 같이 고전적 Sharp RD 추정 대상이 답할 수 없는 반사실적 정책 질문에 유용한 정보를 제공한다.
+dong2015identifying은 정책 임계값 자체가 변하는 경우(예: 자격 임계값이 한 소득 수준에서 다른 수준으로 이동)를 연구하며 관심 모수는 임계값 이동의 한계 효과다. 식별 논리는 새로운 임계값이 단일 데이터셋에서는 불연속성이 아니더라도, 임계값의 *변화*가 이전 및 새 임계값에서 추정된 수준 효과를 비교하여 그 효과를 복원할 수 있는 연속 처치 개입처럼 작용한다는 것이다. 이 추정 대상은 분석가가 "자격 규칙을 완화하면 프로그램 효과가 얼마나 변하는가?"와 같이 고전적 Sharp RD 추정 대상이 답할 수 없는 반사실적 정책 질문에 유용한 정보를 제공한다.
 
-caetano2023regression은 용량-반응 특수 사례를 포함하여 실행 변수에 의해 결정되는 다중값 처치를 처리하는 더 일반적인 프레임워크를 개발한다. 식별 가정은 임계값에서의 잠재적 결과 조건부 기댓값의 연속성을 처치 수준으로 색인된 조건부 기댓값 전체 가족의 연속성으로 대체한다. 이 가정 하에서 추정 대상은 용량별 국소 평균 처치효과이며, 추정량은 실행 변수와 처치 수준을 상호작용시키는 국소 다항식 회귀다. 이 프레임워크는 고전적 Sharp RD 추정 대상(처치가 이진인 경우)과 Fuzzy RD 추정 대상(처치가 이진이고 부분 순응인 경우)을 특수 사례로 복원하면서 다중값 사례도 직접 수용한다.
+caetano2023regression은 용량-반응 특수 사례를 포함하여 실행 변수에 의해 결정되는 다중값 처치를 처리하는 더 일반적인 프레임워크를 개발한다. 식별 가정은 임계값에서의 잠재적 결과 조건부 기댓값의 연속성을 처치 수준으로 색인된 조건부 기댓값 전체 가족의 연속성으로 대체한다. 이 가정 하에서 추정 대상은 용량별 국소 평균 처치효과이며 추정량은 실행 변수와 처치 수준을 상호작용시키는 국소 다항식 회귀다. 이 프레임워크는 고전적 Sharp RD 추정 대상(처치가 이진인 경우)과 Fuzzy RD 추정 대상(처치가 이진이고 부분 순응인 경우)을 특수 사례로 복원하면서 다중값 사례도 직접 수용한다.
 
-다중 임계값 회귀 불연속 설계 절에서 개발한 cattaneo2016interpreting 및 cattaneo2021extrapolating의 다중 임계값 기법은 이 설계 공간의 세 번째 축이다. 용량이 이산적이고 정책 규칙이 여러 임계값(용량 수준당 하나)을 통해 시행될 때, 다중 임계값 추정량은 임계값들을 통합하여 용량-반응 곡선을 복원한다. 통합 가정은 가볍지 않다. 각 임계값의 국소 처치효과가 동일한 기저 인과 모수를 식별해야 하며, 서로 다른 임계값의 한계 순응자들이 체계적으로 다른 개체라면 이 가정은 실패한다.
+다중 임계값 회귀 불연속 설계 절에서 개발한 cattaneo2016interpreting 및 cattaneo2021extrapolating의 다중 임계값 기법은 이 설계 공간의 세 번째 축이다. 용량이 이산적이고 정책 규칙이 여러 임계값(용량 수준당 하나)을 통해 시행될 때, 다중 임계값 추정량은 임계값들을 통합하여 용량-반응 곡선을 복원한다. 통합 가정은 가볍지 않다. 각 임계값의 국소 처치효과가 동일한 기저 인과 모수를 식별해야 하며 서로 다른 임계값의 한계 순응자들이 체계적으로 다른 개체라면 이 가정은 실패한다.
 
 #### 추정 대상
 
@@ -36166,18 +35377,18 @@ suppressPackageStartupMessages({
 
 set.seed(20240515)
 
-## Two cutoffs (0 and 10) define three dose levels.
-## Dose 0 for X < 0, dose 1 for X in [0, 10), dose 2 for X >= 10.
-## True dose-response is concave: tau(1) = 0.6, tau(2) = 0.9.
+# Two cutoffs (0 and 10) define three dose levels.
+# Dose 0 for X < 0, dose 1 for X in [0, 10), dose 2 for X >= 10.
+# True dose-response is concave: tau(1) = 0.6, tau(2) = 0.9.
 n <- 5000
 X <- runif(n, -20, 30)
 D <- as.integer(X >= 0) + as.integer(X >= 10)
 Y <- 0.05 * X + 0.6 * (D == 1) + 0.9 * (D == 2) + rnorm(n, sd = 0.5)
 dat <- data.frame(X, Y, D)
 
-## Estimate the level jump at each cutoff by a local-linear regression
-## inside a fixed bandwidth. We use a 5-unit bandwidth on each side and
-## a triangular kernel weight, matching the rdrobust default kernel.
+# Estimate the level jump at each cutoff by a local-linear regression
+# inside a fixed bandwidth. We use a 5-unit bandwidth on each side and
+# a triangular kernel weight, matching the rdrobust default kernel.
 local_linear_jump <- function(data, cutoff, h = 5) {
   d <- data %>%
     filter(X >= cutoff - h, X <= cutoff + h) %>%
@@ -36208,7 +35419,7 @@ rd_table <- data.frame(
 rd_table
 ```
 
-이 표는 각 임계값에서 추정된 점프를 보고한다. $X = 0$에서의 점프는 용량 0에서 용량 1로 이동하는 한계 효과를 식별하고, $X = 10$에서의 점프는 용량 1에서 용량 2로 이동하는 한계 효과를 식별한다. `est` 열을 `true_jump`와 비교하면 시뮬레이션된 참값에 대해 추정량을 검증할 수 있다. 복원된 용량-반응은 오목하며(더 높은 임계값에서의 한계 효과가 더 작음), 이는 시뮬레이션에 내장된 수확체감 패턴을 반영한다.
+이 표는 각 임계값에서 추정된 점프를 보고한다. $X = 0$에서의 점프는 용량 0에서 용량 1로 이동하는 한계 효과를 식별하고 $X = 10$에서의 점프는 용량 1에서 용량 2로 이동하는 한계 효과를 식별한다. `est` 열을 `true_jump`와 비교하면 시뮬레이션된 참값에 대해 추정량을 검증할 수 있다. 복원된 용량-반응은 오목하며(더 높은 임계값에서의 한계 효과가 더 작음), 이는 시뮬레이션에 내장된 수확체감 패턴을 반영한다.
 
 용량별 수준 효과는 직접 그래프로 그릴 수 있다.
 
@@ -36230,12 +35441,12 @@ ggplot(rd_table, aes(x = factor(cutoff), y = est)) +
 실무 작업을 위해 Cattaneo, Titiunik, Vazquez-Bare가 공개한 `rdmulti` 패키지는 기반 `rdrobust` 엔진(calonico2014robust)을 통해 적절한 편향 보정 강건 표준오차와 함께 임계값별 추정량과 통합 추정량을 모두 구현한다. 사용자가 데이터, 실행 변수, 임계값, 임계값 배정을 전달하면 패키지가 대역폭 선택(cattaneo2016interpreting 다중 임계값 관례 사용), 커널 가중치 부여, 추론을 처리한다.
 
 ```r
-## install.packages(c("rdmulti", "rdrobust"))
-## CRAN, Cattaneo-Titiunik-Vazquez-Bare
+# install.packages(c("rdmulti", "rdrobust"))
+# CRAN, Cattaneo-Titiunik-Vazquez-Bare
 library(rdmulti)
 library(rdrobust)
 
-## Cutoff-specific RD: estimate the level jump at each cutoff separately.
+# Cutoff-specific RD: estimate the level jump at each cutoff separately.
 res_each <- rdmc(
   Y       = Y,
   X       = X,
@@ -36244,7 +35455,7 @@ res_each <- rdmc(
 )
 summary(res_each)
 
-## Pooled estimate of the dose-response across cutoffs.
+# Pooled estimate of the dose-response across cutoffs.
 res_pool <- rdms(
   Y       = Y,
   X       = X,
@@ -36255,9 +35466,9 @@ res_pool <- rdms(
 summary(res_pool)
 ```
 
-`summary(res_each)` 출력은 임계값당 한 행으로 구성된 표이며, 임계값별 RD 계수, 강건 표준오차, 편향 보정 95% 신뢰구간, calonico2014robust MSE 최소화 규칙으로 선택된 최적 대역폭을 보고한다. 이를 해석하는 올바른 방법은 위의 직접 구현 표와 동일하다. 효과가 통계적으로 0과 구별되는 임계값을 찾고, 용량-반응 형태를 살피며, 각 임계값에서 사용된 대역폭을 비교한다(대역폭의 큰 차이는 용량 범위 전반에서 실행 변수 밀도가 불균일함을 알린다).
+`summary(res_each)` 출력은 임계값당 한 행으로 구성된 표이며 임계값별 RD 계수, 강건 표준오차, 편향 보정 95% 신뢰구간, calonico2014robust MSE 최소화 규칙으로 선택된 최적 대역폭을 보고한다. 이를 해석하는 올바른 방법은 위의 직접 구현 표와 동일하다. 효과가 통계적으로 0과 구별되는 임계값을 찾고 용량-반응 형태를 살피며 각 임계값에서 사용된 대역폭을 비교한다(대역폭의 큰 차이는 용량 범위 전반에서 실행 변수 밀도가 불균일함을 알린다).
 
-`summary(res_pool)` 출력은 균등 통합 가정(각 임계값이 동일한 가중치를 가짐) 하에 임계값별 효과를 집계하는 단일 통합 추정치다. 분석가가 임계값별 국소 효과가 동일한 기저 모수를 식별한다고 믿을 때는 통합 객체가 올바른 요약이며, 그렇지 않을 때는 세분화된 `res_each` 객체가 올바른 요약이다. cattaneo2021extrapolating이 권장하는 위약 진단은 임계값을 하나씩 제외하고 다시 통합하는 것이다. 통합 추정치가 불안정하다면 임계값별 효과가 이질적이므로 개별적으로 보고해야 한다는 증거다.
+`summary(res_pool)` 출력은 균등 통합 가정(각 임계값이 동일한 가중치를 가짐) 하에 임계값별 효과를 집계하는 단일 통합 추정치다. 분석가가 임계값별 국소 효과가 동일한 기저 모수를 식별한다고 믿을 때는 통합 객체가 올바른 요약이며 그렇지 않을 때는 세분화된 `res_each` 객체가 올바른 요약이다. cattaneo2021extrapolating이 권장하는 위약 진단은 임계값을 하나씩 제외하고 다시 통합하는 것이다. 통합 추정치가 불안정하다면 임계값별 효과가 이질적이므로 개별적으로 보고해야 한다는 증거다.
 
 정책 임계값 자체가 이동하는 연속 용량 사례의 경우, dong2015identifying 추정량은 두 번의 `rdrobust` 추정(별도의 데이터셋 또는 하위 기간에서 이전 임계값과 새 임계값에 대해 각각 실행)을 수행하고 그 차이를 한계 임계값 효과로 보고함으로써 직접 구현할 수 있다.
 
@@ -36265,12 +35476,11 @@ caetano2023regression 프레임워크 하의 다중값 처치 사례의 경우, 
 
 진단
 
-RD 타당성을 위한 가정 절의 진단은 모두 그대로 적용되며, 추가 요구사항이 더해진다. 연속성은 용량 전반의 평균뿐만 아니라 *각 용량 수준*에서의 잠재적 결과 조건부 기댓값에 대해서도 성립해야 한다. 자연스러운 진단은 각 용량 수준별로 결과에 대한 실행 변수를 개별적으로 그려 임계값에서 각 곡선의 매끄러움을 점검하는 것이다. 한 용량별 곡선에서는 점프가 나타나는데 다른 곡선에서는 나타나지 않는다면 다중값 처치 식별 가정이 위반되고 있다는 위험 신호다.
+RD 타당성을 위한 가정 절의 진단은 모두 그대로 적용되며 추가 요구사항이 더해진다. 연속성은 용량 전반의 평균뿐만 아니라 *각 용량 수준*에서의 잠재적 결과 조건부 기댓값에 대해서도 성립해야 한다. 자연스러운 진단은 각 용량 수준별로 결과에 대한 실행 변수를 개별적으로 그려 임계값에서 각 곡선의 매끄러움을 점검하는 것이다. 한 용량별 곡선에서는 점프가 나타나는데 다른 곡선에서는 나타나지 않는다면 다중값 처치 식별 가정이 위반되고 있다는 위험 신호다.
 
 mccrary2008manipulation 밀도 검정은 용량 분포에 주의를 기울여 다시 실행해야 한다. 임계값 근처의 개체가 더 후한 용량을 받기 위해 실행 변수를 체계적으로 허위 보고하는 연속 용량 함수 $d(x)$는 조작이 고전적 Sharp RD를 무너뜨리는 것과 같은 방식으로 설계를 훼손한다. 다만 증상이 단일 이진 임계값이 아니라 특정 용량 자격 임계값에서의 비대칭적 쏠림으로 나타난다.
 
-cattaneo2021extrapolating이 권장하는 통합 타당성 위약 검정은 전체 표본에서 용량-반응 곡선을 추정한 뒤, 임계값을 하나씩 제외한 부분표본에서 다시 추정하는 것이다. 개별 임계값을 제외할 때 통합 추정치가 불안정하다면 서로 다른 임계값의 국소 처치효과가 동일한 기저 모수를 식별하지 않는다는 증거이며, 이 경우 통합 곡선 대신 용량별 추정치를 보고해야 한다.
-
+cattaneo2021extrapolating이 권장하는 통합 타당성 위약 검정은 전체 표본에서 용량-반응 곡선을 추정한 뒤, 임계값을 하나씩 제외한 부분표본에서 다시 추정하는 것이다. 개별 임계값을 제외할 때 통합 추정치가 불안정하다면 서로 다른 임계값의 국소 처치효과가 동일한 기저 모수를 식별하지 않는다는 증거이며 이 경우 통합 곡선 대신 용량별 추정치를 보고해야 한다.
 
 RD가 작동하는 경우와 실패하는 경우
 
@@ -36292,8 +35502,7 @@ RD가 응용 맥락에 잘 맞는다면 이용 가능한 설계 중 가장 신�
 <!-- Chapter: 28-interrupted-time-series.Rmd -->
 <!-- ========================================= -->
 
-
-## 시간 단절 설계 
+## 시간 단절 설계
 
 특정 시점에 시작되는 정책, 개입 또는 처치의 영향을 평가할 때, 시간은 구동 변수(running variable, 배정 변수)가 된다. 이러한 환경에서 인과 추론을 위한 두 가지 널리 사용되는 준실험(quasi-experimental) 방법론은 강력한 도구를 제공한다:
 
@@ -36327,7 +35536,6 @@ ITS는 보다 광범위한 시계열 접근법을 채택하여 개입 전후의 
 
 > 예시: 5년 동안 월별 고용률에 미친 최저임금 인상의 영향을 평가하는 경우.
 
-
 표 19 는 RDiT와 ITS의 사용 시점을 보여준다.
 
 | 특징 | RDiT | ITS |
@@ -36338,8 +35546,7 @@ ITS는 보다 광범위한 시계열 접근법을 채택하여 개입 전후의 
 | 핵심 가정 | 절단점 직전과 직후의 관측 단위는 비교 가능함 | 개입이 없었다면 추세가 변함없이 지속되었을 것임 |
 | 대역폭 / 윈도우 | $T^*$ 주변의 대역폭 $h$ 사용 | 일반적으로 전체 개입 전/후 기간 사용 |
 | 데이터 요구조건 | $T^*$ 주변의 고해상도(고빈도) 데이터 | 추세를 확립할 수 있는 충분한 개입 전/후 관측치 |
-: RDiT와 ITS의 차이점. 
-
+: RDiT와 ITS의 차이점.
 
 이 방법들은 다음과 같은 경우에 특히 유용하다:
 
@@ -36347,12 +35554,9 @@ ITS는 보다 광범위한 시계열 접근법을 채택하여 개입 전후의 
 - 단위별로 서로 다른 시점에 정책이 순차적으로 도입되는 경우 (예: 주별 의료 정책 도입).
 - 유효한 횡단면 비교 집단이 존재하지 않아 이중차분법이나 매칭을 적용할 수 없는 경우.
 
-
-
 이어지는 절에서는 두 접근법에 대한 추정 전략, 가정 및 진단 방법을 살펴본다.
 
-
-### 시간 회귀 단절 
+### 시간 회귀 단절
 
 시간 회귀 단절(Regression Discontinuity in Time, RDiT)은 "구동 변수(forcing variable)"가 시간 자체가 되는 회귀 단절(Regression Discontinuity) 설계의 특수한 형태이다. 정확한 절단 시점 $T^*$에서 정책이나 개입이 시행된다. 우리는 인과 효과를 추정하기 위해 $T^*$ 직전과 직후의 관측치를 비교한다.
 
@@ -36391,7 +35595,7 @@ RDiT는 $T^*$ 주변의 국소적 윈도우에 초점을 맞추기 때문에, �
 | 처치 배정 | $X$의 임계값에 기반 | $T^*$의 임계값에 기반 |
 | 가정 | 순위 조작 부재, 매끄러운 잠재적 결과 | 사전 기대 행동 부재, 매끄러운 교란 요인 |
 | 주요 과제 | $X$의 조작 (소팅/군집화) | 계열상관, 사전 기대 효과 |
-: 전통적 RD 대신 RDiT가 사용되는 경우. 
+: 전통적 RD 대신 RDiT가 사용되는 경우.
 
 #### 추정 및 모델 선택
 
@@ -36411,12 +35615,11 @@ RDiT는 시계열 데이터를 사용하므로 두 번째 우려사항은 잔차
 - 오차항 $\epsilon_{it}$에 계열 의존성이 존재하는 경우 명확한 해결책이 없다(시차 종속변수를 도입하면 모형이 오지정될 수 있음).
 - 결과변수 $y_{it}$에 계열 의존성이 존재하는 경우:
  - 윈도우가 길어질수록 정확한 처치 효과를 식별하기가 어려워진다.
- - 시차 종속변수를 포함하는 것이 도움이 될 수 있으나, 시간에 따라 변하는 처치 효과나 과적합으로 인해 여전히 편향이 발생할 수 있다.
+ - 시차 종속변수를 포함하는 것이 도움이 될 수 있으나 시간에 따라 변하는 처치 효과나 과적합으로 인해 여전히 편향이 발생할 수 있다.
 
 실무적으로가 두 경우의 경계가 명확한 경우는 드물기 때문에, 보고 시에는 HAC 추론(단절적 시계열 절의 '자기상관 다루기'에 자세히 설명됨)이 더 안전한 기본값으로 사용되며 모수적 오차 모형은 의존성 구조가 강하고 잘 이해되어 있는 경우를 위해 남겨둔다.
 
 아래의 세 가지 모형 변형은 가장 단순하고 신뢰할 수 있는 명세에서 시작하여 추가적인 가정을 대가로 유연성을 확보하는 더 풍부한 형태로 발전한다. 이는 메뉴판이라기보다는 사다리로 이해하는 것이 좋다. 대부분의 실증 연구는 가장 아래 단계에서 시작하여 데이터가 뒷받침할 때만 사다리를 올라간다.
-
 
 1. 기본 국소 선형 모형 (RDiT에서 선호됨)
 
@@ -36439,7 +35642,6 @@ $$
 
 이 모형은 처치 효과가 장기 추세가 아니라 $T^*$에서의 불연속성으로부터 식별되도록 보장한다. 이는 대부분의 RDiT 응용 연구에서 기본 작업 모형(workhorse specification)으로 사용된다. 투명하고 추정하기 쉬우며 계수 $\tau$가 절단점에서의 수준 변화(level shift)로 직접 해석된다. 이러한 투명성의 대가는 기저 추세의 잔여 곡률이 $\tau$에 흡수된다는 점이며 따라서 국소 선형 형태는 양쪽에서 직선 근사가 타당할 만큼 대역폭이 충분히 좁을 때 가장 신뢰할 수 있다.
 
-
 2. 이차 국소 모형 (비선형 추세 허용)
 
 결과변수가 시간에 따라 곡률을 보이는 경우 이차항을 추가할 수 있다:
@@ -36452,7 +35654,6 @@ $$
 - $\alpha_4 (T_t - T^*)^2 D_t$는 비선형 처치 후 효과를 허용한다.
 
 이 모형은 시각적 검토를 통해 절단점 근처에서 곡선 관계가 나타날 때 유용하다. 이차 모형은 일종의 헤지(hedge)로 이해하는 것이 가장 좋다. 즉, 양쪽에 2개의 추가 모수를 도입하는 대가로 기본 모형의 선형성 가정을 완화한다. 이러한 헤지는 대역폭을 넓혀야 할 때($T^*$ 근처의 데이터가 희소할 때) 또는 기존 궤적이 눈에 띄게 굽어 있을 때 매력적이다. 그러나 대역폭이 좁을 때는 너무 적은 관측점에 이차 적합을 적용하면 노이즈에 과도하게 반응하여 정책과 무관한 불연속성을 만들어내거나 지워버릴 수 있어 위험하다. 경험 법칙상 기본 모형의 잔차 플롯이 체계적인 곡률을 보이지 않는 한 선형 명세를 넘어가지 않는 것이 좋으며 이차항을 넘어서는 고차항은 완전히 피해야 한다. RDiT에서 고차 다항식은 가짜 효과를 생성하는 것으로 악명 높으며 이는 회귀 단절 문헌에서도 강조되는 우려사항이다.
-
 
 3. 확장 국소 선형 모형 (교란 요인에 대한 로버스트 통제)
 
@@ -36477,7 +35678,6 @@ $$
 
 확장 설계는 $Y_t$의 잔여 변동이 주로 절단점을 관통하여 매끄럽게 추세를 형성하는 관측 가능한 요인들에 의해 유발된다고 의심될 때 자연스러운 선택이다. 이러한 환경에서 전체 표본에 대해 공변량을 분리해내면 분석가가 고차 다항식을 적합할 필요 없이 국소 비교를 더욱 정밀하게 만들 수 있다. 확장 모형은 또한 관측 변수에 기반한 선택의 보다 넓은 논리와 자연스럽게 연결된다. 즉, $X$에 대한 잔차화는 $X$가 처치 효과로 오인될 수 있는 시변 교란을 포착하는 범위 내에서만 실익을 제공한다. 관련 교란 요인이 관측되지 않는 경우 1단계 잔차화는 식별을 구제할 수 없으며 이러한 경우에는 도구변수나 합성 통제 비교와 같은 다른 설계가 필요하다.
 
-
 #### RDiT의 장점
 
 시간 회귀 단절의 주요 장점 중 하나는 표준 이중차분법 접근법을 적용할 수 없는 사례를 다룰 수 있다는 점이다. 이는 일반적으로 처치 시행에 횡단면적 변동이 없을 때 발생한다. 즉, 모든 단위가 동시에 처치를 받아 비교할 미처치 통제 집단이 남아있지 않은 경우이다. 이러한 경우 RDiT는 처치 배정의 시간적 불연속성을 활용하여 실행 가능한 대안을 제공한다.
@@ -36497,7 +35697,7 @@ DiD의 대안이 되는 것 외에도 RDiT는 단순한 사전/사후 비교보�
 | 사건 연구 | 여러 시점 모델링 | 동태적 처치 효과 추정 | 순차적(시차적) 개입 필요 |
 | 단순 사전/사후 비교 | 단순 전후 설계 | 통제 집단 불필요 | 처치 효과와 시간 추세를 분리할 수 없음 |
 | 시간 회귀 단절 | 시간을 구동 변수로 사용 | 유연한 다항 시간 추세 | 다항식 선택에 민감, 시간에 따라 변하는 처치 모델링 불가 |
-: 다른 방법론과의 비교. 
+: 다른 방법론과의 비교.
 
 #### RDiT의 한계와 과제
 
@@ -36523,7 +35723,7 @@ McCrary 검정 적용 불가
 
 ##### 시간에 따라 변하는 처치 효과 모델링의 어려움
 
-RDiT는 시간에 따라 변하는 처치 효과를 자연스럽게 수용하지 못하여 명세 오류를 유발할 수 있다. 이 설계는 $T^*$에서의 점프라는 단일 수치를 추정하도록 구축되었으므로, 해당 기간 동안 효과가 증가, 감쇠 또는 진동하는 처치에 대해는 매우 취약하다. 시간 윈도우를 선택할 때:
+RDiT는 시간에 따라 변하는 처치 효과를 자연스럽게 수용하지 못하여 명세 오류를 유발할 수 있다. 이 설계는 $T^*$에서의 점프라는 단일 수치를 추정하도록 구축되었으므로 해당 기간 동안 효과가 증가, 감쇠 또는 진동하는 처치에 대해는 매우 취약하다. 시간 윈도우를 선택할 때:
 
 - 좁은 윈도우는 국소 근사를 개선하지만 통계적 검정력을 낮출 수 있다.
 - 넓은 윈도우는 더 많은 데이터를 제공하지만 추가적인 교란 요인으로 인한 편향 위험을 높인다.
@@ -36547,7 +35747,6 @@ RDiT는 시간에 따라 변하는 처치 효과를 자연스럽게 수용하지
 RDiT의 어려움은 처치 효과가 감지되더라도 그것이 단순한 개입의 인과적 효과 이상을 반영할 수 있다는 점이다. 사전 기대 행동, 적응 및 전략적 회피가 모두 관측된 불연속성에 기여할 수 있으므로 진정한 인과 효과를 분리해내기가 더 어렵다.
 
 따라서 RDiT에 의존하는 연구자는 이러한 행동이 결과를 주도하지 않는다는 강력한 논거를 제시해야 한다. 이를 위해 종종 추가적인 강건성 검정, 대안적 모형 명세, 또는 대안적 설명을 배제하기 위한 다른 방법과의 비교가 필요하다.
-
 
 #### 강건성 검정을 위한 권장사항
 
@@ -36606,7 +35805,6 @@ RDiT는 시계열 프레임워크에서 작동하므로 잔차의 계열 의존�
 1. 전체 표본을 사용하여 주요 예측변수를 통제함으로써, 처치 효과를 교란할 수 있는 중요한 공변량을 모형이 고려하도록 한다.
 2. 더 좁은 대역폭에서 조건화된 2단계 모형을 추정하여 과적합에 대한 강건성을 유지하면서 국소 근사를 정교화한다.
 
-
 #### 성공적인 실제 적용 분야
 
 RDiT가 어디에서 활용되어 왔는지 살펴보는 것은 매우 유익하다. 이들 문헌에 나타나는 반복적인 패턴은이 설계가 *언제* 가장 신뢰할 수 있는지를 알려주기 때문이다. 즉, 정책 시행일이 명확하고 결과변수가 고빈도로 측정되며 기저 추세를 합리적으로 모형화하여 제거할 수 있을 때이다.
@@ -36633,7 +35831,7 @@ RDiT가 어디에서 활용되어 왔는지 살펴보는 것은 매우 유익하
 
 ```r
 -------------------------------------------------------------------
-## 0. 라이브러리
+# 0. 라이브러리
 -------------------------------------------------------------------
 if(!require("sandwich")) install.packages("sandwich", quiet=TRUE)
 if(!require("lmtest"))   install.packages("lmtest",   quiet=TRUE)
@@ -36641,26 +35839,26 @@ library(sandwich)
 library(lmtest)
 
 -------------------------------------------------------------------
-## 1. 합성 데이터 생성
+# 1. 합성 데이터 생성
 -------------------------------------------------------------------
 set.seed(123)
 n      <- 200                # 총 시점 수
 T_star <- 100                # 절단(정책/개입) 시점
 t_vals <- seq_len(n)         # 시간 인덱스: 1, 2, ..., n
 
-## 결과변수 Y는 선형 사전 추세, 약간의 이차 성분,
-## T_star에서의 +5 점프,
-## 약간의 사인파 계절성 및 무작위 노이즈를 가짐.
+# 결과변수 Y는 선형 사전 추세, 약간의 이차 성분,
+# T_star에서의 +5 점프,
+# 약간의 사인파 계절성 및 무작위 노이즈를 가짐.
 Y <- 0.4 * t_vals +          # 기본 기울기
      0.002 * (t_vals^2) +    # 약간의 곡률
      ifelse(t_vals >= T_star, 5, 0) +  # T_star에서의 점프
      2*sin(t_vals / 8) +              # 약한 계절성 패턴
      rnorm(n, sd = 2)                 # 무작위 노이즈
 
-## 시간에 따라 함께 증가하는 선택적 교란요인 X
+# 시간에 따라 함께 증가하는 선택적 교란요인 X
 X <- 1.5 * t_vals + rnorm(n, sd=5)
 
-## 모든 변수를 단일 데이터 프레임에 저장
+# 모든 변수를 단일 데이터 프레임에 저장
 df_full <- data.frame(t = t_vals, Y = Y, X = X)
 ```
 
@@ -36668,11 +35866,11 @@ df_full <- data.frame(t = t_vals, Y = Y, X = X)
 
 ```r
 -------------------------------------------------------------------
-## 2. 전체 데이터셋 플롯 및 절단점 강조
+# 2. 전체 데이터셋 플롯 및 절단점 강조
 -------------------------------------------------------------------
-## par(mfrow=c(1,2))  # 두 개의 플롯을 나란히 생성
+# par(mfrow=c(1,2))  # 두 개의 플롯을 나란히 생성
 
-## 플롯 1: 전체 데이터
+# 플롯 1: 전체 데이터
 plot(df_full$t, df_full$Y, pch=16,
      xlab="시간 (t)", ylab="결과변수 (Y)",
      main="T_star에서의 실제 점프를 포함한 전체 시계열")
@@ -36681,26 +35879,26 @@ abline(v=T_star, lwd=2)  # 절단점 수직선
 
 ```r
 -------------------------------------------------------------------
-## 3. T_star 주변의 국소 대역폭(h)으로 제한
+# 3. T_star 주변의 국소 대역폭(h)으로 제한
 -------------------------------------------------------------------
 h <- 10
 df_local <- subset(df_full, abs(t - T_star) < h)
 
-## 국소 회귀를 위한 변수 생성
+# 국소 회귀를 위한 변수 생성
 df_local$D           <- ifelse(df_local$t >= T_star, 1, 0)
 df_local$t_centered  <- df_local$t - T_star
 
 -------------------------------------------------------------------
-## 4. 기본 국소 선형 RDiT 모형
+# 4. 기본 국소 선형 RDiT 모형
 -------------------------------------------------------------------
-## 모형:
-## Y = alpha_0 + alpha_1*(t - T_star) + tau*D + alpha_2*(t - T_star)*D + error
+# 모형:
+# Y = alpha_0 + alpha_1*(t - T_star) + tau*D + alpha_2*(t - T_star)*D + error
 mod_rdit_linear <- lm(Y ~ t_centered + D + t_centered:D, data = df_local)
-## 잠재적 계열상관을 조정한 로버스트(HC) 표준오차
+# 잠재적 계열상관을 조정한 로버스트(HC) 표준오차
 res_rdit_linear <- coeftest(mod_rdit_linear, vcov = vcovHC(mod_rdit_linear, type="HC1"))
 
 -------------------------------------------------------------------
-## 5. 국소 다항식 (이차) RDiT 모형
+# 5. 국소 다항식 (이차) RDiT 모형
 -------------------------------------------------------------------
 df_local$t_centered2 <- df_local$t_centered^2
 mod_rdit_quad <- lm(Y ~ t_centered + t_centered2 + D + t_centered:D + t_centered2:D,
@@ -36708,14 +35906,14 @@ mod_rdit_quad <- lm(Y ~ t_centered + t_centered2 + D + t_centered:D + t_centered
 res_rdit_quad <- coeftest(mod_rdit_quad, vcov = vcovHC(mod_rdit_quad, type="HC1"))
 
 -------------------------------------------------------------------
-## 6. 도넛 접근법: 절단점 근처 관측치 제외
+# 6. 도넛 접근법: 절단점 근처 관측치 제외
 -------------------------------------------------------------------
 df_donut <- subset(df_local, abs(t - T_star) > 1)  # t_star +/- 1 단위 제거
 mod_rdit_donut <- lm(Y ~ t_centered + D + t_centered:D, data = df_donut)
 res_rdit_donut <- coeftest(mod_rdit_donut, vcov = vcovHC(mod_rdit_donut, type="HC1"))
 
 -------------------------------------------------------------------
-## 7. 위약 검정: 가짜 절단점
+# 7. 위약 검정: 가짜 절단점
 -------------------------------------------------------------------
 T_fake <- 120
 df_placebo <- subset(df_full, abs(t - T_fake) < h)
@@ -36730,7 +35928,7 @@ res_rdit_placebo <-
  coeftest(mod_rdit_placebo, vcov = vcovHC(mod_rdit_placebo, type = "HC1"))
 
 -------------------------------------------------------------------
-## 8. 확장 RDiT 모형 (X 통제)
+# 8. 확장 RDiT 모형 (X 통제)
 -------------------------------------------------------------------
 mod_rdit_aug <- lm(Y ~ X + t_centered + D + t_centered:D, data = df_local)
 res_rdit_aug <- coeftest(mod_rdit_aug, vcov = vcovHC(mod_rdit_aug, type="HC1"))
@@ -36740,7 +35938,7 @@ res_rdit_aug <- coeftest(mod_rdit_aug, vcov = vcovHC(mod_rdit_aug, type="HC1"))
 
 ```r
 -------------------------------------------------------------------
-## 9. 국소 데이터 및 적합된 RDiT 선 플롯팅
+# 9. 국소 데이터 및 적합된 RDiT 선 플롯팅
 -------------------------------------------------------------------
 plot(
     df_local$t,
@@ -36751,7 +35949,7 @@ plot(
     main = "T_star 주변의 국소 윈도우"
 )
 
-## 매끄러운 선을 그리기 위해 중심화된 시간 기준으로 데이터 정렬
+# 매끄러운 선을 그리기 위해 중심화된 시간 기준으로 데이터 정렬
 df_local_sorted <- df_local[order(df_local$t_centered),]
 pred_linear     <- predict(mod_rdit_linear, newdata = df_local_sorted)
 lines(df_local_sorted$t, pred_linear, lwd = 2)
@@ -36762,7 +35960,7 @@ abline(v=T_star, lwd=2)
 
 ```r
 -------------------------------------------------------------------
-## 요약 출력 및 간략한 해석
+# 요약 출력 및 간략한 해석
 -------------------------------------------------------------------
 
 cat(" 국소 선형 RDiT (기본):\n")
@@ -36787,8 +35985,7 @@ print(res_rdit_aug)
 - 도넛 모형에서 기본 모형과의 큰 차이는 T_star 근처의 국소적 이상치나 사전 기대 행동을 시사할 수 있다.
 - 확장 모형에서 $X$를 통제하면 $X$가 $Y$ 및 시간 모두와 상관되어 있을 경우 $\tau$가 변할 수 있다.
 
-
-### 단절적 시계열 
+### 단절적 시계열
 
 단절적 시계열(Interrupted Time Series, ITS)은 개입이 시간에 따라 결과변수의 수준(level) 및/또는 추세(trend)에 미치는 영향을 평가하는 데 사용되는 강력한 준실험 방법론이다. 장기적인 개입 전후 데이터를 분석함으로써, ITS는 기존 추세가 변함없이 지속되었을 것이라는 가정 하에 개입이 없었을 경우 일어났을 반사실적 상황을 추정한다.
 
@@ -36839,7 +36036,7 @@ ITS는 다음과 같은 경우에 적합하다:
 | 즉각적 효과 (Immediate effect) | 개입 직후 결과변수에 급격하고 즉각적인 변화가 발생함. |
 | 지속적 효과 (Sustained effect) | 시간에 따라 매끄러워지는 결과변수의 점진적이고 장기적인 추세 변화. |
 | 즉각적 및 지속적 효과 모두 존재 | 돌발적인 수준 변화와 장기적인 추세 변화의 결합. |
-: ITS의 시나리오. 
+: ITS의 시나리오.
 
 첫 번째 행은이 설계가 감지할 수 있어야 하는 귀무 결과다. 두 번째는 "정책이 시작되어 결과가 점프하는" 정형화된 이야기이다. 세 번째는 점진적인 확산, 학습 또는 순응도 증가에 해당한다. 네 번째는 많은 실제 개입에서 가장 현실적이지만 데이터 측면에서 가장 까다로운 시나리오이다. 즉각적인 점프와 기울기 변화를 모두 식별하려면 미래로 투사할 수 있을 만큼 개입 전 추세가 깨끗하게 추정되어야 하기 때문이다.
 
@@ -36876,7 +36073,7 @@ $$
 3. 개입 후 기울기 변화 여부 식별 ($\beta_3$).
 4. $P_t$를 사용한 장기적 효과 검토 ($\beta_4$).
 
-모수화(parameterization)에 관한 실무적 참고사항: 유한 표본에서 $\beta_2$와 $\beta_4$가 항상 개별적으로 식별되는 것은 아니다. 둘 다 개입 후의 수준 차이를 포착하므로, 개입 후 기간이 짧거나 노이즈가 심할 경우 두 모수가 상충(trade-off)하게 된다. 일부 연구자는 $P_t$를 제외하고 상호작용항 $T_t \times D_t$에만 의존하며 다른 연구자들은 지연되거나 지체된 반응을 모형에 깔끔하게 반영하기 위해 $P_t$를 유지한다. 올바른 선택은 정책이 실질적으로 어떤 작용을 하는지에 따라 달라진다. 반응이 즉각적이고 지속적일 것으로 예상된다면 $\beta_2$만으로도 충분하다. 노출에 따라 효과가 누적되는 경우(누적 학습, 점진적 보급, 용량-반응 등)라면 $P_t$가 유효한 역할을 한다.
+모수화(parameterization)에 관한 실무적 참고사항: 유한 표본에서 $\beta_2$와 $\beta_4$가 항상 개별적으로 식별되는 것은 아니다. 둘 다 개입 후의 수준 차이를 포착하므로 개입 후 기간이 짧거나 노이즈가 심할 경우 두 모수가 상충(trade-off)하게 된다. 일부 연구자는 $P_t$를 제외하고 상호작용항 $T_t \times D_t$에만 의존하며 다른 연구자들은 지연되거나 지체된 반응을 모형에 깔끔하게 반영하기 위해 $P_t$를 유지한다. 올바른 선택은 정책이 실질적으로 어떤 작용을 하는지에 따라 달라진다. 반응이 즉각적이고 지속적일 것으로 예상된다면 $\beta_2$만으로도 충분하다. 노출에 따라 효과가 누적되는 경우(누적 학습, 점진적 보급, 용량-반응 등)라면 $P_t$가 유효한 역할을 한다.
 
 ITS는 순수하게 즉각적이거나 불연속적인 효과만을 요구하지 않는다. 효과는 점진적이거나 지연될 수 있으며 추가적인 항(예: 시차항 또는 비선형 구조)을 통해 포착할 수 있다.
 
@@ -36905,7 +36102,7 @@ ITS는 특히 공공 정책, 보건의료 연구 및 경제학에서 여러 가�
 
 ```r
 -------------------------------------------------------------------
-## 0. 라이브러리
+# 0. 라이브러리
 -------------------------------------------------------------------
 if(!require("sandwich")) install.packages("sandwich", quiet=TRUE)
 if(!require("lmtest"))   install.packages("lmtest",   quiet=TRUE)
@@ -36913,7 +36110,7 @@ library(sandwich)
 library(lmtest)
 
 -------------------------------------------------------------------
-## 1. 합성 데이터 생성
+# 1. 합성 데이터 생성
 -------------------------------------------------------------------
 set.seed(456)
 n       <- 50               # 총 시점 수
@@ -36938,11 +36135,11 @@ Y <- 1.0 * t_vals +                      # 기준 기울기
   5 * sin(t_vals / 6) +                # 약한 계절성 패턴
   rnorm(n, sd = 3)                   # 무작위 노이즈
 
-## 데이터 프레임으로 결합
+# 데이터 프레임으로 결합
 df_its <- data.frame(time = t_vals, Y = Y)
 
 -------------------------------------------------------------------
-## 2. 주요 ITS 변수 정의
+# 2. 주요 ITS 변수 정의
 -------------------------------------------------------------------
 ```
 
@@ -36958,7 +36155,7 @@ df_its$T  <- df_its$time
 df_its$P  <- ifelse(df_its$time >= T_star, df_its$time - T_star, 0)
 
 -------------------------------------------------------------------
-## 3. 전체 데이터셋 플롯 및 개입 시점 강조
+# 3. 전체 데이터셋 플롯 및 개입 시점 강조
 -------------------------------------------------------------------
 plot(
     df_its$T,
@@ -36983,20 +36180,20 @@ abline(v = T_star, lwd = 2)  # 개입 시점 수직선
 
 ```r
 -------------------------------------------------------------------
-## 4. 포괄적 ITS 모형 적합 (분할 회귀)
+# 4. 포괄적 ITS 모형 적합 (분할 회귀)
 -------------------------------------------------------------------
 mod_its <- lm(Y ~ T + D + I(T*D) + P, data = df_its)
 
-## 잠재적 자기상관을 고려한 로버스트 표준오차 사용
+# 잠재적 자기상관을 고려한 로버스트 표준오차 사용
 res_its <- coeftest(mod_its, vcov = vcovHC(mod_its, type="HC1"))
 
 -------------------------------------------------------------------
-## 5. 플롯팅을 위한 적합값 생성
+# 5. 플롯팅을 위한 적합값 생성
 -------------------------------------------------------------------
 df_its$pred_its <- predict(mod_its)
 
 반사실: 개입이 발생하지 않았을 경우 일어났을 상황
-## (즉, D = 0 및 P = 0으로 설정하여 기준 추세만 유지)
+# (즉, D = 0 및 P = 0으로 설정하여 기준 추세만 유지)
 df_its$pred_counterfactual <- predict(
     mod_its,
     newdata = transform(df_its, D = 0, P = 0)
@@ -37007,7 +36204,7 @@ df_its$pred_counterfactual <- predict(
 
 ```r
 -------------------------------------------------------------------
-## 6. 관측 데이터 및 적합된 ITS 선 플롯팅
+# 6. 관측 데이터 및 적합된 ITS 선 플롯팅
 -------------------------------------------------------------------
 plot(df_its$T, df_its$Y, pch=16,
      xlab="시간 (T)", ylab="결과변수 (Y)",
@@ -37018,7 +36215,7 @@ lines(df_its$T, df_its$pred_its, lwd=2)
 
 ```r
 -------------------------------------------------------------------
-## 7. 요약 출력 및 간략한 해석
+# 7. 요약 출력 및 간략한 해석
 -------------------------------------------------------------------
 
 print(res_its)
@@ -37052,7 +36249,7 @@ lines(df_its$T,
       lwd = 2,
       col = "blue")
 
-## 반사실 추세선 추가 (개입이 없었을 경우 일어났을 상황)
+# 반사실 추세선 추가 (개입이 없었을 경우 일어났을 상황)
 lines(
     df_its$T,
     df_its$pred_counterfactual,
@@ -37061,7 +36258,7 @@ lines(
     lty = 2
 )
 
-## 범례 추가
+# 범례 추가
 legend(
     "topleft",
     legend = c("관측 데이터", "적합된 ITS", "반사실"),
@@ -37081,7 +36278,7 @@ legend(
 
 #### 자기상관 다루기: HAC 및 ARIMA 모형
 
-ITS 장들에서는 대개 자기상관을 추론에 대한 핵심 위협으로 지목한다. 수준과 기울기 변화를 통제한 후에도 잔차는 계열상관을 띠는 경향이 있으므로, 앞선 시뮬레이션 예제에서 사용된 HC 스타일의 샌드위치 오차는 여전히 진정한 불확실성을 과소평가할 수 있다. 응용 ITS 실무에서는 널리 사용되는 두 가지 상호보완적 해결책이 있다:
+ITS 장들에서는 대개 자기상관을 추론에 대한 핵심 위협으로 지목한다. 수준과 기울기 변화를 통제한 후에도 잔차는 계열상관을 띠는 경향이 있으므로 앞선 시뮬레이션 예제에서 사용된 HC 스타일의 샌드위치 오차는 여전히 진정한 불확실성을 과소평가할 수 있다. 응용 ITS 실무에서는 널리 사용되는 두 가지 상호보완적 해결책이 있다:
 
 1. Newey-West 추정량을 통한 이분산 및 자기상관 일치(HAC) 표준오차 (newey1986simple): 사용자가 지정한 시차까지 임의의 계열상관에 대해 OLS 분산을 조정한다.
 2. 명시적 시계열 오차 모형: 자기회귀(또는 ARMA) 오차 프로세스와 함께 회귀를 결합 추정한다(예: `corAR1()`을 사용한 `nlme::gls()` 또는 회귀항을 포함한 `forecast::Arima()`).
@@ -37089,7 +36286,7 @@ ITS 장들에서는 대개 자기상관을 추론에 대한 핵심 위협으로 
 두 접근법 모두 잔차 자기상관함수(ACF)가 천천히 감쇠할 때 일반 HC1에 비해 추론을 안정화한다. HAC 경로는 더 단순하며 OLS 점추정치 프레임워크 내에 머무르ㄴ다. 반면 GLS/ARIMA 경로는 자기상관을 직접 모델링하므로 AR(1) (또는 고차) 가정이 대략적으로 맞을 때 더 효율적일 수 있다.
 
 ```r
-## Newey-West HAC 표준오차
+# Newey-West HAC 표준오차
 library(sandwich)
 library(lmtest)
 
@@ -37103,7 +36300,7 @@ coeftest(fit, vcov = NeweyWest(fit, lag = 4, prewhite = FALSE))
 흔히 권장되는 자동 시차 선택 기준(Newey-West, 1994)은 `floor(4 * (T/100)^(2/9))`이며 기본 인자를 사용한 `NeweyWest(fit)`을 통해 사용할 수 있다. 선택된 시차가 의존성 범위를 적절히 포괄하는지 확인하기 위해 항상 잔차 ACF/PACF(`acf(residuals(fit))`)를 점검하라.
 
 ```r
-## AR(1) 오차를 포함한 분할 회귀 (Cochrane-Orcutt 스타일 GLS)
+# AR(1) 오차를 포함한 분할 회귀 (Cochrane-Orcutt 스타일 GLS)
 library(nlme)
 
 gls_fit <- gls(
@@ -37113,14 +36310,14 @@ gls_fit <- gls(
 )
 summary(gls_fit)
 
-## 추정된 AR(1) 계수(Phi) 및 표준화 잔차 검토
+# 추정된 AR(1) 계수(Phi) 및 표준화 잔차 검토
 intervals(gls_fit, which = "var-cov")
 ```
 
 진단 결과 월별 데이터에서 시차 12의 계절성 등 AR(1)을 넘어서는 잔차 자기상관이 나타난다면 두 가지 확장이 자연스럽다:
 
 ```r
-## 외생 회귀변수(xreg)를 포함한 Arima()를 통한 고차 ARMA 오차 모형
+# 외생 회귀변수(xreg)를 포함한 Arima()를 통한 고차 ARMA 오차 모형
 library(forecast)
 
 X <- model.matrix(~ time + intervention + time_after, data = its_data)[, -1]
@@ -37134,8 +36331,6 @@ summary(arima_fit)
 
 탐색적 모형 선택을 위해 `forecast::auto.arima(y, xreg = X)`는 AICc를 통해 `(p, d, q)` 차수 및 계절성 항을 탐색한다.
 
-
-
 ### RDiT와 ITS의 결합
 
 단일 회귀 프레임워크에서 시간 회귀 단절과 단절적 시계열을 결합하는 것은 표준적인 방식은 아니지만 하이브리드 또는 확장 접근법을 통해 다음 두 가지를 모두 포착할 수 있다:
@@ -37144,7 +36339,6 @@ summary(arima_fit)
 2. 개입 전후의 장기적인 추세 변화.
 
 두 설계는 서로 인접하지만 다른 질문에 답한다. RDiT는 "절단점에서 무슨 일이 일어났는가?"를 묻는 반면, ITS는 "궤적에서 무엇이 바뀌었는가?"를 묻는다. 정책이 두 가지 효과를 모두 일으킬 가능성이 있을 때(더 느린 구조적 변화 위에 즉각적인 반응이 얹혀 있는 경우), 어느 한 설계만으로는 완전히 만족스럽지 못한다. 즉, ITS는 국소 점프를 더 완만한 기울기 변화로 평균화해 버리고 RDiT는 장기적인 표류를 잔차의 일부로 취급한다. 아래 전략들은 두 대상을 한 번에 식별하려고 얼마나 적극적으로 시도하는지에 따라 차이가 있다. 다음은 가장 단순한 것부터 가장 야심찬 것까지 대략적으로 정렬된 RDiT와 ITS 아이디어 결합을 위한 개념적 전략들이다.
-
 
 #### 국소 불연속성 항을 추가하여 ITS 모형 확장
 
@@ -37170,15 +36364,15 @@ RDiT 스타일의 국소 불연속성을 포함하기 위해, $T^*$ 주변에 �
 
 $$
 \begin{aligned}
-Y_t =& \beta_0 
+Y_t =& \beta_0
 
- + \beta_1 T_t 
- + \beta_2 D_t 
+ + \beta_1 T_t
+ + \beta_2 D_t
  + \beta_3 (T_t \times D_t)
  + \beta_4 P_t \\
  &\quad + \alpha_1 (T_t - T^*)\mathbf{1}(\lvert T_t - T^* \rvert < h)
 
- + \alpha_2 (T_t - T^*) D_t \mathbf{1}(\lvert T_t - T^* \rvert < h) 
+ + \alpha_2 (T_t - T^*) D_t \mathbf{1}(\lvert T_t - T^* \rvert < h)
  + \epsilon_t.
 \end{aligned}
 $$
@@ -37195,7 +36389,6 @@ $$
 - 추가 모수는 복잡성을 야기하고 잠재적인 과적합을 유발할 수 있다.
 
 위험은 개입 후 기간에 비해 $h$가 작을 때 가장 심각하다. 이 경우 국소 항들이 전역 항들과 거의 다중공선성을 갖게 되어 점추정치가 합리적으로 보이더라도 표준오차가 급증한다. 건전성 점검으로서 국소 항을 포함하거나 제외한 상태로 모형을 적합하여 전역 $\beta$ 계수가 미미하게만 변하는지 확인하라. 큰 변동이 있다면 두 세트의 모수가 동일한 변동을 놓고 경쟁하고 있음을 나타내며 이는 데이터가 두 효과를 모두 감당하기 어렵다는 경고 신호이다.
-
 
 #### 2단계 (또는 다단계) 모델링
 
@@ -37224,8 +36417,7 @@ $$
 Y_t^* = \beta_0 + \beta_1 T_t + \beta_2 D_t + \beta_3 (T_t \times D_t) + \beta_4 P_t + \nu_t.
 $$
 
-여기서 $Y_t^*$는 1단계에서 국소적으로 추정된 점프를 제거한 후의 결과변수이다. 이는 단일 통합 회귀가 아니라 국소(RDiT) 및 전역(ITS) 분석을 결합한 2단계 접근법이다. 주요 매력은 개념적 명확성이다. 각 단계는 그에 가장 적합한 도구를 사용하여 명확한 질문에 답하며 분석가는 두 추정치를 단일 방정식에 억지로 집어넣지 않고도 모두 보고할 수 있다. 주요 약점은 2단계의 표준오차가 1단계 $\hat{\tau}$의 불확실성을 무시한다는 점이므로, 솔직한 추론을 위해서는 붓스트랩(또는 해석적 보정)이 필요하다. 2단계 워크플로는 분석가가 국소 점프에 대해 단일 수치를 방어하는 데 편안함을 느끼고 주로 그 점프를 제외한 순 장기 궤적을 규명하고자 ITS를 사용하려 할 때 가장 유용하다.
-
+여기서 $Y_t^*$는 1단계에서 국소적으로 추정된 점프를 제거한 후의 결과변수이다. 이는 단일 통합 회귀가 아니라 국소(RDiT) 및 전역(ITS) 분석을 결합한 2단계 접근법이다. 주요 매력은 개념적 명확성이다. 각 단계는 그에 가장 적합한 도구를 사용하여 명확한 질문에 답하며 분석가는 두 추정치를 단일 방정식에 억지로 집어넣지 않고도 모두 보고할 수 있다. 주요 약점은 2단계의 표준오차가 1단계 $\hat{\tau}$의 불확실성을 무시한다는 점이므로 솔직한 추론을 위해서는 붓스트랩(또는 해석적 보정)이 필요하다. 2단계 워크플로는 분석가가 국소 점프에 대해 단일 수치를 방어하는 데 편안함을 느끼고 주로 그 점프를 제외한 순 장기 궤적을 규명하고자 ITS를 사용하려 할 때 가장 유용하다.
 
 #### 계층적 또는 다수준 모델링
 
@@ -37233,15 +36425,15 @@ $$
 
 $$
 \begin{aligned}
-Y_{t} &= \underbrace{\beta_0 
+Y_{t} &= \underbrace{\beta_0
 
- + \beta_1 T_t 
- + \beta_2 D_t 
+ + \beta_1 T_t
+ + \beta_2 D_t
  + \beta_3 (T_t \times D_t)
  + \beta_4 P_t}_{\text{전역 ITS 구성요소}}
  \\
  &\quad+
- \underbrace{\alpha_1 (T_t - T^*)\mathbf{1}(\lvert T_t - T^* \rvert < h) 
+ \underbrace{\alpha_1 (T_t - T^*)\mathbf{1}(\lvert T_t - T^* \rvert < h)
 
  + \alpha_2 (T_t - T^*) D_t\mathbf{1}(\lvert T_t - T^* \rvert < h)}_{\text{국소 RDiT 구성요소}}
  + \epsilon_t.
@@ -37268,7 +36460,7 @@ $$
 
 ```r
 -------------------------------------------------------------------
-## 0. 라이브러리
+# 0. 라이브러리
 -------------------------------------------------------------------
 if(!require("sandwich")) install.packages("sandwich", quiet=TRUE)
 if(!require("lmtest"))   install.packages("lmtest",   quiet=TRUE)
@@ -37276,7 +36468,7 @@ library(sandwich)
 library(lmtest)
 
 -------------------------------------------------------------------
-## 1. 합성 데이터 생성
+# 1. 합성 데이터 생성
 -------------------------------------------------------------------
 set.seed(111)
 n       <- 150             # 총 시점 수
@@ -37315,24 +36507,24 @@ Y <- 0.3 * t_vals +                                        # 기준 기울기
      ifelse(within_h, 2*(t_vals - T_star), 0) +            # 국소 다항 점프
      rnorm(n, sd=2)                                        # 노이즈
 
-## 데이터 프레임에 저장
+# 데이터 프레임에 저장
 df <- data.frame(t = t_vals, Y = Y)
 
 -------------------------------------------------------------------
-## 2. 단일 통합 모형을 위한 변수 정의
+# 2. 단일 통합 모형을 위한 변수 정의
 -------------------------------------------------------------------
 df$D   <- ifelse(df$t >= T_star, 1, 0)          # 개입 더미
 df$T_c <- df$t                                 # 명확성을 위해 time을 T_c로 명명
 df$P   <- ifelse(df$t >= T_star, df$t - T_star, 0)  # 개입 이후 시간
 
-## 국소 영역 지시자 (T_star 주변 ± h)
+# 국소 영역 지시자 (T_star 주변 ± h)
 df$local_indicator <- ifelse(abs(df$t - T_star) < h, 1, 0)
 
-## 국소 다항식을 위해 T_star를 중심으로 시간 중심화
+# 국소 다항식을 위해 T_star를 중심으로 시간 중심화
 df$t_centered <- df$t - T_star
 
 -------------------------------------------------------------------
-## 3. 통합 "확장 ITS + RDiT" 모형 적합
+# 3. 통합 "확장 ITS + RDiT" 모형 적합
 -------------------------------------------------------------------
 ```
 
@@ -37348,23 +36540,23 @@ mod_hybrid <- lm(
   data = df
 )
 
-## 로버스트 표준오차
+# 로버스트 표준오차
 res_hybrid <- coeftest(mod_hybrid, vcov = vcovHC(mod_hybrid, type = "HC1"))
 
 -------------------------------------------------------------------
-## 4. 예시를 위한 2단계 접근법
+# 4. 예시를 위한 2단계 접근법
 -------------------------------------------------------------------
-## 1단계: T_star ± h 주변의 추가 국소 점프를 추정하기 위한 국소 RDiT
+# 1단계: T_star ± h 주변의 추가 국소 점프를 추정하기 위한 국소 RDiT
 df_local <- subset(df, abs(t - T_star) < h)
 mod_local <- lm(Y ~ t_centered*D, data = df_local)
 
-## 국소 모형으로부터 T_star에서의 점프 추정치 도출
+# 국소 모형으로부터 T_star에서의 점프 추정치 도출
 tau_hat <- coef(mod_local)["D"]  
 
-## 국소 점프 * D를 차감하여 결과변수 조정
+# 국소 점프 * D를 차감하여 결과변수 조정
 df$Y_star <- df$Y - tau_hat * df$D
 
-## 2단계: 조정된 결과변수 Y_star에 표준 ITS 적합
+# 2단계: 조정된 결과변수 Y_star에 표준 ITS 적합
 mod_its_adjusted <- lm(Y_star ~ T_c + D + I(T_c*D) + P, data = df)
 res_its_adjusted <-
     coeftest(mod_its_adjusted, vcov = vcovHC(mod_its_adjusted, type = "HC1"))
@@ -37374,11 +36566,11 @@ res_its_adjusted <-
 
 ```r
 -------------------------------------------------------------------
-## 5. 데이터 및 적합선 플롯팅
+# 5. 데이터 및 적합선 플롯팅
 -------------------------------------------------------------------
 par(mfrow=c(1,2))
 
-## 플롯 1: 관측 데이터 vs 적합된 "하이브리드 모형"
+# 플롯 1: 관측 데이터 vs 적합된 "하이브리드 모형"
 plot(
   df$t,
   df$Y,
@@ -37393,7 +36585,7 @@ lines(df$t,
       col = "blue",
       lwd = 2)
 
-## 플롯 2: 조정된 데이터 (2단계) vs 적합된 ITS
+# 플롯 2: 조정된 데이터 (2단계) vs 적합된 ITS
 plot(
   df$t,
   df$Y_star,
@@ -37426,7 +36618,6 @@ print(res_its_adjusted)
 - 알파 항 (t_centered \* local_indicator 등)은 국소 RDiT 효과를 포착한다.
 - 2단계 접근법에서 $\hat{\tau}$는 국소 점프이다. 이를 빼주면(1단계) '정제된' $Y^*$가 생성되며 여기에 더 단순한 ITS를 적합하다(2단계).
 
-
 #### 실무적 지침
 
 몇 가지 고려사항이 세 가지 결합 전략 모두에 걸쳐 적용되며 특정 하이브리드 형태를 확정하기 전에 이를 염두에 둘 가치가 있다:
@@ -37437,10 +36628,9 @@ print(res_its_adjusted)
 
 실무적으로 표준 ITS만으로는 완전히 포착하기 어려운 국소적인 즉각적 점프와 장기적인 추세 변화가 모두 존재한다고 진정으로 믿는다면 하이브리드 접근법이 잘 작동할 수 있다. 그러나 추가되는 복잡성과 데이터의 품질 및 풍부성을 비교 형량하라. 합리적인 기본 접근법은 먼저 더 단순한 RDiT 및 ITS 명세를 개별적으로 추정하여 각각이 발견한 바를 비교하고 두 요소를 모두 기대할 만한 실질적인 이유(및 충분한 데이터)가 있을 때만 결합 모형으로 전환하는 것이다. 분석가가 시간 단절 분석의 여러 변형 사이가 아니라 일반적인 준실험 설계들 사이에서 선택하고자 하는 경우, 절 방법론 선택: 의사결정 프레임워크 및 절 준실험의 한계 가 더 넓은 시각을 제공한다.
 
+### 환자-교차 연구 설계
 
-### 환자-교차 연구 설계 
-
-환자-교차(Case-crossover) 연구는 주로 급성 노출이 급발성(sudden-onset) 결과의 발생 위험에 미치는 일시적 영향(transient effects)을 평가하기 위해 고안된 관찰 역학 방법론이다. maclure1991case 에 의해 도입된이 설계는 개체 자신을 대조군으로 활용하므로, 개체 내에서 시간에 따라 변하지 않는 안정적인 교란 요인을 본질적으로 통제한다.
+환자-교차(Case-crossover) 연구는 주로 급성 노출이 급발성(sudden-onset) 결과의 발생 위험에 미치는 일시적 영향(transient effects)을 평가하기 위해 고안된 관찰 역학 방법론이다. maclure1991case 에 의해 도입된이 설계는 개체 자신을 대조군으로 활용하므로 개체 내에서 시간에 따라 변하지 않는 안정적인 교란 요인을 본질적으로 통제한다.
 
 예를 들어 격렬한 운동이 심근경색(MI) 위험을 증가시키는지 평가하는 경우를 고려해 보라 (mittleman1993triggering):
 
@@ -37510,13 +36700,11 @@ $$ L(\beta) = \prod_{i=1}^{n} \frac{\exp(\beta X_{i,case})}{\exp(\beta X_{i,case
 2. 위험 기간과 통제 기간의 교환가능성 (Exchangeability of Hazard and Control Periods): 개인 고정효과가 주어졌을 때, 통제 기간은 위험 기간 동안의 노출 확률을 정확히 대표한다 (mittleman1995control).
 3. 이월 효과 부재 (No Carryover Effects): 한 기간의 노출이 후속 기간에 영향을 미치지 않는다 (maclure2000should).
 
-
 <!-- ========================================= -->
 <!-- Chapter: 29-synthdid.Rmd -->
 <!-- ========================================= -->
 
-
-## 합성 이중차분법 
+## 합성 이중차분법
 
 **[참고]**
 > 본 도서에서 패널 데이터 장들의 순서를 개발 연대가 아닌 설계의 신뢰도(design credibility) 순으로 구성하였기 때문에, 이중차분법(DiD) 및 합성 통제법(Synthetic Control)보다 합성 이중차분법(SDID)이 먼저 등장한다. SDID는 이중차분법(Difference-in-Differences)과 합성 통제법(Synthetic Control)을 결합(hybridize)한 방법론으로, 개체(단위)와 시점 모두에 가중치를 재부여하여 평행 추세 가정(DiD에 필요) 또는 처치 전 볼록 결합(convex-hull) 매칭(SC에 필요) 중 하나만 성립해도 추정량이 양호하게 작동하도록 한다. 실무적으로 이는 SDID가 두 모체 방법론 중 어느 하나보다 더 넓은 신뢰 영역을 갖게 함을 의미한다. DiD나 SC가 생소한 독자라면 먼저 이중차분법 및 합성 통제법 장을 훑어보며 각각의 직관을 파악한 후 본 장으로 돌아오는 것을 권장한다.
@@ -37552,7 +36740,7 @@ SDID의 핵심 장점은 "이중적(double)" 의미에서 로버스트(robust)�
 +---------------------------------------+-------------------------------------------+--------------------+--------------------------------------------------------+----------------------------------------------------------------------+
 | SC | 처치 전 추세를 일치시키기 위한 가중치 재부여 | 소수의 처치 개체 | 유연하며 평행 추세 부재를 보완함 | 이상치에 민감하며 처치 집단이 클 때 확장이 어려움 |
 +---------------------------------------+-------------------------------------------+--------------------+--------------------------------------------------------+----------------------------------------------------------------------+
-: DID와 SC의 주요 차이점. 
+: DID와 SC의 주요 차이점.
 
 SDID의 매력적인 특징
 
@@ -37577,10 +36765,9 @@ SDID의 매력적인 특징
  - 처치 개체 수($N_{tr}$)가 다음 조건을 만족할 때:\
  $$ N_{tr} < \sqrt{N_{ctr}} $$
 
+### 기본 개념의 이해
 
-### 기본 개념의 이해 
-
-SDID가 DiD와 합성 통제법을 결합하는 *이유*를 살펴보았으므로, 이제 *어떻게* 결합하는지 알아본다. 핵심 원리는 표준 이원 고정효과(two-way fixed effects) 회귀분석 위에 개체에 대한 가중치와 시점에 대한 가중치라는 두 세트의 가중치를 얹어, 비교 집단이 처치 전 처치 집단의 궤적을 따르고 추론이 가장 유익한 처치 후 기간에 기반하도록 하는 것이다.
+SDID가 DiD와 합성 통제법을 결합하는 *이유*를 살펴보았으므로 이제 *어떻게* 결합하는지 알아본다. 핵심 원리는 표준 이원 고정효과(two-way fixed effects) 회귀분석 위에 개체에 대한 가중치와 시점에 대한 가중치라는 두 세트의 가중치를 얹어, 비교 집단이 처치 전 처치 집단의 궤적을 따르고 추론이 가장 유익한 처치 후 기간에 기반하도록 하는 것이다.
 
 SDID 추정량을 정형화하기 위해, $T$개 시점 동안 관측된 $N$개 개체로 구성된 균형 패널 데이터셋(balanced panel dataset)을 고려한다. 우리의 목표는 개체 고유의 교란 요인과 시점 고유의 교란 요인을 모두 통제하면서 처치 개입의 인과 효과를 추정하는 것이다.
 
@@ -37648,7 +36835,7 @@ SC는 개체 고정효과($\alpha_i$)나 시점 가중치($\hat{\lambda}_t$)를 
 +-------------------------------+--------------------------------------------------------------------+---------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+
 | 가중치 재부여의 목표 | 해당 없음 (가중치 재부여를 사용하지 않음). | 개입 전 처치 지역과 최대한 가깝게 일치시키는 것. | 통제 개체의 추세를 처치 집단의 개입 전 추세와 평행하게 만드는 것 (반드시 동일할 필요는 없음). |
 +-------------------------------+--------------------------------------------------------------------+---------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+
-: 방법론 간 비교. 
+: 방법론 간 비교.
 
 SDID 처치 효과의 두 번째이자 보다 명확한 공식은 일반 DID와의 연결 고리를 거의 기계적으로 보여준다:\
 $$
@@ -37670,7 +36857,7 @@ $$\
 +---------------------------------------+-------------------------------------------------------+-------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------+
 | SDID | $(\hat{w}_0, \hat{w}^{sdid}) = \min l_{unit}(w_0, w)$ | $\frac{1}{T_{post}} \sum_{t = T_{pre} + 1}^T Y_{it} - \sum_{t = 1}^{T_{pre}} \hat{\lambda}_t^{sdid} Y_{it}$ | 평균 처치 기간과 처치 전 결과 간의 가중 차이 |
 +---------------------------------------+-------------------------------------------------------+-------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------+
-: SC, DID, SDID 추정량 요약. 
+: SC, DID, SDID 추정량 요약.
 
 합성 이중차분법의 핵심적인 혁신은 인과 추정치를 정교화하기 위해 개체 가중치와 시점 가중치를 사용한다는 점이다. 가중치를 적용함으로써 SDID는 본질적으로 표준 이원 고정효과 회귀를 국소화(localize)하여 더욱 로버스트하고 정밀하게 만든다. 여기서 "국소화"라는 단어는 실질적인 역할을 한다. 전체 패널에 대해 하나의 전역 회귀를 실행하고 모든 도너와 모든 시점에서 평행 추세 가정이 성립하기를 기대하는 대신, SDID는 평행 추세가 가장 잘 방어될 수 있는 패널의 단면에 초점을 맞춘다.
 
@@ -37691,7 +36878,6 @@ $$\
  - SDID의 표준오차는 DID 및 SC의 표준오차보다 작다.
  - 주의점: 결과변수의 이질성이 매우 작다면 불균등한 가중치 부여로 인해 표준 DID에 비해 정밀도가 다소 낮아질 수 있다.
 
-
 #### SDID 가중치 설계
 
 두 세트의 가중치는 연관되어 있지만 서로 다른 문제를 해결하도록 설계되었으며 이것이 가중치들이 서로 다른 페널티를 적용받아 개별적으로 추정되는 이유다. 개체 가중치는 *누구*와 비교할 것인가에 관한 것이고 시점 가중치는 비교의 기준점이 *언제*인가에 관한 것이다.
@@ -37708,9 +36894,8 @@ $$\
 
 시점 가중치 $\hat{\lambda}_t^{sdid}$는 처치 후 편차가 처치 전 추세에 대해 균형을 이루도록 보장한다. 이는 처치 후 기간과 크게 다른 시점의 가중치를 낮춤으로써 편향을 최소화한다. 그 동기는 명확하다. 처치가 없었을 경우 처치 개체의 처치 후 기간이 어떠했을지 알고 싶다면, 모든 처치 전 기간의 일반적인 평균이 아니라 도너들의 결과를 지배하는 잠재 요인 측면에서 처치 후 기간과 닮은 처치 전 기간에 반사실의 기준점을 두어야 한다.
 
-- 개체 가중치와 달리, 시점 가중치는 동일 시점 내 개체 간 결과가 강하게 상관되어 있기 때문에 정규화(regularization)가 필요하지 않다. 횡단면 상관 구조가 이미 해를 고정해주므로, 정규화 항은 존재하지도 않는 문제를 해결하려 드는 셈이 된다.
+- 개체 가중치와 달리, 시점 가중치는 동일 시점 내 개체 간 결과가 강하게 상관되어 있기 때문에 정규화(regularization)가 필요하지 않다. 횡단면 상관 구조가 이미 해를 고정해주므로 정규화 항은 존재하지도 않는 문제를 해결하려 드는 셈이 된다.
 - 시점 가중치는 특정 기간이 추정 과정을 지배하지 않도록 방지함으로써 SDID 추정치의 정밀도를 향상시키ㄴ다. 이것이 일반 DID 대비 분산 감소의 원천이다. 잔여 분산을 부풀릴 수 있는 노이즈가 심한 처치 전 기간의 비중이 낮아지고 추정량은 처치 후 변화를 측정할 수 있는 더 깨끗한 기준선을 갖게 된다.
-
 
 SDID가 DID의 타당성을 높이는 방법
 
@@ -37720,7 +36905,6 @@ DID는 평행 추세를 가정하지만 원시 데이터는 종종이 가정을 
 - SDID는이 과정을 자동화하여 개체와 시점 모두에 대해 체계적인 가중치 부여 접근법을 적용한다.
 
 체계화는 매우 중요하다. 가중치가 분석가의 주관적 판단이 아니라 명시적인 최적화 문제에서 도출되기 때문에 결과 추정량은 재현 가능하며 임의적인(ad hoc) 조정 없이도 추론 체계를 유도할 수 있다. 이로 인해 SDID는 원시 패널을 맹신하기보다 비교 집단을 체계적으로 통제하려는 다른 현대적 DiD 추정량들과 동일한 계열에 속하게 된다.
-
 
 SDID에 개체 고정효과($\alpha_i$)를 포함하는 것은 두 가지 주요 장점이 있다:
 
@@ -37732,7 +36916,6 @@ SDID에 개체 고정효과($\alpha_i$)를 포함하는 것은 두 가지 주요
 - 이상적인 조건 하에서는 통제 개체 결과의 가중평균이 처치 개체의 처치 전 궤적과 완벽히 일치한다면 SC 가중치 재부여만으로도 개체 고정효과를 설명할 수 있다.
 - 그러나 현실에서는 이런 일이 거의 발생하지 않으므로 강건한 추론을 위해 개체 고정효과가 필수적이다.
 - 합성 통제 회귀에서 고정효과의 사용(절편이 있는 SC)은 doudchenko2016balancing 과 ferman2021synthetic 에서 처음 제안되었으며 DIFP(Difference-in-Fixed-Effects Prediction)로 불렸는다.
-
 
 #### SDID 가중치의 선택
 
@@ -37766,7 +36949,6 @@ SDID와 DID 가중치의 비교:
 - 동일 시점 내 개체 간 상관관계가 예상되므로 시점 가중치에는 정규화가 적용되지 않는다.
 - 이러한 설계를 통해 SDID는 추론을 안정화하면서 편향을 최소화할 수 있다.
 
-
 #### 가중치 추정 시 시변 공변량의 고려
 
 추정 과정을 더욱 정교화하기 위해 SDID는 결과변수를 조정함으로써 시간에 따라 변하는 공변량(time-varying covariates)을 통합할 수 있다:
@@ -37783,12 +36965,11 @@ $$
 
 이 잔차화된 결과변수($Y_{it}^{res}$)는 가중치 부여 과정에서 시간에 따라 변하는 교란 요인을 고려하도록 보장하여 인과 추정치의 타당성을 높여준다.
 
-
-### 실증 적용 
+### 실증 적용
 
 SDID 알고리즘
 
-SDID 알고리즘은 신중하게 계획된 순서에 따라 여러 단계로 실행된다. 먼저 정규화 스케일을 설정하고, 개체 가중치를 구한 다음, 시점 가중치를 구하고, 마지막으로가 둘을 가중 회귀식에 대입한다. 정규화 파라미터를 가장 먼저 계산하는 이유는 이것이 처치 개체가 아닌 도너 자체의 처치 전 변동성에만 의존하므로 데이터의 고유한 특성으로서 한 번 추정하여 재사용할 수 있기 때문이다.
+SDID 알고리즘은 신중하게 계획된 순서에 따라 여러 단계로 실행된다. 먼저 정규화 스케일을 설정하고 개체 가중치를 구한 다음, 시점 가중치를 구하고 마지막으로가 둘을 가중 회귀식에 대입한다. 정규화 파라미터를 가장 먼저 계산하는 이유는 이것이 처치 개체가 아닌 도너 자체의 처치 전 변동성에만 의존하므로 데이터의 고유한 특성으로서 한 번 추정하여 재사용할 수 있기 때문이다.
 
 1. 정규화 모수 $\zeta$ 계산
 
@@ -37806,7 +36987,7 @@ $$
 
 - $\hat{\Delta} = \frac{1}{N_c(T_{pre} - 1)}\sum_{i = 1}^{N_c}\sum_{t = 1}^{T_{pre}-1} \Delta_{it}$
 
-값 $\hat{\sigma}$는 통제 패널에서 1기간 변화량의 표준편차에 불과하므로, $\zeta$는 도너 고유의 동태적 노이즈 수준에 비례하여 조정된다. 이 스케일로 가중치에 페널티를 부여하면 최적화 알고리즘이 우연히 처치 개체를 완벽히 추적한 단일 도너에 가중치를 집중시키는 과적합(overfitting) 현상(횡단면적 과적합)을 방지할 수 있다.
+값 $\hat{\sigma}$는 통제 패널에서 1기간 변화량의 표준편차에 불과하므로 $\zeta$는 도너 고유의 동태적 노이즈 수준에 비례하여 조정된다. 이 스케일로 가중치에 페널티를 부여하면 최적화 알고리즘이 우연히 처치 개체를 완벽히 추적한 단일 도너에 가중치를 집중시키는 과적합(overfitting) 현상(횡단면적 과적합)을 방지할 수 있다.
 
 2. 개체 가중치 $\hat{w}^{sdid}$ 계산
 
@@ -37843,7 +37024,6 @@ $$
 $$
 
 두 세트의 가중치를 확보하면 최종 단계는 가중 이원 고정효과 회귀에 불과하다. 처치 지시변수 $W_{it}$는 선형으로 진입하며 그 계수 $\hat{\tau}^{sdid}$가 처치 집단에 대한 평균 처치 효과(ATT)가 된다. 가중치가 $\tau$와 함께 결합 최적화되는 것이 아니라 *대입(plugged in)*되기 때문에, 주 차수 점근론(leading-order asymptotics)에서 추론 시 가중치 추정 과정을 별도로 고려할 필요가 없으며 이것이 아래의 닫힌 형태 분산 및 붓스트랩 절차가 유효한 이유다. 해석은 DiD 계수에서 기대하는 바와 정확히 일치한다. 즉, (이제 재가중된) 비교 집단을 반사실로 두었을 때 처치로 인해 발생한 처치 집단 결과의 추정 변화량이다.
-
 
 표준오차(SE) 추정
 
@@ -37917,14 +37097,14 @@ $$
 library(synthdid)
 library(tidyverse)
 
-## 캘리포니아 법안 99호가 담배 소비량에 미친 효과 추정
+# 캘리포니아 법안 99호가 담배 소비량에 미친 효과 추정
 data('california_prop99')
 
 setup = synthdid::panel.matrices(synthdid::california_prop99)
 
 tau.hat = synthdid::synthdid_estimate(setup$Y, setup$N0, setup$T0)
 
-## se = sqrt(vcov(tau.hat, method = 'placebo'))
+# se = sqrt(vcov(tau.hat, method = 'placebo'))
 ```
 
 그림은 처치 개체와 합성 통제 반사실 개체 간의 궤적을 보여준다. 수직선은 개입 시점을 나타낸다. 개입 전 시점에서 합성 시계열은 처치 시계열을 밀접하게 추적해야 하며(이것이 개체 가중치가 제공하는 이점이다), 개입 후 두 시계열 간의 격차가 $\hat{\tau}^{sdid}$의 시각적 표현이 된다. 가로축을 따라 표시된 음영 밴드는 시점 가중치를 인코딩하며 그 자체로 유용한 진단 도구이다. 즉, 가중치가 좁게 집중된 밴드는 소수의 처치 전 기간만이 추론 작업을 수행하고 있음을 나타내며 이는 점추정치를 인용하기 전에 확인해 둘 가치가 있다.
@@ -37936,13 +37116,13 @@ plot(tau.hat) + causalverse::ama_theme()
 ```r
 setup = synthdid::panel.matrices(synthdid::california_prop99)
 
-## 특정 추정량에 대해 실행
+# 특정 추정량에 대해 실행
 results_selected = causalverse::panel_estimate(setup,
                                                selected_estimators = c("synthdid", "did", "sc"))
 
 results_selected
 
-## 추정치 객체의 세부 정보 확인
+# 추정치 객체의 세부 정보 확인
 summary(results_selected$did$estimate)
 
 causalverse::process_panel_estimate(results_selected)
@@ -37985,7 +37165,7 @@ causalverse::process_panel_estimate(results_selected)
 | 모든 데이터를 사용하여 합성 통제 가중치 추정 (권장) | 모든 개체가 동일한 합성 통제 집단을 가짐. | 특정 하위집단만이 아닌 모든 처치 개체의 평균 결과를 맞추는 것을 목표로 하므로 처치 전 추세 매칭이 덜 정확할 수 있음. | 1. 모든 데이터를 사용하여 합성 DID 통제 가중치를 추정한다. |
 | | | | 2. 처치 하위집단 개체만을 처치 단위로 사용하여 처치 효과를 계산한다. |
 +--------------------------------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------+
-: 처치 효과 이질성 탐색을 위한 하위집단 분석 전략. 
+: 처치 효과 이질성 탐색을 위한 하위집단 분석 전략.
 
 ```r
 library(tidyverse)
@@ -38034,9 +37214,9 @@ est_sub <- causalverse::synthdid_est_ate(
   outcome_var        = "y",
 # 하위집단 ID 벡터 (unit id에서 추출)
   subgroup           =  c(
-## 일부는 처치 집단
+# 일부는 처치 집단
     "11", "30", "49" ,
-## 일부는 해당 기간 내 통제 집단
+# 일부는 해당 기간 내 통제 집단
     "20", "25", "21")
 )
 
@@ -38086,8 +37266,7 @@ plots <- lapply(seq_along(estimates), function(i) {
 gridExtra::grid.arrange(grobs = plots, ncol = 2)
 ```
 
-
-### SDID에 대한 실무적 지침 
+### SDID에 대한 실무적 지침
 
 SDID는 패널 데이터 도구 모음에서 독특한 위치를 차지한다. 합성 통제법에서 개체 및 시점 가중치 재부여 논리를 차용하고 DiD에서 가법적 이중차분 구조를 가져와 대부분의 현실적인 응용 분야에서 두 모체의 최상의 특성을 계승한 추정량을 만들어내ㄴ다.
 
@@ -38099,11 +37278,11 @@ arkhangelsky2021synthetic 논문은 사용 가능한 통제 집단 풀에 비해
 
 본 장에서 언급된 "이중 로버스트성(double robustness)"이라는 표현은 형식적인 것이 아니라 실무적인 것이다. SDID는 평행 추세 가정(DiD에 필요) 또는 볼록 껍질 적합 가정(SC에 필요) 중 하나만 만족되어도 일치성을 갖지만 결과 모형이나 처치 모형 중 하나가 틀려도 되는 확장 역확률 가중 추정량의 고전적 이중 로버스트 속성을 만족하는 것은 아니다. 심사자가가 구분을 지적한다면 인정하라. 실무적 로버스트성이 핵심 요점이다.
 
-추론은 OLS 스타일이 아니다. SDID의 표준오차는 샌드위치 공식이 아니라 블록 붓스트랩이나 잭나이프에서 도출된다. `synthdid` 패키지는 기본값으로 붓스트랩을 사용하므로, 코드가 어떤 추론 옵션을 사용하고 있는지 항상 확인해야 한다. 잘못된 보고가 무심코 발생할 수 있기 때문이다.
+추론은 OLS 스타일이 아니다. SDID의 표준오차는 샌드위치 공식이 아니라 블록 붓스트랩이나 잭나이프에서 도출된다. `synthdid` 패키지는 기본값으로 붓스트랩을 사용하므로 코드가 어떤 추론 옵션을 사용하고 있는지 항상 확인해야 한다. 잘못된 보고가 무심코 발생할 수 있기 때문이다.
 
 도너 가중치는 비교 집단을 식별하는 것이지 메커니즘을 식별하는 것이 아니다. 합성 통제 집단에서 큰 비중을 차지하는 도너는 단지 처치 전 특성에서 통계적으로 유사할 뿐이며 이러한 가중치에 대한 실질적 해석은 제한적이어야 한다.
 
-또한 SDID가 실패한 모든 DiD를 구제할 수 있는 것은 아니다. 처치가 모든 도너에게 유사하게 영향을 미치는 시간에 따라 변하는 충격에 대해 내생적이라면, SDID 역시 그 충격을 처치 효과로 잘못 귀인할 것이다. 그러한 경우 설계 수준의 실패는 추정량 선택의 상위에 있는 문제이며 도구변수(IV)나 회귀 단절(RD)이 적절한 대안이다.
+SDID가 실패한 모든 DiD를 구제할 수 있는 것은 아니다. 처치가 모든 도너에게 유사하게 영향을 미치는 시간에 따라 변하는 충격에 대해 내생적이라면, SDID 역시 그 충격을 처치 효과로 잘못 귀인할 것이다. 그러한 경우 설계 수준의 실패는 추정량 선택의 상위에 있는 문제이며 도구변수(IV)나 회귀 단절(RD)이 적절한 대안이다.
 
 보고 시 깔끔한 SDID 작성 요령에는 처치 전 적합 그래프(처치 시계열 vs 합성 처치 시계열), 블록 붓스트랩 또는 잭나이프 표준오차를 포함한 ATT 추정치, 동일 패널에 대한 DiD 및 SC와의 나란한 비교, 도너 구성에 대한 Leave-one-out 강건성 분석, 그리고 데이터가 뒷받침하는 플라시보 검정(시간상, 공간상)을 포함하는 것이 좋다.
 
@@ -38111,12 +37290,11 @@ arkhangelsky2021synthetic 논문은 사용 가능한 통제 집단 풀에 비해
 <!-- Chapter: 30-dif-in-dif.Rmd -->
 <!-- ========================================= -->
 
-
-## 이중차분법 
+## 이중차분법
 
 Difference-in-Differences (DID) is a widely used causal inference method for estimating the effect of policy interventions or exogenous shocks when randomized experiments are not feasible. The key idea behind DID is to compare changes in outcomes over time between treated and control groups, under the assumption that, absent treatment, both groups would have followed parallel trends.
 
-이 방법은 거래 로그, 패널 대시보드, 분기별 공시 자료가 이미 필요한 데이터를 제공하기 때문에 비즈니스 애널리틱스에 잘 맞는다. 식별 가정을 전달하기 쉽고, 복잡한 모형화 없이도 경제 전반의 충격을 통제한다.
+이 방법은 거래 로그, 패널 대시보드, 분기별 공시 자료가 이미 필요한 데이터를 제공하기 때문에 비즈니스 애널리틱스에 잘 맞는다. 식별 가정을 전달하기 쉽고 복잡한 모형화 없이도 경제 전반의 충격을 통제한다.
 
 DID의 실무적 장점
 
@@ -38132,16 +37310,15 @@ DID 분석은 매개 분석과 조절 분석을 사용해 인과적 메커니즘
 - [Mediation Under DiD]: 중간 변수(예: 소비자 심리, 브랜드 인식)가 처치 효과를 어떻게 매개하는지 살펴본다 (habel2021variable).
 - [Moderation] 분석: 처치 효과가 서로 다른 집단(예: 브랜드 충성도가 높은 집단 대 낮은 집단) 간에 어떻게 달라지는지 연구한다 (goldfarb2011online).
 
-이 장의 나머지 부분에서는 DID 추정을 전개하고, 그 가정을 진단하며, 심사자나 다른 청중이 제기하는 전형적인 우려에 맞서 결과를 방어하는 방법을 보여 준다. 설명은 직관과 응용 사례를 먼저 제시한 뒤 그에 해당하는 형식적 표현을 도입한다.
+이 장의 나머지 부분에서는 DID 추정을 전개하고 그 가정을 진단하며 심사자나 다른 청중이 제기하는 전형적인 우려에 맞서 결과를 방어하는 방법을 보여 준다. 설명은 직관과 응용 사례를 먼저 제시한 뒤 그에 해당하는 형식적 표현을 도입한다.
 
 ### 이중차분법의 실무 적용
 
-출판된 DID 연구의 수는 방대하지만, 몇 가지 대표적인 응용 사례를 잠시 살펴볼 가치가 있다. DID가 답해 온 질문의 *유형*이 이 방법이 잘 답할 수 있는 질문의 유형을 잘 보여 주기 때문이다. 즉, 명확한 정책이나 경쟁 사건이 한 집단에 영향을 미치는 동안 비교 가능한 다른 집단은 영향을 받지 않으며, 두 집단의 결과를 사건 전후로 모두 관찰할 수 있는 질문들이다.
+출판된 DID 연구의 수는 방대하지만 몇 가지 대표적인 응용 사례를 잠시 살펴볼 가치가 있다. DID가 답해 온 질문의 *유형*이 이 방법이 잘 답할 수 있는 질문의 유형을 잘 보여 주기 때문이다. 즉, 명확한 정책이나 경쟁 사건이 한 집단에 영향을 미치는 동안 비교 가능한 다른 집단은 영향을 받지 않으며 두 집단의 결과를 사건 전후로 모두 관찰할 수 있는 질문들이다.
 
-마케팅과 경영학에서 전형적인 질문은 이산적인 사건으로 찾아오는 개입에 소비자와 기업이 어떻게 반응하는지에 관한 것이다. 여러 연구가 광고와 콘텐츠가 소비자 행동에 미치는 영향을 추적한다. liaukonyte2015television은 TV 광고가 온라인 쇼핑으로 어떻게 파급되는지 보여 주고, wang2018border는 주 경계에서의 지리적 불연속성을 활용해 정치 광고의 출처와 어조가 투표율에 미치는 영향을 분리하며, datta2018changing은 음악 스트리밍 서비스 채택이 전체 소비를 어떻게 재편하는지 추적한다. 두 번째 묶음은 기업이 디지털 및 규제 충격에 어떻게 반응하는지 연구한다. janakiraman2018effect는 데이터 유출이 공개적으로 발표된 후 고객 지출이 어떻게 변하는지 추적하고, israeli2018online은 디지털 모니터링이 최저 광고 가격 정책의 집행을 강화하는지 묻는다. ramani2019effects는 인도 기업들이 1991년 외국인직접투자(FDI) 자유화에 어떻게 반응했는지 살펴보고, pattabhiramaiah2019paywalls는 신문 유료화 장벽의 독자 수 비용을 정량화하며, akca2020value는 온라인 집계 플랫폼이 항공권 판매를 어떻게 재편하는지 연구한다. lim2020competitive는 영양 성분표가 경쟁 브랜드로 하여금 더 건강한 조성을 택하도록 유도하는지 묻고, guo2020let은 지불 공개법이 의사의 처방에 어떻게 영향을 미치는지 살펴보며, he2022market은 아마존의 정책 변화를 활용해 가짜 리뷰가 판매량과 평점에 미치는 영향을 측정한다. peukert2022regulatory는 GDPR이 웹사이트 이용과 온라인 비즈니스 모델을 어떻게 재편했는지 평가한다. 이 모든 연구의 공통 요소는 명확한 사건 날짜와 신뢰할 수 있는 비교 집단이다. 둘 중 하나라도 없으면 이 설계는 설득력을 잃는다.
+마케팅과 경영학에서 전형적인 질문은 이산적인 사건으로 찾아오는 개입에 소비자와 기업이 어떻게 반응하는지에 관한 것이다. 여러 연구가 광고와 콘텐츠가 소비자 행동에 미치는 영향을 추적한다. liaukonyte2015television은 TV 광고가 온라인 쇼핑으로 어떻게 파급되는지 보여 주고 wang2018border는 주 경계에서의 지리적 불연속성을 활용해 정치 광고의 출처와 어조가 투표율에 미치는 영향을 분리하며 datta2018changing은 음악 스트리밍 서비스 채택이 전체 소비를 어떻게 재편하는지 추적한다. 두 번째 묶음은 기업이 디지털 및 규제 충격에 어떻게 반응하는지 연구한다. janakiraman2018effect는 데이터 유출이 공개적으로 발표된 후 고객 지출이 어떻게 변하는지 추적하고 israeli2018online은 디지털 모니터링이 최저 광고 가격 정책의 집행을 강화하는지 묻는다. ramani2019effects는 인도 기업들이 1991년 외국인직접투자(FDI) 자유화에 어떻게 반응했는지 살펴보고 pattabhiramaiah2019paywalls는 신문 유료화 장벽의 독자 수 비용을 정량화하며 akca2020value는 온라인 집계 플랫폼이 항공권 판매를 어떻게 재편하는지 연구한다. lim2020competitive는 영양 성분표가 경쟁 브랜드로 하여금 더 건강한 조성을 택하도록 유도하는지 묻고 guo2020let은 지불 공개법이 의사의 처방에 어떻게 영향을 미치는지 살펴보며 he2022market은 아마존의 정책 변화를 활용해 가짜 리뷰가 판매량과 평점에 미치는 영향을 측정한다. peukert2022regulatory는 GDPR이 웹사이트 이용과 온라인 비즈니스 모델을 어떻게 재편했는지 평가한다. 이 모든 연구의 공통 요소는 명확한 사건 날짜와 신뢰할 수 있는 비교 집단이다. 둘 중 하나라도 없으면 이 설계는 설득력을 잃는다.
 
-DID는 경제학에서도 못지않게 중심적이며, 현대 정책 평가의 상당 부분을 뒷받침한다. rosenzweig2000natural의 개발경제학 자연실험 개관은 이 하위 분야에서 DID 설계의 영향력을 보여 주고, angrist2001instrumental은 자연실험이 두 목적을 모두 수행할 수 있음을 보여 줌으로써 DID를 도구변수 사고와 연결한다. fuchs2016natural은 단위 이질성이 크고 평행 추세 가정을 특히 신중하게 다뤄야 하는 거시경제 정책 분석으로 이 논리를 확장한다.
-
+DID는 경제학에서도 못지않게 중심적이며 현대 정책 평가의 상당 부분을 뒷받침한다. rosenzweig2000natural의 개발경제학 자연실험 개관은 이 하위 분야에서 DID 설계의 영향력을 보여 주고 angrist2001instrumental은 자연실험이 두 목적을 모두 수행할 수 있음을 보여 줌으로써 DID를 도구변수 사고와 연결한다. fuchs2016natural은 단위 이질성이 크고 평행 추세 가정을 특히 신중하게 다뤄야 하는 거시경제 정책 분석으로 이 논리를 확장한다.
 
 ### 시각화
 
@@ -38185,7 +37362,7 @@ panelView::panelview(
 또는 결과와 처치 상태를 직접 지정해도 동일한 그림을 얻을 수 있다.
 
 ```r
-## alternatively specification
+# alternatively specification
 panelView::panelview(
     Y = "y",
     D = "treat_stat",
@@ -38204,7 +37381,7 @@ panelView::panelview(
 아래 그림은 시간에 따른 서로 다른 코호트의 궤적을 보여 준다.
 
 ```r
-## Average outcomes for each cohort
+# Average outcomes for each cohort
 panelView::panelview(
     data = base_stagg, 
     Y = "y",
@@ -38247,7 +37424,7 @@ base_stagg |>
 
 DID는 처음에 정책 충격이나 지리적 우연이 무작위 배정을 모방하는 자연실험을 위한 도구로 등장했다. 그 이후 적용 범위가 넓어져, 마케팅 A/B 출시, 기업 ESG 의무화, 모바일 앱 기능의 시차 배포 등이 이제는 신뢰할 수 있는 효과 추정치를 얻기 위해 일상적으로 DID를 활용한다.
 
-그 계산적 핵심에는 [고정효과 추정량(Fixed Effects Estimator)]이 있으며, 이는 단위 간 시간에 따라 변하지 않는 이질성과 모든 기간에 공통인 충격을 제거해 처치 효과를 식별하는 잔차 변이를 남긴다.
+그 계산적 핵심에는 [고정효과 추정량(Fixed Effects Estimator)]이 있으며 이는 단위 간 시간에 따라 변하지 않는 이질성과 모든 기간에 공통인 충격을 제거해 처치 효과를 식별하는 잔차 변이를 남긴다.
 
 DID는 누락변수 편향을 해결하기 위해 두 가지 상호 보완적인 방식으로 집단 간 *시점 간 변이(inter-temporal variation)*를 활용한다:
 
@@ -38258,7 +37435,6 @@ DID는 누락변수 편향을 해결하기 위해 두 가지 상호 보완적인
 
 1. 단순한 횡단면 비교를 교란할 수 있는 공통 추세를 제거한다.
 2. 순수 시계열 분석을 망칠 수 있는 단위 고유 상수를 제거한다.
-
 
 #### 이중차분법의 기본 설정
 
@@ -38276,7 +37452,6 @@ DID는 누락변수 편향을 해결하기 위해 두 가지 상호 보완적인
 : 처치 상태와 시점에 따른 잠재적 결과.
 
 근본적인 과제: 우리는 $E[Y_{0i}(1)|D_i = 1]$(즉, 처치 집단이 처치를 받지 않았더라면 나타났을 반사실적 결과)을 관찰할 수 없다.
-
 
 DID는 다음 공식을 사용해 [처치집단에 대한 평균 처치효과(Average Treatment Effect on the Treated)]를 추정한다:
 
@@ -38306,24 +37481,24 @@ $$
 - 통제 집단에서는 처치 변이를 관찰할 수 없으므로 이 집단에 대한 처치 효과는 추론할 수 없다.
 
 ```r
-## Load required libraries
+# Load required libraries
 library(dplyr)
 library(ggplot2)
 set.seed(1)
 
-## Simulated dataset for illustration
+# Simulated dataset for illustration
 data <- data.frame(
   time = rep(c(0, 1), each = 50),  # Pre (0) and Post (1)
   treated = rep(c(0, 1), times = 50), # Control (0) and Treated (1)
   error = rnorm(100)
 )
 
-## Generate outcome variable
+# Generate outcome variable
 data$outcome <-
     5 + 3 * data$treated + 2 * data$time + 
     4 * data$treated * data$time + data$error
 
-## Compute averages for 2x2 table
+# Compute averages for 2x2 table
 table_means <- data %>%
   group_by(treated, time) %>%
   summarize(mean_outcome = mean(outcome), .groups = "drop") %>%
@@ -38332,7 +37507,7 @@ table_means <- data %>%
                    ifelse(time == 1, "Post", "Pre"))
   )
 
-## Display the 2x2 table
+# Display the 2x2 table
 table_2x2 <- table_means %>%
   select(group, mean_outcome) %>%
   tidyr::spread(key = group, value = mean_outcome)
@@ -38340,27 +37515,27 @@ table_2x2 <- table_means %>%
 print("2x2 Table of Mean Outcomes:")
 print(table_2x2)
 
-## Calculate Diff-in-Diff manually
+# Calculate Diff-in-Diff manually
 
-## Treated, Post
+# Treated, Post
 Y11 <- table_means$mean_outcome[table_means$group == "Treated, Post"]  
 
-## Treated, Pre
+# Treated, Pre
 Y10 <- table_means$mean_outcome[table_means$group == "Treated, Pre"]   
 
-## Control, Post
+# Control, Post
 Y01 <- table_means$mean_outcome[table_means$group == "Control, Post"]  
 
-## Control, Pre
+# Control, Pre
 Y00 <- table_means$mean_outcome[table_means$group == "Control, Pre"]   
 
 diff_in_diff_formula <- (Y11 - Y10) - (Y01 - Y00)
 
-## Estimate DID using OLS
+# Estimate DID using OLS
 model <- lm(outcome ~ treated * time, data = data)
 ols_estimate <- coef(model)["treated:time"]
 
-## Print results
+# Print results
 results <- data.frame(
   Method = c("Diff-in-Diff Formula", "OLS Estimate"),
   Estimate = c(diff_in_diff_formula, ols_estimate)
@@ -38373,7 +37548,7 @@ print(results)
 아래 그림은 실제 적용에서의 DID를 간단히 시각화한 것이다.
 
 ```r
-## Visualization
+# Visualization
 ggplot(data,
        aes(
            x = as.factor(time),
@@ -38434,7 +37609,6 @@ $\text{DID} = (14 - 8) - (7 - 5) = 6 - 2 = 4$
 
 두 방법 모두 동일한 결과를 준다!
 
-
 #### 이중차분법의 확장
 
 ##### 다집단 또는 다시점 이중차분법
@@ -38458,7 +37632,6 @@ $$
 - $\delta X_{igt}$ = 추가 공변량.
 
 이는 이원 고정효과 DID(Two-Way Fixed Effects DID) 모형으로 알려져 있다. 그러나 서로 다른 집단이 서로 다른 시점에 처치를 받는 시차 처치 채택(staggered treatment adoption) 상황에서는 TWFE의 성능이 좋지 않다.
-
 
 ##### 장기 효과 분석
 
@@ -38484,7 +37657,7 @@ $$
 
 ###### 동태적 처치 모형 명세
 
-이 요인 변수를 상호작용시킴으로써 처치의 동태적 효과(즉, 효과가 사라지는지 아니면 커지는지)를 살펴볼 수 있다. 단위 $i$가 처음 처치를 받은 시점을 $g_i$라 할 때 사건 시간을 $k = t - g_i$로 색인하며, 따라서 $k = 0$은 처치 기간이고 $k = -1$은 직전 기간이다. 현대적 관례(sun2021estimating; callaway2021difference)를 따라 $k = -1$을 준거 기간으로 제외한다:
+이 요인 변수를 상호작용시킴으로써 처치의 동태적 효과(즉, 효과가 사라지는지 아니면 커지는지)를 살펴볼 수 있다. 단위 $i$가 처음 처치를 받은 시점을 $g_i$라 할 때 사건 시간을 $k = t - g_i$로 색인하며 따라서 $k = 0$은 처치 기간이고 $k = -1$은 직전 기간이다. 현대적 관례(sun2021estimating; callaway2021difference)를 따라 $k = -1$을 준거 기간으로 제외한다:
 
 $$
 \begin{aligned}
@@ -38512,10 +37685,9 @@ $$
 
 - 상호작용 항이 많아질수록 표준오차가 커진다: 시차 항을 너무 많이 포함하면 정밀도가 떨어질 수 있다.
 
-
 ##### 수준이 아닌 관계에 대한 DID
 
-DID는 주로 결과의 수준에 대한 처치 효과를 살펴보는 데 쓰이지만, 처치가 변수 간의 *관계*에 어떤 영향을 미치는지 추정하는 데에도 사용할 수 있다. 이 접근법은 1단계 회귀에서 추정된 계수를 2단계 DID 분석의 결과 변수로 다룬다.
+DID는 주로 결과의 수준에 대한 처치 효과를 살펴보는 데 쓰이지만 처치가 변수 간의 *관계*에 어떤 영향을 미치는지 추정하는 데에도 사용할 수 있다. 이 접근법은 1단계 회귀에서 추정된 계수를 2단계 DID 분석의 결과 변수로 다룬다.
 
 표준 DID는 처치가 결과 $Y_{it}$의 수준을 바꾸는지 살펴본다. 그러나 연구자는 처치가 어떤 예측 변수 $X$에 대한 $Y$의 반응 방식을 바꾸는지, 즉 다음 관계에서 계수 $\beta$에 처치가 영향을 미치는지에 관심이 있을 수 있다:
 
@@ -38531,7 +37703,7 @@ $$ Y_{it} = \alpha + \beta X_{it} + \epsilon_{it} $$
 
 $$ Y_{igt} = \alpha_{gt} + \beta_{gt} X_{igt} + \epsilon_{igt} $$
 
-이를 통해 추정된 계수 집합 $\{\hat{\beta}_{gt}\}$를 얻으며, 각 $\hat{\beta}_{gt}$는 시점 $t$에서 집단 $g$의 $X$와 $Y$ 사이의 관계를 포착한다.
+이를 통해 추정된 계수 집합 $\{\hat{\beta}_{gt}\}$를 얻으며 각 $\hat{\beta}_{gt}$는 시점 $t$에서 집단 $g$의 $X$와 $Y$ 사이의 관계를 포착한다.
 
 2단계: 추정된 계수에 DID 적용
 
@@ -38611,7 +37783,7 @@ $$ \hat{\beta}_{gt} = \alpha_g + \gamma_t + \sum_{k \neq -1} \delta_k (Treated_g
 
 주요 관찰 사항:
 
-- 처치 전 계수($k < -1$에 대한 $\delta_k$)는 0에 가까워야 하며, 이는 관계에서 평행 추세가 성립함을 나타낸다.
+- 처치 전 계수($k < -1$에 대한 $\delta_k$)는 0에 가까워야 하며 이는 관계에서 평행 추세가 성립함을 나타낸다.
 - 처치 후 계수($k \geq 0$에 대한 $\delta_k$)는 처치 이후 관계가 어떻게 전개되는지 보여 준다.
 - 이는 관계에 대한 효과가 즉각적인지, 지연되는지, 아니면 시간이 지나면서 사라지는지 드러낸다.
 
@@ -38662,10 +37834,9 @@ $$ \hat{\beta}_{gt} = \alpha_g + \gamma_t + \sum_{k \neq -1} \delta_k (Treated_g
 
 ###### 이질적 처치 효과와의 관계
 
-관계에 대한 DID는 이질적 처치 효과와 개념적으로 관련이 있지만 구별된다. 3원 상호작용 $(X \times Treated \times Post)$은 처치 효과가 $X$의 수준에 따라 달라지는지 추정한다. 반면 관계에 대한 DID는 처치로 인해 $X$가 $Y$에 미치는 효과가 달라지는지 추정하며, 이는 처치 이질성이 아니라 구조적 모수에 관한 근본적으로 다른 질문이다.
+관계에 대한 DID는 이질적 처치 효과와 개념적으로 관련이 있지만 구별된다. 3원 상호작용 $(X \times Treated \times Post)$은 처치 효과가 $X$의 수준에 따라 달라지는지 추정한다. 반면 관계에 대한 DID는 처치로 인해 $X$가 $Y$에 미치는 효과가 달라지는지 추정하며 이는 처치 이질성이 아니라 구조적 모수에 관한 근본적으로 다른 질문이다.
 
 이 2단계 접근법은 DID를 구조적 변화 가설을 검정하는 도구로 탈바꿈시켜, 연구자가 처치가 경제·사회·행동 시스템을 지배하는 근본적인 관계를 어떻게 바꾸는지에 대해 인과적 주장을 펼칠 수 있게 한다.
-
 
 #### 이중차분법의 목표
 
@@ -38674,7 +37845,6 @@ $$ \hat{\beta}_{gt} = \alpha_g + \gamma_t + \sum_{k \neq -1} \delta_k (Treated_g
 2. 처치 후 계수는 유의해야 한다
  - $\beta_1, \dots, \beta_{T_2} \neq 0$인지 검증한다.
  - 처치 후 계수의 추세가 시간에 따라 증가하는지 감소하는지 살펴본다.
-
 
 ```r
 library(tidyverse)
@@ -38686,7 +37856,7 @@ od <- causaldata::organ_donations %>%
     dplyr::mutate(California = State == 'California') %>%
 # centered time variable
     dplyr::mutate(center_time = as.factor(Quarter_Num - 3))  
-## where 3 is the reference period precedes the treatment period
+# where 3 is the reference period precedes the treatment period
 
 class(od$California)
 class(od$State)
@@ -38727,7 +37897,6 @@ doleac2020unintended는 채용 과정에서 고용주가 범죄 기록을 묻지
 - 대도시 통계 구역(MSA) 내의 어느 한 카운티라도 BTB를 채택하면 MSA 전체가 처치된 것으로 간주한다.
 - 주가 BTB를 의무화하는 법을 통과시키면 해당 주의 모든 카운티가 처치된 것으로 간주한다.
 
-
 기본 DiD 모형은 다음과 같다:
 
 $$
@@ -38744,13 +37913,12 @@ $$
 
 한계: 서로 다른 지역이 서로 다른 시점에 BTB를 채택하는 경우 시차 처치 시점으로 인해 이 모형은 타당하지 않다.
 
-
 서로 다른 MSA가 서로 다른 시점에 BTB를 채택하는 환경에서는 시차 DiD 접근법을 사용한다:
 
 $$
-\begin{aligned} 
+\begin{aligned}
 E_{imrt} &= \alpha + \beta_1 BTB_{imt} W_{imt} + \beta_2 BTB_{mt} + \beta_3 BTB_{mt} H_{imt} \\
-&+ \delta_m + D_{imt} \beta_5 + \lambda_{rt} + \delta_m \times f(t) \beta_7 + e_{imrt} 
+&+ \delta_m + D_{imt} \beta_5 + \lambda_{rt} + \delta_m \times f(t) \beta_7 + e_{imrt}
 \end{aligned}
 $$
 
@@ -38770,18 +37938,16 @@ $$
 
 - $\lambda_{rt}$를 사용하면 지역별 시간 추세에 대해 더 세밀한 통제를 제공한다.
 
-
 특히 흑인 남성에 대한 효과를 추정할 때 모형은 다음과 같이 단순화된다:
 
 $$
 E_{imrt} = \alpha + BTB_{mt} \beta_1 + \delta_m + D_{imt} \beta_5 + \lambda_{rt} + (\delta_m \times f(t)) \beta_7 + e_{imrt}
 $$
 
-
 사전 추세와 동태적 효과를 확인하기 위해 다음을 추정한다:
 
 $$
-\begin{aligned} 
+\begin{aligned}
 E_{imrt} &= \alpha + BTB_{m (t - 3)} \theta_1 + BTB_{m (t - 2)} \theta_2 + BTB_{m (t - 1)} \theta_3 \\
 &+ BTB_{mt} \theta_4 + BTB_{m (t + 1)} \theta_5 + BTB_{m (t + 2)} \theta_6 + BTB_{m (t + 3)} \theta_7 \\
 &+ \delta_m + D_{imt} \beta_5 + \lambda_{r} + (\delta_m \times f(t)) \beta_7 + e_{imrt}
@@ -38791,9 +37957,7 @@ $$
 핵심 사항:
 
 - (완전 공선성을 피하기 위해) $BTB_{m (t - 1)} \theta_3$을 준거 범주로 제외한다.
-- $\theta_2$가 $\theta_3$과 유의하게 다르다면 사전 추세 문제가 있음을 시사하며, 이는 BTB 시행 이전의 기대 효과를 나타낼 수 있다.
-
-
+- $\theta_2$가 $\theta_3$과 유의하게 다르다면 사전 추세 문제가 있음을 시사하며 이는 BTB 시행 이전의 기대 효과를 나타낼 수 있다.
 
 #### 예제: 최저임금과 고용
 
@@ -38834,7 +37998,6 @@ DiD 추정량이 타당하려면 다음 조건이 성립해야 한다:
  - PA는 NJ가 최저임금을 바꾸지 않았더라면 어떤 모습이었을지를 나타낸다.
  - 이 연구는 비교 가능성을 높이기 위해 경계에 접한 카운티에 초점을 맞춘다.
 
-
 주요 회귀 모형 명세는 다음과 같다:
 
 $$
@@ -38864,16 +38027,14 @@ $$
 
  여기서는 처치 후 기간에 대한 $\beta_2$가 더 이상 필요하지 않다.
 
-
-대안적 모형 명세는 고임금 NJ 레스토랑을 통제 집단으로 사용하며, 이들이 최저임금 인상의 영향을 받지 않았다고 주장한다. 그러나:
+대안적 모형 명세는 고임금 NJ 레스토랑을 통제 집단으로 사용하며 이들이 최저임금 인상의 영향을 받지 않았다고 주장한다. 그러나:
 
 - 이 접근법은 주 간 차이를 제거하지만,
 - 통제 집단이 완전히 미처치 상태가 아니므로 인과 관계를 해석하기가 더 어려울 수 있다.
 
-
 DiD에 대한 흔한 오해는 처치 집단과 통제 집단이 종속 변수(예: 고용 수준)의 기준 수준이 같아야 한다는 것이다. 그러나:
 
-- DiD는 평행 추세만 요구하며, 이는 처치 전 고용 변화의 기울기가 같아야 함을 의미한다.
+- DiD는 평행 추세만 요구하며 이는 처치 전 고용 변화의 기울기가 같아야 함을 의미한다.
 - 처치 전 추세가 갈라지면 이는 타당성을 위협한다.
 - 처치 후 추세가 수렴하면 이는 사전 추세 위반이 아니라 정책 효과를 시사할 수 있다.
 
@@ -38884,10 +38045,9 @@ DiD에 대한 흔한 오해는 처치 집단과 통제 집단이 종속 변수(�
 
 따라서 우리는 DiD가 타당하다는 것을 증명할 수 없다. 그저 가정을 지지하는 증거를 제시할 수 있을 뿐이다.
 
-
 예제: 성적 정책이 전공 선택에 미치는 영향
 
-butcher2014effects는 성적 정책이 학생들의 전공 선택에 어떻게 영향을 미치는지 조사한다. 핵심 이론은 학문 분야에 따라 채점 기준이 다르며, 이것이 학생들의 결정에 영향을 미친다는 것이다.
+butcher2014effects는 성적 정책이 학생들의 전공 선택에 어떻게 영향을 미치는지 조사한다. 핵심 이론은 학문 분야에 따라 채점 기준이 다르며 이것이 학생들의 결정에 영향을 미친다는 것이다.
 
 성취도가 가장 높은 학생들이 이공계(hard sciences)에 집중되는 경향은 두 가지 메커니즘으로 설명할 수 있다.
 
@@ -38897,7 +38057,6 @@ butcher2014effects는 성적 정책이 학생들의 전공 선택에 어떻게 �
 2. 노동 시장 유인
  - 시장 가치가 상대적으로 낮은 학위(예: 인문학)는 덜 까다로운 학업 경험을 제공함으로써 이를 보완할 수 있다.
  - STEM 학위는 더 엄격한 경향이 있지만 더 높은 노동 시장 수익률을 제공한다.
-
 
 성적이 전공 선택에 미치는 영향을 살펴보기 위해 이 연구는 먼저 OLS 모형을 추정한다:
 
@@ -38914,13 +38073,12 @@ $$
 
 $\hat{\beta}_2$의 잠재적 편향:
 
-- 음의 편향: 
+- 음의 편향:
  - 등록률이 낮은 학과는 학생을 유치하기 위해 더 높은 성적을 부여할 수 있다.
  - 이러한 내생적 반응은 OLS 추정치에 하향 편향을 유발한다.
-- 양의 편향: 
+- 양의 편향:
  - STEM 전공은 가장 우수한 학생을 유치하므로 능력을 통제하면 성적이 자연스럽게 높을 것이다.
  - 능력을 완전히 고려하지 않으면 $\hat{\beta}_2$가 상향 편향될 수 있다.
-
 
 OLS의 잠재적 내생성을 해결하기 위해 이 연구는 이중차분법 접근법을 사용한다:
 
@@ -38936,7 +38094,6 @@ $$
 - $(POST_t \times Treat_d)$ = 성적 정책 변화가 전공 선택에 미치는 인과 효과를 포착하는 DiD 상호작용 항.
 - $X_{idt}$ = 추가 학생 통제 변수.
 
-
 | 집단 | 절편 ($\beta_0$) | 처치 ($\beta_2$) | 처치 후 ($\beta_1$) | 상호작용 ($\beta_3$) |
 |-------------------|-----------------------|-----------------------|------------------|-------------------------|
 | 처치, 전 | 1 | 1 | 0 | 0 |
@@ -38949,7 +38106,6 @@ $$
 
 - 통제 집단의 처치 전 기간 평균 결과는 $\beta_0$로 주어진다.
 - 핵심 관심 계수는 $\beta_3$으로, 처치 집단과 통제 집단 사이의 처치 후 효과 차이를 포착한다.
-
 
 더 유연한 모형 명세는 고정 효과를 포함한다:
 
@@ -38965,16 +38121,15 @@ $$
 
 고정 효과를 사용하는 이유?
 
-- 더 유연한 모형 명세: 
+- 더 유연한 모형 명세:
  - 집단 간 동일한 처치 효과를 가정하는 대신, 이 모형은 학과별 차이($\theta_d$)와 시점별 충격($\delta_t$)을 허용한다.
-- 더 높은 자유도: 
+- 더 높은 자유도:
  - 고정 효과는 그렇지 않으면 $POST_t$와 $Treat_d$에 귀속되었을 변이를 흡수해 추정을 더 효율적으로 만든다.
 
 결과 해석
 
 - $\alpha_1 > 0$이면 정책이 처치 학과의 성적을 높인 것이다.
 - $\alpha_1 < 0$이면 정책이 처치 학과의 성적을 낮춘 것이다.
-
 
 ### 단일 차분
 
@@ -38997,7 +38152,6 @@ $$
 
 이 모형은 다양한 고정 효과와 시점별 변동을 통제하면서 단위 자체의 처치 전 상태를 통제 집단으로 삼아 사건이 관심 결과에 미치는 영향을 분석하는 데 사용할 수 있다.
 
-
 ### 이원 고정효과 모형
 
 이중차분법 모형의 일반화인 이원 고정효과(TWFE) 모형은 단위 고정 효과와 시간 고정 효과를 모두 포함하여 다수의 집단과 다수의 시점을 고려한다. 실제로 TWFE는 패널 데이터 환경에서 인과 효과를 추정하는 데 자주 사용된다. 그러나 이는 설계 기반의 비모수적 인과 추정량이 아니며(imai2021use), 처치 효과가 단위나 시간에 따라 이질적일 경우 심각한 편향을 겪을 수 있다.
@@ -39007,7 +38161,6 @@ $$
 - 집단 크기
 - 처치 시점의 변이
 - 패널 중앙에의 위치 (중앙에 있는 단위가 가장 큰 가중치를 받는 경향이 있음)
-
 
 #### 표준 이원 고정효과 모형
 
@@ -39064,33 +38217,31 @@ $$ \begin{aligned} Y_{it} &= \sum_{k} \beta_{k} \cdot Treatment_{it}^{k} + \eta_
  - Goodman-Bacon 분해를 사용해 처치 효과를 분해하고 음의 가중치를 식별한다.
  - 미처치(never-treated) 관측치 비율 확인: 표본의 80% 이상이 한 번도 처치받지 않은 경우 TWFE 편향은 무시할 만하다.
  - 장기 효과에서 편향이 악화되는 점을 주의한다.
-- 상대 시간 기간 제외: 
+- 상대 시간 기간 제외:
  - 모든 단위가 결국 처치를 받게 되는 경우 다중공선성을 피하기 위해 두 개의 상대 시간 기간을 제외해야 한다.
- - 일부 소프트웨어 패키지는 기간을 무작위로 제외하며, 처치 후 기간이 제외되면 편향이 발생할 수 있다.
+ - 일부 소프트웨어 패키지는 기간을 무작위로 제외하며 처치 후 기간이 제외되면 편향이 발생할 수 있다.
  - 표준 접근법은 기간 -1과 -2를 제외하는 것이다.
-- 처치 이질성의 원천: 
+- 처치 이질성의 원천:
  - 지연된 처치 효과: 처치의 영향이 나타나기까지 시간이 걸릴 수 있다.
  - 변화하는 효과: 처치 효과가 시간에 따라 증가하거나 달라질 수 있다 (예: 단계적 도입 효과).
 
-
 TWFE는 서로 다른 유형의 처치/통제 집단을 비교한다:
 
-- 타당한 비교: 
+- 타당한 비교:
  - 새로 처치된 단위 대 통제 단위
  - 새로 처치된 단위 대 아직 처치되지 않은 단위
-- 문제가 되는 비교: 
+- 문제가 되는 비교:
  - 새로 처치된 단위 대 이미 처치된 단위 (이미 처치된 단위는 올바른 반사실을 나타내지 않기 때문).
- - 강외생성 위반: 
+ - 강외생성 위반:
  - 시간에 따라 변하는 교란 변수의 존재
  - 과거 결과에서 처치로의 피드백 (imai2019should)
- - 함수 형태 제약: 
+ - 함수 형태 제약:
  - 처치 효과 동질성을 가정한다.
  - 이월 효과나 기대 효과가 없다고 가정한다 (imai2019should).
 
-
 #### TWFE의 한계
 
-TWFE의 매력은 겉보기에 단순한 약속에서 나온다: 단위와 시간 효과를 흡수하면 살아남은 잔차 변이가 인과 계수를 식별한다는 것이다. 이 약속은 처치 효과가 일정할 때 성립한다. 하지만 효과가 단위에 따라 달라지거나 시간에 따라 전개되기 시작하면, 잔차 변이는 더 이상 단일한 인과적 양으로 깔끔하게 대응되지 않는다. 여러 계수가 존재하는 세계에 단일 계수 모형을 사용한 대가는 명백한 모형 실패가 아니라 편향으로 나타나며, 바로 이 때문에 이러한 한계가 수년 동안 과소평가되어 왔다.
+TWFE의 매력은 겉보기에 단순한 약속에서 나온다: 단위와 시간 효과를 흡수하면 살아남은 잔차 변이가 인과 계수를 식별한다는 것이다. 이 약속은 처치 효과가 일정할 때 성립한다. 하지만 효과가 단위에 따라 달라지거나 시간에 따라 전개되기 시작하면, 잔차 변이는 더 이상 단일한 인과적 양으로 깔끔하게 대응되지 않는다. 여러 계수가 존재하는 세계에 단일 계수 모형을 사용한 대가는 명백한 모형 실패가 아니라 편향으로 나타나며 바로 이 때문에 이러한 한계가 수년 동안 과소평가되어 왔다.
 
 TWFE가 의존하는 강한 가정들은 다음과 같이 열거할 수 있다:
 
@@ -39098,27 +38249,26 @@ TWFE가 의존하는 강한 가정들은 다음과 같이 열거할 수 있다:
 - 단위 수준 차이 없음: 처치 효과가 모든 단위에서 일정해야 한다.
 - 선형 가법 효과: TWFE는 기저 데이터 생성 과정이 가법적 고정 효과와 일정한 처치 효과로 포착된다고 가정한다(imai2021use).
 
-이러한 가정 중 하나라도 위반되면 TWFE는 편향된 추정치를 낳을 수 있다. 편향의 작동 방식은 아래에서 다룰 모든 현대적 해결책의 동기가 되므로 잠시 짚어볼 가치가 있다. 처치가 시차적으로 이루어지면 회귀 계수는 더 작은 수많은 2×2 비교의 암묵적 평균이 되며, 그 비교들에 부여되는 가중치는 연구자가 관심 있는 대상이 아니라 패널 구조에 의해 결정된다. 그 증상은 다음과 같다:
+이러한 가정 중 하나라도 위반되면 TWFE는 편향된 추정치를 낳을 수 있다. 편향의 작동 방식은 아래에서 다룰 모든 현대적 해결책의 동기가 되므로 잠시 짚어볼 가치가 있다. 처치가 시차적으로 이루어지면 회귀 계수는 더 작은 수많은 2×2 비교의 암묵적 평균이 되며 그 비교들에 부여되는 가중치는 연구자가 관심 있는 대상이 아니라 패널 구조에 의해 결정된다. 그 증상은 다음과 같다:
 
-- 음의 가중치와 편향된 추정치: 다수의 집단과 시차 시점이 있으면 TWFE 추정치는 "2집단, 2기간" DiD 비교의 복잡한 평균이 되며, 그중 일부는 음의 가중치를 받을 수 있다(goodman2021difference).
+- 음의 가중치와 편향된 추정치: 다수의 집단과 시차 시점이 있으면 TWFE 추정치는 "2집단, 2기간" DiD 비교의 복잡한 평균이 되며 그중 일부는 음의 가중치를 받을 수 있다(goodman2021difference).
 - 제외된 상대 시간 기간으로 인한 편향: 모든 단위가 결국 처치를 받으면 소프트웨어는 다중공선성을 피하기 위해 준거 기간(들)을 제외하는 경우가 많다. 제외된 기간이 처치 후 기간이면 편향이 악화될 수 있다. 연구자들은 흔히 상대 시간 $-1$ 또는 $-2$를 제외한다.
 - 지연되거나 변화하는 처치 효과: 처치 효과가 나타나기까지 시간이 걸리거나 시간에 따라 변하면 TWFE의 단일 계수 $\tau$는 오해를 불러일으킬 수 있다.
 
-시점이 두 개뿐일 때 TWFE는 전통적 DiD 모형으로 되돌아가며 이러한 문제는 훨씬 덜 심각해진다. 그러나 단일 처치 기간을 넘어서거나 처치 시점에 변이가 생기면 이러한 문제는 결정적으로 중요해진다. 이와 동일한 논리가 시차 채택이 예외가 아니라 규칙인 다기간 및 처치 시점의 변이에서 나타나며, 이러한 실패 양식은 새로운 세대의 추정량들을 낳았다(시차 채택을 위한 현대적 추정량 및 DiD에서의 현대적 주요 쟁점 참조).
+시점이 두 개뿐일 때 TWFE는 전통적 DiD 모형으로 되돌아가며 이러한 문제는 훨씬 덜 심각해진다. 그러나 단일 처치 기간을 넘어서거나 처치 시점에 변이가 생기면 이러한 문제는 결정적으로 중요해진다. 이와 동일한 논리가 시차 채택이 예외가 아니라 규칙인 다기간 및 처치 시점의 변이에서 나타나며 이러한 실패 양식은 새로운 세대의 추정량들을 낳았다(시차 채택을 위한 현대적 추정량 및 DiD에서의 현대적 주요 쟁점 참조).
 
 여러 저자(sun2021estimating; callaway2021difference; goodman2021difference)는 시차 채택 하에서 TWFE DiD 회귀의 구체적인 병리 현상을 정리했다:
 
 - 코호트 혼합: 회귀가 의도치 않게 새로 처치된 단위를 이미 처치된 단위와 비교해, 조기 채택자의 처치 후 행동을 후기 채택자의 처치 전 추세와 뒤섞는다.
 - 음의 가중치: 일부 집단 비교가 음의 가중치를 받아 전체 추정치의 부호를 뒤집을 수 있다.
 - 허위 처치 전 선행 항: 먼저 처치된 집단이 후기 채택자가 아직 미처치 상태인 동안 암묵적 "통제 집단"으로 표본에 남아 있으면 선행 항이 0이 아닌 것처럼 나타날 수 있다.
-- 장기 편향의 누적: 패널이 길어질수록 시차(장기) 효과의 이질성이 누적되므로, 더 긴 기간이 반드시 더 깔끔한 추정치를 만들어 내지는 않는다.
+- 장기 편향의 누적: 패널이 길어질수록 시차(장기) 효과의 이질성이 누적되므로 더 긴 기간이 반드시 더 깔끔한 추정치를 만들어 내지는 않는다.
 
-실증적 파급력은 상당하다. 재무와 회계 같은 분야에서는 편향을 적절히 고려하면 새로운 추정량이 표준 TWFE보다 효과가 없거나 훨씬 작은 효과를 드러내는 경우가 많다(baker2022much). 이 분야 문헌의 상당 부분이 핵심 결과를 다시 검토해야 했으며, 이는 다음 소절의 진단이 얼마나 중요한지 강조한다.
-
+실증적 파급력은 상당하다. 재무와 회계 같은 분야에서는 편향을 적절히 고려하면 새로운 추정량이 표준 TWFE보다 효과가 없거나 훨씬 작은 효과를 드러내는 경우가 많다(baker2022much). 이 분야 문헌의 상당 부분이 핵심 결과를 다시 검토해야 했으며 이는 다음 소절의 진단이 얼마나 중요한지 강조한다.
 
 #### TWFE 편향 진단 및 해결
 
-정교한 대안 추정량에 손을 뻗기 전에, 현재 설계에서 TWFE가 실제로 얼마나 심하게 잘못 작동하고 있는지 먼저 물어보는 것이 이롭다. 아래 진단들은 데이터 그림에서 시작해 회귀 계수 자체의 공식적인 분해로 끝나는 점진적으로 더 정교한 도구를 사용해 그 질문에 답한다. 연구자는 이를 순서대로 다루어야 한다: 빠른 시각적 점검은 걱정해야 할지 알려 주고, 미처치 단위 비율은 음의 가중치가 생길 여지가 얼마나 되는지 알려 주며, Goodman-Bacon 분해는 어떤 2×2 비교가 문제를 일으키고 있는지 알려 준다.
+정교한 대안 추정량에 손을 뻗기 전에, 현재 설계에서 TWFE가 실제로 얼마나 심하게 잘못 작동하고 있는지 먼저 물어보는 것이 이롭다. 아래 진단들은 데이터 그림에서 시작해 회귀 계수 자체의 공식적인 분해로 끝나는 점진적으로 더 정교한 도구를 사용해 그 질문에 답한다. 연구자는 이를 순서대로 다루어야 한다: 빠른 시각적 점검은 걱정해야 할지 알려 주고 미처치 단위 비율은 음의 가중치가 생길 여지가 얼마나 되는지 알려 주며 Goodman-Bacon 분해는 어떤 2×2 비교가 문제를 일으키고 있는지 알려 준다.
 
 1. Goodman-Bacon 분해
 
@@ -39131,7 +38281,7 @@ TWFE가 의존하는 강한 가정들은 다음과 같이 열거할 수 있다:
 
 - 시각적 점검: 항상 단위별 처치 시점 분포를 그려 본다.
 - 높은 편향 위험: 처치가 시차적으로 이루어지고 많은 단위의 채택 시점이 다르다면 표준 TWFE는 편향되는 경우가 많다.
-- 저렴하고 유익함: 이 단계는 몇 분밖에 걸리지 않고 비용이 들지 않으며, 신중한 연구자가 다음에 어떤 추정량을 선택할지를 자주 바꿔 놓는다.
+- 저렴하고 유익함: 이 단계는 몇 분밖에 걸리지 않고 비용이 들지 않으며 신중한 연구자가 다음에 어떤 추정량을 선택할지를 자주 바꿔 놓는다.
 
 3. 처치 이질성을 직접 평가
 
@@ -39140,7 +38290,6 @@ TWFE가 의존하는 강한 가정들은 다음과 같이 열거할 수 있다:
 - 장기 효과: 처치 효과가 시간에 따라 누적되거나 변하면 처치 지시 변수 계수가 연구자가 아니라 패널이 정한 가중치로 초기와 후기 동태를 평균 내기 때문에 편향이 악화될 수 있다.
 
 진단 결과 TWFE가 경미하게 편향된 것으로 나타나면 준거 기간을 신중하게 선택한 사건 연구 모형 명세로 충분할 수 있다. 구조적 문제를 시사한다면 다음 소절의 해결책은 선택이 아니라 필수가 된다.
-
 
 ##### Goodman-Bacon 분해
 
@@ -39161,7 +38310,7 @@ Goodman-Bacon 분해(goodman2021difference)는 시차 처치 채택 환경에서
 library(bacondecomp)
 library(tidyverse)
 
-## Load and inspect the castle dataset
+# Load and inspect the castle dataset
 castle <- bacondecomp::castle %>% 
   dplyr::select(l_homicide, post, state, year)
 head(castle)
@@ -39170,7 +38319,7 @@ head(castle)
 Goodman-Bacon 분해 실행
 
 ```r
-## Apply Goodman-Bacon decomposition
+# Apply Goodman-Bacon decomposition
 df_bacon <- bacon(
   formula = l_homicide ~ post,
   data = castle,
@@ -39178,7 +38327,7 @@ df_bacon <- bacon(
   time_var = "year"
 )
 
-## Display weighted average of the decomposition
+# Display weighted average of the decomposition
 weighted_avg <- sum(df_bacon$estimate * df_bacon$weight)
 weighted_avg
 ```
@@ -39188,12 +38337,10 @@ TWFE 추정치와 비교
 ```r
 library(broom)
 
-## Fit a TWFE model
+# Fit a TWFE model
 fit_tw <- lm(l_homicide ~ post + factor(state) + factor(year), data = castle)
 tidy(fit_tw)
 ```
-
-
 
 ##### 분해 결과 시각화
 
@@ -39215,13 +38362,11 @@ ggplot(df_bacon) +
   causalverse::ama_theme()
 ```
 
-
-
 해석 및 실무적 함의
 
 - 목적: TWFE DiD 추정치를 모든 2집단, 2기간 비교의 합으로 분해한다.
 - 통찰: 각 비교가 전체 추정치에 얼마나 기여하는지, 음수이거나 오해를 불러일으키는 효과가 있는지 드러낸다.
-- 구현: 
+- 구현:
  - 처치 시점별로 하위 집단을 식별한다.
  - 각 2×2 비교(조기 대 후기, 후기 대 미처치 등)에 대해 DiD를 계산한다.
  - 이들이 최종 TWFE 추정치에 어떻게 기여하는지 평가한다.
@@ -39236,12 +38381,11 @@ ggplot(df_bacon) +
 | 처치 대 처치 | 시점에 따른 처치 집단 내 변이 | 동태에 민감함 |
 : Goodman-Bacon 비교 유형.
 
-
 #### TWFE의 단점에 대한 해결책
 
 여기서 살펴보는 추정량들은 모두 하나의 목표를 공유한다: 처치가 시차적으로 이루어지고 처치 효과가 이질적이며 동태가 중요할 때 해석 가능한 평균 처치 효과를 복원하는 것이다. 이들은 필요한 데이터, 가정, 그리고 산출하는 결과에서 차이가 난다. 이 목록을 독립적인 도구들의 메뉴처럼 여기기보다는 읽는 동안 세 가지 질문을 염두에 두는 것이 도움이 된다. 첫째, 설계에 의미 있는 규모의 미처치(never-treated 또는 not-yet-treated) 단위가 있는가? 둘째, 처치 효과가 노출 기간에 따라 전개되며 그 동태 자체가 관심 대상인가? 셋째, 단위가 처치를 켰다 껐다 할 수 있는가, 아니면 처치가 흡수 상태(absorbing state)인가? 이 질문에 답하면 선택지가 빠르게 좁혀지며 소절 끝부분의 상호 참조로 이어진다(시차 채택을 위한 현대적 추정량 및 DiD에서의 현대적 주요 쟁점 참조).
 
-아래 추정량들을 하나로 묶는 핵심 아이디어는 단일 TWFE 계수를 잘 정의된 구성 요소(보통 집단-시점 또는 코호트-시점 효과)로 분해하고, 깔끔함이 보장되는 비교로부터 각 요소를 추정한 뒤에야 투명한 가중치를 사용해 집계하는 것이다. 이렇게 보면 현대적 DiD는 서로 경쟁하는 방법들의 동물원이라기보다 여러 변형을 가진 하나의 전략에 가깝다.
+아래 추정량들을 하나로 묶는 핵심 아이디어는 단일 TWFE 계수를 잘 정의된 구성 요소(보통 집단-시점 또는 코호트-시점 효과)로 분해하고 깔끔함이 보장되는 비교로부터 각 요소를 추정한 뒤에야 투명한 가중치를 사용해 집계하는 것이다. 이렇게 보면 현대적 DiD는 서로 경쟁하는 방법들의 동물원이라기보다 여러 변형을 가진 하나의 전략에 가깝다.
 
 1. 집단-시점 평균 처치 효과
 
@@ -39250,9 +38394,9 @@ callaway2021difference는 2단계 접근법을 제안한다:
 1. 집단-시점 처치 효과: 각 시점에서 (미처치 집단과 비교하여) 그 시점에 처음 처치를 받은 코호트의 효과를 추정한다.
 2. 집계: 자기상관과 군집화를 고려하기 위해 부트스트랩 절차를 사용한 뒤 집단 간에 집계한다.
 
-- 장점: 집단 간 및 시간에 따른 이질적 처치 효과를 허용하며, 처치 집단을 미처치 단위(또는 잘 선택된 통제 집단)와만 비교한다.
+- 장점: 집단 간 및 시간에 따른 이질적 처치 효과를 허용하며 처치 집단을 미처치 단위(또는 잘 선택된 통제 집단)와만 비교한다.
 - 우위를 점하는 경우: 패널에 신뢰할 수 있는 미처치(또는 아직 처치되지 않은) 비교 집단이 있고 연구자가 코호트와 노출 기간에 걸쳐 효과를 유연하게 요약하고자 할 때 기본 첫 단계가 되는 경우가 많다.
-- 가정의 비용: 선택된 비교 집단에 조건부로 평행 추세가 성립해야 하며, 각 코호트가 코호트별 효과를 합리적인 정밀도로 추정할 만큼 충분한 크기를 가질 때 가장 유익하다.
+- 가정의 비용: 선택된 비교 집단에 조건부로 평행 추세가 성립해야 하며 각 코호트가 코호트별 효과를 합리적인 정밀도로 추정할 만큼 충분한 크기를 가질 때 가장 유익하다.
 - 구현: R의 `did` 패키지.
 
 2. 코호트별 추정치를 활용한 사건 연구 설계
@@ -39262,7 +38406,7 @@ sun2021estimating은 사건 연구 환경을 다루기 위해 callaway2021differ
 - 시차 항과 선행 항: 사건(처치) 대비 시간 시차 항과 선행 항을 포함해 동태적 처치 효과를 포착한다.
 - 코호트별 추정치: 다른 코호트를 신중하게 통제하면서 각 코호트의 결과 경로를 별도로 추정한다.
 - 상호작용 가중 추정량: 처치 시작 시점의 차이를 조정한다.
-- 우위를 점하는 경우: 효과의 동태적 경로(사건 연구의 모양)가 실질적 질문이고, TWFE의 표준 사건 연구 계수가 다른 코호트의 처치 효과가 선행·시차 항으로 스며들어 오염될 때 이 방법을 선택한다.
+- 우위를 점하는 경우: 효과의 동태적 경로(사건 연구의 모양)가 실질적 질문이고 TWFE의 표준 사건 연구 계수가 다른 코호트의 처치 효과가 선행·시차 항으로 스며들어 오염될 때 이 방법을 선택한다.
 - 구현: R의 `fixest` 패키지.
 
 3. 처치 진입·이탈 조건이 있는 Panel Match DiD 추정량
@@ -39270,7 +38414,7 @@ sun2021estimating은 사건 연구 환경을 다루기 위해 callaway2021differ
 imai2021use는 단위가 처치에 들어가고 나올 수 있는 방법을 개발했다:
 
 - 이질적 효과로 인한 편향의 일부를 해결하기 위해 매칭을 사용해 가중 버전의 TWFE를 만든다.
-- 우위를 점하는 경우: 처치가 가역적(단위가 진입하고 이탈함)이어서 흡수 상태 추정량을 적용할 수 없고, 연구자가 관찰된 이력이 주어졌을 때 조건부 무시가능성을 주장하는 데 무리가 없을 때 자연스러운 선택이다. 이는 DiD를 처치 전 궤적에 대한 매칭의 더 넓은 논리와 연결한다.
+- 우위를 점하는 경우: 처치가 가역적(단위가 진입하고 이탈함)이어서 흡수 상태 추정량을 적용할 수 없고 연구자가 관찰된 이력이 주어졌을 때 조건부 무시가능성을 주장하는 데 무리가 없을 때 자연스러운 선택이다. 이는 DiD를 처치 전 궤적에 대한 매칭의 더 넓은 논리와 연결한다.
 - 구현: R의 `wfe` 및 `PanelMatch` 패키지.
 
 4. 2단계 이중차분법 (DiD2S)
@@ -39279,7 +38423,7 @@ gardner2022two는 2단계 DiD를 제안한다:
 
 - 아이디어: 먼저 고정 효과를 제거(partial out)한 다음, 집단/시점 내 변이에 초점을 맞춘 2단계 회귀를 수행한다.
 - 강점: 특히 미처치 단위가 있을 때 이질적 처치 효과를 잘 다룬다.
-- 우위를 점하는 경우: 익숙한 회귀 출력과 함께 일치하는 시차 DiD 추정치로 가는 계산적으로 가벼운 경로를 제공하며, 코호트-시점 집계의 전체 장치를 쓰지 않고도 공변량을 유연하게 포함하고 싶을 때 유용하다.
+- 우위를 점하는 경우: 익숙한 회귀 출력과 함께 일치하는 시차 DiD 추정치로 가는 계산적으로 가벼운 경로를 제공하며 코호트-시점 집계의 전체 장치를 쓰지 않고도 공변량을 유연하게 포함하고 싶을 때 유용하다.
 - 구현: R의 `did2s` 패키지.
 
 5. 전환 DiD 추정량
@@ -39302,11 +38446,11 @@ gardner2022two는 2단계 DiD를 제안한다:
 
 - 각 처치 코호트에 대해 적층 데이터셋을 만들고 각 "사건 창"에 대해 별도의 회귀를 실행한다.
 - 이 접근법은 더 단순하지만 기저 가정이 위반되면 여전히 편향을 수반할 수 있다(gormley2011growing; cengiz2019effect; deshpande2019screened).
-- 우위를 점하는 경우: 각 적층 패널이 익숙한 2×2 비교로 축약되므로, 산업 현장에서나 코호트-시점 집계에 익숙하지 않은 청중에게 전달할 때 실용적인 첫 단계로 적합한 경우가 많다. 이를 위의 공식적 시차 DiD 추정량의 대체재가 아니라 사촌 격으로 다루고, 항상 그중 하나와 교차 확인한다.
+- 우위를 점하는 경우: 각 적층 패널이 익숙한 2×2 비교로 축약되므로 산업 현장에서나 코호트-시점 집계에 익숙하지 않은 청중에게 전달할 때 실용적인 첫 단계로 적합한 경우가 많다. 이를 위의 공식적 시차 DiD 추정량의 대체재가 아니라 사촌 격으로 다루고 항상 그중 하나와 교차 확인한다.
 
 9. 이중 강건 이중차분 추정량 (DR-DID) (sant2020doubly)
 
-- DR-DID 추정량은 결과 회귀와 성향 점수 가중치를 결합해 처치 효과를 식별하며, 두 모형 중 어느 하나만 올바르게 지정되어도 일치 추정량을 유지한다.
+- DR-DID 추정량은 결과 회귀와 성향 점수 가중치를 결합해 처치 효과를 식별하며 두 모형 중 어느 하나만 올바르게 지정되어도 일치 추정량을 유지한다.
 - 두 모형이 모두 올바를 때 국소 효율성을 달성하며 패널 데이터와 반복 횡단면 데이터 모두에 적용할 수 있다.
 - 우위를 점하는 경우: 공변량 조정이 필수적이고(조건부 무시가능성과 중첩 가정이 실질적인 역할을 함) 결과 모형이나 처치 모형 중 하나의 오지정에 대한 보험을 원할 때 이상적이다.
 
@@ -39314,12 +38458,11 @@ gardner2022two는 2단계 DiD를 제안한다:
 
 - 결과가 이진형, 계수형 또는 그 밖에 유계일 때는 분포의 한 부분에서의 변화가 다른 부분에서의 변화를 기계적으로 제약하므로 가법적 평행 추세가 그럴듯하지 않을 수 있다. 비선형 DiD는 변환된 척도에서 작업하거나 분포를 직접 모형화함으로써 이를 해결한다. 변화-대-변화(Changes-in-Changes) 및 CIC 대 분위수 DiD 비교도 참조한다.
 
-실용적인 의사결정 논리가 이 흐름들을 하나로 묶어 준다. 패널에 신뢰할 수 있는 미처치 집단이 있고 질문이 "코호트와 노출 기간에 걸친 평균 효과는 무엇인가"라면 callaway2021difference로 시작하고 동태적 경로가 초점이면 sun2021estimating을 사용한다. 처치가 켜졌다 꺼졌다 하면 imai2021use의 패널 매칭 계열로 전환한다. 공변량이 식별 가중치의 대부분을 짊어지면 이중 강건 추정량을 선호한다. 패널이 넓고 원시 데이터에서 평행 추세를 방어하기 어렵다면 행렬 완성이나 합성 이중차분법 같은 반사실 추정량에 의존한다. 적층 DiD와 TWFE는 설명 도구와 실용적 기준선으로는 여전히 유용하지만, 시차 채택 하에서 대표 추정량으로 단독 사용해서는 안 된다.
-
+실용적인 의사결정 논리가 이 흐름들을 하나로 묶어 준다. 패널에 신뢰할 수 있는 미처치 집단이 있고 질문이 "코호트와 노출 기간에 걸친 평균 효과는 무엇인가"라면 callaway2021difference로 시작하고 동태적 경로가 초점이면 sun2021estimating을 사용한다. 처치가 켜졌다 꺼졌다 하면 imai2021use의 패널 매칭 계열로 전환한다. 공변량이 식별 가중치의 대부분을 짊어지면 이중 강건 추정량을 선호한다. 패널이 넓고 원시 데이터에서 평행 추세를 방어하기 어렵다면 행렬 완성이나 합성 이중차분법 같은 반사실 추정량에 의존한다. 적층 DiD와 TWFE는 설명 도구와 실용적 기준선으로는 여전히 유용하지만 시차 채택 하에서 대표 추정량으로 단독 사용해서는 안 된다.
 
 #### 실무 권장 사항
 
-아래 권장 사항은 앞선 진단 및 해결책 논의를 하나의 작업 흐름으로 압축한 것이다. 순서가 중요하다: 설계에 TWFE가 방어 가능한지 먼저 확인하고, 대안에 손을 뻗기 전에 편향을 진단하며, 스스로 만들어 낸 인위적 결과를 피하도록 사건 연구 모형 명세를 조정한 뒤에야 진단 결과가 요구할 경우 현대적 추정량으로 넘어간다. 같은 논리가 시차 채택을 위한 현대적 추정량의 더 상세한 설명에도 깔려 있다.
+아래 권장 사항은 앞선 진단 및 해결책 논의를 하나의 작업 흐름으로 압축한 것이다. 순서가 중요하다: 설계에 TWFE가 방어 가능한지 먼저 확인하고 대안에 손을 뻗기 전에 편향을 진단하며 스스로 만들어 낸 인위적 결과를 피하도록 사건 연구 모형 명세를 조정한 뒤에야 진단 결과가 요구할 경우 현대적 추정량으로 넘어간다. 같은 논리가 시차 채택을 위한 현대적 추정량의 더 상세한 설명에도 깔려 있다.
 
 1. TWFE가 적절한 경우는 언제인가?
  - 단일 처치 기간: 모든 처치 단위에 대해 처치 기간이 하나뿐이라면(시점 변이가 없으면) TWFE DiD가 잘 작동한다. 이 특수한 경우 단순 DiD로 축약되며 시차 채택의 병리 현상이 사라진다.
@@ -39336,8 +38479,7 @@ gardner2022two는 2단계 DiD를 제안한다:
  - 전체 상대 시간 지시 변수: 준거 기간(흔히 처치 전 해인 $-1$)을 신중하게 선택하여 유연한 사건 시간 지시 변수를 포함한다. 구체적으로 완전히 유연한 상대 시간 지시 변수를 포함하고 준거 기간(보통 $l = -1$ 또는 처치 직전 기간)을 정당화한다.
  - 다중공선성 주의: 선행 항과 시차 항을 포함하면 다중공선성이 발생해 인위적으로 유의한 "사전 추세"를 만들 수 있다.
  - 올바른 기간 제외: 모든 단위가 결국 처치를 받는 경우 처치 후 기간을 실수로 제외하면 결과가 편향될 수 있다.
-4. 대안 추정량 고려: 진단 결과 무시할 수 없는 이질성을 동반한 시차 채택이 확인되면 위에서 논의한 현대적 추정량 중 하나로 이동한다. 서로 다른 가정에 의존하는 방법들 간의 일치는 결과가 어떤 특정 모형 명세의 산물이 아니라는 가장 강력한 증거이므로, 여러 현대적 추정량에 걸친 강건성 검정(강건성 검정 및 DiD에서의 현대적 주요 쟁점 참조)은 이제 신중한 실증 연구의 표준이 되었다.
-
+4. 대안 추정량 고려: 진단 결과 무시할 수 없는 이질성을 동반한 시차 채택이 확인되면 위에서 논의한 현대적 추정량 중 하나로 이동한다. 서로 다른 가정에 의존하는 방법들 간의 일치는 결과가 어떤 특정 모형 명세의 산물이 아니라는 가장 강력한 증거이므로 여러 현대적 추정량에 걸친 강건성 검정(강건성 검정 및 DiD에서의 현대적 주요 쟁점 참조)은 이제 신중한 실증 연구의 표준이 되었다.
 
 ### 다기간 및 처치 시점의 변이
 
@@ -39379,21 +38521,17 @@ TWFE는 단순 DiD 설정을 넘어 다기간과 시차 채택(단위마다 서�
  - 중첩 (공통 지지)
  - 효과 가법성
 
-
-
-
 <!-- ========================================= -->
 <!-- Chapter: 30.05-bayesian-did.Rmd -->
 <!-- ========================================= -->
 
-
-## 베이지안 이중차분법 
+## 베이지안 이중차분법
 
 본 절의 표기법은 기초 장의 표 14 규칙을 따른다.
 
 표준 이중차분법(Difference-in-Differences, DiD) 추정량은 빈도주의(frequentist) 방식에 기반한다. 이는 처치효과의 점추정치(point estimate), 추정된 표준오차(standard error), 그리고 반복 표본추출(repeated sampling)에 기반하여 정당화되는 신뢰구간(confidence interval)을 산출한다. 이러한 체계는 패널 데이터가 크고 처치 시점이 동일하며 연구자가 신뢰구간을 포함한 단일 수치만을 보고하는 것으로 충분할 때 잘 작동한다. 베이지안 DiD 공식화는 식별 논리(동일한 평행 추세 가정이 설계를 뒷받침함)를 그대로 유지하면서도, 추론 체계를 관심 대상 모수에 대한 사후분포(posterior distribution)로 대체한다. 연구자는 점추정치와 표준오차 대신, 처치집단에 대한 평균 처치효과(Average Treatment Effect on the Treated, ATT), 특정 코호트별 또는 시점별 효과, 그리고 의사결정자가 관심을 가질 만한 이러한 값들의 모든 함수에 대해 완전한 분포를 얻게 된다.
 
-이러한 재구성은 실증 연구에서 자주 마주치는 세 가지 상황에서 큰 이점을 발휘한다. 첫째, 패널의 크기가 작아 점근적 정규 근사(asymptotic normal approximation)를 신뢰하기 어려울 때, 사후분포는 점근성에 의존하는 샌드위치 추정량 대신 유한 표본의 불확실성을 정직하게 반영한다. 둘째, 여러 코호트나 개체에 걸쳐 처치효과가 이질적(heterogeneous)일 때, 부분 풀링(partial pooling)은 코호트 수준의 잡음이 많은 추정치들을 공통 값으로 억지로 강제하지 않으면서도 정보를 공유하여 안정화한다. 셋째, 분석가가 처치효과를 재고 결정, 가격 책정 규칙, 규제 비용-편익 분석과 같은 후속 의사결정에 반영해야 할 때, 사후분포는 손실 함수(loss function)에 적분될 수 있는 미지의 효과에 대한 확률분포라는, 의사결정 이론이 정확히 요구하는 대상을 제공한다.
+이러한 재구성은 실증 연구에서 자주 마주치는 세 가지 상황에서 큰 이점을 발휘한다. 첫째, 패널의 크기가 작아 점근적 정규 근사(asymptotic normal approximation)를 신뢰하기 어려울 때, 사후분포는 점근성에 의존하는 샌드위치 추정량 대신 유한 표본의 불확실성을 정직하게 반영한다. 둘째, 여러 코호트나 개체에 걸쳐 처치효과가 이질적(heterogeneous)일 때, 부분 풀링(partial pooling)은 코호트 수준의 잡음이 많은 추정치을 공통 값으로 억지로 강제하지 않으면서도 정보를 공유하여 안정화한다. 셋째, 분석가가 처치효과를 재고 결정, 가격 책정 규칙, 규제 비용-편익 분석과 같은 후속 의사결정에 반영해야 할 때, 사후분포는 손실 함수(loss function)에 적분될 수 있는 미지의 효과에 대한 확률분포라는, 의사결정 이론이 정확히 요구하는 대상을 제공한다.
 
 #### 이원고정효과 회귀에서 확률 모델로의 전환
 
@@ -39458,7 +38596,7 @@ $$
 
 사후분포는 신뢰구간이 답할 수 없는 질문에도 답을 제공한다. 효과가 실무적으로 의미 있는 임계값을 초과할 사후 확률, 조기 채택자가 후기 채택자보다 더 큰 혜택을 보았을 확률, 또는 적어도 한 코호트에서 효과가 양수일 확률 등은 해당 조건을 만족하는 표본 추출물의 비율로 각각 계산된다. 이러한 확률 진술은 대부분의 응용 DiD 연구를 유발하는 의사결정 문제와 깔끔하게 일치한다.
 
-모형 적합도는 적합된 모형으로부터 복제 데이터셋을 시뮬레이션하고 이를 관측 데이터와 비교하는 사후 예측 점검(posterior predictive checks), 그리고 잠재적 척도 축소 요인(Gelman-Rubin $\hat{R}$) 및 유효 표본 크기(effective sample size)와 같은 표본추출기 수렴 진단을 통해 평가된다 (gelman2013bayesian). 특히 DiD의 경우 처치 전 적합도를 면밀히 살펴야 한다. 모형이 처치 전 기간을 잘못 적합하면 처치 후 기간의 반사실(counterfactual)을 신뢰할 이유가 없으므로, 모형이 함의하는 처치 전 궤적이 처치집단과 통제집단 모두에서 실제 데이터를 잘 따라가야 한다. 이것이 모든 DiD 분석을 규율하는 사전 추세 점검(pre-trends check)의 베이지안 대응물이다.
+모형 적합도는 적합된 모형으로부터 복제 데이터셋을 시뮬레이션하고 이를 관측 데이터와 비교하는 사후 예측 점검(posterior predictive checks), 그리고 잠재적 척도 축소 요인(Gelman-Rubin $\hat{R}$) 및 유효 표본 크기(effective sample size)와 같은 표본추출기 수렴 진단을 통해 평가된다 (gelman2013bayesian). 특히 DiD의 경우 처치 전 적합도를 면밀히 살펴야 한다. 모형이 처치 전 기간을 잘못 적합하면 처치 후 기간의 반사실(counterfactual)을 신뢰할 이유가 없으므로 모형이 함의하는 처치 전 궤적이 처치집단과 통제집단 모두에서 실제 데이터를 잘 따라가야 한다. 이것이 모든 DiD 분석을 규율하는 사전 추세 점검(pre-trends check)의 베이지안 대응물이다.
 
 #### 장점과 비용
 
@@ -39473,10 +38611,10 @@ $$
 ```r
 library(brms)
 
-## panel: 결과 변수 y, 개체 id, 시점 t, 코호트 g, 사건 시간 e (처치 전은 NA),
-## 처치 지시자 w (처치 적용 시 1)
+# panel: 결과 변수 y, 개체 id, 시점 t, 코호트 g, 사건 시간 e (처치 전은 NA),
+# 처치 지시자 w (처치 적용 시 1)
 
-## 단일 처치효과와 약정보 사전분포를 적용한 이원고정효과 모델
+# 단일 처치효과와 약정보 사전분포를 적용한 이원고정효과 모델
 fit_simple <- brm(
     y ~ w + (1 | id) + (1 | t),
     data   = panel,
@@ -39489,7 +38627,7 @@ fit_simple <- brm(
 )
 
 계층적 시차 적용 설계: 코호트 내 사건 시간에 대한 가변 기울기 항을 통해
-## 코호트별 사건 시간 효과를 공통 사건 시간 프로파일로 풀링
+# 코호트별 사건 시간 효과를 공통 사건 시간 프로파일로 풀링
 fit_staggered <- brm(
     y ~ 1 + (1 | id) + (1 | t) + (1 + factor(e) | g),
     data   = subset(panel, !is.na(e)),
@@ -39500,11 +38638,11 @@ fit_staggered <- brm(
     chains = 4, cores = 4, iter = 2000, seed = 1
 )
 
-## 사후 요약값 및 처치효과에 대한 신용구간
+# 사후 요약값 및 처치효과에 대한 신용구간
 summary(fit_simple)
 posterior_interval(fit_simple, pars = "b_w", prob = 0.95)
 
-## 효과가 의사결정 임계값을 초과할 사후 확률
+# 효과가 의사결정 임계값을 초과할 사후 확률
 draws <- as_draws_df(fit_simple)
 mean(draws$b_w > 0.10)
 ```
@@ -39515,8 +38653,7 @@ mean(draws$b_w > 0.10)
 <!-- Chapter: 30.06-nonparametric-did.Rmd -->
 <!-- ========================================= -->
 
-
-## 비모수 이중차분법 및 잠재 요인 모형 
+## 비모수 이중차분법 및 잠재 요인 모형
 
 본 절의 표기법은 기초 장의 표 14 규칙을 따른다.
 
@@ -39551,7 +38688,7 @@ $$
 \frac{\sum_{i,t} W_{it}\,\bigl[Y_{it}(1) - Y_{it}(0)\bigr]}{\sum_{i,t} W_{it}},
 $$
 
-이는 처치된 셀 쌍 $(i,t)$에 대한 평균 효과이다. 처치된 셀에 대해 $Y_{it}(0)$은 관측되지 않으므로, $\tau$를 식별하는 것은 결측 데이터(missing-data) 문제이다.
+이는 처치된 셀 쌍 $(i,t)$에 대한 평균 효과이다. 처치된 셀에 대해 $Y_{it}(0)$은 관측되지 않으므로 $\tau$를 식별하는 것은 결측 데이터(missing-data) 문제이다.
 
 고전적인 DiD 설계는 2기간 2집단을 상정하고 미처치 잠재적 결과에 대해 평행 추세를 적용하며 이는 선형 TWFE 모형의 다기간 대응물이다. 결과 변수가 잠재 요인에 비선형적으로 의존하거나 개체별로 비가법적으로 달라지는 시간 효과로 인해 평행 추세가 성립하지 않는 순간, 표준 DiD와 TWFE는 편향을 갖게 된다. 비모수 요인 프레임워크는 선형성이나 평행 추세 가정에 의존하지 않는 자연스러운 일반화이다.
 
@@ -39621,7 +38758,7 @@ $$
 \Gamma(\alpha, \alpha') \;=\; E_\beta\Bigl[\bigl(\mu(\alpha, \beta) - \mu(\alpha', \beta)\bigr)^2\Bigr].
 $$
 
-$\Gamma(\alpha, \alpha') = 0$일 때 함수 $\mu(\alpha, \cdot)$와 $\mu(\alpha', \cdot)$는 거의 모든 $\beta$에서 일치하므로, $\alpha$와 $\alpha'$는 미처치 잠재적 결과에 대해 동등한 개체 유형이 된다. $\alpha_i$는 관측되지 않지만 불일치도는 교차 공분산 항으로 전개할 수 있다.
+$\Gamma(\alpha, \alpha') = 0$일 때 함수 $\mu(\alpha, \cdot)$와 $\mu(\alpha', \cdot)$는 거의 모든 $\beta$에서 일치하므로 $\alpha$와 $\alpha'$는 미처치 잠재적 결과에 대해 동등한 개체 유형이 된다. $\alpha_i$는 관측되지 않지만 불일치도는 교차 공분산 항으로 전개할 수 있다.
 
 $$
 \Gamma(\alpha, \alpha') \;=\;
@@ -39653,7 +38790,7 @@ $$
 \frac{1}{|\mathcal{J}_\nu(i,t)|} \sum_{j \in \mathcal{J}_\nu(i,t)} Y_{jt}.
 $$
 
-중첩 가정에 의해 확률 1로 수렴하면서 일부 매칭 대상은 시점 $t$에서 미처치 상태로 남아 있으므로, 집합은 공집합이 아니며 $\hat{Y}_{it}(0)$은 $\mu(\alpha_i, \beta_t)$를 근사한다. 각 처치된 셀에 대해 개별 효과는 $\hat{\delta}_{it} = Y_{it} - \hat{Y}_{it}(0)$으로 추정되며 처치된 셀 전체를 집계하면 다음을 얻는다.
+중첩 가정에 의해 확률 1로 수렴하면서 일부 매칭 대상은 시점 $t$에서 미처치 상태로 남아 있으므로 집합은 공집합이 아니며 $\hat{Y}_{it}(0)$은 $\mu(\alpha_i, \beta_t)$를 근사한다. 각 처치된 셀에 대해 개별 효과는 $\hat{\delta}_{it} = Y_{it} - \hat{Y}_{it}(0)$으로 추정되며 처치된 셀 전체를 집계하면 다음을 얻는다.
 
 $$
 \hat{\tau} \;=\;
@@ -39692,12 +38829,11 @@ $$
 <!-- Chapter: 30.07-temporal-causal-inference.Rmd -->
 <!-- ========================================= -->
 
-
-## 시차를 둔 코호트를 활용한 시간적 인과추론 
+## 시차를 둔 코호트를 활용한 시간적 인과추론
 
 이 절의 표기법은 기초 편의 표 14 관례를 따른다.
 
-지금까지 개발된 이중차분법(DiD) 설계는 모두 최소한 일정 기간 동안 처치를 받지 않는 통제집단이 존재한다는 점에 의존한다. 특정 정책이 일부 주에만 적용되고 다른 주에는 적용되지 않거나, 가격 변동이 특정 시장에만 적용되고 인접 시장에는 적용되지 않거나, 제품 기능이 처치군에만 배포되고 홀드아웃(holdout) 집단에는 배포되지 않는 식이다. 문제는 모든 대상에 사건이 동시에 발생하는 경우다. 공개적으로 발표된 데이터 유출, 리콜, 규제 당국의 판결, 바이럴 뉴스 등은 전체 모집단에 거의 동시에 알려지므로, 통제집단으로 기능할 사건을 인지하지 못한 동시점의 비교 단위가 존재하지 않는다. A/B 테스트, 무작위 통제 시험, 시험 시장(test markets), 기존 DiD와 같은 전통적인 실험 및 준실험 도구는 모두 명확한 비교집단을 전제하는데, 널리 알려진 충격이 발생한 후에는 그러한 집단이 아예 존재하지 않는다. 설령 사건을 인지하지 못한 단위를 찾아낸다 하더라도, 사건을 놓쳤다는 바로 그 이유 때문에 이들은 모집단을 대표하지 못한다.
+지금까지 개발된 이중차분법(DiD) 설계는 모두 최소한 일정 기간 동안 처치를 받지 않는 통제집단이 존재한다는 점에 의존한다. 특정 정책이 일부 주에만 적용되고 다른 주에는 적용되지 않거나, 가격 변동이 특정 시장에만 적용되고 인접 시장에는 적용되지 않거나, 제품 기능이 처치군에만 배포되고 홀드아웃(holdout) 집단에는 배포되지 않는 식이다. 문제는 모든 대상에 사건이 동시에 발생하는 경우다. 공개적으로 발표된 데이터 유출, 리콜, 규제 당국의 판결, 바이럴 뉴스 등은 전체 모집단에 거의 동시에 알려지므로 통제집단으로 기능할 사건을 인지하지 못한 동시점의 비교 단위가 존재하지 않는다. A/B 테스트, 무작위 통제 시험, 시험 시장(test markets), 기존 DiD와 같은 전통적인 실험 및 준실험 도구는 모두 명확한 비교집단을 전제하는데, 널리 알려진 충격이 발생한 후에는 그러한 집단이 아예 존재하지 않는다. 설령 사건을 인지하지 못한 단위를 찾아낸다 하더라도, 사건을 놓쳤다는 바로 그 이유 때문에 이들은 모집단을 대표하지 못한다.
 
 turjeman2023data가 제안한 시간적 인과추론(Temporal causal inference)은 동일한 역년(calendar time) 시점의 다른 모집단 대신, 동일한 모집단의 과거 이력 시점에서 통제집단을 구축하여가 문제를 해결한다. 이 아이디어는 사건이 발생할 때 서로 다른 단위들이 각자의 수명 주기나 가입 기간(tenure)의 서로 다른 단계에 있다는 사실을 활용한다. 유출 발생 3주 전에 서비스에 가입한 사용자는 참여 초기 단계에서 충격을 경험하는 반면, 3년 전에 가입한 사용자는 성숙한 관계의 깊은 단계에서 충격을 겪는다. 사용자 행동이 역년 시간보다는 주로 가입 기간에 따른 궤적을 따른다면, 사건이 발생하기 전에 관측된 오랜 코호트의 초기 가입 기간 경험을 통해 충격을 겪은 신규 코호트가 사건이 없었을 경우 어떻게 행동했을지 예측할 수 있다.
 
@@ -39707,7 +38843,7 @@ turjeman2023data가 제안한 시간적 인과추론(Temporal causal inference)�
 
 $H_T$에 대한 통제집단은 더 일찍 가입하여 사건이 발생하기 전에 이미 가입 기간 $T$에 도달했던 코호트 $H_1, \ldots, H_{T-1}$로부터 구성된다. 이러한 각 초기 코호트에 대해 분석가는 최초 가입 시점부터 사건이 도달하거나 관측 구간이 종료되는 시점 중 먼저 도래하는 시점까지의 활동을 추적한다. 핵심적인 특성은이 초기 코호트들이 처치 코호트가 사건을 맞이한 가입 기간인 $T$를 지나가는 동안, 이들에게는 아직 사건이 발생하지 않았다는 점이다. 따라서 해당 가입 기간에서의 이들의 행동은 반사실(counterfactual)을 제공한다. 즉, 사건이 발생하지 않았더라면 처치 코호트가 가입 기간 $T$에서 취했을 행동이다.
 
-미묘한 점은 충격이 전체 모집단에 미치기 때문에 모든 코호트가 결국에는 사건에 노출된다는 사실이다. 통제 코호트가 사건에 노출되지 않는 것이 아니라, 각자의 가입 기간 상에서 더 늦은 시점에 노출되는 것이다. 이 설계는 각 통제 코호트의 궤적 중 자체 노출 이전의 구간만을 사용하므로, 비교 구간 내에서 통제 관측치는 온전히 사건의 영향이 없는 상태(event-free)를 유지한다. 분석 전반에 걸쳐 대부분의 코호트는 두 가지 역할을 모두 수행하는데, 늦게 가입한 코호트에 대해는 통제집단으로 기능하고 더 일찍 가입한 코호트에 대해는 처치 단위로 기능한다. 관측 구간 내에서 가장 이른 코호트와 가장 늦은 코호트만이 단일 역할에 국한된다.
+미묘한 점은 충격이 전체 모집단에 미치기 때문에 모든 코호트가 결국에는 사건에 노출된다는 사실이다. 통제 코호트가 사건에 노출되지 않는 것이 아니라, 각자의 가입 기간 상에서 더 늦은 시점에 노출되는 것이다. 이 설계는 각 통제 코호트의 궤적 중 자체 노출 이전의 구간만을 사용하므로 비교 구간 내에서 통제 관측치는 온전히 사건의 영향이 없는 상태(event-free)를 유지한다. 분석 전반에 걸쳐 대부분의 코호트는 두 가지 역할을 모두 수행하는데, 늦게 가입한 코호트에 대해는 통제집단으로 기능하고 더 일찍 가입한 코호트에 대해는 처치 단위로 기능한다. 관측 구간 내에서 가장 이른 코호트와 가장 늦은 코호트만이 단일 역할에 국한된다.
 
 아래 그림은 몇 가지 시뮬레이션된 코호트를 통해 이러한 구성을 보여준다. 상단 패널은 역년 시간 대비 행동을 나타내며 코호트들이 서로 다른 날짜에 가입했기 때문에 수평으로 이동되어 있다. 하단 패널은 각 코호트의 고유 가입 시점 이후 경과 시간인 가입 기간(tenure)을 기준으로 코호트들을 재정렬한 것으로, 이 축 위에서 코호트들은 비교 가능해진다. 가입 기간에 맞춰 정렬하면 코호트들은 유사한 궤적을 그리며 처치 코호트는 이전 코호트들이 아직 노출되지 않았던 가입 기간 시점에 사건을 마주하게 된다.
 
@@ -39715,10 +38851,10 @@ $H_T$에 대한 통제집단은 더 일찍 가입하여 사건이 발생하기 �
 library(ggplot2)
 library(patchwork)
 
-## Base tenure grid shared by every cohort
+# Base tenure grid shared by every cohort
 tenure <- seq(0, 99, length.out = 100)
 
-## Each cohort joins at a different calendar time but follows a tenure-driven path
+# Each cohort joins at a different calendar time but follows a tenure-driven path
 generate_cohort <- function(name, start_time, mean, sd) {
     data.frame(
         tenure = tenure,
@@ -39737,7 +38873,7 @@ cohorts <- list(
 )
 final_dataset <- do.call(rbind, cohorts)
 
-## Calendar-time view: cohorts are offset because they joined on different dates
+# Calendar-time view: cohorts are offset because they joined on different dates
 plot_time <-
     ggplot(final_dataset, aes(x = time, y = value, color = cohort)) +
     geom_line(linewidth = 0.7) +
@@ -39746,7 +38882,7 @@ plot_time <-
     labs(title = "Behavior vs. calendar time", x = "Time", y = "Value") +
     theme_minimal()
 
-## Tenure view: aligned on time since adoption, the cohorts become comparable
+# Tenure view: aligned on time since adoption, the cohorts become comparable
 plot_tenure <-
     ggplot(final_dataset, aes(x = tenure, y = value, color = cohort)) +
     geom_line(linewidth = 0.7) +
@@ -39784,34 +38920,31 @@ ggplot(percent_active_per_group,
 
 이 프레임워크는 표준적인 잠재적 결과(potential-outcomes) 접근법을 따른다. 각 단위에 대해 사건이 없을 때의 결과인 $Y_i(0)$와 사건이 있을 때의 결과인 $Y_i(1)$이 존재하며 이 중 하나만 관측된다. 관측되지 않은 반사실은 $\hat{Y}_i(0)$ 또는 $\hat{Y}_i(1)$로 대체(impute)되고 노출 확률은 $\hat{w}_i \in (0,1)$로 추정된다. 시간적 인과추론을 차별화하는 요소는 반사실의 출처다. 즉, 단일한 동시점의 통제집단 대신 서로 다른 시점에 가입한 여러 통제 코호트를 활용한다는 점이다.
 
-이러한 다중성은 큰 장점이다. 각 통제 코호트는 서로 다른 역년 기간 동안 비교 대상 가입 기간 구간을 거쳤으므로, 계절적 변동, 경쟁사의 프로모션, 거시경제적 충격 등 특정 코호트에 국한된 역년 교란 요인은 해당 기간 동안 활동한 코호트에만 영향을 미친다. 서로 다른 역년 구간에 걸친 여러 코호트에 대해 반사실을 평균화하면 이러한 특이적(idiosyncratic) 교란 요인이 상쇄되어 이 설계가 규명하고자 하는 가입 기간 기반 구성요소만 남게 된다. 단일 통제집단으로는 이러한 평균화 효과를 얻을 수 없다.
+이러한 다중성은 큰 장점이다. 각 통제 코호트는 서로 다른 역년 기간 동안 비교 대상 가입 기간 구간을 거쳤으므로 계절적 변동, 경쟁사의 프로모션, 거시경제적 충격 등 특정 코호트에 국한된 역년 교란 요인은 해당 기간 동안 활동한 코호트에만 영향을 미친다. 서로 다른 역년 구간에 걸친 여러 코호트에 대해 반사실을 평균화하면 이러한 특이적(idiosyncratic) 교란 요인이 상쇄되어 이 설계가 규명하고자 하는 가입 기간 기반 구성요소만 남게 된다. 단일 통제집단으로는 이러한 평균화 효과를 얻을 수 없다.
 
 #### 식별 가정
 
 시간적 인과추론은 가입 기간 정렬 코호트 구조에 맞게 재해석된 다른 관측 변수 기반 선택(selection-on-observables) 설계와 동일한 가정들에 기초한다.
 
-안정적 단위 처치 가치 가정(SUTVA)은 두 부분으로 구성된다. 첫 번째는 단위 간 간섭이 없어야 한다는 점(no interference)이다. 처치 코호트와 통제 코호트는 가입 기간으로 정의되고 비교 구간 내에서 서로 겹치지 않는 역년 시간 구간 동안 관측되므로, 특정 단위의 처치 배정이 일반적인 동시점 경로를 통해 다른 단위의 결과에 영향을 미치지 않는다. 즉, 서로 다른 코호트에 속한 쌍 $\{i, j\}$에 대해 구간 내에서 $Y_i(1) \perp Y_j(0)$가 성립한다. 모집단 전체에 충격이 발생한 후에는 처치된 단위들이 서로 영향을 미칠 수 있으므로, 모든 처치 단위 쌍에 걸쳐 $Y_i(1)$과 $Y_j(1)$이 독립일 필요는 없다. 이 설계는 이러한 문저자가 가장 적은 비교에 분석을 국한한다. 두 번째 부분은 숨겨진 처치 변형이 없어야 한다는 점(no hidden versions of treatment)으로, 관측된 결과가 $Y_i = W_i Y_i(1) + (1 - W_i) Y_i(0)$이며 관심 사건만이 결과를 변화시킨다는 것이다. 이는 통제된 무작위 시험 밖에서는 보장하기 어렵지만 서로 다른 날짜에 가입한 여러 통제 코호트를 사용하면 무관한 교란 요인이 코호트 전체에 걸쳐 평균화되므로 대체된 $Y_i(0)$에 미치는 특정 외부 사건의 영향력이 희석된다.
+안정적 단위 처치 가치 가정(SUTVA)은 두 부분으로 구성된다. 첫 번째는 단위 간 간섭이 없어야 한다는 점(no interference)이다. 처치 코호트와 통제 코호트는 가입 기간으로 정의되고 비교 구간 내에서 서로 겹치지 않는 역년 시간 구간 동안 관측되므로 특정 단위의 처치 배정이 일반적인 동시점 경로를 통해 다른 단위의 결과에 영향을 미치지 않는다. 즉, 서로 다른 코호트에 속한 쌍 $\{i, j\}$에 대해 구간 내에서 $Y_i(1) \perp Y_j(0)$가 성립한다. 모집단 전체에 충격이 발생한 후에는 처치된 단위들이 서로 영향을 미칠 수 있으므로 모든 처치 단위 쌍에 걸쳐 $Y_i(1)$과 $Y_j(1)$이 독립일 필요는 없다. 이 설계는 이러한 문저자가 가장 적은 비교에 분석을 국한한다. 두 번째 부분은 숨겨진 처치 변형이 없어야 한다는 점(no hidden versions of treatment)으로, 관측된 결과가 $Y_i = W_i Y_i(1) + (1 - W_i) Y_i(0)$이며 관심 사건만이 결과를 변화시킨다는 것이다. 이는 통제된 무작위 시험 밖에서는 보장하기 어렵지만 서로 다른 날짜에 가입한 여러 통제 코호트를 사용하면 무관한 교란 요인이 코호트 전체에 걸쳐 평균화되므로 대체된 $Y_i(0)$에 미치는 특정 외부 사건의 영향력이 희석된다.
 
-조건부 독립(Conditional independence) 또는 무시가능성(ignorability)은 공변량이 주어졌을 때 처치 또는 통제 역할 배정이 잠재적 결과와 독립이어야 함을 요구한다: $P(W_i \mid X_i, Y_i(0), Y_i(1)) = P(W_i \mid X_i)$. 여기서 배정은 가입 시점, 즉 단위가 사건을 마주한 가입 기간에 의해 결정되므로, 핵심 관심사는 단위의 가입 날짜가 공변량이 포착하지 못하는 방식으로 결과 궤적과 관련되어 있는지 여부다. 이 설계는 내포된 평행 추세 조건을 실증적으로 검증한다. 양방향 그레인저(Granger) 인과성 검정은 사건 전 구간에서 통제 시계열이 처치 시계열을 예측하는 데 도움이 되는지(그리고 그 반대도 마찬가지인지) 확인하여 사건 전에는 두 시계열이 통계적으로 구별되지 않음을 입증하는 것을 목표로 한다. 콜모고로프-스미르노프(Kolmogorov-Smirnov) 검정은 두 집단의 사건 전 시계열 궤적을 비교하여 동일한 분포에서 도출되었는지 확인한다. 두 검정을 모두 통과하면 사건 발생 전에 처치 코호트와 통제 코호트가 동일한 경로에 있었다는 주장이 뒷받침된다.
+조건부 독립(Conditional independence) 또는 무시가능성(ignorability)은 공변량이 주어졌을 때 처치 또는 통제 역할 배정이 잠재적 결과와 독립이어야 함을 요구한다: $P(W_i \mid X_i, Y_i(0), Y_i(1)) = P(W_i \mid X_i)$. 여기서 배정은 가입 시점, 즉 단위가 사건을 마주한 가입 기간에 의해 결정되므로 핵심 관심사는 단위의 가입 날짜가 공변량이 포착하지 못하는 방식으로 결과 궤적과 관련되어 있는지 여부다. 이 설계는 내포된 평행 추세 조건을 실증적으로 검증한다. 양방향 그레인저(Granger) 인과성 검정은 사건 전 구간에서 통제 시계열이 처치 시계열을 예측하는 데 도움이 되는지(그리고 그 반대도 마찬가지인지) 확인하여 사건 전에는 두 시계열이 통계적으로 구별되지 않음을 입증하는 것을 목표로 한다. 콜모고로프-스미르노프(Kolmogorov-Smirnov) 검정은 두 집단의 사건 전 시계열 궤적을 비교하여 동일한 분포에서 도출되었는지 확인한다. 두 검정을 모두 통과하면 사건 발생 전에 처치 코호트와 통제 코호트가 동일한 경로에 있었다는 주장이 뒷받침된다.
 
 중첩(Overlap) 가정은 공변량이 주어졌을 때 모든 단위의 처치 성향 점수가 0과 1 사이에 엄격히 존재해야 함을 요구한다: $0 < \Pr(W_i = 1 \mid X_i = x) < 1$. 이 설계에서는 모든 단위가 결국 처치되며 임의의 특정 가입 기간에서 각 단위는 사건의 전후 어느 한쪽에 속할 양의 확률을 가지므로 중첩 가정은 타당하다. 이는 추정된 성향 점수 $\hat{w}(x)$를 통해 직접 검토할 수 있다.
 
-마지막으로, 공변량의 외생성(exogeneity of covariates)은 공변량이 사건에 의해 영향을 받지 않아야 함을 요구한다. 이는 충격이 진정으로 예측 불가능했을 때 성립한다. 일부 단위가 사건을 예상했더라도 이러한 예상은 처치 코호트와 통제 코호트 전반에 걸쳐 공유될 가능성이 높으므로, 설계 상 이를 통제할 수 있어 처치 효과의 식별이 유지된다.
+마지막으로, 공변량의 외생성(exogeneity of covariates)은 공변량이 사건에 의해 영향을 받지 않아야 함을 요구한다. 이는 충격이 진정으로 예측 불가능했을 때 성립한다. 일부 단위가 사건을 예상했더라도 이러한 예상은 처치 코호트와 통제 코호트 전반에 걸쳐 공유될 가능성이 높으므로 설계 상 이를 통제할 수 있어 처치 효과의 식별이 유지된다.
 
 #### 시차적 이중차분법과의 관계
 
 시간적 인과추론은 앞선 절에서 다룬 시차적 DiD(staggered DiD) 설계와 밀접하게 관련되어 있지만 뚜렷한 차이가 있다. 시차적 DiD는 개입이 서로 다른 역년 시간에 서로 다른 단위에 도달하고 각 기간 내에 최소한 일부 단위가 통제집단으로서 미처치 상태로 남아 있을 때 처치 효과를 추정한다. 분석가는 역년 시간에 맞춰 정렬하고 도입 시점의 시차를 활용한다. 반면 시간적 인과추론은 이러한 기하학적 구조를 반전시킨다. 사건이 거의 동일한 역년 시점에 모든 대상에 도달하므로 동시점의 홀드아웃 집단이 존재하지 않으며 이 설계가 활용하는 시차는 처치 도입 시점이 아니라 가입 기간(tenure)의 차이다. 코호트를 가입 기간에 맞춰 재정렬하고 이전 코호트의 사건 전 가입 기간 구간을 반사실로 사용함으로써, 모집단 자체의 과거 이력으로부터 통제집단을 인위적으로 구성해 낸다. 명확한 동시점 통제집단이 존재하는 경우에는 시차적 DiD가 자연스러운 도구이지만 충격이 모집단 전체에 미치고 그러한 비교집단이 존재하지 않을 때는 시간적 인과추론이 DiD가 제공할 수 없는 비교를 가능하게 해 준다.
 
-다른 매칭이나 비모수적 설계와 마찬가지로가 방법은 많은 데이터를 필요로 한다. 코호트 간의 안정적인 궤적 매칭, 신뢰할 수 있는 그레인저 및 콜모고로프-스미르노프 진단, 잘 추정된 성향 점수를 얻으려면 코호트당 많은 수의 단위와 충분히 긴 가입 기간 관측 구간이 필요하다. 코호트 규모가 작으면 대체된 반사실에 노이즈가 많아지고 사건 전 진단 검정의 검정력이 떨어지므로, 이 접근법은 개별 단위가 추적되는 대규모 패널 자료 환경에 가장 적합하다.
-
-
+다른 매칭이나 비모수적 설계와 마찬가지로가 방법은 많은 데이터를 필요로 한다. 코호트 간의 안정적인 궤적 매칭, 신뢰할 수 있는 그레인저 및 콜모고로프-스미르노프 진단, 잘 추정된 성향 점수를 얻으려면 코호트당 많은 수의 단위와 충분히 긴 가입 기간 관측 구간이 필요하다. 코호트 규모가 작으면 대체된 반사실에 노이즈가 많아지고 사건 전 진단 검정의 검정력이 떨어지므로 이 접근법은 개별 단위가 추적되는 대규모 패널 자료 환경에 가장 적합하다.
 
 <!-- ========================================= -->
 <!-- Chapter: 30.08-instrumented-did.Rmd -->
 <!-- ========================================= -->
 
-
-## 도구변수 이중차분법 
+## 도구변수 이중차분법
 
 이 절의 표기법은 기초 편의 표 14 관례를 따른다.
 
@@ -39821,7 +38954,7 @@ ggplot(percent_active_per_group,
 
 #### 도구변수가 제공하는 이점
 
-도구변수 DiD는 일반 DiD 및 표준 도구변수(IV) 방법과 비교할 때 두 가지 뚜렷한 특징을 갖는다. 첫째, 노출-결과 관계에서 시간에 따라 변하는 미측정 교란(time-varying unmeasured confounding)에 강건하다. 도구변수인 권장은 설계상 시간에 따라 변하는 미측정 교란요인과 독립이므로, 시간 불변이지만 시간에 따라 영향이 변하는 교란이나 그 자체가 시간에 따라 변하는 교란이 추정치에 편향을 주지 않는다. 일반 DiD는 이러한 교란을 감당할 수 없는데, 바로 이러한 교란이 평행 추세를 깨뜨리는 근본 원인이기 때문이다.
+도구변수 DiD는 일반 DiD 및 표준 도구변수(IV) 방법과 비교할 때 두 가지 뚜렷한 특징을 갖는다. 첫째, 노출-결과 관계에서 시간에 따라 변하는 미측정 교란(time-varying unmeasured confounding)에 강건하다. 도구변수인 권장은 설계상 시간에 따라 변하는 미측정 교란요인과 독립이므로 시간 불변이지만 시간에 따라 영향이 변하는 교란이나 그 자체가 시간에 따라 변하는 교란이 추정치에 편향을 주지 않는다. 일반 DiD는 이러한 교란을 감당할 수 없는데, 바로 이러한 교란이 평행 추세를 깨뜨리는 근본 원인이기 때문이다.
 
 둘째, 배제 제약(exclusion restriction)이 기존 도구변수 분석보다 약화된다. 표준 IV는 결과변수에 대해 어떠한 직접적인 효과도 가져서는 안 된다. 반면 도구변수 DiD에서의 권장은 결과 추세에 영향을 미치지 않고 처치 효과를 변화시키지 않는 한, 결과의 수준(level)에 직접적인 영향을 미치는 것이 허용된다. 이는 유의미한 완화다. 예를 들어 기업이 매출에 미치는 새로운 가격 책정 전략을 테스트하면서 일부 고객에게 로열티 프로그램 할인을 함께 제공하는 경우를 생각해 보자. 표준 도구변수 관점에서는 할인이 매출을 직접적으로 증가시키므로 도구변수로서 부적격이다. 그러나 각 집단에 제공되는 할인이 시간에 따라 일정하게 유지되는 동안 가격 책정 전략의 효과가 로열티 고객과 비로열티 고객 간에 시간에 따라 다르게 나타난다면, 이 할인은 여전히 DiD를 위한 도구변수로 기능할 수 있다. 따라서 수준을 이동시키지만 추세를 바꾸지 않는 변수는 표준 도구변수로서는 유효하지 않더라도 DiD를 위한 후보 도구변수가 될 수 있다. 퍼지 DiD(fuzzy DiD) 대비 추가적인 실무적 장점은 단위가 단방향 전환에 국한되지 않고 양방향으로 처치 상태를 전환할 수 있다는 점이다.
 
@@ -39862,14 +38995,11 @@ install_github("tye27/idid")
 
 도구변수 DiD는 일반 DiD와 도구변수 방법 사이의 유용한 틈새를 메운다. 시간에 따라 변하는 관측되지 않은 요인으로 인해 노출 추세가 분기되어 평행 추세 가정을 유지할 수 없지만 결과 추세를 바꾸지 않으면서 노출 추세를 변화시키는 신뢰할 만한 도구변수가 존재하는 경우에 적용된다. 이러한 도구변수가 확보된다면, 이 방법은 일반 DiD나 전통적인 IV 분석으로는 도출할 수 없는 처치 효과를 회복해 주며 다중 강건 추정량은 방해 모수 모형의 오지정 위험에 대해도 추론의 복원력을 높여준다.
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 30.1-stagger.Rmd -->
 <!-- ========================================= -->
 
-
-## 시차적 도입을 위한 현대적 추정량 
+## 시차적 도입을 위한 현대적 추정량
 
 이 절의 표기법은 기초 편의 표 14 관례를 따른다.
 
@@ -39885,7 +39015,7 @@ install_github("tye27/idid")
 > 아래에서 소개하는 추정량들은이 문제를 직접적으로 해결한다: Callaway와 Sant'Anna (callaway2021difference), Sun과 Abraham (sun2021estimating), de Chaisemartin과 d'Haultfœuille (de2020two), Borusyak, Jaravel 및 Spiess (borusyak2024revisiting). 이들은 각각 음수가 아닌 해석 가능한 가중치를 사용하여 그룹-시간 ATT를 명시적으로 추정한다. 처치 시점이 시차를 두고 발생하며 효과의 이질성이 존재할 가능성이 있는 경우(실무에서는 거의 항상 해당됨) TWFE 대신 이들 추정량을 사용하는 것이 바람직하다.
 >
 
-#### 그룹-시간 평균 처치 효과 (callaway2021difference) 
+#### 그룹-시간 평균 처치 효과 (callaway2021difference)
 
 표기법 요약
 
@@ -39909,13 +39039,12 @@ install_github("tye27/idid")
 
 - $D_{it} = 1\{G_i \le t\}$: 단위 $i$가 시간 $t$까지 처치를 받았음을 나타내는 지시자.
 
-
 가정
 
 시차적 설계에서 $ATT(g, t)$를 식별하려면 자료생성과정(data-generating process)에 몇 가지 제약이 필요하다. 각 가정은 고유한 역할을 수행한다. 일부는 반사실을 확정하고 일부는 배정 메커니즘을 제한하며 일부는 유한 표본에서 관련 비교집단이 존재함을 보장한다. 이 가정들을 단순한 체크리스트가 아니라 하나의 유기적 패키지로 검토하면 어떤 실증 환경에서 이를 가장 잘 만족하는지, 어떤 진단이 가장 중요한지 명확해진다.
 
 1. 시차적 처치 도입 (Staggered Treatment Adoption).\
- 단위가 한 번 처치를 받으면 이후 모든 기간 동안 처치 상태를 유지하므로 $D_{it}$는 $t$에 대해 비감소(non-decreasing) 함수다. 이것이 바로가 설계를 "전환형(switching)"이 아니라 "시차적(staggered)"으로 만드는 요소다. 흡수적(absorbing) 처치 덕분에 각 코호트는 단일 도입 시점 $G_i$로 요약될 수 있다. 실증적으로가 가정은 단위가 처치에서 이탈하거나, 자격을 상실하거나, 정책 체제에 들어왔다 나가는 주기적 전환을 겪을 때 위배된다(일몰 규정 법률, 만료되는 보조금, 도입 후 폐기하는 기업 관행 등). 이러한 일이 발생하면 코호트 인덱싱이 무너지므로, Section 전환 이중차분 추정량 (de2020two) 에서 논의하는 전환 DiD 프레임워크나 Section 처치가 들어오고 나가는 조건에서의 Panel Match DiD 추정량 의 패널 매칭 접근법과 같이 양방향 전환을 명시적으로 수용하는 추정량으로 전환해야 한다.
+ 단위가 한 번 처치를 받으면 이후 모든 기간 동안 처치 상태를 유지하므로 $D_{it}$는 $t$에 대해 비감소(non-decreasing) 함수다. 이것이 바로가 설계를 "전환형(switching)"이 아니라 "시차적(staggered)"으로 만드는 요소다. 흡수적(absorbing) 처치 덕분에 각 코호트는 단일 도입 시점 $G_i$로 요약될 수 있다. 실증적으로가 가정은 단위가 처치에서 이탈하거나, 자격을 상실하거나, 정책 체제에 들어왔다 나가는 주기적 전환을 겪을 때 위배된다(일몰 규정 법률, 만료되는 보조금, 도입 후 폐기하는 기업 관행 등). 이러한 일이 발생하면 코호트 인덱싱이 무너지므로 Section 전환 이중차분 추정량 (de2020two) 에서 논의하는 전환 DiD 프레임워크나 Section 처치가 들어오고 나가는 조건에서의 Panel Match DiD 추정량 의 패널 매칭 접근법과 같이 양방향 전환을 명시적으로 수용하는 추정량으로 전환해야 한다.
 
 2. 평행 추세 가정 (공변량 조건부 또는 무조건부).
 
@@ -39957,7 +39086,6 @@ $$
  $$
 중첩 가정(Section 공통 지지 (양수성) 가정)은 조건부 비교가 외삽(extrapolation)에 기반하지 않도록 보장한다. 소표본이거나 공변량이 풍부할 때가 가정은 의도치 않게 쉽게 위배될 수 있다. 미처치 단위가 없는 단 하나의 공변량 셀만 있어도 추정량은 외삽을 강제당하며 역확률 가중치는 경계 근처에서 급증하게 된다. 트리밍(trimming), 공변량 조대화(coarsening), 또는 결과 회귀 전용 조정으로의 전환이 일반적인 해결책이다.
 
-
 그룹-시간 ATT, $ATT(g, t)$는 $g$ 시점에 처음 처치된 단위들에 대해 시간 $t$에서 평가된 평균 처치 효과를 측정한다.
 
 $$
@@ -39971,7 +39099,6 @@ $$
 - $t$는 효과가 평가되는 시간 기간이다.
 
 - $ATT(g, t)$는 시간 $g$에서 도입된 이후 시간에 따라 처치 효과가 어떻게 전개되는지를 포착한다.
-
 
 $ATT(g, t)$의 식별
 
@@ -40004,7 +39131,6 @@ $$
 
  공변량 조정은 도입이 결과 추세를 주도하는 특성에 내생적일 때 가장 중요하다. 여기서 재가중 체계는 Section 재구성된 역확률 가중 - TWFE 추정량 의 역확률 아이디어와 유사하며 중첩(Section 공통 지지 (양수성) 가정)은 조건화를 얼마나 적극적으로 수행할 수 있는지를 제한하는 제약 조건이 된다.
 
-
 $ATT(g, t)$의 집계: 주요 관심 모수
 
 전체 격자 $\{ATT(g, t)\}$는 응용 연구자가 보고하는 최종 결과물인 경우가 드물다. 셀 수가 너무 많고 각각의 추정 정밀도가 제한적인 경우가 많으며 정책적 질문은 일반적으로 단일 요약치나 소수의 요약치를 요구하기 때문이다. 따라서 집계 단계는 실질적인 선택이다. 즉 독자가 *어떤* 처치 단위, *어떤* 노출 기간, *어떤* 역년 구간에 관심을 가져야 하는지에 대한 구체적인 질문을 반영한다. 다음 모수들은 표준적인 선택지이며 적절한 선택은 목표가 코호트 수준 효과인지, 전반적 효과인지, 노출 프로필인지, 시계열적 서사인지에 따라 달라진다.
@@ -40017,7 +39143,7 @@ $$
 
  - $\tau$: 패널의 마지막 시간 기간.
 
- 실질적인 관심이 *어떤 코호트*가 가장 강하게 반응했는지에 있을 때 $\theta_S(g)$를 사용한다. 이는 goodman2021difference 분해(Section Goodman-Bacon Decomposition)에서 밝혀진 편향의 원천인 도입 시점에 따른 이질성을 진단하는 자연스러운 도구이기도 하다. 단점은 초기 코호트는 많은 처치 후 기간에 걸쳐 평균화되는 반면 후기 코호트는 적은 기간에 걸쳐 평균화되므로, 서로 다른 $g$에 걸쳐 $\theta_S(g)$ 값을 직접 비교하기 어렵다는 점이다.
+ 실질적인 관심이 *어떤 코호트*가 가장 강하게 반응했는지에 있을 때 $\theta_S(g)$를 사용한다. 이는 goodman2021difference 분해(Section Goodman-Bacon Decomposition)에서 밝혀진 편향의 원천인 도입 시점에 따른 이질성을 진단하는 자연스러운 도구이기도 하다. 단점은 초기 코호트는 많은 처치 후 기간에 걸쳐 평균화되는 반면 후기 코호트는 적은 기간에 걸쳐 평균화되므로 서로 다른 $g$에 걸쳐 $\theta_S(g)$ 값을 직접 비교하기 어렵다는 점이다.
 
 2. 전체 처치군에 대한 평균 처치 효과 (ATT) ($\theta_S^O$):\
  코호트 크기에 비례하는 가중치를 적용한 코호트별 $\theta_S(g)$의 가중 평균:
@@ -40033,7 +39159,7 @@ $$
  \theta_D(e) = \sum_{g=2}^{\tau} \mathbb{1}\{g + e \le \tau\} \cdot ATT(g, g + e) \cdot \mathbb{P}(G_i = g | g + e \le \tau)
  $$
 
- 동적 프로필은 처치 효과가 시간에 따라 누적되거나 감쇠하거나 정점에 달할 때 자연스러운 목표 모수다. 사건 연구(Section 사건 연구)의 기초이며 Section Visualization 에서 논의된 시각화 관례를 지원한다. $\theta_D(e)$에 포함되는 코호트의 구성은 $e$에 따라 달라진다는 점에 유의해야 한다. 긴 시계(long horizons)에서는 조기 도입 코호트만 남게 되므로, 나타나는 동학이 처치 후 경과 시간뿐만 아니라 코호트 구성의 변화를 반영할 수도 있다.
+ 동적 프로필은 처치 효과가 시간에 따라 누적되거나 감쇠하거나 정점에 달할 때 자연스러운 목표 모수다. 사건 연구(Section 사건 연구)의 기초이며 Section Visualization 에서 논의된 시각화 관례를 지원한다. $\theta_D(e)$에 포함되는 코호트의 구성은 $e$에 따라 달라진다는 점에 유의해야 한다. 긴 시계(long horizons)에서는 조기 도입 코호트만 남게 되므로 나타나는 동학이 처치 후 경과 시간뿐만 아니라 코호트 구성의 변화를 반영할 수도 있다.
 
 4. 역년 시간 처치 효과 ($\theta_C(t)$):\
  역년 시간 $t$ 시점에서 이미 처치된 모든 코호트에 걸친 평균 처치 효과:
@@ -40051,11 +39177,11 @@ $$
 
  $\theta_S^O$의 유용한 대응물이다. $\theta_S^O$가 처치 단위에 가중치를 부여하는 반면, $\theta_C$는 역년 기간에 가중치를 부여한다. 효과가 동질적일 때 두 수치는 일치하지만 코호트 크기가 불균형하거나 역년 구간에 따라 처치 동학이 다르면 서로 달라진다.
 
-`staggered()` 함수는 소수의 추정 대상(estimand) 이름을 통해 동일한 논리를 제공한다. 이들은 단일한 양에 대한 서로 다른 식별자가 아니라 서로 다른 질문에 답하는 서로 다른 요약치이므로, 둘 이상을 보고하는 것이 유익한 경우가 많다:
+`staggered()` 함수는 소수의 추정 대상(estimand) 이름을 통해 동일한 논리를 제공한다. 이들은 단일한 양에 대한 서로 다른 식별자가 아니라 서로 다른 질문에 답하는 서로 다른 요약치이므로 둘 이상을 보고하는 것이 유익한 경우가 많다:
 
 - Simple: 처치 후 영역의 모든 $(g, t)$ 셀에 동일한 가중치를 부여한다. 특정 코호트가 지배하지 않도록 하므로 유용한 기준선이 되지만 단위 수가 적은 코호트와 많은 코호트에 동일한 가중치를 부여한다는 특성이 있다.
 
-- Cohort: 처치 코호트 크기로 가중치를 부여하므로, $(g, t)$ 셀이 실제로 대표하는 처치 단위 수에 따라 집계된다. 처치 단위에 대한 평균 효과를 구하고자 할 때 자연스러운 추정 대상이며 위의 $\theta_S^O$와 일치한다.
+- Cohort: 처치 코호트 크기로 가중치를 부여하므로 $(g, t)$ 셀이 실제로 대표하는 처치 단위 수에 따라 집계된다. 처치 단위에 대한 평균 효과를 구하고자 할 때 자연스러운 추정 대상이며 위의 $\theta_S^O$와 일치한다.
 
 - Calendar: 각 역년 기간의 관측치 수로 가중치를 부여한다. 정책적 질문이 코호트 기준이 아니라 역년 기준(회계연도 효과, 충격 후 구간 등)으로 설정될 때 적합하다.
 
@@ -40066,7 +39192,7 @@ library(staggered)
 library(fixest)
 data("base_stagg")
 
-## Simple weighted average ATT
+# Simple weighted average ATT
 staggered(
     df = base_stagg,
     i = "id",
@@ -40076,7 +39202,7 @@ staggered(
     estimand = "simple"
 )
 
-## Cohort weighted ATT (i.e., by treatment cohort size)
+# Cohort weighted ATT (i.e., by treatment cohort size)
 staggered(
     df = base_stagg,
     i = "id",
@@ -40086,7 +39212,7 @@ staggered(
     estimand = "cohort"
 )
 
-## Calendar weighted ATT (i.e., by year)
+# Calendar weighted ATT (i.e., by year)
 staggered(
     df = base_stagg,
     i = "id",
@@ -40112,7 +39238,7 @@ res <- staggered(
 ```
 
 ```r
-## Plotting the event study with pointwise confidence intervals
+# Plotting the event study with pointwise confidence intervals
 library(ggplot2)
 library(dplyr)
 
@@ -40138,7 +39264,7 @@ ggplot(
 - `staggered_sa()`: 이미 처치된 단위를 포함하는 비교에서 발생하는 편향을 조정한 sun2021estimating 추정량을 구현한다.
 
 ```r
-## Callaway and Sant’Anna estimator
+# Callaway and Sant’Anna estimator
 staggered_cs(
     df = base_stagg,
     i = "id",
@@ -40148,7 +39274,7 @@ staggered_cs(
     estimand = "simple"
 )
 
-## Sun and Abraham estimator
+# Sun and Abraham estimator
 staggered_sa(
     df = base_stagg,
     i = "id",
@@ -40162,7 +39288,7 @@ staggered_sa(
 엄격한 귀무가설 $H_0: \text{TE} = 0$ 아래에서 통계적 유의성을 평가하기 위해, `staggered` 패키지는 피셔 무작위화(순열) 검정 옵션을 제공한다. 이 접근법은 관측된 추정치가 처치 시점의 무작위 재배정 아래에서 그럴듯하게 나타날 수 있는지 여부를 검정한다.
 
 ```r
-## Fisher Randomization Test
+# Fisher Randomization Test
 staggered(
     df = base_stagg,
     i = "id",
@@ -40177,8 +39303,7 @@ staggered(
 
 이 검정은 비모수적 추론 방법을 제공하며 그룹 수가 적거나 군집화 또는 이분산성으로 인해 표준오차가 신뢰할 수 없을 때 특히 유용하다.
 
-
-#### 코호트 평균 처치 효과 (sun2021estimating) 
+#### 코호트 평균 처치 효과 (sun2021estimating)
 
 sun2021estimating은 동적 처치 효과를 위한 상호작용 가중 추정량(interaction-weighted estimator)을 도입하여 시차적 도입 환경에서의 TWFE 문제에 대한 해결책을 제안한다. 이 추정량은 처치 시점의 변이와 동적 처치 반응을 고려하는 처치군에 대한 코호트 평균 처치 효과(Cohort Average Treatment Effects on the Treated, CATT) 개념에 기반한다.
 
@@ -40239,7 +39364,6 @@ $$ Y_{it} = \alpha_i + \lambda_t + \sum_{\substack{l = -K \\ l \neq -1}}^{L} \mu
 - 처치 지시자 $D_{it}^l$의 선행 시차(leads) 및 후행 시차(lags)를 포함한다.
 - 완전 공선성을 피하기 위해 한 기간(일반적으로 $l = -1$)을 제외한다.
 - 처치 전 평행 추세 검정은 선행 시차($l < 0$)에 의존한다.
-
 
 ##### 식별 가정
 
@@ -40308,7 +39432,6 @@ sun2021estimating은 처치 효과의 이질성을 허용하지만 일부 환경
 
 이러한 이질성은 비교할 수 없는 집단들에 걸쳐 효과를 평균화하는 TWFE 추정치에 편향을 유발할 수 있다.
 
-
 기술적 문제
 
 시차적 도입 환경에서 동적 처치 효과를 추정하기 위해 사건 연구 TWFE 회귀를 사용할 때는 완전 다중공선성을 피하기 위해 특정 상대적 시간 지시자를 제외해야 한다. 이는 단위 및 시간 고정효과의 존재로 인해 상대적 기간 지시자들이 선형 종속되기 때문에 발생한다.
@@ -40329,7 +39452,6 @@ $$
 
 이 가정은 제외된 처치 전 기간이 유효한 반사실을 형성하고 $l \geq 0$에 대한 추정치가 정규화로 인해 편향되지 않도록 보장한다.
 
-
 sun2021estimating은 제외된 기간으로 인한 오염을 방지하는 깔끔한 가중 체계를 사용하여 가중치 부여 및 집계 문제를 해결한다. 이들의 방법은 코호트 및 시간별 처치 효과($CATT_{g, l}$)의 가중 평균을 생성하며 여기서 가중치는 다음과 같다:
 
 - 음수가 아님 (Non-negative)
@@ -40340,12 +39462,11 @@ sun2021estimating은 제외된 기간으로 인한 오염을 방지하는 깔끔
 
 이러한 방식으로 이들의 집계 논리는 표집 구조와 일치하는 해석 가능한 가중치를 사용하여 그룹-시간 ATT로부터 평균 처치 효과를 구성하는 callaway2021difference의 논리와 밀접하게 맞닿아 있다.
 
-
 ```r
 library(fixest)
 data("base_stagg")
 
-## Estimate Sun & Abraham interaction-weighted model
+# Estimate Sun & Abraham interaction-weighted model
 res_sa20 <- feols(
   y ~ x1 + sunab(year_treated, year) | id + year,
   data = base_stagg
@@ -40362,13 +39483,13 @@ iplot(res_sa20)
 다양한 집계 옵션을 사용하여 결과를 요약할 수 있다:
 
 ```r
-## Overall average ATT
+# Overall average ATT
 summary(res_sa20, agg = "att")
 
-## Aggregation across post-treatment periods (excluding leads)
+# Aggregation across post-treatment periods (excluding leads)
 summary(res_sa20, agg = c("att" = "year::[^-]"))
 
-## Aggregate post-treatment effects from l = 0 to 8
+# Aggregate post-treatment effects from l = 0 to 8
 summary(res_sa20, agg = c("att" = "year::[012345678]")) |> 
   etable(digits = 2)
 
@@ -40381,19 +39502,19 @@ library(fwlplot)
 ```
 
 ```r
-## Simple FWL plot
+# Simple FWL plot
 fwl_plot(y ~ x1, data = base_stagg)
 ```
 
 ```r
-## With fixed effects
+# With fixed effects
 fwl_plot(y ~ x1 | id + year,
          data = base_stagg,
          n_sample = 100)
 ```
 
 ```r
-## Splitting by treatment status
+# Splitting by treatment status
 fwl_plot(
     y ~ x1 |
         id + year,
@@ -40403,8 +39524,7 @@ fwl_plot(
 )
 ```
 
-
-#### 적층 이중차분법 
+#### 적층 이중차분법
 
 적층 DiD(Stacked DiD) 접근법은 시차적 도입 설계에서 표준 TWFE 모형의 주요 한계, 특히 처치 효과의 이질성과 시점 변이 문제를 해결한다. 각 처치 사건을 중심으로 하위 실험(sub-experiments)을 구성함으로써, 연구자는 더 깔끔한 비교를 분리해 내고 부적절하게 지정된 통제집단으로 인한 오염을 줄일 수 있다.
 
@@ -40420,7 +39540,6 @@ $$
 - $B_t$: 시간 기간 고정효과.
 - $\epsilon_{it}$: 특이적 오차항.
 
-
 적층 DiD 절차 단계
 
 ##### 사건 구간 선택
@@ -40432,7 +39551,6 @@ $$
 
 의미:\
 충분한 처치 전 및 처치 후 기간이 존재하는 사건만이 분석에 포함된다(즉, 이 기준을 충족하지 못하는 사건은 제외됨).
-
 
 하위 실험 열거
 
@@ -40451,7 +39569,6 @@ $$
 $d = 1, \dots, D$를 $\Omega_A$ 내의 하위 실험 인덱스라고 하자.
 
 - $\omega_d$: $d$번째 하위 실험의 사건(도입) 일자.
-
 
 ##### 포함 기준 정의
 
@@ -40554,22 +39671,21 @@ $$
 
 - 단위 수준 군집화 (deshpande2019screened): 단위가 고유하게 식별되고 여러 하위 실험에 중복 등장하지 않을 때 적합하다.
 
-
 ```r
 library(did)
 library(tidyverse)
 library(fixest)
 
-## Load example data
+# Load example data
 data(base_stagg)
 
-## Get treated cohorts (exclude never-treated units coded as 10000)
+# Get treated cohorts (exclude never-treated units coded as 10000)
 cohorts <- base_stagg %>%
     filter(year_treated != 10000) %>%
     distinct(year_treated) %>%
     pull()
 
-## Function to generate data for each sub-experiment
+# Function to generate data for each sub-experiment
 getdata <- function(j, window) {
     base_stagg %>%
         filter(
@@ -40583,7 +39699,7 @@ getdata <- function(j, window) {
         mutate(df = j)                        # sub-experiment indicator
 }
 
-## Generate the stacked dataset
+# Generate the stacked dataset
 stacked_data <- map_df(cohorts, ~ getdata(., window = 5)) %>%
     mutate(
         rel_year = if_else(df == year_treated, time_to_treatment, NA_real_)
@@ -40591,7 +39707,7 @@ stacked_data <- map_df(cohorts, ~ getdata(., window = 5)) %>%
     fastDummies::dummy_cols("rel_year", ignore_na = TRUE) %>%
     mutate(across(starts_with("rel_year_"), ~ replace_na(., 0)))
 
-## Estimate fixed effects regression on the stacked data
+# Estimate fixed effects regression on the stacked data
 stacked_result <- feols(
     y ~ `rel_year_-5` + `rel_year_-4` + `rel_year_-3` + `rel_year_-2` +
         rel_year_0 + rel_year_1 + rel_year_2 + rel_year_3 +
@@ -40600,17 +39716,17 @@ stacked_result <- feols(
     data = stacked_data
 )
 
-## Extract coefficients and standard errors
+# Extract coefficients and standard errors
 stacked_coeffs <- stacked_result$coefficients
 stacked_se <- stacked_result$se
 
-## Insert zero for the omitted period (usually -1)
+# Insert zero for the omitted period (usually -1)
 stacked_coeffs <- c(stacked_coeffs[1:4], 0, stacked_coeffs[5:10])
 stacked_se <- c(stacked_se[1:4], 0, stacked_se[5:10])
 ```
 
 ```r
-## Plotting estimates from three methods: Callaway & Sant'Anna, Sun & Abraham, and Stacked DiD
+# Plotting estimates from three methods: Callaway & Sant'Anna, Sun & Abraham, and Stacked DiD
 
 cs_out <- att_gt(
     yname = "y",
@@ -40689,16 +39805,13 @@ ggplot(compare_df_longer) +
     causalverse::ama_theme()
 ```
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 30.2-did-other.Rmd -->
 <!-- ========================================= -->
 
+### 처치가 들어오고 나가는 조건에서의 Panel Match DiD 추정량
 
-### 처치가 들어오고 나가는 조건에서의 Panel Match DiD 추정량 
-
-처치가 흡수적 사건이 아니라 실제로 전환되는 경우에는 Panel Match 추정량이 자연스러운 선택이다. 국가가 민주화되었다가 다시 권위주의로 돌아가거나, 기업이 마케팅 채널을 도입했다가 나중에 폐기하거나, 규제기관이 정책을 시행했다가 중단하는 경우가 이에 해당한다. Section 코호트 평균 처치 효과 (sun2021estimating) 의 코호트 접근법과 Section 그룹-시간 평균 처치 효과 (callaway2021difference) 의 그룹-시간 프레임워크처럼 시차적 도입을 위해 설계된 추정량은 처치가 단조적이라고 가정한다(한번 켜지면 항상 켜져 있음). 그러나 이러한 가정은 정치경제 및 경영 패널에서 조용히 위배되는 경우가 많다. Panel Match는 단조성 가정을 완화하고 처치의 잔류 효과(carryover)를 허용하며 함수형식에 대한 제약 대신 처치 이력에 대한 명시적 매칭을 사용한다. 그 대가는 뒤에서 보듯 통계적 효율성과 분석가의 노력이다. 시차 구간이 길어질수록 매칭 집합은 빠르게 줄어들므로, 완화한 각 가정의 대가는 분산 증가로 치러야 한다.
+처치가 흡수적 사건이 아니라 실제로 전환되는 경우에는 Panel Match 추정량이 자연스러운 선택이다. 국가가 민주화되었다가 다시 권위주의로 돌아가거나, 기업이 마케팅 채널을 도입했다가 나중에 폐기하거나, 규제기관이 정책을 시행했다가 중단하는 경우가 이에 해당한다. Section 코호트 평균 처치 효과 (sun2021estimating) 의 코호트 접근법과 Section 그룹-시간 평균 처치 효과 (callaway2021difference) 의 그룹-시간 프레임워크처럼 시차적 도입을 위해 설계된 추정량은 처치가 단조적이라고 가정한다(한번 켜지면 항상 켜져 있음). 그러나 이러한 가정은 정치경제 및 경영 패널에서 조용히 위배되는 경우가 많다. Panel Match는 단조성 가정을 완화하고 처치의 잔류 효과(carryover)를 허용하며 함수형식에 대한 제약 대신 처치 이력에 대한 명시적 매칭을 사용한다. 그 대가는 뒤에서 보듯 통계적 효율성과 분석가의 노력이다. 시차 구간이 길어질수록 매칭 집합은 빠르게 줄어들므로 완화한 각 가정의 대가는 분산 증가로 치러야 한다.
 
 imai2021use가 지적했듯이 TWFE 회귀모형은 널리 사용되지만 근본적으로 특히 선형성과 가법성이라는 강한 모형 가정에 의존한다. 이는 완전한 비모수 추정 방법이 아니며 모형이 잘못 지정되면 편향된 결과를 낳을 수 있다. Section DiD에서의 현대적 주요 쟁점 는 설계 기반 대안을 모색하게 만든 여러 실패 양상을 정리한다.
 
@@ -40714,7 +39827,6 @@ Y_{it} = \alpha_i + \gamma_t + \beta X_{it} + \epsilon_{it}
 $$
 
 $i = 1, \dots, N$ 및 $t = 1, \dots, T$에 대해 성립한다. 그러나가 정식화는 처치 효과 $\beta$를 선형으로 지정해야 한다. 널리 퍼진 통념과 달리, 이 모형이 타당하려면 함수형식 가정이 필요하다 (imai2021use, p. 406, p. 406; imai2019should).
-
 
 ##### 매칭과 Panel Match DiD 추정량
 
@@ -40748,7 +39860,6 @@ PM-DiD의 주요 특성 (imai2021matching)
 
 Section 시차적 도입을 위한 현대적 추정량 에서 살펴본 현대적 추정량 중 무엇을 선택할 때 실질적인 질문은 대개 “어느 방법이 옳은가?”가 아니라 “이 자료에서 어떤 가정을 감수할 수 있는가?”이다. 다음 조건이 함께 나타날 때 Panel Match가 대안보다 우수하다. 처치가 켜졌다 꺼지고 분석가가 비선형 또는 비가법적 교란을 의심하며 $L$개 시차에 걸쳐 동일한 이력을 요구해도 사용할 수 있는 매칭 집합이 남을 만큼 패널이 긴 경우다. 처치가 단조적이고 코호트가 충분히 크다면 Callaway와 Sant'Anna의 그룹-시간 추정량이나 Sun과 Abraham의 코호트 추정량이 일반적으로 더 정밀한 추론을 제공한다. 단위-시간 쌍 간 매칭이 너무 희소해 신뢰할 만한 매칭 집합을 만들기 어렵다면 Section 행렬 완성 추정량 의 행렬 완성 접근법과 같은 반사실 추정량이 전체 통제 패널의 정보를 활용하므로 더 나을 수 있다. 요컨대 Panel Match는 다른 추정량이 수용하도록 설계되지 않은 처치 패턴에 적합한 도구지만 그 대가는 효율성 저하와 더 큰 진단 부담이다.
 
-
 ##### TWFE의 양방향 매칭 해석
 
 Panel Match의 매칭 집합을 소개하기에 앞서 TWFE가 내부적으로 실제로 무엇을 하는지 살펴보는 것이 도움이 된다. TWFE를 암묵적 매칭 추정량으로 재해석하면 교과서적인 2기간 설정에서 작동하는 이유와, Panel Match를 필요하게 만든 시차적·전환형 설계에서 문저자가 발생하는 이유가 모두 분명해진다. Goodman-Bacon 분해(Section Goodman-Bacon Decomposition)도 가중 DiD 비교라는 언어로 같은 이야기를 들려준다.
@@ -40769,7 +39880,6 @@ TWFE 모형에서 $\beta$의 최소제곱 추정치는 각 처치 단위를 다�
 - 다기간 DiD는 가중 TWFE와 동등하지만 일부 가중치가 음수라는 점이 설계 기반 관점에서 문저자가 된다.
 
 따라서 선형성 가정이 충족되지 않는 한 DiD 논리로 TWFE를 정당화하는 것은 잘못이다. 음의 가중치에 관한 광범위한 문헌에서도 같은 경고가 제기된다. 아래의 전환 DiD 논의와 재구성 IPW 구성을 참조하라.
-
 
 ##### Panel Match DiD를 이용한 추정
 
@@ -40796,7 +39906,6 @@ $$
 
 이 추정량은 처치 상태가 1에서 0으로 전환될 때의 평균 처치 반전 효과(ART)도 추정할 수 있다.
 
-
 ##### 모형 가정
 
 가정 목록은 TWFE보다 단순해 보이지만 각 항목에는 실질적인 비용이 따른다.
@@ -40819,8 +39928,7 @@ $$
 
  표준 TWFE와 달리 강한 비무시성(Section 조건부 무시가능성 가정 은 필요하지 않다. 또한 매칭이 존재하면 중첩 요건은 매칭 집합 구성에 의해 자동으로 충족된다.
 
-모수적 구조를 매칭으로 대체하는 대가는 명확하지만 쉽게 과소평가된다. $L$에 시차가 하나 추가될 때마다 정확히 일치해야 하는 고유한 처치 이력의 수가 급증하므로, 매칭 집합은 시차 구간에 따라 기하급수적으로 줄어든다. 아래 실증 사례에서는 4년의 이력 요건만으로도 이미 상당한 비율의 처치 관측치가 분석에서 제외된다. 선택한 $L$을 넘어선 잔류 효과와 평행 추세 위배는 추정량에 묵시적으로 흡수된다. 그 대신 연구자는 이질적 효과 하에서 TWFE 편향을 유발하는 선형성 및 가산성 가정에서 벗어날 수 있다.
-
+모수적 구조를 매칭으로 대체하는 대가는 명확하지만 쉽게 과소평가된다. $L$에 시차가 하나 추가될 때마다 정확히 일치해야 하는 고유한 처치 이력의 수가 급증하므로 매칭 집합은 시차 구간에 따라 기하급수적으로 줄어든다. 아래 실증 사례에서는 4년의 이력 요건만으로도 이미 상당한 비율의 처치 관측치가 분석에서 제외된다. 선택한 $L$을 넘어선 잔류 효과와 평행 추세 위배는 추정량에 묵시적으로 흡수된다. 그 대신 연구자는 이질적 효과 하에서 TWFE 편향을 유발하는 선형성 및 가산성 가정에서 벗어날 수 있다.
 
 ##### 공변량 균형 평가
 
@@ -40831,7 +39939,6 @@ ATT를 추정하기 전에 균형을 평가하는 것이 중요하다.
 - 처치 단위와 매칭된 통제 단위 간 평균 표준화 차이를 계산한다.
 - 모든 $L$개 처치 전 기간에 대해 공변량과 시차 결과의 균형을 확인한다.
 - 불균형한 공변량은 평행 추세 가정의 위배를 나타낼 수 있다. 동일한 진단 논리가 준실험 연구에서 사용하는 위약 검정과 광범위한 강건성 점검의 기반이 된다.
-
 
 ##### Panel Match DiD 추정량의 구현
 
@@ -40878,7 +39985,6 @@ DisplayTreatment(
 
 - 이러한 선택은 편향-분산 절충을 반영한다.
 
-
 ###### 관심 있는 인과적 수량
 
 ATT는 다음과 같이 정의한다.
@@ -40891,7 +39997,7 @@ $$
 
 - 처치 반전(즉, 처치 상태에서 다시 통제 상태로 전환)에도 강건하다.
 
-관련된 또 다른 추정대상량인 평균 반전 처치 효과(ART)는 처치 상태에서 통제 상태로 전환할 때의 인과적 효과를 측정한다. 단조 도입 프레임워크에는 ART에 대응하는 깔끔한 유사 개념이 없으므로, 정책 반전 자체가 주된 관심사일 때 코호트 추정량이나 집단-시점 추정량 대신 Panel Match를 선택하는 실질적인 이유가 된다.
+관련된 또 다른 추정대상량인 평균 반전 처치 효과(ART)는 처치 상태에서 통제 상태로 전환할 때의 인과적 효과를 측정한다. 단조 도입 프레임워크에는 ART에 대응하는 깔끔한 유사 개념이 없으므로 정책 반전 자체가 주된 관심사일 때 코호트 추정량이나 집단-시점 추정량 대신 Panel Match를 선택하는 실질적인 이유가 된다.
 
 ###### $F$와 $L$의 선택
 
@@ -40910,7 +40016,6 @@ $F$와 $L$의 선택은 편향-분산 절충을 가장 구체적으로 보여주
  - 단위가 $t + F$ 이전에 다시 처치 상태를 바꾼다면 해석이 복잡해진다.
 
 연구자는 실질적인 맥락, 이론적 고려사항 및 민감도 분석을 바탕으로 $F$와 $L$을 선택해야 한다.
-
 
 ###### 매칭 집합의 구성과 정제
 
@@ -40948,7 +40053,6 @@ $F$와 $L$의 선택은 편향-분산 절충을 가장 구체적으로 보여주
 
 - 전통적 매칭의 일반화로 볼 수 있다.
 
-
 ###### 이중차분 추정
 
 매칭 집합을 구성하고 나면, 추정량의 나머지 부분은 각 처치 단위-시점에 개별적으로 적용한 뒤 평균을 내는 단순 2기간 DiD다. 이 집계 단계는 Callaway & Sant'Anna 집단-시점 프레임워크의 논리를 반영하지만 여기서는 각 '집단'이 처치 코호트가 아니라 단일 매칭 집합이라는 점에서 차이가 있다.
@@ -40968,7 +40072,6 @@ $F > 0$일 때 고려사항:
 - 매칭된 통제 단위가 $t + F$ 이전에 스스로 처치 상태로 전환할 수 있다.
 
 - 일부 처치 단위가 다시 통제 상태로 복귀할 수 있다.
-
 
 ###### 공변량 균형 확인
 
@@ -40992,10 +40095,9 @@ $$
 
 균형 점검은 평행 추세 가정에 대한 간접적인 검증을 제공한다.
 
-
 ###### 표준오차 추정
 
-`PanelMatch`가 제시하는 표준오차는 주의 깊게 해석해야 한다. 이는 회귀 모형의 조건부 분산과 같은 맥락에서 매칭 디자인을 조건으로 한 표본추출 불확실성을 수량화한다. 어떤 통제 단위가 선택되었는지에 대한 불확실성은 전파하지 않으므로, 보고된 신뢰구간은 매칭 풀이 희소할 때 실제 불확실성의 하한으로 취급하는 것이 가장 적절하다.
+`PanelMatch`가 제시하는 표준오차는 주의 깊게 해석해야 한다. 이는 회귀 모형의 조건부 분산과 같은 맥락에서 매칭 디자인을 조건으로 한 표본추출 불확실성을 수량화한다. 어떤 통제 단위가 선택되었는지에 대한 불확실성은 전파하지 않으므로 보고된 신뢰구간은 매칭 풀이 희소할 때 실제 불확실성의 하한으로 취급하는 것이 가장 적절하다.
 
 - 회귀 모형에서 볼 수 있는 조건부 분산과 유사하다.
 
@@ -41004,7 +40106,6 @@ $$
 - 여기서의 SE는 매칭 디자인이 주어진 상태에서의 표본추출 불확실성 척도다.
 
 참고: 매칭 절차 자체에서 발생하는 불확실성은 반영하지 않는다 (ho2007matching).
-
 
 ###### 처치 이력에 대한 매칭
 
@@ -41023,7 +40124,7 @@ $$
 ```r
 library(PanelMatch)
 모든 예제는 패키지의 비네트를 따른다
-## 매칭 집합 생성
+# 매칭 집합 생성
 PM.results.none <-
     PanelMatch(
         lag = 4,
@@ -41044,7 +40145,7 @@ PM.results.none <-
 
 ```r
 
-## 처치 단위와 매칭된 통제 단위 시각화
+# 처치 단위와 매칭된 통제 단위 시각화
 DisplayTreatment(
     legend.position = "none",
     xlab = "year",
@@ -41149,7 +40250,7 @@ DisplayTreatment(
  - 매칭 방법이므로 거리 계산에 따라 가장 유사한 `size.match`개의 통제 단위에만 가중치를 부여한다.
 
 ```r
-## 정제 없는 PanelMatch
+# 정제 없는 PanelMatch
 PM.results.none <-
     PanelMatch(
         lag = 4,
@@ -41167,10 +40268,10 @@ PM.results.none <-
         use.diagonal.variance.matrix = TRUE
     )
 
-## matched.set 객체 추출
+# matched.set 객체 추출
 msets.none <- PM.results.none$att
 
-## 정제를 적용한 PanelMatch
+# 정제를 적용한 PanelMatch
 PM.results.maha <-
     PanelMatch(
         lag = 4,
@@ -41195,8 +40296,8 @@ msets.maha <- PM.results.maha$att
 가중치가 표시되지 않으므로 이 두 결과는 동일하게 나타난다
 msets.none |> head()
 msets.maha |> head()
-## summary(msets.none)
-## summary(msets.maha)
+# summary(msets.none)
+# summary(msets.maha)
 ```
 
 plot 메소드를 이용한 매칭 집합 시각화
@@ -41294,7 +40395,7 @@ PM.results.maha <-
         use.diagonal.variance.matrix = TRUE
     )
 
-## 결측치에 대해 listwise deletion 사용
+# 결측치에 대해 listwise deletion 사용
 PM.results.listwise <-
     PanelMatch(
         lag = 4,
@@ -41345,8 +40446,8 @@ get_covariate_balance(
 ```
 
 ```r
-## 정제된 집합과 공변량 균형 비교
-## 균형이 크게 개선됨을 확인
+# 정제된 집합과 공변량 균형 비교
+# 균형이 크게 개선됨을 확인
 get_covariate_balance(
     PM.results.ps.weight,
      panel.data = PanelData(panel.data = dem, 
@@ -41387,14 +40488,14 @@ PE.results <- PanelEstimate(
     confidence.level  = .95
 )
 
-## 점 추정치
+# 점 추정치
 PE.results[["estimates"]]
 
-## 표준오차
+# 표준오차
 PE.results[["standard.error"]]
 
 
-## 조건부 방법 사용
+# 조건부 방법 사용
 PE.results <- PanelEstimate(
     sets             = PM.results.ps.weight,
     panel.data = PanelData(panel.data = dem, 
@@ -41406,10 +40507,10 @@ PE.results <- PanelEstimate(
     confidence.level = .95
 )
 
-## 점 추정치
+# 점 추정치
 PE.results[["estimates"]]
 
-## 표준오차
+# 표준오차
 PE.results[["standard.error"]]
 
 summary(PE.results)
@@ -41424,7 +40525,7 @@ plot(PE.results)
 조절 변수
 
 ```r
-## 조절 변수 설정
+# 조절 변수 설정
 dem$moderator <- 0
 dem$moderator <- ifelse(dem$wbcode2 > 100, 1, 2)
 
@@ -41469,7 +40570,7 @@ PE.results <-
 리스트의 각 원소는 조절 변수의 각 수준에 해당한다
 plot(PE.results[[1]])
 
-## plot(PE.results[[2]])
+# plot(PE.results[[2]])
 ```
 
 <!--#To write up for journal submission, you can follow the following report: -->
@@ -41592,10 +40693,10 @@ for(method in methods) {
 library(foreach)
 library(doParallel)
 registerDoParallel(cores = 4)
-## 결과를 저장할 빈 리스트 초기화
+# 결과를 저장할 빈 리스트 초기화
 res_pm <- list()
 
-## 중첩 for 루프를 foreach로 대체
+# 중첩 for 루프를 foreach로 대체
 results <-
   foreach(
     method = methods,
@@ -41613,16 +40714,16 @@ results <-
     tmp
   }
 
-## 결과 취합
+# 결과 취합
 for (name in names(results)) {
   res_pm[[name]] <- results[[name]]
 }
 
-## 처치 반전
-## 결과를 저장할 빈 리스트 초기화
+# 처치 반전
+# 결과를 저장할 빈 리스트 초기화
 res_pm_rev <- list()
 
-## 중첩 for 루프를 foreach로 대체
+# 중첩 for 루프를 foreach로 대체
 results_rev <-
   foreach(
     method = methods,
@@ -41641,7 +40742,7 @@ results_rev <-
     tmp
   }
 
-## 결과 취합
+# 결과 취합
 for (name in names(results_rev)) {
   res_pm_rev[[name]] <- results_rev[[name]]
 }
@@ -41655,7 +40756,7 @@ stopImplicitCluster()
 ```r
 library(gridExtra)
 
-## 업데이트된 플롯 함수
+# 업데이트된 플롯 함수
 create_balance_plot <- function(method, lag, sizes, res_pm, dem) {
     matched_set_lists <- lapply(sizes, function(size) {
         res_pm[[paste0(method, ".", lag, "lag.", size, "m")]]$att
@@ -41690,21 +40791,21 @@ for (method in methods) {
     }
 }
 
-## Arranging plots in a 3x2 grid
-## grid.arrange(plots[["mahalanobis.1lag"]],
-## plots[["mahalanobis.4lag"]],
-## plots[["ps.match.1lag"]],
-## plots[["ps.match.4lag"]],
-## plots[["ps.weight.1lag"]],
-## plots[["ps.weight.4lag"]],
-## ncol=2, nrow=3)
+# Arranging plots in a 3x2 grid
+# grid.arrange(plots[["mahalanobis.1lag"]],
+# plots[["mahalanobis.4lag"]],
+# plots[["ps.match.1lag"]],
+# plots[["ps.match.4lag"]],
+# plots[["ps.weight.1lag"]],
+# plots[["ps.weight.4lag"]],
+# ncol=2, nrow=3)
 
 
 공변량의 표준화 평균 차이
 library(gridExtra)
 library(grid)
 
-## textGrob을 사용한 열 및 행 라벨 생성
+# textGrob을 사용한 열 및 행 라벨 생성
 col_labels <- c("1-year Lag", "4-year Lag")
 row_labels <- c("Maha Matching", "PS Matching", "PS Weigthing")
 
@@ -41717,7 +40818,7 @@ png(
     height = 1000
 )
 
-## 각 내부 리스트가 행을 나타내는 리스트의 리스트 생성
+# 각 내부 리스트가 행을 나타내는 리스트의 리스트 생성
 grid_list <- list(
     list(
         nullGrob(),
@@ -41744,7 +40845,7 @@ grid_list <- list(
     ), plots[["ps.weight.1lag"]], plots[["ps.weight.4lag"]])
 )
 
-## 리스트의 리스트를 단일 grob 리스트로 평탄화
+# 리스트의 리스트를 단일 grob 리스트로 평탄화
 grobs <- do.call(c, grid_list)
 
 grid.arrange(
@@ -41780,7 +40881,7 @@ knitr::include_graphics(file.path(getwd(), "images", "did_balance_scatter.png"))
 참고: 산점도는 매칭 집합 정제 전(x축)과 정제 후(y축)의 각 공변량 $j$ 및 시차 연도 $l$에 대한 표준화 평균 차이를 표시한다. 각 플롯에는 매칭 방법별로 다양한 수의 가능한 매칭이 포함된다. 행은 서로 다른 매칭/가중치 부여 방법을 나타내며 열은 다양한 시차 길이에 대한 조정을 나타낸다. 아래의 그림은 더 다양한 정제 구성 하에서 처치 전 기간에 대해가 작업을 반복한다.
 
 ```r
-## 단계 1: 구성 정의
+# 단계 1: 구성 정의
 configurations <- list(
     list(refinement.method = "none", qoi = "att"),
     list(refinement.method = "none", qoi = "art"),
@@ -41792,7 +40893,7 @@ configurations <- list(
     list(refinement.method = "ps.weight", qoi = "art")
 )
 
-## 단계 2: lapply 또는 루프를 사용하여 결과 생성
+# 단계 2: lapply 또는 루프를 사용하여 결과 생성
 results <- lapply(configurations, function(config) {
     PanelMatch(
         lag                       = 4,
@@ -41812,7 +40913,7 @@ results <- lapply(configurations, function(config) {
     )
 })
 
-## 단계 3: 공변량 균형 추출 및 플롯 생성
+# 단계 3: 공변량 균형 추출 및 플롯 생성
 plots <- mapply(function(result, config) {
     df <- get_covariate_balance(
         if (config$qoi == "att")
@@ -41830,7 +40931,7 @@ plots <- mapply(function(result, config) {
     causalverse::plot_covariate_balance_pretrend(df, main = "", show_legend = F)
 }, results, configurations, SIMPLIFY = FALSE)
 
-## 플롯 이름 설정
+# 플롯 이름 설정
 names(plots) <- sapply(configurations, function(config) {
     paste(config$qoi, config$refinement.method, sep = ".")
 })
@@ -41842,7 +40943,7 @@ names(plots) <- sapply(configurations, function(config) {
 library(gridExtra)
 library(grid)
 
-## 열 및 행 라벨
+# 열 및 행 라벨
 col_labels <-
     c("None",
       "Mahalanobis",
@@ -41850,13 +40951,13 @@ col_labels <-
       "Propensity Score Weighting")
 row_labels <- c("ATT", "ART")
 
-## 라벨 폰트 크기 지정
+# 라벨 폰트 크기 지정
 minor.axes.fontsize <- 16
 major.axes.fontsize <- 20
 
 png(file.path(getwd(), "images", "p_covariate_balance.png"), width=1200, height=1000)
 
-## 각 내부 리스트가 행을 나타내는 리스트의 리스트 생성
+# 각 내부 리스트가 행을 나타내는 리스트의 리스트 생성
 grid_list <- list(
     list(
         nullGrob(),
@@ -41891,10 +40992,10 @@ grid_list <- list(
     )
 )
 
-## 리스트의 리스트를 단일 grob 리스트로 평탄화
+# 리스트의 리스트를 단일 grob 리스트로 평탄화
 grobs <- do.call(c, grid_list)
 
-## 텍스트 라벨과 함께 플롯 배치
+# 텍스트 라벨과 함께 플롯 배치
 grid.arrange(
     grobs   = grobs,
     ncol    = 5,
@@ -41938,13 +41039,13 @@ knitr::include_graphics(file.path(getwd(), "images", "p_covariate_balance.png"))
 종합하면, 이러한 결과는 처치가 없는 상태에서 처치 상태로의 전환이 반드시 결과 변수의 증가로 이어지는 것은 아님을 시사한다. 대신 처치 상태에서 다시 처치가 없는 상태로 복귀하는 전환이 단기 및 중기 모두에서 결과 변수에 상당한 부정적 영향을 미친다. 따라서 전통적인 DiD를 사용할 때 나타나는 처치의 양(+)의 효과는 실제로는 처치 반전의 음(-)의 효과에 의해 주도되는 것이다.
 
 ```r
-## 순차 실행
-## 단계 1: PanelEstimate 함수 적용
+# 순차 실행
+# 단계 1: PanelEstimate 함수 적용
 
-## 결과를 저장할 빈 리스트 초기화
+# 결과를 저장할 빈 리스트 초기화
 res_est <- vector("list", length(res_pm))
 
-## res_pm의 각 원소 순회
+# res_pm의 각 원소 순회
 for (i in 1:length(res_pm)) {
   res_est[[i]] <- PanelEstimate(
     res_pm[[i]],
@@ -41957,12 +41058,12 @@ for (i in 1:length(res_pm)) {
   names(res_est)[i] <- names(res_pm)[i]
 }
 
-## 단계 2: plot_PanelEstimate 함수 적용
+# 단계 2: plot_PanelEstimate 함수 적용
 
-## 플롯 결과를 저장할 빈 리스트 초기화
+# 플롯 결과를 저장할 빈 리스트 초기화
 res_est_plot <- vector("list", length(res_est))
 
-## res_est의 각 원소 순회
+# res_est의 각 원소 순회
 for (i in 1:length(res_est)) {
     res_est_plot[[i]] <-
         plot_PanelEstimate(res_est[[i]],
@@ -41972,16 +41073,16 @@ for (i in 1:length(res_est)) {
     names(res_est_plot)[i] <- names(res_est)[i]
 }
 
-## 결과 확인
-## res_est_plot$mahalanobis.1lag.5m
+# 결과 확인
+# res_est_plot$mahalanobis.1lag.5m
 
 
-## 단계 1: res_pm_rev에 대해 PanelEstimate 함수 적용
+# 단계 1: res_pm_rev에 대해 PanelEstimate 함수 적용
 
-## 결과를 저장할 빈 리스트 초기화
+# 결과를 저장할 빈 리스트 초기화
 res_est_rev <- vector("list", length(res_pm_rev))
 
-## res_pm_rev의 각 원소 순회
+# res_pm_rev의 각 원소 순회
 for (i in 1:length(res_pm_rev)) {
   res_est_rev[[i]] <- PanelEstimate(
     res_pm_rev[[i]],
@@ -41994,12 +41095,12 @@ for (i in 1:length(res_pm_rev)) {
   names(res_est_rev)[i] <- names(res_pm_rev)[i]
 }
 
-## 단계 2: res_est_rev에 대해 plot_PanelEstimate 함수 적용
+# 단계 2: res_est_rev에 대해 plot_PanelEstimate 함수 적용
 
-## 플롯 결과를 저장할 빈 리스트 초기화
+# 플롯 결과를 저장할 빈 리스트 초기화
 res_est_plot_rev <- vector("list", length(res_est_rev))
 
-## res_est_rev의 각 원소 순회
+# res_est_rev의 각 원소 순회
 for (i in 1:length(res_est_rev)) {
     res_est_plot_rev[[i]] <-
         plot_PanelEstimate(res_est_rev[[i]],
@@ -42011,18 +41112,18 @@ for (i in 1:length(res_est_rev)) {
 ```
 
 ```r
-## 병렬 실행
+# 병렬 실행
 library(doParallel)
 library(foreach)
 
 병렬 처리에 사용할 코어 수 감지
 num_cores <- 4
 
-## 병렬 백엔드 등록
+# 병렬 백엔드 등록
 cl <- makeCluster(num_cores)
 registerDoParallel(cl)
 
-## 단계 1: PanelEstimate 함수를 병렬로 적용
+# 단계 1: PanelEstimate 함수를 병렬로 적용
 res_est <-
     foreach(i = 1:length(res_pm), .packages = "PanelMatch") %dopar% {
         PanelEstimate(
@@ -42034,10 +41135,10 @@ res_est <-
         )
     }
 
-## res_pm의 이름을 res_est로 전달
+# res_pm의 이름을 res_est로 전달
 names(res_est) <- names(res_pm)
 
-## 단계 2: plot_PanelEstimate 함수를 병렬로 적용
+# 단계 2: plot_PanelEstimate 함수를 병렬로 적용
 res_est_plot <-
     foreach(
         i = 1:length(res_est),
@@ -42048,12 +41149,12 @@ res_est_plot <-
                            theme_use = causalverse::ama_theme(base_size = 10))
     }
 
-## res_est의 이름을 res_est_plot으로 전달
+# res_est의 이름을 res_est_plot으로 전달
 names(res_est_plot) <- names(res_est)
 
 
 
-## 단계 1: res_pm_rev에 대해 PanelEstimate 함수를 병렬로 적용
+# 단계 1: res_pm_rev에 대해 PanelEstimate 함수를 병렬로 적용
 res_est_rev <-
     foreach(i = 1:length(res_pm_rev), .packages = "PanelMatch") %dopar% {
         PanelEstimate(
@@ -42065,10 +41166,10 @@ res_est_rev <-
         )
     }
 
-## res_pm_rev의 이름을 res_est_rev로 전달
+# res_pm_rev의 이름을 res_est_rev로 전달
 names(res_est_rev) <- names(res_pm_rev)
 
-## 단계 2: res_est_rev에 대해 plot_PanelEstimate 함수를 병렬로 적용
+# 단계 2: res_est_rev에 대해 plot_PanelEstimate 함수를 병렬로 적용
 res_est_plot_rev <-
     foreach(
         i = 1:length(res_est_rev),
@@ -42079,7 +41180,7 @@ res_est_plot_rev <-
                            theme_use = causalverse::ama_theme(base_size = 10))
     }
 
-## res_est_rev의 이름을 res_est_plot_rev로 전달
+# res_est_rev의 이름을 res_est_plot_rev로 전달
 names(res_est_plot_rev) <- names(res_est_rev)
 
 클러스터 중지
@@ -42092,7 +41193,7 @@ stopCluster(cl)
 library(gridExtra)
 library(grid)
 
-## 열 및 행 라벨
+# 열 및 행 라벨
 col_labels <- c("Mahalanobis 5m",
                 "Mahalanobis 10m",
                 "PS Matching 5m",
@@ -42101,13 +41202,13 @@ col_labels <- c("Mahalanobis 5m",
 
 row_labels <- c("ATT", "ART")
 
-## 라벨 폰트 크기 지정
+# 라벨 폰트 크기 지정
 minor.axes.fontsize <- 16
 major.axes.fontsize <- 20
 
 png(file.path(getwd(), "images", "p_did_est_in_n_out.png"), width=1200, height=1000)
 
-## 각 내부 리스트가 행을 나타내는 리스트의 리스트 생성
+# 각 내부 리스트가 행을 나타내는 리스트의 리스트 생성
 grid_list <- list(
   list(
     nullGrob(),
@@ -42137,10 +41238,10 @@ grid_list <- list(
   )
 )
 
-## 리스트의 리스트를 단일 grob 리스트로 평탄화
+# 리스트의 리스트를 단일 grob 리스트로 평탄화
 grobs <- do.call(c, grid_list)
 
-## 텍스트 라벨과 함께 플롯 배치
+# 텍스트 라벨과 함께 플롯 배치
 grid.arrange(
   grobs   = grobs,
   ncol    = 6,
@@ -42171,8 +41272,7 @@ dev.off()
 knitr::include_graphics(file.path(getwd(), "images", "p_did_est_in_n_out.png"))
 ```
 
-
-#### 반사실 추정량 
+#### 반사실 추정량
 
 Panel Match(절 처치가 들어오고 나가는 조건에서의 Panel Match DiD 추정량)가 회귀 모형을 국소 매칭 비교로 대체하여 모형 의존성을 공략한다면, 반사실 추정량은 반대의 철학적 경로를 취한다. 즉, 명시적인 결과 모형을 유지하되 이를 통제 관측치에만 적합한 뒤, 누락된 처치 집단의 반사실을 대치(impute)하는 데 사용한다. 이 두 전략은 대체재라기보다 상호 보완재다. 연구자가 $Y(0)$를 모형화할 의향은 있지만 처치 단위로부터의 외삽은 꺼릴 때는 반사실 추정량이 우세하고 $Y(0)$ 모형 자체도 미심쩍고 정확한 처치 이력 매칭이 가능할 때는 Panel Match가 우세하다.
 
@@ -42180,7 +41280,7 @@ Panel Match(절 처치가 들어오고 나가는 조건에서의 Panel Match DiD
 
 $$Y_{it}(1) \text{ 및 } Y_{it}(0)$$
 
-이라 하자. 처치 단위에 대해는 $Y_{it}(1)$만 관측되므로, 목표는 관측되지 않은 $Y_{it}(0)$(즉, *반사실*)을 대치하는 것이다.
+이라 하자. 처치 단위에 대해는 $Y_{it}(1)$만 관측되므로 목표는 관측되지 않은 $Y_{it}(0)$(즉, *반사실*)을 대치하는 것이다.
 
 왜 반사실 추정량을 사용하는가?
 
@@ -42206,8 +41306,7 @@ $$Y_{it}(1) \text{ 및 } Y_{it}(0)$$
 +----------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------+-------------------------------------------------------+
 | 합성 통제 (SC) | *가중* 통제 경로가 처치 전 처치 경로를 모방하도록 비음(-) 가중치 선택 | 간섭 없음; 볼록 껍질이 반사실 포착; 처치 전 상태로의 복귀 없음 | `Synth`, `synthdid`, `tidysynth`, `augsynth` |
 +----------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------+-------------------------------------------------------+
-: DiD를 위한 주요 반사실(대치) 추정량군: 핵심 아이디어, 대표적 가정 및 R 구현. 
-
+: DiD를 위한 주요 반사실(대치) 추정량군: 핵심 아이디어, 대표적 가정 및 R 구현.
 
 1. 고정효과 반사실 추정량 (FEct)
 
@@ -42228,7 +41327,6 @@ $$
 
 가 되며 여기서 $\mathcal T$는 처치 단위-시간 쌍을 인덱싱한다. FEct는 각 매칭된 쌍 내에서 비교함으로써(각 쌍은 처치 관측치와 모든 미처치 관측치의 가중 합인 예측 반사실로 구성됨) TWFE의 부적절한 가중치 문제를 교정한다.
 
-
 2. 상호작용 고정효과 (IFEct)
 
 IFEct는 $R$개의 잠재 요인을 도입하여 FEct를 일반화한다.
@@ -42242,19 +41340,15 @@ $$
 
 $R=0$으로 설정하면 FEct로 환원된다. 일반화 합성 통제(Generalized Synthetic Control; GSC) (xu2017generalized)는 $R>0$일 때 릿지 페널티를 적용하는 IFEct의 한 구현이다(이 추정량은 처치가 반전되지 않는다고 가정한다).
 
-
 3. 행렬 완성
 
 이는 요인 증강 모형의 일반화다. $R$을 고정하는 대신, MC는 핵 규범(nuclear-norm) 페널티 $\|\widehat Y(0)\|_*$가 *모든* 특잇값을 축소하는 볼록 최적화 문제를 푼다. 잔차 행렬을 분해할 때 하드 임퓨트(hard impute)를 사용하는 IFEct와 달리, MC는 소프트 임퓨트(soft impute)를 사용하여 특잇값을 정규화한다.
 
 미관측 요인의 잠재 요인이 실제로 저랭크/희소(sparse)하고 강할 때는 IFEct가 MC보다 우수할 수 있으며 미관측 요인이 *밀집되고 약할(dense and weak)* 때는 MC가 우세하다.
 
-
 4. 합성 통제
 
 SC는 시차를 두거나 다수의 처치 설계를 자연스럽게 처리하는 FEct/IFEct/MC와 달리, *사례 연구(case-study)* 도구(단일 또는 소수의 처치 단위, 단일 처치 시작 시점)로 보는 것이 가장 적절하다.
-
-
 
 식별 가정:
 
@@ -42370,8 +41464,7 @@ plot(out.fect.c,  stats = "carryover.p")
 
 잔류 효과의 증거가 확인된다.
 
-
-#### 행렬 완성 추정량 
+#### 행렬 완성 추정량
 
 행렬 완성 방법은 패널 데이터의 인과추론, 특히 마케팅 실험, 고객 행동 모델링, 가격 책정 개입과 같은 비즈니스 환경에서 평균 처치 효과를 추정할 때 점점 더 영향력을 키워가고 있다. 이러한 환경은 종종 단위와 시간에 걸친 처치의 시차 도입을 특징으로 하며 이는 구조화된 결측 데이터로 이어진다. athey2021matrix 는 잠재적 결과 행렬의 저랭크 구조를 활용하여 무혼란성(unconfoundedness)과 합성 통제 기반 방법을 포괄하는 행렬 완성 프레임워크를 개발했다.
 
@@ -42405,7 +41498,6 @@ athey2021matrix 의 기여
 - 공변량과 이질적 처치 효과를 수용한다.
 - 비무작위 배정이나 결측성을 고려하기 위해 가중 손실 함수를 적용할 수 있다.
 
-
 ##### 행렬 완성의 핵심 가정
 
 행렬 완성 접근법은 완전한 결과 행렬 $\mathbf{Y}$가 다음을 만족한다는 가정을 바탕으로 구축된다.
@@ -42425,7 +41517,6 @@ $$
 - SUTVA (안정적 단위 처치 가치 가정): $Y_{it}(w)$는 다른 단위의 처치가 아닌 오직 $W_{it}$에만 의존한다.
 
 - 동적 처치 효과 부재: 시점 $t$에서의 처치는 다른 기간의 결과에 영향을 미치지 않는다.
-
 
 ##### 인과 추정대상량
 
@@ -42469,15 +41560,14 @@ $$
 | 얇은 행렬 ($N \gg T$) | 단일 처치 기간 | 수평 회귀 (무혼란성) |
 | 뚱뚱한 행렬 ($T \gg N$)| 단일 처치 단위 | 수직 회귀 (합성 통제) |
 | 정사각형 ($N \approx T$)| 다양한 패턴 | TWFE / 행렬 완성 |
-: 패널 행렬 형태, 처치 패턴 및 각 영역에 적용되는 회귀 또는 행렬 완성 문헌. 
+: 패널 행렬 형태, 처치 패턴 및 각 영역에 적용되는 회귀 또는 행렬 완성 문헌.
 
 결측의 특수 패턴
 
-- 블록 구조: 
+- 블록 구조:
  - 단일 기간 처치 (수평 회귀) (Imbens 등 (2015))
  - 단일 단위 처치 (수직 회귀) (abadie2010synthetic)
 - 시차 도입: 많은 비즈니스 개입에서와 같이 단위에 따라 서로 다른 시점에 처치가 발생한다.
-
 
 ##### 통합 저랭크 모형
 
@@ -42523,8 +41613,7 @@ $L$을 정규화하기 위한 몇 가지 옵션이 표 35 에 요약되어 있�
 +-----------------+------------------------------------+-------------------------------+-----------------------------------------------+
 | 랭크 제약 조건 | $\text{rank}(\mathbf{L}) \le R$ | 직접적인 저랭크 제어 | 불가능 (NP-hard) |
 +-----------------+------------------------------------+-------------------------------+-----------------------------------------------+
-: 행렬 완성에서 저랭크 행렬 $L$에 대한 정규화 옵션(페널티 형태, 성질 및 실행 가능성 포함). 
-
+: 행렬 완성에서 저랭크 행렬 $L$에 대한 정규화 옵션(페널티 형태, 성질 및 실행 가능성 포함).
 
 #### 2단계 DiD 추정량
 
@@ -42533,7 +41622,7 @@ $L$을 정규화하기 위한 몇 가지 옵션이 표 35 에 요약되어 있�
 - 대치법(imputation method) (borusyak2024revisiting) 또는 2단계 DiD (gardner2022two)로 알려져 있다.
 
 ```r
-## remotes::install_github("kylebutts/did2s")
+# remotes::install_github("kylebutts/did2s")
 library(did2s)
 library(ggplot2)
 library(fixest)
@@ -42592,17 +41681,15 @@ did_imputation(
 )
 ```
 
+#### 재구성된 역확률 가중 - TWFE 추정량
 
-#### 재구성된 역확률 가중 - TWFE 추정량 
-
-재구성된 역확률 가중(Reshaped Inverse Probability Weighting; RIPW) 추정량은 시간과 단위에 따라 임의로 변하는 처치 할당 메커니즘을 설명하도록 고전적인 TWFE 회귀 프레임워크를 확장한다. 이 접근법은 처치 할당에 대한 명시적 모형을 활용하여 디자인 강건성(design robustness)을 달성하므로, 전통적인 고정효과 결과 모형이 잘못 명세된 경우에도 일치성을 유지한다.
+재구성된 역확률 가중(Reshaped Inverse Probability Weighting; RIPW) 추정량은 시간과 단위에 따라 임의로 변하는 처치 할당 메커니즘을 설명하도록 고전적인 TWFE 회귀 프레임워크를 확장한다. 이 접근법은 처치 할당에 대한 명시적 모형을 활용하여 디자인 강건성(design robustness)을 달성하므로 전통적인 고정효과 결과 모형이 잘못 명세된 경우에도 일치성을 유지한다.
 
 RIPW-TWFE 프레임워크는 일반적인 처치 패턴을 갖는 패널 데이터 환경에서 특히 유용하다.
 
 - 시차 도입
 
 - 일시적(transient) 처치.
-
 
 설정 및 표기법
 
@@ -42634,7 +41721,6 @@ RIPW-TWFE 프레임워크는 일반적인 처치 패턴을 갖는 패널 데이�
 
  여기서 $\pi_i(w)$는 알려져 있거나 추정된다.
 
-
 가정
 
 1. 이항 처치: 모든 $i$와 $t$에 대해 $W_{it} \in {0,1}$.
@@ -42652,7 +41738,6 @@ RIPW-TWFE 프레임워크는 일반적인 처치 패턴을 갖는 패널 데이�
 4. 최대 상관관계 감쇠(Maximal Correlation Decay) (가정 2.1): 단위 간의 의존성은 어떤 $q \in (0,1]$에 대해 $n^$의 속도로 감쇠한다.
 
 5. 유계 2차 적률(Bounded Second Moments) (가정 2.3): $\sup_{i,t,w} \mathbb{E}[Y_{it}^2(w)] < M < \infty$.
-
 
 주요 관심 대상량
 
@@ -42682,11 +41767,9 @@ RIPW-TWFE 프레임워크는 일반적인 처치 패턴을 갖는 패널 데이�
  \tau_{\text{eq}} = \frac{1}{nT} \sum_{t=1}^T \sum_{i=1}^n \tau_{it}
  $$
 
-
 역확률 가중(IPW) 방법은 주어진 처치를 받을 확률에 따라 관측치에 다시 가중치를 부여함으로써 처치 할당의 선택 편향을 교정하는 데 널리 사용된다. TWFE 회귀가 사용되는 패널 데이터 환경에서 IPW 접근법을 통합하여 시간에 걸쳐 그리고 단위 간에 발생하는 비무작위 처치 할당을 처리할 수 있다.
 
 고전적 TWFE 회귀 목적함수에서 시작하여 IPW가 이를 어떻게 수정하는지 살펴보고 최종적으로 재구성된 IPW (RIPW) 추정량으로 일반화한다.
-
 
 비가중 TWFE 추정량은 다음 목적함수를 최소화한다.
 
@@ -42708,7 +41791,6 @@ $$
 
 이 표준 TWFE 회귀는 처치가 없을 때 단위 간 평행 추세를 가정하며 처치 할당 메커니즘을 무시한다.
 
-
 IPW-TWFE 추정량은 단위 $i$의 전체 처치 경로의 역확률에 따라 각 관측치의 기여도에 다시 가중치를 부여하여 고전적 TWFE 회귀를 수정한다.
 
 가중 목적함수는 다음과 같다.
@@ -42724,7 +41806,6 @@ $$
  - 실험 설계에서는 알려져 있고 관측 연구에서는 추정될 수 있는 할당 메커니즘을 나타낸다.
 
 각 단위-시점 관측치의 잔차 제곱에 $\frac{1}{\pi_i(\mathbf{W}_i)}$로 가중치를 부여함으로써, IPW-TWFE 추정량은 횡단면 데이터에서의 IPW 역할과 유사하게 비무작위 처치 할당을 조정한다.
-
 
 재구성된 IPW (RIPW) 추정량은 처치 할당 경로 공간에 대해 $\Pi$로 표기되는 사용자 지정 재구성 디자인 분포를 도입하여 IPW 접근법을 더욱 일반화한다.
 
@@ -42742,7 +41823,6 @@ $$
  - $\pi_i(\cdot)$가 실제 할당 분포라면, $\Pi(\cdot)$로 다시 가중치를 부여하는 것은 표본추출 디자인을 $\pi_i$에서 $\Pi$로 효과적으로 전환한다.
 - 비율 $\frac{\Pi(\mathbf{W}_i)}{\pi_i(\mathbf{W}_i)}$는 관측된 할당 메커니즘과 목표 디자인 간의 차이를 조정한다.
 
-
 $\mathbf{W}_i$의 지지 집합(Support)
 
 처치 할당 경로의 지지 집합은 다음과 같이 정의된다.
@@ -42754,7 +41834,6 @@ $$
 - $\text{Supp}(\mathbf{W}_i)$: 확률변수 $\mathbf{W}_i$의 지지 집합, 즉 $\pi_i(\cdot)$ 하에서 양(+)의 확률을 갖는 모든 처치 경로의 집합.
 - $\mathbb{S}$는 모든 단위 $i = 1, \dots, n$에 걸친 결합 지지 집합을 나타낸다.
 - 유효한 재가중을 보장하기 위해 $\Pi(\cdot)$의 지지 집합은 $\mathbb{S}$ 내에 포함되어야 한다.
-
 
 RIPW 추정량의 특수 사례
 
@@ -42790,7 +41869,6 @@ $\Pi(\cdot)$의 선택은 RIPW 추정량의 동작과 해석을 결정한다. �
 
  - RIPW 추정량은 비가중 TWFE 회귀로 축소되며 이는 할당 메커니즘 $\pi_i$가 알려져 있고 올바르게 명세된 실험과 일치한다.
 
-
 $\hat{\tau}_{RIPW}(\Pi)$가 DATE $\tau(\xi)$를 일치하게 추정하도록 보장하기 위해 다음 DATE 방정식을 푼다.
 
 $$
@@ -42800,13 +41878,11 @@ $$
 - $J = I_T - \frac{1}{T} \mathbf{1}_T \mathbf{1}_T^\top$는 평균을 제거하는 사영 행렬이다.
 - 이 방정식을 풀면 $\tau(\xi)$에 대한 RIPW 추정량의 일치성이 보장된다.
 
-
 재구성 분포 $\Pi$의 선택
 
 - 지지 집합 $\mathbb{S}$와 $\pi_i(\cdot)$가 알려진 경우 $\Pi$를 직접 지정할 수 있다.
 - 시차 도입 설계와 같은 환경에서는 $\Pi$에 대한 닫힌 형식의 해(closed-form solutions)가 존재한다.
 - 닫힌 형식의 해를 사용할 수 없는 경우 최적화 알고리즘(예: BFGS)을 사용하여 DATE 방정식을 수치적으로 풀 수 있다.
-
 
 성질
 
@@ -42829,15 +41905,13 @@ RIPW 추정량은 이중 강건성(double robustness) 성질을 갖는다.
 - 이질성 하에서 편향된 추정대상량을 산출할 수 있는 기존 TWFE 회귀와 달리, RIPW는 사용자가 지정한 가중 평균(DATE)을 명시적으로 목표로 한다.
 - 무작위 실험에서 RIPW는 유효 추정대상량이 디자인 $\Pi$에 의해 결정되는 모집단 수준의 평균으로 해석될 수 있도록 보장한다.
 
-
 #### 상호작용 고정효과와 단기 패널을 이용한 동적 처치 효과 추정
 
 <!-- https://www.kylebutts.com/files/JMP_slides.pdf -->
 
 brown2025dynamic
 
-
-#### 전환 이중차분 추정량 (de2020two) 
+#### 전환 이중차분 추정량 (de2020two)
 
 TWFE는 제약적인 가정(예: 시간에 걸쳐 그리고 집단 간 처치 효과의 동질성)에 의존한다. 이 가정이 위배되면 TWFE는 모든 기저 효과와 부호가 반대인 추정치를 산출하는 등 오해의 소지가 있는 결과를 초래할 수 있다.
 
@@ -42872,7 +41946,6 @@ $$
 
 일부 가중치가 음수가 되는 이유는 TWFE가 "통제 집단" 자체가 이미 처치를 받은 상태일 때조차도 모든 처치 집단과 미처치 집단에 걸쳐 결과를 묵시적으로 비교하기 때문이다. 이러한 비교는 처치 효과를 감산하여 음의 가중치를 초래할 수 있다.
 
-
 ##### 예시: 음의 가중치가 부호를 뒤집을 수 있음
 
 예를 들어 다음과 같다고 가정하자.
@@ -42890,7 +41963,6 @@ $$
 
 모든 $\Delta_{g,t}$가 양수임에도 불구하고 TWFE 추정치는 음(-)수가 된다.
 
-
 TWFE가 얼마나 오해의 소지가 있는지 평가하기 위해 강건성 비율(robustness ratio)을 계산한다.
 
 $$
@@ -42903,7 +41975,6 @@ $$
 - 작은 $\sigma^{fe}_\_$는 경미한 이질성만으로도 추정치의 부호가 뒤집힐 수 있음을 나타낸다.
 
 이는 데이터로부터 직접 추정할 수 있으며 해당 연구 환경에서 TWFE의 신뢰성을 판단하는 데 도움을 준다.
-
 
 ##### DID_M 추정량: 강건한 대안
 
@@ -42932,22 +42003,22 @@ DID_M은 다음을 필요로 한다.
 de2020two 는 또한 처치 전 기간을 활용한 DID_M의 위약 버전을 제안한다. 전환 집단과 비전환 집단 간에 처치 전 차이가 존재한다면 평행 추세 가정의 위배를 의미한다. 이 검정은 사건 연구 설계에서의 사전 추세 점검과 유사하다.
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(fixest)            # TWFE 모형 및 데이터셋용
 library(TwoWayFEWeights)   # TWFE 가중치 분해용
 library(DIDmultiplegt)     # 강건한 SDID 추정량용
 
-## 시차 도입 예제 데이터셋 로드
+# 시차 도입 예제 데이터셋 로드
 data("base_stagg")
 
-## 데이터 미리보기
+# 데이터 미리보기
 head(base_stagg)
 ```
 
 ###### TWFE 모형 추정
 
 ```r
-## fixest를 사용하여 표준 TWFE 실행
+# fixest를 사용하여 표준 TWFE 실행
 twfe <- feols(y ~ treatment | id + year,
                     data = base_stagg |>
                         dplyr::mutate(treatment = dplyr::if_else(time_to_treatment < 0, 0, 1)))
@@ -42967,14 +42038,14 @@ twfe_weights <- twowayfeweights(
     summary_measures = T
 )
 
-## 요약 보기
+# 요약 보기
 twfe_weights
 ```
 
 ###### `DIDmultiplegt`로 DID_M (전환 DID 추정량) 추정
 
 ```r
-## 강건한 SDID 추정량(DID_M) 추정
+# 강건한 SDID 추정량(DID_M) 추정
 did_m <- did_multiplegt(
         mode = "dyn",
         df = base_stagg |>
@@ -42990,7 +42061,6 @@ did_m <- did_multiplegt(
 
 summary(did_m)
 ```
-
 
 #### 증강/전방 DID
 
@@ -43011,7 +42081,6 @@ summary(did_m)
 +--------------------+---------------------------------------------------------+-----------------------------------------------------------------------------------------+
 처치 전 기간이 적은 설정을 위한 증강 DID와 전방 DID의 시나리오 및 접근법 대비.
 
-
 #### 이중 강건 이중차분 추정량
 
 가장 단순한 "정형화된" 형태의 DID는 결국 처치를 받는 한 집단("처치" 집단)의 전후 결과와 처치를 전혀 받지 않는 다른 집단("비교" 집단)의 전후 결과를 비교한다. 평행 추세 가정 하에서 DID는 처치 집단에 대한 평균 처치 효과 (ATT)를 복원할 수 있다.
@@ -43028,7 +42097,6 @@ summary(did_m)
 이 절에서는 (i) 패널 데이터(각 단위를 처치 전과 처치 후 기간 모두에서 관측하는 경우)와 (ii) 반복 횡단면 데이터(각 기간마다 새로운 무작위 단위 표본을 관측하는 경우)의 두 가지 경우를 모두 다룬다.
 
 적절한 조건 하에서 제안된 이중 강건 추정량은 잘못된 명세에 대한 바람직한 강건성을 보일 뿐만 아니라 준모수적 효율성 경계(semiparametric efficiency bound)를 달성할 수 있어, 모든 작동 모형이 올바른 경우 *국소 효율적(locally efficient)*이 된다.
-
 
 ##### 표기와 설정
 
@@ -43058,14 +42126,14 @@ $n_1$과 $n_0$를 각각 처치 후 및 처치 전 기간의 표본 크기라 �
 $$
  \tau = \mathbb{E}[Y_{i1}(1) - Y_{i1}(0)\big| D_i=1].
 $$
-우리는 처치 집단에 대해 $Y_{i1}(1)$만을 관측하므로, 핵심 과제는 $\mathbb{E}[Y_{i1}(0)\mid D_i=1]$을 복원하는 것이다. 표준 DID 가정 하에서 처치 집단의 결과 추세를 비교 집단의 결과 추세와 비교함으로써 $\tau$를 식별한다.
+우리는 처치 집단에 대해 $Y_{i1}(1)$만을 관측하므로 핵심 과제는 $\mathbb{E}[Y_{i1}(0)\mid D_i=1]$을 복원하는 것이다. 표준 DID 가정 하에서 처치 집단의 결과 추세를 비교 집단의 결과 추세와 비교함으로써 $\tau$를 식별한다.
 
 우리는 두 가지 핵심 가정을 요구한다.
 
 1. 조건부 평행 추세\
  $t=0,1$에 대해 다음이 성립한다.
 $$
- \mathbb{E}[Y_{1}(0) - Y_{0}(0)\mid D=1, X] 
+ \mathbb{E}[Y_{1}(0) - Y_{0}(0)\mid D=1, X]
  =
  \mathbb{E}[Y_{1}(0) - Y_{0}(0)\mid D=0, X].
  $$
@@ -43079,7 +42147,6 @@ $$
 즉, 모집단의 유의미한 비율이 처치를 받으며 각 $X$에 대해 미처치 집단($D=0$)에 속할 확률이 0보다 충분히 크다는 것을 요구한다.
 
 이러한 가정 하에서 우리는 결과 회귀를 모형화하거나(OR 접근법) 성향점수를 모형화하여(IPW 접근법) 준모수적 방식으로 $\mathbb{E}[Y_{1}(0)\mid D=1]$을 식별할 수 있다.
-
 
 ##### 두 가지 전통적 DID 접근법
 
@@ -43120,7 +42187,7 @@ $$
 Horvitz-Thompson 유형의 재가중 (horvitz1952generalization)을 사용하여 처치 집단이 처치를 받지 않았을 경우 "일어났을 일"을 재구성하는 것이다. 패널 데이터의 경우 abadie2005semiparametric 은 ATT가 다음을 통해 식별될 수 있음을 보여준다.
 
 $$
-\tau 
+\tau
 =
 \frac{1}{\mathbb{E}[D]}
 \mathbb{E}\left[
@@ -43138,7 +42205,6 @@ $$
 여기서 $\hat{p}(\cdot)$는 적합된 성향점수 모형이다. $T=1$일 때만 $Y_1$이 관측된다는 점 등을 처리하기 위한 약간의 수정을 거치면 반복 횡단면에 대해도 유사한 표현식이 존재한다.
 
 이 IPW 추정량은 성향점수가 올바르게 명세된 경우(즉, $\hat{p}(x)\approx p(x)$)에만 일치성을 갖는다. 성향점수 모형이 부정확하면 추정량이 심각하게 편향될 수 있다.
-
 
 ##### 이중 강건 DID: 주요 식별
 
@@ -43163,7 +42229,7 @@ $$
 그러면 $\tau$에 대한 DR 적률은 다음과 같다.
 
 $$
-\tau^{\mathrm{dr,p}} 
+\tau^{\mathrm{dr,p}}
 =
 \mathbb{E}\left[
  \left(w_{1}^{\mathrm{p}}(D)-w_{0}^{\mathrm{p}}(D,X;\pi)\right)
@@ -43218,7 +42284,6 @@ $$
 
 시간에 따른 $(D,X)$의 정상성이 성립하고 성향점수 모형 $\pi(x)=p(x)$이 맞거나 비교 집단 결과 회귀식이 맞는 한 $\tau^{\mathrm{dr,rc}}_1 = \tau^{\mathrm{dr,rc}}_2 = \tau$임을 보일 수 있다 (sant2020doubly). 특히 $\tau^{\mathrm{dr,rc}}_2$는 처치 집단 결과에 대한 명시적 모형화도 포함한다. 그러나 순수한 식별 측면에서 $\tau^{\mathrm{dr,rc}}_1$과 $\tau^{\mathrm{dr,rc}}_2$는 동일한 이중 강건 성질을 공유한다.
 
-
 ##### 준모수 효율성 경계와 국소 효율성
 
 준모수 추론에서 중요한 개념은 준모수 효율성 경계 (semiparametric efficiency bound)로, 이는 부여된 가정(평행 추세, 중첩, 정상성)만을 활용하는 *모든* 정칙 추정량(regular estimators)에 걸친 점근 분산의 하한(infimum)이다. 동등하게 이를 "효율적 영향 함수 (Efficient Influence Function; EIF)"의 분산으로 생각할 수 있다.
@@ -43259,8 +42324,7 @@ $$
 
 여기서 $m_{d,\Delta}(X)=m_{d,1}(X)-m_{d,0}(X)$이다. 도출되는 효율성 경계는 $\mathbb{E}[\eta^{e,\mathrm{rc}}(Y,D,T,X)^2]$이다.
 
-나아가 *패널* 데이터에 대한 접근이 반복 횡단면보다 엄격하게 더 유익할 수 있음(즉, *더 작은* 준모수 분산 경계를 산출함)을 보일 수 있다. 처치 전후 표본의 불균형이 심할수록이 차이는 더 커질 수 있다.
-
+*패널* 데이터에 대한 접근이 반복 횡단면보다 엄격하게 더 유익할 수 있음(즉, *더 작은* 준모수 분산 경계를 산출함)을 보일 수 있다. 처치 전후 표본의 불균형이 심할수록이 차이는 더 커질 수 있다.
 
 ##### 이중 강건 DID 추정량의 구성
 
@@ -43301,7 +42365,6 @@ $$
 
 - 반복 횡단면의 경우, 성향점수에 대해 로지스틱 기반 틸팅을 사용하고 통제/처치 결과 회귀에 대해 가중/보통 최소제곱을 유사하게 사용할 수 있다. 처치 집단의 결과도 함께 모형화하는 *두 번째* DR 추정량 $\hat{\tau}^{\mathrm{dr,rc}}_{2}$는 *모든* 모형이 올바르게 명세되었을 때 국소 효율성을 달성할 수 있다.
 
-
 ##### 대표본 성질
 
 일치성 및 점근 정규성을 위한 완만한 정칙성 조건(예: 중첩 지지 집합, 1단계 모형에 대한 의사 참 매개변수의 식별 가능성 및 적절한 수렴 속도)을 가정한다 (sant2020doubly).
@@ -43320,7 +42383,6 @@ $$
 3. 국소 준모수 효율성.\
  성향점수 모형과 결과 회귀 모형이 *모두* 올바른 경우 추정량의 영향 함수는 *효율적 영향 함수*와 일치하므로 준모수 효율성 경계를 달성한다. 반복 횡단면에서는 처치 집단의 결과도 모형화하는 DR 추정량(즉, $\tau^{\mathrm{dr,rc}}_2$)이 국소 효율성을 달성할 수 있다.
 
-
 ##### 실무적 구현
 
 실무에서 권장되는 작업 흐름은 다음과 같다.
@@ -43335,7 +42397,6 @@ $$
  \hat{V} = \frac{1}{n}\sum_{i=1}^n \hat{\eta}_i^2,
 $$
 여기서 $\hat{\eta}_i$는 관측치 $i$에 대한 영향 함수의 최적 추정치다. 특정 "개선된 DR" 구성 하에서는 모형의 어느 부분이 올바른지와 관계없이 동일한 $\hat{\eta}_i$가 유효하다.
-
 
 ```r
 data('base_stagg')
@@ -43362,22 +42423,19 @@ agg.gs <- aggte(drdid_result, type = "group")
 ggdid(agg.gs)
 ```
 
-
 <!-- ========================================= -->
 <!-- Chapter: 30.3-continuous-did.Rmd -->
 <!-- ========================================= -->
 
-
-### 연속형 처치를 활용한 이중차분법 
+### 연속형 처치를 활용한 이중차분법
 
 단순 2x 설계부터 집단-시점 추정량에 이르기까지, 이 장에서 개발된 대부분의 DiD 기법은 이항 처치(단위가 특정 시점에 처치를 받거나 받지 않는 구조)를 위해 구축되었다. 그러나 실증 연구의 상당 부분은 이러한 틀에 들어맞지 않는다. 한 카운티가 지역 산업별로 강도가 다른 관세 충격에 노출될 수도 있고 (acemoglu2016import), 한 주가 연도별로 서로 다른 폭으로 최저임금을 인상할 수도 있다 (cengiz2019effect). 이러한 모든 환경에서 분석가는 단위의 처치 여부뿐만 아니라 처치 *강도(how much)*도 함께 관측한다. 따라서 자연스러운 관심 대상량은 더 이상 단일 스칼라 수치가 아니라 용량-반응(dose-response) 함수, 즉 평균 인과 효과가 처치 용량에 따라 어떻게 달라지는가이다.
 
-이 절에서는 패널 데이터에서 이러한 용량-반응 효과의 식별과 추정을 다룬다. 이제 처치는 연속형(또는 다가형) 변수 $D_i \in \mathcal{D} \subset \mathbb{R}_{\geq 0}$이며 여기서 $D_i = 0$은 미처치에 해당하고 $D_i > 0$은 다양한 노출 강도에 해당한다. 이 프레임워크는 이질적 효과 환경에서의 TWFE 비판에 대해 de2020two 및 de2023two 의 연구(연속형 사례의 주요 방법론적 토대)를 활용하고 사건 연구 확장에 대해 callaway2024event 를 차용한다. 핵심 논리는 Section DiD에서의 현대적 주요 쟁점 에서 다룬 내용과 본질적으로 같다. 즉, 순진한 선형 명세는 정당화하기 어려운 방식으로 이질성을 조용히 평균화하므로, 추정대상량을 명시하고 이를 직접 추정하는 것이 올바른 해결책이다.
-
+이 절에서는 패널 데이터에서 이러한 용량-반응 효과의 식별과 추정을 다룬다. 이제 처치는 연속형(또는 다가형) 변수 $D_i \in \mathcal{D} \subset \mathbb{R}_{\geq 0}$이며 여기서 $D_i = 0$은 미처치에 해당하고 $D_i > 0$은 다양한 노출 강도에 해당한다. 이 프레임워크는 이질적 효과 환경에서의 TWFE 비판에 대해 de2020two 및 de2023two 의 연구(연속형 사례의 주요 방법론적 토대)를 활용하고 사건 연구 확장에 대해 callaway2024event 를 차용한다. 핵심 논리는 Section DiD에서의 현대적 주요 쟁점 에서 다룬 내용과 본질적으로 같다. 즉, 순진한 선형 명세는 정당화하기 어려운 방식으로 이질성을 조용히 평균화하므로 추정대상량을 명시하고 이를 직접 추정하는 것이 올바른 해결책이다.
 
 ##### 설정 및 표기법
 
-우리는 $t = 1, \dots, T$ 기간 동안 $i = 1, \dots, N$ 단위의 패널을 관측한다. $G_i \in \{q, \dots, T, \infty\}$를 단위 $i$가 처음으로 양(+)의 용량을 받는 기간이라 하자(전혀 처치받지 않은 단위의 경우 $G_i = \infty$). 처치된 각 단위에 대해 $D_i \in \mathcal{D}$는 $G_i$ 기간 이후부터 받은 용량을 나타낸다. 가장 단순한 경우 용량은 단위 내에서 시간에 따라 변하지 않는다고 가정하며 일반적인 경우에는 시간 가변 $D_{it}$가 된다. 대부분의 개념적 내용은 단순한 시간 불변 용량 설정에서도 그대로 유지되므로, 먼저 이를 설명하고 각 단계에서 일반화하는 방법을 제시한다.
+우리는 $t = 1, \dots, T$ 기간 동안 $i = 1, \dots, N$ 단위의 패널을 관측한다. $G_i \in \{q, \dots, T, \infty\}$를 단위 $i$가 처음으로 양(+)의 용량을 받는 기간이라 하자(전혀 처치받지 않은 단위의 경우 $G_i = \infty$). 처치된 각 단위에 대해 $D_i \in \mathcal{D}$는 $G_i$ 기간 이후부터 받은 용량을 나타낸다. 가장 단순한 경우 용량은 단위 내에서 시간에 따라 변하지 않는다고 가정하며 일반적인 경우에는 시간 가변 $D_{it}$가 된다. 대부분의 개념적 내용은 단순한 시간 불변 용량 설정에서도 그대로 유지되므로 먼저 이를 설명하고 각 단계에서 일반화하는 방법을 제시한다.
 
 잠재적 결과 프레임워크는 자연스럽게 확장된다. $Y_{it}(d)$를 용량 $d$ 하에서 단위 $i$가 시점 $t$에 실현할 잠재적 결과라 하자. 관측된 결과는 다음과 같다.
 
@@ -43387,8 +42445,7 @@ $$
 
 이항 처치 사례와 비교할 때 새로운 점은 각 단위에 대해 단 두 개가 아니라 $\{Y_{it}(d): d \in \mathcal{D}\}$라는 연속적인 반사실 집합이 존재한다는 것이다. 따라서 단일 차분이 아니라 전체 곡선을 복원하기 위한 식별 전략이 필요하다.
 
-
-##### 인과 추정대상량 
+##### 인과 추정대상량
 
 문헌에서 보고되는 거의 모든 것은 세 가지 추정대상량으로 포괄된다. 이들은 용량-반응의 수준(level)을 설명하는지 기울기(slope)를 설명하는지, 그리고 처치 집단에 조건부인지 여부에 따라 구분된다.
 
@@ -43423,8 +42480,7 @@ ACR과 ACRT의 차이는 다음 두 질문의 차이다.
 
 이 차이는 높은 용량을 선택한 단위가 낮은 용량을 선택한 단위와 해당 용량에 대해 다르게 반응할 때마다 중요해진다. 이것이 바로 이득에 따른 선택(selection-on-gains) 패턴이다. 신기술을 더 적극적으로 도입하는 기업은 대개 그 기술로부터 가장 큰 이득을 얻을 수 있는 기업들이다. ACRT는 각 용량에서 실현된 처치 모집단에 걸쳐 한계 효과를 평균화하는 반면, ACR은 처치 여부와 무관하게 전체 모집단에 걸쳐 평균화한다. 이 대상량들은 동일한 기저 용량-반응 곡면의 서로 다른 함수이며 둘 중 하나를 선택하는 것은 분석가가 누구의 한계 효과를 보고하고자 하는지에 대한 실질적인 결정이다.
 
-
-##### 식별 가정 
+##### 식별 가정
 
 연속형 처치 DiD 프레임워크에서는 두 가지 가정이 작동한다. 둘 다 이항 사례에 직접적인 대응물이 있지만 반사실이 이제 연속체로 인덱싱되므로 주의가 필요하다.
 
@@ -43460,7 +42516,6 @@ $$
 
 실무적인 기본값은 보수적인 접근이다. 즉, 약한 버전을 가정하여 $ACRT$를 식별하고 분석을 처치 집단 조건부 용량-반응으로 보고하는 것이다. 강한 버전은 용량 배정이 이득과 무관하다고 믿을 만한 실질적인 이유가 있을 때(예: 잠재적 결과와 직교하는 이유로 변하는 준실험적 충격에 의해 용량이 결정될 때)에만 적절하다. 두 추정량을 모두 계산할 수 있을 때 유용한 진단 방법은 ACR 곡선과 ACRT 곡선을 나란히 보고하는 것이다. 큰 격차는 이득에 따른 선택 경로가 실증적으로 작동하고 있음을 보여주는 증거이며 ACR의 모집단 수준 해석은 취약한 기반 위에 서 있게 된다.
 
-
 연속형 처치에서 TWFE가 잘못되는 이유
 
 TWFE 회귀에서 이항 처치 지시자를 연속형 용량으로 단순히 대체하여 연속형 처치 DiD를 추정하고 싶은 유혹이 생긴다.
@@ -43475,8 +42530,7 @@ de2020two 는 이항 시차 설계에 대해가 점을 명확히 밝혔으며 �
 
 실무적 시사점은 이항 사례와 동일하다. 연속형 처치를 사용한 TWFE는 탐색적 초기 분석 및 벤치마크 비교에 유용한 기술적(descriptive) 요약으로 취급하는 것이 가장 좋다. 잘 정의된 용량-반응 대상량을 목표로 하는 대안적 추정량이나 가중치 분해를 동반하지 않고 헤드라인 추정치로 보고해서는 안 된다.
 
-
-##### 다가형(이산형 용량 구간) DiD 
+##### 다가형(이산형 용량 구간) DiD
 
 많은 응용 분야가 깔끔한 이항 사례와 완전한 연속형 사례 사이에 위치한다. 용량은 소수의 수준으로 자연스럽게 이산화된다(예: 몇 가지 법정 세율, 2주/4주/6주 버전의 교육 프로그램, 대략적인 구간으로 설정된 관세 등). 이러한 환경에서는 매끄러운 용량 연속체가 없으므로 앞 절의 연속형 처치 추정량은 과도하며 이항 추정량은 용량 정보를 완전히 버리게 된다.
 
@@ -43493,7 +42547,6 @@ $$
 이 프레임워크는 두 가지 극한 사례를 포괄한다. $K = 1$일 때는 표준 이항 DiD로 축소된다. $K$가 크고 용량 격자가 조밀할 때는 아래로부터 연속형 처치 사례에 접근하며 이때 분석가는 용량 해상도의 이득이 용량 계층당 통계적 검정력의 손실을 감수할 가치가 있는지 검토해야 한다. 실증적인 최적 구간은 일반적으로 $K \in \{2, 3, 4, 5\}$다. 즉, 용량-반응의 비단조성을 감지할 만큼 충분한 수준이면서 각 계층이 유의미한 표본 크기를 유지할 만큼 적은 수다.
 
 이 추정량은 집단-시점 ATT를 지원하는 모든 패키지(예: `did` 패키지의 `gname` 인수에 용량 집단을 전달)에서 구현하거나 층화 DiD로 직접 구현할 수 있다. 아래에서 두 가지 방법을 모두 살펴본다.
-
 
 ##### 추정: 기초 구현 및 패키지 활용
 
@@ -43513,8 +42566,8 @@ suppressPackageStartupMessages({
 
 set.seed(20240515)
 
-## 패널: 4개 용량 집단 (0 = 전혀 처치받지 않음, 1/2/3 = 세 가지 이산 용량 수준)
-## 2개 기간 (사전 및 사후), 집단당 1000개 단위.
+# 패널: 4개 용량 집단 (0 = 전혀 처치받지 않음, 1/2/3 = 세 가지 이산 용량 수준)
+# 2개 기간 (사전 및 사후), 집단당 1000개 단위.
 n_per_group <- 1000
 groups      <- 0:3
 true_att    <- c(0.0, 0.5, 1.2, 1.5)  # 처치 집단에 대한 오목한 용량-반응
@@ -43590,11 +42643,11 @@ ggplot(att_by_dose, aes(x = dose, y = att_hat)) +
 callaway2021difference 의 `did` 패키지는 이항 처치를 갖는 시차 도입을 처리하며 각 용량 집단을 자체 코호트로 취급함으로써 이산 다가형 사례로 확장된다. 그런 다음 집계 단계에서 용량별 ATT 또는 통합 효과를 보고한다.
 
 ```r
-## install.packages("did")  # CRAN, Callaway and Sant'Anna
+# install.packages("did")  # CRAN, Callaway and Sant'Anna
 library(did)
 
-## 용량 집단을 코호트 변수로 변환. 패키지는 최초 처치 기간을 나타내는 정수 "G"를 요구함.
-## 용량 집단을 실제 최초 처치 기간과 상호작용시켜 인코딩.
+# 용량 집단을 코호트 변수로 변환. 패키지는 최초 처치 기간을 나타내는 정수 "G"를 요구함.
+# 용량 집단을 실제 최초 처치 기간과 상호작용시켜 인코딩.
 panel_did <- panel %>%
   group_by(unit) %>%
   mutate(first_treat = ifelse(dose_group == 0, 0,
@@ -43620,17 +42673,17 @@ ggdid(att_did)
 용량이 진정으로 연속형이거나 계층화하기에 너무 많은 이산 수준을 갖는 경우, Callaway, Goodman-Bacon, Sant'Anna의 `contdid` CRAN 패키지는 $ATT(d, t)$ 또는 $ACRT(d, t)$를 직접 목표로 하는 B-스플라인 비모수 추정량을 구현한다. 구현을 뒷받침하는 방법론 논문은 워킹 페이퍼로 유통 중이며 출판된 callaway2024event 는 사건 연구 확장을 다루고 있다.
 
 ```r
-## install.packages("contdid")  # CRAN, Callaway, Goodman-Bacon, Sant'Anna
+# install.packages("contdid")  # CRAN, Callaway, Goodman-Bacon, Sant'Anna
 library(contdid)
 
-## 패키지 내장 시뮬레이션 패널 생성.
+# 패키지 내장 시뮬레이션 패널 생성.
 df_cont <- simulate_contdid_data(
   n = 5000,
   num_time_periods = 4,
   num_groups       = 4
 )
 
-## 균일 신뢰대(uniform CB)와 함께 수준 효과 곡선 ATT(d) 추정.
+# 균일 신뢰대(uniform CB)와 함께 수준 효과 곡선 ATT(d) 추정.
 att_d <- cont_did(
   yname            = "Y",
   tname            = "time_period",
@@ -43674,7 +42727,6 @@ ggcont_did(acrt_d) +
 
 `summary(acrt_d)` 표는 수준 효과 표와 유사하지만 각 격자점에서 용량-반응의 도함수(용량 1단위 증가의 한계 효과)를 보고한다. 양(+)의 값을 가지면서 감소하는 ACRT 곡선은 오목한 용량-반응의 특징이며 0을 통과하는 곡선은 비단조적 반응의 신호다. 수준 그림과 기울기 그림을 함께 비교하는 것이 연속형 DiD 분석의 표준적인 보고 방식이다.
 
-
 ##### 진단 및 민감도 분석
 
 이항 사례에서 이어받은 사전 추세 검정 외에도 세 가지 일상적인 점검이 연속형 DiD 추정에 수반되어야 한다.
@@ -43698,7 +42750,6 @@ panel %>%
 
 세 번째는 약한 평행 추세 대 강한 평행 추세 비교다. 약한 평행 추세 가정(ACRT 식별)과 강한 평행 추세 가정(ACR 식별) 하에서 용량-반응을 각각 추정한다. 두 곡선 간의 작은 격차는 무시할 수 있는 이득에 따른 선택과 일치하며 큰 격차는 ACR의 모집단 수준 해석이 데이터가 뒷받침하지 않는 가정에 의존하고 있음을 보여주는 직접적인 실증적 증거다. 헤드라인 결과가 어떤 것에 해당하는지 명확히 밝히며 두 곡선을 모두 보고하는 것이 보수적인 기본값이다.
 
-
 ##### 실증 응용 사례
 
 서로 다른 영역에서의 두 가지 출판된 응용 연구가가 설계 패턴을 잘 보여준다.
@@ -43707,10 +42758,9 @@ acemoglu2016import 는 2000년대 미국에서 중국산 수입 경쟁 증가가
 
 cengiz2019effect 는 최저임금 인상이 저임금 일자리 수에 미치는 영향을 추정했다. 처치는 주 및 연도에 따라 변하는 연속적 임금 하한선이며 인상 폭에 상당한 이질성이 존재한다. 이 분석은 새로운 하한선 아래에서 사라지고 그 위에서 다시 나타나는 일자리를 집계하는 번칭(bunching) 설계로 구조화되어 있으며 이는 개념적으로 용량-반응에 인접해 있지만 서로 다른 추정대상량을 보고한다. 동일한 패널에 대한 연속형 DiD 분석은 고용 효과가 최저임금 변화의 크기에 따라 어떻게 확장되는지 직접 추적할 수 있으며 용량은 새로운 최저임금의 수준 또는 기존 시장 임금 대비 인상 폭으로 해석된다.
 
-세 번째 응용은 선형 명세 대비 유연한 용량-반응이 제공하는 이점을 가장 직접적으로 보여준다. acemoglu2008input 은 병원에 대한 노동 보조금을 폐지하여 병원의 개혁 전 투입 믹스에 따라 자본과 노동의 상대 가격을 변화시킨 1983년 메디케어 개혁을 연구했다. 용량은 가격 변화의 크기이며 결과는 자본-노동 비율이다. 이원 고정효과 회귀는 자본 집약도의 유의미한 증가를 보고한다. 비모수적 연속형 DiD 재분석은 약 18% 증가 효과를 복원하는데, 이는 TWFE 추정치보다 약 1.5배 큰 수치로 이질적 반응 하에서 TWFE가 부과하는 가중치를 반영한다. 헤드라인 크기보다 더 유익한 것은 곡선의 형태다. 추정된 평균 인과 반응은 낮은 보조금 수준에서는 크고 양(+)의 값을 보이다가 높은 용량에서는 평탄해지며 약간의 음(-)으로 돌아서기도 한다. 이러한 패턴은 단순 2요소 생산 모형 및 0이 아닌 용량을 비교하는 데 필요한 강한 평행 추세 가정과 잘 부합하지 않으므로, 병원이 자본 집약적으로 전환했다는 정성적 결론은 유지되지만 어떤 보조금 수준이 가장 중요한지에 대한 정밀한 해석은 유효하지 않다. 선형 용량 명세는 올바른 부호와 오해의 소지가 있는 크기, 그리고 완전히 숨겨진 형태를 전달할 수 있다는 교훈을 준다.
+세 번째 응용은 선형 명세 대비 유연한 용량-반응이 제공하는 이점을 가장 직접적으로 보여준다. acemoglu2008input 은 병원에 대한 노동 보조금을 폐지하여 병원의 개혁 전 투입 믹스에 따라 자본과 노동의 상대 가격을 변화시킨 1983년 메디케어 개혁을 연구했다. 용량은 가격 변화의 크기이며 결과는 자본-노동 비율이다. 이원 고정효과 회귀는 자본 집약도의 유의미한 증가를 보고한다. 비모수적 연속형 DiD 재분석은 약 18% 증가 효과를 복원하는데, 이는 TWFE 추정치보다 약 1.5배 큰 수치로 이질적 반응 하에서 TWFE가 부과하는 가중치를 반영한다. 헤드라인 크기보다 더 유익한 것은 곡선의 형태다. 추정된 평균 인과 반응은 낮은 보조금 수준에서는 크고 양(+)의 값을 보이다가 높은 용량에서는 평탄해지며 약간의 음(-)으로 돌아서기도 한다. 이러한 패턴은 단순 2요소 생산 모형 및 0이 아닌 용량을 비교하는 데 필요한 강한 평행 추세 가정과 잘 부합하지 않으므로 병원이 자본 집약적으로 전환했다는 정성적 결론은 유지되지만 어떤 보조금 수준이 가장 중요한지에 대한 정밀한 해석은 유효하지 않다. 선형 용량 명세는 올바른 부호와 오해의 소지가 있는 크기, 그리고 완전히 숨겨진 형태를 전달할 수 있다는 교훈을 준다.
 
 세 사례 모두에서 연속형 프레임워크의 실질적 이점은 이항 명세가 평균화해 버릴 용량-반응의 비선형성을 감지할 수 있다는 점이다(범위 중간에서 가장 강하게 작용하는 관세 노출, 임계값을 지나면서 고용 비용이 선형보다 빠르게 증가하는 최저임금 인상, 효과가 낮은 구간에 집중된 투입 보조금 등).
-
 
 ##### 연속형 처치 DiD의 적용 시점
 
@@ -43724,8 +42774,7 @@ cengiz2019effect 는 최저임금 인상이 저임금 일자리 수에 미치는
 <!-- Chapter: 30.4-nolinear-did.Rmd -->
 <!-- ========================================= -->
 
-
-### 비선형 이중차분법 
+### 비선형 이중차분법
 
 이 절의 표기법은 기초 장의 표 14 규칙을 따른다.
 
@@ -43740,7 +42789,6 @@ cengiz2019effect 는 최저임금 인상이 저임금 일자리 수에 미치는
 이러한 각각의 경우 조건부 평균의 자연스러운 모형은 비선형(nonlinear)이다. 즉, 이항 및 분수 결과에 대해는 로지스틱 또는 프로빗 링크, 카운트 결과에 대해는 지수 링크가 자연스럽다. 이러한 결과에 선형 평행 추세를 부과하면 선형 근사가 가장 취약한 공변량 공간 영역에서 부호가 잘못된 효과를 산출하는 등 질적으로 잘못된 추론을 초래할 수 있다. wooldridge2023simple 에 기반하여 아래에서 개발된 프레임워크는 선형 평행 추세를 변환된 지수에서의 평행 추세(parallel trends in a transformed index)로 대체하여 결과의 제약된 특성을 존중하면서 차분을 통해 단위 및 시간 고정효과를 상쇄하는 DiD 논리를 보존한다.
 
 이 절의 나머지 부분은 비선형 조건부 평균 구조의 개요, 식별 가정(조건부 사전 반응 부재 조건 및 조건부 지수 평행 추세 조건), 두 가지 동등한 추정량(대치 추정량 및 통합 QMLE)의 세 부분으로 프레임워크를 전개한다.
-
 
 프레임워크 개요
 
@@ -43761,7 +42809,6 @@ $$
 $$
 
 이 정식화는 로지스틱 및 포아송 평균 구조를 포괄하며 다양한 제한 종속 변수를 처리할 수 있게 해준다.
-
 
 ##### 가정
 
@@ -43785,7 +42832,6 @@ $$
 
 이 가정들은 두 가지 측면에서 선형 평행 추세보다 약하다. 첫째, 비현실적인 반사실을 부과하지 않고 유계 결과를 수용한다. 둘째, 선형 명세가 잔차로 강제했을 집단 간 변환 차이를 허용한다. 절충점은 분석가가 특정 링크 함수 $G$를 지정해야 한다는 것이며 잘못 명세된 링크는 프레임워크가 제거하고자 했던 편향을 다시 유발할 수 있다.
 
-
 ##### 추정
 
 ##### 1단계: 대치 추정량
@@ -43802,7 +42848,6 @@ $W_{it}=1$인 처치 관측치 $(i,t)$에 대해 1단계 모형을 사용하여 
 3. 각 코호트 $g$ 및 시점 $r$에 대한 ATT 계산:
 
 $$ \hat{\tau}_{gr} = \frac{1}{N_{gr}} \sum_{i: D_g=1} \left( Y_{ir} - \widehat{Y}_{ir}(0) \right) $$
-
 
 2단계: 통합 QMLE 추정량 (정준 링크 사용 시 대치법과 동등)
 
@@ -43834,7 +42879,6 @@ $$ \hat{\tau}_{gr} = \frac{1}{N_g} \sum_{i: D_g=1} \left[ G\left( X_i\beta + \de
 | $G(z) = \text{logit}^(z)$ | 이항 | 음이 아닌 값, 알려진 상한선 존재 |
 | $G(z) = \text{logit}^(z)$ | 베르누이 | 이항 또는 분수 반응 변수 |
 
-
 ##### 추론
 
 - 표준오차는 델타 방법이나 붓스트랩을 통해 구할 수 있다.
@@ -43848,7 +42892,6 @@ $$ \hat{\tau}_{gr} = \frac{1}{N_g} \sum_{i: D_g=1} \left[ G\left( X_i\beta + \de
  - 모형이 올바르게 명세되었을 때
  - 두 방법에 동일한 데이터가 사용되었을 때(즉, `W_it = 0` 및 통합)
 
-
 ##### `etwfe` 패키지를 활용한 응용
 
 `etwfe` 패키지는 일반화 선형 모형을 사용하여 시차 처치 효과를 추정하기 위한 통합적이고 사용자 친화적인 인터페이스를 제공한다. 이는 이항, 분수 또는 카운트 데이터와 같은 비선형 결과 변수에 특히 적합하다.
@@ -43859,11 +42902,11 @@ $$ \hat{\tau}_{gr} = \frac{1}{N_g} \sum_{i: D_g=1} \left[ G\left( X_i\beta + \de
 
 ```r
 --- 1) 패키지 로드 ---
-## install.packages("fixest")
-## install.packages("marginaleffects")
-## install.packages("etwfe")
-## install.packages("ggplot2")
-## install.packages("modelsummary")
+# install.packages("fixest")
+# install.packages("marginaleffects")
+# install.packages("etwfe")
+# install.packages("ggplot2")
+# install.packages("modelsummary")
 
 library(etwfe)
 library(fixest)
@@ -43890,30 +42933,30 @@ T <- 10    # 기간 수
 id   <- rep(1:N, each = T)
 time <- rep(1:T, times = N)
 
-## 절반을 최종 처치 매장, 절반을 미처치 매장으로 지정
+# 절반을 최종 처치 매장, 절반을 미처치 매장으로 지정
 treated_ids <- sample(1:N, size = N/2, replace = FALSE)
 is_treated  <- id %in% treated_ids
 
-## 처치 매장의 도입 시점을 4, 5, 6 중 무작위 선택
+# 처치 매장의 도입 시점을 4, 5, 6 중 무작위 선택
 adopt_time_vec <- sample(c(4,5,6), size = length(treated_ids), replace = TRUE)
 adopt_time     <- rep(0, N) # 0은 "미도입"을 의미
 adopt_time[treated_ids] <- adopt_time_vec
 
-## 매장 효과, 시간 효과, 통제 변수, 오차항
+# 매장 효과, 시간 효과, 통제 변수, 오차항
 alpha_i <- rnorm(N, mean = 2, sd = 0.5)[id]
 gamma_t <- rnorm(T, mean = 0, sd = 0.2)[time]
 xvar    <- rnorm(N*T, mean = 1, sd = 0.3)
 beta    <- 0.10
 noise   <- rnorm(N*T, mean = 0, sd = 0.1)
 
-## 참 처치 효과 = time >= adopt_time에 대해 -0.05
+# 참 처치 효과 = time >= adopt_time에 대해 -0.05
 true_ATT <- -0.05
 D_it     <- as.numeric((adopt_time[id] != 0) & (time >= adopt_time[id]))
 
-## 로그 결과 변수 생성:
+# 로그 결과 변수 생성:
 y <- alpha_i + gamma_t + beta*xvar + true_ATT*D_it + noise
 
-## 데이터프레임 구성
+# 데이터프레임 구성
 simdat <- data.frame(
     id         = id,
     time       = time,
@@ -43973,7 +43016,7 @@ print(ATT_est)
 mod_es <- emfx(mod, type = "event")
 mod_es
 
-## ".Dtreat"를 의미 있는 텍스트로 바꾸는 이름 변경 함수
+# ".Dtreat"를 의미 있는 텍스트로 바꾸는 이름 변경 함수
 rename_fn = function(old_names) {
   new_names = gsub(".Dtreat", "Period post treatment =", old_names)
   setNames(new_names, old_names)
@@ -44107,13 +43150,11 @@ modelsummary(
 <!-- Chapter: 30.5-did-concerns.Rmd -->
 <!-- ========================================= -->
 
-
-## DiD에서의 현대적 주요 쟁점 
+## DiD에서의 현대적 주요 쟁점
 
 roth2023whats 는 최근 DiD 문헌을 포괄적으로 종합하여 제공한다. 독자들은 시차 도입, 이질적 처치 효과, 평행 추세 민감도 분석 및 조건부/완화된 식별 가정을 포함하여가 장에서 논의된 많은 기법에 대한 로드맵으로 해당 논문을 참고할 수 있다.
 
 이 장의 나머지 부분을 이해하는 유용한 방법은 "DiD에서 무엇이 잘못될 수 있는가"가 소수의 반복적인 실패 모드로 분해되며 현대적 툴킷의 대부분이 이러한 실패 모드 중 하나(또는 여러 개)에 대한 표적 대응이라는 점을 인식하는 것이다. 이질적이고 시간에 따라 변하는 처치 효과는 이원 고정효과의 묵시적 가중치를 깨뜨리며 이는 Section 시차적 도입을 위한 현대적 추정량 에서 소개된 시차 도입 추정량과 Goodman-Bacon 분해의 동기가 된다. 평행 추세에서의 이탈은 Section Visualization 의 시각적 진단, 아래의 위약 검정, 그리고가 장 말미의 부분 식별 기법으로 이어진다. 처치 단위와 통제 단위 간에 변하는 관측 변수에 의한 선택은 매칭, 조건부 무시성 및 중첩 가정을 필요로 한다. 특히 0의 값을 갖는 결과 변수에서의 함수 형태 민감도는 변화 속 변화(Changes-in-Changes) 추정량과 아래의 비례 효과 접근법을 촉발한다. 이 장의 나머지 부분을 실패 모드별로 인덱싱된 메뉴로 읽으면 어떤 도구를 선택해야 할지 더 명확해지며 맺음말 절에서는 신뢰할 수 있는 DiD 분석이가 도구들을 어떻게 다층적으로 결합하는지 보여준다.
-
 
 #### 다중 처치
 
@@ -44139,7 +43180,6 @@ roth2023whats 는 최근 DiD 문헌을 포괄적으로 종합하여 제공한다
 
  - $H_0$를 기각하면 두 처치가 유의하게 다른 효과를 갖는다고 결론짓는다.
 
-
 #### 다중 처치 집단: 모형 명세
 
 두 개의 처치를 갖는 적절하게 명세된 DiD 회귀 모형은 다음 형태를 취한다.
@@ -44162,7 +43202,6 @@ $$
  - $\delta_2$ = 처치 2의 효과.
 - $\epsilon_{it}$ = 오차항.
 
-
 #### 다중 처치 DiD에서 통제 집단의 이해
 
 다중 처치 DiD 모형에서 흔한 관심사 중 하나는 통제 집단을 올바르게 정의하는 방법이다. 잘 명세된 모형은 다음을 보장한다.
@@ -44172,7 +43211,6 @@ $$
 - $Treat1_i = 1$이면 $Treat2_i = 0$이고 그 역도 성립한다.
 
 통제 집단을 올바르게 명세하지 못하면 처치 효과의 잘못된 추정으로 이어질 수 있다. 예를 들어 처치 지시자 중 하나를 누락하면 통제 집단이 의도치 않게 처치 개체와 미처치 개체의 혼합으로 재정의될 수 있다.
-
 
 #### 대안적 접근법: 별도 회귀 대 단일 모형
 
@@ -44192,7 +43230,6 @@ $$
  - 등분산성(즉, 집단 간 오차 분산이 동일함)이 성립한다면 별도 회귀 접근법은 불필요하다. 통합 모형이 더 효율적이다.
 
 따라서 별도 회귀에 대한 강력한 정당성(예: 오차 분산의 심각한 이질성)이 없는 한 단일 모형 접근법이 선호된다.
-
 
 #### 처치 강도의 처리
 
@@ -44231,7 +43268,6 @@ $$
 
 다중 처치 설정이 시차 도입 문헌과 어떻게 상호작용하는지 주목할 필요가 있다. 처치가 유형뿐만 아니라 시점에서도 달라지면 Section Multiple Periods and Variation in Treatment Timing 에서 다룬 병리가 다시 나타난다. 즉, 이원 고정효과 회귀에서 각 처치군은 전혀 처치받지 않은 집단에 대해는 처치 단위가 되지만 다른 처치군에 대해는 잠재적인 "금지된 비교 대상"이 된다. 표준 상호작용 모형을 여러 처치군으로 직접 확장하려고 시도하는 것보다 집단-시점 평균 처치 효과 프레임워크, 코호트 ATT 추정량, 또는 중첩 DiD 설계를 채택하는 것이 훨씬 더 방어하기 쉽다.
 
-
 ### DiD 하에서의 매개 분석
 
 매개 분석은 처치가 결과에 직접 영향을 미치는지, 아니면 매개변수(mediator)를 통해 간접적으로 영향을 미치는지 파악하는 데 도움을 준다. DiD 프레임워크에서 이를 통해 다음을 분리할 수 있다.
@@ -44240,7 +43276,6 @@ $$
 2. 간접(매개) 효과(Indirect/mediated effects): 매개변수를 통해 작동하는 처치의 효과.
 
 이는 처치가 여러 구성요소로 이루어져 있거나 관측된 효과의 기저 메커니즘을 이해하고자 할 때 유용하다.
-
 
 #### DiD에서의 매개 모형
 
@@ -44269,7 +43304,6 @@ $$
 - $\theta$ = 매개변수가 결과에 미치는 효과.
 - $\delta'$ = 처치의 직접 효과 (매개변수를 통제한 후).
 
-
 #### 결과의 해석
 
 - $\theta$가 통계적으로 유의하면 매개가 발생하고 있음을 시사한다(즉, 처치가 부분적으로 매개변수를 통해 결과에 영향을 미침).
@@ -44285,7 +43319,6 @@ $$
 
 - $\delta'$ = 직접 효과 (매개변수를 일정하게 유지).
 - $\theta \times \delta$ = 간접(매개) 효과.
-
 
 #### DiD 매개 분석의 과제
 
@@ -44306,7 +43339,6 @@ DiD 환경에서의 매개 분석은 세심한 주의가 필요한 몇 가지 �
 
 - 여러 매개변수가 존재하는 경우(예: 경찰 배치와 감시 카메라를 모두 늘리는 정책), 이들이 서로 상호작용할 수 있다.
 - 유용한 검정법은 각 매개변수를 처치 및 다른 매개변수들에 대해 회귀하는 것이다. 한 매개변수가 다른 매개변수를 예측한다면 이들의 효과는 독립적이지 않아 해석이 복잡해진다.
-
 
 #### 대안적 접근법: 매개 분석을 위한 도구변수
 
@@ -44330,7 +43362,6 @@ IV 접근법의 주요 한계
 
 - IV 전략은 처치가 오직 매개변수를 통해서만 결과에 영향을 미친다고 가정하는데, 이는 복잡한 정책 환경에서는 너무 강한 가정일 수 있다.
 
-
 ### 가정
 
 아래의 가정 목록은 식별 조건과 진단 방법 간의 매핑으로 읽는 것이 가장 좋다. 평행 추세는 시각적으로 그리고 사건 연구를 통해 검정되며 의심스러운 경우 부분 식별을 통해 스트레스 테스트를 거친다. 사전 반응 부재는 처치 전 사건 연구 계수와 위약 검정을 통해 검토된다. 안정적인 구성과 충격의 외생성은 설계 자체를 정당화하며 준실험의 한계와 연결된다. 중첩과 효과 동질성은 위배될 경우 분석가를 매칭 방법 및 Section 시차적 도입을 위한 현대적 추정량 의 현대적 이질성-강건 추정량으로 이끄는 가정들이다.
@@ -44351,7 +43382,6 @@ $$
 여기서 $\Delta_0$는 두 집단 간 미처치 잠재적 결과의 시간에 따른 불변 차이다. 이 가정은 집단 간 결과의 *수준(level)*이 같을 것을 요구하지 않으며 오직 그 차이가 시간에 걸쳐 일정하게 유지될 것만을 요구한다.
 
 즉, 처치가 없을 때 처치 집단과 통제 집단 간의 격차가 안정적으로 유지되어야 한다. 이것이 성립하면 처치 후 해당 안정적 차이로부터의 모든 이탈은 처치의 인과적 효과로 귀속된다.
-
 
 평행 추세 가정이 다른 더 강한 가정들과 어떻게 비교되는지 이해하는 것이 중요하다.
 
@@ -44375,7 +43405,6 @@ $$
 
 평행 추세 가정은이 둘보다 약하며 특히 처치 전 데이터에 의해 뒷받침될 때 일반적으로 훨씬 더 방어하기 쉽다.
 
-
 DiD가 적절한 경우:
 
 - 처치 전과 처치 후 결과 데이터가 존재하는 경우
@@ -44388,7 +43417,6 @@ DiD 사용을 피해야 하는 경우:
 - 관측되지 않은 교란 요인으로 인해 집단들이 시간에 따라 서로 다르게 변화할 가능성이 있는 경우
 
 평행 추세 검정: 사전 평행 추세 검정.
-
 
 2. 사전 반응 부재 (No Anticipation Effect / Pre-Treatment Exogeneity)
 
@@ -44433,14 +43461,13 @@ DiD 사용을 피해야 하는 경우:
 |------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 효과 가산성 | 처치 잠재적 결과는 미처치 잠재적 결과에 상수 이동을 더한 것과 같다: $Y_{it}(1)=Y_{it}(0)+\tau$. 처치는 결과에 가산적으로 들어가며 이동의 크기는 결과의 기준 수준에 의존하지 않는다. | 효과의 모든 곱셈적 또는 비선형적 함수 형태(예: 일정한 백분율 변화). | 일정한 *수준* 효과를 의미한다. 동질성과 선형성을 모두 보장한다. |
 | 효과 동질성 | 처치 효과 $\tau$가 단위와 기간에 걸쳐 일정하다: $\tau_i=\tau_t=\tau$. 그 상수가 더해지는지, 곱해지는지, 다른 방식으로 적용되는지에 대해는 아무것도 말하지 않는다. | 단위 고유의 처치 효과 또는 시간에 따라 변하는 처치 효과. | 더 넓은 진술이다. 동질적인 *곱셈적* 효과($\lambda$가 상수인 $Y_{it}(1)=Y_{it}(0)\times\lambda$)를 가질 수 있으며 이는 동질성을 만족하지만 가산성은 위배한다. |
-: 효과 가산성과 효과 동질성의 차이점. 
+: 효과 가산성과 효과 동질성의 차이점.
 
 실무적 시사점:
 
 - 결과를 수준(levels)으로 유지할 때 *동질적 처치 효과*를 상정하는 것은 실질적으로 *가산성*까지 수용하는 것이다.
 - 결과가 로그 변환되면 동질적 효과는 일정한 백분율 변화에 해당하며 이는 *곱셈적*이므로 가산성은 더 이상 성립하지 않는다.
 - 모형을 로그, 차분 또는 성장률로 재추정하는 강건성 연습은 가산성 선택에 대한 민감도를 검정하며 척도 전반에 걸친 안정성은 결과가 함수 형태가 아니라 항상성에 의해 주도됨을 뒷받침한다.
-
 
 #### 사전 평행 추세 검정
 
@@ -44489,7 +43516,6 @@ $$
 
 시간 고정효과는 평행 추세 위배를 부분적으로 해결할 수 있지만(현대 연구에서 널리 사용됨), 특히 처치 효과가 시간에 따라 변할 때 처치 효과의 일부를 흡수할 위험도 있다 (wolfers2003business).
 
-
 평행 추세에 관한 논쟁
 
 - 수준 대 추세: kahn2020promise 는 수준의 유사성도 중요하다고 주장한다. 처치 집단과 통제 집단이 서로 다른 수준에서 시작한다면 추세가 같을 것이라고 가정할 이유가 무엇인가?
@@ -44509,7 +43535,7 @@ od <- causaldata::organ_donations %>%
 ```
 
 ```r
-## causalverse 패키지 사용
+# causalverse 패키지 사용
 causalverse::plot_par_trends(
     data = od,
     metrics_and_names = list("Rate" = "Rate"),
@@ -44520,7 +43546,7 @@ causalverse::plot_par_trends(
 ```
 
 ```r
-## 직접 구현
+# 직접 구현
 od |>
 # 처치 상태 및 시간별 그룹화
     dplyr::group_by(California, Quarter) |>
@@ -44535,13 +43561,13 @@ od |>
 그림과는 기간별 원시 결과를 보여주며 그림은 계수 추정치 버전을 보여준다.
 
 ```r
-## 통계적 검정 수행
+# 통계적 검정 수행
 prior_trend <- fixest::feols(Rate ~ i(Quarter_Num, California) |
                                  State + Quarter,
                              data = od)
 
 fixest::coefplot(prior_trend, grid = F)
-## fixest::iplot(prior_trend, grid = F)
+# fixest::iplot(prior_trend, grid = F)
 ```
 
 기간 중 하나라도 0과 유의하게 다르다면 평행 추세 가정은 타당하지 않다.
@@ -44569,7 +43595,7 @@ unit_fe <- rnorm(n_id)
 time_fe <- rnorm(n_t, 0, 0.1)
 
 t = 6부터 참 효과 1 발생, 하지만 기준 기간 t = 5에서
-## 처치 집단에 일회성 -1의 하락 발생
+# 처치 집단에 일회성 -1의 하락 발생
 panel$y <- 1 + 2 * panel$g +
     1 * (panel$t >= 6 & panel$g == 1) -
     1 * (panel$t == 5 & panel$g == 1) +
@@ -44587,7 +43613,7 @@ sigma   <- vcov(es)
 npre  <- 4
 npost <- 5
 
-## 6기 효과에 대한 기존 CI (참 효과 1을 제외함)
+# 6기 효과에 대한 기존 CI (참 효과 1을 제외함)
 orig_ci <- constructOriginalCS(
     betahat = betahat, sigma = sigma,
     numPrePeriods = npre, numPostPeriods = npost,
@@ -44595,7 +43621,7 @@ orig_ci <- constructOriginalCS(
 )
 orig_ci
 
-## 강건 CI: 사후 위배는 최대 사전 위배의 Mbar배
+# 강건 CI: 사후 위배는 최대 사전 위배의 Mbar배
 rm_ci <- createSensitivityResults_relativeMagnitudes(
     betahat = betahat, sigma = sigma,
     numPrePeriods = npre, numPostPeriods = npost,
@@ -44625,18 +43651,17 @@ createSensitivityPlot(sm_ci, orig_ci)
 
 기존 사건 연구와 함께 두 계열의 강건 신뢰 집합과 붕괴값을 보고하는 것은 결론이 평행 추세 가정에 얼마나 의존하는지 전달하는 표준적인 방식이 되었다.
 
-또한 ban2022generalized 는 사전 공변량을 정보 집합으로 통합하고 사후 기간의 선택 편향에 대한 가정을 세우는 방법을 제안한다. 특히 선택 편향이 모든 사전 선택 편향의 볼록 껍질 내에 위치한다고 가정하여 가능한 ATT 값의 집합을 식별한다.
+ban2022generalized 는 사전 공변량을 정보 집합으로 통합하고 사후 기간의 선택 편향에 대한 가정을 세우는 방법을 제안한다. 특히 선택 편향이 모든 사전 선택 편향의 볼록 껍질 내에 위치한다고 가정하여 가능한 ATT 값의 집합을 식별한다.
 
 roth2022pretest 의 `pretrends` 패키지 또한 공식적인 사전 추세 검정을 위한 유용한 도구를 제공한다.
 
 ```r
-## pretrends 패키지 설치 및 로드
-## install.packages("pretrends")
-## library(pretrends)
+# pretrends 패키지 설치 및 로드
+# install.packages("pretrends")
+# library(pretrends)
 ```
 
-
-#### 위약 검정 
+#### 위약 검정
 
 위약 검정(Placebo test)은 추정된 처치 효과가 처치 자체가 아니라 기존 추세에 의해 주도되는지 평가하기 위해 DiD 분석에서 사용되는 진단 도구다. 핵심 아이디어는 실제 처치가 발생하지 않은 시나리오에서 처치 효과를 추정해보는 것이다. 여기서 유의한 효과가 발견된다면 평행 추세 가정이 성립하지 않을 수 있음을 시사하여 인과추론의 타당성에 의문을 제기한다.
 
@@ -44667,7 +43692,6 @@ roth2022pretest 의 `pretrends` 패키지 또한 공식적인 사전 추세 검�
 - 처치 및 통제 기간을 동일하게 유지하되 실제로 처치받지 않은 단위들에 무작위로 처치를 배정한다.
 - 유의한 DiD 효과가 여전히 발생한다면 평행 추세 가정을 위배하는 편향, 미관측 교란 또는 집단 간 체계적 차이가 존재함을 시사한다.
 
-
 위약 검정 절차
 
 1. 처치 전 데이터만을 사용하는 방법
@@ -44684,15 +43708,14 @@ roth2022pretest 의 `pretrends` 패키지 또한 공식적인 사전 추세 검�
 - DiD 모형을 추정하고 유의한 효과가 감지되는지 확인한다.
 - 해석: 위약 효과가 나타나면 통제 집단들 사이에서도 시간에 따른 체계적 차이가 존재함을 시사한다. 그러나 합성 통제와 같은 일부 방법은 이러한 차이를 명시적으로 모형화하여 신뢰성을 유지할 수 있다.
 
-
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(tidyverse)
 library(fixest)
 library(ggplot2)
 library(causaldata)
 
-## 데이터셋 로드
+# 데이터셋 로드
 od <- causaldata::organ_donations %>%
 # 처치 전 데이터만 사용
     dplyr::filter(Quarter_Num <= 3) %>%
@@ -44705,14 +43728,14 @@ od <- causaldata::organ_donations %>%
                                     Quarter == 'Q22011')
     )
 
-## 고정효과 회귀를 사용한 위약 효과 추정
+# 고정효과 회귀를 사용한 위약 효과 추정
 clfe1 <- fixest::feols(Rate ~ FakeTreat1 | State + Quarter, data = od)
 clfe2 <- fixest::feols(Rate ~ FakeTreat2 | State + Quarter, data = od)
 
-## 회귀 결과 출력
+# 회귀 결과 출력
 fixest::etable(clfe1, clfe2)
 
-## 계수 및 신뢰구간 추출
+# 계수 및 신뢰구간 추출
 coef_df <- tibble(
     Model = c("FakeTreat1", "FakeTreat2"),
     Estimate = c(coef(clfe1)["FakeTreat1"], coef(clfe2)["FakeTreat2"]),
@@ -44724,7 +43747,7 @@ coef_df <- tibble(
 ```
 
 ```r
-## 위약 효과 시각화
+# 위약 효과 시각화
 ggplot(coef_df, aes(x = Model, y = Estimate)) +
     geom_point(size = 3, color = "blue") +
     geom_errorbar(aes(ymin = Lower, ymax = Upper), width = 0.2, color = "blue") +
@@ -44742,7 +43765,6 @@ ggplot(coef_df, aes(x = Model, y = Estimate)) +
 ### 강건성 점검
 
 잘 수행된 이중차분 분석은 추정된 처치 효과의 타당성을 검증하기 위한 강건성 점검과 방법론적 엄밀성을 보장하기 위한 모범 사례를 요구한다. 사전 평행 추세 검정과 위약 검정이 식별 가정을 검증한다면, 아래의 점검들은 그 위에 얹힌 모형화 선택(시간 윈도우, 추세의 함수 형태, 결과 변수의 선택, 삼중차분을 통한 추가 비교 차원 포함)을 검증한다. 이러한 선택 전반에 걸친 추정치의 안정성은 독자가 결과를 특정 명세의 우연이 아니라 정책 변이에 귀속시킬 수 있게 해준다.
-
 
 #### 인과 해석을 강화하기 위한 강건성 점검
 
@@ -44778,7 +43800,6 @@ $$
 
 - $Group_j$는 처치/통제 내의 하위 집단(예: 고강도 대 저강도 노출)을 나타낸다.
 - $\delta_4$는 표준 DiD 모형에 존재하는 잔여 편향을 제거하는 DDD 효과를 포착한다.
-
 
 #### 신뢰할 수 있는 DiD 구현을 위한 모범 사례
 
@@ -44828,14 +43849,12 @@ DiD에서의 매칭 방법
 - 시간 가변 공변량 매칭 시 평균으로의 회귀 주의: 극단적인 사전 결과 변수로 매칭하면 사후 추정치에 인위적 편향이 발생할 수 있다 (daw2018matching).
 - 전방 DiD (Forward DID): 관련 통제 단위를 효율적으로 선택하는 알고리즘으로 전방 DiD (li2024frontiers)를 활용할 수 있다.
 
-
 #### DiD에서의 통제 변수
 
 - 항상 통제 변수가 있는 결과와 없는 결과를 함께 보고한다.
  - 통제 변수가 집단 내 또는 시점 내에서 고정되어 있다면 고정효과에 흡수되어야 한다.
  - 통제 변수가 집단과 시간 모두에 걸쳐 변한다면 평행 추세 가정이 의심스러울 수 있다.
 - 인과추론에서 $R^2$는 중요하지 않다. 예측 모형과 달리 인과 모형은 설명력($R^2$)이 아니라 처치 효과의 비편향 식별을 최우선으로 한다.
-
 
 #### 카운트 데이터를 위한 DiD: 고정효과 포아송 모형
 
@@ -44845,7 +43864,6 @@ PPML의 주요 장점:
 
 - 로그-OLS보다 0이 많은 데이터를 더 잘 처리한다. 이분산성이 존재할 때 로그-OLS는 편향된 추정치를 생성할 수 있다 (silva2006log; silva2011further).
 - 음이항 고정효과의 한계를 피한다. 포아송과 달리 음이항 모형에는 널리 인정받는 고정효과 추정량이 없다 (allison20027).
-
 
 #### DiD에서 0의 값을 갖는 결과 변수의 처리
 
@@ -44975,7 +43993,6 @@ etable(
 )
 ```
 
-
 #### 표준오차
 
 DiD 추정에서 주요한 통계적 과제 중 하나는 오차항의 계열 상관(serial correlation)이다. bertrand2004much 에 따르면 계열 상관은 표준오차를 과소추정하여 1종 오류(위양성)를 크게 증가시킬 수 있다.
@@ -44986,8 +44003,7 @@ DiD 추정에서 주요한 통계적 과제 중 하나는 오차항의 계열 �
  - 데이터를 2개 기간(사전 대 사후)으로 축약: 집단 수가 적을 때 특히 유용하다 (donald2007inference).
  - 군집-강건 표준오차: 대표본에서 신뢰할 수 있다.
 
-
-#### 부분 식별 
+#### 부분 식별
 
 고전적 DiD는 평행 추세 가정이 정확히 성립할 때에만 처치 집단에 대한 평균 처치 효과 (ATT)에 대한 점 식별(point-identified) 추정치를 제공한다. 그러나 실제로는 사전 추세가 이탈하거나 사후 충격이 집단 간에 다를 수 있다(예: 유명한 ashenfelter1978estimating 의 딥). 부분 식별(Partial Identification; PI) 방법은 질문을 *"추정치가 비편향적인가?"*에서 *"결론을 뒤집으려면 식별 가정이 얼마나 크게 실패해야 하는가?"*로 전환한다.
 
@@ -45001,7 +44017,6 @@ DiD 추정에서 주요한 통계적 과제 중 하나는 오차항의 계열 �
 - rambachan2023more (`HonestDiD` 패키지): 연구자가 지정한 평활도 또는 상대적 크기 제약을 바탕으로 신뢰 집합이 처음으로 0에 닿는 붕괴 임계값(breakdown threshold)을 보고.
  1. 상대적 크기 제약: 사후 이탈 $|\delta|$를 처치 전 최대 점프의 $M$배 이하로 제약.
  2. 평활도 제약: $\delta$의 기울기가 기간당 최대 $M$만큼 변하도록 허용.
-
 
 ##### 표준 DiD 표기법과 편향의 원천
 
@@ -45023,7 +44038,6 @@ $$
 
 여기서 $\delta = [E(Y_T^{0}\mid\texttt{Post})-E(Y_T^{0}\mid\texttt{Pre})] - [E(Y_U^{0}\mid\texttt{Post})-E(Y_U^{0}\mid\texttt{Pre})]$이다. 평행 추세가 성립하면 $\delta = 0$이며 위배는 일대일로 편향으로 이어진다 (frake2025partial).
 
-
 ##### $\delta \neq 0$일 때 ATT의 경계 설정
 
 핵심 아이디어: $\delta$에 대한 신뢰할 수 있는 경계를 도출하고 이를 ATT에 대한 경계로 변환한다.
@@ -45033,8 +44047,7 @@ $$
 1. 상대적 크기(RM) 제약: 사후 격차 $|\delta|$가 사전 사건 연구에서 관측된 최대 기간별 편차의 $M$배를 초과할 수 없음.
 2. 평활도(SM) 제약: 처치-통제 격차의 *기울기*가 처치 후 기간마다 최대 $M$단위씩 변할 수 있음.
 
-
-##### 상대적 크기 제약 
+##### 상대적 크기 제약
 
 $\hat g_t$를 시점 $t$에서의 사건 연구 계수라 하자($t=-1$에서 0으로 정규화).
 
@@ -45042,13 +44055,11 @@ $\hat g_t$를 시점 $t$에서의 사건 연구 계수라 하자($t=-1$에서 0�
 - 2단계: 처치 후 비례 위배 허용: 모든 $t \ge 0$에 대해 $|\delta_t|\le M\cdot M_0$ 부과.
 - 3단계: 제약된 최소제곱 문제를 풀어 "정직한(honest)" 신뢰 집합 구축 (rambachan2023more).
 
-
-##### 평활도 제약 
+##### 평활도 제약
 
 - 1단계: 사전 추세 기울기 추정: $s_0 = \hat g_-\hat g_$.
 - 2단계: 사후 기울기 제약: 기간 $k$에서의 반사실 기울기가 $[s_0-M, s_0+M]$ 내에서 변동 허용.
 - 3단계: 전방 전파하여 $\delta_t$에 대한 허용 경로 도출 및 신뢰 집합 계산.
-
 
 ##### 단계별 실증 작업 흐름
 
@@ -45058,7 +44069,6 @@ $\hat g_t$를 시점 $t$에서의 사건 연구 계수라 하자($t=-1$에서 0�
 4. 전체 집합 보고: 강건 구간뿐만 아니라 전체 범위를 투명하게 보고한다.
 5. 반증 검정으로 보완: 위약 검정을 통해 타당한 $M$의 범위를 규율한다.
 6. 소프트웨어 및 코드 문서화: `HonestDiD` 패키지를 활용한다.
-
 
 ##### 정형화된 예시
 
@@ -45073,7 +44083,6 @@ $\hat g_t$를 시점 $t$에서의 사건 연구 계수라 하자($t=-1$에서 0�
 
 따라서 관측되지 않은 반사실 이탈이 최악의 사전 꺾임의 1배 이상이 되지 않는 한 인과적 주장은 유지되며 이는 단일 $p$-값보다 훨씬 명확한 해석을 제공한다.
 
-
 ##### 종합: 모든 퍼즐 맞추기
 
 신뢰할 수 있는 현대적 DiD 분석은 결코 단일 진단에만 의존하지 않고 여러 진단을 다층적으로 결합한다. 원시 결과 플롯과 사건 연구로 시작하여 수준과 추세를 모두 검토한다. 데이터가 시차 도입 구조라면 TWFE 계수로부터 결론을 내리기 전에 Goodman-Bacon 분해를 실행하고 Section 시차적 도입을 위한 현대적 추정량 의 이질성-강건 추정량을 적용한다. 위약 검정과 강건성 점검을 추가하여 모형화 선택을 규율한다. 평행 추세가 의심스러울 때는 매칭, 합성 통제, 합성 DiD, 또는 변화 속 변화(Changes-in-Changes)를 대안으로 고려한다. 마지막으로 상대적 크기 및 평활도 제약을 적용한 부분 식별을 사용하여 결론이 식별 가정의 위배를 얼마나 흡수할 수 있는지 소통한다. 이러한 검증을 통과한 DiD 분석은 반박하기 매우 어려운 강력한 신뢰성을 확보하게 된다.
@@ -45082,8 +44091,7 @@ $\hat g_t$를 시점 $t$에서의 사건 연구 계수라 하자($t=-1$에서 0�
 <!-- Chapter: 31-changes-in-changes.Rmd -->
 <!-- ========================================= -->
 
-
-## 변화 속 변화 
+## 변화 속 변화
 
 athey2006identification 에 의해 도입된 변화 속 변화(Changes-in-Changes; CiC) 추정량은 관심 질문이 더 이상 "처치의 평균 효과는 무엇인가?"가 아니라 "처치가 결과의 *분포*를 어떻게 변화시켰는가?"일 때 이중차분법(DiD)의 자연스러운 확장이다. 표준 DiD가 처치 집단에 대한 평균 처치 효과 (ATT)를 추정하는 반면, CiC는 결과 분포의 각 분위수 $\theta$에서 처치 집단에 대한 분위수 처치 효과(Quantile Treatment Effect on the Treated; QTT)를 추정한다. 동일한 평균을 이동시키는 두 정책이라도 근본적으로 다른 분포적 효과를 가질 수 있으며 CiC는 그 차이를 드러내 주는 추정량이다.
 
@@ -45097,7 +44105,6 @@ athey2006identification 에 의해 도입된 변화 속 변화(Changes-in-Change
 > 참고 문헌 안내: CiC의 원 논문은 횡단면 및 단기 패널 설정에서 추정량과 그 식별 가정을 유도한 athey2006identification 이다. frolich2013unconditional 은 프레임워크를 도구변수 설정으로 확장하며 기저 처치가 내생적일 때 유용한 동반 논문이다(도구변수 장 참조). callaway2019quantile 은 장기 패널 및 시간 가변 공변량을 포함하여 패널 데이터 설정을 일반화한다. huber2022direct 는 유용한 종합과 실무자 중심의 프레이밍을 제공한다. Stata 코드 예제는 <https://sites.google.com/site/blaisemelly/home/computer-programs/cic_stata>에서 유지 관리된다.
 >
 
-
 ### 핵심 개념
 
 CiC는 세 가지 개념을 중심으로 기본 DiD 논리를 재구성한다. 각각은 개별적으로는 직관적이지만 이들의 결합을 통해 관측 데이터로부터 분위수 수준의 반사실을 복원할 수 있다.
@@ -45107,7 +44114,6 @@ CiC는 세 가지 개념을 중심으로 기본 DiD 논리를 재구성한다. �
 두 번째는 순위 보존(Rank Preservation / Rank Similarity)으로, 미처치 결과 분포에서 개인의 순위가 반사실적 상태 전반에 걸쳐 안정적이라는 가정이다. 처치가 없었더라면 소득의 70번째 백분위수에 있었을 근로자는 비교를 구축하는 데 사용되는 반사실 하에서도 계속 70번째 백분위수에 위치한다. 이는 강력한 가정이며 상대적으로 안정적인 모집단을 가진 단기 패널에서는 방어하기 쉽지만 분포 전반에 걸친 이동성이 큰 장기 패널에서는 방어하기 어렵다. 이는 분위수 수준 식별을 위한 필수적인 전제이며 정형화된 틀에서 주장하기보다는 맥락에 맞게 논증되어야 한다.
 
 세 번째는 사후 기간 처치 집단의 미처치 결과에 대한 반사실 분포다. 이는 추정량이 구성해야 하는 핵심 대상이며 CiC가 DiD와 뚜렷하게 구별되는 지점이다. DiD가 처치 집단의 사전 평균에 통제 집단의 사전 대비 사후 변화를 더하여 반사실 *평균*을 구성하는 반면, CiC는 통제 집단의 분포 이동을 통해 처치 집단의 사전 순위를 매핑함으로써 반사실 *전체 분포*를 구성한다. 이 매핑이 CiC에 척도 불변성을 부여하고 QDiD와 구별짓는 요소다.
-
 
 ### 식별: CiC 기저자의 구조적 논리
 
@@ -45121,14 +44127,13 @@ $$
 
 여기서 $h_t$는 모든 $t$에 대해 $U_i$에 대해 엄격히 증가한다. 엄격한 단조성은 $U_i$를 결과 분포에서의 순위로 생각할 수 있게 해준다. 즉, 더 높은 $U_i$를 가진 단위는 모든 기간에서 정의상 더 높은 미처치 결과를 갖는다.
 
-두 가지 가정이 설정을 완성한다. 첫째, $U_i$의 분포는 각 집단 내에서 시간에 따라 일정하므로, 통제 집단 내 결과 분포의 사전 대비 사후 변화는 단위 모집단이 아니라 생산 함수 $h_t$의 변화에 전적으로 귀속된다. 둘째, 처치 집단의 $U_i$ 지지 집합(support)은 통제 집단의 $U_i$ 지지 집합에 포함되어야 하므로, 처치 집단에 나타나는 모든 $U$ 값에 대해 두 기간 모두에서 $h_t$를 통해 동일한 $U$를 매핑하는 대응 통제 단위가 존재한다. 이것이 지지 집합 포함(support-containment) 가정이며 기초 장에서 다룬 중첩(Overlap) 조건의 구조적 대응물이다.
+두 가지 가정이 설정을 완성한다. 첫째, $U_i$의 분포는 각 집단 내에서 시간에 따라 일정하므로 통제 집단 내 결과 분포의 사전 대비 사후 변화는 단위 모집단이 아니라 생산 함수 $h_t$의 변화에 전적으로 귀속된다. 둘째, 처치 집단의 $U_i$ 지지 집합(support)은 통제 집단의 $U_i$ 지지 집합에 포함되어야 하므로 처치 집단에 나타나는 모든 $U$ 값에 대해 두 기간 모두에서 $h_t$를 통해 동일한 $U$를 매핑하는 대응 통제 단위가 존재한다. 이것이 지지 집합 포함(support-containment) 가정이며 기초 장에서 다룬 중첩(Overlap) 조건의 구조적 대응물이다.
 
 이러한 가정 하에서 사후 기간 처치 집단의 반사실적 미처치 CDF는 세 가지 관측된 CDF의 합성으로 표현될 수 있으며 이는 추정량이 실제로 사용할 공식과 정확히 일치한다. 직관은 명확하다. 결과 $y$를 갖는 처치 사후 단위는 어떤 관측되지 않은 $U = h_{1}^(y)$를 갖는다. $h_1$의 엄격한 단조성은 $U$가 *처치 사전* 분포에서 $y$의 순위에 의해 유일하게 식별됨을 의미한다(처치 집단의 $U$-분포가 시간에 따라 일정하기 때문). 그 순위는 *통제 사전* 분포로 이월되어 동일한 $U$를 가진 통제 단위를 식별한다. 마지막으로 해당 통제 단위의 사후 결과가 관측되며 이는 $h_1(U)$와 같아 우리가 처치 단위에 대해 원하는 반사실적 미처치 결과와 정확히 일치한다. 세 CDF를 올바른 순서로 합성하면 전체 반사실 분포가 도출된다.
 
 이 구조적 해석은 몇 가지를 명확히 해준다. 순위 불변성은 임의의 통계적 가정이 아니라 단조 생산 함수 구조의 직접적인 결과다. 단조 결과 변환에 대한 척도 불변성은 $Y$에 $g$를 적용해도 기저 $U$는 영향을 받지 않고 $h_t$와 합성되기 때문에 성립한다. 실패 모드도 명확해진다. $h_t$가 $U$에 대해 단조적이지 않거나, 구성 변화로 인해 통제 집단 내에서 $U$-분포가 시간에 따라 이동하거나, 지지 집합 포함 가정이 실패하면 CiC는 더 이상 점 식별되지 않으며 분석가는 경계(bounds)나 대안적 추정량으로 물러서야 한다.
 
 구조적 모형은 식별 수준에서 CiC와 QDiD를 구별하는 기준이기도 하다. QDiD는 미관측 이질성 관점에서 구조적 해석이 없는 분포적 평행 추세 조건을 부과하며 이는 순수하게 주변 CDF의 변화에 관한 진술이다. 반면 CiC는 단위 모집단에 평행 추세 유사 행동(안정적인 $U$-분포)을 구축하고 시간 변동이 생산 함수 $h_t$를 통해 온전히 작동하도록 한다. 두 가정은 서로 중첩되지 않으므로 한쪽이 성립하더라도 다른 쪽은 실패할 수 있다. 따라서 두 추정치를 모두 보고하고 그 일치 또는 이탈을 논의하는 것이 한쪽에만 얽매이는 것보다 훨씬 더 유익하다.
-
 
 ### CiC를 이용한 QTT 추정
 
@@ -45177,7 +44182,6 @@ $$
 
 여기서 $\Delta_{\theta,1}^{\text{QTT}}$는 처치 집단($D=1$)에서 분위수 $\theta$의 시간에 따른 변화이고 $\Delta_{\theta',0}^{\text{QTC}}$는 통제 집단($D=0$)에서 분위수 $\theta'$의 시간에 따른 변화다. 매칭된 분위수 $\theta'$는 통제 사전 기간의 분위수 $\theta'$에서의 *값*이 처치 사전 기간의 분위수 $\theta$에서의 값과 같아지도록 선택된다. 이 표현은 CiC가 "분포를 따른 변화 속의 차분(differences-in-changes-along-distributions)" 추정량임을 명확히 보여준다.
 
-
 마케팅 실무 예시
 
 한 기업이 새로운 온라인 고객 유지(retention) 전략을 도입하고 평균뿐만 아니라 전체 고객층에 걸쳐 고객 유지율에 미치는 영향을 이해하고자 한다고 가정하자. 이 질문에 대한 CiC 프레이밍은 3단계로 진행된다.
@@ -45187,7 +44191,6 @@ QTT 해석은 가장 직접적인 이점이다. 단일 "유지율에 대한 평�
 순위 보존 가정은 곡선을 해석 가능하게 만드는 핵심이다. 새 전략이 없었더라면 사전 기간에 유지율 30번째 백분위수에 있었을 고객이 사후 기간에도 여전히 30번째 백분위수에 머물렀을 것이라고 가정한다. 이는 고객층이 분석 기간 동안 비교적 안정적이고 유지 성향이 무작위적 요인이 아니라 지속적인 특성에 의해 주도될 때 타당하다.
 
 반사실 분포 구성은 결과를 도출하는 실증적 도구다. 통제 집단의 사전 대비 사후 분포 이동을 사용하여 새로운 전략이 없었을 때 *처치* 집단의 유지율 분포가 어떻게 변화했을지 추정하고 이를 새로운 전략 하에서 처치 집단이 실제로 보인 분포와 비교한다. 분위수별 차이가 각 백분위수에서의 QTT가 된다.
-
 
 ### 실증 응용
 
@@ -45229,7 +44232,7 @@ ecic_plot(mod_res)
 library(qte)
 data(lalonde)
 
-## 무작위 배정 설정: QTE와 QTET가 일치함
+# 무작위 배정 설정: QTE와 QTET가 일치함
 jt.rand <-
     ci.qtet(
         re78 ~ treat,
@@ -45273,7 +44276,7 @@ QTE와 QTET의 구분에 주목할 필요가 있다. QTE는 전체 모집단의 
 데이터가 횡단면이 아니라 패널일 때 분포 DiD 가정 (fan2012partial; callaway2019quantile) 하에서 패널 QTET를 적용할 수 있다. 이는 평행 추세 가정의 분위수 수준 대응물로, 처치가 없었더라면 전체 미처치 결과 분포가 처치 집단과 통제 집단 전반에 걸쳐 동일하게 변화했을 것임을 의미한다.
 
 ```r
-## 분포 DiD 가정 하에서의 QTET
+# 분포 DiD 가정 하에서의 QTET
 jt.pqtet <- panel.qtet(
     re ~ treat,
     t = 1978,
@@ -45293,7 +44296,7 @@ ggqte(jt.pqtet)
 단 2개 기간만 사용할 수 있을 때 분포 DiD 가정은 더 이상 QTET를 점 식별하기에 충분하지 않지만 경계(bounds)를 제공한다 (fan2012partial). `bounds()` 함수는 단일 점 대신 가정과 일치하는 QTET 추정치의 범위를 보고한다(그림).
 
 ```r
-## 분포 DiD 하에서 QTET의 부분 식별
+# 분포 DiD 하에서 QTET의 부분 식별
 res_bound <-
     bounds(
         re ~ treat,
@@ -45312,7 +44315,7 @@ plot(res_bound)
 더 제약적인 가정(처치 집단과 통제 집단 간 미처치 잠재적 결과 분포의 분위수 차이가 모든 분위수에서 동일하다는 가정)은 평균 DiD 모형으로 이어진다. `ddid2()` 함수가 이를 구현하며(그림), CiC와 함께 보고할 때 유용한 벤치마크가 된다.
 
 ```r
-## 벤치마크로서의 평균 DiD
+# 벤치마크로서의 평균 DiD
 jt.mdid <- ddid2(
     re ~ treat,
     t = 1978,
@@ -45334,10 +44337,10 @@ QDiD와 CiC는 모두 `qte` 패키지에서 구현할 수 있다. 둘 다 분포
 |---|---|---|
 | 시간과 집단의 처리 | 대칭적 | 비대칭적 |
 | QTET 계산 | 본질적으로 척도 불변이 아님 | 결과 변수의 척도 불변 |
-: QDiD와 CiC의 핵심 대비. 
+: QDiD와 CiC의 핵심 대비.
 
 ```r
-## QDiD
+# QDiD
 jt.qdid <- QDiD(
     re ~ treat,
     t = 1978,
@@ -45349,7 +44352,7 @@ jt.qdid <- QDiD(
     panel = T
 )
 
-## CiC
+# CiC
 jt.cic <- CiC(
     re ~ treat,
     t = 1978,
@@ -45361,7 +44364,6 @@ jt.cic <- CiC(
     panel = T
 )
 ```
-
 
 ### QTT를 ATT 및 기타 요약 통계량으로 집계
 
@@ -45383,7 +44385,6 @@ $$
 
 요점은 QTT 곡선이 ATT의 대체물이 아니라 일반화라는 것이다. 곡선을 확보하고 나면 정책적으로 관련된 모든 요약치로의 집계가 직관적으로 가능해진다.
 
-
 ### 기타 분위수 방법과의 연결
 
 CiC는 더 넓은 분위수 기반 추정량 체계 안에 위치한다.
@@ -45394,8 +44395,7 @@ CiC는 더 넓은 분위수 기반 추정량 체계 안에 위치한다.
 - 분위수 도구변수 (Chernozhukov-Hansen): 처치가 내생적이고 도구변수가 존재할 때 분위수 처치 효과를 추정한다.
 - 분포 회귀 (Chernozhukov-Fernandez-Val-Melly): 분위수 함수 $F^(\theta \mid X)$를 모형화하는 대신 반복적인 이항 결과 회귀를 통해 $y$ 격자에서 CDF $F(y \mid X)$를 모형화한다.
 
-
-### CiC 대 QDiD: 상세 대비 
+### CiC 대 QDiD: 상세 대비
 
 CiC와 QDiD는 모두 패널 환경에서 분위수 처치 효과를 제공하지만 *서로 다른* 식별 가정에 기반하며 *서로 다른* 반사실 질문에 답한다. 표 38 는 두 방법의 세부적인 비교를 제시한다.
 
@@ -45407,7 +44407,7 @@ CiC와 QDiD는 모두 패널 환경에서 분위수 처치 효과를 제공하�
 | 척도 불변성 | 단조 결과 변환에 불변하지 않음 ($Y$, $\log Y$, $\sqrt{Y}$에 따라 결과가 달라짐) | 결과의 단조 변환에 불변 (실증 연구에서의 주요 장점) |
 | 추가 구조 | 코퓰러 안정성 가정 필요 (기간 간 결과 순위 간 의존성이 안정적임) | 처치 집단의 미관측 이질성 분포가 통제 집단에 포함되어야 함 |
 | 이질성의 해석 | 분위수 이동의 차이를 포착 | 잠재적 결과 생성 함수의 이동을 포착 |
-: 식별 가정, 척도 불변성 및 이질성 해석에 따른 QDiD와 CiC의 상세 비교. 
+: 식별 가정, 척도 불변성 및 이질성 해석에 따른 QDiD와 CiC의 상세 비교.
 
 선택 기준:
 
@@ -45416,7 +44416,6 @@ CiC와 QDiD는 모두 패널 환경에서 분위수 처치 효과를 제공하�
 - 데이터가 두 가정을 모두 뒷받침하지 못할 때는 부분 식별 접근법(경계) 및 민감도 분석을 적용한다.
 
 가능하다면 CiC, QDiD, 표준 DiD 추정치를 함께 보고하는 것이 좋다. 세 추정치의 일치는 결과가 특정 가정에 의존하지 않음을 보여주어 신뢰성을 높여준다.
-
 
 추론 및 진단
 
@@ -45431,7 +44430,6 @@ CiC의 추론은 거의 항상 붓스트랩을 통해 수행된다.
 - 사전 밀도 중첩: 사전 기간 처치 집단과 통제 집단의 결과 밀도를 플롯하여 지지 집합 포함 가정이 충족되는지 확인한다.
 - 통제 집단 내 순위 안정성: 통제 단위의 결과 분포 순위가 사전에서 사후로 얼마나 안정적인지 점검하여 순위 불변성을 간접 검증한다.
 - DiD/QDiD와의 일치성 확인: 세 추정량 간의 일치 또는 이탈을 진단 도구로 활용한다.
-
 
 ### CiC에 관한 실무 지침
 
@@ -45459,8 +44457,7 @@ CiC가 특히 유용한 응용 분야:
 <!-- Chapter: 32-synthetic-control.Rmd -->
 <!-- ========================================= -->
 
-
-## 합성 통제 
+## 합성 통제
 
 합성 통제 방법(Synthetic Control Method; SCM)은 단 하나의 처치 단위만 존재할 때 연구자가 미처치 기증자 풀(donor pool)로부터 합성 비교 집단을 구축해야 하는 상황에서 사용되는 강력한 인과추론 도구다. abadie2003economic 에 의해 도입되고 이후 abadie2010synthetic 에 의해 확장된 SCM은 정책 평가 및 비즈니스 분석에서 널리 사용되는 방법이 되었다. 방법론에 대한 종합적인 검토는 abadie2021using 을 참조하라.
 
@@ -45468,20 +44465,19 @@ CiC가 특히 유용한 응용 분야:
 
 동기가 되는 문제는 실증 연구에서 흔히 발생한다. 단 하나의 주가 세제 개혁을 통과시키거나, 단 하나의 기업이 새로운 가격 정책을 시행하거나, 단 하나의 국가가 고정환율제를 채택할 때 분석가는 해당 개입이 없었더라면 일어났을 일을 추정해야 한다. 처치 단위가 하나뿐인 경우 이중차분법(DiD)의 비교 집단 기법은 취약하다. 깔끔한 반사실을 구성하는 명백한 "통제 주"나 "통제 기업"이 존재하지 않으며 선택된 단일 기증자는 분석 자체만큼이나 연구자의 주관적 설계 선택에 좌우된다. 합성 통제는 통제 집단에 대한 *판단*을 *구축*으로 대체함으로써 이에 대응한다. 즉, 단일 비교 단위를 선택하는 대신 여러 기증자 단위의 가중 평균을 구성하되, 합성 단위가 처치 전 기간 동안 처치 단위의 결과 및 특성을 가능한 한 밀접하게 추적하도록 가중치를 선택한다. 그런 다음 개입 후 처치 단위와 그 합성 대응물 간의 격차로부터 처치 효과를 도출한다.
 
-이 접근법이 가장 가치 있는 환경은 (i) 최저임금법, 세제 개혁, 대규모 광고 캠페인과 같이 명확하고 이산적인 정책 사건을 평가해야 하고 (ii) 처치 측에는 본질적으로 하나의 단위만 있고 다른 쪽에는 여러 타당한 통제 후보가 존재하는 경우다. 마케팅 및 비즈니스 응용 분야는 바로 이러한 환경에서 크게 증가했다. tirunillai 은 오프라인 TV 광고가 온라인 입소문에 미치는 영향을 분리하기 위해 SCM을 사용했고, wang2019mobile 은 모바일 호출 기술이 운전자의 시간당 소득을 어떻게 변화시켰는지 추정했으며 guo2020let 은 매사추세츠주 공개 결제법이 의사의 처방 행동에 미친 영향을 평가했고, adalja2023gmo 는 버몬트주의 GMO 표시 의무화 법안을 활용하여 의무 공개가 소비자 수요를 변화시켰는지 조사했다. 이들 각각은 단 하나의 처치 사례, 여러 기증자 후보, 명확한 개입 시점이라는 SCM 고유의 특징을 갖는다.
+이 접근법이 가장 가치 있는 환경은 (i) 최저임금법, 세제 개혁, 대규모 광고 캠페인과 같이 명확하고 이산적인 정책 사건을 평가해야 하고 (ii) 처치 측에는 본질적으로 하나의 단위만 있고 다른 쪽에는 여러 타당한 통제 후보가 존재하는 경우다. 마케팅 및 비즈니스 응용 분야는 바로 이러한 환경에서 크게 증가했다. tirunillai 은 오프라인 TV 광고가 온라인 입소문에 미치는 영향을 분리하기 위해 SCM을 사용했고 wang2019mobile 은 모바일 호출 기술이 운전자의 시간당 소득을 어떻게 변화시켰는지 추정했으며 guo2020let 은 매사추세츠주 공개 결제법이 의사의 처방 행동에 미친 영향을 평가했고 adalja2023gmo 는 버몬트주의 GMO 표시 의무화 법안을 활용하여 의무 공개가 소비자 수요를 변화시켰는지 조사했다. 이들 각각은 단 하나의 처치 사례, 여러 기증자 후보, 명확한 개입 시점이라는 SCM 고유의 특징을 갖는다.
 
 ### 이 방법이 제공하는 이점
 
 SCM의 독특한 특징은 이러한 까다로운 환경에서 해답을 제공할 뿐만 아니라 *어떤 종류의* 해답을 제공하는가에 있다. 세 가지 성질이 특히 주목할 만하다.
 
-첫째, 구축이 연구자의 주관적 판단이 아니라 데이터 기반으로 이루어진다. 기증자 풀의 가중치는 처치 전 적합도를 최소화하는 최적화를 통해 선택되므로, 분석가가 선호하는 결과 쪽으로 비교 단위를 임의로 유도할 수 없다. arkhangelsky2023large 가 보여주듯이 처치 전 기간이 충분히 길면 도출된 추정량은 선형 패널 모형에서 점근적으로 정규분포를 따르는 모수를 산출하여 DiD와 동일한 이론적 기반 위에 서게 된다.
+첫째, 구축이 연구자의 주관적 판단이 아니라 데이터 기반으로 이루어진다. 기증자 풀의 가중치는 처치 전 적합도를 최소화하는 최적화를 통해 선택되므로 분석가가 선호하는 결과 쪽으로 비교 단위를 임의로 유도할 수 없다. arkhangelsky2023large 가 보여주듯이 처치 전 기간이 충분히 길면 도출된 추정량은 선형 패널 모형에서 점근적으로 정규분포를 따르는 모수를 산출하여 DiD와 동일한 이론적 기반 위에 서게 된다.
 
 둘째, SCM은 공변량보다 더 강력한 대상, 즉 처치 전 *결과*에 대해 매칭한다. 이것이 공변량 $X$에서 단위를 정렬하고 미관측 요인이 암묵적으로 균형을 이루기를 기대하는 일반적인 매칭 방법과 SCM을 구별짓는 요소다. 처치 전 처치 단위의 결과 궤적을 합성 단위가 추적하도록 강제함으로써, SCM은 해당 궤적을 생성한 관측 요인과 미관측 요인의 조합을(적어도 기증자 풀 내에서 작동하는 한도 내에서) 온전히 흡수한다. 베이지안 변형(베이지안 합성 통제)은 원래 정식화의 제약적인 사전분포를 피할 수 있게 해준다 (kim2020bayesian).
 
 셋째, 가중치가 투명하다. 합성 비교의 모든 단위는 식별 가능한 기증자로부터 나오며 가중치 자체도 경제적 내용을 전달한다. 즉, 처치 단위의 사전 기간을 재구성하는 데 알고리즘이 어떤 단위를 가장 유용하게 찾았는지 식별해 준다. DiD와 비교할 때 이는 관측 변수와 (암묵적으로) 미관측 변수 모두에서 처치 집단과 통제 집단 간의 유사성을 극대화하고 단일 비교 집단을 선택할 때의 자의성을 배제한다. 회귀 기반 반사실과 비교할 때 볼록 결합(convex combination) 구조는 외삽을 배제한다. 가중치는 $$에 속하고 합이 1이 되므로 합성 단위는 기증자 풀의 볼록 껍질(convex hull)을 벗어날 수 없다. 또한 가중치를 구성할 때 기증자의 개입 후 결과를 결코 사용하지 않으므로 SCM은 보다 유연한 추정량들에 영향을 미치는 명세 탐색(specification search)으로부터 구조적으로 보호된다.
 
 이러한 이점의 대가는 익숙한 절충점들이다. 가중치는 투명하지만 실질적인 근거로 방어하기 어려울 수 있다. 특정 기증자로부터 17%, 다른 기증자로부터 23%의 기여를 정당화하는 것은 결코 단순하지 않다. 볼록 껍질 구조는 처치 단위의 사전 특성이 실제로 기증자 풀의 껍질 내에 위치한다고 가정하며 처치 단위가 경계에 있거나 외부에 위치할 때 방법은 무리가 따르고 편향이 상당할 수 있다. 또한 SCM은 데이터 집약적이어서 긴 사전 기간과 풍부한 기증자 풀이 편의가 아닌 필수 요건이다. 소표본에서는 이러한 가정들이 강하게 제약된다.
-
 
 ### 가정
 
@@ -45516,7 +44512,6 @@ SCM은 관심 정책과 거의 같은 시점에 처치 단위에 닥친 다른 �
 사전 결과 경로가 매칭되면 기증자 결과가 처치 반사실을 형성하는 유일한 경로는 잠재 요인 구조를 통한 것이며 처치 단위 고유의 잔여 정책 충격을 통한 것이 아니다.
 
 `Synth` 패키지는 합성 통제 단위가 처치 전 처치 단위와 가장 유사하도록 각 통제 단위의 최적 가중치를 결정하는 알고리즘을 제공한다.
-
 
 ### 추정
 
@@ -45567,7 +44562,6 @@ $$
 
 여기서 $v_h$는 $Y_{1t}^N$에 대한 각 $k$차원 사전 특성의 예측력을 나타내며 연구자가 명시적으로 선택하거나 최적화를 통해 데이터 기반으로 결정된다.
 
-
 #### 페널티화 합성 통제
 
 내삽 편향(interpolation bias)을 줄이기 위해 페널티화 합성 통제 방법 (abadie2021penalized)은 최적화 문제를 다음과 같이 수정한다.
@@ -45590,7 +44584,6 @@ $$
 $$
 
 여기서 $Y_{jt}$는 시점 $t$에서 단위 $j$의 결과다.
-
 
 ### 이론적 고려사항
 
@@ -45625,7 +44618,6 @@ $$
 - SCM의 정확도는 사전 기간($T_0$)에 대한 일시적 충격($\epsilon_{it}$)의 비율에 의존한다. 즉, $T_0$가 크고 $\epsilon_{it}$의 분산이 작아야 한다.
 - 사전 적합도가 불량한 경우 편향 교정 방법이 필요하다 (arkhangelsky2021synthetic; abadie2021using; ben2020varying).
 
-
 ### SCM에서의 추론
 
 SCM에서의 추론은 표준 회귀 표준오차와 다르다. 단 하나의 처치 단위와 소수의 기증자만 존재하므로 대표본 극한이나 명확한 모집단을 상정하기 어렵다. 또한 가중치 $\mathbf{W}^*$를 산출하는 최적화가 결정론적이어서 전통적인 추정 잡음이 존재하지 않는다. 따라서 처치가 없다는 귀무가설 하에서 관측될 수 있었던 효과들의 참조 분포와 실현된 처치 효과를 비교하는 방식(순열 추론)을 취한다.
@@ -45643,8 +44635,7 @@ SCM에서의 추론은 표준 회귀 표준오차와 다르다. 단 하나의 �
 - 처치 사례 수가 제한적이므로 단측 검정이 권장된다.
 - 순열 검정은 점근적 p-값보다 더 강건하다.
 
-
-### 증강 합성 통제 방법 
+### 증강 합성 통제 방법
 
 ben2021augmented 에 의해 도입된 증강 합성 통제 방법(ASCM)은 완전한 사전 적합이 불가능한 경우로 SCM을 확장한다. ASCM은 SCM 가중치 부여와 결과 모형을 통한 편향 교정을 결합하여 SCM 단독으로 사전 결과를 정확히 매칭하지 못할 때 추정치를 개선한다.
 
@@ -45672,7 +44663,6 @@ $$
 \hat{Y}^{\text{aug}}_{1T}(0) = \sum_{i=2}^{J+1} w_i Y_{iT} + \left( X_1 - \sum w_i X_i \right) \beta
 $$
 
-
 ### 시차 도입을 갖는 합성 통제
 
 많은 실제 정책은 서로 다른 단위가 서로 다른 시점에 처치를 받는 시차 도입 형태를 띤다.
@@ -45688,10 +44678,9 @@ $$ \min_W \lambda \sum_{j} ||Y_{j,\text{pre}} - \sum_i W_{ij} Y_{i,\text{pre}}||
 여기서 $\lambda$는 개별 균형과 풀링 균형 간의 절충을 제어하는 튜닝 모수다.
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(augsynth)
 ```
-
 
 ### 일반화 합성 통제
 
@@ -45718,13 +44707,13 @@ $$
 패널 데이터의 의존 구조로 인한 편향을 교정하기 위해 li2023statistical 의 모수적 붓스트랩을 적용한다. 그림은 `simdata` 예제에 대한 GSC 적합 결과를 보여준다.
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(gsynth)
 
-## 예제 데이터
+# 예제 데이터
 data("gsynth")
 
-## 일반화 합성 통제 모형 적합
+# 일반화 합성 통제 모형 적합
 gsc_model <-
     gsynth(
         Y ~ D + X1 + X2,
@@ -45737,13 +44726,12 @@ gsc_model <-
         se = T
     )
 
-## 결과 요약
+# 결과 요약
 summary(gsc_model)
 
-## 시각화
+# 시각화
 plot(gsc_model)
 ```
-
 
 ### 베이지안 합성 통제
 
@@ -45755,11 +44743,11 @@ plot(gsc_model)
 2. 베이지안 희소 합성 통제 (BSCM) (kim2020bayesian): 볼록 껍질 제약을 완화하고 말굽(horseshoe) 사전분포나 스파이크-앤-슬랩(spike-and-slab) 사전분포를 적용하여 유연한 가중치 선택을 가능하게 함.
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(rstan)
 library(bayesplot)
 
-## Stan을 이용한 베이지안 SCM 모형 정의
+# Stan을 이용한 베이지안 SCM 모형 정의
 scm_model <- "
 data {
   int<lower=0> N;  // 관측치 수
@@ -45782,7 +44770,7 @@ model {
 }
 "
 
-## 모형 컴파일 및 적합
+# 모형 컴파일 및 적합
 fit <-
   stan(model_code = scm_model, data = list(
     N = 50,
@@ -45790,23 +44778,21 @@ fit <-
     Y = matrix(rnorm(1000), 50, 20)
   ))
 
-## 결과 요약
+# 결과 요약
 print(fit)
 ```
-
 
 ### 다중 결과를 활용한 합성 통제 방법 개선
 
 sun2023using 은 상관된 다중 결과 변수가 존재할 때 공통 가중치 세트와 저랭크 요인 모형을 활용하여 편향을 줄이는 SCM 확장을 제안한다. 결과 변수의 수 $K$가 증가함에 따라 합성 통제 추정의 편향이 $1 / \sqrt{K}$ 비율로 감소할 수 있다.
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(augsynth)
 
-## 다중 결과에 대한 공통 가중치 기반 SCM 적합
+# 다중 결과에 대한 공통 가중치 기반 SCM 적합
 synth_model <- augsynth_multiout()
 ```
-
 
 ### 실증 응용
 
@@ -45815,13 +44801,13 @@ synth_model <- augsynth_multiout()
 10개 주, 30개 연도의 시뮬레이션 데이터를 사용하여 `Synth`와 `gsynth`를 비교한다.
 
 ```r
-## 패키지 로드
+# 패키지 로드
 library("Synth")
 library("gsynth")
 ```
 
 ```r
-## 패널 데이터 시뮬레이션
+# 패널 데이터 시뮬레이션
 set.seed(1)
 
 df <- data.frame(
@@ -45831,13 +44817,13 @@ df <- data.frame(
   X2        = round(rbinom(300, 1, 0.5) + rnorm(300), 2),  # 이항 + 잡음
   state.num = rep(1:10, each = 30)    # 주 숫자 식별자)
 
-## 결과 변수: Y = 1 + 2 * X1 + noise
+# 결과 변수: Y = 1 + 2 * X1 + noise
 df$Y <- round(1 + 2 * df$X1 + rnorm(300), 2)
 
-## 처치 배정: 15년 이후 State A에만 처치 적용
+# 처치 배정: 15년 이후 State A에만 처치 적용
 df$T <- as.integer(df$state == "A" & df$year >= 15)
 
-## 처치 효과 적용: 처치 단위에 +20 효과 부여
+# 처치 효과 적용: 처치 단위에 +20 효과 부여
 df$Y[df$T == 1] <- df$Y[df$T == 1] + 20
 
 str(df)
@@ -45864,7 +44850,7 @@ dataprep.out <- dataprep(
 ```r
 synth.out <- synth(dataprep.out)
 
-## 가중치 및 균형 표 출력
+# 가중치 및 균형 표 출력
 print(synth.tab(dataprep.res = dataprep.out, synth.res = synth.out))
 ```
 
@@ -45880,7 +44866,7 @@ path.plot(
   Legend.position = "topleft"
 )
 
-## 처치 시작 연도 표시
+# 처치 시작 연도 표시
 abline(v = 15, lty = 2)
 ```
 
@@ -45904,7 +44890,7 @@ abline(v   = 15, lty = 2)
 - `augsynth`: 릿지 증강 합성 통제를 구현하여 사전 적합도가 불량할 때 편향을 명시적으로 교정한다.
 
 ```r
-## install.packages("tidysynth")
+# install.packages("tidysynth")
 library(tidysynth)
 library(dplyr)
 
@@ -45952,13 +44938,13 @@ gsynth.out <- gsynth(
 ```
 
 ```r
-## 추정된 처치 효과 플롯
+# 추정된 처치 효과 플롯
 plot(gsynth.out)
 
-## 반사실 추세 플롯
+# 반사실 추세 플롯
 plot(gsynth.out, type = "counterfactual")
 
-## 통제 단위 추정치 플롯
+# 통제 단위 추정치 플롯
 plot(gsynth.out, type = "counterfactual", raw = "all")
 ```
 
@@ -46026,10 +45012,10 @@ gaps[1:3,1]
 
 synth.tables = synth.tab(dataprep.res = dataprep.out, synth.res = synth.out)
 
-## 예측변수 균형 표
+# 예측변수 균형 표
 synth.tables$tab.pred[1:13,]
 
-## 기증자 가중치 표
+# 기증자 가중치 표
 synth.tables$tab.w[8:14, ]
 ```
 
@@ -46132,10 +45118,9 @@ plot_microsynth(sea2)
 <!-- Chapter: 33-event-study.Rmd -->
 <!-- ========================================= -->
 
+## 사건 연구
 
-## 사건 연구 
-
-사건 연구 방법론은 특정 사건이 주가에 미치는 영향을 측정하기 위해 금융, 마케팅, 경영 분야에서 널리 사용된다. 이 방법론의 토대는 fama1970efficient 가 제시한 효율적 시장 가설(Efficient Markets Hypothesis; EMH)로, 자산 가격이 이용 가능한 모든 정보를 반영한다고 주장한다. 이 가정에 따르면 주가는 새롭고 예상하지 못한 정보에 즉시 반응해야 하므로, 사건 연구는 기업이 주도한 활동과 기업 외부에서 발생한 활동의 경제적 영향을 평가하는 유용한 도구가 된다.
+사건 연구 방법론은 특정 사건이 주가에 미치는 영향을 측정하기 위해 금융, 마케팅, 경영 분야에서 널리 사용된다. 이 방법론의 토대는 fama1970efficient 가 제시한 효율적 시장 가설(Efficient Markets Hypothesis; EMH)로, 자산 가격이 이용 가능한 모든 정보를 반영한다고 주장한다. 이 가정에 따르면 주가는 새롭고 예상하지 못한 정보에 즉시 반응해야 하므로 사건 연구는 기업이 주도한 활동과 기업 외부에서 발생한 활동의 경제적 영향을 평가하는 유용한 도구가 된다.
 
 **[참고]**
 > 기술적 해석과 인과적 해석의 차이에 관한 주의사항. 고전적인 금융 분야의 사건 연구는 *비정상 수익률(abnormal returns)*의 시계열을 산출한다. 이는 관측 수익률과 시장(또는 요인) 모형이 예측한 수익률의 차이다. 비정상 수익률은 기술적(descriptive) 대상이다. 즉, 사건 기간을 전후해 가격이 통계적 기준선에 비해 어떻게 움직였는지를 보여준다.
@@ -46166,7 +45151,7 @@ plot_microsynth(sea2)
 |---|---|
 | 내부 사건 | 자사주 매입, 실적 발표, 경영진 교체 |
 | 외부 사건 | 거시경제 충격, 규제 변화, 언론 보도 |
-: 사건 연구에서 분석하는 내부 사건과 외부 사건의 범주 및 대표 사례. 
+: 사건 연구에서 분석하는 내부 사건과 외부 사건의 범주 및 대표 사례.
 
 방법론의 확산 과정
 
@@ -46188,7 +45173,7 @@ plot_microsynth(sea2)
 | 광고 및 프로모션 | (wiles2010stock) (기만 광고), (cornwell2005relationship) (스폰서십 발표) |
 | 전략적 제휴 | (houston2000buyer) (합작 투자), (fang2015timing) (공동 개발 협약), (sorescu2007some) (M&A), (homburg2014firm) (채널 확장) |
 | 엔터테인먼트 및 유명인 보증 | (agrawal1995economic) (유명인 보증), (elberse2007power) (캐스팅 발표), (wiles2009worth) (영화 PPL), (joshi2009movie) (영화 개봉), (karniouchina2011marketing) (PPL), (mazodier2013sponsorship) (스포츠 스폰서십) |
-: 기업 주도 활동에 대한 마케팅 사건 연구 분류. 
+: 기업 주도 활동에 대한 마케팅 사건 연구 분류.
 
 추가적인 연구로 geyskens2002market 은 신문사의 인터넷 채널 개설 결정을 분석했고 boyd2010chief 는 신임 CMO 임명에 대한 시장 반응을 조사했다. 둘 다 전략적 선택을 사건으로 취급하여 주주들이 이를 보상했는지 처벌했는지를 평가했다.
 
@@ -46202,11 +45187,11 @@ plot_microsynth(sea2)
 | 소비자 및 업계 인증 | (balasubramanian2005impact) (고품질 달성), (fornell2006customer) (고객 만족도), (ittner2009commentary) (고객 만족도) |
 | 금융 및 시장 반응 | (boyd2008market) (간접적 연결고리), (karniouchina2009impact) (Jim Cramer의 *Mad Money* 방송), (bhagat1998shareholder) (소송) |
 | 제품 및 서비스 실패 | (chen2009does) (제품 리콜), (gao2015should) (제품 리콜), (malhotra2011evaluating) (데이터 유출) |
-: 외부 사건 범주별 비기업 주도 활동에 대한 마케팅 사건 연구. 
+: 외부 사건 범주별 비기업 주도 활동에 대한 마케팅 사건 연구.
 
 사건 연구의 잠재적 적용 범위는 매우 넓다. 대규모 광고 캠페인, 시장 진입, 제품 리콜, 특허 발표는 모두 정보가 명확한 시점에 도착하고 기업 가치에 미치는 영향을 측정할 수 있는 후보 사건이다. (a) 사건 날짜가 정확하고 (b) 시장 참여자가 해당 정보에 따라 합리적으로 기대를 갱신할 수 있으며 (c) 추정 기간에서 설득력 있는 반사실을 구성할 수 있는 상황이라면이 도구 체계를 적용할 수 있다.
 
-### 핵심 가정 
+### 핵심 가정
 
 사건 연구를 기술적으로 해석하든 인과적으로 해석하든, 가격·정보·기업 이해관계자가 상호작용하는 방식에 관한 몇 가지 가정에 의존한다. 이 가정들은 무작위화처럼 강한 의미에서 검정할 수 없으며 각각 식별 가능한 방식으로 위배될 수 있다.
 
@@ -46235,10 +45220,9 @@ plot_microsynth(sea2)
 | 시장 사건 | 민영화, 국유화, 주요 지수 편입/편출 |
 | 마케팅 관련 사건 | 유명인 보증, 신제품 발표, 언론 리뷰 |
 | 위기 및 부정적 충격 | 제품 리콜, 데이터 유출, 소송, 회계 부정 스캔들 |
-: 사건 연구에서 분석되는 주요 사건 범주 및 대표 사례. 
+: 사건 연구에서 분석되는 주요 사건 범주 및 대표 사례.
 
 사건을 체계적으로 식별하기 위해 연구자들은 미국 및 글로벌 기업 사건을 추적하는 WRDS S&P Capital IQ Key Developments 데이터베이스를 자주 활용한다.
-
 
 #### 2단계: 사건 기간과 추정 기간 정의
 
@@ -46251,9 +45235,7 @@ plot_microsynth(sea2)
 | (johnston2007review) | 사건 전 250일 (사건 기간 전 45일 간격 유지) |
 | (wiles2012effect) | 사건 6일 전 종료되는 90영업일 추정 기간 |
 | (sorescu, p. 194, p. 194) | 사건 전 100일 |
-: 대표적 사건 연구 논문들의 추정 기간 설정. 
-
-
+: 대표적 사건 연구 논문들의 추정 기간 설정.
 
 ##### 사건 기간
 
@@ -46264,13 +45246,11 @@ plot_microsynth(sea2)
 | (balasubramanian2005impact; boyd2010chief; fornell2006customer) | 1일 기간 |
 | (raassens2012market; sood2009innovations) | 2일 기간 |
 | (cornwell2005relationship; sorescu2007some) | 최대 10일 |
-: 대표적 논문들의 사건 기간 길이. 
-
+: 대표적 논문들의 사건 기간 길이.
 
 ##### 사건 후 기간
 
 주가에 미치는 장기적 영향을 평가하는 데 사용된다.
-
 
 #### 3단계: 정상 수익률과 비정상 수익률 계산
 
@@ -46286,7 +45266,6 @@ $$
 - $R_{it}$: 실현된 (배당 조정) 수익률
 - $E(R_{it} \mid X_t)$: 조건부 정보 $X_t$ 하에서의 기대수익률 (일반적으로 추정 기간 동안의 시장 또는 요인 수익률)
 
-
 ##### 기대수익률의 통계적 모형
 
 이 모형들은 수익률이 결합 정규분포 및 독립 분포를 따른다고 가정한다.
@@ -46300,7 +45279,6 @@ $$
 3. 조정 시장 수익률 모형 (Adjusted Market Return Model):
  $$ E(R_{it}) = R_{mt} $$
 
-
 ##### 기대수익률의 경제학적 모형
 
 1. 자본자산가격결정모형 (CAPM):
@@ -46308,7 +45286,6 @@ $$
 
 2. 차익거래가격결정이론 (APT):
  $$ R_{it} = \lambda_0 + \lambda_1 F_1 + \lambda_2 F_2 + \dots + \lambda_n F_n + \epsilon_{it} $$
-
 
 #### 4단계: 누적 비정상 수익률 계산
 
@@ -46324,7 +45301,6 @@ $$
 ACAR = \frac{1}{N} \sum_{i=1}^{N} CAR_{i}
 $$
 
-
 #### 5단계: 유의성에 대한 통계적 검정
 
 비정상 수익률이 통계적으로 유의한지 판단하기 위해 다음을 사용한다.
@@ -46334,10 +45310,9 @@ $$
 
 2. 수익률이 비정규분포를 따를 때의 붓스트랩 및 몬테카를로 시뮬레이션
 
-
 ### 마케팅 분야의 사건 연구
 
-마케팅 관련 사건 연구의 핵심 과제는 적절한 종속 변수를 결정하는 것이다 (skiera2017should). 금융 분야의 전통적인 사건 연구는 주주 가치에 대한 누적 비정상 수익률($CAR^{SHV}$)을 사용한다. 그러나 마케팅 사건은 주로 총 주주 가치가 아니라 기업의 영업 비즈니스에 영향을 미치므로, 재무 레버리지를 무시하면 왜곡이 발생할 수 있다.
+마케팅 관련 사건 연구의 핵심 과제는 적절한 종속 변수를 결정하는 것이다 (skiera2017should). 금융 분야의 전통적인 사건 연구는 주주 가치에 대한 누적 비정상 수익률($CAR^{SHV}$)을 사용한다. 그러나 마케팅 사건은 주로 총 주주 가치가 아니라 기업의 영업 비즈니스에 영향을 미치므로 재무 레버리지를 무시하면 왜곡이 발생할 수 있다.
 
 가치평가 이론에 따르면 기업의 주주 가치($SHV$)는 세 가지 구성요소로 이루어진다 (schulze2012linking).
 
@@ -46353,7 +45328,6 @@ $$
 - 비영업 자산이 큰 기업의 경우 영향이 과소평가될 수 있다.
 
 따라서 $CAR^{OB}$와 $CAR^{SHV}$를 모두 보고하고 어느 것이 더 적절한지 정당화하는 것이 권장된다.
-
 
 #### 정의
 
@@ -46380,7 +45354,6 @@ $$
 3. 레버리지 효과 대 레버리지 비율:
  레버리지 효과($LE$)는 통상적인 레버리지 비율($\text{부채} / \text{기업 규모}$)과 구별된다.
 
-
 #### 마케팅 사건은 언제 비영업 자산이나 부채에 영향을 미치는가?
 
 대부분의 마케팅 사건은 영업 비즈니스 가치에 영향을 미치지만 드물게 비영업 자산이나 부채에도 영향을 미친다(표 45).
@@ -46390,8 +45363,7 @@ $$
 | 초과 사전 주문 (hall2004determinants) | 단기 부채에 영향 |
 | CMO 이직 (berger1997managerial) | 경영자 교체로 인한 부채 증가 |
 | 독창적 제품 개발 (bhaduri2002determinants) | 부채 수준 변화 |
-: 영업 가치 대신 비영업 자산이나 부채에 영향을 미칠 수 있는 마케팅 사건. 
-
+: 영업 가치 대신 비영업 자산이나 부채에 영향을 미칠 수 있는 마케팅 사건.
 
 #### 레버리지 효과 계산
 
@@ -46414,16 +45386,15 @@ $$
 - $dltt$: 장기부채
 - $pstk$: 우선주
 
-
 #### Compustat 자료를 이용한 레버리지 효과 계산
 
 다음 코드는 Compustat 자료로부터 레버리지 효과의 기업 간 분포와 연도별 기업 내 변동계수(CV)를 계산하고 시각화한다.
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(tidyverse)
 
-## 데이터셋 로드
+# 데이터셋 로드
 df_leverage_effect <- read.csv("data/leverage_effect.csv.gz") %>%
 # 활성 기업 필터링
     filter(costat == "A") %>%
@@ -46445,11 +45416,11 @@ df_leverage_effect <- read.csv("data/leverage_effect.csv.gz") %>%
     ) %>%
     ungroup()
 
-## 요약 통계량
+# 요약 통계량
 mean_le <- mean(df_leverage_effect$leverage_effect, na.rm = TRUE)
 max_le <- max(df_leverage_effect$leverage_effect, na.rm = TRUE)
 
-## 레버리지 효과 히스토그램 플롯
+# 레버리지 효과 히스토그램 플롯
 hist(
     df_leverage_effect$leverage_effect,
     main = "Distribution of Leverage Effect",
@@ -46458,11 +45429,11 @@ hist(
     breaks = 30
 )
 
-## 변동계수 (CV) 계산
+# 변동계수 (CV) 계산
 cv_le <-
     sd(df_leverage_effect$leverage_effect, na.rm = TRUE) / mean_le * 100
 
-## 기업 내 변동계수 히스토그램 플롯
+# 기업 내 변동계수 히스토그램 플롯
 df_leverage_effect %>%
     group_by(gvkey) %>%
     slice(1) %>%
@@ -46500,24 +45471,24 @@ $$
 그림은 시뮬레이션된 100개 기업의 달러 가치 변화 $\Delta W_t$ 분포를 보여준다.
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(tidyverse)
 
-## 사건 연구 시뮬레이션 데이터
+# 사건 연구 시뮬레이션 데이터
 df_event_study <- tibble(
     firm_id = 1:100,
     CAR_t = rnorm(100, mean = 0.02, sd = 0.05),
     MKTVAL_0 = runif(100, min = 1e8, max = 5e9)
 )
 
-## 총 부의 변화 계산
+# 총 부의 변화 계산
 df_event_study <- df_event_study %>%
     mutate(wealth_change = CAR_t * MKTVAL_0)
 
-## 요약 통계량
+# 요약 통계량
 summary(df_event_study$wealth_change)
 
-## 히스토그램
+# 히스토그램
 hist(
     df_event_study$wealth_change,
     main = "Distribution of Wealth Change from Event",
@@ -46527,8 +45498,7 @@ hist(
 )
 ```
 
-
-### 사건 연구의 검정 
+### 사건 연구의 검정
 
 #### 사건 연구의 통계적 검정력
 
@@ -46571,7 +45541,6 @@ $$
 
 이 가정들이 위배되면(이분산성, 횡단면 의존성, 비정규성 등) t-검정의 신뢰성이 저하된다. 이를 완화하기 위해 Patell 표준화 잔차 등의 대안이 사용된다.
 
-
 ##### Patell 표준화 잔차
 
 patell1976corporate 는 추정 오차를 교정하기 위해 비정상 수익률을 표준화하는 Patell 표준화 잔차(PSR)를 제안했다.
@@ -46586,23 +45555,21 @@ $$
 C_{it} = 1 + \frac{1}{T} + \frac{(R_{mt} - \bar{R}_m)^2}{\sum_t (R_{mt} - \bar{R}_m)^2}
 $$
 
-
-##### Boehmer-Musumeci-Poulsen 표준화 횡단면 검정 
+##### Boehmer-Musumeci-Poulsen 표준화 횡단면 검정
 
 Patell 검정은 추정 기간의 예측 오차를 교정하지만 사건 기간의 분산이 추정 기간의 분산과 같다고 가정한다. 그러나 사건 자체가 변동성을 유발(event-induced variance)하면이 가정이 위배되어 귀무가설을 너무 자주 기각하게 된다. boehmer1991eventstudy 는 각 기업의 Patell 표준화 비정상 수익률을 사건 기간 내 표준화 수익률의 횡단면 표준편차로 나누는 BMP 검정을 제안했다. 이는 시뮬레이션 및 실증 연구에서 단기 사건 연구의 기본 검정으로 자리잡았다.
 
 harrington2007all 은 사건 효과의 기업 간 이질성이 존재할 때도 사건 기간 분산이 기계적으로 팽창함을 보이며 실무에서 BMP 계열 검정을 기본으로 사용할 것을 권장한다.
 
-##### 횡단면 상관을 위한 Kolari-Pynnonen 조정 검정 
+##### 횡단면 상관을 위한 Kolari-Pynnonen 조정 검정
 
 사건들이 특정 산업 규제나 시장 전반의 뉴스처럼 동일 시점에 군집될 때 기업 간 횡단면 상관이 발생한다. kolari2010event 는 BMP 통계량에 $\sqrt{(1 - \bar{r}) / (1 + (n-1) \bar{r})}$을 곱하는 조정을 제안했다(여기서 $\bar{r}$은 추정 기간 잔차의 평균 쌍별 상관계수). 이 조정 통계량(ADJ-BMP 또는 Kolari-Pynnonen 검정)은 군집 사건 표본에서 올바른 기각률을 회복시켜 준다.
 
 kolari2011nonparametric 은 사건 유발 변동성, 횡단면 상관, 비정규성에 동시에 강건한 일반화 순위 검정(GRANK)을 제시했다.
 
-##### 오염된 추정 기간 
+##### 오염된 추정 기간
 
 연쇄 인수 기업이나 뉴스가 잦은 산업의 기업은 추정 기간 자체가 다른 사건 뉴스로 오염될 수 있다. aktas2007event 는 이것이 비정상 수익률 추정을 왜곡함을 밝히고 다른 기업 고유 뉴스에 오염된 추정 기간 관측치에 낮은 가중치를 부여하는 2상태 시장 모형 조정을 제안했다.
-
 
 #### 비모수 검정
 
@@ -46613,7 +45580,7 @@ kolari2011nonparametric 은 사건 유발 변동성, 횡단면 상관, 비정규
 부호 검정(Sign Test)은 비정상 수익률이 0을 중심으로 대칭이라고 가정한다.
 
 ```r
-## 이항 검정을 이용한 부호 검정 수행
+# 이항 검정을 이용한 부호 검정 수행
 binom.test(x = sum(CAR > 0), n = length(CAR), p = 0.5)
 ```
 
@@ -46622,7 +45589,7 @@ binom.test(x = sum(CAR > 0), n = length(CAR), p = 0.5)
 수익률의 비대칭성을 허용하며 비정상 수익률 분포의 이동을 감지한다.
 
 ```r
-## Wilcoxon 부호순위 검정 수행
+# Wilcoxon 부호순위 검정 수행
 wilcox.test(CAR, mu = 0)
 ```
 
@@ -46635,24 +45602,24 @@ wilcox.test(CAR, mu = 0)
 순위 기반 비정상 수익률 검정으로 (corrado1989nonparametric) 횡단면 의존성을 고려하고 비정규성 하에서 t-검정보다 강건하다.
 
 ```r
-## 필요한 패키지 로드
+# 필요한 패키지 로드
 library(tidyverse)
 
-## 비정상 수익률(CAR) 시뮬레이션
+# 비정상 수익률(CAR) 시뮬레이션
 set.seed(123)
 df_returns <- tibble(
     firm_id = 1:100,
     CAR = rnorm(100, mean = 0.02, sd = 0.05)
 )
 
-## 모수 t-검정
+# 모수 t-검정
 t_test_result <- t.test(df_returns$CAR, mu = 0)
 
-## 비모수 검정
+# 비모수 검정
 sign_test_result <- binom.test(sum(df_returns$CAR > 0), n = nrow(df_returns), p = 0.5)
 wilcox_test_result <- wilcox.test(df_returns$CAR, mu = 0)
 
-## 결과 출력
+# 결과 출력
 list(
     T_Test = t_test_result,
     Sign_Test = sign_test_result,
@@ -46660,11 +45627,9 @@ list(
 )
 ```
 
-
 ### 사건 연구의 표본
 
 사건 연구는 다른 실증 분야에 비해 상대적으로 적은 수의 표본으로도 의미 있는 결과를 도출하는 경우가 많다. markovitch2008findings 는 71개 사건을, wiles2012effect 는 572개 인수 발표를, borah2014make 는 3,552개 사건을 다루었다. 핵심은 사건 연구의 신호 강도가 단순한 관측치 수($N$)보다는 정상 수익률 변동 대비 사건 기간의 선명성에서 나온다는 점이다.
-
 
 ### 사건 연구의 교란 요인
 
@@ -46681,11 +45646,9 @@ mcwilliams1997event 는 주요 사건 전후 2일 기간 내에 다른 주요 �
 
 교란 사건을 식별하기 위해 Capital IQ의 Key Developments 데이터베이스가 널리 사용된다.
 
-
 #### 교란된 관측치를 제외해야 하는가?
 
-sorescu 은 3일 단기 사건 기간에서 교란 사건이 있는 표본과 제외한 표본 간의 차이가 통계적으로 유의하지 않음을 발견했다. 연구자가 자의적으로 사건을 제외하면 선택 편향이 발생할 수 있고 통계적 검정력이 감소할 수 있으므로, 단기 사건 연구에서 무차별적인 제외는 반드시 필요하지 않을 수 있다.
-
+sorescu 은 3일 단기 사건 기간에서 교란 사건이 있는 표본과 제외한 표본 간의 차이가 통계적으로 유의하지 않음을 발견했다. 연구자가 자의적으로 사건을 제외하면 선택 편향이 발생할 수 있고 통계적 검정력이 감소할 수 있으므로 단기 사건 연구에서 무차별적인 제외는 반드시 필요하지 않을 수 있다.
 
 #### 시뮬레이션 연구: 상관 사건과 비상관 사건을 제외해야 하는가?
 
@@ -46791,23 +45754,19 @@ ggplot(results, aes(x = factor(Scenario, levels = Scenario), y = MeanEffect, ymi
 
 시뮬레이션 결과가 보여주듯이 상관 사건의 포함은 관심 사건 추정에 미미한 영향만을 미치며 오히려 이를 제외할 때 검정력이 감소한다. 반면 무관한 사건을 과도하게 제외할 경우 표본이 급격히 줄어 참된 효과를 올바르게 식별하기 어려워진다.
 
-
 ### 사건 연구의 편향
 
 #### 시점 편향: 서로 다른 시장 마감 시각
 
 표본 내 기업들이 서로 다른 시간대의 거래소에서 거래될 때 "사건 당일"의 개념이 모호해진다 (campbell1998econometrics). 뉴욕 시간 오후 4시 마감가와 도쿄 시간 오후 4시 마감가는 서로 다른 정보 집합을 반영하기 때문이다. 가능한 경우 동기화된 마감 가격이나 일중 틱 데이터를 사용하고 주 거래소를 기준으로 사건 기간을 명확히 설정해야 한다.
 
-
-#### 일중 및 고빈도 사건 연구 
+#### 일중 및 고빈도 사건 연구
 
 고빈도 거래소 데이터(TAQ)와 초/분 단위 타임스탬프 뉴스 피드(Bloomberg, RavenPack 등)의 발달로 일중(intraday) 사건 연구가 확산되었다. 사건 기간이 며칠에서 몇 분으로 단축되어 다른 뉴스에 의한 오염을 크게 줄일 수 있다 (andersen2003micro; lucca2015prefomc; boehmer2021tracking). 또한 NLP 기반 텍스트 분석을 활용하여 가격 변동을 특정 뉴스 콘텐츠에 정확히 귀속시키는 연구도 활발하다 (boudoukh2019information).
-
 
 #### 누적 비정상 수익률의 상향 편향
 
 호가 스프레드(bid-ask bounce)와 유동성 제약으로 인해 거래 가격의 미세구조 잡음이 발생하며 이를 다일 사건 기간에 걸쳐 누적하면 누적 비정상 수익률(CAR)에 상향 편향이 발생할 수 있다. 거래량가중평균가격(VWAP)이나 호가 중간값을 사용하거나 미세구조 교정 표준오차를 적용하여 이를 완화한다.
-
 
 #### 횡단면 의존성 편향
 
@@ -46824,7 +45783,7 @@ df_returns <- data.frame(
     abnormal_return = rnorm(1000, mean = 0.02, sd = 0.05)
 )
 
-## 군집 표준오차를 이용한 횡단면 의존성 조정
+# 군집 표준오차를 이용한 횡단면 의존성 조정
 model <- lm(abnormal_return ~ 1, data = df_returns)
 coeftest(model, vcov = vcovCL(model, cluster = ~event_id))
 ```
@@ -46877,8 +45836,7 @@ matched_data <- match.data(match_model)
 
 3. 전환 회귀 모형 (Switching Regression): 선택 메커니즘과 두 체제(사건 대 비사건)를 결합하여 미관측 이질성을 통제한다 (cao2013wedded).
 
-
-### CAR은 가치 창출을 측정하는가? M&A의 증거 
+### CAR은 가치 창출을 측정하는가? M&A의 증거
 
 CAR이 사건 발표 시점의 시장 평가를 측정한다는 점과 그것이 실제 *사후 가치 창출*을 추적하는가는 별개의 문제다. 기업 인수합병(M&A) 실증 연구는 단기 CAR과 장기 사후 성과 간의 괴리를 명확히 보여준다.
 
@@ -46890,7 +45848,7 @@ CAR이 사건 발표 시점의 시장 평가를 측정한다는 점과 그것이
 
 bendavid2026missing 은 대규모 미국 M&A 표본을 바탕으로 인수 발표 시점의 CAR이 사후 영업 성과 변화, 영업권 상각 및 손상, 자산 매각, 장기 생존 여부 등 사후 가치 창출 지표들과 사실상 무관함을 입증했다. 발표 시점의 CAR은 거래 자체에 대한 정보보다는 발표 당일에 함께 전달된 인수 기업 자체에 관한 뉴스에 의해 크게 좌우되기 때문이다 (golubov2015extraordinary).
 
-#### 공개 자료를 이용한 재현 
+#### 공개 자료를 이용한 재현
 
 2005년부터 2018년 사이의 대형 미국 인수합병 19건을 대상으로 3일 발표 CAR과 3년 장기 BHAR 간의 관계를 분석한다.
 
@@ -46963,7 +45921,6 @@ cat(sprintf(
 2. 사건 발표 시점에 기업 고유의 다른 정보가 대거 번들링되어 발표되는 모든 사건(실적 발표, 대형 제품 출시 등)에 동일한 주의가 요구된다.
 3. 장기 및 사후 측정치는 단순한 강건성 점검이 아니라 실질적으로 다른 경제적 대상을 포착한다.
 
-
 ### 장기 사건 연구
 
 장기 사건 연구는 기업 사건이 주가에 미치는 장기적 영향(보통 12개월에서 60개월)을 분석한다 (loughran1995new; brav1997myth).
@@ -46982,7 +45939,7 @@ SAR <- sar(event = demo_returns$EON, control = demo_returns$RWE, logret = FALSE)
 mean(SAR)
 ```
 
-#### 매수 후 보유 비정상 수익률 
+#### 매수 후 보유 비정상 수익률
 
 BHAR은 사건 기업 주식을 매수하고 유사한 벤치마크 기업 포트폴리오를 공매도하는 전략의 수익률을 측정한다 (loughran1995new; barber1997firm; lyon1999improved).
 
@@ -47011,8 +45968,7 @@ WRDS 장기 사건 연구 도구의 주요 파라미터(표 46):
 | MINWIN | 연구에 포함되기 위해 사건 후 거래되어야 하는 최소 개월 수 |
 | MAXWIN | 사건 연구에서 고려되는 최대 개월 수 |
 | MONTH | BHAR 계산을 위한 사건 기간 길이 (예: 12, 24, 36개월) |
-: WRDS 장기 사건 연구 파라미터. 
-
+: WRDS 장기 사건 연구 파라미터.
 
 #### 장기 누적 비정상 수익률
 
@@ -47030,7 +45986,7 @@ $$
 | 수익률 집계 | 산술적 | 기하학적 (복리) |
 | 주요 문제 | 분산 표류 (Variance drift) | 리밸런싱 편향 |
 | 적합한 용도 | 주가 성과의 점진적 변화 식별 | 복리 효과 포착 |
-: 장기 누적 비정상 수익률(LCAR) 대 매수 후 보유 비정상 수익률(BHAR). 
+: 장기 누적 비정상 수익률(LCAR) 대 매수 후 보유 비정상 수익률(BHAR).
 
 그림은 60개월 동안 50개 기업의 시뮬레이션된 LCAR 궤적을 보여준다.
 
@@ -47062,7 +46018,7 @@ ggplot(LCAR_df, aes(x = Month, y = LCAR, group = Firm)) +
     )
 ```
 
-#### 달력시간 포트폴리오 비정상 수익률 
+#### 달력시간 포트폴리오 비정상 수익률
 
 CTAR(Jensen's Alpha 접근법)은 사건 기업들을 달력 시점별 포트폴리오로 묶어 분석함으로써 횡단면 의존성을 통제한다 (wiles2010stock).
 
@@ -47074,10 +46030,9 @@ CTAR(Jensen's Alpha 접근법)은 사건 기업들을 달력 시점별 포트폴
 
 한계: 개별 종목 간 이질성을 포착하지 못하며 상대적으로 통계적 검정력이 낮을 수 있다 (loughran2000uniformly).
 
-#### 장기 추론의 현대적 쟁점 
+#### 장기 추론의 현대적 쟁점
 
 bessembinder2018do, bessembinder2023long 은 장기 개별 주식 수익률이 극단적인 양의 왜도(skewness)를 가짐을 입증했다. 대부분의 주식이 국채 금리를 하회하며 소수의 초대형 승자가 전체 부의 창출을 견인한다. 따라서 장기 BHAR의 표준 t-검정은 왜곡되기 쉬우며 붓스트랩 추론과 중위수/백분위수 보고가 필수적이다. 또한 bessembinder2019characteristic 은 회귀 적합 특성 기반 벤치마크(크기, BM, 모멘텀, 수익성, 투자 매칭)가 요인 모형보다 우수한 성능을 보임을 제시했다.
-
 
 ### 집계
 
@@ -47093,7 +46048,6 @@ bessembinder2018do, bessembinder2023long 은 장기 개별 주식 수익률이 �
 #### 통계적 검정
 
 t-검정, Patell 검정, 부호 검정, Wilcoxon 검정, Corrado 순위 검정 등을 적용한다.
-
 
 ### 사건 효과의 이질성
 
@@ -47123,8 +46077,7 @@ $$
 14. 시장 규모: 시장 규모가 클수록 분산 투자로 인해 효과 둔화.
 15. 마케팅 역량: 장기적 브랜드 및 매출 성장 견인력.
 
-
-### 기대수익률 계산 
+### 기대수익률 계산
 
 #### 기대수익률의 통계적 모형
 
@@ -47195,7 +46148,6 @@ $$
 
 비선형 요인 노출을 포착하기 위해 페널티 회귀, 랜덤 포레스트, 부스팅, 신경망 등을 활용한 기대수익률 모형 (gu2020empirical).
 
-
 #### 기대수익률의 경제학적 모형
 
 ##### 자본자산가격결정모형
@@ -47230,8 +46182,7 @@ $$
 | 행동 요인 | 투자자 과민/과소반응 | 시장 + PEAD + FIN | 마케팅/경영 행동 가설 |
 | 특성 기반 벤치마크 | 특성 일치 | 매칭 포트폴리오 | 장기 연구, 강건성 검정 |
 | 머신러닝 모형 | 비선형 고차원 예측 | 앙상블/벌점화 선택 요인 | 소형/비유동 주식 |
-: 사건 연구를 위한 기대수익률 모형 비교. 
-
+: 사건 연구를 위한 기대수익률 모형 비교.
 
 ### 사건 연구의 적용
 
@@ -47258,10 +46209,10 @@ $$
 | `eventstudy` | Python | 시장 모형, 상수 평균, FF 비정상 수익률 계산 |
 | `eventstudy2` | Stata | Kaspereit의 유연한 사건 연구 명령어 |
 | `csdid`, `did_imputation` 등 | Stata | 최신 시차 DiD 추정량 Stata 포팅 |
-: 사건 연구 관련 소프트웨어 패키지. 
+: 사건 연구 관련 소프트웨어 패키지.
 
 ```r
-## 주요 R 패키지 설치
+# 주요 R 패키지 설치
 install.packages(
     c(
         "eventstudies",
@@ -47322,7 +46273,6 @@ Eventus 소프트웨어의 주요 설정:
 - 기본 사건 연구 및 횡단면 분석.
 - 100영업일 추정 기간(`ESTLEN = 100`) 및 주말/공휴일 대응 "autodate" 기능.
 
-
 ### 사건 연구에 대한 실무 지침
 
 1. 배경 서술과 교란 요인 감사: 통계적 기법보다 사건 기간 전후의 교란 뉴스 감사가 핵심이다.
@@ -47330,7 +46280,7 @@ Eventus 소프트웨어의 주요 설정:
 3. 기술적 해석과 인과적 해석의 구분: 효율적 시장 가설과 교란 부재가 보장될 때에만 인과적 해석이 가능하다.
 4. 가치 창출 평가를 위한 사후 지표 결합: M&A 등 번들링 뉴스가 많은 사건에서는 CAR과 함께 사후 영업 성과, 자산 손상 등 실질 지표를 병행 보고한다.
 
-### 계량경제학적 사건 연구 설계 
+### 계량경제학적 사건 연구 설계
 
 현대 응용경제학에서 "사건 연구"라는 용어는 금융 사건 연구뿐만 아니라 패널 데이터에서 처치 시점 전후의 동적 효과를 추적하는 동적 이중차분법(Dynamic DiD) 회귀를 의미하기도 한다.
 
@@ -47347,7 +46297,7 @@ Eventus 소프트웨어의 주요 설정:
 | 반사실 | 시장/요인 모형의 예측 수익률 | 동일 시점의 미처치 또는 미도입 단위 |
 | 처치 시점 | 모든 기업에 단일 달력 날짜 | 시차 도입: 단위별로 처치 시점 $g_i$ 상이 |
 | 추론 목표 | 시장이 사건을 가격에 선반영했는가? | 시간에 따른 처치 효과의 동적 경로는 어떠한가? |
-: 금융 사건 연구 대 계량경제학적 사건 연구 비교. 
+: 금융 사건 연구 대 계량경제학적 사건 연구 비교.
 
 #### 표준 사건 연구 회귀
 
@@ -47421,7 +46371,7 @@ sa_fit <- feols(
     cluster = ~ id
 )
 
-## iplot(sa_fit)
+# iplot(sa_fit)
 ```
 
 #### 상호 참조와 범위
@@ -47432,13 +46382,12 @@ sa_fit <- feols(
 <!-- Chapter: 34-instrumental_var.Rmd -->
 <!-- ========================================= -->
 
-
-## 도구변수 
+## 도구변수
 
 많은 실증적 상황에서 설명변수 $X$가 결과변수 $Y$에 미치는 인과효과를 추정하고자 한다. 흔히 출발점으로 삼는 것은 [Ordinary Least Squares] 회귀이다.
 
-$$ 
-Y = \beta_0 + \beta_1 X + \varepsilon. 
+$$
+Y = \beta_0 + \beta_1 X + \varepsilon.
 $$
 
 OLS가 $\beta_1$의 불편하고 일치적인 추정량을 제공하려면 설명변수 $X$가 *외생성 조건(exogeneity condition)*을 만족해야 한다.
@@ -47510,7 +46459,6 @@ While IVs can provide a solution to endogeneity, the practical difficulties clus
 - Invalid instruments more broadly. Even when the first stage is strong and the instrument has not been used elsewhere, it can fail the exogeneity assumption for institution-specific reasons that the analyst missed. The best safeguard is a careful institutional argument paired with placebo and balance tests: an instrument that predicts pre-treatment outcomes or covariates that should be unaffected by it is an instrument that has not survived scrutiny.
 
 - Interpretation mistakes. Even when everything else is correct, the IV result identifies only the effect for the marginal units whose treatment status is shifted by the instrument. A policy that rolls out a treatment to a different subpopulation will not, in general, have the LATE-implied effect. Reporting the estimand explicitly, distinguishing it from the ATE and from the ATT, and discussing the share of compliers in the sample are the disciplines that keep the interpretation honest.
-
 
 ### 도구변수의 기본 틀
 
@@ -47611,7 +46559,7 @@ $$ E[Y_i |Z_i = 1 ] - E[Y_i|Z_i = 0] = E[Y_i (D_{1i}, Z_i = 1) - Y_i (D_{0i} , Z
 
 This is also known as the existence of the instrument assumption (imbens1994identification). The instrument should only affect $Y_i$ through $D_i$ (i.e., the treatment $D_i$ fully mediates the effect of $Z_i$ on $Y_i$):
 
-$$ 
+$$
 \begin{aligned}
 Y_{1i} &= Y_i (1,1) = Y_i (1,0)\\
 Y_{0i} &= Y_i (0,1) = Y_i (0,0)
@@ -47668,7 +46616,7 @@ IV only identifies treatment effects for switchers (compliers); Table표 51 defi
 | Switchers | Compliers | $D_{1i} > D_{0i}$ (take treatment if $Z_i = 1$, not if $Z_i = 0$) |
 | Non-switchers | Always-Takers | $D_{1i} = D_{0i} = 1$ (always take treatment) |
 | Non-switchers | Never-Takers | $D_{1i} = D_{0i} = 0$ (never take treatment) |
-: Compliance types in IV: switchers (compliers) versus non-switchers (always- and never-takers). 
+: Compliance types in IV: switchers (compliers) versus non-switchers (always- and never-takers).
 
 - IV estimates nothing for always-takers and never-takers since their treatment status is unaffected by $Z_i$ (Similar to the fixed-effects models).
 
@@ -47731,12 +46679,12 @@ wald_late <- function(df) {
 df1 <- simulate_binary_iv()
 w1  <- wald_late(df1)
 
-## 2SLS with intercept only
+# 2SLS with intercept only
 stage1     <- lm(D ~ Z, data = df1)
 df1$Dhat   <- fitted(stage1)
 beta_2sls  <- coef(lm(Y ~ Dhat, data = df1))[["Dhat"]]
 
-## Wrong "complier share" = Pr(D = 1 | Z = 1)
+# Wrong "complier share" = Pr(D = 1 | Z = 1)
 takeup_assigned <- mean(df1$D[df1$Z == 1])
 late_wrong      <- w1$ITT_Y / takeup_assigned
 
@@ -47799,7 +46747,7 @@ fs2 <- lm(D ~ Z + X, data = df2)
 df2$Dhat   <- fitted(fs2)
 beta_2sls_X <- coef(lm(Y ~ Dhat + X, data = df2))[["Dhat"]]
 
-## Residualized Wald
+# Residualized Wald
 residualize <- function(v, Xmat) {
     fit <- lm.fit(x = Xmat, y = v)
     v - Xmat %*% fit$coefficients
@@ -47842,10 +46790,9 @@ $$
 
 The widely-cited shortcut $\mathrm{SE}(\hat\beta) \approx \mathrm{SE}(\hat\pi) / |\hat\gamma|$ drops the second and third terms. It is reasonable when the first stage is precisely estimated and well away from zero. It can be misleading when instruments are weak; with weak instruments, use weak-instrument-robust inference instead.
 
+### 추정
 
-### 추정 
-
-#### 2단계 최소제곱 추정 
+#### 2단계 최소제곱 추정
 
 Two-Stage Least Squares (2SLS) is the most widely used IV estimator. It's a special case of [IV-GMM]. Consider the structural equation:
 
@@ -47882,7 +46829,7 @@ set.seed(2)
 base$x_inst_2 = 0.2 * base$y + 0.2 * base$x_endo_1 + rnorm(150, sd = 0.5)
 base$x_endo_2 = 0.2 * base$y - 0.2 * base$x_inst_1 + rnorm(150, sd = 0.5)
 
-## IV Estimation
+# IV Estimation
 est_iv = feols(y ~ x1 | x_endo_1 + x_endo_2 ~ x_inst_1 + x_inst_2, base)
 summary(est_iv)
 ```
@@ -47899,7 +46846,7 @@ fitstat(est_iv, type = c("n", "f", "ivf", "ivf1", "ivf2", "ivwald", "cd"))
 To set default printing
 
 ```r
-## always add second-stage Wald test
+# always add second-stage Wald test
 setFixest_print(fitstat = ~ . + ivwald2)
 est_iv
 ```
@@ -47907,17 +46854,17 @@ est_iv
 To see results from different stages
 
 ```r
-## first-stage
+# first-stage
 summary(est_iv, stage = 1)
 
-## second-stage
+# second-stage
 summary(est_iv, stage = 2)
 
-## both stages
+# both stages
 etable(summary(est_iv, stage = 1:2), fitstat = ~ . + ivfall + ivwaldall.p)
 etable(summary(est_iv, stage = 2:1), fitstat = ~ . + ivfall + ivwaldall.p)
-## .p means p-value, not statistic
-## `all` means IV only
+# .p means p-value, not statistic
+# `all` means IV only
 ```
 
 #### IV-GMM
@@ -47952,7 +46899,6 @@ $$
 
 GMM estimates $\beta$ by minimizing a quadratic function of these sample moments.
 
-
 ##### IV 및 GMM 추정량
 
 1. Exactly Identified Case ($l = k$)
@@ -47983,7 +46929,6 @@ $$
 $$
 
 However, 2SLS does not optimally weight the instruments when $l > k$. The IV-GMM approach resolves this issue.
-
 
 ##### IV-GMM 추정
 
@@ -48021,7 +46966,6 @@ When $\Omega$ satisfies standard assumptions:
 
 Then, the IV-GMM estimator simplifies to the standard IV (or 2SLS) estimator.
 
-
 Comparison of 2SLS and IV-GMM is summarised in Tabletbl-iv-2sls-vs-gmm.
 
 | Feature | 2SLS | IV-GMM |
@@ -48030,7 +46974,7 @@ Comparison of 2SLS and IV-GMM is summarised in Tabletbl-iv-2sls-vs-gmm.
 | Weighting | No weighting applied | Weights instruments for efficiency |
 | Efficiency | Suboptimal in overidentified cases | Efficient when $W = S^$ |
 | Overidentification test | Not available | Uses Hansen's $J$-test (overid test) |
-: 2SLS versus IV-GMM along instrument usage, weighting, efficiency, and overidentification testing. 
+: 2SLS versus IV-GMM along instrument usage, weighting, efficiency, and overidentification testing.
 
 Key Takeaways:
 
@@ -48039,14 +46983,13 @@ Key Takeaways:
 - IV-GMM improves efficiency by optimally weighting the moment conditions.
 
 ```r
-## Standard approach
+# Standard approach
 
 library(gmm)
 gmm_model <- gmm(y ~ x1, ~ x_inst_1 + x_inst_2, data = base)
 summary(gmm_model)
 
 ```
-
 
 ##### 과식별 검정: Hansen의 $J$-통계량
 
@@ -48057,7 +47000,6 @@ J = N \bar{g}(\hat{\beta}_{GMM})' \hat{S}^ \bar{g} (\hat{\beta}_{GMM}),
 $$
 
 which follows a $\chi^2$ distribution with degrees of freedom equal to the number of overidentifying restrictions ($l - k$). A significant $J$-statistic suggests that the instruments may not be valid.
-
 
 ##### 군집 강건 표준오차
 
@@ -48081,14 +47023,13 @@ where:
 
 Using this robust weighting matrix, we compute a clustered GMM estimator that remains consistent and improves inference when clustering is present.
 
-
 ```r
-## Load required packages
+# Load required packages
 library(gmm)
 library(dplyr)
 library(MASS)  # For generalized inverse if needed
 
-## General IV-GMM function with clustering
+# General IV-GMM function with clustering
 gmmcl <- function(formula, instruments, data, cluster_var, lambda = 1e-6) {
   
 # Ensure cluster_var exists in data
@@ -48147,7 +47088,7 @@ gmmcl <- function(formula, instruments, data, cluster_var, lambda = 1e-6) {
   return(final_gmm)
 }
 
-## Example: Simulated Data for IV-GMM with Clustering
+# Example: Simulated Data for IV-GMM with Clustering
 set.seed(123)
 n <- 200   # Total observations
 C <- 50    # Number of clusters
@@ -48161,18 +47102,17 @@ data <- data.frame(
 data$x1 <- data$z1 + data$z2 + rnorm(n)  # Endogenous regressor
 data$y1 <- data$x1 + rnorm(n)            # Outcome variable
 
-## Run standard IV-GMM (without clustering)
+# Run standard IV-GMM (without clustering)
 gmm_results_standard <- gmm(y1 ~ x1, ~ z1 + z2, data = data)
 
-## Run IV-GMM with clustering
+# Run IV-GMM with clustering
 gmm_results_clustered <- gmmcl(y1 ~ x1, ~ z1 + z2, data = data, cluster_var = "cluster")
 
-## Display results for comparison
+# Display results for comparison
 summary(gmm_results_standard)
 summary(gmm_results_clustered)
 
 ```
-
 
 #### 제한정보 최대우도
 
@@ -48202,8 +47142,7 @@ summary(jive_model)
 
 ```
 
-
-#### 통제함수 접근법 
+#### 통제함수 접근법
 
 The Control Function (CF) approach, also known as two-stage residual inclusion (2SRI), is a method used to address endogeneity in regression models. This approach is particularly suited for models with nonadditive errors, such as discrete choice models or cases where both the endogenous variable and the outcome are binary.
 
@@ -48219,11 +47158,11 @@ The control function approach is particularly useful in:
 The general model setup is:
 
 $$
-Y = g(X) + U 
+Y = g(X) + U
 $$
 
 $$
-X = \pi(Z) + V 
+X = \pi(Z) + V
 $$
 
 with the key assumptions:
@@ -48288,31 +47227,31 @@ library(fixest)
 library(tidyverse)
 library(modelsummary)
 
-## Set the seed for reproducibility
+# Set the seed for reproducibility
 set.seed(123)
 n = 1000
-## Generate the exogenous variable from a normal distribution
+# Generate the exogenous variable from a normal distribution
 exogenous <- rnorm(n, mean = 5, sd = 1)
 
-## Generate the omitted variable as a function of the exogenous variable
+# Generate the omitted variable as a function of the exogenous variable
 omitted <- rnorm(n, mean = 2, sd = 1)
 
-## 생략 변수와 외생 변수의 함수로 내생 변수 생성
+# 생략 변수와 외생 변수의 함수로 내생 변수 생성
 endogenous <- 5 * omitted + 2 * exogenous + rnorm(n, mean = 0, sd = 1)
 
-## 비선형 내생 변수
+# 비선형 내생 변수
 endogenous_nonlinear <- 5 * omitted^2 + 2 * exogenous + rnorm(100, mean = 0, sd = 1)
 
 unrelated <- rexp(n, rate = 1)
 
-## 내생 변수와 생략 변수의 함수로 반응 변수 생성
+# 내생 변수와 생략 변수의 함수로 반응 변수 생성
 response <- 4 +  3 * endogenous + 6 * omitted + rnorm(n, mean = 0, sd = 1)
 
 response_nonlinear <- 4 +  3 * endogenous_nonlinear + 6 * omitted + rnorm(n, mean = 0, sd = 1)
 
 response_nonlinear_para <- 4 +  3 * endogenous ^ 2 + 6 * omitted + rnorm(n, mean = 0, sd = 1)
 
-## 변수들을 데이터 프레임으로 결합
+# 변수들을 데이터 프레임으로 결합
 my_data <-
     data.frame(
         exogenous,
@@ -48341,7 +47280,7 @@ etable(
 모수에 대해 선형이고 내생 변수에 대해 선형인 경우. 아래 출력은 선형 모형에 대해 수동 2단계 및 통제 함수 추정치를 나란히 보고한다.
 
 ```r
-## 수동 2SLS
+# 수동 2SLS
 first_stage = lm(endogenous ~ exogenous, data = my_data)
 new_data = cbind(my_data, new_endogenous = predict(first_stage, my_data))
 second_stage = lm(response ~ new_endogenous, data = new_data)
@@ -48357,7 +47296,7 @@ modelsummary(list(second_stage, second_stage_cf))
 내생 변수에 대해 비선형인 경우. 아래 출력은 내생 설명변수가 결과 방정식에 비선형으로 들어갈 때의 수동 2단계 및 통제 함수 추정치를 보고한다.
 
 ```r
-## 2SLS
+# 2SLS
 first_stage = lm(endogenous_nonlinear ~ exogenous, data = my_data)
 
 new_data = cbind(my_data, new_endogenous_nonlinear = predict(first_stage, my_data))
@@ -48374,7 +47313,7 @@ modelsummary(list(second_stage, second_stage_cf))
 모수에 대해 비선형인 경우. 아래 출력은 구조 방정식이 모수에 대해 비선형일 때의 수동 2단계 및 통제 함수 추정치를 보고한다.
 
 ```r
-## 2SLS
+# 2SLS
 first_stage = lm(endogenous ~ exogenous, data = my_data)
 
 new_data = cbind(my_data, new_endogenous = predict(first_stage, my_data))
@@ -48396,7 +47335,6 @@ Fuller는 편향 감소를 위해 LIML을 조정한다.
 fuller_model = ivreg(y ~ x_endo_1 | x_inst_1, data = base, method = "fuller", k = 1)
 summary(fuller_model)
 ```
-
 
 ### IV 추정량의 점근적 성질
 
@@ -48431,7 +47369,7 @@ $$
 
 여기서 $P_Z = Z (Z'Z)^ Z'$는 $Z$의 열 공간으로의 사영 행렬(projection matrix)이다.
 
-#### 일치성 
+#### 일치성
 
 $n \to \infty$일 때 $\hat{\beta}_{IV}$가 일치(consistent)하기 위해 다음 조건들이 성립해야 한다.
 
@@ -48506,10 +47444,9 @@ $$
 | 유한 2차 적률 | $\mathbb{E}[\lVert Z \rVert^2] < \infty$ 등 | LLN 및 CLT 적용성 |
 | 동분산성 (선택사항) | $\mathbb{E}[u u' \mid Z] = \sigma^2 I$ | 분산 공식 단순화 |
 | 최적 가중 | GMM에서 $W = \Omega^$ | 점근적 효율성 |
-: IV 및 GMM 식별과 추론을 위한 조건 요약. 
+: IV 및 GMM 식별과 추론을 위한 조건 요약.
 
-
-### 추론 
+### 추론
 
 도구변수가 약할 때 표준 t-비율 방법과 신뢰구간은 심각한 왜곡을 겪을 수 있다 (staiger1997instrumental; dufour1997some).
 
@@ -48525,8 +47462,7 @@ $$
 
 1단계 F-통계량에 대한 $F > 10$ 경험법칙은 지나치게 단순하다. staiger1997instrumental 에 따르면 $F > 16.38$에서도 명목 95% 신뢰구간의 실제 포함확률이 85%에 불과할 수 있다.
 
-
-#### 약한 도구변수 문제 
+#### 약한 도구변수 문제
 
 조정된 Anderson-Rubin (AR) 검정 통계량:
 
@@ -48543,8 +47479,7 @@ $$
 | 최악의 경우 | $\pi = 0$, $\lvert\rho\rvert = 1$ | $\hat{\beta} \pm 1. \times SE$ 실패; 1종 오류율 100% |
 | 최선의 경우 | $\rho = 0$ (내생성 부재) 또는 매우 큰 $\hat{f}$ | 표준 추론 유효; 올바른 신뢰구간 포함확률 |
 | 중간 경우 | 적건한 $\pi$, $\rho$, $F$ | 표준 추론 위험; 포함확률과 오류율이 중간에 위치 |
-: 도구변수 강도 및 내생성에 따른 표준 IV 추론 품질. 
-
+: 도구변수 강도 및 내생성에 따른 표준 IV 추론 품질.
 
 #### 타당한 추론을 위한 해법과 접근법
 
@@ -48554,8 +47489,7 @@ $$
  - tF 절차 (lee2022valid): 1단계 F-통계량을 반영하여 t-통계량과 표준오차를 부드럽게 조정.
  - Andrews-Kolesár (AK) 절차 (angrist2024one): 1단계 부호 선별을 통한 편향 축소.
 
-
-#### Anderson-Rubin 접근법 
+#### Anderson-Rubin 접근법
 
 anderson1949estimation 에 의해 제안된 Anderson-Rubin (AR) 검정은 잔차 $Y - \beta_0 X$에 대해 도구변수 $Z$가 설명력을 갖는지 직접 평가한다.
 
@@ -48582,12 +47516,12 @@ $$
 | 이분산 오차 | 일반화 AR 검정 유효; 강건 분산 사용 | (stock2000gmm) |
 | 군집 또는 자기상관 오차 | 군집 강건 및 HAC 분산 추정치 적용 가능 | (moreira2019optimal) |
 | 동분산 하 최적성 | 불변 검정 중 2종 오류 최소화 | (andrews2006optimal; moreira2009tests) |
-: 오차 구조별 Anderson-Rubin 검정의 타당성. 
+: 오차 구조별 Anderson-Rubin 검정의 타당성.
 
 ```r
 library(ivDiag)
 
-## AR 검정 (약한 도구변수에 강건)
+# AR 검정 (약한 도구변수에 강건)
 ivDiag::AR_test(
     data = rueda,
     Y = "e_vote_buying",
@@ -48612,8 +47546,7 @@ g$AR
 ivDiag::plot_coef(g)
 ```
 
-
-#### tF 절차 
+#### tF 절차
 
 lee2022valid 는 단일 식별 IV 모형을 위해 tF 절차를 도입했다. 가설 검정을 역전시켜 신뢰집합을 구성하는 AR 검정과 달리, tF 절차는 표준오차를 1단계 F-통계량에 따라 직접 조정한다.
 
@@ -48626,7 +47559,7 @@ lee2022valid 는 단일 식별 IV 모형을 위해 tF 절차를 도입했다. �
 | 구간 길이 | 중간 수준의 $F$에서 더 길어지는 경향 | $F > 3.84$에서 일반적으로 AR보다 짧음 |
 | 해석의 용이성 | 검정 역전 필요; 덜 직관적 | t 기반 표준오차 직접 조정; 직관적 |
 | 계산의 단순성 | 중간 수준 (검정 역전) | 단순 (표준오차에 승수 조정) |
-: 단일 식별 IV에서 Anderson-Rubin 검정과 tF 절차의 비교. 
+: 단일 식별 IV에서 Anderson-Rubin 검정과 tF 절차의 비교.
 
 tF 절차의 장점:
 
@@ -48671,17 +47604,16 @@ se_of_interest <-
     res_est_iv[res_est_iv$rowname == "fit_x_endo_1", "Std. Error"]
 fstat_1st <- fitstat(est_iv, type = "ivf1")[[1]]$stat
 
-## 1단계 F-통계량 기반 tF 신뢰구간
+# 1단계 F-통계량 기반 tF 신뢰구간
 tF(coef = coef_of_interest, se = se_of_interest, Fstat = fstat_1st) |> 
     causalverse::nice_tab(5)
 
-## F = 2로 가정한 경우의 tF 조정
+# F = 2로 가정한 경우의 tF 조정
 tF(coef = coef_of_interest, se = se_of_interest, Fstat = 2) |> 
     causalverse::nice_tab(5)
 ```
 
-
-#### AK 접근법 
+#### AK 접근법
 
 angrist2024one 은 단일 식별 IV 모형에서 전통적 추론의 유한표본 성질을 재평가했다.
 
@@ -48697,8 +47629,7 @@ angrist2024one 은 단일 식별 IV 모형에서 전통적 추론의 유한표�
 | AK 부호 선별 | 중위수 편향 절반 감소 | 명목 수준에 근접 | 유한 |
 | AR 검정 | 편향 없음 (역전 방식) | 정확함 | 무한대 가능 |
 | tF 절차 | 편향 조정됨 | 명목 수준에 근접 | AK보다 길어짐 (중간 $F$에서) |
-: AK 1단계 부호 선별, AR 검정, tF 절차 비교. 
-
+: AK 1단계 부호 선별, AR 검정, tF 절차 비교.
 
 ### 가정 검정
 
@@ -48714,7 +47645,7 @@ $$
 \beta_2 = \frac{Cov(Z, Y)}{Cov(Z, X_2)} = \frac{\rho}{\pi}
 $$
 
-#### 관련성 가정 
+#### 관련성 가정
 
 관련성 조건은 $Cov(Z, X_2) \ne 0$을 요구한다.
 
@@ -48722,11 +47653,11 @@ $$
 
 $Cov(Z, X_2) \ne 0$이더라도 그 관계가 약하면 유한표본에서 IV 추정량이 OLS 방향으로 편향되고 1종 오류율이 팽창한다.
 
-##### 1단계 F-통계량 
+##### 1단계 F-통계량
 
 1단계 회귀 $X_2 = Z \pi + X_1 \gamma + u$에서 귀무가설 $H_0: \pi = 0$에 대한 F-검정을 수행한다.
 
-##### Cragg-Donald 검정 
+##### Cragg-Donald 검정
 
 다수의 내생 설명변수가 존재할 때 1단계 도구변수들의 결합 유의성을 검정하는 통계량이다 (cragg1993testing).
 
@@ -48761,7 +47692,7 @@ stock_yogo_test(
 )
 ```
 
-##### Anderson-Rubin 검정 
+##### Anderson-Rubin 검정
 
 약한 도구변수에 강건한 구조 모수 $\beta$에 대한 검정이다 (anderson1949estimation).
 
@@ -48778,7 +47709,7 @@ library(ivmodel)
 ivmodel(Y = Y, D = X, Z = Z)
 ```
 
-##### Stock-Wright 검정 
+##### Stock-Wright 검정
 
 조건부 스코어 함수를 활용하여 약한 식별 하에서도 강건한 검정을 제공한다 (moreira2003conditional; stock2000gmm).
 
@@ -48802,7 +47733,7 @@ cat("Stock-Wright S-Statistic:", round(S_stat, 4), "\n")
 cat("p-value:", round(p_val, 4), "\n")
 ```
 
-##### Kleibergen-Paap rk 통계량 
+##### Kleibergen-Paap rk 통계량
 
 이분산성 또는 비-i.i.d. 오차 하에서 과소식별(underidentification)과 약한 식별을 검정하는 강건한 통계량이다.
 
@@ -48815,7 +47746,7 @@ cat("p-value:", round(p_val, 4), "\n")
 | 과소식별 검정 | 예 | 아니오 (약한 도구변수 검정) |
 | 자유도 | $k(m - k)$ | 가변적 ($k, m$에 의존) |
 | 실무적 적용성 | 실무에서 항상 선호됨 | 동분산 오차에만 한정 |
-: IV 식별 및 약한 도구변수 진단을 위한 Kleibergen-Paap rk 대 Cragg-Donald 통계량 비교. 
+: IV 식별 및 약한 도구변수 진단을 위한 Kleibergen-Paap rk 대 Cragg-Donald 통계량 비교.
 
 ```r
 library(sandwich)
@@ -48848,15 +47779,13 @@ summary(iv_model, diagnostics = TRUE)
 | Stock-Yogo | 편향/크기 왜곡 임계값 제공 | 2SLS 편향 및 왜곡 평가 | i.i.d. 오차 |
 | Anderson-Rubin | 구조 방정식 결합 유의성 검정 | 약한 IV 강건; $\beta_2$ 가설 검정 | 없음 (약한 IV 하 유효) |
 | Kleibergen-Paap rk | 일반화 Cragg-Donald 검정 | 이분산/군집 오차 하 강건 추론 | 이분산성 허용 |
-: 약한 도구변수 진단 검정 요약. 
-
+: 약한 도구변수 진단 검정 요약.
 
 #### 독립성(비교란성)
 
 $Z \perp \epsilon$: 도구변수 $Z$는 $X_2$를 통하는 경로 이외에 $Y$에 영향을 미치는 모든 요인과 독립이어야 한다.
 
-
-#### 단조성 가정 
+#### 단조성 가정
 
 국소 평균 처치 효과(LATE) 식별을 위해 반항자 부재(no defiers), 즉 모든 개체에 대해 $X_2(Z=1) \ge X_2(Z=0)$을 가정한다 (imbens1994identification).
 
@@ -48899,22 +47828,19 @@ cat("Group A 1단계 계수:", coef_A, "\n")
 cat("Group B 1단계 계수:", coef_B, "\n")
 ```
 
-
 #### 동질적 처리효과(선택 사항)
 
 개체 간 처치 효과가 일정하다고 가정하면 LATE가 전체 평균 처치 효과(ATE)와 일치한다.
 
-
-#### 선형성과 가법성 
+#### 선형성과 가법성
 
 모수에 대한 선형 모형 $Y = X \beta + \epsilon$을 상정한다.
-
 
 #### 도구변수 외생성(배제제약)
 
 $E[Z \epsilon] = 0$: 도구변수는 오직 처치변수 $X_2$를 통해서만 결과변수 $Y$에 영향을 미쳐야 한다.
 
-#### 외생성 가정 
+#### 외생성 가정
 
 $$
 \text{LATE} = \frac{\rho}{\phi} \implies \rho = \phi \times \text{LATE}
@@ -48984,7 +47910,6 @@ GMM 프레임워크에서 $J = mF \sim \chi^2_{m-k}$ 통계량을 이용하여 �
 
 동분산성 가정 하에서 2SLS에 적용되는 과식별 검정이다 (sargan1958estimation).
 
-
 과식별 제약에 대한 J-검정의 표준적 해석이 오해를 부르는 이유
 
 J-검정에서 귀무가설을 기각하지 못하는 것이 도구변수의 타당성을 "입증"하는 것은 아니다 (deaton2010instruments; parente2012cautionary).
@@ -49004,7 +47929,7 @@ J-검정에서 귀무가설을 기각하지 못하는 것이 도구변수의 타
 | "높은 p-값은 강한 타당성의 증거다." | 높은 p-값은 낮은 검정력으로 인해 위배를 탐지하지 못한 결과일 수 있다. |
 | "J-검정 기각 시 어떤 도구변수가 나쁜지 알 수 있다." | 기각은 모형 전반의 문제를 나타낼 뿐 특정 도구변수나 모형 오설정을 특정하지 않는다. |
 | "J-검정은 도구변수 타당화를 위한 이론을 대체한다." | J-검정은 보조적 도구일 뿐이며 외생성에 대한 실질적/이론적 정당화가 필수적이다. |
-: 과식별 J-검정에 대한 흔한 오해와 올바른 이해. 
+: 과식별 J-검정에 대한 흔한 오해와 올바른 이해.
 
 ```r
 library(AER)
@@ -49056,7 +47981,6 @@ iv_both <- ivreg(Y ~ X | Z1 + Z2, data = df)
 summary(iv_both, diagnostics = TRUE)
 ```
 
-
 ### IV 사용 시 주의사항
 
 #### IV에서 음의 $R^2$
@@ -49069,8 +47993,7 @@ $$
 
 2SLS의 잔차 제곱합($RSS$)이 총 제곱합($TSS$)보다 커지면 $R^2$는 음수가 된다. 이는 추정량의 오류가 아니라 특성이다.
 
-
-#### 다수 도구변수 편향 
+#### 다수 도구변수 편향
 
 도구변수의 수 $L$이 관측치 수 $n$에 비해 커지면($L/n \to \alpha > 0$) 2SLS 추정량은 OLS 방향으로 편향된다 (bekker1994alternative). 1단계 회귀가 잡음을 과적합(overfitting)하여 내생성이 2단계로 누출되기 때문이다.
 
@@ -49079,7 +48002,6 @@ $$
 1. 도구변수 선택: Lasso IV, 주성분 분석(PCA).
 2. 수축 추정량: 제한정보최대우도(LIML), 잭나이프 IV 추정량(JIVE).
 3. 도구변수 집계: 유사 도구변수들을 소수의 집계 변수로 결합.
-
 
 IV 추정에서의 이질적 효과
 
@@ -49109,8 +48031,7 @@ mogstad2024instrumental 등이 강조하는 순방향 설계(Forward Engineering
 | 해석 | 순응자에 대한 LATE | MTE 곡선 및 모든 평균 처치 효과 |
 | 데이터 요구사항 | 도구변수 + 결과변수 | 도구변수의 풍부한 변동 (연속형 등) |
 | 추정 복잡성 | 낮음 (2SLS) | 높음 (선택 메커니즘 모형화 필요) |
-: 이질적 효과 하에서 전통적 IV 대 한계 처치 효과(MTE) 접근법 비교. 
-
+: 이질적 효과 하에서 전통적 IV 대 한계 처치 효과(MTE) 접근법 비교.
 
 #### 0인 결과변수
 
@@ -49130,7 +48051,7 @@ $$
 \text{plim } \hat{\rho} = \sum_j w_j \cdot E[Y_j - Y_{j-1} \mid \text{Compliers at level } j]
 $$
 
-##### TSLS를 넘어서: 연속 처리에 대한 비모수 및 통제함수 IV 
+##### TSLS를 넘어서: 연속 처리에 대한 비모수 및 통제함수 IV
 
 선형 TSLS는 단일 기울기만을 산출하므로 용량-반응 곡선의 비선형성이나 한계 효과의 체감을 놓칠 수 있다. 현대 계량경제학은 다음을 제공한다.
 
@@ -49206,7 +48127,6 @@ curve(sin(x) + 0.3 * x, add = TRUE, col = "red")
 legend("topleft", legend = c("NPIV fit", "True g(d)"), col = c("black", "red"), lty = c(1, 1), bty = "n")
 ```
 
-
 #### 세계 석유시장에서의 세분화된 IV와 구조적 식별
 
 세분화된 도구변수(Granular Instrumental Variables; GIV)는 횡단면 평균으로부터의 미시적 이탈을 거시 경제 모수의 식별을 위한 외생적 변동으로 활용한다 (gabaix2024granular; baumeister2023full).
@@ -49225,7 +48145,6 @@ $$c_{jt} = \phi_{cj} p_t + \mathbf{b}_{cj}' \mathbf{x}_{t-1} + u_{cjt} + u_{\psi
 
 상관된 글로벌 충격을 처리하기 위해 요인 구조(공통 글로벌 요인, 부문 요인, 특이 충격)를 결합한 구조적 VAR 모형을 완전정보최대우도법(FIML)으로 추정한다.
 
-
 도구변수법과 매칭 방법은 컷오프나 패널 구조가 없을 때 관측 데이터에서 인과효과를 추정하는 대표적 방법이다(표 62).
 
 | 특징 | 도구변수 (IV) | 매칭 (Matching) |
@@ -49237,15 +48156,14 @@ $$c_{jt} = \phi_{cj} p_t + \mathbf{b}_{cj}' \mathbf{x}_{t-1} + u_{cjt} + u_{\psi
 | 가장 적합한 상황 | 명확한 외생적 처치 이동변수가 존재할 때 | 풍부한 공변량 세트가 존재할 때 |
 | 조용한 실패 모드 | 약한 1단계; 뒷문 경로를 통한 배제제약 위배 | 미관측 요인이 선택 주도; 불량한 중첩 |
 | 상호 관계 | 관측 공변량 매칭 후 잔여 내생성에 IV 결합 가능 | IV, DiD 등의 전처리 단계로 자주 활용 |
-: 도구변수법과 매칭 방법의 비교. 
+: 도구변수법과 매칭 방법의 비교.
 
 실무에서 두 방법은 종종 결합되어 사용된다. 공변량 매칭을 통해 공통 지지 집합을 확보한 후 매칭된 표본에서 IV를 적용하여 잔여 내생성을 교정하는 방식이다.
 
 <!-- Chapter: 34.05-iv-foundations.Rmd -->
 <!-- ========================================= -->
 
-
-## 계량경제학적 기초: 조건부 기댓값, 사영, 그리고 내생성 
+## 계량경제학적 기초: 조건부 기댓값, 사영, 그리고 내생성
 
 도구변수 추정의 세부 기법을 다루기 전에 전체 방법론의 토대가 되는 개념적 구조를 정립할 필요가 있다. 도구변수가 존재하는 이유는 단 하나다. 경제학자가 알고자 하는 모수가 통상최소제곱법(OLS)이 도출하는 모수와 일반적으로 일치하지 않기 때문이다. 이 주장을 엄밀하게 설명하려면 세 가지 요소가 필요하다. 첫째, 모수가 식별된다는 것이 무엇을 의미하는지에 대한 명확한 정의, 둘째, 조건부 기댓값 함수와 최소제곱법이 실제로 추정하는 선형 사영(Linear Projection) 간의 엄밀한 구분, 셋째, 이 둘이 괴리되는 원인들에 대한 체계적 정리다. 이 요소들이 갖추어지면 도구변수의 역할은 거의 기계적으로 도출된다. 이 절에서는 이러한 기초를 구축하고 도구변수 장에서 소개한 관련성, 외생성, 계수(rank) 조건과 연결한다. 설명은 angrist2009mostly 의 프레임워크와 hansen1982large 의 적률 기반 식별 체계를 따른다.
 
@@ -49331,9 +48249,9 @@ x <- runif(n, -2, 2)
 cef <- 1 + 0.8 * x + 0.5 * x^2          # 비선형 조건부 기댓값
 y <- cef + rnorm(n)                     # 평균 0인 노이즈 추가
 
-## (1, x)에 대한 결과변수의 사영
+# (1, x)에 대한 결과변수의 사영
 coef_outcome <- coef(lm(y ~ x))["x"]
-## (1, x)에 대한 조건부 기댓값의 사영
+# (1, x)에 대한 조건부 기댓값의 사영
 coef_cef <- coef(lm(cef ~ x))["x"]
 
 round(c(projection_on_Y = coef_outcome,
@@ -49437,12 +48355,10 @@ iv  <- cov(z, y) / cov(z, x)
 round(c(true = beta_true, ols = ols, iv = iv), 4)
 ```
 
-
 <!-- Chapter: 34.1-bartik-iv.Rmd -->
 <!-- ========================================= -->
 
-
-### 시프트-셰어 도구변수 
+### 시프트-셰어 도구변수
 
 bartik1991benefits 의 이름을 딴 시프트-셰어(Shift-Share) 도구변수(Bartik 도구변수)는 거시적 충격 벡터에 대한 개별 단위의 노출도가 사전에 결정된 "점유율(shares)"에 의해 매개된다는 아이디어를 활용한다. 전국 산업 성장률에 지역별 과거 산업 구성을 가중하여 지역 노동 수요를 분석하는 연구가 대표적이다 (blanchard1992regional; bound2000demand; card2001immigrant). 점유율이 충격 발생 전에 고정되므로 복합 도구변수는 충격에 따라 움직이면서도 지역 미관측 요인에 대해 외생성을 유지할 수 있다.
 
@@ -49510,7 +48426,7 @@ $$\hat\beta^{\text{SSIV}} = \frac{\sum_n s_n g_n \bar y_n^\perp}{\sum_n s_n g_n 
 
 ```r
 library(ShiftShareSE)
-## Autor-Dorn-Hanson 복제 데이터에 대한 SSIV 추정
+# Autor-Dorn-Hanson 복제 데이터에 대한 SSIV 추정
 adh_fit <- ivreg_ss(d_sh_empl ~ 1 | shock, X = IV, data = ADH$reg, W = ADH$W,
                      method = c("ehw", "akm", "akm0"))
 ```
@@ -49533,8 +48449,7 @@ knitr::kable(
 )
 ```
 
-
-#### 재중심화 도구변수 
+#### 재중심화 도구변수
 
 시장 접근성, 교통망 확장, 모의 수급 자격 점수 등 외생적 충격과 사전 특성을 수식으로 결합한 공식 도구변수(Formula instruments) $z_i = f_i(g, w)$에서 외생적 충격 $g$에 대한 노출도가 비무작위적일 때 생략 변수 편향이 발생한다 (borusyak2023nonrandom).
 
@@ -49553,12 +48468,10 @@ $$\tilde z_i = z_i - \mu_i$$
 
 중국 고속철도(HSR) 확장이 현 고용에 미치는 효과 및 2014년 메디케이드 확장 연구에서 RIV는 기존 모의 IV 대비 표준오차를 크게 줄이고 공간적/내트워크적 의존성 하에서도 강건한 추론을 제공한다 (borusyak2023nonrandom).
 
-
 <!-- Chapter: 34.2-examiner_design.Rmd -->
 <!-- ========================================= -->
 
-
-### 의사결정자 IV 
+### 의사결정자 IV
 
 심사관 설계(Examiner design), 판사 IV 설계(Judge IV design), 관대함 IV(Leniency IV)는 사건이나 개체에 판사나 심사관 등 의사결정자가 준무작위로 배정되는 제도를 활용하는 도구변수 전략이다 (kling2006incarceration; dobbie2018effects).
 
@@ -49618,12 +48531,10 @@ etable(ols, iv,
        fitstat = ~ n + r2 + ivf)
 ```
 
-
 <!-- Chapter: 34.4-proxy-var.Rmd -->
 <!-- ========================================= -->
 
-
-### 대리변수 
+### 대리변수
 
 브랜드 충성도, 능력, 투자자 심리 등 직접 관측할 수 없는 잠재변수 $X^*$ 대신 관측 가능한 대리변수 $X$를 활용한다.
 
@@ -49656,12 +48567,10 @@ summary(mod2)
 
 현대 역학 및 계량경제학에서는 미관측 교란을 탐지하기 위한 음성 대조군(Negative controls) (lipsitch2010negative)과, 처치 유도 대리변수 $Z$ 및 결과 유도 대리변수 $W$의 쌍을 통해 미관측 교란을 교정하는 근접 인과 추론(Proximal Causal Inference) (miao2018identifying; tchetgen2024proximal)으로 발전했다.
 
-
 <!-- Chapter: 34.5-binary-endogenous.Rmd -->
 <!-- ========================================= -->
 
-
-### 이항 내생 설명변수 
+### 이항 내생 설명변수
 
 내생 변수 $D_i \in \{0, 1\}$가 이항 변수인 경우 일반적인 통제 함수 접근법(잔차 대입법)은 정규성 및 독립성 가정이 성립하지 않아 직접 적용할 수 없다.
 
@@ -49693,7 +48602,7 @@ mroz <- Mroz87 %>%
     )
 working <- mroz %>% filter(lfp == 1, wage > 0)
 
-## 1. 연속형 결과 (로그 임금)
+# 1. 연속형 결과 (로그 임금)
 ols_fit <- lm(log(wage) ~ wc + exper + I(exper^2) + city, data = working)
 
 first_stage <- glm(wc ~ motheduc + fatheduc + exper + I(exper^2) + city,
@@ -49712,7 +48621,7 @@ modelsummary(
     gof_omit = "IC|Log|Adj"
 )
 
-## 3. 이항 결과 (노동시장 참여 lfp)
+# 3. 이항 결과 (노동시장 참여 lfp)
 biprobit_fit <- vglm(
     cbind(wc, lfp) ~ motheduc + fatheduc + kids + age + huswage,
     family = binom2.rho,
@@ -49726,17 +48635,14 @@ summary(biprobit_fit)
 <!-- Chapter: 35-matching-methods.Rmd -->
 <!-- ========================================= -->
 
-
-## 매칭 방법 
+## 매칭 방법
 
 매칭은 관측된 특성이 유사한 처치집단과 비교집단을 구성하여 잠재적인 편향의 원인을 제거하거나 최소화하는 전략이다. 이를 통해 두 집단의 결과에서 관측되는 차이를 다른 요인보다 처치 자체에 더 신뢰성 있게 귀속할 수 있다. 관찰연구에서는 특히 여러 처치 전 결과를 이용할 수 있을 때 선택 편향 문제를 다루기 위해 매칭을 이중차분법(DiD) 기법과 결합하는 경우가 많다.
-
 
 매칭은 다음과 같은 경우에 특히 유용하다.
 
 - 후속 연구처럼 결과가 아직 관측되지 않았고 균형 잡힌 처치/통제집단을 구성하려는 경우.
 - 결과를 이용할 수 있지만 모형 의존성을 줄이고 강건성을 높이려는 경우.
-
 
 ### 서론과 동기
 
@@ -49749,7 +48655,7 @@ summary(biprobit_fit)
 
 관찰연구에서 인과추론이 어려운 이유를 이해하려면 다음을 살펴보자.
 
-$$ 
+$$
 \begin{aligned} E(Y_i^T | T) - E(Y_i^C | C) &= E(Y_i^T - Y_i^C | T) + \underbrace{[E(Y_i^C | T) - E(Y_i^C | C)]}_{\text{선택 편향}} \\ \end{aligned}
 $$
 
@@ -49783,8 +48689,6 @@ $$ \frac{1}{N_T} \sum_{i=1}^{N_T} \left(Y_i^T - \frac{1}{N_{C_i}} \sum_{j \in \m
 - 매칭에는 ATE나 ATT의 표준오차에 대한 닫힌 형식(closed-form)의 해가 없다.
 - 따라서 불확실성은 부트스트래핑으로 추정한다.
 
-
-
 #### "가지치기"로서의 매칭
 
 매칭은 "가지치기(pruning)"(전처리(preprocessing) 단계)로 볼 수 있다 (king2017balance). 분석에 앞서 매칭되지 않았거나 매칭 품질이 낮은 단위를 가지쳐 내어, 모형 의존성을 줄이는 것이 목표다.
@@ -49809,7 +48713,6 @@ $$ \frac{1}{N_T} \sum_{i=1}^{N_T} \left(Y_i^T - \frac{1}{N_{C_i}} \sum_{j \in \m
 
 완전 블록화 또는 정확 매칭 설계는 이러한 기준에서 완전 무작위화와 *동등할 뿐 아니라* 이를 능가한다. 공변량을 우연에 맡기지 않고 일치시키므로 불균형이 줄어들고 분석자가 회귀로 기초선 차이를 임시로 덮을 필요가 없어 모형 의존성이 낮아진다. 잔차 변동이 집단 차이에 잠식되지 않으므로 효율성과 통계적 검정력이 높아지고 관측 가능한 이질성으로 인한 편향은 평균화가 아니라 설계에 의해 제거된다. 그 결과 추정치는 모형 설정 선택에 더 강건해지며 초기 설계 비용은 더 깔끔한 추론과 더 작은 필요 표본으로 대체로 회수된다.
 
-
 #### DiD와 매칭
 
 여러 처치 전 기간을 이용할 수 있다면 매칭을 DiD와 효과적으로 결합할 수 있다. 이러한 설계는 다음 가정하에서 선택 편향을 보정하는 데 도움이 된다.
@@ -49818,7 +48721,6 @@ $$ \frac{1}{N_T} \sum_{i=1}^{N_T} \left(Y_i^T - \frac{1}{N_{C_i}} \sum_{j \in \m
 - 선택 편향이 비대칭이면 chabe2015analysis 의 시뮬레이션은 대칭 DID가 매칭 단독보다 여전히 우수함을 보여준다. 다만 처치 전 관측치가 많을수록 매칭 성능이 향상될 수 있다.
 
 요컨대 매칭은 만능 해법은 아니지만 DiD나 다른 인과 추정 방법을 적용하기 전에 유용한 전처리 단계가 되는 경우가 많다 (smith2005does).
-
 
 ### 핵심 가정
 
@@ -49842,7 +48744,6 @@ $$
 
 > 이는 매칭의 초석이 되는 가정이다. 이 가정이 없으면 관찰자료에서의 인과추론은 일반적으로 타당하지 않다.
 
-
 2. 중첩(양성성) 가정 (Common Support)
 
 $$
@@ -49855,7 +48756,6 @@ $$
 - 매칭은 공통 지지 영역 밖의 단위를 버려가 가정을 강제한다.
 
 > 이 가지치기 단계는 매칭의 장점이자 한계다. 일반화 가능성을 희생하는 대신 내적 타당도를 높이기 때문이다.
-
 
 3. 안정적 단위 처치값 가정(SUTVA)
 
@@ -49873,7 +48773,6 @@ SUTVA는 다음을 요구한다.
 
 > 파급효과가 알려진 경우에는 상호작용을 줄이거나 간섭을 명시적으로 모형화해야 한다.
 
-
 매칭 가정 요약
 
 +------------------------------+-------------------------------------------------------------------------------------+----------------------------------------------+
@@ -49887,7 +48786,6 @@ SUTVA는 다음을 요구한다.
 +------------------------------+-------------------------------------------------------------------------------------+----------------------------------------------+
 
 이 세 가정은 매칭 방법을 이용한 유효한 인과추론의 토대다.
-
 
 ### 일반화 프레임워크
 
@@ -49916,10 +48814,9 @@ $$
 - 평균 처치효과(ATE): 모든 단위에 대한 평균 인과효과.
 - 처치받은 집단에 대한 평균 처치효과(ATT): 처치 단위에 한정한 인과효과.
 
-
 매칭 단계
 
-매칭 분석은 네 단계의 파이프라인으로 구현한다. 두 단위의 근접성을 측정할 방법을 고르고, 짝을 구성할 알고리즘을 선택하고, 그 결과로 얻은 비교집단이 실제로 균형을 이루는지 확인한 다음, 처치효과를 추정한다. 아래의 세 요소인 성향점수, 거리 측도, 그리고 무시 가능성을 만족한다고 가정한 공변량 집합은 이후 단계마다 반복해서 사용된다.
+매칭 분석은 네 단계의 파이프라인으로 구현한다. 두 단위의 근접성을 측정할 방법을 고르고 짝을 구성할 알고리즘을 선택하고 그 결과로 얻은 비교집단이 실제로 균형을 이루는지 확인한 다음, 처치효과를 추정한다. 아래의 세 요소인 성향점수, 거리 측도, 그리고 무시 가능성을 만족한다고 가정한 공변량 집합은 이후 단계마다 반복해서 사용된다.
 
 - 성향점수: $P(T=1|X)$를 요약한다.
 - 거리 측도: 유사성을 측정한다.
@@ -49953,12 +48850,10 @@ $$
 | 로짓 성향점수 | $D_{ij} = \lvert \text{logit}(e_i) - \text{logit}(e_j) \rvert$ | 분포의 꼬리에서 더 안정적 |
 +----------------------------+----------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
 
-
 종단 자료를 위한 고급 방법:
 
 - 주변 구조 모형(Marginal Structural Models): 시간가변 처치를 위한 방법 (robins2000marginal)
 - 균형 위험집합 매칭(Balanced Risk Set Matching): 생존분석을 위한 방법 (li2001balanced)
-
 
 #### 2단계: 매칭 알고리즘
 
@@ -50001,7 +48896,6 @@ $$
 - $X$의 볼록 껍질(convex hull) 밖에 있는 단위(즉, 매칭되지 않는 영역)는 버릴 수 있다.
 - 중첩이 부족하면 일부 비교가 경험적 매칭이 아니라 외삽(extrapolation)임을 의미한다.
 
-
 3단계: 매칭 품질 진단
 
 균형 진단
@@ -50029,7 +48923,6 @@ $$
 - 분위수-분위수(QQ) 도표
 - 러브 도표(Love plot): 매칭 전후 표준화 차이를 요약한다.
 
-
 #### 4단계: 처치효과 추정
 
 1. 매칭 후
@@ -50051,7 +48944,6 @@ $$
 
 대개 부트스트래핑으로 추정한다.
 
-
 ### 특별 고려사항
 
 1. 결측자료 처리
@@ -50066,7 +48958,6 @@ $$
 - 여러 통제집단을 비교한다.
 - 민감도 분석을 수행한다.
  - 관측된 효과를 0으로 만들기 위해 비관측 교란요인과 처치 및 결과 사이의 상관을 정량화한다.
-
 
 ### 매칭 전략 선택
 
@@ -50093,10 +48984,9 @@ $$
 
 매칭에 모든 경우에 맞는 단일 방법은 없다. 목표 추정대상, 자료 구조, 진단 결과를 바탕으로 방법을 선택한다.
 
-알고리즘 선택을 실무 지침으로 요약하면 다음과 같다. 공변량이 많지만 성향 모형이 타당하게 명시될 수 있고 목표가 모집단 추정대상일 때는 성향점수 방법을 사용한다. 공변량이 적고 연속형이며 잘 측정되어 있어 완전 블록화 설계를 모방하는 것이 우선일 때는 마할라노비스 거리를 사용한다. 불균형에 대한 투명하고 사전적인(ex ante) 통제를 원하며 연속형 공변량을 실질적으로 의미 있는 구간으로 나눌 의향이 있을 때는 구간화 정확 매칭(CEM)을 사용한다. 거리 측도 설정 자체가 불확실하고 표본 크기가 계산 비용을 감당할 만큼 충분히 클 때는 유전 알고리즘 매칭을 사용한다. 처치 단위가 적어 그 중 어느 하나도 버릴 수 없을 때는 엔트로피 균형이나 가중치 부여를 사용한다. 어떤 알고리즘도 조건부 무시 가능성 위반을 구제할 수는 없으므로, 모든 매칭 분석에는 비관측 교란에 대한 민감도 분석(Rosenbaum 경계 및 비관측변수에 의한 선택에 대한 폭넓은 논의 참조)이 수반되어야 한다.
+알고리즘 선택을 실무 지침으로 요약하면 다음과 같다. 공변량이 많지만 성향 모형이 타당하게 명시될 수 있고 목표가 모집단 추정대상일 때는 성향점수 방법을 사용한다. 공변량이 적고 연속형이며 잘 측정되어 있어 완전 블록화 설계를 모방하는 것이 우선일 때는 마할라노비스 거리를 사용한다. 불균형에 대한 투명하고 사전적인(ex ante) 통제를 원하며 연속형 공변량을 실질적으로 의미 있는 구간으로 나눌 의향이 있을 때는 구간화 정확 매칭(CEM)을 사용한다. 거리 측도 설정 자체가 불확실하고 표본 크기가 계산 비용을 감당할 만큼 충분히 클 때는 유전 알고리즘 매칭을 사용한다. 처치 단위가 적어 그 중 어느 하나도 버릴 수 없을 때는 엔트로피 균형이나 가중치 부여를 사용한다. 어떤 알고리즘도 조건부 무시 가능성 위반을 구제할 수는 없으므로 모든 매칭 분석에는 비관측 교란에 대한 민감도 분석(Rosenbaum 경계 및 비관측변수에 의한 선택에 대한 폭넓은 논의 참조)이 수반되어야 한다.
 
-
-### 역확률 가중치 
+### 역확률 가중치
 
 가중치 부여는 앞선 매칭 알고리즘들 사이에서 간략히 언급된 것보다 더 면밀히 살펴볼 가치가 있다. 가중치는 매칭과 현대의 이중 강건(doubly robust) 및 머신러닝 추정량이 사용하는 추정 방정식을 직접 잇는 다리 역할을 하기 때문이다. 핵심 통찰은 역확률 가중치(Inverse Probability Weighting; IPW)가 인과추론만을 위해 발명된 기법이 전혀 아니라는 점이다. 이는 표본조사론의 Horvitz-Thompson 추정량 (horvitz1952generalization)을 처치 배정이 유발하는 결측자료 문제에 적용한 것이다.
 
@@ -50108,7 +48998,7 @@ $$
 \hat{\mu}_{HT} = \frac{1}{N} \sum_{i=1}^N \frac{S_i Y_i}{\pi_i},
 $$
 
-$E[S_i Y_i / \pi_i] = Y_i$이므로 이는 불편 추정량이다. 관측된 각 단위는 $1/\pi_i$개의 모집단 단위를 대변하므로, 드물게 추출된 단위에 더 큰 가중치를 부여하여 선택 편향을 되돌린다.
+$E[S_i Y_i / \pi_i] = Y_i$이므로 이는 불편 추정량이다. 관측된 각 단위는 $1/\pi_i$개의 모집단 단위를 대변하므로 드물게 추출된 단위에 더 큰 가중치를 부여하여 선택 편향을 되돌린다.
 
 잠재적 결과 프레임워크에서의 인과추론도 동일한 문제를 제기한다. 각 단위는 두 개의 고정된 잠재적 결과 $Y_i(1)$과 $Y_i(0)$을 갖지만 처치 배정은 둘 중 하나만을 드러낸다. 처치는 표본추출 지시변수의 역할을 하고 성향점수 $e(X_i) = P(D_i = 1 \mid X_i)$는 포함 확률의 역할을 한다. $E[D / e(X) \mid X] = 1$이므로 다음이 성립한다.
 
@@ -50169,7 +49059,7 @@ x1 <- rnorm(n)
 x2 <- rnorm(n)
 x3 <- rbinom(n, 1, 0.4)
 
-## 교란된 배정 및 결과, 참된 ATE = 1
+# 교란된 배정 및 결과, 참된 ATE = 1
 e_true <- plogis(-0.5 + 0.8 * x1 - 0.6 * x2 + 0.4 * x3)
 d  <- rbinom(n, 1, e_true)
 y0 <- 2 + 1.0 * x1 + 0.5 * x2 + 0.3 * x3 + rnorm(n)
@@ -50182,12 +49072,12 @@ e_hat  <- fitted(ps_fit)
 ate_naive <- mean(dat$y[dat$d == 1]) - mean(dat$y[dat$d == 0])
 ate_reg   <- coef(lm(y ~ d + x1 + x2 + x3, data = dat))["d"]
 
-## ATE 가중치 (Horvitz-Thompson)
+# ATE 가중치 (Horvitz-Thompson)
 w_ipw <- ifelse(dat$d == 1, 1 / e_hat, 1 / (1 - e_hat))
 ate_ipw <- weighted.mean(dat$y[dat$d == 1], w_ipw[dat$d == 1]) -
     weighted.mean(dat$y[dat$d == 0], w_ipw[dat$d == 0])
 
-## 중첩 가중치 (Overlap weights)
+# 중첩 가중치 (Overlap weights)
 w_ow <- ifelse(dat$d == 1, 1 - e_hat, e_hat)
 ate_ow <- weighted.mean(dat$y[dat$d == 1], w_ow[dat$d == 1]) -
     weighted.mean(dat$y[dat$d == 0], w_ow[dat$d == 0])
@@ -50203,8 +49093,6 @@ data.frame(추정량 = c("단순 비교", "회귀 보정", "IPW (ATE)", "중첩 
 
 기초선 결과가 높은 곳에 처치가 집중되어 있어 단순 비교는 효과를 과대평가하지만 회귀 보정, IPW, 중첩 가중치는 모두 참값을 회복한다. 이 설계에서는 중첩이 양호하므로 IPW와 중첩 가중치가 유사하게 작동한다. 중첩이 악화되면 IPW 추정치는 불안정해지는 반면 중첩 가중 추정치는 안정성을 유지한다(단, 중첩 모집단에 대해만 답을 제공한다는 대가가 따른다). 실무에서는 `WeightIt` 패키지를 통해 균형 진단과 함께 이러한 모든 가중치 방식을 추정할 수 있으며 가중치는 대개 이중 강건 추정량에서 결과 모형과 결합되어 사용된다. 이 결합은 아래의 매칭과 회귀의 비교 및 머신러닝 인과추론 장(Chapter 인과 추론을 위한 머신러닝)에서 다룬다.
 
-
-
 매칭과 회귀는 관찰연구에서 공변량 $X$의 차이를 보정하고 인과효과를 추정하는 두 핵심 전략이다. 두 방법 모두 교란으로 인한 편향 제거를 목표로 하지만 관측치에 가중치를 부여하는 방식, 함수형 가정을 다루는 방식, 공변량 균형을 처리하는 방식에서 서로 다르게 접근한다.
 
 어느 방법도 비관측 교란 문제를 해결할 수는 없지만 주의 깊게 사용하고 적절한 진단으로 뒷받침하면 각각 강력한 도구가 될 수 있다.
@@ -50218,7 +49106,6 @@ data.frame(추정량 = c("단순 비교", "회귀 보정", "IPW (ATE)", "중첩 
 - OLS 회귀: 처치 배정의 분산이 가장 큰 층, 즉 처치와 통저자가 대략 균형을 이루는 층(50/50에 가까운 경우)에 더 큰 가중치를 둔다.
 
 그 결과 추정대상과 민감도가 달라진다.
-
 
 특히 ATT 추정에서 매칭과 회귀의 추정대상이 어떻게 다른지 살펴본다.
 
@@ -50277,7 +49164,6 @@ $$
 \end{aligned}
 $$
 
-
 #### 회귀 추정대상
 
 회귀에서는:
@@ -50298,7 +49184,6 @@ $$
 &= \sum_x \delta_x \frac{[P(D_i = 1 | X_i = x) (1 - P(D_i = 1 | X_i = x))]P(X_i = x)}{\sum_x [P(D_i = 1| X_i = x)(1 - P(D_i = 1 | X_i = x))]P(X_i = x)}
 \end{aligned}
 $$
-
 
 해석: 가중치의 차이
 
@@ -50332,7 +49217,6 @@ $$
 | 최적 사용 환경 | 통제군/처치군 비율이 높고 모형 오설정 우려가 클 때 | 모형이 올바르게 명시되고 중첩이 충분할 때 |
 +----------------------------+----------------------------------------------------------+-----------------------------------------------------+
 
-
 #### 정성적 비교
 
 +---------------------------------------------------------------------+----------------------------------------------------------------------+
@@ -50348,7 +49232,6 @@ $$
 +---------------------------------------------------------------------+----------------------------------------------------------------------+
 | 공통 지지 영역을 명시적으로 강제함 | 공변량 분포 지지 영역 밖으로 외삽할 위험 존재 |
 +---------------------------------------------------------------------+----------------------------------------------------------------------+
-
 
 ### 소프트웨어와 실제 구현
 
@@ -50386,8 +49269,7 @@ $$
 
 실무에서 소프트웨어와 방법의 선택은 연구 설계, 데이터의 특성, 처치 배정에 관한 연구자의 이론적 기대에 따라 결정된다.
 
-
-### 관측변수에 의한 선택 
+### 관측변수에 의한 선택
 
 관찰연구에서는 처치 배정이 대개 무작위화되지 않는다. 처치집단과 통제집단이 체계적으로 다를 수 있기 때문에 인과효과를 추정할 때 문저자가 발생한다. 이러한 데이터로부터 인과효과를 추정할 수 있게 해주는 핵심 가정은 무교란성(unconfoundedness) 또는 조건부 독립성(conditional independence)으로도 알려진 관측변수에 의한 선택(selection on observables)이다.
 
@@ -50418,7 +49300,6 @@ $$
 
 매칭은 관측된 공변량 측면에서 처치집단과 유사한 비교집단을 구성함으로써 무작위 실험 조건을 모방하고자 한다. 추정 전에 모형 기반 보정(회귀 등)에만 의존하는 대신 처치 집단 간 공변량 분포의 균형을 맞춘다.
 
-
 #### `MatchIt`을 사용한 매칭
 
 직업 훈련이 이후 소득에 미치는 영향을 조사하는 인과추론 문헌의 고전적 데이터셋인 `lalonde` 데이터를 사용하여 매칭 절차를 시연한다.
@@ -50429,7 +49310,6 @@ data("lalonde")
 ```
 
 공변량을 조건부로 하여 처치(`treat`)가 1978년 소득(`re78`)에 미치는 효과를 추정하는 데 집중한다.
-
 
 ##### 1단계: 분석 계획
 
@@ -50442,13 +49322,12 @@ data("lalonde")
 
 여기서는 성향점수 매칭을 사용한 ATT 추정에 집중한다.
 
-
 2단계: 초기 불균형 평가
 
 먼저 매칭 전 처치집단과 통제집단 간의 불균형을 평가한다.
 
 ```r
-## 로지스틱 회귀를 통한 성향점수 추정
+# 로지스틱 회귀를 통한 성향점수 추정
 m.out0 <- matchit(
   treat ~ age + educ + race + married + nodegree + re74 + re75,
   data = MatchIt::lalonde,
@@ -50456,7 +49335,7 @@ m.out0 <- matchit(
   distance = "glm"
 )
 
-## 매칭 전 균형 통계량 요약
+# 매칭 전 균형 통계량 요약
 summary(m.out0)
 ```
 
@@ -50467,7 +49346,6 @@ summary(m.out0)
 - 성향점수 분포
 
 이러한 진단은 공변량 불균형의 정도를 파악하는 데 도움을 준다.
-
 
 ##### 3단계: 매칭 구현
 
@@ -50492,10 +49370,10 @@ m.out1 <- matchit(
 ```r
 summary(m.out1, un = FALSE)  # 매칭 후 통계량만 표시
 
-## 시각적 진단: 성향점수의 지터 플롯
+# 시각적 진단: 성향점수의 지터 플롯
 plot(m.out1, type = "jitter", interactive = FALSE)
 
-## 개별 공변량에 대한 QQ 도표
+# 개별 공변량에 대한 QQ 도표
 plot(m.out1, type = "qq", which.xs = c("age", "re74"))
 
 ```
@@ -50559,7 +49437,6 @@ m.out5 <- matchit(
 
 ```
 
-
 ##### 4단계: 처치효과 추정
 
 매칭이 완료되면 매칭된 데이터를 사용하여 처치효과를 추정한다.
@@ -50568,10 +49445,10 @@ m.out5 <- matchit(
 library(lmtest)
 library(sandwich)
 
-## 매칭된 데이터 추출
+# 매칭된 데이터 추출
 matched_data <- match.data(m.out1)
 
-## 강건 표준오차를 이용한 ATT 추정
+# 강건 표준오차를 이용한 ATT 추정
 model <- lm(re78 ~ treat + age + educ + race + re74 + re75,
             data = matched_data,
             weights = weights)
@@ -50594,7 +49471,6 @@ coeftest(model, vcov. = vcovCL, cluster = ~subclass)
 6. 추정 모형: 회귀 보정 사용 여부 및 가중치 적용 여부
 7. 가정: 특히 무교란성과 중첩 조건
 
-
 #### `designmatch`를 통한 최적화 기반 매칭
 
 더 고급 응용을 위해 `designmatch` 패키지는 조합 최적화(combinatorial optimization) 기반의 매칭 방법을 제공한다.
@@ -50611,7 +49487,6 @@ library(designmatch)
 - `profmatch()`: 층화된 처치 배정을 위한 프로필 매칭
 - `nmatch()`: 비이분 매칭(간섭이 존재하는 환경 등)
 
-
 #### MatchingFrontier
 
 `MatchIt`에서 언급했듯이 균형과 표본 크기 사이에는 절충(편향-분산 절충)이 존재한다. 이 결합 최적화 문제를 해결하여 절충을 자동화하는 절차가 `MatchingFrontier` (king2017balance)에 구현되어 있다.
@@ -50619,16 +49494,16 @@ library(designmatch)
 `MatchingFrontier` [안내서](https://projects.iq.harvard.edu/files/frontier/files/using_matchingfrontier.pdf) 참조:
 
 ```r
-## library(devtools)
-## install_github('ChristopherLucas/MatchingFrontier')
+# library(devtools)
+# install_github('ChristopherLucas/MatchingFrontier')
 library(MatchingFrontier)
 data("lalonde", package = "MatchIt")
-## 매칭할 변수 선택
+# 매칭할 변수 선택
 match.on <-
     colnames(lalonde)[!(colnames(lalonde) %in% c('re78', 'treat'))]
 match.on
 
-## 마할라노비스 프론티어 (기본값)
+# 마할라노비스 프론티어 (기본값)
 mahal.frontier <-
     makeFrontier(
         dataset = lalonde,
@@ -50637,7 +49512,7 @@ mahal.frontier <-
     )
 mahal.frontier
 
-## L1 프론티어
+# L1 프론티어
 L1.frontier <-
     makeFrontier(
         dataset = lalonde,
@@ -50649,14 +49524,14 @@ L1.frontier <-
     )
 L1.frontier
 
-## 프론티어를 따른 효과 추정
+# 프론티어를 따른 효과 추정
 
-## 기본 수식 설정
+# 기본 수식 설정
 my.form <-
     as.formula(re78 ~ treat + age + black + education 
                + hispanic + married + nodegree + re74 + re75)
 
-## 마할라노비스 프론티어에 대한 효과 추정
+# 마할라노비스 프론티어에 대한 효과 추정
 mahal.estimates <-
     estimateEffects(
         mahal.frontier,
@@ -50667,7 +49542,7 @@ mahal.estimates <-
         means.as.cutpoints = TRUE
     )
 
-## L1 프론티어에 대한 효과 추정
+# L1 프론티어에 대한 효과 추정
 L1.estimates <-
     estimateEffects(
         L1.frontier,
@@ -50678,10 +49553,10 @@ L1.estimates <-
         means.as.cutpoints = TRUE
     )
 
-## 공변량 평균 도표
+# 공변량 평균 도표
 plotMeans(L1.frontier)
 
-## 평행 도표
+# 평행 도표
 parallelPlot(
     L1.frontier,
     N = 400,
@@ -50690,12 +49565,11 @@ parallelPlot(
     control.col = 'gray'
 )
 
-## 매칭된 데이터셋 내보내기 (400개 단위 추출)
+# 매칭된 데이터셋 내보내기 (400개 단위 추출)
 matched.data <- generateDataset(L1.frontier, N = 400) 
 ```
 
-
-#### 성향점수 
+#### 성향점수
 
 성향점수 방법은 무작위 배정이 불가능한 관찰연구에서 인과효과를 추정하는 데 널리 활용된다. 개념적으로 성향점수는 고차원 공변량 벡터를 단일 스칼라(조건부 처치 확률)로 축약하며 이 스칼라에 대한 매칭, 가중, 또는 층화는 *관측된* 공변량으로 인한 교란을 제거하기에 충분하다. 이 방법의 매력은 차원 축소에 있다. 분석자는 여러 변수에 걸쳐 동시에 유사한 통제 단위를 찾는 대신 1차원 확률 축을 따라 탐색을 수행한다. 그 대가는 동일한 성향점수를 공유하는 두 단위라도 공변량 공간에서는 여전히 크게 다를 수 있다는 점이며 이것이 성향점수 방법이 다루기 쉬운 계산을 위해 $X$의 결합 분포 균형을 포기하는 이유다. 성향 모형이 잘 명시되고 공변량 집합이 조건부 무시 가능성을 뒷받침할 만큼 풍부하며 중첩 조건이 강하게 성립할 때 가장 타당하다.
 
@@ -50711,7 +49585,6 @@ $$
 - $X_i$는 단위 $i$의 관측된 처치 전 공변량 벡터다.
 
 Rosenbaum 등 (1983) 의 핵심 통찰은 특정 가정하에서 성향점수에 조건부화하는 것만으로도 관측된 공변량에 의한 교란 편향을 제거하기에 충분하다는 점이다.
-
 
 ##### 식별을 위한 가정
 
@@ -50730,7 +49603,6 @@ $$
 $$
 
 이 가정들은 표본 내의 각 단위에 대해 비교 가능한 처치 및 비처치 단위를 관측할 수 있음을 보장한다. 특히 고차원 공변량 공간에서 양성성 위반은 성향점수 매칭의 치명적인 약점이다.
-
 
 PSM을 더 이상 권장하지 않는 이유
 
@@ -50756,7 +49628,6 @@ PSM의 근본적인 결함은 매칭 품질의 비대칭성에 있다.
 
 따라서 동일한 성향점수를 갖는 두 단위라도 공변량 공간에서는 여전히 상당한 차이를 보일 수 있다. 이는 모든 공변량에 걸쳐 유사성을 달성하려는 매칭의 목표를 훼손한다.
 
-
 ##### 성향점수 추정
 
 성향점수 추정은 일반적으로 다음과 같은 방법으로 수행된다.
@@ -50773,7 +49644,6 @@ PSM의 근본적인 결함은 매칭 품질의 비대칭성에 있다.
  - 랜덤 포레스트 또는 베이지안 가법 회귀 나무 (BART)
 
 이러한 머신러닝 접근법은 유연한 함수 형태 덕분에 종종 더 나은 균형을 달성하지만 해석과 추론을 더 복잡하게 만든다.
-
 
 ##### 매칭 알고리즘
 
@@ -50798,7 +49668,6 @@ $$
 
 캘리퍼 매칭은 조악한 매칭을 줄이는 데 도움이 되지만 *무작위 가지치기*를 초래하여 균형과 효율성을 더욱 떨어뜨릴 수 있다.
 
-
 ##### 실무 권고사항
 
 - 무관한 공변량을 포함하지 말라: 결과변수와 무관한 변수를 포함하면 추정된 성향점수의 변동성이 커지고 매칭 품질이 낮아질 수 있다.
@@ -50806,7 +49675,6 @@ $$
 - 처치와 결과 모두에 영향을 미치는 교란요인인 공변량에 집중하라.
 
 가지치기 후에 남는 데이터가 초기 공변량 집합보다 더 큰 영향을 미친다. 매칭은 표본의 상당 부분을 버릴 수 있으며 이는 대표성을 왜곡하고 분산을 증가시킨다.
-
 
 ##### 진단과 평가
 
@@ -50816,10 +49684,9 @@ $$
 - 분산비
 - 러브 도표나 밀도 도표를 통한 시각적 점검
 
-성향점수 모형의 목표는 *예측이 아니라* 균형 달성에 있으므로, 통계적 모형 적합도 기준(AIC, BIC, c-통계량 등)은 성향점수 모형 평가에 적절하지 않다.
+성향점수 모형의 목표는 *예측이 아니라* 균형 달성에 있으므로 통계적 모형 적합도 기준(AIC, BIC, c-통계량 등)은 성향점수 모형 평가에 적절하지 않다.
 
 다중공선성이 표준오차를 부풀릴 수 있는 결과 회귀 모형과 달리, 성향점수를 추정할 때는 공변량 간의 공선성을 걱정할 필요가 없다.
-
 
 ##### 비즈니스와 금융 분야의 응용
 
@@ -50835,7 +49702,6 @@ $$
 - 변동성 축소
 - 수익성이나 성장의 유의미한 손실 없음
 
-
 ##### 결론
 
 성향점수의 이론적 동기는 여전히 타당하지만 단순 매칭을 통한 적용은 더 이상 모범 사례(best practice)로 간주되지 않는다. 통계학계는 다음과 같은 대안을 점점 더 선호하고 있다.
@@ -50845,8 +49711,7 @@ $$
 - 이중 강건 추정량 (Doubly robust estimators)
 - 표적 최대우도 추정법 (TMLE)
 
-이러한 접근법은 전체 데이터셋을 더 잘 활용하고 더 효율적인 추정량을 제공하며 더 투명한 진단을 가능하게 한다. 추정된 성향점수에 기반한 매칭은 시연이나 민감도 분석에는 여전히 유용할 수 있으나, 실증 연구에서 인과추론을 위한 주된 방법이 되어서는 안 된다.
-
+이러한 접근법은 전체 데이터셋을 더 잘 활용하고 더 효율적인 추정량을 제공하며 더 투명한 진단을 가능하게 한다. 추정된 성향점수에 기반한 매칭은 시연이나 민감도 분석에는 여전히 유용할 수 있으나 실증 연구에서 인과추론을 위한 주된 방법이 되어서는 안 된다.
 
 ##### 미래 정보를 이용한 성향점수 매칭
 
@@ -50874,7 +49739,6 @@ bapna2018monetizing 의 연구:
 - 포럼 게시글: +2.01%
 - 친구 추가: +15.77%
 
-
 표준 PSM에서는:
 
 - 관측된 공변량을 기반으로 처치를 받은 개체와 받지 않은 개체를 매칭한다.
@@ -50891,7 +49755,6 @@ bapna2018monetizing 의 연구:
 - 미래 처치 단위는 현재 처치 단위와 미관측 성향을 공유한다.
 
 따라서 LA-PSM은 시간불변 미관측 교란요인을 통제한다.
-
 
 다음과 같이 정의하자.
 
@@ -50924,7 +49787,6 @@ $$
 
 따라서 처치군과 통제군 모두 "궁극적 채택자(eventual adopters)"이며 시점만 다를 뿐이다.
 
-
 명제:\
 $U_i$가 시간불변이고 처치 배정과 결과 모두에 영향을 미친다면, LA-PSM은 표준 PSM보다 더 약한 가정하에서 불편 인과 추정치를 산출한다.
 
@@ -50932,7 +49794,6 @@ $U_i$가 시간불변이고 처치 배정과 결과 모두에 영향을 미친�
 2. LA-PSM에서는 통제군을 미래 채택자로 제한함으로써 채택을 유발하는 잠재적 특성 $U_i$를 공유하는 단위를 선택한다.
 3. 따라서 $U_i$가 처치군과 통제군 사이에 균형을 이루어 $U_i$로 인한 편향이 제거된다.
 4. 남은 편향은 오직 $X_i$의 차이에 의해서만 발생하며 이는 매칭을 통해 보정된다.
-
 
 실무 구현 단계
 
@@ -50958,7 +49819,6 @@ $U_i$가 시간불변이고 처치 배정과 결과 모두에 영향을 미친�
 
 - 한 번도 처치를 받지 않은 개체(never-treated)는 분석에서 제외한다.
 - 오직 현재 처치군과 미래 처치군만을 비교한다!
-
 
 2. 동적 Look-Ahead PSM (Dynamic LA-PSM):
 
@@ -50989,7 +49849,6 @@ $U_i$가 시간불변이고 처치 배정과 결과 모두에 영향을 미친�
 - 시간 추적을 유지해야 한다. 매칭은 매 기간 별도로 수행된다.
 - 처치효과 추정치를 신중하게 집계한다(평균을 내거나 매칭된 데이터를 통합).
 
-
 +--------------------+------------------------------------+--------------------------------------------+
 | 특성 | 정적 Look-Ahead PSM | 동적 Look-Ahead PSM |
 +:===================+:===================================+:===========================================+
@@ -51008,8 +49867,7 @@ $U_i$가 시간불변이고 처치 배정과 결과 모두에 영향을 미친�
 > 숨은 교란이 존재하는 시뮬레이션 데이터를 직접 생성하고 정적 및 동적 Look-Ahead PSM을 구현해 보라.\
 > 표준 PSM 및 무작위 배정과 편향을 비교해 보라.
 
-
-#### Mahalanobis 거리 매칭 
+#### Mahalanobis 거리 매칭
 
 성향점수 매칭이 공변량을 단일 스칼라로 압축하는 반면, 마할라노비스 거리 매칭은 정반대의 경로를 취한다. 전체 다변량 공변량 공간에서 작동하며 각 처치 단위와 모든 공변량에 걸쳐 동시에 가까운 통제 단위를 찾는다. 절충은 명확하다. 마할라노비스 매칭은 성공할 경우 더 우수한 결합 공변량 균형을 제공하는 경향이 있다. 마할라노비스 거리가 가까운 두 단위는 개별 변수 각각에서도 가깝기 때문이다. 그러나 공변량 수가 증가함에 따라 "모든 변수에서 동시에 가까운" 단위를 찾기 어려워져 매칭 품질이 저하된다. 앞 절의 편향-분산 관점에서 마할라노비스 매칭은 편향 감소를 강력하게 추구하는 대신(매칭이 성공한다는 가정하에) 차원이 커질수록 표본 유지율에서 대가를 치른다.
 
@@ -51021,7 +49879,6 @@ $U_i$가 시간불변이고 처치 배정과 결과 모두에 영향을 미친�
 공변량의 다변량 구조를 보존하므로 마할라노비스 매칭은 공변량 층(strata) 내에서의 무작위화를 더 충실히 모방하여 성향점수 매칭보다 모형 오설정에 더 강건하다.
 
 이 방법은 공변량의 수가 상대적으로 적고 연속형이며 잘 측정되어 있을 때 특히 매력적이다.
-
 
 단위 $i$에 대한 $p$개의 공변량 집합 $X_i \in \mathbb{R}^p$가 주어졌을 때, 처치 단위 $t$와 통제 단위 $c$ 사이의 마할라노비스 거리는 다음과 같이 정의된다.
 
@@ -51035,7 +49892,6 @@ $$
 - $S$는 모든 단위(처치 및 통제)에 걸친 공변량의 표본 공분산 행렬이다.
 - $S^$은 공변량 공간을 표준화하고 탈상관화(decorrelate)하는 역할을 하여 공변량의 척도(scale)와 상관관계를 모두 보정한다.
 
-
 유클리드 거리를 사용하지 않는 이유
 
 유클리드 거리는 다음과 같이 정의된다.
@@ -51047,7 +49903,6 @@ $$
 이는 공변량 간의 서로 다른 분산이나 상관관계를 조정하지 않는다. 마할라노비스 거리는 역공분산 행렬 $S^$을 결합하여 데이터를 공변량이 표준화되고 직교하는 공간으로 변환함으로써 이를 교정한다.
 
 따라서 마할라노비스 거리는 척도 불변(scale-invariant), 즉 데이터의 아핀 변환에 대해 불변이다. 이는 서로 다른 단위의 변수(예: 달러 단위 소득과 연 단위 연령)를 매칭할 때 필수적이다.
-
 
 ##### Mahalanobis 매칭 알고리즘
 
@@ -51068,20 +49923,17 @@ $$
 
 이는 조악한 품질의 매칭을 방지하고 처치 단위와 통제 단위가 실질적으로 유사하도록 보장한다. 특정 처치 단위에 대해 캘리퍼 내에 들어오는 매칭이 없으면 해당 단위는 매칭되지 않은 상태로 남아 분석에서 제외될 수 있다.
 
-
 ##### 특성
 
 - 척도 불변: $S^$을 사용하여 변수를 표준화하므로 큰 척도를 가진 변수가 거리 측도를 지배하지 않는다.
 - 상관관계 보정: 다변량 환경에서 중요한 공변량 간의 선형 관계를 반영한다.
 - 비모수적: 처치 배정 모형을 추정하지 않으며 관측된 공변량에만 기반한다.
 
-
 ##### 한계
 
 - 다중공선성에 민감: 공변량 간의 상관이 매우 높으면 공분산 행렬 $S$가 거의 특이 행렬(singular)이 되어 $S^$이 불안정하거나 역행렬 계산이 불가능할 수 있다. 정칙화(regularization) 기법이 필요할 수 있다.
 - 고차원 공변량 공간에 부적합: $p$가 증가함에 따라 정확하거나 거의 정확한 매칭을 찾기가 기하급수적으로 어려워진다. 주성분 분석(PCA)과 같은 차원 축소 기법이 도움이 될 수 있다.
-- 범주형 변수에서 비효율적: 마할라노비스 거리는 연속형 공변량을 기반으로 하며 암묵적으로 다변량 정규성을 가정하므로, 대부분의 공변량이 범주형이거나 이항 변수일 때는 효과가 떨어진다.
-
+- 범주형 변수에서 비효율적: 마할라노비스 거리는 연속형 공변량을 기반으로 하며 암묵적으로 다변량 정규성을 가정하므로 대부분의 공변량이 범주형이거나 이항 변수일 때는 효과가 떨어진다.
 
 ##### 하이브리드 접근법
 
@@ -51092,22 +49944,19 @@ $$
 
 이러한 하이브리드 방법은 고차원에서의 약점을 완화하면서 마할라노비스 매칭의 강건성을 보존하는 것을 목표로 한다.
 
-
 ##### 실무 고려사항
 
 - 일치성을 확보하기 위해 통합 표본(처치군 + 통제군)에서 $S$를 추정한다.
 - 비교 가능성과 수치적 안정성을 위해 마할라노비스 거리를 적용하기 전 모든 공변량을 표준화한다.
 - 매칭 품질을 평가하기 위해 진단 도표(QQ 도표나 다변량 거리 히스토그램 등)를 활용한다.
 
-
-#### 구간화 정확 매칭 
+#### 구간화 정확 매칭
 
 구간화 정확 매칭(Coarsened Exact Matching; CEM)은 성향점수나 마할라노비스 매칭과는 다른 질문을 던진다. 무엇이 "가까운" 것인지를 알고리즘에 맡기는 대신 분석자가 이를 선언하도록 요구한다. 연령을 얼마나 세밀하게 구간화할 것인가? 교육 수준을 4개 범주로 나눌 것인가, 8개로 나눌 것인가? 분석자가 이러한 실질적인 선택을 내리고 나면 결과로 생성된 층 내에서의 정확 매칭은 단순해지며 최대 불균형은 구조적으로 유계가 된다. 이는 CEM을 투명하고 조절 가능하게 만들며 절충 관계를 명시적으로 드러낸다. 거친 구간화는 표본을 더 많이 보존하지만 각 층 내에 더 많은 잔여 불균형을 허용하고 세밀한 구간화는 완벽한 균형을 보장하지만 처치 단위와 통제 단위가 모두 존재하지 않는 층을 버리게 된다. CEM은 공변량 수가 적절하고 분석자가 의미 있는 분할 기준점에 대한 직관을 가지고 있으며 처치 배정 모형에 의존하지 않는 비모수적 절차를 선호할 때 적합한 선택이다.
 
 구간화 정확 매칭(CEM)은 관찰연구에서 처치 단위와 통제 단위 간의 공변량 균형을 개선하기 위해 설계된 단조 불균형 유계(Monotonic Imbalance Bounding) 매칭 방법이다. CEM은 연속형 또는 고유값이 많은 공변량을 이산 구간으로 구간화(coarsening)한 후, 이 구간화된 공간에서 정확 매칭을 적용한다. 그 결과 모형화 가정보다 공변량 균형과 강건성을 우선시하는 비모수적 방법이 도출된다.
 
 iacus2012causal 에서 소개되고 정립된 CEM은 공변량에 잡음이 많거나 전통적인 모형 기반 접근법(성향점수 등)이 불안정하거나 해석하기 어려울 때 인과추론에 매우 적합하다.
-
 
 핵심 아이디어는 공변량을 의미 있는 구간으로 이산화(자동 또는 수동)한 다음, 구간화된 공변량 값의 고유한 조합을 기반으로 관측치를 층(strata) 또는 하위분류로 분류하는 것이다. 정확 매칭은 각 층 내에서 적용된다.
 
@@ -51130,7 +49979,6 @@ $X_i \in \mathbb{R}^p$를 단위 $i$의 $p$차원 공변량 벡터라 하자. $C
 $$ (Y_i(0), Y_i(1)) \perp T_i \mid X_i $$
 
 이 가정과 구간화된 층 내에서의 충분한 중첩 하에서 CEM은 매칭된 표본 내에서 인과효과의 불편 추정치를 제공한다.
-
 
 ##### 수학적 특성
 
@@ -51160,7 +50008,6 @@ CEM은 분석이 데이터가 허용하는 것보다 더 정밀해서는 안 된
 - 다중대치: CEM은 대치 루틴 내에서 적용되어 대치된 데이터셋 전반에 걸쳐 매칭 구조를 보존할 수 있다.
 - 다중값 처치 지원: 이항 처치 $T \in \{0, 1\}$를 넘어 다중 처치로 확장할 수 있다.
 
-
 1. 데이터 로드 및 준비
 
 ```r
@@ -51170,13 +50017,13 @@ data(LeLonde)
 결측치 제거
 Le <- na.omit(LeLonde)
 
-## 처치군 및 통제군 인덱스
+# 처치군 및 통제군 인덱스
 tr <- which(Le$treated == 1)
 ct <- which(Le$treated == 0)
 ntr <- length(tr)
 nct <- length(ct)
 
-## 미조정 편향 (단순 평균 차이)
+# 미조정 편향 (단순 평균 차이)
 mean(Le$re78[tr]) - mean(Le$re78[ct])
 ```
 
@@ -51188,7 +50035,7 @@ vars <- c(
     "re74", "re75", "hispanic", "u74", "u75", "q1"
 )
 
-## 처치 전 불균형 점검
+# 처치 전 불균형 점검
 imbalance(group = Le$treated, data = Le[vars]) # L1 불균형 = 0.902
 
 ```
@@ -51215,21 +50062,21 @@ mat
 예: 범주형 변수 그룹화 및 연속형 공변량 구간 분할
 
 ```r
-## 그룹화를 위한 레벨 확인
+# 그룹화를 위한 레벨 확인
 levels(Le$q1)
 
-## 리커트 척도 응답 그룹화
+# 리커트 척도 응답 그룹화
 q1.grp <- list(
     c("strongly agree", "agree"),
     c("neutral", "no opinion"),
     c("strongly disagree", "disagree")
 )
 
-## 교육 연수 커스텀 분할점
+# 교육 연수 커스텀 분할점
 table(Le$education)
 educut <- c(0, 6.5, 8.5, 12.5, 17)
 
-## 수동 구간화를 적용한 CEM 실행
+# 수동 구간화를 적용한 CEM 실행
 mat1 <- cem(
     treatment = "treated",
     data = Le,
@@ -51271,8 +50118,7 @@ CEM은 처음에 세밀한 구간화로 매칭을 시도하는 점진적 구간�
 
 구간화 정확 매칭은 인과효과를 추정하기 전에 관찰자료를 전처리하는 강력하고 투명하며 이론적으로 확립된 방법이다. 연구자에게 매칭 품질에 대한 직접적인 통제권을 부여하고 모형 의존적 추정치가 아닌 경험적 균형에 추론의 토대를 둠으로써 전통적인 매칭 접근법(특히 성향점수 매칭)의 여러 한계를 극복한다.
 
-
-#### 유전 알고리즘 매칭 
+#### 유전 알고리즘 매칭
 
 유전 알고리즘 매칭(Genetic Matching)은 거리 측도의 선택 자체가 연구자의 재량(researcher degree of freedom)이라는 점을 인식하여 앞선 알고리즘들을 확장한다. 표준 마할라노비스 거리는 역공분산 행렬을 통해 암묵적으로 가중치를 부여하며 이는 합리적인 기본값이지만 분석자가 관심을 갖는 특정 공변량의 균형에 최적화되어 있지는 않다. 유전 알고리즘 매칭은 자연선택을 모방한 확률적 최적화 알고리즘을 사용하여 사용자가 지정한 공변량 및 변환 집합의 균형을 가장 잘 맞추는 가중치 행렬 공간을 탐색한다. 이 방법은 전통적인 거리 측도가 실질적으로 중요한 공변량에 잔여 불균형을 남길 때, 그리고 분석자가 집단 기반 탐색의 계산 비용을 감당할 의향이 있을 때 빛을 발한다. 절충은 익숙하다. 성향점수에 기반한 최근접 이웃 매칭과 비교할 때 유전 알고리즘 매칭은 실행 시간이 길어지고 분석자가 어떤 공변량을 균형화하기로 선택했는지에 추정대상이 의존한다는 대가를 치르는 대신, 대개 더 우수한 균형과 더 낮은 편향을 제공한다.
 
@@ -51295,7 +50141,6 @@ diamond2013genetic 에 의해 도입된 유전 알고리즘 매칭은 각 공변
 유전 알고리즘 매칭은 전통적인 거리 측도로는 균형을 달성하기 어려운 상황에서 특히 강력하다. 가중치 공간을 적응적으로 탐색하여 더 나은 공변량 중첩을 보장하며 이는 불편 인과추론에 필수적이다.
 
 실증 환경에서 이는 관측된 공변량의 뛰어난 균형과 더 신뢰할 수 있는 처치효과 추정치로 이어진다.
-
 
 다음과 같이 정의하자.
 
@@ -51325,7 +50170,6 @@ $$
 
 최적화 목표는 $\mathcal{B}$를 최소화하는 $\mathbf{W}$를 찾는 것이 된다.
 
-
 유전 알고리즘 매칭은 R의 `Matching` 패키지에 있는 `GenMatch()` 함수를 통해 구현된다. 이 함수는:
 
 - 처치 지시변수(`Tr`)와 공변량 행렬(`X`)을 입력받는다.
@@ -51342,24 +50186,23 @@ $$
 - 복원 또는 비복원 추출 (복원 추출은 종종 분산 증가의 대가로 매칭 품질을 향상시킴).
 - 다양한 추정대상: 평균 처치효과(ATE), 처치군 평균 처치효과(ATT), 또는 통제군 평균 처치효과(ATC).
 
-
 ```r
 library(Matching)
 data(lalonde, package = "MatchIt")
 attach(lalonde)
 
-## 매칭할 공변량 정의
+# 매칭할 공변량 정의
 X <- cbind(age, educ, black, hisp, married, nodegr, u74, u75, re75, re74)
 
-## 균형을 맞출 공변량 정의 (상호작용항 포함)
+# 균형을 맞출 공변량 정의 (상호작용항 포함)
 BalanceMat <- cbind(
   age, educ, black, hisp, married, nodegr,
   u74, u75, re75, re74,
   I(re74 * re75)
 )
 
-## 공변량 균형을 최적화하기 위한 Genetic Matching
-## 참고: pop.size = 16은 실제 적용에는 너무 작음
+# 공변량 균형을 최적화하기 위한 Genetic Matching
+# 참고: pop.size = 16은 실제 적용에는 너무 작음
 genout <- GenMatch(
   Tr = treat,
   X = X,
@@ -51371,10 +50214,10 @@ genout <- GenMatch(
   wait.generations = 1
 )
 
-## 결과변수 정의
+# 결과변수 정의
 Y <- re78 / 1000
 
-## 최적화된 가중치로 매칭 수행
+# 최적화된 가중치로 매칭 수행
 mout <- Match(
   Y = Y,
   Tr = treat,
@@ -51383,7 +50226,7 @@ mout <- Match(
   Weight.matrix = genout
 )
 
-## 처치효과 추정치 요약
+# 처치효과 추정치 요약
 summary(mout)
 
 매칭 후 균형 평가
@@ -51402,7 +50245,6 @@ mb <- MatchBalance(
 - 추정치를 왜곡할 수 있는 처치 후 변수에 대한 균형화는 피해야 한다.
 
 유전 알고리즘 매칭은 현대 인과추론 워크플로우에 자연스럽게 부합하며 연구자가 모형화보다 설계를 우선시하고자 할 때 특히 가치가 높다.
-
 
 #### 엔트로피 균형
 
@@ -51431,7 +50273,6 @@ mb <- MatchBalance(
 - 안정성: 최적화 절차가 매끄럽고 안정적이며 해석 가능한 가중치를 산출한다.
 
 엔트로피 균형은 고차원 환경이나 매칭이 제대로 작동하지 않거나 완전히 실패할 수 있는 소규모 처치군을 다룰 때 특히 유용하다.
-
 
 $n_1$개의 처치 단위와 $n_0$개의 통제 단위가 있고 각 단위 $i$에 대해 공변량 $\mathbf{X}_i \in \mathbb{R}^p$가 존재한다고 하자. $T_i \in \{0,1\}$을 처치 지시변수라 하자.
 
@@ -51465,41 +50306,39 @@ $$
 
 이는 볼록 최적화 문제(convex optimization problem)이므로 유일한 전역 해를 보장한다.
 
-
 ```r
-## 패키지 로드
+# 패키지 로드
 library(ebal)
 
-## 데이터 시뮬레이션
+# 데이터 시뮬레이션
 set.seed(123)
 n_treat <- 50
 n_control <- 100
 
-## 공변량
+# 공변량
 X_treat <- matrix(rnorm(n_treat * 3, mean = 1), ncol = 3)
 X_control <- matrix(rnorm(n_control * 3, mean = 0), ncol = 3)
 X <- rbind(X_control, X_treat)  # 순서: 통제군 먼저, 처치군 다음
 
-## 처치 벡터: 0 = 통제, 1 = 처치
+# 처치 벡터: 0 = 통제, 1 = 처치
 treatment <- c(rep(0, n_control), rep(1, n_treat))
 
-## 엔트로피 균형 적용
+# 엔트로피 균형 적용
 eb_out <- ebalance(Treatment = treatment, X = X)
 
-## 결과변수 시뮬레이션
+# 결과변수 시뮬레이션
 Y_control <- rnorm(n_control, mean = 1)
 Y_treat <- rnorm(n_treat, mean = 3)
 Y <- c(Y_control, Y_treat)
 
-## 가중치 구성: 처치군은 가중치 1, 통제군은 ebalance 가중치 부여
+# 가중치 구성: 처치군은 가중치 1, 통제군은 ebalance 가중치 부여
 weights <- c(eb_out$w, rep(1, n_treat))
 
-## 가중 선형 회귀를 이용한 ATE 추정
+# 가중 선형 회귀를 이용한 ATE 추정
 df <- data.frame(Y = Y, treat = treatment, weights = weights)
 fit <- lm(Y ~ treat, data = df, weights = weights)
 summary(fit)
 ```
-
 
 #### 고차원 자료의 매칭
 
@@ -51569,7 +50408,6 @@ summary(fit)
 - 해석 가능성: PCA나 오토인코더 같은 방법이 효과적일 수 있지만 변환된 특성이 원래의 공변량과 직접 대응하지 않아 매칭의 해석 가능성을 모호하게 만들 수 있다. 라쏘와 같은 희소 방법은 원래 공변량을 선택함으로써 해석 가능성을 유지한다.
 - 계산 효율성: 랜덤 사영이나 벌점화 회귀 같은 기법은 대규모 데이터셋에 대해 계산 효율적이고 확장성이 뛰어난 반면, 오토인코더 및 결합 학습 접근법은 더 많은 학습 시간과 하이퍼파라미터 튜닝을 요구할 수 있다.
 
-
 #### 다중 처치의 매칭
 
 많은 실무 환경에서 연구자들은 셋 이상의 처치 수준에 대한 인과효과를 추정해야 하는 과제에 직면한다. 예를 들어 마케팅 캠페인이 세 가지 변형(통제군, 가벼운 노출, 강한 노출)을 가질 수 있고 정책 평가가 여러 가지 개입 방식을 포함할 수 있다. 표준적인 이항 처치 매칭 방법은 이러한 경우에 부족하므로 방법론적 확장이 필요하다.
@@ -51581,7 +50419,6 @@ summary(fit)
 - 다중 집단 전반에 걸친 공통 지지 영역(Common support) 확보
 - 모든 처치 쌍에 걸쳐 균형 잡힌 방식으로 교란요인 보정
 - 처치 수가 증가함에 따른 공변량 불균형 및 차원 관리
-
 
 ##### 다중 처치의 매칭 접근법
 
@@ -51611,7 +50448,6 @@ lopez2017estimation 은 CBPS를 다항 처치 환경으로 확장했다. 단순�
 
 GPS를 스칼라 점수로 축약하는 대신 GPS 공간에서 유클리드 거리나 마할라노비스 거리와 같은 측도를 사용하여 전체 성향점수 벡터를 활용한 매칭을 수행할 수 있다. 이 접근법은 일반화 성향점수 밀도 추정을 사용하여 연속형 처치를 다루는 zhao2021propensity 와 맥을 같이한다.
 
-
 ##### MatchIt 및 대안을 사용한 다중 처치 매칭
 
 R의 `MatchIt` 패키지는 원래 이항 처치 환경을 염두에 두고 개발되었지만 쌍별 매칭과 신중한 설계를 통해 다중 처치 집단을 처리하도록 확장할 수 있다. 그러나가 접근법은 수동 데이터 준비와 ATT, ATC, ATE 등 관심 인과 추정대상에 대한 명확한 이해를 필요로 한다.
@@ -51621,11 +50457,11 @@ R의 `MatchIt` 패키지는 원래 이항 처치 환경을 염두에 두고 개�
 공유된 통제군 대비 여러 처치의 효과를 추정하는 직관적인 방법은 통제군과 각 처치군 간에 별도의 쌍별 매칭을 수행하는 것이다.
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(MatchIt)
 library(cobalt)  # 균형 점검용
 
-## 예제 데이터셋: 시뮬레이션
+# 예제 데이터셋: 시뮬레이션
 set.seed(123)
 n <- 400
 df <- data.frame(
@@ -51636,14 +50472,14 @@ df <- data.frame(
   outcome = rnorm(n)
 )
 
-## 처치 수준 정의
+# 처치 수준 정의
 treatment_levels <- c("A", "B", "C")
 control_level <- "control"
 
-## 가중치 열 초기화
+# 가중치 열 초기화
 df$match.weights <- 0
 
-## 통제군 대비 각 처치군의 쌍별 매칭 수행
+# 통제군 대비 각 처치군의 쌍별 매칭 수행
 for (treat in treatment_levels) {
 # 통제군과 현재 처치군으로 부분집합 구성
   subset_df <- df[df$treat %in% c(treat, control_level), ]
@@ -51660,11 +50496,11 @@ for (treat in treatment_levels) {
   df[matched_units, "match.weights"] <- m.out$weights[matched_units]
 }
 
-## 공변량 균형 점검
+# 공변량 균형 점검
 bal.tab(treat ~ cov1 + cov2 + cov3, data = df,
         weights = df$match.weights, method = "matching")
 
-## 가중 회귀를 이용한 처치효과 추정
+# 가중 회귀를 이용한 처치효과 추정
 model <- glm(outcome ~ relevel(treat, ref = "control"),
              data = df[df$match.weights > 0, ],
              weights = match.weights)
@@ -51679,11 +50515,11 @@ summary(model)
 통제군이 각 처치를 받았을 경우 어떤 결과가 나타났을지, 즉 ATC를 추정하고자 하는 경우가 있다. 이를 위해 초점 모집단을 반전시켜 통제 단위를 각 처치군에 매칭한다. 실무적으로 이는 통제군을 온전히 유지하면서 각 처치군을 통제군에 별도로 매칭함을 뜻한다.
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(MatchIt)
 library(cobalt)
 
-## 예제 데이터 시뮬레이션
+# 예제 데이터 시뮬레이션
 set.seed(456)
 n <- 400
 df <- data.frame(
@@ -51694,14 +50530,14 @@ df <- data.frame(
   outcome = rnorm(n)
 )
 
-## 처치 수준 정의
+# 처치 수준 정의
 treatment_levels <- c("A", "B", "C")
 control_level <- "control"
 
-## 가중치 열 초기화
+# 가중치 열 초기화
 df$match.weights <- 0
 
-## 처치 단위를 통제군에 매칭하여 ATC 추정
+# 처치 단위를 통제군에 매칭하여 ATC 추정
 for (treat in treatment_levels) {
 # 현재 처치군과 통제군으로 부분집합 구성
   subset_df <- df[df$treat %in% c(treat, control_level), ]
@@ -51720,11 +50556,11 @@ for (treat in treatment_levels) {
   df[matched_ids, "match.weights"] <- m.out$weights[matched_ids]
 }
 
-## 균형 점검 (선택적)
+# 균형 점검 (선택적)
 bal.tab(treat ~ cov1 + cov2 + cov3, data = df,
         weights = df$match.weights, method = "matching")
 
-## 가중 회귀를 통한 ATC 추정
+# 가중 회귀를 통한 ATC 추정
 model <- glm(outcome ~ relevel(treat, ref = "control"),
              data = df[df$match.weights > 0, ],
              weights = match.weights)
@@ -51738,10 +50574,10 @@ summary(model)
 매칭된 데이터셋을 구축한 후 매칭 표본에 대한 회귀를 사용하여 처치효과를 추정할 수 있다.
 
 ```r
-## 매칭된 데이터 먼저 부분집합화
+# 매칭된 데이터 먼저 부분집합화
 matched_data <- df[df$match.weights > 0, ]
 
-## 부분집합의 가중치를 사용하여 가중 회귀 적합
+# 부분집합의 가중치를 사용하여 가중 회귀 적합
 model <- glm(outcome ~ relevel(treat, ref = "control"),
              data = matched_data,
              weights = matched_data$match.weights)
@@ -51755,17 +50591,16 @@ summary(model)
 - 중첩(공통 지지 영역) 가정은 각 쌍별 비교마다 개별적으로 검증되어야 한다.
 - 각 비교마다 매칭 표본이 달라질 수 있어 종합적인 추론이나 결합 가설 검정이 복잡해질 수 있다.
 
-
 ##### 대안: `WeightIt`을 사용한 다중 처치 가중치 부여
 
 다중 처치 환경에서 매칭은 번거로울 수 있다. 가중치 접근법은 특히 모든 처치 수준에 걸친 ATE나 ATC를 동시에 추정할 때 더 매끄러운 프레임워크를 제공한다. `WeightIt` 패키지는 강력한 진단 지원과 유연한 추정을 통해 성향점수 가중치를 다중 처치 시나리오로 확장한다.
 
 ```r
-## 필요한 라이브러리 로드
+# 필요한 라이브러리 로드
 library(WeightIt)
 library(cobalt)
 
-## 예제 데이터 시뮬레이션
+# 예제 데이터 시뮬레이션
 set.seed(789)
 n <- 400
 df <- data.frame(
@@ -51776,20 +50611,20 @@ df <- data.frame(
   outcome = rnorm(n)
 )
 
-## 다항 로지스틱 회귀를 사용하여 모든 처치 수준에 걸친 ATE 가중치 추정
+# 다항 로지스틱 회귀를 사용하여 모든 처치 수준에 걸친 ATE 가중치 추정
 w.out <- weightit(
   treat ~ cov1 + cov2 + cov3,
   data = df,
   estimand = "ATE",
   method = "glm"  # 3개 이상의 범주형 처치일 때 다항 모형 적용)
 
-## 공변량 균형 점검
+# 공변량 균형 점검
 bal.tab(w.out)
 
 bal.tab(w.out, which.treat = c("A", "B", "C"))
 
 
-## 강건 표준오차를 이용한 처치효과 추정
+# 강건 표준오차를 이용한 처치효과 추정
 library(jtools)
 model <- glm(outcome ~ relevel(treat, ref = "control"),
              data = df,
@@ -51819,7 +50654,6 @@ summ(model, robust = "HC1")
 
 일반적으로 가중치 부여는 다중 처치 환경에서 인과효과를 추정할 때 더 확장 가능하고 일관된 프레임워크를 제공하는 반면, 매칭은 개별 쌍의 해석 가능성과 투명성이 중요할 때 유용할 수 있다.
 
-
 #### 다수준 처치의 매칭
 
 일부 처치는 단순한 명목형이 아니라 "낮음", "중간", "높음" 용량과 같이 순서형(ordinal) 구조를 갖는다. 이는 수준들 사이에 자연스러운 순서가 존재한다는 점에서 다항 처치와 구별된다. 이러한 구조를 모형에 반영하면 추정 효율성과 해석 가능성을 모두 높일 수 있다.
@@ -51848,8 +50682,7 @@ yang2016propensity 는 순서형 처치 매칭을 위한 프레임워크를 제�
 - 매칭 및 하위분류 루틴
 - 공변량 균형 평가 진단
 
-
-#### 연속형 처치의 매칭 
+#### 연속형 처치의 매칭
 
 성향점수를 이항에서 다항, 순서형 처치로 일반화하는 자연스러운 종착점은 처치가 완전한 연속형인 경우다. 즉, 순서형 요인의 한 수준이 아니라 연속된 투여량 $D \in \mathcal{D} \subset \mathbb{R}$인 경우다. 이에 따라 실질적인 연구 질문도 바뀐다. 전달해야 할 결과는 더 이상 단일 대비나 소수의 쌍별 효과가 아니라, 각 투여량에서의 평균 잠재적 결과를 나타내는 전체 용량-반응 함수(dose-response function) $\mu(d) = \mathbb{E}[Y(d)]$가 된다. 데이터가 곡선을 지지할 때 단일 숫자로 요약해 보고하는 것은 기껏해야 기회를 놓치는 것이고 최악의 경우 이질성을 평균화하여 은폐하는 것이다.
 
@@ -51910,20 +50743,20 @@ suppressPackageStartupMessages({
 
 set.seed(20240515)
 
-## 가상 데이터 생성: 연속형 처치 D는 3개의 교란변수 X1, X2, X3에 의존함.
-## 참된 용량-반응은 D에 대해 2차 함수이며 D = 2 근처에서 최댓값을 가짐
-## (직업 훈련 프로그램에서 흔히 나타나는 역U자 형태).
+# 가상 데이터 생성: 연속형 처치 D는 3개의 교란변수 X1, X2, X3에 의존함.
+# 참된 용량-반응은 D에 대해 2차 함수이며 D = 2 근처에서 최댓값을 가짐
+# (직업 훈련 프로그램에서 흔히 나타나는 역U자 형태).
 n <- 2000
 X1 <- rnorm(n)
 X2 <- rnorm(n)
 X3 <- rbinom(n, 1, 0.4)
 
-## 처치 배정 모형: D ~ Normal( mu(X), sigma^2 ).
+# 처치 배정 모형: D ~ Normal( mu(X), sigma^2 ).
 mu_D    <- 1.5 + 0.6 * X1 - 0.4 * X2 + 0.5 * X3
 sigma_D <- 1.0
 D       <- rnorm(n, mu_D, sigma_D)
 
-## 결과 모형: D에 대해 2차 함수이며 X를 통한 교란 존재.
+# 결과 모형: D에 대해 2차 함수이며 X를 통한 교란 존재.
 Y <- 0.3 + 1.2 * D - 0.3 * D^2 + 0.5 * X1 + 0.2 * X2 - 0.1 * X3 +
      rnorm(n, sd = 0.5)
 
@@ -51934,7 +50767,7 @@ head(dat)
 hirano2004propensity 절차의 첫 번째 단계는 각 단위의 실제 용량에서 평가된 $X$가 주어졌을 때 $D$의 조건부 밀도인 GPS를 추정하는 것이다. 정규 밀도를 가정하고 OLS로 $\mu(X)$를 적합한다.
 
 ```r
-## 1단계: X가 주어졌을 때 D의 조건부 평균 적합
+# 1단계: X가 주어졌을 때 D의 조건부 평균 적합
 gps_mean_model <- lm(D ~ X1 + X2 + X3, data = dat)
 mu_hat         <- predict(gps_mean_model)
 sigma_hat      <- sd(residuals(gps_mean_model))
@@ -51960,7 +50793,7 @@ balance_check <- dat %>%
     n        = n()
   )
 
-## 비교를 위한 조정 전 단순 상관관계:
+# 비교를 위한 조정 전 단순 상관관계:
 raw_cor <- data.frame(
   R_quint  = "RAW (미조정 원자료)",
   cor_D_X1 = cor(dat$D, dat$X1),
@@ -51986,9 +50819,9 @@ summary(outcome_model)$coefficients
 ```r
 d_grid <- seq(min(dat$D), max(dat$D), length.out = 100)
 
-## D의 각 그리드 값에 대해, D를 해당 그리드 값으로 고정하고(반사실적 용량에서 GPS 재계산)
-## 모든 단위의 결과를 예측한 후 경험적 공변량 분포에 걸쳐 평균을 냄.
-## 예측치의 평균이 바로 해당 용량에서의 용량-반응 값이 됨.
+# D의 각 그리드 값에 대해, D를 해당 그리드 값으로 고정하고(반사실적 용량에서 GPS 재계산)
+# 모든 단위의 결과를 예측한 후 경험적 공변량 분포에 걸쳐 평균을 냄.
+# 예측치의 평균이 바로 해당 용량에서의 용량-반응 값이 됨.
 dose_response <- sapply(d_grid, function(d_val) {
   r_at_d <- dnorm(d_val, mean = mu_hat, sd = sigma_hat)
   preds  <- predict(outcome_model,
@@ -52019,17 +50852,17 @@ ggplot(curve_df, aes(x = D)) +
 실제 연구 작업에는 Khoshnevis, Wu, Braun이 개발한 CRAN의 `CausalGPS` 패키지를 권장한다. 이 패키지는 유연한(머신러닝 기반) 밀도 추정과 노출-반응 함수를 위한 내장 비모수 추정량을 지원하며 GPS 기반 용량-반응 분석의 매칭 및 가중 버전을 모두 구현한다. 파이프라인은 GPS 추정, 매칭 또는 가중 대응 가중치 계산, 가상 모집단 생성, 용량-반응 곡선 추정의 4단계로 구성된다.
 
 ```r
-## install.packages("CausalGPS")  # CRAN, Khoshnevis, Wu, Braun
+# install.packages("CausalGPS")  # CRAN, Khoshnevis, Wu, Braun
 library(CausalGPS)
 
 set.seed(20240515)
 
-## 가상 데이터: 연속형 노출 w, 6개 교란요인, 결과 Y
+# 가상 데이터: 연속형 노출 w, 6개 교란요인, 결과 Y
 m_d <- generate_syn_data(sample_size = 1000)
 head(m_d)
 
-## 1단계: 일반화 성향점수 추정.
-## 노출의 조건부 분포에 대해 정규 밀도를 가정하고 그래디언트 부스팅(XGBoost) 밀도 모형 사용.
+# 1단계: 일반화 성향점수 추정.
+# 노출의 조건부 분포에 대해 정규 밀도를 가정하고 그래디언트 부스팅(XGBoost) 밀도 모형 사용.
 gps_obj <- estimate_gps(
   .data       = m_d,
   .formula    = w ~ I(cf1^2) + cf2 + I(cf3^2) + cf4 + cf5 + cf6,
@@ -52037,8 +50870,8 @@ gps_obj <- estimate_gps(
   gps_density = "normal"
 )
 
-## 2단계: 매칭 가중치 계산. 매칭은 L1 거리를 사용하여 (노출, GPS) 공간에서 수행됨.
-## delta_n은 노출 측 대역폭을 제어하고 scale은 노출 대 GPS 근접성의 균형을 맞춤.
+# 2단계: 매칭 가중치 계산. 매칭은 L1 거리를 사용하여 (노출, GPS) 공간에서 수행됨.
+# delta_n은 노출 측 대역폭을 제어하고 scale은 노출 대 GPS 근접성의 균형을 맞춤.
 cw_object <- compute_counter_weight(
   gps_obj      = gps_obj,
   ci_appr      = "matching",
@@ -52047,14 +50880,14 @@ cw_object <- compute_counter_weight(
 )
 
 3단계: 가상 모집단 구축 (각 행은 실제로 받은 용량에서 재균형된 모집단에
-## 자신과 같은 단위가 몇 개나 나타날지를 나타내는 가중치를 가짐).
+# 자신과 같은 단위가 몇 개나 나타날지를 나타내는 가중치를 가짐).
 pseudo_pop <- generate_pseudo_pop(
   .data               = m_d,
   cw_obj              = cw_object,
   covariate_col_names = c("cf1", "cf2", "cf3", "cf4", "cf5", "cf6")
 )
 
-## 4단계: 용량 값 그리드에서 노출-반응 곡선 추정.
+# 4단계: 용량 값 그리드에서 노출-반응 곡선 추정.
 erf_obj <- estimate_erf(
   .data           = pseudo_pop$.data,
   .formula        = Y ~ w,
@@ -52089,7 +50922,6 @@ cw_weight <- compute_counter_weight(
 두 번째 진단은 전체적으로 그리고 각 용량에서의 재균형 후 유효 표본 크기다. 데이터의 아주 작은 하위 집합에 과도한 가중치를 부여함으로써만 균형을 달성하는 가상 모집단은 취약하며 용량-반응 신뢰구간이 넓어지고 작은 섭동에도 민감해진다.
 
 세 번째 진단은 공통 지지 영역 점검이다. 모든 공변량 프로필의 단위가 관측될 양의(또는 최소한 무시할 수 없는) 확률을 갖는 용량 범위를 식별해야 한다. 용량-반응은이 범위에서만 식별되며 이를 넘어선 외삽은 데이터가 아니라 모형에 관한 진술일 뿐이다.
-
 
 #### 반복 처치의 매칭(시간가변 처치)
 
@@ -52128,8 +50960,7 @@ $$
 - 강건한 추론을 유지하기 위해 극단적 가중치를 다듬거나(trimming) 절단(truncating)하는 작업이 필요할 때가 많다.
 - 동적 처치 체계(Dynamic treatment regimes)는 구조적 중첩 평균 모형과 같은 추가적인 일반화를 필요로 할 수 있다.
 
-
-### 비관측변수에 의한 선택 
+### 비관측변수에 의한 선택
 
 무작위 실험은 미관측 요인으로 인한 편향을 제거하는 데 도움이 되지만 관찰자료는 누락된 변수가 처치 배정과 결과 모두에 공동으로 영향을 미치는 상황인 비관측변수에 의한 선택에 취약하다. 관측변수에 의한 선택과 달리 이러한 미관측 교란요인은 회귀나 매칭 기법으로 직접 통제할 수 없다.
 
@@ -52161,8 +50992,7 @@ $$
 
 고객 유지, 신용 평가, 가격 책정 분석과 같은 응용 비즈니스 연구에서 비관측변수에 의한 선택은 불가피한 경우가 많다. 이러한 방법들이 문제를 *제거*하지는 못하지만 숨은 편향의 위험을 정량화하고 해석할 수 있는 프레임워크를 제공한다. 도구의 선택은 구체적인 맥락, 데이터 가용성, 기저 가정의 타당성에 따라 달라진다.
 
-
-#### Rosenbaum 경계 
+#### Rosenbaum 경계
 
 Rosenbaum 경계는 처치 배정에 대한 미관측 변수의 잠재적 효과를 포착하는 민감도 모수 $\Gamma$(감마)를 도입하여 숨은 편향에 대한 처치효과 추정치의 강건성을 평가한다.
 
@@ -52173,16 +51003,13 @@ $\Gamma$는 미지의 값이므로 민감도 분석은 $\Gamma$를 변화시키�
 
 미관측 변수가 처치 선택과 결과 모두에 영향을 미쳐야 하므로 Rosenbaum 경계는 흔히 최악 조건 분석(worst-case analysis)으로 설명된다 (diprete2004assessing).
 
-
 연령과 교육 수준을 바탕으로 두 사람을 매칭했다고 하자. 한 사람은 처치를 받고 다른 사람은 받지 않는다. 그들 중 한 사람이 처치를 받을 가능성을 두 배 높게 만드는 측정되지 않은 특성(예: 동기 부여)이 존재한다면 이는 $\Gamma = 2$에 해당한다.
 
 그런 다음 우리는 묻는다: *우리의 결과가 통계적 유의성을 잃는 $\Gamma$ 수준은 얼마인가?* 그 수준이 매우 높다면(예: $\Gamma = 3$ 이상) 우리의 발견에 대해 더 큰 확신을 가질 수 있다.
 
-
 쉽게 설명하자면, 오직 미관측 특성(동기 부여 등)에서만 차이가 나는 매칭된 두 개인을 생각해보자. 이 미관측 요인 때문에 한 사람이 처치를 받을 확률이 두 배 더 높다면 이는 $\Gamma = 2$에 해당한다. 우리는 질문한다: *이 정도의 숨은 편향 하에서도 처치효과가 여전히 유의미하게 유지되는가?*
 
 추정된 효과가 높은 $\Gamma$ 값(예: $\Gamma > 2$)에서만 비유의적으로 변한다면 그 효과는 강건하다고 간주된다. 반대로 $\Gamma \approx 1.1$에서 이미 통계적 유의성이 사라진다면 그 효과는 숨은 편향에 대단히 민감한 것이다.
-
 
 ##### 기술 요약
 
@@ -52198,7 +51025,6 @@ $\Gamma$는 미지의 값이므로 민감도 분석은 $\Gamma$를 변화시키�
 - 처치효과가 비유의적으로 변하는 임계 $\Gamma$ 값
 
 이 분석들이 처치효과 추정치에 대한 엄밀한 경계를 제공하는 것은 아니다. 이를 위해서는 상대 상관 제한과 같은 다른 접근법이 필요하다.
-
 
 ##### 기술적 프레임워크
 
@@ -52226,7 +51052,6 @@ $$
 
 여기서 $u_i$는 미관측 공변량이고 $x_i$는 관측된 공변량이다. $\gamma$가 클수록 미관측 변수의 영향력이 강해진다.
 
-
 ##### 민감도 분석 절차
 
 1. 타당한 $\Gamma$ 범위를 선택한다(일반적으로 1에서 2.5).
@@ -52236,12 +51061,11 @@ $$
 
 처치가 군집화되어 있는 경우(지역이나 학교 등) 표준 Rosenbaum 경계를 조정해야 한다. 회귀에서의 군집 표준오차와 유사하게 민감도 분석을 군집 환경으로 확장하는 방법은 hansen2014clustered 를 참조하라.
 
-
 ##### 마케팅 실증 예제
 
 표 63 는 실제 마케팅 연구에서 처치효과를 무효화하는 데 필요한 임계 $\Gamma$ 값을 보고한다.
 
-: 주요 마케팅 연구의 임계 Rosenbaum $\Gamma$ 값. 
+: 주요 마케팅 연구의 임계 Rosenbaum $\Gamma$ 값.
 
 +---------------------------+-------------------+-----------------------------------------------------------+
 | 연구 | 임계 $\Gamma$ | 맥락 |
@@ -52273,7 +51097,7 @@ library(MatchIt)
 library(Matching)
 data("lalonde", package = "MatchIt")
 
-## 매칭
+# 매칭
 matched <- matchit(treat ~ age + educ, data = MatchIt::lalonde, method = "nearest")
 summary(matched)
 matched_data <- match.data(matched)
@@ -52282,10 +51106,10 @@ matched_data <- match.data(matched)
 treatment_group <- subset(matched_data, treat == 1)
 control_group   <- subset(matched_data, treat == 0)
 
-## rbounds 패키지 로드
+# rbounds 패키지 로드
 library(rbounds)
 
-## P-값 민감도
+# P-값 민감도
 psens_res <- psens(treatment_group$re78,
                    control_group$re78,
                    Gamma = 2,
@@ -52340,11 +51164,9 @@ senmw(lead150, gamma = 2, trim = 2)
 
 ```
 
-
-#### 상대 상관 제한 
+#### 상대 상관 제한
 
 많은 관찰연구에서 연구자들은 회귀 모형에 포함되지 않은 미관측 변수의 영향에 대해 우려한다. 포괄적인 통제 변수 집합을 포함한 후에도 생략된 변수가 여전히 추정된 처치효과를 편향시킬 가능성은 항상 존재한다. 상대 상관 제한 (Relative Correlation Restrictions; RCR)은 미관측 선택을 관측된 선택과 비교함으로써 이러한 편향의 잠재적 크기를 평가하는 공식적인 방법을 제공한다.
-
 
 선형 결과 모형으로 시작하자.
 
@@ -52369,7 +51191,6 @@ $$
 
 그러나 관찰 환경에서가 가정은 성립하지 않을 수 있다. $X_i$와 $Y_i$ 모두에 영향을 미치는 미관측 교란요인이 존재하여 $\beta$의 OLS 추정치를 편향시킬 수 있다. 상대 상관 제한 프레임워크는 관측변수에 의한 선택 대비 비관측변수에 의한 선택의 상대적 강도에 대한 가정하에서 처치효과의 경계를 설정하는 방법을 제공한다.
 
-
 이 방법은 원래 altonji2005selection 에 의해 제안되었으며 이후 krauth2016bounding 에 의해 확장되었다. 핵심 아이디어는 처치와 오차항 간의 상관관계가 처치와 관측된 통제변수 간의 상관관계에 비례한다고 가정하는 것이다.
 
 $$
@@ -52385,14 +51206,12 @@ $$
 
 이 접근법은 생략 변수 편향의 정도에 관한 가정에 기반하여 처치효과의 경계를 설정할 수 있게 해준다.
 
-
 $\lambda$의 선택은 중요하며 본질적으로 주관적이지만 몇 가지 지침과 실증적 선례가 도움이 된다.
 
 - 작은 $\lambda$ 값(예: 0--1)은 완만한 수준의 편향을 나타내며 비관측변수에 의한 선택이 지배적이지 않음을 시사한다.
 - 큰 값(예: $\lambda > 2$ 이상)은 생략된 변수가 관측된 통제변수보다 처치를 훨씬 더 잘 예측해야 함을 의미하며 잘 명시된 모형에서는 강력하고 종종 비현실적인 가정이다.
 
 이는 RCR을 인과 추정치에 대한 *스트레스 테스트*(내 결과를 뒤집으려면 미관측 선택이 얼마나 심각해야 하는가?)로 매우 유용하게 만든다.
-
 
 이 방법은 추정된 효과의 강건성을 평가하기 위해 다양한 마케팅 및 디지털 전략 환경에 적용되었다. 몇 가지 주목할 만한 사례는 다음과 같다.
 
@@ -52408,20 +51227,19 @@ $\lambda$의 선택은 중요하며 본질적으로 주관적이지만 몇 가�
 
 이러한 높은 $\lambda$ 값은 추정된 처치효과를 상쇄하기 위해 비관측 선택이 관측 선택보다 3~7배 더 강해야 함을 의미한다. 실무적 관점에서 이는 해당 효과들이 생략 변수 편향에 강건하다는 강력한 증거를 제공한다.
 
-
 krauth2016bounding 이 개발한 R의 `rcrbounds` 패키지를 사용하여 상대 상관 제한을 추정할 수 있다. 이 패키지는 다양한 $\lambda$ 값에 걸쳐 처치효과의 경계를 추정하고 효과가 통계적으로 유의하게 유지될 것인지에 대한 추론을 제공한다. 그림은 ChickWeight 예제에 대해 $\lambda$에 따른 추정 처치효과 경계를 도표화한다.
 
 ```r
-## 필요시 설치:
-## remotes::install_github("bvkrauth/rcr/r/rcrbounds")
-## 세션별로 reticulate가 해석하도록 Python 백엔드 선언
+# 필요시 설치:
+# remotes::install_github("bvkrauth/rcr/r/rcrbounds")
+# 세션별로 reticulate가 해석하도록 Python 백엔드 선언
 reticulate::py_require("rcrbounds")
 library(rcrbounds)
 
-## ChickWeight 데이터셋을 이용한 예제
+# ChickWeight 데이터셋을 이용한 예제
 data("ChickWeight")
 
-## Diet를 통제하면서 Time이 체중에 미치는 처치효과 추정
+# Diet를 통제하면서 Time이 체중에 미치는 처치효과 추정
 rcr_res <- rcrbounds::rcr(
     formula = weight ~ Time | Diet, 
     data = ChickWeight, 
@@ -52429,20 +51247,19 @@ rcr_res <- rcrbounds::rcr(
     rc_range = c(0, 1)
 )
 
-## 요약 출력
+# 요약 출력
 summary(rcr_res)
 
-## 처치효과가 0과 유의하게 다른지 검정
+# 처치효과가 0과 유의하게 다른지 검정
 rcrbounds::effect_test(rcr_res, h0 = 0)
 
-## 처치효과 경계 도표화
+# 처치효과 경계 도표화
 plot(rcr_res)
 ```
 
 이 도표는 미관측변수에 의한 선택을 더 강하게 허용함에 따라(즉, $\lambda$가 증가함에 따라) 추정된 처치효과가 어떻게 변화하는지 보여준다. 높은 $\lambda$에서도 효과가 일관되게 0과 다르게 유지된다면 강건성에 대한 시각적 증거가 된다.
 
-
-#### 계수 안정성 경계 
+#### 계수 안정성 경계
 
 강건한 회귀 분석은 잠재적인 생략 변수 편향을 고려하는 방법을 필요로 한다. 이 문헌에 대한 주요 기여는 altonji2005selection 의 비례 선택 모형을 기반으로 구축된 oster2019unobservable 의 계수 안정성 프레임워크다. oster2019unobservable 은 관심 계수의 움직임과 $R^2$로 측정된 모형 적합도의 변화를 사용하여 미관측 변수로 인한 편향을 유계화할 수 있는 조건을 도출했다.
 
@@ -52519,7 +51336,6 @@ $$
 
 $\delta^{\text{EA}}>1$일 때 추정치를 무효화하려면 미관측 변수가 관측 변수보다 $X$를 *더 많이* 예측해야 한다.
 
-
 masten2022effect 는 더 강력한 결과를 증명했다. 가정 (1)--(3) 하에서 부호 전환 붕괴점(sign-change breakdown)
 
 $$
@@ -52531,9 +51347,7 @@ $$
 
 은 $R^2_{\max}>R^2_{\text{med}}$이고 $\beta_{\text{short}}\neq\beta_{\text{med}}$일 때 *항상* $\le 1$이다. 따라서 전통적인 "$\delta = 1$ 규칙"은 효과의 *방향*이 강건함을 결코 보장할 수 없으며 오직 *크기*에 대해만 말해줄 뿐이다. 따라서 $\delta^{EA}$와 $\delta^{SC}$를 모두 제시하는 것이 중요하다.
 
-
 oster2019unobservable 은 무작위 실험의 외부 증거를 바탕으로 $R^2_{\max}=1.3R^2_{\text{med}}$를 권장하지만 연구자들은 특히 $R^2_{\text{med}}$가 완만한 경우가 선택을 변화시켜 보아야 한다. cinelli2020making 은 문제를 편-$R^2$ 공간으로 재정식화하고 `sensemakr` 패키지에 구현된 강건성 값(robustness value)을 제안했다. imbens2003sensitivity 는 보완적인 등고선 도표 도구를 제공한다.
-
 
 ```r
 library(tidyverse)
@@ -52544,7 +51358,7 @@ library(robomit)
 data("lalonde", package = "MatchIt")
 lalonde <- lalonde %>% mutate(log_re78 = log(re78 + 1))
 
-## 필요시 인종 더미 생성
+# 필요시 인종 더미 생성
 if (!("black" %in% names(lalonde))) {
   lalonde <- lalonde %>% mutate(
     black  = as.integer(race == "black"),
@@ -52552,19 +51366,19 @@ if (!("black" %in% names(lalonde))) {
   )
 }
 
-## nodegree 변수명 패치
+# nodegree 변수명 패치
 if (!("nodegr" %in% names(lalonde))) {
   if ("nodegree" %in% names(lalonde)) {
     lalonde <- lalonde %>% rename(nodegr = nodegree)
   }
 }
 
-## 0/1 지시변수 확인
+# 0/1 지시변수 확인
 lalonde <-
     lalonde %>% mutate(across(c(treat, black, hispan, married, nodegr),
                               as.numeric))
 
-## 분석 표본 및 R^2
+# 분석 표본 및 R^2
 vars <- c(
     "log_re78",
     "treat",
@@ -52588,7 +51402,7 @@ R2_med <- summary(
 )$r.squared
 R2_max <- 1.3 * R2_med # Oster 기본 상한값
 
-## β* (δ = 1) 및 δ* (β = 0)
+# β* (δ = 1) 및 δ* (β = 0)
 beta_tbl  <- o_beta(
     y = "log_re78",
     x = "treat",
@@ -52618,7 +51432,7 @@ list(편향조정_beta = beta_val,
 ```
 
 ```r
-## 1.  Rmax 변화에 따른 δ* (무효화 곡선)
+# 1.  Rmax 변화에 따른 δ* (무효화 곡선)
 o_delta_rsq_viz(
   y   = "log_re78", x = "treat",
   con = "age + educ + black + hispan + married + nodegr + re74 + re75",
@@ -52627,7 +51441,7 @@ o_delta_rsq_viz(
   data = model_df
 )
 
-## 2.  δ*의 부트스트랩 표본추출 분포
+# 2.  δ*의 부트스트랩 표본추출 분포
 o_delta_boot_viz(
   y   = "log_re78", x = "treat",
   con = "age + educ + black + hispan + married + nodegr + re74 + re75",
@@ -52643,7 +51457,7 @@ o_delta_boot_viz(
   data   = model_df
 )
 
-## 3.  Rmax 그리드에 따른 편향 조정 β*
+# 3.  Rmax 그리드에 따른 편향 조정 β*
 o_beta_rsq_viz(
   y   = "log_re78", x = "treat",
   con = "age + educ + black + hispan + married + nodegr + re74 + re75",
@@ -52662,13 +51476,11 @@ o_beta_rsq_viz(
 <!-- Chapter: 35.01-panel-matching.Rmd -->
 <!-- ========================================= -->
 
-
-## 시계열 횡단면 자료를 위한 패널 매칭 
+## 시계열 횡단면 자료를 위한 패널 매칭
 
 이 장에서 지금까지 다룬 매칭 방법들은 각 단위를 단일 횡단면 관측치로 취급한다. 동일한 단위가 시간에 따라 반복 관측되고 처치가 켜지고 꺼질 수 있는 시계열 횡단면(Time-Series Cross-Sectional; TSCS) 데이터는 다른 매칭 논리를 요구한다. 단일 시점에서 처치 단위를 유사한 통제 단위와 매칭하는 대신, 처치된 단위-시점(unit-period)을 최근 처치 이력을 공유하는 통제 단위-시점들과 매칭한다. Imai, Kim, Wang (2023)은 이를 패널 매칭(Panel Matching)으로 정식화하고 `PanelMatch` 패키지로 구현했으며 적절하게 가중된 매칭 추정량이 처치효과 이질성 하에서 동적 이원고정효과 회귀가 암묵적으로 근사하려다 실패하는 대상을 올바르게 추정함을 증명했다 (imai2021matching).
 
 이 절에서는 패널 매칭 프레임워크를 전개하고 패키지의 표준적인 민주화와 경제 성장 응용을 복제하며 유사한 점 추정치를 산출하는 단순 가중치 미부여 이원고정효과 회귀와 신뢰할 수 있는 패널 매칭 추정치를 구별하는 진단 절차를 실습한다.
-
 
 왜 이원고정효과만으로는 불충분한가
 
@@ -52679,7 +51491,6 @@ Y_{it} = \alpha_i + \gamma_t + \beta X_{it} + \sum_{\ell=1}^{L}\left(\rho_\ell Y
 $$
 
 Imai and Kim (2019, 2021)은이 모형과 시차 결과변수가 없는 단순 정적 이원고정효과 모형이 단위 간 및 시점 간의 모든 쌍별 비교의 분산 가중 평균과 근사적으로 동일하며 처치효과가 시간에 따라 또는 단위에 따라 달라질 때마다가 가중치가 음수가 될 수 있음을 증명했다 (imai2019should; imai2021use). 이 경우 추정된 $\hat\beta$의 부호는 데이터에 존재하는 모든 개별 단위 수준 효과의 부호와 완전히 다를 수 있으며 이는 2기간 스타일 이중차분법에서 Goodman-Bacon 분해를 촉발했던 것과 동일한 "금지된 비교(forbidden comparison)" 문제다. 패널 매칭은 동일한 근본 문제를 회귀 기반이 아닌 설계 기반 관점에서 해결한다.
-
 
 패널 매칭 프레임워크
 
@@ -52697,7 +51508,7 @@ $$
 
 ##### 정제
 
-원시 매칭 집합은 크기가 클 수 있고 다른 처치 전 특성에서 이질적일 수 있으므로, 마할라노비스 거리
+원시 매칭 집합은 크기가 클 수 있고 다른 처치 전 특성에서 이질적일 수 있으므로 마할라노비스 거리
 
 $$
 S_{it}(i') = \frac{1}{L}\sum_{\ell=1}^{L} \sqrt{(V_{i,t-\ell}-V_{i',t-\ell})' \Sigma_{i,t-\ell}^ (V_{i,t-\ell}-V_{i',t-\ell})},
@@ -52720,13 +51531,12 @@ Imai, Kim, Wang은 이것이 적절하게 가중된 이원고정효과 회귀와
 
 세 가지 가정이 추정량을 정당화한다. 단위 간 간섭 없음(한 단위의 결과가 다른 단위의 처치 상태에 의존하지 않음), 제한된 처치 이월 효과(처치 시작의 효과가 $L$기간 매칭 윈도우 및 $F$기간 리드 내에서 완전히 실현됨), 그리고 매칭된 처치 이력을 조건으로 한 평행 추세 가정이다. 즉, 직전 $L$기간 동안 동일한 처치, 결과 및 공변량 이력을 공유했을 때, 처치 단위의 처치 시작이 없었더라면 처치 단위와 매칭된 통제 단위가 동일한 결과 궤적을 따랐을 것임을 의미한다.
 
-
 #### 복제: 민주화와 경제 성장
 
 패키지에 직접 내장된 Acemoglu, Naidu, Restrepo, Robinson의 민주주의 전환 및 경제 성장 데이터를 기반으로 패키지의 대표 응용을 복제한다. `PanelMatch`는 Imai, Kim, Wang의 공식 구현체로 [github.com/insongkim/PanelMatch](https://github.com/insongkim/PanelMatch)에서 관리된다.
 
 ```r
-## install.packages("PanelMatch")
+# install.packages("PanelMatch")
 library(PanelMatch)
 library(tidyverse)
 
@@ -52790,7 +51600,6 @@ plot(pe_obj, ylab = "민주화가 로그 GDP에 미치는 추정 ATT", main = ""
 
 각 리드 $F=0,\dots,4$에서의 추정 효과는 민주화가 소득에 미치는 동적 경로를 추적하며 사건 연구 도표와 직접 비교 가능하지만 TWFE 회귀 계수가 아닌 매칭 집합 가중 차이로부터 도출된다.
 
-
 #### 공변량 균형 및 TWFE와의 비교
 
 균형 진단
@@ -52828,7 +51637,6 @@ modelsummary::modelsummary(
 
 `dem`에 대한 정적 TWFE 계수는 모든 리드와 모든 매칭 집합 가중치를 단일 숫자로 축약한다. 이를 `pe_obj`의 리드별 패널 매칭 추정치와 비교하면 TWFE 추정치가 암묵적 가중치의 인위적 결과물인지 아니면 패널 매칭 동적 경로의 합리적인 요약치인지를 직접 확인할 수 있다. 상당한 괴리, 특히 부호 전환이나 패널 매칭 신뢰대 밖으로 벗어난 추정치는 앞서 논의한 음수 가중치 문제의 징후다.
 
-
 #### 확장: 정제 방법 선택 및 강건성
 
 패널 매칭 추정치를 보고하기 전에 두 가지 강건성 검정이 표준적으로 수행된다.
@@ -52853,7 +51661,6 @@ pe_obj_ps <- PanelEstimate(sets = pm_obj_ps, panel.data = dem_panel,
 summary(pe_obj_ps)
 ```
 
-
 #### 실무적 유용성
 
 패널 매칭은 정책이나 비즈니스 개입이 서로 다른 시점에 서로 다른 단위로 도입되고 분석자가 동적 고정효과 회귀가 조용히 부과할 수 있는 암묵적이고 잠재적으로 음수가 되는 가중치를 피하고자 할 때 자연스러운 도구다. 대표적인 응용 분야로는 주 단위 정책 도입 연구, 시장별 시차를 둔 제품/기능 출시, 기업 수준 기술 도입 등이 있으며 이 모든 환경은 점진적 도입 이중차분법에서 DiD 측면으로 이미 논의되었다. 패널 매칭은 이러한 환경에서 경쟁적이지 않고 상호 보완적인 추정량이다. Callaway-Sant'Anna 추정량과 동일한 집단-시점 처치효과를 목표로 하지만 집단-시점 집계가 아닌 처치 이력에 대한 명시적 단위 매칭을 통해 수행하며 둘 다 사용 가능할 때 두 결과를 비교하는 것 자체가 유용한 강건성 검정이 된다.
@@ -52861,8 +51668,7 @@ summary(pe_obj_ps)
 <!-- Chapter: 35.05-ml-causal-inference.Rmd -->
 <!-- ========================================= -->
 
-
-## 인과 추론을 위한 머신러닝 
+## 인과 추론을 위한 머신러닝
 
 관찰자료에서 인과 추론을 수행하려면 처치와 결과에 공동으로 영향을 미치는 교란변수를 조정해야 한다. 선형 회귀, 성향점수 가중, 모수적 매칭을 중심으로 한 고전적 도구는 분석자가 결과 표면이나 처치 할당 메커니즘 가운데 하나를 올바르게 지정한 모형으로 표현할 수 있다고 가정한다. 공변량 수가 많거나 결과와의 함수 관계를 알 수 없거나 모집단에서 처치 효과가 복잡하게 달라지면 이러한 모수적 가정은 취약해진다. 머신러닝은 바로 이러한 고차원 성가신 함수(nuisance function)에 유연하고 데이터 적응적인 추정량을 제공한다. 현대 문헌의 핵심 기여는 블랙박스 학습기 위에서 구축된 인과 추정량이라도 유효한 신뢰구간을 유지하도록 유연한 예측과 반모수 이론의 구조를 결합하는 방법을 제시한 데 있다.
 
@@ -52890,7 +51696,7 @@ $$
 $$
 \sqrt{n}(\hat{\theta} - \theta_0) = \underbrace{a}_{\text{안정적인 항}} + \underbrace{b}_{\text{정규화 편향}},
 $$
-여기서 두 번째 항은 $\frac{1}{\sqrt{n}}\sum_i W_i \bigl(g_0(X_i) - \hat{g}(X_i)\bigr)$를 포함한다. 모든 머신러닝 추정량은 분산을 통제하기 위해 계수를 축소하거나 트리 깊이를 제한하는 등 정규화를 수행하므로, $g_0 - \hat{g}$의 0으로의 수렴 속도는 모수적 속도 $n^$보다 느리다. 따라서 편향항 $b$는 발산하고 $\hat{\theta}$는 유효한 신뢰구간에 필요한 속도로조차 일치하지 않는다. 이것이 정규화 편향(regularization bias)이며 플러그인 편향 또는 1차 편향이라고도 한다. 이는 소표본에서만 생기는 성가신 문저자가 아니라, 해당 성가신 함수의 오차에 민감한 인과 함수 안에 편향되고 느리게 수렴하는 추정량을 사용하는 데 따른 구조적 결과다.
+여기서 두 번째 항은 $\frac{1}{\sqrt{n}}\sum_i W_i \bigl(g_0(X_i) - \hat{g}(X_i)\bigr)$를 포함한다. 모든 머신러닝 추정량은 분산을 통제하기 위해 계수를 축소하거나 트리 깊이를 제한하는 등 정규화를 수행하므로 $g_0 - \hat{g}$의 0으로의 수렴 속도는 모수적 속도 $n^$보다 느리다. 따라서 편향항 $b$는 발산하고 $\hat{\theta}$는 유효한 신뢰구간에 필요한 속도로조차 일치하지 않는다. 이것이 정규화 편향(regularization bias)이며 플러그인 편향 또는 1차 편향이라고도 한다. 이는 소표본에서만 생기는 성가신 문저자가 아니라, 해당 성가신 함수의 오차에 민감한 인과 함수 안에 편향되고 느리게 수렴하는 추정량을 사용하는 데 따른 구조적 결과다.
 
 두 가지 아이디어가 이를 해결한다. 첫째, 성가신 함수의 오차에 1차적으로 둔감하도록 추정 방정식을 구성한다. 이것이 Neyman 직교성이다. 둘째, 최종 추정량을 계산하는 자료와 분리된 자료에서 성가신 함수를 추정해, 그렇지 않으면 편향을 다시 유입시키는 의존성을 끊는다. 이것이 교차 적합이다. 둘은 이중 머신러닝의 핵심이다.
 
@@ -52898,12 +51704,11 @@ $$
 
 chernozhukov2018double 의 이중 또는 편향 제거 머신러닝(Double / Debiased Machine Learning; DML) 프레임워크는 임의의 머신러닝 방법으로 추정한 고차원 성가신 함수가 존재할 때 저차원 인과 모수를 추정하는 일반적 절차를 제공한다. 이 프레임워크는 Neyman 직교 점수와 교차 적합이라는 두 기둥 위에 세워진다.
 
-
 관심 모수 $\theta_0$가 모멘트 조건 $\mathbb{E}[\psi(Z; \theta_0, \eta_0)] = 0$을 만족한다고 하자. 여기서 $Z$는 관측자료를 모은 것이고 $\psi$는 알려진 점수 함수이며 $\eta_0$는 성가신 함수를 뜻한다. 참값에서 성가신 함수에 대한 기댓값의 미분이 0이면이 점수는 Neyman 직교다.
 $$
 \partial_\eta \, \mathbb{E}\bigl[\psi(Z; \theta_0, \eta)\bigr]\Big|_{\eta = \eta_0} = 0.
 $$
-직교성은 $\hat{\eta}$의 작은 오차가 모멘트 조건에 2차 효과만 미친다는 뜻이다. 머신러닝 오차는 느리지만 병리적이지 않으므로, 각 성가신 함수가 $n^$보다 빠른 속도로 추정되면 $\|\hat{\eta} - \eta_0\|^2$ 형태의 2차항은 $n^$보다 빠르게 0으로 간다. 유연한 학습기는 이러한 속도를 달성할 수 있다. 따라서 1차 정규화 편향은 구성 단계에서 제거된다.
+직교성은 $\hat{\eta}$의 작은 오차가 모멘트 조건에 2차 효과만 미친다는 뜻이다. 머신러닝 오차는 느리지만 병리적이지 않으므로 각 성가신 함수가 $n^$보다 빠른 속도로 추정되면 $\|\hat{\eta} - \eta_0\|^2$ 형태의 2차항은 $n^$보다 빠르게 0으로 간다. 유연한 학습기는 이러한 속도를 달성할 수 있다. 따라서 1차 정규화 편향은 구성 단계에서 제거된다.
 
 부분 선형 모형의 경우 단순 점수 $W(Y - \theta W - g(X))$는 $W$와의 상관관계를 통해 $g$의 오차에 민감하므로 직교하지 않는다. 직교 점수는 처치 변수에서도 교란요인을 편회귀(partialling out)한다. 조건부 처치 평균 $m_0(X) = \mathbb{E}[W \mid X]$와 잔차화된 처치 $V = W - m_0(X)$를 정의하자. Robinson 스타일의 직교 점수는 다음과 같다.
 $$
@@ -52940,7 +51745,7 @@ n <- 2000
 p <- 10
 X <- matrix(runif(n * p), n, p)
 
-## 처치와 결과 모두에 대한 비선형 교란
+# 처치와 결과 모두에 대한 비선형 교란
 g0 <- function(X) sin(2 * pi * X[, 1]) + X[, 2]^2 + 0.5 * X[, 3]
 m0 <- function(X) plogis(1.5 * X[, 1] - X[, 2])
 
@@ -52950,12 +51755,12 @@ Y <- theta_true * W + g0(X) + rnorm(n, sd = 1)
 
 dat <- data.frame(Y = Y, W = W, X)
 
-## 단순 플러그인: 전체 데이터에서 g 추정 후 잔차를 W에 회귀
+# 단순 플러그인: 전체 데이터에서 g 추정 후 잔차를 W에 회귀
 naive_fit <- lm(Y ~ poly(X1, 3) + poly(X2, 3) + X3, data = dat)
 resid_Y <- dat$Y - predict(naive_fit)
 theta_naive <- coef(lm(resid_Y ~ dat$W - 1))
 
-## 교차 적합 직교 (편회귀) 추정량
+# 교차 적합 직교 (편회귀) 추정량
 K <- 5
 folds <- sample(rep(1:K, length.out = n))
 vY <- numeric(n); vW <- numeric(n)
@@ -52975,7 +51780,7 @@ c(단순추정치 = theta_naive, DML추정치 = theta_dml, 참값 = theta_true)
 직교 교차 적합 추정치는 참값 1에 가깝게 위치하는 반면, 단순 플러그인은 처치를 잔차화하지 못해 편향된다. 다항 회귀 대신 진정한 머신러닝 학습기를 사용하더라도 동일한 논리가 훨씬 더 높은 차원에서 유효한 추론을 제공한다. 실무에서는 `DoubleML` 패키지가 다양한 학습기와 함께가 체계를 구현한다.
 
 ```r
-## DoubleML 패키지와 랜덤 포레스트를 사용한 실무 구현
+# DoubleML 패키지와 랜덤 포레스트를 사용한 실무 구현
 library(DoubleML)
 library(mlr3)
 library(mlr3learners)
@@ -53075,7 +51880,7 @@ $$
 
 네트워크 아키텍처는 연결 함수를 직접 반영한다. ReLU 활성화를 갖는 두 개의 작은 피드포워드 신경망이 공변량 $x$를 모수 $\theta_0(x), \theta_1(x), \dots, \theta_m(x)$에 매핑하고 최종 레이어가 $\theta_{m+1}(x)$를 산출하며 고정된 비학습 시그모이드 레이어가가 추정된 모수들을 관측된 처치 벡터 $t$와 결합하여 예측 결과를 생성한다. 학습은 일반적인 평균제곱오차 $\ell(y,t,\theta(x)) = (y - G(\theta(x),t))^2$를 최소화한다.
 
-이 구조는 실무적으로 놀라운 이점을 제공한다. 연결 함수가 개인당 $m+2$개의 자유 성가신 성분($\theta_0,\ldots,\theta_m,\theta_{m+1}$)만을 가지므로, $\hat\theta(\cdot)$의 식별과 수렴에는 $2^m$개 조합 중 단 $m+2$개의 처치 조합(통제 조건, $m$개의 개별 실험, 2개 조합 하나)만 관측하면 충분하다. 10개의 동시 실험의 경우 $1{,}024$개가 아닌 $12$개 조합만 필요하므로 지수적 트래픽 요구량을 선형으로 줄여준다.
+이 구조는 실무적으로 놀라운 이점을 제공한다. 연결 함수가 개인당 $m+2$개의 자유 성가신 성분($\theta_0,\ldots,\theta_m,\theta_{m+1}$)만을 가지므로 $\hat\theta(\cdot)$의 식별과 수렴에는 $2^m$개 조합 중 단 $m+2$개의 처치 조합(통제 조건, $m$개의 개별 실험, 2개 조합 하나)만 관측하면 충분하다. 10개의 동시 실험의 경우 $1{,}024$개가 아닌 $12$개 조합만 필요하므로 지수적 트래픽 요구량을 선형으로 줄여준다.
 
 영향 함수에 의한 편향 제거
 
@@ -53087,7 +51892,7 @@ $$
 $$
 \psi(z,\theta,\Lambda; t, t_0) = \underbrace{H(x,\theta(x); t,t_0)}_{\text{플러그인}} - \underbrace{H_\theta(x,\theta(x);t,t_0)' \Lambda(x)^ \ell_\theta(y,\check t,\theta(x))}_{\text{편향 제거 항}},
 $$
-여기서 $H(x,\theta(x);t,t_0) = G(\theta(x),t) - G(\theta(x),t_0)$는 통제 대비 조합 $t$의 이점이고 $H_\theta$와 $\ell_\theta$는 $\theta$에 대한 그래디언트이며 $\Lambda(x) = 2\,\mathbb{E}[G_\theta(\theta(x),T)G_\theta(\theta(x),T)' \mid X=x]$는 알려진 처치 배정 메커니즘으로부터 계산된 일반화 정보 행렬이다. 편향 제거 항이 $\hat\theta$의 오차에 대한 $\hat\mu(t)$의 1차 민감도를 제거하므로, 도출된 추정량은 Neyman 직교성을 만족한다.
+여기서 $H(x,\theta(x);t,t_0) = G(\theta(x),t) - G(\theta(x),t_0)$는 통제 대비 조합 $t$의 이점이고 $H_\theta$와 $\ell_\theta$는 $\theta$에 대한 그래디언트이며 $\Lambda(x) = 2\,\mathbb{E}[G_\theta(\theta(x),T)G_\theta(\theta(x),T)' \mid X=x]$는 알려진 처치 배정 메커니즘으로부터 계산된 일반화 정보 행렬이다. 편향 제거 항이 $\hat\theta$의 오차에 대한 $\hat\mu(t)$의 1차 민감도를 제거하므로 도출된 추정량은 Neyman 직교성을 만족한다.
 
 교차 적합과 결합하여 DeDL 알고리즘이 완성된다. 데이터를 분할하고 한 부분에서 구조화된 신경망을 학습하여 $\hat\theta(\cdot)$와 $\hat\Lambda(\cdot)$를 얻은 다음, 보류된 부분에서 영향 함수 $\psi$를 평균화하여 다음을 구성한다.
 $$
@@ -53143,7 +51948,7 @@ set.seed(2025); torch_manual_seed(2025)
 
 dX <- 10L; m <- 4L
 
-## 참된 성가신 함수: 무작위 선형 지수의 3차 변환
+# 참된 성가신 함수: 무작위 선형 지수의 3차 변환
 A <- matrix(runif((m + 1) * dX, -0.5, 0.5), nrow = m + 1)
 theta_m1_true <- runif(1, 10, 20)
 theta_star <- function(X) { raw <- X %*% t(A); sign(raw) * abs(raw)^3 }
@@ -53153,7 +51958,7 @@ G_true <- function(X, Tmat) {
   theta_m1_true / (1 + exp(-u))
 }
 
-## 부분 관측 지지 집합: 통제군, 각 단일 처치, 2개 조합 하나 (총 m + 2개 조합)
+# 부분 관측 지지 집합: 통제군, 각 단일 처치, 2개 조합 하나 (총 m + 2개 조합)
 all_combos <- as.matrix(expand.grid(rep(list(0:1), m)))
 obs_support <- all_combos[rowSums(all_combos) %in% c(0, 1), , drop = FALSE]
 extra <- rep(0, m); extra[1:2] <- 1
@@ -53206,7 +52011,7 @@ theta_hat_fn <- function(X) {
 }
 theta_m1_val <- as.numeric(theta_m1_hat)
 
-## 닫힌 형식 시그모이드 그래디언트
+# 닫힌 형식 시그모이드 그래디언트
 G_hat_row <- function(th_row, t) theta_m1_val / (1 + exp(-(th_row[1] + sum(th_row[-1] * t))))
 Gtheta_hat_row <- function(th_row, t) {
   u <- th_row[1] + sum(th_row[-1] * t)
@@ -53218,7 +52023,7 @@ inf_data <- sample_partial(500L * m)
 th_inf <- theta_hat_fn(inf_data$X)
 d <- m + 2L
 
-## 단위별 편향 제거 보정치 계산
+# 단위별 편향 제거 보정치 계산
 correction <- matrix(0, nrow(inf_data$X), d)
 for (i in seq_len(nrow(inf_data$X))) {
   th_i <- th_inf[i, ]
@@ -53506,8 +52311,8 @@ tau_fun <- function(x) 1 + 2 * (x[, 1] > 0.5)   # 0.5를 넘으면 효과 2배
 mu0 <- function(x) x[, 2] + sin(2 * pi * x[, 3])
 Y <- mu0(X) + W * tau_fun(X) + rnorm(n)
 
-## 투명한 CATE 대리변수로서의 층화 평균 차이:
-## 효과 조절 변수 X1의 구간 내에서 처치군 대 통제군 비교
+# 투명한 CATE 대리변수로서의 층화 평균 차이:
+# 효과 조절 변수 X1의 구간 내에서 처치군 대 통제군 비교
 bins <- cut(X[, 1], breaks = seq(0, 1, by = 0.25), include.lowest = TRUE)
 cate_by_bin <- tapply(seq_len(n), bins, function(idx) {
     mean(Y[idx][W[idx] == 1]) - mean(Y[idx][W[idx] == 0])
@@ -53526,14 +52331,14 @@ cf <- causal_forest(
     honesty = TRUE
 )
 
-## Out-of-bag CATE 예측치 및 점별 표준오차
+# Out-of-bag CATE 예측치 및 점별 표준오차
 tau_hat <- predict(cf, estimate.variance = TRUE)
 head(tau_hat)
 
-## 포레스트로부터의 이중 강건 평균 처치효과
+# 포레스트로부터의 이중 강건 평균 처치효과
 average_treatment_effect(cf)
 
-## 이질성 존재 여부 검정
+# 이질성 존재 여부 검정
 test_calibration(cf)
 ```
 
@@ -53550,11 +52355,11 @@ $$
 ```r
 library(rlearner)   # glmnet 또는 boosting을 활용한 R-, S-, T-, X-학습기
 
-## 교차 검증 라쏘 성가신 함수를 갖는 R-학습기
+# 교차 검증 라쏘 성가신 함수를 갖는 R-학습기
 rfit <- rlasso(x = X, w = W, y = Y)
 tau_rlearner <- predict(rfit, X)
 
-## 동일 패키지 계열을 통한 X-학습기
+# 동일 패키지 계열을 통한 X-학습기
 xfit <- xboost(x = X, w = W, y = Y)
 tau_xlearner <- predict(xfit, X)
 ```
@@ -53580,14 +52385,14 @@ Marketing Science, Journal of Marketing Research, Management Science, Quantitati
 ```r
 email <- read.csv("data/hillstrom_email.csv")
 
-## 2-암 실험으로 정리: 여성 의류 이메일 대 미발송
+# 2-암 실험으로 정리: 여성 의류 이메일 대 미발송
 email <- email[email$segment %in% c("Womens E-Mail", "No E-Mail"), ]
 
 W <- as.integer(email$segment == "Womens E-Mail")   # 처치: 이메일 수신
 Y <- email$visit                                     # 결과: 사이트 방문
 
-## 발송 전 기업이 알고 있는 공변량: 구매 최근성, 과거 지출액,
-## 과거 구매 카테고리, 신규 고객 여부, 유입 채널, 지역 유형.
+# 발송 전 기업이 알고 있는 공변량: 구매 최근성, 과거 지출액,
+# 과거 구매 카테고리, 신규 고객 여부, 유입 채널, 지역 유형.
 X <- data.frame(
   recency   = email$recency,
   history   = email$history,
@@ -53668,15 +52473,15 @@ library(policytree)
 
 dr_scores <- double_robust_scores(cf)
 
-## 해석 가능한 깊이 2 타기팅 규칙 학습 (탐색 속도를 위해 부분표본 사용)
+# 해석 가능한 깊이 2 타기팅 규칙 학습 (탐색 속도를 위해 부분표본 사용)
 set.seed(7)
 sub <- sample(nrow(X), 10000)
 ptree <- policy_tree(X[sub, ], dr_scores[sub, ], depth = 2)
 
-## 모든 고객에게 규칙 적용 (행동 2 = 이메일 발송, 1 = 미발송)
+# 모든 고객에게 규칙 적용 (행동 2 = 이메일 발송, 1 = 미발송)
 send <- predict(ptree, X) == 2
 
-## 각 정책의 이중 강건 가치: 아무에게도 발송하지 않았을 때 대비 고객당 기대 증분 방문 수
+# 각 정책의 이중 강건 가치: 아무에게도 발송하지 않았을 때 대비 고객당 기대 증분 방문 수
 policy_value <- function(treat) mean(ifelse(treat, dr_scores[, 2], dr_scores[, 1]) - dr_scores[, 1])
 
 value_table <- data.frame(정책 = c("아무에게도 발송 안 함", "모두에게 발송",
@@ -53766,10 +52571,9 @@ plot_time / plot_tenure
 <!-- Chapter: 35.055-uplift-modeling.Rmd -->
 <!-- ========================================= -->
 
+## 업리프트 모델링과 이질적 처치 효과
 
-## 업리프트 모델링과 이질적 처치 효과 
-
-인과 추론을 위한 머신러닝 장에서는 인과 추론을 위한 머신러닝의 통계적 기법들(직교 점수, 교차 적합, 이중 강건 추정, 모집단 전체에서 처치효과가 어떻게 달라지는지 복원하는 포레스트 및 메타 학습기 추정량)을 다루었다. 이 장은 그 내용에 대한 응용 및 실무자 중심의 자매 편이다. 이전 장이 추정량과 그 추론적 보장을 강조했다면, 여기서는 애초에 이질적 효과 추정을 동기부여하는 의사결정 문제, 즉 누구를 처치해야 하는가라는 질문에 초점을 맞춘다. 마케팅에서가 질문은 업리프트 모델링(uplift modeling)이라는 이름으로 불리지만 그 기저에 있는 통계적 대상은 조건부 평균 처치효과(CATE)이며 궁극적인 목표는 정책 설계(policy design)다. 이질성을 뒷받침할 수 있는 실험을 설계하고, 각 추정량이 언제 적합한 도구인지 살펴보고, 간단한 시뮬레이션으로 직관을 쌓고, 이항 결과 변수를 활용한 응용 사례 연구를 처음부터 끝까지 실습하며 실무에서 업리프트 분석을 망치는 함정들을 살펴본다.
+인과 추론을 위한 머신러닝 장에서는 인과 추론을 위한 머신러닝의 통계적 기법들(직교 점수, 교차 적합, 이중 강건 추정, 모집단 전체에서 처치효과가 어떻게 달라지는지 복원하는 포레스트 및 메타 학습기 추정량)을 다루었다. 이 장은 그 내용에 대한 응용 및 실무자 중심의 자매 편이다. 이전 장이 추정량과 그 추론적 보장을 강조했다면, 여기서는 애초에 이질적 효과 추정을 동기부여하는 의사결정 문제, 즉 누구를 처치해야 하는가라는 질문에 초점을 맞춘다. 마케팅에서가 질문은 업리프트 모델링(uplift modeling)이라는 이름으로 불리지만 그 기저에 있는 통계적 대상은 조건부 평균 처치효과(CATE)이며 궁극적인 목표는 정책 설계(policy design)다. 이질성을 뒷받침할 수 있는 실험을 설계하고 각 추정량이 언제 적합한 도구인지 살펴보고 간단한 시뮬레이션으로 직관을 쌓고 이항 결과 변수를 활용한 응용 사례 연구를 처음부터 끝까지 실습하며 실무에서 업리프트 분석을 망치는 함정들을 살펴본다.
 
 전체적인 프레임워크는 의도적으로 운영적(operational)이다. 비즈니스 환경에서 처치가 평균적으로 효과가 있는지 묻고 멈추는 경우는 거의 없다. 이익이나 기타 핵심 지표를 극대화하기 위해 누구를, 무엇으로, 어떤 예산 하에서 처치해야 하는가를 묻는다. 디지털 쿠폰이 대표적인 예다. 쿠폰을 보냈을 때 구매할 가능성이 높은 고객을 예측할 수는 있지만 그것이 쿠폰이 유발하는 증분 구매(incremental purchase)를 예측하는 것과 같지는 않다. 기준 구매 성향이 높은 고객은 쿠폰 없이도 구매할 수 있으므로 업리프트가 0이다. 기준 성향이 낮은 고객은 설득 가능하여 양(+)의 업리프트를 보일 수 있다. 일부 고객은 연락에 불쾌감을 느껴 이탈할 수 있으므로 음(-)의 업리프트를 산출한다. 업리프트는 결과의 절대적인 수준이 아니라 처치에 의해 유도된 변화에 관한 것이다.
 
@@ -53870,7 +52674,7 @@ CATE를 위한 이중 머신러닝(Double Machine Learning)은 Neyman 직교 점
 
 #### 최적 정책 학습
 
-보완적인 전략은 $\tau(x)$ 추정을 건너뛰고 배정 규칙을 직접 학습하는 것이다. 최적 정책이 $\mathbb{E}[\pi(X)\,\tau(X)]$를 최대화하므로, 정책 학습은 이중 강건 점수가 라벨을 제공하고 학습기가 얕은 트리와 같은 해석 가능한 정책 클래스를 탐색하는 가중 분류 문제로 변환될 수 있다 (athey2021policy). `policytree` 패키지가가 아이디어를 구현한다.
+보완적인 전략은 $\tau(x)$ 추정을 건너뛰고 배정 규칙을 직접 학습하는 것이다. 최적 정책이 $\mathbb{E}[\pi(X)\,\tau(X)]$를 최대화하므로 정책 학습은 이중 강건 점수가 라벨을 제공하고 학습기가 얕은 트리와 같은 해석 가능한 정책 클래스를 탐색하는 가중 분류 문제로 변환될 수 있다 (athey2021policy). `policytree` 패키지가가 아이디어를 구현한다.
 
 아래 시연은 참된 효과가 $\tau(x) = 1 + 2X_1$인 교란된 데이터에서 최적 규칙($X_1 > -0.5$일 때 처치)을 복원하는 과정을 보여준다.
 
@@ -53879,7 +52683,7 @@ library(grf)
 library(policytree)
 set.seed(123)
 
-## 알려진 최적 규칙을 갖는 교란된 데이터: tau(x) = 1 + 2*X1 -> X1 > -0.5일 때 처치
+# 알려진 최적 규칙을 갖는 교란된 데이터: tau(x) = 1 + 2*X1 -> X1 > -0.5일 때 처치
 n <- 3000; p <- 5
 Xp  <- matrix(runif(n * p, -2, 2), n, p)
 colnames(Xp) <- paste0("X", 1:p)
@@ -53888,7 +52692,7 @@ W   <- rbinom(n, 1, e)
 tau <- 1 + 2 * Xp[, 1]
 Y   <- 2 + Xp[, 1] + 0.5 * Xp[, 2] + W * tau + rnorm(n)
 
-## 인과 포레스트로부터의 행동별 이중 강건 보상 점수 및 최적 깊이 1 정책 트리
+# 인과 포레스트로부터의 행동별 이중 강건 보상 점수 및 최적 깊이 1 정책 트리
 cf <- causal_forest(Xp, Y, W, W.hat = e)
 dr <- double_robust_scores(cf)        # n x 2 AIPW 보상: {통제, 처치}
 opt_tree <- policy_tree(Xp, dr, depth = 1)
@@ -54137,7 +52941,7 @@ X_train <- as.matrix(train[, c("X1", "X2", "X3")])
 X_test  <- as.matrix(test[,  c("X1", "X2", "X3")])
 cf <- causal_forest(X_train, train$Y, train$W, num.trees = 2000, seed = 123)
 test_tau_cf <- as.numeric(predict(cf, X_test)$predictions)
-## 시뮬레이션에서 참값과의 순위 일치도 확인:
+# 시뮬레이션에서 참값과의 순위 일치도 확인:
 cor(test_tau_cf, test$tau_true)
 ```
 
@@ -54233,8 +53037,7 @@ cor(predict(dr_fit, test), test$tau_true)
 <!-- Chapter: 35.06-nlp-causal-inference.Rmd -->
 <!-- ========================================= -->
 
-
-## 인과추론을 위한 데이터로서의 텍스트와 NLP 
+## 인과추론을 위한 데이터로서의 텍스트와 NLP
 
 사회과학자, 경제학자, 비즈니스 분석가가 관심을 두는 정보의 상당 부분은 텍스트 안에 들어 있다. 중앙은행 성명, 실적 발표, 상품 리뷰, 법원 의견서, 입법 연설, 뉴스 기사, 고객 지원 티켓, 의사 기록에는 우리가 측정하고 추론하고 싶은 양이 담겨 있다. 최근까지 이런 문서는 막대한 비용과 제한된 규모를 감수하며 사람이 직접 읽거나, 아예 분석에서 제외해야 했다. 저렴한 디지털 코퍼스와 언어를 표현하는 통계적 방법이 결합되면서 텍스트는 측정 도구가 되었고 이제는 단순한 기술통계를 넘어 인과적 주장 안에서도 점점 더 많이 사용된다.
 
@@ -54254,7 +53057,7 @@ cor(predict(dr_fit, test), test$tau_true)
 
 이 분야의 모든 방법은 문서를 수치로 바꾸는 데서 시작한다. 가장 단순하면서도 놀랍도록 오래 유효한 표현은 단어 가방(bag of words)이다. 문서는 고정된 어휘에 대한 빈도 벡터가 되며 단어 순서는 완전히 버린다. 이렇게 얻은 문서-단어 행렬(document-term matrix; DTM)은 희소하고 차원이 높으며 뒤에서 다룰 대부분의 방법의 출발점이다. 보통 tf-idf로 쓰는 단어 빈도-역문서 빈도(Term Frequency-Inverse Document Frequency)는 전체 코퍼스에서 흔한 단어의 가중치를 낮추고 문서를 구별하는 단어를 강조하도록 빈도를 재조정한다. gentzkow2019text 는이 투박한 표현이 왜 그만큼 잘 작동하는지 설명한다. 많은 예측·분류 과제에서는 단어의 주변분포가 활용 가능한 신호 대부분을 담고 있기 때문이다.
 
-작은 단어 가방 파이프라인은 tidytext 방식으로 쉽게 만들 수 있다. 이 방식에서는 코퍼스를 문서-토큰당 한 행인 tidy 표로 재구성한 뒤 일반적인 데이터 도구로 조작한다. 아래의 장난감 예제는 몇 개의 문장을 토큰화하고 용어를 세므로, 어떤 모델도 내려받지 않고 document-term matrix의 형태를 확인하기에 충분하다.
+작은 단어 가방 파이프라인은 tidytext 방식으로 쉽게 만들 수 있다. 이 방식에서는 코퍼스를 문서-토큰당 한 행인 tidy 표로 재구성한 뒤 일반적인 데이터 도구로 조작한다. 아래의 장난감 예제는 몇 개의 문장을 토큰화하고 용어를 세므로 어떤 모델도 내려받지 않고 document-term matrix의 형태를 확인하기에 충분하다.
 
 ```r
 library(tidytext)
@@ -54269,7 +53072,7 @@ docs <- tibble(
     )
 )
 
-## 문서-토큰당 한 행으로 변환 후 단어 수 계산
+# 문서-토큰당 한 행으로 변환 후 단어 수 계산
 term_counts <- docs |>
     tidytext::unnest_tokens(word, text) |>
     dplyr::anti_join(tidytext::get_stopwords(), by = "word") |>
@@ -54292,9 +53095,9 @@ roberts2014structural 의 구조적 토픽 모델(Structural Topic Model; STM)�
 
 #### 처치로서의 텍스트
 
-첫 번째 역할에서 텍스트는 원인이다. 무작위 배정된 메시지, 이메일 어조, 정책 프레이밍, 공시의 가독성이 변화하며 행동 결과에 미치는 그 효과를 알고자 한다. 여기서 개념적 어려움은 문서가 스칼라가 아니라는 점이다. 더 부정적인 어조의 효과를 추정했다고 말할 때, 우리는 암묵적으로 문서를 1차원에 투영하여 처치를 정의한 것이며 텍스트의 다른 많은 특성들도 어조와 함께 움직였다. 추정대상은 우리가 추론한 잠재 처치의 효과이며 텍스트 생성 과정이 엄격히 통제되지 않는 한 그 잠재 특성은 다른 특성들과 얽혀 있을 수 있다.
+첫 번째 역할에서 텍스트는 원인이다. 무작위 배정된 메시지, 이메일 어조, 정책 프레이밍, 공시의 가독성이 변화하며 행동 결과에 미치는 그 효과를 알고자 한다. 여기서 개념적 어려움은 문서가 스칼라가 아니라는 점이다. 더 부정적인 어조의 효과를 추정했다고 말할 때, 우리는 암묵적으로 문서를 1차원에 투영하여 처치를 정의한 것이며 텍스트의 다른 많은 특성도 어조와 함께 움직였다. 추정대상은 우리가 추론한 잠재 처치의 효과이며 텍스트 생성 과정이 엄격히 통제되지 않는 한 그 잠재 특성은 다른 특성들과 얽혀 있을 수 있다.
 
-이 문제의 가장 명확한 형태는 연구자가 텍스트를 조작한 후 실제로 전달된 처치를 정의해야 할 때 발생한다. fong2016discovery 는 처치가 텍스트의 미지 함수인 환경을 정식화하고 효과를 추정하는 데 사용된 동일한 데이터를 사용하여 처치를 정의하려는 유혹을 방지하면서 처치를 발견하고 그 효과를 추정하는 절차를 개발했다. 그 절차 이면의 완전한 식별 이론은 fong2023causal 에 전개되어 있으며 잠재 처치의 효과로 추정대상을 정밀하게 정의하고 무작위 텍스트 실험에서 식별되는 조건을 제시하며 후속 효과 추정치가 유효하려면 발견 단계가 별도의 표본에서 수행되어야 함을 증명한다. 결과 데이터가 어떤 텍스트 특성을 처치로 부를지 영향을 미치도록 허용하면 효과가 존재하든 존재하지 않든 효과를 발견하게 되므로, 처치의 발견과 효과의 추정은 반드시 분리되어야 한다. egami2022make 는 이를 구체적인 레시피로 날카롭게 다듬었다. 코퍼스의 발견 분할(discovery split)을 사용하여 텍스트에서 잠재 처치를 읽어내고 이를 명명하는 코드북을 확정한다. 그런 다음 코드북을 동결하고 별도의 분할에서 잠재 처치를 측정한 후, 그 보류된 측정치만 효과 추정에 투입한다.
+이 문제의 가장 명확한 형태는 연구자가 텍스트를 조작한 후 실제로 전달된 처치를 정의해야 할 때 발생한다. fong2016discovery 는 처치가 텍스트의 미지 함수인 환경을 정식화하고 효과를 추정하는 데 사용된 동일한 데이터를 사용하여 처치를 정의하려는 유혹을 방지하면서 처치를 발견하고 그 효과를 추정하는 절차를 개발했다. 그 절차 이면의 완전한 식별 이론은 fong2023causal 에 전개되어 있으며 잠재 처치의 효과로 추정대상을 정밀하게 정의하고 무작위 텍스트 실험에서 식별되는 조건을 제시하며 후속 효과 추정치가 유효하려면 발견 단계가 별도의 표본에서 수행되어야 함을 증명한다. 결과 데이터가 어떤 텍스트 특성을 처치로 부를지 영향을 미치도록 허용하면 효과가 존재하든 존재하지 않든 효과를 발견하게 되므로 처치의 발견과 효과의 추정은 반드시 분리되어야 한다. egami2022make 는 이를 구체적인 레시피로 날카롭게 다듬었다. 코퍼스의 발견 분할(discovery split)을 사용하여 텍스트에서 잠재 처치를 읽어내고 이를 명명하는 코드북을 확정한다. 그런 다음 코드북을 동결하고 별도의 분할에서 잠재 처치를 측정한 후, 그 보류된 측정치만 효과 추정에 투입한다.
 
 두 번째 전략은 문서를 분리 가능한 특성들의 묶음으로 취급하고 다차원 처치를 분해하는 컨조인트(conjoint) 설계의 취지에 따라 각 특성의 효과를 구하는 것이다. 어조, 길이, 출처 단서, 정책 내용과 같이 독립적으로 무작위 배정된 구성요소로 메시지를 작성하여 텍스트 생성 과정을 통제할 수 있다면, 각 구성요소의 효과는 자체 무작위 배정에 의해 식별되고 얽힘 문제는 해소된다. 구성요소가 배정되지 않고 단순히 측정되는 더 어려운 관찰자료의 경우, 텍스트 특성들이 서로 및 관측되지 않은 작성자 특성과 공변하므로 교란 문제로 되돌아간다. pryzant2021causal 은 불완전한 분류기로 텍스트에서 속성을 읽어내고 동일 문서의 다른 속성과 상관관계가 있을 때 단일 언어적 속성(공손함이나 특정 프레이밍 등)의 인과효과를 정의하고 주의 깊게 다루었다. 이들이 TextCause라고 부르는 보정법은 단일 절차 내에서 언어적 속성과 그 효과를 교란하는 텍스트 부분을 추정하고 속성 자체가 오차를 수반하여 측정된다는 사실을 교정한다.
 
@@ -54316,7 +53119,7 @@ roberts2014structural 의 구조적 토픽 모델(Structural Topic Model; STM)�
 
 마지막 점은 처치 변수 누출(treatment leakage)이라는 미묘한 실패 모드를 드러낸다. 예측성을 높이도록 학습된 표현이 너무 많은 처치 관련 정보를 인코딩하면, 이를 조건부화할 때 중첩성을 파괴하는 과도한 조정(overadjustment)을 유발하거나 열려 있어야 할 경로를 차단할 수 있다. 목표는 인과적으로 충분한(causally sufficient) 표현, 즉 텍스트의 교란 부분만을 정확히 포착하는 표현을 얻는 것이다.
 
-저차원의 인과적으로 충분한 텍스트 표현이 확보되면, 후속 추정 문제는 고차원 통제변수를 조정하는 표준 문저자가 되며 인과 추론을 위한 머신러닝 장의 도구들이 직접 적용된다. chernozhukov2018double 의미의 이중 또는 편향 제거 머신러닝(DML)이 여기서 자연스러운 추정량이다. 텍스트 표현이 공변량 벡터로 투입되고, 유연한 학습기가 결과 회귀와 처치 성향을 성가신 함수로 추정하며 Neyman 직교성이 성가신 함수의 오차에 대한 1차 둔감성을 제공하고, 교차 적합이 과적합을 방지한다.
+저차원의 인과적으로 충분한 텍스트 표현이 확보되면, 후속 추정 문제는 고차원 통제변수를 조정하는 표준 문저자가 되며 인과 추론을 위한 머신러닝 장의 도구들이 직접 적용된다. chernozhukov2018double 의미의 이중 또는 편향 제거 머신러닝(DML)이 여기서 자연스러운 추정량이다. 텍스트 표현이 공변량 벡터로 투입되고 유연한 학습기가 결과 회귀와 처치 성향을 성가신 함수로 추정하며 Neyman 직교성이 성가신 함수의 오차에 대한 1차 둔감성을 제공하고 교차 적합이 과적합을 방지한다.
 
 ### 변수가 텍스트에서 나올 때의 추정량과 식별
 
@@ -54343,8 +53146,8 @@ n <- 4000   # 문서 수
 V <- 40     # 어휘 크기
 tau <- 1    # 참된 처치효과 (1로 고정)
 
-## 이항 잠재 교란변수 U가 단어에만 기록되는 코퍼스 시뮬레이션
-## `informative`는 U가 텍스트를 얼마나 강하게 표시하는지 결정
+# 이항 잠재 교란변수 U가 단어에만 기록되는 코퍼스 시뮬레이션
+# `informative`는 U가 텍스트를 얼마나 강하게 표시하는지 결정
 simulate_corpus <- function(informative) {
   U <- rbinom(n, 1, 0.5)
   if (!informative) {
@@ -54435,14 +53238,14 @@ library(stm)
 
 data(gadarian)
 
-## 1. 개방형 응답을 문서-단어 행렬로 전처리
+# 1. 개방형 응답을 문서-단어 행렬로 전처리
 processed <- textProcessor(gadarian$open.ended.response,
                            metadata = gadarian, verbose = FALSE)
 out <- prepDocuments(processed$documents, processed$vocab,
                      processed$meta, verbose = FALSE)
 
 2. 불안 처치를 유병률 공변량으로 포함하는 3-토픽 STM 적합
-## 스펙트럼 초기화는 결정론적이므로 재현 가능함
+# 스펙트럼 초기화는 결정론적이므로 재현 가능함
 stm_fit <- stm(out$documents, out$vocab, K = 3,
                prevalence = ~ treatment + s(pid_rep),
                data = out$meta, max.em.its = 75,
@@ -54483,7 +53286,7 @@ plot(stm_eff, covariate = "treatment", topics = 1:3, model = stm_fit,
 
 ### 실제 데이터 재현: 텍스트에서 처치 발견하기
 
-텍스트가 처치인 더 어렵고 독특한 역할을 살펴본다. fong2016discovery 및 fong2023causal 의 위키피디아 가상 정치 후보자 약력 실험 데이터를 활용한다. 응답자는 약력을 읽고 후보자를 평가하므로 문서가 처치이고 평점이 결과다. 분석가는 약력의 어떤 특성이 중요한지 사전에 알지 못하므로, 표본 분할을 통해 발견과 추정을 엄격히 분리한다 (egami2022make).
+텍스트가 처치인 더 어렵고 독특한 역할을 살펴본다. fong2016discovery 및 fong2023causal 의 위키피디아 가상 정치 후보자 약력 실험 데이터를 활용한다. 응답자는 약력을 읽고 후보자를 평가하므로 문서가 처치이고 평점이 결과다. 분석가는 약력의 어떤 특성이 중요한지 사전에 알지 못하므로 표본 분할을 통해 발견과 추정을 엄격히 분리한다 (egami2022make).
 
 ```r
 library(text2vec)
@@ -54497,12 +53300,12 @@ set.seed(1)
 Y   <- bio$resp                                          # 후보자 평점 (결과)
 DTM <- as.matrix(bio[, setdiff(names(bio), "resp")])     # 약력 단어 빈도
 
-## 분할: 학습용 절반에서 발견, 보류된 절반에서 추정
+# 분할: 학습용 절반에서 발견, 보류된 절반에서 추정
 n     <- nrow(DTM)
 train <- sample(n, floor(n / 2))
 test  <- setdiff(seq_len(n), train)
 
-## 학습용 약력에서만 K = 3개의 잠재 테마 발견
+# 학습용 약력에서만 K = 3개의 잠재 테마 발견
 K   <- 3
 lda <- LDA$new(n_topics = K, doc_topic_prior = 0.1, topic_word_prior = 0.01)
 lda$fit_transform(Matrix(DTM[train, ], sparse = TRUE), n_iter = 300,
@@ -54524,7 +53327,7 @@ knitr::kable(
 ```
 
 ```r
-## 보류된 문서를 동결된 테마에 투영하고 학습 중앙값에서 이항화
+# 보류된 문서를 동결된 테마에 투영하고 학습 중앙값에서 이항화
 theta_test  <- lda$transform(Matrix(DTM[test, ],  sparse = TRUE),
                              n_iter = 100, progressbar = FALSE)
 theta_train <- lda$transform(Matrix(DTM[train, ], sparse = TRUE),
@@ -54578,7 +53381,7 @@ LLM과 사전학습 임베딩 모델은 문맥을 파악하고 대규모 라벨�
 프롬프트 안정성(작은 문구 변경에 따른 변동)과 재현성(모델 버전 업데이트 및 비결정론적 출력)에 주의해야 한다.
 
 ```r
-## 설명용 템플릿 코드 (API 클라이언트 및 네트워크 필요)
+# 설명용 템플릿 코드 (API 클라이언트 및 네트워크 필요)
 label_with_llm <- function(text, prompt_template, model = "a-fixed-model-version") {
   stop("실제 API 클라이언트를 연결하여 실행하세요.")
 }
@@ -54653,12 +53456,12 @@ n     <- 600   # 노드 수
 tau   <- 1.0   # 참된 ATE
 gamma <- 2.0   # 교란 강도
 
-## 잠재 교란요인 = 커뮤니티 소속 (인과모형에서는 미관측)
+# 잠재 교란요인 = 커뮤니티 소속 (인과모형에서는 미관측)
 n0 <- n %/% 2
 n1 <- n - n0
 U  <- c(rep(0, n0), rep(1, n1))
 
-## 확률적 블록 모형: 동질성(homophily)에 의해 동일 커뮤니티 쌍이 더 자주 연결됨
+# 확률적 블록 모형: 동질성(homophily)에 의해 동일 커뮤니티 쌍이 더 자주 연결됨
 p_within  <- 0.12   # 동일 커뮤니티 연결 확률
 p_between <- 0.02   # 이종 커뮤니티 연결 확률
 
@@ -54666,16 +53469,16 @@ prob_mat <- matrix(p_between, nrow = 2, ncol = 2)
 diag(prob_mat) <- p_within
 g <- sample_sbm(n, pref.matrix = prob_mat, block.sizes = c(n0, n1))
 
-## 관측된 노드 공변량: U의 잡음 낀 신호
+# 관측된 노드 공변량: U의 잡음 낀 신호
 X_obs <- U + rnorm(n, sd = 0.8)
 
-## 처치: 잠재 교란변수에 의존
+# 처치: 잠재 교란변수에 의존
 T_i <- rbinom(n, 1, plogis(-0.4 + 1.5 * U))
 
-## 결과: 참 효과 tau + U에 의한 교란
+# 결과: 참 효과 tau + U에 의한 교란
 Y_i <- 0.5 + tau * T_i + gamma * U + rnorm(n, sd = 1)
 
-## 네트워크 대리변수: 직속 이웃들의 X_obs 평균
+# 네트워크 대리변수: 직속 이웃들의 X_obs 평균
 adj  <- as_adjacency_matrix(g, sparse = FALSE)
 deg  <- rowSums(adj)
 X_nbr <- ifelse(
@@ -54687,7 +53490,7 @@ X_nbr <- ifelse(
 dat_graph <- data.frame(Y = Y_i, T = T_i, U = U,
                         X_obs = X_obs, X_nbr = X_nbr)
 
-## 4개 추정량 비교
+# 4개 추정량 비교
 fit_naive   <- lm(Y ~ T,                        data = dat_graph)
 fit_obs     <- lm(Y ~ T + X_obs,                data = dat_graph)
 fit_network <- lm(Y ~ T + X_obs + X_nbr,        data = dat_graph)
@@ -54735,27 +53538,27 @@ n      <- 4000
 tau_s  <- 0.5     # 감성의 결과에 대한 참된 인과효과
 tau_c  <- 1.5     # 제품 유형의 결과에 대한 직접 효과
 
-## 제품 유형 (교란변수): 0 = 일상용품, 1 = 럭셔리
+# 제품 유형 (교란변수): 0 = 일상용품, 1 = 럭셔리
 C <- rbinom(n, 1, 0.5)
 
-## 참된 잠재 감성: 럭셔리 제품에서 실질적으로 더 높음 (교란)
+# 참된 잠재 감성: 럭셔리 제품에서 실질적으로 더 높음 (교란)
 S_true <- 1.5 * C + rnorm(n, sd = 1)
 
 결과: 감성의 참 효과 + 직접 제품 유형 효과
 Y <- 1 + tau_s * S_true + tau_c * C + rnorm(n, sd = 0.8)
 
-## 관측된 (추정된) 감성: 차등 오차를 갖는 분류기
+# 관측된 (추정된) 감성: 차등 오차를 갖는 분류기
 noise_sd <- 0.7
 bias_lux <- 0.5    # 럭셔리 제품에 대한 체계적 과대추정
 S_hat <- S_true + rnorm(n, sd = noise_sd) + bias_lux * C
 
-## C를 편회귀한 후의 참된 감성에 대한 S_hat의 신뢰도 (조건부 신뢰도)
+# C를 편회귀한 후의 참된 감성에 대한 S_hat의 신뢰도 (조건부 신뢰도)
 reliability <- var(resid(lm(S_true ~ C))) / var(resid(lm(S_hat ~ C)))
 
-## 3개 추정량
+# 3개 추정량
 fit_naive   <- lm(Y ~ S_hat)
 fit_adj     <- lm(Y ~ S_hat + C)
-## 측정오차 보정: 감쇠를 되돌리기 위해 조정된 S_hat 계수를 조건부 신뢰도로 나눔
+# 측정오차 보정: 감쇠를 되돌리기 위해 조정된 S_hat 계수를 조건부 신뢰도로 나눔
 coef_adj    <- coef(fit_adj)["S_hat"]
 se_adj      <- summary(fit_adj)$coefficients["S_hat", "Std. Error"]
 coef_mc     <- coef_adj    / reliability
@@ -54800,7 +53603,7 @@ T_max <- 12    # 환자당 시점 수
 tau_a <- 0.8   # 다음 결과에 대한 처치의 참된 당기 효과
 rho   <- 0.5   # 결과 지속성 (평균 회귀적, 정상 시계열)
 
-## 시간가변 교란을 갖는 종단 데이터 시뮬레이션
+# 시간가변 교란을 갖는 종단 데이터 시뮬레이션
 sim_longitudinal <- function(n_pat) {
   do.call(rbind, lapply(seq_len(n_pat), function(i) {
     Y <- numeric(T_max + 1); A <- numeric(T_max)
@@ -54817,7 +53620,7 @@ sim_longitudinal <- function(n_pat) {
 panel  <- sim_longitudinal(n_pat)
 p_marg <- mean(panel$A_t)
 
-## 몬테카를로 참 효과 계산
+# 몬테카를로 참 효과 계산
 mc_truth <- function(h, reps = 40000) {
   Y0 <- sample(panel$Y_t, reps, replace = TRUE)
   evolve <- function(a0) {
@@ -54831,7 +53634,7 @@ mc_truth <- function(h, reps = 40000) {
   mean(evolve(1) - evolve(0))
 }
 
-## 각 시계 h에 대해 단순 회귀와 IPW(MSM) 회귀 추정
+# 각 시계 h에 대해 단순 회귀와 IPW(MSM) 회귀 추정
 multi_horizon <- lapply(1:5, function(h) {
   rows <- do.call(rbind, lapply(split(panel, panel$id), function(sub) {
     Ti <- nrow(sub); if (Ti <= h) return(NULL)
@@ -54874,24 +53677,19 @@ ggplot(mh_long, aes(x = horizon, y = Estimate,
 <!-- Chapter: 35.1-part-other-concerns.Rmd -->
 <!-- ========================================= -->
 
-
 # C. 기타 고려사항
-
-
 
 <!-- ========================================= -->
 <!-- Chapter: 36-endogeneity.Rmd -->
 <!-- ========================================= -->
 
-
-## 내생성 
+## 내생성
 
 응용 연구에서는 회귀계수가 인과관계(causal relationships)를 나타낸다고 간주하기 쉽다. 예를 들어 광고비의 양(+)의 계수는 광고 예산을 늘리면 매출이 증가한다는 증거로 해석될 수 있다. 그러나 이러한 해석은 모형에 포함한 독립변수가 외생적(exogenous)이라는 중요한 가정에 의존한다.
 
 이 장에서는 이 가정을 위협하는 핵심 요인인 내생성(endogeneity)을 살펴본다.
 
 내생성이란 회귀모형에서 설명변수가 오차항과 상관된 모든 상황을 말한다. 이런 상황에서는 계수 추정치가 편향되고 불일치적(biased and inconsistent)이 되며 인과적 주장은 타당하지 않다.
-
 
 내생성이 어디에서 비롯되는지 이해하기 위해 익숙한 선형 회귀모형부터 살펴보자.
 
@@ -54947,7 +53745,6 @@ $$
 - 잘못된 추론: 가설검정과 신뢰구간을 신뢰하기 어려워진다.
 - 오도하는 의사결정: 비즈니스와 정책 환경에서 비용이 큰 오류로 이어질 수 있다.
 
-
 내생성에는 몇 가지 흔한 원인이 있다 (hill2021endogeneity). 그러나 대부분의 문제는 다음 두 가지 큰 범주로 나뉘며 아래에서 차례로 다룬다: 내생적 처치(Endogenous Treatment)와 내생적 표본 선택(Endogenous Sample Selection).
 
 ### 내생적 처치
@@ -54982,7 +53779,6 @@ $$
 
 예시(노동경제학): 취업자만 사용해 교육이 임금에 미치는 효과를 추정하면 현재 일하지 않는 사람은 제외된다. 취업 여부가 비관측 특성(예: 동기)과 상관된다면 임금방정식은 편향된다.
 
-
 요약 표: 내생성의 유형은 표 64 에 정리되어 있다.
 
 +-----------------------------------------------------------------+-----------------------------------------------------------+---------------------------------------------+
@@ -55001,8 +53797,7 @@ $$
 +-----------------------------------------------------------------+-----------------------------------------------------------+---------------------------------------------+
 | Endogenous Sample Selection | Sample selection is correlated with outcome | Labor force participation, customer panels |
 +-----------------------------------------------------------------+-----------------------------------------------------------+---------------------------------------------+
-: 내생성의 일반적인 원인, 각 원인을 유발하는 메커니즘 및 대표적인 예시 맥락. 
-
+: 내생성의 일반적인 원인, 각 원인을 유발하는 메커니즘 및 대표적인 예시 맥락.
 
 내생성이 항상 치명적인 것은 아니다. 내생성을 식별하고 이에 맞게 조정할 수 있다면 여전히 신뢰할 만한 추론을 할 수 있다.
 
@@ -55019,15 +53814,13 @@ $$
 
 비관측 요인이 관련된 경우를 포함해 더 복잡한 문제를 다루기 위해 고급 방법을 소개한다(인과추론 도구상자(Causal Inference Toolbox) 참조).
 
-
-### 내생적 처치 
+### 내생적 처치
 
 내생적 처치는 관심 변수(“처치”)가 무작위로 배정되지 않고 결과의 비관측 결정요인과 상관될 때 발생한다. 앞서 살펴본 것처럼 이는 누락변수, 동시성 또는 역인과성에서 비롯될 수 있다. 또한 참인 변수가 이론적으로 외생적이라 하더라도 측정오차가 실제로는 해당 변수를 내생적으로 만들 수 있다.
 
 이 절에서는 특히 설명변수의 측정오차가 어떻게 편향(일반적으로 감쇠 편향)을 유발하는지, 그리고 왜 이것이 응용 연구의 핵심 관심사인지에 초점을 둔다.
 
-
-#### 측정오차 
+#### 측정오차
 
 측정오차는 변수의 참값(true value)과 관측값(측정값, observed value) 사이의 차이를 말한다. 거의 모든 실증 자료에는 연구자가 기록한 것과 실제로 일어난 것 사이에 어느 정도 불일치가 있으며 그 격차의 크기에 따라 추정치가 기저자의 인과관계를 반영하는 정도와 기록 과정 자체를 반영하는 정도가 달라진다. 관측 환경에서 문제는 단일한 이상치인 경우가 드물며 변수를 수집·전사·보고하는 방식에 체계적으로 내재한 특성이다.
 
@@ -55063,10 +53856,9 @@ $$
 
 이 절의 나머지 부분에서는 각 체계를 형식화한다. 먼저 표준적인 유도를 통해 명확한 감쇠 결과를 얻는 고전적 경우를 살펴본 뒤, 일반적으로 도구변수(instrumental variable) 또는 검증 표본이 필요한 비고전적 경우로 넘어간다.
 
+##### 고전적 측정오차
 
-##### 고전적 측정오차 
-
-###### 우변 변수 
+###### 우변 변수
 
 가장 흔하고 분석적으로 다루기 쉬운 경우인 설명변수의 고전적 측정오차를 살펴보자.
 
@@ -55108,7 +53900,6 @@ $$
 
 이 상관은 외생성 가정을 위반하고 내생성을 유발한다.
 
-
 점근적 편향은 다음과 같이 유도할 수 있다.
 
 $$
@@ -55127,7 +53918,6 @@ $$
 이를 감쇠 편향(attenuation bias)이라고 하며 추정된 효과가 0 쪽으로 편향된다는 뜻이다.
 
 오차의 분산 $Var(e_i)$이 증가하거나 $\frac{Var(e_i)}{Var(\tilde{X}_i)} \to 1$이 되면이 편향은 더욱 심해진다.
-
 
 ##### 감쇠 계수
 
@@ -55160,7 +53950,6 @@ $$
 - $\lambda = 1$이면 $\hat{\beta}_{OLS} = \beta$ --- 편향이 없다(측정오차가 없다).
 - $\lambda < 1$이면 $\hat{\beta}_{OLS} < \beta$ --- 0을 향해 감쇠된다.
 
-
 측정오차에 관한 중요 사항
 
 - 데이터 변환은 측정오차를 확대할 수 있다.
@@ -55183,7 +53972,6 @@ $$
 
  오측정된 변수와 상관된 공변량을 추가하면 관심 계수의 편향이 악화될 수 있으며 특히 해당 공변량의 측정오차를 고려하지 않은 경우 그러하다.
 
-
 측정오차의 해결책
 
 고전적 측정오차로 인한 감쇠 편향을 다루기 위해 다음 전략을 고려할 수 있다.
@@ -55198,11 +53986,9 @@ $$
 3. 분석을 재고한다.\
  좋은 도구나 검증 자료가 없고 감쇠 편향이 지나치게 크다면 분석 또는 연구 질문을 재고하는 것이 바람직할 수 있다.
 
-
-###### 좌변 변수 
+###### 좌변 변수
 
 종속변수(즉, 반응변수 또는 결과변수)의 측정오차는 설명변수의 측정오차와 근본적으로 다르다. 종속변수 측정오차는 회귀계수의 일치적 추정에는 대체로 문저자가 덜하지만(예: 조건부 평균 0 가정을 위반하지 않음), 통계적 추론(예: 표준오차 증가)이나 모형 적합도에는 반드시 그렇다고 할 수 없다.
-
 
 표준 선형 회귀모형에 관심이 있다고 하자.
 
@@ -55230,7 +54016,6 @@ $$
 > 1. 평균 0: $\mathbb{E}[v\mid X]=0$.
 > 3. 대수의 법칙이 적용되기 위한 등분산성/유한 모멘트.
 
-
 실제로 추정하는 회귀식은 다음과 같다.
 
 $$
@@ -55251,12 +54036,11 @@ $$
 
 고전적 오차 가정 아래에서 추가 잡음은 복합 오차항 $\tilde{u}_i$를 단순히 키울 뿐이며 다음과 같이
 
-$$ 
-\hat\beta^{\text{OLS}} =\beta + ( X' X)^ X'(u+v) \xrightarrow{p} \beta , 
+$$
+\hat\beta^{\text{OLS}} =\beta + ( X' X)^ X'(u+v) \xrightarrow{p} \beta ,
 $$
 
 추정량은 일치적으로 유지되고 분산만 증가한다.
-
 
 핵심 통찰
 
@@ -55286,13 +54070,11 @@ $$
 
  따라서 점 추정치는 타당하더라도 추론은 약해진다. 가설검정의 검정력은 낮아지고 결론의 정밀도는 떨어진다.
 
-
 실제 예시
 
 - $X$가 마케팅 투자이고 $Y$가 매출이라고 하자.
 - 매출이 잡음을 포함해 측정되더라도(예: 잘못 기록된 매출자료, 반올림, 보고 지연) 마케팅 계수는 여전히 일치적으로 추정된다.
 - 그러나 추정치의 불확실성은 커진다. 신뢰구간이 넓어져 특히 소표본에서 통계적으로 유의한 효과를 발견하기 어려워질 수 있다.
-
 
 요약 표: 측정오차의 결과
 
@@ -55302,10 +54084,9 @@ $$
 |-------------------------------|-----------------------|-------------|--------------------|---------------------------|
 | Regressor ($X$) | Yes (attenuation) | No | Yes | Econometric & statistical |
 | Outcome ($Y$) | No | Yes | Yes | Mainly statistical |
-: 회귀변수와 결과변수의 고전적 측정오차가 OLS의 편향, 일치성 및 추론에 미치는 결과. 
+: 회귀변수와 결과변수의 고전적 측정오차가 OLS의 편향, 일치성 및 추론에 미치는 결과.
 
-
-##### 비고전적 측정오차 
+##### 비고전적 측정오차
 
 In the classical measurement error model, we assume that the measurement error $\epsilon$ is independent of the true variable $X$ and of the regression disturbance $u$. However, in many realistic data scenarios, this assumption does not hold. Non-classical measurement error refers to cases where:
 
@@ -55313,7 +54094,6 @@ In the classical measurement error model, we assume that the measurement error $
 - or possibly even correlated with $u$.
 
 Violating the classical assumptions introduces additional and potentially complex biases in OLS estimation.
-
 
 Recall that in the classical measurement error model, we observe:
 
@@ -55346,7 +54126,6 @@ $$
 
 where $\lambda$ is the reliability ratio, which attenuates $\hat{\beta}$ toward zero.
 
-
 Let us now relax the independence assumption and allow for correlation between $X$ and $\epsilon$. In particular, suppose:
 
 - $\text{cov}(X, \epsilon) = \sigma_{X\epsilon} \ne 0$.
@@ -55355,7 +54134,7 @@ Then the probability limit of the OLS estimator becomes:
 
 $$
 \begin{aligned}
-plim\ \hat{\beta} 
+plim\ \hat{\beta}
 &= \frac{\text{cov}(X + \epsilon, \beta X + u)}{\text{var}(X + \epsilon)} \\
 &= \frac{\beta (\sigma_X^2 + \sigma_{X\epsilon})}{\sigma_X^2 + \sigma_\epsilon^2 + 2 \sigma_{X\epsilon}}.
 \end{aligned}
@@ -55365,7 +54144,7 @@ We can rewrite this as:
 
 $$
 \begin{aligned}
-plim\ \hat{\beta} 
+plim\ \hat{\beta}
 &= \beta \left(1 - \frac{\sigma_\epsilon^2 + \sigma_{X\epsilon}}{\sigma_X^2 + \sigma_\epsilon^2 + 2 \sigma_{X\epsilon}} \right) \\
 &= \beta (1 - b_{\epsilon \tilde{X}}),
 \end{aligned}
@@ -55381,7 +54160,6 @@ This makes clear that the bias in $\hat{\beta}$ depends on how strongly the meas
 
 - In classical error: $\sigma_{X\epsilon} = 0 \Rightarrow b_{\epsilon \tilde{X}} = \frac{\sigma^2_\epsilon}{\sigma^2_X + \sigma^2_\epsilon} = 1 - \lambda$.
 
-
 Implications of Non-Classical Measurement Error
 
 - When $\sigma_{X\epsilon} > 0$, the attenuation bias can increase or decrease depending on the balance of variances.
@@ -55389,7 +54167,6 @@ Implications of Non-Classical Measurement Error
  - If more than half of the variance in $\tilde{X}$ is due to measurement error, increasing $\sigma_{X\epsilon}$ increases attenuation.
  - If less than half is due to measurement error, it can actually reduce attenuation.
 - This phenomenon is sometimes called mean-reverting measurement error: the measurement error pulls observed values toward the mean, distorting estimates (bound1989measurement, bound2001measurement, bound2001measurement).
-
 
 ###### 비고전적 측정오차의 일반적 틀
 
@@ -55448,7 +54225,7 @@ $$
 and we can express the bias compactly as:
 
 $$
-plim\ \hat{\beta} = \beta + plim\ [(\tilde{X}' \tilde{X})^ \tilde{X}' W 
+plim\ \hat{\beta} = \beta + plim\ [(\tilde{X}' \tilde{X})^ \tilde{X}' W
 \begin{bmatrix}
 
 - \beta
@@ -55458,7 +54235,6 @@ plim\ \hat{\beta} = \beta + plim\ [(\tilde{X}' \tilde{X})^ \tilde{X}' W
 $$
 
 This formulation highlights a powerful insight:
-
 
 This expression does not assert that $v$ *necessarily* biases $\hat\beta$; it simply makes explicit that bias arises whenever the *linear projection* of $(U\beta-v)$ onto $\tilde X$ is non‑zero. Three cases illustrate the point (Table표 66).
 
@@ -55480,10 +54256,9 @@ This expression does not assert that $v$ *necessarily* biases $\hat\beta$; it si
 | | | |
 | $\operatorname{Cov}(X,U)\neq, \operatorname{Cov}(\tilde X,v)=0$ | | |
 +--------------------------------------------------------------------+-----------------------------------+----------------------------------------------------+
-: 세 가지 측정오차 사례와 각각이 OLS 편향 및 일치성에 미치는 결과. 
+: 세 가지 측정오차 사례와 각각이 OLS 편향 및 일치성에 미치는 결과.
 
 따라서 통상적인 “무해한 $Y$ 잡음” 결과는 첫 번째 행의 특수한 경우다.
-
 
 실무적 함의
 
@@ -55496,16 +54271,13 @@ This expression does not assert that $v$ *necessarily* biases $\hat\beta$; it si
 
 3. 행정자료나 센서 자료에서는 공동 오측정($U$와 $v$의 상관)이 흔하다. 이 경우 $X$에 대해는 “고전적”인 $v$조차 $\tilde X=X+U$와 상관될 수 있다.
 
-
 따라서 배운 경험칙은 좁은 고전적 상황에서는 맞지만 bound2001measurement는 실증 연구가 이러한 안전한 범위를 벗어나는 경우가 많다는 점을 상기시킨다.
-
 
 결과와 보정
 
 - 비고전적 오차는 항상 감쇠를 일으키는 고전적 경우와 달리 과대추정 또는 과소추정을 초래할 수 있다.
 - 편향의 방향과 크기는 $X$, $\epsilon$, $v$의 상관 구조에 따라 달라진다.
 - 체계적 오보고가 발생하는 많은 설문 및 행정자료 환경에서 이는 심각한 문제를 일으킨다.
-
 
 실무적 해결책
 
@@ -55521,7 +54293,6 @@ This expression does not assert that $v$ *necessarily* biases $\hat\beta$; it si
 4. 이항/더미변수의 경우\
  이항 회귀변수의 비고전적 오차(예: 오분류)도 편향을 일으키지만 IV 방법은 여전히 적용된다. 예를 들어 설문자료에서 교육수준이 잘못 보고되었다면 유효한 도구(예: 정책에 따른 변이)로 오분류 편향을 보정할 수 있다.
 
-
 요약
 
 표 67 는 고전적 측정오차와 비고전적 측정오차를 비교한다.
@@ -55533,9 +54304,7 @@ This expression does not assert that $v$ *necessarily* biases $\hat\beta$; it si
 | Consistency of OLS | No | No |
 | Effect of Variance Structure | Predictable | Depends on $\sigma_{X\epsilon}$ |
 | Fixable with IV | Yes | Yes |
-: 편향의 방향, 일치성 및 해결책을 기준으로 비교한 고전적 측정오차와 비고전적 측정오차. 
-
-
+: 편향의 방향, 일치성 및 해결책을 기준으로 비교한 고전적 측정오차와 비고전적 측정오차.
 
 ##### 상관 추정에서 측정오차의 해결
 
@@ -55596,7 +54365,6 @@ $$
 
 여기서 $c$는 사전분포의 강도를 조절한다. 사전 정보가 없는 경우 $c = 0$으로 두어 $P(\rho) \propto 1$로 설정할 수 있다.
 
-
 예시: 두 연구의 추정치 결합
 
 다음과 같이 주어진다고 하자.
@@ -55644,7 +54412,6 @@ $$
 - 평균: $\hat{\rho}_{\text{posterior}} = 0.2776$
 - 95% 신뢰구간: $(0.,\ 0.2855)$
 
-
 이러한 베이지안 보정은 다음 상황에서 특히 유용하다.
 
 1. 소표본으로 인해 표본추출 변동성이 클 때
@@ -55654,12 +54421,12 @@ $$
 사전 정보를 활용하고 Fisher 변환을 적용함으로써 연구자는 기저자의 참된 상관관계에 대해 더 안정적이고 정확한 추정치를 얻을 수 있다.
 
 ```r
-## 입력값 정의
+# 입력값 정의
 n_new  <- 200
 r_new  <- 0.5
 alpha  <- 0.05
 
-## 상관계수에 대한 베이지안 업데이트 함수
+# 상관계수에 대한 베이지안 업데이트 함수
 update_correlation <- function(n_new, r_new, alpha) {
   
 # 사전분포 (메타분석 연구)
@@ -55695,13 +54462,13 @@ update_correlation <- function(n_new, r_new, alpha) {
 }
 
 
-## 업데이트 실행
+# 업데이트 실행
 updated <-
     update_correlation(n_new = n_new,
                        r_new = r_new,
                        alpha = alpha)
 
-## 업데이트된 사후 평균 및 신뢰구간 출력
+# 업데이트된 사후 평균 및 신뢰구간 출력
 cat("rho의 사후 평균:", round(updated$mean_rho, 4), "\n")
 cat(
     "rho의 95% 신뢰구간: (",
@@ -55711,7 +54478,7 @@ cat(
     ")\n"
 )
 
-## 비교: r_new에 대한 고전적(빈도주의) 신뢰구간
+# 비교: r_new에 대한 고전적(빈도주의) 신뢰구간
 se_r  <- sqrt(1 / n_new)
 z_r   <- qnorm(1 - alpha / 2) * se_r
 ci_lo <- r_new - z_r
@@ -55724,8 +54491,7 @@ cat("r에 대한 빈도주의 95% 신뢰구간:",
     "\n")
 ```
 
-
-#### 동시성 
+#### 동시성
 
 동시성은 회귀 모형의 설명변수 중 적어도 하나가 종속변수와 동시에 결정(jointly determined)될 때 발생하며 인과추론의 핵심 가정인 시간적 선행성(temporal precedence)을 위배한다.
 
@@ -55740,7 +54506,6 @@ cat("r에 대한 빈도주의 95% 신뢰구간:",
 - 수요와 공급: 가격과 수량은 시장 균형에서 함께 결정된다.
 - 매출과 광고: 광고는 매출에 영향을 미치지만 기업 또한 현재 또는 예상 매출에 따라 광고비를 조정한다.
 - 생산성과 투자: 높은 생산성은 투자를 유치할 수 있지만 투자는 생산성을 향상시킨다.
-
 
 ##### 동시방정식 체계
 
@@ -55760,7 +54525,6 @@ $$
 
 각 내생변수가 상대방 방정식의 우변에 나타나므로가 방정식들은 동시 체계(simultaneous system)를 형성한다.
 
-
 이 방정식들의 통계적 성질을 규명하기 위해 $Y_i$와 $X_i$를 오차항만의 함수로 풀어낸다.
 
 $$
@@ -55772,7 +54536,6 @@ $$
 
 이것이 내생변수를 외생 요인 및 교란항의 함수로 표현한 축약형 방정식(reduced-form equations)이다.
 
-
 ##### OLS에서의 동시성 편향
 
 $X_i$가 외생적이라고 순진하게 가정하고 첫 번째 방정식을 OLS로 추정하면 다음과 같은 편향이 발생한다.
@@ -55782,7 +54545,6 @@ $$
 $$
 
 이는 회귀변수가 오차항과 무상관이어야 한다는 Gauss-Markov 정리를 위배한다. $\beta_1$에 대한 OLS 추정량은 편향되며 일치하지 않는다.
-
 
 식별과 추정을 가능하게 하기 위해 외생변수(exogenous variables)를 도입한다.
 
@@ -55798,7 +54560,6 @@ $$
 - $X_i$, $Y_i$: 내생변수
 - $T_i$, $Z_i$: 체계 내의 어떤 변수로부터도 영향을 받지 않는 외생변수
 
-
 이 체계를 대수적으로 풀면 축약형 모형이 도출된다.
 
 $$
@@ -55806,7 +54567,6 @@ $$
 $$
 
 축약형은 내생변수를 외생 도구변수의 함수로 표현하며 OLS로 추정할 수 있다.
-
 
 축약형 추정치 $(A_1, A_2, B_1, B_2)$를 사용하여 구조 계수를 식별(복원)할 수 있다.
 
@@ -55818,7 +54578,6 @@ $$
 \alpha_2 &= A_1 \left(1 - \frac{B_1 A_2}{A_1 B_2} \right)
 \end{aligned}
 $$
-
 
 ##### 식별 조건
 
@@ -55845,16 +54604,13 @@ $$
 - 과대 식별(Over-identified): $K - k > m - 1$ (필요 이상의 도구변수 확보)
 - 과소 식별(Under-identified): $K - k < m - 1$ (추정 불가)
 
-
 이 동시방정식 프레임워크는 도구변수 추정의 기초를 제공한다. 구조방정식에 나타나지 않는 외생변수가 도구변수 역할을 하며 이를 통해 내생 회귀변수의 효과를 일치하게 추정할 수 있다.
 
-
-#### 역인과성 
+#### 역인과성
 
 역인과성은 인과의 방향이 상정된 것과 반대인 상황을 가리킨다. 변수 $X$가 $Y$를 유발한다고 모형화하지만 실제로는 $Y$가 $X$를 유발하거나 둘이 피드백 루프로 서로 영향을 주고받는 경우다.
 
 이는 인과추론의 기본 가정인 시간적 선행성(temporal precedence), 즉 원인이 결과보다 앞서야 한다는 가정을 위배한다. 역인과성이 존재하면 $X$와 $Y$ 사이의 관계가 모호해지며 OLS와 같은 통계적 추정량은 편향되고 일치하지 않게 된다.
-
 
 표준 선형 회귀 모형을 생각하자.
 
@@ -55869,14 +54625,12 @@ $$
 
 만약 $Y_i$ 역시 $X_i$에 영향을 미친다면, $X_i$는 역인과 경로를 통해 $u_i$와 상관되므로 외생적이지 않고 내생적이다.
 
-
 역인과성은 개입이 무작위로 배정되지 않는 관찰자료에서 특히 문저자가 된다.
 
 - 건강과 소득: 높은 소득이 건강을 증진할 수 있지만 건강한 개인이 더 많은 소득을 올릴 수도 있다 (높은 생산성, 적은 결근일 등).
 - 교육과 임금: 교육이 임금을 올리지만 고소득 개인이 더 나은 교육을 받을 여유가 있거나 선천적 능력이 뛰어난 개인이 더 많은 교육을 받고 더 많은 돈을 벌 수 있다.
 - 범죄와 경찰력: 경찰력 증가는 범죄를 줄인다고 가정되지만 우범 지역일수록 더 많은 경찰력이 배치된다.
 - 광고와 매출: 기업은 매출을 늘리기 위해 광고하지만 매출이 높을수록 마케팅 예산이 늘어나 광고를 더 많이 집행할 수 있다.
-
 
 역인과성을 명시적으로 모형화하기 위해 다음을 고려하자.
 
@@ -55897,8 +54651,7 @@ $$
 Cov(X_i, u_i) \ne 0 \quad \Rightarrow \quad \hat{\beta}_1 \text{은 편향됨}
 $$
 
-$X_i$가 $Y_i$에 의해 결정되고 $Y_i$ 자체가 $u_i$에 의존하므로, $X_i$가 간접적으로 $u_i$에 의존하기 때문이다.
-
+$X_i$가 $Y_i$에 의해 결정되고 $Y_i$ 자체가 $u_i$에 의존하므로 $X_i$가 간접적으로 $u_i$에 의존하기 때문이다.
 
 인과 다이어그램(DAG) 표기법에서 역인과성은 비순환성(acyclicity) 가정을 위배한다.
 
@@ -55906,7 +54659,6 @@ $X_i$가 $Y_i$에 의해 결정되고 $Y_i$ 자체가 $u_i$에 의존하므로, 
 - 실제 상황: $X \leftrightarrow Y$ (피드백 루프)
 
 추가적인 식별 전략이 적용되지 않는 한 이러한 비방향성 인과관계는 계수를 인과적으로 해석하는 것을 불가능하게 만든다.
-
 
 OLS는 다음을 가정한다.
 
@@ -55919,7 +54671,6 @@ $$
 - 누락변수 편향: $X_i$가 $Y_i$로부터의 미관측 정보를 포착함
 - 동시성 편향: $X_i$의 내생적 성격으로 인해 발생함
 
-
 ##### 동시성과의 구분
 
 역인과성은 동시성의 특수한 경우로 나타나는 경우가 많다. 그러나 핵심적인 차이는 다음과 같다.
@@ -55929,14 +54680,12 @@ $$
 
 역인과성은 종종 인식되지 않거나 사소하게 무시되어 실증 연구에서 특히 위험하다.
 
-
 역인과성을 확정적으로 감지하는 기계적 검정은 없지만 다음과 같은 접근법을 활용할 수 있다.
 
 - 시간적 데이터(시차) 활용: $Y_{it} = \beta_0 + \beta_1 X_{i,t-1} + u_{it}$를 추정하여 변수 간 시간적 선행성을 확인한다.
 - 시계열에서 Granger 인과성 검정 적용 (엄격한 인과는 아니지만 진단에 도움).
 - 방향성을 정당화하기 위한 이론적 근거 제시.
 - 서로 다른 기간 설정 또는 도구변수에 걸친 강건성 확인.
-
 
 ##### 역인과성의 해결책
 
@@ -55966,8 +54715,7 @@ $$
 
 피드백이 진정으로 양방향이고 이론적 근거가 있을 때 전체 체계를 명시적으로 모형화한다.
 
-
-#### 누락변수 편향 
+#### 누락변수 편향
 
 누락변수 편향(OVB)은 종속변수에 영향을 미치는 중요한 설명변수가 회귀 모형에서 제외되고 그 누락된 변수가 포함된 하나 이상의 회귀변수와 상관관계를 가질 때 발생한다. 이는 OLS의 외생성 가정을 위배하여 편향되고 일치하지 않는 추정량을 초래한다.
 
@@ -55984,7 +54732,6 @@ Y_i = \gamma_0 + \gamma_1 X_i + \varepsilon_i
 $$
 
 $X_i$가 $Z_i$와 상관될 수 있고 $Z_i$가 $Y_i$에 영향을 미치므로 추정치 $\hat{\gamma}_1$은 편향될 수 있다.
-
 
 편향을 정식으로 유도하자.
 
@@ -56026,7 +54773,6 @@ $$
 
 따라서 OLS 가정이 위배되고 $\hat{\gamma}_1$은 편향된다.
 
-
 OLS 추정량 $\hat{\gamma}_1$의 기댓값을 계산하자.
 
 회귀 이론에 따라 $Z_i$를 누락했을 때 $\hat{\gamma}_1$의 기댓값은 다음과 같다.
@@ -56043,7 +54789,6 @@ $$
 > - $\beta_2$: 누락변수 $Z$가 $Y$에 미치는 참된 효과
 > - $Cov(X_i, Z_i)$: $X$와 누락변수 $Z$ 사이의 상관관계
 
-
 ##### 편향의 방향
 
 - $\beta_2 > 0$이고 $Cov(X_i, Z_i) > 0$인 경우: $\hat{\gamma}_1$은 상향 편향(upward biased)
@@ -56051,7 +54796,6 @@ $$
 - $Cov(X_i, Z_i) = 0$인 경우: $Z_i$가 누락되었더라도 편향 없음(No bias)
 
 > 참고: 상관되지 않은 누락변수는 OLS 추정량을 편향시키지 않지만 추정 정밀도를 떨어뜨릴 수는 있다.
-
 
 ##### 실제 예시: 교육과 소득
 
@@ -56069,7 +54813,6 @@ $$
 
 교육과 소득 모두의 결정요인인 '능력'을 누락하면 교육 효과 추정치에 편향이 발생한다. 능력이 뛰어난 개인이 더 많은 교육을 받고 능력이 소득을 높인다면($\beta_2 > 0$), $\hat{\gamma}_1$은 교육의 참된 수익률을 과대평가한다.
 
-
 ##### 다중 회귀로의 일반화
 
 다중 회귀변수 모형에서 포함된 회귀변수 중 적어도 하나와 상관된 관련 변수를 누락하면 해당 상관 구조의 영향을 받는 모든 계수가 편향된다.
@@ -56086,7 +54829,6 @@ $$
 E[\hat{\gamma}_1] = \beta_1 + \beta_2 \cdot \frac{Cov(X_1, X_2)}{Var(X_1)}
 $$
 
-
 ##### OVB의 해결책
 
 1. 누락변수 포함: 가장 직접적인 해결책은 누락변수를 모형에 포함하는 것이다 (관측변수 선택).
@@ -56094,8 +54836,7 @@ $$
 3. 패널 데이터 방법: 누락변수가 시간불변인 경우(경영 역량, 선천적 능력 등) 고정효과나 이중차분법으로 제거한다.
 4. 실험 설계: 무작위 배정은 처치와 모든 누락변수를 직교하게 만들어 편향을 원천 차단한다.
 
-
-### 도구변수 없는 식별: Gaussian Copula 보정 
+### 도구변수 없는 식별: Gaussian Copula 보정
 
 도구변수부터 통제함수 접근법에 이르기까지 내생 회귀변수에 대한 모든 해결책은 동일한 희소 자원, 즉 해당 회귀변수를 통해서만 결과에 영향을 미치는 유효한 도구변수에 의존한다. 신뢰할 수 있는 도구변수는 찾기 어렵고 방어하기는 더 어려우며 약하거나 유효하지 않은 도구변수는 OLS보다 더 큰 편향을 초래할 수 있다.
 
@@ -56123,7 +54864,7 @@ $$
 P_i^* = \Phi^\!\big(F_P(P_i)\big),
 $$
 
-여기서 $\Phi^$은 표준정규 분위수 함수다. 구성상 $P_i^*$는 $P_i$의 순위를 보존하는 표준정규 확률변수다. Gaussian 코풀라 가정 하에서 $\big(P_i^*, \varepsilon_i / \sigma_\varepsilon\big)$ 쌍은 상관계수 $\rho$를 갖는 이변량 표준정규분포를 따르므로, 회귀변수가 주어졌을 때 오차의 조건부 평균은 $P_i^*$에 대해 선형이다.
+여기서 $\Phi^$은 표준정규 분위수 함수다. 구성상 $P_i^*$는 $P_i$의 순위를 보존하는 표준정규 확률변수다. Gaussian 코풀라 가정 하에서 $\big(P_i^*, \varepsilon_i / \sigma_\varepsilon\big)$ 쌍은 상관계수 $\rho$를 갖는 이변량 표준정규분포를 따르므로 회귀변수가 주어졌을 때 오차의 조건부 평균은 $P_i^*$에 대해 선형이다.
 
 $$
 E[\varepsilon_i \mid P_i] = \rho \, \sigma_\varepsilon \, P_i^* .
@@ -56137,7 +54878,7 @@ $$
 
 이 증강된 방정식에 대한 OLS는 $\beta_P$에 대해 일치성을 갖는다. 통제항 $P_i^*$는 Heckman 보정의 역 밀스 비율(IMR)이나 통제함수의 1단계 잔차와 동일한 역할을 한다. 차이점은 이를 구성하는 데 도구변수가 필요하지 않다는 점이다. 실무에서는 미지의 $F_P$를 재조정된 경험적 누적분포함수 $\hat{F}_P(P_i) = \big(\text{rank}(P_i) - 0.5\big) / n$으로 대체한다.
 
-#### 비정규성이 필요한 이유 
+#### 비정규성이 필요한 이유
 
 $P_i$의 비정규성은 단순한 기술적 편의가 아니라 식별 가정 그 자체다. 만약 회귀변수가 정규분포($P_i \sim N(\mu_P, \sigma_P^2)$)를 따른다면 $F_P(P_i) = \Phi\big((P_i - \mu_P)/\sigma_P\big)$가 되어 코풀라 항은 회귀변수 자체의 선형 함수로 축소된다.
 
@@ -56157,19 +54898,19 @@ library(moments)
 set.seed(2026)
 n <- 2000
 
-## Gaussian 코풀라: (a, e)는 상관계수 rho를 갖는 이변량 표준정규분포
-## 'a'는 회귀변수를 생성하고 'e'는 오차를 생성하며 둘의 상관관계가 내생성의 원천임
+# Gaussian 코풀라: (a, e)는 상관계수 rho를 갖는 이변량 표준정규분포
+# 'a'는 회귀변수를 생성하고 'e'는 오차를 생성하며 둘의 상관관계가 내생성의 원천임
 rho <- 0.6
 a <- rnorm(n)
 e <- rho * a + sqrt(1 - rho^2) * rnorm(n)
 
-## 내생 회귀변수: 'a'로부터 역-CDF 변환 P = F_P^{-1}(Phi(a))로 생성된 왜곡된 지수 한계분포
+# 내생 회귀변수: 'a'로부터 역-CDF 변환 P = F_P^{-1}(Phi(a))로 생성된 왜곡된 지수 한계분포
 P <- qexp(pnorm(a), rate = 1)
 
-## 외생 통제변수 (오차와 독립)
+# 외생 통제변수 (오차와 독립)
 x <- rnorm(n)
 
-## 구조 오차: 정규분포이며 코풀라를 통해 P와 상관됨
+# 구조 오차: 정규분포이며 코풀라를 통해 P와 상관됨
 sigma_eps <- 1.5
 eps <- sigma_eps * e
 
@@ -56180,7 +54921,7 @@ Y <- beta0_true + betaP_true * P + gamma_true * x + eps
 
 dat <- tibble(Y, P, x)
 
-## 식별 요건: 회귀변수가 정규분포에서 크게 벗어남
+# 식별 요건: 회귀변수가 정규분포에서 크게 벗어남
 c(왜도 = skewness(P), 첨도 = kurtosis(P))
 shapiro.test(sample(P, 1000))$p.value
 ```
@@ -56195,7 +54936,7 @@ coef(m_ols)["P"]
 코풀라 보정은 생성된 단일 항 $P_i^*$를 추가하여 참값을 회복한다. $P_i^*$가 데이터로부터 추정되므로 비모수 부트스트랩을 통해 표준오차를 계산한다.
 
 ```r
-## Gaussian 코풀라 통제항: 순위 -> 균등분포 -> 정규 분위수
+# Gaussian 코풀라 통제항: 순위 -> 균등분포 -> 정규 분위수
 copula_term <- function(p) {
     n <- length(p)
     qnorm((rank(p) - 0.5) / n)
@@ -56205,7 +54946,7 @@ dat <- dat %>% mutate(Pstar = copula_term(P))
 m_cop <- lm(Y ~ P + x + Pstar, data = dat)
 coef(m_cop)["P"]
 
-## 부트스트랩 표준오차 계산 (각 리샘플 내에서 Pstar 재생성)
+# 부트스트랩 표준오차 계산 (각 리샘플 내에서 Pstar 재생성)
 boot_betaP <- function(data, idx) {
     d <- data[idx, ]
     d$Pstar <- copula_term(d$P)
@@ -56309,9 +55050,9 @@ summary(m_fail)$coefficients["Pn", c("Estimate", "Std. Error")]
 | 주요 실패 모드 | 약한 도구변수 또는 무효한 도구변수 | 정규에 가까운 회귀변수, 비정규 오차 |
 | 검정 가능성 | 과대식별 검정 가능 | 회귀변수 비정규성은 검정 가능, 오차 가정은 불가 |
 | 추론 방식 | 표준 분석적 또는 강건 표준오차 | 부트스트랩 (생성된 회귀변수) |
-: 내생 회귀변수에 대한 도구변수 기반 구제책과 Gaussian Copula 보정법의 비교. 
+: 내생 회귀변수에 대한 도구변수 기반 구제책과 Gaussian Copula 보정법의 비교.
 
-### 내생적 표본 선택 
+### 내생적 표본 선택
 
 Endogenous sample selection arises in observational or non-experimental research whenever the inclusion of observations (or assignment to treatment) is not random, and the same unobservable factors influencing selection also affect the outcome of interest. This scenario leads to biased and inconsistent estimates of causal parameters (e.g., Average Treatment Effect) if not properly addressed.
 
@@ -56347,7 +55088,7 @@ Researchers often categorize self-selection into:
 - Negative (Mitigation-Based) Selection: Individuals select into a treatment or sample to address an existing problem, so they start off with worse potential outcomes.
  - Bias direction: Underestimates true treatment effects (makes the treatment look less effective than it is).
  - Individuals select into treatment to combat a problem they already face.
- - Examples: 
+ - Examples:
  - People at high risk of severe illness (e.g., elderly or immunocompromised individuals) are more likely to get vaccinated. If we compare vaccinated vs. unvaccinated individuals without adjusting for risk factors, we might mistakenly conclude that vaccines are ineffective simply because vaccinated individuals had worse initial health conditions.
  - Evaluating the effect of job training programs, where unemployed individuals with the greatest difficulty finding jobs are most likely to enroll, leading to underestimated program benefits.
 - Positive (Preference-Based) Selection: Individuals select into a treatment or sample because they have advantageous traits, preferences, or resources. Hence, those who take treatment are systematically better off compared to those who do not.
@@ -56358,7 +55099,6 @@ Researchers often categorize self-selection into:
  - Evaluating the effect of private school education, where students who attend private schools often come from wealthier families with greater academic support, making it difficult to isolate the true impact of the school itself.
 
 Both forms of selection reflect correlation between unobservables (driving selection) and potential outcomes, the hallmark of endogenous selection bias.
-
 
 Some seminal applied works in this area include:
 
@@ -56380,7 +55120,6 @@ Some seminal applied works in this area include:
 - Attending college is a choice based on expected gains, ability, or family background.
 - A treatment effect model (described next) is more appropriate here.
 
-
 #### 통합 모형 틀
 
 자주 혼용되지만 내생적 선택을 다루는 모형은 크게 세 가지로 분류된다.
@@ -56398,7 +55137,7 @@ Some seminal applied works in this area include:
 - $z_i$: 선택에 영향을 미치는 공변량
 - $w_i$: 표본 포함 여부 이항 지시변수 (예: 취업 여부)
 
-##### 표본 선택 모형 
+##### 표본 선택 모형
 
 관심 변수 $y_i$를 설명하는 결과 방정식에서 시작한다. 그러나 $y_i$는 표본 선택 메커니즘을 나타내는 이항 지시변수 $w_i = 1$일 때만 관측된다. 관측된 결과 방정식은 다음과 같다.
 
@@ -56428,10 +55167,10 @@ $$
 $w_i = 1$은 $w_i^* > 0$, 즉 $u_i \ge -z_i' \gamma$일 때 발생하므로 다음과 같다.
 
 $$
-\begin{aligned} 
-P(w_i = 1) 
-&= P(u_i \ge -z_i' \gamma),\\ 
-&= 1 - \Phi(-z_i'\gamma), \\ 
+\begin{aligned}
+P(w_i = 1)
+&= P(u_i \ge -z_i' \gamma),\\
+&= 1 - \Phi(-z_i'\gamma), \\
 &= \Phi(z_i'\gamma).
 \end{aligned}
 $$
@@ -56517,7 +55256,7 @@ $$
 $U\sim N(0,1)$일 때 절단분포 기댓값은 다음과 같다.
 
 $$
-E(U \mid U > -z_i'\gamma) 
+E(U \mid U > -z_i'\gamma)
 = \frac{\phi(-z_i'\gamma)}{1-\Phi(-z_i'\gamma)}
 = \frac{\phi(z_i'\gamma)}{\Phi(z_i'\gamma)}.
 $$
@@ -56534,7 +55273,7 @@ $$
 $$
 \boxed{
 E(y_i \mid w_i=1)
-= x_i'\beta 
+= x_i'\beta
 +
 \rho\sigma_{\varepsilon}
 \frac{\phi(z_i'\gamma)}{\Phi(z_i'\gamma)}.
@@ -56549,8 +55288,7 @@ $$
 \frac{d}{dx}[\text{IMR}(x)] = \frac{d}{dx}\left[\frac{\phi(x)}{\Phi(x)}\right] = -x\text{IMR}(x)-[\text{IMR}(x)]^2.
 $$
 
-
-##### 처치효과(전환) 모형 Model) 
+##### 처치효과(전환) 모형 Model)
 
 표본 선택 모형이 한 집단(예: $D=1$)에 대해만 결과가 관측될 때 사용되는 반면, 처치효과 모형은 두 집단 모두에서 결과가 관측되지만 처치 배정이 내생적인 경우에 사용된다.
 
@@ -56571,7 +55309,7 @@ $$
 
 여기서 $D_i$는 처치 지시변수이며 $(\varepsilon_i, u_i)$는 상관계수 $\rho$를 갖는 이변량 정규분포를 따른다. 처치효과 모형은 전환 회귀(switching regression) 모형의 일종으로 볼 수 있다.
 
-##### Heckman 유형과 통제함수의 비교 
+##### Heckman 유형과 통제함수의 비교
 
 - Heckman 표본 선택 모형: 비무작위 절단을 조정하기 위해 역 밀스 비율(IMR)을 결과 방정식에 추가한다.
 - 통제함수 접근법: IV 논리를 반영하는 잔차 기반 또는 예측 내생변수 접근법이지만 일반적으로 도구변수 또는 모수적 가정을 여전히 요구한다.
@@ -56586,7 +55324,6 @@ $$
 | 1단계 통합 방식 | 내생변수 외에 추가 항(역 밀스 비율; IMR)을 포함 | 결과 방정식 오차항과 상관되지 않는 부분을 추출하도록 내생변수를 분해. 예측된 내생변수를 직접 사용하거나 1단계 잔차를 포함 |
 | 장점 및 가정 | 역 밀스 비율 계수를 통해 내생성을 직접 검정할 수 있으나 오차항의 결합 정규성 가정이 필요함 | 결합 정규성 가정을 요구하지 않지만 내생성을 직접 검정할 수는 없음 |
 Heckman 표본 선택 모형과 Heckman 유형 통제함수 보정법의 비교.
-
 
 추정 방법
 
@@ -56634,7 +55371,7 @@ Heckman 2단계 추정 절차는 완전정보 최대우도법(FIML)보다 덜 �
 
 ```r
 ###########################
-## 시뮬레이션 1: Heckman 2단계 #
+# 시뮬레이션 1: Heckman 2단계 #
 ###########################
 suppressPackageStartupMessages(library(MASS))
 
@@ -56653,21 +55390,21 @@ u       <- errors[,2]
 x <- rnorm(n)
 w <- rnorm(n)
 
-## 선택 메커니즘
+# 선택 메커니즘
 z_star <- w*gamma_true + u
 z <- ifelse(z_star>0,1,0)
 
-## 결과 메커니즘
+# 결과 메커니즘
 y_star <- x * beta_true + epsilon
-## z = 1일 때만 관측됨
+# z = 1일 때만 관측됨
 y_obs <- ifelse(z == 1, y_star, NA)
 
-## 1단계: Probit
+# 1단계: Probit
 sel_mod <- glm(z ~ w, family = binomial(link = "probit"))
 z_hat <- predict(sel_mod, type = "link")
 lambda_vals <- dnorm(z_hat) / pnorm(z_hat)
 
-## 2단계: 관측 데이터에 대한 OLS + IMR
+# 2단계: 관측 데이터에 대한 OLS + IMR
 data_heck <- data.frame(y = y_obs,
                         x = x,
                         imr = lambda_vals,
@@ -56695,7 +55432,7 @@ R의 `sampleSelection` 패키지를 사용하여 동일한 데이터에 대해 �
 
 ```r
 #############################
-## 시뮬레이션 2: 2단계 vs FIML #
+# 시뮬레이션 2: 2단계 vs FIML #
 #############################
 
 suppressPackageStartupMessages(library(sampleSelection))
@@ -56705,7 +55442,7 @@ heck2 <-
     selection(z ~ w, y_obs ~ x, method = "2step", data = data_heck)
 summary(heck2)
 
-## 2) FIML (완전정보 최대우도법)
+# 2) FIML (완전정보 최대우도법)
 heckFIML <-
     selection(z ~ w, y_obs ~ x, method = "ml", data = data_heck)
 summary(heckFIML)
@@ -56731,7 +55468,6 @@ Heckman 2단계 절차의 결합 정규성 가정이 비현실적인 경우, 연
 
 - 순수 처치효과 맥락에서 IV는 처치 배정에는 영향을 미치지만 결과에는 직접 영향을 미치지 않아야 한다.
 - 표본 선택 맥락에서 배제 제약(도구변수)은 선택에는 영향을 미치지만 결과에는 영향을 미치지 않아야 한다.
-
 
 #### 이론적 연관성
 
@@ -56772,8 +55508,7 @@ $$
 | FIML (완전정보 ML) | 선택된 부분표본 관측 | 결합 정규 오차 | 강력히 권장됨 | 더 효율적, $\rho=0$ 직접 검정 | 오지정에 민감, 계산 복잡 |
 | 통제함수 | 설정에 따라 한 집단 또는 두 집단 모두 | 유효한 도구변수 또는 외생성 | 필요 (도구변수) | 다양한 모형으로 쉽게 확장 | 도구변수 필요, 내생성 직접 검정 불가 |
 | 도구변수 (IV) | 두 집단 모두 또는 전체 표본 | 도구변수가 선택에만 영향 | 필요 (도구변수) | 프로그램 평가의 표준 | 배제 제약 타당성이 결정적 |
-: 내생적 표본 선택을 다루는 방법들의 데이터 요구사항, 핵심 가정 및 장단점 비교. 
-
+: 내생적 표본 선택을 다루는 방법들의 데이터 요구사항, 핵심 가정 및 장단점 비교.
 
 ##### 주의점
 
@@ -56804,8 +55539,7 @@ Heckman의 표준 표본 선택 모형으로도 알려진 Tobit-2 모형은 표�
 - `exper^2`: 경력 제곱 (비선형 효과 포착)
 - `city`: 대도시 거주 여부 더미
 
-그러나 임금은 노동시장에 참여한 여성에 대해만 관측되므로, 이 부분표본만을 사용하는 OLS 회귀분석은 선택 편향을 겪는다. 비참여자에 대한 데이터도 확보되어 있으므로 Heckman의 2단계 방법을 사용하여가 편향을 보정할 수 있다.
-
+그러나 임금은 노동시장에 참여한 여성에 대해만 관측되므로 이 부분표본만을 사용하는 OLS 회귀분석은 선택 편향을 겪는다. 비참여자에 대한 데이터도 확보되어 있으므로 Heckman의 2단계 방법을 사용하여가 편향을 보정할 수 있다.
 
 1. 데이터 로드 및 준비
 
@@ -56845,24 +55579,24 @@ summary(ols1)
 ###### 2단계: Heckman 2단계 추정
 
 ```r
-## Heckman 2단계 추정
+# Heckman 2단계 추정
 heck1 = heckit(
     selection = lfp ~ age + I(age ^ 2) + kids + huswage + educ,
     outcome = log(wage) ~ educ + exper + I(exper ^ 2) + city,
     data = Mroz87
 )
 
-## 1단계: 선택 방정식 (probit)
+# 1단계: 선택 방정식 (probit)
 summary(heck1$probit)
 
-## 2단계: 선택 보정이 적용된 임금 방정식
+# 2단계: 선택 보정이 적용된 임금 방정식
 summary(heck1$lm)
 ```
 
 `kids` 변수는 선택 방정식에만 사용된다. 이는 모형의 식별을 돕기 위해 적어도 하나의 변수가 선택 방정식에만 등장(도구변수 역할)해야 한다는 우수 실무 지침을 따른 것이다.
 
 ```r
-## Heckman 선택 모형의 최대우도(ML) 추정
+# Heckman 선택 모형의 최대우도(ML) 추정
 ml1 = selection(
   selection = lfp ~ age + I(age^2) + kids + huswage + educ,
   outcome = log(wage) ~ educ + exper + I(exper^2) + city,
@@ -56876,16 +55610,16 @@ MLE 접근법은 두 방정식을 결합하여 결합 추정하므로 일치성�
 ###### 수동 구현: IMR 직접 구성하기
 
 ```r
-## 1단계: Probit 모형 적합
+# 1단계: Probit 모형 적합
 myprob <- probit(lfp ~ age + I(age^2) + kids + huswage + educ,
                  data = Mroz87)
 summary(myprob)
 
-## 2단계: IMR 계산
+# 2단계: IMR 계산
 imr <- invMillsRatio(myprob)
 Mroz87$IMR1 <- imr$IMR1
 
-## 3단계: IMR을 포함한 임금 회귀분석
+# 3단계: IMR을 포함한 임금 회귀분석
 manually_est <- lm(log(wage) ~ educ + exper + I(exper^2) + city + IMR1,
                    data = Mroz87,
                    subset = (lfp == 1))
@@ -56895,19 +55629,19 @@ summary(manually_est)
 `glm` 및 수동 IMR 계산을 활용한 동등한 방법
 
 ```r
-## glm을 통한 Probit
+# glm을 통한 Probit
 probit_selection <- glm(
   lfp ~ age + I(age^2) + kids + huswage + educ,
   data = Mroz87,
   family = binomial(link = 'probit')
 )
 
-## 예측된 잠재 지수 및 IMR 계산
+# 예측된 잠재 지수 및 IMR 계산
 probit_lp <- -predict(probit_selection)
 inv_mills <- dnorm(probit_lp) / (1 - pnorm(probit_lp))
 Mroz87$inv_mills <- inv_mills
 
-## 2단계: 보정항을 포함한 임금 회귀분석
+# 2단계: 보정항을 포함한 임금 회귀분석
 probit_outcome <- glm(
   log(wage) ~ educ + exper + I(exper^2) + city + inv_mills,
   data = Mroz87,
@@ -56925,12 +55659,12 @@ library(stargazer)
 library(plm)
 library(sandwich)
 
-## 강건 표준오차 함수
+# 강건 표준오차 함수
 cse = function(reg) {
   sqrt(diag(vcovHC(reg, type = "HC1")))
 }
 
-## 비교 표 생성
+# 비교 표 생성
 stargazer(
   ols1, heck1, ml1, manually_est,
   se = list(cse(ols1), NULL, NULL, NULL),
@@ -56955,7 +55689,6 @@ Heckman 모형에서 배제 제약의 역할
 - 배제 제약(exclusion restriction)이 존재하는 경우 (선택과 결과 방정식이 서로 다른 회귀변수 사용)
 - 두 방정식 모두에서 동일한 회귀변수를 사용하는 경우
 
-
 경우 1: 배제 제약이 있는 경우
 
 ```r
@@ -56963,27 +55696,27 @@ set.seed(0)
 library(sampleSelection)
 library(mvtnorm)
 
-## 상관계수가 -0.7인 이변량 정규 오차항 시뮬레이션
+# 상관계수가 -0.7인 이변량 정규 오차항 시뮬레이션
 eps <-
     rmvnorm(500, mean = c(0, 0), sigma = matrix(c(1,-0.7,-0.7, 1), 2, 2))
 
-## 선택 방정식용 독립 설명변수
+# 선택 방정식용 독립 설명변수
 xs <- runif(500)
 
-## 선택: Probit 모형 (잠재 효용 모형)
+# 선택: Probit 모형 (잠재 효용 모형)
 ys_latent <- xs + eps[, 1]
 ys <- ys_latent > 0  # 관측된 참여 여부 지시변수 (TRUE/FALSE)
 
-## 결과 방정식용 독립 설명변수
+# 결과 방정식용 독립 설명변수
 xo <- runif(500)
 
-## 잠재 결과변수
+# 잠재 결과변수
 yo_latent <- xo + eps[, 2]
 
-## 관측된 결과: 선택된 경우(ys == TRUE)에만 관측
+# 관측된 결과: 선택된 경우(ys == TRUE)에만 관측
 yo <- yo_latent * ys
 
-## Heckman 선택 모형 추정
+# Heckman 선택 모형 추정
 model_with_exclusion <-
     selection(selection = ys ~ xs, outcome = yo ~ xo)
 summary(model_with_exclusion)
@@ -56994,15 +55727,14 @@ summary(model_with_exclusion)
 - 변수 `xs`와 `xo`는 독립적이며 배제 제약을 충족한다.
 - 결과 방정식은 모형의 비선형성뿐만 아니라 결과 방정식에 없는 회귀변수가 선택 방정식에 존재함으로써 식별된다.
 
-
 경우 2: 배제 제약이 없는 경우
 
 ```r
-## 두 방정식 모두에 동일한 회귀변수(xs) 사용
+# 두 방정식 모두에 동일한 회귀변수(xs) 사용
 yo_latent2 <- xs + eps[, 2]
 yo2 <- yo_latent2 * ys
 
-## 배제 제약 없이 모형 재추정
+# 배제 제약 없이 모형 재추정
 model_no_exclusion <-
     selection(selection = ys ~ xs, outcome = yo2 ~ xs)
 summary(model_no_exclusion)
@@ -57014,8 +55746,6 @@ summary(model_no_exclusion)
 - 그러나 표준오차가 실질적으로 커져 추론의 정밀도가 크게 떨어진다.
 
 실무자를 위한 권고사항:
-
-
 
 #### Tobit-5: 전환 회귀 모형
 
@@ -57030,7 +55760,6 @@ summary(model_no_exclusion)
 - 선택 방정식에만 등장하고 결과 방정식에는 나타나지 않는 변수(배제 제약)가 존재하여 식별을 돕는다.
 - 3개 방정식(선택, 결과, 결과2)의 오차항은 결합 정규분포를 따른다고 가정된다.
 
-
 시뮬레이션 예제: 배제 제약이 있는 경우
 
 ```r
@@ -57038,28 +55767,28 @@ set.seed(0)
 library(sampleSelection)
 library(mvtnorm)
 
-## 양의 상관관계를 갖는 3x3 공분산 행렬 정의
+# 양의 상관관계를 갖는 3x3 공분산 행렬 정의
 vc <- diag(3)
 vc[lower.tri(vc)] <- c(0.9, 0.5, 0.1)
 vc[upper.tri(vc)] <- t(vc)[upper.tri(vc)]
 
-## 다변량 정규 오차항 생성
+# 다변량 정규 오차항 생성
 eps <- rmvnorm(500, mean = c(0, 0, 0), sigma = vc)
 
-## 선택 방정식 회귀변수 (xs, 균등분포)
+# 선택 방정식 회귀변수 (xs, 균등분포)
 xs <- runif(500)
 
-## 이항 선택 지시변수: 선택된 경우 ys = 1
+# 이항 선택 지시변수: 선택된 경우 ys = 1
 ys <- xs + eps[, 1] > 0
 
-## 두 체제에 대한 개별 회귀변수 (배제 제약 충족)
+# 두 체제에 대한 개별 회귀변수 (배제 제약 충족)
 xo1 <- runif(500)
 yo1 <- xo1 + eps[, 2]  # 선택된 집단의 결과
 
 xo2 <- runif(500)
 yo2 <- xo2 + eps[, 3]  # 비선택 집단의 결과
 
-## 전환 회귀 모형 적합
+# 전환 회귀 모형 적합
 model_switch <- selection(ys ~ xs, list(yo1 ~ xo1, yo2 ~ xo2))
 summary(model_switch)
 ```
@@ -57074,10 +55803,10 @@ summary(model_switch)
 set.seed(0)
 eps <- rmvnorm(1000, mean = rep(0, 3), sigma = vc)
 
-## 왜도 유도: 평균을 0으로 맞추기 위해 제곱 오차에서 1을 뺌
+# 왜도 유도: 평균을 0으로 맞추기 위해 제곱 오차에서 1을 뺌
 eps <- eps^2 - 1
 
-## 왜곡된 구간 [-1, 0]에서 xs 생성
+# 왜곡된 구간 [-1, 0]에서 xs 생성
 xs <- runif(1000, -1, 0)
 ys <- xs + eps[, 1] > 0
 
@@ -57087,7 +55816,7 @@ yo1 <- xo1 + eps[, 2]
 xo2 <- runif(1000)
 yo2 <- xo2 + eps[, 3]
 
-## 모형 추정 시도
+# 모형 추정 시도
 summary(selection(ys ~ xs, list(yo1 ~ xo1, yo2 ~ xo2), iterlim = 20))
 ```
 
@@ -57103,7 +55832,7 @@ ys <- xs + eps[, 1] > 0
 yo1 <- xs + eps[, 2]
 yo2 <- xs + eps[, 3]
 
-## 배제 제약 없이 전환 회귀 적합
+# 배제 제약 없이 전환 회귀 적합
 summary(tmp <-
             selection(ys ~ xs, list(yo1 ~ xs, yo2 ~ xs), iterlim = 20))
 ```
@@ -57115,10 +55844,9 @@ summary(tmp <-
 | 올바른 사양 및 배제 제약 충족 | 예 | 유력함 | 없음 | 낮음 |
 | 분포 오지정 | 예 | 위험함 | 있음 (절편) | 중간 |
 | 배제 제약 부재 | 아니오 | 빈번히 실패 | 있음 | 높음 |
-: 전환 회귀 시나리오와 수렴성, 편향 및 분산에 대한 영향. 
+: 전환 회귀 시나리오와 수렴성, 편향 및 분산에 대한 영향.
 
-
-#### 패턴-혼합 모형 
+#### 패턴-혼합 모형
 
 내생적 표본 선택 맥락에서 중심 과제 중 하나는 데이터가 비무작위 결측(Missing Not At Random; MNAR)일 때 결과와 선택 메커니즘의 결합분포를 모형화하는 것이다. 이 환경에서 결과가 관측될 확률은 해당 결과의 미관측 값에 의존할 수 있으므로 결측 메커니즘은 무시 불가능(nonignorable)하다.
 
@@ -57137,7 +55865,6 @@ $$
 $$
 
 이 접근법은 선택 메커니즘이 복잡하거나 응답 계층별로 결과 분포가 어떻게 다른지 모형화하는 데 관심이 있을 때 특히 유리하다.
-
 
 ##### 패턴-혼합 모형의 정의
 
@@ -57176,7 +55903,6 @@ $$
 
 여기서는 무응답이 $Y$의 평균을 $\delta$ 단위만큼 이동시킨다는 위치 이동 모수 $\delta$에 초점을 맞춘다.
 
-
 ##### 모형화 전략과 식별가능성
 
 각 응답 패턴 $r \in \mathcal{R}$에 대한 패턴별 모수 $\theta_r$로 조건부 분포를 모수화한다고 하자.
@@ -57202,7 +55928,6 @@ $$
 
 첫 번째 항은 관측 데이터에서 직접 추정 가능하지만 두 번째 항은 관측 데이터만으로 식별할 수 없으며 민감도 분석에 의존해야 한다.
 
-
 ##### 위치 이동 모형
 
 널리 사용되는 전략은 미관측 결과에 대해 위치 이동(location shift)을 도입하는 것이다.
@@ -57221,7 +55946,6 @@ $$
 
 - $\delta_r = 0$ 설정은 MAR 가정(무시 가능성)에 해당한다.
 - 0이 아닌 $\delta_r$은 MAR로부터의 통제된 이탈을 도입하여 민감도 분석을 가능하게 한다.
-
 
 ##### 패턴-혼합 모형의 민감도 분석
 
@@ -57249,7 +55973,6 @@ $$
 - 표준 단위(예: $\pm 0.2$ 표준편차) 또는 도메인 특화 지표를 고려하라.
 - 데이터셋이 크고 결측 패턴 수가 적은 경우(단조 탈락 등) 상세한 패턴별 모형화가 가능하다.
 
-
 ##### 다변량 및 종단자료로의 일반화
 
 $Y = (Y_1, \dots, Y_T)$가 종단적 결과라 하자. $D \in \{1, \dots, T+1\}$을 탈락 시점($D = t$는 $t-1$ 시점까지 관측됨을 의미)이라 하면 분해는 다음과 같다.
@@ -57270,7 +55993,6 @@ $$
 \mathbb{E}[Y_j] = \sum_{t=2}^{T+1} (\beta_{0t} + \beta_{1t} t_j) \cdot \mathbb{P}(D = t).
 $$
 
-
 ##### 선택 모형과의 비교
 
 표 71 는 비무작위 결측에 대한 선택 모형과 패턴-혼합 모형을 비교한다.
@@ -57282,7 +56004,7 @@ $$
 | 식별 가정 | MAR (주로 Probit) | 외삽 (이동 모수 $\delta$ 등) |
 | 모형화 부담 | $\mathbb{P}(R \mid Y)$에 집중 | $f(Y \mid R)$에 집중 |
 | 민감도 분석 | 직관적 해석 어려움 | 파라미터화 용이 ($\delta$ 활용) |
-: 비무작위 결측(MNAR) 데이터에 대한 선택 모형과 패턴-혼합 모형의 분해 방식, 모형화 대상 및 식별 가정 비교. 
+: 비무작위 결측(MNAR) 데이터에 대한 선택 모형과 패턴-혼합 모형의 분해 방식, 모형화 대상 및 식별 가정 비교.
 
 ```r
 library(tidyverse)
@@ -57300,14 +56022,14 @@ library(patchwork)
 ```r
 set.seed(123)
 
-## 모수 설정
+# 모수 설정
 n <- 100
 time <- c(0, 1, 2)
 beta <- c(100, 5)  # 절편과 기울기
 sigma <- 5
 dropout_bias <- -10  # MNAR: 미래 Y가 낮을수록 탈락 확률 증가
 
-## 완전 데이터 생성 (Y1, Y2, Y3)
+# 완전 데이터 생성 (Y1, Y2, Y3)
 Y <- matrix(NA, nrow = n, ncol = 3)
 for (i in 1:3) {
     Y[, i] <- beta[1] + beta[2] * time[i] + rnorm(n, 0, sigma)
@@ -57317,15 +56039,15 @@ for (i in 1:3) {
 prob_dropout <- plogis(-0.5 + 0.2 * (dropout_bias - Y[, 3]))
 drop <- rbinom(n, 1, prob_dropout)
 
-## 탈락 시점 정의: drop == 1이면 Y3 결측
+# 탈락 시점 정의: drop == 1이면 Y3 결측
 R <- matrix(1, nrow = n, ncol = 3)
 R[drop == 1, 3] <- 0
 
-## 관측 데이터
+# 관측 데이터
 Y_obs <- Y
 Y_obs[R == 0] <- NA
 
-## 데이터프레임으로 결합
+# 데이터프레임으로 결합
 df <-
     data.frame(
         id = 1:n,
@@ -57341,16 +56063,16 @@ df <-
 완전 관측 케이스를 사용하여 $Y_3$를 $Y_1$과 $Y_2$의 함수로 모형화하고 다양한 이동 모수 $\delta$ 하에서 다중 대체 데이터셋을 생성한다.
 
 ```r
-## Y3 ~ Y1 + Y2 기본 선형 모형
+# Y3 ~ Y1 + Y2 기본 선형 모형
 model_cc <- lm(Y3 ~ Y1 + Y2, data = df, subset = R3 == 1)
 
-## 결측 Y3에 대한 예측값 생성
+# 결측 Y3에 대한 예측값 생성
 preds <- predict(model_cc, newdata = df)
 
-## 델타 민감도 값 시퀀스
+# 델타 민감도 값 시퀀스
 delta_seq <- c(0, -2.5, -5, -7.5, -10)  # Y3 단위
 
-## 델타 조정 수행
+# 델타 조정 수행
 imputed_dfs <- lapply(delta_seq, function(delta) {
   df_new <- df
   df_new$Y3_imp <- ifelse(is.na(df$Y3),
@@ -57360,7 +56082,7 @@ imputed_dfs <- lapply(delta_seq, function(delta) {
   return(df_new)
 })
 
-## 결과 결합
+# 결과 결합
 df_imp_all <- bind_rows(imputed_dfs)
 ```
 
@@ -57433,10 +56155,9 @@ knitr::kable(df_summary, digits = 2,
 <!-- Chapter: 37-biases.Rmd -->
 <!-- ========================================= -->
 
+## 편향
 
-## 편향 
-
-계량경제학의 주된 목표는 인과관계를 밝혀내는 것이다. 그 목표를 방해하는 편향은 구조적으로 구분되는 최소 세 가지 원천에서 발생한다. 데이터가 생성되는 방식(내생성, 선택, 측정오차), 데이터가 수집되는 방식(집계, 생존, 표본 선택), 그리고 문헌이 선별되는 방식(출판 편향)이다. 이 원천들을 혼동하면 한 상황에서 유용한 해결책이 다른 상황에서는 무용지물이 될 수 있으므로, 명칭이 겹치더라도 범주를 명확히 구분해야 한다. 이 장은 연구의 *설계(design)* 또는 변수의 *측정(measurement)*에서 발생하는 편향에 집중한다. 사양 오차, 다중공선성, 자기상관, 이분산성은 *추정(estimation)*의 성질이며 파트 A의 회귀분석 장들에서 다루었다.
+계량경제학의 주된 목표는 인과관계를 밝혀내는 것이다. 그 목표를 방해하는 편향은 구조적으로 구분되는 최소 세 가지 원천에서 발생한다. 데이터가 생성되는 방식(내생성, 선택, 측정오차), 데이터가 수집되는 방식(집계, 생존, 표본 선택), 그리고 문헌이 선별되는 방식(출판 편향)이다. 이 원천들을 혼동하면 한 상황에서 유용한 해결책이 다른 상황에서는 무용지물이 될 수 있으므로 명칭이 겹치더라도 범주를 명확히 구분해야 한다. 이 장은 연구의 *설계(design)* 또는 변수의 *측정(measurement)*에서 발생하는 편향에 집중한다. 사양 오차, 다중공선성, 자기상관, 이분산성은 *추정(estimation)*의 성질이며 파트 A의 회귀분석 장들에서 다루었다.
 
 지금까지 다룬 내용과가 장에서 다룰 편향 목록은 다음과 같다 (선형 회귀 및 내생성 참조).
 
@@ -57453,8 +56174,7 @@ knitr::kable(df_summary, digits = 2,
 8. 생존 편향: 표본이 특정 기준을 통과하여 "생존한" 단위만을 포함할 때 발생하며 표본 선택과 밀접하게 연관된다. 금융에서 파산하지 않고 생존한 펀드나 기업만을 분석할 때 흔히 나타난다.
 9. 출판 편향: 계량경제학적 추정 자체의 편향이라기보다는 실증 문헌 전체의 문제다. 학술지가 유의하거나 긍정적인 결과만을 선호하여 게재함으로써 문헌상에 그러한 결과가 과대대표되는 경향을 말한다.
 
-
-### 집계 편향 
+### 집계 편향
 
 생태학적 오류(ecological fallacy)로도 알려진 집계 편향은 데이터가 집계되고 분석이 개별 수준이 아닌 집계 수준에서 수행될 때 유입되는 오류를 말한다. 개인의 행동을 이해하는 것이 주요 관심사인 계량경제학에서 특히 문저자가 된다.
 
@@ -57469,13 +56189,13 @@ knitr::kable(df_summary, digits = 2,
 ```r
 set.seed(123)
 
-## 1000명의 개인 데이터 생성
+# 1000명의 개인 데이터 생성
 n <- 1000
 
 income <- rnorm(n, mean = 50, sd = 10)
 consumption <- 0.5 * income + rnorm(n, mean = 0, sd = 5)
 
-## 개인 수준 회귀분석
+# 개인 수준 회귀분석
 individual_lm <- lm(consumption ~ income)
 summary(individual_lm)
 ```
@@ -57485,7 +56205,7 @@ summary(individual_lm)
 2단계: '동네' 수준으로 데이터 집계
 
 ```r
-## 각 10명씩 100개 동네 가정
+# 각 10명씩 100개 동네 가정
 n_neighborhoods <- 100
 
 df <- data.frame(income, consumption)
@@ -57493,7 +56213,7 @@ df$neighborhood <- rep(1:n_neighborhoods, each = n / n_neighborhoods)
 
 aggregate_data <- aggregate(. ~ neighborhood, data = df, FUN = mean)
 
-## 집계 수준 회귀분석
+# 집계 수준 회귀분석
 aggregate_lm <- lm(consumption ~ income, data = aggregate_data)
 summary(aggregate_lm)
 ```
@@ -57505,7 +56225,7 @@ summary(aggregate_lm)
 ```r
 library(ggplot2)
 
-## 개인 산점도
+# 개인 산점도
 p1 <- ggplot(df, aes(x = income, y = consumption)) +
     geom_point(aes(color = neighborhood), alpha = 0.6) +
     geom_smooth(method = "lm",
@@ -57514,7 +56234,7 @@ p1 <- ggplot(df, aes(x = income, y = consumption)) +
     labs(title = "개인 수준 데이터") +
     causalverse::ama_theme()
 
-## 집계 산점도
+# 집계 산점도
 p2 <- ggplot(aggregate_data, aes(x = income, y = consumption)) +
     geom_point(color = "red") +
     geom_smooth(method = "lm",
@@ -57574,17 +56294,17 @@ gridExtra::grid.arrange(grobs = list(p1, p2), ncol = 2)
 ```r
 set.seed(123)
 
-## 1000명의 학생 데이터 생성
+# 1000명의 학생 데이터 생성
 n <- 1000
 
-## 500명은 고역량, 500명은 저역량
+# 500명은 고역량, 500명은 저역량
 ability <- c(rep("high", 500), rep("low", 500))
 
-## 고역량 학생은 기법을 덜 사용함
+# 고역량 학생은 기법을 덜 사용함
 treatment <-
   ifelse(ability == "high", rbinom(500, 1, 0.2), rbinom(500, 1, 0.8))
 
-## 성적은 역량과 처치에 영향을 받음
+# 성적은 역량과 처치에 영향을 받음
 grades <-
   ifelse(
     ability == "high",
@@ -57594,11 +56314,11 @@ grades <-
 
 df <- data.frame(ability, treatment, grades)
 
-## 역량을 고려하지 않은 전체 회귀분석
+# 역량을 고려하지 않은 전체 회귀분석
 overall_lm <- lm(grades ~ factor(treatment), data = df)
 summary(overall_lm)
 
-## 역량 집단 내 회귀분석
+# 역량 집단 내 회귀분석
 high_ability_lm <-
   lm(grades ~ factor(treatment), data = df[df$ability == "high",])
 low_ability_lm <-
@@ -57654,8 +56374,7 @@ p3 <-
 gridExtra::grid.arrange(grobs = list(p1, p2, p3), ncol = 1)
 ```
 
-
-### 오염 편향 
+### 오염 편향
 
 오염 편향은 상호 배타적인 여러 처치 변수가 유연한 통제변수와 함께 단일 회귀식에 포함될 때, 어느 한 처치 계수가 해당 처치 자체의 순수한 평균 효과를 나타내지 못하고 *다른* 처치들의 효과가 가중 결합되어 혼입되는 현상을 말한다. 가중치는 이론이 아니라 성향점수의 기하학적 구조에 의해 결정된다. 이는 이중차분법의 시차 도입 모형에서 논의된 음의 가중치 문제(시차적 도입을 위한 현대적 추정량 절) 및 누락변수 편향 절의 누락변수 문제와 구조적으로 동일한 원인을 공유한다. 암묵적인 비교 집단이 분석가가 생각하는 기준 집단과 다르기 때문이다.
 
@@ -57663,8 +56382,7 @@ gridExtra::grid.arrange(grobs = list(p1, p2, p3), ncol = 1)
 
 해결책은 개별 처치의 고유 효과를 추정할 때 다중 처치 통합 OLS 사양을 버리는 것이다. goldsmith2022contamination 은 한 번에 하나의 처치만 기준선과 비교하는 접근법, 층화 기반 추정량, 또는 이질성을 명시적으로 모형화한 상호작용 회귀분석을 대안으로 제시한다.
 
-
-### 생존 편향 
+### 생존 편향
 
 생존 편향은 특정 선택 과정을 통과하여 살아남은 개체에만 집중하고 탈락한 개체를 간과할 때 발생하는 논리적 오류다.
 
@@ -57680,19 +56398,19 @@ gridExtra::grid.arrange(grobs = list(p1, p2, p3), ncol = 1)
 ```r
 set.seed(42)
 
-## 100개 기업 데이터 생성
+# 100개 기업 데이터 생성
 n <- 100
 
-## 수익 생성 (참된 평균 수익은 50으로 가정)
+# 수익 생성 (참된 평균 수익은 50으로 가정)
 earnings <- rnorm(n, mean = 50, sd = 10)
 
-## 파산 임계값
+# 파산 임계값
 threshold <- 40
 
-## 임계값 이상의 수익을 올린 기업만 "생존"
+# 임계값 이상의 수익을 올린 기업만 "생존"
 survivor_earnings <- earnings[earnings > threshold]
 
-## 전체 기업 vs 생존 기업 평균 수익
+# 전체 기업 vs 생존 기업 평균 수익
 true_avg <- mean(earnings)
 survivor_avg <- mean(survivor_earnings)
 
@@ -57741,8 +56459,7 @@ print(p)
 4. 외부 데이터 활용: 보완적 데이터셋을 통해 미관측 탈락자의 정보를 복원한다.
 5. 민감도 분석: 탈락자에 대한 다양한 가정 하에서 결과의 강건성을 검정한다.
 
-
-### 탈락 편향 
+### 탈락 편향
 
 탈락 편향은 종단 또는 패널 연구에서 관측 단위가 비무작위로 표본에서 이탈할 때, 특히 이탈이 결과나 처치 상태와 상관될 때 발생한다. 기저 균형이 완벽한 무작위 실험이라도 대조군의 중증 환자가 처치군의 중증 환자보다 추적 조사에서 더 많이 이탈한다면 처치효과 추정치는 편향된다.
 
@@ -57757,8 +56474,7 @@ print(p)
 3. 선택 / Heckman 모형: 신뢰할 만한 배제 제약이 존재할 때 탈락 과정과 결과를 결합 모형화한다.
 4. 민감도 분석: 최선/최악 시나리오 대체(LOCF, tipping-point 분석 등)를 통해 추정치의 안정성을 검정한다.
 
-
-### 회상 편향 
+### 회상 편향
 
 회상 편향은 응답자 기억의 정확도나 완전성이 결과 또는 노출 상태와 체계적으로 연관될 때 발생하는 측정오차의 한 형태다. 회귀계수를 단순히 0으로 감쇠시키는 고전적 측정오차와 달리 회상 편향은 차등적(differential)이어서 계수를 예측 불가능한 방향으로 왜곡하고 가짜 연관성을 만들어낼 수 있다.
 
@@ -57771,8 +56487,7 @@ print(p)
 3. 눈가림 데이터 수집: 조사자가 환자/대조군 상태를 알지 못하게 하여 차등적 질문 유도를 방지한다.
 4. 검증 하위연구: 신뢰할 수 있는 하위표본을 대상으로 회귀 보정 또는 SIMEX를 적용한다.
 
-
-### 평균으로의 회귀 
+### 평균으로의 회귀
 
 평균으로의 회귀(RTM)는 잡음이 섞인 측정에서 극단적인 관측치가 재측정 시 모집단 평균에 더 가깝게 나타나는 통계적 현상이다. 어떤 개입의 인과효과가 아니라 잡음이 있는 측정치에 기반하여 선택했을 때 발생하는 통계적 인위물이다. 사전/사후 설계에서 RTM을 처치효과로 오인하는 것은 매우 흔한 통계적 오류다.
 
@@ -57785,8 +56500,7 @@ print(p)
 3. 다중 기저 측정 활용: 여러 사전 기간 관측치의 평균을 사용하여 RTM을 유발하는 잡음 분산을 줄인다.
 4. 측정 과정의 명시적 모형화: 참 점수와 잡음을 분리하는 오차변수 모형이나 확률효과 모형을 적용한다.
 
-
-### 출판 편향 
+### 출판 편향
 
 출판 편향은 연구 결과의 통계적 유의성이나 방향성이 출판 가능성에 영향을 미칠 때 발생한다. 유의하고 긍정적인 결과가 비유의하거나 부정적인 결과보다 더 쉽게 출판되며 메타분석이나 문헌 검토 시 효과의 크기가 과대평가되는 왜곡을 초래한다.
 
@@ -57800,16 +56514,16 @@ print(p)
 ```r
 set.seed(42)
 
-## 100개 연구 시뮬레이션
+# 100개 연구 시뮬레이션
 n <- 100
 
-## 참 효과가 0이라고 가정
+# 참 효과가 0이라고 가정
 true_effect <- 0
 
-## 결과의 무작위 변동
+# 결과의 무작위 변동
 results <- rnorm(n, mean = true_effect, sd = 1)
 
-## "유의한" 결과만 출판됨 (임의로 |effect| > 1.5로 정의)
+# "유의한" 결과만 출판됨 (임의로 |effect| > 1.5로 정의)
 published_results <- results[abs(results) > 1.5]
 
 true_avg_effect <- mean(results)
@@ -57869,7 +56583,6 @@ print(p)
 4. 프리프린트 활용: 동료 평가 전 프리프린트 서버에 연구를 공개한다.
 5. p-curve 분석: 0. 미만의 p-값 분포를 분석하여 참된 효과의 존재 여부와 p-해킹을 진단한다 (simonsohn2014p; simonsohn2015better).
 
-
 ### p-해킹
 
 > "데이터를 충분히 오래 고문하면 데이터는 무엇이든 자백할 것이다." - 로널드 코스
@@ -57881,7 +56594,6 @@ print(p)
 - p-해킹(p-hacking): $p \le \alpha$를 달성하기 위해 분석가가 데이터에 의존하여 수행하는 선택(선택적 통제변수 추가, 변수 변환, 하위집단 분석 등).
 - 출판 편향(publication bias): 학술지, 심사자 또는 저자가 유의한 결과를 우선적으로 출판하는 서랍 파일(file-drawer) 문제.
 - 의심스러운 연구 관행(QRPs): p-해킹과 사후 가설 설정(HARKing)을 포괄하는 넓은 개념.
-
 
 #### p-해킹과 선택의 이론적 특징
 
@@ -57921,7 +56633,7 @@ $$
 | 선택 주체 | 편집위원, 심사자, 출판 프로세스 | 연구자 본인 |
 | 은폐 대상 | 비유의한 연구 전체 | 연구 내 비유의한 분석 사양들 |
 | 실증적 패턴 | $p>\alpha$ 영역의 질량 결손 | $\alpha$ 바로 아래에서의 과도한 질량 집적 |
-: 출판 편향과 p-해킹의 메커니즘 및 패턴 비교. 
+: 출판 편향과 p-해킹의 메커니즘 및 패턴 비교.
 
 ```r
 set.seed(123)
@@ -58039,7 +56751,6 @@ ggplot(df2, aes(p, fill = type)) +
     theme(legend.position = "top")
 ```
 
-
 #### 방법론 계열
 
 ##### 기술적 진단 및 캘리퍼 검정
@@ -58077,8 +56788,7 @@ p-값 구간별 계단식 가중치 $w(p)$를 우도함수에 통합하여 선�
 | z-curve | bartovs2022z | 비판자 | 절단된 z 혼합으로 EDR/ERR 추정 | 성분 수 선택에 민감 | 이질성 진단 및 재현율 보고에 우수 |
 | PET-PEESE | stanley2014meta | 선택모형 지지자 | 소규모 연구 편향에 간단하고 투명함 | 실질적 이질성 시 과대/과소 보정 위험 | 스크리닝 도구로 사용 |
 | RoBMA | bartovs2020robma | 빈도주의자 | 다중 편향 모형에 대한 모형 평균화 | 사전분포 설정 필요 | 효과 추정 및 불확실성 통합에 최적 |
-: p-해킹 및 출판 편향에 관한 주요 통계 방법론 비교. 
-
+: p-해킹 및 출판 편향에 관한 주요 통계 방법론 비교.
 
 #### 실무자를 위한 가이드라인
 
@@ -58087,7 +56797,7 @@ p-값 구간별 계단식 가중치 $w(p)$를 우도함수에 통합하여 선�
 3. 사양 곡선(Specification Curve) 보고: 데이터 분석 단계에서 합리적인 모든 사양에 걸친 추정치 분포를 투명하게 제시하라.
 
 ```r
-## 1. p-curve 우하향 검정 예제
+# 1. p-curve 우하향 검정 예제
 set.seed(1)
 p_sig <- c(0.001, 0.004, 0.017, 0.021, 0.032, 0.041, 0.048, 0.049)  
 n_sig <- length(p_sig)
@@ -58102,7 +56812,7 @@ list(유의_p값_수 = n_sig,
 ```
 
 ```r
-## 2. Egger 검정 및 PET-PEESE
+# 2. Egger 검정 및 PET-PEESE
 library(metafor)
 
 set.seed(2)
@@ -58111,16 +56821,16 @@ true_theta <- 0.2
 s_i <- runif(k, 0.05, 0.3)
 y_i <- rnorm(k, mean = true_theta, sd = s_i) + rnorm(k, sd = 0.05)
 
-## Egger 검정
+# Egger 검정
 z_i <- y_i / s_i
 egger_fit <- lm(z_i ~ I(1/s_i))
 egger_intercept_p <- summary(egger_fit)$coef[1, 4]
 
-## PET
+# PET
 pet_fit <- lm(y_i ~ s_i, weights = 1/s_i^2)
 pet_est <- coef(pet_fit)[1]
 
-## PEESE
+# PEESE
 peese_fit <- lm(y_i ~ I(s_i^2), weights = 1/s_i^2)
 peese_est <- coef(peese_fit)[1]
 
@@ -58168,7 +56878,6 @@ ggplot(est, aes(x = reorder(사양, 추정치), y = 추정치)) +
     causalverse::ama_theme()
 ```
 
-
 #### 한계와 과제
 
 - 귀속의 어려움: 사전 등록 정보 없이는 p-해킹과 출판 선별을 데이터만으로 완벽히 분리하기 어렵다.
@@ -58177,8 +56886,7 @@ ggplot(est, aes(x = reorder(사양, 추정치), y = 추정치)) +
 <!-- Chapter: 38-dag.Rmd -->
 <!-- ========================================= -->
 
-
-## 유향 비순환 그래프 
+## 유향 비순환 그래프
 
 유향 비순환 그래프(Directed Acyclic Graph; DAG)는 인과 구조에 대한 가정을 형식적이고 시각적으로 표현하는 프레임워크를 제공한다. 현대 데이터 분석에서 DAG는 인과효과를 이해하고 식별하며 검증하는 데 필수적인 도구다 (Pearl_2018; pearl2014graphical).
 
@@ -58269,7 +56977,7 @@ $$
 P(Y \mid \operatorname{do}(X)) = \sum_m P(M = m \mid X) \sum_{x'} P(Y \mid M = m, X = x')\, P(X = x').
 $$
 
-### 경쟁하는 조정 집합의 선택 예제 
+### 경쟁하는 조정 집합의 선택 예제
 
 그림 의 DAG를 고려하자. $X$와 $Y$ 사이에 여러 백도어 경로가 존재하며 매개체 $M$과 충돌체 $K$가 함께 포함되어 있다.
 
@@ -58458,7 +57166,7 @@ cor(talent, beauty)                             # ~ 0 (독립)
 cor(talent[famous], beauty[famous])             # 허위 음의 상관
 ```
 
-### 프론트도어 기준: 흡연, 타르, 폐암 예제 
+### 프론트도어 기준: 흡연, 타르, 폐암 예제
 
 ```r
 frontdoor <- dagitty("dag {
@@ -58528,13 +57236,13 @@ coef(lm(Y ~ X + W))["X"]             # 후손 조건부화로 인한 허위 상�
 ```r
 library(bnlearn)
 
-## 제약 기반: PC-stable
+# 제약 기반: PC-stable
 dag_pc <- pc.stable(learning.test)
 
-## 점수 기반: BIC 점수를 활용한 힐클라이밍
+# 점수 기반: BIC 점수를 활용한 힐클라이밍
 dag_hc <- hc(learning.test, score = "bic")
 
-## 하이브리드: Max-Min Hill-Climbing
+# 하이브리드: Max-Min Hill-Climbing
 dag_mmhc <- mmhc(learning.test)
 
 plot(dag_hc)
@@ -58553,12 +57261,12 @@ D <- DAG.empty() +
 
 D_set <- set.DAG(D)
 
-## 두 가지 개입 정의: 전체 미처치, 전체 처치
+# 두 가지 개입 정의: 전체 미처치, 전체 처치
 D_set <- D_set +
     action("A0", nodes = node("A", distr = "rbern", prob = 0)) +
     action("A1", nodes = node("A", distr = "rbern", prob = 1))
 
-## 시뮬레이션 및 참 ATE 계산
+# 시뮬레이션 및 참 ATE 계산
 obs_data    <- sim(D_set, n = 5000)
 true_effect <- eval.target(D_set, n = 50000, target = "A1-A0")$res
 true_effect
@@ -58572,8 +57280,7 @@ true_effect
 <!-- Chapter: 39-controls.Rmd -->
 <!-- ========================================= -->
 
-
-## 통제변수 
+## 통제변수
 
 이 장의 프레임워크는 cinelli2022crash 의 "좋은 통제변수와 나쁜 통제변수" 분류 및 (angrist2009mostly, ch. 3, ch. 3)의 표준적인 "나쁜 통제변수" 논의를 따른다.
 
@@ -58589,7 +57296,6 @@ library(ggdag)
 과잉 통제는 처치와 결과 사이의 인과관계에 실질적으로 기여하지 않는 변수를 포함할 때 발생하며 추정된 인과효과에 편향을 유입한다. 특히 통제변수가 DAG 상에서 충돌체(collider)일 때 이를 조건부화하면 처치와 결과 사이에 허위 상관이 유도된다.
 
 다중공선성은 편향이 아니라 *정밀도(precision)*의 문제다. 상관관계가 높은 설명변수를 포함하면 표준오차가 증가하지만 OLS 계수 추정치 자체는 비편향으로 유지된다.
-
 
 ### 나쁜 통제변수
 
@@ -58639,7 +57345,7 @@ x <- u1 + rnorm(n)
 causal_coef <- 2
 y <- causal_coef * x - 4 * u2 + rnorm(n)
 
-## 비조정 모형 vs 조정 모형 비교
+# 비조정 모형 vs 조정 모형 비교
 jtools::export_summs(
   lm(y ~ x),
   lm(y ~ x + z),
@@ -58732,7 +57438,7 @@ jtools::export_summs(
 
 $Z$를 통제한 모형의 계수 편향이 비조정 모형보다 더 커짐을 확인할 수 있다.
 
-#### 과잉 통제 편향 
+#### 과잉 통제 편향
 
 처치에서 결과로 이어지는 인과 경로 상에 위치한 매개체나 결과의 대리변수를 통제할 때 발생한다.
 
@@ -58958,7 +57664,6 @@ jtools::export_summs(
 | 선택 편향 | 충돌체 또는 그 후손 조건부화 | $X \to Z \leftarrow Y$ 등 | 비인과 상관 유도 |
 | 환자-대조군 편향 | 결과의 후손 조건부화 | $X \to Y \to Z$ | $X \to Y$ 효과 감쇠 |
 
-
 ### 좋은 통제변수
 
 #### 누락변수 편향 보정
@@ -59098,7 +57803,6 @@ jtools::export_summs(
 )
 ```
 
-
 ### 중립적 통제변수
 
 중립적 통제변수는 식별에 직접 기여하지는 않지만 추정의 정밀도(precision)에 영향을 미친다.
@@ -59180,7 +57884,6 @@ jtools::export_summs(
 | 사후 처치 충돌체 | 편향 유발 가능 | SE 악화 | 제외 필수 |
 | 충돌체 경로 차단 보조 | 편향 제거 지원 | 혼합 | 조건부 포함 |
 
-
 ### 통제변수 선택 가이드라인
 
 1. 인과적 질문 정의: 총 효과(total effect)를 추정할 것인지 직접 효과(direct effect)를 추정할 것인지 명확히 설정한다.
@@ -59200,23 +57903,18 @@ jtools::export_summs(
 | 도구변수 ($Z \to X, Z \not\to Y$) | 제외 | 회귀 통제변수가 아닌 도구변수 기법으로 활용 |
 | 결과의 사전 대리변수 | 주의 | 편향 증폭 또는 과잉 통제 위험 |
 | 결과 예측변수 ($Z \to Y, Z \not\to X$) | 선택적 통제 | 식별 영향 없이 표준오차 개선 |
-: 인과적 역할에 따른 변수 통제 결정 가이드. 
-
-
+: 인과적 역할에 따른 변수 통제 결정 가이드.
 
 <!-- ========================================= -->
 <!-- Chapter: 39.1-part-miscel.Rmd -->
 <!-- ========================================= -->
 
-
 <!-- Chapter: 40-report.Rmd -->
 <!-- ========================================= -->
-
 
 ## 분석 결과의 보고
 
 이 장은 경영학 및 사회과학 분야에서 데이터 분석 결과를 보고하기 위한 간결하고 재현 가능한 워크플로를 제공한다. 진단 검정, 강건/군집 표준오차, 모형 비교, 고품질 표 및 그래프 작성을 포함하여 전문 학술 논문(마케팅, 재무, 경영학)에서 흔히 요구되는 전 과정을 실습한다.
-
 
 ### 권장 분석 구조
 
@@ -59270,14 +57968,13 @@ jtools::export_summs(
 - 분석 결과를 원래의 연구 질문과 실무적 의사결정에 직결되는 명확한 제언으로 종합한다.
 - 표본 대표성, 관찰 연구의 한계, 측정오차 등 잠재적 제약 조건을 솔직하게 명시하고 향후 연구 방향을 제시한다.
 
-
 ### 주요 패키지 요약
 
 - 기술통계표: `qwraps2`, `vtable`, `gtsummary`, `stargazer`
 - 회귀분석표: `gtsummary`, `sjPlot`, `stargazer`, `modelsummary`
 
 ```r
-## 장 전체에서 사용할 핵심 패키지 로드
+# 장 전체에서 사용할 핵심 패키지 로드
 library(jtools)
 library(broom)
 library(dplyr)
@@ -59294,7 +57991,7 @@ set.seed(123)
 ```r
 data(movies, package = "jtools")
 
-## 실습을 위한 결측치 정제
+# 실습을 위한 결측치 정제
 movies_small <- movies %>%
   select(metascore, budget, us_gross, year, runtime) %>%
   filter(complete.cases(.))
@@ -59321,7 +58018,7 @@ ggplot(movies_long, aes(value)) +
 ```
 
 ```r
-## 산점도 행렬을 통한 변수 간 관계 파악
+# 산점도 행렬을 통한 변수 간 관계 파악
 if (requireNamespace("GGally", quietly = TRUE)) {
   GGally::ggpairs(
     movies_small %>% mutate(across(c(budget, us_gross), log1p)),
@@ -59334,7 +58031,7 @@ if (requireNamespace("GGally", quietly = TRUE)) {
 ```
 
 ```r
-## 로그 변환 후 상관계수 행렬
+# 로그 변환 후 상관계수 행렬
 cor_mat <- movies_small %>%
   mutate(across(c(budget, us_gross), log1p)) %>%
   select(metascore, budget, us_gross, runtime, year) %>%
@@ -59344,13 +58041,13 @@ round(cor_mat, 3)
 ```
 
 ```r
-## 사전 모형 진단 및 이상치/영향점 스크리닝
+# 사전 모형 진단 및 이상치/영향점 스크리닝
 base_fit <- lm(metascore ~ log1p(budget) + log1p(us_gross) + runtime + year, data = movies_small)
 
 infl <- influence.measures(base_fit)
 summary(infl)
 
-## 쿡의 거리 및 지레값이 큰 관측치 선별
+# 쿡의 거리 및 지레값이 큰 관측치 선별
 diag_df <- tibble(
   .cooksd  = cooks.distance(base_fit),
   .hat     = hatvalues(base_fit),
@@ -59371,12 +58068,12 @@ $$
 ```r
 fit <- lm(metascore ~ log1p(budget) + log1p(us_gross) + runtime + year, data = movies_small)
 
-## jtools 기본 요약
+# jtools 기본 요약
 summ(fit)
 ```
 
 ```r
-## 표준화 계수, VIF, 편상관 계수, 신뢰구간을 포함한 확장 요약
+# 표준화 계수, VIF, 편상관 계수, 신뢰구간을 포함한 확장 요약
 summ(
   fit,
   scale = TRUE,      # 표준화 계수
@@ -59388,7 +58085,7 @@ summ(
 ```
 
 ```r
-## 상호작용항 모형화 및 시각화
+# 상호작용항 모형화 및 시각화
 movies_small$log_budget <- log1p(movies_small$budget)
 
 fit_int <- lm(metascore ~ log_budget * year + log1p(us_gross) + runtime, 
@@ -59403,7 +58100,7 @@ interactions::interact_plot(fit_int,
 ```
 
 ```r
-## 다중공선성 점검 (VIF)
+# 다중공선성 점검 (VIF)
 car::vif(fit)
 ```
 
@@ -59423,7 +58120,7 @@ par(mfrow = c(1, 1))
 ```
 
 ```r
-## 형식적 진단 검정
+# 형식적 진단 검정
 if (requireNamespace("car", quietly = TRUE)) {
   car::ncvTest(fit)                     # 등분산성 검정
   car::durbinWatsonTest(fit)            # 자기상관 검정
@@ -59432,7 +58129,7 @@ lmtest::bptest(fit)                      # Breusch-Pagan 검정
 ```
 
 ```r
-## 편잔차 도표 (Partial residual plots)
+# 편잔차 도표 (Partial residual plots)
 if (requireNamespace("car", quietly = TRUE)) {
   car::crPlots(fit)
 }
@@ -59443,15 +58140,15 @@ if (requireNamespace("car", quietly = TRUE)) {
 이분산성이나 군집 구조가 존재할 경우 sandwich 추정량을 사용한다.
 
 ```r
-## HC3 이분산 강건 표준오차
+# HC3 이분산 강건 표준오차
 lmtest::coeftest(fit, vcov. = sandwich::vcovHC(fit, type = "HC3"))
 
-## jtools 한 줄 구현
+# jtools 한 줄 구현
 summ(fit, robust = "HC3", confint = TRUE)
 ```
 
 ```r
-## 기업(firm) 단위 군집 강건 표준오차
+# 기업(firm) 단위 군집 강건 표준오차
 data("PetersenCL", package = "sandwich")
 fit2 <- lm(y ~ x, data = PetersenCL)
 
@@ -59468,12 +58165,12 @@ summ(fit2, robust = "HC3", cluster = "firm")
 | HC | 이분산 | `vcovHC` | 햇 행렬(Hat-matrix) 조정 |
 | HC | 이분산 | `vcovHC` | 소표본에서 선호되는 햇 행렬 조정 |
 | HC4/4m/5 | 이분산 | `vcovHC` | 고지레값 적응형 조정 |
-: 샌드위치 이분산 강건 분산 추정량 유형. 
+: 샌드위치 이분산 강건 분산 추정량 유형.
 
 #### 추정 수식 출력
 
 ```r
-## 추정된 회귀 수식 생성 함수
+# 추정된 회귀 수식 생성 함수
 print_lm_equation <- function(mod) {
   co <- coef(mod)
   terms <- names(co)
@@ -59503,14 +58200,14 @@ export_summs(fit_a, fit_b, fit_c, robust = "HC3", coefs = coef_names)
 ```
 
 ```r
-## AIC/BIC 비교
+# AIC/BIC 비교
 broom::glance(fit_a) %>% select(AIC, BIC, adj.r.squared) %>% mutate(model = "fit_a")
 broom::glance(fit_b) %>% select(AIC, BIC, adj.r.squared) %>% mutate(model = "fit_b")
 broom::glance(fit_c) %>% select(AIC, BIC, adj.r.squared) %>% mutate(model = "fit_c")
 ```
 
 ```r
-## 중첩 모형 ANOVA (F-검정)
+# 중첩 모형 ANOVA (F-검정)
 anova(fit_a, fit_b, fit_c)
 ```
 
@@ -59557,7 +58254,7 @@ if (requireNamespace("MASS", quietly = TRUE)) {
 ### 전문적 기술통계 및 회귀분석 표 생성
 
 ```r
-## gtsummary 기술통계표 예시
+# gtsummary 기술통계표 예시
 if (requireNamespace("gtsummary", quietly = TRUE)) {
   library(gtsummary)
   movies_small %>%
@@ -59581,7 +58278,7 @@ if (requireNamespace("gtsummary", quietly = TRUE)) {
 ```
 
 ```r
-## modelsummary 예시
+# modelsummary 예시
 if (requireNamespace("modelsummary", quietly = TRUE)) {
   library(modelsummary)
   lm_mod <- lm(mpg ~ wt + hp + cyl, mtcars)
@@ -59591,7 +58288,7 @@ if (requireNamespace("modelsummary", quietly = TRUE)) {
 ```
 
 ```r
-## stargazer를 활용한 회귀 결과표 예시
+# stargazer를 활용한 회귀 결과표 예시
 if (requireNamespace("stargazer", quietly = TRUE)) {
   library(stargazer)
 
@@ -59696,7 +58393,7 @@ if (requireNamespace("gtsummary", quietly = TRUE) &&
 ### 추론 및 예측
 
 ```r
-## boot 패키지를 활용한 붓스트랩 백분위 신뢰구간
+# boot 패키지를 활용한 붓스트랩 백분위 신뢰구간
 if (requireNamespace("boot", quietly = TRUE)) {
   library(boot)
 
@@ -59711,7 +58408,7 @@ if (requireNamespace("boot", quietly = TRUE)) {
 ```
 
 ```r
-## caret 패키지를 활용한 K-fold 교차검증
+# caret 패키지를 활용한 K-fold 교차검증
 if (requireNamespace("caret", quietly = TRUE)) {
   library(caret)
   ctrl <- trainControl(method = "cv", number = 5)
@@ -59726,7 +58423,7 @@ if (requireNamespace("caret", quietly = TRUE)) {
 ```
 
 ```r
-## 신규 데이터에 대한 95% 예측구간 산출
+# 신규 데이터에 대한 95% 예측구간 산출
 newdat <- tibble(
   budget = median(movies_small$budget, na.rm = TRUE),
   us_gross = median(movies_small$us_gross, na.rm = TRUE),
@@ -59740,20 +58437,19 @@ predict(fit, newdata = newdat, interval = "prediction", level = 0.95)
 <!-- Chapter: 41-EDA.Rmd -->
 <!-- ========================================= -->
 
-
 ## 탐색적 데이터 분석
 
 이 장은 데이터 분석의 초기 단계에서 데이터의 구조, 결측 패턴, 이상치, 변수 간 관계를 빠르게 파악하고 비즈니스 인사이트를 도출하기 위한 탐색적 데이터 분석(Exploratory Data Analysis; EDA) 기법을 다룬다. `ggplot2`에 내장된 텍사스 주택 시장 데이터(`txhousing`)를 활용하여 재현 가능한 분석 파이프라인을 구축한다.
 
 ```r
-## 핵심 패키지 로드
+# 핵심 패키지 로드
 library(tidyverse)
 library(lubridate)
 library(DataExplorer)
 library(skimr)
 library(dlookr)
 
-## txhousing 데이터셋 준비 및 비즈니스 특성 공학 적용
+# txhousing 데이터셋 준비 및 비즈니스 특성 공학 적용
 data(txhousing, package = "ggplot2")
 
 tx <- txhousing %>%
@@ -59765,54 +58461,52 @@ tx <- txhousing %>%
     absorption = ifelse(listings > 0, sales / listings, NA_real_)
   )
 
-## 기본 무결성 점검
+# 기본 무결성 점검
 stopifnot(all(
   c("city", "year", "month", "sales", "volume", "median", "listings", "inventory") %in% names(tx)
 ))
 
-## 데이터 미리보기
+# 데이터 미리보기
 dplyr::glimpse(tx)
 ```
-
 
 데이터 프로파일 보고서
 
 데이터셋의 차원, 변수 유형, 결측률, 기본 분포를 자동화된 방식으로 개괄한다.
 
 ```r
-## 데이터셋 기본 구조 요약
+# 데이터셋 기본 구조 요약
 introduce(tx)
 ```
 
 ```r
-## 구조적 프로파일 시각화
+# 구조적 프로파일 시각화
 plot_intro(tx)
 ```
 
 ```r
-## 수치형 변수 히스토그램 (왜도 및 두꺼운 꼬리 확인)
+# 수치형 변수 히스토그램 (왜도 및 두꺼운 꼬리 확인)
 plot_histogram(tx, ncol = 3L)
 ```
 
 ```r
-## 연속형 변수 간 상관계수 행렬
+# 연속형 변수 간 상관계수 행렬
 plot_correlation(tx, type = "continuous")
 ```
 
 ```r
-## 이산형 변수 간 연관성 분석
+# 이산형 변수 간 연관성 분석
 plot_correlation(tx %>% select(city, quarter), type = "discrete")
 ```
 
 ```r
-## 수치형 변수 주성분 분석(PCA) 맵
+# 수치형 변수 주성분 분석(PCA) 맵
 DataExplorer::plot_prcomp(
   tx %>%
     select(where(is.numeric)) %>%
     na.omit()
 )
 ```
-
 
 ### 특성 공학
 
@@ -59835,7 +58529,7 @@ head(fe_tx)
 ```
 
 ```r
-## 고유 범주 수가 많은 도시 변수 축소 및 원-핫 인코딩
+# 고유 범주 수가 많은 도시 변수 축소 및 원-핫 인코딩
 fe_tx_small <- fe_tx %>%
   mutate(city_lumped = forcats::fct_lump_n(city, n = 10, other_level = "기타"))
 
@@ -59844,28 +58538,27 @@ names(tx_dummy)[1:15]
 ```
 
 ```r
-## 변수 유형별 분리
+# 변수 유형별 분리
 spl <- split_columns(tx)
 names(spl)
 ```
-
 
 ### 결측 데이터 진단 및 처리
 
 결측값 자체가 중요한 정보를 담고 있을 수 있다. 결측 패턴을 진단하고 제거, 대치 또는 명시적 모형화를 결정한다.
 
 ```r
-## 변수별 결측치 비율 요약
+# 변수별 결측치 비율 요약
 profile_missing(tx)
 ```
 
 ```r
-## 결측치 시각화
+# 결측치 시각화
 plot_missing(tx)
 ```
 
 ```r
-## 결측치 빈도 및 비율 표
+# 결측치 빈도 및 비율 표
 tx %>%
   summarise(across(everything(),
                    ~ sprintf("%d (%.1f%%)", sum(is.na(.)), 100 * mean(is.na(.))),
@@ -59876,7 +58569,7 @@ tx %>%
 ```
 
 ```r
-## 중앙값 대치 예시 (실무 모델링에서는 레시피/파이프라인 내 재표본화 과정에서 수행 권장)
+# 중앙값 대치 예시 (실무 모델링에서는 레시피/파이프라인 내 재표본화 과정에서 수행 권장)
 tx_imputed <- tx %>%
   mutate(
     sales     = ifelse(is.na(sales),     median(sales,     na.rm = TRUE), sales),
@@ -59888,11 +58581,10 @@ skimr::skim(tx_imputed %>% select(sales, listings, inventory, median))
 ```
 
 ```r
-## dlookr 진단 도구
+# dlookr 진단 도구
 diagnose(tx)
 plot_na_pareto(tx)
 ```
-
 
 ### 데이터 오류 및 이상치 식별
 
@@ -59933,7 +58625,6 @@ out_summary <- diagnose_outlier(tx %>% select(sales, volume, median, listings, i
 out_summary %>% arrange(desc(outliers_cnt)) %>% head(10)
 ```
 
-
 ### 기술통계 및 비즈니스 KPI
 
 ```r
@@ -59941,7 +58632,7 @@ skim(tx)
 ```
 
 ```r
-## 도시-연도별 비즈니스 KPI
+# 도시-연도별 비즈니스 KPI
 city_year <- tx %>%
   group_by(city, year) %>%
   summarise(월수          = n(),
@@ -59995,7 +58686,6 @@ tx %>%
   theme_minimal(base_size = 12)
 ```
 
-
 ### 대화형 및 자동화 도구
 
 - `rpivotTable`: 엑셀 피벗테이블과 유사한 드래그 앤 드롭 대화형 데이터 집계.
@@ -60003,7 +58693,6 @@ tx %>%
 - `DataExplorer::create_report()`: 한 줄 코드로 완전한 HTML 탐색 보고서 생성.
 <!-- Chapter: 42-sensitivity-robustness.Rmd -->
 <!-- ========================================= -->
-
 
 ## 민감도 분석과 강건성 검정
 
@@ -60032,12 +58721,11 @@ tx %>%
 | 설계 위조 검증 | 설계 자체가 존재하지 않는 효과를 생성 | 위약 결과, 음성 대조, 시공간 위약 검정 | 위약 및 위조 검증 |
 | 문헌 수준 왜곡 | 출판된 증거 기반 자체가 선별됨 | 캘리퍼 검정, p-curve, p-값 분포 검정 | 출판 편향 및 p-해킹 |
 | 외적 타당성 | 목표 모집단으로 효과가 전이되지 않음 | 목표 모집단 재가중, 일반화 프레임워크 | 제 매칭 방법 장의 일반화 프레임워크 |
-: 강건성 검정 계열 분류 및 대표 기법. 
+: 강건성 검정 계열 분류 및 대표 기법.
 
-실무 워크플로: 설계 진단(균형성, 사전 추세, 위약 검정)으로 시작하여, 최소 하나의 교란 민감도 통계량으로 숨겨진 편향에 대한 허용 한계를 정량화하고, 주요 결과에 대한 사양 곡선을 제시하며 군집 및 영향점 구조에 강건한 추론을 보고하고 부분 식별 한계 하에서도 실질적 결론이 유지되는지 검토한다.
+실무 워크플로: 설계 진단(균형성, 사전 추세, 위약 검정)으로 시작하여, 최소 하나의 교란 민감도 통계량으로 숨겨진 편향에 대한 허용 한계를 정량화하고 주요 결과에 대한 사양 곡선을 제시하며 군집 및 영향점 구조에 강건한 추론을 보고하고 부분 식별 한계 하에서도 실질적 결론이 유지되는지 검토한다.
 
-
-### 사양 곡선 분석 
+### 사양 곡선 분석
 
 사양 곡선 분석(다중우주 분석 또는 사양 강건성 도표)은 수많은 타당한 사양 전반에서 결과가 어떻게 변하는지 체계적으로 검토하는 방법이다 (simonsohn2020specification). 하나의 "선호 모형"만을 보고하는 대신 정당화 가능한 모든 사양에 걸친 추정치 분포를 투명하게 제시한다.
 
@@ -60055,8 +58743,8 @@ tx %>%
 `starbility` 패키지는 유연하고 직관적인 사양 곡선 분석 구현을 지원한다.
 
 ```r
-## 설치 (GitHub)
-## devtools::install_github('https://github.com/AakaashRao/starbility')
+# 설치 (GitHub)
+# devtools::install_github('https://github.com/AakaashRao/starbility')
 library(starbility)
 library(tidyverse)
 library(lfe)
@@ -60076,7 +58764,7 @@ library(lfe)
 data("diamonds")
 set.seed(43)
 
-## 연산 효율을 위한 표본 추출
+# 연산 효율을 위한 표본 추출
 indices = sample(1:nrow(diamonds), replace = FALSE, size = round(nrow(diamonds) / 20))
 diamonds = diamonds[indices, ]
 
@@ -60088,16 +58776,16 @@ diamonds$log_carat = log(diamonds$carat)
 사양 다중우주 정의:
 
 ```r
-## 기본 통제변수: 모든 사양에 반드시 포함
+# 기본 통제변수: 모든 사양에 반드시 포함
 base_controls = c('Diamond dimensions' = 'x + y + z')
 
-## 순열 통제변수: 가능한 모든 조합으로 포함
+# 순열 통제변수: 가능한 모든 조합으로 포함
 perm_controls = c('Depth' = 'depth', 'Table width' = 'table')
 
-## 순열 고정효과: 고정효과의 모든 조합 탐색
+# 순열 고정효과: 고정효과의 모든 조합 탐색
 perm_fe_controls = c('Cut FE' = 'cut', 'Color FE' = 'color')
 
-## 비순열 고정효과: 상호 배타적 고정효과 (한 번에 하나만 포함)
+# 비순열 고정효과: 상호 배타적 고정효과 (한 번에 하나만 포함)
 nonperm_fe_controls = c('Clarity FE (granular)' = 'clarity', 'Clarity FE (binary)' = 'high_clarity')
 
 diamonds$sample_weights = runif(n = nrow(diamonds))
@@ -60108,7 +58796,7 @@ diamonds$sample_weights = runif(n = nrow(diamonds))
 `starbility`의 핵심 강점은 사용자 정의 추정 함수를 지원한다는 점이다.
 
 ```r
-## lfe::felm 기반 사용자 정의 함수 (강건 표준오차 및 99% 신뢰구간)
+# lfe::felm 기반 사용자 정의 함수 (강건 표준오차 및 99% 신뢰구간)
 starb_felm_custom = function(spec, data, rhs, ...) {
   spec = as.formula(spec)
   model = lfe::felm(spec, data = data) %>% broom::tidy()
@@ -60126,7 +58814,7 @@ starb_felm_custom = function(spec, data, rhs, ...) {
   return(c(coef, p_onetailed, upper_ci, lower_ci))
 }
 
-## 대안: HC3 이분산 강건 표준오차 함수
+# 대안: HC3 이분산 강건 표준오차 함수
 starb_lm_robust = function(spec, data, rhs, ...) {
   spec = as.formula(spec)
   model = lm(spec, data = data)
@@ -60319,8 +59007,7 @@ summary(specs_diamonds)
 plot(specs_diamonds)
 ```
 
-
-### 계수 안정성 
+### 계수 안정성
 
 #### 이론적 기초: Oster 접근법
 
@@ -60392,7 +59079,6 @@ ggplot(stability_df, aes(x = delta, y = beta_adjusted)) +
   theme_minimal()
 ```
 
-
 ### 누락변수 편향의 정량화
 
 `konfound` 패키지 (narvaiz2024konfound)는 "추론을 무효화하기 위해 얼마나 많은 편향이 필요한가?"를 정량화한다.
@@ -60422,7 +59108,6 @@ pkonfound(
 )
 ```
 
-
 ### Cinelli-Hazlett 강건성 값
 
 cinelli2020making 은 편편관계수(partial $R^2$)를 기반으로 미관측 교란에 대한 민감도를 평가하는 프레임워크를 제안했다.
@@ -60434,14 +59119,14 @@ cinelli2020making 은 편편관계수(partial $R^2$)를 기반으로 미관측 �
 library(sensemakr)
 data(darfur)
 
-## 회귀모형 적합
+# 회귀모형 적합
 darfur_model <- lm(
   peacefactor ~ directlyharmed + village + female + age +
                 farmer_dar + herder_dar + pastvoted + hhsize_darfur,
   data = darfur
 )
 
-## `female` 변수를 벤치마크로 민감도 분석 수행
+# `female` 변수를 벤치마크로 민감도 분석 수행
 darfur_sens <- sensemakr(
   model                = darfur_model,
   treatment            = "directlyharmed",
@@ -60457,7 +59142,6 @@ summary(darfur_sens)
 ```r
 plot(darfur_sens)
 ```
-
 
 ### 로젠바움 한계
 
@@ -60475,7 +59159,7 @@ library(rbounds)
 
 data("lalonde", package = "MatchIt")
 
-## 1:1 최근접 이웃 매칭
+# 1:1 최근접 이웃 매칭
 m_out <- matchit(
   treat ~ age + educ + race + married + nodegree + re74 + re75,
   data    = lalonde,
@@ -60484,7 +59168,7 @@ m_out <- matchit(
 
 matched <- match.data(m_out)
 
-## Wilcoxon 부호순위 로젠바움 한계
+# Wilcoxon 부호순위 로젠바움 한계
 psens(
   matched$re78[matched$treat == 1],
   matched$re78[matched$treat == 0],
@@ -60495,7 +59179,6 @@ psens(
 
 임계 $\Gamma$ 값이 2 이상이면 사회과학 실증연구에서 상당히 강건한 결과로 평가된다.
 
-
 ### 측정오차 민감도 분석
 
 공변량의 측정오차로 인한 감쇠 편향을 시뮬레이션-외삽(SIMEX) 기법을 통해 보정한다.
@@ -60505,7 +59188,7 @@ library(simex)
 
 naive_model <- lm(mpg ~ wt + hp, data = mtcars, x = TRUE)
 
-## SIMEX 모형 적합
+# SIMEX 모형 적합
 simex_model <- simex(
   naive_model,
   SIMEXvariable = "wt",
@@ -60525,7 +59208,6 @@ plot(simex_model)
 par(mfrow = c(1, 1))
 ```
 
-
 ### 결론 및 실무 제언
 
 1. 사양 곡선 분석(`starbility`/`specr`)을 통해 합리적인 사양 전반에서 추정치의 안정성을 시각화하라.
@@ -60535,23 +59217,22 @@ par(mfrow = c(1, 1))
 <!-- Chapter: 42.5-placebo-falsification.Rmd -->
 <!-- ========================================= -->
 
-
-## 위약, 위조 검증, 음성 대조 검정 
+## 위약, 위조 검증, 음성 대조 검정
 
 민감도 분석이 "미관측 교란요인이 결과를 뒤집으려면 얼마나 강해야 하는가?"를 묻는다면, 위약 검정과 위조 검증 검정은 "그러한 교란요인이 존재한다면 어떤 흔적을 남기는가?"를 묻는다. 식별 가정이 성립한다면 이론상 0이어야 하는 양을 추정하여 그 값이 유의하게 0과 다르다면 처치 이외의 다른 요인이 작동하고 있음을 밝혀내는 원리다.
 
 이러한 점검은 균형성 검정(balance test), 위조 검증(falsification test), 반박 가능성 검정(refutability test), 음성 대조 검정(negative-control test) 등으로 불린다. 의도적으로 모형이 실패하도록 설계된 검정이며 이를 통과했다고 해서 식별 가정이 완벽히 증명되는 것은 아니지만 실패할 경우 연구 설계의 결함을 명백히 보여준다.
 
-#### 형식적 음성 대조 프레임워크 
+#### 형식적 음성 대조 프레임워크
 
 역학 및 인과추론 문헌(shi2020selective)은 음성 대조(negative control)를 체계화했다. $A$를 주된 처치, $Y$를 주된 결과, $X$를 관측된 공변량, $U$를 미관측 교란요인이라 하자.
 
 - 음성 대조 결과(Negative Control Outcome; $W$): 처치 $A$의 인과적 영향을 전혀 받지 않는 변수 ($W \perp A \mid U, X$).
 - 음성 대조 노출(Negative Control Exposure; $Z$): 결과 $Y$에 인과적 영향을 전혀 주지 않는 변수 ($Y \perp Z \mid A, U, X$).
 
-대표적 사례로 jackson2006evidence 의 노인 인플루엔자 백신 연구를 들 수 있다. 백신 접종자($A$)는 전반적인 건강 관리 성향($U$)이 높아 입원율($Y$)이 낮을 수 있다. 이때 '외상/골절로 인한 입원'은 음성 대조 결과($W$)로 기능한다. 백신이 골절을 예방할 수는 없으므로, 백신 접종이 외상 입원율을 낮추는 것으로 나타난다면 이는 잔여 교란요인 $U$의 존재를 직접 입증하는 것이다.
+대표적 사례로 jackson2006evidence 의 노인 인플루엔자 백신 연구를 들 수 있다. 백신 접종자($A$)는 전반적인 건강 관리 성향($U$)이 높아 입원율($Y$)이 낮을 수 있다. 이때 '외상/골절로 인한 입원'은 음성 대조 결과($W$)로 기능한다. 백신이 골절을 예방할 수는 없으므로 백신 접종이 외상 입원율을 낮추는 것으로 나타난다면 이는 잔여 교란요인 $U$의 존재를 직접 입증하는 것이다.
 
-#### 음성 대조의 설계와 검증 
+#### 음성 대조의 설계와 검증
 
 음성 대조 설계는 다음 기준을 충족해야 한다.
 
@@ -60559,7 +59240,7 @@ par(mfrow = c(1, 1))
 2. $U$-비교가능성($U$-Comparability): 대조 변수($W, Z$)는 미관측 교란요인 $U$와 충분히 강하게 연관되어야 함.
 3. 충분한 검정력(Statistical Power): 교란을 감지할 수 있을 만큼 표본 크기와 연관성이 확보되어야 함.
 
-#### 탐지, 축소, 교정 
+#### 탐지, 축소, 교정
 
 shi2020selective 는 음성 대조 방법론을 3단계 사다리로 정리한다.
 
@@ -60588,7 +59269,7 @@ nco_test    # 통계적으로 유의 (교란 존재 확인)
 corrected   # 참값 1.0 근방으로 복원
 ```
 
-#### 프록시멀 인과추론을 통한 2단계 선형 추정 
+#### 프록시멀 인과추론을 통한 2단계 선형 추정
 
 선형-가우시안 모형에서 2단계 최소제곱법(2SLS)과 유사한 구조로 교정을 수행한다.
 
@@ -60610,10 +59291,10 @@ W <- 1.0 * U + 0.2 * X + rnorm(n)   # 결과측 대리변수 (Negative Control O
 
 dat <- data.frame(Y, A, X, Z, W)
 
-## 1. 나이브 회귀 (U 누락으로 편향 발생)
+# 1. 나이브 회귀 (U 누락으로 편향 발생)
 m_naive <- lm(Y ~ A + X, data = dat)
 
-## 2. 선형 프록시멀 2단계 추정량
+# 2. 선형 프록시멀 2단계 추정량
 stage1    <- lm(W ~ A + Z + X, data = dat)
 dat$What  <- predict(stage1)
 stage2    <- lm(Y ~ A + What + X, data = dat)
@@ -60622,14 +59303,14 @@ coeftest(m_naive, vcov = vcovHC(m_naive, type = "HC1"))["A", ]
 coeftest(stage2,  vcov = vcovHC(stage2,  type = "HC1"))["A", ]
 ```
 
-#### 실무 워크플로 템플릿 
+#### 실무 워크플로 템플릿
 
 ```r
 library(fixest)
 library(tidyverse)
 library(broom)
 
-## 사전 균형성 검정 함수
+# 사전 균형성 검정 함수
 run_balance_tests <- function(df, z, outcomes,
                               fe = "id + year", cluster = "id") {
   map_dfr(outcomes, function(y) {
@@ -60643,7 +59324,7 @@ run_balance_tests <- function(df, z, outcomes,
 ```
 
 ```r
-## 하위집단 음성 대조 검정 함수 (비적격 집단 대상 축약 회귀)
+# 하위집단 음성 대조 검정 함수 (비적격 집단 대상 축약 회귀)
 run_subgroup_rf <- function(df, z, y, subgroup_var = "eligible",
                             fe = "id + year", cluster = "id") {
   map_dfr(c(eligible = 1, ineligible = 0), function(g) {
@@ -60656,7 +59337,7 @@ run_subgroup_rf <- function(df, z, y, subgroup_var = "eligible",
 ```
 
 ```r
-## 다중 검정 다중도 보정 (Benjamini-Hochberg FDR)
+# 다중 검정 다중도 보정 (Benjamini-Hochberg FDR)
 adjust_fdr <- function(tbl, p_col = "p.value") {
   tbl |> mutate(p_fdr = p.adjust(.data[[p_col]], method = "BH"))
 }
@@ -60664,13 +59345,11 @@ adjust_fdr <- function(tbl, p_col = "p.value") {
 
 각 위조 검증 추정치의 정밀도를 조정된 p-값과 함께 투명하게 보고해야 한다.
 
-
 <!-- ========================================= -->
 <!-- Chapter: 42.6-publication-bias-phacking.Rmd -->
 <!-- ========================================= -->
 
-
-## 출판 편향과 p-해킹 
+## 출판 편향과 p-해킹
 
 개별 연구 수준의 강건성 검정을 넘어 학계 전체 문헌 수준에서 발생하는 왜곡을 이해하는 것은 연구의 신뢰성을 평가하는 데 필수적이다.
 
@@ -60701,17 +59380,17 @@ elliott2022detecting 은 p-해킹이 없을 때 p-값 밀도가 단조 비증가
 set.seed(2026)
 n_tests <- 5000
 
-## 정직한 문헌: 참 효과가 존재하는 연구들의 z-통계량
+# 정직한 문헌: 참 효과가 존재하는 연구들의 z-통계량
 z_honest <- abs(rnorm(n_tests, mean = 1))
 p_honest <- 2 * pnorm(-z_honest)
 
-## 해킹된 문헌: 경계선 미달 결과의 40%를 0.05 직하로 미세 조정
+# 해킹된 문헌: 경계선 미달 결과의 40%를 0.05 직하로 미세 조정
 p_hacked <- p_honest
 marginal <- which(p_hacked > 0.05 & p_hacked < 0.09)
 nudged   <- sample(marginal, floor(0.4 * length(marginal)))
 p_hacked[nudged] <- runif(length(nudged), 0.045, 0.0499)
 
-## 이항 집중 검정 함수
+# 이항 집중 검정 함수
 binom_bunching <- function(p, lo = 0.04, hi = 0.05) {
     window <- p[p >= lo & p <= hi]
     k <- sum(window > (lo + hi) / 2)
@@ -60727,7 +59406,6 @@ c(정직한_문헌 = binom_bunching(p_honest), 해킹된_문헌 = binom_bunching
 2. 사양 곡선 보고: 전체 다중우주를 투명하게 공개하여 선별 보고 방지.
 <!-- Chapter: 43-rep_synthetic_data.Rmd -->
 <!-- ========================================= -->
-
 
 ## 재현성과 합성 데이터
 
@@ -60753,7 +59431,6 @@ c(정직한_문헌 = binom_bunching(p_honest), 해킹된_문헌 = binom_bunching
 
 - brodeur2025comparing 은 AI 단독 팀보다 인간 연구자 및 AI 협업 팀이 주요 오류 탐지와 강건성 검정 구현에서 훨씬 우수한 성과를 보임을 입증했다.
 - huntington2025sources 의 다수 분석가(many-analysts) 실험에 따르면, 데이터 정제(data cleaning) 단계의 표준화가 추정치 이질성을 줄이는 데 가장 결정적인 역할을 한다.
-
 
 ### 합성 데이터
 
@@ -60807,18 +59484,18 @@ head(df_original)
 ```r
 original_data <- df_original[, c("X1", "X2", "X3", "X4")]
 
-## 경험적 누적분포함수(CDF)를 통한 [0, 1] 유사 관측치 변환
+# 경험적 누적분포함수(CDF)를 통한 [0, 1] 유사 관측치 변환
 u_data <- pobs(as.matrix(original_data))
 
-## 가우시안 코퓰러 적합
+# 가우시안 코퓰러 적합
 gaussCop <- normalCopula(dim = ncol(u_data), dispstr = "un")
 fit_gauss <- fitCopula(gaussCop, data = u_data, method = "ml")
 
-## 합성 데이터 추출
+# 합성 데이터 추출
 n_synth <- nrow(df_original)
 u_synth <- rCopula(n_synth, fit_gauss@copula)
 
-## 역변환을 통한 원래 척도 복원
+# 역변환을 통한 원래 척도 복원
 synth_X <- data.frame(
     X1_synth = quantile(original_data$X1, probs = u_synth[, 1], type = 8),
     X2_synth = quantile(original_data$X2, probs = u_synth[, 2], type = 8),
@@ -60826,7 +59503,7 @@ synth_X <- data.frame(
     X4_synth = quantile(original_data$X4, probs = u_synth[, 4], type = 8)
 )
 
-## 메타데이터 결합
+# 메타데이터 결합
 indices <- sample(seq_len(nrow(df_original)), size = n_synth, replace = TRUE)
 df_synth <- cbind(df_original[indices, c("group", "unit", "time")], synth_X)
 head(df_synth)
@@ -60854,23 +59531,21 @@ for (i in seq_along(vars)) {
 ```r
 library(synthpop)
 
-## iris 데이터셋 합성
+# iris 데이터셋 합성
 syn_df <- syn(iris, seed = 3)
 
-## 모형 적합도 및 유용성 비교
+# 모형 적합도 및 유용성 비교
 lm_ori <- lm(Sepal.Length ~ Sepal.Width + Petal.Length, data = iris)
 lm_syn <- lm.synds(Sepal.Length ~ Sepal.Width + Petal.Length, data = syn_df)
 
 compare(lm_syn, iris)
 ```
 
-
 <!-- ========================================= -->
 <!-- Chapter: 43.5-differential-privacy.Rmd -->
 <!-- ========================================= -->
 
-
-## 차분 프라이버시 
+## 차분 프라이버시
 
 합성 데이터가 생성 모형을 통해 데이터의 통계적 구조를 모사한다면, 차분 프라이버시(Differential Privacy; DP)는 임의의 한 개인의 데이터가 분석 결과에 미치는 영향력을 수학적으로 엄밀하게 제한하는 보장을 제공한다 (dwork2006calibrating; dwork2014algorithmic).
 
@@ -60897,7 +59572,7 @@ $$
 \mathcal{M}(D) = f(D) + \mathrm{Lap}\!\left(0, \frac{\Delta_1 f}{\varepsilon}\right).
 $$
 
-평균의 민감도는 $\frac{b - a}{n}$이므로, 표본 크기 $n$이 커질수록 추가해야 하는 잡음의 표준편차가 $O(1/n)$으로 감소하여 대규모 데이터에서 높은 통계적 정확도를 유지할 수 있다.
+평균의 민감도는 $\frac{b - a}{n}$이므로 표본 크기 $n$이 커질수록 추가해야 하는 잡음의 표준편차가 $O(1/n)$으로 감소하여 대규모 데이터에서 높은 통계적 정확도를 유지할 수 있다.
 
 ### 라플라스 메커니즘 시뮬레이션
 
@@ -60918,7 +59593,7 @@ dp_mean <- function(x, epsilon, lower, upper) {
   true_mean + noise
 }
 
-## 합성 소득 데이터 생성 (0과 1 사이)
+# 합성 소득 데이터 생성 (0과 1 사이)
 n <- 1000
 x <- rbeta(n, 2, 5)
 true_mean <- mean(x)
@@ -60931,7 +59606,7 @@ results <- lapply(epsilons, function(eps) {
   data.frame(
     epsilon = eps,
     편향 = mean(draws) - true_mean,
-## 표준편차 = sd(draws),
+# 표준편차 = sd(draws),
     RMSE = sqrt(mean((draws - true_mean)^2))
   )
 })
@@ -60969,7 +59644,6 @@ ggplot(scaling_df, aes(x = n, y = noise_sd)) +
 <!-- Chapter: 44-hpc.Rmd -->
 <!-- ========================================= -->
 
-
 ## 고성능 컴퓨팅
 
 고성능 컴퓨팅(High-Performance Computing; HPC)은 일반적인 단일 컴퓨팅 환경에서 비효율적이거나 처리가 불가능한 대규모 리소스 집약적 연산을 해결하기 위한 고급 컴퓨팅 기술이다. 데이터 분석 분야에서 HPC는 대규모 데이터 처리, 몬테카를로 시뮬레이션, 부트스트랩 재표본화, 복잡한 통계적·구조적 모델링을 가속화하는 데 필수적이다.
@@ -60985,7 +59659,6 @@ R 생태계의 주요 병렬 및 분산 컴퓨팅 프레임워크:
 - `batchtools` / `slurmR`: Slurm 등 클러스터 워크로드 관리자 연동.
 
 효과적인 HPC 구현을 위해서는 단순한 코드 병렬화를 넘어 소규모 사전 테스트, 자원 요구량 예측, 병렬화 병목 진단, 점진적 스케일링이 반드시 수반되어야 한다.
-
 
 ### 데이터 분석 HPC 모범 실무 지침
 
@@ -61017,7 +59690,6 @@ module load R/4.3.0
 Rscript run_simulation.R
 ```
 
-
 ### R 병렬 백엔드 벤치마크 실습
 
 단일 코어(기준), `parallel::parLapply`, `foreach`/`doParallel`, `future.apply::future_lapply`의 실행 시간 및 메모리 효율성을 비교한다.
@@ -61032,7 +59704,7 @@ library(ggplot2)
 
 set.seed(42)
 
-## 소규모(테스트용) 및 대규모(확장용) 데이터 생성
+# 소규모(테스트용) 및 대규모(확장용) 데이터 생성
 n_small <- 1e4
 n_large <- 1e6
 
@@ -61059,7 +59731,7 @@ heavy_computation <- function(df, reps = 500) {
   replicate(reps, sum(df$dist))
 }
 
-## 자원 측정 함수
+# 자원 측정 함수
 measure_resources <- function(expr, approach_name, data_size, cores) {
   start_time <- Sys.time()
   result <- eval(expr)
@@ -61078,7 +59750,7 @@ measure_resources <- function(expr, approach_name, data_size, cores) {
 
 results <- data.frame()
 
-## 1. 단일 코어 기준선
+# 1. 단일 코어 기준선
 res_single_small <- measure_resources(
   expr = quote(heavy_computation(data_small_clean)),
   approach_name = "SingleCore",
@@ -61093,7 +59765,7 @@ res_single_large <- measure_resources(
 )
 results <- rbind(results, res_single_small, res_single_large)
 
-## 2. parLapply
+# 2. parLapply
 cores_to_test <- c(2, 4)
 for (cores in cores_to_test) {
   cl <- makeCluster(cores)
@@ -61115,7 +59787,7 @@ for (cores in cores_to_test) {
   results <- rbind(results, res_par_small, res_par_large)
 }
 
-## 3. foreach + doParallel
+# 3. foreach + doParallel
 for (cores in cores_to_test) {
   cl <- makeCluster(cores)
   registerDoParallel(cl)
@@ -61137,7 +59809,7 @@ for (cores in cores_to_test) {
   results <- rbind(results, res_fe_small, res_fe_large)
 }
 
-## 4. future + future.apply
+# 4. future + future.apply
 for (cores in cores_to_test) {
   plan(multisession, workers = cores)
   
@@ -61157,7 +59829,7 @@ for (cores in cores_to_test) {
 }
 plan(sequential)
 
-## 결과 시각화
+# 결과 시각화
 ggplot(results, aes(x = as.factor(코어수), y = 소요시간_초, fill = 방식)) +
   geom_bar(stat = "identity", position = "dodge") +
   facet_wrap(~ 데이터크기, scales = "free", labeller = label_both) +
@@ -61170,8 +59842,7 @@ ggplot(results, aes(x = as.factor(코어수), y = 소요시간_초, fill = 방�
 <!-- Chapter: 45-clustered-inference.Rmd -->
 <!-- ========================================= -->
 
-
-## 군집화 및 강건 추론 
+## 군집화 및 강건 추론
 
 실증 연구에서 가장 많은 노력이 들어가는 부분은 점 추정치이다. 연구 설계를 선택하고 식별 가정을 정당화하며 적절한 추정량을 고르는 일이다. 그러나 점 추정치만으로는 아무것도 말할 수 없다. 점 추정치에 표준오차, 신뢰구간, $p$-값이 함께 제시될 때 비로소 하나의 발견이 된다. 이 장에서는 그 후반부를 올바르게 처리하는 방법을 다룬다.
 
@@ -61181,7 +59852,7 @@ ggplot(results, aes(x = as.factor(코어수), y = 소요시간_초, fill = 방�
 
 여기서의 논의는 세 편의 주요 논문을 따른다. cameron2015practitioner는 확립된 실무 지침서이다. mackinnon2023guide는 2015년 이후의 소표본 보정, 잭나이프 방법, 와일드 군집 부트스트랩 문헌을 반영해 이를 갱신한다. abadie2020sampling과 abadie2023should는 표본추출 기반 불확실성과 설계 기반 불확실성을 구분하여 군집화 보정이 실제로 필요한 경우를 명확히 한다. 이 논문들은 함께 개념적 기초, 현대적 도구 모음, 그리고가 장 후반부의 실무적 판단을 뒷받침하는 설계 기반 관점을 다룬다.
 
-### 이것이 중요한 이유: 실증적 기록 
+### 이것이 중요한 이유: 실증적 기록
 
 응용 연구가 표준오차를 일관되게 올바르게 처리한다면이 장의 방법론적 내용은 학술적 연습에 그칠 것이다. 그러나 주요 저널의 여러 감사 연구와 메타 연구는 실제로 그렇지 않음을 보여준다. ‘군집화 결정’은 출판되는 결과와 복제를 견디는 결과에 가장 큰 영향을 미치는 소수의 방법론적 선택에 속한다.
 
@@ -61192,7 +59863,7 @@ ggplot(results, aes(x = as.factor(코어수), y = 소요시간_초, fill = 방�
 - 연구자 자유도: mitton2022methodological 은 표준오차 산출 방식의 변경만으로 무작위 변수의 70% 이상을 5% 수준에서 유의하게 둔갑시킬 수 있음을 보였다.
 - 공간 지속성 회귀: conley2025standard 는 완만하게 변하는 공간 변수를 사용할 때 통상적인 Conley HAC조차 과도하게 기각할 수 있음을 경고했다.
 
-### 추론 문제와 Moulton 요인 
+### 추론 문제와 Moulton 요인
 
 선형 모형 $y_i = x_i' \beta + u_i$에서 OLS 추정량의 표본분산은 샌드위치 형태를 갖는다.
 
@@ -61208,7 +59879,7 @@ $$
 
 여기서 $n$은 군집당 관측치 수이다. 예를 들어 $\rho = 0.1$, $n = 100$이면 분산은 약 11배 과소평가되고 표준오차는 3배 이상 과소추정되어 엄청난 제1종 오류(허위 기각)를 유발한다.
 
-#### 시뮬레이션: 군집화를 무시하는 비용 
+#### 시뮬레이션: 군집화를 무시하는 비용
 
 ```r
 library(sandwich)
@@ -61290,7 +59961,7 @@ CRVE의 일치성은 관측치 수 $N$이 아닌 군집 수 $G \to \infty$에 �
 2. 와일드 군집 부트스트랩(Wild Cluster Bootstrap): 귀무가설 하에서 군집별 잔차 부호를 Rademacher 분포($\pm 1$)로 뒤집어 재표본화하는 비점근적 검정 (`fwildclusterboot` 패키지) (cameron2008bootstrap; roodman2019fast).
 
 ```r
-## H0: beta = 0에 대한 제약 와일드 군집 부트스트랩 p-값 계산 함수
+# H0: beta = 0에 대한 제약 와일드 군집 부트스트랩 p-값 계산 함수
 wcb_pvalue <- function(y, x, cl, B = 399) {
     m_unrestricted <- lm(y ~ x)
     t_obs <- coef(m_unrestricted)[["x"]] /
@@ -61408,23 +60079,19 @@ bt
 <!-- Chapter: 45.9-part-structural.Rmd -->
 <!-- ========================================= -->
 
-
 # VI. 구조 계량경제학
-
-
 
 <!-- ========================================= -->
 <!-- Chapter: 46-simulation-estimation.Rmd -->
 <!-- ========================================= -->
 
-
-## 구조 모형의 추정 방법론 
+## 구조 모형의 추정 방법론
 
 이 장은 구조 계량경제학(structural econometrics)의 공통 방법론적 기초를 다룬다. 이어지는 장들에서는 차별화 상품에 대한 이산선택 수요 모형(BLP 모형), 동태적 이산선택, 동태 게임, 구조적 선택 모형 등을 다룬다. 이 장의 목적은 경제학적 모델을 모수 추정치로 전환하는 공통의 추정 도구 모음을 구축하는 것이다.
 
 구조 모형의 핵심은 데이터 생성 과정(DGP)에 대한 명시적인 경제학적 이론 제약을 부과함으로써, 단순 기술 회귀로는 불가능한 반사실적 질문(counterfactual questions)에 답할 수 있게 한다는 점이다 (reiss2011structural). 그러나 경제학적 모델이 도출하는 대상(선택 확률, 균형 가격, 가치 함수)은 닫힌 형태의 해(closed form)가 없는 적분인 경우가 많으며 이를 풀기 위해 정교한 수치 적분 및 시뮬레이션 기법이 요구된다.
 
-### 구조 추정이란 무엇이며 왜 필요한가? 
+### 구조 추정이란 무엇이며 왜 필요한가?
 
 축약형(reduced-form) 분석은 통계적 의미에서 다른 모든 조건을 고정한 채 특정 공변량이 결과에 미치는 처치효과나 탄력성을 추정하며 그 신뢰성은 무작위 실험이나 준실험 설계에 의존한다. 반면 구조 분석(structural analysis)은 효용을 극대화하는 소비자나 이윤을 극대화하는 기업과 같은 최적화 주체의 경제 모형을 설정하고 선호·기술·비용·정보와 같은 구조적 원초 모수(deep primitives)를 직접 추정한다.
 
@@ -61439,7 +60106,7 @@ bt
 
 적률이나 우도에 닫힌 형태가 없는 적분이 포함될 때, 이를 계산 가능하게 만드는 방법이 시뮬레이션 기반 추정법이다.
 
-### 일반화적률법 
+### 일반화적률법
 
 일반화적률법(Generalized Method of Moments; GMM)은 구조 추정의 핵심 도구다 (hansen1982large). GMM은 데이터에 대한 완전한 우도를 필요로 하지 않으며 경제 이론이 함의하는 모집단 적률 조건만 요구한다.
 
@@ -61456,7 +60123,7 @@ $$
 - $W$: 양의 정부호 가중 행렬. 점근적 효율성을 달성하는 최적 가중 행렬은 적률 조건 분산-공분산 행렬의 역행렬이다 ($W^* \propto V(g)^$) (hansen1982large).
 - Hansen의 $J$ 검정 (과식별 검정): 적률의 수가 모수보다 많을 때(과식별 모형), 최소화된 목적함수 값은 점근적으로 자유도가 (적률 수 - 모수 수)인 카이제곱 분포를 따른다. 이 검정의 기각 실패는 모형의 타당성을 뒷받침한다.
 
-### 최대우도추정법 
+### 최대우도추정법
 
 모형이 데이터의 결합밀도 $f(w_i \mid \theta)$를 명시할 때, 로그우도를 극대화하는 $\hat{\theta}$를 구한다.
 
@@ -61472,7 +60139,7 @@ $$
 
 이 적분은 닫힌 형태가 존재하지 않으므로 수치 적분이나 시뮬레이션을 통해 근사해야 한다.
 
-### 시뮬레이션 기반 추정법 
+### 시뮬레이션 기반 추정법
 
 적분을 난수 추출을 통한 표본 평균으로 근사한다.
 
@@ -61480,19 +60147,19 @@ $$
 \widehat{P}_{ij}(\theta) = \frac{1}{R} \sum_{r=1}^{R} p_{ij}\!\left(\beta^{(r)}\right), \quad \beta^{(r)} \sim F(\cdot \mid \theta).
 $$
 
-1. 시뮬레이션 적률법(Method of Simulated Moments; MSM): GMM의 적률 조건을 시뮬레이션 값으로 대체 (mcfadden1989method; pakes1989simulation). 시뮬레이션 오차가 적률 조건에 가법적으로 들어가 관측치 전반에서 상쇄되므로, 관측치당 추출 횟수 $R$이 고정되어 있어도 일치성을 유지한다.
-2. 시뮬레이션 최대우도법(Method of Simulated Maximum Likelihood; MSL): 로그우도의 확률을 시뮬레이션 확률로 대체 (train2009discrete). 로그의 비선형성으로 인해 $1/R$ 차원의 편향이 발생하므로, $N \to \infty$뿐 아니라 $R \to \infty$이어야 일치성을 갖는다.
+1. 시뮬레이션 적률법(Method of Simulated Moments; MSM): GMM의 적률 조건을 시뮬레이션 값으로 대체 (mcfadden1989method; pakes1989simulation). 시뮬레이션 오차가 적률 조건에 가법적으로 들어가 관측치 전반에서 상쇄되므로 관측치당 추출 횟수 $R$이 고정되어 있어도 일치성을 유지한다.
+2. 시뮬레이션 최대우도법(Method of Simulated Maximum Likelihood; MSL): 로그우도의 확률을 시뮬레이션 확률로 대체 (train2009discrete). 로그의 비선형성으로 인해 $1/R$ 차원의 편향이 발생하므로 $N \to \infty$뿐 아니라 $R \to \infty$이어야 일치성을 갖는다.
 3. 시뮬레이션 점수법(Method of Simulated Scores; MSS): 로그우도 자체가 아닌 점수(우도의 기울기)를 시뮬레이션하여 일치성과 효율성을 동시에 추구 (train2009discrete).
 
 핵심 규칙: 최적화 과정에서 $\theta$를 탐색하는 동안 동일한 난수 추출값(draws)을 고정해야 한다. 평가마다 난수를 새로 생성하면 목적함수가 매끄럽지 않게 되어 수치 최적화가 수렴하지 않는다.
 
-### 시뮬레이션 및 수치 적분 도구 
+### 시뮬레이션 및 수치 적분 도구
 
 - 준난수 추출(Quasi-Monte Carlo; QMC): 일반 의사난수(Pseudo-random)의 군집화와 빈 공간 문제를 해결하기 위해 공간을 균일하게 채우는 저불일치 수열(Low-discrepancy sequence; Halton 수열, Sobol 수열)을 사용한다. 매끄러운 피적분 함수에 대해 $O(R^)$ 수렴률을 보여 훨씬 적은 추출 수로 높은 정확도를 달성한다 (train2009discrete).
 - 가우스-에르미트 구적법(Gauss-Hermite Quadrature): 정규분포 가중치 하에서 정교하게 선택된 결절점(nodes)과 가중치(weights)의 가중합으로 1~2차원의 매끄러운 적분을 정확히 계산한다.
 - 수치 최적화와 식별: 매끄러운 목적함수에는 준뉴턴법(BFGS)을, 비미분 함수에는 심플렉스법(Nelder-Mead)을 사용한다. 헤시안(Hessian) 행렬의 가역성을 통해 국소 식별(local identification)을 검증하고 다봉성(multimodality)에 대비해 다양한 초기값에서 최적화를 반복한다.
 
-### 시뮬레이션 적률법 실습 예제 
+### 시뮬레이션 적률법 실습 예제
 
 두 독립 정규분포의 최댓값 $y_i = \max(u_{i1}, u_{i2})$ ($u \sim \mathcal{N}(\mu, 1)$)에서 미지의 평균 $\mu$를 MSM으로 추정한다.
 
@@ -61501,22 +60168,22 @@ library(ggplot2)
 
 set.seed(46)
 
-## 참된 데이터 생성 과정 (DGP): y = max(N(mu, 1), N(mu, 1))
+# 참된 데이터 생성 과정 (DGP): y = max(N(mu, 1), N(mu, 1))
 mu_true <- 1.5
 n_obs   <- 2000
 y_data  <- pmax(rnorm(n_obs, mu_true, 1), rnorm(n_obs, mu_true, 1))
 m_data  <- mean(y_data)            # 데이터 적률
 
-## 시뮬레이터: 난수 고정
+# 시뮬레이터: 난수 고정
 R  <- 4000
 e1 <- rnorm(R)
 e2 <- rnorm(R)
 sim_moment <- function(mu) mean(pmax(mu + e1, mu + e2))
 
-## MSM 목적함수
+# MSM 목적함수
 msm_obj <- function(mu) (m_data - sim_moment(mu))^2
 
-## 1차원 최적화
+# 1차원 최적화
 fit    <- optimize(msm_obj, interval = c(-2, 5))
 mu_hat <- fit$minimum
 
@@ -61542,14 +60209,14 @@ knitr::kable(
 )
 ```
 
-### Halton 수열 대 의사난수 비교 
+### Halton 수열 대 의사난수 비교
 
 ```r
 library(ggplot2)
 
 set.seed(46)
 
-## 반전기수(radical-inverse) 함수 (Halton의 기본 단위)
+# 반전기수(radical-inverse) 함수 (Halton의 기본 단위)
 radical_inverse <- function(n, base) {
   f <- 1; r <- 0
   while (n > 0) {
@@ -61580,14 +60247,14 @@ ggplot(draws, aes(x = x, y = 0)) +
   causalverse::ama_theme()
 ```
 
-### 시뮬레이션 최대우도법 혼합 로짓 실습 
+### 시뮬레이션 최대우도법 혼합 로짓 실습
 
 소비자 선호 $\beta_i \sim \mathcal{N}(\mu, \sigma^2)$를 갖는 무작위 계수 이항 혼합 로짓 모형을 MSL로 추정한다.
 
 ```r
 set.seed(46)
 
-## 데이터 시뮬레이션
+# 데이터 시뮬레이션
 n_ind   <- 1500
 b_mean  <- 1.0          # 참 평균
 b_sd    <- 0.8          # 참 표준편차
@@ -61598,11 +60265,11 @@ v1      <- beta_i * x1
 p1      <- 1 / (1 + exp(-v1))
 y       <- rbinom(n_ind, 1, p1)
 
-## 고정 난수 행렬
+# 고정 난수 행렬
 R     <- 200
 draws <- matrix(rnorm(n_ind * R), nrow = n_ind, ncol = R)
 
-## 음의 시뮬레이션 로그우도 함수
+# 음의 시뮬레이션 로그우도 함수
 neg_sll <- function(par) {
   bm <- par[1]
   bs <- exp(par[2])
@@ -61614,7 +60281,7 @@ neg_sll <- function(par) {
   -sum(log(pmax(p_hat, 1e-12)))
 }
 
-## BFGS 최적화
+# BFGS 최적화
 start <- c(b_mean = 0.5, log_b_sd = log(0.5))
 fit   <- optim(start, neg_sll, method = "BFGS")
 
@@ -61633,7 +60300,7 @@ knitr::kable(
 )
 ```
 
-### 적률의 선택: 민감도와 정보성 
+### 적률의 선택: 민감도와 정보성
 
 구조 추정에서 어떤 적률을 일치시킬 것인가는 연구자의 핵심적인 설계 선택이다. andrews2017measuring 은 모수 추정치가 각 적률 조건의 변동에 얼마나 민감한지를 정량화하는 민감도 행렬(Sensitivity Matrix; $\Lambda$)을 제안했다.
 
@@ -61644,7 +60311,7 @@ $$
 $\Lambda$의 각 열은 특정 적률이 변할 때 각 모수 추정치가 얼마나 움직이는지를 나타낸다. andrews2020informativeness 는 축약형 기술통계량이 구조 모수 추정치의 표본 변동을 얼마나 설명하는지를 나타내는 정보성(informativeness) 측도를 정의했다.
 
 ```r
-## 정규분포 y ~ N(mu, sigma) 모형에서 평균, 분산, 꼬리확률 적률 매칭
+# 정규분포 y ~ N(mu, sigma) 모형에서 평균, 분산, 꼬리확률 적률 매칭
 mu0 <- 0; sigma0 <- 1; c_thr <- 1
 
 z <- (c_thr - mu0) / sigma0
@@ -61670,8 +60337,7 @@ knitr::kable(round(Lambda, 3),
 <!-- Chapter: 46.1-discrete-choice-demand.Rmd -->
 <!-- ========================================= -->
 
-
-## 구조 계량경제학과 수요 추정 
+## 구조 계량경제학과 수요 추정
 
 이 장은 관측 데이터 이면의 원초적인 경제학적 파라미터(선호와 비용)를 추정하는 구조적 방법론을 다룬다. 생산 기술과 효율성 프런티어를 복원하는 효율성 분석과 마찬가지로, 이 장에서는 시장 결과로부터 소비자의 선호와 기업의 한계비용을 역산한다. 핵심은 데이터 생성 과정(DGP)에 경제학적 최적화 모형을 명시적으로 부과함으로써, 단순 기술 회귀로는 불가능한 반사실적 질문(합병의 가격 효과, 신제품 도입 후생 등)에 답하는 것이다.
 
@@ -61701,7 +60367,7 @@ $$u_{ijt} = \delta_{jt} + \varepsilon_{ijt}, \qquad \delta_{jt} = x_{jt}'\beta -
 
 $$s_{jt} = \frac{\exp(\delta_{jt})}{1 + \sum_{k=1}^{J_t} \exp(\delta_{kt})}, \qquad s_{0t} = \frac{1}{1 + \sum_{k=1}^{J_t} \exp(\delta_{kt})}.$$
 
-단순 로짓의 한계 (IIA; 무관한 대안의 독립성): 두 상품 간의 점유율 비율이 두 상품의 효용에만 의존하므로, 교차 가격 탄력성이 오직 시장 점유율에 의해서만 결정된다. 즉, 고급 세단 가격이 오를 때 같은 점유율을 가진 소형차와 다른 고급 세단으로의 대체 확률이 동일하게 예측되는 비현실적인 대체 패턴을 갖는다.
+단순 로짓의 한계 (IIA; 무관한 대안의 독립성): 두 상품 간의 점유율 비율이 두 상품의 효용에만 의존하므로 교차 가격 탄력성이 오직 시장 점유율에 의해서만 결정된다. 즉, 고급 세단 가격이 오를 때 같은 점유율을 가진 소형차와 다른 고급 세단으로의 대체 확률이 동일하게 예측되는 비현실적인 대체 패턴을 갖는다.
 
 #### 중첩 로짓 수요 모형
 
@@ -61770,7 +60436,7 @@ $$\delta_t^{(h+1)} = \delta_t^{(h)} + \ln \mathcal{S}_t - \ln s_t\!\big(\delta_t
 #### 3대 도구변수 계열
 
 1. 비용 변화요인(Cost Shifters): 원자재 가격, 투입 임금, 환율 등.
-2. BLP 도구변수 (차별화 도구변수): 과점 경쟁 하에서 최적 마크업은 경쟁사 상품의 특성에 의존하므로, 동일 기업의 타 상품 특성 합 및 경쟁사 상품 특성 합을 도구변수로 활용 (berry1995automobile; gandhi2020measuring).
+2. BLP 도구변수 (차별화 도구변수): 과점 경쟁 하에서 최적 마크업은 경쟁사 상품의 특성에 의존하므로 동일 기업의 타 상품 특성 합 및 경쟁사 상품 특성 합을 도구변수로 활용 (berry1995automobile; gandhi2020measuring).
 3. Hausman 도구변수: 타 지역 시장에서의 동일 상품 가격 (hausman1996valuation).
 
 #### GMM 추정
@@ -61804,7 +60470,7 @@ N     <- T_mkt * J
 market <- rep(seq_len(T_mkt), each = J)
 prod   <- rep(seq_len(J), times = T_mkt)
 
-## 참 모수
+# 참 모수
 beta0  <- -1.0   # 절편
 beta_x <-  1.5   # 특성 선호
 alpha  <-  1.0   # 가격 민감도
@@ -61838,7 +60504,7 @@ head(round(dcd_data[, c("market", "prod", "x", "w", "price", "share")], 3))
 ```r
 ols_fit <- lm(y_logit ~ x + price, data = dcd_data)
 
-## 2단계 최소제곱법 (2SLS)
+# 2단계 최소제곱법 (2SLS)
 first_stage <- lm(price ~ x + w, data = dcd_data)
 price_hat   <- fitted(first_stage)
 iv_fit      <- lm(y_logit ~ x + price_hat, data = dcd_data)
@@ -61933,7 +60599,7 @@ blp_shares <- function(delta, sig_p, price, mkt, nu) {
 shares_b <- blp_shares(delta_b_true, sigp_b, pb, mkt_b, nu)
 ln_S <- log(shares_b)
 
-## Berry 축약 사상 내부 루프
+# Berry 축약 사상 내부 루프
 berry_contraction <- function(sig_p, price, mkt, nu, ln_S, tol = 1e-10, maxit = 1000) {
   delta <- rep(0, length(price))
   for (it in seq_len(maxit)) {
@@ -61949,7 +60615,7 @@ Zb <- cbind(1, xb, wb)
 Xb <- cbind(1, xb, pb)
 W  <- solve(crossprod(Zb) / Nb)
 
-## GMM 외부 루프
+# GMM 외부 루프
 gmm_obj <- function(sig_p) {
   delta <- berry_contraction(sig_p, pb, mkt_b, nu, ln_S)
   PZ   <- Zb %*% solve(crossprod(Zb), t(Zb))
@@ -61984,7 +60650,7 @@ s_t    <- dcd_data$share[idx]
 p_t    <- dcd_data$price[idx]
 Jt     <- length(idx)
 
-## 탄력성 행렬 계산
+# 탄력성 행렬 계산
 elast <- matrix(0, Jt, Jt)
 for (j in seq_len(Jt)) {
   for (k in seq_len(Jt)) {
@@ -62073,12 +60739,10 @@ berry2014identification 과 berry2016identification 은 특정한 함수형태 �
 2. 가격 내생성을 통제하기 위해 비용 변화요인, BLP 차별화 도구변수, Hausman 도구변수를 적극 활용하라.
 3. 추정된 수요 구조와 베르트랑-내시 균형 조건을 결합하여 비용 데이터 없이도 마크업 역산 및 기업 합병 시뮬레이션을 수행하라.
 
-
 <!-- Chapter: 46.2-dynamic-discrete-choice.Rmd -->
 <!-- ========================================= -->
 
-
-## 동태적 이산선택 
+## 동태적 이산선택
 
 정태적 이산선택 모형이 현재 시점의 효용만을 극대화하는 소비자를 다룬다면, 실생활의 수많은 경제적 결정은 미래를 내다보는 포워드-룩킹(forward-looking) 의사결정이다. 노후 설비 교체, 내구재 구입, 인적자본 투자(교육 및 이직), 은퇴 결정 등은 모두 현재의 비용과 미래의 기대 할인 보상 흐름을 비교하여 이루어진다.
 
@@ -62167,12 +60831,12 @@ set.seed(2024)
 n_states <- 90L
 states   <- 0:(n_states - 1L)
 
-## 참 모수
+# 참 모수
 theta1_true <- 0.05   # 주행거리별 유지비용 기울기
 R_true      <- 4.00   # 엔진 교체 비용
 beta        <- 0.95   # 고정 할인율
 
-## 유지 시 주행거리 전이 확률 (0, 1, 2칸 전진)
+# 유지 시 주행거리 전이 확률 (0, 1, 2칸 전진)
 trans_p <- c(0.30, 0.50, 0.20)
 
 build_keep_matrix <- function(n_states, trans_p) {
@@ -62261,7 +60925,7 @@ panel <- simulate_panel(sol, P_keep, n_states, N = 200L, Tt = 60L)
 ```
 
 ```r
-## 음의 로그우도 함수 (내부 루프에서 VFI 호출)
+# 음의 로그우도 함수 (내부 루프에서 VFI 호출)
 neg_loglik <- function(par, panel, beta, P_keep, states) {
     theta1 <- exp(par[1])
     R      <- exp(par[2])
@@ -62273,7 +60937,7 @@ neg_loglik <- function(par, panel, beta, P_keep, states) {
     -sum(log(p_obs))
 }
 
-## 외부 루프 최적화 (Nelder-Mead)
+# 외부 루프 최적화 (Nelder-Mead)
 fit <- optim(par = log(c(0.02, 2.0)), fn = neg_loglik,
              panel = panel, beta = beta, P_keep = P_keep, states = states,
              method = "Nelder-Mead",
@@ -62297,7 +60961,7 @@ n_obs   <- tapply(panel$action, panel$state, length)
 emp_states <- as.integer(names(n_obs))
 p_hat   <- (as.numeric(n_rep) + 1) / (as.numeric(n_obs) + 2)
 
-## Hotz-Miller: log P(replace) - log P(keep) = v(x, 1) - v(x, 0)
+# Hotz-Miller: log P(replace) - log P(keep) = v(x, 1) - v(x, 0)
 vdiff_ccp   <- log(p_hat) - log(1 - p_hat)
 vdiff_model <- (sol$v_replace - sol$v_keep)[emp_states + 1L]
 
@@ -62316,12 +60980,11 @@ cat("CCP 역변환 가치 차이와 모형 참 가치 차이의 상관계수:", 
 
 1. 동태적 선택은 벨만 방정식의 조건부 가치 함수와 제1형 극치분포 Log-Sum 공식으로 정식화된다.
 2. 소규모 모형에는 최고 효율성의 NFXP를, 대규모 상태 공간 및 다자간 동태 게임에는 고속의 CCP 방법론을 적용하라.
-3. 할인율 $\beta$는 선택 데이터만으로 식별되지 않으므로, 명시적인 외생적 배제 제약이 없는 한 사전에 고정(보정)하라.
+3. 할인율 $\beta$는 선택 데이터만으로 식별되지 않으므로 명시적인 외생적 배제 제약이 없는 한 사전에 고정(보정)하라.
 <!-- Chapter: 46.3-dynamic-games.Rmd -->
 <!-- ========================================= -->
 
-
-## 동태 게임 
+## 동태 게임
 
 앞선 장(Chapter 동태적 이산선택)의 동태적 이산선택 모형이 외생적이고 고정된 환경을 상대로 최적화를 수행하는 단일 의사결정자를 다루었다면, 실증 산업조직론의 수많은 핵심 질문은 여러 포워드-룩킹(forward-looking) 주체들의 의사결정이 상호 작용하는 전략적 환경을 다룬다.
 
@@ -62387,12 +61050,12 @@ ericson1995markov 는 소수 과점 산업의 진입, 퇴출, 투자 동태학�
 실습: 2기업 진입 정태 게임 및 시장 구조 전이
 
 ```r
-## 2기업 정태 진입 게임: 대칭 혼합전략 균형 진입 확률 계산
+# 2기업 정태 진입 게임: 대칭 혼합전략 균형 진입 확률 계산
 alpha = 독점 이윤, delta = 경쟁 효과
 alpha <- 1.2
 delta <- 2.0
 
-## 진입 시 기대이윤 = 0 무차별 조건: (1 - p)*alpha + p*(alpha - delta) = 0
+# 진입 시 기대이윤 = 0 무차별 조건: (1 - p)*alpha + p*(alpha - delta) = 0
 p_star <- alpha / delta
 
 exp_profit_enter <- (1 - p_star) * alpha + p_star * (alpha - delta)
@@ -62407,7 +61070,7 @@ cat(sprintf("진입 시 기대이윤 = %.3e (0과 일치)\n", exp_profit_enter))
 ```r
 states <- c("독점 (Monopoly)", "복점 (Duopoly)", "빈 시장 (Empty)")
 
-## 진입/퇴출 CCP가 함의하는 행-확률 전이 행렬
+# 진입/퇴출 CCP가 함의하는 행-확률 전이 행렬
 P <- matrix(c(
   0.70, 0.20, 0.10,   # 독점에서: 유지, 진입 발생, 퇴출 발생
   0.25, 0.65, 0.10,   # 복점에서: 1개사 퇴출, 유지, 전원 퇴출
@@ -62439,12 +61102,10 @@ print(states[path])
 2. 표본 시장들이 동일한 단일 균형을 공유한다는 가정을 점검하라.
 3. 반사실적 시뮬레이션 수행 시에는 다중 균형 선택 규칙과 차원의 저주를 완화하기 위한 균형 근사 기법(망각 균형 등)을 적용하라.
 
-
 <!-- Chapter: 46.4-structural-selection.Rmd -->
 <!-- ========================================= -->
 
-
-## 선택과 미관측 이질성의 구조 모형 
+## 선택과 미관측 이질성의 구조 모형
 
 축약형 계량경제학(Section 내생성)에서 다룬 Heckman 표본선택 모형과 역밀스 비율(Inverse Mills Ratio)이 선택 편향을 단순한 통계적 오차로 간주하여 보정하는 데 초점을 맞추었다면, 구조 계량경제학에서는 경제 주체들이 자신의 관측되지 않는 고유 이득(idiosyncratic gains)을 알고 이에 기초하여 스스로 선택(self-selection)한다는 점을 핵심 경제학적 현상으로 파악한다.
 
@@ -62457,7 +61118,7 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 set.seed(46401)
 ```
 
-### 일반화 로이 모형 
+### 일반화 로이 모형
 
 각 주체는 두 부문(처치 상태 1 또는 미처치 상태 0)에서의 잠재 결과 $Y_1, Y_0$를 갖는다 (heckman1990empirical).
 
@@ -62474,7 +61135,7 @@ $$
 - 수준 선택(Selection on levels): 선택 결정 오차항이 개별 이득 $(U_1 - U_0)$과 무상관. 처치효과가 균일하며 ATE = TT = LATE가 성립.
 - 이득 선택(Selection on gains / 본질적 이질성 Essential Heterogeneity): 선택 결정 오차항이 개별 이득 $(U_1 - U_0)$과 양의 상관을 가짐. 개별 경제 주체가 자신의 고유한 기대 수익률에 기반하여 진입하므로 TT > ATE가 발생함 (heckman2005structural).
 
-#### 이득 선택 시뮬레이션 
+#### 이득 선택 시뮬레이션
 
 ```r
 n <- 20000
@@ -62506,7 +61167,7 @@ roy_tab <- data.frame(모수 = c("단순 OLS (편향)", "평균 처치효과 (AT
 knitr::kable(roy_tab, caption = "본질적 이질성(이득 선택) 하에서의 모수 비교: TT가 ATE보다 크며 단순 OLS는 심각하게 왜곡됨.")
 ```
 
-### 한계처치효과 
+### 한계처치효과
 
 heckman2005structural 과 heckman2006understanding 은 모든 전통적 인과 파라미터를 통합하는 기초 빌딩 블록으로 한계처치효과(MTE)를 도입했다. 선택 방정식을 성향점수 $P(Z) = \Pr(D = 1 \mid Z)$와 선택 비관측 불확실성의 백분위수 $U_D \sim \text{Uniform}(0, 1)$의 관계로 나타낼 때:
 
@@ -62550,11 +61211,11 @@ Y0 <- 1.0 + 0.5 * rnorm(n)
 Y1 <- Y0 + gain_i
 Y  <- D * Y1 + (1 - D) * Y0
 
-## 1단계: 성향점수 추정 (Probit)
+# 1단계: 성향점수 추정 (Probit)
 ps_fit <- glm(D ~ Z1 + Z2, family = binomial("probit"))
 phat   <- predict(ps_fit, type = "response")
 
-## 2단계: 결과변수의 다항 회귀 및 성향점수 미분을 통한 MTE 추정
+# 2단계: 결과변수의 다항 회귀 및 성향점수 미분을 통한 MTE 추정
 poly_fit <- lm(Y ~ phat + I(phat^2) + I(phat^3))
 cf <- coef(poly_fit)
 
@@ -62586,7 +61247,7 @@ ggplot(plot_df, aes(u, 값, color = 구분, linetype = 구분)) +
   causalverse::ama_theme()
 ```
 
-### 유한 혼합 모형과 EM 알고리즘 
+### 유한 혼합 모형과 EM 알고리즘
 
 미관측 이질성을 $K$개의 이산적 잠재 유형(latent types)으로 모형화할 때, EM 알고리즘으로 유형별 모수와 인구 점유율을 추정한다.
 
@@ -62631,11 +61292,11 @@ em_tab <- data.frame(유형 = c("유형 1", "유형 2"),
 knitr::kable(em_tab, caption = "2성분 가우시안 유한 혼합 모형의 EM 알고리즘 추정 결과.")
 ```
 
-### 역량 요인 모형 
+### 역량 요인 모형
 
 시험 점수, 성적 등 관측 지표들이 인지적·비인지적 잠재 역량(latent factors $f$)의 오차 포함 측정치일 때, 요인 모형 측정 시스템 $M_j = \lambda_j' f + \varepsilon_j$을 구성하여 고전적 측정오차를 제거하고 역량 형성 기술을 추정한다 (cunha2010estimating).
 
-### 고전적 Heckman 표본선택 모형 복제 
+### 고전적 Heckman 표본선택 모형 복제
 
 `sampleSelection` 패키지의 Mroz (1987) 기혼 여성 노동공급 데이터를 활용하여 OLS와 Heckman 2단계 및 MLE 추정량을 비교한다.
 
@@ -62661,7 +61322,7 @@ knitr::kable(
 )
 ```
 
-### 부분 식별 및 경계 분석 
+### 부분 식별 및 경계 분석
 
 외생적 배제 제약이 없는 경우, lee2009training 의 트리밍 경계(Trimming Bounds) 및 manski1989anatomy 의 비모수적 부분 식별 기법을 활용하여 단일 점 대신 신뢰할 수 있는 구간(bounds)을 제시한다 (semenova2025generalized).
 
@@ -62673,8 +61334,7 @@ knitr::kable(
 <!-- Chapter: 46.5-production-productivity.Rmd -->
 <!-- ========================================= -->
 
-
-## 생산함수와 생산성 
+## 생산함수와 생산성
 
 생산함수는 주어진 투입 요소들의 조합으로부터 기업이 생산할 수 있는 최대 산출량을 기술한다. 생산함수 추정에서 투입물의 기여분을 제거하고 남은 잔차는 총요소생산성(Total Factor Productivity; TFP)이며 이는 경제 성장, 기업 간 이질성, 자원 배분 효율성을 규명하는 핵심 지표이다.
 
@@ -62873,12 +61533,10 @@ $$\mu_{it} = \beta_{v} \cdot \frac{P_{it} Q_{it}}{P_{it}^v V_{it}} = \frac{\text
 2. 실무 패널 분석에서는 ACF (Ackerberg-Caves-Frazer) 또는 GNR (Gandhi-Navarro-Rivers) 프레임워크를 적용하여 2단계 모멘트 조건으로 계수를 엄밀히 식별하라.
 3. 정확히 추정된 생산함수는 기업별 TFP 측정, 산업 내 자원 재배분 회계, 생산 기반 마크업 추정의 필수적인 전제 조건이다.
 
-
 <!-- Chapter: 46.55-frontier-efficiency.Rmd -->
 <!-- ========================================= -->
 
-
-## 프론티어 및 효율성 분석 
+## 프론티어 및 효율성 분석
 
 본서의 대부분의 회귀분석 모형은 투입 변수에 대한 평균적 반응을 다루는 '조건부 평균(conditional mean)' 방법론이다. 반면 효율성 분석(Efficiency Analysis)은 주어진 투입 요소로 달성 가능한 최대 산출량(또는 주어진 산출량을 생산하기 위한 최소 비용)을 규정하는 최적 실무 경계(Best-practice Frontier)를 설정하고 개별 의사결정 단위(DMU; 기업, 병원, 은행 지점, 농가, 공공기관 등)가 그 경계로부터 얼마나 떨어져 있는지를 측정한다 (koopmans1951analysis; debreu1951coefficient; farrell1957measurement).
 
@@ -63120,12 +61778,10 @@ knitr::kable(dmu, digits = 3, caption = "6개 의사결정단위(DMU)의 투입 
 2. SFA 추정 전 OLS 잔차 왜도(Skewness)를 점검하여 일측 비효율성의 유효성을 검증하라.
 3. 자연독점 공공요금 규제나 병원 벤치마킹 시 두 방법론의 효율성 순위를 교차 검증하라.
 
-
 <!-- Chapter: 46.6-markups-mergers.Rmd -->
 <!-- ========================================= -->
 
-
-## 마크업, 시장 지배력 및 기업결합 심사 
+## 마크업, 시장 지배력 및 기업결합 심사
 
 생산함수와 생산성 장에서 투입물 탄력성과 기술 구조를 복원하고 구조적 수요 추정 장에서 가격에 대한 소비자 반응(수요 탄력성)을 복원했다면, 이 장에서는 이 두 도구를 결합하여 기업의 가격 책정 행태와 한계비용 대비 가격 마크업(Markup), 그리고 수평적 기업결합(Merger)에 따른 가격 인상 압력을 정밀하게 측정한다.
 
@@ -63137,7 +61793,7 @@ knitr::kable(dmu, digits = 3, caption = "6개 의사결정단위(DMU)의 투입 
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-### 시장 지배력과 러너 지수 
+### 시장 지배력과 러너 지수
 
 시장 지배력을 가진 기업은 가격 $p$를 한계비용 $c$ 이상으로 책정한다. 러너 지수(Lerner Index)는 가격 대비 마진율로 정의된다.
 
@@ -63155,7 +61811,7 @@ $$
 
 ### 마크업 측정의 두 가지 접근법
 
-#### 생산 기반 접근법 
+#### 생산 기반 접근법
 
 deloecker2012markups 는 기업의 비용 최소화 1계 조건만으로 수요 체계나 가격 책정 행태 가정 없이 마크업을 직접 도출할 수 있음을 보였다.
 
@@ -63172,7 +61828,7 @@ $$
 - 장점: 수요 함수나 도구변수, 담합 여부에 대한 가정 불필요.
 - 유의점: 생산함수 추정치의 정확성에 의존하며 매출액 디플레이터 사용 시 가격 편향이 발생할 수 있음 (bond2021unpleasant).
 
-#### 수요 기반 접근법 
+#### 수요 기반 접근법
 
 BLP 등 구조적 수요 모형에서 추정된 수요 탄력성 행렬과 다제품 베르트랑-내시(Bertrand-Nash) 과점 경쟁 1계 조건을 결합하여 마크업을 역변환한다.
 
@@ -63234,7 +61890,7 @@ demand_tab <- data.frame(제품 = seq_len(J),
 knitr::kable(demand_tab, caption = "단일제품 베르트랑-내시 균형 가격, 점유율 및 수요 기반 마크업.")
 ```
 
-### 기업 행태 검정 
+### 기업 행태 검정
 
 bresnahan1982oligopoly 는 공급 관계식에 행태 모수 $\lambda \in $를 도입했다 ($\lambda = 0$ 완전경쟁, $\lambda = 1$ 독점/완전담합). 수요 곡선의 단순 평행이동이 아닌 수요 곡선의 기울기를 회전(rotation)시키는 외생 변수가 존재할 때 행태 모수 $\lambda$가 식별된다 (berry2014identification; duarte2024testing).
 
@@ -63333,8 +61989,7 @@ ggplot(plot_df, aes(x = factor(제품), y = 변화율_퍼센트, fill = 구분))
 <!-- Chapter: 46.7-demand-systems.Rmd -->
 <!-- ========================================= -->
 
-
-## 수요 체계 
+## 수요 체계
 
 이산선택 수요 추정이 소비자가 다양한 차별화된 제품 중 단 하나를 선택하는 이산적 의사결정을 다룬다면, 수요 체계(Demand Systems)는 소비자가 주어진 총예산을 식료품, 주거, 교통, 서비스 등 여러 연속적이고 분할 가능한 상품군에 배분하는 연속적 수요 결정을 다룬다.
 
@@ -63390,7 +62045,7 @@ el <- aidsElas(est$coef,
 
 ```r
 coef_tab <- data.frame(품목 = paste0("식료품군 ", 1:4),
-## 절편_alpha = est$coef$alpha,
+# 절편_alpha = est$coef$alpha,
   지출계수_beta  = est$coef$beta,
   est$coef$gamma
 )
@@ -63504,18 +62159,15 @@ ggplot(plot_df, aes(x = 상품, y = 탄력성)) +
 2. 추정 시 가법성(방정식 하나 제외 후 복원), 동차성, 슬러츠키 대칭성을 선형 제약으로 부과하라.
 3. 추정된 파라미터로부터 마샬/힉스 가격 탄력성 및 지출 탄력성을 도출하고 진정한 생계비 지수 산출에 활용하라.
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 46.8-structural-auctions.Rmd -->
 <!-- ========================================= -->
 
-
-## 경매의 구조 모형 
+## 경매의 구조 모형
 
 경매(Auctions)는 경제학의 기본 원초 모수(Primitives)와 관측 데이터 간의 매핑이 가장 수학적으로 명확한 대표적인 구조 추정 분야이다.
 
-응찰자(Bidder)는 관측 불가능한 사적 가치평가(Valuation $v_i$)를 가지고 있으며 경매 규칙과 게임의 균형 전략에 따라 입찰가(Bid $b_i = \beta(v_i)$)를 제출한다. 구조적 경매 계량경제학은 이 화살표를 역변환(Inversion)하여, 관측된 입찰가 분포로부터 잠재 가치평가 분포 $F(v)$를 역산하고, 이를 통해 최적 유보가격 설정, 경매 방식 간 수익성 비교, 담합(Bid-rigging) 탐지 등의 반사실적 정책 분석을 수행한다 (guerre2000optimal; athey2002identification).
+응찰자(Bidder)는 관측 불가능한 사적 가치평가(Valuation $v_i$)를 가지고 있으며 경매 규칙과 게임의 균형 전략에 따라 입찰가(Bid $b_i = \beta(v_i)$)를 제출한다. 구조적 경매 계량경제학은 이 화살표를 역변환(Inversion)하여, 관측된 입찰가 분포로부터 잠재 가치평가 분포 $F(v)$를 역산하고 이를 통해 최적 유보가격 설정, 경매 방식 간 수익성 비교, 담합(Bid-rigging) 탐지 등의 반사실적 정책 분석을 수행한다 (guerre2000optimal; athey2002identification).
 
 ```r
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
@@ -63560,19 +62212,19 @@ guerre2000optimal 은 균형 미분방정식을 복잡하게 풀지 않고 1계 
 n_bidders <- 5
 n_auctions <- 4000
 
-## 참 가치평가: Uniform(0, 1) -> 균형 입찰 전략: beta(v) = v * (n-1)/n
+# 참 가치평가: Uniform(0, 1) -> 균형 입찰 전략: beta(v) = v * (n-1)/n
 v_true <- runif(n_auctions * n_bidders)
 b_obs  <- v_true * (n_bidders - 1) / n_bidders
 
-## 1단계: 비모수 입찰가 분포 추정
+# 1단계: 비모수 입찰가 분포 추정
 G_hat <- ecdf(b_obs)
 dens  <- density(b_obs, n = 1024)
 g_hat <- approxfun(dens$x, dens$y, rule = 2)
 
-## 2단계: GPV 역변환을 통한 의사 가치 도출
+# 2단계: GPV 역변환을 통한 의사 가치 도출
 v_hat <- b_obs + (1 / (n_bidders - 1)) * G_hat(b_obs) / g_hat(b_obs)
 
-## 경계 트리밍 (커널 밀도 경계 오차 완화)
+# 경계 트리밍 (커널 밀도 경계 오차 완화)
 keep <- b_obs > quantile(b_obs, 0.02) & b_obs < quantile(b_obs, 0.98)
 v_hat_trim  <- v_hat[keep]
 v_true_trim <- v_true[keep]
@@ -63638,12 +62290,10 @@ ggplot(data.frame(유보가격 = r_grid, 기대수익 = rev_grid), aes(유보가
 2. 복원된 가치평가 분포 $F(v)$를 바탕으로 최적 유보가격 산출 및 경매 방식별 기대 수익 시뮬레이션을 수행하라.
 3. 공공 조달 데이터 분석 시 입찰 담합 탐지 통계량 및 진입 내생성을 함께 고려하라.
 
-
 <!-- Chapter: 46.9-ml-structural.Rmd -->
 <!-- ========================================= -->
 
-
-## 구조 추정을 위한 머신러닝과 AI 
+## 구조 추정을 위한 머신러닝과 AI
 
 이 장에서는 머신러닝의 유연한 함수 근사 능력(Function Approximators)을 경제학 구조 모형과 결합하는 최신 방법론을 다룬다. 앞선 장들에서 다룬 수요 체계, 동태적 이산선택, 산업 동태 게임 모형들은 엄격한 모수적 함수 형태(정규분포 가정, 다항식 효용 등)에 의존해 왔다.
 
@@ -63684,7 +62334,7 @@ dat <- data.frame(Y = Y, W = W, X)
 ```
 
 ```r
-## 단순 선형 1단계 (비선형 교란 미흡으로 편향 발생)
+# 단순 선형 1단계 (비선형 교란 미흡으로 편향 발생)
 naive_y <- lm(Y ~ X1 + X2 + X3 + X4 + X5 + X6 + X7 + X8, data = dat)
 naive_w <- lm(W ~ X1 + X2 + X3 + X4 + X5 + X6 + X7 + X8, data = dat)
 ry <- resid(naive_y); rw <- resid(naive_w)
@@ -63746,14 +62396,11 @@ ggplot(resid_df, aes(x = 잔차_W, y = 잔차_Y)) +
 1. 1단계 예측에 머신러닝을 적용할 때는 반드시 네이만 직교 모멘트와 교차 적합(Cross-fitting)을 적용하라.
 2. 인과적 식별 및 반사실 시뮬레이션은 경제학적 구조 모형이 담당하고 고차원 비선형 근사는 머신러닝/딥러닝에 위임하라.
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 46.92-structural-marketing.Rmd -->
 <!-- ========================================= -->
 
-
-## 정량 마케팅의 구조 모형 
+## 정량 마케팅의 구조 모형
 
 정량 마케팅(Quantitative Marketing)은 구조 미시계량경제학과 실증 산업조직론의 분석 틀을 기업의 실제 마케팅 의사결정(가격 책정, 프로모션 시점, 광고 예산 배분, 고객 생애 가치 극대화, 신제품 디자인)에 직접 적용한다.
 
@@ -63768,7 +62415,7 @@ set.seed(46920)
 
 - 스캐너 패널과 브랜드 선택: guadagni1983logit 은 가격, 진열(Display), 전단지 광고(Feature), 그리고 과거 구매 이력으로 구성된 브랜드 충성도(Brand Loyalty)를 다항 로짓 모형으로 정식화했다.
 - 소비자 학습(Consumer Learning): erdem1996decision 은 소비자가 신제품을 시용(Trial)하면서 품질에 대한 베이지안 학습을 수행하는 동태적 프로그램을 구축했다.
-- 사재기(Stockpiling)와 동태적 가격 책정: 세일 기간의 가격 인하는 총수요 확장이 아니라 미래 구매의 시점 이동(사재기)을 유발하므로, 재고 보유 비용을 고려한 동태 모형이 필수적이다 (hendel2006measuring; sun2005promotion).
+- 사재기(Stockpiling)와 동태적 가격 책정: 세일 기간의 가격 인하는 총수요 확장이 아니라 미래 구매의 시점 이동(사재기)을 유발하므로 재고 보유 비용을 고려한 동태 모형이 필수적이다 (hendel2006measuring; sun2005promotion).
 - 고객 생애 가치 (Customer Lifetime Value; CLV): 거래 관계를 자산으로 파악하여 이탈 확률과 미래 할인 현금흐름을 동태적으로 평가 (fader2010customer; ascarza2018retention).
 
 ### 실증 복제: 스캐너 패널 데이터 기반 브랜드 선택 모형
@@ -63809,14 +62456,11 @@ knitr::kable(int_tab, row.names = FALSE, digits = 4, caption = "브랜드 고유
 2. 프로모션 효과 측정 시 소비자 사재기(Stockpiling)와 순수 수요 확장을 분리하라.
 3. 추정된 수요 모수를 영업 인센티브 설계, 최적 동태적 가격 책정, 타깃 프로모션에 활용하라.
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 46.93-branding-brand-equity.Rmd -->
 <!-- ========================================= -->
 
-
-## 브랜드와 브랜드 자산 
+## 브랜드와 브랜드 자산
 
 브랜드는 기업의 가장 가치 있는 무형자산(Intangible Asset) 중 하나이다. 브랜드 자산(Brand Equity)은 소비자가 동일한 물리적 제품에 대해 더 높은 가격을 지불하고 더 자주 선택하며 충성도를 유지하게 만드는 경제학적 원천이다.
 
@@ -63896,14 +62540,11 @@ ggplot(brand_equity, aes(x = reorder(브랜드, 브랜드자산_달러), y = 브
 1. 브랜드 자산은 가격 및 물리적 속성을 통제한 수요 효용 절편의 화폐 환산액($\gamma_j / \alpha$)으로 객관적 측정이 가능하다.
 2. M&A 기업결합 심사, 상표권 라이선스 로열티 책정, 손해배상 소송에서 구조적 브랜드 가치 평가를 활용하라.
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 46.94-structural-finance.Rmd -->
 <!-- ========================================= -->
 
-
-## 재무금융의 구조 모형 
+## 재무금융의 구조 모형
 
 일반화적률법(GMM, Section 구조 모형의 추정 방법론)이 실증 재무금융에서 발전한 계기는 투자자의 최적화 1계 조건인 오일러 방정식(Euler Equation)이 바로 직교 적률 조건이기 때문이다 (hansen1982large).
 
@@ -63941,7 +62582,7 @@ stocks <- c("WMK", "UIS", "ORB", "MAT", "ABAX")
 capm_tab <- data.frame(종목   = stocks,
     젠센알파 = round(sm[paste0(stocks, "_(Intercept)"), "Estimate"], 4),
     알파_p값 = round(sm[paste0(stocks, "_(Intercept)"), "Pr(>|t|)"], 3),
-## 시장베타 = round(sm[paste0(stocks, "_zm"), "Estimate"], 3),
+# 시장베타 = round(sm[paste0(stocks, "_zm"), "Estimate"], 3),
     베타_p값  = round(sm[paste0(stocks, "_zm"), "Pr(>|t|)"], 3),
     row.names = NULL
 )
@@ -63971,14 +62612,12 @@ ggplot(beta_df, aes(x = 종목, y = 베타)) +
 2. SDF 적률 조건($\mathbb{E}[m R^i] = 1$)과 과대식별 제약 $J$-검정을 통해 모형의 적합성을 검증하라.
 3. 증권 소송 사건연구(Event Study) 및 기업 가치 평가(WACC) 시 통계적으로 엄밀한 베타 및 초과수익률을 산정하라.
 
-
 <!-- Chapter: 50-appendix.Rmd -->
 <!-- ========================================= -->
 
 <!-- ========================================= -->
 <!-- Chapter: 50.1-Appendix.Rmd -->
 <!-- ========================================= -->
-
 
 # 부록
 
@@ -63999,7 +62638,7 @@ ggplot(beta_df, aes(x = 종목, y = 베타)) +
 `git config` 명령어로 Git 환경을 설정한다.
 
 - 사용자 이름과 이메일 설정 (커밋 메타데이터에 기록됨):
- 
+
   ```bash
   git config --global user.name "Your Name"
   git config --global user.email "your.email@example.com"
@@ -64084,7 +62723,7 @@ Git은 3단계 구조를 통해 변경 사항을 관리한다.
 특정 파일이나 디렉터리를 Git 추적에서 제외하려면 `.gitignore` 파일을 작성한다.
 
 ```bash
-## .gitignore
+# .gitignore
 *.dat
 results/
 ```
@@ -64175,7 +62814,6 @@ R 작업 효율을 높여주는 핵심 단축키 목록이다.
 | 탭 간 이동 | `Ctrl + Shift + .` |
 | 함수 스니펫 자동완성 | `snip + Shift + Tab` |
 
-
 *
 
 ## 함수 단축 및 tidyverse 활용 팁
@@ -64248,17 +62886,14 @@ if (length(missing) > 0) {
 }
 ```
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 50.2-bookdown_cheat_sheet.Rmd -->
 <!-- ========================================= -->
 
-
 ## Bookdown 치트 시트
 
 ```r
-## 지수 표기법 대신 일반 숫자로 표시
+# 지수 표기법 대신 일반 숫자로 표시
 format(12e-17, scientific = FALSE)
 ```
 
@@ -64269,14 +62904,14 @@ R에서 기호 미분(Symbolic Differentiation)은 `expression()`, `D()`, `eval(
 ### 미분 예시
 
 ```r
-## 함수 정의
+# 함수 정의
 f <- expression(sqrt(x))
 
-## 1차 도함수
+# 1차 도함수
 df.dx <- D(f, 'x')
 df.dx
 
-## 2차 도함수
+# 2차 도함수
 d2f.dx2 <- D(D(f, 'x'), 'x')
 d2f.dx2
 ```
@@ -64306,7 +62941,7 @@ $$
 ### 수식 상호참조
 
 $$
-a = b 
+a = b
 $$
 
 본문에서 참조할 때는 `@eq-test` 형식을 사용한다.
@@ -64358,11 +62993,8 @@ $$
 
 $$(\mathbf{X}^T \mathbf{X})^ \mathbf{X}^T \mathbf{y}$$
 
-
-
 <!-- ========================================= -->
 <!-- Chapter: 50.3-references.Rmd -->
 <!-- ========================================= -->
-
 
 # 참고문헌

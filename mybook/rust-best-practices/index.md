@@ -1,9 +1,9 @@
-이 문서는 원본 [저장소](https://github.com/apollographql/rust-best-practices) 전체를 하나로 묶은 합본이며, 다음 Rust 공식 가이드라인을 보완하는 자료다.
+이 문서는 원본 [저장소](https://github.com/apollographql/rust-best-practices) 전체를 하나로 묶은 합본이며 다음 Rust 공식 가이드라인을 보완하는 자료다.
 
 - [Rust Official API Guidelines](https://rust-lang.github.io/api-guidelines/about.html)
 - [Rust Analyzer Style Guide](https://rust-analyzer.github.io/book/contributing/style.html)
 
-# Chapter 1 - 코딩 스타일과 관용구 
+# Chapter 1 - 코딩 스타일과 관용구
 
 ## 복제보다 빌림 사용하기
 
@@ -89,7 +89,7 @@ let new_num = increment(num); // `num` still usable after this point
 * 소유권이 개입하지 않는 “단순 데이터 객체”일 때 (힙 할당 없음. 예: `Vec`나 `String`이 없는 경우).
 * ❗해당 타입이 `Iterator`를 함께 구현하지 않을 때. 모든 필드가 `Copy`라도 `Copy`와 `Iterator`를 같은 타입에 절대 함께 붙이지 마라 (§1.5 참고).
 
-❗Rust 배열은 스택에 할당된다. 내부 타입이 `Copy`라면 복사될 수 있지만, 스택에 놓이는 만큼 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 [Chapter 3 - Stack vs Heap](https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart)에서 다룬다.
+❗Rust 배열은 스택에 할당된다. 내부 타입이 `Copy`라면 복사될 수 있지만 스택에 놓이는 만큼 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 [Chapter 3 - Stack vs Heap](https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart)에서 다룬다.
 
 참고로, 기본 타입별 바이트 크기는 다음과 같다.
 
@@ -111,14 +111,12 @@ let new_num = increment(num); // `num` still usable after this point
 | f32     	| 4 바이트  	|
 | f64     	| 8 바이트  	|
 
-
 #### 기타:
 
 | 타입     	| 크기     	|
 |----------	|----------	|
 | bool     	| 1 바이트  	|
 | char     	| 4 바이트  	|
-
 
 ### ✅ `Copy`를 붙이면 좋은 구조체:
 ```rust
@@ -368,8 +366,8 @@ for value in vec.iter().enumerate()
 * 나중에 버려질 컬렉션(예: 벡터)을 괜히 `collect`/할당하지 마라. 뒤따르는 더 큰 연산이나 또 다른 반복에서 버려질 거라면 특히 그렇다.
 * 컬렉션의 소유권이 필요하지 않다면 `into_iter`보다 `iter`를 선호하라.
 * 내부 타입이 `Copy`를 구현하는 컬렉션, 예컨대 `Vec<T: Copy>`에는 `into_iter`보다 `iter`를 선호하라.
-* 같은 타입에 `Copy`와 `Iterator`를 함께 구현(또는 derive)하지 마라. 이터레이터를 복사한 뒤 한쪽만 전진시키면 다른 쪽은 그대로 남아, 조용히 잘못된 결과가 나온다. 악명 높은 함정이다. 표준 라이브러리도 정확히 이 문제를 겪었다. 그래서 `Range`가 역사적으로 `Copy`가 될 수 없었고, Rust 1.96에서 안정화된 새 `core::range` 타입들은 `Iterator` 대신 `IntoIterator`를 구현해서 `Copy`가 가능해졌다. `Copy` 타입에 대한 이터레이터가 필요하다면 `IntoIterator`를 구현하고 별도의 이터레이터 구조체를 반환하라.
-* 숫자를 합할 때는 `.fold`보다 `.sum`을 선호하라. `.sum`은 합산에 특화되어 있어서 컴파일러가 최적화할 수 있지만, `fold`는 매 단계마다 불투명한 클로저를 적용해야 한다. 초깃값부터 합산해야 한다면 식에 그냥 더하라. 예: `let my_sum = [1, 2, 3].sum() + 3`.
+* 같은 타입에 `Copy`와 `Iterator`를 함께 구현(또는 derive)하지 마라. 이터레이터를 복사한 뒤 한쪽만 전진시키면 다른 쪽은 그대로 남아, 조용히 잘못된 결과가 나온다. 악명 높은 함정이다. 표준 라이브러리도 정확히 이 문제를 겪었다. 그래서 `Range`가 역사적으로 `Copy`가 될 수 없었고 Rust 1.96에서 안정화된 새 `core::range` 타입들은 `Iterator` 대신 `IntoIterator`를 구현해서 `Copy`가 가능해졌다. `Copy` 타입에 대한 이터레이터가 필요하다면 `IntoIterator`를 구현하고 별도의 이터레이터 구조체를 반환하라.
+* 숫자를 합할 때는 `.fold`보다 `.sum`을 선호하라. `.sum`은 합산에 특화되어 있어서 컴파일러가 최적화할 수 있지만 `fold`는 매 단계마다 불투명한 클로저를 적용해야 한다. 초깃값부터 합산해야 한다면 식에 그냥 더하라. 예: `let my_sum = [1, 2, 3].sum() + 3`.
 
 ## 주석: 맥락을 담되, 잡동사니는 버리기
 
@@ -484,15 +482,14 @@ mod tests {
 }
 ```
 
-구조와 네이밍으로 주석을 대체하고, 살아 있는 문서로서의 테스트로 문서화를 보강하라.
-
+구조와 네이밍으로 주석을 대체하고 살아 있는 문서로서의 테스트로 문서화를 보강하라.
 
 📝 TODO는 주석이 아니다 - 제대로 추적하라
 
 코드에 `// TODO: Lorem Ipsum` 같은 주석을 남겨 두지 마라. 대신:
 
 * Jira나 GitHub 이슈로 만들어라.
-* 혼선을 막기 위해 필요하다면 코드에 이슈를 참조하고, 이슈에 코드를 참조하라.
+* 혼선을 막기 위해 필요하다면 코드에 이슈를 참조하고 이슈에 코드를 참조하라.
 
 ```rust
 // See issue #123: support hyper 2.0
@@ -518,7 +515,6 @@ mod tests {
 
 * 디자인 문서나 ADR로 연결하라. 비즈니스 로직은 디자인 문서에, 성능 트레이드오프는 ADR에 두면 잘 어울린다.
 * 실행 예제와 사용법 문서는 Rust 문서, 즉 `/// doc comment`로 옮겨라. `cargo doc` 같은 도구로 테스트하고 최신 상태로 유지할 수 있다.
-
 
 ## Use 선언 - "임포트"
 
@@ -579,22 +575,19 @@ imports_granularity = "Crate"
 group_imports = "StdExternalCrate"
 ```
 
-
 ## 함수를 분리해야 할 때 (그리고 하지 말아야 할 때)
 
-이 장(§1.6)과 [Chapter 8](#chapter-8---주석과-문서화)에서는 긴 함수를 나누고 서술형 주석을 네이밍된 헬퍼로 교체하라고 권한다. 이 조언은 네이밍과 명확성에 관한 것이지, 반복되는 줄을 모조리 찾아내라는 허락이 아니다. 분리에도 비용이 든다. 헬퍼가 하나 늘 때마다 간접 계층이 하나 늘고, 잘못 만든 추상화는 약간의 중복보다 제거하기 훨씬 어렵다.
-
+이 장(§1.6)과 [Chapter 8](#chapter-8---주석과-문서화)에서는 긴 함수를 나누고 서술형 주석을 네이밍된 헬퍼로 교체하라고 권한다. 이 조언은 네이밍과 명확성에 관한 것이지, 반복되는 줄을 모조리 찾아내라는 허락이 아니다. 분리에도 비용이 든다. 헬퍼가 하나 늘 때마다 간접 계층이 하나 늘고 잘못 만든 추상화는 약간의 중복보다 제거하기 훨씬 어렵다.
 
 ### 📏 세 번의 법칙
 
 [Martin Fowler의 *Refactoring*](https://martinfowler.com/books/refactoring.html)에서 Don Roberts의 말을 인용한 것이다:
 
-
 두어 줄이 두 군데서 겹치는 정도는 보통 괜찮다. 헬퍼를 꺼내 들기 전에 세 번째 등장을 기다려라. 그때쯤이면 추측이 아니라 추상화가 실제로 *무엇*인지 알게 된다.
 
 🧠 DRY는 지식을 말하는 것이지, 텍스트를 말하는 게 아니다
 
-[DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) (*The Pragmatic Programmer*)는 모든 지식은 단 하나의 표현을 가져야 한다고 말한다. "똑같이 생긴 코드 조각이 두 군데 있으면 안 된다"는 뜻이 아니다. 오늘 우연히 *닮아 보이는* 두 블록이 사실은 서로 다른 결정을 담고 있다면, 앞으로 서로 다른 방향으로 진화할 것이다. 억지로 하나의 헬퍼에 욱여넣으면 따로 놀아야 할 코드가 결합된다. 이것이 바로 우연한 중복이며, 이를 제거하려 들 때 잘못된 추상화가 태어난다.
+[DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) (*The Pragmatic Programmer*)는 모든 지식은 단 하나의 표현을 가져야 한다고 말한다. "똑같이 생긴 코드 조각이 두 군데 있으면 안 된다"는 뜻이 아니다. 오늘 우연히 *닮아 보이는* 두 블록이 사실은 서로 다른 결정을 담고 있다면, 앞으로 서로 다른 방향으로 진화할 것이다. 억지로 하나의 헬퍼에 욱여넣으면 따로 놀아야 할 코드가 결합된다. 이것이 바로 우연한 중복이며 이를 제거하려 들 때 잘못된 추상화가 태어난다.
 
 ### 🧪 예시
 
@@ -636,18 +629,17 @@ fn is_retryable(status: StatusCode) -> bool {
 
 `write_entry` 같은 추상화를 물려받았다면, [Sandi Metz의 조언](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction)대로 땜질하지 말고 풀어내라:
 
-1. **다시 인라인화하라.** 헬퍼 본문을 모든 호출 위치에 집어넣고, 각 호출 위치의 구체적인 인자를 대입하라.
+1. **다시 인라인화하라.** 헬퍼 본문을 모든 호출 위치에 집어넣고 각 호출 위치의 구체적인 인자를 대입하라.
 2. **줄여라.** 인자가 이제 리터럴이 되었으니, 죽은 분기와 불필요한 일반성이 떨어져 나간다.
 3. **재평가하라.** 이제 호출 위치가 모두 명시적이니, 호출자들이 *실제로* 공유하는 게 무엇인지 다시 보라.
 4. **재구성하라.** 남은 것에서 하나 또는 여러 개의 추상화를 다시 만들라. 공유가 우연이었음이 드러나면 만들지 않아도 된다.
-
 
 ### ✅ 함수를 분리해야 할 때:
 
 * 로직이 3군데 이상에 나타나고 *같은 결정*을 나타낼 때 (세 번의 법칙).
 * 이름이 코드만으로는 드러나지 않는 의미를 더해 줄 때 (`is_retryable`, `authorize`) — 코드를 그대로 읊는 게 아니라 (`add_one_to_counter`).
 * 따로 떼어내 테스트할 만한 단위가 될 때 (§1.6 참고).
-* 작고 정직한 시그니처 뒤에 진짜 복잡함을 숨길 때 — 인자는 적고, 플래그는 없이.
+* 작고 정직한 시그니처 뒤에 진짜 복잡함을 숨길 때 — 인자는 적고 플래그는 없이.
 
 ### ❌ 분리하지 말아야 할 때:
 
@@ -669,8 +661,7 @@ fn is_retryable(status: StatusCode) -> bool {
 * ✅ 셋업과 픽스처는 공유하라 — [Chapter 5](#chapter-5---자동화-테스팅)에서 권하듯 공유 셋업 함수나 `rstest` 케이스처럼. 테스트 서버를 두 번 만드는 건 지식이 아니라 상용구다.
 * ❌ 각 테스트의 실행과 단언은 인라인으로 둬라, 여러 테스트에서 반복돼 보여도 그대로 둬라.
 
-
-# Chapter 2 - Clippy와 린트 규율 
+# Chapter 2 - Clippy와 린트 규율
 
 Rust 컴파일러와 함께 `cargo clippy`가 설치되어 있는지 확인하세요. Rust 프로젝트에서 터미널에 `cargo clippy -V`를 실행하면 `clippy 0.1.86 (05f9846f89 2025-03-31)`와 비슷한 결과가 나와야 합니다. 터미널에 Clippy 버전이 표시되지 않는다면 다음 명령을 실행하세요. `rustup update && rustup component add clippy`.
 
@@ -726,7 +717,7 @@ $ cargo clippy --all-targets --all-features --locked -- -D warnings
 
 절대 그냥 `#[allow(clippy::lint_something)]`으로 덮지 마세요. 예외는 다음과 같습니다.
 
-* 경고가 발생하는 이유를 정확히 이해하고, 지금 방식이 더 낫다는 근거가 있는 경우.
+* 경고가 발생하는 이유를 정확히 이해하고 지금 방식이 더 낫다는 근거가 있는 경우.
 * 무시하는 이유를 문서로 남기는 경우.
 * ❗ `allow` 대신 `expect`를 사용하세요. 해당 린트가 더 이상 적용되지 않게 되면 경고를 띄워줍니다. `#[expect(clippy::lint_something)]`.
 
@@ -757,7 +748,7 @@ enum Message {
 가끔은 코드가 올바른데도 Clippy가 경고를 띄우는 경우가 있습니다. 이럴 때는 두 가지 해결책이 있습니다.
 
 1. 경고가 나지 않도록 코드를 리팩터링해 봅니다.
-2. `#[expect(clippy::lint_name)]`으로 해당 위치에만 국소적으로 린트를 끄고, 이유를 주석으로 남깁니다.
+2. `#[expect(clippy::lint_name)]`으로 해당 위치에만 국소적으로 린트를 끄고 이유를 주석으로 남깁니다.
 3. 코어 크레이트 차원의 문제가 아니라면 전역으로 끄지 마세요. 좋은 예외 사례로 Bevy 엔진이 있는데, 기본으로 허용해야 할 린트 집합을 정해 두고 있습니다.
 
 ## 워크스페이스/패키지 린트 설정하기
@@ -789,7 +780,7 @@ redundant_clone = { level = "deny", priority = 9 }
 manual_while_let_some = { level = "deny", priority = 4 }
 pedantic = { level = "warn", priority = 3 }
 ```
-# Chapter 3 - 성능 마인드셋 
+# Chapter 3 - 성능 마인드셋
 
 성능 작업의 황금률은 다음과 같습니다.
 
@@ -799,7 +790,7 @@ Rust 코드는 대개 이미 충분히 빠릅니다. 근거 없이 "최적화"�
 
 ## 먼저 해볼 만한 것들
 
-* 빌드할 때 `--release` 플래그를 사용하세요(당연해 보일 수 있지만, Rust 코드가 X 언어 코드보다 느리다는 불만의 99%는 `--release` 플래그를 빼먹은 경우입니다).
+* 빌드할 때 `--release` 플래그를 사용하세요(당연해 보일 수 있지만 Rust 코드가 X 언어 코드보다 느리다는 불만의 99%는 `--release` 플래그를 빼먹은 경우입니다).
 * `$ cargo clippy -- -D clippy::perf`를 실행하면 성능 모범 사례에 대한 중요한 팁을 얻을 수 있습니다.
 * [`cargo bench`](https://doc.rust-lang.org/cargo/commands/cargo-bench.html)는 서로 다른 코드 방안을 비교하는 마이크로 벤치마크를 만들기 위한 Cargo 도구입니다. 테스트 시나리오를 작성하고 원래 코드와 해결책을 벤치로 비교해 보세요. 개선 폭이 5%보다 크다면 의미 있는 성능 개선일 수 있습니다.
 * [`cargo flamegraph`](https://github.com/flamegraph-rs/flamegraph)는 Rust 코드용으로 강력한 프로파일러입니다. MacOS에서는 [samply](https://github.com/mstange/samply)가 개발 경험(DX) 측면에서 더 나은 선택일 수 있습니다.
@@ -807,39 +798,38 @@ Rust 코드는 대개 이미 충분히 빠릅니다. 근거 없이 "최적화"�
 > #### Further reading on Benchmarking:
 >
 
-
 ## Flamegraph
 
 Flamegraph는 CPU가 각 작업에 시간을 얼마나 썼는지 시각화해 줍니다.
 
 ```shell
-## Installing flamegraph
+# Installing flamegraph
 cargo install flamegraph
 
-## cargo support provided through the cargo-flamegraph binary!
-## defaults to profiling cargo run --release
+# cargo support provided through the cargo-flamegraph binary!
+# defaults to profiling cargo run --release
 cargo flamegraph
 
-## by default, `--release` profile is used,
-## but you can override this:
+# by default, `--release` profile is used,
+# but you can override this:
 cargo flamegraph --dev
 
-## if you'd like to profile a specific binary:
+# if you'd like to profile a specific binary:
 cargo flamegraph --bin=stress2
 
-## Profile unit tests.
-## Note that a separating `--` is necessary if `--unit-test` is the last flag.
+# Profile unit tests.
+# Note that a separating `--` is necessary if `--unit-test` is the last flag.
 cargo flamegraph --unit-test -- test::in::package::with::single::crate
 cargo flamegraph --unit-test crate_name -- test::in::package::with::multiple:crate
 
-## Profile integration tests.
+# Profile integration tests.
 cargo flamegraph --test test_name
 
-## Run criterion benchmark
-## Note that the last --bench is required for `criterion 0.3` to run in benchmark mode, instead of test mode.
+# Run criterion benchmark
+# Note that the last --bench is required for `criterion 0.3` to run in benchmark mode, instead of test mode.
 cargo flamegraph --bench some_benchmark --features some_features -- --bench
 
-## Run workspace example
+# Run workspace example
 cargo flamegraph --example some_example --features some_features
 ```
 
@@ -848,7 +838,7 @@ cargo flamegraph --example some_example --features some_features
 결과는 다음과 같이 표시됩니다.
 ![Flamegraph profile](images/flamegraph.png)
 
-* `y축`은 스택 깊이를 나타냅니다. 플레임그래프를 볼 때 프로그램의 main 함수는 아래쪽에 가까이 있고, 호출된 함수들이 그 위에 쌓이며, 그 함수들이 호출한 함수들이 다시 그 위에 쌓입니다.
+* `y축`은 스택 깊이를 나타냅니다. 플레임그래프를 볼 때 프로그램의 main 함수는 아래쪽에 가까이 있고 호출된 함수들이 그 위에 쌓이며 그 함수들이 호출한 함수들이 다시 그 위에 쌓입니다.
 
 각 상자의 `너비`는 해당 함수가 CPU 위에 올라가 있거나 호출 스택에 포함된 전체 시간을 나타냅니다. 어떤 함수의 상자가 다른 것보다 넓다면, 그 함수가 한 번 실행될 때 CPU를 더 많이 쓰거나, 다른 함수보다 더 자주 호출된다는 뜻입니다.
 
@@ -921,7 +911,7 @@ cargo flamegraph --example some_example --features some_features
 
 * 참조 카운팅 포인터(`Arc, Rc`)를 쓰는 경우.
 * `Copy` 하기에는 크지만 `std::collections`만큼 비싸지는 않은 작은 구조체를 쓰는 경우. 예를 들어 연결 풀을 공유할 수 있게 클론하는 `hyper_util::client::legacy::Client` 같은 HTTP 클라이언트가 있습니다.
-* 소유한 변경이 필요한 연쇄형 구조체 변경자를 쓰는 경우. 일부 빌더는 소유한 변경을 요구하지만, 대부분의 커스텀 빌더는 `pub fn with_xyz(&mut self, value: Xyz) -> &mut Self`로 만들 수 있습니다.
+* 소유한 변경이 필요한 연쇄형 구조체 변경자를 쓰는 경우. 일부 빌더는 소유한 변경을 요구하지만 대부분의 커스텀 빌더는 `pub fn with_xyz(&mut self, value: Xyz) -> &mut Self`로 만들 수 있습니다.
 ```rust
 // Inline `HashMap` insertion extension
 
@@ -985,15 +975,15 @@ enum OctreeNode<T> {
 ### ❗ 주의할 점
 
 * 벤치마크로 효과가 입증될 때만 `#[inline]`을 사용하세요. Rust는 힌트 없이도 인라인을 이미 잘 해냅니다.
-* 거대한 스택 할당은 피하고 박싱하세요. 예컨대 `let buffer: Box<[u8; 65536]> = Box::new(..)`는 먼저 `[u8; 65536]`을 스택에 할당하고 나서 박싱하므로, 상수가 아닌 경우의 해결책은 `let buffer: Box<[u8]> = vec![0; 65536].into_boxed_slice()`입니다.
+* 거대한 스택 할당은 피하고 박싱하세요. 예컨대 `let buffer: Box<[u8; 65536]> = Box::new(..)`는 먼저 `[u8; 65536]`을 스택에 할당하고 나서 박싱하므로 상수가 아닌 경우의 해결책은 `let buffer: Box<[u8]> = vec![0; 65536].into_boxed_slice()`입니다.
 * 큰 `const` 배열은 [crate smallvec](https://docs.rs/smallvec/latest/smallvec/) 사용을 고려해 보세요. 배열처럼 동작하면서도, 큰 배열은 힙에 할당할 만큼 똑똑합니다.
 
 ## 이터레이터와 제로 코스트 추상화
 
-Rust 이터레이터는 지연(lazy) 실행되지만, 결국 소비될 때 매우 효율적인 촘촘한 루프로 컴파일되어 사라집니다. `.filter()`, `.map()`, `.rev()`, `.skip()`, `.take()`, `.collect()`를 엮어 써도 대개 추가 비용이 들지 않으며, 컴파일러가 최적화 방법을 충분히 잘 추론합니다.
+Rust 이터레이터는 지연(lazy) 실행되지만 결국 소비될 때 매우 효율적인 촘촘한 루프로 컴파일되어 사라집니다. `.filter()`, `.map()`, `.rev()`, `.skip()`, `.take()`, `.collect()`를 엮어 써도 대개 추가 비용이 들지 않으며 컴파일러가 최적화 방법을 충분히 잘 추론합니다.
 
 * 컬렉션을 다룰 때는 손으로 짠 `for` 루프보다 `이터레이터`를 선호하세요. 직접 짜는 것보다 컴파일러가 더 잘 최적화합니다.
-* `.iter()`를 호출하면 원본 컬렉션에 대한 참조만 만들므로, 같은 컬렉션의 이터레이터를 여러 개 들고 있을 수 있습니다.
+* `.iter()`를 호출하면 원본 컬렉션에 대한 참조만 만들므로 같은 컬렉션의 이터레이터를 여러 개 들고 있을 수 있습니다.
 
 ### ❗ 꼭 필요하지 않다면 중간 컬렉션을 만들지 마세요:
 
@@ -1009,15 +999,15 @@ process(doubled);
 let doubled_iter = items.iter().map(|x| x * 2);
 process(doubled_iter);
 ```
-# Chapter 4 - 에러 처리 
+# Chapter 4 - 에러 처리
 
-Rust는 엄격한 에러 처리를 강제하지만, 에러를 *어떻게* 다루느냐에 따라 코드가 인체공학적이고, 일관되고, 안전하게 느껴질 수도, 반대로 난해하고 고통스럽게 느껴질 수도 있습니다. 이번 장에서는 라이브러리와 바이너리 전반에서 실패 가능한 연산을 모델링하고 관리하는 모범 사례를 다룹니다.
+Rust는 엄격한 에러 처리를 강제하지만 에러를 *어떻게* 다루느냐에 따라 코드가 인체공학적이고 일관되고 안전하게 느껴질 수도, 반대로 난해하고 고통스럽게 느껴질 수도 있습니다. 이번 장에서는 라이브러리와 바이너리 전반에서 실패 가능한 연산을 모델링하고 관리하는 모범 사례를 다룹니다.
 
 > `unwrap`이나 `expect`로 애플리케이션을 크래시시키기로 결정하더라도, Rust는 그 의도를 명시적으로 드러내도록 강제합니다.
 
 ## `Result`를 선호하고, 패닉은 피하세요 🫨
 
-Rust에는 실패 가능한 데이터를 감싸는 강력한 타입인 [`Result`](https://doc.rust-lang.org/std/result/)가 있습니다. 이를 활용하면 에러 케이스를 필요에 맞게 처리하고, 그에 따라 애플리케이션 상태를 관리할 수 있습니다.
+Rust에는 실패 가능한 데이터를 감싸는 강력한 타입인 [`Result`](https://doc.rust-lang.org/std/result/)가 있습니다. 이를 활용하면 에러 케이스를 필요에 맞게 처리하고 그에 따라 애플리케이션 상태를 관리할 수 있습니다.
 
 * 실패할 수 있는 함수라면 `Result` 반환을 선호하세요.
 ```rust
@@ -1032,13 +1022,13 @@ fn divide(x: f64, y: f64) -> Result<f64, DivisionError> {
 
 * `panic!`은 복구 불가능한 상황에서만 사용하세요. 보통 테스트, assertion, 버그, 또는 명시적인 이유로 애플리케이션을 크래시시켜야 할 때입니다.
 * 조건에 따라 `panic!` 대신 쓸 수 있는 관련 매크로 3가지가 있습니다.
-    * `todo!`. panic과 비슷하지만, 빠진 코드가 있음을 인지하고 있다는 뜻을 컴파일러에 알려줍니다.
-    * `unreachable!`. 코드 블록을 검토한 결과 조건 `xyz`가 일어날 수 없다고 확신하며, 혹시라도 일어나면 알림을 받고 싶을 때 사용합니다.
+    * `todo!`. panic과 비슷하지만 빠진 코드가 있음을 인지하고 있다는 뜻을 컴파일러에 알려줍니다.
+    * `unreachable!`. 코드 블록을 검토한 결과 조건 `xyz`가 일어날 수 없다고 확신하며 혹시라도 일어나면 알림을 받고 싶을 때 사용합니다.
     * `unimplemented!`. 아직 구현되지 않은 블록임을 사유와 함께 알릴 때 특히 유용합니다.
 
 프로덕션에서는 `unwrap`/`expect`를 피하세요
 
-`expect`는 문맥을 담을 수 있어 `unwrap`보다 낫지만, 더 똑똑한 대안이 있으므로 프로덕션 코드에서는 피해야 합니다. 그래도 다음 상황에서는 사용할 수 있습니다.
+`expect`는 문맥을 담을 수 있어 `unwrap`보다 낫지만 더 똑똑한 대안이 있으므로 프로덕션 코드에서는 피해야 합니다. 그래도 다음 상황에서는 사용할 수 있습니다.
 
 - 테스트, assertion, 테스트 헬퍼 함수에서.
 - 실패가 불가능한 경우에.
@@ -1106,7 +1096,7 @@ pub enum ServiceError {
 
 `anyhow`는 바이너리용으로 남겨두세요
 
-`anyhow`는 훌륭한 크레이트로, 이제 막 시작해서 속도를 내야 하는 프로젝트에 아주 유용합니다. 하지만 코드 전반에 고통스러울 정도로 퍼져 나가는 변곡점이 옵니다. 그래서 `anyhow`는 바이너리에만 권장합니다. 인체공학적인 에러 처리가 필요하고, 정밀한 에러 타입이 필요 없는 곳입니다.
+`anyhow`는 훌륭한 크레이트로, 이제 막 시작해서 속도를 내야 하는 프로젝트에 아주 유용합니다. 하지만 코드 전반에 고통스러울 정도로 퍼져 나가는 변곡점이 옵니다. 그래서 `anyhow`는 바이너리에만 권장합니다. 인체공학적인 에러 처리가 필요하고 정밀한 에러 타입이 필요 없는 곳입니다.
 
 ```rust
 use anyhow::{Context, Result, anyhow};
@@ -1122,7 +1112,7 @@ fn main() -> Result<Config> {
 ### 🚨 `Anyhow` 함정
 
 * 코드베이스 전체에 흩어진 `context`와 `anyhow` 문자열을 최신으로 유지하는 건, 진입점이 하나인 `thiserror` 메시지를 유지하는 것보다 어렵습니다.
-* `anyhow::Result`는 호출자가 필요로 할 수 있는 문맥을 지워버리므로, 라이브러리에서는 사용하지 마세요.
+* `anyhow::Result`는 호출자가 필요로 할 수 있는 문맥을 지워버리므로 라이브러리에서는 사용하지 마세요.
 * 테스트 헬퍼 함수에서는 별 문제 없이 `anyhow`를 써도 됩니다.
 
 `?`로 에러를 전파하세요. 장황한 `match` 체인 대신 `?` 사용을 선호하세요.
@@ -1137,10 +1127,9 @@ fn handle_request(req: &Request) -> Result<ValidatedRequest, RequestValidationEr
 }
 ```
 
-
 단위 테스트는 에러를 검증해야 합니다
 
-많은 에러가 PartialEq와 Eq를 구현하지 않아 직접 assertion으로 비교하기 어렵지만, `format!`이나 `to_string()`으로 에러 메시지를 확인할 수 있습니다. 이를 통해 에러를 의미 있게 만들고 테스트로 검증할 수 있습니다.
+많은 에러가 PartialEq와 Eq를 구현하지 않아 직접 assertion으로 비교하기 어렵지만 `format!`이나 `to_string()`으로 에러 메시지를 확인할 수 있습니다. 이를 통해 에러를 의미 있게 만들고 테스트로 검증할 수 있습니다.
 
 ```rust
 #[test]
@@ -1191,11 +1180,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
 > 라이브러리에서는 정말 필요하지 않다면 `Box<dyn std::error::Error>`를 피하세요
 
-# Chapter 5 - 자동화 테스팅 
-
+# Chapter 5 - 자동화 테스팅
 
 * Rust에서 테스트는 어트리뷰트 매크로 `#[test]`로 선언합니다. 대부분의 코드 에디터에서는 이 매크로가 붙은 함수를 개별적으로 또는 묶음으로 컴파일하고 실행할 수 있습니다.
-* 테스트에는 `#[cfg(test)]`로 특별한 컴파일 플래그를 지정할 수 있습니다. `#[test]`를 포함하고 있다면 코드 에디터에서도 실행할 수 있으며, 복잡한 함수를 모킹하거나 트레이트를 오버라이드하기에 좋은 방법입니다.
+* 테스트에는 `#[cfg(test)]`로 특별한 컴파일 플래그를 지정할 수 있습니다. `#[test]`를 포함하고 있다면 코드 에디터에서도 실행할 수 있으며 복잡한 함수를 모킹하거나 트레이트를 오버라이드하기에 좋은 방법입니다.
 
 ## 살아 있는 문서로서의 테스트
 
@@ -1366,13 +1354,12 @@ fn the_function_accepts_all_strings_with_a(#[case] input: &str) {
 > * IDE와 사람 모두 특정 테스트를 실행하거나 찾기가 더 어려워집니다.
 > * 기대값과 조건의 이름 순서가 시각적으로 뒤바뀝니다(기대값이 먼저 나옵니다).
 
-
 ## 문서에 테스트 예제 추가하기
 
-문서에 대해서는 뒤에서 자세히 다룰 예정이므로, 여기서는 문서에 테스트를 추가하는 방법을 간단히 살펴보겠습니다. Rustdoc은 `///`를 이용해 예제를 실행 가능한 테스트로 바꿀 수 있으며, 다음과 같은 장점이 있습니다.
+문서에 대해서는 뒤에서 자세히 다룰 예정이므로 여기서는 문서에 테스트를 추가하는 방법을 간단히 살펴보겠습니다. Rustdoc은 `///`를 이용해 예제를 실행 가능한 테스트로 바꿀 수 있으며 다음과 같은 장점이 있습니다.
 
-* 이 테스트들은 `cargo test`로는 실행되지만, `cargo nextest run`으로는 실행되지 않습니다. `nextest`를 사용한다면 `cargo t --doc`을 별도로 실행하세요.
-* 문서이자 정확성 검증 수단 역할을 하며, 컴파일러가 검사하므로 변경 사항에 맞춰 최신 상태를 유지하게 됩니다.
+* 이 테스트들은 `cargo test`로는 실행되지만 `cargo nextest run`으로는 실행되지 않습니다. `nextest`를 사용한다면 `cargo t --doc`을 별도로 실행하세요.
+* 문서이자 정확성 검증 수단 역할을 하며 컴파일러가 검사하므로 변경 사항에 맞춰 최신 상태를 유지하게 됩니다.
 * 별도의 테스트 상용구가 필요 없습니다. 줄 앞에 `#`을 붙이면 테스트 영역을 쉽게 숨길 수 있습니다.
 * ❗ 문서 테스트와 다른 비공개 테스트 사이에 테스트 중복이 있어도 문제없습니다.
 
@@ -1413,10 +1400,10 @@ generic_add(2, 2.0) // => 4
 
 테스트 대상 유닛이 선언된 같은 모듈에 들어가는 테스트로, 테스트 러너가 비공개 함수와 부모의 `use` 선언에 접근할 수 있습니다. 필요하면 다른 모듈의 `pub(crate)` 함수를 가져와 사용할 수도 있습니다. 단위 테스트는 구현과 엣지 케이스 검사에 더 집중할 수 있습니다.
 
-* 가능한 한 단순하게 유지하고, 유닛의 하나의 상태와 하나의 동작만 테스트하세요. KISS 원칙을 지키세요.
+* 가능한 한 단순하게 유지하고 유닛의 하나의 상태와 하나의 동작만 테스트하세요. KISS 원칙을 지키세요.
 * 오류와 엣지 케이스를 테스트하세요.
-* 같은 유닛에 대한 여러 테스트는 하나의 `#[cfg(test)] mod test_unit_of_work {...}` 아래에 모아 두고, 서로 다른 `units_of_work`별로 여러 하위 모듈을 둘 수 있습니다.
-* 외부 상태나 사이드 이펙트가 API에 노출되는 것을 최소화하고, 그런 테스트는 `mod.rs` 파일에 집중시키세요.
+* 같은 유닛에 대한 여러 테스트는 하나의 `#[cfg(test)] mod test_unit_of_work {...}` 아래에 모아 두고 서로 다른 `units_of_work`별로 여러 하위 모듈을 둘 수 있습니다.
+* 외부 상태나 사이드 이펙트가 API에 노출되는 것을 최소화하고 그런 테스트는 `mod.rs` 파일에 집중시키세요.
 * 아직 완전히 구현되지 않은 테스트는 `#[ignore = "optional message"]` 어트리뷰트로 무시할 수 있습니다.
 * 의도적으로 패닉을 일으키는 테스트에는 `#[should_panic]` 어트리뷰트를 붙여야 합니다.
 
@@ -1436,11 +1423,10 @@ mod unit_of_work_tests {
 
 ### 통합 테스트
 
-`tests/` 디렉터리 아래에 들어가는 테스트로, 라이브러리와 완전히 분리되어 있어 다른 코드와 똑같이 코드를 사용하며, 비공개 함수나 크레이트 수준 함수에는 접근할 수 없습니다. 즉, 공개 API의 함수만 테스트할 수 있습니다.
-
+`tests/` 디렉터리 아래에 들어가는 테스트로, 라이브러리와 완전히 분리되어 있어 다른 코드와 똑같이 코드를 사용하며 비공개 함수나 크레이트 수준 함수에는 접근할 수 없습니다. 즉, 공개 API의 함수만 테스트할 수 있습니다.
 
 * 해피 패스와 일반적인 사용 사례를 테스트하세요.
-* 외부 상태와 사이드 이펙트를 허용하며, [testcontainers](https://rust.testcontainers.org/)가 도움이 될 수 있습니다.
+* 외부 상태와 사이드 이펙트를 허용하며 [testcontainers](https://rust.testcontainers.org/)가 도움이 될 수 있습니다.
 * 바이너리를 테스트한다면, 실행 파일과 함수를 각각 `src/main.rs`와 `src/lib.rs`로 나누는 것이 좋습니다.
 
 ```
@@ -1461,9 +1447,9 @@ mod unit_of_work_tests {
 
 ### 어트리뷰트:
 
-* `ignore`: 해당 코드를 무시하라고 Rust에 지시합니다. 보통은 권장하지 않으며, 단순히 코드 형식의 텍스트로 보여주고 싶다면 `text`를 사용하세요.
+* `ignore`: 해당 코드를 무시하라고 Rust에 지시합니다. 보통은 권장하지 않으며 단순히 코드 형식의 텍스트로 보여주고 싶다면 `text`를 사용하세요.
 * `should_panic`: 이 예제 블록이 패닉을 일으킬 것이라고 Rust 컴파일러에 알립니다.
-* `no_run`: 컴파일만 하고 실행하지 않으며, `cargo check`와 비슷합니다. 문서화 시 사이드 이펙트를 다룰 때 매우 유용합니다.
+* `no_run`: 컴파일만 하고 실행하지 않으며 `cargo check`와 비슷합니다. 문서화 시 사이드 이펙트를 다룰 때 매우 유용합니다.
 * `compile_fail`: 이 블록이 컴파일 실패를 일으켜야 함을 rustdoc에 테스트합니다. 잘못된 사용 사례를 보여주고 싶을 때 중요합니다.
 
 ## `assert!` 사용법
@@ -1475,7 +1461,7 @@ Rust는 단언을 위한 매크로 2개를 기본 제공합니다.
 
 ### 🚨 `assert!` 사용 시 주의 사항
 
-* Rust의 assert는 앞선 예제처럼 포맷 문자열을 지원하며, 실패 시 해당 문자열이 출력되므로 실제 상태가 어땠는지, 기대값과 어떻게 다른지를 함께 적어 두는 것이 좋습니다.
+* Rust의 assert는 앞선 예제처럼 포맷 문자열을 지원하며 실패 시 해당 문자열이 출력되므로 실제 상태가 어땠는지, 기대값과 어떻게 다른지를 함께 적어 두는 것이 좋습니다.
 * 정확한 패턴 매칭 값이 중요하지 않다면 `matches!`와 `assert!`를 조합하는 것도 좋은 대안이 될 수 있습니다. 메시지 문자열은 `matches!`가 아니라 `assert!`의 인자라는 점에 유의하세요.
 ```rust
 assert!(matches!(error, MyError::BadInput(_)), "Expected `BadInput`, found {error}");
@@ -1488,7 +1474,7 @@ use std::assert_matches::assert_matches;
 assert_matches!(error, MyError::BadInput(_));
 ```
 
-* `#[should_panic]`은 신중하게 사용하세요. 패닉이 원하는 동작일 때만 사용해야 하며, 패닉보다는 result를 선호하세요.
+* `#[should_panic]`은 신중하게 사용하세요. 패닉이 원하는 동작일 때만 사용해야 하며 패닉보다는 result를 선호하세요.
 * 테스트 경험을 향상시켜 주는 다른 도구들도 있습니다. 예를 들면 다음과 같습니다.
     * [`rstest`](https://crates.io/crates/rstest): 절차적 매크로 기반의 픽스처형 테스트 프레임워크입니다.
     * [`pretty_assertions`](https://crates.io/crates/pretty_assertions): `assert_eq`와 `assert_ne`를 오버라이드하여 두 값 사이의 컬러 diff를 만들어 줍니다.
@@ -1518,7 +1504,7 @@ fn test_split_words() {
 }
 ```
 
-4. `cargo insta test`로 실행하고, `cargo insta review`로 충돌을 검토하세요.
+4. `cargo insta test`로 실행하고 `cargo insta review`로 충돌을 검토하세요.
 
 `cargo insta`에 대해 더 알아보려면 매우 완성도 높고 잘 정리된 [문서](https://insta.rs/docs/quickstart/)를 참고하세요.
 
@@ -1554,7 +1540,7 @@ assert_snapshot!("app_config/http", whole_app_config.http);
 assert_snapshot!("app_config", whole_app_config); // Huge object
 ```
 
-> #### 🚨 거대한 객체를 스냅샷하지 마세요 
+> #### 🚨 거대한 객체를 스냅샷하지 마세요
 > 거대한 객체는 리뷰하고 추론하기 어려워집니다.
 
 * 단순 타입(원시 타입, 평탄한 enum, 작은 구조체)은 스냅샷하지 마세요.
@@ -1584,7 +1570,7 @@ fn endpoint_get_user_data() {
 
 * 스냅샷을 git에 커밋하세요. 테스트 옆의 `snapshots/`에 저장됩니다.
 * 변경 사항은 수락하기 전에 주의 깊게 리뷰하세요.
-# Chapter 6 - 제네릭, 동적 디스패치와 정적 디스패치 
+# Chapter 6 - 제네릭, 동적 디스패치와 정적 디스패치
 
 > 가능하면 정적으로, 반드시 필요할 때만 동적으로
 
@@ -1593,19 +1579,19 @@ Rust에서는 다형성 코드를 두 가지 방식으로 다룰 수 있습니�
 * 제네릭 / 정적 디스패치: 컴파일 타임에 사용처별로 단형화(monomorphize)됩니다.
 * 트레이트 객체 / 동적 디스패치: 런타임 vtable을 사용하며 구현은 하나만 존재합니다.
 
-두 방식의 트레이드오프를 이해하면 더 빠르고, 더 작고, 더 유연한 코드를 작성할 수 있습니다.
+두 방식의 트레이드오프를 이해하면 더 빠르고 더 작고 더 유연한 코드를 작성할 수 있습니다.
 
 ## [제네릭](https://doc.rust-lang.org/book/ch10-00-generics.html)
 
 모든 프로그래밍 언어에는 개념의 중복을 효과적으로 다루기 위한 도구가 있습니다. Rust에서 그런 도구 중 하나가 제네릭입니다. 제네릭은 구체적인 타입이나 다른 속성을 대신하는 추상적인 대리자입니다. 컴파일하고 실행할 때 그 자리에 무엇이 들어갈지 모르더라도, 제네릭의 동작이나 다른 제네릭과의 관계를 표현할 수 있습니다.
 
-제네릭을 사용하면 함수 시그니처나 구조체 같은 항목에 대한 정의를 만들고, 이를 다양한 구체 타입에 재사용할 수 있습니다. 먼저 제네릭을 이용해 함수, 구조체, enum, 메서드를 정의하는 방법을 살펴보겠습니다. 제네릭은 타입 상태 패턴을 구현하거나 구조체의 기능을 특정 기대 타입으로 제한하는 데도 사용할 수 있습니다. 타입 상태에 대한 자세한 내용은 [chapter 7](#chapter-7---타입-상태-패턴type-state-pattern)에서 다룹니다.
+제네릭을 사용하면 함수 시그니처나 구조체 같은 항목에 대한 정의를 만들고 이를 다양한 구체 타입에 재사용할 수 있습니다. 먼저 제네릭을 이용해 함수, 구조체, enum, 메서드를 정의하는 방법을 살펴보겠습니다. 제네릭은 타입 상태 패턴을 구현하거나 구조체의 기능을 특정 기대 타입으로 제한하는 데도 사용할 수 있습니다. 타입 상태에 대한 자세한 내용은 [chapter 7](#chapter-7---타입-상태-패턴type-state-pattern)에서 다룹니다.
 
 [Generics by Examples](https://doc.rust-lang.org/rust-by-example/generics.html).
 
 ### 제네릭 성능
 
-제네릭 타입 매개변수를 사용할 때 런타임 비용이 드는지 궁금할 수 있습니다. 좋은 소식은 제네릭 타입을 사용해도 구체 타입을 사용할 때보다 프로그램이 느려지지 않는다는 점입니다. Rust는 컴파일 타임에 제네릭을 사용한 코드를 단형화(monomorphization)함으로써 이를 달성합니다. 단형화란 컴파일 시점에 사용된 구체 타입을 채워 넣어 제네릭 코드를 특정 코드로 변환하는 과정입니다. 컴파일러는 제네릭 매개변수의 모든 사용처를 확인하고, 제네릭 코드가 호출된 구체 타입별로 코드를 생성합니다.
+제네릭 타입 매개변수를 사용할 때 런타임 비용이 드는지 궁금할 수 있습니다. 좋은 소식은 제네릭 타입을 사용해도 구체 타입을 사용할 때보다 프로그램이 느려지지 않는다는 점입니다. Rust는 컴파일 타임에 제네릭을 사용한 코드를 단형화(monomorphization)함으로써 이를 달성합니다. 단형화란 컴파일 시점에 사용된 구체 타입을 채워 넣어 제네릭 코드를 특정 코드로 변환하는 과정입니다. 컴파일러는 제네릭 매개변수의 모든 사용처를 확인하고 제네릭 코드가 호출된 구체 타입별로 코드를 생성합니다.
 
 ## 정적 디스패치: `impl Trait` 또는 `<T: Trait>`
 
@@ -1630,7 +1616,7 @@ fn specialized_sum<U: Sum + RandomMapping>(iter: impl Iterator<Item = U>) -> U {
 }
 ```
 
-이는 각 사용처별로 특화된 머신 코드로 컴파일되며, 빠르고 인라인화됩니다.
+이는 각 사용처별로 특화된 머신 코드로 컴파일되며 빠르고 인라인화됩니다.
 
 ## 동적 디스패치: `dyn Trait`
 
@@ -1642,7 +1628,6 @@ fn specialized_sum<U: Sum + RandomMapping>(iter: impl Iterator<Item = U>) -> U {
 * 하나의 컬렉션에 서로 다른 구현을 담아야 할 때.
 * 안정적인 인터페이스 뒤에 내부 구현을 추상화하고 싶을 때.
 * 플러그인 방식 아키텍처를 작성할 때.
-
 
 ### 🚚 예제: 서로 다른 타입을 담는 컬렉션
 
@@ -1685,7 +1670,7 @@ fn all_animals_greeting(animals: Vec<Box<dyn Animal>>) {
 
 * 호출 지점을 직접 제어하고 성능을 원한다면 제네릭/정적 디스패치를 선호하세요.
 * 추상화, 플러그인, 혼합 타입이 필요하다면 동적 디스패치를 사용하세요. 🚨 런타임 비용이 따릅니다.
-* 확신이 서지 않는다면 제네릭부터 시작해 트레이트 바운드를 걸고, 유연성이 속도보다 중요해질 때 `Box<dyn Trait>`를 사용하세요.
+* 확신이 서지 않는다면 제네릭부터 시작해 트레이트 바운드를 걸고 유연성이 속도보다 중요해질 때 `Box<dyn Trait>`를 사용하세요.
 
 > 트레이트를 포인터 뒤에 두어야 할 때가 오기 전까지는 정적 디스패치를 우선하세요.
 
@@ -1748,14 +1733,13 @@ struct Renderer {
     }
     ```
 
-# Chapter 7 - 타입 상태 패턴(Type State Pattern) 
+# Chapter 7 - 타입 상태 패턴(Type State Pattern)
 
-컴파일 타임에 상태를 모델링해, 허용되지 않는 상태를 표현할 수 없게 만들어 버그를 예방합니다. Rust의 제네릭과 타입 시스템을 활용해 특정 조건을 만족해야만 도달할 수 있는 하위 타입을 만들며, 이를 통해 일부 연산을 컴파일 타임에 불법으로 만듭니다.
-
+컴파일 타임에 상태를 모델링해, 허용되지 않는 상태를 표현할 수 없게 만들어 버그를 예방합니다. Rust의 제네릭과 타입 시스템을 활용해 특정 조건을 만족해야만 도달할 수 있는 하위 타입을 만들며 이를 통해 일부 연산을 컴파일 타임에 불법으로 만듭니다.
 
 ## 타입 상태 패턴이란?
 
-타입 상태(Type State) 패턴은 시스템의 서로 다른 상태를 런타임 플래그나 enum이 아니라 타입으로 인코딩하는 디자인 패턴입니다. 이를 통해 컴파일러가 상태 전이를 강제하고, 컴파일 타임에 잘못된 동작을 막을 수 있습니다. 타입의 상태에 따라 호출할 수 있는 함수가 달라지므로 개발자 경험도 좋아집니다.
+타입 상태(Type State) 패턴은 시스템의 서로 다른 상태를 런타임 플래그나 enum이 아니라 타입으로 인코딩하는 디자인 패턴입니다. 이를 통해 컴파일러가 상태 전이를 강제하고 컴파일 타임에 잘못된 동작을 막을 수 있습니다. 타입의 상태에 따라 호출할 수 있는 함수가 달라지므로 개발자 경험도 좋아집니다.
 
 > 잘못된 상태는 런타임 버그 대신 컴파일 에러가 됩니다.
 
@@ -1890,7 +1874,7 @@ impl Builder<Set, Set> {
 }
 ```
 
-일반적인 빌더보다 다소 장황하지만, 이렇게 하면 필수 필드가 모두 존재함을 보장할 수 있습니다(참고로 이메일은 최종 빌더에만 있는 선택적 필드입니다).
+일반적인 빌더보다 다소 장황하지만 이렇게 하면 필수 필드가 모두 존재함을 보장할 수 있습니다(참고로 이메일은 최종 빌더에만 있는 선택적 필드입니다).
 
 #### 사용법:
 ```rust
@@ -1972,8 +1956,7 @@ impl Client<Connected> {
 * PhantomData는 초보자에게 직관적이지 않고 다소 편법처럼 느껴질 수 있습니다.
 
 > 영리해 보이려고가 아니라, 버그를 줄이거나 안전성을 높이거나 로직을 단순화할 수 있을 때 이 패턴을 사용하세요.
-# Chapter 8 - 주석과 문서화 
-
+# Chapter 8 - 주석과 문서화
 
 ## 주석과 문서화: 차이점 알기
 
@@ -2046,7 +2029,6 @@ PR을 넘어서까지 남아야 할 내용이라면 다음 중 하나에 넣으�
 * 타입, 문서 주석, 예제, 코드 블록을 더 깔끔한 함수로 바꾸는 방식으로 코드로 문서화하기.
 * 변경 사항을 설명하고 다루는 테스트 추가하기.
 
-
 ## 주석 대신 코드로 표현하기
 
 주석으로 길게 설명한 블록 대신, 로직을 이름이 잘 지어진 헬퍼 함수로 나누세요:
@@ -2078,7 +2060,6 @@ fn save_auth_user(&self) -> Result<PathBuf, MyError> {
     }
 }
 ```
-
 
 ## `TODO`는 이슈로 만들기
 
@@ -2130,7 +2111,7 @@ fn square(x: impl ToInt) -> u128 { ... }
 
 Rust의 문서화: 방법, 시기, 이유
 
-Rust는 rustdoc을 통한 일급 문서화 도구를 제공하므로, 코드 문서화는 관용적이고 유지보수하기 좋은 Rust 코드를 작성하는 핵심 요소입니다. 문서화에 도움이 되는 문서 전용 린트로는 다음과 같은 것들이 있습니다:
+Rust는 rustdoc을 통한 일급 문서화 도구를 제공하므로 코드 문서화는 관용적이고 유지보수하기 좋은 Rust 코드를 작성하는 핵심 요소입니다. 문서화에 도움이 되는 문서 전용 린트로는 다음과 같은 것들이 있습니다:
 
 | 린트      	| 설명                               	|
 |--------------	|-------------------------------------------	|
@@ -2140,7 +2121,6 @@ Rust는 rustdoc을 통한 일급 문서화 도구를 제공하므로, 코드 문
 | [missing_panics_doc](https://rust-lang.github.io/rust-clippy/master/#missing_panics_doc)   	| 함수가 패닉할 수 있는데 문서에 `# Panics` 섹션이 없으면 경고                    	|
 | [missing_errors_doc](https://rust-lang.github.io/rust-clippy/master/#missing_errors_doc)   	| 함수가 `Result`를 반환하는데 `Err` 조건을 설명하는 `# Errors` 섹션이 없으면 경고                    	|
 | [missing_safety_doc](https://rust-lang.github.io/rust-clippy/master/#missing_safety_doc)   	| 공개 함수에 보이는 unsafe 블록이 있는데 문서에 `# Safety` 섹션이 없으면 경고                    	|
-
 
 `///`와 `//!`의 차이
 
@@ -2182,7 +2162,7 @@ pub fn add(a: i32, b: i32) -> i32 {
 
 ### `//!` 모듈/크레이트 수준 문서화
 
-모듈이나 크레이트의 목적을 문서화하고 싶을 때는 `//!`를 사용하세요. `lib.rs`나 `mod.rs` 파일 최상단에 두며, 예를 들어 `engine/mod.rs`에서는 다음과 같이 작성합니다:
+모듈이나 크레이트의 목적을 문서화하고 싶을 때는 `//!`를 사용하세요. `lib.rs`나 `mod.rs` 파일 최상단에 두며 예를 들어 `engine/mod.rs`에서는 다음과 같이 작성합니다:
 ```rust
 //! This module implements a custom chess engine.
 //! 
@@ -2233,13 +2213,13 @@ pub fn add(a: i32, b: i32) -> i32 {
 
 * ✅ 예제를 넉넉히 사용하세요 — 테스트 케이스를 겸합니다.
 * ✅ 형식보다는 명확성을 우선하세요 — 기계가 아니라 사람을 위한 것입니다.
-* ✅ 사용법 설명에는 문서 주석을 선호하고, 구현 세부 사항은 필요하면 코드 주석으로 남기세요.
+* ✅ 사용법 설명에는 문서 주석을 선호하고 구현 세부 사항은 필요하면 코드 주석으로 남기세요.
 * ✅ `cargo doc --open`으로 출력 결과를 자주 확인하세요.
 * ✅ 전체 문서 범위를 강제하고 싶다면 최상위 모듈에 `#![deny(missing_docs)]`와 관련 문서 린트를 추가하세요.
 
-# Chapter 9 - 포인터 이해하기 
+# Chapter 9 - 포인터 이해하기
 
-많은 고수준 언어는 메모리 관리를 숨기며, 할당·힙·스택·소유권·라이프타임을 고민하지 않고 값 전달(데이터 복사)이나 참조 전달(공유 데이터에 대한 참조)로 처리한다. 이 모든 것은 가비지 컬렉터나 VM에 위임된다. 이 주제에 대한 몇 가지 언어 간 비교는 다음과 같다:
+많은 고수준 언어는 메모리 관리를 숨기며 할당·힙·스택·소유권·라이프타임을 고민하지 않고 값 전달(데이터 복사)이나 참조 전달(공유 데이터에 대한 참조)로 처리한다. 이 모든 것은 가비지 컬렉터나 VM에 위임된다. 이 주제에 대한 몇 가지 언어 간 비교는 다음과 같다:
 
 ## 📌 언어별 비교
 
@@ -2274,7 +2254,7 @@ Rust는 `Send`와 `Sync` 트레이트를 사용해 포인터를 추적한다:
 | `Mutex<T>`       	| 독점 접근을 제공하는 스레드 안전 내부 가변성                                    	| 예                                  	| 공유 가변, 스레드 사용 |
 | `RwLock<T>`      	| 스레드 안전한 공유 읽기 접근 또는 독점적 쓰기 접근                              	| 예                                  	| 공유 가변, 스레드 사용 |
 | `OnceCell<T>`    	| 단일 스레드용 일회 초기화 컨테이너 (단 한 번의 내부 가변성)                       	| 아니요, Sync 아님                         	| 간단한 지연 값 초기화 |
-| `LazyCell<T>`    	| 초기화용 함수 클로저를 호출하는 `OnceCell<T>`의 지연 버전 	                       	| 아니요, Sync 아님                         	| 복잡한 지연 값 초기화 
+| `LazyCell<T>`    	| 초기화용 함수 클로저를 호출하는 `OnceCell<T>`의 지연 버전 	                       	| 아니요, Sync 아님                         	| 복잡한 지연 값 초기화
 | `OnceLock<T>`    	| `OnceCell<T>`의 스레드 안전 버전                                            	| 예                                  	| 멀티스레드 단일 초기화 |
 | `LazyLock<T>`    	| `LazyCell<T>`의 스레드 안전 버전                                             	| 예                                  	| 멀티스레드 복잡 초기화	|
 | `*const T/*mut T` 	| 원시 포인터                                                                 	| 아니요, 사용자가 직접 안전성을 보장해야 함 	| 원시 메모리 / FFI |
@@ -2339,7 +2319,7 @@ pub enum MySubBoxedEnum<T> {
 
 ### [`RefCell<T>`](https://doc.rust-lang.org/std/cell/struct.RefCell.html) - 런타임 검사 내부 가변성
 
-공유 접근과 데이터 변경이 모두 필요할 때 사용하며, 빌림 규칙을 런타임에 강제한다. 패닉이 발생할 수 있다.
+공유 접근과 데이터 변경이 모두 필요할 때 사용하며 빌림 규칙을 런타임에 강제한다. 패닉이 발생할 수 있다.
 
 ```rust
 use std::cell::RefCell;
@@ -2362,7 +2342,7 @@ let mutable = x.borrow_mut();
 
 ### [`Cell<T>`](https://doc.rust-lang.org/std/cell/struct.Cell.html) - Copy 전용 내부 가변성
 
-`RefCell`의 빠르고 안전한 버전 격이지만, `Copy` 트레이트를 구현한 타입에만 사용할 수 있다:
+`RefCell`의 빠르고 안전한 버전 격이지만 `Copy` 트레이트를 구현한 타입에만 사용할 수 있다:
 
 ```rust
 use std::cell::Cell;
@@ -2394,8 +2374,7 @@ assert_eq!(my_struct.special_field.get(), new_value);
 
 ### [`RwLock<T>`](https://doc.rust-lang.org/std/sync/struct.RwLock.html) - 스레드 안전 가변성
 
-`Mutex`와 비슷하지만, 여러 스레드의 읽기 또는 단일 스레드의 쓰기를 허용한다. 보통 RwLock에 대한 공유 접근을 허용하기 위해 `Arc`로 감싼다.
-
+`Mutex`와 비슷하지만 여러 스레드의 읽기 또는 단일 스레드의 쓰기를 허용한다. 보통 RwLock에 대한 공유 접근을 허용하기 위해 `Arc`로 감싼다.
 
 ### [`*const T/*mut T`](https://doc.rust-lang.org/std/primitive.pointer.html) - 원시 포인터
 
@@ -2477,7 +2456,7 @@ assert_eq!(
 
 ### [`LazyLock`](https://doc.rust-lang.org/std/sync/struct.LazyLock.html) - 스레드 안전 `LazyCell`
 
-`OnceLock`과 비슷하지만, static 값의 초기화가 조금 더 복잡한 경우에 사용한다.
+`OnceLock`과 비슷하지만 static 값의 초기화가 조금 더 복잡한 경우에 사용한다.
 
 ```rust
 use std::sync::LazyLock;
@@ -2497,11 +2476,11 @@ let _ = &*CONFIG;
 - [Mara Bos - Rust Atomics and Locks](https://marabos.nl/atomics/)
 - [Semicolon video on pointers](https://www.youtube.com/watch?v=Ag_6Q44PBNs)
 
-# 마무리 
+# 마무리
 
-* Rust는 실수를 막아주지 않지만, 실수를 일찍 발견하기 쉽게 만들어준다.
+* Rust는 실수를 막아주지 않지만 실수를 일찍 발견하기 쉽게 만들어준다.
 * 컴파일러는 적이 아니라 강력한 도구이다. 가장 친한 친구라고 생각하라.
-* 계속 학습하라. 새로운 Rust 버전마다 주목할 만한 흥미로운 기능이 있고, 에디션이 바뀔 때마다 큰 개선이 이루어진다.
+* 계속 학습하라. 새로운 Rust 버전마다 주목할 만한 흥미로운 기능이 있고 에디션이 바뀔 때마다 큰 개선이 이루어진다.
 * 새 버전 소식은 [Rust 블로그](https://blog.rust-lang.org/)에서 확인하라.
 * [Rust 공식 API 가이드라인](https://rust-lang.github.io/api-guidelines/about.html)
 * [Rust Analyzer 스타일 가이드](https://rust-analyzer.github.io/book/contributing/style.html)
@@ -2513,14 +2492,14 @@ let _ = &*CONFIG;
 # 부록 A. 예제 코드 전문
 
 `examples/` 아래 3개 예제의 전체 소스를 이 책에 그대로 싣는다.
-`cargo test --workspace --all-features` 대상이며, 본문 Chapter 7 · Chapter 9에서 인용된다.
+`cargo test --workspace --all-features` 대상이며 본문 Chapter 7 · Chapter 9에서 인용된다.
 
 ## `examples/simple-type-state`
 
 `File<FileNotOpened>` → `File<FileOpened>` 타입 상태 예제이다. 본문 Chapter 7 - 타입 상태 패턴(Type State Pattern)에서 인용한다.
 
 ```toml
-## examples/simple-type-state/Cargo.toml
+# examples/simple-type-state/Cargo.toml
 [package]
 name = "simple-type-state"
 version = "0.1.0"
@@ -2586,7 +2565,7 @@ fn main() {
 ```
 
 ```text
-## examples/simple-type-state/hello.txt
+# examples/simple-type-state/hello.txt
 hello world!
 ```
 
@@ -2595,7 +2574,7 @@ hello world!
 필수 필드(`name`, `age`)를 컴파일 타임에 강제하는 빌더 예제이다. 본문 Chapter 7 - 타입 상태 패턴(Type State Pattern)에서 인용한다.
 
 ```toml
-## examples/type-state-builder/Cargo.toml
+# examples/type-state-builder/Cargo.toml
 [package]
 name = "type-state-builder"
 version = "0.1.0"
@@ -2698,7 +2677,7 @@ fn main() {
 `OnceCell` + `Rc` 공유 설정 예제이다. 본문 Chapter 9 - 포인터 이해하기에서 인용한다.
 
 ```toml
-## examples/once_cell/Cargo.toml
+# examples/once_cell/Cargo.toml
 [package]
 name = "once_cell"
 version = "0.1.0"
@@ -2738,6 +2717,4 @@ fn main() {
     println!("CHild 2: {child_2:?}");
 }
 ```
-
-
 

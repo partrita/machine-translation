@@ -37,7 +37,7 @@
 > - 파이썬 프로그램은 어떻게 실행하는가?
 >
 
-이 실습에서는 파이썬을 실행하기 위해 [JupyterLab][jupyterlab] 환경에서 동작하는 [Jupyter Notebook][jupyter]을 사용한다. Jupyter 노트북은 코드를 대화형으로 실행하고, 분석 결과와 시각화 차트를 즉시 확인하며 공유할 수 있어 데이터 과학 분야에서 널리 쓰인다.
+이 실습에서는 파이썬을 실행하기 위해 [JupyterLab][jupyterlab] 환경에서 동작하는 [Jupyter Notebook][jupyter]을 사용한다. Jupyter 노트북은 코드를 대화형으로 실행하고 분석 결과와 시각화 차트를 즉시 확인하며 공유할 수 있어 데이터 과학 분야에서 널리 쓰인다.
 
 코드를 작성하고 실행하는 방법은 다양하다. 소프트웨어 개발자들은 주로 [PyCharm](https://www.jetbrains.com/pycharm/)이나 [Visual Studio Code](https://code.visualstudio.com/) 같은 통합 개발 환경(IDE), 또는 Vim이나 Emacs 같은 텍스트 편집기를 사용한다. 이 경우 코드를 파일로 저장한 뒤 터미널(명령줄)이나 IDE 내에서 실행한다. 반면 Jupyter 노트북은 웹 브라우저 안에서 코드 작성과 실행, 결과 확인을 한 번에 처리할 수 있다.
 
@@ -56,7 +56,7 @@ JupyterLab은 [Project Jupyter][jupyter]에서 개발한 웹 기반 차세대 �
 
 JupyterLab은 Anaconda 파이썬 배포판에 기본 포함되어 있다. 아직 설치하지 않았다면 [설정 안내](https://swcarpentry.github.io/python-novice-gapminder/setup.html)를 참고하여 설치한다.
 
-본 실습에서는 로컬 컴퓨터에서 JupyterLab 서버를 직접 구동하므로, 최초 설치 이후에는 인터넷 연결 없이도 동작한다.
+본 실습에서는 로컬 컴퓨터에서 JupyterLab 서버를 직접 구동하므로 최초 설치 이후에는 인터넷 연결 없이도 동작한다.
 
 - 로컬 기기에서 JupyterLab 서버를 실행한다.
 - 웹 브라우저가 localhost URL로 서버에 연결된다.
@@ -163,7 +163,7 @@ JupyterLab의 모든 기본 기능을 제어한다:
 
 - Launcher 탭의 *Notebook* 항목에서 **Python 3** 아이콘을 클릭한다 (또는 `File -> New -> Notebook`).
 - 노트북 파일은 `.ipynb`(Interactive Python Notebook) 확장자로 저장된다.
-- 노트북은 내부적으로 JSON 형식으로 저장되며, 코드, 텍스트(마크다운), 실행 결과, 차트 이미지가 하나의 파일에 통합 보관된다.
+- 노트북은 내부적으로 JSON 형식으로 저장되며 코드, 텍스트(마크다운), 실행 결과, 차트 이미지가 하나의 파일에 통합 보관된다.
 
 <p align="center">
  <img alt="Jupyter 노트북 화면 예시" src="images/0_jupyterlab_notebook_screenshot.jpg" width="750"/>
@@ -362,20 +362,20 @@ first_name = 'Ahmed'
 ## `print()` 함수로 값 출력하기
 
 - `print()` 함수는 전달받은 값을 화면에 출력한다.
-- 함수를 실행하는 것을 **호출(call)**이라 하고, 괄호 안에 넘겨주는 값을 **인수(argument)**라고 한다.
+- 함수를 실행하는 것을 **호출(call)**이라 하고 괄호 안에 넘겨주는 값을 **인수(argument)**라고 한다.
 
 ```python
 print(first_name, 'is', age, 'years old')
 ```
 
-- `print()`는 여러 인수를 쉼표로 구분해 전달받으면 공백을 사이에 두고 출력하며, 끝에 줄바꿈을 자동으로 추가한다.
+- `print()`는 여러 인수를 쉼표로 구분해 전달받으면 공백을 사이에 두고 출력하며 끝에 줄바꿈을 자동으로 추가한다.
 
 변수는 사용 전에 먼저 정의되어야 한다
 
 - 정의되지 않은 변수를 참조하거나 오타를 내면 `NameError`가 발생한다.
 
 ```python
-## print(last_name)  # NameError: name 'last_name' is not defined
+# print(last_name)  # NameError: name 'last_name' is not defined
 ```
 
 **[참고]**
@@ -408,7 +408,7 @@ print(atom_name[0])  # 'h'
 ## 슬라이싱(Slicing): 부분 문자열 추출
 
 - 문자열의 일부 구간을 잘라낸 것을 **부분 문자열(substring)**이라 한다.
-- `[start:stop]` 구문으로 슬라이싱하며, `start`부터 `stop` **직전(stop-1)**까지의 문자를 반환한다.
+- `[start:stop]` 구문으로 슬라이싱하며 `start`부터 `stop` **직전(stop-1)**까지의 문자를 반환한다.
 - 슬라이싱은 원본 문자열을 변경하지 않고 새로운 복사본 문자열을 생성한다.
 
 ```python
@@ -429,10 +429,10 @@ print(len('helium'))  # 6
 - 문법적으로 유효하더라도 의미 없는 변수명보다는 의도가 분명한 이름을 사용해야 협업과 유지보수가 수월하다.
 
 ```python
-## 피해야 할 예
+# 피해야 할 예
 flabadab = 42
 
-## 권장하는 예
+# 권장하는 예
 age = 42
 ```
 
@@ -535,11 +535,11 @@ print(type(fitness))     # <class 'str'>
 
 ## 타입에 따른 연산 제한
 
-- 각 연산자는 데이터 타입에 따라 다르게 동작하며, 서로 호환되지 않는 타입끼리 연산하면 오류가 발생한다.
+- 각 연산자는 데이터 타입에 따라 다르게 동작하며 서로 호환되지 않는 타입끼리 연산하면 오류가 발생한다.
 
 ```python
 print(5 - 3)
-## print('hello' - 'h')  # TypeError: unsupported operand type(s) for -: 'str' and 'str'
+# print('hello' - 'h')  # TypeError: unsupported operand type(s) for -: 'str' and 'str'
 ```
 
 ## 문자열의 연결과 반복
@@ -555,16 +555,16 @@ print('=' * 10)
 
 ## `len()`과 숫자 데이터
 
-- `len()` 함수는 문자열이나 리스트 같은 컬렉션의 길이를 반환하며, 단일 숫자(`int`, `float`)에는 사용할 수 없다.
+- `len()` 함수는 문자열이나 리스트 같은 컬렉션의 길이를 반환하며 단일 숫자(`int`, `float`)에는 사용할 수 없다.
 
 ```python
 print(len(full_name))
-## print(len(52))  # TypeError: object of type 'int' has no len()
+# print(len(52))  # TypeError: object of type 'int' has no len()
 ```
 
 ## 명시적 타입 변환 (Type Casting)
 
-- 숫자와 문자열을 직접 더하면 `TypeError`가 발생하므로, `int()`, `float()`, `str()` 함수로 타입을 직접 맞춰 주어야 한다.
+- 숫자와 문자열을 직접 더하면 `TypeError`가 발생하므로 `int()`, `float()`, `str()` 함수로 타입을 직접 맞춰 주어야 한다.
 
 ```python
 print(1 + int('2'))   # 3 (정수 연산)
@@ -697,7 +697,7 @@ print(round(3.712, 1))  # 3.7
 
 ## 메서드(Method)와 메서드 체이닝
 
-- 객체에 종속된 함수를 **메서드(Method)**라 부르며, `객체.메서드명()`으로 호출한다.
+- 객체에 종속된 함수를 **메서드(Method)**라 부르며 `객체.메서드명()`으로 호출한다.
 - 메서드의 실행 결과에 또 다른 메서드를 연달아 호출하는 것을 **메서드 체이닝(Method Chaining)**이라 한다.
 
 ```python
@@ -721,9 +721,9 @@ help(round)
 - **런타임 오류 (Runtime Error):** 문법은 맞지만 실행 도중 발생하는 오류이다 (예: 정의되지 않은 변수를 참조하는 `NameError`, 0으로 나누는 `ZeroDivisionError`).
 
 ```python
-## name = 'Feng  # SyntaxError: unterminated string literal
+# name = 'Feng  # SyntaxError: unterminated string literal
 age = 53
-## print(aeg)    # NameError: name 'aeg' is not defined
+# print(aeg)    # NameError: name 'aeg' is not defined
 ```
 
 ## 코딩 문제 해결과 AI 활용 가이드
@@ -816,7 +816,7 @@ age = 53
 
 ## 모듈 임포트 (`import`)
 
-- `import 모듈명`으로 라이브러리를 불러오며, `모듈명.기능명` 형식으로 호출한다.
+- `import 모듈명`으로 라이브러리를 불러오며 `모듈명.기능명` 형식으로 호출한다.
 
 ```python
 import math
@@ -1008,10 +1008,10 @@ print(data_oceania_country.describe())
 import pandas as pd
 data = pd.read_csv('data/gapminder_gdp_europe.csv', index_col='country')
 
-## 위치 기반 선택 (0번째 행, 0번째 열)
+# 위치 기반 선택 (0번째 행, 0번째 열)
 print(data.iloc[0, 0])
 
-## 레이블 기반 선택 ('Albania' 행, 'gdpPercap_1952' 열)
+# 레이블 기반 선택 ('Albania' 행, 'gdpPercap_1952' 열)
 print(data.loc["Albania", "gdpPercap_1952"])
 ```
 
@@ -1021,10 +1021,10 @@ print(data.loc["Albania", "gdpPercap_1952"])
 - `loc` 슬라이싱은 **끝 레이블을 포함**한다는 점에 유의한다 (`iloc`은 끝 인덱스를 제외).
 
 ```python
-## 'Albania' 행의 모든 열 선택
+# 'Albania' 행의 모든 열 선택
 print(data.loc["Albania", :])
 
-## 'Italy'부터 'Poland'까지, 1962년부터 1972년까지 슬라이싱
+# 'Italy'부터 'Poland'까지, 1962년부터 1972년까지 슬라이싱
 subset = data.loc['Italy':'Poland', 'gdpPercap_1962':'gdpPercap_1972']
 print(subset)
 ```
@@ -1044,7 +1044,7 @@ print(subset[mask])
 - `groupby()` 메서드를 사용하면 특정 기준에 따라 데이터를 그룹으로 분할하고 집계 통계량을 계산할 수 있다.
 
 ```python
-## 유럽 전체 평균보다 높은지 여부를 기준으로 그룹화
+# 유럽 전체 평균보다 높은지 여부를 기준으로 그룹화
 mask_higher = data > data.mean()
 wealth_score = mask_higher.aggregate('sum', axis=1) / len(data.columns)
 print(data.groupby(wealth_score).sum())
@@ -1146,11 +1146,11 @@ import pandas as pd
 
 data = pd.read_csv('data/gapminder_gdp_oceania.csv', index_col='country')
 
-## 열 이름에서 접두어 제거 후 정수형 연도로 변환
+# 열 이름에서 접두어 제거 후 정수형 연도로 변환
 years = data.columns.str.replace('gdpPercap_', '')
 data.columns = years.astype(int)
 
-## 호주(Australia) 데이터 그래프 출력
+# 호주(Australia) 데이터 그래프 출력
 data.loc['Australia'].plot()
 ```
 
@@ -1314,7 +1314,7 @@ print(primes)  # [2, 3, 5, 7]
 
 ```python
 element = 'carbon'
-## element[0] = 'C'  # TypeError: 'str' object does not support item assignment
+# element[0] = 'C'  # TypeError: 'str' object does not support item assignment
 ```
 
 **[중요] 연습 문제**
@@ -1383,7 +1383,7 @@ element = 'carbon'
 ## `for` 루프의 기본 문법
 
 - `for` 루프는 시퀀스(리스트, 문자열 등)의 각 항목을 하나씩 꺼내어 지정된 명령을 반복 실행한다.
-- 첫 줄은 콜론(`:`)으로 끝나며, 반복 실행할 본문 코드는 반드시 **들여쓰기(Indentation)**해야 한다.
+- 첫 줄은 콜론(`:`)으로 끝나며 반복 실행할 본문 코드는 반드시 **들여쓰기(Indentation)**해야 한다.
 
 ```python
 for number in [2, 3, 5]:
@@ -1418,7 +1418,7 @@ for i in range(3):
 - 반복문을 돌며 합계, 개수, 문자열 등을 누적하여 하나의 결과를 만드는 패턴이다.
 
 ```python
-## 1부터 10까지의 합 구하기
+# 1부터 10까지의 합 구하기
 total = 0
 for number in range(1, 11):
     total = total + number
@@ -1499,7 +1499,7 @@ else:
     print(mass, 'is small')
 ```
 
-- 조건식은 위에서 아래로 순서대로 평가되며, **처음으로 참(True)이 되는 블록 하나만 실행**하고 조건문을 빠져나온다.
+- 조건식은 위에서 아래로 순서대로 평가되며 **처음으로 참(True)이 되는 블록 하나만 실행**하고 조건문을 빠져나온다.
 - 어떤 조건도 만족하지 않을 경우 `else` 블록이 실행된다.
 
 ## 루프 내부의 조건문
@@ -1755,7 +1755,7 @@ for filename in glob.glob('data/gapminder_gdp_*.csv'):
 
 ## 함수 정의와 호출
 
-- `def 함수명(매개변수):` 형식으로 선언하며, 본문은 들여쓰기한다.
+- `def 함수명(매개변수):` 형식으로 선언하며 본문은 들여쓰기한다.
 - `return` 문으로 실행 결과를 호출자에게 반환한다. `return`이 없으면 자동으로 `None`이 반환된다.
 
 ```python
@@ -1773,10 +1773,10 @@ def print_date(year, month, day):
     joined = f"{year}/{month}/{day}"
     print(joined)
 
-## 위치 인수 (Positional Arguments)
+# 위치 인수 (Positional Arguments)
 print_date(1871, 3, 19)
 
-## 키워드 인수 (Keyword Arguments)
+# 키워드 인수 (Keyword Arguments)
 print_date(month=3, day=19, year=1871)
 ```
 
@@ -1909,7 +1909,7 @@ def adjust(t):
     return temperature
 
 print(adjust(20))
-## print(temperature)  # NameError: name 'temperature' is not defined
+# print(temperature)  # NameError: name 'temperature' is not defined
 ```
 
 ## 에러 트레이스백(Traceback) 분석 요령
@@ -1931,7 +1931,7 @@ print(adjust(20))
 >     return min(max(0, value), limit)
 >
 > print(clip(120))
-> ## print(value)
+> # print(value)
 > ```
 >
 > **[주의] 해답**
@@ -2070,7 +2070,7 @@ help(average)
 > - 본 워크숍 이후 추가 학습을 위해 어떤 리소스를 참고해야 하는가?
 >
 
-> "글쓰기는 당신의 생각이 얼마나 엉성한지 보여주는 자연의 방식이다." 
+> "글쓰기는 당신의 생각이 얼마나 엉성한지 보여주는 자연의 방식이다."
 > — 레슬리 램포트 (Leslie Lamport)
 
 프로그래밍 역시 생각을 컴퓨터가 이해할 수 있는 명확한 단계로 표현하는 훈련 과정이다.
