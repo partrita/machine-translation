@@ -1,8 +1,3 @@
----
-title: "2권: 대사냥 (The Great Hunt)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 로버트 조던의 《대사냥》
 

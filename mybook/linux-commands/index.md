@@ -1,8 +1,3 @@
----
-title: "기초 리눅스 명령어"
-author: "Bobby Iliev"
-lang: ko
----
 
 # 리눅스 명령어
 

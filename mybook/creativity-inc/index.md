@@ -1,9 +1,3 @@
----
-title: "창의성을 지휘하라 (Creativity, Inc.)"
-author: "에드 캣멀 / 에이미 월리스 (Ed Catmull / Amy Wallace)"
-subtitle: "진정한 영감을 가로막는 보이지 않는 힘들을 극복하는 법"
-lang: ko
----
 
 # 들어가며: 잃어버린 것과 찾은 것
 

@@ -1,10 +1,3 @@
----
-engine: markdown
-title: "파이썬 데이터 분석 및 시각화 실습"
-author: "Allen Lee, Carpentry Instructors"
-date: "2026-08-15"
-lang: ko
----
 # 소개
 
 [![Create a Slack Account with us](https://img.shields.io/badge/Create_Slack_Account-The_Carpentries-071159.svg)](https://slack-invite.carpentries.org/)

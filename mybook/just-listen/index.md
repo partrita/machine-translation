@@ -1,9 +1,3 @@
----
-title: "그냥 들어라"
-subtitle: "누구에게나 통하는 대화의 비밀"
-author: "마크 굴스톤(Mark Goulston)"
-lang: ko
----
 # 그냥 들어라
 
 ## 섹션 I

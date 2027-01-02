@@ -1,16 +1,3 @@
----
-title: "Rust 기반 TUI 개발 완벽 가이드"
-subtitle: "Ratatui 아키텍처, 위젯, 비동기 실전 앱 구축까지"
-author: "Taeyoon Kim"
-date: "2025-11-11"
-format:
-  html:
-    toc: true
-    toc-depth: 2
-    code-fold: true
-    code-copy: true
-lang: ko
----
 ## 이 책을 읽는 방법
 
 이 책은 Ratatui 문서를 그대로 옮긴 레퍼런스가 아니라, 직접 만들면서 배우는 순서로 다시 엮은 학습서입니다. 처음부터 끝까지 읽는 책이 아니라, 2부의 튜토리얼을 따라 앱을 하나씩 완성해 가고, 필요할 때 부록을 사전처럼 꺼내 보는 구성입니다.
@@ -98,7 +85,7 @@ crossterm = "0.29"
 ratatui = "0.30.2"
 ```
 
-Ratatui 0.30.2는 기본적으로 Crossterm 0.29를 사용하므로 두 버전이 일치합니다. 애플리케이션에서 직접 선언하는 Crossterm 의존성은 항상 Ratatui가 선택하는 메이저 버전과 동일하게 유지해야 합니다. 카고는 호환되지 않는 두 Crossterm 버전을 하나의 애플리케이션으로 함께 컴파일할 수 있지만, 각각의 이벤트 타입과 터미널 상태가 분리되어 버립니다. 이전 버전을 선택해야 한다면 먼저 [Crossterm 버전 호환성](#crossterm-version-compatibility)을 확인하세요.
+Ratatui 0.30.2는 기본적으로 Crossterm 0.29를 사용하므로 두 버전이 일치합니다. 애플리케이션에서 직접 선언하는 Crossterm 의존성은 항상 Ratatui가 선택하는 메이저 버전과 동일하게 유지해야 합니다. 카고는 호환되지 않는 두 Crossterm 버전을 하나의 애플리케이션으로 함께 컴파일할 수 있지만, 각각의 이벤트 타입과 터미널 상태가 분리되어 버립니다. 이전 버전을 선택해야 한다면 먼저 Crossterm 버전 호환성을 확인하세요.
 
 기본적으로 `ratatui`는 `crossterm` 기능을 활성화하지만, 기본 기능을 비활성화하고 알맞은 기능 플래그를 켬으로써 `termion`, `termwiz`, `termina`를 대안으로 사용할 수도 있습니다. 자세한 내용은 백엔드(Backend) 섹션을 참조하세요.
 
@@ -170,7 +157,7 @@ termina = "0.3"
 
 ## 백엔드 선택
 
-대부분의 경우 기본 제공되는 `crossterm` 백엔드가 가장 적합한 선택입니다. 자세한 내용은 [백엔드 선택](#appendix-concepts) 문서를 참조하세요. 필요에 따라 termion, termwiz, termina로 변경할 수도 있습니다.
+대부분의 경우 기본 제공되는 `crossterm` 백엔드가 가장 적합한 선택입니다. 자세한 내용은 백엔드 선택 문서를 참조하세요. 필요에 따라 termion, termwiz, termina로 변경할 수도 있습니다.
 
 | 기능 플래그(Feature) | 기본 활성화 | 선택되는 터미널 백엔드 |
 | ---------------- | ------- | ----------------------------------------------------- |
@@ -363,7 +350,7 @@ cargo run
 
 `ratatui::run`이 터미널을 책임집니다. 이 함수가 진입 시 대체 화면(alternate screen)으로 전환하고, 원시 모드(raw mode)를 켜고, 클로저가 끝나면(에러로 끝나더라도) 원래 상태로 복원합니다. 그래서 `main`에는 초기화 코드가 한 줄도 없습니다. 예전 예제에서 보던 `enable_raw_mode`, `execute!(stdout, EnterAlternateScreen)` 조합은 이제 직접 쓸 일이 거의 없습니다.
 
-`terminal.draw`는 한 프레임을 통째로 그립니다. 클로저 안에서 위젯을 버퍼에 배치하면, 클로저가 끝나는 순간 Ratatui가 이전 프레임과의 차이만 계산해 터미널로 보냅니다. DOM을 유지하지 않고 매번 처음부터 그리는 방식이라 즉시 모드(immediate mode) 렌더링이라고 부릅니다. 자세한 내부 동작은 [부록 A의 렌더링 파이프라인](#appendix-concepts)에서 다룹니다.
+`terminal.draw`는 한 프레임을 통째로 그립니다. 클로저 안에서 위젯을 버퍼에 배치하면, 클로저가 끝나는 순간 Ratatui가 이전 프레임과의 차이만 계산해 터미널로 보냅니다. DOM을 유지하지 않고 매번 처음부터 그리는 방식이라 즉시 모드(immediate mode) 렌더링이라고 부릅니다. 자세한 내부 동작은 부록 A의 렌더링 파이프라인에서 다룹니다.
 
 `frame.area()`가 캔버스입니다. 화면 전체를 나타내는 `Rect`이고, 여기에 위젯을 그립니다. 창 크기를 바꾸면 다음 `draw` 호출에서 `area`가 달라지므로, 좌표를 상수로 박아 두면 안 됩니다.
 
@@ -575,7 +562,7 @@ cargo run
 
 ### 다음 단계
 
-축하합니다! 이제 정상적으로 동작하는 Ratatui 애플리케이션을 완성했습니다. 이어지는 [동기식 카운터 앱(Counter App)](#tutorial-counter) 튜토리얼에서는 템플릿 없이 애플리케이션 상태, 명시적인 키 이벤트 처리, 렌더링 테스트를 직접 구현해 봅니다.
+축하합니다! 이제 정상적으로 동작하는 Ratatui 애플리케이션을 완성했습니다. 이어지는 동기식 카운터 앱(Counter App) 튜토리얼에서는 템플릿 없이 애플리케이션 상태, 명시적인 키 이벤트 처리, 렌더링 테스트를 직접 구현해 봅니다.
 
 ### 스스로 해보기
 
@@ -745,7 +732,7 @@ impl App {
 
 #### 프레임 렌더링
 
-UI를 렌더링하기 위해 애플리케이션은 `Frame`을 인자로 받는 클로저와 함께 `Terminal::draw()`를 호출합니다. `Frame`에서 가장 중요한 메서드는 `Paragraph`, `List` 등과 같이 [`Widget` 트레이트](#appendix-concepts)를 구현한 모든 타입을 렌더링하는 `render_widget()`입니다. 렌더링 관련 코드를 한곳에 모아 체계적으로 관리하기 위해 `App` 구조체에 `Widget` 트레이트를 직접 구현하겠습니다. 이렇게 하면 `Terminal::draw`에 전달되는 클로저 안에서 앱 인스턴스를 전달하여 `Frame::render_widget()`을 바로 호출할 수 있습니다.
+UI를 렌더링하기 위해 애플리케이션은 `Frame`을 인자로 받는 클로저와 함께 `Terminal::draw()`를 호출합니다. `Frame`에서 가장 중요한 메서드는 `Paragraph`, `List` 등과 같이 `Widget` 트레이트를 구현한 모든 타입을 렌더링하는 `render_widget()`입니다. 렌더링 관련 코드를 한곳에 모아 체계적으로 관리하기 위해 `App` 구조체에 `Widget` 트레이트를 직접 구현하겠습니다. 이렇게 하면 `Terminal::draw`에 전달되는 클로저 안에서 앱 인스턴스를 전달하여 `Frame::render_widget()`을 바로 호출할 수 있습니다.
 
 먼저 새로운 `impl Widget for &App` 블록을 추가합니다. 렌더 함수는 상태를 전혀 변경하지 않으며, `draw` 호출 이후에도 앱 인스턴스를 계속 사용할 수 있어야 하므로 `App` 타입의 참조자(`&App`)에 트레이트를 구현합니다. 렌더 함수는 제목, 하단 안내 문구, 테두리를 가진 블록을 생성합니다. 그리고 블록 내부에는 애플리케이션의 상태(`App`의 counter 필드 값)를 표시하는 `Paragraph` 위젯을 렌더링합니다. 블록과 문단 위젯은 전달된 전체 영역을 차지하게 됩니다.
 
@@ -791,7 +778,7 @@ impl App {
 
 **[참고]**
 >
-> `Terminal::draw()` 메서드에 전달되는 클로저는 전체 UI를 한 번에 렌더링해야 합니다. 애플리케이션의 메인 루프를 한 번 순회할 때마다 draw 메서드는 단 한 번만 호출해야 합니다. [자세한 내용은 FAQ를 참조하세요.](/faq/)
+> `Terminal::draw()` 메서드에 전달되는 클로저는 전체 UI를 한 번에 렌더링해야 합니다. 애플리케이션의 메인 루프를 한 번 순회할 때마다 draw 메서드는 단 한 번만 호출해야 합니다. [자세한 내용은 FAQ를 참조하세요.](https://ratatui.rs/faq/)
 >
 
 #### UI 출력 테스트
@@ -1189,7 +1176,7 @@ macOS/Linux 콘솔에서는 `reset` 명령을 실행하여 깨진 화면 상태�
 > <https://github.com/ratatui/ratatui-website/tree/main/code/tutorials/counter-app-error-handling>.
 >
 
-이전 섹션에서는 사용자가 왼쪽 및 오른쪽 방향키를 눌러 카운터 값을 제어하는 [기본 카운터 앱](#tutorial-counter)을 만들었습니다. 이번 튜토리얼에서는 해당 코드에서 출발하여 에러 및 패닉 핸들링 기능을 추가해 봅니다.
+이전 섹션에서는 사용자가 왼쪽 및 오른쪽 방향키를 눌러 카운터 값을 제어하는 기본 카운터 앱을 만들었습니다. 이번 튜토리얼에서는 해당 코드에서 출발하여 에러 및 패닉 핸들링 기능을 추가해 봅니다.
 
 기본 카운터 앱을 마쳤던 시점의 코드를 간단히 상기해 보겠습니다.
 
@@ -1894,7 +1881,7 @@ cargo add anyhow
 > }
 > ```
 >
-> `color_eyre`는 다양한 종류의 에러를 알록달록하고 일관되며 보기 좋게 포맷팅해 주는 에러 리포트 핸들러입니다. color-eyre로 패닉 훅을 설정하는 방법은 [해당 섹션](/recipes/apps/panic-hooks/)을 참조하세요.
+> `color_eyre`는 다양한 종류의 에러를 알록달록하고 일관되며 보기 좋게 포맷팅해 주는 에러 리포트 핸들러입니다. color-eyre로 패닉 훅을 설정하는 방법은 [해당 섹션](https://ratatui.rs/recipes/apps/panic-hooks/)을 참조하세요.
 >
 
 이제 애플리케이션 리팩터링을 시작할 준비가 되었습니다.
@@ -2159,13 +2146,13 @@ pub fn update(app: &mut App, key_event: KeyEvent) {
 }
 ```
 
-여기서는 `key_event.kind`가 `KeyEventKind::Press`인지 검사할 필요가 없습니다. [event.rs](#tutorial-async)에서 이미 해당 검사를 수행하여 채널에는 `KeyEventKind::Press` 이벤트만 전송하기 때문입니다.
+여기서는 `key_event.kind`가 `KeyEventKind::Press`인지 검사할 필요가 없습니다. event.rs에서 이미 해당 검사를 수행하여 채널에는 `KeyEventKind::Press` 이벤트만 전송하기 때문입니다.
 
 **[참고] 과제**
 >
 > 연습 과제로, 이 앱을 "엘름 아키텍처(The Elm Architecture)" 원칙에 따라 리팩터링해 볼 수 있을까요?
 >
-> 참고 자료로 [엘름 아키텍처 개념 페이지](#appendix-concepts)를 살펴보세요.
+> 참고 자료로 엘름 아키텍처 개념 페이지를 살펴보세요.
 >
 
 ##### event.rs
@@ -2398,7 +2385,7 @@ let (sender, receiver) = mpsc::channel();
 
 이를 통해 `sender`와 `receiver` 쌍이 생성됩니다. `sender`는 이벤트를 채널로 전송할 때 사용하고, `receiver`는 전송된 이벤트를 읽어 들일 때 사용합니다.
 
-여기서는 `std::thread::spawn`을 통해 운영체제 스레드를 직접 생성하여 사용하고 있습니다. 이 스레드는 백그라운드에서 상시 실행되면서 터미널 입력을 폴링하고 채널을 통해 메인 애플리케이션 루프로 전달하는 역할을 전담합니다. 이후 [비동기 카운터 튜토리얼](#tutorial-async)에서는 OS 스레드 대신 `tokio::task::spawn`을 활용하는 비동기 태스크 방식으로 전환해 볼 것입니다.
+여기서는 `std::thread::spawn`을 통해 운영체제 스레드를 직접 생성하여 사용하고 있습니다. 이 스레드는 백그라운드에서 상시 실행되면서 터미널 입력을 폴링하고 채널을 통해 메인 애플리케이션 루프로 전달하는 역할을 전담합니다. 이후 비동기 카운터 튜토리얼에서는 OS 스레드 대신 `tokio::task::spawn`을 활용하는 비동기 태스크 방식으로 전환해 볼 것입니다.
 
 백그라운드 스레드 내부에서는 `event::poll(timeout)`을 통해 주기적으로 이벤트를 확인합니다. 처리 가능한 이벤트가 감지되면 이를 즉시 읽어 송신 채널로 전달합니다. 이때 키 누름, 마우스 조작, 창 크기 변경 이벤트뿐만 아니라 일정한 주기마다 발생하는 타이머 틱(`Tick`) 이벤트도 함께 처리합니다.
 
@@ -3456,7 +3443,7 @@ async fn main() -> Result<()> {
 > 커맨드(Command) 패턴은 "메서드 호출 자체를 일급 객체로 실체화(reified method call)"하여 전달·보관·스케줄링할 수 있게 만드는 디자인 패턴입니다. 이 패턴에 대한 깊이 있는 설명은 로버트 나이스트롬의 [게임 프로그래밍 패턴 (Game Programming Patterns)](http://gameprogrammingpatterns.com/command.html)에서 확인하실 수 있습니다.
 >
 
-이 개념에 대한 자세한 내용은 공식 문서의 [Elm 아키텍처 (The Elm Architecture)](#appendix-concepts) 절에서도 살펴보실 수 있습니다.
+이 개념에 대한 자세한 내용은 공식 문서의 Elm 아키텍처 (The Elm Architecture) 절에서도 살펴보실 수 있습니다.
 
 앞서 다룬 JSON 에디터 튜토리얼에서 배운 열거형(enum)을 활용하여 카운터 애플리케이션을 `Action` 중심 구조로 리팩터링해 보겠습니다. 핵심 아이디어는 애플리케이션이 취할 수 있는 모든 의도된 동작을 `Action` 열거형의 배리언트로 명확하게 정의하는 것입니다.
 
@@ -4059,7 +4046,7 @@ pub enum Event {
 
 개인적으로 선호하는 또 다른 방법은 `EventHandler` 구조체와 `Terminal` 기능을 하나로 통합하는 것입니다. 이를 위해 기존의 `EventHandler` 구조체 이름을 `Tui` 구조체로 변경하겠습니다. 또한 애플리케이션의 기능을 더욱 확장하기 위해 몇 가지 `Event` 배리언트를 추가하겠습니다.
 
-다음은 업데이트된 `Tui` 구조체의 핵심 코드 일부입니다. 코드 블록 오른쪽 상단의 "숨겨진 줄 표시(Show hidden lines)" 버튼을 클릭하거나 본서의 [터미널 및 이벤트 핸들러 레시피](/recipes/apps/terminal-and-event-handler/) 절에서 이 구조체의 전체 코드를 확인하실 수 있습니다.
+다음은 업데이트된 `Tui` 구조체의 핵심 코드 일부입니다. 코드 블록 오른쪽 상단의 "숨겨진 줄 표시(Show hidden lines)" 버튼을 클릭하거나 본서의 [터미널 및 이벤트 핸들러 레시피](https://ratatui.rs/recipes/apps/terminal-and-event-handler/) 절에서 이 구조체의 전체 코드를 확인하실 수 있습니다.
 
 여기서 주목해야 할 핵심은 `tokio::select!`를 통해 폴링할 수 있는 `tick_interval`, `render_interval`, 그리고 `reader` 스트림을 생성한다는 점입니다. 이를 통해 키 입력을 기다리는 동안에도 일정한 주기마다 `Event::Tick`과 `Event::Render`가 계속해서 전송됩니다.
 
@@ -4224,7 +4211,7 @@ async fn main() -> Result<()> {
 
 지금까지 Ratatui를 사용하여 `async` 비동기 애플리케이션을 구축하는 기본 프레임워크를 살펴보았습니다. 구체적으로는 `tokio`와 `crossterm`의 비동기 기능을 활용하여 `Render` 배리언트를 포함하는 `Event` 및 `Action` 열거형을 만드는 방법을 배웠습니다. 또한 `tokio` 채널을 사용하여 도메인 고유의 비동기 작업을 병행 실행하기 위해 `Action`을 전달하는 방법도 확인했습니다.
 
-공식 문서에는 [`컴포넌트 기반 아키텍처 (Component-based Architecture)`](#appendix-concepts) 설정을 다루는 템플릿에 관한 추가 정보가 수록되어 있습니다.
+공식 문서에는 `컴포넌트 기반 아키텍처 (Component-based Architecture)` 설정을 다루는 템플릿에 관한 추가 정보가 수록되어 있습니다.
 
 ### 스스로 해보기
 
@@ -4278,7 +4265,7 @@ src
 
 #### main.rs 구조
 
-많은 Ratatui 애플리케이션에서 `main` 파일은 시작/종료 루프와 때에 따라 이벤트 핸들링을 담당하는 진입점 역할을 합니다. 이벤트를 처리하는 다양한 방법은 [이벤트 핸들링 (Event Handling)](#appendix-concepts) 문서를 참조하세요.
+많은 Ratatui 애플리케이션에서 `main` 파일은 시작/종료 루프와 때에 따라 이벤트 핸들링을 담당하는 진입점 역할을 합니다. 이벤트를 처리하는 다양한 방법은 이벤트 핸들링 (Event Handling) 문서를 참조하세요.
 
 이 애플리케이션의 `main` 함수에서는 초기화 단계를 실행하고 메인 루프를 시작합니다. 또한 메인 루프의 제어 로직과 이벤트 핸들링 역시 이 파일에 함께 작성할 것입니다.
 
@@ -4329,7 +4316,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 애플리케이션 실행 후 복원 단계
 
-`ratatui` 애플리케이션은 [실행 전 상용구](#애플리케이션-실행-전-준비-단계)를 통해 사용자의 터미널 상태를 변경했기 때문에, 애플리케이션이 종료될 때 변경 사항을 취소하고 터미널을 진입 전 원래 상태로 되돌려 놓아야 합니다.
+`ratatui` 애플리케이션은 실행 전 상용구를 통해 사용자의 터미널 상태를 변경했기 때문에, 애플리케이션이 종료될 때 변경 사항을 취소하고 터미널을 진입 전 원래 상태로 되돌려 놓아야 합니다.
 
 이 복원 함수들은 대부분 앞서 실행했던 설정 함수의 반대 동작을 수행합니다.
 
@@ -4723,7 +4710,7 @@ if let Event::Key(key) = event::read()? {
 이 구조체는 모든 "영속(persistent)" 데이터를 포함하며, 애플리케이션의 현재 상태를 파악해야 하는 모든 함수에 전달됩니다.
 
 <!--
-    (다른 상태 모델을 살펴보려면 [애플리케이션 패턴 개념](#appendix-concepts)을 참고하세요)
+    (다른 상태 모델을 살펴보려면 애플리케이션 패턴 개념을 참고하세요)
 -->
 
 ### 애플리케이션 모드
@@ -4856,7 +4843,7 @@ impl App {
 
 <!-- prettier-ignore -->
 
-[^note2]: ratatui에서는 매 프레임마다 UI를 새로 그립니다. 자세한 내용은 [렌더링(Rendering) 섹션](#appendix-concepts)을 참조하세요.
+[^note2]: ratatui에서는 매 프레임마다 UI를 새로 그립니다. 자세한 내용은 렌더링(Rendering) 섹션을 참조하세요.
 
 #### ui.rs 화면 구성
 
@@ -4892,7 +4879,7 @@ impl App {
 
 **[팁]**
 >
-> 레이아웃과 제약 조건(Constraints)을 더 자세히 알아보려면 [레이아웃(Layout)](#appendix-concepts) 개념 페이지를 참조하세요.
+> 레이아웃과 제약 조건(Constraints)을 더 자세히 알아보려면 레이아웃(Layout) 개념 페이지를 참조하세요.
 >
 
 위의 예제 코드는 다음과 같이 말로 풀어 설명할 수 있습니다:
@@ -4982,7 +4969,7 @@ fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
 
 ### 타이틀
 
-타이틀은 모든 애플리케이션에서 중요한 요소입니다. 사용자가 무엇을 할 수 있고 현재 어디에 위치해 있는지 이해하는 데 도움을 줍니다. 타이틀을 만들기 위해 텍스트 전용 표시에 사용되는 `Paragraph` 위젯을 사용할 것이며, 테두리가 활성화된 `Block`을 전달하여 `Paragraph` 주위에 테두리를 두르도록 설정합니다. `Block`과 `Paragraph`에 대한 자세한 내용은 [Block 레시피](/recipes/widgets/block/) 및 [Paragraph 레시피](/recipes/widgets/paragraph/)를 참조하세요.
+타이틀은 모든 애플리케이션에서 중요한 요소입니다. 사용자가 무엇을 할 수 있고 현재 어디에 위치해 있는지 이해하는 데 도움을 줍니다. 타이틀을 만들기 위해 텍스트 전용 표시에 사용되는 `Paragraph` 위젯을 사용할 것이며, 테두리가 활성화된 `Block`을 전달하여 `Paragraph` 주위에 테두리를 두르도록 설정합니다. `Block`과 `Paragraph`에 대한 자세한 내용은 [Block 레시피](https://ratatui.rs/recipes/widgets/block/) 및 [Paragraph 레시피](https://ratatui.rs/recipes/widgets/paragraph/)를 참조하세요.
 
 ```rust
     let title_block = Block::default()
@@ -4998,7 +4985,7 @@ fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
     frame.render_widget(title, chunks[0]);
 ```
 
-이 코드에서 먼저 모든 테두리가 켜진 기본 스타일의 `Block`을 생성합니다. 다음으로 녹색 스타일이 적용된 "Create New Json" 텍스트를 가진 단락(Paragraph) 위젯을 생성합니다. 단락 위젯 생성에 대한 자세한 내용은 [Paragraph 레시피](/recipes/widgets/paragraph/)를, 텍스트 스타일링에 대한 내용은 [텍스트 스타일 레시피](/recipes/render/style-text/)를 참고하세요. 마지막으로 `Frame`의 `render_widget`을 호출하여 렌더링할 위젯과 배치될 위치 및 크기를 나타내는 `Rect`를 전달합니다. (모든 위젯은 이러한 방식으로 그려집니다.)
+이 코드에서 먼저 모든 테두리가 켜진 기본 스타일의 `Block`을 생성합니다. 다음으로 녹색 스타일이 적용된 "Create New Json" 텍스트를 가진 단락(Paragraph) 위젯을 생성합니다. 단락 위젯 생성에 대한 자세한 내용은 [Paragraph 레시피](https://ratatui.rs/recipes/widgets/paragraph/)를, 텍스트 스타일링에 대한 내용은 [텍스트 스타일 레시피](https://ratatui.rs/recipes/render/style-text/)를 참고하세요. 마지막으로 `Frame`의 `render_widget`을 호출하여 렌더링할 위젯과 배치될 위치 및 크기를 나타내는 `Rect`를 전달합니다. (모든 위젯은 이러한 방식으로 그려집니다.)
 
 ### 기존 키-값 쌍 목록
 
@@ -5019,7 +5006,7 @@ fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
     frame.render_widget(list, chunks[1]);
 ```
 
-Line, Span 및 Style에 대한 자세한 내용은 [텍스트 표시 레시피](/recipes/render/display-text/)를 참조하세요.
+Line, Span 및 Style에 대한 자세한 내용은 [텍스트 표시 레시피](https://ratatui.rs/recipes/render/display-text/)를 참조하세요.
 
 이 함수 부분에서는 `ListItem`의 벡터를 생성하고, 스타일과 서식이 지정된 키-값 쌍으로 채웁니다. 마지막으로 `List` 위젯을 생성하여 렌더링합니다.
 
@@ -5211,7 +5198,7 @@ Line, Span 및 Style에 대한 자세한 내용은 [텍스트 표시 레시피](
 
 #### 결론 및 확장 방향
 
-이 튜토리얼로 `ratatui` 프로그램의 기본적인 동작 흐름을 이해하셨길 바랍니다. 그러나 이는 `ratatui` 애플리케이션을 작성하는 _수많은 방법 중 하나_일 뿐입니다. `ratatui`는 다른 UI 프레임워크에 비해 상대적으로 저수준(low-level)이므로 거의 모든 애플리케이션 아키텍처 모델을 구현할 수 있습니다. [개념: 애플리케이션 패턴](#appendix-concepts)에서 다양한 패턴을 살펴보고, 여러분의 애플리케이션에 가장 적합한 모델에 관한 영감을 얻어보세요.
+이 튜토리얼로 `ratatui` 프로그램의 기본적인 동작 흐름을 이해하셨길 바랍니다. 그러나 이는 `ratatui` 애플리케이션을 작성하는 _수많은 방법 중 하나_일 뿐입니다. `ratatui`는 다른 UI 프레임워크에 비해 상대적으로 저수준(low-level)이므로 거의 모든 애플리케이션 아키텍처 모델을 구현할 수 있습니다. 개념: 애플리케이션 패턴에서 다양한 패턴을 살펴보고, 여러분의 애플리케이션에 가장 적합한 모델에 관한 영감을 얻어보세요.
 
 ### 완성된 파일
 
@@ -7662,7 +7649,7 @@ Ratatui에서 `Cell` 구조체는 화면에 렌더링되는 가장 작은 기본
 
 **[참고]**
 >
-> 셀의 문자열 콘텐츠 내에 포함된 색상 및 스타일 관련 ANSI 이스케이프 시퀀스는 렌더링되지 않습니다. 스타일 정보는 셀 내에 별도로 분리되어 저장되기 때문입니다. 텍스트에 ANSI 스타일 정보가 포함되어 있다면, 렌더링하기 전에 [`ansi-to-tui`](https://crates.io/crates/ansi-to-tui) 크레이트를 사용하여 `Text` 값으로 변환하는 것을 고려해 보세요. 텍스트 관련 Ratatui 기능과 텍스트 표시에 대한 자세한 내용은 [여기](/recipes/render/display-text/)에서 확인할 수 있습니다.
+> 셀의 문자열 콘텐츠 내에 포함된 색상 및 스타일 관련 ANSI 이스케이프 시퀀스는 렌더링되지 않습니다. 스타일 정보는 셀 내에 별도로 분리되어 저장되기 때문입니다. 텍스트에 ANSI 스타일 정보가 포함되어 있다면, 렌더링하기 전에 [`ansi-to-tui`](https://crates.io/crates/ansi-to-tui) 크레이트를 사용하여 `Text` 값으로 변환하는 것을 고려해 보세요. 텍스트 관련 Ratatui 기능과 텍스트 표시에 대한 자세한 내용은 [여기](https://ratatui.rs/recipes/render/display-text/)에서 확인할 수 있습니다.
 >
 
 ## 화면 출력 플러시 (`flush()`)
@@ -8031,7 +8018,7 @@ CSS와 유사한 flexbox/grid 알고리즘으로 사각형들을 배치하기 �
 
 ## 참고 자료
 
-- [FAQ: 버퍼 유효 범위를 벗어난 셀 접근](#appendix-release-faq)
+- FAQ: 버퍼 유효 범위를 벗어난 셀 접근
 
 
 ## 위젯 시스템과 상태 저장
@@ -8042,24 +8029,24 @@ Ratatui에서 UI 컴포넌트는 `Widget`과 `StatefulWidget` 트레이트를 �
 
 Ratatui는 신속하게 UI를 구축할 수 있도록 매우 다양한 내장 위젯을 제공합니다. 제공되는 위젯 목록은 다음과 같습니다:
 
-- [`Block`]|[`예제`](/examples/widgets/block): 테두리(border), 제목(title), 스타일 옵션을 제공하는 가장 기본적인 블록 위젯.
-- [`BarChart`]|[`예제`](/examples/widgets/barchart): 여러 데이터셋을 막대 그래프로 표시하며 그룹화 옵션을 지원합니다.
-- [`Calendar`]|[`예제`](/examples/widgets/calendar): 한 달 달력을 표시합니다.
-- [`Canvas`]|[`예제`](/examples/widgets/canvas): 그리기 전용 문자를 활용하여 임의의 도형이나 그래프를 그립니다.
-- [`Chart`]|[`예제`](/examples/widgets/chart): 여러 데이터셋을 선 그래프나 산점도(scatter graph)로 표시합니다.
+- [`Block`]|[`예제`](https://ratatui.rs/examples/widgets/block): 테두리(border), 제목(title), 스타일 옵션을 제공하는 가장 기본적인 블록 위젯.
+- [`BarChart`]|[`예제`](https://ratatui.rs/examples/widgets/barchart): 여러 데이터셋을 막대 그래프로 표시하며 그룹화 옵션을 지원합니다.
+- [`Calendar`]|[`예제`](https://ratatui.rs/examples/widgets/calendar): 한 달 달력을 표시합니다.
+- [`Canvas`]|[`예제`](https://ratatui.rs/examples/widgets/canvas): 그리기 전용 문자를 활용하여 임의의 도형이나 그래프를 그립니다.
+- [`Chart`]|[`예제`](https://ratatui.rs/examples/widgets/chart): 여러 데이터셋을 선 그래프나 산점도(scatter graph)로 표시합니다.
 - [`Clear`]: 점유한 영역을 깨끗이 지웁니다. 이전에 그려진 위젯 위에 새 위젯을 덮어 그릴 때 유용합니다.
-- [`Gauge`]|[`예제`](/examples/widgets/gauge): 블록 문자를 사용하여 진행률 퍼센티지를 표시합니다.
+- [`Gauge`]|[`예제`](https://ratatui.rs/examples/widgets/gauge): 블록 문자를 사용하여 진행률 퍼센티지를 표시합니다.
 - [`LineGauge`]: 진행률을 한 줄 라인 형태로 표시합니다.
-- [`List`]|[`예제`](/examples/widgets/list): 항목 목록을 표시하고 선택 기능을 지원합니다.
-- [`Paragraph`]|[`예제`](/examples/widgets/paragraph): 스타일 적용 및 줄바꿈을 지원하는 텍스트 단락을 표시합니다.
-- [`Scrollbar`]|[`예제`](/examples/widgets/scrollbar): 스크롤바를 표시합니다.
-- [`Sparkline`]|[`예제`](/examples/widgets/sparkline): 단일 데이터 세트를 스파크라인(미니 선 그래프)으로 표시합니다.
-- [`Table`]|[`예제`](/examples/widgets/table): 여러 행과 열을 격자 형태로 표시하며 행 선택을 지원합니다.
-- [`Tabs`]|[`예제`](/examples/widgets/tabs): 탭 바를 표시하고 탭 선택 기능을 지원합니다.
+- [`List`]|[`예제`](https://ratatui.rs/examples/widgets/list): 항목 목록을 표시하고 선택 기능을 지원합니다.
+- [`Paragraph`]|[`예제`](https://ratatui.rs/examples/widgets/paragraph): 스타일 적용 및 줄바꿈을 지원하는 텍스트 단락을 표시합니다.
+- [`Scrollbar`]|[`예제`](https://ratatui.rs/examples/widgets/scrollbar): 스크롤바를 표시합니다.
+- [`Sparkline`]|[`예제`](https://ratatui.rs/examples/widgets/sparkline): 단일 데이터 세트를 스파크라인(미니 선 그래프)으로 표시합니다.
+- [`Table`]|[`예제`](https://ratatui.rs/examples/widgets/table): 여러 행과 열을 격자 형태로 표시하며 행 선택을 지원합니다.
+- [`Tabs`]|[`예제`](https://ratatui.rs/examples/widgets/tabs): 탭 바를 표시하고 탭 선택 기능을 지원합니다.
 
 또한 [`String`], [`&str`], [`Span`], [`Line`], [`Text`] 역시 위젯으로 직접 사용할 수 있습니다 (다만 이를 직접 위젯으로 쓰기보다는 대개 `Paragraph`로 감싸서 사용하는 것이 일반적입니다).
 
-이들 위젯에 대한 자세한 정보는 [위젯 API 문서](https://docs.rs/ratatui/latest/ratatui/widgets/index.html)와 [위젯 쇼케이스](#appendix-ecosystem)에서 확인할 수 있습니다. 아울러 Ratatui와 함께 사용할 수 있는 다양한 서드파티 위젯들이 존재하며, 이는 [서드파티 위젯 쇼케이스](https://github.com/ratatui/ratatui-website/tree/main/code/showcase/widget-showcase-third-party)와 Awesome Ratatui 저장소에서 찾아볼 수 있습니다.
+이들 위젯에 대한 자세한 정보는 [위젯 API 문서](https://docs.rs/ratatui/latest/ratatui/widgets/index.html)와 위젯 쇼케이스에서 확인할 수 있습니다. 아울러 Ratatui와 함께 사용할 수 있는 다양한 서드파티 위젯들이 존재하며, 이는 [서드파티 위젯 쇼케이스](https://github.com/ratatui/ratatui-website/tree/main/code/showcase/widget-showcase-third-party)와 Awesome Ratatui 저장소에서 찾아볼 수 있습니다.
 
 ## 위젯 트레이트
 
@@ -8334,15 +8321,15 @@ Ratatui는 백엔드(backend)를 통해 터미널 에뮬레이터와 인터페�
 
 Ratatui는 다음 백엔드들을 지원합니다:
 
-- [`CrosstermBackend`] 및 `crossterm` 기능 플래그(기본 활성화됨)를 통한 Crossterm. 특정 버전 선택에 대한 자세한 내용은 아래의 [Crossterm 버전 호환성](#crossterm-version-compatibility)을 참조하세요.
+- [`CrosstermBackend`] 및 `crossterm` 기능 플래그(기본 활성화됨)를 통한 Crossterm. 특정 버전 선택에 대한 자세한 내용은 아래의 Crossterm 버전 호환성을 참조하세요.
 - [`TermionBackend`] 및 `termion` 기능 플래그를 통한 Termion.
 - [`TermwizBackend`] 및 `termwiz` 기능 플래그를 통한 Termwiz.
 - [`TerminaBackend`] 및 `termina` 기능 플래그를 통한 Termina.
 - 애플리케이션 UI의 단위 테스트에 유용한 [`TestBackend`].
 
-백엔드 선택에 대한 자세한 내용은 [비교 (Comparison)](./comparison/) 문서를 참조하세요.
+백엔드 선택에 대한 자세한 내용은 비교 (Comparison) 문서를 참조하세요.
 
-각 백엔드는 [로우 모드 (Raw Mode)](./raw-mode/)(터미널의 입출력 처리 방식을 변경), 셸 명령이 사용하는 버퍼와 별도의 버퍼에 렌더링할 수 있게 해주는 [대체 화면 (Alternate Screen)](./alternate-screen/), 그리고 애플리케이션이 마우스 이벤트를 캡처할 수 있도록 하는 [마우스 캡처 (Mouse Capture)](./mouse-capture/)를 지원합니다.
+각 백엔드는 로우 모드 (Raw Mode)(터미널의 입출력 처리 방식을 변경), 셸 명령이 사용하는 버퍼와 별도의 버퍼에 렌더링할 수 있게 해주는 대체 화면 (Alternate Screen), 그리고 애플리케이션이 마우스 이벤트를 캡처할 수 있도록 하는 마우스 캡처 (Mouse Capture)를 지원합니다.
 
 ## Crossterm 버전 호환성
 
@@ -8572,9 +8559,9 @@ Ratatui 앱의 규모가 커짐에 따라 유지보수성을 극대화하기 위
 
 이 페이지에서는 애플리케이션에 적용할 수 있는 여러 패턴을 다루며, 이러한 패턴들을 더 심도 있게 탐구하는 다음 글들의 상위 개요 역할을 합니다.
 
-- [엘름 아키텍처 (The Elm Architecture)](./the-elm-architecture/)
-- [컴포넌트 아키텍처 (Component Architecture)](./component-architecture/)
-- [플럭스 아키텍처 (Flux Architecture)](./flux-architecture/)
+- 엘름 아키텍처 (The Elm Architecture)
+- 컴포넌트 아키텍처 (Component Architecture)
+- 플럭스 아키텍처 (Flux Architecture)
 
 ### 컴포넌트 아키텍처
 
@@ -8589,7 +8576,7 @@ TUI를 구성하는 데 있어 보다 객체 지향적인 접근 방식에 관�
 
 - <https://github.com/ratatui/templates/tree/main/component>
 
-앞선 섹션에서 이미 [TEA](../the-elm-architecture/)를 다루었습니다. `Component` 아키텍처는 조금 더 객체 지향적이고 트레이트 기반의 접근 방식을 취합니다.
+앞선 섹션에서 이미 TEA를 다루었습니다. `Component` 아키텍처는 조금 더 객체 지향적이고 트레이트 기반의 접근 방식을 취합니다.
 
 각 컴포넌트는 자체 상태, 이벤트 핸들러 및 렌더링 로직을 캡슐화합니다.
 
@@ -8910,7 +8897,7 @@ fn view(model: &mut Model, f: &mut Frame) {
 
 이 주기가 계속 반복되면서 사용자의 상호작용에 맞춰 TUI가 항상 최신 상태를 유지하게 됩니다.
 
-이해를 돕기 위해, 앞서 살펴본 [카운터 앱](#tutorial-counter)을 TEA 패턴으로 리팩터링한 전체 예제를 살펴보겠습니다.
+이해를 돕기 위해, 앞서 살펴본 카운터 앱을 TEA 패턴으로 리팩터링한 전체 예제를 살펴보겠습니다.
 
 기존 코드와의 주목할 만한 차이점은 애플리케이션 상태를 담는 `Model` 구조체와 애플리케이션이 취할 수 있는 다양한 액션을 정의하는 `Message` 열거형을 사용한다는 점입니다.
 
@@ -9221,7 +9208,7 @@ ratatui = { version = "0.30", default-features = false }
 
 2. 대상 플랫폼에서 동작하는 백엔드를 선택합니다.
 
-기본 내장 백엔드들은 `std`에 의존하므로, `no_std` 타깃에서는 `ratatui::backend::Backend`를 구현한 커스텀 백엔드나 [`mousefood`](/ecosystem/mousefood/) 🧀 와 같은 서드파티 옵션을 사용해야 합니다.
+기본 내장 백엔드들은 `std`에 의존하므로, `no_std` 타깃에서는 `ratatui::backend::Backend`를 구현한 커스텀 백엔드나 [`mousefood`](https://ratatui.rs/ecosystem/mousefood/) 🧀 와 같은 서드파티 옵션을 사용해야 합니다.
 
 3. `no_std` 빌드를 검사할 때는 `no_std` 타깃을 지정하여 컴파일합니다.
 
@@ -14354,7 +14341,7 @@ pub fn initialize_panic_handler() {
 }
 ```
 
-개인적으로는 패닉 핸들러에서도 [`Tui`](../terminal-and-event-handler/) 구조체를 재사용하는 방식을 선호합니다. 이렇게 하면 향후 `crossterm`에서 `termion`으로 전환하더라도 프로젝트 내에서 리팩터링해야 할 곳이 하나 줄어들기 때문입니다.
+개인적으로는 패닉 핸들러에서도 `Tui` 구조체를 재사용하는 방식을 선호합니다. 이렇게 하면 향후 `crossterm`에서 `termion`으로 전환하더라도 프로젝트 내에서 리팩터링해야 할 곳이 하나 줄어들기 때문입니다.
 
 다음은 기본적으로 더 보기 좋은 백트레이스를 제공하기 위해 [`better_panic`](https://docs.rs/better-panic/latest/better_panic/)과 [`libc`](https://docs.rs/libc/latest/libc/)를 함께 사용하는 `initialize_panic_handler()`의 예시입니다.
 
@@ -14504,7 +14491,7 @@ backtrace = """
 cargo add color-eyre human-panic libc better-panic strip-ansi-escapes
 ```
 
-다음은 프로젝트에 바로 적용할 수 있는 패닉 핸들러 초기화 코드입니다(터미널 종료 처리에 [`Tui`](./terminal-and-event-handler/) 구조체를 사용하는 경우).
+다음은 프로젝트에 바로 적용할 수 있는 패닉 핸들러 초기화 코드입니다(터미널 종료 처리에 `Tui` 구조체를 사용하는 경우).
 
 ```rust
 pub fn initialize_panic_handler() -> Result<()> {
@@ -14821,7 +14808,7 @@ impl Drop for Tui {
 >
 > 왜 `stderr`를 사용할까요?
 >
-> 자세한 내용은 [FAQ](/faq/#should-i-use-stdout-or-stderr)를 참조하세요.
+> 자세한 내용은 [FAQ](https://ratatui.rs/faq/#should-i-use-stdout-or-stderr)를 참조하세요.
 >
 
 이제 다음과 같은 방식으로 깔끔하게 애플리케이션 실행 루프를 작성할 수 있습니다:
@@ -14960,7 +14947,7 @@ macro_rules! trace_dbg {
 
 로그 레벨은 `${YOUR_CRATE_NAME}_LOGLEVEL` 환경 변수로 조정할 수 있습니다(지정하지 않을 경우 기본값은 `${CARGO_CRATE_NAME}=info`).
 
-또한 로그 파일의 저장 경로는 환경 변수에 따라 유연하게 결정됩니다. 자세한 내용은 [XDG 디렉터리 관련 절](../config-directories/)을 참조하세요.
+또한 로그 파일의 저장 경로는 환경 변수에 따라 유연하게 결정됩니다. 자세한 내용은 XDG 디렉터리 관련 절을 참조하세요.
 
 **[팁]**
 >
@@ -15025,7 +15012,7 @@ Data directory: {data_dir_path}"
 }
 ```
 
-이 함수는 [XDG 디렉터리 관련 절](../config-directories/)에 정의된 `get_data_dir()` 및 `get_config_dir()` 도우미 함수를 호출합니다.
+이 함수는 XDG 디렉터리 관련 절에 정의된 `get_data_dir()` 및 `get_config_dir()` 도우미 함수를 호출합니다.
 
 또한 Git 커밋 해시를 가져오기 위해 `RATATUI_TEMPLATE_GIT_INFO` 환경 변수를 참조합니다. 이 환경 변수는 빌드 타임에 `build.rs` 스크립트를 통해 주입할 수 있습니다:
 
@@ -15112,7 +15099,7 @@ XDG Base Directory 명세는 사용자 파일의 저장 위치를 체계화하�
 
 3. 사용자가 환경 변수를 통해 임의의 위치를 지정할 수 있도록 오버라이드 기능을 열어둡니다. 이 방식은 격리된 테스트 환경이나 사용자 고유의 파일 구조를 지원할 때 매우 유용합니다.
 
-4. 설정 및 데이터 디렉터리의 위치를 사용자가 손쉽게 확인할 수 있도록 `--version` 실행 시 해당 경로를 출력해 주는 것이 좋습니다. 자세한 내용은 [명령줄 인자 파싱](../cli-arguments/) 절을 참조하세요.
+4. 설정 및 데이터 디렉터리의 위치를 사용자가 손쉽게 확인할 수 있도록 `--version` 실행 시 해당 경로를 출력해 주는 것이 좋습니다. 자세한 내용은 명령줄 인자 파싱 절을 참조하세요.
 
 다음은 `get_data_dir()` 및 `get_config_dir()` 함수의 구현 예제입니다:
 
@@ -16519,7 +16506,7 @@ cargo generate ratatui/templates
 
 **[참고]**
 >
-> 또 다른 대안적 시작 지점으로, 테마 지원과 맞춤 설정이 가능한 Ratatui용 컴포넌트를 제공하는 [ratcn](/ecosystem/ratcn/)을 확인해 보십시오.
+> 또 다른 대안적 시작 지점으로, 테마 지원과 맞춤 설정이 가능한 Ratatui용 컴포넌트를 제공하는 [ratcn](https://ratatui.rs/ecosystem/ratcn/)을 확인해 보십시오.
 >
 
 ## 사용법
@@ -19355,7 +19342,7 @@ impl Component for FpsCounter {
 
 ## 서드파티 위젯 안내
 
-커뮤니티가 개발한 다양한 외부 서드파티 위젯들은 이어지는 [서드파티 위젯 모음](../third-party-widgets) 절에서 자세히 소개합니다.
+커뮤니티가 개발한 다양한 외부 서드파티 위젯들은 이어지는 서드파티 위젯 모음 절에서 자세히 소개합니다.
 
 
 쇼케이스 등록에 기여하는 방법은 [쇼케이스 등록 가이드](https://ratatui.rs/recipes/apps/submitting-to-the-showcase/) 문서를 참고하세요.
@@ -19702,7 +19689,7 @@ AKHQ, Redpanda Console 또는 JetBrains IDE용 카프카 플러그인을 대체�
 
 **[참고]**
 >
-> FTL 웹사이트 역시 Ratatui([Ratzilla](/ecosystem/ratzilla) 활용)로 제작되었습니다.
+> FTL 웹사이트 역시 Ratatui([Ratzilla](https://ratatui.rs/ecosystem/ratzilla) 활용)로 제작되었습니다.
 >
 
 #### 설치 및 의존성 추가
@@ -19926,7 +19913,7 @@ Ratcn은 Ratatui를 위해 테마 변경이 가능한 버튼, 목록, 탭, 대�
 
 **[참고]**
 >
-> 또 다른 출발점을 원하신다면, 비동기 이벤트 처리와 예제 컴포넌트들이 포함된 체계적인 Ratatui 애플리케이션 구조를 제공하는 [Component Template](#appendix-templates)를 확인해 보세요.
+> 또 다른 출발점을 원하신다면, 비동기 이벤트 처리와 예제 컴포넌트들이 포함된 체계적인 Ratatui 애플리케이션 구조를 제공하는 Component Template를 확인해 보세요.
 >
 
 ### Ratzilla
@@ -19985,7 +19972,7 @@ Ratcn은 Ratatui를 위해 테마 변경이 가능한 버튼, 목록, 탭, 대�
 
 Ratatui 역대 최대 규모의 릴리스 중 하나인 Ratatui 0.30.0 소식을 발표하게 되어 매우 기쁩니다! 🐁🚀🌕
 
-이번 릴리스에서는 [크레이트 모듈화](#modularization)를 단행하고, 임베디드 타깃을 위한 완전한 [`no_std` 지원](#no_std-support)을 추가했으며, 새로운 [`ratatui::run()`](#execution) API를 도입했고, 주요 [위젯](#widgets) 및 [레이아웃](#layout) 기능을 대폭 개선했습니다. 이 모든 개선 사항은 더욱 강화된 [백엔드](#backend) 유연성과 스타일링 개선과 함께 제공됩니다.
+이번 릴리스에서는 크레이트 모듈화를 단행하고, 임베디드 타깃을 위한 완전한 `no_std` 지원을 추가했으며, 새로운 `ratatui::run()` API를 도입했고, 주요 위젯 및 레이아웃 기능을 대폭 개선했습니다. 이 모든 개선 사항은 더욱 강화된 백엔드 유연성과 스타일링 개선과 함께 제공됩니다.
 
 변경 사항 전체 목록은 [변경 로그(changelog)](https://github.com/ratatui/ratatui/blob/main/CHANGELOG.md)를 확인하세요. [이번 릴리스의 호환성을 깨는 변경 사항(breaking changes)](https://github.com/ratatui/ratatui/blob/main/BREAKING-CHANGES.md)도 함께 참고하세요.
 
@@ -20567,7 +20554,7 @@ let crossterm_color = crossterm::style::Color::Black;
 ratatui = { version = "0.30.0", features = ["crossterm_0_28"] } # 또는 "crossterm_0_29"
 ```
 
-의존성 그래프에 여러 Crossterm 메이저 버전이 포함되는 경우 위험 요소와 완화 조치는 [Crossterm 버전 호환성](#crossterm-version-compatibility) 문서를 참고하세요.
+의존성 그래프에 여러 Crossterm 메이저 버전이 포함되는 경우 위험 요소와 완화 조치는 Crossterm 버전 호환성 문서를 참고하세요.
 
 #### 백엔드 개선 사항
 
@@ -22403,7 +22390,7 @@ error[E0599]: no method named `is_key_press` found for enum `crossterm::event::E
 
 이러한 에러는 Ratatui가 컴파일될 때 사용한 Crossterm의 메이저 버전과 다른 의존성 라이브러리가 가져온 Crossterm 메이저 버전이 불일치할 때 발생합니다. Ratatui의 피처 플래그 설정을 통해 Ratatui가 내부적으로 사용할 Crossterm 메이저 버전을 명시적으로 선택함으로써 이러한 충돌을 해결할 수 있습니다.
 
-자세한 내용은 [Crossterm 버전 호환성](#crossterm-version-compatibility) 문서를 참조하세요.
+자세한 내용은 Crossterm 버전 호환성 문서를 참조하세요.
 
 ### tui.rs의 역사와 배경
 

@@ -1,8 +1,3 @@
----
-title: "약물 발견에서의 인공지능"
-author: "데이비드 서스턴"
-lang: ko
----
 # 약물 발견에서의 인공지능
 
 ## 소개
@@ -420,7 +415,7 @@ QSAR 모델 또는 임의의 다른 특성 모델과 같은 예측 모델의 생
 
 표 5.1 CP에서 사용되는 일반적인 용어.
 
-Term Definition Validity CPs are always valid provided that the randomness or exchange ability principles hold. In the case of regression, a CP is valid if the confidence level matches the fraction of instances whose true value lies within the predicted confidence region. For instance, at a confidence level of 80%, the confidence intervals would contain the true value in at least 80% of the cases. In classification tasks, CPs are valid in that the set of predicted classes for new instances will contain the true label in at least 80% of the cases. Efficiency In regression, the efficiency of a CP refers to the average size of the predicted confidence intervals. The tighter the intervals the more efficient a CP is. In the case of classification, efficiency refers to the fraction of single-class predictions that are correct. Confidence level (CL) The confidence level is defined by the modeler and refers to the minimum fraction of predictions whose true value will lie within the predicted confidence region, in the case of regression, and the fraction of instances whose true class will be among the set of predicted classes. Error rate The error rate refers to the fraction of instances whose true value lies outside the predicted confidence regions. If a CP is well-calibrated, the error rate should not be larger than 1-CL (see also [Figure 5.1](#fig1)). Non-conformity measure Function used to evaluate the relatedness or conformity of new instances to those used for model training.
+Term Definition Validity CPs are always valid provided that the randomness or exchange ability principles hold. In the case of regression, a CP is valid if the confidence level matches the fraction of instances whose true value lies within the predicted confidence region. For instance, at a confidence level of 80%, the confidence intervals would contain the true value in at least 80% of the cases. In classification tasks, CPs are valid in that the set of predicted classes for new instances will contain the true label in at least 80% of the cases. Efficiency In regression, the efficiency of a CP refers to the average size of the predicted confidence intervals. The tighter the intervals the more efficient a CP is. In the case of classification, efficiency refers to the fraction of single-class predictions that are correct. Confidence level (CL) The confidence level is defined by the modeler and refers to the minimum fraction of predictions whose true value will lie within the predicted confidence region, in the case of regression, and the fraction of instances whose true class will be among the set of predicted classes. Error rate The error rate refers to the fraction of instances whose true value lies outside the predicted confidence regions. If a CP is well-calibrated, the error rate should not be larger than 1-CL (see also Figure 5.1). Non-conformity measure Function used to evaluate the relatedness or conformity of new instances to those used for model training.
 
 표 5.2 CP가 구현된 시간 순서로 나열된 약물 발견 연구이다.
 

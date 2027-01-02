@@ -1,8 +1,3 @@
----
-title: "ADC 방법 및 프로토콜"
-author: "L. 네이선 튜미(L. Nathan Tumey)"
-lang: ko
----
 1장: 현재 ADC 발굴 및 개발 동향 개요
 
 저자: L. 네이선 튜미(L. Nathan Tumey)

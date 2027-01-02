@@ -1,9 +1,3 @@
----
-title: "실용주의 프로그래머"
-subtitle: "숙련으로 가는 여정, 20주년 기념판 (제2판)"
-author: "David Thomas, Andrew Hunt"
-lang: ko
----
 
 # 제2판 서문
 

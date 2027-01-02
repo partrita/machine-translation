@@ -1,10 +1,3 @@
----
-title: "Rust 프로그래밍 베스트 프랙티스"
-author: "Apollo GraphQL Rust Community"
-date: last-modified
-code-copy: true
-lang: ko
----
 이 문서는 원본 [저장소](https://github.com/apollographql/rust-best-practices) 전체를 하나로 묶은 합본이며, 다음 Rust 공식 가이드라인을 보완하는 자료다.
 
 - [Rust Official API Guidelines](https://rust-lang.github.io/api-guidelines/about.html)
@@ -94,7 +87,7 @@ let new_num = increment(num); // `num` still usable after this point
 * 모든 필드가 `Copy`를 구현할 때.
 * 구조체가 작을 때 — 메모리상 최대 2워드(많아야 3워드) 또는 24바이트까지 (1워드는 64비트/8바이트).
 * 소유권이 개입하지 않는 “단순 데이터 객체”일 때 (힙 할당 없음. 예: `Vec`나 `String`이 없는 경우).
-* ❗해당 타입이 `Iterator`를 함께 구현하지 않을 때. 모든 필드가 `Copy`라도 `Copy`와 `Iterator`를 같은 타입에 절대 함께 붙이지 마라 ([§1.5](#15-iterator-iter-vs-for) 참고).
+* ❗해당 타입이 `Iterator`를 함께 구현하지 않을 때. 모든 필드가 `Copy`라도 `Copy`와 `Iterator`를 같은 타입에 절대 함께 붙이지 마라 (§1.5 참고).
 
 ❗Rust 배열은 스택에 할당된다. 내부 타입이 `Copy`라면 복사될 수 있지만, 스택에 놓이는 만큼 스택 오버플로우가 쉽게 날 수 있다. 자세한 내용은 [Chapter 3 - Stack vs Heap](https://github.com/apollographql/rust-best-practices/blob/main/book/chapter_03.md#33-stack-vs-heap-be-size-smart)에서 다룬다.
 
@@ -589,7 +582,7 @@ group_imports = "StdExternalCrate"
 
 ## 함수를 분리해야 할 때 (그리고 하지 말아야 할 때)
 
-이 장([§1.6](#-breaking-up-long-functions-over-commenting-them))과 [Chapter 8](#sec-ch08)에서는 긴 함수를 나누고 서술형 주석을 네이밍된 헬퍼로 교체하라고 권한다. 이 조언은 네이밍과 명확성에 관한 것이지, 반복되는 줄을 모조리 찾아내라는 허락이 아니다. 분리에도 비용이 든다. 헬퍼가 하나 늘 때마다 간접 계층이 하나 늘고, 잘못 만든 추상화는 약간의 중복보다 제거하기 훨씬 어렵다.
+이 장(§1.6)과 [Chapter 8](#chapter-8---주석과-문서화)에서는 긴 함수를 나누고 서술형 주석을 네이밍된 헬퍼로 교체하라고 권한다. 이 조언은 네이밍과 명확성에 관한 것이지, 반복되는 줄을 모조리 찾아내라는 허락이 아니다. 분리에도 비용이 든다. 헬퍼가 하나 늘 때마다 간접 계층이 하나 늘고, 잘못 만든 추상화는 약간의 중복보다 제거하기 훨씬 어렵다.
 
 
 ### 📏 세 번의 법칙
@@ -653,14 +646,14 @@ fn is_retryable(status: StatusCode) -> bool {
 
 * 로직이 3군데 이상에 나타나고 *같은 결정*을 나타낼 때 (세 번의 법칙).
 * 이름이 코드만으로는 드러나지 않는 의미를 더해 줄 때 (`is_retryable`, `authorize`) — 코드를 그대로 읊는 게 아니라 (`add_one_to_counter`).
-* 따로 떼어내 테스트할 만한 단위가 될 때 ([§1.6](#-breaking-up-long-functions-over-commenting-them) 참고).
+* 따로 떼어내 테스트할 만한 단위가 될 때 (§1.6 참고).
 * 작고 정직한 시그니처 뒤에 진짜 복잡함을 숨길 때 — 인자는 적고, 플래그는 없이.
 
 ### ❌ 분리하지 말아야 할 때:
 
 * 1~2줄짜리가 3군데 미만에서 쓰일 때 — 헬퍼는 순수한 간접 계층일 뿐이다.
 * 호출 위치들이 *거의* 비슷해서 합치려면 플래그 인자나 추가 분기가 필요할 때.
-* 유일한 동기가 줄 수일 때. 단일 호출자 헬퍼는 코드를 옮기는 것만으로는 의미가 없다. *이름*이 의도를 밝혀 줄 때 ([§1.6](#-breaking-up-long-functions-over-commenting-them), [§8.5](#sec-ch08)) 비로소 값어치가 있다.
+* 유일한 동기가 줄 수일 때. 단일 호출자 헬퍼는 코드를 옮기는 것만으로는 의미가 없다. *이름*이 의도를 밝혀 줄 때 (§1.6, [§8.5](#chapter-8---주석과-문서화)) 비로소 값어치가 있다.
 * 미래의 추상화를 미리 짐작해서 만들 때. 세 번째 사용 사례가 실제 형태를 드러낼 때까지 기다려라.
 
 ### 🧫 테스트 코드: DRY보다 가독성
@@ -673,7 +666,7 @@ fn is_retryable(status: StatusCode) -> bool {
 
 어디까지 나눌지의 기준:
 
-* ✅ 셋업과 픽스처는 공유하라 — [Chapter 5](#sec-ch05)에서 권하듯 공유 셋업 함수나 `rstest` 케이스처럼. 테스트 서버를 두 번 만드는 건 지식이 아니라 상용구다.
+* ✅ 셋업과 픽스처는 공유하라 — [Chapter 5](#chapter-5---자동화-테스팅)에서 권하듯 공유 셋업 함수나 `rstest` 케이스처럼. 테스트 서버를 두 번 만드는 건 지식이 아니라 상용구다.
 * ❌ 각 테스트의 실행과 단언은 인라인으로 둬라, 여러 테스트에서 반복돼 보여도 그대로 둬라.
 
 
@@ -870,7 +863,7 @@ cargo flamegraph --example some_example --features some_features
 
 > 클론은 쌉니다... 문제가 생기기 전까지는요
 
-[빌림 우선, 클론은 나중에](#sec-ch01)와 [꼭 지켜야 할 주요 Clippy 린트](#sec-ch02)에서 클론의 영향과 관련 Clippy 린트 [`redundant_clone`](https://rust-lang.github.io/rust-clippy/master/#redundant_clone)을 언급했으니, 이번 절에서는 "언제 소유권을 넘길 것인가"를 조금 더 살펴보겠습니다.
+[빌림 우선, 클론은 나중에](#chapter-1---코딩-스타일과-관용구)와 [꼭 지켜야 할 주요 Clippy 린트](#꼭-지켜야-할-주요-clippy-린트)에서 클론의 영향과 관련 Clippy 린트 [`redundant_clone`](https://rust-lang.github.io/rust-clippy/master/#redundant_clone)을 언급했으니, 이번 절에서는 "언제 소유권을 넘길 것인가"를 조금 더 살펴보겠습니다.
 
 * 🚨 정말 클론이 필요하다면, 최대한 마지막 순간까지 미루세요.
 
@@ -1464,7 +1457,7 @@ mod unit_of_work_tests {
 
 ### 문서 테스트
 
-[5.2](#52-add-test-examples-to-your-docs)절에서 언급했듯이, 문서 테스트에는 해피 패스, 일반적인 공개 API 사용법, 그리고 문서화를 개선하는 더 강력한 어트리뷰트(코드 블록용 커스텀 CSS 등)를 담는 것이 좋습니다.
+5.2절에서 언급했듯이, 문서 테스트에는 해피 패스, 일반적인 공개 API 사용법, 그리고 문서화를 개선하는 더 강력한 어트리뷰트(코드 블록용 커스텀 CSS 등)를 담는 것이 좋습니다.
 
 ### 어트리뷰트:
 
@@ -1606,7 +1599,7 @@ Rust에서는 다형성 코드를 두 가지 방식으로 다룰 수 있습니�
 
 모든 프로그래밍 언어에는 개념의 중복을 효과적으로 다루기 위한 도구가 있습니다. Rust에서 그런 도구 중 하나가 제네릭입니다. 제네릭은 구체적인 타입이나 다른 속성을 대신하는 추상적인 대리자입니다. 컴파일하고 실행할 때 그 자리에 무엇이 들어갈지 모르더라도, 제네릭의 동작이나 다른 제네릭과의 관계를 표현할 수 있습니다.
 
-제네릭을 사용하면 함수 시그니처나 구조체 같은 항목에 대한 정의를 만들고, 이를 다양한 구체 타입에 재사용할 수 있습니다. 먼저 제네릭을 이용해 함수, 구조체, enum, 메서드를 정의하는 방법을 살펴보겠습니다. 제네릭은 타입 상태 패턴을 구현하거나 구조체의 기능을 특정 기대 타입으로 제한하는 데도 사용할 수 있습니다. 타입 상태에 대한 자세한 내용은 [chapter 7](#sec-ch07)에서 다룹니다.
+제네릭을 사용하면 함수 시그니처나 구조체 같은 항목에 대한 정의를 만들고, 이를 다양한 구체 타입에 재사용할 수 있습니다. 먼저 제네릭을 이용해 함수, 구조체, enum, 메서드를 정의하는 방법을 살펴보겠습니다. 제네릭은 타입 상태 패턴을 구현하거나 구조체의 기능을 특정 기대 타입으로 제한하는 데도 사용할 수 있습니다. 타입 상태에 대한 자세한 내용은 [chapter 7](#chapter-7---타입-상태-패턴type-state-pattern)에서 다룹니다.
 
 [Generics by Examples](https://doc.rust-lang.org/rust-by-example/generics.html).
 

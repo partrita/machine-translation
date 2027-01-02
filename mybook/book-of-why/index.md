@@ -1,9 +1,3 @@
----
-title: "왜의 과학 (*The Book of Why*)"
-author: "주디아 펄(Judea Pearl) / 다나 맥켄지(Dana Mackenzie)"
-subtitle: "원인과 결과의 새로운 과학"
-lang: ko
----
 
 # 서론: 데이터를 넘어선 마음
 

@@ -1,9 +1,3 @@
----
-title: "담화록 및 선집"
-author: "에픽테토스 (Epictetus)"
-date: "2010-10-25"
-lang: ko
----
 
 # 서론
 

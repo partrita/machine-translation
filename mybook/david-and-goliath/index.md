@@ -1,8 +1,3 @@
----
-title: "다윗과 골리앗"
-author: "Malcolm Gladwell"
-lang: ko
----
 > 사무엘상 16:7
 
 # 골리앗

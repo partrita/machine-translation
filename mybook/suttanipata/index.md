@@ -1,10 +1,3 @@
----
-title: "숫타니파타 (Sutta Nipāta)"
-author: "법정 옮김"
-date: "2026-10-10"
-tags: ["Personal", "Philosophy", "Buddhism", "Classics", "Reflection"]
-lang: ko
----
 # 숫타니파타 (Sutta Nipāta)
 
 ## 요약

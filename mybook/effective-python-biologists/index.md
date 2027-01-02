@@ -1,8 +1,3 @@
----
-title: "생물학자를 위한 효과적인 파이썬"
-subtitle: "Effective Python for Biologists"
-lang: ko
----
 # 1장 소개
 
 파이썬 기초를 막 끝낸 생물학자들에게 자주 듣는 질문이 있다. "다음엔 무엇을 배워야 할까요?" 한 가지 그럴듯한 답은 컴프리헨션(comprehension), 커스텀 클래스(custom class), 예외 처리처럼 조금 더 고급 파이썬 언어 기능들을 파고드는 것이다.

@@ -1,8 +1,3 @@
----
-title: "데이터 엔지니어링 실습"
-author: "Richard J. Schiller and David Larochelle"
-lang: ko
----
 # 서문
 
 효과적인 대규모 데이터 엔지니어링 솔루션 플랫폼을 찾고 있는 IT 전문가, IT 관리자, 비즈니스 리더인가? 방대한 기술 문헌과 씨름하며 고통을 겪어보았는가? 개념 증명(PoC, Proof of Concept)을 몇 번이고 반복해서 구현해야 했던 경험이 있는가? 그렇다면 이 책이 바로 당신을 위한 책이다.

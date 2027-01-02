@@ -1,12 +1,3 @@
----
-title: "의사소통의 책"
-subtitle: "매일 더 나은 대화를 위한 44가지 아이디어"
-author:
-    - 미카엘 크로게루스(Mikael Krogerus)
-    - 로만 셰플러(Roman Tschäppeler)
-date: 2018-02-26
-lang: ko
----
 
 # 의사소통의 책
 

@@ -1,9 +1,3 @@
----
-title: "LLM 프라이버시와 보안"
-subtitle: "개인화 AI를 위한 실전 프라이버시 보호 기법"
-author: "Baihan Lin"
-lang: ko
----
 
 # 1장 소개
 

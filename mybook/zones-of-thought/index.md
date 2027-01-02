@@ -1,9 +1,3 @@
----
-title: "사고의 영역 시리즈 (The Zones of Thought Series)"
-subtitle: "심연 위의 불길 · 하늘의 심연 · 하늘의 아이들"
-author: "버노 빈지"
-lang: ko
----
 
 # 1권: 심연 위의 불길 (A Fire Upon the Deep)
 

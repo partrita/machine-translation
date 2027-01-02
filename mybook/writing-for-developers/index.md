@@ -1,8 +1,3 @@
----
-title: "개발자를 위한 글쓰기"
-author: "피오트르 사르나(Piotr Sarna), 신시아 던롭(Cynthia Dunlop)"
-lang: ko
----
 
 # 1부 기본기
 

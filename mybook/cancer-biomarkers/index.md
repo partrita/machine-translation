@@ -1,9 +1,3 @@
----
-title: "암 바이오마커"
-subtitle: "암 진단 및 치료"
-author: "아딥 셰자드 (Adeeb Shehzad)"
-lang: ko
----
 # 제1장: 암 바이오마커 개론
 
 ## 초록

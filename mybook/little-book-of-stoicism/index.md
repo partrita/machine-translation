@@ -1,11 +1,3 @@
----
-title: "스토아 철학 입문(小要)"
-subtitle: "행복과 자신감, 평온을 얻기 위한 시간의 지혜"
-author: "요나스 잘츠게버(Jonas Salzgeber)"
-sourceTitle: "The Little Book of Stoicism"
-sourceAuthor: "Jonas Salzgeber"
-lang: ko
----
 # 스토아 철학 입문(小要)
 
 

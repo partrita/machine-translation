@@ -1,9 +1,3 @@
----
-title: "명상록 (*Meditations*)"
-author: "Marcus Aurelius"
-date: 2026-08-24
-lang: ko
----
 ## 서문
 
 

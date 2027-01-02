@@ -1,9 +1,3 @@
----
-title: "쓰면서 배우기"
-author: "윌리엄 진서(William Zinsser)"
-date: "2013-01-01"
-lang: ko
----
 # 쓰면서 배우기
 
 ## 1부

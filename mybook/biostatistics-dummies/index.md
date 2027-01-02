@@ -1,8 +1,3 @@
----
-title: "바보도 이해하는 생명통계학"
-author: "존 C. 페줄로 (John C. Pezzullo, PhD)"
-lang: ko
----
 
 # 들어가며
 

@@ -1,14 +1,3 @@
----
-title: "R을 이용한 인과 추론"
-author:
- - "Malcolm Barrett"
- - "Lucy D'Agostino McGowan"
- - "Travis Gerke"
-date: "2026-08-15"
-engine: markdown
-bibliography: citations.bib
-lang: ko
----
 
 
 <!-- =========================================

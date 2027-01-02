@@ -1,8 +1,3 @@
----
-title: "다시 생각하기: 추론과 논증의 기술"
-author: "월터 시넛-암스트롱 (Walter Sinnott-Armstrong)"
-lang: ko
----
 # 머리말
 
 ## 우리가 빠진 문화적 타성

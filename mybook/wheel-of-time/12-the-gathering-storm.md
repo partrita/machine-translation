@@ -1,8 +1,3 @@
----
-title: "12권: 폭풍의 조짐 (The Gathering Storm)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 로버트 조던의 폭풍의 조짐
 까마귀와 갈가마귀. 쥐 떼. 안개와 구름. 벌레와 부패. 기괴한 사건들과 기이한 일들. 뒤틀리고 기괴해진 일상. 경이!

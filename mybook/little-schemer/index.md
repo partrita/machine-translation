@@ -1,9 +1,3 @@
----
-title: "리틀 스키머"
-author: "Daniel P. Friedman and Matthias Felleisen"
-lang: ko
-draft: true
----
 
 ## 십계명 (The Ten Commandments)
 

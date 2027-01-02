@@ -1,8 +1,3 @@
----
-title: "1권: 세상의 눈 (The Eye of the World)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 시간의 수레바퀴: 세상의 눈 (로버트 조던)
 

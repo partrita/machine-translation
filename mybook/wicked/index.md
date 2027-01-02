@@ -1,9 +1,3 @@
----
-title: "위키드"
-subtitle: "서쪽 마녀의 시간"
-author: "그레고리 맥과이어 (Gregory Maguire)"
-lang: ko
----
 ## 프롤로그
 
 ## 노란 벽돌길에서

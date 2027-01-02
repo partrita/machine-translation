@@ -1,9 +1,3 @@
----
-title: "데이터와 골리앗"
-subtitle: "The Hidden Battles to Collect Your Data and Control Your World"
-author: "Bruce Schneier"
-lang: ko
----
 # 서론
 
 우리가 SF 소설 같은 세상에 살고 있다는 사실을 실감하고 싶다면, 주머니 속 휴대전화를 꺼내 보라. 이 작고 매끄러우며 믿을 수 없을 정도로 강력한 기기는 이미 우리 삶의 중심에 깊숙이 자리 잡아, 우리는 이를 지극히 당연한 것으로 여긴다. 지구상 어디에 있든 주머니에서 이 작은 기기를 꺼내, 지구 반대편 어디에 있든 다른 누군가와 통화하는 것은 이제 너무나 평범한 일상이 되었다.

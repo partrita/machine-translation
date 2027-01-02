@@ -1,9 +1,3 @@
----
-lang: ko
-title: "1분 매니저"
-author: "켄 블랜차드(Kenneth Blanchard), 스펜서 존슨(Spencer Johnson)"
-date: 2026-08-24
----
 이 글은 원문을 줄인 발췌본입니다.
 
 

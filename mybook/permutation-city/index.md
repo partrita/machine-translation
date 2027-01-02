@@ -1,7 +1,3 @@
----
-제목: "Permutation City"
-저자: "Greg Egan"
----
 
 # Permutation City
 

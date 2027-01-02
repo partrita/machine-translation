@@ -1,8 +1,3 @@
----
-title: "리더를 위한 영향력 가이드"
-subtitle: "The Leaders Guide to Influence"
-lang: ko
----
 # 들어가며
 
 이 책을 꼭 읽어야 하는 이유

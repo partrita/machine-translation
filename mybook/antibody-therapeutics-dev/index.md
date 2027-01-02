@@ -1,9 +1,3 @@
----
-title: "항체 치료제 개발"
-subtitle: "Therapeutics Translational Considerations & Challenges"
-author: "Mohammad A. Tabrizi, Gadi G. Bornstein, Scott L. Klakamp"
-lang: ko
----
 # 1장 서론
 
 

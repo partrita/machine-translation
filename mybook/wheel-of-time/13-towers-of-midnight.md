@@ -1,8 +1,3 @@
----
-title: "13권: 자정의 탑 (Towers of Midnight)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 시간의 수레바퀴 13권: 자정의 탑 (로버트 조던)
 ## 프롤로그

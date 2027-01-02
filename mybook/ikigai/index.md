@@ -1,12 +1,3 @@
----
-title: "이키가이"
-subtitle: "길고 행복한 삶을 부르는 비밀"
-author:
-  - "Héctor García"
-  - "Francesc Miralles"
-date: "2016-01-01"
-lang: ko
----
 # 이키가이: 늙어가면서도 젊음을 유지하는 기술
 
 ![](images/index-13_1.jpg)

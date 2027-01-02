@@ -1,9 +1,3 @@
----
-title: "나는 완전 망했다"
-subtitle: "희망에 대해서"
-author: "마크 맨슨(Mark Manson)"
-lang: ko
----
 # 제1부: 희망
 
 ## 불편한 진실

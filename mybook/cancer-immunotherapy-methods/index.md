@@ -1,9 +1,3 @@
----
-title: "암 면역치료 방법과 프로토콜"
-subtitle: "Cancer Immunotherapy Methods and Protocols"
-author: "Aikaterini Kafka"
-lang: ko
----
 # 제1장 FACS를 이용한 종양 미세환경에서 생존 면역 세포의 분리
 
 Aikaterini Kafka, Christos Ermogenous, Luigi Ombrato, Aikaterini Kafka et al.

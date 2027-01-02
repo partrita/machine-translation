@@ -1,9 +1,3 @@
----
-title: "미루는 습관 극복하기"
-subtitle: "왜 미루는가, 지금 무엇을 해야 하는가"
-author: "제인 B. 버카(Jane B. Burka), 레노라 M. 윤(Lenora M. Yuen)"
-lang: ko
----
 # 제1부: 미루는 습관의 이해
 
 들어가며: 너 자신을 알라

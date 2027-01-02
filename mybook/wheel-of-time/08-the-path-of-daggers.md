@@ -1,8 +1,3 @@
----
-title: "8권: 단도들의 길 (The Path of Daggers)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 단도들의 길 - 로버트 조던 지음
 

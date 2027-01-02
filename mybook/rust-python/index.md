@@ -1,10 +1,3 @@
----
-title: "Rust-Python 바인딩"
-subtitle: "PyO & Maturin 실전 바인딩 기법"
-author: "Taeyoon Kim"
-date: "2026-08-16"
-lang: ko
----
 # Rust-Python 바인딩 기초와 실전 프로젝트
 ## 개요
 

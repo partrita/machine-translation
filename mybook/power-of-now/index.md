@@ -1,9 +1,3 @@
----
-title: "지금 이 순간의 힘"
-subtitle: "영적 깨달음으로 가는 안내서"
-author: "에크하르트 톨레 (Eckhart Tolle)"
-lang: ko
----
 # 머리말
 
 ## 이 책의 기원

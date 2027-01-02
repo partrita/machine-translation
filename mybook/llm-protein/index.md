@@ -1,8 +1,3 @@
----
-title: "단백질 생명정보학의 LLM"
-author: "John M. Walker"
-lang: ko
----
 # 사전 학습된 단백질 언어 모델 조사
 
 Suresh Pokharel, Pawel Pratyush, Meenal Chaudhari, Michael Heinzinger, Doina Caragea, Hiroto Saigo, Dukka B. KC

@@ -1,10 +1,3 @@
----
-title: "파이썬 개발자를 위한 Swift"
-subtitle: "Swift 문법, 고급 기능 및 연습 문제"
-author: "Taeyoon Kim"
-date: "2026-02-21"
-lang: ko
----
 
 이 가이드는 Swift의 기초를 안내하며 파이썬과의 비교를 곁들여 설명하므로 기존 파이썬 지식을 그대로 활용할 수 있다.
 
@@ -12,7 +5,7 @@ lang: ko
 
 1. [소개](#소개)
  * [Swift란?](#swift란)
- * [왜 Swift인가?](#왜-swift인가)
+ * 왜 Swift인가?
  * [Swift 대 파이썬: 주요 차이점](#swift-대-파이썬-주요-차이점)
 2. [시작하기](#시작하기)
  * [Playgrounds](#playgrounds)
@@ -29,7 +22,7 @@ lang: ko
  * [옵셔널](#옵셔널)
 5. [연산자](#연산자)
  * [산술, 비교, 논리 연산자](#산술-비교-논리-연산자)
- * [Nil-병합 연산자](#nil-병합-연산자)
+ * Nil-병합 연산자
  * [범위 연산자](#범위-연산자)
 6. [제어 흐름](#제어-흐름)
  * [조건문 (if, else if, else, switch)](#조건문)
@@ -41,10 +34,10 @@ lang: ko
  * [인자 레이블과 매개변수 이름](#인자-레이블과-매개변수-이름)
  * [일급 시민으로서의 함수](#일급-시민으로서의-함수)
  * [클로저](#클로저)
-8. [객체 지향 프로그래밍 (OOP)](#객체-지향-프로그래밍-oop)
+8. 객체 지향 프로그래밍 (OOP)
  * [클래스와 구조체 (structs)](#클래스와-구조체-structs)
- * [프로퍼티 (저장 프로퍼티와 계산 프로퍼티)](#프로퍼티-저장-프로퍼티와-계산-프로퍼티)
- * [메서드 (인스턴스 메서드와 타입 메서드)](#메서드-인스턴스-메서드와-타입-메서드)
+ * 프로퍼티 (저장 프로퍼티와 계산 프로퍼티)
+ * 메서드 (인스턴스 메서드와 타입 메서드)
  * [초기화 (생성자)](#초기화-생성자)
  * [소멸화 (소멸자)](#소멸화-소멸자)
  * [상속](#상속)
@@ -52,23 +45,23 @@ lang: ko
  * [익스텐션](#익스텐션)
 9. [오류 처리](#오류-처리)
  * [오류 표현 및 발생](#오류-표현-및-발생)
- * [오류 처리 (do-catch, try?, try!)](#오류-처리-do-catch-try-try)
-10. [메모리 관리 (ARC)](#메모리-관리-arc)
- * [자동 참조 계산](#자동-참조-계산)
+ * 오류 처리 (do-catch, try?, try!)
+10. 메모리 관리 (ARC)
+ * 자동 참조 계산
 11. [고급 주제로 나아가기](#고급-주제로-나아가기)
-12. [제네릭 (Generics)](#제네릭-generics)
-13. [동시성 (Concurrency)](#동시성-concurrency)
+12. 제네릭 (Generics)
+13. 동시성 (Concurrency)
 14. [JSON 파싱과 네트워킹](#json-파싱과-네트워킹)
-15. [프로퍼티 래퍼 (Property Wrappers)](#프로퍼티-래퍼-property-wrappers)
-16. [불투명 타입과 Any](#불투명-타입-opaque-types과-any)
-17. [결과 빌더 (Result Builders)](#결과-빌더-result-builders)
-18. [Swift 패키지 매니저 (SwiftPM)](#swift-패키지-매니저-swiftpm)
-19. [명령줄 도구 만들기 (CLI Tools)](#명령줄-도구-만들기-cli-tools)
-20. [테스트 주도 개발 (Test-Driven Development)](#테스트-주도-개발-test-driven-development)
-21. [Python과 Swift 연결하기 (PythonKit)](#python과-swift-연결하기-pythonkit)
-* [부록 1: Swift 코드 예제 모음 (Examples)](#부록-1-swift-코드-예제-모음-examples)
-* [부록 2: Swift 연습 문제 (Exercises)](#부록-2-swift-연습-문제-exercises)
-* [부록 3: Swift 연습 문제 풀이 및 정답 (Solutions)](#부록-3-swift-연습-문제-풀이-및-정답-solutions)
+15. 프로퍼티 래퍼 (Property Wrappers)
+16. 불투명 타입과 Any
+17. 결과 빌더 (Result Builders)
+18. Swift 패키지 매니저 (SwiftPM)
+19. 명령줄 도구 만들기 (CLI Tools)
+20. 테스트 주도 개발 (Test-Driven Development)
+21. Python과 Swift 연결하기 (PythonKit)
+* 부록 1: Swift 코드 예제 모음 (Examples)
+* 부록 2: Swift 연습 문제 (Exercises)
+* 부록 3: Swift 연습 문제 풀이 및 정답 (Solutions)
 
 ***
 

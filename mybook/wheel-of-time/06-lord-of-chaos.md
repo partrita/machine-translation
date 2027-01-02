@@ -1,8 +1,3 @@
----
-title: "6권: 혼돈의 군주 (Lord of Chaos)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 혼돈의 군주 (로버트 조던 저)
 ## 프롤로그

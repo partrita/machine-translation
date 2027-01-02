@@ -1,9 +1,3 @@
----
-title: "연구의 기술"
-subtitle: "The Craft of Research (5th Edition)"
-author: "Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, William T. Fitzgerald"
-lang: ko
----
 
 # 서론: 연구자와 청중
 

@@ -1,9 +1,3 @@
----
-title: "깨어남"
-subtitle: "종교 없는 영성의 길"
-author: "샘 해리스 (Sam Harris)"
-lang: ko
----
 이 글은 원서의 발췌본으로, 원본보다 분량이 축약되어 있다.
 
 

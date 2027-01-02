@@ -1,8 +1,3 @@
----
-title: "9권: 겨울의 심장 (Winter's Heart)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 로버트 조던의 겨울의 심장 (Winter's Heart)
 ## 프롤로그

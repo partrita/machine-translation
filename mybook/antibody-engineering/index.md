@@ -1,12 +1,3 @@
----
-sourceTitle: "Antibody Engineering: Methods and Protocols"
-sourceSubtitle: "Methods in Molecular Biology, Volume 2998 (Fourth Edition)"
-sourceAuthor: "Damien Nevoltris, Romain Ollier (Eds.)"
-title: "항체 엔지니어링: 방법과 프로토콜"
-subtitle: "분자생물학 방법론, 제2998권 (4판)"
-author: "Damien Nevoltris, Romain Ollier (편.)"
-lang: ko
----
 # 항체 엔지니어링: 방법과 프로토콜
 
 ### 서문
@@ -1119,7 +1110,7 @@ IMGT® 데이터베이스와 도구를 사용하는 저자들은 이 논문을 �
 
 감사의 글
 
-IMGT 참고문헌 목록에서 확인할 수 있는 IMGT Booklet의 PDF를 제공해 주신 Cold Spring Harbor Protocol Press에 감사드린다. IMGT®는 CNRS의 등록 상표이다. IMGT®는 국제 의료정보학 협회(IMIA)와 유전체 및 건강 글로벌 연합(GA4GH)의 회원이다. IMGT®는 유럽연합(EU)의 BIOMED1(BIOCT930038), 생명공학 BIOTECH2(BIO4CT960037), 제5차 PCRDT 삶의 질 및 생활 자원 관리(QLG2-2000-01287), 제6차 PCRDT 정보과학기술(ImmunoGrid, FP6 IST-028069) 프로그램의 일부 지원을 받았다. IMGT는 GIS IBiSA, BioCampus Montpellier, Région Occitanie(연구를 위한 대형 기술 플랫폼(GPTR)), 프랑스 국립연구청(ANR), Labex MabImprove(ANR-10-LABX-53-01)의 재정 지원을 받았다. IMGT는 GENCI(Grand Equipement National de Calcul Intensif)가 배정한 [036029](2010-2025) 할당으로 CINES의 HPC 자원에 접근할 수 있다. IMGT®는 현재 프랑스 국립과학연구센터(CNRS), 고등교육연구부(MESR), Université de Montpellier의 지원을 받고 있다.
+IMGT 참고문헌 목록에서 확인할 수 있는 IMGT Booklet의 PDF를 제공해 주신 Cold Spring Harbor Protocol Press에 감사드린다. IMGT®는 CNRS의 등록 상표이다. IMGT®는 국제 의료정보학 협회(IMIA)와 유전체 및 건강 글로벌 연합(GA4GH)의 회원이다. IMGT®는 유럽연합(EU)의 BIOMED1(BIOCT930038), 생명공학 BIOTECH2(BIO4CT960037), 제5차 PCRDT 삶의 질 및 생활 자원 관리(QLG2-2000-01287), 제6차 PCRDT 정보과학기술(ImmunoGrid, FP6 IST-028069) 프로그램의 일부 지원을 받았다. IMGT는 GIS IBiSA, BioCampus Montpellier, Région Occitanie(연구를 위한 대형 기술 플랫폼(GPTR)), 프랑스 국립연구청(ANR), Labex MabImprove(ANR-10-LABX-53-01)의 재정 지원을 받았다. IMGT는 GENCI(Grand Equipement National de Calcul Intensif)가 배정한 036029(2010–2025) 할당으로 CINES의 HPC 자원에 접근할 수 있다. IMGT®는 현재 프랑스 국립과학연구센터(CNRS), 고등교육연구부(MESR), Université de Montpellier의 지원을 받고 있다.
 
 이해 상충 저자들은 이 장의 내용과 관련하여 밝혀야 할 이해 상충이 없다.
 

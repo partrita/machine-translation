@@ -1,10 +1,3 @@
----
-title: "Fc 매개 항체 활성"
-subtitle: "구조적 기능적 다양성에 대해"
-author: "Jeffrey V. Ravetch, Falk Nimmerjahn"
-date: 2026-08-24
-lang: ko
----
 # 제1장 IgG Fc 수용체: 진화론적 고찰
 
 **Stylianos Bournazos**

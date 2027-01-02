@@ -1,8 +1,3 @@
----
-title: "사용자 경험을 위한 스토리텔링"
-author: "휘트니 퀘슨베리, 케빈 브룩스 (Whitney Quesenbery, Kevin Brooks)"
-lang: ko
----
 # 사용자 경험을 위한 스토리텔링
 
 ## 이 책을 활용하는 방법

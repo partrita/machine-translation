@@ -1,9 +1,3 @@
----
-title: "도메인 주도 설계"
-author: "Eric Evans"
-subtitle: "소프트웨어의 복잡성을 다루는 실용적 접근"
-lang: ko
----
 
 # 머리말
 

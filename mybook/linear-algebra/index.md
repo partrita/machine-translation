@@ -1,9 +1,3 @@
----
-title: "선형대수학: 이론과 실습"
-author: "deepthought"
-date: "2026-08-13"
-lang: ko
----
 
 # 제1부: 이론 선형대수학의 개념적 기초
 

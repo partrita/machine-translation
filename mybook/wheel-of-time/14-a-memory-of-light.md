@@ -1,8 +1,3 @@
----
-title: "14권: 빛의 기억 (A Memory of Light)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 로버트 조던 & 브랜든 샌더슨의 『빛의 기억』
 

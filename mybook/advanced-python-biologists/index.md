@@ -1,9 +1,3 @@
----
-title: "생물학자를 위한 고급 파이썬"
-author: "Dr. Martin Jones"
-date: 2026-08-24
-lang: ko
----
 # 1장: 소개
 
 이 책에 대해

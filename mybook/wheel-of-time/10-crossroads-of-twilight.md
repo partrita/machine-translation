@@ -1,8 +1,3 @@
----
-title: "10권: 황혼의 교차로 (Crossroads of Twilight)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 로버트 조던의 황혼의 교차로
 ## 프롤로그

@@ -1,9 +1,3 @@
----
-title: "Rust 핵심 가이드"
-author: "Aarav Joshi"
-date: 2026-08-24
-lang: ko
----
 
 # Rust 기초
 

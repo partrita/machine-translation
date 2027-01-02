@@ -1,9 +1,3 @@
----
-title: "숫자로 보는 세포생물학"
-subtitle: "정량적 사고와 페르미 추정을 통한 세포 생물학의 탐구"
-author: "Ron Milo, Rob Phillips"
-lang: ko
----
 # 머리말
 
 > — 윌리엄 톰슨(켈빈 경), 1883

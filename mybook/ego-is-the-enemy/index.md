@@ -1,8 +1,3 @@
----
-title: "에고는 적이다"
-author: "라이언 홀리데이(Ryan Holiday)"
-lang: ko
----
 # 서론
 
 

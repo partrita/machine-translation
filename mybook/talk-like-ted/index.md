@@ -1,8 +1,3 @@
----
-title: "TED처럼 말하기"
-author: "카민 갤로(Carmine Gallo)"
-lang: ko
----
 ## 서론
 
 아이디어는 21세기의 화폐다.

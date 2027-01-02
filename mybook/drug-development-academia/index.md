@@ -1,10 +1,3 @@
----
-title: "학술 환경에서의 신약 개발 실무 안내서"
-subtitle: "SPARK 접근법"
-author: "Daria Mochly-Rosen, Kevin Grimes"
-date: 2026-08-24
-lang: ko
----
 # 서문
 
 『학술 환경에서의 신약 개발 실무 안내서: SPARK 접근법』을 엮은 목적은 포괄적인 실무 매뉴얼을 만드는 데 있지 않았다. 신약 개발이라는 방대한 주제는 150쪽 남짓한 책 한 권으로 모두 다룰 수 없기 때문이다. 그보다는 SPARK 연구원들(SPARKees)과 자체 중개연구 프로그램(translational research program)을 운영 중이거나 준비 중인 여러 대학의 요청에 응답하고자 이 책을 집필했다.

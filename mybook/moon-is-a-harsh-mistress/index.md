@@ -1,8 +1,3 @@
----
-title: "달은 무자비한 밤의 여왕"
-author: "Robert A. Heinlein"
-lang: ko
----
 
 # 제1부: *그 진짜배기 사고기계*
 

@@ -1,9 +1,3 @@
----
-title: "암 생명정보학"
-subtitle: "암 유전체 빅데이터 및 워크플로"
-author: "John Torcivia-Rodriguez, Hayley Dingerdissen, Ting-Chia Chang, Raja Mazumder, Gaurav Kaushik, Brandi Davis-Dusenbery, Matthew Hayes, Guoli Sun, Alexander Krasnitz, David Mosen-Ansorena, Matthew D. Wilkerson, Alessandro Romanel, Xu Zhang, Tsui-Ting Ho, Vanessa Isabell Jurtz, Lars Rønn Olsen"
-lang: ko
----
 # 암 생명정보학
 
 ## 암 관련 유전체 빅데이터 저장소 접근을 위한 입문 안내서

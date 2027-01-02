@@ -1,10 +1,3 @@
----
-title: "이견을 더 잘 표현하는 법"
-author: "줄리아 민슨"
-lang: ko
-sourceTitle: "How to Disagree Better"
-sourceAuthor: "Julia Minson"
----
 
 # 서론
 

@@ -1,9 +1,3 @@
----
-title: "창의적 사고의 기술"
-author: "John Adair"
-date: "2026-08-24"
-lang: ko
----
 
 # 창의적 사고의 기술
 

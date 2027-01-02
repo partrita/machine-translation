@@ -1,10 +1,3 @@
----
-title: "혼자라서 완성되는 사람"
-subtitle: "일부러 혼자 되기"
-author: "존 킴(John Kim)"
-date: "2020-11-11"
-lang: ko
----
 
 # 들어가며
 

@@ -1,8 +1,3 @@
----
-title: "11권: 칼날의 꿈 (Knife of Dreams)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 칼날의 꿈 (Knife of Dreams) - 로버트 조던
 **프롤로그**

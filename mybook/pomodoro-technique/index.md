@@ -1,9 +1,3 @@
----
-title: "포모도로 테크닉"
-subtitle: "업무와 학습 방식을 혁신한 시간 관리 시스템"
-author: "프란체스코 치릴로(Francesco Cirillo)"
-lang: ko
----
 # 제1부: 기초
 
 ## 배경과 맥락

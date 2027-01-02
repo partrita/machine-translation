@@ -1,8 +1,3 @@
----
-title: "3권: 다시 태어난 용 (The Dragon Reborn)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 로버트 조던의 《다시 태어난 용》
 

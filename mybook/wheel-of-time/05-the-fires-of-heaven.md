@@ -1,8 +1,3 @@
----
-title: "5권: 천상의 불꽃 (The Fires of Heaven)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 천상의 불꽃 (로버트 조던)
 ## 프롤로그

@@ -1,9 +1,3 @@
----
-title: "나는 이상한 고리다"
-author: "더글러스 R. 호프스태터 (Douglas R. Hofstadter)"
-subtitle: "Basic Books, 2007"
-lang: ko
----
 
 # 머리말
 

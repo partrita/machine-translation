@@ -1,8 +1,3 @@
----
-title: "7권: 검의 왕관 (A Crown of Swords)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 로버트 조던의 《검의 왕관》
 

@@ -1,8 +1,3 @@
----
-title: "버블 너머로"
-subtitle: "정치적 분열을 넘어 연결되는 법: 통하는 대화를 위한 기술과 전략"
-author: "Tania Israel, PhD"
----
 
 # 서론: 우리의 현주소
 

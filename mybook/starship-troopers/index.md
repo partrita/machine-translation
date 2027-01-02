@@ -1,11 +1,3 @@
----
-title: "스타십 트루퍼스"
-author: "로버트 A. 하인라인"
-lang: ko
-sourceTitle: "Starship Troopers"
-sourceAuthor: "Robert A. Heinlein"
-sourceLang: en
----
 
 ## 제1장
 

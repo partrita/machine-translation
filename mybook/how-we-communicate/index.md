@@ -1,9 +1,3 @@
----
-title: "우리는 어떻게 소통하는가?"
-author: Dan Sperber
-date: 2009-09-09
-lang: ko
----
 
 이 글은 원문에서 일부를 발췌해 줄인 것이다.
 

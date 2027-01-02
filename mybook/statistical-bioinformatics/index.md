@@ -1,9 +1,3 @@
----
-title: "계산통계학 핸드북"
-subtitle: "생명정보 통계학"
-author: "Henry Horng-Shing Lu, Bernhard Schölkopf, Martin T. Wells, Hongyu Zhao"
-lang: ko
----
 # 제1부: 단일세포 분석
 
 단일세포 RNA 시퀀싱 데이터 분석을 위한 통계 및 계산 방법

@@ -1,8 +1,3 @@
----
-title: "아나템 (Anathem)"
-author: "Neal Stephenson"
-lang: ko
----
 
 ## 에피그래프
 

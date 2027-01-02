@@ -1,10 +1,3 @@
----
-title: "과학과 공학을 하는 기술"
-subtitle: "학습을 위한 학습"
-author: "리처드 해밍 (Richard W. Hamming)"
-date: 2026-08-31
-lang: ko
----
 
 # 머리말
 

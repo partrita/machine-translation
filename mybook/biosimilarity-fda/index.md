@@ -1,9 +1,3 @@
----
-title: "바이오시밀러: FDA의 관점"
-subtitle: "Biosimilarity: The FDA Perspective"
-author: "Sarfaraz K. Niazi"
-lang: ko
----
 # 서문
 
 > "바이오시밀러 제품에 대한 신뢰를 무너뜨리려는 시도는 심히 우려스러우며, 경제적인 치료 혜택을 누릴 수 있는 환자들에게 부당한 처사입니다."  

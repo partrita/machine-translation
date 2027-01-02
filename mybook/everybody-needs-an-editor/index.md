@@ -1,9 +1,3 @@
----
-title: "누구나 편집자가 필요하다"
-author: "Melissa Harris, Jenn Bane"
-date: 2026-08-24
-lang: ko
----
 
 > 읽기 쉬운 글이야말로 매우 어려운 글이다. - *너새니얼 호손(Nathaniel Hawthorne)*
 

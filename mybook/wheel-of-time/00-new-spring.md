@@ -1,8 +1,3 @@
----
-title: "0권: 새로운 봄 (New Spring)"
-author: "Robert Jordan"
-lang: ko
----
 
 # 제1장
 

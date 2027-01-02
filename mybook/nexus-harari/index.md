@@ -1,10 +1,3 @@
----
-title: "넥서스"
-subtitle: "A Brief History of Information Networks from the Stone Age to AI"
-author: "유발 하라리 (Yuval Noah Harari)"
-date: 2026-08-31
-lang: ko
----
 
 # 프롤로그
 

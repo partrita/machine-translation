@@ -1,9 +1,3 @@
----
-title: "포커스"
-subtitle: "방해받는 시대의 단순함 선언문"
-author: "레오 바바우타(Leo Babauta)"
-lang: ko
----
 # 포커스
 
 ## 1: 서론

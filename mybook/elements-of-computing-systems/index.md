@@ -1,9 +1,3 @@
----
-title: "컴퓨팅 시스템의 구성 요소"
-subtitle: "기초 원리부터 현대 컴퓨터 만들기 (제2판)"
-author: "Noam Nisan, Shimon Schocken"
-lang: ko
----
 
 # 1부 하드웨어
 

@@ -1,9 +1,3 @@
----
-title: "손글씨 향상시키기"
-author: "Rosemary Sassoon, Gunnlaugur SE Briem"
-date: 2026-08-24
-lang: ko
----
 # 손글씨 향상시키기
 
 **[참고] 이 책의 핵심**

@@ -1,8 +1,3 @@
----
-title: "단백질 공학: 현황 보고서"
-authors: "Many"
-lang: ko
----
 # 단백질 공학: 현황 보고서
 
 **Journal**: *Protein Engineering, Design and Selection* (PEDS), Volume 39 (2026), gzag020

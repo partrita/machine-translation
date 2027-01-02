@@ -1,9 +1,3 @@
----
-title: "짧은 인생에 대하여"
-author: "세네카(Lucius Annaeus Seneca)"
-date: 2026-08-24
-lang: ko
----
 이 글은 발췌본으로, 원문의 일부를 줄여 옮겼습니다.
 
 
