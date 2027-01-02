@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-83c7c2dc.js";
+            window.path_to_searchindex_js = "searchindex-a0bdb9ed.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-19b6a878.js"></script>
@@ -203,7 +203,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 의학, 경제학, 기술 등 다양한 분야의 사례를 혼합해 명확한 인과 관계 질문과 가정을 투명하게 공개하려는 의지가 필요함을 보여준다.</p>
 <p>이 책에서 많은 것을 배우겠지만 아이러니하게도 인과 추론의 가장 좋은 도구 중 하나인 무작위 시험 수행 방법은 깊게 다루지 않는다.
 무작위 시험과 그 사촌 격인 A/B 테스트(기술 분야의 표준)는 유효한 추론에 필요한 많은 가정을 완화해주므로 매우 강력하다.
-또한 설계가 충분히 복잡해 별도의 학습 리소스가 필요할 정도이다.
+설계가 충분히 복잡해 별도의 학습 리소스가 필요할 정도이다.
 대신 우리는 일반적으로 무작위 배정의 이점을 누릴 수 없는 관측 데이터에 집중할 것이다.
 무작위 배정 기술에 관심이 있더라도 책을 바로 덮지 말라. 관측 데이터용으로 설계된 여러 인과 추론 기술은 무작위 분석도 개선할 수 있다.</p>
 <p>독자에 관해 몇 가지 가정을 하고 있다.</p>
@@ -212,7 +212,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 <li>R의 기본적인 통계 모델링에 익숙하다. 예를 들어, <code>lm</code>과 <code>glm</code>을 사용하여 많은 모델을 적합시키겠지만 그것들이 어떻게 작동하는지는 논의하지 않을 것이다. R의 강력한 모델링 함수에 대해 더 배우고 싶다면 <a href="https://www.tmwr.org"><em>Tidy Modeling with R</em></a>의 <a href="https://www.tmwr.org/base-r.html">“A Review of R Modeling Fundamentals”</a>를 읽어보길 권장한다.</li>
 <li>또한 <a href="https://r4ds.hadley.nz/functions.html">함수 작성</a>과 같은 다른 R 기초에 익숙하다고 가정한다. <a href="https://r4ds.hadley.nz/"><em>R for Data Science</em></a> 역시 이러한 주제에 좋은 리소스이다. (R 프로그래밍 언어에 대해 더 깊이 파고들고 싶다면 <a href="https://adv-r.hadley.nz/index.html"><em>Advanced R</em></a>을 추천하지만 이 책을 위해 그 내용을 완전히 마스터했다고 가정하지는 않는다.)</li>
 </ol>
-<p>또한 tidyverse와 관련된 모델링용 R 패키지 세트인 tidymodels 생태계의 도구도 사용할 것이다.
+<p>tidyverse와 관련된 모델링용 R 패키지 세트인 tidymodels 생태계의 도구도 사용할 것이다.
 이전에 사용해 본 적이 없다고 가정한다.
 tidymodels는 예측 모델링에도 중점을 두기 때문에 많은 도구가 이 책에 적합하지 않을 수 있다.
 그럼에도 불구하고 이 주제에 관심이 있다면 <a href="https://www.tmwr.org"><em>Tidy Modeling with R</em></a>을 추천한다.</p>
@@ -249,7 +249,7 @@ pak::pak(c(
 이 주제에 대한 상세 내용은 <a href="https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/">이 Tidyverse 블로그 포스트</a>를 참조하라.</p>
 <p>우리가 사용하는 또 다른 현대적인 R 기능은 네이티브 람다(native lambda)로, <code>\(.x) do_something(.x)</code>와 같이 짧은 함수를 작성하는 방식이다.
 이는 purrr의 <code>~</code> 람다 표기법과 유사하다.
-또한 네이티브 람다가 <code>function(.x) do_something(.x)</code>와 동일하며 여기서 <code>\</code>는 <code>function</code>의 약어임을 인식하는 것이 도움이 된다.
+네이티브 람다가 <code>function(.x) do_something(.x)</code>와 동일하며 여기서 <code>\</code>는 <code>function</code>의 약어임을 인식하는 것이 도움이 된다.
 이 주제에 대한 상세 내용은 <a href="https://r4ds.hadley.nz/iteration.html">R for Data Science의 반복(iteration)장</a>을 참조하라.</p>
 <h2 id="테마-설정"><a class="header" href="#테마-설정">테마 설정</a></h2>
 <p>이 책의 그래프들은 모든 코드 청크에 포함하지 않는 일관된 테마를 사용한다. 즉, 시각화 코드를 직접 실행하면 약간 다르게 보일 수 있다.
@@ -268,7 +268,7 @@ pak::pak(c(
 
 library(ggplot2)
 
-## 기본 테마 설정
+# 기본 테마 설정
 theme_set(
   theme_minimal(
     base_size = getOption("book.base_size"),
@@ -280,7 +280,7 @@ theme_set(
     )
 )
 </code></pre>
-<p>또한 우리가 커스터마이징하고 싶은 ggdag의 몇 가지 함수를 마스킹한다:</p>
+<p>우리가 커스터마이징하고 싶은 ggdag의 몇 가지 함수를 마스킹한다:</p>
 <pre><code class="language-r">theme_dag &lt;- function() {
   ggdag::theme_dag(base_family = getOption("book.base_family"))
 }
@@ -326,7 +326,7 @@ cat(".\n")
  Section from: chapters/01-casual-to-causal.qmd
  ========================================= -->
 <h2 id="일상에서-인과로"><a class="header" href="#일상에서-인과로">일상에서 인과로</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 </code></pre>
 <h2 id="일상적인-추론"><a class="header" href="#일상적인-추론">일상적인 추론</a></h2>
@@ -489,7 +489,7 @@ ggplot(
 목표가 묘사일 때 가장 주의해야 할 점은 (암시적으로든 명시적으로든) 묘사에서 인과 관계로 도약하는 것이다.</p>
 <p>하지만 물론 인과 효과를 추정하고 <em>있을 때</em>도 묘사적 분석은 도움이 된다.
 그것은 우리가 작업하는 인구, 결과의 분포, 노출(우리가 인과적일 수 있다고 생각하는 변수), 그리고 교란 요인(노출에 대한 편향되지 않은 인과 효과를 얻기 위해 고려해야 하는 변수)을 이해하는 데 도움을 준다.
-또한 [Chapter 인과적 질문에 답하기 위한 데이터 준비]에서 보게 되겠지만 우리가 사용하는 데이터 구조가 답하려는 질문과 일치하는지 확인하는 데에도 도움을 준다.
+[Chapter 인과적 질문에 답하기 위한 데이터 준비]에서 보게 되겠지만 우리가 사용하는 데이터 구조가 답하려는 질문과 일치하는지 확인하는 데에도 도움을 준다.
 인과 연구를 수행할 때는 항상 데이터에 대한 묘사적 분석을 수행해야 한다.</p>
 <p>마지막으로, [Chapter 질문에서 답변으로: 층화 및 결과 모델]에서 보겠지만 기초 통계로 인과 추론을 할 수 있는 특정 상황들이 있다.
 여기서도 인과적 질문과 묘사적 구성 요소 사이의 구분에 주의하라. 동일한 계산(예: 평균 차이)을 사용한다고 해서 생성할 수 있는 모든 묘사가 인과적인 것은 아니다.
@@ -503,7 +503,7 @@ ChatGPT의 기반이 되는 것과 같은 대규모 언어 모델조차도 예�
 예측의 목표는 대개 새로운 데이터에 대한 예측을 하는 것과 관련이 있기 때문에, 이 유형의 모델링 워크플로는 새로운 데이터에 대한 일반화 능력을 유지하면서 예측 정확도를 최대화하는 데 중점을 둔다. 이를 종종 편향-분산 트레이드오프(bias-variance trade-off)라고 한다.
 실무에서 이는 데이터를 훈련 세트(모델을 구축하는 데이터 부분)와 테스트 세트(모델을 평가하는 부분, 새로운 데이터에서 어떻게 수행될지에 대한 대리인)로 나누는 것을 의미한다.
 일반적으로 데이터 과학자들은 훈련 세트에 모델이 과적합(overfitting)되는 위험을 더욱 줄이기 위해 교차 검증(cross-validation)이나 다른 샘플링 기술을 사용한다.</p>
-<p>예측 모델링에 관한 훌륭한 텍스트들이 많이 있으므로, 기술의 목표와 방법을 더 깊이 탐구하려면 관련 문헌들을 참조하길 바란다 (Kuhn 등 (2013); Harrell (2001); Steck 등 (2021); James_Witten_Hastie_Tibshirani_2022).</p>
+<p>예측 모델링에 관한 훌륭한 텍스트들이 많이 있으므로 기술의 목표와 방법을 더 깊이 탐구하려면 관련 문헌들을 참조하길 바란다 (Kuhn 등 (2013); Harrell (2001); Steck 등 (2021); James_Witten_Hastie_Tibshirani_2022).</p>
 <h4 id="사례-1"><a class="header" href="#사례-1">사례</a></h4>
 <p>예측은 데이터 과학에서 가장 인기 있는 주제이며 이는 주로 산업계의 머신러닝 응용 덕분이다.
 물론 예측은 통계학에서 오랜 역사를 가지고 있으며 오늘날 인기 있는 많은 모델이 학계 안팎에서 수십 년 동안 사용되어 왔다.</p>
@@ -556,7 +556,7 @@ ChatGPT의 기반이 되는 것과 같은 대규모 언어 모델조차도 예�
 <p>그럼에도 불구하고 예측은 인과 추론에 필수적이다.
 철학적 관점에서 우리는 서로 다른 <em>만약에(what if)</em> 시나리오의 예측을 비교하고 있다: 한 가지 일이 일어났을 때와 다른 일이 일어났을 때 결과가 어떠할 것인가?
 우리는 이 주제, 특히 잠재적 결과와 반사실장에서 많은 시간을 보낼 것이다.
-또한 실무적 관점에서의 예측도 많이 이야기할 것이다. 예측 및 일부 묘사에서와 마찬가지로, 인과적 질문에 답하기 위해 모델링 기술을 사용할 것이기 때문이다.
+실무적 관점에서의 예측도 많이 이야기할 것이다. 예측 및 일부 묘사에서와 마찬가지로, 인과적 질문에 답하기 위해 모델링 기술을 사용할 것이기 때문이다.
 성향 점수(propensity score) 방법과 g-추정(g-computation)과 같은 기술은 인과적 질문에 답하기 위해 모델 예측을 사용하지만 모델 자체를 구축하고 해석하는 워크플로는 상당히 다르다.</p>
 <h3 id="인과-추론"><a class="header" href="#인과-추론">인과 추론</a></h3>
 <p>인과 추론의 목표는 노출(exposure)이라고 불리는 변수가 결과(outcome)라고 불리는 다른 변수에 미치는 영향을 이해하는 것이다.
@@ -616,7 +616,7 @@ ChatGPT의 기반이 되는 것과 같은 대규모 언어 모델조차도 예�
 <h3 id="왜-올바른-인과-모델이-단순히-최고의-예측-모델이-아닐까"><a class="header" href="#왜-올바른-인과-모델이-단순히-최고의-예측-모델이-아닐까">왜 올바른 인과 모델이 단순히 최고의 예측 모델이 아닐까?</a></h3>
 <p>이쯤 되면 왜 올바른 인과 모델이 단순히 최고의 예측 모델이 아닌지 궁금할 수 있다.
 두 모델이 관련이 있다는 것은 일리가 있다. 당연히 다른 것의 원인이 되는 것은 예측 변수가 될 것이기 때문이다.
-결국 모든 것은 인과 관계이므로, 모든 예측 정보는 우리가 예측하려는 대상의 인과 구조와 어떤 용량으로든 관련이 <em>있다</em>.
+결국 모든 것은 인과 관계이므로 모든 예측 정보는 우리가 예측하려는 대상의 인과 구조와 어떤 용량으로든 관련이 <em>있다</em>.
 예측을 잘하는 모델이 인과적이기도 하다는 것이 타당해 보이지 않는가?
 <em>일부</em> 예측 모델이 훌륭한 인과 모델이 될 수 있고 그 반대도 가능하다는 것은 사실이다.
 불행히도 항상 그런 것은 아니다. 인과 효과가 반드시 예측을 특별히 잘해야 하는 것은 아니며 좋은 예측 변수가 반드시 인과적으로 편향되지 않아야 하는 것도 아니다 (Shmueli (2010)).
@@ -697,7 +697,7 @@ ChatGPT의 기반이 되는 것과 같은 대규모 언어 모델조차도 예�
  Section from: chapters/02-whole-game.qmd
  ========================================= -->
 <h2 id="전체-게임-말라리아와-모기장"><a class="header" href="#전체-게임-말라리아와-모기장">전체 게임: 말라리아와 모기장</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 </code></pre>
 <p>이 장에서는 이 책에서 배우는 기술을 활용해 데이터를 직접 분석해 보겠다.
@@ -740,7 +740,7 @@ status("complete")
 <li>
 <p>이 주제에 대한 시험이 이루어지기 전의 시점을 상상해 보라. 사람들이 이미 스스로 이러한 목적으로 모기장을 사용하기 시작했다고 가정해 보자.
 우리의 목표는 여전히 무작위 시험을 수행하는 것일 수 있지만 관찰된 데이터를 통해 더 빨리 질문에 답할 수 있다.
-또한 이 연구 결과는 시험 설계나 중간 정책 제안의 가이드가 될 수 있다.</p>
+이 연구 결과는 시험 설계나 중간 정책 제안의 가이드가 될 수 있다.</p>
 </li>
 <li>
 <p>때로는 시험을 수행하는 것이 윤리적이지 않을 수도 있다.
@@ -791,7 +791,7 @@ Andrew Heiss 박사에 의해 <a href="https://evalsp.classes.andrewheiss.com/ex
 </blockquote>
 <p>우리는 시뮬레이션된 데이터를 사용하기 때문에, 실제 생활에서는 갖기 힘든 말라리아 감염 가능성을 측정하는 결과 변수에 직접 접근할 수 있다.
 우리는 이 척도를 그대로 사용할 것인데, 이는 우리가 실제 효과 크기를 더 면밀히 조사할 수 있게 해주기 때문이다. 반면 실제로는 인구 집단에 대한 정기적인 말라리아 검사와 같은 다른 대리 지표를 통해 효과 크기를 추정해야 할 것이다.
-또한 데이터가 그렇게 시뮬레이션되었기 때문에, 우리 데이터셋의 인구가 우리가 추론하고자 하는 인구(이름 없는 국가)를 대표한다고 안전하게 가정할 수 있다.
+데이터가 그렇게 시뮬레이션되었기 때문에, 우리 데이터셋의 인구가 우리가 추론하고자 하는 인구(이름 없는 국가)를 대표한다고 안전하게 가정할 수 있다.
 우리는 {<a href="https://github.com/r-causal/causalworkshop">causalworkshop</a>} 패키지의 <code>net_data</code>에서 시뮬레이션된 데이터를 찾을 수 있으며 여기에는 10개의 변수가 포함되어 있다:</p>
 <dl>
 <dt id="id"><a class="header" href="#id"><code>id</code></a></dt>
@@ -981,7 +981,7 @@ DAG를 사용하는 또 다른 이점은 그 기저에 깔린 수학 덕분에, 
 <p>우리가 다루고 있는 주요 문제는, 우리가 작업 중인 데이터를 분석할 때 모기장 사용이 말라리아 위험에 미치는 영향뿐만 아니라 <em>이 모든 다른 관계들의 영향</em>도 함께 보게 된다는 점이다.
 DAG 용어로 말하자면, 우리에게는 하나 이상의 열린 인과 경로(open causal pathway)가 있다.
 만약 이 DAG가 옳다면, 우리에게는 <em>8개</em>의 인과 경로가 있는 셈이다: 모기장 사용과 말라리아 위험 사이의 경로 하나와 나머지 7개의 <em>교란</em> 경로이다.
-모기장 사용과 말라리아 위험 사이의 연관성(association)은 이 모든 경로들이 뒤섞인 결과이다.</p>
+모기장 사용과 말라리아 위험 사이의 연관성(association)은 이 모든 경로가 뒤섞인 결과이다.</p>
 <pre><code class="language-r">if (requireNamespace("ggdag", quietly = TRUE) &amp;&amp; requireNamespace("ggokabeito", quietly = TRUE)) {
   library(ggdag, warn.conflicts = FALSE)
   library(ggokabeito)
@@ -1060,7 +1060,7 @@ DAG 용어로 말하자면, 우리에게는 하나 이상의 열린 인과 경�
     theme_void()
 }
 </code></pre>
-<p><em>그림 9: 제안된 DAG에는 단순 회귀 분석에서 나타나는 인과 효과에 기여하는 8개의 열린 경로가 있다: 모기장 사용이 말라리아 위험에 미치는 실제 효과(녹색)와 7개의 다른 교란 경로(주황색)이다. 단순 추정치는 이 모든 효과들의 복합체이기 때문에 틀린 것이다.</em></p>
+<p><em>그림 9: 제안된 DAG에는 단순 회귀 분석에서 나타나는 인과 효과에 기여하는 8개의 열린 경로가 있다: 모기장 사용이 말라리아 위험에 미치는 실제 효과(녹색)와 7개의 다른 교란 경로(주황색)이다. 단순 추정치는 이 모든 효과의 복합체이기 때문에 틀린 것이다.</em></p>
 <p>모기장 사용과 말라리아 위험만을 포함하는 단순 선형 회귀를 계산하면, 에 나타난 7개의 다른 교란 경로가 이를 왜곡하기 때문에 우리가 얻는 효과는 올바르지 않는다.
 DAG 용어로 말하자면, 우리가 추구하는 인과 추정치를 왜곡하는 이러한 열린 경로들을 *차단(block)*해야 한다.
 (층화, 매칭, 가중치 부여 등 여러 기술을 통해 경로를 차단할 수 있다. 책 전반에 걸쳐 여러 방법을 살펴볼 것이다.) 다행히도 DAG를 명시함으로써 우리가 통제해야 할 변수들을 정확하게 결정할 수 있다.
@@ -1270,7 +1270,7 @@ fit_ipw &lt;- function(.split, ...) {
     tidy()
 }
 </code></pre>
-<p>이제 각 반복(iteration)에 대해 추정치를 계산하는 방법을 알았으므로, rsample의 <code>bootstraps</code> 함수를 사용하여 부트스트랩된 데이터셋을 만들어 보자.
+<p>이제 각 반복(iteration)에 대해 추정치를 계산하는 방법을 알았으므로 rsample의 <code>bootstraps</code> 함수를 사용하여 부트스트랩된 데이터셋을 만들어 보자.
 우리는 1,000개를 만들 것이다.</p>
 <pre><code class="language-r">set.seed(123)
 bootstrapped_net_data &lt;- bootstraps(
@@ -1284,7 +1284,7 @@ ipw_results &lt;- bootstrapped_net_data |&gt;
 </code></pre>
 <p>이제 추정치들의 분포를 갖게 되었다:</p>
 <pre><code class="language-r">
-## 모기장 효과 항 찾기
+# 모기장 효과 항 찾기
 sample_terms &lt;- ipw_results$boot_fits[[1]]$term
 net_term &lt;- sample_terms[grepl("net", sample_terms, ignore.case = TRUE) &amp; sample_terms != "(Intercept)"]
 
@@ -1355,7 +1355,7 @@ boot_estimate
  Section from: chapters/03-po-counterfactuals.qmd
  ========================================= -->
 <h2 id="잠재적-결과와-반사실"><a class="header" href="#잠재적-결과와-반사실">잠재적 결과와 반사실</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 library(gt)
 </code></pre>
@@ -1406,7 +1406,7 @@ class E,B grey
 아이스티는 범죄를 떠나고 스파이크는 그러지 않은 단 하나의 실제 세계에 살고 있기 때문이다.
 하지만 두 사람이 서로의 반사실적 결과에 대한 대리인(proxy)이 될 수 있다는 점은 알 수 있다.
 인과 추론 기술은 이와 비슷하게 관찰된 데이터를 사용하여 반사실을 시뮬레이션하려 시도한다.
-무작위 시험조차 단 하나의 실제 세계로 제한되므로, 서로 다른 노출을 가진 유사한 그룹들의 평균 효과를 비교하는 방식을 취한다.</p>
+무작위 시험조차 단 하나의 실제 세계로 제한되므로 서로 다른 노출을 가진 유사한 그룹들의 평균 효과를 비교하는 방식을 취한다.</p>
 <p>그럼에도 이러한 추론에서 몇 가지 문제가 즉시 눈에 띈다.
 첫째, 이 책은 두 사람이 갈라지기 전까지 비슷했다고 암시하지만 실제로는 어떠했을지 추측해 볼 수 있다.
 강도질을 한 번 더 했다고 해서 아이스티가 정말 감옥에 갔을까?
@@ -1456,7 +1456,7 @@ class E,B grey
 반사실은 잠재적 결과의 한 유형으로, 실현되지 않아 관찰 불가능한 잠재적 결과를 의미한다.
 반사실의 정의는 실제로 발생한 노출에 따라 달라진다.
 반면 잠재적 결과는 관찰된 노출과는 무관하며 노출이 일어나기 전에도 잘 정의되는 경우가 많다.
-그럼에도 불구하고 우리는 대개 노출이 발생한 후의 데이터로 작업하므로, 하나의 실현된 잠재적 결과와 적어도 하나의 사실과 반대되는(counter to the fact) 잠재적 결과를 갖게 된다.
+그럼에도 불구하고 우리는 대개 노출이 발생한 후의 데이터로 작업하므로 하나의 실현된 잠재적 결과와 적어도 하나의 사실과 반대되는(counter to the fact) 잠재적 결과를 갖게 된다.
 일부 완고한 이들은 한 용어만을 고집하기도 하지만 우리는 두 용어 모두 유용하다고 생각한다.</p>
 <p>다른 예시를 고려해 보자: 아이스크림이 행복도에 미치는 효과이다.</p>
 <h3 id="초콜릿-아이스크림이-바닐라보다-여러분을-더-행복하게-만들까"><a class="header" href="#초콜릿-아이스크림이-바닐라보다-여러분을-더-행복하게-만들까">초콜릿 아이스크림이 바닐라보다 여러분을 더 행복하게 만들까?</a></h3>
@@ -1515,8 +1515,8 @@ data |&gt;
 우리는 다른 하나를 알 수 없으며 결과적으로 개별 인과 효과도 알 수 없다.</a></dt>
 <dd>연구 프로토콜에 따라 아이스크림 혼합(swirls)은 금지되었다.</dd>
 </dl>
-<pre><code class="language-r">## 우리는 무작위적인 일을 하고 있으므로,
-## 코드를 실행할 때마다 항상 동일한 결과를 관찰할 수 있도록
+<pre><code class="language-r"># 우리는 무작위적인 일을 하고 있으므로,
+# 코드를 실행할 때마다 항상 동일한 결과를 관찰할 수 있도록
 시드를 설정합니다.
 set.seed(11)
 data_observed &lt;- data |&gt;
@@ -1645,12 +1645,12 @@ avg_labels &lt;- compute_avg_labels(plot_data, c("potential_outcome", "exposure"
     label = glue("평균 {po_lbl}\n({exposure_lbl} 그룹, {observed})") |&gt; str_wrap(19)
   )
 
-## ID 3에 대한 주석 준비
+# ID 3에 대한 주석 준비
 id_annotation &lt;- plot_data |&gt;
   filter(id == 3) |&gt;
   mutate(label = glue("ID 3의 잠재적 결과\n({observed})") |&gt; str_wrap(15))
 
-## 그룹 평균 간의 교환 가능성 주석
+# 그룹 평균 간의 교환 가능성 주석
 exchangeability_annotation &lt;- tibble(
   x = 5.43,
   xend = 5.33,
@@ -1734,7 +1734,7 @@ ggplot(plot_data, aes(happiness, y_id, color = observed, shape = observed)) +
 맛 배정이 잠재적 결과와 독립적이므로 이러한 실수는 중요하지 않다.
 할당을 뒤바꿈으로써 그룹을 교환했지만 여전히 올바른 인과 효과를 감지할 수 있다.</a></dt>
 <dd>숫자는 표본 크기 때문에 약간 다를 수 있다.
-표본 크기가 커질수록 무작위 배정으로 교환 가능성이 유지될 가능성이 높아지므로, 충분히 큰 표본을 사용하면 동일한 답을 얻게 된다.</dd>
+표본 크기가 커질수록 무작위 배정으로 교환 가능성이 유지될 가능성이 높아지므로 충분히 큰 표본을 사용하면 동일한 답을 얻게 된다.</dd>
 </dl>
 <pre><code class="language-r">set.seed(11)
 
@@ -2006,13 +2006,13 @@ avg_labels &lt;- compute_avg_labels(plot_data, c("potential_outcome", "exposure"
     label = glue("평균 {po_lbl}\n({exposure_lbl} 그룹, {observed})") |&gt; str_wrap(19)
   )
 
-## 초콜릿 쪽에서 누락된 y(vanilla) 지점들
+# 초콜릿 쪽에서 누락된 y(vanilla) 지점들
 missing_points &lt;- plot_data |&gt;
   filter(is_missing_y_vanilla, exposure == "실제로 초콜릿을 먹음") |&gt;
   select(happiness, y_id) |&gt;
   drop_na()
 
-## 누락된 지점들에 대한 주석
+# 누락된 지점들에 대한 주석
 missing_annotation &lt;- tibble(
   x = max(missing_points$happiness, na.rm = TRUE) + 1,
   y = max(missing_points$y_id, na.rm = TRUE) - 1,
@@ -2020,7 +2020,7 @@ missing_annotation &lt;- tibble(
   potential_outcome = "y(chocolate)"
 )
 
-## 주석에서 누락된 지점들로 향하는 화살표
+# 주석에서 누락된 지점들로 향하는 화살표
 missing_arrows &lt;- missing_points |&gt;
   mutate(
     xend = happiness + 0.3,
@@ -2100,9 +2100,9 @@ ggplot(
 <p>긍정성 문제를 개선하는 몇 가지 방법이 있다.
 확률적 긍정성 위배라면 데이터를 더 수집할 수 있다.
 표본 크기를 늘리면 확률적 위배가 발생할 가능성이 줄어든다.
-그러나 모든 공변량의 조합 내에서 긍정성이 요구되므로, 종속 데이터 차원을 가로질러 외삽(extrapolate)하기 위해 통계 모델을 사용해야 할 때가 많다.
+그러나 모든 공변량의 조합 내에서 긍정성이 요구되므로 종속 데이터 차원을 가로질러 외삽(extrapolate)하기 위해 통계 모델을 사용해야 할 때가 많다.
 자세한 내용은 성향 점수장과 G-추정장에서 다룬다.
-또한 특정 노출 수준이 불가능한 사람을 제외하도록 적격성 기준(eligibility criteria, 목표 시험 모방 참조)을 명시할 수 있다.
+특정 노출 수준이 불가능한 사람을 제외하도록 적격성 기준(eligibility criteria, 목표 시험 모방 참조)을 명시할 수 있다.
 특정 교란 요인 내에서 긍정성이 문제라면 해당 요인을 제거하는 것도 고려해 볼 만하다. 교란 요인을 통제하지 않아 발생하는 편향보다 긍정성 위배로 인한 편향이 작다면 그럴 가치가 있다.
 마지막으로 추정하려는 인과 추정 대상(causal estimand)을 수정할 수 있다.
 인과 추정치장에서 보겠지만 인과 효과마다 인과적 가정을 충족하는 엄격함의 정도가 다르다.</p>
@@ -2129,7 +2129,7 @@ ggplot(
 수술(한 의사가 다른 의사보다 수술 절차에 더 숙련된 경우)부터 소득(모든 소득원이 달러 대 달러로 동일한가? 복권 당첨금이 주급과 같은가?), 교육(교육 연수가 학교의 질에 관계없이 동일한 효과를 가지는가?) 등 많은 분야에서 나타난다 (Rehkopf 등 (2016)).</p>
 <p>두 통의 초콜릿 아이스크림이 있는데 그중 하나가 상했다고 가정해 보자.
 “초콜릿“에 노출된다는 것은 개인이 푼 아이스크림이 어디서 왔느냐(일반 초콜릿 아이스크림인가 아니면 상한 초콜릿 아이스크림인가)에 따라 서로 다른 의미를 가질 수 있다; 우리는 이들을 하나의 용어로 묶어서 취급하고 있다.
-상한 아이스크림을 먹는 것은 여러분이 일반적으로 초콜릿 아이스크림에 대해 어떻게 느끼는지와 관계없이 여러분을 비참하게 만들 것이므로, 이는 동일한 잠재적 결과가 아니다.</p>
+상한 아이스크림을 먹는 것은 여러분이 일반적으로 초콜릿 아이스크림에 대해 어떻게 느끼는지와 관계없이 여러분을 비참하게 만들 것이므로 이는 동일한 잠재적 결과가 아니다.</p>
 <pre><code class="language-r">data &lt;- tibble(
   id = 1:10,
   y_spoiled_chocolate = c(0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
@@ -2194,7 +2194,7 @@ data_observed_poorly_defined &lt;- data |&gt;
 
 avg_labels &lt;- compute_avg_labels(plot_data, c("potential_outcome", "exposure", "observed"))
 
-## 상한 초콜릿에 대한 주석
+# 상한 초콜릿에 대한 주석
 spoiled_annotation &lt;- plot_data |&gt;
   filter(is_spoiled, potential_outcome == "y(chocolate)") |&gt;
   slice(1) |&gt;
@@ -2476,7 +2476,7 @@ data_observed_interf &lt;- data |&gt;
     observed | (potential_outcome != exposure)
   )
 
-## Select two observed points for different flavor matches (Chocolate panel)
+# Select two observed points for different flavor matches (Chocolate panel)
 flavor_annotation &lt;- plot_data |&gt;
   filter(observed, potential_outcome == "y(chocolate)", id %in% c(3, 5)) |&gt;
   summarize(
@@ -2486,7 +2486,7 @@ flavor_annotation &lt;- plot_data |&gt;
     potential_outcome = "y(chocolate)"
   )
 
-## Generate arrows for the flavor difference annotation
+# Generate arrows for the flavor difference annotation
 flavor_arrows &lt;- plot_data |&gt;
   filter(observed, potential_outcome == "y(chocolate)", id %in% c(3, 5)) |&gt;
   mutate(
@@ -2497,7 +2497,7 @@ flavor_arrows &lt;- plot_data |&gt;
     potential_outcome = "y(chocolate)"
   )
 
-## Select a single ID with two unobserved potential outcomes (Vanilla panel)
+# Select a single ID with two unobserved potential outcomes (Vanilla panel)
 unobserved_id &lt;- 5
 
 unobserved_annotation &lt;- plot_data |&gt;
@@ -2509,7 +2509,7 @@ unobserved_annotation &lt;- plot_data |&gt;
     potential_outcome = "y(vanilla)"
   )
 
-## Generate arrows for the unobserved potential outcomes for the selected ID
+# Generate arrows for the unobserved potential outcomes for the selected ID
 unobserved_arrows &lt;- plot_data |&gt;
   filter(!observed, id == unobserved_id, potential_outcome == "y(vanilla)") |&gt;
   mutate(
@@ -2520,7 +2520,7 @@ unobserved_arrows &lt;- plot_data |&gt;
     potential_outcome = "y(vanilla)"
   )
 
-## Select ID 6's unobserved chocolate potential outcome annotation (Chocolate panel)
+# Select ID 6's unobserved chocolate potential outcome annotation (Chocolate panel)
 chocolate_unobserved_annotation &lt;- plot_data |&gt;
   filter(id == 6, potential_outcome == "y(chocolate)", !observed) |&gt;
   summarize(
@@ -2530,7 +2530,7 @@ chocolate_unobserved_annotation &lt;- plot_data |&gt;
     potential_outcome = "y(chocolate)"
   )
 
-## Generate arrow pointing to the unobserved chocolate potential outcome for ID 6
+# Generate arrow pointing to the unobserved chocolate potential outcome for ID 6
 chocolate_unobserved_arrow &lt;- plot_data |&gt;
   filter(id == 6, potential_outcome == "y(chocolate)", !observed) |&gt;
   mutate(
@@ -2541,7 +2541,7 @@ chocolate_unobserved_arrow &lt;- plot_data |&gt;
     potential_outcome = "y(chocolate)"
   )
 
-## Create Plot 5
+# Create Plot 5
 ggplot(plot_data, aes(x = happiness, y = y_id)) +
   geom_point(
     data = plot_data |&gt; filter(observed),
@@ -2716,7 +2716,7 @@ A/B 테스트는 산업계에서 흔히 쓰이며 예를 들어 두 가지 다�
 <p>그러나 이러한 속성들은 <em>이상적인</em> 무작위 시험에 대한 것이다.
 실제 무작위 시험에서는 문제가 생길 수 있다.
 표본 크기가 너무 작으면 우연히 교환 가능성이 깨질 수 있다.
-사람들은 또한 지시받은 대로 정확히 행동하지 않을 수도 있다; 연구에 참여한 많은 사람들은 배정된 노출을 준수하지 않을 것이다.
+사람들은 또한 지시받은 대로 정확히 행동하지 않을 수도 있다; 연구에 참여한 많은 사람은 배정된 노출을 준수하지 않을 것이다.
 종종 이러한 비준수(non-adherence)의 원인은 교환 가능성의 문제를 야기한다.
 마찬가지로 사람들은 비교환 가능성을 만드는 방식으로 연구에서 탈락(중도 탈락)할 수도 있다.
 우리는 시간에 따른 인과 추론 과 도구 변수와 관련 방법들 에서 이러한 주제들과 그에 대해 우리가 할 수 있는 일들을 더 깊이 다룰 것이다.
@@ -2756,7 +2756,7 @@ A/B 테스트는 산업계에서 흔히 쓰이며 예를 들어 두 가지 다�
 <p><em>그림 23: 인과 분석 용어에 매핑된 다이어그램 예시</em></p>
 <h3 id="목표-시험-모방"><a class="header" href="#목표-시험-모방">목표 시험 모방</a></h3>
 <p>무작위 시험은 인과적 가정을 충족하는 데 도움이 되지만 일상에서 인과로 에서 논의했듯이 시간, 비용, 윤리적 고려 사항 등 무작위 배정을 할 수 없는 많은 이유가 있다.
-또한 무작위 시험이 진행되는 동안 관찰 데이터를 사용하여 예비적인 답을 더 빨리 얻을 수도 있다.</p>
+무작위 시험이 진행되는 동안 관찰 데이터를 사용하여 예비적인 답을 더 빨리 얻을 수도 있다.</p>
 <p>무작위 시험을 수행하지 않을 때에도, 그러한 시험이 어떻게 진행될지 상상해보는 것은 관찰 데이터로부터의 추론 품질을 높일 수 있다.
 이것이 바로 목표 시험 모방(target trial emulation)의 핵심 아이디어이다: 여러분은 목표 시험(여러분이 실행하고 싶거나 이전에 실행된 적이 있는 무작위 시험)을 명시하고 관찰 데이터를 사용하여 이 설계를 모방하려고 노력한다.</p>
 <p>설계가 무작위 시험이든 관찰 연구이든 상관없이, 프로토콜을 사용하면 인과적 가정을 충족할 가능성을 높일 수 있다.
@@ -2811,19 +2811,19 @@ A/B 테스트는 산업계에서 흔히 쓰이며 예를 들어 두 가지 다�
 예를 들어, 알레르기나 민감성이 있는 사람들을 제외하면 긍정성이 유지될 가능성이 더 높다.
 노출이 잘 정의되어 있으면 일관성이 유지될 가능성이 더 높다.
 만약 간섭이 문제라고 생각된다면, 무작위 배정 절차를 클러스터 설계로 바꾸거나 서로 간섭할 것으로 생각되는 사람들을 제외(예: 그룹당 한 명만 포함)할 수도 있다.
-또한 IPW를 통해 무작위 배정을 재현함으로써 교환 가능성을 다루려고 노력한다.
+IPW를 통해 무작위 배정을 재현함으로써 교환 가능성을 다루려고 노력한다.
 이 인과적 질문에서 우리가 맛 선택과 행복도의 공통 원인이 기준점 행복도, 연령, 그리고 맛 선호도라고 믿는다.
 행복도에 영향을 미치는 추가적인 원인은 연령, 소득, 교육 수준, 신체 활동, 본인이 평가한 신체적/정신적 건강, 관계의 질 등이라고 생각한다.
 우리는 인과적 질문을 DAG로 표현하기 에서 이 아이디어를 더 자세히 논의할 것이다.
 나중에 더 자세히 다룰 몇 가지 다른 요소들이 여기에 있다.
 언급했듯이, 시간에 따른 인과 추론 에서 추적 관찰을, 인과 추정치 에서 무작위 시험에 특화된 추정 대상을 포함한 추정 대상을 다룰 것이다.
-또한 무작위 배정을 하더라도 목표 시험을 위해 IPW를 사용한다.
+무작위 배정을 하더라도 목표 시험을 위해 IPW를 사용한다.
 우리는 무작위 시험에서의 인과 방법론 에서 이 방식의 장점에 대해 논의할 것이다.</p>
 <!-- =========================================
  Section from: chapters/04-dags.qmd
  ========================================= -->
 <h2 id="인과적-질문을-dag로-표현하기"><a class="header" href="#인과적-질문을-dag로-표현하기">인과적 질문을 DAG로 표현하기</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 </code></pre>
 <h2 id="인과적-가정의-시각화"><a class="header" href="#인과적-가정의-시각화">인과적 가정의 시각화</a></h2>
@@ -2873,9 +2873,9 @@ dag_data |&gt;
 </code></pre>
 <p><em>그림 24: 시간 경과에 따른 인과 다이어그램을 사용한 건강 연구 논문의 비율.</em></p>
 <dl>
-<dt id="우리가-사용하는-인과-다이어그램의-유형은-방향성-비순환-그래프directed-acyclic-graphs-dags라고도-불린다-이-그래프들은-특정-방향으로-향하는-화살표를-포함하기-때문에-방향성directed이다-또한-비순환acyclic인-이유는-원을-그리며-순환하지-않기-때문이다-예를-들어-어떤-변수가-자기-자신의-원인이-될-수는-없다-dag는-다양한-문제에-사용되지만-우리는-특히-인과적-dagcausal-dags에-관심이-있다-이러한-종류의-dag는-질문의-인과-구조에-대한-모델이기-때문에-때때로-구조적-인과-모델structural-causal-models-scms이라고도-불린다-hernán-등-2021-banack-등-2023"><a class="header" href="#우리가-사용하는-인과-다이어그램의-유형은-방향성-비순환-그래프directed-acyclic-graphs-dags라고도-불린다-이-그래프들은-특정-방향으로-향하는-화살표를-포함하기-때문에-방향성directed이다-또한-비순환acyclic인-이유는-원을-그리며-순환하지-않기-때문이다-예를-들어-어떤-변수가-자기-자신의-원인이-될-수는-없다-dag는-다양한-문제에-사용되지만-우리는-특히-인과적-dagcausal-dags에-관심이-있다-이러한-종류의-dag는-질문의-인과-구조에-대한-모델이기-때문에-때때로-구조적-인과-모델structural-causal-models-scms이라고도-불린다-hernán-등-2021-banack-등-2023">우리가 사용하는 인과 다이어그램의 유형은 **방향성 비순환 그래프(directed acyclic graphs, DAGs)**라고도 불린다.
+<dt id="우리가-사용하는-인과-다이어그램의-유형은-방향성-비순환-그래프directed-acyclic-graphs-dags라고도-불린다-이-그래프들은-특정-방향으로-향하는-화살표를-포함하기-때문에-방향성directed이다-비순환acyclic인-이유는-원을-그리며-순환하지-않기-때문이다-예를-들어-어떤-변수가-자기-자신의-원인이-될-수는-없다-dag는-다양한-문제에-사용되지만-우리는-특히-인과적-dagcausal-dags에-관심이-있다-이러한-종류의-dag는-질문의-인과-구조에-대한-모델이기-때문에-때때로-구조적-인과-모델structural-causal-models-scms이라고도-불린다-hernán-등-2021-banack-등-2023"><a class="header" href="#우리가-사용하는-인과-다이어그램의-유형은-방향성-비순환-그래프directed-acyclic-graphs-dags라고도-불린다-이-그래프들은-특정-방향으로-향하는-화살표를-포함하기-때문에-방향성directed이다-비순환acyclic인-이유는-원을-그리며-순환하지-않기-때문이다-예를-들어-어떤-변수가-자기-자신의-원인이-될-수는-없다-dag는-다양한-문제에-사용되지만-우리는-특히-인과적-dagcausal-dags에-관심이-있다-이러한-종류의-dag는-질문의-인과-구조에-대한-모델이기-때문에-때때로-구조적-인과-모델structural-causal-models-scms이라고도-불린다-hernán-등-2021-banack-등-2023">우리가 사용하는 인과 다이어그램의 유형은 **방향성 비순환 그래프(directed acyclic graphs, DAGs)**라고도 불린다.
 이 그래프들은 특정 방향으로 향하는 화살표를 포함하기 때문에 ’방향성(directed)’이다.
-또한 ’비순환(acyclic)’인 이유는 원을 그리며 순환하지 않기 때문이다. 예를 들어, 어떤 변수가 자기 자신의 원인이 될 수는 없다.
+’비순환(acyclic)’인 이유는 원을 그리며 순환하지 않기 때문이다. 예를 들어, 어떤 변수가 자기 자신의 원인이 될 수는 없다.
 DAG는 다양한 문제에 사용되지만 우리는 특히 **인과적 DAG(causal DAGs)**에 관심이 있다.
 이러한 종류의 DAG는 질문의 인과 구조에 대한 모델이기 때문에 때때로 **구조적 인과 모델(Structural Causal Models, SCMs)**이라고도 불린다 (Hernán 등 (2021); Banack 등 (2023)).</a></dt>
 <dd>필수적이지만 드물게 관찰되는 세부 사항은 ’dag’가 양의 똥 묻은 털인 <em>daglock</em>을 지칭하는 <a href="https://en.wikipedia.org/wiki/Dag_(slang)">애정 어린 호주식 비속어</a>이기도 하다는 점이다.</dd>
@@ -2951,7 +2951,7 @@ SEM은 모수적 가정을 사용하여 전체 그래프를 추정한다.
 </blockquote>
 <p>DAG의 큰 장점 중 하나는 편향의 원인을 식별하는 데 도움이 되고 종종 이를 해결하는 방법에 대한 단서를 제공한다는 점이다.
 그러나 편향되지 않은 효과 추정치에 대해 논의하는 것은 우리가 염두에 두고 있는 구체적인 인과적 질문이 있을 때만 의미가 있다.
-각 화살표가 원인을 나타내므로, 이는 끝까지 인과 관계이다; 어떤 개별 화살표도 본질적으로 문제가 되지는 않는다.
+각 화살표가 원인을 나타내므로 이는 끝까지 인과 관계이다; 어떤 개별 화살표도 본질적으로 문제가 되지는 않는다.
 여기서 우리는 <code>y</code>에 대한 <code>x</code>의 효과에 관심이 있다.
 이 질문은 우리가 어떤 경로에 관심이 있고 어떤 경로에 관심이 없는지를 정의한다.</p>
 <p>이 세 가지 유형의 경로는 <code>x</code>와 <code>y</code> 사이의 통계적 관계에 대해 서로 다른 함의를 갖는다.
@@ -3024,7 +3024,7 @@ p1 + p2
 이러한 매개 효과 및 다른 매개 효과들을 추정하는 방법은 인과 매개 분석 에서 더 자세히 배울 것이다.</p>
 <p>그림 28은 이 효과를 시각적으로 보여준다.
 조정되지 않은 <code>y</code>에 대한 <code>x</code>의 효과는 총 효과(total effect)를 나타낸다.
-총 효과는 전적으로 <code>q</code>에 의해 매개되는 경로 때문이므로, <code>q</code>를 조정하면 더 이상 관계가 남지 않는다.
+총 효과는 전적으로 <code>q</code>에 의해 매개되는 경로 때문이므로 <code>q</code>를 조정하면 더 이상 관계가 남지 않는다.
 이 무효 효과(null effect)가 직접 효과이다.
 이 두 효과 중 어느 것도 편향에 의한 것은 아니며 각각 서로 다른 연구 질문에 답하는 것이다.</p>
 <pre><code class="language-r">### x
@@ -3063,7 +3063,7 @@ p1 + p2
 그것이 올바른 결과이다.
 그러나 <code>q</code>를 포함하면 <code>x</code>와 <code>y</code> 모두에 대한 정보를 감지할 수 있으며 그들은 상관관계가 있는 것처럼 보인다: <code>x</code>의 각 수준에서 <code>q = 0</code>인 사람들은 더 낮은 수준의 <code>y</code>를 갖는다.
 연관성이 마치 시간을 거꾸로 거슬러 흐르는 것처럼 보인다.
-물론 인과적 관점에서는 그런 일이 일어날 수 없으므로, <code>q</code>를 통제하는 것은 잘못된 일이다.
+물론 인과적 관점에서는 그런 일이 일어날 수 없으므로 <code>q</code>를 통제하는 것은 잘못된 일이다.
 결국 우리는 <code>y</code>에 대한 <code>x</code>의 효과에 대해 편향된 결과를 얻게 된다.</p>
 <pre><code class="language-r">#|
 ### x
@@ -3189,15 +3189,15 @@ DAG는 복잡한 설정에서도 조정 집합을 식별하는 데 도움을 줄
 <p>DAG를 만드는 데 사용할 도구는 <code>ggdag</code>이다.
 <code>ggdag</code>는 R에서 가장 강력한 시각화 도구인 <code>ggplot2</code>를 DAG 쿼리를 위한 정교한 알고리즘을 가진 R 패키지인 <code>dagitty</code>에 연결해 주는 패키지이다.</p>
 <p>DAG 객체를 생성하기 위해 우리는 <code>dagify</code> 함수를 사용한다. <code>dagify</code>는 <code>dagitty</code> 패키지와 <code>ggdag</code> 패키지 모두에서 작동하는 <code>dagitty</code> 객체를 반환한다.
-<code>dagify</code> 함수는 쉼표로 구분된 공식(formulas)을 인자로 받아 원인과 결과를 지정한다. 공식의 왼쪽 요소는 결과를 정의하고 오른쪽 요소는 그 결과를 유발하는 모든 요인들을 정의한다.
+<code>dagify</code> 함수는 쉼표로 구분된 공식(formulas)을 인자로 받아 원인과 결과를 지정한다. 공식의 왼쪽 요소는 결과를 정의하고 오른쪽 요소는 그 결과를 유발하는 모든 요인을 정의한다.
 이는 R의 대부분의 회귀 모델에서 지정하는 공식 유형과 매우 유사하다.</p>
 <pre><code class="language-r">dagify(결과1 ~ 원인1 + 원인2 + 원인3,
   결과2 ~ 원인1 + 원인4,
   ...
 )
 </code></pre>
-<p>대학원생들이 시험 전날 아침에 팟캐스트를 듣게 만드는 모든 요인들은 무엇일까?
-대학원생이 시험을 잘 보게 만들 수 있는 모든 요인들은 무엇일까?
+<p>대학원생들이 시험 전날 아침에 팟캐스트를 듣게 만드는 모든 요인은 무엇일까?
+대학원생이 시험을 잘 보게 만들 수 있는 모든 요인은 무엇일까?
 여기서 몇 가지를 가정해 보자.</p>
 <pre><code class="language-r">library(ggdag)
 dagify(
@@ -3330,7 +3330,7 @@ podcast_dag_tidy |&gt;
   paths()
 </code></pre>
 </blockquote>
-<p>백도어 경로(backdoor paths)는 <code>podcast</code>와 <code>exam</code> 사이의 통계적 연관성을 왜곡하므로, 우리는 이를 처리해야 한다.
+<p>백도어 경로(backdoor paths)는 <code>podcast</code>와 <code>exam</code> 사이의 통계적 연관성을 왜곡하므로 우리는 이를 처리해야 한다.
 <code>ggdag_adjustment_set</code>은 DAG에 의해 암시된 모든 유효한 조정 집합을 시각화한다.
 그림 34는 조정된 변수들을 사각형으로 보여준다.
 조정된 변수에서 나오는 모든 화살표는 DAG에서 제거되는데, 이는 해당 변수에서 경로가 더 이상 열려 있지 않기 때문이다.</p>
@@ -3406,14 +3406,14 @@ sim_data
 하나의 추정치는 조정되지 않은 것이고 다른 하나는 <code>mood</code>와 <code>prepared</code>에 대해 조정된 것이다.
 조정되지 않은 추정치는 허위 효과(우리는 참값이 0임을 알고 있음에도 불구하고 -0.1로 추정됨)를 낳았음을 주목하라.
 반면에 <code>ggdag_adjustment_set</code>이 제안한 대로 두 변수를 조정한 추정치는 허위가 아니다(0에 훨씬 더 가깝다).</p>
-<pre><code class="language-r">## 백도어 경로를 닫지 않은 모델
+<pre><code class="language-r"># 백도어 경로를 닫지 않은 모델
 library(broom)
 unadjusted_model &lt;- lm(exam ~ podcast, sim_data) |&gt;
   tidy(conf.int = TRUE) |&gt;
   filter(term == "podcast") |&gt;
   mutate(formula = "조정하지 않음")
 
-## 백도어 경로를 닫은 모델
+# 백도어 경로를 닫은 모델
 adjusted_model &lt;- lm(exam ~ podcast + mood + prepared, sim_data) |&gt;
   tidy(conf.int = TRUE) |&gt;
   filter(term == "podcast") |&gt;
@@ -3464,14 +3464,14 @@ ggdag(podcast_dag_wrong, use_labels = TRUE, use_text = FALSE) +
 <p>DAG가 틀렸기 때문에, 그것은 우리가 정답을 얻는 데 도움이 되지 않는다.
 그것은 우리가 <code>prepared</code>만 조정하면 된다고 말하지만 우리는 관계를 교란시키는 인과 경로를 하나 놓치고 있다.
 이제 두 추정치 모두 옳지 않다.</p>
-<pre><code class="language-r">## 백도어 경로를 닫지 않은 모델
+<pre><code class="language-r"># 백도어 경로를 닫지 않은 모델
 library(broom)
 unadjusted_model &lt;- lm(exam ~ podcast, sim_data) |&gt;
   tidy(conf.int = TRUE) |&gt;
   filter(term == "podcast") |&gt;
   mutate(formula = "조정하지 않음")
 
-## 백도어 경로를 닫은 모델
+# 백도어 경로를 닫은 모델
 adjusted_model &lt;- lm(exam ~ podcast + prepared, sim_data) |&gt;
   tidy(conf.int = TRUE) |&gt;
   filter(term == "podcast") |&gt;
@@ -3533,13 +3533,13 @@ adj_sets &lt;- glue::glue("`{adj_sets}`")
 <p>이제 우리가 닫아야 할 백도어 경로가 세 개 있다: <code>r open_paths</code>.</p>
 <pre><code class="language-r">ggdag_paths(podcast_dag2, use_labels = TRUE, use_text = FALSE, shadow = TRUE)
 </code></pre>
-<p><em>그림 40: <code>podcast_dag2</code>에 있는 세 개의 열린 경로. <code>podcast</code>가 <code>exam</code>에 미치는 효과가 없으므로, 정확한 효과를 얻기 위해서는 이 세 개의 백도어 경로를 모두 닫아야 한다.</em>
+<p><em>그림 40: <code>podcast_dag2</code>에 있는 세 개의 열린 경로. <code>podcast</code>가 <code>exam</code>에 미치는 효과가 없으므로 정확한 효과를 얻기 위해서는 이 세 개의 백도어 경로를 모두 닫아야 한다.</em>
 세 경로를 모두 닫기 위한 네 개의 최소 조정 집합이 있다(그리고 전체 조정 집합은 18개나 된다!).
 최소 조정 집합은 <code>r adj_sets</code>이다.
 우리는 이제 여러 방법으로 열린 경로를 차단할 수 있다.
 <code>mood</code>와 <code>prepared</code>는 여전히 유효하지만 이제 다른 선택지들도 생겼다.
 특히, <code>prepared</code>와 <code>alertness</code>는 <code>podcast</code>와 동시에 또는 심지어 그 이후에 일어날 수도 있다.
-<code>skills_course</code>와 <code>mood</code>는 여전히 <code>podcast</code>와 <code>exam</code> 모두보다 먼저 일어나므로, 교란 경로가 노출과 결과보다 먼저 시작된다는 아이디어는 여전히 동일하다.</p>
+<code>skills_course</code>와 <code>mood</code>는 여전히 <code>podcast</code>와 <code>exam</code> 모두보다 먼저 일어나므로 교란 경로가 노출과 결과보다 먼저 시작된다는 아이디어는 여전히 동일하다.</p>
 <pre><code class="language-r">ggdag_adjustment_set(podcast_dag2, use_labels = TRUE, use_text = FALSE)
 </code></pre>
 <p><em>그림 41: 그림 40 의 백도어 경로들을 닫아줄 유효한 최소 조정 집합들.</em>
@@ -3587,7 +3587,7 @@ adj_sets &lt;- glue::glue("`{adj_sets}`")
 ggdag(podcast_dag3, use_labels = TRUE, use_text = FALSE)
 </code></pre>
 <p><em>그림 42: <code>podcast_dag</code>의 또 다른 변형으로, 이번에는 시험장에 나타난 사람들에 대한 고유한 층화를 포함한다. 여전히 <code>podcast</code>가 <code>exam</code>에 미치는 직접 효과는 없지만 <code>showed_up</code>을 통한 간접 효과가 존재한다.</em>
-문제는 <code>showed_up</code>이 콜라이더이자 매개 요인이라는 점이다: 이 변수에 대해 층화하는 것은 DAG의 많은 변수들 사이에 관계를 유발하지만 <code>podcast</code>가 <code>exam</code>에 미치는 간접 효과를 차단한다.
+문제는 <code>showed_up</code>이 콜라이더이자 매개 요인이라는 점이다: 이 변수에 대해 층화하는 것은 DAG의 많은 변수 사이에 관계를 유발하지만 <code>podcast</code>가 <code>exam</code>에 미치는 간접 효과를 차단한다.
 다행히 조정 집합이 첫 번째 문제를 처리할 수 있다; <code>showed_up</code>이 <code>exam</code> <em>보다 먼저</em> 일어나기 때문에, 노출과 결과 사이의 콜라이더 편향 위험이 적다.
 불행히도, 우리는 <code>podcast</code>가 <code>exam</code>에 미치는 총 효과를 계산할 수 없다. 효과의 일부가 누락되었기 때문이다: 간접 효과가 <code>showed_up</code>에서 닫혀 버린다.</p>
 <pre><code class="language-r">podcast_dag3 |&gt;
@@ -3614,7 +3614,7 @@ ggdag(podcast_dag3, use_labels = TRUE, use_text = FALSE)
 <p><code>ggdag</code>에는 <code>confounder_triangle</code>, <code>collider_triangle</code>, <code>m_bias</code>, <code>butterfly_bias</code> 등 기본적인 인과 구조를 보여주기 위한 몇 가지 ‘빠른 DAG(quick-DAGs)’ 함수들이 있다.</p>
 </blockquote>
 <p>M-편향에서 이론적으로 흥미로운 점은 <code>m</code>이 콜라이더이지만 <code>x</code>와 <code>y</code>보다 먼저 발생한다는 것이다.
-연관성은 콜라이더에서 차단되므로, <code>x</code>와 <code>y</code> 사이에는 열린 경로가 없음을 기억하라.</p>
+연관성은 콜라이더에서 차단되므로 <code>x</code>와 <code>y</code> 사이에는 열린 경로가 없음을 기억하라.</p>
 <pre><code class="language-r">paths(m_bias())
 </code></pre>
 <p>팟캐스트-시험 DAG의 <code>mood</code> 경로에 집중해 보자.
@@ -3840,7 +3840,7 @@ DAG를 만들고 동료들에게 제시했을 때, 중요한 것을 놓쳤다는
 수 세기 전 아메리카 대륙으로부터 담배가 확산되기 전의 중세 일본에서 폐암의 인과 구조는 담배 사용과 기타 요인(인구 연령 등) 측면에서 오늘날의 일본과는 실질적으로 달랐을 것이다.</p>
 <p>교란 요인에 대해서도 마찬가지이다.
 어떤 것이 노출과 결과를 유발할 수 <em>있다</em> 하더라도, 분석 중인 인구 집단에서 그 요인의 유병률(prevalence)이 0이라면 그것은 인과적 질문과 무관하다.
-또한 어떤 인구 집단에서는 그것이 둘 중 하나에 영향을 미치지 않을 수도 있다.
+어떤 인구 집단에서는 그것이 둘 중 하나에 영향을 미치지 않을 수도 있다.
 그 반대도 마찬가지이다: 어떤 것은 대상 인구 집단에만 고유할 수도 있다.
 수 세기 전 북미에서의 담배 사용은 전 세계 인구 중에서 독특한 것이었다. 비록 당시의 의례적인 담배 사용은 현대의 기호용 사용과는 꽤 달랐지만 말이다.
 많은 변화가 수 세기에 걸쳐서처럼 극적으로 일어나지는 않겠지만 때때로 그러한 일이 발생한다. 예를 들어, 한 국가의 규제가 특정 요인에 대한 인구의 노출을 효과적으로 제거하는 경우가 그렇다.</p>
@@ -4002,7 +4002,7 @@ DAG로만 보면, 전체 설계가 무효인 것처럼 보일 것이다!</p>
 ) |&gt;
   ggdag(edge_type = "arc")
 </code></pre>
-<p><em>그림 54: 교란 요인 <code>q</code>와 대리 교란 요인 <code>p</code>가 포함된 DAG. 진정한 조정 집합은 <code>q</code>이다. <code>p</code>가 <code>q</code>를 유발하므로, <code>p</code>는 <code>q</code>에 대한 정보를 포함하고 있으며 우리가 <code>q</code>를 측정하지 못했을 때 편향을 줄여줄 수 있다.</em></p>
+<p><em>그림 54: 교란 요인 <code>q</code>와 대리 교란 요인 <code>p</code>가 포함된 DAG. 진정한 조정 집합은 <code>q</code>이다. <code>p</code>가 <code>q</code>를 유발하므로 <code>p</code>는 <code>q</code>에 대한 정보를 포함하고 있으며 우리가 <code>q</code>를 측정하지 못했을 때 편향을 줄여줄 수 있다.</em></p>
 <p>DAG를 포화시킨 뒤 정제하라</p>
 <p>앞서 이를 논의할 때 <strong>포화된 (saturated)</strong> DAG를 언급했다.
 이들은 시간 순서에 기반하여 가능한 모든 화살표가 포함된 DAG이다. 즉, 모든 변수가 시간상 그 이후에 나오는 변수들을 유발한다고 가정하는 것이다.</p>
@@ -4109,7 +4109,7 @@ ggdag(podcast_dag_pruned, use_text = FALSE, use_labels = TRUE)
 첫째, 이 변수들과 연구 대상 변수들 사이의 관계에 대한 여러분의 가정을 보여준다.
 앞서 논의했듯이, 화살표를 포함하지 <em>않는</em> 것이 포함하는 것보다 더 큰 가정이며 따라서 이는 여러분이 인과 구조가 어떻게 작동한다고 생각하는지에 대한 귀중한 정보이다.
 둘째, 모델링 결정에 영향을 미친다.
-추정치의 가변성을 줄이기 위해 모델에 정밀도 변수를 항상 포함해야 하므로, DAG에 이들을 표시하는 것이 변수 식별에 도움이 된다.
+추정치의 가변성을 줄이기 위해 모델에 정밀도 변수를 항상 포함해야 하므로 DAG에 이들을 표시하는 것이 변수 식별에 도움이 된다.
 도구 변수 또한 근거 에서 논의할 것처럼 대안적이거나 보완적인 모델링 전략을 안내할 수 있기 때문에 시각화하는 것이 유용하다.</p>
 <h3 id="인과-구조에-집중한-뒤-측정-편향-고려하기"><a class="header" href="#인과-구조에-집중한-뒤-측정-편향-고려하기">인과 구조에 집중한 뒤 측정 편향 고려하기</a></h3>
 <p>위에서 보았듯이, 누락과 측정 오차는 편향의 원인이 될 수 있다.
@@ -4128,7 +4128,7 @@ DAG에 언제 이 정보를 포함해야 할까?
 이론적으로 DAG가 옳다면, 어떤 조정 집합을 사용하더라도 편향되지 않은 결과를 얻을 수 있다.
 하지만 실제로는 변수마다 품질이 다르다.
 정확한 변수들을 포함하고 있어 성공할 가능성이 가장 높은 조정 집합을 선택하라.
-마찬가지로 최소 조정 집합이 아닌 것들도 고려해 볼 만하다. 백도어 경로 상에 측정 오차가 있는 여러 변수들이 함께 있다면 해당 경로로 인한 실질적인 편향을 최소화하기에 충분할 수 있기 때문이다.</p>
+마찬가지로 최소 조정 집합이 아닌 것들도 고려해 볼 만하다. 백도어 경로 상에 측정 오차가 있는 여러 변수가 함께 있다면 해당 경로로 인한 실질적인 편향을 최소화하기에 충분할 수 있기 때문이다.</p>
 <p>특정한 핵심 변수들을 측정하지 못해 유효한 조정 집합을 갖지 못한 경우는 어떨까?
 그럴 때는 다른 백도어 경로로부터의 편향을 최소화할 가능성이 가장 큰 조정 집합을 선택해야 한다.
 모든 교란 요인을 측정하지 못했다고 해서 모든 것을 잃은 것은 아니다: 여러분이 할 수 있는 가장 높은 품질의 추정치를 얻은 다음, 측정되지 않은 변수들에 대해 민감도 분석을 수행하여 그 영향을 파악하라.</p>
@@ -4148,7 +4148,7 @@ DAG에 언제 이 정보를 포함해야 할까?
  Section from: chapters/05-not-just-a-stats-problem.qmd
  ========================================= -->
 <h2 id="인과-추론은-단지-통계적인-문제만은-아니다"><a class="header" href="#인과-추론은-단지-통계적인-문제만은-아니다">인과 추론은 (단지) 통계적인 문제만은 아니다</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 </code></pre>
 <h2 id="인과적-콰르텟"><a class="header" href="#인과적-콰르텟">인과적 콰르텟</a></h2>
@@ -4172,7 +4172,7 @@ anscombe_quartet |&gt;
 각 데이터셋에서 평균, 표준 편차, 상관관계는 거의 동일하지만 시각화 결과는 매우 다르다.</p>
 <pre><code class="language-r">library(datasauRus)
 
-## 각 데이터셋에서 거의 동일한 상관관계
+# 각 데이터셋에서 거의 동일한 상관관계
 datasaurus_dozen |&gt;
   group_by(dataset) |&gt;
   summarize(cor = round(cor(x, y), 2))
@@ -4411,7 +4411,7 @@ p_m_bias
 </code></pre>
 <p><em>그림 63: 인과적 콰르텟을 위한 DAG.</em></p>
 <dl>
-<dt id="이-dag들에서의-데이터-생성-메커니즘은-실제-데이터셋을-생성한-것과-일치하므로-우리는-dag를-사용하여-올바른-효과를-결정할-수-있다-데이터셋-1과-4에서는-조정하지-않은-효과이고-데이터셋-2에서는-조정한-효과이다-데이터셋-3의-경우-우리가-어떤-매개-효과를-원하는지에-따라-달라진다-직접-효과를-위해서는-조정하고-총-효과를-위해서는-조정하지-않는다"><a class="header" href="#이-dag들에서의-데이터-생성-메커니즘은-실제-데이터셋을-생성한-것과-일치하므로-우리는-dag를-사용하여-올바른-효과를-결정할-수-있다-데이터셋-1과-4에서는-조정하지-않은-효과이고-데이터셋-2에서는-조정한-효과이다-데이터셋-3의-경우-우리가-어떤-매개-효과를-원하는지에-따라-달라진다-직접-효과를-위해서는-조정하고-총-효과를-위해서는-조정하지-않는다">이 DAG들에서의 데이터 생성 메커니즘은 실제 데이터셋을 생성한 것과 일치하므로, 우리는 DAG를 사용하여 올바른 효과를 결정할 수 있다: 데이터셋 1과 4에서는 조정하지 않은 효과이고 데이터셋 2에서는 조정한 효과이다.
+<dt id="이-dag들에서의-데이터-생성-메커니즘은-실제-데이터셋을-생성한-것과-일치하므로-우리는-dag를-사용하여-올바른-효과를-결정할-수-있다-데이터셋-1과-4에서는-조정하지-않은-효과이고-데이터셋-2에서는-조정한-효과이다-데이터셋-3의-경우-우리가-어떤-매개-효과를-원하는지에-따라-달라진다-직접-효과를-위해서는-조정하고-총-효과를-위해서는-조정하지-않는다"><a class="header" href="#이-dag들에서의-데이터-생성-메커니즘은-실제-데이터셋을-생성한-것과-일치하므로-우리는-dag를-사용하여-올바른-효과를-결정할-수-있다-데이터셋-1과-4에서는-조정하지-않은-효과이고-데이터셋-2에서는-조정한-효과이다-데이터셋-3의-경우-우리가-어떤-매개-효과를-원하는지에-따라-달라진다-직접-효과를-위해서는-조정하고-총-효과를-위해서는-조정하지-않는다">이 DAG들에서의 데이터 생성 메커니즘은 실제 데이터셋을 생성한 것과 일치하므로 우리는 DAG를 사용하여 올바른 효과를 결정할 수 있다: 데이터셋 1과 4에서는 조정하지 않은 효과이고 데이터셋 2에서는 조정한 효과이다.
 데이터셋 3의 경우, 우리가 어떤 매개 효과를 원하는지에 따라 달라진다: 직접 효과를 위해서는 조정하고 총 효과를 위해서는 조정하지 않는다.</a></dt>
 <dd>데이터셋을 생성한 모델들에 대해서는 D’Agostino McGowan 등 (2023)을 참조하라.</dd>
 </dl>
@@ -4435,7 +4435,7 @@ p_m_bias
 <p>DAG가 불완전하거나 불확실할 때 특히 유용한 휴리스틱(heuristic)이 하나 있는데, 바로 시간이다.
 인과 관계는 시간적이기 때문에, 원인은 반드시 결과보다 먼저 일어나야 한다.
 교란 요인을 조정할지 여부를 결정할 때 발생하는 많은 문제(전부는 아니지만)는 단순히 변수들을 시간 순서대로 배치함으로써 해결된다.
-시간 순서는 DAG에서 시각화할 수 있는 가장 중요한 가정 중 하나이므로, DAG의 완성도와 상관없이 시작하기에 아주 좋은 지점이다.</p>
+시간 순서는 DAG에서 시각화할 수 있는 가장 중요한 가정 중 하나이므로 DAG의 완성도와 상관없이 시작하기에 아주 좋은 지점이다.</p>
 <p>이 DAG를 고려해 보자. 이는 <code>covariate</code>가 기준점과 추적 관찰 시점 모두에서 측정된 콜라이더 DAG의 시간 순서 버전이다.
 원래의 DAG는 사실 두 번째 측정을 나타내는데, 여기서 <code>covariate</code>는 결과와 노출 모두의 후손이다.
 하지만 연구 시작 시점에 측정된 동일한 <code>covariate</code>를 통제한다면, 그것은 아직 일어나지 않았기 때문에 추적 관찰 시점의 결과의 후손이 될 수 없다.
@@ -4663,12 +4663,12 @@ p_conf2
 우리는 상호작용 에서 <em>결합(joint)</em> 인과 효과에 대해서도 논의할 것이다.</a></dt>
 <dd><em>일상적인(casual)</em> 추론을 하는 사람들은 이런 식으로 단일 모델에서 <em>많은</em> 효과들을 해석하곤 하지만 우리는 이를 무모한 행동이라고 생각한다.</dd>
 </dl>
-<p>불행히도 여러 노출과 효과 유형에 대한 조정 집합을 찾아내는 알고리즘은 아직 충분히 발달하지 않았으므로, 조정 집합들의 교집합을 결정할 때 인과 구조에 대한 여러분의 지식에 의존해야 할 수도 있다.</p>
+<p>불행히도 여러 노출과 효과 유형에 대한 조정 집합을 찾아내는 알고리즘은 아직 충분히 발달하지 않았으므로 조정 집합들의 교집합을 결정할 때 인과 구조에 대한 여러분의 지식에 의존해야 할 수도 있다.</p>
 <!-- =========================================
  Section from: chapters/06-stats-models-ci.qmd
  ========================================= -->
 <h2 id="질문에서-답변으로-층화-및-결과-모델"><a class="header" href="#질문에서-답변으로-층화-및-결과-모델">질문에서 답변으로: 층화 및 결과 모델</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 </code></pre>
 <p>마지막으로, 이 책의 나머지 부분 대부분의 주제인 인과적 질문에 답하는 방법으로 관심을 돌려보겠다.
@@ -5074,7 +5074,7 @@ lm(
 </code></pre>
 <p>하지만 이러한 일반화가 공짜로 얻어지는 것은 아니다: 우리는 이제 데이터가 희박한 영역 전반에 걸쳐 추정을 하기 위해 모수적 통계 모델을 도입했다.
 <code>satisfaction ~ update_frequency + num_users</code> 모델에서 얻은 추정치가 정확히 정답인 이유는 <code>lm</code>의 기저에 깔린 통계 모델이 우리의 시뮬레이션과 완벽하게 일치하기 때문이다.
-예를 들어, <code>satisfaction</code>과 <code>num_users</code> 사이의 관계가 선형이므로, 이 모델을 적합시킬 때 우리는 차원의 문제로 고통받지 않는다(비록 선형 회귀 또한 행과 열의 수에 따른 자체적인 한계가 있긴 하지만요).
+예를 들어, <code>satisfaction</code>과 <code>num_users</code> 사이의 관계가 선형이므로 이 모델을 적합시킬 때 우리는 차원의 문제로 고통받지 않는다(비록 선형 회귀 또한 행과 열의 수에 따른 자체적인 한계가 있긴 하지만요).
 즉, 우리는 이제 모델에 있는 변수들 사이의 관계에 대한 수학적 표현인 올바른 **함수 형태(functional form)**에 의존하게 된 것이다 (tip-functional-form 에서 더 자세한 내용을 확인하라).
 우리는 노출과 교란 요인 모두에 대해 올바른 함수 형태가 필요하다.
 이를 잘 모델링하려면 이러한 변수들과 결과 사이의 관계의 성격에 대한 이해가 필요하다.</p>
@@ -5150,8 +5150,8 @@ satisfaction4_strat |&gt;
 <p>결과 회귀(Outcome regression)는 우리가 모델에 사용하는 추정량(estimator)의 가정을 충족할 때 매우 잘 작동할 수 있다.
 예를 들어, 결과와 회귀 변수 사이의 관계를 이해하고 모델의 가정, 특히 선형성을 믿는다면 OLS는 매우 유익할 수 있다.
 통계적으로 매우 효율적이다(즉, 표준 오차가 작다).
-또한 부트스트랩(부트스트랩) 없이도 명목상으로 정확한 신뢰 구간을 얻을 수 있다.
-데이터를 분석하는 과학자나 다른 사람들도 대개 선형 회귀에 익숙하므로, 인과 효과를 계산하기 위해 여러분이 한 일을 이해하기가 더 쉽다. 사실 결과와 노출 사이에 선형 관계가 있고 인과적 가정 에서 제시한 인과적 가정을 충족한다면, <em>상관관계가 곧 인과관계</em>라고 말할 수 있다.</p>
+부트스트랩(부트스트랩) 없이도 명목상으로 정확한 신뢰 구간을 얻을 수 있다.
+데이터를 분석하는 과학자나 다른 사람들도 대개 선형 회귀에 익숙하므로 인과 효과를 계산하기 위해 여러분이 한 일을 이해하기가 더 쉽다. 사실 결과와 노출 사이에 선형 관계가 있고 인과적 가정 에서 제시한 인과적 가정을 충족한다면, <em>상관관계가 곧 인과관계</em>라고 말할 수 있다.</p>
 <p>그렇다면 왜 인과 효과를 계산할 때 항상 결과 모델을 사용하지 않을까?
 첫째, (예를 들어 역확률 모델에서처럼) 결과 대신 노출을 모델링하는 데 더 자신이 있을 수 있다.
 우리는 G-추정 와 이중 로버스트 모델 에서 이 아이디어를 더 탐구할 것이다.
@@ -5163,7 +5163,7 @@ satisfaction4_strat |&gt;
 <p>만약 모델에 상호작용이 <em>있다면</em>, 즉 노출이 결과에 미치는 영향이 다른 요인에 따라 달라진다면, 더 이상 해석할 수 있는 단일 계수가 존재하지 않게 된다.
 우리는 관심 있는 모집단에서 해당 요인의 분포를 고려하여 한계 효과를 추정하고 싶을 수 있다.
 왜일까?
-우리는 궁극적으로 대상 모집단에 노출을 권장해야 할지 여부를 결정하려고 하므로, 평균적으로 그것이 유익할지 알고 싶기 때문이다.</p>
+우리는 궁극적으로 대상 모집단에 노출을 권장해야 할지 여부를 결정하려고 하므로 평균적으로 그것이 유익할지 알고 싶기 때문이다.</p>
 <p>업데이트 빈도가 인과 효과를 가지지만 그 효과가 고객 유형에 따라 달라지는 의 변형을 고려해 보자.
 프리미엄 고객의 경우 일간 업데이트가 만족도를 5점 <em>증가</em>시킨다.
 무료 고객의 경우 일간 업데이트가 만족도를 5점 <em>감소</em>시킨다.
@@ -5192,7 +5192,7 @@ satisfaction4_strat |&gt;
 이 경우 역확률 가중치 부여나 유사한 방법들도 사용할 수 없다.
 그러나 도구 변수 분석, 회귀 불연속, 또는 이중 차분법과 같은 다른 방법을 사용할 수 있을지도 모른다 (도구 변수와 관련 방법들 및 이중 차분법; 아래에서 이 방법들을 요약한다).
 둘째는 시간 가변적(time-varying) 노출과 교란이 있는 경우이다.
-선형 회귀는 편향 없이 이러한 유형의 효과를 추정할 수 없으므로, 이를 올바르게 계산하려면 역확률 가중치 부여나 g-추정(g-computation)과 같은 방법이 필요하다.
+선형 회귀는 편향 없이 이러한 유형의 효과를 추정할 수 없으므로 이를 올바르게 계산하려면 역확률 가중치 부여나 g-추정(g-computation)과 같은 방법이 필요하다.
 책의 대부분에서 우리는 간단한 전후 데이터를 분석할 것이다: 기준점 데이터가 있고 단일 시점에 노출이 발생하며 노출 후에 결과가 발생한다.
 시간에 따른 인과 추론 및 다른 장들에서 우리는 더 복잡한 질문과 데이터를 다룰 것이다.</p>
 <p>인과 추론을 위한 추정량 개요</p>
@@ -5215,7 +5215,7 @@ satisfaction4_strat |&gt;
 <li><strong>합성 대조군 (Synthetic controls)</strong>: 비처치 단위들의 가중치 조합이 처치되지 않았을 때의 처치 단위의 결과를 밀접하게 근사할 수 있다. 합성 대조군은 이중 차분법과 밀접한 관련이 있다.</li>
 </ul>
 <h3 id="무작위-시험에서의-인과-방법론"><a class="header" href="#무작위-시험에서의-인과-방법론">무작위 시험에서의 인과 방법론</a></h3>
-<p>무작위 시험은 인과 추론을 위해 우리가 해야 하는 많은 가정들을 완화해 준다.
+<p>무작위 시험은 인과 추론을 위해 우리가 해야 하는 많은 가정을 완화해 준다.
 무작위 배정이 성공했다면 교란 요인이 존재하지 않기 때문에 이를 통제할 필요가 없다.
 그러나 무작위 노출에 대해서도 인과 방법론은 여전히 유용할 수 있다.</p>
 <p>업데이트 빈도가 각 고객에게 무작위로 배정되지만 고객 유형과 업무 시간은 여전히 고객 만족도의 원인인 의 변형을 고려해 보자.
@@ -5365,7 +5365,7 @@ plot_estimates(satisfaction_randomized)
  Section from: chapters/07-prep-data.qmd
  ========================================= -->
 <h2 id="인과적-질문에-답하기-위한-데이터-준비"><a class="header" href="#인과적-질문에-답하기-위한-데이터-준비">인과적 질문에 답하기 위한 데이터 준비</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("polishing")
 </code></pre>
 <p>여러 면에서 인과 추론을 위한 데이터 준비와 탐색적 분석은 묘사(description)나 예측(prediction)을 위한 것과 동일하다.
@@ -5397,7 +5397,7 @@ attractions_metadata
   group_by(year) |&gt;
   summarize(days = sum(n))
 </code></pre>
-<p>또한 개별 어트랙션의 대기 시간에 대한 데이터도 있다.
+<p>개별 어트랙션의 대기 시간에 대한 데이터도 있다.
 예를 들어, ’세븐 드워프 마인 트레인(Seven Dwarfs Mine Train)’이라는 어트랙션의 데이터는 다음과 같다.</p>
 <pre><code class="language-r">seven_dwarfs_train
 </code></pre>
@@ -5422,7 +5422,7 @@ attractions_metadata
 우리는 “Extra Magic Morning“이 공원 폐쇄 시간, 티켓 시즌, 그리고 과거 최고 기온에 근거하여 결정된다고 가정한다.
 마찬가지로, 이 세 가지 변수는 평균 게시 대기 시간의 원인이기도 하다.
 물론 이것은 매우 단순화된 DAG이다.
-게다가, 디즈니의 <em>누군가</em>는 2018년 엑스트라 매직 아워를 결정하는 배정 메커니즘을 알고 있었을 것이므로, 만약 우리가 그곳에서 일하고 있다면 그 과정에 대해 가능한 한 많은 것을 알아내고 싶을 것이다.
+게다가, 디즈니의 <em>누군가</em>는 2018년 엑스트라 매직 아워를 결정하는 배정 메커니즘을 알고 있었을 것이므로 만약 우리가 그곳에서 일하고 있다면 그 과정에 대해 가능한 한 많은 것을 알아내고 싶을 것이다.
 우리는 노출과 결과 모두에 대한 실제 인과 과정이 이보다 훨씬 더 복잡할 것이라고 상상한다.
 하지만 사례 연구를 위해 단순함을 유지하겠다.</p>
 <pre><code class="language-r">library(ggdag)
@@ -5584,7 +5584,7 @@ NaN을 NA로 대체합니다
 seven_dwarfs_9
 </code></pre>
 <h2 id="여러-데이터-소스-활용하기"><a class="header" href="#여러-데이터-소스-활용하기">여러 데이터 소스 활용하기</a></h2>
-<p>이제 결과가 정해졌으므로, 노출 변수와 분석에서 조정할 해당 날짜의 공원 관련 변수들을 가져와야 한다.
+<p>이제 결과가 정해졌으므로 노출 변수와 분석에서 조정할 해당 날짜의 공원 관련 변수들을 가져와야 한다.
 이 DAG를 살펴보면, 세 개의 열린 백도어 경로가 있음을 알 수 있다.
 우리는 각 경로 상의 세 가지 교란 요인인 티켓 시즌, 공원 폐쇄 시간, 그리고 과거 최고 기온을 통해 이들을 닫을 수 있다.
 이 변수들은 <code>parks_metadata_raw</code> 데이터셋에 들어 있다.
@@ -5597,7 +5597,7 @@ seven_dwarfs_9
 </code></pre>
 <p>이 분석을 위해 우리는 <code>date</code> (조인을 위한 ID 역할을 할 관찰 날짜), <code>wdw_ticket_season</code> (해당 날짜의 티켓 시즌), <code>wdwmaxtemp</code> (과거 최고 기온), <code>mkclose</code> (매직 킹덤 폐쇄 시간), 그리고 <code>mkemhmorn</code> (매직 킹덤에 아침 엑스트라 매직 아워가 있었는지 여부) 변수가 필요하다.</p>
 <pre><code class="language-r">parks_metadata &lt;- parks_metadata_raw |&gt;
-## 노출 정의, 배정 절차,
+# 노출 정의, 배정 절차,
 그리고 분석 계획: ID, 노출, 교란 요인들을 선택합니다
   select(
 # id
@@ -5609,7 +5609,7 @@ seven_dwarfs_9
     park_temperature_high = wdwmaxtemp,
     park_close = mkclose
   ) |&gt;
-## 적격성 기준: 2018년의 날짜들
+# 적격성 기준: 2018년의 날짜들
   filter(year(park_date) == 2018)
 </code></pre>
 <p><strong>[팁]</strong></p>
@@ -5698,7 +5698,7 @@ ticket_season_by_month |&gt;
 </code></pre>
 <p><em>그림 75: 월별 월트 디즈니 월드의 과거 최고 기온(화씨). 따뜻한 기후에 위치하여 공원이 특별히 추워지지는 않지만 기온은 연중 내내 꽤 많이 변하며 여름에는 매우 덥다.</em></p>
 <p>이제 교란 요인 및 노출 데이터(<code>parks_metadata</code>)를 결과 데이터(<code>seven_dwarfs_9</code>)와 결합하여 하나의 분석용 데이터셋을 만들어 보자.
-이 경우에는 간단한 1:1 매칭이며 <code>seven_dwarfs_9</code>에 <code>parks_metadata</code>를 붙이려고 하므로, 왼쪽 조인(left join)을 사용할 수 있다.</p>
+이 경우에는 간단한 1:1 매칭이며 <code>seven_dwarfs_9</code>에 <code>parks_metadata</code>를 붙이려고 하므로 왼쪽 조인(left join)을 사용할 수 있다.</p>
 <p><strong>[참고]</strong></p>
 <blockquote>
 <p>조인(Joining)은 미묘한 데이터 조작 주제이지만 분석용 데이터셋을 만드는 데 필수적인 경우가 많다.
@@ -5727,12 +5727,12 @@ seven_dwarfs_9
 </code></pre>
 <h2 id="기술-통계-표-생성하기"><a class="header" href="#기술-통계-표-생성하기">기술 통계 표 생성하기</a></h2>
 <p>기술 통계 표를 만들어 데이터셋을 조감해 보자.
-R에는 이를 위한 많은 도구들이 있으며 우리는 <code>{gtsummary}</code> 패키지의 <code>tbl_summary</code> 함수를 사용할 것이다.
-또한 표의 변수 이름을 정리하기 위해 <code>{labelled}</code> 패키지를 사용할 것이다.</p>
+R에는 이를 위한 많은 도구가 있으며 우리는 <code>{gtsummary}</code> 패키지의 <code>tbl_summary</code> 함수를 사용할 것이다.
+표의 변수 이름을 정리하기 위해 <code>{labelled}</code> 패키지를 사용할 것이다.</p>
 <p>에서 아침에 엑스트라 매직 아워가 없었던 날이 더 많았음을 알 수 있다.
 약간의 차이로 평수기 티켓 시즌이었던 날이 가장 많았으며 노출군과 비노출군 날짜 모두 세 종류의 티켓 가격 시즌을 모두 포함하고 있었다.
 폐쇄 시간 중에서는 22:00와 23:00가 가장 흔했다.
-또한 폐쇄 시간 등에서 관측치가 희소하거나 비어 있는 셀들이 보이는데, 여기서 긍정성 위배(positivity violations)가 발생할 수 있다.
+폐쇄 시간 등에서 관측치가 희소하거나 비어 있는 셀들이 보이는데, 여기서 긍정성 위배(positivity violations)가 발생할 수 있다.
 엑스트라 매직 아워가 있었던 날은 아주 약간 더 시원했지만 큰 차이는 아니었다.</p>
 <pre><code class="language-r">library(gtsummary)
 library(labelled)
@@ -5783,7 +5783,7 @@ vis_miss(seven_dwarfs_9)
 이 정도의 결측치는 우리 결과에 큰 영향을 미칠 가능성이 낮다.
 이번 첫 분석에서는 게시된 대기 시간의 결측값을 무시할 것이다.
 실제 대기 시간(actual wait times)에는 훨씬 많은 결측치가 있으며 이 주제는 결측치와 측정 에서 다시 다룰 것이다.
-아직 이 결과를 사용하고 있지 않으므로, 이 또한 일단 제쳐두겠다.</p>
+아직 이 결과를 사용하고 있지 않으므로 이 또한 일단 제쳐두겠다.</p>
 <h2 id="인과적-가정-탐색하기"><a class="header" href="#인과적-가정-탐색하기">인과적 가정 탐색하기</a></h2>
 <p>인과적 가정과 인과 추론은 (단지) 통계적인 문제만은 아니다에서 보았듯이, 데이터만으로는 인과 추론에 필요한 검증 불가능한 가정 문제를 해결할 수 없다.
 하지만 여전히 귀중한 정보를 제공한다.</p>
@@ -5801,7 +5801,7 @@ vis_miss(seven_dwarfs_9)
   group_by(exposure, exposure_type) |&gt;
   summarize(...)
 </code></pre>
-<p>또한 측정하기 어려운 방식으로 아침 엑스트라 매직 아워들이 서로 다를 수도 있다; 우리는 많은 조사를 하지 않고는 이를 확인하지 못할 수도 있다.
+<p>측정하기 어려운 방식으로 아침 엑스트라 매직 아워들이 서로 다를 수도 있다; 우리는 많은 조사를 하지 않고는 이를 확인하지 못할 수도 있다.
 이미 아침 엑스트라 매직 아워를 사용한다고 명확히 했으므로 이 가정을 더 이상 조사하지 않겠다.
 실무에서는 이러한 결정에 신중해야 하며 자신의 노출과 그 다양한 발현 양상에 대해 전문가가 되어야 한다.</p>
 <p>이제 긍정성(positivity)을 파헤쳐 보자.
@@ -5886,7 +5886,7 @@ ggplot(
   ) +
   theme(panel.grid.major.x = element_blank())
 </code></pre>
-<p><em>그림 78: 아침 엑스트라 매직 아워 여부에 따른 티켓 시즌 분포. 아침 엑스트라 매직 아워가 있었던 날과 없었던 날이 세 수준 모두에서 나타나므로, 긍정성 위배는 없는 것으로 보인다.</em></p>
+<p><em>그림 78: 아침 엑스트라 매직 아워 여부에 따른 티켓 시즌 분포. 아침 엑스트라 매직 아워가 있었던 날과 없었던 날이 세 수준 모두에서 나타나므로 긍정성 위배는 없는 것으로 보인다.</em></p>
 <p>긍정성 위배에 대한 다변수 체크</p>
 <p>세 가지 교란 요인들 사이에서 긍정성 위배의 잠재적 증거가 보인다.
 여기서는 변수가 아주 적기 때문에 이를 더 자세히 살펴볼 수 있다.
@@ -5944,7 +5944,7 @@ prop_exposed |&gt;
 이 데이터셋에 대해 조금만 생각해 보면 이는 실제로 말이 된다.
 플로리다에서 기온이 낮으면서 동시에 월트 디즈니 월드를 방문하기에 “성수기“로 간주될 만한 날은 크리스마스와 새해 연휴뿐이기 때문이다.
 이 기간 동안에는 역사적으로 항상 엑스트라 매직 아워가 있었다.</p>
-<p>또한 노출된 적이 없는 조합이 여러 개 있다.</p>
+<p>노출된 적이 없는 조합이 여러 개 있다.</p>
 <pre><code class="language-r">library(gt)
 prop_exposed |&gt;
   filter(prop_exposed %in% c(1, 0)) |&gt;
@@ -5961,12 +5961,12 @@ prop_exposed |&gt;
 만약 우연한 발생이라면, 우리 데이터의 공변량 공간에서 이러한 빈 영역들에 대해 유효하게 외삽(extrapolate)할 수 있게 해주는 통계적 가정을 세울 수 있을까?
 어떤 경우든, 적격성이나 추정 대상을 통해 우리가 묻고 있는 질문을 변경해야 할까?
 일단은 연구 질문이나 목표 시험 모방을 변경하지 않고 계속 진행하겠지만 이러한 관찰 결과들을 염두에 두고 향후 섹션에서 다른 옵션들을 탐구해 볼 것이다.</p>
-<p>이제 인과적 질문과 데이터(그리고 그 한계)에 대해 더 잘 이해하게 되었으므로, 우리가 찾고 있는 답의 추정치를 개선하기 위해 통계 모델을 사용하는 것으로 관심을 돌려보자.</p>
+<p>이제 인과적 질문과 데이터(그리고 그 한계)에 대해 더 잘 이해하게 되었으므로 우리가 찾고 있는 답의 추정치를 개선하기 위해 통계 모델을 사용하는 것으로 관심을 돌려보자.</p>
 <!-- =========================================
  Section from: chapters/08-propensity-scores.qmd
  ========================================= -->
 <h2 id="성향-점수"><a class="header" href="#성향-점수">성향 점수</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("polishing")
 </code></pre>
 <p>인과적 질문에 답하기 위한 데이터 준비 에서 제시했듯이, 우리가 답하고자 하는 인과적 질문은 다음과 같다: <strong>2018년 매직 킹덤에서 아침에 “엑스트라 매직 아워“가 있었는지 여부와 같은 날 오전 9시에서 10시 사이의 “세븐 드워프 마인 트레인” 어트랙션 평균 대기 시간 사이에 관계가 있는가?</strong> 아래는 이 질문에 대해 제안된 DAG이다.</p>
@@ -6015,7 +6015,7 @@ dag_plot +
 </code></pre>
 <p><em>그림 80: 특정 공원의 아침 엑스트라 매직 아워와 오전 9시에서 10시 사이의 평균 대기 시간 사이의 관계에 대해 제안된 DAG. 여기서 우리는 1) 엑스트라 매직 아워가 평균 대기 시간에 영향을 미치고 2) 엑스트라 매직 아워와 평균 대기 시간 모두 공원 폐쇄 시간, 과거 최고 기온, 그리고 티켓 시즌에 의해 결정된다고 믿는다는 것을 말하고 있다.</em></p>
 <p>이제 데이터에 대한 몇 가지 탐색적 분석을 마쳤으니, 이 질문에 어떻게 답해야 할까? 우리는 인과적 질문을 DAG로 표현하기 를 통해 닫아야 할 세 개의 백도어 경로가 있음을 알고 있다. 각 경로에는 하나의 변수가 있으며 결과적으로 세 개의 교란 요인이 존재한다: 그날의 과거 최고 기온, 공원 폐쇄 시간, 그리고 티켓 시즌(비수기, 평수기, 성수기)이다.
-또한 우리는 이 경로들을 닫을 수 있는 여러 가지 방법이 있다는 것도 알고 있다. 층화(stratification)는 차원의 저주(curse of dimensionality) 때문에 여기서 좋은 해결책이 아니므로, 통계 모델을 사용하는 것이 좋다. 하지만 어떤 관계를 모델링해야 할까? 이 세 가지를 고려해 보라.</p>
+우리는 이 경로들을 닫을 수 있는 여러 가지 방법이 있다는 것도 알고 있다. 층화(stratification)는 차원의 저주(curse of dimensionality) 때문에 여기서 좋은 해결책이 아니므로 통계 모델을 사용하는 것이 좋다. 하지만 어떤 관계를 모델링해야 할까? 이 세 가지를 고려해 보라.</p>
 <pre><code class="language-r">#|   - "노출(exposure)로 들어가는 경로를 닫을까요?"
 #|   - "아니면 결과(outcome)로 들어가는 경로를 닫을까요?"
 #|   - "둘 다 닫을까요?"
@@ -6061,7 +6061,7 @@ dag_plot +
   family = binomial()
 )
 </code></pre>
-<p>우리는 <code>predict</code>나 <code>fitted</code>를 사용하여 확률 척도상의 예측값을 추출함으로써 성향 점수를 얻을 수 있다. 하지만 <a href="https://broom.tidymodels.org/">{<code>broom</code>}</a> 패키지의 <code>augment</code> 함수를 사용하면 이러한 성향 점수를 추출하여 원래의 데이터 프레임에 추가하는 과정을 한 번에 수행할 수 있으므로, 이 접근 방식을 사용할 것이다. 예측값은 기본적으로 <em>선형 로짓(linear logit)</em> 척도로 제공된다. <code>type.predict</code> 인자를 <code>"response"</code>로 설정하면 예측값을 <em>확률</em> 척도로 추출하겠다는 의미이다. <code>data</code> 인자는 원래의 데이터 프레임을 포함한다. 이를 비워두면 성향 점수 모델에 포함된 변수들만 있는 데이터 프레임이 반환된다. 하지만 우리에게는 결과 변수도 필요하므로, 데이터셋에 새로운 날짜가 추가되는 것은 아니더라도 전체 데이터 프레임을 사용하는 것이 편리하다. 이 코드는 적합된 로지스틱 회귀 모델에 해당하는 6개의 추가 열과 <code>df</code>의 모든 구성 요소로 이루어진 새로운 데이터 프레임을 출력할 것이다. <code>.fitted</code> 열이 바로 성향 점수이다. broom의 편리한 세부 사항은 함수에서 반환되는 열들이 R의 여러 모델에 걸쳐 일관되게 유지된다는 점이며 따라서 이 장의 코드는 많은 유형의 broom 출력물에 대해 작동할 것이다.</p>
+<p>우리는 <code>predict</code>나 <code>fitted</code>를 사용하여 확률 척도상의 예측값을 추출함으로써 성향 점수를 얻을 수 있다. 하지만 <a href="https://broom.tidymodels.org/">{<code>broom</code>}</a> 패키지의 <code>augment</code> 함수를 사용하면 이러한 성향 점수를 추출하여 원래의 데이터 프레임에 추가하는 과정을 한 번에 수행할 수 있으므로 이 접근 방식을 사용할 것이다. 예측값은 기본적으로 <em>선형 로짓(linear logit)</em> 척도로 제공된다. <code>type.predict</code> 인자를 <code>"response"</code>로 설정하면 예측값을 <em>확률</em> 척도로 추출하겠다는 의미이다. <code>data</code> 인자는 원래의 데이터 프레임을 포함한다. 이를 비워두면 성향 점수 모델에 포함된 변수들만 있는 데이터 프레임이 반환된다. 하지만 우리에게는 결과 변수도 필요하므로 데이터셋에 새로운 날짜가 추가되는 것은 아니더라도 전체 데이터 프레임을 사용하는 것이 편리하다. 이 코드는 적합된 로지스틱 회귀 모델에 해당하는 6개의 추가 열과 <code>df</code>의 모든 구성 요소로 이루어진 새로운 데이터 프레임을 출력할 것이다. <code>.fitted</code> 열이 바로 성향 점수이다. broom의 편리한 세부 사항은 함수에서 반환되는 열들이 R의 여러 모델에 걸쳐 일관되게 유지된다는 점이며 따라서 이 장의 코드는 많은 유형의 broom 출력물에 대해 작동할 것이다.</p>
 <pre><code class="language-r">glm(
   exposure ~ confounder_1 + confounder_2,
   data = df,
@@ -6126,7 +6126,7 @@ seven_dwarfs_9_with_ps |&gt;
 이를 시각화하는 좋은 방법은 대칭 히스토그램(mirrored histograms)이다.
 이를 만들기 위해 <code>{halfmoon}</code> 패키지의 <code>geom_mirror_histogram</code>을 사용할 것이다.
 아래 코드는 두 개의 성향 점수 히스토그램을 생성한다. 하나는 노출군(아침 엑스트라 매직 아워가 있는 날짜)을 위해 “위“에, 다른 하나는 비노출군을 위해 “아래“에 배치한다.
-또한 <code>scale_y_continuous(labels = abs)</code>를 통해 y축 레이블이 (아래쪽 히스토그램의 경우 음수 값이 아닌) 절대값을 사용하도록 조정할 것이다.</p>
+<code>scale_y_continuous(labels = abs)</code>를 통해 y축 레이블이 (아래쪽 히스토그램의 경우 음수 값이 아닌) 절대값을 사용하도록 조정할 것이다.</p>
 <pre><code class="language-r">library(halfmoon)
 ggplot(
   seven_dwarfs_9_with_ps,
@@ -6295,7 +6295,7 @@ matched_data
   filter(subclass == 45) |&gt;
   select(park_date, park_temperature_high, park_ticket_season, park_close)
 </code></pre>
-<p>우리는 또한 어떤 날짜들이 매칭되지 <em>않았는지</em> 알고 싶을 수 있다. 엑스트라 매직 아워가 있었던 모든 날짜를 유지했으므로, 제외된 모든 날짜들은 엑스트라 매직 아워가 없었던 날들임을 알 수 있다. 안티 조인(anti-join)을 사용하여 매칭된 데이터에 없는 날짜들을 확인할 수 있다.</p>
+<p>우리는 또한 어떤 날짜들이 매칭되지 <em>않았는지</em> 알고 싶을 수 있다. 엑스트라 매직 아워가 있었던 모든 날짜를 유지했으므로 제외된 모든 날짜은 엑스트라 매직 아워가 없었던 날들임을 알 수 있다. 안티 조인(anti-join)을 사용하여 매칭된 데이터에 없는 날짜들을 확인할 수 있다.</p>
 <pre><code class="language-r">seven_dwarfs_9_with_ps |&gt;
   anti_join(matched_data, by = "park_date") |&gt;
   select(park_date, park_extra_magic_morning, .fitted)
@@ -6439,7 +6439,7 @@ seven_dwarfs_9_with_wt |&gt;
   xlab("안정화된 ATE 가중치")
 </code></pre>
 <p><em>그림 86: 안정화된 ATE 가중치의 분포. 그 분포가 안정화되지 않은 가중치보다 훨씬 더 제한적이며 평균 가중치는 1이다.</em></p>
-<p>극단적인 가중치(및 부족한 중첩)를 해결하기 위해 사용되는 또 다른 기술 세트는 **트리밍(trimming)**과 **절단(truncation)**이다. 트리밍은 성향 점수의 허용 범위를 설정하고 그 범위를 벗어나는 관측치들을 분석에서 제외하는 것이다. 트리밍을 할 때는 적합도와 캘리브레이션을 개선하기 위해 성향 점수 모델을 다시 적합시켜야 한다. 절단은 관측치를 제외하는 대신, 허용 범위를 벗어나는 모든 값을 해당 범위의 최솟값 또는 최댓값으로 <em>절단</em>하는 것이다. 절단은 때때로 **윈저화(Winsorizing)**라고도 불린다. 저자들에 따라 “트리밍“과 “절단“을 혼용하거나 심지어 반대 의미로 사용하기도 하므로, 자신이 의미하는 바를 명확히 하고 다른 분석가들이 의미하는 바도 잘 이해해야 한다.</p>
+<p>극단적인 가중치(및 부족한 중첩)를 해결하기 위해 사용되는 또 다른 기술 세트는 **트리밍(trimming)**과 **절단(truncation)**이다. 트리밍은 성향 점수의 허용 범위를 설정하고 그 범위를 벗어나는 관측치들을 분석에서 제외하는 것이다. 트리밍을 할 때는 적합도와 캘리브레이션을 개선하기 위해 성향 점수 모델을 다시 적합시켜야 한다. 절단은 관측치를 제외하는 대신, 허용 범위를 벗어나는 모든 값을 해당 범위의 최솟값 또는 최댓값으로 <em>절단</em>하는 것이다. 절단은 때때로 **윈저화(Winsorizing)**라고도 불린다. 저자들에 따라 “트리밍“과 “절단“을 혼용하거나 심지어 반대 의미로 사용하기도 하므로 자신이 의미하는 바를 명확히 하고 다른 분석가들이 의미하는 바도 잘 이해해야 한다.</p>
 <p><code>propensity</code> 패키지는 이러한 과정들을 관리하기 위한 헬퍼 함수들을 제공한다. <code>ps_trim</code>은 관측치들을 트리밍하고 <code>ps_trunc</code>는 이들을 절단한다. <code>ps_refit</code>은 트리밍되지 않은 관측치들로만 성향 점수 모델을 다시 적합시킵니다. 여기서 몇 가지 주의할 점이 있다. 첫째, 우리는 점수를 트리밍할 최적의 범위를 결정하기 위해 적응형(adaptive) 방법을 사용하고 있다; 이 접근 방식은 결과 관측치들의 분산을 최적화한다. 둘째, 트리밍된 성향 점수에 대해 <code>ps_refit</code>을 사용하여 트리밍된 관측치 없이 성향 점수를 다시 계산한다. 셋째, <code>ps_trunc</code>에서 우리는 성향 점수를 하위 1% 미만인 경우 1% 값으로 절단하고 있다. 연구자들은 흔히 1%와 99% 백분위수에서 절단하지만 우리의 가장 높은 성향 점수는 약 0.50이므로 극단적인 가중치를 생성하지 않을 것이기 때문에 상한선은 그대로 둡니다.</p>
 <pre><code class="language-r">seven_dwarfs_9_with_wt &lt;- seven_dwarfs_9_with_wt |&gt;
   mutate(
@@ -6494,7 +6494,7 @@ seven_dwarfs_9_with_wt |&gt;
 </code></pre>
 <p><em>그림 89: 성향 점수가 1% 백분위수에서 절단된 상황에서의 안정화된 가중치 분포. 이전에 보았던 극단적인 가중치들이 약간 개선되었다.</em></p>
 <p>절단과 트리밍은 캘리퍼 사용과 마찬가지로 우리가 추론을 이끌어내는 인구 집단을 변화시킬 수 있다. 우리는 인과 추정치장에서 이를 더 조사할 것이다.</p>
-<p>극단적인 가중치가 종종 긍정성의 문제라는 점을 눈치챘을 것이다. 예를 들어 트리밍된 관측치들은 주로 엑스트라 매직 아워가 없었던 날들 중 이를 가질 예측 확률이 낮았던 날들이었다. 일단 성향 점수를 적합시켰다면, 트리밍되거나 절단된 결과들을 조사하여 왜 처음에 이를 수정해야 했는지 더 잘 이해할 수 있다. 여기서는 트리밍된 관측치들이 모두 티켓 시즌이 비수기이면서 폐쇄 시간이 늦고 따뜻했던 날들인 것으로 보인다. 아마도 이러한 날들은 디즈니의 요구 사항에 따라 구조적으로 아침 엑스트라 매직 아워를 가질 수 없는 날들일 수 있다. 성향 점수에 따라 관측치를 동적으로 제거하기보다는 제외 기준을 수정하는 것이 좋을 수 있으므로, 그것이 사실인지 확인하고 싶을 것이다.</p>
+<p>극단적인 가중치가 종종 긍정성의 문제라는 점을 눈치챘을 것이다. 예를 들어 트리밍된 관측치들은 주로 엑스트라 매직 아워가 없었던 날들 중 이를 가질 예측 확률이 낮았던 날들이었다. 일단 성향 점수를 적합시켰다면, 트리밍되거나 절단된 결과들을 조사하여 왜 처음에 이를 수정해야 했는지 더 잘 이해할 수 있다. 여기서는 트리밍된 관측치들이 모두 티켓 시즌이 비수기이면서 폐쇄 시간이 늦고 따뜻했던 날들인 것으로 보인다. 아마도 이러한 날들은 디즈니의 요구 사항에 따라 구조적으로 아침 엑스트라 매직 아워를 가질 수 없는 날들일 수 있다. 성향 점수에 따라 관측치를 동적으로 제거하기보다는 제외 기준을 수정하는 것이 좋을 수 있으므로 그것이 사실인지 확인하고 싶을 것이다.</p>
 <pre><code class="language-r">seven_dwarfs_9_with_wt |&gt;
   filter(is_unit_trimmed(trimmed_ps)) |&gt;
   select(
@@ -6514,7 +6514,7 @@ seven_dwarfs_9_with_wt |&gt;
  Section from: chapters/09-evaluating-ps.qmd
  ========================================= -->
 <h2 id="성향-점수-모델-평가하기"><a class="header" href="#성향-점수-모델-평가하기">성향 점수 모델 평가하기</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("polishing")
 </code></pre>
 <p>성향 점수는 본질적으로 <em>균형(balancing)</em> 점수이다.
@@ -6837,13 +6837,13 @@ ggplot(
 <p><em>그림 96: 성향 점수 매칭에서 다양한 캘리퍼 너비에 따른 균형 지표. 성향 점수 역설을 보여준다.</em></p>
 <p>실무적으로 성향 점수 역설은 두 가지 이유로 그리 큰 문제가 되지 않는다. 첫째, 많은 데이터셋에서 역설이 발생하기 훨씬 전에 매칭을 솎아냄으로써 균형이 개선되는 것을 확인할 수 있다.
 둘째, 만약 캘리퍼가 너무 엄격하여 균형을 악화시킨다는 것을 알게 된다면, 간단히 덜 엄격한 캘리퍼를 사용하면 된다.
-그렇긴 하지만 <code>{MatchIt}</code>에서 사용할 수 있는 거친 정확 매칭(coarsened exact matching)이나 마할라노비스 거리 매칭(Mahalanobis distance matching)과 같은 다른 매칭 알고리즘들은 이러한 문제를 겪지 않으므로, 만약 역설이 발생하고 있지만 계속해서 솎아내기가 필요하다고 느껴진다면 고려해 볼 만한 대안이다.</p>
+그렇긴 하지만 <code>{MatchIt}</code>에서 사용할 수 있는 거친 정확 매칭(coarsened exact matching)이나 마할라노비스 거리 매칭(Mahalanobis distance matching)과 같은 다른 매칭 알고리즘들은 이러한 문제를 겪지 않으므로 만약 역설이 발생하고 있지만 계속해서 솎아내기가 필요하다고 느껴진다면 고려해 볼 만한 대안이다.</p>
 <h2 id="인과-효과-추정하기-1"><a class="header" href="#인과-효과-추정하기-1">인과 효과 추정하기</a></h2>
 <!-- =========================================
  Section from: chapters/10-estimands.qmd
  ========================================= -->
 <h2 id="인과-추정치"><a class="header" href="#인과-추정치">인과 추정치</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 </code></pre>
 <h2 id="추정-대상-추정량-추정치"><a class="header" href="#추정-대상-추정량-추정치">추정 대상, 추정량, 추정치</a></h2>
@@ -7004,8 +7004,8 @@ tbl_summary(
 </code></pre>
 <p><em>표 19: touringplans 데이터셋의 엑스트라 매직 아워에 대한 요약 표. 이 표는 관찰된 인구에서 이 변수들의 분포를 보여준다.</em></p>
 <p>이를 보면, 294일은 아침에 엑스트라 매직 아워가 없었고 60일은 있었다.
-또한 엑스트라 매직 아워가 있었던 날의 30%가 성수기였던 반면, 그렇지 않았던 날은 20%가 성수기였다.
-게다가 엑스트라 매직 아워가 있는 날은 그렇지 않은 날에 비해 오후 6시(18:00:00)에 폐쇄될 확률이 더 높았다.
+엑스트라 매직 아워가 있었던 날의 30%가 성수기였던 반면, 그렇지 않았던 날은 20%가 성수기였다.
+엑스트라 매직 아워가 있는 날은 그렇지 않은 날에 비해 오후 6시(18:00:00)에 폐쇄될 확률이 더 높았다.
 엑스트라 매직 아워가 있는 날의 최고 기온 중앙값은 83도로, 그렇지 않은 날보다 약간 낮았다.</p>
 <p>이제 ATE를 추정하기 위해 성향 점수 가중치를 구성해 보자.
 성향 점수에서 보았듯이, <code>{propensity}</code> 패키지는 가중치를 추정하기 위한 헬퍼 함수들을 가지고 있다.
@@ -7018,7 +7018,7 @@ seven_dwarfs_wts &lt;- seven_dwarfs_with_ps |&gt;
 <pre><code class="language-r">ggplot(seven_dwarfs_wts, aes(x = w_ate)) +
   geom_histogram(bins = 50)
 </code></pre>
-<p><em>그림 98: 아침 엑스트라 매직 아워 여부에 따른 평균 처치 효과(ATE) 가중치의 히스토그램. ATE 가중치는 1부터 무한대까지의 범위를 가질 수 있으므로, 실제 가중치의 범위에 주의를 기울이는 것이 중요하다.</em></p>
+<p><em>그림 98: 아침 엑스트라 매직 아워 여부에 따른 평균 처치 효과(ATE) 가중치의 히스토그램. ATE 가중치는 1부터 무한대까지의 범위를 가질 수 있으므로 실제 가중치의 범위에 주의를 기울이는 것이 중요하다.</em></p>
 <p>[]에서 많은 가중치가 1(ATE 가중치가 가질 수 있는 가장 작은 값)에 가깝고 가장 큰 가중치(약 24)까지 긴 꼬리가 이어져 있다.
 이 분포는 ATE 가중치의 잠재적인 문제를 부각시킨다.
 가중치의 범위가 1부터 무한대까지이기 때문에, 작은 표본에서 가중치가 너무 크면 추정치에 편향이 생길 수 있다(유한 표본 편향, finite sample bias).
@@ -7119,7 +7119,7 @@ ggplot(bias, aes(x = n, y = bias)) +
 (2) 노출군과 비노출군에서의 공변량 분포 (즉, 중첩이 잘 되어 있는가? 중첩이 좋지 않은 경우 발생하는 잠재적인 긍정성 위배 영역은 가중치가 너무 커질 수 있는 영역이다)
 (3) 표본 크기.</p>
 </blockquote>
-<p>역확률 가중치 부여는 (바라건대) 관측치들이 교란 요인들에 대해 균형을 이루는 가상 인구(pseudo-population)를 생성한다. 이 가상 인구는 원래의 표본 인구와 다르며 (진단 및 의사소통 목적으로) 그 차이를 이해하는 것이 도움이 된다. <code>{gtsummary}</code> 패키지는 <em>가중치가 적용된</em> 표를 생성할 수 있게 해주며 이는 가중치에 의해 생성된 가상 인구에 대한 직관을 얻는 데 도움을 준다. 먼저, <code>{survey}</code> 패키지를 불러오고 설문 조사 설계 객체(survey design object)를 생성해야 한다. <code>{survey}</code> 패키지는 가중치를 사용하여 통계량과 모델을 계산하는 기능을 지원한다. 역사적으로 많은 연구자들이 설문 조사 분석에 가중치를 통합하는 기술들을 적용해 왔다. 비록 우리가 설문 조사 분석을 하고 있는 것은 아니지만 동일한 기술들이 우리의 성향 점수 가중치에도 유용하게 쓰인다.</p>
+<p>역확률 가중치 부여는 (바라건대) 관측치들이 교란 요인들에 대해 균형을 이루는 가상 인구(pseudo-population)를 생성한다. 이 가상 인구는 원래의 표본 인구와 다르며 (진단 및 의사소통 목적으로) 그 차이를 이해하는 것이 도움이 된다. <code>{gtsummary}</code> 패키지는 <em>가중치가 적용된</em> 표를 생성할 수 있게 해주며 이는 가중치에 의해 생성된 가상 인구에 대한 직관을 얻는 데 도움을 준다. 먼저, <code>{survey}</code> 패키지를 불러오고 설문 조사 설계 객체(survey design object)를 생성해야 한다. <code>{survey}</code> 패키지는 가중치를 사용하여 통계량과 모델을 계산하는 기능을 지원한다. 역사적으로 많은 연구자가 설문 조사 분석에 가중치를 통합하는 기술들을 적용해 왔다. 비록 우리가 설문 조사 분석을 하고 있는 것은 아니지만 동일한 기술들이 우리의 성향 점수 가중치에도 유용하게 쓰인다.</p>
 <pre><code class="language-r">library(survey)
 library(halfmoon)
 hdr &lt;- paste0(
@@ -7172,7 +7172,7 @@ ggplot(seven_dwarfs_wts, aes(.fitted, group = park_extra_magic_morning)) +
 첫째, 실제 관찰된 인구 집단에는 노출된 날보다 노출되지 않은 날(아침에 엑스트라 매직 아워가 없었던 날)이 더 많다.
 이런 이유로 관찰된 샘플에서의 분포를 보여주는 더 어두운 히스토그램을 통해 확인할 수 있다.
 마찬가지로, 노출된 날들이 상당히 더 많이 가중되었음을 위쪽의 밝은 파란색 영역을 통해 알 수 있다.
-또한 가중치를 적용한 후 두 분포가 비슷해 보임을 알 수 있다. 위쪽의 파란색 가중 분포의 모양이 아래쪽의 주황색 가중 분포의 모양과 유사하다.</p>
+가중치를 적용한 후 두 분포가 비슷해 보임을 알 수 있다. 위쪽의 파란색 가중 분포의 모양이 아래쪽의 주황색 가중 분포의 모양과 유사하다.</p>
 <p>우리의 추정 대상은 다음과 같음을 기억하라:</p>
 <p>$$E[Y(1) - Y(0)]</p>
 <p>$$
@@ -7296,7 +7296,7 @@ plot_weight_properties(plot_df, "ate")
 <p>ATT의 경우, 틸팅 함수는 인구 집단을 처치받은 집단과 더 비슷하게 만들려고 노력한다. 처치받지 않은 집단은 처치받을 오즈(odds)인 가중치를 갖게 되는데, 이는 ATE와 마찬가지로 0에서 무한대까지의 범위를 갖는다. 하지만 처치받은 집단은 이미 처치받은 집단과 같으므로 1의 가중치를 갖는다 .</p>
 <pre><code class="language-r">plot_weight_properties(plot_df, "att")
 </code></pre>
-<p><em>그림 102: ATT의 틸팅 함수와 성향 점수(x축) 범위에 따른 각 그룹 가중치의 거동. y축은 틸팅 함수 스칼라 값(위쪽 패널) 또는 성향 점수 값에 해당하는 가중치(아래쪽 두 패널)를 나타낸다. ATT의 경우 틸팅 함수는 성향 점수 $p$ 이므로, 가중치는 처치받은 집단에 대해 1이고 대조군에 대해 처치받을 오즈다. 처치받지 않은 관측치의 성향 점수가 1에 가까워질수록 오즈는 무한대로 발산한다.</em></p>
+<p><em>그림 102: ATT의 틸팅 함수와 성향 점수(x축) 범위에 따른 각 그룹 가중치의 거동. y축은 틸팅 함수 스칼라 값(위쪽 패널) 또는 성향 점수 값에 해당하는 가중치(아래쪽 두 패널)를 나타낸다. ATT의 경우 틸팅 함수는 성향 점수 $p$ 이므로 가중치는 처치받은 집단에 대해 1이고 대조군에 대해 처치받을 오즈다. 처치받지 않은 관측치의 성향 점수가 1에 가까워질수록 오즈는 무한대로 발산한다.</em></p>
 <p><code>seven_dwarfs_wts</code> 데이터 프레임에 ATT 가중치를 추가하고 그 분포를 살펴보자.</p>
 <pre><code class="language-r">seven_dwarfs_wts &lt;- seven_dwarfs_wts |&gt;
   mutate(w_att = wt_att(.fitted, park_extra_magic_morning))
@@ -7432,7 +7432,7 @@ tbl_svysummary(
   )
 </code></pre>
 <p><em>그림 107: 노출군 간의 성향 점수 분포를 나타낸 대칭 히스토그램. 어두운 막대는 가중치가 적용되지 않은 분포를 나타내고 유색 막대는 비노출군에서의 평균 처치 효과(ATU) 가중치로 가중된 분포를 나타냅니다.</em></p>
-<p>비노출군인 날들에 대한 가중치는 모두 1이므로, 이 그룹의 성향 점수 분포는 주황색으로 표시된 가중 가상 인구와 정확히 겹친다.
+<p>비노출군인 날들에 대한 가중치는 모두 1이므로 이 그룹의 성향 점수 분포는 주황색으로 표시된 가중 가상 인구와 정확히 겹친다.
 파란색 막대는 노출된 인구 집단이 비노출군 분포와 일치하도록 상당히 상향 가중(upweighted)되었음을 나타냅니다.</p>
 <p>ATT와 마찬가지로, 우리의 추정 대상은 처치 상태에 대해 조건부화한다.
 ATC의 경우, 우리는 인과적 가정을 <em>처치받지 않은</em> 그룹에 대해서만 필수적인 것으로 완화한다.
@@ -7505,7 +7505,7 @@ tbl_svysummary(
   add_overall(last = TRUE)
 </code></pre>
 <p><em>표 23: ATM 가중치로 가중된 엑스트라 매직 아워에 대한 기술 통계 표. 이 표는 이러한 가중치에 의해 생성된 가상 인구에서의 변수 분포를 보여준다.</em></p>
-<p>이 특정 샘플에서, ATM 가중치는 ATT 가중치와 유사하므로, 이 표는 ATT 가중 표와 비슷해 보인다.
+<p>이 특정 샘플에서, ATM 가중치는 ATT 가중치와 유사하므로 이 표는 ATT 가중 표와 비슷해 보인다.
 이러한 유사성이 항상 보장되는 것은 아니며 ATM 가상 인구는 전체, 노출군, 그리고 비노출군 가중치 미적용 인구와 다르게 보일 수 있다.
 따라서 ATM 가중치를 사용할 때는 최종적으로 어떤 인구 집단에 대해 추론을 이끌어내게 될지 이해하기 위해 가중 표를 검토하는 것이 필수적이다.</p>
 <p>가중 가상 인구를 관찰하기 위해 다시 한번 대칭 히스토그램을 생성할 수 있다.</p>
@@ -7523,7 +7523,7 @@ tbl_svysummary(
   )
 </code></pre>
 <p><em>그림 110: 노출군 간의 성향 점수 분포를 나타낸 대칭 히스토그램. 어두운 막대는 가중치가 적용되지 않은 분포를 나타내고 유색 막대는 균등하게 매칭 가능한 집단에서의 평균 처치 효과(ATM) 가중치로 가중된 분포를 나타냅니다.</em></p>
-<p>ATM 가중치는 0과 1 사이로 제한되므로, 모든 관측치들은 하향 가중(downweighted)될 것이다.
+<p>ATM 가중치는 0과 1 사이로 제한되므로 모든 관측치은 하향 가중(downweighted)될 것이다.
 이는 작은 샘플에서 큰 가중치로 인해 발생할 수 있는 유한 표본 편향의 가능성을 제거하며 개선된 분산 속성을 갖는다.</p>
 <p>인과적 가정 또한 ATM에 대해서는 완화 된다: 우리는 ATE와 동일한 교환 가능성 및 긍정성 가정을 가지지만 이러한 가정들은 전체 인구가 아닌 오직 균등하게 매칭 가능한 사람들에 대해서만 요구된다.
 중첩 영역의 중간 부분에서의 교란이 덜 극단적이고 정의상 더 나은 긍정성을 갖기 때문에 이는 종종 더 실현 가능한 가정이 된다.</p>
@@ -7643,7 +7643,7 @@ tbl_svysummary(
   add_overall(last = TRUE)
 </code></pre>
 <p><em>표 24: 중첩된 집단에서의 평균 처치 효과(ATO) 가중치로 가중된 엑스트라 매직 아워에 대한 기술 통계 표. 이 표는 이러한 가중치에 의해 생성된 가상 인구에서의 변수 분포를 보여준다.</em></p>
-<p>ATM 가중치와 마찬가지로, ATO 가상 인구는 가중치가 적용되지 않은 전체, 노출군, 또는 비노출군 인구와 닮지 않았을 수 있으므로, 우리가 추론을 이끌어낼 인구 집단을 이해하기 위해 이러한 가중 표를 검토하는 것이 필수적이다.</p>
+<p>ATM 가중치와 마찬가지로, ATO 가상 인구는 가중치가 적용되지 않은 전체, 노출군, 또는 비노출군 인구와 닮지 않았을 수 있으므로 우리가 추론을 이끌어낼 인구 집단을 이해하기 위해 이러한 가중 표를 검토하는 것이 필수적이다.</p>
 <p>ATO 가중 가상 인구를 관찰하기 위해 다시 한번 대칭 히스토그램을 생성할 수 있다.</p>
 <pre><code class="language-r">ggplot(seven_dwarfs_wts, aes(.fitted, group = park_extra_magic_morning)) +
   geom_mirror_histogram(bins = 50) +
@@ -7660,9 +7660,9 @@ tbl_svysummary(
 </code></pre>
 <p><em>그림 114: 노출군 간의 성향 점수 분포를 나타낸 대칭 히스토그램. 어두운 막대는 가중치가 적용되지 않은 분포를 나타내고 유색 막대는 중첩된 집단에서의 평균 처치 효과(ATO) 가중치로 가중된 분포를 나타냅니다.</em></p>
 <dl>
-<dt id="는-atm-가상-인구와-유사해-보이지만-노출된-인구-집단에서-하향-가중downweighting이-증가한-것에서-알-수-있듯이-약간의-감쇄가-있다-중첩된또는-균등하게-매칭-가능한-집단이-목표일-때는-ato-가중치를-사용하는-것이-더-나은데-이는-더-나은-분산-속성을-갖기-때문이다-또-다른-장점은-성향-점수-모델에-포함된-모든-변수들이-로지스틱-회귀를-통해-적합된-경우-평균에서-완벽하게-균형을-이룬다는-점이다-러브-플롯love-plot을-살펴보자-에서는-ato-가중치로-가중되었을-때-세-가지-공변량-모두-smd가-0임을-알-수-있다"><a class="header" href="#는-atm-가상-인구와-유사해-보이지만-노출된-인구-집단에서-하향-가중downweighting이-증가한-것에서-알-수-있듯이-약간의-감쇄가-있다-중첩된또는-균등하게-매칭-가능한-집단이-목표일-때는-ato-가중치를-사용하는-것이-더-나은데-이는-더-나은-분산-속성을-갖기-때문이다-또-다른-장점은-성향-점수-모델에-포함된-모든-변수들이-로지스틱-회귀를-통해-적합된-경우-평균에서-완벽하게-균형을-이룬다는-점이다-러브-플롯love-plot을-살펴보자-에서는-ato-가중치로-가중되었을-때-세-가지-공변량-모두-smd가-0임을-알-수-있다">는 ATM 가상 인구와 유사해 보이지만 노출된 인구 집단에서 하향 가중(downweighting)이 증가한 것에서 알 수 있듯이 약간의 감쇄가 있다.
+<dt id="는-atm-가상-인구와-유사해-보이지만-노출된-인구-집단에서-하향-가중downweighting이-증가한-것에서-알-수-있듯이-약간의-감쇄가-있다-중첩된또는-균등하게-매칭-가능한-집단이-목표일-때는-ato-가중치를-사용하는-것이-더-나은데-이는-더-나은-분산-속성을-갖기-때문이다-또-다른-장점은-성향-점수-모델에-포함된-모든-변수가-로지스틱-회귀를-통해-적합된-경우-평균에서-완벽하게-균형을-이룬다는-점이다-러브-플롯love-plot을-살펴보자-에서는-ato-가중치로-가중되었을-때-세-가지-공변량-모두-smd가-0임을-알-수-있다"><a class="header" href="#는-atm-가상-인구와-유사해-보이지만-노출된-인구-집단에서-하향-가중downweighting이-증가한-것에서-알-수-있듯이-약간의-감쇄가-있다-중첩된또는-균등하게-매칭-가능한-집단이-목표일-때는-ato-가중치를-사용하는-것이-더-나은데-이는-더-나은-분산-속성을-갖기-때문이다-또-다른-장점은-성향-점수-모델에-포함된-모든-변수가-로지스틱-회귀를-통해-적합된-경우-평균에서-완벽하게-균형을-이룬다는-점이다-러브-플롯love-plot을-살펴보자-에서는-ato-가중치로-가중되었을-때-세-가지-공변량-모두-smd가-0임을-알-수-있다">는 ATM 가상 인구와 유사해 보이지만 노출된 인구 집단에서 하향 가중(downweighting)이 증가한 것에서 알 수 있듯이 약간의 감쇄가 있다.
 중첩된(또는 균등하게 매칭 가능한) 집단이 목표일 때는 ATO 가중치를 사용하는 것이 더 나은데, 이는 더 나은 분산 속성을 갖기 때문이다.
-또 다른 장점은 성향 점수 모델에 포함된 모든 변수들이 (로지스틱 회귀를 통해 적합된 경우) 평균에서 완벽하게 균형을 이룬다는 점이다.
+또 다른 장점은 성향 점수 모델에 포함된 모든 변수가 (로지스틱 회귀를 통해 적합된 경우) 평균에서 완벽하게 균형을 이룬다는 점이다.
 러브 플롯(Love plot)을 살펴보자.
 에서는 ATO 가중치로 가중되었을 때 세 가지 공변량 모두 SMD가 0임을 알 수 있다.</a></dt>
 <dd>여기서 ATO 가중치를 사용함으로써 발생하는 완벽한 균형은 성향 점수 추정에 로지스틱 회귀를 사용했을 때만 해당 된다. 다른 GLM 링크를 포함하여 다른 추정량을 사용하는 경우에는 완벽한 균형이 보장되지 않는다.</dd>
@@ -7710,8 +7710,8 @@ ATE의 경우 전체 매칭(full matching)을 사용해야 하고 ATM의 경우 
 하지만 매칭을 사용하면, 누가 왜 제외되었는지 생각하기가 더 쉽다.</p>
 <p>ATE, ATT, ATC, ATM을 목표로 하는 시뮬레이션 예제를 고려해 보자.
 ATE의 경우, 우리는 전체 인구 중에서 매칭되는 짝을 찾는다.
-ATT의 경우, 우리는 처치군(treated group)에 대한 짝을 찾으므로, 처치군의 범위를 벗어나는 대조군(untreated) 관측치는 제외될 수 있다.
-ATC의 경우는 그 반대이다: 우리는 대조군에 대한 짝을 찾으므로, 대조군과 겹치지 않는 처치군 관측치가 제외될 수 있다.
+ATT의 경우, 우리는 처치군(treated group)에 대한 짝을 찾으므로 처치군의 범위를 벗어나는 대조군(untreated) 관측치는 제외될 수 있다.
+ATC의 경우는 그 반대이다: 우리는 대조군에 대한 짝을 찾으므로 대조군과 겹치지 않는 처치군 관측치가 제외될 수 있다.
 ATM의 경우, 우리는 대신 두 그룹 사이에 중첩(overlap)이 존재하는 인구 집단에 집중하며 따라서 어느 그룹이든 좋은 짝이 없는 관측치는 제외될 수 있다.
 매칭에서, 우리는 캘리퍼를 통해 우리가 수용 가능한 중첩의 수준을 조절한다.</p>
 <pre><code class="language-r">#|   - "ATE. 아무도 제외되지 않으며 매칭은 전체 인구를 기반으로 합니다."
@@ -7861,7 +7861,7 @@ seven_dwarfs_with_ps$iw &lt;- implied_weights$weights
   ggplot(aes(abs(smd), variable, color = method, group = method)) +
   geom_love()
 </code></pre>
-<p>또한 평균이 1이므로, 그 합이 원래 데이터셋의 크기와 같다. 유효 표본 크기 또한 관찰된 표본 크기에 비해 높다.</p>
+<p>평균이 1이므로 그 합이 원래 데이터셋의 크기와 같다. 유효 표본 크기 또한 관찰된 표본 크기에 비해 높다.</p>
 <pre><code class="language-r">seven_dwarfs_with_ps |&gt;
   summarize(mean = mean(iw), sum = sum(iw), n = n(), ess = ess(iw))
 </code></pre>
@@ -7882,7 +7882,7 @@ min(implied_weights_int$weights)
  Section from: chapters/11-outcome-model.qmd
  ========================================= -->
 <h2 id="가중-결과-모델-적합시키기"><a class="header" href="#가중-결과-모델-적합시키기">가중 결과 모델 적합시키기</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("complete")
 </code></pre>
 <h2 id="매칭된-데이터셋-사용하기"><a class="header" href="#매칭된-데이터셋-사용하기">매칭된 데이터셋 사용하기</a></h2>
@@ -8028,7 +8028,7 @@ ipw_results
 <ol start="3">
 <li>인과 효과를 추출한다.</li>
 </ol>
-<pre><code class="language-r">## t-기반 신뢰 구간 가져오기
+<pre><code class="language-r"># t-기반 신뢰 구간 가져오기
 boot_estimate &lt;- int_t(ipw_results, boot_fits) |&gt;
   filter(term == "park_extra_magic_morning")
 boot_estimate
@@ -8089,7 +8089,7 @@ results
 예를 들어 ATT 가중치를 사용하고 결과 회귀에 가중치를 부여하여 게시 대기 시간의 상대적 변화를 계산한다고 하자.
 상대적 변화는 여전히 처치받은 집단에서의 처치 효과이지만 상대적 척도 위에 있다.
 중요한 점은 가중치를 통해 우리가 추정하고자 하는 특정 추정 대상에 맞춰 처치받은 집단의 공변량들에 대해 평균을 낼 수 있다는 것이다.
-때때로 사람들이 “평균 처치 효과“라고 말할 때 전체 샘플에서의 평균 결과 차이를 의미하기도 하므로, 구체적으로 명시하는 것이 좋다.</p>
+때때로 사람들이 “평균 처치 효과“라고 말할 때 전체 샘플에서의 평균 결과 차이를 의미하기도 하므로 구체적으로 명시하는 것이 좋다.</p>
 <!-- TODO: 결과 변수를 이산화하고 코드에서 무엇을 해야 할지 보여주는 예시 추가 -->
 <p>이진 결과의 경우, 우리는 세 가지 표준 옵션을 가진다: 위험비(risk ratio), 위험 차이(risk difference), 그리고 오즈비(odds ratio).
 이진 결과의 경우, 우리는 각 처치 그룹에 대한 평균 확률을 계산한다.
@@ -8106,7 +8106,7 @@ results
 때때로 이를 “반응비(response ratio)” 또는 “반응 차이(response difference)“라고 부르기도 한다.
 더 일반적인 방식은 이를 결과 확률의 차이 또는 비율로 생각하는 것이다.</p>
 </blockquote>
-<p>확률에 대한 오즈(odds)는 <code>p / (1 - p)</code>로 계산되므로, 오즈비는 다음과 같다:</p>
+<p>확률에 대한 오즈(odds)는 <code>p / (1 - p)</code>로 계산되므로 오즈비는 다음과 같다:</p>
 <ul>
 <li><strong>오즈비 (Odds ratio)</strong>: <code>(p_treated / (1 - p_treated)) / (p_untreated / (1 - p_untrtated))</code></li>
 </ul>
@@ -8163,7 +8163,7 @@ results
 </blockquote>
 <h3 id="비가산성"><a class="header" href="#비가산성">비가산성</a></h3>
 <p>오즈비는 로지스틱 회귀와의 연관성 때문에 편리하다.
-또한 독특한 성질을 가지고 있는데, 바로 **비가산성(non-collapsible)**이다.
+독특한 성질을 가지고 있는데, 바로 **비가산성(non-collapsible)**이다.
 비가산성은 전체 표본에서의 오즈비(한계 오즈비)와 하위 그룹에서의 오즈비(조건부 오즈비)를 비교할 때, 한계 오즈비가 조건부 오즈비의 가중 평균이 아니라는 것을 의미한다 (Didelez 등 (2021); Greenland (2021); Greenland (2021)).
 이는 예를 들어 위험비가 가지고 있는 성질이 아니다.
 예시를 살펴보자.</p>
@@ -8226,7 +8226,7 @@ conditional_rr_1 &lt;- risk_ratio(conditional_tables[, , 2])
 <pre><code class="language-r">glm(outcome ~ exposure + covariate, family = binomial()) |&gt;
   broom::tidy(exponentiate = TRUE)
 </code></pre>
-<p><code>covariate</code>는 교란 요인이 아니므로, 원칙적으로 <code>exposure</code>에 대한 효과 추정치에 영향을 주어서는 안 된다. <code>covariate</code>에 따른 조건부 오즈비(conditional odds ratios)를 살펴보자.</p>
+<p><code>covariate</code>는 교란 요인이 아니므로 원칙적으로 <code>exposure</code>에 대한 효과 추정치에 영향을 주어서는 안 된다. <code>covariate</code>에 따른 조건부 오즈비(conditional odds ratios)를 살펴보자.</p>
 <pre><code class="language-r">table(exposure, outcome, covariate)
 </code></pre>
 <p><code>covariate = 0</code>인 사람들에 대한 오즈비는 <code>r conditional_or_0</code>이다.
@@ -8253,7 +8253,7 @@ conditional_rr_1 &lt;- risk_ratio(conditional_tables[, , 2])
  ========================================= -->
 <h2 id="연속형-및-범주형-노출"><a class="header" href="#연속형-및-범주형-노출">연속형 및 범주형 노출</a></h2>
 <h2 id="연속형-노출"><a class="header" href="#연속형-노출">연속형 노출</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <h3 id="연속형-노출의-성향-점수-계산하기"><a class="header" href="#연속형-노출의-성향-점수-계산하기">연속형 노출의 성향 점수 계산하기</a></h3>
@@ -8263,7 +8263,7 @@ status("wip")
 확률 대신 누적 밀도 함수(cumulative density function)를 사용하며 이 밀도로 결과 모델에 가중치를 부여한다.</p>
 <p>예시를 살펴본다.
 <code>touringplans</code> 데이터셋에는 놀이기구의 게시 대기 시간 정보가 있다.
-또한 관찰된 실제 대기 시간 데이터도 일부 있다.
+관찰된 실제 대기 시간 데이터도 일부 있다.
 여기서 다룰 질문은 ’오전 8시 세븐 드워프 마인 트레인의 게시 대기 시간이 오전 9시 실제 대기 시간에 영향을 미치는가?’이다.
 우리의 DAG는 다음과 같다.</p>
 <pre><code class="language-r">
@@ -8350,7 +8350,7 @@ dagify(
 극단적인 가중치는 경계가 없는 모든 유형의 가중치(이진 노출 및 기타 유형 포함)에서 문제가 될 수 있다.
 하지만 ATO(0과 1 사이로 제한됨)와 같은 경계가 있는 가중치는 이러한 문제를 겪지 않으며 이는 많은 장점 중 하나이다.</p>
 </blockquote>
-<pre><code class="language-r">## 연속형 노출일 때
+<pre><code class="language-r"># 연속형 노출일 때
 lm(
   exposure ~ 1,
   data = df
@@ -8360,7 +8360,7 @@ lm(
     numerator = dnorm(exposure, .fitted, mean(.sigma, na.rm = TRUE))
   )
 
-## 이진 노출일 때
+# 이진 노출일 때
 glm(
   exposure ~ 1,
   data = df,
@@ -8373,7 +8373,7 @@ glm(
 우리의 게시 대기 시간 예시에 이를 적용해 보자.
 먼저, 질문에 답하기 위해 데이터를 정리한다: 8시의 게시 대기 시간이 9시의 실제 대기 시간에 영향을 미치는가?
 우리는 기준점 데이터(모든 공변량과 8시의 게시 대기 시간)를 결과(평균 실제 대기 시간)와 결합할 것이다.
-<code>wait_minutes_actual_avg</code> 변수에도 결측치가 많으므로, 일단 관찰되지 않은 값들은 제외하겠다.</p>
+<code>wait_minutes_actual_avg</code> 변수에도 결측치가 많으므로 일단 관찰되지 않은 값들은 제외하겠다.</p>
 <pre><code class="language-r">library(tidyverse)
 library(touringplans)
 eight &lt;- seven_dwarfs_train_2018 |&gt;
@@ -8434,7 +8434,7 @@ numerators &lt;- numerator_model |&gt;
   ) |&gt;
   select(park_date, numerator)
 </code></pre>
-<p>또한 적합된 값들을 날짜별로 원래 데이터셋에 다시 결합한 다음, <code>numerator / denominator</code>를 사용하여 안정화된 가중치(<code>swts</code>)를 계산해야 한다.</p>
+<p>적합된 값들을 날짜별로 원래 데이터셋에 다시 결합한 다음, <code>numerator / denominator</code>를 사용하여 안정화된 가중치(<code>swts</code>)를 계산해야 한다.</p>
 <pre><code class="language-r">wait_times_wts &lt;- wait_times |&gt;
   left_join(numerators, by = "park_date") |&gt;
   left_join(denominators, by = "park_date") |&gt;
@@ -8486,7 +8486,7 @@ numerators &lt;- numerator_model |&gt;
 왜 게시된 시간이 그렇게 높았는지(실제 시간은 훨씬 낮았다)는 알 수 없지만 해당 날짜에 <a href="https://disneyparks.disney.go.com/blog/2018/06/disney-doodle-pluto-sniffs-out-fun-at-seven-dwarfs-mine-train/">세븐 드워프 마인 트레인의 보물을 파고 있는 플루토(Pluto)</a>의 아티스트 렌더링을 발견했다.</p>
 <h3 id="연속형-노출에-대한-결과-모델-적합시키기"><a class="header" href="#연속형-노출에-대한-결과-모델-적합시키기">연속형 노출에 대한 결과 모델 적합시키기</a></h3>
 <h2 id="범주형-노출"><a class="header" href="#범주형-노출">범주형 노출</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>이진 노출과 연속형 노출 외에도, 많은 연구에서 **범주형 노출(categorical exposures)**을 다루게 된다.
@@ -8517,13 +8517,13 @@ seven_dwarfs_9 &lt;- seven_dwarfs_train_2018 |&gt;
 cat("티켓 시즌 분포:\n")
 table(seven_dwarfs_9$park_ticket_season)
 </code></pre>
-<pre><code class="language-r">## 다항 로지스틱 회귀로 성향 점수 계산
-## nnet::multinom()을 사용
-## install.packages("nnet")
+<pre><code class="language-r"># 다항 로지스틱 회귀로 성향 점수 계산
+# nnet::multinom()을 사용
+# install.packages("nnet")
 library(nnet)
 
-## 범주형 노출(티켓 시즌)에 대한 다항 로지스틱 회귀
-## 티켓 시즌을 예측하는 교란 요인: 공원 폐쇄 시간, 기온, 엑스트라 매직 아워
+# 범주형 노출(티켓 시즌)에 대한 다항 로지스틱 회귀
+# 티켓 시즌을 예측하는 교란 요인: 공원 폐쇄 시간, 기온, 엑스트라 매직 아워
 ps_model_multinom &lt;- multinom(
   park_ticket_season ~
     park_close + park_temperature_high + park_extra_magic_morning,
@@ -8531,7 +8531,7 @@ ps_model_multinom &lt;- multinom(
   trace = FALSE
 )
 
-## 각 범주에 대한 예측 확률 (성향 점수)
+# 각 범주에 대한 예측 확률 (성향 점수)
 ps_probs &lt;- predict(ps_model_multinom, type = "probs") |&gt;
   as.data.frame() |&gt;
   setNames(paste0("ps_", c("value", "regular", "peak")))
@@ -8542,7 +8542,7 @@ head(ps_probs)
 <p>범주형 노출에서 각 개인의 가중치는 실제로 받은 처치를 받을 확률의 역수이다:</p>
 <p>$$w_i = \frac{1}{P(X_i = k_i \mid C_i)} = \frac{1}{\hat{e}_{k_i}(C_i)}</p>
 <p>$$</p>
-<pre><code class="language-r">## 각 개인의 실제 처치에 해당하는 확률 추출
+<pre><code class="language-r"># 각 개인의 실제 처치에 해당하는 확률 추출
 seven_dwarfs_with_ps &lt;- seven_dwarfs_9 |&gt;
   bind_cols(ps_probs) |&gt;
   mutate(
@@ -8572,7 +8572,7 @@ summary(seven_dwarfs_with_ps$w_ate_stable)
 <pre><code class="language-r">
 library(ggplot2)
 
-## 각 처치 쌍의 균형 점검 (단순화된 버전)
+# 각 처치 쌍의 균형 점검 (단순화된 버전)
 seasons &lt;- c("value", "regular", "peak")
 balance_results &lt;- list()
 
@@ -8634,7 +8634,7 @@ ggplot(balance_df, aes(x = smd, y = comparison, color = timing, shape = timing))
 <p><em>그림 123: 범주형 노출에서 가중치 부여 전후의 공변량 균형. 각 처치 쌍 간의 표준화 평균 차이를 보여준다. 가중치 부여 후 SMD가 0.1 미만이면 균형이 달성된 것이다.</em></p>
 <h3 id="결과-모델-다시-만들기"><a class="header" href="#결과-모델-다시-만들기">결과 모델 다시 만들기</a></h3>
 <p>범주형 노출에서 결과 모델은 기준 범주와 비교한 각 범주의 효과를 추정한다.</p>
-<pre><code class="language-r">## 가중치를 사용한 결과 모델
+<pre><code class="language-r"># 가중치를 사용한 결과 모델
 outcome_categorical &lt;- lm(
   wait_minutes_posted_avg ~ park_ticket_season,
   data = seven_dwarfs_with_ps,
@@ -8656,7 +8656,7 @@ $K$개의 범주가 있을 때, 가능한 쌍별 비교의 수는 $\binom{K}{2} 
  Section from: chapters/13-g-comp.qmd
  ========================================= -->
 <h2 id="g-추정"><a class="header" href="#g-추정">G-추정</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <h2 id="모수적-g-공식"><a class="header" href="#모수적-g-공식">모수적 G-공식</a></h2>
@@ -8758,14 +8758,14 @@ dagify(
 이 예시는 이전 특성에 영향받는 변수가 두 개(<code>park_extra_magic_morning</code>, <code>wait_minutes_posted_avg</code>)뿐이므로 간단하다.
 두 변수에 대한 적절한 모델이 아래처럼 단순한 로지스틱 및 선형 모델이라고 가정하자.
 아직 노출(<code>park_extra_magic_morning</code>) 모델을 쓰지는 않겠지만 다음 섹션(G-공식을 이용한 동적 처치 체계)에서 보게 될 패턴의 중요한 부분이라 이 단계를 넣었다.</p>
-<pre><code class="language-r">## 패키지 및 데이터 불러오기
+<pre><code class="language-r"># 패키지 및 데이터 불러오기
 library(broom)
 library(touringplans)
 
 seven_dwarfs_9 &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 9)
 
-## park_extra_magic_morning에 대한 로지스틱 회귀
+# park_extra_magic_morning에 대한 로지스틱 회귀
 fit_extra_magic &lt;- glm(
   park_extra_magic_morning ~
     park_ticket_season + park_close + park_temperature_high,
@@ -8773,7 +8773,7 @@ fit_extra_magic &lt;- glm(
   family = "binomial"
 )
 
-## wait_minutes_posted_avg에 대한 선형 모델
+# wait_minutes_posted_avg에 대한 선형 모델
 fit_wait_minutes &lt;- lm(
   wait_minutes_posted_avg ~
     park_extra_magic_morning +
@@ -8793,7 +8793,7 @@ df_sim_baseline &lt;- seven_dwarfs_9 |&gt;
   select(park_ticket_season, park_close, park_temperature_high) |&gt;
   slice_sample(n = 10000, replace = TRUE)
 </code></pre>
-<p>이 모집단을 확보했으므로, 이제 방금 정의한 모수적 모델에 따라 각 후속 시점에 어떤 일이 일어날지 시뮬레이션할 수 있다.
+<p>이 모집단을 확보했으므로 이제 방금 정의한 모수적 모델에 따라 각 후속 시점에 어떤 일이 일어날지 시뮬레이션할 수 있다.
 3단계에서 중요한 주의 사항은, 우리가 개입하려는 변수(이 경우 <code>park_extra_magic_morning</code>)에 대해서는 모델이 값을 결정하도록 내버려 두지 않고 우리가 직접 값을 설정한다는 점이다.
 구체적으로, 처음 5,000개는 <code>park_extra_magic_morning = 1</code>로 설정하고 나머지 5,000개는 <code>park_extra_magic_morning = 0</code>으로 설정할 것이다.
 다른 시뮬레이션(이 경우 유일하게 남은 변수인 <code>wait_minutes_posted_avg</code>)은 예상대로 진행된다.</p>
@@ -8870,7 +8870,7 @@ dagify(
   )
 </code></pre>
 <p><em>그림 125: 특정 공원의 아침 게시 대기 시간과 오후 5시에서 6시 사이의 평균 대기 시간 사이의 관계에 대해 제안된 DAG.</em></p>
-<p>2단계를 위해, 우리는 DAG에서 기준점이 아닌 변수들(즉, 화살표가 들어오는 모든 변수들)에 대한 모수적 모델을 명시해야 한다.
+<p>2단계를 위해, 우리는 DAG에서 기준점이 아닌 변수들(즉, 화살표가 들어오는 모든 변수)에 대한 모수적 모델을 명시해야 한다.
 이 경우, 우리는 <code>park_extra_magic_morning</code>, <code>wait_minutes_posted_avg</code>, 그리고 <code>wait_minutes_actual_avg</code>에 대한 모델이 필요하다; 우리는 아래의 로지스틱 및 선형 모델들이 적절하다고 가정할 것이다.
 이전 구현에서 확장된 한 가지는, 프로세스의 각 단계를 함수 안에 포함시킬 것이라는 점이다. 이를 통해 전체 파이프라인을 부트스트래핑하고 신뢰 구간을 얻을 수 있다.</p>
 <pre><code class="language-r">library(splines)
@@ -8917,7 +8917,7 @@ fit_models &lt;- function(.data) {
 }
 </code></pre>
 <p>다음으로, 3단계를 수행할 함수를 작성한다: 기준점 변수들의 무작위 표본으로부터, 우리가 정의한 모델에 따라 (개입 변수를 제외한) 모든 후속 변수의 값을 생성한다.</p>
-<pre><code class="language-r">## simulate_process의 인자들은 다음과 같습니다:
+<pre><code class="language-r"># simulate_process의 인자들은 다음과 같습니다:
 fit_obj는 fit_models 함수로부터 반환된 리스트입니다
 contrast는 노출 그룹(기본값 60)과 대조 그룹(기본값 30) 설정을 제공합니다
 n_sample은 .data의 기준점 재표본 크기입니다
@@ -9046,7 +9046,7 @@ results
  Section from: chapters/14-interaction.qmd
  ========================================= -->
 <h2 id="상호작용"><a class="header" href="#상호작용">상호작용</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>인과 추론에서 **상호작용(interaction)**은 한 변수의 효과가 다른 변수 값에 따라 달라지는 현상을 뜻한다.
@@ -9069,19 +9069,19 @@ library(splines)
 seven_dwarfs_9 &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 9)
 
-## 선형 모델
+# 선형 모델
 fit_linear &lt;- lm(
   wait_minutes_posted_avg ~ park_temperature_high,
   data = seven_dwarfs_9
 )
 
-## 비선형 모델 (3차 자연 스플라인)
+# 비선형 모델 (3차 자연 스플라인)
 fit_spline &lt;- lm(
   wait_minutes_posted_avg ~ ns(park_temperature_high, df = 3),
   data = seven_dwarfs_9
 )
 
-## 두 모델 비교
+# 두 모델 비교
 tidy(fit_linear)
 tidy(fit_spline)
 </code></pre>
@@ -9092,7 +9092,7 @@ tidy(fit_spline)
 <p>$$
 예를 들어 티켓 시즌에 따라 엑스트라 매직 아워의 효과가 어떻게 달라지는지 살펴본다.</p>
 <pre><code class="language-r">
-## 티켓 시즌별 하위 집단에서의 효과 탐색
+# 티켓 시즌별 하위 집단에서의 효과 탐색
 library(dplyr)
 
 seven_dwarfs_9 |&gt;
@@ -9141,7 +9141,7 @@ seven_dwarfs_9_with_wt &lt;- propensity_model |&gt;
   augment(type.predict = "response", data = seven_dwarfs_9) |&gt;
   mutate(w_ate = wt_ate(.fitted, park_extra_magic_morning))
 
-## 티켓 시즌과의 상호작용 포함
+# 티켓 시즌과의 상호작용 포함
 fit_interaction &lt;- lm(
   wait_minutes_posted_avg ~
     park_extra_magic_morning * park_ticket_season,
@@ -9171,7 +9171,7 @@ tidy(fit_interaction, conf.int = TRUE)
 <pre><code class="language-r">
 library(ggplot2)
 
-## 각 조합의 예측값 계산
+# 각 조합의 예측값 계산
 pred_data &lt;- expand.grid(
   park_extra_magic_morning = c(0, 1),
   park_ticket_season = unique(seven_dwarfs_9$park_ticket_season)
@@ -9206,7 +9206,7 @@ ggplot(pred_data, aes(
  Section from: chapters/15-missingness-and-measurement.qmd
  ========================================= -->
 <h2 id="결측치와-측정"><a class="header" href="#결측치와-측정">결측치와 측정</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 library(gt)
 library(broom)
@@ -9354,7 +9354,7 @@ dagify(
 하지만 이런 오차는 매우 작다고 보는 것이 합리적이다.</p>
 <p>반면 실제 대기 시간은 측정 오차가 꽤 섞여 있을 것이다.
 사람이 직접 시간을 재야 하므로 자연스럽게 오차가 발생하기 마련이다.
-또한 측정값은 보수 지급 여부에 따라 달라지기도 한다.
+측정값은 보수 지급 여부에 따라 달라지기도 한다.
 자발적으로 데이터를 입력하는 사용자는 대기 시간을 짐작해서 제출할 가능성이 크지만 보수를 받는 사람은 더 정밀하게 측정할 것이기 때문이다.</p>
 <p>업데이트된 DAG는 []과 같다.
 이 DAG는 ‘실제 대기 시간’ 측정 오차의 구조적 원인을 설명하며 이 구조는 ’게시 대기 시간’과 연결되어 있지 않다.
@@ -9518,7 +9518,7 @@ outcome &lt;- exposure + confounder + rnorm(n)
 
 true_model &lt;- lm(outcome ~ exposure * confounder)
 
-## 교란 요인 오측정
+# 교란 요인 오측정
 confounder_star &lt;- if_else(
   outcome &gt; 0,
   confounder,
@@ -9712,7 +9712,7 @@ DAG 3은 인과 효과도 계산할 수 없다.
 DAG 4는 <code>actual</code> 평균과 인과 효과를 계산할 수 있지만 <code>posted</code> 평균은 계산할 수 없고 DAG 5는 <code>actual</code> 평균만 계산할 수 있다.</p>
 <pre><code class="language-r">set.seed(123)
 posted &lt;- rnorm(365, mean = 30, sd = 5)
-## 게시 시간이 한 시간 늘어날 때 실제 시간이 50분 늘어나는 효과 생성
+# 게시 시간이 한 시간 늘어날 때 실제 시간이 50분 늘어나는 효과 생성
 coef &lt;- 50 / 60
 actual &lt;- coef * posted + rnorm(365, mean = 0, sd = 2)
 
@@ -9806,7 +9806,7 @@ dag_stats |&gt;
 이 두 구조는 각 상황에서 발생하는 편향을 더 명확히 설명한다.
 물론 다른 관점에서 접근하는 것도 도움이 된다.
 예를 들어 측정 오차를 결측 문제로 간주하면 다중 대치법(multiple imputation) 같은 기술로 해결할 수 있다.
-현실에서는 일부 데이터는 누락되고 일부는 잘못 측정되므로, 종종 두 방식을 병행한다.</p>
+현실에서는 일부 데이터는 누락되고 일부는 잘못 측정되므로 종종 두 방식을 병행한다.</p>
 <p>이제 DAG에서 나타나는 수치적 문제와 구조적 비교환 가능성을 교정하기 위해, 측정 오차와 결측을 해결하는 분석 기법을 살펴본다.
 민감도 분석장에서는 결측과 측정 오차의 민감도 분석도 다룰 예정이다.</p>
 <h2 id="회귀-교정"><a class="header" href="#회귀-교정">회귀 교정</a></h2>
@@ -9954,7 +9954,7 @@ predictor_matrix &lt;- make.predictorMatrix(seven_dwarfs_to_impute_data)
 대치 모델에서 공원 날짜를 제외합니다
 predictor_matrix[, 1] &lt;- 0
 
-## 데이터 대치
+# 데이터 대치
 seven_dwarfs_mi &lt;- mice(
   seven_dwarfs_to_impute_data,
   m = 10, # 10개의 대치 수행
@@ -10031,16 +10031,16 @@ seven_dwarfs_mi &lt;- mice(
  Section from: chapters/16-sensitivity.qmd
  ========================================= -->
 <h2 id="민감도-분석"><a class="header" href="#민감도-분석">민감도 분석</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
-<p>인과 추론의 많은 가정이 검증 불가능하므로, 결과의 타당성을 우려하는 것은 자연스러운 일이다.
+<p>인과 추론의 많은 가정이 검증 불가능하므로 결과의 타당성을 우려하는 것은 자연스러운 일이다.
 16장에서는 가정과 결과의 강점 및 약점을 검토하는 몇 가지 방법을 소개한다.
 우리는 두 가지 주요 방법을 살펴본다. 하나는 인과적 질문과 관련 DAG의 논리적 함의를 탐구하는 것이고 다른 하나는 측정되지 않은 교란(unmeasured confounding) 등이 있을 때 결과가 어떻게 달라질지 수학적 기법으로 정량화하는 것이다.
 이런 접근 방식을 **민감도 분석(sensitivity analyses)**이라고 한다. 분석 시 설정한 가정과 조건이 바뀌었을 때 결과가 얼마나 민감하게 반응하는지 확인하는 과정이다.</p>
 <h2 id="dag의-강건성-확인하기"><a class="header" href="#dag의-강건성-확인하기">DAG의 강건성 확인하기</a></h2>
 <p>모델링을 시작했던 지점인 인과 다이어그램 작성 단계부터 다시 살펴보자.
-DAG는 분석의 기초가 되는 가정을 담고 있으므로, 타인뿐만 아니라 스스로의 분석을 비판적으로 검토하기 좋은 지점이다.</p>
+DAG는 분석의 기초가 되는 가정을 담고 있으므로 타인뿐만 아니라 스스로의 분석을 비판적으로 검토하기 좋은 지점이다.</p>
 <h3 id="대안적-조정-집합과-대안적-dag"><a class="header" href="#대안적-조정-집합과-대안적-dag">대안적 조정 집합과 대안적 DAG</a></h3>
 <p>조정 집합 등을 찾으려고 DAG를 쿼리하는 수학적 원리를 활용하면 DAG의 다른 함의들도 확인할 수 있다.
 가장 단순한 함의 중 하나는, DAG가 옳고 데이터가 정확하게 측정되었다면 어떤 유효한 조정 집합을 사용하더라도 인과 효과에 대해 편향되지 않은 추정치를 얻어야 한다는 것이다.
@@ -10100,7 +10100,7 @@ emm_wait_dag |&gt;
   outcome = "wait_minutes_posted_avg"
 )
 
-## 생성된 조정 집합:
+# 생성된 조정 집합:
 park_ticket_season, park_close + park_ticket_season, park_temperature_high + park_ticket_season, or park_close + park_temperature_high + park_ticket_season
 adj_sets &lt;- unclass(dagitty::adjustmentSets(emm_wait_dag_missing, type = "all")) |&gt;
   map_chr(\(.x) glue::glue('{unlist(glue::glue_collapse(.x, sep = " + "))}')) |&gt;
@@ -10321,7 +10321,7 @@ ggplot(tibble(coefs = coefs, x = 1:63), aes(x = x, y = coefs)) +
 이 부정 대조군은 가설상의 메커니즘상 나타날 수 없는 효과를 보여주는 예시이다.</p>
 <p>유니버설 놀이기구 데이터가 없으므로 잔차 교란 유무에 따른 변화를 시뮬레이션해 보겠다.
 과거 기온, 공원 폐쇄 시간, 티켓 시즌을 바탕으로 대기 시간을 생성한다. (폐쇄 시간과 티켓 시즌은 디즈니 전용 변수지만 유니버설의 상황과도 강한 상관관계가 있을 것이다.)
-이것은 부정 결과이므로, 디즈니에 엑스트라 매직 아워가 있었는지 여부와는 관련이 없다.</p>
+이것은 부정 결과이므로 디즈니에 엑스트라 매직 아워가 있었는지 여부와는 관련이 없다.</p>
 <pre><code class="language-r">seven_dwarfs_sim &lt;- seven_dwarfs_train_2018 |&gt;
   mutate(합리적인 유니버설 대기 시간을 시뮬레이션하기 위해
 각 변수를 스케일링하고 약간의 무작위 노이즈를 추가합니다
@@ -10380,7 +10380,7 @@ universal &lt;- seven_dwarfs_sim2 |&gt;
 </code></pre>
 <p>이제 디즈니와 유니버설 대기 시간 모두에 대한 효과가 바뀐다.
 만약 우리가 디즈니에 대해 <code>r disney</code>분의 효과를 보았다면, 그것이 교란된 결과라는 것을 반드시 알 수는 없었을 것이다.
-하지만 유니버설 대기 시간은 관련이 없어야 하므로, 결과값 <code>r universal</code>분이 무효가 아니라는 점은 의심스러운 부분이다.
+하지만 유니버설 대기 시간은 관련이 없어야 하므로 결과값 <code>r universal</code>분이 무효가 아니라는 점은 의심스러운 부분이다.
 이는 측정되지 않은 교란이 존재한다는 증거이다.</p>
 <h3 id="dag-데이터-일관성"><a class="header" href="#dag-데이터-일관성">DAG-데이터 일관성</a></h3>
 <p>부정 대조군은 가정한 인과 구조의 논리적 함의를 활용한다.
@@ -10484,17 +10484,17 @@ emm_wait_dag2 |&gt;
 </code></pre>
 <p><em>그림 143: 그림 142를 시각화하는 대안적인 방법. 모든 동등한 DAG를 하나의 버전으로 응축하여 <em>반전 가능한</em> 에지들을 화살표가 없는 에지로 표시했다.</em></p>
 <p>그렇다면 이 정보를 어떻게 활용할 수 있을까?
-여러 DAG가 동일한 조건부 독립성 집합을 생성할 수 있으므로, 모든 동등한 DAG에 대해 유효한 조정 집합을 모두 찾는 전략을 취할 수 있다.
+여러 DAG가 동일한 조건부 독립성 집합을 생성할 수 있으므로 모든 동등한 DAG에 대해 유효한 조정 집합을 모두 찾는 전략을 취할 수 있다.
 <code>{dagitty}</code> 패키지의 <code>equivalenceClass</code>와 <code>adjustmentSets</code>를 활용하면 이를 간단히 수행할 수 있다. 다만 이 사례에서는 겹치는 조정 집합이 전혀 없다.</p>
 <pre><code class="language-r">library(dagitty)
-## 모든 동등한 DAG에 대해 유효한 집합 결정
+# 모든 동등한 DAG에 대해 유효한 집합 결정
 equivalenceClass(emm_wait_dag2) |&gt;
   adjustmentSets(type = "all")
 </code></pre>
 <p>개별적인 동등 DAG들을 살펴보면 이를 확인할 수 있다.</p>
 <pre><code class="language-r">dags &lt;- equivalentDAGs(emm_wait_dag2)
 
-## 겹치는 집합이 없음
+# 겹치는 집합이 없음
 dags[[1]] |&gt; adjustmentSets(type = "all")
 dags[[2]] |&gt; adjustmentSets(type = "all")
 </code></pre>
@@ -10545,7 +10545,7 @@ emm_wait_dag3 |&gt;
 <p><em>그림 144: 그림 72의 확장 버전. 이제 주말과 휴일 여부가 추가되었다.</em></p>
 <p><code>timeDate</code> 패키지를 사용해 <code>park_date</code>로부터 이러한 특징들을 계산할 수 있다.</p>
 <pre><code class="language-r">library(timeDate)
-## 2018년 휴일 목록 가져오기
+# 2018년 휴일 목록 가져오기
 holidays &lt;- holidayNYSE(2018) |&gt;
   as.Date()
 
@@ -10825,7 +10825,7 @@ ggplot(
  Section from: chapters/17-mediation.qmd
  ========================================= -->
 <h2 id="인과-매개-분석"><a class="header" href="#인과-매개-분석">인과 매개 분석</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>지금까지 우리는 노출이 결과에 미치는 **총 효과(total effect)**를 추정하는 데 초점을 맞추어 왔다.
@@ -10888,8 +10888,8 @@ library(dplyr)
 seven_dwarfs_9 &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 9)
 
-## 결과 모델: 노출, 가상의 매개변수(게시 대기 시간), 교란 요인 포함
-## 여기서는 설명 목적으로 오전 8시 게시 대기를 매개변수로 활용
+# 결과 모델: 노출, 가상의 매개변수(게시 대기 시간), 교란 요인 포함
+# 여기서는 설명 목적으로 오전 8시 게시 대기를 매개변수로 활용
 
 eight &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 8) |&gt;
@@ -10900,14 +10900,14 @@ mediation_data &lt;- seven_dwarfs_9 |&gt;
   left_join(eight, by = "park_date") |&gt;
   drop_na(wait_8am)
 
-## 매개변수 모델: 노출 -&gt; 매개변수
+# 매개변수 모델: 노출 -&gt; 매개변수
 mediator_model &lt;- lm(
   wait_8am ~ park_extra_magic_morning +
     park_ticket_season + park_close + park_temperature_high,
   data = mediation_data
 )
 
-## 결과 모델: 노출 + 매개변수 -&gt; 결과 (직접 효과 추정)
+# 결과 모델: 노출 + 매개변수 -&gt; 결과 (직접 효과 추정)
 outcome_model_direct &lt;- lm(
   wait_minutes_posted_avg ~
     park_extra_magic_morning + wait_8am +
@@ -10941,17 +10941,17 @@ tidy(outcome_model_direct, conf.int = TRUE)
 <p>$$\hat{\text{NIE}} = \hat{\alpha}_1 \times \hat{\beta}_2</p>
 <p>$$
 여기서 $\hat{\alpha}_1$은 노출이 매개변수에 미치는 효과의 추정치이고 $\hat{\beta}_2$는 매개변수가 결과에 미치는 효과의 추정치이다.</p>
-<pre><code class="language-r">## 매개변수 모델에서 노출 계수
+<pre><code class="language-r"># 매개변수 모델에서 노출 계수
 alpha_1 &lt;- tidy(mediator_model) |&gt;
   filter(term == "park_extra_magic_morning") |&gt;
   pull(estimate)
 
-## 결과 모델에서 매개변수 계수
+# 결과 모델에서 매개변수 계수
 beta_2 &lt;- tidy(outcome_model_direct) |&gt;
   filter(term == "wait_8am") |&gt;
   pull(estimate)
 
-## 직접 효과 (결과 모델의 노출 계수)
+# 직접 효과 (결과 모델의 노출 계수)
 direct_effect &lt;- tidy(outcome_model_direct) |&gt;
   filter(term == "park_extra_magic_morning") |&gt;
   pull(estimate)
@@ -11020,7 +11020,7 @@ int_pctl(boots, results)
 <p>이 경우 결과 모델에 상호작용 항을 포함시키고 반사실적 예측값을 직접 계산해야 한다.</p>
 <p>$$E[Y \mid X, M, C] = \beta_0 + \beta_1 X + \beta_2 M + \beta_3 (X \times M) + \beta_4 C</p>
 <p>$$</p>
-<pre><code class="language-r">## 노출-매개변수 상호작용을 포함한 결과 모델
+<pre><code class="language-r"># 노출-매개변수 상호작용을 포함한 결과 모델
 outcome_with_interaction &lt;- lm(
   wait_minutes_posted_avg ~
     park_extra_magic_morning * wait_8am +
@@ -11055,7 +11055,7 @@ summary(med_out)
  Section from: chapters/18-longitudinal.qmd
  ========================================= -->
 <h2 id="시간에-따른-인과-추론"><a class="header" href="#시간에-따른-인과-추론">시간에 따른 인과 추론</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>지금까지 이 책에서 살펴본 대부분의 예시는 단일 시점에서의 노출과 결과를 다루었다.
@@ -11111,7 +11111,7 @@ dagify(
 library(touringplans)
 library(broom)
 
-## 디즈니 월드 예시: 특정 시간대의 데이터 분석
+# 디즈니 월드 예시: 특정 시간대의 데이터 분석
 시뮬레이션: 더운 날에 게시 대기 시간이 긴 경우 데이터가 누락되는 상황
 set.seed(2024)
 
@@ -11135,7 +11135,7 @@ cat("완전 관측치:", sum(!seven_dwarfs_complete$censored), "\n")
 </code></pre>
 <pre><code class="language-r">library(propensity)
 
-## 검열 모델: 어떤 관측치가 이탈하지 않는지(censored = 0) 예측
+# 검열 모델: 어떤 관측치가 이탈하지 않는지(censored = 0) 예측
 censoring_model &lt;- glm(
   I(censored == 0) ~
     park_extra_magic_morning + park_temperature_high +
@@ -11144,7 +11144,7 @@ censoring_model &lt;- glm(
   family = binomial()
 )
 
-## IPCW 계산: 이탈하지 않은 사람들에게 가중치 부여
+# IPCW 계산: 이탈하지 않은 사람들에게 가중치 부여
 seven_dwarfs_with_ipcw &lt;- censoring_model |&gt;
   augment(type.predict = "response", data = seven_dwarfs_complete) |&gt;
   filter(censored == 0) |&gt;
@@ -11155,13 +11155,13 @@ seven_dwarfs_with_ipcw &lt;- censoring_model |&gt;
 cat("IPCW 가중치 요약:\n")
 summary(seven_dwarfs_with_ipcw$ipcw)
 </code></pre>
-<pre><code class="language-r">## 검열 보정 없이 추정
+<pre><code class="language-r"># 검열 보정 없이 추정
 fit_naive &lt;- lm(
   wait_observed ~ park_extra_magic_morning,
   data = filter(seven_dwarfs_complete, censored == 0)
 )
 
-## IPCW를 사용한 검열 보정 추정
+# IPCW를 사용한 검열 보정 추정
 fit_ipcw &lt;- lm(
   wait_observed ~ park_extra_magic_morning,
   data = seven_dwarfs_with_ipcw,
@@ -11212,7 +11212,7 @@ dagify(
 <p><em>그림 150: 시간 가변적 교란 요인이 있는 종단 데이터의 인과 구조. L_t는 과거 노출(X_{t-1})의 영향을 받으면서 동시에 현재 노출(X_t)과 결과(Y)의 교란 요인 역할을 한다. 이 구조에서 L_t를 조건부화하면 X_{t-1}에서 Y로의 경로를 막게 되어 충돌체 편향이 발생한다.</em></p>
 <h3 id="왜-표준-회귀-방법이-실패하는가"><a class="header" href="#왜-표준-회귀-방법이-실패하는가">왜 표준 회귀 방법이 실패하는가?</a></h3>
 <p>위의 DAG에서 <code>L_t</code>를 표준 회귀 방법으로 보정하면 **충돌체 편향(collider bias)**이 발생한다.
-<code>L_t</code>는 <code>X_{t-1}</code>의 결과이자 <code>X_t</code>와 <code>Y</code>의 원인이므로, <code>L_t</code>를 통제하면 <code>X_{t-1}</code>과 <code>Y</code> 사이의 경로가 열리기 때문이다.</p>
+<code>L_t</code>는 <code>X_{t-1}</code>의 결과이자 <code>X_t</code>와 <code>Y</code>의 원인이므로 <code>L_t</code>를 통제하면 <code>X_{t-1}</code>과 <code>Y</code> 사이의 경로가 열리기 때문이다.</p>
 <p>이 문제를 해결하기 위해 Robins(1986)가 개발한 **한계 구조 모델(Marginal Structural Model, MSM)**을 사용한다.</p>
 <h3 id="한계-구조-모델과-시간-가변적-iptw"><a class="header" href="#한계-구조-모델과-시간-가변적-iptw">한계 구조 모델과 시간 가변적 IPTW</a></h3>
 <p>한계 구조 모델은 시간 가변적 처치와 교란을 다루는 데 유용한 도구이다.
@@ -11224,8 +11224,8 @@ dagify(
 <li>분자: 과거 처치 이력만을 기반으로 한 처치 확률 (안정화 가중치)</li>
 <li>분모: 과거 처치 이력과 시간 가변적 교란 요인을 모두 기반으로 한 처치 확률</li>
 </ul>
-<pre><code class="language-r">## 예시: 두 시점의 데이터를 사용한 시간 가변적 IPTW 계산
-## 디즈니 월드 예시: 오전 8시와 9시 시점의 데이터
+<pre><code class="language-r"># 예시: 두 시점의 데이터를 사용한 시간 가변적 IPTW 계산
+# 디즈니 월드 예시: 오전 8시와 9시 시점의 데이터
 
 eight_for_longitudinal &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 8) |&gt;
@@ -11257,7 +11257,7 @@ longitudinal_data &lt;- eight_for_longitudinal |&gt;
 
 cat("종단 데이터 차원:", nrow(longitudinal_data), "x", ncol(longitudinal_data), "\n")
 </code></pre>
-<pre><code class="language-r">## t=1 시점의 처치 확률 모델 (분모)
+<pre><code class="language-r"># t=1 시점의 처치 확률 모델 (분모)
 ps_model_t1_denom &lt;- glm(
   park_extra_magic_morning_t1 ~
     park_temperature_high_t1 + park_ticket_season_t1 + park_close_t1,
@@ -11265,14 +11265,14 @@ ps_model_t1_denom &lt;- glm(
   family = binomial()
 )
 
-## t=1 시점의 처치 확률 모델 (분자: 안정화)
+# t=1 시점의 처치 확률 모델 (분자: 안정화)
 ps_model_t1_num &lt;- glm(
   park_extra_magic_morning_t1 ~ 1,
   data = longitudinal_data,
   family = binomial()
 )
 
-## t=2 시점의 처치 확률 모델 (분모: 과거 처치 이력 + 시간 가변적 교란 포함)
+# t=2 시점의 처치 확률 모델 (분모: 과거 처치 이력 + 시간 가변적 교란 포함)
 ps_model_t2_denom &lt;- glm(
   park_extra_magic_morning_t2 ~
     park_extra_magic_morning_t1 +
@@ -11282,7 +11282,7 @@ ps_model_t2_denom &lt;- glm(
   family = binomial()
 )
 
-## t=2 시점의 처치 확률 모델 (분자)
+# t=2 시점의 처치 확률 모델 (분자)
 ps_model_t2_num &lt;- glm(
   park_extra_magic_morning_t2 ~ park_extra_magic_morning_t1,
   data = longitudinal_data,
@@ -11291,7 +11291,7 @@ ps_model_t2_num &lt;- glm(
 </code></pre>
 <pre><code class="language-r">library(broom)
 
-## 각 시점의 가중치 계산
+# 각 시점의 가중치 계산
 longitudinal_with_weights &lt;- longitudinal_data |&gt;
   mutate(
     ps_t1_denom = predict(ps_model_t1_denom, type = "response"),
@@ -11312,7 +11312,7 @@ longitudinal_with_weights &lt;- longitudinal_data |&gt;
 cat("시간 가변적 IPTW 요약:\n")
 summary(longitudinal_with_weights$sw)
 </code></pre>
-<pre><code class="language-r">## 한계 구조 모델 적합: MSM
+<pre><code class="language-r"># 한계 구조 모델 적합: MSM
 msm_fit &lt;- lm(
   wait_minutes_posted_avg_t2 ~
     park_extra_magic_morning_t1 + park_extra_magic_morning_t2,
@@ -11334,7 +11334,7 @@ MSM에 교란 요인을 다시 포함시키면 가중치 부여 효과가 상쇄
  Section from: chapters/19-time-to-event.qmd
  ========================================= -->
 <h2 id="인과-시간-사건-모델"><a class="header" href="#인과-시간-사건-모델">인과 시간-사건 모델</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>지금까지 살펴본 대부분의 예시는 연속형이나 이진형 결과를 다루었다.
@@ -11364,7 +11364,7 @@ library(tidyr)
 library(broom)
 
 생존 분석 데이터를 시뮬레이션합니다
-## (실제 생존 데이터가 없어 touringplans 데이터를 기반으로 시뮬레이션)
+# (실제 생존 데이터가 없어 touringplans 데이터를 기반으로 시뮬레이션)
 set.seed(2024)
 n &lt;- 500
 
@@ -11406,8 +11406,8 @@ survival_sim |&gt;
 </code></pre>
 <h3 id="장기형-데이터로-변환"><a class="header" href="#장기형-데이터로-변환">장기형 데이터로 변환</a></h3>
 <p>풀링된 로지스틱 회귀를 위해 생존 데이터를 각 시간 구간마다 하나의 행이 있는 **장기형(long format)**으로 변환해야 한다.</p>
-<pre><code class="language-r">## 생존 데이터를 장기형으로 변환 (purrr::map + tidyr::unnest 방식)
-## make_long_rows: interval과 event_at_interval만 반환 (부모 df와 충돌 방지)
+<pre><code class="language-r"># 생존 데이터를 장기형으로 변환 (purrr::map + tidyr::unnest 방식)
+# make_long_rows: interval과 event_at_interval만 반환 (부모 df와 충돌 방지)
 make_long_rows &lt;- function(time_int, event) {
   max_t &lt;- pmax(1L, as.integer(time_int))  # 최소 1구간 보장
   tibble(
@@ -11435,8 +11435,8 @@ cat("\n총 관측 행 수:", nrow(survival_long), "\n")
 <p>사건 발생 위험이 충분히 희귀할 때(희귀 사건 가정), 풀링된 로지스틱 회귀는 이산 시간 위험 모델(discrete-time hazard model)로 볼 수 있으며 연속시간 콕스 비례 위험 모델(Cox proportional hazards model)과 유사한 결과를 제공한다.</p>
 <pre><code class="language-r">library(splines)
 
-## 풀링된 로지스틱 회귀 (처치, 시간, 공변량 포함)
-## 시간의 비선형적 영향을 포착하기 위해 자연 스플라인 사용
+# 풀링된 로지스틱 회귀 (처치, 시간, 공변량 포함)
+# 시간의 비선형적 영향을 포착하기 위해 자연 스플라인 사용
 pooled_logistic &lt;- glm(
   event_at_interval ~
     treatment +
@@ -11454,10 +11454,10 @@ tidy(pooled_logistic, exponentiate = TRUE, conf.int = TRUE) |&gt;
 <h3 id="g-공식을-활용한-한계-생존율-추정"><a class="header" href="#g-공식을-활용한-한계-생존율-추정">G-공식을 활용한 한계 생존율 추정</a></h3>
 <p>풀링된 로지스틱 회귀 모델을 사용하여 각 처치 조건에서의 **한계 생존율(marginal survival curve)**을 추정할 수 있다.
 이는 G-추정에서 소개한 G-공식의 시간-사건 버전이다.</p>
-<pre><code class="language-r">## 한계 생존 곡선 계산
+<pre><code class="language-r"># 한계 생존 곡선 계산
 max_time &lt;- max(ceiling(survival_sim$time))
 
-## 각 처치 조건에서 모든 시간 구간에 대한 사건 확률 예측
+# 각 처치 조건에서 모든 시간 구간에 대한 사건 확률 예측
 predict_marginal_survival &lt;- function(trt_val) {
 # 모든 개인을 동일한 처치값으로 설정
   pred_data &lt;- survival_long |&gt;
@@ -11483,7 +11483,7 @@ survival_curves &lt;- bind_rows(
 ) |&gt;
   mutate(treatment_label = ifelse(treatment == 1, "처치군", "대조군"))
 
-## 생존 곡선 시각화
+# 생존 곡선 시각화
 library(ggplot2)
 
 ggplot(survival_curves, aes(x = interval, y = survival,
@@ -11560,11 +11560,11 @@ compute_survival_effect &lt;- function(.split) {
   )
 }
 
-## 부트스트랩 수행
+# 부트스트랩 수행
 boots_survival &lt;- bootstraps(survival_sim, times = 200, apparent = TRUE) |&gt;
   mutate(results = map(splits, compute_survival_effect))
 
-## 신뢰 구간 계산
+# 신뢰 구간 계산
 ci_result &lt;- int_pctl(boots_survival, results)
 
 cat("12개월 생존율과 처치 효과의 95% 신뢰 구간:\n")
@@ -11587,7 +11587,7 @@ print(ci_result)
  Section from: chapters/20-doubly-robust.qmd
  ========================================= -->
 <h2 id="이중-로버스트-모델"><a class="header" href="#이중-로버스트-모델">이중 로버스트 모델</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>지금까지 이 책에서 우리는 두 가지 주요 접근 방식을 배웠다:</p>
@@ -11622,7 +11622,7 @@ seven_dwarfs_9 &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 9) |&gt;
   drop_na()
 
-## 1단계: 성향 점수 모델 적합
+# 1단계: 성향 점수 모델 적합
 ps_model &lt;- glm(
   park_extra_magic_morning ~
     park_ticket_season + park_close + park_temperature_high,
@@ -11630,7 +11630,7 @@ ps_model &lt;- glm(
   family = binomial()
 )
 
-## 2단계: 결과 모델 적합 (G-공식 스타일)
+# 2단계: 결과 모델 적합 (G-공식 스타일)
 outcome_model &lt;- lm(
   wait_minutes_posted_avg ~
     park_extra_magic_morning *
@@ -11638,7 +11638,7 @@ outcome_model &lt;- lm(
   data = seven_dwarfs_9
 )
 
-## 3단계: AIPW 추정량 계산
+# 3단계: AIPW 추정량 계산
 seven_dwarfs_aipw &lt;- seven_dwarfs_9 |&gt;
   mutate(
 # 성향 점수
@@ -11658,11 +11658,11 @@ seven_dwarfs_aipw &lt;- seven_dwarfs_9 |&gt;
       (1 - park_extra_magic_morning) * (wait_minutes_posted_avg - mu0) / (1 - ps)
   )
 
-## AIPW ATE 추정치
+# AIPW ATE 추정치
 aipw_ate &lt;- mean(seven_dwarfs_aipw$aipw_component)
 cat("AIPW ATE 추정치:", round(aipw_ate, 3), "분\n")
 
-## 비교: 순수 IPTW
+# 비교: 순수 IPTW
 iptw_estimate &lt;- seven_dwarfs_9 |&gt;
   mutate(
     ps = predict(ps_model, type = "response"),
@@ -11673,7 +11673,7 @@ iptw_estimate &lt;- seven_dwarfs_9 |&gt;
   filter(term == "park_extra_magic_morning") |&gt;
   pull(estimate)
 
-## 비교: 순수 G-공식
+# 비교: 순수 G-공식
 gcomp_estimate &lt;- mean(
   predict(outcome_model,
           newdata = mutate(seven_dwarfs_9, park_extra_magic_morning = 1)) -
@@ -11699,7 +11699,7 @@ cat("  G-공식 (결과 모델만):", round(gcomp_estimate, 2), "분\n")
 </blockquote>
 <h3 id="doubleml-또는-aipw-패키지-사용"><a class="header" href="#doubleml-또는-aipw-패키지-사용"><code>{DoubleML}</code> 또는 <code>{AIPW}</code> 패키지 사용</a></h3>
 <p>실무에서는 전용 패키지를 사용하면 편리하다:</p>
-<pre><code class="language-r">## install.packages("AIPW")
+<pre><code class="language-r"># install.packages("AIPW")
 library(AIPW)
 
 aipw_result &lt;- AIPW$new(
@@ -11734,34 +11734,34 @@ aipw_result$summary()
 <ul>
 <li>업데이트한 모델로 최종 추정치를 계산한다.</li>
 </ul>
-<pre><code class="language-r">## TMLE 수동 구현 (개념 설명용)
-## 실제로는 tmle, tmle3, ltmle 패키지 사용 권장
+<pre><code class="language-r"># TMLE 수동 구현 (개념 설명용)
+# 실제로는 tmle, tmle3, ltmle 패키지 사용 권장
 
-## 1단계: 초기 추정
-## 결과 모델 초기 예측
+# 1단계: 초기 추정
+# 결과 모델 초기 예측
 Q0_1 &lt;- predict(outcome_model,
                 newdata = mutate(seven_dwarfs_9, park_extra_magic_morning = 1))
 Q0_0 &lt;- predict(outcome_model,
                 newdata = mutate(seven_dwarfs_9, park_extra_magic_morning = 0))
 Q0   &lt;- predict(outcome_model)
 
-## 성향 점수
+# 성향 점수
 g1 &lt;- predict(ps_model, type = "response")
 g0 &lt;- 1 - g1
 
-## 2단계: 영리한 공변량(clever covariate)으로 업데이트
-## 영리한 공변량: 처치군은 1/g(X=1), 비처치군은 -1/g(X=0)
+# 2단계: 영리한 공변량(clever covariate)으로 업데이트
+# 영리한 공변량: 처치군은 1/g(X=1), 비처치군은 -1/g(X=0)
 clever_cov &lt;- seven_dwarfs_9$park_extra_magic_morning / g1 -
   (1 - seven_dwarfs_9$park_extra_magic_morning) / g0
 
-## 잔차를 대상으로 영리한 공변량을 활용해 로지스틱 회귀를 수행합니다 (fluctuation)
-## 선형 결과이므로 선형 회귀 사용
+# 잔차를 대상으로 영리한 공변량을 활용해 로지스틱 회귀를 수행합니다 (fluctuation)
+# 선형 결과이므로 선형 회귀 사용
 fluctuation &lt;- lm(
   (seven_dwarfs_9$wait_minutes_posted_avg - Q0) ~ clever_cov - 1
 )
 epsilon &lt;- coef(fluctuation)["clever_cov"]
 
-## 3단계: 업데이트한 예측값으로 ATE 계산
+# 3단계: 업데이트한 예측값으로 ATE 계산
 Q_star_1 &lt;- Q0_1 + epsilon / g1
 Q_star_0 &lt;- Q0_0 - epsilon / g0
 
@@ -11770,10 +11770,10 @@ cat("TMLE ATE 추정치:", round(tmle_ate, 3), "분\n")
 </code></pre>
 <h3 id="tmle-패키지를-사용한-tmle"><a class="header" href="#tmle-패키지를-사용한-tmle"><code>{tmle}</code> 패키지를 사용한 TMLE</a></h3>
 <p>실무에서는 <code>{tmle}</code> 또는 <code>{tmle3}</code> 패키지를 사용하는 것이 더 편리하고 정확하다:</p>
-<pre><code class="language-r">## install.packages("tmle")
+<pre><code class="language-r"># install.packages("tmle")
 library(tmle)
 
-## TMLE에서는 머신러닝 알고리즘을 사용하는 Super Learner와 결합하여
+# TMLE에서는 머신러닝 알고리즘을 사용하는 Super Learner와 결합하여
 모델 오명시의 위험을 더욱 줄일 수 있습니다
 tmle_fit &lt;- tmle(
   Y = seven_dwarfs_9$wait_minutes_posted_avg,
@@ -11790,7 +11790,7 @@ summary(tmle_fit)
 <pre><code class="language-r">
 library(ggplot2)
 
-## 각 추정량의 특성 비교를 위한 시각화
+# 각 추정량의 특성 비교를 위한 시각화
 methods_comparison &lt;- tibble(방법 = c("G-공식\n(결과 모델만)", "IPTW\n(성향 점수만)", "AIPW\n(이중 로버스트)", "TMLE\n(이중 로버스트)"),
   이중_로버스트 = c("아니요", "아니요", "예", "예"),
   효율성 = c("중간", "낮음", "높음", "가장 높음"),
@@ -11827,7 +11827,7 @@ ggplot(methods_comparison, aes(x = reorder(방법, 방법_순서), y = ATE,
  Section from: chapters/21-machine-learning.qmd
  ========================================= -->
 <h2 id="머신러닝과-인과-추론"><a class="header" href="#머신러닝과-인과-추론">머신러닝과 인과 추론</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>전통적인 통계 모델은 인과 추론에서 중요한 역할을 해왔지만 복잡한 고차원 데이터에서는 한계를 보일 수 있다.
@@ -11855,9 +11855,9 @@ seven_dwarfs_9 &lt;- seven_dwarfs_train_2018 |&gt;
   drop_na()
 
 예측 정확도가 높은 복잡한 모델이 반드시 좋은 인과 추정치를 주지 않습니다
-## 예시: 교란 요인을 과적합하면 성향 점수가 불안정해짐
+# 예시: 교란 요인을 과적합하면 성향 점수가 불안정해짐
 
-## 단순 성향 점수 모델
+# 단순 성향 점수 모델
 ps_simple &lt;- glm(
   park_extra_magic_morning ~
     park_ticket_season + park_close + park_temperature_high,
@@ -11865,7 +11865,7 @@ ps_simple &lt;- glm(
   family = binomial()
 )
 
-## 복잡한 모델 (많은 상호작용 포함)
+# 복잡한 모델 (많은 상호작용 포함)
 ps_complex &lt;- glm(
   park_extra_magic_morning ~
     park_ticket_season * park_close * park_temperature_high,
@@ -11873,7 +11873,7 @@ ps_complex &lt;- glm(
   family = binomial()
 )
 
-## 두 모델의 성향 점수 분포 비교
+# 두 모델의 성향 점수 분포 비교
 seven_dwarfs_9 |&gt;
   mutate(
     ps_simple = predict(ps_simple, type = "response"),
@@ -11909,13 +11909,13 @@ seven_dwarfs_9 |&gt;
 <p>이중 로버스트 모델에서 소개한 AIPW는 성향 점수와 결과 모델을 모두 사용한다.
 <strong>Super Learner</strong>라는 앙상블 머신러닝 방법과 결합하면 이중 로버스트 추정량을 더욱 강력하게 만들 수 있다.</p>
 <p>Super Learner는 여러 머신러닝 알고리즘의 예측을 최적으로 결합하여 단일 최상의 예측을 제공하는 앙상블 방법이다.</p>
-<pre><code class="language-r">## Super Learner를 사용한 AIPW (개념 설명)
-## 실제 구현에서는 SuperLearner 또는 sl3 패키지 사용
+<pre><code class="language-r"># Super Learner를 사용한 AIPW (개념 설명)
+# 실제 구현에서는 SuperLearner 또는 sl3 패키지 사용
 
 library(propensity)
 
-## 성향 점수 모델: 여러 방법으로 시도 후 비교
-## 방법 1: 로지스틱 회귀
+# 성향 점수 모델: 여러 방법으로 시도 후 비교
+# 방법 1: 로지스틱 회귀
 ps_logistic &lt;- glm(
   park_extra_magic_morning ~
     park_ticket_season + park_close + park_temperature_high,
@@ -11923,17 +11923,17 @@ ps_logistic &lt;- glm(
   family = binomial()
 )
 
-## 방법 2: 랜덤 포레스트 (ranger 패키지)
-## 실제 사용 시 아래 코드를 활성화
-## library(ranger)
-## ps_rf &lt;- ranger(
-## park_extra_magic_morning ~
-## park_ticket_season + park_close + park_temperature_high,
-## data = seven_dwarfs_9,
-## probability = TRUE
-## )
+# 방법 2: 랜덤 포레스트 (ranger 패키지)
+# 실제 사용 시 아래 코드를 활성화
+# library(ranger)
+# ps_rf &lt;- ranger(
+# park_extra_magic_morning ~
+# park_ticket_season + park_close + park_temperature_high,
+# data = seven_dwarfs_9,
+# probability = TRUE
+# )
 
-## 여기서는 로지스틱 회귀만 사용하여 AIPW 구현 보여줌
+# 여기서는 로지스틱 회귀만 사용하여 AIPW 구현 보여줌
 outcome_model &lt;- lm(
   wait_minutes_posted_avg ~
     park_extra_magic_morning *
@@ -11941,7 +11941,7 @@ outcome_model &lt;- lm(
   data = seven_dwarfs_9
 )
 
-## AIPW 추정
+# AIPW 추정
 ps_hat &lt;- predict(ps_logistic, type = "response")
 mu1_hat &lt;- predict(outcome_model,
                    newdata = mutate(seven_dwarfs_9, park_extra_magic_morning = 1))
@@ -11971,15 +11971,15 @@ TMLE + Super Learner 조합은 현대 인과 추론에서 표준적인 접근법
 <p>머신러닝을 사용할 때 중요한 기술은 <strong>교차 적합(cross-fitting)</strong> 또는 **이중 기계 학습(Double Machine Learning, DML)**이다.</p>
 <p>교차 적합이 필요한 이유: 같은 데이터로 성향 점수/결과 모델을 훈련하고 AIPW를 계산하면, 과적합으로 인한 “과잉 적합 편향(overfitting bias)“이 발생할 수 있다.</p>
 <pre><code class="language-r">
-## 교차 적합 AIPW 구현
+# 교차 적합 AIPW 구현
 library(rsample)
 
-## K-겹 교차 적합
+# K-겹 교차 적합
 k_folds &lt;- 5
 set.seed(2024)
 cv_splits &lt;- vfold_cv(seven_dwarfs_9, v = k_folds)
 
-## 각 폴드에서 교차 적합 수행
+# 각 폴드에서 교차 적합 수행
 compute_aipw_fold &lt;- function(split) {
 # 훈련 데이터와 검증 데이터 분리
   train_data &lt;- training(split)
@@ -12017,10 +12017,10 @@ compute_aipw_fold &lt;- function(split) {
   tibble(aipw_score = aipw_test, fold = split$id)
 }
 
-## 모든 폴드에서 AIPW 점수 계산
+# 모든 폴드에서 AIPW 점수 계산
 cv_aipw_scores &lt;- map_dfr(cv_splits$splits, compute_aipw_fold)
 
-## 교차 적합 AIPW ATE
+# 교차 적합 AIPW ATE
 cf_ate &lt;- mean(cv_aipw_scores$aipw_score)
 cf_se  &lt;- sd(cv_aipw_scores$aipw_score) / sqrt(nrow(cv_aipw_scores))
 
@@ -12038,7 +12038,7 @@ cat("95% CI: [",
 <li>머신러닝으로 교란 요인을 활용해 결과를 예측하고 잔차를 계산한다: $\tilde{Y} = Y - \hat{E}[Y \mid C]$</li>
 <li>잔차를 선형 회귀한다: $\tilde{Y} \sim \tilde{X}$</li>
 </ol>
-<pre><code class="language-r">## DML 부분 선형 모델 구현 (교차 적합 포함)
+<pre><code class="language-r"># DML 부분 선형 모델 구현 (교차 적합 포함)
 compute_dml_fold &lt;- function(split) {
   train_data &lt;- training(split)
   test_data  &lt;- testing(split)
@@ -12068,7 +12068,7 @@ compute_dml_fold &lt;- function(split) {
 
 dml_residuals &lt;- map_dfr(cv_splits$splits, compute_dml_fold)
 
-## 잔차에 대한 선형 회귀 = DML 추정치
+# 잔차에 대한 선형 회귀 = DML 추정치
 dml_fit &lt;- lm(y_resid ~ x_resid - 1, data = dml_residuals)
 tidy(dml_fit, conf.int = TRUE)
 </code></pre>
@@ -12093,7 +12093,7 @@ tidy(dml_fit, conf.int = TRUE)
  Section from: chapters/22-iv-and-friends.qmd
  ========================================= -->
 <h2 id="도구-변수와-관련-방법들"><a class="header" href="#도구-변수와-관련-방법들">도구 변수와 관련 방법들</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>지금까지 살펴본 방법들은 모두 **측정되지 않은 교란이 없다(no unmeasured confounding)**는 가정에 의존했다.
@@ -12155,14 +12155,14 @@ $\beta_1$이 도구 변수 추정치가 된다.</p>
 <pre><code class="language-r">library(dplyr)
 library(broom)
 
-## 도구 변수 분석 시뮬레이션 예시
+# 도구 변수 분석 시뮬레이션 예시
 의료 복지 프로그램 참여가 건강 결과에 미치는 효과
-## 도구 변수: 무작위 배정된 인센티브(추첨)
+# 도구 변수: 무작위 배정된 인센티브(추첨)
 
 set.seed(2024)
 n &lt;- 1000
 
-## 데이터 생성
+# 데이터 생성
 iv_data &lt;- tibble(
   u = rnorm(n),                           # 측정되지 않은 교란 (예: 건강 의식)
   z = rbinom(n, 1, 0.5),                  # 도구 변수: 인센티브 배정 (무작위)
@@ -12175,7 +12175,7 @@ iv_data &lt;- tibble(
 cat("프로그램 참여율 (z=0):", round(mean(iv_data$x[iv_data$z == 0]), 3), "\n")
 cat("프로그램 참여율 (z=1):", round(mean(iv_data$x[iv_data$z == 1]), 3), "\n")
 </code></pre>
-<pre><code class="language-r">## 편향된 OLS 추정치 (측정되지 않은 교란 무시)
+<pre><code class="language-r"># 편향된 OLS 추정치 (측정되지 않은 교란 무시)
 ols_naive &lt;- lm(y ~ x, data = iv_data)
 cat("\n단순 OLS 추정치 (편향됨):",
     round(tidy(ols_naive) |&gt; filter(term == "x") |&gt; pull(estimate), 3), "\n")
@@ -12193,8 +12193,8 @@ cat("\n2SLS IV 추정치 (올바른 추정):",
     round(tidy(second_stage) |&gt; filter(term == "x_hat") |&gt; pull(estimate), 3), "\n")
 cat("(참 효과: 2.0)\n")
 </code></pre>
-<pre><code class="language-r">## ivreg 패키지를 사용한 2SLS (표준 오차 올바른 계산)
-## install.packages("ivreg")
+<pre><code class="language-r"># ivreg 패키지를 사용한 2SLS (표준 오차 올바른 계산)
+# install.packages("ivreg")
 library(ivreg)
 
 iv_fit &lt;- ivreg(y ~ x | z, data = iv_data)
@@ -12209,7 +12209,7 @@ LATE는 도구 변수로 인해 처치 상태가 변한 사람들(“순응자, 
 <pre><code class="language-r">
 library(ggplot2)
 
-## RDD 시뮬레이션: 입학 시험 점수를 기준으로 한 장학금 배정
+# RDD 시뮬레이션: 입학 시험 점수를 기준으로 한 장학금 배정
 set.seed(2024)
 n &lt;- 500
 threshold &lt;- 60  # 장학금 기준 점수
@@ -12240,17 +12240,17 @@ ggplot(rdd_data, aes(x = score, y = outcome, color = factor(treatment))) +
            label = "임계값", hjust = 0, color = "black")
 </code></pre>
 <p><em>그림 153: 회귀 불연속 설계의 시각화. 임계값(점선) 왼쪽과 오른쪽에서 결과 변수의 불연속적인 점프가 처치 효과를 나타낸다.</em></p>
-<pre><code class="language-r">## RDD 추정: 임계값 주변 좁은 대역(bandwidth) 사용
+<pre><code class="language-r"># RDD 추정: 임계값 주변 좁은 대역(bandwidth) 사용
 bandwidth &lt;- 10
 
 rdd_subset &lt;- rdd_data |&gt;
   filter(abs(score - threshold) &lt;= bandwidth)
 
-## 임계값 기준으로 중심화된 점수 변수 생성
+# 임계값 기준으로 중심화된 점수 변수 생성
 rdd_subset &lt;- rdd_subset |&gt;
   mutate(score_centered = score - threshold)
 
-## RDD 추정치: 임계값에서의 불연속성
+# RDD 추정치: 임계값에서의 불연속성
 rdd_fit &lt;- lm(
   outcome ~ score_centered * treatment,
   data = rdd_subset
@@ -12280,7 +12280,7 @@ summary(rdd_result)
 <p>DiD의 핵심 가정은 <strong>평행 추세(parallel trends) 가정</strong>이다:
 처치를 받지 않았다면, 처치군과 대조군은 시간에 따라 동일한 방향으로 변화했을 것이라는 가정이다.</p>
 <pre><code class="language-r">
-## DiD 시뮬레이션: 최저임금 인상이 고용에 미치는 효과 (Card &amp; Krueger 1994 스타일)
+# DiD 시뮬레이션: 최저임금 인상이 고용에 미치는 효과 (Card &amp; Krueger 1994 스타일)
 set.seed(2024)
 n_units &lt;- 100  # 각 그룹의 지역 수
 
@@ -12326,8 +12326,8 @@ ggplot(did_summary, aes(x = time_num, y = mean_employment,
   )
 </code></pre>
 <p><em>그림 154: 이중 차분법의 평행 추세 가정 시각화. 처치 전 두 그룹의 추세가 평행하다면, 처치 후 처치군의 추세 이탈이 처치 효과를 나타낸다.</em></p>
-<pre><code class="language-r">## DiD 회귀 모델
-## 패널 데이터에서 이중 차분법
+<pre><code class="language-r"># DiD 회귀 모델
+# 패널 데이터에서 이중 차분법
 did_fit &lt;- lm(
   employment ~ treatment_group + time_trend + treated,
   data = did_data
@@ -12348,7 +12348,7 @@ tidy(did_fit, conf.int = TRUE)
  Section from: chapters/23-diff-in-diff.qmd
  ========================================= -->
 <h2 id="이중-차분법-1"><a class="header" href="#이중-차분법-1">이중 차분법</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>도구 변수와 관련 방법들에서 이중 차분법(DiD)을 간략히 소개했다.
@@ -12367,8 +12367,8 @@ status("wip")
 library(broom)
 library(ggplot2)
 
-## 확장된 DiD 예시: 여러 시점의 데이터
-## 시나리오: 특정 지역에서 최저임금 인상 정책 도입
+# 확장된 DiD 예시: 여러 시점의 데이터
+# 시나리오: 특정 지역에서 최저임금 인상 정책 도입
 set.seed(42)
 n_regions &lt;- 20
 n_time &lt;- 6
@@ -12428,8 +12428,8 @@ ggplot(did_summary, aes(x = time, y = mean_outcome,
 <li>$D_{it}$: 처치 더미 (처치군 &amp; 처치 이후 시점 = 1)</li>
 <li>$\delta$: DiD 추정치</li>
 </ul>
-<pre><code class="language-r">## TWFE 모델 추정
-## 지역과 시간 고정 효과를 factor로 처리
+<pre><code class="language-r"># TWFE 모델 추정
+# 지역과 시간 고정 효과를 factor로 처리
 did_twfe &lt;- lm(
   outcome ~ treatment + region + factor(time),
   data = did_panel
@@ -12438,19 +12438,19 @@ did_twfe &lt;- lm(
 tidy(did_twfe) |&gt;
   filter(term == "treatment")
 </code></pre>
-<pre><code class="language-r">## 또는 plm 패키지를 사용한 패널 데이터 분석
-## install.packages("plm")
-## library(plm)
-## plm_did &lt;- plm(
-## outcome ~ treatment,
-## data = did_panel,
-## index = c("region", "time"),
+<pre><code class="language-r"># 또는 plm 패키지를 사용한 패널 데이터 분석
+# install.packages("plm")
+# library(plm)
+# plm_did &lt;- plm(
+# outcome ~ treatment,
+# data = did_panel,
+# index = c("region", "time"),
 model = "within",   # 고정 효과
 effect = "twoways"  # 이원 고정 효과
-## )
-## summary(plm_did)
+# )
+# summary(plm_did)
 
-## 이벤트 스터디(Event study): 각 시점별 효과 추정
+# 이벤트 스터디(Event study): 각 시점별 효과 추정
 event_study &lt;- lm(
   outcome ~ treated_region * factor(time) + factor(time),
   data = did_panel
@@ -12488,7 +12488,7 @@ ggplot(event_study_results, aes(x = time, y = estimate)) +
 <p>이종적 처치 시점 문제</p>
 <p>최근 계량경제학 연구는 TWFE 모델의 주요한 한계를 규명했다.
 이종 처치 시점(staggered adoption) 설계의 TWFE 추정치는 음수 가중치가 부여된 처치 효과가 섞여 있어 해석하기 힘들다.</p>
-<pre><code class="language-r">## 이종 처치 시점 예시
+<pre><code class="language-r"># 이종 처치 시점 예시
 set.seed(2024)
 
 staggered_data &lt;- expand.grid(
@@ -12514,7 +12514,7 @@ staggered_data &lt;- expand.grid(
     outcome = 5 + unit_fe + time_trend + te * treatment + rnorm(30 * 8, 0, 0.5)
   )
 
-## TWFE는 이 경우 편향될 수 있음
+# TWFE는 이 경우 편향될 수 있음
 twfe_staggered &lt;- lm(
   outcome ~ treatment + factor(unit) + factor(time),
   data = staggered_data
@@ -12526,10 +12526,10 @@ cat("참 효과 (가중 평균):",
     round((2 * 10 + 4 * 10) / 20, 1), "\n")
 </code></pre>
 <p>이를 해결하기 위한 현대적 추정량으로는 Callaway &amp; Sant’Anna(2021)의 방법이 있다:</p>
-<pre><code class="language-r">## install.packages("did")
+<pre><code class="language-r"># install.packages("did")
 library(did)
 
-## Callaway &amp; Sant'Anna 이종 처치 시점 DiD
+# Callaway &amp; Sant'Anna 이종 처치 시점 DiD
 cs_did &lt;- att_gt(
   yname = "outcome",
   tname = "time",
@@ -12545,7 +12545,7 @@ aggte(cs_did, type = "simple")
 <p>**합성 대조군(Synthetic Control Method, SCM)**은 Abadie et al.(2010)이 개발한 방법으로, 처치된 단일 단위(국가, 지역 등)의 반사실적 결과를 대조군들의 가중 조합으로 구성한다.</p>
 <p>이 방법은 처치받지 않은 집단이 처치군을 비교하기에 적합하지 않을 때 특히 유용하다.</p>
 <pre><code class="language-r">
-## 합성 대조군 시뮬레이션
+# 합성 대조군 시뮬레이션
 set.seed(2024)
 n_donors &lt;- 10
 n_time &lt;- 16
@@ -12559,8 +12559,8 @@ donor_outcomes &lt;- matrix(
   as.data.frame() |&gt;
   setNames(paste0("donor_", 1:n_donors))
 
-## 처치를 받은 단위의 결과 (대조군들의 가중 조합 + 처치 효과)
-## 참 가중치: donor_1은 0.4, donor_2는 0.3, donor_3는 0.3
+# 처치를 받은 단위의 결과 (대조군들의 가중 조합 + 처치 효과)
+# 참 가중치: donor_1은 0.4, donor_2는 0.3, donor_3는 0.3
 true_weights &lt;- c(0.4, 0.3, 0.3, rep(0, n_donors - 3))
 pre_treat_synthetic &lt;- as.matrix(donor_outcomes[1:treat_time, ]) %*% true_weights
 
@@ -12569,17 +12569,17 @@ treated_unit &lt;- c(
   pre_treat_synthetic[treat_time] + (1:8) * 0.5 + 3 + rnorm(8, 0, 0.5)  # 처치 후 (효과 발생)
 )
 
-## 최적 가중치 찾기 (처치 전 기간에서 처치 단위와 유사하도록)
+# 최적 가중치 찾기 (처치 전 기간에서 처치 단위와 유사하도록)
 pre_treat_matrix &lt;- as.matrix(donor_outcomes[1:treat_time, ])
 pre_treat_treated &lt;- treated_unit[1:treat_time]
 
-## 최소제곱법으로 가중치 추정 (비음수 제약 포함은 생략하고 단순화)
+# 최소제곱법으로 가중치 추정 (비음수 제약 포함은 생략하고 단순화)
 sc_weights_fit &lt;- lm(pre_treat_treated ~ pre_treat_matrix - 1)
 sc_weights &lt;- coef(sc_weights_fit)
 sc_weights[sc_weights &lt; 0] &lt;- 0
 sc_weights &lt;- sc_weights / sum(sc_weights)
 
-## 합성 대조군 구성
+# 합성 대조군 구성
 synthetic_control &lt;- as.matrix(donor_outcomes) %*% sc_weights
 
 synth_plot_data &lt;- tibble(
@@ -12615,7 +12615,7 @@ ggplot(synth_plot_data, aes(x = time, y = outcome,
     title = "합성 대조군: 처치 효과 추정"
   )
 </code></pre>
-<p><em>그림 157: 합성 대조군 방법의 시각화. 실선은 처치를 받은 단위의 실제 결과이고, 점선은 대조군들의 가중 조합으로 구성된 합성 대조군의 추세이다. 처치 후의 두 선 간의 차이가 처치 효과 추정치이다.</em></p>
+<p><em>그림 157: 합성 대조군 방법의 시각화. 실선은 처치를 받은 단위의 실제 결과이고 점선은 대조군들의 가중 조합으로 구성된 합성 대조군의 추세이다. 처치 후의 두 선 간의 차이가 처치 효과 추정치이다.</em></p>
 <p>합성 대조군 방법의 처치 효과는 처치 후 실제 결과와 합성 대조군의 차이로 계산한다.
 추론에는 <strong>치환 검정(permutation tests)</strong> 또는 **플라세보 검정(placebo tests)**을 사용한다.</p>
 <p><strong>[참고]</strong></p>
@@ -12641,7 +12641,7 @@ ggplot(synth_plot_data, aes(x = time, y = outcome,
  Section from: chapters/24-evidence.qmd
  ========================================= -->
 <h2 id="근거"><a class="header" href="#근거">근거</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("wip")
 </code></pre>
 <p>이 책의 마지막인 24장에서는 한 걸음 물러서서 더 큰 그림을 본다.
@@ -12670,7 +12670,7 @@ seven_dwarfs_9 &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 9) |&gt;
   drop_na()
 
-## 방법 1: IPTW (ATE)
+# 방법 1: IPTW (ATE)
 ps_model &lt;- glm(
   park_extra_magic_morning ~
     park_ticket_season + park_close + park_temperature_high,
@@ -12691,7 +12691,7 @@ iptw_result &lt;- lm(
   filter(term == "park_extra_magic_morning") |&gt;
   mutate(method = "IPTW (ATE)")
 
-## 방법 2: IPTW (ATT)
+# 방법 2: IPTW (ATT)
 seven_dwarfs_with_att &lt;- ps_model |&gt;
   augment(type.predict = "response", data = seven_dwarfs_9) |&gt;
   mutate(w_att = wt_att(.fitted, park_extra_magic_morning))
@@ -12705,7 +12705,7 @@ att_result &lt;- lm(
   filter(term == "park_extra_magic_morning") |&gt;
   mutate(method = "IPTW (ATT)")
 
-## 방법 3: G-공식 (결과 모델)
+# 방법 3: G-공식 (결과 모델)
 outcome_model &lt;- lm(
   wait_minutes_posted_avg ~
     park_extra_magic_morning *
@@ -12728,7 +12728,7 @@ gcomp_result &lt;- tibble(
   method = "G-공식"
 )
 
-## 방법 4: AIPW (이중 로버스트)
+# 방법 4: AIPW (이중 로버스트)
 ps_hat &lt;- predict(ps_model, type = "response")
 mu1_hat &lt;- predict(outcome_model,
                    newdata = mutate(seven_dwarfs_9, park_extra_magic_morning = 1))
@@ -12749,7 +12749,7 @@ aipw_result &lt;- tibble(
   method = "AIPW (이중 로버스트)"
 )
 
-## 결과 통합 및 시각화
+# 결과 통합 및 시각화
 all_results &lt;- bind_rows(iptw_result, att_result, gcomp_result, aipw_result) |&gt;
   mutate(method = factor(method, levels = c("IPTW (ATE)", "IPTW (ATT)",
                                             "G-공식", "AIPW (이중 로버스트)")))
@@ -12847,31 +12847,31 @@ dagify(
 <p>목표 모집단과 연구 표본의 공변량 분포가 다를 때, **역확률 샘플링 가중치(Inverse Probability of Sampling Weights, IPSW)**를 활용해 효과를 운송할 수 있다.</p>
 <pre><code class="language-r">
 시뮬레이션: 여름 시즌 데이터로 연구했지만 연간 효과를 추정하고 싶은 경우
-## 연구 표본: 여름(peak season) 데이터만 있음
+# 연구 표본: 여름(peak season) 데이터만 있음
 study_sample &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 9, park_ticket_season == "peak") |&gt;
   drop_na() |&gt;
   mutate(in_study = 1)
 
-## 목표 모집단: 전체 연간 데이터
+# 목표 모집단: 전체 연간 데이터
 target_population &lt;- seven_dwarfs_train_2018 |&gt;
   filter(wait_hour == 9) |&gt;
   drop_na() |&gt;
   mutate(in_study = 0)
 
-## 결합된 데이터
+# 결합된 데이터
 combined &lt;- bind_rows(study_sample, target_population)
 
-## 표본 포함 확률 모델
+# 표본 포함 확률 모델
 sampling_model &lt;- glm(
   in_study ~ park_close + park_temperature_high,
   data = combined,
   family = binomial()
 )
 
-## 연구 표본에서의 가중치 계산
+# 연구 표본에서의 가중치 계산
 sampling_model은 combined 데이터로 학습되었으므로
-## study_sample에 직접 augment() 불가 → predict()로 예측
+# study_sample에 직접 augment() 불가 → predict()로 예측
 study_sample_with_weights &lt;- study_sample |&gt;
   mutate(
     ps_sampling = predict(sampling_model, newdata = study_sample,
@@ -12900,7 +12900,7 @@ study_result &lt;- ps_study |&gt;
   filter(term == "park_extra_magic_morning") |&gt;
   pull(estimate)
 
-## 운송 가중치를 적용한 효과 (연간 효과로 운송)
+# 운송 가중치를 적용한 효과 (연간 효과로 운송)
 transported_result &lt;- study_sample_with_weights |&gt;
   mutate(
     ps_emm = predict(ps_study, newdata = study_sample_with_weights,
@@ -12918,7 +12918,7 @@ cat("운송 후(연간 평균) 효과:", round(transported_result, 2), "분\n")
 </code></pre>
 <p>불완전한 근거</p>
 <p>실제 과학적 작업에서 우리는 완벽한 증거를 가지는 경우가 거의 없다.
-**불완전한 근거(ragged evidence)**는 서로 다른 연구들이 서로 다른 추정 대상을 사용하고, 서로 다른 가정을 만들고, 서로 다른 측면을 측정하며 심지어 서로 다른 결론에 도달할 수 있음을 의미한다.</p>
+**불완전한 근거(ragged evidence)**는 서로 다른 연구들이 서로 다른 추정 대상을 사용하고 서로 다른 가정을 만들고 서로 다른 측면을 측정하며 심지어 서로 다른 결론에 도달할 수 있음을 의미한다.</p>
 <h3 id="메타-분석의-한계와-기회"><a class="header" href="#메타-분석의-한계와-기회">메타 분석의 한계와 기회</a></h3>
 <p>**메타 분석(meta-analysis)**은 여러 연구의 결과를 통합하는 표준적인 방법이지만 인과 추론에서는 몇 가지 주의점이 있다:</p>
 <ol>
@@ -12946,7 +12946,7 @@ meta_results &lt;- tibble(
     weight = 1 / se^2
   )
 
-## 역분산 가중 메타 분석 추정치
+# 역분산 가중 메타 분석 추정치
 pooled_estimate &lt;- sum(meta_results$weight * meta_results$estimate) /
   sum(meta_results$weight)
 pooled_se &lt;- sqrt(1 / sum(meta_results$weight))
@@ -13049,7 +13049,7 @@ ggplot(evidence_types, aes(x = 유형, y = 점수, fill = 차원)) +
  Section from: appendices/A-bootstrap.qmd
  ========================================= -->
 <h2 id="부트스트랩-1"><a class="header" href="#부트스트랩-1">부트스트랩</a></h2>
-<pre><code class="language-r">## TODO: remove when first edition complete
+<pre><code class="language-r"># TODO: remove when first edition complete
 status("polishing")
 </code></pre>
 <h2 id="개요"><a class="header" href="#개요">개요</a></h2>
@@ -13068,7 +13068,7 @@ status("polishing")
 </li>
 </ol>
 <h1 id="인덱스-벡터-생성"><a class="header" href="#인덱스-벡터-생성">인덱스 벡터 생성:</a></h1>
-<h2 id="1부터-행의-수까지"><a class="header" href="#1부터-행의-수까지">1부터 행의 수까지</a></h2>
+<h1 id="1부터-행의-수까지"><a class="header" href="#1부터-행의-수까지">1부터 행의 수까지</a></h1>
 <pre><code>  seq_len(nrow(this_data)),
 </code></pre>
 <h1 id="this_data와-동일한-길이의"><a class="header" href="#this_data와-동일한-길이의">this_data와 동일한 길이의</a></h1>
@@ -13134,7 +13134,7 @@ bootstrapped_resamples$splits[[1]] |&gt;
   fit_lm()
 </code></pre>
 <p>하나씩 차례대로 수행하는 대신, 반복문(iteration)을 사용하여 각 재표본에 대해 회귀 분석을 실행할 것이다.
-<code>bootstrapped_resamples$splits</code>는 리스트이므로, 우리는 <code>map</code>을 사용하여 이를 반복 처리하고 리스트를 결과로 받을 수 있다.
+<code>bootstrapped_resamples$splits</code>는 리스트이므로 우리는 <code>map</code>을 사용하여 이를 반복 처리하고 리스트를 결과로 받을 수 있다.
 <code>bootstrapped_resamples$splits</code>는 구체적으로 리스트-열(list-column)로, 데이터 프레임의 한 열로 존재하는 리스트이다.
 우리는 <code>bootstrapped_resamples</code>의 기존 구조를 활용하여 결과도 또 다른 리스트-열에 저장할 것이다.</p>
 <pre><code class="language-r">bootstrapped_resamples &lt;- bootstrapped_resamples |&gt;
@@ -13190,7 +13190,7 @@ bootstrapped_resamples_1k |&gt;
 <p>이제 각 추정치와 그에 대한 부트스트랩 신뢰 구간이 포함된 데이터 프레임을 갖게 되었다.
 부트스트랩의 놀라운 점은 이 레시피를 다른 방식으로는 해결하기 불가능했을 문제들을 포함하여 놀라울 정도로 다양한 통계적 문제들에 적용할 수 있다는 것이다.</p>
 <h2 id="왜-작동하는가"><a class="header" href="#왜-작동하는가">왜 작동하는가?</a></h2>
-<p>왜 이 놀랍도록 간단한 알고리즘이 그토록 많은 문제들에 대해 잘 작동할까?
+<p>왜 이 놀랍도록 간단한 알고리즘이 그토록 많은 문제에 대해 잘 작동할까?
 기술적인 세부 사항에 대해서는 부트스트랩에 관한 원본 논문과 서적(efron1979; Efron 등 (1993))을 참조하기 바란다.
 여기서는 어떤 일이 일어나고 있는지에 대한 직관을 길러 보자.</p>
 <p>우리가 이해하고자 하는 모집단(population)을 생각해 보자.
@@ -13320,7 +13320,7 @@ coverage &lt;- between(
 수학적인 세부 사항은 위에서 인용한 출처들에 나와 있지만 왜 복원 추출이 효과가 있는지에 대한 직관을 기르는 데 도움이 될 몇 가지 실무적인 이유가 있다.
 첫째, 만약 <em>비복원(without replacement)</em> 추출을 한다면, 매번 원래의 데이터셋을 그대로 얻게 되므로 매번 동일한 추정치를 얻게 될 것이다.
 샘플들을 뒤섞음으로써(jittering) 추정치에 변동을 주는 것이다.
-또한 하위 샘플링(sub-sampling)을 할 수도 있다: 원래 데이터셋보다 작은 크기로 비복원 추출을 하는 것이다.
+하위 샘플링(sub-sampling)을 할 수도 있다: 원래 데이터셋보다 작은 크기로 비복원 추출을 하는 것이다.
 하지만 이는 다른 문제들에는 유용할 수 있어도 복원 추출만큼 잘 작동하지는 않는다.
 그 이유는 원래의 모집단과 그것이 샘플링되는 방식과 관련이 있다.
 각 샘플은 서로 독립적이며 이는 한 개인이 하나 이상의 샘플에 포함될 수 있음을 의미한다.
@@ -13421,7 +13421,7 @@ s8_boots |&gt;
 <p>부트스트랩이 바로 작동하지 않는 다른 흔한 상황으로는 규제 회귀(lasso 회귀 등)와 시계열과 같이 강한 상관 구조를 가진 데이터가 있다.
 종종 그러한 문제들에 대해 작동하는 부트스트랩의 변형 버전이 존재한다.
 <code>survey</code> 패키지의 저자이자 R 코어 멤버인 Thomas Lumley는 부트스트랩이 바로 작동하지 않는 흔한 상황들(그리고 그러한 시나리오에서 작동하는 변형된 부트스트랩의 예시들)에 대한 훌륭한 요약을 제공한다 (Efron (1979)).
-또한 Hesterberg (2015) 도 참조하라.</p>
+Hesterberg (2015) 도 참조하라.</p>
 
                     </main>
 

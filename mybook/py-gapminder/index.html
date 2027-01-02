@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-e3136fc6.js";
+            window.path_to_searchindex_js = "searchindex-c0911d36.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a5047b93.js"></script>
@@ -215,7 +215,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 <li>파이썬 프로그램은 어떻게 실행하는가?</li>
 </ul>
 </blockquote>
-<p>이 실습에서는 파이썬을 실행하기 위해 <a href="https://jupyterlab.readthedocs.io/en/stable/">JupyterLab</a> 환경에서 동작하는 <a href="https://jupyter.org">Jupyter Notebook</a>을 사용한다. Jupyter 노트북은 코드를 대화형으로 실행하고, 분석 결과와 시각화 차트를 즉시 확인하며 공유할 수 있어 데이터 과학 분야에서 널리 쓰인다.</p>
+<p>이 실습에서는 파이썬을 실행하기 위해 <a href="https://jupyterlab.readthedocs.io/en/stable/">JupyterLab</a> 환경에서 동작하는 <a href="https://jupyter.org">Jupyter Notebook</a>을 사용한다. Jupyter 노트북은 코드를 대화형으로 실행하고 분석 결과와 시각화 차트를 즉시 확인하며 공유할 수 있어 데이터 과학 분야에서 널리 쓰인다.</p>
 <p>코드를 작성하고 실행하는 방법은 다양하다. 소프트웨어 개발자들은 주로 <a href="https://www.jetbrains.com/pycharm/">PyCharm</a>이나 <a href="https://code.visualstudio.com/">Visual Studio Code</a> 같은 통합 개발 환경(IDE), 또는 Vim이나 Emacs 같은 텍스트 편집기를 사용한다. 이 경우 코드를 파일로 저장한 뒤 터미널(명령줄)이나 IDE 내에서 실행한다. 반면 Jupyter 노트북은 웹 브라우저 안에서 코드 작성과 실행, 결과 확인을 한 번에 처리할 수 있다.</p>
 <p>JupyterLab의 주요 장점은 다음과 같다:</p>
 <ul>
@@ -228,7 +228,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 <h2 id="jupyterlab-시작하기"><a class="header" href="#jupyterlab-시작하기">JupyterLab 시작하기</a></h2>
 <p>JupyterLab은 <a href="https://jupyter.org">Project Jupyter</a>에서 개발한 웹 기반 차세대 사용자 인터페이스로, 노트북, 텍스트 편집기, 터미널 등 다양한 도구를 단일 작업 공간에서 유연하게 다룰 수 있도록 지원한다. JupyterLab은 최신 웹 브라우저(Chrome, Safari, Firefox 등)에 최적화되어 있다.</p>
 <p>JupyterLab은 Anaconda 파이썬 배포판에 기본 포함되어 있다. 아직 설치하지 않았다면 <a href="https://swcarpentry.github.io/python-novice-gapminder/setup.html">설정 안내</a>를 참고하여 설치한다.</p>
-<p>본 실습에서는 로컬 컴퓨터에서 JupyterLab 서버를 직접 구동하므로, 최초 설치 이후에는 인터넷 연결 없이도 동작한다.</p>
+<p>본 실습에서는 로컬 컴퓨터에서 JupyterLab 서버를 직접 구동하므로 최초 설치 이후에는 인터넷 연결 없이도 동작한다.</p>
 <ul>
 <li>로컬 기기에서 JupyterLab 서버를 실행한다.</li>
 <li>웹 브라우저가 localhost URL로 서버에 연결된다.</li>
@@ -315,7 +315,7 @@ Jupyter는 <a href="https://github.com/jupyter/jupyter/wiki/Jupyter-kernels">다
 <ul>
 <li>Launcher 탭의 <em>Notebook</em> 항목에서 <strong>Python 3</strong> 아이콘을 클릭한다 (또는 <code>File -&gt; New -&gt; Notebook</code>).</li>
 <li>노트북 파일은 <code>.ipynb</code>(Interactive Python Notebook) 확장자로 저장된다.</li>
-<li>노트북은 내부적으로 JSON 형식으로 저장되며, 코드, 텍스트(마크다운), 실행 결과, 차트 이미지가 하나의 파일에 통합 보관된다.</li>
+<li>노트북은 내부적으로 JSON 형식으로 저장되며 코드, 텍스트(마크다운), 실행 결과, 차트 이미지가 하나의 파일에 통합 보관된다.</li>
 </ul>
 <p align="center">
  <img alt="Jupyter 노트북 화면 예시" src="images/0_jupyterlab_notebook_screenshot.jpg" width="750" />
@@ -500,18 +500,18 @@ first_name = 'Ahmed'
 <h2 id="print-함수로-값-출력하기"><a class="header" href="#print-함수로-값-출력하기"><code>print()</code> 함수로 값 출력하기</a></h2>
 <ul>
 <li><code>print()</code> 함수는 전달받은 값을 화면에 출력한다.</li>
-<li>함수를 실행하는 것을 **호출(call)**이라 하고, 괄호 안에 넘겨주는 값을 **인수(argument)**라고 한다.</li>
+<li>함수를 실행하는 것을 **호출(call)**이라 하고 괄호 안에 넘겨주는 값을 **인수(argument)**라고 한다.</li>
 </ul>
 <pre><code class="language-python">print(first_name, 'is', age, 'years old')
 </code></pre>
 <ul>
-<li><code>print()</code>는 여러 인수를 쉼표로 구분해 전달받으면 공백을 사이에 두고 출력하며, 끝에 줄바꿈을 자동으로 추가한다.</li>
+<li><code>print()</code>는 여러 인수를 쉼표로 구분해 전달받으면 공백을 사이에 두고 출력하며 끝에 줄바꿈을 자동으로 추가한다.</li>
 </ul>
 <p>변수는 사용 전에 먼저 정의되어야 한다</p>
 <ul>
 <li>정의되지 않은 변수를 참조하거나 오타를 내면 <code>NameError</code>가 발생한다.</li>
 </ul>
-<pre><code class="language-python">## print(last_name)  # NameError: name 'last_name' is not defined
+<pre><code class="language-python"># print(last_name)  # NameError: name 'last_name' is not defined
 </code></pre>
 <p><strong>[참고]</strong></p>
 <blockquote>
@@ -537,7 +537,7 @@ print(atom_name[0])  # 'h'
 <h2 id="슬라이싱slicing-부분-문자열-추출"><a class="header" href="#슬라이싱slicing-부분-문자열-추출">슬라이싱(Slicing): 부분 문자열 추출</a></h2>
 <ul>
 <li>문자열의 일부 구간을 잘라낸 것을 **부분 문자열(substring)**이라 한다.</li>
-<li><code>[start:stop]</code> 구문으로 슬라이싱하며, <code>start</code>부터 <code>stop</code> **직전(stop-1)**까지의 문자를 반환한다.</li>
+<li><code>[start:stop]</code> 구문으로 슬라이싱하며 <code>start</code>부터 <code>stop</code> **직전(stop-1)**까지의 문자를 반환한다.</li>
 <li>슬라이싱은 원본 문자열을 변경하지 않고 새로운 복사본 문자열을 생성한다.</li>
 </ul>
 <pre><code class="language-python">atom_name = 'sodium'
@@ -553,10 +553,10 @@ print(atom_name[0:3])  # 인덱스 0, 1, 2에 해당하는 'sod' 추출
 <ul>
 <li>문법적으로 유효하더라도 의미 없는 변수명보다는 의도가 분명한 이름을 사용해야 협업과 유지보수가 수월하다.</li>
 </ul>
-<pre><code class="language-python">## 피해야 할 예
+<pre><code class="language-python"># 피해야 할 예
 flabadab = 42
 
-## 권장하는 예
+# 권장하는 예
 age = 42
 </code></pre>
 <p><strong>[중요] 연습 문제</strong></p>
@@ -648,10 +648,10 @@ print(type(fitness))     # &lt;class 'str'&gt;
 </code></pre>
 <h2 id="타입에-따른-연산-제한"><a class="header" href="#타입에-따른-연산-제한">타입에 따른 연산 제한</a></h2>
 <ul>
-<li>각 연산자는 데이터 타입에 따라 다르게 동작하며, 서로 호환되지 않는 타입끼리 연산하면 오류가 발생한다.</li>
+<li>각 연산자는 데이터 타입에 따라 다르게 동작하며 서로 호환되지 않는 타입끼리 연산하면 오류가 발생한다.</li>
 </ul>
 <pre><code class="language-python">print(5 - 3)
-## print('hello' - 'h')  # TypeError: unsupported operand type(s) for -: 'str' and 'str'
+# print('hello' - 'h')  # TypeError: unsupported operand type(s) for -: 'str' and 'str'
 </code></pre>
 <h2 id="문자열의-연결과-반복"><a class="header" href="#문자열의-연결과-반복">문자열의 연결과 반복</a></h2>
 <ul>
@@ -664,14 +664,14 @@ print('=' * 10)
 </code></pre>
 <h2 id="len과-숫자-데이터"><a class="header" href="#len과-숫자-데이터"><code>len()</code>과 숫자 데이터</a></h2>
 <ul>
-<li><code>len()</code> 함수는 문자열이나 리스트 같은 컬렉션의 길이를 반환하며, 단일 숫자(<code>int</code>, <code>float</code>)에는 사용할 수 없다.</li>
+<li><code>len()</code> 함수는 문자열이나 리스트 같은 컬렉션의 길이를 반환하며 단일 숫자(<code>int</code>, <code>float</code>)에는 사용할 수 없다.</li>
 </ul>
 <pre><code class="language-python">print(len(full_name))
-## print(len(52))  # TypeError: object of type 'int' has no len()
+# print(len(52))  # TypeError: object of type 'int' has no len()
 </code></pre>
 <h2 id="명시적-타입-변환-type-casting"><a class="header" href="#명시적-타입-변환-type-casting">명시적 타입 변환 (Type Casting)</a></h2>
 <ul>
-<li>숫자와 문자열을 직접 더하면 <code>TypeError</code>가 발생하므로, <code>int()</code>, <code>float()</code>, <code>str()</code> 함수로 타입을 직접 맞춰 주어야 한다.</li>
+<li>숫자와 문자열을 직접 더하면 <code>TypeError</code>가 발생하므로 <code>int()</code>, <code>float()</code>, <code>str()</code> 함수로 타입을 직접 맞춰 주어야 한다.</li>
 </ul>
 <pre><code class="language-python">print(1 + int('2'))   # 3 (정수 연산)
 print(str(1) + '2')   # '12' (문자열 연결)
@@ -789,7 +789,7 @@ print(round(3.712, 1))  # 3.7
 </code></pre>
 <h2 id="메서드method와-메서드-체이닝"><a class="header" href="#메서드method와-메서드-체이닝">메서드(Method)와 메서드 체이닝</a></h2>
 <ul>
-<li>객체에 종속된 함수를 **메서드(Method)**라 부르며, <code>객체.메서드명()</code>으로 호출한다.</li>
+<li>객체에 종속된 함수를 **메서드(Method)**라 부르며 <code>객체.메서드명()</code>으로 호출한다.</li>
 <li>메서드의 실행 결과에 또 다른 메서드를 연달아 호출하는 것을 **메서드 체이닝(Method Chaining)**이라 한다.</li>
 </ul>
 <pre><code class="language-python">my_string = 'Hello world!'
@@ -808,9 +808,9 @@ print(my_string.upper().isupper())  # True
 <li><strong>구문 오류 (SyntaxError):</strong> 파이썬 문법 규칙을 위반하여 실행 전에 코드가 거부되는 오류이다 (예: 따옴표 닫기 누락).</li>
 <li><strong>런타임 오류 (Runtime Error):</strong> 문법은 맞지만 실행 도중 발생하는 오류이다 (예: 정의되지 않은 변수를 참조하는 <code>NameError</code>, 0으로 나누는 <code>ZeroDivisionError</code>).</li>
 </ul>
-<pre><code class="language-python">## name = 'Feng  # SyntaxError: unterminated string literal
+<pre><code class="language-python"># name = 'Feng  # SyntaxError: unterminated string literal
 age = 53
-## print(aeg)    # NameError: name 'aeg' is not defined
+# print(aeg)    # NameError: name 'aeg' is not defined
 </code></pre>
 <h2 id="코딩-문제-해결과-ai-활용-가이드"><a class="header" href="#코딩-문제-해결과-ai-활용-가이드">코딩 문제 해결과 AI 활용 가이드</a></h2>
 <ol>
@@ -896,7 +896,7 @@ print(max(len(rich), len(poor)))
 </ul>
 <h2 id="모듈-임포트-import"><a class="header" href="#모듈-임포트-import">모듈 임포트 (<code>import</code>)</a></h2>
 <ul>
-<li><code>import 모듈명</code>으로 라이브러리를 불러오며, <code>모듈명.기능명</code> 형식으로 호출한다.</li>
+<li><code>import 모듈명</code>으로 라이브러리를 불러오며 <code>모듈명.기능명</code> 형식으로 호출한다.</li>
 </ul>
 <pre><code class="language-python">import math
 
@@ -1071,10 +1071,10 @@ print(data_americas.describe())
 <pre><code class="language-python">import pandas as pd
 data = pd.read_csv('data/gapminder_gdp_europe.csv', index_col='country')
 
-## 위치 기반 선택 (0번째 행, 0번째 열)
+# 위치 기반 선택 (0번째 행, 0번째 열)
 print(data.iloc[0, 0])
 
-## 레이블 기반 선택 ('Albania' 행, 'gdpPercap_1952' 열)
+# 레이블 기반 선택 ('Albania' 행, 'gdpPercap_1952' 열)
 print(data.loc["Albania", "gdpPercap_1952"])
 </code></pre>
 <h2 id="행과-열-슬라이싱"><a class="header" href="#행과-열-슬라이싱">행과 열 슬라이싱</a></h2>
@@ -1082,10 +1082,10 @@ print(data.loc["Albania", "gdpPercap_1952"])
 <li>전체 행 또는 열을 선택할 때는 콜론(<code>:</code>)을 사용한다.</li>
 <li><code>loc</code> 슬라이싱은 <strong>끝 레이블을 포함</strong>한다는 점에 유의한다 (<code>iloc</code>은 끝 인덱스를 제외).</li>
 </ul>
-<pre><code class="language-python">## 'Albania' 행의 모든 열 선택
+<pre><code class="language-python"># 'Albania' 행의 모든 열 선택
 print(data.loc["Albania", :])
 
-## 'Italy'부터 'Poland'까지, 1962년부터 1972년까지 슬라이싱
+# 'Italy'부터 'Poland'까지, 1962년부터 1972년까지 슬라이싱
 subset = data.loc['Italy':'Poland', 'gdpPercap_1962':'gdpPercap_1972']
 print(subset)
 </code></pre>
@@ -1101,7 +1101,7 @@ print(subset[mask])
 <ul>
 <li><code>groupby()</code> 메서드를 사용하면 특정 기준에 따라 데이터를 그룹으로 분할하고 집계 통계량을 계산할 수 있다.</li>
 </ul>
-<pre><code class="language-python">## 유럽 전체 평균보다 높은지 여부를 기준으로 그룹화
+<pre><code class="language-python"># 유럽 전체 평균보다 높은지 여부를 기준으로 그룹화
 mask_higher = data &gt; data.mean()
 wealth_score = mask_higher.aggregate('sum', axis=1) / len(data.columns)
 print(data.groupby(wealth_score).sum())
@@ -1196,11 +1196,11 @@ plt.ylabel('Position (km)')
 
 data = pd.read_csv('data/gapminder_gdp_oceania.csv', index_col='country')
 
-## 열 이름에서 접두어 제거 후 정수형 연도로 변환
+# 열 이름에서 접두어 제거 후 정수형 연도로 변환
 years = data.columns.str.replace('gdpPercap_', '')
 data.columns = years.astype(int)
 
-## 호주(Australia) 데이터 그래프 출력
+# 호주(Australia) 데이터 그래프 출력
 data.loc['Australia'].plot()
 </code></pre>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/9_gdp_australia.svg" alt=""><span class="img-wrapper"><img src="images/9_gdp_australia.svg" alt=""></span></label>{alt=‘호주의 연도별 GDP 변화 그래프’}</p>
@@ -1336,7 +1336,7 @@ print(primes)  # [2, 3, 5, 7]
 <li>반면 리스트는 자유롭게 요소를 수정, 추가, 삭제할 수 있는 <strong>가변(mutable)</strong> 객체이다.</li>
 </ul>
 <pre><code class="language-python">element = 'carbon'
-## element[0] = 'C'  # TypeError: 'str' object does not support item assignment
+# element[0] = 'C'  # TypeError: 'str' object does not support item assignment
 </code></pre>
 <p><strong>[중요] 연습 문제</strong></p>
 <blockquote>
@@ -1405,7 +1405,7 @@ print(primes)  # [2, 3, 5, 7]
 <h2 id="for-루프의-기본-문법"><a class="header" href="#for-루프의-기본-문법"><code>for</code> 루프의 기본 문법</a></h2>
 <ul>
 <li><code>for</code> 루프는 시퀀스(리스트, 문자열 등)의 각 항목을 하나씩 꺼내어 지정된 명령을 반복 실행한다.</li>
-<li>첫 줄은 콜론(<code>:</code>)으로 끝나며, 반복 실행할 본문 코드는 반드시 **들여쓰기(Indentation)**해야 한다.</li>
+<li>첫 줄은 콜론(<code>:</code>)으로 끝나며 반복 실행할 본문 코드는 반드시 **들여쓰기(Indentation)**해야 한다.</li>
 </ul>
 <pre><code class="language-python">for number in [2, 3, 5]:
     print(number)
@@ -1433,7 +1433,7 @@ for p in primes:
 <ul>
 <li>반복문을 돌며 합계, 개수, 문자열 등을 누적하여 하나의 결과를 만드는 패턴이다.</li>
 </ul>
-<pre><code class="language-python">## 1부터 10까지의 합 구하기
+<pre><code class="language-python"># 1부터 10까지의 합 구하기
 total = 0
 for number in range(1, 11):
     total = total + number
@@ -1506,7 +1506,7 @@ else:
     print(mass, 'is small')
 </code></pre>
 <ul>
-<li>조건식은 위에서 아래로 순서대로 평가되며, <strong>처음으로 참(True)이 되는 블록 하나만 실행</strong>하고 조건문을 빠져나온다.</li>
+<li>조건식은 위에서 아래로 순서대로 평가되며 <strong>처음으로 참(True)이 되는 블록 하나만 실행</strong>하고 조건문을 빠져나온다.</li>
 <li>어떤 조건도 만족하지 않을 경우 <code>else</code> 블록이 실행된다.</li>
 </ul>
 <h2 id="루프-내부의-조건문"><a class="header" href="#루프-내부의-조건문">루프 내부의 조건문</a></h2>
@@ -1734,7 +1734,7 @@ print('확장자:', p.suffix)
 </ul>
 <h2 id="함수-정의와-호출"><a class="header" href="#함수-정의와-호출">함수 정의와 호출</a></h2>
 <ul>
-<li><code>def 함수명(매개변수):</code> 형식으로 선언하며, 본문은 들여쓰기한다.</li>
+<li><code>def 함수명(매개변수):</code> 형식으로 선언하며 본문은 들여쓰기한다.</li>
 <li><code>return</code> 문으로 실행 결과를 호출자에게 반환한다. <code>return</code>이 없으면 자동으로 <code>None</code>이 반환된다.</li>
 </ul>
 <pre><code class="language-python">def print_greeting():
@@ -1748,10 +1748,10 @@ print_greeting()  # 함수 호출
     joined = f"{year}/{month}/{day}"
     print(joined)
 
-## 위치 인수 (Positional Arguments)
+# 위치 인수 (Positional Arguments)
 print_date(1871, 3, 19)
 
-## 키워드 인수 (Keyword Arguments)
+# 키워드 인수 (Keyword Arguments)
 print_date(month=3, day=19, year=1871)
 </code></pre>
 <h2 id="return-문-활용"><a class="header" href="#return-문-활용"><code>return</code> 문 활용</a></h2>
@@ -1869,7 +1869,7 @@ def adjust(t):
     return temperature
 
 print(adjust(20))
-## print(temperature)  # NameError: name 'temperature' is not defined
+# print(temperature)  # NameError: name 'temperature' is not defined
 </code></pre>
 <h2 id="에러-트레이스백traceback-분석-요령"><a class="header" href="#에러-트레이스백traceback-분석-요령">에러 트레이스백(Traceback) 분석 요령</a></h2>
 <ol>
@@ -1887,7 +1887,7 @@ def clip(value):
     return min(max(0, value), limit)
 
 print(clip(120))
-## print(value)
+# print(value)
 </code></pre>
 <p><strong>[주의] 해답</strong></p>
 <blockquote>

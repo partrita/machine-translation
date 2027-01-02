@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-05c59bd3.js";
+            window.path_to_searchindex_js = "searchindex-8e34dc9f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-f6ec5c95.js"></script>
@@ -206,7 +206,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 </table>
 </div>
 <hr>
-<h2 id="maturin--pyo-빌드-시스템"><a class="header" href="#maturin--pyo-빌드-시스템">Maturin &amp; PyO 빌드 시스템</a></h2>
+<h2 id="maturin--pyo3-빌드-시스템"><a class="header" href="#maturin--pyo3-빌드-시스템">Maturin &amp; PyO3 빌드 시스템</a></h2>
 <h3 id="빌드-도구-maturin"><a class="header" href="#빌드-도구-maturin">빌드 도구: Maturin</a></h3>
 <p>Maturin은 Rust 기반 Python 확장 모듈(<code>cdylib</code>)을 빌드하고 휠(Wheel, <code>.whl</code>) 패키지로 배포할 수 있게 돕는 빌드 백엔드다.</p>
 <h4 id="주요-명령어"><a class="header" href="#주요-명령어">주요 명령어</a></h4>
@@ -303,15 +303,13 @@ fn func() -&gt; String {
 <h4 id="코드-분석-및-주요-포인트"><a class="header" href="#코드-분석-및-주요-포인트">코드 분석 및 주요 포인트</a></h4>
 <ol>
 <li><strong><code>#[pyfunction]</code></strong>: Rust 함수를 Python에서 호출할 수 있도록 노출한다. 반환 타입으로 <code>PyResult&lt;T&gt;</code>를 사용하면 오류가 발생했을 때 Python 예외를 발생시킬 수 있다.</li>
-<li><strong><code>Bound&lt;'_, PyModule&gt;</code> (PyO v.21+ / v.24)</strong>: GIL 수명 주기에 안전하게 묶여 있는 PyO3의 스마트 포인터다.</li>
+<li><strong><code>Bound&lt;'_, PyModule&gt;</code> (PyO3 v0.21+ / v0.24)</strong>: GIL 수명 주기에 안전하게 묶여 있는 PyO3의 스마트 포인터다.</li>
 <li><strong><code>wrap_pyfunction!</code></strong>: <code>#[pyfunction]</code>으로 정의한 Rust 함수를 Python 모듈 객체에 등록하는 래퍼 매크로다.</li>
 <li><strong>서브모듈 등록 (<code>PyModule::new</code> &amp; <code>add_submodule</code>)</strong>: Rust 측에서 <code>parent_module.child_module.func()</code> 형태의 계층형 Python 네임스페이스를 구성할 수 있다.</li>
 </ol>
 <hr>
-<ol start="2">
-<li><code>fibonacci</code> - 연산 성능 가속 비교</li>
-</ol>
-<p><code>fibonacci</code> 프로젝트는 반복문 기반 피보나치 계산을 Rust로 작성하고, Python 순수 구현과 실행 속도를 비교 측정한다.</p>
+<h3 id="2-fibonacci---연산-성능-가속-비교"><a class="header" href="#2-fibonacci---연산-성능-가속-비교">2. <code>fibonacci</code> - 연산 성능 가속 비교</a></h3>
+<p><code>fibonacci</code> 프로젝트는 반복문 기반 피보나치 계산을 Rust로 작성하고 Python 순수 구현과 실행 속도를 비교 측정한다.</p>
 <h4 id="rust-소스-코드-fibonaccisrclibrs"><a class="header" href="#rust-소스-코드-fibonaccisrclibrs">Rust 소스 코드 (<code>fibonacci/src/lib.rs</code>)</a></h4>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -370,13 +368,11 @@ assert python_result == rust_result, "계산 결과가 일치하지 않습니다
 </code></pre>
 <h4 id="코드-분석-및-주요-포인트-1"><a class="header" href="#코드-분석-및-주요-포인트-1">코드 분석 및 주요 포인트</a></h4>
 <ul>
-<li><strong>컴파일 최적화 효과</strong>: Rust는 <code>u64</code>를 레지스터에서 직접 다루고 루프 언롤링(loop unrolling) 최적화를 적용하므로, 반복 연산에서 Python보다 수십~수백 배 빠르다.</li>
-<li><strong>타입 자동 변환</strong>: Python 정수(<code>int</code>)는 Rust <code>u64</code>로 자동 역직렬화(Unmarshaling)되고, 반환할 때는 다시 Python 객체로 감싸진다.</li>
+<li><strong>컴파일 최적화 효과</strong>: Rust는 <code>u64</code>를 레지스터에서 직접 다루고 루프 언롤링(loop unrolling) 최적화를 적용하므로 반복 연산에서 Python보다 수십~수백 배 빠르다.</li>
+<li><strong>타입 자동 변환</strong>: Python 정수(<code>int</code>)는 Rust <code>u64</code>로 자동 역직렬화(Unmarshaling)되고 반환할 때는 다시 Python 객체로 감싸진다.</li>
 </ul>
 <hr>
-<ol start="3">
-<li><code>guessing-game</code> - 표준 입출력 및 외부 크레이트 연동</li>
-</ol>
+<h3 id="3-guessing-game---표준-입출력-및-외부-크레이트-연동"><a class="header" href="#3-guessing-game---표준-입출력-및-외부-크레이트-연동">3. <code>guessing-game</code> - 표준 입출력 및 외부 크레이트 연동</a></h3>
 <p><code>guessing-game</code>은 Rust 표준 라이브러리의 입출력(<code>std::io</code>)과 외부 난수 생성 라이브러리(<code>rand</code>)를 사용해 Python 프로세스 안에서 완전한 대화형 콘솔 게임을 실행한다.</p>
 <h4 id="rust-소스-코드-guessing-gamesrclibrs"><a class="header" href="#rust-소스-코드-guessing-gamesrclibrs">Rust 소스 코드 (<code>guessing-game/src/lib.rs</code>)</a></h4>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
@@ -430,12 +426,10 @@ fn guessing_game(m: &amp;Bound&lt;'_, PyModule&gt;) -&gt; PyResult&lt;()&gt; {
 <h4 id="코드-분석-및-주요-포인트-2"><a class="header" href="#코드-분석-및-주요-포인트-2">코드 분석 및 주요 포인트</a></h4>
 <ul>
 <li><strong>I/O 스트림 공유</strong>: Rust 함수 안에서 <code>println!</code>과 <code>io::stdin()</code>을 호출하면 Python 인터프리터가 사용 중인 표준 입출력 파일 디스크립터(stdout/stdin)를 그대로 공유하므로 곧바로 콘솔과 상호작용할 수 있다.</li>
-<li><strong>Cargo 의존성 연동</strong>: <code>Cargo.toml</code>에 지정한 <code>rand</code> 의존성이 바인딩 바이너리에 정적 링크되므로, 별도의 C/C++ 런타임 종속성 없이 Python에서 바로 쓸 수 있다.</li>
+<li><strong>Cargo 의존성 연동</strong>: <code>Cargo.toml</code>에 지정한 <code>rand</code> 의존성이 바인딩 바이너리에 정적 링크되므로 별도의 C/C++ 런타임 종속성 없이 Python에서 바로 쓸 수 있다.</li>
 </ul>
 <hr>
-<ol start="4">
-<li><code>gil</code> - GIL 릴리즈와 멀티스레딩</li>
-</ol>
+<h3 id="4-gil---gil-해제와-멀티스레딩"><a class="header" href="#4-gil---gil-해제와-멀티스레딩">4. <code>gil</code> - GIL 해제와 멀티스레딩</a></h3>
 <p>Python의 CPython 구현체는 멀티스레드 환경에서도 한 번에 하나의 스레드만 바이트코드를 실행할 수 있도록 GIL을 사용한다. <code>gil</code> 프로젝트는 Rust가 연산을 수행하는 동안 GIL을 해제해 Python 스레드와 실제로 병렬 실행하는 기법을 보여준다.</p>
 <h4 id="rust-소스-코드-gilsrclibrs"><a class="header" href="#rust-소스-코드-gilsrclibrs">Rust 소스 코드 (<code>gil/src/lib.rs</code>)</a></h4>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
@@ -523,9 +517,7 @@ print(f"Rust 결과: {result[1]}")
 <li><strong><code>Python::with_gil</code></strong>: GIL이 해제된 상태의 네이티브 스레드에서 Python 객체(<code>PyList</code>, <code>PyDict</code> 등)를 생성하거나 수정할 때 다시 락(Lock)을 획득한다.</li>
 </ul>
 <hr>
-<ol start="5">
-<li><code>quiver-pdb</code> - 대용량 단백질 데이터 파서 &amp; Python CLI</li>
-</ol>
+<h3 id="5-quiver-pdb---대용량-단백질-데이터-파서--python-cli"><a class="header" href="#5-quiver-pdb---대용량-단백질-데이터-파서--python-cli">5. <code>quiver-pdb</code> - 대용량 단백질 데이터 파서 &amp; Python CLI</a></h3>
 <p><code>quiver-pdb</code>는 생물정보학에서 사용하는 여러 PDB(Protein Data Bank) 구조 파일을 하나의 압축·태그 기반 아카이브(<code>.qv</code>) 파일로 병합, 추출, 분할, 스코어링하는 실전 라이브러리다.</p>
 <h4 id="구조체-설계-및-구현-quiver-pdbsrclibrs"><a class="header" href="#구조체-설계-및-구현-quiver-pdbsrclibrs">구조체 설계 및 구현 (<code>quiver-pdb/src/lib.rs</code>)</a></h4>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
@@ -664,12 +656,10 @@ if __name__ == "__main__":
 <ul>
 <li><strong><code>#[pyclass]</code> 및 <code>#[pymethods]</code></strong>: Rust 구조체를 Python에서 인스턴스화할 수 있는 클래스로 노출한다(<code>Quiver(filename, mode)</code>).</li>
 <li><strong>스트리밍 I/O 성능</strong>: 수 GB 크기의 바이오 데이터셋을 다룰 때 Python 반복문 대신 Rust의 <code>BufReader</code>와 바이트 단위 쓰기를 사용하면 메모리 점유율을 낮추고 I/O 처리량을 극대화할 수 있다.</li>
-<li><strong>Python CLI 생태계 활용</strong>: 파싱은 Rust의 성능에 맡기고, 터미널 UI는 Python의 <code>click</code> 라이브러리로 구현한다.</li>
+<li><strong>Python CLI 생태계 활용</strong>: 파싱은 Rust의 성능에 맡기고 터미널 UI는 Python의 <code>click</code> 라이브러리로 구현한다.</li>
 </ul>
 <hr>
-<ol start="6">
-<li><code>polodb-python</code> - 임베디드 NoSQL 데이터베이스 바인딩</li>
-</ol>
+<h3 id="6-polodb-python---임베디드-nosql-데이터베이스-바인딩"><a class="header" href="#6-polodb-python---임베디드-nosql-데이터베이스-바인딩">6. <code>polodb-python</code> - 임베디드 NoSQL 데이터베이스 바인딩</a></h3>
 <p><code>polodb-python</code>은 Rust로 작성된 임베디드 문서 지향 데이터베이스 엔진인 <code>polodb_core</code>를 Python에서 MongoDB와 비슷한 인터페이스로 쓸 수 있게 바인딩한 프로젝트다.</p>
 <h4 id="아키텍처-다이어그램"><a class="header" href="#아키텍처-다이어그램">아키텍처 다이어그램</a></h4>
 <pre><code>┌──────────────────────────────────────────────────────────┐
@@ -876,11 +866,9 @@ class Collection:
         return self.__rust_collection.count_documents()
 </code></pre>
 <hr>
-<h1 id="pyo-개발-모범-사례-및-요약"><a class="header" href="#pyo-개발-모범-사례-및-요약">PyO 개발 모범 사례 및 요약</a></h1>
-<h2 id="pyo-개발-모범-사례"><a class="header" href="#pyo-개발-모범-사례">PyO 개발 모범 사례</a></h2>
-<ol>
-<li>Rust-Python 데이터 복사 비용 최소화</li>
-</ol>
+<h2 id="pyo3-개발-모범-사례-및-요약"><a class="header" href="#pyo3-개발-모범-사례-및-요약">PyO3 개발 모범 사례 및 요약</a></h2>
+<h3 id="pyo3-개발-모범-사례"><a class="header" href="#pyo3-개발-모범-사례">PyO3 개발 모범 사례</a></h3>
+<h4 id="1-rust-python-데이터-복사-비용-최소화"><a class="header" href="#1-rust-python-데이터-복사-비용-최소화">1. Rust-Python 데이터 복사 비용 최소화</a></h4>
 <ul>
 <li>Python과 Rust 사이에서 대규모 데이터셋(리스트, 딕셔너리)을 주고받을 때는 반복적인 직렬화·역직렬화가 오버헤드로 이어진다.</li>
 <li>가능하면 Rust 내부에서 일괄 처리(Batching)하거나, <code>numpy</code> 배열이나 <code>pyo3-polars</code>처럼 버퍼 포인터 기반의 무복사(Zero-Copy) 인터페이스를 검토한다.</li>
@@ -891,7 +879,7 @@ class Collection:
 </ul>
 <h3 id="3-명확한-예외-매핑"><a class="header" href="#3-명확한-예외-매핑">3. 명확한 예외 매핑</a></h3>
 <ul>
-<li>Rust의 <code>Result&lt;T, E&gt;</code>는 PyO3의 <code>PyResult&lt;T&gt;</code>로 변환하고, 상황에 맞는 표준 Python 예외(<code>PyValueError</code>, <code>PyTypeError</code>, <code>PyIOError</code>, <code>PyRuntimeError</code>)로 매핑해야 Python 사용자가 직관적으로 예외 처리(<code>try-except</code>)를 구현할 수 있다.</li>
+<li>Rust의 <code>Result&lt;T, E&gt;</code>는 PyO3의 <code>PyResult&lt;T&gt;</code>로 변환하고 상황에 맞는 표준 Python 예외(<code>PyValueError</code>, <code>PyTypeError</code>, <code>PyIOError</code>, <code>PyRuntimeError</code>)로 매핑해야 Python 사용자가 직관적으로 예외 처리(<code>try-except</code>)를 구현할 수 있다.</li>
 </ul>
 <hr>
 <h2 id="요약"><a class="header" href="#요약">요약</a></h2>

@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-eddc3655.js";
+            window.path_to_searchindex_js = "searchindex-5104f244.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-9230b14b.js"></script>
@@ -197,7 +197,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 <p>리스트를 만들 때는 첫 번째 전형적인 원소를 기술한 다음, 그것을 자연 재귀 결과에 <code>cons</code>한다.</p>
 <h3 id="넷째-계명"><a class="header" href="#넷째-계명">넷째 계명</a></h3>
 <p>재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 <code>lat</code>에 대해 재귀할 때는 <code>(cdr lat)</code>을 쓴다. 수 <code>n</code>에 대해 재귀할 때는 <code>(sub1 n)</code>을 쓴다. 그리고 S-표현식들의 리스트 <code>l</code>에 대해 재귀할 때는, <code>(null? l)</code>도 <code>(atom? (car l))</code>도 참이 아니라면 <code>(car l)</code>과 <code>(cdr l)</code>을 쓴다.</p>
-<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고, <code>sub1</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
+<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고 <code>sub1</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
 <h3 id="다섯째-계명"><a class="header" href="#다섯째-계명">다섯째 계명</a></h3>
 <p><code>+</code>로 값을 만들 때는 종료 줄의 값으로 언제나 <code>0</code>을 쓴다. <code>0</code>을 더해도 덧셈의 값은 바뀌지 않기 때문이다.</p>
 <p><code>×</code>로 값을 만들 때는 종료 줄의 값으로 언제나 <code>1</code>을 쓴다. <code>1</code>을 곱해도 곱셈의 값은 바뀌지 않기 때문이다.</p>
@@ -1850,7 +1850,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 </div>
 <h3 id="넷째-계명-최종판"><a class="header" href="#넷째-계명-최종판">넷째 계명 (최종판)</a></h3>
 <p>재귀할 때는 적어도 하나의 인자를 바꾼다. 원자들의 리스트 <code>lat</code>에 대해 재귀할 때는 <code>(cdr lat)</code>을 쓴다. 수 <code>n</code>에 대해 재귀할 때는 <code>(sub1 n)</code>을 쓴다. 그리고 S-표현식들의 리스트 <code>l</code>에 대해 재귀할 때는, <code>(null? l)</code>도 <code>(atom? (car l))</code>도 참이 아니라면 <code>(car l)</code>과 <code>(cdr l)</code>을 쓴다.</p>
-<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고, <code>sub1</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
+<p>그 인자는 종료 조건에 더 가까워지도록 바뀌어야 한다. 바뀌는 인자는 종료 조건에서 검사해야 한다. <code>cdr</code>을 쓸 때는 <code>null?</code>로 종료를 검사하고 <code>sub1</code>을 쓸 때는 <code>zero?</code>로 종료를 검사한다.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3103,7 +3103,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
   (lambda (x y)
     (length x)))
 </code></pre>
-<p>이상한 식사지만, 낯선 음식은 전에도 먹어 봤습니다.</p>
+<p>이상한 식사지만 낯선 음식은 전에도 먹어 봤습니다.</p>
 <h3 id="열째-계명-1"><a class="header" href="#열째-계명-1">열째 계명</a></h3>
 <p>한 번에 둘 이상의 값을 모으는 함수를 만든다.</p>
 <div class="table-wrapper">
@@ -5017,7 +5017,7 @@ window.bookshelfBookToSiteRoot = metadata.bookToSiteRoot;
 </blockquote>
 <h1 id="막간-intermission"><a class="header" href="#막간-intermission">막간 (Intermission)</a></h1>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/intermission.png" alt="막간"><span class="img-wrapper"><img src="images/intermission.png" alt="막간"></span></label></p>
-<p>여기까지 오셨습니다. 막간입니다. 이제 무엇을 하시겠습니까? 서둘러 나가서 나머지 공연인 『The Seasoned Schemer』를 구해 읽어도 좋고, 아래에 소개하는 책들을 읽어도 좋습니다. 이 책들은 모두 고전이며, 어떤 것은 꽤 오래되었습니다. 그럼에도 오랜 세월을 견뎌 왔고, 모두 한번쯤 살펴볼 가치가 있습니다. 어떤 책은 수학이나 논리와 전혀 상관이 없고, 어떤 책은 흥미로운 이야기를 들려주는 방식으로만 수학과 관계되며, 또 어떤 책은 그저 발견할 가치가 있을 뿐입니다. 오해는 없으시길 바랍니다. 이 책들은 속편을 읽을 준비를 시키기 위한 것이 아니라, 순전히 여러분의 즐거움을 위한 것입니다. 『The Seasoned Schemer』의 끝부분에서 Scheme과 Common Lisp에 관한 참고 문헌 목록을 찾을 수 있습니다. 다음 책으로 서둘러 넘어가야 한다는 부담은 갖지 마세요. 잠시 쉬면서 이 책들 가운데 몇 권을 읽어 보십시오. 그러고 나서 조금 느긋해지고, 아마 그동안 떠먹여 드린 칼로리도 좀 태운 뒤에, 속편으로 뛰어드십시오. 즐기세요!</p>
+<p>여기까지 오셨습니다. 막간입니다. 이제 무엇을 하시겠습니까? 서둘러 나가서 나머지 공연인 『The Seasoned Schemer』를 구해 읽어도 좋고 아래에 소개하는 책들을 읽어도 좋습니다. 이 책들은 모두 고전이며 어떤 것은 꽤 오래되었습니다. 그럼에도 오랜 세월을 견뎌 왔고 모두 한번쯤 살펴볼 가치가 있습니다. 어떤 책은 수학이나 논리와 전혀 상관이 없고 어떤 책은 흥미로운 이야기를 들려주는 방식으로만 수학과 관계되며 또 어떤 책은 그저 발견할 가치가 있을 뿐입니다. 오해는 없으시길 바랍니다. 이 책들은 속편을 읽을 준비를 시키기 위한 것이 아니라, 순전히 여러분의 즐거움을 위한 것입니다. 『The Seasoned Schemer』의 끝부분에서 Scheme과 Common Lisp에 관한 참고 문헌 목록을 찾을 수 있습니다. 다음 책으로 서둘러 넘어가야 한다는 부담은 갖지 마세요. 잠시 쉬면서 이 책들 가운데 몇 권을 읽어 보십시오. 그러고 나서 조금 느긋해지고 아마 그동안 떠먹여 드린 칼로리도 좀 태운 뒤에, 속편으로 뛰어드십시오. 즐기세요!</p>
 
                     </main>
 
